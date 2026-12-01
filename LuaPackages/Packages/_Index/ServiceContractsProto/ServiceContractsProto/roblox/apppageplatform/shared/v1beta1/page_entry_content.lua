@@ -141,6 +141,7 @@ type _Messages =
 		PageHeaderInputData: _PageHeaderInputDataMessage,
 		PreAuthLandingStickyHeaderInputData: _PreAuthLandingStickyHeaderInputDataMessage,
 		ImageCtaSectionInputData: _ImageCtaSectionInputDataMessage,
+		MediaTextSectionInputData: _MediaTextSectionInputDataMessage,
 		SettingsRowInputData: _SettingsRowInputDataMessage,
 		SettingsToggleInputData: _SettingsToggleInputDataMessage,
 		HeroUnitInputData: _HeroUnitInputDataMessage,
@@ -164,6 +165,8 @@ type _Messages =
 		GroupOverviewPaneInputData_EntryOrderMapEntry: _GroupOverviewPaneInputData_EntryOrderMapEntryMessage,
 		GroupSidebarSectionInputData: _GroupSidebarSectionInputDataMessage,
 		GroupSidebarSectionInputData_ForumCategory: _GroupSidebarSectionInputData_ForumCategoryMessage,
+		GroupHeaderInputData: _GroupHeaderInputDataMessage,
+		GroupHeaderData: _GroupHeaderDataMessage,
 		CommunityAnnouncementInputData: _CommunityAnnouncementInputDataMessage,
 		ReactionInputData: _ReactionInputDataMessage,
 		AvailableReactionInputData: _AvailableReactionInputDataMessage,
@@ -205,6 +208,9 @@ type _Messages =
 		CampaignDailyDropInputData: _CampaignDailyDropInputDataMessage,
 		CampaignDailyDropInputData_Claim: _CampaignDailyDropInputData_ClaimMessage,
 		PageEntryFormat: _PageEntryFormatMessage,
+		GroupAccessState: _GroupAccessStateMessage,
+		GroupDiscoveryType: _GroupDiscoveryTypeMessage,
+		GroupHeaderAction: _GroupHeaderActionMessage,
 		BuyRobuxSectionDisplayState: _BuyRobuxSectionDisplayStateMessage,
 		UserLibraryTargetType: _UserLibraryTargetTypeMessage,
 		UserLibraryCollectionKind: _UserLibraryCollectionKindMessage,
@@ -368,6 +374,7 @@ type _PageEntryInputDataFields = {
 		| { type: "vertical_feed", value: VerticalFeedInputData }
 		| { type: "page_header", value: PageHeaderInputData }
 		| { type: "image_cta_section", value: ImageCtaSectionInputData }
+		| { type: "media_text_section", value: MediaTextSectionInputData }
 		| {
 			type: "config_driven_form",
 			value: _roblox_apppageplatform_shared_v1beta1_config_driven_form_data.ConfigDrivenFormInputData,
@@ -421,6 +428,7 @@ type _PageEntryInputDataFields = {
 		| { type: "group_sidebar", value: GroupSidebarInputData }
 		| { type: "group_overview_pane", value: GroupOverviewPaneInputData }
 		| { type: "group_sidebar_section", value: GroupSidebarSectionInputData }
+		| { type: "group_header", value: GroupHeaderInputData }
 		| { type: "buy_robux_page", value: BuyRobuxPageInputData }
 		| { type: "buy_robux_section", value: BuyRobuxSectionInputData }
 		| { type: "user_library_overview", value: UserLibraryOverviewInputData }
@@ -473,6 +481,7 @@ type _PageEntryInputDataPartialFields = {
 		| { type: "vertical_feed", value: VerticalFeedInputData }
 		| { type: "page_header", value: PageHeaderInputData }
 		| { type: "image_cta_section", value: ImageCtaSectionInputData }
+		| { type: "media_text_section", value: MediaTextSectionInputData }
 		| {
 			type: "config_driven_form",
 			value: _roblox_apppageplatform_shared_v1beta1_config_driven_form_data.ConfigDrivenFormInputData,
@@ -526,6 +535,7 @@ type _PageEntryInputDataPartialFields = {
 		| { type: "group_sidebar", value: GroupSidebarInputData }
 		| { type: "group_overview_pane", value: GroupOverviewPaneInputData }
 		| { type: "group_sidebar_section", value: GroupSidebarSectionInputData }
+		| { type: "group_header", value: GroupHeaderInputData }
 		| { type: "buy_robux_page", value: BuyRobuxPageInputData }
 		| { type: "buy_robux_section", value: BuyRobuxSectionInputData }
 		| { type: "user_library_overview", value: UserLibraryOverviewInputData }
@@ -1586,6 +1596,8 @@ type _ExperienceCarouselInputDataFields = {
 	sort_sub_id: string?,
 	enable_game_tile_videos: boolean,
 	continues_previous_section: boolean?,
+	personalized_recommendations_surface_key: string?,
+	enable_continuous_load: boolean?,
 }
 
 type _ExperienceCarouselInputDataPartialFields = {
@@ -1612,6 +1624,8 @@ type _ExperienceCarouselInputDataPartialFields = {
 	sort_sub_id: string?,
 	enable_game_tile_videos: boolean?,
 	continues_previous_section: boolean?,
+	personalized_recommendations_surface_key: string?,
+	enable_continuous_load: boolean?,
 }
 
 export type ExperienceCarouselInputData = typeof(setmetatable(
@@ -1664,6 +1678,7 @@ type _ExperienceCarouselInputData_UniverseItemFields = {
 	thumbnail_list_id: string?,
 	sponsored_game_preview_video_eligible: boolean?,
 	footnote_text: string?,
+	personalized_summary: string?,
 	connection_played_display_name: string?,
 	connection_played_num_others: number?,
 	connection_played_total_count: number?,
@@ -1700,6 +1715,7 @@ type _ExperienceCarouselInputData_UniverseItemPartialFields = {
 	thumbnail_list_id: string?,
 	sponsored_game_preview_video_eligible: boolean?,
 	footnote_text: string?,
+	personalized_summary: string?,
 	connection_played_display_name: string?,
 	connection_played_num_others: number?,
 	connection_played_total_count: number?,
@@ -3760,6 +3776,7 @@ type _SearchResultsFeedInputDataFields = {
 	content_pools: { [string]: ContentPool },
 	search_session_id: string,
 	search_query: string,
+	use_compact_gap_after_first_feed_item: boolean?,
 }
 
 type _SearchResultsFeedInputDataPartialFields = {
@@ -3768,6 +3785,7 @@ type _SearchResultsFeedInputDataPartialFields = {
 	content_pools: { [string]: ContentPool }?,
 	search_session_id: string?,
 	search_query: string?,
+	use_compact_gap_after_first_feed_item: boolean?,
 }
 
 export type SearchResultsFeedInputData = typeof(setmetatable(
@@ -4037,6 +4055,7 @@ type _UserListInputDataFields = {
 	user_items: { UserListInputData_UserItem },
 	max_visible_rows: number,
 	sort_id: string?,
+	total_items: number?,
 }
 
 type _UserListInputDataPartialFields = {
@@ -4044,6 +4063,7 @@ type _UserListInputDataPartialFields = {
 	user_items: { UserListInputData_UserItem }?,
 	max_visible_rows: number?,
 	sort_id: string?,
+	total_items: number?,
 }
 
 export type UserListInputData = typeof(setmetatable({} :: _UserListInputDataFields, {} :: _UserListInputDataImpl))
@@ -4095,6 +4115,7 @@ type _CatalogItemListInputDataFields = {
 	items: { CatalogItemListInputData_CatalogItem },
 	max_visible_rows: number,
 	sort_id: string?,
+	personalized_recommendations_surface_key: string?,
 }
 
 type _CatalogItemListInputDataPartialFields = {
@@ -4102,6 +4123,7 @@ type _CatalogItemListInputDataPartialFields = {
 	items: { CatalogItemListInputData_CatalogItem }?,
 	max_visible_rows: number?,
 	sort_id: string?,
+	personalized_recommendations_surface_key: string?,
 }
 
 export type CatalogItemListInputData = typeof(setmetatable(
@@ -4562,6 +4584,51 @@ export type ImageCtaSectionInputData = typeof(setmetatable(
 ))
 type _ImageCtaSectionInputDataMessage = proto.Message<ImageCtaSectionInputData, _ImageCtaSectionInputDataPartialFields>
 
+type _MediaTextSectionInputDataImpl = {
+	__index: _MediaTextSectionInputDataImpl,
+	new: (fields: _MediaTextSectionInputDataPartialFields?) -> MediaTextSectionInputData,
+	encode: (self: MediaTextSectionInputData) -> buffer,
+	decode: (input: buffer) -> MediaTextSectionInputData,
+	jsonEncode: (self: MediaTextSectionInputData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> MediaTextSectionInputData,
+	descriptor: proto.Descriptor,
+}
+
+type _MediaTextSectionInputDataFields = {
+	overline: string,
+	title: string,
+	subtitle: string,
+	image_asset_id: string,
+	video_asset_id: string,
+	media_position: string,
+	cta_button_text: string,
+	cta_type: string,
+	analytics_id: string,
+	section_id: number,
+}
+
+type _MediaTextSectionInputDataPartialFields = {
+	overline: string?,
+	title: string?,
+	subtitle: string?,
+	image_asset_id: string?,
+	video_asset_id: string?,
+	media_position: string?,
+	cta_button_text: string?,
+	cta_type: string?,
+	analytics_id: string?,
+	section_id: number?,
+}
+
+export type MediaTextSectionInputData = typeof(setmetatable(
+	{} :: _MediaTextSectionInputDataFields,
+	{} :: _MediaTextSectionInputDataImpl
+))
+type _MediaTextSectionInputDataMessage = proto.Message<
+	MediaTextSectionInputData,
+	_MediaTextSectionInputDataPartialFields
+>
+
 type _SettingsRowInputDataImpl = {
 	__index: _SettingsRowInputDataImpl,
 	new: (fields: _SettingsRowInputDataPartialFields?) -> SettingsRowInputData,
@@ -4836,6 +4903,7 @@ type _OptionSelectorCarouselInputDataFields = {
 	experience_carousel: ExperienceCarouselInputData?,
 	feed_item_key: string,
 	title: string,
+	personalized_recommendations_surface_key: string?,
 }
 
 type _OptionSelectorCarouselInputDataPartialFields = {
@@ -4845,6 +4913,7 @@ type _OptionSelectorCarouselInputDataPartialFields = {
 	experience_carousel: ExperienceCarouselInputData?,
 	feed_item_key: string?,
 	title: string?,
+	personalized_recommendations_surface_key: string?,
 }
 
 export type OptionSelectorCarouselInputData = typeof(setmetatable(
@@ -4897,12 +4966,14 @@ type _GameItemsCarouselInputDataFields = {
 	cards: { GameItemsCardInputData },
 	title: string,
 	sort_id: string?,
+	personalized_recommendations_surface_key: string?,
 }
 
 type _GameItemsCarouselInputDataPartialFields = {
 	cards: { GameItemsCardInputData }?,
 	title: string?,
 	sort_id: string?,
+	personalized_recommendations_surface_key: string?,
 }
 
 export type GameItemsCarouselInputData = typeof(setmetatable(
@@ -5305,6 +5376,77 @@ type _GroupSidebarSectionInputData_ForumCategoryMessage = proto.Message<
 	_GroupSidebarSectionInputData_ForumCategoryPartialFields
 >
 
+type _GroupHeaderInputDataImpl = {
+	__index: _GroupHeaderInputDataImpl,
+	new: (fields: _GroupHeaderInputDataPartialFields?) -> GroupHeaderInputData,
+	encode: (self: GroupHeaderInputData) -> buffer,
+	decode: (input: buffer) -> GroupHeaderInputData,
+	jsonEncode: (self: GroupHeaderInputData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupHeaderInputData,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupHeaderInputDataFields = {
+	group_id: string?,
+	header: GroupHeaderData?,
+}
+
+type _GroupHeaderInputDataPartialFields = {
+	group_id: string?,
+	header: GroupHeaderData?,
+}
+
+export type GroupHeaderInputData = typeof(setmetatable(
+	{} :: _GroupHeaderInputDataFields,
+	{} :: _GroupHeaderInputDataImpl
+))
+type _GroupHeaderInputDataMessage = proto.Message<GroupHeaderInputData, _GroupHeaderInputDataPartialFields>
+
+type _GroupHeaderDataImpl = {
+	__index: _GroupHeaderDataImpl,
+	new: (fields: _GroupHeaderDataPartialFields?) -> GroupHeaderData,
+	encode: (self: GroupHeaderData) -> buffer,
+	decode: (input: buffer) -> GroupHeaderData,
+	jsonEncode: (self: GroupHeaderData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupHeaderData,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupHeaderDataFields = {
+	description: string?,
+	cover_photo_id: number?,
+	owner_name: string?,
+	role_name: string?,
+	buttons: { GroupHeaderAction },
+	menu_items: { GroupHeaderAction },
+	join_disabled_reason: string?,
+	state: GroupAccessState,
+	discovery_type: GroupDiscoveryType,
+	member_count: number?,
+	is_verified: boolean,
+	name: string,
+	owner_is_verified: boolean,
+}
+
+type _GroupHeaderDataPartialFields = {
+	description: string?,
+	cover_photo_id: number?,
+	owner_name: string?,
+	role_name: string?,
+	buttons: { GroupHeaderAction }?,
+	menu_items: { GroupHeaderAction }?,
+	join_disabled_reason: string?,
+	state: GroupAccessState?,
+	discovery_type: GroupDiscoveryType?,
+	member_count: number?,
+	is_verified: boolean?,
+	name: string?,
+	owner_is_verified: boolean?,
+}
+
+export type GroupHeaderData = typeof(setmetatable({} :: _GroupHeaderDataFields, {} :: _GroupHeaderDataImpl))
+type _GroupHeaderDataMessage = proto.Message<GroupHeaderData, _GroupHeaderDataPartialFields>
+
 type _CommunityAnnouncementInputDataImpl = {
 	__index: _CommunityAnnouncementInputDataImpl,
 	new: (fields: _CommunityAnnouncementInputDataPartialFields?) -> CommunityAnnouncementInputData,
@@ -5633,6 +5775,9 @@ type _BuyRobuxSectionInputDataFields = {
 	is_primary: boolean,
 	title: string,
 	subtitle: string?,
+	show_personalized_recommendations_menu: boolean,
+	personalized_recommendations_menu_text: string?,
+	report_item_menu_text: string?,
 	section: (
 		{ type: "products_list", value: BuyRobuxProductsListSectionInputData }
 		| { type: "personalized_bonus", value: BuyRobuxPersonalizedBonusSectionInputData }
@@ -5649,6 +5794,9 @@ type _BuyRobuxSectionInputDataPartialFields = {
 	is_primary: boolean?,
 	title: string?,
 	subtitle: string?,
+	show_personalized_recommendations_menu: boolean?,
+	personalized_recommendations_menu_text: string?,
+	report_item_menu_text: string?,
 	section: (
 		{ type: "products_list", value: BuyRobuxProductsListSectionInputData }
 		| { type: "personalized_bonus", value: BuyRobuxPersonalizedBonusSectionInputData }
@@ -6269,6 +6417,8 @@ type _UserLibraryListInputDataFields = {
 	next_cursor: string,
 	config_key: string,
 	surface_key: string,
+	category_id: string,
+	is_owner: boolean,
 }
 
 type _UserLibraryListInputDataPartialFields = {
@@ -6277,6 +6427,8 @@ type _UserLibraryListInputDataPartialFields = {
 	next_cursor: string?,
 	config_key: string?,
 	surface_key: string?,
+	category_id: string?,
+	is_owner: boolean?,
 }
 
 export type UserLibraryListInputData = typeof(setmetatable(
@@ -6771,6 +6923,39 @@ type _CampaignDailyDropInputData_ClaimMessage = proto.Message<
 
 type _PageEntryFormatMessage = proto.Enum<PageEntryFormat>
 export type PageEntryFormat = "PAGE_ENTRY_FORMAT_INVALID" | "PAGE_ENTRY_FORMAT_UNIVERSAL" | number -- Unknown
+
+type _GroupAccessStateMessage = proto.Enum<GroupAccessState>
+export type GroupAccessState =
+	"GROUP_ACCESS_STATE_INVALID"
+	| "GROUP_ACCESS_STATE_ACTIVE"
+	| "GROUP_ACCESS_STATE_LOCKED"
+	| "GROUP_ACCESS_STATE_DEACTIVATED"
+	| "GROUP_ACCESS_STATE_RESTRICTED"
+	| number -- Unknown
+
+type _GroupDiscoveryTypeMessage = proto.Enum<GroupDiscoveryType>
+export type GroupDiscoveryType =
+	"GROUP_DISCOVERY_TYPE_INVALID"
+	| "GROUP_DISCOVERY_TYPE_COMMUNITY"
+	| "GROUP_DISCOVERY_TYPE_BUSINESS"
+	| "GROUP_DISCOVERY_TYPE_SCHOOL"
+	| number -- Unknown
+
+type _GroupHeaderActionMessage = proto.Enum<GroupHeaderAction>
+export type GroupHeaderAction =
+	"GROUP_HEADER_ACTION_INVALID"
+	| "GROUP_HEADER_ACTION_JOIN"
+	| "GROUP_HEADER_ACTION_CANCEL_JOIN_REQUEST"
+	| "GROUP_HEADER_ACTION_CONFIGURE"
+	| "GROUP_HEADER_ACTION_SHARE"
+	| "GROUP_HEADER_ACTION_MAKE_PRIMARY"
+	| "GROUP_HEADER_ACTION_REMOVE_PRIMARY"
+	| "GROUP_HEADER_ACTION_LEAVE"
+	| "GROUP_HEADER_ACTION_CLAIM_OWNERSHIP"
+	| "GROUP_HEADER_ACTION_TRANSFER_GROUP"
+	| "GROUP_HEADER_ACTION_DEACTIVATE"
+	| "GROUP_HEADER_ACTION_REPORT"
+	| number -- Unknown
 
 type _BuyRobuxSectionDisplayStateMessage = proto.Enum<BuyRobuxSectionDisplayState>
 export type BuyRobuxSectionDisplayState =
@@ -7512,6 +7697,10 @@ do
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 43, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "media_text_section" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 45, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			elseif self.kind.type == "config_driven_form" then
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 44, proto.wireTypes.lengthDelimited)
@@ -7711,6 +7900,10 @@ do
 			elseif self.kind.type == "group_sidebar_section" then
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 1602, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "group_header" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 1603, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			elseif self.kind.type == "buy_robux_page" then
 				local encoded = self.kind.value:encode()
@@ -8009,6 +8202,12 @@ do
 							value
 						),
 					}
+					continue
+				elseif field == 45 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind =
+						{ type = "media_text_section", value = messages.MediaTextSectionInputData.decode(value) }
 					continue
 				elseif field == 50 then
 					local value
@@ -8341,6 +8540,11 @@ do
 					self.kind =
 						{ type = "group_sidebar_section", value = messages.GroupSidebarSectionInputData.decode(value) }
 					continue
+				elseif field == 1603 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "group_header", value = messages.GroupHeaderInputData.decode(value) }
+					continue
 				elseif field == 1700 then
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
@@ -8500,6 +8704,8 @@ do
 				output.pageHeader = self.kind.value:jsonEncode()
 			elseif self.kind.type == "image_cta_section" then
 				output.imageCtaSection = self.kind.value:jsonEncode()
+			elseif self.kind.type == "media_text_section" then
+				output.mediaTextSection = self.kind.value:jsonEncode()
 			elseif self.kind.type == "config_driven_form" then
 				output.configDrivenForm = self.kind.value:jsonEncode()
 			elseif self.kind.type == "sandbox_content" then
@@ -8600,6 +8806,8 @@ do
 				output.groupOverviewPane = self.kind.value:jsonEncode()
 			elseif self.kind.type == "group_sidebar_section" then
 				output.groupSidebarSection = self.kind.value:jsonEncode()
+			elseif self.kind.type == "group_header" then
+				output.groupHeader = self.kind.value:jsonEncode()
 			elseif self.kind.type == "buy_robux_page" then
 				output.buyRobuxPage = self.kind.value:jsonEncode()
 			elseif self.kind.type == "buy_robux_section" then
@@ -9048,6 +9256,20 @@ do
 			self.kind = {
 				type = "image_cta_section",
 				value = messages.ImageCtaSectionInputData.jsonDecode(input.imageCtaSection),
+			}
+		end
+
+		if input.media_text_section ~= nil then
+			self.kind = {
+				type = "media_text_section",
+				value = messages.MediaTextSectionInputData.jsonDecode(input.media_text_section),
+			}
+		end
+
+		if input.mediaTextSection ~= nil then
+			self.kind = {
+				type = "media_text_section",
+				value = messages.MediaTextSectionInputData.jsonDecode(input.mediaTextSection),
 			}
 		end
 
@@ -9719,6 +9941,14 @@ do
 				type = "group_sidebar_section",
 				value = messages.GroupSidebarSectionInputData.jsonDecode(input.groupSidebarSection),
 			}
+		end
+
+		if input.group_header ~= nil then
+			self.kind = { type = "group_header", value = messages.GroupHeaderInputData.jsonDecode(input.group_header) }
+		end
+
+		if input.groupHeader ~= nil then
+			self.kind = { type = "group_header", value = messages.GroupHeaderInputData.jsonDecode(input.groupHeader) }
 		end
 
 		if input.buy_robux_page ~= nil then
@@ -15074,6 +15304,13 @@ do
 			continues_previous_section = if data == nil or data.continues_previous_section == nil
 				then nil
 				else data.continues_previous_section,
+			personalized_recommendations_surface_key = if data == nil
+					or data.personalized_recommendations_surface_key == nil
+				then nil
+				else data.personalized_recommendations_surface_key,
+			enable_continuous_load = if data == nil or data.enable_continuous_load == nil
+				then nil
+				else data.enable_continuous_load,
 		}, _ExperienceCarouselInputDataImpl :: _ExperienceCarouselInputDataImpl)
 	end
 
@@ -15199,6 +15436,16 @@ do
 			output, cursor = proto.writeVarInt(output, cursor, if self.continues_previous_section then 1 else 0)
 		end
 
+		if self.personalized_recommendations_surface_key ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 24, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_surface_key)
+		end
+
+		if self.enable_continuous_load ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 25, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.enable_continuous_load then 1 else 0)
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -15257,6 +15504,11 @@ do
 					local value
 					value, cursor = proto.readVarInt(input, cursor)
 					self.continues_previous_section = value ~= 0
+					continue
+				elseif field == 25 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.enable_continuous_load = value ~= 0
 					continue
 				end
 
@@ -15332,6 +15584,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.sort_sub_id = buffer.tostring(value)
+					continue
+				elseif field == 24 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_recommendations_surface_key = buffer.tostring(value)
 					continue
 				end
 
@@ -15454,6 +15711,14 @@ do
 
 		if self.continues_previous_section ~= nil then
 			output.continuesPreviousSection = self.continues_previous_section
+		end
+
+		if self.personalized_recommendations_surface_key ~= nil then
+			output.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
+		end
+
+		if self.enable_continuous_load ~= nil then
+			output.enableContinuousLoad = self.enable_continuous_load
 		end
 
 		return output
@@ -15648,6 +15913,22 @@ do
 			self.continues_previous_section = input.continuesPreviousSection
 		end
 
+		if input.personalized_recommendations_surface_key ~= nil then
+			self.personalized_recommendations_surface_key = input.personalized_recommendations_surface_key
+		end
+
+		if input.personalizedRecommendationsSurfaceKey ~= nil then
+			self.personalized_recommendations_surface_key = input.personalizedRecommendationsSurfaceKey
+		end
+
+		if input.enable_continuous_load ~= nil then
+			self.enable_continuous_load = input.enable_continuous_load
+		end
+
+		if input.enableContinuousLoad ~= nil then
+			self.enable_continuous_load = input.enableContinuousLoad
+		end
+
 		return self
 	end
 
@@ -15706,6 +15987,9 @@ do
 				then nil
 				else data.sponsored_game_preview_video_eligible,
 			footnote_text = if data == nil or data.footnote_text == nil then nil else data.footnote_text,
+			personalized_summary = if data == nil or data.personalized_summary == nil
+				then nil
+				else data.personalized_summary,
 			connection_played_display_name = if data == nil or data.connection_played_display_name == nil
 				then nil
 				else data.connection_played_display_name,
@@ -15880,6 +16164,11 @@ do
 		if self.footnote_text ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 30, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.footnote_text)
+		end
+
+		if self.personalized_summary ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 31, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_summary)
 		end
 
 		if self.connection_played_display_name ~= nil then
@@ -16074,6 +16363,11 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.footnote_text = buffer.tostring(value)
 					continue
+				elseif field == 31 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_summary = buffer.tostring(value)
+					continue
 				elseif field == 32 then
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
@@ -16239,6 +16533,10 @@ do
 
 		if self.footnote_text ~= nil then
 			output.footnoteText = self.footnote_text
+		end
+
+		if self.personalized_summary ~= nil then
+			output.personalizedSummary = self.personalized_summary
 		end
 
 		if self.connection_played_display_name ~= nil then
@@ -16513,6 +16811,14 @@ do
 
 		if input.footnoteText ~= nil then
 			self.footnote_text = input.footnoteText
+		end
+
+		if input.personalized_summary ~= nil then
+			self.personalized_summary = input.personalized_summary
+		end
+
+		if input.personalizedSummary ~= nil then
+			self.personalized_summary = input.personalizedSummary
 		end
 
 		if input.connection_played_display_name ~= nil then
@@ -27859,6 +28165,10 @@ do
 			content_pools = if data == nil or data.content_pools == nil then {} else data.content_pools,
 			search_session_id = if data == nil or data.search_session_id == nil then "" else data.search_session_id,
 			search_query = if data == nil or data.search_query == nil then "" else data.search_query,
+			use_compact_gap_after_first_feed_item = if data == nil
+					or data.use_compact_gap_after_first_feed_item == nil
+				then nil
+				else data.use_compact_gap_after_first_feed_item,
 		}, _SearchResultsFeedInputDataImpl :: _SearchResultsFeedInputDataImpl)
 	end
 
@@ -27911,6 +28221,12 @@ do
 			output, cursor = proto.writeString(output, cursor, self.search_query)
 		end
 
+		if self.use_compact_gap_after_first_feed_item ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.varint)
+			output, cursor =
+				proto.writeVarInt(output, cursor, if self.use_compact_gap_after_first_feed_item then 1 else 0)
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -27925,7 +28241,12 @@ do
 			field, wireType, cursor = proto.readTag(input, cursor)
 
 			if wireType == proto.wireTypes.varint then
-				-- No fields
+				if field == 6 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.use_compact_gap_after_first_feed_item = value ~= 0
+					continue
+				end
 
 				local _
 				_, cursor = proto.readVarInt(input, cursor)
@@ -28028,6 +28349,10 @@ do
 			output.searchQuery = self.search_query
 		end
 
+		if self.use_compact_gap_after_first_feed_item ~= nil then
+			output.useCompactGapAfterFirstFeedItem = self.use_compact_gap_after_first_feed_item
+		end
+
 		return output
 	end
 
@@ -28102,6 +28427,14 @@ do
 
 		if input.searchQuery ~= nil then
 			self.search_query = input.searchQuery
+		end
+
+		if input.use_compact_gap_after_first_feed_item ~= nil then
+			self.use_compact_gap_after_first_feed_item = input.use_compact_gap_after_first_feed_item
+		end
+
+		if input.useCompactGapAfterFirstFeedItem ~= nil then
+			self.use_compact_gap_after_first_feed_item = input.useCompactGapAfterFirstFeedItem
 		end
 
 		return self
@@ -29424,6 +29757,7 @@ do
 			user_items = if data == nil or data.user_items == nil then {} else data.user_items,
 			max_visible_rows = if data == nil or data.max_visible_rows == nil then 0 else data.max_visible_rows,
 			sort_id = if data == nil or data.sort_id == nil then nil else data.sort_id,
+			total_items = if data == nil or data.total_items == nil then nil else data.total_items,
 		}, _UserListInputDataImpl :: _UserListInputDataImpl)
 	end
 
@@ -29454,6 +29788,11 @@ do
 			output, cursor = proto.writeString(output, cursor, self.sort_id)
 		end
 
+		if self.total_items ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.total_items)
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -29472,6 +29811,11 @@ do
 					local value
 					value, cursor = proto.readVarIntI32(input, cursor)
 					self.max_visible_rows = value
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.total_items = value
 					continue
 				end
 
@@ -29540,6 +29884,10 @@ do
 			output.sortId = self.sort_id
 		end
 
+		if self.total_items ~= nil then
+			output.totalItems = self.total_items
+		end
+
 		return output
 	end
 
@@ -29582,6 +29930,14 @@ do
 
 		if input.sortId ~= nil then
 			self.sort_id = input.sortId
+		end
+
+		if input.total_items ~= nil then
+			self.total_items = input.total_items
+		end
+
+		if input.totalItems ~= nil then
+			self.total_items = input.totalItems
 		end
 
 		return self
@@ -29774,6 +30130,10 @@ do
 			items = if data == nil or data.items == nil then {} else data.items,
 			max_visible_rows = if data == nil or data.max_visible_rows == nil then 0 else data.max_visible_rows,
 			sort_id = if data == nil or data.sort_id == nil then nil else data.sort_id,
+			personalized_recommendations_surface_key = if data == nil
+					or data.personalized_recommendations_surface_key == nil
+				then nil
+				else data.personalized_recommendations_surface_key,
 		}, _CatalogItemListInputDataImpl :: _CatalogItemListInputDataImpl)
 	end
 
@@ -29802,6 +30162,11 @@ do
 		if self.sort_id ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.sort_id)
+		end
+
+		if self.personalized_recommendations_surface_key ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_surface_key)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -29842,6 +30207,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.sort_id = buffer.tostring(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_recommendations_surface_key = buffer.tostring(value)
 					continue
 				end
 
@@ -29890,6 +30260,10 @@ do
 			output.sortId = self.sort_id
 		end
 
+		if self.personalized_recommendations_surface_key ~= nil then
+			output.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
+		end
+
 		return output
 	end
 
@@ -29923,6 +30297,14 @@ do
 
 		if input.sortId ~= nil then
 			self.sort_id = input.sortId
+		end
+
+		if input.personalized_recommendations_surface_key ~= nil then
+			self.personalized_recommendations_surface_key = input.personalized_recommendations_surface_key
+		end
+
+		if input.personalizedRecommendationsSurfaceKey ~= nil then
+			self.personalized_recommendations_surface_key = input.personalizedRecommendationsSurfaceKey
 		end
 
 		return self
@@ -32396,6 +32778,304 @@ do
 end
 
 do
+	local _MediaTextSectionInputDataImpl = {}
+	_MediaTextSectionInputDataImpl.__index = _MediaTextSectionInputDataImpl
+
+	function _MediaTextSectionInputDataImpl.new(
+		data: _MediaTextSectionInputDataPartialFields?
+	): MediaTextSectionInputData
+		return setmetatable({
+			overline = if data == nil or data.overline == nil then "" else data.overline,
+			title = if data == nil or data.title == nil then "" else data.title,
+			subtitle = if data == nil or data.subtitle == nil then "" else data.subtitle,
+			image_asset_id = if data == nil or data.image_asset_id == nil then "" else data.image_asset_id,
+			video_asset_id = if data == nil or data.video_asset_id == nil then "" else data.video_asset_id,
+			media_position = if data == nil or data.media_position == nil then "" else data.media_position,
+			cta_button_text = if data == nil or data.cta_button_text == nil then "" else data.cta_button_text,
+			cta_type = if data == nil or data.cta_type == nil then "" else data.cta_type,
+			analytics_id = if data == nil or data.analytics_id == nil then "" else data.analytics_id,
+			section_id = if data == nil or data.section_id == nil then 0 else data.section_id,
+		}, _MediaTextSectionInputDataImpl :: _MediaTextSectionInputDataImpl)
+	end
+
+	function _MediaTextSectionInputDataImpl.encode(self: MediaTextSectionInputData): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.overline ~= nil and self.overline ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.overline)
+		end
+
+		if self.title ~= nil and self.title ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.title)
+		end
+
+		if self.subtitle ~= nil and self.subtitle ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.subtitle)
+		end
+
+		if self.image_asset_id ~= nil and self.image_asset_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.image_asset_id)
+		end
+
+		if self.video_asset_id ~= nil and self.video_asset_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.video_asset_id)
+		end
+
+		if self.media_position ~= nil and self.media_position ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.media_position)
+		end
+
+		if self.cta_button_text ~= nil and self.cta_button_text ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.cta_button_text)
+		end
+
+		if self.cta_type ~= nil and self.cta_type ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.cta_type)
+		end
+
+		if self.analytics_id ~= nil and self.analytics_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.analytics_id)
+		end
+
+		if self.section_id ~= nil and self.section_id ~= 0 then
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.section_id)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _MediaTextSectionInputDataImpl.decode(input: buffer): MediaTextSectionInputData
+		local self = _MediaTextSectionInputDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 10 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.section_id = value
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.overline = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.title = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.subtitle = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.image_asset_id = buffer.tostring(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.video_asset_id = buffer.tostring(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.media_position = buffer.tostring(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.cta_button_text = buffer.tostring(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.cta_type = buffer.tostring(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.analytics_id = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _MediaTextSectionInputDataImpl.jsonEncode(self: MediaTextSectionInputData): any
+		local output = {}
+
+		if self.overline ~= nil and self.overline ~= "" then
+			output.overline = self.overline
+		end
+
+		if self.title ~= nil and self.title ~= "" then
+			output.title = self.title
+		end
+
+		if self.subtitle ~= nil and self.subtitle ~= "" then
+			output.subtitle = self.subtitle
+		end
+
+		if self.image_asset_id ~= nil and self.image_asset_id ~= "" then
+			output.imageAssetId = self.image_asset_id
+		end
+
+		if self.video_asset_id ~= nil and self.video_asset_id ~= "" then
+			output.videoAssetId = self.video_asset_id
+		end
+
+		if self.media_position ~= nil and self.media_position ~= "" then
+			output.mediaPosition = self.media_position
+		end
+
+		if self.cta_button_text ~= nil and self.cta_button_text ~= "" then
+			output.ctaButtonText = self.cta_button_text
+		end
+
+		if self.cta_type ~= nil and self.cta_type ~= "" then
+			output.ctaType = self.cta_type
+		end
+
+		if self.analytics_id ~= nil and self.analytics_id ~= "" then
+			output.analyticsId = self.analytics_id
+		end
+
+		if self.section_id ~= nil and self.section_id ~= 0 then
+			output.sectionId = self.section_id
+		end
+
+		return output
+	end
+
+	function _MediaTextSectionInputDataImpl.jsonDecode(input: { [string]: any }): MediaTextSectionInputData
+		local self = _MediaTextSectionInputDataImpl.new()
+
+		if input.overline ~= nil then
+			self.overline = input.overline
+		end
+
+		if input.title ~= nil then
+			self.title = input.title
+		end
+
+		if input.subtitle ~= nil then
+			self.subtitle = input.subtitle
+		end
+
+		if input.image_asset_id ~= nil then
+			self.image_asset_id = input.image_asset_id
+		end
+
+		if input.imageAssetId ~= nil then
+			self.image_asset_id = input.imageAssetId
+		end
+
+		if input.video_asset_id ~= nil then
+			self.video_asset_id = input.video_asset_id
+		end
+
+		if input.videoAssetId ~= nil then
+			self.video_asset_id = input.videoAssetId
+		end
+
+		if input.media_position ~= nil then
+			self.media_position = input.media_position
+		end
+
+		if input.mediaPosition ~= nil then
+			self.media_position = input.mediaPosition
+		end
+
+		if input.cta_button_text ~= nil then
+			self.cta_button_text = input.cta_button_text
+		end
+
+		if input.ctaButtonText ~= nil then
+			self.cta_button_text = input.ctaButtonText
+		end
+
+		if input.cta_type ~= nil then
+			self.cta_type = input.cta_type
+		end
+
+		if input.ctaType ~= nil then
+			self.cta_type = input.ctaType
+		end
+
+		if input.analytics_id ~= nil then
+			self.analytics_id = input.analytics_id
+		end
+
+		if input.analyticsId ~= nil then
+			self.analytics_id = input.analyticsId
+		end
+
+		if input.section_id ~= nil then
+			self.section_id = input.section_id
+		end
+
+		if input.sectionId ~= nil then
+			self.section_id = input.sectionId
+		end
+
+		return self
+	end
+
+	_MediaTextSectionInputDataImpl.descriptor = {
+		name = "MediaTextSectionInputData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.MediaTextSectionInputData",
+	}
+
+	messages.MediaTextSectionInputData = _MediaTextSectionInputDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.MediaTextSectionInputData)
+end
+
+do
 	local _SettingsRowInputDataImpl = {}
 	_SettingsRowInputDataImpl.__index = _SettingsRowInputDataImpl
 
@@ -34022,6 +34702,10 @@ do
 				else data.experience_carousel,
 			feed_item_key = if data == nil or data.feed_item_key == nil then "" else data.feed_item_key,
 			title = if data == nil or data.title == nil then "" else data.title,
+			personalized_recommendations_surface_key = if data == nil
+					or data.personalized_recommendations_surface_key == nil
+				then nil
+				else data.personalized_recommendations_surface_key,
 		}, _OptionSelectorCarouselInputDataImpl :: _OptionSelectorCarouselInputDataImpl)
 	end
 
@@ -34061,6 +34745,11 @@ do
 		if self.title ~= nil and self.title ~= "" then
 			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.title)
+		end
+
+		if self.personalized_recommendations_surface_key ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_surface_key)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -34111,6 +34800,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.title = buffer.tostring(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_recommendations_surface_key = buffer.tostring(value)
 					continue
 				end
 
@@ -34167,6 +34861,10 @@ do
 			output.title = self.title
 		end
 
+		if self.personalized_recommendations_surface_key ~= nil then
+			output.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
+		end
+
 		return output
 	end
 
@@ -34216,6 +34914,14 @@ do
 
 		if input.title ~= nil then
 			self.title = input.title
+		end
+
+		if input.personalized_recommendations_surface_key ~= nil then
+			self.personalized_recommendations_surface_key = input.personalized_recommendations_surface_key
+		end
+
+		if input.personalizedRecommendationsSurfaceKey ~= nil then
+			self.personalized_recommendations_surface_key = input.personalizedRecommendationsSurfaceKey
 		end
 
 		return self
@@ -34408,6 +35114,10 @@ do
 			cards = if data == nil or data.cards == nil then {} else data.cards,
 			title = if data == nil or data.title == nil then "" else data.title,
 			sort_id = if data == nil or data.sort_id == nil then nil else data.sort_id,
+			personalized_recommendations_surface_key = if data == nil
+					or data.personalized_recommendations_surface_key == nil
+				then nil
+				else data.personalized_recommendations_surface_key,
 		}, _GameItemsCarouselInputDataImpl :: _GameItemsCarouselInputDataImpl)
 	end
 
@@ -34431,6 +35141,11 @@ do
 		if self.sort_id ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.sort_id)
+		end
+
+		if self.personalized_recommendations_surface_key ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_surface_key)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -34466,6 +35181,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.sort_id = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_recommendations_surface_key = buffer.tostring(value)
 					continue
 				end
 
@@ -34510,6 +35230,10 @@ do
 			output.sortId = self.sort_id
 		end
 
+		if self.personalized_recommendations_surface_key ~= nil then
+			output.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
+		end
+
 		return output
 	end
 
@@ -34535,6 +35259,14 @@ do
 
 		if input.sortId ~= nil then
 			self.sort_id = input.sortId
+		end
+
+		if input.personalized_recommendations_surface_key ~= nil then
+			self.personalized_recommendations_surface_key = input.personalized_recommendations_surface_key
+		end
+
+		if input.personalizedRecommendationsSurfaceKey ~= nil then
+			self.personalized_recommendations_surface_key = input.personalizedRecommendationsSurfaceKey
 		end
 
 		return self
@@ -36811,6 +37543,577 @@ do
 end
 
 do
+	local _GroupHeaderInputDataImpl = {}
+	_GroupHeaderInputDataImpl.__index = _GroupHeaderInputDataImpl
+
+	function _GroupHeaderInputDataImpl.new(data: _GroupHeaderInputDataPartialFields?): GroupHeaderInputData
+		return setmetatable({
+			group_id = if data == nil or data.group_id == nil then nil else data.group_id,
+			header = if data == nil or data.header == nil then nil else data.header,
+		}, _GroupHeaderInputDataImpl :: _GroupHeaderInputDataImpl)
+	end
+
+	function _GroupHeaderInputDataImpl.encode(self: GroupHeaderInputData): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.group_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.group_id)
+		end
+
+		if self.header ~= nil then
+			local encoded = self.header:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupHeaderInputDataImpl.decode(input: buffer): GroupHeaderInputData
+		local self = _GroupHeaderInputDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.group_id = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.header = messages.GroupHeaderData.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupHeaderInputDataImpl.jsonEncode(self: GroupHeaderInputData): any
+		local output = {}
+
+		if self.group_id ~= nil then
+			output.groupId = self.group_id
+		end
+
+		if self.header ~= nil then
+			output.header = self.header:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _GroupHeaderInputDataImpl.jsonDecode(input: { [string]: any }): GroupHeaderInputData
+		local self = _GroupHeaderInputDataImpl.new()
+
+		if input.group_id ~= nil then
+			self.group_id = input.group_id
+		end
+
+		if input.groupId ~= nil then
+			self.group_id = input.groupId
+		end
+
+		if input.header ~= nil then
+			self.header = messages.GroupHeaderData.jsonDecode(input.header)
+		end
+
+		return self
+	end
+
+	_GroupHeaderInputDataImpl.descriptor = {
+		name = "GroupHeaderInputData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.GroupHeaderInputData",
+	}
+
+	messages.GroupHeaderInputData = _GroupHeaderInputDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupHeaderInputData)
+end
+
+do
+	local _GroupHeaderDataImpl = {}
+	_GroupHeaderDataImpl.__index = _GroupHeaderDataImpl
+
+	function _GroupHeaderDataImpl.new(data: _GroupHeaderDataPartialFields?): GroupHeaderData
+		return setmetatable({
+			description = if data == nil or data.description == nil then nil else data.description,
+			cover_photo_id = if data == nil or data.cover_photo_id == nil then nil else data.cover_photo_id,
+			owner_name = if data == nil or data.owner_name == nil then nil else data.owner_name,
+			role_name = if data == nil or data.role_name == nil then nil else data.role_name,
+			buttons = if data == nil or data.buttons == nil then {} else data.buttons,
+			menu_items = if data == nil or data.menu_items == nil then {} else data.menu_items,
+			join_disabled_reason = if data == nil or data.join_disabled_reason == nil
+				then nil
+				else data.join_disabled_reason,
+			state = if data == nil or data.state == nil
+				then assert(messages.GroupAccessState.fromNumber(0), "Enum has no 0 default")
+				else data.state,
+			discovery_type = if data == nil or data.discovery_type == nil
+				then assert(messages.GroupDiscoveryType.fromNumber(0), "Enum has no 0 default")
+				else data.discovery_type,
+			member_count = if data == nil or data.member_count == nil then nil else data.member_count,
+			is_verified = if data == nil or data.is_verified == nil then false else data.is_verified,
+			name = if data == nil or data.name == nil then "" else data.name,
+			owner_is_verified = if data == nil or data.owner_is_verified == nil then false else data.owner_is_verified,
+		}, _GroupHeaderDataImpl :: _GroupHeaderDataImpl)
+	end
+
+	function _GroupHeaderDataImpl.encode(self: GroupHeaderData): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.description ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.description)
+		end
+
+		if self.cover_photo_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.cover_photo_id)
+		end
+
+		if self.owner_name ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.owner_name)
+		end
+
+		if self.role_name ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.role_name)
+		end
+
+		if self.buttons ~= nil and #self.buttons > 0 then
+			for _, value in self.buttons do
+				output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.varint)
+				output, cursor = proto.writeVarInt(output, cursor, messages.GroupHeaderAction.toNumber(value :: any))
+			end
+		end
+
+		if self.menu_items ~= nil and #self.menu_items > 0 then
+			for _, value in self.menu_items do
+				output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.varint)
+				output, cursor = proto.writeVarInt(output, cursor, messages.GroupHeaderAction.toNumber(value :: any))
+			end
+		end
+
+		if self.join_disabled_reason ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.join_disabled_reason)
+		end
+
+		if
+			self.state ~= nil
+			and (self.state ~= nil and self.state ~= 0 or self.state ~= messages.GroupAccessState.fromNumber(0))
+		then
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, messages.GroupAccessState.toNumber(self.state :: any))
+		end
+
+		if
+			self.discovery_type ~= nil
+			and (
+				self.discovery_type ~= nil and self.discovery_type ~= 0
+				or self.discovery_type ~= messages.GroupDiscoveryType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.varint)
+			output, cursor =
+				proto.writeVarInt(output, cursor, messages.GroupDiscoveryType.toNumber(self.discovery_type :: any))
+		end
+
+		if self.member_count ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.member_count)
+		end
+
+		if self.is_verified then
+			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_verified then 1 else 0)
+		end
+
+		if self.name ~= nil and self.name ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.name)
+		end
+
+		if self.owner_is_verified then
+			output, cursor = proto.writeTag(output, cursor, 13, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.owner_is_verified then 1 else 0)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupHeaderDataImpl.decode(input: buffer): GroupHeaderData
+		local self = _GroupHeaderDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 2 then
+					local value
+					value, cursor = proto.readVarIntI64(input, cursor)
+					self.cover_photo_id = value
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					table.insert(
+						self.buttons,
+						(messages.GroupHeaderAction.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					table.insert(
+						self.menu_items,
+						(messages.GroupHeaderAction.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.state = (messages.GroupAccessState.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.discovery_type = (messages.GroupDiscoveryType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readVarIntI64(input, cursor)
+					self.member_count = value
+					continue
+				elseif field == 11 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_verified = value ~= 0
+					continue
+				elseif field == 13 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.owner_is_verified = value ~= 0
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.description = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.owner_name = buffer.tostring(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.role_name = buffer.tostring(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.join_disabled_reason = buffer.tostring(value)
+					continue
+				elseif field == 12 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.name = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupHeaderDataImpl.jsonEncode(self: GroupHeaderData): any
+		local output = {}
+
+		if self.description ~= nil then
+			output.description = self.description
+		end
+
+		if self.cover_photo_id ~= nil then
+			output.coverPhotoId = self.cover_photo_id
+		end
+
+		if self.owner_name ~= nil then
+			output.ownerName = self.owner_name
+		end
+
+		if self.role_name ~= nil then
+			output.roleName = self.role_name
+		end
+
+		if self.buttons ~= nil and #self.buttons > 0 then
+			local newOutput = {}
+			for _, value in self.buttons do
+				table.insert(
+					newOutput,
+					if typeof(value) == "number" then value else messages.GroupHeaderAction.toNumber(value :: any)
+				)
+			end
+			output.buttons = newOutput
+		end
+
+		if self.menu_items ~= nil and #self.menu_items > 0 then
+			local newOutput = {}
+			for _, value in self.menu_items do
+				table.insert(
+					newOutput,
+					if typeof(value) == "number" then value else messages.GroupHeaderAction.toNumber(value :: any)
+				)
+			end
+			output.menuItems = newOutput
+		end
+
+		if self.join_disabled_reason ~= nil then
+			output.joinDisabledReason = self.join_disabled_reason
+		end
+
+		if
+			self.state ~= nil
+			and (self.state ~= nil and self.state ~= 0 or self.state ~= messages.GroupAccessState.fromNumber(0))
+		then
+			output.state = if typeof(self.state) == "number"
+				then self.state
+				else messages.GroupAccessState.toNumber(self.state :: any)
+		end
+
+		if
+			self.discovery_type ~= nil
+			and (
+				self.discovery_type ~= nil and self.discovery_type ~= 0
+				or self.discovery_type ~= messages.GroupDiscoveryType.fromNumber(0)
+			)
+		then
+			output.discoveryType = if typeof(self.discovery_type) == "number"
+				then self.discovery_type
+				else messages.GroupDiscoveryType.toNumber(self.discovery_type :: any)
+		end
+
+		if self.member_count ~= nil then
+			output.memberCount = self.member_count
+		end
+
+		if self.is_verified then
+			output.isVerified = self.is_verified
+		end
+
+		if self.name ~= nil and self.name ~= "" then
+			output.name = self.name
+		end
+
+		if self.owner_is_verified then
+			output.ownerIsVerified = self.owner_is_verified
+		end
+
+		return output
+	end
+
+	function _GroupHeaderDataImpl.jsonDecode(input: { [string]: any }): GroupHeaderData
+		local self = _GroupHeaderDataImpl.new()
+
+		if input.description ~= nil then
+			self.description = input.description
+		end
+
+		if input.cover_photo_id ~= nil then
+			self.cover_photo_id = input.cover_photo_id
+		end
+
+		if input.coverPhotoId ~= nil then
+			self.cover_photo_id = input.coverPhotoId
+		end
+
+		if input.owner_name ~= nil then
+			self.owner_name = input.owner_name
+		end
+
+		if input.ownerName ~= nil then
+			self.owner_name = input.ownerName
+		end
+
+		if input.role_name ~= nil then
+			self.role_name = input.role_name
+		end
+
+		if input.roleName ~= nil then
+			self.role_name = input.roleName
+		end
+
+		if input.buttons ~= nil then
+			local newOutput: { GroupHeaderAction } = {}
+			for _, value in input.buttons do
+				table.insert(
+					newOutput,
+					if typeof(value) == "number"
+						then (messages.GroupHeaderAction.fromNumber(value) or value)
+						else (messages.GroupHeaderAction.fromName(value) or value)
+				)
+			end
+
+			self.buttons = newOutput
+		end
+
+		if input.menu_items ~= nil then
+			local newOutput: { GroupHeaderAction } = {}
+			for _, value in input.menu_items do
+				table.insert(
+					newOutput,
+					if typeof(value) == "number"
+						then (messages.GroupHeaderAction.fromNumber(value) or value)
+						else (messages.GroupHeaderAction.fromName(value) or value)
+				)
+			end
+
+			self.menu_items = newOutput
+		end
+
+		if input.menuItems ~= nil then
+			local newOutput: { GroupHeaderAction } = {}
+			for _, value in input.menuItems do
+				table.insert(
+					newOutput,
+					if typeof(value) == "number"
+						then (messages.GroupHeaderAction.fromNumber(value) or value)
+						else (messages.GroupHeaderAction.fromName(value) or value)
+				)
+			end
+
+			self.menu_items = newOutput
+		end
+
+		if input.join_disabled_reason ~= nil then
+			self.join_disabled_reason = input.join_disabled_reason
+		end
+
+		if input.joinDisabledReason ~= nil then
+			self.join_disabled_reason = input.joinDisabledReason
+		end
+
+		if input.state ~= nil then
+			self.state = if typeof(input.state) == "number"
+				then (messages.GroupAccessState.fromNumber(input.state) or input.state)
+				else (messages.GroupAccessState.fromName(input.state) or input.state)
+		end
+
+		if input.discovery_type ~= nil then
+			self.discovery_type = if typeof(input.discovery_type) == "number"
+				then (messages.GroupDiscoveryType.fromNumber(input.discovery_type) or input.discovery_type)
+				else (messages.GroupDiscoveryType.fromName(input.discovery_type) or input.discovery_type)
+		end
+
+		if input.discoveryType ~= nil then
+			self.discovery_type = if typeof(input.discoveryType) == "number"
+				then (messages.GroupDiscoveryType.fromNumber(input.discoveryType) or input.discoveryType)
+				else (messages.GroupDiscoveryType.fromName(input.discoveryType) or input.discoveryType)
+		end
+
+		if input.member_count ~= nil then
+			self.member_count = input.member_count
+		end
+
+		if input.memberCount ~= nil then
+			self.member_count = input.memberCount
+		end
+
+		if input.is_verified ~= nil then
+			self.is_verified = input.is_verified
+		end
+
+		if input.isVerified ~= nil then
+			self.is_verified = input.isVerified
+		end
+
+		if input.name ~= nil then
+			self.name = input.name
+		end
+
+		if input.owner_is_verified ~= nil then
+			self.owner_is_verified = input.owner_is_verified
+		end
+
+		if input.ownerIsVerified ~= nil then
+			self.owner_is_verified = input.ownerIsVerified
+		end
+
+		return self
+	end
+
+	_GroupHeaderDataImpl.descriptor = {
+		name = "GroupHeaderData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.GroupHeaderData",
+	}
+
+	messages.GroupHeaderData = _GroupHeaderDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupHeaderData)
+end
+
+do
 	local _CommunityAnnouncementInputDataImpl = {}
 	_CommunityAnnouncementInputDataImpl.__index = _CommunityAnnouncementInputDataImpl
 
@@ -38789,6 +40092,17 @@ do
 			is_primary = if data == nil or data.is_primary == nil then false else data.is_primary,
 			title = if data == nil or data.title == nil then "" else data.title,
 			subtitle = if data == nil or data.subtitle == nil then nil else data.subtitle,
+			show_personalized_recommendations_menu = if data == nil
+					or data.show_personalized_recommendations_menu == nil
+				then false
+				else data.show_personalized_recommendations_menu,
+			personalized_recommendations_menu_text = if data == nil
+					or data.personalized_recommendations_menu_text == nil
+				then nil
+				else data.personalized_recommendations_menu_text,
+			report_item_menu_text = if data == nil or data.report_item_menu_text == nil
+				then nil
+				else data.report_item_menu_text,
 			section = if data == nil or data.section == nil then nil else data.section,
 		}, _BuyRobuxSectionInputDataImpl :: _BuyRobuxSectionInputDataImpl)
 	end
@@ -38810,6 +40124,22 @@ do
 		if self.subtitle ~= nil then
 			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.subtitle)
+		end
+
+		if self.show_personalized_recommendations_menu then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.varint)
+			output, cursor =
+				proto.writeVarInt(output, cursor, if self.show_personalized_recommendations_menu then 1 else 0)
+		end
+
+		if self.personalized_recommendations_menu_text ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_menu_text)
+		end
+
+		if self.report_item_menu_text ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.report_item_menu_text)
 		end
 
 		if self.section ~= nil then
@@ -38867,6 +40197,11 @@ do
 					value, cursor = proto.readVarInt(input, cursor)
 					self.is_primary = value ~= 0
 					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.show_personalized_recommendations_menu = value ~= 0
+					continue
 				end
 
 				local _
@@ -38881,6 +40216,16 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.subtitle = buffer.tostring(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_recommendations_menu_text = buffer.tostring(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.report_item_menu_text = buffer.tostring(value)
 					continue
 				elseif field == 10 then
 					local value
@@ -38972,6 +40317,18 @@ do
 			output.subtitle = self.subtitle
 		end
 
+		if self.show_personalized_recommendations_menu then
+			output.showPersonalizedRecommendationsMenu = self.show_personalized_recommendations_menu
+		end
+
+		if self.personalized_recommendations_menu_text ~= nil then
+			output.personalizedRecommendationsMenuText = self.personalized_recommendations_menu_text
+		end
+
+		if self.report_item_menu_text ~= nil then
+			output.reportItemMenuText = self.report_item_menu_text
+		end
+
 		if self.section ~= nil then
 			if self.section.type == "products_list" then
 				output.productsList = self.section.value:jsonEncode()
@@ -39012,6 +40369,30 @@ do
 
 		if input.subtitle ~= nil then
 			self.subtitle = input.subtitle
+		end
+
+		if input.show_personalized_recommendations_menu ~= nil then
+			self.show_personalized_recommendations_menu = input.show_personalized_recommendations_menu
+		end
+
+		if input.showPersonalizedRecommendationsMenu ~= nil then
+			self.show_personalized_recommendations_menu = input.showPersonalizedRecommendationsMenu
+		end
+
+		if input.personalized_recommendations_menu_text ~= nil then
+			self.personalized_recommendations_menu_text = input.personalized_recommendations_menu_text
+		end
+
+		if input.personalizedRecommendationsMenuText ~= nil then
+			self.personalized_recommendations_menu_text = input.personalizedRecommendationsMenuText
+		end
+
+		if input.report_item_menu_text ~= nil then
+			self.report_item_menu_text = input.report_item_menu_text
+		end
+
+		if input.reportItemMenuText ~= nil then
+			self.report_item_menu_text = input.reportItemMenuText
 		end
 
 		if input.products_list ~= nil then
@@ -42581,6 +43962,8 @@ do
 			next_cursor = if data == nil or data.next_cursor == nil then "" else data.next_cursor,
 			config_key = if data == nil or data.config_key == nil then "" else data.config_key,
 			surface_key = if data == nil or data.surface_key == nil then "" else data.surface_key,
+			category_id = if data == nil or data.category_id == nil then "" else data.category_id,
+			is_owner = if data == nil or data.is_owner == nil then false else data.is_owner,
 		}, _UserLibraryListInputDataImpl :: _UserLibraryListInputDataImpl)
 	end
 
@@ -42619,6 +44002,16 @@ do
 			output, cursor = proto.writeString(output, cursor, self.surface_key)
 		end
 
+		if self.category_id ~= nil and self.category_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.category_id)
+		end
+
+		if self.is_owner then
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_owner then 1 else 0)
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -42633,7 +44026,12 @@ do
 			field, wireType, cursor = proto.readTag(input, cursor)
 
 			if wireType == proto.wireTypes.varint then
-				-- No fields
+				if field == 7 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_owner = value ~= 0
+					continue
+				end
 
 				local _
 				_, cursor = proto.readVarInt(input, cursor)
@@ -42662,6 +44060,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.surface_key = buffer.tostring(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.category_id = buffer.tostring(value)
 					continue
 				end
 
@@ -42718,6 +44121,14 @@ do
 			output.surfaceKey = self.surface_key
 		end
 
+		if self.category_id ~= nil and self.category_id ~= "" then
+			output.categoryId = self.category_id
+		end
+
+		if self.is_owner then
+			output.isOwner = self.is_owner
+		end
+
 		return output
 	end
 
@@ -42764,6 +44175,22 @@ do
 
 		if input.surfaceKey ~= nil then
 			self.surface_key = input.surfaceKey
+		end
+
+		if input.category_id ~= nil then
+			self.category_id = input.category_id
+		end
+
+		if input.categoryId ~= nil then
+			self.category_id = input.categoryId
+		end
+
+		if input.is_owner ~= nil then
+			self.is_owner = input.is_owner
+		end
+
+		if input.isOwner ~= nil then
+			self.is_owner = input.isOwner
 		end
 
 		return self
@@ -45934,6 +47361,192 @@ messages.PageEntryFormat = {
 	end,
 }
 
+messages.GroupAccessState = {
+	fromNumber = function(value: number): GroupAccessState?
+		if value == 0 then
+			return "GROUP_ACCESS_STATE_INVALID"
+		elseif value == 1 then
+			return "GROUP_ACCESS_STATE_ACTIVE"
+		elseif value == 2 then
+			return "GROUP_ACCESS_STATE_LOCKED"
+		elseif value == 3 then
+			return "GROUP_ACCESS_STATE_DEACTIVATED"
+		elseif value == 4 then
+			return "GROUP_ACCESS_STATE_RESTRICTED"
+		else
+			return nil
+		end
+	end,
+
+	toNumber = function(self: GroupAccessState): number
+		if self == "GROUP_ACCESS_STATE_INVALID" then
+			return 0
+		elseif self == "GROUP_ACCESS_STATE_ACTIVE" then
+			return 1
+		elseif self == "GROUP_ACCESS_STATE_LOCKED" then
+			return 2
+		elseif self == "GROUP_ACCESS_STATE_DEACTIVATED" then
+			return 3
+		elseif self == "GROUP_ACCESS_STATE_RESTRICTED" then
+			return 4
+		else
+			return self
+		end
+	end,
+
+	fromName = function(name: string): GroupAccessState?
+		if name == "GROUP_ACCESS_STATE_INVALID" then
+			return "GROUP_ACCESS_STATE_INVALID"
+		elseif name == "GROUP_ACCESS_STATE_ACTIVE" then
+			return "GROUP_ACCESS_STATE_ACTIVE"
+		elseif name == "GROUP_ACCESS_STATE_LOCKED" then
+			return "GROUP_ACCESS_STATE_LOCKED"
+		elseif name == "GROUP_ACCESS_STATE_DEACTIVATED" then
+			return "GROUP_ACCESS_STATE_DEACTIVATED"
+		elseif name == "GROUP_ACCESS_STATE_RESTRICTED" then
+			return "GROUP_ACCESS_STATE_RESTRICTED"
+		else
+			return nil
+		end
+	end,
+}
+
+messages.GroupDiscoveryType = {
+	fromNumber = function(value: number): GroupDiscoveryType?
+		if value == 0 then
+			return "GROUP_DISCOVERY_TYPE_INVALID"
+		elseif value == 1 then
+			return "GROUP_DISCOVERY_TYPE_COMMUNITY"
+		elseif value == 2 then
+			return "GROUP_DISCOVERY_TYPE_BUSINESS"
+		elseif value == 3 then
+			return "GROUP_DISCOVERY_TYPE_SCHOOL"
+		else
+			return nil
+		end
+	end,
+
+	toNumber = function(self: GroupDiscoveryType): number
+		if self == "GROUP_DISCOVERY_TYPE_INVALID" then
+			return 0
+		elseif self == "GROUP_DISCOVERY_TYPE_COMMUNITY" then
+			return 1
+		elseif self == "GROUP_DISCOVERY_TYPE_BUSINESS" then
+			return 2
+		elseif self == "GROUP_DISCOVERY_TYPE_SCHOOL" then
+			return 3
+		else
+			return self
+		end
+	end,
+
+	fromName = function(name: string): GroupDiscoveryType?
+		if name == "GROUP_DISCOVERY_TYPE_INVALID" then
+			return "GROUP_DISCOVERY_TYPE_INVALID"
+		elseif name == "GROUP_DISCOVERY_TYPE_COMMUNITY" then
+			return "GROUP_DISCOVERY_TYPE_COMMUNITY"
+		elseif name == "GROUP_DISCOVERY_TYPE_BUSINESS" then
+			return "GROUP_DISCOVERY_TYPE_BUSINESS"
+		elseif name == "GROUP_DISCOVERY_TYPE_SCHOOL" then
+			return "GROUP_DISCOVERY_TYPE_SCHOOL"
+		else
+			return nil
+		end
+	end,
+}
+
+messages.GroupHeaderAction = {
+	fromNumber = function(value: number): GroupHeaderAction?
+		if value == 0 then
+			return "GROUP_HEADER_ACTION_INVALID"
+		elseif value == 1 then
+			return "GROUP_HEADER_ACTION_JOIN"
+		elseif value == 2 then
+			return "GROUP_HEADER_ACTION_CANCEL_JOIN_REQUEST"
+		elseif value == 3 then
+			return "GROUP_HEADER_ACTION_CONFIGURE"
+		elseif value == 4 then
+			return "GROUP_HEADER_ACTION_SHARE"
+		elseif value == 5 then
+			return "GROUP_HEADER_ACTION_MAKE_PRIMARY"
+		elseif value == 6 then
+			return "GROUP_HEADER_ACTION_REMOVE_PRIMARY"
+		elseif value == 7 then
+			return "GROUP_HEADER_ACTION_LEAVE"
+		elseif value == 8 then
+			return "GROUP_HEADER_ACTION_CLAIM_OWNERSHIP"
+		elseif value == 9 then
+			return "GROUP_HEADER_ACTION_TRANSFER_GROUP"
+		elseif value == 10 then
+			return "GROUP_HEADER_ACTION_DEACTIVATE"
+		elseif value == 11 then
+			return "GROUP_HEADER_ACTION_REPORT"
+		else
+			return nil
+		end
+	end,
+
+	toNumber = function(self: GroupHeaderAction): number
+		if self == "GROUP_HEADER_ACTION_INVALID" then
+			return 0
+		elseif self == "GROUP_HEADER_ACTION_JOIN" then
+			return 1
+		elseif self == "GROUP_HEADER_ACTION_CANCEL_JOIN_REQUEST" then
+			return 2
+		elseif self == "GROUP_HEADER_ACTION_CONFIGURE" then
+			return 3
+		elseif self == "GROUP_HEADER_ACTION_SHARE" then
+			return 4
+		elseif self == "GROUP_HEADER_ACTION_MAKE_PRIMARY" then
+			return 5
+		elseif self == "GROUP_HEADER_ACTION_REMOVE_PRIMARY" then
+			return 6
+		elseif self == "GROUP_HEADER_ACTION_LEAVE" then
+			return 7
+		elseif self == "GROUP_HEADER_ACTION_CLAIM_OWNERSHIP" then
+			return 8
+		elseif self == "GROUP_HEADER_ACTION_TRANSFER_GROUP" then
+			return 9
+		elseif self == "GROUP_HEADER_ACTION_DEACTIVATE" then
+			return 10
+		elseif self == "GROUP_HEADER_ACTION_REPORT" then
+			return 11
+		else
+			return self
+		end
+	end,
+
+	fromName = function(name: string): GroupHeaderAction?
+		if name == "GROUP_HEADER_ACTION_INVALID" then
+			return "GROUP_HEADER_ACTION_INVALID"
+		elseif name == "GROUP_HEADER_ACTION_JOIN" then
+			return "GROUP_HEADER_ACTION_JOIN"
+		elseif name == "GROUP_HEADER_ACTION_CANCEL_JOIN_REQUEST" then
+			return "GROUP_HEADER_ACTION_CANCEL_JOIN_REQUEST"
+		elseif name == "GROUP_HEADER_ACTION_CONFIGURE" then
+			return "GROUP_HEADER_ACTION_CONFIGURE"
+		elseif name == "GROUP_HEADER_ACTION_SHARE" then
+			return "GROUP_HEADER_ACTION_SHARE"
+		elseif name == "GROUP_HEADER_ACTION_MAKE_PRIMARY" then
+			return "GROUP_HEADER_ACTION_MAKE_PRIMARY"
+		elseif name == "GROUP_HEADER_ACTION_REMOVE_PRIMARY" then
+			return "GROUP_HEADER_ACTION_REMOVE_PRIMARY"
+		elseif name == "GROUP_HEADER_ACTION_LEAVE" then
+			return "GROUP_HEADER_ACTION_LEAVE"
+		elseif name == "GROUP_HEADER_ACTION_CLAIM_OWNERSHIP" then
+			return "GROUP_HEADER_ACTION_CLAIM_OWNERSHIP"
+		elseif name == "GROUP_HEADER_ACTION_TRANSFER_GROUP" then
+			return "GROUP_HEADER_ACTION_TRANSFER_GROUP"
+		elseif name == "GROUP_HEADER_ACTION_DEACTIVATE" then
+			return "GROUP_HEADER_ACTION_DEACTIVATE"
+		elseif name == "GROUP_HEADER_ACTION_REPORT" then
+			return "GROUP_HEADER_ACTION_REPORT"
+		else
+			return nil
+		end
+	end,
+}
+
 messages.BuyRobuxSectionDisplayState = {
 	fromNumber = function(value: number): BuyRobuxSectionDisplayState?
 		if value == 0 then
@@ -46201,6 +47814,7 @@ return {
 	PageHeaderInputData = messages.PageHeaderInputData,
 	PreAuthLandingStickyHeaderInputData = messages.PreAuthLandingStickyHeaderInputData,
 	ImageCtaSectionInputData = messages.ImageCtaSectionInputData,
+	MediaTextSectionInputData = messages.MediaTextSectionInputData,
 	SettingsRowInputData = messages.SettingsRowInputData,
 	SettingsToggleInputData = messages.SettingsToggleInputData,
 	HeroUnitInputData = messages.HeroUnitInputData,
@@ -46222,6 +47836,8 @@ return {
 	GroupOverviewPaneInputData = messages.GroupOverviewPaneInputData,
 	GroupSidebarSectionInputData = messages.GroupSidebarSectionInputData,
 	GroupSidebarSectionInputData_ForumCategory = messages.GroupSidebarSectionInputData_ForumCategory,
+	GroupHeaderInputData = messages.GroupHeaderInputData,
+	GroupHeaderData = messages.GroupHeaderData,
 	CommunityAnnouncementInputData = messages.CommunityAnnouncementInputData,
 	ReactionInputData = messages.ReactionInputData,
 	AvailableReactionInputData = messages.AvailableReactionInputData,
@@ -46259,6 +47875,9 @@ return {
 	CampaignDailyDropInputData = messages.CampaignDailyDropInputData,
 	CampaignDailyDropInputData_Claim = messages.CampaignDailyDropInputData_Claim,
 	PageEntryFormat = messages.PageEntryFormat,
+	GroupAccessState = messages.GroupAccessState,
+	GroupDiscoveryType = messages.GroupDiscoveryType,
+	GroupHeaderAction = messages.GroupHeaderAction,
 	BuyRobuxSectionDisplayState = messages.BuyRobuxSectionDisplayState,
 	UserLibraryTargetType = messages.UserLibraryTargetType,
 	UserLibraryCollectionKind = messages.UserLibraryCollectionKind,

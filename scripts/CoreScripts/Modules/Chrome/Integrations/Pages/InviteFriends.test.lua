@@ -9,8 +9,16 @@ local it = JestGlobals.it
 local expect = JestGlobals.expect
 local jest = JestGlobals.jest
 
+local SideSheetConstants = require(CorePackages.Workspace.Packages.InExperienceSideSheet).Constants
+
 local registeredProps: any = nil
 local mockIsPlatformInviteUIEnabled = false
+
+jest.mock(CorePackages.Workspace.Packages.InExperienceSideSheet, function()
+	return {
+		Constants = SideSheetConstants,
+	}
+end)
 
 jest.mock(Chrome.Service, function()
 	return {
@@ -73,6 +81,11 @@ local function loadLabel(isPlatformInviteUIEnabled: boolean): string
 end
 
 describe("InviteFriends integration label", function()
+	it("SHOULD register with the InviteFriends integration id", function()
+		loadLabel(false)
+		expect(registeredProps.id).toBe(SideSheetConstants.IntegrationIds.InviteFriends)
+	end)
+
 	if FFlagGameInviteInExpJoinOrInviteLabel then
 		it("SHOULD label the side sheet item Join or Invite", function()
 			expect(loadLabel(false)).toBe("CoreScripts.InGameMenu.PageTitle.JoinOrInvite")

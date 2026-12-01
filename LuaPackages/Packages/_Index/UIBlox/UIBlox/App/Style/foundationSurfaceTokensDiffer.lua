@@ -1,8 +1,8 @@
 local StyleTypes = require(script.Parent.StyleTypes)
-type RbxDesignFoundationsV4Tokens = StyleTypes.RbxDesignFoundationsV4Tokens
+type RbxDesignFoundationsTokens = StyleTypes.RbxDesignFoundationsTokens
 
 -- True if any Color.Surface Surface_0/100/200/300 Color3 differs (static getFoundationTokens vs useTokens).
-return function(staticTokens: RbxDesignFoundationsV4Tokens?, contextTokens: RbxDesignFoundationsV4Tokens?): boolean
+return function(staticTokens: RbxDesignFoundationsTokens?, contextTokens: RbxDesignFoundationsTokens?): boolean
 	if staticTokens == nil or contextTokens == nil then
 		return false
 	end

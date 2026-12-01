@@ -57,7 +57,8 @@ local FlagUtil = CommonUtils.get("FlagUtil")
 
 -- Static camera utils
 local CameraUtils = require(script:WaitForChild("CameraUtils"))
-local CameraInput = require(script:WaitForChild("CameraInput"))
+-- Unused here, but this is its first require, and loading it sets up its input connections.
+require(script:WaitForChild("CameraInput"))
 
 -- Load Roblox Camera Controller Modules
 local ClassicCamera = require(script:WaitForChild("ClassicCamera"))
@@ -541,15 +542,14 @@ function CameraModule:OnLocalPlayerCameraPropertyChanged(propertyName: string)
 		if self.activeCameraController then
 			self.activeCameraController:UpdateForDistancePropertyChange()
 		end
-	elseif propertyName == "DevTouchMovementMode" then
-	elseif propertyName == "DevComputerMovementMode" then
-	elseif propertyName == "DevEnableMouseLock" then
-		-- This is the enabling/disabling of "Shift Lock" mode, not LockFirstPerson (which is a CameraMode)
-		-- Note: Enabling and disabling of MouseLock mode is normally only a publish-time choice made via
-		-- the corresponding EnableMouseLockOption checkbox of StarterPlayer, and this script does not have
-		-- support for changing the availability of MouseLock at runtime (this would require listening to
-		-- Player.DevEnableMouseLock changes)
 	end
+
+	-- DevTouchMovementMode and DevComputerMovementMode are handled by ControlModule.
+	-- DevEnableMouseLock is the enabling/disabling of "Shift Lock" mode, not LockFirstPerson (which is a CameraMode).
+	-- Note: Enabling and disabling of MouseLock mode is normally only a publish-time choice made via
+	-- the corresponding EnableMouseLockOption checkbox of StarterPlayer, and this script does not have
+	-- support for changing the availability of MouseLock at runtime (this would require listening to
+	-- Player.DevEnableMouseLock changes)
 end
 
 function CameraModule:OnUserGameSettingsPropertyChanged(propertyName: string)

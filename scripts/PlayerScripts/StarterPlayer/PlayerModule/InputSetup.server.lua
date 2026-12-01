@@ -18,6 +18,7 @@ local FFlagUserPlayerScriptsPlayerControlState = FlagUtil.getUserFlag("UserPlaye
 local FFlagUserPlayerScriptsSupportTVRemoteKeycodes = FlagUtil.getUserFlag("UserPlayerScriptsSupportTVRemoteKeycodes")
 local FFlagUserPSUseBindToAnimation = FlagUtil.getUserFlag("UserPSUseBindToAnimation")
 local FFlagUserPlayerScriptsTaskDeferSimulation = FlagUtil.getUserFlag("UserPlayerScriptsTaskDeferSimulation")
+local FFlagUserPlayerScriptsMoveDeadzone = FlagUtil.getUserFlag("UserPlayerScriptsMoveDeadzone")
 
 local AvatarAbilitiesInterface = if FFlagUserPlayerScriptsCCLIntegrationD
 	then require(script.Parent:WaitForChild("ControlModule"):WaitForChild("AvatarAbilitiesInterface"))
@@ -98,13 +99,13 @@ if not FFlagUserPlayerScriptsPlayerControlState then
 		end
 
 		if FFlagUserPSUseBindToAnimation then
-			RunService:BindToAnimation(function(dt)
+			RunService:BindToAnimation(function(_dt)
 				for _, player in Players:GetPlayers() do
 					updatePlayer(player)
 				end
 			end, Enum.StepFrequency.Hz60)
 		else
-			RunService:BindToSimulation(function(dt)
+			RunService:BindToSimulation(function(_dt)
 				for _, player in Players:GetPlayers() do
 					updatePlayer(player)
 				end
@@ -157,6 +158,16 @@ if FFlagUserPlayerScriptsSupportTVRemoteKeycodes then
 		warn(
 			"PlayerModule: CameraContext not found; skipping TV-remote keycode bindings (ButtonLeft/Right) for camera rotation"
 		)
+	end
+end
+
+if FFlagUserPlayerScriptsMoveDeadzone then
+	local inputContexts = StarterPlayer.PlayerModule:FindFirstChild("InputContexts")
+	local characterContext = inputContexts and inputContexts:FindFirstChild("CharacterContext")
+	local moveAction = characterContext and characterContext:FindFirstChild("MoveAction")
+	local gamepadBinding = moveAction and moveAction:FindFirstChild("GamepadBinding")
+	if gamepadBinding and gamepadBinding:IsA("InputBinding") then
+		gamepadBinding.Deadzone = NumberRange.new(0.2, 1)
 	end
 end
 

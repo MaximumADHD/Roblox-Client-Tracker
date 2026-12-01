@@ -102,6 +102,11 @@ local SETTINGS_MENU_LAYOUT_ORDER = {
 	UiToggleRowBillboards = nextOrder(),
 	UiToggleRowNameplates = nextOrder(),
 	FreecamToggleRow = nextOrder(),
+
+	AccountDivider = nextOrder(),
+	AccountHeader = nextOrder(),
+	AccountManagementFrame = nextOrder(),
+
 	InformationFrame = nextOrder(),
 }
 if FFlagUIScaleEngineOptions then

@@ -106,6 +106,12 @@ function WindowWrapper(props: { design: any })
 	})
 end
 
+local function Screen(props)
+	return ContextServices.provide(props.contextItems, {
+		Window = React.createElement(WindowWrapper, { design = props.design }),
+	})
+end
+
 local EmbeddedStorybook = {}
 
 function EmbeddedStorybook.start(storybookGui: ScreenGui, player: Player)
@@ -138,13 +144,10 @@ function EmbeddedStorybook.start(storybookGui: ScreenGui, player: Player)
 		Design.new(design),
 		Analytics.mock(),
 	}
-	local Screen = function()
-		return ContextServices.provide(contextItems, {
-			Window = React.createElement(WindowWrapper, { design = design }),
-		})
-	end
-
-	local element = React.createElement(Screen)
+	local element = React.createElement(Screen, {
+		contextItems = contextItems,
+		design = design,
+	})
 	EmbeddedStorybook.handle = ReactRoblox.createRoot(storybookGui)
 	EmbeddedStorybook.handle:render(element)
 end

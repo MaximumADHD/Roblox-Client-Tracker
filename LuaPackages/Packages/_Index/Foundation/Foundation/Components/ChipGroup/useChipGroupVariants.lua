@@ -14,22 +14,14 @@ type ChipGroupSize = typeof(ChipSize.Small) | typeof(ChipSize.Medium)
 
 type ChipGroupVariantConfig = {
 	isWrapped: boolean,
-	hasScrim: boolean,
 }
 
 export type ChipGroupVariants = {
 	isWrapped: boolean,
-	hasScrim: boolean,
-	scrimWidth: number,
 	gap: number,
 }
 
 local function variantsFactory(tokens: Tokens)
-	local scrimWidth: { [ChipGroupSize]: number } = {
-		[ChipSize.Small] = tokens.Size.Size_600,
-		[ChipSize.Medium] = tokens.Size.Size_800,
-	}
-
 	local gap: { [ChipGroupSize]: number } = {
 		[ChipSize.Small] = tokens.Padding.XSmall,
 		[ChipSize.Medium] = tokens.Padding.Small,
@@ -38,16 +30,13 @@ local function variantsFactory(tokens: Tokens)
 	local variants: { [ChipGroupVariant]: ChipGroupVariantConfig } = {
 		[ChipGroupVariant.Row] = {
 			isWrapped = false,
-			hasScrim = true,
 		},
 		[ChipGroupVariant.Wrap] = {
 			isWrapped = true,
-			hasScrim = false,
 		},
 	}
 
 	return {
-		scrimWidth = scrimWidth,
 		gap = gap,
 		variants = variants,
 	}
@@ -58,8 +47,6 @@ return function(tokens: Tokens, variant: ChipGroupVariant, size: ChipGroupSize):
 	local config = props.variants[variant]
 	return {
 		isWrapped = config.isWrapped,
-		hasScrim = config.hasScrim,
-		scrimWidth = props.scrimWidth[size],
 		gap = props.gap[size],
 	}
 end

@@ -82,6 +82,15 @@ local function PopoverContentPlugin(
 	local depth = elevation.getRelativeIndex(elevationToken)
 
 	local contentInstance, setContentInstance = React.useState(nil :: GuiObject?)
+	local contentRef = if Flags.FoundationPopoverPluginSettleRenders
+		then React.useRef<<GuiObject?>>(nil)
+		else nil :: never
+	local contentRefCallback = if Flags.FoundationPopoverPluginSettleRenders
+		then React.useCallback(function(instance: GuiObject?)
+			contentRef.current = instance
+			setContentInstance(instance)
+		end, {})
+		else nil :: never
 	React.useImperativeHandle(forwardedRef, function()
 		return contentInstance
 	end, { contentInstance })
@@ -106,29 +115,20 @@ local function PopoverContentPlugin(
 		end
 	end, { stableContainer })
 
-	local measuredPopoverSize, setMeasuredPopoverSize
-	local measuredContentSizeBinding, setMeasuredContentSizeBinding
-	local measuredContentSize, setMeasuredContentSize
-	measuredPopoverSize, setMeasuredPopoverSize = React.useBinding(UDim2.new())
-	measuredContentSizeBinding, setMeasuredContentSizeBinding = React.useBinding(UDim2.new())
-	measuredContentSize, setMeasuredContentSize = React.useState<<Vector2?>>(nil)
+	local measuredPopoverSize, setMeasuredPopoverSize = React.useBinding(UDim2.new())
+	local measuredContentSizeBinding, setMeasuredContentSizeBinding = React.useBinding(UDim2.new())
+	local measuredContentSize, setMeasuredContentSize = React.useState<<Vector2?>>(nil)
 
 	local arrowSide = tokens.Size.Size_200
 	local arrowWidth = arrowSide * math.sqrt(2)
 	local arrowHeight = arrowWidth / 2
 	local backgroundStyle = props.backgroundStyle or tokens.Color.Surface.Surface_100
-	local sideConfig: SideConfig
-	local alignConfig: AlignConfig
-	local sideOffset
-	local alignOffset
-	sideConfig = if props.side then props.side else PopoverSide.Bottom
-	alignConfig = if props.align then props.align else PopoverAlign.Center
-	sideOffset = if type(sideConfig) == "table" then sideConfig.offset else 0
-	alignOffset = if type(alignConfig) == "table" then alignConfig.offset else 0
-	local sidePosition: PopoverSide
-	local alignPosition
-	sidePosition = if type(sideConfig) == "table" then sideConfig.position else sideConfig
-	alignPosition = if type(alignConfig) == "table" then alignConfig.position else alignConfig
+	local sideConfig: SideConfig = if props.side then props.side else PopoverSide.Bottom
+	local alignConfig: AlignConfig = if props.align then props.align else PopoverAlign.Center
+	local sideOffset = if type(sideConfig) == "table" then sideConfig.offset else 0
+	local alignOffset = if type(alignConfig) == "table" then alignConfig.offset else 0
+	local sidePosition: PopoverSide = if type(sideConfig) == "table" then sideConfig.position else sideConfig
+	local alignPosition = if type(alignConfig) == "table" then alignConfig.position else alignConfig
 
 	local alignValue = 0
 	if alignPosition == PopoverAlign.Center then
@@ -141,18 +141,33 @@ local function PopoverContentPlugin(
 	local pluginAnchor = usePluginAnchor(popoverContext.anchor, uriAnchor)
 	local hasArrow = if pluginAnchor.isVirtual then false else props.hasArrow
 
-	local isOpen
-	local shouldMeasure
-	local isMeasuring
-	isOpen = popoverContext.isOpen and pluginAnchor.isReady and parentPluginPopoverInfo.ready
-	shouldMeasure = isOpen and overlay ~= nil
-	isMeasuring = shouldMeasure and measuredContentSize == nil
+	local isOpen = popoverContext.isOpen and pluginAnchor.isReady and parentPluginPopoverInfo.ready
+	local shouldMeasure = isOpen and overlay ~= nil
+	local isMeasuring = shouldMeasure and measuredContentSize == nil
 
-	React.useEffect(function()
-		if not isOpen then
-			setMeasuredContentSize(nil)
+	local isKeptMounted = false
+	if Flags.FoundationPopoverPluginSettleRenders then
+		local hasOpened, setHasOpened = React.useState(false)
+		if props.keepMounted and shouldMeasure and not hasOpened then
+			setHasOpened(true)
 		end
-	end, { isOpen })
+		isKeptMounted = props.keepMounted == true and hasOpened and not shouldMeasure
+	end
+
+	if Flags.FoundationPopoverPluginSettleRenders then
+		-- Layout effects batch this reset with content cleanup during close.
+		React.useLayoutEffect(function()
+			if not isOpen then
+				setMeasuredContentSize(nil)
+			end
+		end, { isOpen })
+	else
+		React.useEffect(function()
+			if not isOpen then
+				setMeasuredContentSize(nil)
+			end
+		end, { isOpen })
+	end
 
 	local onContentSizeChanged = React.useCallback(function(frame: GuiObject)
 		if not Flags.FoundationPopoverRecomputeContentSize and not isMeasuring then
@@ -164,23 +179,37 @@ local function PopoverContentPlugin(
 		end
 	end, { if Flags.FoundationPopoverRecomputeContentSize then nil else isMeasuring })
 
-	local position = React.useMemo(
-		function()
+	local position
+	if Flags.FoundationPopoverPluginSettleRenders then
+		-- Callers can rebuild side and align tables on each render. Compare their values to avoid unnecessary native attachments.
+		position = React.useMemo(function()
 			return getPanelPosition(
-				sideConfig,
-				props.align or PopoverAlign.Start,
+				{ position = sidePosition, offset = sideOffset },
+				{ position = alignPosition :: PopoverAlign, offset = alignOffset },
 				nil,
 				SHADOW_SIZE,
 				if hasArrow then arrowHeight else 0
 			)
-		end,
-		{
-			sideConfig,
-			props.align,
-			hasArrow,
-			arrowHeight,
-		} :: { unknown }
-	)
+		end, { sidePosition, sideOffset, alignPosition, alignOffset, hasArrow, arrowHeight } :: { unknown })
+	else
+		position = React.useMemo(
+			function()
+				return getPanelPosition(
+					sideConfig,
+					props.align or PopoverAlign.Start,
+					nil,
+					SHADOW_SIZE,
+					if hasArrow then arrowHeight else 0
+				)
+			end,
+			{
+				sideConfig,
+				props.align,
+				hasArrow,
+				arrowHeight,
+			} :: { unknown }
+		)
+	end
 
 	local registerPanelAsync = React.useCallback(
 		function(
@@ -289,16 +318,18 @@ local function PopoverContentPlugin(
 			connection:Disconnect()
 		end
 	end, { panel, contentInstance, props.onPressedOutside } :: { unknown })
-	React.useLayoutEffect(function()
-		if not isMeasuring or contentInstance == nil then
-			return
-		end
+	if not Flags.FoundationPopoverPluginSettleRenders then
+		React.useLayoutEffect(function()
+			if not isMeasuring or contentInstance == nil then
+				return
+			end
 
-		local size = contentInstance.AbsoluteSize
-		if size.X > 0 and size.Y > 0 then
-			setMeasuredContentSize(size)
-		end
-	end, { isMeasuring, contentInstance })
+			local size = contentInstance.AbsoluteSize
+			if size.X > 0 and size.Y > 0 then
+				setMeasuredContentSize(size)
+			end
+		end, { isMeasuring, contentInstance })
+	end
 
 	local measuredWidgetSize = if Flags.FoundationPopoverPluginPoolReclaim
 		then nil
@@ -346,10 +377,25 @@ local function PopoverContentPlugin(
 	-- Keep the container in the overlay while measuring, then reparent into the QWidget.
 	React.useLayoutEffect(
 		function()
+			-- lute-lint-ignore(immutability) stableContainer is not immutable
+			if isKeptMounted and overlay then
+				-- Detaching unregisters submenu anchors that do not register again on reopen. Keep them in the overlay while hidden.
+				-- lute-lint-ignore(immutability) stableContainer is not immutable
+				stableContainer.Visible = false
+				stableContainer.Position = UDim2.fromOffset(-10000, -10000)
+				stableContainer.Parent = overlay
+				return
+			end
+
 			if not shouldMeasure then
 				-- lute-lint-ignore(immutability) stableContainer is not immutable
 				stableContainer.Parent = nil
 				return
+			end
+
+			if Flags.FoundationPopoverPluginSettleRenders then
+				-- lute-lint-ignore(immutability) stableContainer is not immutable
+				stableContainer.Visible = true
 			end
 
 			local widgetSize = if Flags.FoundationPopoverPluginPoolReclaim
@@ -374,8 +420,25 @@ local function PopoverContentPlugin(
 			panel,
 			if Flags.FoundationPopoverPluginPoolReclaim then initialWidgetSize else measuredWidgetSize,
 			stableContainer,
+			isKeptMounted,
+			props.keepMounted,
 		} :: { unknown }
 	)
+
+	if Flags.FoundationPopoverPluginSettleRenders then
+		-- Measure after the parenting effect above. Earlier reads return zero and require another commit.
+		React.useLayoutEffect(function()
+			local content = contentRef.current
+			if not isMeasuring or content == nil then
+				return
+			end
+
+			local size = content.AbsoluteSize
+			if size.X > 0 and size.Y > 0 then
+				setMeasuredContentSize(size)
+			end
+		end, { isMeasuring, contentInstance } :: { unknown })
+	end
 
 	local anchorInstance: GuiBase2d? = if pluginAnchor.isVirtual or typeof(popoverContext.anchor) ~= "Instance"
 		then nil
@@ -386,7 +449,7 @@ local function PopoverContentPlugin(
 
 	local panelReady = panel ~= nil
 		and (if Flags.FoundationPopoverPluginPoolReclaim then initialWidgetSize else measuredWidgetSize) ~= nil
-	local shouldRender = shouldMeasure
+	local shouldRender = shouldMeasure or isKeptMounted
 	local renderTarget = stableContainer
 
 	local pluginPopoverParentContext = React.useMemo(function()
@@ -444,8 +507,11 @@ local function PopoverContentPlugin(
 						{
 							tag = `auto-xy {radiusToTag[props.radius]}`,
 							Position = UDim2.fromOffset(SHADOW_SIZE, SHADOW_SIZE),
-							ref = setContentInstance,
-							onAbsoluteSizeChanged = onContentSizeChanged,
+							ref = if Flags.FoundationPopoverPluginSettleRenders
+								then contentRefCallback
+								else setContentInstance,
+							-- Hidden overlay content can resize without an open panel. Measure it again on reopen.
+							onAbsoluteSizeChanged = if not isKeptMounted then onContentSizeChanged else nil,
 							backgroundStyle = backgroundStyle,
 							ZIndex = 3,
 							testId = `{popoverContext.testId}--content`,

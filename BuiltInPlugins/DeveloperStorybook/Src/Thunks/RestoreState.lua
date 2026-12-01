@@ -9,6 +9,7 @@ local SelectStory = require(Main.Src.Actions.SelectStory)
 local SetSearch = require(Main.Src.Actions.SetSearch)
 local SelectColorMode = require(Main.Src.Actions.SelectColorMode)
 local SelectThemeName = require(Main.Src.Actions.SelectThemeName)
+local SetShowFlagsTab = require(Main.Src.Actions.SetShowFlagsTab)
 
 local Framework = require(Main.Packages.Framework)
 local ThemeSwitcher = Framework.Style.ThemeSwitcher
@@ -43,6 +44,10 @@ return function(state)
 		end
 		if state.themeName then
 			store:dispatch(SelectThemeName(state.themeName))
+		end
+		-- Missing on older saves, which keep the default of showing the tab.
+		if state.showFlagsTab == false then
+			store:dispatch(SetShowFlagsTab(false))
 		end
 	end
 end

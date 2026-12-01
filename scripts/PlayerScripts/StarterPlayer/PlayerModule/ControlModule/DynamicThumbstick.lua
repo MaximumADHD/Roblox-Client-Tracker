@@ -381,8 +381,8 @@ function DynamicThumbstick:LayoutMiddleImages(startPos: Vector3, endPos: Vector3
 			local exposedFraction = math.clamp(1 - ((currentDist - distAvailable) / spacing), 0, 1)
 
 			image.Visible = true
-			image.Position = UDim2.new(0, pos.X, 0, pos.Y)
-			image.Size = UDim2.new(0, self.middleSize * exposedFraction, 0, self.middleSize * exposedFraction)
+			image.Position = UDim2.fromOffset(pos.X, pos.Y)
+			image.Size = UDim2.fromOffset(self.middleSize * exposedFraction, self.middleSize * exposedFraction)
 		else
 			image.Visible = false
 		end
@@ -393,7 +393,7 @@ function DynamicThumbstick:MoveStick(pos)
 	local vector2StartPosition = Vector2.new(self.moveTouchStartPosition.X, self.moveTouchStartPosition.Y)
 	local startPos = vector2StartPosition - self.thumbstickFrame.AbsolutePosition
 	local endPos = Vector2.new(pos.X, pos.Y) - self.thumbstickFrame.AbsolutePosition
-	self.endImage.Position = UDim2.new(0, endPos.X, 0, endPos.Y)
+	self.endImage.Position = UDim2.fromOffset(endPos.X, endPos.Y)
 	self:LayoutMiddleImages(startPos, endPos)
 end
 
@@ -471,7 +471,7 @@ function DynamicThumbstick:Create(parentFrame: GuiBase2d)
 	self.thumbstickButton.BackgroundTransparency = 1
 	self.thumbstickButton.ImageTransparency = 1
 	self.thumbstickButton.AutoButtonColor = false
-	self.thumbstickButton.Size = UDim2.new(1, 0, 1, 0)
+	self.thumbstickButton.Size = UDim2.fromScale(1, 1)
 	self.thumbstickButton.ZIndex = self.thumbstickFrame.ZIndex
 	self.thumbstickButton.Visible = true
 	self.thumbstickButton.Active = false
@@ -525,8 +525,8 @@ function DynamicThumbstick:Create(parentFrame: GuiBase2d)
 		self.endImageCenter.BackgroundTransparency = 0
 		self.endImageCenter.BackgroundColor3 = Color3.fromRGB(213, 215, 221)
 		self.endImageCenter.AnchorPoint = Vector2.new(0.5, 0.5)
-		self.endImageCenter.Size = UDim2.new(0.74, 0, 0.74, 0)
-		self.endImageCenter.Position = UDim2.new(0.5, 0, 0.5, 0)
+		self.endImageCenter.Size = UDim2.fromScale(0.74, 0.74)
+		self.endImageCenter.Position = UDim2.fromScale(0.5, 0.5)
 		self.endImageCenter.ZIndex = 10
 		self.endImageCenter.Parent = self.endImage
 
@@ -626,7 +626,7 @@ function DynamicThumbstick:Create(parentFrame: GuiBase2d)
 					1,
 					-outerRingSize * 0.5 - safeInset - thumbstickInsetY
 				)
-				self.startImage.Size = UDim2.new(0, outerRingSize, 0, outerRingSize)
+				self.startImage.Size = UDim2.fromOffset(outerRingSize, outerRingSize)
 			else
 				self.startImage.Position = UDim2.new(
 					0,
@@ -634,15 +634,15 @@ function DynamicThumbstick:Create(parentFrame: GuiBase2d)
 					1,
 					-self.thumbstickRingSize * 2.8 - safeInset
 				)
-				self.startImage.Size = UDim2.new(0, outerRingSize, 0, outerRingSize)
+				self.startImage.Size = UDim2.fromOffset(outerRingSize, outerRingSize)
 			end
 		end
 
 		self.endImage.Position = self.startImage.Position
 		if FFlagUserPlayerScriptsCCLIntegrationD and self.newStyle then
-			self.endImage.Size = UDim2.new(0, self.thumbstickSize * 0.6, 0, self.thumbstickSize * 0.6)
+			self.endImage.Size = UDim2.fromOffset(self.thumbstickSize * 0.6, self.thumbstickSize * 0.6)
 		else
-			self.endImage.Size = UDim2.new(0, self.thumbstickSize * 0.8, 0, self.thumbstickSize * 0.8)
+			self.endImage.Size = UDim2.fromOffset(self.thumbstickSize * 0.8, self.thumbstickSize * 0.8)
 		end
 	end
 
@@ -721,7 +721,7 @@ function DynamicThumbstick:Create(parentFrame: GuiBase2d)
 
 					if not FFlagUserPlayerScriptsCCLIntegrationD or not self.newStyle then
 						TweenService:Create(self.endImage, tweenInfo, {
-							Size = UDim2.new(0, self.thumbstickSize, 0, self.thumbstickSize),
+							Size = UDim2.fromOffset(self.thumbstickSize, self.thumbstickSize),
 							ImageColor3 = Color3.new(0, 0, 0),
 						}):Play()
 					end
@@ -742,7 +742,7 @@ function DynamicThumbstick:Create(parentFrame: GuiBase2d)
 						self.moveTouchStartPosition.Y - self.thumbstickFrame.AbsolutePosition.Y
 					)
 					self.startImage.Visible = true
-					self.startImage.Position = UDim2.new(0, startPosVec2.X, 0, startPosVec2.Y)
+					self.startImage.Position = UDim2.fromOffset(startPosVec2.X, startPosVec2.Y)
 					self.endImage.Visible = true
 					self.endImage.Position = self.startImage.Position
 

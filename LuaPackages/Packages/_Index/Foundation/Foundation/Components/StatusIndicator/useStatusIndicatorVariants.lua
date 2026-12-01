@@ -1,7 +1,5 @@
 local Foundation = script:FindFirstAncestor("Foundation")
 
-local Flags = require(Foundation.Utility.Flags)
-
 local StatusIndicatorSize = require(Foundation.Enums.StatusIndicatorSize)
 type StatusIndicatorSize = StatusIndicatorSize.StatusIndicatorSize
 local StatusIndicatorVariant = require(Foundation.Enums.StatusIndicatorVariant)
@@ -24,6 +22,7 @@ local VariantsContext = require(Foundation.Providers.Style.VariantsContext)
 local devAssert = require(Foundation.Utility.devAssert)
 
 local Constants = require(Foundation.Constants)
+local getStatusIndicatorMaskWidth = require(script.Parent.getStatusIndicatorMaskWidth)
 local getStatusIndicatorSize = require(script.Parent.getStatusIndicatorSize)
 
 type StatusIndicatorVariantProps = {
@@ -44,7 +43,7 @@ function variantsFactory(tokens: Tokens)
 			font = BuilderSansSemiBold,
 			typography = tokens.Typography.LabelSmall,
 		},
-		stroke = if Flags.FoundationStatusIndicatorDesignUpdate then { Thickness = tokens.Stroke.Thicker } else nil,
+		stroke = { Thickness = getStatusIndicatorMaskWidth(tokens) },
 	}
 
 	local variants: { [StatusIndicatorVariant]: VariantProps } = {
@@ -115,9 +114,7 @@ function variantsFactory(tokens: Tokens)
 	local hasValue: { [boolean]: any } = {
 		[true] = {
 			container = {
-				tag = if Flags.FoundationStatusIndicatorDesignUpdate
-					then "row align-x-center align-y-center auto-x padding-xsmall"
-					else "row align-x-center align-y-center size-400-400 auto-x padding-xsmall",
+				tag = "row align-x-center align-y-center auto-x padding-xsmall",
 			},
 		},
 	}
@@ -146,32 +143,29 @@ function variantsFactory(tokens: Tokens)
 	end
 
 	local sizes: { [StatusIndicatorSize]: VariantProps } = {
+		[StatusIndicatorSize.XXSmall] = {
+			container = { size = squareSize(StatusIndicatorSize.XXSmall, false) },
+			ring = { size = squareSize(StatusIndicatorSize.XXSmall, false, 0.5) },
+		},
 		[StatusIndicatorSize.XSmall] = {
 			container = { size = squareSize(StatusIndicatorSize.XSmall, false) },
 			ring = { size = squareSize(StatusIndicatorSize.XSmall, false, 0.5) },
-			stroke = if Flags.FoundationStatusIndicatorDesignUpdate
-				then nil
-				else { Thickness = tokens.Stroke.Standard },
 		},
 		[StatusIndicatorSize.Small] = {
 			container = { size = squareSize(StatusIndicatorSize.Small, false) },
 			ring = { size = squareSize(StatusIndicatorSize.Small, false, 0.5) },
-			stroke = if Flags.FoundationStatusIndicatorDesignUpdate then nil else { Thickness = tokens.Size.Size_50 },
 		},
 		[StatusIndicatorSize.Medium] = {
 			container = { size = squareSize(StatusIndicatorSize.Medium, false) },
 			ring = { size = squareSize(StatusIndicatorSize.Medium, false, 0.5) },
-			stroke = if Flags.FoundationStatusIndicatorDesignUpdate then nil else { Thickness = tokens.Size.Size_50 },
 		},
 		[StatusIndicatorSize.Large] = {
 			container = { size = squareSize(StatusIndicatorSize.Large, false) },
 			ring = { size = squareSize(StatusIndicatorSize.Large, false, 0.5) },
-			stroke = { Thickness = tokens.Stroke.Thicker },
 		},
 		[StatusIndicatorSize.Pictogram] = {
 			container = { size = squareSize(StatusIndicatorSize.Pictogram, false) },
 			ring = { size = squareSize(StatusIndicatorSize.Pictogram, false, 0.5) },
-			stroke = { Thickness = tokens.Stroke.Thicker },
 		},
 	}
 
@@ -184,6 +178,7 @@ function variantsFactory(tokens: Tokens)
 	}
 
 	local numericSizes: { [StatusIndicatorSize]: VariantProps } = {
+		[StatusIndicatorSize.XXSmall] = numericDefault,
 		[StatusIndicatorSize.XSmall] = numericDefault,
 		[StatusIndicatorSize.Small] = numericDefault,
 		[StatusIndicatorSize.Medium] = numericDefault,
@@ -197,7 +192,7 @@ function variantsFactory(tokens: Tokens)
 		hasValue = hasValue,
 		shape = shape,
 		sizes = sizes,
-		numericSizes = if Flags.FoundationStatusIndicatorDesignUpdate then numericSizes else nil :: never,
+		numericSizes = numericSizes,
 	}
 end
 
@@ -234,10 +229,7 @@ return function(
 		props.variants[variant],
 		props.hasValue[hasValue],
 		props.shape[shape],
-		if Flags.FoundationStatusIndicatorDesignUpdate
-			then if hasValue then props.numericSizes[size] else props.sizes[size]
-			elseif not hasValue then props.sizes[size]
-			else {},
+		if hasValue then props.numericSizes[size] else props.sizes[size],
 		commonMask
 	)
 end

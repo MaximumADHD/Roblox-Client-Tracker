@@ -16,12 +16,18 @@ local FFlagShowSwitchServerButton = SharedFlags.FFlagShowSwitchServerButton
 local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 local FFlagEnableSideSheetRobuxWidget = require(script.Parent.Flags.FFlagEnableSideSheetRobuxWidget)
 local FFlagSideSheetCloseOtherWindows = game:DefineFastFlag("SideSheetCloseOtherWindows", false)
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.InExperienceSideSheet).Flags.FFlagKeepSideSheetOpenBesideMenu
 
 local Traversal = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).Traversal
 local FFlagAddTraversalHistory = Traversal.Flags.FFlagAddTraversalHistory
 
-if FFlagSideSheetCloseOtherWindows then
+if FFlagSideSheetCloseOtherWindows or FFlagKeepSideSheetOpenBesideMenu then
 	require(script.closeShopAndAvatarSwitcherOnSideSheet)()
+end
+
+if FFlagKeepSideSheetOpenBesideMenu then
+	require(script.registerCloseWindowBesideSideSheet)()
 end
 
 return {

@@ -15,6 +15,8 @@ local FFlagUseAudioDeviceInputAddedSignal =
 local FFlagUseAudioInstanceAdded = game:GetEngineFeature("AudioInstanceAddedApiEnabled")
 
 local FFlagExpChatDictation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagExpChatDictation
+local FFlagFaeEnablesVoiceDevice = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFaeEnablesVoiceDevice
+	and game:GetEngineFeature("AvatarChatServicePlayerClientFeaturesResolved")
 
 local function log(...)
 	if FFlagDebugLogVoiceDefault then
@@ -49,6 +51,8 @@ if GetFFlagAvatarChatServiceEnabled() then
 	end
 end
 
+-- PlayerClientFeaturesResolved isn't in the engine's Luau type definitions until the engine change ships.
+type AvatarChatServiceWithResolvedEvent = { PlayerClientFeaturesResolved: RBXScriptSignal }
 type AudioDeviceConnections = {
 	onPlayerChanged: RBXScriptConnection,
 }
@@ -169,11 +173,57 @@ local function createAudioDevice(forPlayer: Player)
 	log("Creating device for ", forPlayer.Name)
 end
 
+-- A device can be recreated after a developer destroys it, so the old device's character handler is dropped first.
+local function createDefaultVoiceDevice(forPlayer: Player)
+	local previousCharacterHandler = playerCharacterHandlers[forPlayer]
+	if previousCharacterHandler then
+		previousCharacterHandler:Disconnect()
+	end
+
+	local input = Instance.new("AudioDeviceInput")
+	input.Player = forPlayer
+	input.Parent = forPlayer
+	input.Active = false
+	trackDevice(input)
+
+	if forPlayer.Character then
+		hookupDeviceInputToEmitter(forPlayer.Character, input)
+	end
+
+	playerCharacterHandlers[forPlayer] = forPlayer.CharacterAdded:Connect(function(character)
+		hookupDeviceInputToEmitter(character, input)
+	end)
+	log("Creating device for ", forPlayer.Name)
+end
+
+local function playerHasDevice(player: Player): boolean
+	local devices = playerDevices[player]
+	return devices ~= nil and next(devices) ~= nil
+end
+
 if (VoiceChatService :: any).UseNewAudioApi then
 	log("Using new Audio API, EnableDefaultVoice: ", VoiceChatService.EnableDefaultVoice)
 	if VoiceChatService.EnableDefaultVoice then
 		local players = game:GetService("Players")
-		players.PlayerAdded:Connect(createAudioDevice)
+		local requestDefaultVoiceDevice
+		if FFlagFaeEnablesVoiceDevice then
+			local createDefaultVoiceDeviceRequester =
+				require(CoreGui:WaitForChild("RobloxGui").Modules.Server.createDefaultVoiceDeviceRequester)
+			requestDefaultVoiceDevice = createDefaultVoiceDeviceRequester({
+				isVoiceEnabledAsync = function(player: Player)
+					return VoiceChatService:IsVoiceEnabledForUserIdAsync(player.UserId)
+				end,
+				playerHasDevice = playerHasDevice,
+				isPlayerInGame = function(player: Player)
+					return player.Parent == Players
+				end,
+				createDevice = createDefaultVoiceDevice,
+				log = log,
+			})
+			players.PlayerAdded:Connect(requestDefaultVoiceDevice)
+		else
+			players.PlayerAdded:Connect(createAudioDevice)
+		end
 		players.PlayerRemoving:Connect(function(player)
 			local playerDevice = playerDevices[player]
 			local playerCharacterHandler = playerCharacterHandlers[player]
@@ -185,9 +235,27 @@ if (VoiceChatService :: any).UseNewAudioApi then
 				playerCharacterHandler:Disconnect()
 			end
 		end)
+
+		-- Voice can be enabled mid-session (after FAE), so the device is also requested whenever the server re-resolves
+		-- a player's features. This is connected before the existing players are checked, since that check yields.
+		if FFlagFaeEnablesVoiceDevice then
+			local avatarChatServiceEvents = (AvatarChatService :: unknown) :: AvatarChatServiceWithResolvedEvent
+			avatarChatServiceEvents.PlayerClientFeaturesResolved:Connect(function(player: Player, features: number)
+				local userAudioEnabled = AvatarChatService:IsEnabled(features, Enum.AvatarChatServiceFeature.UserAudio)
+				log("Client features resolved for", player.Name, "UserAudio enabled:", userAudioEnabled)
+				if userAudioEnabled then
+					requestDefaultVoiceDevice(player)
+				end
+			end)
+		end
+
 		-- This is needed for PlaySolo in studio
 		for _, player in players:GetPlayers() do
-			createAudioDevice(player)
+			if FFlagFaeEnablesVoiceDevice then
+				requestDefaultVoiceDevice(player)
+			else
+				createAudioDevice(player)
+			end
 		end
 	end
 

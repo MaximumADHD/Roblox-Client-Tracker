@@ -884,6 +884,14 @@ function VoiceChatServiceManager:GetMicManager()
 	return self.coreVoiceManager and self.coreVoiceManager.micManager or nil
 end
 
+function VoiceChatServiceManager:HasLocalVoiceDevice(): boolean
+	return self.coreVoiceManager:HasLocalVoiceDevice()
+end
+
+function VoiceChatServiceManager:SubscribeToLocalAudioDeviceChanges(callback: () -> ())
+	self.coreVoiceManager:subscribe("OnLocalAudioDeviceChanged", callback)
+end
+
 function VoiceChatServiceManager:GetMutedAnyone()
 	return self.coreVoiceManager:GetMutedAnyone()
 end
@@ -2288,6 +2296,75 @@ function VoiceChatServiceManager:Leave()
 		task.spawn(function()
 			self.coreVoiceManager:PostUserVoiceConnectionStatus(false)
 		end)
+	end
+end
+
+-- What the settings voice toggle should show for the voice state. Nil for the transitional states,
+-- where the toggle keeps showing what it already shows. StateChanged handlers must pass the new
+-- state: the engine fires StateChanged before updating VoiceChatState, so the live property still
+-- holds the previous state there.
+function VoiceChatServiceManager:GetVoiceToggleDisplayState(
+	voiceStateOverride: Enum.VoiceChatState?
+): ("Connected" | "Disconnected")?
+	local VoiceChatState = Enum.VoiceChatState
+	local voiceState = if voiceStateOverride ~= nil
+		then voiceStateOverride
+		elseif self.service then self.service.VoiceChatState
+		else nil
+	if voiceState == VoiceChatState.Joined then
+		return "Connected"
+	elseif
+		voiceState == nil
+		or voiceState == VoiceChatState.Ended
+		or voiceState == VoiceChatState.Failed
+		or voiceState == VoiceChatState.Idle
+	then
+		return "Disconnected"
+	end
+	return nil
+end
+
+-- Acts on the settings toggle's request by comparing it with the live voice state, not the toggle's
+-- previous index, so a request for the state voice is already in (or joining) does nothing.
+function VoiceChatServiceManager:UserToggleVoice(wantConnected: boolean)
+	local VoiceChatState = (Enum :: any).VoiceChatState
+	local voiceState = if self.service then self.service.VoiceChatState else nil
+	if wantConnected then
+		if
+			voiceState == VoiceChatState.Joined
+			or voiceState == VoiceChatState.Joining
+			or voiceState == VoiceChatState.JoiningRetry
+		then
+			return
+		end
+	elseif voiceState == nil or self:VoiceChatEnded() or voiceState == VoiceChatState.Failed then
+		return
+	end
+
+	if FFlagVoiceRewarmTelemetry then
+		local universeId, placeId, playSessionId, voiceSessionId =
+			self:GetConnectDisconnectButtonAnalyticsData(wantConnected)
+		self.Analytics:reportJoinVoiceButtonEventWithVoiceSessionId(
+			"clicked",
+			universeId,
+			placeId,
+			playSessionId,
+			voiceSessionId,
+			self.joinVoiceButtonContext
+		)
+	else
+		self.Analytics:reportJoinVoiceButtonEventWithVoiceSessionId(
+			"clicked",
+			self:GetConnectDisconnectButtonAnalyticsData(wantConnected)
+		)
+	end
+
+	if wantConnected then
+		self.pendingConnectionSource = VoiceConstants.VOICE_CONNECTION_SOURCE.SETTINGS_TOGGLE_ON
+		self:JoinVoice()
+	else
+		self.pendingDisconnectReason = VoiceConstants.VOICE_DISCONNECT_REASON.USER_DISCONNECT
+		self:Leave()
 	end
 end
 

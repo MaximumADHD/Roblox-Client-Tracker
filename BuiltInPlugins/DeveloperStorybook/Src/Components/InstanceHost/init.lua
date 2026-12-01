@@ -1,6 +1,8 @@
 local function makeInstanceHost(Roact)
 	local InstanceHost = Roact.PureComponent:extend("InstanceHost")
 
+	-- This factory binds the class to the story's Roact runtime; it is not a rendered component.
+	-- lute-lint-ignore(noNestedReactDefinitions)
 	function InstanceHost:init()
 		self.ref = Roact.createRef()
 	end
@@ -12,6 +14,8 @@ local function makeInstanceHost(Roact)
 		end)
 	end
 
+	-- The render method must use the same Roact runtime as the class.
+	-- lute-lint-ignore(noNestedReactDefinitions)
 	function InstanceHost:render()
 		return Roact.createElement("Frame", {
 			BackgroundTransparency = 1,

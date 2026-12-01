@@ -10,6 +10,8 @@ local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local React = require(CorePackages.Packages.React)
 local Foundation = require(CorePackages.Packages.Foundation)
 local ReactUtils = require(CorePackages.Packages.ReactUtils)
+local ReactRoblox = require(CorePackages.Packages.ReactRoblox)
+local Signals = require(CorePackages.Packages.Signals)
 local ReactTestingLibrary = require(CorePackages.Packages.Dev.ReactTestingLibrary)
 
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
@@ -77,9 +79,36 @@ jest.mock(CorePackages.Workspace.Packages.AvatarWorkshop, function()
 	}
 end)
 
-local function loadWrapper(workshopEnabled: boolean)
+type Area = {
+	position: Vector2,
+	size: Vector2,
+}
+
+type SideSheetOptions = {
+	keepOpenBesideMenu: boolean,
+	area: Area?,
+}
+
+local getCurrentArea, setCurrentArea = Signals.createSignal(nil :: Area?)
+
+local function loadWrapper(workshopEnabled: boolean, sideSheet: SideSheetOptions?)
 	local AvatarSwitcherChromeWrapper
+	local resolvedSideSheet: SideSheetOptions = sideSheet or { keepOpenBesideMenu = false }
+	setCurrentArea(resolvedSideSheet.area)
 	jest.isolateModules(function()
+		jest.mock(CorePackages.Workspace.Packages.InExperienceSideSheet, function()
+			return {
+				Flags = {
+					FFlagKeepSideSheetOpenBesideMenu = resolvedSideSheet.keepOpenBesideMenu,
+				},
+				getBesideSideSheetWindowArea = function(scope: (Signals.scope | false)?)
+					return getCurrentArea(scope or false)
+				end,
+			}
+		end)
+		jest.mock(CorePackages.Packages.Signals, function()
+			return Signals
+		end)
 		-- The isolated wrapper must share the test's React, or its hooks run against a renderer-less copy.
 		jest.mock(CorePackages.Packages.React, function()
 			return React
@@ -100,7 +129,9 @@ local function loadWrapper(workshopEnabled: boolean)
 	return AvatarSwitcherChromeWrapper
 end
 
--- The wrapper only reads the window's size; requestSize is a no-op so the size stays put.
+local requestSizeMock = jest.fn()
+
+-- The wrapper only reads the window's size; requestSize records the request but leaves the size put.
 local function makeWindowSize(width: number, height: number)
 	return {
 		get = function()
@@ -109,12 +140,14 @@ local function makeWindowSize(width: number, height: number)
 		connect = function()
 			return { disconnect = function() end }
 		end,
-		requestSize = function() end,
+		requestSize = function(_self, requestedWidth: number, requestedHeight: number, ignoreConstraints: boolean?)
+			requestSizeMock(requestedWidth, requestedHeight, ignoreConstraints)
+		end,
 	}
 end
 
-local function renderWrapper(workshopEnabled: boolean, width: number, height: number)
-	local AvatarSwitcherChromeWrapper = loadWrapper(workshopEnabled)
+local function renderWrapper(workshopEnabled: boolean, width: number, height: number, sideSheet: SideSheetOptions?)
+	local AvatarSwitcherChromeWrapper = loadWrapper(workshopEnabled, sideSheet)
 	return ReactTestingLibrary.render(React.createElement(Foundation.FoundationProvider, {
 		colorMode = Foundation.Enums.ColorMode.Dark,
 	}, {
@@ -129,6 +162,8 @@ end
 describe("AvatarSwitcherChromeWrapper", function()
 	beforeEach(function()
 		toggleWindowMock:mockClear()
+		requestSizeMock:mockClear()
+		setCurrentArea(nil)
 		avatarSwitcherContainerRenders = 0
 		avatarWorkshopWindowProps = nil
 		avatarWorkshopRequired = false
@@ -180,6 +215,54 @@ describe("AvatarSwitcherChromeWrapper", function()
 
 			expect(toggleWindowMock).toHaveBeenCalledTimes(1)
 			expect(toggleWindowMock.mock.calls[1][2]).toBe(AVATAR_SWITCHER_ID)
+		end)
+	end)
+
+	describe("beside the side sheet", function()
+		local AREA_BESIDE_SIDE_SHEET = {
+			position = Vector2.new(340, 20),
+			size = Vector2.new(600, 500),
+		}
+
+		it("should size the window to the space beside the sheet", function()
+			renderWrapper(false, 844, 754, {
+				keepOpenBesideMenu = true,
+				area = AREA_BESIDE_SIDE_SHEET,
+			})
+
+			expect(requestSizeMock).toHaveBeenLastCalledWith(600, 500, true)
+		end)
+
+		it("should resize the window when the beside-the-sheet area changes", function()
+			renderWrapper(false, 844, 754, {
+				keepOpenBesideMenu = true,
+				area = AREA_BESIDE_SIDE_SHEET,
+			})
+
+			ReactRoblox.act(function()
+				setCurrentArea({ position = Vector2.new(400, 20), size = Vector2.new(540, 500) })
+			end)
+
+			expect(requestSizeMock).toHaveBeenLastCalledWith(540, 500, true)
+		end)
+
+		it("should not size the window for the sheet when the flag is off", function()
+			renderWrapper(false, 844, 754, {
+				keepOpenBesideMenu = false,
+				area = AREA_BESIDE_SIDE_SHEET,
+			})
+
+			expect(requestSizeMock).never.toHaveBeenCalledWith(600, 500)
+		end)
+
+		it("should size the window for the screen when there is no space beside the sheet", function()
+			renderWrapper(false, 844, 754, {
+				keepOpenBesideMenu = true,
+				area = nil,
+			})
+
+			expect(requestSizeMock).never.toHaveBeenCalledWith(600, 500)
+			expect(requestSizeMock).toHaveBeenCalled()
 		end)
 	end)
 end)

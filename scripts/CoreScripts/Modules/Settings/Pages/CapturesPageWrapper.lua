@@ -8,16 +8,24 @@
 
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
+local LocalizationService = game:GetService("LocalizationService")
 
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local Modules = RobloxGui.Modules 
 
 local RobloxTranslator = require(CorePackages.Workspace.Packages.RobloxTranslator)
+local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
+local LocalizationProvider = require(CorePackages.Workspace.Packages.Localization).LocalizationProvider
 local SettingsPageFactory = require(Modules.Settings.SettingsPageFactory)
 local ChromeEnabled = require(CorePackages.Workspace.Packages.Chrome).Enabled()
 local BuilderIcons = require(CorePackages.Packages.BuilderIcons)
 local migrationLookup = BuilderIcons.Migration['uiblox']
 local Foundation = require(CorePackages.Packages.Foundation)
+local React = require(CorePackages.Packages.React)
+local ReactRoblox = require(CorePackages.Packages.ReactRoblox)
+local SettingsUtils = require(Modules.Settings.Integrations.Utils)
+local GalleryUnavailable = require(Modules.Settings.Components.GalleryUnavailable)
+local CloudPlayTelemetry = require(CorePackages.Workspace.Packages.InExperienceCloudPlay).CloudPlayTelemetry
 
 local GetFFlagFixIGMTabTransitions = require(script.Parent.Parent.Flags.GetFFlagFixIGMTabTransitions)
 local FFlagIGMChangeCapturesToGallery = require(script.Parent.Parent.Flags.FFlagIGMChangeCapturesToGallery)
@@ -61,6 +69,36 @@ if paddingInstance then
 end
 
 local SETTINGS_HUB_PADDING = 20
+
+-- Shows a message explaining why the Gallery can't be used, for when the Captures app can't run, e.g. in Cloud Play
+function this:ShowUnavailable(settingsHub, pageViewClipper: GuiObject)
+	this:SetHub(settingsHub)
+
+	local availableSizeY = pageViewClipper.AbsoluteSize.Y - SETTINGS_HUB_PADDING
+	this.Page.Size = UDim2.new(1, 0, 0, availableSizeY)
+	pageViewClipper:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		availableSizeY = pageViewClipper.AbsoluteSize.Y - SETTINGS_HUB_PADDING
+		this.Page.Size = UDim2.new(1, 0, 0, availableSizeY)
+	end)
+
+	local root = ReactRoblox.createRoot(this.Page)
+	root:render(React.createElement(LocalizationProvider, {
+		localization = Localization.new(LocalizationService.RobloxLocaleId),
+	}, {
+		Foundation = React.createElement(Foundation.FoundationProvider, {
+			colorMode = Foundation.Enums.ColorMode.Dark,
+			device = SettingsUtils.getDeviceType(),
+		}, {
+			GalleryUnavailable = React.createElement(GalleryUnavailable),
+		}),
+	}))
+
+	local display = this.Display
+	function this:Display(...)
+		CloudPlayTelemetry.logUnsupportedFeatureShown("gallery")
+		display(this, ...)
+	end
+end
 
 function this:ConnectHubToApp(settingsHub, pageViewClipper, capturesApp)
 	this:SetHub(settingsHub)

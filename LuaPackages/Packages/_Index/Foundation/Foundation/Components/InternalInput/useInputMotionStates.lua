@@ -39,15 +39,14 @@ local function useInputMotionStates(
 	tokens: Tokens,
 	colorsOrCheckedStyle: (InputColors | ColorStyleValue)?
 ): InputMotionStates
-	local defaultStyle: ColorStyleValue
-	local checkedStyle: ColorStyleValue
-	local labelStyle: ColorStyleValue
 	local colors: InputColors? = colorsOrCheckedStyle :: InputColors?
-	defaultStyle = if colors and colors.backgroundStyle then colors.backgroundStyle else tokens.Color.Content.Default
-	checkedStyle = if colors and colors.checkedStyle
+	local defaultStyle = if colors and colors.backgroundStyle
+		then colors.backgroundStyle
+		else tokens.Color.Content.Default
+	local checkedStyle = if colors and colors.checkedStyle
 		then colors.checkedStyle
 		else tokens.Color.ActionSubEmphasis.Background
-	labelStyle = tokens.Color.Content.Emphasis
+	local labelStyle = tokens.Color.Content.Emphasis
 
 	return {
 		Default = Motion.createState({

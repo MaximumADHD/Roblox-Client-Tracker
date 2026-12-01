@@ -14,6 +14,7 @@ local IconSize = UIBlox.App.ImageSet.Enum.IconSize
 
 local Display = require(CorePackages.Workspace.Packages.Display)
 local getUIScale = Display.GetDisplayStore(false).getUIScale
+local InGameMenuConstants = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants.InGameMenu
 
 local FFlagIncreaseUtilityRowTextSizeConsole = game:DefineFastFlag("IncreaseUtilityRowTextSizeConsole", false)
 local isInExperienceUIVREnabled =
@@ -259,9 +260,9 @@ local IsSmallTouchScreen = viewportSize
 	and (viewportSize.Y < 500 or viewportSize.X < 700)
 local HubPadding = {
 	PaddingTop = UDim.new(0, 0),
-	PaddingLeft = UDim.new(0, 20),
-	PaddingRight = UDim.new(0, 20),
-	PaddingBottom = UDim.new(0, 14),
+	PaddingLeft = UDim.new(0, InGameMenuConstants.HubPaddingX),
+	PaddingRight = UDim.new(0, InGameMenuConstants.HubPaddingX),
+	PaddingBottom = UDim.new(0, InGameMenuConstants.HubPaddingBottom),
 }
 local extraHubBottomPaddingMobile = 12
 local HubPaddingMobile = {

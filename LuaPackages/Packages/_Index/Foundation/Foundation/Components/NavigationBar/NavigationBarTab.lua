@@ -38,6 +38,8 @@ export type NavigationBarItem = {
 export type NavigationBarTabProps = {
 	item: NavigationBarItem,
 	isActive: boolean,
+	hasLabel: boolean,
+	isCapsule: boolean,
 	onActivated: (id: Types.ItemId) -> (),
 	LayoutOrder: number,
 	testId: string,
@@ -86,11 +88,19 @@ local function NavigationBarTab(props: NavigationBarTabProps, ref: React.Ref<Gui
 		testId = props.testId,
 	}, {
 		Content = React.createElement(View, {
-			tag = "col align-x-center gap-xxsmall size-full-0 auto-y",
-			padding = {
-				top = UDim.new(0, tokens.Padding.XXSmall + tokens.Padding.Small),
-				bottom = UDim.new(0, tokens.Padding.XXSmall + tokens.Padding.Small),
+			tag = {
+				["col align-x-center"] = true,
+				["gap-xxsmall size-full-0 auto-y"] = not props.isCapsule,
+				["align-y-center"] = props.isCapsule,
+				["gap-xsmall size-full-1400"] = props.isCapsule and props.hasLabel,
+				["size-full-1200"] = props.isCapsule and not props.hasLabel,
 			},
+			padding = if not props.isCapsule
+				then {
+					top = UDim.new(0, tokens.Padding.XXSmall + tokens.Padding.Small),
+					bottom = UDim.new(0, tokens.Padding.XXSmall + tokens.Padding.Small),
+				}
+				else nil,
 			testId = `{props.testId}--content`,
 		}, {
 			Media = React.createElement(View, {
@@ -107,30 +117,36 @@ local function NavigationBarTab(props: NavigationBarTabProps, ref: React.Ref<Gui
 								max = item.indicator.max or DEFAULT_INDICATOR_MAX,
 								variant = StatusIndicatorVariant.Emphasis,
 								size = StatusIndicatorSize.Small,
-								mask = tokens.Color.Common.NavigationBar,
+								mask = if not props.isCapsule then tokens.Color.Common.NavigationBar else nil,
 								AnchorPoint = Vector2.new(0, 0.5),
-								Position = UDim2.new(1, -tokens.Size.Size_150, 0, tokens.Size.Size_50),
+								Position = if props.isCapsule
+									then UDim2.new(1, -tokens.Size.Size_100, 0, 0)
+									else UDim2.new(1, -tokens.Size.Size_150, 0, tokens.Size.Size_50),
 								ZIndex = 2,
 								testId = `{props.testId}--status`,
 							}
 							else {
 								variant = StatusIndicatorVariant.Emphasis,
 								size = StatusIndicatorSize.Small,
-								mask = tokens.Color.Common.NavigationBar,
+								mask = if not props.isCapsule then tokens.Color.Common.NavigationBar else nil,
 								AnchorPoint = Vector2.new(0.5, 0.5),
-								Position = UDim2.new(1, -tokens.Size.Size_50, 0, tokens.Size.Size_50),
+								Position = if props.isCapsule
+									then UDim2.fromScale(1, 0)
+									else UDim2.new(1, -tokens.Size.Size_50, 0, tokens.Size.Size_50),
 								ZIndex = 2,
 								testId = `{props.testId}--status`,
 							}
 					)
 					else nil,
 			}),
-			Label = React.createElement(Text, {
-				LayoutOrder = 2,
-				Text = item.text,
-				tag = "size-full-0 auto-y text-caption-small text-align-x-center text-truncate-end content-emphasis",
-				testId = `{props.testId}--label`,
-			}),
+			Label = if props.hasLabel
+				then React.createElement(Text, {
+					LayoutOrder = 2,
+					Text = item.text,
+					tag = "size-full-0 auto-y text-caption-small text-align-x-center text-truncate-end content-emphasis",
+					testId = `{props.testId}--label`,
+				})
+				else nil,
 		}),
 	})
 end

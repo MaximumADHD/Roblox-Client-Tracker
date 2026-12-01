@@ -33,7 +33,6 @@ local GuiService = game:GetService("GuiService")
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
 local FlagUtil = CommonUtils.get("FlagUtil")
 
-local FFlagUserRaycastUpdateAPI = FlagUtil.getUserFlag("UserRaycastUpdateAPI2")
 local FFlagUserPSIASClickToMoveRelaxTeleport = FlagUtil.getUserFlag("UserPSIASClickToMoveRelaxTeleport")
 local FFlagUserPlayerScriptsRefactor2 = FlagUtil.getUserFlag("UserPlayerScriptsRefactor2")
 local FFlagUserDoubleJumpButtonFix = FlagUtil.getUserFlag("UserDoubleJumpButtonFix")
@@ -62,43 +61,6 @@ local ALMOST_ZERO = 0.000001
 
 local raycastParams = RaycastParams.new()
 raycastParams.FilterType = Enum.RaycastFilterType.Exclude
-
---------------------------UTIL LIBRARY-------------------------------
-local Utility = {}
-if not FFlagUserRaycastUpdateAPI then
-	do
-		local function FindCharacterAncestor(part)
-			if part then
-				local humanoid = part:FindFirstChildOfClass("Humanoid")
-				if humanoid then
-					return part, humanoid
-				else
-					return FindCharacterAncestor(part.Parent)
-				end
-			end
-		end
-		Utility.FindCharacterAncestor = FindCharacterAncestor
-
-		local function Raycast(ray, ignoreNonCollidable: boolean, ignoreList: { Model })
-			ignoreList = ignoreList or {}
-			local hitPart, hitPos, hitNorm, hitMat = Workspace:FindPartOnRayWithIgnoreList(ray, ignoreList)
-			if hitPart then
-				if ignoreNonCollidable and hitPart.CanCollide == false then
-					-- We always include character parts so a user can click on another character
-					-- to walk to them.
-					local _, humanoid = FindCharacterAncestor(hitPart)
-					if humanoid == nil then
-						table.insert(ignoreList, hitPart)
-						return Raycast(ray, ignoreNonCollidable, ignoreList)
-					end
-				end
-				return hitPart, hitPos, hitNorm, hitMat
-			end
-			return nil, nil
-		end
-		Utility.Raycast = Raycast
-	end
-end
 
 local humanoidCache = {}
 local function findPlayerHumanoid(player: Player)
@@ -654,7 +616,7 @@ local function Pather(endPoint, surfaceNormal, overrideUseDirectPath: boolean?)
 			this.CurrentHumanoidVelocity = this.Humanoid.RootPart.Velocity
 
 			-- Connect to events
-			this.SeatedConn = this.Humanoid.Seated:Connect(function(isSeated, seat)
+			this.SeatedConn = this.Humanoid.Seated:Connect(function(_isSeated, _seat)
 				this:OnPathInterrupted()
 			end)
 			this.DiedConn = this.Humanoid.Died:Connect(function()
@@ -689,19 +651,11 @@ local function Pather(endPoint, surfaceNormal, overrideUseDirectPath: boolean?)
 
 	--We always raycast to the ground in the case that the user clicked a wall.
 	local offsetPoint = this.TargetPoint + this.TargetSurfaceNormal * 1.5
-	if FFlagUserRaycastUpdateAPI then
-		raycastParams.FilterDescendantsInstances = getIgnoreList()
-		local raycastResult = Workspace:Raycast(offsetPoint, -Vector3.yAxis * 50, raycastParams)
+	raycastParams.FilterDescendantsInstances = getIgnoreList()
+	local raycastResult = Workspace:Raycast(offsetPoint, -Vector3.yAxis * 50, raycastParams)
 
-		if raycastResult then
-			this.TargetPoint = raycastResult.Position
-		end
-	else
-		local ray = Ray.new(offsetPoint, Vector3.new(0, -1, 0) * 50)
-		local newHitPart, newHitPos = Workspace:FindPartOnRayWithIgnoreList(ray, getIgnoreList())
-		if newHitPart then
-			this.TargetPoint = newHitPos
-		end
+	if raycastResult then
+		this.TargetPoint = raycastResult.Position
 	end
 	this:ComputePath()
 
@@ -751,7 +705,7 @@ end
 local ClickToMove = {}
 ClickToMove.__index = ClickToMove
 
-function ClickToMove.new(data)
+function ClickToMove.new()
 	local self = setmetatable({}, ClickToMove)
 
 	-- PC simulation
@@ -858,76 +812,52 @@ function ClickToMove:OnTap(tapPositions: { Vector3 }, goToPoint: Vector3?)
 		if camera then
 			local unitRay = camera:ScreenPointToRay(tapPositions[1].X, tapPositions[1].Y)
 
-			if FFlagUserRaycastUpdateAPI then
-				local humanoidResult, characterResult, raycastResult
-				local ignoreList = getIgnoreList() or {}
-				repeat
-					local encounteredCollider = true
-					raycastParams.FilterDescendantsInstances = ignoreList
-					raycastResult = Workspace:Raycast(unitRay.Origin, unitRay.Direction * 1000, raycastParams)
+			local humanoidResult, characterResult, raycastResult
+			local ignoreList = getIgnoreList() or {}
+			repeat
+				local encounteredCollider = true
+				raycastParams.FilterDescendantsInstances = ignoreList
+				raycastResult = Workspace:Raycast(unitRay.Origin, unitRay.Direction * 1000, raycastParams)
 
-					if raycastResult then
-						local instance = raycastResult.Instance
-						if not instance.CanCollide then
-							repeat
-								humanoidResult = instance:FindFirstChildOfClass("Humanoid")
+				if raycastResult then
+					local instance = raycastResult.Instance
+					if not instance.CanCollide then
+						repeat
+							humanoidResult = instance:FindFirstChildOfClass("Humanoid")
 
-								characterResult = instance
-								instance = instance.Parent
-							until humanoidResult or not instance
+							characterResult = instance
+							instance = instance.Parent
+						until humanoidResult or not instance
 
-							if not humanoidResult and instance then
-								characterResult = nil
-								encounteredCollider = false
+						if not humanoidResult and instance then
+							characterResult = nil
+							encounteredCollider = false
 
-								table.insert(ignoreList, instance)
-							end
+							table.insert(ignoreList, instance)
 						end
 					end
-				until encounteredCollider
+				end
+			until encounteredCollider
 
-				if not raycastResult or not character then
-					return
-				end
+			if not raycastResult or not character then
+				return
+			end
 
-				local position = raycastResult.Position
-				if goToPoint then
-					position = goToPoint
-					characterResult = nil
-				end
-				-- Clean up current path
-				self:CleanupPath()
-				local thisPather = Pather(position, raycastResult.Normal)
-				if thisPather:IsValidPath() then
-					self:HandleMoveTo(thisPather, position, characterResult, character)
-				else
-					-- Clean up
-					thisPather:Cleanup()
-					-- Feedback here for when we don't have a good path
-					self:ShowPathFailedFeedback(position)
-				end
+			local position = raycastResult.Position
+			if goToPoint then
+				position = goToPoint
+				characterResult = nil
+			end
+			-- Clean up current path
+			self:CleanupPath()
+			local thisPather = Pather(position, raycastResult.Normal)
+			if thisPather:IsValidPath() then
+				self:HandleMoveTo(thisPather, position, characterResult, character)
 			else
-				local ray = Ray.new(unitRay.Origin, unitRay.Direction * 1000)
-				local hitPart, hitPt, hitNormal = Utility.Raycast(ray, true, getIgnoreList())
-
-				local hitChar, hitHumanoid = Utility.FindCharacterAncestor(hitPart)
-				if goToPoint then
-					hitPt = goToPoint
-					hitChar = nil
-				end
-				if hitPt and character then
-					-- Clean up current path
-					self:CleanupPath()
-					local thisPather = Pather(hitPt, hitNormal)
-					if thisPather:IsValidPath() then
-						self:HandleMoveTo(thisPather, hitPt, hitChar, character)
-					else
-						-- Clean up
-						thisPather:Cleanup()
-						-- Feedback here for when we don't have a good path
-						self:ShowPathFailedFeedback(hitPt)
-					end
-				end
+				-- Clean up
+				thisPather:Cleanup()
+				-- Feedback here for when we don't have a good path
+				self:ShowPathFailedFeedback(position)
 			end
 		end
 	elseif #tapPositions >= 2 then

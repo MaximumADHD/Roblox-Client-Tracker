@@ -122,7 +122,7 @@ function AbilitiesOverflowMenu:CreateOverflowScrollButton(direction: ScrollDirec
 		local numOverflowButtons = InputSlots.GetNumOverflowSlots()
 		local overflowRowSpan = numOverflowButtons * overflowButtonWidth + (numOverflowButtons + 1) * spacing
 
-		button.Size = UDim2.new(0, buttonWidth, 0, buttonHeight)
+		button.Size = UDim2.fromOffset(buttonWidth, buttonHeight)
 		if direction == "previous" then
 			-- Away-from-edge button: sits left of the overflow row on landscape, or below on portrait
 			if isPortrait then
@@ -230,7 +230,7 @@ function AbilitiesOverflowMenu:EnsureSelectionRing()
 	ring.Name = "SelectionRing"
 	ring.BackgroundTransparency = 1
 	ring.Size = UDim2.new(1, 8, 1, 8)
-	ring.Position = UDim2.new(0, -4, 0, -4)
+	ring.Position = UDim2.fromOffset(-4, -4)
 
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(1, 0)

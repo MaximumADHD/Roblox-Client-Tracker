@@ -13,9 +13,9 @@ local View = require(Components.View)
 local getStateLayerStyle = require(Components.Interactable.getStateLayerStyle)
 local useSliderDirectionalInput = require(Components.InternalSlider.useSliderDirectionalInput)
 
+local Flags = require(Foundation.Utility.Flags)
 local devAssert = require(Foundation.Utility.devAssert)
 local getBindableValue = require(Foundation.Utility.getBindableValue)
-local getDisabledStyle = require(Foundation.Utility.getDisabledStyle)
 local mapBindable = require(Foundation.Utility.mapBindable)
 local useLastInputMode = require(Foundation.Utility.Input.useLastInputMode)
 local usePlugin = require(Foundation.Providers.Plugin.usePlugin)
@@ -42,6 +42,8 @@ local calculateInputSliderValue = require(script.Parent.calculateInputSliderValu
 local formatInputSliderValue = require(script.Parent.formatInputSliderValue)
 local snapInputSliderValue = require(script.Parent.snapInputSliderValue)
 local useInputSliderFill = require(script.Parent.useInputSliderFill)
+local useInputSliderVariants = require(script.Parent.useInputSliderVariants)
+local useTypedValueSteps = require(script.Parent.useTypedValueSteps)
 type Tokens = Tokens.Tokens
 
 type Bindable<T> = Types.Bindable<T>
@@ -52,7 +54,7 @@ local SCRUB_THRESHOLD = 3
 -- unfilled scrub, so the default sensitivity maps to one increment every 4 pixels.
 local INCREMENTS_PER_PIXEL = 0.25
 local DEFAULT_SENSITIVITY = 1
--- Gamepad steps without a `step` prop move by this amount, matching scrub increments.
+-- Gamepad and arrow-key steps without a `step` prop move by this amount, matching scrub increments.
 local DEFAULT_GAMEPAD_STEP = 1
 
 -- System cursors are only reachable through the plugin mouse.
@@ -70,11 +72,11 @@ export type InputSliderProps = {
 	label: string?,
 	-- Current value. Displayed and filled clamped to `range`.
 	value: Bindable<number>,
-	-- Called with each new value. `reason` is `Drag` while scrubbing, `Keyboard` for gamepad steps and typed values committed with Enter, and `FocusLost` for typed values committed on blur. Cancelling a gamepad adjustment calls it with the starting value. Cancelling a typed edit, with Escape or by disabling the field, does not call it.
+	-- Called with each new value. `reason` is `Drag` while scrubbing, `Keyboard` for gamepad steps, Up and Down steps while typing, and typed values committed with Enter, and `FocusLost` for typed values committed on blur. Cancelling a gamepad adjustment calls it with the starting value. Cancelling a typed edit, with Escape or by disabling the field, does not call it.
 	onValueChanged: (newValue: number, reason: OnChangeCallbackReason) -> (),
 	-- Minimum and maximum value. Scrubbing, stepping, and typed values are clamped to it, and the fill spans it.
 	range: NumberRange,
-	-- Spacing of the grid `range.Min + n * step` that scrubbed, stepped, and typed values snap to, with `range.Max` also reachable. Each scrub increment and gamepad step moves one grid step. Omit to scrub and step by 1 without snapping. Must be positive; zero or less fails an assert in development and behaves as if omitted.
+	-- Spacing of the grid `range.Min + n * step` that scrubbed, stepped, and typed values snap to, with `range.Max` also reachable. Each scrub increment, gamepad step, and Up or Down press while typing moves one grid step. Omit to scrub and step by 1 without snapping. Must be positive; zero or less fails an assert in development and behaves as if omitted.
 	step: number?,
 	-- Scrub speed multiplier, independent of `step`. Defaults to 1, one increment every 4 pixels. Values above 1 scrub faster and values below 1 give finer control, so 2 doubles the speed and 0.5 halves it. Must be positive; zero or less fails an assert in development and falls back to 1.
 	sensitivity: number?,
@@ -155,16 +157,6 @@ local function getFieldStateLayerStyle(
 	return nil
 end
 
-local function getContentStyles(
-	tokens: Tokens,
-	isActive: boolean,
-	isDisabled: boolean
-): (Types.ColorStyleValue, Types.ColorStyleValue)
-	local valueColor = if isActive then tokens.Color.Content.Emphasis else tokens.Color.Content.Default
-	local suffixColor = if isActive then tokens.Color.Content.Default else tokens.Color.Content.Muted
-	return getDisabledStyle(valueColor, isDisabled), getDisabledStyle(suffixColor, isDisabled)
-end
-
 local function resolveSensitivity(sensitivity: number): number
 	local isValid = sensitivity > 0
 	devAssert(isValid, `InputSlider: sensitivity must be positive, got {sensitivity}.`)
@@ -180,6 +172,7 @@ local function resolveStep(step: number?): number?
 	return if isValid then step else nil
 end
 
+-- selene: allow(high_cyclomatic_complexity) -- remove this when FoundationInputSliderTypedValueSteps is cleaned up
 local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<GuiObject>?)
 	local props = withDefaults(inputSliderProps, defaultProps)
 	local tokens = useTokens()
@@ -380,6 +373,19 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 		end
 	end, {})
 
+	if Flags.FoundationInputSliderTypedValueSteps then
+		useTypedValueSteps({
+			isTyping = isFocused,
+			isDisabled = isDisabled,
+			textBoxRef = textBoxRef,
+			step = step,
+			defaultStep = DEFAULT_GAMEPAD_STEP,
+			range = range,
+			getValue = getValue,
+			changeValue = changeValue,
+		})
+	end
+
 	local startCapture = React.useCallback(function()
 		captureStartValueRef.current = getValue()
 		setIsCaptured(true)
@@ -470,7 +476,14 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 		end
 	end, { plugin, showsResizeCursor } :: { unknown })
 
-	local fill = useInputSliderFill(props.value, range, isDisabled, shouldAnimateFillRef)
+	local variantProps = useInputSliderVariants(tokens, isActive, isDisabled)
+	local fill = useInputSliderFill(
+		props.value,
+		range,
+		variantProps.fill.filledStyle,
+		variantProps.fill.unfilledStyle,
+		shouldAnimateFillRef
+	)
 
 	local displayText = React.useMemo(function(): Bindable<string>
 		if isFocused then
@@ -481,13 +494,12 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 		end)
 	end, { isFocused, typedText, props.value, range } :: { unknown })
 
-	local valueStyle, suffixStyle = getContentStyles(tokens, isActive, isDisabled)
 	local stateLayerStyle = if isDisabled
 			or isFocused
 			or isCaptured
 		then nil
 		else getFieldStateLayerStyle(tokens, fieldState, isScrubbing)
-	local textBoxTag = useStyleTags("text-body-small text-align-x-left text-align-y-center gui-object-defaults")
+	local textBoxTag = useStyleTags(variantProps.textBox.tag)
 
 	-- The engine makes any parent of a UIDragDetector a selection target, and A or Enter on a
 	-- selected field would start a selection-mode drag that ends by entering typing. An active
@@ -506,7 +518,7 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 		View,
 		withCommonProps(props, {
 			Size = UDim2.new(props.width or UDim.new(1, 0), UDim.new()),
-			tag = "col gap-small auto-y",
+			tag = variantProps.container.tag,
 			selectionGroup = if isCaptured then CAPTURED_SELECTION_GROUP else nil,
 			ref = ref,
 		}),
@@ -534,22 +546,10 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 				})
 				else nil,
 			Field = React.createElement(View, {
-				tag = {
-					["size-full-600 radius-small"] = true,
-					["stroke-standard stroke-position-inner stroke-system-emphasis"] = isActive,
-				},
+				tag = variantProps.field.tag,
 				stateLayer = { affordance = StateLayerAffordance.None },
-				backgroundStyle = {
-					--selene: allow(roblox_internal_custom_color)
-					Color3 = Color3.new(1, 1, 1),
-					-- a value of 0 causes styling to override
-					Transparency = 0.001,
-				},
-				cursor = {
-					radius = UDim.new(0, tokens.Radius.Small),
-					offset = tokens.Stroke.Thick,
-					borderWidth = tokens.Stroke.Thick,
-				},
+				backgroundStyle = variantProps.field.backgroundStyle,
+				cursor = variantProps.field.cursor,
 				onStateChanged = setFieldState,
 				onActivated = onFieldActivated,
 				isDisabled = isDisabled,
@@ -587,8 +587,8 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 						Selectable = false,
 						AutomaticSize = Enum.AutomaticSize.X,
 						Size = UDim2.fromScale(0, 1),
-						TextColor3 = valueStyle.Color3,
-						TextTransparency = valueStyle.Transparency,
+						TextColor3 = variantProps.textBox.TextColor3,
+						TextTransparency = variantProps.textBox.TextTransparency,
 						LayoutOrder = 1,
 						ref = textBoxRef,
 						[React.Tag] = `{textBoxTag} data-testid={props.testId}--textbox` :: any,
@@ -599,8 +599,8 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 					Suffix = if props.suffix
 						then React.createElement(Text, {
 							Text = props.suffix,
-							tag = "auto-xy text-body-small",
-							textStyle = suffixStyle,
+							tag = variantProps.suffix.tag,
+							textStyle = variantProps.suffix.textStyle,
 							LayoutOrder = 2,
 							testId = `{props.testId}--suffix`,
 						})

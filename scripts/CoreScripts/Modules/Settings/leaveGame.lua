@@ -19,6 +19,8 @@ local EngineFeatureRbxAnalyticsServiceExposePlaySessionId = game:GetEngineFeatur
 local isExitModalRemoved = require(RobloxGui.Modules.Settings.Flags.isExitModalRemoved)
 local FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry =
 	require(CorePackages.Workspace.Packages.VoiceChatCore).Flags.GetFFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry()
+local FFlagLeaveGameButtonKeepsFocusWhileLeaving =
+	require(RobloxGui.Modules.Settings.Flags.FFlagLeaveGameButtonKeepsFocusWhileLeaving)
 
 ----------- UTILITIES --------------
 local PerfUtils = require(RobloxGui.Modules.Common.PerfUtils)
@@ -50,6 +52,8 @@ export type LeaveGameProps = {
     telemetryContext: string?,
     -- Leaves through ExperienceService so the app can read the reason once the experience is gone.
     leaveReason: string?,
+    -- Keeps the activated button selected. Set it only when the caller blocks repeated activation itself.
+    keepSelection: boolean?,
 }
 
 local leaveGame = function(publishSurveyMessage: boolean, props: LeaveGameProps?)
@@ -67,7 +71,9 @@ local leaveGame = function(publishSurveyMessage: boolean, props: LeaveGameProps?
         memoryTracker:destroy()
     end
 
-    GuiService.SelectedCoreObject = nil -- deselects the button and prevents spamming the popup to save in studio when using gamepad
+    if not (FFlagLeaveGameButtonKeepsFocusWhileLeaving and props and props.keepSelection) then
+        GuiService.SelectedCoreObject = nil -- deselects the button and prevents spamming the popup to save in studio when using gamepad
+    end
 
 	local playsessionid = ""
 	if EngineFeatureRbxAnalyticsServiceExposePlaySessionId then

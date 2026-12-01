@@ -30,6 +30,7 @@ local SignalsReact = require(CorePackages.Packages.SignalsReact)
 
 -- Flags
 local FFlagRefactorHelpPage = HelpPage.Flags.FFlagRefactorHelpPage
+local FFlagHelpPageGamepadScroll = HelpPage.Flags.FFlagHelpPageGamepadScroll
 local FFlagRenameHelpToControls = require(CorePackages.Workspace.Packages.SharedFlags).FFlagRenameHelpToControls
 
 local Integrations = nil
@@ -44,33 +45,35 @@ end
 local tree: ReactRoblox.RootType? = nil
 local getDisplayed, setDisplayed = Signals.createSignal(false)
 
-local HelpConditionalView = function()
-			local displayed = SignalsReact.useSignalState(getDisplayed)
+local HelpConditionalView = function(props: { scrollingFrame: ScrollingFrame? })
+	local displayed = SignalsReact.useSignalState(getDisplayed)
 
-            local Child = if displayed then React.createElement(FoundationProvider, {
-					colorMode = Foundation.Enums.ColorMode.Dark,
-					device = Utils.getDeviceType(),
-				}, {
-					Child = React.createElement(LocalizationProvider, {
-						localization = locales,
-					}, {
-                    Root = React.createElement(HelpReactView)
-				})
-            }) else nil
+	local Child = if displayed then React.createElement(FoundationProvider, {
+			colorMode = Foundation.Enums.ColorMode.Dark,
+			device = Utils.getDeviceType(),
+		}, {
+			Child = React.createElement(LocalizationProvider, {
+				localization = locales,
+			}, {
+				Root = React.createElement(HelpReactView, if FFlagHelpPageGamepadScroll
+					then { scrollingFrame = props.scrollingFrame }
+					else nil)
+		})
+	}) else nil
 
-			return Child
-		end
+	return Child
+end
 
-	local function createReactTree(page: Instance)
-		if tree then
-			return
-		end
-
-		tree = ReactRoblox.createRoot(page)
-		if tree then
-			tree:render(React.createElement(HelpConditionalView))
-		end
+local function createReactTree(page: Instance, scrollingFrame: ScrollingFrame?)
+	if tree then
+		return
 	end
+
+	tree = ReactRoblox.createRoot(page)
+	if tree then
+		tree:render(React.createElement(HelpConditionalView, { scrollingFrame = scrollingFrame }))
+	end
+end
 
 local function createHelpPage()
 	local HelpPage = SettingsPageFactory:CreateNewPage()
@@ -93,7 +96,9 @@ local function createHelpPage()
 
 
 	HelpPage.Displayed.Event:Connect(function()
-		createReactTree(HelpPage.Page)
+		createReactTree(HelpPage.Page, if FFlagHelpPageGamepadScroll
+			then HelpPage.Page:FindFirstAncestorWhichIsA("ScrollingFrame")
+			else nil)
 		setDisplayed(true)
 
 		if HelpPage.HubRef.VersionContainer then

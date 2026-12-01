@@ -52,6 +52,8 @@ export type BaseMenuProps<Item = BaseMenuItem> = {
 	radius: Radius?,
 	-- Ref to the scrolling frame when the menu is scrollable (`maxHeight` set).
 	scrollingFrameRef: React.Ref<ScrollingFrame>?,
+	-- Closes submenus while false. Omit for menus that stay visible.
+	isOpen: boolean?,
 } & Types.CommonProps
 
 local defaultProps = {
@@ -87,6 +89,16 @@ local function BaseMenu(baseMenuProps: BaseMenuProps, ref: React.Ref<GuiObject>?
 	local setHasLeading = React.useCallback(function()
 		internalSetHasLeading(true)
 	end, {})
+
+	if Flags.FoundationPopoverPluginSettleRenders then
+		-- Kept menus must clear submenu state so old submenus do not return on reopen.
+		local hasOpenSubmenu = #submenuHover.openPath > 0
+		React.useEffect(function()
+			if props.isOpen == false and hasOpenSubmenu then
+				submenuHover.reset()
+			end
+		end, { props.isOpen, hasOpenSubmenu, submenuHover.reset } :: { unknown })
+	end
 
 	-- If the width is provided use it as the minimal width, the user knows better.
 	local minWidth = React.useMemo(function()

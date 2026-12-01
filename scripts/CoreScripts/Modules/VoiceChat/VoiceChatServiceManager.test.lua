@@ -46,6 +46,8 @@ local FFlagProactiveVoiceRestrictionsUFR =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagProactiveVoiceRestrictionsUFR
 local FFlagReactiveVoiceRestrictionsUFR =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagReactiveVoiceRestrictionsUFR
+local FFlagMicIndicatorRequiresVoiceDevice =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagMicIndicatorRequiresVoiceDevice
 local voiceInterventionReceivedSignal =
 	require(CorePackages.Workspace.Packages.InterventionShared).Signals.voiceInterventionReceivedSignal
 
@@ -1676,6 +1678,27 @@ local function trackLocalVoiceDevice(sentValues)
 	return device
 end
 
+local localVoiceDevices: { AudioDeviceInput } = {}
+
+afterEach(function()
+	for _, device in localVoiceDevices do
+		VoiceChatServiceManager.coreVoiceManager:onInstanceRemove(device)
+		device:Destroy()
+	end
+	table.clear(localVoiceDevices)
+end)
+
+-- With FFlagMicIndicatorRequiresVoiceDevice the voice consumer waits for the local player's default voice device,
+-- which the server parents under the player after they join.
+local function addLocalVoiceDevice()
+	local localPlayer = game:GetService("Players").LocalPlayer
+	local device = Instance.new("AudioDeviceInput")
+	device.Player = localPlayer
+	device.Parent = localPlayer
+	VoiceChatServiceManager.coreVoiceManager:_onAudioDeviceInputAdded(device)
+	table.insert(localVoiceDevices, device)
+end
+
 if registryEnabled then
 	describe("voice_chat mic consumer across a voice rejoin", function()
 		local VoiceChatState = (Enum :: any).VoiceChatState
@@ -1684,6 +1707,10 @@ if registryEnabled then
 			VoiceChatServiceStub:changeState(VoiceChatState.Joined, VoiceChatState.Ended)
 			VoiceChatServiceStub:changeState(VoiceChatState.Ended, VoiceChatState.Joining)
 			VoiceChatServiceStub:changeState(VoiceChatState.Joining, VoiceChatState.Joined)
+		end
+
+		if FFlagMicIndicatorRequiresVoiceDevice then
+			beforeEach(addLocalVoiceDevice)
 		end
 
 		it("unregisters the voice_chat consumer when voice ends", function()
@@ -1840,6 +1867,8 @@ local function setUpFreshRewarmManager(flags: { [string]: boolean })
 		-- The reset drops the UIBlox instance the suite's setup file initialized.
 		require(CorePackages.Packages.UIBlox).init(require(CorePackages.Workspace.Packages.RobloxAppUIBloxConfig))
 		FreshVoiceChatServiceManagerKlass = require(script.Parent.VoiceChatServiceManager)
+		-- createManager stubs this on the shared class table, so keep the real one for tests that need it.
+		context.realVoiceChatEnded = FreshVoiceChatServiceManagerKlass.VoiceChatEnded
 		FreshCoreVoiceManagerKlass = require(CorePackages.Workspace.Packages.VoiceChatCore).CoreVoiceManager
 	end)
 
@@ -1882,6 +1911,7 @@ local function setUpFreshRewarmManager(flags: { [string]: boolean })
 			reportConnectDisconnectEvents = jest.fn(),
 			reportVoiceConnected = jest.fn(),
 			reportVoiceDisconnected = jest.fn(),
+			reportJoinVoiceButtonEventWithVoiceSessionId = jest.fn(),
 		}
 		-- Isolate the rewarm check: every other ShouldShowJoinVoice / JoinVoice branch is off.
 		manager.EligibleForFaeUpsell = stub(false)
@@ -2041,6 +2071,9 @@ then
 			end
 			sentValues = {}
 			device = trackLocalVoiceDevice(sentValues)
+			if FFlagMicIndicatorRequiresVoiceDevice then
+				addLocalVoiceDevice()
+			end
 			VoiceChatServiceStub:changeState(VoiceChatState.Joining, VoiceChatState.Joined)
 			muteChangedValues = {}
 			muteChangedConnection = VoiceChatServiceManager.muteChanged.Event:Connect(function(muted)
@@ -2269,6 +2302,200 @@ describe("VoiceChatServiceManager connect and disconnect Grafana metrics", funct
 
 					expect(manager.Analytics.reportVoiceConnected).never.toHaveBeenCalled()
 					expect(manager.Analytics.reportVoiceDisconnected).never.toHaveBeenCalled()
+				end)
+			end
+		end)
+	end
+end)
+
+describe("VoiceChatServiceManager settings voice toggle", function()
+	local context = setUpFreshRewarmManager({})
+	local VoiceChatState = (Enum :: any).VoiceChatState
+	local VOICE_CONNECTION_SOURCE = VoiceChatConstants.VOICE_CONNECTION_SOURCE
+	local VOICE_DISCONNECT_REASON = VoiceChatConstants.VOICE_DISCONNECT_REASON
+
+	-- Records the pending connection source/disconnect reason at the moment JoinVoice or Leave runs, since both are
+	-- consumed (cleared) by the analytics those calls trigger.
+	local function createToggleManager(voiceState)
+		local manager = context.createManager(nil)
+		manager.VoiceChatEnded = context.realVoiceChatEnded
+		manager.service = if voiceState then { VoiceChatState = voiceState } else nil
+		manager.GetConnectDisconnectButtonAnalyticsData = function()
+			return 1, 2, "playSessionId", "voiceSessionId"
+		end
+		local calls = {}
+		manager.JoinVoice = jest.fn(function(self)
+			calls.joinSource = self.pendingConnectionSource
+		end)
+		manager.Leave = jest.fn(function(self)
+			calls.leaveReason = self.pendingDisconnectReason
+		end)
+		return manager, calls
+	end
+
+	afterEach(function()
+		context.manager.pendingConnectionSource = nil
+		context.manager.pendingDisconnectReason = nil
+	end)
+
+	describe("WHEN asked to connect", function()
+		for _, stateName in { "Joined", "Joining", "JoiningRetry" } do
+			it("SHOULD NOT join or report a click WHEN voice is " .. stateName, function()
+				local manager = createToggleManager(VoiceChatState[stateName])
+
+				manager:UserToggleVoice(true)
+
+				expect(manager.JoinVoice).never.toHaveBeenCalled()
+				expect(manager.Analytics.reportJoinVoiceButtonEventWithVoiceSessionId).never.toHaveBeenCalled()
+			end)
+		end
+
+		for _, stateName in { "Ended", "Idle", "Failed", "Leaving" } do
+			it("SHOULD join with the settings toggle source WHEN voice is " .. stateName, function()
+				local manager, calls = createToggleManager(VoiceChatState[stateName])
+
+				manager:UserToggleVoice(true)
+
+				expect(manager.JoinVoice).toHaveBeenCalledTimes(1)
+				expect(calls.joinSource).toBe(VOICE_CONNECTION_SOURCE.SETTINGS_TOGGLE_ON)
+			end)
+		end
+
+		it("SHOULD join WHEN voice has not been initialized", function()
+			local manager = createToggleManager(nil)
+
+			manager:UserToggleVoice(true)
+
+			expect(manager.JoinVoice).toHaveBeenCalledTimes(1)
+		end)
+
+		it("SHOULD report the settings toggle click WHEN it joins", function()
+			local manager = createToggleManager(VoiceChatState.Ended)
+
+			manager:UserToggleVoice(true)
+
+			expect(manager.Analytics.reportJoinVoiceButtonEventWithVoiceSessionId).toHaveBeenCalledTimes(1)
+			expect(manager.Analytics.reportJoinVoiceButtonEventWithVoiceSessionId.mock.calls[1][2]).toBe("clicked")
+		end)
+	end)
+
+	describe("WHEN asked to disconnect", function()
+		for _, stateName in { "Ended", "Failed" } do
+			it("SHOULD NOT leave or report a click WHEN voice is " .. stateName, function()
+				local manager = createToggleManager(VoiceChatState[stateName])
+
+				manager:UserToggleVoice(false)
+
+				expect(manager.Leave).never.toHaveBeenCalled()
+				expect(manager.Analytics.reportJoinVoiceButtonEventWithVoiceSessionId).never.toHaveBeenCalled()
+			end)
+		end
+
+		it("SHOULD NOT leave WHEN voice has not been initialized", function()
+			local manager = createToggleManager(nil)
+
+			manager:UserToggleVoice(false)
+
+			expect(manager.Leave).never.toHaveBeenCalled()
+		end)
+
+		for _, stateName in { "Joined", "Joining", "JoiningRetry", "Leaving" } do
+			it("SHOULD leave as a settings toggle user disconnect WHEN voice is " .. stateName, function()
+				local manager, calls = createToggleManager(VoiceChatState[stateName])
+
+				manager:UserToggleVoice(false)
+
+				expect(manager.Leave).toHaveBeenCalledTimes(1)
+				expect(calls.leaveReason).toBe(VOICE_DISCONNECT_REASON.USER_DISCONNECT)
+			end)
+		end
+
+		it("SHOULD report the settings toggle click WHEN it leaves", function()
+			local manager = createToggleManager(VoiceChatState.Joined)
+
+			manager:UserToggleVoice(false)
+
+			expect(manager.Analytics.reportJoinVoiceButtonEventWithVoiceSessionId).toHaveBeenCalledTimes(1)
+			expect(manager.Analytics.reportJoinVoiceButtonEventWithVoiceSessionId.mock.calls[1][2]).toBe("clicked")
+		end)
+	end)
+
+	describe("GetVoiceToggleDisplayState", function()
+		it("SHOULD show Connected WHEN voice is Joined", function()
+			local manager = createToggleManager(VoiceChatState.Joined)
+
+			expect(manager:GetVoiceToggleDisplayState()).toBe("Connected")
+		end)
+
+		for _, stateName in { "Ended", "Failed", "Idle" } do
+			it("SHOULD show Disconnected WHEN voice is " .. stateName, function()
+				local manager = createToggleManager(VoiceChatState[stateName])
+
+				expect(manager:GetVoiceToggleDisplayState()).toBe("Disconnected")
+			end)
+		end
+
+		it("SHOULD show Disconnected WHEN voice has not been initialized", function()
+			local manager = createToggleManager(nil)
+
+			expect(manager:GetVoiceToggleDisplayState()).toBe("Disconnected")
+		end)
+
+		for _, stateName in { "Joining", "JoiningRetry", "Leaving" } do
+			it("SHOULD leave the toggle as it is WHEN voice is " .. stateName, function()
+				local manager = createToggleManager(VoiceChatState[stateName])
+
+				expect(manager:GetVoiceToggleDisplayState()).toBeNil()
+			end)
+		end
+
+		-- The engine fires StateChanged before updating VoiceChatState, so handlers pass the new state.
+		it("SHOULD use the passed state over the stale live state", function()
+			local manager = createToggleManager(VoiceChatState.Ended)
+
+			expect(manager:GetVoiceToggleDisplayState(VoiceChatState.Joined)).toBe("Connected")
+		end)
+	end)
+end)
+
+describe("VoiceChatServiceManager settings voice toggle disconnect from Idle", function()
+	-- The allOn sweep can't force the flag off, so that half only runs in the default sweep.
+	local idleStates = if game:GetFastFlag("VoiceEndedCheckDisregardIdleState") then { true } else { false, true }
+	for _, disregardIdle in idleStates do
+		describe("WHEN VoiceEndedCheckDisregardIdleState is " .. tostring(disregardIdle), function()
+			local context = setUpFreshRewarmManager({
+				VoiceEndedCheckDisregardIdleState = disregardIdle,
+			})
+			local VoiceChatState = (Enum :: any).VoiceChatState
+
+			afterEach(function()
+				context.manager.pendingDisconnectReason = nil
+			end)
+
+			if disregardIdle then
+				it("SHOULD leave so the disconnected preference is saved WHEN voice is Idle", function()
+					local manager = context.createManager(nil)
+					manager.VoiceChatEnded = context.realVoiceChatEnded
+					manager.service = { VoiceChatState = VoiceChatState.Idle }
+					manager.GetConnectDisconnectButtonAnalyticsData = function()
+						return 1, 2, "playSessionId", "voiceSessionId"
+					end
+					manager.Leave = jest.fn()
+
+					manager:UserToggleVoice(false)
+
+					expect(manager.Leave).toHaveBeenCalledTimes(1)
+				end)
+			else
+				it("SHOULD NOT leave WHEN voice is Idle", function()
+					local manager = context.createManager(nil)
+					manager.VoiceChatEnded = context.realVoiceChatEnded
+					manager.service = { VoiceChatState = VoiceChatState.Idle }
+					manager.Leave = jest.fn()
+
+					manager:UserToggleVoice(false)
+
+					expect(manager.Leave).never.toHaveBeenCalled()
 				end)
 			end
 		end)

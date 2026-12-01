@@ -46,6 +46,9 @@ type _LibraryPageRequestFields = {
 	surface_key: string,
 	cached_roblox_component_to_template_id: { [string]: string },
 	client_capabilities: _roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities?,
+	subcategory: string?,
+	owner_user_id: number?,
+	include_navigation: boolean?,
 }
 
 type _LibraryPageRequestPartialFields = {
@@ -56,6 +59,9 @@ type _LibraryPageRequestPartialFields = {
 	surface_key: string?,
 	cached_roblox_component_to_template_id: { [string]: string }?,
 	client_capabilities: _roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities?,
+	subcategory: string?,
+	owner_user_id: number?,
+	include_navigation: boolean?,
 }
 
 export type LibraryPageRequest = typeof(setmetatable({} :: _LibraryPageRequestFields, {} :: _LibraryPageRequestImpl))
@@ -277,6 +283,9 @@ do
 			client_capabilities = if data == nil or data.client_capabilities == nil
 				then nil
 				else data.client_capabilities,
+			subcategory = if data == nil or data.subcategory == nil then nil else data.subcategory,
+			owner_user_id = if data == nil or data.owner_user_id == nil then nil else data.owner_user_id,
+			include_navigation = if data == nil or data.include_navigation == nil then nil else data.include_navigation,
 		}, _LibraryPageRequestImpl :: _LibraryPageRequestImpl)
 	end
 
@@ -331,6 +340,21 @@ do
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
+		if self.subcategory ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.subcategory)
+		end
+
+		if self.owner_user_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.owner_user_id)
+		end
+
+		if self.include_navigation ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.include_navigation then 1 else 0)
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -354,6 +378,16 @@ do
 					local value
 					value, cursor = proto.readVarIntI32(input, cursor)
 					self.page_size = value
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readVarIntI64(input, cursor)
+					self.owner_user_id = value
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.include_navigation = value ~= 0
 					continue
 				end
 
@@ -393,6 +427,11 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.client_capabilities =
 						_roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.subcategory = buffer.tostring(value)
 					continue
 				end
 
@@ -454,6 +493,18 @@ do
 
 		if self.client_capabilities ~= nil then
 			output.clientCapabilities = self.client_capabilities:jsonEncode()
+		end
+
+		if self.subcategory ~= nil then
+			output.subcategory = self.subcategory
+		end
+
+		if self.owner_user_id ~= nil then
+			output.ownerUserId = self.owner_user_id
+		end
+
+		if self.include_navigation ~= nil then
+			output.includeNavigation = self.include_navigation
 		end
 
 		return output
@@ -526,6 +577,26 @@ do
 				_roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities.jsonDecode(
 					input.clientCapabilities
 				)
+		end
+
+		if input.subcategory ~= nil then
+			self.subcategory = input.subcategory
+		end
+
+		if input.owner_user_id ~= nil then
+			self.owner_user_id = input.owner_user_id
+		end
+
+		if input.ownerUserId ~= nil then
+			self.owner_user_id = input.ownerUserId
+		end
+
+		if input.include_navigation ~= nil then
+			self.include_navigation = input.include_navigation
+		end
+
+		if input.includeNavigation ~= nil then
+			self.include_navigation = input.includeNavigation
 		end
 
 		return self

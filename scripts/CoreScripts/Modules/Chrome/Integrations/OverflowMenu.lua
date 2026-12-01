@@ -11,6 +11,7 @@ local MappedSignal = ChromeUtils.MappedSignal
 local UnibarStyle = require(CorePackages.Workspace.Packages.Chrome).UnibarStyle
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local CommonIcon = require(Chrome.Integrations.CommonIcon)
@@ -58,6 +59,7 @@ local ChromeSharedFlags = require(Chrome.ChromeShared.Flags)
 local FFlagTokenizeUnibarConstantsWithStyleProvider = ChromeSharedFlags.FFlagTokenizeUnibarConstantsWithStyleProvider
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagShowGameAgeRating = SharedFlags.FFlagShowGameAgeRating
 local FFlagExperienceAgeRatingBadge =
 	require(CorePackages.Workspace.Packages.InExperienceTopBar).Flags.FFlagExperienceAgeRatingBadge
@@ -149,6 +151,7 @@ local leaderboard = ChromeService:register({
 	id = "leaderboard",
 	label = "CoreScripts.TopBar.Leaderboard",
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function(self)
 		if not isInExperienceUIVREnabled and VRService.VREnabled then
 			local InGameMenu = require(RobloxGui.Modules.InGameMenu)
@@ -183,6 +186,7 @@ local emotes = ChromeService:register({
 	id = "emotes",
 	label = "CoreScripts.TopBar.Emotes",
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function(self)
 		if EmotesMenuMaster:isOpen() then
 			EmotesMenuMaster:close()
@@ -256,6 +260,7 @@ local backpack = ChromeService:register({
 	id = "backpack",
 	label = "CoreScripts.TopBar.Inventory",
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function(self)
 		if FFlagEnableNewBackpack then
 			if Features.getVisibility(Features.FeatureName.Backpack) then
@@ -300,6 +305,7 @@ local respawn = ChromeService:register({
 	id = "respawn",
 	label = "CoreScripts.InGameMenu.QuickActions.Respawn",
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function(self)
 		RespawnUtils.respawnPage()
 	end,

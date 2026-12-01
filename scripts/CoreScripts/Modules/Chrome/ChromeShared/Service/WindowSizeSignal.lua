@@ -11,6 +11,7 @@ local Constants = require(Root.Unibar.Constants)
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagChromeWindowSignalConstraintsToggle = SharedFlags.FFlagChromeWindowSignalConstraintsToggle
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 
 export type WindowSizeSignal = ChromePackage.WindowSizeSignal
 
@@ -68,11 +69,24 @@ function WindowSizeSignal:connect(callback)
 	return self._changeSignal:connect(callback)
 end
 
--- Request window to be of size newWidth, newHeight up to device max
-function WindowSizeSignal:requestSize(newWidth: number, newHeight: number)
-	local newState: UDim2 = if FFlagChromeWindowSignalConstraintsToggle
-		then getConstrainedWindowSize(newWidth, newHeight, self._ignoreConstraints)
-		else getConstrainedWindowSize(newWidth, newHeight)
+-- Request a window of newWidth by newHeight, clamped to the device max.
+-- ignoreConstraints skips that clamp for this request and for later constraint updates,
+-- until a request opts back in.
+-- The mobile landscape max is smaller than the rectangle beside the side sheet, so this
+-- request can opt out. Revisit whether requestSize should clamp sizes at all.
+function WindowSizeSignal:requestSize(newWidth: number, newHeight: number, ignoreConstraints: boolean?)
+	if FFlagKeepSideSheetOpenBesideMenu then
+		self._requestIgnoreConstraints = ignoreConstraints == true
+	end
+
+	local newState: UDim2
+	if FFlagKeepSideSheetOpenBesideMenu and ignoreConstraints == true then
+		newState = UDim2.new(0, newWidth, 0, newHeight)
+	elseif FFlagChromeWindowSignalConstraintsToggle then
+		newState = getConstrainedWindowSize(newWidth, newHeight, self._ignoreConstraints)
+	else
+		newState = getConstrainedWindowSize(newWidth, newHeight)
+	end
 
 	if self._state :: UDim2 ~= newState then
 		self._state = newState
@@ -96,7 +110,11 @@ end
 
 -- Re-request size when device constraints updated
 function WindowSizeSignal:updateConstraints()
-	self:requestSize(self._state.Width.Offset, self._state.Height.Offset)
+	self:requestSize(
+		self._state.Width.Offset,
+		self._state.Height.Offset,
+		if FFlagKeepSideSheetOpenBesideMenu then self._requestIgnoreConstraints else nil
+	)
 end
 
 return WindowSizeSignal

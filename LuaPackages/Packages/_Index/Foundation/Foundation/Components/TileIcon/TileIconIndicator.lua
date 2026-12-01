@@ -3,7 +3,6 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
-local Flags = require(Foundation.Utility.Flags)
 local StatusIndicator = require(Foundation.Components.StatusIndicator)
 local StatusIndicatorSize = require(Foundation.Enums.StatusIndicatorSize)
 local StatusIndicatorVariant = require(Foundation.Enums.StatusIndicatorVariant)
@@ -45,9 +44,7 @@ local function TileIconIndicator(props: TileIconIndicatorProps)
 		then StatusIndicatorSize.Small
 		elseif props.isCompact then StatusIndicatorSize.Medium
 		else StatusIndicatorSize.Large
-	local renderedSize: StatusIndicatorSize = if isNumeric and not Flags.FoundationStatusIndicatorDesignUpdate
-		then StatusIndicatorSize.Medium
-		else size
+	local renderedSize: StatusIndicatorSize = size
 	local diameter = getStatusIndicatorSize(tokens, renderedSize, isNumeric)
 	local mask = indicator.mask or tokens.Color.Surface.Surface_0
 	local testId = `{props.testId}--status-indicator`

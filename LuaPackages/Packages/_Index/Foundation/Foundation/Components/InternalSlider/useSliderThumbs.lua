@@ -3,8 +3,8 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
-local calculateSliderStepValue = require(Foundation.Components.Slider.calculateSliderStepValue)
-local calculateSliderValueFraction = require(Foundation.Components.Slider.calculateSliderValueFraction)
+local calculateSliderStepValue = require(script.Parent.calculateSliderStepValue)
+local calculateSliderValueFraction = require(script.Parent.calculateSliderValueFraction)
 local getThumbOffset = require(script.Parent.ThumbLayout.getThumbOffset)
 local toThumbFraction = require(script.Parent.ThumbLayout.toThumbFraction)
 local toThumbTrackFraction = require(script.Parent.ThumbLayout.toThumbTrackFraction)

@@ -59,6 +59,8 @@ export type PopoverContentProps = {
 	radius: (typeof(Radius.Small) | typeof(Radius.Medium) | typeof(Radius.Circle))?,
 	-- Content shown inside the popover.
 	children: React.ReactNode,
+	-- Studio plugins only. Retains hidden content after the first open to avoid mounting it again. Hidden content retains state, instances, and active effects. Defaults to false.
+	keepMounted: boolean?,
 }
 
 local defaultProps = {

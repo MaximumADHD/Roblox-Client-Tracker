@@ -21,6 +21,8 @@ local CEV_CONTEXT_ID =
 	require(CorePackages.Workspace.Packages.CrossExperience).Constants.AUDIO_FOCUS_MANAGEMENT.CEV.CONTEXT_ID
 local GetFFlagIntegratePhoneUpsellJoinVoice =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagIntegratePhoneUpsellJoinVoice
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 local GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice
 local FFlagProactiveVoiceRestrictionsUFR =
@@ -40,6 +42,7 @@ local ChromeService = require(Chrome.Service)
 local UnibarStyle = require(CorePackages.Workspace.Packages.Chrome).UnibarStyle
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local isPrivateVoiceFocused = false
@@ -61,6 +64,7 @@ joinVoice = ChromeService:register({
 	id = "join_voice",
 	label = "CoreScripts.TopBar.JoinVoice",
 	sideSheetPlacement = SideSheetPlacement.Unibar,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function()
 		if
 			FFlagProactiveVoiceRestrictionsUFR

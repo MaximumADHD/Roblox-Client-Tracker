@@ -5,7 +5,6 @@ local EPSILON = 1e-3
 local PITCH_LIMIT = math.rad(80)
 local YAW_DEFAULT = math.rad(0)
 local ZOOM_MINIMUM = 0.5
-local ZOOM_SENSITIVITY_CURVATURE = 0.5
 -- zoom levels cycles when pressing R3 on a gamepad,
 -- assume an assembly radius of 10
 local DEFAULT_GAMEPAD_ZOOM_LEVELS = { 0, 15, 30 }
@@ -16,13 +15,11 @@ local RunService = game:GetService("RunService")
 local BaseCamera = require(script.Parent:WaitForChild("BaseCamera"))
 local CameraInput = require(script.Parent:WaitForChild("CameraInput"))
 local CameraUtils = require(script.Parent:WaitForChild("CameraUtils"))
-local ZoomController = require(script.Parent:WaitForChild("ZoomController"))
 local VehicleCameraCore = require(script:WaitForChild("VehicleCameraCore"))
 local VehicleCameraConfig = require(script:WaitForChild("VehicleCameraConfig"))
 
 local localPlayer = Players.LocalPlayer
 
-local map = CameraUtils.map
 local Spring = CameraUtils.Spring
 local mapClamp = CameraUtils.mapClamp
 local sanitizeAngle = CameraUtils.sanitizeAngle
@@ -76,7 +73,7 @@ function VehicleCamera:Reset()
 
 	-- scale zoom levels by car radius and headscale
 	self.gamepadZoomLevels = {}
-	for i, zoom in DEFAULT_GAMEPAD_ZOOM_LEVELS do
+	for _, zoom in DEFAULT_GAMEPAD_ZOOM_LEVELS do
 		table.insert(self.gamepadZoomLevels, zoom * self.assemblyRadius / 10)
 	end
 	self:SetCameraToSubjectDistance(self.gamepadZoomLevels[#self.gamepadZoomLevels])

@@ -12,7 +12,6 @@ local CameraWrapper = CommonUtils.get("CameraWrapper")
 local ConnectionUtil = CommonUtils.get("ConnectionUtil")
 
 -- Flags
-local FFlagUserRaycastUpdateAPI = FlagUtil.getUserFlag("UserRaycastUpdateAPI2")
 local FFlagUserCurrentCameraUpdate = FlagUtil.getUserFlag("UserCurrentCameraUpdate2")
 local FFlagUserPlayerConnectionMemoryLeak = FlagUtil.getUserFlag("UserPlayerConnectionMemoryLeak")
 
@@ -27,7 +26,6 @@ local min = math.min
 local tan = math.tan
 local rad = math.rad
 local inf = math.huge
-local ray = Ray.new
 
 local excludeParams = RaycastParams.new()
 excludeParams.IgnoreWater = true
@@ -44,20 +42,14 @@ local function getTotalTransparency(part)
 	return 1 - (1 - part.Transparency) * (1 - part.LocalTransparencyModifier)
 end
 
-local function eraseFromEnd(t, toSize)
-	for i = #t, toSize + 1, -1 do
-		t[i] = nil
-	end
-end
-
 -- On removing the flag, put this back before the do statement
 local nearPlaneZ, projX, projY
 if FFlagUserCurrentCameraUpdate then
 	do
 		local function updateProjection()
-			local camera = cameraWrapper:getCamera()
-			local fov = rad(camera.FieldOfView)
-			local view = camera.ViewportSize
+			local currentCamera = cameraWrapper:getCamera()
+			local fov = rad(currentCamera.FieldOfView)
+			local view = currentCamera.ViewportSize
 			local ar = view.X / view.Y
 
 			projY = 2 * tan(fov / 2)
@@ -208,7 +200,6 @@ local function canOcclude(part)
 	-- 3. Not in the same assembly as the subject
 
 	return getTotalTransparency(part) < 0.25
-		and (FFlagUserRaycastUpdateAPI or part.CanCollide)
 		and subjectRoot ~= (part:GetRootPart() or part)
 		and not part:IsA("TrussPart")
 end
@@ -229,29 +220,11 @@ local QUERY_POINT_CAST_LIMIT = 64
 -- Piercing raycasts
 
 local function getCollisionPoint(origin, dir)
-	if FFlagUserRaycastUpdateAPI then
-		excludeParams.FilterDescendantsInstances = excludeList
+	excludeParams.FilterDescendantsInstances = excludeList
 
-		local raycastResult = workspace:Raycast(origin, dir, excludeParams)
-		if raycastResult then
-			return raycastResult.Position, true
-		end
-	else
-		local originalSize = #excludeList
-
-		repeat
-			local hitPart, hitPoint = workspace:FindPartOnRayWithIgnoreList(ray(origin, dir), excludeList, false, true)
-
-			if hitPart then
-				if hitPart.CanCollide then
-					eraseFromEnd(excludeList, originalSize)
-					return hitPoint, true
-				end
-				excludeList[#excludeList + 1] = hitPart
-			end
-		until not hitPart
-
-		eraseFromEnd(excludeList, originalSize)
+	local raycastResult = workspace:Raycast(origin, dir, excludeParams)
+	if raycastResult then
+		return raycastResult.Position, true
 	end
 
 	return origin + dir, false
@@ -262,8 +235,6 @@ end
 local function queryPoint(origin, unitDir, dist, lastPos)
 	debug.profilebegin("queryPoint")
 
-	local originalSize = #excludeList
-
 	dist = dist + nearPlaneZ
 	local target = origin + unitDir * dist
 
@@ -273,98 +244,50 @@ local function queryPoint(origin, unitDir, dist, lastPos)
 
 	local numPierced = 0
 
-	if FFlagUserRaycastUpdateAPI then
-		excludeParams.FilterDescendantsInstances = excludeList
-		repeat
-			local enterRaycastResult = workspace:Raycast(movingOrigin, target - movingOrigin, excludeParams)
+	excludeParams.FilterDescendantsInstances = excludeList
+	repeat
+		local enterRaycastResult = workspace:Raycast(movingOrigin, target - movingOrigin, excludeParams)
 
-			if not enterRaycastResult then
-				break
-			end
+		if not enterRaycastResult then
+			break
+		end
 
-			numPierced += 1
+		numPierced += 1
 
-			local entryInstance, entryPosition = enterRaycastResult.Instance, enterRaycastResult.Position
-			local lim = (entryPosition - origin).Magnitude
+		local entryInstance, entryPosition = enterRaycastResult.Instance, enterRaycastResult.Position
+		local lim = (entryPosition - origin).Magnitude
 
-			if numPierced >= QUERY_POINT_CAST_LIMIT then
-				hardLimit = lim
-			elseif canOcclude(entryInstance) then
-				includeParams.FilterDescendantsInstances = { entryInstance }
+		if numPierced >= QUERY_POINT_CAST_LIMIT then
+			hardLimit = lim
+		elseif canOcclude(entryInstance) then
+			includeParams.FilterDescendantsInstances = { entryInstance }
 
-				local exitRaycastResult = workspace:Raycast(target, entryPosition - target, includeParams)
-				if exitRaycastResult then
-					local promote = if lastPos
-						then (workspace:Raycast(lastPos, target - lastPos, includeParams) or workspace:Raycast(
-							target,
-							lastPos - target,
-							includeParams
-						))
-						else false
+			local exitRaycastResult = workspace:Raycast(target, entryPosition - target, includeParams)
+			if exitRaycastResult then
+				local promote = if lastPos
+					then (workspace:Raycast(lastPos, target - lastPos, includeParams) or workspace:Raycast(
+						target,
+						lastPos - target,
+						includeParams
+					))
+					else false
 
-					if promote then
-						-- Ostensibly a soft limit, but the camera has passed through it in the last frame, so promote to a hard limit.
-						hardLimit = lim
-					elseif dist < softLimit then
-						-- Trivial soft limit
-						softLimit = lim
-					end
-				else
-					-- Trivial hard limit
+				if promote then
+					-- Ostensibly a soft limit, but the camera has passed through it in the last frame, so promote to a hard limit.
 					hardLimit = lim
+				elseif dist < softLimit then
+					-- Trivial soft limit
+					softLimit = lim
 				end
+			else
+				-- Trivial hard limit
+				hardLimit = lim
 			end
+		end
 
-			excludeParams:AddToFilter(entryInstance)
-			movingOrigin = entryPosition - unitDir * 1e-3
-		until hardLimit < inf or not entryInstance
-	else
-		repeat
-			local entryPart, entryPos = workspace:FindPartOnRayWithIgnoreList(
-				ray(movingOrigin, target - movingOrigin),
-				excludeList,
-				false,
-				true
-			)
-			numPierced += 1
-
-			if entryPart then
-				-- forces the current iteration into a hard limit to cap the number of raycasts
-				local earlyAbort = numPierced >= QUERY_POINT_CAST_LIMIT
-
-				if canOcclude(entryPart) or earlyAbort then
-					local wl = { entryPart }
-					local exitPart = workspace:FindPartOnRayWithWhitelist(ray(target, entryPos - target), wl, true)
-
-					local lim = (entryPos - origin).Magnitude
-
-					if exitPart and not earlyAbort then
-						local promote = false
-						if lastPos then
-							promote = workspace:FindPartOnRayWithWhitelist(ray(lastPos, target - lastPos), wl, true)
-								or workspace:FindPartOnRayWithWhitelist(ray(target, lastPos - target), wl, true)
-						end
-
-						if promote then
-							-- Ostensibly a soft limit, but the camera has passed through it in the last frame, so promote to a hard limit.
-							hardLimit = lim
-						elseif dist < softLimit then
-							-- Trivial soft limit
-							softLimit = lim
-						end
-					else
-						-- Trivial hard limit
-						hardLimit = lim
-					end
-				end
-
-				excludeList[#excludeList + 1] = entryPart
-				movingOrigin = entryPos - unitDir * 1e-3
-			end
-		until hardLimit < inf or not entryPart
-
-		eraseFromEnd(excludeList, originalSize)
-	end
+		excludeParams:AddToFilter(entryInstance)
+		movingOrigin = entryPosition - unitDir * 1e-3
+	until hardLimit < inf or not entryInstance
 
 	debug.profileend()
 	return softLimit - nearPlaneZ, hardLimit - nearPlaneZ

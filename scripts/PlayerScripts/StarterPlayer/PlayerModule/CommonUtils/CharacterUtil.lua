@@ -66,9 +66,9 @@ function CharacterUtil.onLocalPlayer(func)
 	CharacterUtil._connectionUtil:trackConnection(
 		CONNECTIONS.LOCAL_PLAYER,
 		Players:GetPropertyChangedSignal("LocalPlayer"):Connect(function()
-			local localPlayer = CharacterUtil.getLocalPlayer()
-			assert(localPlayer)
-			CharacterUtil._getOrCreateBoundEvent(CONNECTIONS.LOCAL_PLAYER):Fire(localPlayer) -- reuse connnection key for boundEvents
+			local newLocalPlayer = CharacterUtil.getLocalPlayer()
+			assert(newLocalPlayer)
+			CharacterUtil._getOrCreateBoundEvent(CONNECTIONS.LOCAL_PLAYER):Fire(newLocalPlayer) -- reuse connnection key for boundEvents
 		end)
 	)
 

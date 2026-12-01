@@ -12,8 +12,8 @@ type ControlState = ControlState.ControlState
 local InputMode = require(Foundation.Utility.Input.InputMode)
 type InputMode = InputMode.InputMode
 
-local getSelectionEntryDirection = require(Foundation.Components.Slider.getSelectionEntryDirection)
-local useSliderCaptureKeys = require(Foundation.Components.Slider.useSliderCaptureKeys)
+local getSelectionEntryDirection = require(script.Parent.getSelectionEntryDirection)
+local useSliderCaptureKeys = require(script.Parent.useSliderCaptureKeys)
 
 local useSliderDirectionalInput = require(script.Parent.useSliderDirectionalInput)
 local useSliderThumbs = require(script.Parent.useSliderThumbs)

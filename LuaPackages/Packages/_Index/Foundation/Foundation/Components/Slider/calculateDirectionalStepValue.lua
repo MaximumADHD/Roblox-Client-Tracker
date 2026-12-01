@@ -1,8 +1,10 @@
 -- Remove when cleaning up FoundationSliderRebuild
-local SliderStepDirection = require(script.Parent.SliderStepDirection)
+local Foundation = script:FindFirstAncestor("Foundation")
+
+local SliderStepDirection = require(Foundation.Components.InternalSlider.SliderStepDirection)
 type SliderStepDirection = SliderStepDirection.SliderStepDirection
 
-local SliderStepSize = require(script.Parent.SliderStepSize)
+local SliderStepSize = require(Foundation.Components.InternalSlider.SliderStepSize)
 type SliderStepSize = SliderStepSize.SliderStepSize
 
 local DEFAULT_STEP_FRACTION = 0.01

@@ -6,12 +6,15 @@ export type Message<T, Fields> = proto.Package<T, Fields>
 export type CustomJson<T, Json> = proto.CustomJson<T, Json>
 export type TypeRegistry = proto.TypeRegistry
 
+local group_header_page = require(script.group_header_page)
 local group_overview_page = require(script.group_overview_page)
 local group_peek_page = require(script.group_peek_page)
 local group_sidebar_page = require(script.group_sidebar_page)
 local group_sidebar_section_page = require(script.group_sidebar_section_page)
 
 -- Exported types
+export type GroupHeaderPageRequest = group_header_page.GroupHeaderPageRequest
+export type GroupHeaderPageResponse = group_header_page.GroupHeaderPageResponse
 export type GroupOverviewPageRequest = group_overview_page.GroupOverviewPageRequest
 export type GroupOverviewPageResponse = group_overview_page.GroupOverviewPageResponse
 export type GroupPeekPageRequest = group_peek_page.GroupPeekPageRequest
@@ -23,6 +26,7 @@ export type GroupSidebarSectionPageRequest = group_sidebar_section_page.GroupSid
 export type GroupSidebarSectionPageResponse = group_sidebar_section_page.GroupSidebarSectionPageResponse
 
 return {
+	group_header_page = group_header_page,
 	group_overview_page = group_overview_page,
 	group_peek_page = group_peek_page,
 	group_sidebar_page = group_sidebar_page,

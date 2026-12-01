@@ -86,7 +86,6 @@ local inputContexts = script.Parent:WaitForChild("InputContexts")
 local cameraContext = inputContexts:WaitForChild("CameraContext") :: InputContext
 local cameraRotationAction = cameraContext:WaitForChild("CameraRotationAction") :: InputAction
 
-local CONTROL_ACTION_PRIORITY = Enum.ContextActionPriority.Medium.Value
 local NECK_OFFSET = -0.7
 local FIRST_PERSON_THRESHOLD_DISTANCE = 5
 
@@ -328,15 +327,15 @@ function ControlModule:InitializeServerAuthority()
 		end
 		-- Server processes all input
 		if FFlagUserPSUseBindToAnimation then
-			RunService:BindToAnimation(function(dt)
+			RunService:BindToAnimation(function(_dt)
 				for _, player in Players:GetPlayers() do
-					self:ProcessInputs(player, dt)
+					self:ProcessInputs(player)
 				end
 			end, Enum.StepFrequency.Hz60)
 		else
-			RunService:BindToSimulation(function(dt)
+			RunService:BindToSimulation(function(_dt)
 				for _, player in Players:GetPlayers() do
-					self:ProcessInputs(player, dt)
+					self:ProcessInputs(player)
 				end
 			end, Enum.StepFrequency.Hz60)
 		end
@@ -371,12 +370,12 @@ function ControlModule:InitializeServerAuthority()
 		end)
 		-- Client processes local player input only
 		if FFlagUserPSUseBindToAnimation then
-			RunService:BindToAnimation(function(dt)
-				self:ProcessInputs(Players.LocalPlayer, dt)
+			RunService:BindToAnimation(function(_dt)
+				self:ProcessInputs(Players.LocalPlayer)
 			end, Enum.StepFrequency.Hz60)
 		else
-			RunService:BindToSimulation(function(dt)
-				self:ProcessInputs(Players.LocalPlayer, dt)
+			RunService:BindToSimulation(function(_dt)
+				self:ProcessInputs(Players.LocalPlayer)
 			end, Enum.StepFrequency.Hz60)
 		end
 	end
@@ -1010,7 +1009,7 @@ else
 		self:UpdateMovementMode()
 	end
 
-	function ControlModule:OnCharacterRemoving(char)
+	function ControlModule:OnCharacterRemoving(_char)
 		self.humanoid = nil
 
 		self:UpdateMovementMode()
@@ -1116,7 +1115,7 @@ function ControlModule:CreateTouchGuiContainer()
 
 	self.touchControlFrame = Instance.new("Frame")
 	self.touchControlFrame.Name = "TouchControlFrame"
-	self.touchControlFrame.Size = UDim2.new(1, 0, 1, 0)
+	self.touchControlFrame.Size = UDim2.fromScale(1, 1)
 	self.touchControlFrame.BackgroundTransparency = 1
 	self.touchControlFrame.Parent = self.touchGui
 
@@ -1143,7 +1142,7 @@ function ControlModule:CreateAbilitiesGuiContainer()
 
 	self.abilitiesFrame = Instance.new("Frame")
 	self.abilitiesFrame.Name = "AbilitiesFrame"
-	self.abilitiesFrame.Size = UDim2.new(1, 0, 1, 0)
+	self.abilitiesFrame.Size = UDim2.fromScale(1, 1)
 	self.abilitiesFrame.BackgroundTransparency = 1
 	self.abilitiesFrame.Parent = self.abilitiesGui
 
@@ -1157,7 +1156,7 @@ function ControlModule:GetClickToMoveController()
 	return self.controllers[ClickToMove]
 end
 
-function ControlModule:ProcessInputs(player: Player, dt: number)
+function ControlModule:ProcessInputs(player: Player)
 	if FFlagUserPlayerScriptsCCLIntegrationD then
 		local thisAvatarAbilitiesInterface = AvatarAbilitiesInterface.get(player)
 

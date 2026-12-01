@@ -1,3 +1,8 @@
+local CorePackages = game:GetService("CorePackages")
+
+local FFlagSpatialUIRobloxGuiPanelTransparent =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagSpatialUIRobloxGuiPanelTransparent
+
 -- Define an enum type for spatial UIs
 export type SpatialUITypeValue = "ScreenUI" | "SpatialUI" | "SpatialUIPartOnly" | "SpatialUIRoact"
 export type SpatialUIGroupValue = "MainUIGroup" | "WristUIGroup"
@@ -137,7 +142,7 @@ local COMPAT_PANEL_PROPS_MAP: { [PanelTypeValue]: PanelCompatProps } = {
 			faceCamera = true,
 			lerp = true,
 			partSize = ROBLOX_GUI_PANEL_SIZE,
-			transparency = 0.5,
+			transparency = if FFlagSpatialUIRobloxGuiPanelTransparent then 1 else 0.5,
 		},
 	} :: PanelCompatProps,
 }

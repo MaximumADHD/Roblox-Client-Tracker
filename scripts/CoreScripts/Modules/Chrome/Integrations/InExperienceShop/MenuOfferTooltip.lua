@@ -26,6 +26,7 @@ if FFlagOfferNotifyOnGlobalIcon then
 end
 
 local ChromeService = require(Chrome.Service)
+local FFlagLogFreeTrialDotAndMenuItemClick = require(Chrome.Flags.FFlagLogFreeTrialDotAndMenuItemClick)
 local Constants = require(Chrome.ChromeShared.Unibar.Constants)
 local TooltipContext = require(Chrome.ChromeShared.Unibar.Tooltips.TooltipContext)
 local useIsTooltipTurn = require(Chrome.ChromeShared.Unibar.Tooltips.useIsTooltipTurn)
@@ -97,7 +98,13 @@ local function MenuOfferTooltipContent(props: Props): React.ReactNode
 			return
 		end
 		if ChromeService:isIntegrationValid(shopId) then
+			if FFlagLogFreeTrialDotAndMenuItemClick then
+				require(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen).beginOutsideTrialIndicator()
+			end
 			ChromeService:activate(shopId)
+			if FFlagLogFreeTrialDotAndMenuItemClick then
+				require(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen).finishOutsideTrialIndicator()
+			end
 			return
 		end
 		-- Global-icon path: the Chrome shop entry can be Unavailable while the

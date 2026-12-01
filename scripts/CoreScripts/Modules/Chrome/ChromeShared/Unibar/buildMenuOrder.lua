@@ -4,6 +4,7 @@ local CorePackages = game:GetService("CorePackages")
 
 local Constants = require(script.Parent.Constants)
 local SideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+local IntegrationIds = SideSheet.Constants.IntegrationIds
 
 local isConnectDropdownEnabled = require(Chrome.Integrations.Connect.isConnectDropdownEnabled)
 local isSpatial = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
@@ -40,7 +41,7 @@ end
 
 -- Must run before reorder(), which skips entries already removed here.
 local function removePioneerEntries(menuMap: { [string]: number? })
-	menuMap.connect_dropdown = nil
+	menuMap[IntegrationIds.ConnectDropdown] = nil
 	menuMap[Constants.AVATAR_SWITCHER_ID] = nil
 	menuMap.emotes = nil
 	menuMap.traversal_history = nil
@@ -61,11 +62,11 @@ local function buildMenuOrder(): Array<string>
 	local menuMap: { [string]: number? } = {
 		-- Side-sheet-only widget rendered before the standard menu entries.
 		RobuxWidget = if FFlagEnableSideSheetRobuxWidget and isSideSheetEnabled then 5 else nil,
-		invite_friends = if FFlagAddInviteFriendsIntegration then 10 else nil,
-		people = 20,
+		[IntegrationIds.InviteFriends] = if FFlagAddInviteFriendsIntegration then 10 else nil,
+		[IntegrationIds.People] = 20,
 		settings = 30,
 		trust_and_safety = 40,
-		connect_dropdown = if connectDropdownVisible then 50 else nil,
+		[IntegrationIds.ConnectDropdown] = if connectDropdownVisible then 50 else nil,
 		[Constants.AVATAR_SWITCHER_ID] = if FFlagEnableInExperienceAvatarSwitcher then 60 else nil,
 		[Constants.SWITCH_SERVER_ID] = if FFlagShowSwitchServerButton or isPioneerLaunch() then 65 else nil,
 		[Constants.IN_EXPERIENCE_SHOP_ID] = if FFlagEnableInExperienceShop then 70 else nil,
@@ -90,9 +91,9 @@ local function buildMenuOrder(): Array<string>
 			reorder(menuMap, "AccountUpsell", 185)
 		end
 
-		reorder(menuMap, "people", 20)
-		reorder(menuMap, "connect_dropdown", 30)
-		reorder(menuMap, "invite_friends", 40)
+		reorder(menuMap, IntegrationIds.People, 20)
+		reorder(menuMap, IntegrationIds.ConnectDropdown, 30)
+		reorder(menuMap, IntegrationIds.InviteFriends, 40)
 		reorder(menuMap, "settings", 50)
 		reorder(menuMap, "leaderboard", 60)
 		reorder(menuMap, "emotes", 70)
@@ -113,7 +114,7 @@ local function buildMenuOrder(): Array<string>
 		removePioneerEntries(menuMap)
 		reorder(menuMap, Constants.SWITCH_SERVER_ID, 200)
 	elseif not isSideSheetEnabled then
-		reorder(menuMap, "connect_dropdown", 10)
+		reorder(menuMap, IntegrationIds.ConnectDropdown, 10)
 		reorder(menuMap, Constants.IN_EXPERIENCE_SHOP_ID, 20)
 		reorder(menuMap, "selfie_view", 30)
 		reorder(menuMap, Constants.AVATAR_SWITCHER_ID, 40)
@@ -125,8 +126,8 @@ local function buildMenuOrder(): Array<string>
 		menuMap.respawn = 110
 
 		-- Side-sheet-only items are hidden in the legacy nine-dot layout.
-		menuMap.invite_friends = nil
-		menuMap.people = nil
+		menuMap[IntegrationIds.InviteFriends] = nil
+		menuMap[IntegrationIds.People] = nil
 		menuMap.settings = nil
 		menuMap.traversal_history = nil
 		menuMap.help = nil

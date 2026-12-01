@@ -33,6 +33,8 @@ export type DialogAction = {
 	onActivated: () -> (),
 	-- Delay in seconds before the button is enabled.
 	inputDelay: number?,
+	-- When true, the action button does not accept input. Defaults to `false`.
+	isDisabled: boolean?,
 	-- Forwarded to the action button instance.
 	ref: React.Ref<GuiObject>?,
 }

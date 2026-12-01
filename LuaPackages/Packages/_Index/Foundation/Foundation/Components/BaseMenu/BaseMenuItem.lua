@@ -209,7 +209,6 @@ local function BaseMenuItem(menuItemProps: BaseMenuItemProps, ref: React.Ref<Gui
 
 	local combinedRef = useComposedRef(itemRef :: React.Ref<any>, ref :: React.Ref<any>)
 
-	local itemElement: React.ReactNode
 	local containerPadding = getContainerPadding(variantProps.container, menuHasCheck)
 	local containerLayout = {
 		FillDirection = Enum.FillDirection.Horizontal,
@@ -280,7 +279,7 @@ local function BaseMenuItem(menuItemProps: BaseMenuItemProps, ref: React.Ref<Gui
 		})
 	end
 
-	itemElement = React.createElement(
+	local itemElement = React.createElement(
 		View,
 		withCommonProps(props, {
 			GroupTransparency = if props.isDisabled then Constants.DISABLED_TRANSPARENCY else nil,

@@ -9,6 +9,12 @@ export type Array<T> = { [number]: T }
 export type Record<K, V> = { [K]: V }
 export type AnyRecord = Record<any, any>
 
+export type ValueArray = { string | number }
+
+-- Story controls are UI control components which display above your story and be used to control the incoming props to the story.
+-- Declared as a table type, not a Record<...> alias: the new solver does not export that alias.
+export type StoryControls = { [string]: boolean | number | string | ValueArray }
+
 -- TODO #lua-foundation: types for Roact & Rodux
 export type Roact = any
 export type RoactComponent = any
@@ -28,6 +34,7 @@ export type Storybook = {
 	definition: StoryDefinition?,
 	mapDefinition: MapStoryDefinition?,
 	mapStory: MapStory?,
+	before: ((self: Storybook, target: ModuleScript) -> ())?,
 	-- Deprecated
 	mapTests: (self: Storybook, story: Story) -> (),
 	exclude: { string }?,
@@ -84,17 +91,12 @@ export type StoryProps = {
 	definition: StoryDefinition,
 }
 
-export type ValueArray = { string | number }
-
 export type Settings = {
 	reducedMotion: boolean,
 	preferredTransparency: number,
 	preferredTextSize: Enum.PreferredTextSize,
 	scale: number,
 }
-
--- Story controls are UI control components which display above your story and be used to control the incoming props to the story
-export type StoryControls = Record<string, boolean | number | string | ValueArray>
 
 -- These are kept in sync with DocUtils prop type definition
 -- This package does not have a dependency on DocUtils so the types need to be redefined.

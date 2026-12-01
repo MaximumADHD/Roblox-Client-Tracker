@@ -15,12 +15,12 @@ local useLastInputMode = require(Foundation.Utility.Input.useLastInputMode)
 local withCommonProps = require(Foundation.Utility.withCommonProps)
 local withDefaults = require(Foundation.Utility.withDefaults)
 
-local calculateSliderFraction = require(script.Parent.calculateSliderFraction)
-local calculateSliderStepValue = require(script.Parent.calculateSliderStepValue)
-local calculateSliderValueFraction = require(script.Parent.calculateSliderValueFraction)
-local getGuiInputPosition = require(script.Parent.getGuiInputPosition)
-local getSelectionEntryDirection = require(script.Parent.getSelectionEntryDirection)
-local useSliderCaptureKeys = require(script.Parent.useSliderCaptureKeys)
+local calculateSliderFraction = require(Foundation.Components.InternalSlider.calculateSliderFraction)
+local calculateSliderStepValue = require(Foundation.Components.InternalSlider.calculateSliderStepValue)
+local calculateSliderValueFraction = require(Foundation.Components.InternalSlider.calculateSliderValueFraction)
+local getGuiInputPosition = require(Foundation.Components.InternalSlider.getGuiInputPosition)
+local getSelectionEntryDirection = require(Foundation.Components.InternalSlider.getSelectionEntryDirection)
+local useSliderCaptureKeys = require(Foundation.Components.InternalSlider.useSliderCaptureKeys)
 local useSliderDirectionalInput = require(script.Parent.useSliderDirectionalInput)
 
 local InputSize = require(Foundation.Enums.InputSize)
@@ -41,8 +41,12 @@ local ColorNamespace = require(Foundation.Enums.ColorNamespace)
 local ControlState = require(Foundation.Enums.ControlState)
 local CursorType = require(Foundation.Enums.CursorType)
 local InternalSlider = require(Foundation.Components.InternalSlider)
-local SliderThumb = require(script.Parent.SliderThumb)
+local SizeAnchor = require(Foundation.Components.InternalSlider.SizeAnchor)
+local SliderKnob = require(Foundation.Components.InternalSlider.SliderKnob)
+local SliderThumb = require(Foundation.Components.InternalSlider.SliderThumb)
+local SliderTrack = require(Foundation.Components.InternalSlider.SliderTrack)
 local StateLayerAffordance = require(Foundation.Enums.StateLayerAffordance)
+local useSliderValue = require(Foundation.Components.InternalSlider.useSliderValue)
 type ControlState = ControlState.ControlState
 
 local CursorComponent = require(Foundation.Providers.Cursor.CursorComponent)
@@ -52,7 +56,7 @@ local PresentationContext = require(Foundation.Providers.Style.PresentationConte
 local blendTransparencies = require(Foundation.Utility.blendTransparencies)
 local getKnobSize = require(Foundation.Components.Knob.getKnobSize)
 local usePresentationContext = PresentationContext.usePresentationContext
-local useSliderVariants = require(Foundation.Components.Slider.useSliderVariants)
+local useSliderVariants = require(Foundation.Components.InternalSlider.useSliderVariants)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
 -- When observing the drag deltas this was a reasonably large value that would
@@ -163,6 +167,73 @@ local function Slider(sliderProps: SliderProps, forwardRef: React.Ref<GuiObject>
 		local tokens = useTokens()
 		local variant = useSliderVariants(tokens, props.size, props.variant, isVertical)
 
+		if Flags.FoundationSliderSharedPieces then
+			local sliderValue = useSliderValue(sliderProps, props.range, props.testId)
+
+			local renderThumb = React.useCallback(
+				function(thumbIndex: number, state: InternalSlider.ThumbRenderState): React.ReactElement?
+					if props.knob then
+						if isRange then
+							return props.knob
+						end
+						return React.createElement(View, {
+							tag = "size-0-0 auto-xy",
+							Visible = state.isVisible,
+							testId = `{props.testId}--custom-knob`,
+						}, props.knob)
+					end
+
+					return React.createElement(SliderKnob, {
+						size = props.size,
+						variant = variant.knob,
+						isVisible = state.isVisible,
+						isDragging = state.isDragging,
+						testId = if isRange
+							then `{sliderValue.thumbs[thumbIndex].testId}--knob`
+							else `{props.testId}--knob`,
+					})
+				end,
+				{ props.knob, props.size, props.testId, isRange, variant, sliderValue.thumbs } :: { unknown }
+			)
+
+			local renderTrack = React.useCallback(
+				function(thumbSpan: React.Binding<InternalSlider.ThumbSpan>): React.ReactElement?
+					return React.createElement(SliderTrack, {
+						bar = variant.bar,
+						fill = variant.fill,
+						isRange = isRange,
+						thumbSpan = thumbSpan,
+						singleValue = sliderValue.singleValue,
+						range = props.range,
+						isVertical = isVertical,
+						testId = props.testId,
+					})
+				end,
+				{ props.range, props.testId, isRange, isVertical, sliderValue.singleValue, variant } :: { unknown }
+			)
+
+			return React.createElement(
+				InternalSlider,
+				withCommonProps(props, {
+					thumbs = sliderValue.thumbs,
+					onValueChanged = sliderValue.onValueChanged,
+					renderThumb = renderThumb,
+					renderTrack = renderTrack,
+					range = props.range,
+					step = props.step,
+					size = props.size,
+					width = props.width,
+					orientation = props.orientation,
+					isDisabled = props.isDisabled,
+					isContained = props.isContained,
+					knobVisibility = props.knobVisibility,
+					onDragStarted = props.onDragStarted,
+					onDragEnded = props.onDragEnded,
+					ref = forwardRef,
+				})
+			)
+		end
+
 		local singleValue = useBindable(if sliderProps.type == SliderType.Range then 0 else sliderProps.value)
 		local rangeValue: React.Binding<NumberRange> =
 			useBindable(if sliderProps.type == SliderType.Range then sliderProps.value else NumberRange.new(0))
@@ -261,6 +332,8 @@ local function Slider(sliderProps: SliderProps, forwardRef: React.Ref<GuiObject>
 							return span.Size
 						end),
 						testId = `{props.testId}--fill`,
+					}, {
+						SizeAnchor = if Flags.FoundationSliderAutoSizeFix then React.createElement(SizeAnchor) else nil,
 					})
 					else React.createElement(View, {
 						tag = variant.fill.tag,
@@ -271,6 +344,8 @@ local function Slider(sliderProps: SliderProps, forwardRef: React.Ref<GuiObject>
 							return if isVertical then UDim2.fromScale(1, fraction) else UDim2.fromScale(fraction, 1)
 						end),
 						testId = `{props.testId}--fill`,
+					}, {
+						SizeAnchor = if Flags.FoundationSliderAutoSizeFix then React.createElement(SizeAnchor) else nil,
 					})
 
 				return React.createElement(View, {

@@ -8,6 +8,7 @@ local React = require(CorePackages.Packages.React)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
 local FFlagEnableWhatsNew = SharedFlags.FFlagEnableWhatsNew
+local FFlagAllowGrayUnsupportedFeatures = SharedFlags.FFlagAllowGrayUnsupportedFeatures
 
 local WhatsNewAnchor = if FFlagEnableWhatsNew
 	then require(CorePackages.Workspace.Packages.WhatsNew).WhatsNewAnchor
@@ -90,6 +91,9 @@ type TooltipState = {
 	displaying: boolean,
 	time: number,
 }
+
+-- Matches the in-experience side sheet's disabled items
+local DISABLED_TRANSPARENCY = 0.5
 
 -- module scoped variable
 local GroupTooltipState: { [IntegrationId]: TooltipState } = {}
@@ -634,14 +638,18 @@ function IconHost(props: IconHostProps)
 		end
 	)
 
+	local isDisabled = FFlagAllowGrayUnsupportedFeatures and props.integration.integration.isDisabled == true
+
 	local hostChildren = {
 
-		React.createElement("Frame", {
+		-- Disabled icons render in a CanvasGroup so the whole icon dims together
+		React.createElement(if FFlagAllowGrayUnsupportedFeatures and isDisabled then "CanvasGroup" else "Frame", {
 			Name = "IntegrationIconFrame",
 			Size = UDim2.new(1, 0, 1, 0),
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
 			Visible = iconVisible,
+			GroupTransparency = if FFlagAllowGrayUnsupportedFeatures and isDisabled then DISABLED_TRANSPARENCY else nil,
 		}, {
 			IntegrationIcon = props.integration and props.integration.component and props.integration.component(props)
 				or nil,

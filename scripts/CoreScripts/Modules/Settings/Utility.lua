@@ -51,6 +51,9 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local FFlagRefactorMenuConfirmationButtons =
 	require(RobloxGui.Modules.Settings.Flags.FFlagRefactorMenuConfirmationButtons)
 local FFlagRepositionDropDownScrim = game:DefineFastFlag("RepositionDropDownScrim", false)
+local FFlagEnablePioneerIGMAccountSection =
+	require(RobloxGui.Modules.Settings.Flags.FFlagEnablePioneerIGMAccountSection)
+local FFlagAddFromUserToIndexChanged = require(RobloxGui.Modules.Settings.Flags.FFlagAddFromUserToIndexChanged)
 local FFlagUIScaleEngineOptions = require(CorePackages.Workspace.Packages.SharedFlags).FFlagUIScaleEngineOptions
 local FFlagUIScaleSliderImprovements = require(RobloxGui.Modules.Settings.Flags.FFlagUIScaleSliderImprovements)
 
@@ -1236,6 +1239,9 @@ local function CreateSelector(selectionStringTable, startPosition)
 	local isSelectionLabelVisible = {}
 	local isAutoSelectButton = {}
 
+	-- Declared ahead of its definition so the autoSelectButton click handler can reach it.
+	local setSelection
+
 	local autoSelectButton = Create("ImageButton")({
 		Name = "AutoSelectButton",
 		BackgroundTransparency = 1,
@@ -1257,7 +1263,11 @@ local function CreateSelector(selectionStringTable, startPosition)
 		if newIndex > #this.Selections then
 			newIndex = 1
 		end
-		this:SetSelectionIndex(newIndex)
+		if FFlagAddFromUserToIndexChanged then
+			setSelection(newIndex, 1, true)
+		else
+			this:SetSelectionIndex(newIndex)
+		end
 		if usesSelectedObject() then
 			GuiService.SelectedCoreObject = this.SelectorFrame
 		end
@@ -1265,7 +1275,7 @@ local function CreateSelector(selectionStringTable, startPosition)
 	isAutoSelectButton[autoSelectButton] = true
 
 	---------------------- FUNCTIONS -----------------------------------
-	local function setSelection(index, direction)
+	function setSelection(index: number, direction: number, fromUser: boolean?)
 		for i, selectionLabel in pairs(this.Selections) do
 			local isSelected = (i == index)
 
@@ -1297,7 +1307,12 @@ local function CreateSelector(selectionStringTable, startPosition)
 					selectionLabel.Position = leftButtonUDim
 				end
 				this.CurrentIndex = i
-				indexChangedEvent:Fire(index)
+				if FFlagAddFromUserToIndexChanged then
+					-- fromUser lets listeners tell a user's choice apart from a programmatic SetSelectionIndex.
+					indexChangedEvent:Fire(index, fromUser == true)
+				else
+					indexChangedEvent:Fire(index)
+				end
 			elseif isSelectionLabelVisible[selectionLabel] then
 				isSelectionLabelVisible[selectionLabel] = false
 				PropertyTweener(selectionLabel, "TextTransparency", 0, 1, TweenTime * 1.1, EaseOutQuad)
@@ -1352,7 +1367,11 @@ local function CreateSelector(selectionStringTable, startPosition)
 			newIndex = #this.Selections
 		end
 
-		setSelection(newIndex, direction)
+		if FFlagAddFromUserToIndexChanged then
+			setSelection(newIndex, direction, true)
+		else
+			setSelection(newIndex, direction)
+		end
 	end
 
 	local guiServiceCon = nil
@@ -3054,7 +3073,14 @@ local function AddNewRow(
 	return RowFrame, RowLabel, ValueChangerInstance
 end
 
-local function AddNewRowObject(pageToAddTo, rowDisplayName, rowObject, extraSpacing, autoSizeLabel)
+local function AddNewRowObject(
+	pageToAddTo,
+	rowDisplayName,
+	rowObject,
+	extraSpacing,
+	autoSizeLabel,
+	rowDisplayDescription
+)
 	local nextRowPositionY = 0
 
 	if nextPosTable[pageToAddTo] then
@@ -3094,28 +3120,88 @@ local function AddNewRowObject(pageToAddTo, rowDisplayName, rowObject, extraSpac
 		Parent = RowFrame,
 	})
 
-	local RowLabel = Create("TextLabel")({
-		Name = rowDisplayName .. "Label",
-		Text = rowDisplayName,
-		Font = Theme.font(Enum.Font.SourceSansBold, "UtilityRow"),
-		TextSize = Theme.textSize(16, "UtilityRow"),
-		TextColor3 = Color3.fromRGB(255, 255, 255),
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextWrapped = true,
-		BackgroundTransparency = 1,
-		AutomaticSize = Enum.AutomaticSize.Y,
-		Size = UDim2.new(0.4, -20, 1, 0), --keep width consistent with no-description rows
-		Position = UDim2.new(0, 10, 0, 0),
-		ZIndex = 2,
-		Parent = RowFrame,
-	})
+	local RowLabel
+	if FFlagEnablePioneerIGMAccountSection and rowDisplayDescription then
+		local RowLabelAndDescriptionFrame = Create("Frame")({
+			Name = rowDisplayName .. "RowLabelAndDescriptionFrame",
+			BackgroundTransparency = 1,
+			Position = UDim2.new(0, 10, 0, 0),
+			Size = UDim2.new(0.4, -20, 0, 50),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			Parent = RowFrame,
+		})
 
-	Create("UIPadding")({
-		Name = rowDisplayName .. "UIPadding",
-		PaddingBottom = UDim.new(0, 10), --pad w/ same offset values used in AddNewRow method (used for majority of in-game settings rows) s.t all settings have consistent appearance
-		PaddingTop = UDim.new(0, 10),
-		Parent = RowLabel,
-	})
+		RowLabel = Create("TextLabel")({
+			Name = rowDisplayName .. "Label",
+			Text = rowDisplayName,
+			Font = Theme.font(Enum.Font.SourceSansBold, "UtilityRow"),
+			TextSize = Theme.textSize(16, "UtilityRow"),
+			TextColor3 = Color3.fromRGB(255, 255, 255),
+			TextXAlignment = Enum.TextXAlignment.Left,
+			BackgroundTransparency = 1,
+			Size = UDim2.fromScale(1, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			TextWrapped = true,
+			ZIndex = 2,
+			Parent = RowLabelAndDescriptionFrame,
+			LayoutOrder = 1,
+		})
+
+		Create("TextLabel")({
+			Name = rowDisplayName .. "Description",
+			Text = rowDisplayDescription,
+			Font = Theme.font(Enum.Font.SourceSans, "UtilityRow"),
+			TextSize = Theme.textSize(18, "UtilityRow"),
+			TextColor3 = Color3.fromRGB(255, 255, 255),
+			TextTransparency = 0.25,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextWrapped = true,
+			BackgroundTransparency = 1,
+			Size = UDim2.fromScale(1, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			ZIndex = 2,
+			Parent = RowLabelAndDescriptionFrame,
+			LayoutOrder = 2,
+		})
+
+		Create("UIListLayout")({
+			Name = rowDisplayName .. "UIListLayout",
+			VerticalAlignment = Enum.VerticalAlignment.Center,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Padding = UDim.new(0, 8),
+			Parent = RowLabelAndDescriptionFrame,
+		})
+
+		Create("UIPadding")({
+			Name = rowDisplayName .. "UIPadding",
+			PaddingBottom = UDim.new(0, 10),
+			PaddingTop = UDim.new(0, 10),
+			Parent = RowLabelAndDescriptionFrame,
+		})
+	else
+		RowLabel = Create("TextLabel")({
+			Name = rowDisplayName .. "Label",
+			Text = rowDisplayName,
+			Font = Theme.font(Enum.Font.SourceSansBold, "UtilityRow"),
+			TextSize = Theme.textSize(16, "UtilityRow"),
+			TextColor3 = Color3.fromRGB(255, 255, 255),
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextWrapped = true,
+			BackgroundTransparency = 1,
+			AutomaticSize = Enum.AutomaticSize.Y,
+			Size = UDim2.new(0.4, -20, 1, 0), --keep width consistent with no-description rows
+			Position = UDim2.new(0, 10, 0, 0),
+			ZIndex = 2,
+			Parent = RowFrame,
+		})
+
+		Create("UIPadding")({
+			Name = rowDisplayName .. "UIPadding",
+			PaddingBottom = UDim.new(0, 10), --pad w/ same offset values used in AddNewRow method (used for majority of in-game settings rows) s.t all settings have consistent appearance
+			PaddingTop = UDim.new(0, 10),
+			Parent = RowLabel,
+		})
+	end
 
 	local function onResized(viewportSize, portrait)
 		if autoSizeLabel then
@@ -3225,8 +3311,15 @@ function moduleApiTable:AddNewRow(
 	)
 end
 
-function moduleApiTable:AddNewRowObject(pageToAddTo, rowDisplayName, rowObject, extraSpacing, autoSizeLabel)
-	return AddNewRowObject(pageToAddTo, rowDisplayName, rowObject, extraSpacing, autoSizeLabel)
+function moduleApiTable:AddNewRowObject(
+	pageToAddTo,
+	rowDisplayName,
+	rowObject,
+	extraSpacing,
+	autoSizeLabel,
+	rowDisplayDescription
+)
+	return AddNewRowObject(pageToAddTo, rowDisplayName, rowObject, extraSpacing, autoSizeLabel, rowDisplayDescription)
 end
 
 function moduleApiTable:ShowAlert(alertMessage, okButtonText, settingsHub, okPressedFunc, hasBackground)

@@ -8,6 +8,7 @@ local typeRegistry = require(script.Parent.Parent.Parent.Parent.Parent.proto.typ
 
 type _Messages = {
 	SpotlightCollectionPageRequest: _SpotlightCollectionPageRequestMessage,
+	SpotlightCollectionPageRequest_PageParametersEntry: _SpotlightCollectionPageRequest_PageParametersEntryMessage,
 	SpotlightCollectionPageResponse: _SpotlightCollectionPageResponseMessage,
 	SpotlightCollectionPageResponse_TemplatesEntry: _SpotlightCollectionPageResponse_TemplatesEntryMessage,
 	SpotlightCollectionPageResponse_LocalizedLiteralsEntry: _SpotlightCollectionPageResponse_LocalizedLiteralsEntryMessage,
@@ -37,12 +38,14 @@ type _SpotlightCollectionPageRequestFields = {
 	spotlight_collection_id: string,
 	session_id: string,
 	client_capabilities: _roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities?,
+	page_parameters: { [string]: string },
 }
 
 type _SpotlightCollectionPageRequestPartialFields = {
 	spotlight_collection_id: string?,
 	session_id: string?,
 	client_capabilities: _roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities?,
+	page_parameters: { [string]: string }?,
 }
 
 export type SpotlightCollectionPageRequest = typeof(setmetatable(
@@ -52,6 +55,37 @@ export type SpotlightCollectionPageRequest = typeof(setmetatable(
 type _SpotlightCollectionPageRequestMessage = proto.Message<
 	SpotlightCollectionPageRequest,
 	_SpotlightCollectionPageRequestPartialFields
+>
+
+type _SpotlightCollectionPageRequest_PageParametersEntryImpl = {
+	__index: _SpotlightCollectionPageRequest_PageParametersEntryImpl,
+	new: (
+		fields: _SpotlightCollectionPageRequest_PageParametersEntryPartialFields?
+	) -> SpotlightCollectionPageRequest_PageParametersEntry,
+	encode: (self: SpotlightCollectionPageRequest_PageParametersEntry) -> buffer,
+	decode: (input: buffer) -> SpotlightCollectionPageRequest_PageParametersEntry,
+	jsonEncode: (self: SpotlightCollectionPageRequest_PageParametersEntry) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> SpotlightCollectionPageRequest_PageParametersEntry,
+	descriptor: proto.Descriptor,
+}
+
+type _SpotlightCollectionPageRequest_PageParametersEntryFields = {
+	key: string,
+	value: string,
+}
+
+type _SpotlightCollectionPageRequest_PageParametersEntryPartialFields = {
+	key: string?,
+	value: string?,
+}
+
+export type SpotlightCollectionPageRequest_PageParametersEntry = typeof(setmetatable(
+	{} :: _SpotlightCollectionPageRequest_PageParametersEntryFields,
+	{} :: _SpotlightCollectionPageRequest_PageParametersEntryImpl
+))
+type _SpotlightCollectionPageRequest_PageParametersEntryMessage = proto.Message<
+	SpotlightCollectionPageRequest_PageParametersEntry,
+	_SpotlightCollectionPageRequest_PageParametersEntryPartialFields
 >
 
 type _SpotlightCollectionPageResponseImpl = {
@@ -164,6 +198,7 @@ do
 			client_capabilities = if data == nil or data.client_capabilities == nil
 				then nil
 				else data.client_capabilities,
+			page_parameters = if data == nil or data.page_parameters == nil then {} else data.page_parameters,
 		}, _SpotlightCollectionPageRequestImpl :: _SpotlightCollectionPageRequestImpl)
 	end
 
@@ -185,6 +220,19 @@ do
 			local encoded = self.client_capabilities:encode()
 			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.page_parameters ~= nil and next(self.page_parameters) ~= nil then
+			for key, value in self.page_parameters do
+				local mapBuffer = buffer.create(0)
+				local mapCursor = 0
+				mapBuffer, mapCursor = proto.writeTag(mapBuffer, mapCursor, 1, proto.wireTypes.lengthDelimited)
+				mapBuffer, mapCursor = proto.writeString(mapBuffer, mapCursor, key)
+				mapBuffer, mapCursor = proto.writeTag(mapBuffer, mapCursor, 2, proto.wireTypes.lengthDelimited)
+				mapBuffer, mapCursor = proto.writeString(mapBuffer, mapCursor, value)
+				output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, mapBuffer, mapCursor)
+			end
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -221,6 +269,18 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.client_capabilities =
 						_roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+
+					local mapEntry = messages.SpotlightCollectionPageRequest_PageParametersEntry.decode(value)
+
+					local keyDefault = ""
+					local valueDefault = ""
+
+					self.page_parameters[mapEntry.key or keyDefault] = mapEntry.value or valueDefault
+
 					continue
 				end
 
@@ -261,6 +321,14 @@ do
 			output.clientCapabilities = self.client_capabilities:jsonEncode()
 		end
 
+		if self.page_parameters ~= nil and next(self.page_parameters) ~= nil then
+			local newOutput = {}
+			for key, value in self.page_parameters do
+				newOutput[key] = value
+			end
+			output.pageParameters = newOutput
+		end
+
 		return output
 	end
 
@@ -297,6 +365,24 @@ do
 				)
 		end
 
+		if input.page_parameters ~= nil then
+			local newOutput: { [string]: string } = {}
+			for key, value in input.page_parameters do
+				newOutput[key] = value
+			end
+
+			self.page_parameters = newOutput
+		end
+
+		if input.pageParameters ~= nil then
+			local newOutput: { [string]: string } = {}
+			for key, value in input.pageParameters do
+				newOutput[key] = value
+			end
+
+			self.page_parameters = newOutput
+		end
+
 		return self
 	end
 
@@ -308,6 +394,137 @@ do
 	messages.SpotlightCollectionPageRequest = _SpotlightCollectionPageRequestImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.SpotlightCollectionPageRequest)
+end
+
+do
+	local _SpotlightCollectionPageRequest_PageParametersEntryImpl = {}
+	_SpotlightCollectionPageRequest_PageParametersEntryImpl.__index =
+		_SpotlightCollectionPageRequest_PageParametersEntryImpl
+
+	function _SpotlightCollectionPageRequest_PageParametersEntryImpl.new(
+		data: _SpotlightCollectionPageRequest_PageParametersEntryPartialFields?
+	): SpotlightCollectionPageRequest_PageParametersEntry
+		return setmetatable(
+			{
+				key = if data == nil or data.key == nil then "" else data.key,
+				value = if data == nil or data.value == nil then "" else data.value,
+			},
+			_SpotlightCollectionPageRequest_PageParametersEntryImpl :: _SpotlightCollectionPageRequest_PageParametersEntryImpl
+		)
+	end
+
+	function _SpotlightCollectionPageRequest_PageParametersEntryImpl.encode(
+		self: SpotlightCollectionPageRequest_PageParametersEntry
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.key ~= nil and self.key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.key)
+		end
+
+		if self.value ~= nil and self.value ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.value)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _SpotlightCollectionPageRequest_PageParametersEntryImpl.decode(
+		input: buffer
+	): SpotlightCollectionPageRequest_PageParametersEntry
+		local self = _SpotlightCollectionPageRequest_PageParametersEntryImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.key = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.value = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _SpotlightCollectionPageRequest_PageParametersEntryImpl.jsonEncode(
+		self: SpotlightCollectionPageRequest_PageParametersEntry
+	): any
+		local output = {}
+
+		if self.key ~= nil and self.key ~= "" then
+			output.key = self.key
+		end
+
+		if self.value ~= nil and self.value ~= "" then
+			output.value = self.value
+		end
+
+		return output
+	end
+
+	function _SpotlightCollectionPageRequest_PageParametersEntryImpl.jsonDecode(
+		input: { [string]: any }
+	): SpotlightCollectionPageRequest_PageParametersEntry
+		local self = _SpotlightCollectionPageRequest_PageParametersEntryImpl.new()
+
+		if input.key ~= nil then
+			self.key = input.key
+		end
+
+		if input.value ~= nil then
+			self.value = input.value
+		end
+
+		return self
+	end
+
+	_SpotlightCollectionPageRequest_PageParametersEntryImpl.descriptor = {
+		name = "SpotlightCollectionPageRequest_PageParametersEntry",
+		fullName = "roblox.apppageplatform.spotlightcollection.v1beta1.PageParametersEntry",
+	}
+
+	messages.SpotlightCollectionPageRequest_PageParametersEntry =
+		_SpotlightCollectionPageRequest_PageParametersEntryImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.SpotlightCollectionPageRequest_PageParametersEntry)
 end
 
 do

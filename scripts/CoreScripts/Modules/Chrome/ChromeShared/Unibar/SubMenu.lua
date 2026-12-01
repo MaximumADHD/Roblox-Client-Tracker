@@ -1,5 +1,6 @@
 local Root = script:FindFirstAncestor("ChromeShared")
 
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
@@ -7,6 +8,7 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
 local FFlagEnableMenuTrailingBadge = SharedFlags.FFlagEnableMenuTrailingBadge
+local FFlagAllowGrayUnsupportedFeatures = SharedFlags.FFlagAllowGrayUnsupportedFeatures
 local FFlagAvatarSwitcherHamburgerExposure = game:DefineFastFlag("AvatarSwitcherHamburgerExposure", false)
 local FStringAvatarSwitcherIXPLayer = game:DefineFastString("AvatarSwitcherIXPLayer", "UIEcosystem.User.Migration")
 
@@ -70,6 +72,21 @@ local CURSOR_TYPE = Foundation.Enums.CursorType.RoundedSlot
 local lastTouchPosition = Vector2.new(0, 0)
 
 local AnimationStatus = { Closed = 0, Open = 1 }
+-- Matches the in-experience side sheet's disabled items
+local DISABLED_TRANSPARENCY = 0.5
+-- Rows of disabled integrations, so a mouse or touch tap on one doesn't dismiss the menu like a tap outside it
+local disabledRows: { [Instance]: true } = {}
+
+local function isOverDisabledRow(position: Vector2): boolean
+	for _, guiObject in CoreGui:GetGuiObjectsAtPosition(position.X, position.Y) do
+		for row in disabledRows do
+			if guiObject == row or guiObject:IsDescendantOf(row) then
+				return true
+			end
+		end
+	end
+	return false
+end
 local lastItemList = {}
 local lastSubMenu = nil
 
@@ -133,8 +150,33 @@ function MenuRow(props: IntegrationComponentProps)
 	end)
 
 	local trailingBadge = if FFlagEnableMenuTrailingBadge then props.integration.menuTrailingBadgeConfig else nil
+	local isDisabled = FFlagAllowGrayUnsupportedFeatures and props.integration.isDisabled == true
 
+	local rowRef = if FFlagAllowGrayUnsupportedFeatures then React.useRef(nil :: GuiObject?) else nil
+	if FFlagAllowGrayUnsupportedFeatures then
+		React.useEffect(function(): (() -> ())?
+			local row = if rowRef then rowRef.current else nil
+			if not isDisabled or not row then
+				return nil
+			end
+			disabledRows[row] = true
+			return function()
+				disabledRows[row] = nil
+			end
+		end, { isDisabled })
+	end
+
+	local onMenuRowActivatedDeps = if FFlagAllowGrayUnsupportedFeatures
+		then { props.id, props.activated, props.integration, isDisabled } :: { unknown }
+		else { props.id }
 	local onMenuRowActivated = React.useCallback(function()
+		if FFlagAllowGrayUnsupportedFeatures and isDisabled then
+			if props.integration.disabledActivated then
+				props.integration.disabledActivated(props.integration)
+			end
+			return
+		end
+
 		if FFlagEnableConsoleExpControls then
 			ChromeService:disableFocusNav()
 			GuiService.SelectedCoreObject = nil
@@ -144,7 +186,7 @@ function MenuRow(props: IntegrationComponentProps)
 		else
 			props.activated()
 		end
-	end, { props.id })
+	end, onMenuRowActivatedDeps)
 
 	-- When the trailing badge is enabled the label fills remaining row width via
 	-- UIFlexItem(Fill) so the badge takes only its natural width; otherwise it keeps
@@ -158,9 +200,16 @@ function MenuRow(props: IntegrationComponentProps)
 		colorStyle = if menuTransition
 			then {
 				Color = theme.TextEmphasis.Color,
-				Transparency = menuTransition:map(function(v)
+				Transparency = menuTransition:map(function(v: number)
+					if FFlagAllowGrayUnsupportedFeatures and isDisabled then
+						return 1 - v * (1 - DISABLED_TRANSPARENCY)
+					end
 					return 1 - v
 				end),
+			}
+			elseif FFlagAllowGrayUnsupportedFeatures and isDisabled then {
+				Color = theme.TextEmphasis.Color,
+				Transparency = 1 - (1 - theme.TextEmphasis.Transparency) * (1 - DISABLED_TRANSPARENCY),
 			}
 			else theme.TextEmphasis,
 		text = props.integration.label,
@@ -230,6 +279,7 @@ function MenuRow(props: IntegrationComponentProps)
 		end),
 		SelectionImageObject = useCursor(CURSOR_TYPE :: any),
 		[React.Event.Activated] = onMenuRowActivated,
+		ref = if FFlagAllowGrayUnsupportedFeatures then rowRef else nil,
 		LayoutOrder = props.order,
 		onStateChanged = stateChange,
 		NextSelectionLeft = if FFlagEnableConsoleExpControls then menuIconContext.menuIconRef else nil,
@@ -244,7 +294,8 @@ function MenuRow(props: IntegrationComponentProps)
 				BackgroundTransparency = 1,
 				LayoutOrder = props.order,
 			}, {
-				rowFragment,
+				-- Keyed so React doesn't warn about a list child without a key; Fragments don't create an Instance
+				RowContent = rowFragment,
 			})
 			else rowFragment,
 	})
@@ -482,6 +533,10 @@ return function(props: SubMenuHostProps) -- SubMenuHost
 					return
 				end
 
+				if FFlagAllowGrayUnsupportedFeatures and isOverDisabledRow(evt[1]) then
+					return
+				end
+
 				local subMenuId = ChromeService:currentSubMenu():get()
 				if subMenuId then
 					ChromeService:toggleSubMenu(subMenuId)
@@ -498,6 +553,14 @@ return function(props: SubMenuHostProps) -- SubMenuHost
 					end
 				end
 				local pressed = inputChangedObj.UserInputType == Enum.UserInputType.MouseButton1
+
+				if
+					FFlagAllowGrayUnsupportedFeatures
+					and pressed
+					and isOverDisabledRow(Vector2.new(inputChangedObj.Position.X, inputChangedObj.Position.Y))
+				then
+					return
+				end
 
 				local subMenuId = ChromeService:currentSubMenu():get()
 				if subMenuId and pressed then

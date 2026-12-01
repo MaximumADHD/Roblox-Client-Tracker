@@ -5,7 +5,10 @@ local ChromeService = require(Chrome.Service)
 local CommonIcon = require(Chrome.Integrations.CommonIcon)
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 
 local InGameMenuIntegrationUtils = require(script.Parent.InGameMenuIntegrationUtils)
 
@@ -19,6 +22,7 @@ return ChromeService:register({
 	id = Enums.ActionBinding.Leave,
 	label = "CoreScripts.InGameMenu.LeaveGame",
 	sideSheetPlacement = SideSheetPlacement.SessionAction,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function(self)
 		InGameMenuIntegrationUtils.toggleIGMPage("LeaveGamePage", pageOpenSignal:get())
 	end,

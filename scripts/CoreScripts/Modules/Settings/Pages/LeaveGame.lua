@@ -64,6 +64,8 @@ local FFlagRefactorMenuConfirmationButtons =
 	require(RobloxGui.Modules.Settings.Flags.FFlagRefactorMenuConfirmationButtons)
 local FFlagConfirmationButtonsUseGreyButtons =
 	require(RobloxGui.Modules.Settings.Flags.FFlagConfirmationButtonsUseGreyButtons)
+local FFlagLeaveGameButtonKeepsFocusWhileLeaving =
+	require(RobloxGui.Modules.Settings.Flags.FFlagLeaveGameButtonKeepsFocusWhileLeaving)
 
 local Constants =
 	require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
@@ -90,10 +92,15 @@ local RobloxTranslator = require(CorePackages.Workspace.Packages.RobloxTranslato
 
 type Props = {
 	dontLeaveFromButton: (isUsingGamepad: boolean) -> (),
+	setShowLeaving: ((showLeaving: ((isLeaving: boolean) -> ())?) -> ())?,
 }
 
 local function LeaveButtonsContainer(props: Props)
 	local leaveButtonRef = React.useRef(nil)
+	local isLeaving, setIsLeaving
+	if FFlagLeaveGameButtonKeepsFocusWhileLeaving then
+		isLeaving, setIsLeaving = React.useState(false)
+	end
 
 	local lastInput = useLastInput()
 	local focusGuiObject = useFocusGuiObject()
@@ -131,18 +138,45 @@ local function LeaveButtonsContainer(props: Props)
 		end
 	end, { lastInput, focusGuiObject })
 
+	if FFlagLeaveGameButtonKeepsFocusWhileLeaving then
+		local setShowLeaving = props.setShowLeaving
+		React.useEffect(function()
+			if not setShowLeaving then
+				return nil
+			end
+			setShowLeaving(function(leaving: boolean)
+				setIsLeaving(leaving)
+				if leaving then
+					focusGuiObject(leaveButtonRef.current)
+				end
+			end)
+			return function()
+				setShowLeaving(nil)
+			end
+		end, { setShowLeaving, focusGuiObject } :: { unknown })
+	end
+
 	local onLeaveGame = React.useCallback(function()
+		if FFlagLeaveGameButtonKeepsFocusWhileLeaving then
+			setIsLeaving(true)
+		end
 		if FFlagPioneerLeaveLogsOut and isPioneerLaunch() then
 			leaveGame(false, {
 				leaveReason = PioneerLeaveReason.Logout,
 				inhibitAppRating = true,
+				keepSelection = if FFlagLeaveGameButtonKeepsFocusWhileLeaving then true else nil,
 			})
 		elseif isPioneerLaunch() then
 			leaveGame(false, {
 				shouldNativeExit = true,
+				keepSelection = if FFlagLeaveGameButtonKeepsFocusWhileLeaving then true else nil,
 			})
 		else
-			leaveGame(true)
+			leaveGame(true, if FFlagLeaveGameButtonKeepsFocusWhileLeaving then { keepSelection = true } else nil)
+		end
+		-- The Pioneer leaves hand off to the app and return, and the page stays open if the app does not leave.
+		if FFlagLeaveGameButtonKeepsFocusWhileLeaving and isPioneerLaunch() then
+			setIsLeaving(false)
 		end
 	end, { leaveGame })
 
@@ -179,6 +213,7 @@ local function LeaveButtonsContainer(props: Props)
 				LayoutOrder = 1,
 				ref = leaveButtonRef,
 				onActivated = onLeaveGame,
+				isLoading = if FFlagLeaveGameButtonKeepsFocusWhileLeaving then isLeaving else nil,
 				testId = if FFlagPioneerLogoutButtonLabel then "--leave-game-page-button-leave" else nil,
 			}),
 			DontLeaveGameButton = React.createElement(Button, {
@@ -251,6 +286,11 @@ local function Initialize()
 	this.DontLeaveFromButton = function(isUsingGamepad)
 		this.DontLeaveFunc(isUsingGamepad)
 	end
+	-- Set while the React page is mounted. The leave shortcut calls it to reflect the loading state on the Leave button.
+	this.ShowLeaving = nil :: ((isLeaving: boolean) -> ())?
+	this.SetShowLeaving = function(showLeaving: ((isLeaving: boolean) -> ())?)
+		this.ShowLeaving = showLeaving
+	end
 
 	------ TAB CUSTOMIZATION -------
 	this.TabHeader = nil -- no tab for this page
@@ -265,6 +305,7 @@ local function Initialize()
 			this.PageRoot = ReactRoblox.createRoot(this.Page)
 			this.PageRoot:render(React.createElement(LeaveGameContainer, {
 				dontLeaveFromButton = this.DontLeaveFromButton,
+				setShowLeaving = if FFlagLeaveGameButtonKeepsFocusWhileLeaving then this.SetShowLeaving else nil,
 			}))
 		end
 

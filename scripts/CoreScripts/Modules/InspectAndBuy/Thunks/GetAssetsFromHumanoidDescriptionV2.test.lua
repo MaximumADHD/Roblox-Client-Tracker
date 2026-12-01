@@ -9,6 +9,7 @@ local Rodux = require(CorePackages.Packages.Rodux)
 local Promise = require(CorePackages.Packages.Promise)
 local AvatarExperienceFlags = require(CorePackages.Workspace.Packages.AvatarExperienceFlags)
 local FFlagAXInspectAndBuyAvatarBackground = AvatarExperienceFlags.FFlagAXInspectAndBuyAvatarBackground
+local FFlagAXInspectAndBuySpawnEffects = AvatarExperienceFlags.FFlagAXInspectAndBuySpawnEffects
 
 local InspectAndBuyFolder = script.Parent.Parent
 
@@ -62,9 +63,36 @@ local function createStore(playerId: number?)
 	return store
 end
 
-local function runThunk(store, isForLocalPlayer: boolean, getIsMenuOpen: (() -> boolean)?)
-	local humanoidDescription = MockNetwork.GetMockHumanoidDescriptionEmpty()
-	Thunk.test(GetAssetsFromHumanoidDescriptionV2(humanoidDescription, isForLocalPlayer, getIsMenuOpen), store, {})
+local function runThunk(
+	store,
+	isForLocalPlayer: boolean,
+	getIsMenuOpen: (() -> boolean)?,
+	humanoidDescription: HumanoidDescription?
+)
+	Thunk.test(
+		GetAssetsFromHumanoidDescriptionV2(
+			humanoidDescription or MockNetwork.GetMockHumanoidDescriptionEmpty(),
+			isForLocalPlayer,
+			getIsMenuOpen
+		),
+		store,
+		{}
+	)
+end
+
+local SPAWN_EFFECT_ASSET_ID = 118438665425187
+
+-- Engines older than spawn effects can't create the class.
+-- selene: allow(incorrect_standard_library_use) | AvatarEffectDescription is missing from the selene std
+local canCreateEffect = pcall(Instance.new, "AvatarEffectDescription")
+local itIfCanCreateEffect = (if canCreateEffect then it else it.skip) :: typeof(it)
+
+local function createHumanoidDescriptionWithSpawnEffect(assetId: number): HumanoidDescription
+	local humanoidDescription = Instance.new("HumanoidDescription")
+	local effectDescription = Instance.new("AvatarEffectDescription")
+	effectDescription.AssetId = assetId
+	effectDescription.Parent = humanoidDescription
+	return humanoidDescription
 end
 
 local function lastPreviewedAssetIds(): { string }?
@@ -161,6 +189,28 @@ describe("GetAssetsFromHumanoidDescriptionV2", function()
 			runThunk(createStore(INSPECTED_PLAYER_ID), false)
 
 			expect(#mockBackgroundLookups).toBe(0)
+			expect(lastPreviewedAssetIds()).toEqual({})
+		end)
+	end
+
+	if FFlagAXInspectAndBuySpawnEffects then
+		itIfCanCreateEffect("adds the inspected avatar's equipped spawn effect to the preview request", function()
+			runThunk(createStore(nil), false, nil, createHumanoidDescriptionWithSpawnEffect(SPAWN_EFFECT_ASSET_ID))
+
+			expect(lastPreviewedAssetIds()).toEqual({ tostring(SPAWN_EFFECT_ASSET_ID) })
+		end)
+
+		itIfCanCreateEffect("skips a spawn effect description with no asset", function()
+			runThunk(createStore(nil), false, nil, createHumanoidDescriptionWithSpawnEffect(0))
+
+			expect(lastPreviewedAssetIds()).toEqual({})
+		end)
+	end
+
+	if not FFlagAXInspectAndBuySpawnEffects then
+		itIfCanCreateEffect("does not add the spawn effect to the preview request", function()
+			runThunk(createStore(nil), false, nil, createHumanoidDescriptionWithSpawnEffect(SPAWN_EFFECT_ASSET_ID))
+
 			expect(lastPreviewedAssetIds()).toEqual({})
 		end)
 	end

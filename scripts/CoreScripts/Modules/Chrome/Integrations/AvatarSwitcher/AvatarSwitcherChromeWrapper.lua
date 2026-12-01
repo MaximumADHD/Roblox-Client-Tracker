@@ -12,12 +12,17 @@ local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 
 local React = require(CorePackages.Packages.React)
 local ReactUtils = require(CorePackages.Packages.ReactUtils)
+local Signals = require(CorePackages.Packages.Signals)
 local useEventConnection = ReactUtils.useEventConnection
 local Foundation = require(CorePackages.Packages.Foundation)
 local ChromeService = require(Chrome.Service)
 local ViewportUtil = require(Chrome.ChromeShared.Service.ViewportUtil)
+local closeWindowBesideSideSheet = require(Chrome.Integrations.closeWindowBesideSideSheet)
 local WindowSizeSignal = require(Chrome.ChromeShared.Service.WindowSizeSignal)
 local Constants = require(Chrome.ChromeShared.Unibar.Constants)
+
+local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu
 
 local AvatarSwitcher = require(CorePackages.Workspace.Packages.AvatarSwitcher)
 local AvatarSwitcherContainer = AvatarSwitcher.Components.AvatarSwitcherContainer
@@ -51,6 +56,18 @@ local function AvatarSwitcherChromeWrapper(props: Props)
 
 	local onScreenSizeChanged = React.useCallback(function(screenSize: Vector2)
 		local topBarInset = GuiService.TopbarInset.Max.Y
+		if FFlagKeepSideSheetOpenBesideMenu then
+			-- Every surface beside the sheet uses this same rectangle, so Switch Avatar matches
+			-- the menu pages and the shop instead of sizing itself from its own maximum.
+			local area = InExperienceSideSheet.getBesideSideSheetWindowArea()
+			if area then
+				-- Skip the mobile Chrome max. It is smaller than this rectangle, and the
+				-- constraints toggle that would otherwise ignore it defaults to off.
+				windowSize:requestSize(area.size.X, area.size.Y, true)
+				setFullScreen(false)
+				return
+			end
+		end
 		local shouldEnableFullScreen = screenSize.X < props.maxWindowWidth
 			or screenSize.Y - topBarInset < props.maxWindowHeight
 		if shouldEnableFullScreen then
@@ -73,10 +90,21 @@ local function AvatarSwitcherChromeWrapper(props: Props)
 		local windowSizeConnection = windowSize:connect(function(size)
 			setVerticalLayout(shouldUseVerticalLayout(size))
 		end)
-		onScreenSizeChanged(ViewportUtil.screenSize:get())
+		local disposeBesideSideSheetEffect: (() -> ())? = nil
+		if FFlagKeepSideSheetOpenBesideMenu then
+			disposeBesideSideSheetEffect = Signals.createEffect(function(scope)
+				InExperienceSideSheet.getBesideSideSheetWindowArea(scope)
+				onScreenSizeChanged(ViewportUtil.screenSize:get())
+			end)
+		else
+			onScreenSizeChanged(ViewportUtil.screenSize:get())
+		end
 		return function()
 			screenSizeConnection:disconnect()
 			windowSizeConnection:disconnect()
+			if FFlagKeepSideSheetOpenBesideMenu and disposeBesideSideSheetEffect then
+				disposeBesideSideSheetEffect()
+			end
 		end
 	end, { onScreenSizeChanged } :: { any })
 
@@ -90,7 +118,11 @@ local function AvatarSwitcherChromeWrapper(props: Props)
 			AvatarWorkshopWindow = React.createElement(AvatarWorkshopWindow, {
 				verticalLayout = verticalLayout,
 				onClose = function()
-					ChromeService:toggleWindow(Constants.AVATAR_SWITCHER_ID)
+					if FFlagKeepSideSheetOpenBesideMenu then
+						closeWindowBesideSideSheet(Constants.AVATAR_SWITCHER_ID)
+					else
+						ChromeService:toggleWindow(Constants.AVATAR_SWITCHER_ID)
+					end
 				end,
 			}),
 		})
@@ -103,7 +135,11 @@ local function AvatarSwitcherChromeWrapper(props: Props)
 			getRespawnBehaviour = SettingsHub.GetRespawnBehaviour,
 			respawnBehaviorChangedEvent = SettingsHub.RespawnBehaviourChangedEvent,
 			toggleWindow = function()
-				ChromeService:toggleWindow(Constants.AVATAR_SWITCHER_ID)
+				if FFlagKeepSideSheetOpenBesideMenu then
+					closeWindowBesideSideSheet(Constants.AVATAR_SWITCHER_ID)
+				else
+					ChromeService:toggleWindow(Constants.AVATAR_SWITCHER_ID)
+				end
 			end,
 			verticalLayout = verticalLayout,
 		}),

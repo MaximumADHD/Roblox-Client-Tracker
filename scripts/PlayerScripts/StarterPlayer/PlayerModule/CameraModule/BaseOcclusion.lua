@@ -20,13 +20,13 @@ end
 
 -- Called when character is added
 -- remove with FFlagUserPlayerModuleEngineAPI
-function BaseOcclusion:CharacterAdded(char: Model, player: Player) end
+function BaseOcclusion:CharacterAdded(_char: Model, _player: Player) end
 
 -- remove with FFlagUserPlayerModuleEngineAPI
 -- Called when character is about to be removed
-function BaseOcclusion:CharacterRemoving(char: Model, player: Player) end
+function BaseOcclusion:CharacterRemoving(_char: Model, _player: Player) end
 
-function BaseOcclusion:OnCameraSubjectChanged(newSubject) end
+function BaseOcclusion:OnCameraSubjectChanged(_newSubject) end
 
 --[[ Derived classes are required to override and implement all of the following functions ]]
 --
@@ -36,11 +36,11 @@ function BaseOcclusion:GetOcclusionMode(): Enum.DevCameraOcclusionMode?
 	return nil
 end
 
-function BaseOcclusion:Enable(enabled: boolean)
+function BaseOcclusion:Enable(_enabled: boolean)
 	warn("BaseOcclusion Enable must be overridden by derived classes")
 end
 
-function BaseOcclusion:Update(dt: number, desiredCameraCFrame: CFrame, desiredCameraFocus: CFrame)
+function BaseOcclusion:Update(_dt: number, desiredCameraCFrame: CFrame, desiredCameraFocus: CFrame)
 	warn("BaseOcclusion Update must be overridden by derived classes")
 	return desiredCameraCFrame, desiredCameraFocus
 end

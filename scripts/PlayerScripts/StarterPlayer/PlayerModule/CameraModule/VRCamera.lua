@@ -17,8 +17,6 @@ local TORSO_FORWARD_OFFSET_RATIO = 1 / 8
 local NECK_OFFSET = -0.7
 
 -- requires
-local CameraInput = require(script.Parent:WaitForChild("CameraInput"))
-local Util = require(script.Parent:WaitForChild("CameraUtils"))
 local VRCameraTeleportDetector = require(script.Parent:WaitForChild("VRCameraTeleportDetector"))
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
 local FlagUtil = CommonUtils.get("FlagUtil")
@@ -102,13 +100,8 @@ function VRCamera:Update(timeDelta)
 				newCameraCFrame, newCameraFocus =
 					self:UpdateImmersionCamera(timeDelta, newCameraCFrame, newCameraFocus, lastSubjPos, subjectPosition)
 			else
-				newCameraCFrame, newCameraFocus = self:UpdateFirstPersonTransform(
-					timeDelta,
-					newCameraCFrame,
-					newCameraFocus,
-					lastSubjPos,
-					subjectPosition
-				)
+				newCameraCFrame, newCameraFocus =
+					self:UpdateFirstPersonTransform(timeDelta, newCameraCFrame, newCameraFocus)
 			end
 		else -- 3rd person
 			if VRService.ThirdPersonFollowCamEnabled then
@@ -154,7 +147,7 @@ function VRCamera:GetAvatarFeetWorldYValue(): number?
 	return nil
 end
 
-function VRCamera:UpdateFirstPersonTransform(timeDelta, newCameraCFrame, newCameraFocus, lastSubjPos, subjectPosition)
+function VRCamera:UpdateFirstPersonTransform(timeDelta, newCameraCFrame, newCameraFocus)
 	-- transition from TP to FP
 	if self.needsReset then
 		self:StartFadeFromBlack()
@@ -174,7 +167,7 @@ function VRCamera:UpdateFirstPersonTransform(timeDelta, newCameraCFrame, newCame
 	return newCameraCFrame, newCameraFocus
 end
 
-function VRCamera:UpdateImmersionCamera(timeDelta, newCameraCFrame, newCameraFocus, lastSubjPos, subjectPosition)
+function VRCamera:UpdateImmersionCamera(timeDelta, newCameraCFrame, _newCameraFocus, lastSubjPos, subjectPosition)
 	local subjectCFrame = self:GetSubjectCFrame()
 	local curCamera = workspace.CurrentCamera :: Camera
 

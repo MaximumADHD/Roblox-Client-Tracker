@@ -122,7 +122,9 @@ end)
 local ChatEntryPointNames = require(CorePackages.Workspace.Packages.SocialCommon).Enums.ChatEntryPointNames
 local FFlagAppChatDistinctUnibarEntryPoint =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAppChatDistinctUnibarEntryPoint
+local SideSheetPlacement = require(CorePackages.Workspace.Packages.Chrome).Enums.SideSheetPlacement
 local registerPartyIntegration = require(script.Parent.registerPartyIntegration)
+local FFlagShowPartyEntrypointInSideSheet = require(Chrome.Flags.FFlagShowPartyEntrypointInSideSheet)
 
 local function activate()
 	registerPartyIntegration("party_entrypoint", 0)
@@ -158,3 +160,13 @@ describe("registerPartyIntegration entry point", function()
 		expect(setVisibleCalls[1].entryPoint).toBeNil()
 	end)
 end)
+
+if FFlagShowPartyEntrypointInSideSheet then
+	describe("registerPartyIntegration side sheet placement", function()
+		it("SHOULD place the party entrypoint in the side sheet unibar row", function()
+			registerPartyIntegration("party_entrypoint", 0)
+
+			expect(lastRegisterProps.sideSheetPlacement).toBe(SideSheetPlacement.Unibar)
+		end)
+	end)
+end

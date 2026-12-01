@@ -512,8 +512,6 @@ if FFlagUserPlayerScriptsCCLIntegrationD then
 
 	return AvatarAbilitiesInterface
 else -- FFlagUserPlayerScriptsCCLIntegrationD
-	local Players = game:GetService("Players")
-
 	local AvatarAbilitiesInterface = {}
 	local AbilityManagerActor = nil
 	local humanoid = nil

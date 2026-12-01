@@ -123,6 +123,8 @@ type _Messages =
 		CollectionSlotsLayoutSchema_Props: _CollectionSlotsLayoutSchema_PropsMessage,
 		MuralSectionSchema: _MuralSectionSchemaMessage,
 		MuralSectionSchema_Props: _MuralSectionSchema_PropsMessage,
+		FullBleedHeroSchema: _FullBleedHeroSchemaMessage,
+		FullBleedHeroSchema_Props: _FullBleedHeroSchema_PropsMessage,
 		CollectionGridSchema: _CollectionGridSchemaMessage,
 		CollectionGridSchema_Props: _CollectionGridSchema_PropsMessage,
 		RevealRowsButtonWithDividerSchema: _RevealRowsButtonWithDividerSchemaMessage,
@@ -146,6 +148,10 @@ type _Messages =
 		MarkdownTextSchema_Props: _MarkdownTextSchema_PropsMessage,
 		ChipSchema: _ChipSchemaMessage,
 		ChipSchema_Props: _ChipSchema_PropsMessage,
+		DropdownChipSchema: _DropdownChipSchemaMessage,
+		DropdownChipSchema_Props: _DropdownChipSchema_PropsMessage,
+		RatingSchema: _RatingSchemaMessage,
+		RatingSchema_Props: _RatingSchema_PropsMessage,
 		DualActionChipSchema: _DualActionChipSchemaMessage,
 		DualActionChipSchema_Props: _DualActionChipSchema_PropsMessage,
 		ExpandableTextSchema: _ExpandableTextSchemaMessage,
@@ -214,6 +220,7 @@ type _Messages =
 		FriendRequestButtonSchema_Props: _FriendRequestButtonSchema_PropsMessage,
 		FriendCarouselSchema: _FriendCarouselSchemaMessage,
 		FriendCarouselSchema_Props: _FriendCarouselSchema_PropsMessage,
+		FriendCarouselSchema_WebProps: _FriendCarouselSchema_WebPropsMessage,
 		PymkCarouselSchema: _PymkCarouselSchemaMessage,
 		PymkCarouselSchema_Props: _PymkCarouselSchema_PropsMessage,
 		FriendsOwnedChipSchema: _FriendsOwnedChipSchemaMessage,
@@ -300,6 +307,8 @@ type _Messages =
 		GroupSidebarSchema_Props: _GroupSidebarSchema_PropsMessage,
 		GroupSectionSchema: _GroupSectionSchemaMessage,
 		GroupSectionSchema_Props: _GroupSectionSchema_PropsMessage,
+		GroupHeaderSchema: _GroupHeaderSchemaMessage,
+		GroupHeaderSchema_Props: _GroupHeaderSchema_PropsMessage,
 		ListItemSchema: _ListItemSchemaMessage,
 		ListItemSchema_Props: _ListItemSchema_PropsMessage,
 		SearchAutocompleteSuggestionSchema: _SearchAutocompleteSuggestionSchemaMessage,
@@ -331,6 +340,12 @@ type _Messages =
 		BadgeSchema_Props: _BadgeSchema_PropsMessage,
 		StatusBadgeSchema: _StatusBadgeSchemaMessage,
 		StatusBadgeSchema_Props: _StatusBadgeSchema_PropsMessage,
+		StatusIndicatorSchema: _StatusIndicatorSchemaMessage,
+		StatusIndicatorSchema_Props: _StatusIndicatorSchema_PropsMessage,
+		FloatingBannerSchema: _FloatingBannerSchemaMessage,
+		FloatingBannerSchema_Props: _FloatingBannerSchema_PropsMessage,
+		AvatarIconSchema: _AvatarIconSchemaMessage,
+		AvatarIconSchema_Props: _AvatarIconSchema_PropsMessage,
 		SongTileSchema: _SongTileSchemaMessage,
 		SongTileSchema_Props: _SongTileSchema_PropsMessage,
 		EventTileSchema: _EventTileSchemaMessage,
@@ -3363,6 +3378,7 @@ type _SectionHeaderSchema_PropsFields = {
 	vertical_gap: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
 	allow_interaction_for_directional_input: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
 	tag: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	right_component: NestedComponentProp?,
 }
 
 type _SectionHeaderSchema_PropsPartialFields = {
@@ -3394,6 +3410,7 @@ type _SectionHeaderSchema_PropsPartialFields = {
 	vertical_gap: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
 	allow_interaction_for_directional_input: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
 	tag: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	right_component: NestedComponentProp?,
 }
 
 export type SectionHeaderSchema_Props = typeof(setmetatable(
@@ -4763,6 +4780,82 @@ export type MuralSectionSchema_Props = typeof(setmetatable(
 ))
 type _MuralSectionSchema_PropsMessage = proto.Message<MuralSectionSchema_Props, _MuralSectionSchema_PropsPartialFields>
 
+type _FullBleedHeroSchemaImpl = {
+	__index: _FullBleedHeroSchemaImpl,
+	new: (fields: _FullBleedHeroSchemaPartialFields?) -> FullBleedHeroSchema,
+	encode: (self: FullBleedHeroSchema) -> buffer,
+	decode: (input: buffer) -> FullBleedHeroSchema,
+	jsonEncode: (self: FullBleedHeroSchema) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> FullBleedHeroSchema,
+	descriptor: proto.Descriptor,
+}
+
+type _FullBleedHeroSchemaFields = {
+	props: FullBleedHeroSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+type _FullBleedHeroSchemaPartialFields = {
+	props: FullBleedHeroSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+export type FullBleedHeroSchema = typeof(setmetatable({} :: _FullBleedHeroSchemaFields, {} :: _FullBleedHeroSchemaImpl))
+type _FullBleedHeroSchemaMessage = proto.Message<FullBleedHeroSchema, _FullBleedHeroSchemaPartialFields>
+
+type _FullBleedHeroSchema_PropsImpl = {
+	__index: _FullBleedHeroSchema_PropsImpl,
+	new: (fields: _FullBleedHeroSchema_PropsPartialFields?) -> FullBleedHeroSchema_Props,
+	encode: (self: FullBleedHeroSchema_Props) -> buffer,
+	decode: (input: buffer) -> FullBleedHeroSchema_Props,
+	jsonEncode: (self: FullBleedHeroSchema_Props) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> FullBleedHeroSchema_Props,
+	descriptor: proto.Descriptor,
+}
+
+type _FullBleedHeroSchema_PropsFields = {
+	video_player: LazyNestedComponentProp?,
+	background_image: _roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp?,
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	place_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	content_component: NestedComponentProp?,
+	on_activated: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	bottom_fade_height: _roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp?,
+	background_bottom_bleed: _roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	corner_scrim_rotation: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	bottom_fade_easing_exponent: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	corner_scrim_easing_exponent: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	is_user_intent_mode_autoplay_candidate: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+}
+
+type _FullBleedHeroSchema_PropsPartialFields = {
+	video_player: LazyNestedComponentProp?,
+	background_image: _roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp?,
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	place_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	content_component: NestedComponentProp?,
+	on_activated: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	bottom_fade_height: _roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp?,
+	background_bottom_bleed: _roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	corner_scrim_rotation: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	bottom_fade_easing_exponent: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	corner_scrim_easing_exponent: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	is_user_intent_mode_autoplay_candidate: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+}
+
+export type FullBleedHeroSchema_Props = typeof(setmetatable(
+	{} :: _FullBleedHeroSchema_PropsFields,
+	{} :: _FullBleedHeroSchema_PropsImpl
+))
+type _FullBleedHeroSchema_PropsMessage = proto.Message<
+	FullBleedHeroSchema_Props,
+	_FullBleedHeroSchema_PropsPartialFields
+>
+
 type _CollectionGridSchemaImpl = {
 	__index: _CollectionGridSchemaImpl,
 	new: (fields: _CollectionGridSchemaPartialFields?) -> CollectionGridSchema,
@@ -4824,6 +4917,8 @@ type _CollectionGridSchema_PropsFields = {
 	reveal_rows_component: LazyNestedComponentProp?,
 	preferred_text_size_line_count: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
 	dwell_logging_enabled: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	max_item_height: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
 }
 
 type _CollectionGridSchema_PropsPartialFields = {
@@ -4851,6 +4946,8 @@ type _CollectionGridSchema_PropsPartialFields = {
 	reveal_rows_component: LazyNestedComponentProp?,
 	preferred_text_size_line_count: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
 	dwell_logging_enabled: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	max_item_height: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
 }
 
 export type CollectionGridSchema_Props = typeof(setmetatable(
@@ -5507,6 +5604,135 @@ type _ChipSchema_PropsPartialFields = {
 export type ChipSchema_Props = typeof(setmetatable({} :: _ChipSchema_PropsFields, {} :: _ChipSchema_PropsImpl))
 type _ChipSchema_PropsMessage = proto.Message<ChipSchema_Props, _ChipSchema_PropsPartialFields>
 
+type _DropdownChipSchemaImpl = {
+	__index: _DropdownChipSchemaImpl,
+	new: (fields: _DropdownChipSchemaPartialFields?) -> DropdownChipSchema,
+	encode: (self: DropdownChipSchema) -> buffer,
+	decode: (input: buffer) -> DropdownChipSchema,
+	jsonEncode: (self: DropdownChipSchema) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> DropdownChipSchema,
+	descriptor: proto.Descriptor,
+}
+
+type _DropdownChipSchemaFields = {
+	props: DropdownChipSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+type _DropdownChipSchemaPartialFields = {
+	props: DropdownChipSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+export type DropdownChipSchema = typeof(setmetatable({} :: _DropdownChipSchemaFields, {} :: _DropdownChipSchemaImpl))
+type _DropdownChipSchemaMessage = proto.Message<DropdownChipSchema, _DropdownChipSchemaPartialFields>
+
+type _DropdownChipSchema_PropsImpl = {
+	__index: _DropdownChipSchema_PropsImpl,
+	new: (fields: _DropdownChipSchema_PropsPartialFields?) -> DropdownChipSchema_Props,
+	encode: (self: DropdownChipSchema_Props) -> buffer,
+	decode: (input: buffer) -> DropdownChipSchema_Props,
+	jsonEncode: (self: DropdownChipSchema_Props) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> DropdownChipSchema_Props,
+	descriptor: proto.Descriptor,
+}
+
+type _DropdownChipSchema_PropsFields = {
+	text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	is_checked: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	items: ArrayOfMenuItemProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _DropdownChipSchema_PropsPartialFields = {
+	text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	is_checked: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	items: ArrayOfMenuItemProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type DropdownChipSchema_Props = typeof(setmetatable(
+	{} :: _DropdownChipSchema_PropsFields,
+	{} :: _DropdownChipSchema_PropsImpl
+))
+type _DropdownChipSchema_PropsMessage = proto.Message<DropdownChipSchema_Props, _DropdownChipSchema_PropsPartialFields>
+
+type _RatingSchemaImpl = {
+	__index: _RatingSchemaImpl,
+	new: (fields: _RatingSchemaPartialFields?) -> RatingSchema,
+	encode: (self: RatingSchema) -> buffer,
+	decode: (input: buffer) -> RatingSchema,
+	jsonEncode: (self: RatingSchema) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> RatingSchema,
+	descriptor: proto.Descriptor,
+}
+
+type _RatingSchemaFields = {
+	props: RatingSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+type _RatingSchemaPartialFields = {
+	props: RatingSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+export type RatingSchema = typeof(setmetatable({} :: _RatingSchemaFields, {} :: _RatingSchemaImpl))
+type _RatingSchemaMessage = proto.Message<RatingSchema, _RatingSchemaPartialFields>
+
+type _RatingSchema_PropsImpl = {
+	__index: _RatingSchema_PropsImpl,
+	new: (fields: _RatingSchema_PropsPartialFields?) -> RatingSchema_Props,
+	encode: (self: RatingSchema_Props) -> buffer,
+	decode: (input: buffer) -> RatingSchema_Props,
+	jsonEncode: (self: RatingSchema_Props) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> RatingSchema_Props,
+	descriptor: proto.Descriptor,
+}
+
+type _RatingSchema_PropsFields = {
+	text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	size: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	value: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	on_thumb_up: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	on_thumb_down: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	selectable: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _RatingSchema_PropsPartialFields = {
+	text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	size: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	value: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	on_thumb_up: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	on_thumb_down: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	selectable: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type RatingSchema_Props = typeof(setmetatable({} :: _RatingSchema_PropsFields, {} :: _RatingSchema_PropsImpl))
+type _RatingSchema_PropsMessage = proto.Message<RatingSchema_Props, _RatingSchema_PropsPartialFields>
+
 type _DualActionChipSchemaImpl = {
 	__index: _DualActionChipSchemaImpl,
 	new: (fields: _DualActionChipSchemaPartialFields?) -> DualActionChipSchema,
@@ -6070,6 +6296,8 @@ type _GameTileHiddenStateSchema_PropsFields = {
 	undo_button_component: LazyNestedComponentProp?,
 	on_undo_activated: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
 	container_tag: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	feedback_button_component: LazyNestedComponentProp?,
+	on_feedback_activated: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
 }
 
 type _GameTileHiddenStateSchema_PropsPartialFields = {
@@ -6077,6 +6305,8 @@ type _GameTileHiddenStateSchema_PropsPartialFields = {
 	undo_button_component: LazyNestedComponentProp?,
 	on_undo_activated: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
 	container_tag: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	feedback_button_component: LazyNestedComponentProp?,
+	on_feedback_activated: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
 }
 
 export type GameTileHiddenStateSchema_Props = typeof(setmetatable(
@@ -7694,11 +7924,13 @@ type _FriendCarouselSchemaImpl = {
 type _FriendCarouselSchemaFields = {
 	props: FriendCarouselSchema_Props?,
 	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+	web_props: FriendCarouselSchema_WebProps?,
 }
 
 type _FriendCarouselSchemaPartialFields = {
 	props: FriendCarouselSchema_Props?,
 	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+	web_props: FriendCarouselSchema_WebProps?,
 }
 
 export type FriendCarouselSchema = typeof(setmetatable(
@@ -7719,10 +7951,12 @@ type _FriendCarouselSchema_PropsImpl = {
 
 type _FriendCarouselSchema_PropsFields = {
 	sort_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	title: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 type _FriendCarouselSchema_PropsPartialFields = {
 	sort_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	title: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 export type FriendCarouselSchema_Props = typeof(setmetatable(
@@ -7732,6 +7966,33 @@ export type FriendCarouselSchema_Props = typeof(setmetatable(
 type _FriendCarouselSchema_PropsMessage = proto.Message<
 	FriendCarouselSchema_Props,
 	_FriendCarouselSchema_PropsPartialFields
+>
+
+type _FriendCarouselSchema_WebPropsImpl = {
+	__index: _FriendCarouselSchema_WebPropsImpl,
+	new: (fields: _FriendCarouselSchema_WebPropsPartialFields?) -> FriendCarouselSchema_WebProps,
+	encode: (self: FriendCarouselSchema_WebProps) -> buffer,
+	decode: (input: buffer) -> FriendCarouselSchema_WebProps,
+	jsonEncode: (self: FriendCarouselSchema_WebProps) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> FriendCarouselSchema_WebProps,
+	descriptor: proto.Descriptor,
+}
+
+type _FriendCarouselSchema_WebPropsFields = {
+	title_heading_level: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _FriendCarouselSchema_WebPropsPartialFields = {
+	title_heading_level: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type FriendCarouselSchema_WebProps = typeof(setmetatable(
+	{} :: _FriendCarouselSchema_WebPropsFields,
+	{} :: _FriendCarouselSchema_WebPropsImpl
+))
+type _FriendCarouselSchema_WebPropsMessage = proto.Message<
+	FriendCarouselSchema_WebProps,
+	_FriendCarouselSchema_WebPropsPartialFields
 >
 
 type _PymkCarouselSchemaImpl = {
@@ -10611,6 +10872,83 @@ export type GroupSectionSchema_Props = typeof(setmetatable(
 ))
 type _GroupSectionSchema_PropsMessage = proto.Message<GroupSectionSchema_Props, _GroupSectionSchema_PropsPartialFields>
 
+type _GroupHeaderSchemaImpl = {
+	__index: _GroupHeaderSchemaImpl,
+	new: (fields: _GroupHeaderSchemaPartialFields?) -> GroupHeaderSchema,
+	encode: (self: GroupHeaderSchema) -> buffer,
+	decode: (input: buffer) -> GroupHeaderSchema,
+	jsonEncode: (self: GroupHeaderSchema) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupHeaderSchema,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupHeaderSchemaFields = {
+	props: GroupHeaderSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+type _GroupHeaderSchemaPartialFields = {
+	props: GroupHeaderSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+export type GroupHeaderSchema = typeof(setmetatable({} :: _GroupHeaderSchemaFields, {} :: _GroupHeaderSchemaImpl))
+type _GroupHeaderSchemaMessage = proto.Message<GroupHeaderSchema, _GroupHeaderSchemaPartialFields>
+
+type _GroupHeaderSchema_PropsImpl = {
+	__index: _GroupHeaderSchema_PropsImpl,
+	new: (fields: _GroupHeaderSchema_PropsPartialFields?) -> GroupHeaderSchema_Props,
+	encode: (self: GroupHeaderSchema_Props) -> buffer,
+	decode: (input: buffer) -> GroupHeaderSchema_Props,
+	jsonEncode: (self: GroupHeaderSchema_Props) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupHeaderSchema_Props,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupHeaderSchema_PropsFields = {
+	group_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	is_verified: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	member_count: _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop?,
+	description: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	cover_photo_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	owner_name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	owner_is_verified: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	role_name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	buttons: _roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp?,
+	menu_items: _roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp?,
+	join_disabled_reason: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	state: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	discovery_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _GroupHeaderSchema_PropsPartialFields = {
+	group_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	is_verified: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	member_count: _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop?,
+	description: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	cover_photo_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	owner_name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	owner_is_verified: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	role_name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	buttons: _roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp?,
+	menu_items: _roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp?,
+	join_disabled_reason: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	state: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	discovery_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type GroupHeaderSchema_Props = typeof(setmetatable(
+	{} :: _GroupHeaderSchema_PropsFields,
+	{} :: _GroupHeaderSchema_PropsImpl
+))
+type _GroupHeaderSchema_PropsMessage = proto.Message<GroupHeaderSchema_Props, _GroupHeaderSchema_PropsPartialFields>
+
 type _ListItemSchemaImpl = {
 	__index: _ListItemSchemaImpl,
 	new: (fields: _ListItemSchemaPartialFields?) -> ListItemSchema,
@@ -11591,6 +11929,221 @@ export type StatusBadgeSchema_Props = typeof(setmetatable(
 	{} :: _StatusBadgeSchema_PropsImpl
 ))
 type _StatusBadgeSchema_PropsMessage = proto.Message<StatusBadgeSchema_Props, _StatusBadgeSchema_PropsPartialFields>
+
+type _StatusIndicatorSchemaImpl = {
+	__index: _StatusIndicatorSchemaImpl,
+	new: (fields: _StatusIndicatorSchemaPartialFields?) -> StatusIndicatorSchema,
+	encode: (self: StatusIndicatorSchema) -> buffer,
+	decode: (input: buffer) -> StatusIndicatorSchema,
+	jsonEncode: (self: StatusIndicatorSchema) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> StatusIndicatorSchema,
+	descriptor: proto.Descriptor,
+}
+
+type _StatusIndicatorSchemaFields = {
+	props: StatusIndicatorSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+type _StatusIndicatorSchemaPartialFields = {
+	props: StatusIndicatorSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+export type StatusIndicatorSchema = typeof(setmetatable(
+	{} :: _StatusIndicatorSchemaFields,
+	{} :: _StatusIndicatorSchemaImpl
+))
+type _StatusIndicatorSchemaMessage = proto.Message<StatusIndicatorSchema, _StatusIndicatorSchemaPartialFields>
+
+type _StatusIndicatorSchema_PropsImpl = {
+	__index: _StatusIndicatorSchema_PropsImpl,
+	new: (fields: _StatusIndicatorSchema_PropsPartialFields?) -> StatusIndicatorSchema_Props,
+	encode: (self: StatusIndicatorSchema_Props) -> buffer,
+	decode: (input: buffer) -> StatusIndicatorSchema_Props,
+	jsonEncode: (self: StatusIndicatorSchema_Props) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> StatusIndicatorSchema_Props,
+	descriptor: proto.Descriptor,
+}
+
+type _StatusIndicatorSchema_PropsFields = {
+	variant: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	shape: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	size: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	value: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	max: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	mask: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _StatusIndicatorSchema_PropsPartialFields = {
+	variant: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	shape: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	size: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	value: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	max: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	mask: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type StatusIndicatorSchema_Props = typeof(setmetatable(
+	{} :: _StatusIndicatorSchema_PropsFields,
+	{} :: _StatusIndicatorSchema_PropsImpl
+))
+type _StatusIndicatorSchema_PropsMessage = proto.Message<
+	StatusIndicatorSchema_Props,
+	_StatusIndicatorSchema_PropsPartialFields
+>
+
+type _FloatingBannerSchemaImpl = {
+	__index: _FloatingBannerSchemaImpl,
+	new: (fields: _FloatingBannerSchemaPartialFields?) -> FloatingBannerSchema,
+	encode: (self: FloatingBannerSchema) -> buffer,
+	decode: (input: buffer) -> FloatingBannerSchema,
+	jsonEncode: (self: FloatingBannerSchema) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> FloatingBannerSchema,
+	descriptor: proto.Descriptor,
+}
+
+type _FloatingBannerSchemaFields = {
+	props: FloatingBannerSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+type _FloatingBannerSchemaPartialFields = {
+	props: FloatingBannerSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+export type FloatingBannerSchema = typeof(setmetatable(
+	{} :: _FloatingBannerSchemaFields,
+	{} :: _FloatingBannerSchemaImpl
+))
+type _FloatingBannerSchemaMessage = proto.Message<FloatingBannerSchema, _FloatingBannerSchemaPartialFields>
+
+type _FloatingBannerSchema_PropsImpl = {
+	__index: _FloatingBannerSchema_PropsImpl,
+	new: (fields: _FloatingBannerSchema_PropsPartialFields?) -> FloatingBannerSchema_Props,
+	encode: (self: FloatingBannerSchema_Props) -> buffer,
+	decode: (input: buffer) -> FloatingBannerSchema_Props,
+	jsonEncode: (self: FloatingBannerSchema_Props) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> FloatingBannerSchema_Props,
+	descriptor: proto.Descriptor,
+}
+
+type _FloatingBannerSchema_PropsFields = {
+	is_open: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	title: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	description: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	thumbnail_image: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	thumbnail_icon: _roblox_apppageplatform_shared_v1beta1_prop_types.FoundationIconConfigProp?,
+	thumbnail_user_id: _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop?,
+	thumbnail_user_presence: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	thumbnail_component: NestedComponentProp?,
+	primary_action: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	on_close: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	on_close_complete: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _FloatingBannerSchema_PropsPartialFields = {
+	is_open: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	title: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	description: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	thumbnail_image: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	thumbnail_icon: _roblox_apppageplatform_shared_v1beta1_prop_types.FoundationIconConfigProp?,
+	thumbnail_user_id: _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop?,
+	thumbnail_user_presence: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	thumbnail_component: NestedComponentProp?,
+	primary_action: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	on_close: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	on_close_complete: _roblox_apppageplatform_shared_v1beta1_actions.ActionProp?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type FloatingBannerSchema_Props = typeof(setmetatable(
+	{} :: _FloatingBannerSchema_PropsFields,
+	{} :: _FloatingBannerSchema_PropsImpl
+))
+type _FloatingBannerSchema_PropsMessage = proto.Message<
+	FloatingBannerSchema_Props,
+	_FloatingBannerSchema_PropsPartialFields
+>
+
+type _AvatarIconSchemaImpl = {
+	__index: _AvatarIconSchemaImpl,
+	new: (fields: _AvatarIconSchemaPartialFields?) -> AvatarIconSchema,
+	encode: (self: AvatarIconSchema) -> buffer,
+	decode: (input: buffer) -> AvatarIconSchema,
+	jsonEncode: (self: AvatarIconSchema) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> AvatarIconSchema,
+	descriptor: proto.Descriptor,
+}
+
+type _AvatarIconSchemaFields = {
+	props: AvatarIconSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+type _AvatarIconSchemaPartialFields = {
+	props: AvatarIconSchema_Props?,
+	shared: _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared?,
+}
+
+export type AvatarIconSchema = typeof(setmetatable({} :: _AvatarIconSchemaFields, {} :: _AvatarIconSchemaImpl))
+type _AvatarIconSchemaMessage = proto.Message<AvatarIconSchema, _AvatarIconSchemaPartialFields>
+
+type _AvatarIconSchema_PropsImpl = {
+	__index: _AvatarIconSchema_PropsImpl,
+	new: (fields: _AvatarIconSchema_PropsPartialFields?) -> AvatarIconSchema_Props,
+	encode: (self: AvatarIconSchema_Props) -> buffer,
+	decode: (input: buffer) -> AvatarIconSchema_Props,
+	jsonEncode: (self: AvatarIconSchema_Props) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> AvatarIconSchema_Props,
+	descriptor: proto.Descriptor,
+}
+
+type _AvatarIconSchema_PropsFields = {
+	user_id: _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop?,
+	size: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	background_style: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp?,
+	backplate_style: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _AvatarIconSchema_PropsPartialFields = {
+	user_id: _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop?,
+	size: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	background_style: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp?,
+	backplate_style: _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp?,
+	layout_order: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	anchor_point: _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop?,
+	position: _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop?,
+	visible: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	z_index: _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop?,
+	test_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type AvatarIconSchema_Props = typeof(setmetatable(
+	{} :: _AvatarIconSchema_PropsFields,
+	{} :: _AvatarIconSchema_PropsImpl
+))
+type _AvatarIconSchema_PropsMessage = proto.Message<AvatarIconSchema_Props, _AvatarIconSchema_PropsPartialFields>
 
 type _SongTileSchemaImpl = {
 	__index: _SongTileSchemaImpl,
@@ -13660,6 +14213,8 @@ type _SponsoredTwoByOneTileSchema_PropsFields = {
 	overflow_menu_component: LazyNestedComponentProp?,
 	hidden_state_component: LazyNestedComponentProp?,
 	footnote_text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	content_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	clickout_url: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 type _SponsoredTwoByOneTileSchema_PropsPartialFields = {
@@ -13683,6 +14238,8 @@ type _SponsoredTwoByOneTileSchema_PropsPartialFields = {
 	overflow_menu_component: LazyNestedComponentProp?,
 	hidden_state_component: LazyNestedComponentProp?,
 	footnote_text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	content_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	clickout_url: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 export type SponsoredTwoByOneTileSchema_Props = typeof(setmetatable(
@@ -14436,6 +14993,13 @@ type _UiComponentSchemaFields = {
 		| { type: "status_badge", value: StatusBadgeSchema }
 		| { type: "collection_slots_layout", value: CollectionSlotsLayoutSchema }
 		| { type: "mural_section", value: MuralSectionSchema }
+		| { type: "status_indicator", value: StatusIndicatorSchema }
+		| { type: "rating", value: RatingSchema }
+		| { type: "floating_banner", value: FloatingBannerSchema }
+		| { type: "dropdown_chip", value: DropdownChipSchema }
+		| { type: "full_bleed_hero", value: FullBleedHeroSchema }
+		| { type: "group_header", value: GroupHeaderSchema }
+		| { type: "avatar_icon", value: AvatarIconSchema }
 	)?,
 }
 
@@ -14569,6 +15133,13 @@ type _UiComponentSchemaPartialFields = {
 		| { type: "status_badge", value: StatusBadgeSchema }
 		| { type: "collection_slots_layout", value: CollectionSlotsLayoutSchema }
 		| { type: "mural_section", value: MuralSectionSchema }
+		| { type: "status_indicator", value: StatusIndicatorSchema }
+		| { type: "rating", value: RatingSchema }
+		| { type: "floating_banner", value: FloatingBannerSchema }
+		| { type: "dropdown_chip", value: DropdownChipSchema }
+		| { type: "full_bleed_hero", value: FullBleedHeroSchema }
+		| { type: "group_header", value: GroupHeaderSchema }
+		| { type: "avatar_icon", value: AvatarIconSchema }
 	)?,
 }
 
@@ -33615,6 +34186,7 @@ do
 				then nil
 				else data.allow_interaction_for_directional_input,
 			tag = if data == nil or data.tag == nil then nil else data.tag,
+			right_component = if data == nil or data.right_component == nil then nil else data.right_component,
 		}, _SectionHeaderSchema_PropsImpl :: _SectionHeaderSchema_PropsImpl)
 	end
 
@@ -33790,6 +34362,12 @@ do
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
+		if self.right_component ~= nil then
+			local encoded = self.right_component:encode()
+			output, cursor = proto.writeTag(output, cursor, 29, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -33953,6 +34531,11 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.tag = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
+				elseif field == 29 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.right_component = messages.NestedComponentProp.decode(value)
+					continue
 				end
 
 				local length
@@ -34090,6 +34673,10 @@ do
 
 		if self.tag ~= nil then
 			output.tag = self.tag:jsonEncode()
+		end
+
+		if self.right_component ~= nil then
+			output.rightComponent = self.right_component:jsonEncode()
 		end
 
 		return output
@@ -34344,6 +34931,14 @@ do
 
 		if input.tag ~= nil then
 			self.tag = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.tag)
+		end
+
+		if input.right_component ~= nil then
+			self.right_component = messages.NestedComponentProp.jsonDecode(input.right_component)
+		end
+
+		if input.rightComponent ~= nil then
+			self.right_component = messages.NestedComponentProp.jsonDecode(input.rightComponent)
 		end
 
 		return self
@@ -44461,6 +45056,586 @@ do
 end
 
 do
+	local _FullBleedHeroSchemaImpl = {}
+	_FullBleedHeroSchemaImpl.__index = _FullBleedHeroSchemaImpl
+
+	function _FullBleedHeroSchemaImpl.new(data: _FullBleedHeroSchemaPartialFields?): FullBleedHeroSchema
+		return setmetatable({
+			props = if data == nil or data.props == nil then nil else data.props,
+			shared = if data == nil or data.shared == nil then nil else data.shared,
+		}, _FullBleedHeroSchemaImpl :: _FullBleedHeroSchemaImpl)
+	end
+
+	function _FullBleedHeroSchemaImpl.encode(self: FullBleedHeroSchema): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.props ~= nil then
+			local encoded = self.props:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shared ~= nil then
+			local encoded = self.shared:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _FullBleedHeroSchemaImpl.decode(input: buffer): FullBleedHeroSchema
+		local self = _FullBleedHeroSchemaImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.props = messages.FullBleedHeroSchema_Props.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _FullBleedHeroSchemaImpl.jsonEncode(self: FullBleedHeroSchema): any
+		local output = {}
+
+		if self.props ~= nil then
+			output.props = self.props:jsonEncode()
+		end
+
+		if self.shared ~= nil then
+			output.shared = self.shared:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _FullBleedHeroSchemaImpl.jsonDecode(input: { [string]: any }): FullBleedHeroSchema
+		local self = _FullBleedHeroSchemaImpl.new()
+
+		if input.props ~= nil then
+			self.props = messages.FullBleedHeroSchema_Props.jsonDecode(input.props)
+		end
+
+		if input.shared ~= nil then
+			self.shared =
+				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		return self
+	end
+
+	_FullBleedHeroSchemaImpl.descriptor = {
+		name = "FullBleedHeroSchema",
+		fullName = "roblox.apppageplatform.shared.v1beta1.FullBleedHeroSchema",
+	}
+
+	messages.FullBleedHeroSchema = _FullBleedHeroSchemaImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.FullBleedHeroSchema)
+end
+
+do
+	local _FullBleedHeroSchema_PropsImpl = {}
+	_FullBleedHeroSchema_PropsImpl.__index = _FullBleedHeroSchema_PropsImpl
+
+	function _FullBleedHeroSchema_PropsImpl.new(
+		data: _FullBleedHeroSchema_PropsPartialFields?
+	): FullBleedHeroSchema_Props
+		return setmetatable({
+			video_player = if data == nil or data.video_player == nil then nil else data.video_player,
+			background_image = if data == nil or data.background_image == nil then nil else data.background_image,
+			universe_id = if data == nil or data.universe_id == nil then nil else data.universe_id,
+			place_id = if data == nil or data.place_id == nil then nil else data.place_id,
+			content_component = if data == nil or data.content_component == nil then nil else data.content_component,
+			on_activated = if data == nil or data.on_activated == nil then nil else data.on_activated,
+			bottom_fade_height = if data == nil or data.bottom_fade_height == nil then nil else data.bottom_fade_height,
+			background_bottom_bleed = if data == nil or data.background_bottom_bleed == nil
+				then nil
+				else data.background_bottom_bleed,
+			layout_order = if data == nil or data.layout_order == nil then nil else data.layout_order,
+			test_id = if data == nil or data.test_id == nil then nil else data.test_id,
+			corner_scrim_rotation = if data == nil or data.corner_scrim_rotation == nil
+				then nil
+				else data.corner_scrim_rotation,
+			bottom_fade_easing_exponent = if data == nil or data.bottom_fade_easing_exponent == nil
+				then nil
+				else data.bottom_fade_easing_exponent,
+			corner_scrim_easing_exponent = if data == nil or data.corner_scrim_easing_exponent == nil
+				then nil
+				else data.corner_scrim_easing_exponent,
+			is_user_intent_mode_autoplay_candidate = if data == nil
+					or data.is_user_intent_mode_autoplay_candidate == nil
+				then nil
+				else data.is_user_intent_mode_autoplay_candidate,
+		}, _FullBleedHeroSchema_PropsImpl :: _FullBleedHeroSchema_PropsImpl)
+	end
+
+	function _FullBleedHeroSchema_PropsImpl.encode(self: FullBleedHeroSchema_Props): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.video_player ~= nil then
+			local encoded = self.video_player:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.background_image ~= nil then
+			local encoded = self.background_image:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.universe_id ~= nil then
+			local encoded = self.universe_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.place_id ~= nil then
+			local encoded = self.place_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.content_component ~= nil then
+			local encoded = self.content_component:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.on_activated ~= nil then
+			local encoded = self.on_activated:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.bottom_fade_height ~= nil then
+			local encoded = self.bottom_fade_height:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.background_bottom_bleed ~= nil then
+			local encoded = self.background_bottom_bleed:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.layout_order ~= nil then
+			local encoded = self.layout_order:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.test_id ~= nil then
+			local encoded = self.test_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.corner_scrim_rotation ~= nil then
+			local encoded = self.corner_scrim_rotation:encode()
+			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.bottom_fade_easing_exponent ~= nil then
+			local encoded = self.bottom_fade_easing_exponent:encode()
+			output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.corner_scrim_easing_exponent ~= nil then
+			local encoded = self.corner_scrim_easing_exponent:encode()
+			output, cursor = proto.writeTag(output, cursor, 13, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.is_user_intent_mode_autoplay_candidate ~= nil then
+			local encoded = self.is_user_intent_mode_autoplay_candidate:encode()
+			output, cursor = proto.writeTag(output, cursor, 14, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _FullBleedHeroSchema_PropsImpl.decode(input: buffer): FullBleedHeroSchema_Props
+		local self = _FullBleedHeroSchema_PropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.video_player = messages.LazyNestedComponentProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.background_image =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.place_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.content_component = messages.NestedComponentProp.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.on_activated = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.bottom_fade_height =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.background_bottom_bleed =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.layout_order = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 11 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.corner_scrim_rotation =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 12 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.bottom_fade_easing_exponent =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.decode(value)
+					continue
+				elseif field == 13 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.corner_scrim_easing_exponent =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.decode(value)
+					continue
+				elseif field == 14 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.is_user_intent_mode_autoplay_candidate =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _FullBleedHeroSchema_PropsImpl.jsonEncode(self: FullBleedHeroSchema_Props): any
+		local output = {}
+
+		if self.video_player ~= nil then
+			output.videoPlayer = self.video_player:jsonEncode()
+		end
+
+		if self.background_image ~= nil then
+			output.backgroundImage = self.background_image:jsonEncode()
+		end
+
+		if self.universe_id ~= nil then
+			output.universeId = self.universe_id:jsonEncode()
+		end
+
+		if self.place_id ~= nil then
+			output.placeId = self.place_id:jsonEncode()
+		end
+
+		if self.content_component ~= nil then
+			output.contentComponent = self.content_component:jsonEncode()
+		end
+
+		if self.on_activated ~= nil then
+			output.onActivated = self.on_activated:jsonEncode()
+		end
+
+		if self.bottom_fade_height ~= nil then
+			output.bottomFadeHeight = self.bottom_fade_height:jsonEncode()
+		end
+
+		if self.background_bottom_bleed ~= nil then
+			output.backgroundBottomBleed = self.background_bottom_bleed:jsonEncode()
+		end
+
+		if self.layout_order ~= nil then
+			output.layoutOrder = self.layout_order:jsonEncode()
+		end
+
+		if self.test_id ~= nil then
+			output.testId = self.test_id:jsonEncode()
+		end
+
+		if self.corner_scrim_rotation ~= nil then
+			output.cornerScrimRotation = self.corner_scrim_rotation:jsonEncode()
+		end
+
+		if self.bottom_fade_easing_exponent ~= nil then
+			output.bottomFadeEasingExponent = self.bottom_fade_easing_exponent:jsonEncode()
+		end
+
+		if self.corner_scrim_easing_exponent ~= nil then
+			output.cornerScrimEasingExponent = self.corner_scrim_easing_exponent:jsonEncode()
+		end
+
+		if self.is_user_intent_mode_autoplay_candidate ~= nil then
+			output.isUserIntentModeAutoplayCandidate = self.is_user_intent_mode_autoplay_candidate:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _FullBleedHeroSchema_PropsImpl.jsonDecode(input: { [string]: any }): FullBleedHeroSchema_Props
+		local self = _FullBleedHeroSchema_PropsImpl.new()
+
+		if input.video_player ~= nil then
+			self.video_player = messages.LazyNestedComponentProp.jsonDecode(input.video_player)
+		end
+
+		if input.videoPlayer ~= nil then
+			self.video_player = messages.LazyNestedComponentProp.jsonDecode(input.videoPlayer)
+		end
+
+		if input.background_image ~= nil then
+			self.background_image =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp.jsonDecode(input.background_image)
+		end
+
+		if input.backgroundImage ~= nil then
+			self.background_image =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ImageStringProp.jsonDecode(input.backgroundImage)
+		end
+
+		if input.universe_id ~= nil then
+			self.universe_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universe_id)
+		end
+
+		if input.universeId ~= nil then
+			self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universeId)
+		end
+
+		if input.place_id ~= nil then
+			self.place_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.place_id)
+		end
+
+		if input.placeId ~= nil then
+			self.place_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.placeId)
+		end
+
+		if input.content_component ~= nil then
+			self.content_component = messages.NestedComponentProp.jsonDecode(input.content_component)
+		end
+
+		if input.contentComponent ~= nil then
+			self.content_component = messages.NestedComponentProp.jsonDecode(input.contentComponent)
+		end
+
+		if input.on_activated ~= nil then
+			self.on_activated = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.on_activated)
+		end
+
+		if input.onActivated ~= nil then
+			self.on_activated = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.onActivated)
+		end
+
+		if input.bottom_fade_height ~= nil then
+			self.bottom_fade_height =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp.jsonDecode(input.bottom_fade_height)
+		end
+
+		if input.bottomFadeHeight ~= nil then
+			self.bottom_fade_height =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp.jsonDecode(input.bottomFadeHeight)
+		end
+
+		if input.background_bottom_bleed ~= nil then
+			self.background_bottom_bleed =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp.jsonDecode(
+					input.background_bottom_bleed
+				)
+		end
+
+		if input.backgroundBottomBleed ~= nil then
+			self.background_bottom_bleed =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.UiScaledFloatProp.jsonDecode(
+					input.backgroundBottomBleed
+				)
+		end
+
+		if input.layout_order ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layout_order)
+		end
+
+		if input.layoutOrder ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layoutOrder)
+		end
+
+		if input.test_id ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.test_id)
+		end
+
+		if input.testId ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.testId)
+		end
+
+		if input.corner_scrim_rotation ~= nil then
+			self.corner_scrim_rotation =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.corner_scrim_rotation)
+		end
+
+		if input.cornerScrimRotation ~= nil then
+			self.corner_scrim_rotation =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.cornerScrimRotation)
+		end
+
+		if input.bottom_fade_easing_exponent ~= nil then
+			self.bottom_fade_easing_exponent = _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(
+				input.bottom_fade_easing_exponent
+			)
+		end
+
+		if input.bottomFadeEasingExponent ~= nil then
+			self.bottom_fade_easing_exponent =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(input.bottomFadeEasingExponent)
+		end
+
+		if input.corner_scrim_easing_exponent ~= nil then
+			self.corner_scrim_easing_exponent = _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(
+				input.corner_scrim_easing_exponent
+			)
+		end
+
+		if input.cornerScrimEasingExponent ~= nil then
+			self.corner_scrim_easing_exponent =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(input.cornerScrimEasingExponent)
+		end
+
+		if input.is_user_intent_mode_autoplay_candidate ~= nil then
+			self.is_user_intent_mode_autoplay_candidate =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(
+					input.is_user_intent_mode_autoplay_candidate
+				)
+		end
+
+		if input.isUserIntentModeAutoplayCandidate ~= nil then
+			self.is_user_intent_mode_autoplay_candidate =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(
+					input.isUserIntentModeAutoplayCandidate
+				)
+		end
+
+		return self
+	end
+
+	_FullBleedHeroSchema_PropsImpl.descriptor = {
+		name = "FullBleedHeroSchema_Props",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Props",
+	}
+
+	messages.FullBleedHeroSchema_Props = _FullBleedHeroSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.FullBleedHeroSchema_Props)
+end
+
+do
 	local _CollectionGridSchemaImpl = {}
 	_CollectionGridSchemaImpl.__index = _CollectionGridSchemaImpl
 
@@ -44646,6 +45821,8 @@ do
 			dwell_logging_enabled = if data == nil or data.dwell_logging_enabled == nil
 				then nil
 				else data.dwell_logging_enabled,
+			max_item_height = if data == nil or data.max_item_height == nil then nil else data.max_item_height,
+			z_index = if data == nil or data.z_index == nil then nil else data.z_index,
 		}, _CollectionGridSchema_PropsImpl :: _CollectionGridSchema_PropsImpl)
 	end
 
@@ -44794,6 +45971,18 @@ do
 		if self.dwell_logging_enabled ~= nil then
 			local encoded = self.dwell_logging_enabled:encode()
 			output, cursor = proto.writeTag(output, cursor, 24, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.max_item_height ~= nil then
+			local encoded = self.max_item_height:encode()
+			output, cursor = proto.writeTag(output, cursor, 25, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.z_index ~= nil then
+			local encoded = self.z_index:encode()
+			output, cursor = proto.writeTag(output, cursor, 26, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -44950,6 +46139,16 @@ do
 					self.dwell_logging_enabled =
 						_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
 					continue
+				elseif field == 25 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.max_item_height = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 26 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
 				end
 
 				local length
@@ -45071,6 +46270,14 @@ do
 
 		if self.dwell_logging_enabled ~= nil then
 			output.dwellLoggingEnabled = self.dwell_logging_enabled:jsonEncode()
+		end
+
+		if self.max_item_height ~= nil then
+			output.maxItemHeight = self.max_item_height:jsonEncode()
+		end
+
+		if self.z_index ~= nil then
+			output.zIndex = self.z_index:jsonEncode()
 		end
 
 		return output
@@ -45298,6 +46505,24 @@ do
 		if input.dwellLoggingEnabled ~= nil then
 			self.dwell_logging_enabled =
 				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.dwellLoggingEnabled)
+		end
+
+		if input.max_item_height ~= nil then
+			self.max_item_height =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.max_item_height)
+		end
+
+		if input.maxItemHeight ~= nil then
+			self.max_item_height =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.maxItemHeight)
+		end
+
+		if input.z_index ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.z_index)
+		end
+
+		if input.zIndex ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.zIndex)
 		end
 
 		return self
@@ -49237,6 +50462,873 @@ do
 end
 
 do
+	local _DropdownChipSchemaImpl = {}
+	_DropdownChipSchemaImpl.__index = _DropdownChipSchemaImpl
+
+	function _DropdownChipSchemaImpl.new(data: _DropdownChipSchemaPartialFields?): DropdownChipSchema
+		return setmetatable({
+			props = if data == nil or data.props == nil then nil else data.props,
+			shared = if data == nil or data.shared == nil then nil else data.shared,
+		}, _DropdownChipSchemaImpl :: _DropdownChipSchemaImpl)
+	end
+
+	function _DropdownChipSchemaImpl.encode(self: DropdownChipSchema): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.props ~= nil then
+			local encoded = self.props:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shared ~= nil then
+			local encoded = self.shared:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _DropdownChipSchemaImpl.decode(input: buffer): DropdownChipSchema
+		local self = _DropdownChipSchemaImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.props = messages.DropdownChipSchema_Props.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _DropdownChipSchemaImpl.jsonEncode(self: DropdownChipSchema): any
+		local output = {}
+
+		if self.props ~= nil then
+			output.props = self.props:jsonEncode()
+		end
+
+		if self.shared ~= nil then
+			output.shared = self.shared:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _DropdownChipSchemaImpl.jsonDecode(input: { [string]: any }): DropdownChipSchema
+		local self = _DropdownChipSchemaImpl.new()
+
+		if input.props ~= nil then
+			self.props = messages.DropdownChipSchema_Props.jsonDecode(input.props)
+		end
+
+		if input.shared ~= nil then
+			self.shared =
+				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		return self
+	end
+
+	_DropdownChipSchemaImpl.descriptor = {
+		name = "DropdownChipSchema",
+		fullName = "roblox.apppageplatform.shared.v1beta1.DropdownChipSchema",
+	}
+
+	messages.DropdownChipSchema = _DropdownChipSchemaImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.DropdownChipSchema)
+end
+
+do
+	local _DropdownChipSchema_PropsImpl = {}
+	_DropdownChipSchema_PropsImpl.__index = _DropdownChipSchema_PropsImpl
+
+	function _DropdownChipSchema_PropsImpl.new(data: _DropdownChipSchema_PropsPartialFields?): DropdownChipSchema_Props
+		return setmetatable({
+			text = if data == nil or data.text == nil then nil else data.text,
+			is_checked = if data == nil or data.is_checked == nil then nil else data.is_checked,
+			items = if data == nil or data.items == nil then nil else data.items,
+			layout_order = if data == nil or data.layout_order == nil then nil else data.layout_order,
+			anchor_point = if data == nil or data.anchor_point == nil then nil else data.anchor_point,
+			position = if data == nil or data.position == nil then nil else data.position,
+			visible = if data == nil or data.visible == nil then nil else data.visible,
+			z_index = if data == nil or data.z_index == nil then nil else data.z_index,
+			test_id = if data == nil or data.test_id == nil then nil else data.test_id,
+		}, _DropdownChipSchema_PropsImpl :: _DropdownChipSchema_PropsImpl)
+	end
+
+	function _DropdownChipSchema_PropsImpl.encode(self: DropdownChipSchema_Props): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.text ~= nil then
+			local encoded = self.text:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.is_checked ~= nil then
+			local encoded = self.is_checked:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.items ~= nil then
+			local encoded = self.items:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.layout_order ~= nil then
+			local encoded = self.layout_order:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.anchor_point ~= nil then
+			local encoded = self.anchor_point:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.position ~= nil then
+			local encoded = self.position:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.visible ~= nil then
+			local encoded = self.visible:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.z_index ~= nil then
+			local encoded = self.z_index:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.test_id ~= nil then
+			local encoded = self.test_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _DropdownChipSchema_PropsImpl.decode(input: buffer): DropdownChipSchema_Props
+		local self = _DropdownChipSchema_PropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.text = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.is_checked = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.items = messages.ArrayOfMenuItemProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.layout_order = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.anchor_point = _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _DropdownChipSchema_PropsImpl.jsonEncode(self: DropdownChipSchema_Props): any
+		local output = {}
+
+		if self.text ~= nil then
+			output.text = self.text:jsonEncode()
+		end
+
+		if self.is_checked ~= nil then
+			output.isChecked = self.is_checked:jsonEncode()
+		end
+
+		if self.items ~= nil then
+			output.items = self.items:jsonEncode()
+		end
+
+		if self.layout_order ~= nil then
+			output.layoutOrder = self.layout_order:jsonEncode()
+		end
+
+		if self.anchor_point ~= nil then
+			output.anchorPoint = self.anchor_point:jsonEncode()
+		end
+
+		if self.position ~= nil then
+			output.position = self.position:jsonEncode()
+		end
+
+		if self.visible ~= nil then
+			output.visible = self.visible:jsonEncode()
+		end
+
+		if self.z_index ~= nil then
+			output.zIndex = self.z_index:jsonEncode()
+		end
+
+		if self.test_id ~= nil then
+			output.testId = self.test_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _DropdownChipSchema_PropsImpl.jsonDecode(input: { [string]: any }): DropdownChipSchema_Props
+		local self = _DropdownChipSchema_PropsImpl.new()
+
+		if input.text ~= nil then
+			self.text = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.text)
+		end
+
+		if input.is_checked ~= nil then
+			self.is_checked = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.is_checked)
+		end
+
+		if input.isChecked ~= nil then
+			self.is_checked = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.isChecked)
+		end
+
+		if input.items ~= nil then
+			self.items = messages.ArrayOfMenuItemProp.jsonDecode(input.items)
+		end
+
+		if input.layout_order ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layout_order)
+		end
+
+		if input.layoutOrder ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layoutOrder)
+		end
+
+		if input.anchor_point ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchor_point)
+		end
+
+		if input.anchorPoint ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchorPoint)
+		end
+
+		if input.position ~= nil then
+			self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.jsonDecode(input.position)
+		end
+
+		if input.visible ~= nil then
+			self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.visible)
+		end
+
+		if input.z_index ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.z_index)
+		end
+
+		if input.zIndex ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.zIndex)
+		end
+
+		if input.test_id ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.test_id)
+		end
+
+		if input.testId ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.testId)
+		end
+
+		return self
+	end
+
+	_DropdownChipSchema_PropsImpl.descriptor = {
+		name = "DropdownChipSchema_Props",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Props",
+	}
+
+	messages.DropdownChipSchema_Props = _DropdownChipSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.DropdownChipSchema_Props)
+end
+
+do
+	local _RatingSchemaImpl = {}
+	_RatingSchemaImpl.__index = _RatingSchemaImpl
+
+	function _RatingSchemaImpl.new(data: _RatingSchemaPartialFields?): RatingSchema
+		return setmetatable({
+			props = if data == nil or data.props == nil then nil else data.props,
+			shared = if data == nil or data.shared == nil then nil else data.shared,
+		}, _RatingSchemaImpl :: _RatingSchemaImpl)
+	end
+
+	function _RatingSchemaImpl.encode(self: RatingSchema): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.props ~= nil then
+			local encoded = self.props:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shared ~= nil then
+			local encoded = self.shared:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _RatingSchemaImpl.decode(input: buffer): RatingSchema
+		local self = _RatingSchemaImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.props = messages.RatingSchema_Props.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _RatingSchemaImpl.jsonEncode(self: RatingSchema): any
+		local output = {}
+
+		if self.props ~= nil then
+			output.props = self.props:jsonEncode()
+		end
+
+		if self.shared ~= nil then
+			output.shared = self.shared:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _RatingSchemaImpl.jsonDecode(input: { [string]: any }): RatingSchema
+		local self = _RatingSchemaImpl.new()
+
+		if input.props ~= nil then
+			self.props = messages.RatingSchema_Props.jsonDecode(input.props)
+		end
+
+		if input.shared ~= nil then
+			self.shared =
+				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		return self
+	end
+
+	_RatingSchemaImpl.descriptor = {
+		name = "RatingSchema",
+		fullName = "roblox.apppageplatform.shared.v1beta1.RatingSchema",
+	}
+
+	messages.RatingSchema = _RatingSchemaImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.RatingSchema)
+end
+
+do
+	local _RatingSchema_PropsImpl = {}
+	_RatingSchema_PropsImpl.__index = _RatingSchema_PropsImpl
+
+	function _RatingSchema_PropsImpl.new(data: _RatingSchema_PropsPartialFields?): RatingSchema_Props
+		return setmetatable({
+			text = if data == nil or data.text == nil then nil else data.text,
+			size = if data == nil or data.size == nil then nil else data.size,
+			value = if data == nil or data.value == nil then nil else data.value,
+			on_thumb_up = if data == nil or data.on_thumb_up == nil then nil else data.on_thumb_up,
+			on_thumb_down = if data == nil or data.on_thumb_down == nil then nil else data.on_thumb_down,
+			selectable = if data == nil or data.selectable == nil then nil else data.selectable,
+			layout_order = if data == nil or data.layout_order == nil then nil else data.layout_order,
+			anchor_point = if data == nil or data.anchor_point == nil then nil else data.anchor_point,
+			position = if data == nil or data.position == nil then nil else data.position,
+			visible = if data == nil or data.visible == nil then nil else data.visible,
+			z_index = if data == nil or data.z_index == nil then nil else data.z_index,
+			test_id = if data == nil or data.test_id == nil then nil else data.test_id,
+		}, _RatingSchema_PropsImpl :: _RatingSchema_PropsImpl)
+	end
+
+	function _RatingSchema_PropsImpl.encode(self: RatingSchema_Props): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.text ~= nil then
+			local encoded = self.text:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.size ~= nil then
+			local encoded = self.size:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.value ~= nil then
+			local encoded = self.value:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.on_thumb_up ~= nil then
+			local encoded = self.on_thumb_up:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.on_thumb_down ~= nil then
+			local encoded = self.on_thumb_down:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.selectable ~= nil then
+			local encoded = self.selectable:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.layout_order ~= nil then
+			local encoded = self.layout_order:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.anchor_point ~= nil then
+			local encoded = self.anchor_point:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.position ~= nil then
+			local encoded = self.position:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.visible ~= nil then
+			local encoded = self.visible:encode()
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.z_index ~= nil then
+			local encoded = self.z_index:encode()
+			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.test_id ~= nil then
+			local encoded = self.test_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _RatingSchema_PropsImpl.decode(input: buffer): RatingSchema_Props
+		local self = _RatingSchema_PropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.text = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.size = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.value = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.on_thumb_up = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.on_thumb_down = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.selectable = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.layout_order = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.anchor_point = _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.decode(value)
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 11 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 12 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _RatingSchema_PropsImpl.jsonEncode(self: RatingSchema_Props): any
+		local output = {}
+
+		if self.text ~= nil then
+			output.text = self.text:jsonEncode()
+		end
+
+		if self.size ~= nil then
+			output.size = self.size:jsonEncode()
+		end
+
+		if self.value ~= nil then
+			output.value = self.value:jsonEncode()
+		end
+
+		if self.on_thumb_up ~= nil then
+			output.onThumbUp = self.on_thumb_up:jsonEncode()
+		end
+
+		if self.on_thumb_down ~= nil then
+			output.onThumbDown = self.on_thumb_down:jsonEncode()
+		end
+
+		if self.selectable ~= nil then
+			output.selectable = self.selectable:jsonEncode()
+		end
+
+		if self.layout_order ~= nil then
+			output.layoutOrder = self.layout_order:jsonEncode()
+		end
+
+		if self.anchor_point ~= nil then
+			output.anchorPoint = self.anchor_point:jsonEncode()
+		end
+
+		if self.position ~= nil then
+			output.position = self.position:jsonEncode()
+		end
+
+		if self.visible ~= nil then
+			output.visible = self.visible:jsonEncode()
+		end
+
+		if self.z_index ~= nil then
+			output.zIndex = self.z_index:jsonEncode()
+		end
+
+		if self.test_id ~= nil then
+			output.testId = self.test_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _RatingSchema_PropsImpl.jsonDecode(input: { [string]: any }): RatingSchema_Props
+		local self = _RatingSchema_PropsImpl.new()
+
+		if input.text ~= nil then
+			self.text = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.text)
+		end
+
+		if input.size ~= nil then
+			self.size = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.size)
+		end
+
+		if input.value ~= nil then
+			self.value = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.value)
+		end
+
+		if input.on_thumb_up ~= nil then
+			self.on_thumb_up = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.on_thumb_up)
+		end
+
+		if input.onThumbUp ~= nil then
+			self.on_thumb_up = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.onThumbUp)
+		end
+
+		if input.on_thumb_down ~= nil then
+			self.on_thumb_down =
+				_roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.on_thumb_down)
+		end
+
+		if input.onThumbDown ~= nil then
+			self.on_thumb_down = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.onThumbDown)
+		end
+
+		if input.selectable ~= nil then
+			self.selectable = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.selectable)
+		end
+
+		if input.layout_order ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layout_order)
+		end
+
+		if input.layoutOrder ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layoutOrder)
+		end
+
+		if input.anchor_point ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchor_point)
+		end
+
+		if input.anchorPoint ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchorPoint)
+		end
+
+		if input.position ~= nil then
+			self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.jsonDecode(input.position)
+		end
+
+		if input.visible ~= nil then
+			self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.visible)
+		end
+
+		if input.z_index ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.z_index)
+		end
+
+		if input.zIndex ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.zIndex)
+		end
+
+		if input.test_id ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.test_id)
+		end
+
+		if input.testId ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.testId)
+		end
+
+		return self
+	end
+
+	_RatingSchema_PropsImpl.descriptor = {
+		name = "RatingSchema_Props",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Props",
+	}
+
+	messages.RatingSchema_Props = _RatingSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.RatingSchema_Props)
+end
+
+do
 	local _DualActionChipSchemaImpl = {}
 	_DualActionChipSchemaImpl.__index = _DualActionChipSchemaImpl
 
@@ -52407,6 +54499,12 @@ do
 				else data.undo_button_component,
 			on_undo_activated = if data == nil or data.on_undo_activated == nil then nil else data.on_undo_activated,
 			container_tag = if data == nil or data.container_tag == nil then nil else data.container_tag,
+			feedback_button_component = if data == nil or data.feedback_button_component == nil
+				then nil
+				else data.feedback_button_component,
+			on_feedback_activated = if data == nil or data.on_feedback_activated == nil
+				then nil
+				else data.on_feedback_activated,
 		}, _GameTileHiddenStateSchema_PropsImpl :: _GameTileHiddenStateSchema_PropsImpl)
 	end
 
@@ -52435,6 +54533,18 @@ do
 		if self.container_tag ~= nil then
 			local encoded = self.container_tag:encode()
 			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.feedback_button_component ~= nil then
+			local encoded = self.feedback_button_component:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.on_feedback_activated ~= nil then
+			local encoded = self.on_feedback_activated:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -52476,6 +54586,16 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.container_tag = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.feedback_button_component = messages.LazyNestedComponentProp.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.on_feedback_activated = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.decode(value)
 					continue
 				end
 
@@ -52520,6 +54640,14 @@ do
 			output.containerTag = self.container_tag:jsonEncode()
 		end
 
+		if self.feedback_button_component ~= nil then
+			output.feedbackButtonComponent = self.feedback_button_component:jsonEncode()
+		end
+
+		if self.on_feedback_activated ~= nil then
+			output.onFeedbackActivated = self.on_feedback_activated:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -52560,6 +54688,25 @@ do
 		if input.containerTag ~= nil then
 			self.container_tag =
 				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.containerTag)
+		end
+
+		if input.feedback_button_component ~= nil then
+			self.feedback_button_component =
+				messages.LazyNestedComponentProp.jsonDecode(input.feedback_button_component)
+		end
+
+		if input.feedbackButtonComponent ~= nil then
+			self.feedback_button_component = messages.LazyNestedComponentProp.jsonDecode(input.feedbackButtonComponent)
+		end
+
+		if input.on_feedback_activated ~= nil then
+			self.on_feedback_activated =
+				_roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.on_feedback_activated)
+		end
+
+		if input.onFeedbackActivated ~= nil then
+			self.on_feedback_activated =
+				_roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.onFeedbackActivated)
 		end
 
 		return self
@@ -62238,6 +64385,7 @@ do
 		return setmetatable({
 			props = if data == nil or data.props == nil then nil else data.props,
 			shared = if data == nil or data.shared == nil then nil else data.shared,
+			web_props = if data == nil or data.web_props == nil then nil else data.web_props,
 		}, _FriendCarouselSchemaImpl :: _FriendCarouselSchemaImpl)
 	end
 
@@ -62254,6 +64402,12 @@ do
 		if self.shared ~= nil then
 			local encoded = self.shared:encode()
 			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.web_props ~= nil then
+			local encoded = self.web_props:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -62285,6 +64439,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.web_props = messages.FriendCarouselSchema_WebProps.decode(value)
 					continue
 				end
 
@@ -62321,6 +64480,10 @@ do
 			output.shared = self.shared:jsonEncode()
 		end
 
+		if self.web_props ~= nil then
+			output.webProps = self.web_props:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -62334,6 +64497,14 @@ do
 		if input.shared ~= nil then
 			self.shared =
 				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		if input.web_props ~= nil then
+			self.web_props = messages.FriendCarouselSchema_WebProps.jsonDecode(input.web_props)
+		end
+
+		if input.webProps ~= nil then
+			self.web_props = messages.FriendCarouselSchema_WebProps.jsonDecode(input.webProps)
 		end
 
 		return self
@@ -62358,6 +64529,7 @@ do
 	): FriendCarouselSchema_Props
 		return setmetatable({
 			sort_id = if data == nil or data.sort_id == nil then nil else data.sort_id,
+			title = if data == nil or data.title == nil then nil else data.title,
 		}, _FriendCarouselSchema_PropsImpl :: _FriendCarouselSchema_PropsImpl)
 	end
 
@@ -62368,6 +64540,12 @@ do
 		if self.sort_id ~= nil then
 			local encoded = self.sort_id:encode()
 			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.title ~= nil then
+			local encoded = self.title:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -62394,6 +64572,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.sort_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.title = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
 				end
 
@@ -62426,6 +64609,10 @@ do
 			output.sortId = self.sort_id:jsonEncode()
 		end
 
+		if self.title ~= nil then
+			output.title = self.title:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -62440,6 +64627,10 @@ do
 			self.sort_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.sortId)
 		end
 
+		if input.title ~= nil then
+			self.title = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.title)
+		end
+
 		return self
 	end
 
@@ -62451,6 +64642,115 @@ do
 	messages.FriendCarouselSchema_Props = _FriendCarouselSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.FriendCarouselSchema_Props)
+end
+
+do
+	local _FriendCarouselSchema_WebPropsImpl = {}
+	_FriendCarouselSchema_WebPropsImpl.__index = _FriendCarouselSchema_WebPropsImpl
+
+	function _FriendCarouselSchema_WebPropsImpl.new(
+		data: _FriendCarouselSchema_WebPropsPartialFields?
+	): FriendCarouselSchema_WebProps
+		return setmetatable({
+			title_heading_level = if data == nil or data.title_heading_level == nil
+				then nil
+				else data.title_heading_level,
+		}, _FriendCarouselSchema_WebPropsImpl :: _FriendCarouselSchema_WebPropsImpl)
+	end
+
+	function _FriendCarouselSchema_WebPropsImpl.encode(self: FriendCarouselSchema_WebProps): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.title_heading_level ~= nil then
+			local encoded = self.title_heading_level:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _FriendCarouselSchema_WebPropsImpl.decode(input: buffer): FriendCarouselSchema_WebProps
+		local self = _FriendCarouselSchema_WebPropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.title_heading_level =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _FriendCarouselSchema_WebPropsImpl.jsonEncode(self: FriendCarouselSchema_WebProps): any
+		local output = {}
+
+		if self.title_heading_level ~= nil then
+			output.titleHeadingLevel = self.title_heading_level:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _FriendCarouselSchema_WebPropsImpl.jsonDecode(input: { [string]: any }): FriendCarouselSchema_WebProps
+		local self = _FriendCarouselSchema_WebPropsImpl.new()
+
+		if input.title_heading_level ~= nil then
+			self.title_heading_level =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.title_heading_level)
+		end
+
+		if input.titleHeadingLevel ~= nil then
+			self.title_heading_level =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.titleHeadingLevel)
+		end
+
+		return self
+	end
+
+	_FriendCarouselSchema_WebPropsImpl.descriptor = {
+		name = "FriendCarouselSchema_WebProps",
+		fullName = "roblox.apppageplatform.shared.v1beta1.WebProps",
+	}
+
+	messages.FriendCarouselSchema_WebProps = _FriendCarouselSchema_WebPropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.FriendCarouselSchema_WebProps)
 end
 
 do
@@ -78378,6 +80678,589 @@ do
 end
 
 do
+	local _GroupHeaderSchemaImpl = {}
+	_GroupHeaderSchemaImpl.__index = _GroupHeaderSchemaImpl
+
+	function _GroupHeaderSchemaImpl.new(data: _GroupHeaderSchemaPartialFields?): GroupHeaderSchema
+		return setmetatable({
+			props = if data == nil or data.props == nil then nil else data.props,
+			shared = if data == nil or data.shared == nil then nil else data.shared,
+		}, _GroupHeaderSchemaImpl :: _GroupHeaderSchemaImpl)
+	end
+
+	function _GroupHeaderSchemaImpl.encode(self: GroupHeaderSchema): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.props ~= nil then
+			local encoded = self.props:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shared ~= nil then
+			local encoded = self.shared:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupHeaderSchemaImpl.decode(input: buffer): GroupHeaderSchema
+		local self = _GroupHeaderSchemaImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.props = messages.GroupHeaderSchema_Props.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupHeaderSchemaImpl.jsonEncode(self: GroupHeaderSchema): any
+		local output = {}
+
+		if self.props ~= nil then
+			output.props = self.props:jsonEncode()
+		end
+
+		if self.shared ~= nil then
+			output.shared = self.shared:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _GroupHeaderSchemaImpl.jsonDecode(input: { [string]: any }): GroupHeaderSchema
+		local self = _GroupHeaderSchemaImpl.new()
+
+		if input.props ~= nil then
+			self.props = messages.GroupHeaderSchema_Props.jsonDecode(input.props)
+		end
+
+		if input.shared ~= nil then
+			self.shared =
+				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		return self
+	end
+
+	_GroupHeaderSchemaImpl.descriptor = {
+		name = "GroupHeaderSchema",
+		fullName = "roblox.apppageplatform.shared.v1beta1.GroupHeaderSchema",
+	}
+
+	messages.GroupHeaderSchema = _GroupHeaderSchemaImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupHeaderSchema)
+end
+
+do
+	local _GroupHeaderSchema_PropsImpl = {}
+	_GroupHeaderSchema_PropsImpl.__index = _GroupHeaderSchema_PropsImpl
+
+	function _GroupHeaderSchema_PropsImpl.new(data: _GroupHeaderSchema_PropsPartialFields?): GroupHeaderSchema_Props
+		return setmetatable({
+			group_id = if data == nil or data.group_id == nil then nil else data.group_id,
+			name = if data == nil or data.name == nil then nil else data.name,
+			is_verified = if data == nil or data.is_verified == nil then nil else data.is_verified,
+			member_count = if data == nil or data.member_count == nil then nil else data.member_count,
+			description = if data == nil or data.description == nil then nil else data.description,
+			cover_photo_id = if data == nil or data.cover_photo_id == nil then nil else data.cover_photo_id,
+			owner_name = if data == nil or data.owner_name == nil then nil else data.owner_name,
+			owner_is_verified = if data == nil or data.owner_is_verified == nil then nil else data.owner_is_verified,
+			role_name = if data == nil or data.role_name == nil then nil else data.role_name,
+			buttons = if data == nil or data.buttons == nil then nil else data.buttons,
+			menu_items = if data == nil or data.menu_items == nil then nil else data.menu_items,
+			join_disabled_reason = if data == nil or data.join_disabled_reason == nil
+				then nil
+				else data.join_disabled_reason,
+			state = if data == nil or data.state == nil then nil else data.state,
+			discovery_type = if data == nil or data.discovery_type == nil then nil else data.discovery_type,
+			layout_order = if data == nil or data.layout_order == nil then nil else data.layout_order,
+			test_id = if data == nil or data.test_id == nil then nil else data.test_id,
+		}, _GroupHeaderSchema_PropsImpl :: _GroupHeaderSchema_PropsImpl)
+	end
+
+	function _GroupHeaderSchema_PropsImpl.encode(self: GroupHeaderSchema_Props): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.group_id ~= nil then
+			local encoded = self.group_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.name ~= nil then
+			local encoded = self.name:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.is_verified ~= nil then
+			local encoded = self.is_verified:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.member_count ~= nil then
+			local encoded = self.member_count:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.description ~= nil then
+			local encoded = self.description:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.cover_photo_id ~= nil then
+			local encoded = self.cover_photo_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.owner_name ~= nil then
+			local encoded = self.owner_name:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.owner_is_verified ~= nil then
+			local encoded = self.owner_is_verified:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.role_name ~= nil then
+			local encoded = self.role_name:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.buttons ~= nil then
+			local encoded = self.buttons:encode()
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.menu_items ~= nil then
+			local encoded = self.menu_items:encode()
+			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.join_disabled_reason ~= nil then
+			local encoded = self.join_disabled_reason:encode()
+			output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.state ~= nil then
+			local encoded = self.state:encode()
+			output, cursor = proto.writeTag(output, cursor, 13, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.discovery_type ~= nil then
+			local encoded = self.discovery_type:encode()
+			output, cursor = proto.writeTag(output, cursor, 14, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.layout_order ~= nil then
+			local encoded = self.layout_order:encode()
+			output, cursor = proto.writeTag(output, cursor, 15, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.test_id ~= nil then
+			local encoded = self.test_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 16, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupHeaderSchema_PropsImpl.decode(input: buffer): GroupHeaderSchema_Props
+		local self = _GroupHeaderSchema_PropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.group_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.is_verified = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.member_count = _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.description = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.cover_photo_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.owner_name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.owner_is_verified = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.role_name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.buttons = _roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp.decode(value)
+					continue
+				elseif field == 11 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.menu_items = _roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp.decode(value)
+					continue
+				elseif field == 12 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.join_disabled_reason =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 13 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.state = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 14 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.discovery_type = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 15 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.layout_order = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 16 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupHeaderSchema_PropsImpl.jsonEncode(self: GroupHeaderSchema_Props): any
+		local output = {}
+
+		if self.group_id ~= nil then
+			output.groupId = self.group_id:jsonEncode()
+		end
+
+		if self.name ~= nil then
+			output.name = self.name:jsonEncode()
+		end
+
+		if self.is_verified ~= nil then
+			output.isVerified = self.is_verified:jsonEncode()
+		end
+
+		if self.member_count ~= nil then
+			output.memberCount = self.member_count:jsonEncode()
+		end
+
+		if self.description ~= nil then
+			output.description = self.description:jsonEncode()
+		end
+
+		if self.cover_photo_id ~= nil then
+			output.coverPhotoId = self.cover_photo_id:jsonEncode()
+		end
+
+		if self.owner_name ~= nil then
+			output.ownerName = self.owner_name:jsonEncode()
+		end
+
+		if self.owner_is_verified ~= nil then
+			output.ownerIsVerified = self.owner_is_verified:jsonEncode()
+		end
+
+		if self.role_name ~= nil then
+			output.roleName = self.role_name:jsonEncode()
+		end
+
+		if self.buttons ~= nil then
+			output.buttons = self.buttons:jsonEncode()
+		end
+
+		if self.menu_items ~= nil then
+			output.menuItems = self.menu_items:jsonEncode()
+		end
+
+		if self.join_disabled_reason ~= nil then
+			output.joinDisabledReason = self.join_disabled_reason:jsonEncode()
+		end
+
+		if self.state ~= nil then
+			output.state = self.state:jsonEncode()
+		end
+
+		if self.discovery_type ~= nil then
+			output.discoveryType = self.discovery_type:jsonEncode()
+		end
+
+		if self.layout_order ~= nil then
+			output.layoutOrder = self.layout_order:jsonEncode()
+		end
+
+		if self.test_id ~= nil then
+			output.testId = self.test_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _GroupHeaderSchema_PropsImpl.jsonDecode(input: { [string]: any }): GroupHeaderSchema_Props
+		local self = _GroupHeaderSchema_PropsImpl.new()
+
+		if input.group_id ~= nil then
+			self.group_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.group_id)
+		end
+
+		if input.groupId ~= nil then
+			self.group_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.groupId)
+		end
+
+		if input.name ~= nil then
+			self.name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.name)
+		end
+
+		if input.is_verified ~= nil then
+			self.is_verified = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.is_verified)
+		end
+
+		if input.isVerified ~= nil then
+			self.is_verified = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.isVerified)
+		end
+
+		if input.member_count ~= nil then
+			self.member_count =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.jsonDecode(input.member_count)
+		end
+
+		if input.memberCount ~= nil then
+			self.member_count =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.jsonDecode(input.memberCount)
+		end
+
+		if input.description ~= nil then
+			self.description =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.description)
+		end
+
+		if input.cover_photo_id ~= nil then
+			self.cover_photo_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.cover_photo_id)
+		end
+
+		if input.coverPhotoId ~= nil then
+			self.cover_photo_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.coverPhotoId)
+		end
+
+		if input.owner_name ~= nil then
+			self.owner_name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.owner_name)
+		end
+
+		if input.ownerName ~= nil then
+			self.owner_name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.ownerName)
+		end
+
+		if input.owner_is_verified ~= nil then
+			self.owner_is_verified =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.owner_is_verified)
+		end
+
+		if input.ownerIsVerified ~= nil then
+			self.owner_is_verified =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.ownerIsVerified)
+		end
+
+		if input.role_name ~= nil then
+			self.role_name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.role_name)
+		end
+
+		if input.roleName ~= nil then
+			self.role_name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.roleName)
+		end
+
+		if input.buttons ~= nil then
+			self.buttons = _roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp.jsonDecode(input.buttons)
+		end
+
+		if input.menu_items ~= nil then
+			self.menu_items =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp.jsonDecode(input.menu_items)
+		end
+
+		if input.menuItems ~= nil then
+			self.menu_items =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringArrayProp.jsonDecode(input.menuItems)
+		end
+
+		if input.join_disabled_reason ~= nil then
+			self.join_disabled_reason =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.join_disabled_reason)
+		end
+
+		if input.joinDisabledReason ~= nil then
+			self.join_disabled_reason =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.joinDisabledReason)
+		end
+
+		if input.state ~= nil then
+			self.state = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.state)
+		end
+
+		if input.discovery_type ~= nil then
+			self.discovery_type =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.discovery_type)
+		end
+
+		if input.discoveryType ~= nil then
+			self.discovery_type =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.discoveryType)
+		end
+
+		if input.layout_order ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layout_order)
+		end
+
+		if input.layoutOrder ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layoutOrder)
+		end
+
+		if input.test_id ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.test_id)
+		end
+
+		if input.testId ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.testId)
+		end
+
+		return self
+	end
+
+	_GroupHeaderSchema_PropsImpl.descriptor = {
+		name = "GroupHeaderSchema_Props",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Props",
+	}
+
+	messages.GroupHeaderSchema_Props = _GroupHeaderSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupHeaderSchema_Props)
+end
+
+do
 	local _ListItemSchemaImpl = {}
 	_ListItemSchemaImpl.__index = _ListItemSchemaImpl
 
@@ -83759,6 +86642,1400 @@ do
 	messages.StatusBadgeSchema_Props = _StatusBadgeSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.StatusBadgeSchema_Props)
+end
+
+do
+	local _StatusIndicatorSchemaImpl = {}
+	_StatusIndicatorSchemaImpl.__index = _StatusIndicatorSchemaImpl
+
+	function _StatusIndicatorSchemaImpl.new(data: _StatusIndicatorSchemaPartialFields?): StatusIndicatorSchema
+		return setmetatable({
+			props = if data == nil or data.props == nil then nil else data.props,
+			shared = if data == nil or data.shared == nil then nil else data.shared,
+		}, _StatusIndicatorSchemaImpl :: _StatusIndicatorSchemaImpl)
+	end
+
+	function _StatusIndicatorSchemaImpl.encode(self: StatusIndicatorSchema): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.props ~= nil then
+			local encoded = self.props:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shared ~= nil then
+			local encoded = self.shared:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _StatusIndicatorSchemaImpl.decode(input: buffer): StatusIndicatorSchema
+		local self = _StatusIndicatorSchemaImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.props = messages.StatusIndicatorSchema_Props.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _StatusIndicatorSchemaImpl.jsonEncode(self: StatusIndicatorSchema): any
+		local output = {}
+
+		if self.props ~= nil then
+			output.props = self.props:jsonEncode()
+		end
+
+		if self.shared ~= nil then
+			output.shared = self.shared:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _StatusIndicatorSchemaImpl.jsonDecode(input: { [string]: any }): StatusIndicatorSchema
+		local self = _StatusIndicatorSchemaImpl.new()
+
+		if input.props ~= nil then
+			self.props = messages.StatusIndicatorSchema_Props.jsonDecode(input.props)
+		end
+
+		if input.shared ~= nil then
+			self.shared =
+				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		return self
+	end
+
+	_StatusIndicatorSchemaImpl.descriptor = {
+		name = "StatusIndicatorSchema",
+		fullName = "roblox.apppageplatform.shared.v1beta1.StatusIndicatorSchema",
+	}
+
+	messages.StatusIndicatorSchema = _StatusIndicatorSchemaImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.StatusIndicatorSchema)
+end
+
+do
+	local _StatusIndicatorSchema_PropsImpl = {}
+	_StatusIndicatorSchema_PropsImpl.__index = _StatusIndicatorSchema_PropsImpl
+
+	function _StatusIndicatorSchema_PropsImpl.new(
+		data: _StatusIndicatorSchema_PropsPartialFields?
+	): StatusIndicatorSchema_Props
+		return setmetatable({
+			variant = if data == nil or data.variant == nil then nil else data.variant,
+			shape = if data == nil or data.shape == nil then nil else data.shape,
+			size = if data == nil or data.size == nil then nil else data.size,
+			value = if data == nil or data.value == nil then nil else data.value,
+			max = if data == nil or data.max == nil then nil else data.max,
+			mask = if data == nil or data.mask == nil then nil else data.mask,
+			layout_order = if data == nil or data.layout_order == nil then nil else data.layout_order,
+			anchor_point = if data == nil or data.anchor_point == nil then nil else data.anchor_point,
+			position = if data == nil or data.position == nil then nil else data.position,
+			visible = if data == nil or data.visible == nil then nil else data.visible,
+			z_index = if data == nil or data.z_index == nil then nil else data.z_index,
+			test_id = if data == nil or data.test_id == nil then nil else data.test_id,
+		}, _StatusIndicatorSchema_PropsImpl :: _StatusIndicatorSchema_PropsImpl)
+	end
+
+	function _StatusIndicatorSchema_PropsImpl.encode(self: StatusIndicatorSchema_Props): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.variant ~= nil then
+			local encoded = self.variant:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shape ~= nil then
+			local encoded = self.shape:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.size ~= nil then
+			local encoded = self.size:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.value ~= nil then
+			local encoded = self.value:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.max ~= nil then
+			local encoded = self.max:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.mask ~= nil then
+			local encoded = self.mask:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.layout_order ~= nil then
+			local encoded = self.layout_order:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.anchor_point ~= nil then
+			local encoded = self.anchor_point:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.position ~= nil then
+			local encoded = self.position:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.visible ~= nil then
+			local encoded = self.visible:encode()
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.z_index ~= nil then
+			local encoded = self.z_index:encode()
+			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.test_id ~= nil then
+			local encoded = self.test_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _StatusIndicatorSchema_PropsImpl.decode(input: buffer): StatusIndicatorSchema_Props
+		local self = _StatusIndicatorSchema_PropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.variant = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shape = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.size = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.value = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.max = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.mask = _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.layout_order = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.anchor_point = _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.decode(value)
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 11 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 12 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _StatusIndicatorSchema_PropsImpl.jsonEncode(self: StatusIndicatorSchema_Props): any
+		local output = {}
+
+		if self.variant ~= nil then
+			output.variant = self.variant:jsonEncode()
+		end
+
+		if self.shape ~= nil then
+			output.shape = self.shape:jsonEncode()
+		end
+
+		if self.size ~= nil then
+			output.size = self.size:jsonEncode()
+		end
+
+		if self.value ~= nil then
+			output.value = self.value:jsonEncode()
+		end
+
+		if self.max ~= nil then
+			output.max = self.max:jsonEncode()
+		end
+
+		if self.mask ~= nil then
+			output.mask = self.mask:jsonEncode()
+		end
+
+		if self.layout_order ~= nil then
+			output.layoutOrder = self.layout_order:jsonEncode()
+		end
+
+		if self.anchor_point ~= nil then
+			output.anchorPoint = self.anchor_point:jsonEncode()
+		end
+
+		if self.position ~= nil then
+			output.position = self.position:jsonEncode()
+		end
+
+		if self.visible ~= nil then
+			output.visible = self.visible:jsonEncode()
+		end
+
+		if self.z_index ~= nil then
+			output.zIndex = self.z_index:jsonEncode()
+		end
+
+		if self.test_id ~= nil then
+			output.testId = self.test_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _StatusIndicatorSchema_PropsImpl.jsonDecode(input: { [string]: any }): StatusIndicatorSchema_Props
+		local self = _StatusIndicatorSchema_PropsImpl.new()
+
+		if input.variant ~= nil then
+			self.variant = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.variant)
+		end
+
+		if input.shape ~= nil then
+			self.shape = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.shape)
+		end
+
+		if input.size ~= nil then
+			self.size = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.size)
+		end
+
+		if input.value ~= nil then
+			self.value = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.value)
+		end
+
+		if input.max ~= nil then
+			self.max = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.max)
+		end
+
+		if input.mask ~= nil then
+			self.mask = _roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.jsonDecode(input.mask)
+		end
+
+		if input.layout_order ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layout_order)
+		end
+
+		if input.layoutOrder ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layoutOrder)
+		end
+
+		if input.anchor_point ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchor_point)
+		end
+
+		if input.anchorPoint ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchorPoint)
+		end
+
+		if input.position ~= nil then
+			self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.jsonDecode(input.position)
+		end
+
+		if input.visible ~= nil then
+			self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.visible)
+		end
+
+		if input.z_index ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.z_index)
+		end
+
+		if input.zIndex ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.zIndex)
+		end
+
+		if input.test_id ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.test_id)
+		end
+
+		if input.testId ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.testId)
+		end
+
+		return self
+	end
+
+	_StatusIndicatorSchema_PropsImpl.descriptor = {
+		name = "StatusIndicatorSchema_Props",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Props",
+	}
+
+	messages.StatusIndicatorSchema_Props = _StatusIndicatorSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.StatusIndicatorSchema_Props)
+end
+
+do
+	local _FloatingBannerSchemaImpl = {}
+	_FloatingBannerSchemaImpl.__index = _FloatingBannerSchemaImpl
+
+	function _FloatingBannerSchemaImpl.new(data: _FloatingBannerSchemaPartialFields?): FloatingBannerSchema
+		return setmetatable({
+			props = if data == nil or data.props == nil then nil else data.props,
+			shared = if data == nil or data.shared == nil then nil else data.shared,
+		}, _FloatingBannerSchemaImpl :: _FloatingBannerSchemaImpl)
+	end
+
+	function _FloatingBannerSchemaImpl.encode(self: FloatingBannerSchema): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.props ~= nil then
+			local encoded = self.props:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shared ~= nil then
+			local encoded = self.shared:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _FloatingBannerSchemaImpl.decode(input: buffer): FloatingBannerSchema
+		local self = _FloatingBannerSchemaImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.props = messages.FloatingBannerSchema_Props.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _FloatingBannerSchemaImpl.jsonEncode(self: FloatingBannerSchema): any
+		local output = {}
+
+		if self.props ~= nil then
+			output.props = self.props:jsonEncode()
+		end
+
+		if self.shared ~= nil then
+			output.shared = self.shared:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _FloatingBannerSchemaImpl.jsonDecode(input: { [string]: any }): FloatingBannerSchema
+		local self = _FloatingBannerSchemaImpl.new()
+
+		if input.props ~= nil then
+			self.props = messages.FloatingBannerSchema_Props.jsonDecode(input.props)
+		end
+
+		if input.shared ~= nil then
+			self.shared =
+				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		return self
+	end
+
+	_FloatingBannerSchemaImpl.descriptor = {
+		name = "FloatingBannerSchema",
+		fullName = "roblox.apppageplatform.shared.v1beta1.FloatingBannerSchema",
+	}
+
+	messages.FloatingBannerSchema = _FloatingBannerSchemaImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.FloatingBannerSchema)
+end
+
+do
+	local _FloatingBannerSchema_PropsImpl = {}
+	_FloatingBannerSchema_PropsImpl.__index = _FloatingBannerSchema_PropsImpl
+
+	function _FloatingBannerSchema_PropsImpl.new(
+		data: _FloatingBannerSchema_PropsPartialFields?
+	): FloatingBannerSchema_Props
+		return setmetatable({
+			is_open = if data == nil or data.is_open == nil then nil else data.is_open,
+			title = if data == nil or data.title == nil then nil else data.title,
+			description = if data == nil or data.description == nil then nil else data.description,
+			thumbnail_image = if data == nil or data.thumbnail_image == nil then nil else data.thumbnail_image,
+			thumbnail_icon = if data == nil or data.thumbnail_icon == nil then nil else data.thumbnail_icon,
+			thumbnail_user_id = if data == nil or data.thumbnail_user_id == nil then nil else data.thumbnail_user_id,
+			thumbnail_user_presence = if data == nil or data.thumbnail_user_presence == nil
+				then nil
+				else data.thumbnail_user_presence,
+			thumbnail_component = if data == nil or data.thumbnail_component == nil
+				then nil
+				else data.thumbnail_component,
+			primary_action = if data == nil or data.primary_action == nil then nil else data.primary_action,
+			on_close = if data == nil or data.on_close == nil then nil else data.on_close,
+			on_close_complete = if data == nil or data.on_close_complete == nil then nil else data.on_close_complete,
+			test_id = if data == nil or data.test_id == nil then nil else data.test_id,
+		}, _FloatingBannerSchema_PropsImpl :: _FloatingBannerSchema_PropsImpl)
+	end
+
+	function _FloatingBannerSchema_PropsImpl.encode(self: FloatingBannerSchema_Props): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.is_open ~= nil then
+			local encoded = self.is_open:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.title ~= nil then
+			local encoded = self.title:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.description ~= nil then
+			local encoded = self.description:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.thumbnail_image ~= nil then
+			local encoded = self.thumbnail_image:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.thumbnail_icon ~= nil then
+			local encoded = self.thumbnail_icon:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.thumbnail_user_id ~= nil then
+			local encoded = self.thumbnail_user_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.thumbnail_user_presence ~= nil then
+			local encoded = self.thumbnail_user_presence:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.thumbnail_component ~= nil then
+			local encoded = self.thumbnail_component:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.primary_action ~= nil then
+			local encoded = self.primary_action:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.on_close ~= nil then
+			local encoded = self.on_close:encode()
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.on_close_complete ~= nil then
+			local encoded = self.on_close_complete:encode()
+			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.test_id ~= nil then
+			local encoded = self.test_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _FloatingBannerSchema_PropsImpl.decode(input: buffer): FloatingBannerSchema_Props
+		local self = _FloatingBannerSchema_PropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.is_open = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.title = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.description = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.thumbnail_image = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.thumbnail_icon =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.FoundationIconConfigProp.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.thumbnail_user_id = _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.thumbnail_user_presence =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.thumbnail_component = messages.NestedComponentProp.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.primary_action = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.decode(value)
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.on_close = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.decode(value)
+					continue
+				elseif field == 11 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.on_close_complete = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.decode(value)
+					continue
+				elseif field == 12 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _FloatingBannerSchema_PropsImpl.jsonEncode(self: FloatingBannerSchema_Props): any
+		local output = {}
+
+		if self.is_open ~= nil then
+			output.isOpen = self.is_open:jsonEncode()
+		end
+
+		if self.title ~= nil then
+			output.title = self.title:jsonEncode()
+		end
+
+		if self.description ~= nil then
+			output.description = self.description:jsonEncode()
+		end
+
+		if self.thumbnail_image ~= nil then
+			output.thumbnailImage = self.thumbnail_image:jsonEncode()
+		end
+
+		if self.thumbnail_icon ~= nil then
+			output.thumbnailIcon = self.thumbnail_icon:jsonEncode()
+		end
+
+		if self.thumbnail_user_id ~= nil then
+			output.thumbnailUserId = self.thumbnail_user_id:jsonEncode()
+		end
+
+		if self.thumbnail_user_presence ~= nil then
+			output.thumbnailUserPresence = self.thumbnail_user_presence:jsonEncode()
+		end
+
+		if self.thumbnail_component ~= nil then
+			output.thumbnailComponent = self.thumbnail_component:jsonEncode()
+		end
+
+		if self.primary_action ~= nil then
+			output.primaryAction = self.primary_action:jsonEncode()
+		end
+
+		if self.on_close ~= nil then
+			output.onClose = self.on_close:jsonEncode()
+		end
+
+		if self.on_close_complete ~= nil then
+			output.onCloseComplete = self.on_close_complete:jsonEncode()
+		end
+
+		if self.test_id ~= nil then
+			output.testId = self.test_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _FloatingBannerSchema_PropsImpl.jsonDecode(input: { [string]: any }): FloatingBannerSchema_Props
+		local self = _FloatingBannerSchema_PropsImpl.new()
+
+		if input.is_open ~= nil then
+			self.is_open = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.is_open)
+		end
+
+		if input.isOpen ~= nil then
+			self.is_open = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.isOpen)
+		end
+
+		if input.title ~= nil then
+			self.title = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.title)
+		end
+
+		if input.description ~= nil then
+			self.description =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.description)
+		end
+
+		if input.thumbnail_image ~= nil then
+			self.thumbnail_image =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.thumbnail_image)
+		end
+
+		if input.thumbnailImage ~= nil then
+			self.thumbnail_image =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.thumbnailImage)
+		end
+
+		if input.thumbnail_icon ~= nil then
+			self.thumbnail_icon = _roblox_apppageplatform_shared_v1beta1_prop_types.FoundationIconConfigProp.jsonDecode(
+				input.thumbnail_icon
+			)
+		end
+
+		if input.thumbnailIcon ~= nil then
+			self.thumbnail_icon = _roblox_apppageplatform_shared_v1beta1_prop_types.FoundationIconConfigProp.jsonDecode(
+				input.thumbnailIcon
+			)
+		end
+
+		if input.thumbnail_user_id ~= nil then
+			self.thumbnail_user_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.jsonDecode(input.thumbnail_user_id)
+		end
+
+		if input.thumbnailUserId ~= nil then
+			self.thumbnail_user_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.jsonDecode(input.thumbnailUserId)
+		end
+
+		if input.thumbnail_user_presence ~= nil then
+			self.thumbnail_user_presence =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.thumbnail_user_presence)
+		end
+
+		if input.thumbnailUserPresence ~= nil then
+			self.thumbnail_user_presence =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.thumbnailUserPresence)
+		end
+
+		if input.thumbnail_component ~= nil then
+			self.thumbnail_component = messages.NestedComponentProp.jsonDecode(input.thumbnail_component)
+		end
+
+		if input.thumbnailComponent ~= nil then
+			self.thumbnail_component = messages.NestedComponentProp.jsonDecode(input.thumbnailComponent)
+		end
+
+		if input.primary_action ~= nil then
+			self.primary_action =
+				_roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.primary_action)
+		end
+
+		if input.primaryAction ~= nil then
+			self.primary_action =
+				_roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.primaryAction)
+		end
+
+		if input.on_close ~= nil then
+			self.on_close = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.on_close)
+		end
+
+		if input.onClose ~= nil then
+			self.on_close = _roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.onClose)
+		end
+
+		if input.on_close_complete ~= nil then
+			self.on_close_complete =
+				_roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.on_close_complete)
+		end
+
+		if input.onCloseComplete ~= nil then
+			self.on_close_complete =
+				_roblox_apppageplatform_shared_v1beta1_actions.ActionProp.jsonDecode(input.onCloseComplete)
+		end
+
+		if input.test_id ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.test_id)
+		end
+
+		if input.testId ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.testId)
+		end
+
+		return self
+	end
+
+	_FloatingBannerSchema_PropsImpl.descriptor = {
+		name = "FloatingBannerSchema_Props",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Props",
+	}
+
+	messages.FloatingBannerSchema_Props = _FloatingBannerSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.FloatingBannerSchema_Props)
+end
+
+do
+	local _AvatarIconSchemaImpl = {}
+	_AvatarIconSchemaImpl.__index = _AvatarIconSchemaImpl
+
+	function _AvatarIconSchemaImpl.new(data: _AvatarIconSchemaPartialFields?): AvatarIconSchema
+		return setmetatable({
+			props = if data == nil or data.props == nil then nil else data.props,
+			shared = if data == nil or data.shared == nil then nil else data.shared,
+		}, _AvatarIconSchemaImpl :: _AvatarIconSchemaImpl)
+	end
+
+	function _AvatarIconSchemaImpl.encode(self: AvatarIconSchema): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.props ~= nil then
+			local encoded = self.props:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.shared ~= nil then
+			local encoded = self.shared:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _AvatarIconSchemaImpl.decode(input: buffer): AvatarIconSchema
+		local self = _AvatarIconSchemaImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.props = messages.AvatarIconSchema_Props.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.shared = _roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _AvatarIconSchemaImpl.jsonEncode(self: AvatarIconSchema): any
+		local output = {}
+
+		if self.props ~= nil then
+			output.props = self.props:jsonEncode()
+		end
+
+		if self.shared ~= nil then
+			output.shared = self.shared:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _AvatarIconSchemaImpl.jsonDecode(input: { [string]: any }): AvatarIconSchema
+		local self = _AvatarIconSchemaImpl.new()
+
+		if input.props ~= nil then
+			self.props = messages.AvatarIconSchema_Props.jsonDecode(input.props)
+		end
+
+		if input.shared ~= nil then
+			self.shared =
+				_roblox_apppageplatform_shared_v1beta1_component_shared.ComponentShared.jsonDecode(input.shared)
+		end
+
+		return self
+	end
+
+	_AvatarIconSchemaImpl.descriptor = {
+		name = "AvatarIconSchema",
+		fullName = "roblox.apppageplatform.shared.v1beta1.AvatarIconSchema",
+	}
+
+	messages.AvatarIconSchema = _AvatarIconSchemaImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.AvatarIconSchema)
+end
+
+do
+	local _AvatarIconSchema_PropsImpl = {}
+	_AvatarIconSchema_PropsImpl.__index = _AvatarIconSchema_PropsImpl
+
+	function _AvatarIconSchema_PropsImpl.new(data: _AvatarIconSchema_PropsPartialFields?): AvatarIconSchema_Props
+		return setmetatable({
+			user_id = if data == nil or data.user_id == nil then nil else data.user_id,
+			size = if data == nil or data.size == nil then nil else data.size,
+			background_style = if data == nil or data.background_style == nil then nil else data.background_style,
+			backplate_style = if data == nil or data.backplate_style == nil then nil else data.backplate_style,
+			layout_order = if data == nil or data.layout_order == nil then nil else data.layout_order,
+			anchor_point = if data == nil or data.anchor_point == nil then nil else data.anchor_point,
+			position = if data == nil or data.position == nil then nil else data.position,
+			visible = if data == nil or data.visible == nil then nil else data.visible,
+			z_index = if data == nil or data.z_index == nil then nil else data.z_index,
+			test_id = if data == nil or data.test_id == nil then nil else data.test_id,
+		}, _AvatarIconSchema_PropsImpl :: _AvatarIconSchema_PropsImpl)
+	end
+
+	function _AvatarIconSchema_PropsImpl.encode(self: AvatarIconSchema_Props): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.user_id ~= nil then
+			local encoded = self.user_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.size ~= nil then
+			local encoded = self.size:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.background_style ~= nil then
+			local encoded = self.background_style:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.backplate_style ~= nil then
+			local encoded = self.backplate_style:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.layout_order ~= nil then
+			local encoded = self.layout_order:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.anchor_point ~= nil then
+			local encoded = self.anchor_point:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.position ~= nil then
+			local encoded = self.position:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.visible ~= nil then
+			local encoded = self.visible:encode()
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.z_index ~= nil then
+			local encoded = self.z_index:encode()
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.test_id ~= nil then
+			local encoded = self.test_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _AvatarIconSchema_PropsImpl.decode(input: buffer): AvatarIconSchema_Props
+		local self = _AvatarIconSchema_PropsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.user_id = _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.size = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.background_style =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.backplate_style =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.layout_order = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.anchor_point = _roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.decode(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.decode(value)
+					continue
+				elseif field == 10 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _AvatarIconSchema_PropsImpl.jsonEncode(self: AvatarIconSchema_Props): any
+		local output = {}
+
+		if self.user_id ~= nil then
+			output.userId = self.user_id:jsonEncode()
+		end
+
+		if self.size ~= nil then
+			output.size = self.size:jsonEncode()
+		end
+
+		if self.background_style ~= nil then
+			output.backgroundStyle = self.background_style:jsonEncode()
+		end
+
+		if self.backplate_style ~= nil then
+			output.backplateStyle = self.backplate_style:jsonEncode()
+		end
+
+		if self.layout_order ~= nil then
+			output.layoutOrder = self.layout_order:jsonEncode()
+		end
+
+		if self.anchor_point ~= nil then
+			output.anchorPoint = self.anchor_point:jsonEncode()
+		end
+
+		if self.position ~= nil then
+			output.position = self.position:jsonEncode()
+		end
+
+		if self.visible ~= nil then
+			output.visible = self.visible:jsonEncode()
+		end
+
+		if self.z_index ~= nil then
+			output.zIndex = self.z_index:jsonEncode()
+		end
+
+		if self.test_id ~= nil then
+			output.testId = self.test_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _AvatarIconSchema_PropsImpl.jsonDecode(input: { [string]: any }): AvatarIconSchema_Props
+		local self = _AvatarIconSchema_PropsImpl.new()
+
+		if input.user_id ~= nil then
+			self.user_id = _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.jsonDecode(input.user_id)
+		end
+
+		if input.userId ~= nil then
+			self.user_id = _roblox_apppageplatform_shared_v1beta1_prop_types.Int64Prop.jsonDecode(input.userId)
+		end
+
+		if input.size ~= nil then
+			self.size = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.size)
+		end
+
+		if input.background_style ~= nil then
+			self.background_style =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.jsonDecode(input.background_style)
+		end
+
+		if input.backgroundStyle ~= nil then
+			self.background_style =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.jsonDecode(input.backgroundStyle)
+		end
+
+		if input.backplate_style ~= nil then
+			self.backplate_style =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.jsonDecode(input.backplate_style)
+		end
+
+		if input.backplateStyle ~= nil then
+			self.backplate_style =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ColorStyleProp.jsonDecode(input.backplateStyle)
+		end
+
+		if input.layout_order ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layout_order)
+		end
+
+		if input.layoutOrder ~= nil then
+			self.layout_order =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.layoutOrder)
+		end
+
+		if input.anchor_point ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchor_point)
+		end
+
+		if input.anchorPoint ~= nil then
+			self.anchor_point =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.Vector2Prop.jsonDecode(input.anchorPoint)
+		end
+
+		if input.position ~= nil then
+			self.position = _roblox_apppageplatform_shared_v1beta1_prop_types.UDim2Prop.jsonDecode(input.position)
+		end
+
+		if input.visible ~= nil then
+			self.visible = _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.visible)
+		end
+
+		if input.z_index ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.z_index)
+		end
+
+		if input.zIndex ~= nil then
+			self.z_index = _roblox_apppageplatform_shared_v1beta1_prop_types.Int32Prop.jsonDecode(input.zIndex)
+		end
+
+		if input.test_id ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.test_id)
+		end
+
+		if input.testId ~= nil then
+			self.test_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.testId)
+		end
+
+		return self
+	end
+
+	_AvatarIconSchema_PropsImpl.descriptor = {
+		name = "AvatarIconSchema_Props",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Props",
+	}
+
+	messages.AvatarIconSchema_Props = _AvatarIconSchema_PropsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.AvatarIconSchema_Props)
 end
 
 do
@@ -96015,6 +100292,8 @@ do
 				then nil
 				else data.hidden_state_component,
 			footnote_text = if data == nil or data.footnote_text == nil then nil else data.footnote_text,
+			content_type = if data == nil or data.content_type == nil then nil else data.content_type,
+			clickout_url = if data == nil or data.clickout_url == nil then nil else data.clickout_url,
 		}, _SponsoredTwoByOneTileSchema_PropsImpl :: _SponsoredTwoByOneTileSchema_PropsImpl)
 	end
 
@@ -96142,6 +100421,18 @@ do
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
+		if self.content_type ~= nil then
+			local encoded = self.content_type:encode()
+			output, cursor = proto.writeTag(output, cursor, 21, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.clickout_url ~= nil then
+			local encoded = self.clickout_url:encode()
+			output, cursor = proto.writeTag(output, cursor, 22, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -96262,6 +100553,16 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.footnote_text = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
+				elseif field == 21 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.content_type = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 22 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.clickout_url = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
 				end
 
 				local length
@@ -96367,6 +100668,14 @@ do
 
 		if self.footnote_text ~= nil then
 			output.footnoteText = self.footnote_text:jsonEncode()
+		end
+
+		if self.content_type ~= nil then
+			output.contentType = self.content_type:jsonEncode()
+		end
+
+		if self.clickout_url ~= nil then
+			output.clickoutUrl = self.clickout_url:jsonEncode()
 		end
 
 		return output
@@ -96558,6 +100867,26 @@ do
 		if input.footnoteText ~= nil then
 			self.footnote_text =
 				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.footnoteText)
+		end
+
+		if input.content_type ~= nil then
+			self.content_type =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.content_type)
+		end
+
+		if input.contentType ~= nil then
+			self.content_type =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.contentType)
+		end
+
+		if input.clickout_url ~= nil then
+			self.clickout_url =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.clickout_url)
+		end
+
+		if input.clickoutUrl ~= nil then
+			self.clickout_url =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.clickoutUrl)
 		end
 
 		return self
@@ -100958,6 +105287,34 @@ do
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 130, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "status_indicator" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 131, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "rating" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 132, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "floating_banner" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 133, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "dropdown_chip" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 134, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "full_bleed_hero" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 135, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "group_header" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 136, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "avatar_icon" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 137, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
 		end
 
@@ -101688,6 +106045,41 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.kind = { type = "mural_section", value = messages.MuralSectionSchema.decode(value) }
 					continue
+				elseif field == 131 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "status_indicator", value = messages.StatusIndicatorSchema.decode(value) }
+					continue
+				elseif field == 132 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "rating", value = messages.RatingSchema.decode(value) }
+					continue
+				elseif field == 133 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "floating_banner", value = messages.FloatingBannerSchema.decode(value) }
+					continue
+				elseif field == 134 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "dropdown_chip", value = messages.DropdownChipSchema.decode(value) }
+					continue
+				elseif field == 135 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "full_bleed_hero", value = messages.FullBleedHeroSchema.decode(value) }
+					continue
+				elseif field == 136 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "group_header", value = messages.GroupHeaderSchema.decode(value) }
+					continue
+				elseif field == 137 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "avatar_icon", value = messages.AvatarIconSchema.decode(value) }
+					continue
 				end
 
 				local length
@@ -101972,6 +106364,20 @@ do
 				output.collectionSlotsLayout = self.kind.value:jsonEncode()
 			elseif self.kind.type == "mural_section" then
 				output.muralSection = self.kind.value:jsonEncode()
+			elseif self.kind.type == "status_indicator" then
+				output.statusIndicator = self.kind.value:jsonEncode()
+			elseif self.kind.type == "rating" then
+				output.rating = self.kind.value:jsonEncode()
+			elseif self.kind.type == "floating_banner" then
+				output.floatingBanner = self.kind.value:jsonEncode()
+			elseif self.kind.type == "dropdown_chip" then
+				output.dropdownChip = self.kind.value:jsonEncode()
+			elseif self.kind.type == "full_bleed_hero" then
+				output.fullBleedHero = self.kind.value:jsonEncode()
+			elseif self.kind.type == "group_header" then
+				output.groupHeader = self.kind.value:jsonEncode()
+			elseif self.kind.type == "avatar_icon" then
+				output.avatarIcon = self.kind.value:jsonEncode()
 			end
 		end
 
@@ -103231,6 +107637,64 @@ do
 			self.kind = { type = "mural_section", value = messages.MuralSectionSchema.jsonDecode(input.muralSection) }
 		end
 
+		if input.status_indicator ~= nil then
+			self.kind =
+				{ type = "status_indicator", value = messages.StatusIndicatorSchema.jsonDecode(input.status_indicator) }
+		end
+
+		if input.statusIndicator ~= nil then
+			self.kind =
+				{ type = "status_indicator", value = messages.StatusIndicatorSchema.jsonDecode(input.statusIndicator) }
+		end
+
+		if input.rating ~= nil then
+			self.kind = { type = "rating", value = messages.RatingSchema.jsonDecode(input.rating) }
+		end
+
+		if input.floating_banner ~= nil then
+			self.kind =
+				{ type = "floating_banner", value = messages.FloatingBannerSchema.jsonDecode(input.floating_banner) }
+		end
+
+		if input.floatingBanner ~= nil then
+			self.kind =
+				{ type = "floating_banner", value = messages.FloatingBannerSchema.jsonDecode(input.floatingBanner) }
+		end
+
+		if input.dropdown_chip ~= nil then
+			self.kind = { type = "dropdown_chip", value = messages.DropdownChipSchema.jsonDecode(input.dropdown_chip) }
+		end
+
+		if input.dropdownChip ~= nil then
+			self.kind = { type = "dropdown_chip", value = messages.DropdownChipSchema.jsonDecode(input.dropdownChip) }
+		end
+
+		if input.full_bleed_hero ~= nil then
+			self.kind =
+				{ type = "full_bleed_hero", value = messages.FullBleedHeroSchema.jsonDecode(input.full_bleed_hero) }
+		end
+
+		if input.fullBleedHero ~= nil then
+			self.kind =
+				{ type = "full_bleed_hero", value = messages.FullBleedHeroSchema.jsonDecode(input.fullBleedHero) }
+		end
+
+		if input.group_header ~= nil then
+			self.kind = { type = "group_header", value = messages.GroupHeaderSchema.jsonDecode(input.group_header) }
+		end
+
+		if input.groupHeader ~= nil then
+			self.kind = { type = "group_header", value = messages.GroupHeaderSchema.jsonDecode(input.groupHeader) }
+		end
+
+		if input.avatar_icon ~= nil then
+			self.kind = { type = "avatar_icon", value = messages.AvatarIconSchema.jsonDecode(input.avatar_icon) }
+		end
+
+		if input.avatarIcon ~= nil then
+			self.kind = { type = "avatar_icon", value = messages.AvatarIconSchema.jsonDecode(input.avatarIcon) }
+		end
+
 		return self
 	end
 
@@ -103353,6 +107817,8 @@ return {
 	CollectionSlotsLayoutSchema_Props = messages.CollectionSlotsLayoutSchema_Props,
 	MuralSectionSchema = messages.MuralSectionSchema,
 	MuralSectionSchema_Props = messages.MuralSectionSchema_Props,
+	FullBleedHeroSchema = messages.FullBleedHeroSchema,
+	FullBleedHeroSchema_Props = messages.FullBleedHeroSchema_Props,
 	CollectionGridSchema = messages.CollectionGridSchema,
 	CollectionGridSchema_Props = messages.CollectionGridSchema_Props,
 	RevealRowsButtonWithDividerSchema = messages.RevealRowsButtonWithDividerSchema,
@@ -103376,6 +107842,10 @@ return {
 	MarkdownTextSchema_Props = messages.MarkdownTextSchema_Props,
 	ChipSchema = messages.ChipSchema,
 	ChipSchema_Props = messages.ChipSchema_Props,
+	DropdownChipSchema = messages.DropdownChipSchema,
+	DropdownChipSchema_Props = messages.DropdownChipSchema_Props,
+	RatingSchema = messages.RatingSchema,
+	RatingSchema_Props = messages.RatingSchema_Props,
 	DualActionChipSchema = messages.DualActionChipSchema,
 	DualActionChipSchema_Props = messages.DualActionChipSchema_Props,
 	ExpandableTextSchema = messages.ExpandableTextSchema,
@@ -103444,6 +107914,7 @@ return {
 	FriendRequestButtonSchema_Props = messages.FriendRequestButtonSchema_Props,
 	FriendCarouselSchema = messages.FriendCarouselSchema,
 	FriendCarouselSchema_Props = messages.FriendCarouselSchema_Props,
+	FriendCarouselSchema_WebProps = messages.FriendCarouselSchema_WebProps,
 	PymkCarouselSchema = messages.PymkCarouselSchema,
 	PymkCarouselSchema_Props = messages.PymkCarouselSchema_Props,
 	FriendsOwnedChipSchema = messages.FriendsOwnedChipSchema,
@@ -103530,6 +108001,8 @@ return {
 	GroupSidebarSchema_Props = messages.GroupSidebarSchema_Props,
 	GroupSectionSchema = messages.GroupSectionSchema,
 	GroupSectionSchema_Props = messages.GroupSectionSchema_Props,
+	GroupHeaderSchema = messages.GroupHeaderSchema,
+	GroupHeaderSchema_Props = messages.GroupHeaderSchema_Props,
 	ListItemSchema = messages.ListItemSchema,
 	ListItemSchema_Props = messages.ListItemSchema_Props,
 	SearchAutocompleteSuggestionSchema = messages.SearchAutocompleteSuggestionSchema,
@@ -103561,6 +108034,12 @@ return {
 	BadgeSchema_Props = messages.BadgeSchema_Props,
 	StatusBadgeSchema = messages.StatusBadgeSchema,
 	StatusBadgeSchema_Props = messages.StatusBadgeSchema_Props,
+	StatusIndicatorSchema = messages.StatusIndicatorSchema,
+	StatusIndicatorSchema_Props = messages.StatusIndicatorSchema_Props,
+	FloatingBannerSchema = messages.FloatingBannerSchema,
+	FloatingBannerSchema_Props = messages.FloatingBannerSchema_Props,
+	AvatarIconSchema = messages.AvatarIconSchema,
+	AvatarIconSchema_Props = messages.AvatarIconSchema_Props,
 	SongTileSchema = messages.SongTileSchema,
 	SongTileSchema_Props = messages.SongTileSchema_Props,
 	EventTileSchema = messages.EventTileSchema,

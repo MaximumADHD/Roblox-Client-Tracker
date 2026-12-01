@@ -37,6 +37,7 @@ local BlockingModalScreen = require(Modules.Settings.Components.Blocking.Blockin
 local migrationLookup = BuilderIcons.Migration["uiblox"]
 local PeopleService = require(CorePackages.Workspace.Packages.PeopleService)
 local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = InExperienceSideSheet.Flags.FFlagSideSheetOpenPeoplePage
 
 -- Focus Navigation
@@ -126,13 +127,19 @@ local function createPeoplePage()
 			-- lute-lint-ignore(rulesOfHooks)
 			local displayed = SignalsReact.useSignalState(getDisplayed)
 			-- lute-lint-ignore(rulesOfHooks)
-			local isSideSheetVisible = if FFlagSideSheetOpenPeoplePage
+			local isSideSheetVisible = if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu
 				then SignalsReact.useSignalState(InExperienceSideSheet.getSideSheetVisibility)
 				else false
 			-- lute-lint-ignore(rulesOfHooks)
 			local didSideSheetOpenWithPeoplePage = if FFlagSideSheetOpenPeoplePage
 				then SignalsReact.useSignalState(InExperienceSideSheet.getDidSideSheetOpenWithPeoplePage)
 				else false
+			-- lute-lint-ignore(rulesOfHooks)
+			local isMenuShownBesideSideSheet = if FFlagKeepSideSheetOpenBesideMenu
+				then SignalsReact.useSignalState(InExperienceSideSheet.getIsMenuShownBesideSideSheet)
+				else false
+			local isPeopleBesideSideSheet = isSideSheetVisible
+				and (didSideSheetOpenWithPeoplePage or isMenuShownBesideSideSheet)
 
 			local People: React.ReactElement<any, any>? = if displayed
 				then React.createElement(CoreScriptsRootProvider, {}, {
@@ -158,9 +165,8 @@ local function createPeoplePage()
 								addUniverseToExposureList = if GetFFlagAddPeoplePageCardLayout() and LocalStore
 									then LocalStore.addUniverseToExposureList
 									else nil,
-								minimumCardWidth = if FFlagSideSheetOpenPeoplePage
-										and isSideSheetVisible
-										and didSideSheetOpenWithPeoplePage
+								minimumCardWidth = if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu)
+										and isPeopleBesideSideSheet
 									then Constants.PEOPLEPAGE.PEOPLE_CARDS.SIDE_SHEET_MINIMUM_CARD_WIDTH
 									else nil,
 							}),
@@ -169,11 +175,11 @@ local function createPeoplePage()
 				})
 				else nil
 
-			if FFlagSideSheetOpenPeoplePage and People then
+			if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu) and People then
 				-- There is only a sheet to hand focus back to when the page came up beside it, which a
 				-- screen with no room for the pairing never does.
 				People = React.createElement(SideSheetFocusContext.Provider, {
-					value = isSideSheetVisible and didSideSheetOpenWithPeoplePage,
+					value = isPeopleBesideSideSheet,
 				}, {
 					People = People,
 				})

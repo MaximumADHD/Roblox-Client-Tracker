@@ -25,6 +25,14 @@ local requirePaths: { [typeof("Common") | Device]: () -> any } = {
 }
 
 local colorRulePaths: { [ThemeName]: { [ColorMode]: () -> any } } = {
+	[ThemeName.Christmas2026] = {
+		Dark = function()
+			return require(Foundation.Generated.StyleRules.Christmas2026.DarkAttribute)
+		end,
+		Light = function()
+			return require(Foundation.Generated.StyleRules.Christmas2026.LightAttribute)
+		end,
+	},
 	[ThemeName.CircuitRush] = {
 		Dark = function()
 			return require(Foundation.Generated.StyleRules.CircuitRush.DarkAttribute)

@@ -23,7 +23,9 @@ local SetStories = require(Main.Src.Actions.SetStories)
 local ToggleEmbedded = require(Main.Src.Actions.ToggleEmbedded)
 local SetSearch = require(Main.Src.Actions.SetSearch)
 local SetLive = require(Main.Src.Actions.SetLive)
+local SetShowFlagsTab = require(Main.Src.Actions.SetShowFlagsTab)
 local SetSettings = require(Main.Src.Actions.SetSettings)
+local PreviewFlagsChanged = require(Main.Src.Actions.PreviewFlagsChanged)
 local CollapseTree = require(Main.Src.Actions.CollapseTree)
 local StoryTreeUtils = require(Main.Src.Util.StoryTreeUtils)
 
@@ -55,6 +57,8 @@ export type State = {
 	stories: Types.Array<Types.StoryItem>,
 	selectedStory: Types.StoryItem?,
 	expandedStories: { [Types.StoryItem]: boolean },
+	previewGeneration: number,
+	showFlagsTab: boolean,
 }
 
 return Rodux.createReducer({
@@ -76,6 +80,8 @@ return Rodux.createReducer({
 	stories = {},
 	selectedStory = nil,
 	expandedStories = {},
+	previewGeneration = 0,
+	showFlagsTab = true,
 }, {
 	[ToggleEmbedded.name] = function(state: State): State
 		return join(state, {
@@ -156,9 +162,19 @@ return Rodux.createReducer({
 			live = action.live,
 		})
 	end,
+	[SetShowFlagsTab.name] = function(state: State, action: SetShowFlagsTab.Props): State
+		return join(state, {
+			showFlagsTab = action.showFlagsTab,
+		})
+	end,
 	[SetSettings.name] = function(state: State, action: SetSettings.Props): State
 		return join(state, {
 			settings = action.settings,
+		})
+	end,
+	[PreviewFlagsChanged.name] = function(state: State): State
+		return join(state, {
+			previewGeneration = (state.previewGeneration or 0) + 1,
 		})
 	end,
 })

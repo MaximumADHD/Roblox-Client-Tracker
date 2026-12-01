@@ -53,6 +53,12 @@ if FFlagEnablePioneerIGMSettingsBanner then
 		renderMoreSettingsBanner = require(RobloxGui.Modules.Settings.Components.renderMoreSettingsBanner)
 	end
 end
+local isPioneerIGMAccountSectionEnabled = require(RobloxGui.Modules.Settings.Flags.isPioneerIGMAccountSectionEnabled)
+local CreateAccountSection
+if isPioneerIGMAccountSectionEnabled() then
+	CreateAccountSection =
+		require(RobloxGui.Modules.Settings.Pages.GameSettingsRowInitializers.AccountSectionInitializer)
+end
 local PermissionsProtocol = require(CorePackages.Workspace.Packages.PermissionsProtocol).PermissionsProtocol.default
 local isVoiceFocused = require(CorePackages.Workspace.Packages.CrossExperience).Utils.isVoiceFocused
 local observeIsVoiceFocused = require(CorePackages.Workspace.Packages.CrossExperience).Utils.observeIsVoiceFocused
@@ -92,6 +98,10 @@ local isVoiceTypingModeSettingEnabled = SharedFlags.FFlagExpChatDictationVoiceTy
 local FFlagVoiceRewarmTelemetry = SharedFlags.FFlagVoiceRewarmTelemetry
 local FFlagDebounceVoiceSelectorIndexChange = game:DefineFastFlag("DebounceVoiceSelectorIndexChange", false)
 local FFlagVoiceSelectorIgnoreFailedStateDisconnect = game:DefineFastFlag("VoiceSelectorIgnoreFailedStateDisconnect", false)
+local FFlagAddFromUserToIndexChanged = require(RobloxGui.Modules.Settings.Flags.FFlagAddFromUserToIndexChanged)
+local FFlagVoiceConnectSelectorUserIntent = game:DefineFastFlag("VoiceConnectSelectorUserIntent", false)
+	and FFlagAddFromUserToIndexChanged
+local FFlagVoiceConnectSelectorDebounce = game:DefineFastFlag("VoiceConnectSelectorDebounce", false)
 local FFlagVoiceVolumeControlsEnableVoiceChatVolumeSlider =
 	require(RobloxGui.Modules.Settings.Flags.FFlagVoiceVolumeControlsEnableVoiceChatVolumeSlider)
 local FFlagFriendsCallingCallVolumeSlider =
@@ -233,6 +243,7 @@ local CAMERA_DEVICE_INFO_KEY = "CameraDeviceInfo"
 ------ VOICE CONNECT/DISCONNECT ------
 
 local VOICE_CONNECT_DISCONNECT_SELECTOR_KEY = "VoiceConnectDisconnectSelector"
+local VOICE_CONNECT_DISCONNECT_INDEX = { Disconnected = 1, Connected = 2 }
 
 ----------- LAYOUT ORDER ------------
 local SETTINGS_MENU_LAYOUT_ORDER = GameSettingsConstants.SETTINGS_MENU_LAYOUT_ORDER
@@ -275,6 +286,7 @@ local Cryo = require(CorePackages.Packages.Cryo)
 local GfxReset = require(script.Parent.Parent.GfxReset)
 local Create = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local throttle = require(CoreGui.RobloxGui.Modules.Settings.Pages.ShareGame.ThrottleFunctionCall)
+local debounce = require(RobloxGui.Modules.Chrome.ChromeShared.Utility.debounce)
 local SavedQualityFollower = require(RobloxGui.Modules.Settings.Pages.SavedQualityFollower)
 local BuilderIcons = require(CorePackages.Packages.BuilderIcons)
 local Signals = require(CorePackages.Packages.Signals)
@@ -4150,6 +4162,19 @@ local function Initialize()
 	if FFlagDifferentiateVoiceSelectorSystemAndUser then
 		isProgrammaticChange = false
 	end
+	-- Display only: SetSelectionIndex fires IndexChanged with fromUser false, which the voice side effects ignore.
+	local function syncSelectorToVoiceState(voiceStateOverride: Enum.VoiceChatState?)
+		local selector = this.VoiceConnectDisconnectSelector
+		if not selector then
+			return
+		end
+		local displayState = VoiceChatServiceManager:GetVoiceToggleDisplayState(voiceStateOverride)
+		local index = if displayState then VOICE_CONNECT_DISCONNECT_INDEX[displayState] else nil
+		-- Re-setting the current index would replay the selection animation.
+		if index and selector:GetSelectedIndex() ~= index then
+			selector:SetSelectionIndex(index)
+		end
+	end
 	local function createVoiceChatSelector()
 		if FFlagVoiceSelectorAvailableAfterFae then
 			if this.VoiceConnectDisconnectFrame and this.VoiceConnectDisconnectSelector then
@@ -4168,7 +4193,13 @@ local function Initialize()
 
 		-- Update selector based on voice chat state changes
 		local voiceService = VoiceChatServiceManager:getService()
-		if voiceService and not FFlagDifferentiateVoiceSelectorSystemAndUser then
+		if FFlagVoiceConnectSelectorUserIntent then
+			syncSelectorToVoiceState()
+			-- Catches state changes missed while the menu was closed, e.g. being kicked from voice.
+			this.Displayed.Event:Connect(function()
+				syncSelectorToVoiceState()
+			end)
+		elseif voiceService and not FFlagDifferentiateVoiceSelectorSystemAndUser then
 			voiceService.StateChanged:Connect(function(oldState, newState)
 				if FFlagVoiceSelectorAvailableAfterFae then
 					if oldState == newState then
@@ -4256,9 +4287,34 @@ local function Initialize()
 			end
 		end
 
-		this.VoiceConnectDisconnectSelector.IndexChanged:connect(
-			if useDebounce then throttle(debounceDelay, onSelectorIndexChanged) else onSelectorIndexChanged
-		)
+		if FFlagVoiceConnectSelectorUserIntent then
+			local onUserToggled = function(newIndex)
+				VoiceChatServiceManager:UserToggleVoice(newIndex == connectedIndex)
+
+				if micPermissionsDenied and newIndex ~= disconnectedIndex then
+					task.delay(0.5, function()
+						this.VoiceConnectDisconnectSelector:SetSelectionIndex(disconnectedIndex)
+					end)
+				end
+			end
+			local runUserToggled = if useDebounce then throttle(debounceDelay, onUserToggled) else onUserToggled
+			if FFlagVoiceConnectSelectorDebounce and useDebounce then
+				-- Trailing edge so the user's last press wins. The leading-edge throttle drops every press after the
+				-- first in the window, so a quick off-then-on leaves voice off.
+				runUserToggled = debounce(onUserToggled, debounceDelay)
+			end
+			this.VoiceConnectDisconnectSelector.IndexChanged:connect(function(newIndex, fromUser)
+				-- This gate stops programmatic changes (such as voice chat getting into a failed state) from triggering the user-level side effects
+				-- (such as storing the new voice connection state)
+				if fromUser then
+					runUserToggled(newIndex)
+				end
+			end)
+		else
+			this.VoiceConnectDisconnectSelector.IndexChanged:connect(
+				if useDebounce then throttle(debounceDelay, onSelectorIndexChanged) else onSelectorIndexChanged
+			)
+		end
 
     	if FFlagVoiceChatSelectorReconnectFocus then
 			this.VoiceConnectDisconnectFrame.SelectionChanged:Connect(function(_, previousSelection, newSelection)
@@ -4269,6 +4325,11 @@ local function Initialize()
 		end
 
 		VoiceChatServiceManager:subscribe("OnStateChanged", function(oldState, newState)
+			if FFlagVoiceConnectSelectorUserIntent then
+				syncSelectorToVoiceState(newState)
+				return
+			end
+
 			if FFlagDifferentiateVoiceSelectorSystemAndUser then
 				isProgrammaticChange = true
 				if FFlagDebounceVoiceSelectorIndexChange then
@@ -4313,6 +4374,10 @@ local function Initialize()
 			task.spawn(function()
 				task.wait(0.5)
 				micPermissionsDenied = true
+				if FFlagVoiceConnectSelectorUserIntent then
+					syncSelectorToVoiceState()
+					return
+				end
 				if FFlagDifferentiateVoiceSelectorSystemAndUser then
 					isProgrammaticChange = true
 				end
@@ -4619,7 +4684,9 @@ local function Initialize()
 						end
 					end
 
-					if FFlagDifferentiateVoiceSelectorSystemAndUser and FFlagDeferProgrammaticChange then
+					if FFlagVoiceConnectSelectorUserIntent then
+						syncSelectorToVoiceState()
+					elseif FFlagDifferentiateVoiceSelectorSystemAndUser and FFlagDeferProgrammaticChange then
 						isProgrammaticChange = true
 
 						this.VoiceConnectDisconnectSelector:SetSelectionIndex(2)
@@ -4877,6 +4944,19 @@ local function Initialize()
 
 	-- dev console option only shows for place/group place owners
 	createDeveloperConsoleOption()
+
+	if CreateAccountSection then
+		this.AccountDivider = renderSettingsDivider({
+			layoutOrder = SETTINGS_MENU_LAYOUT_ORDER.AccountDivider,
+			parent = this.Page,
+		})
+		this.AccountHeader = renderSettingsHeader({
+			headerText = "CoreScripts.InGameMenu.GameSettings.AccountHeader",
+			layoutOrder = SETTINGS_MENU_LAYOUT_ORDER.AccountHeader,
+			parent = this.Page,
+		})
+		CreateAccountSection(this, SETTINGS_MENU_LAYOUT_ORDER, reportSettingsChangeForAnalytics)
+	end
 
 	GetHasGuiHidingPermission(RunService:IsStudio(), LocalPlayer, PlayerPermissionsModule)
 		:andThen(function(hasPermission)

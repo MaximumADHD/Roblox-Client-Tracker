@@ -55,4 +55,7 @@ return {
 
 	-- Add hover tooltips and truncated labels for stacked NavigationTab
 	addNavigationTabTooltipAndTruncation = false,
+
+	-- Share derived style tokens and Foundation token sets across AppStyleProvider renders and instances
+	shareDerivedStyleTokens = false,
 }

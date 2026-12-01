@@ -208,6 +208,23 @@ jest.mock(Chrome.Integrations.InExperienceShop.ShopWindowLayout, function()
 		toggleInExperienceShopWindow = toggleInExperienceShopWindowSpy,
 	}
 end)
+-- ShopEntrypoint is re-required inside jest.isolateModules, which would
+-- otherwise get its own copy of this latch. The mock keeps one shared latch.
+local outsideTrialIndicator = false
+local trialIndicatorShopOpen = {
+	beginOutsideTrialIndicator = function()
+		outsideTrialIndicator = true
+	end,
+	finishOutsideTrialIndicator = function()
+		outsideTrialIndicator = false
+	end,
+	isOutsideTrialIndicator = function()
+		return outsideTrialIndicator
+	end,
+}
+jest.mock(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen, function()
+	return trialIndicatorShopOpen
+end)
 
 -- Captures the arguments `ShopEntrypoint` wires the menu controller with, so the
 -- tests can assert what it hands over without the controller touching real engine
@@ -247,6 +264,13 @@ end)
 
 local submitFreeTrialTooltipsSpy = jest.fn()
 local submitFreeTrialBlueDotSpy = jest.fn()
+local reportFreeTrialBlueDotActivatedSpy = jest.fn()
+local hamburgerBlueDotShowing = false
+local isHamburgerBlueDotShowingSpy = jest.fn(function()
+	return hamburgerBlueDotShowing
+end)
+submitFreeTrialBlueDotSpy.reportActivated = reportFreeTrialBlueDotActivatedSpy
+submitFreeTrialBlueDotSpy.isHamburgerBlueDotShowing = isHamburgerBlueDotShowingSpy
 
 -- ShopEntrypoint only reads `FeatureKeys` and the badge signal factory off this
 -- package, and requiring it for real drags in AvatarExperienceUIKit (which needs
@@ -267,9 +291,11 @@ local submitFreeTrialMenuBadgeSpy = jest.fn(function()
 end)
 local reportFreeTrialMenuBadgeMountedSpy = jest.fn()
 local reportFreeTrialMenuBadgeViewedSpy = jest.fn()
+local reportFreeTrialMenuBadgeActivatedSpy = jest.fn()
 local dismissFreeTrialMenuBadgeSpy = jest.fn()
 submitFreeTrialMenuBadgeSpy.reportMounted = reportFreeTrialMenuBadgeMountedSpy
 submitFreeTrialMenuBadgeSpy.reportViewed = reportFreeTrialMenuBadgeViewedSpy
+submitFreeTrialMenuBadgeSpy.reportActivated = reportFreeTrialMenuBadgeActivatedSpy
 submitFreeTrialMenuBadgeSpy.dismiss = dismissFreeTrialMenuBadgeSpy
 jest.mock(InExperienceShopPackage.submitFreeTrialMenuBadge, function()
 	return submitFreeTrialMenuBadgeSpy
@@ -312,6 +338,7 @@ local FFlagEnableFreeTrialBlueDot = Shop.FFlagEnableFreeTrialBlueDot
 local FFlagEnableAnyFreeTrialToolTip = jest.requireActual(InExperienceShopPackage.FFlagEnableAnyFreeTrialToolTip)
 local FFlagEnableFreeTrialShopMenuBadge = Shop.FFlagEnableFreeTrialShopMenuBadge
 local FFlagMenuBadgePreferFreeTrialOverOffer = Shop.FFlagMenuBadgePreferFreeTrialOverOffer
+local FFlagLogFreeTrialDotAndMenuItemClick = require(Chrome.Flags.FFlagLogFreeTrialDotAndMenuItemClick)
 -- Same DefineFastFlag ShopEntrypoint reads. allOn flips it with the other badge flags.
 local FFlagEnableNewBadgeInExperienceShop = game:DefineFastFlag("EnableNewBadgeInExperienceShop", false)
 
@@ -351,6 +378,10 @@ local function loadShopEntrypoint(opts: LoadOpts?): any
 	prefetchSpy:mockClear()
 	submitFreeTrialTooltipsSpy:mockClear()
 	submitFreeTrialBlueDotSpy:mockClear()
+	reportFreeTrialBlueDotActivatedSpy:mockClear()
+	isHamburgerBlueDotShowingSpy:mockClear()
+	hamburgerBlueDotShowing = false
+	trialIndicatorShopOpen.finishOutsideTrialIndicator()
 	fakeChromeService.isWindowOpen:mockClear()
 	fakeChromeService.isWindowOpen.mockReturnValue(false)
 	fakeChromeService.toggleWindow:mockClear()
@@ -374,6 +405,7 @@ local function loadShopEntrypoint(opts: LoadOpts?): any
 	submitFreeTrialMenuBadgeSpy:mockClear()
 	reportFreeTrialMenuBadgeMountedSpy:mockClear()
 	reportFreeTrialMenuBadgeViewedSpy:mockClear()
+	reportFreeTrialMenuBadgeActivatedSpy:mockClear()
 	dismissFreeTrialMenuBadgeSpy:mockClear()
 
 	-- Seed the real `StarterGui` state ShopEntrypoint reads at module
@@ -425,6 +457,13 @@ local function loadShopEntrypoint(opts: LoadOpts?): any
 		end)
 		jest.mock(InExperienceShopPackage.submitFreeTrialBlueDot, function()
 			return submitFreeTrialBlueDotSpy
+		end)
+		jest.mock(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen, function()
+			return trialIndicatorShopOpen
+		end)
+		-- Isolation would otherwise re-run DefineFastFlag for this flag.
+		jest.mock(Chrome.Flags.FFlagLogFreeTrialDotAndMenuItemClick, function()
+			return FFlagLogFreeTrialDotAndMenuItemClick
 		end)
 		require(script.Parent.ShopEntrypoint)
 	end)
@@ -967,6 +1006,41 @@ describe("ShopEntrypoint", function()
 				expect(queriedWindow).toBe(true)
 				expect(fakeChromeService.toggleWindow).toHaveBeenCalledTimes(1)
 				expect(dismissFreeTrialMenuBadgeSpy).toHaveBeenCalledTimes(1)
+				expect(reportFreeTrialMenuBadgeActivatedSpy).never.toHaveBeenCalled()
+			end)
+
+			if FFlagLogFreeTrialDotAndMenuItemClick then
+				it("SHOULD report a click when the open menu row is showing the trial badge", function()
+					local integration = loadShopEntrypoint({
+						coreGuiShopEnabled = true,
+					})
+					freeTrialBadgeText = "Free trial"
+					shopRowInOpenSubmenu = true
+					hamburgerBlueDotShowing = true
+
+					integration.activated(integration)
+
+					expect(reportFreeTrialMenuBadgeActivatedSpy).toHaveBeenCalledTimes(1)
+					expect(reportFreeTrialMenuBadgeActivatedSpy.mock.invocationCallOrder[1]).toBeLessThan(
+						dismissFreeTrialMenuBadgeSpy.mock.invocationCallOrder[1]
+					)
+					expect(dismissFreeTrialMenuBadgeSpy).toHaveBeenCalledTimes(1)
+					expect(reportFreeTrialBlueDotActivatedSpy).never.toHaveBeenCalled()
+				end)
+			end
+
+			it("SHOULD NOT report a trial-badge click when the shop opens from outside the menu row", function()
+				local integration = loadShopEntrypoint({
+					coreGuiShopEnabled = true,
+				})
+				freeTrialBadgeText = "Free trial"
+				shopRowInOpenSubmenu = true
+				trialIndicatorShopOpen.beginOutsideTrialIndicator()
+
+				integration.activated(integration)
+
+				expect(reportFreeTrialMenuBadgeActivatedSpy).never.toHaveBeenCalled()
+				expect(dismissFreeTrialMenuBadgeSpy).toHaveBeenCalledTimes(1)
 			end)
 
 			it("SHOULD NOT dismiss the free trial badge when Shop is already open", function()
@@ -1019,6 +1093,21 @@ describe("ShopEntrypoint", function()
 
 				expect(reportFreeTrialMenuBadgeMountedSpy).never.toHaveBeenCalled()
 				expect(reportFreeTrialMenuBadgeViewedSpy).never.toHaveBeenCalled()
+			end)
+
+			it("SHOULD NOT report a trial-badge click when an offer badge owns the row", function()
+				local integration = loadShopEntrypoint({
+					coreGuiShopEnabled = true,
+					preferFreeTrialBadge = false,
+				})
+				offerBadgeCopy = "20% off"
+				freeTrialBadgeText = "Free trial"
+				shopRowInOpenSubmenu = true
+
+				integration.activated(integration)
+
+				expect(reportFreeTrialMenuBadgeActivatedSpy).never.toHaveBeenCalled()
+				expect(dismissFreeTrialMenuBadgeSpy).toHaveBeenCalledTimes(1)
 			end)
 		end
 
@@ -1155,6 +1244,37 @@ describe("ShopEntrypoint", function()
 				})
 
 				expect(submitFreeTrialBlueDotSpy).toHaveBeenCalledTimes(1)
+			end)
+
+			if FFlagLogFreeTrialDotAndMenuItemClick then
+				it(
+					"SHOULD report a hamburger blue dot click when the menu row opens Shop without the trial badge",
+					function()
+						local integration = loadShopEntrypoint({
+							coreGuiShopEnabled = true,
+						})
+						freeTrialBadgeText = nil
+						shopRowInOpenSubmenu = true
+						hamburgerBlueDotShowing = true
+
+						integration.activated(integration)
+
+						expect(reportFreeTrialBlueDotActivatedSpy).toHaveBeenCalledTimes(1)
+						expect(reportFreeTrialMenuBadgeActivatedSpy).never.toHaveBeenCalled()
+					end
+				)
+			end
+
+			it("SHOULD NOT report a hamburger blue dot click when Shop opens from outside the menu", function()
+				local integration = loadShopEntrypoint({
+					coreGuiShopEnabled = true,
+				})
+				shopRowInOpenSubmenu = false
+				hamburgerBlueDotShowing = true
+
+				integration.activated(integration)
+
+				expect(reportFreeTrialBlueDotActivatedSpy).never.toHaveBeenCalled()
 			end)
 		else
 			it("SHOULD NOT start the free trial blue dot watcher", function()

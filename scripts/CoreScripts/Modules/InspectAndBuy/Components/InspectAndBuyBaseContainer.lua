@@ -30,6 +30,7 @@ local CreateFavoriteForBundle = require(InspectAndBuyFolder.Thunks.CreateFavorit
 local DeleteFavoriteForBundle = require(InspectAndBuyFolder.Thunks.DeleteFavoriteForBundle)
 local PromptPurchase = require(InspectAndBuyFolder.Thunks.PromptPurchase)
 local GetItemDetails = require(InspectAndBuyFolder.Thunks.GetItemDetails)
+local GetPlusExclusiveItemDetails = require(InspectAndBuyFolder.Thunks.GetPlusExclusiveItemDetails)
 local RoactUtils = require(CorePackages.Workspace.Packages.RoactUtils)
 local useDispatch = RoactUtils.Hooks.RoactRodux.useDispatch
 local useSelector = RoactUtils.Hooks.RoactRodux.useSelector
@@ -71,6 +72,8 @@ local FIntViewportCameraFieldOfView = game:DefineFastInt("AXViewportCameraFieldO
 local FFlagAXEnableBatchItemDetailsFetchV2 = AvatarExperienceFlags.FFlagAXEnableBatchItemDetailsFetchV2
 local FFlagAXEnableInspectAndBuyFocusNavigation = AvatarExperienceFlags.FFlagAXEnableInspectAndBuyFocusNavigation
 local FFlagAXInspectAndBuyAvatarBackground = AvatarExperienceFlags.FFlagAXInspectAndBuyAvatarBackground
+local FFlagAXIaBPlusExclusiveUpsell = AvatarExperienceFlags.FFlagAXIaBPlusExclusiveUpsell
+local RobloxSubscriptionPurchaseApp = require(CorePackages.Workspace.Packages.RobloxSubscriptionPurchaseApp)
 local ItemSelectionStoreContext = AvatarExperienceInspectAndBuy.Contexts.ItemSelectionStoreContext
 local ItemSelectionStoreProvider = ItemSelectionStoreContext.Provider
 local useItemSelectionStore = ItemSelectionStoreContext.useItemSelectionStore
@@ -107,6 +110,37 @@ local function useAvatarBackgroundImageUrl(userId: number?): string?
 	return useSignalState(getImageUrl)
 end
 
+--[[
+	Plus-exclusive items' purchase status depends on whether the viewer has Roblox Plus, so refetch
+	their item details when that changes (e.g. after subscribing from the Get Roblox Plus button).
+]]
+local function useRefetchPlusExclusiveItemsOnSubscriptionChange(
+	assetsMap: { [string]: AssetInfo }?,
+	dispatch: (any) -> ()
+)
+	local hasRobloxSubscription =
+		useSignalState(RobloxSubscriptionPurchaseApp.RobloxSubscriptionSignals.get().getHasRobloxSubscription)
+	-- The subscription status the Plus-exclusive items were last fetched with. Starts as the status
+	-- at mount, since the initial avatar preview fetch already used it.
+	local fetchedWithSubscriptionRef = React.useRef(hasRobloxSubscription)
+
+	React.useEffect(function()
+		if fetchedWithSubscriptionRef.current == hasRobloxSubscription or assetsMap == nil then
+			return
+		end
+		local plusExclusiveAssetIds = {}
+		for assetId, assetInfo in assetsMap do
+			if assetInfo.isPlusExclusive then
+				table.insert(plusExclusiveAssetIds, assetId)
+			end
+		end
+		fetchedWithSubscriptionRef.current = hasRobloxSubscription
+		if #plusExclusiveAssetIds > 0 then
+			dispatch(GetPlusExclusiveItemDetails(plusExclusiveAssetIds))
+		end
+	end, { hasRobloxSubscription, assetsMap, dispatch } :: { unknown })
+end
+
 local function InspectAndBuyBaseContainer(props)
 	local viewBreakpoints = useViewBreakpoints(TopBarConstants.TopBarHeight)
 	local tokens = useTokens()
@@ -122,6 +156,10 @@ local function InspectAndBuyBaseContainer(props)
 	local avatarBackgroundImageUrl: string? = nil
 	if FFlagAXInspectAndBuyAvatarBackground then
 		avatarBackgroundImageUrl = useAvatarBackgroundImageUrl(props.playerId)
+	end
+
+	if FFlagAXIaBPlusExclusiveUpsell then
+		useRefetchPlusExclusiveItemsOnSubscriptionChange(assetsMap, dispatch)
 	end
 
 	--[[

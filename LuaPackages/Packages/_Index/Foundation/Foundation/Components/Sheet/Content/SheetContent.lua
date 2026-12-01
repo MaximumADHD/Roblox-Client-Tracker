@@ -67,35 +67,26 @@ local function SheetContent(props: SheetContentProps, ref: React.Ref<GuiObject>?
 		"SheetContent must be used within a Sheet"
 	)
 
-	local isReversed = if Flags.FoundationSheetReversedContent then props.isReversed == true else false
+	local isReversed = props.isReversed == true
 	local contentRevealOffset = if isReversed then sheet.contentRevealOffset else nil
-	if Flags.FoundationSheetReversedContent then
-		devAssert(
-			not (isReversed and hasFullBleed),
-			"Sheet.Content with isReversed=true is unsupported when used with Sheet.FullBleed"
-		)
-	end
-
-	if Flags.FoundationSheetReversedContent then
-		local setIsContentReversed = sheet.setIsContentReversed
-		React.useLayoutEffect(function(): (() -> ())?
-			if not isReversed or not setIsContentReversed then
-				return nil
-			end
-			setIsContentReversed(true)
-			return function()
-				setIsContentReversed(false)
-			end
-		end, { isReversed, setIsContentReversed } :: { unknown })
-	end
+	devAssert(
+		not (isReversed and hasFullBleed),
+		"Sheet.Content with isReversed=true is unsupported when used with Sheet.FullBleed"
+	)
+	local setIsContentReversed = sheet.setIsContentReversed
+	React.useLayoutEffect(function(): (() -> ())?
+		if not isReversed or not setIsContentReversed then
+			return nil
+		end
+		setIsContentReversed(true)
+		return function()
+			setIsContentReversed(false)
+		end
+	end, { isReversed, setIsContentReversed } :: { unknown })
 
 	local hasOverflowY, setHasOverflowY = React.useBinding(false)
-	local isAtEnd = if Flags.FoundationSheetReversedContent then React.useRef(true) else nil :: never
-	local windowSizeY: React.Binding<number> = nil :: never
-	local setWindowSizeY: (number) -> () = nil :: never
-	if Flags.FoundationSheetReversedContent then
-		windowSizeY, setWindowSizeY = React.useBinding(0)
-	end
+	local isAtEnd = React.useRef(true)
+	local windowSizeY, setWindowSizeY = React.useBinding(0)
 
 	local updateScrollState = React.useCallback(function(rbx: ScrollingFrame)
 		if isReversed and isAtEnd.current then

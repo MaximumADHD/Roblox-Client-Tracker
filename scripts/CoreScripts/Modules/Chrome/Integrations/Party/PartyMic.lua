@@ -4,8 +4,11 @@ local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local CrossExperienceVoice = require(CorePackages.Workspace.Packages.CrossExperienceVoice)
 local GetFFlagEnableCrossExpVoice = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableCrossExpVoice
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local ChromeService = require(Chrome.Service)
@@ -45,6 +48,7 @@ if GetFFlagEnableCrossExpVoice() then
 		id = Constants.TOGGLE_MIC_INTEGRATION_ID,
 		label = if FFlagChangeToggleMicText then "CoreScripts.TopBar.Mic" else "CoreScripts.TopBar.ToggleMic",
 		sideSheetPlacement = SideSheetPlacement.Unibar,
+		sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 		isActivated = partyMicActivatedSignal,
 		activated = function()
 			local userId = Players and Players.LocalPlayer and Players.LocalPlayer.UserId or -1

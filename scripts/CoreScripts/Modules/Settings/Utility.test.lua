@@ -1,13 +1,26 @@
+--!nonstrict
+local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
+local afterEach = JestGlobals.afterEach
+local beforeEach = JestGlobals.beforeEach
 local describe = JestGlobals.describe
 local expect = JestGlobals.expect
 local it = JestGlobals.it
+local jest = JestGlobals.jest
 
-local utility = require(script.Parent.Utility)
+local Rhodium = require(CorePackages.Packages.Dev.Rhodium)
+local TestUtils = require(CorePackages.Workspace.Packages.TestUtils)
+local waitForEvents = TestUtils.DeferredLuaHelpers.waitForEvents
+local waitUntil = TestUtils.waitUntil
+
+local FFlagAddFromUserToIndexChanged = require(script.Parent.Flags.FFlagAddFromUserToIndexChanged)
 local FFlagUIScaleEngineOptions = require(CorePackages.Workspace.Packages.SharedFlags).FFlagUIScaleEngineOptions
 local FFlagUIScaleSliderImprovements = require(script.Parent.Flags.FFlagUIScaleSliderImprovements)
+local FFlagEnablePioneerIGMAccountSection = require(script.Parent.Flags.FFlagEnablePioneerIGMAccountSection)
+
+local utility = require(script.Parent.Utility)
 
 local STEP_COUNT = 7
 
@@ -89,3 +102,127 @@ if FFlagUIScaleEngineOptions then
 		end
 	end)
 end
+
+describe("CreateSelector", function()
+	local screenGui
+	local selector
+	local onIndexChanged
+	local connection
+
+	beforeEach(function()
+		screenGui = Instance.new("ScreenGui")
+		screenGui.Name = "UtilityCreateSelectorTest"
+		screenGui.DisplayOrder = 1000
+		screenGui.IgnoreGuiInset = true
+		local container = Instance.new("Frame")
+		container.Size = UDim2.fromOffset(500, 100)
+		container.Parent = screenGui
+
+		selector = utility:CreateNewSelector({ "Disconnected", "Connected" }, 1)
+		selector.SelectorFrame.Parent = container
+		screenGui.Parent = CoreGui
+
+		onIndexChanged = jest.fn()
+		connection = selector.IndexChanged:Connect(function(...)
+			onIndexChanged(...)
+		end)
+
+		local autoSelectButton = selector.SelectorFrame:FindFirstChild("AutoSelectButton")
+		waitUntil(function()
+			return autoSelectButton.AbsoluteSize.X > 0
+		end)
+	end)
+
+	afterEach(function()
+		connection:Disconnect()
+		screenGui:Destroy()
+	end)
+
+	if FFlagAddFromUserToIndexChanged then
+		it("SHOULD fire IndexChanged with fromUser false WHEN the selection is set programmatically", function()
+			selector:SetSelectionIndex(2)
+			waitForEvents()
+
+			expect(onIndexChanged).toHaveBeenCalledWith(2, false)
+		end)
+
+		it("SHOULD fire IndexChanged with fromUser true WHEN the user clicks the selection to cycle it", function()
+			Rhodium.Element.new(selector.SelectorFrame:FindFirstChild("AutoSelectButton")):click()
+
+			waitUntil(function()
+				return #onIndexChanged.mock.calls > 0
+			end)
+			expect(onIndexChanged).toHaveBeenCalledWith(2, true)
+		end)
+
+		it("SHOULD fire IndexChanged with fromUser true WHEN the user clicks an arrow", function()
+			Rhodium.Element.new(selector.SelectorFrame:FindFirstChild("RightButton")):click()
+
+			waitUntil(function()
+				return #onIndexChanged.mock.calls > 0
+			end)
+			expect(onIndexChanged).toHaveBeenCalledWith(2, true)
+		end)
+	else
+		it("SHOULD fire IndexChanged with only the index WHEN the selection is set programmatically", function()
+			selector:SetSelectionIndex(2)
+			waitForEvents()
+
+			expect(onIndexChanged).toHaveBeenCalledWith(2)
+		end)
+
+		it("SHOULD fire IndexChanged with only the index WHEN the user clicks the selection", function()
+			Rhodium.Element.new(selector.SelectorFrame:FindFirstChild("AutoSelectButton")):click()
+
+			waitUntil(function()
+				return #onIndexChanged.mock.calls > 0
+			end)
+			expect(onIndexChanged).toHaveBeenCalledWith(2)
+		end)
+	end
+end)
+
+describe("AddNewRowObject", function()
+	local function createPage()
+		local addedRows = {}
+		local page = {
+			Page = Instance.new("Frame"),
+			AddRow = function(_self, rowFrame, rowLabel, valueChanger)
+				table.insert(addedRows, { frame = rowFrame, label = rowLabel, valueChanger = valueChanger })
+			end,
+		}
+		return page, addedRows
+	end
+
+	it("renders the label directly in the row when no description is given", function()
+		local page, addedRows = createPage()
+		local rowObject = Instance.new("TextButton")
+		local row = utility:AddNewRowObject(page, "Thing", rowObject)
+
+		local label = row:FindFirstChild("ThingLabel")
+		assert(label, "expected the row label to be a direct child of the row")
+		expect(label.Text).toBe("Thing")
+		expect(row:FindFirstChild("ThingRowLabelAndDescriptionFrame")).toBeNil()
+		expect(row:FindFirstChild("ThingDescription", true)).toBeNil()
+		expect(rowObject.Parent).toBe(row)
+		expect(addedRows[1].label).toBe(label)
+	end)
+
+	if FFlagEnablePioneerIGMAccountSection then
+		it("stacks the label and the description when a description is given", function()
+			local page, addedRows = createPage()
+			local rowObject = Instance.new("TextButton")
+			local row = utility:AddNewRowObject(page, "Thing", rowObject, nil, nil, "Some details.")
+
+			local labelAndDescription = row:FindFirstChild("ThingRowLabelAndDescriptionFrame")
+			assert(labelAndDescription, "expected a label and description frame")
+			local label = labelAndDescription:FindFirstChild("ThingLabel") :: TextLabel
+			local description = labelAndDescription:FindFirstChild("ThingDescription") :: TextLabel
+			expect(label.Text).toBe("Thing")
+			expect(description.Text).toBe("Some details.")
+			expect(label.LayoutOrder < description.LayoutOrder).toBe(true)
+			expect(rowObject.Parent).toBe(row)
+			expect(addedRows[1].label).toBe(label)
+		end)
+	end
+end)

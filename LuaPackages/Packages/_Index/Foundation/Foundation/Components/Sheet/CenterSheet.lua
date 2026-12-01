@@ -88,15 +88,17 @@ local function CenterSheet(centerSheetProps: CenterSheetProps, ref: React.Ref<Gu
 	end)
 
 	local bottomPosition, setBottomPositionGoal = useAnimatedBinding(animationOffset, function()
+		-- Stay faded until onClose unmounts the sheet, so it does not flash back as an opaque Frame.
+		if Flags.FoundationCenterSheetOverlayShadow and closing.current then
+			return
+		end
 		setAnimating(false)
 	end)
 
 	local hasActionsDivider, setHasActionsDivider = React.useBinding(false)
 	local hasHeader, setHasHeader = React.useBinding(false)
-	local hasFullBleed
-	local fullBleedHeight, setFullBleedHeight
-	hasFullBleed = childrenHasFullBleed(props.children)
-	fullBleedHeight, setFullBleedHeight = React.useBinding(0)
+	local hasFullBleed = childrenHasFullBleed(props.children)
+	local fullBleedHeight, setFullBleedHeight = React.useBinding(0)
 
 	local innerScrollY, setInnerScrollY = React.useBinding(0)
 	local sheetHeight, setSheetHeight = React.useBinding(0)
@@ -320,9 +322,18 @@ local function CenterSheet(centerSheetProps: CenterSheetProps, ref: React.Ref<Gu
 								return UDim2.new(0.5, 0, 0.5, value)
 							end),
 							tag = "anchor-center-center size-full",
-							-- The sheet stays at its own size. This larger host keeps the overlay blur inside the CanvasGroup.
-							GroupTransparency = bottomPosition:map(function(value: number)
-								return value / animationOffset
+							testId = `{props.testId}--shadow-host`,
+							-- The sheet stays at its own size. This larger host keeps the overlay blur inside the CanvasGroup while it fades.
+							GroupTransparency = if animating
+								then bottomPosition:map(function(value: number)
+									return value / animationOffset
+								end)
+								else nil,
+							-- Bound rather than state-driven, so an instant reduced-motion close hides the host without waiting for a render.
+							-- Keyed on closing so the host stays hit-testable before the open animation first steps.
+							-- closeSheet must set closing.current before issuing the instant goal.
+							Visible = bottomPosition:map(function(value: number)
+								return not (closing.current and value >= animationOffset)
 							end),
 						}, {
 							SheetContainer = React.createElement(View, {

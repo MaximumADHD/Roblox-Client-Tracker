@@ -30,6 +30,8 @@ local Cryo = require(CorePackages.Packages.Cryo)
 local Dash = require(CorePackages.Packages.Dash)
 local FFlagAXMarketplaceLicensing =
 	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXMarketplaceLicensing
+local FFlagAXIaBPlusExclusiveUpsell =
+	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXIaBPlusExclusiveUpsell
 
 local InspectAndBuyFolder = script.Parent.Parent
 
@@ -148,6 +150,9 @@ function AssetInfo.fromAvatarPreviewItem(avatarPreviewItem: AvatarPreviewItem): 
 	newAsset.meta = avatarPreviewItem.meta
 	if FFlagAXMarketplaceLicensing then
 		newAsset.itemLicensingInfo = parseItemLicensing(getRawItemLicensingInfo(avatarPreviewItem))
+	end
+	if FFlagAXIaBPlusExclusiveUpsell then
+		newAsset.isPlusExclusive = avatarPreviewItem.isPlusExclusive
 	end
 
 	-- parse item restrictions

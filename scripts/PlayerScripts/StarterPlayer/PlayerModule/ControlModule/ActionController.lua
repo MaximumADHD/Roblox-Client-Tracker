@@ -69,7 +69,7 @@ function ActionController.update(data)
 	data.controlModule.isJumping = data.controlModule.actions.JumpAction:GetState()
 end
 
-function ActionController:Enable(enable: boolean)
+function ActionController:Enable(_enable: boolean)
 	-- empty function to be removed when ControlModule no longer manages active controller
 end
 

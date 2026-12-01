@@ -146,7 +146,7 @@ local function OverflowScrollContainer(
 		{
 			Scroll = React.createElement(ScrollView, {
 				tag = "size-full-0 auto-y",
-				ClipsDescendants = if Flags.FoundationUnifiedScrimScrolling then not hasClippingAncestor else false,
+				ClipsDescendants = not hasClippingAncestor,
 				onStateChanged = onContentStateChanged,
 				stateLayer = {
 					affordance = StateLayerAffordance.None,
@@ -173,13 +173,27 @@ local function OverflowScrollContainer(
 
 			ScrimLayer = React.createElement(View, {
 				tag = "row flex-between",
+				-- The clipping bounds can fall between pixels, such as a row 664.8px wide. `UDim2`
+				-- offsets are whole pixels and drop the fraction, which would leave the row's last
+				-- 0.8px showing past the end scrim. Rounding the start down and the end up keeps
+				-- both edges of the row under the layer.
 				Position = clippingRect:map(function(rect: Rect)
-					return UDim2.fromOffset(rect.Min.X, 0)
+					return UDim2.fromOffset(
+						if Flags.FoundationScrimLayerPixelSnap then math.floor(rect.Min.X) else rect.Min.X,
+						0
+					)
 				end),
 				-- Scale height keeps the layer out of the root's automatic sizing, which would
 				-- otherwise measure this layer to decide the height it is measured against.
 				Size = clippingRect:map(function(rect: Rect)
-					return UDim2.new(0, rect.Max.X - rect.Min.X, 1, -props.scrimBottomInset)
+					return UDim2.new(
+						0,
+						if Flags.FoundationScrimLayerPixelSnap
+							then math.ceil(rect.Max.X) - math.floor(rect.Min.X)
+							else rect.Max.X - rect.Min.X,
+						1,
+						-props.scrimBottomInset
+					)
 				end),
 				ZIndex = 2,
 				testId = `{props.testId}--scrim-layer`,

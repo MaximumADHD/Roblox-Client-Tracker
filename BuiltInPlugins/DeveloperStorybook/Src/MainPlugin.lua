@@ -33,7 +33,11 @@ local LocalizedStrings = Main.Src.Resources.LocalizedStrings
 
 local Components = Main.Src.Components
 
-local Window = require(Components.Window)
+local getFFlagDeveloperStorybookFoundationRedesign =
+	require(Main.Src.Flags.getFFlagDeveloperStorybookFoundationRedesign)
+local foundationRedesign = getFFlagDeveloperStorybookFoundationRedesign()
+
+local Window = if foundationRedesign then require(Main.Src.Redesign.Components.Window) else require(Components.Window)
 local FoundationProvider = require(Components.FoundationProvider)
 
 local GetStories = require(Main.Src.Thunks.GetStories)
@@ -93,6 +97,7 @@ function MainPlugin:init(props)
 			-- Deprecated. Keep writing this during the colorMode migration.
 			theme = newState.Stories.theme,
 			platform = newState.Stories.platform,
+			showFlagsTab = newState.Stories.showFlagsTab,
 		})
 	end)
 

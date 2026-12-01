@@ -9,6 +9,7 @@ local Constants = require(Chrome.ChromeShared.Unibar.Constants)
 
 local FFlagCenterInExperienceShopWindow =
 	require(CorePackages.Workspace.Packages.InExperienceShop.FFlagCenterInExperienceShopWindow)
+local FFlagLogFreeTrialDotAndMenuItemClick = require(Chrome.Flags.FFlagLogFreeTrialDotAndMenuItemClick)
 
 local MAX_WINDOW_WIDTH = 844
 local MAX_WINDOW_HEIGHT = 754
@@ -56,13 +57,20 @@ end
 -- No-op when the shop window is already open. Prefer the Chrome integration so
 -- the menu entry and window stay in sync; fall back to the window toggle when
 -- that integration is unavailable (for example the menu is hidden on failure).
+-- The tooltip CTA is not a click on the trial dot or menu badge.
 local function openInExperienceShopWindow()
 	local shopId = Constants.IN_EXPERIENCE_SHOP_ID
 	if ChromeService:isWindowOpen(shopId) then
 		return
 	end
 	if ChromeService:isIntegrationValid(shopId) then
+		if FFlagLogFreeTrialDotAndMenuItemClick then
+			require(script.Parent.trialIndicatorShopOpen).beginOutsideTrialIndicator()
+		end
 		ChromeService:activate(shopId)
+		if FFlagLogFreeTrialDotAndMenuItemClick then
+			require(script.Parent.trialIndicatorShopOpen).finishOutsideTrialIndicator()
+		end
 		return
 	end
 	toggleInExperienceShopWindow()

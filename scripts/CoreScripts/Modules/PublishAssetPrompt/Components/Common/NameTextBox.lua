@@ -26,6 +26,8 @@ local WARNING_TEXT_SIZE = 12
 
 local NameTextBox = Roact.PureComponent:extend("NameTextBox")
 local FFlagRemoveNameRegex = game:DefineFastFlag("RemoveNameRegex", false)
+local FFlagPublishAssetPromptHandleInvalidUtf8 =
+	require(script.Parent.Parent.Parent.Flags.FFlagPublishAssetPromptHandleInvalidUtf8)
 
 NameTextBox.validateProps = t.strictInterface({
 	Size = t.optional(t.UDim2),
@@ -78,15 +80,18 @@ function NameTextBox:init()
 
 	self.onTextChanged = function(rbx)
 		local name = rbx.Text
+		-- Native text input can deliver invalid UTF-8 (e.g. partial IME input), which
+		-- utf8.nfcnormalize throws on and utf8.offset cannot truncate. Show it as an invalid name.
+		local isValidUtf8 = not FFlagPublishAssetPromptHandleInvalidUtf8 or utf8.len(name) ~= nil
 
 		local maxLength = self.props.maxLength
-		if isNameTooLong(name, maxLength) then
+		if isValidUtf8 and isNameTooLong(name, maxLength) then
 			local byteOffset = utf8.offset(name, maxLength + 1) - 1
 			name = string.sub(name, 1, byteOffset)
 			rbx.Text = name
 		end
 
-		local isNameValid = self:checkIsNameValid(name)
+		local isNameValid = isValidUtf8 and self:checkIsNameValid(name)
 
 		local lastValidName = self.state.lastValidName
 		if isNameValid then

@@ -2,10 +2,15 @@
 local CorePackages = game:GetService("CorePackages")
 local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
+local MockableProxyServices = require(CorePackages.Workspace.Packages.MockableProxyServices)
+local VRService = MockableProxyServices.VRService :: VRService
 
 local React = require(CorePackages.Packages.React)
 local UIBlox = require(CorePackages.Packages.UIBlox)
 local GamepadNavigationDialog = require(script.Parent.GamepadNavigationDialog)
+
+local TopBar = script:FindFirstAncestor("TopBar")
+local FFlagGamepadNavigationDialogHideInVR = require(TopBar.Flags.FFlagGamepadNavigationDialogHideInVR)
 
 local GamepadNavigationDialogShowCounter = React.PureComponent:extend("GamepadNavigationDialogShowCounter")
 export type Props = {
@@ -61,6 +66,11 @@ end
 
 local function GamepadNavigationDialogShowCounter(props: Props): React.ReactElement?
 	if not (props.isGamepadNavigationDialogEnabled and props.isGamepadNavigationDialogOpen) then
+		return nil
+	end
+
+	-- VR controllers report as Gamepad1, but the dialog teaches the console gamepad layout
+	if FFlagGamepadNavigationDialogHideInVR and VRService ~= nil and VRService.VREnabled then
 		return nil
 	end
 

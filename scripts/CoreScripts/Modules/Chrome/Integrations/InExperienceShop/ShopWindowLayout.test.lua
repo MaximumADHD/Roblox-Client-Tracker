@@ -44,11 +44,14 @@ jest.mock(Chrome.Service, function()
 end)
 
 local openInExperienceShopWindow = require(script.Parent.ShopWindowLayout).openInExperienceShopWindow
+local trialIndicatorShopOpen = require(script.Parent.trialIndicatorShopOpen)
+local FFlagLogFreeTrialDotAndMenuItemClick = require(Chrome.Flags.FFlagLogFreeTrialDotAndMenuItemClick)
 
 describe("openInExperienceShopWindow", function()
 	beforeEach(function()
-		activate.mockClear()
+		activate.mockReset()
 		toggleWindow.mockClear()
+		trialIndicatorShopOpen.finishOutsideTrialIndicator()
 		isWindowOpen = false
 		isIntegrationValid = true
 	end)
@@ -77,4 +80,30 @@ describe("openInExperienceShopWindow", function()
 		expect(activate).never.toHaveBeenCalled()
 		expect(toggleWindow).toHaveBeenCalledWith(Constants.IN_EXPERIENCE_SHOP_ID)
 	end)
+
+	if FFlagLogFreeTrialDotAndMenuItemClick then
+		it("SHOULD mark the open as outside the trial indicator only while the integration activates", function()
+			local sawOutside = false
+			activate.mockImplementationOnce(function()
+				sawOutside = trialIndicatorShopOpen.isOutsideTrialIndicator()
+			end)
+
+			openInExperienceShopWindow()
+
+			expect(sawOutside).toBe(true)
+			expect(trialIndicatorShopOpen.isOutsideTrialIndicator()).toBe(false)
+		end)
+	else
+		it("SHOULD leave the trial-indicator latch clear when the shop integration activates", function()
+			local sawOutside = false
+			activate.mockImplementationOnce(function()
+				sawOutside = trialIndicatorShopOpen.isOutsideTrialIndicator()
+			end)
+
+			openInExperienceShopWindow()
+
+			expect(sawOutside).toBe(false)
+			expect(activate).toHaveBeenCalledWith(Constants.IN_EXPERIENCE_SHOP_ID)
+		end)
+	end
 end)

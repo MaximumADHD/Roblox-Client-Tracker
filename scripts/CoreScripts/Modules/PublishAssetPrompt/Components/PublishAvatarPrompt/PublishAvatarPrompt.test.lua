@@ -3,6 +3,19 @@ local CorePackages = game:GetService("CorePackages")
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
 local describe = JestGlobals.describe
 local it = JestGlobals.it
+local jest = JestGlobals.jest
+
+-- PublishInfoList fetches the game name over real HTTP on mount; a request still in flight when
+-- the suite ends makes the promise-rejection afterAll hook wait on Heartbeat, which can exceed the
+-- hook timeout on loaded CI runners.
+jest.mock(CorePackages.Workspace.Packages.GameDetailRodux, function()
+	local Promise = require(CorePackages.Packages.Promise)
+	local GameDetailRodux = table.clone(jest.requireActual(CorePackages.Workspace.Packages.GameDetailRodux))
+	GameDetailRodux.GetGameNameAndDescription = function()
+		return Promise.resolve({ Name = "Test Game", Description = "" })
+	end
+	return GameDetailRodux
+end)
 
 local Roact = require(CorePackages.Packages.Roact)
 local Rodux = require(CorePackages.Packages.Rodux)

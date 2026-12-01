@@ -66,8 +66,6 @@ local DEFAULT_ERROR_PROMPT_KEY = "ErrorPrompt"
 
 local FFlagCoreScriptShowTeleportPrompt = require(RobloxGui.Modules.Flags.FFlagCoreScriptShowTeleportPrompt)
 
-local FFlagAllowDisconnectGuiForOkUnknown = require(RobloxGui.Modules.Flags.FFlagAllowDisconnectGuiForOkUnknown)
-
 local FFlagEnableExperienceGenericChallengeRenderingConnection = game:DefineFastFlag("EnableExperienceGenericChallengeRenderingConnection2", false)
 
 local GetFFlagDisplayChannelNameOnErrorPrompt = require(RobloxGui.Modules.Flags.GetFFlagDisplayChannelNameOnErrorPrompt)
@@ -136,8 +134,6 @@ if FFlagRAKickLogic then
 		supportsRemoteAttestationEnums = true
 	end
 end
-local FFlagConnectionAmpParentalApprovalUpsell =
-	require(CorePackages.Workspace.Packages.SharedFlags).FFlagConnectionAmpParentalApprovalUpsell
 local FFlagConnectionParentalApprovalLeaveOnly =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagConnectionParentalApprovalLeaveOnly
 local FFlagConnectionUpsellAnalytics =
@@ -835,28 +831,26 @@ local ButtonList = {
 		},
 	}
 
-if FFlagConnectionAmpParentalApprovalUpsell then
-	local openParentApprovalWizardThenReconnect = ConnectionAmpUpsellOnLeave.createParentalApprovalCallback(
-		connectionEventConfig,
-		reconnectViaPlacelaunch,
-		ROBLOX_PROMPT_DISPLAY_ORDER
-	)
-	ButtonList[ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED] = {
-		{
-			Text = "Leave",
-			LocalizationKey = "Feature.SettingsHub.Label.LeaveButton",
-			LayoutOrder = 1,
-			Callback = leaveFunction,
-		},
-		{
-			Text = ConnectionAmpUpsellOnLeave.PrimaryButtonText,
-			LocalizationKey = ConnectionAmpUpsellOnLeave.PrimaryButtonLocalizationKey,
-			LayoutOrder = 2,
-			Callback = openParentApprovalWizardThenReconnect,
-			Primary = true,
-		},
-	}
-end
+local openParentApprovalWizardThenReconnect = ConnectionAmpUpsellOnLeave.createParentalApprovalCallback(
+	connectionEventConfig,
+	reconnectViaPlacelaunch,
+	ROBLOX_PROMPT_DISPLAY_ORDER
+)
+ButtonList[ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED] = {
+	{
+		Text = "Leave",
+		LocalizationKey = "Feature.SettingsHub.Label.LeaveButton",
+		LayoutOrder = 1,
+		Callback = leaveFunction,
+	},
+	{
+		Text = ConnectionAmpUpsellOnLeave.PrimaryButtonText,
+		LocalizationKey = ConnectionAmpUpsellOnLeave.PrimaryButtonLocalizationKey,
+		LayoutOrder = 2,
+		Callback = openParentApprovalWizardThenReconnect,
+		Primary = true,
+	},
+}
 
 -- Asking a parent isn't supported in-experience: Continue opens a VPC dialog that
 -- renders behind this prompt and soft-locks the user, so Leave is the only way out.
@@ -986,9 +980,7 @@ local updateFullScreenEffect = {
 	-- ever changes.
 	local placelaunchEffect = updateFullScreenEffect[ConnectionPromptState.RECONNECT_PLACELAUNCH]
 	updateFullScreenEffect[ConnectionPromptState.RECONNECT_AGE_CHECK_REQUIRED] = placelaunchEffect
-	if FFlagConnectionAmpParentalApprovalUpsell then
-		updateFullScreenEffect[ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED] = placelaunchEffect
-	end
+	updateFullScreenEffect[ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED] = placelaunchEffect
 
 if FFlagAddCollaborationCoreGatedConnectionError then
 	updateFullScreenEffect[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] = function()
@@ -1033,14 +1025,8 @@ local function stateTransit(errorType, errorCode, oldState)
 	-- This is necessary because we always pre-run onErrorMessageChanged() on connecting to a new game, to
 	-- clear any bad state, assuming that the new GuiService in that new state will be initialized to
 	-- ConnectionError::OK.
-	if FFlagAllowDisconnectGuiForOkUnknown then
-		if errorCode == Enum.ConnectionError.OK then
-			return ConnectionPromptState.NONE
-		end
-	else
-		if errorType == Enum.ConnectionError.OK then
-			return ConnectionPromptState.NONE
-		end
+	if errorCode == Enum.ConnectionError.OK then
+		return ConnectionPromptState.NONE
 	end
 
 	if oldState == ConnectionPromptState.NONE then
@@ -1049,12 +1035,10 @@ local function stateTransit(errorType, errorCode, oldState)
 		end
 		lastErrorTimeStamp = tick()
 
-		if FFlagAllowDisconnectGuiForOkUnknown then
-			assert(errorCode ~= Enum.ConnectionError.OK)
-			if errorType == Enum.ConnectionError.OK then
-				-- If disconnected due to ConnectionError.UNKNOWN, or some other state, prompt reconnect
-				return ConnectionPromptState.RECONNECT_DISCONNECT
-			end
+		assert(errorCode ~= Enum.ConnectionError.OK)
+		if errorType == Enum.ConnectionError.OK then
+			-- If disconnected due to ConnectionError.UNKNOWN, or some other state, prompt reconnect
+			return ConnectionPromptState.RECONNECT_DISCONNECT
 		end
 
 		if errorType == Enum.ConnectionError.ConnectErrors then
@@ -1098,15 +1082,13 @@ local function stateTransit(errorType, errorCode, oldState)
 					end
 					return ConnectionPromptState.RECONNECT_AGE_CHECK_REQUIRED
 				end
-			if FFlagConnectionAmpParentalApprovalUpsell then
-				local parentEnum = ConnectionAmpUpsellOnLeave.ParentalApprovalRequiredEnum
-				if parentEnum and errorCode == parentEnum then
-					TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PlaceLaunchParentalApprovalRequired"}}, 1.0)
-					if FFlagConnectionUpsellAnalytics then
-						ConnectionAmpUpsellOnLeave.fireImpressionParentalApproval(connectionEventConfig, game.PlaceId)
-					end
-					return ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED
+			local parentEnum = ConnectionAmpUpsellOnLeave.ParentalApprovalRequiredEnum
+			if parentEnum and errorCode == parentEnum then
+				TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PlaceLaunchParentalApprovalRequired"}}, 1.0)
+				if FFlagConnectionUpsellAnalytics then
+					ConnectionAmpUpsellOnLeave.fireImpressionParentalApproval(connectionEventConfig, game.PlaceId)
 				end
+				return ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED
 			end
 			if FFlagAddCollaborationCoreGatedConnectionError and PlacelaunchCollaborationCoreGatedEnum and errorCode == PlacelaunchCollaborationCoreGatedEnum then
 				TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PlaceLaunchCollaborationCoreGated"}}, 1.0)

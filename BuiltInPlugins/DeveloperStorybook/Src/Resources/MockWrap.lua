@@ -57,10 +57,18 @@ end
 
 function MockPlugin:init(props)
 	self.plugin = mockPlugin(props.Container)
+	if props.PluginExtensions then
+		for key, value in props.PluginExtensions do
+			self.plugin[key] = value
+		end
+	end
 	self.target = props.FocusTarget or mockFocus()
 	self.store = Rodux.Store.new(MainReducer, nil, {
 		Rodux.thunkMiddleware,
 	})
+	if props.onStoreCreated then
+		props.onStoreCreated(self.store)
+	end
 end
 
 function MockPlugin:render()

@@ -17,6 +17,7 @@ local AvatarExperienceFlags = require(CorePackages.Workspace.Packages.AvatarExpe
 local AvatarBackground = require(CorePackages.Workspace.Packages.DataHydration.AvatarBackground)
 local FFlagAXInspectAndBuyMakeupSupport = AvatarExperienceFlags.FFlagAXInspectAndBuyMakeupSupport
 local FFlagAXInspectAndBuyAvatarBackground = AvatarExperienceFlags.FFlagAXInspectAndBuyAvatarBackground
+local FFlagAXInspectAndBuySpawnEffects = AvatarExperienceFlags.FFlagAXInspectAndBuySpawnEffects
 
 local requiredServices = {}
 
@@ -71,6 +72,14 @@ local function getAssetIds(humanoidDescription)
 	if FFlagAXInspectAndBuyMakeupSupport then
 		for _, child in humanoidDescription:GetChildren() do
 			if child:IsA("MakeupDescription") and child.AssetId > 0 then
+				assets[#assets + 1] = AssetInfo.fromHumanoidDescription(child.AssetId)
+			end
+		end
+	end
+
+	if FFlagAXInspectAndBuySpawnEffects then
+		for _, child in humanoidDescription:GetChildren() do
+			if child:IsA("AvatarEffectDescription") and child.AssetId > 0 then
 				assets[#assets + 1] = AssetInfo.fromHumanoidDescription(child.AssetId)
 			end
 		end

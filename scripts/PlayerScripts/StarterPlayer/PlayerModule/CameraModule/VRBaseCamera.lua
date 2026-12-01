@@ -14,16 +14,12 @@ local VR_SCREEN_EGDE_BLEND_TIME = 0.14
 local VR_SEAT_OFFSET = Vector3.new(0, 4, 0)
 
 local VRService = game:GetService("VRService")
-local Players = game:GetService("Players")
-local player = Players.LocalPlayer
 local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
 local CameraInput = require(script.Parent:WaitForChild("CameraInput"))
 local ZoomController = require(script.Parent:WaitForChild("ZoomController"))
-local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
-local FlagUtil = CommonUtils.get("FlagUtil")
 
 local inputContexts = script.Parent.Parent:WaitForChild("InputContexts")
 local cameraContext = inputContexts:WaitForChild("CameraContext")
@@ -212,7 +208,6 @@ function VRBaseCamera:UpdateFadeFromBlack(timeDelta: number)
 	if self.VRFadeResetTimer > 0 then
 		self.VRFadeResetTimer = math.max(self.VRFadeResetTimer - timeDelta, 0)
 
-		local VRFade = Lighting:FindFirstChild("VRFade")
 		if VRFade and VRFade.Brightness < 0 then
 			VRFade.Brightness = math.min(VRFade.Brightness + timeDelta * VR_FADE_SPEED, 0)
 		end
@@ -243,7 +238,7 @@ function VRBaseCamera:StartVREdgeBlur(player, force)
 		blurPart.Transparency = 1
 		blurPart.CastShadow = false
 
-		RunService.RenderStepped:Connect(function(step)
+		RunService.RenderStepped:Connect(function(_step)
 			local userHeadCF = VRService:GetUserCFrame(Enum.UserCFrame.Head)
 
 			local vrCF = (workspace.CurrentCamera :: Camera).CFrame
@@ -279,7 +274,7 @@ function VRBaseCamera:StartVREdgeBlur(player, force)
 
 		VRBlur.Image = "rbxasset://textures/ui/VR/edgeBlur.png"
 		VRBlur.AnchorPoint = Vector2.new(0.5, 0.5)
-		VRBlur.Position = UDim2.new(0.5, 0, 0.5, 0)
+		VRBlur.Position = UDim2.fromScale(0.5, 0.5)
 
 		-- this computes the ratio between the GUI 3D panel and the VR viewport
 		-- adding 15% overshoot for edges on 2 screen headsets
@@ -308,15 +303,9 @@ function VRBaseCamera:UpdateEdgeBlur(player, timeDelta)
 		if self.VREdgeBlurTimer > 0 then
 			self.VREdgeBlurTimer = self.VREdgeBlurTimer - timeDelta
 
-			local VRScreen = player.PlayerGui:FindFirstChild("VRBlurScreen")
-			if VRScreen then
-				local VRBlur = VRScreen:FindFirstChild("VRBlur")
-				if VRBlur then
-					VRBlur.ImageTransparency = 1.0
-						- math.clamp(self.VREdgeBlurTimer, 0.01, VR_SCREEN_EGDE_BLEND_TIME)
-							* (1 / VR_SCREEN_EGDE_BLEND_TIME)
-				end
-			end
+			VRBlur.ImageTransparency = 1.0
+				- math.clamp(self.VREdgeBlurTimer, 0.01, VR_SCREEN_EGDE_BLEND_TIME)
+					* (1 / VR_SCREEN_EGDE_BLEND_TIME)
 		else
 			VRBlur.Visible = false
 		end

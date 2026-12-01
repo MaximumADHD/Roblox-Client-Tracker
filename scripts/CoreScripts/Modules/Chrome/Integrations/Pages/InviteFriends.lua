@@ -15,10 +15,16 @@ local ChromeService = require(Chrome.Service)
 local CommonIcon = require(Chrome.Integrations.CommonIcon)
 local ChromeUtils = require(Chrome.ChromeShared.Service.ChromeUtils)
 local MappedSignal = ChromeUtils.MappedSignal
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 local Signal = SignalLib.Signal
 
 local InGameMenuIntegrationUtils = require(script.Parent.InGameMenuIntegrationUtils)
+
+local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+local IntegrationIds = InExperienceSideSheet.Constants.IntegrationIds
 
 -- TODO APPEXP-4782: update mappedSignal to work on console if sidesheet can be open when modal is open
 local gameInviteModalChangedSignal = Signal.new()
@@ -37,11 +43,12 @@ return ChromeService:register({
 	initialAvailability = if shouldShowInviteFriends()
 		then ChromeService.AvailabilitySignal.Available
 		else ChromeService.AvailabilitySignal.Unavailable,
-	id = "invite_friends",
+	id = IntegrationIds.InviteFriends,
 	label = if FFlagGameInviteInExpJoinOrInviteLabel and not isPlatformInviteUIEnabled()
 		then "CoreScripts.InGameMenu.PageTitle.JoinOrInvite"
 		else "CoreScripts.InGameMenu.PageTitle.InviteFriends",
 	sideSheetPlacement = SideSheetPlacement.AboveFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.WindowBesideSheet else nil,
 	activated = InGameMenuIntegrationUtils.toggleInviteFriendsPage,
 	isActivated = mappedGameInviteModalOpenSignal,
 	components = {

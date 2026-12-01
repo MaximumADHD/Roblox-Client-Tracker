@@ -6,12 +6,12 @@ local ReactIs = require(Packages.ReactIs)
 local ReactOtter = require(Packages.ReactOtter)
 
 local Types = require(Foundation.Components.Types)
-local getDisabledStyle = require(Foundation.Utility.getDisabledStyle)
 local mapBindable = require(Foundation.Utility.mapBindable)
 local usePreferences = require(Foundation.Providers.Preferences.usePreferences)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
 type Bindable<T> = Types.Bindable<T>
+type ColorStyleValue = Types.ColorStyleValue
 
 export type InputSliderFill = {
 	color: ColorSequence,
@@ -45,7 +45,8 @@ end
 local function useInputSliderFill(
 	value: Bindable<number>,
 	range: NumberRange,
-	isDisabled: boolean,
+	filledStyle: ColorStyleValue,
+	unfilledStyle: ColorStyleValue,
 	shouldAnimateRef: { current: boolean }
 ): InputSliderFill
 	local tokens = useTokens()
@@ -82,23 +83,21 @@ local function useInputSliderFill(
 	end, { isValueBinding, value, range, animatedFraction } :: { unknown })
 
 	local sequences = React.useMemo(function()
-		local filled = getDisabledStyle(tokens.Color.Shift.Shift_300, isDisabled)
-		local unfilled = getDisabledStyle(tokens.Color.Shift.Shift_200, isDisabled)
 		return {
 			color = ColorSequence.new({
-				ColorSequenceKeypoint.new(0, filled.Color3 :: Color3),
-				ColorSequenceKeypoint.new(0.499, filled.Color3 :: Color3),
-				ColorSequenceKeypoint.new(0.5, unfilled.Color3 :: Color3),
-				ColorSequenceKeypoint.new(1, unfilled.Color3 :: Color3),
+				ColorSequenceKeypoint.new(0, filledStyle.Color3 :: Color3),
+				ColorSequenceKeypoint.new(0.499, filledStyle.Color3 :: Color3),
+				ColorSequenceKeypoint.new(0.5, unfilledStyle.Color3 :: Color3),
+				ColorSequenceKeypoint.new(1, unfilledStyle.Color3 :: Color3),
 			}),
 			transparency = NumberSequence.new({
-				NumberSequenceKeypoint.new(0, filled.Transparency or 0),
-				NumberSequenceKeypoint.new(0.499, filled.Transparency or 0),
-				NumberSequenceKeypoint.new(0.5, unfilled.Transparency or 0),
-				NumberSequenceKeypoint.new(1, unfilled.Transparency or 0),
+				NumberSequenceKeypoint.new(0, filledStyle.Transparency or 0),
+				NumberSequenceKeypoint.new(0.499, filledStyle.Transparency or 0),
+				NumberSequenceKeypoint.new(0.5, unfilledStyle.Transparency or 0),
+				NumberSequenceKeypoint.new(1, unfilledStyle.Transparency or 0),
 			}),
 		}
-	end, { tokens, isDisabled } :: { unknown })
+	end, { filledStyle, unfilledStyle } :: { unknown })
 
 	return {
 		color = sequences.color,

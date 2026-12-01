@@ -89,10 +89,16 @@ function StoryHost:_mountStory()
 		self.root = myReactRoblox.createRoot(self.paneRef.current)
 		self.root:render(element)
 	end
+	-- StoryRef is optional. This thread is uncaught, so indexing a missing ref
+	-- shows up as ERR and fails the FTF run even when the story mounted.
+	local storyRef = props.StoryRef
+	if storyRef == nil then
+		return
+	end
 	spawn(function()
 		-- Wait until the story has been loaded and Frame ref has become available
 		while self.mounted do
-			local currentHost = props.StoryRef.current
+			local currentHost = storyRef.current
 			if currentHost then
 				self:_mountInspector(currentHost)
 				return

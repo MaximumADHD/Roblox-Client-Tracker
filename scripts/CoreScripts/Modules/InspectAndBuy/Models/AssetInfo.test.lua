@@ -7,6 +7,8 @@ local GetCollectibleItemInInspectAndBuyEnabled =
 	require(InspectAndBuyFolder.Flags.GetCollectibleItemInInspectAndBuyEnabled)
 local FFlagAXMarketplaceLicensing =
 	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXMarketplaceLicensing
+local FFlagAXIaBPlusExclusiveUpsell =
+	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXIaBPlusExclusiveUpsell
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
 local expect = JestGlobals.expect
 local describe = JestGlobals.describe
@@ -138,4 +140,13 @@ describe("AssetInfo", function()
 			expect(assetInfo.itemLicensingInfo).toBeNil()
 		end)
 	end
+
+	it("should parse isPlusExclusive from avatar preview data only when the Plus upsell is enabled", function()
+		local item: any = avatarPreviewItem(nil)
+		item.isPlusExclusive = true
+
+		local assetInfo = AssetInfo.fromAvatarPreviewItem(item)
+
+		expect(assetInfo.isPlusExclusive).toBe(if FFlagAXIaBPlusExclusiveUpsell then true else nil)
+	end)
 end)

@@ -4,8 +4,8 @@ local Core = Style.Parent
 local UIBlox = Core.Parent
 local Packages = UIBlox.Parent
 
+local Foundation = require(Packages.Foundation)
 local TokenDefaults = require(script.Parent.TokenDefaults)
-local RbxDesignFoundationsV4 = require(Packages.RbxDesignFoundationsV4)
 
 export type ColorToken = {
 	Color3: Color3?,
@@ -19,22 +19,22 @@ export type TypographyToken = {
 	LetterSpacing: number,
 }
 
-local themeTokens = RbxDesignFoundationsV4.themes[RbxDesignFoundationsV4.Theme.Default]().Dark(1)
-
 export type GlobalTokens = typeof(TokenDefaults.Global)
 export type SemanticTokens = typeof(TokenDefaults.Semantic)
 export type ComponentTokens = typeof(TokenDefaults.Component)
 
-export type RbxDesignFoundationsV4Tokens = typeof(themeTokens)
+export type RbxDesignFoundationsTokens = Foundation.Tokens
 
-local filteredTokens = {
+-- Only read inside `typeof`, which is never evaluated at runtime.
+local themeTokens: RbxDesignFoundationsTokens = nil :: any
+
+export type FoundationTokens = typeof({
 	Color = themeTokens.Color,
 	Config = themeTokens.Config,
 	DarkMode = themeTokens.DarkMode,
 	Ease = themeTokens.Ease,
 	LightMode = themeTokens.LightMode,
 	Inverse = themeTokens.Inverse,
-	Semantic = themeTokens.Semantic, -- TODO(tokens): Remove once icon sizes are moved
 	Size = themeTokens.Size,
 	Padding = themeTokens.Padding,
 	Margin = themeTokens.Margin,
@@ -47,8 +47,7 @@ local filteredTokens = {
 	FontWeight = themeTokens.FontWeight,
 	Time = themeTokens.Time,
 	Typography = themeTokens.Typography,
-}
-export type FoundationTokens = typeof(filteredTokens)
+})
 
 export type BaseTokens = {
 	Global: GlobalTokens,
@@ -60,7 +59,7 @@ export type Tokens = BaseTokens & FoundationTokens
 
 -- Public-facing token type. Intentionally excludes `Global`, `Semantic` and
 -- `Component` so consumers outside of UIBlox cannot depend on internal tokens.
-local publicTokens = {
+export type PublicTokens = typeof({
 	Color = themeTokens.Color,
 	Config = themeTokens.Config,
 	DarkMode = themeTokens.DarkMode,
@@ -79,7 +78,6 @@ local publicTokens = {
 	FontWeight = themeTokens.FontWeight,
 	Time = themeTokens.Time,
 	Typography = themeTokens.Typography,
-}
-export type PublicTokens = typeof(publicTokens)
+})
 
 return {}

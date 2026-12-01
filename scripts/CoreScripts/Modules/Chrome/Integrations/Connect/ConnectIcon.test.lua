@@ -19,6 +19,7 @@ local FFlagEnableChatIconUnibarDropdownFixEnabled =
 -- SubMenuContext is intentionally NOT mocked so its identity matches the one
 -- ConnectIcon requires internally, letting the Provider below feed useContext.
 local SubMenuContext = require(Chrome.ChromeShared.Unibar.SubMenuContext)
+local IntegrationIds = require(CorePackages.Workspace.Packages.InExperienceSideSheet).Constants.IntegrationIds
 
 local BASE_TRANSPARENCY = 0
 local mockTokens = {
@@ -92,7 +93,7 @@ local function renderConnectIcon()
 				SubMenuContext.Provider,
 				{ value = transition },
 				React.createElement(ConnectIcon, {
-					integrationId = "connect_dropdown",
+					integrationId = IntegrationIds.ConnectDropdown,
 					isIconVisible = true,
 					shouldShowCustomBadge = false,
 					isSquadIndicatorEnabled = false,

@@ -4,6 +4,7 @@ local Packages = Foundation.Parent
 local React = require(Packages.React)
 
 local Constants = require(Foundation.Constants)
+local Flags = require(Foundation.Utility.Flags)
 
 local InputMode = require(Foundation.Utility.Input.InputMode)
 type InputMode = InputMode.InputMode
@@ -31,7 +32,8 @@ local PresentationContext = require(Foundation.Providers.Style.PresentationConte
 local getKnobSize = require(Foundation.Components.Knob.getKnobSize)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 
-local SliderThumb = require(Foundation.Components.Slider.SliderThumb)
+local SizeAnchor = require(script.Parent.SizeAnchor)
+local SliderThumb = require(script.Parent.SliderThumb)
 local getKnobVisibility = require(script.Parent.getKnobVisibility)
 local useSliderCapture = require(script.Parent.useSliderCapture)
 local useSliderPointerDrag = require(script.Parent.useSliderPointerDrag)
@@ -220,6 +222,7 @@ local function InternalSlider(sliderProps: InternalSliderProps, forwardRef: Reac
 						SelectionModeDragSpeed = UDim2.new(),
 						Enabled = not props.isDisabled,
 					}),
+				SizeAnchor = if Flags.FoundationSliderAutoSizeFix then React.createElement(SizeAnchor) else nil,
 			}
 		),
 		Track = React.createElement(

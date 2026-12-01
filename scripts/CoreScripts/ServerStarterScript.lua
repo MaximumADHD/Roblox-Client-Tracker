@@ -24,6 +24,8 @@ local getFFlagExpChatAlwaysRunTCS = require(CorePackages.Workspace.Packages.Shar
 local GetFFlagEnableReferredPlayerJoinRemoteEvent =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableReferredPlayerJoinRemoteEvent
 local FFlagDebugLogExpchatMigration = game:DefineFastFlag("DebugLogExpchatMigration", false)
+local FFlagServerVersionIncludesArchitecture = game:DefineFastFlag("ServerVersionIncludesArchitecture", false)
+	and game:GetEngineFeature("RunServiceGetRobloxArchitectureEnabled")
 local FFlagAXEnableInspectAndBuyBulkPurchase =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAXEnableInspectAndBuyBulkPurchase
 local FFlagPlatformLeaderboardRccEnabled =
@@ -37,6 +39,7 @@ local RobloxGui = CoreGui:WaitForChild("RobloxGui", math.huge)
 assert(RobloxGui ~= nil, "RobloxGui should exist")
 
 local ServerUtil = require(RobloxGui.Modules.Server.ServerUtil)
+local getServerArchitectureSuffix = require(RobloxGui.Modules.Server.getServerArchitectureSuffix)
 
 if ServerUtil.getFFlagServerCoreScriptSourceCode() then
 	ServerUtil.initSourceCodeFolder()
@@ -50,9 +53,7 @@ require(RobloxGui.Modules.Server.RemoteAllowList)()
 
 -- OpenCloud
 ScriptContext:AddCoreScriptLocal("ServerCoreScripts/OpenCloud/OpenCloudV2", script.Parent)
-if game:DefineFastFlag("OpenCloudClientLibraryCoreScriptEnabled", false) then
-	ScriptContext:AddCoreScriptLocal("ServerCoreScripts/OpenCloud/OpenCloudClientLibraryCoreScript", script.Parent)
-end
+ScriptContext:AddCoreScriptLocal("ServerCoreScripts/OpenCloud/OpenCloudClientLibraryCoreScript", script.Parent)
 
 ScriptContext:AddCoreScriptLocal("ServerCoreScripts/ServerInGameMenu", script.Parent)
 ScriptContext:AddCoreScriptLocal("ServerCoreScripts/ServerSocialScript", script.Parent)
@@ -113,6 +114,9 @@ local function getServerVersion()
 
 	if not runService:IsStudio() then
 		local gitHash = runService.ClientGitHash
+		if FFlagServerVersionIncludesArchitecture then
+			return string.format("%s%s (%.6s)", displayVersion, getServerArchitectureSuffix(runService), gitHash)
+		end
 		return string.format("%s (%.6s)", displayVersion, gitHash)
 	end
 

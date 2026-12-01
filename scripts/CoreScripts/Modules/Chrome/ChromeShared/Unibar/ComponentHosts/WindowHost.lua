@@ -43,6 +43,9 @@ local FFlagFixWindowDragStaleConnection = game:DefineFastFlag("FixWindowDragStal
 local ChromeSharedFlags = require(Root.Flags)
 local FFlagTokenizeUnibarConstantsWithStyleProvider = ChromeSharedFlags.FFlagTokenizeUnibarConstantsWithStyleProvider
 
+local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu
+
 local useWindowSize = require(Root.Hooks.useWindowSize)
 
 type IntegrationComponentProps = ChromePackage.IntegrationComponentProps
@@ -72,6 +75,9 @@ local WindowHost = function(props: WindowHostProps)
 	local windowSize = useWindowSize(props.integration.integration)
 	local windowRef: { current: Frame? } = React.useRef(nil)
 	local connection: { current: RBXScriptConnection? } = React.useRef(nil)
+	local inheritedConnection: { current: { current: RBXScriptConnection? }? }? = if FFlagKeepSideSheetOpenBesideMenu
+		then React.useRef(nil)
+		else nil
 	local dragging, setDragging = React.useBinding(false)
 	local dragDistance = 0
 	local positionTween: Tween? = React.useMemo(function()
@@ -93,6 +99,62 @@ local WindowHost = function(props: WindowHostProps)
 		end)
 		else nil
 
+	local isBesideSideSheet = false
+	local isSideSheetVisible = false
+	local isHiddenBySideSheet = false
+	if FFlagKeepSideSheetOpenBesideMenu then
+		-- Decided when the window opens, and released if the screen later loses room for both.
+		local setIsBesideSideSheet
+		isBesideSideSheet, setIsBesideSideSheet = React.useState(function()
+			return InExperienceSideSheet.isWindowBesideSideSheet(props.integration.integration.sideSheetOpenBehavior)
+				and InExperienceSideSheet.getSideSheetVisibility(false)
+				and InExperienceSideSheet.getHasRoomForPeoplePage()
+		end)
+
+		-- Windows such as selfie view and music float over the screen, so they step aside while the
+		-- sheet is up and come back as it was when it closes. The window beside the sheet is the one
+		-- the sheet opened, so it stays.
+		local setIsSideSheetVisible
+		isSideSheetVisible, setIsSideSheetVisible = React.useState(function()
+			return InExperienceSideSheet.getSideSheetVisibility(false)
+		end)
+
+		React.useEffect(function()
+			return Signals.createEffect(function(scope)
+				setIsSideSheetVisible(InExperienceSideSheet.getSideSheetVisibility(scope))
+				if not InExperienceSideSheet.getHasRoomForPeoplePage(scope) then
+					setIsBesideSideSheet(false)
+				end
+			end)
+		end, {})
+
+		isHiddenBySideSheet = isSideSheetVisible and not isBesideSideSheet
+
+		React.useEffect(function(): (() -> ())?
+			if not isBesideSideSheet then
+				return nil
+			end
+			local integrationId = props.integration.id
+			if InExperienceSideSheet.getWindowShownBesideSideSheet(false) ~= integrationId then
+				InExperienceSideSheet.registerInGameMenuPeoplePageActions.closeWindowShownBesideSideSheet()
+				InExperienceSideSheet.setWindowShownBesideSideSheet(integrationId)
+				InExperienceSideSheet.registerInGameMenuPeoplePageActions.closeMenuShownBesideSideSheet()
+			end
+			return function()
+				-- With no room the side sheet clears the claim and closes in one step, so releasing it
+				-- here first would leave the sheet open with this window hidden behind it.
+				local sideSheetOwnsRelease = InExperienceSideSheet.getSideSheetVisibility(false)
+					and not InExperienceSideSheet.getHasRoomForPeoplePage(false)
+				if
+					not sideSheetOwnsRelease
+					and InExperienceSideSheet.getWindowShownBesideSideSheet(false) == integrationId
+				then
+					InExperienceSideSheet.setWindowShownBesideSideSheet(nil)
+				end
+			end
+		end, { isBesideSideSheet, props.integration.id } :: { unknown })
+	end
+
 	-- When a reposition tween is playing, momentarily disallow dragging the window
 	local isRepositioning, updateIsRepositioning = React.useBinding(false)
 
@@ -104,21 +166,31 @@ local WindowHost = function(props: WindowHostProps)
 			* (props.integration.integration.windowAnchorPoint or Vector2.zero)
 	end, { frameWidth, frameHeight, props.integration } :: { unknown })
 
+	local frameWidthDeps: { unknown } = if FFlagKeepSideSheetOpenBesideMenu
+		then { isBesideSideSheet, windowSize.X.Offset }
+		else { windowSize.X.Offset }
+	local frameHeightDeps: { unknown } = if FFlagKeepSideSheetOpenBesideMenu
+		then { isBesideSideSheet, windowSize.Y.Offset }
+		else { windowSize.Y.Offset }
+
 	React.useEffect(function()
-		if frameWidth:getValue() == 0 then
+		-- A spring from the stand-alone size makes the window sweep across the sheet's rectangle
+		-- while a menu page is leaving it. Beside the sheet the size is the shared rectangle, so
+		-- it applies immediately.
+		if FFlagKeepSideSheetOpenBesideMenu and isBesideSideSheet or frameWidth:getValue() == 0 then
 			setFrameWidth(ReactOtter.instant(windowSize.X.Offset) :: any)
 		else
 			setFrameWidth(ReactOtter.spring(windowSize.X.Offset, MOTOR_OPTIONS))
 		end
-	end, { windowSize.X.Offset })
+	end, frameWidthDeps)
 
 	React.useEffect(function()
-		if frameHeight:getValue() == 0 then
+		if FFlagKeepSideSheetOpenBesideMenu and isBesideSideSheet or frameHeight:getValue() == 0 then
 			setFrameHeight(ReactOtter.instant(windowSize.Y.Offset) :: any)
 		else
 			setFrameHeight(ReactOtter.spring(windowSize.Y.Offset, MOTOR_OPTIONS))
 		end
-	end, { windowSize.Y.Offset })
+	end, frameHeightDeps)
 
 	if FFlagTopBarSignalizeMenuOpen then
 		React.useEffect(function()
@@ -157,8 +229,14 @@ local WindowHost = function(props: WindowHostProps)
 		local frameParent = windowRef.current:FindFirstAncestorWhichIsA("ScreenGui") :: ScreenGui
 		local parentScreenSize = frameParent.AbsoluteSize
 
-		if storedConnection ~= nil then
+		-- A drag that opened the window keeps driving its position. Beside the sheet the
+		-- window is fixed in the shared rectangle, so that gesture must not carry it.
+		if storedConnection ~= nil and not (FFlagKeepSideSheetOpenBesideMenu and isBesideSideSheet) then
 			connection = storedConnection
+			if FFlagKeepSideSheetOpenBesideMenu and inheritedConnection then
+				-- touchEnded is recreated after mount and only sees `connection` from its own render.
+				inheritedConnection.current = storedConnection
+			end
 			setDragging(true)
 
 			if connection then
@@ -193,6 +271,13 @@ local WindowHost = function(props: WindowHostProps)
 				end)
 			end
 		else
+			if FFlagKeepSideSheetOpenBesideMenu and storedConnection ~= nil then
+				if storedConnection.current then
+					storedConnection.current:Disconnect()
+					storedConnection.current = nil
+				end
+				ChromeService:gesture(props.integration.id, nil)
+			end
 			-- If the position signal is available consume it
 			-- Always translate the position to absolute coordinates accounting for X scale
 			local defaultPosition: UDim2
@@ -214,8 +299,29 @@ local WindowHost = function(props: WindowHostProps)
 				local leftSideOffset = if defaultPosition.X.Scale == 1 then parentScreenSize.X else 0
 				frame.Position = UDim2.new(0, leftSideOffset + defaultPosition.X.Offset, 0, defaultPosition.Y.Offset)
 			end
+
+			if FFlagKeepSideSheetOpenBesideMenu and isBesideSideSheet then
+				local area = InExperienceSideSheet.getBesideSideSheetWindowArea()
+				if area then
+					frame.Position = UDim2.fromOffset(area.position.X, area.position.Y)
+				end
+			end
 		end
 	end, {})
+
+	if FFlagKeepSideSheetOpenBesideMenu then
+		React.useEffect(function(): (() -> ())?
+			if not isBesideSideSheet then
+				return nil
+			end
+			return Signals.createEffect(function(scope)
+				local area = InExperienceSideSheet.getBesideSideSheetWindowArea(scope)
+				if area and windowRef.current then
+					windowRef.current.Position = UDim2.fromOffset(area.position.X, area.position.Y)
+				end
+			end)
+		end, { isBesideSideSheet } :: { unknown })
+	end
 
 	local cachePosition = React.useCallback(function(position: UDim2)
 		if props.integration.integration.cachePosition then
@@ -237,7 +343,15 @@ local WindowHost = function(props: WindowHostProps)
 		end
 	end)
 
+	local touchBeganDeps: { unknown } = if FFlagKeepSideSheetOpenBesideMenu
+		then { calculateAnchorPoint, isBesideSideSheet }
+		else { calculateAnchorPoint }
 	local touchBegan = React.useCallback(function(_: Frame, inputObj: InputObject)
+		-- Shop and Switch Avatar stay in the shared rectangle. A press must not pick them up.
+		if FFlagKeepSideSheetOpenBesideMenu and isBesideSideSheet then
+			return
+		end
+
 		assert(windowRef.current ~= nil)
 		assert(windowRef.current.Parent ~= nil)
 
@@ -341,7 +455,7 @@ local WindowHost = function(props: WindowHostProps)
 				end)
 			end
 		end
-	end, { calculateAnchorPoint })
+	end, touchBeganDeps)
 
 	local requiresRepositioning = function(frame: Frame)
 		local frameParent = frame.Parent :: ScreenGui
@@ -360,6 +474,9 @@ local WindowHost = function(props: WindowHostProps)
 	end
 
 	-- When the drag ends and the window frame is clipped, reposition it within the screen bounds
+	local repositionDeps: { unknown } = if FFlagKeepSideSheetOpenBesideMenu
+		then { calculateAnchorPoint, isBesideSideSheet, props.integration, windowSize }
+		else { calculateAnchorPoint }
 	local repositionWindowWithinScreenBounds = React.useCallback(function(instant: boolean?)
 		-- Don't reposition if the window was closed within the debounce or umount
 		if windowRef == nil or windowRef.current == nil then
@@ -369,6 +486,17 @@ local WindowHost = function(props: WindowHostProps)
 		assert(windowRef.current.Parent ~= nil)
 
 		local frame = windowRef.current
+
+		if FFlagKeepSideSheetOpenBesideMenu and isBesideSideSheet then
+			-- The bounds clamp pulls a window that is still at its stand-alone size left until it
+			-- fits, which slides it under the sheet and removes the margin. The beside layout owns
+			-- the position instead.
+			local area = InExperienceSideSheet.getBesideSideSheetWindowArea()
+			if area then
+				frame.Position = UDim2.fromOffset(area.position.X, area.position.Y)
+			end
+			return
+		end
 
 		local xPosition = frame.Position.X.Offset
 		local yPosition = frame.Position.Y.Offset
@@ -425,8 +553,11 @@ local WindowHost = function(props: WindowHostProps)
 		else
 			cachePosition(UDim2.new(0, xPosition, 0, yPosition))
 		end
-	end, { calculateAnchorPoint })
+	end, repositionDeps)
 
+	local touchEndedDeps: { unknown } = if FFlagKeepSideSheetOpenBesideMenu
+		then { repositionWindowWithinScreenBounds }
+		else {}
 	local touchEnded = React.useCallback(function(_: Frame, inputObj: InputObject)
 		dragDistance = 0
 		if
@@ -442,23 +573,32 @@ local WindowHost = function(props: WindowHostProps)
 			end
 
 			-- Handle dragging
-			if connection.current then
-				connection.current:Disconnect()
-				connection.current = nil
+			local dragConnection = connection
+			if FFlagKeepSideSheetOpenBesideMenu and inheritedConnection and inheritedConnection.current then
+				dragConnection = inheritedConnection.current
+			end
+			if dragConnection.current then
+				dragConnection.current:Disconnect()
+				dragConnection.current = nil
 				setDragging(false)
 				ChromeService:gesture(props.integration.id, nil)
 				repositionWindowWithinScreenBounds()
 			end
 		end
-	end, {})
+	end, touchEndedDeps)
 
 	local windowDisplayOrder = FIntChromeWindowLayoutOrder
+	if FFlagKeepSideSheetOpenBesideMenu and isBesideSideSheet then
+		windowDisplayOrder = InExperienceSideSheet.Constants.WindowBesideSideSheetDisplayOrder
+	end
 
 	local styleSheet = useStyleSheet()
 
 	return ReactRoblox.createPortal({
 		Name = React.createElement("ScreenGui", {
 			Name = Constants.WINDOW_HOST_GUI_NAME .. ":" .. props.integration.id,
+			IgnoreGuiInset = if FFlagKeepSideSheetOpenBesideMenu then isBesideSideSheet else nil,
+			Enabled = if FFlagKeepSideSheetOpenBesideMenu then not isHiddenBySideSheet else nil,
 			-- TODO manage display ordering
 			[React.Change.AbsoluteSize] = debounce(function()
 				repositionWindowWithinScreenBounds()

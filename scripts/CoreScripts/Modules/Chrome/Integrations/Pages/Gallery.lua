@@ -6,14 +6,14 @@ local CommonIcon = require(Chrome.Integrations.CommonIcon)
 
 local CapturesPolicy = require(CorePackages.Workspace.Packages.CapturesInExperience).CapturesPolicy
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 local isSpatial = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local isInExperienceUIVREnabled =
 	require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagFixSpatialUICaptures = SharedFlags.FFlagFixSpatialUICaptures
-
-local FFlagUpdateGalleryIcon = game:DefineFastFlag("UpdateGalleryIcon", false)
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 
 local InGameMenuIntegrationUtils = require(script.Parent.InGameMenuIntegrationUtils)
 
@@ -35,16 +35,14 @@ return ChromeService:register({
 	id = "gallery",
 	label = "Feature.Captures.Title.Gallery",
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.MenuBesideSheet else nil,
 	activated = function(self)
 		InGameMenuIntegrationUtils.toggleIGMPage("CapturesPage", pageOpenSignal:get())
 	end,
 	isActivated = pageOpenSignal,
 	components = {
 		Icon = function(props)
-			if FFlagUpdateGalleryIcon then
-				return CommonIcon("Image", nil, pageOpenSignal)
-			end
-			return CommonIcon("icons/controls/cameraOff", "icons/controls/cameraOn", pageOpenSignal)
+			return CommonIcon("Image", nil, pageOpenSignal)
 		end,
 	},
 })

@@ -5,7 +5,6 @@ local Dash = require(Packages.Dash)
 local React = require(Packages.React)
 local ReactIs = require(Packages.ReactIs)
 
-local Flags = require(Foundation.Utility.Flags)
 local Text = require(Foundation.Components.Text)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
@@ -123,17 +122,11 @@ local function StatusIndicator(statusIndicatorProps: StatusIndicatorProps, ref: 
 						then (props.value :: React.Binding<number>):map(formatValue)
 						else formatValue(props.value :: number),
 					textStyle = variantProps.content.style,
-					fontStyle = if Flags.FoundationStatusIndicatorDesignUpdate
-						then {
-							Font = variantProps.content.font,
-							FontSize = variantProps.content.typography.FontSize,
-							LineHeight = variantProps.content.typography.LineHeight,
-						}
-						else {
-							Font = variantProps.content.font,
-							FontSize = tokens.Typography.LabelSmall.FontSize,
-							LineHeight = tokens.Typography.LabelSmall.LineHeight,
-						},
+					fontStyle = {
+						Font = variantProps.content.font,
+						FontSize = variantProps.content.typography.FontSize,
+						LineHeight = variantProps.content.typography.LineHeight,
+					},
 					tag = variantProps.content.tag,
 					testId = `{props.testId}--text`,
 				})

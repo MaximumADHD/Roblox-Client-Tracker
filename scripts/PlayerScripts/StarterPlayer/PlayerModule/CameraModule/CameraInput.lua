@@ -1,9 +1,6 @@
 --!strict
-local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
-local Players = game:GetService("Players")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
-local VRService = game:GetService("VRService")
 local GuiService = game:GetService("GuiService")
 
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
@@ -201,15 +198,13 @@ do
 	end
 
 	local cameraToggleInputEnabled = false
-	local rmbDownConnection
-	local rmbUpConnection
 
-	rmbDownConnection = cameraToggleAction.Pressed:Connect(function()
+	cameraToggleAction.Pressed:Connect(function()
 		holdPan = true
 		lastRmbDown = tick()
 	end)
 
-	rmbUpConnection = cameraToggleAction.Released:Connect(function()
+	cameraToggleAction.Released:Connect(function()
 		holdPan = false
 		if tick() - lastRmbDown < MB_TAP_LENGTH and (togglePan or UserInputService:GetMouseDelta().Magnitude < 2) then
 			togglePan = not togglePan

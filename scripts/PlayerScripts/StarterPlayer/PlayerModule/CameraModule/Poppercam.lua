@@ -88,7 +88,7 @@ function Poppercam:GetOcclusionMode()
 	return Enum.DevCameraOcclusionMode.Zoom
 end
 
-function Poppercam:Enable(enable)
+function Poppercam:Enable(_enable)
 	self.focusExtrapolator:Reset()
 end
 
@@ -109,12 +109,12 @@ end
 
 -- remove with FFlagUserPlayerModuleEngineAPI
 -- Called when character is added
-function Poppercam:CharacterAdded(character, player) end
+function Poppercam:CharacterAdded(_character, _player) end
 
 -- remove with FFlagUserPlayerModuleEngineAPI
 -- Called when character is about to be removed
-function Poppercam:CharacterRemoving(character, player) end
+function Poppercam:CharacterRemoving(_character, _player) end
 
-function Poppercam:OnCameraSubjectChanged(newSubject) end
+function Poppercam:OnCameraSubjectChanged(_newSubject) end
 
 return Poppercam

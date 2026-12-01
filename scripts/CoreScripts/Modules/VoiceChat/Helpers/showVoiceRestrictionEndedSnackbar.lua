@@ -62,7 +62,7 @@ local function VoiceRestrictionEndedSnackbar(props: SnackbarProps)
 		end
 	end, { showCount, enter, exit, props.onDismiss } :: { unknown })
 
-	return React.createElement(Foundation.Snackbar, {
+	return React.createElement(Foundation.Snackbar_DEPRECATED, {
 		title = RobloxTranslator:FormatByKey(
 			"Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat"
 		),

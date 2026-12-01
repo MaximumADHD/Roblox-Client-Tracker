@@ -73,19 +73,11 @@ local function SegmentedControl(segmentedControlProps: SegmentedControlProps, re
 	)
 	local isFill = if Flags.FoundationSegmentedControlBeta then fillBehavior == FillBehavior.Fill else nil
 
-	local containerRef
-	local overlayData
-	local overlayHeight, overlayPosition, overlayWidth
-	local hiddenContainerSize, setHiddenContainerSize
-	local onContainerSizeChange
-	local computeSegmentYInset
-	local onAbsoluteSizeChanged
-	containerRef = React.useRef(nil :: Types.ItemId?)
+	local containerRef = React.useRef(nil :: Types.ItemId?)
 
 	-- Create refs for each segment (use user-provided ref if available)
-	local segmentRefs
 	local segmentRefsCache = React.useRef({} :: { [Types.ItemId]: React.RefObject<GuiObject?> })
-	segmentRefs = React.useMemo(function()
+	local segmentRefs = React.useMemo(function()
 		local cache = segmentRefsCache.current
 		for _, segment in props.segments do
 			if segment.ref then
@@ -97,22 +89,22 @@ local function SegmentedControl(segmentedControlProps: SegmentedControlProps, re
 		return cache
 	end, { props.segments })
 
-	overlayData = useAnimatedHighlight(
+	local overlayData = useAnimatedHighlight(
 		props.value,
 		(ref or containerRef) :: { current: GuiObject? },
 		segmentRefs,
 		if Flags.FoundationSegmentedControlBeta then props.size else nil,
 		if Flags.FoundationSegmentedControlBeta then fillBehavior else nil
 	)
-	overlayHeight, overlayPosition, overlayWidth =
+	local overlayHeight, overlayPosition, overlayWidth =
 		overlayData.activeItemHeight, overlayData.highlightPosition, overlayData.highlightWidth
-	hiddenContainerSize, setHiddenContainerSize = React.useBinding(Vector2.new(0, 0))
+	local hiddenContainerSize, setHiddenContainerSize = React.useBinding(Vector2.new(0, 0))
 
-	onContainerSizeChange = React.useCallback(function(frame: GuiObject)
+	local onContainerSizeChange = React.useCallback(function(frame: GuiObject)
 		setHiddenContainerSize(frame.AbsoluteSize)
 	end, { variantProps.container.tag })
 
-	onAbsoluteSizeChanged = React.useCallback(function(frame: GuiObject)
+	local onAbsoluteSizeChanged = React.useCallback(function(frame: GuiObject)
 		if props.onAbsoluteSizeChanged then
 			props.onAbsoluteSizeChanged(frame)
 		end
@@ -120,7 +112,7 @@ local function SegmentedControl(segmentedControlProps: SegmentedControlProps, re
 	end, { props.onAbsoluteSizeChanged, onContainerSizeChange })
 
 	-- lute-lint-ignore(exhaustiveDeps) UIBLOX-5675
-	computeSegmentYInset = React.useCallback(function(activeContainerRef: { current: GuiObject? })
+	local computeSegmentYInset = React.useCallback(function(activeContainerRef: { current: GuiObject? })
 		-- segments are slightly inset from the container; we need to compute this value to properly position
 		-- the animated overlay
 		local yInset = 0

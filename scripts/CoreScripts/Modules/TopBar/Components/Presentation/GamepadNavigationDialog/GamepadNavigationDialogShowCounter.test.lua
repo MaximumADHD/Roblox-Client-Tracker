@@ -3,6 +3,7 @@ local CorePackages = game:GetService("CorePackages")
 local AppStorageService = game:GetService("AppStorageService")
 
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
+local afterAll = JestGlobals.afterAll
 local beforeEach = JestGlobals.beforeEach
 local it = JestGlobals.it
 local expect = JestGlobals.expect
@@ -18,6 +19,13 @@ local DesignTokenProvider = require(CorePackages.Workspace.Packages.Style).Desig
 local TopBar = script.Parent.Parent.Parent.Parent
 local MenuNavigationPromptTokenMapper = require(TopBar.TokenMappers.MenuNavigationPromptTokenMapper)
 
+-- Must be swapped in before requiring the module under test, which captures VRService at require time
+local MockableProxyServices = require(CorePackages.Workspace.Packages.MockableProxyServices)
+local MockVRService = require(CorePackages.Workspace.Packages.MockEngineServices).MockVRService
+local mockVRService = MockVRService:new()
+MockableProxyServices.VRService = mockVRService
+
+local FFlagGamepadNavigationDialogHideInVR = require(TopBar.Flags.FFlagGamepadNavigationDialogHideInVR)
 local GamepadNavigationDialogShowCounter = require(script.Parent.GamepadNavigationDialogShowCounter)
 local RobloxAppEnums = require(CorePackages.Workspace.Packages.RobloxAppEnums)
 local Reducer = require(TopBar.Reducer)
@@ -39,7 +47,12 @@ local defaultStyle = {
 local APP_STORAGE_KEY = "GamepadMenuVirtualCursorPromptShown"
 local store
 
+afterAll(function()
+	MockableProxyServices.VRService = nil
+end)
+
 beforeEach(function()
+	mockVRService.VREnabled = false
 	store = Rodux.Store.new(Reducer, {}, {
 		Rodux.thunkMiddleware,
 	})
@@ -183,3 +196,41 @@ it("should not show the dialog if disabled", function()
 	expect(element).toBeNil()
 	expect(AppStorageService:GetItem(APP_STORAGE_KEY)).toEqual('{"12345":0}')
 end)
+
+it("should show the dialog when VR is not enabled", function()
+	mockVRService.VREnabled = false
+	local element = testCase({
+		isOpen = true,
+		isEnabled = true,
+		inStorage = '{"12345":0}',
+		maxShownCount = 1,
+	})
+	expect(element).toBeDefined()
+	expect(AppStorageService:GetItem(APP_STORAGE_KEY)).toEqual('{"12345":1}')
+end)
+
+if FFlagGamepadNavigationDialogHideInVR then
+	it("should not show the dialog or consume a show count when VR is enabled", function()
+		mockVRService.VREnabled = true
+		local element = testCase({
+			isOpen = true,
+			isEnabled = true,
+			inStorage = '{"12345":0}',
+			maxShownCount = 1,
+		})
+		expect(element).toBeNil()
+		expect(AppStorageService:GetItem(APP_STORAGE_KEY)).toEqual('{"12345":0}')
+	end)
+else
+	it("should show the dialog when VR is enabled", function()
+		mockVRService.VREnabled = true
+		local element = testCase({
+			isOpen = true,
+			isEnabled = true,
+			inStorage = '{"12345":0}',
+			maxShownCount = 1,
+		})
+		expect(element).toBeDefined()
+		expect(AppStorageService:GetItem(APP_STORAGE_KEY)).toEqual('{"12345":1}')
+	end)
+end

@@ -27,6 +27,7 @@ local InExperienceLocales = jest.requireActual(CorePackages.Workspace.Packages.I
 local mockIsPioneer = false
 local mockLeaveLogsOut = false
 local logoutLabelEnabled = false
+local mockLeaveExperienceWithReason = jest.fn()
 
 jest.mock(CorePackages.Packages.React, function()
 	return React
@@ -71,6 +72,18 @@ jest.mock(CorePackages.Workspace.Packages.SharedFlags, function()
 	})
 end)
 
+-- The logout branch leaves through ExperienceService instead of shutting down the test DataModel.
+jest.mock(CorePackages.Workspace.Packages.ExperienceService, function()
+	local actual = jest.requireActual(CorePackages.Workspace.Packages.ExperienceService)
+	return setmetatable({
+		ExperienceService = setmetatable({
+			LeaveExperienceWithReason = function(_self, reason)
+				mockLeaveExperienceWithReason(reason)
+			end,
+		}, { __index = actual.ExperienceService }),
+	}, { __index = actual })
+end)
+
 jest.mock(CorePackages.Workspace.Packages.InExperienceSideSheet, function()
 	local actual = jest.requireActual(CorePackages.Workspace.Packages.InExperienceSideSheet)
 	return setmetatable({
@@ -85,6 +98,13 @@ jest.mock(CorePackages.Workspace.Packages.InExperienceSideSheet, function()
 	}, { __index = actual })
 end)
 
+local GuiService = game:GetService("GuiService")
+local RunService = game:GetService("RunService")
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local RTL = require(CorePackages.Packages.Dev.ReactTestingLibrary)
+local waitForEvents = require(CorePackages.Workspace.Packages.TestUtils).DeferredLuaHelpers.waitForEvents
+local FFlagLeaveGameButtonKeepsFocusWhileLeaving =
+	require(RobloxGui.Modules.Settings.Flags.FFlagLeaveGameButtonKeepsFocusWhileLeaving)
 local RobloxTranslator = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local InGameMenuConstants = require(RobloxGui.Modules.InGameMenu.Resources.Constants)
 local SideSheetLocalizationKeys =
@@ -96,6 +116,12 @@ local LOGOUT_CONFIRMATION = RobloxTranslator:FormatByKey(SideSheetLocalizationKe
 local LOGOUT_BUTTON = RobloxTranslator:FormatByKey(SideSheetLocalizationKeys.LogoutButton)
 -- The legacy button's flag-off arm is the literal master used, not a translated key.
 local LEGACY_LEAVE_BUTTON = "Leave"
+local LEAVE_BUTTON_TEST_ID = "--leave-game-page-button-leave"
+local LEAVE_BUTTON_SPINNER_TEST_ID = LEAVE_BUTTON_TEST_ID .. "--spinner"
+local DONT_LEAVE_BUTTON_TEST_ID = "--leave-game-page-button-dont-leave"
+local GAMEPAD_DEVICE_ID = 1
+-- More than the render frames leaveGame waits before it leaves.
+local LEAVE_RENDER_FRAMES = 5
 
 local activeCleanup: (() -> ())? = nil
 
@@ -167,16 +193,18 @@ local function loadLeavePage(refactorButtons: boolean, logoutLabel: boolean)
 	return page
 end
 
+local function cleanUpLeavePage()
+	if activeCleanup then
+		activeCleanup()
+		activeCleanup = nil
+	end
+	mockIsPioneer = false
+	mockLeaveLogsOut = false
+	logoutLabelEnabled = false
+end
+
 describe("Settings LeaveGame pioneer logout copy", function()
-	afterEach(function()
-		if activeCleanup then
-			activeCleanup()
-			activeCleanup = nil
-		end
-		mockIsPioneer = false
-		mockLeaveLogsOut = false
-		logoutLabelEnabled = false
-	end)
+	afterEach(cleanUpLeavePage)
 
 	describe("the React leave page", function()
 		it("SHOULD show logout confirmation and button copy WHEN the logout label is on", function()
@@ -209,4 +237,170 @@ describe("Settings LeaveGame pioneer logout copy", function()
 			expect(readText(page.LeaveGameButton, "LeaveGameTextLabel")).toBe(LEGACY_LEAVE_BUTTON)
 		end)
 	end)
+end)
+
+describe("Settings LeaveGame React leave button activation", function()
+	local releaseLeave: BindableEvent? = nil
+
+	afterEach(function()
+		if releaseLeave then
+			releaseLeave:Fire()
+			waitForEvents.act()
+			releaseLeave:Destroy()
+			releaseLeave = nil
+		end
+		cleanUpLeavePage()
+		GuiService.SelectedCoreObject = nil
+		VirtualInputManager:HandleGamepadDisconnect(GAMEPAD_DEVICE_ID)
+		VirtualInputManager:WaitForInputEventsProcessed()
+		mockLeaveExperienceWithReason.mockReset()
+	end)
+
+	-- Keeps the leave in progress until the test ends, as when the app has not closed the experience yet.
+	local function holdLeave()
+		local release = Instance.new("BindableEvent")
+		releaseLeave = release
+		mockLeaveExperienceWithReason.mockImplementation(function()
+			release.Event:Wait()
+		end)
+	end
+
+	local function waitForRenderFrames(count: number)
+		for _ = 1, count do
+			RunService.RenderStepped:Wait()
+		end
+	end
+
+	local function pressGamepadButton(button: Enum.KeyCode)
+		VirtualInputManager:HandleGamepadButtonInput(GAMEPAD_DEVICE_ID, button, 1)
+		VirtualInputManager:HandleGamepadButtonInput(GAMEPAD_DEVICE_ID, button, 0)
+		VirtualInputManager:WaitForInputEventsProcessed()
+	end
+
+	-- The gamepad press activates the selected button like a TV remote does. A mouse click would
+	-- miss the button when another test file leaves an overlay in CoreGui.
+	local function activateLeaveButton(): Instance
+		VirtualInputManager:HandleGamepadConnect(GAMEPAD_DEVICE_ID)
+		-- Make the gamepad the last input before the page mounts, as on a TV. Otherwise the input
+		-- change on activation makes the page focus the Leave button again.
+		pressGamepadButton(Enum.KeyCode.ButtonL3)
+		local page = loadLeavePage(true, true)
+		local leaveButton = RTL.within(page.Page).getByTestId(LEAVE_BUTTON_TEST_ID)
+		expect(GuiService.SelectedCoreObject).toBe(leaveButton)
+
+		pressGamepadButton(Enum.KeyCode.ButtonA)
+		RTL.waitFor(function()
+			expect(mockLeaveExperienceWithReason).toHaveBeenCalledWith("Logout")
+		end):expect()
+		waitForEvents.act()
+
+		return leaveButton
+	end
+
+	if FFlagLeaveGameButtonKeepsFocusWhileLeaving then
+		it("SHOULD keep the Leave button selected WHEN Leave is activated", function()
+			local leaveButton = activateLeaveButton()
+
+			expect(GuiService.SelectedCoreObject).toBe(leaveButton)
+		end)
+
+		it("SHOULD show the Leave button loading WHILE the leave is in progress", function()
+			holdLeave()
+			local leaveButton = activateLeaveButton()
+
+			expect(RTL.within(leaveButton).getByTestId(LEAVE_BUTTON_SPINNER_TEST_ID)).never.toBeNil()
+		end)
+
+		it("SHOULD stop loading and leave again WHEN the leave returns and Leave is pressed again", function()
+			local leaveButton = activateLeaveButton()
+
+			expect(RTL.within(leaveButton).queryByTestId(LEAVE_BUTTON_SPINNER_TEST_ID)).toBeNil()
+			expect(GuiService.SelectedCoreObject).toBe(leaveButton)
+
+			pressGamepadButton(Enum.KeyCode.ButtonA)
+			RTL.waitFor(function()
+				expect(mockLeaveExperienceWithReason).toHaveBeenCalledTimes(2)
+			end):expect()
+		end)
+	else
+		it("SHOULD clear the selection WHEN Leave is activated", function()
+			activateLeaveButton()
+
+			expect(GuiService.SelectedCoreObject).toBeNil()
+		end)
+
+		it("SHOULD not show the Leave button loading WHILE the leave is in progress", function()
+			holdLeave()
+			local leaveButton = activateLeaveButton()
+
+			expect(RTL.within(leaveButton).queryByTestId(LEAVE_BUTTON_SPINNER_TEST_ID)).toBeNil()
+		end)
+	end
+
+	it("SHOULD not leave again WHEN Leave is pressed again while the leave is in progress", function()
+		holdLeave()
+		activateLeaveButton()
+
+		pressGamepadButton(Enum.KeyCode.ButtonA)
+		waitForRenderFrames(LEAVE_RENDER_FRAMES)
+
+		expect(mockLeaveExperienceWithReason).toHaveBeenCalledTimes(1)
+	end)
+end)
+
+-- The leave shortcut calls ShowLeaving when it leaves from this page.
+describe("Settings LeaveGame React page ShowLeaving", function()
+	afterEach(function()
+		cleanUpLeavePage()
+		GuiService.SelectedCoreObject = nil
+	end)
+
+	if FFlagLeaveGameButtonKeepsFocusWhileLeaving then
+		it("SHOULD focus the Leave button and show it loading WHEN the page shows leaving", function()
+			local page = loadLeavePage(true, true)
+			local leaveButton = RTL.within(page.Page).getByTestId(LEAVE_BUTTON_TEST_ID)
+			local dontLeaveButton = RTL.within(page.Page).getByTestId(DONT_LEAVE_BUTTON_TEST_ID)
+			GuiService.SelectedCoreObject = dontLeaveButton
+			expect(GuiService.SelectedCoreObject).toBe(dontLeaveButton)
+
+			ReactRoblox.act(function()
+				page.ShowLeaving(true)
+			end)
+
+			expect(GuiService.SelectedCoreObject).toBe(leaveButton)
+			expect(RTL.within(leaveButton).getByTestId(LEAVE_BUTTON_SPINNER_TEST_ID)).never.toBeNil()
+		end)
+
+		it("SHOULD stop loading and keep the Leave button focused WHEN the page stops showing leaving", function()
+			local page = loadLeavePage(true, true)
+			local leaveButton = RTL.within(page.Page).getByTestId(LEAVE_BUTTON_TEST_ID)
+			ReactRoblox.act(function()
+				page.ShowLeaving(true)
+			end)
+
+			ReactRoblox.act(function()
+				page.ShowLeaving(false)
+			end)
+
+			expect(GuiService.SelectedCoreObject).toBe(leaveButton)
+			expect(RTL.within(leaveButton).queryByTestId(LEAVE_BUTTON_SPINNER_TEST_ID)).toBeNil()
+		end)
+
+		it("SHOULD stop offering ShowLeaving WHEN the page unmounts", function()
+			local page = loadLeavePage(true, true)
+			expect(page.ShowLeaving).never.toBeNil()
+
+			ReactRoblox.act(function()
+				page.UnmountPage()
+			end)
+
+			expect(page.ShowLeaving).toBeNil()
+		end)
+	else
+		it("SHOULD not offer ShowLeaving WHEN the page renders", function()
+			local page = loadLeavePage(true, true)
+
+			expect(page.ShowLeaving).toBeNil()
+		end)
+	end
 end)

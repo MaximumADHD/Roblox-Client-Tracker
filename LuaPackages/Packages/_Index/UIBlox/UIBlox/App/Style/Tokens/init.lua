@@ -13,6 +13,9 @@ local Constants = require(script.Parent.Constants)
 type ThemeName = Constants.ThemeName
 type DeviceType = Constants.DeviceType
 
+-- Foundation token sets shared across providers, keyed by theme and scale; treat them as immutable.
+local sharedFoundationTokens: { [string]: Types.RbxDesignFoundationsTokens } = {}
+
 local function getPlatformScale(deviceType: DeviceType, scaleFactor: number?)
 	if UIBloxConfig.disableTokenScaling then
 		return 1
@@ -48,13 +51,25 @@ return {
 		deviceType: DeviceType,
 		themeName: ThemeName | string,
 		scaleFactor: number?
-	): Types.RbxDesignFoundationsV4Tokens
-		local foundationTokens = GetFoundationTokens(themeName) or GetFoundationTokens(Constants.DefaultThemeName)
+	): Types.RbxDesignFoundationsTokens
 		local scale = getPlatformScale(deviceType, scaleFactor)
+		if UIBloxConfig.shareDerivedStyleTokens then
+			local cacheKey = `{themeName}|{scale}`
+			local cached = sharedFoundationTokens[cacheKey]
+			if cached == nil then
+				local foundationTokens = GetFoundationTokens(themeName)
+					or GetFoundationTokens(Constants.DefaultThemeName)
+				cached = foundationTokens(scale)
+				sharedFoundationTokens[cacheKey] = cached
+			end
+			return cached
+		end
+
+		local foundationTokens = GetFoundationTokens(themeName) or GetFoundationTokens(Constants.DefaultThemeName)
 
 		return foundationTokens(scale)
 	end,
-	getFoundationTokensDefaultScale = function(themeName: ThemeName | string): Types.RbxDesignFoundationsV4Tokens
+	getFoundationTokensDefaultScale = function(themeName: ThemeName | string): Types.RbxDesignFoundationsTokens
 		local foundationTokens = GetFoundationTokens(themeName) or GetFoundationTokens(Constants.DefaultThemeName)
 		return foundationTokens(1)
 	end,

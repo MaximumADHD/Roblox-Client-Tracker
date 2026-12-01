@@ -7,11 +7,11 @@ local React = require(Packages.React)
 local Breakpoint = require(Foundation.Enums.Breakpoint)
 local BreakpointConfig = require(Foundation.Utility.Responsive.BreakpointConfig)
 local Divider = require(Foundation.Components.Divider)
+local NavigationBarActiveIndicator = require(script.Parent.NavigationBarActiveIndicator)
 local NavigationBarTab = require(script.Parent.NavigationBarTab)
 local StateLayerAffordance = require(Foundation.Enums.StateLayerAffordance)
 local Types = require(Foundation.Components.Types)
 local View = require(Foundation.Components.View)
-local useAnimatedHighlight = require(Foundation.Utility.useAnimatedHighlight)
 local useTokens = require(Foundation.Providers.Style.useTokens)
 local withCommonProps = require(Foundation.Utility.withCommonProps)
 local withDefaults = require(Foundation.Utility.withDefaults)
@@ -27,11 +27,17 @@ export type NavigationBarProps = {
 	defaultActiveItemId: Types.ItemId?,
 	-- Called with the item id when a tab is activated
 	onActivated: ((id: Types.ItemId) -> ())?,
+	-- Docked is a full-width bar with a divider; undocked is a capsule inset from the screen edges
+	isDocked: boolean?,
+	-- Shows a label under each icon
+	hasLabels: boolean?,
 } & Types.CommonProps
 
 local MAX_TABS_WIDTH = BreakpointConfig.widths[Breakpoint.Small]
 
 local defaultProps = {
+	isDocked = true,
+	hasLabels = true,
 	testId = "--foundation-navigation-bar",
 }
 
@@ -49,8 +55,10 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 	end, { props.onActivated })
 
 	local tokens = useTokens()
-	local containerRef = React.useRef(nil :: GuiObject?)
-	local tabRefsCache = React.useRef({} :: { [Types.ItemId]: React.RefObject<GuiObject?> })
+	local isCapsule = not props.isDocked
+	local containerRef = React.useRef<<GuiObject?>>(nil)
+	local capsuleTabsRef = React.useRef<<GuiObject?>>(nil)
+	local tabRefsCache = React.useRef<<{ [Types.ItemId]: React.RefObject<GuiObject?> }>>({})
 	local tabRefs = React.useMemo(function()
 		local cache = tabRefsCache.current
 		for _, item in props.items do
@@ -64,12 +72,66 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 	local hasActiveItem = Dash.some(props.items, function(item)
 		return item.id == activeItemId
 	end)
-	local highlight = useAnimatedHighlight(
-		activeItemId,
-		(if ref then ref else containerRef) :: { current: GuiObject? },
-		tabRefs,
-		props.items
-	)
+	local indicatorContainerRef = (if isCapsule then capsuleTabsRef elseif ref then ref else containerRef) :: {
+		current: GuiObject?,
+	}
+	local activeIndicator = React.createElement(NavigationBarActiveIndicator, {
+		activeItemId = activeItemId,
+		isVisible = hasActiveItem,
+		isCapsule = isCapsule,
+		containerRef = indicatorContainerRef,
+		tabRefs = tabRefs,
+		items = props.items,
+		hasLabels = props.hasLabels,
+		testId = `{props.testId}--active-indicator`,
+	})
+
+	local tabs = Dash.map(props.items, function(item, index)
+		return React.createElement(NavigationBarTab, {
+			key = tostring(item.id),
+			item = item,
+			isActive = item.id == activeItemId,
+			hasLabel = props.hasLabels,
+			isCapsule = isCapsule,
+			onActivated = onActivated,
+			LayoutOrder = index,
+			ref = tabRefs[item.id],
+			testId = `{props.testId}--item-{item.id}`,
+		})
+	end)
+
+	if isCapsule then
+		return React.createElement(
+			View,
+			withCommonProps(props, {
+				tag = "size-full-0 auto-y margin-x-small",
+				ref = ref,
+			}),
+			{
+				Capsule = React.createElement(View, {
+					tag = "position-top-center anchor-top-center size-full-0 auto-y padding-x-medium padding-y-xsmall stroke-standard stroke-default radius-circle bg-over-media-100",
+					sizeConstraint = { MaxSize = Vector2.new(MAX_TABS_WIDTH, math.huge) },
+					onActivated = Dash.noop,
+					stateLayer = { affordance = StateLayerAffordance.None },
+					selection = { Selectable = false },
+					testId = `{props.testId}--capsule`,
+				}, {
+					ActiveIndicator = activeIndicator,
+					Tabs = React.createElement(View, {
+						tag = "size-full-0 auto-y",
+						layout = {
+							FillDirection = Enum.FillDirection.Horizontal,
+							Padding = UDim.new(0, tokens.Size.Size_150),
+							SortOrder = Enum.SortOrder.LayoutOrder,
+						},
+						ref = capsuleTabsRef,
+						ZIndex = 2,
+						testId = `{props.testId}--tabs`,
+					}, tabs),
+				}),
+			}
+		)
+	end
 
 	return React.createElement(
 		View,
@@ -82,43 +144,16 @@ local function NavigationBar(navigationBarProps: NavigationBarProps, ref: React.
 			ref = ref or containerRef,
 		}),
 		{
-			ActiveIndicator = React.createElement(View, {
-				tag = "radius-circle bg-system-contrast",
-				Size = highlight.highlightWidth:map(function(width: number)
-					return UDim2.fromOffset(width, tokens.Size.Size_50)
-				end),
-				Position = highlight.highlightPosition:map(function(x: number)
-					return UDim2.fromOffset(x, 0)
-				end),
-				Visible = hasActiveItem,
-				ZIndex = 3,
-				testId = `{props.testId}--active-indicator`,
-			}),
+			ActiveIndicator = activeIndicator,
 			Divider = React.createElement(Divider, {
 				testId = `{props.testId}--divider`,
 			}),
-			Tabs = React.createElement(
-				View,
-				{
-					tag = "row gap-small size-full-0 auto-y margin-x-small",
-					AnchorPoint = Vector2.new(0.5, 0),
-					Position = UDim2.fromScale(0.5, 0),
-					sizeConstraint = { MaxSize = Vector2.new(MAX_TABS_WIDTH, math.huge) },
-					ZIndex = 2,
-					testId = `{props.testId}--tabs`,
-				},
-				Dash.map(props.items, function(item, index)
-					return React.createElement(NavigationBarTab, {
-						key = tostring(item.id),
-						item = item,
-						isActive = item.id == activeItemId,
-						onActivated = onActivated,
-						LayoutOrder = index,
-						ref = tabRefs[item.id],
-						testId = `{props.testId}--item-{item.id}`,
-					})
-				end)
-			),
+			Tabs = React.createElement(View, {
+				tag = "row gap-small position-top-center anchor-top-center size-full-0 auto-y margin-x-small",
+				sizeConstraint = { MaxSize = Vector2.new(MAX_TABS_WIDTH, math.huge) },
+				ZIndex = 2,
+				testId = `{props.testId}--tabs`,
+			}, tabs),
 		}
 	)
 end

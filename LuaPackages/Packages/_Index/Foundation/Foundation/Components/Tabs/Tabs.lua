@@ -16,8 +16,6 @@ local withDefaults = require(Foundation.Utility.withDefaults)
 
 local useAnimatedHighlight = require(Foundation.Utility.useAnimatedHighlight)
 
-local DEPRECATED_OverflowScrollContainer = require(script.Parent.OverflowScrollContainer)
-
 type InputSize = InputSize.InputSize
 type FillBehavior = FillBehavior.FillBehavior
 export type TabItem = TabItem.TabItem
@@ -66,19 +64,14 @@ local function Tabs(tabsProps: TabsProps, ref: React.Ref<GuiObject>?)
 
 	local containerRef = React.useRef(nil :: GuiObject?)
 
-	local tabListWidth, setTabListWidth
-	local updateTabListsWidth
-	if Flags.FoundationUnifiedScrimScrolling then
-		tabListWidth, setTabListWidth = React.useBinding(0)
-		updateTabListsWidth = React.useCallback(function(tabList: GuiObject)
-			setTabListWidth(tabList.AbsoluteSize.X)
-		end, {})
-	end
+	local tabListWidth, setTabListWidth = React.useBinding(0)
+	local updateTabListsWidth = React.useCallback(function(tabList: GuiObject)
+		setTabListWidth(tabList.AbsoluteSize.X)
+	end, {})
 
 	-- Create refs for each tab (use user-provided ref if available)
-	local tabRefs
 	local tabRefsCache = React.useRef({} :: { [Types.ItemId]: React.RefObject<GuiObject?> })
-	tabRefs = React.useMemo(function()
+	local tabRefs = React.useMemo(function()
 		local cache = tabRefsCache.current
 		for _, tab in props.tabs do
 			if tab.ref then
@@ -105,9 +98,9 @@ local function Tabs(tabsProps: TabsProps, ref: React.Ref<GuiObject>?)
 	return React.createElement(
 		View,
 		withCommonProps(props, {
-			tag = if Flags.FoundationUnifiedScrimScrolling then "auto-y no-clip" else "auto-y clip",
+			tag = "auto-y no-clip",
 			Size = UDim2.fromScale(1, 0),
-			sizeConstraint = if Flags.FoundationUnifiedScrimScrolling and not isFill
+			sizeConstraint = if not isFill
 				then {
 					MaxSize = tabListWidth:map(function(width: number)
 						return Vector2.new(width, math.huge)
@@ -127,61 +120,47 @@ local function Tabs(tabsProps: TabsProps, ref: React.Ref<GuiObject>?)
 					Size = UDim2.fromScale(1, 0),
 					testId = `{props.testId}--wrapper`,
 				}, {
-					ScrollContainer = React.createElement(
-						if Flags.FoundationUnifiedScrimScrolling
-							then OverflowScrollContainer
-							else DEPRECATED_OverflowScrollContainer,
-						if Flags.FoundationUnifiedScrimScrolling
-							then {
-								LayoutOrder = 1,
-								size = props.size,
-								scrimBottomInset = tokens.Stroke.Thick,
-								testId = `{props.testId}--scroll-container`,
-							}
-							else {
-								LayoutOrder = 1,
-								size = props.size,
-								testId = `{props.testId}--scroll-container`,
+					ScrollContainer = React.createElement(OverflowScrollContainer, {
+						LayoutOrder = 1,
+						size = props.size,
+						scrimBottomInset = tokens.Stroke.Thick,
+						testId = `{props.testId}--scroll-container`,
+					}, {
+						TabList = React.createElement(
+							View,
+							{
+								onAbsoluteSizeChanged = updateTabListsWidth,
+								tag = if Flags.FoundationFixTabsFitGap
+									then "row flex-y-fill auto-xy"
+									else {
+										["row flex-y-fill auto-xy"] = true,
+										["gap-large"] = not isFill
+											and (tabsSize == InputSize.Small or tabsSize == InputSize.XSmall),
+									},
+								Size = if isFill then UDim2.fromScale(1, 0) else nil,
+								testId = `{props.testId}--list`,
 							},
-						{
-							TabList = React.createElement(
-								View,
-								{
-									onAbsoluteSizeChanged = if Flags.FoundationUnifiedScrimScrolling
-										then updateTabListsWidth
-										else nil,
-									tag = if Flags.FoundationFixTabsFitGap
-										then "row flex-y-fill auto-xy"
-										else {
-											["row flex-y-fill auto-xy"] = true,
-											["gap-large"] = not isFill
-												and (tabsSize == InputSize.Small or tabsSize == InputSize.XSmall),
-										},
-									Size = if isFill then UDim2.fromScale(1, 0) else nil,
-									testId = `{props.testId}--list`,
-								},
-								Dash.map(props.tabs, function(tab, index)
-									return React.createElement(TabItem, {
-										id = tab.id,
-										text = tab.text,
-										indicator = tab.indicator,
-										key = tostring(tab.id),
-										icon = tab.icon,
-										leading = tab.leading,
-										trailing = tab.trailing,
-										isActive = tab.id == activeTabId,
-										onActivated = onActivated,
-										LayoutOrder = index,
-										fillBehavior = props.fillBehavior,
-										size = props.size,
-										isDisabled = tab.isDisabled,
-										testId = `{props.testId}--item-{tab.id}`,
-										ref = tabRefs[tab.id],
-									})
-								end)
-							),
-						}
-					),
+							Dash.map(props.tabs, function(tab, index)
+								return React.createElement(TabItem, {
+									id = tab.id,
+									text = tab.text,
+									indicator = tab.indicator,
+									key = tostring(tab.id),
+									icon = tab.icon,
+									leading = tab.leading,
+									trailing = tab.trailing,
+									isActive = tab.id == activeTabId,
+									onActivated = onActivated,
+									LayoutOrder = index,
+									fillBehavior = props.fillBehavior,
+									size = props.size,
+									isDisabled = tab.isDisabled,
+									testId = `{props.testId}--item-{tab.id}`,
+									ref = tabRefs[tab.id],
+								})
+							end)
+						),
+					}),
 					Border = React.createElement(View, {
 						LayoutOrder = 2,
 						AnchorPoint = Vector2.new(0, 1),

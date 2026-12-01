@@ -3,7 +3,6 @@ local Packages = Foundation.Parent
 
 local React = require(Packages.React)
 
-local Flags = require(Foundation.Utility.Flags)
 local Wrappers = require(Foundation.Utility.Wrappers)
 local Connection = Wrappers.Connection
 local Instance = Wrappers.Instance
@@ -39,20 +38,10 @@ local function useClippingRect(guiRef: { current: Instance? }): (React.Binding<R
 			end
 			current = current.Parent
 		end
-
-		if Flags.FoundationUnifiedScrimScrolling then
-			setHasClippingAncestor(ancestor ~= nil)
-		end
+		setHasClippingAncestor(ancestor ~= nil)
 
 		if not ancestor then
-			if Flags.FoundationUnifiedScrimScrolling then
-				ancestor = gui
-			else
-				local layerCollector = gui:FindFirstAncestorWhichIsA("LayerCollector")
-				if layerCollector and layerCollector:IsA("GuiBase2d") then
-					ancestor = layerCollector
-				end
-			end
+			ancestor = gui
 		end
 
 		local function update()

@@ -106,7 +106,7 @@ local function createEntryFrame(parent: Instance, name: string, layoutOrder: num
 	local entry = Instance.new("Frame")
 	entry.Name = name
 	entry.LayoutOrder = layoutOrder
-	entry.Size = UDim2.new(0, 0, 0, ENTRY_HEIGHT)
+	entry.Size = UDim2.fromOffset(0, ENTRY_HEIGHT)
 	entry.AutomaticSize = Enum.AutomaticSize.X
 	entry.BackgroundTransparency = 1
 	entry.BorderSizePixel = 0
@@ -134,7 +134,7 @@ local function createKeyIndicator(entry: Frame, keyCode: Enum.KeyCode?, layoutOr
 			local glyph = Instance.new("ImageLabel")
 			glyph.Name = "Key"
 			glyph.LayoutOrder = layoutOrder
-			glyph.Size = UDim2.new(0, GAMEPAD_GLYPH_SIZE, 0, GAMEPAD_GLYPH_SIZE)
+			glyph.Size = UDim2.fromOffset(GAMEPAD_GLYPH_SIZE, GAMEPAD_GLYPH_SIZE)
 			glyph.BackgroundTransparency = 1
 			glyph.Image = image
 			glyph.Parent = entry
@@ -185,7 +185,7 @@ local function createLabel(entry: Frame, text: string, layoutOrder: number)
 	label.Name = "Label"
 	label.LayoutOrder = layoutOrder
 	label.AutomaticSize = Enum.AutomaticSize.X
-	label.Size = UDim2.new(0, 0, 0, ENTRY_HEIGHT)
+	label.Size = UDim2.fromOffset(0, ENTRY_HEIGHT)
 	label.BackgroundTransparency = 1
 	label.Font = NAME_FONT
 	label.TextSize = NAME_TEXT_SIZE
@@ -428,7 +428,7 @@ function AbilitiesKeybindBar:Create()
 	bar.Name = "AbilityKeybindBar"
 	bar.AnchorPoint = Vector2.new(1, 1)
 	bar.Position = UDim2.new(1, -BAR_MARGIN, 1, -BAR_MARGIN)
-	bar.Size = UDim2.new(0, 0, 0, ENTRY_HEIGHT)
+	bar.Size = UDim2.fromOffset(0, ENTRY_HEIGHT)
 	bar.AutomaticSize = Enum.AutomaticSize.XY
 	bar.BackgroundColor3 = BAR_COLOR
 	bar.BackgroundTransparency = BAR_TRANSPARENCY

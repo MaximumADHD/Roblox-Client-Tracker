@@ -27,6 +27,7 @@ local waitForEvents = require(CorePackages.Workspace.Packages.TestUtils).Deferre
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagProactiveVoiceRestrictionsUFR = SharedFlags.FFlagProactiveVoiceRestrictionsUFR
 local FFlagReactiveVoiceRestrictionsUFR = SharedFlags.FFlagReactiveVoiceRestrictionsUFR
+local FFlagMicIndicatorRequiresVoiceDevice = SharedFlags.FFlagMicIndicatorRequiresVoiceDevice
 local FFlagMicConsumerRegistry = game:DefineFastFlag("MicConsumerRegistry", false)
 
 type FakeMicManager = {
@@ -49,6 +50,8 @@ local events
 local muteAnalytics = jest.fn()
 local showVoiceRestrictionEndedSnackbar = jest.fn()
 local voiceChatSupported
+local hasLocalVoiceDevice
+local audioDeviceChangeCallbacks: { () -> () }
 
 jest.mock(RobloxGui.Modules.VoiceChat.Helpers.showVoiceRestrictionEndedSnackbar, function()
 	return showVoiceRestrictionEndedSnackbar
@@ -160,6 +163,8 @@ describe("ToggleMic", function()
 		events = {}
 		initRejected = false
 		voiceChatSupported = true
+		hasLocalVoiceDevice = true
+		audioDeviceChangeCallbacks = {}
 		muteAnalytics:mockClear()
 		showVoiceRestrictionEndedSnackbar:mockClear()
 		micManager = nil
@@ -191,6 +196,12 @@ describe("ToggleMic", function()
 			end,
 			GetIcon = function(_, name)
 				return `rbxasset://mic/{name}`
+			end,
+			HasLocalVoiceDevice = function()
+				return hasLocalVoiceDevice
+			end,
+			SubscribeToLocalAudioDeviceChanges = function(_, callback)
+				table.insert(audioDeviceChangeCallbacks, callback)
 			end,
 		}
 	end)
@@ -229,6 +240,95 @@ describe("ToggleMic", function()
 
 		connection:disconnect()
 	end)
+
+	local function fireAudioDeviceChanged()
+		for _, callback in audioDeviceChangeCallbacks do
+			callback()
+		end
+		waitForEvents()
+	end
+
+	if FFlagMicIndicatorRequiresVoiceDevice then
+		it("hides the voice mic until the local AudioDeviceInput exists", function()
+			hasLocalVoiceDevice = false
+			local mic = loadMic()
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
+
+			hasLocalVoiceDevice = true
+			fireAudioDeviceChanged()
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+
+			hasLocalVoiceDevice = false
+			fireAudioDeviceChanged()
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
+		end)
+
+		if FFlagMicConsumerRegistry then
+			it("keeps the mic for other mic consumers while voice has no AudioDeviceInput", function()
+				useNonVoiceMicConsumer()
+				hasLocalVoiceDevice = false
+				local mic = loadMic()
+				expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+			end)
+
+			it("keeps another mic consumer's mic through local device changes while voice UI is hidden", function()
+				useNonVoiceMicConsumer()
+				manager.voiceUIVisible = false
+				hasLocalVoiceDevice = false
+				local mic = loadMic()
+
+				fireAudioDeviceChanged()
+
+				expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+			end)
+
+			it("doesn't count the voice consumer as another mic consumer once its device is gone", function()
+				local voiceConsumer = useNonVoiceMicConsumer()
+				voiceConsumer.HasConsumer = function()
+					return true
+				end
+				local mic = loadMic()
+
+				hasLocalVoiceDevice = false
+				fireAudioDeviceChanged()
+
+				expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
+			end)
+		end
+	end
+
+	if not FFlagMicIndicatorRequiresVoiceDevice then
+		it("shows the voice mic without checking for an AudioDeviceInput", function()
+			hasLocalVoiceDevice = false
+			local mic = loadMic()
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+			expect(audioDeviceChangeCallbacks).toEqual({})
+		end)
+
+		-- allOn also turns on audio focus management, so this path only runs here.
+		describe("with the mic tied to the voice device and no audio focus management", function()
+			local previousMicIndicatorRequiresVoiceDevice
+
+			beforeEach(function()
+				previousMicIndicatorRequiresVoiceDevice =
+					game:SetFastFlagForTesting("MicIndicatorRequiresVoiceDevice", true)
+			end)
+
+			afterEach(function()
+				game:SetFastFlagForTesting("MicIndicatorRequiresVoiceDevice", previousMicIndicatorRequiresVoiceDevice)
+			end)
+
+			it("hides the voice mic until the local AudioDeviceInput exists", function()
+				hasLocalVoiceDevice = false
+				local mic = loadMic()
+				expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
+
+				hasLocalVoiceDevice = true
+				fireAudioDeviceChanged()
+				expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+			end)
+		end)
+	end
 
 	if FFlagProactiveVoiceRestrictionsUFR then
 		it("deactivates on restriction changes and stays inactive through mute changes and expiry", function()

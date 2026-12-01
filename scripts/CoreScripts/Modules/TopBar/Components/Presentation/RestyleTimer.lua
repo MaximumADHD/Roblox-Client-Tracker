@@ -50,6 +50,7 @@ local function TopBarRestyleTimer(props: Props)
 		isHidden = if FFlagTopBarRefactor
 			then nil
 			else showTopBar == false or (props.followsUILessMode == true and uiLessHidden),
+		isTopBarVisible = if FFlagTopBarRefactor then showTopBar ~= false else nil,
 	})
 end
 

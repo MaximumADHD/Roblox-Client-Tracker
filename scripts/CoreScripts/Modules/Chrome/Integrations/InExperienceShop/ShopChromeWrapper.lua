@@ -5,11 +5,16 @@ local GuiService = game:GetService("GuiService")
 
 local React = require(CorePackages.Packages.React)
 local ReactUtils = require(CorePackages.Packages.ReactUtils)
+local Signals = require(CorePackages.Packages.Signals)
 local useEventConnection = ReactUtils.useEventConnection
 local ChromeService = require(Chrome.Service)
 local ViewportUtil = require(Chrome.ChromeShared.Service.ViewportUtil)
+local closeWindowBesideSideSheet = require(Chrome.Integrations.closeWindowBesideSideSheet)
 local WindowSizeSignal = require(Chrome.ChromeShared.Service.WindowSizeSignal)
 local Constants = require(Chrome.ChromeShared.Unibar.Constants)
+
+local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu
 
 local Shop = require(CorePackages.Workspace.Packages.InExperienceShop)
 local ShopContainer = Shop.ShopContainer
@@ -26,6 +31,18 @@ local function ShopChromeWrapper(props: Props)
 
 	local onScreenSizeChanged = React.useCallback(function(screenSize: Vector2)
 		local topBarInset = GuiService.TopbarInset.Max.Y
+		if FFlagKeepSideSheetOpenBesideMenu then
+			-- Every surface beside the sheet uses this same rectangle, so the shop matches the
+			-- menu pages and Switch Avatar instead of sizing itself from its own maximum.
+			local area = InExperienceSideSheet.getBesideSideSheetWindowArea()
+			if area then
+				-- Skip the mobile Chrome max. It is smaller than this rectangle, and the
+				-- constraints toggle that would otherwise ignore it defaults to off.
+				windowSize:requestSize(area.size.X, area.size.Y, true)
+				setFullScreen(false)
+				return
+			end
+		end
 		local shouldEnableFullScreen = screenSize.X < props.maxWindowWidth
 			or screenSize.Y - topBarInset < props.maxWindowHeight
 		if shouldEnableFullScreen then
@@ -45,14 +62,29 @@ local function ShopChromeWrapper(props: Props)
 
 	React.useEffect(function()
 		local screenSizeConnection = ViewportUtil.screenSize:connect(onScreenSizeChanged)
-		onScreenSizeChanged(ViewportUtil.screenSize:get())
+		local disposeBesideSideSheetEffect: (() -> ())? = nil
+		if FFlagKeepSideSheetOpenBesideMenu then
+			disposeBesideSideSheetEffect = Signals.createEffect(function(scope)
+				InExperienceSideSheet.getBesideSideSheetWindowArea(scope)
+				onScreenSizeChanged(ViewportUtil.screenSize:get())
+			end)
+		else
+			onScreenSizeChanged(ViewportUtil.screenSize:get())
+		end
 		return function()
 			screenSizeConnection:disconnect()
+			if FFlagKeepSideSheetOpenBesideMenu and disposeBesideSideSheetEffect then
+				disposeBesideSideSheetEffect()
+			end
 		end
 	end, { onScreenSizeChanged } :: { any })
 
 	local toggleWindow = React.useCallback(function()
-		ChromeService:toggleWindow(Constants.IN_EXPERIENCE_SHOP_ID)
+		if FFlagKeepSideSheetOpenBesideMenu then
+			closeWindowBesideSideSheet(Constants.IN_EXPERIENCE_SHOP_ID)
+		else
+			ChromeService:toggleWindow(Constants.IN_EXPERIENCE_SHOP_ID)
+		end
 	end, {})
 
 	return React.createElement(ShopContainer, {

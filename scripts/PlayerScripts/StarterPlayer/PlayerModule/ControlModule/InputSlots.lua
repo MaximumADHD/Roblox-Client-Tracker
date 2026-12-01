@@ -4,7 +4,6 @@ local FlagUtil = CommonUtils.get("FlagUtil")
 local StarterPlayer = game:GetService("StarterPlayer")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
-local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local UserInputService = game:GetService("UserInputService")
 
 local InputReplication = require(script.Parent:WaitForChild("InputReplication"))
@@ -145,14 +144,14 @@ function InputSlots.setupSlotActions(player, isServerAuthority, eventBus)
 
 	if not FFlagUserPlayerScriptsPlayerControlState then
 		if FFlagUserPSUseBindToAnimation then
-			RunService:BindToAnimation(function(dt)
+			RunService:BindToAnimation(function(_dt)
 				if avatarAbilitiesInterface:isEnabled() then
 					InputReplication.FireCustomInputs(player)
 					InputReplication.SendInputToCCLCharacter(player)
 				end
 			end, Enum.StepFrequency.Hz60)
 		else
-			RunService:BindToSimulation(function(dt)
+			RunService:BindToSimulation(function(_dt)
 				if avatarAbilitiesInterface:isEnabled() then
 					InputReplication.FireCustomInputs(player)
 					InputReplication.SendInputToCCLCharacter(player)
@@ -282,8 +281,8 @@ function InputSlots.setupSlotActions(player, isServerAuthority, eventBus)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateSlotMap)
 	updateSlotMap()
 
-	local function UpdateAbilityInPCS(player, abilityName, state)
-		local character = player.Character
+	local function UpdateAbilityInPCS(abilityPlayer, abilityName, state)
+		local character = abilityPlayer.Character
 		if not character then
 			return
 		end

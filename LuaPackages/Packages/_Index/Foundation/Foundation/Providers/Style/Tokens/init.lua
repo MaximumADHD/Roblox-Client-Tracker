@@ -37,7 +37,7 @@ local function getPlatformScale(device: Device, scaleFactor: number?)
 	return baseScale * scaleFactor :: number
 end
 
-local function applyTokenOverrides(tokens: any, overrides: TokenOverrides): any
+local function applyTokenOverrides(tokens: Tokens, overrides: TokenOverrides): Tokens
 	for targetPath, source in overrides do
 		local sourceValue = TokenProcessingUtilities.resolveTokenOverride(tokens, targetPath, source)
 		if sourceValue ~= nil then
@@ -85,6 +85,10 @@ local function buildTokens(generator: (number) -> Tokens, scale: number, tokenOv
 	return filteredTokens
 end
 
+-- Token sets without overrides, keyed by theme, color mode and scale. Every StyleProvider mount would otherwise
+-- build its own ~100 KB tree, and an experience mounts dozens of providers. Callers must treat tokens as immutable.
+local sharedTokens: { [string]: Tokens } = {}
+
 local function getTokens(
 	colorMode: ColorMode,
 	deviceInput: Device?,
@@ -94,6 +98,18 @@ local function getTokens(
 )
 	local device: Device = deviceInput or Device.Desktop
 	local scale = getPlatformScale(device, scaleFactor)
+
+	if Flags.FoundationShareTokenSets and tokenOverrides == nil then
+		local resolvedThemeName: ThemeName = themeName or ThemeName.Default
+		local cacheKey = `{resolvedThemeName}|{colorMode}|{scale}`
+		local cached = sharedTokens[cacheKey]
+		if cached == nil then
+			cached = buildTokens(themeGenerators.getGenerator(resolvedThemeName, colorMode), scale, nil)
+			sharedTokens[cacheKey] = cached
+		end
+		return cached
+	end
+
 	local generator: (number) -> Tokens = themeGenerators.getGenerator(themeName or ThemeName.Default, colorMode)
 
 	return buildTokens(generator, scale, tokenOverrides)

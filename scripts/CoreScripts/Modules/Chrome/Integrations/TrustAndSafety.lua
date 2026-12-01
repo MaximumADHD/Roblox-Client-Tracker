@@ -5,6 +5,7 @@ local CorePackages = game:GetService("CorePackages")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 
 local ChromeService = require(Chrome.Service)
 local CommonIcon = require(Chrome.Integrations.CommonIcon)
@@ -12,10 +13,12 @@ local SignalLib = require(CorePackages.Workspace.Packages.AppCommonLib)
 local Signal = SignalLib.Signal
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local ChromeUtils = require(Chrome.ChromeShared.Service.ChromeUtils)
 local MappedSignal = ChromeUtils.MappedSignal
+local InGameMenuIntegrationUtils = require(Chrome.Integrations.Pages.InGameMenuIntegrationUtils)
 local FFlagStandardizeSafetyIcon = SharedFlags.FFlagStandardizeSafetyIcon
 
 -- This is an indirect way of setting up the mapped signal for the icon state
@@ -41,7 +44,12 @@ return ChromeService:register({
 	id = "trust_and_safety",
 	label = "CoreScripts.InGameMenu.QuickActions.Report",
 	sideSheetPlacement = SideSheetPlacement.AboveFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.MenuBesideSheet else nil,
 	activated = function(self)
+		if FFlagKeepSideSheetOpenBesideMenu then
+			InGameMenuIntegrationUtils.toggleIGMPage("ReportAbusePage", reportPageOpen)
+			return
+		end
 		local SettingsHub = require(RobloxGui.Modules.Settings.SettingsHub)
 		if SettingsHub:GetVisibility() then
 			if reportPageOpen then

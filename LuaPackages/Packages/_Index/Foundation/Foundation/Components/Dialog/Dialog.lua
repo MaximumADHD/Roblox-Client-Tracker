@@ -325,20 +325,11 @@ local function Dialog(dialogProps: DialogInternalProps)
 					["size-full"] = reducedMotion,
 				},
 				ZIndex = 2,
-				-- Swapping CanvasGroup for Frame remounts the overlay shadow, which reads as a flicker.
-				GroupTransparency = if Flags.FoundationDialogOverlayShadow
-					then if not reducedMotion and bottomPosition
-						then bottomPosition:map(function(value: number)
-							return value / animationOffset
-						end)
-						else nil
-					else if not reducedMotion
-							and animating
-							and bottomPosition
-						then bottomPosition:map(function(value: number)
-							return value / animationOffset
-						end)
-						else nil,
+				GroupTransparency = if not reducedMotion and animating
+					then bottomPosition:map(function(value: number)
+						return value / animationOffset
+					end)
+					else nil,
 			},
 			if reducedMotion
 				then {

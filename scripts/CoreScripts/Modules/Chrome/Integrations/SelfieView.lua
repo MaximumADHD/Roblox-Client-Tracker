@@ -23,6 +23,7 @@ local SelfieViewModule = Chrome.Parent.SelfieView
 local GetFFlagChromeSelfViewIgnoreCoreGui = require(Chrome.Flags.GetFFlagChromeSelfViewIgnoreCoreGui)
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local ChromeSharedFlags = require(Chrome.ChromeShared.Flags)
@@ -30,6 +31,10 @@ local FFlagTokenizeUnibarConstantsWithStyleProvider = ChromeSharedFlags.FFlagTok
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
+local FFlagUseUIOverlayForCloudPlay = SharedFlags.FFlagUseUIOverlayForCloudPlay
+local FFlagAllowGrayUnsupportedFeatures = SharedFlags.FFlagAllowGrayUnsupportedFeatures
+local InExperienceCloudPlay = require(CorePackages.Workspace.Packages.InExperienceCloudPlay)
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 
 local SelfieView = require(SelfieViewModule)
 local FaceChatUtils = require(SelfieViewModule.Utils.FaceChatUtils)
@@ -49,6 +54,15 @@ local Analytics = require(RobloxGui.Modules.SelfView.Analytics).new()
 local ID = Constants.SELFIE_VIEW_ID
 local LABEL = "CoreScripts.TopBar.SelfViewLabel"
 
+local cloudClientService = if FFlagUseUIOverlayForCloudPlay and FFlagAllowGrayUnsupportedFeatures
+	then InExperienceCloudPlay.getCloudClientService()
+	else nil
+local isUnsupportedInCloudPlay = cloudClientService ~= nil and cloudClientService.IsCloudClient
+
+local function showUnsupportedSnackbar()
+	InExperienceCloudPlay.showUnsupportedFeatureSnackbar("SelfView")
+end
+
 local mappedSelfieWindowOpenSignal = MappedSignal.new(ChromeService:onIntegrationStatusChanged(), function()
 	return ChromeService:isWindowOpen(ID)
 end)
@@ -61,17 +75,20 @@ local selfieViewChromeIntegration = ChromeService:register({
 	-- TODO: update localizations
 	label = LABEL,
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	-- We haven't decided if we're going to allow hotkeys yet
 	-- Relevant ticket: https://roblox.atlassian.net/browse/APPEXP-817
 	-- hotkeyCodes = { Enum.KeyCode.LeftControl, Enum.KeyCode.LeftAlt, Enum.KeyCode.T },
 	windowSize = windowSize,
 	windowDefaultOpen = false,
 	initialAvailability = AvailabilitySignalState.Unavailable,
-	persistWindowState = true,
+	persistWindowState = if isUnsupportedInCloudPlay then false else true,
 	activated = function()
 		ChromeService:toggleWindow(ID)
 	end,
+	disabledActivated = if isUnsupportedInCloudPlay then showUnsupportedSnackbar else nil,
 	isActivated = mappedSelfieWindowOpenSignal,
+	isDisabled = if isUnsupportedInCloudPlay then true else nil,
 	draggable = true,
 	cachePosition = true,
 	components = {
@@ -127,6 +144,12 @@ local updateAvailability = function(): ()
 		return
 	end
 
+	-- Shown grayed out in Cloud Play regardless of cam/mic eligibility, so players know why it's missing
+	if isUnsupportedInCloudPlay then
+		selfieViewChromeIntegration.availability:available()
+		return
+	end
+
 	-- Check that the place has mic/cam enabled (ignoring user)
 	local permissions: FaceChatUtils.Permissions = FaceChatUtils.getPermissions()
 
@@ -150,7 +173,7 @@ local reportSettings = function()
 	Analytics:reportUserAccountSettings(permissions.userCamEnabled, permissions.userMicEnabled)
 end
 
-if FFlagEnableConsoleExpControls then
+if FFlagEnableConsoleExpControls and not isUnsupportedInCloudPlay then
 	local policy = SelfieViewPolicy.PolicyImplementation.read()
 	local eligibleForSelfieViewFeature = if policy
 		then SelfieViewPolicy.Mapper(policy).eligibleForSelfieViewFeature()
@@ -183,6 +206,9 @@ if game:GetEngineFeature("EnableSelfViewToggleApi") then
 		selfViewHiddenConnection = nil
 	end
 	selfViewVisibleConnection = SocialService.SelfViewVisible:Connect(function(selfViewPosition)
+		if isUnsupportedInCloudPlay then
+			return
+		end
 		local topBarScreenSideOffset = TopBarConstants.ApplyDisplayScale(TopBarConstants.ScreenSideOffset)
 		-- Calling showSelfView when self view is already visible is no-op
 		if not ChromeService:isWindowOpen(ID) then

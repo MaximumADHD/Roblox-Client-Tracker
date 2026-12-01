@@ -19,12 +19,14 @@ local jest = JestGlobals.jest
 
 -- Real enum (the same one the integration reads) so placement assertions track
 -- the source of truth rather than hard-coded strings.
+local SideSheetOpenBehavior = require(CorePackages.Workspace.Packages.Chrome).Enums.SideSheetOpenBehavior
 local SideSheetPlacement = require(CorePackages.Workspace.Packages.Chrome).Enums.SideSheetPlacement
 
 local lastRegisterProps: any = nil
 local lastIconName: string? = nil
 local mockSharedFlags = {
 	FFlagRenameHelpToControls = false,
+	FFlagKeepSideSheetOpenBesideMenu = false,
 }
 
 jest.mock(Chrome.Service, function()
@@ -75,9 +77,10 @@ jest.mock(CorePackages.Workspace.Packages.PioneerUtils, function()
 	}
 end)
 
-local function loadIntegration(isPioneer: boolean, renameHelpToControls: boolean)
+local function loadIntegration(isPioneer: boolean, renameHelpToControls: boolean, keepOpenBesideMenu: boolean?)
 	mockIsPioneerLaunch = isPioneer
 	mockSharedFlags.FFlagRenameHelpToControls = renameHelpToControls
+	mockSharedFlags.FFlagKeepSideSheetOpenBesideMenu = keepOpenBesideMenu == true
 	lastIconName = nil
 
 	jest.isolateModules(function()
@@ -116,5 +119,17 @@ describe("Help integration", function()
 
 		expect(props.label).toBe("CoreScripts.InGameMenu.Controls.ControlsPage")
 		expect(lastIconName).toBe("Controller")
+	end)
+
+	it("SHOULD keep the menu beside the sheet WHEN the rollout flag is on", function()
+		local props = loadIntegration(false, false, true)
+
+		expect(props.sideSheetOpenBehavior).toBe(SideSheetOpenBehavior.MenuBesideSheet)
+	end)
+
+	it("SHOULD omit side sheet open behavior WHEN the rollout flag is off", function()
+		local props = loadIntegration(false, false, false)
+
+		expect(props.sideSheetOpenBehavior).toBeNil()
 	end)
 end)

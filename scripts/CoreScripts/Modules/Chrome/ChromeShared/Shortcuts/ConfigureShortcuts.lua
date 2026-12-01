@@ -39,6 +39,8 @@ local FFlagRemoveRespawnShortcutFromRespawnConfirmation =
 
 local ChatSelector = if FFlagEnableConsoleExpControls then require(RobloxGui.Modules.ChatSelector) else nil :: never
 local leaveGame = require(RobloxGui.Modules.Settings.leaveGame)
+local FFlagLeaveGameButtonKeepsFocusWhileLeaving =
+	require(RobloxGui.Modules.Settings.Flags.FFlagLeaveGameButtonKeepsFocusWhileLeaving)
 local PioneerUtils = require(CorePackages.Workspace.Packages.PioneerUtils)
 local FFlagPioneerLeaveLogsOut = SharedFlags.FFlagPioneerLeaveLogsOut
 
@@ -62,6 +64,10 @@ local leaveActionProps = {
 
 		if SettingsHub:GetVisibility() then
 			if SettingsHub.Instance.Pages.CurrentPage == LeavePage then
+				local showsLeaving = FFlagLeaveGameButtonKeepsFocusWhileLeaving and LeavePage.ShowLeaving ~= nil
+				if showsLeaving then
+					LeavePage.ShowLeaving(true)
+				end
 				if FFlagPioneerLeaveLogsOut and PioneerUtils.isPioneerLaunch() then
 					leaveGame(false, {
 						leaveReason = PioneerUtils.PioneerLeaveReason.Logout,
@@ -69,15 +75,20 @@ local leaveActionProps = {
 						telemetryFields = if FFlagLeaveActionChromeShortcutTelemetry
 							then { used_shortcut = true }
 							else nil,
+						keepSelection = if showsLeaving then true else nil,
 					})
+					if FFlagLeaveGameButtonKeepsFocusWhileLeaving and LeavePage.ShowLeaving then
+						LeavePage.ShowLeaving(false)
+					end
 				elseif FFlagLeaveActionChromeShortcutTelemetry then
 					leaveGame(true, {
 						telemetryFields = {
 							used_shortcut = true,
 						},
+						keepSelection = if showsLeaving then true else nil,
 					})
 				else
-					leaveGame(true)
+					leaveGame(true, if showsLeaving then { keepSelection = true } else nil)
 				end
 			else
 				if FFlagLeaveChromeShortcutTelemetry then

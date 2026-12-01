@@ -11,7 +11,7 @@ local WaypointsAlwaysOnTop = false
 local WAYPOINT_INCLUDE_FACTOR = 2
 local LAST_DOT_DISTANCE = 3
 
-local WAYPOINT_BILLBOARD_SIZE = UDim2.new(0, 1.68 * 25, 0, 2 * 25)
+local WAYPOINT_BILLBOARD_SIZE = UDim2.fromOffset(1.68 * 25, 2 * 25)
 
 local ENDWAYPOINT_SIZE_OFFSET_MIN = Vector2.new(0, 0.5)
 local ENDWAYPOINT_SIZE_OFFSET_MAX = Vector2.new(0, 1)
@@ -44,11 +44,6 @@ local PlayersService = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
-
-local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
-local FlagUtil = CommonUtils.get("FlagUtil")
-
-local FFlagUserRaycastUpdateAPI = FlagUtil.getUserFlag("UserRaycastUpdateAPI2")
 
 local LocalPlayer = PlayersService.LocalPlayer
 
@@ -93,7 +88,7 @@ local function CreateWaypointTemplates()
 	local EndWaypointImageLabel = Instance.new("ImageLabel")
 	EndWaypointImageLabel.Image = EndWaypointIcon
 	EndWaypointImageLabel.BackgroundTransparency = 1
-	EndWaypointImageLabel.Size = UDim2.new(1, 0, 1, 0)
+	EndWaypointImageLabel.Size = UDim2.fromScale(1, 1)
 	EndWaypointImageLabel.Parent = EndWaypointBillboard
 
 	local FailureWaypointTemplate = Instance.new("Part")
@@ -121,13 +116,13 @@ local function CreateWaypointTemplates()
 	local FailureWaypointFrame = Instance.new("Frame")
 	FailureWaypointFrame.BackgroundTransparency = 1
 	FailureWaypointFrame.Size = UDim2.new(0, 0, 0, 0)
-	FailureWaypointFrame.Position = UDim2.new(0.5, 0, 1, 0)
+	FailureWaypointFrame.Position = UDim2.fromScale(0.5, 1)
 	FailureWaypointFrame.Parent = FailureWaypointBillboard
 	local FailureWaypointImageLabel = Instance.new("ImageLabel")
 	FailureWaypointImageLabel.Image = EndWaypointIcon
 	FailureWaypointImageLabel.BackgroundTransparency = 1
 	FailureWaypointImageLabel.Position =
-		UDim2.new(0, -WAYPOINT_BILLBOARD_SIZE.X.Offset / 2, 0, -WAYPOINT_BILLBOARD_SIZE.Y.Offset)
+		UDim2.fromOffset(-WAYPOINT_BILLBOARD_SIZE.X.Offset / 2, -WAYPOINT_BILLBOARD_SIZE.Y.Offset)
 	FailureWaypointImageLabel.Size = WAYPOINT_BILLBOARD_SIZE
 	FailureWaypointImageLabel.Parent = FailureWaypointFrame
 
@@ -148,22 +143,12 @@ local function getTrailDotParent()
 end
 
 local function placePathWaypoint(waypointModel, position: Vector3)
-	if FFlagUserRaycastUpdateAPI then
-		raycastParams.FilterDescendantsInstances = { Workspace.CurrentCamera, LocalPlayer.Character }
-		local raycastResult = Workspace:Raycast(position + raycastOriginOffset, raycastDirection, raycastParams)
+	raycastParams.FilterDescendantsInstances = { Workspace.CurrentCamera, LocalPlayer.Character }
+	local raycastResult = Workspace:Raycast(position + raycastOriginOffset, raycastDirection, raycastParams)
 
-		if raycastResult then
-			waypointModel.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
-			waypointModel.Parent = getTrailDotParent()
-		end
-	else
-		local ray = Ray.new(position + Vector3.new(0, 2.5, 0), Vector3.new(0, -10, 0))
-		local hitPart, hitPoint, hitNormal =
-			Workspace:FindPartOnRayWithIgnoreList(ray, { Workspace.CurrentCamera, LocalPlayer.Character })
-		if hitPart then
-			waypointModel.CFrame = CFrame.new(hitPoint, hitPoint + hitNormal)
-			waypointModel.Parent = getTrailDotParent()
-		end
+	if raycastResult then
+		waypointModel.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
+		waypointModel.Parent = getTrailDotParent()
 	end
 end
 
@@ -261,22 +246,12 @@ end
 function FailureWaypoint:NewDisplayModel(position)
 	local newDisplayModel: Part = FailureWaypointTemplate:Clone()
 	placePathWaypoint(newDisplayModel, position)
-	if FFlagUserRaycastUpdateAPI then
-		raycastParams.FilterDescendantsInstances = { Workspace.CurrentCamera, LocalPlayer.Character }
+	raycastParams.FilterDescendantsInstances = { Workspace.CurrentCamera, LocalPlayer.Character }
 
-		local raycastResult = Workspace:Raycast(position + raycastOriginOffset, raycastDirection, raycastParams)
-		if raycastResult then
-			newDisplayModel.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
-			newDisplayModel.Parent = getTrailDotParent()
-		end
-	else
-		local ray = Ray.new(position + Vector3.new(0, 2.5, 0), Vector3.new(0, -10, 0))
-		local hitPart, hitPoint, hitNormal =
-			Workspace:FindPartOnRayWithIgnoreList(ray, { Workspace.CurrentCamera, LocalPlayer.Character })
-		if hitPart then
-			newDisplayModel.CFrame = CFrame.new(hitPoint, hitPoint + hitNormal)
-			newDisplayModel.Parent = getTrailDotParent()
-		end
+	local raycastResult = Workspace:Raycast(position + raycastOriginOffset, raycastDirection, raycastParams)
+	if raycastResult then
+		newDisplayModel.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
+		newDisplayModel.Parent = getTrailDotParent()
 	end
 	return newDisplayModel
 end

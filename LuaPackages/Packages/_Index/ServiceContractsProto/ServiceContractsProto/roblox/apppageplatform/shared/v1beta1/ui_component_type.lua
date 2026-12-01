@@ -120,6 +120,12 @@ export type UiComponentType =
 	| "UI_COMPONENT_TYPE_EXPANDABLE_LIST_ITEM"
 	| "UI_COMPONENT_TYPE_STATUS_BADGE"
 	| "UI_COMPONENT_TYPE_MURAL_SECTION"
+	| "UI_COMPONENT_TYPE_STATUS_INDICATOR"
+	| "UI_COMPONENT_TYPE_RATING"
+	| "UI_COMPONENT_TYPE_FLOATING_BANNER"
+	| "UI_COMPONENT_TYPE_DROPDOWN_CHIP"
+	| "UI_COMPONENT_TYPE_FULL_BLEED_HERO"
+	| "UI_COMPONENT_TYPE_AVATAR_ICON"
 	| "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 	| "UI_COMPONENT_TYPE_FRAGMENT"
 	| "UI_COMPONENT_TYPE_EXPERIMENTAL"
@@ -143,6 +149,7 @@ export type UiComponentType =
 	| "UI_COMPONENT_TYPE_GROUP_FORUM_POST_PREVIEW"
 	| "UI_COMPONENT_TYPE_GROUP_SIDEBAR"
 	| "UI_COMPONENT_TYPE_GROUP_SECTION"
+	| "UI_COMPONENT_TYPE_GROUP_HEADER"
 	| "UI_COMPONENT_TYPE_MOCK_COMPONENT"
 	| number -- Unknown
 
@@ -362,6 +369,18 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_STATUS_BADGE"
 		elseif value == 286 then
 			return "UI_COMPONENT_TYPE_MURAL_SECTION"
+		elseif value == 287 then
+			return "UI_COMPONENT_TYPE_STATUS_INDICATOR"
+		elseif value == 288 then
+			return "UI_COMPONENT_TYPE_RATING"
+		elseif value == 289 then
+			return "UI_COMPONENT_TYPE_FLOATING_BANNER"
+		elseif value == 290 then
+			return "UI_COMPONENT_TYPE_DROPDOWN_CHIP"
+		elseif value == 291 then
+			return "UI_COMPONENT_TYPE_FULL_BLEED_HERO"
+		elseif value == 292 then
+			return "UI_COMPONENT_TYPE_AVATAR_ICON"
 		elseif value == 300 then
 			return "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 		elseif value == 400 then
@@ -408,6 +427,8 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_GROUP_SIDEBAR"
 		elseif value == 902 then
 			return "UI_COMPONENT_TYPE_GROUP_SECTION"
+		elseif value == 903 then
+			return "UI_COMPONENT_TYPE_GROUP_HEADER"
 		elseif value == 9999 then
 			return "UI_COMPONENT_TYPE_MOCK_COMPONENT"
 		else
@@ -630,6 +651,18 @@ messages.UiComponentType = {
 			return 285
 		elseif self == "UI_COMPONENT_TYPE_MURAL_SECTION" then
 			return 286
+		elseif self == "UI_COMPONENT_TYPE_STATUS_INDICATOR" then
+			return 287
+		elseif self == "UI_COMPONENT_TYPE_RATING" then
+			return 288
+		elseif self == "UI_COMPONENT_TYPE_FLOATING_BANNER" then
+			return 289
+		elseif self == "UI_COMPONENT_TYPE_DROPDOWN_CHIP" then
+			return 290
+		elseif self == "UI_COMPONENT_TYPE_FULL_BLEED_HERO" then
+			return 291
+		elseif self == "UI_COMPONENT_TYPE_AVATAR_ICON" then
+			return 292
 		elseif self == "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS" then
 			return 300
 		elseif self == "UI_COMPONENT_TYPE_FRAGMENT" then
@@ -676,6 +709,8 @@ messages.UiComponentType = {
 			return 901
 		elseif self == "UI_COMPONENT_TYPE_GROUP_SECTION" then
 			return 902
+		elseif self == "UI_COMPONENT_TYPE_GROUP_HEADER" then
+			return 903
 		elseif self == "UI_COMPONENT_TYPE_MOCK_COMPONENT" then
 			return 9999
 		else
@@ -898,6 +933,18 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_STATUS_BADGE"
 		elseif name == "UI_COMPONENT_TYPE_MURAL_SECTION" then
 			return "UI_COMPONENT_TYPE_MURAL_SECTION"
+		elseif name == "UI_COMPONENT_TYPE_STATUS_INDICATOR" then
+			return "UI_COMPONENT_TYPE_STATUS_INDICATOR"
+		elseif name == "UI_COMPONENT_TYPE_RATING" then
+			return "UI_COMPONENT_TYPE_RATING"
+		elseif name == "UI_COMPONENT_TYPE_FLOATING_BANNER" then
+			return "UI_COMPONENT_TYPE_FLOATING_BANNER"
+		elseif name == "UI_COMPONENT_TYPE_DROPDOWN_CHIP" then
+			return "UI_COMPONENT_TYPE_DROPDOWN_CHIP"
+		elseif name == "UI_COMPONENT_TYPE_FULL_BLEED_HERO" then
+			return "UI_COMPONENT_TYPE_FULL_BLEED_HERO"
+		elseif name == "UI_COMPONENT_TYPE_AVATAR_ICON" then
+			return "UI_COMPONENT_TYPE_AVATAR_ICON"
 		elseif name == "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS" then
 			return "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 		elseif name == "UI_COMPONENT_TYPE_FRAGMENT" then
@@ -944,6 +991,8 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_GROUP_SIDEBAR"
 		elseif name == "UI_COMPONENT_TYPE_GROUP_SECTION" then
 			return "UI_COMPONENT_TYPE_GROUP_SECTION"
+		elseif name == "UI_COMPONENT_TYPE_GROUP_HEADER" then
+			return "UI_COMPONENT_TYPE_GROUP_HEADER"
 		elseif name == "UI_COMPONENT_TYPE_MOCK_COMPONENT" then
 			return "UI_COMPONENT_TYPE_MOCK_COMPONENT"
 		else

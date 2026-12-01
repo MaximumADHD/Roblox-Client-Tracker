@@ -7,9 +7,9 @@ local UIBlox = Core.Parent
 local getTextSizeOffset = require(UIBlox.Utility.getTextSizeOffset)
 
 local Packages = UIBlox.Parent
-local Cryo = require(Packages.Cryo)
 local React = require(Packages.React)
 local Roact = require(Packages.Roact)
+local Cryo = require(Packages.Cryo)
 
 local Foundation = require(Packages.Foundation)
 local FoundationProvider = Foundation.FoundationProvider
@@ -25,6 +25,7 @@ local StyleTypes = require(script.Parent.StyleTypes)
 local TokenPackage = require(script.Parent.Tokens)
 local StyleContext = require(UIBlox.Core.Style.StyleContext)
 local Logger = require(UIBlox.Logger)
+local UIBloxConfig = require(UIBlox.UIBloxConfig)
 
 local getTokens = TokenPackage.getTokens
 local getFoundationTokens = TokenPackage.getFoundationTokens
@@ -34,7 +35,8 @@ local foundationSurfaceTokensDiffer = require(script.Parent.foundationSurfaceTok
 type AppStyle = StyleTypes.AppStyle
 type BaseTokens = StyleTypes.BaseTokens
 type Tokens = StyleTypes.Tokens
-type RbxDesignFoundationsV4Tokens = StyleTypes.RbxDesignFoundationsV4Tokens
+type Theme = StyleTypes.Theme
+type RbxDesignFoundationsTokens = StyleTypes.RbxDesignFoundationsTokens
 type ThemeName = Constants.ThemeName
 type FontName = Constants.FontName
 type DeviceType = Constants.DeviceType
@@ -65,6 +67,12 @@ type StyleProps = {
 	settings: Settings,
 }
 
+type DerivedStyle = {
+	tokens: Tokens,
+	theme: Theme,
+	foundationTokens: RbxDesignFoundationsTokens,
+}
+
 local defaultStyle: StyleProps = {
 	themeName = Constants.DefaultThemeName :: ThemeName,
 	fontName = Constants.DefaultFontName :: FontName,
@@ -72,17 +80,16 @@ local defaultStyle: StyleProps = {
 	settings = Constants.DefaultSettings :: Settings,
 }
 
-local function AppStyleProvider(props: Props)
-	local style: StyleProps = Object.assign({}, defaultStyle, props.style)
-	local themeName, setThemeName = React.useState(style.themeName)
-	local scale = style.settings and style.settings.scale
-	local baseTokens: BaseTokens = getTokens(style.deviceType, themeName, scale)
-	local textSizeOffset, setTextSizeOffset = React.useState(0)
-	local theme = getThemeFromName(themeName)
-	local contextTokens = useTokens()
+-- Derives the app tokens and theme from the Foundation context tokens they were built from.
+local function deriveStyle(
+	deviceType: DeviceType,
+	themeName: ThemeName,
+	scale: number?,
+	contextTokens: any
+): DerivedStyle
 	local foundationProviderPresent = contextTokens.Config ~= nil
-
-	local foundationTokens: RbxDesignFoundationsV4Tokens = getFoundationTokens(style.deviceType, themeName)
+	local baseTokens: BaseTokens = getTokens(deviceType, themeName, scale)
+	local foundationTokens: RbxDesignFoundationsTokens = getFoundationTokens(deviceType, themeName)
 
 	-- Merge foundationTokens with contextTokens: contextTokens has Color/Config with overrides,
 	-- foundationTokens has Semantic/Global/Component that mapColorTokensToFoundation needs
@@ -91,14 +98,55 @@ local function AppStyleProvider(props: Props)
 		else foundationTokens
 	baseTokens = TokensMappers.mapColorTokensToFoundation(baseTokens, mergedTokens)
 
-	theme =
-		TokensMappers.mapThemeToFoundation(theme, if foundationProviderPresent then contextTokens else foundationTokens)
+	local theme = TokensMappers.mapThemeToFoundation(
+		getThemeFromName(themeName),
+		if foundationProviderPresent then contextTokens else foundationTokens
+	)
 	-- Use contextTokens (reactive with tokenOverrides) when FoundationProvider is present,
 	-- otherwise fall back to static foundationTokens
 	local tokens: Tokens = TokensMappers.addFoundationFlatKeys(
 		baseTokens,
 		if foundationProviderPresent then contextTokens else foundationTokens
 	)
+	return { tokens = tokens, theme = theme, foundationTokens = foundationTokens }
+end
+
+-- Derived styles shared across renders and provider instances, keyed by the context tokens they were built from
+-- (weak, so they go away with those tokens). An experience mounts dozens of AppStyleProviders, and each would
+-- otherwise rebuild ~130 KB of tokens on every render. Consumers must treat them as immutable.
+local derivedStyleCache: { [any]: { [string]: DerivedStyle } } = setmetatable({}, { __mode = "k" }) :: any
+local NO_FOUNDATION_PROVIDER = {}
+
+local function getSharedDerivedStyle(deviceType: DeviceType, themeName: ThemeName, scale: number?, contextTokens: any)
+	local cacheOwner = if contextTokens.Config ~= nil then contextTokens else NO_FOUNDATION_PROVIDER
+	local byStyle = derivedStyleCache[cacheOwner]
+	if byStyle == nil then
+		byStyle = {}
+		derivedStyleCache[cacheOwner] = byStyle
+	end
+	local key = `{themeName}|{deviceType}|{scale}`
+	local derivedStyle = byStyle[key]
+	if derivedStyle == nil then
+		derivedStyle = deriveStyle(deviceType, themeName, scale, contextTokens)
+		byStyle[key] = derivedStyle
+	end
+	return derivedStyle
+end
+
+local function AppStyleProvider(props: Props)
+	local style: StyleProps = Object.assign({}, defaultStyle, props.style)
+	local themeName, setThemeName: (ThemeName | string) -> () = React.useState(style.themeName)
+	local scale = style.settings and style.settings.scale
+	local textSizeOffset, setTextSizeOffset = React.useState(0)
+	local contextTokens = useTokens()
+	local foundationProviderPresent = contextTokens.Config ~= nil
+
+	local derivedStyle = if UIBloxConfig.shareDerivedStyleTokens
+		then getSharedDerivedStyle(style.deviceType, themeName, scale, contextTokens)
+		else deriveStyle(style.deviceType, themeName, scale, contextTokens)
+	local foundationTokens: RbxDesignFoundationsTokens = derivedStyle.foundationTokens
+	local theme = derivedStyle.theme
+	local tokens: Tokens = derivedStyle.tokens
 
 	local appStyle: AppStyle = {
 		Font = getFontFromName(style.fontName, tokens),

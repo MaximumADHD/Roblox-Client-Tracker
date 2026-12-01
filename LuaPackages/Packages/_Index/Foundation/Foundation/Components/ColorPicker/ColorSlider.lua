@@ -21,7 +21,7 @@ local withDefaults = require(Foundation.Utility.withDefaults)
 
 type CommonProps = Types.CommonProps
 
-export type ColorSliderProps = {
+type ColorSliderProps = {
 	sliderType: ColorSliderType?,
 	value: React.Binding<number>,
 	onValueChanged: ((newValue: number) -> ())?,

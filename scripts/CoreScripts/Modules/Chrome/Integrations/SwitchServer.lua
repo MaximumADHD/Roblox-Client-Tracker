@@ -5,7 +5,10 @@ local CorePackages = game:GetService("CorePackages")
 local ChromeService = require(Chrome.Service)
 local CommonIcon = require(Chrome.Integrations.CommonIcon)
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 local ChromeConstants = require(Chrome.ChromeShared.Unibar.Constants)
 local ChromeUtils = require(Chrome.ChromeShared.Service.ChromeUtils)
 local MappedSignal = ChromeUtils.MappedSignal
@@ -16,6 +19,7 @@ local GetSwitchServerStore = SwitchServer.GetSwitchServerStore
 local SwitchServerConstants = SwitchServer.Constants
 local switchServerStore = GetSwitchServerStore(false)
 local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
+local FFlagShowSwitchServerButton = require(CorePackages.Workspace.Packages.SharedFlags).FFlagShowSwitchServerButton
 
 -- Signals
 local AppCommonLib = require(CorePackages.Workspace.Packages.AppCommonLib)
@@ -40,7 +44,10 @@ local switchServerIntegration = ChromeService:register({
 	initialAvailability = ChromeService.AvailabilitySignal.Unavailable,
 	id = ChromeConstants.SWITCH_SERVER_ID,
 	label = SwitchServerConstants.BUTTON.LABEL,
-	sideSheetPlacement = if isPioneerLaunch() then SideSheetPlacement.SessionAction else SideSheetPlacement.BelowFold,
+	sideSheetPlacement = if isPioneerLaunch() or FFlagShowSwitchServerButton
+		then SideSheetPlacement.SessionAction
+		else SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function()
 		switchServerStore.setConfirmationOpen(true)
 	end,
@@ -55,7 +62,7 @@ local switchServerIntegration = ChromeService:register({
 SignalsUtils.createDetachedEffect(function(scope)
 	local shouldEnableSwitchServer = switchServerStore.shouldEnableSwitchServer(scope)
 
-	if shouldEnableSwitchServer or isPioneerLaunch() then
+	if shouldEnableSwitchServer or isPioneerLaunch() or FFlagShowSwitchServerButton then
 		switchServerIntegration.availability:available()
 	else
 		switchServerIntegration.availability:unavailable()

@@ -6,8 +6,6 @@
 
 local Players = game:GetService("Players")
 
-local CommonUtils = require(script.Parent:WaitForChild("CommonUtils"))
-
 local Types = require(script.Parent.Types)
 
 export type EngineInterfaceType = {

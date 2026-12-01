@@ -96,7 +96,6 @@ local VARIANT_FALLBACKS: { [AlertVariant]: AlertVariant } = {
 -- Inclusive XSmall cutoff on the alert, not the viewport.
 local STACK_MAX_WIDTH = BreakpointConfig.widths[Breakpoint.XSmall]
 -- Arbitrary 40% cap so the message keeps some min width.
-local TRAILING_MAX_WIDTH_RATIO = 0.4
 -- Trailing content stacks once it needs more than 30% of the alert width.
 local STACKING_TRAILING_MAX_WIDTH_RATIO = 0.3
 
@@ -192,14 +191,9 @@ local function Alert(alertProps: AlertProps, ref: React.Ref<Instance>)
 	end, { trailingLabels })
 
 	local isNarrow = alertSize.X > 0 and alertSize.X <= STACK_MAX_WIDTH
-	local maxTrailingWidth = alertSize.X
-		* if Flags.FoundationAlertStackTrailingOnOverflow
-			then STACKING_TRAILING_MAX_WIDTH_RATIO
-			else TRAILING_MAX_WIDTH_RATIO
+	local maxTrailingWidth = alertSize.X * STACKING_TRAILING_MAX_WIDTH_RATIO
 
-	local isStacked = if Flags.FoundationAlertStackTrailingOnOverflow
-		then isNarrow or (maxTrailingWidth > 0 and trailingWidth > maxTrailingWidth)
-		else isNarrow or (props.actions ~= nil and maxTrailingWidth > 0 and trailingWidth > maxTrailingWidth)
+	local isStacked = isNarrow or (maxTrailingWidth > 0 and trailingWidth > maxTrailingWidth)
 
 	local variantProps = useAlertVariants(tokens, props.severity :: AlertSeverity, variant, isStacked)
 
@@ -307,8 +301,7 @@ local function Alert(alertProps: AlertProps, ref: React.Ref<Instance>)
 				testId = `{props.testId}--link`,
 			}),
 		})
-		elseif props.link then if isStacked and Flags.FoundationAlertLinkWrap
-			-- Stacked: the underline wraps full-width, so cap it at the slot.
+		elseif props.link then if isStacked -- Stacked: the underline wraps full-width, so cap it at the slot.
 			then React.createElement(WrappingRichText, {
 				slot = variantProps.link,
 				text = `<u>{escapeRichText(props.link.text)}</u>`,
@@ -318,17 +311,12 @@ local function Alert(alertProps: AlertProps, ref: React.Ref<Instance>)
 				onActivated = props.link.onActivated,
 				stateLayer = { affordance = StateLayerAffordance.None },
 			})
-			-- Inline: single line. Capped at the trailing cap unless the flag lets it stack instead.
+			-- Inline: single line.
 			else React.createElement(Text, {
 				Text = `<u>{escapeRichText(props.link.text)}</u>`,
 				RichText = true,
 				tag = variantProps.link.tag,
 				padding = variantProps.link.padding,
-				sizeConstraint = if Flags.FoundationAlertStackTrailingOnOverflow
-					then nil :: never
-					else if not isStacked and maxTrailingWidth > 0
-						then { MaxSize = Vector2.new(maxTrailingWidth, math.huge) }
-						else nil,
 				stateLayer = { affordance = StateLayerAffordance.None },
 				onActivated = props.link.onActivated,
 				LayoutOrder = 3,

@@ -11,22 +11,25 @@ local StyleTypes = require(Style.StyleTypes)
 
 type BaseTokens = Types.BaseTokens
 type Tokens = Types.Tokens
-type RbxDesignFoundationsV4Tokens = Types.RbxDesignFoundationsV4Tokens
+type RbxDesignFoundationsTokens = Types.RbxDesignFoundationsTokens
 type ColorToken = Types.ColorToken
 type Theme = StyleTypes.Theme
 
 local function mapColorTokensToFoundation(
 	uibloxTokens: BaseTokens,
-	foundationTokens: RbxDesignFoundationsV4Tokens
+	foundationTokens: RbxDesignFoundationsTokens
 ): BaseTokens
-	uibloxTokens.Semantic.Color = Cryo.Dictionary.join(uibloxTokens.Semantic.Color, foundationTokens.Semantic.Color)
-	uibloxTokens.Global.Color = Cryo.Dictionary.join(uibloxTokens.Global.Color, foundationTokens.Global.Color)
-	uibloxTokens.Component = Cryo.Dictionary.join(uibloxTokens.Component, foundationTokens.Component)
+	-- Foundation attaches deprecated `Semantic` tokens outside its `Tokens` type, and only until
+	-- FoundationRemoveDeprecatedSemanticTokens is enabled.
+	local foundationSemantic = (foundationTokens :: any).Semantic
+	if foundationSemantic then
+		uibloxTokens.Semantic.Color = Cryo.Dictionary.join(uibloxTokens.Semantic.Color, foundationSemantic.Color)
+	end
 
 	return uibloxTokens
 end
 
-local function getOnHoverColor(bgColor: ColorToken, foundationTokens: RbxDesignFoundationsV4Tokens): ColorToken
+local function getOnHoverColor(bgColor: ColorToken, foundationTokens: RbxDesignFoundationsTokens): ColorToken
 	local stateLayer = foundationTokens.Color.State.Hover
 
 	if stateLayer.Transparency == 1 then
@@ -47,7 +50,7 @@ local function getOnHoverColor(bgColor: ColorToken, foundationTokens: RbxDesignF
 	end
 end
 
-local function mapThemeToFoundation(theme: Theme, foundationTokens: RbxDesignFoundationsV4Tokens): Theme
+local function mapThemeToFoundation(theme: Theme, foundationTokens: RbxDesignFoundationsTokens): Theme
 	local mapping = {
 		BackgroundDefault = foundationTokens.Color.Surface.Surface_0,
 		BackgroundContrast = foundationTokens.Color.Surface.Surface_100,
@@ -120,7 +123,7 @@ local FOUNDATION_FLAT_KEYS = {
 	"Typography",
 }
 
-local function addFoundationFlatKeys(uibloxTokens: BaseTokens, foundationTokens: RbxDesignFoundationsV4Tokens): Tokens
+local function addFoundationFlatKeys(uibloxTokens: BaseTokens, foundationTokens: RbxDesignFoundationsTokens): Tokens
 	for _, key in FOUNDATION_FLAT_KEYS do
 		uibloxTokens[key] = foundationTokens[key]
 	end

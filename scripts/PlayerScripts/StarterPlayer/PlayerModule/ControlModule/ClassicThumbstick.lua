@@ -196,10 +196,10 @@ function ClassicThumbstick:Create(parentFrame)
 				or UDim2.new(0, self.thumbstickSize / 2, 1, -self.thumbstickSize * 1.75)
 		end
 
-		self.thumbstickFrame.Size = UDim2.new(0, self.thumbstickSize, 0, self.thumbstickSize)
+		self.thumbstickFrame.Size = UDim2.fromOffset(self.thumbstickSize, self.thumbstickSize)
 		self.thumbstickFrame.Position = self.screenPos
-		outerImage.Size = UDim2.new(0, self.thumbstickSize, 0, self.thumbstickSize)
-		self.stickImage.Size = UDim2.new(0, self.thumbstickSize / 2, 0, self.thumbstickSize / 2)
+		outerImage.Size = UDim2.fromOffset(self.thumbstickSize, self.thumbstickSize)
+		self.stickImage.Size = UDim2.fromOffset(self.thumbstickSize / 2, self.thumbstickSize / 2)
 		self.stickImage.Position = UDim2.new(
 			0,
 			self.thumbstickSize / 2 - self.thumbstickSize / 4,
@@ -226,7 +226,7 @@ function ClassicThumbstick:Create(parentFrame)
 	self.thumbstickButton.BackgroundTransparency = 1
 	self.thumbstickButton.ImageTransparency = 1
 	self.thumbstickButton.AutoButtonColor = false
-	self.thumbstickButton.Size = UDim2.new(1, 0, 1, 0)
+	self.thumbstickButton.Size = UDim2.fromScale(1, 1)
 	self.thumbstickButton.ZIndex = self.thumbstickFrame.ZIndex
 	self.thumbstickButton.Visible = true
 	self.thumbstickButton.Active = false

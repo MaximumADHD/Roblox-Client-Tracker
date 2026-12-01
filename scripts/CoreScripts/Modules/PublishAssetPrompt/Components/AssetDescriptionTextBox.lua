@@ -24,6 +24,9 @@ local CursorKind = UIBlox.App.SelectionImage.CursorKind
 local Images = UIBlox.App.ImageSet.Images
 local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 
+local FFlagPublishAssetPromptHandleInvalidUtf8 =
+	require(script.Parent.Parent.Flags.FFlagPublishAssetPromptHandleInvalidUtf8)
+
 local TEXTBOX_PADDING = 6
 
 local MAX_DESCRIPTION_LENGTH = 1000 -- Source of truth is AssetConfigConstants.lua in game-engine
@@ -62,7 +65,11 @@ end
 
 function AssetDescriptionTextBox:init()
 	self:setState({
-		lastValidDescription = "",
+		-- The TextBox mounts with defaultDescription without firing a text change, so seed the
+		-- revert target with it; otherwise a rejected first edit would wipe the default.
+		lastValidDescription = if FFlagPublishAssetPromptHandleInvalidUtf8
+			then self.props.defaultDescription or ""
+			else "",
 		assetDescription = self.props.defaultDescription or "",
 		descriptionLength = 0,
 		scrollingFrameHeight = SCROLL_FRAME_HEIGHT,
@@ -134,8 +141,12 @@ function AssetDescriptionTextBox:onTextChanged(
 )
 	local assetDescription = rbx.Text
 
+	-- Native text input can deliver invalid UTF-8 (e.g. partial IME input), which
+	-- utf8.nfcnormalize throws on. Reject such an edit the same way as an over-long one.
+	local isInvalidUtf8 = FFlagPublishAssetPromptHandleInvalidUtf8 and utf8.len(assetDescription) == nil
+
 	local lastValidDescription = self.state.lastValidDescription
-	if isDescriptionTooLong(assetDescription, MAX_DESCRIPTION_LENGTH) then
+	if isInvalidUtf8 or isDescriptionTooLong(assetDescription, MAX_DESCRIPTION_LENGTH) then
 		assetDescription = lastValidDescription
 		rbx.Text = assetDescription
 	else

@@ -5,11 +5,11 @@ local React = require(Packages.React)
 
 local Services = require(Foundation.Utility.Wrappers.Services)
 
-local SliderStepDirection = require(Foundation.Components.Slider.SliderStepDirection)
+local SliderStepDirection = require(script.Parent.SliderStepDirection)
 type SliderStepDirection = SliderStepDirection.SliderStepDirection
 
-local calculateAdjacentStepValue = require(Foundation.Components.Slider.calculateAdjacentStepValue)
-local constants = require(Foundation.Components.Slider.constants)
+local calculateAdjacentStepValue = require(script.Parent.calculateAdjacentStepValue)
+local constants = require(script.Parent.constants)
 
 local REVERSAL_SETTLE_REPORTS = 3
 -- Hold-to-repeat starts near the platform typematic convention, then continuous

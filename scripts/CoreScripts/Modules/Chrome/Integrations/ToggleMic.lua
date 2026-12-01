@@ -16,8 +16,10 @@ local VoiceChatServiceManager = require(RobloxGui.Modules.VoiceChat.VoiceChatSer
 local VoiceIndicator = require(RobloxGui.Modules.VoiceChat.Components.VoiceIndicatorFunc)
 local showVoiceRestrictionEndedSnackbar = require(RobloxGui.Modules.VoiceChat.Helpers.showVoiceRestrictionEndedSnackbar)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagProactiveVoiceRestrictionsUFR = SharedFlags.FFlagProactiveVoiceRestrictionsUFR
 local FFlagReactiveVoiceRestrictionsUFR = SharedFlags.FFlagReactiveVoiceRestrictionsUFR
+local FFlagMicIndicatorRequiresVoiceDevice = SharedFlags.FFlagMicIndicatorRequiresVoiceDevice
 local VoiceAnalytics = require(RobloxGui.Modules.Settings.Analytics.VoiceAnalytics)
 local GetFFlagEnableVoiceMuteAnalytics = require(RobloxGui.Modules.Flags.GetFFlagEnableVoiceMuteAnalytics)
 local AudioFocusManagementEnabled = game:GetEngineFeature("AudioFocusManagement")
@@ -27,6 +29,7 @@ local EnableChromeAudioFocusManagement = AudioFocusManagementEnabled and FFlagEn
 local FFlagMicConsumerRegistry = game:DefineFastFlag("MicConsumerRegistry", false)
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local ChromeSharedFlags = require(Chrome.ChromeShared.Flags)
@@ -111,6 +114,7 @@ muteSelf = ChromeService:register({
 	id = "toggle_mic_mute",
 	label = if FFlagChangeToggleMicText then "CoreScripts.TopBar.Mic" else "CoreScripts.TopBar.ToggleMic",
 	sideSheetPlacement = SideSheetPlacement.Unibar,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = toggleMic,
 	isActivated = micActivatedSignal,
 	components = {
@@ -262,8 +266,38 @@ local function observeMicPresentation(): () -> ()
 	end
 end
 
+local function hasNonVoiceMicConsumer(): boolean
+	local micManager = VoiceChatServiceManager:GetMicManager()
+	if not FFlagMicConsumerRegistry or not micManager then
+		return false
+	end
+	local voiceConsumerCount = if micManager:HasConsumer("voice_chat") then 1 else 0
+	return micManager:GetConsumerCount() > voiceConsumerCount
+end
+
+-- Voice can't capture anything until its AudioDeviceInput exists, so until then only other mic consumers (like STT)
+-- keep the mic visible.
+local function pinVoiceMicWhenDeviceReady()
+	if VoiceChatServiceManager:HasLocalVoiceDevice() or hasNonVoiceMicConsumer() then
+		muteSelf.availability:pinned()
+	else
+		muteSelf.availability:unavailable()
+	end
+end
+
 local function applyVoiceUIVisibility()
 	if FFlagProactiveVoiceRestrictionsUFR and applyRestrictionState() then
+		return
+	end
+
+	if FFlagMicIndicatorRequiresVoiceDevice and VoiceChatServiceManager.voiceUIVisible then
+		pinVoiceMicWhenDeviceReady()
+		return
+	end
+
+	-- Hidden voice UI only hides voice; another mic consumer (like STT) still needs the mic.
+	if FFlagMicIndicatorRequiresVoiceDevice and hasNonVoiceMicConsumer() then
+		muteSelf.availability:pinned()
 		return
 	end
 
@@ -296,6 +330,8 @@ local function updateVoiceState(_, voiceState)
 	if voiceEnabled then
 		if EnableChromeAudioFocusManagement then
 			applyVoiceUIVisibility()
+		elseif FFlagMicIndicatorRequiresVoiceDevice then
+			pinVoiceMicWhenDeviceReady()
 		else
 			muteSelf.availability:pinned()
 		end
@@ -331,13 +367,22 @@ if isVoiceChatSupported() then
 			if voiceService then
 				voiceService.StateChanged:Connect(updateVoiceState)
 				VoiceChatServiceManager:SetupParticipantListeners()
+				if FFlagMicIndicatorRequiresVoiceDevice then
+					VoiceChatServiceManager:SubscribeToLocalAudioDeviceChanges(function()
+						updateVoiceState(nil, voiceService.VoiceChatState)
+					end)
+				end
 				if EnableChromeAudioFocusManagement then
 					VoiceChatServiceManager.showVoiceUI.Event:Connect(applyVoiceUIVisibility)
 					VoiceChatServiceManager.hideVoiceUI.Event:Connect(applyVoiceUIVisibility)
 					applyVoiceUIVisibility()
 				else
 					if not FFlagProactiveVoiceRestrictionsUFR or not applyRestrictionState() then
-						muteSelf.availability:pinned()
+						if FFlagMicIndicatorRequiresVoiceDevice then
+							pinVoiceMicWhenDeviceReady()
+						else
+							muteSelf.availability:pinned()
+						end
 					end
 				end
 			end

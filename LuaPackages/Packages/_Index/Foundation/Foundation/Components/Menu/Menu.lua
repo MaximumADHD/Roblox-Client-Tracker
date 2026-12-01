@@ -55,6 +55,8 @@ export type MenuProps = {
 	selection: Types.Selection?,
 	-- Gamepad selection group configuration for the menu surface.
 	selectionGroup: Types.Bindable<boolean>? | Types.SelectionGroup?,
+	-- Studio plugins only. Retains hidden items after the first open to avoid mounting them again. Hidden items retain instances and active effects. Submenus close with the menu. Defaults to false.
+	keepMounted: boolean?,
 } & Types.CommonProps
 
 local defaultProps = {
@@ -93,6 +95,7 @@ local function Menu(menuProps: MenuProps, ref: React.Ref<GuiObject>?)
 				ref = ref,
 				selection = props.selection,
 				selectionGroup = props.selectionGroup,
+				keepMounted = props.keepMounted,
 			},
 			React.createElement(React.Fragment, nil, {
 				Menu = React.createElement(BaseMenu.Root, {
@@ -103,6 +106,7 @@ local function Menu(menuProps: MenuProps, ref: React.Ref<GuiObject>?)
 					onActivated = props.onActivated,
 					onNestedLeafActivated = props.onPressedOutside,
 					radius = Radius.Medium,
+					isOpen = if props.keepMounted then props.isOpen else nil,
 				}),
 			})
 		),

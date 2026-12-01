@@ -11,6 +11,7 @@ local SignalLib = require(CorePackages.Workspace.Packages.AppCommonLib)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local Signal = SignalLib.Signal
@@ -35,6 +36,8 @@ local FFlagIntegrationsChromeShortcutTelemetry = require(Root.Parent.Flags.FFlag
 local FFlagChromeDeprecateMRUs = game:DefineFastFlag("ChromeDeprecateMRUs", false)
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
 local FFlagEnableSideSheetWidgets = SharedFlags.FFlagEnableSideSheetWidgets
+local FFlagAllowGrayUnsupportedFeatures = SharedFlags.FFlagAllowGrayUnsupportedFeatures
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetUnifiedMenuOrder = SharedFlags.FFlagSideSheetUnifiedMenuOrder
 local FFlagEnableChromeWindowsNotInMenu = require(Root.Flags).FFlagEnableChromeWindowsNotInMenu
 local FFlagChromeNineDotActivityIndicator = require(Root.Flags).FFlagChromeNineDotActivityIndicator
@@ -571,6 +574,9 @@ function ChromeService:register(component: IntegrationRegisterProps): Integratio
 	if isSideSheetEnabled then
 		if component.sideSheetPlacement == nil then
 			component.sideSheetPlacement = SideSheetPlacement.BelowFold
+		end
+		if FFlagKeepSideSheetOpenBesideMenu and component.sideSheetOpenBehavior == nil then
+			component.sideSheetOpenBehavior = SideSheetOpenBehavior.CloseSheet
 		end
 	end
 
@@ -1203,6 +1209,14 @@ function ChromeService:activate(componentId: IntegrationId, props: ActivateProps
 	local errorMessage
 	-- todo: Consider if we need to auto-close the sub-menus when items are selected
 	if self._integrations[componentId] then
+		local integration = self._integrations[componentId]
+		if FFlagAllowGrayUnsupportedFeatures and integration.isDisabled then
+			if integration.disabledActivated then
+				integration.disabledActivated(integration)
+			end
+			return
+		end
+
 		local integrationActivated = self._integrations[componentId].activated
 		if FFlagIntegrationsChromeShortcutTelemetry then
 			self._onIntegrationActivated:fire(componentId, props)

@@ -4,6 +4,7 @@
 local CorePackages = game:GetService("CorePackages")
 
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
+local describe = JestGlobals.describe
 local it = JestGlobals.it
 local expect = JestGlobals.expect
 local jest = JestGlobals.jest
@@ -17,6 +18,9 @@ local UnitTestHelpers = require(CorePackages.Workspace.Packages.UnitTestHelpers)
 local Reducer = require(script.Parent.Parent.Parent.Reducer)
 
 local NameTextBox = require(script.Parent.NameTextBox)
+
+local FFlagPublishAssetPromptHandleInvalidUtf8 =
+	require(script.Parent.Parent.Parent.Flags.FFlagPublishAssetPromptHandleInvalidUtf8)
 
 it("should create and destroy without errors", function()
 	local ref = Roact.createRef()
@@ -127,4 +131,65 @@ it("should handle when new text exceeds max length or is invalid", function()
 	expect(isNameValid).toBe(false)
 
 	Roact.unmount(instance)
+end)
+
+describe("when the text box reports invalid UTF-8", function()
+	-- TextBox.Text rejects invalid UTF-8 assigned from Lua, so the handler is called with a stand-in.
+	local INVALID_UTF8_NAME = "abc\xff"
+
+	local function mountNameTextBox(onNameUpdated)
+		local componentRef = Roact.createRef()
+		local store = Rodux.Store.new(Reducer, nil, {
+			Rodux.thunkMiddleware,
+		})
+
+		local element = Roact.createElement(RoactRodux.StoreProvider, {
+			store = store,
+		}, {
+			ThemeProvider = UnitTestHelpers.createStyleProvider({
+				NameTextBox = Roact.createElement(NameTextBox, {
+					onNameUpdated = onNameUpdated,
+					[Roact.Ref] = componentRef,
+				}),
+			}),
+		})
+
+		local folder = Instance.new("Folder")
+		local instance = Roact.mount(element, folder)
+		waitForEvents.act()
+
+		return instance, componentRef.current, folder
+	end
+
+	if FFlagPublishAssetPromptHandleInvalidUtf8 then
+		it("should report the name as invalid and show the warning", function()
+			local textChangedMock, textChangedFn = jest.fn()
+			local instance, nameTextBox, folder = mountNameTextBox(textChangedFn)
+			local rbx = { Text = INVALID_UTF8_NAME }
+
+			Roact.act(function()
+				nameTextBox.onTextChanged(rbx)
+			end)
+
+			expect(textChangedMock).toHaveBeenLastCalledWith(INVALID_UTF8_NAME, false)
+			expect(rbx.Text).toBe(INVALID_UTF8_NAME)
+			expect(folder:FindFirstChild("WarningText", true)).never.toBeNil()
+
+			Roact.unmount(instance)
+		end)
+	else
+		it("should throw from utf8.nfcnormalize", function()
+			local textChangedMock, textChangedFn = jest.fn()
+			local instance, nameTextBox = mountNameTextBox(textChangedFn)
+			-- With deferred signals, the mount-time Text change reaches the callback after mount.
+			textChangedMock.mockClear()
+
+			expect(function()
+				nameTextBox.onTextChanged({ Text = INVALID_UTF8_NAME })
+			end).toThrow("String contains invalid UTF-8")
+			expect(textChangedMock).never.toHaveBeenCalled()
+
+			Roact.unmount(instance)
+		end)
+	end
 end)

@@ -11,9 +11,19 @@ local jest = JestGlobals.jest
 local IN_EXPERIENCE_SHOP_ID = "in_experience_shop"
 local LEAVE_ACTION = "sidesheet_leave"
 local RESPAWN_ACTION = "sidesheet_respawn"
+local PEOPLE_ID = "sidesheet_people"
+local INVITE_FRIENDS_ID = "sidesheet_invite_friends"
+local CONNECT_DROPDOWN_ID = "sidesheet_connect_dropdown"
 
 jest.mock(CorePackages.Workspace.Packages.InExperienceSideSheet, function()
 	return {
+		Constants = {
+			IntegrationIds = {
+				People = PEOPLE_ID,
+				InviteFriends = INVITE_FRIENDS_ID,
+				ConnectDropdown = CONNECT_DROPDOWN_ID,
+			},
+		},
 		Enums = {
 			ActionBinding = {
 				Leave = LEAVE_ACTION,
@@ -60,7 +70,7 @@ describe("buildMenuOrder", function()
 	if isSideSheetEnabled then
 		describe("side-sheet layout", function()
 			it("SHOULD include the people tab", function()
-				expect(contains(buildOrder(), "people")).toBe(true)
+				expect(contains(buildOrder(), PEOPLE_ID)).toBe(true)
 			end)
 
 			it("SHOULD include the leave and respawn action bindings", function()
@@ -120,8 +130,8 @@ describe("buildMenuOrder", function()
 			if isPioneerLaunch() then
 				it("SHOULD remove integrations for pioneer", function()
 					local order = buildOrder()
-					expect(contains(order, "connect_dropdown")).toBe(false)
-					expect(contains(order, "invite_friends")).toBe(FFlagAddInviteFriendsIntegration)
+					expect(contains(order, CONNECT_DROPDOWN_ID)).toBe(false)
+					expect(contains(order, INVITE_FRIENDS_ID)).toBe(FFlagAddInviteFriendsIntegration)
 					expect(contains(order, "avatar_switcher")).toBe(false)
 					expect(contains(order, "emotes")).toBe(false)
 					expect(contains(order, "traversal_history")).toBe(false)
@@ -152,9 +162,9 @@ describe("buildMenuOrder", function()
 				describe("unified menu order", function()
 					it("SHOULD order the available entries as the unified list", function()
 						local unifiedOrder = {
-							"people",
-							"connect_dropdown",
-							"invite_friends",
+							PEOPLE_ID,
+							CONNECT_DROPDOWN_ID,
+							INVITE_FRIENDS_ID,
 							"settings",
 							"leaderboard",
 							"emotes",
@@ -210,7 +220,7 @@ describe("buildMenuOrder", function()
 	else
 		describe("legacy nine-dot layout", function()
 			it("SHOULD NOT include the people tab", function()
-				expect(contains(buildOrder(), "people")).toBe(false)
+				expect(contains(buildOrder(), PEOPLE_ID)).toBe(false)
 			end)
 
 			it("SHOULD NOT include the leave or respawn action bindings", function()
@@ -240,7 +250,7 @@ describe("buildMenuOrder", function()
 				return
 			end
 
-			expect(contains(buildOrder(), "connect_dropdown")).toBe(true)
+			expect(contains(buildOrder(), CONNECT_DROPDOWN_ID)).toBe(true)
 		end)
 
 		it("SHOULD remove connect_dropdown WHEN the Friends tab is fully shown", function()
@@ -248,7 +258,7 @@ describe("buildMenuOrder", function()
 				return
 			end
 
-			expect(contains(buildOrder(), "connect_dropdown")).toBe(false)
+			expect(contains(buildOrder(), CONNECT_DROPDOWN_ID)).toBe(false)
 		end)
 	end)
 end)

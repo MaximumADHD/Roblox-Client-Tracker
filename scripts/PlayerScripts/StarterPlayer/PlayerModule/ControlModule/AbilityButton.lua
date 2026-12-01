@@ -69,7 +69,7 @@ function AbilityButton.create(owner, actionName, abilityConfig, action, position
 
 		local buttonPositionFromCornerX = -insetX - buttonSize
 
-		button.Size = UDim2.new(0, buttonSize, 0, buttonSize)
+		button.Size = UDim2.fromOffset(buttonSize, buttonSize)
 
 		if topAligned then
 			button.Position = UDim2.new(1, buttonPositionFromCornerX, 0, insetY)

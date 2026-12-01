@@ -13,8 +13,13 @@ local ChromeUtils = require(Chrome.ChromeShared.Service.ChromeUtils)
 local CommonIcon = require(Chrome.Integrations.CommonIcon)
 local MappedSignal = ChromeUtils.MappedSignal
 local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
+local FFlagUseUIOverlayForCloudPlay = SharedFlags.FFlagUseUIOverlayForCloudPlay
+local FFlagAllowGrayUnsupportedFeatures = SharedFlags.FFlagAllowGrayUnsupportedFeatures
+local InExperienceCloudPlay = require(CorePackages.Workspace.Packages.InExperienceCloudPlay)
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local initialAvailability = ChromeService.AvailabilitySignal.Available
@@ -22,6 +27,15 @@ if StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.All) or StarterGui:GetCoreGuiEn
 	initialAvailability = ChromeService.AvailabilitySignal.Available
 else
 	initialAvailability = ChromeService.AvailabilitySignal.Unavailable
+end
+
+local cloudClientService = if FFlagUseUIOverlayForCloudPlay and FFlagAllowGrayUnsupportedFeatures
+	then InExperienceCloudPlay.getCloudClientService()
+	else nil
+local isUnsupportedInCloudPlay = cloudClientService ~= nil and cloudClientService.IsCloudClient
+
+local function showUnsupportedSnackbar()
+	InExperienceCloudPlay.showUnsupportedFeatureSnackbar("Captures")
 end
 
 local isActive = MappedSignal.new(CapturesApp.onIsActiveChanged, function()
@@ -33,10 +47,13 @@ local capturesEntrypointIntegration = ChromeService:register({
 	id = "camera_entrypoint",
 	label = "Feature.SettingsHub.Label.Captures",
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = function(self)
 		CapturesApp.onToggleActivationFromChrome()
 	end,
+	disabledActivated = if isUnsupportedInCloudPlay then showUnsupportedSnackbar else nil,
 	isActivated = isActive,
+	isDisabled = if isUnsupportedInCloudPlay then true else nil,
 	components = {
 		Icon = function(props)
 			return CommonIcon("icons/controls/cameraOff", "icons/controls/cameraOn", isActive)
@@ -46,7 +63,8 @@ local capturesEntrypointIntegration = ChromeService:register({
 
 ChromeUtils.setCoreGuiAvailability(capturesEntrypointIntegration, Enum.CoreGuiType.Captures)
 
-if FFlagEnableConsoleExpControls then
+-- Shown grayed out in Cloud Play even if policy would hide it, so players know why it's missing
+if FFlagEnableConsoleExpControls and not isUnsupportedInCloudPlay then
 	local policy = CapturesPolicy.PolicyImplementation.read()
 	local eligibleForCapturesFeature = if policy
 		then CapturesPolicy.Mapper(policy).eligibleForCapturesFeature()

@@ -9,8 +9,8 @@ local getInputMode = require(Foundation.Utility.Input.getInputMode)
 local Services = require(Foundation.Utility.Wrappers.Services)
 local UserInputService = Services.UserInputService
 
-local calculateSliderFraction = require(Foundation.Components.Slider.calculateSliderFraction)
-local getGuiInputPosition = require(Foundation.Components.Slider.getGuiInputPosition)
+local calculateSliderFraction = require(script.Parent.calculateSliderFraction)
+local getGuiInputPosition = require(script.Parent.getGuiInputPosition)
 
 local useSliderThumbs = require(script.Parent.useSliderThumbs)
 type InternalSliderThumbConfig = useSliderThumbs.InternalSliderThumbConfig

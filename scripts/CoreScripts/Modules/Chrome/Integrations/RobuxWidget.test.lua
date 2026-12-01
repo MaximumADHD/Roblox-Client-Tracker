@@ -17,6 +17,7 @@ local InExperienceSideSheetPackage = CorePackages.Workspace.Packages.InExperienc
 
 local mockSharedFlags = {
 	FFlagHideHeaderForBuyRobuxInExperienceShop = false,
+	FFlagKeepSideSheetOpenBesideMenu = false,
 }
 
 jest.mock(CorePackages.Workspace.Packages.SharedFlags, function()
@@ -25,6 +26,7 @@ end)
 
 local AVAILABLE = 2
 local registeredDefinition: any
+local shopRegistered = true
 local shopAvailable = true
 local shopWindowOpen = false
 local activateMock = jest.fn()
@@ -34,9 +36,10 @@ local robuxWidgetComponent = function()
 	return nil
 end
 local isIntegrationValidMock = jest.fn(function()
-	return shopAvailable
+	return shopRegistered and shopAvailable
 end)
 local isWindowOpenMock = jest.fn(function()
+	assert(shopRegistered, "isWindowOpen errors for an unregistered id")
 	return shopWindowOpen
 end)
 local registerMock = jest.fn(function(_self, definition)
@@ -49,6 +52,9 @@ jest.mock(Chrome.Service, function()
 			Available = AVAILABLE,
 		},
 		activate = activateMock,
+		integrations = function()
+			return if shopRegistered then { in_experience_shop = {} } else {}
+		end,
 		isIntegrationValid = isIntegrationValidMock,
 		isWindowOpen = isWindowOpenMock,
 		register = registerMock,
@@ -76,8 +82,14 @@ jest.mock(Chrome.ChromeShared.Unibar.Constants, function()
 	}
 end)
 
-local function loadRobuxWidget(hideHeaderFlag: boolean)
+local FFlagKeepSideSheetOpenBesideMenu =
+	jest.requireActual(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
+
+local function loadRobuxWidget(hideHeaderFlag: boolean, keepSideSheetOpenFlag: boolean?)
 	mockSharedFlags.FFlagHideHeaderForBuyRobuxInExperienceShop = hideHeaderFlag
+	mockSharedFlags.FFlagKeepSideSheetOpenBesideMenu = if keepSideSheetOpenFlag == nil
+		then FFlagKeepSideSheetOpenBesideMenu
+		else keepSideSheetOpenFlag
 	registeredDefinition = nil
 	registerMock:mockClear()
 
@@ -88,7 +100,7 @@ end
 
 loadRobuxWidget(false)
 
-local function getOnBuyActivated(): () -> ()
+local function getOnBuyActivated(): () -> boolean?
 	local Widget = assert(registeredDefinition.components.Widget, "Expected Robux widget component")
 	local widgetElement = Widget({
 		layoutOrder = 1,
@@ -99,11 +111,14 @@ end
 
 describe("RobuxWidget", function()
 	afterEach(function()
+		shopRegistered = true
 		shopAvailable = true
+		shopWindowOpen = false
 		activateMock:mockClear()
 		requestOpenToRobuxTabMock:mockClear()
 		setOpenedFromBuyRobuxMock:mockClear()
 		isIntegrationValidMock:mockClear()
+		isWindowOpenMock:mockClear()
 	end)
 
 	if shouldEnableRobuxWidget then
@@ -117,6 +132,13 @@ describe("RobuxWidget", function()
 					Widget = expect.any("function"),
 				}),
 			}))
+			if FFlagKeepSideSheetOpenBesideMenu then
+				expect(registeredDefinition.sideSheetOpenBehavior).toBe(
+					ChromePackage.Enums.SideSheetOpenBehavior.WindowBesideSheet
+				)
+			else
+				expect(registeredDefinition.sideSheetOpenBehavior).toBeNil()
+			end
 		end)
 
 		it("SHOULD activate the shop integration when it is available", function()
@@ -194,6 +216,46 @@ describe("RobuxWidget", function()
 				expect(activateMock).toHaveBeenCalledWith(expect.anything(), "in_experience_shop")
 			end
 		)
+
+		it("SHOULD report whether the shop opened when keeping the side sheet open beside the menu", function()
+			loadRobuxWidget(false, true)
+			shopAvailable = false
+			shopWindowOpen = false
+
+			expect(getOnBuyActivated()()).toBe(false)
+
+			shopAvailable = true
+			shopWindowOpen = true
+			expect(getOnBuyActivated()()).toBe(true)
+			shopWindowOpen = false
+		end)
+
+		it("SHOULD report the shop as opened when the hide-header flag is on and the unavailable shop opens", function()
+			loadRobuxWidget(true, true)
+			shopAvailable = false
+			activateMock.mockImplementationOnce(function()
+				shopWindowOpen = true
+			end)
+
+			expect(getOnBuyActivated()()).toBe(true)
+			expect(requestOpenToRobuxTabMock).toHaveBeenCalledTimes(1)
+		end)
+
+		it("SHOULD report the shop as not opened when the shop integration is unregistered", function()
+			loadRobuxWidget(true, true)
+			shopRegistered = false
+
+			expect(getOnBuyActivated()()).toBe(false)
+			expect(isWindowOpenMock).never.toHaveBeenCalled()
+		end)
+
+		it("SHOULD report the shop as not opened when activating leaves the window closed", function()
+			loadRobuxWidget(false, true)
+			shopAvailable = true
+			shopWindowOpen = false
+
+			expect(getOnBuyActivated()()).toBe(false)
+		end)
 	else
 		it("SHOULD not register the widget", function()
 			expect(registerMock).never.toHaveBeenCalled()

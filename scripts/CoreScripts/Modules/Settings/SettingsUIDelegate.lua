@@ -9,6 +9,7 @@ local PanelType = VrSpatialUi.Constants.PanelType
 local UIManager = VrSpatialUi.UIManager
 local Theme = require(script.Parent.Theme)
 local Create = require(CorePackages.Workspace.Packages.AppCommonLib).Create
+local InGameMenuConstants = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants.InGameMenu
 local UIBlox = require(CorePackages.Packages.UIBlox)
 local GetStyleTokens = require(RobloxGui.Modules.Chrome.ChromeShared.Utility.GetStyleTokens)
 
@@ -25,8 +26,8 @@ local FFlagSpatialUIFixGameInviteChatExclusive = game:DefineFastFlag("SpatialUIF
 type ThemeItem = UIBlox.ThemeItem
 
 local UI_CONFIG_DEFAULT = {
-	HUB_BAR_WIDTH = 800,
-	ASPECT_RATIO = 800 / 600,
+	HUB_BAR_WIDTH = InGameMenuConstants.HubBarWidth,
+	ASPECT_RATIO = InGameMenuConstants.HubBarWidth / InGameMenuConstants.PageMaxHeight,
 }
 
 local UI_CONFIG_VR = {

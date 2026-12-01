@@ -23,6 +23,15 @@ local function calculatePopoverBounds(
 	return popoverSize
 end
 
+-- Moves the rect by the smallest offset that places it inside the screen; a rect larger than the screen keeps its min edge on screen.
+local function clampRectToScreen(object: Rect, screen: Rect): Rect
+	local size = object.Max - object.Min
+	local x = math.max(screen.Min.X, math.min(object.Min.X, screen.Max.X - size.X))
+	local y = math.max(screen.Min.Y, math.min(object.Min.Y, screen.Max.Y - size.Y))
+	local min = Vector2.new(x, y)
+	return Rect.new(min, min + size)
+end
+
 local function isOnScreen(object: Rect, screen: Rect): boolean
 	if
 		object.Min.X > screen.Max.X
@@ -221,6 +230,7 @@ end
 return {
 	adjustForOnScreenKeyboard = adjustForOnScreenKeyboard,
 	isOnScreen = isOnScreen,
+	clampRectToScreen = clampRectToScreen,
 	calculateSide = calculateSide,
 	calculatePositions = calculatePositions,
 	calculatePopoverBounds = calculatePopoverBounds,

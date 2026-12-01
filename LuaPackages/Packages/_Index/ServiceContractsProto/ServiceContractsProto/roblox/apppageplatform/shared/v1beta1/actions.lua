@@ -129,6 +129,8 @@ type _Messages =
 		ViewCommunityAction_Params: _ViewCommunityAction_ParamsMessage,
 		OpenGroupPaneAction: _OpenGroupPaneActionMessage,
 		OpenGroupPaneAction_Params: _OpenGroupPaneAction_ParamsMessage,
+		OpenGameItemDetailsAction: _OpenGameItemDetailsActionMessage,
+		OpenGameItemDetailsAction_Params: _OpenGameItemDetailsAction_ParamsMessage,
 		ToggleGamePassVoteAction: _ToggleGamePassVoteActionMessage,
 		ToggleGamePassVoteAction_Params: _ToggleGamePassVoteAction_ParamsMessage,
 		RemoveGamePassFromInventoryAction: _RemoveGamePassFromInventoryActionMessage,
@@ -211,6 +213,8 @@ type _Messages =
 		SetGameTileNotInterestedAction_Params: _SetGameTileNotInterestedAction_ParamsMessage,
 		UndoGameTileNotInterestedAction: _UndoGameTileNotInterestedActionMessage,
 		UndoGameTileNotInterestedAction_Params: _UndoGameTileNotInterestedAction_ParamsMessage,
+		OpenGameNotInterestedFeedbackAction: _OpenGameNotInterestedFeedbackActionMessage,
+		OpenGameNotInterestedFeedbackAction_Params: _OpenGameNotInterestedFeedbackAction_ParamsMessage,
 		OpenWhyThisAdAction: _OpenWhyThisAdActionMessage,
 		OpenWhyThisAdAction_Params: _OpenWhyThisAdAction_ParamsMessage,
 		RequestPushNotificationPermissionAction: _RequestPushNotificationPermissionActionMessage,
@@ -278,6 +282,10 @@ type _Messages =
 		OpenAccountSettingsAction_Params: _OpenAccountSettingsAction_ParamsMessage,
 		ClaimEventItemAction: _ClaimEventItemActionMessage,
 		ClaimEventItemAction_Params: _ClaimEventItemAction_ParamsMessage,
+		OpenBuildChatWithPromptAction: _OpenBuildChatWithPromptActionMessage,
+		OpenBuildChatWithPromptAction_Params: _OpenBuildChatWithPromptAction_ParamsMessage,
+		OpenBuildInspirationSeeMoreAction: _OpenBuildInspirationSeeMoreActionMessage,
+		OpenBuildInspirationSeeMoreAction_Params: _OpenBuildInspirationSeeMoreAction_ParamsMessage,
 		Action: _ActionMessage,
 		ActionProp: _ActionPropMessage,
 		ActionProp_ConditionalOption: _ActionProp_ConditionalOptionMessage,
@@ -733,12 +741,14 @@ type _OpenSeeAllAction_ParamsFields = {
 	collection_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	game_set_target_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	collection_position: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	collection_name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 type _OpenSeeAllAction_ParamsPartialFields = {
 	collection_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	game_set_target_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	collection_position: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	collection_name: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 export type OpenSeeAllAction_Params = typeof(setmetatable(
@@ -3564,10 +3574,12 @@ type _RefreshSearchResultsGuidedPillAction_ParamsImpl = {
 
 type _RefreshSearchResultsGuidedPillAction_ParamsFields = {
 	selected_option: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	suggestions: _roblox_apppageplatform_shared_v1beta1_prop_types.ArrayOfStructProp?,
 }
 
 type _RefreshSearchResultsGuidedPillAction_ParamsPartialFields = {
 	selected_option: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	suggestions: _roblox_apppageplatform_shared_v1beta1_prop_types.ArrayOfStructProp?,
 }
 
 export type RefreshSearchResultsGuidedPillAction_Params = typeof(setmetatable(
@@ -3733,6 +3745,66 @@ export type OpenGroupPaneAction_Params = typeof(setmetatable(
 type _OpenGroupPaneAction_ParamsMessage = proto.Message<
 	OpenGroupPaneAction_Params,
 	_OpenGroupPaneAction_ParamsPartialFields
+>
+
+type _OpenGameItemDetailsActionImpl = {
+	__index: _OpenGameItemDetailsActionImpl,
+	new: (fields: _OpenGameItemDetailsActionPartialFields?) -> OpenGameItemDetailsAction,
+	encode: (self: OpenGameItemDetailsAction) -> buffer,
+	decode: (input: buffer) -> OpenGameItemDetailsAction,
+	jsonEncode: (self: OpenGameItemDetailsAction) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenGameItemDetailsAction,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenGameItemDetailsActionFields = {
+	action_type: ActionType,
+	action_params: OpenGameItemDetailsAction_Params?,
+}
+
+type _OpenGameItemDetailsActionPartialFields = {
+	action_type: ActionType?,
+	action_params: OpenGameItemDetailsAction_Params?,
+}
+
+export type OpenGameItemDetailsAction = typeof(setmetatable(
+	{} :: _OpenGameItemDetailsActionFields,
+	{} :: _OpenGameItemDetailsActionImpl
+))
+type _OpenGameItemDetailsActionMessage = proto.Message<
+	OpenGameItemDetailsAction,
+	_OpenGameItemDetailsActionPartialFields
+>
+
+type _OpenGameItemDetailsAction_ParamsImpl = {
+	__index: _OpenGameItemDetailsAction_ParamsImpl,
+	new: (fields: _OpenGameItemDetailsAction_ParamsPartialFields?) -> OpenGameItemDetailsAction_Params,
+	encode: (self: OpenGameItemDetailsAction_Params) -> buffer,
+	decode: (input: buffer) -> OpenGameItemDetailsAction_Params,
+	jsonEncode: (self: OpenGameItemDetailsAction_Params) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenGameItemDetailsAction_Params,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenGameItemDetailsAction_ParamsFields = {
+	item_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	item_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _OpenGameItemDetailsAction_ParamsPartialFields = {
+	item_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	item_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type OpenGameItemDetailsAction_Params = typeof(setmetatable(
+	{} :: _OpenGameItemDetailsAction_ParamsFields,
+	{} :: _OpenGameItemDetailsAction_ParamsImpl
+))
+type _OpenGameItemDetailsAction_ParamsMessage = proto.Message<
+	OpenGameItemDetailsAction_Params,
+	_OpenGameItemDetailsAction_ParamsPartialFields
 >
 
 type _ToggleGamePassVoteActionImpl = {
@@ -6216,6 +6288,66 @@ type _UndoGameTileNotInterestedAction_ParamsMessage = proto.Message<
 	_UndoGameTileNotInterestedAction_ParamsPartialFields
 >
 
+type _OpenGameNotInterestedFeedbackActionImpl = {
+	__index: _OpenGameNotInterestedFeedbackActionImpl,
+	new: (fields: _OpenGameNotInterestedFeedbackActionPartialFields?) -> OpenGameNotInterestedFeedbackAction,
+	encode: (self: OpenGameNotInterestedFeedbackAction) -> buffer,
+	decode: (input: buffer) -> OpenGameNotInterestedFeedbackAction,
+	jsonEncode: (self: OpenGameNotInterestedFeedbackAction) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenGameNotInterestedFeedbackAction,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenGameNotInterestedFeedbackActionFields = {
+	action_type: ActionType,
+	action_params: OpenGameNotInterestedFeedbackAction_Params?,
+}
+
+type _OpenGameNotInterestedFeedbackActionPartialFields = {
+	action_type: ActionType?,
+	action_params: OpenGameNotInterestedFeedbackAction_Params?,
+}
+
+export type OpenGameNotInterestedFeedbackAction = typeof(setmetatable(
+	{} :: _OpenGameNotInterestedFeedbackActionFields,
+	{} :: _OpenGameNotInterestedFeedbackActionImpl
+))
+type _OpenGameNotInterestedFeedbackActionMessage = proto.Message<
+	OpenGameNotInterestedFeedbackAction,
+	_OpenGameNotInterestedFeedbackActionPartialFields
+>
+
+type _OpenGameNotInterestedFeedbackAction_ParamsImpl = {
+	__index: _OpenGameNotInterestedFeedbackAction_ParamsImpl,
+	new: (
+		fields: _OpenGameNotInterestedFeedbackAction_ParamsPartialFields?
+	) -> OpenGameNotInterestedFeedbackAction_Params,
+	encode: (self: OpenGameNotInterestedFeedbackAction_Params) -> buffer,
+	decode: (input: buffer) -> OpenGameNotInterestedFeedbackAction_Params,
+	jsonEncode: (self: OpenGameNotInterestedFeedbackAction_Params) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenGameNotInterestedFeedbackAction_Params,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenGameNotInterestedFeedbackAction_ParamsFields = {
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	collection_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _OpenGameNotInterestedFeedbackAction_ParamsPartialFields = {
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	collection_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type OpenGameNotInterestedFeedbackAction_Params = typeof(setmetatable(
+	{} :: _OpenGameNotInterestedFeedbackAction_ParamsFields,
+	{} :: _OpenGameNotInterestedFeedbackAction_ParamsImpl
+))
+type _OpenGameNotInterestedFeedbackAction_ParamsMessage = proto.Message<
+	OpenGameNotInterestedFeedbackAction_Params,
+	_OpenGameNotInterestedFeedbackAction_ParamsPartialFields
+>
+
 type _OpenWhyThisAdActionImpl = {
 	__index: _OpenWhyThisAdActionImpl,
 	new: (fields: _OpenWhyThisAdActionPartialFields?) -> OpenWhyThisAdAction,
@@ -7360,10 +7492,14 @@ type _UnsaveUserLibraryItemAction_ParamsImpl = {
 
 type _UnsaveUserLibraryItemAction_ParamsFields = {
 	saved_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	target_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	target_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 type _UnsaveUserLibraryItemAction_ParamsPartialFields = {
 	saved_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	target_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	target_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 export type UnsaveUserLibraryItemAction_Params = typeof(setmetatable(
@@ -8180,6 +8316,118 @@ type _ClaimEventItemAction_ParamsMessage = proto.Message<
 	_ClaimEventItemAction_ParamsPartialFields
 >
 
+type _OpenBuildChatWithPromptActionImpl = {
+	__index: _OpenBuildChatWithPromptActionImpl,
+	new: (fields: _OpenBuildChatWithPromptActionPartialFields?) -> OpenBuildChatWithPromptAction,
+	encode: (self: OpenBuildChatWithPromptAction) -> buffer,
+	decode: (input: buffer) -> OpenBuildChatWithPromptAction,
+	jsonEncode: (self: OpenBuildChatWithPromptAction) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenBuildChatWithPromptAction,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenBuildChatWithPromptActionFields = {
+	action_type: ActionType,
+	action_params: OpenBuildChatWithPromptAction_Params?,
+}
+
+type _OpenBuildChatWithPromptActionPartialFields = {
+	action_type: ActionType?,
+	action_params: OpenBuildChatWithPromptAction_Params?,
+}
+
+export type OpenBuildChatWithPromptAction = typeof(setmetatable(
+	{} :: _OpenBuildChatWithPromptActionFields,
+	{} :: _OpenBuildChatWithPromptActionImpl
+))
+type _OpenBuildChatWithPromptActionMessage = proto.Message<
+	OpenBuildChatWithPromptAction,
+	_OpenBuildChatWithPromptActionPartialFields
+>
+
+type _OpenBuildChatWithPromptAction_ParamsImpl = {
+	__index: _OpenBuildChatWithPromptAction_ParamsImpl,
+	new: (fields: _OpenBuildChatWithPromptAction_ParamsPartialFields?) -> OpenBuildChatWithPromptAction_Params,
+	encode: (self: OpenBuildChatWithPromptAction_Params) -> buffer,
+	decode: (input: buffer) -> OpenBuildChatWithPromptAction_Params,
+	jsonEncode: (self: OpenBuildChatWithPromptAction_Params) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenBuildChatWithPromptAction_Params,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenBuildChatWithPromptAction_ParamsFields = {
+	prompt: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _OpenBuildChatWithPromptAction_ParamsPartialFields = {
+	prompt: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type OpenBuildChatWithPromptAction_Params = typeof(setmetatable(
+	{} :: _OpenBuildChatWithPromptAction_ParamsFields,
+	{} :: _OpenBuildChatWithPromptAction_ParamsImpl
+))
+type _OpenBuildChatWithPromptAction_ParamsMessage = proto.Message<
+	OpenBuildChatWithPromptAction_Params,
+	_OpenBuildChatWithPromptAction_ParamsPartialFields
+>
+
+type _OpenBuildInspirationSeeMoreActionImpl = {
+	__index: _OpenBuildInspirationSeeMoreActionImpl,
+	new: (fields: _OpenBuildInspirationSeeMoreActionPartialFields?) -> OpenBuildInspirationSeeMoreAction,
+	encode: (self: OpenBuildInspirationSeeMoreAction) -> buffer,
+	decode: (input: buffer) -> OpenBuildInspirationSeeMoreAction,
+	jsonEncode: (self: OpenBuildInspirationSeeMoreAction) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenBuildInspirationSeeMoreAction,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenBuildInspirationSeeMoreActionFields = {
+	action_type: ActionType,
+	action_params: OpenBuildInspirationSeeMoreAction_Params?,
+}
+
+type _OpenBuildInspirationSeeMoreActionPartialFields = {
+	action_type: ActionType?,
+	action_params: OpenBuildInspirationSeeMoreAction_Params?,
+}
+
+export type OpenBuildInspirationSeeMoreAction = typeof(setmetatable(
+	{} :: _OpenBuildInspirationSeeMoreActionFields,
+	{} :: _OpenBuildInspirationSeeMoreActionImpl
+))
+type _OpenBuildInspirationSeeMoreActionMessage = proto.Message<
+	OpenBuildInspirationSeeMoreAction,
+	_OpenBuildInspirationSeeMoreActionPartialFields
+>
+
+type _OpenBuildInspirationSeeMoreAction_ParamsImpl = {
+	__index: _OpenBuildInspirationSeeMoreAction_ParamsImpl,
+	new: (fields: _OpenBuildInspirationSeeMoreAction_ParamsPartialFields?) -> OpenBuildInspirationSeeMoreAction_Params,
+	encode: (self: OpenBuildInspirationSeeMoreAction_Params) -> buffer,
+	decode: (input: buffer) -> OpenBuildInspirationSeeMoreAction_Params,
+	jsonEncode: (self: OpenBuildInspirationSeeMoreAction_Params) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> OpenBuildInspirationSeeMoreAction_Params,
+	descriptor: proto.Descriptor,
+}
+
+type _OpenBuildInspirationSeeMoreAction_ParamsFields = {
+	sort: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _OpenBuildInspirationSeeMoreAction_ParamsPartialFields = {
+	sort: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type OpenBuildInspirationSeeMoreAction_Params = typeof(setmetatable(
+	{} :: _OpenBuildInspirationSeeMoreAction_ParamsFields,
+	{} :: _OpenBuildInspirationSeeMoreAction_ParamsImpl
+))
+type _OpenBuildInspirationSeeMoreAction_ParamsMessage = proto.Message<
+	OpenBuildInspirationSeeMoreAction_Params,
+	_OpenBuildInspirationSeeMoreAction_ParamsPartialFields
+>
+
 type _ActionImpl = {
 	__index: _ActionImpl,
 	new: (fields: _ActionPartialFields?) -> Action,
@@ -8323,7 +8571,11 @@ type _ActionFields = {
 		| { type: "remove_game_pass_from_inventory_action", value: RemoveGamePassFromInventoryAction }
 		| { type: "open_account_settings_action", value: OpenAccountSettingsAction }
 		| { type: "refresh_search_results_guided_pill_action", value: RefreshSearchResultsGuidedPillAction }
+		| { type: "open_game_not_interested_feedback_action", value: OpenGameNotInterestedFeedbackAction }
 		| { type: "claim_event_item_action", value: ClaimEventItemAction }
+		| { type: "open_build_chat_with_prompt_action", value: OpenBuildChatWithPromptAction }
+		| { type: "open_build_inspiration_see_more_action", value: OpenBuildInspirationSeeMoreAction }
+		| { type: "open_game_item_details_action", value: OpenGameItemDetailsAction }
 	)?,
 	telemetry_handler: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	accessibility_label: _roblox_apppageplatform_shared_v1beta1_prop_types.StringFormat?,
@@ -8464,7 +8716,11 @@ type _ActionPartialFields = {
 		| { type: "remove_game_pass_from_inventory_action", value: RemoveGamePassFromInventoryAction }
 		| { type: "open_account_settings_action", value: OpenAccountSettingsAction }
 		| { type: "refresh_search_results_guided_pill_action", value: RefreshSearchResultsGuidedPillAction }
+		| { type: "open_game_not_interested_feedback_action", value: OpenGameNotInterestedFeedbackAction }
 		| { type: "claim_event_item_action", value: ClaimEventItemAction }
+		| { type: "open_build_chat_with_prompt_action", value: OpenBuildChatWithPromptAction }
+		| { type: "open_build_inspiration_see_more_action", value: OpenBuildInspirationSeeMoreAction }
+		| { type: "open_game_item_details_action", value: OpenGameItemDetailsAction }
 	)?,
 	telemetry_handler: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	accessibility_label: _roblox_apppageplatform_shared_v1beta1_prop_types.StringFormat?,
@@ -8859,7 +9115,11 @@ export type ActionType =
 	| "ACTION_TYPE_REMOVE_GAME_PASS_FROM_INVENTORY"
 	| "ACTION_TYPE_OPEN_ACCOUNT_SETTINGS"
 	| "ACTION_TYPE_REFRESH_SEARCH_RESULTS_GUIDED_PILL"
+	| "ACTION_TYPE_OPEN_GAME_NOT_INTERESTED_FEEDBACK"
 	| "ACTION_TYPE_CLAIM_EVENT_ITEM"
+	| "ACTION_TYPE_OPEN_BUILD_CHAT_WITH_PROMPT"
+	| "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE"
+	| "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS"
 	| number -- Unknown
 
 do
@@ -11229,6 +11489,7 @@ do
 			collection_position = if data == nil or data.collection_position == nil
 				then nil
 				else data.collection_position,
+			collection_name = if data == nil or data.collection_name == nil then nil else data.collection_name,
 		}, _OpenSeeAllAction_ParamsImpl :: _OpenSeeAllAction_ParamsImpl)
 	end
 
@@ -11251,6 +11512,12 @@ do
 		if self.collection_position ~= nil then
 			local encoded = self.collection_position:encode()
 			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.collection_name ~= nil then
+			local encoded = self.collection_name:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -11288,6 +11555,11 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.collection_position =
 						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.collection_name = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
 				end
 
@@ -11328,6 +11600,10 @@ do
 			output.collectionPosition = self.collection_position:jsonEncode()
 		end
 
+		if self.collection_name ~= nil then
+			output.collectionName = self.collection_name:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -11362,6 +11638,16 @@ do
 		if input.collectionPosition ~= nil then
 			self.collection_position =
 				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.collectionPosition)
+		end
+
+		if input.collection_name ~= nil then
+			self.collection_name =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.collection_name)
+		end
+
+		if input.collectionName ~= nil then
+			self.collection_name =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.collectionName)
 		end
 
 		return self
@@ -25831,6 +26117,7 @@ do
 	): RefreshSearchResultsGuidedPillAction_Params
 		return setmetatable({
 			selected_option = if data == nil or data.selected_option == nil then nil else data.selected_option,
+			suggestions = if data == nil or data.suggestions == nil then nil else data.suggestions,
 		}, _RefreshSearchResultsGuidedPillAction_ParamsImpl :: _RefreshSearchResultsGuidedPillAction_ParamsImpl)
 	end
 
@@ -25843,6 +26130,12 @@ do
 		if self.selected_option ~= nil then
 			local encoded = self.selected_option:encode()
 			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.suggestions ~= nil then
+			local encoded = self.suggestions:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -25871,6 +26164,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.selected_option = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.suggestions = _roblox_apppageplatform_shared_v1beta1_prop_types.ArrayOfStructProp.decode(value)
 					continue
 				end
 
@@ -25905,6 +26203,10 @@ do
 			output.selectedOption = self.selected_option:jsonEncode()
 		end
 
+		if self.suggestions ~= nil then
+			output.suggestions = self.suggestions:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -25921,6 +26223,11 @@ do
 		if input.selectedOption ~= nil then
 			self.selected_option =
 				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.selectedOption)
+		end
+
+		if input.suggestions ~= nil then
+			self.suggestions =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.ArrayOfStructProp.jsonDecode(input.suggestions)
 		end
 
 		return self
@@ -26755,6 +27062,308 @@ do
 	messages.OpenGroupPaneAction_Params = _OpenGroupPaneAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.OpenGroupPaneAction_Params)
+end
+
+do
+	local _OpenGameItemDetailsActionImpl = {}
+	_OpenGameItemDetailsActionImpl.__index = _OpenGameItemDetailsActionImpl
+
+	function _OpenGameItemDetailsActionImpl.new(
+		data: _OpenGameItemDetailsActionPartialFields?
+	): OpenGameItemDetailsAction
+		return setmetatable({
+			action_type = if data == nil or data.action_type == nil
+				then assert(messages.ActionType.fromNumber(0), "Enum has no 0 default")
+				else data.action_type,
+			action_params = if data == nil or data.action_params == nil then nil else data.action_params,
+		}, _OpenGameItemDetailsActionImpl :: _OpenGameItemDetailsActionImpl)
+	end
+
+	function _OpenGameItemDetailsActionImpl.encode(self: OpenGameItemDetailsAction): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, messages.ActionType.toNumber(self.action_type :: any))
+		end
+
+		if self.action_params ~= nil then
+			local encoded = self.action_params:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenGameItemDetailsActionImpl.decode(input: buffer): OpenGameItemDetailsAction
+		local self = _OpenGameItemDetailsActionImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 1 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.action_type = (messages.ActionType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.action_params = messages.OpenGameItemDetailsAction_Params.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenGameItemDetailsActionImpl.jsonEncode(self: OpenGameItemDetailsAction): any
+		local output = {}
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output.actionType = if typeof(self.action_type) == "number"
+				then self.action_type
+				else messages.ActionType.toNumber(self.action_type :: any)
+		end
+
+		if self.action_params ~= nil then
+			output.actionParams = self.action_params:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenGameItemDetailsActionImpl.jsonDecode(input: { [string]: any }): OpenGameItemDetailsAction
+		local self = _OpenGameItemDetailsActionImpl.new()
+
+		if input.action_type ~= nil then
+			self.action_type = if typeof(input.action_type) == "number"
+				then (messages.ActionType.fromNumber(input.action_type) or input.action_type)
+				else (messages.ActionType.fromName(input.action_type) or input.action_type)
+		end
+
+		if input.actionType ~= nil then
+			self.action_type = if typeof(input.actionType) == "number"
+				then (messages.ActionType.fromNumber(input.actionType) or input.actionType)
+				else (messages.ActionType.fromName(input.actionType) or input.actionType)
+		end
+
+		if input.action_params ~= nil then
+			self.action_params = messages.OpenGameItemDetailsAction_Params.jsonDecode(input.action_params)
+		end
+
+		if input.actionParams ~= nil then
+			self.action_params = messages.OpenGameItemDetailsAction_Params.jsonDecode(input.actionParams)
+		end
+
+		return self
+	end
+
+	_OpenGameItemDetailsActionImpl.descriptor = {
+		name = "OpenGameItemDetailsAction",
+		fullName = "roblox.apppageplatform.shared.v1beta1.OpenGameItemDetailsAction",
+	}
+
+	messages.OpenGameItemDetailsAction = _OpenGameItemDetailsActionImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenGameItemDetailsAction)
+end
+
+do
+	local _OpenGameItemDetailsAction_ParamsImpl = {}
+	_OpenGameItemDetailsAction_ParamsImpl.__index = _OpenGameItemDetailsAction_ParamsImpl
+
+	function _OpenGameItemDetailsAction_ParamsImpl.new(
+		data: _OpenGameItemDetailsAction_ParamsPartialFields?
+	): OpenGameItemDetailsAction_Params
+		return setmetatable({
+			item_id = if data == nil or data.item_id == nil then nil else data.item_id,
+			item_type = if data == nil or data.item_type == nil then nil else data.item_type,
+			universe_id = if data == nil or data.universe_id == nil then nil else data.universe_id,
+		}, _OpenGameItemDetailsAction_ParamsImpl :: _OpenGameItemDetailsAction_ParamsImpl)
+	end
+
+	function _OpenGameItemDetailsAction_ParamsImpl.encode(self: OpenGameItemDetailsAction_Params): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.item_id ~= nil then
+			local encoded = self.item_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.item_type ~= nil then
+			local encoded = self.item_type:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.universe_id ~= nil then
+			local encoded = self.universe_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenGameItemDetailsAction_ParamsImpl.decode(input: buffer): OpenGameItemDetailsAction_Params
+		local self = _OpenGameItemDetailsAction_ParamsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.item_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.item_type = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenGameItemDetailsAction_ParamsImpl.jsonEncode(self: OpenGameItemDetailsAction_Params): any
+		local output = {}
+
+		if self.item_id ~= nil then
+			output.itemId = self.item_id:jsonEncode()
+		end
+
+		if self.item_type ~= nil then
+			output.itemType = self.item_type:jsonEncode()
+		end
+
+		if self.universe_id ~= nil then
+			output.universeId = self.universe_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenGameItemDetailsAction_ParamsImpl.jsonDecode(
+		input: { [string]: any }
+	): OpenGameItemDetailsAction_Params
+		local self = _OpenGameItemDetailsAction_ParamsImpl.new()
+
+		if input.item_id ~= nil then
+			self.item_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.item_id)
+		end
+
+		if input.itemId ~= nil then
+			self.item_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.itemId)
+		end
+
+		if input.item_type ~= nil then
+			self.item_type = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.item_type)
+		end
+
+		if input.itemType ~= nil then
+			self.item_type = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.itemType)
+		end
+
+		if input.universe_id ~= nil then
+			self.universe_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universe_id)
+		end
+
+		if input.universeId ~= nil then
+			self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universeId)
+		end
+
+		return self
+	end
+
+	_OpenGameItemDetailsAction_ParamsImpl.descriptor = {
+		name = "OpenGameItemDetailsAction_Params",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Params",
+	}
+
+	messages.OpenGameItemDetailsAction_Params = _OpenGameItemDetailsAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenGameItemDetailsAction_Params)
 end
 
 do
@@ -39572,6 +40181,294 @@ do
 end
 
 do
+	local _OpenGameNotInterestedFeedbackActionImpl = {}
+	_OpenGameNotInterestedFeedbackActionImpl.__index = _OpenGameNotInterestedFeedbackActionImpl
+
+	function _OpenGameNotInterestedFeedbackActionImpl.new(
+		data: _OpenGameNotInterestedFeedbackActionPartialFields?
+	): OpenGameNotInterestedFeedbackAction
+		return setmetatable({
+			action_type = if data == nil or data.action_type == nil
+				then assert(messages.ActionType.fromNumber(0), "Enum has no 0 default")
+				else data.action_type,
+			action_params = if data == nil or data.action_params == nil then nil else data.action_params,
+		}, _OpenGameNotInterestedFeedbackActionImpl :: _OpenGameNotInterestedFeedbackActionImpl)
+	end
+
+	function _OpenGameNotInterestedFeedbackActionImpl.encode(self: OpenGameNotInterestedFeedbackAction): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, messages.ActionType.toNumber(self.action_type :: any))
+		end
+
+		if self.action_params ~= nil then
+			local encoded = self.action_params:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenGameNotInterestedFeedbackActionImpl.decode(input: buffer): OpenGameNotInterestedFeedbackAction
+		local self = _OpenGameNotInterestedFeedbackActionImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 1 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.action_type = (messages.ActionType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.action_params = messages.OpenGameNotInterestedFeedbackAction_Params.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenGameNotInterestedFeedbackActionImpl.jsonEncode(self: OpenGameNotInterestedFeedbackAction): any
+		local output = {}
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output.actionType = if typeof(self.action_type) == "number"
+				then self.action_type
+				else messages.ActionType.toNumber(self.action_type :: any)
+		end
+
+		if self.action_params ~= nil then
+			output.actionParams = self.action_params:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenGameNotInterestedFeedbackActionImpl.jsonDecode(
+		input: { [string]: any }
+	): OpenGameNotInterestedFeedbackAction
+		local self = _OpenGameNotInterestedFeedbackActionImpl.new()
+
+		if input.action_type ~= nil then
+			self.action_type = if typeof(input.action_type) == "number"
+				then (messages.ActionType.fromNumber(input.action_type) or input.action_type)
+				else (messages.ActionType.fromName(input.action_type) or input.action_type)
+		end
+
+		if input.actionType ~= nil then
+			self.action_type = if typeof(input.actionType) == "number"
+				then (messages.ActionType.fromNumber(input.actionType) or input.actionType)
+				else (messages.ActionType.fromName(input.actionType) or input.actionType)
+		end
+
+		if input.action_params ~= nil then
+			self.action_params = messages.OpenGameNotInterestedFeedbackAction_Params.jsonDecode(input.action_params)
+		end
+
+		if input.actionParams ~= nil then
+			self.action_params = messages.OpenGameNotInterestedFeedbackAction_Params.jsonDecode(input.actionParams)
+		end
+
+		return self
+	end
+
+	_OpenGameNotInterestedFeedbackActionImpl.descriptor = {
+		name = "OpenGameNotInterestedFeedbackAction",
+		fullName = "roblox.apppageplatform.shared.v1beta1.OpenGameNotInterestedFeedbackAction",
+	}
+
+	messages.OpenGameNotInterestedFeedbackAction = _OpenGameNotInterestedFeedbackActionImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenGameNotInterestedFeedbackAction)
+end
+
+do
+	local _OpenGameNotInterestedFeedbackAction_ParamsImpl = {}
+	_OpenGameNotInterestedFeedbackAction_ParamsImpl.__index = _OpenGameNotInterestedFeedbackAction_ParamsImpl
+
+	function _OpenGameNotInterestedFeedbackAction_ParamsImpl.new(
+		data: _OpenGameNotInterestedFeedbackAction_ParamsPartialFields?
+	): OpenGameNotInterestedFeedbackAction_Params
+		return setmetatable({
+			universe_id = if data == nil or data.universe_id == nil then nil else data.universe_id,
+			collection_id = if data == nil or data.collection_id == nil then nil else data.collection_id,
+		}, _OpenGameNotInterestedFeedbackAction_ParamsImpl :: _OpenGameNotInterestedFeedbackAction_ParamsImpl)
+	end
+
+	function _OpenGameNotInterestedFeedbackAction_ParamsImpl.encode(
+		self: OpenGameNotInterestedFeedbackAction_Params
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.universe_id ~= nil then
+			local encoded = self.universe_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.collection_id ~= nil then
+			local encoded = self.collection_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenGameNotInterestedFeedbackAction_ParamsImpl.decode(
+		input: buffer
+	): OpenGameNotInterestedFeedbackAction_Params
+		local self = _OpenGameNotInterestedFeedbackAction_ParamsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.collection_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenGameNotInterestedFeedbackAction_ParamsImpl.jsonEncode(
+		self: OpenGameNotInterestedFeedbackAction_Params
+	): any
+		local output = {}
+
+		if self.universe_id ~= nil then
+			output.universeId = self.universe_id:jsonEncode()
+		end
+
+		if self.collection_id ~= nil then
+			output.collectionId = self.collection_id:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenGameNotInterestedFeedbackAction_ParamsImpl.jsonDecode(
+		input: { [string]: any }
+	): OpenGameNotInterestedFeedbackAction_Params
+		local self = _OpenGameNotInterestedFeedbackAction_ParamsImpl.new()
+
+		if input.universe_id ~= nil then
+			self.universe_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universe_id)
+		end
+
+		if input.universeId ~= nil then
+			self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universeId)
+		end
+
+		if input.collection_id ~= nil then
+			self.collection_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.collection_id)
+		end
+
+		if input.collectionId ~= nil then
+			self.collection_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.collectionId)
+		end
+
+		return self
+	end
+
+	_OpenGameNotInterestedFeedbackAction_ParamsImpl.descriptor = {
+		name = "OpenGameNotInterestedFeedbackAction_Params",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Params",
+	}
+
+	messages.OpenGameNotInterestedFeedbackAction_Params = _OpenGameNotInterestedFeedbackAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenGameNotInterestedFeedbackAction_Params)
+end
+
+do
 	local _OpenWhyThisAdActionImpl = {}
 	_OpenWhyThisAdActionImpl.__index = _OpenWhyThisAdActionImpl
 
@@ -45307,6 +46204,8 @@ do
 	): UnsaveUserLibraryItemAction_Params
 		return setmetatable({
 			saved_id = if data == nil or data.saved_id == nil then nil else data.saved_id,
+			target_type = if data == nil or data.target_type == nil then nil else data.target_type,
+			target_id = if data == nil or data.target_id == nil then nil else data.target_id,
 		}, _UnsaveUserLibraryItemAction_ParamsImpl :: _UnsaveUserLibraryItemAction_ParamsImpl)
 	end
 
@@ -45317,6 +46216,18 @@ do
 		if self.saved_id ~= nil then
 			local encoded = self.saved_id:encode()
 			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.target_type ~= nil then
+			local encoded = self.target_type:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.target_id ~= nil then
+			local encoded = self.target_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -45343,6 +46254,16 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.saved_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.target_type = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.target_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
 				end
 
@@ -45375,6 +46296,14 @@ do
 			output.savedId = self.saved_id:jsonEncode()
 		end
 
+		if self.target_type ~= nil then
+			output.targetType = self.target_type:jsonEncode()
+		end
+
+		if self.target_id ~= nil then
+			output.targetId = self.target_id:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -45389,6 +46318,23 @@ do
 
 		if input.savedId ~= nil then
 			self.saved_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.savedId)
+		end
+
+		if input.target_type ~= nil then
+			self.target_type =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.target_type)
+		end
+
+		if input.targetType ~= nil then
+			self.target_type = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.targetType)
+		end
+
+		if input.target_id ~= nil then
+			self.target_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.target_id)
+		end
+
+		if input.targetId ~= nil then
+			self.target_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.targetId)
 		end
 
 		return self
@@ -49365,6 +50311,512 @@ do
 end
 
 do
+	local _OpenBuildChatWithPromptActionImpl = {}
+	_OpenBuildChatWithPromptActionImpl.__index = _OpenBuildChatWithPromptActionImpl
+
+	function _OpenBuildChatWithPromptActionImpl.new(
+		data: _OpenBuildChatWithPromptActionPartialFields?
+	): OpenBuildChatWithPromptAction
+		return setmetatable({
+			action_type = if data == nil or data.action_type == nil
+				then assert(messages.ActionType.fromNumber(0), "Enum has no 0 default")
+				else data.action_type,
+			action_params = if data == nil or data.action_params == nil then nil else data.action_params,
+		}, _OpenBuildChatWithPromptActionImpl :: _OpenBuildChatWithPromptActionImpl)
+	end
+
+	function _OpenBuildChatWithPromptActionImpl.encode(self: OpenBuildChatWithPromptAction): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, messages.ActionType.toNumber(self.action_type :: any))
+		end
+
+		if self.action_params ~= nil then
+			local encoded = self.action_params:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenBuildChatWithPromptActionImpl.decode(input: buffer): OpenBuildChatWithPromptAction
+		local self = _OpenBuildChatWithPromptActionImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 1 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.action_type = (messages.ActionType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.action_params = messages.OpenBuildChatWithPromptAction_Params.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenBuildChatWithPromptActionImpl.jsonEncode(self: OpenBuildChatWithPromptAction): any
+		local output = {}
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output.actionType = if typeof(self.action_type) == "number"
+				then self.action_type
+				else messages.ActionType.toNumber(self.action_type :: any)
+		end
+
+		if self.action_params ~= nil then
+			output.actionParams = self.action_params:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenBuildChatWithPromptActionImpl.jsonDecode(input: { [string]: any }): OpenBuildChatWithPromptAction
+		local self = _OpenBuildChatWithPromptActionImpl.new()
+
+		if input.action_type ~= nil then
+			self.action_type = if typeof(input.action_type) == "number"
+				then (messages.ActionType.fromNumber(input.action_type) or input.action_type)
+				else (messages.ActionType.fromName(input.action_type) or input.action_type)
+		end
+
+		if input.actionType ~= nil then
+			self.action_type = if typeof(input.actionType) == "number"
+				then (messages.ActionType.fromNumber(input.actionType) or input.actionType)
+				else (messages.ActionType.fromName(input.actionType) or input.actionType)
+		end
+
+		if input.action_params ~= nil then
+			self.action_params = messages.OpenBuildChatWithPromptAction_Params.jsonDecode(input.action_params)
+		end
+
+		if input.actionParams ~= nil then
+			self.action_params = messages.OpenBuildChatWithPromptAction_Params.jsonDecode(input.actionParams)
+		end
+
+		return self
+	end
+
+	_OpenBuildChatWithPromptActionImpl.descriptor = {
+		name = "OpenBuildChatWithPromptAction",
+		fullName = "roblox.apppageplatform.shared.v1beta1.OpenBuildChatWithPromptAction",
+	}
+
+	messages.OpenBuildChatWithPromptAction = _OpenBuildChatWithPromptActionImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenBuildChatWithPromptAction)
+end
+
+do
+	local _OpenBuildChatWithPromptAction_ParamsImpl = {}
+	_OpenBuildChatWithPromptAction_ParamsImpl.__index = _OpenBuildChatWithPromptAction_ParamsImpl
+
+	function _OpenBuildChatWithPromptAction_ParamsImpl.new(
+		data: _OpenBuildChatWithPromptAction_ParamsPartialFields?
+	): OpenBuildChatWithPromptAction_Params
+		return setmetatable({
+			prompt = if data == nil or data.prompt == nil then nil else data.prompt,
+		}, _OpenBuildChatWithPromptAction_ParamsImpl :: _OpenBuildChatWithPromptAction_ParamsImpl)
+	end
+
+	function _OpenBuildChatWithPromptAction_ParamsImpl.encode(self: OpenBuildChatWithPromptAction_Params): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.prompt ~= nil then
+			local encoded = self.prompt:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenBuildChatWithPromptAction_ParamsImpl.decode(input: buffer): OpenBuildChatWithPromptAction_Params
+		local self = _OpenBuildChatWithPromptAction_ParamsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.prompt = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenBuildChatWithPromptAction_ParamsImpl.jsonEncode(self: OpenBuildChatWithPromptAction_Params): any
+		local output = {}
+
+		if self.prompt ~= nil then
+			output.prompt = self.prompt:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenBuildChatWithPromptAction_ParamsImpl.jsonDecode(
+		input: { [string]: any }
+	): OpenBuildChatWithPromptAction_Params
+		local self = _OpenBuildChatWithPromptAction_ParamsImpl.new()
+
+		if input.prompt ~= nil then
+			self.prompt = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.prompt)
+		end
+
+		return self
+	end
+
+	_OpenBuildChatWithPromptAction_ParamsImpl.descriptor = {
+		name = "OpenBuildChatWithPromptAction_Params",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Params",
+	}
+
+	messages.OpenBuildChatWithPromptAction_Params = _OpenBuildChatWithPromptAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenBuildChatWithPromptAction_Params)
+end
+
+do
+	local _OpenBuildInspirationSeeMoreActionImpl = {}
+	_OpenBuildInspirationSeeMoreActionImpl.__index = _OpenBuildInspirationSeeMoreActionImpl
+
+	function _OpenBuildInspirationSeeMoreActionImpl.new(
+		data: _OpenBuildInspirationSeeMoreActionPartialFields?
+	): OpenBuildInspirationSeeMoreAction
+		return setmetatable({
+			action_type = if data == nil or data.action_type == nil
+				then assert(messages.ActionType.fromNumber(0), "Enum has no 0 default")
+				else data.action_type,
+			action_params = if data == nil or data.action_params == nil then nil else data.action_params,
+		}, _OpenBuildInspirationSeeMoreActionImpl :: _OpenBuildInspirationSeeMoreActionImpl)
+	end
+
+	function _OpenBuildInspirationSeeMoreActionImpl.encode(self: OpenBuildInspirationSeeMoreAction): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, messages.ActionType.toNumber(self.action_type :: any))
+		end
+
+		if self.action_params ~= nil then
+			local encoded = self.action_params:encode()
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenBuildInspirationSeeMoreActionImpl.decode(input: buffer): OpenBuildInspirationSeeMoreAction
+		local self = _OpenBuildInspirationSeeMoreActionImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 1 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.action_type = (messages.ActionType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.action_params = messages.OpenBuildInspirationSeeMoreAction_Params.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenBuildInspirationSeeMoreActionImpl.jsonEncode(self: OpenBuildInspirationSeeMoreAction): any
+		local output = {}
+
+		if
+			self.action_type ~= nil
+			and (
+				self.action_type ~= nil and self.action_type ~= 0
+				or self.action_type ~= messages.ActionType.fromNumber(0)
+			)
+		then
+			output.actionType = if typeof(self.action_type) == "number"
+				then self.action_type
+				else messages.ActionType.toNumber(self.action_type :: any)
+		end
+
+		if self.action_params ~= nil then
+			output.actionParams = self.action_params:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenBuildInspirationSeeMoreActionImpl.jsonDecode(
+		input: { [string]: any }
+	): OpenBuildInspirationSeeMoreAction
+		local self = _OpenBuildInspirationSeeMoreActionImpl.new()
+
+		if input.action_type ~= nil then
+			self.action_type = if typeof(input.action_type) == "number"
+				then (messages.ActionType.fromNumber(input.action_type) or input.action_type)
+				else (messages.ActionType.fromName(input.action_type) or input.action_type)
+		end
+
+		if input.actionType ~= nil then
+			self.action_type = if typeof(input.actionType) == "number"
+				then (messages.ActionType.fromNumber(input.actionType) or input.actionType)
+				else (messages.ActionType.fromName(input.actionType) or input.actionType)
+		end
+
+		if input.action_params ~= nil then
+			self.action_params = messages.OpenBuildInspirationSeeMoreAction_Params.jsonDecode(input.action_params)
+		end
+
+		if input.actionParams ~= nil then
+			self.action_params = messages.OpenBuildInspirationSeeMoreAction_Params.jsonDecode(input.actionParams)
+		end
+
+		return self
+	end
+
+	_OpenBuildInspirationSeeMoreActionImpl.descriptor = {
+		name = "OpenBuildInspirationSeeMoreAction",
+		fullName = "roblox.apppageplatform.shared.v1beta1.OpenBuildInspirationSeeMoreAction",
+	}
+
+	messages.OpenBuildInspirationSeeMoreAction = _OpenBuildInspirationSeeMoreActionImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenBuildInspirationSeeMoreAction)
+end
+
+do
+	local _OpenBuildInspirationSeeMoreAction_ParamsImpl = {}
+	_OpenBuildInspirationSeeMoreAction_ParamsImpl.__index = _OpenBuildInspirationSeeMoreAction_ParamsImpl
+
+	function _OpenBuildInspirationSeeMoreAction_ParamsImpl.new(
+		data: _OpenBuildInspirationSeeMoreAction_ParamsPartialFields?
+	): OpenBuildInspirationSeeMoreAction_Params
+		return setmetatable({
+			sort = if data == nil or data.sort == nil then nil else data.sort,
+		}, _OpenBuildInspirationSeeMoreAction_ParamsImpl :: _OpenBuildInspirationSeeMoreAction_ParamsImpl)
+	end
+
+	function _OpenBuildInspirationSeeMoreAction_ParamsImpl.encode(
+		self: OpenBuildInspirationSeeMoreAction_Params
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.sort ~= nil then
+			local encoded = self.sort:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _OpenBuildInspirationSeeMoreAction_ParamsImpl.decode(
+		input: buffer
+	): OpenBuildInspirationSeeMoreAction_Params
+		local self = _OpenBuildInspirationSeeMoreAction_ParamsImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.sort = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _OpenBuildInspirationSeeMoreAction_ParamsImpl.jsonEncode(
+		self: OpenBuildInspirationSeeMoreAction_Params
+	): any
+		local output = {}
+
+		if self.sort ~= nil then
+			output.sort = self.sort:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _OpenBuildInspirationSeeMoreAction_ParamsImpl.jsonDecode(
+		input: { [string]: any }
+	): OpenBuildInspirationSeeMoreAction_Params
+		local self = _OpenBuildInspirationSeeMoreAction_ParamsImpl.new()
+
+		if input.sort ~= nil then
+			self.sort = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.sort)
+		end
+
+		return self
+	end
+
+	_OpenBuildInspirationSeeMoreAction_ParamsImpl.descriptor = {
+		name = "OpenBuildInspirationSeeMoreAction_Params",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Params",
+	}
+
+	messages.OpenBuildInspirationSeeMoreAction_Params = _OpenBuildInspirationSeeMoreAction_ParamsImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.OpenBuildInspirationSeeMoreAction_Params)
+end
+
+do
 	local _ActionImpl = {}
 	_ActionImpl.__index = _ActionImpl
 
@@ -49899,9 +51351,25 @@ do
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 128, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "open_game_not_interested_feedback_action" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 129, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			elseif self.kind.type == "claim_event_item_action" then
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 130, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "open_build_chat_with_prompt_action" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 131, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "open_build_inspiration_see_more_action" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 132, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "open_game_item_details_action" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 133, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
 		end
@@ -50855,11 +52323,43 @@ do
 						value = messages.RefreshSearchResultsGuidedPillAction.decode(value),
 					}
 					continue
+				elseif field == 129 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = {
+						type = "open_game_not_interested_feedback_action",
+						value = messages.OpenGameNotInterestedFeedbackAction.decode(value),
+					}
+					continue
 				elseif field == 130 then
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.kind =
 						{ type = "claim_event_item_action", value = messages.ClaimEventItemAction.decode(value) }
+					continue
+				elseif field == 131 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = {
+						type = "open_build_chat_with_prompt_action",
+						value = messages.OpenBuildChatWithPromptAction.decode(value),
+					}
+					continue
+				elseif field == 132 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = {
+						type = "open_build_inspiration_see_more_action",
+						value = messages.OpenBuildInspirationSeeMoreAction.decode(value),
+					}
+					continue
+				elseif field == 133 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = {
+						type = "open_game_item_details_action",
+						value = messages.OpenGameItemDetailsAction.decode(value),
+					}
 					continue
 				elseif field == 1000 then
 					local value
@@ -51166,8 +52666,16 @@ do
 				output.openAccountSettingsAction = self.kind.value:jsonEncode()
 			elseif self.kind.type == "refresh_search_results_guided_pill_action" then
 				output.refreshSearchResultsGuidedPillAction = self.kind.value:jsonEncode()
+			elseif self.kind.type == "open_game_not_interested_feedback_action" then
+				output.openGameNotInterestedFeedbackAction = self.kind.value:jsonEncode()
 			elseif self.kind.type == "claim_event_item_action" then
 				output.claimEventItemAction = self.kind.value:jsonEncode()
+			elseif self.kind.type == "open_build_chat_with_prompt_action" then
+				output.openBuildChatWithPromptAction = self.kind.value:jsonEncode()
+			elseif self.kind.type == "open_build_inspiration_see_more_action" then
+				output.openBuildInspirationSeeMoreAction = self.kind.value:jsonEncode()
+			elseif self.kind.type == "open_game_item_details_action" then
+				output.openGameItemDetailsAction = self.kind.value:jsonEncode()
 			end
 		end
 
@@ -53051,6 +54559,24 @@ do
 			}
 		end
 
+		if input.open_game_not_interested_feedback_action ~= nil then
+			self.kind = {
+				type = "open_game_not_interested_feedback_action",
+				value = messages.OpenGameNotInterestedFeedbackAction.jsonDecode(
+					input.open_game_not_interested_feedback_action
+				),
+			}
+		end
+
+		if input.openGameNotInterestedFeedbackAction ~= nil then
+			self.kind = {
+				type = "open_game_not_interested_feedback_action",
+				value = messages.OpenGameNotInterestedFeedbackAction.jsonDecode(
+					input.openGameNotInterestedFeedbackAction
+				),
+			}
+		end
+
 		if input.claim_event_item_action ~= nil then
 			self.kind = {
 				type = "claim_event_item_action",
@@ -53062,6 +54588,50 @@ do
 			self.kind = {
 				type = "claim_event_item_action",
 				value = messages.ClaimEventItemAction.jsonDecode(input.claimEventItemAction),
+			}
+		end
+
+		if input.open_build_chat_with_prompt_action ~= nil then
+			self.kind = {
+				type = "open_build_chat_with_prompt_action",
+				value = messages.OpenBuildChatWithPromptAction.jsonDecode(input.open_build_chat_with_prompt_action),
+			}
+		end
+
+		if input.openBuildChatWithPromptAction ~= nil then
+			self.kind = {
+				type = "open_build_chat_with_prompt_action",
+				value = messages.OpenBuildChatWithPromptAction.jsonDecode(input.openBuildChatWithPromptAction),
+			}
+		end
+
+		if input.open_build_inspiration_see_more_action ~= nil then
+			self.kind = {
+				type = "open_build_inspiration_see_more_action",
+				value = messages.OpenBuildInspirationSeeMoreAction.jsonDecode(
+					input.open_build_inspiration_see_more_action
+				),
+			}
+		end
+
+		if input.openBuildInspirationSeeMoreAction ~= nil then
+			self.kind = {
+				type = "open_build_inspiration_see_more_action",
+				value = messages.OpenBuildInspirationSeeMoreAction.jsonDecode(input.openBuildInspirationSeeMoreAction),
+			}
+		end
+
+		if input.open_game_item_details_action ~= nil then
+			self.kind = {
+				type = "open_game_item_details_action",
+				value = messages.OpenGameItemDetailsAction.jsonDecode(input.open_game_item_details_action),
+			}
+		end
+
+		if input.openGameItemDetailsAction ~= nil then
+			self.kind = {
+				type = "open_game_item_details_action",
+				value = messages.OpenGameItemDetailsAction.jsonDecode(input.openGameItemDetailsAction),
 			}
 		end
 
@@ -54555,8 +56125,16 @@ messages.ActionType = {
 			return "ACTION_TYPE_OPEN_ACCOUNT_SETTINGS"
 		elseif value == 128 then
 			return "ACTION_TYPE_REFRESH_SEARCH_RESULTS_GUIDED_PILL"
+		elseif value == 129 then
+			return "ACTION_TYPE_OPEN_GAME_NOT_INTERESTED_FEEDBACK"
 		elseif value == 130 then
 			return "ACTION_TYPE_CLAIM_EVENT_ITEM"
+		elseif value == 131 then
+			return "ACTION_TYPE_OPEN_BUILD_CHAT_WITH_PROMPT"
+		elseif value == 132 then
+			return "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE"
+		elseif value == 133 then
+			return "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS"
 		else
 			return nil
 		end
@@ -54821,8 +56399,16 @@ messages.ActionType = {
 			return 127
 		elseif self == "ACTION_TYPE_REFRESH_SEARCH_RESULTS_GUIDED_PILL" then
 			return 128
+		elseif self == "ACTION_TYPE_OPEN_GAME_NOT_INTERESTED_FEEDBACK" then
+			return 129
 		elseif self == "ACTION_TYPE_CLAIM_EVENT_ITEM" then
 			return 130
+		elseif self == "ACTION_TYPE_OPEN_BUILD_CHAT_WITH_PROMPT" then
+			return 131
+		elseif self == "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE" then
+			return 132
+		elseif self == "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS" then
+			return 133
 		else
 			return self
 		end
@@ -55087,8 +56673,16 @@ messages.ActionType = {
 			return "ACTION_TYPE_OPEN_ACCOUNT_SETTINGS"
 		elseif name == "ACTION_TYPE_REFRESH_SEARCH_RESULTS_GUIDED_PILL" then
 			return "ACTION_TYPE_REFRESH_SEARCH_RESULTS_GUIDED_PILL"
+		elseif name == "ACTION_TYPE_OPEN_GAME_NOT_INTERESTED_FEEDBACK" then
+			return "ACTION_TYPE_OPEN_GAME_NOT_INTERESTED_FEEDBACK"
 		elseif name == "ACTION_TYPE_CLAIM_EVENT_ITEM" then
 			return "ACTION_TYPE_CLAIM_EVENT_ITEM"
+		elseif name == "ACTION_TYPE_OPEN_BUILD_CHAT_WITH_PROMPT" then
+			return "ACTION_TYPE_OPEN_BUILD_CHAT_WITH_PROMPT"
+		elseif name == "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE" then
+			return "ACTION_TYPE_OPEN_BUILD_INSPIRATION_SEE_MORE"
+		elseif name == "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS" then
+			return "ACTION_TYPE_OPEN_GAME_ITEM_DETAILS"
 		else
 			return nil
 		end
@@ -55217,6 +56811,8 @@ return {
 	ViewCommunityAction_Params = messages.ViewCommunityAction_Params,
 	OpenGroupPaneAction = messages.OpenGroupPaneAction,
 	OpenGroupPaneAction_Params = messages.OpenGroupPaneAction_Params,
+	OpenGameItemDetailsAction = messages.OpenGameItemDetailsAction,
+	OpenGameItemDetailsAction_Params = messages.OpenGameItemDetailsAction_Params,
 	ToggleGamePassVoteAction = messages.ToggleGamePassVoteAction,
 	ToggleGamePassVoteAction_Params = messages.ToggleGamePassVoteAction_Params,
 	RemoveGamePassFromInventoryAction = messages.RemoveGamePassFromInventoryAction,
@@ -55299,6 +56895,8 @@ return {
 	SetGameTileNotInterestedAction_Params = messages.SetGameTileNotInterestedAction_Params,
 	UndoGameTileNotInterestedAction = messages.UndoGameTileNotInterestedAction,
 	UndoGameTileNotInterestedAction_Params = messages.UndoGameTileNotInterestedAction_Params,
+	OpenGameNotInterestedFeedbackAction = messages.OpenGameNotInterestedFeedbackAction,
+	OpenGameNotInterestedFeedbackAction_Params = messages.OpenGameNotInterestedFeedbackAction_Params,
 	OpenWhyThisAdAction = messages.OpenWhyThisAdAction,
 	OpenWhyThisAdAction_Params = messages.OpenWhyThisAdAction_Params,
 	RequestPushNotificationPermissionAction = messages.RequestPushNotificationPermissionAction,
@@ -55365,6 +56963,10 @@ return {
 	OpenAccountSettingsAction_Params = messages.OpenAccountSettingsAction_Params,
 	ClaimEventItemAction = messages.ClaimEventItemAction,
 	ClaimEventItemAction_Params = messages.ClaimEventItemAction_Params,
+	OpenBuildChatWithPromptAction = messages.OpenBuildChatWithPromptAction,
+	OpenBuildChatWithPromptAction_Params = messages.OpenBuildChatWithPromptAction_Params,
+	OpenBuildInspirationSeeMoreAction = messages.OpenBuildInspirationSeeMoreAction,
+	OpenBuildInspirationSeeMoreAction_Params = messages.OpenBuildInspirationSeeMoreAction_Params,
 	Action = messages.Action,
 	ActionProp = messages.ActionProp,
 	ActionProp_ConditionalOption = messages.ActionProp_ConditionalOption,

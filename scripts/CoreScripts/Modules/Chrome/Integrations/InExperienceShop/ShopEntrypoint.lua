@@ -16,8 +16,10 @@ local CommonIcon = require(Chrome.Integrations.CommonIcon)
 local initializeShopMenuController = require(Chrome.Integrations.InExperienceShop.initializeShopMenuController)
 local ShopChromeWrapper = require(Chrome.Integrations.InExperienceShop.ShopChromeWrapper)
 local ShopWindowLayout = require(Chrome.Integrations.InExperienceShop.ShopWindowLayout)
+local FFlagLogFreeTrialDotAndMenuItemClick = require(Chrome.Flags.FFlagLogFreeTrialDotAndMenuItemClick)
 local ChromeUtils = require(Chrome.ChromeShared.Service.ChromeUtils)
 local MappedSignal = ChromeUtils.MappedSignal
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
 
 local Shop = require(CorePackages.Workspace.Packages.InExperienceShop)
@@ -28,6 +30,7 @@ local FFlagCenterInExperienceShopWindow = Shop.FFlagCenterInExperienceShopWindow
 local FFlagFixInExperienceShopCursorLock = Shop.FFlagFixInExperienceShopCursorLock
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableMenuTrailingBadge = SharedFlags.FFlagEnableMenuTrailingBadge
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagShowOfferBadge = SharedFlags.FFlagShowOfferBadge
 local FFlagExperienceShopNewIconography = Shop.FFlagExperienceShopNewIconography
 local FFlagEnableAnyFreeTrialToolTip =
@@ -61,6 +64,9 @@ local showNewBadge = FFlagEnableNewBadgeInExperienceShop and FFlagEnableMenuTrai
 local offerBadgeText: Signals.getter<string?>? = nil
 local offerBadgeTextFromOffers: Signals.getter<string?>? = nil
 local dismissFreeTrialMenuBadge: (() -> ())? = nil
+local trialMenuBadgeText: Signals.getter<string?>? = nil
+local trialMenuBadgeOffersText: Signals.getter<string?>? = nil
+local reportFreeTrialMenuBadgeActivated: (() -> ())? = nil
 if FFlagShowOfferBadge then
 	local InExperienceOffers = require(CorePackages.Workspace.Packages.InExperienceOffers)
 	offerBadgeTextFromOffers =
@@ -73,6 +79,9 @@ if FFlagEnableFreeTrialShopMenuBadge then
 	local freeTrialMenuBadge = require(CorePackages.Workspace.Packages.InExperienceShop.submitFreeTrialMenuBadge)
 	local trialBadgeText = freeTrialMenuBadge()
 	local offersText = offerBadgeTextFromOffers
+	trialMenuBadgeText = trialBadgeText
+	trialMenuBadgeOffersText = offersText
+	reportFreeTrialMenuBadgeActivated = freeTrialMenuBadge.reportActivated
 	if FFlagMenuBadgePreferFreeTrialOverOffer and offersText ~= nil then
 		offerBadgeText = function(scope): string?
 			local trialText = trialBadgeText(scope)
@@ -176,6 +185,42 @@ local function toggleShopWindow()
 	end
 end
 
+-- The row is showing the trial copy, so a click on it belongs to the trial badge.
+-- An offer that owns the row hides that copy.
+local function isTrialMenuBadgeVisible(): boolean
+	local trialText = trialMenuBadgeText
+	if trialText == nil or trialText(false) == nil then
+		return false
+	end
+	if not FFlagMenuBadgePreferFreeTrialOverOffer then
+		local offers = trialMenuBadgeOffersText
+		if offers ~= nil and offers(false) ~= nil then
+			return false
+		end
+	end
+	return true
+end
+
+-- The shop row inside the open menu is the element the player clicked.
+-- The badge gets the click when that row is showing it. Otherwise the
+-- hamburger dot gets it, because that menu is what the dot is on.
+local function reportShopOpenedFromMenuRow()
+	if isTrialMenuBadgeVisible() then
+		local reportActivated = reportFreeTrialMenuBadgeActivated
+		if reportActivated ~= nil then
+			reportActivated()
+		end
+		return
+	end
+	if not FFlagEnableFreeTrialBlueDot then
+		return
+	end
+	local submitFreeTrialBlueDot = require(CorePackages.Workspace.Packages.InExperienceShop.submitFreeTrialBlueDot)
+	if submitFreeTrialBlueDot.isHamburgerBlueDotShowing(false) then
+		submitFreeTrialBlueDot.reportActivated()
+	end
+end
+
 local function dismissTrialBadgeIfShopIsClosed()
 	if dismissFreeTrialMenuBadge ~= nil and not ChromeService:isWindowOpen(Constants.IN_EXPERIENCE_SHOP_ID) then
 		dismissFreeTrialMenuBadge()
@@ -186,6 +231,7 @@ local integration = ChromeService:register({
 	initialAvailability = getInitialAvailability(),
 	id = Constants.IN_EXPERIENCE_SHOP_ID,
 	sideSheetPlacement = SideSheetPlacement.AboveFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.WindowBesideSheet else nil,
 	-- TODO: Create a shop specific localization key (DMP-2402)
 	label = "Feature.Avatar.Action.Shop",
 	cachePosition = true,
@@ -193,6 +239,17 @@ local integration = ChromeService:register({
 	windowSize = windowSize,
 	startingWindowPosition = ShopWindowLayout.getStartingWindowPosition(),
 	activated = function(_self)
+		if FFlagLogFreeTrialDotAndMenuItemClick then
+			local trialIndicatorShopOpen = require(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen)
+			local openingShop = not ChromeService:isWindowOpen(Constants.IN_EXPERIENCE_SHOP_ID)
+			if
+				openingShop
+				and not trialIndicatorShopOpen.isOutsideTrialIndicator()
+				and ChromeService:withinCurrentSubmenu(Constants.IN_EXPERIENCE_SHOP_ID)
+			then
+				reportShopOpenedFromMenuRow()
+			end
+		end
 		dismissTrialBadgeIfShopIsClosed()
 		toggleShopWindow()
 	end,

@@ -48,6 +48,9 @@ local UnibarStyle = require(CorePackages.Workspace.Packages.Chrome).UnibarStyle
 
 local ChromeSharedFlags = require(Chrome.ChromeShared.Flags)
 local FFlagTokenizeUnibarConstantsWithStyleProvider = ChromeSharedFlags.FFlagTokenizeUnibarConstantsWithStyleProvider
+local FFlagAlignSideSheetWindowCloseRight =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAlignSideSheetWindowCloseRight
+local getRightAlignedWindowCloseLayout = require(script.Parent.Parent.getWindowCloseButtonLayout)
 
 local CoreGuiCommon = require(CorePackages.Workspace.Packages.CoreGuiCommon)
 local FFlagTopBarSignalizeScreenSize = CoreGuiCommon.Flags.FFlagTopBarSignalizeScreenSize
@@ -83,6 +86,7 @@ local function Window(props: WindowProps): React.ReactNode
 	local font = style.Font
 
 	local closeButtonFrame
+	local rightAlignedLayout = if FFlagAlignSideSheetWindowCloseRight then getRightAlignedWindowCloseLayout() else nil
 	if FFlagTokenizeUnibarConstantsWithStyleProvider then
 		unibarStyle = UnibarStyle.use()
 		closeButtonFrame = unibarStyle.CLOSE_BUTTON_FRAME
@@ -248,6 +252,8 @@ local function Window(props: WindowProps): React.ReactNode
 			ZIndex = 2,
 			BackgroundTransparency = 1,
 			Size = closeButtonFrame,
+			AnchorPoint = if rightAlignedLayout then rightAlignedLayout.close.anchorPoint else nil,
+			Position = if rightAlignedLayout then rightAlignedLayout.close.position else nil,
 		}, {
 
 			CloseButtonLayout = React.createElement("UIListLayout", {
@@ -310,8 +316,8 @@ local function Window(props: WindowProps): React.ReactNode
 				ZIndex = 2,
 				BackgroundTransparency = 1,
 				Size = closeButtonFrame,
-				AnchorPoint = Vector2.new(1, 0),
-				Position = UDim2.new(1, 0, 0, 0),
+				AnchorPoint = if rightAlignedLayout then rightAlignedLayout.expand.anchorPoint else Vector2.new(1, 0),
+				Position = if rightAlignedLayout then rightAlignedLayout.expand.position else UDim2.new(1, 0, 0, 0),
 			}, {
 
 				ExpandButtonLayout = React.createElement("UIListLayout", {

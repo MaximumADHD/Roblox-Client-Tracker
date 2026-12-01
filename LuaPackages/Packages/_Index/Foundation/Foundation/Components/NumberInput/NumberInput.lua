@@ -275,17 +275,12 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 		then tokens.Gap.Small - (tokens.Gap.XSmall / 2)
 		else tokens.Gap.Small
 
-	local hasUnits
-	local prefixText
-	local prefixTextSize
-	local unitsPadding
-	local unitsXOffsets: { left: UDim, right: UDim }
 	local textBoxFontStyle = variantProps.textBox.fontStyle
 	local textBoxFontSize = textBoxFontStyle.FontSize :: number
 
-	hasUnits = (props.prefix and props.prefix ~= "") or (props.suffix and props.suffix ~= "")
+	local hasUnits = (props.prefix and props.prefix ~= "") or (props.suffix and props.suffix ~= "")
 
-	prefixText = if props.prefix then props.prefix .. " " else nil
+	local prefixText = if props.prefix then props.prefix .. " " else nil
 
 	-- Floor FontSize before measuring: the engine floors TextSize on render,
 	-- so fractional token sizes (e.g. BodyMedium = 17.64) overestimate width.
@@ -296,7 +291,7 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 			LineHeight = textBoxFontStyle.LineHeight,
 		}
 	end, { textBoxFontStyle, textBoxFontSize } :: { unknown })
-	prefixTextSize = useTextSize(prefixText, prefixFontStyle)
+	local prefixTextSize = useTextSize(prefixText, prefixFontStyle)
 
 	local leadingIconSize = useIconSize(variantProps.icon.size, isBuilderIcon(props.leadingIcon)) :: UDim2
 	local trailingIconSize = useIconSize(variantProps.icon.size, isBuilderIcon(props.trailingIcon)) :: UDim2
@@ -309,7 +304,7 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 	local leadingIconGap = if props.leadingIcon then containerGap else 0
 	local trailingIconGap = if props.trailingIcon then containerGap else 0
 
-	unitsXOffsets = React.useMemo(
+	local unitsXOffsets = React.useMemo(
 		function()
 			return {
 				left = UDim.new(0, variantProps.container.horizontalPadding.Offset + leadingIconWidth + leadingIconGap),
@@ -330,7 +325,7 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 
 	-- Mirror InternalTextInput's textBoxWrapperPadding formula plus the 1px
 	-- stroke inset so the overlay's text baseline matches the textbox's.
-	unitsPadding = React.useMemo(
+	local unitsPadding = React.useMemo(
 		function()
 			local textHeight = getMultiLineTextHeight(textBoxFontSize, 1, textBoxFontStyle.LineHeight :: number)
 			local outerBorderOffset = 2
@@ -355,12 +350,16 @@ local function NumberInput(numberInputProps: NumberInputProps, ref: React.Ref<Gu
 	local width = if props.width then props.width :: UDim else UDim.new(0, Constants.DEFAULT_NUMBER_INPUT_WIDTH)
 
 	local onFocus = React.useCallback(function()
-		setTextInput(tostring(getBindableValue(props.value)))
+		if Flags.FoundationNumberInputBetterFormatting then
+			setTextInput(tostring(constrainValue(getBindableValue(props.value))))
+		else
+			setTextInput(tostring(getBindableValue(props.value)))
+		end
 
 		if props.onFocusGained then
 			props.onFocusGained()
 		end
-	end, { props.onFocusGained, props.value } :: { unknown })
+	end, { props.onFocusGained, props.value, constrainValue } :: { unknown })
 
 	local valueChanged = React.useCallback(function(value: number, reason: OnChangeCallbackReason)
 		value = constrainValue(value)

@@ -6,7 +6,6 @@
 
 local PITCH_LIMIT = math.rad(80)
 
-local Util = require(script.Parent:WaitForChild("CameraUtils"))
 local CameraInput = require(script.Parent:WaitForChild("CameraInput"))
 
 --[[ Services ]]

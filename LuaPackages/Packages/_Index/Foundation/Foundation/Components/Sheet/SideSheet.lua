@@ -225,10 +225,8 @@ local function SideSheet(sideSheetProps: SideSheetProps, ref: React.Ref<GuiObjec
 
 	local hasActionsDivider, setHasActionsDivider = React.useBinding(false)
 	local hasHeader, setHasHeader = React.useBinding(false)
-	local hasFullBleed
-	local fullBleedHeight, setFullBleedHeight
-	hasFullBleed = childrenHasFullBleed(props.children)
-	fullBleedHeight, setFullBleedHeight = React.useBinding(0)
+	local hasFullBleed = childrenHasFullBleed(props.children)
+	local fullBleedHeight, setFullBleedHeight = React.useBinding(0)
 
 	local innerScrollY, setInnerScrollY = React.useBinding(0)
 

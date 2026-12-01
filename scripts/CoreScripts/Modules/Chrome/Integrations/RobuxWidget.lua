@@ -11,29 +11,55 @@ local InExperienceShop = require(CorePackages.Workspace.Packages.InExperienceSho
 local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
 local FFlagEnableSideSheetRobuxWidget = require(Chrome.Flags.FFlagEnableSideSheetRobuxWidget)
+local FFlagLogFreeTrialDotAndMenuItemClick = require(Chrome.Flags.FFlagLogFreeTrialDotAndMenuItemClick)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagHideHeaderForBuyRobuxInExperienceShop = SharedFlags.FFlagHideHeaderForBuyRobuxInExperienceShop
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
+
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 
 type SideSheetWidgetProps = ChromePackage.SideSheetWidgetProps
 
-local function openShop()
+local function isShopWindowOpen(): boolean
+	return ChromeService:integrations()[Constants.IN_EXPERIENCE_SHOP_ID] ~= nil
+		and ChromeService:isWindowOpen(Constants.IN_EXPERIENCE_SHOP_ID) == true
+end
+
+local function openShop(): boolean?
 	if
 		ChromeService:isIntegrationValid(Constants.IN_EXPERIENCE_SHOP_ID) or FFlagHideHeaderForBuyRobuxInExperienceShop
 	then
 		if FFlagHideHeaderForBuyRobuxInExperienceShop then
 			InExperienceShop.setOpenedFromBuyRobux(true)
 		end
-		if not ChromeService:isWindowOpen(Constants.IN_EXPERIENCE_SHOP_ID) then
+		local isOpen = if FFlagKeepSideSheetOpenBesideMenu
+			then isShopWindowOpen()
+			else ChromeService:isWindowOpen(Constants.IN_EXPERIENCE_SHOP_ID)
+		if not isOpen then
 			InExperienceShop.requestOpenToRobuxTab()
 		end
+		if FFlagLogFreeTrialDotAndMenuItemClick then
+			require(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen).beginOutsideTrialIndicator()
+		end
 		ChromeService:activate(Constants.IN_EXPERIENCE_SHOP_ID)
+		if FFlagLogFreeTrialDotAndMenuItemClick then
+			require(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen).finishOutsideTrialIndicator()
+		end
+		if FFlagKeepSideSheetOpenBesideMenu then
+			-- Activating does nothing for an unregistered or disabled shop, and the sheet would
+			-- keep a claim for a window that never opened.
+			return isShopWindowOpen()
+		end
+		return nil
 	end
+	return if FFlagKeepSideSheetOpenBesideMenu then false else nil
 end
 
 local function RobuxWidgetIntegration(props: SideSheetWidgetProps): React.ReactNode
 	return React.createElement(InExperienceSideSheet.RobuxWidget, {
 		layoutOrder = props.layoutOrder,
 		placement = props.placement,
+		sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then props.sideSheetOpenBehavior else nil,
 		onBuyActivated = openShop,
 		firstIntegrationToFocusCallback = props.firstIntegrationToFocusCallback,
 	})
@@ -49,6 +75,9 @@ if FFlagEnableSideSheetRobuxWidget and isSideSheetEnabled then
 		activated = function() end,
 		initialAvailability = ChromeService.AvailabilitySignal.Available,
 		sideSheetPlacement = ChromePackage.Enums.SideSheetPlacement.ScrollableContentTop,
+		sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu
+			then SideSheetOpenBehavior.WindowBesideSheet
+			else nil,
 		components = {
 			Widget = RobuxWidgetIntegration,
 		},

@@ -1,4 +1,5 @@
 local CorePackages = game:GetService("CorePackages")
+local LocalizationService = game:GetService("LocalizationService")
 local Packages = CorePackages.Workspace.Packages
 local TopBar = script.Parent
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
@@ -217,6 +218,8 @@ end)
 
 local TopBarApp = require(TopBar.ComponentsV2.TopBarApp)
 local LegacyTopBarApp = require(TopBar.Components.TopBarApp)
+local Localization = require(Packages.InExperienceLocales).Localization
+local LocalizationProvider = require(Packages.Localization).LocalizationProvider
 local FFlagExperienceAgeRatingBadge = require(Packages.InExperienceTopBar).Flags.FFlagExperienceAgeRatingBadge
 local FFlagShowGameAgeRating = require(Packages.SharedFlags).FFlagShowGameAgeRating
 local SharedFlags = require(Packages.SharedFlags)
@@ -228,22 +231,27 @@ local function TopBarLayout()
 	return tree.props.children.TopBarFrame.props.children.TopLeftFrame
 end
 
+-- TopBar/init.lua provides localization to both TopBars; the Restyle timer reads it.
 local function element(legacy: boolean, ref: React.Ref<unknown>?)
-	return React.createElement(Foundation.FoundationProvider, nil, {
-		Frame = React.createElement("Frame", { Size = UDim2.fromOffset(1200, 800) }, {
-			TopBar = React.createElement(
-				if legacy then LegacyTopBarApp else TopBarLayout,
-				if legacy
-					then {
-						ref = ref,
-						showGameAgeRating = policyEnabled,
-						menuOpen = if flags.FFlagTopBarSignalizeMenuOpen then nil else true,
-						setScreenSize = if flags.FFlagTopBarSignalizeScreenSize then nil else function() end,
-						setKeepOutArea = if flags.FFlagTopBarSignalizeKeepOutAreas then nil else reportKeepOutArea,
-						removeKeepOutArea = if flags.FFlagTopBarSignalizeKeepOutAreas then nil else function() end,
-					}
-					else nil
-			),
+	return React.createElement(LocalizationProvider, {
+		localization = Localization.new(LocalizationService.RobloxLocaleId),
+	}, {
+		Foundation = React.createElement(Foundation.FoundationProvider, nil, {
+			Frame = React.createElement("Frame", { Size = UDim2.fromOffset(1200, 800) }, {
+				TopBar = React.createElement(
+					if legacy then LegacyTopBarApp else TopBarLayout,
+					if legacy
+						then {
+							ref = ref,
+							showGameAgeRating = policyEnabled,
+							menuOpen = if flags.FFlagTopBarSignalizeMenuOpen then nil else true,
+							setScreenSize = if flags.FFlagTopBarSignalizeScreenSize then nil else function() end,
+							setKeepOutArea = if flags.FFlagTopBarSignalizeKeepOutAreas then nil else reportKeepOutArea,
+							removeKeepOutArea = if flags.FFlagTopBarSignalizeKeepOutAreas then nil else function() end,
+						}
+						else nil
+				),
+			}),
 		}),
 	})
 end

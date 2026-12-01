@@ -42,12 +42,15 @@ local PortalWithFoundationStylelink = require(script.Parent.Components.PortalWit
 local InExperienceMenuReact = require(script.Parent.InExperienceMenuReact)
 local InExperienceMenuReactPage = require(script.Parent.Pages.InExperienceMenuReactPage)
 local ReactPageSignal = require(script.Parent.ReactPageSignal)
+local isAppChatShownBesideSideSheet = require(script.Parent.isAppChatShownBesideSideSheet)
 local SettingsUtils = require(script.Parent.Integrations.Utils)
 local utility = require(RobloxGui.Modules.Settings.Utility)
 local VRHub = require(CorePackages.Workspace.Packages.VrCommon).VRHub
 local CachedPolicyService = require(CorePackages.Workspace.Packages.CachedPolicyService)
 local PerfUtils = require(RobloxGui.Modules.Common.PerfUtils)
-local MouseIconOverrideService = require(CorePackages.Workspace.Packages.CoreScriptsCommon).MouseIconOverrideService
+local CoreScriptsCommon = require(CorePackages.Workspace.Packages.CoreScriptsCommon)
+local MouseIconOverrideService = CoreScriptsCommon.MouseIconOverrideService
+local InGameMenuConstants = CoreScriptsCommon.Constants.InGameMenu
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local isSubjectToDesktopPolicies = SharedFlags.isSubjectToDesktopPolicies
 local TabHeaderComponents = require(RobloxGui.Modules.Settings.Components.TabHeader)
@@ -123,6 +126,7 @@ local Flags = {
 	FIntRelocateMobileMenuButtonsVariant = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant),
 	FFlagMenuButtonsMountWithIEM = require(RobloxGui.Modules.Settings.Flags.FFlagMenuButtonsMountWithIEM),
 	FFlagSpatialUIFixMenuPanelChatExclusive = require(RobloxGui.Modules.Settings.Flags.FFlagSpatialUIFixMenuPanelChatExclusive),
+	FFlagAppChatLeaveMenuHandoffToSideSheet = require(RobloxGui.Modules.Settings.Flags.FFlagAppChatLeaveMenuHandoffToSideSheet),
     FFlagRemoveLoadingTimeout = require(RobloxGui.Modules.Flags.FFlagRemoveLoadingTimeout),
 
 	FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav,
@@ -150,6 +154,7 @@ local Flags = {
 	FFlagEnableSettingsHubUIDelegateRollout = SharedFlags.FFlagEnableSettingsHubUIDelegateRollout,
 	FFlagAddIEMProfilePage = SharedFlags.FFlagAddIEMProfilePage,
 	FFlagFixSpatialUICaptures = SharedFlags.FFlagFixSpatialUICaptures,
+	FFlagUseUIOverlayForCloudPlay = SharedFlags.FFlagUseUIOverlayForCloudPlay,
 	FFlagVoiceRewarmTelemetry = SharedFlags.FFlagVoiceRewarmTelemetry,
 
 	FFlagAddTraversalBackButton = Traversal.Flags.FFlagAddTraversalBackButton,
@@ -167,6 +172,7 @@ local Flags = {
 	FFlagShowSwitchServerButton = SharedFlags.FFlagShowSwitchServerButton,
 	isExitModalRemoved = require(RobloxGui.Modules.Settings.Flags.isExitModalRemoved),
 	FFlagEnableExitModalExposure = game:DefineFastFlag("EnableExitModalExposure", false),
+	FFlagRemoveLeaveGameToHomePage = game:DefineFastFlag("RemoveLeaveGameToHomePage", false),
 }
 
 --[[ SERVICES ]]
@@ -231,6 +237,7 @@ local GameInviteModalManager = GameInvitePackage.GameInviteModalManager
 local GameInviteConstants = GameInvitePackage.GameInviteConstants
 
 local CapturesApp = require(RobloxGui.Modules.Captures.CapturesApp)
+local getCloudClientService = require(CorePackages.Workspace.Packages.InExperienceCloudPlay).getCloudClientService
 
 local Constants = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 
@@ -257,13 +264,27 @@ local getHasRoomForPeoplePage = InExperienceSideSheet.getHasRoomForPeoplePage
 local getIsPeoplePageOpen = InExperienceSideSheet.getIsPeoplePageOpen
 local getSideSheetAnimationDuration = InExperienceSideSheet.getSideSheetAnimationDuration
 local getSideSheetDrawerWidth = InExperienceSideSheet.getSideSheetDrawerWidth
+local getBesideSideSheetWindowArea = InExperienceSideSheet.getBesideSideSheetWindowArea
 local getSideSheetMenuPageHeight = InExperienceSideSheet.getSideSheetMenuPageHeight
 local getSideSheetMenuPageWidth = InExperienceSideSheet.getSideSheetMenuPageWidth
 local toggleSideSheet = InExperienceSideSheet.toggleSideSheet
+local logSidesheetClosed = InExperienceSideSheet.logSidesheetClosed
+local shouldDismissPairedSideSheetAfterInvite = InExperienceSideSheet.shouldDismissPairedSideSheetAfterInvite
+local SideSheetClosedSource = InExperienceSideSheet.Analytics.Source
+local SideSheetIntegrationIds = InExperienceSideSheet.Constants.IntegrationIds
 local getSideSheetVisibility = InExperienceSideSheet.getSideSheetVisibility
 local setupInGameMenuPeoplePageActions = InExperienceSideSheet.setupInGameMenuPeoplePageActions
+local setupMenuBesideSideSheet = InExperienceSideSheet.setupMenuBesideSideSheet
 local setupPeoplePageOpenTracking = InExperienceSideSheet.setupPeoplePageOpenTracking
+local doesMenuPageCloseSideSheet = InExperienceSideSheet.doesMenuPageCloseSideSheet
+local doesMenuStayOpenAloneOnSideSheetRelease = InExperienceSideSheet.doesMenuStayOpenAloneOnSideSheetRelease
+local getIsMenuShownBesideSideSheet = InExperienceSideSheet.getIsMenuShownBesideSideSheet
+local setIsMenuShownBesideSideSheet = InExperienceSideSheet.setIsMenuShownBesideSideSheet
+local getWindowShownBesideSideSheet = InExperienceSideSheet.getWindowShownBesideSideSheet
+local setDidSideSheetOpenWithPeoplePage = InExperienceSideSheet.setDidSideSheetOpenWithPeoplePage
+local setWindowShownBesideSideSheet = InExperienceSideSheet.setWindowShownBesideSideSheet
 local closePeoplePageWhenNoRoomBesideSideSheet = InExperienceSideSheet.closePeoplePageWhenNoRoomBesideSideSheet
+local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = InExperienceSideSheet.Flags.FFlagSideSheetOpenPeoplePage
 local FFlagClosePeoplePageWhenNoRoomBesideSideSheet =
 	InExperienceSideSheet.Flags.FFlagClosePeoplePageWhenNoRoomBesideSideSheet
@@ -441,6 +462,11 @@ local function CreateSettingsHub()
 	-- create early so ReactPages can mount to it
 	this.ReactPage = nil :: GuiObject?
 		this.ReactPage = createReactPage()
+
+	local function getCurrentPageName(): string?
+		local currentPage = this.Pages.CurrentPage
+		return if currentPage then currentPage.Page.Name else nil
+	end
 
 	local function shouldShowHubBar(whichPage)
 		whichPage = whichPage or this.Pages.CurrentPage
@@ -1713,7 +1739,7 @@ local function CreateSettingsHub()
 			this.HubBar.Size = UDim2.new(0,1200,0,100)
 			this.HubBar.Position = UDim2.new(0.5,0,0.1,0)
 		else
-			this.HubBar.Size = UDim2.new(0,800,0,60)
+			this.HubBar.Size = UDim2.new(0, InGameMenuConstants.HubBarWidth, 0, InGameMenuConstants.HubBarHeight)
 			this.HubBar.Position = UDim2.new(0.5,0,0.1,0)
 		end
 
@@ -1766,7 +1792,8 @@ local function CreateSettingsHub()
 				this.VoiceRecordingText.Size = UDim2.new(1, 0, 0, 60)
 				this.VoiceRecordingText.Position = UDim2.new(0,0,0.1,0)
 			else
-				this.VoiceRecordingText.Size = UDim2.new(0, 800, 0, 60)
+				this.VoiceRecordingText.Size =
+					UDim2.new(0, InGameMenuConstants.HubBarWidth, 0, InGameMenuConstants.HubBarHeight)
 				this.VoiceRecordingText.Position = UDim2.new(0.5,0,0.1,0)
 			end
 		end
@@ -1973,9 +2000,33 @@ local function CreateSettingsHub()
 			Parent = this.BottomButtonFrame
 		}
 
+		-- Outside taps land on the shield, which sits above DarkenBackground, and on the system
+		-- scrim when that replaces the shield. Both have to record the shield close before the
+		-- menu close logs it.
+		local function recordShieldCloseSourceBesideSideSheet()
+			if
+				not (
+					FFlagKeepSideSheetOpenBesideMenu
+					and this.Visible
+					and getSideSheetVisibility()
+					and getHasRoomForPeoplePage()
+				)
+			then
+				return
+			end
+
+			local pageName = getCurrentPageName()
+			if doesMenuPageCloseSideSheet(pageName) then
+				return
+			end
+
+			this._sideSheetCloseSource = SideSheetClosedSource.Shield
+		end
+
 		if Flags.FFlagEnableSystemScrimInSettingsHub then
 			local systemScrimStore = require(CorePackages.Workspace.Packages.SystemScrim).SystemScrimSignalStore(false)
 			systemScrimStore.backgroundScrimActivated.Event:Connect(function()
+				recordShieldCloseSourceBesideSideSheet()
 				if Flags.FFlagRelocateMobileMenuButtons and Flags.FIntRelocateMobileMenuButtonsVariant ~= 0 then
 					this:GetExperienceControlStore().onResume(Constants.AnalyticsResumeShieldSource)
 				else
@@ -1991,6 +2042,7 @@ local function CreateSettingsHub()
 		end
 
 		this.Shield.Activated:Connect(function()
+			recordShieldCloseSourceBesideSideSheet()
 			if Flags.FFlagRelocateMobileMenuButtons and Flags.FIntRelocateMobileMenuButtonsVariant ~= 0 then
 				this:GetExperienceControlStore().onResume(Constants.AnalyticsResumeShieldSource)
 			else
@@ -2001,6 +2053,24 @@ local function CreateSettingsHub()
 
 		if Flags.FFlagSettingsHubIndependentBackgroundVisibility then
 			this.DarkenBackground.Activated:Connect(function()
+				if FFlagKeepSideSheetOpenBesideMenu and this._isDarkenBackgroundHeldForSideSheet then
+					-- The dim belongs to the open side sheet session, whether a page, a window, or
+					-- nothing is currently beside it.
+					if this.Visible then
+						-- The old drawer scrim logged this tap as "shield". The menu close below
+						-- takes the sheet with it, so the source has to be chosen before that close.
+						this._sideSheetCloseSource = SideSheetClosedSource.Shield
+						if Flags.FFlagRelocateMobileMenuButtons and Flags.FIntRelocateMobileMenuButtonsVariant ~= 0 then
+							this:GetExperienceControlStore().onResume(Constants.AnalyticsResumeShieldSource)
+						else
+							resumeFunc(Constants.AnalyticsResumeShieldSource)
+						end
+					else
+						toggleSideSheet(false)
+						logSidesheetClosed(SideSheetClosedSource.Shield)
+					end
+					return
+				end
 				if Flags.FFlagRelocateMobileMenuButtons and Flags.FIntRelocateMobileMenuButtonsVariant ~= 0 then
 					this:GetExperienceControlStore().onResume(Constants.AnalyticsResumeShieldSource)
 				else
@@ -2203,17 +2273,48 @@ local function CreateSettingsHub()
 
 	-- Android back reaches the menu directly, which beside the sheet would bring up half the pair.
 	-- Route it through the sheet instead whenever the screen has room for the page, and whenever a
-	-- sheet is already up, since that one has to be closed through the sheet either way.
+	-- sheet is already up, since that one has to be closed through the sheet either way. Only the
+	-- People page pairing needs the room check; without it there is no pair, so Back keeps opening
+	-- the menu when no sheet is up.
 	local function shouldAndroidBackUseSideSheet(): boolean
-		return FFlagSideSheetOpenPeoplePage and (getSideSheetVisibility() or getHasRoomForPeoplePage())
+		if FFlagSideSheetOpenPeoplePage and (getSideSheetVisibility() or getHasRoomForPeoplePage()) then
+			return true
+		end
+		return FFlagKeepSideSheetOpenBesideMenu and getSideSheetVisibility()
 	end
 
 	local function shouldUseSideSheetPeoplePageLayout(): boolean
 		return isSideSheetPairedWithPeoplePage() and getSideSheetVisibility() and getIsPeoplePageOpen()
 	end
 
+	-- Settings, Help, and the other menu pages use the same inset as the People page when the
+	-- sheet stays open beside them. Leave and respawn do not: the sheet closes for those.
+	local function shouldInsetMenuForSideSheet(): boolean
+		if shouldUseSideSheetPeoplePageLayout() then
+			return true
+		end
+		if not FFlagKeepSideSheetOpenBesideMenu or not isSideSheetEnabled then
+			return false
+		end
+		if not getSideSheetVisibility() or not this.Visible or not getHasRoomForPeoplePage() then
+			return false
+		end
+
+		local pageName = getCurrentPageName()
+		return not doesMenuPageCloseSideSheet(pageName)
+	end
+
 	local function shouldShowSettingsHubModal(): boolean
+		if FFlagKeepSideSheetOpenBesideMenu then
+			return this.Visible and not shouldInsetMenuForSideSheet()
+		end
 		return this.Visible and not shouldUseSideSheetPeoplePageLayout()
+	end
+
+	-- The sheet drops its own scrim while a page sits beside it, since the menu's background
+	-- already darkens the screen. It reads the People page pairing on its own.
+	local function publishIsMenuShownBesideSideSheet()
+		setIsMenuShownBesideSideSheet(shouldInsetMenuForSideSheet() and not shouldUseSideSheetPeoplePageLayout())
 	end
 
 	-- The People page animates alongside the side sheet, so both directions borrow the sheet's
@@ -2250,7 +2351,10 @@ local function CreateSettingsHub()
 
 	-- Width of the side sheet, or 0 when the menu should keep its stand-alone layout.
 	local function getSideSheetMenuInset(): number
-		if not shouldUseSideSheetPeoplePageLayout() then
+		local shouldInset = if FFlagKeepSideSheetOpenBesideMenu
+			then shouldInsetMenuForSideSheet()
+			else shouldUseSideSheetPeoplePageLayout()
+		if not shouldInset then
 			return 0
 		end
 
@@ -2300,7 +2404,28 @@ local function CreateSettingsHub()
 			Vector2.new(baseAnchorPoint.X, 0.5)
 	end
 
-	local function onScreenSizeChanged()
+	-- The menu page and the Chrome windows share one rectangle in DeviceSafeInsets coordinates,
+	-- matching Display.getViewportSize() and IgnoreGuiInset ScreenGuis.
+	local function applySharedMenuContainer(menuPos): (UDim2, Vector2, UDim2)
+		local useSharedArea = FFlagKeepSideSheetOpenBesideMenu and shouldInsetMenuForSideSheet()
+		local area = if useSharedArea then getBesideSideSheetWindowArea() else nil
+		if area == nil then
+			if FFlagKeepSideSheetOpenBesideMenu then
+				this.MenuContainer.AutomaticSize = menuPos.AutomaticSize
+			end
+			local position, anchorPoint = applySideSheetLayoutToMenuContainer(menuPos.Position, menuPos.AnchorPoint)
+			return position, anchorPoint, menuPos.Size
+		end
+
+		local shieldDeviceOrigin = this.ClippingShield.AbsolutePosition
+			- GuiService:GetInsetArea(Enum.ScreenInsets.DeviceSafeInsets).Min
+		this.MenuContainer.AutomaticSize = Enum.AutomaticSize.None
+		return UDim2.fromOffset(area.position.X - shieldDeviceOrigin.X, area.position.Y - shieldDeviceOrigin.Y),
+			Vector2.zero,
+			UDim2.fromOffset(area.size.X, area.size.Y)
+	end
+
+	local function onScreenSizeChanged(didScreenSizeChange: boolean?)
 		-- Use the menu's current width because the camera viewport can lag behind a rotation.
 		-- Close only the People page when the paired layout no longer fits.
 		if
@@ -2309,6 +2434,25 @@ local function CreateSettingsHub()
 			and closePeoplePageWhenNoRoomBesideSideSheet(RobloxGui.AbsoluteSize.X)
 		then
 			return
+		end
+
+		-- A page beside the sheet takes the screen once a resize leaves no room for both.
+		-- Opening the menu also runs this, before the requested page is current and while the
+		-- caller still has the sheet up, so only a real resize may close it.
+		if
+			FFlagKeepSideSheetOpenBesideMenu
+			and didScreenSizeChange
+			and getSideSheetVisibility()
+			and this.Visible
+			and not getHasRoomForPeoplePage(false, RobloxGui.AbsoluteSize.X)
+		then
+			local pageName = getCurrentPageName()
+			if not doesMenuPageCloseSideSheet(pageName) and not shouldUseSideSheetPeoplePageLayout() then
+				setIsMenuShownBesideSideSheet(false)
+				toggleSideSheet(false)
+				logSidesheetClosed(SideSheetClosedSource.NoRoom)
+				return
+			end
 		end
 
 		local function getBackBarVisible()
@@ -2348,7 +2492,7 @@ local function CreateSettingsHub()
 		end
 
 		local menuPos = Theme.MenuContainerPosition(this.SettingsUIDelegate)
-		local largestPageSize = 600
+		local largestPageSize = InGameMenuConstants.PageMaxHeight
 		local fullScreenSize
 		if Flags.isInExperienceUIVREnabled then
 			fullScreenSize = this.SettingsUIDelegate:getFullScreenSize()
@@ -2367,9 +2511,15 @@ local function CreateSettingsHub()
 			bufferSize = 0
 		end
 
-		local menuContainerPosition, menuContainerAnchorPoint =
-			applySideSheetLayoutToMenuContainer(menuPos.Position, menuPos.AnchorPoint)
-		this.MenuContainer.Size = menuPos.Size
+		local menuContainerPosition, menuContainerAnchorPoint, menuContainerSize
+		if FFlagKeepSideSheetOpenBesideMenu then
+			menuContainerPosition, menuContainerAnchorPoint, menuContainerSize = applySharedMenuContainer(menuPos)
+		else
+			menuContainerPosition, menuContainerAnchorPoint =
+				applySideSheetLayoutToMenuContainer(menuPos.Position, menuPos.AnchorPoint)
+			menuContainerSize = menuPos.Size
+		end
+		this.MenuContainer.Size = menuContainerSize
 		this.MenuContainer.Position = menuContainerPosition
 		this.MenuContainer.AnchorPoint = menuContainerAnchorPoint
 
@@ -2399,7 +2549,12 @@ local function CreateSettingsHub()
 				if Flags.isInExperienceUIVREnabled then
 					this.HubBar.Size = UDim2.new(0, constrainMenuWidthForSideSheet(this.SettingsUIDelegate:getHubBarSize()), 0, 60)
 				else
-					this.HubBar.Size = UDim2.new(0, constrainMenuWidthForSideSheet(800), 0, 60)
+					this.HubBar.Size = UDim2.new(
+						0,
+						constrainMenuWidthForSideSheet(InGameMenuConstants.HubBarWidth),
+						0,
+						InGameMenuConstants.HubBarHeight
+					)
 				end
 			end
 		end
@@ -2415,6 +2570,21 @@ local function CreateSettingsHub()
 			if Flags.EngineFeatureTeleportHistoryButtons and getFrontBarVisible() and this.FrontBarRef:getValue() then
 				extraTopPadding = extraTopPadding + this.FrontBarRef:getValue().Size.Y.Offset
 			end
+		end
+
+		local sharedArea = if FFlagKeepSideSheetOpenBesideMenu and shouldInsetMenuForSideSheet()
+			then getBesideSideSheetWindowArea()
+			else nil
+		if sharedArea then
+			-- The card is the shared rectangle, and the menu's padding sits inside it.
+			local padding = this.MenuContainerPadding
+			this.HubBar.Size = UDim2.new(
+				0,
+				math.max(0, sharedArea.size.X - padding.PaddingLeft.Offset - padding.PaddingRight.Offset),
+				0,
+				this.HubBar.Size.Y.Offset
+			)
+			barSize = this.HubBar.Size.Y.Offset
 		end
 
 		--We need to wait and let the HubBar AbsoluteSize actually update.
@@ -2441,7 +2611,11 @@ local function CreateSettingsHub()
 				usableScreenHeight -= Theme.ExtraHubBottomPaddingMobile
 			end
 		end
-		if shouldUseSideSheetPeoplePageLayout() then
+		if
+			if FFlagKeepSideSheetOpenBesideMenu
+				then shouldInsetMenuForSideSheet()
+				else shouldUseSideSheetPeoplePageLayout()
+		then
 			-- Beside the sheet the menu sits the same distance from the top and bottom of the
 			-- screen as it does from the sheet. The stand-alone reservation leaves the menu's own
 			-- padding out and scales with the screen, which on a short landscape screen sizes the
@@ -2455,14 +2629,17 @@ local function CreateSettingsHub()
 			)
 		end
 
-		if FFlagSideSheetOpenPeoplePage then
+		if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu then
 			-- Holding the gutter open whether or not the bar is up keeps the page width from
 			-- changing as the page starts and stops scrolling. The People page sizes its cards
 			-- from that width and their height follows their width, so a page landing within a
 			-- scrollbar's width of the view would otherwise grow past it, take the bar, shrink
 			-- back under it, and lose the bar again on every frame. Only the page beside the
 			-- sheet pays for the gutter, since every other page would just show an empty strip.
-			this.PageView.VerticalScrollBarInset = if shouldUseSideSheetPeoplePageLayout()
+			local isMenuInsetForSideSheet = if FFlagKeepSideSheetOpenBesideMenu
+				then shouldInsetMenuForSideSheet()
+				else shouldUseSideSheetPeoplePageLayout()
+			this.PageView.VerticalScrollBarInset = if isMenuInsetForSideSheet
 				then Enum.ScrollBarInset.Always
 				else Enum.ScrollBarInset.ScrollBar
 		end
@@ -2524,8 +2701,23 @@ local function CreateSettingsHub()
 			usePageSize = usableScreenHeight
 		end
 
+		if sharedArea then
+			local padding = this.MenuContainerPadding
+			usePageSize = math.max(
+				minimumPageSize,
+				sharedArea.size.Y - barSize - padding.PaddingTop.Offset - padding.PaddingBottom.Offset - extraTopPadding
+			)
+		end
+
 		local newPageViewClipperSize = nil
-		if not isTenFootInterface then
+		if sharedArea then
+			newPageViewClipperSize = UDim2.new(
+				0,
+				this.HubBar.AbsoluteSize.X,
+				0,
+				usePageSize
+			)
+		elseif not isTenFootInterface then
 			if utility:IsSmallTouchScreen() then
 				local backButtonExtraSize = 0
 				local frontButtonExtraSize = 0
@@ -2573,6 +2765,9 @@ local function CreateSettingsHub()
 		local paddingX = padding.PaddingLeft.Offset + padding.PaddingRight.Offset
 		local paddingY = padding.PaddingTop.Offset + padding.PaddingBottom.Offset
 		this.ReactPage.Size = UDim2.new(0, this.HubBar.AbsoluteSize.X + paddingX, 0, usePageSize + barSize + paddingY)
+		if sharedArea then
+			this.ReactPage.Size = UDim2.fromOffset(sharedArea.size.X, sharedArea.size.Y)
+		end
 
 		this.PageViewClipper.Size = newPageViewClipperSize
 		if not isPortrait then
@@ -2588,20 +2783,36 @@ local function CreateSettingsHub()
 
 	end
 
-	if FFlagSideSheetOpenPeoplePage then
+	if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu then
 		local function scheduleSideSheetPeoplePageLayoutRefresh()
-			-- The People page always comes down with the sheet, so while the sheet is gone but the
+			-- A page beside the sheet comes down with it, so while the sheet is gone but the
 			-- page is still up the page is mid-dismissal. Restoring the stand-alone layout here
-			-- would stretch it back to full screen for the length of its close animation.
-			if isSideSheetPairedWithPeoplePage() and not getSideSheetVisibility() and getIsPeoplePageOpen() then
+			-- would stretch it back to full screen for the length of its close animation, and
+			-- clearing the beside-sheet flag before SideSheet's cleanup runs would strand it.
+			local pageName = getCurrentPageName()
+			local closingPageStaysOpen = doesMenuPageCloseSideSheet(pageName)
+			if
+				not closingPageStaysOpen
+				and not getSideSheetVisibility()
+				and (
+					(isSideSheetPairedWithPeoplePage() and getIsPeoplePageOpen())
+					or (FFlagKeepSideSheetOpenBesideMenu and getIsMenuShownBesideSideSheet(false))
+				)
+			then
 				return
 			end
 
-			local selectionBehaviorLeft = if shouldUseSideSheetPeoplePageLayout()
+			local isMenuInsetForSideSheet = if FFlagKeepSideSheetOpenBesideMenu
+				then shouldInsetMenuForSideSheet()
+				else shouldUseSideSheetPeoplePageLayout()
+			local selectionBehaviorLeft = if isMenuInsetForSideSheet
 				then Enum.SelectionBehavior.Escape
 				else Enum.SelectionBehavior.Stop
 			if this.Modal then
 				this.Modal.Visible = shouldShowSettingsHubModal()
+			end
+			if FFlagKeepSideSheetOpenBesideMenu then
+				publishIsMenuShownBesideSideSheet()
 			end
 			if this.Page then
 				this.Page.SelectionBehaviorLeft = selectionBehaviorLeft
@@ -2622,6 +2833,7 @@ local function CreateSettingsHub()
 			end)
 		end
 
+		this._scheduleSideSheetLayoutRefresh = scheduleSideSheetPeoplePageLayoutRefresh
 		this._sideSheetLayoutEffectDispose = Signals.createEffect(function(scope)
 			getSideSheetVisibility(scope)
 			getSideSheetDrawerWidth(scope)
@@ -2954,6 +3166,9 @@ local function CreateSettingsHub()
 		this.Pages.CurrentPage = pageToSwitchTo
 		this.Pages.CurrentPage.Active = true
 		this.CurrentPageSignal:fire(this.Pages.CurrentPage and this.Pages.CurrentPage.Page.Name or nil)
+		if FFlagKeepSideSheetOpenBesideMenu and this._scheduleSideSheetLayoutRefresh then
+			this._scheduleSideSheetLayoutRefresh()
+		end
 
 		if isSideSheetEnabled then
 			updatePageTitleHeader(this.Pages.CurrentPage)
@@ -3009,10 +3224,16 @@ local function CreateSettingsHub()
 		this.MenuContainerPadding.PaddingTop = pad.PaddingTop + topExtra
 
 		local menuPos = Theme.MenuContainerPosition(this.SettingsUIDelegate)
-		local menuContainerPosition, menuContainerAnchorPoint =
-			applySideSheetLayoutToMenuContainer(menuPos.Position, menuPos.AnchorPoint)
+		local menuContainerPosition, menuContainerAnchorPoint, menuContainerSize
+		if FFlagKeepSideSheetOpenBesideMenu then
+			menuContainerPosition, menuContainerAnchorPoint, menuContainerSize = applySharedMenuContainer(menuPos)
+		else
+			menuContainerPosition, menuContainerAnchorPoint =
+				applySideSheetLayoutToMenuContainer(menuPos.Position, menuPos.AnchorPoint)
+			menuContainerSize = menuPos.Size
+		end
 		this.MenuContainer.Position = menuContainerPosition
-		this.MenuContainer.Size = menuPos.Size
+		this.MenuContainer.Size = menuContainerSize
 		this.MenuContainer.AnchorPoint = menuContainerAnchorPoint
 
 		-- detect direction
@@ -3023,6 +3244,12 @@ local function CreateSettingsHub()
 		end
 		if direction == nil then
 			direction = 1
+		end
+
+		-- Pages beside the sheet share one rectangle, so a tab change replaces the page in place
+		-- instead of sliding it across the card the way the full-screen menu does.
+		if FFlagKeepSideSheetOpenBesideMenu and isSideSheetEnabled and shouldInsetMenuForSideSheet() then
+			skipAnimation = true
 		end
 
 		-- if we have a page we need to let it know to go away
@@ -3070,6 +3297,9 @@ local function CreateSettingsHub()
 		this.Pages.CurrentPage:Display(this.PageViewInnerFrame, skipAnimation)
 		this.Pages.CurrentPage.Active = true
 		this.CurrentPageSignal:fire(this.Pages.CurrentPage and this.Pages.CurrentPage.Page.Name or nil)
+		if FFlagKeepSideSheetOpenBesideMenu and this._scheduleSideSheetLayoutRefresh then
+			this._scheduleSideSheetLayoutRefresh()
+		end
 
 		if isSideSheetEnabled then
 			updatePageTitleHeader(this.Pages.CurrentPage)
@@ -3214,11 +3444,64 @@ local function CreateSettingsHub()
 		end
 
 	end
+	local function getDarkenBackgroundGoalTransparency(): number
+		return if Flags.isInExperienceUIVREnabled
+			then this.SettingsUIDelegate:getDarkBackgroundTheme().Transparency
+			else Theme.transparency("DarkenBackground")
+	end
+
+	-- While the side sheet is open with room beside it, this dim is the single backdrop for the
+	-- whole session so toggling or switching pages and windows never swaps or re-fades backdrops.
+	local function fadeDarkenBackgroundWithSideSheet(visible: boolean)
+		local darkenBackground = this.DarkenBackground
+		if not darkenBackground then
+			return
+		end
+
+		if this.DarkenBackgroundTween then
+			this.DarkenBackgroundTween:Cancel()
+		end
+		this._isFadingOutSideSheetDarkenBackground = not visible
+		if visible then
+			if not darkenBackground.Visible then
+				darkenBackground.BackgroundTransparency = 1
+			end
+			darkenBackground.Visible = true
+		end
+
+		local tween = TweenService:Create(
+			darkenBackground,
+			TweenInfo.new(getSideSheetAnimationDuration(), Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+			{ BackgroundTransparency = if visible then getDarkenBackgroundGoalTransparency() else 1 }
+		)
+		this.DarkenBackgroundTween = tween
+		tween.Completed:Connect(function(playbackState)
+			if playbackState == Enum.PlaybackState.Completed and this.DarkenBackgroundTween == tween then
+				this.DarkenBackgroundTween = nil
+				this._isFadingOutSideSheetDarkenBackground = false
+				if not visible and Flags.FFlagSettingsHubIndependentBackgroundVisibility then
+					darkenBackground.Visible = false
+				end
+			end
+		end)
+		tween:Play()
+	end
+
 	local setBackgroundVisibilityInternal = nil
 	if Flags.FFlagSettingsHubIndependentBackgroundVisibility then
 		setBackgroundVisibilityInternal = function(visible, noAnimation, wasPeoplePageOpenWithSideSheet)
 			if not this.DarkenBackground then
 				return
+			end
+
+			if FFlagKeepSideSheetOpenBesideMenu then
+				if this._isDarkenBackgroundHeldForSideSheet then
+					return
+				end
+				if not visible and this._isFadingOutSideSheetDarkenBackground then
+					return
+				end
+				this._isFadingOutSideSheetDarkenBackground = false
 			end
 
 			if not visible and this.DarkenBackground.Visible then
@@ -3237,9 +3520,7 @@ local function CreateSettingsHub()
 			)
 
 			if visible then
-				goalTransparency = if Flags.isInExperienceUIVREnabled
-					then this.SettingsUIDelegate:getDarkBackgroundTheme().Transparency
-					else Theme.transparency("DarkenBackground")
+				goalTransparency = getDarkenBackgroundGoalTransparency()
 				easingStyle = Enum.EasingStyle.Quad
 				movementTime = getShieldOpenTweenTime(if Constants then Constants.ShieldOpenAnimationTweenTime else 0.5)
 			end
@@ -3271,12 +3552,44 @@ local function CreateSettingsHub()
 		-- animation is timed against the paired surface the menu is leaving rather than whatever is
 		-- left once it is gone. A People page the sheet is not up beside keeps the menu's own timing.
 		local wasPeoplePageOpenWithSideSheet = shouldUseSideSheetPeoplePageLayout()
+		-- Read while the menu is still visible. A window taking the page's place sets the flag so
+		-- the sheet stays up; every other close, including the page's own X, takes the sheet too.
+		local menuWasBesideSideSheet = FFlagKeepSideSheetOpenBesideMenu and shouldInsetMenuForSideSheet()
+		local keepSideSheetOpenForReplacement = false
+		local animateCloseWithSideSheet = false
+		if FFlagKeepSideSheetOpenBesideMenu then
+			keepSideSheetOpenForReplacement = this._keepSideSheetOpenForMenuReplacement == true
+			this._keepSideSheetOpenForMenuReplacement = false
+			animateCloseWithSideSheet = this._animateCloseWithSideSheet == true
+			this._animateCloseWithSideSheet = false
+		end
+		local closeSheetWithMenu = not visible
+			and this.Visible
+			and not keepSideSheetOpenForReplacement
+			and not animateCloseWithSideSheet
+			and (isSideSheetPairedWithPeoplePage() or menuWasBesideSideSheet)
+		local sideSheetCloseSource = if FFlagKeepSideSheetOpenBesideMenu then this._sideSheetCloseSource else nil
+		if FFlagKeepSideSheetOpenBesideMenu then
+			this._sideSheetCloseSource = nil
+		end
 
-		if isSideSheetPairedWithPeoplePage() and not visible and this.Visible then
+		if closeSheetWithMenu then
 			-- The sheet and the page beside it are one surface, so whatever closes the menu closes
 			-- the sheet as well. Callers that go straight to the menu, such as examining an avatar
 			-- from the People page, never had a chance to dismiss the sheet themselves.
+			-- Leave and respawn hide the sheet first and leave the People pairing set, so this
+			-- can run again with nothing on screen. Only a sheet that is still visible is a close.
+			local wasSideSheetVisible = FFlagKeepSideSheetOpenBesideMenu and getSideSheetVisibility()
 			toggleSideSheet(false)
+			if wasSideSheetVisible then
+				logSidesheetClosed(
+					if sideSheetCloseSource ~= nil then sideSheetCloseSource else SideSheetClosedSource.MenuClosed
+				)
+			end
+		end
+
+		if FFlagKeepSideSheetOpenBesideMenu and (closeSheetWithMenu or animateCloseWithSideSheet) then
+			wasPeoplePageOpenWithSideSheet = true
 		end
 
 		local noAnimation
@@ -3314,7 +3627,12 @@ local function CreateSettingsHub()
 			this.PreferredTransparencyChangedConnection = nil
 		end
 
-		this.Modal.Visible = if FFlagSideSheetOpenPeoplePage then shouldShowSettingsHubModal() else this.Visible
+		this.Modal.Visible = if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu
+			then shouldShowSettingsHubModal()
+			else this.Visible
+		if FFlagKeepSideSheetOpenBesideMenu then
+			publishIsMenuShownBesideSideSheet()
+		end
 
 		if this.TabConnection then
 			this.TabConnection:disconnect()
@@ -3330,7 +3648,7 @@ local function CreateSettingsHub()
 		if this.Visible then
 			this.ResizedConnection = RobloxGui.Changed:connect(function(prop)
 				if prop == "AbsoluteSize" then
-					onScreenSizeChanged()
+					onScreenSizeChanged(if FFlagKeepSideSheetOpenBesideMenu then true else nil)
 				end
 			end)
 
@@ -3769,7 +4087,13 @@ local function CreateSettingsHub()
 	end
 
 	function this:SetBackgroundVisibility(visible, noAnimation)
-		if this.DarkenBackground.Visible == visible then return end
+		-- The sheet fade-out leaves the backdrop visible until the tween ends.
+		local showInterruptsSideSheetFade = FFlagKeepSideSheetOpenBesideMenu
+			and visible
+			and this._isFadingOutSideSheetDarkenBackground
+		if this.DarkenBackground.Visible == visible and not showInterruptsSideSheetFade then
+			return
+		end
 
 		setBackgroundVisibilityInternal(visible, noAnimation)
 	end
@@ -3782,6 +4106,51 @@ local function CreateSettingsHub()
 		setVisibilityInternal(not this.Visible, nil, nil, switchedFromGamepadInput, analyticsContext)
 	end
 
+	-- A Chrome window is about to occupy the rectangle the menu is in. Hide the menu without its
+	-- slide and leave the sheet up.
+	function this:ReplaceWithWindowBesideSideSheet()
+		this._keepSideSheetOpenForMenuReplacement = true
+		setVisibilityInternal(false, true)
+	end
+
+	-- The sheet has already started closing. Hide the menu on the sheet's curve without asking
+	-- the sheet to close a second time.
+	function this:CloseForSideSheet()
+		this._animateCloseWithSideSheet = true
+		setVisibilityInternal(false)
+	end
+
+	if FFlagKeepSideSheetOpenBesideMenu then
+		this._sideSheetDimEffectDispose = Signals.createEffect(function(scope)
+			local shouldHoldDimForSideSheet = getSideSheetVisibility(scope) and getHasRoomForPeoplePage(scope)
+			if shouldHoldDimForSideSheet then
+				if not this._isDarkenBackgroundHeldForSideSheet then
+					this._isDarkenBackgroundHeldForSideSheet = true
+					this._isFadingOutSideSheetDarkenBackground = false
+					if this.DarkenBackground and this.DarkenBackground:IsA("GuiButton") then
+						this.DarkenBackground.Modal = true
+					end
+					fadeDarkenBackgroundWithSideSheet(true)
+				end
+			elseif this._isDarkenBackgroundHeldForSideSheet then
+				this._isDarkenBackgroundHeldForSideSheet = false
+				if this.DarkenBackground and this.DarkenBackground:IsA("GuiButton") then
+					this.DarkenBackground.Modal = false
+				end
+				-- Leave and respawn close the sheet to take the screen themselves, so the menu
+				-- keeps the dim it already has. Every other close fades the dim out with the sheet.
+				local pageName = getCurrentPageName()
+				local menuStaysOpenAlone =
+					doesMenuStayOpenAloneOnSideSheetRelease(this.Visible, pageName, RobloxGui.AbsoluteSize.X)
+				local standaloneChatStaysOpen = InExperienceAppChatModal:getVisible()
+					and getWindowShownBesideSideSheet(false) ~= SideSheetIntegrationIds.ConnectDropdown
+				if not menuStaysOpenAlone and not standaloneChatStaysOpen then
+					fadeDarkenBackgroundWithSideSheet(false)
+				end
+			end
+		end)
+	end
+
 	function this:AddToMenuStack(newItem)
 		if this.MenuStack[#this.MenuStack] ~= newItem then
 			this.MenuStack[#this.MenuStack + 1] = newItem
@@ -3789,16 +4158,47 @@ local function CreateSettingsHub()
 	end
 
 	function this:InviteToGame()
+		-- The side sheet row claims this id before opening, then dismisses the menu itself.
+		-- Invite Friends on the People page has not claimed it yet: claim it here and close only
+		-- the page, so the invite takes the page's place and the sheet stays up.
+		local inviteClaimedBeforeOpen = FFlagKeepSideSheetOpenBesideMenu
+			and getWindowShownBesideSideSheet(false) == SideSheetIntegrationIds.InviteFriends
+		local openInviteBesideSideSheet = FFlagKeepSideSheetOpenBesideMenu
+			and not inviteClaimedBeforeOpen
+			and this.Visible
+			and shouldInsetMenuForSideSheet()
+		local openedRobloxInviteBesideSideSheet = false
+		local function releaseUnpositionableInviteClaim()
+			if inviteClaimedBeforeOpen then
+				setWindowShownBesideSideSheet(nil)
+			end
+		end
+
 		if game:GetEngineFeature("PlatformFriendsService") and
 			PlatformFriendsService and
 			PlatformFriendsService:IsInviteFriendsEnabled() then
+			-- The platform UI cannot sit in the rectangle beside the sheet.
+			if FFlagKeepSideSheetOpenBesideMenu then
+				releaseUnpositionableInviteClaim()
+			end
 			PlatformFriendsService:ShowInviteFriendsUI()
 		elseif UserInputService:GetPlatform() == Enum.Platform.XBoxOne then
+			if FFlagKeepSideSheetOpenBesideMenu then
+				releaseUnpositionableInviteClaim()
+			end
 			if PlatformService then
 				PlatformService:PopupGameInviteUI()
 			end
 		else
-			if not Flags.FFlagAddInviteFriendsIntegration or this.Visible then
+			if openInviteBesideSideSheet then
+				openedRobloxInviteBesideSideSheet = true
+				-- People opened with the sheet. The invite takes that page's place, so the pairing
+				-- has to drop before the menu hides or later closes still treat People as open.
+				setDidSideSheetOpenWithPeoplePage(false)
+				setWindowShownBesideSideSheet(SideSheetIntegrationIds.InviteFriends)
+				this:ReplaceWithWindowBesideSideSheet()
+				this:SetVisibility(false)
+			elseif not inviteClaimedBeforeOpen and (not Flags.FFlagAddInviteFriendsIntegration or this.Visible) then
 				this:ToggleVisibility()
 			end
 			GameInviteModalManager:openModal({
@@ -3810,7 +4210,20 @@ local function CreateSettingsHub()
 			end
 		end
 
-		if isSideSheetPairedWithPeoplePage() then
+		-- Platform and Xbox UI leave the People page where it is, so the paired sheet closes.
+		-- The in-experience modal that took the page's place, and an invite the row claimed
+		-- before opening, keep the sheet up.
+		if FFlagKeepSideSheetOpenBesideMenu then
+			if
+				shouldDismissPairedSideSheetAfterInvite(
+					isSideSheetPairedWithPeoplePage(),
+					inviteClaimedBeforeOpen,
+					openedRobloxInviteBesideSideSheet
+				)
+			then
+				toggleSideSheet(false)
+			end
+		elseif isSideSheetPairedWithPeoplePage() then
 			-- Every branch above takes over from the People page, whether by replacing it in the
 			-- menu, covering it with a modal, or handing off to a platform UI, so the side sheet
 			-- it was paired with has to come down as well. This runs last because the page swap
@@ -4058,7 +4471,7 @@ local function CreateSettingsHub()
 		this.ExitModalPage:SetHub(this)
 	end
 
-	if isSubjectToDesktopPolicies() and InExperienceCapabilities.canNavigateHome then
+	if not Flags.FFlagRemoveLeaveGameToHomePage and isSubjectToDesktopPolicies() and InExperienceCapabilities.canNavigateHome then
 		this.LeaveGameToHomePage = require(RobloxGui.Modules.Settings.Pages.LeaveGameToHome)
 		this.LeaveGameToHomePage:SetHub(this)
 	end
@@ -4068,7 +4481,18 @@ local function CreateSettingsHub()
 
 	local enableSpatialUICapturesFix = Flags.isInExperienceUIVREnabled and Flags.FFlagFixSpatialUICaptures
 
-	if eligibleForCapturesFeature and (if enableSpatialUICapturesFix then not isSpatial() else true) then
+	local cloudClientService = if Flags.FFlagUseUIOverlayForCloudPlay then getCloudClientService() else nil
+
+	if
+		cloudClientService
+		and cloudClientService.IsCloudClient
+		and (if enableSpatialUICapturesFix then not isSpatial() else true)
+	then
+		-- The Captures app can't run in Cloud Play. Explain why even when policy would hide the Gallery.
+		local CapturesPageWrapper = require(RobloxGui.Modules.Settings.Pages.CapturesPageWrapper)
+		CapturesPageWrapper:ShowUnavailable(this, this.PageViewClipper)
+		this.CapturesPage = CapturesPageWrapper
+	elseif eligibleForCapturesFeature and (if enableSpatialUICapturesFix then not isSpatial() else true) then
 		local CapturesPageWrapper = require(RobloxGui.Modules.Settings.Pages.CapturesPageWrapper)
 
 		local function closeSettingsMenu()
@@ -4123,7 +4547,7 @@ local function CreateSettingsHub()
 		this:AddPage(this.ExitModalPage)
 	end
 
-	if this.LeaveGameToHomePage then
+	if not Flags.FFlagRemoveLeaveGameToHomePage and this.LeaveGameToHomePage then
 		this:AddPage(this.LeaveGameToHomePage)
 	end
 
@@ -4147,7 +4571,10 @@ local function CreateSettingsHub()
 					end
 					if isSideSheetEnabled then
 						if getSideSheetVisibility() then
-							if isSideSheetPairedWithPeoplePage() and getIsPeoplePageOpen() then
+							if
+								(isSideSheetPairedWithPeoplePage() and getIsPeoplePageOpen())
+								or (FFlagKeepSideSheetOpenBesideMenu and shouldInsetMenuForSideSheet())
+							then
 								-- Close the paired page in this frame. The side sheet takes it down
 								-- on its own, but only once React has re-rendered, which leaves the
 								-- sheet visibly leading the page out.
@@ -4189,7 +4616,10 @@ local function CreateSettingsHub()
 		end
 		if isSideSheetEnabled and (Flags.FFlagSideSheetAndroidBack or shouldAndroidBackUseSideSheet()) then
 			if getSideSheetVisibility() then
-				if isSideSheetPairedWithPeoplePage() and getIsPeoplePageOpen() then
+				if
+					(isSideSheetPairedWithPeoplePage() and getIsPeoplePageOpen())
+					or (FFlagKeepSideSheetOpenBesideMenu and shouldInsetMenuForSideSheet())
+				then
 					this:SetVisibility(false)
 				else
 					toggleSideSheet(false)
@@ -4312,6 +4742,12 @@ local function CreateSettingsHub()
 		this.SettingsShowSignal:connect(function(visible)
 			if visible then
 				connection = InExperienceAppChatModal.default.visibilitySignal.Event:Connect(function(visible)
+					-- The side sheet row that opened chat beside it hides the menu itself without
+					-- closing the sheet. With immediate signal behavior, this runs first and would
+					-- close the menu the regular way, which takes the sheet and the chat down.
+					if Flags.FFlagAppChatLeaveMenuHandoffToSideSheet and isAppChatShownBesideSideSheet() then
+						return
+					end
 					if visible and this.Visible then
 						this:SetVisibility(false, true)
 					end
@@ -4417,9 +4853,14 @@ end)
 
 local SettingsHubInstance = CreateSettingsHub()
 
-if FFlagSideSheetOpenPeoplePage then
+if FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu then
 	setupPeoplePageOpenTracking(SettingsHubInstance)
+end
+if FFlagSideSheetOpenPeoplePage then
 	setupInGameMenuPeoplePageActions(SettingsHubInstance)
+end
+if FFlagKeepSideSheetOpenBesideMenu then
+	setupMenuBesideSideSheet(SettingsHubInstance)
 end
 
 function moduleApiTable:GetExperienceControlStore()
@@ -4438,8 +4879,13 @@ function moduleApiTable:ToggleVisibility(switchedFromGamepadInput, analyticsCont
 	SettingsHubInstance:ToggleVisibility(switchedFromGamepadInput, analyticsContext)
 end
 
-function moduleApiTable:SwitchToPage(pageToSwitchTo, ignoreStack)
-	SettingsHubInstance:SwitchToPage(pageToSwitchTo, ignoreStack, 1)
+function moduleApiTable:SwitchToPage(pageToSwitchTo, ignoreStack, direction, skipAnimation)
+	if FFlagKeepSideSheetOpenBesideMenu then
+		local resolvedDirection = if direction == nil then 1 else direction
+		SettingsHubInstance:SwitchToPage(pageToSwitchTo, ignoreStack, resolvedDirection, skipAnimation)
+	else
+		SettingsHubInstance:SwitchToPage(pageToSwitchTo, ignoreStack, 1)
+	end
 end
 
 if Flags.FFlagAddUILessMode and Flags.FIntAddUILessModeVariant ~= 0 then

@@ -1,6 +1,7 @@
-export type StatusIndicatorSize = "XSmall" | "Small" | "Medium" | "Large" | "Pictogram"
+export type StatusIndicatorSize = "XXSmall" | "XSmall" | "Small" | "Medium" | "Large" | "Pictogram"
 
 local StatusIndicatorSize = {
+	XXSmall = "XXSmall" :: "XXSmall",
 	XSmall = "XSmall" :: "XSmall",
 	Small = "Small" :: "Small",
 	Medium = "Medium" :: "Medium",

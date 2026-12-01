@@ -19,7 +19,7 @@ local capturedSnackbarProps: any
 jest.mock(CorePackages.Packages.Foundation, function()
 	local actual = jest.requireActual(CorePackages.Packages.Foundation)
 	local mocked = table.clone(actual)
-	mocked.Snackbar = function(props)
+	mocked.Snackbar_DEPRECATED = function(props)
 		capturedSnackbarProps = props
 		return React.createElement("TextLabel", {
 			Name = "MockSnackbar",

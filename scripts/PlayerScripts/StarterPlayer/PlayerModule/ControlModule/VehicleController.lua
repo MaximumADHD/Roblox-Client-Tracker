@@ -14,9 +14,6 @@ local vehicleContext = inputContexts:WaitForChild("VehicleContext")
 local throttleAction = vehicleContext:WaitForChild("ThrottleAction") :: InputAction
 local steerAction = vehicleContext:WaitForChild("SteerAction") :: InputAction
 
-local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
-local FlagUtil = CommonUtils.get("FlagUtil")
-
 local VehicleController = {}
 VehicleController.__index = VehicleController
 

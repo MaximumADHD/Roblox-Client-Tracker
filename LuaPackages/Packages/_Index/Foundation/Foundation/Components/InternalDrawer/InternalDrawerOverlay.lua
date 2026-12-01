@@ -239,6 +239,7 @@ local function InternalDrawerOverlay(props: InternalDrawerOverlayProps, ref: Rea
 								}, props.children)
 								else React.createElement(ScrollView, {
 									LayoutOrder = 2,
+									selection = { Selectable = false },
 									scroll = {
 										AutomaticCanvasSize = Enum.AutomaticSize.Y,
 										CanvasSize = UDim2.fromScale(1, 0),

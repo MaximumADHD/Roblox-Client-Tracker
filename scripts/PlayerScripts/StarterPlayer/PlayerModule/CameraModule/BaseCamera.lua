@@ -9,7 +9,6 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
 local ConnectionUtil = CommonUtils.get("ConnectionUtil")
-local FlagUtil = CommonUtils.get("FlagUtil")
 
 local CameraUtils = require(script.Parent:WaitForChild("CameraUtils"))
 local ZoomController = require(script.Parent:WaitForChild("ZoomController"))
@@ -180,7 +179,7 @@ function BaseCamera:_setUpConfigurations()
 	self:OnPlayerCameraPropertyChange()
 end
 
-function BaseCamera:OnCharacterAdded(char)
+function BaseCamera:OnCharacterAdded(_char)
 	-- the camera should only reset when the character dies and respawns
 	-- not when the camera disables and reenables
 	self.resetCameraAngle = self.resetCameraAngle or self:GetEnabled()
@@ -754,7 +753,7 @@ function BaseCamera:IsInFirstPerson()
 	return self.inFirstPerson
 end
 
-function BaseCamera:Update(dt)
+function BaseCamera:Update(_dt)
 	error("BaseCamera:Update() This is a virtual function that should never be getting called.", 2)
 end
 

@@ -62,9 +62,11 @@ jest.mock(Chrome.ChromeShared.Service.ChromeUtils, function()
 end)
 
 -- Run the dismissal action synchronously so the open path is exercised inline.
+local dismissCalls = 0
 jest.mock(Chrome.Integrations.ChromeIntegrationUtils, function()
 	return {
 		dismissRobloxMenuAndRun = function(action)
+			dismissCalls += 1
 			action()
 		end,
 	}
@@ -148,9 +150,14 @@ jest.mock(CorePackages.Workspace.Packages.AppChat.InExperienceAppChatModal, func
 	}
 end)
 
+local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local ChatEntryPointNames = require(CorePackages.Workspace.Packages.SocialCommon).Enums.ChatEntryPointNames
 local FFlagAppChatDistinctUnibarEntryPoint =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAppChatDistinctUnibarEntryPoint
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
+local IntegrationIds = require(CorePackages.Workspace.Packages.InExperienceSideSheet).Constants.IntegrationIds
 local registerConnectIntegration = require(script.Parent.registerConnectIntegration)
 
 local function activate(id: string)
@@ -163,6 +170,10 @@ describe("registerConnectIntegration entry point", function()
 	beforeEach(function()
 		appChatModalVisible = false
 		table.clear(setVisibleCalls)
+		dismissCalls = 0
+		if FFlagKeepSideSheetOpenBesideMenu then
+			require(CorePackages.Workspace.Packages.InExperienceSideSheet).setWindowShownBesideSideSheet(nil)
+		end
 	end)
 
 	it("SHOULD open AppChat from connect_unibar with the unibar-specific entry point", function()
@@ -177,11 +188,70 @@ describe("registerConnectIntegration entry point", function()
 		end
 	end)
 
+	if FFlagKeepSideSheetOpenBesideMenu then
+		it("SHOULD replace the menu from the unibar connect icon", function()
+			registerConnectIntegration("connect_unibar", 0)
+
+			expect(lastRegisterProps.sideSheetOpenBehavior).toBe(SideSheetOpenBehavior.WindowBesideSheet)
+		end)
+
+		it("SHOULD replace the menu from the connect dropdown", function()
+			registerConnectIntegration(IntegrationIds.ConnectDropdown, 0)
+
+			expect(lastRegisterProps.sideSheetOpenBehavior).toBe(SideSheetOpenBehavior.WindowBesideSheet)
+		end)
+	else
+		it("SHOULD omit side sheet open behavior for the unibar connect icon", function()
+			registerConnectIntegration("connect_unibar", 0)
+
+			expect(lastRegisterProps.sideSheetOpenBehavior).toBeNil()
+		end)
+
+		it("SHOULD omit side sheet open behavior for the connect dropdown", function()
+			registerConnectIntegration(IntegrationIds.ConnectDropdown, 0)
+
+			expect(lastRegisterProps.sideSheetOpenBehavior).toBeNil()
+		end)
+	end
+
 	it("SHOULD open AppChat from connect_dropdown without an entry-point override", function()
-		activate("connect_dropdown")
+		activate(IntegrationIds.ConnectDropdown)
 
 		expect(#setVisibleCalls).toBe(1)
 		expect(setVisibleCalls[1].visible).toBe(true)
 		expect(setVisibleCalls[1].entryPoint).toBeNil()
+		expect(dismissCalls).toBe(1)
+	end)
+
+	local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+	if InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu then
+		it("SHOULD open Friends Chat beside the sheet without dismissing the menu", function()
+			InExperienceSideSheet.setWindowShownBesideSideSheet(IntegrationIds.ConnectDropdown)
+
+			activate(IntegrationIds.ConnectDropdown)
+
+			expect(dismissCalls).toBe(0)
+			expect(#setVisibleCalls).toBe(1)
+			expect(setVisibleCalls[1].visible).toBe(true)
+		end)
+
+		it("SHOULD keep chat open when its row claimed the spot", function()
+			appChatModalVisible = true
+			InExperienceSideSheet.setWindowShownBesideSideSheet(IntegrationIds.ConnectDropdown)
+
+			activate(IntegrationIds.ConnectDropdown)
+
+			expect(dismissCalls).toBe(0)
+			expect(#setVisibleCalls).toBe(0)
+		end)
+	end
+
+	it("SHOULD hide chat that is already open when its row did not claim the spot", function()
+		appChatModalVisible = true
+
+		activate(IntegrationIds.ConnectDropdown)
+
+		expect(#setVisibleCalls).toBe(1)
+		expect(setVisibleCalls[1].visible).toBe(false)
 	end)
 end)

@@ -28,7 +28,9 @@ local ChromeUtils = require(script.Parent.ChromeUtils)
 local ChromePackage = require(CorePackages.Workspace.Packages.Chrome)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagEnableSideSheetWidgets = SharedFlags.FFlagEnableSideSheetWidgets
+local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetUnifiedMenuOrder = SharedFlags.FFlagSideSheetUnifiedMenuOrder
+local FFlagAllowGrayUnsupportedFeatures = SharedFlags.FFlagAllowGrayUnsupportedFeatures
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
 local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 
@@ -205,6 +207,49 @@ if FFlagChromeNineDotActivityIndicator then
 	end)
 end
 
+describe("activate", function()
+	local function registerDisabledIntegration(service: ChromeService.ChromeService)
+		local activated = jest.fn()
+		local disabledActivated = jest.fn()
+		service:register({
+			id = "disabled_integration",
+			label = "CoreScripts.TopBar.Leave",
+			initialAvailability = ChromeService.AvailabilitySignal.Available,
+			activated = activated,
+			disabledActivated = disabledActivated,
+			isDisabled = true,
+			components = {},
+		})
+		return activated, disabledActivated
+	end
+
+	if FFlagAllowGrayUnsupportedFeatures then
+		it("SHOULD call disabledActivated instead of activated WHEN the integration is disabled", function()
+			local service: ChromeService.ChromeService = ChromeService.new()
+			local activated, disabledActivated = registerDisabledIntegration(service)
+
+			service:activate("disabled_integration")
+
+			expect(activated).never.toHaveBeenCalled()
+			expect(disabledActivated).toHaveBeenCalledTimes(1)
+			expect(disabledActivated).toHaveBeenCalledWith(service._integrations.disabled_integration)
+		end)
+	else
+		it(
+			"SHOULD call activated WHEN the integration is disabled and FFlagAllowGrayUnsupportedFeatures is off",
+			function()
+				local service: ChromeService.ChromeService = ChromeService.new()
+				local activated, disabledActivated = registerDisabledIntegration(service)
+
+				service:activate("disabled_integration")
+
+				expect(activated).toHaveBeenCalledTimes(1)
+				expect(disabledActivated).never.toHaveBeenCalled()
+			end
+		)
+	end
+end)
+
 describe("updateMenuList", function()
 	it("SHOULD include open windows from menu config in windowList", function()
 		local service: ChromeService.ChromeService = ChromeService.new()
@@ -331,6 +376,41 @@ describe("updateMenuList with FFlagEnableChromeWindowsNotInMenu", function()
 end)
 
 if isSideSheetEnabled then
+	describe("side sheet open behavior", function()
+		local function registerIntegration(behavior: ChromePackage.SideSheetOpenBehavior?)
+			local service = ChromeService.new()
+			return service:register({
+				id = "unset_integration",
+				label = "CoreScripts.TopBar.Leave",
+				initialAvailability = ChromeService.AvailabilitySignal.Available,
+				activated = function() end,
+				sideSheetOpenBehavior = behavior,
+			})
+		end
+
+		if FFlagKeepSideSheetOpenBesideMenu then
+			it("SHOULD close the sheet when an integration does not set a behavior", function()
+				local integration = registerIntegration(nil)
+
+				expect(integration.sideSheetOpenBehavior).toBe(ChromePackage.Enums.SideSheetOpenBehavior.CloseSheet)
+			end)
+
+			it("SHOULD keep an explicit menu-beside-sheet behavior", function()
+				local integration = registerIntegration(ChromePackage.Enums.SideSheetOpenBehavior.MenuBesideSheet)
+
+				expect(integration.sideSheetOpenBehavior).toBe(
+					ChromePackage.Enums.SideSheetOpenBehavior.MenuBesideSheet
+				)
+			end)
+		else
+			it("SHOULD leave side sheet open behavior unset when the rollout flag is off", function()
+				local integration = registerIntegration(nil)
+
+				expect(integration.sideSheetOpenBehavior).toBeNil()
+			end)
+		end
+	end)
+
 	describe("updateSideSheet menu sections", function()
 		local function registerMenuIntegration(
 			service: ChromeService.ChromeService,

@@ -71,6 +71,9 @@ end)
 jest.mock(CorePackages.Workspace.Packages.Chrome, function()
 	return {
 		Enums = {
+			SideSheetOpenBehavior = {
+				WindowBesideSheet = "window_beside_sheet",
+			},
 			SideSheetPlacement = {
 				AboveFold = "AboveFold",
 			},

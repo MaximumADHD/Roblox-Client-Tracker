@@ -4,7 +4,8 @@
 -- package and acts as the explicit allowlist of themes Foundation ships. The
 -- values must stay assignable to `RbxDesignFoundations.Theme`.
 export type ThemeName =
-	"CircuitRush"
+	"Christmas2026"
+	| "CircuitRush"
 	| "Classic"
 	| "CosmicDust"
 	| "Default"
@@ -24,6 +25,7 @@ export type ThemeName =
 	| "SuperCharge"
 
 local ThemeName = {
+	Christmas2026 = "Christmas2026" :: "Christmas2026",
 	CircuitRush = "CircuitRush" :: "CircuitRush",
 	Classic = "Classic" :: "Classic",
 	CosmicDust = "CosmicDust" :: "CosmicDust",

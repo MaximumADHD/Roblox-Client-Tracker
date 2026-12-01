@@ -4,6 +4,9 @@ local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 
 local Chrome = require(CorePackages.Workspace.Packages.Chrome)
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
+local SideSheetOpenBehavior = Chrome.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = Chrome.Enums.SideSheetPlacement
 local Foundation = require(CorePackages.Packages.Foundation)
 local React = require(CorePackages.Packages.React)
@@ -45,6 +48,7 @@ return ChromeService:register({
 	initialAvailability = ChromeService.AvailabilitySignal.Available,
 	id = "music_entrypoint",
 	sideSheetPlacement = SideSheetPlacement.BelowFold,
+	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	draggable = true,
 	cachePosition = true,
 	windowSize = windowSize,

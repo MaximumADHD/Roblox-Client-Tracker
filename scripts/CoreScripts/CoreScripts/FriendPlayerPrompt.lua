@@ -11,7 +11,6 @@ local StarterGui = game:GetService("StarterGui")
 local PlayersService = game:GetService("Players")
 local CoreGuiService = game:GetService("CoreGui")
 local AnalyticsService = game:GetService("RbxAnalyticsService")
-local IxpService = game:GetService("IXPService")
 local CorePackages = game:GetService("CorePackages")
 
 local RobloxGui = CoreGuiService.RobloxGui
@@ -31,8 +30,6 @@ local UserRelationshipModals = require(CorePackages.Workspace.Packages.UserRelat
 
 local LegacyThumbnailUrls = require(CoreGuiModules.Common.LegacyThumbnailUrls)
 local FFlagRemoveHardCodedFriendLimitPrompt = require(CoreGuiModules.Flags.FFlagRemoveHardCodedFriendLimitPrompt)
-local FFlagFriendRequestModalIxpEnabled = game:DefineFastFlag("FriendRequestModalIxpEnabled", false)
-local FStringFriendRequestModalIxpLayer = game:DefineFastString("FriendRequestModalIxpLayer", "")
 
 local THUMBNAIL_SIZE = 200
 local BUST_THUMBNAIL_SIZE = 420
@@ -95,11 +92,8 @@ function DoPromptRequestFriendPlayer(playerToFriend)
 		return
 	end
 
-	if FFlagFriendRequestModalIxpEnabled then
-		IxpService:LogFlagLinkedUserLayerExposure(FStringFriendRequestModalIxpLayer)
-	end
-		UserRelationshipModals.launchPromptFriendRequestModal(playerToFriend.UserId)
-		return
+	UserRelationshipModals.launchPromptFriendRequestModal(playerToFriend.UserId)
+	return
 end
 
 function PromptRequestFriendPlayer(player)

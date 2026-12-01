@@ -13,7 +13,6 @@ local FlagUtil = CommonUtils.get("FlagUtil")
 
 --[[ Flags ]]
 --
-local FFlagUserRaycastUpdateAPI = FlagUtil.getUserFlag("UserRaycastUpdateAPI2")
 local FFlagUserPlayerModuleEngineAPI = FlagUtil.getUserFlag("UserPlayerModuleEngineAPI")
 
 --[[ Constants ]]
@@ -259,25 +258,14 @@ function Invisicam:CharacterOutlineBehavior(castPoints)
 
 		offset = Vector3.new(offset.X, math.max(offset.Y, -2.25), offset.Z)
 
-		if FFlagUserRaycastUpdateAPI then
-			includeParams.FilterDescendantsInstances = partsWhitelist
-			local raycastResult = game.Workspace:Raycast(centerPoint + offset, -3 * offset, includeParams)
+		includeParams.FilterDescendantsInstances = partsWhitelist
+		local raycastResult = game.Workspace:Raycast(centerPoint + offset, -3 * offset, includeParams)
 
-			if raycastResult then
-				-- Use hit point as the cast point, but nudge it slightly inside the character so that bumping up against
-				-- walls is less likely to cause a transparency glitch
-				local position = raycastResult.Position
-				castPoints[#castPoints + 1] = position + 0.2 * (centerPoint - position).unit
-			end
-		else
-			local ray = Ray.new(centerPoint + offset, -3 * offset)
-			local hit, hitPoint = game.Workspace:FindPartOnRayWithWhitelist(ray, partsWhitelist, false)
-
-			if hit then
-				-- Use hit point as the cast point, but nudge it slightly inside the character so that bumping up against
-				-- walls is less likely to cause a transparency glitch
-				castPoints[#castPoints + 1] = hitPoint + 0.2 * (centerPoint - hitPoint).unit
-			end
+		if raycastResult then
+			-- Use hit point as the cast point, but nudge it slightly inside the character so that bumping up against
+			-- walls is less likely to cause a transparency glitch
+			local position = raycastResult.Position
+			castPoints[#castPoints + 1] = position + 0.2 * (centerPoint - position).unit
 		end
 	end
 end
@@ -319,102 +307,52 @@ function Invisicam:SmartCircleBehavior(castPoints)
 		-- Vector from camera to point on the circle being tested
 		local vp = circlePoint - self.camera.CFrame.Position
 
-		if FFlagUserRaycastUpdateAPI then
-			excludeParams.FilterDescendantsInstances = { self.char }
-			local raycastResult = game.Workspace:Raycast(torsoPoint, circlePoint - torsoPoint, excludeParams)
+		excludeParams.FilterDescendantsInstances = { self.char }
+		local raycastResult = game.Workspace:Raycast(torsoPoint, circlePoint - torsoPoint, excludeParams)
 
-			local castPoint = circlePoint
+		local castPoint = circlePoint
+		if raycastResult then
+			local position = raycastResult.Position
+			local normal = raycastResult.Normal
+			local hprime = position + 0.1 * normal.unit -- Slightly offset hit point from the hit surface
+			local v0 = hprime - torsoPoint -- Vector from torso to offset hit point
+
+			local perp = (v0:Cross(vp)).unit
+
+			-- Vector from the offset hit point, along the hit surface
+			local v1 = (perp:Cross(normal)).unit
+
+			-- Vector from camera to offset hit
+			local vprime = (hprime - self.camera.CFrame.Position).unit
+
+			-- This dot product checks to see if the vector along the hit surface would hit the correct
+			-- side of the invisicam cone, or if it would cross the camera look vector and hit the wrong side
+			if v0.unit:Dot(-v1) < v0.unit:Dot(vprime) then
+				castPoint = RayIntersection(hprime, v1, circlePoint, vp)
+
+				if castPoint.Magnitude > 0 then
+					raycastResult = game.Workspace:Raycast(hprime, castPoint - hprime, excludeParams)
+
+					if raycastResult then
+						local hprime2 = raycastResult.Position + 0.1 * raycastResult.Normal.Unit
+						castPoint = hprime2
+					end
+				else
+					castPoint = hprime
+				end
+			else
+				castPoint = hprime
+			end
+
+			raycastResult = game.Workspace:Raycast(torsoPoint, castPoint - torsoPoint, excludeParams)
+
 			if raycastResult then
-				local position = raycastResult.Position
-				local normal = raycastResult.Normal
-				local hprime = position + 0.1 * normal.unit -- Slightly offset hit point from the hit surface
-				local v0 = hprime - torsoPoint -- Vector from torso to offset hit point
-
-				local perp = (v0:Cross(vp)).unit
-
-				-- Vector from the offset hit point, along the hit surface
-				local v1 = (perp:Cross(normal)).unit
-
-				-- Vector from camera to offset hit
-				local vprime = (hprime - self.camera.CFrame.Position).unit
-
-				-- This dot product checks to see if the vector along the hit surface would hit the correct
-				-- side of the invisicam cone, or if it would cross the camera look vector and hit the wrong side
-				if v0.unit:Dot(-v1) < v0.unit:Dot(vprime) then
-					castPoint = RayIntersection(hprime, v1, circlePoint, vp)
-
-					if castPoint.Magnitude > 0 then
-						raycastResult = game.Workspace:Raycast(hprime, castPoint - hprime, excludeParams)
-
-						if raycastResult then
-							local hprime2 = raycastResult.Position + 0.1 * raycastResult.Normal.Unit
-							castPoint = hprime2
-						end
-					else
-						castPoint = hprime
-					end
-				else
-					castPoint = hprime
-				end
-
-				raycastResult = game.Workspace:Raycast(torsoPoint, castPoint - torsoPoint, excludeParams)
-
-				if raycastResult then
-					local castPoint2 = raycastResult.Position - 0.1 * (castPoint - torsoPoint).unit
-					castPoint = castPoint2
-				end
+				local castPoint2 = raycastResult.Position - 0.1 * (castPoint - torsoPoint).unit
+				castPoint = castPoint2
 			end
-
-			castPoints[#castPoints + 1] = castPoint
-		else
-			local ray = Ray.new(torsoPoint, circlePoint - torsoPoint)
-			local hit, hp, hitNormal = game.Workspace:FindPartOnRayWithIgnoreList(ray, { self.char }, false, false)
-			local castPoint = circlePoint
-
-			if hit then
-				local hprime = hp + 0.1 * hitNormal.unit -- Slightly offset hit point from the hit surface
-				local v0 = hprime - torsoPoint -- Vector from torso to offset hit point
-
-				local perp = (v0:Cross(vp)).unit
-
-				-- Vector from the offset hit point, along the hit surface
-				local v1 = (perp:Cross(hitNormal)).unit
-
-				-- Vector from camera to offset hit
-				local vprime = (hprime - self.camera.CFrame.Position).unit
-
-				-- This dot product checks to see if the vector along the hit surface would hit the correct
-				-- side of the invisicam cone, or if it would cross the camera look vector and hit the wrong side
-				if v0.unit:Dot(-v1) < v0.unit:Dot(vprime) then
-					castPoint = RayIntersection(hprime, v1, circlePoint, vp)
-
-					if castPoint.Magnitude > 0 then
-						local ray = Ray.new(hprime, castPoint - hprime)
-						local hit, hitPoint, hitNormal =
-							game.Workspace:FindPartOnRayWithIgnoreList(ray, { self.char }, false, false)
-
-						if hit then
-							local hprime2 = hitPoint + 0.1 * hitNormal.unit
-							castPoint = hprime2
-						end
-					else
-						castPoint = hprime
-					end
-				else
-					castPoint = hprime
-				end
-
-				local ray = Ray.new(torsoPoint, (castPoint - torsoPoint))
-				local hit, hitPoint = game.Workspace:FindPartOnRayWithIgnoreList(ray, { self.char }, false, false)
-
-				if hit then
-					local castPoint2 = hitPoint - 0.1 * (castPoint - torsoPoint).unit
-					castPoint = castPoint2
-				end
-			end
-
-			castPoints[#castPoints + 1] = castPoint
 		end
+
+		castPoints[#castPoints + 1] = castPoint
 	end
 end
 
@@ -503,7 +441,7 @@ function Invisicam:Cleanup()
 	end
 end
 
-function Invisicam:Update(dt: number, desiredCameraCFrame: CFrame, desiredCameraFocus: CFrame, data): (CFrame, CFrame)
+function Invisicam:Update(_dt: number, desiredCameraCFrame: CFrame, desiredCameraFocus: CFrame, data): (CFrame, CFrame)
 	local engineInterface = data.engineInterface
 	local player = engineInterface.player
 	local character = engineInterface.character

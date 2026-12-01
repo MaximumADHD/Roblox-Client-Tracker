@@ -573,6 +573,12 @@ if GetFFlagEnableSocialContextToast() then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/SocialContextToast", RobloxGui)
 end
 
+local FFlagSpawnEffectFirstTimeTooltip =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagSpawnEffectFirstTimeTooltip
+if FFlagSpawnEffectFirstTimeTooltip and game:GetEngineFeature("SpawnEffectPlayedSignal") then
+	ScriptContext:AddCoreScriptLocal("CoreScripts/SpawnEffectTooltip", RobloxGui)
+end
+
 ScriptContext:AddCoreScriptLocal("CoreScripts/GameInviteModalGUI", script.Parent)
 
 if FFlagEnableExperienceNotificationPrompts then

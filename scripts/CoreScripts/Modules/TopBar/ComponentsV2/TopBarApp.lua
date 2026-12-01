@@ -321,6 +321,7 @@ local function TopBarApp(props: TopBarProps)
 			then React.createElement(RestyleTimer, {
 				buttonSize = topBarButtonHeight,
 				layoutOrder = 4,
+				showTopBar = showTopBarSignal,
 			})
 			else nil,
 	})

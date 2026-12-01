@@ -24,8 +24,13 @@ local SocialCommon = require(CorePackages.Workspace.Packages.SocialCommon)
 local ChatEntryPointNames = SocialCommon.Enums.ChatEntryPointNames
 local FFlagAppChatDistinctUnibarEntryPoint =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAppChatDistinctUnibarEntryPoint
+local FFlagKeepSideSheetOpenBesideMenu =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 
+local SideSheetOpenBehavior = ChromePackage.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromePackage.Enums.SideSheetPlacement
+
+local FFlagShowPartyEntrypointInSideSheet = require(Chrome.Flags.FFlagShowPartyEntrypointInSideSheet)
 
 local partyVisibilitySignal = MappedSignal.new(InExperienceAppChatModal.default.visibilitySignal.Event, function()
 	return InExperienceAppChatModal:getVisible()
@@ -34,7 +39,12 @@ end)
 return function(id: string, initialAvailability: number)
 	local integration = ChromeService:register({
 		id = id,
-		sideSheetPlacement = SideSheetPlacement.None,
+		sideSheetPlacement = if FFlagShowPartyEntrypointInSideSheet
+			then SideSheetPlacement.Unibar
+			else SideSheetPlacement.None,
+		sideSheetOpenBehavior = if FFlagShowPartyEntrypointInSideSheet and FFlagKeepSideSheetOpenBesideMenu
+			then SideSheetOpenBehavior.WindowBesideSheet
+			else nil,
 		label = "Feature.Squads.Label.Party",
 		activated = function()
 			if InExperienceAppChatModal:getVisible() then

@@ -16,8 +16,6 @@ local FFlagUserPlayerScriptsCCLIntegrationD = FlagUtil.getUserFlag("UserPlayerSc
 local FFlagUserPlayerScriptsRefactor1 = FlagUtil.getUserFlag("UserPlayerScriptsRefactor1")
 local FFlagUserPlayerScriptsFixTouchJumpVisibility = FlagUtil.getUserFlag("UserPlayerScriptsFixTouchJumpVisibility")
 
-local Players = game:GetService("Players")
-
 local AvatarAbilitiesInterface = require(script.Parent:WaitForChild("AvatarAbilitiesInterface"))
 
 local TOUCH_CONTROL_SHEET = "rbxasset://textures/ui/Input/TouchControlsSheetV2.png"
@@ -258,7 +256,7 @@ function TouchJump:Create()
 			self.jumpButton.Image = JUMP_BUTTON_IMAGES[1]
 			self.jumpButton.ImageRectOffset = Vector2.new(0, 0)
 			self.jumpButton.ImageRectSize = Vector2.new(0, 0)
-			self.jumpButton.Size = UDim2.new(0, jumpButtonSize, 0, jumpButtonSize)
+			self.jumpButton.Size = UDim2.fromOffset(jumpButtonSize, jumpButtonSize)
 			self.jumpButton.Position = UDim2.new(1, jumpButtonPositionFromEdgeX, 1, jumpButtonPositionFromEdgeY)
 		else
 			local jumpButtonSize = isSmallScreen and 70 or 120
@@ -266,7 +264,7 @@ function TouchJump:Create()
 			self.jumpButton.Image = TOUCH_CONTROL_SHEET
 			self.jumpButton.ImageRectOffset = Vector2.new(1, 146)
 			self.jumpButton.ImageRectSize = Vector2.new(144, 144)
-			self.jumpButton.Size = UDim2.new(0, jumpButtonSize, 0, jumpButtonSize)
+			self.jumpButton.Size = UDim2.fromOffset(jumpButtonSize, jumpButtonSize)
 			self.jumpButton.Position = isSmallScreen
 					and UDim2.new(1, -(jumpButtonSize * 1.5 - 10), 1, -jumpButtonSize - 20)
 				or UDim2.new(1, -(jumpButtonSize * 1.5 - 10), 1, -jumpButtonSize * 1.75)

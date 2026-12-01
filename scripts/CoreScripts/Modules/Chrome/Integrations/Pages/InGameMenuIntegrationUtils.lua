@@ -11,6 +11,8 @@ local Signal = SignalLib.Signal
 
 local ChromeUtils = require(Chrome.ChromeShared.Service.ChromeUtils)
 local MappedSignal = ChromeUtils.MappedSignal
+local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
+local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu
 
 local InGameMenuIntegrationUtils = {}
 
@@ -36,14 +38,29 @@ end
 function InGameMenuIntegrationUtils.toggleIGMPage(pageKey: string, isPageOpen: boolean)
 	local SettingsHub = require(RobloxGui.Modules.Settings.SettingsHub)
 	local page = SettingsHub.Instance[pageKey]
+	-- The sheet is already on screen, so a page that stays beside it appears in place instead
+	-- of the menu sliding up over it. Leave and respawn close the sheet, so they keep the
+	-- slide; their callers hide the sheet only after this returns.
+	local openInPlace = FFlagKeepSideSheetOpenBesideMenu
+		and InExperienceSideSheet.getSideSheetVisibility(false)
+		and InExperienceSideSheet.getHasRoomForPeoplePage()
+		and not InExperienceSideSheet.doesMenuPageCloseSideSheet(page.Page.Name)
 	if SettingsHub:GetVisibility() then
 		if isPageOpen then
+			if openInPlace then
+				-- The page is already beside the sheet. Dismiss it through the sheet's
+				-- closer so the sheet stays up instead of leaving the page stuck open.
+				InExperienceSideSheet.registerInGameMenuPeoplePageActions.closeMenuShownBesideSideSheet()
+				return
+			end
 			SettingsHub:SetVisibility(false)
+		elseif openInPlace then
+			SettingsHub:SwitchToPage(page, true, nil, true)
 		else
 			SettingsHub:SwitchToPage(page, true)
 		end
 	else
-		SettingsHub:SetVisibility(true, false, page)
+		SettingsHub:SetVisibility(true, openInPlace, page)
 	end
 end
 
