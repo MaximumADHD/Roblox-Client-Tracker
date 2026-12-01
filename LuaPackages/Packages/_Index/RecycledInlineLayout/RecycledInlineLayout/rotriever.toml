@@ -1,0 +1,60 @@
+[package]
+name = "RecycledInlineLayout"
+version = "0.1.0"
+readme = "README.md"
+content_root = "src"
+files = [
+    "*",
+    "!**/*.test.lua",
+    "!**/jest.config.lua",
+    "!**/*.story.lua",
+    "!**/*.storybook.lua",
+    "!**/Stories/**",
+]
+publish = true
+authors = ["Elvis Wei <ewei@roblox.com>"]
+description = "Inline layout that displays Fragments in recycled views"
+keywords = [
+    "inline-layout",
+    "recycling",
+]
+[dependencies.Dash]
+version = "^3.0.0"
+
+[dependencies.Foundation]
+version = "^1.111.0"
+
+[dependencies.MarkdownCore]
+package = "MarkdownCore"
+version = "^0.0.11"
+
+[dependencies.React]
+version = "^17.3.6"
+
+[dependencies.ReactIs]
+version = "^17.3.6"
+
+[dependencies.ReactRoblox]
+version = "^17.3.6"
+
+[dependencies.Signals]
+version = "^0.6.0"
+
+[dependencies.SignalsReact]
+version = "^0.6.0"
+
+[dependencies.ViewRecyclerReact]
+version = "^0.8.1"
+[dev_dependencies.Jest]
+version = "= 3.13.3"
+
+[dev_dependencies.JestGlobals]
+version = "= 3.13.3"
+
+[dev_dependencies.ReactTestingLibrary]
+version = "^12.3.4"
+
+[dev_dependencies.Roact]
+target = "https://github.com/roblox/roact-alignment"
+package = "RoactCompat"
+version = "^17.3.6"

@@ -2015,7 +2015,150 @@
         </Item>
         <Item class="ReflectionMetadataMember">
           <Properties>
+            <string name="Name">AlphaErosion</string>
+            <double name="UIMinimum">0</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
             <string name="Name">Transparency</string>
+            <double name="UIMinimum">0</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailContent</string>
+            <int name="PropertyOrder">2</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailEnabled</string>
+            <int name="PropertyOrder">1</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailSize</string>
+            <int name="PropertyOrder">3</int>
+            <double name="UIMinimum">0.01</double>
+            <double name="UIMaximum">10</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailSquash</string>
+            <int name="PropertyOrder">4</int>
+            <double name="UIMinimum">-3</double>
+            <double name="UIMaximum">3</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailScrollSpeedX</string>
+            <int name="PropertyOrder">5</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailScrollSpeedY</string>
+            <int name="PropertyOrder">6</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailRotation</string>
+            <int name="PropertyOrder">7</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailRotSpeed</string>
+            <int name="PropertyOrder">8</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpContent</string>
+            <int name="PropertyOrder">2</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpEnabled</string>
+            <int name="PropertyOrder">1</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpSize</string>
+            <int name="PropertyOrder">3</int>
+            <double name="UIMinimum">0.01</double>
+            <double name="UIMaximum">10</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpSquash</string>
+            <int name="PropertyOrder">4</int>
+            <double name="UIMinimum">-3</double>
+            <double name="UIMaximum">3</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpScrollSpeedX</string>
+            <int name="PropertyOrder">5</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpScrollSpeedY</string>
+            <int name="PropertyOrder">6</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpRotation</string>
+            <int name="PropertyOrder">7</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpRotSpeed</string>
+            <int name="PropertyOrder">8</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">BaseWarpStrength</string>
+            <int name="PropertyOrder">9</int>
+            <double name="UIMinimum">0</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailWarpStrength</string>
+            <int name="PropertyOrder">10</int>
             <double name="UIMinimum">0</double>
             <double name="UIMaximum">1</double>
           </Properties>
@@ -2125,6 +2268,168 @@
         <string name="FFlag">UIParticles</string>
       </Properties>
       <Item class="ReflectionMetadataProperties">
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">AlphaErosion</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <double name="UIMinimum">0</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailContent</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">2</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailEnabled</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">1</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailSize</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">3</int>
+            <double name="UIMinimum">0.01</double>
+            <double name="UIMaximum">10</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailSquash</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">4</int>
+            <double name="UIMinimum">-3</double>
+            <double name="UIMaximum">3</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailScrollSpeedX</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">5</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailScrollSpeedY</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">6</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailRotation</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">7</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailRotSpeed</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">8</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpContent</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">2</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpEnabled</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">1</int>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpSize</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">3</int>
+            <double name="UIMinimum">0.01</double>
+            <double name="UIMaximum">10</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpSquash</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">4</int>
+            <double name="UIMinimum">-3</double>
+            <double name="UIMaximum">3</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpScrollSpeedX</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">5</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpScrollSpeedY</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">6</int>
+            <double name="UIMinimum">-1</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpRotation</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">7</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">WarpRotSpeed</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">8</int>
+            <double name="UIMinimum">-360</double>
+            <double name="UIMaximum">360</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">BaseWarpStrength</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">9</int>
+            <double name="UIMinimum">0</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">DetailWarpStrength</string>
+            <string name="FFlag">UIParticleTextureEffects</string>
+            <int name="PropertyOrder">10</int>
+            <double name="UIMinimum">0</double>
+            <double name="UIMaximum">1</double>
+          </Properties>
+        </Item>
         <Item class="ReflectionMetadataMember">
           <Properties>
             <string name="Name">LightInfluence</string>
@@ -5423,6 +5728,15 @@
             <double name="UIMinimum">0</double>
             <double name="UIMaximum">1</double>
             <double name="UINumTicks">1000</double>
+          </Properties>
+        </Item>
+        <Item class="ReflectionMetadataMember">
+          <Properties>
+            <string name="Name">StartDistance</string>
+            <double name="UIMinimum">0</double>
+            <double name="UIMaximum">10000</double>
+            <double name="UINumTicks">1000</double>
+            <string name="FFlag">AtmosphereStartDistance</string>
           </Properties>
         </Item>
         <Item class="ReflectionMetadataMember">
@@ -9447,6 +9761,14 @@
     <Item class="ReflectionMetadataClass">
       <Properties>
         <string name="Name">Animation</string>
+        <string name="ClassCategory">Animations</string>
+        <string name="ExplorerOrder">220</string>
+        <string name="ExplorerImageIndex">60</string>
+      </Properties>
+    </Item>
+    <Item class="ReflectionMetadataClass">
+      <Properties>
+        <string name="Name">AnimationPlayer</string>
         <string name="ClassCategory">Animations</string>
         <string name="ExplorerOrder">220</string>
         <string name="ExplorerImageIndex">60</string>

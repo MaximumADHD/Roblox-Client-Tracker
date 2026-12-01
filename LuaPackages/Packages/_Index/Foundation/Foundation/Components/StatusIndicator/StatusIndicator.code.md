@@ -10,7 +10,7 @@ There are seven status indicator variants defined in [[StatusIndicatorVariant]]:
 
 The indicator supports three shapes defined in [[StatusIndicatorShape]]: `Circle` (default), `Ring`, and `Square`. The `shape` prop only applies when no `value` is provided — numeric indicators always render as a circle.
 
-Sizes are defined in [[StatusIndicatorSize]]: `XSmall`, `Small` (default), `Medium`, and `Large`. Empty indicators use every size; a numeric indicator only grows at `Large`, and every other size renders at its default footprint. `Pictogram` is deprecated in favor of `Large`.
+Sizes are defined in [[StatusIndicatorSize]]: `XXSmall`, `XSmall`, `Small` (default), `Medium`, and `Large`. Empty indicators use every size; a numeric indicator only grows at `Large`, and every other size renders at its default footprint. `Pictogram` is deprecated in favor of `Large`.
 
 The optional `mask` prop draws a colored border around the indicator to separate it from a busy background, such as an [[Avatar]] headshot. Pass a `colorStyle` value — typically the color sitting behind the indicator.
 

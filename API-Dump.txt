@@ -322,6 +322,7 @@ Class AdService : Instance [NotCreatable] [Service]
 	Function AdService:CompleteRewardedVideoGrant(userId: number, productId: number) -> () {🚧Monetization} {🔒RobloxScript}
 	Function AdService:GetAdAvailabilityNowForUniverseAsync(adFormat: Enum.AdFormat, universeId: number, isUniversalAppDM: boolean) -> { [string]: any } [Yields] {🚧Monetization} {🔒RobloxScript}
 	Function AdService:GetAdTeleportInfo() -> ...any {🚧Monetization} {🔒RobloxScript}
+	Function AdService:GetInterstitialAdStatus() -> string {🚧Monetization} {🔒RobloxScript}
 	Function AdService:GetReportAdInfo() -> { any } {🚧Monetization} {🔒RobloxScript}
 	Function AdService:GetUniversalAppAdsEligibility() -> { [string]: any } {🚧Monetization} {🔒RobloxScript}
 	Function AdService:HandleWhyThisAdClicked(advertiserName: string, payerName: string) -> () {🚧Monetization} {🔒RobloxScript}
@@ -393,16 +394,16 @@ Class KeyframeSequence : AnimationClip
 	Function KeyframeSequence:GetKeyframes() -> { Instance } {🚧Animation}
 	Function KeyframeSequence:RemoveKeyframe(keyframe: Instance) -> () {🚧Animation}
 Class AnimationClipProvider : Instance [NotCreatable] [Service] [NotReplicated]
+	Function AnimationClipProvider:AddAnimatedImageClipAsync(content: Content, clipName: string, frames: { any }) -> () [Yields] {🚧Animation}
+	Function AnimationClipProvider:GetAnimatedImageClipFramesAsync(content: Content, clipName: string) -> { any } [Yields] {🚧Animation}
+	Function AnimationClipProvider:GetAnimatedImageClipsAsync(content: Content) -> { any } [Yields] {🚧Animation}
+	Function AnimationClipProvider:GetAnimatedImageClipsChangedSignal(content: Content) -> RBXScriptSignal {🚧Animation}
+	Function AnimationClipProvider:GetAnimatedImageFrameIndexAtTimeAsync(content: Content, clipName: string, timePosition: number) -> number [Yields] {🚧Animation}
 	Function AnimationClipProvider:GetAnimationClipAsync(assetId: string) -> AnimationClip [Yields] {🚧Animation}
 	Function AnimationClipProvider:GetAnimationsAsync(userId: User) -> Instance? [Yields] {🚧Animation}
 	Function AnimationClipProvider:GetClipEvaluatorAsync(assetId: string) -> ClipEvaluator [Yields] {🚧Animation}
 	Function AnimationClipProvider:RegisterActiveAnimationClip(animationClip: AnimationClip) -> string {🚧Animation}
 	Function AnimationClipProvider:RegisterAnimationClip(animationClip: AnimationClip) -> string {🚧Animation}
-	Function AnimationClipProvider:AddAnimatedImageClipAsync(content: Content, clipName: string, frames: { any }) -> () [Yields] {🚧Animation} {🔒RobloxScript}
-	Function AnimationClipProvider:GetAnimatedImageClipFramesAsync(content: Content, clipName: string) -> { any } [Yields] {🚧Animation} {🔒RobloxScript}
-	Function AnimationClipProvider:GetAnimatedImageClipsAsync(content: Content) -> { any } [Yields] {🚧Animation} {🔒RobloxScript}
-	Function AnimationClipProvider:GetAnimatedImageClipsChangedSignal(content: Content) -> RBXScriptSignal {🚧Animation} {🔒RobloxScript}
-	Function AnimationClipProvider:GetAnimatedImageFrameIndexAtTimeAsync(content: Content, clipName: string, timePosition: number) -> number [Yields] {🚧Animation} {🔒RobloxScript}
 	Function AnimationClipProvider:GetAnimationClip(assetId: string) -> AnimationClip [Deprecated] {🚧Animation} {🔒Plugin}
 	Function AnimationClipProvider:GetAnimationClipById(assetId: number, useCache: boolean) -> AnimationClip [Deprecated] {🚧Animation} {🔒Plugin}
 	Function AnimationClipProvider:GetAnimationNodeDefinition(type: Enum.AnimationNodeType) -> { [string]: any } {🚧Animation} {🔒RobloxScript}
@@ -434,26 +435,26 @@ Class AnimationNodeDefinition : Instance
 	Function AnimationNodeDefinition:RemoveInputPin(pin: string) -> () {🚧Animation}
 	Function AnimationNodeDefinition:SetOrderedInputPinNames(pins: { any }) -> () {🚧Animation}
 	Event AnimationNodeDefinition.InputPinsChanged() {🚧Animation}
-Class AnimationPlayer : Instance {🔒RobloxScript}
-	Property AnimationPlayer.AnimationContent: Content {🔒RobloxScript}
-	Property AnimationPlayer.ParametersSerialize: BinaryString [Hidden] [NotScriptable] {🔒RobloxScript}
-	Property AnimationPlayer.AutoPlay: boolean {🔒RobloxScript}
+Class AnimationPlayer : Instance
+	Property AnimationPlayer.AnimationContent: Content
+	Property AnimationPlayer.AutoPlay: boolean
+	Property AnimationPlayer.Enabled: boolean
+	Property AnimationPlayer.IsPlaying: boolean [ReadOnly]
+	Property AnimationPlayer.Loop: boolean
+	Property AnimationPlayer.Speed: number
+	Property AnimationPlayer.TimePosition: number [NotReplicated]
+	Property AnimationPlayer.ParametersSerialize: BinaryString [Hidden] [NotScriptable] {🔒RobloxEngine}
 	Property AnimationPlayer.CurrentFrame: number [NotReplicated] {🔒RobloxScript}
-	Property AnimationPlayer.Enabled: boolean {🔒RobloxScript}
-	Property AnimationPlayer.IsPlaying: boolean [ReadOnly] {🔒RobloxScript}
-	Property AnimationPlayer.Loop: boolean {🔒RobloxScript}
 	Property AnimationPlayer.Parameters: boolean [NotReplicated] [NotScriptable] {🔒RobloxScript}
-	Property AnimationPlayer.Speed: number {🔒RobloxScript}
-	Property AnimationPlayer.TimePosition: number [NotReplicated] {🔒RobloxScript}
 	Property AnimationPlayer.Track: string {🔒RobloxScript}
-	Function AnimationPlayer:GetParameter(name: string) -> any {🔒RobloxScript}
+	Function AnimationPlayer:GetParameter(name: string) -> any
+	Function AnimationPlayer:Pause() -> ()
+	Function AnimationPlayer:Play() -> ()
+	Function AnimationPlayer:SetParameter(name: string, value: any) -> ()
+	Function AnimationPlayer:Stop() -> ()
 	Function AnimationPlayer:GetParameterDefaults() -> { [string]: any } {🔒RobloxScript}
-	Function AnimationPlayer:Pause() -> () {🔒RobloxScript}
-	Function AnimationPlayer:Play() -> () {🔒RobloxScript}
-	Function AnimationPlayer:SetParameter(name: string, value: any) -> () {🔒RobloxScript}
-	Function AnimationPlayer:Stop() -> () {🔒RobloxScript}
-	Event AnimationPlayer.Ended() {🔒RobloxScript}
-	Event AnimationPlayer.Stopped() {🔒RobloxScript}
+	Event AnimationPlayer.Ended()
+	Event AnimationPlayer.Stopped()
 Class AnimationRigData : Instance
 	Property AnimationRigData.Generic: BinaryString [Hidden] [NotScriptable] {🚧Animation}
 	Property AnimationRigData.label: BinaryString [Hidden] [NotScriptable] {🚧Animation}
@@ -510,6 +511,7 @@ Class AnimationTrack : Instance [NotCreatable]
 	Function AnimationTrack:SetTargetInstance(name: string, target: Instance) -> () {🚧Animation}
 	Function AnimationTrack:Stop(fadeTime: number? = 0.100000001) -> () [CustomLuaState] {🚧Animation} {🚀SimAccess}
 	Function AnimationTrack:GetDebugData() -> { [string]: any } {🚧Animation} {🔒RobloxScript}
+	Function AnimationTrack:GetInternalDebugData() -> { [string]: any } {🚧Animation + InternalTest} {🚀SimAccess}
 	Function AnimationTrack:ResetGraph() -> () {🚧Animation} {🔒RobloxScript}
 	Function AnimationTrack:UpdateGraphNodeDefinition(nodeId: string, nodeDefinition: Instance) -> boolean {🚧Animation} {🔒RobloxScript}
 	Function AnimationTrack:UpdateGraphNodeProperty(nodeId: string, propertyName: string, value: any, inputPinName: string? = "") -> boolean {🚧Animation} {🔒RobloxScript}
@@ -747,6 +749,7 @@ Class AssetPatchSettings : Instance [NotCreatable] [NotReplicated]
 	Property AssetPatchSettings.OutputPath: string
 	Property AssetPatchSettings.PatchId: string
 Class AssetQualityService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Function AssetQualityService:CloneAndFixUpForUpload(root: Instance) -> Instance? {🔒RobloxScript}
 	Function AssetQualityService:FetchAssetQualitySummaryFromGltfAsync(gltfData: string, desiredQualityChecks: { any }) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function AssetQualityService:FetchAssetQualitySummaryFromJobIdAsync(jobId: string, desiredQualityChecks: { any }) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function AssetQualityService:FetchAssetQualitySummaryFromJobIdV2Async(jobId: string, desiredQualityChecks: { any }) -> { [string]: any } [Yields] {🔒RobloxScript}
@@ -755,6 +758,8 @@ Class AssetQualityService : Instance {🔒RobloxScript} [NotCreatable] [Service]
 	Function AssetQualityService:FetchAssetQualityValidationRawFromModelsAsync(models: { any }, assetTypeIds: { any }, settings: { [string]: any }) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function AssetQualityService:FetchAssetQualityVisualizationDataFromUrlAsync(visualizationUrl: string) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function AssetQualityService:GenerateAssetQualityGltfFromInstanceAsync(uploadModel: Model) -> string [Yields] {🔒RobloxScript}
+	Function AssetQualityService:GetBundleUploadParts(root: Instance, bundleTypeId: number) -> { any } {🔒RobloxScript}
+	Function AssetQualityService:ValidateForUploadAsync(instances: { any }, assetTypeIds: { any }, bundleTypeId: number, consumerName: string) -> { [string]: any } [Yields] {🔒RobloxScript}
 Class AssetService : Instance [NotCreatable] [Service]
 	Property AssetService.AllowInsertFreeAssets: boolean {🔒RobloxScript}
 	Function AssetService:ComposeDecalAsync(decal: Decal, layers: { any }) -> () [Yields]
@@ -774,6 +779,7 @@ Class AssetService : Instance [NotCreatable] [Service]
 	Function AssetService:GetAssetIdsForPackageAsync(packageAssetId: number) -> { any } [Yields] {🚧AssetRead}
 	Function AssetService:GetAudioMetadataAsync(idList: { any }) -> { any } [Yields] {🚧AssetRead}
 	Function AssetService:GetBundleDetailsAsync(bundleId: number) -> { [string]: any } [Yields] {🚧AssetRead}
+	Function AssetService:GetComposedDecalLayers(decal: Decal) -> { any } {🚧PluginOrOpenCloud}
 	Function AssetService:GetGamePlacesAsync() -> Instance? [Yields] {🚧AssetRead}
 	Function AssetService:GetLatestVersionUriAsync(asset: Content) -> Content [Yields] {🚧AssetRead}
 	Function AssetService:LoadAssetAsync(assetId: number) -> Instance? [Yields] {🚧LoadUnownedAsset}
@@ -799,6 +805,7 @@ Class AssetService : Instance [NotCreatable] [Service]
 Class Atmosphere : Instance
 	Property Atmosphere.Density: number {🚧Environment}
 	Property Atmosphere.Offset: number {🚧Environment}
+	Property Atmosphere.StartDistance: number [NotBrowsable] {🚧Environment}
 	Property Atmosphere.Color: Color3 {🚧Environment}
 	Property Atmosphere.Decay: Color3 {🚧Environment}
 	Property Atmosphere.Glare: number {🚧Environment}
@@ -1067,6 +1074,7 @@ Class AudioPlayer : Instance
 Class AudioRecorder : Instance [NotBrowsable]
 	Property AudioRecorder.TimeLength: number [ReadOnly] {🚧Audio}
 	Property AudioRecorder.IsRecording: boolean {🚧Audio} {✏️RobloxEngine}
+	Property AudioRecorder.Layout: Enum.AudioChannelLayout {🚧Audio}
 	Function AudioRecorder:CanRecordAsync() -> boolean [Yields] {🚧Audio}
 	Function AudioRecorder:Clear() -> () {🚧Audio}
 	Function AudioRecorder:GetConnectedWires(pin: string) -> { Instance } {🚧Audio}
@@ -1251,22 +1259,24 @@ Class AvatarAbilityRules : Instance {🔒RobloxScript}
 	Property AvatarAbilityRules.EnableSprinting: boolean {🔒RobloxScript}
 	Property AvatarAbilityRules.EnableSwimming: boolean {🔒RobloxScript}
 	Property AvatarAbilityRules.EnableTurning: boolean {🔒RobloxScript}
+	Property AvatarAbilityRules.HighFidelityMotionEnabled: boolean {🔒RobloxScript}
 Class AvatarAccessoryRules : Instance
 	Property AvatarAccessoryRules.AccessoryMode: Enum.AvatarSettingsAccessoryMode {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.BackAccessoryOverride: number {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.BackAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAccessoryRules.EnableEmissives: boolean {🚧AvatarAppearance}
 	Property AvatarAccessoryRules.EnableSound: boolean {🚧AvatarAppearance}
 	Property AvatarAccessoryRules.EnableSpawnEffects: boolean {🚧AvatarAppearance}
 	Property AvatarAccessoryRules.EnableVFX: boolean {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.FaceAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.FrontAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.HairAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.HeadAccessoryOverride: number {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.FaceAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.FrontAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.HairAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.HeadAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAccessoryRules.LimitBounds: Vector3 {🚧AvatarAppearance}
 	Property AvatarAccessoryRules.LimitMethod: Enum.AvatarSettingsAccessoryLimitMethod {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.NeckAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.ShoulderAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarAccessoryRules.WaistAccessoryOverride: number {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.NeckAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.ShoulderAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.WaistAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.BackAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 	Property AvatarAccessoryRules.CustomAccessoryMode: Enum.AvatarSettingsCustomAccessoryMode [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAccessoryRules.CustomBackAccessoryEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAccessoryRules.CustomBackAccessoryId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
@@ -1284,20 +1294,28 @@ Class AvatarAccessoryRules : Instance
 	Property AvatarAccessoryRules.CustomShoulderAccessoryId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAccessoryRules.CustomWaistAccessoryEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAccessoryRules.CustomWaistAccessoryId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
+	Property AvatarAccessoryRules.FaceAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.FrontAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.HairAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.HeadAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.NeckAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.ShoulderAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAccessoryRules.WaistAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 	Function AvatarAccessoryRules:willRemoveAccessory(humanoid: Humanoid, accessory: Accoutrement) -> boolean {🚧AvatarAppearance} {🔒RobloxScript}
 Class AvatarAnimationRules : Instance
 	Property AvatarAnimationRules.AnimationPacksMode: Enum.AvatarSettingsAnimationPacksMode {🚧AvatarAppearance}
-	Property AvatarAnimationRules.ClimbAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.FallAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.IdleAltAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.IdleAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.JumpAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.MoodAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.RunAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.SwimAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.SwimIdleAnimationOverride: number {🚧AvatarAppearance}
-	Property AvatarAnimationRules.WalkAnimationOverride: number {🚧AvatarAppearance}
+	Property AvatarAnimationRules.ClimbAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.FallAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.IdleAltAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.IdleAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.JumpAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.MoodAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.RunAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.SwimAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.SwimIdleAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.WalkAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.AnimationClipsMode: Enum.AvatarSettingsAnimationClipsMode [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
+	Property AvatarAnimationRules.ClimbAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.CustomClimbAnimationEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAnimationRules.CustomClimbAnimationId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAnimationRules.CustomFallAnimationEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
@@ -1318,6 +1336,15 @@ Class AvatarAnimationRules : Instance
 	Property AvatarAnimationRules.CustomSwimIdleAnimationId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAnimationRules.CustomWalkAnimationEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAnimationRules.CustomWalkAnimationId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
+	Property AvatarAnimationRules.FallAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.IdleAltAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.IdleAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.JumpAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.MoodAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.RunAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.SwimAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.SwimIdleAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.WalkAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 Class AvatarBodyRules : Instance
 	Property AvatarBodyRules.AvatarType: Enum.GameAvatarType {🚧AvatarAppearance}
 	Property AvatarBodyRules.BuildMode: Enum.AvatarSettingsBuildMode {🚧AvatarAppearance}
@@ -1327,13 +1354,13 @@ Class AvatarBodyRules : Instance
 	Property AvatarBodyRules.CustomBuildProportions: NumberRange {🚧AvatarAppearance}
 	Property AvatarBodyRules.CustomBuildWidth: NumberRange {🚧AvatarAppearance}
 	Property AvatarBodyRules.CustomWorldHeight: NumberRange {🚧AvatarAppearance}
-	Property AvatarBodyRules.HeadOverride: number {🚧AvatarAppearance}
-	Property AvatarBodyRules.LeftArmOverride: number {🚧AvatarAppearance}
-	Property AvatarBodyRules.LeftLegOverride: number {🚧AvatarAppearance}
-	Property AvatarBodyRules.RightArmOverride: number {🚧AvatarAppearance}
-	Property AvatarBodyRules.RightLegOverride: number {🚧AvatarAppearance}
+	Property AvatarBodyRules.HeadOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarBodyRules.LeftArmOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarBodyRules.LeftLegOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarBodyRules.RightArmOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarBodyRules.RightLegOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarBodyRules.ScaleMode: Enum.AvatarSettingsScaleMode {🚧AvatarAppearance}
-	Property AvatarBodyRules.TorsoOverride: number {🚧AvatarAppearance}
+	Property AvatarBodyRules.TorsoOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarBodyRules.AppearanceMode: Enum.AvatarSettingsAppearanceMode [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarBodyRules.CustomBodyBundleId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarBodyRules.CustomBodyType: Enum.AvatarSettingsCustomBodyType [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
@@ -1363,7 +1390,13 @@ Class AvatarBodyRules : Instance
 	Property AvatarBodyRules.CustomTorsoEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarBodyRules.CustomTorsoId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarBodyRules.CustomWidthScale: NumberRange [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
+	Property AvatarBodyRules.HeadOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 	Property AvatarBodyRules.KeepPlayerHead: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
+	Property AvatarBodyRules.LeftArmOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarBodyRules.LeftLegOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarBodyRules.RightArmOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarBodyRules.RightLegOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarBodyRules.TorsoOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 Class AvatarChatService : Instance {🔒RobloxEngine} [NotCreatable] [Service]
 	Property AvatarChatService.ClientFeatures: number [Hidden] [ReadOnly] {🔒RobloxScript}
 	Property AvatarChatService.ClientFeaturesInitialized: boolean [Hidden] [ReadOnly] {🔒RobloxScript}
@@ -1382,20 +1415,23 @@ Class AvatarChatService : Instance {🔒RobloxEngine} [NotCreatable] [Service]
 	Event AvatarChatService.PlayerClientFeaturesResolved(player: Player, features: number) {🔒RobloxScript}
 	Event AvatarChatService.RefreshClientFeatures() [Hidden] {🔒RobloxEngine}
 Class AvatarClothingRules : Instance
-	Property AvatarClothingRules.ClassicPantsOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.ClassicShirtOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.ClassicTShirtOverride: number {🚧AvatarAppearance}
+	Property AvatarClothingRules.ClassicPantsOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ClassicShirtOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ClassicTShirtOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarClothingRules.ClothingMode: Enum.AvatarSettingsClothingMode {🚧AvatarAppearance}
-	Property AvatarClothingRules.DressSkirtAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.JacketAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.LeftShoeAccessoryOverride: number {🚧AvatarAppearance}
+	Property AvatarClothingRules.DressSkirtAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.JacketAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.LeftShoeAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarClothingRules.LimitBounds: Vector3 {🚧AvatarAppearance}
-	Property AvatarClothingRules.PantsAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.RightShoeAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.ShirtAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.ShortsAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.SweaterAccessoryOverride: number {🚧AvatarAppearance}
-	Property AvatarClothingRules.TShirtAccessoryOverride: number {🚧AvatarAppearance}
+	Property AvatarClothingRules.PantsAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.RightShoeAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ShirtAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ShortsAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.SweaterAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.TShirtAccessoryOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ClassicPantsOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ClassicShirtOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ClassicTShirtOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 	Property AvatarClothingRules.CustomClassicPantsAccessoryEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarClothingRules.CustomClassicPantsAccessoryId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarClothingRules.CustomClassicShirtsAccessoryEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
@@ -1421,6 +1457,15 @@ Class AvatarClothingRules : Instance
 	Property AvatarClothingRules.CustomSweaterAccessoryId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarClothingRules.CustomTShirtAccessoryEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarClothingRules.CustomTShirtAccessoryId: number [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
+	Property AvatarClothingRules.DressSkirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.JacketAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.LeftShoeAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.PantsAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.RightShoeAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ShirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.ShortsAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.SweaterAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
+	Property AvatarClothingRules.TShirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 	Function AvatarClothingRules:WillLimitLayeredAccessoryAsync(humanoid: Humanoid, accessory: Accoutrement) -> boolean [Yields] {🚧AvatarAppearance} {🔒RobloxScript}
 Class AvatarCollisionRules : Instance
 	Property AvatarCollisionRules.BodyPartsCollidableOnDeath: boolean {🚧AvatarAppearance}
@@ -1444,13 +1489,15 @@ Class AvatarCreationService : Instance [NotCreatable] [Service]
 	Function AvatarCreationService:PromptCreateMakeupAsync(player: Player, makeupAssetEntries: { any }, thumbnailHeadColor: Color3?) -> ...any [Yields] {🚧AssetCreateUpdate + Monetization}
 	Function AvatarCreationService:PromptSelectAvatarGenerationImageAsync(player: Player) -> string [Yields] {🚧SensitiveInput}
 	Function AvatarCreationService:RequestAvatarGenerationSessionAsync(player: Player, callback: (...any) -> ...any) -> ...any [Yields] {🚧DynamicGeneration}
-	Function AvatarCreationService:ValidateUGCAccessoryAsync(player: Player, accessory: Instance, accessoryType: Enum.AccessoryType) -> ...any [Yields]
-	Function AvatarCreationService:ValidateUGCBodyPartAsync(player: Player, instance: Instance, bodyPart: Enum.BodyPart) -> ...any [Yields]
-	Function AvatarCreationService:ValidateUGCFullBodyAsync(player: Player, humanoidDescription: HumanoidDescription) -> ...any [Yields]
+	Function AvatarCreationService:ValidateUGCAccessoryAsync(player: Player? = nil, accessory: Instance? = nil, accessoryType: Enum.AccessoryType? = "Unknown") -> ...any [Yields]
+	Function AvatarCreationService:ValidateUGCBodyPartAsync(player: Player? = nil, instance: Instance? = nil, bodyPart: Enum.BodyPart? = "Head") -> ...any [Yields]
+	Function AvatarCreationService:ValidateUGCFullBodyAsync(player: Player? = nil, humanoidDescription: HumanoidDescription? = nil) -> ...any [Yields]
+	Function AvatarCreationService:ClearMockSelfieInput() -> () {🚧InternalTest}
 	Function AvatarCreationService:CreateCageMeshPartsWithScaleForExportAsync(model: Model) -> Folder [Yields] {🔒RobloxScript}
 	Function AvatarCreationService:DeserializeAvatarModel(serializedModel: string) -> Instance? {🔒RobloxScript}
 	Function AvatarCreationService:HandleSelfieConsentResult(consentAccepted: boolean) -> () {🔒RobloxScript}
 	Function AvatarCreationService:HandleSelfieQRResult(success: boolean, resultString: string) -> () {🔒RobloxScript}
+	Function AvatarCreationService:SetMockSelfieInput(mockImage: EditableImage) -> () {🚧InternalTest}
 	Event AvatarCreationService.AvatarAssetModerationCompleted(assetId: number, moderationStatus: Enum.ModerationStatus) {🚧DynamicGeneration}
 	Event AvatarCreationService.AvatarModerationCompleted(outfitId: number, moderationStatus: Enum.ModerationStatus) {🚧DynamicGeneration}
 	Event AvatarCreationService.AvatarOutfitModerationCompleted(outfitId: number, moderationStatus: Enum.ModerationStatus, outfitType: Enum.OutfitType) {🚧DynamicGeneration}
@@ -1686,6 +1733,7 @@ Class PlayerGui : BasePlayerGui [NotCreatable] [PlayerReplicated]
 	Event PlayerGui.TopbarTransparencyChangedSignal(transparency: number) [Deprecated] {🚧UI}
 Class StarterGui : BasePlayerGui [NotCreatable] [Service]
 	Property StarterGui.ClipsDescendantsSupportsRotation: Enum.RolloutState [NotScriptable] {🚧UI}
+	Property StarterGui.InteractionMode: Enum.UIInteractionMode {🚧UI}
 	Property StarterGui.RtlTextSupport: Enum.RtlTextSupport [NotScriptable] {🚧UI}
 	Property StarterGui.VirtualCursorMode: Enum.VirtualCursorMode [NotScriptable] {🚧UI}
 	Property StarterGui.ScreenOrientation: Enum.ScreenOrientation {🚧UI}
@@ -2594,6 +2642,7 @@ Class CustomLog : Instance [NotReplicated]
 	Function CustomLog:GetLogPath() -> string {🚧InternalTest}
 	Function CustomLog:Open() -> () {🚧InternalTest}
 	Function CustomLog:WriteAppend(append: string) -> () {🚧InternalTest}
+Class DataModelChangeLogService : Instance [NotCreatable] [Service] [NotReplicated]
 Class DataModelMesh : Instance [NotCreatable] [NotBrowsable]
 	Property DataModelMesh.Offset: Vector3
 	Property DataModelMesh.Scale: Vector3
@@ -2970,6 +3019,7 @@ Class ExperienceStateRecordingService : Instance {🔒RobloxEngine} [NotCreatabl
 	Function ExperienceStateRecordingService:SetPlaybackMode(mode: Enum.ExperienceStateRecordingPlaybackMode) -> () {🔒RobloxScript}
 	Function ExperienceStateRecordingService:SetPlaybackPercentage(percentage: number) -> () {🔒RobloxScript}
 	Event ExperienceStateRecordingService.PlaybackStatusUpdated(percentage: number, currentFrameNumber: number) {🔒RobloxScript}
+	Event ExperienceStateRecordingService.ScreenContextReplaying(fullscreenViewport: Rect, hardwareSafeAreaInsetTopLeft: Vector2, hardwareSafeAreaInsetBottomRight: Vector2, coreUISafeAreaInsetTopLeft: Vector2, coreUISafeAreaInsetBottomRight: Vector2, topbarInset: Rect, rawScreenScale: number) {🔒RobloxScript}
 Class ExplorerFilter : Instance {🔒RobloxScript} [NotReplicated]
 	Function ExplorerFilter:BeginSearch(root: Instance) -> () {🔒RobloxScript}
 	Function ExplorerFilter:GetAutocompleter() -> ExplorerFilterAutocompleter {🔒RobloxScript}
@@ -3066,6 +3116,11 @@ Class FaceControls : Instance
 	Property FaceControls.InternalOverrideFACSData: BinaryString [Hidden] [NotScriptable] {🚧Animation} {🔒RobloxEngine}
 	Function FaceControls:HasOverrideFACSData() -> boolean {🚧Animation} {🔒RobloxScript}
 	Event FaceControls.InternalFacsOverrideChanged() {🚧Animation} {🔒RobloxScript}
+Class CustomFaceControls : FaceControls {🔒RobloxScript}
+	Property CustomFaceControls.CustomControlNames: string {🚧Animation} {🔒RobloxScript}
+	Function CustomFaceControls:GetControl(name: string) -> number {🚧Animation} {🔒RobloxScript}
+	Function CustomFaceControls:GetControlNames() -> { any } {🚧Animation} {🔒RobloxScript}
+	Function CustomFaceControls:SetControl(name: string, value: number) -> () {🚧Animation} {🔒RobloxScript}
 Class FaceInstance : Instance [NotCreatable] [NotBrowsable]
 	Property FaceInstance.Face: Enum.NormalId {🚧Basic}
 Class Decal : FaceInstance
@@ -3213,7 +3268,7 @@ Class FriendService : Instance {🔒RobloxScript} [NotCreatable] [Service]
 	Event FriendService.RemoteFriendStatusSignal(userId: number, userId: number, status: Enum.FriendStatus) [Hidden] {🔒RobloxEngine}
 Class FriendsCallingInstance : Instance {🔒RobloxScript} [NotCreatable] [NotReplicated]
 	Property FriendsCallingInstance.CallId: string [ReadOnly] {🔒RobloxScript}
-	Property FriendsCallingInstance.ConversationId: number [ReadOnly] {🔒RobloxScript}
+	Property FriendsCallingInstance.ConversationId: string [ReadOnly] {🔒RobloxScript}
 	Property FriendsCallingInstance.EndReason: Enum.FriendsCallingEndReason [ReadOnly] {🔒RobloxScript}
 	Property FriendsCallingInstance.InitiatorUserId: number [ReadOnly] {🔒RobloxScript}
 	Property FriendsCallingInstance.IsDeafened: boolean [ReadOnly] {🔒RobloxScript}
@@ -4593,8 +4648,10 @@ Class InputBinding : Instance
 	Property InputBinding.Up: Enum.KeyCode {🚧Input}
 	Property InputBinding.DisplayImage: Content {🚧Input}
 	Property InputBinding.DisplayName: string {🚧Input}
+	Property InputBinding.ReleasedThresholdStorage: number [Hidden] [NotReplicated] [NotScriptable] {🚧Input} {🔒RobloxEngine}
 	Property InputBinding.Editor: boolean [NotReplicated] [NotScriptable] {🚧Input} {🔒RobloxScript}
 	Function InputBinding:Fire(state: any) -> () {🚧Input} {🚀SimAccess}
+	Function InputBinding:Recalibrate() -> () {🚧Input}
 Class InputContext : Instance
 	Property InputContext.Enabled: boolean {🚧Input}
 	Property InputContext.Priority: number {🚧Input}
@@ -4881,6 +4938,7 @@ Class LodDataEntity : Instance [NotCreatable]
 	Property LodDataEntity.EntitySource: Instance? [Hidden] [NotScriptable]
 	Property LodDataEntity.EntityVisible: boolean [Hidden] [NotScriptable] {🔒RobloxEngine}
 	Property LodDataEntity.IsSlimEnabled: boolean [Hidden] [NotScriptable]
+	Property LodDataEntity.NormalizationScale: Vector3 [Hidden] [NotScriptable] {🔒RobloxEngine}
 	Property LodDataEntity.SlimAnimationSource: SlimAnimationDataEntity? [Hidden] [NotScriptable]
 	Property LodDataEntity.SlimReplicationTimestampSec: number [Hidden] [NotScriptable]
 	Property LodDataEntity.TranscoderFailureReason: string [Hidden] [NotScriptable] {🔒RobloxEngine}
@@ -5342,6 +5400,10 @@ Class MultipleDocumentInterfaceInstance : Instance {🔒RobloxScript} [NotCreata
 	Property MultipleDocumentInterfaceInstance.FocusedDataModelSession: DataModelSession? [Hidden] [ReadOnly] {🔒RobloxScript}
 	Event MultipleDocumentInterfaceInstance.DataModelSessionEnded(dataModelSession: Instance) {🔒RobloxScript}
 	Event MultipleDocumentInterfaceInstance.DataModelSessionStarted(dataModelSession: Instance) {🔒RobloxScript}
+Class NavigationGenerator : Instance
+Class NavigationLink : Instance
+Class NavigationModifier : Instance
+Class NavigationService : Instance [NotCreatable] [Service] [NotReplicated]
 Class NetworkMarker : Instance [NotCreatable] [NotBrowsable]
 	Event NetworkMarker.Received() {🚧Network}
 Class NetworkPeer : Instance [NotCreatable] [NotBrowsable]
@@ -5806,6 +5868,7 @@ Class Model : PVInstance
 	Property Model.NeedsPivotMigration: boolean [Hidden] [NotReplicated] [NotScriptable]
 	Property Model.SlimAnimationTarget: SlimAnimationDataEntity? [Hidden] [NotScriptable]
 	Property Model.SlimHash: SharedString [Hidden] [NotScriptable] {🔒RobloxEngine}
+	Property Model.SlimNormalizationData: SharedString [Hidden] [NotReplicated] [NotScriptable] {🔒RobloxEngine}
 	Property Model.ScaleFactor: number [Hidden] [NotScriptable]
 	Property Model.WorldPivotData: CFrame? [Hidden] [NotScriptable]
 	Function Model:AddPersistentPlayer(playerInstance: Player? = nil) -> ()
@@ -5946,7 +6009,6 @@ Class Workspace : WorldRoot [NotCreatable] [Service]
 	Property Workspace.PhysicsSteppingMethod: Enum.PhysicsSteppingMethod [NotScriptable]
 	Property Workspace.PlayerCharacterDestroyBehavior: Enum.PlayerCharacterDestroyBehavior [NotScriptable]
 	Property Workspace.RenderingCacheOptimizations: Enum.RenderingCacheOptimizationMode [NotScriptable] {🚧Physics}
-	Property Workspace.ReplicateInstanceDestroySetting: Enum.ReplicateInstanceDestroySetting [NotScriptable]
 	Property Workspace.ReplicationFrequency: Enum.ReplicationMode {🚧PluginOrOpenCloud}
 	Property Workspace.ReplicationThroughput: Enum.ReplicationMode {🚧PluginOrOpenCloud}
 	Property Workspace.Retargeting: Enum.AnimatorRetargetingMode {🚧Animation}
@@ -6082,6 +6144,7 @@ Class PartOperationAsset : Instance {🔒RobloxEngine}
 	Property PartOperationAsset.ChildData: BinaryString [Hidden] [NotReplicated] [NotScriptable] {🔒RobloxEngine}
 	Property PartOperationAsset.MeshData: BinaryString [Hidden] [NotScriptable] {🔒RobloxEngine}
 Class ParticleEmitter : Instance
+	Property ParticleEmitter.AlphaErosion: NumberSequence {🚧Basic}
 	Property ParticleEmitter.Brightness: number {🚧Basic}
 	Property ParticleEmitter.Color: ColorSequence {🚧Basic}
 	Property ParticleEmitter.LightEmission: number {🚧Basic}
@@ -6101,10 +6164,28 @@ Class ParticleEmitter : Instance
 	Property ParticleEmitter.Rotation: NumberRange {🚧Basic}
 	Property ParticleEmitter.Speed: NumberRange {🚧Basic}
 	Property ParticleEmitter.SpreadAngle: Vector2 {🚧Basic}
+	Property ParticleEmitter.DetailContent: Content {🚧Basic}
+	Property ParticleEmitter.DetailEnabled: boolean {🚧Basic}
+	Property ParticleEmitter.DetailRotSpeed: NumberRange {🚧Basic}
+	Property ParticleEmitter.DetailRotation: NumberRange {🚧Basic}
+	Property ParticleEmitter.DetailScrollSpeedX: NumberSequence {🚧Basic}
+	Property ParticleEmitter.DetailScrollSpeedY: NumberSequence {🚧Basic}
+	Property ParticleEmitter.DetailSize: NumberSequence {🚧Basic}
+	Property ParticleEmitter.DetailSquash: NumberSequence {🚧Basic}
 	Property ParticleEmitter.Shape: Enum.ParticleEmitterShape {🚧Basic}
 	Property ParticleEmitter.ShapeInOut: Enum.ParticleEmitterShapeInOut {🚧Basic}
 	Property ParticleEmitter.ShapePartial: number {🚧Basic}
 	Property ParticleEmitter.ShapeStyle: Enum.ParticleEmitterShapeStyle {🚧Basic}
+	Property ParticleEmitter.BaseWarpStrength: NumberSequence {🚧Basic}
+	Property ParticleEmitter.DetailWarpStrength: NumberSequence {🚧Basic}
+	Property ParticleEmitter.WarpContent: Content {🚧Basic}
+	Property ParticleEmitter.WarpEnabled: boolean {🚧Basic}
+	Property ParticleEmitter.WarpRotSpeed: NumberRange {🚧Basic}
+	Property ParticleEmitter.WarpRotation: NumberRange {🚧Basic}
+	Property ParticleEmitter.WarpScrollSpeedX: NumberSequence {🚧Basic}
+	Property ParticleEmitter.WarpScrollSpeedY: NumberSequence {🚧Basic}
+	Property ParticleEmitter.WarpSize: NumberSequence {🚧Basic}
+	Property ParticleEmitter.WarpSquash: NumberSequence {🚧Basic}
 	Property ParticleEmitter.FlipbookBlendFrames: boolean {🚧Basic}
 	Property ParticleEmitter.FlipbookFramerate: NumberRange {🚧Basic}
 	Property ParticleEmitter.FlipbookIncompatible: string {🚧Basic}
@@ -6127,6 +6208,7 @@ Class ParticleEmitter : Instance
 	Event ParticleEmitter.OnClearRequested() [Hidden] {🚧Basic}
 	Event ParticleEmitter.OnEmitRequested(particleCount: number) [Hidden] {🚧Basic}
 Class ParticleEmitter2D : Instance [NotBrowsable]
+	Property ParticleEmitter2D.AlphaErosion: NumberSequence [NotBrowsable] {🚧Basic}
 	Property ParticleEmitter2D.Blend: number {🚧Basic}
 	Property ParticleEmitter2D.Brightness: number {🚧Basic}
 	Property ParticleEmitter2D.Color: ColorSequence {🚧Basic}
@@ -6147,6 +6229,24 @@ Class ParticleEmitter2D : Instance [NotBrowsable]
 	Property ParticleEmitter2D.Rotation: NumberRange {🚧Basic}
 	Property ParticleEmitter2D.Speed: NumberRange {🚧Basic}
 	Property ParticleEmitter2D.SpreadAngle: number {🚧Basic}
+	Property ParticleEmitter2D.DetailContent: Content [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailEnabled: boolean [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailRotSpeed: NumberRange [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailRotation: NumberRange [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailScrollSpeedX: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailScrollSpeedY: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailSize: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailSquash: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.BaseWarpStrength: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.DetailWarpStrength: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpContent: Content [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpEnabled: boolean [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpRotSpeed: NumberRange [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpRotation: NumberRange [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpScrollSpeedX: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpScrollSpeedY: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpSize: NumberSequence [NotBrowsable] {🚧Basic}
+	Property ParticleEmitter2D.WarpSquash: NumberSequence [NotBrowsable] {🚧Basic}
 	Property ParticleEmitter2D.FlipbookBlendFrames: boolean {🚧Basic}
 	Property ParticleEmitter2D.FlipbookFramerate: NumberRange {🚧Basic}
 	Property ParticleEmitter2D.FlipbookLayout: Enum.ParticleFlipbookLayout {🚧Basic}
@@ -6431,7 +6531,6 @@ Class Player : Instance
 	Function Player:IsVerified(level: Enum.VerifiedLevel? = "Low") -> boolean {🚧Players}
 	Function Player:Kick(message: string? = "") -> () {🚧Consequences + Players}
 	Function Player:LoadCharacterAsync() -> () [Yields] {🚧Players}
-	Function Player:LoadCharacterBlocking() -> () [Yields] {🚧Players} {🔒LocalUser}
 	Function Player:LoadCharacterWithAvatarRulesAsync(avatarRules: any) -> () [Yields] {🚧AvatarAppearance + Players}
 	Function Player:LoadCharacterWithHumanoidDescriptionAsync(humanoidDescription: HumanoidDescription, assetTypeVerification: Enum.AssetTypeVerification? = "Default") -> () [Yields] {🚧Players}
 	Function Player:Move(walkDirection: Vector3, relativeToCamera: boolean? = false) -> () {🚧Players}
@@ -6464,6 +6563,7 @@ Class Player : Instance
 	Function Player:LoadBoolean(key: string) -> boolean [Deprecated] {🚧Players}
 	Function Player:LoadCharacter() -> () [Yields] [Deprecated] {🚧Players}
 	Function Player:LoadCharacterAppearance(assetInstance: Instance) -> () [Deprecated] {🚧AvatarAppearance + Players}
+	Function Player:LoadCharacterBlocking() -> () [Yields] [Deprecated] {🚧Players} {🔒LocalUser}
 	Function Player:LoadCharacterWithHumanoidDescription(humanoidDescription: HumanoidDescription, assetTypeVerification: Enum.AssetTypeVerification? = "Default") -> () [Yields] [Deprecated] {🚧Players}
 	Function Player:LoadData() -> () [Deprecated] {🚧Players} {🔒LocalUser}
 	Function Player:LoadInstance(key: string) -> Instance? [Deprecated] {🚧Players}
@@ -6517,8 +6617,10 @@ Class Player : Instance
 	Event Player.CloudEditSelectionChanged(newSelection: { any }) {🚧Players} {🔒RobloxScript}
 	Event Player.DeviceTrustLevelReplicated(trust: Enum.PlayerDeviceTrustLevel) [Hidden] {🚧Players} {🔒RobloxEngine}
 	Event Player.FriendStatusChanged(player: Player, friendStatus: Enum.FriendStatus) {🚧Players} {🔒RobloxScript}
+	Event Player.InitialSpawnPredicted(spawnCFrame: CFrame) [Hidden] {🚧Players} {🔒RobloxEngine}
 	Event Player.InstancePinned(uniqueIdString: string, depth: number) {🚧Players} {🔒RobloxScript}
 	Event Player.InstanceUnpinned(uniqueIdString: string, depth: number) {🚧Players} {🔒RobloxScript}
+	Event Player.JoinAdFinished() [Hidden] {🚧Players} {🔒RobloxEngine}
 	Event Player.Kill() [Hidden] {🚧Players} {🔒LocalUser}
 	Event Player.NotifyAgeCheckPassedReplicated() [Hidden] {🚧Players} {🔒RobloxEngine}
 	Event Player.NotifyStreamingUnpinned(instance: Instance, depth: number) [Hidden] {🚧Players} {🔒RobloxEngine}
@@ -6910,6 +7012,11 @@ Class PublishService : Instance {🔒RobloxScript} [NotCreatable] [Service] [Not
 	Function PublishService:PublishDescendantAssets(instance: Instance) -> boolean {🔒RobloxScript}
 	Function PublishService:PublishDescendantAssetsAsync(instance: Instance) -> boolean [Yields] {🔒RobloxScript}
 	Function PublishService:TagEmoteAnimation(instance: Instance) -> () {🔒RobloxScript}
+Class QueueMessage : Instance [NotCreatable] [NotReplicated]
+	Property QueueMessage.Id: string [ReadOnly] {🚧DataStore}
+	Property QueueMessage.Key: string [ReadOnly] {🚧DataStore}
+	Property QueueMessage.PublishedAt: number [ReadOnly] {🚧DataStore}
+	Function QueueMessage:GetValue() -> any {🚧DataStore}
 Class QueueService : Instance [NotCreatable] [Service] [NotReplicated]
 	Function QueueService:GetStandardQueue(name: string) -> StandardQueue {🚧DataStore}
 Class RTAnimationTracker : Instance [NotReplicated]
@@ -7306,6 +7413,13 @@ Class ScriptDebuggerService : Instance [NotCreatable] [Service] [NotReplicated]
 	Function ScriptDebuggerService:SetExceptionBreakMode(breakMode: Enum.DebugBreakModeType) -> () {🔒Plugin}
 	Event ScriptDebuggerService.Resumed(threadIds: { any }) {🔒Plugin}
 	Callback ScriptDebuggerService.OnStopped(stopped: { [string]: any }) -> { [string]: any } {🔒Plugin}
+Class ScriptDiagnosticsService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Function ScriptDiagnosticsService:GetActiveDocumentUri() -> string {🔒RobloxScript}
+	Function ScriptDiagnosticsService:GetDiagnostics() -> { any } {🔒RobloxScript}
+	Function ScriptDiagnosticsService:OpenDiagnostic(uri: string, diagnosticIndex: number, tempTab: boolean? = false) -> () {🔒RobloxScript}
+	Function ScriptDiagnosticsService:OpenDiagnosticDocumentation(uri: string, diagnosticIndex: number) -> () {🔒RobloxScript}
+	Event ScriptDiagnosticsService.ActiveDocumentChanged(uri: string) {🔒RobloxScript}
+	Event ScriptDiagnosticsService.DiagnosticsChanged(updates: { any }) {🔒RobloxScript}
 Class ScriptDocument : Instance [NotCreatable] [NotReplicated]
 	Function ScriptDocument:AddReadOnlyReasonsAsync(reasons: { any }) -> () [Yields] {🔒Plugin}
 	Function ScriptDocument:CloseAsync() -> ...any [Yields] {🔒Plugin}
@@ -7527,7 +7641,7 @@ Class GlobalSettings : GenericSettings [NotCreatable] [NotBrowsable]
 	Function GlobalSettings:GetFVariable(name: string) -> string
 	Function GlobalSettings:GetFFlagOverrides() -> string {🔒RobloxScript}
 	Function GlobalSettings:GetFFlags() -> string {🔒RobloxScript}
-	Function GlobalSettings:SetFFlagOverrides(overrides: string) -> boolean {🔒RobloxScript}
+	Function GlobalSettings:SetFFlagOverrides(overrides: string, applyFlagsDangerous: boolean? = false) -> boolean {🔒RobloxScript}
 Class UserSettings : GenericSettings [NotCreatable]
 	Function UserSettings:IsUserFeatureEnabled(name: string) -> boolean {🚧Players}
 	Function UserSettings:Reset() -> () {🚧Players}
@@ -7619,7 +7733,6 @@ Class SmoothVoxelsUpgraderService : Instance {🔒RobloxScript} [NotCreatable] [
 	Function SmoothVoxelsUpgraderService:Start() -> () {🔒RobloxScript}
 	Event SmoothVoxelsUpgraderService.Status(progressRatio: number) {🔒RobloxScript}
 Class SocialService : Instance [NotCreatable] [Service] [NotReplicated]
-	Function SocialService:CanSendCallInviteAsync(player: Instance) -> boolean [Yields] {🚧Social}
 	Function SocialService:CanSendGameInviteAsync(player: Instance, recipientId: User?) -> boolean [Yields] {🚧Social}
 	Function SocialService:GetEventRsvpStatusAsync(eventId: string) -> Enum.RsvpStatus [Yields] {🚧Social}
 	Function SocialService:GetExperienceEventAsync(eventId: string) -> { [string]: any }? [Yields] {🚧Social}
@@ -7630,26 +7743,27 @@ Class SocialService : Instance [NotCreatable] [Service] [NotReplicated]
 	Function SocialService:PromptFeedbackSubmissionAsync(options: { [string]: any }?) -> () [Yields] {🚧Social}
 	Function SocialService:PromptGameInvite(player: Instance, experienceInviteOptions: Instance? = nil) -> () {🚧Social}
 	Function SocialService:PromptLinkSharingAsync(player: Player, options: { [string]: any }? = nil) -> ...any [Yields] {🚧Social}
-	Function SocialService:PromptPhoneBook(player: Instance, tag: string) -> () {🚧Social}
 	Function SocialService:PromptRateExperienceAsync() -> Enum.ExperienceRatingResult [Yields] {🚧Social}
 	Function SocialService:PromptRsvpToEventAsync(eventId: string) -> Enum.RsvpStatus [Yields] {🚧Social}
 	Function SocialService:ShowSelfView(selfViewPosition: Enum.SelfViewPosition? = "LastPosition") -> () {🚧Social}
+	Function SocialService:CanSendCallInviteAsync(player: Instance) -> boolean [Yields] [Deprecated] {🚧Social}
 	Function SocialService:InvokeGameInvitePromptClosed(player: Instance, recipientIds: { any }) -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:InvokeIrisInvite(player: Instance, tag: string, irisParticipants: { any }) -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:InvokeIrisInvitePromptClosed(player: Instance) -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:InvokeShareSheetClosed() -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:PromptLinkSharing(player: Player, options: { [string]: any }? = nil) -> ...any [Yields] [Deprecated] {🚧Social}
+	Function SocialService:PromptPhoneBook(player: Instance, tag: string) -> () [Deprecated] {🚧Social}
 	Function SocialService:PromptRsvpToEventCompleted(eventId: string, success: boolean, rsvpStatus: Enum.RsvpStatus, previousRsvpStatus: Enum.RsvpStatus? = "None") -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:RateExperiencePromptCompleted(result: Enum.ExperienceRatingResult) -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:SignalFeedbackSubmissionCompleted(feedback: string, options: { [string]: any }?) -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:SignalFeedbackSubmissionPermissionDenied() -> () {🚧Social} {🔒RobloxScript}
 	Function SocialService:UpdatePlayerPartyData(partyId: string) -> () {🚧Social} {🔒RobloxScript}
-	Event SocialService.CallInviteStateChanged(player: Instance, inviteState: Enum.InviteState) {🚧Social}
 	Event SocialService.GameInvitePromptClosed(player: Instance, recipientIds: { any }) {🚧Social}
-	Event SocialService.PhoneBookPromptClosed(player: Instance) {🚧Social}
 	Event SocialService.ShareSheetClosed(player: Player) {🚧Social}
+	Event SocialService.CallInviteStateChanged(player: Instance, inviteState: Enum.InviteState) [Deprecated] {🚧Social}
 	Event SocialService.IrisInviteInitiated(message: string) [Hidden] {🚧Social} {🔒RobloxEngine}
 	Event SocialService.OpenShareSheetWithLink(link: string) {🚧Social} {🔒RobloxScript}
+	Event SocialService.PhoneBookPromptClosed(player: Instance) [Deprecated] {🚧Social}
 	Event SocialService.PlayerPartyDataChanged(partyId: string) {🚧Social} {🔒RobloxScript}
 	Event SocialService.PromptInviteRequested(player: Instance, experienceInviteOptions: Instance) {🚧Social} {🔒RobloxScript}
 	Event SocialService.PromptIrisInviteRequested(player: Instance, tag: string) {🚧Social} {🔒RobloxScript}
@@ -7659,7 +7773,7 @@ Class SocialService : Instance [NotCreatable] [Service] [NotReplicated]
 	Event SocialService.ShowPromptFeedbackUnavailable(reason: string, feedbackType: Enum.FeedbackType) {🚧Social} {🔒RobloxScript}
 	Event SocialService.ShowPromptRsvpToEvent(eventId: string) {🚧Social} {🔒RobloxScript}
 	Event SocialService.ShowRateExperiencePrompt() {🚧Social} {🔒RobloxScript}
-	Callback SocialService.OnCallInviteInvoked(tag: string, callParticipantIds: { any }) -> Instance {🚧Social}
+	Callback SocialService.OnCallInviteInvoked(tag: string, callParticipantIds: { any }) -> Instance [Deprecated] {🚧Social}
 Class Sound : Instance
 	Property Sound.AudioContent: Content {🚧LegacySound}
 	Property Sound.IsLoaded: boolean [ReadOnly] {🚧LegacySound}
@@ -7842,7 +7956,7 @@ Class StackFrame : Instance {🔒RobloxScript} [NotCreatable] [NotReplicated]
 Class StandalonePluginScripts : Instance
 Class StandardQueue : Instance [NotCreatable] [NotReplicated]
 	Function StandardQueue:BatchCommitAsync(group: string, messageIds: { any }) -> () [Yields] {🚧DataStore}
-	Function StandardQueue:PublishAsync(data: any, messageKey: string? = "") -> () [Yields] {🚧DataStore}
+	Function StandardQueue:PublishAsync(messageValue: any, messageKey: string? = "") -> () [Yields] {🚧DataStore}
 	Function StandardQueue:SubscribeAsync(group: string, callback: (...any) -> ...any) -> RBXScriptConnection [Yields] {🚧DataStore}
 Class StartPageService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
 	Function StartPageService:generateTempUrlInContentProvider(url: string) -> () {🔒RobloxScript}
@@ -7903,6 +8017,8 @@ Class StarterPlayer : Instance [NotCreatable] [Service]
 	Property StarterPlayer.LoadCharacterLayeredClothing: Enum.LoadCharacterLayeredClothing [Hidden] [NotScriptable] {🚧Players}
 	Property StarterPlayer.UseImprovedCharacterEvents: Enum.RolloutState [NotScriptable] {🚧Players} {🔒RobloxScript}
 	Property StarterPlayer.PlayerModuleStatus: number [Hidden] {🚧Players} {🔒RobloxScript}
+	Function StarterPlayer:GetLoadCharacterLayeredClothing() -> Enum.LoadCharacterLayeredClothing {🚧Players + PluginOrOpenCloud}
+	Function StarterPlayer:SetLoadCharacterLayeredClothing(mode: Enum.LoadCharacterLayeredClothing) -> () {🚧Players + PluginOrOpenCloud}
 	Function StarterPlayer:ClearDefaults() -> () {🚧Players} {🔒RobloxScript}
 Class StarterPlayerScripts : Instance [NotCreatable]
 Class StarterCharacterScripts : StarterPlayerScripts [NotCreatable]
@@ -8639,7 +8755,9 @@ Class TextChannel : Instance
 	Callback TextChannel.ShouldDeliverCallback(message: TextChatMessage, textSource: TextSource) -> ...any {🚧Chat}
 Class TextChatCommand : Instance
 	Property TextChatCommand.AutocompleteVisible: boolean {🚧Chat}
+	Property TextChatCommand.DeliverMessage: boolean {🚧Chat}
 	Property TextChatCommand.Enabled: boolean {🚧Chat}
+	Property TextChatCommand.MatchMode: Enum.TextChatCommandMatchMode {🚧Chat}
 	Property TextChatCommand.PrimaryAlias: string {🚧Chat}
 	Property TextChatCommand.SecondaryAlias: string {🚧Chat}
 	Event TextChatCommand.Triggered(originTextSource: TextSource, unfilteredText: string) {🚧Chat}
@@ -11162,6 +11280,7 @@ Enum DomainType
 	EnumItem DomainType.Experience : 1
 	EnumItem DomainType.Group : 2
 	EnumItem DomainType.OAuth : 3
+	EnumItem DomainType.Global : 4
 Enum DominantAxis
 	EnumItem DominantAxis.Width : 0
 	EnumItem DominantAxis.Height : 1
@@ -11854,6 +11973,7 @@ Enum InputActionType
 	EnumItem InputActionType.Direction2D : 2
 	EnumItem InputActionType.Direction3D : 3
 	EnumItem InputActionType.ViewportPosition : 4
+	EnumItem InputActionType.CFrame : 5
 Enum InputBindingType
 	EnumItem InputBindingType.Automatic : 0
 	EnumItem InputBindingType.Scriptable : 1
@@ -11879,6 +11999,7 @@ Enum InternalVideoUsage
 	EnumItem InternalVideoUsage.WatchPage : 1
 	EnumItem InternalVideoUsage.HomeCarousel : 2
 	EnumItem InternalVideoUsage.FeatureTileAd : 3
+	EnumItem InternalVideoUsage.InterstitialAd : 4
 Enum InterpolationThrottlingMode
 	EnumItem InterpolationThrottlingMode.Default : 0
 	EnumItem InterpolationThrottlingMode.Disabled : 1
@@ -12184,6 +12305,15 @@ Enum KeyCode
 	EnumItem KeyCode.ButtonDown : 1054
 	EnumItem KeyCode.ButtonLeft : 1055
 	EnumItem KeyCode.ButtonRight : 1056
+	EnumItem KeyCode.RotationRate : 1061
+	EnumItem KeyCode.PitchRate : 1062
+	EnumItem KeyCode.YawRate : 1063
+	EnumItem KeyCode.RollRate : 1064
+	EnumItem KeyCode.LinearAcceleration : 1070
+	EnumItem KeyCode.Gravity : 1075
+	EnumItem KeyCode.PitchTilt : 1080
+	EnumItem KeyCode.RollTilt : 1081
+	EnumItem KeyCode.SpatialOrientation : 1082
 Enum KeyCodeStringFormat
 	EnumItem KeyCodeStringFormat.Default : 0
 	EnumItem KeyCodeStringFormat.Abbreviated : 1
@@ -12458,16 +12588,12 @@ Enum ModerationResultCategory
 	EnumItem ModerationResultCategory.Borderline : 1
 	EnumItem ModerationResultCategory.NoViolationDetected : 2
 Enum ModerationResultLabel
-	EnumItem ModerationResultLabel.ChildExploitation : 0
-	EnumItem ModerationResultLabel.SuicideSelfInjuryAndHarmfulBehavior : 1
-	EnumItem ModerationResultLabel.ThreatsBullyingAndHarassment : 2
-	EnumItem ModerationResultLabel.TerrorismAndViolentExtremism : 3
-	EnumItem ModerationResultLabel.DiscriminationSlursAndHateSpeech : 4
-	EnumItem ModerationResultLabel.RealWorldSensitiveEvents : 5
-	EnumItem ModerationResultLabel.ViolentContentAndGore : 6
-	EnumItem ModerationResultLabel.RomanticAndSexualContent : 7
-	EnumItem ModerationResultLabel.IllegalAndRegulatedGoodsAndActivities : 8
 	EnumItem ModerationResultLabel.Profanity : 9
+	EnumItem ModerationResultLabel.HighSeverity : 10
+	EnumItem ModerationResultLabel.Bullying : 11
+	EnumItem ModerationResultLabel.Discrimination : 12
+	EnumItem ModerationResultLabel.Violence : 13
+	EnumItem ModerationResultLabel.RomanticOrSexual : 14
 	EnumItem ModerationResultLabel.Other : 100
 Enum ModerationStatus
 	EnumItem ModerationStatus.ReviewedApproved : 1
@@ -13825,6 +13951,10 @@ Enum TestRunStatus
 Enum TextChannelDisplayMode
 	EnumItem TextChannelDisplayMode.AllTextChannels : 0
 	EnumItem TextChannelDisplayMode.DefaultTextChannels : 1
+Enum TextChatCommandMatchMode
+	EnumItem TextChatCommandMatchMode.StartsWith : 0
+	EnumItem TextChatCommandMatchMode.Exact : 1
+	EnumItem TextChatCommandMatchMode.WholeWord : 2
 Enum TextChatMessageStatus
 	EnumItem TextChatMessageStatus.Unknown : 1
 	EnumItem TextChatMessageStatus.Success : 2
@@ -14028,6 +14158,10 @@ Enum UIFlexMode
 	EnumItem UIFlexMode.Shrink : 2
 	EnumItem UIFlexMode.Fill : 3
 	EnumItem UIFlexMode.Custom : 4
+Enum UIInteractionMode
+	EnumItem UIInteractionMode.AllowUserChoice : 0
+	EnumItem UIInteractionMode.FocusSelection : 1
+	EnumItem UIInteractionMode.VirtualCursor : 2
 Enum UITheme [Deprecated]
 	EnumItem UITheme.Light : 0 [Deprecated]
 	EnumItem UITheme.Dark : 1 [Deprecated]
@@ -14305,6 +14439,12 @@ Enum WindSoundProfile
 	EnumItem WindSoundProfile.Turbulence : 0
 	EnumItem WindSoundProfile.Whistle : 1
 	EnumItem WindSoundProfile.Foliage : 2
+Enum WindowFullscreenMethod
+	EnumItem WindowFullscreenMethod.OsWindowControl : 0
+	EnumItem WindowFullscreenMethod.KeyboardShortcut : 1
+	EnumItem WindowFullscreenMethod.InGameMenu : 2
+	EnumItem WindowFullscreenMethod.TitleBar : 3
+	EnumItem WindowFullscreenMethod.Programmatic : 4
 Enum WindowState
 	EnumItem WindowState.Normal : 0
 	EnumItem WindowState.Minimized : 1

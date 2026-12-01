@@ -298,7 +298,6 @@ ATL::CWindow
 ATL::CWindowImpl<class RBX::FunctionMarshallerImpl, class ATL::CWindow, class ATL::CWinTraits<1442840576, 0>>
 ATL::CWindowImplBaseT<class ATL::CWindow, class ATL::CWinTraits<1442840576, 0>>
 ATL::CWindowImplRoot<class ATL::CWindow>
-AutoSaveDialog
 BetaFeaturesController
 BetaFeaturesDialog
 BetaFeaturesLoader
@@ -836,9 +835,6 @@ Etc::Block4x4Encoding_RGBA8
 Etc::Block4x4Encoding_RGBA8_Opaque
 Etc::Block4x4Encoding_RGBA8_Transparent
 Etc::DefaultMultithreadedRunner
-Etc::FileHeader
-Etc::FileHeader_Ktx
-Etc::FileHeader_Pkm
 Etc::MultithreadedRunner
 event::AugmentOptions
 event::CompatibilityOptions
@@ -999,6 +995,7 @@ fmt::v8::detail::fixed_buffer_traits
 fmt::v8::detail::formatbuf<class std::basic_streambuf<char, struct std::char_traits<char>>>
 fmt::v8::detail::iterator_buffer<char *, char, class fmt::v8::detail::fixed_buffer_traits>
 fmt::v8::detail::iterator_buffer<class std::back_insert_iterator<class RBX::SmallString<128>>, char, struct fmt::v8::detail::buffer_traits>
+fmt::v8::detail::iterator_buffer<class std::back_insert_iterator<class RBX::SmallString<256>>, char, struct fmt::v8::detail::buffer_traits>
 fmt::v8::detail::iterator_buffer<class std::back_insert_iterator<class RBX::SmallString<32>>, char, struct fmt::v8::detail::buffer_traits>
 fmt::v8::detail::iterator_buffer<class std::back_insert_iterator<class RBX::SmallString<64>>, char, struct fmt::v8::detail::buffer_traits>
 fmt::v8::detail::iterator_buffer<class std::back_insert_iterator<class RSL::String>, char, struct fmt::v8::detail::buffer_traits>
@@ -2902,12 +2899,6 @@ nlohmann::detail::other_error
 nlohmann::detail::out_of_range
 nlohmann::detail::parse_error
 nlohmann::detail::type_error
-nv::BoxFilter
-nv::Filter
-nv::KaiserFilter
-nv::MitchellFilter
-nv::RefCounted
-nv::TriangleFilter
 nvsquish::ColourFit
 nvsquish::WeightedClusterFit
 ObjectBrowserItem
@@ -2985,7 +2976,6 @@ PackageModelVariants
 PackageViewVariants
 pb::CppFeatures
 PBRSynth::RobloxEtcMultithreadedRunner
-PBRSynth::RobloxNVTTMultithreadedRunner
 PhysicsSettingsHandler
 PlaceOpenException
 PlaceSessionPluginWidgetsView
@@ -3635,10 +3625,12 @@ RBX::AssetSoundEffect
 RBX::AssetSoundEffectProp
 RBX::Async::AsyncBinding<class RBX::Component::IAsyncComponent, 0>
 RBX::Async::AsyncBinding<class RBX::ITeardownHooks, 0>
+RBX::Async::AsyncBinding<class RBX::Studio::IPlacePublishPresenter, 0>
 RBX::Async::AsyncParallelBinding<class RBX::Component::IAsyncComponent, 0>
 RBX::Async::AsyncParallelBinding<class RBX::ITeardownHooks, 0>
 RBX::Async::AsyncSerialBinding<class RBX::Component::IAsyncComponent, 0>
 RBX::Async::AsyncSerialBinding<class RBX::ITeardownHooks, 0>
+RBX::Async::AsyncSerialBinding<class RBX::Studio::IPlacePublishPresenter, 0>
 RBX::Async::detail::ChannelModel<struct RBX::Studio::detail::PersistTask>
 RBX::Async::detail::ChannelModel<struct RBX::Studio::FileSystemEvent>
 RBX::Async::detail::IChannelConcept
@@ -4382,10 +4374,12 @@ RBX::Creator<class RBX::CSGDictionaryService>
 RBX::Creator<class RBX::CurveAnimation>
 RBX::Creator<class RBX::CustomEvent>
 RBX::Creator<class RBX::CustomEventReceiver>
+RBX::Creator<class RBX::CustomFaceControls>
 RBX::Creator<class RBX::CustomLog>
 RBX::Creator<class RBX::CustomParticleEmitter>
 RBX::Creator<class RBX::CylinderHandleAdornment>
 RBX::Creator<class RBX::CylinderMesh>
+RBX::Creator<class RBX::DataModelChangeLogService>
 RBX::Creator<class RBX::DataStoreGetOptions>
 RBX::Creator<class RBX::DataStoreIncrementOptions>
 RBX::Creator<class RBX::DataStoreOptions>
@@ -4572,6 +4566,10 @@ RBX::Creator<class RBX::Motor>
 RBX::Creator<class RBX::Motor6D>
 RBX::Creator<class RBX::MotorFeature>
 RBX::Creator<class RBX::MouseService>
+RBX::Creator<class RBX::NavigationGenerator>
+RBX::Creator<class RBX::NavigationLink>
+RBX::Creator<class RBX::NavigationModifier>
+RBX::Creator<class RBX::NavigationServiceV2>
 RBX::Creator<class RBX::NegateOperation>
 RBX::Creator<class RBX::Network::Client>
 RBX::Creator<class RBX::Network::Server>
@@ -4794,6 +4792,7 @@ RBX::Creator<class RBX::Studio::PlacesService::PlacesService>
 RBX::Creator<class RBX::Studio::PluginConnectionService>
 RBX::Creator<class RBX::Studio::PluginManagementService>
 RBX::Creator<class RBX::Studio::RibbonNotificationService>
+RBX::Creator<class RBX::Studio::ScriptDiagnosticsService>
 RBX::Creator<class RBX::Studio::StartPageService>
 RBX::Creator<class RBX::Studio::StudioActionOverride>
 RBX::Creator<class RBX::Studio::StudioAssetService>
@@ -5000,6 +4999,8 @@ RBX::CustomEvent
 RBX::CustomEventProp
 RBX::CustomEventReceiver
 RBX::CustomEventReceiverProp
+RBX::CustomFaceControls
+RBX::CustomFaceControlsProp
 RBX::CustomLog
 RBX::CustomLogProp
 RBX::CustomParticleEmitter
@@ -5014,6 +5015,8 @@ RBX::DataModelBinding::FrontendGfxPart
 RBX::DataModelBinding::MeshUpdater
 RBX::DataModelBinding::PartUpdater
 RBX::DataModelBinding::ShapeUpdater
+RBX::DataModelChangeLogService
+RBX::DataModelChangeLogServiceProp
 RBX::DataModelChangeTracking::detail::DMCTWarmStartJob
 RBX::DataModelChangeTracking::detail::IDMCTWarmStartJob
 RBX::DataModelChangeTracking::detail::IPhysicsTrackerJob
@@ -5247,6 +5250,7 @@ RBX::Described<class RBX::PostEffect, class RBX::Instance>
 RBX::Described<class RBX::ProcessInstancePhysicsService, class RBX::ServiceInstance>
 RBX::Described<class RBX::PVAdornment, class RBX::GuiBase3d>
 RBX::Described<class RBX::PVInstance, class RBX::Instance>
+RBX::Described<class RBX::QueueMessage, class RBX::Instance>
 RBX::Described<class RBX::RecommendationPages, class RBX::Pages>
 RBX::Described<class RBX::Reflection::Metadata::Item, class RBX::Instance>
 RBX::Described<class RBX::RemoteCommandService::ExecutedRemoteCommand, class RBX::Object>
@@ -5488,10 +5492,12 @@ RBX::DescribedCreatable<class RBX::CSGDictionaryService, class RBX::FlyweightSer
 RBX::DescribedCreatable<class RBX::CurveAnimation, class RBX::AnimationClip>
 RBX::DescribedCreatable<class RBX::CustomEvent, class RBX::Instance>
 RBX::DescribedCreatable<class RBX::CustomEventReceiver, class RBX::Instance>
+RBX::DescribedCreatable<class RBX::CustomFaceControls, class RBX::FaceControls>
 RBX::DescribedCreatable<class RBX::CustomLog, class RBX::Instance>
 RBX::DescribedCreatable<class RBX::CustomParticleEmitter, class RBX::Instance>
 RBX::DescribedCreatable<class RBX::CylinderHandleAdornment, class RBX::HandleAdornment>
 RBX::DescribedCreatable<class RBX::CylinderMesh, class RBX::BevelMesh>
+RBX::DescribedCreatable<class RBX::DataModelChangeLogService, class RBX::ServiceInstance>
 RBX::DescribedCreatable<class RBX::DataStoreGetOptions, class RBX::Instance>
 RBX::DescribedCreatable<class RBX::DataStoreIncrementOptions, class RBX::Instance>
 RBX::DescribedCreatable<class RBX::DataStoreOptions, class RBX::Instance>
@@ -5678,6 +5684,10 @@ RBX::DescribedCreatable<class RBX::Motor, class RBX::JointInstance>
 RBX::DescribedCreatable<class RBX::Motor6D, class RBX::Motor>
 RBX::DescribedCreatable<class RBX::MotorFeature, class RBX::Feature>
 RBX::DescribedCreatable<class RBX::MouseService, class RBX::ServiceInstance>
+RBX::DescribedCreatable<class RBX::NavigationGenerator, class RBX::Instance>
+RBX::DescribedCreatable<class RBX::NavigationLink, class RBX::Instance>
+RBX::DescribedCreatable<class RBX::NavigationModifier, class RBX::Instance>
+RBX::DescribedCreatable<class RBX::NavigationServiceV2, class RBX::ServiceInstance>
 RBX::DescribedCreatable<class RBX::NegateOperation, class RBX::PartOperation>
 RBX::DescribedCreatable<class RBX::Network::Client, class RBX::Network::Peer>
 RBX::DescribedCreatable<class RBX::Network::Server, class RBX::Network::Peer>
@@ -5900,6 +5910,7 @@ RBX::DescribedCreatable<class RBX::Studio::PlacesService::PlacesService, class R
 RBX::DescribedCreatable<class RBX::Studio::PluginConnectionService, class RBX::ServiceInstance>
 RBX::DescribedCreatable<class RBX::Studio::PluginManagementService, class RBX::ServiceInstance>
 RBX::DescribedCreatable<class RBX::Studio::RibbonNotificationService, class RBX::ServiceInstance>
+RBX::DescribedCreatable<class RBX::Studio::ScriptDiagnosticsService, class RBX::ServiceInstance>
 RBX::DescribedCreatable<class RBX::Studio::StartPageService, class RBX::ServiceInstance>
 RBX::DescribedCreatable<class RBX::Studio::StudioActionOverride, class RBX::Object>
 RBX::DescribedCreatable<class RBX::Studio::StudioAssetService, class RBX::ServiceInstance>
@@ -6436,12 +6447,9 @@ RBX::Graphics::BufferD3D11
 RBX::Graphics::BufferD3D11CreateBufferError
 RBX::Graphics::BufferD3D11CreateShaderResourceViewError
 RBX::Graphics::BufferD3D11CreateUnorderedAccessViewError
-RBX::Graphics::BufferGL
 RBX::Graphics::BufferVulkan
 RBX::Graphics::ContentStore<class RBX::Graphics::MeshManager2, struct RBX::Graphics::MeshDesc, struct RBX::Graphics::MeshResource, struct RBX::Graphics::MeshDescHasher>
 RBX::Graphics::ContentStoreItemBase<struct RBX::Graphics::MeshResource>
-RBX::Graphics::ContextGL
-RBX::Graphics::ContextGLWin32
 RBX::Graphics::CullableSceneNode
 RBX::Graphics::CustomEmitter
 RBX::Graphics::CylinderEmitterShapeSampler
@@ -6449,14 +6457,12 @@ RBX::Graphics::DebugDeviceVR
 RBX::Graphics::Device
 RBX::Graphics::DeviceContext
 RBX::Graphics::DeviceContextD3D11
-RBX::Graphics::DeviceContextGL
 RBX::Graphics::DeviceContextVulkan
 RBX::Graphics::DeviceD3D11
 RBX::Graphics::DeviceD3D11Error
 RBX::Graphics::DeviceD3D11InternalDriverError
 RBX::Graphics::DeviceD3D11RemovedError
 RBX::Graphics::DeviceError
-RBX::Graphics::DeviceGL
 RBX::Graphics::DeviceVR
 RBX::Graphics::DeviceVulkan
 RBX::Graphics::DiscEmitterShapeSampler
@@ -6472,7 +6478,6 @@ RBX::Graphics::FastClusterEntity
 RBX::Graphics::FastClusterMeshGenerator
 RBX::Graphics::Framebuffer
 RBX::Graphics::FramebufferD3D11
-RBX::Graphics::FramebufferGL
 RBX::Graphics::FramebufferVulkan
 RBX::Graphics::FrameRateManagerStatsItem
 RBX::Graphics::FrameRateManagerStatsStringItem
@@ -6481,7 +6486,6 @@ RBX::Graphics::Geometry
 RBX::Graphics::GeometryD3D11
 RBX::Graphics::GeometryGenerator
 RBX::Graphics::GeometryGeneratorBase
-RBX::Graphics::GeometryGL
 RBX::Graphics::GeometryVulkan
 RBX::Graphics::GuiCluster
 RBX::Graphics::HighlightEntry
@@ -6528,11 +6532,9 @@ RBX::Graphics::Resource
 RBX::Graphics::SceneUpdater
 RBX::Graphics::Shader
 RBX::Graphics::ShaderD3D11
-RBX::Graphics::ShaderGL
 RBX::Graphics::ShaderManager
 RBX::Graphics::ShaderProgram
 RBX::Graphics::ShaderProgramD3D11
-RBX::Graphics::ShaderProgramGL
 RBX::Graphics::ShaderProgramVulkan
 RBX::Graphics::ShaderVulkan
 RBX::Graphics::Shadows::ShadowCascadeDispatchView
@@ -6576,8 +6578,6 @@ RBX::Graphics::TextureCompositor
 RBX::Graphics::TextureD3D11
 RBX::Graphics::TextureD3D11::DownloadBuffer
 RBX::Graphics::TextureDownloadBuffer
-RBX::Graphics::TextureGL
-RBX::Graphics::TextureGL::DownloadBuffer
 RBX::Graphics::TextureProxy
 RBX::Graphics::TextureVulkan
 RBX::Graphics::TextureVulkan::DownloadBuffer
@@ -6588,7 +6588,6 @@ RBX::Graphics::UITextureRenderer
 RBX::Graphics::UploadJob
 RBX::Graphics::VertexLayout
 RBX::Graphics::VertexLayoutD3D11
-RBX::Graphics::VertexLayoutGL
 RBX::Graphics::VertexLayoutVulkan
 RBX::Graphics::VertexStreamer
 RBX::Graphics::VertexStreamerBase
@@ -6887,6 +6886,7 @@ RBX::InputBinding
 RBX::InputBindingProp
 RBX::InputContext
 RBX::InputContextProp
+RBX::InputLatencyTelemetry
 RBX::InputObject
 RBX::InputObjectProp
 RBX::InputReplayService
@@ -7035,6 +7035,7 @@ RBX::InternalSyncItemProp
 RBX::InternalSyncServiceProp
 RBX::IntersectOperation
 RBX::IntersectOperationProp
+RBX::InterstitialAdExperienceController
 RBX::IntHandler
 rbx::intrusive_ptr_target<struct RBX::Reflection::StyledProperties>
 RBX::Intrusive::Set<class RBX::BasePart, class RBX::PhysicsService>::Hook
@@ -7047,6 +7048,7 @@ RBX::IPacedTelemetry
 RBX::IPerformanceTelemetry
 RBX::IPinShortcutCore
 RBX::IPipelined
+RBX::IPipelineSubscriber
 RBX::IPlatformCloudStorage
 RBX::IPlatformFriends
 RBX::IPlatformMediaPickerProtocol
@@ -7527,10 +7529,19 @@ RBX::NativeAdsCore
 RBX::NativeAdsCore::PlatformCallReceiver
 RBX::NativeAppPlatformQoSEmergencyHandler
 RBX::NavigationContext
+RBX::NavigationGenerator
+RBX::NavigationGeneratorProp
+RBX::NavigationLink
+RBX::NavigationLinkProp
+RBX::NavigationModifier
+RBX::NavigationModifierProp
 RBX::NavigationService
+RBX::NavigationServiceProp
+RBX::NavigationServiceV2
 RBX::NegateOperation
 RBX::NegateOperationProp
 RBX::network_stream_exception
+RBX::Network::`anonymous namespace'::ClientIxpLatencyListener
 RBX::Network::CFrameAcknowledgementItem
 RBX::Network::ChatSenderImpl
 RBX::Network::Client
@@ -7810,6 +7821,7 @@ RBX::NonCreatableCreator<class RBX::PluginToolbar>
 RBX::NonCreatableCreator<class RBX::PluginToolbarButton>
 RBX::NonCreatableCreator<class RBX::PoseBase>
 RBX::NonCreatableCreator<class RBX::ProcessInstancePhysicsService>
+RBX::NonCreatableCreator<class RBX::QueueMessage>
 RBX::NonCreatableCreator<class RBX::Reflection::Metadata::Item>
 RBX::NonCreatableCreator<class RBX::RobloxPluginGuiService>
 RBX::NonCreatableCreator<class RBX::RunService>
@@ -7966,12 +7978,16 @@ RBX::PathProp
 RBX::PathTooLongError
 RBX::Payments::Default::PaymentsProtocolImpl
 RBX::PaymentsProtocol
+RBX::PerformanceControl::Actuator
 RBX::PerformanceControl::AntiFlappingAlgo
 RBX::PerformanceControl::Budgeteer
+RBX::PerformanceControl::CdnAssetsActuator
+RBX::PerformanceControl::CongestionAwareCdnPolicy
 RBX::PerformanceControl::ExponentialRunningAverageAntiFlapping
 RBX::PerformanceControl::HistoricalMemoryBufferDataAggregation
 RBX::PerformanceControl::MemoryBufferModification
 RBX::PerformanceControl::MultiResourceOrchestratorJob
+RBX::PerformanceControl::NetworkGovernorPolicy
 RBX::PerformanceControl::SteppingAntiFlapping
 RBX::PerformanceControl::TimedSteppingAntiFlapping
 RBX::PerformanceControl::WeightedRoundRobinBudgeteer
@@ -8139,6 +8155,8 @@ RBX::PVInstance
 RBX::PVInstanceProp
 RBX::PyramidHandleAdornment
 RBX::PyramidHandleAdornmentProp
+RBX::QueueMessage
+RBX::QueueMessageProp
 RBX::QueueService
 RBX::QueueServiceProp
 rbx::quick_intrusive_ptr_target<class RBX::Lua::WeakThreadRef>
@@ -8347,6 +8365,7 @@ RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdGui, void __cdecl(enum RBX::Ads
 RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdGui, void __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdService, bool __cdecl(enum RBX::Ads::AdFormat) const, 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdService, class RBX::Ads::AdReward __cdecl(__int64), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdService, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdService, class std::shared_ptr<class RBX::Reflection::ValueTable const> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(void) const, 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::Ads::AdService, class std::shared_ptr<struct RBX::Reflection::Tuple const> __cdecl(void), 0, 0>
@@ -8463,10 +8482,13 @@ RBX::Reflection::BoundFuncDesc<class RBX::AssetImportSession, class std::shared_
 RBX::Reflection::BoundFuncDesc<class RBX::AssetImportSession, class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::Instance>, class std::allocator<class std::shared_ptr<class RBX::Instance>>> const> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::AssetImportSession, void __cdecl(class std::shared_ptr<class RBX::Reflection::ValueTable const>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::AssetImportSession, void __cdecl(void), 0, 0>
+RBX::Reflection::BoundFuncDesc<class RBX::AssetQualityService, class std::shared_ptr<class RBX::Instance> __cdecl(class std::shared_ptr<class RBX::Instance>), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::AssetQualityService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(class std::shared_ptr<class RBX::Instance>, int), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::AssetService, class std::shared_ptr<class RBX::EditableImage> __cdecl(class std::optional<class std::shared_ptr<class RBX::Reflection::ValueTable const>>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::AssetService, class std::shared_ptr<class RBX::EditableMesh> __cdecl(class std::optional<class std::shared_ptr<class RBX::Reflection::ValueTable const>>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::AssetService, class std::shared_ptr<class RBX::Instance> __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::AssetService, class std::shared_ptr<class RBX::Reflection::ValueTable const> __cdecl(class RBX::Content), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::AssetService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(class std::shared_ptr<class RBX::Decal>) const, 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::Attachment, class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::Constraints::Constraint>, class std::allocator<class std::shared_ptr<class RBX::Constraints::Constraint>>> const> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::Attachment, void __cdecl(class RBX::Vector3), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::AudioFocusService, bool __cdecl(int, int), 0, 2>
@@ -8510,6 +8532,8 @@ RBX::Reflection::BoundFuncDesc<class RBX::AvatarCreationService, class std::shar
 RBX::Reflection::BoundFuncDesc<class RBX::AvatarCreationService, class std::shared_ptr<class RBX::Reflection::ValueTable const> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::AvatarCreationService, void __cdecl(bool, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::AvatarCreationService, void __cdecl(bool), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::AvatarCreationService, void __cdecl(class std::shared_ptr<class RBX::EditableImage>), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::AvatarCreationService, void __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::AvatarEditorService, bool __cdecl(__int64, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::AvatarEditorService, bool __cdecl(__int64, class std::shared_ptr<class RBX::HumanoidDescription>, enum RBX::HumanoidRigType, __int64, class std::shared_ptr<class RBX::Reflection::ValueTable const>), 0, 5>
 RBX::Reflection::BoundFuncDesc<class RBX::AvatarEditorService, bool __cdecl(__int64, enum RBX::AvatarItemType, bool), 0, 3>
@@ -8708,6 +8732,9 @@ RBX::Reflection::BoundFuncDesc<class RBX::CoreScriptSyncService, class RBX::Refl
 RBX::Reflection::BoundFuncDesc<class RBX::CustomEvent, class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::Instance>, class std::allocator<class std::shared_ptr<class RBX::Instance>>> const> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::CustomEvent, void __cdecl(float), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::CustomEventReceiver, float __cdecl(void), 0, 0>
+RBX::Reflection::BoundFuncDesc<class RBX::CustomFaceControls, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(void), 0, 0>
+RBX::Reflection::BoundFuncDesc<class RBX::CustomFaceControls, float __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::CustomFaceControls, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, float), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::CustomLog, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::CustomLog, void __cdecl(class RBX::StringView), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::CustomLog, void __cdecl(void), 0, 0>
@@ -8947,6 +8974,7 @@ RBX::Reflection::BoundFuncDesc<class RBX::GeometryService, class std::shared_ptr
 RBX::Reflection::BoundFuncDesc<class RBX::GeometryService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(class std::shared_ptr<class RBX::Instance>, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>, class std::shared_ptr<class RBX::Reflection::ValueTable const>), 0, 3>
 RBX::Reflection::BoundFuncDesc<class RBX::GeometryService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(class std::shared_ptr<class RBX::Instance>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::GeometryService, void __cdecl(class std::shared_ptr<class RBX::Instance>), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::GlobalAdvancedSettings, bool __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, bool), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::GlobalAdvancedSettings, bool __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::GlobalAdvancedSettings, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::GlobalAdvancedSettings, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(void), 0, 0>
@@ -9078,6 +9106,7 @@ RBX::Reflection::BoundFuncDesc<class RBX::InputAction, class std::shared_ptr<cla
 RBX::Reflection::BoundFuncDesc<class RBX::InputAction, class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::InputBinding>, class std::allocator<class std::shared_ptr<class RBX::InputBinding>>> const> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::InputAction, void __cdecl(class RBX::Reflection::Variant), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::InputBinding, void __cdecl(class RBX::Reflection::Variant), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::InputBinding, void __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::InputContext, class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::InputAction>, class std::allocator<class std::shared_ptr<class RBX::InputAction>>> const> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::InputObject, bool __cdecl(enum RBX::Enums::ModifierKeyEnum::ModifierKey) const, 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::InsertService, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 1>
@@ -9559,6 +9588,7 @@ RBX::Reflection::BoundFuncDesc<class RBX::PublishService, bool __cdecl(class std
 RBX::Reflection::BoundFuncDesc<class RBX::PublishService, void __cdecl(class std::shared_ptr<class RBX::Instance>), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::PVInstance, class RBX::CoordinateFrame __cdecl(void) const, 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::PVInstance, void __cdecl(class RBX::CoordinateFrame const &), 0, 1>
+RBX::Reflection::BoundFuncDesc<class RBX::QueueMessage, class RBX::Reflection::Variant __cdecl(void) const, 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::QueueService, class std::shared_ptr<class RBX::StandardQueue> __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::RbxAnalyticsService, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::RbxAnalyticsService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, __int64), 0, 4>
@@ -9831,6 +9861,8 @@ RBX::Reflection::BoundFuncDesc<class RBX::StarterGuiService, bool __cdecl(enum R
 RBX::Reflection::BoundFuncDesc<class RBX::StarterGuiService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Lua::WeakObjectRef), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::StarterGuiService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Reflection::Variant), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::StarterGuiService, void __cdecl(enum RBX::Enums::CoreGuiTypeEnum::CoreGuiType, bool), 0, 2>
+RBX::Reflection::BoundFuncDesc<class RBX::StarterPlayerService, enum RBX::LoadCharacterLayeredClothing __cdecl(void), 0, 0>
+RBX::Reflection::BoundFuncDesc<class RBX::StarterPlayerService, void __cdecl(enum RBX::LoadCharacterLayeredClothing), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::StarterPlayerService, void __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::StartupMessageService, class RBX::Reflection::Variant __cdecl(void), 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::StartupMessageService, void __cdecl(void), 0, 0>
@@ -9904,6 +9936,10 @@ RBX::Reflection::BoundFuncDesc<class RBX::Studio::PluginConnectionService, bool 
 RBX::Reflection::BoundFuncDesc<class RBX::Studio::PluginConnectionService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(enum RBX::Studio::PluginConnectionTargetType), 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::Studio::PluginManagementService, void __cdecl(__int64, bool), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::Studio::RibbonNotificationService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 2>
+RBX::Reflection::BoundFuncDesc<class RBX::Studio::ScriptDiagnosticsService, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(void) const, 0, 0>
+RBX::Reflection::BoundFuncDesc<class RBX::Studio::ScriptDiagnosticsService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(void) const, 0, 0>
+RBX::Reflection::BoundFuncDesc<class RBX::Studio::ScriptDiagnosticsService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, int, bool), 0, 3>
+RBX::Reflection::BoundFuncDesc<class RBX::Studio::ScriptDiagnosticsService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, int), 0, 2>
 RBX::Reflection::BoundFuncDesc<class RBX::Studio::StartPageService, bool __cdecl(void) const, 0, 0>
 RBX::Reflection::BoundFuncDesc<class RBX::Studio::StartPageService, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>) const, 0, 1>
 RBX::Reflection::BoundFuncDesc<class RBX::Studio::StartPageService, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const> __cdecl(void), 0, 0>
@@ -10373,6 +10409,7 @@ RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetQualityService, class std::s
 RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetQualityService, class std::shared_ptr<class RBX::Reflection::ValueTable const> __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>), 0, 2>
 RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetQualityService, class std::shared_ptr<class RBX::Reflection::ValueTable const> __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 1>
 RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetQualityService, class std::shared_ptr<class RBX::Reflection::ValueTable const> __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>, class std::shared_ptr<class RBX::Reflection::ValueTable const>), 0, 3>
+RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetQualityService, class std::shared_ptr<class RBX::Reflection::ValueTable const> __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>, class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>, int, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 4>
 RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetService, __int64 __cdecl(__int64), 0, 1>
 RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetService, __int64 __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, __int64, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 3>
 RBX::Reflection::BoundYieldFuncDesc<class RBX::AssetService, __int64 __cdecl(class std::shared_ptr<class RBX::Instance>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, __int64, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), 0, 4>
@@ -11374,6 +11411,7 @@ RBX::Reflection::EnumDesc<enum RBX::Enums::UICaptureMode>
 RBX::Reflection::EnumDesc<enum RBX::Enums::UIDragSpeedAxisMapping>
 RBX::Reflection::EnumDesc<enum RBX::Enums::UIFlexAlignment>
 RBX::Reflection::EnumDesc<enum RBX::Enums::UIFlexMode>
+RBX::Reflection::EnumDesc<enum RBX::Enums::UIInteractionMode>
 RBX::Reflection::EnumDesc<enum RBX::Enums::UiMessageTypeEnum::UiMessageType>
 RBX::Reflection::EnumDesc<enum RBX::Enums::UITheme>
 RBX::Reflection::EnumDesc<enum RBX::Enums::UploadCaptureResult>
@@ -11588,6 +11626,7 @@ RBX::Reflection::EnumDesc<enum RBX::Text::Style>
 RBX::Reflection::EnumDesc<enum RBX::Text::TextDirection>
 RBX::Reflection::EnumDesc<enum RBX::Text::Weight>
 RBX::Reflection::EnumDesc<enum RBX::TextChannelDisplayMode>
+RBX::Reflection::EnumDesc<enum RBX::TextChatCommandMatchMode>
 RBX::Reflection::EnumDesc<enum RBX::TextChatMessageStatus>
 RBX::Reflection::EnumDesc<enum RBX::TextureMode>
 RBX::Reflection::EnumDesc<enum RBX::TexturePackAlphaMode>
@@ -11626,6 +11665,7 @@ RBX::Reflection::EnumDesc<enum RBX::VRSessionState>
 RBX::Reflection::EnumDesc<enum RBX::WindowProtocol::KnownWindow>
 RBX::Reflection::EnumDesc<enum RBX::WindowProtocol::TitleBarControlsPosition>
 RBX::Reflection::EnumDesc<enum RBX::WindowProtocol::TitleBarMode>
+RBX::Reflection::EnumDesc<enum RBX::WindowProtocol::WindowFullscreenMethod>
 RBX::Reflection::EnumDesc<enum RBX::WindowProtocol::WindowState>
 RBX::Reflection::EnumDesc<enum RBX::WrapLayerAutoSkin>
 RBX::Reflection::EnumDesc<enum RBX::WrapLayerDebugMode>
@@ -11917,6 +11957,7 @@ RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioListener, enum R
 RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioListener, enum RBX::Enums::SimulationMode>
 RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioPitchShifter, enum RBX::Soundscape::AudioWindowSize>
 RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioPlayer, enum RBX::AssetRepresentation>
+RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioRecorder, enum RBX::Enums::AudioChannelLayout>
 RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioStreamReader, enum RBX::Enums::AudioChannelLayout>
 RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioStreamReader, enum RBX::Enums::AudioSampleFormat>
 RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::AudioStreamReader, enum RBX::Soundscape::AudioWindowSize>
@@ -11939,6 +11980,7 @@ RBX::Reflection::EnumPropDescriptor<class RBX::SpotLight, enum RBX::NormalId>
 RBX::Reflection::EnumPropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::RolloutState>
 RBX::Reflection::EnumPropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::RtlTextSupport>
 RBX::Reflection::EnumPropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::ScreenOrientationEnum::ScreenOrientation>
+RBX::Reflection::EnumPropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::UIInteractionMode>
 RBX::Reflection::EnumPropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::VirtualCursorMode>
 RBX::Reflection::EnumPropDescriptor<class RBX::StarterPlayerService, enum RBX::Enums::CameraModeEnum::CameraMode>
 RBX::Reflection::EnumPropDescriptor<class RBX::StarterPlayerService, enum RBX::Enums::CharacterControlMode>
@@ -11983,6 +12025,7 @@ RBX::Reflection::EnumPropDescriptor<class RBX::TextBox, enum RBX::Enums::TextXAl
 RBX::Reflection::EnumPropDescriptor<class RBX::TextBox, enum RBX::Enums::TextYAlignmentEnum::YAlignment>
 RBX::Reflection::EnumPropDescriptor<class RBX::TextBox, enum RBX::Text::Font>
 RBX::Reflection::EnumPropDescriptor<class RBX::TextBox, enum RBX::Text::TextDirection>
+RBX::Reflection::EnumPropDescriptor<class RBX::TextChatCommand, enum RBX::TextChatCommandMatchMode>
 RBX::Reflection::EnumPropDescriptor<class RBX::TextChatMessage, enum RBX::TextChatMessageStatus>
 RBX::Reflection::EnumPropDescriptor<class RBX::TextChatService, enum RBX::Enums::ChatVersion>
 RBX::Reflection::EnumPropDescriptor<class RBX::TextChatService, enum RBX::Enums::RolloutState>
@@ -12065,7 +12108,6 @@ RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::Physi
 RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::PlayerCharacterDestroyBehavior>
 RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::PredictiveStreamingMode>
 RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::RenderingCacheOptimizationMode>
-RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::ReplicateInstanceDestroySetting>
 RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::ReplicationMode>
 RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::RolloutState>
 RBX::Reflection::EnumPropDescriptor<class RBX::Workspace, enum RBX::Enums::SandboxedInstanceMode>
@@ -12283,6 +12325,7 @@ RBX::Reflection::EventDesc<class RBX::ExperienceService, void __cdecl(class std:
 RBX::Reflection::EventDesc<class RBX::ExperienceService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::ExperienceService::*>
 RBX::Reflection::EventDesc<class RBX::ExperienceService, void __cdecl(class std::shared_ptr<class RBX::Reflection::ValueTable const>), class rbx::signal<void __cdecl(class std::shared_ptr<class RBX::Reflection::ValueTable const>)>, class rbx::signal<void __cdecl(class std::shared_ptr<class RBX::Reflection::ValueTable const>)> RBX::ExperienceService::*>
 RBX::Reflection::EventDesc<class RBX::ExperienceService, void __cdecl(int), class rbx::signal<void __cdecl(int)>, class rbx::signal<void __cdecl(int)> RBX::ExperienceService::*>
+RBX::Reflection::EventDesc<class RBX::ExperienceStateCapture::ExperienceStateRecordingService, void __cdecl(class RBX::Rect2D, class RBX::Vector2, class RBX::Vector2, class RBX::Vector2, class RBX::Vector2, class RBX::Rect2D, float), class rbx::signal<void __cdecl(class RBX::Rect2D, class RBX::Vector2, class RBX::Vector2, class RBX::Vector2, class RBX::Vector2, class RBX::Rect2D, float)>, class rbx::signal<void __cdecl(class RBX::Rect2D, class RBX::Vector2, class RBX::Vector2, class RBX::Vector2, class RBX::Vector2, class RBX::Rect2D, float)> RBX::ExperienceStateCapture::ExperienceStateRecordingService::*>
 RBX::Reflection::EventDesc<class RBX::ExperienceStateCapture::ExperienceStateRecordingService, void __cdecl(float, __int64), class rbx::signal<void __cdecl(float, __int64)>, class rbx::signal<void __cdecl(float, __int64)> RBX::ExperienceStateCapture::ExperienceStateRecordingService::*>
 RBX::Reflection::EventDesc<class RBX::ExperienceStateCaptureService, void __cdecl(class std::shared_ptr<class RBX::Instance>), class rbx::signal<void __cdecl(class std::shared_ptr<class RBX::Instance>)>, class rbx::signal<void __cdecl(class std::shared_ptr<class RBX::Instance>)> RBX::ExperienceStateCaptureService::*>
 RBX::Reflection::EventDesc<class RBX::Explosion, void __cdecl(class std::shared_ptr<class RBX::BasePart>, float), class rbx::signal<void __cdecl(class std::shared_ptr<class RBX::BasePart>, float)>, class rbx::signal<void __cdecl(class std::shared_ptr<class RBX::BasePart>, float)> RBX::Explosion::*>
@@ -12485,6 +12528,7 @@ RBX::Reflection::EventDesc<class RBX::PlatformLibraries, void __cdecl(class std:
 RBX::Reflection::EventDesc<class RBX::PlatformLibraries, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::PlatformLibraries::*>
 RBX::Reflection::EventDesc<class RBX::Player, void __cdecl(__int64, enum RBX::FriendService_FriendEventType), class rbx::remote_signal<void __cdecl(__int64, enum RBX::FriendService_FriendEventType)>, class rbx::remote_signal<void __cdecl(__int64, enum RBX::FriendService_FriendEventType)> RBX::Player::*>
 RBX::Reflection::EventDesc<class RBX::Player, void __cdecl(bool), class rbx::remote_signal<void __cdecl(bool)>, class rbx::remote_signal<void __cdecl(bool)> RBX::Player::*>
+RBX::Reflection::EventDesc<class RBX::Player, void __cdecl(class RBX::CoordinateFrame), class rbx::remote_signal<void __cdecl(class RBX::CoordinateFrame)>, class rbx::remote_signal<void __cdecl(class RBX::CoordinateFrame)> RBX::Player::*>
 RBX::Reflection::EventDesc<class RBX::Player, void __cdecl(class RBX::ReplicationPV), class rbx::remote_signal<void __cdecl(class RBX::ReplicationPV)>, class rbx::remote_signal<void __cdecl(class RBX::ReplicationPV)> RBX::Player::*>
 RBX::Reflection::EventDesc<class RBX::Player, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Vector3), class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Vector3)>, class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Vector3)> RBX::Player::*>
 RBX::Reflection::EventDesc<class RBX::Player, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::Player::*>
@@ -12697,6 +12741,8 @@ RBX::Reflection::EventDesc<class RBX::Studio::PluginConnectionService, void __cd
 RBX::Reflection::EventDesc<class RBX::Studio::RibbonNotificationService, void __cdecl(bool, bool), class rbx::signal<void __cdecl(bool, bool)>, class rbx::signal<void __cdecl(bool, bool)> RBX::Studio::RibbonNotificationService::*>
 RBX::Reflection::EventDesc<class RBX::Studio::RibbonNotificationService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::Studio::RibbonNotificationService::*>
 RBX::Reflection::EventDesc<class RBX::Studio::RibbonNotificationService, void __cdecl(void), class rbx::signal<void __cdecl(void)>, class rbx::signal<void __cdecl(void)> RBX::Studio::RibbonNotificationService::*>
+RBX::Reflection::EventDesc<class RBX::Studio::ScriptDiagnosticsService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::Studio::ScriptDiagnosticsService::*>
+RBX::Reflection::EventDesc<class RBX::Studio::ScriptDiagnosticsService, void __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>), class rbx::signal<void __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>)>, class rbx::signal<void __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>)> RBX::Studio::ScriptDiagnosticsService::*>
 RBX::Reflection::EventDesc<class RBX::Studio::StartPageService, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::Studio::StartPageService::*>
 RBX::Reflection::EventDesc<class RBX::Studio::StartPageService, void __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>), class rbx::signal<void __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>)>, class rbx::signal<void __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>)> RBX::Studio::StartPageService::*>
 RBX::Reflection::EventDesc<class RBX::Studio::StudioActionOverride, void __cdecl(void), class rbx::signal<void __cdecl(void)>, class rbx::signal<void __cdecl(void)> RBX::Studio::StudioActionOverride::*>
@@ -13708,6 +13754,8 @@ RBX::Reflection::PropDescriptor<class RBX::CSC::SyncScriptBuilder, enum LuaVM::C
 RBX::Reflection::PropDescriptor<class RBX::CustomEvent, float>
 RBX::Reflection::PropDescriptor<class RBX::CustomEvent, float>::GetSetImpl<float (__cdecl RBX::CustomEventProp::*)(void) const, void (__cdecl RBX::CustomEventProp::*)(float)>
 RBX::Reflection::PropDescriptor<class RBX::CustomEventReceiver, class RBX::Instance *>::GetSetImpl<class RBX::Instance * (__cdecl RBX::CustomEventReceiverProp::*)(void) const, void (__cdecl RBX::CustomEventReceiverProp::*)(class RBX::Instance *)>
+RBX::Reflection::PropDescriptor<class RBX::CustomFaceControls, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>
+RBX::Reflection::PropDescriptor<class RBX::CustomFaceControls, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>::GetSetImpl<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> (__cdecl RBX::CustomFaceControlsProp::*)(void) const, void (__cdecl RBX::CustomFaceControlsProp::*)(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, bool>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, bool>::GetSetImpl<bool (__cdecl RBX::ParticleEmitterProp::*)(void) const, void (__cdecl RBX::ParticleEmitterProp::*)(bool)>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::ColorSequence>
@@ -13717,8 +13765,10 @@ RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::Con
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::ContentId>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::ContentId>::GetSetImpl<class RBX::ContentId (__cdecl RBX::ParticleEmitterProp::*)(void) const, void (__cdecl RBX::ParticleEmitterProp::*)(class RBX::ContentId)>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::NumberRange>
+RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::NumberRange>::GetSetImpl<class RBX::NumberRange (__cdecl RBX::ParticleEmitterProp::*)(void) const, void (__cdecl RBX::ParticleEmitterProp::*)(class RBX::NumberRange)>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::NumberRange>::GetSetImpl<class RBX::NumberRange const & (__cdecl RBX::ParticleEmitterProp::*)(void) const, void (__cdecl RBX::ParticleEmitterProp::*)(class RBX::NumberRange const &)>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::NumberSequence>
+RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::NumberSequence>::GetSetImpl<class RBX::NumberSequence (__cdecl RBX::ParticleEmitterProp::*)(void) const, void (__cdecl RBX::ParticleEmitterProp::*)(class RBX::NumberSequence)>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::NumberSequence>::GetSetImpl<class RBX::NumberSequence const & (__cdecl RBX::ParticleEmitterProp::*)(void) const, void (__cdecl RBX::ParticleEmitterProp::*)(class RBX::NumberSequence const &)>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::Vector2>
 RBX::Reflection::PropDescriptor<class RBX::CustomParticleEmitter, class RBX::Vector2>::GetSetImpl<class RBX::Vector2 (__cdecl RBX::ParticleEmitterProp::*)(void) const, void (__cdecl RBX::ParticleEmitterProp::*)(class RBX::Vector2 const &)>
@@ -14578,7 +14628,7 @@ RBX::Reflection::PropDescriptor<class RBX::MeshPart, __int64>::GetImpl<__int64 (
 RBX::Reflection::PropDescriptor<class RBX::MeshPart, bool>
 RBX::Reflection::PropDescriptor<class RBX::MeshPart, bool>::GetSetImpl<bool (__cdecl RBX::MeshPartProp::*)(void) const, void (__cdecl RBX::MeshPartProp::*)(bool)>
 RBX::Reflection::PropDescriptor<class RBX::MeshPart, class RBX::BinaryString>
-RBX::Reflection::PropDescriptor<class RBX::MeshPart, class RBX::BinaryString>::GetSetImpl<class RBX::BinaryString (__cdecl RBX::MeshPartProp::*)(void) const, void (__cdecl RBX::MeshPartProp::*)(class RBX::BinaryString)>
+RBX::Reflection::PropDescriptor<class RBX::MeshPart, class RBX::BinaryString>::GetSetImpl<class RBX::BinaryString const & (__cdecl RBX::MeshPartProp::*)(void) const, void (__cdecl RBX::MeshPartProp::*)(class RBX::BinaryString const &)>
 RBX::Reflection::PropDescriptor<class RBX::MeshPart, class RBX::Content>
 RBX::Reflection::PropDescriptor<class RBX::MeshPart, class RBX::Content>::GetSetImpl<class RBX::Content const & (__cdecl RBX::MeshPartProp::*)(void) const, void (__cdecl RBX::MeshPartProp::*)(class RBX::Content)>
 RBX::Reflection::PropDescriptor<class RBX::MeshPart, class RBX::ContentId>
@@ -14935,6 +14985,10 @@ RBX::Reflection::PropDescriptor<class RBX::PyramidHandleAdornment, float>
 RBX::Reflection::PropDescriptor<class RBX::PyramidHandleAdornment, float>::GetSetImpl<float (__cdecl RBX::PyramidHandleAdornmentProp::*)(void) const, void (__cdecl RBX::PyramidHandleAdornmentProp::*)(float)>
 RBX::Reflection::PropDescriptor<class RBX::PyramidHandleAdornment, int>
 RBX::Reflection::PropDescriptor<class RBX::PyramidHandleAdornment, int>::GetSetImpl<int (__cdecl RBX::PyramidHandleAdornmentProp::*)(void) const, void (__cdecl RBX::PyramidHandleAdornmentProp::*)(int)>
+RBX::Reflection::PropDescriptor<class RBX::QueueMessage, __int64>
+RBX::Reflection::PropDescriptor<class RBX::QueueMessage, __int64>::GetImpl<__int64 (__cdecl RBX::QueueMessageProp::*)(void) const>
+RBX::Reflection::PropDescriptor<class RBX::QueueMessage, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>
+RBX::Reflection::PropDescriptor<class RBX::QueueMessage, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>::GetImpl<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> (__cdecl RBX::QueueMessageProp::*)(void) const>
 RBX::Reflection::PropDescriptor<class RBX::QWidgetPluginGui, bool>
 RBX::Reflection::PropDescriptor<class RBX::QWidgetPluginGui, bool>::GetSetImpl<bool (__cdecl RBX::QWidgetPluginGuiProp::*)(void) const, void (__cdecl RBX::QWidgetPluginGuiProp::*)(bool)>
 RBX::Reflection::PropDescriptor<class RBX::RayValue, class RBX::Ray>
@@ -15295,6 +15349,7 @@ RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioRecorder, bool>
 RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioRecorder, bool>::GetSetImpl<bool (__cdecl RBX::Soundscape::AudioRecorderProp::*)(void) const, void (__cdecl RBX::Soundscape::AudioRecorderProp::*)(bool)>
 RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioRecorder, double>
 RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioRecorder, double>::GetImpl<double (__cdecl RBX::Soundscape::AudioRecorderProp::*)(void) const>
+RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioRecorder, enum RBX::Enums::AudioChannelLayout>::GetSetImpl<enum RBX::Enums::AudioChannelLayout (__cdecl RBX::Soundscape::AudioRecorderProp::*)(void) const, void (__cdecl RBX::Soundscape::AudioRecorderProp::*)(enum RBX::Enums::AudioChannelLayout)>
 RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioReverb, bool>
 RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioReverb, bool>::GetSetImpl<bool (__cdecl RBX::Soundscape::AudioReverbProp::*)(void) const, void (__cdecl RBX::Soundscape::AudioReverbProp::*)(bool)>
 RBX::Reflection::PropDescriptor<class RBX::Soundscape::AudioReverb, float>
@@ -15425,6 +15480,7 @@ RBX::Reflection::PropDescriptor<class RBX::StarterGuiService, class RBX::Styling
 RBX::Reflection::PropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::RolloutState>::GetSetImpl<enum RBX::Enums::RolloutState (__cdecl RBX::StarterGuiProp::*)(void) const, void (__cdecl RBX::StarterGuiProp::*)(enum RBX::Enums::RolloutState)>
 RBX::Reflection::PropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::RtlTextSupport>::GetSetImpl<enum RBX::Enums::RtlTextSupport (__cdecl RBX::StarterGuiProp::*)(void) const, void (__cdecl RBX::StarterGuiProp::*)(enum RBX::Enums::RtlTextSupport)>
 RBX::Reflection::PropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::ScreenOrientationEnum::ScreenOrientation>::GetSetImpl<enum RBX::Enums::ScreenOrientationEnum::ScreenOrientation (__cdecl RBX::StarterGuiProp::*)(void) const, void (__cdecl RBX::StarterGuiProp::*)(enum RBX::Enums::ScreenOrientationEnum::ScreenOrientation)>
+RBX::Reflection::PropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::UIInteractionMode>::GetSetImpl<enum RBX::Enums::UIInteractionMode (__cdecl RBX::StarterGuiProp::*)(void) const, void (__cdecl RBX::StarterGuiProp::*)(enum RBX::Enums::UIInteractionMode)>
 RBX::Reflection::PropDescriptor<class RBX::StarterGuiService, enum RBX::Enums::VirtualCursorMode>::GetSetImpl<enum RBX::Enums::VirtualCursorMode (__cdecl RBX::StarterGuiProp::*)(void) const, void (__cdecl RBX::StarterGuiProp::*)(enum RBX::Enums::VirtualCursorMode)>
 RBX::Reflection::PropDescriptor<class RBX::StarterPlayerService, bool>
 RBX::Reflection::PropDescriptor<class RBX::StarterPlayerService, bool>::GetSetImpl<bool (__cdecl RBX::StarterPlayerProp::*)(void) const, void (__cdecl RBX::StarterPlayerProp::*)(bool)>
@@ -15766,6 +15822,7 @@ RBX::Reflection::PropDescriptor<class RBX::TextChatCommand, bool>
 RBX::Reflection::PropDescriptor<class RBX::TextChatCommand, bool>::GetSetImpl<bool (__cdecl RBX::TextChatCommandProp::*)(void) const, void (__cdecl RBX::TextChatCommandProp::*)(bool)>
 RBX::Reflection::PropDescriptor<class RBX::TextChatCommand, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>
 RBX::Reflection::PropDescriptor<class RBX::TextChatCommand, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>::GetSetImpl<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> (__cdecl RBX::TextChatCommandProp::*)(void) const, void (__cdecl RBX::TextChatCommandProp::*)(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>
+RBX::Reflection::PropDescriptor<class RBX::TextChatCommand, enum RBX::TextChatCommandMatchMode>::GetSetImpl<enum RBX::TextChatCommandMatchMode (__cdecl RBX::TextChatCommandProp::*)(void) const, void (__cdecl RBX::TextChatCommandProp::*)(enum RBX::TextChatCommandMatchMode)>
 RBX::Reflection::PropDescriptor<class RBX::TextChatMessage, bool>
 RBX::Reflection::PropDescriptor<class RBX::TextChatMessage, bool>::GetSetImpl<bool (__cdecl RBX::TextChatMessageProp::*)(void) const, void (__cdecl RBX::TextChatMessageProp::*)(bool)>
 RBX::Reflection::PropDescriptor<class RBX::TextChatMessage, class RBX::BubbleChatMessageProperties *>::GetSetImpl<class RBX::BubbleChatMessageProperties * (__cdecl RBX::TextChatMessageProp::*)(void) const, void (__cdecl RBX::TextChatMessageProp::*)(class RBX::BubbleChatMessageProperties *)>
@@ -16246,7 +16303,6 @@ RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::PhysicsSt
 RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::PlayerCharacterDestroyBehavior>::GetSetImpl<enum RBX::Enums::PlayerCharacterDestroyBehavior (__cdecl RBX::WorkspaceProp::*)(void) const, void (__cdecl RBX::WorkspaceProp::*)(enum RBX::Enums::PlayerCharacterDestroyBehavior)>
 RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::PredictiveStreamingMode>::GetSetImpl<enum RBX::Enums::PredictiveStreamingMode (__cdecl RBX::WorkspaceProp::*)(void) const, void (__cdecl RBX::WorkspaceProp::*)(enum RBX::Enums::PredictiveStreamingMode)>
 RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::RenderingCacheOptimizationMode>::GetSetImpl<enum RBX::Enums::RenderingCacheOptimizationMode (__cdecl RBX::WorkspaceProp::*)(void) const, void (__cdecl RBX::WorkspaceProp::*)(enum RBX::Enums::RenderingCacheOptimizationMode)>
-RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::ReplicateInstanceDestroySetting>::GetSetImpl<enum RBX::Enums::ReplicateInstanceDestroySetting (__cdecl RBX::WorkspaceProp::*)(void) const, void (__cdecl RBX::WorkspaceProp::*)(enum RBX::Enums::ReplicateInstanceDestroySetting)>
 RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::ReplicationMode>::GetSetImpl<enum RBX::Enums::ReplicationMode (__cdecl RBX::WorkspaceProp::*)(void) const, void (__cdecl RBX::WorkspaceProp::*)(enum RBX::Enums::ReplicationMode)>
 RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::RolloutState>::GetSetImpl<enum RBX::Enums::RolloutState (__cdecl RBX::WorkspaceProp::*)(void) const, void (__cdecl RBX::WorkspaceProp::*)(enum RBX::Enums::RolloutState)>
 RBX::Reflection::PropDescriptor<class RBX::Workspace, enum RBX::Enums::SandboxedInstanceMode>::GetSetImpl<enum RBX::Enums::SandboxedInstanceMode (__cdecl RBX::WorkspaceProp::*)(void) const, void (__cdecl RBX::WorkspaceProp::*)(enum RBX::Enums::SandboxedInstanceMode)>
@@ -16629,6 +16685,7 @@ RBX::Reflection::RemoteEventDesc<class RBX::PlatformLibraries, void __cdecl(clas
 RBX::Reflection::RemoteEventDesc<class RBX::PlatformLibraries, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::PlatformLibraries::*>
 RBX::Reflection::RemoteEventDesc<class RBX::Player, void __cdecl(__int64, enum RBX::FriendService_FriendEventType), class rbx::remote_signal<void __cdecl(__int64, enum RBX::FriendService_FriendEventType)>, class rbx::remote_signal<void __cdecl(__int64, enum RBX::FriendService_FriendEventType)> RBX::Player::*>
 RBX::Reflection::RemoteEventDesc<class RBX::Player, void __cdecl(bool), class rbx::remote_signal<void __cdecl(bool)>, class rbx::remote_signal<void __cdecl(bool)> RBX::Player::*>
+RBX::Reflection::RemoteEventDesc<class RBX::Player, void __cdecl(class RBX::CoordinateFrame), class rbx::remote_signal<void __cdecl(class RBX::CoordinateFrame)>, class rbx::remote_signal<void __cdecl(class RBX::CoordinateFrame)> RBX::Player::*>
 RBX::Reflection::RemoteEventDesc<class RBX::Player, void __cdecl(class RBX::ReplicationPV), class rbx::remote_signal<void __cdecl(class RBX::ReplicationPV)>, class rbx::remote_signal<void __cdecl(class RBX::ReplicationPV)> RBX::Player::*>
 RBX::Reflection::RemoteEventDesc<class RBX::Player, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Vector3), class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Vector3)>, class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Vector3)> RBX::Player::*>
 RBX::Reflection::RemoteEventDesc<class RBX::Player, void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>), class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>, class rbx::remote_signal<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> RBX::Player::*>
@@ -17321,7 +17378,6 @@ RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::ProximityPromptExclusi
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::ProximityPromptStyleEnum::ProximityPromptStyle>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::QualityLevel>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::RenderingCacheOptimizationMode>::GetSet
-RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::ReplicateInstanceDestroySetting>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::ReplicationMode>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::ReservedHighlightId>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::ReturnKeyTypeEnum::ReturnKeyType>::GetSet
@@ -17378,6 +17434,7 @@ RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UIFlexAlignment>::GetS
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UIFlexAlignment>::StyleGetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UIFlexMode>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UIFlexMode>::StyleGetSet
+RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UIInteractionMode>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UITheme>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UserCFrameEnum::UserCFrame>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Enums::UserInputStateEnum::UserInputState>::GetSet
@@ -17491,6 +17548,7 @@ RBX::Reflection::TypedPropertyDescriptor<enum RBX::Text::LineJoinMode>::StyleGet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Text::TextDirection>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::Text::TextDirection>::StyleGetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::TextChannelDisplayMode>::GetSet
+RBX::Reflection::TypedPropertyDescriptor<enum RBX::TextChatCommandMatchMode>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::TextChatMessageStatus>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::TextureMode>::GetSet
 RBX::Reflection::TypedPropertyDescriptor<enum RBX::TexturePackAlphaMode>::GetSet
@@ -18586,6 +18644,7 @@ RBX::Studio::AeroMeshHandler
 RBX::Studio::AnchorAction
 RBX::Studio::AnchorToolAction
 RBX::Studio::AnimatedImageSettingListener
+RBX::Studio::AnimationFromVideoCreatorStudioServicePlaceListener
 RBX::Studio::AnnotationsIxpContext
 RBX::Studio::AppContext
 RBX::Studio::ApplicationStateTracker
@@ -18966,7 +19025,6 @@ RBX::Studio::CommandMetadata<class RBX::Tasks::Result<struct RBX::Tasks::VoidTyp
 RBX::Studio::CommandToolBarProvider
 RBX::Studio::CommandToolBarWidget
 RBX::Studio::CommonActionsHandler
-RBX::Studio::ComponentParityValidator
 RBX::Studio::ComponentSignalSource
 RBX::Studio::ConstraintContext
 RBX::Studio::ConstraintContextProvider
@@ -19374,6 +19432,7 @@ RBX::Studio::IPlaceCloseSaveDecisionHandler
 RBX::Studio::IPlaceLatestState
 RBX::Studio::IPlaceManager
 RBX::Studio::IPlaceOpener
+RBX::Studio::IPlacePublishPresenter
 RBX::Studio::IPlaceReconnectState
 RBX::Studio::IPlaceSaver
 RBX::Studio::IPlaceSessionBridge
@@ -19636,6 +19695,7 @@ RBX::Studio::PlaceOpenerProxy
 RBX::Studio::PlaceOpenInstanceCountTelemetry
 RBX::Studio::PlaceOpenSuccessTelemetry
 RBX::Studio::PlaceProjectConfig
+RBX::Studio::PlacePublishPresenterComponent
 RBX::Studio::PlacePublishServiceListener
 RBX::Studio::PlacePublishStatusContext
 RBX::Studio::PlacePublishStatusContextProvider
@@ -19677,6 +19737,7 @@ RBX::Studio::PlayTestModesPlaceListener
 RBX::Studio::PlayTestSessionGuidSetter
 RBX::Studio::PluginApiHostDataModelListener
 RBX::Studio::PluginApiHostPlaceListener
+RBX::Studio::PluginAuthoringSession
 RBX::Studio::PluginComponentManager
 RBX::Studio::PluginConnection
 RBX::Studio::PluginConnectionEndpoint
@@ -19685,6 +19746,7 @@ RBX::Studio::PluginConnectionRouter
 RBX::Studio::PluginConnectionService
 RBX::Studio::PluginConnectionServiceProp
 RBX::Studio::PluginDebuggerHost
+RBX::Studio::PluginFileWriter
 RBX::Studio::PluginFinishFullLoadingListener
 RBX::Studio::PluginLegacyApiProvider
 RBX::Studio::PluginLoadingListener
@@ -19792,7 +19854,6 @@ RBX::Studio::RobloxViewContextMenuHandler
 RBX::Studio::RobloxViewStudioManager
 RBX::Studio::RotateAxisAction
 RBX::Studio::RotateSelectionAction
-RBX::Studio::RunAutoSaveDialog
 RBX::Studio::RunnableBuiltInPluginsSource
 RBX::Studio::RunnableBuiltInStandalonePluginsSource
 RBX::Studio::RunnableChangedPluginsSource
@@ -19826,6 +19887,8 @@ RBX::Studio::ScriptCloneWatcher
 RBX::Studio::ScriptCloneWatcherHelper
 RBX::Studio::ScriptCloneWatcherHelperProp
 RBX::Studio::ScriptCloneWatcherProp
+RBX::Studio::ScriptDiagnosticsService
+RBX::Studio::ScriptDiagnosticsServiceProp
 RBX::Studio::ScriptDiffContext
 RBX::Studio::ScriptDiffContextProvider
 RBX::Studio::ScriptEditorBridge
@@ -19841,6 +19904,8 @@ RBX::Studio::ScriptingTelemetryModelListener
 RBX::Studio::ScriptModificationTracker
 RBX::Studio::ScriptNavigationContext
 RBX::Studio::ScriptNavigationContextProvider
+RBX::Studio::ScriptNavigationController
+RBX::Studio::ScriptNavigationDataModelListener
 RBX::Studio::ScriptVersionTracker
 RBX::Studio::ScriptWatch::ScriptWatchClient
 RBX::Studio::SecretsController
@@ -20778,6 +20843,7 @@ RBX::Voice::`anonymous namespace'::HostIceCandidateMessage
 RBX::Voice::`anonymous namespace'::HostIceConnectionChangeMessage
 RBX::Voice::`anonymous namespace'::HostSdpMessage
 RBX::Voice::`anonymous namespace'::HostSignalingChangeMessage
+RBX::Voice::`anonymous namespace'::SessionComposedLocalSdpObserver
 RBX::Voice::`anonymous namespace'::SessionCreateSdpObserver
 RBX::Voice::`anonymous namespace'::SessionSetLocalObserver
 RBX::Voice::`anonymous namespace'::SessionSetSdpObserver
@@ -20788,6 +20854,7 @@ RBX::Voice::AudioDeviceModuleFactoryImpl
 RBX::Voice::AudioDeviceModuleImpl
 RBX::Voice::AudioDeviceSharedState
 RBX::Voice::AudioQualitySampleEvent
+RBX::Voice::AwaitMicPermissionOperation
 RBX::Voice::BaseBackoffPolicy
 RBX::Voice::BuildSsrcMappingState
 RBX::Voice::Calling::FriendsCallingDataClient
@@ -20907,6 +20974,7 @@ RBX::Voice::CustomAudioDeviceModuleHolder
 RBX::Voice::CustomAudioDeviceModuleWrapper
 RBX::Voice::CustomAudioMixer
 RBX::Voice::CustomAudioProcessing
+RBX::Voice::EmptyGameDataClient
 RBX::Voice::ExponentialBackoffPolicy
 RBX::Voice::FetchPlatformMutedUsersFailState
 RBX::Voice::FetchPlatformMutedUsersInitState
@@ -20980,9 +21048,12 @@ RBX::Voice::JoinRequestEvent
 RBX::Voice::JsepMessage
 RBX::Voice::LeaveAwaitAckState
 RBX::Voice::LeaveOperation
+RBX::Voice::LeaveReleaseFactoryState
 RBX::Voice::LeaveSendByeByeState
 RBX::Voice::LeaveTeardownState
 RBX::Voice::MaybeFireResumeMetadataState
+RBX::Voice::MicPermissionAwaitAnswerState
+RBX::Voice::MicPermissionRequestState
 RBX::Voice::MultistreamInitiateSubscriptionsUpdateResponse
 RBX::Voice::MuteUnmutePublishAbandonState
 RBX::Voice::MuteUnmutePublishFailState
@@ -21184,6 +21255,7 @@ RBX::Voice::WebRTCOnSignalingChangeMessage
 RBX::Voice::WebRTCPeerConnectionObserver
 RBX::Voice::WebRTCSDPMessage
 RBX::Voice::WebRTCSession
+RBX::Voice::WebRTCSession::CallingSignalingChannelObserver
 RBX::Voice::WebRTCSession::SessionDataChannelObserver
 RBX::VoiceChatClientGameDataClientImpl
 RBX::VoiceChatGameDataClientImpl
@@ -21629,6 +21701,7 @@ RSL::Detail::Deque<class RBX::Voice::TimestampedData<struct RBX::Voice::VoiceRtc
 RSL::Detail::Deque<class std::unique_ptr<struct RBX::RbxTransport::Io::Impl::DeferredOperation, struct std::default_delete<struct RBX::RbxTransport::Io::Impl::DeferredOperation>>>
 RSL::Detail::Deque<unsigned short>
 RSL::EmbeddedArena<1016, 8, void>
+RSL::EmbeddedArena<1024, 8, void>
 RSL::EmbeddedArena<112, 8, void>
 RSL::EmbeddedArena<12, 4, void>
 RSL::EmbeddedArena<128, 1, void>
@@ -21703,6 +21776,7 @@ RSL::SmallVector<char, 512>
 RSL::SmallVector<class QByteArray, 4>
 RSL::SmallVector<class RBX::BasePart const *, 5>
 RSL::SmallVector<class RBX::BasePart const *, 8>
+RSL::SmallVector<class RBX::Instance *, 16>
 RSL::SmallVector<class RBX::Reflection::Variant const *, 16>
 RSL::SmallVector<class RBX::RigidTransformT<class RBX::Vector3>, 128>
 RSL::SmallVector<class RBX::StringView, 3>
@@ -21710,6 +21784,7 @@ RSL::SmallVector<class RBX::StringView, 4>
 RSL::SmallVector<class RBX::Telemetry::RobloxTelemetryEvent, 2>
 RSL::SmallVector<class RBX::unique_function<void __cdecl(class RBX::RbxTransport::Io::Error, class RBX::ArrayView<char>), 32, 16, 0>, 16>
 RSL::SmallVector<class RBX::unique_function<void __cdecl(void), 100, 16, 0>, 64>
+RSL::SmallVector<class RBX::User, 1>
 RSL::SmallVector<class RBX::WeakEngineContextRef, 3>
 RSL::SmallVector<class RSL::Future<class std::shared_ptr<struct RBX::FileMeshData>>, 4>
 RSL::SmallVector<class RSL::Future<class std::vector<struct RBX::DataModelBinding::Resources::MemberFmd, class std::allocator<struct RBX::DataModelBinding::Resources::MemberFmd>>>, 4>
@@ -21726,10 +21801,12 @@ RSL::SmallVector<enum RBX::AccessoryType, 9>
 RSL::SmallVector<struct nghttp3_nv, 16>
 RSL::SmallVector<struct nghttp3_rcbuf *, 32>
 RSL::SmallVector<struct nghttp3_settings_entry, 4>
+RSL::SmallVector<struct RBX::`anonymous namespace'::CommandMatch, 8>
 RSL::SmallVector<struct RBX::`anonymous namespace'::LayeredStackEntry, 24>
 RSL::SmallVector<struct RBX::`anonymous namespace'::PendingLayeredOverride, 9>
 RSL::SmallVector<struct RBX::`anonymous namespace'::RemovedLayeredSlot, 9>
 RSL::SmallVector<struct RBX::AnimGraphEvent, 2>
+RSL::SmallVector<struct RBX::AssetProvider::RbxCdnClientImpl::CdnRetryStats::Metric, 32>
 RSL::SmallVector<struct RBX::Calling::CallingProtocolConstants::CallingManagerStateUpdate, 2>
 RSL::SmallVector<struct RBX::CoalescedPointerAction, 4>
 RSL::SmallVector<struct RBX::Graphics::ColorLUTCandidate, 4>
@@ -21799,12 +21876,14 @@ RSL::Vector<__int64>
 RSL::Vector<char>
 RSL::Vector<class QByteArray>
 RSL::Vector<class RBX::BasePart const *>
+RSL::Vector<class RBX::Instance *>
 RSL::Vector<class RBX::Reflection::Variant const *>
 RSL::Vector<class RBX::RigidTransformT<class RBX::Vector3>>
 RSL::Vector<class RBX::StringView>
 RSL::Vector<class RBX::Telemetry::RobloxTelemetryEvent>
 RSL::Vector<class RBX::unique_function<void __cdecl(class RBX::RbxTransport::Io::Error, class RBX::ArrayView<char>), 32, 16, 0>>
 RSL::Vector<class RBX::unique_function<void __cdecl(void), 100, 16, 0>>
+RSL::Vector<class RBX::User>
 RSL::Vector<class RBX::WeakEngineContextRef>
 RSL::Vector<class RSL::Future<class std::shared_ptr<struct RBX::FileMeshData>>>
 RSL::Vector<class RSL::Future<class std::vector<struct RBX::DataModelBinding::Resources::MemberFmd, class std::allocator<struct RBX::DataModelBinding::Resources::MemberFmd>>>>
@@ -21820,10 +21899,12 @@ RSL::Vector<enum RBX::AccessoryType>
 RSL::Vector<struct nghttp3_nv>
 RSL::Vector<struct nghttp3_rcbuf *>
 RSL::Vector<struct nghttp3_settings_entry>
+RSL::Vector<struct RBX::`anonymous namespace'::CommandMatch>
 RSL::Vector<struct RBX::`anonymous namespace'::LayeredStackEntry>
 RSL::Vector<struct RBX::`anonymous namespace'::PendingLayeredOverride>
 RSL::Vector<struct RBX::`anonymous namespace'::RemovedLayeredSlot>
 RSL::Vector<struct RBX::AnimGraphEvent>
+RSL::Vector<struct RBX::AssetProvider::RbxCdnClientImpl::CdnRetryStats::Metric>
 RSL::Vector<struct RBX::Calling::CallingProtocolConstants::CallingManagerStateUpdate>
 RSL::Vector<struct RBX::CoalescedPointerAction>
 RSL::Vector<struct RBX::Graphics::ColorLUTCandidate>
@@ -22007,6 +22088,8 @@ std::_Ebco_base<class RSL::Detail::Allocator<class QuickOpenStudioDependence>, 0
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::`anonymous namespace'::UnappliedResultGuard>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::ActivityMeter<2>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Ads::BackendAdsProvider>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Ads::FirstPartyInterstitialAdManager>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Ads::InterstitialAdVideoPreloadState>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Ads::OnDemandAdsProvider>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Ads::VideoVisibilityChecker>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Ads::ViewabilityTracker>, 0>
@@ -22158,30 +22241,23 @@ std::_Ebco_base<class RSL::Detail::Allocator<class RBX::GeometricDragResponder>,
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::GfxGui>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::GImage>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::BufferD3D11>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::BufferGL>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::BufferVulkan>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::Emitter>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::FramebufferD3D11>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::FramebufferGL>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::FramebufferVulkan>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::GeometryD3D11>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::GeometryGL>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::GeometryVulkan>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::Image>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::ShaderD3D11>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::ShaderGL>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::ShaderProgramD3D11>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::ShaderProgramGL>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::ShaderProgramVulkan>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::ShaderVulkan>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::SlimLoaderImpl>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::Technique>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::TextureD3D11>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::TextureGL>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::TextureProxy>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::TextureVulkan>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::VertexLayoutD3D11>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::VertexLayoutGL>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Graphics::VertexLayoutVulkan>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::GuiRoot>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::HeightmapImporter>, 0>
@@ -22210,6 +22286,7 @@ std::_Ebco_base<class RSL::Detail::Allocator<class RBX::IntHandler>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::InvocationMeter<2>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::JobSegmentFileLogSink>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::json::Document>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class RBX::json::Writer>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::JsonRpc::Client>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::JsonRpc::ClientServerDemultiplexStream>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::JsonRpc::MessageStreamDecorator>, 0>
@@ -22290,7 +22367,9 @@ std::_Ebco_base<class RSL::Detail::Allocator<class RBX::NavigationAreasVector>, 
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::NavigationContext>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::NavigationPath>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::NavigationService>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Network::`anonymous namespace'::ClientIxpLatencyListener>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Network::Client::IxpChangedListener>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Network::ClientIxpLatencyExperiment>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Network::NetworkFilterWhiteList>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Network::NetworkStream>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RBX::Network::PhysicsTouchSerializer>, 0>
@@ -22862,6 +22941,7 @@ std::_Ebco_base<class RSL::Detail::Allocator<class RSL::function<void __cdecl(cl
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>, class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>)> const &, class RSL::function<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> const &)>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::FutureState<__int64>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::FutureState<bool>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<class RSL::Variant<struct RBX::Ads::FirstPartyVideoAd, struct RBX::Ads::UnfilledFirstPartyAdResponse>, struct RBX::Ads::FirstPartyAdFailure>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<class RSL::Variant<struct RBX::GmaServeAdResponse, struct RBX::UnfilledServeAdResponse>, struct RBX::ServeAdFailure>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<struct RBX::Ads::AdsEligibility, struct RBX::Ads::AdsEligibilityCheckFailure>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<struct std::monostate, struct RBX::InitializeSdkFailureStruct>>>, 0>
@@ -22936,6 +23016,7 @@ std::_Ebco_base<class RSL::Detail::Allocator<class RSL::Promise<struct RBX::Scri
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::Promise<struct RBX::WrapperHttpBuf>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::Promise<struct std::pair<enum RBX::AssetType, __int64>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class RSL::Promise<void>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class RSL::Vector<unsigned int>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class ScriptContentQuickOpenProvider>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class ScriptContentQuickOpenProviderWorker>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class SearchContext>, 0>
@@ -22951,6 +23032,7 @@ std::_Ebco_base<class RSL::Detail::Allocator<class std::basic_string<char, struc
 std::_Ebco_base<class RSL::Detail::Allocator<class std::basic_stringstream<char, struct std::char_traits<char>, class std::allocator<char>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::exception>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::map<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Reflection::Variant, struct std::less<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, class RBX::Reflection::Variant>>>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<class std::optional<class RBX::Time>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::runtime_error>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::unordered_map<__int64, class rbx::signals::scoped_connection, struct std::hash<__int64>, struct std::equal_to<__int64>, class std::allocator<struct std::pair<__int64 const, class rbx::signals::scoped_connection>>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::unordered_map<__int64, enum RBX::FriendService_FriendStatus, struct std::hash<__int64>, struct std::equal_to<__int64>, class std::allocator<struct std::pair<__int64 const, enum RBX::FriendService_FriendStatus>>>>, 0>
@@ -22999,7 +23081,6 @@ std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<class std::shared
 std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<struct InstanceGradientData, class std::allocator<struct InstanceGradientData>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<struct InstanceSplineData, class std::allocator<struct InstanceSplineData>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<struct RBX::CSG3::detail::DataContainer, class std::allocator<struct RBX::CSG3::detail::DataContainer>>>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<struct RBX::HumanoidDescriptionAsset, class std::allocator<struct RBX::HumanoidDescriptionAsset>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<struct RBX::PreloadContentDetails, class std::allocator<struct RBX::PreloadContentDetails>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<struct RBX::Studio::DataModelTask, class std::allocator<struct RBX::Studio::DataModelTask>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<class std::vector<struct RBX::Styling::StyleRecord, class std::allocator<struct RBX::Styling::StyleRecord>>>, 0>
@@ -23035,6 +23116,7 @@ std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::Operation>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::PendingDeserializationAsyncHelper>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::UploadCompletion>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::ValidationJobsState>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Ads::AdsEligibility>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Aerodynamics::PreprocessAerodynamics::AerodynamicGeometryDetails::OccludedMeshAbandonGuard>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Analytics::EphemeralCounter::DeferredEphemeralSharedState>, 0>
@@ -23164,6 +23246,16 @@ std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToEndTestMessage>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToLeaveTestMessage>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToStartTestMessage>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::ActiveDocumentChanged>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelAttached>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelDetached>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentClosed>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentEdited>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentOpened>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentRemoved>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenFinished>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenRequest>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::SelectionChanged>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::SelectionChangedMessage>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamCreateReplicatorDisconnectionMessage>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamTestReplicatorDisconnectionMessage>>, 0>
@@ -23255,7 +23347,6 @@ std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Network::ServerSchemaIn
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::OpaqueContentUploadCoordinatorState>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::PathData>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::PathWaypoint::WayPointData>, 0>
-std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::PlayerCharacterLoader::CharacterAppearanceAssetInfo>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::PluginDragImpl>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::PostPollFetchState>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::PropsetCreationLimiter>, 0>
@@ -23494,6 +23585,7 @@ std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureSt
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::IDataModelSerialize::TeamCreateSaveResult, struct RBX::Tasks::detail::NoError>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::OpenApi::HttpErrorInfo, struct RBX::Tasks::VoidType>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::RVideo::VideoScreenCaptureGraphics, struct RBX::Tasks::detail::NoError>>>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::CancellableHttpResponse, struct RBX::Tasks::detail::NoError>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::PendingConfirmations, enum RBX::Studio::DataModelProxyError>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ConnectionMonitorStats, enum RBX::Studio::DataModelProxyError>>>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ControlChangeResult, struct RBX::Studio::CommandError>>>, 0>
@@ -23563,6 +23655,7 @@ std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::TexturePackPreview>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::TexturePackPropsetWork>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::TileData>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::TimerData>, 0>
+std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::UniverseRateLimitBypassLifetime>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::VaasClientFlowTelemetry>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::ValidationTiming>, 0>
 std::_Ebco_base<class RSL::Detail::Allocator<struct RBX::VCS::TreePatch<class RBX::ScopedInstanceIdentity, struct RBX::VCS::InstancePatchView>>, 0>
@@ -23808,6 +23901,8 @@ std::_Ref_count_obj_alloc3<class QuickOpenStudioDependence, class RSL::Detail::A
 std::_Ref_count_obj_alloc3<class RBX::`anonymous namespace'::UnappliedResultGuard, class RSL::Detail::Allocator<class RBX::`anonymous namespace'::UnappliedResultGuard>>
 std::_Ref_count_obj_alloc3<class RBX::ActivityMeter<2>, class RSL::Detail::Allocator<class RBX::ActivityMeter<2>>>
 std::_Ref_count_obj_alloc3<class RBX::Ads::BackendAdsProvider, class RSL::Detail::Allocator<class RBX::Ads::BackendAdsProvider>>
+std::_Ref_count_obj_alloc3<class RBX::Ads::FirstPartyInterstitialAdManager, class RSL::Detail::Allocator<class RBX::Ads::FirstPartyInterstitialAdManager>>
+std::_Ref_count_obj_alloc3<class RBX::Ads::InterstitialAdVideoPreloadState, class RSL::Detail::Allocator<class RBX::Ads::InterstitialAdVideoPreloadState>>
 std::_Ref_count_obj_alloc3<class RBX::Ads::OnDemandAdsProvider, class RSL::Detail::Allocator<class RBX::Ads::OnDemandAdsProvider>>
 std::_Ref_count_obj_alloc3<class RBX::Ads::VideoVisibilityChecker, class RSL::Detail::Allocator<class RBX::Ads::VideoVisibilityChecker>>
 std::_Ref_count_obj_alloc3<class RBX::Ads::ViewabilityTracker, class RSL::Detail::Allocator<class RBX::Ads::ViewabilityTracker>>
@@ -23959,30 +24054,23 @@ std::_Ref_count_obj_alloc3<class RBX::GeometricDragResponder, class RSL::Detail:
 std::_Ref_count_obj_alloc3<class RBX::GfxGui, class RSL::Detail::Allocator<class RBX::GfxGui>>
 std::_Ref_count_obj_alloc3<class RBX::GImage, class RSL::Detail::Allocator<class RBX::GImage>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::BufferD3D11, class RSL::Detail::Allocator<class RBX::Graphics::BufferD3D11>>
-std::_Ref_count_obj_alloc3<class RBX::Graphics::BufferGL, class RSL::Detail::Allocator<class RBX::Graphics::BufferGL>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::BufferVulkan, class RSL::Detail::Allocator<class RBX::Graphics::BufferVulkan>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::Emitter, class RSL::Detail::Allocator<class RBX::Graphics::Emitter>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::FramebufferD3D11, class RSL::Detail::Allocator<class RBX::Graphics::FramebufferD3D11>>
-std::_Ref_count_obj_alloc3<class RBX::Graphics::FramebufferGL, class RSL::Detail::Allocator<class RBX::Graphics::FramebufferGL>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::FramebufferVulkan, class RSL::Detail::Allocator<class RBX::Graphics::FramebufferVulkan>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::GeometryD3D11, class RSL::Detail::Allocator<class RBX::Graphics::GeometryD3D11>>
-std::_Ref_count_obj_alloc3<class RBX::Graphics::GeometryGL, class RSL::Detail::Allocator<class RBX::Graphics::GeometryGL>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::GeometryVulkan, class RSL::Detail::Allocator<class RBX::Graphics::GeometryVulkan>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::Image, class RSL::Detail::Allocator<class RBX::Graphics::Image>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::ShaderD3D11, class RSL::Detail::Allocator<class RBX::Graphics::ShaderD3D11>>
-std::_Ref_count_obj_alloc3<class RBX::Graphics::ShaderGL, class RSL::Detail::Allocator<class RBX::Graphics::ShaderGL>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::ShaderProgramD3D11, class RSL::Detail::Allocator<class RBX::Graphics::ShaderProgramD3D11>>
-std::_Ref_count_obj_alloc3<class RBX::Graphics::ShaderProgramGL, class RSL::Detail::Allocator<class RBX::Graphics::ShaderProgramGL>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::ShaderProgramVulkan, class RSL::Detail::Allocator<class RBX::Graphics::ShaderProgramVulkan>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::ShaderVulkan, class RSL::Detail::Allocator<class RBX::Graphics::ShaderVulkan>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::SlimLoaderImpl, class RSL::Detail::Allocator<class RBX::Graphics::SlimLoaderImpl>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::Technique, class RSL::Detail::Allocator<class RBX::Graphics::Technique>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::TextureD3D11, class RSL::Detail::Allocator<class RBX::Graphics::TextureD3D11>>
-std::_Ref_count_obj_alloc3<class RBX::Graphics::TextureGL, class RSL::Detail::Allocator<class RBX::Graphics::TextureGL>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::TextureProxy, class RSL::Detail::Allocator<class RBX::Graphics::TextureProxy>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::TextureVulkan, class RSL::Detail::Allocator<class RBX::Graphics::TextureVulkan>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::VertexLayoutD3D11, class RSL::Detail::Allocator<class RBX::Graphics::VertexLayoutD3D11>>
-std::_Ref_count_obj_alloc3<class RBX::Graphics::VertexLayoutGL, class RSL::Detail::Allocator<class RBX::Graphics::VertexLayoutGL>>
 std::_Ref_count_obj_alloc3<class RBX::Graphics::VertexLayoutVulkan, class RSL::Detail::Allocator<class RBX::Graphics::VertexLayoutVulkan>>
 std::_Ref_count_obj_alloc3<class RBX::GuiRoot, class RSL::Detail::Allocator<class RBX::GuiRoot>>
 std::_Ref_count_obj_alloc3<class RBX::HeightmapImporter, class RSL::Detail::Allocator<class RBX::HeightmapImporter>>
@@ -24011,6 +24099,7 @@ std::_Ref_count_obj_alloc3<class RBX::IntHandler, class RSL::Detail::Allocator<c
 std::_Ref_count_obj_alloc3<class RBX::InvocationMeter<2>, class RSL::Detail::Allocator<class RBX::InvocationMeter<2>>>
 std::_Ref_count_obj_alloc3<class RBX::JobSegmentFileLogSink, class RSL::Detail::Allocator<class RBX::JobSegmentFileLogSink>>
 std::_Ref_count_obj_alloc3<class RBX::json::Document, class RSL::Detail::Allocator<class RBX::json::Document>>
+std::_Ref_count_obj_alloc3<class RBX::json::Writer, class RSL::Detail::Allocator<class RBX::json::Writer>>
 std::_Ref_count_obj_alloc3<class RBX::JsonRpc::Client, class RSL::Detail::Allocator<class RBX::JsonRpc::Client>>
 std::_Ref_count_obj_alloc3<class RBX::JsonRpc::ClientServerDemultiplexStream, class RSL::Detail::Allocator<class RBX::JsonRpc::ClientServerDemultiplexStream>>
 std::_Ref_count_obj_alloc3<class RBX::JsonRpc::MessageStreamDecorator, class RSL::Detail::Allocator<class RBX::JsonRpc::MessageStreamDecorator>>
@@ -24091,7 +24180,9 @@ std::_Ref_count_obj_alloc3<class RBX::NavigationAreasVector, class RSL::Detail::
 std::_Ref_count_obj_alloc3<class RBX::NavigationContext, class RSL::Detail::Allocator<class RBX::NavigationContext>>
 std::_Ref_count_obj_alloc3<class RBX::NavigationPath, class RSL::Detail::Allocator<class RBX::NavigationPath>>
 std::_Ref_count_obj_alloc3<class RBX::NavigationService, class RSL::Detail::Allocator<class RBX::NavigationService>>
+std::_Ref_count_obj_alloc3<class RBX::Network::`anonymous namespace'::ClientIxpLatencyListener, class RSL::Detail::Allocator<class RBX::Network::`anonymous namespace'::ClientIxpLatencyListener>>
 std::_Ref_count_obj_alloc3<class RBX::Network::Client::IxpChangedListener, class RSL::Detail::Allocator<class RBX::Network::Client::IxpChangedListener>>
+std::_Ref_count_obj_alloc3<class RBX::Network::ClientIxpLatencyExperiment, class RSL::Detail::Allocator<class RBX::Network::ClientIxpLatencyExperiment>>
 std::_Ref_count_obj_alloc3<class RBX::Network::NetworkFilterWhiteList, class RSL::Detail::Allocator<class RBX::Network::NetworkFilterWhiteList>>
 std::_Ref_count_obj_alloc3<class RBX::Network::NetworkStream, class RSL::Detail::Allocator<class RBX::Network::NetworkStream>>
 std::_Ref_count_obj_alloc3<class RBX::Network::PhysicsTouchSerializer, class RSL::Detail::Allocator<class RBX::Network::PhysicsTouchSerializer>>
@@ -24663,6 +24754,7 @@ std::_Ref_count_obj_alloc3<class RSL::function<void __cdecl(class std::shared_pt
 std::_Ref_count_obj_alloc3<class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>, class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>)> const &, class RSL::function<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> const &)>, class RSL::Detail::Allocator<class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>, class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>)> const &, class RSL::function<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> const &)>>>
 std::_Ref_count_obj_alloc3<class RSL::FutureState<__int64>, class RSL::Detail::Allocator<class RSL::FutureState<__int64>>>
 std::_Ref_count_obj_alloc3<class RSL::FutureState<bool>, class RSL::Detail::Allocator<class RSL::FutureState<bool>>>
+std::_Ref_count_obj_alloc3<class RSL::FutureState<class RSL::Expected<class RSL::Variant<struct RBX::Ads::FirstPartyVideoAd, struct RBX::Ads::UnfilledFirstPartyAdResponse>, struct RBX::Ads::FirstPartyAdFailure>>, class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<class RSL::Variant<struct RBX::Ads::FirstPartyVideoAd, struct RBX::Ads::UnfilledFirstPartyAdResponse>, struct RBX::Ads::FirstPartyAdFailure>>>>
 std::_Ref_count_obj_alloc3<class RSL::FutureState<class RSL::Expected<class RSL::Variant<struct RBX::GmaServeAdResponse, struct RBX::UnfilledServeAdResponse>, struct RBX::ServeAdFailure>>, class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<class RSL::Variant<struct RBX::GmaServeAdResponse, struct RBX::UnfilledServeAdResponse>, struct RBX::ServeAdFailure>>>>
 std::_Ref_count_obj_alloc3<class RSL::FutureState<class RSL::Expected<struct RBX::Ads::AdsEligibility, struct RBX::Ads::AdsEligibilityCheckFailure>>, class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<struct RBX::Ads::AdsEligibility, struct RBX::Ads::AdsEligibilityCheckFailure>>>>
 std::_Ref_count_obj_alloc3<class RSL::FutureState<class RSL::Expected<struct std::monostate, struct RBX::InitializeSdkFailureStruct>>, class RSL::Detail::Allocator<class RSL::FutureState<class RSL::Expected<struct std::monostate, struct RBX::InitializeSdkFailureStruct>>>>
@@ -24737,6 +24829,7 @@ std::_Ref_count_obj_alloc3<class RSL::Promise<struct RBX::Scripting::DAP::Void>,
 std::_Ref_count_obj_alloc3<class RSL::Promise<struct RBX::WrapperHttpBuf>, class RSL::Detail::Allocator<class RSL::Promise<struct RBX::WrapperHttpBuf>>>
 std::_Ref_count_obj_alloc3<class RSL::Promise<struct std::pair<enum RBX::AssetType, __int64>>, class RSL::Detail::Allocator<class RSL::Promise<struct std::pair<enum RBX::AssetType, __int64>>>>
 std::_Ref_count_obj_alloc3<class RSL::Promise<void>, class RSL::Detail::Allocator<class RSL::Promise<void>>>
+std::_Ref_count_obj_alloc3<class RSL::Vector<unsigned int>, class RSL::Detail::Allocator<class RSL::Vector<unsigned int>>>
 std::_Ref_count_obj_alloc3<class ScriptContentQuickOpenProvider, class RSL::Detail::Allocator<class ScriptContentQuickOpenProvider>>
 std::_Ref_count_obj_alloc3<class ScriptContentQuickOpenProviderWorker, class RSL::Detail::Allocator<class ScriptContentQuickOpenProviderWorker>>
 std::_Ref_count_obj_alloc3<class SearchContext, class RSL::Detail::Allocator<class SearchContext>>
@@ -24752,6 +24845,7 @@ std::_Ref_count_obj_alloc3<class std::basic_string<char, struct std::char_traits
 std::_Ref_count_obj_alloc3<class std::basic_stringstream<char, struct std::char_traits<char>, class std::allocator<char>>, class RSL::Detail::Allocator<class std::basic_stringstream<char, struct std::char_traits<char>, class std::allocator<char>>>>
 std::_Ref_count_obj_alloc3<class std::exception, class RSL::Detail::Allocator<class std::exception>>
 std::_Ref_count_obj_alloc3<class std::map<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Reflection::Variant, struct std::less<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, class RBX::Reflection::Variant>>>, class RSL::Detail::Allocator<class std::map<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Reflection::Variant, struct std::less<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, class RBX::Reflection::Variant>>>>>
+std::_Ref_count_obj_alloc3<class std::optional<class RBX::Time>, class RSL::Detail::Allocator<class std::optional<class RBX::Time>>>
 std::_Ref_count_obj_alloc3<class std::runtime_error, class RSL::Detail::Allocator<class std::runtime_error>>
 std::_Ref_count_obj_alloc3<class std::unordered_map<__int64, class rbx::signals::scoped_connection, struct std::hash<__int64>, struct std::equal_to<__int64>, class std::allocator<struct std::pair<__int64 const, class rbx::signals::scoped_connection>>>, class RSL::Detail::Allocator<class std::unordered_map<__int64, class rbx::signals::scoped_connection, struct std::hash<__int64>, struct std::equal_to<__int64>, class std::allocator<struct std::pair<__int64 const, class rbx::signals::scoped_connection>>>>>
 std::_Ref_count_obj_alloc3<class std::unordered_map<__int64, enum RBX::FriendService_FriendStatus, struct std::hash<__int64>, struct std::equal_to<__int64>, class std::allocator<struct std::pair<__int64 const, enum RBX::FriendService_FriendStatus>>>, class RSL::Detail::Allocator<class std::unordered_map<__int64, enum RBX::FriendService_FriendStatus, struct std::hash<__int64>, struct std::equal_to<__int64>, class std::allocator<struct std::pair<__int64 const, enum RBX::FriendService_FriendStatus>>>>>
@@ -24800,7 +24894,6 @@ std::_Ref_count_obj_alloc3<class std::vector<class std::shared_ptr<struct RBX::D
 std::_Ref_count_obj_alloc3<class std::vector<struct InstanceGradientData, class std::allocator<struct InstanceGradientData>>, class RSL::Detail::Allocator<class std::vector<struct InstanceGradientData, class std::allocator<struct InstanceGradientData>>>>
 std::_Ref_count_obj_alloc3<class std::vector<struct InstanceSplineData, class std::allocator<struct InstanceSplineData>>, class RSL::Detail::Allocator<class std::vector<struct InstanceSplineData, class std::allocator<struct InstanceSplineData>>>>
 std::_Ref_count_obj_alloc3<class std::vector<struct RBX::CSG3::detail::DataContainer, class std::allocator<struct RBX::CSG3::detail::DataContainer>>, class RSL::Detail::Allocator<class std::vector<struct RBX::CSG3::detail::DataContainer, class std::allocator<struct RBX::CSG3::detail::DataContainer>>>>
-std::_Ref_count_obj_alloc3<class std::vector<struct RBX::HumanoidDescriptionAsset, class std::allocator<struct RBX::HumanoidDescriptionAsset>>, class RSL::Detail::Allocator<class std::vector<struct RBX::HumanoidDescriptionAsset, class std::allocator<struct RBX::HumanoidDescriptionAsset>>>>
 std::_Ref_count_obj_alloc3<class std::vector<struct RBX::PreloadContentDetails, class std::allocator<struct RBX::PreloadContentDetails>>, class RSL::Detail::Allocator<class std::vector<struct RBX::PreloadContentDetails, class std::allocator<struct RBX::PreloadContentDetails>>>>
 std::_Ref_count_obj_alloc3<class std::vector<struct RBX::Studio::DataModelTask, class std::allocator<struct RBX::Studio::DataModelTask>>, class RSL::Detail::Allocator<class std::vector<struct RBX::Studio::DataModelTask, class std::allocator<struct RBX::Studio::DataModelTask>>>>
 std::_Ref_count_obj_alloc3<class std::vector<struct RBX::Styling::StyleRecord, class std::allocator<struct RBX::Styling::StyleRecord>>, class RSL::Detail::Allocator<class std::vector<struct RBX::Styling::StyleRecord, class std::allocator<struct RBX::Styling::StyleRecord>>>>
@@ -24836,6 +24929,7 @@ std::_Ref_count_obj_alloc3<struct RBX::`anonymous namespace'::MapPair, class RSL
 std::_Ref_count_obj_alloc3<struct RBX::`anonymous namespace'::Operation, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::Operation>>
 std::_Ref_count_obj_alloc3<struct RBX::`anonymous namespace'::PendingDeserializationAsyncHelper, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::PendingDeserializationAsyncHelper>>
 std::_Ref_count_obj_alloc3<struct RBX::`anonymous namespace'::UploadCompletion, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::UploadCompletion>>
+std::_Ref_count_obj_alloc3<struct RBX::`anonymous namespace'::ValidationJobsState, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::ValidationJobsState>>
 std::_Ref_count_obj_alloc3<struct RBX::Ads::AdsEligibility, class RSL::Detail::Allocator<struct RBX::Ads::AdsEligibility>>
 std::_Ref_count_obj_alloc3<struct RBX::Aerodynamics::PreprocessAerodynamics::AerodynamicGeometryDetails::OccludedMeshAbandonGuard, class RSL::Detail::Allocator<struct RBX::Aerodynamics::PreprocessAerodynamics::AerodynamicGeometryDetails::OccludedMeshAbandonGuard>>
 std::_Ref_count_obj_alloc3<struct RBX::Analytics::EphemeralCounter::DeferredEphemeralSharedState, class RSL::Detail::Allocator<struct RBX::Analytics::EphemeralCounter::DeferredEphemeralSharedState>>
@@ -24965,6 +25059,16 @@ std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio
 std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToEndTestMessage>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToEndTestMessage>>>
 std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToLeaveTestMessage>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToLeaveTestMessage>>>
 std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToStartTestMessage>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToStartTestMessage>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::ActiveDocumentChanged>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::ActiveDocumentChanged>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelAttached>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelAttached>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelDetached>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelDetached>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentClosed>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentClosed>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentEdited>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentEdited>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentOpened>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentOpened>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentRemoved>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentRemoved>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenFinished>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenFinished>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenRequest>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenRequest>>>
+std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::SelectionChanged>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::SelectionChanged>>>
 std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::SelectionChangedMessage>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::SelectionChangedMessage>>>
 std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamCreateReplicatorDisconnectionMessage>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamCreateReplicatorDisconnectionMessage>>>
 std::_Ref_count_obj_alloc3<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamTestReplicatorDisconnectionMessage>, class RSL::Detail::Allocator<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamTestReplicatorDisconnectionMessage>>>
@@ -25056,7 +25160,6 @@ std::_Ref_count_obj_alloc3<struct RBX::Network::ServerSchemaInfo, class RSL::Det
 std::_Ref_count_obj_alloc3<struct RBX::OpaqueContentUploadCoordinatorState, class RSL::Detail::Allocator<struct RBX::OpaqueContentUploadCoordinatorState>>
 std::_Ref_count_obj_alloc3<struct RBX::PathData, class RSL::Detail::Allocator<struct RBX::PathData>>
 std::_Ref_count_obj_alloc3<struct RBX::PathWaypoint::WayPointData, class RSL::Detail::Allocator<struct RBX::PathWaypoint::WayPointData>>
-std::_Ref_count_obj_alloc3<struct RBX::PlayerCharacterLoader::CharacterAppearanceAssetInfo, class RSL::Detail::Allocator<struct RBX::PlayerCharacterLoader::CharacterAppearanceAssetInfo>>
 std::_Ref_count_obj_alloc3<struct RBX::PluginDragImpl, class RSL::Detail::Allocator<struct RBX::PluginDragImpl>>
 std::_Ref_count_obj_alloc3<struct RBX::PostPollFetchState, class RSL::Detail::Allocator<struct RBX::PostPollFetchState>>
 std::_Ref_count_obj_alloc3<struct RBX::PropsetCreationLimiter, class RSL::Detail::Allocator<struct RBX::PropsetCreationLimiter>>
@@ -25295,6 +25398,7 @@ std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tas
 std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::IDataModelSerialize::TeamCreateSaveResult, struct RBX::Tasks::detail::NoError>>, class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::IDataModelSerialize::TeamCreateSaveResult, struct RBX::Tasks::detail::NoError>>>>
 std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::OpenApi::HttpErrorInfo, struct RBX::Tasks::VoidType>>, class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::OpenApi::HttpErrorInfo, struct RBX::Tasks::VoidType>>>>
 std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::RVideo::VideoScreenCaptureGraphics, struct RBX::Tasks::detail::NoError>>, class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::RVideo::VideoScreenCaptureGraphics, struct RBX::Tasks::detail::NoError>>>>
+std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::CancellableHttpResponse, struct RBX::Tasks::detail::NoError>>, class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::CancellableHttpResponse, struct RBX::Tasks::detail::NoError>>>>
 std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::PendingConfirmations, enum RBX::Studio::DataModelProxyError>>, class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::PendingConfirmations, enum RBX::Studio::DataModelProxyError>>>>
 std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ConnectionMonitorStats, enum RBX::Studio::DataModelProxyError>>, class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ConnectionMonitorStats, enum RBX::Studio::DataModelProxyError>>>>
 std::_Ref_count_obj_alloc3<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ControlChangeResult, struct RBX::Studio::CommandError>>, class RSL::Detail::Allocator<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ControlChangeResult, struct RBX::Studio::CommandError>>>>
@@ -25364,6 +25468,7 @@ std::_Ref_count_obj_alloc3<struct RBX::TexturePackPreview, class RSL::Detail::Al
 std::_Ref_count_obj_alloc3<struct RBX::TexturePackPropsetWork, class RSL::Detail::Allocator<struct RBX::TexturePackPropsetWork>>
 std::_Ref_count_obj_alloc3<struct RBX::TileData, class RSL::Detail::Allocator<struct RBX::TileData>>
 std::_Ref_count_obj_alloc3<struct RBX::TimerData, class RSL::Detail::Allocator<struct RBX::TimerData>>
+std::_Ref_count_obj_alloc3<struct RBX::UniverseRateLimitBypassLifetime, class RSL::Detail::Allocator<struct RBX::UniverseRateLimitBypassLifetime>>
 std::_Ref_count_obj_alloc3<struct RBX::VaasClientFlowTelemetry, class RSL::Detail::Allocator<struct RBX::VaasClientFlowTelemetry>>
 std::_Ref_count_obj_alloc3<struct RBX::ValidationTiming, class RSL::Detail::Allocator<struct RBX::ValidationTiming>>
 std::_Ref_count_obj_alloc3<struct RBX::VCS::TreePatch<class RBX::ScopedInstanceIdentity, struct RBX::VCS::InstancePatchView>, class RSL::Detail::Allocator<struct RBX::VCS::TreePatch<class RBX::ScopedInstanceIdentity, struct RBX::VCS::InstancePatchView>>>
@@ -25602,6 +25707,7 @@ std::_Ref_count_obj2<class RBX::CallingCore::CallingManagerObserver>
 std::_Ref_count_obj2<class RBX::CallingCore::PlatformCallReceiver>
 std::_Ref_count_obj2<class RBX::CallManager>
 std::_Ref_count_obj2<class RBX::CallOnce::NonBlockingOnceFlag>
+std::_Ref_count_obj2<class RBX::CallRuntimeAdapter>
 std::_Ref_count_obj2<class RBX::CallState>
 std::_Ref_count_obj2<class RBX::CallToastManager>
 std::_Ref_count_obj2<class RBX::CanCollaborateResponse>
@@ -25767,14 +25873,11 @@ std::_Ref_count_obj2<class RBX::GImage const>
 std::_Ref_count_obj2<class RBX::GImage>
 std::_Ref_count_obj2<class RBX::GongServiceJob>
 std::_Ref_count_obj2<class RBX::Graphics::BufferD3D11>
-std::_Ref_count_obj2<class RBX::Graphics::BufferGL>
 std::_Ref_count_obj2<class RBX::Graphics::BufferVulkan>
 std::_Ref_count_obj2<class RBX::Graphics::Emitter>
 std::_Ref_count_obj2<class RBX::Graphics::FramebufferD3D11>
-std::_Ref_count_obj2<class RBX::Graphics::FramebufferGL>
 std::_Ref_count_obj2<class RBX::Graphics::FramebufferVulkan>
 std::_Ref_count_obj2<class RBX::Graphics::GeometryD3D11>
-std::_Ref_count_obj2<class RBX::Graphics::GeometryGL>
 std::_Ref_count_obj2<class RBX::Graphics::GeometryVulkan>
 std::_Ref_count_obj2<class RBX::Graphics::GuiCluster>
 std::_Ref_count_obj2<class RBX::Graphics::Image>
@@ -25782,20 +25885,16 @@ std::_Ref_count_obj2<class RBX::Graphics::ImageAsyncLoader>
 std::_Ref_count_obj2<class RBX::Graphics::ManagedTexture>
 std::_Ref_count_obj2<class RBX::Graphics::Material>
 std::_Ref_count_obj2<class RBX::Graphics::ShaderD3D11>
-std::_Ref_count_obj2<class RBX::Graphics::ShaderGL>
 std::_Ref_count_obj2<class RBX::Graphics::ShaderProgramD3D11>
-std::_Ref_count_obj2<class RBX::Graphics::ShaderProgramGL>
 std::_Ref_count_obj2<class RBX::Graphics::ShaderProgramVulkan>
 std::_Ref_count_obj2<class RBX::Graphics::ShaderVulkan>
 std::_Ref_count_obj2<class RBX::Graphics::SlimTelemetryControllerImpl>
 std::_Ref_count_obj2<class RBX::Graphics::Technique>
 std::_Ref_count_obj2<class RBX::Graphics::TextureCompositorJob>
 std::_Ref_count_obj2<class RBX::Graphics::TextureD3D11>
-std::_Ref_count_obj2<class RBX::Graphics::TextureGL>
 std::_Ref_count_obj2<class RBX::Graphics::TextureProxy>
 std::_Ref_count_obj2<class RBX::Graphics::TextureVulkan>
 std::_Ref_count_obj2<class RBX::Graphics::VertexLayoutD3D11>
-std::_Ref_count_obj2<class RBX::Graphics::VertexLayoutGL>
 std::_Ref_count_obj2<class RBX::Graphics::VertexLayoutVulkan>
 std::_Ref_count_obj2<class RBX::GridLayoutModifier>
 std::_Ref_count_obj2<class RBX::GrowableMulticastRingBufferWrapper::BufferWrapper<class RBX::MulticastRing::SharedAtomics::SPMCBuffer<struct RBX::MulticastRing::SharedAtomics::BufferSettings<0, 1, 0, 1024>>>>
@@ -25829,12 +25928,14 @@ std::_Ref_count_obj2<class RBX::HttpTelemetryHelper>
 std::_Ref_count_obj2<class RBX::HubConnection>
 std::_Ref_count_obj2<class RBX::HumanoidNullAssetRequirement>
 std::_Ref_count_obj2<class RBX::InferredCrashBacktraceReporter>
+std::_Ref_count_obj2<class RBX::InterstitialAdExperienceController>
 std::_Ref_count_obj2<class RBX::IntHandler>
 std::_Ref_count_obj2<class RBX::InvocationMeter<2>>
 std::_Ref_count_obj2<class RBX::IXPService::ChangedListener>
 std::_Ref_count_obj2<class RBX::JobSegmentFileLogSink>
 std::_Ref_count_obj2<class RBX::json::Document const>
 std::_Ref_count_obj2<class RBX::json::Document>
+std::_Ref_count_obj2<class RBX::json::Writer>
 std::_Ref_count_obj2<class RBX::JsonRpc::Client>
 std::_Ref_count_obj2<class RBX::JsonRpc::ClientServerDemultiplexStream>
 std::_Ref_count_obj2<class RBX::JsonRpc::ManagedMessageStream>
@@ -25905,8 +26006,8 @@ std::_Ref_count_obj2<class RBX::Lua::WaitScriptSlot>
 std::_Ref_count_obj2<class RBX::Lua::WeakObjectRef>
 std::_Ref_count_obj2<class RBX::LuaAsyncFunctionList>
 std::_Ref_count_obj2<class RBX::LuaSourceContainerTextEditTarget>
-std::_Ref_count_obj2<class RBX::LuauBufferCage::LuauBufferCage>
 std::_Ref_count_obj2<class RBX::LuauExpression>
+std::_Ref_count_obj2<class RBX::LuauMemoryCage::LuauMemoryCage>
 std::_Ref_count_obj2<class RBX::MarketplaceReceiptsPollingJob>
 std::_Ref_count_obj2<class RBX::MediaFile>
 std::_Ref_count_obj2<class RBX::MemoryStoreInFlightRequestSlot>
@@ -25936,7 +26037,9 @@ std::_Ref_count_obj2<class RBX::NavigationAreasVector>
 std::_Ref_count_obj2<class RBX::NavigationContext>
 std::_Ref_count_obj2<class RBX::NavigationPath>
 std::_Ref_count_obj2<class RBX::NavigationService>
+std::_Ref_count_obj2<class RBX::Network::`anonymous namespace'::ClientIxpLatencyListener>
 std::_Ref_count_obj2<class RBX::Network::Client::IxpChangedListener>
+std::_Ref_count_obj2<class RBX::Network::ClientIxpLatencyExperiment>
 std::_Ref_count_obj2<class RBX::Network::ClientReplicator::GCJob>
 std::_Ref_count_obj2<class RBX::Network::InstanceObjectManager>
 std::_Ref_count_obj2<class RBX::Network::LargeReplicatorPullManager>
@@ -26105,6 +26208,7 @@ std::_Ref_count_obj2<class RBX::Safety::AvatarIdentification>
 std::_Ref_count_obj2<class RBX::ScaleUIDragResponder>
 std::_Ref_count_obj2<class RBX::ScopeCheckCleanupJob>
 std::_Ref_count_obj2<class RBX::ScopedExit>
+std::_Ref_count_obj2<class RBX::ScopedUserRouting::detail::ShadowComparison>
 std::_Ref_count_obj2<class RBX::ScriptContextFacets::ClearUnusedLuaRefsJob>
 std::_Ref_count_obj2<class RBX::ScriptContextFacets::GcJob>
 std::_Ref_count_obj2<class RBX::ScriptContextFacets::LuauHeapMemoryReportProcess>
@@ -26616,6 +26720,7 @@ std::_Ref_count_obj2<class RBX::Tasks::Promise<class RBX::Tasks::Result<class st
 std::_Ref_count_obj2<class RBX::Tasks::Promise<class RBX::Tasks::Result<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, struct RBX::Studio::PlaceDataDownloadUtil::HttpErrorInfo>>>
 std::_Ref_count_obj2<class RBX::Tasks::Promise<class RBX::Tasks::Result<class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::Instance>, class std::allocator<class std::shared_ptr<class RBX::Instance>>> const>, struct RBX::Studio::DataModelPayloadError>>>
 std::_Ref_count_obj2<class RBX::Tasks::Promise<class RBX::Tasks::Result<class std::shared_ptr<struct RBX::ReadOnlySharedBuffer const>, struct RBX::Studio::PlaceDataDownloadUtil::HttpErrorInfo>>>
+std::_Ref_count_obj2<class RBX::Tasks::Promise<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::CancellableHttpResponse, struct RBX::Tasks::detail::NoError>>>
 std::_Ref_count_obj2<class RBX::Tasks::Promise<class std::optional<int>>>
 std::_Ref_count_obj2<class RBX::Tasks::Promise<class std::vector<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::shared_ptr<class RBX::Reflection::ValueTable const>>, class std::allocator<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class std::shared_ptr<class RBX::Reflection::ValueTable const>>>>>>
 std::_Ref_count_obj2<class RBX::TaskSchedulerProbe>
@@ -26695,6 +26800,7 @@ std::_Ref_count_obj2<class RBX::Voice::AudioDeviceSharedState>
 std::_Ref_count_obj2<class RBX::Voice::ConnectionApiCullingStateUpdateListener>
 std::_Ref_count_obj2<class RBX::Voice::HostAudioBridge>
 std::_Ref_count_obj2<class RBX::Voice::PluginAudioDevice>
+std::_Ref_count_obj2<class RBX::Voice::RomarkAudioDevice>
 std::_Ref_count_obj2<class RBX::Voice::StreamTransactionMessageSender>
 std::_Ref_count_obj2<class RBX::Voice::StreamTransactionMessageTransport>
 std::_Ref_count_obj2<class RBX::Voice::SubscriberVoiceQualityBuffer::Sink>
@@ -26733,6 +26839,7 @@ std::_Ref_count_obj2<class RSL::function<void __cdecl(class std::basic_string<ch
 std::_Ref_count_obj2<class RSL::function<void __cdecl(class std::shared_ptr<class RBX::Reflection::ValueTable const>)>>
 std::_Ref_count_obj2<class RSL::function<void __cdecl(class std::shared_ptr<class std::vector<class RBX::Reflection::Variant, class std::allocator<class RBX::Reflection::Variant>> const>)>>
 std::_Ref_count_obj2<class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>, class RSL::function<void __cdecl(class std::shared_ptr<struct RBX::Reflection::Tuple const>)> const &, class RSL::function<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)> const &)>>
+std::_Ref_count_obj2<class RSL::function<void __cdecl(enum RBX::Calling::CallAction)>>
 std::_Ref_count_obj2<class RSL::function<void __cdecl(enum RBX::HttpErrorCode, class RBX::HttpResponse &)>>
 std::_Ref_count_obj2<class RSL::function<void __cdecl(int)>>
 std::_Ref_count_obj2<class RSL::function<void __cdecl(struct tagRECT)>>
@@ -26740,6 +26847,7 @@ std::_Ref_count_obj2<class RSL::function<void __cdecl(void)> const>
 std::_Ref_count_obj2<class RSL::Mutex>
 std::_Ref_count_obj2<class RSL::Promise<__int64>>
 std::_Ref_count_obj2<class RSL::Promise<bool>>
+std::_Ref_count_obj2<class RSL::Promise<class RSL::Expected<class RSL::Variant<struct RBX::Ads::FirstPartyVideoAd, struct RBX::Ads::UnfilledFirstPartyAdResponse>, struct RBX::Ads::FirstPartyAdFailure>>>
 std::_Ref_count_obj2<class RSL::Promise<class RSL::Expected<class RSL::Variant<struct RBX::GmaServeAdResponse, struct RBX::UnfilledServeAdResponse>, struct RBX::ServeAdFailure>>>
 std::_Ref_count_obj2<class RSL::Promise<class RSL::Expected<struct RBX::Ads::AdsEligibility, struct RBX::Ads::AdsEligibilityCheckFailure>>>
 std::_Ref_count_obj2<class RSL::Promise<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>>
@@ -26798,6 +26906,7 @@ std::_Ref_count_obj2<class std::basic_string<char, struct std::char_traits<char>
 std::_Ref_count_obj2<class std::basic_stringstream<char, struct std::char_traits<char>, class std::allocator<char>>>
 std::_Ref_count_obj2<class std::exception>
 std::_Ref_count_obj2<class std::map<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RBX::Reflection::Variant, struct std::less<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>>, class std::allocator<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, class RBX::Reflection::Variant>>>>
+std::_Ref_count_obj2<class std::optional<class RBX::Time>>
 std::_Ref_count_obj2<class std::runtime_error>
 std::_Ref_count_obj2<class std::shared_ptr<class rbx::signals::scoped_connection>>
 std::_Ref_count_obj2<class std::unordered_map<__int64, class rbx::signals::scoped_connection, struct std::hash<__int64>, struct std::equal_to<__int64>, class std::allocator<struct std::pair<__int64 const, class rbx::signals::scoped_connection>>>>
@@ -26858,7 +26967,6 @@ std::_Ref_count_obj2<class std::vector<short, class std::allocator<short>>>
 std::_Ref_count_obj2<class std::vector<struct InstanceGradientData, class std::allocator<struct InstanceGradientData>>>
 std::_Ref_count_obj2<class std::vector<struct InstanceSplineData, class std::allocator<struct InstanceSplineData>>>
 std::_Ref_count_obj2<class std::vector<struct RBX::CSG3::detail::DataContainer, class std::allocator<struct RBX::CSG3::detail::DataContainer>>>
-std::_Ref_count_obj2<class std::vector<struct RBX::HumanoidDescriptionAsset, class std::allocator<struct RBX::HumanoidDescriptionAsset>>>
 std::_Ref_count_obj2<class std::vector<struct RBX::PreloadContentDetails, class std::allocator<struct RBX::PreloadContentDetails>>>
 std::_Ref_count_obj2<class std::vector<struct RBX::Studio::DataModelTask, class std::allocator<struct RBX::Studio::DataModelTask>>>
 std::_Ref_count_obj2<class std::vector<struct RBX::Styling::StyleRecord, class std::allocator<struct RBX::Styling::StyleRecord>>>
@@ -26882,7 +26990,7 @@ std::_Ref_count_obj2<class webrtc::Event>
 std::_Ref_count_obj2<int>
 std::_Ref_count_obj2<struct `anonymous namespace'::metadata::ResolutionBatchState>
 std::_Ref_count_obj2<struct `anonymous namespace'::TrieSnapshot>
-std::_Ref_count_obj2<struct `private: bool __cdecl RBX::TaskSchedulerImpl::step(void)'::`50'::Frame>
+std::_Ref_count_obj2<struct `private: bool __cdecl RBX::TaskSchedulerImpl::step(void)'::`40'::Frame>
 std::_Ref_count_obj2<struct `private: static void __cdecl RBX::PostFormat::PostUploader::uploadToS3(struct RBX::PostFormat::CreatePostResponse, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>, class RSL::function<void __cdecl(class std::vector<struct RBX::PostFormat::CompletedUpload, class std::allocator<struct RBX::PostFormat::CompletedUpload>>)>, class RSL::function<void __cdecl(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>)>)'::`2'::UploadState>
 std::_Ref_count_obj2<struct `private: void __cdecl RBX::RbxTransport::Http::WtSession::flushQueuedWrites(__int64, class RBX::RbxTransport::Io::Error)'::`2'::CurrentWrite>
 std::_Ref_count_obj2<struct `public: bool __cdecl RBX::ProjectMutationCoordinator::commit(class RBX::ProjectService &, struct RBX::ContentMapDelta)'::`2'::CommitPayload>
@@ -26890,6 +26998,7 @@ std::_Ref_count_obj2<struct `public: static class std::shared_ptr<class RBX::Dat
 std::_Ref_count_obj2<struct `public: static class std::shared_ptr<class RBX::MemoryStoreUpdateConflictRetryState> __cdecl RBX::MemoryStoreUpdateConflictRetryState::createIfEnabled(void)'::`2'::EnableMakeShared>
 std::_Ref_count_obj2<struct `public: virtual int __cdecl RBX::VideoCaptureAdapter::startCapture(struct RBX::IVideoCapture::Settings const &, struct RBX::IVideoCapture::Settings *, class RBX::IVideoCaptureSink *)'::`2'::StartResult>
 std::_Ref_count_obj2<struct `public: void __cdecl RBX::TaskQueueImpl::addTaskMulti(class RBX::unique_function<void __cdecl(unsigned __int64, unsigned __int64), 24, 8, 1>, class RBX::unique_function<void __cdecl(void), 24, 8, 1>, unsigned __int64, unsigned __int64, unsigned __int64, enum MicroProfileTimerToken)'::`2'::TaskFunctor>
+std::_Ref_count_obj2<struct `public: void __cdecl SingleSurfaceAppImpl::submitLuaAppPreload(void)'::`7'::LuaAppPreloadReferents const>
 std::_Ref_count_obj2<struct `void __cdecl `anonymous namespace'::updatePackagesNoLock(class std::vector<class std::shared_ptr<class RBX::Instance>, class std::allocator<class std::shared_ptr<class RBX::Instance>>>, class std::shared_ptr<class RBX::Instance>, enum RBX::PackageUpdateReason, class RSL::function<void __cdecl(class std::shared_ptr<class RBX::Instance>)>)'::`2'::FetchCompleted>
 std::_Ref_count_obj2<struct `void __cdecl RBX::Lua::assignLuaCallback(class RBX::Reflection::CallbackDescriptor const &, class RBX::Object *, struct lua_State *, int, class RBX::Security::Context const &)'::`12'::State>
 std::_Ref_count_obj2<struct `void __cdecl RBX::ModelTranscoder::Local::detail::prefetchContent(class RBX::ContentProvider &, class RSL::Vector<class RBX::ContentId> const &)'::`2'::PrefetchState>
@@ -26956,6 +27065,7 @@ std::_Ref_count_obj2<struct RBX::`anonymous namespace'::PopLatencyGateState>
 std::_Ref_count_obj2<struct RBX::`anonymous namespace'::QueuedDataModelPublish>
 std::_Ref_count_obj2<struct RBX::`anonymous namespace'::SharedConversionJob>
 std::_Ref_count_obj2<struct RBX::`anonymous namespace'::SlotCleanupGuard>
+std::_Ref_count_obj2<struct RBX::`anonymous namespace'::ValidationJobsState>
 std::_Ref_count_obj2<struct RBX::`anonymous namespace'::ViolationGroupChain>
 std::_Ref_count_obj2<struct RBX::Ads::AdsEligibility>
 std::_Ref_count_obj2<struct RBX::Ads::ImmersiveBrandedAdCampaignData>
@@ -27107,6 +27217,16 @@ std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::Requ
 std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToEndTestMessage>>
 std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToLeaveTestMessage>>
 std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::RequestToStartTestMessage>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::ActiveDocumentChanged>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelAttached>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DataModelDetached>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentClosed>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentEdited>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentOpened>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::DocumentRemoved>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenFinished>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::OpenRequest>>
+std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::ScriptNavigationEvents::SelectionChanged>>
 std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::SelectionChangedMessage>>
 std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamCreateReplicatorDisconnectionMessage>>
 std::_Ref_count_obj2<struct RBX::detail::MessageWrapper<struct RBX::Studio::SimulateTeamTestReplicatorDisconnectionMessage>>
@@ -27177,6 +27297,7 @@ std::_Ref_count_obj2<struct RBX::HttpServiceInvocationTelemetryContext>
 std::_Ref_count_obj2<struct RBX::Humanoid::RenderData>
 std::_Ref_count_obj2<struct RBX::InProgressPublish>
 std::_Ref_count_obj2<struct RBX::InstanceClassUserData>
+std::_Ref_count_obj2<struct RBX::InterstitialAdCompletion>
 std::_Ref_count_obj2<struct RBX::ITransportLayer<class RBX::json::Document, class RBX::json::Document, class RBX::json::Document, class RBX::json::Document>::ResponseWithTelemetry const>
 std::_Ref_count_obj2<struct RBX::ITransportLayer<class RBX::json::Document, class RBX::json::Document, class RBX::json::Document, class RBX::json::Document>::ResponseWithTelemetry>
 std::_Ref_count_obj2<struct RBX::KeyframeSequence::Cache>
@@ -27247,7 +27368,6 @@ std::_Ref_count_obj2<struct RBX::Network::ServerSchemaInfo>
 std::_Ref_count_obj2<struct RBX::ParticleEmitter2DRenderState>
 std::_Ref_count_obj2<struct RBX::PathData>
 std::_Ref_count_obj2<struct RBX::PathWaypoint::WayPointData>
-std::_Ref_count_obj2<struct RBX::PlayerCharacterLoader::CharacterAppearanceAssetInfo>
 std::_Ref_count_obj2<struct RBX::PluginDragImpl const>
 std::_Ref_count_obj2<struct RBX::PostPollFetchState>
 std::_Ref_count_obj2<struct RBX::PregameLoadingScreen::CancelSlot>
@@ -27258,6 +27378,7 @@ std::_Ref_count_obj2<struct RBX::Rbf::Solution>
 std::_Ref_count_obj2<struct RBX::RbxTransport::ConnectConfiguration>
 std::_Ref_count_obj2<struct RBX::RbxTransport::DummyService::DummyClient::TimeSyncCallbackGuard>
 std::_Ref_count_obj2<struct RBX::RbxTransport::Impl::RtcIoDefaultInterfaceMonitor::State>
+std::_Ref_count_obj2<struct RBX::RbxTransport::Impl::RtcIoIpRateLimitState>
 std::_Ref_count_obj2<struct RBX::RbxTransport::ListenConfiguration>
 std::_Ref_count_obj2<struct RBX::RbxTransport::StunPopProbe::StunPopProbe::Impl::BurstOutcome>
 std::_Ref_count_obj2<struct RBX::ReachabilityProbeManagerState>
@@ -27285,6 +27406,7 @@ std::_Ref_count_obj2<struct RBX::SliceImpl>
 std::_Ref_count_obj2<struct RBX::Slim::SlimChunk>
 std::_Ref_count_obj2<struct RBX::SoundJobStudio::SoundTask>
 std::_Ref_count_obj2<struct RBX::Soundscape::AllocCallstack>
+std::_Ref_count_obj2<struct RBX::Soundscape::AudioCaptureInfo>
 std::_Ref_count_obj2<struct RBX::Soundscape::MemAllocDescriptor>
 std::_Ref_count_obj2<struct RBX::Soundscape::SoundServiceStats>
 std::_Ref_count_obj2<struct RBX::StringSharedBufferImpl>
@@ -27526,6 +27648,7 @@ std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Re
 std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::IDataModelSerialize::TeamCreateSaveResult, struct RBX::Tasks::detail::NoError>>>
 std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::OpenApi::HttpErrorInfo, struct RBX::Tasks::VoidType>>>
 std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::RVideo::VideoScreenCaptureGraphics, struct RBX::Tasks::detail::NoError>>>
+std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::CancellableHttpResponse, struct RBX::Tasks::detail::NoError>>>
 std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::`anonymous namespace'::PendingConfirmations, enum RBX::Studio::DataModelProxyError>>>
 std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ConnectionMonitorStats, enum RBX::Studio::DataModelProxyError>>>
 std::_Ref_count_obj2<struct RBX::Tasks::detail::FutureState<class RBX::Tasks::Result<struct RBX::Studio::ControlChangeResult, struct RBX::Studio::CommandError>>>
@@ -27613,6 +27736,7 @@ std::_Ref_count_obj2<struct RBX::Video::VideoManager2::VideoSourceBinding>
 std::_Ref_count_obj2<struct RBX::VideoFrameSampler::GetSamplesRequest>
 std::_Ref_count_obj2<struct RBX::VideoSourceBase::LoadJob>
 std::_Ref_count_obj2<struct RBX::VirtualFs::PluginFileAccess::Throttle>
+std::_Ref_count_obj2<struct RBX::Voice::Calling::`anonymous namespace'::MicPermissionAnswer>
 std::_Ref_count_obj2<struct RBX::Voice::PlayoutBinding>
 std::_Ref_count_obj2<struct RBX::Voxel::VoxelizerData::Data>
 std::_Ref_count_obj2<struct RBX::Voxel2::DynamicBox<float>>
@@ -27915,10 +28039,8 @@ std::_Ref_count<class RBX::GenerationServiceHttpHelper>
 std::_Ref_count<class RBX::GenericDataModelJob>
 std::_Ref_count<class RBX::GfxGui>
 std::_Ref_count<class RBX::GImage>
-std::_Ref_count<class RBX::Graphics::ContextGL>
 std::_Ref_count<class RBX::Graphics::Device>
 std::_Ref_count<class RBX::Graphics::FramebufferD3D11>
-std::_Ref_count<class RBX::Graphics::FramebufferGL>
 std::_Ref_count<class RBX::Graphics::FramebufferVulkan>
 std::_Ref_count<class RBX::Graphics::FutureTextureProxy>
 std::_Ref_count<class RBX::Graphics::GuiCluster>
@@ -27930,7 +28052,6 @@ std::_Ref_count<class RBX::Graphics::SlimController2>
 std::_Ref_count<class RBX::Graphics::Technique>
 std::_Ref_count<class RBX::Graphics::TextureD3D11::DownloadBuffer>
 std::_Ref_count<class RBX::Graphics::TextureD3D11>
-std::_Ref_count<class RBX::Graphics::TextureGL::DownloadBuffer>
 std::_Ref_count<class RBX::Graphics::TextureProxy>
 std::_Ref_count<class RBX::Graphics::TextureVulkan::DownloadBuffer>
 std::_Ref_count<class RBX::Graphics::TextureVulkan>
@@ -28062,7 +28183,6 @@ std::_Ref_count<class std::vector<class std::basic_string<char, struct std::char
 std::_Ref_count<class std::vector<class std::shared_ptr<class RBX::Instance>, class std::allocator<class std::shared_ptr<class RBX::Instance>>>>
 std::_Ref_count<class std::vector<class std::shared_ptr<class RBX::Player>, class std::allocator<class std::shared_ptr<class RBX::Player>>>>
 std::_Ref_count<class std::vector<class std::shared_ptr<class RBX::Team>, class std::allocator<class std::shared_ptr<class RBX::Team>>>>
-std::_Ref_count<class std::vector<class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::Instance>, class std::allocator<class std::shared_ptr<class RBX::Instance>>>>, class std::allocator<class std::shared_ptr<class std::vector<class std::shared_ptr<class RBX::Instance>, class std::allocator<class std::shared_ptr<class RBX::Instance>>>>>>>
 std::_Ref_count<class std::vector<float, class std::allocator<float>>>
 std::_Ref_count<class std::vector<struct RBX::Players::PlayerNameRequest, class std::allocator<struct RBX::Players::PlayerNameRequest>>>
 std::_Ref_count<class std::vector<struct RBX::Players::UserIdRequest, class std::allocator<struct RBX::Players::UserIdRequest>>>
@@ -28189,6 +28309,7 @@ std::enable_shared_from_this<class RBX::GuiItem>
 std::enable_shared_from_this<class RBX::HttpPointsReporter>
 std::enable_shared_from_this<class RBX::HttpRequest>
 std::enable_shared_from_this<class RBX::HttpResponse>
+std::enable_shared_from_this<class RBX::InterstitialAdExperienceController>
 std::enable_shared_from_this<class RBX::IRealtimeMeasurementRequestSender>
 std::enable_shared_from_this<class RBX::IRealtimeTimer>
 std::enable_shared_from_this<class RBX::JsonRpc::MessageStream>
@@ -28308,12 +28429,14 @@ std::vector<char, class RSL::Detail::Allocator<char>>
 std::vector<class boost::filesystem::path, class std::allocator<class boost::filesystem::path>>
 std::vector<class QByteArray, class RSL::Detail::Allocator<class QByteArray>>
 std::vector<class RBX::BasePart const *, class RSL::Detail::Allocator<class RBX::BasePart const *>>
+std::vector<class RBX::Instance *, class RSL::Detail::Allocator<class RBX::Instance *>>
 std::vector<class RBX::Reflection::Variant const *, class RSL::Detail::Allocator<class RBX::Reflection::Variant const *>>
 std::vector<class RBX::RigidTransformT<class RBX::Vector3>, class RSL::Detail::Allocator<class RBX::RigidTransformT<class RBX::Vector3>>>
 std::vector<class RBX::StringView, class RSL::Detail::Allocator<class RBX::StringView>>
 std::vector<class RBX::Telemetry::RobloxTelemetryEvent, class RSL::Detail::Allocator<class RBX::Telemetry::RobloxTelemetryEvent>>
 std::vector<class RBX::unique_function<void __cdecl(class RBX::RbxTransport::Io::Error, class RBX::ArrayView<char>), 32, 16, 0>, class RSL::Detail::Allocator<class RBX::unique_function<void __cdecl(class RBX::RbxTransport::Io::Error, class RBX::ArrayView<char>), 32, 16, 0>>>
 std::vector<class RBX::unique_function<void __cdecl(void), 100, 16, 0>, class RSL::Detail::Allocator<class RBX::unique_function<void __cdecl(void), 100, 16, 0>>>
+std::vector<class RBX::User, class RSL::Detail::Allocator<class RBX::User>>
 std::vector<class RBX::WeakEngineContextRef, class RSL::Detail::Allocator<class RBX::WeakEngineContextRef>>
 std::vector<class RSL::Future<class std::shared_ptr<struct RBX::FileMeshData>>, class RSL::Detail::Allocator<class RSL::Future<class std::shared_ptr<struct RBX::FileMeshData>>>>
 std::vector<class RSL::Future<class std::vector<struct RBX::DataModelBinding::Resources::MemberFmd, class std::allocator<struct RBX::DataModelBinding::Resources::MemberFmd>>>, class RSL::Detail::Allocator<class RSL::Future<class std::vector<struct RBX::DataModelBinding::Resources::MemberFmd, class std::allocator<struct RBX::DataModelBinding::Resources::MemberFmd>>>>>
@@ -28331,10 +28454,12 @@ std::vector<int, class std::allocator<int>>
 std::vector<struct nghttp3_nv, class RSL::Detail::Allocator<struct nghttp3_nv>>
 std::vector<struct nghttp3_rcbuf *, class RSL::Detail::Allocator<struct nghttp3_rcbuf *>>
 std::vector<struct nghttp3_settings_entry, class RSL::Detail::Allocator<struct nghttp3_settings_entry>>
+std::vector<struct RBX::`anonymous namespace'::CommandMatch, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::CommandMatch>>
 std::vector<struct RBX::`anonymous namespace'::LayeredStackEntry, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::LayeredStackEntry>>
 std::vector<struct RBX::`anonymous namespace'::PendingLayeredOverride, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::PendingLayeredOverride>>
 std::vector<struct RBX::`anonymous namespace'::RemovedLayeredSlot, class RSL::Detail::Allocator<struct RBX::`anonymous namespace'::RemovedLayeredSlot>>
 std::vector<struct RBX::AnimGraphEvent, class RSL::Detail::Allocator<struct RBX::AnimGraphEvent>>
+std::vector<struct RBX::AssetProvider::RbxCdnClientImpl::CdnRetryStats::Metric, class RSL::Detail::Allocator<struct RBX::AssetProvider::RbxCdnClientImpl::CdnRetryStats::Metric>>
 std::vector<struct RBX::Calling::CallingProtocolConstants::CallingManagerStateUpdate, class RSL::Detail::Allocator<struct RBX::Calling::CallingProtocolConstants::CallingManagerStateUpdate>>
 std::vector<struct RBX::CoalescedPointerAction, class RSL::Detail::Allocator<struct RBX::CoalescedPointerAction>>
 std::vector<struct RBX::Graphics::ColorLUTCandidate, class RSL::Detail::Allocator<struct RBX::Graphics::ColorLUTCandidate>>
@@ -28659,8 +28784,8 @@ webrtc::AsyncTcpListenSocket
 webrtc::AsyncTCPSocket
 webrtc::AsyncTCPSocketBase
 webrtc::AsyncUDPSocket
-webrtc::audio_decoder_factory_template_impl::AudioDecoderFactoryT<struct webrtc::AudioDecoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioDecoderMultiChannelOpus>, struct webrtc::AudioDecoderG722, struct webrtc::AudioDecoderG711, struct webrtc::0x810688e0::NotAdvertised<struct webrtc::AudioDecoderL16>>
-webrtc::audio_encoder_factory_template_impl::AudioEncoderFactoryT<struct webrtc::AudioEncoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioEncoderMultiChannelOpus>, struct webrtc::AudioEncoderG722, struct webrtc::AudioEncoderG711, struct webrtc::0xab337bd6::NotAdvertised<struct webrtc::AudioEncoderL16>>
+webrtc::audio_decoder_factory_template_impl::AudioDecoderFactoryT<struct webrtc::AudioDecoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioDecoderMultiChannelOpus>, struct webrtc::AudioDecoderG722, struct webrtc::AudioDecoderG711, struct webrtc::0x08ce1800::NotAdvertised<struct webrtc::AudioDecoderL16>>
+webrtc::audio_encoder_factory_template_impl::AudioEncoderFactoryT<struct webrtc::AudioEncoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioEncoderMultiChannelOpus>, struct webrtc::AudioEncoderG722, struct webrtc::AudioEncoderG711, struct webrtc::0x22fbeb36::NotAdvertised<struct webrtc::AudioEncoderL16>>
 webrtc::AudioBuffer
 webrtc::AudioCodingModule
 webrtc::AudioContentDescription
@@ -29044,6 +29169,7 @@ webrtc::RefCountedObject<class RBX::RVideo::Webrtc::`anonymous namespace'::Passt
 webrtc::RefCountedObject<class RBX::RVideo::Webrtc::`anonymous namespace'::SyncCreateSdpObserver>
 webrtc::RefCountedObject<class RBX::RVideo::Webrtc::`anonymous namespace'::SyncSetSdpObserver>
 webrtc::RefCountedObject<class RBX::RVideo::Webrtc::`anonymous namespace'::SyncStatsObserver>
+webrtc::RefCountedObject<class RBX::Voice::`anonymous namespace'::SessionComposedLocalSdpObserver>
 webrtc::RefCountedObject<class RBX::Voice::`anonymous namespace'::SessionCreateSdpObserver>
 webrtc::RefCountedObject<class RBX::Voice::`anonymous namespace'::SessionSetLocalObserver>
 webrtc::RefCountedObject<class RBX::Voice::`anonymous namespace'::SessionSetSdpObserver>
@@ -29071,8 +29197,8 @@ webrtc::RefCountedObject<class webrtc::`anonymous namespace'::IdWithDirection>
 webrtc::RefCountedObject<class webrtc::`anonymous namespace'::TypedId>
 webrtc::RefCountedObject<class webrtc::`anonymous namespace'::TypedIntId>
 webrtc::RefCountedObject<class webrtc::AsyncAudioProcessing::Factory>
-webrtc::RefCountedObject<class webrtc::audio_decoder_factory_template_impl::AudioDecoderFactoryT<struct webrtc::AudioDecoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioDecoderMultiChannelOpus>, struct webrtc::AudioDecoderG722, struct webrtc::AudioDecoderG711, struct webrtc::0x810688e0::NotAdvertised<struct webrtc::AudioDecoderL16>>>
-webrtc::RefCountedObject<class webrtc::audio_encoder_factory_template_impl::AudioEncoderFactoryT<struct webrtc::AudioEncoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioEncoderMultiChannelOpus>, struct webrtc::AudioEncoderG722, struct webrtc::AudioEncoderG711, struct webrtc::0xab337bd6::NotAdvertised<struct webrtc::AudioEncoderL16>>>
+webrtc::RefCountedObject<class webrtc::audio_decoder_factory_template_impl::AudioDecoderFactoryT<struct webrtc::AudioDecoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioDecoderMultiChannelOpus>, struct webrtc::AudioDecoderG722, struct webrtc::AudioDecoderG711, struct webrtc::0x08ce1800::NotAdvertised<struct webrtc::AudioDecoderL16>>>
+webrtc::RefCountedObject<class webrtc::audio_encoder_factory_template_impl::AudioEncoderFactoryT<struct webrtc::AudioEncoderOpus, struct webrtc::`anonymous namespace'::NotAdvertised<struct webrtc::AudioEncoderMultiChannelOpus>, struct webrtc::AudioEncoderG722, struct webrtc::AudioEncoderG711, struct webrtc::0x22fbeb36::NotAdvertised<struct webrtc::AudioEncoderL16>>>
 webrtc::RefCountedObject<class webrtc::AudioDeviceModuleImpl>
 webrtc::RefCountedObject<class webrtc::AudioMixerImpl>
 webrtc::RefCountedObject<class webrtc::AudioProcessingImpl>

@@ -1,6 +1,6 @@
 [package]
 name = "FoundationCloudAssets"
-version = "0.4.4"
+version = "0.7.0"
 readme = "README.md"
 content_root = "src"
 files = ["*"]

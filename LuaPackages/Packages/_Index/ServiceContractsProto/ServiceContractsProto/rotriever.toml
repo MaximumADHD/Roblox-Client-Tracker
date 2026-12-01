@@ -1,6 +1,6 @@
 [package]
 name = "ServiceContractsProto"
-version = "1.0.3560+20261112"
+version = "1.0.3715+20261119"
 readme = "README.md"
 content_root = "protos/gen/luau"
 files = [
@@ -11,6 +11,8 @@ files = [
     "roblox/apppageplatform/*",
     "roblox/apppageplatform/badges/v1beta1/*",
     "roblox/apppageplatform/badges/v1beta1/**/*",
+    "roblox/apppageplatform/build/v1beta1/*",
+    "roblox/apppageplatform/build/v1beta1/**/*",
     "roblox/apppageplatform/buyrobux/v1beta1/*",
     "roblox/apppageplatform/buyrobux/v1beta1/**/*",
     "roblox/apppageplatform/campaign/v1beta1/*",

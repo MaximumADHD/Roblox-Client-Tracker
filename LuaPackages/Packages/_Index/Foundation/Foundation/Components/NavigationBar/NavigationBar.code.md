@@ -32,8 +32,22 @@ React.createElement(NavigationBar, {
 
 Pass `activeItemId` to control the active item, or `defaultActiveItemId` to let NavigationBar track it; it defaults to the first item. `onActivated` is called with the item's `id` when a tab is activated.
 
+### Docking
+
+`isDocked` defaults to `true`, a full-width bar along the bottom edge with a divider on top. Set `isDocked = false` for a rounded capsule inset from the screen edges that sits over the content; a highlight behind the active tab slides between tabs. Place an undocked bar 24px above the bottom of the screen, and lay out page content so the last items can scroll clear of it. Badges on an undocked bar have no outline ring, since the capsule is see-through.
+
+Set `hasLabels = false` to show icons only. This keeps an undocked bar compact, so make sure each icon is recognizable on its own.
+
+```luau
+React.createElement(NavigationBar, {
+	items = items,
+	isDocked = false,
+	hasLabels = false,
+})
+```
+
 ---
 
 ## Accessibility
 
-Keep labels short so they fit on one line.
+Keep labels short so they fit on one line. When labels are hidden, the icons alone must identify each destination.

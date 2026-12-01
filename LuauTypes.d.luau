@@ -196,6 +196,7 @@ type ReflectionMemberFilter = {
   Security: SecurityCapabilities?, -- default: SecurityCapabilities.fromCurrent()
   ExcludeInherited: boolean?, -- default: false
   ExcludeDisplay: boolean?, -- default: false
+  ExcludeEphemeral: boolean?, -- default: false
 }
 
 type ReflectionType = {
@@ -238,6 +239,8 @@ type ReflectedProperty = {
 
 type ReflectedMethod = {
   Name: string,
+  Context: string?,
+  ReleaseState: string?,
   Owner: string,
   Parameters: { ReflectionParameter },
   ReturnType: ReflectionType,

@@ -59,6 +59,7 @@ Each action in the `actions` array can have the following properties:
 - `icon`: Optional icon to display
 - `onActivated`: Callback function when button is clicked
 - `inputDelay`: Optional delay before the button can be clicked (in seconds)
+- `isDisabled`: When true, the button does not accept input (defaults to `false`)
 
 ### Optional Label
 

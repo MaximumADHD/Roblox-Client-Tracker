@@ -1,6 +1,6 @@
 [package]
 name = "RbxDesignFoundations"
-version = "6.1.1"
+version = "6.4.0"
 readme = "README.md"
 content_root = "lib"
 files = ["*"]

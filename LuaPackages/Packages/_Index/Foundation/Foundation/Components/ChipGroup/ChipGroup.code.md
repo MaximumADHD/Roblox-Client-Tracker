@@ -4,7 +4,7 @@ category: Actions
 
 ## Overview
 
-`ChipGroup` renders a group of [[Chip]]s with consistent sizing and spacing. Use `variant` to choose between `Row` — a single horizontally scrolling row with edge scrims that spills outside the group bounds — and `Wrap` — chips that flow onto multiple rows and clip to the group bounds.
+`ChipGroup` renders a group of [[Chip]]s with consistent sizing and spacing. Use `variant` to choose between `Row` — a single horizontally scrolling row with edge scrims that clips to the group bounds, or to the nearest clipping ancestor's bounds when there is one — and `Wrap` — chips that flow onto multiple rows and clip to the group bounds.
 
 All chips in a group share the same [[ChipSize]]. Each chip item supports the same accessories and selected state as a standalone [[Chip]] (leading/trailing icons and `isChecked`).
 

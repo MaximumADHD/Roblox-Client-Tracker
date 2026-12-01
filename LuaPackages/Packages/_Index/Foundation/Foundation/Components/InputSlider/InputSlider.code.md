@@ -34,10 +34,10 @@ end
 `onValueChanged` receives an `OnChangeCallbackReason` alongside the value:
 
 - `Drag` for each change while scrubbing.
-- `Keyboard` for gamepad steps while captured and typed values committed with Enter.
+- `Keyboard` for gamepad steps while captured, Up and Down steps while typing, and typed values committed with Enter.
 - `FocusLost` for typed values committed by clicking away.
 
-Pressing Escape, or disabling the field, cancels a typed edit without calling `onValueChanged`, so a value changed elsewhere during the edit is kept. While a gamepad has captured the field, B or Backspace restores the value from before the capture, and A or Enter keeps the adjusted value. Typed text that is not a number reverts without calling `onValueChanged`.
+Pressing Escape, or disabling the field, cancels a typed edit without calling `onValueChanged`, so a value changed elsewhere during the edit is kept. Up and Down steps while typing call `onValueChanged` as they happen, so Escape keeps them and drops only text typed since the last step. While a gamepad has captured the field, B or Backspace restores the value from before the capture, and A or Enter keeps the adjusted value. Typed text that is not a number reverts without calling `onValueChanged`.
 
 ### Scrubbing
 
@@ -59,4 +59,4 @@ React.createElement(InputSlider, {
 
 ### Keyboard and gamepad
 
-Keyboard users type first: pressing Enter on a selected field starts typing. Gamepad users adjust first: pressing A captures the field, Left/Right adjust it, A commits, and B restores the starting value.
+Keyboard users type first: pressing Enter on a selected field starts typing. While typing, Up and Down step the value by `step`, starting from the typed number and clamped to `range`, and Left and Right move the caret. Gamepad users adjust first: pressing A captures the field, Left/Right adjust it, A commits, and B restores the starting value. On an idle or selected field, arrows and the D-pad navigate.

@@ -4,7 +4,7 @@ category: Display
 
 ## Overview
 
-[[Snackbar]] is an interactive user interface element incorporating multiple components such as:
+[[Snackbar_DEPRECATED]] is an interactive user interface element incorporating multiple components such as:
 
 - Text (Title)
 - Icon (Optional)
@@ -17,12 +17,12 @@ If any of the optional fields are not provided then the corresponding components
 
 ## Usage
 
-[[Snackbar]] will automatically change its layout and resize accordingly based on the props provided.
+[[Snackbar_DEPRECATED]] will automatically change its layout and resize accordingly based on the props provided.
 
-The action should be provided as an object conforming to the SnackbarAction type:
+The action should be provided as an object conforming to the SnackbarAction_DEPRECATED type:
 
 ```luau
-type SnackbarAction = {
+type SnackbarAction_DEPRECATED = {
 	onActivated: () -> nil,
 	text: string,
 }
@@ -39,9 +39,9 @@ type Icon = {
 
 ```luau
 local Foundation = require(Packages.Foundation)
-local Snackbar = Foundation.Snackbar
+local Snackbar_DEPRECATED = Foundation.Snackbar_DEPRECATED
 
-return React.createElement(Snackbar, {
+return React.createElement(Snackbar_DEPRECATED, {
 	title = "this is a snackbar!",
 	icon = "simplified-diamond",
 	action = {

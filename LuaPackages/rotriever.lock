@@ -108,10 +108,10 @@ dependencies = [
     "EmojiList EmojiList 1.0.0 registry",
     "FitFrame RoactFitComponents 2.1.1 registry",
     "FocusBehaviors FocusBehaviors 2.2.0 registry",
-    "Foundation Foundation 1.124.0 registry",
+    "Foundation Foundation 1.128.0 registry",
     "FoundationCloudAssets FoundationCloudAssets 0.6.0 registry",
-    "FoundationImages FoundationImages 2.6.0 registry",
-    "FoundationTestingLibrary FoundationTestingLibrary 0.1.5 registry",
+    "FoundationImages FoundationImages 2.7.0 registry",
+    "FoundationTestingLibrary FoundationTestingLibrary 0.2.0 registry",
     "GraphQL GraphQL 15.6.3 registry",
     "Graphing Graphing 0.12.0 registry",
     "GraphqlToolsUtils Utils 0.3.2 registry",
@@ -157,6 +157,7 @@ dependencies = [
     "ReactTestingUtils ReactTestingUtils 1.3.1 registry",
     "ReactUtils ReactUtils 1.13.1 registry",
     "RecordPlayback RecordPlayback 0.1.1 registry",
+    "RecycledInlineLayout RecycledInlineLayout 0.1.0 registry",
     "RegExp <patched> RegExp 0.3.0 registry",
     "Resources Resources 0.6.0 registry",
     "Result lua-result 0.1.0 registry",
@@ -174,7 +175,7 @@ dependencies = [
     "RoduxPresence RoduxPresence 3.2.3 registry",
     "RoduxUsers RoduxUsers 1.6.0 registry",
     "Scheduler Scheduler 17.3.13 registry",
-    "ServiceContractsProto ServiceContractsProto 1.0.3560+20261112 registry",
+    "ServiceContractsProto ServiceContractsProto 1.0.3715+20261119 registry",
     "Signal Signal 1.0.0 registry",
     "Signals Signals 0.6.0 registry",
     "SignalsExperimental SignalsExperimental 0.6.0 registry",
@@ -183,8 +184,7 @@ dependencies = [
     "TagUtils TagUtils 0.1.0 registry",
     "Thumbnailing Thumbnailing 0.6.5 registry",
     "UGCValidation UGCValidation 1.22.9 registry",
-    "UIBlox UIBlox 0.2.297 registry",
-    "UltimateList ultimate-list 0.3.3-roblox.1 registry",
+    "UIBlox UIBlox 0.2.300 registry",
     "UrlBuilder UrlBuilder 1.2.25 registry",
     "UsageTracker UsageTracker 0.1.1 registry",
     "Util <patched> Util 1.17.5 registry",
@@ -318,17 +318,17 @@ source = "registry"
 
 [[package]]
 name = "Foundation"
-version = "1.124.0"
+version = "1.128.0"
 source = "registry"
 dependencies = [
     "BuilderIcons BuilderIcons 0.1.45 registry",
     "Dash <patched> Dash 3.3.1 registry",
-    "FoundationCloudAssets FoundationCloudAssets 0.4.4 registry",
-    "FoundationImages FoundationImages 2.6.0 registry",
+    "FoundationCloudAssets FoundationCloudAssets 0.7.0 registry",
+    "FoundationImages FoundationImages 2.7.0 registry",
     "Lumberyak lumberyak 0.1.1 registry",
     "Motion Motion 0.1.0 registry",
     "Otter Otter 1.3.7 registry",
-    "RbxDesignFoundations RbxDesignFoundations 6.1.1 registry",
+    "RbxDesignFoundations RbxDesignFoundations 6.4.0 registry",
     "React <patched> React 17.3.13 registry",
     "ReactIs ReactIs 17.3.13 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
@@ -342,17 +342,17 @@ dependencies = [
 
 [[package]]
 name = "FoundationCloudAssets"
-version = "0.4.4"
-source = "registry"
-
-[[package]]
-name = "FoundationCloudAssets"
 version = "0.6.0"
 source = "registry"
 
 [[package]]
+name = "FoundationCloudAssets"
+version = "0.7.0"
+source = "registry"
+
+[[package]]
 name = "FoundationImages"
-version = "2.6.0"
+version = "2.7.0"
 source = "registry"
 dependencies = [
     "BuilderIcons BuilderIcons 0.1.45 registry",
@@ -361,14 +361,14 @@ dependencies = [
 
 [[package]]
 name = "FoundationTestingLibrary"
-version = "0.1.5"
+version = "0.2.0"
 source = "registry"
 dependencies = [
     "BuilderIcons BuilderIcons 0.1.45 registry",
     "Dash <patched> Dash 3.3.1 registry",
     "DomTestingLibrary DomTestingLibrary 8.15.0 registry",
-    "Foundation Foundation 1.124.0 registry",
-    "FoundationImages FoundationImages 2.6.0 registry",
+    "Foundation Foundation 1.128.0 registry",
+    "FoundationImages FoundationImages 2.7.0 registry",
     "JestGlobals JestGlobals 3.21.0 registry",
     "React <patched> React 17.3.13 registry",
     "ReactIs ReactIs 17.3.13 registry",
@@ -457,7 +457,7 @@ dependencies = [
     "Roact RoactCompat 17.3.13 registry",
     "RoactRodux RoactRodux 0.5.1 registry",
     "Rodux <patched> Rodux 3.3.0 registry",
-    "UIBlox UIBlox 0.2.297 registry",
+    "UIBlox UIBlox 0.2.300 registry",
     "t t 1.2.6 registry",
 ]
 
@@ -467,7 +467,7 @@ version = "0.0.11"
 source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.124.0 registry",
+    "Foundation Foundation 1.128.0 registry",
     "MarkdownCore MarkdownCore 0.0.11 registry",
     "React <patched> React 17.3.13 registry",
     "ReactIs ReactIs 17.3.13 registry",
@@ -1084,7 +1084,7 @@ source = "registry"
 dependencies = [
     "CommonMark CommonMark 0.1.1 registry",
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.124.0 registry",
+    "Foundation Foundation 1.128.0 registry",
     "InlineLayout InlineLayout 0.0.11 registry",
     "MarkdownCore MarkdownCore 0.0.11 registry",
     "React <patched> React 17.3.13 registry",
@@ -1098,7 +1098,7 @@ version = "0.0.11"
 source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.124.0 registry",
+    "Foundation Foundation 1.128.0 registry",
     "React <patched> React 17.3.13 registry",
     "ReactIs ReactIs 17.3.13 registry",
     "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
@@ -1134,7 +1134,7 @@ dependencies = [
     "BuilderIcons BuilderIcons 0.1.45 registry",
     "Cryo Cryo 1.1.0 registry",
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.124.0 registry",
+    "Foundation Foundation 1.128.0 registry",
     "Promise Promise 3.5.2 registry",
     "React <patched> React 17.3.13 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
@@ -1151,7 +1151,7 @@ dependencies = [
     "BuilderIcons BuilderIcons 0.1.45 registry",
     "Cryo Cryo 1.1.0 registry",
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.124.0 registry",
+    "Foundation Foundation 1.128.0 registry",
     "MomentsCommon MomentsCommon 0.1.5 registry",
     "Promise Promise 3.5.2 registry",
     "React <patched> React 17.3.13 registry",
@@ -1365,12 +1365,7 @@ dependencies = ["t t 1.2.6 registry"]
 
 [[package]]
 name = "RbxDesignFoundations"
-version = "4.0.11"
-source = "registry"
-
-[[package]]
-name = "RbxDesignFoundations"
-version = "6.1.1"
+version = "6.4.0"
 source = "registry"
 
 [[package]]
@@ -1591,6 +1586,22 @@ dependencies = [
     "Promise Promise 3.5.2 registry",
     "RequestPipeline RequestPipeline 0.1.1 registry",
     "SharedUtils SharedUtils 0.1.1 registry",
+]
+
+[[package]]
+name = "RecycledInlineLayout"
+version = "0.1.0"
+source = "registry"
+dependencies = [
+    "Dash <patched> Dash 3.3.1 registry",
+    "Foundation Foundation 1.128.0 registry",
+    "MarkdownCore MarkdownCore 0.0.11 registry",
+    "React <patched> React 17.3.13 registry",
+    "ReactIs ReactIs 17.3.13 registry",
+    "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
+    "Signals Signals 0.6.0 registry",
+    "SignalsReact SignalsReact 0.6.0 registry",
+    "ViewRecyclerReact ViewRecyclerReact 0.8.4 registry",
 ]
 
 [[package]]
@@ -1858,7 +1869,7 @@ dependencies = [
 
 [[package]]
 name = "ServiceContractsProto"
-version = "1.0.3560+20261112"
+version = "1.0.3715+20261119"
 source = "registry"
 
 [[package]]
@@ -1917,7 +1928,7 @@ version = "4.4.1"
 source = "registry"
 dependencies = [
     "Cryo Cryo 1.1.0 registry",
-    "Foundation Foundation 1.124.0 registry",
+    "Foundation Foundation 1.128.0 registry",
     "GenericPagination GenericPagination 0.1.1 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Lumberyak lumberyak 0.1.1 registry",
@@ -1931,7 +1942,7 @@ dependencies = [
     "RoduxFriends RoduxFriends 4.3.0 registry",
     "RoduxPresence RoduxPresence 3.2.3 registry",
     "Symbol lua-symbol 0.1.0 registry",
-    "UIBlox UIBlox 0.2.297 registry",
+    "UIBlox UIBlox 0.2.300 registry",
     "enumerate enumerate 1.1.0 registry",
     "llama llama 1.0.0 registry",
     "t t 1.2.6 registry",
@@ -2028,21 +2039,20 @@ dependencies = [
 
 [[package]]
 name = "UIBlox"
-version = "0.2.297"
+version = "0.2.300"
 source = "registry"
 dependencies = [
     "BuilderIcons BuilderIcons 0.1.45 registry",
     "Cryo Cryo 1.1.0 registry",
     "FitFrame RoactFitComponents 2.1.1 registry",
-    "Foundation Foundation 1.124.0 registry",
-    "FoundationImages FoundationImages 2.6.0 registry",
+    "Foundation Foundation 1.128.0 registry",
+    "FoundationImages FoundationImages 2.7.0 registry",
     "LuauPolyfill LuauPolyfill 1.2.3 registry",
     "Lumberyak lumberyak 0.1.1 registry",
     "Otter Otter 1.3.7 registry",
     "Promise Promise 3.5.2 registry",
-    "RbxDesignFoundations RbxDesignFoundations 6.1.1 registry",
+    "RbxDesignFoundations RbxDesignFoundations 6.4.0 registry",
     "RbxDesignFoundationsV1 RbxDesignFoundations 1.1.108 registry",
-    "RbxDesignFoundationsV4 RbxDesignFoundations 4.0.11 registry",
     "React <patched> React 17.3.13 registry",
     "ReactOtter ReactOtter 1.3.7 registry",
     "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
@@ -2197,9 +2207,3 @@ source = "registry"
 name = "tutils"
 version = "0.1.2"
 source = "registry"
-
-[[package]]
-name = "ultimate-list"
-version = "0.3.3-roblox.1"
-source = "registry"
-dependencies = ["React <patched> React 17.3.13 registry"]
