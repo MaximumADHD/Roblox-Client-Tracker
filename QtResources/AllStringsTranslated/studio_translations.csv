@@ -8430,6 +8430,14 @@ Studio.Toolbox.Subcategory.Genres,,,Genres,Genres
 Studio.Toolbox.Subcategory.Sfx,,,SFX,SFX
 Studio.Toolbox.Subcategory.DiscoverNewAudioToolostHits,,,New Too Lost Music,New Too Lost Music
 Studio.Toolbox.AssetConfig.AvatarItemDependencyCheckInProgress,,,Checking assets...,Checking assets...
+Studio.Toolbox.Subcategory.Plugins,,,Plugins,Plugins
+Studio.Toolbox.AssetConfig.FrontLabel,,,Front,Front
+Studio.Toolbox.AssetConfig.ThumbnailOrientationLabel,,,Thumbnail Orientation,Thumbnail Orientation
+Studio.Toolbox.AssetConfig.FrontRightLabel,,,Front Right,Front Right
+Studio.Toolbox.AssetConfig.FrontLeftLabel,,,Front Left,Front Left
+Studio.Toolbox.AssetConfig.BackLeftLabel,,,Back Left,Back Left
+Studio.Toolbox.AssetConfig.BackRightLabel,,,Back Right,Back Right
+Studio.Toolbox.AssetConfig.BackLabel,,,Back,Back
 Studio.Common.Action.Apply,,,Apply,Apply
 Studio.Common.Action.Back,,,Back,Back
 Studio.Common.Action.Cancel,,,Cancel,Cancel
@@ -8529,6 +8537,8 @@ Studio.Common.Action.DynamicHeadQA,,,Dynamic Head QA,Dynamic Head QA
 Studio.Common.Action.ManageSettings,,,Manage settings,Manage settings
 Studio.Common.Action.ViewDetails,,,View details,View details
 Studio.Common.ViewDocs,,,View docs,View docs
+Studio.Common.Action.TryAgain,,,Try again,Try again
+Studio.Common.Action.Add,,,Add,Add
 Studio.TerrainToolsV2.Action.Apply,,,Apply,Apply
 Studio.TerrainToolsV2.Action.Back,,,Back,Back
 Studio.TerrainToolsV2.Action.Cancel,,,Cancel,Cancel
@@ -9938,6 +9948,8 @@ Studio.AssetManager.ContextMenu.CloseDetails,,,Close Details,Close Details
 Studio.AssetManager.Filters.NoResults,,,No results,No results
 Studio.AssetManager.Filters.SearchAllPlaceholder,,,Search all...,Search all...
 Studio.AssetManager.AssetPermission.AccessAndSharing,,,Access & Sharing,Access & Sharing
+Studio.AssetManager.Publish.ErrorTitle,,,Some assets can't be published,Some assets can't be published
+Studio.AssetManager.Publish.ErrorDescription,,,Remove the assets with issues from your selection. Then try again.,Remove the assets with issues from your selection. Then try again.
 Studio.EventEmulator.Plugin.Name,,,EventEmulator,EventEmulator
 Studio.EventEmulator.Plugin.Toolbar,,,Event Emulator,Event Emulator
 Studio.EventEmulator.Plugin.Button,,,Toggle,Toggle
@@ -11802,6 +11814,7 @@ Studio.Auth.AuthDialog.InvalidWebView2,,,WebView2 installation required to load 
 Studio.Auth.Logout.LoggingOutTitle,,,Logging out,Logging out
 Studio.Auth.Logout.ClosingOtherWindowsDescription,,,"Closing your other Studio windows. If a window asks to save changes, respond there to continue.","Closing your other Studio windows. If a window asks to save changes, respond there to continue."
 Studio.Auth.AuthDialog.ViewSetupGuide,,,View setup guide,View setup guide
+Studio.Auth.AuthDialog.TryBrowserAgain,,,Try browser again,Try browser again
 Studio.NestedPackagePublisher.Plugin.Name,,,NestedPackagePublisher,NestedPackagePublisher
 Studio.NestedPackagePublisher.Plugin.Toolbar,,,NestedPackagePublisher,NestedPackagePublisher
 Studio.NestedPackagePublisher.Plugin.Button,,,Toggle,Toggle
@@ -12234,6 +12247,7 @@ Studio.RobloxPropertiesWidget.SelectCurrent,,,Select current,Select current
 Studio.RobloxPropertiesWidget.SelectIncoming,,,Select incoming,Select incoming
 Studio.RobloxPropertiesWidget.Category.RewardedVideo,,,Rewarded Video,Rewarded Video
 Studio.RobloxPropertiesWidget.LoadStringEnabledWarning,,,Activating the LoadStringEnabled property might make your game vulnerable to exploits. Are you sure you want to enable this?,Activating the LoadStringEnabled property might make your game vulnerable to exploits. Are you sure you want to enable this?
+Studio.RobloxPropertiesWidget.Category.AmbientOcclusion,,,Ambient Occlusion,Ambient Occlusion
 Studio.DynamicHeadExportTool.Plugin.Name,,,DynamicHeadExportTool,DynamicHeadExportTool
 Studio.DynamicHeadExportTool.Plugin.Toolbar,,,DynamicHeadExportTool,DynamicHeadExportTool
 Studio.DynamicHeadExportTool.Plugin.Button,,,Toggle,Toggle
@@ -14036,6 +14050,10 @@ Studio.Ribbon.Plugin.RenameTeamTest_Failed,,,Couldn't rename this Team Test. Try
 Studio.Ribbon.Plugin.TeamTestParticipants,,,Participants,Participants
 Studio.Ribbon.Plugin.TeamTestOccupancy,,,{players}/{capacity},{players}/{capacity}
 Studio.Ribbon.Plugin.TeamTestDetail,,,{occupancy} · {runtime},{occupancy} · {runtime}
+Studio.Ribbon.Plugin.TeamTestJoin,,,Join,Join
+Studio.Ribbon.Plugin.RenameTeamTest_NameLabel,,,Name,Name
+Studio.Ribbon.Plugin.RenameTeamTest_Save,,,Save,Save
+Studio.Ribbon.Plugin.RenameTeamTest_Cancel,,,Cancel,Cancel
 Studio.VisualizationModes.Plugin.Name,,,Visualization Modes,Visualization Modes
 Studio.VisualizationModes.Plugin.Text,,,Hello World,Hello World
 Studio.VisualizationModes.Plugin.Button,,,Visualization Modes,Visualization Modes
@@ -14321,6 +14339,18 @@ Studio.FileSync.Status.LocalChanges.SubText,,,"To resolve, import your local cha
 Studio.FileSync.Status.StudioChanges.SubText,,,"To resolve, export changes from Studio","To resolve, export changes from Studio"
 Studio.FileSync.Status.BothChanges.MainText,,,Studio and Local Files Have Changes,Studio and Local Files Have Changes
 Studio.FileSync.Status.BothChanges.SubText,,,"To resolve, export or import your changes. Data loss may occur.","To resolve, export or import your changes. Data loss may occur."
+Studio.FileSync.InternalSync.SaveFailedTitle,,,Couldn't save file,Couldn't save file
+Studio.FileSync.InternalSync.SaveFailedDescription,,,An unknown error occurred while saving this file: %1,An unknown error occurred while saving this file: %1
+Studio.FileSync.InternalSync.OverwriteReadOnlyTitle,,,Overwrite read-only file?,Overwrite read-only file?
+Studio.FileSync.InternalSync.StartFailedRetryDescription,,,Do you want to retry?,Do you want to retry?
+Studio.FileSync.InternalSync.FilePathNotFoundTitle,,,File path doesn't exist,File path doesn't exist
+Studio.FileSync.InternalSync.TargetNotEmptyTitle,,,Target isn't empty,Target isn't empty
+Studio.FileSync.InternalSync.TargetInvalidTitle,,,Target is invalid,Target is invalid
+Studio.FileSync.InternalSync.ClearTargetFailedTitle,,,Couldn't clear the target,Couldn't clear the target
+Studio.FileSync.InternalSync.TargetManagedElsewhereDescription,,,An object under the target is managed by another FileSyncItem. Deleting it will delete the file it syncs to. Do you want to retry?,An object under the target is managed by another FileSyncItem. Deleting it will delete the file it syncs to. Do you want to retry?
+Studio.FileSync.InternalSync.PathsOverlapTitle,,,Two FileSyncItems overlap,Two FileSyncItems overlap
+Studio.FileSync.InternalSync.ContentDiffersTitle,,,File system path and target folder have different content,File system path and target folder have different content
+Studio.FileSync.InternalSync.ContentDiffersDescription,,,"Add the files to the target, or delete the target's content and replace it from the file system?","Add the files to the target, or delete the target's content and replace it from the file system?"
 Studio.AttenuationCurveEditor.Plugin.Text,,,Example Text!,Example Text!
 Studio.AttenuationCurveEditor.Plugin.Name,,,Attenuation Curve Editor,Attenuation Curve Editor
 Studio.AttenuationCurveEditor.Control.Delete,,,Delete,Delete
@@ -14947,6 +14977,8 @@ Studio.StartPage.Plugin.GroupSelector.Sort.Priority,,,Priority,Priority
 Studio.StartPage.Plugin.CreateGroup,,,Create Group,Create Group
 Studio.StartPage.ChannelSwitcher.Label,,,Channel:,Channel:
 Studio.StartPage.ChannelSwitcher.Default,,,Default ({channel}),Default ({channel})
+Studio.StartPage.Plugin.PageMenu.Show,,,Show,Show
+Studio.StartPage.Plugin.PageMenu.Hub,,,Hub,Hub
 Studio.ConstraintTool.Plugin.Name,,,Attachment Tool,Attachment Tool
 Studio.ConstraintTool.Plugin.Toolbar,,,Attachment Tool,Attachment Tool
 Studio.ConstraintTool.Plugin.Button,,,Create,Create
@@ -15676,6 +15708,7 @@ Studio.Assistant.ThreadsMenu.Build,,,Synced chat,Synced chat
 Studio.Assistant.ThreadsMenu.Other,,,Chat history,Chat history
 Studio.Assistant.MessageActions.TooltipCopy,,,Copy,Copy
 Studio.Assistant.MessageActions.CopyText,,,Copy text,Copy text
+Studio.Assistant.AnimationGen.EditInAssistant,,,Edit in Assistant,Edit in Assistant
 Studio.Assistant.Skills.ImportParseError,,,This file isn't a valid skill. It must start with frontmatter containing a name and description.,This file isn't a valid skill. It must start with frontmatter containing a name and description.
 Studio.Assistant.Skills.ImportEmptyBody,,,The file has no skill content below the frontmatter.,The file has no skill content below the frontmatter.
 Studio.Assistant.Skills.ImportReadFailed,,,Couldn't read that file. It may be too large.,Couldn't read that file. It may be too large.
@@ -15912,8 +15945,10 @@ Studio.Assistant.McpSettings.StatusTitleConnected,,,MCP · {count:int},MCP · {c
 Studio.Assistant.McpSettings.StatusTooltipConnected,,,{count:int} client(s) connected.,{count:int} client(s) connected.
 Studio.Assistant.McpSettings.StatusTitleError,,,MCP Error,MCP Error
 Studio.Assistant.McpSettings.StatusTooltipError,,,Unable to connect. Try restarting MCP,Unable to connect. Try restarting MCP
+Studio.Assistant.AnimationGen.AnimationClipRequired,,,An animation clip is required for upscaling,An animation clip is required for upscaling
 Studio.Assistant.Permissions.FilterPlaceholder,,,Filter,Filter
 Studio.Assistant.Permissions.FilterNoResults,,,"No permissions match ""{query}""","No permissions match ""{query}"""
+Studio.Assistant.InputArea.DescribeAnIdea,,,Describe an idea,Describe an idea
 Studio.PropertiesPlugin.Plugin.Button,,,Properties Plugin,Properties Plugin
 Studio.PropertiesPlugin.Plugin.Name,,,PropertiesPlugin,PropertiesPlugin
 Studio.PropertiesPlugin.Plugin.Description,,,A template for all your studio plugin needs!,A template for all your studio plugin needs!
@@ -16206,7 +16241,7 @@ Studio.AvatarSettings.ShortTitle,,,Settings,Settings
 Studio.AvatarSettings.MovementSettings.DefaultAbilitiesSection,,,Abilities,Abilities
 Studio.AvatarSettings.MovementSettings.AbilitiesSectionLegacyHumanoidButtonText,,,Legacy Humanoid,Legacy Humanoid
 Studio.AvatarSettings.MovementSettings.AbilitiesSectionLuaCharControllerButtonText,,,Character Controller Library,Character Controller Library
-Studio.AvatarSettings.MovementSettings.AbilitiesSectionControllerModeLegacySubText,,,Use the legacy Humanoid for movement.,Use the legacy Humanoid for movement.
+Studio.AvatarSettings.MovementSettings.AbilitiesSectionControllerModeLegacySubText,,,Use the legacy Humanoid for movement,Use the legacy Humanoid for movement
 Studio.AvatarSettings.MovementSettings.AbilitiesSectionControllerModeLuaSubText,,,Choose abilities you turn on at runtime,Choose abilities you turn on at runtime
 Studio.AvatarSettings.MovementSettings.DefaultAbilitiesSectionEnableRunning,,,Running,Running
 Studio.AvatarSettings.MovementSettings.DefaultAbilitiesSectionEnableJumping,,,Jumping,Jumping
@@ -16266,6 +16301,8 @@ Studio.AvatarSettings.General.InputOutOfRange,,,Must be {min}-{max},Must be {min
 Studio.AvatarSettings.Publish.SaveChangesOutOfRangeTooltip,,,Fix out-of-range Custom Build settings to save,Fix out-of-range Custom Build settings to save
 Studio.AvatarSettings.AccessoriesSettings.AccessoryBehaviorsSectionSpawnEffects,,,Enable Spawn Effects,Enable Spawn Effects
 Studio.AvatarSettings.MovementSettings.ConsistentGameplayOffWarning,,,"Consistent Gameplay recent updates are temporarily turned off, so this setting is saved but not applied in play.","Consistent Gameplay recent updates are temporarily turned off, so this setting is saved but not applied in play."
+Studio.AvatarSettings.InfoText.AssetIdSwappedToHeadId,,,Using the head ID from this bundle,Using the head ID from this bundle
+Studio.AvatarSettings.InfoText.AssetIdSwappedToAnimationId,,,Using the Animation ID inside this asset,Using the Animation ID inside this asset
 Studio.ExplorerLibrary.HistoryDropdown.TitleText,,,History,History
 Studio.ExplorerLibrary.SearchBar.PlaceholderText,,,Search,Search
 Studio.ExplorerLibrary.SearchBrowser.ResultCountSingular,,,1 match,1 match
@@ -16713,10 +16750,14 @@ Studio.BetaFeatures.UIParticlesTitle,,,UI Particles,UI Particles
 Studio.BetaFeatures.UIParticlesDescription,,,"Enables the ParticleEmitter2D instance, which emits particles from GUI objects.","Enables the ParticleEmitter2D instance, which emits particles from GUI objects."
 Studio.BetaFeatures.DeviceSimulatorPerformanceTitle,,,Performance Simulator,Performance Simulator
 Studio.BetaFeatures.DeviceSimulatorPerformanceDescription,,,Simulate a device's graphics quality and memory in the Device Simulator while you build and playtest.,Simulate a device's graphics quality and memory in the Device Simulator while you build and playtest.
+Studio.BetaFeatures.LuauModularityTitle,,,Luau Exports and Cyclic Requires,Luau Exports and Cyclic Requires
+Studio.BetaFeatures.LuauModularityDescription,,,Enables Luau scripting support for exporting values from modules and for cyclic requires between modules,Enables Luau scripting support for exporting values from modules and for cyclic requires between modules
 Studio.BetaFeatures.AsyncOBJExport,,,OBJ Export Revamp,OBJ Export Revamp
 Studio.BetaFeatures.AsyncOBJExportDescription,,,"Enable a revamped version of OBJ Export. Features async exporting, performance and stability improvements, and more settings.","Enable a revamped version of OBJ Export. Features async exporting, performance and stability improvements, and more settings."
 Studio.BetaFeatures.TeamTestRemoteOutputDescription,,,"See other participants' output via the Context Menu of the Output window during Team Test, and read their logs from scripts with LogService:GetLogHistoryAsync. Participants need this beta enabled too.","See other participants' output via the Context Menu of the Output window during Team Test, and read their logs from scripts with LogService:GetLogHistoryAsync. Participants need this beta enabled too."
 Studio.BetaFeatures.TeamTestRemoteOutputTitle,,,Team Test Client Logs,Team Test Client Logs
+Studio.BetaFeatures.AnimatedImagesTitle,,,AnimatedImage,AnimatedImage
+Studio.BetaFeatures.AnimatedImagesDescription,,,"Import .ase, .gif, spritesheets, and image series as AnimatedImages, and configure clips at run-time with the new AnimationPlayer API.","Import .ase, .gif, spritesheets, and image series as AnimatedImages, and configure clips at run-time with the new AnimationPlayer API."
 Studio.Warnings.TextChatServiceMigration,,,Your experience has been auto-migrated and will now use TextChatService at runtime.,Your experience has been auto-migrated and will now use TextChatService at runtime.
 Studio.LegacyChatDeprecation.General.Body,,,"Please migrate to TextChatService by setting TextChatService.ChatVersion to TextChatService to ensure compatibility when Legacy is removed. If you are experiencing issues, please click “Learn More” to access documentation.","Please migrate to TextChatService by setting TextChatService.ChatVersion to TextChatService to ensure compatibility when Legacy is removed. If you are experiencing issues, please click “Learn More” to access documentation."
 Studio.LegacyChatDeprecation.Label.Title,,,This project uses the Legacy Chat system,This project uses the Legacy Chat system
@@ -17575,6 +17616,15 @@ Studio.PublishPlace.Description.AvatarRules,,,"This place's avatar settings are 
 Studio.PublishPlace.Button.UpdateExperienceAvatarRules,,,Replace experience settings,Replace experience settings
 Studio.PublishPlace.Button.KeepPlaceAvatarRules,,,Keep for place only,Keep for place only
 Studio.PublishPlace.Button.UseExperienceAvatarRules,,,Use experience settings,Use experience settings
+Studio.PublishPlace.Toast.ProcessingPlace,,,Processing place...,Processing place...
+Studio.PublishPlace.Toast.PlacePublished,,,"""%1"" was published to Roblox.","""%1"" was published to Roblox."
+Studio.PublishPlace.Toast.PlacePublishedWithIssuesSingular,,,"""%1"" was published to Roblox. %2 asset has issues.","""%1"" was published to Roblox. %2 asset has issues."
+Studio.PublishPlace.Toast.PlacePublishedWithIssuesPlural,,,"""%1"" was published to Roblox. %2 assets have issues.","""%1"" was published to Roblox. %2 assets have issues."
+Studio.PublishPlace.Toast.AssetHasIssuesSingular,,,"%1 asset in ""%2"" has issues.","%1 asset in ""%2"" has issues."
+Studio.PublishPlace.Toast.AssetHasIssuesPlural,,,"%1 assets in ""%2"" have issues.","%1 assets in ""%2"" have issues."
+Studio.PublishPlace.Toast.ViewIssues,,,View issues,View issues
+Studio.PublishPlace.Toast.ExperienceFallback,,,Experience,Experience
+Studio.PublishPlace.Message.PlacePublishedWithIssues,,,"→ View issues from publishing ""%1""","→ View issues from publishing ""%1"""
 Studio.ReactDevTools.Plugin.Name,,,React DevTools,React DevTools
 Studio.ReactDevTools.Plugin.Description,,,Use React DevTools to debug and profile your React Luau applications.,Use React DevTools to debug and profile your React Luau applications.
 Studio.ReactDevTools.Plugin.Button,,,DevTools,DevTools
@@ -17599,6 +17649,9 @@ Studio.PlaceManagement.OpenPlaceFailurePlaceId,,,Place ID: %1,Place ID: %1
 Studio.PlaceManagement.OpenPlaceFailurePlaceName,,,Place name: %1,Place name: %1
 Studio.PlaceManagement.OpenPlaceFailureReportToForum,,,"If you continue to encounter this error, please report it on the Developer Forum.","If you continue to encounter this error, please report it on the Developer Forum."
 Studio.PlaceManagement.ReportOnForum,,,Report on forum,Report on forum
+Studio.PlaceManagement.QuitWhileSyncingTitle,,,Are you sure you want to quit Roblox Studio?,Are you sure you want to quit Roblox Studio?
+Studio.PlaceManagement.DataSyncProgressHeading,,,Data sync progress,Data sync progress
+Studio.PlaceManagement.TerrainSyncProgressHeading,,,Terrain sync progress,Terrain sync progress
 Studio.AdaptiveAnimationSupport.Animation.Run,,,Run,Run
 Studio.AdaptiveAnimationSupport.Animation.Walk,,,Walk,Walk
 Studio.AdaptiveAnimationSupport.Animation.Wave,,,Wave,Wave
@@ -17682,6 +17735,8 @@ Studio.TeamCreate.SafetyEvictDialog.OwnerFurtherActionDescription,,,People in di
 Studio.TeamCreate.SafetyEvictDialog.VerifyButton,,,Continue,Continue
 Studio.TeamCreate.SafetyEvictDialog.VerifyYourAge,,,Verify your age,Verify your age
 Studio.TeamCreate.SafetyEvictDialog.VerifyYourAgeDescription,,,"To continue collaborating in Studio with other users, you need to verify your age.","To continue collaborating in Studio with other users, you need to verify your age."
+Studio.TeamCreate.TurnOffDialog.SaveFailedTitle,,,Save failed,Save failed
+Studio.TeamCreate.TurnOffDialog.SaveFailedDescription,,,Turning off Team Create may result in loss of work. Are you sure?,Turning off Team Create may result in loss of work. Are you sure?
 Studio.AnimationGraphEditor.Plugin.Button,,,Animation Graph Editor,Animation Graph Editor
 Studio.AnimationGraphEditor.Plugin.Name,,,Animation Graph Editor,Animation Graph Editor
 Studio.AnimationGraphEditor.Plugin.Description,,,A template for all your studio plugin needs!,A template for all your studio plugin needs!
@@ -17849,8 +17904,19 @@ Studio.DialogPlugin.Dependencies.AssetId,,,Asset ID,Asset ID
 Studio.DialogPlugin.Dependencies.AssetType,,,Asset type,Asset type
 Studio.DialogPlugin.Dependencies.Unknown,,,Unknown,Unknown
 Studio.DialogPlugin.Dependencies.CopyAssetIds,,,Copy asset IDs,Copy asset IDs
-Studio.DialogPlugin.Dependencies.PlaceIssuesTip,,,"Tip: Copy the IDs, then ask Assistant to find each asset in Explorer.","Tip: Copy the IDs, then ask Assistant to find each asset in Explorer."
+Studio.DialogPlugin.Dependencies.PlaceIssuesTip,,,"Tip: Copy the table, then ask Assistant to find each asset in Explorer.","Tip: Copy the table, then ask Assistant to find each asset in Explorer."
 Studio.DialogPlugin.Dependencies.PlaceIssuesPartialDescription,,,Your game won't load these assets until you fix the issues. More assets than could be shown are broken. Start by fixing these and re-publishing.,Your game won't load these assets until you fix the issues. More assets than could be shown are broken. Start by fixing these and re-publishing.
+Studio.DialogPlugin.Dependencies.CopyTable,,,Copy Table,Copy Table
+Studio.DialogPlugin.Dependencies.IssuePermission,,,Permission,Permission
+Studio.DialogPlugin.Dependencies.IssueModeration,,,Moderation,Moderation
+Studio.DialogPlugin.Dependencies.IssueNotFound,,,Not Found,Not Found
+Studio.DialogPlugin.Dependencies.IssueStoreIneligible,,,Store Ineligible,Store Ineligible
+Studio.DialogPlugin.Dependencies.IssueRetryable,,,Retryable,Retryable
+Studio.DialogPlugin.Dependencies.Issue,,,Issue,Issue
+Studio.DialogPlugin.Dependencies.PlaceIssuesTitleSingular,,,Fix issues in {count:int} asset,Fix issues in {count:int} asset
+Studio.DialogPlugin.Dependencies.PlaceIssuesTitlePlural,,,Fix issues in {count:int} assets,Fix issues in {count:int} assets
+Studio.DialogPlugin.Dependencies.IssueModerationRejected,,,Moderated,Moderated
+Studio.DialogPlugin.Dependencies.IssueModerationPending,,,Pending Moderation,Pending Moderation
 Studio.IndividuallyRoundedCorners.CornerRadiusWarning,,,Overridden by some or all Individual Corners,Overridden by some or all Individual Corners
 Studio.Platform.YouHaveBeenKicked1,,,"You have been kicked by this experience or its moderators. Moderation message: 
 
@@ -18101,6 +18167,8 @@ Studio.DeviceSimulator.Performance.TierNotOffered2,,,"Performance Simulator: ""%
 Studio.DeviceSimulator.Performance.MemoryNotSimulated1,,,"Performance Simulator: Memory simulation isn't available for ""%1"" because its platform isn't supported. Graphics simulation still applies.","Performance Simulator: Memory simulation isn't available for ""%1"" because its platform isn't supported. Graphics simulation still applies."
 Studio.DeviceSimulator.Performance.TierNotOffered3,,,"Performance Simulator: %1 of RAM isn't available on ""%2"", so Memory is now set to %3 based on the selected device.","Performance Simulator: %1 of RAM isn't available on ""%2"", so Memory is now set to %3 based on the selected device."
 Studio.DeviceSimulator.Performance.Automatic,,,Performance Simulator: Automatic quality is a balanced level in Edit mode and adapts to your frame rate in a playtest.,Performance Simulator: Automatic quality is a balanced level in Edit mode and adapts to your frame rate in a playtest.
+Studio.DeviceSimulator.PerformanceControl.EditQuality,,,Edit quality,Edit quality
+Studio.DeviceSimulator.PerformanceControl.PlayQuality,,,Play quality,Play quality
 Studio.SurfaceAppearancePropertyItem.SurfaceSlot.All,,,All,All
 Studio.SurfaceAppearancePropertyItem.SurfaceSlot.Invalid,,,"This SurfaceAppearance is assigned to a SurfaceSlot that does not exist on the parent MeshPart, so it will not be applied. Choose a SurfaceSlot from the list, or All.","This SurfaceAppearance is assigned to a SurfaceSlot that does not exist on the parent MeshPart, so it will not be applied. Choose a SurfaceSlot from the list, or All."
 Studio.CollectionDebugger.Plugin.Name,,,Collection Debugger,Collection Debugger
@@ -18151,8 +18219,26 @@ Studio.AnimatedImageImporter.FileDialog.Title,,,Create 2D Animation Clips,Create
 Studio.AnimatedImageImporter.FileDialog.AsepriteTitle,,,Aseprite,Aseprite
 Studio.AnimatedImageImporter.FileDialog.AsepriteDescription,,,Upload an Aseprite file to automatically create an AnimatedImage Instance.,Upload an Aseprite file to automatically create an AnimatedImage Instance.
 Studio.AnimatedImageImporter.FileDialog.SpritesheetOrImageSequenceDescription,,,Browse your local files for one or more images to use the Clip Creator.,Browse your local files for one or more images to use the Clip Creator.
-Studio.AnimatedImageImporter.Importer.ClipFPS,,,Clip FPS,Clip FPS
+Studio.AnimatedImageImporter.Importer.ClipFPS,,,Speed,Speed
 Studio.AnimatedImageImporter.Importer.ClipName,,,Clip name,Clip name
+Studio.AnimatedImageImporter.Common.CreateClips,,,Create clips,Create clips
+Studio.AnimatedImageImporter.Importer.Clip,,,Clip,Clip
+Studio.AnimatedImageImporter.Slicer.SheetArea,,,Sheet area,Sheet area
+Studio.AnimatedImageImporter.Slicer.SlicingOptions,,,Slicing options,Slicing options
+Studio.AnimatedImageImporter.Slicer.Title,,,Title,Title
+Studio.AnimatedImageImporter.Slicer.CellSize,,,Cell size,Cell size
+Studio.AnimatedImageImporter.Slicer.Offset,,,Offset,Offset
+Studio.AnimatedImageImporter.Common.Title,,,Title,Title
+Studio.AnimatedImageImporter.FileDialog.AnimatedImageFileTitle,,,Aseprite or GIF,Aseprite or GIF
+Studio.AnimatedImageImporter.FileDialog.AnimatedImageFileDescription,,,Upload an Aseprite or GIF file to automatically create an AnimatedImage instance.,Upload an Aseprite or GIF file to automatically create an AnimatedImage instance.
+Studio.AnimatedImageImporter.Importer.Frames,,,Frames,Frames
+Studio.AnimatedImageImporter.Common.CreateAnimation,,,Create AnimatedImage,Create AnimatedImage
+Studio.AnimatedImageImporter.Slicer.Reset,,,Reset,Reset
+Studio.AnimatedImageImporter.Slicer.ClipOptions,,,Clip options,Clip options
+Studio.AnimatedImageImporter.Shell.ClipCountSingular,,,{count:int} clip,{count:int} clip
+Studio.AnimatedImageImporter.Shell.ClipCountPlural,,,{count:int} clips,{count:int} clips
+Studio.AnimatedImageImporter.Shell.FrameCountSingular,,,{count:int} frame,{count:int} frame
+Studio.AnimatedImageImporter.Shell.FrameCountPlural,,,{count:int} frames,{count:int} frames
 Studio.MoveDragger.Plugin.Description,,,Move an Object,Move an Object
 Studio.RotateDragger.Plugin.Description,,,Rotate an Object,Rotate an Object
 Studio.ScaleDragger.Plugin.Description,,,Scale an Object,Scale an Object
@@ -18692,3 +18778,73 @@ Studio.ConnectionIndicator.Popup.PlaceUploadFailingMessage,,,Auto recovery backu
 Studio.ConnectionIndicator.Popup.PlaceUploadFailingTip,,,Check console for auto-recovery details.,Check console for auto-recovery details.
 Studio.ConnectionIndicator.Popup.LearnMore,,,Learn More,Learn More
 Studio.AnimationParametersItem.RejectedParameter,,,"The loaded animation asset does not accept this parameter or its value, so it will not be applied. Delete the parameter, or set a value the asset accepts.","The loaded animation asset does not accept this parameter or its value, so it will not be applied. Delete the parameter, or set a value the asset accepts."
+Studio.AssetTypes.AssetType.EmoteAnimation,,,Emote,Emote
+Studio.AssetTypes.AssetType.Image,,,Image,Image
+Studio.AssetTypes.AssetType.TShirt,,,T-Shirt,T-Shirt
+Studio.AssetTypes.AssetType.Audio,,,Audio,Audio
+Studio.AssetTypes.AssetType.Mesh,,,Mesh,Mesh
+Studio.AssetTypes.AssetType.Lua,,,Lua,Lua
+Studio.AssetTypes.AssetType.Hat,,,Hat,Hat
+Studio.AssetTypes.AssetType.Place,,,Place,Place
+Studio.AssetTypes.AssetType.FontFamily,,,Font,Font
+Studio.AssetTypes.AssetType.Model,,,Model,Model
+Studio.AssetTypes.AssetType.Shirt,,,Shirt,Shirt
+Studio.AssetTypes.AssetType.RunAnimation,,,Run Animation,Run Animation
+Studio.AssetTypes.AssetType.Pants,,,Pants,Pants
+Studio.AssetTypes.AssetType.Decal,,,Decal,Decal
+Studio.AssetTypes.AssetType.Head,,,Head,Head
+Studio.AssetTypes.AssetType.Face,,,Face,Face
+Studio.AssetTypes.AssetType.JacketAccessory,,,Jacket Accessory,Jacket Accessory
+Studio.AssetTypes.AssetType.Gear,,,Gear,Gear
+Studio.AssetTypes.AssetType.Badge,,,Badge,Badge
+Studio.AssetTypes.AssetType.Animation,,,Animation,Animation
+Studio.AssetTypes.AssetType.Torso,,,Torso,Torso
+Studio.AssetTypes.AssetType.RightArm,,,Right Arm,Right Arm
+Studio.AssetTypes.AssetType.LeftArm,,,Left Arm,Left Arm
+Studio.AssetTypes.AssetType.LeftLeg,,,Left Leg,Left Leg
+Studio.AssetTypes.AssetType.EyelashAccessory,,,Eyelash,Eyelash
+Studio.AssetTypes.AssetType.RightLeg,,,Right Leg,Right Leg
+Studio.AssetTypes.AssetType.Package,,,Package,Package
+Studio.AssetTypes.AssetType.GamePass,,,Game Pass,Game Pass
+Studio.AssetTypes.AssetType.Plugin,,,Plugin,Plugin
+Studio.AssetTypes.AssetType.MeshPart,,,MeshPart,MeshPart
+Studio.AssetTypes.AssetType.EyeMakeup,,,Eye Makeup,Eye Makeup
+Studio.AssetTypes.AssetType.HairAccessory,,,Hair,Hair
+Studio.AssetTypes.AssetType.FaceAccessory,,,Face Accessory,Face Accessory
+Studio.AssetTypes.AssetType.NeckAccessory,,,Neck Accessory,Neck Accessory
+Studio.AssetTypes.AssetType.ShoulderAccessory,,,Shoulder Accessory,Shoulder Accessory
+Studio.AssetTypes.AssetType.FrontAccessory,,,Front Accessory,Front Accessory
+Studio.AssetTypes.AssetType.BackAccessory,,,Back Accessory,Back Accessory
+Studio.AssetTypes.AssetType.WaistAccessory,,,Waist Accessory,Waist Accessory
+Studio.AssetTypes.AssetType.ClimbAnimation,,,Climb Animation,Climb Animation
+Studio.AssetTypes.AssetType.DeathAnimation,,,Death Animation,Death Animation
+Studio.AssetTypes.AssetType.FallAnimation,,,Fall Animation,Fall Animation
+Studio.AssetTypes.AssetType.IdleAnimation,,,Idle Animation,Idle Animation
+Studio.AssetTypes.AssetType.JumpAnimation,,,Jump Animation,Jump Animation
+Studio.AssetTypes.AssetType.SwimAnimation,,,Swim Animation,Swim Animation
+Studio.AssetTypes.AssetType.WalkAnimation,,,Walk Animation,Walk Animation
+Studio.AssetTypes.AssetType.PoseAnimation,,,Pose Animation,Pose Animation
+Studio.AssetTypes.AssetType.Video,,,Video,Video
+Studio.AssetTypes.AssetType.TShirtAccessory,,,T-Shirt Accessory,T-Shirt Accessory
+Studio.AssetTypes.AssetType.ShirtAccessory,,,Shirt Accessory,Shirt Accessory
+Studio.AssetTypes.AssetType.PantsAccessory,,,Pants Accessory,Pants Accessory
+Studio.AssetTypes.AssetType.SweaterAccessory,,,Sweater Accessory,Sweater Accessory
+Studio.AssetTypes.AssetType.ShortsAccessory,,,Shorts Accessory,Shorts Accessory
+Studio.AssetTypes.AssetType.LeftShoeAccessory,,,Left Shoe Accessory,Left Shoe Accessory
+Studio.AssetTypes.AssetType.RightShoeAccessory,,,Right Shoe Accessory,Right Shoe Accessory
+Studio.AssetTypes.AssetType.DressSkirtAccessory,,,Dress Skirt Accessory,Dress Skirt Accessory
+Studio.AssetTypes.AssetType.EyebrowAccessory,,,Eyebrow,Eyebrow
+Studio.AssetTypes.AssetType.MoodAnimation,,,Mood Animation,Mood Animation
+Studio.AssetTypes.AssetType.DynamicHead,,,Dynamic Head,Dynamic Head
+Studio.AssetTypes.AssetType.FaceMakeup,,,Face Makeup,Face Makeup
+Studio.AssetTypes.AssetType.LipMakeup,,,Lip Makeup,Lip Makeup
+Studio.AssetTypes.AssetType.TextDocument,,,Text,Text
+Studio.AssetTypes.AssetType.AnimatedImage,,,AnimatedImage,AnimatedImage
+Studio.InsertFromFile.InsertToolTitle,,,Insert Tool,Insert Tool
+Studio.InsertFromFile.InsertToolDescription,,,Put this Tool into the StarterPack?,Put this Tool into the StarterPack?
+Studio.TeamTestSessions.Names.TeamTestDefaultName,,,{name}'s Team Test,{name}'s Team Test
+Studio.TeamTestSessions.Names.TeamTestFallbackName,,,Team Test,Team Test
+Studio.TeamTestSessions.Plugin.TeamTestJoin,,,Join,Join
+Studio.TeamTestSessions.Plugin.RenameTeamTest_NameLabel,,,Name,Name
+Studio.TeamTestSessions.Plugin.RenameTeamTest_Save,,,Save,Save
+Studio.TeamTestSessions.Plugin.RenameTeamTest_Cancel,,,Cancel,Cancel
