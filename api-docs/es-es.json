@@ -7124,641 +7124,246 @@
     "code_sample": ""
   },
   "@roblox/globaltype/TestService": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado.",
+    "documentation": "Registra y ejecuta pruebas automatizadas escritas en Luau mientras pruebas tu experiencia.",
     "keys": {
-      "AutoRuns": "@roblox/globaltype/TestService.AutoRuns",
-      "Description": "@roblox/globaltype/TestService.Description",
-      "ErrorCount": "@roblox/globaltype/TestService.ErrorCount",
-      "ExecuteWithStudioRun": "@roblox/globaltype/TestService.ExecuteWithStudioRun",
-      "Is30FpsThrottleEnabled": "@roblox/globaltype/TestService.Is30FpsThrottleEnabled",
-      "IsPhysicsEnvironmentalThrottled": "@roblox/globaltype/TestService.IsPhysicsEnvironmentalThrottled",
-      "IsSleepAllowed": "@roblox/globaltype/TestService.IsSleepAllowed",
-      "NumberOfPlayers": "@roblox/globaltype/TestService.NumberOfPlayers",
-      "SimulateSecondsLag": "@roblox/globaltype/TestService.SimulateSecondsLag",
-      "TestCount": "@roblox/globaltype/TestService.TestCount",
-      "ThrottlePhysicsToRealtime": "@roblox/globaltype/TestService.ThrottlePhysicsToRealtime",
-      "Timeout": "@roblox/globaltype/TestService.Timeout",
-      "WarnCount": "@roblox/globaltype/TestService.WarnCount",
-      "Check": "@roblox/globaltype/TestService.Check",
-      "Checkpoint": "@roblox/globaltype/TestService.Checkpoint",
-      "Done": "@roblox/globaltype/TestService.Done",
-      "Error": "@roblox/globaltype/TestService.Error",
-      "Fail": "@roblox/globaltype/TestService.Fail",
-      "isFeatureEnabled": "@roblox/globaltype/TestService.isFeatureEnabled",
-      "Message": "@roblox/globaltype/TestService.Message",
-      "Require": "@roblox/globaltype/TestService.Require",
-      "Run": "@roblox/globaltype/TestService.Run",
-      "RunAsync": "@roblox/globaltype/TestService.RunAsync",
-      "ScopeTime": "@roblox/globaltype/TestService.ScopeTime",
-      "Warn": "@roblox/globaltype/TestService.Warn"
+      "Enabled": "@roblox/globaltype/TestService.Enabled",
+      "ListTests": "@roblox/globaltype/TestService.ListTests",
+      "RegisterSuite": "@roblox/globaltype/TestService.RegisterSuite",
+      "RegisterTest": "@roblox/globaltype/TestService.RegisterTest",
+      "ResetTestRegistry": "@roblox/globaltype/TestService.ResetTestRegistry",
+      "RunTestsAsync": "@roblox/globaltype/TestService.RunTestsAsync"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.AutoRuns": {
-    "documentation": "Si se establece en <code>true</code>, el juego comenzará a ejecutarse cuando se llame al método <code>TestService:RunAsync()</code> del servicio.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#AutoRuns",
+  "@roblox/globaltype/TestService.Enabled": {
+    "documentation": "Si se pueden registrar y ejecutar pruebas en la sesión actual.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Enabled",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.Description": {
-    "documentation": "Una descripción de la prueba que se está ejecutando.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Description",
-    "code_sample": ""
+  "@roblox/globaltype/TestService.ListTests/param/0": {
+    "documentation": "Registra y ejecuta pruebas automatizadas escritas en Luau mientras pruebas tu experiencia."
   },
-  "@roblox/globaltype/TestService.ErrorCount": {
-    "documentation": "Mide cuántos errores se han registrado en la sesión de prueba.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ErrorCount",
-    "code_sample": ""
+  "@roblox/globaltype/TestService.ListTests/return/0": {
+    "documentation": "Un array de objetos <code>TestCase</code> en el orden en que fueron registrados."
   },
-  "@roblox/globaltype/TestService.ExecuteWithStudioRun": {
-    "documentation": "Cuando se establece en <code>true</code>, <code>TestService</code> se ejecutará al usar la acción <strong>Ejecutar</strong> en Roblox Studio.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ExecuteWithStudioRun",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.Is30FpsThrottleEnabled": {
-    "documentation": "<strong>Deprecated:</strong> Esto ha sido desaprobado y renombrado directamente a <code>ThrottlePhysicsToRealtime</code> para reflejar mejor su uso práctico.<br>Establece si el motor de física debe ser limitado a 30 FPS mientras se ejecuta la prueba.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Is30FpsThrottleEnabled",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.IsPhysicsEnvironmentalThrottled": {
-    "documentation": "Establece si el entorno de física debe ser limitado mientras se ejecuta esta prueba.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#IsPhysicsEnvironmentalThrottled",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.IsSleepAllowed": {
-    "documentation": "Establece si se permitirá que los objetos de física se duerman mientras se ejecuta la simulación de prueba.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#IsSleepAllowed",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.NumberOfPlayers": {
-    "documentation": "El número de jugadores esperados en esta prueba, si los hay.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#NumberOfPlayers",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.SimulateSecondsLag": {
-    "documentation": "Establece una cantidad específica de latencia adicional experimentada por los jugadores durante la sesión de prueba.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#SimulateSecondsLag",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.TestCount": {
-    "documentation": "Mide cuántas llamadas de prueba se han registrado en la sesión de prueba.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#TestCount",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.ThrottlePhysicsToRealtime": {
-    "documentation": "Establece si la prueba debe ser limitada para simular el tiempo de acuerdo a el tiempo real o lo más rápido posible.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ThrottlePhysicsToRealtime",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.Timeout": {
-    "documentation": "La cantidad máxima de tiempo que se permite que las pruebas se ejecuten.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Timeout",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.WarnCount": {
-    "documentation": "Mide cuántas llamadas de advertencia se han registrado en la sesión de prueba.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#WarnCount",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.Check/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.Check/param/1": {
-    "documentation": "La expresión booleana a evaluar como la afirmación de prueba."
-  },
-  "@roblox/globaltype/TestService.Check/param/2": {
-    "documentation": "Una etiqueta que identifica esta verificación en la salida de la prueba."
-  },
-  "@roblox/globaltype/TestService.Check/param/3": {
-    "documentation": "La instancia del script que invocó la verificación, utilizada para la atribución de salida. Por defecto es <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Check/param/4": {
-    "documentation": "El número de línea en el script fuente donde se llamó a la verificación. Por defecto es <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Check": {
-    "documentation": "Imprime el resultado de una condición en la salida.",
+  "@roblox/globaltype/TestService.ListTests": {
+    "documentation": "Devuelve cada prueba registrada.",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Check/param/0"
-      },
-      {
-        "name": "condition",
-        "documentation": "@roblox/globaltype/TestService.Check/param/1"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Check/param/2"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Check/param/3"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Check/param/4"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Check",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Check(false, \"ejemplo\")"
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/1": {
-    "documentation": "El mensaje a imprimir junto a la etiqueta del punto de control."
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/2": {
-    "documentation": "La instancia del script que invocó el punto de control, utilizada para la atribución de salida. Por defecto es <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/3": {
-    "documentation": "El número de línea en el script fuente donde se llamó al punto de control. Por defecto es <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Checkpoint": {
-    "documentation": "Imprime <code>Test checkpoint:</code> seguido de una cadena en la salida en texto azul.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/0"
-      },
-      {
-        "name": "text",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/1"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Checkpoint",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Checkpoint(\"ejemplo\")"
-  },
-  "@roblox/globaltype/TestService.Done/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.Done": {
-    "documentation": "Imprime <code>Testing Done</code> en la salida en texto azul.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Done/param/0"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Done",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\n-- Imprime \"Prueba Hecha\" en la salida. TestService:Done()"
-  },
-  "@roblox/globaltype/TestService.Error/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.Error/param/1": {
-    "documentation": "El texto del mensaje de error a mostrar."
-  },
-  "@roblox/globaltype/TestService.Error/param/2": {
-    "documentation": "La instancia del script que generó el error, utilizada para la atribución de salida. Por defecto es <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Error/param/3": {
-    "documentation": "El número de línea en el script fuente donde se generó el error. Por defecto es <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Error": {
-    "documentation": "Imprime un mensaje de error rojo en la salida, precedido por <code>TestService:</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Error/param/0"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Error/param/1"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Error/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Error/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Error",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Error(\"este es un error\")"
-  },
-  "@roblox/globaltype/TestService.Fail/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.Fail/param/1": {
-    "documentation": "El texto del mensaje de fallo a mostrar."
-  },
-  "@roblox/globaltype/TestService.Fail/param/2": {
-    "documentation": "La instancia del script donde ocurrió el fallo, utilizada para la atribución de salida. Por defecto es <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Fail/param/3": {
-    "documentation": "El número de línea en el script fuente donde se activó el fallo. Por defecto es <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Fail": {
-    "documentation": "Indica un error fatal en una ejecución de <code>TestService</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/0"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/1"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Fail",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled/param/1": {
-    "documentation": "El nombre de la característica a consultar."
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled/return/0": {
-    "documentation": "<code>true</code> si la característica nombrada se resuelve a <code>true</code>, <code>false</code> de lo contrario."
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled": {
-    "documentation": "Devuelve si la característica nombrada identificada por <code>name</code> está actualmente habilitada.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.isFeatureEnabled/param/0"
-      },
-      {
-        "name": "name",
-        "documentation": "@roblox/globaltype/TestService.isFeatureEnabled/param/1"
+        "documentation": "@roblox/globaltype/TestService.ListTests/param/0"
       }
     ],
     "returns": [
-      "@roblox/globaltype/TestService.isFeatureEnabled/return/0"
+      "@roblox/globaltype/TestService.ListTests/return/0"
     ],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#isFeatureEnabled",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ListTests",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.Message/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
+  "@roblox/globaltype/TestService.RegisterSuite/param/0": {
+    "documentation": "Registra y ejecuta pruebas automatizadas escritas en Luau mientras pruebas tu experiencia."
   },
-  "@roblox/globaltype/TestService.Message/param/1": {
-    "documentation": "El mensaje a imprimir en la salida."
+  "@roblox/globaltype/TestService.RegisterSuite/param/1": {
+    "documentation": "El nombre de la suite. No debe estar vacío."
   },
-  "@roblox/globaltype/TestService.Message/param/2": {
-    "documentation": "La instancia del script que envió el mensaje, utilizada para la atribución de salida. Por defecto es <code>nil</code>."
+  "@roblox/globaltype/TestService.RegisterSuite/param/2": {
+    "documentation": "Configuraciones opcionales para la suite: <code>Tags</code> (un array de cadenas) y <code>TimeoutSec</code> (un número de segundos)."
   },
-  "@roblox/globaltype/TestService.Message/param/3": {
-    "documentation": "El número de línea en el script fuente donde se envió el mensaje. Por defecto es <code>0</code>."
+  "@roblox/globaltype/TestService.RegisterSuite/return/0": {
+    "documentation": "La <code>TestSuite</code>, que usas para registrar pruebas en ella."
   },
-  "@roblox/globaltype/TestService.Message": {
-    "documentation": "Imprime <code>TestService:</code> seguido de una cadena en la salida en texto azul.",
+  "@roblox/globaltype/TestService.RegisterSuite": {
+    "documentation": "Crea un grupo nombrado de pruebas que comparten etiquetas y un tiempo de espera.",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Message/param/0"
+        "documentation": "@roblox/globaltype/TestService.RegisterSuite/param/0"
       },
       {
-        "name": "text",
-        "documentation": "@roblox/globaltype/TestService.Message/param/1"
+        "name": "suiteName",
+        "documentation": "@roblox/globaltype/TestService.RegisterSuite/param/1"
       },
       {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Message/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Message/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Message",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Message(\"example\")"
-  },
-  "@roblox/globaltype/TestService.Require/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.Require/param/1": {
-    "documentation": "La expresión booleana a evaluar como una afirmación requerida."
-  },
-  "@roblox/globaltype/TestService.Require/param/2": {
-    "documentation": "Una etiqueta que identifica este requerimiento en la salida de la prueba."
-  },
-  "@roblox/globaltype/TestService.Require/param/3": {
-    "documentation": "La instancia del script que invocó el requerimiento, utilizada para la atribución de salida. Por defecto es <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Require/param/4": {
-    "documentation": "El número de línea en el script fuente donde se llamó al requerimiento. Por defecto es <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Require": {
-    "documentation": "Imprime si una condición es verdadera junto con una cadena de descripción.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Require/param/0"
-      },
-      {
-        "name": "condition",
-        "documentation": "@roblox/globaltype/TestService.Require/param/1"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Require/param/2"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Require/param/3"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Require/param/4"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Require",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.Run/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.Run": {
-    "documentation": "<strong>Deprecated:</strong> Usa <code>RunAsync()</code> en su lugar.<br>Ejecuta scripts que están parentados a <code>TestService</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Run/param/0"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Run",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.RunAsync/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.RunAsync": {
-    "documentation": "Ejecuta scripts que están parentados a <code>TestService</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.RunAsync/param/0"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RunAsync",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.ScopeTime/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
-  },
-  "@roblox/globaltype/TestService.ScopeTime/return/0": {
-    "documentation": "Un diccionario que mapea los ámbitos de simulación de física a sus tiempos de paso medidos."
-  },
-  "@roblox/globaltype/TestService.ScopeTime": {
-    "documentation": "Devuelve un diccionario de tiempos de simulación de física por ámbito para pruebas de rendimiento.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ScopeTime/param/0"
+        "name": "options",
+        "documentation": "@roblox/globaltype/TestService.RegisterSuite/param/2"
       }
     ],
     "returns": [
-      "@roblox/globaltype/TestService.ScopeTime/return/0"
+      "@roblox/globaltype/TestService.RegisterSuite/return/0"
     ],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ScopeTime",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RegisterSuite",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.Warn/param/0": {
-    "documentation": "Un servicio utilizado por Roblox para realizar pruebas controladas del motor. Está disponible para que los desarrolladores lo utilicen, en un grado limitado."
+  "@roblox/globaltype/TestService.RegisterTest/param/0": {
+    "documentation": "Registra y ejecuta pruebas automatizadas escritas en Luau mientras pruebas tu experiencia."
   },
-  "@roblox/globaltype/TestService.Warn/param/1": {
-    "documentation": "La expresión booleana a evaluar como la afirmación de advertencia."
+  "@roblox/globaltype/TestService.RegisterTest/param/1": {
+    "documentation": "El nombre de la prueba. No debe estar vacío."
   },
-  "@roblox/globaltype/TestService.Warn/param/2": {
-    "documentation": "Una etiqueta que identifica esta verificación de advertencia en la salida de la prueba."
+  "@roblox/globaltype/TestService.RegisterTest/param/2": {
+    "documentation": "La función que ejecuta la prueba. Recibe el <code>TestCase</code> de la prueba y un <code>TestExecutionContext</code>."
   },
-  "@roblox/globaltype/TestService.Warn/param/3": {
-    "documentation": "La instancia del script que invocó la advertencia, utilizada para la atribución de salida. Por defecto es <code>nil</code>."
+  "@roblox/globaltype/TestService.RegisterTest/param/3": {
+    "documentation": "Configuraciones opcionales para la prueba: <code>Tags</code> (un array de cadenas) y <code>TimeoutSec</code> (un número de segundos)."
   },
-  "@roblox/globaltype/TestService.Warn/param/4": {
-    "documentation": "El número de línea en el script fuente donde se llamó a la advertencia. Por defecto es <code>0</code>."
+  "@roblox/globaltype/TestService.RegisterTest/return/0": {
+    "documentation": "El <code>TestCase</code> para la prueba registrada."
   },
-  "@roblox/globaltype/TestService.Warn": {
-    "documentation": "Imprime si una condición es <code>true</code>, de lo contrario imprime una advertencia.",
+  "@roblox/globaltype/TestService.RegisterTest": {
+    "documentation": "Registra una prueba para que <code>RunTestsAsync()</code> pueda ejecutarla.",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/0"
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/0"
       },
       {
-        "name": "condition",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/1"
+        "name": "testName",
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/1"
       },
       {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/2"
+        "name": "callback",
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/2"
       },
       {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/3"
-      },
+        "name": "options",
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/3"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestService.RegisterTest/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RegisterTest",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestService.ResetTestRegistry/param/0": {
+    "documentation": "Registra y ejecuta pruebas automatizadas escritas en Luau mientras pruebas tu experiencia."
+  },
+  "@roblox/globaltype/TestService.ResetTestRegistry": {
+    "documentation": "Elimina todas las pruebas y suites registradas.",
+    "params": [
       {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/4"
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestService.ResetTestRegistry/param/0"
       }
     ],
     "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Warn",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Warn(false, \"esta acción es inválida\")"
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ResetTestRegistry",
+    "code_sample": ""
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/0": {
+  "@roblox/globaltype/TestService.RunTestsAsync/param/0": {
+    "documentation": "Registra y ejecuta pruebas automatizadas escritas en Luau mientras pruebas tu experiencia."
+  },
+  "@roblox/globaltype/TestService.RunTestsAsync/param/1": {
+    "documentation": "Campos opcionales que seleccionan qué pruebas se ejecutan: <code>TestId</code>, <code>Suite</code>, <code>NamePattern</code>, y <code>IncludeTags</code>. Omitirlo para ejecutar cada prueba registrada."
+  },
+  "@roblox/globaltype/TestService.RunTestsAsync/return/0": {
+    "documentation": "Un <code>TestRunResult</code> con el resultado de la ejecución y de cada prueba."
+  },
+  "@roblox/globaltype/TestService.RunTestsAsync": {
+    "documentation": "Ejecuta las pruebas registradas una a la vez y cede hasta que terminen.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestService.RunTestsAsync/param/0"
+      },
+      {
+        "name": "filter",
+        "documentation": "@roblox/globaltype/TestService.RunTestsAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestService.RunTestsAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RunTestsAsync",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/0": {
     "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/1": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/1": {
     "documentation": "La función de callback que se invoca cada vez que se activa el evento."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Connect": {
     "documentation": "Conecta la función dada al evento y devuelve un <code>RBXScriptConnection</code> que lo representa.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Connect",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/0"
       },
       {
         "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/1"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/1"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/0": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/0": {
     "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/1": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/1": {
     "documentation": "La función de callback que se invoca cuando se activa el evento en un contexto de ejecución paralelo."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel": {
     "documentation": "Conecta la función dada al evento y devuelve un <code>RBXScriptConnection</code> que lo representa.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#ConnectParallel",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/0"
       },
       {
         "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/1"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/1"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/0": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/0": {
     "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/1": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/1": {
     "documentation": "La función de callback que se invoca la próxima vez que se activa el evento, después de lo cual se desconecta automáticamente."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Once": {
     "documentation": "Conecta la función dada al evento (para una sola invocación) y devuelve un <code>RBXScriptConnection</code> que lo representa.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Once",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/0"
       },
       {
         "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/1"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/1"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait/param/0": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Wait/param/0": {
     "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Wait": {
     "documentation": "Cede el hilo actual hasta que se dispare la señal y devuelve los argumentos proporcionados por la señal.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Wait",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Wait/param/0"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult": {
-    "documentation": "Se activa cuando el servidor debe recopilar un resultado de prueba condicional.",
+  "@roblox/globaltype/TestService.TestRegistryChanged": {
+    "documentation": "Se activa después de que se registran pruebas o suites o se restablece el registro.",
     "keys": {
-      "Connect": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect",
-      "ConnectParallel": "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel",
-      "Once": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once",
-      "Wait": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait"
+      "Connect": "@roblox/globaltype/TestService.TestRegistryChanged.Connect",
+      "ConnectParallel": "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel",
+      "Once": "@roblox/globaltype/TestService.TestRegistryChanged.Once",
+      "Wait": "@roblox/globaltype/TestService.TestRegistryChanged.Wait"
     },
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ServerCollectConditionalResult",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/0": {
-    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/1": {
-    "documentation": "La función de callback que se invoca cada vez que se activa el evento."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Connect": {
-    "documentation": "Conecta la función dada al evento y devuelve un <code>RBXScriptConnection</code> que lo representa.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Connect",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/0"
-      },
-      {
-        "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/1"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/0": {
-    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/1": {
-    "documentation": "La función de callback que se invoca cuando se activa el evento en un contexto de ejecución paralelo."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel": {
-    "documentation": "Conecta la función dada al evento y devuelve un <code>RBXScriptConnection</code> que lo representa.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#ConnectParallel",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/0"
-      },
-      {
-        "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/1"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Once/param/0": {
-    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Once/param/1": {
-    "documentation": "La función de callback que se invoca la próxima vez que se activa el evento, después de lo cual se desconecta automáticamente."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Once": {
-    "documentation": "Conecta la función dada al evento (para una sola invocación) y devuelve un <code>RBXScriptConnection</code> que lo representa.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Once",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Once/param/0"
-      },
-      {
-        "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Once/param/1"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Wait/param/0": {
-    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Wait": {
-    "documentation": "Cede el hilo actual hasta que se dispare la señal y devuelve los argumentos proporcionados por la señal.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Wait",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Wait/param/0"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult": {
-    "documentation": "Se activa cuando el servidor debe recopilar un resultado de prueba.",
-    "keys": {
-      "Connect": "@roblox/globaltype/TestService.ServerCollectResult.Connect",
-      "ConnectParallel": "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel",
-      "Once": "@roblox/globaltype/TestService.ServerCollectResult.Once",
-      "Wait": "@roblox/globaltype/TestService.ServerCollectResult.Wait"
-    },
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ServerCollectResult",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#TestRegistryChanged",
     "code_sample": ""
   },
   "@roblox/globaltype/ReflectionMetadataItem": {
@@ -11997,6 +11602,238 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WeldConstraint#Part1",
     "code_sample": "local Workspace = game:GetService(\"Workspace\")\n\nlocal partA = Instance.new(\"Part\")\nlocal partB = Instance.new(\"Part\")\n\npartA.Position = Vector3.new(0, 10, 0)\npartA.Parent = Workspace\n\npartB.Position = Vector3.new(0, 10, 10)\npartB.Parent = Workspace\n\nlocal weld = Instance.new(\"WeldConstraint\")\nweld.Part0 = partA\nweld.Part1 = partB\nweld.Parent = partA"
   },
+  "@roblox/globaltype/ParticleEmitter2D": {
+    "documentation": "A special object that emits customizable 2D particles from a <code>GuiObject</code>.",
+    "keys": {
+      "Acceleration": "@roblox/globaltype/ParticleEmitter2D.Acceleration",
+      "Blend": "@roblox/globaltype/ParticleEmitter2D.Blend",
+      "Brightness": "@roblox/globaltype/ParticleEmitter2D.Brightness",
+      "Color": "@roblox/globaltype/ParticleEmitter2D.Color",
+      "Drag": "@roblox/globaltype/ParticleEmitter2D.Drag",
+      "EmissionAngle": "@roblox/globaltype/ParticleEmitter2D.EmissionAngle",
+      "EmissionMode": "@roblox/globaltype/ParticleEmitter2D.EmissionMode",
+      "EmissionOffset": "@roblox/globaltype/ParticleEmitter2D.EmissionOffset",
+      "EmissionSpread": "@roblox/globaltype/ParticleEmitter2D.EmissionSpread",
+      "Enabled": "@roblox/globaltype/ParticleEmitter2D.Enabled",
+      "FlipbookBlendFrames": "@roblox/globaltype/ParticleEmitter2D.FlipbookBlendFrames",
+      "FlipbookFramerate": "@roblox/globaltype/ParticleEmitter2D.FlipbookFramerate",
+      "FlipbookLayout": "@roblox/globaltype/ParticleEmitter2D.FlipbookLayout",
+      "FlipbookMode": "@roblox/globaltype/ParticleEmitter2D.FlipbookMode",
+      "FlipbookSizeX": "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeX",
+      "FlipbookSizeY": "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeY",
+      "FlipbookStartRandom": "@roblox/globaltype/ParticleEmitter2D.FlipbookStartRandom",
+      "Lifetime": "@roblox/globaltype/ParticleEmitter2D.Lifetime",
+      "LightInfluence": "@roblox/globaltype/ParticleEmitter2D.LightInfluence",
+      "LockedToParent": "@roblox/globaltype/ParticleEmitter2D.LockedToParent",
+      "Rate": "@roblox/globaltype/ParticleEmitter2D.Rate",
+      "Rotation": "@roblox/globaltype/ParticleEmitter2D.Rotation",
+      "RotSpeed": "@roblox/globaltype/ParticleEmitter2D.RotSpeed",
+      "Size": "@roblox/globaltype/ParticleEmitter2D.Size",
+      "Speed": "@roblox/globaltype/ParticleEmitter2D.Speed",
+      "SpreadAngle": "@roblox/globaltype/ParticleEmitter2D.SpreadAngle",
+      "Squash": "@roblox/globaltype/ParticleEmitter2D.Squash",
+      "TextureContent": "@roblox/globaltype/ParticleEmitter2D.TextureContent",
+      "TimeScale": "@roblox/globaltype/ParticleEmitter2D.TimeScale",
+      "Transparency": "@roblox/globaltype/ParticleEmitter2D.Transparency",
+      "ZIndex": "@roblox/globaltype/ParticleEmitter2D.ZIndex",
+      "Clear": "@roblox/globaltype/ParticleEmitter2D.Clear",
+      "Emit": "@roblox/globaltype/ParticleEmitter2D.Emit"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Acceleration": {
+    "documentation": "Determines the canvas-axis acceleration of all active particles, measured in offset units per second squared.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Acceleration",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Blend": {
+    "documentation": "Determines the blending of particle colors with the colors behind them.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Blend",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Brightness": {
+    "documentation": "Scales the brightness of all active particles.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Brightness",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Color": {
+    "documentation": "Determines the color of all active particles over their individual lifetimes.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Color",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Drag": {
+    "documentation": "Determines the rate at which particles will lose half their speed through exponential decay.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Drag",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionAngle": {
+    "documentation": "Determines the canvas-space angle, in degrees, that particles are emitted towards.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionAngle",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionMode": {
+    "documentation": "Determines whether particles emit from a single point or from the bounds of the parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionOffset": {
+    "documentation": "Determines the scalar translation of the particle emission region from the center of the parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionOffset",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionSpread": {
+    "documentation": "Determines the size of the particle emission region, in addition to the <code>GuiObject</code> parent's bounds.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionSpread",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Enabled": {
+    "documentation": "Determines if particles emit from the emitter.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Enabled",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookBlendFrames": {
+    "documentation": "Determines whether the flipbook frames are blended between.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookBlendFrames",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookFramerate": {
+    "documentation": "Determines how fast the flipbook texture animates in frames per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookFramerate",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookLayout": {
+    "documentation": "Determines the layout of the flipbook texture.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookLayout",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookMode": {
+    "documentation": "Determines the type of the flipbook animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeX": {
+    "documentation": "Defines the number of horizontal frames in a custom flipbook layout.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookSizeX",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeY": {
+    "documentation": "Defines the number of vertical frames in a custom flipbook layout.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookSizeY",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookStartRandom": {
+    "documentation": "Determines whether the animation starts at a random frame chosen per particle instead of always starting at frame zero.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookStartRandom",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Lifetime": {
+    "documentation": "Defines a random range of ages for newly emitted particles.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Lifetime",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.LightInfluence": {
+    "documentation": "Determines how much particles are influenced by environmental light. Has no effect on emitters that render on top of the UI.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#LightInfluence",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.LockedToParent": {
+    "documentation": "Determines whether the particles rigidly move with the <code>GuiObject</code> they're being emitted from.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#LockedToParent",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Rate": {
+    "documentation": "Determines the number of particles emitted per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Rate",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Rotation": {
+    "documentation": "Determines the range of rotations in degrees for newly emitted particles.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Rotation",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.RotSpeed": {
+    "documentation": "Determines the range of angular speeds of emitted particles, measured in degrees per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#RotSpeed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Size": {
+    "documentation": "Determines the half-size, in offset units, over individual particles' lifetimes.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Size",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Speed": {
+    "documentation": "Determines a random range of velocities (minimum to maximum) at which new particles will emit, measured in offset units per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Speed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.SpreadAngle": {
+    "documentation": "Determines the angle, in degrees, over which particles may be randomly emitted around <code>ParticleEmitter2D.EmissionAngle</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#SpreadAngle",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Squash": {
+    "documentation": "Allows for non-uniform scaling of particles, curve-controlled over their lifetime.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Squash",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.TextureContent": {
+    "documentation": "The image rendered on particles. Supports <a href=\"../../../projects/assets/index.md#asset-uris\">asset URIs</a>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#TextureContent",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.TimeScale": {
+    "documentation": "Value between <code>0</code> and <code>1</code> that controls the speed of the particle effect.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#TimeScale",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Transparency": {
+    "documentation": "Determines the transparency of particles over their individual lifetimes.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Transparency",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.ZIndex": {
+    "documentation": "Determines the render order of particles relative to other <code>ParticleEmitter2D</code> objects on the same parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#ZIndex",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Clear/param/0": {
+    "documentation": "A special object that emits customizable 2D particles from a <code>GuiObject</code>."
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Clear": {
+    "documentation": "Clears all particles that have been emitted.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ParticleEmitter2D.Clear/param/0"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Clear",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Emit/param/0": {
+    "documentation": "A special object that emits customizable 2D particles from a <code>GuiObject</code>."
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Emit/param/1": {
+    "documentation": "The number of particles to emit."
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Emit": {
+    "documentation": "Emits a given number of particles.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ParticleEmitter2D.Emit/param/0"
+      },
+      {
+        "name": "particleCount",
+        "documentation": "@roblox/globaltype/ParticleEmitter2D.Emit/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Emit",
+    "code_sample": ""
+  },
   "@roblox/globaltype/DataStore": {
     "documentation": "Un <code>GlobalDataStore</code> que también admite versionado, metadatos de clave y enumeración de claves.",
     "keys": {
@@ -13401,6 +13238,7 @@
       "ClearOutput": "@roblox/globaltype/LogService.ClearOutput",
       "Error": "@roblox/globaltype/LogService.Error",
       "GetLogHistory": "@roblox/globaltype/LogService.GetLogHistory",
+      "GetLogHistoryAsync": "@roblox/globaltype/LogService.GetLogHistoryAsync",
       "GetLogger": "@roblox/globaltype/LogService.GetLogger",
       "Info": "@roblox/globaltype/LogService.Info",
       "Log": "@roblox/globaltype/LogService.Log",
@@ -13474,6 +13312,33 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/LogService#GetLogHistory",
     "code_sample": ""
   },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync/param/0": {
+    "documentation": "Un servicio que te permite leer texto de salida."
+  },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync/param/1": {
+    "documentation": "El <code>Player.User</code> del participante de Team Test cuyo historial de registros deseas leer. Pasa <code>User.fromId(0)</code> para leer el historial de registros del servidor de Team Test."
+  },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync/return/0": {
+    "documentation": "Un array de tablas, cada una conteniendo <code>message</code> (cadena), <code>messageType</code> (<code>MessageType</code>), y <code>timestamp</code> (número, en segundos), en el mismo formato que <code>LogService:GetLogHistory()</code>."
+  },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync": {
+    "documentation": "Devuelve el historial de registros del cliente de otro participante, o del servidor, durante una sesión de Team Test.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/LogService.GetLogHistoryAsync/param/0"
+      },
+      {
+        "name": "user",
+        "documentation": "@roblox/globaltype/LogService.GetLogHistoryAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/LogService.GetLogHistoryAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/LogService#GetLogHistoryAsync",
+    "code_sample": ""
+  },
   "@roblox/globaltype/LogService.GetLogger/param/0": {
     "documentation": "Un servicio que te permite leer texto de salida."
   },
@@ -13508,7 +13373,7 @@
     "documentation": "La cadena del mensaje. Soporta marcadores de posición de plantilla <code>{key}</code> cuando se proporciona una tabla de contexto."
   },
   "@roblox/globaltype/LogService.Info/param/2": {
-    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code>  en el mensaje son reemplazados por los valores correspondientes."
+    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code> en el mensaje se reemplazan con los valores correspondientes."
   },
   "@roblox/globaltype/LogService.Info": {
     "documentation": "Registra un mensaje en el nivel <code>MessageType.MessageInfo</code> con contexto estructurado opcional.",
@@ -13534,13 +13399,13 @@
     "documentation": "Un servicio que te permite leer texto de salida."
   },
   "@roblox/globaltype/LogService.Log/param/1": {
-    "documentation": "El <code>MessageType</code> que especifica el nivel de log."
+    "documentation": "El <code>MessageType</code> que especifica el nivel de registro."
   },
   "@roblox/globaltype/LogService.Log/param/2": {
     "documentation": "La cadena del mensaje. Soporta marcadores de posición de plantilla <code>{key}</code> cuando se proporciona una tabla de contexto."
   },
   "@roblox/globaltype/LogService.Log/param/3": {
-    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code>  en el mensaje son reemplazados por los valores correspondientes."
+    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code> en el mensaje se reemplazan con los valores correspondientes."
   },
   "@roblox/globaltype/LogService.Log": {
     "documentation": "Registra un mensaje en el nivel especificado con contexto estructurado opcional.",
@@ -13573,7 +13438,7 @@
     "documentation": "La cadena del mensaje. Soporta marcadores de posición de plantilla <code>{key}</code> cuando se proporciona una tabla de contexto."
   },
   "@roblox/globaltype/LogService.Output/param/2": {
-    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code> en el mensaje se reemplazan con los valores correspondientes."
+    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code>  en el mensaje son reemplazados por los valores correspondientes."
   },
   "@roblox/globaltype/LogService.Output": {
     "documentation": "Registra un mensaje en el nivel <code>MessageType.MessageOutput</code> con contexto estructurado opcional.",
@@ -13602,7 +13467,7 @@
     "documentation": "La cadena del mensaje. Soporta marcadores de posición de plantilla <code>{key}</code> cuando se proporciona una tabla de contexto."
   },
   "@roblox/globaltype/LogService.Warn/param/2": {
-    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code>  en el mensaje son reemplazados por los valores correspondientes."
+    "documentation": "Un diccionario opcional de pares clave-valor. Cuando se proporciona, los marcadores de posición <code>{key}</code> en el mensaje se reemplazan con los valores correspondientes."
   },
   "@roblox/globaltype/LogService.Warn": {
     "documentation": "Registra un mensaje en el nivel <code>MessageType.MessageWarning</code> con contexto estructurado opcional.",
@@ -14179,6 +14044,36 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame#ResetScrollVelocity",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestExecutionContext": {
+    "documentation": "Pasado al callback de una prueba en ejecución para controlar cómo se ejecuta la prueba.",
+    "keys": {
+      "Skip": "@roblox/globaltype/TestExecutionContext.Skip"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestExecutionContext",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestExecutionContext.Skip/param/0": {
+    "documentation": "Pasado al callback de una prueba en ejecución para controlar cómo se ejecuta la prueba."
+  },
+  "@roblox/globaltype/TestExecutionContext.Skip/param/1": {
+    "documentation": "Texto opcional que explica por qué se omitió la prueba."
+  },
+  "@roblox/globaltype/TestExecutionContext.Skip": {
+    "documentation": "Detiene la prueba en ejecución y la registra como omitida.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestExecutionContext.Skip/param/0"
+      },
+      {
+        "name": "reason",
+        "documentation": "@roblox/globaltype/TestExecutionContext.Skip/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestExecutionContext#Skip",
     "code_sample": ""
   },
   "@roblox/globaltype/PackageService": {
@@ -15086,6 +14981,97 @@
       "Wait": "@roblox/globaltype/ExperienceNotificationService.OptInPromptClosed.Wait"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ExperienceNotificationService#OptInPromptClosed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService": {
+    "documentation": "",
+    "keys": {
+      "ClientId": "@roblox/globaltype/ProcessService.ClientId",
+      "ExitCode": "@roblox/globaltype/ProcessService.ExitCode",
+      "ExitAsync": "@roblox/globaltype/ProcessService.ExitAsync",
+      "GetCommandLineArgs": "@roblox/globaltype/ProcessService.GetCommandLineArgs",
+      "GetEnv": "@roblox/globaltype/ProcessService.GetEnv"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.ClientId": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#ClientId",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitCode": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#ExitCode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitAsync/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitAsync/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitAsync": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ProcessService.ExitAsync/param/0"
+      },
+      {
+        "name": "exitCode",
+        "documentation": "@roblox/globaltype/ProcessService.ExitAsync/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#ExitAsync",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.GetCommandLineArgs/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetCommandLineArgs/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetCommandLineArgs": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ProcessService.GetCommandLineArgs/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/ProcessService.GetCommandLineArgs/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#GetCommandLineArgs",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ProcessService.GetEnv/param/0"
+      },
+      {
+        "name": "name",
+        "documentation": "@roblox/globaltype/ProcessService.GetEnv/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/ProcessService.GetEnv/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#GetEnv",
     "code_sample": ""
   },
   "@roblox/globaltype/PluginGui": {
@@ -27279,6 +27265,88 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/DataModel#ServerRestartScheduled",
     "code_sample": ""
   },
+  "@roblox/globaltype/TestSuite": {
+    "documentation": "Un grupo nombrado de pruebas que comparten etiquetas y un tiempo de espera.",
+    "keys": {
+      "SuiteName": "@roblox/globaltype/TestSuite.SuiteName",
+      "TimeoutSec": "@roblox/globaltype/TestSuite.TimeoutSec",
+      "GetTestTags": "@roblox/globaltype/TestSuite.GetTestTags",
+      "RegisterTest": "@roblox/globaltype/TestSuite.RegisterTest"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.SuiteName": {
+    "documentation": "El nombre con el que se registró la suite.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#SuiteName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.TimeoutSec": {
+    "documentation": "El tiempo de espera predeterminado, en segundos, de las pruebas en la suite.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#TimeoutSec",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.GetTestTags/param/0": {
+    "documentation": "Un grupo nombrado de pruebas que comparten etiquetas y un tiempo de espera."
+  },
+  "@roblox/globaltype/TestSuite.GetTestTags/return/0": {
+    "documentation": "Un array de cadenas."
+  },
+  "@roblox/globaltype/TestSuite.GetTestTags": {
+    "documentation": "Devuelve las etiquetas de la suite.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestSuite.GetTestTags/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestSuite.GetTestTags/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#GetTestTags",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/0": {
+    "documentation": "Un grupo nombrado de pruebas que comparten etiquetas y un tiempo de espera."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/1": {
+    "documentation": "El nombre de la prueba. No debe estar vacío ni ser ya utilizado en esta suite."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/2": {
+    "documentation": "La función que ejecuta la prueba. Recibe el <code>TestCase</code> de la prueba y un <code>TestExecutionContext</code>."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/3": {
+    "documentation": "Configuraciones opcionales para la prueba: <code>Tags</code> (un array de cadenas) y <code>TimeoutSec</code> (un número de segundos)."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/return/0": {
+    "documentation": "El <code>TestCase</code> para la prueba registrada."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest": {
+    "documentation": "Registra una prueba en esta suite.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/0"
+      },
+      {
+        "name": "testName",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/1"
+      },
+      {
+        "name": "callback",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/2"
+      },
+      {
+        "name": "options",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/3"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestSuite.RegisterTest/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#RegisterTest",
+    "code_sample": ""
+  },
   "@roblox/globaltype/ImageLabel": {
     "documentation": "Un elemento de interfaz de usuario 2D que muestra una sola imagen no interactiva.",
     "keys": {
@@ -27864,7 +27932,6 @@
       "NextGenerationPhysicsSolver": "@roblox/globaltype/Workspace.NextGenerationPhysicsSolver",
       "RejectCharacterDeletions": "@roblox/globaltype/Workspace.RejectCharacterDeletions",
       "RenderingCacheOptimizations": "@roblox/globaltype/Workspace.RenderingCacheOptimizations",
-      "ReplicateInstanceDestroySetting": "@roblox/globaltype/Workspace.ReplicateInstanceDestroySetting",
       "Retargeting": "@roblox/globaltype/Workspace.Retargeting",
       "SandboxedInstanceMode": "@roblox/globaltype/Workspace.SandboxedInstanceMode",
       "SignalBehavior": "@roblox/globaltype/Workspace.SignalBehavior",
@@ -28070,11 +28137,6 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#RenderingCacheOptimizations",
     "code_sample": ""
   },
-  "@roblox/globaltype/Workspace.ReplicateInstanceDestroySetting": {
-    "documentation": "Controla cómo se replican las llamadas a <code>Instance:Destroy()</code> del servidor a los clientes.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#ReplicateInstanceDestroySetting",
-    "code_sample": ""
-  },
   "@roblox/globaltype/Workspace.Retargeting": {
     "documentation": "Controla si la reorientación de animaciones está habilitada para las animaciones de personajes.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#Retargeting",
@@ -28096,7 +28158,7 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.StreamingEnabled": {
-    "documentation": "Si el streaming de contenido está habilitado para el lugar.",
+    "documentation": "Si la transmisión de contenido está habilitada para el lugar.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#StreamingEnabled",
     "code_sample": ""
   },
@@ -28106,7 +28168,7 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.StreamingIntegrityMode": {
-    "documentation": "Determina si el modo de integridad de streaming está activo.",
+    "documentation": "Determina si el modo de integridad de transmisión está activo.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#StreamingIntegrityMode",
     "code_sample": ""
   },
@@ -28131,12 +28193,12 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.TouchesUseCollisionGroups": {
-    "documentation": "Determina si los <code>parts</code> en diferentes grupos configurados para no colisionar ignorarán colisiones y eventos de toque.",
+    "documentation": "Determina si los <code>partes</code> en diferentes grupos configurados para no colisionar ignorarán colisiones y eventos de toque.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#TouchesUseCollisionGroups",
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.UseFixedSimulation": {
-    "documentation": "Cuando <code>true</code>, habilita <code>RunService:BindToSimulation()</code> que llama a una función a una frecuencia fija, actualiza la lógica de paso de física y hace que la función <code>time()</code> devuelva el tiempo de fotograma fijo.",
+    "documentation": "Cuando es <code>true</code>, habilita <code>RunService:BindToSimulation()</code> que llama a una función a una frecuencia fija, actualiza la lógica de paso de física y hace que la función <code>time()</code> devuelva el tiempo de cuadro fijo.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#UseFixedSimulation",
     "code_sample": ""
   },
@@ -28146,7 +28208,7 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.UseNewLuauTypeSolver": {
-    "documentation": "Controla si se utiliza el nuevo solucionador de tipos Luau para la inferencia de tipos.",
+    "documentation": "Controla si se utiliza el nuevo solucionador de tipos de Luau para la inferencia de tipos.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#UseNewLuauTypeSolver",
     "code_sample": ""
   },
@@ -28692,7 +28754,7 @@
     "documentation": "Diccionario de pares clave-valor que describen las condiciones establecidas en el <code>StyleQuery</code>."
   },
   "@roblox/globaltype/StyleQuery.GetConditions": {
-    "documentation": "Devuelve un diccionario de pares clave-valor que describen las condiciones establecidas en el <code>StyleQuery</code>.",
+    "documentation": "Devuelve un diccionario de pares clave-valor que describen las condiciones establecidas en the <code>StyleQuery</code>.",
     "params": [
       {
         "name": "self",
@@ -29188,6 +29250,109 @@
       "Wait": "@roblox/globaltype/AudioStreamWriter.WiringChanged.Wait"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioStreamWriter#WiringChanged",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult": {
+    "documentation": "El resultado de una prueba en una ejecución de prueba.",
+    "keys": {
+      "Duration": "@roblox/globaltype/TestResult.Duration",
+      "FailedChecks": "@roblox/globaltype/TestResult.FailedChecks",
+      "PassedChecks": "@roblox/globaltype/TestResult.PassedChecks",
+      "SkipReason": "@roblox/globaltype/TestResult.SkipReason",
+      "Status": "@roblox/globaltype/TestResult.Status",
+      "SuiteName": "@roblox/globaltype/TestResult.SuiteName",
+      "TestId": "@roblox/globaltype/TestResult.TestId",
+      "TestName": "@roblox/globaltype/TestResult.TestName",
+      "UncaughtError": "@roblox/globaltype/TestResult.UncaughtError",
+      "GetFailures": "@roblox/globaltype/TestResult.GetFailures",
+      "GetTestTags": "@roblox/globaltype/TestResult.GetTestTags"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.Duration": {
+    "documentation": "Cuánto tiempo duró la prueba, en segundos.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#Duration",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.FailedChecks": {
+    "documentation": "El número de llamadas a <code>TestCase:Check()</code> y <code>TestCase:Require()</code> que fallaron.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#FailedChecks",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.PassedChecks": {
+    "documentation": "El número de llamadas a <code>TestCase:Check()</code> y <code>TestCase:Require()</code> que pasaron.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#PassedChecks",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.SkipReason": {
+    "documentation": "Por qué se omitió la prueba.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#SkipReason",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.Status": {
+    "documentation": "Cómo terminó la prueba.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#Status",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.SuiteName": {
+    "documentation": "El nombre de la suite a la que pertenece la prueba.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#SuiteName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.TestId": {
+    "documentation": "El ID de la prueba para la que es este resultado.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#TestId",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.TestName": {
+    "documentation": "El nombre de la prueba para la que es este resultado.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#TestName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.UncaughtError": {
+    "documentation": "El error que lanzó la prueba, si lo hubo.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#UncaughtError",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.GetFailures/param/0": {
+    "documentation": "El resultado de una prueba en una ejecución de prueba."
+  },
+  "@roblox/globaltype/TestResult.GetFailures/return/0": {
+    "documentation": "Un array de objetos <code>TestFailure</code>, en el orden en que las verificaciones fallaron."
+  },
+  "@roblox/globaltype/TestResult.GetFailures": {
+    "documentation": "Devuelve las verificaciones que fallaron en la prueba.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestResult.GetFailures/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestResult.GetFailures/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#GetFailures",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.GetTestTags/param/0": {
+    "documentation": "El resultado de una prueba en una ejecución de prueba."
+  },
+  "@roblox/globaltype/TestResult.GetTestTags/return/0": {
+    "documentation": "Un array de cadenas."
+  },
+  "@roblox/globaltype/TestResult.GetTestTags": {
+    "documentation": "Devuelve las etiquetas de la prueba para la que es este resultado.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestResult.GetTestTags/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestResult.GetTestTags/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#GetTestTags",
     "code_sample": ""
   },
   "@roblox/globaltype/Plane": {
@@ -32636,6 +32801,132 @@
       "Wait": "@roblox/globaltype/ScriptProfilerService.OnNewData.Wait"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ScriptProfilerService#OnNewData",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase": {
+    "documentation": "Una prueba registrada, utilizada dentro de su callback para verificar valores.",
+    "keys": {
+      "SuiteName": "@roblox/globaltype/TestCase.SuiteName",
+      "TestId": "@roblox/globaltype/TestCase.TestId",
+      "TestName": "@roblox/globaltype/TestCase.TestName",
+      "TimeoutSec": "@roblox/globaltype/TestCase.TimeoutSec",
+      "Check": "@roblox/globaltype/TestCase.Check",
+      "GetTestTags": "@roblox/globaltype/TestCase.GetTestTags",
+      "Require": "@roblox/globaltype/TestCase.Require"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.SuiteName": {
+    "documentation": "El nombre de la suite a la que pertenece la prueba.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#SuiteName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.TestId": {
+    "documentation": "Una cadena que identifica de manera única la prueba.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#TestId",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.TestName": {
+    "documentation": "El nombre con el que se registró la prueba.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#TestName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.TimeoutSec": {
+    "documentation": "Cuántos segundos puede ejecutarse la prueba antes de que se agote el tiempo.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#TimeoutSec",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.Check/param/0": {
+    "documentation": "Una prueba registrada, utilizada dentro de su callback para verificar valores."
+  },
+  "@roblox/globaltype/TestCase.Check/param/1": {
+    "documentation": "El valor que tu código produjo."
+  },
+  "@roblox/globaltype/TestCase.Check/param/2": {
+    "documentation": "El valor que esperas."
+  },
+  "@roblox/globaltype/TestCase.Check/param/3": {
+    "documentation": "Texto opcional que describe la verificación, mostrado cuando falla."
+  },
+  "@roblox/globaltype/TestCase.Check": {
+    "documentation": "Registra un fallo si un valor no es igual al valor esperado, y permite que la prueba continúe.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/0"
+      },
+      {
+        "name": "actualValue",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/1"
+      },
+      {
+        "name": "expectedValue",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/2"
+      },
+      {
+        "name": "message",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/3"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#Check",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.GetTestTags/param/0": {
+    "documentation": "Una prueba registrada, utilizada dentro de su callback para verificar valores."
+  },
+  "@roblox/globaltype/TestCase.GetTestTags/return/0": {
+    "documentation": "Un array de cadenas."
+  },
+  "@roblox/globaltype/TestCase.GetTestTags": {
+    "documentation": "Devuelve las etiquetas de la prueba.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestCase.GetTestTags/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestCase.GetTestTags/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#GetTestTags",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.Require/param/0": {
+    "documentation": "Una prueba registrada, utilizada dentro de su callback para verificar valores."
+  },
+  "@roblox/globaltype/TestCase.Require/param/1": {
+    "documentation": "El valor que tu código produjo."
+  },
+  "@roblox/globaltype/TestCase.Require/param/2": {
+    "documentation": "El valor que esperas."
+  },
+  "@roblox/globaltype/TestCase.Require/param/3": {
+    "documentation": "Texto opcional que describe la verificación, mostrado cuando falla."
+  },
+  "@roblox/globaltype/TestCase.Require": {
+    "documentation": "Registra un fallo y detiene la prueba si un valor no es igual al valor esperado.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/0"
+      },
+      {
+        "name": "actualValue",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/1"
+      },
+      {
+        "name": "expectedValue",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/2"
+      },
+      {
+        "name": "message",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/3"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#Require",
     "code_sample": ""
   },
   "@roblox/globaltype/Controller": {
@@ -38983,10 +39274,10 @@
     "documentation": "Color del círculo."
   },
   "@roblox/globaltype/EditableImage.DrawCircle/param/4": {
-    "documentation": "Transparencia del círculo, donde 0 es completamente opaco y 1 es completamente transparente."
+    "documentation": "Transparencia del círculo, donde 0 es completamente opaco y 1 es completamente transparente. El valor predeterminado es <code>0</code>."
   },
   "@roblox/globaltype/EditableImage.DrawCircle/param/5": {
-    "documentation": "Cómo se combinan los píxeles dibujados (fuente) con los píxeles existentes de esta imagen (destino)."
+    "documentation": "Cómo se combinan los píxeles dibujados (fuente) con los píxeles existentes de esta imagen (destino). El valor predeterminado es <code>ImageCombineType.Overwrite</code>."
   },
   "@roblox/globaltype/EditableImage.DrawCircle/param/6": {
     "documentation": "Determina si se aplica suavizado de bordes al círculo. Cuando se establece en <code>AntiAliasing.Enabled</code>, los bordes del círculo son suaves. Cuando se establece en <code>AntiAliasing.Disabled</code>, los bordes del círculo son duros."
@@ -39044,7 +39335,7 @@
     "documentation": "El <code>EditableImage</code> fuente que se dibujará en este <code>EditableImage</code>."
   },
   "@roblox/globaltype/EditableImage.DrawImage/param/3": {
-    "documentation": "Cómo se combinan los píxeles de la imagen fuente con los píxeles existentes de esta imagen (destino)."
+    "documentation": "Cómo se combinan los píxeles de la imagen fuente con los píxeles existentes de esta imagen (destino). El valor predeterminado es <code>ImageCombineType.AlphaBlend</code>."
   },
   "@roblox/globaltype/EditableImage.DrawImage/param/4": {
     "documentation": "Determina cómo se mezclarán los valores alfa de este dibujo. Este parámetro no está disponible; los valores distintos de <code>ImageAlphaType.Default</code> no son compatibles."
@@ -39219,10 +39510,10 @@
     "documentation": "Color de la línea."
   },
   "@roblox/globaltype/EditableImage.DrawLine/param/4": {
-    "documentation": "Transparencia de la línea."
+    "documentation": "Transparencia de la línea. El valor predeterminado es <code>0</code>."
   },
   "@roblox/globaltype/EditableImage.DrawLine/param/5": {
-    "documentation": "Cómo se combinan los píxeles dibujados (fuente) con los píxeles existentes de esta imagen (destino)."
+    "documentation": "Cómo se combinan los píxeles dibujados (fuente) con los píxeles existentes de esta imagen (destino). El valor predeterminado es <code>ImageCombineType.Overwrite</code>."
   },
   "@roblox/globaltype/EditableImage.DrawLine/param/6": {
     "documentation": "Determina si se aplica suavizado de bordes a la línea. Cuando se establece en <code>AntiAliasing.Enabled</code>, los bordes de la línea son suaves. Cuando se establece en <code>AntiAliasing.Disabled</code>, los bordes de la línea son duros."
@@ -39283,10 +39574,10 @@
     "documentation": "Color del rectángulo."
   },
   "@roblox/globaltype/EditableImage.DrawRectangle/param/4": {
-    "documentation": "Transparencia del rectángulo."
+    "documentation": "Transparencia del rectángulo. El valor predeterminado es <code>0</code>."
   },
   "@roblox/globaltype/EditableImage.DrawRectangle/param/5": {
-    "documentation": "Cómo se combinan los píxeles dibujados (fuente) con los píxeles existentes de esta imagen (destino)."
+    "documentation": "Cómo se combinan los píxeles dibujados (fuente) con los píxeles existentes de esta imagen (destino). El valor predeterminado es <code>ImageCombineType.Overwrite</code>."
   },
   "@roblox/globaltype/EditableImage.DrawRectangle/param/6": {
     "documentation": "Determina cómo se mezclarán los valores alfa de este dibujo. Este parámetro no está disponible; los valores distintos de <code>ImageAlphaType.Default</code> no son compatibles."
@@ -51348,6 +51639,195 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Hint",
     "code_sample": ""
   },
+  "@roblox/globaltype/AudioFDNReverb": {
+    "documentation": "",
+    "keys": {
+      "Bypass": "@roblox/globaltype/AudioFDNReverb.Bypass",
+      "Dry": "@roblox/globaltype/AudioFDNReverb.Dry",
+      "RoomSize": "@roblox/globaltype/AudioFDNReverb.RoomSize",
+      "Wet": "@roblox/globaltype/AudioFDNReverb.Wet",
+      "GetConnectedWires": "@roblox/globaltype/AudioFDNReverb.GetConnectedWires",
+      "GetInputPins": "@roblox/globaltype/AudioFDNReverb.GetInputPins",
+      "GetOutputPins": "@roblox/globaltype/AudioFDNReverb.GetOutputPins"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.Bypass": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#Bypass",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.Dry": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#Dry",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.RoomSize": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#RoomSize",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.Wet": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#Wet",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/0"
+      },
+      {
+        "name": "pin",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#GetConnectedWires",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetInputPins/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetInputPins/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetInputPins": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetInputPins/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/AudioFDNReverb.GetInputPins/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#GetInputPins",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetOutputPins/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetOutputPins/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetOutputPins": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetOutputPins/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/AudioFDNReverb.GetOutputPins/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#GetOutputPins",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/0": {
+    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/1": {
+    "documentation": "La función de callback que se invoca cada vez que se activa el evento."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect": {
+    "documentation": "Conecta la función dada al evento y devuelve un <code>RBXScriptConnection</code> que lo representa.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Connect",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/0"
+      },
+      {
+        "name": "func",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/1"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/0": {
+    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/1": {
+    "documentation": "La función de callback que se invoca cuando se activa el evento en un contexto de ejecución paralelo."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel": {
+    "documentation": "Conecta la función dada al evento y devuelve un <code>RBXScriptConnection</code> que lo representa.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#ConnectParallel",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/0"
+      },
+      {
+        "name": "func",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/1"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/0": {
+    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/1": {
+    "documentation": "La función de callback que se invoca la próxima vez que se activa el evento, después de lo cual se desconecta automáticamente."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once": {
+    "documentation": "Conecta la función dada al evento (para una sola invocación) y devuelve un <code>RBXScriptConnection</code> que lo representa.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Once",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/0"
+      },
+      {
+        "name": "func",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/1"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait/param/0": {
+    "documentation": "Un objeto que ejecuta funciones conectadas ante una ocurrencia específica."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait": {
+    "documentation": "Cede el hilo actual hasta que se dispare la señal y devuelve los argumentos proporcionados por la señal.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Wait",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait/param/0"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged": {
+    "documentation": "",
+    "keys": {
+      "Connect": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect",
+      "ConnectParallel": "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel",
+      "Once": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once",
+      "Wait": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#WiringChanged",
+    "code_sample": ""
+  },
   "@roblox/globaltype/RemoteCommandService": {
     "documentation": "Servicio de Team Create que ejecuta comandos Luau enviados desde un cliente de Studio en el servidor de edición colaborativa y retransmite su salida de vuelta a ese cliente.",
     "keys": {
@@ -60276,6 +60756,100 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ManualGlue",
     "code_sample": ""
   },
+  "@roblox/globaltype/TestFailure": {
+    "documentation": "Detalles de una verificación fallida en una prueba.",
+    "keys": {
+      "Line": "@roblox/globaltype/TestFailure.Line",
+      "Matcher": "@roblox/globaltype/TestFailure.Matcher",
+      "Message": "@roblox/globaltype/TestFailure.Message",
+      "StackTrace": "@roblox/globaltype/TestFailure.StackTrace",
+      "GetActual": "@roblox/globaltype/TestFailure.GetActual",
+      "GetExpected": "@roblox/globaltype/TestFailure.GetExpected",
+      "GetSource": "@roblox/globaltype/TestFailure.GetSource"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.Line": {
+    "documentation": "La línea en la que se llamó a la verificación fallida.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#Line",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.Matcher": {
+    "documentation": "El tipo de comparación que falló.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#Matcher",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.Message": {
+    "documentation": "El mensaje que describe la verificación fallida.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#Message",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.StackTrace": {
+    "documentation": "Reservado para uso futuro; actualmente siempre está vacío.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#StackTrace",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.GetActual/param/0": {
+    "documentation": "Detalles de una verificación fallida en una prueba."
+  },
+  "@roblox/globaltype/TestFailure.GetActual/return/0": {
+    "documentation": "El <code>actualValue</code> pasado a la verificación fallida."
+  },
+  "@roblox/globaltype/TestFailure.GetActual": {
+    "documentation": "Devuelve el valor que recibió la verificación.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestFailure.GetActual/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestFailure.GetActual/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetActual",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.GetExpected/param/0": {
+    "documentation": "Detalles de una verificación fallida en una prueba."
+  },
+  "@roblox/globaltype/TestFailure.GetExpected/return/0": {
+    "documentation": "El <code>expectedValue</code> pasado a la verificación fallida."
+  },
+  "@roblox/globaltype/TestFailure.GetExpected": {
+    "documentation": "Devuelve el valor que la verificación esperaba.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestFailure.GetExpected/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestFailure.GetExpected/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetExpected",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.GetSource/param/0": {
+    "documentation": "Detalles de una verificación fallida en una prueba."
+  },
+  "@roblox/globaltype/TestFailure.GetSource/return/0": {
+    "documentation": "El script, o <code>nil</code> si no es conocido o ya no existe."
+  },
+  "@roblox/globaltype/TestFailure.GetSource": {
+    "documentation": "Devuelve el script desde el cual se llamó a la verificación fallida.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestFailure.GetSource/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestFailure.GetSource/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetSource",
+    "code_sample": ""
+  },
   "@roblox/globaltype/ServerReplicator": {
     "documentation": "El <code>NetworkReplicator</code> del lado del servidor que gestiona la replicación de datos cambios del modelo entre el servidor y un único cliente conectado.",
     "keys": {},
@@ -65615,6 +66189,12 @@
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Selection#SelectionChanged",
     "code_sample": "local selection = game:GetService(\"Selection\")\n\nselection.SelectionChanged:Connect(function()\n\tprint(\"La selección contiene \" .. #selection:Get() .. \" elementos.\")\nend)"
+  },
+  "@roblox/globaltype/SmoothVoxelsUpgraderService": {
+    "documentation": "A service that converts a place's legacy smooth terrain voxels into the newer signed-distance-field (SDF) representation.",
+    "keys": {},
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/SmoothVoxelsUpgraderService",
+    "code_sample": ""
   },
   "@roblox/globaltype/MakeupDescription": {
     "documentation": "Describe la apariencia de un elemento de maquillaje para el <code>HumanoidDescription</code>.",
@@ -76510,6 +77090,76 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/UserInputService#WindowFocusReleased",
     "code_sample": "local UserInputService = game:GetService(\"UserInputService\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\n\nlocal awayEvent = ReplicatedStorage:WaitForChild(\"AwayEvent\")\n\nlocal function focusGained()\n\tawayEvent:FireServer(false)\nend\n\nlocal function focusReleased()\n\tawayEvent:FireServer(true)\nend\n\nUserInputService.WindowFocused:Connect(focusGained)\nUserInputService.WindowFocusReleased:Connect(focusReleased)"
   },
+  "@roblox/globaltype/TestRunResult": {
+    "documentation": "El resultado de una ejecución de prueba iniciada por <code>TestService:RunTestsAsync()</code>.",
+    "keys": {
+      "Duration": "@roblox/globaltype/TestRunResult.Duration",
+      "Failed": "@roblox/globaltype/TestRunResult.Failed",
+      "Passed": "@roblox/globaltype/TestRunResult.Passed",
+      "Skipped": "@roblox/globaltype/TestRunResult.Skipped",
+      "Status": "@roblox/globaltype/TestRunResult.Status",
+      "Summary": "@roblox/globaltype/TestRunResult.Summary",
+      "Total": "@roblox/globaltype/TestRunResult.Total",
+      "GetTests": "@roblox/globaltype/TestRunResult.GetTests"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Duration": {
+    "documentation": "Cuánto tiempo tomó la ejecución, en segundos.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Duration",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Failed": {
+    "documentation": "El número de pruebas que fallaron o se agotaron.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Failed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Passed": {
+    "documentation": "El número de pruebas que pasaron.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Passed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Skipped": {
+    "documentation": "El número de pruebas que fueron omitidas.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Skipped",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Status": {
+    "documentation": "El resultado de toda la ejecución.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Status",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Summary": {
+    "documentation": "Una descripción en una línea de los resultados de la ejecución.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Summary",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Total": {
+    "documentation": "El número de pruebas que incluyó la ejecución.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Total",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.GetTests/param/0": {
+    "documentation": "El resultado de una ejecución de prueba iniciada por <code>TestService:RunTestsAsync()</code>."
+  },
+  "@roblox/globaltype/TestRunResult.GetTests/return/0": {
+    "documentation": "Un array de objetos <code>TestResult</code>, en el orden en que se ejecutaron las pruebas."
+  },
+  "@roblox/globaltype/TestRunResult.GetTests": {
+    "documentation": "Devuelve el resultado de cada prueba en la ejecución.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestRunResult.GetTests/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestRunResult.GetTests/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#GetTests",
+    "code_sample": ""
+  },
   "@roblox/globaltype/VelocityMotor": {
     "documentation": "Un <code>Motor</code>-like <code>JointInstance</code> que forma su conexión utilizando un <code>MotorFeature</code> y un <code>Hole</code>.",
     "keys": {
@@ -79985,6 +80635,268 @@
   "@roblox/globaltype/BodyForce.force": {
     "documentation": "<strong>Deprecated:</strong> Esta propiedad obsoleta es una variante de <code>BodyForce.Force</code> que se debe usar en su lugar.<br>Determina la cantidad de fuerza aplicada en cada eje.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/BodyForce#force",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService": {
+    "documentation": "",
+    "keys": {
+      "CreateDirectories": "@roblox/globaltype/FileSystemService.CreateDirectories",
+      "Exists": "@roblox/globaltype/FileSystemService.Exists",
+      "IsDirectory": "@roblox/globaltype/FileSystemService.IsDirectory",
+      "IsRegularFile": "@roblox/globaltype/FileSystemService.IsRegularFile",
+      "ReadFile": "@roblox/globaltype/FileSystemService.ReadFile",
+      "Remove": "@roblox/globaltype/FileSystemService.Remove",
+      "RemoveAll": "@roblox/globaltype/FileSystemService.RemoveAll",
+      "Walk": "@roblox/globaltype/FileSystemService.Walk",
+      "WriteFile": "@roblox/globaltype/FileSystemService.WriteFile"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.CreateDirectories/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.CreateDirectories/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.CreateDirectories": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.CreateDirectories/param/0"
+      },
+      {
+        "name": "folderPath",
+        "documentation": "@roblox/globaltype/FileSystemService.CreateDirectories/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#CreateDirectories",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.Exists/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.Exists/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.Exists/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#Exists",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.IsDirectory/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.IsDirectory/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.IsDirectory/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#IsDirectory",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.IsRegularFile/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.IsRegularFile/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.IsRegularFile/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#IsRegularFile",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/param/2": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.ReadFile/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.ReadFile/param/1"
+      },
+      {
+        "name": "mode",
+        "documentation": "@roblox/globaltype/FileSystemService.ReadFile/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.ReadFile/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#ReadFile",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.Remove/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Remove/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Remove": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.Remove/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.Remove/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#Remove",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.RemoveAll/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.RemoveAll/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.RemoveAll": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.RemoveAll/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.RemoveAll/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#RemoveAll",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk/param/2": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.Walk/param/0"
+      },
+      {
+        "name": "folderPath",
+        "documentation": "@roblox/globaltype/FileSystemService.Walk/param/1"
+      },
+      {
+        "name": "mode",
+        "documentation": "@roblox/globaltype/FileSystemService.Walk/param/2"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#Walk",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/2": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/3": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/1"
+      },
+      {
+        "name": "content",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/2"
+      },
+      {
+        "name": "mode",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/3"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#WriteFile",
     "code_sample": ""
   },
   "@roblox/globaltype/PluginManagementService": {
@@ -96885,7 +97797,7 @@
     "documentation": "Un objeto opcional <code>TeleportOptions</code> que contiene argumentos adicionales para la llamada a <code>TeleportService:TeleportAsync()</code>. Si esto no se pasa, no se devolverá ningún resultado."
   },
   "@roblox/globaltype/TeleportService.TeleportAsync/return/0": {
-    "documentation": "Si se pasa un parámetro <code>TeleportOptions</code>, esto será un objeto <code>TeleportAsyncResult</code> que proporciona información sobre el destino final del teletransporte."
+    "documentation": "Si se pasa un parámetro <code>TeleportOptions</code> con un destino de servidor VIP o reservado, esto será un objeto <code>TeleportAsyncResult</code> que proporciona información sobre el destino final del teletransporte."
   },
   "@roblox/globaltype/TeleportService.TeleportAsync": {
     "documentation": "El método integral para teletransportar a un jugador o grupo de jugadores de un servidor a otro.",
@@ -99688,7 +100600,7 @@
       "Source": "@roblox/globaltype/ModuleScript.Source"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ModuleScript",
-    "code_sample": "-- Las tablas almacenan múltiples valores en una variable\nlocal MyFunctions = {}\n\n-- Añadir algunas funciones a la tabla\nfunction MyFunctions.foo()\n\tprint(\"¡Foo!\")\nend\n\nfunction MyFunctions.bar()\n\tprint(\"¡Bar!\")\nend\n\n-- Los ModuleScripts deben devolver exactamente un valor\nreturn MyFunctions"
+    "code_sample": "-- Las tablas almacenan múltiples valores en una variable\nlocal MyFunctions = {}\n\n-- Agrega algunas funciones a la tabla\nfunction MyFunctions.foo()\n\tprint(\"¡Foo!\")\nend\n\nfunction MyFunctions.bar()\n\tprint(\"¡Bar!\")\nend\n\n-- Los ModuleScripts deben devolver exactamente un valor\nreturn MyFunctions"
   },
   "@roblox/globaltype/ModuleScript.LinkedSource": {
     "documentation": "<strong>Deprecated:</strong> Esta propiedad ahora está reemplazada por <a href=\"../../../projects/assets/packages.md\">packages</a> que tiene mayor funcionalidad.<br>Se utiliza para almacenar una URL que apunta a una fuente de script en línea. Vincula el código en línea a la <code>Script.Source</code> del script.",
@@ -99704,6 +100616,92 @@
     "documentation": "Un servicio que obtiene y almacena en caché representaciones de contenido de activos SLIM (Modelos Interactivos Ligeros y Escalables) para el renderizado de modelos.",
     "keys": {},
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/SlimContentProvider",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place.",
+    "keys": {
+      "GetActiveRollouts": "@roblox/globaltype/PlaceSettings.GetActiveRollouts",
+      "GetRolloutState": "@roblox/globaltype/PlaceSettings.GetRolloutState",
+      "SetRolloutState": "@roblox/globaltype/PlaceSettings.SetRolloutState"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings.GetActiveRollouts/param/0": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place."
+  },
+  "@roblox/globaltype/PlaceSettings.GetActiveRollouts/return/0": {
+    "documentation": "An array of rollout setting names. Pass any of these names to <code>PlaceSettings:GetRolloutState()</code> or <code>PlaceSettings:SetRolloutState()</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.GetActiveRollouts": {
+    "documentation": "Returns the names of the rollout settings that can currently be read and set.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/PlaceSettings.GetActiveRollouts/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/PlaceSettings.GetActiveRollouts/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetActiveRollouts",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState/param/0": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place."
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState/param/1": {
+    "documentation": "The name of the rollout setting, as returned by <code>PlaceSettings:GetActiveRollouts()</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState/return/0": {
+    "documentation": "The stored value of the setting, typically an <code>EnumItem</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState": {
+    "documentation": "Returns the current value of the named rollout setting.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/PlaceSettings.GetRolloutState/param/0"
+      },
+      {
+        "name": "rolloutName",
+        "documentation": "@roblox/globaltype/PlaceSettings.GetRolloutState/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/PlaceSettings.GetRolloutState/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetRolloutState",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState/param/0": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place."
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState/param/1": {
+    "documentation": "The name of the rollout setting, as returned by <code>PlaceSettings:GetActiveRollouts()</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState/param/2": {
+    "documentation": "The new value, which must be the same type as the setting's current value."
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState": {
+    "documentation": "Sets the value of the named rollout setting.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/PlaceSettings.SetRolloutState/param/0"
+      },
+      {
+        "name": "rolloutName",
+        "documentation": "@roblox/globaltype/PlaceSettings.SetRolloutState/param/1"
+      },
+      {
+        "name": "state",
+        "documentation": "@roblox/globaltype/PlaceSettings.SetRolloutState/param/2"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetRolloutState",
     "code_sample": ""
   },
   "@roblox/globaltype/Explosion": {
@@ -103087,7 +104085,7 @@
       "@roblox/globaltype/Players.GetCharacterAppearanceInfoAsync/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Players#GetCharacterAppearanceInfoAsync",
-    "code_sample": ""
+    "code_sample": "local Players = game:GetService(\"Players\")\n\n-- El ID de usuario a buscar (1 es la cuenta de Roblox)\nlocal USER_ID = 1\n\n-- La llamada llega al sitio web de Roblox, por lo que puede fallar\nlocal success, appearanceInfo = pcall(function()\n\treturn Players:GetCharacterAppearanceInfoAsync(USER_ID)\nend)\n\nif not success then\n\twarn(\"No se pudo obtener la información de apariencia:\", appearanceInfo)\n\treturn\nend\n\nprint(\"Tipo de avatar:\", appearanceInfo.playerAvatarType) --> R15 o R6\nprint(\"Escala de altura:\", appearanceInfo.scales.height)\n\n-- Lista cada activo que el avatar está usando\nfor _, asset in appearanceInfo.assets do\n\tprint(`{asset.assetType.name}: {asset.name} ({asset.id})`)\nend"
   },
   "@roblox/globaltype/Players.GetFriendsAsync/param/0": {
     "documentation": "Un servicio que contiene objetos <code>Player</code> conectados actualmente."
@@ -113735,6 +114733,35 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/AccessoryType",
     "code_sample": ""
   },
+  "@roblox/enum/ParticleEmitter2DEmissionMode.Point": {
+    "documentation": "Particles emit from a single point at the center of the parent <code>GuiObject</code>, or from an ellipse around it if <code>EmissionSpread</code> is increased.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode#Point",
+    "code_sample": ""
+  },
+  "@roblox/enum/ParticleEmitter2DEmissionMode.BoundingBox": {
+    "documentation": "Particles emit from anywhere within the bounds of the parent <code>GuiObject</code>.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode#BoundingBox",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.ParticleEmitter2DEmissionMode": {
+    "documentation": "Determines the region of a <code>ParticleEmitter2D</code> object's parent <code>GuiObject</code> that particles emit from.",
+    "keys": {
+      "Point": "@roblox/enum/ParticleEmitter2DEmissionMode.Point",
+      "BoundingBox": "@roblox/enum/ParticleEmitter2DEmissionMode.BoundingBox"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode",
+    "code_sample": ""
+  },
   "@roblox/enum/AvatarSettingsJumpMode.JumpHeight": {
     "documentation": "El salto del avatar está configurado usando <code>Humanoid.JumpHeight</code>, que especifica la altura de salto objetivo en studs. Corresponde a <code>Humanoid.UseJumpPower</code> siendo falso.",
     "keys": {
@@ -118880,6 +119907,57 @@
       "Failed": "@roblox/enum/AvatarPromptResult.Failed"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/AvatarPromptResult",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.Pass": {
+    "documentation": "Al menos una prueba pasó, y ninguna prueba falló o se agotó el tiempo.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Pass",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.Fail": {
+    "documentation": "Al menos una prueba falló o se agotó el tiempo.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Fail",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.NoTests": {
+    "documentation": "Ninguna prueba registrada coincidió con el filtro de la ejecución, por lo que no se ejecutó nada.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#NoTests",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.Skipped": {
+    "documentation": "Se seleccionaron pruebas, pero todas fueron omitidas.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Skipped",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.TestRunStatus": {
+    "documentation": "El resultado de una ejecución iniciada por <code>TestService:RunTestsAsync()</code>.",
+    "keys": {
+      "Pass": "@roblox/enum/TestRunStatus.Pass",
+      "Fail": "@roblox/enum/TestRunStatus.Fail",
+      "NoTests": "@roblox/enum/TestRunStatus.NoTests",
+      "Skipped": "@roblox/enum/TestRunStatus.Skipped"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus",
     "code_sample": ""
   },
   "@roblox/enum/KeyCodeStringFormat.Default": {
@@ -126460,6 +127538,46 @@
       "Inner": "@roblox/enum/BorderStrokePosition.Inner"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/BorderStrokePosition",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChatCommandMatchMode.StartsWith": {
+    "documentation": "El mensaje comienza con el alias, luego termina o continúa con un espacio. Con el alias <code>/wave</code>, <code>/wave</code> y <code>/wave hi</code> coinciden, mientras que <code>/waves</code> y <code>Hi /wave</code> no.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#StartsWith",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChatCommandMatchMode.Exact": {
+    "documentation": "El mensaje completo es igual al alias. Con el alias <code>wave</code>, <code>wave</code> coincide, mientras que <code>wave hi</code> y <code>Hi wave</code> no.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#Exact",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChatCommandMatchMode.WholeWord": {
+    "documentation": "El alias ocurre como su propia palabra. El byte antes de él es el inicio del mensaje o un espacio en blanco, y el byte después de él es el final, un espacio en blanco, o puntuación. <code>wave</code> coincide dentro de <code>Hello wave!</code> y <code>wave hi</code>, pero no <code>waves</code>.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#WholeWord",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.TextChatCommandMatchMode": {
+    "documentation": "Cómo <code>TextChatCommand</code> compara un mensaje con sus alias.",
+    "keys": {
+      "StartsWith": "@roblox/enum/TextChatCommandMatchMode.StartsWith",
+      "Exact": "@roblox/enum/TextChatCommandMatchMode.Exact",
+      "WholeWord": "@roblox/enum/TextChatCommandMatchMode.WholeWord"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode",
     "code_sample": ""
   },
   "@roblox/enum/TrackerFaceTrackingStatus.FaceTrackingSuccess": {
@@ -141148,6 +142266,57 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/CollaboratorStatus",
     "code_sample": ""
   },
+  "@roblox/enum/TestCaseStatus.Pass": {
+    "documentation": "El callback de la prueba devolvió y ninguna de sus verificaciones falló.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Pass",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestCaseStatus.Fail": {
+    "documentation": "Una verificación en la prueba falló, o el callback de la prueba lanzó un error.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Fail",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestCaseStatus.TimedOut": {
+    "documentation": "La prueba se ejecutó más allá de su <code>TestCase.TimeoutSec</code>, o el script del lugar tuvo un timeout que la detuvo. Cuenta como un fallo.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#TimedOut",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestCaseStatus.Skipped": {
+    "documentation": "La prueba no produjo un resultado, por ejemplo, porque llamó a <code>TestExecutionContext:Skip()</code>. No cuenta como un fallo.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Skipped",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.TestCaseStatus": {
+    "documentation": "Cómo una prueba terminó en una ejecución iniciada por <code>TestService:RunTestsAsync()</code>.",
+    "keys": {
+      "Pass": "@roblox/enum/TestCaseStatus.Pass",
+      "Fail": "@roblox/enum/TestCaseStatus.Fail",
+      "TimedOut": "@roblox/enum/TestCaseStatus.TimedOut",
+      "Skipped": "@roblox/enum/TestCaseStatus.Skipped"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus",
+    "code_sample": ""
+  },
   "@roblox/enum/ChatColor.Blue": {
     "documentation": "El color de chat azul; el valor predeterminado pasado a <code>Chat()</code> y <code>ChatLocal()</code>.",
     "keys": {
@@ -145050,6 +146219,90 @@
       "IncludeContactedMechanisms": "@roblox/enum/IKCollisionsMode.IncludeContactedMechanisms"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/IKCollisionsMode",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Profanity": {
+    "documentation": "Profane content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Profanity",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.HighSeverity": {
+    "documentation": "High-severity harm.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#HighSeverity",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Bullying": {
+    "documentation": "Bullying content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Bullying",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Discrimination": {
+    "documentation": "Discriminatory content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Discrimination",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Violence": {
+    "documentation": "Violent content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Violence",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.RomanticOrSexual": {
+    "documentation": "Romantic or sexual content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#RomanticOrSexual",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Other": {
+    "documentation": "Any other policy violation.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Other",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.ModerationResultLabel": {
+    "documentation": "Identifies the policy category a moderation violation falls under.",
+    "keys": {
+      "Profanity": "@roblox/enum/ModerationResultLabel.Profanity",
+      "HighSeverity": "@roblox/enum/ModerationResultLabel.HighSeverity",
+      "Bullying": "@roblox/enum/ModerationResultLabel.Bullying",
+      "Discrimination": "@roblox/enum/ModerationResultLabel.Discrimination",
+      "Violence": "@roblox/enum/ModerationResultLabel.Violence",
+      "RomanticOrSexual": "@roblox/enum/ModerationResultLabel.RomanticOrSexual",
+      "Other": "@roblox/enum/ModerationResultLabel.Other"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel",
     "code_sample": ""
   },
   "@luau/global/math": {
@@ -149656,7 +150909,7 @@
       "@luau/global/collectgarbage/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#collectgarbage",
-    "code_sample": ""
+    "code_sample": "-- \"count\" es la única opción disponible en el sandbox de Roblox\nlocal kilobytes = collectgarbage(\"count\")\nprint(`Luau está usando {math.floor(kilobytes)} KB de memoria`)"
   },
   "@luau/global/error/param/0": {
     "documentation": "El mensaje de error a mostrar."
@@ -149690,7 +150943,7 @@
       "@luau/global/gcinfo/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#gcinfo",
-    "code_sample": ""
+    "code_sample": "local heapKilobytes = gcinfo()\nprint(`La memoria está utilizando {heapKilobytes} KB`)\nprint(type(heapKilobytes)) --> number"
   },
   "@luau/global/getfenv/param/0": {
     "documentation": "El nivel de pila (int) del entorno que se devolverá; o la función cuyo entorno será devuelto."
@@ -149710,7 +150963,7 @@
       "@luau/global/getfenv/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#getfenv",
-    "code_sample": ""
+    "code_sample": "-- El nivel 0 es el entorno global del script actual\nlocal env = getfenv(0)\nprint(env.print == print) --> true\n\n-- La misma tabla se devuelve cada vez dentro del mismo hilo\nprint(getfenv(0) == env) --> true"
   },
   "@luau/global/getmetatable/param/0": {
     "documentation": "El valor para obtener la metatabla."
@@ -149785,7 +151038,7 @@
       "@luau/global/loadstring/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#loadstring",
-    "code_sample": ""
+    "code_sample": "-- LoadStringEnabled debe estar activado en ServerScriptService\nlocal compiled, errorMessage = loadstring(\"return 1 + 2\")\n\nif compiled then\n\tprint(compiled()) --> 3\nelse\n\tprint(\"Error al cargar:\", errorMessage)\nend\n\n-- El código inválido devuelve nil seguido de un mensaje de error\nlocal broken, syntaxError = loadstring(\"return +\")\nprint(broken, syntaxError) --> nil  <el error de sintaxis>"
   },
   "@luau/global/newproxy/param/0": {
     "documentation": "Si se debe adjuntar una metatabla vacía al nuevo userdata."
@@ -149805,7 +151058,7 @@
       "@luau/global/newproxy/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#newproxy",
-    "code_sample": ""
+    "code_sample": "-- Crea un proxy con una metatable para implementar tostring personalizado\nlocal proxy = newproxy(true)\nlocal mt = getmetatable(proxy)\n\nmt.__tostring = function()\n\treturn \"MiProxy\"\nend\n\nprint(tostring(proxy)) --> MiProxy\nprint(type(proxy)) --> userdata\n\n-- Sin una metatable, un proxy es solo un token de identidad único\nlocal token = newproxy()\nprint(getmetatable(token)) --> nil"
   },
   "@luau/global/next/param/0": {
     "documentation": "La tabla a ser recorrida."
@@ -149910,7 +151163,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#print",
-    "code_sample": ""
+    "code_sample": "print(\"Hola\", 42, true, nil) --> Hola 42 true nil\n\n-- Un __tostring metamétodo controla cómo se imprime una tabla\nlocal point = setmetatable({}, {\n\t__tostring = function()\n\t\treturn \"Point(1, 2)\"\n\tend,\n})\nprint(point) --> Point(1, 2)"
   },
   "@luau/global/rawequal/param/0": {
     "documentation": "La primera variable a comparar."
@@ -149937,7 +151190,7 @@
       "@luau/global/rawequal/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawequal",
-    "code_sample": ""
+    "code_sample": "local a = setmetatable({}, {__eq = function() return true end})\nlocal b = setmetatable({}, {__eq = function() return true end})\nprint(a == b) --> true (se activa el metamétodo)\nprint(rawequal(a, b)) --> false (objetos diferentes)\nprint(rawequal(a, a)) --> true (mismo objeto)"
   },
   "@luau/global/rawget/param/0": {
     "documentation": "La tabla que se va a referenciar."
@@ -149964,7 +151217,7 @@
       "@luau/global/rawget/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawget",
-    "code_sample": ""
+    "code_sample": "local fallback = {x = 10}\nlocal t = setmetatable({}, {__index = fallback})\nprint(t.x) --> 10 (encontrado a través de __index)\nprint(rawget(t, \"x\")) --> nil (no está en t mismo)\nt.y = 20\nprint(rawget(t, \"y\")) --> 20 (almacenado directamente en t)"
   },
   "@luau/global/rawlen/param/0": {
     "documentation": "La tabla que se va a referenciar."
@@ -149984,7 +151237,7 @@
       "@luau/global/rawlen/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawlen",
-    "code_sample": ""
+    "code_sample": "local t = setmetatable({1, 2, 3}, {__len = function() return 999 end})\nprint(#t) --> 999 (se activa el metamétodo)\nprint(rawlen(t)) --> 3 (longitud real del array)\nprint(rawlen(\"hello\")) --> 5"
   },
   "@luau/global/rawset/param/0": {
     "documentation": "La tabla que se va a referenciar."
@@ -150018,7 +151271,7 @@
       "@luau/global/rawset/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawset",
-    "code_sample": ""
+    "code_sample": "local log = {}\nlocal proxy = setmetatable({}, {\n\t__newindex = function(t, k, v)\n\t\ttable.insert(log, k)\n\t\trawset(t, k, v) -- almacena realmente el valor\n\tend,\n})\n\nrawset(proxy, \"x\", 42) -- omite __newindex; no se crea entrada en el log\nproxy.y = 7 -- activa __newindex; entrada en el log creada\nprint(proxy.x, proxy.y) --> 42  7\nprint(#log) --> 1 (solo \"y\" fue registrado)"
   },
   "@luau/global/require/param/0": {
     "documentation": "El <code>ModuleScript</code> que se ejecutará para recuperar el valor de retorno que proporciona, o una referencia a uno (una ruta de cadena o un ID de asset)."
@@ -150092,7 +151345,7 @@
       "@luau/global/setfenv/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#setfenv",
-    "code_sample": ""
+    "code_sample": "local function greet()\n\treturn greeting\nend\n\n-- Darle a la función su propio entorno\nsetfenv(greet, {greeting = \"hola desde un entorno personalizado\"})\nprint(greet()) --> hola desde un entorno personalizado"
   },
   "@luau/global/setmetatable/param/0": {
     "documentation": "La tabla para establecer la metatable de."
@@ -150186,7 +151439,7 @@
       "@luau/global/type/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#type",
-    "code_sample": ""
+    "code_sample": "print(type(nil)) --> nil\nprint(type(42)) --> número\nprint(type(\"text\")) --> cadena\nprint(type(true)) --> booleano\nprint(type({})) --> tabla\nprint(type(print)) --> función\nprint(type(coroutine.create(print))) --> hilo\nprint(type(newproxy())) --> userdata\nprint(type(buffer.create(8))) --> buffer\nprint(type(vector.create(1, 2, 3))) --> vector"
   },
   "@luau/global/unpack/param/0": {
     "documentation": "La lista de elementos a ser desempacados."
@@ -150220,7 +151473,7 @@
       "@luau/global/unpack/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#unpack",
-    "code_sample": ""
+    "code_sample": "local t = {10, 20, 30, 40, 50}\nprint(unpack(t)) --> 10  20  30  40  50\nprint(unpack(t, 2, 4)) --> 20  30  40\n\n-- Patrón común: reenvío de una lista de argumentos almacenada\nlocal function describe(count, greeting, flag)\n\tprint(count, greeting, flag)\nend\n\nlocal args = {1, \"hola\", true}\ndescribe(unpack(args)) --> 1  hola  true"
   },
   "@luau/global/xpcall/param/0": {
     "documentation": "La función que se llamará en modo protegido."
@@ -150263,12 +151516,12 @@
   "@luau/global/_G": {
     "documentation": "Una tabla que se comparte entre todos los scripts del mismo nivel de contexto.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#_G",
-    "code_sample": ""
+    "code_sample": "-- El Script A almacena un valor en _G\n_G.mySharedValue = \"hola desde el Script A\"\n\n-- El Script B, que se ejecuta en el mismo nivel de contexto, puede leerlo\nprint(_G.mySharedValue) --> hola desde el Script A\n\n-- Cualquier función también puede leer y actualizar el estado compartido\n_G.counter = (_G.counter or 0) + 1\nprint(_G.counter) --> 1"
   },
   "@luau/global/_VERSION": {
     "documentation": "Una variable global que contiene una cadena que representa la versión actual del intérprete.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#_VERSION",
-    "code_sample": ""
+    "code_sample": "print(_VERSION) --> Luau\nprint(type(_VERSION)) --> string"
   },
   "@roblox/global/delay/param/0": {
     "documentation": "La cantidad de tiempo que esta función estará en cola antes de ser ejecutada."

@@ -1723,6 +1723,29 @@
                     ]
                 },
                 {
+                    "name": "GetInterstitialAdStatus",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "string",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Monetization"
+                    ]
+                },
+                {
                     "name": "GetReportAdInfo",
                     "isUserFacing": false,
                     "memberType": "Function",
@@ -4592,7 +4615,7 @@
             "members": [
                 {
                     "name": "AddAnimatedImageClipAsync",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -4622,7 +4645,7 @@
                     },
                     "isYieldable": true,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
                     "capabilities": [
@@ -4631,7 +4654,7 @@
                 },
                 {
                     "name": "GetAnimatedImageClipFramesAsync",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -4656,7 +4679,7 @@
                     },
                     "isYieldable": true,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
                     "capabilities": [
@@ -4665,7 +4688,7 @@
                 },
                 {
                     "name": "GetAnimatedImageClipsAsync",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -4685,7 +4708,7 @@
                     },
                     "isYieldable": true,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
                     "capabilities": [
@@ -4694,7 +4717,7 @@
                 },
                 {
                     "name": "GetAnimatedImageClipsChangedSignal",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -4714,7 +4737,7 @@
                     },
                     "isYieldable": false,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
                     "capabilities": [
@@ -4723,7 +4746,7 @@
                 },
                 {
                     "name": "GetAnimatedImageFrameIndexAtTimeAsync",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -4753,7 +4776,7 @@
                     },
                     "isYieldable": true,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
                     "capabilities": [
@@ -6039,11 +6062,11 @@
         },
         {
             "name": "AnimationPlayer",
-            "isUserFacing": false,
+            "isUserFacing": true,
             "baseClass": "Instance",
             "isPublic": true,
             "isScriptCreatable": true,
-            "security": "RobloxScript",
+            "security": "None",
             "members": [
                 {
                     "name": "AnimationContent",
@@ -6055,8 +6078,8 @@
                         "defaultValue": "<Content name=\"AnimationContent\">\n\t<null></null>\n</Content>"
                     },
                     "isPublic": true,
-                    "readSecurity": "RobloxScript",
-                    "writeSecurity": "RobloxScript",
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
                     "isScriptable": true,
                     "isReplicated": true,
                     "isSerialized": true,
@@ -6070,11 +6093,11 @@
                     "type": {
                         "type": "bool",
                         "isEnum": false,
-                        "defaultValue": "false"
+                        "defaultValue": "true"
                     },
                     "isPublic": true,
-                    "readSecurity": "RobloxScript",
-                    "writeSecurity": "RobloxScript",
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
                     "isScriptable": true,
                     "isReplicated": true,
                     "isSerialized": true,
@@ -6109,8 +6132,8 @@
                         "defaultValue": "true"
                     },
                     "isPublic": true,
-                    "readSecurity": "RobloxScript",
-                    "writeSecurity": "RobloxScript",
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
                     "isScriptable": true,
                     "isReplicated": true,
                     "isSerialized": true,
@@ -6119,7 +6142,7 @@
                 },
                 {
                     "name": "Ended",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Event",
                     "type": {
                         "name": "function",
@@ -6132,11 +6155,11 @@
                         ]
                     },
                     "isPublic": true,
-                    "security": "RobloxScript"
+                    "security": "None"
                 },
                 {
                     "name": "GetParameter",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -6156,7 +6179,7 @@
                     },
                     "isYieldable": false,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false
                 },
@@ -6190,7 +6213,7 @@
                         "defaultValue": "false"
                     },
                     "isPublic": true,
-                    "readSecurity": "RobloxScript",
+                    "readSecurity": "None",
                     "isScriptable": true,
                     "isReplicated": false,
                     "isSerialized": true,
@@ -6204,11 +6227,11 @@
                     "type": {
                         "type": "bool",
                         "isEnum": false,
-                        "defaultValue": "false"
+                        "defaultValue": "true"
                     },
                     "isPublic": true,
-                    "readSecurity": "RobloxScript",
-                    "writeSecurity": "RobloxScript",
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
                     "isScriptable": true,
                     "isReplicated": true,
                     "isSerialized": true,
@@ -6243,8 +6266,8 @@
                         "defaultValueMissingReason": "api_dump_not_serializable"
                     },
                     "isPublic": false,
-                    "readSecurity": "RobloxScript",
-                    "writeSecurity": "RobloxScript",
+                    "readSecurity": "RobloxEngine",
+                    "writeSecurity": "RobloxEngine",
                     "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
@@ -6253,7 +6276,7 @@
                 },
                 {
                     "name": "Pause",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -6267,13 +6290,13 @@
                     },
                     "isYieldable": false,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false
                 },
                 {
                     "name": "Play",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -6287,13 +6310,13 @@
                     },
                     "isYieldable": false,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false
                 },
                 {
                     "name": "SetParameter",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -6318,7 +6341,7 @@
                     },
                     "isYieldable": false,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false
                 },
@@ -6332,8 +6355,8 @@
                         "defaultValue": "1"
                     },
                     "isPublic": true,
-                    "readSecurity": "RobloxScript",
-                    "writeSecurity": "RobloxScript",
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
                     "isScriptable": true,
                     "isReplicated": true,
                     "isSerialized": true,
@@ -6342,7 +6365,7 @@
                 },
                 {
                     "name": "Stop",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Function",
                     "type": {
                         "name": "function",
@@ -6356,13 +6379,13 @@
                     },
                     "isYieldable": false,
                     "isCustom": false,
-                    "security": "RobloxScript",
+                    "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false
                 },
                 {
                     "name": "Stopped",
-                    "isUserFacing": false,
+                    "isUserFacing": true,
                     "memberType": "Event",
                     "type": {
                         "name": "function",
@@ -6375,7 +6398,7 @@
                         ]
                     },
                     "isPublic": true,
-                    "security": "RobloxScript"
+                    "security": "None"
                 },
                 {
                     "name": "TimePosition",
@@ -6387,8 +6410,8 @@
                         "defaultValue": "0"
                     },
                     "isPublic": true,
-                    "readSecurity": "RobloxScript",
-                    "writeSecurity": "RobloxScript",
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
                     "isScriptable": true,
                     "isReplicated": false,
                     "isSerialized": false,
@@ -7286,6 +7309,30 @@
                     "simulationAccess": false,
                     "capabilities": [
                         "Animation"
+                    ]
+                },
+                {
+                    "name": "GetInternalDebugData",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "Dictionary",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": true,
+                    "capabilities": [
+                        "Animation",
+                        "InternalTest"
                     ]
                 },
                 {
@@ -13881,6 +13928,32 @@
             "security": "RobloxScript",
             "members": [
                 {
+                    "name": "CloneAndFixUpForUpload",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "Instance",
+                                "isEnum": false,
+                                "identifier": "root"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "Instance",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false
+                },
+                {
                     "name": "FetchAssetQualitySummaryFromGltfAsync",
                     "isUserFacing": false,
                     "memberType": "Function",
@@ -14123,6 +14196,78 @@
                         "results": [
                             {
                                 "type": "string",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": true,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false
+                },
+                {
+                    "name": "GetBundleUploadParts",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "Instance",
+                                "isEnum": false,
+                                "identifier": "root"
+                            },
+                            {
+                                "type": "int",
+                                "isEnum": false,
+                                "identifier": "bundleTypeId"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "Array",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false
+                },
+                {
+                    "name": "ValidateForUploadAsync",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "Array",
+                                "isEnum": false,
+                                "identifier": "instances"
+                            },
+                            {
+                                "type": "Array",
+                                "isEnum": false,
+                                "identifier": "assetTypeIds"
+                            },
+                            {
+                                "type": "int",
+                                "isEnum": false,
+                                "identifier": "bundleTypeId"
+                            },
+                            {
+                                "type": "string",
+                                "isEnum": false,
+                                "identifier": "consumerName"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "Dictionary",
                                 "isEnum": false
                             }
                         ]
@@ -15008,6 +15153,35 @@
                     ]
                 },
                 {
+                    "name": "GetComposedDecalLayers",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "Instance",
+                                "isEnum": false,
+                                "identifier": "decal"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "Array",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "PluginOrOpenCloud"
+                    ]
+                },
+                {
                     "name": "GetCreatorAssetID",
                     "isUserFacing": true,
                     "memberType": "Function",
@@ -15504,6 +15678,30 @@
                     "threadSafety": "ReadSafe",
                     "simulationAccess": false,
                     "capabilities": [
+                        "Environment"
+                    ]
+                },
+                {
+                    "name": "StartDistance",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "float",
+                        "isEnum": false,
+                        "defaultValue": "0"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Environment"
+                    ],
+                    "writeCapabilities": [
                         "Environment"
                     ]
                 }
@@ -21838,6 +22036,30 @@
                     ]
                 },
                 {
+                    "name": "Layout",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "AudioChannelLayout",
+                        "isEnum": true,
+                        "defaultValue": "Stereo"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Audio"
+                    ],
+                    "writeCapabilities": [
+                        "Audio"
+                    ]
+                },
+                {
                     "name": "RecordAsync",
                     "isUserFacing": true,
                     "memberType": "Function",
@@ -26253,6 +26475,24 @@
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
                     "simulationAccess": false
+                },
+                {
+                    "name": "HighFidelityMotionEnabled",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "bool",
+                        "isEnum": false,
+                        "defaultValue": "false"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "RobloxScript",
+                    "writeSecurity": "RobloxScript",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false
                 }
             ]
         },
@@ -26301,6 +26541,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "BackAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -26800,6 +27061,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "FaceAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -26821,6 +27103,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "FrontAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -26842,6 +27145,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "HairAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -26863,6 +27187,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "HeadAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -26926,6 +27271,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "NeckAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -26947,6 +27313,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "ShoulderAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -26968,6 +27355,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "WaistAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27080,6 +27488,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "ClimbAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27559,6 +27988,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "FallAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27580,6 +28030,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "IdleAltAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27601,6 +28072,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "IdleAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27622,6 +28114,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "JumpAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27643,6 +28156,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "MoodAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27664,6 +28198,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "RunAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27685,6 +28240,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "SwimAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27706,6 +28282,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "SwimIdleAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -27727,6 +28324,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "WalkAnimationOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -28588,6 +29206,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "HeadOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -28631,6 +29270,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "LeftArmOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -28652,6 +29312,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "LeftLegOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -28673,6 +29354,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "RightArmOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -28694,6 +29396,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "RightLegOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -28736,6 +29459,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "TorsoOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29128,6 +29872,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "ClassicPantsOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29149,6 +29914,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "ClassicShirtOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29170,6 +29956,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "ClassicTShirtOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29787,6 +30594,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "DressSkirtAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29808,6 +30636,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "JacketAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29829,6 +30678,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "LeftShoeAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29871,6 +30741,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "PantsAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29892,6 +30783,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "RightShoeAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29913,6 +30825,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "ShirtAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29934,6 +30867,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "ShortsAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29955,6 +30909,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "SweaterAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -29976,6 +30951,27 @@
                     "readSecurity": "None",
                     "writeSecurity": "None",
                     "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "AvatarAppearance"
+                    ]
+                },
+                {
+                    "name": "TShirtAccessoryOverrideStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "-1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": true,
                     "threadSafety": "ReadSafe",
@@ -30326,6 +31322,29 @@
                     "security": "None",
                     "capabilities": [
                         "DynamicGeneration"
+                    ]
+                },
+                {
+                    "name": "ClearMockSelfieInput",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "InternalTest"
                     ]
                 },
                 {
@@ -31034,6 +32053,35 @@
                     "security": "RobloxEngine"
                 },
                 {
+                    "name": "SetMockSelfieInput",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "Object",
+                                "isEnum": false,
+                                "identifier": "mockImage"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "InternalTest"
+                    ]
+                },
+                {
                     "name": "UgcValidationFailure",
                     "isUserFacing": false,
                     "memberType": "Event",
@@ -31104,17 +32152,20 @@
                             {
                                 "type": "Instance",
                                 "isEnum": false,
-                                "identifier": "player"
+                                "identifier": "player",
+                                "defaultValue": "nil"
                             },
                             {
                                 "type": "Instance",
                                 "isEnum": false,
-                                "identifier": "accessory"
+                                "identifier": "accessory",
+                                "defaultValue": "nil"
                             },
                             {
                                 "type": "AccessoryType",
                                 "isEnum": true,
-                                "identifier": "accessoryType"
+                                "identifier": "accessoryType",
+                                "defaultValue": "Unknown"
                             }
                         ],
                         "results": [
@@ -31140,17 +32191,20 @@
                             {
                                 "type": "Instance",
                                 "isEnum": false,
-                                "identifier": "player"
+                                "identifier": "player",
+                                "defaultValue": "nil"
                             },
                             {
                                 "type": "Instance",
                                 "isEnum": false,
-                                "identifier": "instance"
+                                "identifier": "instance",
+                                "defaultValue": "nil"
                             },
                             {
                                 "type": "BodyPart",
                                 "isEnum": true,
-                                "identifier": "bodyPart"
+                                "identifier": "bodyPart",
+                                "defaultValue": "Head"
                             }
                         ],
                         "results": [
@@ -31176,12 +32230,14 @@
                             {
                                 "type": "Instance",
                                 "isEnum": false,
-                                "identifier": "player"
+                                "identifier": "player",
+                                "defaultValue": "nil"
                             },
                             {
                                 "type": "Instance",
                                 "isEnum": false,
-                                "identifier": "humanoidDescription"
+                                "identifier": "humanoidDescription",
+                                "defaultValue": "nil"
                             }
                         ],
                         "results": [
@@ -56451,6 +57507,126 @@
             ]
         },
         {
+            "name": "CustomFaceControls",
+            "isUserFacing": false,
+            "baseClass": "FaceControls",
+            "isPublic": true,
+            "isScriptCreatable": true,
+            "security": "RobloxScript",
+            "capabilities": [
+                "Animation"
+            ],
+            "members": [
+                {
+                    "name": "CustomControlNames",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "string",
+                        "isEnum": false,
+                        "defaultValue": ""
+                    },
+                    "isPublic": true,
+                    "readSecurity": "RobloxScript",
+                    "writeSecurity": "RobloxScript",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Animation"
+                    ]
+                },
+                {
+                    "name": "GetControl",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "string",
+                                "isEnum": false,
+                                "identifier": "name"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "float",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Animation"
+                    ]
+                },
+                {
+                    "name": "GetControlNames",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "Array",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Animation"
+                    ]
+                },
+                {
+                    "name": "SetControl",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "string",
+                                "isEnum": false,
+                                "identifier": "name"
+                            },
+                            {
+                                "type": "float",
+                                "isEnum": false,
+                                "identifier": "value"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Animation"
+                    ]
+                }
+            ]
+        },
+        {
             "name": "CustomLog",
             "isUserFacing": true,
             "baseClass": "Instance",
@@ -58827,6 +60003,15 @@
             ]
         },
         {
+            "name": "DataModelChangeLogService",
+            "isUserFacing": false,
+            "baseClass": "Instance",
+            "isPublic": false,
+            "isScriptCreatable": false,
+            "security": "RobloxEngine",
+            "members": []
+        },
+        {
             "name": "DataModelDiff",
             "isUserFacing": true,
             "baseClass": "Object",
@@ -60359,7 +61544,7 @@
                     "type": {
                         "type": "int",
                         "isEnum": false,
-                        "defaultValue": "978"
+                        "defaultValue": "979"
                     },
                     "isPublic": true,
                     "readSecurity": "Plugin",
@@ -60446,7 +61631,7 @@
                     "type": {
                         "type": "string",
                         "isEnum": false,
-                        "defaultValue": "0.748.0.7481526"
+                        "defaultValue": "0.749.0.7491426"
                     },
                     "isPublic": true,
                     "readSecurity": "Plugin",
@@ -73177,6 +74362,59 @@
                     "security": "RobloxScript"
                 },
                 {
+                    "name": "ScreenContextReplaying",
+                    "isUserFacing": false,
+                    "memberType": "Event",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "Rect2D",
+                                "isEnum": false,
+                                "identifier": "fullscreenViewport"
+                            },
+                            {
+                                "type": "Vector2",
+                                "isEnum": false,
+                                "identifier": "hardwareSafeAreaInsetTopLeft"
+                            },
+                            {
+                                "type": "Vector2",
+                                "isEnum": false,
+                                "identifier": "hardwareSafeAreaInsetBottomRight"
+                            },
+                            {
+                                "type": "Vector2",
+                                "isEnum": false,
+                                "identifier": "coreUISafeAreaInsetTopLeft"
+                            },
+                            {
+                                "type": "Vector2",
+                                "isEnum": false,
+                                "identifier": "coreUISafeAreaInsetBottomRight"
+                            },
+                            {
+                                "type": "Rect2D",
+                                "isEnum": false,
+                                "identifier": "topbarInset"
+                            },
+                            {
+                                "type": "float",
+                                "isEnum": false,
+                                "identifier": "rawScreenScale"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isPublic": true,
+                    "security": "RobloxScript"
+                },
+                {
                     "name": "SetPlaybackFrame",
                     "isUserFacing": false,
                     "memberType": "Function",
@@ -77028,7 +78266,7 @@
                     "type": {
                         "type": "int64",
                         "isEnum": false,
-                        "defaultValue": "1"
+                        "defaultValue": "111490396024320"
                     },
                     "isPublic": false,
                     "readSecurity": "Plugin",
@@ -79106,9 +80344,9 @@
                     "isUserFacing": true,
                     "memberType": "Property",
                     "type": {
-                        "type": "int64",
+                        "type": "string",
                         "isEnum": false,
-                        "defaultValue": "0"
+                        "defaultValue": ""
                     },
                     "isPublic": true,
                     "readSecurity": "RobloxScript",
@@ -82311,6 +83549,12 @@
                                 "type": "string",
                                 "isEnum": false,
                                 "identifier": "overrides"
+                            },
+                            {
+                                "type": "bool",
+                                "isEnum": false,
+                                "identifier": "applyFlagsDangerous",
+                                "defaultValue": "false"
                             }
                         ],
                         "results": [
@@ -102740,6 +103984,29 @@
                     ]
                 },
                 {
+                    "name": "Recalibrate",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Input"
+                    ]
+                },
+                {
                     "name": "ReleasedThreshold",
                     "isUserFacing": true,
                     "memberType": "Property",
@@ -102754,6 +104021,27 @@
                     "isScriptable": true,
                     "isReplicated": true,
                     "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Input"
+                    ]
+                },
+                {
+                    "name": "ReleasedThresholdStorage",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "float",
+                        "isEnum": false,
+                        "defaultValue": "0.200000003"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "RobloxEngine",
+                    "writeSecurity": "RobloxEngine",
+                    "isScriptable": false,
+                    "isReplicated": false,
+                    "isSerialized": false,
                     "threadSafety": "ReadSafe",
                     "simulationAccess": false,
                     "capabilities": [
@@ -111316,6 +112604,24 @@
                     "isPublic": false,
                     "readSecurity": "None",
                     "writeSecurity": "None",
+                    "isScriptable": false,
+                    "isReplicated": true,
+                    "isSerialized": false,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false
+                },
+                {
+                    "name": "NormalizationScale",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "Vector3",
+                        "isEnum": false,
+                        "defaultValue": "1, 1, 1"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "RobloxEngine",
+                    "writeSecurity": "RobloxEngine",
                     "isScriptable": false,
                     "isReplicated": true,
                     "isSerialized": false,
@@ -123641,6 +124947,24 @@
                     "simulationAccess": false
                 },
                 {
+                    "name": "SlimNormalizationData",
+                    "isUserFacing": false,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "SharedString",
+                        "isEnum": false,
+                        "defaultValue": "<SharedString name=\"SlimNormalizationData\">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>"
+                    },
+                    "isPublic": false,
+                    "readSecurity": "RobloxEngine",
+                    "writeSecurity": "RobloxEngine",
+                    "isScriptable": false,
+                    "isReplicated": false,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false
+                },
+                {
                     "name": "TranslateBy",
                     "isUserFacing": true,
                     "memberType": "Function",
@@ -125240,6 +126564,54 @@
             ]
         },
         {
+            "name": "NavigationGenerator",
+            "isUserFacing": true,
+            "baseClass": "Instance",
+            "isPublic": true,
+            "isScriptCreatable": true,
+            "security": "None",
+            "capabilities": [
+                "InternalTest"
+            ],
+            "members": []
+        },
+        {
+            "name": "NavigationLink",
+            "isUserFacing": true,
+            "baseClass": "Instance",
+            "isPublic": true,
+            "isScriptCreatable": true,
+            "security": "None",
+            "capabilities": [
+                "InternalTest"
+            ],
+            "members": []
+        },
+        {
+            "name": "NavigationModifier",
+            "isUserFacing": true,
+            "baseClass": "Instance",
+            "isPublic": true,
+            "isScriptCreatable": true,
+            "security": "None",
+            "capabilities": [
+                "InternalTest"
+            ],
+            "members": []
+        },
+        {
+            "name": "NavigationService",
+            "isUserFacing": true,
+            "baseClass": "Instance",
+            "isPublic": true,
+            "isScriptCreatable": false,
+            "security": "None",
+            "capabilities": [
+                "InternalTest"
+            ],
+            "members": []
+        },
+        {
             "name": "NegateOperation",
             "isUserFacing": true,
             "baseClass": "PartOperation",
@@ -125568,7 +126940,7 @@
                     "type": {
                         "type": "float",
                         "isEnum": false,
-                        "defaultValue": "90310.9141"
+                        "defaultValue": "91386.8438"
                     },
                     "isPublic": false,
                     "readSecurity": "Plugin",
@@ -129813,6 +131185,54 @@
                     ]
                 },
                 {
+                    "name": "AlphaErosion",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "BaseWarpStrength",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
                     "name": "Brightness",
                     "isUserFacing": true,
                     "memberType": "Property",
@@ -129874,6 +131294,222 @@
                     "threadSafety": "ReadSafe",
                     "simulationAccess": false,
                     "capabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailContent",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "Content",
+                        "isEnum": false,
+                        "defaultValue": "<Content name=\"DetailContent\">\n\t<uri>rbxassetid://122825750317644</uri>\n</Content>"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailEnabled",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "bool",
+                        "isEnum": false,
+                        "defaultValue": "false"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailRotSpeed",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailRotation",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailScrollSpeedX",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailScrollSpeedY",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailSize",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailSquash",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailWarpStrength",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
                         "Basic"
                     ]
                 },
@@ -130705,6 +132341,198 @@
                     ]
                 },
                 {
+                    "name": "WarpContent",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "Content",
+                        "isEnum": false,
+                        "defaultValue": "<Content name=\"WarpContent\">\n\t<uri>rbxassetid://109051681185542</uri>\n</Content>"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpEnabled",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "bool",
+                        "isEnum": false,
+                        "defaultValue": "false"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpRotSpeed",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpRotation",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpScrollSpeedX",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpScrollSpeedY",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpSize",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpSquash",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
                     "name": "WindAffectsDrag",
                     "isUserFacing": true,
                     "memberType": "Property",
@@ -130767,6 +132595,54 @@
                         "type": "Vector2",
                         "isEnum": false,
                         "defaultValue": "0, 0"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "AlphaErosion",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "BaseWarpStrength",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
                     },
                     "isPublic": true,
                     "readSecurity": "None",
@@ -130862,6 +132738,222 @@
                         "type": "ColorSequence",
                         "isEnum": false,
                         "defaultValue": "0 1 1 1 0 1 1 1 1 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailContent",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "Content",
+                        "isEnum": false,
+                        "defaultValue": "<Content name=\"DetailContent\">\n\t<uri>rbxassetid://122825750317644</uri>\n</Content>"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailEnabled",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "bool",
+                        "isEnum": false,
+                        "defaultValue": "false"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailRotSpeed",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailRotation",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailScrollSpeedX",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailScrollSpeedY",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailSize",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailSquash",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "DetailWarpStrength",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
                     },
                     "isPublic": true,
                     "readSecurity": "None",
@@ -131585,6 +133677,198 @@
                 },
                 {
                     "name": "Transparency",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpContent",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "Content",
+                        "isEnum": false,
+                        "defaultValue": "<Content name=\"WarpContent\">\n\t<uri>rbxassetid://109051681185542</uri>\n</Content>"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpEnabled",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "bool",
+                        "isEnum": false,
+                        "defaultValue": "false"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpRotSpeed",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpRotation",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberRange",
+                        "isEnum": false,
+                        "defaultValue": "0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpScrollSpeedX",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpScrollSpeedY",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 0 0 1 0 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpSize",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "NumberSequence",
+                        "isEnum": false,
+                        "defaultValue": "0 1 0 1 1 0 "
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Basic"
+                    ],
+                    "writeCapabilities": [
+                        "Basic"
+                    ]
+                },
+                {
+                    "name": "WarpSquash",
                     "isUserFacing": true,
                     "memberType": "Property",
                     "type": {
@@ -138202,6 +140486,32 @@
                     ]
                 },
                 {
+                    "name": "InitialSpawnPredicted",
+                    "isUserFacing": false,
+                    "memberType": "Event",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "CoordinateFrame",
+                                "isEnum": false,
+                                "identifier": "spawnCFrame"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isPublic": false,
+                    "security": "RobloxEngine",
+                    "capabilities": [
+                        "Players"
+                    ]
+                },
+                {
                     "name": "InputLatency",
                     "isUserFacing": true,
                     "memberType": "Property",
@@ -138511,6 +140821,26 @@
                     ]
                 },
                 {
+                    "name": "JoinAdFinished",
+                    "isUserFacing": false,
+                    "memberType": "Event",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isPublic": false,
+                    "security": "RobloxEngine",
+                    "capabilities": [
+                        "Players"
+                    ]
+                },
+                {
                     "name": "Kick",
                     "isUserFacing": true,
                     "memberType": "Function",
@@ -138689,6 +141019,8 @@
                     "security": "LocalUser",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
+                    "deprecated": true,
+                    "replacedWith": "LoadCharacterAsync",
                     "capabilities": [
                         "Players"
                     ]
@@ -148955,7 +151287,7 @@
             "name": "ProjectService",
             "isUserFacing": false,
             "baseClass": "Instance",
-            "isPublic": false,
+            "isPublic": true,
             "isScriptCreatable": false,
             "security": "RobloxScript",
             "members": [
@@ -151112,6 +153444,102 @@
                     "simulationAccess": false,
                     "capabilities": [
                         "UI"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "QueueMessage",
+            "isUserFacing": true,
+            "baseClass": "Instance",
+            "isPublic": true,
+            "isScriptCreatable": false,
+            "security": "None",
+            "capabilities": [
+                "DataStore"
+            ],
+            "members": [
+                {
+                    "name": "GetValue",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "Variant",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "DataStore"
+                    ]
+                },
+                {
+                    "name": "Id",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "string",
+                        "isEnum": false,
+                        "defaultValue": ""
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "DataStore"
+                    ]
+                },
+                {
+                    "name": "Key",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "string",
+                        "isEnum": false,
+                        "defaultValue": ""
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "DataStore"
+                    ]
+                },
+                {
+                    "name": "PublishedAt",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "int64",
+                        "isEnum": false,
+                        "defaultValue": "0"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": false,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "DataStore"
                     ]
                 }
             ]
@@ -158311,7 +160739,7 @@
                     "type": {
                         "type": "string",
                         "isEnum": false,
-                        "defaultValue": "4f2269162bf128d4daf17a76b0b24165ea6c1df8"
+                        "defaultValue": "1842acff96902958edbe0e9f65b21a7382408447"
                     },
                     "isPublic": true,
                     "readSecurity": "RobloxScript",
@@ -161972,6 +164400,170 @@
                     "isYieldable": false,
                     "isCustom": false,
                     "security": "Plugin",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false
+                }
+            ]
+        },
+        {
+            "name": "ScriptDiagnosticsService",
+            "isUserFacing": false,
+            "baseClass": "Instance",
+            "isPublic": true,
+            "isScriptCreatable": false,
+            "security": "RobloxScript",
+            "members": [
+                {
+                    "name": "ActiveDocumentChanged",
+                    "isUserFacing": false,
+                    "memberType": "Event",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "string",
+                                "isEnum": false,
+                                "identifier": "uri"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isPublic": true,
+                    "security": "RobloxScript"
+                },
+                {
+                    "name": "DiagnosticsChanged",
+                    "isUserFacing": false,
+                    "memberType": "Event",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "Array",
+                                "isEnum": false,
+                                "identifier": "updates"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isPublic": true,
+                    "security": "RobloxScript"
+                },
+                {
+                    "name": "GetActiveDocumentUri",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "string",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false
+                },
+                {
+                    "name": "GetDiagnostics",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "Array",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false
+                },
+                {
+                    "name": "OpenDiagnostic",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "string",
+                                "isEnum": false,
+                                "identifier": "uri"
+                            },
+                            {
+                                "type": "int",
+                                "isEnum": false,
+                                "identifier": "diagnosticIndex"
+                            },
+                            {
+                                "type": "bool",
+                                "isEnum": false,
+                                "identifier": "tempTab",
+                                "defaultValue": "false"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false
+                },
+                {
+                    "name": "OpenDiagnosticDocumentation",
+                    "isUserFacing": false,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "string",
+                                "isEnum": false,
+                                "identifier": "uri"
+                            },
+                            {
+                                "type": "int",
+                                "isEnum": false,
+                                "identifier": "diagnosticIndex"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "RobloxScript",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false
                 }
@@ -168714,6 +171306,7 @@
                     },
                     "isPublic": true,
                     "security": "None",
+                    "deprecated": true,
                     "capabilities": [
                         "Social"
                     ]
@@ -168743,6 +171336,7 @@
                     "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
+                    "deprecated": true,
                     "capabilities": [
                         "Social"
                     ]
@@ -169153,6 +171747,7 @@
                     },
                     "isAsync": true,
                     "security": "None",
+                    "deprecated": true,
                     "capabilities": [
                         "Social"
                     ]
@@ -169205,6 +171800,7 @@
                     },
                     "isPublic": true,
                     "security": "None",
+                    "deprecated": true,
                     "capabilities": [
                         "Social"
                     ]
@@ -169463,6 +172059,7 @@
                     "security": "None",
                     "threadSafety": "Unsafe",
                     "simulationAccess": false,
+                    "deprecated": true,
                     "capabilities": [
                         "Social"
                     ]
@@ -173651,7 +176248,7 @@
                             {
                                 "type": "Variant",
                                 "isEnum": false,
-                                "identifier": "data"
+                                "identifier": "messageValue"
                             },
                             {
                                 "type": "string",
@@ -174379,6 +176976,31 @@
                     "simulationAccess": false,
                     "capabilities": [
                         "UI"
+                    ]
+                },
+                {
+                    "name": "InteractionMode",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "UIInteractionMode",
+                        "isEnum": true,
+                        "defaultValue": "AllowUserChoice"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "UI",
+                        "PluginOrOpenCloud"
+                    ],
+                    "writeCapabilities": [
+                        "PluginOrOpenCloud"
                     ]
                 },
                 {
@@ -175243,6 +177865,30 @@
                     ]
                 },
                 {
+                    "name": "GetLoadCharacterLayeredClothing",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [],
+                        "results": [
+                            {
+                                "type": "LoadCharacterLayeredClothing",
+                                "isEnum": true
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Players",
+                        "PluginOrOpenCloud"
+                    ]
+                },
+                {
                     "name": "HealthDisplayDistance",
                     "isUserFacing": true,
                     "memberType": "Property",
@@ -175412,6 +178058,36 @@
                     "simulationAccess": false,
                     "capabilities": [
                         "Players"
+                    ]
+                },
+                {
+                    "name": "SetLoadCharacterLayeredClothing",
+                    "isUserFacing": true,
+                    "memberType": "Function",
+                    "type": {
+                        "name": "function",
+                        "arguments": [
+                            {
+                                "type": "LoadCharacterLayeredClothing",
+                                "isEnum": true,
+                                "identifier": "mode"
+                            }
+                        ],
+                        "results": [
+                            {
+                                "type": "null",
+                                "isEnum": false
+                            }
+                        ]
+                    },
+                    "isYieldable": false,
+                    "isCustom": false,
+                    "security": "None",
+                    "threadSafety": "Unsafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Players",
+                        "PluginOrOpenCloud"
                     ]
                 },
                 {
@@ -176014,7 +178690,7 @@
                     "type": {
                         "type": "int",
                         "isEnum": false,
-                        "defaultValue": "1799"
+                        "defaultValue": "1801"
                     },
                     "isPublic": true,
                     "readSecurity": "None",
@@ -198179,6 +200855,27 @@
                     ]
                 },
                 {
+                    "name": "DeliverMessage",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "bool",
+                        "isEnum": false,
+                        "defaultValue": "false"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Chat"
+                    ]
+                },
+                {
                     "name": "Enabled",
                     "isUserFacing": true,
                     "memberType": "Property",
@@ -198186,6 +200883,27 @@
                         "type": "bool",
                         "isEnum": false,
                         "defaultValue": "true"
+                    },
+                    "isPublic": true,
+                    "readSecurity": "None",
+                    "writeSecurity": "None",
+                    "isScriptable": true,
+                    "isReplicated": true,
+                    "isSerialized": true,
+                    "threadSafety": "ReadSafe",
+                    "simulationAccess": false,
+                    "capabilities": [
+                        "Chat"
+                    ]
+                },
+                {
+                    "name": "MatchMode",
+                    "isUserFacing": true,
+                    "memberType": "Property",
+                    "type": {
+                        "type": "TextChatCommandMatchMode",
+                        "isEnum": true,
+                        "defaultValue": "StartsWith"
                     },
                     "isPublic": true,
                     "readSecurity": "None",
@@ -228013,24 +230731,6 @@
                     ]
                 },
                 {
-                    "name": "ReplicateInstanceDestroySetting",
-                    "isUserFacing": true,
-                    "memberType": "Property",
-                    "type": {
-                        "type": "ReplicateInstanceDestroySetting",
-                        "isEnum": true,
-                        "defaultValueMissingReason": "api_dump_class_not_creatable"
-                    },
-                    "isPublic": true,
-                    "readSecurity": "None",
-                    "writeSecurity": "None",
-                    "isScriptable": false,
-                    "isReplicated": true,
-                    "isSerialized": true,
-                    "threadSafety": "ReadSafe",
-                    "simulationAccess": false
-                },
-                {
                     "name": "ReplicationFrequency",
                     "isUserFacing": true,
                     "memberType": "Property",
@@ -233480,7 +236180,8 @@
                 "Experience": 1,
                 "Group": 2,
                 "OAUTH": 3,
-                "OAuth": 3
+                "OAuth": 3,
+                "Global": 4
             },
             "deprecatedItems": [
                 "EXPERIENCE",
@@ -234729,7 +237430,8 @@
                 "Direction1D": 1,
                 "Direction2D": 2,
                 "Direction3D": 3,
-                "ViewportPosition": 4
+                "ViewportPosition": 4,
+                "CFrame": 5
             }
         },
         {
@@ -234812,7 +237514,8 @@
                 "Default": 0,
                 "WatchPage": 1,
                 "HomeCarousel": 2,
-                "FeatureTileAd": 3
+                "FeatureTileAd": 3,
+                "InterstitialAd": 4
             }
         },
         {
@@ -235149,7 +237852,16 @@
                 "ButtonUp": 1053,
                 "ButtonDown": 1054,
                 "ButtonLeft": 1055,
-                "ButtonRight": 1056
+                "ButtonRight": 1056,
+                "RotationRate": 1061,
+                "PitchRate": 1062,
+                "YawRate": 1063,
+                "RollRate": 1064,
+                "LinearAcceleration": 1070,
+                "Gravity": 1075,
+                "PitchTilt": 1080,
+                "RollTilt": 1081,
+                "SpatialOrientation": 1082
             },
             "deprecatedItems": [
                 "Touch",
@@ -235653,16 +238365,12 @@
             "name": "ModerationResultLabel",
             "isUserFacing": false,
             "items": {
-                "ChildExploitation": 0,
-                "SuicideSelfInjuryAndHarmfulBehavior": 1,
-                "ThreatsBullyingAndHarassment": 2,
-                "TerrorismAndViolentExtremism": 3,
-                "DiscriminationSlursAndHateSpeech": 4,
-                "RealWorldSensitiveEvents": 5,
-                "ViolentContentAndGore": 6,
-                "RomanticAndSexualContent": 7,
-                "IllegalAndRegulatedGoodsAndActivities": 8,
                 "Profanity": 9,
+                "HighSeverity": 10,
+                "Bullying": 11,
+                "Discrimination": 12,
+                "Violence": 13,
+                "RomanticOrSexual": 14,
                 "Other": 100
             }
         },
@@ -236733,7 +239441,7 @@
         },
         {
             "name": "ReplicateInstanceDestroySetting",
-            "isUserFacing": true,
+            "isUserFacing": false,
             "items": {
                 "Default": 0,
                 "Disabled": 1,
@@ -238134,6 +240842,15 @@
             }
         },
         {
+            "name": "TextChatCommandMatchMode",
+            "isUserFacing": true,
+            "items": {
+                "StartsWith": 0,
+                "Exact": 1,
+                "WholeWord": 2
+            }
+        },
+        {
             "name": "TextChatMessageStatus",
             "isUserFacing": true,
             "items": {
@@ -238538,6 +241255,15 @@
                 "Shrink": 2,
                 "Fill": 3,
                 "Custom": 4
+            }
+        },
+        {
+            "name": "UIInteractionMode",
+            "isUserFacing": true,
+            "items": {
+                "AllowUserChoice": 0,
+                "FocusSelection": 1,
+                "VirtualCursor": 2
             }
         },
         {
@@ -239065,6 +241791,17 @@
                 "Turbulence": 0,
                 "Whistle": 1,
                 "Foliage": 2
+            }
+        },
+        {
+            "name": "WindowFullscreenMethod",
+            "isUserFacing": false,
+            "items": {
+                "OsWindowControl": 0,
+                "KeyboardShortcut": 1,
+                "InGameMenu": 2,
+                "TitleBar": 3,
+                "Programmatic": 4
             }
         },
         {

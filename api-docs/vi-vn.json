@@ -7124,641 +7124,246 @@
     "code_sample": ""
   },
   "@roblox/globaltype/TestService": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định.",
+    "documentation": "Đăng ký và chạy các bài kiểm tra tự động được viết bằng Luau trong khi thử nghiệm trải nghiệm của bạn.",
     "keys": {
-      "AutoRuns": "@roblox/globaltype/TestService.AutoRuns",
-      "Description": "@roblox/globaltype/TestService.Description",
-      "ErrorCount": "@roblox/globaltype/TestService.ErrorCount",
-      "ExecuteWithStudioRun": "@roblox/globaltype/TestService.ExecuteWithStudioRun",
-      "Is30FpsThrottleEnabled": "@roblox/globaltype/TestService.Is30FpsThrottleEnabled",
-      "IsPhysicsEnvironmentalThrottled": "@roblox/globaltype/TestService.IsPhysicsEnvironmentalThrottled",
-      "IsSleepAllowed": "@roblox/globaltype/TestService.IsSleepAllowed",
-      "NumberOfPlayers": "@roblox/globaltype/TestService.NumberOfPlayers",
-      "SimulateSecondsLag": "@roblox/globaltype/TestService.SimulateSecondsLag",
-      "TestCount": "@roblox/globaltype/TestService.TestCount",
-      "ThrottlePhysicsToRealtime": "@roblox/globaltype/TestService.ThrottlePhysicsToRealtime",
-      "Timeout": "@roblox/globaltype/TestService.Timeout",
-      "WarnCount": "@roblox/globaltype/TestService.WarnCount",
-      "Check": "@roblox/globaltype/TestService.Check",
-      "Checkpoint": "@roblox/globaltype/TestService.Checkpoint",
-      "Done": "@roblox/globaltype/TestService.Done",
-      "Error": "@roblox/globaltype/TestService.Error",
-      "Fail": "@roblox/globaltype/TestService.Fail",
-      "isFeatureEnabled": "@roblox/globaltype/TestService.isFeatureEnabled",
-      "Message": "@roblox/globaltype/TestService.Message",
-      "Require": "@roblox/globaltype/TestService.Require",
-      "Run": "@roblox/globaltype/TestService.Run",
-      "RunAsync": "@roblox/globaltype/TestService.RunAsync",
-      "ScopeTime": "@roblox/globaltype/TestService.ScopeTime",
-      "Warn": "@roblox/globaltype/TestService.Warn"
+      "Enabled": "@roblox/globaltype/TestService.Enabled",
+      "ListTests": "@roblox/globaltype/TestService.ListTests",
+      "RegisterSuite": "@roblox/globaltype/TestService.RegisterSuite",
+      "RegisterTest": "@roblox/globaltype/TestService.RegisterTest",
+      "ResetTestRegistry": "@roblox/globaltype/TestService.ResetTestRegistry",
+      "RunTestsAsync": "@roblox/globaltype/TestService.RunTestsAsync"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.AutoRuns": {
-    "documentation": "Nếu được đặt thành <code>true</code>, trò chơi sẽ bắt đầu chạy khi phương thức <code>TestService:RunAsync()</code> của dịch vụ được gọi.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#AutoRuns",
+  "@roblox/globaltype/TestService.Enabled": {
+    "documentation": "Liệu các bài kiểm tra có thể được đăng ký và chạy trong phiên hiện tại hay không.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Enabled",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.Description": {
-    "documentation": "Một mô tả về bài kiểm tra đang được thực hiện.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Description",
-    "code_sample": ""
+  "@roblox/globaltype/TestService.ListTests/param/0": {
+    "documentation": "Đăng ký và chạy các bài kiểm tra tự động được viết bằng Luau trong khi thử nghiệm trải nghiệm của bạn."
   },
-  "@roblox/globaltype/TestService.ErrorCount": {
-    "documentation": "Đo lường số lượng lỗi đã được ghi lại trong phiên kiểm tra.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ErrorCount",
-    "code_sample": ""
+  "@roblox/globaltype/TestService.ListTests/return/0": {
+    "documentation": "Một mảng các đối tượng <code>TestCase</code> theo thứ tự mà chúng đã được đăng ký."
   },
-  "@roblox/globaltype/TestService.ExecuteWithStudioRun": {
-    "documentation": "Khi được đặt thành <code>true</code>, <code>TestService</code> sẽ được thực thi khi sử dụng hành động <strong>Chạy</strong> trong Roblox Studio.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ExecuteWithStudioRun",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.Is30FpsThrottleEnabled": {
-    "documentation": "<strong>Deprecated:</strong> Điều này đã bị ngừng sử dụng và được đổi tên trực tiếp thành <code>ThrottlePhysicsToRealtime</code> để phản ánh tốt hơn việc sử dụng thực tế của nó.<br>Đặt xem liệu engine vật lý có nên bị giới hạn ở 30 FPS trong khi bài kiểm tra đang được chạy hay không.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Is30FpsThrottleEnabled",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.IsPhysicsEnvironmentalThrottled": {
-    "documentation": "Đặt xem liệu môi trường vật lý có nên bị giới hạn trong khi chạy bài kiểm tra này hay không.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#IsPhysicsEnvironmentalThrottled",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.IsSleepAllowed": {
-    "documentation": "Đặt xem liệu các đối tượng vật lý có được phép ngủ trong khi mô phỏng bài kiểm tra đang chạy hay không.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#IsSleepAllowed",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.NumberOfPlayers": {
-    "documentation": "Số lượng người chơi dự kiến trong bài kiểm tra này, nếu có.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#NumberOfPlayers",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.SimulateSecondsLag": {
-    "documentation": "Đặt một lượng độ trễ bổ sung cụ thể mà người chơi trải nghiệm trong phiên kiểm tra.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#SimulateSecondsLag",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.TestCount": {
-    "documentation": "Đo lường số lượng cuộc gọi kiểm tra đã được ghi lại trong phiên kiểm tra.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#TestCount",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.ThrottlePhysicsToRealtime": {
-    "documentation": "Đặt xem bài kiểm tra có nên bị giới hạn để mô phỏng thời gian theo thời gian thực hay nhanh nhất có thể.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ThrottlePhysicsToRealtime",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.Timeout": {
-    "documentation": "Thời gian tối đa mà các bài kiểm tra được phép chạy.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Timeout",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.WarnCount": {
-    "documentation": "Đo lường số lượng cuộc gọi cảnh báo đã được ghi lại trong phiên kiểm tra.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#WarnCount",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.Check/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.Check/param/1": {
-    "documentation": "Biểu thức boolean để đánh giá như là sự khẳng định kiểm tra."
-  },
-  "@roblox/globaltype/TestService.Check/param/2": {
-    "documentation": "Một nhãn xác định kiểm tra này trong đầu ra kiểm tra."
-  },
-  "@roblox/globaltype/TestService.Check/param/3": {
-    "documentation": "Thể hiện kịch bản đã gọi kiểm tra, được sử dụng để ghi nhận đầu ra. Mặc định là <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Check/param/4": {
-    "documentation": "Số dòng trong kịch bản nguồn nơi kiểm tra được gọi. Mặc định là <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Check": {
-    "documentation": "In kết quả của một điều kiện ra đầu ra.",
+  "@roblox/globaltype/TestService.ListTests": {
+    "documentation": "Trả về mọi bài kiểm tra đã đăng ký.",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Check/param/0"
-      },
-      {
-        "name": "condition",
-        "documentation": "@roblox/globaltype/TestService.Check/param/1"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Check/param/2"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Check/param/3"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Check/param/4"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Check",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Check(false, \"ví dụ\")"
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/1": {
-    "documentation": "Thông điệp để in cùng với nhãn điểm kiểm tra."
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/2": {
-    "documentation": "Thể hiện kịch bản đã gọi điểm kiểm tra, được sử dụng để ghi nhận đầu ra. Mặc định là <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Checkpoint/param/3": {
-    "documentation": "Số dòng trong kịch bản nguồn nơi điểm kiểm tra được gọi. Mặc định là <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Checkpoint": {
-    "documentation": "In <code>Test checkpoint:</code> theo sau là một chuỗi ra đầu ra bằng văn bản màu xanh.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/0"
-      },
-      {
-        "name": "text",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/1"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Checkpoint/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Checkpoint",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Checkpoint(\"ví dụ\")"
-  },
-  "@roblox/globaltype/TestService.Done/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.Done": {
-    "documentation": "In <code>Testing Done</code> ra đầu ra bằng văn bản màu xanh.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Done/param/0"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Done",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Done()"
-  },
-  "@roblox/globaltype/TestService.Error/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.Error/param/1": {
-    "documentation": "Văn bản thông điệp lỗi để hiển thị."
-  },
-  "@roblox/globaltype/TestService.Error/param/2": {
-    "documentation": "Thể hiện kịch bản đã phát sinh lỗi, được sử dụng để ghi nhận đầu ra. Mặc định là <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Error/param/3": {
-    "documentation": "Số dòng trong kịch bản nguồn nơi lỗi được phát sinh. Mặc định là <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Error": {
-    "documentation": "In một thông báo lỗi màu đỏ ra đầu ra, được tiền tố bởi <code>TestService:</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Error/param/0"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Error/param/1"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Error/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Error/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Error",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Error(\"đây là một lỗi\")"
-  },
-  "@roblox/globaltype/TestService.Fail/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.Fail/param/1": {
-    "documentation": "Văn bản thông điệp thất bại để hiển thị."
-  },
-  "@roblox/globaltype/TestService.Fail/param/2": {
-    "documentation": "Thể hiện kịch bản nơi thất bại xảy ra, được sử dụng để ghi nhận đầu ra. Mặc định là <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Fail/param/3": {
-    "documentation": "Số dòng trong kịch bản nguồn nơi thất bại được kích hoạt. Mặc định là <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Fail": {
-    "documentation": "Chỉ ra một lỗi nghiêm trọng trong một lần chạy <code>TestService</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/0"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/1"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Fail/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Fail",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled/param/1": {
-    "documentation": "Tên của tính năng để truy vấn."
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled/return/0": {
-    "documentation": "<code>true</code> nếu tính năng được đặt tên giải quyết thành <code>true</code>, <code>false</code> nếu không."
-  },
-  "@roblox/globaltype/TestService.isFeatureEnabled": {
-    "documentation": "Trả về liệu tính năng được đặt tên bởi <code>name</code> hiện đang được kích hoạt hay không.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.isFeatureEnabled/param/0"
-      },
-      {
-        "name": "name",
-        "documentation": "@roblox/globaltype/TestService.isFeatureEnabled/param/1"
+        "documentation": "@roblox/globaltype/TestService.ListTests/param/0"
       }
     ],
     "returns": [
-      "@roblox/globaltype/TestService.isFeatureEnabled/return/0"
+      "@roblox/globaltype/TestService.ListTests/return/0"
     ],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#isFeatureEnabled",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ListTests",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.Message/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
+  "@roblox/globaltype/TestService.RegisterSuite/param/0": {
+    "documentation": "Đăng ký và chạy các bài kiểm tra tự động được viết bằng Luau trong khi thử nghiệm trải nghiệm của bạn."
   },
-  "@roblox/globaltype/TestService.Message/param/1": {
-    "documentation": "Thông điệp để in ra đầu ra."
+  "@roblox/globaltype/TestService.RegisterSuite/param/1": {
+    "documentation": "Tên của bộ. Không được để trống."
   },
-  "@roblox/globaltype/TestService.Message/param/2": {
-    "documentation": "Thể hiện kịch bản đã gửi thông điệp, được sử dụng để ghi nhận đầu ra. Mặc định là <code>nil</code>."
+  "@roblox/globaltype/TestService.RegisterSuite/param/2": {
+    "documentation": "Cài đặt tùy chọn cho bộ: <code>Tags</code> (một mảng các chuỗi) và <code>TimeoutSec</code> (một số giây)."
   },
-  "@roblox/globaltype/TestService.Message/param/3": {
-    "documentation": "Số dòng trong kịch bản nguồn nơi thông điệp được gửi. Mặc định là <code>0</code>."
+  "@roblox/globaltype/TestService.RegisterSuite/return/0": {
+    "documentation": "<code>TestSuite</code>, mà bạn sử dụng để đăng ký các bài kiểm tra trong đó."
   },
-  "@roblox/globaltype/TestService.Message": {
-    "documentation": "In <code>TestService:</code> theo sau là một chuỗi ra đầu ra bằng văn bản màu xanh.",
+  "@roblox/globaltype/TestService.RegisterSuite": {
+    "documentation": "Tạo một nhóm bài kiểm tra có tên chia sẻ thẻ và thời gian chờ.",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Message/param/0"
+        "documentation": "@roblox/globaltype/TestService.RegisterSuite/param/0"
       },
       {
-        "name": "text",
-        "documentation": "@roblox/globaltype/TestService.Message/param/1"
+        "name": "suiteName",
+        "documentation": "@roblox/globaltype/TestService.RegisterSuite/param/1"
       },
       {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Message/param/2"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Message/param/3"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Message",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Message(\"ví dụ\")"
-  },
-  "@roblox/globaltype/TestService.Require/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.Require/param/1": {
-    "documentation": "Biểu thức boolean để đánh giá như một khẳng định yêu cầu."
-  },
-  "@roblox/globaltype/TestService.Require/param/2": {
-    "documentation": "Một nhãn xác định yêu cầu này trong đầu ra kiểm tra."
-  },
-  "@roblox/globaltype/TestService.Require/param/3": {
-    "documentation": "Thể hiện kịch bản đã gọi yêu cầu, được sử dụng để ghi nhận đầu ra. Mặc định là <code>nil</code>."
-  },
-  "@roblox/globaltype/TestService.Require/param/4": {
-    "documentation": "Số dòng trong kịch bản nguồn nơi yêu cầu được gọi. Mặc định là <code>0</code>."
-  },
-  "@roblox/globaltype/TestService.Require": {
-    "documentation": "In ra xem một điều kiện có đúng hay không cùng với một chuỗi mô tả.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Require/param/0"
-      },
-      {
-        "name": "condition",
-        "documentation": "@roblox/globaltype/TestService.Require/param/1"
-      },
-      {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Require/param/2"
-      },
-      {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Require/param/3"
-      },
-      {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Require/param/4"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Require",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Require(false, \"ví dụ\")"
-  },
-  "@roblox/globaltype/TestService.Run/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.Run": {
-    "documentation": "<strong>Deprecated:</strong> Sử dụng <code>RunAsync()</code> thay thế.<br>Chạy các kịch bản được gán cho <code>TestService</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Run/param/0"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Run",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.RunAsync/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.RunAsync": {
-    "documentation": "Chạy các script được gán cho <code>TestService</code>.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.RunAsync/param/0"
-      }
-    ],
-    "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RunAsync",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.ScopeTime/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
-  },
-  "@roblox/globaltype/TestService.ScopeTime/return/0": {
-    "documentation": "Một từ điển ánh xạ các phạm vi mô phỏng vật lý đến thời gian bước dược đo."
-  },
-  "@roblox/globaltype/TestService.ScopeTime": {
-    "documentation": "Trả về một từ điển về thời gian mô phỏng vật lý theo phạm vi cho kiểm tra hiệu suất.",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ScopeTime/param/0"
+        "name": "options",
+        "documentation": "@roblox/globaltype/TestService.RegisterSuite/param/2"
       }
     ],
     "returns": [
-      "@roblox/globaltype/TestService.ScopeTime/return/0"
+      "@roblox/globaltype/TestService.RegisterSuite/return/0"
     ],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ScopeTime",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RegisterSuite",
     "code_sample": ""
   },
-  "@roblox/globaltype/TestService.Warn/param/0": {
-    "documentation": "Một dịch vụ được Roblox sử dụng để chạy các bài kiểm tra có kiểm soát của engine. Nó có sẵn cho các nhà phát triển sử dụng, trong một giới hạn nhất định."
+  "@roblox/globaltype/TestService.RegisterTest/param/0": {
+    "documentation": "Đăng ký và chạy các bài kiểm tra tự động được viết bằng Luau trong khi thử nghiệm trải nghiệm của bạn."
   },
-  "@roblox/globaltype/TestService.Warn/param/1": {
-    "documentation": "Biểu thức boolean để đánh giá như một khẳng định cảnh báo."
+  "@roblox/globaltype/TestService.RegisterTest/param/1": {
+    "documentation": "Tên của bài kiểm tra. Không được để trống."
   },
-  "@roblox/globaltype/TestService.Warn/param/2": {
-    "documentation": "Một nhãn xác định kiểm tra cảnh báo này trong đầu ra kiểm tra."
+  "@roblox/globaltype/TestService.RegisterTest/param/2": {
+    "documentation": "Hàm chạy bài kiểm tra. Nó nhận <code>TestCase</code> của bài kiểm tra và một <code>TestExecutionContext</code>."
   },
-  "@roblox/globaltype/TestService.Warn/param/3": {
-    "documentation": "Thể hiện kịch bản đã gọi cảnh báo, được sử dụng để ghi nhận đầu ra. Mặc định là <code>nil</code>."
+  "@roblox/globaltype/TestService.RegisterTest/param/3": {
+    "documentation": "Cài đặt tùy chọn cho bài kiểm tra: <code>Tags</code> (một mảng các chuỗi) và <code>TimeoutSec</code> (một số giây)."
   },
-  "@roblox/globaltype/TestService.Warn/param/4": {
-    "documentation": "Số dòng trong kịch bản nguồn nơi cảnh báo được gọi. Mặc định là <code>0</code>."
+  "@roblox/globaltype/TestService.RegisterTest/return/0": {
+    "documentation": "<code>TestCase</code> cho bài kiểm tra đã đăng ký."
   },
-  "@roblox/globaltype/TestService.Warn": {
-    "documentation": "In ra nếu một điều kiện là <code>true</code>, ngược lại in ra một cảnh báo.",
+  "@roblox/globaltype/TestService.RegisterTest": {
+    "documentation": "Đăng ký một bài kiểm tra để <code>RunTestsAsync()</code> có thể chạy nó.",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/0"
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/0"
       },
       {
-        "name": "condition",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/1"
+        "name": "testName",
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/1"
       },
       {
-        "name": "description",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/2"
+        "name": "callback",
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/2"
       },
       {
-        "name": "source",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/3"
-      },
+        "name": "options",
+        "documentation": "@roblox/globaltype/TestService.RegisterTest/param/3"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestService.RegisterTest/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RegisterTest",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestService.ResetTestRegistry/param/0": {
+    "documentation": "Đăng ký và chạy các bài kiểm tra tự động được viết bằng Luau trong khi thử nghiệm trải nghiệm của bạn."
+  },
+  "@roblox/globaltype/TestService.ResetTestRegistry": {
+    "documentation": "Xóa mọi bài kiểm tra và bộ đã đăng ký.",
+    "params": [
       {
-        "name": "line",
-        "documentation": "@roblox/globaltype/TestService.Warn/param/4"
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestService.ResetTestRegistry/param/0"
       }
     ],
     "returns": [],
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#Warn",
-    "code_sample": "local TestService = game:GetService(\"TestService\")\n\nTestService:Warn(false, \"hành động này không hợp lệ\")"
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ResetTestRegistry",
+    "code_sample": ""
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/0": {
+  "@roblox/globaltype/TestService.RunTestsAsync/param/0": {
+    "documentation": "Đăng ký và chạy các bài kiểm tra tự động được viết bằng Luau trong khi thử nghiệm trải nghiệm của bạn."
+  },
+  "@roblox/globaltype/TestService.RunTestsAsync/param/1": {
+    "documentation": "Các trường tùy chọn chọn các bài kiểm tra nào chạy: <code>TestId</code>, <code>Suite</code>, <code>NamePattern</code>, và <code>IncludeTags</code>. Bỏ qua nó để chạy mọi bài kiểm tra đã đăng ký."
+  },
+  "@roblox/globaltype/TestService.RunTestsAsync/return/0": {
+    "documentation": "Một <code>TestRunResult</code> với kết quả của cuộc chạy và của từng bài kiểm tra."
+  },
+  "@roblox/globaltype/TestService.RunTestsAsync": {
+    "documentation": "Chạy các bài kiểm tra đã đăng ký một lần một và yield cho đến khi chúng hoàn thành.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestService.RunTestsAsync/param/0"
+      },
+      {
+        "name": "filter",
+        "documentation": "@roblox/globaltype/TestService.RunTestsAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestService.RunTestsAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#RunTestsAsync",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/0": {
     "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/1": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/1": {
     "documentation": "Hàm callback được gọi mỗi khi sự kiện xảy ra."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Connect": {
     "documentation": "Kết nối hàm được cung cấp với sự kiện và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Connect",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/0"
       },
       {
         "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect/param/1"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Connect/param/1"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/0": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/0": {
     "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/1": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/1": {
     "documentation": "Hàm callback được gọi khi sự kiện xảy ra trong một ngữ cảnh thực thi song song."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel": {
     "documentation": "Kết nối hàm được cung cấp với sự kiện và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#ConnectParallel",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/0"
       },
       {
         "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel/param/1"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel/param/1"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/0": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/0": {
     "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/1": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/1": {
     "documentation": "Hàm callback được gọi lần tiếp theo khi sự kiện xảy ra, sau đó nó sẽ tự động ngắt kết nối."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Once": {
     "documentation": "Kết nối hàm được cung cấp với sự kiện (cho một lần gọi duy nhất) và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Once",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/0"
       },
       {
         "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once/param/1"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Once/param/1"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait/param/0": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Wait/param/0": {
     "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait": {
+  "@roblox/globaltype/TestService.TestRegistryChanged.Wait": {
     "documentation": "Chờ luồng hiện tại cho đến khi tín hiệu kích hoạt và trả về các tham số được cung cấp bởi tín hiệu.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Wait",
     "params": [
       {
         "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait/param/0"
+        "documentation": "@roblox/globaltype/TestService.TestRegistryChanged.Wait/param/0"
       }
     ],
     "returns": []
   },
-  "@roblox/globaltype/TestService.ServerCollectConditionalResult": {
-    "documentation": "Kích hoạt khi máy chủ nên thu thập một kết quả kiểm tra có điều kiện.",
+  "@roblox/globaltype/TestService.TestRegistryChanged": {
+    "documentation": "Kích hoạt sau khi các bài kiểm tra hoặc bộ được đăng ký hoặc khi đăng ký bị reset.",
     "keys": {
-      "Connect": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Connect",
-      "ConnectParallel": "@roblox/globaltype/TestService.ServerCollectConditionalResult.ConnectParallel",
-      "Once": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Once",
-      "Wait": "@roblox/globaltype/TestService.ServerCollectConditionalResult.Wait"
+      "Connect": "@roblox/globaltype/TestService.TestRegistryChanged.Connect",
+      "ConnectParallel": "@roblox/globaltype/TestService.TestRegistryChanged.ConnectParallel",
+      "Once": "@roblox/globaltype/TestService.TestRegistryChanged.Once",
+      "Wait": "@roblox/globaltype/TestService.TestRegistryChanged.Wait"
     },
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ServerCollectConditionalResult",
-    "code_sample": ""
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/0": {
-    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/1": {
-    "documentation": "Hàm callback được gọi mỗi khi sự kiện xảy ra."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Connect": {
-    "documentation": "Kết nối hàm được cung cấp với sự kiện và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Connect",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/0"
-      },
-      {
-        "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Connect/param/1"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/0": {
-    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/1": {
-    "documentation": "Hàm callback được gọi khi sự kiện xảy ra trong một ngữ cảnh thực thi song song."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel": {
-    "documentation": "Kết nối hàm được cung cấp với sự kiện và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#ConnectParallel",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/0"
-      },
-      {
-        "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel/param/1"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Once/param/0": {
-    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Once/param/1": {
-    "documentation": "Hàm callback được gọi lần tiếp theo khi sự kiện xảy ra, sau đó nó sẽ tự động ngắt kết nối."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Once": {
-    "documentation": "Kết nối hàm được cung cấp với sự kiện (cho một lần gọi duy nhất) và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Once",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Once/param/0"
-      },
-      {
-        "name": "func",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Once/param/1"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Wait/param/0": {
-    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult.Wait": {
-    "documentation": "Chờ luồng hiện tại cho đến khi tín hiệu kích hoạt và trả về các tham số được cung cấp bởi tín hiệu.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Wait",
-    "params": [
-      {
-        "name": "self",
-        "documentation": "@roblox/globaltype/TestService.ServerCollectResult.Wait/param/0"
-      }
-    ],
-    "returns": []
-  },
-  "@roblox/globaltype/TestService.ServerCollectResult": {
-    "documentation": "Kích hoạt khi máy chủ nên thu thập một kết quả kiểm tra.",
-    "keys": {
-      "Connect": "@roblox/globaltype/TestService.ServerCollectResult.Connect",
-      "ConnectParallel": "@roblox/globaltype/TestService.ServerCollectResult.ConnectParallel",
-      "Once": "@roblox/globaltype/TestService.ServerCollectResult.Once",
-      "Wait": "@roblox/globaltype/TestService.ServerCollectResult.Wait"
-    },
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#ServerCollectResult",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestService#TestRegistryChanged",
     "code_sample": ""
   },
   "@roblox/globaltype/ReflectionMetadataItem": {
@@ -11997,6 +11602,238 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/WeldConstraint#Part1",
     "code_sample": "local Workspace = game:GetService(\"Workspace\")\n\nlocal partA = Instance.new(\"Part\")\nlocal partB = Instance.new(\"Part\")\n\npartA.Position = Vector3.new(0, 10, 0)\npartA.Parent = Workspace\n\npartB.Position = Vector3.new(0, 10, 10)\npartB.Parent = Workspace\n\nlocal weld = Instance.new(\"WeldConstraint\")\nweld.Part0 = partA\nweld.Part1 = partB\nweld.Parent = partA"
   },
+  "@roblox/globaltype/ParticleEmitter2D": {
+    "documentation": "A special object that emits customizable 2D particles from a <code>GuiObject</code>.",
+    "keys": {
+      "Acceleration": "@roblox/globaltype/ParticleEmitter2D.Acceleration",
+      "Blend": "@roblox/globaltype/ParticleEmitter2D.Blend",
+      "Brightness": "@roblox/globaltype/ParticleEmitter2D.Brightness",
+      "Color": "@roblox/globaltype/ParticleEmitter2D.Color",
+      "Drag": "@roblox/globaltype/ParticleEmitter2D.Drag",
+      "EmissionAngle": "@roblox/globaltype/ParticleEmitter2D.EmissionAngle",
+      "EmissionMode": "@roblox/globaltype/ParticleEmitter2D.EmissionMode",
+      "EmissionOffset": "@roblox/globaltype/ParticleEmitter2D.EmissionOffset",
+      "EmissionSpread": "@roblox/globaltype/ParticleEmitter2D.EmissionSpread",
+      "Enabled": "@roblox/globaltype/ParticleEmitter2D.Enabled",
+      "FlipbookBlendFrames": "@roblox/globaltype/ParticleEmitter2D.FlipbookBlendFrames",
+      "FlipbookFramerate": "@roblox/globaltype/ParticleEmitter2D.FlipbookFramerate",
+      "FlipbookLayout": "@roblox/globaltype/ParticleEmitter2D.FlipbookLayout",
+      "FlipbookMode": "@roblox/globaltype/ParticleEmitter2D.FlipbookMode",
+      "FlipbookSizeX": "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeX",
+      "FlipbookSizeY": "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeY",
+      "FlipbookStartRandom": "@roblox/globaltype/ParticleEmitter2D.FlipbookStartRandom",
+      "Lifetime": "@roblox/globaltype/ParticleEmitter2D.Lifetime",
+      "LightInfluence": "@roblox/globaltype/ParticleEmitter2D.LightInfluence",
+      "LockedToParent": "@roblox/globaltype/ParticleEmitter2D.LockedToParent",
+      "Rate": "@roblox/globaltype/ParticleEmitter2D.Rate",
+      "Rotation": "@roblox/globaltype/ParticleEmitter2D.Rotation",
+      "RotSpeed": "@roblox/globaltype/ParticleEmitter2D.RotSpeed",
+      "Size": "@roblox/globaltype/ParticleEmitter2D.Size",
+      "Speed": "@roblox/globaltype/ParticleEmitter2D.Speed",
+      "SpreadAngle": "@roblox/globaltype/ParticleEmitter2D.SpreadAngle",
+      "Squash": "@roblox/globaltype/ParticleEmitter2D.Squash",
+      "TextureContent": "@roblox/globaltype/ParticleEmitter2D.TextureContent",
+      "TimeScale": "@roblox/globaltype/ParticleEmitter2D.TimeScale",
+      "Transparency": "@roblox/globaltype/ParticleEmitter2D.Transparency",
+      "ZIndex": "@roblox/globaltype/ParticleEmitter2D.ZIndex",
+      "Clear": "@roblox/globaltype/ParticleEmitter2D.Clear",
+      "Emit": "@roblox/globaltype/ParticleEmitter2D.Emit"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Acceleration": {
+    "documentation": "Determines the canvas-axis acceleration of all active particles, measured in offset units per second squared.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Acceleration",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Blend": {
+    "documentation": "Determines the blending of particle colors with the colors behind them.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Blend",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Brightness": {
+    "documentation": "Scales the brightness of all active particles.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Brightness",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Color": {
+    "documentation": "Determines the color of all active particles over their individual lifetimes.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Color",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Drag": {
+    "documentation": "Determines the rate at which particles will lose half their speed through exponential decay.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Drag",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionAngle": {
+    "documentation": "Determines the canvas-space angle, in degrees, that particles are emitted towards.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionAngle",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionMode": {
+    "documentation": "Determines whether particles emit from a single point or from the bounds of the parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionOffset": {
+    "documentation": "Determines the scalar translation of the particle emission region from the center of the parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionOffset",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.EmissionSpread": {
+    "documentation": "Determines the size of the particle emission region, in addition to the <code>GuiObject</code> parent's bounds.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionSpread",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Enabled": {
+    "documentation": "Determines if particles emit from the emitter.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Enabled",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookBlendFrames": {
+    "documentation": "Determines whether the flipbook frames are blended between.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookBlendFrames",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookFramerate": {
+    "documentation": "Determines how fast the flipbook texture animates in frames per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookFramerate",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookLayout": {
+    "documentation": "Determines the layout of the flipbook texture.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookLayout",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookMode": {
+    "documentation": "Determines the type of the flipbook animation.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookMode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeX": {
+    "documentation": "Defines the number of horizontal frames in a custom flipbook layout.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookSizeX",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookSizeY": {
+    "documentation": "Defines the number of vertical frames in a custom flipbook layout.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookSizeY",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.FlipbookStartRandom": {
+    "documentation": "Determines whether the animation starts at a random frame chosen per particle instead of always starting at frame zero.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookStartRandom",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Lifetime": {
+    "documentation": "Defines a random range of ages for newly emitted particles.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Lifetime",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.LightInfluence": {
+    "documentation": "Determines how much particles are influenced by environmental light. Has no effect on emitters that render on top of the UI.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#LightInfluence",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.LockedToParent": {
+    "documentation": "Determines whether the particles rigidly move with the <code>GuiObject</code> they're being emitted from.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#LockedToParent",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Rate": {
+    "documentation": "Determines the number of particles emitted per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Rate",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Rotation": {
+    "documentation": "Determines the range of rotations in degrees for newly emitted particles.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Rotation",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.RotSpeed": {
+    "documentation": "Determines the range of angular speeds of emitted particles, measured in degrees per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#RotSpeed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Size": {
+    "documentation": "Determines the half-size, in offset units, over individual particles' lifetimes.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Size",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Speed": {
+    "documentation": "Determines a random range of velocities (minimum to maximum) at which new particles will emit, measured in offset units per second.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Speed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.SpreadAngle": {
+    "documentation": "Determines the angle, in degrees, over which particles may be randomly emitted around <code>ParticleEmitter2D.EmissionAngle</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#SpreadAngle",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Squash": {
+    "documentation": "Allows for non-uniform scaling of particles, curve-controlled over their lifetime.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Squash",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.TextureContent": {
+    "documentation": "The image rendered on particles. Supports <a href=\"../../../projects/assets/index.md#asset-uris\">asset URIs</a>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#TextureContent",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.TimeScale": {
+    "documentation": "Value between <code>0</code> and <code>1</code> that controls the speed of the particle effect.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#TimeScale",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Transparency": {
+    "documentation": "Determines the transparency of particles over their individual lifetimes.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Transparency",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.ZIndex": {
+    "documentation": "Determines the render order of particles relative to other <code>ParticleEmitter2D</code> objects on the same parent <code>GuiObject</code>.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#ZIndex",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Clear/param/0": {
+    "documentation": "A special object that emits customizable 2D particles from a <code>GuiObject</code>."
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Clear": {
+    "documentation": "Clears all particles that have been emitted.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ParticleEmitter2D.Clear/param/0"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Clear",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Emit/param/0": {
+    "documentation": "A special object that emits customizable 2D particles from a <code>GuiObject</code>."
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Emit/param/1": {
+    "documentation": "The number of particles to emit."
+  },
+  "@roblox/globaltype/ParticleEmitter2D.Emit": {
+    "documentation": "Emits a given number of particles.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ParticleEmitter2D.Emit/param/0"
+      },
+      {
+        "name": "particleCount",
+        "documentation": "@roblox/globaltype/ParticleEmitter2D.Emit/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Emit",
+    "code_sample": ""
+  },
   "@roblox/globaltype/DataStore": {
     "documentation": "Một <code>GlobalDataStore</code> cũng hỗ trợ phiên bản, siêu dữ liệu khóa, và duyệt qua các khóa.",
     "keys": {
@@ -13401,6 +13238,7 @@
       "ClearOutput": "@roblox/globaltype/LogService.ClearOutput",
       "Error": "@roblox/globaltype/LogService.Error",
       "GetLogHistory": "@roblox/globaltype/LogService.GetLogHistory",
+      "GetLogHistoryAsync": "@roblox/globaltype/LogService.GetLogHistoryAsync",
       "GetLogger": "@roblox/globaltype/LogService.GetLogger",
       "Info": "@roblox/globaltype/LogService.Info",
       "Log": "@roblox/globaltype/LogService.Log",
@@ -13474,6 +13312,33 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/LogService#GetLogHistory",
     "code_sample": ""
   },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync/param/0": {
+    "documentation": "Một dịch vụ cho phép bạn đọc văn bản được xuất ra."
+  },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync/param/1": {
+    "documentation": "<code>Player.User</code> của người tham gia Team Test mà bạn muốn đọc lịch sử nhật ký. Truyền <code>User.fromId(0)</code> để đọc lịch sử nhật ký của máy chủ Team Test."
+  },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync/return/0": {
+    "documentation": "Một mảng các bảng, mỗi bảng chứa <code>message</code> (chuỗi), <code>messageType</code> (<code>MessageType</code>), và <code>timestamp</code> (số, tính bằng giây), theo định dạng giống như <code>LogService:GetLogHistory()</code>."
+  },
+  "@roblox/globaltype/LogService.GetLogHistoryAsync": {
+    "documentation": "Trả về lịch sử nhật ký của client của một người tham gia khác, hoặc của máy chủ, trong một phiên Team Test.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/LogService.GetLogHistoryAsync/param/0"
+      },
+      {
+        "name": "user",
+        "documentation": "@roblox/globaltype/LogService.GetLogHistoryAsync/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/LogService.GetLogHistoryAsync/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/LogService#GetLogHistoryAsync",
+    "code_sample": ""
+  },
   "@roblox/globaltype/LogService.GetLogger/param/0": {
     "documentation": "Một dịch vụ cho phép bạn đọc văn bản được xuất ra."
   },
@@ -13481,10 +13346,10 @@
     "documentation": "Tên của logger. Phải không trống, không được chứa ký tự <code>.</code> và không được chứa các ký tự điều khiển."
   },
   "@roblox/globaltype/LogService.GetLogger/return/0": {
-    "documentation": "Một <code>Logger</code> có <code>Logger.Name</code> và <code>Logger.FullPath</code> đều bằng <code>name</code>."
+    "documentation": "Một <code>Logger</code> mà <code>Logger.Name</code> và <code>Logger.FullPath</code> đều bằng <code>name</code>."
   },
   "@roblox/globaltype/LogService.GetLogger": {
-    "documentation": "Trả về một <code>Logger</code> cấp cao nhất với tên đã cho, tạo nó nếu nó chưa tồn tại.",
+    "documentation": "Trả về một <code>Logger</code> cấp cao với tên đã cho, tạo nó nếu nó chưa tồn tại.",
     "params": [
       {
         "name": "self",
@@ -13505,13 +13370,13 @@
     "documentation": "Một dịch vụ cho phép bạn đọc văn bản được xuất ra."
   },
   "@roblox/globaltype/LogService.Info/param/1": {
-    "documentation": "Chuỗi thông điệp. Hỗ trợ các dấu chỗ mẫu <code>{key}</code> khi một bảng ngữ cảnh được cung cấp."
+    "documentation": "Chuỗi thông điệp. Hỗ trợ các chỗ giữ chỗ mẫu <code>{key}</code> khi một bảng ngữ cảnh được cung cấp."
   },
   "@roblox/globaltype/LogService.Info/param/2": {
-    "documentation": "Một từ điển tùy chọn của các cặp khóa-giá trị. Khi được cung cấp, các dấu chỗ <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
+    "documentation": "Một từ điển tùy chọn của các cặp khóa-giá trị. Khi được cung cấp, các chỗ giữ chỗ <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
   },
   "@roblox/globaltype/LogService.Info": {
-    "documentation": "Ghi lại một thông điệp ở cấp độ <code>MessageType.MessageInfo</code> với ngữ cảnh có cấu trúc tùy chọn.",
+    "documentation": "Ghi lại một thông điệp ở mức <code>MessageType.MessageInfo</code> với ngữ cảnh có cấu trúc tùy chọn.",
     "params": [
       {
         "name": "self",
@@ -13534,16 +13399,16 @@
     "documentation": "Một dịch vụ cho phép bạn đọc văn bản được xuất ra."
   },
   "@roblox/globaltype/LogService.Log/param/1": {
-    "documentation": "Loại <code>MessageType</code> chỉ định cấp độ log."
+    "documentation": "<code>MessageType</code> chỉ định mức độ nhật ký."
   },
   "@roblox/globaltype/LogService.Log/param/2": {
-    "documentation": "Chuỗi thông điệp. Hỗ trợ các dấu chỗ mẫu <code>{key}</code> khi một bảng ngữ cảnh được cung cấp."
+    "documentation": "Chuỗi thông điệp. Hỗ trợ các chỗ giữ chỗ mẫu <code>{key}</code> khi một bảng ngữ cảnh được cung cấp."
   },
   "@roblox/globaltype/LogService.Log/param/3": {
-    "documentation": "Một từ điển tùy chọn của các cặp khóa-giá trị. Khi được cung cấp, các dấu chỗ <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
+    "documentation": "Một từ điển tùy chọn của các cặp khóa-giá trị. Khi được cung cấp, các chỗ giữ chỗ <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
   },
   "@roblox/globaltype/LogService.Log": {
-    "documentation": "Ghi lại một thông điệp ở cấp độ chỉ định với ngữ cảnh có cấu trúc tùy chọn.",
+    "documentation": "Ghi lại một thông điệp ở mức chỉ định với ngữ cảnh có cấu trúc tùy chọn.",
     "params": [
       {
         "name": "self",
@@ -13570,13 +13435,13 @@
     "documentation": "Một dịch vụ cho phép bạn đọc văn bản được xuất ra."
   },
   "@roblox/globaltype/LogService.Output/param/1": {
-    "documentation": "Chuỗi thông điệp. Hỗ trợ các placeholder mẫu <code>{key}</code> khi có một bảng ngữ cảnh được cung cấp."
+    "documentation": "Chuỗi thông điệp. Hỗ trợ các dấu chỗ mẫu <code>{key}</code> khi một bảng ngữ cảnh được cung cấp."
   },
   "@roblox/globaltype/LogService.Output/param/2": {
-    "documentation": "Một từ điển tùy chọn các cặp khóa-giá trị. Khi được cung cấp, các placeholder <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
+    "documentation": "Một từ điển tùy chọn của các cặp khóa-giá trị. Khi được cung cấp, các dấu chỗ <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
   },
   "@roblox/globaltype/LogService.Output": {
-    "documentation": "Ghi lại một thông điệp ở cấp độ <code>MessageType.MessageOutput</code> với ngữ cảnh có cấu trúc tùy chọn.",
+    "documentation": "Ghi lại một thông điệp ở mức <code>MessageType.MessageOutput</code> với ngữ cảnh có cấu trúc tùy chọn.",
     "params": [
       {
         "name": "self",
@@ -13599,13 +13464,13 @@
     "documentation": "Một dịch vụ cho phép bạn đọc văn bản được xuất ra."
   },
   "@roblox/globaltype/LogService.Warn/param/1": {
-    "documentation": "Chuỗi thông điệp. Hỗ trợ các dấu chỗ mẫu <code>{key}</code> khi một bảng ngữ cảnh được cung cấp."
+    "documentation": "Chuỗi thông điệp. Hỗ trợ các chỗ giữ chỗ mẫu <code>{key}</code> khi một bảng ngữ cảnh được cung cấp."
   },
   "@roblox/globaltype/LogService.Warn/param/2": {
-    "documentation": "Một từ điển tùy chọn của các cặp khóa-giá trị. Khi được cung cấp, các dấu chỗ <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
+    "documentation": "Một từ điển tùy chọn của các cặp khóa-giá trị. Khi được cung cấp, các chỗ giữ chỗ <code>{key}</code> trong thông điệp sẽ được thay thế bằng các giá trị tương ứng."
   },
   "@roblox/globaltype/LogService.Warn": {
-    "documentation": "Ghi lại một thông điệp ở cấp độ <code>MessageType.MessageWarning</code> với ngữ cảnh có cấu trúc tùy chọn.",
+    "documentation": "Ghi lại một thông điệp ở mức <code>MessageType.MessageWarning</code> với ngữ cảnh có cấu trúc tùy chọn.",
     "params": [
       {
         "name": "self",
@@ -14179,6 +14044,36 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame#ResetScrollVelocity",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestExecutionContext": {
+    "documentation": "Được truyền cho callback của một bài kiểm tra đang chạy để kiểm soát cách bài kiểm tra chạy.",
+    "keys": {
+      "Skip": "@roblox/globaltype/TestExecutionContext.Skip"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestExecutionContext",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestExecutionContext.Skip/param/0": {
+    "documentation": "Được truyền cho callback của một bài kiểm tra đang chạy để kiểm soát cách bài kiểm tra chạy."
+  },
+  "@roblox/globaltype/TestExecutionContext.Skip/param/1": {
+    "documentation": "Văn bản tùy chọn giải thích lý do tại sao bài kiểm tra bị bỏ qua."
+  },
+  "@roblox/globaltype/TestExecutionContext.Skip": {
+    "documentation": "Dừng bài kiểm tra đang chạy và ghi nhận nó là đã bị bỏ qua.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestExecutionContext.Skip/param/0"
+      },
+      {
+        "name": "reason",
+        "documentation": "@roblox/globaltype/TestExecutionContext.Skip/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestExecutionContext#Skip",
     "code_sample": ""
   },
   "@roblox/globaltype/PackageService": {
@@ -15086,6 +14981,97 @@
       "Wait": "@roblox/globaltype/ExperienceNotificationService.OptInPromptClosed.Wait"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ExperienceNotificationService#OptInPromptClosed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService": {
+    "documentation": "",
+    "keys": {
+      "ClientId": "@roblox/globaltype/ProcessService.ClientId",
+      "ExitCode": "@roblox/globaltype/ProcessService.ExitCode",
+      "ExitAsync": "@roblox/globaltype/ProcessService.ExitAsync",
+      "GetCommandLineArgs": "@roblox/globaltype/ProcessService.GetCommandLineArgs",
+      "GetEnv": "@roblox/globaltype/ProcessService.GetEnv"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.ClientId": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#ClientId",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitCode": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#ExitCode",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitAsync/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitAsync/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.ExitAsync": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ProcessService.ExitAsync/param/0"
+      },
+      {
+        "name": "exitCode",
+        "documentation": "@roblox/globaltype/ProcessService.ExitAsync/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#ExitAsync",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.GetCommandLineArgs/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetCommandLineArgs/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetCommandLineArgs": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ProcessService.GetCommandLineArgs/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/ProcessService.GetCommandLineArgs/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#GetCommandLineArgs",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/ProcessService.GetEnv": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/ProcessService.GetEnv/param/0"
+      },
+      {
+        "name": "name",
+        "documentation": "@roblox/globaltype/ProcessService.GetEnv/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/ProcessService.GetEnv/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ProcessService#GetEnv",
     "code_sample": ""
   },
   "@roblox/globaltype/PluginGui": {
@@ -27279,6 +27265,88 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/DataModel#ServerRestartScheduled",
     "code_sample": ""
   },
+  "@roblox/globaltype/TestSuite": {
+    "documentation": "Một nhóm có tên của các bài kiểm tra chia sẻ thẻ và thời gian chờ.",
+    "keys": {
+      "SuiteName": "@roblox/globaltype/TestSuite.SuiteName",
+      "TimeoutSec": "@roblox/globaltype/TestSuite.TimeoutSec",
+      "GetTestTags": "@roblox/globaltype/TestSuite.GetTestTags",
+      "RegisterTest": "@roblox/globaltype/TestSuite.RegisterTest"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.SuiteName": {
+    "documentation": "Tên mà bộ kiểm tra đã được đăng ký.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#SuiteName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.TimeoutSec": {
+    "documentation": "Thời gian chờ mặc định, tính bằng giây, của các bài kiểm tra trong bộ kiểm tra.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#TimeoutSec",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.GetTestTags/param/0": {
+    "documentation": "Một nhóm có tên của các bài kiểm tra chia sẻ thẻ và thời gian chờ."
+  },
+  "@roblox/globaltype/TestSuite.GetTestTags/return/0": {
+    "documentation": "Một mảng các chuỗi."
+  },
+  "@roblox/globaltype/TestSuite.GetTestTags": {
+    "documentation": "Trả về các thẻ của bộ kiểm tra.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestSuite.GetTestTags/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestSuite.GetTestTags/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#GetTestTags",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/0": {
+    "documentation": "Một nhóm có tên của các bài kiểm tra chia sẻ thẻ và thời gian chờ."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/1": {
+    "documentation": "Tên của bài kiểm tra. Không được trống hoặc đã được sử dụng trong bộ kiểm tra này."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/2": {
+    "documentation": "Hàm chạy bài kiểm tra. Nó nhận <code>TestCase</code> của bài kiểm tra và một <code>TestExecutionContext</code>."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/param/3": {
+    "documentation": "Cài đặt tùy chọn cho bài kiểm tra: <code>Tags</code> (một mảng các chuỗi) và <code>TimeoutSec</code> (một số giây)."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest/return/0": {
+    "documentation": "<code>TestCase</code> cho bài kiểm tra đã đăng ký."
+  },
+  "@roblox/globaltype/TestSuite.RegisterTest": {
+    "documentation": "Đăng ký một bài kiểm tra trong bộ kiểm tra này.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/0"
+      },
+      {
+        "name": "testName",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/1"
+      },
+      {
+        "name": "callback",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/2"
+      },
+      {
+        "name": "options",
+        "documentation": "@roblox/globaltype/TestSuite.RegisterTest/param/3"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestSuite.RegisterTest/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestSuite#RegisterTest",
+    "code_sample": ""
+  },
   "@roblox/globaltype/ImageLabel": {
     "documentation": "Một phần tử giao diện người dùng 2D hiển thị một hình ảnh không tương tác đơn lẻ.",
     "keys": {
@@ -27864,7 +27932,6 @@
       "NextGenerationPhysicsSolver": "@roblox/globaltype/Workspace.NextGenerationPhysicsSolver",
       "RejectCharacterDeletions": "@roblox/globaltype/Workspace.RejectCharacterDeletions",
       "RenderingCacheOptimizations": "@roblox/globaltype/Workspace.RenderingCacheOptimizations",
-      "ReplicateInstanceDestroySetting": "@roblox/globaltype/Workspace.ReplicateInstanceDestroySetting",
       "Retargeting": "@roblox/globaltype/Workspace.Retargeting",
       "SandboxedInstanceMode": "@roblox/globaltype/Workspace.SandboxedInstanceMode",
       "SignalBehavior": "@roblox/globaltype/Workspace.SignalBehavior",
@@ -28070,23 +28137,18 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#RenderingCacheOptimizations",
     "code_sample": ""
   },
-  "@roblox/globaltype/Workspace.ReplicateInstanceDestroySetting": {
-    "documentation": "Điều khiển cách các cuộc gọi <code>Instance:Destroy()</code> được sao chép từ máy chủ đến khách hàng.",
-    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#ReplicateInstanceDestroySetting",
-    "code_sample": ""
-  },
   "@roblox/globaltype/Workspace.Retargeting": {
-    "documentation": "Điều khiển xem liệu việc chuyển đổi hoạt hình có được bật cho các hoạt hình nhân vật hay không.",
+    "documentation": "Điều khiển xem việc chuyển đổi hoạt ảnh có được kích hoạt cho các hoạt ảnh nhân vật hay không.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#Retargeting",
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.SandboxedInstanceMode": {
-    "documentation": "Điều khiển xem liệu chế độ phiên bản sandbox (khả năng của kịch bản) có được bật hay không.",
+    "documentation": "Điều khiển xem chế độ phiên bản sandbox (khả năng của script) có được kích hoạt hay không.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#SandboxedInstanceMode",
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.SignalBehavior": {
-    "documentation": "Cấu hình khi nào động cơ tiếp tục các trình xử lý sự kiện.",
+    "documentation": "Cấu hình khi nào engine tiếp tục các trình xử lý sự kiện.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#SignalBehavior",
     "code_sample": ""
   },
@@ -28096,7 +28158,7 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.StreamingEnabled": {
-    "documentation": "Liệu việc phát trực tuyến nội dung có được bật cho địa điểm hay không.",
+    "documentation": "Xem liệu việc phát trực tuyến nội dung có được kích hoạt cho địa điểm hay không.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#StreamingEnabled",
     "code_sample": ""
   },
@@ -28121,7 +28183,7 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.StreamOutBehavior": {
-    "documentation": "Cấu hình cách động cơ quyết định khi nào phát nội dung ra khỏi người chơi.",
+    "documentation": "Cấu hình cách engine quyết định khi nào phát nội dung ra khỏi người chơi.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#StreamOutBehavior",
     "code_sample": ""
   },
@@ -28131,12 +28193,12 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.TouchesUseCollisionGroups": {
-    "documentation": "Xác định xem các <code>parts</code> trong các nhóm khác nhau được đặt không va chạm có bỏ qua va chạm và sự kiện chạm hay không.",
+    "documentation": "Xác định xem <code>parts</code> trong các nhóm khác nhau được đặt không va chạm có bỏ qua va chạm và sự kiện chạm hay không.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#TouchesUseCollisionGroups",
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.UseFixedSimulation": {
-    "documentation": "Khi <code>true</code>, bật <code>RunService:BindToSimulation()</code> gọi một hàm với tần suất cố định, cập nhật logic bước vật lý, và làm cho hàm <code>time()</code> trả về thời gian khung hình đã bước cố định.",
+    "documentation": "Khi <code>true</code>, kích hoạt <code>RunService:BindToSimulation()</code> gọi một hàm với tần suất cố định, cập nhật logic bước vật lý, và làm cho hàm <code>time()</code> trả về thời gian khung hình cố định đã bước.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#UseFixedSimulation",
     "code_sample": ""
   },
@@ -28146,7 +28208,7 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Workspace.UseNewLuauTypeSolver": {
-    "documentation": "Điều khiển xem liệu bộ giải kiểu Luau mới có được sử dụng cho suy diễn kiểu hay không.",
+    "documentation": "Điều khiển xem trình giải quyết kiểu Luau mới có được sử dụng cho suy diễn kiểu hay không.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Workspace#UseNewLuauTypeSolver",
     "code_sample": ""
   },
@@ -28692,7 +28754,7 @@
     "documentation": "Từ điển các cặp khóa-giá trị mô tả các điều kiện đã thiết lập trên <code>StyleQuery</code>."
   },
   "@roblox/globaltype/StyleQuery.GetConditions": {
-    "documentation": "Trả về một từ điển các cặp khóa-giá trị mô tả các điều kiện đã thiết lập trên the <code>StyleQuery</code>.",
+    "documentation": "Trả về một từ điển các cặp khóa-giá trị mô tả các điều kiện được đặt trên <code>StyleQuery</code>.",
     "params": [
       {
         "name": "self",
@@ -29188,6 +29250,109 @@
       "Wait": "@roblox/globaltype/AudioStreamWriter.WiringChanged.Wait"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioStreamWriter#WiringChanged",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult": {
+    "documentation": "Kết quả của một bài kiểm tra trong một lần chạy kiểm tra.",
+    "keys": {
+      "Duration": "@roblox/globaltype/TestResult.Duration",
+      "FailedChecks": "@roblox/globaltype/TestResult.FailedChecks",
+      "PassedChecks": "@roblox/globaltype/TestResult.PassedChecks",
+      "SkipReason": "@roblox/globaltype/TestResult.SkipReason",
+      "Status": "@roblox/globaltype/TestResult.Status",
+      "SuiteName": "@roblox/globaltype/TestResult.SuiteName",
+      "TestId": "@roblox/globaltype/TestResult.TestId",
+      "TestName": "@roblox/globaltype/TestResult.TestName",
+      "UncaughtError": "@roblox/globaltype/TestResult.UncaughtError",
+      "GetFailures": "@roblox/globaltype/TestResult.GetFailures",
+      "GetTestTags": "@roblox/globaltype/TestResult.GetTestTags"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.Duration": {
+    "documentation": "Thời gian bài kiểm tra chạy, tính bằng giây.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#Duration",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.FailedChecks": {
+    "documentation": "Số lượng các cuộc gọi <code>TestCase:Check()</code> và <code>TestCase:Require()</code> đã thất bại.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#FailedChecks",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.PassedChecks": {
+    "documentation": "Số lượng các cuộc gọi <code>TestCase:Check()</code> và <code>TestCase:Require()</code> đã thành công.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#PassedChecks",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.SkipReason": {
+    "documentation": "Lý do bài kiểm tra bị bỏ qua.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#SkipReason",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.Status": {
+    "documentation": "Cách mà bài kiểm tra đã kết thúc.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#Status",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.SuiteName": {
+    "documentation": "Tên của bộ mà bài kiểm tra thuộc về.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#SuiteName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.TestId": {
+    "documentation": "ID của bài kiểm tra mà kết quả này thuộc về.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#TestId",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.TestName": {
+    "documentation": "Tên của bài kiểm tra mà kết quả này thuộc về.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#TestName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.UncaughtError": {
+    "documentation": "Lỗi mà bài kiểm tra đã ném ra, nếu có.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#UncaughtError",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.GetFailures/param/0": {
+    "documentation": "Kết quả của một bài kiểm tra trong một lần chạy kiểm tra."
+  },
+  "@roblox/globaltype/TestResult.GetFailures/return/0": {
+    "documentation": "Một mảng các đối tượng <code>TestFailure</code>, theo thứ tự mà các kiểm tra thất bại."
+  },
+  "@roblox/globaltype/TestResult.GetFailures": {
+    "documentation": "Trả về các kiểm tra đã thất bại trong bài kiểm tra.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestResult.GetFailures/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestResult.GetFailures/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#GetFailures",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestResult.GetTestTags/param/0": {
+    "documentation": "Kết quả của một bài kiểm tra trong một lần chạy kiểm tra."
+  },
+  "@roblox/globaltype/TestResult.GetTestTags/return/0": {
+    "documentation": "Một mảng các chuỗi."
+  },
+  "@roblox/globaltype/TestResult.GetTestTags": {
+    "documentation": "Trả về các thẻ của bài kiểm tra mà kết quả này thuộc về.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestResult.GetTestTags/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestResult.GetTestTags/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestResult#GetTestTags",
     "code_sample": ""
   },
   "@roblox/globaltype/Plane": {
@@ -32636,6 +32801,132 @@
       "Wait": "@roblox/globaltype/ScriptProfilerService.OnNewData.Wait"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ScriptProfilerService#OnNewData",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase": {
+    "documentation": "Một bài kiểm tra đã đăng ký, được sử dụng bên trong callback của nó để kiểm tra các giá trị.",
+    "keys": {
+      "SuiteName": "@roblox/globaltype/TestCase.SuiteName",
+      "TestId": "@roblox/globaltype/TestCase.TestId",
+      "TestName": "@roblox/globaltype/TestCase.TestName",
+      "TimeoutSec": "@roblox/globaltype/TestCase.TimeoutSec",
+      "Check": "@roblox/globaltype/TestCase.Check",
+      "GetTestTags": "@roblox/globaltype/TestCase.GetTestTags",
+      "Require": "@roblox/globaltype/TestCase.Require"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.SuiteName": {
+    "documentation": "Tên của bộ kiểm tra mà bài kiểm tra thuộc về.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#SuiteName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.TestId": {
+    "documentation": "Một chuỗi xác định duy nhất bài kiểm tra.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#TestId",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.TestName": {
+    "documentation": "Tên mà bài kiểm tra đã được đăng ký với.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#TestName",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.TimeoutSec": {
+    "documentation": "Số giây mà bài kiểm tra có thể chạy trước khi hết thời gian.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#TimeoutSec",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.Check/param/0": {
+    "documentation": "Một bài kiểm tra đã đăng ký, được sử dụng bên trong callback của nó để kiểm tra các giá trị."
+  },
+  "@roblox/globaltype/TestCase.Check/param/1": {
+    "documentation": "Giá trị mà mã của bạn tạo ra."
+  },
+  "@roblox/globaltype/TestCase.Check/param/2": {
+    "documentation": "Giá trị bạn mong đợi."
+  },
+  "@roblox/globaltype/TestCase.Check/param/3": {
+    "documentation": "Văn bản tùy chọn mô tả kiểm tra, hiển thị khi nó thất bại."
+  },
+  "@roblox/globaltype/TestCase.Check": {
+    "documentation": "Ghi lại một lỗi nếu một giá trị không bằng giá trị mong đợi, và cho phép bài kiểm tra tiếp tục.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/0"
+      },
+      {
+        "name": "actualValue",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/1"
+      },
+      {
+        "name": "expectedValue",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/2"
+      },
+      {
+        "name": "message",
+        "documentation": "@roblox/globaltype/TestCase.Check/param/3"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#Check",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.GetTestTags/param/0": {
+    "documentation": "Một bài kiểm tra đã đăng ký, được sử dụng bên trong callback của nó để kiểm tra các giá trị."
+  },
+  "@roblox/globaltype/TestCase.GetTestTags/return/0": {
+    "documentation": "Một mảng các chuỗi."
+  },
+  "@roblox/globaltype/TestCase.GetTestTags": {
+    "documentation": "Trả về các thẻ của bài kiểm tra.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestCase.GetTestTags/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestCase.GetTestTags/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#GetTestTags",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestCase.Require/param/0": {
+    "documentation": "Một bài kiểm tra đã đăng ký, được sử dụng bên trong callback của nó để kiểm tra các giá trị."
+  },
+  "@roblox/globaltype/TestCase.Require/param/1": {
+    "documentation": "Giá trị mà mã của bạn tạo ra."
+  },
+  "@roblox/globaltype/TestCase.Require/param/2": {
+    "documentation": "Giá trị bạn mong đợi."
+  },
+  "@roblox/globaltype/TestCase.Require/param/3": {
+    "documentation": "Văn bản tùy chọn mô tả kiểm tra, hiển thị khi nó thất bại."
+  },
+  "@roblox/globaltype/TestCase.Require": {
+    "documentation": "Ghi lại một lỗi và dừng bài kiểm tra nếu một giá trị không bằng giá trị mong đợi.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/0"
+      },
+      {
+        "name": "actualValue",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/1"
+      },
+      {
+        "name": "expectedValue",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/2"
+      },
+      {
+        "name": "message",
+        "documentation": "@roblox/globaltype/TestCase.Require/param/3"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestCase#Require",
     "code_sample": ""
   },
   "@roblox/globaltype/Controller": {
@@ -38983,10 +39274,10 @@
     "documentation": "Màu sắc của hình tròn."
   },
   "@roblox/globaltype/EditableImage.DrawCircle/param/4": {
-    "documentation": "Độ trong suốt của hình tròn với 0 là hoàn toàn không trong suốt và 1 là hoàn toàn trong suốt."
+    "documentation": "Độ trong suốt của hình tròn với 0 là hoàn toàn không trong suốt và 1 là hoàn toàn trong suốt. Mặc định là <code>0</code>."
   },
   "@roblox/globaltype/EditableImage.DrawCircle/param/5": {
-    "documentation": "Cách mà các pixel được vẽ (nguồn) được kết hợp với các pixel hiện có của hình ảnh này (đích)."
+    "documentation": "Cách mà các pixel được vẽ (nguồn) được kết hợp với các pixel hiện có của hình ảnh này (đích). Mặc định là <code>ImageCombineType.Overwrite</code>."
   },
   "@roblox/globaltype/EditableImage.DrawCircle/param/6": {
     "documentation": "Xác định xem có áp dụng chống răng cưa cho hình tròn hay không. Khi được đặt thành <code>AntiAliasing.Enabled</code>, các cạnh của hình tròn sẽ mềm mại. Khi được đặt thành <code>AntiAliasing.Disabled</code>, các cạnh của hình tròn sẽ cứng."
@@ -39044,7 +39335,7 @@
     "documentation": "Hình ảnh <code>EditableImage</code> nguồn để vẽ vào <code>EditableImage</code> này."
   },
   "@roblox/globaltype/EditableImage.DrawImage/param/3": {
-    "documentation": "Cách mà các pixel của hình ảnh nguồn được kết hợp với các pixel hiện có của hình ảnh này (đích)."
+    "documentation": "Cách mà các pixel của hình ảnh nguồn được kết hợp với các pixel hiện có của hình ảnh này (đích). Mặc định là <code>ImageCombineType.AlphaBlend</code>."
   },
   "@roblox/globaltype/EditableImage.DrawImage/param/4": {
     "documentation": "Xác định cách mà việc vẽ này sẽ hòa trộn các giá trị alpha. Tham số này chưa có sẵn; các giá trị khác ngoài <code>ImageAlphaType.Default</code> không được hỗ trợ."
@@ -39219,10 +39510,10 @@
     "documentation": "Màu sắc của đường thẳng."
   },
   "@roblox/globaltype/EditableImage.DrawLine/param/4": {
-    "documentation": "Độ trong suốt của đường thẳng."
+    "documentation": "Độ trong suốt của đường thẳng. Mặc định là <code>0</code>."
   },
   "@roblox/globaltype/EditableImage.DrawLine/param/5": {
-    "documentation": "Cách mà các pixel được vẽ (nguồn) được kết hợp với các pixel hiện có của hình ảnh này (đích)."
+    "documentation": "Cách mà các pixel được vẽ (nguồn) được kết hợp với các pixel hiện có của hình ảnh này (đích). Mặc định là <code>ImageCombineType.Overwrite</code>."
   },
   "@roblox/globaltype/EditableImage.DrawLine/param/6": {
     "documentation": "Xác định xem có áp dụng chống răng cưa cho đường thẳng hay không. Khi được đặt thành <code>AntiAliasing.Enabled</code>, các cạnh của đường thẳng sẽ mềm mại. Khi được đặt thành <code>AntiAliasing.Disabled</code>, các cạnh của đường thẳng sẽ cứng."
@@ -39283,10 +39574,10 @@
     "documentation": "Màu sắc của hình chữ nhật."
   },
   "@roblox/globaltype/EditableImage.DrawRectangle/param/4": {
-    "documentation": "Độ trong suốt của hình chữ nhật."
+    "documentation": "Độ trong suốt của hình chữ nhật. Mặc định là <code>0</code>."
   },
   "@roblox/globaltype/EditableImage.DrawRectangle/param/5": {
-    "documentation": "Cách mà các pixel được vẽ (nguồn) được kết hợp với các pixel hiện có của hình ảnh này (đích)."
+    "documentation": "Cách mà các pixel được vẽ (nguồn) được kết hợp với các pixel hiện có của hình ảnh này (đích). Mặc định là <code>ImageCombineType.Overwrite</code>."
   },
   "@roblox/globaltype/EditableImage.DrawRectangle/param/6": {
     "documentation": "Xác định cách mà việc vẽ này sẽ hòa trộn các giá trị alpha. Tham số này chưa có sẵn; các giá trị khác ngoài <code>ImageAlphaType.Default</code> không được hỗ trợ."
@@ -51348,6 +51639,195 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Hint",
     "code_sample": ""
   },
+  "@roblox/globaltype/AudioFDNReverb": {
+    "documentation": "",
+    "keys": {
+      "Bypass": "@roblox/globaltype/AudioFDNReverb.Bypass",
+      "Dry": "@roblox/globaltype/AudioFDNReverb.Dry",
+      "RoomSize": "@roblox/globaltype/AudioFDNReverb.RoomSize",
+      "Wet": "@roblox/globaltype/AudioFDNReverb.Wet",
+      "GetConnectedWires": "@roblox/globaltype/AudioFDNReverb.GetConnectedWires",
+      "GetInputPins": "@roblox/globaltype/AudioFDNReverb.GetInputPins",
+      "GetOutputPins": "@roblox/globaltype/AudioFDNReverb.GetOutputPins"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.Bypass": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#Bypass",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.Dry": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#Dry",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.RoomSize": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#RoomSize",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.Wet": {
+    "documentation": "",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#Wet",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetConnectedWires": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/0"
+      },
+      {
+        "name": "pin",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/AudioFDNReverb.GetConnectedWires/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#GetConnectedWires",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetInputPins/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetInputPins/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetInputPins": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetInputPins/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/AudioFDNReverb.GetInputPins/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#GetInputPins",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetOutputPins/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetOutputPins/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.GetOutputPins": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.GetOutputPins/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/AudioFDNReverb.GetOutputPins/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#GetOutputPins",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/0": {
+    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/1": {
+    "documentation": "Hàm callback được gọi mỗi khi sự kiện xảy ra."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect": {
+    "documentation": "Kết nối hàm được cung cấp với sự kiện và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Connect",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/0"
+      },
+      {
+        "name": "func",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect/param/1"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/0": {
+    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/1": {
+    "documentation": "Hàm callback được gọi khi sự kiện xảy ra trong một ngữ cảnh thực thi song song."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel": {
+    "documentation": "Kết nối hàm được cung cấp với sự kiện và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#ConnectParallel",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/0"
+      },
+      {
+        "name": "func",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel/param/1"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/0": {
+    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/1": {
+    "documentation": "Hàm callback được gọi lần tiếp theo khi sự kiện xảy ra, sau đó nó sẽ tự động ngắt kết nối."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once": {
+    "documentation": "Kết nối hàm được cung cấp với sự kiện (cho một lần gọi duy nhất) và trả về một <code>RBXScriptConnection</code> đại diện cho nó.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Once",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/0"
+      },
+      {
+        "name": "func",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once/param/1"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait/param/0": {
+    "documentation": "Một đối tượng chạy các hàm kết nối khi xảy ra một sự kiện cụ thể."
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait": {
+    "documentation": "Chờ luồng hiện tại cho đến khi tín hiệu kích hoạt và trả về các tham số được cung cấp bởi tín hiệu.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptSignal#Wait",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait/param/0"
+      }
+    ],
+    "returns": []
+  },
+  "@roblox/globaltype/AudioFDNReverb.WiringChanged": {
+    "documentation": "",
+    "keys": {
+      "Connect": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Connect",
+      "ConnectParallel": "@roblox/globaltype/AudioFDNReverb.WiringChanged.ConnectParallel",
+      "Once": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Once",
+      "Wait": "@roblox/globaltype/AudioFDNReverb.WiringChanged.Wait"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/AudioFDNReverb#WiringChanged",
+    "code_sample": ""
+  },
   "@roblox/globaltype/RemoteCommandService": {
     "documentation": "Dịch vụ Team Create thực thi các lệnh Luau được gửi từ một khách hàng Studio trên máy chủ chỉnh sửa hợp tác và chuyển tiếp đầu ra của chúng trở lại khách hàng đó.",
     "keys": {
@@ -60276,6 +60756,100 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/ManualGlue",
     "code_sample": ""
   },
+  "@roblox/globaltype/TestFailure": {
+    "documentation": "Chi tiết của một kiểm tra không thành công trong một bài kiểm tra.",
+    "keys": {
+      "Line": "@roblox/globaltype/TestFailure.Line",
+      "Matcher": "@roblox/globaltype/TestFailure.Matcher",
+      "Message": "@roblox/globaltype/TestFailure.Message",
+      "StackTrace": "@roblox/globaltype/TestFailure.StackTrace",
+      "GetActual": "@roblox/globaltype/TestFailure.GetActual",
+      "GetExpected": "@roblox/globaltype/TestFailure.GetExpected",
+      "GetSource": "@roblox/globaltype/TestFailure.GetSource"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.Line": {
+    "documentation": "Dòng mà kiểm tra không thành công được gọi.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#Line",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.Matcher": {
+    "documentation": "Loại so sánh đã thất bại.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#Matcher",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.Message": {
+    "documentation": "Thông điệp mô tả kiểm tra không thành công.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#Message",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.StackTrace": {
+    "documentation": "Dành riêng cho việc sử dụng trong tương lai; hiện tại luôn trống.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#StackTrace",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.GetActual/param/0": {
+    "documentation": "Chi tiết của một kiểm tra không thành công trong một bài kiểm tra."
+  },
+  "@roblox/globaltype/TestFailure.GetActual/return/0": {
+    "documentation": "Giá trị <code>actualValue</code> được truyền vào kiểm tra không thành công."
+  },
+  "@roblox/globaltype/TestFailure.GetActual": {
+    "documentation": "Trả về giá trị mà kiểm tra đã nhận.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestFailure.GetActual/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestFailure.GetActual/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetActual",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.GetExpected/param/0": {
+    "documentation": "Chi tiết của một kiểm tra không thành công trong một bài kiểm tra."
+  },
+  "@roblox/globaltype/TestFailure.GetExpected/return/0": {
+    "documentation": "Giá trị <code>expectedValue</code> được truyền vào kiểm tra không thành công."
+  },
+  "@roblox/globaltype/TestFailure.GetExpected": {
+    "documentation": "Trả về giá trị mà kiểm tra đã mong đợi.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestFailure.GetExpected/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestFailure.GetExpected/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetExpected",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestFailure.GetSource/param/0": {
+    "documentation": "Chi tiết của một kiểm tra không thành công trong một bài kiểm tra."
+  },
+  "@roblox/globaltype/TestFailure.GetSource/return/0": {
+    "documentation": "Tập lệnh, hoặc <code>nil</code> nếu nó không được biết đến hoặc không còn tồn tại."
+  },
+  "@roblox/globaltype/TestFailure.GetSource": {
+    "documentation": "Trả về tập lệnh mà kiểm tra không thành công được gọi từ đó.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestFailure.GetSource/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestFailure.GetSource/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetSource",
+    "code_sample": ""
+  },
   "@roblox/globaltype/ServerReplicator": {
     "documentation": "Lớp <code>NetworkReplicator</code> phía máy chủ quản lý việc sao chép các thay đổi dữ liệu mô hình giữa máy chủ và một khách hàng kết nối duy nhất.",
     "keys": {},
@@ -65615,6 +66189,12 @@
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Selection#SelectionChanged",
     "code_sample": "local selection = game:GetService(\"Selection\")\n\nselection.SelectionChanged:Connect(function()\n\tprint(\"Danh sách chứa \" .. #selection:Get() .. \" mục.\")\nend)"
+  },
+  "@roblox/globaltype/SmoothVoxelsUpgraderService": {
+    "documentation": "A service that converts a place's legacy smooth terrain voxels into the newer signed-distance-field (SDF) representation.",
+    "keys": {},
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/SmoothVoxelsUpgraderService",
+    "code_sample": ""
   },
   "@roblox/globaltype/MakeupDescription": {
     "documentation": "Mô tả diện mạo của một mục trang điểm cho <code>HumanoidDescription</code>.",
@@ -72224,7 +72804,7 @@
     "code_sample": ""
   },
   "@roblox/globaltype/Object.className": {
-    "documentation": "<strong>Deprecated:</strong> Thuộc tính đã lỗi thời này là một biến thể của <code>Object.ClassName</code> mà nên được sử dụng thay thế.",
+    "documentation": "<strong>Deprecated:</strong> Thuộc tính đã bị loại bỏ này là một biến thể của <code>Object.ClassName</code> mà nên được sử dụng thay thế.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Object#className",
     "code_sample": ""
   },
@@ -72292,7 +72872,7 @@
     "documentation": ""
   },
   "@roblox/globaltype/Object.isA": {
-    "documentation": "<strong>Deprecated:</strong> Hàm đã lỗi thời này là một biến thể của <code>Object:IsA()</code> mà nên được sử dụng thay thế.",
+    "documentation": "<strong>Deprecated:</strong> Hàm đã bị loại bỏ này là một biến thể của <code>Object:IsA()</code> mà nên được sử dụng thay thế.",
     "params": [
       {
         "name": "self",
@@ -76510,6 +77090,76 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/UserInputService#WindowFocusReleased",
     "code_sample": "local UserInputService = game:GetService(\"UserInputService\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\n\nlocal awayEvent = ReplicatedStorage:WaitForChild(\"AwayEvent\")\n\nlocal function focusGained()\n\tawayEvent:FireServer(false)\nend\n\nlocal function focusReleased()\n\tawayEvent:FireServer(true)\nend\n\nUserInputService.WindowFocused:Connect(focusGained)\nUserInputService.WindowFocusReleased:Connect(focusReleased)"
   },
+  "@roblox/globaltype/TestRunResult": {
+    "documentation": "Kết quả của một lần chạy thử nghiệm bắt đầu bởi <code>TestService:RunTestsAsync()</code>.",
+    "keys": {
+      "Duration": "@roblox/globaltype/TestRunResult.Duration",
+      "Failed": "@roblox/globaltype/TestRunResult.Failed",
+      "Passed": "@roblox/globaltype/TestRunResult.Passed",
+      "Skipped": "@roblox/globaltype/TestRunResult.Skipped",
+      "Status": "@roblox/globaltype/TestRunResult.Status",
+      "Summary": "@roblox/globaltype/TestRunResult.Summary",
+      "Total": "@roblox/globaltype/TestRunResult.Total",
+      "GetTests": "@roblox/globaltype/TestRunResult.GetTests"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Duration": {
+    "documentation": "Thời gian chạy mất bao lâu, tính bằng giây.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Duration",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Failed": {
+    "documentation": "Số lượng bài kiểm tra đã thất bại hoặc hết thời gian.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Failed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Passed": {
+    "documentation": "Số lượng bài kiểm tra đã vượt qua.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Passed",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Skipped": {
+    "documentation": "Số lượng bài kiểm tra đã bị bỏ qua.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Skipped",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Status": {
+    "documentation": "Kết quả của toàn bộ lần chạy.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Status",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Summary": {
+    "documentation": "Một mô tả ngắn gọn về kết quả của lần chạy.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Summary",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.Total": {
+    "documentation": "Số lượng bài kiểm tra mà lần chạy bao gồm.",
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Total",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/TestRunResult.GetTests/param/0": {
+    "documentation": "Kết quả của một lần chạy thử nghiệm bắt đầu bởi <code>TestService:RunTestsAsync()</code>."
+  },
+  "@roblox/globaltype/TestRunResult.GetTests/return/0": {
+    "documentation": "Một mảng các đối tượng <code>TestResult</code>, theo thứ tự mà các bài kiểm tra đã chạy."
+  },
+  "@roblox/globaltype/TestRunResult.GetTests": {
+    "documentation": "Trả về kết quả của mỗi bài kiểm tra trong lần chạy.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/TestRunResult.GetTests/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/TestRunResult.GetTests/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/TestRunResult#GetTests",
+    "code_sample": ""
+  },
   "@roblox/globaltype/VelocityMotor": {
     "documentation": "Một <code>Motor</code>-giống như <code>JointInstance</code> tạo kết nối của nó bằng cách sử dụng một <code>MotorFeature</code> và một <code>Hole</code>.",
     "keys": {
@@ -79985,6 +80635,268 @@
   "@roblox/globaltype/BodyForce.force": {
     "documentation": "<strong>Deprecated:</strong> Thuộc tính đã lỗi thời này là một biến thể của <code>BodyForce.Force</code> mà nên được sử dụng thay thế.<br>Xác định lượng lực áp dụng trên mỗi trục.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/BodyForce#force",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService": {
+    "documentation": "",
+    "keys": {
+      "CreateDirectories": "@roblox/globaltype/FileSystemService.CreateDirectories",
+      "Exists": "@roblox/globaltype/FileSystemService.Exists",
+      "IsDirectory": "@roblox/globaltype/FileSystemService.IsDirectory",
+      "IsRegularFile": "@roblox/globaltype/FileSystemService.IsRegularFile",
+      "ReadFile": "@roblox/globaltype/FileSystemService.ReadFile",
+      "Remove": "@roblox/globaltype/FileSystemService.Remove",
+      "RemoveAll": "@roblox/globaltype/FileSystemService.RemoveAll",
+      "Walk": "@roblox/globaltype/FileSystemService.Walk",
+      "WriteFile": "@roblox/globaltype/FileSystemService.WriteFile"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.CreateDirectories/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.CreateDirectories/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.CreateDirectories": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.CreateDirectories/param/0"
+      },
+      {
+        "name": "folderPath",
+        "documentation": "@roblox/globaltype/FileSystemService.CreateDirectories/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#CreateDirectories",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Exists": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.Exists/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.Exists/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.Exists/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#Exists",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsDirectory": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.IsDirectory/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.IsDirectory/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.IsDirectory/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#IsDirectory",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.IsRegularFile": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.IsRegularFile/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.IsRegularFile/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.IsRegularFile/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#IsRegularFile",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/param/2": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile/return/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.ReadFile": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.ReadFile/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.ReadFile/param/1"
+      },
+      {
+        "name": "mode",
+        "documentation": "@roblox/globaltype/FileSystemService.ReadFile/param/2"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/FileSystemService.ReadFile/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#ReadFile",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.Remove/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Remove/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Remove": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.Remove/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.Remove/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#Remove",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.RemoveAll/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.RemoveAll/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.RemoveAll": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.RemoveAll/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.RemoveAll/param/1"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#RemoveAll",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk/param/2": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.Walk": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.Walk/param/0"
+      },
+      {
+        "name": "folderPath",
+        "documentation": "@roblox/globaltype/FileSystemService.Walk/param/1"
+      },
+      {
+        "name": "mode",
+        "documentation": "@roblox/globaltype/FileSystemService.Walk/param/2"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#Walk",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/0": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/1": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/2": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile/param/3": {
+    "documentation": ""
+  },
+  "@roblox/globaltype/FileSystemService.WriteFile": {
+    "documentation": "",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/0"
+      },
+      {
+        "name": "filePath",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/1"
+      },
+      {
+        "name": "content",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/2"
+      },
+      {
+        "name": "mode",
+        "documentation": "@roblox/globaltype/FileSystemService.WriteFile/param/3"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/FileSystemService#WriteFile",
     "code_sample": ""
   },
   "@roblox/globaltype/PluginManagementService": {
@@ -96885,7 +97797,7 @@
     "documentation": "Một đối tượng <code>TeleportOptions</code> tùy chọn chứa các tham số bổ sung cho cuộc gọi <code>TeleportService:TeleportAsync()</code>. Nếu điều này không được truyền, sẽ không có kết quả nào được trả về."
   },
   "@roblox/globaltype/TeleportService.TeleportAsync/return/0": {
-    "documentation": "Nếu một tham số <code>TeleportOptions</code> được truyền, điều này sẽ là một đối tượng <code>TeleportAsyncResult</code> cung cấp thông tin về điểm đến cuối cùng của dịch chuyển."
+    "documentation": "Nếu một tham số <code>TeleportOptions</code> được truyền với một máy chủ VIP hoặc điểm đến máy chủ đã được đặt trước, đây sẽ là một đối tượng <code>TeleportAsyncResult</code> cung cấp thông tin về điểm đến cuối cùng của dịch chuyển."
   },
   "@roblox/globaltype/TeleportService.TeleportAsync": {
     "documentation": "Phương pháp toàn diện để dịch chuyển một người chơi hoặc nhóm người chơi từ một máy chủ này sang máy chủ khác.",
@@ -99704,6 +100616,92 @@
     "documentation": "Một dịch vụ lấy và lưu trữ các đại diện nội dung tài sản SLIM (Mô hình tương tác nhẹ có thể mở rộng) cho việc kết xuất mô hình.",
     "keys": {},
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/SlimContentProvider",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place.",
+    "keys": {
+      "GetActiveRollouts": "@roblox/globaltype/PlaceSettings.GetActiveRollouts",
+      "GetRolloutState": "@roblox/globaltype/PlaceSettings.GetRolloutState",
+      "SetRolloutState": "@roblox/globaltype/PlaceSettings.SetRolloutState"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings.GetActiveRollouts/param/0": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place."
+  },
+  "@roblox/globaltype/PlaceSettings.GetActiveRollouts/return/0": {
+    "documentation": "An array of rollout setting names. Pass any of these names to <code>PlaceSettings:GetRolloutState()</code> or <code>PlaceSettings:SetRolloutState()</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.GetActiveRollouts": {
+    "documentation": "Returns the names of the rollout settings that can currently be read and set.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/PlaceSettings.GetActiveRollouts/param/0"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/PlaceSettings.GetActiveRollouts/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetActiveRollouts",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState/param/0": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place."
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState/param/1": {
+    "documentation": "The name of the rollout setting, as returned by <code>PlaceSettings:GetActiveRollouts()</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState/return/0": {
+    "documentation": "The stored value of the setting, typically an <code>EnumItem</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.GetRolloutState": {
+    "documentation": "Returns the current value of the named rollout setting.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/PlaceSettings.GetRolloutState/param/0"
+      },
+      {
+        "name": "rolloutName",
+        "documentation": "@roblox/globaltype/PlaceSettings.GetRolloutState/param/1"
+      }
+    ],
+    "returns": [
+      "@roblox/globaltype/PlaceSettings.GetRolloutState/return/0"
+    ],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetRolloutState",
+    "code_sample": ""
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState/param/0": {
+    "documentation": "A service that reads and sets temporary rollout settings that stage engine behavior changes in a place."
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState/param/1": {
+    "documentation": "The name of the rollout setting, as returned by <code>PlaceSettings:GetActiveRollouts()</code>."
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState/param/2": {
+    "documentation": "The new value, which must be the same type as the setting's current value."
+  },
+  "@roblox/globaltype/PlaceSettings.SetRolloutState": {
+    "documentation": "Sets the value of the named rollout setting.",
+    "params": [
+      {
+        "name": "self",
+        "documentation": "@roblox/globaltype/PlaceSettings.SetRolloutState/param/0"
+      },
+      {
+        "name": "rolloutName",
+        "documentation": "@roblox/globaltype/PlaceSettings.SetRolloutState/param/1"
+      },
+      {
+        "name": "state",
+        "documentation": "@roblox/globaltype/PlaceSettings.SetRolloutState/param/2"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetRolloutState",
     "code_sample": ""
   },
   "@roblox/globaltype/Explosion": {
@@ -103087,7 +104085,7 @@
       "@roblox/globaltype/Players.GetCharacterAppearanceInfoAsync/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/classes/Players#GetCharacterAppearanceInfoAsync",
-    "code_sample": ""
+    "code_sample": "local Players = game:GetService(\"Players\")\n\n-- ID người dùng để tra cứu (1 là tài khoản Roblox)\nlocal USER_ID = 1\n\n-- Lời gọi này truy cập vào trang web Roblox, vì vậy nó có thể thất bại\nlocal success, appearanceInfo = pcall(function()\n\treturn Players:GetCharacterAppearanceInfoAsync(USER_ID)\nend)\n\nif not success then\n\twarn(\"Không thể lấy thông tin ngoại hình:\", appearanceInfo)\n\treturn\nend\n\nprint(\"Loại avatar:\", appearanceInfo.playerAvatarType) --> R15 hoặc R6\nprint(\"Tỷ lệ chiều cao:\", appearanceInfo.scales.height)\n\n-- Liệt kê mọi tài sản mà avatar đang mặc\nfor _, asset in appearanceInfo.assets do\n\tprint(`{asset.assetType.name}: {asset.name} ({asset.id})`)\nend"
   },
   "@roblox/globaltype/Players.GetFriendsAsync/param/0": {
     "documentation": "Một dịch vụ chứa các đối tượng <code>Player</code> hiện đang kết nối."
@@ -113735,6 +114733,35 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/AccessoryType",
     "code_sample": ""
   },
+  "@roblox/enum/ParticleEmitter2DEmissionMode.Point": {
+    "documentation": "Particles emit from a single point at the center of the parent <code>GuiObject</code>, or from an ellipse around it if <code>EmissionSpread</code> is increased.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode#Point",
+    "code_sample": ""
+  },
+  "@roblox/enum/ParticleEmitter2DEmissionMode.BoundingBox": {
+    "documentation": "Particles emit from anywhere within the bounds of the parent <code>GuiObject</code>.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode#BoundingBox",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.ParticleEmitter2DEmissionMode": {
+    "documentation": "Determines the region of a <code>ParticleEmitter2D</code> object's parent <code>GuiObject</code> that particles emit from.",
+    "keys": {
+      "Point": "@roblox/enum/ParticleEmitter2DEmissionMode.Point",
+      "BoundingBox": "@roblox/enum/ParticleEmitter2DEmissionMode.BoundingBox"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode",
+    "code_sample": ""
+  },
   "@roblox/enum/AvatarSettingsJumpMode.JumpHeight": {
     "documentation": "Nhảy của avatar được cấu hình sử dụng <code>Humanoid.JumpHeight</code>, điều này xác định chiều cao nhảy mục tiêu tính bằng studs. Tương ứng với <code>Humanoid.UseJumpPower</code> là false.",
     "keys": {
@@ -118880,6 +119907,57 @@
       "Failed": "@roblox/enum/AvatarPromptResult.Failed"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/AvatarPromptResult",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.Pass": {
+    "documentation": "Ít nhất một bài kiểm tra đã thành công, và không có bài kiểm tra nào thất bại hoặc hết thời gian.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Pass",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.Fail": {
+    "documentation": "Ít nhất một bài kiểm tra đã thất bại hoặc hết thời gian.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Fail",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.NoTests": {
+    "documentation": "Không có bài kiểm tra nào đã đăng ký phù hợp với bộ lọc của lần chạy, vì vậy không có gì được thực hiện.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#NoTests",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestRunStatus.Skipped": {
+    "documentation": "Các bài kiểm tra đã được chọn, nhưng tất cả đều bị bỏ qua.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Skipped",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.TestRunStatus": {
+    "documentation": "Kết quả của một lần chạy được bắt đầu bởi <code>TestService:RunTestsAsync()</code>.",
+    "keys": {
+      "Pass": "@roblox/enum/TestRunStatus.Pass",
+      "Fail": "@roblox/enum/TestRunStatus.Fail",
+      "NoTests": "@roblox/enum/TestRunStatus.NoTests",
+      "Skipped": "@roblox/enum/TestRunStatus.Skipped"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestRunStatus",
     "code_sample": ""
   },
   "@roblox/enum/KeyCodeStringFormat.Default": {
@@ -126460,6 +127538,46 @@
       "Inner": "@roblox/enum/BorderStrokePosition.Inner"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/BorderStrokePosition",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChatCommandMatchMode.StartsWith": {
+    "documentation": "Tin nhắn bắt đầu bằng bí danh, sau đó kết thúc hoặc tiếp tục với một khoảng trắng. Với bí danh <code>/wave</code>, <code>/wave</code> và <code>/wave hi</code> khớp, trong khi <code>/waves</code> và <code>Hi /wave</code> thì không.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#StartsWith",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChatCommandMatchMode.Exact": {
+    "documentation": "Toàn bộ tin nhắn bằng với bí danh. Với bí danh <code>wave</code>, <code>wave</code> khớp, trong khi <code>wave hi</code> và <code>Hi wave</code> thì không.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#Exact",
+    "code_sample": ""
+  },
+  "@roblox/enum/TextChatCommandMatchMode.WholeWord": {
+    "documentation": "Bí danh xuất hiện như một từ riêng. Byte trước nó là bắt đầu của tin nhắn hoặc khoảng trắng, và byte sau nó là kết thúc, khoảng trắng, hoặc dấu câu. <code>wave</code> khớp bên trong <code>Hello wave!</code> và <code>wave hi</code>, nhưng không <code>waves</code>.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#WholeWord",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.TextChatCommandMatchMode": {
+    "documentation": "Cách mà <code>TextChatCommand</code> so sánh một tin nhắn với các bí danh của nó.",
+    "keys": {
+      "StartsWith": "@roblox/enum/TextChatCommandMatchMode.StartsWith",
+      "Exact": "@roblox/enum/TextChatCommandMatchMode.Exact",
+      "WholeWord": "@roblox/enum/TextChatCommandMatchMode.WholeWord"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode",
     "code_sample": ""
   },
   "@roblox/enum/TrackerFaceTrackingStatus.FaceTrackingSuccess": {
@@ -141148,6 +142266,57 @@
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/CollaboratorStatus",
     "code_sample": ""
   },
+  "@roblox/enum/TestCaseStatus.Pass": {
+    "documentation": "Callback của bài kiểm tra đã trả về và không có kiểm tra nào của nó thất bại.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Pass",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestCaseStatus.Fail": {
+    "documentation": "Một kiểm tra trong bài kiểm tra đã thất bại, hoặc callback của bài kiểm tra đã ném ra một lỗi.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Fail",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestCaseStatus.TimedOut": {
+    "documentation": "Bài kiểm tra đã chạy vượt quá <code>TestCase.TimeoutSec</code>, hoặc kịch bản của địa điểm đã dừng nó do thời gian chờ. Được tính là một thất bại.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#TimedOut",
+    "code_sample": ""
+  },
+  "@roblox/enum/TestCaseStatus.Skipped": {
+    "documentation": "Bài kiểm tra không tạo ra kết quả, ví dụ vì nó đã gọi <code>TestExecutionContext:Skip()</code>. Không được tính là một thất bại.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Skipped",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.TestCaseStatus": {
+    "documentation": "Cách một bài kiểm tra kết thúc trong một lần chạy được bắt đầu bởi <code>TestService:RunTestsAsync()</code>.",
+    "keys": {
+      "Pass": "@roblox/enum/TestCaseStatus.Pass",
+      "Fail": "@roblox/enum/TestCaseStatus.Fail",
+      "TimedOut": "@roblox/enum/TestCaseStatus.TimedOut",
+      "Skipped": "@roblox/enum/TestCaseStatus.Skipped"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus",
+    "code_sample": ""
+  },
   "@roblox/enum/ChatColor.Blue": {
     "documentation": "Màu chat xanh; giá trị mặc định được truyền vào <code>Chat()</code> và <code>ChatLocal()</code>.",
     "keys": {
@@ -145050,6 +146219,90 @@
       "IncludeContactedMechanisms": "@roblox/enum/IKCollisionsMode.IncludeContactedMechanisms"
     },
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/IKCollisionsMode",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Profanity": {
+    "documentation": "Profane content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Profanity",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.HighSeverity": {
+    "documentation": "High-severity harm.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#HighSeverity",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Bullying": {
+    "documentation": "Bullying content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Bullying",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Discrimination": {
+    "documentation": "Discriminatory content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Discrimination",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Violence": {
+    "documentation": "Violent content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Violence",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.RomanticOrSexual": {
+    "documentation": "Romantic or sexual content.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#RomanticOrSexual",
+    "code_sample": ""
+  },
+  "@roblox/enum/ModerationResultLabel.Other": {
+    "documentation": "Any other policy violation.",
+    "keys": {
+      "Name": "@roblox/globaltype/EnumItem.Name",
+      "Value": "@roblox/globaltype/EnumItem.Value",
+      "EnumType": "@roblox/globaltype/EnumItem.EnumType"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Other",
+    "code_sample": ""
+  },
+  "@roblox/global/Enum.ModerationResultLabel": {
+    "documentation": "Identifies the policy category a moderation violation falls under.",
+    "keys": {
+      "Profanity": "@roblox/enum/ModerationResultLabel.Profanity",
+      "HighSeverity": "@roblox/enum/ModerationResultLabel.HighSeverity",
+      "Bullying": "@roblox/enum/ModerationResultLabel.Bullying",
+      "Discrimination": "@roblox/enum/ModerationResultLabel.Discrimination",
+      "Violence": "@roblox/enum/ModerationResultLabel.Violence",
+      "RomanticOrSexual": "@roblox/enum/ModerationResultLabel.RomanticOrSexual",
+      "Other": "@roblox/enum/ModerationResultLabel.Other"
+    },
+    "learn_more_link": "https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel",
     "code_sample": ""
   },
   "@luau/global/math": {
@@ -149656,7 +150909,7 @@
       "@luau/global/collectgarbage/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#collectgarbage",
-    "code_sample": ""
+    "code_sample": "-- \"count\" là tùy chọn duy nhất có sẵn trong sandbox của Roblox\nlocal kilobytes = collectgarbage(\"count\")\nprint(`Luau đang sử dụng {math.floor(kilobytes)} KB bộ nhớ`)"
   },
   "@luau/global/error/param/0": {
     "documentation": "Thông điệp lỗi để hiển thị."
@@ -149690,7 +150943,7 @@
       "@luau/global/gcinfo/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#gcinfo",
-    "code_sample": ""
+    "code_sample": "local heapKilobytes = gcinfo()\nprint(`Đống nhớ đang sử dụng {heapKilobytes} KB`)\nprint(type(heapKilobytes)) --> number"
   },
   "@luau/global/getfenv/param/0": {
     "documentation": "Cấp độ ngăn xếp (int) của môi trường sẽ được trả về; hoặc hàm có môi trường sẽ được trả về."
@@ -149710,7 +150963,7 @@
       "@luau/global/getfenv/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#getfenv",
-    "code_sample": ""
+    "code_sample": "-- Cấp độ 0 là môi trường toàn cục của kịch bản hiện tại\nlocal env = getfenv(0)\nprint(env.print == print) --> true\n\n-- Bảng giống hệt được trả về mỗi lần trong cùng một luồng\nprint(getfenv(0) == env) --> true"
   },
   "@luau/global/getmetatable/param/0": {
     "documentation": "Giá trị để lấy metatable của nó."
@@ -149785,7 +151038,7 @@
       "@luau/global/loadstring/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#loadstring",
-    "code_sample": ""
+    "code_sample": "-- LoadStringEnabled phải được bật trong ServerScriptService\nlocal compiled, errorMessage = loadstring(\"return 1 + 2\")\n\nif compiled then\n\tprint(compiled()) --> 3\nelse\n\tprint(\"Không thể tải:\", errorMessage)\nend\n\n-- Mã không hợp lệ trả về nil kèm theo thông báo lỗi\nlocal broken, syntaxError = loadstring(\"return +\")\nprint(broken, syntaxError) --> nil  <lỗi cú pháp>"
   },
   "@luau/global/newproxy/param/0": {
     "documentation": "Liệu có đính kèm một metatable trống vào userdata mới hay không."
@@ -149805,7 +151058,7 @@
       "@luau/global/newproxy/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#newproxy",
-    "code_sample": ""
+    "code_sample": "-- Tạo một proxy với một metatable để thực hiện tostring tùy chỉnh\nlocal proxy = newproxy(true)\nlocal mt = getmetatable(proxy)\n\nmt.__tostring = function()\n\treturn \"MyProxy\"\nend\n\nprint(tostring(proxy)) --> MyProxy\nprint(type(proxy)) --> userdata\n\n-- Không có metatable, một proxy chỉ là một token danh tính duy nhất\nlocal token = newproxy()\nprint(getmetatable(token)) --> nil"
   },
   "@luau/global/next/param/0": {
     "documentation": "Mảng sẽ được duyệt."
@@ -149910,7 +151163,7 @@
     ],
     "returns": [],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#print",
-    "code_sample": ""
+    "code_sample": "print(\"Xin chào\", 42, true, nil) --> Xin chào 42 true nil\n\n-- Một phương thức __tostring điều khiển cách một bảng được in ra\nlocal point = setmetatable({}, {\n\t__tostring = function()\n\t\treturn \"Điểm(1, 2)\"\n\tend,\n})\nprint(point) --> Điểm(1, 2)"
   },
   "@luau/global/rawequal/param/0": {
     "documentation": "Biến đầu tiên để so sánh."
@@ -149937,7 +151190,7 @@
       "@luau/global/rawequal/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawequal",
-    "code_sample": ""
+    "code_sample": "local a = setmetatable({}, {__eq = function() return true end})\nlocal b = setmetatable({}, {__eq = function() return true end})\nprint(a == b) --> true (hàm metamethod được gọi)\nprint(rawequal(a, b)) --> false (các đối tượng khác nhau)\nprint(rawequal(a, a)) --> true (cùng một đối tượng)"
   },
   "@luau/global/rawget/param/0": {
     "documentation": "Bảng sẽ được tham chiếu."
@@ -149964,7 +151217,7 @@
       "@luau/global/rawget/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawget",
-    "code_sample": ""
+    "code_sample": "local fallback = {x = 10}\nlocal t = setmetatable({}, {__index = fallback})\nprint(t.x) --> 10 (được tìm thấy qua __index)\nprint(rawget(t, \"x\")) --> nil (không có trong t)\nt.y = 20\nprint(rawget(t, \"y\")) --> 20 (được lưu trực tiếp trong t)"
   },
   "@luau/global/rawlen/param/0": {
     "documentation": "Bảng sẽ được tham chiếu."
@@ -149984,7 +151237,7 @@
       "@luau/global/rawlen/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawlen",
-    "code_sample": ""
+    "code_sample": "local t = setmetatable({1, 2, 3}, {__len = function() return 999 end})\nprint(#t) --> 999 (hàm metamethod được gọi)\nprint(rawlen(t)) --> 3 (độ dài mảng thực tế)\nprint(rawlen(\"hello\")) --> 5"
   },
   "@luau/global/rawset/param/0": {
     "documentation": "Bảng sẽ được tham chiếu."
@@ -150018,7 +151271,7 @@
       "@luau/global/rawset/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#rawset",
-    "code_sample": ""
+    "code_sample": "local log = {}\nlocal proxy = setmetatable({}, {\n\t__newindex = function(t, k, v)\n\t\ttable.insert(log, k)\n\t\trawset(t, k, v) -- thực sự lưu trữ giá trị\n\tend,\n})\n\nrawset(proxy, \"x\", 42) -- bỏ qua __newindex; không có mục log\nproxy.y = 7 -- kích hoạt __newindex; mục log được tạo\nprint(proxy.x, proxy.y) --> 42  7\nprint(#log) --> 1 (chỉ \"y\" được ghi lại)"
   },
   "@luau/global/require/param/0": {
     "documentation": "<code>ModuleScript</code> sẽ được thực thi để lấy giá trị trả về mà nó cung cấp, hoặc tham chiếu đến một trong những (một đường dẫn chuỗi hoặc ID tài sản)."
@@ -150092,7 +151345,7 @@
       "@luau/global/setfenv/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#setfenv",
-    "code_sample": ""
+    "code_sample": "local function greet()\n\treturn greeting\nend\n\n-- Cung cấp cho hàm một môi trường riêng\nsetfenv(greet, {greeting = \"xin chào từ một môi trường tùy chỉnh\"})\nprint(greet()) --> xin chào từ một môi trường tùy chỉnh"
   },
   "@luau/global/setmetatable/param/0": {
     "documentation": "Bảng để thiết lập metatable cho."
@@ -150186,7 +151439,7 @@
       "@luau/global/type/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#type",
-    "code_sample": ""
+    "code_sample": "print(type(nil)) --> nil\nprint(type(42)) --> số\nprint(type(\"text\")) --> chuỗi\nprint(type(true)) --> boolean\nprint(type({})) --> bảng\nprint(type(print)) --> hàm\nprint(type(coroutine.create(print))) --> luồng\nprint(type(newproxy())) --> userdata\nprint(type(buffer.create(8))) --> buffer\nprint(type(vector.create(1, 2, 3))) --> vector"
   },
   "@luau/global/unpack/param/0": {
     "documentation": "Danh sách các phần tử sẽ được giải nén."
@@ -150220,7 +151473,7 @@
       "@luau/global/unpack/return/0"
     ],
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#unpack",
-    "code_sample": ""
+    "code_sample": "local t = {10, 20, 30, 40, 50}\nprint(unpack(t)) --> 10  20  30  40  50\nprint(unpack(t, 2, 4)) --> 20  30  40\n\n-- Mẫu phổ biến: chuyển tiếp một danh sách đối số đã lưu\nlocal function describe(count, greeting, flag)\n\tprint(count, greeting, flag)\nend\n\nlocal args = {1, \"xin chào\", true}\ndescribe(unpack(args)) --> 1  xin chào  true"
   },
   "@luau/global/xpcall/param/0": {
     "documentation": "Hàm sẽ được gọi trong chế độ bảo vệ."
@@ -150263,12 +151516,12 @@
   "@luau/global/_G": {
     "documentation": "Một bảng được chia sẻ giữa tất cả các script có cùng cấp độ ngữ cảnh.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#_G",
-    "code_sample": ""
+    "code_sample": "-- Script A lưu một giá trị vào _G\n_G.mySharedValue = \"xin chào từ Script A\"\n\n-- Script B, chạy ở cùng một cấp ngữ cảnh, có thể đọc nó\nprint(_G.mySharedValue) --> xin chào từ Script A\n\n-- Bất kỳ hàm nào cũng có thể đọc và cập nhật trạng thái chia sẻ\n_G.counter = (_G.counter or 0) + 1\nprint(_G.counter) --> 1"
   },
   "@luau/global/_VERSION": {
     "documentation": "Một biến toàn cục giữ một chuỗi chứa phiên bản trình thông dịch hiện tại.",
     "learn_more_link": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals#_VERSION",
-    "code_sample": ""
+    "code_sample": "print(_VERSION) --> Luau\nprint(type(_VERSION)) --> string"
   },
   "@roblox/global/delay/param/0": {
     "documentation": "Khoảng thời gian mà hàm này sẽ được xếp hàng trước khi được thực thi."

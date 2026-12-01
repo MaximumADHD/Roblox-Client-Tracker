@@ -1,9 +1,9 @@
 {
   "AppStorageResetId": "0",
   "AssetId": "118593852151835",
-  "AssetVersion": "17574",
+  "AssetVersion": "18210",
   "IsForcedUpdate": false,
   "LocalAssetURI": "rbxasset://models/UniversalApp/UniversalApp.rbxm",
-  "LocalAssetHash": "93eaecdec3ad29b9d3f2e65901ea0f44",
-  "MaxAppVersion": "748"
+  "LocalAssetHash": "595ec29d1143a1e78c75bd3564d3c28e",
+  "MaxAppVersion": "749"
 }

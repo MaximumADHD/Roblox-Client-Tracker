@@ -1131,16 +1131,6 @@
             }
         },
         {
-            "MeshSplitting/ErrorIcon": {
-                "Default": ":/images/MeshSplitting/error.png"
-            }
-        },
-        {
-            "MeshSplitting/FinishedIcon": {
-                "Default": ":/images/MeshSplitting/finished.png"
-            }
-        },
-        {
             "ExpandIcon": {
                 "Default": ":/16x16/images/Studio 2.0 icons/16x16/expand_LightTheme.png"
             }
@@ -1465,23 +1455,6 @@
         "HighlightResolvedActive": "#FFE3E3E3",
         "Background": "#FFFFFF",
         "OtherTopLabelOverride": "#19000000"
-    },
-    "MeshSplitting": {
-        "CancelButton": {
-            "background-color": "#FFFFFF"
-        },
-        "CancelButtonHover": {
-            "background-color": "#EEEFF1"
-        },
-        "ErrorText": {
-            "color": "#EB7973"
-        },
-        "ProgressBar": {
-            "background-color": "#335FFF"
-        },
-        "ScrollBarHandle": {
-            "background-color": "#BCBEC8"
-        }
     },
     "FlagEditor": {
         "overrideBackground": "#F7CDCB"
