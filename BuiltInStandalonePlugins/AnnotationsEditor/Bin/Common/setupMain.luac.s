@@ -31,18 +31,19 @@ PROTO_1:
        30 GETUPVAL                         R5 1
        31 GETTABLEKS                       R5 R5 K18 ["createElement"]
        33 GETUPVAL                         R6 2
-       34 DUPTABLE                         R7 K20 [{"gui"}]
+       34 DUPTABLE                         R7 K21 [{"gui", "plugin"}]
        35 SETTABLEKS                       R1 R7 K19 ["gui"]
-       37 CALL                             R5 2 -1
-       38 NAMECALL                         R3 R2 K21 ["render"]
-       40 CALL                             R3 -1 0
-       41 GETTABLEKS                       R3 R0 K22 ["Unloading"]
-       43 NEWCLOSURE                       R5 P0
-       44 CAPTURE                          VAL R2
-       45 CAPTURE                          VAL R1
-       46 NAMECALL                         R3 R3 K23 ["Connect"]
-       48 CALL                             R3 2 0
-       49 RETURN                           R0 0
+       37 SETTABLEKS                       R0 R7 K20 ["plugin"]
+       39 CALL                             R5 2 -1
+       40 NAMECALL                         R3 R2 K22 ["render"]
+       42 CALL                             R3 -1 0
+       43 GETTABLEKS                       R3 R0 K23 ["Unloading"]
+       45 NEWCLOSURE                       R5 P0
+       46 CAPTURE                          VAL R2
+       47 CAPTURE                          VAL R1
+       48 NAMECALL                         R3 R3 K24 ["Connect"]
+       50 CALL                             R3 2 0
+       51 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

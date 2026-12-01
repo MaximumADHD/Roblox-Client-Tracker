@@ -71,17 +71,18 @@ PROTO_3:
         3 MOVE                             R5 R1
         4 MOVE                             R6 R0
         5 CALL                             R4 2 0
-        6 JUMPIFNOTEQKS                    R3 K1 ["tpose"] ; [+7]
-        8 GETUPVAL                         R4 0
-        9 GETTABLEKS                       R4 R4 K2 ["applyTposeAdjustment"]
-       11 MOVE                             R5 R1
-       12 MOVE                             R6 R0
-       13 CALL                             R4 2 0
-       14 JUMPIFNOT                        R2 ; [+4]
-       15 LOADN                            R6 0
-       16 NAMECALL                         R4 R2 K3 ["StepAnimations"]
-       18 CALL                             R4 2 0
-       19 RETURN                           R0 0
+        6 JUMPIFEQKS                       R3 K1 ["tpose"] ; [+3]
+        8 JUMPIFNOTEQKS                    R3 K2 ["size"] ; [+7]
+       10 GETUPVAL                         R4 0
+       11 GETTABLEKS                       R4 R4 K3 ["applyTposeAdjustment"]
+       13 MOVE                             R5 R1
+       14 MOVE                             R6 R0
+       15 CALL                             R4 2 0
+       16 JUMPIFNOT                        R2 ; [+4]
+       17 LOADN                            R6 0
+       18 NAMECALL                         R4 R2 K4 ["StepAnimations"]
+       20 CALL                             R4 2 0
+       21 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

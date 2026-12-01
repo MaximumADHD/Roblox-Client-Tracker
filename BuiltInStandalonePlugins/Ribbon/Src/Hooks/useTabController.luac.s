@@ -444,178 +444,174 @@ PROTO_14:
        34 GETUPVAL                         R14 5
        35 LOADNIL                          R15
        36 CALL                             R14 1 1
-       37 GETUPVAL                         R16 6
-       38 JUMPIFNOT                        R16 ; [+12]
-       39 GETUPVAL                         R15 7
-       40 NEWCLOSURE                       R16 P0
-       41 CAPTURE                          UPVAL U8
-       42 CAPTURE                          UPVAL U9
-       43 CAPTURE                          VAL R3
-       44 NEWTABLE                         R17 0 1
-       46 MOVE                             R18 R3
-       47 SETLIST                          R17 R18 1 [1]
-       49 CALL                             R15 2 1
-       50 JUMP                             ; [+1]
-       51 LOADNIL                          R15
-       52 GETUPVAL                         R16 10
-       53 DUPTABLE                         R17 K21 [{["Intent"] = "Destructive", ["Title"], ["ToolDialog"] = True, ["Modal"] = True, ["Heading"], ["ActionPrimary"], ["ActionSecondary"], ["MigrateToStudioFoundation"]}]
-       54 LOADK                            R20 K22 ["Plugin"]
-       55 LOADK                            R21 K23 ["DeleteTab_Title"]
-       56 NAMECALL                         R18 R2 K24 ["getText"]
-       58 CALL                             R18 3 1
-       59 SETTABLEKS                       R18 R17 K13 ["Title"]
-       61 LOADK                            R20 K22 ["Plugin"]
-       62 LOADK                            R21 K25 ["DeleteTab_Text"]
-       63 NAMECALL                         R18 R2 K24 ["getText"]
-       65 CALL                             R18 3 1
-       66 SETTABLEKS                       R18 R17 K17 ["Heading"]
-       68 GETUPVAL                         R18 11
-       69 GETTABLEKS                       R18 R18 K26 ["join"]
-       71 GETUPVAL                         R19 12
-       72 GETTABLEKS                       R19 R19 K27 ["OK"]
-       74 DUPTABLE                         R20 K29 [{"OnActivated"}]
-       75 NEWCLOSURE                       R21 P1
-       76 CAPTURE                          VAL R14
-       77 CAPTURE                          VAL R9
-       78 SETTABLEKS                       R21 R20 K28 ["OnActivated"]
-       80 CALL                             R18 2 1
-       81 SETTABLEKS                       R18 R17 K18 ["ActionPrimary"]
-       83 GETUPVAL                         R18 12
-       84 GETTABLEKS                       R18 R18 K30 ["CANCEL"]
-       86 SETTABLEKS                       R18 R17 K19 ["ActionSecondary"]
-       88 SETTABLEKS                       R15 R17 K20 ["MigrateToStudioFoundation"]
-       90 CALL                             R16 1 1
-       91 GETUPVAL                         R17 13
-       92 CALL                             R17 0 1
-       93 GETUPVAL                         R18 7
-       94 NEWCLOSURE                       R19 P2
-       95 CAPTURE                          VAL R3
-       96 CAPTURE                          UPVAL U14
-       97 CAPTURE                          VAL R2
-       98 CAPTURE                          UPVAL U9
-       99 NEWTABLE                         R20 0 1
-      101 GETTABLEKS                       R21 R2 K31 ["locale"]
-      103 SETLIST                          R20 R21 1 [1]
-      105 CALL                             R18 2 1
-      106 GETUPVAL                         R19 7
-      107 NEWCLOSURE                       R20 P3
-      108 CAPTURE                          VAL R3
-      109 CAPTURE                          UPVAL U14
-      110 CAPTURE                          VAL R2
-      111 CAPTURE                          VAL R18
-      112 CAPTURE                          UPVAL U9
-      113 NEWTABLE                         R21 0 2
-      115 GETTABLEKS                       R22 R2 K31 ["locale"]
-      117 MOVE                             R23 R18
-      118 SETLIST                          R21 R22 2 [1]
-      120 CALL                             R19 2 1
-      121 GETUPVAL                         R20 15
-      122 LOADNIL                          R21
-      123 CALL                             R20 1 2
-      124 GETUPVAL                         R22 16
-      125 NEWCLOSURE                       R23 P4
-      126 CAPTURE                          UPVAL U17
-      127 CAPTURE                          VAL R13
+       37 GETUPVAL                         R15 6
+       38 NEWCLOSURE                       R16 P0
+       39 CAPTURE                          UPVAL U7
+       40 CAPTURE                          UPVAL U8
+       41 CAPTURE                          VAL R3
+       42 NEWTABLE                         R17 0 1
+       44 MOVE                             R18 R3
+       45 SETLIST                          R17 R18 1 [1]
+       47 CALL                             R15 2 1
+       48 GETUPVAL                         R16 9
+       49 DUPTABLE                         R17 K21 [{["Intent"] = "Destructive", ["Title"], ["ToolDialog"] = True, ["Modal"] = True, ["Heading"], ["ActionPrimary"], ["ActionSecondary"], ["MigrateToStudioFoundation"]}]
+       50 LOADK                            R20 K22 ["Plugin"]
+       51 LOADK                            R21 K23 ["DeleteTab_Title"]
+       52 NAMECALL                         R18 R2 K24 ["getText"]
+       54 CALL                             R18 3 1
+       55 SETTABLEKS                       R18 R17 K13 ["Title"]
+       57 LOADK                            R20 K22 ["Plugin"]
+       58 LOADK                            R21 K25 ["DeleteTab_Text"]
+       59 NAMECALL                         R18 R2 K24 ["getText"]
+       61 CALL                             R18 3 1
+       62 SETTABLEKS                       R18 R17 K17 ["Heading"]
+       64 GETUPVAL                         R18 10
+       65 GETTABLEKS                       R18 R18 K26 ["join"]
+       67 GETUPVAL                         R19 11
+       68 GETTABLEKS                       R19 R19 K27 ["OK"]
+       70 DUPTABLE                         R20 K29 [{"OnActivated"}]
+       71 NEWCLOSURE                       R21 P1
+       72 CAPTURE                          VAL R14
+       73 CAPTURE                          VAL R9
+       74 SETTABLEKS                       R21 R20 K28 ["OnActivated"]
+       76 CALL                             R18 2 1
+       77 SETTABLEKS                       R18 R17 K18 ["ActionPrimary"]
+       79 GETUPVAL                         R18 11
+       80 GETTABLEKS                       R18 R18 K30 ["CANCEL"]
+       82 SETTABLEKS                       R18 R17 K19 ["ActionSecondary"]
+       84 SETTABLEKS                       R15 R17 K20 ["MigrateToStudioFoundation"]
+       86 CALL                             R16 1 1
+       87 GETUPVAL                         R17 12
+       88 CALL                             R17 0 1
+       89 GETUPVAL                         R18 6
+       90 NEWCLOSURE                       R19 P2
+       91 CAPTURE                          VAL R3
+       92 CAPTURE                          UPVAL U13
+       93 CAPTURE                          VAL R2
+       94 CAPTURE                          UPVAL U8
+       95 NEWTABLE                         R20 0 1
+       97 GETTABLEKS                       R21 R2 K31 ["locale"]
+       99 SETLIST                          R20 R21 1 [1]
+      101 CALL                             R18 2 1
+      102 GETUPVAL                         R19 6
+      103 NEWCLOSURE                       R20 P3
+      104 CAPTURE                          VAL R3
+      105 CAPTURE                          UPVAL U13
+      106 CAPTURE                          VAL R2
+      107 CAPTURE                          VAL R18
+      108 CAPTURE                          UPVAL U8
+      109 NEWTABLE                         R21 0 2
+      111 GETTABLEKS                       R22 R2 K31 ["locale"]
+      113 MOVE                             R23 R18
+      114 SETLIST                          R21 R22 2 [1]
+      116 CALL                             R19 2 1
+      117 GETUPVAL                         R20 14
+      118 LOADNIL                          R21
+      119 CALL                             R20 1 2
+      120 GETUPVAL                         R22 15
+      121 NEWCLOSURE                       R23 P4
+      122 CAPTURE                          UPVAL U16
+      123 CAPTURE                          VAL R13
+      124 CAPTURE                          UPVAL U17
+      125 CAPTURE                          VAL R21
+      126 CAPTURE                          VAL R3
+      127 CAPTURE                          UPVAL U8
       128 CAPTURE                          UPVAL U18
-      129 CAPTURE                          VAL R21
-      130 CAPTURE                          VAL R3
-      131 CAPTURE                          UPVAL U9
-      132 CAPTURE                          UPVAL U19
-      133 CAPTURE                          VAL R10
-      134 CAPTURE                          UPVAL U20
-      135 CAPTURE                          UPVAL U21
-      136 CAPTURE                          VAL R14
-      137 CAPTURE                          VAL R16
-      138 NEWTABLE                         R24 0 5
-      140 MOVE                             R25 R13
-      141 MOVE                             R26 R21
-      142 MOVE                             R27 R10
-      143 MOVE                             R28 R9
-      144 MOVE                             R29 R16
-      145 SETLIST                          R24 R25 5 [1]
-      147 CALL                             R22 2 1
-      148 GETUPVAL                         R23 16
-      149 NEWCLOSURE                       R24 P5
-      150 CAPTURE                          UPVAL U18
-      151 CAPTURE                          VAL R11
-      152 CAPTURE                          VAL R21
-      153 NEWTABLE                         R25 0 3
-      155 MOVE                             R26 R8
-      156 MOVE                             R27 R11
-      157 MOVE                             R28 R21
-      158 SETLIST                          R25 R26 3 [1]
-      160 CALL                             R23 2 1
-      161 GETUPVAL                         R24 7
-      162 NEWCLOSURE                       R25 P6
-      163 CAPTURE                          VAL R7
-      164 CAPTURE                          UPVAL U22
-      165 NEWTABLE                         R26 0 1
-      167 MOVE                             R27 R7
-      168 SETLIST                          R26 R27 1 [1]
-      170 CALL                             R24 2 1
-      171 GETUPVAL                         R25 16
-      172 NEWCLOSURE                       R26 P7
-      173 CAPTURE                          VAL R8
-      174 CAPTURE                          VAL R2
-      175 CAPTURE                          VAL R21
-      176 NEWTABLE                         R27 0 3
-      178 MOVE                             R28 R8
-      179 GETTABLEKS                       R29 R2 K31 ["locale"]
-      181 MOVE                             R30 R21
-      182 SETLIST                          R27 R28 3 [1]
-      184 CALL                             R25 2 1
-      185 GETUPVAL                         R26 16
-      186 NEWCLOSURE                       R27 P8
-      187 CAPTURE                          UPVAL U23
-      188 CAPTURE                          VAL R25
-      189 CAPTURE                          VAL R1
-      190 CAPTURE                          VAL R12
-      191 CAPTURE                          VAL R24
-      192 CAPTURE                          UPVAL U22
-      193 NEWTABLE                         R28 0 4
-      195 MOVE                             R29 R25
-      196 MOVE                             R30 R1
-      197 MOVE                             R31 R12
-      198 MOVE                             R32 R24
-      199 SETLIST                          R28 R29 4 [1]
-      201 CALL                             R26 2 1
-      202 GETUPVAL                         R27 16
-      203 NEWCLOSURE                       R28 P9
+      129 CAPTURE                          VAL R10
+      130 CAPTURE                          UPVAL U19
+      131 CAPTURE                          UPVAL U20
+      132 CAPTURE                          VAL R14
+      133 CAPTURE                          VAL R16
+      134 NEWTABLE                         R24 0 5
+      136 MOVE                             R25 R13
+      137 MOVE                             R26 R21
+      138 MOVE                             R27 R10
+      139 MOVE                             R28 R9
+      140 MOVE                             R29 R16
+      141 SETLIST                          R24 R25 5 [1]
+      143 CALL                             R22 2 1
+      144 GETUPVAL                         R23 15
+      145 NEWCLOSURE                       R24 P5
+      146 CAPTURE                          UPVAL U17
+      147 CAPTURE                          VAL R11
+      148 CAPTURE                          VAL R21
+      149 NEWTABLE                         R25 0 3
+      151 MOVE                             R26 R8
+      152 MOVE                             R27 R11
+      153 MOVE                             R28 R21
+      154 SETLIST                          R25 R26 3 [1]
+      156 CALL                             R23 2 1
+      157 GETUPVAL                         R24 6
+      158 NEWCLOSURE                       R25 P6
+      159 CAPTURE                          VAL R7
+      160 CAPTURE                          UPVAL U21
+      161 NEWTABLE                         R26 0 1
+      163 MOVE                             R27 R7
+      164 SETLIST                          R26 R27 1 [1]
+      166 CALL                             R24 2 1
+      167 GETUPVAL                         R25 15
+      168 NEWCLOSURE                       R26 P7
+      169 CAPTURE                          VAL R8
+      170 CAPTURE                          VAL R2
+      171 CAPTURE                          VAL R21
+      172 NEWTABLE                         R27 0 3
+      174 MOVE                             R28 R8
+      175 GETTABLEKS                       R29 R2 K31 ["locale"]
+      177 MOVE                             R30 R21
+      178 SETLIST                          R27 R28 3 [1]
+      180 CALL                             R25 2 1
+      181 GETUPVAL                         R26 15
+      182 NEWCLOSURE                       R27 P8
+      183 CAPTURE                          UPVAL U22
+      184 CAPTURE                          VAL R25
+      185 CAPTURE                          VAL R1
+      186 CAPTURE                          VAL R12
+      187 CAPTURE                          VAL R24
+      188 CAPTURE                          UPVAL U21
+      189 NEWTABLE                         R28 0 4
+      191 MOVE                             R29 R25
+      192 MOVE                             R30 R1
+      193 MOVE                             R31 R12
+      194 MOVE                             R32 R24
+      195 SETLIST                          R28 R29 4 [1]
+      197 CALL                             R26 2 1
+      198 GETUPVAL                         R27 15
+      199 NEWCLOSURE                       R28 P9
+      200 CAPTURE                          UPVAL U21
+      201 CAPTURE                          UPVAL U8
+      202 CAPTURE                          VAL R0
+      203 CAPTURE                          VAL R20
       204 CAPTURE                          UPVAL U22
-      205 CAPTURE                          UPVAL U9
-      206 CAPTURE                          VAL R0
-      207 CAPTURE                          VAL R20
-      208 CAPTURE                          UPVAL U23
-      209 CAPTURE                          VAL R2
-      210 CAPTURE                          VAL R17
-      211 CAPTURE                          VAL R4
-      212 CAPTURE                          VAL R18
-      213 CAPTURE                          VAL R19
-      214 CAPTURE                          VAL R26
-      215 CAPTURE                          VAL R22
-      216 CAPTURE                          VAL R23
-      217 NEWTABLE                         R29 0 9
-      219 MOVE                             R30 R0
-      220 MOVE                             R31 R20
-      221 MOVE                             R32 R17
-      222 MOVE                             R33 R4
-      223 MOVE                             R34 R18
-      224 MOVE                             R35 R19
-      225 MOVE                             R36 R26
-      226 MOVE                             R37 R22
-      227 MOVE                             R38 R23
-      228 SETLIST                          R29 R30 9 [1]
-      230 CALL                             R27 2 1
-      231 GETUPVAL                         R28 7
-      232 NEWCLOSURE                       R29 P10
-      233 CAPTURE                          UPVAL U14
-      234 CAPTURE                          VAL R27
-      235 CAPTURE                          VAL R25
-      236 NEWTABLE                         R30 0 1
-      238 MOVE                             R31 R27
-      239 SETLIST                          R30 R31 1 [1]
-      241 CALL                             R28 2 1
-      242 RETURN                           R28 1
+      205 CAPTURE                          VAL R2
+      206 CAPTURE                          VAL R17
+      207 CAPTURE                          VAL R4
+      208 CAPTURE                          VAL R18
+      209 CAPTURE                          VAL R19
+      210 CAPTURE                          VAL R26
+      211 CAPTURE                          VAL R22
+      212 CAPTURE                          VAL R23
+      213 NEWTABLE                         R29 0 9
+      215 MOVE                             R30 R0
+      216 MOVE                             R31 R20
+      217 MOVE                             R32 R17
+      218 MOVE                             R33 R4
+      219 MOVE                             R34 R18
+      220 MOVE                             R35 R19
+      221 MOVE                             R36 R26
+      222 MOVE                             R37 R22
+      223 MOVE                             R38 R23
+      224 SETLIST                          R29 R30 9 [1]
+      226 CALL                             R27 2 1
+      227 GETUPVAL                         R28 6
+      228 NEWCLOSURE                       R29 P10
+      229 CAPTURE                          UPVAL U13
+      230 CAPTURE                          VAL R27
+      231 CAPTURE                          VAL R25
+      232 NEWTABLE                         R30 0 1
+      234 MOVE                             R31 R27
+      235 SETLIST                          R30 R31 1 [1]
+      237 CALL                             R28 2 1
+      238 RETURN                           R28 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -681,52 +677,45 @@ MAIN:
       107 GETTABLEKS                       R15 R0 K6 ["Packages"]
       109 GETTABLEKS                       R15 R15 K26 ["Dash"]
       111 CALL                             R14 1 1
-      112 GETIMPORT                        R15 K5 [require]
-      114 GETTABLEKS                       R16 R0 K9 ["Src"]
-      116 GETTABLEKS                       R16 R16 K27 ["SharedFlags"]
-      118 GETTABLEKS                       R16 R16 K28 ["getFFlagRibbonMigrateUseDialog"]
-      120 CALL                             R15 1 1
-      121 CALL                             R15 0 1
-      122 GETTABLEKS                       R16 R1 K29 ["ContextServices"]
-      124 GETTABLEKS                       R16 R16 K30 ["Localization"]
-      126 GETTABLEKS                       R17 R1 K29 ["ContextServices"]
-      128 GETTABLEKS                       R17 R17 K31 ["Plugin"]
-      130 GETTABLEKS                       R18 R4 K15 ["Components"]
-      132 GETTABLEKS                       R18 R18 K32 ["Dialog"]
-      134 GETTABLEKS                       R19 R7 K33 ["hasToggleableVisibility"]
-      136 GETTABLEKS                       R20 R7 K34 ["isAddButton"]
-      138 GETTABLEKS                       R21 R7 K35 ["isDeletable"]
-      140 GETTABLEKS                       R22 R7 K36 ["isDuplicable"]
-      142 GETTABLEKS                       R23 R7 K37 ["isRenamable"]
-      144 GETTABLEKS                       R24 R7 K38 ["shouldCopyCustomTools"]
-      146 GETTABLEKS                       R25 R2 K39 ["useCallback"]
-      148 GETTABLEKS                       R26 R2 K40 ["useContext"]
-      150 GETTABLEKS                       R27 R2 K41 ["useMemo"]
-      152 GETTABLEKS                       R28 R2 K42 ["useState"]
-      154 GETTABLEKS                       R29 R2 K43 ["useRef"]
-      156 DUPCLOSURE                       R30 K44 [PROTO_14]
-      157 CAPTURE                          VAL R16
-      158 CAPTURE                          VAL R17
-      159 CAPTURE                          VAL R10
-      160 CAPTURE                          VAL R26
-      161 CAPTURE                          VAL R3
-      162 CAPTURE                          VAL R29
-      163 CAPTURE                          VAL R15
-      164 CAPTURE                          VAL R27
-      165 CAPTURE                          VAL R18
-      166 CAPTURE                          VAL R5
-      167 CAPTURE                          VAL R12
-      168 CAPTURE                          VAL R14
-      169 CAPTURE                          VAL R13
-      170 CAPTURE                          VAL R11
-      171 CAPTURE                          VAL R9
-      172 CAPTURE                          VAL R28
-      173 CAPTURE                          VAL R25
-      174 CAPTURE                          VAL R19
-      175 CAPTURE                          VAL R23
-      176 CAPTURE                          VAL R22
-      177 CAPTURE                          VAL R24
-      178 CAPTURE                          VAL R21
-      179 CAPTURE                          VAL R8
-      180 CAPTURE                          VAL R20
-      181 RETURN                           R30 1
+      112 GETTABLEKS                       R15 R1 K27 ["ContextServices"]
+      114 GETTABLEKS                       R15 R15 K28 ["Localization"]
+      116 GETTABLEKS                       R16 R1 K27 ["ContextServices"]
+      118 GETTABLEKS                       R16 R16 K29 ["Plugin"]
+      120 GETTABLEKS                       R17 R4 K15 ["Components"]
+      122 GETTABLEKS                       R17 R17 K30 ["Dialog"]
+      124 GETTABLEKS                       R18 R7 K31 ["hasToggleableVisibility"]
+      126 GETTABLEKS                       R19 R7 K32 ["isAddButton"]
+      128 GETTABLEKS                       R20 R7 K33 ["isDeletable"]
+      130 GETTABLEKS                       R21 R7 K34 ["isDuplicable"]
+      132 GETTABLEKS                       R22 R7 K35 ["isRenamable"]
+      134 GETTABLEKS                       R23 R7 K36 ["shouldCopyCustomTools"]
+      136 GETTABLEKS                       R24 R2 K37 ["useCallback"]
+      138 GETTABLEKS                       R25 R2 K38 ["useContext"]
+      140 GETTABLEKS                       R26 R2 K39 ["useMemo"]
+      142 GETTABLEKS                       R27 R2 K40 ["useState"]
+      144 GETTABLEKS                       R28 R2 K41 ["useRef"]
+      146 DUPCLOSURE                       R29 K42 [PROTO_14]
+      147 CAPTURE                          VAL R15
+      148 CAPTURE                          VAL R16
+      149 CAPTURE                          VAL R10
+      150 CAPTURE                          VAL R25
+      151 CAPTURE                          VAL R3
+      152 CAPTURE                          VAL R28
+      153 CAPTURE                          VAL R26
+      154 CAPTURE                          VAL R17
+      155 CAPTURE                          VAL R5
+      156 CAPTURE                          VAL R12
+      157 CAPTURE                          VAL R14
+      158 CAPTURE                          VAL R13
+      159 CAPTURE                          VAL R11
+      160 CAPTURE                          VAL R9
+      161 CAPTURE                          VAL R27
+      162 CAPTURE                          VAL R24
+      163 CAPTURE                          VAL R18
+      164 CAPTURE                          VAL R22
+      165 CAPTURE                          VAL R21
+      166 CAPTURE                          VAL R23
+      167 CAPTURE                          VAL R20
+      168 CAPTURE                          VAL R8
+      169 CAPTURE                          VAL R19
+      170 RETURN                           R29 1

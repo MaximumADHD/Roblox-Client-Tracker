@@ -6,37 +6,41 @@ PROTO_0:
         5 GETTABLEKS                       R2 R2 K1 ["createElement"]
         7 GETUPVAL                         R3 2
         8 GETTABLEKS                       R3 R3 K2 ["View"]
-       10 DUPTABLE                         R4 K7 [{["tag"] = "radius-medium bg-surface-0 padding-large", ["Size"], ["LayoutOrder"]}]
-       11 GETIMPORT                        R5 K10 [UDim2.new]
+       10 DUPTABLE                         R4 K8 [{["tag"] = "radius-medium bg-surface-100 stroke-standard stroke-muted padding-large", ["Size"], ["aspectRatio"], ["LayoutOrder"]}]
+       11 GETIMPORT                        R5 K11 [UDim2.fromScale]
        13 LOADN                            R6 1
        14 LOADN                            R7 0
-       15 LOADN                            R8 0
-       16 LOADN                            R9 240
-       17 CALL                             R5 4 1
-       18 SETTABLEKS                       R5 R4 K5 ["Size"]
-       20 GETTABLEKS                       R5 R0 K11 ["layoutOrder"]
-       22 SETTABLEKS                       R5 R4 K6 ["LayoutOrder"]
-       24 DUPTABLE                         R5 K13 [{"Image"}]
-       25 GETUPVAL                         R6 1
-       26 GETTABLEKS                       R6 R6 K1 ["createElement"]
-       28 GETUPVAL                         R7 2
-       29 GETTABLEKS                       R7 R7 K12 ["Image"]
-       31 DUPTABLE                         R8 K20 [{["tag"] = "anchor-center-center position-center-center size-full aspect-1-1", ["ImageContent"], ["ScaleType"], ["ResampleMode"], ["LayoutOrder"], ["testId"] = "PlaybackPreview"}]
-       32 GETTABLEKS                       R9 R0 K21 ["playback"]
-       34 GETTABLEKS                       R9 R9 K22 ["playhead"]
-       36 GETTABLEKS                       R9 R9 K23 ["content"]
-       38 SETTABLEKS                       R9 R8 K15 ["ImageContent"]
-       40 GETIMPORT                        R9 K26 [Enum.ScaleType.Fit]
-       42 SETTABLEKS                       R9 R8 K16 ["ScaleType"]
-       44 GETIMPORT                        R9 K29 [Enum.ResamplerMode.Pixelated]
-       46 SETTABLEKS                       R9 R8 K17 ["ResampleMode"]
-       48 MOVE                             R9 R1
-       49 CALL                             R9 0 1
-       50 SETTABLEKS                       R9 R8 K6 ["LayoutOrder"]
-       52 CALL                             R6 2 1
-       53 SETTABLEKS                       R6 R5 K12 ["Image"]
-       55 CALL                             R2 3 -1
-       56 RETURN                           R2 -1
+       15 CALL                             R5 2 1
+       16 SETTABLEKS                       R5 R4 K5 ["Size"]
+       18 DUPTABLE                         R5 K16 [{["AspectRatio"] = 1, ["AspectType"], ["DominantAxis"]}]
+       19 GETIMPORT                        R6 K19 [Enum.AspectType.ScaleWithParentSize]
+       21 SETTABLEKS                       R6 R5 K14 ["AspectType"]
+       23 GETIMPORT                        R6 K21 [Enum.DominantAxis.Width]
+       25 SETTABLEKS                       R6 R5 K15 ["DominantAxis"]
+       27 SETTABLEKS                       R5 R4 K6 ["aspectRatio"]
+       29 GETTABLEKS                       R5 R0 K22 ["layoutOrder"]
+       31 SETTABLEKS                       R5 R4 K7 ["LayoutOrder"]
+       33 DUPTABLE                         R5 K24 [{"Image"}]
+       34 GETUPVAL                         R6 1
+       35 GETTABLEKS                       R6 R6 K1 ["createElement"]
+       37 GETUPVAL                         R7 2
+       38 GETTABLEKS                       R7 R7 K23 ["Image"]
+       40 DUPTABLE                         R8 K31 [{["tag"] = "anchor-center-center position-center-center size-full aspect-1-1", ["ImageContent"], ["ScaleType"], ["ResampleMode"], ["LayoutOrder"], ["testId"] = "PlaybackPreview"}]
+       41 GETTABLEKS                       R9 R0 K32 ["playback"]
+       43 GETTABLEKS                       R9 R9 K33 ["playhead"]
+       45 GETTABLEKS                       R9 R9 K34 ["content"]
+       47 SETTABLEKS                       R9 R8 K26 ["ImageContent"]
+       49 GETIMPORT                        R9 K36 [Enum.ScaleType.Fit]
+       51 SETTABLEKS                       R9 R8 K27 ["ScaleType"]
+       53 GETIMPORT                        R9 K39 [Enum.ResamplerMode.Pixelated]
+       55 SETTABLEKS                       R9 R8 K28 ["ResampleMode"]
+       57 MOVE                             R9 R1
+       58 CALL                             R9 0 1
+       59 SETTABLEKS                       R9 R8 K7 ["LayoutOrder"]
+       61 CALL                             R6 2 1
+       62 SETTABLEKS                       R6 R5 K23 ["Image"]
+       64 CALL                             R2 3 -1
+       65 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

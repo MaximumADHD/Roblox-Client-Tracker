@@ -157,7 +157,7 @@ MAIN:
        29 GETTABLEKS                       R5 R5 K9 ["Util"]
        31 GETTABLEKS                       R5 R5 K12 ["Foundation"]
        33 CALL                             R4 1 1
-       34 GETTABLEKS                       R5 R4 K13 ["Snackbar"]
+       34 GETTABLEKS                       R5 R4 K13 ["Snackbar_DEPRECATED"]
        36 DUPCLOSURE                       R6 K14 [PROTO_6]
        37 CAPTURE                          VAL R1
        38 CAPTURE                          VAL R3

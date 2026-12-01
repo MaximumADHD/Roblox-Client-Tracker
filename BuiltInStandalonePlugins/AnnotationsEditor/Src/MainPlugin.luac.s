@@ -58,51 +58,58 @@ PROTO_3:
 
 PROTO_4:
         0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["useState"]
-        3 GETIMPORT                        R3 K2 [settings]
-        5 CALL                             R3 0 1
-        6 GETTABLEKS                       R3 R3 K3 ["Studio"]
-        8 GETTABLEKS                       R3 R3 K4 ["Theme"]
-       10 GETTABLEKS                       R3 R3 K5 ["Name"]
-       12 JUMPIFNOTEQKS                    R3 K6 ["Light"] ; [+9]
-       14 GETUPVAL                         R2 1
-       15 GETTABLEKS                       R2 R2 K7 ["Enums"]
-       17 GETTABLEKS                       R2 R2 K8 ["ColorMode"]
-       19 GETTABLEKS                       R2 R2 K6 ["Light"]
-       21 JUMP                             ; [+7]
-       22 GETUPVAL                         R2 1
-       23 GETTABLEKS                       R2 R2 K7 ["Enums"]
-       25 GETTABLEKS                       R2 R2 K8 ["ColorMode"]
-       27 GETTABLEKS                       R2 R2 K9 ["Dark"]
-       29 CALL                             R1 1 2
-       30 GETUPVAL                         R3 0
-       31 GETTABLEKS                       R3 R3 K10 ["useEffect"]
-       33 NEWCLOSURE                       R4 P0
-       34 CAPTURE                          VAL R2
-       35 CAPTURE                          UPVAL U1
-       36 NEWTABLE                         R5 0 0
-       38 CALL                             R3 2 0
-       39 GETUPVAL                         R3 0
-       40 GETTABLEKS                       R3 R3 K11 ["createElement"]
-       42 GETUPVAL                         R4 1
-       43 GETTABLEKS                       R4 R4 K12 ["FoundationProvider"]
-       45 DUPTABLE                         R5 K16 [{"device", "colorMode", "overlayGui"}]
-       46 GETUPVAL                         R6 1
-       47 GETTABLEKS                       R6 R6 K7 ["Enums"]
-       49 GETTABLEKS                       R6 R6 K17 ["Device"]
-       51 GETTABLEKS                       R6 R6 K18 ["Desktop"]
-       53 SETTABLEKS                       R6 R5 K13 ["device"]
-       55 SETTABLEKS                       R1 R5 K14 ["colorMode"]
-       57 GETTABLEKS                       R6 R0 K19 ["gui"]
-       59 SETTABLEKS                       R6 R5 K15 ["overlayGui"]
-       61 DUPTABLE                         R6 K21 [{"AnnotationsApp"}]
-       62 GETUPVAL                         R7 0
-       63 GETTABLEKS                       R7 R7 K11 ["createElement"]
-       65 GETUPVAL                         R8 2
-       66 CALL                             R7 1 1
-       67 SETTABLEKS                       R7 R6 K20 ["AnnotationsApp"]
-       69 CALL                             R3 3 -1
-       70 RETURN                           R3 -1
+        1 GETTABLEKS                       R1 R1 K0 ["Hooks"]
+        3 GETTABLEKS                       R1 R1 K1 ["useSaveNote"]
+        5 GETTABLEKS                       R2 R0 K2 ["gui"]
+        7 CALL                             R1 1 1
+        8 GETUPVAL                         R2 1
+        9 GETTABLEKS                       R2 R2 K3 ["useState"]
+       11 GETIMPORT                        R4 K5 [settings]
+       13 CALL                             R4 0 1
+       14 GETTABLEKS                       R4 R4 K6 ["Studio"]
+       16 GETTABLEKS                       R4 R4 K7 ["Theme"]
+       18 GETTABLEKS                       R4 R4 K8 ["Name"]
+       20 JUMPIFNOTEQKS                    R4 K9 ["Light"] ; [+9]
+       22 GETUPVAL                         R3 2
+       23 GETTABLEKS                       R3 R3 K10 ["Enums"]
+       25 GETTABLEKS                       R3 R3 K11 ["ColorMode"]
+       27 GETTABLEKS                       R3 R3 K9 ["Light"]
+       29 JUMP                             ; [+7]
+       30 GETUPVAL                         R3 2
+       31 GETTABLEKS                       R3 R3 K10 ["Enums"]
+       33 GETTABLEKS                       R3 R3 K11 ["ColorMode"]
+       35 GETTABLEKS                       R3 R3 K12 ["Dark"]
+       37 CALL                             R2 1 2
+       38 GETUPVAL                         R4 1
+       39 GETTABLEKS                       R4 R4 K13 ["useEffect"]
+       41 NEWCLOSURE                       R5 P0
+       42 CAPTURE                          VAL R3
+       43 CAPTURE                          UPVAL U2
+       44 NEWTABLE                         R6 0 0
+       46 CALL                             R4 2 0
+       47 GETUPVAL                         R4 3
+       48 GETUPVAL                         R5 2
+       49 GETTABLEKS                       R5 R5 K14 ["FoundationProvider"]
+       51 DUPTABLE                         R6 K18 [{"device", "colorMode", "overlayGui"}]
+       52 GETUPVAL                         R7 2
+       53 GETTABLEKS                       R7 R7 K10 ["Enums"]
+       55 GETTABLEKS                       R7 R7 K19 ["Device"]
+       57 GETTABLEKS                       R7 R7 K20 ["Desktop"]
+       59 SETTABLEKS                       R7 R6 K15 ["device"]
+       61 SETTABLEKS                       R2 R6 K16 ["colorMode"]
+       63 GETTABLEKS                       R7 R0 K2 ["gui"]
+       65 SETTABLEKS                       R7 R6 K17 ["overlayGui"]
+       67 DUPTABLE                         R7 K22 [{"AnnotationsApp"}]
+       68 GETUPVAL                         R8 3
+       69 GETUPVAL                         R9 4
+       70 DUPTABLE                         R10 K25 [{"plugin", "onSaveNote"}]
+       71 GETTABLEKS                       R11 R0 K23 ["plugin"]
+       73 SETTABLEKS                       R11 R10 K23 ["plugin"]
+       75 SETTABLEKS                       R1 R10 K24 ["onSaveNote"]
+       77 CALL                             R8 2 1
+       78 SETTABLEKS                       R8 R7 K21 ["AnnotationsApp"]
+       80 CALL                             R4 3 -1
+       81 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -124,10 +131,13 @@ MAIN:
        27 CALL                             R3 1 1
        28 GETTABLEKS                       R4 R3 K10 ["Components"]
        30 GETTABLEKS                       R4 R4 K11 ["AnnotationsApp"]
-       32 DUPCLOSURE                       R5 K12 [PROTO_0]
-       33 CAPTURE                          VAL R1
-       34 DUPCLOSURE                       R6 K13 [PROTO_4]
-       35 CAPTURE                          VAL R2
-       36 CAPTURE                          VAL R1
-       37 CAPTURE                          VAL R4
-       38 RETURN                           R6 1
+       32 GETTABLEKS                       R5 R2 K12 ["createElement"]
+       34 DUPCLOSURE                       R6 K13 [PROTO_0]
+       35 CAPTURE                          VAL R1
+       36 DUPCLOSURE                       R7 K14 [PROTO_4]
+       37 CAPTURE                          VAL R3
+       38 CAPTURE                          VAL R2
+       39 CAPTURE                          VAL R1
+       40 CAPTURE                          VAL R5
+       41 CAPTURE                          VAL R4
+       42 RETURN                           R7 1

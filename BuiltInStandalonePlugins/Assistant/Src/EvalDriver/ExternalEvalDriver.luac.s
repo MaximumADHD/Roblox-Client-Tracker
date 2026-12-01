@@ -372,30 +372,36 @@ PROTO_22:
 
 PROTO_23:
         0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["getInputEnabled"]
+        1 GETTABLEKS                       R0 R0 K0 ["saveToRoblox"]
         3 CALL                             R0 0 -1
         4 RETURN                           R0 -1
 
 PROTO_24:
         0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["getConversation"]
+        1 GETTABLEKS                       R0 R0 K0 ["getInputEnabled"]
         3 CALL                             R0 0 -1
         4 RETURN                           R0 -1
 
 PROTO_25:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["getConversation"]
+        3 CALL                             R0 0 -1
+        4 RETURN                           R0 -1
+
+PROTO_26:
         0 GETUPVAL                         R2 0
         1 MOVE                             R3 R0
         2 MOVE                             R4 R1
         3 CALL                             R2 2 -1
         4 RETURN                           R2 -1
 
-PROTO_26:
+PROTO_27:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 CALL                             R1 1 -1
         3 RETURN                           R1 -1
 
-PROTO_27:
+PROTO_28:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["getMcpClient"]
         3 CALL                             R3 0 1
@@ -430,7 +436,7 @@ PROTO_27:
        41 CALL                             R7 1 0
        42 RETURN                           R6 1
 
-PROTO_28:
+PROTO_29:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["registerFunction"]
         3 LOADK                            R1 K1 ["getEvalDriverVersion"]
@@ -505,44 +511,50 @@ PROTO_28:
        83 CALL                             R0 2 0
        84 GETUPVAL                         R0 0
        85 GETTABLEKS                       R0 R0 K0 ["registerFunction"]
-       87 LOADK                            R1 K25 ["getInputEnabled"]
+       87 LOADK                            R1 K25 ["saveToRoblox"]
        88 DUPCLOSURE                       R2 K26 [PROTO_23]
-       89 CAPTURE                          UPVAL U5
+       89 CAPTURE                          UPVAL U2
        90 CALL                             R0 2 0
        91 GETUPVAL                         R0 0
        92 GETTABLEKS                       R0 R0 K0 ["registerFunction"]
-       94 LOADK                            R1 K27 ["getConversation"]
+       94 LOADK                            R1 K27 ["getInputEnabled"]
        95 DUPCLOSURE                       R2 K28 [PROTO_24]
        96 CAPTURE                          UPVAL U5
        97 CALL                             R0 2 0
        98 GETUPVAL                         R0 0
        99 GETTABLEKS                       R0 R0 K0 ["registerFunction"]
-      101 LOADK                            R1 K29 ["invokeAssistant"]
+      101 LOADK                            R1 K29 ["getConversation"]
       102 DUPCLOSURE                       R2 K30 [PROTO_25]
-      103 CAPTURE                          UPVAL U6
+      103 CAPTURE                          UPVAL U5
       104 CALL                             R0 2 0
       105 GETUPVAL                         R0 0
       106 GETTABLEKS                       R0 R0 K0 ["registerFunction"]
-      108 LOADK                            R1 K31 ["waitForConversationFinish"]
+      108 LOADK                            R1 K31 ["invokeAssistant"]
       109 DUPCLOSURE                       R2 K32 [PROTO_26]
-      110 CAPTURE                          UPVAL U7
+      110 CAPTURE                          UPVAL U6
       111 CALL                             R0 2 0
-      112 DUPCLOSURE                       R0 K33 [PROTO_27]
-      113 CAPTURE                          UPVAL U2
-      114 GETUPVAL                         R1 8
-      115 GETTABLEKS                       R1 R1 K34 ["invoke"]
-      117 GETUPVAL                         R2 9
-      118 LOADK                            R3 K35 ["AssistantEvalCallTool"]
-      119 CALL                             R1 2 1
-      120 GETUPVAL                         R2 10
-      121 MOVE                             R6 R0
-      122 NAMECALL                         R4 R1 K36 ["Connect"]
-      124 CALL                             R4 2 -1
-      125 NAMECALL                         R2 R2 K37 ["Add"]
-      127 CALL                             R2 -1 0
-      128 RETURN                           R0 0
+      112 GETUPVAL                         R0 0
+      113 GETTABLEKS                       R0 R0 K0 ["registerFunction"]
+      115 LOADK                            R1 K33 ["waitForConversationFinish"]
+      116 DUPCLOSURE                       R2 K34 [PROTO_27]
+      117 CAPTURE                          UPVAL U7
+      118 CALL                             R0 2 0
+      119 DUPCLOSURE                       R0 K35 [PROTO_28]
+      120 CAPTURE                          UPVAL U2
+      121 GETUPVAL                         R1 8
+      122 GETTABLEKS                       R1 R1 K36 ["invoke"]
+      124 GETUPVAL                         R2 9
+      125 LOADK                            R3 K37 ["AssistantEvalCallTool"]
+      126 CALL                             R1 2 1
+      127 GETUPVAL                         R2 10
+      128 MOVE                             R6 R0
+      129 NAMECALL                         R4 R1 K38 ["Connect"]
+      131 CALL                             R4 2 -1
+      132 NAMECALL                         R2 R2 K39 ["Add"]
+      134 CALL                             R2 -1 0
+      135 RETURN                           R0 0
 
-PROTO_29:
+PROTO_30:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOT                        R0 ; [+6]
         2 GETUPVAL                         R0 0
@@ -578,12 +590,12 @@ PROTO_29:
        39 SETUPVAL                         R0 4
        40 RETURN                           R0 0
 
-PROTO_30:
+PROTO_31:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 RETURN                           R0 0
 
-PROTO_31:
+PROTO_32:
         0 SETUPVAL                         R2 0
         1 GETIMPORT                        R3 K1 [print]
         3 LOADK                            R4 K2 ["[StudioEvalDriver]::EvalDriverIdentity=%*"]
@@ -615,7 +627,7 @@ PROTO_31:
        34 GETUPVAL                         R3 8
        35 CALL                             R3 0 0
        36 GETTABLEKS                       R3 R0 K6 ["Unloading"]
-       38 DUPCLOSURE                       R5 K7 [PROTO_30]
+       38 DUPCLOSURE                       R5 K7 [PROTO_31]
        39 CAPTURE                          UPVAL U9
        40 NAMECALL                         R3 R3 K8 ["Connect"]
        42 CALL                             R3 2 0

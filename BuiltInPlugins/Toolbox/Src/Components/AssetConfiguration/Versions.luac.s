@@ -519,7 +519,7 @@ PROTO_11:
       269 CALL                             R11 3 1
       270 SETTABLEKS                       R11 R10 K21 ["PreviousVersion"]
       272 GETTABLEKS                       R11 R3 K84 ["versionHistory"]
-      274 JUMPIFNOT                        R11 ; [+197]
+      274 JUMPIFNOT                        R11 ; [+207]
       275 GETUPVAL                         R11 0
       276 GETTABLEKS                       R11 R11 K4 ["createElement"]
       278 LOADK                            R12 K5 ["Frame"]
@@ -572,7 +572,7 @@ PROTO_11:
       340 CALL                             R19 2 1
       341 SETTABLEKS                       R19 R18 K91 ["LoadingIndicator"]
       343 CALL                             R15 3 1
-      344 JUMP                             ; [+124]
+      344 JUMP                             ; [+134]
       345 GETUPVAL                         R15 0
       346 GETTABLEKS                       R15 R15 K4 ["createElement"]
       348 GETUPVAL                         R16 8
@@ -599,60 +599,66 @@ PROTO_11:
       378 GETUPVAL                         R18 9
       379 GETTABLEKS                       R18 R18 K110 ["Component"]
       381 SETTABLEKS                       R18 R17 K98 ["CellComponent"]
-      383 DUPTABLE                         R18 K123 [{"Theme", "CurrentVersion", "SelectVersion", "OnClickItem", "IdsToUsernames", "OpenInputKey", "OnClickDesc", "PreviousInput", "SetPreviousInput", "CloseInput", "SetVersionError", "ErrorCallback"}]
+      383 DUPTABLE                         R18 K124 [{"Theme", "CurrentVersion", "SelectVersion", "OnClickItem", "IdsToUsernames", "OpenInputKey", "OnClickDesc", "PreviousInput", "SetPreviousInput", "CloseInput", "SetVersionError", "SupportsVersionNotes", "ErrorCallback"}]
       384 SETTABLEKS                       R6 R18 K111 ["Theme"]
-      386 GETTABLEKS                       R19 R1 K124 ["assetVersionNumber"]
+      386 GETTABLEKS                       R19 R1 K125 ["assetVersionNumber"]
       388 SETTABLEKS                       R19 R18 K112 ["CurrentVersion"]
-      390 GETTABLEKS                       R19 R4 K125 ["selectVersion"]
+      390 GETTABLEKS                       R19 R4 K126 ["selectVersion"]
       392 SETTABLEKS                       R19 R18 K113 ["SelectVersion"]
-      394 GETTABLEKS                       R19 R0 K126 ["OnItemClicked"]
+      394 GETTABLEKS                       R19 R0 K127 ["OnItemClicked"]
       396 SETTABLEKS                       R19 R18 K114 ["OnClickItem"]
-      398 GETTABLEKS                       R19 R4 K127 ["creatorIdsToUsernames"]
+      398 GETTABLEKS                       R19 R4 K128 ["creatorIdsToUsernames"]
       400 SETTABLEKS                       R19 R18 K115 ["IdsToUsernames"]
-      402 GETTABLEKS                       R19 R3 K128 ["openInputKey"]
+      402 GETTABLEKS                       R19 R3 K129 ["openInputKey"]
       404 SETTABLEKS                       R19 R18 K116 ["OpenInputKey"]
-      406 GETTABLEKS                       R19 R3 K129 ["onDescClicked"]
+      406 GETTABLEKS                       R19 R3 K130 ["onDescClicked"]
       408 SETTABLEKS                       R19 R18 K117 ["OnClickDesc"]
-      410 GETTABLEKS                       R19 R3 K130 ["previousInput"]
+      410 GETTABLEKS                       R19 R3 K131 ["previousInput"]
       412 SETTABLEKS                       R19 R18 K118 ["PreviousInput"]
-      414 GETTABLEKS                       R19 R3 K131 ["setPreviousInput"]
+      414 GETTABLEKS                       R19 R3 K132 ["setPreviousInput"]
       416 SETTABLEKS                       R19 R18 K119 ["SetPreviousInput"]
-      418 GETTABLEKS                       R19 R3 K132 ["closeInput"]
+      418 GETTABLEKS                       R19 R3 K133 ["closeInput"]
       420 SETTABLEKS                       R19 R18 K120 ["CloseInput"]
-      422 GETTABLEKS                       R19 R3 K133 ["setVersionError"]
+      422 GETTABLEKS                       R19 R3 K134 ["setVersionError"]
       424 SETTABLEKS                       R19 R18 K121 ["SetVersionError"]
-      426 NEWCLOSURE                       R19 P1
-      427 CAPTURE                          VAL R0
-      428 CAPTURE                          UPVAL U10
-      429 SETTABLEKS                       R19 R18 K122 ["ErrorCallback"]
-      431 SETTABLEKS                       R18 R17 K99 ["CellProps"]
-      433 GETUPVAL                         R18 1
-      434 GETTABLEKS                       R18 R18 K134 ["VERSIONS_ROW_HEIGHT"]
-      436 SETTABLEKS                       R18 R17 K100 ["RowHeight"]
-      438 GETTABLEKS                       R18 R0 K101 ["GetRowHeight"]
-      440 SETTABLEKS                       R18 R17 K101 ["GetRowHeight"]
-      442 GETUPVAL                         R18 1
-      443 GETTABLEKS                       R18 R18 K135 ["VERSIONS_ROWS_PER_PAGE"]
-      445 SETTABLEKS                       R18 R17 K102 ["PageSize"]
-      447 GETTABLEKS                       R18 R3 K136 ["pageIndex"]
-      449 SETTABLEKS                       R18 R17 K103 ["PageIndex"]
-      451 GETTABLEKS                       R21 R3 K137 ["rootItems"]
-      453 LENGTH                           R20 R21
-      454 GETUPVAL                         R21 1
-      455 GETTABLEKS                       R21 R21 K135 ["VERSIONS_ROWS_PER_PAGE"]
-      457 DIV                              R19 R20 R21
-      458 FASTCALL1                        MATH_CEIL R19 ; [+2]
-      459 GETIMPORT                        R18 K140 [math.ceil]
-      461 CALL                             R18 1 1
-      462 SETTABLEKS                       R18 R17 K104 ["PageCount"]
-      464 GETTABLEKS                       R18 R0 K105 ["OnPageChange"]
-      466 SETTABLEKS                       R18 R17 K105 ["OnPageChange"]
-      468 CALL                             R15 2 1
-      469 SETTABLEKS                       R15 R14 K87 ["VersionsTable"]
-      471 CALL                             R11 3 1
-      472 SETTABLEKS                       R11 R10 K22 ["ItemsTable"]
-      474 CALL                             R7 3 -1
-      475 RETURN                           R7 -1
+      426 GETTABLEKS                       R20 R3 K61 ["assetTypeEnum"]
+      428 GETIMPORT                        R21 K137 [Enum.AssetType.Model]
+      430 JUMPIFEQ                         R20 R21 ; [+2]
+      432 LOADB                            R19 0 +1
+      433 LOADB                            R19 1
+      434 SETTABLEKS                       R19 R18 K122 ["SupportsVersionNotes"]
+      436 NEWCLOSURE                       R19 P1
+      437 CAPTURE                          VAL R0
+      438 CAPTURE                          UPVAL U10
+      439 SETTABLEKS                       R19 R18 K123 ["ErrorCallback"]
+      441 SETTABLEKS                       R18 R17 K99 ["CellProps"]
+      443 GETUPVAL                         R18 1
+      444 GETTABLEKS                       R18 R18 K138 ["VERSIONS_ROW_HEIGHT"]
+      446 SETTABLEKS                       R18 R17 K100 ["RowHeight"]
+      448 GETTABLEKS                       R18 R0 K101 ["GetRowHeight"]
+      450 SETTABLEKS                       R18 R17 K101 ["GetRowHeight"]
+      452 GETUPVAL                         R18 1
+      453 GETTABLEKS                       R18 R18 K139 ["VERSIONS_ROWS_PER_PAGE"]
+      455 SETTABLEKS                       R18 R17 K102 ["PageSize"]
+      457 GETTABLEKS                       R18 R3 K140 ["pageIndex"]
+      459 SETTABLEKS                       R18 R17 K103 ["PageIndex"]
+      461 GETTABLEKS                       R21 R3 K141 ["rootItems"]
+      463 LENGTH                           R20 R21
+      464 GETUPVAL                         R21 1
+      465 GETTABLEKS                       R21 R21 K139 ["VERSIONS_ROWS_PER_PAGE"]
+      467 DIV                              R19 R20 R21
+      468 FASTCALL1                        MATH_CEIL R19 ; [+2]
+      469 GETIMPORT                        R18 K144 [math.ceil]
+      471 CALL                             R18 1 1
+      472 SETTABLEKS                       R18 R17 K104 ["PageCount"]
+      474 GETTABLEKS                       R18 R0 K105 ["OnPageChange"]
+      476 SETTABLEKS                       R18 R17 K105 ["OnPageChange"]
+      478 CALL                             R15 2 1
+      479 SETTABLEKS                       R15 R14 K87 ["VersionsTable"]
+      481 CALL                             R11 3 1
+      482 SETTABLEKS                       R11 R10 K22 ["ItemsTable"]
+      484 CALL                             R7 3 -1
+      485 RETURN                           R7 -1
 
 PROTO_12:
         0 GETUPVAL                         R3 0
@@ -923,13 +929,14 @@ PROTO_16:
        62 RETURN                           R7 1
 
 PROTO_17:
-        0 GETUPVAL                         R2 0
-        1 GETUPVAL                         R3 1
-        2 MOVE                             R4 R0
-        3 MOVE                             R5 R1
-        4 CALL                             R3 2 -1
-        5 CALL                             R2 -1 0
-        6 RETURN                           R0 0
+        0 GETUPVAL                         R3 0
+        1 GETUPVAL                         R4 1
+        2 MOVE                             R5 R0
+        3 MOVE                             R6 R1
+        4 MOVE                             R7 R2
+        5 CALL                             R4 3 -1
+        6 CALL                             R3 -1 0
+        7 RETURN                           R0 0
 
 PROTO_18:
         0 GETUPVAL                         R3 0

@@ -308,6 +308,51 @@ PROTO_13:
        14 RETURN                           R3 -1
 
 PROTO_14:
+        0 NEWTABLE                         R1 0 0
+        2 GETUPVAL                         R3 0
+        3 GETTABLEKS                       R3 R3 K0 ["JSONDecode"]
+        5 GETUPVAL                         R4 0
+        6 GETTABLEKS                       R5 R0 K1 ["responseBody"]
+        8 FASTPCALL                        pcall 3 ; [+2]
+        9 GETIMPORT                        R2 K3 [pcall]
+       11 CALL                             R2 3 2
+       12 JUMPIFNOT                        R2 ; [+11]
+       13 FASTCALL1                        TYPE R3 ; [+3]
+       14 MOVE                             R5 R3
+       15 GETIMPORT                        R4 K5 [type]
+       17 CALL                             R4 1 1
+       18 JUMPIFNOTEQKS                    R4 K6 ["table"] ; [+5]
+       20 GETTABLEKS                       R4 R3 K7 ["data"]
+       22 JUMPIFNOTEQKNIL                  R4 ; [+2]
+       24 RETURN                           R1 1
+       25 GETTABLEKS                       R4 R3 K7 ["data"]
+       27 LOADNIL                          R5
+       28 LOADNIL                          R6
+       29 FORGPREP                         R4
+       30 GETTABLEKS                       R9 R8 K8 ["versionDescription"]
+       32 JUMPIFNOT                        R9 ; [+5]
+       33 GETTABLEKS                       R9 R8 K9 ["assetVersionNumber"]
+       35 GETTABLEKS                       R10 R8 K8 ["versionDescription"]
+       37 SETTABLE                         R10 R1 R9
+       38 FORGLOOP                         R4 2 ; [-9]
+       40 RETURN                           R1 1
+
+PROTO_15:
+        0 NEWTABLE                         R0 0 0
+        2 RETURN                           R0 1
+
+PROTO_16:
+        0 MOVE                             R4 R1
+        1 NAMECALL                         R2 R0 K0 ["getVersionHistoryWithNotes"]
+        3 CALL                             R2 2 1
+        4 DUPCLOSURE                       R4 K1 [PROTO_14]
+        5 CAPTURE                          UPVAL U0
+        6 DUPCLOSURE                       R5 K2 [PROTO_15]
+        7 NAMECALL                         R2 R2 K3 ["andThen"]
+        9 CALL                             R2 3 -1
+       10 RETURN                           R2 -1
+
+PROTO_17:
         0 GETTABLEKS                       R1 R0 K0 ["responseBody"]
         2 GETUPVAL                         R2 0
         3 MOVE                             R4 R1
@@ -399,7 +444,7 @@ PROTO_14:
       130 LOADNIL                          R3
       131 RETURN                           R3 1
 
-PROTO_15:
+PROTO_18:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R3 1
         2 LOADN                            R4 50
@@ -415,7 +460,7 @@ PROTO_15:
        14 CALL                             R1 2 -1
        15 RETURN                           R1 -1
 
-PROTO_16:
+PROTO_19:
         0 GETTABLEKS                       R3 R0 K0 ["assetVersionNumber"]
         2 GETTABLEKS                       R4 R1 K0 ["assetVersionNumber"]
         4 JUMPIFLT                         R4 R3 ; [+2]
@@ -423,20 +468,39 @@ PROTO_16:
         7 LOADB                            R2 1
         8 RETURN                           R2 1
 
-PROTO_17:
-        0 GETIMPORT                        R0 K2 [table.sort]
-        2 GETUPVAL                         R1 0
-        3 DUPCLOSURE                       R2 K3 [PROTO_16]
-        4 CALL                             R0 2 0
-        5 GETUPVAL                         R0 1
-        6 GETUPVAL                         R2 2
-        7 GETUPVAL                         R3 0
-        8 CALL                             R2 1 -1
-        9 NAMECALL                         R0 R0 K4 ["dispatch"]
-       11 CALL                             R0 -1 0
-       12 RETURN                           R0 0
+PROTO_20:
+        0 GETUPVAL                         R1 0
+        1 LOADNIL                          R2
+        2 LOADNIL                          R3
+        3 FORGPREP                         R1
+        4 GETTABLEKS                       R8 R5 K1 ["assetVersionNumber"]
+        6 GETTABLE                         R7 R0 R8
+        7 ORK                              R6 R7 K0 [""]
+        8 SETTABLEKS                       R6 R5 K2 ["versionDescription"]
+       10 FORGLOOP                         R1 2 ; [-7]
+       12 GETIMPORT                        R1 K5 [table.sort]
+       14 GETUPVAL                         R2 0
+       15 DUPCLOSURE                       R3 K6 [PROTO_19]
+       16 CALL                             R1 2 0
+       17 GETUPVAL                         R1 1
+       18 GETUPVAL                         R3 2
+       19 GETUPVAL                         R4 0
+       20 CALL                             R3 1 -1
+       21 NAMECALL                         R1 R1 K7 ["dispatch"]
+       23 CALL                             R1 -1 0
+       24 RETURN                           R0 0
 
-PROTO_18:
+PROTO_21:
+        0 GETUPVAL                         R0 0
+        1 NEWCLOSURE                       R2 P0
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          UPVAL U2
+        4 CAPTURE                          UPVAL U3
+        5 NAMECALL                         R0 R0 K0 ["andThen"]
+        7 CALL                             R0 2 -1
+        8 RETURN                           R0 -1
+
+PROTO_22:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R3 1
         2 MOVE                             R4 R0
@@ -445,74 +509,88 @@ PROTO_18:
         6 CALL                             R1 -1 0
         7 RETURN                           R0 0
 
-PROTO_19:
-        0 NEWTABLE                         R3 0 0
-        2 NEWCLOSURE                       R4 P0
-        3 CAPTURE                          VAL R0
-        4 CAPTURE                          VAL R1
-        5 CAPTURE                          UPVAL U0
-        6 CAPTURE                          UPVAL U1
-        7 CAPTURE                          VAL R3
-        8 CAPTURE                          VAL R4
-        9 MOVE                             R7 R1
-       10 LOADN                            R8 50
-       11 LOADNIL                          R9
-       12 NAMECALL                         R5 R0 K0 ["getVersionHistoryOpenCloud"]
-       14 CALL                             R5 4 1
-       15 NEWCLOSURE                       R7 P1
-       16 CAPTURE                          UPVAL U0
-       17 CAPTURE                          UPVAL U1
-       18 CAPTURE                          VAL R3
-       19 CAPTURE                          VAL R4
-       20 NAMECALL                         R5 R5 K1 ["andThen"]
-       22 CALL                             R5 2 1
-       23 NEWCLOSURE                       R7 P2
-       24 CAPTURE                          VAL R3
-       25 CAPTURE                          VAL R2
-       26 CAPTURE                          UPVAL U2
-       27 NEWCLOSURE                       R8 P3
-       28 CAPTURE                          VAL R2
-       29 CAPTURE                          UPVAL U3
-       30 NAMECALL                         R5 R5 K1 ["andThen"]
-       32 CALL                             R5 3 -1
-       33 RETURN                           R5 -1
+PROTO_23:
+        0 NEWTABLE                         R4 0 0
+        2 GETIMPORT                        R6 K3 [Enum.AssetType.Model]
+        4 JUMPIFNOTEQ                      R2 R6 ; [+6]
+        6 GETUPVAL                         R5 0
+        7 MOVE                             R6 R0
+        8 MOVE                             R7 R1
+        9 CALL                             R5 2 1
+       10 JUMP                             ; [+6]
+       11 GETUPVAL                         R5 1
+       12 GETTABLEKS                       R5 R5 K4 ["resolve"]
+       14 NEWTABLE                         R6 0 0
+       16 CALL                             R5 1 1
+       17 NEWCLOSURE                       R6 P0
+       18 CAPTURE                          VAL R0
+       19 CAPTURE                          VAL R1
+       20 CAPTURE                          UPVAL U2
+       21 CAPTURE                          UPVAL U3
+       22 CAPTURE                          VAL R4
+       23 CAPTURE                          VAL R6
+       24 MOVE                             R9 R1
+       25 LOADN                            R10 50
+       26 LOADNIL                          R11
+       27 NAMECALL                         R7 R0 K5 ["getVersionHistoryOpenCloud"]
+       29 CALL                             R7 4 1
+       30 NEWCLOSURE                       R9 P1
+       31 CAPTURE                          UPVAL U2
+       32 CAPTURE                          UPVAL U3
+       33 CAPTURE                          VAL R4
+       34 CAPTURE                          VAL R6
+       35 NAMECALL                         R7 R7 K6 ["andThen"]
+       37 CALL                             R7 2 1
+       38 NEWCLOSURE                       R9 P2
+       39 CAPTURE                          VAL R5
+       40 CAPTURE                          VAL R4
+       41 CAPTURE                          VAL R3
+       42 CAPTURE                          UPVAL U4
+       43 NEWCLOSURE                       R10 P3
+       44 CAPTURE                          VAL R3
+       45 CAPTURE                          UPVAL U5
+       46 NAMECALL                         R7 R7 K6 ["andThen"]
+       48 CALL                             R7 3 -1
+       49 RETURN                           R7 -1
 
-PROTO_20:
+PROTO_24:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 1
-        2 JUMPIFNOT                        R1 ; [+6]
+        2 JUMPIFNOT                        R1 ; [+7]
         3 GETUPVAL                         R1 1
         4 GETUPVAL                         R2 2
         5 GETUPVAL                         R3 3
-        6 MOVE                             R4 R0
-        7 CALL                             R1 3 -1
-        8 RETURN                           R1 -1
-        9 GETUPVAL                         R1 4
-       10 CALL                             R1 0 1
-       11 JUMPIFNOT                        R1 ; [+6]
-       12 GETUPVAL                         R1 5
-       13 GETUPVAL                         R2 2
-       14 GETUPVAL                         R3 3
-       15 MOVE                             R4 R0
-       16 CALL                             R1 3 -1
-       17 RETURN                           R1 -1
-       18 GETUPVAL                         R1 6
-       19 GETUPVAL                         R2 2
-       20 GETUPVAL                         R3 3
-       21 MOVE                             R4 R0
-       22 CALL                             R1 3 -1
-       23 RETURN                           R1 -1
+        6 GETUPVAL                         R4 4
+        7 MOVE                             R5 R0
+        8 CALL                             R1 4 -1
+        9 RETURN                           R1 -1
+       10 GETUPVAL                         R1 5
+       11 CALL                             R1 0 1
+       12 JUMPIFNOT                        R1 ; [+6]
+       13 GETUPVAL                         R1 6
+       14 GETUPVAL                         R2 2
+       15 GETUPVAL                         R3 3
+       16 MOVE                             R4 R0
+       17 CALL                             R1 3 -1
+       18 RETURN                           R1 -1
+       19 GETUPVAL                         R1 7
+       20 GETUPVAL                         R2 2
+       21 GETUPVAL                         R3 3
+       22 MOVE                             R4 R0
+       23 CALL                             R1 3 -1
+       24 RETURN                           R1 -1
 
-PROTO_21:
-        0 NEWCLOSURE                       R2 P0
+PROTO_25:
+        0 NEWCLOSURE                       R3 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
         3 CAPTURE                          VAL R0
         4 CAPTURE                          VAL R1
-        5 CAPTURE                          UPVAL U2
-        6 CAPTURE                          UPVAL U3
-        7 CAPTURE                          UPVAL U4
-        8 RETURN                           R2 1
+        5 CAPTURE                          VAL R2
+        6 CAPTURE                          UPVAL U2
+        7 CAPTURE                          UPVAL U3
+        8 CAPTURE                          UPVAL U4
+        9 RETURN                           R3 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -575,15 +653,19 @@ MAIN:
        93 CAPTURE                          VAL R1
        94 CAPTURE                          VAL R5
        95 CAPTURE                          VAL R2
-       96 DUPCLOSURE                       R15 K29 [PROTO_19]
+       96 DUPCLOSURE                       R15 K29 [PROTO_16]
        97 CAPTURE                          VAL R1
-       98 CAPTURE                          VAL R10
-       99 CAPTURE                          VAL R5
-      100 CAPTURE                          VAL R2
-      101 DUPCLOSURE                       R16 K30 [PROTO_21]
-      102 CAPTURE                          VAL R7
-      103 CAPTURE                          VAL R15
-      104 CAPTURE                          VAL R6
-      105 CAPTURE                          VAL R14
-      106 CAPTURE                          VAL R13
-      107 RETURN                           R16 1
+       98 DUPCLOSURE                       R16 K30 [PROTO_23]
+       99 CAPTURE                          VAL R15
+      100 CAPTURE                          VAL R9
+      101 CAPTURE                          VAL R1
+      102 CAPTURE                          VAL R10
+      103 CAPTURE                          VAL R5
+      104 CAPTURE                          VAL R2
+      105 DUPCLOSURE                       R17 K31 [PROTO_25]
+      106 CAPTURE                          VAL R7
+      107 CAPTURE                          VAL R16
+      108 CAPTURE                          VAL R6
+      109 CAPTURE                          VAL R14
+      110 CAPTURE                          VAL R13
+      111 RETURN                           R17 1

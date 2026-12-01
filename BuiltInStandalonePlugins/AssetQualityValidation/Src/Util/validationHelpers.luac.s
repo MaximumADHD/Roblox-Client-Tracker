@@ -231,6 +231,157 @@ PROTO_2:
       200 RETURN                           R6 3
 
 PROTO_3:
+        0 LOADB                            R1 0
+        1 GETTABLEN                        R2 R0 1
+        2 JUMPIFEQKNIL                     R2 ; [+8]
+        4 GETTABLEN                        R2 R0 1
+        5 GETTABLEKS                       R2 R2 K0 ["assetTypeId"]
+        7 JUMPIFEQKS                       R2 K1 ["bundle:Body"] ; [+2]
+        9 LOADB                            R1 0 +1
+       10 LOADB                            R1 1
+       11 RETURN                           R1 1
+
+PROTO_4:
+        0 GETTABLEN                        R2 R0 1
+        1 JUMPIFNOT                        R2 ; [+4]
+        2 GETTABLEN                        R1 R0 1
+        3 GETTABLEKS                       R1 R1 K0 ["assetTypeId"]
+        5 JUMP                             ; [+1]
+        6 LOADNIL                          R1
+        7 LOADB                            R2 1
+        8 JUMPIFEQKS                       R1 K1 ["bundle:DynamicHead"] ; [+9]
+       10 GETIMPORT                        R3 K5 [Enum.AssetType.DynamicHead]
+       12 GETTABLEKS                       R3 R3 K6 ["Value"]
+       14 JUMPIFEQ                         R1 R3 ; [+2]
+       16 LOADB                            R2 0 +1
+       17 LOADB                            R2 1
+       18 RETURN                           R2 1
+
+PROTO_5:
+        0 GETTABLEN                        R2 R0 1
+        1 LENGTH                           R3 R0
+        2 LOADN                            R4 1
+        3 JUMPIFNOTLT                      R4 R3 ; [+10]
+        5 GETIMPORT                        R3 K1 [warn]
+        7 LOADK                            R4 K2 ["[AssetQualityValidation] Validating only \"%*\"; multiple selections are not supported yet"]
+        8 GETTABLEKS                       R6 R2 K3 ["Name"]
+       10 NAMECALL                         R4 R4 K4 ["format"]
+       12 CALL                             R4 2 1
+       13 CALL                             R3 1 0
+       14 GETTABLEN                        R3 R1 1
+       15 GETTABLEKS                       R3 R3 K5 ["assetTypeId"]
+       17 NEWTABLE                         R4 0 0
+       19 LOADN                            R5 0
+       20 FASTCALL1                        TYPEOF R3 ; [+3]
+       21 MOVE                             R7 R3
+       22 GETIMPORT                        R6 K7 [typeof]
+       24 CALL                             R6 1 1
+       25 JUMPIFNOTEQKS                    R6 K8 ["string"] ; [+29]
+       27 GETIMPORT                        R6 K10 [string.find]
+       29 MOVE                             R7 R3
+       30 LOADK                            R8 K11 ["^bundle:"]
+       31 CALL                             R6 2 1
+       32 JUMPIFNOT                        R6 ; [+22]
+       33 FASTCALL2K                       STRING_SUB R3 K12 ; [+5]
+       35 MOVE                             R7 R3
+       36 LOADK                            R8 K12 [8]
+       37 GETIMPORT                        R6 K14 [string.sub]
+       39 CALL                             R6 2 1
+       40 GETUPVAL                         R8 0
+       41 GETTABLE                         R7 R8 R6
+       42 JUMPIF                           R7 ; [+9]
+       43 DUPTABLE                         R8 K16 [{"error"}]
+       44 LOADK                            R9 K17 ["Unsupported bundle type %*"]
+       45 MOVE                             R11 R6
+       46 NAMECALL                         R9 R9 K4 ["format"]
+       48 CALL                             R9 2 1
+       49 SETTABLEKS                       R9 R8 K15 ["error"]
+       51 RETURN                           R8 1
+       52 GETTABLEKS                       R5 R7 K18 ["Value"]
+       54 JUMP                             ; [+18]
+       55 NEWTABLE                         R6 0 1
+       57 FASTCALL1                        TYPEOF R3 ; [+3]
+       58 MOVE                             R9 R3
+       59 GETIMPORT                        R8 K7 [typeof]
+       61 CALL                             R8 1 1
+       62 JUMPIFNOTEQKS                    R8 K19 ["number"] ; [+6]
+       64 LOADN                            R8 0
+       65 JUMPIFNOTLT                      R8 R3 ; [+3]
+       67 MOVE                             R7 R3
+       68 JUMP                             ; [+1]
+       69 LOADN                            R7 10
+       70 SETLIST                          R6 R7 1 [1]
+       72 MOVE                             R4 R6
+       73 GETUPVAL                         R6 1
+       74 GETTABLEKS                       R6 R6 K20 ["AssetQualityService"]
+       76 NEWTABLE                         R8 0 1
+       78 MOVE                             R9 R2
+       79 SETLIST                          R8 R9 1 [1]
+       81 MOVE                             R9 R4
+       82 MOVE                             R10 R5
+       83 LOADK                            R11 K21 ["AssetQualityValidation"]
+       84 NAMECALL                         R6 R6 K22 ["ValidateForUploadAsync"]
+       86 CALL                             R6 5 1
+       87 GETTABLEKS                       R7 R6 K15 ["error"]
+       89 JUMPIFEQKNIL                     R7 ; [+2]
+       91 RETURN                           R6 1
+       92 DUPTABLE                         R7 K26 [{"assetResults", "measurements", "referenceMeshes"}]
+       93 NEWTABLE                         R8 0 0
+       95 SETTABLEKS                       R8 R7 K23 ["assetResults"]
+       97 NEWTABLE                         R8 0 0
+       99 SETTABLEKS                       R8 R7 K24 ["measurements"]
+      101 NEWTABLE                         R8 0 0
+      103 SETTABLEKS                       R8 R7 K25 ["referenceMeshes"]
+      105 GETTABLEKS                       R8 R6 K27 ["jobResults"]
+      107 LOADNIL                          R9
+      108 LOADNIL                          R10
+      109 FORGPREP                         R8
+      110 GETTABLEKS                       R13 R12 K23 ["assetResults"]
+      112 JUMPIF                           R13 ; [+2]
+      113 NEWTABLE                         R13 0 0
+      115 LOADNIL                          R14
+      116 LOADNIL                          R15
+      117 FORGPREP                         R13
+      118 GETTABLEKS                       R19 R7 K23 ["assetResults"]
+      120 FASTCALL2                        TABLE_INSERT R19 R17 ; [+4]
+      122 MOVE                             R20 R17
+      123 GETIMPORT                        R18 K30 [table.insert]
+      125 CALL                             R18 2 0
+      126 FORGLOOP                         R13 2 ; [-9]
+      128 GETTABLEKS                       R13 R12 K24 ["measurements"]
+      130 JUMPIF                           R13 ; [+2]
+      131 NEWTABLE                         R13 0 0
+      133 LOADNIL                          R14
+      134 LOADNIL                          R15
+      135 FORGPREP                         R13
+      136 GETTABLEKS                       R18 R7 K24 ["measurements"]
+      138 GETTABLEKS                       R20 R7 K24 ["measurements"]
+      140 GETTABLE                         R19 R20 R16
+      141 JUMPIF                           R19 ; [+2]
+      142 NEWTABLE                         R19 0 0
+      144 SETTABLE                         R19 R18 R16
+      145 MOVE                             R18 R17
+      146 LOADNIL                          R19
+      147 LOADNIL                          R20
+      148 FORGPREP                         R18
+      149 GETTABLEKS                       R24 R7 K24 ["measurements"]
+      151 GETTABLE                         R23 R24 R16
+      152 SETTABLE                         R22 R23 R21
+      153 FORGLOOP                         R18 2 ; [-5]
+      155 FORGLOOP                         R13 2 ; [-20]
+      157 GETTABLEKS                       R13 R12 K25 ["referenceMeshes"]
+      159 JUMPIF                           R13 ; [+2]
+      160 NEWTABLE                         R13 0 0
+      162 LOADNIL                          R14
+      163 LOADNIL                          R15
+      164 FORGPREP                         R13
+      165 GETTABLEKS                       R18 R7 K25 ["referenceMeshes"]
+      167 SETTABLE                         R17 R18 R16
+      168 FORGLOOP                         R13 2 ; [-4]
+      170 FORGLOOP                         R8 2 ; [-61]
+      172 RETURN                           R7 1
+
+PROTO_6:
         0 NEWTABLE                         R1 0 0
         2 JUMPIFNOT                        R0 ; [+12]
         3 LOADK                            R2 K0 ["Internal"]
@@ -253,7 +404,7 @@ PROTO_3:
        29 SETTABLEKS                       R1 R2 K10 ["options"]
        31 RETURN                           R2 1
 
-PROTO_4:
+PROTO_7:
         0 NEWTABLE                         R2 0 0
         2 NEWTABLE                         R3 0 0
         4 JUMPIFNOT                        R0 ; [+124]
@@ -347,7 +498,7 @@ PROTO_4:
       127 FORGLOOP                         R4 2 ; [-115]
       129 RETURN                           R2 2
 
-PROTO_5:
+PROTO_8:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["getEngineFeatureAssetQualityVisualizationShapes"]
         3 CALL                             R2 0 1
@@ -357,7 +508,7 @@ PROTO_5:
         7 LOADNIL                          R1
         8 RETURN                           R1 1
 
-PROTO_6:
+PROTO_9:
         0 GETIMPORT                        R0 K2 [Instance.new]
         2 LOADK                            R1 K3 ["SphereHandleAdornment"]
         3 CALL                             R0 1 1
@@ -383,7 +534,7 @@ PROTO_6:
        31 SETTABLEKS                       R1 R0 K12 ["Parent"]
        33 RETURN                           R0 0
 
-PROTO_7:
+PROTO_10:
         0 ORK                              R5 R4 K0 [{1, 1, 1}]
         1 MOVE                             R6 R1
         2 LOADNIL                          R7
@@ -443,7 +594,7 @@ PROTO_7:
        68 FORGLOOP                         R6 2 ; [-64]
        70 RETURN                           R0 0
 
-PROTO_8:
+PROTO_11:
         0 MOVE                             R5 R1
         1 LOADNIL                          R6
         2 LOADNIL                          R7
@@ -518,7 +669,7 @@ PROTO_8:
        85 FORGLOOP                         R5 2 ; [-82]
        87 RETURN                           R0 0
 
-PROTO_9:
+PROTO_12:
         0 JUMPIF                           R1 ; [+1]
         1 RETURN                           R0 0
         2 MOVE                             R5 R0
@@ -602,7 +753,7 @@ PROTO_9:
       115 FORGLOOP                         R5 2 ; [-110]
       117 RETURN                           R0 0
 
-PROTO_10:
+PROTO_13:
         0 GETUPVAL                         R5 0
         1 MOVE                             R6 R1
         2 MOVE                             R7 R2
@@ -612,7 +763,7 @@ PROTO_10:
         6 CALL                             R5 5 0
         7 RETURN                           R0 0
 
-PROTO_11:
+PROTO_14:
         0 GETUPVAL                         R5 0
         1 MOVE                             R6 R1
         2 MOVE                             R7 R2
@@ -622,7 +773,7 @@ PROTO_11:
         6 CALL                             R5 5 0
         7 RETURN                           R0 0
 
-PROTO_12:
+PROTO_15:
         0 GETUPVAL                         R5 0
         1 MOVE                             R6 R1
         2 MOVE                             R7 R2
@@ -632,7 +783,7 @@ PROTO_12:
         6 CALL                             R5 5 0
         7 RETURN                           R0 0
 
-PROTO_13:
+PROTO_16:
         0 JUMPIF                           R1 ; [+1]
         1 RETURN                           R0 0
         2 MOVE                             R6 R0
@@ -715,7 +866,7 @@ PROTO_13:
       107 FORGLOOP                         R6 2 ; [-102]
       109 RETURN                           R0 0
 
-PROTO_14:
+PROTO_17:
         0 GETUPVAL                         R5 0
         1 MOVE                             R6 R1
         2 MOVE                             R7 R2
@@ -725,7 +876,7 @@ PROTO_14:
         6 CALL                             R5 5 0
         7 RETURN                           R0 0
 
-PROTO_15:
+PROTO_18:
         0 GETUPVAL                         R5 0
         1 MOVE                             R6 R1
         2 MOVE                             R7 R2
@@ -735,7 +886,7 @@ PROTO_15:
         6 CALL                             R5 5 0
         7 RETURN                           R0 0
 
-PROTO_16:
+PROTO_19:
         0 GETUPVAL                         R5 0
         1 MOVE                             R6 R1
         2 MOVE                             R7 R2
@@ -745,7 +896,7 @@ PROTO_16:
         6 CALL                             R5 5 0
         7 RETURN                           R0 0
 
-PROTO_17:
+PROTO_20:
         0 GETUPVAL                         R5 0
         1 MOVE                             R6 R1
         2 MOVE                             R7 R2
@@ -756,7 +907,7 @@ PROTO_17:
         7 CALL                             R5 6 0
         8 RETURN                           R0 0
 
-PROTO_18:
+PROTO_21:
         0 JUMPIFNOT                        R0 ; [+3]
         1 GETTABLEKS                       R5 R0 K0 ["measurements"]
         3 JUMPIF                           R5 ; [+1]
@@ -1055,7 +1206,7 @@ PROTO_18:
       381 FORGLOOP                         R7 2 ; [-230]
       383 RETURN                           R0 0
 
-PROTO_19:
+PROTO_22:
         0 MOVE                             R3 R0
         1 LOADK                            R4 K0 ["_"]
         2 LOADK                            R5 K1 ["ShapeVolumes_"]
@@ -1063,7 +1214,7 @@ PROTO_19:
         4 CONCAT                           R2 R3 R6
         5 RETURN                           R2 1
 
-PROTO_20:
+PROTO_23:
         0 GETIMPORT                        R2 K2 [string.find]
         2 MOVE                             R3 R0
         3 LOADK                            R4 K3 ["ShapeVolumes_"]
@@ -1130,139 +1281,157 @@ MAIN:
        79 GETTABLEKS                       R8 R8 K17 ["Constants"]
        81 CALL                             R7 1 1
        82 GETTABLEKS                       R8 R7 K18 ["POINT_COLORS"]
-       84 NEWTABLE                         R9 8 0
-       86 DUPCLOSURE                       R10 K19 [PROTO_1]
-       87 CAPTURE                          VAL R3
-       88 CAPTURE                          VAL R2
-       89 DUPCLOSURE                       R11 K20 [PROTO_2]
-       90 CAPTURE                          VAL R10
-       91 CAPTURE                          VAL R3
-       92 SETTABLEKS                       R11 R9 K21 ["buildValidationInputs"]
-       94 DUPCLOSURE                       R11 K22 [PROTO_3]
-       95 CAPTURE                          VAL R1
-       96 SETTABLEKS                       R11 R9 K23 ["buildValidationSettings"]
-       98 DUPCLOSURE                       R11 K24 [PROTO_4]
-       99 SETTABLEKS                       R11 R9 K25 ["processValidationEntries"]
-      101 NEWTABLE                         R11 0 6
-      103 LOADK                            R12 K14 ["FaceWireframe"]
-      104 LOADK                            R13 K26 ["VertexIncidentEdges"]
-      105 LOADK                            R14 K15 ["VertexSphereMarkers"]
-      106 LOADK                            R15 K27 ["FaceColorHeatmap"]
-      107 LOADK                            R16 K28 ["DualMeshOverlay"]
-      108 LOADK                            R17 K16 ["ShapeVolumes"]
-      109 SETLIST                          R11 R12 6 [1]
-      111 NEWTABLE                         R12 8 0
-      113 NEWTABLE                         R13 1 0
-      115 LOADB                            R14 1
-      116 SETTABLEKS                       R14 R13 K15 ["VertexSphereMarkers"]
-      118 SETTABLEKS                       R13 R12 K29 ["Measure_Dynamic_Head"]
-      120 LOADNIL                          R13
-      121 SETTABLEKS                       R13 R12 K30 ["Measure_Cage_Distance_Head"]
-      123 NEWTABLE                         R13 1 0
-      125 LOADB                            R14 1
-      126 SETTABLEKS                       R14 R13 K15 ["VertexSphereMarkers"]
-      128 SETTABLEKS                       R13 R12 K31 ["Measure_Vertex_Similarity"]
-      130 NEWTABLE                         R13 1 0
-      132 LOADB                            R14 1
-      133 SETTABLEKS                       R14 R13 K15 ["VertexSphereMarkers"]
-      135 SETTABLEKS                       R13 R12 K32 ["Measure_Mesh_Manifold"]
-      137 NEWTABLE                         R13 1 0
-      139 LOADB                            R14 1
-      140 SETTABLEKS                       R14 R13 K28 ["DualMeshOverlay"]
-      142 SETTABLEKS                       R13 R12 K33 ["Measure_Triangle_Intersection"]
-      144 NEWTABLE                         R13 1 0
-      146 LOADB                            R14 1
-      147 SETTABLEKS                       R14 R13 K28 ["DualMeshOverlay"]
-      149 SETTABLEKS                       R13 R12 K34 ["Measure_Degen_Triangles"]
-      151 LOADNIL                          R13
-      152 SETTABLEKS                       R13 R12 K35 ["Measure_Mesh_Outside_OuterCage"]
-      154 NEWTABLE                         R13 0 0
-      156 MOVE                             R14 R12
-      157 LOADNIL                          R15
-      158 LOADNIL                          R16
-      159 FORGPREP                         R14
-      160 NEWTABLE                         R19 0 0
-      162 MOVE                             R20 R11
-      163 LOADNIL                          R21
-      164 LOADNIL                          R22
-      165 FORGPREP                         R20
-      166 JUMPIFNOT                        R18 ; [+2]
-      167 GETTABLE                         R25 R18 R24
-      168 JUMPIF                           R25 ; [+2]
-      169 LOADB                            R25 1
-      170 SETTABLE                         R25 R19 R24
-      171 FORGLOOP                         R20 2 ; [-6]
-      173 SETTABLE                         R19 R13 R17
-      174 FORGLOOP                         R14 2 ; [-15]
-      176 NEWTABLE                         R14 0 0
-      178 DUPCLOSURE                       R15 K36 [PROTO_5]
-      179 CAPTURE                          VAL R1
-      180 DUPCLOSURE                       R16 K37 [PROTO_7]
-      181 DUPTABLE                         R17 K41 [{"left_eye_landmark_positions", "right_eye_landmark_positions", "mouth_landmark_positions"}]
-      182 GETIMPORT                        R18 K44 [Color3.fromRGB]
-      184 LOADN                            R19 255
-      185 LOADN                            R20 64
-      186 LOADN                            R21 64
-      187 CALL                             R18 3 1
-      188 SETTABLEKS                       R18 R17 K38 ["left_eye_landmark_positions"]
-      190 GETIMPORT                        R18 K44 [Color3.fromRGB]
-      192 LOADN                            R19 64
-      193 LOADN                            R20 160
-      194 LOADN                            R21 255
-      195 CALL                             R18 3 1
-      196 SETTABLEKS                       R18 R17 K39 ["right_eye_landmark_positions"]
-      198 GETIMPORT                        R18 K44 [Color3.fromRGB]
-      200 LOADN                            R19 64
-      201 LOADN                            R20 200
-      202 LOADN                            R21 64
-      203 CALL                             R18 3 1
-      204 SETTABLEKS                       R18 R17 K40 ["mouth_landmark_positions"]
-      206 DUPCLOSURE                       R18 K45 [PROTO_8]
+       84 NEWTABLE                         R9 16 0
+       86 GETIMPORT                        R10 K20 [game]
+       88 LOADK                            R12 K21 ["AssetQualityService"]
+       89 NAMECALL                         R10 R10 K22 ["GetService"]
+       91 CALL                             R10 2 1
+       92 SETTABLEKS                       R10 R9 K21 ["AssetQualityService"]
+       94 DUPCLOSURE                       R10 K23 [PROTO_1]
+       95 CAPTURE                          VAL R3
+       96 CAPTURE                          VAL R2
+       97 DUPCLOSURE                       R11 K24 [PROTO_2]
+       98 CAPTURE                          VAL R10
+       99 CAPTURE                          VAL R3
+      100 SETTABLEKS                       R11 R9 K25 ["buildValidationInputs"]
+      102 DUPTABLE                         R11 K28 [{"Body", "DynamicHead"}]
+      103 GETIMPORT                        R12 K32 [Enum.BundleType.BodyParts]
+      105 SETTABLEKS                       R12 R11 K26 ["Body"]
+      107 GETIMPORT                        R12 K33 [Enum.BundleType.DynamicHead]
+      109 SETTABLEKS                       R12 R11 K27 ["DynamicHead"]
+      111 DUPCLOSURE                       R12 K34 [PROTO_3]
+      112 SETTABLEKS                       R12 R9 K35 ["isBodyBundleSelected"]
+      114 DUPCLOSURE                       R12 K36 [PROTO_4]
+      115 SETTABLEKS                       R12 R9 K37 ["isDynamicHeadSelected"]
+      117 DUPCLOSURE                       R12 K38 [PROTO_5]
+      118 CAPTURE                          VAL R11
+      119 CAPTURE                          VAL R9
+      120 SETTABLEKS                       R12 R9 K39 ["validateViaUploadUtil"]
+      122 DUPCLOSURE                       R12 K40 [PROTO_6]
+      123 CAPTURE                          VAL R1
+      124 SETTABLEKS                       R12 R9 K41 ["buildValidationSettings"]
+      126 DUPCLOSURE                       R12 K42 [PROTO_7]
+      127 SETTABLEKS                       R12 R9 K43 ["processValidationEntries"]
+      129 NEWTABLE                         R12 0 6
+      131 LOADK                            R13 K14 ["FaceWireframe"]
+      132 LOADK                            R14 K44 ["VertexIncidentEdges"]
+      133 LOADK                            R15 K15 ["VertexSphereMarkers"]
+      134 LOADK                            R16 K45 ["FaceColorHeatmap"]
+      135 LOADK                            R17 K46 ["DualMeshOverlay"]
+      136 LOADK                            R18 K16 ["ShapeVolumes"]
+      137 SETLIST                          R12 R13 6 [1]
+      139 NEWTABLE                         R13 8 0
+      141 NEWTABLE                         R14 1 0
+      143 LOADB                            R15 1
+      144 SETTABLEKS                       R15 R14 K15 ["VertexSphereMarkers"]
+      146 SETTABLEKS                       R14 R13 K47 ["Measure_Dynamic_Head"]
+      148 LOADNIL                          R14
+      149 SETTABLEKS                       R14 R13 K48 ["Measure_Cage_Distance_Head"]
+      151 NEWTABLE                         R14 1 0
+      153 LOADB                            R15 1
+      154 SETTABLEKS                       R15 R14 K15 ["VertexSphereMarkers"]
+      156 SETTABLEKS                       R14 R13 K49 ["Measure_Vertex_Similarity"]
+      158 NEWTABLE                         R14 1 0
+      160 LOADB                            R15 1
+      161 SETTABLEKS                       R15 R14 K15 ["VertexSphereMarkers"]
+      163 SETTABLEKS                       R14 R13 K50 ["Measure_Mesh_Manifold"]
+      165 NEWTABLE                         R14 1 0
+      167 LOADB                            R15 1
+      168 SETTABLEKS                       R15 R14 K46 ["DualMeshOverlay"]
+      170 SETTABLEKS                       R14 R13 K51 ["Measure_Triangle_Intersection"]
+      172 NEWTABLE                         R14 1 0
+      174 LOADB                            R15 1
+      175 SETTABLEKS                       R15 R14 K46 ["DualMeshOverlay"]
+      177 SETTABLEKS                       R14 R13 K52 ["Measure_Degen_Triangles"]
+      179 LOADNIL                          R14
+      180 SETTABLEKS                       R14 R13 K53 ["Measure_Mesh_Outside_OuterCage"]
+      182 NEWTABLE                         R14 0 0
+      184 MOVE                             R15 R13
+      185 LOADNIL                          R16
+      186 LOADNIL                          R17
+      187 FORGPREP                         R15
+      188 NEWTABLE                         R20 0 0
+      190 MOVE                             R21 R12
+      191 LOADNIL                          R22
+      192 LOADNIL                          R23
+      193 FORGPREP                         R21
+      194 JUMPIFNOT                        R19 ; [+2]
+      195 GETTABLE                         R26 R19 R25
+      196 JUMPIF                           R26 ; [+2]
+      197 LOADB                            R26 1
+      198 SETTABLE                         R26 R20 R25
+      199 FORGLOOP                         R21 2 ; [-6]
+      201 SETTABLE                         R20 R14 R18
+      202 FORGLOOP                         R15 2 ; [-15]
+      204 NEWTABLE                         R15 0 0
+      206 DUPCLOSURE                       R16 K54 [PROTO_8]
       207 CAPTURE                          VAL R1
-      208 CAPTURE                          VAL R17
-      209 CAPTURE                          VAL R16
-      210 CAPTURE                          VAL R7
-      211 SETTABLEKS                       R18 R14 K29 ["Measure_Dynamic_Head"]
-      213 DUPCLOSURE                       R18 K46 [PROTO_9]
-      214 CAPTURE                          VAL R4
-      215 CAPTURE                          VAL R5
-      216 DUPCLOSURE                       R19 K47 [PROTO_10]
-      217 CAPTURE                          VAL R18
-      218 SETTABLEKS                       R19 R14 K31 ["Measure_Vertex_Similarity"]
-      220 DUPCLOSURE                       R19 K48 [PROTO_11]
-      221 CAPTURE                          VAL R18
-      222 SETTABLEKS                       R19 R14 K32 ["Measure_Mesh_Manifold"]
-      224 DUPCLOSURE                       R19 K49 [PROTO_12]
-      225 CAPTURE                          VAL R18
-      226 SETTABLEKS                       R19 R14 K35 ["Measure_Mesh_Outside_OuterCage"]
-      228 DUPCLOSURE                       R19 K50 [PROTO_13]
-      229 CAPTURE                          VAL R4
-      230 DUPCLOSURE                       R20 K51 [PROTO_14]
-      231 CAPTURE                          VAL R19
-      232 SETTABLEKS                       R20 R14 K34 ["Measure_Degen_Triangles"]
-      234 DUPCLOSURE                       R20 K52 [PROTO_15]
-      235 CAPTURE                          VAL R19
-      236 SETTABLEKS                       R20 R14 K33 ["Measure_Triangle_Intersection"]
-      238 DUPCLOSURE                       R20 K53 [PROTO_16]
-      239 CAPTURE                          VAL R18
-      240 SETTABLEKS                       R20 R14 K54 ["Measure_Cage_Mesh_Distance"]
-      242 DUPCLOSURE                       R20 K55 [PROTO_17]
-      243 CAPTURE                          VAL R19
-      244 SETTABLEKS                       R20 R14 K56 ["Measure_Cage_Relevancy"]
-      246 DUPCLOSURE                       R20 K57 [PROTO_18]
-      247 CAPTURE                          VAL R14
-      248 CAPTURE                          VAL R4
-      249 CAPTURE                          VAL R5
-      250 CAPTURE                          VAL R8
-      251 CAPTURE                          VAL R16
-      252 CAPTURE                          VAL R7
-      253 CAPTURE                          VAL R1
-      254 CAPTURE                          VAL R6
-      255 CAPTURE                          VAL R9
-      256 SETTABLEKS                       R20 R9 K58 ["buildMeasurementVisualization"]
-      258 SETTABLEKS                       R13 R9 K59 ["MEASURE_VIS_EXCLUSIONS"]
-      260 DUPCLOSURE                       R20 K60 [PROTO_19]
-      261 SETTABLEKS                       R20 R9 K61 ["getShapeVolumesPartName"]
-      263 DUPCLOSURE                       R20 K62 [PROTO_20]
-      264 SETTABLEKS                       R20 R9 K63 ["isShapeVolumesPartForOtherMeasure"]
-      266 RETURN                           R9 1
+      208 DUPCLOSURE                       R17 K55 [PROTO_10]
+      209 DUPTABLE                         R18 K59 [{"left_eye_landmark_positions", "right_eye_landmark_positions", "mouth_landmark_positions"}]
+      210 GETIMPORT                        R19 K62 [Color3.fromRGB]
+      212 LOADN                            R20 255
+      213 LOADN                            R21 64
+      214 LOADN                            R22 64
+      215 CALL                             R19 3 1
+      216 SETTABLEKS                       R19 R18 K56 ["left_eye_landmark_positions"]
+      218 GETIMPORT                        R19 K62 [Color3.fromRGB]
+      220 LOADN                            R20 64
+      221 LOADN                            R21 160
+      222 LOADN                            R22 255
+      223 CALL                             R19 3 1
+      224 SETTABLEKS                       R19 R18 K57 ["right_eye_landmark_positions"]
+      226 GETIMPORT                        R19 K62 [Color3.fromRGB]
+      228 LOADN                            R20 64
+      229 LOADN                            R21 200
+      230 LOADN                            R22 64
+      231 CALL                             R19 3 1
+      232 SETTABLEKS                       R19 R18 K58 ["mouth_landmark_positions"]
+      234 DUPCLOSURE                       R19 K63 [PROTO_11]
+      235 CAPTURE                          VAL R1
+      236 CAPTURE                          VAL R18
+      237 CAPTURE                          VAL R17
+      238 CAPTURE                          VAL R7
+      239 SETTABLEKS                       R19 R15 K47 ["Measure_Dynamic_Head"]
+      241 DUPCLOSURE                       R19 K64 [PROTO_12]
+      242 CAPTURE                          VAL R4
+      243 CAPTURE                          VAL R5
+      244 DUPCLOSURE                       R20 K65 [PROTO_13]
+      245 CAPTURE                          VAL R19
+      246 SETTABLEKS                       R20 R15 K49 ["Measure_Vertex_Similarity"]
+      248 DUPCLOSURE                       R20 K66 [PROTO_14]
+      249 CAPTURE                          VAL R19
+      250 SETTABLEKS                       R20 R15 K50 ["Measure_Mesh_Manifold"]
+      252 DUPCLOSURE                       R20 K67 [PROTO_15]
+      253 CAPTURE                          VAL R19
+      254 SETTABLEKS                       R20 R15 K53 ["Measure_Mesh_Outside_OuterCage"]
+      256 DUPCLOSURE                       R20 K68 [PROTO_16]
+      257 CAPTURE                          VAL R4
+      258 DUPCLOSURE                       R21 K69 [PROTO_17]
+      259 CAPTURE                          VAL R20
+      260 SETTABLEKS                       R21 R15 K52 ["Measure_Degen_Triangles"]
+      262 DUPCLOSURE                       R21 K70 [PROTO_18]
+      263 CAPTURE                          VAL R20
+      264 SETTABLEKS                       R21 R15 K51 ["Measure_Triangle_Intersection"]
+      266 DUPCLOSURE                       R21 K71 [PROTO_19]
+      267 CAPTURE                          VAL R19
+      268 SETTABLEKS                       R21 R15 K72 ["Measure_Cage_Mesh_Distance"]
+      270 DUPCLOSURE                       R21 K73 [PROTO_20]
+      271 CAPTURE                          VAL R20
+      272 SETTABLEKS                       R21 R15 K74 ["Measure_Cage_Relevancy"]
+      274 DUPCLOSURE                       R21 K75 [PROTO_21]
+      275 CAPTURE                          VAL R15
+      276 CAPTURE                          VAL R4
+      277 CAPTURE                          VAL R5
+      278 CAPTURE                          VAL R8
+      279 CAPTURE                          VAL R17
+      280 CAPTURE                          VAL R7
+      281 CAPTURE                          VAL R1
+      282 CAPTURE                          VAL R6
+      283 CAPTURE                          VAL R9
+      284 SETTABLEKS                       R21 R9 K76 ["buildMeasurementVisualization"]
+      286 SETTABLEKS                       R14 R9 K77 ["MEASURE_VIS_EXCLUSIONS"]
+      288 DUPCLOSURE                       R21 K78 [PROTO_22]
+      289 SETTABLEKS                       R21 R9 K79 ["getShapeVolumesPartName"]
+      291 DUPCLOSURE                       R21 K80 [PROTO_23]
+      292 SETTABLEKS                       R21 R9 K81 ["isShapeVolumesPartForOtherMeasure"]
+      294 RETURN                           R9 1

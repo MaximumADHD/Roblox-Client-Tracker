@@ -1,19 +1,25 @@
 PROTO_0:
-        0 JUMPIFNOT                        R0 ; [+2]
-        1 GETUPVAL                         R1 0
-        2 JUMP                             ; [+1]
-        3 GETUPVAL                         R1 1
-        4 GETUPVAL                         R2 2
-        5 JUMPIFNOT                        R2 ; [+4]
-        6 GETUPVAL                         R2 2
-        7 MOVE                             R3 R1
-        8 CALL                             R2 1 0
-        9 RETURN                           R0 0
-       10 GETUPVAL                         R2 3
-       11 GETUPVAL                         R3 4
-       12 MOVE                             R4 R1
-       13 CALL                             R2 2 0
-       14 RETURN                           R0 0
+        0 GETUPVAL                         R1 0
+        1 JUMPIFNOT                        R1 ; [+5]
+        2 GETIMPORT                        R1 K1 [print]
+        4 LOADK                            R2 K2 ["[SystemMenu] Applying definitions; inside place:"]
+        5 MOVE                             R3 R0
+        6 CALL                             R1 2 0
+        7 JUMPIFNOT                        R0 ; [+2]
+        8 GETUPVAL                         R1 1
+        9 JUMP                             ; [+1]
+       10 GETUPVAL                         R1 2
+       11 GETUPVAL                         R2 3
+       12 JUMPIFNOT                        R2 ; [+4]
+       13 GETUPVAL                         R2 3
+       14 MOVE                             R3 R1
+       15 CALL                             R2 1 0
+       16 RETURN                           R0 0
+       17 GETUPVAL                         R2 4
+       18 GETUPVAL                         R3 5
+       19 MOVE                             R4 R1
+       20 CALL                             R2 2 0
+       21 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R0 0
@@ -38,173 +44,237 @@ PROTO_3:
 
 PROTO_4:
         0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R1 1
-        2 JUMPIFNOT                        R1 ; [+4]
-        3 GETUPVAL                         R1 1
-        4 MOVE                             R2 R0
-        5 CALL                             R1 1 0
-        6 RETURN                           R0 0
-        7 GETUPVAL                         R1 2
-        8 GETUPVAL                         R2 3
-        9 MOVE                             R3 R0
-       10 CALL                             R1 2 0
-       11 RETURN                           R0 0
+        1 JUMPIFNOT                        R0 ; [+5]
+        2 GETIMPORT                        R0 K1 [print]
+        4 LOADK                            R1 K2 ["[SystemMenu] Applying definitions; inside place:"]
+        5 LOADB                            R2 1
+        6 CALL                             R0 2 0
+        7 GETUPVAL                         R0 1
+        8 GETUPVAL                         R1 2
+        9 JUMPIFNOT                        R1 ; [+4]
+       10 GETUPVAL                         R1 2
+       11 MOVE                             R2 R0
+       12 CALL                             R1 1 0
+       13 RETURN                           R0 0
+       14 GETUPVAL                         R1 3
+       15 GETUPVAL                         R2 4
+       16 MOVE                             R3 R0
+       17 CALL                             R1 2 0
+       18 RETURN                           R0 0
 
 PROTO_5:
         0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R1 1
-        2 JUMPIFNOT                        R1 ; [+4]
-        3 GETUPVAL                         R1 1
-        4 MOVE                             R2 R0
-        5 CALL                             R1 1 0
-        6 RETURN                           R0 0
-        7 GETUPVAL                         R1 2
-        8 GETUPVAL                         R2 3
-        9 MOVE                             R3 R0
-       10 CALL                             R1 2 0
-       11 RETURN                           R0 0
+        1 JUMPIFNOT                        R0 ; [+5]
+        2 GETIMPORT                        R0 K1 [print]
+        4 LOADK                            R1 K2 ["[SystemMenu] Applying definitions; inside place:"]
+        5 LOADB                            R2 0
+        6 CALL                             R0 2 0
+        7 GETUPVAL                         R0 1
+        8 GETUPVAL                         R1 2
+        9 JUMPIFNOT                        R1 ; [+4]
+       10 GETUPVAL                         R1 2
+       11 MOVE                             R2 R0
+       12 CALL                             R1 1 0
+       13 RETURN                           R0 0
+       14 GETUPVAL                         R1 3
+       15 GETUPVAL                         R2 4
+       16 MOVE                             R3 R0
+       17 CALL                             R1 2 0
+       18 RETURN                           R0 0
 
 PROTO_6:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
-        2 JUMPIFNOT                        R0 ; [+2]
-        3 GETUPVAL                         R1 1
-        4 JUMP                             ; [+1]
-        5 GETUPVAL                         R1 2
-        6 GETUPVAL                         R2 3
-        7 JUMPIFNOT                        R2 ; [+4]
-        8 GETUPVAL                         R2 3
-        9 MOVE                             R3 R1
-       10 CALL                             R2 1 0
-       11 RETURN                           R0 0
-       12 GETUPVAL                         R2 4
-       13 GETUPVAL                         R3 5
-       14 MOVE                             R4 R1
-       15 CALL                             R2 2 0
-       16 RETURN                           R0 0
+        2 GETUPVAL                         R1 1
+        3 JUMPIFNOT                        R1 ; [+5]
+        4 GETIMPORT                        R1 K1 [print]
+        6 LOADK                            R2 K2 ["[SystemMenu] Applying definitions; inside place:"]
+        7 MOVE                             R3 R0
+        8 CALL                             R1 2 0
+        9 JUMPIFNOT                        R0 ; [+2]
+       10 GETUPVAL                         R1 2
+       11 JUMP                             ; [+1]
+       12 GETUPVAL                         R1 3
+       13 GETUPVAL                         R2 4
+       14 JUMPIFNOT                        R2 ; [+4]
+       15 GETUPVAL                         R2 4
+       16 MOVE                             R3 R1
+       17 CALL                             R2 1 0
+       18 RETURN                           R0 0
+       19 GETUPVAL                         R2 5
+       20 GETUPVAL                         R3 6
+       21 MOVE                             R4 R1
+       22 CALL                             R2 2 0
+       23 RETURN                           R0 0
 
 PROTO_7:
         0 GETUPVAL                         R0 0
-        1 JUMPIFNOT                        R0 ; [+1]
-        2 RETURN                           R0 0
-        3 NEWCLOSURE                       R1 P0
-        4 CAPTURE                          UPVAL U1
-        5 FASTPCALL                        pcall 1 ; [+2]
-        6 GETIMPORT                        R0 K1 [pcall]
-        8 CALL                             R0 1 2
-        9 JUMPIF                           R0 ; [+6]
-       10 GETIMPORT                        R2 K4 [task.defer]
-       12 NEWCLOSURE                       R3 P1
-       13 CAPTURE                          UPVAL U2
-       14 CALL                             R2 1 0
-       15 RETURN                           R0 0
-       16 GETUPVAL                         R2 3
-       17 JUMPIF                           R2 ; [+2]
-       18 NEWCLOSURE                       R2 P2
-       19 CAPTURE                          VAL R1
-       20 MOVE                             R3 R2
-       21 CALL                             R3 0 1
-       22 JUMPIFNOT                        R3 ; [+2]
-       23 GETUPVAL                         R4 4
-       24 JUMP                             ; [+1]
-       25 GETUPVAL                         R4 5
-       26 GETUPVAL                         R5 6
-       27 JUMPIFNOT                        R5 ; [+4]
-       28 GETUPVAL                         R5 6
-       29 MOVE                             R6 R4
-       30 CALL                             R5 1 0
-       31 JUMP                             ; [+4]
-       32 GETUPVAL                         R5 7
-       33 GETUPVAL                         R6 1
-       34 MOVE                             R7 R4
-       35 CALL                             R5 2 0
-       36 GETTABLEKS                       R3 R1 K5 ["PlaceDocPanelShown"]
-       38 NEWCLOSURE                       R5 P3
-       39 CAPTURE                          UPVAL U4
-       40 CAPTURE                          UPVAL U6
-       41 CAPTURE                          UPVAL U7
-       42 CAPTURE                          UPVAL U1
-       43 NAMECALL                         R3 R3 K6 ["Connect"]
-       45 CALL                             R3 2 1
-       46 SETUPVAL                         R3 8
-       47 GETTABLEKS                       R3 R1 K7 ["PlaceDocPanelClosed"]
-       49 NEWCLOSURE                       R5 P4
-       50 CAPTURE                          UPVAL U5
-       51 CAPTURE                          UPVAL U6
-       52 CAPTURE                          UPVAL U7
-       53 CAPTURE                          UPVAL U1
-       54 NAMECALL                         R3 R3 K6 ["Connect"]
-       56 CALL                             R3 2 1
-       57 SETUPVAL                         R3 9
-       58 GETUPVAL                         R3 11
-       59 LOADK                            R5 K8 ["StudioLocaleId"]
-       60 NAMECALL                         R3 R3 K9 ["GetPropertyChangedSignal"]
-       62 CALL                             R3 2 1
-       63 NEWCLOSURE                       R5 P5
-       64 CAPTURE                          VAL R2
-       65 CAPTURE                          UPVAL U4
-       66 CAPTURE                          UPVAL U5
-       67 CAPTURE                          UPVAL U6
-       68 CAPTURE                          UPVAL U7
-       69 CAPTURE                          UPVAL U1
-       70 NAMECALL                         R3 R3 K6 ["Connect"]
-       72 CALL                             R3 2 1
-       73 SETUPVAL                         R3 10
-       74 RETURN                           R0 0
+        1 JUMPIFNOT                        R0 ; [+4]
+        2 GETIMPORT                        R0 K1 [print]
+        4 LOADK                            R1 K2 ["[SystemMenu] Initializing menu definitions"]
+        5 CALL                             R0 1 0
+        6 GETUPVAL                         R0 1
+        7 JUMPIFNOT                        R0 ; [+7]
+        8 GETUPVAL                         R0 0
+        9 JUMPIFNOT                        R0 ; [+4]
+       10 GETIMPORT                        R0 K1 [print]
+       12 LOADK                            R1 K3 ["[SystemMenu] Initialization skipped: plugin unloaded"]
+       13 CALL                             R0 1 0
+       14 RETURN                           R0 0
+       15 NEWCLOSURE                       R1 P0
+       16 CAPTURE                          UPVAL U2
+       17 FASTPCALL                        pcall 1 ; [+2]
+       18 GETIMPORT                        R0 K5 [pcall]
+       20 CALL                             R0 1 2
+       21 JUMPIF                           R0 ; [+13]
+       22 GETUPVAL                         R2 0
+       23 JUMPIFNOT                        R2 ; [+5]
+       24 GETIMPORT                        R2 K1 [print]
+       26 LOADK                            R3 K6 ["[SystemMenu] PlaceManager unavailable; retrying in one second:"]
+       27 MOVE                             R4 R1
+       28 CALL                             R2 2 0
+       29 GETIMPORT                        R2 K9 [task.defer]
+       31 NEWCLOSURE                       R3 P1
+       32 CAPTURE                          UPVAL U3
+       33 CALL                             R2 1 0
+       34 RETURN                           R0 0
+       35 GETUPVAL                         R2 0
+       36 JUMPIFNOT                        R2 ; [+4]
+       37 GETIMPORT                        R2 K1 [print]
+       39 LOADK                            R3 K10 ["[SystemMenu] PlaceManager acquired"]
+       40 CALL                             R2 1 0
+       41 GETUPVAL                         R2 4
+       42 JUMPIF                           R2 ; [+2]
+       43 NEWCLOSURE                       R2 P2
+       44 CAPTURE                          VAL R1
+       45 MOVE                             R3 R2
+       46 CALL                             R3 0 1
+       47 GETUPVAL                         R4 0
+       48 JUMPIFNOT                        R4 ; [+5]
+       49 GETIMPORT                        R4 K1 [print]
+       51 LOADK                            R5 K11 ["[SystemMenu] Applying definitions; inside place:"]
+       52 MOVE                             R6 R3
+       53 CALL                             R4 2 0
+       54 JUMPIFNOT                        R3 ; [+2]
+       55 GETUPVAL                         R4 5
+       56 JUMP                             ; [+1]
+       57 GETUPVAL                         R4 6
+       58 GETUPVAL                         R5 7
+       59 JUMPIFNOT                        R5 ; [+4]
+       60 GETUPVAL                         R5 7
+       61 MOVE                             R6 R4
+       62 CALL                             R5 1 0
+       63 JUMP                             ; [+4]
+       64 GETUPVAL                         R5 8
+       65 GETUPVAL                         R6 2
+       66 MOVE                             R7 R4
+       67 CALL                             R5 2 0
+       68 GETTABLEKS                       R3 R1 K12 ["PlaceDocPanelShown"]
+       70 NEWCLOSURE                       R5 P3
+       71 CAPTURE                          UPVAL U0
+       72 CAPTURE                          UPVAL U5
+       73 CAPTURE                          UPVAL U7
+       74 CAPTURE                          UPVAL U8
+       75 CAPTURE                          UPVAL U2
+       76 NAMECALL                         R3 R3 K13 ["Connect"]
+       78 CALL                             R3 2 1
+       79 SETUPVAL                         R3 9
+       80 GETTABLEKS                       R3 R1 K14 ["PlaceDocPanelClosed"]
+       82 NEWCLOSURE                       R5 P4
+       83 CAPTURE                          UPVAL U0
+       84 CAPTURE                          UPVAL U6
+       85 CAPTURE                          UPVAL U7
+       86 CAPTURE                          UPVAL U8
+       87 CAPTURE                          UPVAL U2
+       88 NAMECALL                         R3 R3 K13 ["Connect"]
+       90 CALL                             R3 2 1
+       91 SETUPVAL                         R3 10
+       92 GETUPVAL                         R3 12
+       93 LOADK                            R5 K15 ["StudioLocaleId"]
+       94 NAMECALL                         R3 R3 K16 ["GetPropertyChangedSignal"]
+       96 CALL                             R3 2 1
+       97 NEWCLOSURE                       R5 P5
+       98 CAPTURE                          VAL R2
+       99 CAPTURE                          UPVAL U0
+      100 CAPTURE                          UPVAL U5
+      101 CAPTURE                          UPVAL U6
+      102 CAPTURE                          UPVAL U7
+      103 CAPTURE                          UPVAL U8
+      104 CAPTURE                          UPVAL U2
+      105 NAMECALL                         R3 R3 K13 ["Connect"]
+      107 CALL                             R3 2 1
+      108 SETUPVAL                         R3 11
+      109 GETUPVAL                         R3 0
+      110 JUMPIFNOT                        R3 ; [+4]
+      111 GETIMPORT                        R3 K1 [print]
+      113 LOADK                            R4 K17 ["[SystemMenu] Definitions initialized and event listeners connected"]
+      114 CALL                             R3 1 0
+      115 RETURN                           R0 0
 
 PROTO_8:
-        0 LOADB                            R0 1
-        1 SETUPVAL                         R0 0
-        2 GETUPVAL                         R0 1
-        3 JUMPIFNOT                        R0 ; [+4]
-        4 GETUPVAL                         R0 1
-        5 NAMECALL                         R0 R0 K0 ["Disconnect"]
-        7 CALL                             R0 1 0
+        0 GETUPVAL                         R0 0
+        1 JUMPIFNOT                        R0 ; [+4]
+        2 GETIMPORT                        R0 K1 [print]
+        4 LOADK                            R1 K2 ["[SystemMenu] Disconnecting event listeners"]
+        5 CALL                             R0 1 0
+        6 LOADB                            R0 1
+        7 SETUPVAL                         R0 1
         8 GETUPVAL                         R0 2
         9 JUMPIFNOT                        R0 ; [+4]
        10 GETUPVAL                         R0 2
-       11 NAMECALL                         R0 R0 K0 ["Disconnect"]
+       11 NAMECALL                         R0 R0 K3 ["Disconnect"]
        13 CALL                             R0 1 0
        14 GETUPVAL                         R0 3
        15 JUMPIFNOT                        R0 ; [+4]
        16 GETUPVAL                         R0 3
-       17 NAMECALL                         R0 R0 K0 ["Disconnect"]
+       17 NAMECALL                         R0 R0 K3 ["Disconnect"]
        19 CALL                             R0 1 0
-       20 RETURN                           R0 0
+       20 GETUPVAL                         R0 4
+       21 JUMPIFNOT                        R0 ; [+4]
+       22 GETUPVAL                         R0 4
+       23 NAMECALL                         R0 R0 K3 ["Disconnect"]
+       25 CALL                             R0 1 0
+       26 RETURN                           R0 0
 
 PROTO_9:
-        0 NEWCLOSURE                       R3 P0
-        1 CAPTURE                          UPVAL U0
-        2 CAPTURE                          UPVAL U1
-        3 CAPTURE                          VAL R1
-        4 CAPTURE                          UPVAL U2
-        5 CAPTURE                          VAL R0
-        6 LOADB                            R4 0
-        7 LOADNIL                          R5
-        8 LOADNIL                          R6
-        9 LOADNIL                          R7
-       10 NEWCLOSURE                       R8 P1
-       11 CAPTURE                          REF R4
-       12 CAPTURE                          VAL R0
-       13 CAPTURE                          VAL R8
-       14 CAPTURE                          VAL R2
-       15 CAPTURE                          UPVAL U0
-       16 CAPTURE                          UPVAL U1
-       17 CAPTURE                          VAL R1
-       18 CAPTURE                          UPVAL U2
-       19 CAPTURE                          REF R5
-       20 CAPTURE                          REF R6
-       21 CAPTURE                          REF R7
-       22 CAPTURE                          UPVAL U3
-       23 MOVE                             R9 R8
-       24 CALL                             R9 0 0
-       25 NEWCLOSURE                       R9 P2
-       26 CAPTURE                          REF R4
-       27 CAPTURE                          REF R5
-       28 CAPTURE                          REF R6
-       29 CAPTURE                          REF R7
-       30 CLOSEUPVALS                      R4
-       31 RETURN                           R9 1
+        0 GETUPVAL                         R3 0
+        1 GETTABLEKS                       R3 R3 K0 ["getFFlagEnableSystemMenuDebugLogging"]
+        3 CALL                             R3 0 1
+        4 NEWCLOSURE                       R4 P0
+        5 CAPTURE                          VAL R3
+        6 CAPTURE                          UPVAL U1
+        7 CAPTURE                          UPVAL U2
+        8 CAPTURE                          VAL R1
+        9 CAPTURE                          UPVAL U3
+       10 CAPTURE                          VAL R0
+       11 LOADB                            R5 0
+       12 LOADNIL                          R6
+       13 LOADNIL                          R7
+       14 LOADNIL                          R8
+       15 NEWCLOSURE                       R9 P1
+       16 CAPTURE                          VAL R3
+       17 CAPTURE                          REF R5
+       18 CAPTURE                          VAL R0
+       19 CAPTURE                          VAL R9
+       20 CAPTURE                          VAL R2
+       21 CAPTURE                          UPVAL U1
+       22 CAPTURE                          UPVAL U2
+       23 CAPTURE                          VAL R1
+       24 CAPTURE                          UPVAL U3
+       25 CAPTURE                          REF R6
+       26 CAPTURE                          REF R7
+       27 CAPTURE                          REF R8
+       28 CAPTURE                          UPVAL U4
+       29 MOVE                             R10 R9
+       30 CALL                             R10 0 0
+       31 NEWCLOSURE                       R10 P2
+       32 CAPTURE                          VAL R3
+       33 CAPTURE                          REF R5
+       34 CAPTURE                          REF R6
+       35 CAPTURE                          REF R7
+       36 CAPTURE                          REF R8
+       37 CLOSEUPVALS                      R5
+       38 RETURN                           R10 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -217,85 +287,88 @@ MAIN:
        10 NAMECALL                         R1 R1 K7 ["GetService"]
        12 CALL                             R1 2 1
        13 GETIMPORT                        R2 K9 [require]
-       15 GETTABLEKS                       R3 R0 K10 ["Src"]
-       17 GETTABLEKS                       R3 R3 K11 ["applySystemMenuDefinitions"]
-       19 CALL                             R2 1 1
-       20 GETIMPORT                        R3 K9 [require]
-       22 GETTABLEKS                       R4 R0 K10 ["Src"]
-       24 GETTABLEKS                       R4 R4 K12 ["Types"]
-       26 CALL                             R3 1 1
-       27 GETTABLEKS                       R4 R0 K10 ["Src"]
-       29 GETTABLEKS                       R4 R4 K13 ["Resources"]
-       31 GETTABLEKS                       R4 R4 K14 ["ControlDefinitions"]
-       33 GETTABLEKS                       R4 R4 K15 ["SystemMenuControls"]
-       35 GETTABLEKS                       R5 R4 K16 ["StartPage"]
-       37 NEWTABLE                         R6 0 8
-       39 DUPTABLE                         R7 K22 [{["Id"] = "AppMenu", ["TitleKey"] = "Studio.SystemMenu.Title.AppMenu", ["Items"]}]
-       40 GETIMPORT                        R8 K9 [require]
-       42 GETTABLEKS                       R9 R4 K18 ["AppMenu"]
-       44 CALL                             R8 1 1
-       45 SETTABLEKS                       R8 R7 K21 ["Items"]
-       47 DUPTABLE                         R8 K25 [{["Id"] = "File", ["TitleKey"] = "Studio.Common.Action.File", ["Items"]}]
-       48 GETIMPORT                        R9 K9 [require]
-       50 GETTABLEKS                       R10 R4 K26 ["FileMenu"]
-       52 CALL                             R9 1 1
-       53 SETTABLEKS                       R9 R8 K21 ["Items"]
-       55 DUPTABLE                         R9 K29 [{["Id"] = "Edit", ["TitleKey"] = "Studio.SystemMenu.Title.Edit", ["Items"]}]
-       56 GETIMPORT                        R10 K9 [require]
-       58 GETTABLEKS                       R11 R4 K30 ["EditMenu"]
-       60 CALL                             R10 1 1
-       61 SETTABLEKS                       R10 R9 K21 ["Items"]
-       63 DUPTABLE                         R10 K33 [{["Id"] = "View", ["TitleKey"] = "Studio.SystemMenu.Title.View", ["Items"]}]
-       64 GETIMPORT                        R11 K9 [require]
-       66 GETTABLEKS                       R12 R4 K34 ["ViewMenu"]
-       68 CALL                             R11 1 1
-       69 SETTABLEKS                       R11 R10 K21 ["Items"]
-       71 DUPTABLE                         R11 K37 [{["Id"] = "Plugins", ["TitleKey"] = "Studio.SystemMenu.Title.Plugins", ["Items"]}]
-       72 GETIMPORT                        R12 K9 [require]
-       74 GETTABLEKS                       R13 R4 K38 ["PluginsMenu"]
-       76 CALL                             R12 1 1
-       77 SETTABLEKS                       R12 R11 K21 ["Items"]
-       79 DUPTABLE                         R12 K41 [{["Id"] = "Test", ["TitleKey"] = "Studio.SystemMenu.Title.Test", ["Items"]}]
-       80 GETIMPORT                        R13 K9 [require]
-       82 GETTABLEKS                       R14 R4 K42 ["TestMenu"]
-       84 CALL                             R13 1 1
-       85 SETTABLEKS                       R13 R12 K21 ["Items"]
-       87 DUPTABLE                         R13 K45 [{["Id"] = "Window", ["TitleKey"] = "Studio.SystemMenu.Title.Window", ["Items"]}]
-       88 GETIMPORT                        R14 K9 [require]
-       90 GETTABLEKS                       R15 R4 K46 ["WindowMenu"]
-       92 CALL                             R14 1 1
-       93 SETTABLEKS                       R14 R13 K21 ["Items"]
-       95 DUPTABLE                         R14 K49 [{["Id"] = "Help", ["TitleKey"] = "Studio.Common.Action.Help", ["Items"]}]
-       96 GETIMPORT                        R15 K9 [require]
-       98 GETTABLEKS                       R16 R4 K50 ["HelpMenu"]
-      100 CALL                             R15 1 1
-      101 SETTABLEKS                       R15 R14 K21 ["Items"]
-      103 SETLIST                          R6 R7 8 [1]
-      105 NEWTABLE                         R7 0 4
-      107 DUPTABLE                         R8 K22 [{["Id"] = "AppMenu", ["TitleKey"] = "Studio.SystemMenu.Title.AppMenu", ["Items"]}]
-      108 GETIMPORT                        R9 K9 [require]
-      110 GETTABLEKS                       R10 R4 K18 ["AppMenu"]
-      112 CALL                             R9 1 1
-      113 SETTABLEKS                       R9 R8 K21 ["Items"]
-      115 DUPTABLE                         R9 K25 [{["Id"] = "File", ["TitleKey"] = "Studio.Common.Action.File", ["Items"]}]
-      116 GETIMPORT                        R10 K9 [require]
-      118 GETTABLEKS                       R11 R5 K26 ["FileMenu"]
-      120 CALL                             R10 1 1
-      121 SETTABLEKS                       R10 R9 K21 ["Items"]
-      123 DUPTABLE                         R10 K37 [{["Id"] = "Plugins", ["TitleKey"] = "Studio.SystemMenu.Title.Plugins", ["Items"]}]
-      124 GETIMPORT                        R11 K9 [require]
-      126 GETTABLEKS                       R12 R5 K38 ["PluginsMenu"]
-      128 CALL                             R11 1 1
-      129 SETTABLEKS                       R11 R10 K21 ["Items"]
-      131 DUPTABLE                         R11 K49 [{["Id"] = "Help", ["TitleKey"] = "Studio.Common.Action.Help", ["Items"]}]
-      132 GETIMPORT                        R12 K9 [require]
-      134 GETTABLEKS                       R13 R5 K50 ["HelpMenu"]
-      136 CALL                             R12 1 1
-      137 SETTABLEKS                       R12 R11 K21 ["Items"]
-      139 SETLIST                          R7 R8 4 [1]
-      141 DUPCLOSURE                       R8 K51 [PROTO_9]
-      142 CAPTURE                          VAL R6
-      143 CAPTURE                          VAL R7
-      144 CAPTURE                          VAL R2
-      145 CAPTURE                          VAL R1
-      146 RETURN                           R8 1
+       15 GETTABLEKS                       R3 R0 K10 ["Bin"]
+       17 GETTABLEKS                       R3 R3 K11 ["Common"]
+       19 GETTABLEKS                       R3 R3 K12 ["defineLuaFlags"]
+       21 CALL                             R2 1 1
+       22 GETIMPORT                        R3 K9 [require]
+       24 GETTABLEKS                       R4 R0 K13 ["Src"]
+       26 GETTABLEKS                       R4 R4 K14 ["applySystemMenuDefinitions"]
+       28 CALL                             R3 1 1
+       29 GETIMPORT                        R4 K9 [require]
+       31 GETTABLEKS                       R5 R0 K13 ["Src"]
+       33 GETTABLEKS                       R5 R5 K15 ["Types"]
+       35 CALL                             R4 1 1
+       36 GETTABLEKS                       R5 R0 K13 ["Src"]
+       38 GETTABLEKS                       R5 R5 K16 ["Resources"]
+       40 GETTABLEKS                       R5 R5 K17 ["ControlDefinitions"]
+       42 GETTABLEKS                       R5 R5 K18 ["SystemMenuControls"]
+       44 GETTABLEKS                       R6 R5 K19 ["StartPage"]
+       46 GETIMPORT                        R7 K9 [require]
+       48 GETTABLEKS                       R8 R5 K20 ["AppMenu"]
+       50 CALL                             R7 1 1
+       51 GETIMPORT                        R8 K9 [require]
+       53 GETTABLEKS                       R9 R5 K21 ["FileMenu"]
+       55 CALL                             R8 1 1
+       56 GETIMPORT                        R9 K9 [require]
+       58 GETTABLEKS                       R10 R5 K22 ["EditMenu"]
+       60 CALL                             R9 1 1
+       61 GETIMPORT                        R10 K9 [require]
+       63 GETTABLEKS                       R11 R5 K23 ["ViewMenu"]
+       65 CALL                             R10 1 1
+       66 GETIMPORT                        R11 K9 [require]
+       68 GETTABLEKS                       R12 R5 K24 ["PluginsMenu"]
+       70 CALL                             R11 1 1
+       71 GETIMPORT                        R12 K9 [require]
+       73 GETTABLEKS                       R13 R5 K25 ["TestMenu"]
+       75 CALL                             R12 1 1
+       76 GETIMPORT                        R13 K9 [require]
+       78 GETTABLEKS                       R14 R5 K26 ["WindowMenu"]
+       80 CALL                             R13 1 1
+       81 GETIMPORT                        R14 K9 [require]
+       83 GETTABLEKS                       R15 R5 K27 ["HelpMenu"]
+       85 CALL                             R14 1 1
+       86 GETIMPORT                        R15 K9 [require]
+       88 GETTABLEKS                       R16 R6 K21 ["FileMenu"]
+       90 CALL                             R15 1 1
+       91 GETIMPORT                        R16 K9 [require]
+       93 GETTABLEKS                       R17 R6 K24 ["PluginsMenu"]
+       95 CALL                             R16 1 1
+       96 GETIMPORT                        R17 K9 [require]
+       98 GETTABLEKS                       R18 R6 K27 ["HelpMenu"]
+      100 CALL                             R17 1 1
+      101 NEWTABLE                         R18 0 8
+      103 DUPTABLE                         R19 K32 [{["Id"] = "AppMenu", ["TitleKey"] = "Studio.SystemMenu.Title.AppMenu", ["Items"]}]
+      104 SETTABLEKS                       R7 R19 K31 ["Items"]
+      106 DUPTABLE                         R20 K35 [{["Id"] = "File", ["TitleKey"] = "Studio.Common.Action.File", ["Items"]}]
+      107 SETTABLEKS                       R8 R20 K31 ["Items"]
+      109 DUPTABLE                         R21 K38 [{["Id"] = "Edit", ["TitleKey"] = "Studio.SystemMenu.Title.Edit", ["Items"]}]
+      110 SETTABLEKS                       R9 R21 K31 ["Items"]
+      112 DUPTABLE                         R22 K41 [{["Id"] = "View", ["TitleKey"] = "Studio.SystemMenu.Title.View", ["Items"]}]
+      113 SETTABLEKS                       R10 R22 K31 ["Items"]
+      115 DUPTABLE                         R23 K44 [{["Id"] = "Plugins", ["TitleKey"] = "Studio.SystemMenu.Title.Plugins", ["Items"]}]
+      116 SETTABLEKS                       R11 R23 K31 ["Items"]
+      118 DUPTABLE                         R24 K47 [{["Id"] = "Test", ["TitleKey"] = "Studio.SystemMenu.Title.Test", ["Items"]}]
+      119 SETTABLEKS                       R12 R24 K31 ["Items"]
+      121 DUPTABLE                         R25 K50 [{["Id"] = "Window", ["TitleKey"] = "Studio.SystemMenu.Title.Window", ["Items"]}]
+      122 SETTABLEKS                       R13 R25 K31 ["Items"]
+      124 DUPTABLE                         R26 K53 [{["Id"] = "Help", ["TitleKey"] = "Studio.Common.Action.Help", ["Items"]}]
+      125 SETTABLEKS                       R14 R26 K31 ["Items"]
+      127 SETLIST                          R18 R19 8 [1]
+      129 NEWTABLE                         R19 0 4
+      131 DUPTABLE                         R20 K32 [{["Id"] = "AppMenu", ["TitleKey"] = "Studio.SystemMenu.Title.AppMenu", ["Items"]}]
+      132 SETTABLEKS                       R7 R20 K31 ["Items"]
+      134 DUPTABLE                         R21 K35 [{["Id"] = "File", ["TitleKey"] = "Studio.Common.Action.File", ["Items"]}]
+      135 SETTABLEKS                       R15 R21 K31 ["Items"]
+      137 DUPTABLE                         R22 K44 [{["Id"] = "Plugins", ["TitleKey"] = "Studio.SystemMenu.Title.Plugins", ["Items"]}]
+      138 SETTABLEKS                       R16 R22 K31 ["Items"]
+      140 DUPTABLE                         R23 K53 [{["Id"] = "Help", ["TitleKey"] = "Studio.Common.Action.Help", ["Items"]}]
+      141 SETTABLEKS                       R17 R23 K31 ["Items"]
+      143 SETLIST                          R19 R20 4 [1]
+      145 DUPCLOSURE                       R20 K54 [PROTO_9]
+      146 CAPTURE                          VAL R2
+      147 CAPTURE                          VAL R18
+      148 CAPTURE                          VAL R19
+      149 CAPTURE                          VAL R3
+      150 CAPTURE                          VAL R1
+      151 RETURN                           R20 1

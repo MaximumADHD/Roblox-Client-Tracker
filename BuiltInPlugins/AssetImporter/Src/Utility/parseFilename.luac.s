@@ -48,25 +48,42 @@ PROTO_0:
        53 GETTABLEKS                       R6 R6 K6 ["FileType"]
        55 GETTABLEKS                       R6 R6 K8 ["AnimatedImage"]
        57 RETURN                           R5 2
-       58 GETUPVAL                         R5 7
-       59 LOADNIL                          R6
-       60 LOADNIL                          R7
-       61 FORGPREP                         R5
-       62 GETUPVAL                         R10 2
-       63 GETTABLEKS                       R10 R10 K5 ["includes"]
-       65 MOVE                             R11 R9
-       66 MOVE                             R12 R4
-       67 CALL                             R10 2 1
-       68 JUMPIFNOT                        R10 ; [+3]
-       69 MOVE                             R10 R2
-       70 MOVE                             R11 R8
-       71 RETURN                           R10 2
-       72 FORGLOOP                         R5 2 ; [-11]
-       74 MOVE                             R5 R2
-       75 GETUPVAL                         R6 4
-       76 GETTABLEKS                       R6 R6 K6 ["FileType"]
-       78 GETTABLEKS                       R6 R6 K9 ["None"]
-       80 RETURN                           R5 2
+       58 GETUPVAL                         R5 5
+       59 CALL                             R5 0 1
+       60 JUMPIFNOT                        R5 ; [+17]
+       61 GETUPVAL                         R5 7
+       62 CALL                             R5 0 1
+       63 JUMPIFNOT                        R5 ; [+14]
+       64 GETUPVAL                         R5 2
+       65 GETTABLEKS                       R5 R5 K5 ["includes"]
+       67 GETUPVAL                         R6 8
+       68 MOVE                             R7 R4
+       69 CALL                             R5 2 1
+       70 JUMPIFNOT                        R5 ; [+7]
+       71 MOVE                             R5 R2
+       72 GETUPVAL                         R6 4
+       73 GETTABLEKS                       R6 R6 K6 ["FileType"]
+       75 GETTABLEKS                       R6 R6 K8 ["AnimatedImage"]
+       77 RETURN                           R5 2
+       78 GETUPVAL                         R5 9
+       79 LOADNIL                          R6
+       80 LOADNIL                          R7
+       81 FORGPREP                         R5
+       82 GETUPVAL                         R10 2
+       83 GETTABLEKS                       R10 R10 K5 ["includes"]
+       85 MOVE                             R11 R9
+       86 MOVE                             R12 R4
+       87 CALL                             R10 2 1
+       88 JUMPIFNOT                        R10 ; [+3]
+       89 MOVE                             R10 R2
+       90 MOVE                             R11 R8
+       91 RETURN                           R10 2
+       92 FORGLOOP                         R5 2 ; [-11]
+       94 MOVE                             R5 R2
+       95 GETUPVAL                         R6 4
+       96 GETTABLEKS                       R6 R6 K6 ["FileType"]
+       98 GETTABLEKS                       R6 R6 K9 ["None"]
+      100 RETURN                           R5 2
 
 MAIN:
         0 PREPVARARGS                      0
@@ -97,50 +114,60 @@ MAIN:
        43 GETTABLEKS                       R6 R6 K10 ["Flags"]
        45 GETTABLEKS                       R6 R6 K13 ["getEFAssetImportSupportAnimatedImages"]
        47 CALL                             R5 1 1
-       48 NEWTABLE                         R6 4 0
-       50 NEWTABLE                         R7 0 6
-       52 LOADK                            R8 K14 ["bmp"]
-       53 LOADK                            R9 K15 ["gif"]
-       54 LOADK                            R10 K16 ["jpeg"]
-       55 LOADK                            R11 K17 ["jpg"]
-       56 LOADK                            R12 K18 ["png"]
-       57 LOADK                            R13 K19 ["tga"]
-       58 SETLIST                          R7 R8 6 [1]
-       60 SETTABLEKS                       R7 R6 K20 ["Image"]
-       62 NEWTABLE                         R7 0 4
-       64 LOADK                            R8 K21 ["fbx"]
-       65 LOADK                            R9 K22 ["obj"]
-       66 LOADK                            R10 K23 ["gltf"]
-       67 LOADK                            R11 K24 ["glb"]
-       68 SETLIST                          R7 R8 4 [1]
-       70 SETTABLEKS                       R7 R6 K25 ["Scene"]
-       72 NEWTABLE                         R7 0 4
-       74 LOADK                            R8 K26 ["ogg"]
-       75 LOADK                            R9 K27 ["mp3"]
-       76 LOADK                            R10 K28 ["wav"]
-       77 LOADK                            R11 K29 ["flac"]
-       78 SETLIST                          R7 R8 4 [1]
-       80 SETTABLEKS                       R7 R6 K30 ["Audio"]
-       82 NEWTABLE                         R7 0 2
-       84 LOADK                            R8 K31 ["mp4"]
-       85 LOADK                            R9 K32 ["mov"]
-       86 SETLIST                          R7 R8 2 [1]
-       88 SETTABLEKS                       R7 R6 K33 ["Video"]
-       90 NEWTABLE                         R7 0 2
-       92 LOADK                            R8 K34 ["md"]
-       93 LOADK                            R9 K35 ["txt"]
-       94 SETLIST                          R7 R8 2 [1]
-       96 NEWTABLE                         R8 0 2
-       98 LOADK                            R9 K36 ["aseprite"]
-       99 LOADK                            R10 K37 ["ase"]
-      100 SETLIST                          R8 R9 2 [1]
-      102 DUPCLOSURE                       R9 K38 [PROTO_0]
-      103 CAPTURE                          VAL R3
-      104 CAPTURE                          VAL R4
-      105 CAPTURE                          VAL R1
-      106 CAPTURE                          VAL R7
-      107 CAPTURE                          VAL R2
-      108 CAPTURE                          VAL R5
-      109 CAPTURE                          VAL R8
-      110 CAPTURE                          VAL R6
-      111 RETURN                           R9 1
+       48 GETIMPORT                        R6 K5 [require]
+       50 GETTABLEKS                       R7 R0 K8 ["Src"]
+       52 GETTABLEKS                       R7 R7 K10 ["Flags"]
+       54 GETTABLEKS                       R7 R7 K14 ["getEFAssetImportServicePickAnimatedImageFileAllowGif"]
+       56 CALL                             R6 1 1
+       57 NEWTABLE                         R7 4 0
+       59 NEWTABLE                         R8 0 6
+       61 LOADK                            R9 K15 ["bmp"]
+       62 LOADK                            R10 K16 ["gif"]
+       63 LOADK                            R11 K17 ["jpeg"]
+       64 LOADK                            R12 K18 ["jpg"]
+       65 LOADK                            R13 K19 ["png"]
+       66 LOADK                            R14 K20 ["tga"]
+       67 SETLIST                          R8 R9 6 [1]
+       69 SETTABLEKS                       R8 R7 K21 ["Image"]
+       71 NEWTABLE                         R8 0 4
+       73 LOADK                            R9 K22 ["fbx"]
+       74 LOADK                            R10 K23 ["obj"]
+       75 LOADK                            R11 K24 ["gltf"]
+       76 LOADK                            R12 K25 ["glb"]
+       77 SETLIST                          R8 R9 4 [1]
+       79 SETTABLEKS                       R8 R7 K26 ["Scene"]
+       81 NEWTABLE                         R8 0 4
+       83 LOADK                            R9 K27 ["ogg"]
+       84 LOADK                            R10 K28 ["mp3"]
+       85 LOADK                            R11 K29 ["wav"]
+       86 LOADK                            R12 K30 ["flac"]
+       87 SETLIST                          R8 R9 4 [1]
+       89 SETTABLEKS                       R8 R7 K31 ["Audio"]
+       91 NEWTABLE                         R8 0 2
+       93 LOADK                            R9 K32 ["mp4"]
+       94 LOADK                            R10 K33 ["mov"]
+       95 SETLIST                          R8 R9 2 [1]
+       97 SETTABLEKS                       R8 R7 K34 ["Video"]
+       99 NEWTABLE                         R8 0 2
+      101 LOADK                            R9 K35 ["md"]
+      102 LOADK                            R10 K36 ["txt"]
+      103 SETLIST                          R8 R9 2 [1]
+      105 NEWTABLE                         R9 0 2
+      107 LOADK                            R10 K37 ["aseprite"]
+      108 LOADK                            R11 K38 ["ase"]
+      109 SETLIST                          R9 R10 2 [1]
+      111 NEWTABLE                         R10 0 1
+      113 LOADK                            R11 K16 ["gif"]
+      114 SETLIST                          R10 R11 1 [1]
+      116 DUPCLOSURE                       R11 K39 [PROTO_0]
+      117 CAPTURE                          VAL R3
+      118 CAPTURE                          VAL R4
+      119 CAPTURE                          VAL R1
+      120 CAPTURE                          VAL R8
+      121 CAPTURE                          VAL R2
+      122 CAPTURE                          VAL R5
+      123 CAPTURE                          VAL R9
+      124 CAPTURE                          VAL R6
+      125 CAPTURE                          VAL R10
+      126 CAPTURE                          VAL R7
+      127 RETURN                           R11 1

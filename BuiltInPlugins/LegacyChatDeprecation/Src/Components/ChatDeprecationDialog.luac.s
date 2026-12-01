@@ -118,60 +118,56 @@ PROTO_4:
        63 NAMECALL                         R8 R1 K5 ["getText"]
        65 CALL                             R8 3 1
        66 MOVE                             R7 R8
-       67 GETUPVAL                         R9 2
-       68 JUMPIFNOT                        R9 ; [+14]
-       69 GETUPVAL                         R8 3
-       70 GETTABLEKS                       R8 R8 K15 ["useMemo"]
-       72 NEWCLOSURE                       R9 P0
-       73 CAPTURE                          UPVAL U4
-       74 CAPTURE                          UPVAL U5
-       75 CAPTURE                          VAL R2
-       76 NEWTABLE                         R10 0 1
-       78 MOVE                             R11 R2
-       79 SETLIST                          R10 R11 1 [1]
-       81 CALL                             R8 2 1
-       82 JUMP                             ; [+1]
-       83 LOADNIL                          R8
-       84 GETUPVAL                         R9 6
-       85 DUPTABLE                         R10 K25 [{["Intent"] = "Warning", ["Modal"] = True, ["Heading"], ["Body"], ["ActionPrimary"], ["ActionSecondary"], ["OnClosed"], ["MigrateToStudioFoundation"]}]
-       86 SETTABLEKS                       R4 R10 K20 ["Heading"]
-       88 SETTABLEKS                       R5 R10 K10 ["Body"]
-       90 DUPTABLE                         R12 K27 [{"Label", "OnActivated"}]
-       91 SETTABLEKS                       R6 R12 K3 ["Label"]
-       93 DUPCLOSURE                       R13 K28 [PROTO_1]
-       94 SETTABLEKS                       R13 R12 K26 ["OnActivated"]
-       96 SETTABLEKS                       R12 R10 K21 ["ActionPrimary"]
-       98 GETUPVAL                         R12 7
-       99 GETUPVAL                         R13 8
-      100 GETTABLEKS                       R13 R13 K29 ["CLOSE"]
-      102 DUPTABLE                         R14 K27 [{"Label", "OnActivated"}]
-      103 SETTABLEKS                       R7 R14 K3 ["Label"]
-      105 NEWCLOSURE                       R15 P2
-      106 CAPTURE                          UPVAL U9
-      107 CAPTURE                          UPVAL U10
-      108 CAPTURE                          VAL R0
-      109 CAPTURE                          UPVAL U11
-      110 SETTABLEKS                       R15 R14 K26 ["OnActivated"]
-      112 CALL                             R12 2 1
-      113 SETTABLEKS                       R12 R10 K22 ["ActionSecondary"]
-      115 GETTABLEKS                       R12 R0 K30 ["onClosed"]
-      117 SETTABLEKS                       R12 R10 K23 ["OnClosed"]
-      119 SETTABLEKS                       R8 R10 K24 ["MigrateToStudioFoundation"]
-      121 CALL                             R9 1 3
-      122 GETUPVAL                         R12 3
-      123 GETTABLEKS                       R12 R12 K31 ["useEffect"]
-      125 NEWCLOSURE                       R13 P3
-      126 CAPTURE                          VAL R0
-      127 CAPTURE                          VAL R11
-      128 CAPTURE                          VAL R9
-      129 CAPTURE                          VAL R10
-      130 NEWTABLE                         R14 0 2
-      132 GETTABLEKS                       R15 R0 K32 ["Enabled"]
-      134 MOVE                             R16 R11
-      135 SETLIST                          R14 R15 2 [1]
-      137 CALL                             R12 2 0
-      138 LOADNIL                          R12
-      139 RETURN                           R12 1
+       67 GETUPVAL                         R8 2
+       68 GETTABLEKS                       R8 R8 K15 ["useMemo"]
+       70 NEWCLOSURE                       R9 P0
+       71 CAPTURE                          UPVAL U3
+       72 CAPTURE                          UPVAL U4
+       73 CAPTURE                          VAL R2
+       74 NEWTABLE                         R10 0 1
+       76 MOVE                             R11 R2
+       77 SETLIST                          R10 R11 1 [1]
+       79 CALL                             R8 2 1
+       80 GETUPVAL                         R9 5
+       81 DUPTABLE                         R10 K25 [{["Intent"] = "Warning", ["Modal"] = True, ["Heading"], ["Body"], ["ActionPrimary"], ["ActionSecondary"], ["OnClosed"], ["MigrateToStudioFoundation"]}]
+       82 SETTABLEKS                       R4 R10 K20 ["Heading"]
+       84 SETTABLEKS                       R5 R10 K10 ["Body"]
+       86 DUPTABLE                         R12 K27 [{"Label", "OnActivated"}]
+       87 SETTABLEKS                       R6 R12 K3 ["Label"]
+       89 DUPCLOSURE                       R13 K28 [PROTO_1]
+       90 SETTABLEKS                       R13 R12 K26 ["OnActivated"]
+       92 SETTABLEKS                       R12 R10 K21 ["ActionPrimary"]
+       94 GETUPVAL                         R12 6
+       95 GETUPVAL                         R13 7
+       96 GETTABLEKS                       R13 R13 K29 ["CLOSE"]
+       98 DUPTABLE                         R14 K27 [{"Label", "OnActivated"}]
+       99 SETTABLEKS                       R7 R14 K3 ["Label"]
+      101 NEWCLOSURE                       R15 P2
+      102 CAPTURE                          UPVAL U8
+      103 CAPTURE                          UPVAL U9
+      104 CAPTURE                          VAL R0
+      105 CAPTURE                          UPVAL U10
+      106 SETTABLEKS                       R15 R14 K26 ["OnActivated"]
+      108 CALL                             R12 2 1
+      109 SETTABLEKS                       R12 R10 K22 ["ActionSecondary"]
+      111 GETTABLEKS                       R12 R0 K30 ["onClosed"]
+      113 SETTABLEKS                       R12 R10 K23 ["OnClosed"]
+      115 SETTABLEKS                       R8 R10 K24 ["MigrateToStudioFoundation"]
+      117 CALL                             R9 1 3
+      118 GETUPVAL                         R12 2
+      119 GETTABLEKS                       R12 R12 K31 ["useEffect"]
+      121 NEWCLOSURE                       R13 P3
+      122 CAPTURE                          VAL R0
+      123 CAPTURE                          VAL R11
+      124 CAPTURE                          VAL R9
+      125 CAPTURE                          VAL R10
+      126 NEWTABLE                         R14 0 2
+      128 GETTABLEKS                       R15 R0 K32 ["Enabled"]
+      130 MOVE                             R16 R11
+      131 SETLIST                          R14 R15 2 [1]
+      133 CALL                             R12 2 0
+      134 LOADNIL                          R12
+      135 RETURN                           R12 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -221,23 +217,16 @@ MAIN:
        77 GETTABLEKS                       R16 R16 K29 ["Flags"]
        79 GETTABLEKS                       R16 R16 K30 ["getFFlagFixRemindMeButtonStall"]
        81 CALL                             R15 1 1
-       82 GETIMPORT                        R16 K5 [require]
-       84 GETTABLEKS                       R17 R0 K28 ["Src"]
-       86 GETTABLEKS                       R17 R17 K29 ["Flags"]
-       88 GETTABLEKS                       R17 R17 K31 ["getFFlagLegacyChatDeprecationMigrateUseDialog"]
-       90 CALL                             R16 1 1
-       91 CALL                             R16 0 1
-       92 DUPCLOSURE                       R17 K32 [PROTO_4]
-       93 CAPTURE                          VAL R5
-       94 CAPTURE                          VAL R6
-       95 CAPTURE                          VAL R16
-       96 CAPTURE                          VAL R1
-       97 CAPTURE                          VAL R9
-       98 CAPTURE                          VAL R10
-       99 CAPTURE                          VAL R7
-      100 CAPTURE                          VAL R12
-      101 CAPTURE                          VAL R8
-      102 CAPTURE                          VAL R13
-      103 CAPTURE                          VAL R14
-      104 CAPTURE                          VAL R15
-      105 RETURN                           R17 1
+       82 DUPCLOSURE                       R16 K31 [PROTO_4]
+       83 CAPTURE                          VAL R5
+       84 CAPTURE                          VAL R6
+       85 CAPTURE                          VAL R1
+       86 CAPTURE                          VAL R9
+       87 CAPTURE                          VAL R10
+       88 CAPTURE                          VAL R7
+       89 CAPTURE                          VAL R12
+       90 CAPTURE                          VAL R8
+       91 CAPTURE                          VAL R13
+       92 CAPTURE                          VAL R14
+       93 CAPTURE                          VAL R15
+       94 RETURN                           R16 1

@@ -41,7 +41,7 @@ MAIN:
        54 NAMECALL                         R0 R0 K7 ["DefineFastFlag"]
        56 CALL                             R0 3 0
        57 GETIMPORT                        R0 K1 [game]
-       59 LOADK                            R2 K12 ["StudioUserReportingComments3"]
+       59 LOADK                            R2 K12 ["StudioUserReportingComments4"]
        60 LOADB                            R3 0
        61 NAMECALL                         R0 R0 K7 ["DefineFastFlag"]
        63 CALL                             R0 3 0
@@ -98,7 +98,7 @@ MAIN:
       142 CALL                             R1 2 1
       143 SETTABLEKS                       R1 R0 K22 ["fflagAnnotationsCancelDeleteDialogDesignLink"]
       145 GETIMPORT                        R1 K1 [game]
-      147 LOADK                            R3 K12 ["StudioUserReportingComments3"]
+      147 LOADK                            R3 K12 ["StudioUserReportingComments4"]
       148 NAMECALL                         R1 R1 K28 ["GetFastFlag"]
       150 CALL                             R1 2 1
       151 SETTABLEKS                       R1 R0 K23 ["fflagStudioUserReportingComments"]

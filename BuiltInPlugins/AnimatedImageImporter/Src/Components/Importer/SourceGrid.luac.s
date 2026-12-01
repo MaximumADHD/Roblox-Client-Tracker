@@ -93,81 +93,92 @@ PROTO_4:
        52 GETUPVAL                         R9 3
        53 GETTABLEKS                       R10 R0 K8 ["selection"]
        55 CALL                             R9 1 2
-       56 GETTABLEKS                       R11 R0 K9 ["sources"]
-       58 LOADNIL                          R12
-       59 LOADNIL                          R13
-       60 FORGPREP                         R11
-       61 GETTABLEKS                       R17 R0 K6 ["importerState"]
-       63 GETTABLEKS                       R17 R17 K10 ["sourceIndexToClipNumbers"]
-       65 GETTABLE                         R16 R17 R14
-       66 MOVE                             R17 R16
-       67 JUMPIFNOT                        R17 ; [+1]
-       68 GETTABLE                         R17 R7 R16
-       69 LOADB                            R19 1
-       70 JUMPIFEQKNIL                     R16 ; [+5]
-       72 JUMPIFNOTEQKNIL                  R17 ; [+2]
-       74 LOADB                            R19 0 +1
-       75 LOADB                            R19 1
-       76 FASTCALL2K                       ASSERT R19 K11 ; [+4]
-       78 LOADK                            R20 K11 ["Couldn't find clip from number"]
-       79 GETIMPORT                        R18 K13 [assert]
-       81 CALL                             R18 2 0
-       82 LOADK                            R18 K14 ["Source%*"]
-       83 MOVE                             R20 R14
-       84 NAMECALL                         R18 R18 K15 ["format"]
-       86 CALL                             R18 2 1
-       87 GETUPVAL                         R19 0
-       88 GETTABLEKS                       R19 R19 K16 ["createElement"]
-       90 GETUPVAL                         R20 4
-       91 DUPTABLE                         R21 K26 [{"source", "index", "layoutOrder", "clip", "clipDisplayName", "state", "onClicked", "onHovered", "startDragging"}]
-       92 SETTABLEKS                       R15 R21 K17 ["source"]
-       94 SETTABLEKS                       R14 R21 K18 ["index"]
-       96 MOVE                             R22 R4
-       97 CALL                             R22 0 1
-       98 SETTABLEKS                       R22 R21 K19 ["layoutOrder"]
-      100 SETTABLEKS                       R17 R21 K20 ["clip"]
-      102 JUMPIFEQKNIL                     R17 ; [+14]
-      104 JUMPIFEQKN                       R14 K27 [1] ; [+9]
-      106 GETTABLEKS                       R24 R0 K6 ["importerState"]
-      108 GETTABLEKS                       R24 R24 K10 ["sourceIndexToClipNumbers"]
-      110 SUBK                             R25 R14 K27 [1]
-      111 GETTABLE                         R23 R24 R25
-      112 JUMPIFEQ                         R23 R16 ; [+4]
-      114 GETTABLEKS                       R22 R17 K28 ["name"]
-      116 JUMP                             ; [+1]
-      117 LOADNIL                          R22
-      118 SETTABLEKS                       R22 R21 K21 ["clipDisplayName"]
-      120 GETTABLEKS                       R23 R0 K8 ["selection"]
-      122 GETTABLEKS                       R23 R23 K29 ["X"]
-      124 JUMPIFNOTEQ                      R23 R14 ; [+3]
-      126 LOADK                            R22 K30 ["focused"]
-      127 JUMP                             ; [+7]
-      128 JUMPIFNOTLE                      R9 R14 ; [+5]
-      130 JUMPIFNOTLE                      R14 R10 ; [+3]
-      132 LOADK                            R22 K31 ["selected"]
-      133 JUMP                             ; [+1]
-      134 LOADNIL                          R22
-      135 SETTABLEKS                       R22 R21 K22 ["state"]
-      137 SETTABLEKS                       R5 R21 K23 ["onClicked"]
-      139 SETTABLEKS                       R6 R21 K24 ["onHovered"]
-      141 SETTABLEKS                       R3 R21 K25 ["startDragging"]
-      143 CALL                             R19 2 1
-      144 SETTABLE                         R19 R8 R18
-      145 FORGLOOP                         R11 2 ; [-85]
-      147 GETUPVAL                         R11 0
-      148 GETTABLEKS                       R11 R11 K16 ["createElement"]
-      150 GETUPVAL                         R12 5
-      151 GETTABLEKS                       R12 R12 K32 ["View"]
-      153 DUPTABLE                         R13 K35 [{["tag"] = "row align-x-center align-y-center size-full auto-y"}]
-      154 GETUPVAL                         R14 0
-      155 GETTABLEKS                       R14 R14 K16 ["createElement"]
-      157 GETUPVAL                         R15 5
-      158 GETTABLEKS                       R15 R15 K32 ["View"]
-      160 DUPTABLE                         R16 K37 [{["tag"] = "auto-xy gap-xsmall wrap row"}]
-      161 MOVE                             R17 R8
-      162 CALL                             R14 3 -1
-      163 CALL                             R11 -1 -1
-      164 RETURN                           R11 -1
+       56 GETTABLEKS                       R12 R0 K6 ["importerState"]
+       58 GETTABLEKS                       R12 R12 K9 ["sourceIndexToClipNumbers"]
+       60 GETTABLEKS                       R13 R0 K8 ["selection"]
+       62 GETTABLEKS                       R13 R13 K10 ["X"]
+       64 GETTABLE                         R11 R12 R13
+       65 GETTABLEKS                       R12 R0 K11 ["sources"]
+       67 LOADNIL                          R13
+       68 LOADNIL                          R14
+       69 FORGPREP                         R12
+       70 GETTABLEKS                       R18 R0 K6 ["importerState"]
+       72 GETTABLEKS                       R18 R18 K9 ["sourceIndexToClipNumbers"]
+       74 GETTABLE                         R17 R18 R15
+       75 MOVE                             R18 R17
+       76 JUMPIFNOT                        R18 ; [+1]
+       77 GETTABLE                         R18 R7 R17
+       78 LOADB                            R20 1
+       79 JUMPIFEQKNIL                     R17 ; [+5]
+       81 JUMPIFNOTEQKNIL                  R18 ; [+2]
+       83 LOADB                            R20 0 +1
+       84 LOADB                            R20 1
+       85 FASTCALL2K                       ASSERT R20 K12 ; [+4]
+       87 LOADK                            R21 K12 ["Couldn't find clip from number"]
+       88 GETIMPORT                        R19 K14 [assert]
+       90 CALL                             R19 2 0
+       91 LOADK                            R19 K15 ["Source%*"]
+       92 MOVE                             R21 R15
+       93 NAMECALL                         R19 R19 K16 ["format"]
+       95 CALL                             R19 2 1
+       96 GETUPVAL                         R20 0
+       97 GETTABLEKS                       R20 R20 K17 ["createElement"]
+       99 GETUPVAL                         R21 4
+      100 DUPTABLE                         R22 K28 [{"source", "index", "layoutOrder", "clip", "isActiveClip", "clipDisplayName", "state", "onClicked", "onHovered", "startDragging"}]
+      101 SETTABLEKS                       R16 R22 K18 ["source"]
+      103 SETTABLEKS                       R15 R22 K19 ["index"]
+      105 MOVE                             R23 R4
+      106 CALL                             R23 0 1
+      107 SETTABLEKS                       R23 R22 K20 ["layoutOrder"]
+      109 SETTABLEKS                       R18 R22 K21 ["clip"]
+      111 LOADB                            R23 0
+      112 JUMPIFEQKNIL                     R17 ; [+5]
+      114 JUMPIFEQ                         R17 R11 ; [+2]
+      116 LOADB                            R23 0 +1
+      117 LOADB                            R23 1
+      118 SETTABLEKS                       R23 R22 K22 ["isActiveClip"]
+      120 JUMPIFEQKNIL                     R18 ; [+14]
+      122 JUMPIFEQKN                       R15 K29 [1] ; [+9]
+      124 GETTABLEKS                       R25 R0 K6 ["importerState"]
+      126 GETTABLEKS                       R25 R25 K9 ["sourceIndexToClipNumbers"]
+      128 SUBK                             R26 R15 K29 [1]
+      129 GETTABLE                         R24 R25 R26
+      130 JUMPIFEQ                         R24 R17 ; [+4]
+      132 GETTABLEKS                       R23 R18 K30 ["name"]
+      134 JUMP                             ; [+1]
+      135 LOADNIL                          R23
+      136 SETTABLEKS                       R23 R22 K23 ["clipDisplayName"]
+      138 GETTABLEKS                       R24 R0 K8 ["selection"]
+      140 GETTABLEKS                       R24 R24 K10 ["X"]
+      142 JUMPIFNOTEQ                      R24 R15 ; [+3]
+      144 LOADK                            R23 K31 ["focused"]
+      145 JUMP                             ; [+7]
+      146 JUMPIFNOTLE                      R9 R15 ; [+5]
+      148 JUMPIFNOTLE                      R15 R10 ; [+3]
+      150 LOADK                            R23 K32 ["selected"]
+      151 JUMP                             ; [+1]
+      152 LOADNIL                          R23
+      153 SETTABLEKS                       R23 R22 K24 ["state"]
+      155 SETTABLEKS                       R5 R22 K25 ["onClicked"]
+      157 SETTABLEKS                       R6 R22 K26 ["onHovered"]
+      159 SETTABLEKS                       R3 R22 K27 ["startDragging"]
+      161 CALL                             R20 2 1
+      162 SETTABLE                         R20 R8 R19
+      163 FORGLOOP                         R12 2 ; [-94]
+      165 GETUPVAL                         R12 0
+      166 GETTABLEKS                       R12 R12 K17 ["createElement"]
+      168 GETUPVAL                         R13 5
+      169 GETTABLEKS                       R13 R13 K33 ["View"]
+      171 DUPTABLE                         R14 K36 [{["tag"] = "row align-x-center align-y-center size-full auto-y"}]
+      172 GETUPVAL                         R15 0
+      173 GETTABLEKS                       R15 R15 K17 ["createElement"]
+      175 GETUPVAL                         R16 5
+      176 GETTABLEKS                       R16 R16 K33 ["View"]
+      178 DUPTABLE                         R17 K38 [{["tag"] = "auto-xy gap-xsmall wrap row"}]
+      179 MOVE                             R18 R8
+      180 CALL                             R15 3 -1
+      181 CALL                             R12 -1 -1
+      182 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

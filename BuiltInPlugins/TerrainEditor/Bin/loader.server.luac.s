@@ -74,7 +74,7 @@ MAIN:
        46 LOADB                            R7 1
        47 SETTABLEKS                       R7 R6 K22 ["__ROACT_17_INLINE_ACT__"]
        49 GETIMPORT                        R6 K7 [game]
-       51 LOADK                            R8 K23 ["DebugAvatarPreviewerTestPathPattern"]
+       51 LOADK                            R8 K23 ["DebugTerrainEditorTestPathPattern"]
        52 LOADK                            R9 K24 [""]
        53 NAMECALL                         R6 R6 K25 ["DefineFastString"]
        55 CALL                             R6 3 1

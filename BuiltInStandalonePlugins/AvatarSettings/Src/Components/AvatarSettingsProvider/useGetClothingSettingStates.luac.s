@@ -54,25 +54,47 @@ PROTO_0:
        72 GETTABLE                         R8 R9 R1
        73 MOVE                             R9 R4
        74 CALL                             R7 2 0
-       75 MOVE                             R7 R2
-       76 LOADNIL                          R8
-       77 LOADNIL                          R9
-       78 FORGPREP                         R7
-       79 GETUPVAL                         R12 3
-       80 GETTABLEKS                       R13 R11 K15 ["stateTableString"]
-       82 GETUPVAL                         R14 2
-       83 GETTABLEKS                       R14 R14 K16 ["generateCategoryChildAssetIdSetter"]
-       85 GETTABLE                         R15 R3 R10
-       86 GETTABLEKS                       R15 R15 K1 ["assetIdSetting"]
-       88 GETUPVAL                         R17 3
-       89 GETTABLE                         R16 R17 R1
-       90 GETTABLEKS                       R17 R11 K2 ["assetType"]
-       92 GETTABLEKS                       R17 R17 K17 ["Value"]
-       94 MOVE                             R18 R5
-       95 CALL                             R14 4 1
-       96 SETTABLE                         R14 R12 R13
-       97 FORGLOOP                         R7 2 ; [-19]
-       99 RETURN                           R0 0
+       75 GETUPVAL                         R7 5
+       76 GETTABLEKS                       R7 R7 K15 ["useRef"]
+       78 LOADNIL                          R8
+       79 CALL                             R7 1 1
+       80 GETUPVAL                         R8 6
+       81 CALL                             R8 0 1
+       82 JUMPIFNOT                        R8 ; [+11]
+       83 DUPTABLE                         R9 K19 [{"categorySetting", "rawCategorySetting", "childSettings"}]
+       84 GETUPVAL                         R11 3
+       85 GETTABLE                         R10 R11 R1
+       86 SETTABLEKS                       R10 R9 K16 ["categorySetting"]
+       88 SETTABLEKS                       R4 R9 K17 ["rawCategorySetting"]
+       90 SETTABLEKS                       R3 R9 K18 ["childSettings"]
+       92 SETTABLEKS                       R9 R7 K20 ["current"]
+       94 MOVE                             R9 R2
+       95 LOADNIL                          R10
+       96 LOADNIL                          R11
+       97 FORGPREP                         R9
+       98 GETUPVAL                         R14 3
+       99 GETTABLEKS                       R15 R13 K21 ["stateTableString"]
+      101 GETUPVAL                         R16 2
+      102 GETTABLEKS                       R16 R16 K22 ["generateCategoryChildAssetIdSetter"]
+      104 GETTABLE                         R17 R3 R12
+      105 GETTABLEKS                       R17 R17 K1 ["assetIdSetting"]
+      107 GETUPVAL                         R19 3
+      108 GETTABLE                         R18 R19 R1
+      109 GETTABLEKS                       R19 R13 K2 ["assetType"]
+      111 GETTABLEKS                       R19 R19 K23 ["Value"]
+      113 MOVE                             R20 R5
+      114 JUMPIFNOT                        R8 ; [+7]
+      115 GETUPVAL                         R21 2
+      116 GETTABLEKS                       R21 R21 K24 ["generateChildOwnSetters"]
+      118 MOVE                             R22 R7
+      119 MOVE                             R23 R12
+      120 CALL                             R21 2 1
+      121 JUMP                             ; [+1]
+      122 LOADNIL                          R21
+      123 CALL                             R16 5 1
+      124 SETTABLE                         R16 R14 R15
+      125 FORGLOOP                         R9 2 ; [-28]
+      127 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R1 0
@@ -84,94 +106,96 @@ PROTO_1:
         8 CAPTURE                          UPVAL U3
         9 CAPTURE                          VAL R2
        10 CAPTURE                          UPVAL U4
-       11 GETUPVAL                         R4 5
-       12 GETTABLEKS                       R5 R1 K1 ["clothingScaleSetting"]
-       14 GETUPVAL                         R6 6
-       15 MOVE                             R7 R0
-       16 GETUPVAL                         R8 7
-       17 GETTABLEKS                       R8 R8 K1 ["clothingScaleSetting"]
-       19 CALL                             R6 2 -1
-       20 CALL                             R4 -1 1
-       21 SETTABLEKS                       R4 R2 K1 ["clothingScaleSetting"]
-       23 GETUPVAL                         R4 5
-       24 LOADK                            R5 K2 [{100, 200, 100}]
-       25 GETUPVAL                         R6 6
-       26 MOVE                             R7 R0
-       27 GETUPVAL                         R8 7
-       28 GETTABLEKS                       R8 R8 K3 ["clothingScaleLimitBoundsSetting"]
-       30 CALL                             R6 2 -1
-       31 CALL                             R4 -1 1
-       32 SETTABLEKS                       R4 R2 K3 ["clothingScaleLimitBoundsSetting"]
-       34 GETUPVAL                         R4 5
-       35 GETTABLEKS                       R5 R1 K4 ["customClothingSetting"]
-       37 GETUPVAL                         R6 6
-       38 MOVE                             R7 R0
-       39 GETUPVAL                         R8 7
-       40 GETTABLEKS                       R8 R8 K4 ["customClothingSetting"]
-       42 CALL                             R6 2 -1
-       43 CALL                             R4 -1 1
-       44 SETTABLEKS                       R4 R2 K4 ["customClothingSetting"]
-       46 GETUPVAL                         R4 8
-       47 LOADNIL                          R5
-       48 LOADNIL                          R6
-       49 FORGPREP                         R4
-       50 MOVE                             R9 R3
-       51 MOVE                             R10 R0
-       52 GETTABLEKS                       R11 R8 K5 ["stateTableString"]
-       54 GETTABLEKS                       R12 R8 K6 ["children"]
-       56 CALL                             R9 3 0
-       57 FORGLOOP                         R4 2 ; [-8]
-       59 GETUPVAL                         R4 1
-       60 LOADB                            R5 0
-       61 LOADN                            R6 0
-       62 GETUPVAL                         R7 2
-       63 MOVE                             R8 R0
-       64 GETUPVAL                         R9 7
-       65 GETTABLEKS                       R9 R9 K7 ["customClothingLeftShoesSetting"]
-       67 CALL                             R7 2 -1
-       68 CALL                             R4 -1 1
-       69 SETTABLEKS                       R4 R2 K7 ["customClothingLeftShoesSetting"]
-       71 GETUPVAL                         R4 1
-       72 LOADB                            R5 0
-       73 LOADN                            R6 0
-       74 GETUPVAL                         R7 2
-       75 MOVE                             R8 R0
-       76 GETUPVAL                         R9 7
-       77 GETTABLEKS                       R9 R9 K8 ["customClothingRightShoesSetting"]
-       79 CALL                             R7 2 -1
-       80 CALL                             R4 -1 1
-       81 SETTABLEKS                       R4 R2 K8 ["customClothingRightShoesSetting"]
-       83 GETUPVAL                         R4 1
-       84 LOADB                            R5 0
-       85 LOADN                            R6 0
-       86 GETUPVAL                         R7 2
-       87 MOVE                             R8 R0
-       88 GETUPVAL                         R9 7
-       89 GETTABLEKS                       R9 R9 K9 ["customClothingClassicShirtsSetting"]
-       91 CALL                             R7 2 -1
-       92 CALL                             R4 -1 1
-       93 SETTABLEKS                       R4 R2 K9 ["customClothingClassicShirtsSetting"]
-       95 GETUPVAL                         R4 1
-       96 LOADB                            R5 0
-       97 LOADN                            R6 0
-       98 GETUPVAL                         R7 2
-       99 MOVE                             R8 R0
-      100 GETUPVAL                         R9 7
-      101 GETTABLEKS                       R9 R9 K10 ["customClothingClassicTShirtsSetting"]
-      103 CALL                             R7 2 -1
-      104 CALL                             R4 -1 1
-      105 SETTABLEKS                       R4 R2 K10 ["customClothingClassicTShirtsSetting"]
-      107 GETUPVAL                         R4 1
-      108 LOADB                            R5 0
-      109 LOADN                            R6 0
-      110 GETUPVAL                         R7 2
-      111 MOVE                             R8 R0
-      112 GETUPVAL                         R9 7
-      113 GETTABLEKS                       R9 R9 K11 ["customClothingClassicPantsSetting"]
-      115 CALL                             R7 2 -1
-      116 CALL                             R4 -1 1
-      117 SETTABLEKS                       R4 R2 K11 ["customClothingClassicPantsSetting"]
-      119 RETURN                           R2 1
+       11 CAPTURE                          UPVAL U5
+       12 CAPTURE                          UPVAL U6
+       13 GETUPVAL                         R4 7
+       14 GETTABLEKS                       R5 R1 K1 ["clothingScaleSetting"]
+       16 GETUPVAL                         R6 8
+       17 MOVE                             R7 R0
+       18 GETUPVAL                         R8 9
+       19 GETTABLEKS                       R8 R8 K1 ["clothingScaleSetting"]
+       21 CALL                             R6 2 -1
+       22 CALL                             R4 -1 1
+       23 SETTABLEKS                       R4 R2 K1 ["clothingScaleSetting"]
+       25 GETUPVAL                         R4 7
+       26 LOADK                            R5 K2 [{100, 200, 100}]
+       27 GETUPVAL                         R6 8
+       28 MOVE                             R7 R0
+       29 GETUPVAL                         R8 9
+       30 GETTABLEKS                       R8 R8 K3 ["clothingScaleLimitBoundsSetting"]
+       32 CALL                             R6 2 -1
+       33 CALL                             R4 -1 1
+       34 SETTABLEKS                       R4 R2 K3 ["clothingScaleLimitBoundsSetting"]
+       36 GETUPVAL                         R4 7
+       37 GETTABLEKS                       R5 R1 K4 ["customClothingSetting"]
+       39 GETUPVAL                         R6 8
+       40 MOVE                             R7 R0
+       41 GETUPVAL                         R8 9
+       42 GETTABLEKS                       R8 R8 K4 ["customClothingSetting"]
+       44 CALL                             R6 2 -1
+       45 CALL                             R4 -1 1
+       46 SETTABLEKS                       R4 R2 K4 ["customClothingSetting"]
+       48 GETUPVAL                         R4 10
+       49 LOADNIL                          R5
+       50 LOADNIL                          R6
+       51 FORGPREP                         R4
+       52 MOVE                             R9 R3
+       53 MOVE                             R10 R0
+       54 GETTABLEKS                       R11 R8 K5 ["stateTableString"]
+       56 GETTABLEKS                       R12 R8 K6 ["children"]
+       58 CALL                             R9 3 0
+       59 FORGLOOP                         R4 2 ; [-8]
+       61 GETUPVAL                         R4 1
+       62 LOADB                            R5 0
+       63 LOADN                            R6 0
+       64 GETUPVAL                         R7 2
+       65 MOVE                             R8 R0
+       66 GETUPVAL                         R9 9
+       67 GETTABLEKS                       R9 R9 K7 ["customClothingLeftShoesSetting"]
+       69 CALL                             R7 2 -1
+       70 CALL                             R4 -1 1
+       71 SETTABLEKS                       R4 R2 K7 ["customClothingLeftShoesSetting"]
+       73 GETUPVAL                         R4 1
+       74 LOADB                            R5 0
+       75 LOADN                            R6 0
+       76 GETUPVAL                         R7 2
+       77 MOVE                             R8 R0
+       78 GETUPVAL                         R9 9
+       79 GETTABLEKS                       R9 R9 K8 ["customClothingRightShoesSetting"]
+       81 CALL                             R7 2 -1
+       82 CALL                             R4 -1 1
+       83 SETTABLEKS                       R4 R2 K8 ["customClothingRightShoesSetting"]
+       85 GETUPVAL                         R4 1
+       86 LOADB                            R5 0
+       87 LOADN                            R6 0
+       88 GETUPVAL                         R7 2
+       89 MOVE                             R8 R0
+       90 GETUPVAL                         R9 9
+       91 GETTABLEKS                       R9 R9 K9 ["customClothingClassicShirtsSetting"]
+       93 CALL                             R7 2 -1
+       94 CALL                             R4 -1 1
+       95 SETTABLEKS                       R4 R2 K9 ["customClothingClassicShirtsSetting"]
+       97 GETUPVAL                         R4 1
+       98 LOADB                            R5 0
+       99 LOADN                            R6 0
+      100 GETUPVAL                         R7 2
+      101 MOVE                             R8 R0
+      102 GETUPVAL                         R9 9
+      103 GETTABLEKS                       R9 R9 K10 ["customClothingClassicTShirtsSetting"]
+      105 CALL                             R7 2 -1
+      106 CALL                             R4 -1 1
+      107 SETTABLEKS                       R4 R2 K10 ["customClothingClassicTShirtsSetting"]
+      109 GETUPVAL                         R4 1
+      110 LOADB                            R5 0
+      111 LOADN                            R6 0
+      112 GETUPVAL                         R7 2
+      113 MOVE                             R8 R0
+      114 GETUPVAL                         R9 9
+      115 GETTABLEKS                       R9 R9 K11 ["customClothingClassicPantsSetting"]
+      117 CALL                             R7 2 -1
+      118 CALL                             R4 -1 1
+      119 SETTABLEKS                       R4 R2 K11 ["customClothingClassicPantsSetting"]
+      121 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -195,37 +219,48 @@ MAIN:
        31 GETTABLEKS                       R4 R4 K10 ["ClothingCategorySettings"]
        33 CALL                             R3 1 1
        34 GETIMPORT                        R4 K5 [require]
-       36 GETTABLEKS                       R5 R0 K6 ["Src"]
-       38 GETTABLEKS                       R5 R5 K7 ["Util"]
-       40 GETTABLEKS                       R5 R5 K11 ["assetIdSettingUtil"]
-       42 CALL                             R4 1 1
-       43 GETIMPORT                        R5 K5 [require]
-       45 GETTABLEKS                       R6 R0 K6 ["Src"]
-       47 GETTABLEKS                       R6 R6 K12 ["Flags"]
-       49 GETTABLEKS                       R6 R6 K13 ["getFFlagAvatarSettingsSyncPublishedSnapshot"]
-       51 CALL                             R5 1 1
-       52 GETIMPORT                        R6 K5 [require]
-       54 GETTABLEKS                       R7 R0 K6 ["Src"]
-       56 GETTABLEKS                       R7 R7 K7 ["Util"]
-       58 GETTABLEKS                       R7 R7 K14 ["InvokeKeys"]
-       60 CALL                             R6 1 1
-       61 GETIMPORT                        R7 K5 [require]
-       63 GETTABLEKS                       R8 R0 K6 ["Src"]
-       65 GETTABLEKS                       R8 R8 K7 ["Util"]
-       67 GETTABLEKS                       R8 R8 K15 ["settingUtil"]
-       69 CALL                             R7 1 1
-       70 GETTABLEKS                       R8 R7 K16 ["useSetting"]
-       72 GETTABLEKS                       R9 R4 K17 ["useAssetIdSetting"]
-       74 GETTABLEKS                       R10 R7 K18 ["createInvokeArgs"]
-       76 GETTABLEKS                       R11 R4 K19 ["createAssetIdSettingInvokeArgs"]
-       78 DUPCLOSURE                       R12 K20 [PROTO_1]
-       79 CAPTURE                          VAL R1
-       80 CAPTURE                          VAL R9
-       81 CAPTURE                          VAL R11
-       82 CAPTURE                          VAL R4
-       83 CAPTURE                          VAL R5
-       84 CAPTURE                          VAL R8
-       85 CAPTURE                          VAL R10
-       86 CAPTURE                          VAL R6
-       87 CAPTURE                          VAL R3
-       88 RETURN                           R12 1
+       36 GETTABLEKS                       R5 R0 K11 ["Packages"]
+       38 GETTABLEKS                       R5 R5 K12 ["React"]
+       40 CALL                             R4 1 1
+       41 GETIMPORT                        R5 K5 [require]
+       43 GETTABLEKS                       R6 R0 K6 ["Src"]
+       45 GETTABLEKS                       R6 R6 K7 ["Util"]
+       47 GETTABLEKS                       R6 R6 K13 ["assetIdSettingUtil"]
+       49 CALL                             R5 1 1
+       50 GETIMPORT                        R6 K5 [require]
+       52 GETTABLEKS                       R7 R0 K6 ["Src"]
+       54 GETTABLEKS                       R7 R7 K14 ["Flags"]
+       56 GETTABLEKS                       R7 R7 K15 ["getFFlagAvatarSettingsClothingSyncKeepsSiblings"]
+       58 CALL                             R6 1 1
+       59 GETIMPORT                        R7 K5 [require]
+       61 GETTABLEKS                       R8 R0 K6 ["Src"]
+       63 GETTABLEKS                       R8 R8 K14 ["Flags"]
+       65 GETTABLEKS                       R8 R8 K16 ["getFFlagAvatarSettingsSyncPublishedSnapshot"]
+       67 CALL                             R7 1 1
+       68 GETIMPORT                        R8 K5 [require]
+       70 GETTABLEKS                       R9 R0 K6 ["Src"]
+       72 GETTABLEKS                       R9 R9 K7 ["Util"]
+       74 GETTABLEKS                       R9 R9 K17 ["InvokeKeys"]
+       76 CALL                             R8 1 1
+       77 GETIMPORT                        R9 K5 [require]
+       79 GETTABLEKS                       R10 R0 K6 ["Src"]
+       81 GETTABLEKS                       R10 R10 K7 ["Util"]
+       83 GETTABLEKS                       R10 R10 K18 ["settingUtil"]
+       85 CALL                             R9 1 1
+       86 GETTABLEKS                       R10 R9 K19 ["useSetting"]
+       88 GETTABLEKS                       R11 R5 K20 ["useAssetIdSetting"]
+       90 GETTABLEKS                       R12 R9 K21 ["createInvokeArgs"]
+       92 GETTABLEKS                       R13 R5 K22 ["createAssetIdSettingInvokeArgs"]
+       94 DUPCLOSURE                       R14 K23 [PROTO_1]
+       95 CAPTURE                          VAL R1
+       96 CAPTURE                          VAL R11
+       97 CAPTURE                          VAL R13
+       98 CAPTURE                          VAL R5
+       99 CAPTURE                          VAL R7
+      100 CAPTURE                          VAL R4
+      101 CAPTURE                          VAL R6
+      102 CAPTURE                          VAL R10
+      103 CAPTURE                          VAL R12
+      104 CAPTURE                          VAL R8
+      105 CAPTURE                          VAL R3
+      106 RETURN                           R14 1

@@ -97,22 +97,23 @@ PROTO_4:
         6 LOADK                            R4 K1 ["PerformanceMode"]
         7 GETUPVAL                         R5 1
         8 CALL                             R2 3 1
-        9 NEWTABLE                         R3 4 0
-       11 SETTABLEKS                       R2 R3 K2 ["graphics-mode"]
-       13 GETUPVAL                         R4 0
-       14 MOVE                             R5 R0
-       15 LOADK                            R6 K3 ["PerformanceQuality"]
-       16 GETUPVAL                         R7 2
-       17 CALL                             R4 3 1
-       18 SETTABLEKS                       R4 R3 K4 ["graphics-quality"]
-       20 SETTABLEKS                       R2 R3 K5 ["memory-mode"]
-       22 GETUPVAL                         R4 0
-       23 MOVE                             R5 R0
-       24 LOADK                            R6 K6 ["PerformanceBackground"]
-       25 GETUPVAL                         R7 3
-       26 CALL                             R4 3 1
-       27 SETTABLEKS                       R4 R3 K7 ["memory-load"]
-       29 RETURN                           R3 1
+        9 GETUPVAL                         R3 0
+       10 MOVE                             R4 R0
+       11 LOADK                            R5 K2 ["PerformanceQuality"]
+       12 GETUPVAL                         R6 2
+       13 CALL                             R3 3 1
+       14 NEWTABLE                         R4 8 0
+       16 SETTABLEKS                       R2 R4 K3 ["graphics-mode"]
+       18 SETTABLEKS                       R3 R4 K4 ["graphics-quality"]
+       20 SETTABLEKS                       R3 R4 K5 ["graphics-play-quality"]
+       22 SETTABLEKS                       R2 R4 K6 ["memory-mode"]
+       24 GETUPVAL                         R5 0
+       25 MOVE                             R6 R0
+       26 LOADK                            R7 K7 ["PerformanceBackground"]
+       27 GETUPVAL                         R8 3
+       28 CALL                             R5 3 1
+       29 SETTABLEKS                       R5 R4 K8 ["memory-load"]
+       31 RETURN                           R4 1
 
 MAIN:
         0 PREPVARARGS                      0

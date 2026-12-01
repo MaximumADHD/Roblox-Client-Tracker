@@ -14,7 +14,7 @@ MAIN:
        20 GETTABLEKS                       R3 R3 K9 ["Types"]
        22 CALL                             R2 1 1
        23 DUPTABLE                         R3 K13 [{["Name"] = "Home", ["Controls"]}]
-       24 NEWTABLE                         R4 0 29
+       24 NEWTABLE                         R4 0 30
        26 DUPTABLE                         R5 K19 [{["Id"] = "Select", ["Type"] = "IconButton", ["Action"]}]
        27 DUPTABLE                         R6 K27 [{["PluginId"] = "BuilderTools", ["DataModel"] = "Standalone", ["ItemId"] = "Select", ["Category"] = "Actions"}]
        28 SETTABLEKS                       R6 R5 K18 ["Action"]
@@ -166,11 +166,14 @@ MAIN:
       239 DUPTABLE                         R17 K185 [{["PluginId"] = "Toolbox", ["DataModel"] = "Standalone", ["ItemId"] = "Toggle", ["Category"] = "Actions"}]
       240 SETTABLEKS                       R17 R16 K18 ["Action"]
       242 DUPTABLE                         R17 K187 [{["Id"] = "AssetManager", ["Type"] = "IconButton", ["Action"]}]
-      243 DUPTABLE                         R21 K188 [{["PluginId"] = "AssetManager", ["DataModel"] = "Standalone", ["ItemId"] = "Toggle", ["Category"] = "Actions"}]
-      244 SETTABLEKS                       R21 R17 K18 ["Action"]
-      246 SETLIST                          R4 R5 13 [17]
-      248 SETTABLEKS                       R4 R3 K12 ["Controls"]
-      250 MOVE                             R4 R1
-      251 MOVE                             R5 R3
-      252 CALL                             R4 1 -1
-      253 RETURN                           R4 -1
+      243 DUPTABLE                         R18 K188 [{["PluginId"] = "AssetManager", ["DataModel"] = "Standalone", ["ItemId"] = "Toggle", ["Category"] = "Actions"}]
+      244 SETTABLEKS                       R18 R17 K18 ["Action"]
+      246 DUPTABLE                         R18 K191 [{["Id"] = "ProjectView", ["Type"] = "IconButton", ["FastFlag"] = "SimContentTypePath", ["Action"]}]
+      247 DUPTABLE                         R21 K192 [{["PluginId"] = "ProjectView", ["DataModel"] = "Standalone", ["ItemId"] = "Toggle", ["Category"] = "Actions"}]
+      248 SETTABLEKS                       R21 R18 K18 ["Action"]
+      250 SETLIST                          R4 R5 14 [17]
+      252 SETTABLEKS                       R4 R3 K12 ["Controls"]
+      254 MOVE                             R4 R1
+      255 MOVE                             R5 R3
+      256 CALL                             R4 1 -1
+      257 RETURN                           R4 -1

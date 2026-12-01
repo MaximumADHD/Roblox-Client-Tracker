@@ -53,38 +53,34 @@ PROTO_2:
        20 JUMPIFEQKNIL                     R4 ; [+2]
        22 NOT                              R7 R6
        23 GETUPVAL                         R8 1
-       24 GETTABLEKS                       R8 R8 K7 ["RunRhodiumTests"]
+       24 GETTABLEKS                       R8 R8 K7 ["RunTests"]
        26 CALL                             R8 0 1
-       27 JUMPIF                           R8 ; [+4]
-       28 GETUPVAL                         R8 1
-       29 GETTABLEKS                       R8 R8 K8 ["RunTests"]
-       31 CALL                             R8 0 1
-       32 GETUPVAL                         R9 2
-       33 GETTABLEKS                       R9 R9 K9 ["createFragment"]
-       35 DUPTABLE                         R10 K13 [{"WorkspaceEditorControls", "MeshPartTool", "LuaMeshEditingModuleWrapper"}]
-       36 GETUPVAL                         R11 2
-       37 GETTABLEKS                       R11 R11 K14 ["createElement"]
-       39 GETUPVAL                         R12 3
-       40 CALL                             R11 1 1
-       41 SETTABLEKS                       R11 R10 K10 ["WorkspaceEditorControls"]
-       43 MOVE                             R11 R6
-       44 JUMPIFNOT                        R11 ; [+5]
-       45 GETUPVAL                         R11 2
-       46 GETTABLEKS                       R11 R11 K14 ["createElement"]
-       48 GETUPVAL                         R12 4
-       49 CALL                             R11 1 1
-       50 SETTABLEKS                       R11 R10 K11 ["MeshPartTool"]
-       52 JUMPIF                           R8 ; [+7]
-       53 JUMPIFNOT                        R7 ; [+6]
-       54 GETUPVAL                         R11 2
-       55 GETTABLEKS                       R11 R11 K14 ["createElement"]
-       57 GETUPVAL                         R12 5
-       58 CALL                             R11 1 1
-       59 JUMPIF                           R11 ; [+1]
-       60 LOADNIL                          R11
-       61 SETTABLEKS                       R11 R10 K12 ["LuaMeshEditingModuleWrapper"]
-       63 CALL                             R9 1 -1
-       64 RETURN                           R9 -1
+       27 GETUPVAL                         R9 2
+       28 GETTABLEKS                       R9 R9 K8 ["createFragment"]
+       30 DUPTABLE                         R10 K12 [{"WorkspaceEditorControls", "MeshPartTool", "LuaMeshEditingModuleWrapper"}]
+       31 GETUPVAL                         R11 2
+       32 GETTABLEKS                       R11 R11 K13 ["createElement"]
+       34 GETUPVAL                         R12 3
+       35 CALL                             R11 1 1
+       36 SETTABLEKS                       R11 R10 K9 ["WorkspaceEditorControls"]
+       38 MOVE                             R11 R6
+       39 JUMPIFNOT                        R11 ; [+5]
+       40 GETUPVAL                         R11 2
+       41 GETTABLEKS                       R11 R11 K13 ["createElement"]
+       43 GETUPVAL                         R12 4
+       44 CALL                             R11 1 1
+       45 SETTABLEKS                       R11 R10 K10 ["MeshPartTool"]
+       47 JUMPIF                           R8 ; [+7]
+       48 JUMPIFNOT                        R7 ; [+6]
+       49 GETUPVAL                         R11 2
+       50 GETTABLEKS                       R11 R11 K13 ["createElement"]
+       52 GETUPVAL                         R12 5
+       53 CALL                             R11 1 1
+       54 JUMPIF                           R11 ; [+1]
+       55 LOADNIL                          R11
+       56 SETTABLEKS                       R11 R10 K11 ["LuaMeshEditingModuleWrapper"]
+       58 CALL                             R9 1 -1
+       59 RETURN                           R9 -1
 
 PROTO_3:
         0 LOADB                            R2 0

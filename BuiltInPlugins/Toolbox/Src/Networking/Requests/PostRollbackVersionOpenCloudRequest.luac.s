@@ -3,10 +3,11 @@ PROTO_0:
         1 GETUPVAL                         R3 1
         2 GETUPVAL                         R4 2
         3 GETUPVAL                         R5 3
-        4 CALL                             R3 2 -1
-        5 NAMECALL                         R1 R1 K0 ["dispatch"]
-        7 CALL                             R1 -1 0
-        8 RETURN                           R0 0
+        4 GETUPVAL                         R6 4
+        5 CALL                             R3 3 -1
+        6 NAMECALL                         R1 R1 K0 ["dispatch"]
+        8 CALL                             R1 -1 0
+        9 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R1 0
@@ -35,23 +36,25 @@ PROTO_2:
         8 CAPTURE                          UPVAL U3
         9 CAPTURE                          UPVAL U0
        10 CAPTURE                          UPVAL U1
-       11 NEWCLOSURE                       R4 P1
-       12 CAPTURE                          UPVAL U4
-       13 CAPTURE                          VAL R0
-       14 CAPTURE                          UPVAL U5
-       15 NAMECALL                         R1 R1 K1 ["andThen"]
-       17 CALL                             R1 3 -1
-       18 RETURN                           R1 -1
+       11 CAPTURE                          UPVAL U4
+       12 NEWCLOSURE                       R4 P1
+       13 CAPTURE                          UPVAL U5
+       14 CAPTURE                          VAL R0
+       15 CAPTURE                          UPVAL U6
+       16 NAMECALL                         R1 R1 K1 ["andThen"]
+       18 CALL                             R1 3 -1
+       19 RETURN                           R1 -1
 
 PROTO_3:
-        0 NEWCLOSURE                       R3 P0
+        0 NEWCLOSURE                       R4 P0
         1 CAPTURE                          VAL R0
         2 CAPTURE                          VAL R1
         3 CAPTURE                          VAL R2
         4 CAPTURE                          UPVAL U0
-        5 CAPTURE                          UPVAL U1
-        6 CAPTURE                          UPVAL U2
-        7 RETURN                           R3 1
+        5 CAPTURE                          VAL R3
+        6 CAPTURE                          UPVAL U1
+        7 CAPTURE                          UPVAL U2
+        8 RETURN                           R4 1
 
 MAIN:
         0 PREPVARARGS                      0

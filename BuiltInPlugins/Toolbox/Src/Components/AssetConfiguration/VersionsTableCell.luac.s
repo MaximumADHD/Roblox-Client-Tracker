@@ -23,43 +23,48 @@ PROTO_0:
 PROTO_1:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 1
-        2 JUMPIFNOT                        R1 ; [+1]
-        3 RETURN                           R0 0
-        4 GETUPVAL                         R1 1
-        5 GETTABLEKS                       R1 R1 K0 ["props"]
-        7 GETTABLEKS                       R2 R1 K1 ["CellProps"]
-        9 GETTABLEKS                       R2 R2 K2 ["OnClickDesc"]
-       11 GETUPVAL                         R3 1
-       12 DUPTABLE                         R5 K4 [{"inputText"}]
-       13 GETUPVAL                         R7 1
-       14 GETTABLEKS                       R7 R7 K0 ["props"]
-       16 GETTABLEKS                       R7 R7 K5 ["ColumnIndex"]
-       18 JUMPIFNOTEQKN                    R7 K6 [2] ; [+9]
-       20 GETUPVAL                         R6 1
-       21 GETTABLEKS                       R6 R6 K0 ["props"]
-       23 GETTABLEKS                       R6 R6 K7 ["Value"]
-       25 GETTABLEKS                       R6 R6 K8 ["versionDescription"]
-       27 JUMP                             ; [+1]
-       28 LOADK                            R6 K9 [""]
-       29 SETTABLEKS                       R6 R5 K3 ["inputText"]
-       31 NAMECALL                         R3 R3 K10 ["setState"]
-       33 CALL                             R3 2 0
-       34 GETTABLEKS                       R3 R1 K1 ["CellProps"]
-       36 GETTABLEKS                       R3 R3 K11 ["OpenInputKey"]
-       38 JUMPIFEQ                         R3 R0 ; [+9]
-       40 JUMPIFNOT                        R2 ; [+7]
-       41 MOVE                             R3 R2
-       42 MOVE                             R4 R0
-       43 GETTABLEKS                       R5 R1 K1 ["CellProps"]
-       45 GETTABLEKS                       R5 R5 K12 ["PreviousInput"]
-       47 CALL                             R3 2 0
-       48 GETTABLEKS                       R3 R1 K1 ["CellProps"]
-       50 GETTABLEKS                       R3 R3 K13 ["SetPreviousInput"]
-       52 GETUPVAL                         R4 1
-       53 GETTABLEKS                       R4 R4 K14 ["state"]
-       55 GETTABLEKS                       R4 R4 K3 ["inputText"]
-       57 CALL                             R3 1 0
-       58 RETURN                           R0 0
+        2 JUMPIFNOT                        R1 ; [+9]
+        3 GETUPVAL                         R1 1
+        4 GETTABLEKS                       R1 R1 K0 ["props"]
+        6 GETTABLEKS                       R1 R1 K1 ["CellProps"]
+        8 GETTABLEKS                       R1 R1 K2 ["SupportsVersionNotes"]
+       10 JUMPIF                           R1 ; [+1]
+       11 RETURN                           R0 0
+       12 GETUPVAL                         R1 1
+       13 GETTABLEKS                       R1 R1 K0 ["props"]
+       15 GETTABLEKS                       R2 R1 K1 ["CellProps"]
+       17 GETTABLEKS                       R2 R2 K3 ["OnClickDesc"]
+       19 GETUPVAL                         R3 1
+       20 DUPTABLE                         R5 K5 [{"inputText"}]
+       21 GETUPVAL                         R7 1
+       22 GETTABLEKS                       R7 R7 K0 ["props"]
+       24 GETTABLEKS                       R7 R7 K6 ["ColumnIndex"]
+       26 JUMPIFNOTEQKN                    R7 K7 [2] ; [+9]
+       28 GETUPVAL                         R6 1
+       29 GETTABLEKS                       R6 R6 K0 ["props"]
+       31 GETTABLEKS                       R6 R6 K8 ["Value"]
+       33 GETTABLEKS                       R6 R6 K9 ["versionDescription"]
+       35 JUMP                             ; [+1]
+       36 LOADK                            R6 K10 [""]
+       37 SETTABLEKS                       R6 R5 K4 ["inputText"]
+       39 NAMECALL                         R3 R3 K11 ["setState"]
+       41 CALL                             R3 2 0
+       42 GETTABLEKS                       R3 R1 K1 ["CellProps"]
+       44 GETTABLEKS                       R3 R3 K12 ["OpenInputKey"]
+       46 JUMPIFEQ                         R3 R0 ; [+9]
+       48 JUMPIFNOT                        R2 ; [+7]
+       49 MOVE                             R3 R2
+       50 MOVE                             R4 R0
+       51 GETTABLEKS                       R5 R1 K1 ["CellProps"]
+       53 GETTABLEKS                       R5 R5 K13 ["PreviousInput"]
+       55 CALL                             R3 2 0
+       56 GETTABLEKS                       R3 R1 K1 ["CellProps"]
+       58 GETTABLEKS                       R3 R3 K14 ["SetPreviousInput"]
+       60 GETUPVAL                         R4 1
+       61 GETTABLEKS                       R4 R4 K15 ["state"]
+       63 GETTABLEKS                       R4 R4 K4 ["inputText"]
+       65 CALL                             R3 1 0
+       66 RETURN                           R0 0
 
 PROTO_2:
         0 GETUPVAL                         R0 0
@@ -507,105 +512,108 @@ PROTO_13:
       368 RETURN                           R8 1
       369 GETUPVAL                         R9 8
       370 CALL                             R9 0 1
-      371 JUMPIFNOT                        R9 ; [+13]
-      372 GETTABLEKS                       R9 R1 K2 ["Value"]
-      374 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
-      376 JUMPIFEQKS                       R9 K9 [""] ; [+6]
-      378 GETTABLEKS                       R9 R1 K2 ["Value"]
-      380 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
-      382 JUMPIF                           R9 ; [+2]
-      383 LOADNIL                          R8
-      384 RETURN                           R8 1
-      385 GETTABLEKS                       R9 R1 K2 ["Value"]
-      387 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
-      389 JUMPIFEQKS                       R9 K9 [""] ; [+6]
-      391 GETTABLEKS                       R9 R1 K2 ["Value"]
-      393 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
-      395 JUMPIF                           R9 ; [+51]
-      396 GETUPVAL                         R8 2
-      397 GETTABLEKS                       R8 R8 K24 ["createElement"]
-      399 GETUPVAL                         R9 9
-      400 DUPTABLE                         R10 K100 [{"Style", "Text", "Position", "OnClick"}]
-      401 DUPTABLE                         R11 K104 [{["Font"], ["TextSize"], ["ForceUnderline"] = True, ["ShowUnderline"] = True, ["TextColor"]}]
-      402 GETUPVAL                         R12 7
-      403 GETTABLEKS                       R12 R12 K92 ["FONT"]
-      405 SETTABLEKS                       R12 R11 K89 ["Font"]
+      371 JUMPIFNOT                        R9 ; [+18]
+      372 GETTABLEKS                       R9 R1 K11 ["CellProps"]
+      374 GETTABLEKS                       R9 R9 K99 ["SupportsVersionNotes"]
+      376 JUMPIF                           R9 ; [+13]
+      377 GETTABLEKS                       R9 R1 K2 ["Value"]
+      379 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
+      381 JUMPIFEQKS                       R9 K9 [""] ; [+6]
+      383 GETTABLEKS                       R9 R1 K2 ["Value"]
+      385 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
+      387 JUMPIF                           R9 ; [+2]
+      388 LOADNIL                          R8
+      389 RETURN                           R8 1
+      390 GETTABLEKS                       R9 R1 K2 ["Value"]
+      392 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
+      394 JUMPIFEQKS                       R9 K9 [""] ; [+6]
+      396 GETTABLEKS                       R9 R1 K2 ["Value"]
+      398 GETTABLEKS                       R9 R9 K3 ["versionDescription"]
+      400 JUMPIF                           R9 ; [+51]
+      401 GETUPVAL                         R8 2
+      402 GETTABLEKS                       R8 R8 K24 ["createElement"]
+      404 GETUPVAL                         R9 9
+      405 DUPTABLE                         R10 K101 [{"Style", "Text", "Position", "OnClick"}]
+      406 DUPTABLE                         R11 K105 [{["Font"], ["TextSize"], ["ForceUnderline"] = True, ["ShowUnderline"] = True, ["TextColor"]}]
       407 GETUPVAL                         R12 7
-      408 GETTABLEKS                       R12 R12 K91 ["FONT_SIZE_LARGE"]
-      410 SETTABLEKS                       R12 R11 K88 ["TextSize"]
-      412 GETTABLEKS                       R12 R1 K11 ["CellProps"]
-      414 GETTABLEKS                       R12 R12 K105 ["Theme"]
-      416 GETTABLEKS                       R12 R12 K106 ["textColor"]
-      418 SETTABLEKS                       R12 R11 K103 ["TextColor"]
-      420 SETTABLEKS                       R11 R10 K46 ["Style"]
-      422 GETTABLEKS                       R11 R1 K52 ["Localization"]
-      424 LOADK                            R13 K53 ["AssetConfigVersions"]
-      425 LOADK                            R14 K107 ["AddNote"]
-      426 NAMECALL                         R11 R11 K55 ["getText"]
-      428 CALL                             R11 3 1
-      429 SETTABLEKS                       R11 R10 K41 ["Text"]
-      431 GETIMPORT                        R11 K36 [UDim2.new]
-      433 LOADN                            R12 0
-      434 LOADN                            R13 2
-      435 LOADN                            R14 0
-      436 LOADN                            R15 5
-      437 CALL                             R11 4 1
-      438 SETTABLEKS                       R11 R10 K99 ["Position"]
-      440 NEWCLOSURE                       R11 P4
-      441 CAPTURE                          VAL R0
-      442 CAPTURE                          VAL R1
-      443 SETTABLEKS                       R11 R10 K83 ["OnClick"]
-      445 CALL                             R8 2 1
-      446 RETURN                           R8 1
-      447 GETUPVAL                         R8 2
-      448 GETTABLEKS                       R8 R8 K24 ["createElement"]
-      450 GETUPVAL                         R9 9
-      451 DUPTABLE                         R10 K111 [{"Style", "Text", "TextWrapped", "Position", "TextXAlignment", "TextYAlignment", "OnClick"}]
-      452 DUPTABLE                         R11 K112 [{"Font", "TextSize", "TextColor"}]
-      453 GETUPVAL                         R12 7
-      454 GETTABLEKS                       R12 R12 K92 ["FONT"]
-      456 SETTABLEKS                       R12 R11 K89 ["Font"]
+      408 GETTABLEKS                       R12 R12 K92 ["FONT"]
+      410 SETTABLEKS                       R12 R11 K89 ["Font"]
+      412 GETUPVAL                         R12 7
+      413 GETTABLEKS                       R12 R12 K91 ["FONT_SIZE_LARGE"]
+      415 SETTABLEKS                       R12 R11 K88 ["TextSize"]
+      417 GETTABLEKS                       R12 R1 K11 ["CellProps"]
+      419 GETTABLEKS                       R12 R12 K106 ["Theme"]
+      421 GETTABLEKS                       R12 R12 K107 ["textColor"]
+      423 SETTABLEKS                       R12 R11 K104 ["TextColor"]
+      425 SETTABLEKS                       R11 R10 K46 ["Style"]
+      427 GETTABLEKS                       R11 R1 K52 ["Localization"]
+      429 LOADK                            R13 K53 ["AssetConfigVersions"]
+      430 LOADK                            R14 K108 ["AddNote"]
+      431 NAMECALL                         R11 R11 K55 ["getText"]
+      433 CALL                             R11 3 1
+      434 SETTABLEKS                       R11 R10 K41 ["Text"]
+      436 GETIMPORT                        R11 K36 [UDim2.new]
+      438 LOADN                            R12 0
+      439 LOADN                            R13 2
+      440 LOADN                            R14 0
+      441 LOADN                            R15 5
+      442 CALL                             R11 4 1
+      443 SETTABLEKS                       R11 R10 K100 ["Position"]
+      445 NEWCLOSURE                       R11 P4
+      446 CAPTURE                          VAL R0
+      447 CAPTURE                          VAL R1
+      448 SETTABLEKS                       R11 R10 K83 ["OnClick"]
+      450 CALL                             R8 2 1
+      451 RETURN                           R8 1
+      452 GETUPVAL                         R8 2
+      453 GETTABLEKS                       R8 R8 K24 ["createElement"]
+      455 GETUPVAL                         R9 9
+      456 DUPTABLE                         R10 K112 [{"Style", "Text", "TextWrapped", "Position", "TextXAlignment", "TextYAlignment", "OnClick"}]
+      457 DUPTABLE                         R11 K113 [{"Font", "TextSize", "TextColor"}]
       458 GETUPVAL                         R12 7
-      459 GETTABLEKS                       R12 R12 K91 ["FONT_SIZE_LARGE"]
-      461 SETTABLEKS                       R12 R11 K88 ["TextSize"]
-      463 JUMPIFNOT                        R7 ; [+7]
-      464 GETTABLEKS                       R12 R1 K11 ["CellProps"]
-      466 GETTABLEKS                       R12 R12 K105 ["Theme"]
-      468 GETTABLEKS                       R12 R12 K113 ["errorColor"]
-      470 JUMP                             ; [+6]
-      471 GETTABLEKS                       R12 R1 K11 ["CellProps"]
-      473 GETTABLEKS                       R12 R12 K105 ["Theme"]
-      475 GETTABLEKS                       R12 R12 K106 ["textColor"]
-      477 SETTABLEKS                       R12 R11 K103 ["TextColor"]
-      479 SETTABLEKS                       R11 R10 K46 ["Style"]
-      481 JUMPIFNOT                        R3 ; [+2]
-      482 MOVE                             R11 R4
-      483 JUMP                             ; [+4]
-      484 GETTABLEKS                       R11 R1 K2 ["Value"]
-      486 GETTABLEKS                       R11 R11 K3 ["versionDescription"]
-      488 SETTABLEKS                       R11 R10 K41 ["Text"]
-      490 JUMPIFNOT                        R3 ; [+2]
-      491 LOADNIL                          R11
-      492 JUMP                             ; [+1]
-      493 LOADB                            R11 1
-      494 SETTABLEKS                       R11 R10 K108 ["TextWrapped"]
-      496 GETIMPORT                        R11 K36 [UDim2.new]
-      498 LOADN                            R12 0
-      499 LOADN                            R13 2
-      500 LOADN                            R14 0
-      501 LOADN                            R15 1
-      502 CALL                             R11 4 1
-      503 SETTABLEKS                       R11 R10 K99 ["Position"]
-      505 GETIMPORT                        R11 K115 [Enum.TextXAlignment.Left]
-      507 SETTABLEKS                       R11 R10 K109 ["TextXAlignment"]
-      509 GETIMPORT                        R11 K117 [Enum.TextYAlignment.Top]
-      511 SETTABLEKS                       R11 R10 K110 ["TextYAlignment"]
-      513 NEWCLOSURE                       R11 P5
-      514 CAPTURE                          VAL R0
-      515 CAPTURE                          VAL R1
-      516 SETTABLEKS                       R11 R10 K83 ["OnClick"]
-      518 CALL                             R8 2 1
-      519 RETURN                           R8 1
+      459 GETTABLEKS                       R12 R12 K92 ["FONT"]
+      461 SETTABLEKS                       R12 R11 K89 ["Font"]
+      463 GETUPVAL                         R12 7
+      464 GETTABLEKS                       R12 R12 K91 ["FONT_SIZE_LARGE"]
+      466 SETTABLEKS                       R12 R11 K88 ["TextSize"]
+      468 JUMPIFNOT                        R7 ; [+7]
+      469 GETTABLEKS                       R12 R1 K11 ["CellProps"]
+      471 GETTABLEKS                       R12 R12 K106 ["Theme"]
+      473 GETTABLEKS                       R12 R12 K114 ["errorColor"]
+      475 JUMP                             ; [+6]
+      476 GETTABLEKS                       R12 R1 K11 ["CellProps"]
+      478 GETTABLEKS                       R12 R12 K106 ["Theme"]
+      480 GETTABLEKS                       R12 R12 K107 ["textColor"]
+      482 SETTABLEKS                       R12 R11 K104 ["TextColor"]
+      484 SETTABLEKS                       R11 R10 K46 ["Style"]
+      486 JUMPIFNOT                        R3 ; [+2]
+      487 MOVE                             R11 R4
+      488 JUMP                             ; [+4]
+      489 GETTABLEKS                       R11 R1 K2 ["Value"]
+      491 GETTABLEKS                       R11 R11 K3 ["versionDescription"]
+      493 SETTABLEKS                       R11 R10 K41 ["Text"]
+      495 JUMPIFNOT                        R3 ; [+2]
+      496 LOADNIL                          R11
+      497 JUMP                             ; [+1]
+      498 LOADB                            R11 1
+      499 SETTABLEKS                       R11 R10 K109 ["TextWrapped"]
+      501 GETIMPORT                        R11 K36 [UDim2.new]
+      503 LOADN                            R12 0
+      504 LOADN                            R13 2
+      505 LOADN                            R14 0
+      506 LOADN                            R15 1
+      507 CALL                             R11 4 1
+      508 SETTABLEKS                       R11 R10 K100 ["Position"]
+      510 GETIMPORT                        R11 K116 [Enum.TextXAlignment.Left]
+      512 SETTABLEKS                       R11 R10 K110 ["TextXAlignment"]
+      514 GETIMPORT                        R11 K118 [Enum.TextYAlignment.Top]
+      516 SETTABLEKS                       R11 R10 K111 ["TextYAlignment"]
+      518 NEWCLOSURE                       R11 P5
+      519 CAPTURE                          VAL R0
+      520 CAPTURE                          VAL R1
+      521 SETTABLEKS                       R11 R10 K83 ["OnClick"]
+      523 CALL                             R8 2 1
+      524 RETURN                           R8 1
 
 PROTO_14:
         0 GETUPVAL                         R0 0

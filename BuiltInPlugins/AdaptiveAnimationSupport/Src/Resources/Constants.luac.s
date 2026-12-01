@@ -57,64 +57,68 @@ MAIN:
        82 SETTABLEKS                       R1 R0 K49 ["BONE_RADIUS_FRACTION"]
        84 LOADK                            R1 K50 [1.025]
        85 SETTABLEKS                       R1 R0 K51 ["SPHERE_STROKE_PCT"]
-       87 LOADB                            R1 0
-       88 SETTABLEKS                       R1 R0 K52 ["SIZE_ENABLED"]
-       90 LOADN                            R1 24
-       91 SETTABLEKS                       R1 R0 K53 ["CIRCLE_SEGMENTS"]
-       93 LOADK                            R1 K48 [0.2]
-       94 SETTABLEKS                       R1 R0 K54 ["WIRE_TRANSPARENCY"]
-       96 LOADK                            R1 K55 [0.7]
-       97 SETTABLEKS                       R1 R0 K56 ["MESH_TRANSPARENCY"]
-       99 LOADK                            R1 K57 [0.35]
-      100 SETTABLEKS                       R1 R0 K58 ["ADORNMENT_TRANSPARENCY"]
-      102 DUPTABLE                         R1 K67 [{"BONE_MAPPED", "BONE_UNMAPPED", "BONE_SELECTED", "BONE_MAPPED_HOVER", "BONE_UNMAPPED_HOVER", "BONE_UNMAPPED_DARK", "BONE_OTHER_MAPPED", "BONE_EDGE"}]
-      103 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      105 LOADN                            R3 230
-      106 LOADN                            R4 104
-      107 LOADN                            R5 10
-      108 CALL                             R2 3 1
-      109 SETTABLEKS                       R2 R1 K59 ["BONE_MAPPED"]
-      111 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      113 LOADN                            R3 128
-      114 LOADN                            R4 137
-      115 LOADN                            R5 172
-      116 CALL                             R2 3 1
-      117 SETTABLEKS                       R2 R1 K60 ["BONE_UNMAPPED"]
-      119 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      121 LOADN                            R3 51
-      122 LOADN                            R4 95
-      123 LOADN                            R5 255
-      124 CALL                             R2 3 1
-      125 SETTABLEKS                       R2 R1 K61 ["BONE_SELECTED"]
-      127 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      129 LOADN                            R3 239
-      130 LOADN                            R4 209
-      131 LOADN                            R5 184
-      132 CALL                             R2 3 1
-      133 SETTABLEKS                       R2 R1 K62 ["BONE_MAPPED_HOVER"]
-      135 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      137 LOADN                            R3 196
-      138 LOADN                            R4 201
-      139 LOADN                            R5 217
-      140 CALL                             R2 3 1
-      141 SETTABLEKS                       R2 R1 K63 ["BONE_UNMAPPED_HOVER"]
-      143 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      145 LOADN                            R3 100
-      146 LOADN                            R4 100
-      147 LOADN                            R5 100
-      148 CALL                             R2 3 1
-      149 SETTABLEKS                       R2 R1 K64 ["BONE_UNMAPPED_DARK"]
-      151 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      153 LOADN                            R3 153
-      154 LOADN                            R4 69
-      155 LOADN                            R5 7
-      156 CALL                             R2 3 1
-      157 SETTABLEKS                       R2 R1 K65 ["BONE_OTHER_MAPPED"]
-      159 GETIMPORT                        R2 K70 [Color3.fromRGB]
-      161 LOADN                            R3 68
-      162 LOADN                            R4 73
-      163 LOADN                            R5 100
-      164 CALL                             R2 3 1
-      165 SETTABLEKS                       R2 R1 K66 ["BONE_EDGE"]
-      167 SETTABLEKS                       R1 R0 K71 ["Colors"]
-      169 RETURN                           R0 1
+       87 LOADK                            R1 K42 [0.1]
+       88 SETTABLEKS                       R1 R0 K52 ["JOINT_SIZE_MIN"]
+       90 LOADN                            R1 20
+       91 SETTABLEKS                       R1 R0 K53 ["JOINT_SIZE_MAX"]
+       93 LOADK                            R1 K54 [0.3]
+       94 SETTABLEKS                       R1 R0 K55 ["JOINT_SIZE_HANDLE_MIN"]
+       96 LOADN                            R1 24
+       97 SETTABLEKS                       R1 R0 K56 ["CIRCLE_SEGMENTS"]
+       99 LOADK                            R1 K48 [0.2]
+      100 SETTABLEKS                       R1 R0 K57 ["WIRE_TRANSPARENCY"]
+      102 LOADK                            R1 K58 [0.7]
+      103 SETTABLEKS                       R1 R0 K59 ["MESH_TRANSPARENCY"]
+      105 LOADK                            R1 K60 [0.35]
+      106 SETTABLEKS                       R1 R0 K61 ["ADORNMENT_TRANSPARENCY"]
+      108 DUPTABLE                         R1 K70 [{"BONE_MAPPED", "BONE_UNMAPPED", "BONE_SELECTED", "BONE_MAPPED_HOVER", "BONE_UNMAPPED_HOVER", "BONE_UNMAPPED_DARK", "BONE_OTHER_MAPPED", "BONE_EDGE"}]
+      109 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      111 LOADN                            R3 230
+      112 LOADN                            R4 104
+      113 LOADN                            R5 10
+      114 CALL                             R2 3 1
+      115 SETTABLEKS                       R2 R1 K62 ["BONE_MAPPED"]
+      117 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      119 LOADN                            R3 128
+      120 LOADN                            R4 137
+      121 LOADN                            R5 172
+      122 CALL                             R2 3 1
+      123 SETTABLEKS                       R2 R1 K63 ["BONE_UNMAPPED"]
+      125 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      127 LOADN                            R3 51
+      128 LOADN                            R4 95
+      129 LOADN                            R5 255
+      130 CALL                             R2 3 1
+      131 SETTABLEKS                       R2 R1 K64 ["BONE_SELECTED"]
+      133 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      135 LOADN                            R3 239
+      136 LOADN                            R4 209
+      137 LOADN                            R5 184
+      138 CALL                             R2 3 1
+      139 SETTABLEKS                       R2 R1 K65 ["BONE_MAPPED_HOVER"]
+      141 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      143 LOADN                            R3 196
+      144 LOADN                            R4 201
+      145 LOADN                            R5 217
+      146 CALL                             R2 3 1
+      147 SETTABLEKS                       R2 R1 K66 ["BONE_UNMAPPED_HOVER"]
+      149 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      151 LOADN                            R3 100
+      152 LOADN                            R4 100
+      153 LOADN                            R5 100
+      154 CALL                             R2 3 1
+      155 SETTABLEKS                       R2 R1 K67 ["BONE_UNMAPPED_DARK"]
+      157 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      159 LOADN                            R3 153
+      160 LOADN                            R4 69
+      161 LOADN                            R5 7
+      162 CALL                             R2 3 1
+      163 SETTABLEKS                       R2 R1 K68 ["BONE_OTHER_MAPPED"]
+      165 GETIMPORT                        R2 K73 [Color3.fromRGB]
+      167 LOADN                            R3 68
+      168 LOADN                            R4 73
+      169 LOADN                            R5 100
+      170 CALL                             R2 3 1
+      171 SETTABLEKS                       R2 R1 K69 ["BONE_EDGE"]
+      173 SETTABLEKS                       R1 R0 K74 ["Colors"]
+      175 RETURN                           R0 1

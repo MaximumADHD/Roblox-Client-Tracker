@@ -1,5 +1,12 @@
 PROTO_0:
         0 GETIMPORT                        R0 K1 [game]
+        2 LOADK                            R2 K2 ["EnableSystemMenuDebugLogging"]
+        3 NAMECALL                         R0 R0 K3 ["GetFastFlag"]
+        5 CALL                             R0 2 -1
+        6 RETURN                           R0 -1
+
+PROTO_1:
+        0 GETIMPORT                        R0 K1 [game]
         2 LOADK                            R2 K2 ["EnableLuauSystemMenu2"]
         3 NAMECALL                         R0 R0 K3 ["GetFastFlag"]
         5 CALL                             R0 2 -1
@@ -17,7 +24,14 @@ MAIN:
        11 LOADB                            R3 0
        12 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
        14 CALL                             R0 3 0
-       15 DUPTABLE                         R0 K6 [{"getFFlagEnableLuauSystemMenu"}]
-       16 DUPCLOSURE                       R1 K7 [PROTO_0]
-       17 SETTABLEKS                       R1 R0 K5 ["getFFlagEnableLuauSystemMenu"]
-       19 RETURN                           R0 1
+       15 GETIMPORT                        R0 K1 [game]
+       17 LOADK                            R2 K5 ["EnableSystemMenuDebugLogging"]
+       18 LOADB                            R3 0
+       19 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
+       21 CALL                             R0 3 0
+       22 DUPTABLE                         R0 K8 [{"getFFlagEnableSystemMenuDebugLogging", "getFFlagEnableLuauSystemMenu"}]
+       23 DUPCLOSURE                       R1 K9 [PROTO_0]
+       24 SETTABLEKS                       R1 R0 K6 ["getFFlagEnableSystemMenuDebugLogging"]
+       26 DUPCLOSURE                       R1 K10 [PROTO_1]
+       27 SETTABLEKS                       R1 R0 K7 ["getFFlagEnableLuauSystemMenu"]
+       29 RETURN                           R0 1

@@ -25,27 +25,40 @@ MAIN:
         8 NAMECALL                         R0 R0 K5 ["FindFirstAncestor"]
        10 CALL                             R0 2 1
        11 GETIMPORT                        R1 K7 [require]
-       13 GETTABLEKS                       R2 R0 K8 ["Packages"]
-       15 GETTABLEKS                       R2 R2 K9 ["TestLoader"]
-       17 CALL                             R1 1 1
-       18 GETTABLEKS                       R2 R1 K10 ["launch"]
-       20 LOADK                            R3 K4 ["ControlsEmulator"]
-       21 GETTABLEKS                       R4 R0 K11 ["Src"]
-       23 CALL                             R2 2 0
-       24 GETTABLEKS                       R2 R1 K12 ["isCli"]
-       26 CALL                             R2 0 1
-       27 JUMPIFNOT                        R2 ; [+1]
-       28 RETURN                           R0 0
-       29 GETIMPORT                        R2 K1 [plugin]
-       31 GETTABLEKS                       R2 R2 K13 ["MultipleDocumentInterfaceInstance"]
-       33 GETTABLEKS                       R3 R2 K14 ["FocusedDataModelSession"]
-       35 GETTABLEKS                       R4 R3 K15 ["CurrentDataModelTypeAboutToChange"]
-       37 DUPCLOSURE                       R6 K16 [PROTO_0]
-       38 NAMECALL                         R4 R4 K17 ["Connect"]
-       40 CALL                             R4 2 0
-       41 GETTABLEKS                       R4 R3 K18 ["CurrentDataModelTypeChanged"]
-       43 DUPCLOSURE                       R6 K19 [PROTO_1]
-       44 CAPTURE                          VAL R3
-       45 NAMECALL                         R4 R4 K17 ["Connect"]
-       47 CALL                             R4 2 0
-       48 RETURN                           R0 0
+       13 GETTABLEKS                       R2 R0 K8 ["Bin"]
+       15 GETTABLEKS                       R2 R2 K9 ["Common"]
+       17 GETTABLEKS                       R2 R2 K10 ["defineLuaFlags"]
+       19 CALL                             R1 1 1
+       20 GETIMPORT                        R2 K7 [require]
+       22 GETTABLEKS                       R3 R0 K11 ["Packages"]
+       24 GETTABLEKS                       R3 R3 K12 ["TestLoader"]
+       26 CALL                             R2 1 1
+       27 GETTABLEKS                       R3 R2 K13 ["launch"]
+       29 LOADK                            R4 K4 ["ControlsEmulator"]
+       30 GETTABLEKS                       R5 R0 K14 ["Src"]
+       32 CALL                             R3 2 0
+       33 GETTABLEKS                       R3 R2 K15 ["isCli"]
+       35 CALL                             R3 0 1
+       36 JUMPIFNOT                        R3 ; [+1]
+       37 RETURN                           R0 0
+       38 GETIMPORT                        R3 K1 [plugin]
+       40 GETTABLEKS                       R3 R3 K16 ["MultipleDocumentInterfaceInstance"]
+       42 GETTABLEKS                       R4 R3 K17 ["FocusedDataModelSession"]
+       44 GETTABLEKS                       R5 R4 K18 ["CurrentDataModelTypeAboutToChange"]
+       46 DUPCLOSURE                       R7 K19 [PROTO_0]
+       47 NAMECALL                         R5 R5 K20 ["Connect"]
+       49 CALL                             R5 2 0
+       50 GETTABLEKS                       R5 R4 K21 ["CurrentDataModelTypeChanged"]
+       52 DUPCLOSURE                       R7 K22 [PROTO_1]
+       53 CAPTURE                          VAL R4
+       54 NAMECALL                         R5 R5 K20 ["Connect"]
+       56 CALL                             R5 2 0
+       57 GETTABLEKS                       R5 R1 K23 ["getFFlagStandaloneLazyLoad"]
+       59 CALL                             R5 0 1
+       60 JUMPIFNOT                        R5 ; [+8]
+       61 GETIMPORT                        R5 K1 [plugin]
+       63 LOADK                            R7 K24 ["DmReplayed"]
+       64 GETTABLEKS                       R8 R4 K25 ["CurrentDataModelType"]
+       66 NAMECALL                         R5 R5 K26 ["Invoke"]
+       68 CALL                             R5 3 0
+       69 RETURN                           R0 0

@@ -251,14 +251,16 @@ PROTO_8:
        27 MOVE                             R2 R0
        28 GETUPVAL                         R3 5
        29 LOADB                            R4 1
-       30 CALL                             R1 3 1
-       31 CALL                             R1 0 0
-       32 GETUPVAL                         R1 6
-       33 JUMPIFNOT                        R1 ; [+4]
-       34 GETUPVAL                         R1 6
-       35 GETTABLEKS                       R2 R0 K4 ["ErrorMessages"]
-       37 CALL                             R1 1 0
-       38 RETURN                           R0 0
+       30 GETUPVAL                         R5 1
+       31 GETTABLEKS                       R5 R5 K4 ["plugin"]
+       33 CALL                             R1 4 1
+       34 CALL                             R1 0 0
+       35 GETUPVAL                         R1 6
+       36 JUMPIFNOT                        R1 ; [+4]
+       37 GETUPVAL                         R1 6
+       38 GETTABLEKS                       R2 R0 K5 ["ErrorMessages"]
+       40 CALL                             R1 1 0
+       41 RETURN                           R0 0
 
 PROTO_9:
         0 GETUPVAL                         R0 0

@@ -23,48 +23,52 @@ PROTO_1:
        21 SETTABLEKS                       R7 R6 K5 ["providers"]
        23 DUPTABLE                         R7 K8 [{"Screen"}]
        24 GETTABLEKS                       R9 R1 K9 ["type"]
-       26 JUMPIFNOTEQKS                    R9 K10 ["importer"] ; [+14]
+       26 JUMPIFNOTEQKS                    R9 K10 ["importer"] ; [+22]
        28 GETUPVAL                         R8 0
        29 GETTABLEKS                       R8 R8 K3 ["createElement"]
        31 GETUPVAL                         R9 2
-       32 DUPTABLE                         R10 K13 [{"sources", "close"}]
+       32 DUPTABLE                         R10 K15 [{"sources", "title", "fps", "close"}]
        33 GETTABLEKS                       R11 R1 K11 ["sources"]
        35 SETTABLEKS                       R11 R10 K11 ["sources"]
-       37 SETTABLEKS                       R3 R10 K12 ["close"]
-       39 CALL                             R8 2 1
-       40 JUMP                             ; [+44]
-       41 GETTABLEKS                       R9 R1 K9 ["type"]
-       43 JUMPIFNOTEQKS                    R9 K14 ["slicer"] ; [+16]
-       45 GETUPVAL                         R8 0
-       46 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       48 GETUPVAL                         R9 3
-       49 DUPTABLE                         R10 K17 [{"source", "setScreen", "close"}]
-       50 GETTABLEKS                       R11 R1 K15 ["source"]
-       52 SETTABLEKS                       R11 R10 K15 ["source"]
-       54 SETTABLEKS                       R2 R10 K16 ["setScreen"]
-       56 SETTABLEKS                       R3 R10 K12 ["close"]
-       58 CALL                             R8 2 1
-       59 JUMP                             ; [+25]
-       60 GETTABLEKS                       R9 R1 K9 ["type"]
-       62 JUMPIFNOTEQKS                    R9 K18 ["fileDialog"] ; [+12]
-       64 GETUPVAL                         R8 0
-       65 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       67 GETUPVAL                         R9 4
-       68 DUPTABLE                         R10 K20 [{"setScreen", "onClose"}]
-       69 SETTABLEKS                       R2 R10 K16 ["setScreen"]
-       71 SETTABLEKS                       R3 R10 K19 ["onClose"]
-       73 CALL                             R8 2 1
-       74 JUMP                             ; [+10]
-       75 GETTABLEKS                       R9 R1 K9 ["type"]
-       77 JUMPIFNOTEQKS                    R9 K21 ["none"] ; [+3]
-       79 LOADNIL                          R8
-       80 JUMP                             ; [+4]
-       81 GETUPVAL                         R8 5
-       82 GETTABLEKS                       R9 R1 K9 ["type"]
-       84 CALL                             R8 1 1
-       85 SETTABLEKS                       R8 R7 K7 ["Screen"]
-       87 CALL                             R4 3 -1
-       88 RETURN                           R4 -1
+       37 GETTABLEKS                       R11 R1 K12 ["title"]
+       39 SETTABLEKS                       R11 R10 K12 ["title"]
+       41 GETTABLEKS                       R11 R1 K13 ["fps"]
+       43 SETTABLEKS                       R11 R10 K13 ["fps"]
+       45 SETTABLEKS                       R3 R10 K14 ["close"]
+       47 CALL                             R8 2 1
+       48 JUMP                             ; [+44]
+       49 GETTABLEKS                       R9 R1 K9 ["type"]
+       51 JUMPIFNOTEQKS                    R9 K16 ["slicer"] ; [+16]
+       53 GETUPVAL                         R8 0
+       54 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       56 GETUPVAL                         R9 3
+       57 DUPTABLE                         R10 K19 [{"source", "setScreen", "close"}]
+       58 GETTABLEKS                       R11 R1 K17 ["source"]
+       60 SETTABLEKS                       R11 R10 K17 ["source"]
+       62 SETTABLEKS                       R2 R10 K18 ["setScreen"]
+       64 SETTABLEKS                       R3 R10 K14 ["close"]
+       66 CALL                             R8 2 1
+       67 JUMP                             ; [+25]
+       68 GETTABLEKS                       R9 R1 K9 ["type"]
+       70 JUMPIFNOTEQKS                    R9 K20 ["fileDialog"] ; [+12]
+       72 GETUPVAL                         R8 0
+       73 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       75 GETUPVAL                         R9 4
+       76 DUPTABLE                         R10 K22 [{"setScreen", "onClose"}]
+       77 SETTABLEKS                       R2 R10 K18 ["setScreen"]
+       79 SETTABLEKS                       R3 R10 K21 ["onClose"]
+       81 CALL                             R8 2 1
+       82 JUMP                             ; [+10]
+       83 GETTABLEKS                       R9 R1 K9 ["type"]
+       85 JUMPIFNOTEQKS                    R9 K23 ["none"] ; [+3]
+       87 LOADNIL                          R8
+       88 JUMP                             ; [+4]
+       89 GETUPVAL                         R8 5
+       90 GETTABLEKS                       R9 R1 K9 ["type"]
+       92 CALL                             R8 1 1
+       93 SETTABLEKS                       R8 R7 K7 ["Screen"]
+       95 CALL                             R4 3 -1
+       96 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

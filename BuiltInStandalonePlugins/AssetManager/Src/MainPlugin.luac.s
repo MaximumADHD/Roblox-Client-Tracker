@@ -76,47 +76,82 @@ PROTO_3:
        36 RETURN                           R0 0
 
 PROTO_4:
-        0 GETTABLEKS                       R2 R0 K0 ["state"]
-        2 GETTABLEKS                       R2 R2 K1 ["enabled"]
-        4 DUPTABLE                         R5 K3 [{["enabled"] = True}]
-        5 NAMECALL                         R3 R0 K4 ["setState"]
-        7 CALL                             R3 2 0
-        8 GETTABLEKS                       R3 R0 K5 ["cancelPendingOpenFromExternalTrigger"]
-       10 JUMPIFNOT                        R3 ; [+3]
-       11 GETTABLEKS                       R3 R0 K5 ["cancelPendingOpenFromExternalTrigger"]
-       13 CALL                             R3 0 0
-       14 DUPTABLE                         R3 K10 [{"ExplorerController", "LayoutController", "ItemsController", "SearchController"}]
-       15 GETTABLEKS                       R4 R0 K11 ["explorerController"]
-       17 SETTABLEKS                       R4 R3 K6 ["ExplorerController"]
-       19 GETTABLEKS                       R4 R0 K12 ["layoutController"]
-       21 SETTABLEKS                       R4 R3 K7 ["LayoutController"]
-       23 GETTABLEKS                       R4 R0 K13 ["itemsController"]
-       25 SETTABLEKS                       R4 R3 K8 ["ItemsController"]
-       27 GETTABLEKS                       R4 R0 K14 ["searchController"]
-       29 SETTABLEKS                       R4 R3 K9 ["SearchController"]
-       31 GETUPVAL                         R4 0
-       32 MOVE                             R5 R1
-       33 GETUPVAL                         R6 1
-       34 GETTABLEKS                       R6 R6 K15 ["join"]
-       36 MOVE                             R7 R3
-       37 DUPTABLE                         R8 K17 [{"PluginController"}]
-       38 GETTABLEKS                       R9 R0 K18 ["pluginController"]
-       40 SETTABLEKS                       R9 R8 K16 ["PluginController"]
-       42 CALL                             R6 2 1
-       43 NEWCLOSURE                       R7 P0
-       44 CAPTURE                          UPVAL U2
-       45 CAPTURE                          VAL R1
-       46 CAPTURE                          VAL R2
-       47 CAPTURE                          VAL R3
-       48 CALL                             R4 3 1
-       49 SETTABLEKS                       R4 R0 K5 ["cancelPendingOpenFromExternalTrigger"]
-       51 GETTABLEKS                       R4 R0 K19 ["props"]
-       53 GETTABLEKS                       R4 R4 K20 ["PluginLoaderContext"]
-       55 GETTABLEKS                       R4 R4 K21 ["mainDockWidget"]
-       57 JUMPIFNOT                        R4 ; [+3]
-       58 NAMECALL                         R5 R4 K22 ["RequestRaise"]
-       60 CALL                             R5 1 0
-       61 RETURN                           R0 0
+        0 GETTABLEKS                       R3 R0 K0 ["state"]
+        2 GETTABLEKS                       R3 R3 K1 ["enabled"]
+        4 DUPTABLE                         R6 K3 [{["enabled"] = True}]
+        5 NAMECALL                         R4 R0 K4 ["setState"]
+        7 CALL                             R4 2 0
+        8 JUMPIFNOT                        R2 ; [+55]
+        9 GETTABLEKS                       R4 R1 K5 ["Source"]
+       11 JUMPIFNOTEQKS                    R4 K6 ["AnimatedImageImporter"] ; [+52]
+       13 GETTABLEKS                       R4 R1 K7 ["ScopeType"]
+       15 GETUPVAL                         R5 0
+       16 GETTABLEKS                       R5 R5 K8 ["ASSET_MANAGER"]
+       18 GETTABLEKS                       R5 R5 K9 ["ENUMS"]
+       20 GETTABLEKS                       R5 R5 K10 ["SCOPE_TYPE"]
+       22 GETTABLEKS                       R5 R5 K11 ["RecentUploads"]
+       24 JUMPIFNOTEQ                      R4 R5 ; [+39]
+       26 GETTABLEKS                       R5 R1 K12 ["Selection"]
+       28 FASTCALL1                        TYPE R5 ; [+2]
+       29 GETIMPORT                        R4 K14 [type]
+       31 CALL                             R4 1 1
+       32 JUMPIFNOTEQKS                    R4 K15 ["table"] ; [+31]
+       34 GETTABLEKS                       R4 R1 K12 ["Selection"]
+       36 LOADNIL                          R5
+       37 LOADNIL                          R6
+       38 FORGPREP                         R4
+       39 FASTCALL1                        TYPE R8 ; [+3]
+       40 MOVE                             R10 R8
+       41 GETIMPORT                        R9 K14 [type]
+       43 CALL                             R9 1 1
+       44 JUMPIFNOTEQKS                    R9 K15 ["table"] ; [+17]
+       46 GETTABLEKS                       R10 R8 K16 ["Id"]
+       48 FASTCALL1                        TYPE R10 ; [+2]
+       49 GETIMPORT                        R9 K14 [type]
+       51 CALL                             R9 1 1
+       52 JUMPIFNOTEQKS                    R9 K17 ["number"] ; [+9]
+       54 GETTABLEKS                       R9 R0 K18 ["pluginController"]
+       56 GETTABLEKS                       R11 R8 K16 ["Id"]
+       58 LOADB                            R12 1
+       59 NAMECALL                         R9 R9 K19 ["processNewAsset"]
+       61 CALL                             R9 3 0
+       62 FORGLOOP                         R4 2 ; [-24]
+       64 GETTABLEKS                       R4 R0 K20 ["cancelPendingOpenFromExternalTrigger"]
+       66 JUMPIFNOT                        R4 ; [+3]
+       67 GETTABLEKS                       R4 R0 K20 ["cancelPendingOpenFromExternalTrigger"]
+       69 CALL                             R4 0 0
+       70 DUPTABLE                         R4 K25 [{"ExplorerController", "LayoutController", "ItemsController", "SearchController"}]
+       71 GETTABLEKS                       R5 R0 K26 ["explorerController"]
+       73 SETTABLEKS                       R5 R4 K21 ["ExplorerController"]
+       75 GETTABLEKS                       R5 R0 K27 ["layoutController"]
+       77 SETTABLEKS                       R5 R4 K22 ["LayoutController"]
+       79 GETTABLEKS                       R5 R0 K28 ["itemsController"]
+       81 SETTABLEKS                       R5 R4 K23 ["ItemsController"]
+       83 GETTABLEKS                       R5 R0 K29 ["searchController"]
+       85 SETTABLEKS                       R5 R4 K24 ["SearchController"]
+       87 GETUPVAL                         R5 1
+       88 MOVE                             R6 R1
+       89 GETUPVAL                         R7 2
+       90 GETTABLEKS                       R7 R7 K30 ["join"]
+       92 MOVE                             R8 R4
+       93 DUPTABLE                         R9 K32 [{"PluginController"}]
+       94 GETTABLEKS                       R10 R0 K18 ["pluginController"]
+       96 SETTABLEKS                       R10 R9 K31 ["PluginController"]
+       98 CALL                             R7 2 1
+       99 NEWCLOSURE                       R8 P0
+      100 CAPTURE                          UPVAL U3
+      101 CAPTURE                          VAL R1
+      102 CAPTURE                          VAL R3
+      103 CAPTURE                          VAL R4
+      104 CALL                             R5 3 1
+      105 SETTABLEKS                       R5 R0 K20 ["cancelPendingOpenFromExternalTrigger"]
+      107 GETTABLEKS                       R5 R0 K33 ["props"]
+      109 GETTABLEKS                       R5 R5 K34 ["PluginLoaderContext"]
+      111 GETTABLEKS                       R5 R5 K35 ["mainDockWidget"]
+      113 JUMPIFNOT                        R5 ; [+3]
+      114 NAMECALL                         R6 R5 K36 ["RequestRaise"]
+      116 CALL                             R6 1 0
+      117 RETURN                           R0 0
 
 PROTO_5:
         0 DUPTABLE                         R1 K1 [{"enabled"}]
@@ -489,9 +524,10 @@ PROTO_12:
 PROTO_13:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
-        2 NAMECALL                         R1 R1 K0 ["_openFromExternalTrigger"]
-        4 CALL                             R1 2 0
-        5 RETURN                           R0 0
+        2 GETUPVAL                         R4 1
+        3 NAMECALL                         R1 R1 K0 ["_openFromExternalTrigger"]
+        5 CALL                             R1 3 0
+        6 RETURN                           R0 0
 
 PROTO_14:
         0 GETUPVAL                         R1 0
@@ -507,25 +543,29 @@ PROTO_15:
         6 MOVE                             R2 R1
         7 JUMPIFNOT                        R2 ; [+2]
         8 GETTABLEKS                       R2 R1 K3 ["OpenFromExternalTrigger"]
-       10 JUMPIFNOT                        R2 ; [+7]
-       11 NEWCLOSURE                       R5 P0
-       12 CAPTURE                          VAL R0
-       13 NAMECALL                         R3 R2 K4 ["Connect"]
-       15 CALL                             R3 2 1
-       16 SETTABLEKS                       R3 R0 K5 ["openFromExternalTriggerSignalConnection"]
-       18 GETUPVAL                         R3 0
-       19 CALL                             R3 0 1
-       20 JUMPIFNOT                        R3 ; [+12]
-       21 MOVE                             R3 R1
-       22 JUMPIFNOT                        R3 ; [+2]
-       23 GETTABLEKS                       R3 R1 K6 ["ShowAssetRequested"]
-       25 JUMPIFNOT                        R3 ; [+7]
-       26 NEWCLOSURE                       R6 P1
-       27 CAPTURE                          VAL R0
-       28 NAMECALL                         R4 R3 K4 ["Connect"]
-       30 CALL                             R4 2 1
-       31 SETTABLEKS                       R4 R0 K7 ["showAssetConnection"]
-       33 RETURN                           R0 0
+       10 JUMPIFNOT                        R2 ; [+11]
+       11 LOADB                            R3 1
+       12 NEWCLOSURE                       R6 P0
+       13 CAPTURE                          VAL R0
+       14 CAPTURE                          REF R3
+       15 NAMECALL                         R4 R2 K4 ["Connect"]
+       17 CALL                             R4 2 1
+       18 SETTABLEKS                       R4 R0 K5 ["openFromExternalTriggerSignalConnection"]
+       20 LOADB                            R3 0
+       21 CLOSEUPVALS                      R3
+       22 GETUPVAL                         R3 0
+       23 CALL                             R3 0 1
+       24 JUMPIFNOT                        R3 ; [+12]
+       25 MOVE                             R3 R1
+       26 JUMPIFNOT                        R3 ; [+2]
+       27 GETTABLEKS                       R3 R1 K6 ["ShowAssetRequested"]
+       29 JUMPIFNOT                        R3 ; [+7]
+       30 NEWCLOSURE                       R6 P1
+       31 CAPTURE                          VAL R0
+       32 NAMECALL                         R4 R3 K4 ["Connect"]
+       34 CALL                             R4 2 1
+       35 SETTABLEKS                       R4 R0 K7 ["showAssetConnection"]
+       37 RETURN                           R0 0
 
 PROTO_16:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -927,56 +967,57 @@ MAIN:
       321 CAPTURE                          VAL R2
       322 SETTABLEKS                       R45 R44 K68 ["_notifyTutorialThatPluginIsEnabled"]
       324 DUPCLOSURE                       R45 K69 [PROTO_4]
-      325 CAPTURE                          VAL R36
-      326 CAPTURE                          VAL R8
-      327 CAPTURE                          VAL R12
-      328 SETTABLEKS                       R45 R44 K70 ["_openFromExternalTrigger"]
-      330 DUPCLOSURE                       R45 K71 [PROTO_11]
-      331 CAPTURE                          VAL R34
-      332 CAPTURE                          VAL R3
-      333 CAPTURE                          VAL R12
-      334 CAPTURE                          VAL R38
-      335 CAPTURE                          VAL R16
-      336 CAPTURE                          VAL R22
-      337 CAPTURE                          VAL R23
-      338 CAPTURE                          VAL R20
-      339 CAPTURE                          VAL R21
-      340 CAPTURE                          VAL R42
-      341 CAPTURE                          VAL R39
-      342 CAPTURE                          VAL R28
-      343 CAPTURE                          VAL R33
-      344 CAPTURE                          VAL R30
-      345 CAPTURE                          VAL R29
-      346 CAPTURE                          VAL R26
-      347 CAPTURE                          VAL R31
-      348 CAPTURE                          VAL R27
-      349 CAPTURE                          VAL R25
-      350 CAPTURE                          VAL R32
-      351 SETTABLEKS                       R45 R44 K72 ["init"]
-      353 DUPCLOSURE                       R45 K73 [PROTO_12]
-      354 SETTABLEKS                       R45 R44 K74 ["_showRequestedAsset"]
-      356 DUPCLOSURE                       R45 K75 [PROTO_15]
-      357 CAPTURE                          VAL R43
-      358 SETTABLEKS                       R45 R44 K76 ["didMount"]
-      360 DUPCLOSURE                       R45 K77 [PROTO_16]
-      361 SETTABLEKS                       R45 R44 K78 ["didUpdate"]
-      363 DUPCLOSURE                       R45 K79 [PROTO_17]
-      364 CAPTURE                          VAL R38
-      365 SETTABLEKS                       R45 R44 K80 ["willUnmount"]
-      367 DUPCLOSURE                       R45 K81 [PROTO_20]
-      368 CAPTURE                          VAL R41
-      369 CAPTURE                          VAL R4
-      370 CAPTURE                          VAL R6
-      371 CAPTURE                          VAL R16
-      372 CAPTURE                          VAL R17
-      373 CAPTURE                          VAL R18
-      374 CAPTURE                          VAL R19
-      375 CAPTURE                          VAL R1
-      376 CAPTURE                          VAL R14
-      377 CAPTURE                          VAL R11
-      378 CAPTURE                          VAL R35
-      379 CAPTURE                          VAL R40
-      380 CAPTURE                          VAL R24
-      381 CAPTURE                          VAL R15
-      382 SETTABLEKS                       R45 R44 K82 ["render"]
-      384 RETURN                           R44 1
+      325 CAPTURE                          VAL R9
+      326 CAPTURE                          VAL R36
+      327 CAPTURE                          VAL R8
+      328 CAPTURE                          VAL R12
+      329 SETTABLEKS                       R45 R44 K70 ["_openFromExternalTrigger"]
+      331 DUPCLOSURE                       R45 K71 [PROTO_11]
+      332 CAPTURE                          VAL R34
+      333 CAPTURE                          VAL R3
+      334 CAPTURE                          VAL R12
+      335 CAPTURE                          VAL R38
+      336 CAPTURE                          VAL R16
+      337 CAPTURE                          VAL R22
+      338 CAPTURE                          VAL R23
+      339 CAPTURE                          VAL R20
+      340 CAPTURE                          VAL R21
+      341 CAPTURE                          VAL R42
+      342 CAPTURE                          VAL R39
+      343 CAPTURE                          VAL R28
+      344 CAPTURE                          VAL R33
+      345 CAPTURE                          VAL R30
+      346 CAPTURE                          VAL R29
+      347 CAPTURE                          VAL R26
+      348 CAPTURE                          VAL R31
+      349 CAPTURE                          VAL R27
+      350 CAPTURE                          VAL R25
+      351 CAPTURE                          VAL R32
+      352 SETTABLEKS                       R45 R44 K72 ["init"]
+      354 DUPCLOSURE                       R45 K73 [PROTO_12]
+      355 SETTABLEKS                       R45 R44 K74 ["_showRequestedAsset"]
+      357 DUPCLOSURE                       R45 K75 [PROTO_15]
+      358 CAPTURE                          VAL R43
+      359 SETTABLEKS                       R45 R44 K76 ["didMount"]
+      361 DUPCLOSURE                       R45 K77 [PROTO_16]
+      362 SETTABLEKS                       R45 R44 K78 ["didUpdate"]
+      364 DUPCLOSURE                       R45 K79 [PROTO_17]
+      365 CAPTURE                          VAL R38
+      366 SETTABLEKS                       R45 R44 K80 ["willUnmount"]
+      368 DUPCLOSURE                       R45 K81 [PROTO_20]
+      369 CAPTURE                          VAL R41
+      370 CAPTURE                          VAL R4
+      371 CAPTURE                          VAL R6
+      372 CAPTURE                          VAL R16
+      373 CAPTURE                          VAL R17
+      374 CAPTURE                          VAL R18
+      375 CAPTURE                          VAL R19
+      376 CAPTURE                          VAL R1
+      377 CAPTURE                          VAL R14
+      378 CAPTURE                          VAL R11
+      379 CAPTURE                          VAL R35
+      380 CAPTURE                          VAL R40
+      381 CAPTURE                          VAL R24
+      382 CAPTURE                          VAL R15
+      383 SETTABLEKS                       R45 R44 K82 ["render"]
+      385 RETURN                           R44 1

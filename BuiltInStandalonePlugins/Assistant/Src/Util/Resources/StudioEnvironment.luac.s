@@ -3458,35 +3458,48 @@ PROTO_174:
        70 RETURN                           R0 0
 
 PROTO_175:
-        0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["postGenerateSegmentMeshAsync"]
-        3 DUPTABLE                         R1 K13 [{["robloxctxRcc"] = False, ["robloxUniverseId"] = , ["robloxctxAuthenticatedUserid"], ["robloxPlaceId"] = , ["robloxGameId"] = , ["robloxApiKey"], ["mesh"], ["assetId"], ["parts"], ["generateTexture"]}]
+        0 DUPTABLE                         R0 K12 [{[1] = False, ["robloxUniverseId"] = , ["robloxctxAuthenticatedUserid"], ["robloxPlaceId"] = , ["robloxGameId"] = , ["robloxApiKey"], ["mesh"], ["assetId"], ["parts"], ["generateTexture"]}]
+        1 GETUPVAL                         R1 0
+        2 SETTABLEKS                       R1 R0 K4 ["robloxctxAuthenticatedUserid"]
         4 GETUPVAL                         R2 1
-        5 SETTABLEKS                       R2 R1 K5 ["robloxctxAuthenticatedUserid"]
-        7 GETUPVAL                         R3 2
-        8 GETTABLEKS                       R3 R3 K14 ["FStringCubeGenerationGatewayApiKey"]
-       10 LOADK                            R6 K16 ["^%s*(.-)%s*$"]
-       11 NAMECALL                         R4 R3 K17 ["match"]
-       13 CALL                             R4 2 1
-       14 ORK                              R3 R4 K15 [""]
-       15 JUMPIFEQKS                       R3 K15 [""] ; [+3]
-       17 MOVE                             R2 R3
-       18 JUMP                             ; [+1]
-       19 LOADNIL                          R2
-       20 SETTABLEKS                       R2 R1 K8 ["robloxApiKey"]
-       22 GETUPVAL                         R2 3
-       23 SETTABLEKS                       R2 R1 K9 ["mesh"]
-       25 GETUPVAL                         R2 4
-       26 GETTABLEKS                       R2 R2 K10 ["assetId"]
-       28 SETTABLEKS                       R2 R1 K10 ["assetId"]
-       30 GETUPVAL                         R2 4
-       31 GETTABLEKS                       R2 R2 K18 ["partNames"]
-       33 SETTABLEKS                       R2 R1 K11 ["parts"]
-       35 GETUPVAL                         R2 4
-       36 GETTABLEKS                       R2 R2 K12 ["generateTexture"]
-       38 SETTABLEKS                       R2 R1 K12 ["generateTexture"]
-       40 CALL                             R0 1 -1
-       41 RETURN                           R0 -1
+        5 GETTABLEKS                       R2 R2 K13 ["FStringCubeGenerationGatewayApiKey"]
+        7 LOADK                            R5 K15 ["^%s*(.-)%s*$"]
+        8 NAMECALL                         R3 R2 K16 ["match"]
+       10 CALL                             R3 2 1
+       11 ORK                              R2 R3 K14 [""]
+       12 JUMPIFEQKS                       R2 K14 [""] ; [+3]
+       14 MOVE                             R1 R2
+       15 JUMP                             ; [+1]
+       16 LOADNIL                          R1
+       17 SETTABLEKS                       R1 R0 K7 ["robloxApiKey"]
+       19 GETUPVAL                         R1 2
+       20 SETTABLEKS                       R1 R0 K8 ["mesh"]
+       22 GETUPVAL                         R1 3
+       23 GETTABLEKS                       R1 R1 K9 ["assetId"]
+       25 SETTABLEKS                       R1 R0 K9 ["assetId"]
+       27 GETUPVAL                         R1 3
+       28 GETTABLEKS                       R1 R1 K17 ["partNames"]
+       30 SETTABLEKS                       R1 R0 K10 ["parts"]
+       32 GETUPVAL                         R1 3
+       33 GETTABLEKS                       R1 R1 K11 ["generateTexture"]
+       35 SETTABLEKS                       R1 R0 K11 ["generateTexture"]
+       37 GETUPVAL                         R1 4
+       38 GETTABLEKS                       R1 R1 K18 ["getFFlagGen3dRotateMeshServerSide"]
+       40 CALL                             R1 0 1
+       41 JUMPIFNOT                        R1 ; [+10]
+       42 GETUPVAL                         R1 4
+       43 GETTABLEKS                       R1 R1 K19 ["RotateMeshGatewayRequests"]
+       45 GETTABLEKS                       R1 R1 K20 ["postGenerateSegmentMeshAsync"]
+       47 GETUPVAL                         R2 5
+       48 MOVE                             R3 R0
+       49 LOADB                            R4 1
+       50 CALL                             R1 3 -1
+       51 RETURN                           R1 -1
+       52 GETUPVAL                         R1 6
+       53 GETTABLEKS                       R1 R1 K20 ["postGenerateSegmentMeshAsync"]
+       55 MOVE                             R2 R0
+       56 CALL                             R1 1 -1
+       57 RETURN                           R1 -1
 
 PROTO_176:
         0 GETUPVAL                         R2 0
@@ -3510,37 +3523,39 @@ PROTO_176:
        25 GETUPVAL                         R3 2
        26 GETTABLEKS                       R3 R3 K10 ["callWithOptions"]
        28 NEWCLOSURE                       R4 P0
-       29 CAPTURE                          UPVAL U3
-       30 CAPTURE                          VAL R1
-       31 CAPTURE                          UPVAL U4
-       32 CAPTURE                          REF R2
-       33 CAPTURE                          VAL R0
-       34 NEWTABLE                         R5 0 0
-       36 CALL                             R3 2 1
-       37 GETTABLEKS                       R4 R3 K11 ["success"]
-       39 JUMPIF                           R4 ; [+12]
-       40 GETUPVAL                         R4 5
-       41 MOVE                             R5 R3
-       42 LOADK                            R6 K12 ["SegmentMesh.postGenerateSegmentMeshAsync"]
-       43 CALL                             R4 2 0
-       44 GETUPVAL                         R4 2
-       45 GETTABLEKS                       R4 R4 K13 ["throwError"]
-       47 MOVE                             R5 R3
-       48 LOADK                            R6 K12 ["SegmentMesh.postGenerateSegmentMeshAsync"]
-       49 CALL                             R4 2 -1
-       50 CLOSEUPVALS                      R2
-       51 RETURN                           R4 -1
-       52 GETTABLEKS                       R4 R3 K14 ["data"]
-       54 GETTABLEKS                       R4 R4 K15 ["jobId"]
-       56 FASTCALL2K                       ASSERT R4 K16 ; [+5]
-       58 MOVE                             R6 R4
-       59 LOADK                            R7 K16 ["Expected jobId in response from SegmentMesh.postGenerateSegmentMeshAsync"]
-       60 GETIMPORT                        R5 K18 [assert]
-       62 CALL                             R5 2 0
-       63 DUPTABLE                         R5 K20 [{"segmentationId"}]
-       64 SETTABLEKS                       R4 R5 K19 ["segmentationId"]
-       66 CLOSEUPVALS                      R2
-       67 RETURN                           R5 1
+       29 CAPTURE                          VAL R1
+       30 CAPTURE                          UPVAL U3
+       31 CAPTURE                          REF R2
+       32 CAPTURE                          VAL R0
+       33 CAPTURE                          UPVAL U4
+       34 CAPTURE                          UPVAL U1
+       35 CAPTURE                          UPVAL U5
+       36 NEWTABLE                         R5 0 0
+       38 CALL                             R3 2 1
+       39 GETTABLEKS                       R4 R3 K11 ["success"]
+       41 JUMPIF                           R4 ; [+12]
+       42 GETUPVAL                         R4 6
+       43 MOVE                             R5 R3
+       44 LOADK                            R6 K12 ["SegmentMesh.postGenerateSegmentMeshAsync"]
+       45 CALL                             R4 2 0
+       46 GETUPVAL                         R4 2
+       47 GETTABLEKS                       R4 R4 K13 ["throwError"]
+       49 MOVE                             R5 R3
+       50 LOADK                            R6 K12 ["SegmentMesh.postGenerateSegmentMeshAsync"]
+       51 CALL                             R4 2 -1
+       52 CLOSEUPVALS                      R2
+       53 RETURN                           R4 -1
+       54 GETTABLEKS                       R4 R3 K14 ["data"]
+       56 GETTABLEKS                       R4 R4 K15 ["jobId"]
+       58 FASTCALL2K                       ASSERT R4 K16 ; [+5]
+       60 MOVE                             R6 R4
+       61 LOADK                            R7 K16 ["Expected jobId in response from SegmentMesh.postGenerateSegmentMeshAsync"]
+       62 GETIMPORT                        R5 K18 [assert]
+       64 CALL                             R5 2 0
+       65 DUPTABLE                         R5 K20 [{"segmentationId"}]
+       66 SETTABLEKS                       R4 R5 K19 ["segmentationId"]
+       68 CLOSEUPVALS                      R2
+       69 RETURN                           R5 1
 
 PROTO_177:
         0 GETUPVAL                         R0 0
@@ -3722,49 +3737,65 @@ PROTO_181:
        16 RETURN                           R1 -1
 
 PROTO_182:
-        0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["postGenerateTextureAsync"]
-        3 DUPTABLE                         R1 K18 [{["robloxctxRcc"] = False, ["robloxUniverseId"] = , ["robloxctxAuthenticatedUserid"], ["robloxPlaceId"] = , ["robloxGameId"] = , ["robloxApiKey"], ["glb"], ["assetId"], ["image"], ["textPrompt"], ["model"], ["cameraExtrinsic"], ["cameraIntrinsic"], ["texturePreviewId"], ["imageIndex"]}]
+        0 DUPTABLE                         R0 K18 [{[1] = False, ["robloxUniverseId"] = , ["robloxctxAuthenticatedUserid"], ["robloxPlaceId"] = , ["robloxGameId"] = , ["robloxApiKey"], ["glb"], ["assetId"], ["image"], ["textPrompt"], ["model"], ["cameraExtrinsic"], ["cameraIntrinsic"], ["texturePreviewId"], ["imageIndex"], ["keepExistingUv"]}]
+        1 GETUPVAL                         R1 0
+        2 SETTABLEKS                       R1 R0 K4 ["robloxctxAuthenticatedUserid"]
         4 GETUPVAL                         R2 1
-        5 SETTABLEKS                       R2 R1 K5 ["robloxctxAuthenticatedUserid"]
-        7 GETUPVAL                         R3 2
-        8 GETTABLEKS                       R3 R3 K19 ["FStringCubeGenerationGatewayApiKey"]
-       10 LOADK                            R6 K21 ["^%s*(.-)%s*$"]
-       11 NAMECALL                         R4 R3 K22 ["match"]
-       13 CALL                             R4 2 1
-       14 ORK                              R3 R4 K20 [""]
-       15 JUMPIFEQKS                       R3 K20 [""] ; [+3]
-       17 MOVE                             R2 R3
-       18 JUMP                             ; [+1]
-       19 LOADNIL                          R2
-       20 SETTABLEKS                       R2 R1 K8 ["robloxApiKey"]
-       22 GETUPVAL                         R2 3
-       23 SETTABLEKS                       R2 R1 K9 ["glb"]
-       25 GETUPVAL                         R2 4
-       26 GETTABLEKS                       R2 R2 K10 ["assetId"]
-       28 SETTABLEKS                       R2 R1 K10 ["assetId"]
-       30 GETUPVAL                         R2 5
-       31 SETTABLEKS                       R2 R1 K11 ["image"]
-       33 GETUPVAL                         R2 4
-       34 GETTABLEKS                       R2 R2 K12 ["textPrompt"]
-       36 SETTABLEKS                       R2 R1 K12 ["textPrompt"]
-       38 GETUPVAL                         R2 4
-       39 GETTABLEKS                       R2 R2 K13 ["model"]
-       41 SETTABLEKS                       R2 R1 K13 ["model"]
-       43 GETUPVAL                         R2 4
-       44 GETTABLEKS                       R2 R2 K14 ["cameraExtrinsic"]
-       46 SETTABLEKS                       R2 R1 K14 ["cameraExtrinsic"]
-       48 GETUPVAL                         R2 4
-       49 GETTABLEKS                       R2 R2 K15 ["cameraIntrinsic"]
-       51 SETTABLEKS                       R2 R1 K15 ["cameraIntrinsic"]
-       53 GETUPVAL                         R2 4
-       54 GETTABLEKS                       R2 R2 K16 ["texturePreviewId"]
-       56 SETTABLEKS                       R2 R1 K16 ["texturePreviewId"]
-       58 GETUPVAL                         R2 4
-       59 GETTABLEKS                       R2 R2 K17 ["imageIndex"]
-       61 SETTABLEKS                       R2 R1 K17 ["imageIndex"]
-       63 CALL                             R0 1 -1
-       64 RETURN                           R0 -1
+        5 GETTABLEKS                       R2 R2 K19 ["FStringCubeGenerationGatewayApiKey"]
+        7 LOADK                            R5 K21 ["^%s*(.-)%s*$"]
+        8 NAMECALL                         R3 R2 K22 ["match"]
+       10 CALL                             R3 2 1
+       11 ORK                              R2 R3 K20 [""]
+       12 JUMPIFEQKS                       R2 K20 [""] ; [+3]
+       14 MOVE                             R1 R2
+       15 JUMP                             ; [+1]
+       16 LOADNIL                          R1
+       17 SETTABLEKS                       R1 R0 K7 ["robloxApiKey"]
+       19 GETUPVAL                         R1 2
+       20 SETTABLEKS                       R1 R0 K8 ["glb"]
+       22 GETUPVAL                         R1 3
+       23 GETTABLEKS                       R1 R1 K9 ["assetId"]
+       25 SETTABLEKS                       R1 R0 K9 ["assetId"]
+       27 GETUPVAL                         R1 4
+       28 SETTABLEKS                       R1 R0 K10 ["image"]
+       30 GETUPVAL                         R1 3
+       31 GETTABLEKS                       R1 R1 K11 ["textPrompt"]
+       33 SETTABLEKS                       R1 R0 K11 ["textPrompt"]
+       35 GETUPVAL                         R1 3
+       36 GETTABLEKS                       R1 R1 K12 ["model"]
+       38 SETTABLEKS                       R1 R0 K12 ["model"]
+       40 GETUPVAL                         R1 3
+       41 GETTABLEKS                       R1 R1 K13 ["cameraExtrinsic"]
+       43 SETTABLEKS                       R1 R0 K13 ["cameraExtrinsic"]
+       45 GETUPVAL                         R1 3
+       46 GETTABLEKS                       R1 R1 K14 ["cameraIntrinsic"]
+       48 SETTABLEKS                       R1 R0 K14 ["cameraIntrinsic"]
+       50 GETUPVAL                         R1 3
+       51 GETTABLEKS                       R1 R1 K15 ["texturePreviewId"]
+       53 SETTABLEKS                       R1 R0 K15 ["texturePreviewId"]
+       55 GETUPVAL                         R1 3
+       56 GETTABLEKS                       R1 R1 K16 ["imageIndex"]
+       58 SETTABLEKS                       R1 R0 K16 ["imageIndex"]
+       60 GETUPVAL                         R1 3
+       61 GETTABLEKS                       R1 R1 K17 ["keepExistingUv"]
+       63 SETTABLEKS                       R1 R0 K17 ["keepExistingUv"]
+       65 GETUPVAL                         R1 5
+       66 GETTABLEKS                       R1 R1 K23 ["getFFlagGen3dRotateMeshServerSide"]
+       68 CALL                             R1 0 1
+       69 JUMPIFNOT                        R1 ; [+10]
+       70 GETUPVAL                         R1 5
+       71 GETTABLEKS                       R1 R1 K24 ["RotateMeshGatewayRequests"]
+       73 GETTABLEKS                       R1 R1 K25 ["postGenerateTextureAsync"]
+       75 GETUPVAL                         R2 6
+       76 MOVE                             R3 R0
+       77 LOADB                            R4 1
+       78 CALL                             R1 3 -1
+       79 RETURN                           R1 -1
+       80 GETUPVAL                         R1 7
+       81 GETTABLEKS                       R1 R1 K25 ["postGenerateTextureAsync"]
+       83 MOVE                             R2 R0
+       84 CALL                             R1 1 -1
+       85 RETURN                           R1 -1
 
 PROTO_183:
         0 GETUPVAL                         R2 0
@@ -3799,32 +3830,34 @@ PROTO_183:
        39 GETUPVAL                         R4 2
        40 GETTABLEKS                       R4 R4 K13 ["callWithOptions"]
        42 NEWCLOSURE                       R5 P0
-       43 CAPTURE                          UPVAL U3
-       44 CAPTURE                          VAL R1
-       45 CAPTURE                          UPVAL U4
-       46 CAPTURE                          VAL R2
-       47 CAPTURE                          VAL R0
-       48 CAPTURE                          VAL R3
-       49 NEWTABLE                         R6 0 0
-       51 CALL                             R4 2 1
-       52 GETTABLEKS                       R5 R4 K14 ["success"]
-       54 JUMPIF                           R5 ; [+7]
-       55 GETUPVAL                         R5 2
-       56 GETTABLEKS                       R5 R5 K15 ["throwError"]
-       58 MOVE                             R6 R4
-       59 LOADK                            R7 K16 ["TextureGeneration.postGenerateTextureAsync"]
-       60 CALL                             R5 2 -1
-       61 RETURN                           R5 -1
-       62 GETTABLEKS                       R5 R4 K17 ["data"]
-       64 GETTABLEKS                       R5 R5 K18 ["textureGenerationId"]
-       66 FASTCALL2K                       ASSERT R5 K19 ; [+5]
-       68 MOVE                             R7 R5
-       69 LOADK                            R8 K19 ["Expected textureGenerationId in response from TextureGeneration.postGenerateTextureAsync"]
-       70 GETIMPORT                        R6 K21 [assert]
-       72 CALL                             R6 2 0
-       73 DUPTABLE                         R6 K22 [{"textureGenerationId"}]
-       74 SETTABLEKS                       R5 R6 K18 ["textureGenerationId"]
-       76 RETURN                           R6 1
+       43 CAPTURE                          VAL R1
+       44 CAPTURE                          UPVAL U3
+       45 CAPTURE                          VAL R2
+       46 CAPTURE                          VAL R0
+       47 CAPTURE                          VAL R3
+       48 CAPTURE                          UPVAL U4
+       49 CAPTURE                          UPVAL U1
+       50 CAPTURE                          UPVAL U5
+       51 NEWTABLE                         R6 0 0
+       53 CALL                             R4 2 1
+       54 GETTABLEKS                       R5 R4 K14 ["success"]
+       56 JUMPIF                           R5 ; [+7]
+       57 GETUPVAL                         R5 2
+       58 GETTABLEKS                       R5 R5 K15 ["throwError"]
+       60 MOVE                             R6 R4
+       61 LOADK                            R7 K16 ["TextureGeneration.postGenerateTextureAsync"]
+       62 CALL                             R5 2 -1
+       63 RETURN                           R5 -1
+       64 GETTABLEKS                       R5 R4 K17 ["data"]
+       66 GETTABLEKS                       R5 R5 K18 ["textureGenerationId"]
+       68 FASTCALL2K                       ASSERT R5 K19 ; [+5]
+       70 MOVE                             R7 R5
+       71 LOADK                            R8 K19 ["Expected textureGenerationId in response from TextureGeneration.postGenerateTextureAsync"]
+       72 GETIMPORT                        R6 K21 [assert]
+       74 CALL                             R6 2 0
+       75 DUPTABLE                         R6 K22 [{"textureGenerationId"}]
+       76 SETTABLEKS                       R5 R6 K18 ["textureGenerationId"]
+       78 RETURN                           R6 1
 
 PROTO_184:
         0 GETUPVAL                         R0 0
@@ -4839,239 +4872,250 @@ PROTO_232:
       384 CAPTURE                          VAL R3
       385 CAPTURE                          UPVAL U35
       386 CAPTURE                          UPVAL U25
-      387 CAPTURE                          VAL R10
-      388 CAPTURE                          UPVAL U4
-      389 CAPTURE                          VAL R12
-      390 SETTABLEKS                       R14 R13 K92 ["startAsync"]
-      392 NEWCLOSURE                       R14 P26
-      393 CAPTURE                          VAL R3
-      394 CAPTURE                          UPVAL U25
-      395 CAPTURE                          VAL R10
-      396 CAPTURE                          UPVAL U4
-      397 CAPTURE                          VAL R12
-      398 SETTABLEKS                       R14 R13 K93 ["getStatusAsync"]
-      400 NEWCLOSURE                       R14 P27
-      401 CAPTURE                          VAL R3
-      402 CAPTURE                          UPVAL U4
-      403 CAPTURE                          UPVAL U37
-      404 CAPTURE                          UPVAL U25
-      405 CAPTURE                          VAL R10
-      406 SETTABLEKS                       R14 R13 K80 ["publishAssetAsync"]
-      408 DUPCLOSURE                       R14 K101 [PROTO_181]
-      409 CAPTURE                          UPVAL U0
-      410 SETTABLEKS                       R14 R13 K39 ["loadAssetAsync"]
-      412 SETTABLEKS                       R13 R3 K102 ["segmentMesh"]
-      414 DUPTABLE                         R13 K100 [{"startAsync", "getStatusAsync", "publishAssetAsync", "loadAssetAsync"}]
-      415 NEWCLOSURE                       R14 P29
-      416 CAPTURE                          VAL R3
-      417 CAPTURE                          UPVAL U35
-      418 CAPTURE                          UPVAL U25
-      419 CAPTURE                          VAL R11
+      387 CAPTURE                          UPVAL U4
+      388 CAPTURE                          UPVAL U34
+      389 CAPTURE                          VAL R10
+      390 CAPTURE                          VAL R12
+      391 SETTABLEKS                       R14 R13 K92 ["startAsync"]
+      393 NEWCLOSURE                       R14 P26
+      394 CAPTURE                          VAL R3
+      395 CAPTURE                          UPVAL U25
+      396 CAPTURE                          VAL R10
+      397 CAPTURE                          UPVAL U4
+      398 CAPTURE                          VAL R12
+      399 SETTABLEKS                       R14 R13 K93 ["getStatusAsync"]
+      401 NEWCLOSURE                       R14 P27
+      402 CAPTURE                          VAL R3
+      403 CAPTURE                          UPVAL U4
+      404 CAPTURE                          UPVAL U37
+      405 CAPTURE                          UPVAL U25
+      406 CAPTURE                          VAL R10
+      407 SETTABLEKS                       R14 R13 K80 ["publishAssetAsync"]
+      409 DUPCLOSURE                       R14 K101 [PROTO_181]
+      410 CAPTURE                          UPVAL U0
+      411 SETTABLEKS                       R14 R13 K39 ["loadAssetAsync"]
+      413 SETTABLEKS                       R13 R3 K102 ["segmentMesh"]
+      415 DUPTABLE                         R13 K100 [{"startAsync", "getStatusAsync", "publishAssetAsync", "loadAssetAsync"}]
+      416 NEWCLOSURE                       R14 P29
+      417 CAPTURE                          VAL R3
+      418 CAPTURE                          UPVAL U35
+      419 CAPTURE                          UPVAL U25
       420 CAPTURE                          UPVAL U4
-      421 SETTABLEKS                       R14 R13 K92 ["startAsync"]
-      423 NEWCLOSURE                       R14 P30
-      424 CAPTURE                          VAL R3
-      425 CAPTURE                          UPVAL U25
-      426 CAPTURE                          VAL R11
-      427 CAPTURE                          UPVAL U4
-      428 SETTABLEKS                       R14 R13 K93 ["getStatusAsync"]
-      430 NEWCLOSURE                       R14 P31
-      431 CAPTURE                          VAL R3
-      432 CAPTURE                          UPVAL U4
-      433 CAPTURE                          UPVAL U37
-      434 CAPTURE                          UPVAL U25
-      435 CAPTURE                          VAL R11
-      436 SETTABLEKS                       R14 R13 K80 ["publishAssetAsync"]
-      438 DUPCLOSURE                       R14 K103 [PROTO_188]
-      439 CAPTURE                          UPVAL U0
-      440 SETTABLEKS                       R14 R13 K39 ["loadAssetAsync"]
-      442 SETTABLEKS                       R13 R3 K104 ["textureGeneration"]
-      444 GETUPVAL                         R13 36
-      445 GETTABLEKS                       R13 R13 K105 ["SceneGeneration"]
-      447 DUPTABLE                         R14 K94 [{"startAsync", "getStatusAsync"}]
-      448 NEWCLOSURE                       R15 P33
-      449 CAPTURE                          VAL R3
-      450 CAPTURE                          UPVAL U25
-      451 CAPTURE                          VAL R13
-      452 CAPTURE                          UPVAL U4
-      453 CAPTURE                          VAL R9
-      454 CAPTURE                          UPVAL U38
-      455 SETTABLEKS                       R15 R14 K92 ["startAsync"]
-      457 NEWCLOSURE                       R15 P34
-      458 CAPTURE                          VAL R3
-      459 CAPTURE                          UPVAL U25
-      460 CAPTURE                          VAL R13
-      461 CAPTURE                          UPVAL U4
-      462 SETTABLEKS                       R15 R14 K93 ["getStatusAsync"]
-      464 SETTABLEKS                       R14 R3 K106 ["sceneGeneration"]
-      466 GETUPVAL                         R14 4
-      467 GETTABLEKS                       R14 R14 K107 ["FFlagAssistantSavePlaceTool"]
-      469 JUMPIFNOT                        R14 ; [+20]
-      470 DUPTABLE                         R14 K112 [{"saveAsync", "saveVersionNotesAsync", "getMaxNotesTitleLength", "validateVersionNotesAsync"}]
-      471 NEWCLOSURE                       R15 P35
-      472 CAPTURE                          VAL R0
-      473 SETTABLEKS                       R15 R14 K108 ["saveAsync"]
-      475 NEWCLOSURE                       R15 P36
-      476 CAPTURE                          VAL R0
-      477 SETTABLEKS                       R15 R14 K109 ["saveVersionNotesAsync"]
-      479 DUPCLOSURE                       R15 K113 [PROTO_196]
-      480 SETTABLEKS                       R15 R14 K110 ["getMaxNotesTitleLength"]
-      482 DUPCLOSURE                       R15 K114 [PROTO_197]
-      483 CAPTURE                          UPVAL U2
-      484 CAPTURE                          UPVAL U6
-      485 CAPTURE                          UPVAL U39
-      486 SETTABLEKS                       R15 R14 K111 ["validateVersionNotesAsync"]
-      488 SETTABLEKS                       R14 R3 K115 ["placeSaving"]
-      490 DUPCLOSURE                       R14 K116 [PROTO_198]
-      491 CAPTURE                          UPVAL U28
-      492 SETTABLEKS                       R14 R3 K117 ["copyToClipboard"]
-      494 DUPCLOSURE                       R14 K118 [PROTO_199]
-      495 CAPTURE                          UPVAL U28
-      496 SETTABLEKS                       R14 R3 K119 ["getClassIcon"]
-      498 NEWCLOSURE                       R14 P41
-      499 CAPTURE                          VAL R0
-      500 SETTABLEKS                       R14 R3 K120 ["browseAssetsAsync"]
-      502 NEWCLOSURE                       R14 P42
-      503 CAPTURE                          VAL R0
-      504 CAPTURE                          UPVAL U40
-      505 SETTABLEKS                       R14 R3 K121 ["openAssetManager"]
-      507 GETUPVAL                         R14 0
-      508 GETTABLEKS                       R14 R14 K0 ["Guest"]
-      510 GETTABLEKS                       R14 R14 K122 ["RecordingHandlers"]
-      512 GETTABLEKS                       R14 R14 K123 ["getPluginHandlers"]
-      514 GETUPVAL                         R15 41
-      515 CALL                             R14 1 1
-      516 GETTABLEKS                       R15 R14 K124 ["startRecording"]
-      518 SETTABLEKS                       R15 R3 K124 ["startRecording"]
-      520 GETTABLEKS                       R15 R14 K125 ["endRecording"]
-      522 SETTABLEKS                       R15 R3 K125 ["endRecording"]
-      524 DUPCLOSURE                       R15 K126 [PROTO_204]
-      525 CAPTURE                          UPVAL U10
-      526 SETTABLEKS                       R15 R3 K127 ["getScriptSource"]
-      528 DUPCLOSURE                       R15 K128 [PROTO_206]
-      529 CAPTURE                          UPVAL U28
-      530 SETTABLEKS                       R15 R3 K129 ["getUserId"]
-      532 JUMPIFNOT                        R4 ; [+43]
-      533 LOADK                            R17 K130 ["GameId"]
-      534 GETIMPORT                        R18 K38 [game]
-      536 GETTABLEKS                       R18 R18 K130 ["GameId"]
-      538 NAMECALL                         R15 R0 K131 ["SetItem"]
-      540 CALL                             R15 3 0
-      541 GETIMPORT                        R15 K38 [game]
-      543 LOADK                            R17 K130 ["GameId"]
-      544 NAMECALL                         R15 R15 K132 ["GetPropertyChangedSignal"]
-      546 CALL                             R15 2 1
-      547 NEWCLOSURE                       R17 P45
-      548 CAPTURE                          VAL R0
-      549 NAMECALL                         R15 R15 K133 ["Connect"]
-      551 CALL                             R15 2 0
-      552 GETUPVAL                         R15 4
-      553 GETTABLEKS                       R15 R15 K134 ["FFlagAssistantMcpCapturePerTurn"]
-      555 JUMPIFNOT                        R15 ; [+25]
-      556 LOADK                            R17 K135 ["PlaceId"]
-      557 GETIMPORT                        R18 K38 [game]
-      559 GETTABLEKS                       R18 R18 K135 ["PlaceId"]
-      561 NAMECALL                         R15 R0 K131 ["SetItem"]
-      563 CALL                             R15 3 0
-      564 GETIMPORT                        R15 K38 [game]
-      566 LOADK                            R17 K135 ["PlaceId"]
-      567 NAMECALL                         R15 R15 K132 ["GetPropertyChangedSignal"]
-      569 CALL                             R15 2 1
-      570 NEWCLOSURE                       R17 P46
-      571 CAPTURE                          VAL R0
-      572 NAMECALL                         R15 R15 K133 ["Connect"]
-      574 CALL                             R15 2 0
-      575 JUMP                             ; [+5]
-      576 JUMPIFNOT                        R2 ; [+4]
-      577 NEWCLOSURE                       R15 P47
-      578 CAPTURE                          VAL R0
-      579 SETTABLEKS                       R15 R3 K136 ["getGameId"]
-      581 DUPCLOSURE                       R15 K137 [PROTO_211]
-      582 CAPTURE                          UPVAL U42
-      583 SETTABLEKS                       R15 R3 K138 ["startStopPlayAsync"]
-      585 DUPCLOSURE                       R15 K139 [PROTO_213]
-      586 CAPTURE                          UPVAL U43
-      587 SETTABLEKS                       R15 R3 K140 ["subscribeOutput"]
-      589 DUPCLOSURE                       R15 K141 [PROTO_214]
-      590 CAPTURE                          UPVAL U44
-      591 SETTABLEKS                       R15 R3 K142 ["subscribeGameLoaded"]
-      593 DUPCLOSURE                       R15 K143 [PROTO_215]
-      594 CAPTURE                          UPVAL U45
-      595 SETTABLEKS                       R15 R3 K144 ["subscribeGameStopped"]
-      597 DUPCLOSURE                       R15 K145 [PROTO_216]
-      598 CAPTURE                          UPVAL U46
-      599 SETTABLEKS                       R15 R3 K146 ["getStudioPlayState"]
-      601 DUPCLOSURE                       R15 K147 [PROTO_217]
-      602 CAPTURE                          UPVAL U46
-      603 SETTABLEKS                       R15 R3 K148 ["getFocusedDataModelType"]
-      605 DUPCLOSURE                       R15 K149 [PROTO_218]
-      606 CAPTURE                          UPVAL U46
-      607 SETTABLEKS                       R15 R3 K150 ["isEditDataModelAvailable"]
-      609 GETUPVAL                         R15 4
-      610 GETTABLEKS                       R15 R15 K151 ["FFlagAssistantRestoreMostRecentThread"]
-      612 JUMPIFNOT                        R15 ; [+4]
-      613 DUPCLOSURE                       R15 K152 [PROTO_219]
-      614 CAPTURE                          UPVAL U46
-      615 SETTABLEKS                       R15 R3 K153 ["subscribeEditDataModelAvailabilityChanged"]
-      617 GETUPVAL                         R15 47
-      618 MOVE                             R16 R0
-      619 MOVE                             R17 R1
-      620 MOVE                             R18 R3
-      621 CALL                             R15 3 0
-      622 GETUPVAL                         R15 4
-      623 GETTABLEKS                       R15 R15 K154 ["FFlagAssistantMcpListStudiosTool"]
-      625 JUMPIFNOT                        R15 ; [+5]
-      626 GETUPVAL                         R15 48
-      627 MOVE                             R16 R0
-      628 MOVE                             R17 R1
-      629 MOVE                             R18 R3
-      630 CALL                             R15 3 0
-      631 NEWCLOSURE                       R16 P56
-      632 CAPTURE                          VAL R0
-      633 FASTPCALL                        pcall 1 ; [+2]
-      634 GETIMPORT                        R15 K16 [pcall]
-      636 CALL                             R15 1 2
-      637 JUMPIFNOT                        R15 ; [+3]
-      638 JUMPIFNOT                        R16 ; [+2]
-      639 SETTABLEKS                       R16 R3 K155 ["assetAccessController"]
-      641 GETUPVAL                         R17 4
-      642 GETTABLEKS                       R17 R17 K156 ["FFlagAssistantInsertAssetSandboxScripts"]
-      644 JUMPIFNOT                        R17 ; [+9]
-      645 NEWCLOSURE                       R18 P57
+      421 CAPTURE                          UPVAL U34
+      422 CAPTURE                          VAL R11
+      423 SETTABLEKS                       R14 R13 K92 ["startAsync"]
+      425 NEWCLOSURE                       R14 P30
+      426 CAPTURE                          VAL R3
+      427 CAPTURE                          UPVAL U25
+      428 CAPTURE                          VAL R11
+      429 CAPTURE                          UPVAL U4
+      430 SETTABLEKS                       R14 R13 K93 ["getStatusAsync"]
+      432 NEWCLOSURE                       R14 P31
+      433 CAPTURE                          VAL R3
+      434 CAPTURE                          UPVAL U4
+      435 CAPTURE                          UPVAL U37
+      436 CAPTURE                          UPVAL U25
+      437 CAPTURE                          VAL R11
+      438 SETTABLEKS                       R14 R13 K80 ["publishAssetAsync"]
+      440 DUPCLOSURE                       R14 K103 [PROTO_188]
+      441 CAPTURE                          UPVAL U0
+      442 SETTABLEKS                       R14 R13 K39 ["loadAssetAsync"]
+      444 SETTABLEKS                       R13 R3 K104 ["textureGeneration"]
+      446 GETUPVAL                         R13 36
+      447 GETTABLEKS                       R13 R13 K105 ["SceneGeneration"]
+      449 DUPTABLE                         R14 K94 [{"startAsync", "getStatusAsync"}]
+      450 NEWCLOSURE                       R15 P33
+      451 CAPTURE                          VAL R3
+      452 CAPTURE                          UPVAL U25
+      453 CAPTURE                          VAL R13
+      454 CAPTURE                          UPVAL U4
+      455 CAPTURE                          VAL R9
+      456 CAPTURE                          UPVAL U38
+      457 SETTABLEKS                       R15 R14 K92 ["startAsync"]
+      459 NEWCLOSURE                       R15 P34
+      460 CAPTURE                          VAL R3
+      461 CAPTURE                          UPVAL U25
+      462 CAPTURE                          VAL R13
+      463 CAPTURE                          UPVAL U4
+      464 SETTABLEKS                       R15 R14 K93 ["getStatusAsync"]
+      466 SETTABLEKS                       R14 R3 K106 ["sceneGeneration"]
+      468 GETUPVAL                         R14 4
+      469 GETTABLEKS                       R14 R14 K107 ["FFlagAssistantSavePlaceTool"]
+      471 JUMPIFNOT                        R14 ; [+20]
+      472 DUPTABLE                         R14 K112 [{"saveAsync", "saveVersionNotesAsync", "getMaxNotesTitleLength", "validateVersionNotesAsync"}]
+      473 NEWCLOSURE                       R15 P35
+      474 CAPTURE                          VAL R0
+      475 SETTABLEKS                       R15 R14 K108 ["saveAsync"]
+      477 NEWCLOSURE                       R15 P36
+      478 CAPTURE                          VAL R0
+      479 SETTABLEKS                       R15 R14 K109 ["saveVersionNotesAsync"]
+      481 DUPCLOSURE                       R15 K113 [PROTO_196]
+      482 SETTABLEKS                       R15 R14 K110 ["getMaxNotesTitleLength"]
+      484 DUPCLOSURE                       R15 K114 [PROTO_197]
+      485 CAPTURE                          UPVAL U2
+      486 CAPTURE                          UPVAL U6
+      487 CAPTURE                          UPVAL U39
+      488 SETTABLEKS                       R15 R14 K111 ["validateVersionNotesAsync"]
+      490 SETTABLEKS                       R14 R3 K115 ["placeSaving"]
+      492 DUPCLOSURE                       R14 K116 [PROTO_198]
+      493 CAPTURE                          UPVAL U28
+      494 SETTABLEKS                       R14 R3 K117 ["copyToClipboard"]
+      496 DUPCLOSURE                       R14 K118 [PROTO_199]
+      497 CAPTURE                          UPVAL U28
+      498 SETTABLEKS                       R14 R3 K119 ["getClassIcon"]
+      500 NEWCLOSURE                       R14 P41
+      501 CAPTURE                          VAL R0
+      502 SETTABLEKS                       R14 R3 K120 ["browseAssetsAsync"]
+      504 NEWCLOSURE                       R14 P42
+      505 CAPTURE                          VAL R0
+      506 CAPTURE                          UPVAL U40
+      507 SETTABLEKS                       R14 R3 K121 ["openAssetManager"]
+      509 GETUPVAL                         R14 0
+      510 GETTABLEKS                       R14 R14 K0 ["Guest"]
+      512 GETTABLEKS                       R14 R14 K122 ["RecordingHandlers"]
+      514 GETTABLEKS                       R14 R14 K123 ["getPluginHandlers"]
+      516 GETUPVAL                         R15 41
+      517 CALL                             R14 1 1
+      518 GETTABLEKS                       R15 R14 K124 ["startRecording"]
+      520 SETTABLEKS                       R15 R3 K124 ["startRecording"]
+      522 GETTABLEKS                       R15 R14 K125 ["endRecording"]
+      524 SETTABLEKS                       R15 R3 K125 ["endRecording"]
+      526 DUPCLOSURE                       R15 K126 [PROTO_204]
+      527 CAPTURE                          UPVAL U10
+      528 SETTABLEKS                       R15 R3 K127 ["getScriptSource"]
+      530 DUPCLOSURE                       R15 K128 [PROTO_206]
+      531 CAPTURE                          UPVAL U28
+      532 SETTABLEKS                       R15 R3 K129 ["getUserId"]
+      534 JUMPIFNOT                        R4 ; [+43]
+      535 LOADK                            R17 K130 ["GameId"]
+      536 GETIMPORT                        R18 K38 [game]
+      538 GETTABLEKS                       R18 R18 K130 ["GameId"]
+      540 NAMECALL                         R15 R0 K131 ["SetItem"]
+      542 CALL                             R15 3 0
+      543 GETIMPORT                        R15 K38 [game]
+      545 LOADK                            R17 K130 ["GameId"]
+      546 NAMECALL                         R15 R15 K132 ["GetPropertyChangedSignal"]
+      548 CALL                             R15 2 1
+      549 NEWCLOSURE                       R17 P45
+      550 CAPTURE                          VAL R0
+      551 NAMECALL                         R15 R15 K133 ["Connect"]
+      553 CALL                             R15 2 0
+      554 GETUPVAL                         R15 4
+      555 GETTABLEKS                       R15 R15 K134 ["FFlagAssistantMcpCapturePerTurn"]
+      557 JUMPIFNOT                        R15 ; [+25]
+      558 LOADK                            R17 K135 ["PlaceId"]
+      559 GETIMPORT                        R18 K38 [game]
+      561 GETTABLEKS                       R18 R18 K135 ["PlaceId"]
+      563 NAMECALL                         R15 R0 K131 ["SetItem"]
+      565 CALL                             R15 3 0
+      566 GETIMPORT                        R15 K38 [game]
+      568 LOADK                            R17 K135 ["PlaceId"]
+      569 NAMECALL                         R15 R15 K132 ["GetPropertyChangedSignal"]
+      571 CALL                             R15 2 1
+      572 NEWCLOSURE                       R17 P46
+      573 CAPTURE                          VAL R0
+      574 NAMECALL                         R15 R15 K133 ["Connect"]
+      576 CALL                             R15 2 0
+      577 JUMP                             ; [+5]
+      578 JUMPIFNOT                        R2 ; [+4]
+      579 NEWCLOSURE                       R15 P47
+      580 CAPTURE                          VAL R0
+      581 SETTABLEKS                       R15 R3 K136 ["getGameId"]
+      583 DUPCLOSURE                       R15 K137 [PROTO_211]
+      584 CAPTURE                          UPVAL U42
+      585 SETTABLEKS                       R15 R3 K138 ["startStopPlayAsync"]
+      587 DUPCLOSURE                       R15 K139 [PROTO_213]
+      588 CAPTURE                          UPVAL U43
+      589 SETTABLEKS                       R15 R3 K140 ["subscribeOutput"]
+      591 DUPCLOSURE                       R15 K141 [PROTO_214]
+      592 CAPTURE                          UPVAL U44
+      593 SETTABLEKS                       R15 R3 K142 ["subscribeGameLoaded"]
+      595 DUPCLOSURE                       R15 K143 [PROTO_215]
+      596 CAPTURE                          UPVAL U45
+      597 SETTABLEKS                       R15 R3 K144 ["subscribeGameStopped"]
+      599 DUPCLOSURE                       R15 K145 [PROTO_216]
+      600 CAPTURE                          UPVAL U46
+      601 SETTABLEKS                       R15 R3 K146 ["getStudioPlayState"]
+      603 DUPCLOSURE                       R15 K147 [PROTO_217]
+      604 CAPTURE                          UPVAL U46
+      605 SETTABLEKS                       R15 R3 K148 ["getFocusedDataModelType"]
+      607 DUPCLOSURE                       R15 K149 [PROTO_218]
+      608 CAPTURE                          UPVAL U46
+      609 SETTABLEKS                       R15 R3 K150 ["isEditDataModelAvailable"]
+      611 GETUPVAL                         R15 4
+      612 GETTABLEKS                       R15 R15 K151 ["FFlagAssistantRestoreMostRecentThread"]
+      614 JUMPIF                           R15 ; [+12]
+      615 GETUPVAL                         R15 4
+      616 GETTABLEKS                       R15 R15 K152 ["FFlagAssistantBuildParityUXExp"]
+      618 JUMPIF                           R15 ; [+8]
+      619 GETUPVAL                         R15 4
+      620 GETTABLEKS                       R15 R15 K153 ["FFlagAssistantBuildParityUX"]
+      622 JUMPIF                           R15 ; [+4]
+      623 GETUPVAL                         R15 4
+      624 GETTABLEKS                       R15 R15 K154 ["FFlagAssistantForceBuildParityUXForInternal"]
+      626 JUMPIFNOT                        R15 ; [+4]
+      627 DUPCLOSURE                       R15 K155 [PROTO_219]
+      628 CAPTURE                          UPVAL U46
+      629 SETTABLEKS                       R15 R3 K156 ["subscribeEditDataModelAvailabilityChanged"]
+      631 GETUPVAL                         R15 47
+      632 MOVE                             R16 R0
+      633 MOVE                             R17 R1
+      634 MOVE                             R18 R3
+      635 CALL                             R15 3 0
+      636 GETUPVAL                         R15 4
+      637 GETTABLEKS                       R15 R15 K157 ["FFlagAssistantMcpListStudiosTool"]
+      639 JUMPIFNOT                        R15 ; [+5]
+      640 GETUPVAL                         R15 48
+      641 MOVE                             R16 R0
+      642 MOVE                             R17 R1
+      643 MOVE                             R18 R3
+      644 CALL                             R15 3 0
+      645 NEWCLOSURE                       R16 P56
       646 CAPTURE                          VAL R0
       647 FASTPCALL                        pcall 1 ; [+2]
-      648 GETIMPORT                        R17 K16 [pcall]
-      650 CALL                             R17 1 2
-      651 JUMPIFNOT                        R18 ; [+2]
-      652 SETTABLEKS                       R18 R3 K157 ["capabilitiesHandler"]
-      654 DUPCLOSURE                       R17 K158 [PROTO_222]
-      655 CAPTURE                          UPVAL U22
-      656 SETTABLEKS                       R17 R3 K159 ["startMultiPlayerTest"]
-      658 DUPCLOSURE                       R17 K160 [PROTO_223]
-      659 CAPTURE                          UPVAL U22
-      660 SETTABLEKS                       R17 R3 K161 ["stopMultiPlayerTest"]
-      662 DUPCLOSURE                       R17 K162 [PROTO_224]
-      663 CAPTURE                          UPVAL U22
-      664 SETTABLEKS                       R17 R3 K163 ["isInMultiPlayerTest"]
-      666 DUPCLOSURE                       R17 K164 [PROTO_226]
-      667 CAPTURE                          UPVAL U22
-      668 SETTABLEKS                       R17 R3 K165 ["subscribeStopMultiPlayerTestStateChanged"]
-      670 DUPCLOSURE                       R17 K166 [PROTO_227]
-      671 CAPTURE                          UPVAL U22
-      672 SETTABLEKS                       R17 R3 K167 ["createMultiPlayersServer"]
-      674 DUPCLOSURE                       R17 K168 [PROTO_228]
-      675 CAPTURE                          UPVAL U22
-      676 SETTABLEKS                       R17 R3 K169 ["createMultiPlayersClient"]
-      678 DUPCLOSURE                       R17 K170 [PROTO_229]
-      679 CAPTURE                          UPVAL U3
-      680 SETTABLEKS                       R17 R3 K171 ["getExperimentFeatureEnabled"]
-      682 DUPCLOSURE                       R17 K172 [PROTO_230]
-      683 CAPTURE                          UPVAL U3
-      684 SETTABLEKS                       R17 R3 K173 ["onceExperimentFeatureEnabled"]
-      686 DUPCLOSURE                       R17 K174 [PROTO_231]
-      687 CAPTURE                          UPVAL U49
-      688 SETTABLEKS                       R17 R3 K175 ["getStudioState"]
-      690 RETURN                           R3 1
+      648 GETIMPORT                        R15 K16 [pcall]
+      650 CALL                             R15 1 2
+      651 JUMPIFNOT                        R15 ; [+3]
+      652 JUMPIFNOT                        R16 ; [+2]
+      653 SETTABLEKS                       R16 R3 K158 ["assetAccessController"]
+      655 GETUPVAL                         R17 4
+      656 GETTABLEKS                       R17 R17 K159 ["FFlagAssistantInsertAssetSandboxScripts"]
+      658 JUMPIFNOT                        R17 ; [+9]
+      659 NEWCLOSURE                       R18 P57
+      660 CAPTURE                          VAL R0
+      661 FASTPCALL                        pcall 1 ; [+2]
+      662 GETIMPORT                        R17 K16 [pcall]
+      664 CALL                             R17 1 2
+      665 JUMPIFNOT                        R18 ; [+2]
+      666 SETTABLEKS                       R18 R3 K160 ["capabilitiesHandler"]
+      668 DUPCLOSURE                       R17 K161 [PROTO_222]
+      669 CAPTURE                          UPVAL U22
+      670 SETTABLEKS                       R17 R3 K162 ["startMultiPlayerTest"]
+      672 DUPCLOSURE                       R17 K163 [PROTO_223]
+      673 CAPTURE                          UPVAL U22
+      674 SETTABLEKS                       R17 R3 K164 ["stopMultiPlayerTest"]
+      676 DUPCLOSURE                       R17 K165 [PROTO_224]
+      677 CAPTURE                          UPVAL U22
+      678 SETTABLEKS                       R17 R3 K166 ["isInMultiPlayerTest"]
+      680 DUPCLOSURE                       R17 K167 [PROTO_226]
+      681 CAPTURE                          UPVAL U22
+      682 SETTABLEKS                       R17 R3 K168 ["subscribeStopMultiPlayerTestStateChanged"]
+      684 DUPCLOSURE                       R17 K169 [PROTO_227]
+      685 CAPTURE                          UPVAL U22
+      686 SETTABLEKS                       R17 R3 K170 ["createMultiPlayersServer"]
+      688 DUPCLOSURE                       R17 K171 [PROTO_228]
+      689 CAPTURE                          UPVAL U22
+      690 SETTABLEKS                       R17 R3 K172 ["createMultiPlayersClient"]
+      692 DUPCLOSURE                       R17 K173 [PROTO_229]
+      693 CAPTURE                          UPVAL U3
+      694 SETTABLEKS                       R17 R3 K174 ["getExperimentFeatureEnabled"]
+      696 DUPCLOSURE                       R17 K175 [PROTO_230]
+      697 CAPTURE                          UPVAL U3
+      698 SETTABLEKS                       R17 R3 K176 ["onceExperimentFeatureEnabled"]
+      700 DUPCLOSURE                       R17 K177 [PROTO_231]
+      701 CAPTURE                          UPVAL U49
+      702 SETTABLEKS                       R17 R3 K178 ["getStudioState"]
+      704 RETURN                           R3 1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -24,107 +24,132 @@ PROTO_1:
         7 GETUPVAL                         R3 2
         8 GETTABLEKS                       R3 R3 K2 ["Components"]
        10 GETTABLEKS                       R3 R3 K3 ["Dialog"]
-       12 DUPTABLE                         R4 K12 [{["uri"], ["type"] = "Default", ["primaryAction"], ["secondaryAction"], ["escapeAction"], ["width"] = 1280}]
+       12 DUPTABLE                         R4 K13 [{["uri"], ["type"] = "Default", ["primaryAction"], ["secondaryAction"], ["escapeAction"], ["footerContent"], ["width"] = 1280}]
        13 GETTABLEKS                       R5 R0 K4 ["uri"]
        15 SETTABLEKS                       R5 R4 K4 ["uri"]
        17 GETTABLEKS                       R5 R0 K7 ["primaryAction"]
        19 SETTABLEKS                       R5 R4 K7 ["primaryAction"]
        21 GETTABLEKS                       R5 R0 K8 ["secondaryAction"]
        23 SETTABLEKS                       R5 R4 K8 ["secondaryAction"]
-       25 DUPTABLE                         R5 K14 [{"uri", "onClose"}]
+       25 DUPTABLE                         R5 K15 [{"uri", "onClose"}]
        26 GETTABLEKS                       R6 R0 K4 ["uri"]
        28 SETTABLEKS                       R6 R5 K4 ["uri"]
-       30 GETTABLEKS                       R6 R0 K13 ["onClose"]
-       32 SETTABLEKS                       R6 R5 K13 ["onClose"]
+       30 GETTABLEKS                       R6 R0 K14 ["onClose"]
+       32 SETTABLEKS                       R6 R5 K14 ["onClose"]
        34 SETTABLEKS                       R5 R4 K9 ["escapeAction"]
-       36 DUPTABLE                         R5 K17 [{"HistoryOverrides", "Contents"}]
-       37 GETUPVAL                         R6 1
-       38 GETTABLEKS                       R6 R6 K1 ["createElement"]
-       40 GETUPVAL                         R7 3
-       41 DUPTABLE                         R8 K20 [{"undo", "redo"}]
-       42 GETTABLEKS                       R9 R0 K18 ["undo"]
-       44 SETTABLEKS                       R9 R8 K18 ["undo"]
-       46 GETTABLEKS                       R9 R0 K19 ["redo"]
-       48 SETTABLEKS                       R9 R8 K19 ["redo"]
-       50 CALL                             R6 2 1
-       51 SETTABLEKS                       R6 R5 K15 ["HistoryOverrides"]
-       53 GETUPVAL                         R6 1
-       54 GETTABLEKS                       R6 R6 K1 ["createElement"]
-       56 GETUPVAL                         R7 4
-       57 GETTABLEKS                       R7 R7 K21 ["Provider"]
-       59 NEWTABLE                         R8 0 0
-       61 GETUPVAL                         R9 1
-       62 GETTABLEKS                       R9 R9 K1 ["createElement"]
-       64 GETUPVAL                         R10 5
-       65 GETTABLEKS                       R10 R10 K22 ["View"]
-       67 DUPTABLE                         R11 K24 [{"Size"}]
-       68 GETIMPORT                        R12 K27 [UDim2.new]
-       70 LOADN                            R13 1
-       71 LOADN                            R14 0
-       72 LOADN                            R15 0
-       73 LOADN                            R16 600
-       74 CALL                             R12 4 1
-       75 SETTABLEKS                       R12 R11 K23 ["Size"]
-       77 DUPTABLE                         R12 K30 [{"MouseTracker", "Row"}]
-       78 GETUPVAL                         R13 1
-       79 GETTABLEKS                       R13 R13 K1 ["createElement"]
-       81 GETUPVAL                         R14 4
-       82 GETTABLEKS                       R14 R14 K31 ["Tracker"]
-       84 CALL                             R13 1 1
-       85 SETTABLEKS                       R13 R12 K28 ["MouseTracker"]
-       87 GETUPVAL                         R13 1
-       88 GETTABLEKS                       R13 R13 K1 ["createElement"]
-       90 GETUPVAL                         R14 5
-       91 GETTABLEKS                       R14 R14 K22 ["View"]
-       93 DUPTABLE                         R15 K35 [{["tag"] = "gap-large row size-full", ["testId"]}]
-       94 GETTABLEKS                       R16 R0 K34 ["testId"]
-       96 SETTABLEKS                       R16 R15 K34 ["testId"]
-       98 DUPTABLE                         R16 K38 [{"Left", "Right"}]
-       99 GETUPVAL                         R17 1
-      100 GETTABLEKS                       R17 R17 K1 ["createElement"]
-      102 GETUPVAL                         R18 5
-      103 GETTABLEKS                       R18 R18 K39 ["ScrollView"]
-      105 DUPTABLE                         R19 K43 [{["scroll"], ["LayoutOrder"], ["tag"] = "size-0-full fill radius-medium bg-surface-100 padding-xxlarge"}]
-      106 DUPTABLE                         R20 K47 [{"AutomaticCanvasSize", "ScrollingDirection", "CanvasSize"}]
-      107 GETIMPORT                        R21 K51 [Enum.AutomaticSize.Y]
-      109 SETTABLEKS                       R21 R20 K44 ["AutomaticCanvasSize"]
-      111 GETIMPORT                        R21 K52 [Enum.ScrollingDirection.Y]
-      113 SETTABLEKS                       R21 R20 K45 ["ScrollingDirection"]
-      115 GETIMPORT                        R21 K27 [UDim2.new]
-      117 CALL                             R21 0 1
-      118 SETTABLEKS                       R21 R20 K46 ["CanvasSize"]
-      120 SETTABLEKS                       R20 R19 K40 ["scroll"]
-      122 MOVE                             R20 R1
-      123 CALL                             R20 0 1
-      124 SETTABLEKS                       R20 R19 K41 ["LayoutOrder"]
-      126 GETTABLEKS                       R20 R0 K53 ["left"]
-      128 CALL                             R17 3 1
-      129 SETTABLEKS                       R17 R16 K36 ["Left"]
-      131 GETUPVAL                         R17 1
-      132 GETTABLEKS                       R17 R17 K1 ["createElement"]
-      134 GETUPVAL                         R18 5
-      135 GETTABLEKS                       R18 R18 K22 ["View"]
-      137 DUPTABLE                         R19 K54 [{"LayoutOrder", "Size"}]
-      138 MOVE                             R20 R1
-      139 CALL                             R20 0 1
-      140 SETTABLEKS                       R20 R19 K41 ["LayoutOrder"]
-      142 GETIMPORT                        R20 K27 [UDim2.new]
-      144 LOADN                            R21 0
-      145 LOADN                            R22 320
-      146 LOADN                            R23 1
-      147 LOADN                            R24 0
-      148 CALL                             R20 4 1
-      149 SETTABLEKS                       R20 R19 K23 ["Size"]
-      151 GETTABLEKS                       R20 R0 K55 ["right"]
-      153 CALL                             R17 3 1
-      154 SETTABLEKS                       R17 R16 K37 ["Right"]
-      156 CALL                             R13 3 1
-      157 SETTABLEKS                       R13 R12 K29 ["Row"]
-      159 CALL                             R9 3 -1
-      160 CALL                             R6 -1 1
-      161 SETTABLEKS                       R6 R5 K16 ["Contents"]
-      163 CALL                             R2 3 -1
-      164 RETURN                           R2 -1
+       36 GETTABLEKS                       R5 R0 K10 ["footerContent"]
+       38 SETTABLEKS                       R5 R4 K10 ["footerContent"]
+       40 DUPTABLE                         R5 K18 [{"HistoryOverrides", "Contents"}]
+       41 GETUPVAL                         R6 1
+       42 GETTABLEKS                       R6 R6 K1 ["createElement"]
+       44 GETUPVAL                         R7 3
+       45 DUPTABLE                         R8 K21 [{"undo", "redo"}]
+       46 GETTABLEKS                       R9 R0 K19 ["undo"]
+       48 SETTABLEKS                       R9 R8 K19 ["undo"]
+       50 GETTABLEKS                       R9 R0 K20 ["redo"]
+       52 SETTABLEKS                       R9 R8 K20 ["redo"]
+       54 CALL                             R6 2 1
+       55 SETTABLEKS                       R6 R5 K16 ["HistoryOverrides"]
+       57 GETUPVAL                         R6 1
+       58 GETTABLEKS                       R6 R6 K1 ["createElement"]
+       60 GETUPVAL                         R7 4
+       61 GETTABLEKS                       R7 R7 K22 ["Provider"]
+       63 NEWTABLE                         R8 0 0
+       65 GETUPVAL                         R9 1
+       66 GETTABLEKS                       R9 R9 K1 ["createElement"]
+       68 GETUPVAL                         R10 5
+       69 GETTABLEKS                       R10 R10 K23 ["View"]
+       71 DUPTABLE                         R11 K25 [{"Size"}]
+       72 GETIMPORT                        R12 K28 [UDim2.new]
+       74 LOADN                            R13 1
+       75 LOADN                            R14 0
+       76 LOADN                            R15 0
+       77 LOADN                            R16 600
+       78 CALL                             R12 4 1
+       79 SETTABLEKS                       R12 R11 K24 ["Size"]
+       81 DUPTABLE                         R12 K31 [{"MouseTracker", "Row"}]
+       82 GETUPVAL                         R13 1
+       83 GETTABLEKS                       R13 R13 K1 ["createElement"]
+       85 GETUPVAL                         R14 4
+       86 GETTABLEKS                       R14 R14 K32 ["Tracker"]
+       88 CALL                             R13 1 1
+       89 SETTABLEKS                       R13 R12 K29 ["MouseTracker"]
+       91 GETUPVAL                         R13 1
+       92 GETTABLEKS                       R13 R13 K1 ["createElement"]
+       94 GETUPVAL                         R14 5
+       95 GETTABLEKS                       R14 R14 K23 ["View"]
+       97 DUPTABLE                         R15 K36 [{["tag"] = "gap-large row size-full", ["testId"]}]
+       98 GETTABLEKS                       R16 R0 K35 ["testId"]
+      100 SETTABLEKS                       R16 R15 K35 ["testId"]
+      102 DUPTABLE                         R16 K39 [{"Left", "Right"}]
+      103 GETUPVAL                         R17 1
+      104 GETTABLEKS                       R17 R17 K1 ["createElement"]
+      106 GETUPVAL                         R18 5
+      107 GETTABLEKS                       R18 R18 K40 ["ScrollView"]
+      109 DUPTABLE                         R19 K44 [{["scroll"], ["LayoutOrder"], ["tag"] = "size-0-full fill radius-medium bg-surface-100 padding-xxlarge"}]
+      110 DUPTABLE                         R20 K48 [{"AutomaticCanvasSize", "ScrollingDirection", "CanvasSize"}]
+      111 GETIMPORT                        R21 K52 [Enum.AutomaticSize.Y]
+      113 SETTABLEKS                       R21 R20 K45 ["AutomaticCanvasSize"]
+      115 GETIMPORT                        R21 K53 [Enum.ScrollingDirection.Y]
+      117 SETTABLEKS                       R21 R20 K46 ["ScrollingDirection"]
+      119 GETIMPORT                        R21 K28 [UDim2.new]
+      121 CALL                             R21 0 1
+      122 SETTABLEKS                       R21 R20 K47 ["CanvasSize"]
+      124 SETTABLEKS                       R20 R19 K41 ["scroll"]
+      126 MOVE                             R20 R1
+      127 CALL                             R20 0 1
+      128 SETTABLEKS                       R20 R19 K42 ["LayoutOrder"]
+      130 GETTABLEKS                       R20 R0 K54 ["left"]
+      132 CALL                             R17 3 1
+      133 SETTABLEKS                       R17 R16 K37 ["Left"]
+      135 GETUPVAL                         R17 1
+      136 GETTABLEKS                       R17 R17 K1 ["createElement"]
+      138 GETUPVAL                         R18 5
+      139 GETTABLEKS                       R18 R18 K23 ["View"]
+      141 DUPTABLE                         R19 K56 [{["LayoutOrder"], ["Size"], ["tag"] = "col gap-large"}]
+      142 MOVE                             R20 R1
+      143 CALL                             R20 0 1
+      144 SETTABLEKS                       R20 R19 K42 ["LayoutOrder"]
+      146 GETIMPORT                        R20 K28 [UDim2.new]
+      148 LOADN                            R21 0
+      149 LOADN                            R22 250
+      150 LOADN                            R23 1
+      151 LOADN                            R24 0
+      152 CALL                             R20 4 1
+      153 SETTABLEKS                       R20 R19 K24 ["Size"]
+      155 DUPTABLE                         R20 K58 [{"Title", "Contents"}]
+      156 GETUPVAL                         R21 1
+      157 GETTABLEKS                       R21 R21 K1 ["createElement"]
+      159 GETUPVAL                         R22 5
+      160 GETTABLEKS                       R22 R22 K59 ["Text"]
+      162 DUPTABLE                         R23 K62 [{["Text"], ["testId"] = "ShellTitle", ["LayoutOrder"], ["tag"] = "auto-xy padding-x-small content-emphasis text-title-medium"}]
+      163 GETTABLEKS                       R24 R0 K63 ["title"]
+      165 SETTABLEKS                       R24 R23 K59 ["Text"]
+      167 MOVE                             R24 R1
+      168 CALL                             R24 0 1
+      169 SETTABLEKS                       R24 R23 K42 ["LayoutOrder"]
+      171 CALL                             R21 2 1
+      172 SETTABLEKS                       R21 R20 K57 ["Title"]
+      174 GETUPVAL                         R21 1
+      175 GETTABLEKS                       R21 R21 K1 ["createElement"]
+      177 GETUPVAL                         R22 5
+      178 GETTABLEKS                       R22 R22 K23 ["View"]
+      180 DUPTABLE                         R23 K65 [{["LayoutOrder"], ["tag"] = "size-full-0 fill"}]
+      181 MOVE                             R24 R1
+      182 CALL                             R24 0 1
+      183 SETTABLEKS                       R24 R23 K42 ["LayoutOrder"]
+      185 GETTABLEKS                       R24 R0 K66 ["right"]
+      187 CALL                             R21 3 1
+      188 SETTABLEKS                       R21 R20 K17 ["Contents"]
+      190 CALL                             R17 3 1
+      191 SETTABLEKS                       R17 R16 K38 ["Right"]
+      193 CALL                             R13 3 1
+      194 SETTABLEKS                       R13 R12 K30 ["Row"]
+      196 CALL                             R9 3 -1
+      197 CALL                             R6 -1 1
+      198 SETTABLEKS                       R6 R5 K17 ["Contents"]
+      200 CALL                             R2 3 -1
+      201 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -139,138 +139,133 @@ PROTO_10:
        20 GETTABLEKS                       R4 R4 K4 ["createElement"]
        22 GETUPVAL                         R5 0
        23 GETTABLEKS                       R5 R5 K5 ["View"]
-       25 DUPTABLE                         R6 K14 [{["tag"], ["backgroundStyle"], ["stateLayer"], ["onStateChanged"], ["testId"] = "Source", ["LayoutOrder"], ["ref"]}]
-       26 NEWTABLE                         R7 4 0
+       25 DUPTABLE                         R6 K13 [{["tag"], ["stateLayer"], ["onStateChanged"], ["testId"] = "Source", ["LayoutOrder"], ["ref"]}]
+       26 NEWTABLE                         R7 8 0
        28 LOADB                            R8 1
-       29 SETTABLEKS                       R8 R7 K15 ["size-2500-2500 radius-small"]
-       31 GETTABLEKS                       R9 R0 K16 ["clip"]
+       29 SETTABLEKS                       R8 R7 K14 ["size-2500-2500 radius-small"]
+       31 GETTABLEKS                       R9 R0 K15 ["clip"]
        33 JUMPIFEQKNIL                     R9 ; [+2]
        35 LOADB                            R8 0 +1
        36 LOADB                            R8 1
-       37 SETTABLEKS                       R8 R7 K17 ["bg-shift-100"]
-       39 GETTABLEKS                       R9 R0 K18 ["state"]
-       41 JUMPIFEQKS                       R9 K19 ["focused"] ; [+2]
-       43 LOADB                            R8 0 +1
-       44 LOADB                            R8 1
-       45 SETTABLEKS                       R8 R7 K20 ["stroke-standard stroke-system-contrast"]
-       47 GETTABLEKS                       R9 R0 K18 ["state"]
-       49 JUMPIFEQKS                       R9 K21 ["selected"] ; [+2]
-       51 LOADB                            R8 0 +1
-       52 LOADB                            R8 1
-       53 SETTABLEKS                       R8 R7 K22 ["stroke-standard stroke-muted"]
-       55 SETTABLEKS                       R7 R6 K6 ["tag"]
-       57 GETTABLEKS                       R7 R0 K16 ["clip"]
-       59 JUMPIFNOT                        R7 ; [+16]
-       60 DUPTABLE                         R7 K26 [{["Color3"], ["Transparency"] = 0.84}]
-       61 GETUPVAL                         R9 3
-       62 GETTABLEKS                       R13 R0 K16 ["clip"]
-       64 GETTABLEKS                       R13 R13 K28 ["number"]
-       66 SUBK                             R12 R13 K27 [1]
-       67 GETUPVAL                         R14 3
-       68 LENGTH                           R13 R14
-       69 MOD                              R11 R12 R13
-       70 ADDK                             R10 R11 K27 [1]
-       71 GETTABLE                         R8 R9 R10
-       72 MOVE                             R9 R1
-       73 CALL                             R8 1 1
-       74 SETTABLEKS                       R8 R7 K23 ["Color3"]
-       76 SETTABLEKS                       R7 R6 K7 ["backgroundStyle"]
-       78 DUPTABLE                         R7 K30 [{"affordance"}]
-       79 GETUPVAL                         R8 0
-       80 GETTABLEKS                       R8 R8 K31 ["Enums"]
-       82 GETTABLEKS                       R8 R8 K32 ["StateLayerAffordance"]
-       84 GETTABLEKS                       R8 R8 K33 ["Background"]
-       86 SETTABLEKS                       R8 R7 K29 ["affordance"]
-       88 SETTABLEKS                       R7 R6 K8 ["stateLayer"]
-       90 SETTABLEKS                       R3 R6 K9 ["onStateChanged"]
-       92 GETTABLEKS                       R7 R0 K34 ["layoutOrder"]
-       94 SETTABLEKS                       R7 R6 K12 ["LayoutOrder"]
-       96 NEWCLOSURE                       R7 P1
-       97 CAPTURE                          VAL R0
-       98 SETTABLEKS                       R7 R6 K13 ["ref"]
-      100 DUPTABLE                         R7 K37 [{"Shift", "Inner"}]
-      101 GETTABLEKS                       R8 R0 K18 ["state"]
-      103 JUMPIFNOT                        R8 ; [+8]
-      104 GETUPVAL                         R8 1
-      105 GETTABLEKS                       R8 R8 K4 ["createElement"]
-      107 GETUPVAL                         R9 0
-      108 GETTABLEKS                       R9 R9 K5 ["View"]
-      110 DUPTABLE                         R10 K41 [{["tag"] = "bg-shift-200 size-full", ["ZIndex"] = -10}]
-      111 CALL                             R8 2 1
-      112 SETTABLEKS                       R8 R7 K35 ["Shift"]
-      114 GETUPVAL                         R8 1
-      115 GETTABLEKS                       R8 R8 K4 ["createElement"]
-      117 GETUPVAL                         R9 0
-      118 GETTABLEKS                       R9 R9 K5 ["View"]
-      120 DUPTABLE                         R10 K43 [{["tag"] = "padding-small size-full"}]
-      121 DUPTABLE                         R11 K47 [{"FrameNumber", "ClipDisplayName", "Image"}]
-      122 GETUPVAL                         R12 1
-      123 GETTABLEKS                       R12 R12 K4 ["createElement"]
-      125 GETUPVAL                         R13 4
-      126 DUPTABLE                         R14 K49 [{"frameNumber"}]
-      127 GETTABLEKS                       R15 R0 K50 ["index"]
-      129 SETTABLEKS                       R15 R14 K48 ["frameNumber"]
-      131 CALL                             R12 2 1
-      132 SETTABLEKS                       R12 R11 K44 ["FrameNumber"]
-      134 GETTABLEKS                       R12 R0 K16 ["clip"]
-      136 JUMPIFNOT                        R12 ; [+44]
-      137 GETTABLEKS                       R12 R0 K51 ["clipDisplayName"]
-      139 JUMPIFNOT                        R12 ; [+41]
-      140 GETUPVAL                         R12 1
-      141 GETTABLEKS                       R12 R12 K4 ["createElement"]
-      143 GETUPVAL                         R13 0
-      144 GETTABLEKS                       R13 R13 K5 ["View"]
-      146 DUPTABLE                         R14 K54 [{["tag"] = "auto-x size-0-400 padding-x-xsmall radius-small anchor-bottom-left position-bottom-left", ["ZIndex"] = 10, ["backgroundStyle"]}]
-      147 DUPTABLE                         R15 K55 [{"Color3"}]
-      148 GETUPVAL                         R17 3
-      149 GETTABLEKS                       R21 R0 K16 ["clip"]
-      151 GETTABLEKS                       R21 R21 K28 ["number"]
-      153 SUBK                             R20 R21 K27 [1]
-      154 GETUPVAL                         R22 3
-      155 LENGTH                           R21 R22
-      156 MOD                              R19 R20 R21
-      157 ADDK                             R18 R19 K27 [1]
-      158 GETTABLE                         R16 R17 R18
-      159 MOVE                             R17 R1
-      160 CALL                             R16 1 1
-      161 SETTABLEKS                       R16 R15 K23 ["Color3"]
-      163 SETTABLEKS                       R15 R14 K7 ["backgroundStyle"]
-      165 DUPTABLE                         R15 K57 [{"Text"}]
-      166 GETUPVAL                         R16 1
-      167 GETTABLEKS                       R16 R16 K4 ["createElement"]
-      169 GETUPVAL                         R17 0
-      170 GETTABLEKS                       R17 R17 K56 ["Text"]
-      172 DUPTABLE                         R18 K59 [{["Text"], ["tag"] = "text-label-small content-action-emphasis auto-x size-0-full"}]
-      173 GETTABLEKS                       R19 R0 K51 ["clipDisplayName"]
-      175 SETTABLEKS                       R19 R18 K56 ["Text"]
-      177 CALL                             R16 2 1
-      178 SETTABLEKS                       R16 R15 K56 ["Text"]
-      180 CALL                             R12 3 1
-      181 SETTABLEKS                       R12 R11 K45 ["ClipDisplayName"]
-      183 GETUPVAL                         R12 1
-      184 GETTABLEKS                       R12 R12 K4 ["createElement"]
-      186 GETUPVAL                         R13 0
-      187 GETTABLEKS                       R13 R13 K5 ["View"]
-      189 DUPTABLE                         R14 K61 [{["tag"] = "size-full-full anchor-center-center position-center-center"}]
-      190 GETUPVAL                         R15 1
-      191 GETTABLEKS                       R15 R15 K4 ["createElement"]
-      193 GETUPVAL                         R16 0
-      194 GETTABLEKS                       R16 R16 K46 ["Image"]
-      196 DUPTABLE                         R17 K67 [{["tag"] = "size-full-full", ["testId"] = "ClipImage", ["ImageContent"], ["ScaleType"], ["ResampleMode"]}]
-      197 GETTABLEKS                       R18 R0 K68 ["source"]
-      199 GETTABLEKS                       R18 R18 K69 ["content"]
-      201 SETTABLEKS                       R18 R17 K64 ["ImageContent"]
-      203 GETIMPORT                        R18 K72 [Enum.ScaleType.Fit]
-      205 SETTABLEKS                       R18 R17 K65 ["ScaleType"]
-      207 GETIMPORT                        R18 K75 [Enum.ResamplerMode.Pixelated]
-      209 SETTABLEKS                       R18 R17 K66 ["ResampleMode"]
-      211 CALL                             R15 2 -1
-      212 CALL                             R12 -1 1
-      213 SETTABLEKS                       R12 R11 K46 ["Image"]
-      215 CALL                             R8 3 1
-      216 SETTABLEKS                       R8 R7 K36 ["Inner"]
-      218 CALL                             R4 3 -1
-      219 RETURN                           R4 -1
+       37 SETTABLEKS                       R8 R7 K16 ["bg-shift-100"]
+       39 LOADB                            R8 0
+       40 GETTABLEKS                       R9 R0 K15 ["clip"]
+       42 JUMPIFEQKNIL                     R9 ; [+4]
+       44 GETTABLEKS                       R9 R0 K17 ["isActiveClip"]
+       46 NOT                              R8 R9
+       47 SETTABLEKS                       R8 R7 K18 ["bg-shift-200"]
+       49 LOADB                            R8 0
+       50 GETTABLEKS                       R9 R0 K15 ["clip"]
+       52 JUMPIFEQKNIL                     R9 ; [+3]
+       54 GETTABLEKS                       R8 R0 K17 ["isActiveClip"]
+       56 SETTABLEKS                       R8 R7 K19 ["bg-shift-400"]
+       58 GETTABLEKS                       R9 R0 K20 ["state"]
+       60 JUMPIFEQKS                       R9 K21 ["focused"] ; [+2]
+       62 LOADB                            R8 0 +1
+       63 LOADB                            R8 1
+       64 SETTABLEKS                       R8 R7 K22 ["stroke-standard stroke-system-contrast"]
+       66 GETTABLEKS                       R9 R0 K20 ["state"]
+       68 JUMPIFEQKS                       R9 K23 ["selected"] ; [+2]
+       70 LOADB                            R8 0 +1
+       71 LOADB                            R8 1
+       72 SETTABLEKS                       R8 R7 K24 ["stroke-standard stroke-muted"]
+       74 SETTABLEKS                       R7 R6 K6 ["tag"]
+       76 DUPTABLE                         R7 K26 [{"affordance"}]
+       77 GETUPVAL                         R8 0
+       78 GETTABLEKS                       R8 R8 K27 ["Enums"]
+       80 GETTABLEKS                       R8 R8 K28 ["StateLayerAffordance"]
+       82 GETTABLEKS                       R8 R8 K29 ["Background"]
+       84 SETTABLEKS                       R8 R7 K25 ["affordance"]
+       86 SETTABLEKS                       R7 R6 K7 ["stateLayer"]
+       88 SETTABLEKS                       R3 R6 K8 ["onStateChanged"]
+       90 GETTABLEKS                       R7 R0 K30 ["layoutOrder"]
+       92 SETTABLEKS                       R7 R6 K11 ["LayoutOrder"]
+       94 NEWCLOSURE                       R7 P1
+       95 CAPTURE                          VAL R0
+       96 SETTABLEKS                       R7 R6 K12 ["ref"]
+       98 DUPTABLE                         R7 K33 [{"Shift", "Inner"}]
+       99 GETTABLEKS                       R8 R0 K20 ["state"]
+      101 JUMPIFNOT                        R8 ; [+8]
+      102 GETUPVAL                         R8 1
+      103 GETTABLEKS                       R8 R8 K4 ["createElement"]
+      105 GETUPVAL                         R9 0
+      106 GETTABLEKS                       R9 R9 K5 ["View"]
+      108 DUPTABLE                         R10 K37 [{["tag"] = "bg-shift-200 size-full", ["ZIndex"] = -10}]
+      109 CALL                             R8 2 1
+      110 SETTABLEKS                       R8 R7 K31 ["Shift"]
+      112 GETUPVAL                         R8 1
+      113 GETTABLEKS                       R8 R8 K4 ["createElement"]
+      115 GETUPVAL                         R9 0
+      116 GETTABLEKS                       R9 R9 K5 ["View"]
+      118 DUPTABLE                         R10 K39 [{["tag"] = "padding-small size-full"}]
+      119 DUPTABLE                         R11 K43 [{"FrameNumber", "ClipDisplayName", "Image"}]
+      120 GETUPVAL                         R12 1
+      121 GETTABLEKS                       R12 R12 K4 ["createElement"]
+      123 GETUPVAL                         R13 3
+      124 DUPTABLE                         R14 K45 [{"frameNumber"}]
+      125 GETTABLEKS                       R15 R0 K46 ["index"]
+      127 SETTABLEKS                       R15 R14 K44 ["frameNumber"]
+      129 CALL                             R12 2 1
+      130 SETTABLEKS                       R12 R11 K40 ["FrameNumber"]
+      132 GETTABLEKS                       R12 R0 K15 ["clip"]
+      134 JUMPIFNOT                        R12 ; [+44]
+      135 GETTABLEKS                       R12 R0 K47 ["clipDisplayName"]
+      137 JUMPIFNOT                        R12 ; [+41]
+      138 GETUPVAL                         R12 1
+      139 GETTABLEKS                       R12 R12 K4 ["createElement"]
+      141 GETUPVAL                         R13 0
+      142 GETTABLEKS                       R13 R13 K5 ["View"]
+      144 DUPTABLE                         R14 K51 [{["tag"] = "auto-x size-0-400 padding-x-xsmall radius-small anchor-bottom-left position-bottom-left", ["ZIndex"] = 10, ["backgroundStyle"]}]
+      145 DUPTABLE                         R15 K53 [{"Color3"}]
+      146 GETUPVAL                         R17 4
+      147 GETTABLEKS                       R21 R0 K15 ["clip"]
+      149 GETTABLEKS                       R21 R21 K55 ["number"]
+      151 SUBK                             R20 R21 K54 [1]
+      152 GETUPVAL                         R22 4
+      153 LENGTH                           R21 R22
+      154 MOD                              R19 R20 R21
+      155 ADDK                             R18 R19 K54 [1]
+      156 GETTABLE                         R16 R17 R18
+      157 MOVE                             R17 R1
+      158 CALL                             R16 1 1
+      159 SETTABLEKS                       R16 R15 K52 ["Color3"]
+      161 SETTABLEKS                       R15 R14 K50 ["backgroundStyle"]
+      163 DUPTABLE                         R15 K57 [{"Text"}]
+      164 GETUPVAL                         R16 1
+      165 GETTABLEKS                       R16 R16 K4 ["createElement"]
+      167 GETUPVAL                         R17 0
+      168 GETTABLEKS                       R17 R17 K56 ["Text"]
+      170 DUPTABLE                         R18 K59 [{["Text"], ["tag"] = "text-label-small content-action-emphasis auto-x size-0-full"}]
+      171 GETTABLEKS                       R19 R0 K47 ["clipDisplayName"]
+      173 SETTABLEKS                       R19 R18 K56 ["Text"]
+      175 CALL                             R16 2 1
+      176 SETTABLEKS                       R16 R15 K56 ["Text"]
+      178 CALL                             R12 3 1
+      179 SETTABLEKS                       R12 R11 K41 ["ClipDisplayName"]
+      181 GETUPVAL                         R12 1
+      182 GETTABLEKS                       R12 R12 K4 ["createElement"]
+      184 GETUPVAL                         R13 0
+      185 GETTABLEKS                       R13 R13 K5 ["View"]
+      187 DUPTABLE                         R14 K61 [{["tag"] = "size-full-full anchor-center-center position-center-center"}]
+      188 GETUPVAL                         R15 1
+      189 GETTABLEKS                       R15 R15 K4 ["createElement"]
+      191 GETUPVAL                         R16 0
+      192 GETTABLEKS                       R16 R16 K42 ["Image"]
+      194 DUPTABLE                         R17 K67 [{["tag"] = "size-full-full", ["testId"] = "ClipImage", ["ImageContent"], ["ScaleType"], ["ResampleMode"]}]
+      195 GETTABLEKS                       R18 R0 K68 ["source"]
+      197 GETTABLEKS                       R18 R18 K69 ["content"]
+      199 SETTABLEKS                       R18 R17 K64 ["ImageContent"]
+      201 GETIMPORT                        R18 K72 [Enum.ScaleType.Fit]
+      203 SETTABLEKS                       R18 R17 K65 ["ScaleType"]
+      205 GETIMPORT                        R18 K75 [Enum.ResamplerMode.Pixelated]
+      207 SETTABLEKS                       R18 R17 K66 ["ResampleMode"]
+      209 CALL                             R15 2 -1
+      210 CALL                             R12 -1 1
+      211 SETTABLEKS                       R12 R11 K42 ["Image"]
+      213 CALL                             R8 3 1
+      214 SETTABLEKS                       R8 R7 K32 ["Inner"]
+      216 CALL                             R4 3 -1
+      217 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -313,6 +308,6 @@ MAIN:
        57 CAPTURE                          VAL R1
        58 CAPTURE                          VAL R3
        59 CAPTURE                          VAL R4
-       60 CAPTURE                          VAL R6
-       61 CAPTURE                          VAL R2
+       60 CAPTURE                          VAL R2
+       61 CAPTURE                          VAL R6
        62 RETURN                           R7 1

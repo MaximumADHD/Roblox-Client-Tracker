@@ -424,6 +424,35 @@ PROTO_16:
        22 RETURN                           R0 0
 
 PROTO_17:
+        0 DUPTABLE                         R1 K2 [{"Id", "Name"}]
+        1 GETTABLEKS                       R2 R0 K3 ["AssetId"]
+        3 SETTABLEKS                       R2 R1 K0 ["Id"]
+        5 GETTABLEKS                       R2 R0 K4 ["DisplayName"]
+        7 SETTABLEKS                       R2 R1 K1 ["Name"]
+        9 RETURN                           R1 1
+
+PROTO_18:
+        0 DUPTABLE                         R2 K1 [{"Assets"}]
+        1 GETUPVAL                         R3 0
+        2 GETTABLEKS                       R3 R3 K2 ["map"]
+        4 MOVE                             R4 R1
+        5 DUPCLOSURE                       R5 K3 [PROTO_17]
+        6 CALL                             R3 2 1
+        7 SETTABLEKS                       R3 R2 K0 ["Assets"]
+        9 GETUPVAL                         R3 1
+       10 GETUPVAL                         R5 2
+       11 GETTABLEKS                       R5 R5 K4 ["ANIMATED_IMAGE_IMPORTER"]
+       13 GETTABLEKS                       R5 R5 K5 ["MEMSTORAGE_EVENTS"]
+       15 GETTABLEKS                       R5 R5 K6 ["OPEN_WITH_ASSETS"]
+       17 GETUPVAL                         R6 3
+       18 MOVE                             R8 R2
+       19 NAMECALL                         R6 R6 K7 ["JSONEncode"]
+       21 CALL                             R6 2 -1
+       22 NAMECALL                         R3 R3 K8 ["Fire"]
+       24 CALL                             R3 -1 0
+       25 RETURN                           R0 0
+
+PROTO_19:
         0 MOVE                             R3 R1
         1 JUMPIFNOT                        R3 ; [+2]
         2 GETTABLEKS                       R3 R1 K0 ["AssetId"]
@@ -480,7 +509,7 @@ PROTO_17:
        78 CALL                             R4 -1 0
        79 RETURN                           R0 0
 
-PROTO_18:
+PROTO_20:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["OnNewAssetFetched"]
         3 MOVE                             R3 R0
@@ -488,7 +517,7 @@ PROTO_18:
         6 CALL                             R1 2 0
         7 RETURN                           R0 0
 
-PROTO_19:
+PROTO_21:
         0 GETIMPORT                        R1 K1 [warn]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K2 ["_localization"]
@@ -502,7 +531,7 @@ PROTO_19:
        13 CALL                             R1 1 0
        14 RETURN                           R0 0
 
-PROTO_20:
+PROTO_22:
         0 GETTABLEKS                       R1 R0 K0 ["AssetInfos"]
         2 LOADNIL                          R2
         3 LOADNIL                          R3
@@ -542,7 +571,7 @@ PROTO_20:
        47 FORGLOOP                         R1 2 ; [-20]
        49 RETURN                           R0 0
 
-PROTO_21:
+PROTO_23:
         0 NEWCLOSURE                       R3 P0
         1 CAPTURE                          VAL R0
         2 NEWCLOSURE                       R4 P1
@@ -575,64 +604,6 @@ PROTO_21:
        35 NAMECALL                         R5 R5 K1 ["fetchAssetInfoAsync"]
        37 CALL                             R5 6 0
        38 RETURN                           R0 0
-
-PROTO_22:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R2 R0 K0 ["rootPlaceId"]
-        3 SETTABLEKS                       R2 R1 K1 ["_rootPlace"]
-        5 GETIMPORT                        R1 K4 [table.clone]
-        7 GETUPVAL                         R2 0
-        8 GETTABLEKS                       R2 R2 K5 ["_gameInfo"]
-       10 CALL                             R1 1 1
-       11 GETUPVAL                         R2 0
-       12 GETTABLEKS                       R2 R2 K5 ["_gameInfo"]
-       14 GETTABLEKS                       R3 R0 K6 ["name"]
-       16 SETTABLEKS                       R3 R2 K7 ["Name"]
-       18 GETUPVAL                         R2 0
-       19 GETTABLEKS                       R2 R2 K8 ["OnGameInfoFetched"]
-       21 GETUPVAL                         R4 0
-       22 GETTABLEKS                       R4 R4 K5 ["_gameInfo"]
-       24 MOVE                             R5 R1
-       25 NAMECALL                         R2 R2 K9 ["Fire"]
-       27 CALL                             R2 3 0
-       28 RETURN                           R0 0
-
-PROTO_23:
-        0 GETUPVAL                         R1 0
-        1 GETUPVAL                         R2 1
-        2 GETTABLEKS                       R2 R2 K0 ["_localization"]
-        4 LOADK                            R4 K1 ["PluginErrors"]
-        5 LOADK                            R5 K2 ["ErrorFetchGameName"]
-        6 NAMECALL                         R2 R2 K3 ["getText"]
-        8 CALL                             R2 3 -1
-        9 CALL                             R1 -1 0
-       10 GETUPVAL                         R1 0
-       11 MOVE                             R2 R0
-       12 CALL                             R1 1 0
-       13 GETUPVAL                         R1 1
-       14 LOADN                            R2 0
-       15 SETTABLEKS                       R2 R1 K4 ["_rootPlace"]
-       17 GETIMPORT                        R1 K7 [table.clone]
-       19 GETUPVAL                         R2 1
-       20 GETTABLEKS                       R2 R2 K8 ["_gameInfo"]
-       22 CALL                             R1 1 1
-       23 GETUPVAL                         R2 1
-       24 GETTABLEKS                       R2 R2 K8 ["_gameInfo"]
-       26 GETUPVAL                         R3 1
-       27 GETTABLEKS                       R3 R3 K0 ["_localization"]
-       29 LOADK                            R5 K9 ["Plugin"]
-       30 LOADK                            R6 K10 ["PlaceholderGameName"]
-       31 NAMECALL                         R3 R3 K3 ["getText"]
-       33 CALL                             R3 3 1
-       34 SETTABLEKS                       R3 R2 K11 ["Name"]
-       36 GETUPVAL                         R2 1
-       37 GETTABLEKS                       R2 R2 K12 ["OnGameInfoFetched"]
-       39 GETUPVAL                         R4 1
-       40 GETTABLEKS                       R4 R4 K8 ["_gameInfo"]
-       42 MOVE                             R5 R1
-       43 NAMECALL                         R2 R2 K13 ["Fire"]
-       45 CALL                             R2 3 0
-       46 RETURN                           R0 0
 
 PROTO_24:
         0 GETUPVAL                         R1 0
@@ -693,6 +664,64 @@ PROTO_25:
        46 RETURN                           R0 0
 
 PROTO_26:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R2 R0 K0 ["rootPlaceId"]
+        3 SETTABLEKS                       R2 R1 K1 ["_rootPlace"]
+        5 GETIMPORT                        R1 K4 [table.clone]
+        7 GETUPVAL                         R2 0
+        8 GETTABLEKS                       R2 R2 K5 ["_gameInfo"]
+       10 CALL                             R1 1 1
+       11 GETUPVAL                         R2 0
+       12 GETTABLEKS                       R2 R2 K5 ["_gameInfo"]
+       14 GETTABLEKS                       R3 R0 K6 ["name"]
+       16 SETTABLEKS                       R3 R2 K7 ["Name"]
+       18 GETUPVAL                         R2 0
+       19 GETTABLEKS                       R2 R2 K8 ["OnGameInfoFetched"]
+       21 GETUPVAL                         R4 0
+       22 GETTABLEKS                       R4 R4 K5 ["_gameInfo"]
+       24 MOVE                             R5 R1
+       25 NAMECALL                         R2 R2 K9 ["Fire"]
+       27 CALL                             R2 3 0
+       28 RETURN                           R0 0
+
+PROTO_27:
+        0 GETUPVAL                         R1 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["_localization"]
+        4 LOADK                            R4 K1 ["PluginErrors"]
+        5 LOADK                            R5 K2 ["ErrorFetchGameName"]
+        6 NAMECALL                         R2 R2 K3 ["getText"]
+        8 CALL                             R2 3 -1
+        9 CALL                             R1 -1 0
+       10 GETUPVAL                         R1 0
+       11 MOVE                             R2 R0
+       12 CALL                             R1 1 0
+       13 GETUPVAL                         R1 1
+       14 LOADN                            R2 0
+       15 SETTABLEKS                       R2 R1 K4 ["_rootPlace"]
+       17 GETIMPORT                        R1 K7 [table.clone]
+       19 GETUPVAL                         R2 1
+       20 GETTABLEKS                       R2 R2 K8 ["_gameInfo"]
+       22 CALL                             R1 1 1
+       23 GETUPVAL                         R2 1
+       24 GETTABLEKS                       R2 R2 K8 ["_gameInfo"]
+       26 GETUPVAL                         R3 1
+       27 GETTABLEKS                       R3 R3 K0 ["_localization"]
+       29 LOADK                            R5 K9 ["Plugin"]
+       30 LOADK                            R6 K10 ["PlaceholderGameName"]
+       31 NAMECALL                         R3 R3 K3 ["getText"]
+       33 CALL                             R3 3 1
+       34 SETTABLEKS                       R3 R2 K11 ["Name"]
+       36 GETUPVAL                         R2 1
+       37 GETTABLEKS                       R2 R2 K12 ["OnGameInfoFetched"]
+       39 GETUPVAL                         R4 1
+       40 GETTABLEKS                       R4 R4 K8 ["_gameInfo"]
+       42 MOVE                             R5 R1
+       43 NAMECALL                         R2 R2 K13 ["Fire"]
+       45 CALL                             R2 3 0
+       46 RETURN                           R0 0
+
+PROTO_28:
         0 GETTABLEKS                       R1 R0 K0 ["_gameInfo"]
         2 GETTABLEKS                       R1 R1 K1 ["Id"]
         4 JUMPIFNOTEQKN                    R1 K2 [0] ; [+2]
@@ -728,22 +757,22 @@ PROTO_26:
        45 CALL                             R1 4 0
        46 RETURN                           R0 0
 
-PROTO_27:
+PROTO_29:
         0 SETTABLEKS                       R1 R0 K0 ["_rootPlace"]
         2 RETURN                           R0 0
 
-PROTO_28:
+PROTO_30:
         0 GETTABLEKS                       R1 R0 K0 ["_rootPlace"]
         2 RETURN                           R1 1
 
-PROTO_29:
+PROTO_31:
         0 GETTABLEKS                       R3 R0 K0 ["_rootPlace"]
         2 JUMPIFEQ                         R3 R1 ; [+2]
         4 LOADB                            R2 0 +1
         5 LOADB                            R2 1
         6 RETURN                           R2 1
 
-PROTO_30:
+PROTO_32:
         0 SETTABLEKS                       R1 R0 K0 ["_contextMenuItems"]
         2 GETTABLEKS                       R2 R0 K1 ["OnContextMenuChanged"]
         4 MOVE                             R4 R1
@@ -751,11 +780,11 @@ PROTO_30:
         7 CALL                             R2 2 0
         8 RETURN                           R0 0
 
-PROTO_31:
+PROTO_33:
         0 GETTABLEKS                       R1 R0 K0 ["_contextMenuItems"]
         2 RETURN                           R1 1
 
-PROTO_32:
+PROTO_34:
         0 NAMECALL                         R4 R0 K0 ["closeDialog"]
         2 CALL                             R4 1 0
         3 DUPTABLE                         R4 K5 [{"Type", "Data", "Props", "Controller"}]
@@ -773,7 +802,7 @@ PROTO_32:
        25 CALL                             R5 1 0
        26 RETURN                           R0 0
 
-PROTO_33:
+PROTO_35:
         0 GETTABLEKS                       R1 R0 K0 ["_currentDialog"]
         2 JUMPIF                           R1 ; [+1]
         3 RETURN                           R0 0
@@ -796,7 +825,7 @@ PROTO_33:
        28 CALL                             R4 1 0
        29 RETURN                           R0 0
 
-PROTO_34:
+PROTO_36:
         0 GETIMPORT                        R1 K2 [table.clone]
         2 GETTABLEKS                       R2 R0 K3 ["_dialogs"]
         4 CALL                             R1 1 1
@@ -807,11 +836,11 @@ PROTO_34:
        13 CALL                             R1 2 0
        14 RETURN                           R0 0
 
-PROTO_35:
+PROTO_37:
         0 GETTABLEKS                       R1 R0 K0 ["_dialogs"]
         2 RETURN                           R1 1
 
-PROTO_36:
+PROTO_38:
         0 GETTABLEKS                       R3 R0 K0 ["_dialogs"]
         2 GETTABLE                         R2 R3 R1
         3 JUMPIFEQKNIL                     R2 ; [+4]
@@ -820,12 +849,12 @@ PROTO_36:
         8 LOADNIL                          R3
         9 RETURN                           R3 1
 
-PROTO_37:
+PROTO_39:
         0 LOADB                            R0 1
         1 SETUPVAL                         R0 0
         2 RETURN                           R0 0
 
-PROTO_38:
+PROTO_40:
         0 GETUPVAL                         R0 0
         1 JUMPIF                           R0 ; [+4]
         2 GETUPVAL                         R0 1
@@ -833,7 +862,7 @@ PROTO_38:
         5 CALL                             R0 1 0
         6 RETURN                           R0 0
 
-PROTO_39:
+PROTO_41:
         0 GETUPVAL                         R4 0
         1 CALL                             R4 0 1
         2 NOT                              R3 R4
@@ -865,7 +894,7 @@ PROTO_39:
        39 CLOSEUPVALS                      R2
        40 RETURN                           R0 0
 
-PROTO_40:
+PROTO_42:
         0 LOADNIL                          R1
         1 SETTABLEKS                       R1 R0 K0 ["_toast"]
         3 LOADNIL                          R1
@@ -878,19 +907,19 @@ PROTO_40:
        14 CALL                             R1 2 0
        15 RETURN                           R0 0
 
-PROTO_41:
+PROTO_43:
         0 GETTABLEKS                       R1 R0 K0 ["_toast"]
         2 RETURN                           R1 1
 
-PROTO_42:
+PROTO_44:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginSessionId"]
         2 RETURN                           R1 1
 
-PROTO_43:
+PROTO_45:
         0 SETTABLEKS                       R1 R0 K0 ["_tutorialController"]
         2 RETURN                           R0 0
 
-PROTO_44:
+PROTO_46:
         0 GETTABLEKS                       R1 R0 K0 ["_tutorialController"]
         2 RETURN                           R1 1
 
@@ -931,150 +960,160 @@ MAIN:
        54 GETTABLEKS                       R10 R2 K16 ["Packages"]
        56 GETTABLEKS                       R10 R10 K20 ["Dash"]
        58 CALL                             R9 1 1
-       59 GETTABLEKS                       R10 R6 K12 ["Util"]
-       61 GETTABLEKS                       R10 R10 K21 ["Signal"]
-       63 GETIMPORT                        R11 K10 [require]
-       65 GETTABLEKS                       R12 R2 K11 ["Src"]
-       67 GETTABLEKS                       R12 R12 K22 ["Types"]
-       69 CALL                             R11 1 1
+       59 GETIMPORT                        R10 K10 [require]
+       61 GETTABLEKS                       R11 R2 K16 ["Packages"]
+       63 GETTABLEKS                       R11 R11 K21 ["SharedPluginConstants"]
+       65 CALL                             R10 1 1
+       66 GETTABLEKS                       R11 R6 K12 ["Util"]
+       68 GETTABLEKS                       R11 R11 K22 ["Signal"]
        70 GETIMPORT                        R12 K10 [require]
        72 GETTABLEKS                       R13 R2 K11 ["Src"]
-       74 GETTABLEKS                       R13 R13 K12 ["Util"]
-       76 GETTABLEKS                       R13 R13 K23 ["cleanConnections"]
-       78 CALL                             R12 1 1
-       79 GETIMPORT                        R13 K10 [require]
-       81 GETTABLEKS                       R14 R2 K11 ["Src"]
-       83 GETTABLEKS                       R14 R14 K12 ["Util"]
-       85 GETTABLEKS                       R14 R14 K24 ["convertAssetTypeStringToEnum"]
-       87 CALL                             R13 1 1
-       88 GETIMPORT                        R14 K10 [require]
-       90 GETTABLEKS                       R15 R2 K11 ["Src"]
-       92 GETTABLEKS                       R15 R15 K12 ["Util"]
-       94 GETTABLEKS                       R15 R15 K25 ["convertToEngineAssetTypeEnum"]
-       96 CALL                             R14 1 1
-       97 GETIMPORT                        R15 K10 [require]
-       99 GETTABLEKS                       R16 R2 K16 ["Packages"]
-      101 GETTABLEKS                       R16 R16 K26 ["AssetManagement"]
+       74 GETTABLEKS                       R13 R13 K23 ["Types"]
+       76 CALL                             R12 1 1
+       77 GETIMPORT                        R13 K10 [require]
+       79 GETTABLEKS                       R14 R2 K11 ["Src"]
+       81 GETTABLEKS                       R14 R14 K12 ["Util"]
+       83 GETTABLEKS                       R14 R14 K24 ["cleanConnections"]
+       85 CALL                             R13 1 1
+       86 GETIMPORT                        R14 K10 [require]
+       88 GETTABLEKS                       R15 R2 K11 ["Src"]
+       90 GETTABLEKS                       R15 R15 K12 ["Util"]
+       92 GETTABLEKS                       R15 R15 K25 ["convertAssetTypeStringToEnum"]
+       94 CALL                             R14 1 1
+       95 GETIMPORT                        R15 K10 [require]
+       97 GETTABLEKS                       R16 R2 K11 ["Src"]
+       99 GETTABLEKS                       R16 R16 K12 ["Util"]
+      101 GETTABLEKS                       R16 R16 K26 ["convertToEngineAssetTypeEnum"]
       103 CALL                             R15 1 1
-      104 GETTABLEKS                       R16 R15 K27 ["Utils"]
-      106 GETTABLEKS                       R16 R16 K28 ["createScopeUid"]
-      108 GETIMPORT                        R17 K10 [require]
-      110 GETTABLEKS                       R18 R2 K11 ["Src"]
-      112 GETTABLEKS                       R18 R18 K12 ["Util"]
-      114 GETTABLEKS                       R18 R18 K29 ["logIfDebug"]
-      116 CALL                             R17 1 1
-      117 GETIMPORT                        R18 K10 [require]
-      119 GETTABLEKS                       R19 R2 K11 ["Src"]
-      121 GETTABLEKS                       R19 R19 K30 ["Flags"]
-      123 GETTABLEKS                       R19 R19 K31 ["getEFImportAnimationVersions"]
-      125 CALL                             R18 1 1
-      126 GETIMPORT                        R19 K10 [require]
-      128 GETTABLEKS                       R20 R2 K11 ["Src"]
-      130 GETTABLEKS                       R20 R20 K30 ["Flags"]
-      132 GETTABLEKS                       R20 R20 K32 ["getFFlagAmrTextDocumentVersioning"]
-      134 CALL                             R19 1 1
-      135 GETIMPORT                        R20 K10 [require]
-      137 GETTABLEKS                       R21 R2 K11 ["Src"]
-      139 GETTABLEKS                       R21 R21 K30 ["Flags"]
-      141 GETTABLEKS                       R21 R21 K33 ["getFFlagAmrStudioToastsIntegration"]
-      143 CALL                             R20 1 1
-      144 GETIMPORT                        R21 K10 [require]
-      146 GETTABLEKS                       R22 R2 K11 ["Src"]
-      148 GETTABLEKS                       R22 R22 K30 ["Flags"]
-      150 GETTABLEKS                       R22 R22 K34 ["getFFlagAmrUseAssetManagementNetworking"]
-      152 CALL                             R21 1 1
-      153 GETIMPORT                        R22 K10 [require]
-      155 GETTABLEKS                       R23 R2 K11 ["Src"]
-      157 GETTABLEKS                       R23 R23 K35 ["Controllers"]
-      159 GETTABLEKS                       R23 R23 K36 ["TutorialController"]
-      161 CALL                             R22 1 1
-      162 LOADK                            R25 K37 ["PluginController"]
-      163 NAMECALL                         R23 R8 K38 ["extend"]
-      165 CALL                             R23 2 1
-      166 DUPCLOSURE                       R24 K39 [PROTO_0]
-      167 CAPTURE                          VAL R13
-      168 DUPCLOSURE                       R25 K40 [PROTO_7]
-      169 CAPTURE                          VAL R5
-      170 CAPTURE                          VAL R11
-      171 CAPTURE                          VAL R16
-      172 CAPTURE                          VAL R0
-      173 CAPTURE                          VAL R10
-      174 CAPTURE                          VAL R23
-      175 CAPTURE                          VAL R17
-      176 CAPTURE                          VAL R21
-      177 CAPTURE                          VAL R15
-      178 CAPTURE                          VAL R20
-      179 CAPTURE                          VAL R4
-      180 CAPTURE                          VAL R1
-      181 CAPTURE                          VAL R9
-      182 SETTABLEKS                       R25 R23 K41 ["new"]
-      184 DUPCLOSURE                       R25 K42 [PROTO_8]
-      185 CAPTURE                          VAL R23
-      186 SETTABLEKS                       R25 R23 K43 ["mock"]
-      188 DUPCLOSURE                       R25 K44 [PROTO_9]
-      189 CAPTURE                          VAL R12
-      190 SETTABLEKS                       R25 R23 K45 ["destroy"]
-      192 DUPCLOSURE                       R25 K46 [PROTO_10]
-      193 SETTABLEKS                       R25 R23 K47 ["getPlugin"]
-      195 DUPCLOSURE                       R25 K48 [PROTO_11]
-      196 SETTABLEKS                       R25 R23 K49 ["getUser"]
-      198 DUPCLOSURE                       R25 K50 [PROTO_12]
-      199 SETTABLEKS                       R25 R23 K51 ["getGameInfo"]
-      201 DUPCLOSURE                       R25 K52 [PROTO_13]
-      202 SETTABLEKS                       R25 R23 K53 ["getCurrentScope"]
-      204 DUPCLOSURE                       R25 K54 [PROTO_14]
-      205 SETTABLEKS                       R25 R23 K55 ["setCurrentScope"]
-      207 DUPCLOSURE                       R25 K56 [PROTO_16]
-      208 CAPTURE                          VAL R6
-      209 SETTABLEKS                       R25 R23 K57 ["launchBulkImport"]
-      211 DUPCLOSURE                       R25 K58 [PROTO_17]
-      212 CAPTURE                          VAL R18
-      213 CAPTURE                          VAL R11
-      214 CAPTURE                          VAL R19
-      215 CAPTURE                          VAL R14
-      216 SETTABLEKS                       R25 R23 K59 ["importAssetVersion"]
-      218 DUPCLOSURE                       R25 K60 [PROTO_21]
-      219 CAPTURE                          VAL R17
-      220 CAPTURE                          VAL R21
-      221 CAPTURE                          VAL R15
-      222 CAPTURE                          VAL R13
-      223 SETTABLEKS                       R25 R23 K61 ["processNewAsset"]
-      225 DUPCLOSURE                       R25 K62 [PROTO_26]
-      226 CAPTURE                          VAL R21
-      227 CAPTURE                          VAL R15
-      228 CAPTURE                          VAL R17
-      229 SETTABLEKS                       R25 R23 K63 ["refreshUniverseInfo"]
-      231 DUPCLOSURE                       R25 K64 [PROTO_27]
-      232 SETTABLEKS                       R25 R23 K65 ["setRootPlace"]
-      234 DUPCLOSURE                       R25 K66 [PROTO_28]
-      235 SETTABLEKS                       R25 R23 K67 ["getRootPlace"]
-      237 DUPCLOSURE                       R25 K68 [PROTO_29]
-      238 SETTABLEKS                       R25 R23 K69 ["isRootPlace"]
-      240 DUPCLOSURE                       R25 K70 [PROTO_30]
-      241 SETTABLEKS                       R25 R23 K71 ["setContextMenuItems"]
-      243 DUPCLOSURE                       R25 K72 [PROTO_31]
-      244 SETTABLEKS                       R25 R23 K73 ["getContextMenuItems"]
-      246 DUPCLOSURE                       R25 K74 [PROTO_32]
-      247 SETTABLEKS                       R25 R23 K75 ["setDialog"]
-      249 DUPCLOSURE                       R25 K76 [PROTO_33]
-      250 SETTABLEKS                       R25 R23 K77 ["closeDialog"]
-      252 DUPCLOSURE                       R25 K78 [PROTO_34]
-      253 SETTABLEKS                       R25 R23 K79 ["_dialogUpdated"]
-      255 DUPCLOSURE                       R25 K80 [PROTO_35]
-      256 SETTABLEKS                       R25 R23 K81 ["getDialogs"]
-      258 DUPCLOSURE                       R25 K82 [PROTO_36]
-      259 SETTABLEKS                       R25 R23 K83 ["getDialogController"]
-      261 DUPCLOSURE                       R25 K84 [PROTO_39]
-      262 CAPTURE                          VAL R20
-      263 SETTABLEKS                       R25 R23 K85 ["showToast"]
-      265 DUPCLOSURE                       R25 K86 [PROTO_40]
-      266 SETTABLEKS                       R25 R23 K87 ["_clearToast"]
-      268 DUPCLOSURE                       R25 K88 [PROTO_41]
-      269 SETTABLEKS                       R25 R23 K89 ["getToast"]
-      271 DUPCLOSURE                       R25 K90 [PROTO_42]
-      272 SETTABLEKS                       R25 R23 K91 ["getPluginSessionId"]
-      274 DUPCLOSURE                       R25 K92 [PROTO_43]
-      275 SETTABLEKS                       R25 R23 K93 ["setTutorialController"]
-      277 DUPCLOSURE                       R25 K94 [PROTO_44]
-      278 SETTABLEKS                       R25 R23 K95 ["getTutorialController"]
-      280 RETURN                           R23 1
+      104 GETIMPORT                        R16 K10 [require]
+      106 GETTABLEKS                       R17 R2 K16 ["Packages"]
+      108 GETTABLEKS                       R17 R17 K27 ["AssetManagement"]
+      110 CALL                             R16 1 1
+      111 GETTABLEKS                       R17 R16 K28 ["Utils"]
+      113 GETTABLEKS                       R17 R17 K29 ["createScopeUid"]
+      115 GETIMPORT                        R18 K10 [require]
+      117 GETTABLEKS                       R19 R2 K11 ["Src"]
+      119 GETTABLEKS                       R19 R19 K12 ["Util"]
+      121 GETTABLEKS                       R19 R19 K30 ["logIfDebug"]
+      123 CALL                             R18 1 1
+      124 GETIMPORT                        R19 K10 [require]
+      126 GETTABLEKS                       R20 R2 K11 ["Src"]
+      128 GETTABLEKS                       R20 R20 K31 ["Flags"]
+      130 GETTABLEKS                       R20 R20 K32 ["getEFImportAnimationVersions"]
+      132 CALL                             R19 1 1
+      133 GETIMPORT                        R20 K10 [require]
+      135 GETTABLEKS                       R21 R2 K11 ["Src"]
+      137 GETTABLEKS                       R21 R21 K31 ["Flags"]
+      139 GETTABLEKS                       R21 R21 K33 ["getFFlagAmrTextDocumentVersioning"]
+      141 CALL                             R20 1 1
+      142 GETIMPORT                        R21 K10 [require]
+      144 GETTABLEKS                       R22 R2 K11 ["Src"]
+      146 GETTABLEKS                       R22 R22 K31 ["Flags"]
+      148 GETTABLEKS                       R22 R22 K34 ["getFFlagAmrStudioToastsIntegration"]
+      150 CALL                             R21 1 1
+      151 GETIMPORT                        R22 K10 [require]
+      153 GETTABLEKS                       R23 R2 K11 ["Src"]
+      155 GETTABLEKS                       R23 R23 K31 ["Flags"]
+      157 GETTABLEKS                       R23 R23 K35 ["getFFlagAmrUseAssetManagementNetworking"]
+      159 CALL                             R22 1 1
+      160 GETIMPORT                        R23 K10 [require]
+      162 GETTABLEKS                       R24 R2 K11 ["Src"]
+      164 GETTABLEKS                       R24 R24 K36 ["Controllers"]
+      166 GETTABLEKS                       R24 R24 K37 ["TutorialController"]
+      168 CALL                             R23 1 1
+      169 LOADK                            R26 K38 ["PluginController"]
+      170 NAMECALL                         R24 R8 K39 ["extend"]
+      172 CALL                             R24 2 1
+      173 DUPCLOSURE                       R25 K40 [PROTO_0]
+      174 CAPTURE                          VAL R14
+      175 DUPCLOSURE                       R26 K41 [PROTO_7]
+      176 CAPTURE                          VAL R5
+      177 CAPTURE                          VAL R12
+      178 CAPTURE                          VAL R17
+      179 CAPTURE                          VAL R0
+      180 CAPTURE                          VAL R11
+      181 CAPTURE                          VAL R24
+      182 CAPTURE                          VAL R18
+      183 CAPTURE                          VAL R22
+      184 CAPTURE                          VAL R16
+      185 CAPTURE                          VAL R21
+      186 CAPTURE                          VAL R4
+      187 CAPTURE                          VAL R1
+      188 CAPTURE                          VAL R9
+      189 SETTABLEKS                       R26 R24 K42 ["new"]
+      191 DUPCLOSURE                       R26 K43 [PROTO_8]
+      192 CAPTURE                          VAL R24
+      193 SETTABLEKS                       R26 R24 K44 ["mock"]
+      195 DUPCLOSURE                       R26 K45 [PROTO_9]
+      196 CAPTURE                          VAL R13
+      197 SETTABLEKS                       R26 R24 K46 ["destroy"]
+      199 DUPCLOSURE                       R26 K47 [PROTO_10]
+      200 SETTABLEKS                       R26 R24 K48 ["getPlugin"]
+      202 DUPCLOSURE                       R26 K49 [PROTO_11]
+      203 SETTABLEKS                       R26 R24 K50 ["getUser"]
+      205 DUPCLOSURE                       R26 K51 [PROTO_12]
+      206 SETTABLEKS                       R26 R24 K52 ["getGameInfo"]
+      208 DUPCLOSURE                       R26 K53 [PROTO_13]
+      209 SETTABLEKS                       R26 R24 K54 ["getCurrentScope"]
+      211 DUPCLOSURE                       R26 K55 [PROTO_14]
+      212 SETTABLEKS                       R26 R24 K56 ["setCurrentScope"]
+      214 DUPCLOSURE                       R26 K57 [PROTO_16]
+      215 CAPTURE                          VAL R6
+      216 SETTABLEKS                       R26 R24 K58 ["launchBulkImport"]
+      218 DUPCLOSURE                       R26 K59 [PROTO_18]
+      219 CAPTURE                          VAL R9
+      220 CAPTURE                          VAL R1
+      221 CAPTURE                          VAL R10
+      222 CAPTURE                          VAL R0
+      223 SETTABLEKS                       R26 R24 K60 ["launchAnimatedImageImporter"]
+      225 DUPCLOSURE                       R26 K61 [PROTO_19]
+      226 CAPTURE                          VAL R19
+      227 CAPTURE                          VAL R12
+      228 CAPTURE                          VAL R20
+      229 CAPTURE                          VAL R15
+      230 SETTABLEKS                       R26 R24 K62 ["importAssetVersion"]
+      232 DUPCLOSURE                       R26 K63 [PROTO_23]
+      233 CAPTURE                          VAL R18
+      234 CAPTURE                          VAL R22
+      235 CAPTURE                          VAL R16
+      236 CAPTURE                          VAL R14
+      237 SETTABLEKS                       R26 R24 K64 ["processNewAsset"]
+      239 DUPCLOSURE                       R26 K65 [PROTO_28]
+      240 CAPTURE                          VAL R22
+      241 CAPTURE                          VAL R16
+      242 CAPTURE                          VAL R18
+      243 SETTABLEKS                       R26 R24 K66 ["refreshUniverseInfo"]
+      245 DUPCLOSURE                       R26 K67 [PROTO_29]
+      246 SETTABLEKS                       R26 R24 K68 ["setRootPlace"]
+      248 DUPCLOSURE                       R26 K69 [PROTO_30]
+      249 SETTABLEKS                       R26 R24 K70 ["getRootPlace"]
+      251 DUPCLOSURE                       R26 K71 [PROTO_31]
+      252 SETTABLEKS                       R26 R24 K72 ["isRootPlace"]
+      254 DUPCLOSURE                       R26 K73 [PROTO_32]
+      255 SETTABLEKS                       R26 R24 K74 ["setContextMenuItems"]
+      257 DUPCLOSURE                       R26 K75 [PROTO_33]
+      258 SETTABLEKS                       R26 R24 K76 ["getContextMenuItems"]
+      260 DUPCLOSURE                       R26 K77 [PROTO_34]
+      261 SETTABLEKS                       R26 R24 K78 ["setDialog"]
+      263 DUPCLOSURE                       R26 K79 [PROTO_35]
+      264 SETTABLEKS                       R26 R24 K80 ["closeDialog"]
+      266 DUPCLOSURE                       R26 K81 [PROTO_36]
+      267 SETTABLEKS                       R26 R24 K82 ["_dialogUpdated"]
+      269 DUPCLOSURE                       R26 K83 [PROTO_37]
+      270 SETTABLEKS                       R26 R24 K84 ["getDialogs"]
+      272 DUPCLOSURE                       R26 K85 [PROTO_38]
+      273 SETTABLEKS                       R26 R24 K86 ["getDialogController"]
+      275 DUPCLOSURE                       R26 K87 [PROTO_41]
+      276 CAPTURE                          VAL R21
+      277 SETTABLEKS                       R26 R24 K88 ["showToast"]
+      279 DUPCLOSURE                       R26 K89 [PROTO_42]
+      280 SETTABLEKS                       R26 R24 K90 ["_clearToast"]
+      282 DUPCLOSURE                       R26 K91 [PROTO_43]
+      283 SETTABLEKS                       R26 R24 K92 ["getToast"]
+      285 DUPCLOSURE                       R26 K93 [PROTO_44]
+      286 SETTABLEKS                       R26 R24 K94 ["getPluginSessionId"]
+      288 DUPCLOSURE                       R26 K95 [PROTO_45]
+      289 SETTABLEKS                       R26 R24 K96 ["setTutorialController"]
+      291 DUPCLOSURE                       R26 K97 [PROTO_46]
+      292 SETTABLEKS                       R26 R24 K98 ["getTutorialController"]
+      294 RETURN                           R24 1

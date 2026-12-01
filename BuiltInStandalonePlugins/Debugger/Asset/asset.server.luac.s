@@ -111,41 +111,60 @@ MAIN:
         3 GETTABLEKS                       R0 R0 K2 ["Parent"]
         5 GETTABLEKS                       R0 R0 K2 ["Parent"]
         7 GETIMPORT                        R1 K4 [require]
-        9 GETTABLEKS                       R2 R0 K5 ["Src"]
-       11 GETTABLEKS                       R2 R2 K6 ["Util"]
-       13 GETTABLEKS                       R2 R2 K7 ["DebugFlags"]
-       15 CALL                             R1 1 1
-       16 GETTABLEKS                       R2 R1 K8 ["RunningUnderCLI"]
-       18 CALL                             R2 0 1
-       19 JUMPIFNOT                        R2 ; [+1]
-       20 RETURN                           R0 0
-       21 GETIMPORT                        R2 K10 [plugin]
-       23 GETTABLEKS                       R2 R2 K11 ["MultipleDocumentInterfaceInstance"]
-       25 GETIMPORT                        R3 K1 [script]
-       27 GETTABLEKS                       R3 R3 K2 ["Parent"]
-       29 GETTABLEKS                       R3 R3 K2 ["Parent"]
-       31 GETTABLEKS                       R3 R3 K12 ["Common"]
-       33 GETIMPORT                        R4 K4 [require]
-       35 GETTABLEKS                       R5 R3 K13 ["commonInit"]
-       37 CALL                             R4 1 1
-       38 DUPCLOSURE                       R6 K14 [PROTO_0]
-       39 FASTPCALL                        pcall 1 ; [+2]
-       40 GETIMPORT                        R5 K16 [pcall]
-       42 CALL                             R5 1 2
-       43 JUMPIF                           R5 ; [+1]
-       44 LOADB                            R6 0
-       45 LOADNIL                          R7
-       46 NEWCLOSURE                       R8 P1
-       47 CAPTURE                          REF R6
-       48 CAPTURE                          REF R7
-       49 CAPTURE                          VAL R0
-       50 NEWCLOSURE                       R9 P2
-       51 CAPTURE                          VAL R4
-       52 CAPTURE                          VAL R2
-       53 CAPTURE                          REF R7
-       54 CAPTURE                          REF R6
-       55 CAPTURE                          VAL R0
-       56 MOVE                             R10 R9
-       57 CALL                             R10 0 0
-       58 CLOSEUPVALS                      R6
-       59 RETURN                           R0 0
+        9 GETTABLEKS                       R2 R0 K5 ["Common"]
+       11 GETTABLEKS                       R2 R2 K6 ["defineLuaFlags"]
+       13 CALL                             R1 1 0
+       14 GETIMPORT                        R1 K4 [require]
+       16 GETTABLEKS                       R2 R0 K7 ["Packages"]
+       18 GETTABLEKS                       R2 R2 K8 ["TestLoader"]
+       20 CALL                             R1 1 1
+       21 GETTABLEKS                       R2 R1 K9 ["getDebugFlags"]
+       23 LOADK                            R3 K10 ["Debugger"]
+       24 CALL                             R2 1 1
+       25 GETTABLEKS                       R3 R2 K11 ["RunTests"]
+       27 JUMPIF                           R3 ; [+6]
+       28 GETTABLEKS                       R3 R2 K12 ["RunRhodiumTests"]
+       30 JUMPIF                           R3 ; [+3]
+       31 GETTABLEKS                       R3 R2 K13 ["RunUnitTests"]
+       33 JUMPIFNOT                        R3 ; [+5]
+       34 GETIMPORT                        R3 K15 [_G]
+       36 LOADB                            R4 1
+       37 SETTABLEKS                       R4 R3 K16 ["__ROACT_17_COMPAT_LEGACY_ROOT__"]
+       39 GETTABLEKS                       R3 R1 K17 ["launch"]
+       41 LOADK                            R4 K10 ["Debugger"]
+       42 GETTABLEKS                       R5 R0 K18 ["Src"]
+       44 CALL                             R3 2 0
+       45 GETTABLEKS                       R3 R1 K19 ["isCli"]
+       47 CALL                             R3 0 1
+       48 JUMPIFNOT                        R3 ; [+1]
+       49 RETURN                           R0 0
+       50 GETIMPORT                        R3 K21 [plugin]
+       52 GETTABLEKS                       R3 R3 K22 ["MultipleDocumentInterfaceInstance"]
+       54 GETIMPORT                        R4 K1 [script]
+       56 GETTABLEKS                       R4 R4 K2 ["Parent"]
+       58 GETTABLEKS                       R4 R4 K2 ["Parent"]
+       60 GETTABLEKS                       R4 R4 K5 ["Common"]
+       62 GETIMPORT                        R5 K4 [require]
+       64 GETTABLEKS                       R6 R4 K23 ["commonInit"]
+       66 CALL                             R5 1 1
+       67 DUPCLOSURE                       R7 K24 [PROTO_0]
+       68 FASTPCALL                        pcall 1 ; [+2]
+       69 GETIMPORT                        R6 K26 [pcall]
+       71 CALL                             R6 1 2
+       72 JUMPIF                           R6 ; [+1]
+       73 LOADB                            R7 0
+       74 LOADNIL                          R8
+       75 NEWCLOSURE                       R9 P1
+       76 CAPTURE                          REF R7
+       77 CAPTURE                          REF R8
+       78 CAPTURE                          VAL R0
+       79 NEWCLOSURE                       R10 P2
+       80 CAPTURE                          VAL R5
+       81 CAPTURE                          VAL R3
+       82 CAPTURE                          REF R8
+       83 CAPTURE                          REF R7
+       84 CAPTURE                          VAL R0
+       85 MOVE                             R11 R10
+       86 CALL                             R11 0 0
+       87 CLOSEUPVALS                      R7
+       88 RETURN                           R0 0

@@ -36,95 +36,87 @@ PROTO_3:
 
 MAIN:
         0 PREPVARARGS                      0
-        1 GETIMPORT                        R0 K1 [game]
-        3 LOADK                            R2 K2 ["Workspace"]
-        4 NAMECALL                         R0 R0 K3 ["GetService"]
-        6 CALL                             R0 2 1
-        7 LOADK                            R2 K4 ["EventEmulatorFlags"]
-        8 NAMECALL                         R0 R0 K5 ["FindFirstChild"]
-       10 CALL                             R0 2 1
-       11 MOVE                             R1 R0
-       12 JUMPIFNOT                        R1 ; [+4]
-       13 LOADK                            R3 K6 ["RunningUnderCLI"]
-       14 NAMECALL                         R1 R0 K5 ["FindFirstChild"]
-       16 CALL                             R1 2 1
-       17 JUMPIFNOT                        R1 ; [+4]
-       18 GETTABLEKS                       R2 R1 K7 ["Value"]
-       20 JUMPIFNOT                        R2 ; [+1]
-       21 RETURN                           R0 0
-       22 GETIMPORT                        R2 K1 [game]
-       24 LOADK                            R4 K8 ["StudioService"]
-       25 NAMECALL                         R2 R2 K3 ["GetService"]
-       27 CALL                             R2 2 1
-       28 NAMECALL                         R2 R2 K9 ["HasInternalPermission"]
-       30 CALL                             R2 1 1
-       31 JUMPIF                           R2 ; [+1]
-       32 RETURN                           R0 0
-       33 GETIMPORT                        R2 K11 [require]
-       35 GETIMPORT                        R3 K13 [script]
-       37 GETTABLEKS                       R3 R3 K14 ["Parent"]
-       39 GETTABLEKS                       R3 R3 K15 ["defineLuaFlags"]
-       41 CALL                             R2 1 0
-       42 GETIMPORT                        R2 K13 [script]
-       44 GETTABLEKS                       R2 R2 K14 ["Parent"]
-       46 GETTABLEKS                       R2 R2 K14 ["Parent"]
-       48 GETIMPORT                        R3 K11 [require]
-       50 GETTABLEKS                       R4 R2 K16 ["Packages"]
-       52 GETTABLEKS                       R4 R4 K17 ["PluginLoader"]
-       54 CALL                             R3 1 1
-       55 GETTABLEKS                       R4 R3 K18 ["PluginLoaderBuilder"]
-       57 GETTABLEKS                       R5 R2 K19 ["Src"]
-       59 GETTABLEKS                       R5 R5 K20 ["Resources"]
-       61 GETTABLEKS                       R5 R5 K21 ["Localization"]
-       63 GETTABLEKS                       R5 R5 K22 ["SourceStrings"]
-       65 GETTABLEKS                       R6 R2 K19 ["Src"]
-       67 GETTABLEKS                       R6 R6 K20 ["Resources"]
-       69 GETTABLEKS                       R6 R6 K21 ["Localization"]
-       71 GETTABLEKS                       R6 R6 K23 ["LocalizedStrings"]
-       73 DUPTABLE                         R7 K35 [{["plugin"], ["pluginName"] = "EventEmulator", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["getToolbarName"], ["buttonInfo"], ["dockWidgetInfo"]}]
-       74 GETIMPORT                        R8 K36 [plugin]
-       76 SETTABLEKS                       R8 R7 K24 ["plugin"]
-       78 SETTABLEKS                       R6 R7 K27 ["translationResourceTable"]
-       80 SETTABLEKS                       R5 R7 K28 ["fallbackResourceTable"]
-       82 DUPCLOSURE                       R8 K37 [PROTO_0]
-       83 SETTABLEKS                       R8 R7 K32 ["getToolbarName"]
-       85 DUPTABLE                         R8 K45 [{["getName"], ["getDescription"], ["icon"] = "rbxasset://textures/GameSettings/ToolbarIcon.png", ["text"] = , ["clickableWhenViewportHidden"] = True}]
-       86 DUPCLOSURE                       R9 K46 [PROTO_1]
-       87 SETTABLEKS                       R9 R8 K38 ["getName"]
-       89 DUPCLOSURE                       R9 K47 [PROTO_2]
-       90 SETTABLEKS                       R9 R8 K39 ["getDescription"]
-       92 SETTABLEKS                       R8 R7 K33 ["buttonInfo"]
-       94 DUPTABLE                         R8 K52 [{["id"] = "EventEmulator", ["dockWidgetPluginGuiInfo"], ["getDockTitle"], ["zIndexBehavior"]}]
-       95 GETIMPORT                        R9 K55 [DockWidgetPluginGuiInfo.new]
-       97 GETIMPORT                        R10 K59 [Enum.InitialDockState.Left]
-       99 LOADB                            R11 0
-      100 LOADB                            R12 0
-      101 LOADN                            R13 310
-      102 LOADN                            R14 225
-      103 LOADN                            R15 310
-      104 LOADN                            R16 225
-      105 CALL                             R9 7 1
-      106 SETTABLEKS                       R9 R8 K49 ["dockWidgetPluginGuiInfo"]
-      108 DUPCLOSURE                       R9 K60 [PROTO_3]
-      109 SETTABLEKS                       R9 R8 K50 ["getDockTitle"]
-      111 GETIMPORT                        R9 K63 [Enum.ZIndexBehavior.Sibling]
-      113 SETTABLEKS                       R9 R8 K51 ["zIndexBehavior"]
-      115 SETTABLEKS                       R8 R7 K34 ["dockWidgetInfo"]
-      117 GETTABLEKS                       R8 R4 K64 ["build"]
-      119 MOVE                             R9 R7
-      120 CALL                             R8 1 1
-      121 GETTABLEKS                       R9 R8 K65 ["pluginLoader"]
-      123 NAMECALL                         R9 R9 K66 ["waitForUserInteraction"]
-      125 CALL                             R9 1 1
-      126 JUMPIF                           R9 ; [+1]
-      127 RETURN                           R0 0
-      128 GETIMPORT                        R10 K11 [require]
-      130 GETIMPORT                        R11 K13 [script]
-      132 GETTABLEKS                       R11 R11 K14 ["Parent"]
-      134 GETTABLEKS                       R11 R11 K67 ["main"]
-      136 CALL                             R10 1 1
-      137 MOVE                             R11 R10
-      138 GETIMPORT                        R12 K36 [plugin]
-      140 MOVE                             R13 R8
-      141 CALL                             R11 2 0
-      142 RETURN                           R0 0
+        1 GETIMPORT                        R0 K1 [require]
+        3 GETIMPORT                        R1 K3 [script]
+        5 GETTABLEKS                       R1 R1 K4 ["Parent"]
+        7 GETTABLEKS                       R1 R1 K5 ["defineLuaFlags"]
+        9 CALL                             R0 1 0
+       10 GETIMPORT                        R0 K3 [script]
+       12 GETTABLEKS                       R0 R0 K4 ["Parent"]
+       14 GETTABLEKS                       R0 R0 K4 ["Parent"]
+       16 GETIMPORT                        R1 K1 [require]
+       18 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       20 GETTABLEKS                       R2 R2 K7 ["TestLoader"]
+       22 CALL                             R1 1 1
+       23 GETTABLEKS                       R2 R1 K8 ["launch"]
+       25 LOADK                            R3 K9 ["EventEmulator"]
+       26 GETTABLEKS                       R4 R0 K10 ["Src"]
+       28 CALL                             R2 2 0
+       29 GETTABLEKS                       R2 R1 K11 ["isCli"]
+       31 CALL                             R2 0 1
+       32 JUMPIFNOT                        R2 ; [+1]
+       33 RETURN                           R0 0
+       34 GETTABLEKS                       R2 R1 K12 ["hasInternalPermission"]
+       36 CALL                             R2 0 1
+       37 JUMPIF                           R2 ; [+1]
+       38 RETURN                           R0 0
+       39 GETIMPORT                        R2 K1 [require]
+       41 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       43 GETTABLEKS                       R3 R3 K13 ["PluginLoader"]
+       45 CALL                             R2 1 1
+       46 GETTABLEKS                       R3 R2 K14 ["PluginLoaderBuilder"]
+       48 GETTABLEKS                       R4 R0 K10 ["Src"]
+       50 GETTABLEKS                       R4 R4 K15 ["Resources"]
+       52 GETTABLEKS                       R4 R4 K16 ["Localization"]
+       54 GETTABLEKS                       R4 R4 K17 ["SourceStrings"]
+       56 GETTABLEKS                       R5 R0 K10 ["Src"]
+       58 GETTABLEKS                       R5 R5 K15 ["Resources"]
+       60 GETTABLEKS                       R5 R5 K16 ["Localization"]
+       62 GETTABLEKS                       R5 R5 K18 ["LocalizedStrings"]
+       64 DUPTABLE                         R6 K29 [{["plugin"], ["pluginName"] = "EventEmulator", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["getToolbarName"], ["buttonInfo"], ["dockWidgetInfo"]}]
+       65 GETIMPORT                        R7 K30 [plugin]
+       67 SETTABLEKS                       R7 R6 K19 ["plugin"]
+       69 SETTABLEKS                       R5 R6 K21 ["translationResourceTable"]
+       71 SETTABLEKS                       R4 R6 K22 ["fallbackResourceTable"]
+       73 DUPCLOSURE                       R7 K31 [PROTO_0]
+       74 SETTABLEKS                       R7 R6 K26 ["getToolbarName"]
+       76 DUPTABLE                         R7 K39 [{["getName"], ["getDescription"], ["icon"] = "rbxasset://textures/GameSettings/ToolbarIcon.png", ["text"] = , ["clickableWhenViewportHidden"] = True}]
+       77 DUPCLOSURE                       R8 K40 [PROTO_1]
+       78 SETTABLEKS                       R8 R7 K32 ["getName"]
+       80 DUPCLOSURE                       R8 K41 [PROTO_2]
+       81 SETTABLEKS                       R8 R7 K33 ["getDescription"]
+       83 SETTABLEKS                       R7 R6 K27 ["buttonInfo"]
+       85 DUPTABLE                         R7 K46 [{["id"] = "EventEmulator", ["dockWidgetPluginGuiInfo"], ["getDockTitle"], ["zIndexBehavior"]}]
+       86 GETIMPORT                        R8 K49 [DockWidgetPluginGuiInfo.new]
+       88 GETIMPORT                        R9 K53 [Enum.InitialDockState.Left]
+       90 LOADB                            R10 0
+       91 LOADB                            R11 0
+       92 LOADN                            R12 310
+       93 LOADN                            R13 225
+       94 LOADN                            R14 310
+       95 LOADN                            R15 225
+       96 CALL                             R8 7 1
+       97 SETTABLEKS                       R8 R7 K43 ["dockWidgetPluginGuiInfo"]
+       99 DUPCLOSURE                       R8 K54 [PROTO_3]
+      100 SETTABLEKS                       R8 R7 K44 ["getDockTitle"]
+      102 GETIMPORT                        R8 K57 [Enum.ZIndexBehavior.Sibling]
+      104 SETTABLEKS                       R8 R7 K45 ["zIndexBehavior"]
+      106 SETTABLEKS                       R7 R6 K28 ["dockWidgetInfo"]
+      108 GETTABLEKS                       R7 R3 K58 ["build"]
+      110 MOVE                             R8 R6
+      111 CALL                             R7 1 1
+      112 GETTABLEKS                       R8 R7 K59 ["pluginLoader"]
+      114 NAMECALL                         R8 R8 K60 ["waitForUserInteraction"]
+      116 CALL                             R8 1 1
+      117 JUMPIF                           R8 ; [+1]
+      118 RETURN                           R0 0
+      119 GETIMPORT                        R9 K1 [require]
+      121 GETIMPORT                        R10 K3 [script]
+      123 GETTABLEKS                       R10 R10 K4 ["Parent"]
+      125 GETTABLEKS                       R10 R10 K61 ["main"]
+      127 CALL                             R9 1 1
+      128 MOVE                             R10 R9
+      129 GETIMPORT                        R11 K30 [plugin]
+      131 MOVE                             R12 R7
+      132 CALL                             R10 2 0
+      133 RETURN                           R0 0

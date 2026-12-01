@@ -26,6 +26,12 @@ PROTO_2:
         4 RETURN                           R0 0
 
 PROTO_3:
+        0 GETUPVAL                         R2 0
+        1 GETTABLEKS                       R2 R2 K0 ["watchMap"]
+        3 SETTABLE                         R1 R2 R0
+        4 RETURN                           R0 0
+
+PROTO_4:
         0 NEWTABLE                         R1 16 0
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K0 ["new"]
@@ -112,25 +118,28 @@ PROTO_3:
       117 NEWCLOSURE                       R7 P2
       118 CAPTURE                          VAL R1
       119 SETTABLEKS                       R7 R1 K22 ["MockSetDebuggerVariablesByCallstackFrame"]
-      121 GETUPVAL                         R9 2
-      122 FASTCALL2                        SETMETATABLE R1 R9 ; [+4]
-      124 MOVE                             R8 R1
-      125 GETIMPORT                        R7 K24 [setmetatable]
-      127 CALL                             R7 2 0
-      128 RETURN                           R1 1
+      121 NEWCLOSURE                       R7 P3
+      122 CAPTURE                          VAL R1
+      123 SETTABLEKS                       R7 R1 K23 ["MockSetWatchByExpression"]
+      125 GETUPVAL                         R9 2
+      126 FASTCALL2                        SETMETATABLE R1 R9 ; [+4]
+      128 MOVE                             R8 R1
+      129 GETIMPORT                        R7 K25 [setmetatable]
+      131 CALL                             R7 2 0
+      132 RETURN                           R1 1
 
-PROTO_4:
+PROTO_5:
         0 GETTABLEKS                       R3 R0 K0 ["MockThreadMap"]
         2 GETTABLE                         R2 R3 R1
         3 RETURN                           R2 1
 
-PROTO_5:
+PROTO_6:
         0 MOVE                             R3 R0
         1 GETUPVAL                         R4 0
         2 CALL                             R3 1 0
         3 RETURN                           R0 0
 
-PROTO_6:
+PROTO_7:
         0 LOADNIL                          R1
         1 GETUPVAL                         R3 0
         2 GETTABLEKS                       R3 R3 K0 ["watchMap"]
@@ -156,7 +165,7 @@ PROTO_6:
        28 CALL                             R3 1 0
        29 RETURN                           R0 0
 
-PROTO_7:
+PROTO_8:
         0 GETUPVAL                         R4 0
         1 GETTABLEKS                       R4 R4 K0 ["new"]
         3 NEWCLOSURE                       R5 P0
@@ -172,13 +181,13 @@ PROTO_7:
        14 LOADN                            R5 0
        15 RETURN                           R5 1
 
-PROTO_8:
+PROTO_9:
         0 MOVE                             R3 R0
         1 GETUPVAL                         R4 0
         2 CALL                             R3 1 0
         3 RETURN                           R0 0
 
-PROTO_9:
+PROTO_10:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["new"]
         3 GETUPVAL                         R2 1
@@ -192,7 +201,7 @@ PROTO_9:
        14 CALL                             R2 1 0
        15 RETURN                           R0 0
 
-PROTO_10:
+PROTO_11:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["new"]
         3 NEWCLOSURE                       R3 P0
@@ -207,20 +216,20 @@ PROTO_10:
        13 LOADN                            R3 0
        14 RETURN                           R3 1
 
-PROTO_11:
+PROTO_12:
         0 MOVE                             R3 R0
         1 GETUPVAL                         R4 0
         2 CALL                             R3 1 0
         3 RETURN                           R0 0
 
-PROTO_12:
+PROTO_13:
         0 NEWTABLE                         R1 0 0
         2 MOVE                             R2 R0
         3 MOVE                             R3 R1
         4 CALL                             R2 1 0
         5 RETURN                           R0 0
 
-PROTO_13:
+PROTO_14:
         0 GETTABLEKS                       R3 R1 K0 ["Populated"]
         2 JUMPIF                           R3 ; [+23]
         3 GETTABLEKS                       R3 R1 K1 ["PopulatableType"]
@@ -242,18 +251,18 @@ PROTO_13:
        29 NEWCLOSURE                       R4 P0
        30 CAPTURE                          VAL R2
        31 CALL                             R3 1 1
-       32 DUPCLOSURE                       R6 K9 [PROTO_12]
+       32 DUPCLOSURE                       R6 K9 [PROTO_13]
        33 NAMECALL                         R4 R3 K10 ["andThen"]
        35 CALL                             R4 2 0
        36 LOADN                            R4 0
        37 RETURN                           R4 1
 
-PROTO_14:
+PROTO_15:
         0 GETTABLEKS                       R3 R0 K0 ["VariableMap"]
         2 GETTABLE                         R2 R3 R1
         3 RETURN                           R2 1
 
-PROTO_15:
+PROTO_16:
         0 SETTABLEKS                       R1 R0 K0 ["selectedThreadId"]
         2 SETTABLEKS                       R2 R0 K1 ["selectedFrameNumber"]
         4 RETURN                           R0 0
@@ -301,28 +310,28 @@ MAIN:
        71 GETTABLEKS                       R8 R8 K14 ["Promise"]
        73 NEWTABLE                         R9 8 0
        75 SETTABLEKS                       R9 R9 K15 ["__index"]
-       77 DUPCLOSURE                       R10 K16 [PROTO_3]
+       77 DUPCLOSURE                       R10 K16 [PROTO_4]
        78 CAPTURE                          VAL R5
        79 CAPTURE                          VAL R2
        80 CAPTURE                          VAL R9
        81 SETTABLEKS                       R10 R9 K17 ["new"]
-       83 DUPCLOSURE                       R10 K18 [PROTO_4]
+       83 DUPCLOSURE                       R10 K18 [PROTO_5]
        84 SETTABLEKS                       R10 R9 K19 ["GetThreadById"]
-       86 DUPCLOSURE                       R10 K20 [PROTO_7]
+       86 DUPCLOSURE                       R10 K20 [PROTO_8]
        87 CAPTURE                          VAL R8
        88 CAPTURE                          VAL R6
        89 CAPTURE                          VAL R7
        90 SETTABLEKS                       R10 R9 K21 ["EvaluateWatch"]
-       92 DUPCLOSURE                       R10 K22 [PROTO_10]
+       92 DUPCLOSURE                       R10 K22 [PROTO_11]
        93 CAPTURE                          VAL R8
        94 CAPTURE                          VAL R6
        95 CAPTURE                          VAL R7
        96 SETTABLEKS                       R10 R9 K23 ["GetThreads"]
-       98 DUPCLOSURE                       R10 K24 [PROTO_13]
+       98 DUPCLOSURE                       R10 K24 [PROTO_14]
        99 CAPTURE                          VAL R8
       100 SETTABLEKS                       R10 R9 K25 ["Populate"]
-      102 DUPCLOSURE                       R10 K26 [PROTO_14]
+      102 DUPCLOSURE                       R10 K26 [PROTO_15]
       103 SETTABLEKS                       R10 R9 K27 ["GetVariableById"]
-      105 DUPCLOSURE                       R10 K28 [PROTO_15]
+      105 DUPCLOSURE                       R10 K28 [PROTO_16]
       106 SETTABLEKS                       R10 R9 K29 ["UpdateSelectedFrame"]
       108 RETURN                           R9 1

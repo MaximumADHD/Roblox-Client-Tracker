@@ -75,37 +75,57 @@ PROTO_2:
         6 RETURN                           R1 -1
 
 PROTO_3:
-        0 LOADB                            R0 1
-        1 NEWTABLE                         R1 0 0
-        3 GETUPVAL                         R2 0
-        4 LOADNIL                          R3
-        5 LOADNIL                          R4
-        6 FORGPREP                         R2
-        7 GETUPVAL                         R7 1
-        8 GETTABLEKS                       R7 R7 K0 ["combineResultsIntoLegacy"]
-       10 MOVE                             R8 R0
-       11 MOVE                             R9 R1
-       12 MOVE                             R10 R6
-       13 NEWCLOSURE                       R11 P0
-       14 CAPTURE                          UPVAL U2
-       15 CAPTURE                          UPVAL U3
-       16 CALL                             R7 4 2
-       17 MOVE                             R0 R7
-       18 MOVE                             R1 R8
-       19 FORGLOOP                         R2 2 ; [-13]
-       21 JUMPIF                           R0 ; [+5]
-       22 JUMPIFEQKNIL                     R1 ; [+4]
-       24 LENGTH                           R2 R1
-       25 JUMPIFNOTEQKN                    R2 K1 [0] ; [+5]
-       27 GETUPVAL                         R2 4
-       28 GETUPVAL                         R3 3
-       29 CALL                             R2 1 -1
-       30 RETURN                           R2 -1
-       31 GETIMPORT                        R2 K4 [table.concat]
-       33 MOVE                             R3 R1
-       34 LOADK                            R4 K5 ["\n"]
-       35 CALL                             R2 2 -1
-       36 RETURN                           R2 -1
+        0 NEWCLOSURE                       R0 P0
+        1 CAPTURE                          UPVAL U0
+        2 CAPTURE                          UPVAL U1
+        3 LOADB                            R1 1
+        4 NEWTABLE                         R2 0 0
+        6 GETUPVAL                         R3 2
+        7 LOADNIL                          R4
+        8 LOADNIL                          R5
+        9 FORGPREP                         R3
+       10 GETUPVAL                         R8 3
+       11 CALL                             R8 0 1
+       12 JUMPIFNOT                        R8 ; [+20]
+       13 MOVE                             R8 R1
+       14 JUMPIFNOT                        R8 ; [+2]
+       15 GETTABLEKS                       R8 R7 K0 ["pass"]
+       17 MOVE                             R1 R8
+       18 GETUPVAL                         R8 4
+       19 MOVE                             R9 R7
+       20 MOVE                             R10 R0
+       21 CALL                             R8 2 3
+       22 FORGPREP                         R8
+       23 FASTCALL2                        TABLE_INSERT R2 R12 ; [+5]
+       25 MOVE                             R14 R2
+       26 MOVE                             R15 R12
+       27 GETIMPORT                        R13 K3 [table.insert]
+       29 CALL                             R13 2 0
+       30 FORGLOOP                         R8 2 ; [-8]
+       32 JUMP                             ; [+10]
+       33 GETUPVAL                         R8 5
+       34 GETTABLEKS                       R8 R8 K4 ["combineResultsIntoLegacy"]
+       36 MOVE                             R9 R1
+       37 MOVE                             R10 R2
+       38 MOVE                             R11 R7
+       39 MOVE                             R12 R0
+       40 CALL                             R8 4 2
+       41 MOVE                             R1 R8
+       42 MOVE                             R2 R9
+       43 FORGLOOP                         R3 2 ; [-34]
+       45 JUMPIF                           R1 ; [+5]
+       46 JUMPIFEQKNIL                     R2 ; [+4]
+       48 LENGTH                           R3 R2
+       49 JUMPIFNOTEQKN                    R3 K5 [0] ; [+5]
+       51 GETUPVAL                         R3 6
+       52 GETUPVAL                         R4 1
+       53 CALL                             R3 1 -1
+       54 RETURN                           R3 -1
+       55 GETIMPORT                        R3 K7 [table.concat]
+       57 MOVE                             R4 R2
+       58 LOADK                            R5 K8 ["\n"]
+       59 CALL                             R3 2 -1
+       60 RETURN                           R3 -1
 
 PROTO_4:
         0 FASTCALL1                        TYPEOF R0 ; [+3]
@@ -127,26 +147,28 @@ PROTO_4:
        19 CALL                             R4 1 -1
        20 RETURN                           R4 -1
        21 NEWCLOSURE                       R5 P0
-       22 CAPTURE                          VAL R2
-       23 CAPTURE                          UPVAL U2
-       24 CAPTURE                          UPVAL U3
-       25 CAPTURE                          VAL R1
-       26 CAPTURE                          UPVAL U1
-       27 FASTPCALL                        pcall 1 ; [+2]
-       28 GETIMPORT                        R4 K4 [pcall]
-       30 CALL                             R4 1 2
-       31 JUMPIFNOT                        R4 ; [+4]
-       32 JUMPIFEQKNIL                     R5 ; [+3]
-       34 MOVE                             R6 R5
-       35 RETURN                           R6 1
-       36 GETUPVAL                         R6 3
-       37 GETTABLEKS                       R6 R6 K5 ["getValidationErrorText"]
-       39 DUPTABLE                         R7 K9 [{["key"] = "Common.UGCValidation.ErrorLabel.FailureWithoutReason", ["params"]}]
-       40 NEWTABLE                         R8 0 0
-       42 SETTABLEKS                       R8 R7 K8 ["params"]
-       44 MOVE                             R8 R1
-       45 CALL                             R6 2 1
-       46 RETURN                           R6 1
+       22 CAPTURE                          UPVAL U2
+       23 CAPTURE                          VAL R1
+       24 CAPTURE                          VAL R2
+       25 CAPTURE                          UPVAL U3
+       26 CAPTURE                          UPVAL U4
+       27 CAPTURE                          UPVAL U5
+       28 CAPTURE                          UPVAL U1
+       29 FASTPCALL                        pcall 1 ; [+2]
+       30 GETIMPORT                        R4 K4 [pcall]
+       32 CALL                             R4 1 2
+       33 JUMPIFNOT                        R4 ; [+4]
+       34 JUMPIFEQKNIL                     R5 ; [+3]
+       36 MOVE                             R6 R5
+       37 RETURN                           R6 1
+       38 GETUPVAL                         R6 2
+       39 GETTABLEKS                       R6 R6 K5 ["getValidationErrorText"]
+       41 DUPTABLE                         R7 K9 [{["key"] = "Common.UGCValidation.ErrorLabel.FailureWithoutReason", ["params"]}]
+       42 NEWTABLE                         R8 0 0
+       44 SETTABLEKS                       R8 R7 K8 ["params"]
+       46 MOVE                             R8 R1
+       47 CALL                             R6 2 1
+       48 RETURN                           R6 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -166,26 +188,38 @@ MAIN:
        23 GETIMPORT                        R3 K5 [require]
        25 GETTABLEKS                       R4 R0 K6 ["Src"]
        27 GETTABLEKS                       R4 R4 K11 ["Flags"]
-       29 GETTABLEKS                       R4 R4 K12 ["getFStringToolboxPublishValidationErrorPrefix"]
+       29 GETTABLEKS                       R4 R4 K12 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
        31 CALL                             R3 1 1
        32 GETIMPORT                        R4 K5 [require]
        34 GETTABLEKS                       R5 R0 K6 ["Src"]
-       36 GETTABLEKS                       R5 R5 K11 ["Flags"]
-       38 GETTABLEKS                       R5 R5 K13 ["getFStringToolboxPublishValidationErrorSuffix"]
+       36 GETTABLEKS                       R5 R5 K7 ["Util"]
+       38 GETTABLEKS                       R5 R5 K13 ["localizeValidationFailures"]
        40 CALL                             R4 1 1
-       41 GETIMPORT                        R5 K15 [game]
-       43 LOADK                            R7 K16 ["HttpService"]
-       44 NAMECALL                         R5 R5 K17 ["GetService"]
-       46 CALL                             R5 2 1
-       47 DUPCLOSURE                       R6 K18 [PROTO_0]
-       48 CAPTURE                          VAL R1
-       49 DUPCLOSURE                       R7 K19 [PROTO_1]
-       50 CAPTURE                          VAL R3
-       51 CAPTURE                          VAL R4
-       52 CAPTURE                          VAL R5
-       53 DUPCLOSURE                       R8 K20 [PROTO_4]
-       54 CAPTURE                          VAL R7
-       55 CAPTURE                          VAL R6
-       56 CAPTURE                          VAL R2
-       57 CAPTURE                          VAL R1
-       58 RETURN                           R8 1
+       41 GETIMPORT                        R5 K5 [require]
+       43 GETTABLEKS                       R6 R0 K6 ["Src"]
+       45 GETTABLEKS                       R6 R6 K11 ["Flags"]
+       47 GETTABLEKS                       R6 R6 K14 ["getFStringToolboxPublishValidationErrorPrefix"]
+       49 CALL                             R5 1 1
+       50 GETIMPORT                        R6 K5 [require]
+       52 GETTABLEKS                       R7 R0 K6 ["Src"]
+       54 GETTABLEKS                       R7 R7 K11 ["Flags"]
+       56 GETTABLEKS                       R7 R7 K15 ["getFStringToolboxPublishValidationErrorSuffix"]
+       58 CALL                             R6 1 1
+       59 GETIMPORT                        R7 K17 [game]
+       61 LOADK                            R9 K18 ["HttpService"]
+       62 NAMECALL                         R7 R7 K19 ["GetService"]
+       64 CALL                             R7 2 1
+       65 DUPCLOSURE                       R8 K20 [PROTO_0]
+       66 CAPTURE                          VAL R1
+       67 DUPCLOSURE                       R9 K21 [PROTO_1]
+       68 CAPTURE                          VAL R5
+       69 CAPTURE                          VAL R6
+       70 CAPTURE                          VAL R7
+       71 DUPCLOSURE                       R10 K22 [PROTO_4]
+       72 CAPTURE                          VAL R9
+       73 CAPTURE                          VAL R8
+       74 CAPTURE                          VAL R1
+       75 CAPTURE                          VAL R3
+       76 CAPTURE                          VAL R4
+       77 CAPTURE                          VAL R2
+       78 RETURN                           R10 1

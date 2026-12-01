@@ -222,251 +222,262 @@ PROTO_9:
        61 MOVE                             R7 R3
        62 CALL                             R5 2 0
        63 GETUPVAL                         R5 10
-       64 GETTABLEKS                       R5 R5 K12 ["initialize"]
-       66 MOVE                             R6 R1
-       67 MOVE                             R7 R3
-       68 CALL                             R5 2 0
-       69 GETUPVAL                         R5 11
-       70 GETTABLEKS                       R5 R5 K12 ["initialize"]
-       72 MOVE                             R6 R1
-       73 MOVE                             R7 R3
-       74 CALL                             R5 2 0
-       75 GETUPVAL                         R5 12
-       76 CALL                             R5 0 1
-       77 JUMPIFNOT                        R5 ; [+6]
-       78 GETUPVAL                         R5 13
-       79 GETTABLEKS                       R5 R5 K12 ["initialize"]
-       81 MOVE                             R6 R1
-       82 MOVE                             R7 R3
-       83 CALL                             R5 2 0
-       84 GETUPVAL                         R5 14
-       85 GETTABLEKS                       R5 R5 K13 ["getDataModelType"]
-       87 CALL                             R5 0 1
-       88 GETUPVAL                         R6 12
-       89 CALL                             R6 0 1
-       90 JUMPIF                           R6 ; [+4]
-       91 GETUPVAL                         R7 6
-       92 GETTABLEKS                       R7 R7 K14 ["FFlagAssistantDisableApplyEditDataModelAvailability"]
-       94 NOT                              R6 R7
-       95 GETUPVAL                         R7 15
-       96 GETTABLEKS                       R7 R7 K15 ["event"]
-       98 MOVE                             R8 R1
-       99 GETUPVAL                         R9 16
-      100 GETTABLEKS                       R9 R9 K16 ["EditDataModelAvailabilityChangedEventKey"]
-      102 CALL                             R7 2 1
-      103 JUMPIFNOT                        R6 ; [+16]
-      104 GETUPVAL                         R8 14
-      105 GETTABLEKS                       R8 R8 K17 ["Types"]
-      107 GETTABLEKS                       R8 R8 K18 ["Edit"]
-      109 JUMPIFNOTEQ                      R5 R8 ; [+10]
-      111 GETUPVAL                         R10 17
-      112 GETTABLEKS                       R10 R10 K19 ["Identity"]
-      114 GETTABLEKS                       R10 R10 K20 ["Standalone"]
-      116 LOADB                            R11 1
-      117 NAMECALL                         R8 R7 K21 ["Fire"]
-      119 CALL                             R8 3 0
-      120 GETUPVAL                         R8 18
-      121 GETTABLEKS                       R8 R8 K22 ["Guest"]
-      123 GETTABLEKS                       R8 R8 K23 ["startGuest"]
-      125 DUPTABLE                         R9 K28 [{"clientIdentifier", "net", "llmNet", "EnvironmentOverride"}]
-      126 GETUPVAL                         R10 19
-      127 GETTABLEKS                       R10 R10 K29 ["MCP_CLIENT_IDENTIFIER"]
-      129 SETTABLEKS                       R10 R9 K24 ["clientIdentifier"]
-      131 SETTABLEKS                       R1 R9 K25 ["net"]
-      133 GETUPVAL                         R11 6
-      134 GETTABLEKS                       R11 R11 K30 ["FFlagAssistantMultiPlayerAgents"]
-      136 JUMPIFNOT                        R11 ; [+19]
-      137 GETUPVAL                         R10 17
-      138 GETTABLEKS                       R10 R10 K31 ["new"]
-      140 DUPTABLE                         R11 K34 [{"implementation", "identity"}]
-      141 GETUPVAL                         R12 17
-      142 GETTABLEKS                       R12 R12 K35 ["ImplementationKind"]
-      144 GETTABLEKS                       R12 R12 K36 ["Callback"]
-      146 SETTABLEKS                       R12 R11 K32 ["implementation"]
-      148 GETUPVAL                         R12 20
-      149 GETTABLEKS                       R12 R12 K37 ["getSelfIdentity"]
-      151 CALL                             R12 0 1
-      152 SETTABLEKS                       R12 R11 K33 ["identity"]
-      154 CALL                             R10 1 1
-      155 JUMP                             ; [+1]
-      156 MOVE                             R10 R1
-      157 SETTABLEKS                       R10 R9 K26 ["llmNet"]
-      159 SETTABLEKS                       R3 R9 K27 ["EnvironmentOverride"]
-      161 CALL                             R8 1 0
-      162 GETUPVAL                         R8 21
-      163 GETTABLEKS                       R8 R8 K38 ["configureModelContextProtocol"]
-      165 CALL                             R8 0 0
-      166 JUMPIFNOT                        R2 ; [+29]
-      167 GETUPVAL                         R8 18
-      168 GETTABLEKS                       R8 R8 K39 ["Skills"]
-      170 GETTABLEKS                       R8 R8 K40 ["getDisabledSetAsync"]
-      172 MOVE                             R9 R3
-      173 CALL                             R8 1 1
-      174 GETUPVAL                         R9 18
-      175 GETTABLEKS                       R9 R9 K39 ["Skills"]
-      177 GETTABLEKS                       R9 R9 K41 ["getEnabledSetAsync"]
-      179 MOVE                             R10 R3
-      180 CALL                             R9 1 1
-      181 GETUPVAL                         R10 18
-      182 GETTABLEKS                       R10 R10 K39 ["Skills"]
-      184 GETTABLEKS                       R10 R10 K42 ["registerAll"]
-      186 MOVE                             R11 R8
-      187 MOVE                             R12 R9
-      188 CALL                             R10 2 0
-      189 GETUPVAL                         R10 18
-      190 GETTABLEKS                       R10 R10 K39 ["Skills"]
-      192 GETTABLEKS                       R10 R10 K43 ["loadUserSkillsAsync"]
-      194 MOVE                             R11 R3
-      195 CALL                             R10 1 0
-      196 GETUPVAL                         R8 18
-      197 GETTABLEKS                       R8 R8 K44 ["Subagents"]
-      199 GETTABLEKS                       R8 R8 K42 ["registerAll"]
-      201 CALL                             R8 0 0
-      202 GETUPVAL                         R8 18
-      203 GETTABLEKS                       R8 R8 K44 ["Subagents"]
-      205 GETTABLEKS                       R8 R8 K45 ["setRequestHandler"]
-      207 GETUPVAL                         R10 6
-      208 GETTABLEKS                       R10 R10 K46 ["FFlagDebugEnableTestLLMAdapter"]
-      210 JUMPIFNOT                        R10 ; [+4]
-      211 GETUPVAL                         R9 22
-      212 GETTABLEKS                       R9 R9 K47 ["requestHandler"]
-      214 JUMP                             ; [+5]
-      215 GETUPVAL                         R9 23
-      216 GETTABLEKS                       R9 R9 K48 ["createRequestHandler"]
-      218 MOVE                             R10 R0
-      219 CALL                             R9 1 1
-      220 CALL                             R8 1 0
-      221 GETUPVAL                         R8 18
-      222 GETTABLEKS                       R8 R8 K49 ["Tools"]
-      224 GETTABLEKS                       R8 R8 K50 ["createTools"]
-      226 DUPTABLE                         R9 K52 [{"tools", "net"}]
-      227 GETUPVAL                         R10 24
-      228 GETTABLEKS                       R10 R10 K53 ["DefaultTools"]
-      230 SETTABLEKS                       R10 R9 K51 ["tools"]
-      232 SETTABLEKS                       R1 R9 K25 ["net"]
-      234 CALL                             R8 1 1
-      235 JUMPIFNOT                        R2 ; [+7]
-      236 GETUPVAL                         R9 18
-      237 GETTABLEKS                       R9 R9 K49 ["Tools"]
-      239 GETTABLEKS                       R9 R9 K54 ["registerTools"]
-      241 MOVE                             R10 R8
-      242 CALL                             R9 1 0
-      243 GETUPVAL                         R9 18
-      244 GETTABLEKS                       R9 R9 K55 ["UIToolRegistry"]
-      246 GETTABLEKS                       R9 R9 K56 ["registerModeCommands"]
-      248 GETUPVAL                         R10 18
-      249 GETTABLEKS                       R10 R10 K17 ["Types"]
-      251 GETTABLEKS                       R10 R10 K57 ["getAssistantModeOrdered"]
-      253 CALL                             R10 0 1
-      254 DUPCLOSURE                       R11 K58 [PROTO_4]
-      255 CAPTURE                          UPVAL U25
-      256 CALL                             R9 2 0
-      257 GETUPVAL                         R9 26
-      258 GETTABLEKS                       R9 R9 K31 ["new"]
-      260 GETUPVAL                         R10 27
-      261 MOVE                             R11 R1
-      262 GETUPVAL                         R12 24
-      263 GETTABLEKS                       R12 R12 K59 ["ExperimentalTools"]
-      265 GETUPVAL                         R13 24
-      266 GETTABLEKS                       R13 R13 K60 ["ExperimentFeatureTools"]
-      268 MOVE                             R14 R2
-      269 CALL                             R9 5 1
-      270 GETTABLEKS                       R10 R9 K61 ["trackUserLoggedIn"]
-      272 CALL                             R10 0 0
-      273 GETUPVAL                         R10 28
-      274 GETTABLEKS                       R10 R10 K62 ["connect"]
-      276 MOVE                             R11 R0
-      277 MOVE                             R12 R1
-      278 MOVE                             R13 R3
-      279 CALL                             R10 3 0
-      280 LOADNIL                          R10
-      281 GETUPVAL                         R11 6
-      282 GETTABLEKS                       R11 R11 K63 ["FFlagAssistantStartMcpServerWithoutUI"]
-      284 JUMPIFNOT                        R11 ; [+67]
-      285 JUMPIFNOT                        R2 ; [+66]
-      286 GETUPVAL                         R11 6
-      287 GETTABLEKS                       R11 R11 K64 ["FFlagMCPClientCountAsASetting"]
-      289 JUMPIFNOT                        R11 ; [+7]
-      290 GETUPVAL                         R11 29
-      291 GETTABLEKS                       R11 R11 K31 ["new"]
-      293 MOVE                             R12 R0
-      294 CALL                             R11 1 1
-      295 MOVE                             R10 R11
-      296 JUMP                             ; [+5]
-      297 GETUPVAL                         R11 29
-      298 GETTABLEKS                       R11 R11 K31 ["new"]
-      300 CALL                             R11 0 1
-      301 MOVE                             R10 R11
-      302 FASTCALL2K                       ASSERT R10 K65 ; [+5]
-      304 MOVE                             R12 R10
-      305 LOADK                            R13 K65 ["Failed to create external server controller"]
-      306 GETIMPORT                        R11 K67 [assert]
-      308 CALL                             R11 2 0
-      309 GETTABLEKS                       R11 R10 K68 ["init"]
-      311 CALL                             R11 0 0
-      312 GETTABLEKS                       R11 R0 K69 ["Unloading"]
-      314 NEWCLOSURE                       R13 P2
-      315 CAPTURE                          REF R10
-      316 NAMECALL                         R11 R11 K70 ["Connect"]
-      318 CALL                             R11 2 0
-      319 GETUPVAL                         R11 6
-      320 GETTABLEKS                       R11 R11 K71 ["FFlagAssistantMcpCapturePerTurn"]
-      322 JUMPIFNOT                        R11 ; [+29]
-      323 GETUPVAL                         R11 30
-      324 GETTABLEKS                       R11 R11 K31 ["new"]
-      326 DUPTABLE                         R12 K76 [{"setupInstructionsObservable", "serverStateObservable", "isServerEnabledAsync", "plugin"}]
-      327 GETTABLEKS                       R13 R10 K72 ["setupInstructionsObservable"]
-      329 SETTABLEKS                       R13 R12 K72 ["setupInstructionsObservable"]
-      331 GETTABLEKS                       R13 R10 K77 ["stateObservable"]
-      333 SETTABLEKS                       R13 R12 K73 ["serverStateObservable"]
-      335 GETTABLEKS                       R13 R10 K78 ["readIsEnabledAsync"]
-      337 SETTABLEKS                       R13 R12 K74 ["isServerEnabledAsync"]
-      339 SETTABLEKS                       R0 R12 K75 ["plugin"]
-      341 CALL                             R11 1 1
-      342 GETTABLEKS                       R12 R11 K68 ["init"]
-      344 CALL                             R12 0 0
-      345 GETTABLEKS                       R12 R0 K69 ["Unloading"]
-      347 NEWCLOSURE                       R14 P3
-      348 CAPTURE                          VAL R11
-      349 NAMECALL                         R12 R12 K70 ["Connect"]
-      351 CALL                             R12 2 0
-      352 JUMPIFNOT                        R2 ; [+15]
-      353 GETUPVAL                         R11 6
-      354 GETTABLEKS                       R11 R11 K71 ["FFlagAssistantMcpCapturePerTurn"]
-      356 JUMPIF                           R11 ; [+11]
-      357 GETIMPORT                        R11 K81 [task.spawn]
-      359 GETUPVAL                         R12 18
-      360 GETTABLEKS                       R12 R12 K82 ["IntegrationManagement"]
-      362 GETTABLEKS                       R12 R12 K83 ["McpCaptureHooks"]
-      364 GETTABLEKS                       R12 R12 K84 ["cleanUpIfInstalledAsync"]
-      366 MOVE                             R13 R3
-      367 CALL                             R11 2 0
-      368 GETTABLEKS                       R11 R0 K69 ["Unloading"]
-      370 NEWCLOSURE                       R13 P4
-      371 CAPTURE                          VAL R6
-      372 CAPTURE                          VAL R5
-      373 CAPTURE                          UPVAL U14
-      374 CAPTURE                          VAL R7
-      375 CAPTURE                          UPVAL U17
-      376 CAPTURE                          VAL R1
-      377 CAPTURE                          UPVAL U18
-      378 CAPTURE                          VAL R3
-      379 CAPTURE                          UPVAL U4
-      380 NAMECALL                         R11 R11 K70 ["Connect"]
-      382 CALL                             R11 2 0
-      383 NEWCLOSURE                       R12 P5
-      384 CAPTURE                          VAL R3
-      385 CAPTURE                          UPVAL U1
-      386 FASTPCALL                        pcall 1 ; [+2]
-      387 GETIMPORT                        R11 K7 [pcall]
-      389 CALL                             R11 1 0
-      390 MOVE                             R11 R4
-      391 CALL                             R11 0 0
-      392 DUPTABLE                         R11 K86 [{"net", "externalServerController"}]
-      393 SETTABLEKS                       R1 R11 K25 ["net"]
-      395 SETTABLEKS                       R10 R11 K85 ["externalServerController"]
-      397 CLOSEUPVALS                      R10
-      398 RETURN                           R11 1
+       64 MOVE                             R6 R1
+       65 MOVE                             R7 R3
+       66 CALL                             R5 2 0
+       67 JUMPIFNOT                        R2 ; [+9]
+       68 GETUPVAL                         R5 11
+       69 GETTABLEKS                       R5 R5 K12 ["Utils"]
+       71 GETTABLEKS                       R5 R5 K13 ["BuildParityChatStart"]
+       73 GETTABLEKS                       R5 R5 K14 ["initializeAsync"]
+       75 MOVE                             R6 R3
+       76 CALL                             R5 1 0
+       77 GETUPVAL                         R5 12
+       78 GETTABLEKS                       R5 R5 K15 ["initialize"]
+       80 MOVE                             R6 R1
+       81 MOVE                             R7 R3
+       82 CALL                             R5 2 0
+       83 GETUPVAL                         R5 13
+       84 GETTABLEKS                       R5 R5 K15 ["initialize"]
+       86 MOVE                             R6 R1
+       87 MOVE                             R7 R3
+       88 CALL                             R5 2 0
+       89 GETUPVAL                         R5 14
+       90 CALL                             R5 0 1
+       91 JUMPIFNOT                        R5 ; [+6]
+       92 GETUPVAL                         R5 15
+       93 GETTABLEKS                       R5 R5 K15 ["initialize"]
+       95 MOVE                             R6 R1
+       96 MOVE                             R7 R3
+       97 CALL                             R5 2 0
+       98 GETUPVAL                         R5 16
+       99 GETTABLEKS                       R5 R5 K16 ["getDataModelType"]
+      101 CALL                             R5 0 1
+      102 GETUPVAL                         R6 14
+      103 CALL                             R6 0 1
+      104 JUMPIF                           R6 ; [+4]
+      105 GETUPVAL                         R7 6
+      106 GETTABLEKS                       R7 R7 K17 ["FFlagAssistantDisableApplyEditDataModelAvailability"]
+      108 NOT                              R6 R7
+      109 GETUPVAL                         R7 17
+      110 GETTABLEKS                       R7 R7 K18 ["event"]
+      112 MOVE                             R8 R1
+      113 GETUPVAL                         R9 18
+      114 GETTABLEKS                       R9 R9 K19 ["EditDataModelAvailabilityChangedEventKey"]
+      116 CALL                             R7 2 1
+      117 JUMPIFNOT                        R6 ; [+16]
+      118 GETUPVAL                         R8 16
+      119 GETTABLEKS                       R8 R8 K20 ["Types"]
+      121 GETTABLEKS                       R8 R8 K21 ["Edit"]
+      123 JUMPIFNOTEQ                      R5 R8 ; [+10]
+      125 GETUPVAL                         R10 19
+      126 GETTABLEKS                       R10 R10 K22 ["Identity"]
+      128 GETTABLEKS                       R10 R10 K23 ["Standalone"]
+      130 LOADB                            R11 1
+      131 NAMECALL                         R8 R7 K24 ["Fire"]
+      133 CALL                             R8 3 0
+      134 GETUPVAL                         R8 11
+      135 GETTABLEKS                       R8 R8 K25 ["Guest"]
+      137 GETTABLEKS                       R8 R8 K26 ["startGuest"]
+      139 DUPTABLE                         R9 K31 [{"clientIdentifier", "net", "llmNet", "EnvironmentOverride"}]
+      140 GETUPVAL                         R10 20
+      141 GETTABLEKS                       R10 R10 K32 ["MCP_CLIENT_IDENTIFIER"]
+      143 SETTABLEKS                       R10 R9 K27 ["clientIdentifier"]
+      145 SETTABLEKS                       R1 R9 K28 ["net"]
+      147 GETUPVAL                         R11 6
+      148 GETTABLEKS                       R11 R11 K33 ["FFlagAssistantMultiPlayerAgents"]
+      150 JUMPIFNOT                        R11 ; [+19]
+      151 GETUPVAL                         R10 19
+      152 GETTABLEKS                       R10 R10 K34 ["new"]
+      154 DUPTABLE                         R11 K37 [{"implementation", "identity"}]
+      155 GETUPVAL                         R12 19
+      156 GETTABLEKS                       R12 R12 K38 ["ImplementationKind"]
+      158 GETTABLEKS                       R12 R12 K39 ["Callback"]
+      160 SETTABLEKS                       R12 R11 K35 ["implementation"]
+      162 GETUPVAL                         R12 21
+      163 GETTABLEKS                       R12 R12 K40 ["getSelfIdentity"]
+      165 CALL                             R12 0 1
+      166 SETTABLEKS                       R12 R11 K36 ["identity"]
+      168 CALL                             R10 1 1
+      169 JUMP                             ; [+1]
+      170 MOVE                             R10 R1
+      171 SETTABLEKS                       R10 R9 K29 ["llmNet"]
+      173 SETTABLEKS                       R3 R9 K30 ["EnvironmentOverride"]
+      175 CALL                             R8 1 0
+      176 GETUPVAL                         R8 22
+      177 GETTABLEKS                       R8 R8 K41 ["configureModelContextProtocol"]
+      179 CALL                             R8 0 0
+      180 JUMPIFNOT                        R2 ; [+29]
+      181 GETUPVAL                         R8 11
+      182 GETTABLEKS                       R8 R8 K42 ["Skills"]
+      184 GETTABLEKS                       R8 R8 K43 ["getDisabledSetAsync"]
+      186 MOVE                             R9 R3
+      187 CALL                             R8 1 1
+      188 GETUPVAL                         R9 11
+      189 GETTABLEKS                       R9 R9 K42 ["Skills"]
+      191 GETTABLEKS                       R9 R9 K44 ["getEnabledSetAsync"]
+      193 MOVE                             R10 R3
+      194 CALL                             R9 1 1
+      195 GETUPVAL                         R10 11
+      196 GETTABLEKS                       R10 R10 K42 ["Skills"]
+      198 GETTABLEKS                       R10 R10 K45 ["registerAll"]
+      200 MOVE                             R11 R8
+      201 MOVE                             R12 R9
+      202 CALL                             R10 2 0
+      203 GETUPVAL                         R10 11
+      204 GETTABLEKS                       R10 R10 K42 ["Skills"]
+      206 GETTABLEKS                       R10 R10 K46 ["loadUserSkillsAsync"]
+      208 MOVE                             R11 R3
+      209 CALL                             R10 1 0
+      210 GETUPVAL                         R8 11
+      211 GETTABLEKS                       R8 R8 K47 ["Subagents"]
+      213 GETTABLEKS                       R8 R8 K45 ["registerAll"]
+      215 CALL                             R8 0 0
+      216 GETUPVAL                         R8 11
+      217 GETTABLEKS                       R8 R8 K47 ["Subagents"]
+      219 GETTABLEKS                       R8 R8 K48 ["setRequestHandler"]
+      221 GETUPVAL                         R10 6
+      222 GETTABLEKS                       R10 R10 K49 ["FFlagDebugEnableTestLLMAdapter"]
+      224 JUMPIFNOT                        R10 ; [+4]
+      225 GETUPVAL                         R9 23
+      226 GETTABLEKS                       R9 R9 K50 ["requestHandler"]
+      228 JUMP                             ; [+5]
+      229 GETUPVAL                         R9 24
+      230 GETTABLEKS                       R9 R9 K51 ["createRequestHandler"]
+      232 MOVE                             R10 R0
+      233 CALL                             R9 1 1
+      234 CALL                             R8 1 0
+      235 GETUPVAL                         R8 11
+      236 GETTABLEKS                       R8 R8 K52 ["Tools"]
+      238 GETTABLEKS                       R8 R8 K53 ["createTools"]
+      240 DUPTABLE                         R9 K55 [{"tools", "net"}]
+      241 GETUPVAL                         R10 25
+      242 GETTABLEKS                       R10 R10 K56 ["DefaultTools"]
+      244 SETTABLEKS                       R10 R9 K54 ["tools"]
+      246 SETTABLEKS                       R1 R9 K28 ["net"]
+      248 CALL                             R8 1 1
+      249 JUMPIFNOT                        R2 ; [+7]
+      250 GETUPVAL                         R9 11
+      251 GETTABLEKS                       R9 R9 K52 ["Tools"]
+      253 GETTABLEKS                       R9 R9 K57 ["registerTools"]
+      255 MOVE                             R10 R8
+      256 CALL                             R9 1 0
+      257 GETUPVAL                         R9 11
+      258 GETTABLEKS                       R9 R9 K58 ["UIToolRegistry"]
+      260 GETTABLEKS                       R9 R9 K59 ["registerModeCommands"]
+      262 GETUPVAL                         R10 11
+      263 GETTABLEKS                       R10 R10 K20 ["Types"]
+      265 GETTABLEKS                       R10 R10 K60 ["getAssistantModeOrdered"]
+      267 CALL                             R10 0 1
+      268 DUPCLOSURE                       R11 K61 [PROTO_4]
+      269 CAPTURE                          UPVAL U26
+      270 CALL                             R9 2 0
+      271 GETUPVAL                         R9 27
+      272 GETTABLEKS                       R9 R9 K34 ["new"]
+      274 GETUPVAL                         R10 28
+      275 MOVE                             R11 R1
+      276 GETUPVAL                         R12 25
+      277 GETTABLEKS                       R12 R12 K62 ["ExperimentalTools"]
+      279 GETUPVAL                         R13 25
+      280 GETTABLEKS                       R13 R13 K63 ["ExperimentFeatureTools"]
+      282 MOVE                             R14 R2
+      283 CALL                             R9 5 1
+      284 GETTABLEKS                       R10 R9 K64 ["trackUserLoggedIn"]
+      286 CALL                             R10 0 0
+      287 GETUPVAL                         R10 29
+      288 GETTABLEKS                       R10 R10 K65 ["connect"]
+      290 MOVE                             R11 R0
+      291 MOVE                             R12 R1
+      292 MOVE                             R13 R3
+      293 CALL                             R10 3 0
+      294 LOADNIL                          R10
+      295 GETUPVAL                         R11 6
+      296 GETTABLEKS                       R11 R11 K66 ["FFlagAssistantStartMcpServerWithoutUI"]
+      298 JUMPIFNOT                        R11 ; [+67]
+      299 JUMPIFNOT                        R2 ; [+66]
+      300 GETUPVAL                         R11 6
+      301 GETTABLEKS                       R11 R11 K67 ["FFlagMCPClientCountAsASetting"]
+      303 JUMPIFNOT                        R11 ; [+7]
+      304 GETUPVAL                         R11 30
+      305 GETTABLEKS                       R11 R11 K34 ["new"]
+      307 MOVE                             R12 R0
+      308 CALL                             R11 1 1
+      309 MOVE                             R10 R11
+      310 JUMP                             ; [+5]
+      311 GETUPVAL                         R11 30
+      312 GETTABLEKS                       R11 R11 K34 ["new"]
+      314 CALL                             R11 0 1
+      315 MOVE                             R10 R11
+      316 FASTCALL2K                       ASSERT R10 K68 ; [+5]
+      318 MOVE                             R12 R10
+      319 LOADK                            R13 K68 ["Failed to create external server controller"]
+      320 GETIMPORT                        R11 K70 [assert]
+      322 CALL                             R11 2 0
+      323 GETTABLEKS                       R11 R10 K71 ["init"]
+      325 CALL                             R11 0 0
+      326 GETTABLEKS                       R11 R0 K72 ["Unloading"]
+      328 NEWCLOSURE                       R13 P2
+      329 CAPTURE                          REF R10
+      330 NAMECALL                         R11 R11 K73 ["Connect"]
+      332 CALL                             R11 2 0
+      333 GETUPVAL                         R11 6
+      334 GETTABLEKS                       R11 R11 K74 ["FFlagAssistantMcpCapturePerTurn"]
+      336 JUMPIFNOT                        R11 ; [+29]
+      337 GETUPVAL                         R11 31
+      338 GETTABLEKS                       R11 R11 K34 ["new"]
+      340 DUPTABLE                         R12 K79 [{"setupInstructionsObservable", "serverStateObservable", "isServerEnabledAsync", "plugin"}]
+      341 GETTABLEKS                       R13 R10 K75 ["setupInstructionsObservable"]
+      343 SETTABLEKS                       R13 R12 K75 ["setupInstructionsObservable"]
+      345 GETTABLEKS                       R13 R10 K80 ["stateObservable"]
+      347 SETTABLEKS                       R13 R12 K76 ["serverStateObservable"]
+      349 GETTABLEKS                       R13 R10 K81 ["readIsEnabledAsync"]
+      351 SETTABLEKS                       R13 R12 K77 ["isServerEnabledAsync"]
+      353 SETTABLEKS                       R0 R12 K78 ["plugin"]
+      355 CALL                             R11 1 1
+      356 GETTABLEKS                       R12 R11 K71 ["init"]
+      358 CALL                             R12 0 0
+      359 GETTABLEKS                       R12 R0 K72 ["Unloading"]
+      361 NEWCLOSURE                       R14 P3
+      362 CAPTURE                          VAL R11
+      363 NAMECALL                         R12 R12 K73 ["Connect"]
+      365 CALL                             R12 2 0
+      366 JUMPIFNOT                        R2 ; [+15]
+      367 GETUPVAL                         R11 6
+      368 GETTABLEKS                       R11 R11 K74 ["FFlagAssistantMcpCapturePerTurn"]
+      370 JUMPIF                           R11 ; [+11]
+      371 GETIMPORT                        R11 K84 [task.spawn]
+      373 GETUPVAL                         R12 11
+      374 GETTABLEKS                       R12 R12 K85 ["IntegrationManagement"]
+      376 GETTABLEKS                       R12 R12 K86 ["McpCaptureHooks"]
+      378 GETTABLEKS                       R12 R12 K87 ["cleanUpIfInstalledAsync"]
+      380 MOVE                             R13 R3
+      381 CALL                             R11 2 0
+      382 GETTABLEKS                       R11 R0 K72 ["Unloading"]
+      384 NEWCLOSURE                       R13 P4
+      385 CAPTURE                          VAL R6
+      386 CAPTURE                          VAL R5
+      387 CAPTURE                          UPVAL U16
+      388 CAPTURE                          VAL R7
+      389 CAPTURE                          UPVAL U19
+      390 CAPTURE                          VAL R1
+      391 CAPTURE                          UPVAL U11
+      392 CAPTURE                          VAL R3
+      393 CAPTURE                          UPVAL U4
+      394 NAMECALL                         R11 R11 K73 ["Connect"]
+      396 CALL                             R11 2 0
+      397 NEWCLOSURE                       R12 P5
+      398 CAPTURE                          VAL R3
+      399 CAPTURE                          UPVAL U1
+      400 FASTPCALL                        pcall 1 ; [+2]
+      401 GETIMPORT                        R11 K7 [pcall]
+      403 CALL                             R11 1 0
+      404 MOVE                             R11 R4
+      405 CALL                             R11 0 0
+      406 DUPTABLE                         R11 K89 [{"net", "externalServerController"}]
+      407 SETTABLEKS                       R1 R11 K28 ["net"]
+      409 SETTABLEKS                       R10 R11 K88 ["externalServerController"]
+      411 CLOSEUPVALS                      R10
+      412 RETURN                           R11 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -600,40 +611,44 @@ MAIN:
       229 GETTABLEKS                       R30 R30 K50 ["getIsAssistantUseRemoteService"]
       231 GETTABLEKS                       R30 R30 K52 ["resolveAcrossDataModels"]
       233 GETTABLEKS                       R31 R4 K49 ["FlagUtils"]
-      235 GETTABLEKS                       R31 R31 K53 ["getIsCreditMeteringLocalBackend"]
+      235 GETTABLEKS                       R31 R31 K53 ["getIsAssistantBuildParityUX"]
       237 GETTABLEKS                       R31 R31 K52 ["resolveAcrossDataModels"]
-      239 DUPCLOSURE                       R32 K54 [PROTO_3]
-      240 CAPTURE                          VAL R28
-      241 DUPCLOSURE                       R33 K55 [PROTO_9]
-      242 CAPTURE                          VAL R3
-      243 CAPTURE                          VAL R28
-      244 CAPTURE                          VAL R16
-      245 CAPTURE                          VAL R2
-      246 CAPTURE                          VAL R11
-      247 CAPTURE                          VAL R21
-      248 CAPTURE                          VAL R8
-      249 CAPTURE                          VAL R23
-      250 CAPTURE                          VAL R30
-      251 CAPTURE                          VAL R31
-      252 CAPTURE                          VAL R14
-      253 CAPTURE                          VAL R18
-      254 CAPTURE                          VAL R29
-      255 CAPTURE                          VAL R13
-      256 CAPTURE                          VAL R10
-      257 CAPTURE                          VAL R24
-      258 CAPTURE                          VAL R5
-      259 CAPTURE                          VAL R6
-      260 CAPTURE                          VAL R4
-      261 CAPTURE                          VAL R20
-      262 CAPTURE                          VAL R25
-      263 CAPTURE                          VAL R22
-      264 CAPTURE                          VAL R26
-      265 CAPTURE                          VAL R15
-      266 CAPTURE                          VAL R19
-      267 CAPTURE                          VAL R27
-      268 CAPTURE                          VAL R12
-      269 CAPTURE                          VAL R1
-      270 CAPTURE                          VAL R17
-      271 CAPTURE                          VAL R7
-      272 CAPTURE                          VAL R9
-      273 RETURN                           R33 1
+      239 GETTABLEKS                       R32 R4 K49 ["FlagUtils"]
+      241 GETTABLEKS                       R32 R32 K54 ["getIsCreditMeteringLocalBackend"]
+      243 GETTABLEKS                       R32 R32 K52 ["resolveAcrossDataModels"]
+      245 DUPCLOSURE                       R33 K55 [PROTO_3]
+      246 CAPTURE                          VAL R28
+      247 DUPCLOSURE                       R34 K56 [PROTO_9]
+      248 CAPTURE                          VAL R3
+      249 CAPTURE                          VAL R28
+      250 CAPTURE                          VAL R16
+      251 CAPTURE                          VAL R2
+      252 CAPTURE                          VAL R11
+      253 CAPTURE                          VAL R21
+      254 CAPTURE                          VAL R8
+      255 CAPTURE                          VAL R23
+      256 CAPTURE                          VAL R30
+      257 CAPTURE                          VAL R32
+      258 CAPTURE                          VAL R31
+      259 CAPTURE                          VAL R4
+      260 CAPTURE                          VAL R14
+      261 CAPTURE                          VAL R18
+      262 CAPTURE                          VAL R29
+      263 CAPTURE                          VAL R13
+      264 CAPTURE                          VAL R10
+      265 CAPTURE                          VAL R24
+      266 CAPTURE                          VAL R5
+      267 CAPTURE                          VAL R6
+      268 CAPTURE                          VAL R20
+      269 CAPTURE                          VAL R25
+      270 CAPTURE                          VAL R22
+      271 CAPTURE                          VAL R26
+      272 CAPTURE                          VAL R15
+      273 CAPTURE                          VAL R19
+      274 CAPTURE                          VAL R27
+      275 CAPTURE                          VAL R12
+      276 CAPTURE                          VAL R1
+      277 CAPTURE                          VAL R17
+      278 CAPTURE                          VAL R7
+      279 CAPTURE                          VAL R9
+      280 RETURN                           R34 1

@@ -104,36 +104,44 @@ PROTO_8:
        11 NEWTABLE                         R2 0 1
        13 DUPTABLE                         R3 K9 [{"error"}]
        14 DUPTABLE                         R4 K12 [{["type"] = "message", ["message"]}]
-       15 DUPTABLE                         R6 K16 [{["key"] = "Common.UGCValidation.ErrorLabel.FailureWithoutReason", ["params"]}]
-       16 NEWTABLE                         R7 0 0
-       18 SETTABLEKS                       R7 R6 K15 ["params"]
-       20 GETTABLEKS                       R7 R6 K13 ["key"]
-       22 LOADK                            R9 K17 ["."]
-       23 NAMECALL                         R7 R7 K18 ["split"]
-       25 CALL                             R7 2 1
-       26 GETUPVAL                         R8 0
-       27 LOADK                            R10 K19 ["Common"]
-       28 LOADK                            R11 K20 ["UGCValidation"]
-       29 LOADK                            R12 K21 ["ErrorLabel"]
-       30 LENGTH                           R14 R7
-       31 GETTABLE                         R13 R7 R14
-       32 GETTABLEKS                       R14 R6 K15 ["params"]
-       34 NAMECALL                         R8 R8 K22 ["getExternalText"]
-       36 CALL                             R8 6 1
-       37 MOVE                             R5 R8
-       38 SETTABLEKS                       R5 R4 K11 ["message"]
-       40 SETTABLEKS                       R4 R3 K8 ["error"]
-       42 SETLIST                          R2 R3 1 [1]
-       44 SETTABLEKS                       R2 R1 K5 ["errors"]
-       46 NEWTABLE                         R2 0 0
-       48 SETTABLEKS                       R2 R1 K6 ["pieces"]
-       50 GETUPVAL                         R2 1
-       51 NEWCLOSURE                       R3 P0
-       52 CAPTURE                          UPVAL U2
-       53 CAPTURE                          UPVAL U3
-       54 CAPTURE                          VAL R1
-       55 CALL                             R2 1 0
-       56 RETURN                           R0 0
+       15 GETUPVAL                         R6 0
+       16 CALL                             R6 0 1
+       17 JUMPIFNOT                        R6 ; [+6]
+       18 FASTCALL1                        TOSTRING R0 ; [+3]
+       19 MOVE                             R6 R0
+       20 GETIMPORT                        R5 K4 [tostring]
+       22 CALL                             R5 1 1
+       23 JUMP                             ; [+23]
+       24 DUPTABLE                         R6 K16 [{["key"] = "Common.UGCValidation.ErrorLabel.FailureWithoutReason", ["params"]}]
+       25 NEWTABLE                         R7 0 0
+       27 SETTABLEKS                       R7 R6 K15 ["params"]
+       29 GETTABLEKS                       R7 R6 K13 ["key"]
+       31 LOADK                            R9 K17 ["."]
+       32 NAMECALL                         R7 R7 K18 ["split"]
+       34 CALL                             R7 2 1
+       35 GETUPVAL                         R8 1
+       36 LOADK                            R10 K19 ["Common"]
+       37 LOADK                            R11 K20 ["UGCValidation"]
+       38 LOADK                            R12 K21 ["ErrorLabel"]
+       39 LENGTH                           R14 R7
+       40 GETTABLE                         R13 R7 R14
+       41 GETTABLEKS                       R14 R6 K15 ["params"]
+       43 NAMECALL                         R8 R8 K22 ["getExternalText"]
+       45 CALL                             R8 6 1
+       46 MOVE                             R5 R8
+       47 SETTABLEKS                       R5 R4 K11 ["message"]
+       49 SETTABLEKS                       R4 R3 K8 ["error"]
+       51 SETLIST                          R2 R3 1 [1]
+       53 SETTABLEKS                       R2 R1 K5 ["errors"]
+       55 NEWTABLE                         R2 0 0
+       57 SETTABLEKS                       R2 R1 K6 ["pieces"]
+       59 GETUPVAL                         R2 2
+       60 NEWCLOSURE                       R3 P0
+       61 CAPTURE                          UPVAL U3
+       62 CAPTURE                          UPVAL U4
+       63 CAPTURE                          VAL R1
+       64 CALL                             R2 1 0
+       65 RETURN                           R0 0
 
 PROTO_9:
         0 GETTABLEKS                       R1 R0 K0 ["type"]
@@ -161,7 +169,7 @@ PROTO_9:
        30 CAPTURE                          UPVAL U3
        31 GETUPVAL                         R5 4
        32 CALL                             R5 0 1
-       33 JUMPIFNOT                        R5 ; [+61]
+       33 JUMPIFNOT                        R5 ; [+62]
        34 DUPTABLE                         R5 K10 [{"errors", "pieces"}]
        35 NEWTABLE                         R6 0 0
        37 SETTABLEKS                       R6 R5 K8 ["errors"]
@@ -201,31 +209,32 @@ PROTO_9:
        83 NAMECALL                         R6 R6 K24 ["andThen"]
        85 CALL                             R6 2 1
        86 NEWCLOSURE                       R8 P4
-       87 CAPTURE                          UPVAL U1
-       88 CAPTURE                          UPVAL U2
-       89 CAPTURE                          UPVAL U3
-       90 CAPTURE                          VAL R1
-       91 NAMECALL                         R6 R6 K25 ["catch"]
-       93 CALL                             R6 2 0
-       94 RETURN                           R0 0
-       95 DUPTABLE                         R5 K32 [{["skipValidateHSR"] = True, ["studioPluginName"] = "AutoSetup", ["enforceShadowValidations"] = True, ["localizationCallback"]}]
-       96 SETTABLEKS                       R2 R5 K31 ["localizationCallback"]
-       98 GETUPVAL                         R6 7
-       99 GETTABLEKS                       R6 R6 K33 ["validateBundleReadyForUpload"]
-      101 GETUPVAL                         R7 6
-      102 GETTABLEKS                       R8 R0 K22 ["metadata"]
-      104 GETTABLEKS                       R8 R8 K23 ["allowedBundleTypeSettings"]
-      106 LOADK                            R9 K34 ["Body"]
-      107 MOVE                             R10 R4
-      108 LOADNIL                          R11
-      109 MOVE                             R12 R5
-      110 CALL                             R6 6 1
-      111 MOVE                             R8 R3
-      112 NAMECALL                         R6 R6 K24 ["andThen"]
-      114 CALL                             R6 2 1
-      115 NAMECALL                         R6 R6 K35 ["finally"]
-      117 CALL                             R6 1 0
-      118 RETURN                           R0 0
+       87 CAPTURE                          UPVAL U7
+       88 CAPTURE                          UPVAL U1
+       89 CAPTURE                          UPVAL U2
+       90 CAPTURE                          UPVAL U3
+       91 CAPTURE                          VAL R1
+       92 NAMECALL                         R6 R6 K25 ["catch"]
+       94 CALL                             R6 2 0
+       95 RETURN                           R0 0
+       96 DUPTABLE                         R5 K32 [{["skipValidateHSR"] = True, ["studioPluginName"] = "AutoSetup", ["enforceShadowValidations"] = True, ["localizationCallback"]}]
+       97 SETTABLEKS                       R2 R5 K31 ["localizationCallback"]
+       99 GETUPVAL                         R6 8
+      100 GETTABLEKS                       R6 R6 K33 ["validateBundleReadyForUpload"]
+      102 GETUPVAL                         R7 6
+      103 GETTABLEKS                       R8 R0 K22 ["metadata"]
+      105 GETTABLEKS                       R8 R8 K23 ["allowedBundleTypeSettings"]
+      107 LOADK                            R9 K34 ["Body"]
+      108 MOVE                             R10 R4
+      109 LOADNIL                          R11
+      110 MOVE                             R12 R5
+      111 CALL                             R6 6 1
+      112 MOVE                             R8 R3
+      113 NAMECALL                         R6 R6 K24 ["andThen"]
+      115 CALL                             R6 2 1
+      116 NAMECALL                         R6 R6 K35 ["finally"]
+      118 CALL                             R6 1 0
+      119 RETURN                           R0 0
 
 PROTO_10:
         0 GETUPVAL                         R1 0
@@ -286,10 +295,11 @@ PROTO_10:
        75 CAPTURE                          UPVAL U8
        76 CAPTURE                          UPVAL U9
        77 CAPTURE                          VAL R0
-       78 CAPTURE                          UPVAL U3
-       79 NAMECALL                         R3 R3 K12 ["andThen"]
-       81 CALL                             R3 2 0
-       82 RETURN                           R0 0
+       78 CAPTURE                          UPVAL U10
+       79 CAPTURE                          UPVAL U3
+       80 NAMECALL                         R3 R3 K12 ["andThen"]
+       82 CALL                             R3 2 0
+       83 RETURN                           R0 0
 
 PROTO_11:
         0 GETUPVAL                         R1 0
@@ -363,48 +373,49 @@ PROTO_12:
        62 CAPTURE                          VAL R4
        63 CAPTURE                          UPVAL U6
        64 CAPTURE                          UPVAL U7
-       65 NEWTABLE                         R10 0 0
-       67 CALL                             R8 2 1
-       68 GETUPVAL                         R9 2
-       69 GETTABLEKS                       R9 R9 K7 ["useCallback"]
-       71 NEWCLOSURE                       R10 P2
-       72 CAPTURE                          UPVAL U4
-       73 CAPTURE                          VAL R5
-       74 CAPTURE                          VAL R8
-       75 NEWTABLE                         R11 0 1
-       77 MOVE                             R12 R8
-       78 SETLIST                          R11 R12 1 [1]
-       80 CALL                             R9 2 1
-       81 GETUPVAL                         R10 8
-       82 GETUPVAL                         R11 5
-       83 GETTABLEKS                       R11 R11 K8 ["util"]
-       85 GETTABLEKS                       R11 R11 K9 ["canUploadBundlesAsync"]
-       87 CALL                             R10 1 2
-       88 DUPTABLE                         R12 K19 [{"cachedResponses", "validateBundle", "revalidateBundle", "calculateScaleToValidateBoundsAsync", "preprocessDataAsync", "isPreprocessDataCached", "findCachedValidationResponse", "canUploadBundles", "requestCanUploadBundles"}]
-       89 SETTABLEKS                       R3 R12 K10 ["cachedResponses"]
-       91 SETTABLEKS                       R8 R12 K11 ["validateBundle"]
-       93 SETTABLEKS                       R9 R12 K12 ["revalidateBundle"]
-       95 GETUPVAL                         R13 5
-       96 GETTABLEKS                       R13 R13 K13 ["calculateScaleToValidateBoundsAsync"]
-       98 SETTABLEKS                       R13 R12 K13 ["calculateScaleToValidateBoundsAsync"]
-      100 GETUPVAL                         R13 5
-      101 GETTABLEKS                       R13 R13 K14 ["preprocessDataAsync"]
-      103 SETTABLEKS                       R13 R12 K14 ["preprocessDataAsync"]
-      105 GETUPVAL                         R13 5
-      106 GETTABLEKS                       R13 R13 K15 ["isPreprocessDataCached"]
-      108 SETTABLEKS                       R13 R12 K15 ["isPreprocessDataCached"]
-      110 SETTABLEKS                       R7 R12 K16 ["findCachedValidationResponse"]
-      112 SETTABLEKS                       R10 R12 K17 ["canUploadBundles"]
-      114 SETTABLEKS                       R11 R12 K18 ["requestCanUploadBundles"]
-      116 GETUPVAL                         R13 2
-      117 GETTABLEKS                       R13 R13 K20 ["createElement"]
-      119 GETUPVAL                         R14 9
-      120 GETTABLEKS                       R14 R14 K21 ["Provider"]
-      122 DUPTABLE                         R15 K23 [{"value"}]
-      123 SETTABLEKS                       R12 R15 K22 ["value"]
-      125 GETTABLEKS                       R16 R0 K24 ["children"]
-      127 CALL                             R13 3 -1
-      128 RETURN                           R13 -1
+       65 CAPTURE                          UPVAL U8
+       66 NEWTABLE                         R10 0 0
+       68 CALL                             R8 2 1
+       69 GETUPVAL                         R9 2
+       70 GETTABLEKS                       R9 R9 K7 ["useCallback"]
+       72 NEWCLOSURE                       R10 P2
+       73 CAPTURE                          UPVAL U4
+       74 CAPTURE                          VAL R5
+       75 CAPTURE                          VAL R8
+       76 NEWTABLE                         R11 0 1
+       78 MOVE                             R12 R8
+       79 SETLIST                          R11 R12 1 [1]
+       81 CALL                             R9 2 1
+       82 GETUPVAL                         R10 9
+       83 GETUPVAL                         R11 5
+       84 GETTABLEKS                       R11 R11 K8 ["util"]
+       86 GETTABLEKS                       R11 R11 K9 ["canUploadBundlesAsync"]
+       88 CALL                             R10 1 2
+       89 DUPTABLE                         R12 K19 [{"cachedResponses", "validateBundle", "revalidateBundle", "calculateScaleToValidateBoundsAsync", "preprocessDataAsync", "isPreprocessDataCached", "findCachedValidationResponse", "canUploadBundles", "requestCanUploadBundles"}]
+       90 SETTABLEKS                       R3 R12 K10 ["cachedResponses"]
+       92 SETTABLEKS                       R8 R12 K11 ["validateBundle"]
+       94 SETTABLEKS                       R9 R12 K12 ["revalidateBundle"]
+       96 GETUPVAL                         R13 5
+       97 GETTABLEKS                       R13 R13 K13 ["calculateScaleToValidateBoundsAsync"]
+       99 SETTABLEKS                       R13 R12 K13 ["calculateScaleToValidateBoundsAsync"]
+      101 GETUPVAL                         R13 5
+      102 GETTABLEKS                       R13 R13 K14 ["preprocessDataAsync"]
+      104 SETTABLEKS                       R13 R12 K14 ["preprocessDataAsync"]
+      106 GETUPVAL                         R13 5
+      107 GETTABLEKS                       R13 R13 K15 ["isPreprocessDataCached"]
+      109 SETTABLEKS                       R13 R12 K15 ["isPreprocessDataCached"]
+      111 SETTABLEKS                       R7 R12 K16 ["findCachedValidationResponse"]
+      113 SETTABLEKS                       R10 R12 K17 ["canUploadBundles"]
+      115 SETTABLEKS                       R11 R12 K18 ["requestCanUploadBundles"]
+      117 GETUPVAL                         R13 2
+      118 GETTABLEKS                       R13 R13 K20 ["createElement"]
+      120 GETUPVAL                         R14 10
+      121 GETTABLEKS                       R14 R14 K21 ["Provider"]
+      123 DUPTABLE                         R15 K23 [{"value"}]
+      124 SETTABLEKS                       R12 R15 K22 ["value"]
+      126 GETTABLEKS                       R16 R0 K24 ["children"]
+      128 CALL                             R13 3 -1
+      129 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -453,56 +464,62 @@ MAIN:
        75 GETTABLEKS                       R10 R10 K17 ["Flags"]
        77 GETTABLEKS                       R10 R10 K18 ["getAvatarPreviewerUGCValidationViaAQSEnabled"]
        79 CALL                             R9 1 1
-       80 GETTABLEKS                       R10 R1 K19 ["ContextServices"]
-       82 GETTABLEKS                       R10 R10 K20 ["Analytics"]
-       84 GETTABLEKS                       R11 R1 K19 ["ContextServices"]
-       86 GETTABLEKS                       R11 R11 K21 ["Localization"]
-       88 DUPTABLE                         R12 K32 [{["cachedResponses"], ["validateBundle"], ["revalidateBundle"], ["findCachedValidationResponse"], ["calculateScaleToValidateBoundsAsync"], ["preprocessDataAsync"], ["isPreprocessDataCached"], ["canUploadBundles"] = , ["requestCanUploadBundles"]}]
-       89 NEWTABLE                         R13 0 0
-       91 SETTABLEKS                       R13 R12 K22 ["cachedResponses"]
-       93 MOVE                             R13 R5
-       94 LOADK                            R14 K23 ["validateBundle"]
-       95 CALL                             R13 1 1
-       96 SETTABLEKS                       R13 R12 K23 ["validateBundle"]
-       98 MOVE                             R13 R5
-       99 LOADK                            R14 K24 ["revalidateBundle"]
-      100 CALL                             R13 1 1
-      101 SETTABLEKS                       R13 R12 K24 ["revalidateBundle"]
-      103 MOVE                             R13 R5
-      104 LOADK                            R14 K25 ["findCachedValidationResponse"]
-      105 CALL                             R13 1 1
-      106 SETTABLEKS                       R13 R12 K25 ["findCachedValidationResponse"]
-      108 MOVE                             R13 R5
-      109 LOADK                            R14 K26 ["calculateScaleToValidateBoundsAsync"]
-      110 CALL                             R13 1 1
-      111 SETTABLEKS                       R13 R12 K26 ["calculateScaleToValidateBoundsAsync"]
-      113 MOVE                             R13 R5
-      114 LOADK                            R14 K27 ["preprocessDataAsync"]
-      115 CALL                             R13 1 1
-      116 SETTABLEKS                       R13 R12 K27 ["preprocessDataAsync"]
-      118 MOVE                             R13 R5
-      119 LOADK                            R14 K28 ["isPreprocessDataCached"]
-      120 CALL                             R13 1 1
-      121 SETTABLEKS                       R13 R12 K28 ["isPreprocessDataCached"]
-      123 MOVE                             R13 R5
-      124 LOADK                            R14 K31 ["requestCanUploadBundles"]
-      125 CALL                             R13 1 1
-      126 SETTABLEKS                       R13 R12 K31 ["requestCanUploadBundles"]
-      128 GETTABLEKS                       R13 R2 K33 ["createContext"]
-      130 MOVE                             R14 R12
-      131 CALL                             R13 1 1
-      132 DUPCLOSURE                       R14 K34 [PROTO_12]
-      133 CAPTURE                          VAL R10
-      134 CAPTURE                          VAL R11
-      135 CAPTURE                          VAL R2
-      136 CAPTURE                          VAL R4
-      137 CAPTURE                          VAL R7
-      138 CAPTURE                          VAL R3
-      139 CAPTURE                          VAL R9
-      140 CAPTURE                          VAL R8
-      141 CAPTURE                          VAL R6
-      142 CAPTURE                          VAL R13
-      143 DUPTABLE                         R15 K37 [{"Context", "Provider"}]
-      144 SETTABLEKS                       R13 R15 K35 ["Context"]
-      146 SETTABLEKS                       R14 R15 K36 ["Provider"]
-      148 RETURN                           R15 1
+       80 GETIMPORT                        R10 K5 [require]
+       82 GETTABLEKS                       R11 R0 K10 ["Src"]
+       84 GETTABLEKS                       R11 R11 K17 ["Flags"]
+       86 GETTABLEKS                       R11 R11 K19 ["getFFlagAvatarPreviewerShowUGCValidationServiceError"]
+       88 CALL                             R10 1 1
+       89 GETTABLEKS                       R11 R1 K20 ["ContextServices"]
+       91 GETTABLEKS                       R11 R11 K21 ["Analytics"]
+       93 GETTABLEKS                       R12 R1 K20 ["ContextServices"]
+       95 GETTABLEKS                       R12 R12 K22 ["Localization"]
+       97 DUPTABLE                         R13 K33 [{["cachedResponses"], ["validateBundle"], ["revalidateBundle"], ["findCachedValidationResponse"], ["calculateScaleToValidateBoundsAsync"], ["preprocessDataAsync"], ["isPreprocessDataCached"], ["canUploadBundles"] = , ["requestCanUploadBundles"]}]
+       98 NEWTABLE                         R14 0 0
+      100 SETTABLEKS                       R14 R13 K23 ["cachedResponses"]
+      102 MOVE                             R14 R5
+      103 LOADK                            R15 K24 ["validateBundle"]
+      104 CALL                             R14 1 1
+      105 SETTABLEKS                       R14 R13 K24 ["validateBundle"]
+      107 MOVE                             R14 R5
+      108 LOADK                            R15 K25 ["revalidateBundle"]
+      109 CALL                             R14 1 1
+      110 SETTABLEKS                       R14 R13 K25 ["revalidateBundle"]
+      112 MOVE                             R14 R5
+      113 LOADK                            R15 K26 ["findCachedValidationResponse"]
+      114 CALL                             R14 1 1
+      115 SETTABLEKS                       R14 R13 K26 ["findCachedValidationResponse"]
+      117 MOVE                             R14 R5
+      118 LOADK                            R15 K27 ["calculateScaleToValidateBoundsAsync"]
+      119 CALL                             R14 1 1
+      120 SETTABLEKS                       R14 R13 K27 ["calculateScaleToValidateBoundsAsync"]
+      122 MOVE                             R14 R5
+      123 LOADK                            R15 K28 ["preprocessDataAsync"]
+      124 CALL                             R14 1 1
+      125 SETTABLEKS                       R14 R13 K28 ["preprocessDataAsync"]
+      127 MOVE                             R14 R5
+      128 LOADK                            R15 K29 ["isPreprocessDataCached"]
+      129 CALL                             R14 1 1
+      130 SETTABLEKS                       R14 R13 K29 ["isPreprocessDataCached"]
+      132 MOVE                             R14 R5
+      133 LOADK                            R15 K32 ["requestCanUploadBundles"]
+      134 CALL                             R14 1 1
+      135 SETTABLEKS                       R14 R13 K32 ["requestCanUploadBundles"]
+      137 GETTABLEKS                       R14 R2 K34 ["createContext"]
+      139 MOVE                             R15 R13
+      140 CALL                             R14 1 1
+      141 DUPCLOSURE                       R15 K35 [PROTO_12]
+      142 CAPTURE                          VAL R11
+      143 CAPTURE                          VAL R12
+      144 CAPTURE                          VAL R2
+      145 CAPTURE                          VAL R4
+      146 CAPTURE                          VAL R7
+      147 CAPTURE                          VAL R3
+      148 CAPTURE                          VAL R9
+      149 CAPTURE                          VAL R8
+      150 CAPTURE                          VAL R10
+      151 CAPTURE                          VAL R6
+      152 CAPTURE                          VAL R14
+      153 DUPTABLE                         R16 K38 [{"Context", "Provider"}]
+      154 SETTABLEKS                       R14 R16 K36 ["Context"]
+      156 SETTABLEKS                       R15 R16 K37 ["Provider"]
+      158 RETURN                           R16 1

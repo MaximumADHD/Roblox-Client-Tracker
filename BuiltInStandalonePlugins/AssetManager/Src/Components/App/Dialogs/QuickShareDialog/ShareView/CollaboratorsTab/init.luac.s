@@ -279,59 +279,80 @@ PROTO_9:
        51 CAPTURE                          VAL R2
        52 NEWTABLE                         R12 0 0
        54 CALL                             R10 2 1
-       55 GETUPVAL                         R11 4
-       56 GETTABLEKS                       R11 R11 K7 ["createElement"]
-       58 GETUPVAL                         R12 5
-       59 GETTABLEKS                       R12 R12 K8 ["View"]
-       61 DUPTABLE                         R13 K13 [{["tag"] = "col gap-medium size-full", ["testId"] = "collaboratorstab-view"}]
-       62 DUPTABLE                         R14 K16 [{"CollaboratorDropdown", "SelectionView"}]
-       63 GETUPVAL                         R15 4
-       64 GETTABLEKS                       R15 R15 K7 ["createElement"]
-       66 GETUPVAL                         R16 6
-       67 DUPTABLE                         R17 K23 [{["LayoutOrder"] = 1, ["Items"], ["State"], ["isDisabled"], ["onActivated"]}]
-       68 SETTABLEKS                       R7 R17 K19 ["Items"]
-       70 SETTABLEKS                       R4 R17 K20 ["State"]
-       72 GETTABLEKS                       R19 R0 K24 ["MaxCount"]
-       74 JUMPIFEQKN                       R19 K25 [0] ; [+2]
-       76 LOADB                            R18 0 +1
-       77 LOADB                            R18 1
-       78 SETTABLEKS                       R18 R17 K21 ["isDisabled"]
-       80 SETTABLEKS                       R8 R17 K22 ["onActivated"]
-       82 CALL                             R15 2 1
-       83 SETTABLEKS                       R15 R14 K14 ["CollaboratorDropdown"]
-       85 GETUPVAL                         R15 4
-       86 GETTABLEKS                       R15 R15 K7 ["createElement"]
-       88 GETUPVAL                         R16 7
-       89 DUPTABLE                         R17 K29 [{["LayoutOrder"] = 2, ["PlaceholderText"], ["PlaceholderSubtext"]}]
-       90 LOADK                            R20 K2 ["QuickShare"]
-       91 LOADK                            R21 K30 ["CollaboratorsHintTitle"]
-       92 NAMECALL                         R18 R3 K31 ["getText"]
-       94 CALL                             R18 3 1
-       95 SETTABLEKS                       R18 R17 K27 ["PlaceholderText"]
-       97 LOADK                            R20 K2 ["QuickShare"]
-       98 LOADK                            R21 K32 ["CollaboratorsHintDescription"]
-       99 NAMECALL                         R18 R3 K31 ["getText"]
-      101 CALL                             R18 3 1
-      102 SETTABLEKS                       R18 R17 K28 ["PlaceholderSubtext"]
-      104 GETUPVAL                         R18 8
-      105 GETTABLEKS                       R18 R18 K33 ["map"]
-      107 MOVE                             R19 R6
-      108 NEWCLOSURE                       R20 P4
-      109 CAPTURE                          VAL R0
-      110 CAPTURE                          UPVAL U9
-      111 CAPTURE                          UPVAL U10
-      112 CAPTURE                          UPVAL U4
-      113 CAPTURE                          UPVAL U11
-      114 CAPTURE                          VAL R9
-      115 CAPTURE                          UPVAL U5
-      116 CAPTURE                          UPVAL U12
-      117 CAPTURE                          UPVAL U13
-      118 CAPTURE                          VAL R10
-      119 CALL                             R18 2 -1
-      120 CALL                             R15 -1 1
-      121 SETTABLEKS                       R15 R14 K15 ["SelectionView"]
-      123 CALL                             R11 3 -1
-      124 RETURN                           R11 -1
+       55 GETUPVAL                         R11 5
+       56 CALL                             R11 0 1
+       57 JUMPIFNOT                        R11 ; [+9]
+       58 GETTABLEKS                       R11 R0 K7 ["HasPermissionErrors"]
+       60 JUMPIFNOT                        R11 ; [+6]
+       61 LENGTH                           R12 R6
+       62 LOADN                            R13 0
+       63 JUMPIFLT                         R13 R12 ; [+2]
+       65 LOADB                            R11 0 +1
+       66 LOADB                            R11 1
+       67 GETUPVAL                         R12 4
+       68 GETTABLEKS                       R12 R12 K8 ["createElement"]
+       70 GETUPVAL                         R13 6
+       71 GETTABLEKS                       R13 R13 K9 ["View"]
+       73 DUPTABLE                         R14 K14 [{["tag"] = "col gap-medium size-full", ["testId"] = "collaboratorstab-view"}]
+       74 DUPTABLE                         R15 K18 [{"WarningBanner", "CollaboratorDropdown", "SelectionView"}]
+       75 JUMPIFNOT                        R11 ; [+11]
+       76 GETUPVAL                         R16 4
+       77 GETTABLEKS                       R16 R16 K8 ["createElement"]
+       79 GETUPVAL                         R17 7
+       80 DUPTABLE                         R18 K22 [{["LayoutOrder"] = 1, ["OnViewErrors"]}]
+       81 GETTABLEKS                       R19 R0 K21 ["OnViewErrors"]
+       83 SETTABLEKS                       R19 R18 K21 ["OnViewErrors"]
+       85 CALL                             R16 2 1
+       86 JUMP                             ; [+1]
+       87 LOADNIL                          R16
+       88 SETTABLEKS                       R16 R15 K15 ["WarningBanner"]
+       90 GETUPVAL                         R16 4
+       91 GETTABLEKS                       R16 R16 K8 ["createElement"]
+       93 GETUPVAL                         R17 8
+       94 DUPTABLE                         R18 K28 [{["LayoutOrder"] = 2, ["Items"], ["State"], ["isDisabled"], ["onActivated"]}]
+       95 SETTABLEKS                       R7 R18 K24 ["Items"]
+       97 SETTABLEKS                       R4 R18 K25 ["State"]
+       99 GETTABLEKS                       R20 R0 K29 ["MaxCount"]
+      101 JUMPIFEQKN                       R20 K30 [0] ; [+2]
+      103 LOADB                            R19 0 +1
+      104 LOADB                            R19 1
+      105 SETTABLEKS                       R19 R18 K26 ["isDisabled"]
+      107 SETTABLEKS                       R8 R18 K27 ["onActivated"]
+      109 CALL                             R16 2 1
+      110 SETTABLEKS                       R16 R15 K16 ["CollaboratorDropdown"]
+      112 GETUPVAL                         R16 4
+      113 GETTABLEKS                       R16 R16 K8 ["createElement"]
+      115 GETUPVAL                         R17 9
+      116 DUPTABLE                         R18 K34 [{["LayoutOrder"] = 3, ["PlaceholderText"], ["PlaceholderSubtext"]}]
+      117 LOADK                            R21 K2 ["QuickShare"]
+      118 LOADK                            R22 K35 ["CollaboratorsHintTitle"]
+      119 NAMECALL                         R19 R3 K36 ["getText"]
+      121 CALL                             R19 3 1
+      122 SETTABLEKS                       R19 R18 K32 ["PlaceholderText"]
+      124 LOADK                            R21 K2 ["QuickShare"]
+      125 LOADK                            R22 K37 ["CollaboratorsHintDescription"]
+      126 NAMECALL                         R19 R3 K36 ["getText"]
+      128 CALL                             R19 3 1
+      129 SETTABLEKS                       R19 R18 K33 ["PlaceholderSubtext"]
+      131 GETUPVAL                         R19 10
+      132 GETTABLEKS                       R19 R19 K38 ["map"]
+      134 MOVE                             R20 R6
+      135 NEWCLOSURE                       R21 P4
+      136 CAPTURE                          VAL R0
+      137 CAPTURE                          UPVAL U11
+      138 CAPTURE                          UPVAL U12
+      139 CAPTURE                          UPVAL U4
+      140 CAPTURE                          UPVAL U13
+      141 CAPTURE                          VAL R9
+      142 CAPTURE                          UPVAL U6
+      143 CAPTURE                          UPVAL U14
+      144 CAPTURE                          UPVAL U15
+      145 CAPTURE                          VAL R10
+      146 CALL                             R19 2 -1
+      147 CALL                             R16 -1 1
+      148 SETTABLEKS                       R16 R15 K17 ["SelectionView"]
+      150 CALL                             R12 3 -1
+      151 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -387,41 +408,53 @@ MAIN:
        88 GETTABLEKS                       R13 R13 K23 ["SelectedEntry"]
        90 CALL                             R12 1 1
        91 GETIMPORT                        R13 K5 [require]
-       93 GETTABLEKS                       R14 R0 K14 ["Src"]
-       95 GETTABLEKS                       R14 R14 K24 ["Types"]
-       97 CALL                             R13 1 1
-       98 GETIMPORT                        R14 K5 [require]
-      100 GETTABLEKS                       R15 R0 K14 ["Src"]
-      102 GETTABLEKS                       R15 R15 K25 ["Resources"]
-      104 GETTABLEKS                       R15 R15 K26 ["StyleConstants"]
-      106 CALL                             R14 1 1
-      107 GETTABLEKS                       R15 R1 K27 ["Enums"]
-      109 GETTABLEKS                       R15 R15 K28 ["PermissionsAction"]
-      111 GETTABLEKS                       R16 R1 K27 ["Enums"]
-      113 GETTABLEKS                       R16 R16 K29 ["PermissionsSubject"]
-      115 DUPCLOSURE                       R17 K30 [PROTO_0]
-      116 CAPTURE                          VAL R7
-      117 CAPTURE                          VAL R4
-      118 CAPTURE                          VAL R2
-      119 DUPCLOSURE                       R18 K31 [PROTO_3]
-      120 CAPTURE                          VAL R7
-      121 CAPTURE                          VAL R15
-      122 CAPTURE                          VAL R2
-      123 CAPTURE                          VAL R4
-      124 CAPTURE                          VAL R14
-      125 DUPCLOSURE                       R19 K32 [PROTO_9]
-      126 CAPTURE                          VAL R8
-      127 CAPTURE                          VAL R13
-      128 CAPTURE                          VAL R7
-      129 CAPTURE                          VAL R9
-      130 CAPTURE                          VAL R2
-      131 CAPTURE                          VAL R4
-      132 CAPTURE                          VAL R10
-      133 CAPTURE                          VAL R11
-      134 CAPTURE                          VAL R3
-      135 CAPTURE                          VAL R16
-      136 CAPTURE                          VAL R15
-      137 CAPTURE                          VAL R12
-      138 CAPTURE                          VAL R17
-      139 CAPTURE                          VAL R18
-      140 RETURN                           R19 1
+       93 GETIMPORT                        R14 K1 [script]
+       95 GETTABLEKS                       R14 R14 K21 ["Parent"]
+       97 GETTABLEKS                       R14 R14 K24 ["WarningBanner"]
+       99 CALL                             R13 1 1
+      100 GETIMPORT                        R14 K5 [require]
+      102 GETTABLEKS                       R15 R0 K14 ["Src"]
+      104 GETTABLEKS                       R15 R15 K25 ["Flags"]
+      106 GETTABLEKS                       R15 R15 K26 ["getFFlagAmrShareUseOnlyAssets"]
+      108 CALL                             R14 1 1
+      109 GETIMPORT                        R15 K5 [require]
+      111 GETTABLEKS                       R16 R0 K14 ["Src"]
+      113 GETTABLEKS                       R16 R16 K27 ["Types"]
+      115 CALL                             R15 1 1
+      116 GETIMPORT                        R16 K5 [require]
+      118 GETTABLEKS                       R17 R0 K14 ["Src"]
+      120 GETTABLEKS                       R17 R17 K28 ["Resources"]
+      122 GETTABLEKS                       R17 R17 K29 ["StyleConstants"]
+      124 CALL                             R16 1 1
+      125 GETTABLEKS                       R17 R1 K30 ["Enums"]
+      127 GETTABLEKS                       R17 R17 K31 ["PermissionsAction"]
+      129 GETTABLEKS                       R18 R1 K30 ["Enums"]
+      131 GETTABLEKS                       R18 R18 K32 ["PermissionsSubject"]
+      133 DUPCLOSURE                       R19 K33 [PROTO_0]
+      134 CAPTURE                          VAL R7
+      135 CAPTURE                          VAL R4
+      136 CAPTURE                          VAL R2
+      137 DUPCLOSURE                       R20 K34 [PROTO_3]
+      138 CAPTURE                          VAL R7
+      139 CAPTURE                          VAL R17
+      140 CAPTURE                          VAL R2
+      141 CAPTURE                          VAL R4
+      142 CAPTURE                          VAL R16
+      143 DUPCLOSURE                       R21 K35 [PROTO_9]
+      144 CAPTURE                          VAL R8
+      145 CAPTURE                          VAL R15
+      146 CAPTURE                          VAL R7
+      147 CAPTURE                          VAL R9
+      148 CAPTURE                          VAL R2
+      149 CAPTURE                          VAL R14
+      150 CAPTURE                          VAL R4
+      151 CAPTURE                          VAL R13
+      152 CAPTURE                          VAL R10
+      153 CAPTURE                          VAL R11
+      154 CAPTURE                          VAL R3
+      155 CAPTURE                          VAL R18
+      156 CAPTURE                          VAL R17
+      157 CAPTURE                          VAL R12
+      158 CAPTURE                          VAL R19
+      159 CAPTURE                          VAL R20
+      160 RETURN                           R21 1

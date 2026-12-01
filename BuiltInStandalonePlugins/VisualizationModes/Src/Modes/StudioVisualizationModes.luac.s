@@ -122,7 +122,7 @@ PROTO_0:
       154 NAMECALL                         R16 R4 K28 ["getText"]
       156 CALL                             R16 3 1
       157 SETTABLEKS                       R16 R15 K25 ["Title"]
-      159 DUPTABLE                         R16 K45 [{"DeviceEmulation", "GUIOverlay"}]
+      159 DUPTABLE                         R16 K46 [{"DeviceEmulation", "GUIOverlay", "AutoPlayAnimatedImages"}]
       160 GETUPVAL                         R18 5
       161 CALL                             R18 0 1
       162 JUMPIFNOT                        R18 ; [+2]
@@ -131,7 +131,7 @@ PROTO_0:
       165 GETUPVAL                         R17 7
       166 GETTABLEKS                       R17 R17 K11 ["createElement"]
       168 GETUPVAL                         R18 8
-      169 DUPTABLE                         R19 K46 [{["Title"], ["ToolTip"], ["FeatureId"] = "DeviceEmulation", ["ActionId"] = "Toggle", ["Actions"]}]
+      169 DUPTABLE                         R19 K47 [{["Title"], ["ToolTip"], ["FeatureId"] = "DeviceEmulation", ["ActionId"] = "Toggle", ["Actions"]}]
       170 GETUPVAL                         R21 9
       171 CALL                             R21 0 1
       172 JUMPIFNOT                        R21 ; [+6]
@@ -165,633 +165,654 @@ PROTO_0:
       209 GETUPVAL                         R17 7
       210 GETTABLEKS                       R17 R17 K11 ["createElement"]
       212 GETUPVAL                         R18 10
-      213 DUPTABLE                         R19 K50 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "ShowDevelopmentGui"}]
+      213 DUPTABLE                         R19 K51 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "ShowDevelopmentGui"}]
       214 LOADK                            R22 K38 ["StudioModes"]
       215 LOADK                            R23 K44 ["GUIOverlay"]
       216 NAMECALL                         R20 R4 K28 ["getText"]
       218 CALL                             R20 3 1
       219 SETTABLEKS                       R20 R19 K25 ["Title"]
       221 LOADK                            R22 K38 ["StudioModes"]
-      222 LOADK                            R23 K51 ["GUIOverlayToolTip"]
+      222 LOADK                            R23 K52 ["GUIOverlayToolTip"]
       223 NAMECALL                         R20 R4 K28 ["getText"]
       225 CALL                             R20 3 1
       226 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      228 GETIMPORT                        R20 K53 [game]
-      230 LOADK                            R22 K54 ["StarterGui"]
-      231 NAMECALL                         R20 R20 K55 ["GetService"]
+      228 GETIMPORT                        R20 K54 [game]
+      230 LOADK                            R22 K55 ["StarterGui"]
+      231 NAMECALL                         R20 R20 K56 ["GetService"]
       233 CALL                             R20 2 1
-      234 SETTABLEKS                       R20 R19 K47 ["Setting"]
+      234 SETTABLEKS                       R20 R19 K48 ["Setting"]
       236 CALL                             R17 2 1
       237 SETTABLEKS                       R17 R16 K44 ["GUIOverlay"]
-      239 CALL                             R13 3 1
-      240 SETTABLEKS                       R13 R12 K14 ["GUI"]
-      242 GETUPVAL                         R13 7
-      243 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      245 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      246 DUPTABLE                         R15 K26 [{"Title"}]
-      247 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      248 LOADK                            R19 K15 ["Lighting"]
-      249 NAMECALL                         R16 R4 K28 ["getText"]
-      251 CALL                             R16 3 1
-      252 SETTABLEKS                       R16 R15 K25 ["Title"]
-      254 DUPTABLE                         R16 K58 [{"Lights", "AmbientOcclusion"}]
-      255 GETUPVAL                         R17 7
-      256 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      258 GETUPVAL                         R18 10
-      259 DUPTABLE                         R19 K60 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Light Guides"}]
-      260 LOADK                            R22 K38 ["StudioModes"]
-      261 LOADK                            R23 K56 ["Lights"]
-      262 NAMECALL                         R20 R4 K28 ["getText"]
-      264 CALL                             R20 3 1
-      265 SETTABLEKS                       R20 R19 K25 ["Title"]
-      267 LOADK                            R22 K38 ["StudioModes"]
-      268 LOADK                            R23 K61 ["LightsToolTip"]
-      269 NAMECALL                         R20 R4 K28 ["getText"]
-      271 CALL                             R20 3 1
-      272 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      274 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      276 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      278 CALL                             R17 2 1
-      279 SETTABLEKS                       R17 R16 K56 ["Lights"]
-      281 GETUPVAL                         R17 11
-      282 CALL                             R17 0 1
-      283 JUMPIFNOT                        R17 ; [+24]
+      239 GETUPVAL                         R17 11
+      240 CALL                             R17 0 1
+      241 JUMPIFNOT                        R17 ; [+24]
+      242 GETUPVAL                         R17 7
+      243 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      245 GETUPVAL                         R18 10
+      246 DUPTABLE                         R19 K57 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AutoPlayAnimatedImages"}]
+      247 LOADK                            R22 K38 ["StudioModes"]
+      248 LOADK                            R23 K45 ["AutoPlayAnimatedImages"]
+      249 NAMECALL                         R20 R4 K28 ["getText"]
+      251 CALL                             R20 3 1
+      252 SETTABLEKS                       R20 R19 K25 ["Title"]
+      254 LOADK                            R22 K38 ["StudioModes"]
+      255 LOADK                            R23 K58 ["AutoPlayAnimatedImagesToolTip"]
+      256 NAMECALL                         R20 R4 K28 ["getText"]
+      258 CALL                             R20 3 1
+      259 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      261 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      263 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      265 CALL                             R17 2 1
+      266 SETTABLEKS                       R17 R16 K45 ["AutoPlayAnimatedImages"]
+      268 CALL                             R13 3 1
+      269 SETTABLEKS                       R13 R12 K14 ["GUI"]
+      271 GETUPVAL                         R13 7
+      272 GETTABLEKS                       R13 R13 K11 ["createElement"]
+      274 LOADK                            R14 K24 ["VisualizationModeCategory"]
+      275 DUPTABLE                         R15 K26 [{"Title"}]
+      276 LOADK                            R18 K27 ["VisualizationModeCategories"]
+      277 LOADK                            R19 K15 ["Lighting"]
+      278 NAMECALL                         R16 R4 K28 ["getText"]
+      280 CALL                             R16 3 1
+      281 SETTABLEKS                       R16 R15 K25 ["Title"]
+      283 DUPTABLE                         R16 K61 [{"Lights", "AmbientOcclusion"}]
       284 GETUPVAL                         R17 7
       285 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      287 GETUPVAL                         R18 8
-      288 DUPTABLE                         R19 K63 [{["Title"], ["ToolTip"], ["FeatureId"] = "AmbientOcclusionVisualization", ["ActionId"] = "Toggle", ["Actions"]}]
+      287 GETUPVAL                         R18 10
+      288 DUPTABLE                         R19 K63 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Light Guides"}]
       289 LOADK                            R22 K38 ["StudioModes"]
-      290 LOADK                            R23 K57 ["AmbientOcclusion"]
+      290 LOADK                            R23 K59 ["Lights"]
       291 NAMECALL                         R20 R4 K28 ["getText"]
       293 CALL                             R20 3 1
       294 SETTABLEKS                       R20 R19 K25 ["Title"]
       296 LOADK                            R22 K38 ["StudioModes"]
-      297 LOADK                            R23 K64 ["AmbientOcclusionToolTip"]
+      297 LOADK                            R23 K64 ["LightsToolTip"]
       298 NAMECALL                         R20 R4 K28 ["getText"]
       300 CALL                             R20 3 1
       301 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      303 GETTABLEKS                       R20 R0 K36 ["Actions"]
-      305 SETTABLEKS                       R20 R19 K36 ["Actions"]
+      303 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      305 SETTABLEKS                       R20 R19 K48 ["Setting"]
       307 CALL                             R17 2 1
-      308 SETTABLEKS                       R17 R16 K57 ["AmbientOcclusion"]
-      310 CALL                             R13 3 1
-      311 SETTABLEKS                       R13 R12 K15 ["Lighting"]
-      313 GETUPVAL                         R13 7
-      314 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      316 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      317 DUPTABLE                         R15 K26 [{"Title"}]
-      318 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      319 LOADK                            R19 K16 ["Animation"]
-      320 NAMECALL                         R16 R4 K28 ["getText"]
-      322 CALL                             R16 3 1
-      323 SETTABLEKS                       R16 R15 K25 ["Title"]
-      325 DUPTABLE                         R16 K70 [{"ShowAnimationSkeleton", "ShowAnimationSkeletonAxes", "ShowAnimationSkeletonAttachments", "ShowAnimationSkeletonText", "ShowAnimationSkeletonRotations"}]
-      326 GETUPVAL                         R17 7
-      327 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      329 GETUPVAL                         R18 10
-      330 DUPTABLE                         R19 K72 [{["Title"], ["ToolTip"], ["SortOrder"] = 1, ["Setting"], ["Property"] = "Show Animation Skeleton"}]
-      331 LOADK                            R22 K38 ["StudioModes"]
-      332 LOADK                            R23 K65 ["ShowAnimationSkeleton"]
-      333 NAMECALL                         R20 R4 K28 ["getText"]
-      335 CALL                             R20 3 1
-      336 SETTABLEKS                       R20 R19 K25 ["Title"]
-      338 LOADK                            R22 K38 ["StudioModes"]
-      339 LOADK                            R23 K73 ["ShowAnimationSkeletonToolTip"]
-      340 NAMECALL                         R20 R4 K28 ["getText"]
-      342 CALL                             R20 3 1
-      343 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      345 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      347 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      349 CALL                             R17 2 1
-      350 SETTABLEKS                       R17 R16 K65 ["ShowAnimationSkeleton"]
-      352 MOVE                             R17 R5
-      353 JUMPIFNOT                        R17 ; [+24]
-      354 GETUPVAL                         R17 7
-      355 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      357 GETUPVAL                         R18 10
-      358 DUPTABLE                         R19 K76 [{["Title"], ["ToolTip"], ["SortOrder"] = 2, ["Setting"], ["Property"] = "Show Animation Skeleton Axes"}]
-      359 LOADK                            R22 K38 ["StudioModes"]
-      360 LOADK                            R23 K66 ["ShowAnimationSkeletonAxes"]
-      361 NAMECALL                         R20 R4 K28 ["getText"]
-      363 CALL                             R20 3 1
-      364 SETTABLEKS                       R20 R19 K25 ["Title"]
-      366 LOADK                            R22 K38 ["StudioModes"]
-      367 LOADK                            R23 K77 ["ShowAnimationSkeletonAxesToolTip"]
-      368 NAMECALL                         R20 R4 K28 ["getText"]
-      370 CALL                             R20 3 1
-      371 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      373 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      375 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      377 CALL                             R17 2 1
-      378 SETTABLEKS                       R17 R16 K66 ["ShowAnimationSkeletonAxes"]
-      380 MOVE                             R17 R5
-      381 JUMPIFNOT                        R17 ; [+24]
-      382 GETUPVAL                         R17 7
-      383 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      385 GETUPVAL                         R18 10
-      386 DUPTABLE                         R19 K80 [{["Title"], ["ToolTip"], ["SortOrder"] = 3, ["Setting"], ["Property"] = "Show Animation Skeleton Attachments"}]
-      387 LOADK                            R22 K38 ["StudioModes"]
-      388 LOADK                            R23 K67 ["ShowAnimationSkeletonAttachments"]
-      389 NAMECALL                         R20 R4 K28 ["getText"]
-      391 CALL                             R20 3 1
-      392 SETTABLEKS                       R20 R19 K25 ["Title"]
-      394 LOADK                            R22 K38 ["StudioModes"]
-      395 LOADK                            R23 K81 ["ShowAnimationSkeletonAttachmentsToolTip"]
-      396 NAMECALL                         R20 R4 K28 ["getText"]
-      398 CALL                             R20 3 1
-      399 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      401 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      403 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      405 CALL                             R17 2 1
-      406 SETTABLEKS                       R17 R16 K67 ["ShowAnimationSkeletonAttachments"]
-      408 MOVE                             R17 R5
-      409 JUMPIFNOT                        R17 ; [+24]
-      410 GETUPVAL                         R17 7
-      411 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      413 GETUPVAL                         R18 10
-      414 DUPTABLE                         R19 K84 [{["Title"], ["ToolTip"], ["SortOrder"] = 4, ["Setting"], ["Property"] = "Show Animation Skeleton Text"}]
-      415 LOADK                            R22 K38 ["StudioModes"]
-      416 LOADK                            R23 K68 ["ShowAnimationSkeletonText"]
-      417 NAMECALL                         R20 R4 K28 ["getText"]
-      419 CALL                             R20 3 1
-      420 SETTABLEKS                       R20 R19 K25 ["Title"]
-      422 LOADK                            R22 K38 ["StudioModes"]
-      423 LOADK                            R23 K85 ["ShowAnimationSkeletonTextToolTip"]
-      424 NAMECALL                         R20 R4 K28 ["getText"]
-      426 CALL                             R20 3 1
-      427 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      429 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      431 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      433 CALL                             R17 2 1
-      434 SETTABLEKS                       R17 R16 K68 ["ShowAnimationSkeletonText"]
-      436 MOVE                             R17 R5
-      437 JUMPIFNOT                        R17 ; [+24]
-      438 GETUPVAL                         R17 7
-      439 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      441 GETUPVAL                         R18 10
-      442 DUPTABLE                         R19 K88 [{["Title"], ["ToolTip"], ["SortOrder"] = 5, ["Setting"], ["Property"] = "Show Animation Skeleton Rotations"}]
-      443 LOADK                            R22 K38 ["StudioModes"]
-      444 LOADK                            R23 K69 ["ShowAnimationSkeletonRotations"]
-      445 NAMECALL                         R20 R4 K28 ["getText"]
-      447 CALL                             R20 3 1
-      448 SETTABLEKS                       R20 R19 K25 ["Title"]
-      450 LOADK                            R22 K38 ["StudioModes"]
-      451 LOADK                            R23 K89 ["ShowAnimationSkeletonRotationsToolTip"]
-      452 NAMECALL                         R20 R4 K28 ["getText"]
-      454 CALL                             R20 3 1
-      455 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      457 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      459 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      461 CALL                             R17 2 1
-      462 SETTABLEKS                       R17 R16 K69 ["ShowAnimationSkeletonRotations"]
-      464 CALL                             R13 3 1
-      465 SETTABLEKS                       R13 R12 K16 ["Animation"]
-      467 MOVE                             R13 R2
-      468 JUMPIFNOT                        R13 ; [+68]
-      469 GETUPVAL                         R13 7
-      470 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      472 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      473 DUPTABLE                         R15 K26 [{"Title"}]
-      474 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      475 LOADK                            R19 K17 ["Audio"]
-      476 NAMECALL                         R16 R4 K28 ["getText"]
-      478 CALL                             R16 3 1
-      479 SETTABLEKS                       R16 R15 K25 ["Title"]
-      481 DUPTABLE                         R16 K92 [{"ShowSources", "ShowInactiveSources"}]
-      482 GETUPVAL                         R17 7
-      483 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      485 GETUPVAL                         R18 8
-      486 DUPTABLE                         R19 K93 [{["Title"], ["ToolTip"], ["SortOrder"] = 1, ["FeatureId"] = "AudioViewportVisualizations", ["ActionId"] = "Toggle", ["Actions"]}]
-      487 LOADK                            R22 K38 ["StudioModes"]
-      488 LOADK                            R23 K94 ["ShowAudioSources"]
-      489 NAMECALL                         R20 R4 K28 ["getText"]
-      491 CALL                             R20 3 1
-      492 SETTABLEKS                       R20 R19 K25 ["Title"]
-      494 LOADK                            R22 K38 ["StudioModes"]
-      495 LOADK                            R23 K95 ["ShowAudioSourcesToolTip"]
-      496 NAMECALL                         R20 R4 K28 ["getText"]
-      498 CALL                             R20 3 1
-      499 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      501 GETTABLEKS                       R20 R0 K36 ["Actions"]
-      503 SETTABLEKS                       R20 R19 K36 ["Actions"]
-      505 CALL                             R17 2 1
-      506 SETTABLEKS                       R17 R16 K90 ["ShowSources"]
-      508 MOVE                             R17 R6
-      509 JUMPIFNOT                        R17 ; [+24]
-      510 GETUPVAL                         R17 7
-      511 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      513 GETUPVAL                         R18 8
-      514 DUPTABLE                         R19 K97 [{["Title"], ["ToolTip"], ["SortOrder"] = 2, ["FeatureId"] = "AudioViewportVisualizations", ["ActionId"] = "ToggleShowInactiveSources", ["Actions"]}]
-      515 LOADK                            R22 K38 ["StudioModes"]
-      516 LOADK                            R23 K98 ["ShowAudioInactiveSources"]
-      517 NAMECALL                         R20 R4 K28 ["getText"]
-      519 CALL                             R20 3 1
-      520 SETTABLEKS                       R20 R19 K25 ["Title"]
-      522 LOADK                            R22 K38 ["StudioModes"]
-      523 LOADK                            R23 K99 ["ShowAudioInactiveSourcesToolTip"]
-      524 NAMECALL                         R20 R4 K28 ["getText"]
-      526 CALL                             R20 3 1
-      527 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      529 GETTABLEKS                       R20 R0 K36 ["Actions"]
-      531 SETTABLEKS                       R20 R19 K36 ["Actions"]
-      533 CALL                             R17 2 1
-      534 SETTABLEKS                       R17 R16 K91 ["ShowInactiveSources"]
-      536 CALL                             R13 3 1
-      537 SETTABLEKS                       R13 R12 K17 ["Audio"]
-      539 GETUPVAL                         R13 7
-      540 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      542 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      543 DUPTABLE                         R15 K26 [{"Title"}]
-      544 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      545 LOADK                            R19 K18 ["Pathfinding"]
-      546 NAMECALL                         R16 R4 K28 ["getText"]
-      548 CALL                             R16 3 1
-      549 SETTABLEKS                       R16 R15 K25 ["Title"]
-      551 DUPTABLE                         R16 K103 [{"PathfindingMesh", "PathfindingModifiers", "PathfindingLinks"}]
-      552 GETUPVAL                         R17 7
-      553 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      555 GETUPVAL                         R18 10
-      556 DUPTABLE                         R19 K105 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Navigation Mesh"}]
-      557 LOADK                            R22 K38 ["StudioModes"]
-      558 LOADK                            R23 K100 ["PathfindingMesh"]
-      559 NAMECALL                         R20 R4 K28 ["getText"]
-      561 CALL                             R20 3 1
-      562 SETTABLEKS                       R20 R19 K25 ["Title"]
-      564 LOADK                            R22 K38 ["StudioModes"]
-      565 LOADK                            R23 K106 ["PathfindingMeshToolTip"]
-      566 NAMECALL                         R20 R4 K28 ["getText"]
-      568 CALL                             R20 3 1
-      569 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      571 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      573 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      575 CALL                             R17 2 1
-      576 SETTABLEKS                       R17 R16 K100 ["PathfindingMesh"]
-      578 GETUPVAL                         R17 7
-      579 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      581 GETUPVAL                         R18 10
-      582 DUPTABLE                         R19 K108 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Navigation Labels"}]
-      583 LOADK                            R22 K38 ["StudioModes"]
-      584 LOADK                            R23 K101 ["PathfindingModifiers"]
-      585 NAMECALL                         R20 R4 K28 ["getText"]
-      587 CALL                             R20 3 1
-      588 SETTABLEKS                       R20 R19 K25 ["Title"]
-      590 LOADK                            R22 K38 ["StudioModes"]
-      591 LOADK                            R23 K109 ["PathfindingModifiersToolTip"]
-      592 NAMECALL                         R20 R4 K28 ["getText"]
-      594 CALL                             R20 3 1
-      595 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      597 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      599 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      601 CALL                             R17 2 1
-      602 SETTABLEKS                       R17 R16 K101 ["PathfindingModifiers"]
-      604 GETUPVAL                         R17 7
-      605 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      607 GETUPVAL                         R18 10
-      608 DUPTABLE                         R19 K111 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Pathfinding Links"}]
-      609 LOADK                            R22 K38 ["StudioModes"]
-      610 LOADK                            R23 K102 ["PathfindingLinks"]
-      611 NAMECALL                         R20 R4 K28 ["getText"]
-      613 CALL                             R20 3 1
-      614 SETTABLEKS                       R20 R19 K25 ["Title"]
-      616 LOADK                            R22 K38 ["StudioModes"]
-      617 LOADK                            R23 K112 ["PathfindingLinksToolTip"]
-      618 NAMECALL                         R20 R4 K28 ["getText"]
-      620 CALL                             R20 3 1
-      621 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      623 GETTABLEKS                       R20 R3 K5 ["Studio"]
-      625 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      627 CALL                             R17 2 1
-      628 SETTABLEKS                       R17 R16 K102 ["PathfindingLinks"]
-      630 CALL                             R13 3 1
-      631 SETTABLEKS                       R13 R12 K18 ["Pathfinding"]
-      633 GETUPVAL                         R13 7
-      634 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      636 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      637 DUPTABLE                         R15 K26 [{"Title"}]
-      638 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      639 LOADK                            R19 K19 ["PhysicsConstraints"]
-      640 NAMECALL                         R16 R4 K28 ["getText"]
-      642 CALL                             R16 3 1
-      643 SETTABLEKS                       R16 R15 K25 ["Title"]
-      645 DUPTABLE                         R16 K115 [{"Constraints", "Welds"}]
-      646 GETUPVAL                         R17 7
-      647 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      649 GETUPVAL                         R18 8
-      650 DUPTABLE                         R19 K117 [{["Title"], ["ToolTip"], ["FeatureId"] = "Constraints", ["ActionId"] = "ShowDetails", ["Actions"]}]
-      651 LOADK                            R22 K38 ["StudioModes"]
-      652 LOADK                            R23 K113 ["Constraints"]
-      653 NAMECALL                         R20 R4 K28 ["getText"]
-      655 CALL                             R20 3 1
-      656 SETTABLEKS                       R20 R19 K25 ["Title"]
-      658 LOADK                            R22 K38 ["StudioModes"]
-      659 LOADK                            R23 K118 ["ConstraintsToolTip"]
-      660 NAMECALL                         R20 R4 K28 ["getText"]
-      662 CALL                             R20 3 1
-      663 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      665 GETTABLEKS                       R20 R0 K36 ["Actions"]
-      667 SETTABLEKS                       R20 R19 K36 ["Actions"]
-      669 CALL                             R17 2 1
-      670 SETTABLEKS                       R17 R16 K113 ["Constraints"]
-      672 GETUPVAL                         R17 7
-      673 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      675 GETUPVAL                         R18 8
-      676 DUPTABLE                         R19 K120 [{["Title"], ["ToolTip"], ["FeatureId"] = "Constraints", ["ActionId"] = "ShowWelds", ["Actions"]}]
-      677 LOADK                            R22 K38 ["StudioModes"]
-      678 LOADK                            R23 K114 ["Welds"]
-      679 NAMECALL                         R20 R4 K28 ["getText"]
-      681 CALL                             R20 3 1
-      682 SETTABLEKS                       R20 R19 K25 ["Title"]
-      684 LOADK                            R22 K38 ["StudioModes"]
-      685 LOADK                            R23 K121 ["WeldsToolTip"]
-      686 NAMECALL                         R20 R4 K28 ["getText"]
-      688 CALL                             R20 3 1
-      689 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      691 GETTABLEKS                       R20 R0 K36 ["Actions"]
-      693 SETTABLEKS                       R20 R19 K36 ["Actions"]
-      695 CALL                             R17 2 1
-      696 SETTABLEKS                       R17 R16 K114 ["Welds"]
-      698 CALL                             R13 3 1
-      699 SETTABLEKS                       R13 R12 K19 ["PhysicsConstraints"]
-      701 GETUPVAL                         R13 7
-      702 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      704 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      705 DUPTABLE                         R15 K26 [{"Title"}]
-      706 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      707 LOADK                            R19 K20 ["PhysicsLabels"]
-      708 NAMECALL                         R16 R4 K28 ["getText"]
-      710 CALL                             R16 3 1
-      711 SETTABLEKS                       R16 R15 K25 ["Title"]
-      713 DUPTABLE                         R16 K127 [{"AnchoredParts", "AwakeParts", "Assemblies", "Mechanisms", "NetworkOwner"}]
-      714 GETUPVAL                         R17 7
-      715 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      717 GETUPVAL                         R18 10
-      718 DUPTABLE                         R19 K129 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreAnchorsShown"}]
-      719 LOADK                            R22 K38 ["StudioModes"]
-      720 LOADK                            R23 K122 ["AnchoredParts"]
-      721 NAMECALL                         R20 R4 K28 ["getText"]
-      723 CALL                             R20 3 1
-      724 SETTABLEKS                       R20 R19 K25 ["Title"]
-      726 LOADK                            R22 K38 ["StudioModes"]
-      727 LOADK                            R23 K130 ["AnchoredPartsToolTip"]
-      728 NAMECALL                         R20 R4 K28 ["getText"]
-      730 CALL                             R20 3 1
-      731 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      733 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      735 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      737 CALL                             R17 2 1
-      738 SETTABLEKS                       R17 R16 K122 ["AnchoredParts"]
-      740 GETUPVAL                         R17 7
-      741 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      743 GETUPVAL                         R18 10
-      744 DUPTABLE                         R19 K133 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreAwakePartsHighlighted"}]
-      745 LOADK                            R22 K38 ["StudioModes"]
-      746 LOADK                            R23 K123 ["AwakeParts"]
-      747 NAMECALL                         R20 R4 K28 ["getText"]
-      749 CALL                             R20 3 1
-      750 SETTABLEKS                       R20 R19 K25 ["Title"]
-      752 LOADK                            R22 K38 ["StudioModes"]
-      753 LOADK                            R23 K134 ["AwakePartsToolTip"]
-      754 NAMECALL                         R20 R4 K28 ["getText"]
-      756 CALL                             R20 3 1
-      757 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      759 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      761 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      763 CALL                             R17 2 1
-      764 SETTABLEKS                       R17 R16 K123 ["AwakeParts"]
-      766 GETUPVAL                         R17 7
-      767 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      769 GETUPVAL                         R18 10
-      770 DUPTABLE                         R19 K136 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreAssembliesShown"}]
-      771 LOADK                            R22 K38 ["StudioModes"]
-      772 LOADK                            R23 K137 ["ShowAssemblies"]
-      773 NAMECALL                         R20 R4 K28 ["getText"]
-      775 CALL                             R20 3 1
-      776 SETTABLEKS                       R20 R19 K25 ["Title"]
-      778 LOADK                            R22 K38 ["StudioModes"]
-      779 LOADK                            R23 K138 ["ShowAssembliesToolTip"]
-      780 NAMECALL                         R20 R4 K28 ["getText"]
-      782 CALL                             R20 3 1
-      783 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      785 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      787 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      789 CALL                             R17 2 1
-      790 SETTABLEKS                       R17 R16 K124 ["Assemblies"]
-      792 GETUPVAL                         R17 7
-      793 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      795 GETUPVAL                         R18 10
-      796 DUPTABLE                         R19 K140 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreMechanismsShown"}]
-      797 LOADK                            R22 K38 ["StudioModes"]
-      798 LOADK                            R23 K125 ["Mechanisms"]
-      799 NAMECALL                         R20 R4 K28 ["getText"]
-      801 CALL                             R20 3 1
-      802 SETTABLEKS                       R20 R19 K25 ["Title"]
-      804 LOADK                            R22 K38 ["StudioModes"]
-      805 LOADK                            R23 K141 ["MechanismsToolTip"]
-      806 NAMECALL                         R20 R4 K28 ["getText"]
-      808 CALL                             R20 3 1
-      809 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      811 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      813 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      815 CALL                             R17 2 1
-      816 SETTABLEKS                       R17 R16 K125 ["Mechanisms"]
-      818 GETUPVAL                         R17 7
-      819 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      821 GETUPVAL                         R18 10
-      822 DUPTABLE                         R19 K143 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreOwnersShown"}]
-      823 LOADK                            R22 K38 ["StudioModes"]
-      824 LOADK                            R23 K126 ["NetworkOwner"]
-      825 NAMECALL                         R20 R4 K28 ["getText"]
-      827 CALL                             R20 3 1
-      828 SETTABLEKS                       R20 R19 K25 ["Title"]
-      830 LOADK                            R22 K38 ["StudioModes"]
-      831 LOADK                            R23 K144 ["NetworkOwnerToolTip"]
-      832 NAMECALL                         R20 R4 K28 ["getText"]
-      834 CALL                             R20 3 1
-      835 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      837 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      839 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      841 CALL                             R17 2 1
-      842 SETTABLEKS                       R17 R16 K126 ["NetworkOwner"]
-      844 CALL                             R13 3 1
-      845 SETTABLEKS                       R13 R12 K20 ["PhysicsLabels"]
-      847 GETUPVAL                         R13 7
-      848 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      850 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      851 DUPTABLE                         R15 K26 [{"Title"}]
-      852 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      853 LOADK                            R19 K21 ["PhysicsSimulation"]
-      854 NAMECALL                         R16 R4 K28 ["getText"]
-      856 CALL                             R16 3 1
-      857 SETTABLEKS                       R16 R15 K25 ["Title"]
-      859 DUPTABLE                         R16 K149 [{"CollisionFidelity", "ContactPoints", "Shapecasts", "WindDirection"}]
-      860 GETUPVAL                         R18 12
-      861 CALL                             R18 0 1
-      862 JUMPIF                           R18 ; [+25]
-      863 GETUPVAL                         R17 7
-      864 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      866 GETUPVAL                         R18 10
-      867 DUPTABLE                         R19 K151 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "ShowDecompositionGeometry"}]
-      868 LOADK                            R22 K38 ["StudioModes"]
-      869 LOADK                            R23 K145 ["CollisionFidelity"]
-      870 NAMECALL                         R20 R4 K28 ["getText"]
-      872 CALL                             R20 3 1
-      873 SETTABLEKS                       R20 R19 K25 ["Title"]
-      875 LOADK                            R22 K38 ["StudioModes"]
-      876 LOADK                            R23 K152 ["CollisionFidelityToolTip"]
-      877 NAMECALL                         R20 R4 K28 ["getText"]
-      879 CALL                             R20 3 1
-      880 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      882 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      884 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      886 CALL                             R17 2 1
-      887 JUMP                             ; [+1]
-      888 LOADNIL                          R17
-      889 SETTABLEKS                       R17 R16 K145 ["CollisionFidelity"]
-      891 GETUPVAL                         R17 7
-      892 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      894 GETUPVAL                         R18 10
-      895 DUPTABLE                         R19 K154 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreContactPointsShown"}]
-      896 LOADK                            R22 K38 ["StudioModes"]
-      897 LOADK                            R23 K146 ["ContactPoints"]
-      898 NAMECALL                         R20 R4 K28 ["getText"]
-      900 CALL                             R20 3 1
-      901 SETTABLEKS                       R20 R19 K25 ["Title"]
-      903 LOADK                            R22 K38 ["StudioModes"]
-      904 LOADK                            R23 K155 ["ContactPointsToolTip"]
-      905 NAMECALL                         R20 R4 K28 ["getText"]
-      907 CALL                             R20 3 1
-      908 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      910 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      912 SETTABLEKS                       R20 R19 K47 ["Setting"]
-      914 CALL                             R17 2 1
-      915 SETTABLEKS                       R17 R16 K146 ["ContactPoints"]
-      917 GETUPVAL                         R17 13
-      918 CALL                             R17 0 1
-      919 JUMPIFNOT                        R17 ; [+24]
+      308 SETTABLEKS                       R17 R16 K59 ["Lights"]
+      310 GETUPVAL                         R17 12
+      311 CALL                             R17 0 1
+      312 JUMPIFNOT                        R17 ; [+24]
+      313 GETUPVAL                         R17 7
+      314 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      316 GETUPVAL                         R18 8
+      317 DUPTABLE                         R19 K66 [{["Title"], ["ToolTip"], ["FeatureId"] = "AmbientOcclusionVisualization", ["ActionId"] = "Toggle", ["Actions"]}]
+      318 LOADK                            R22 K38 ["StudioModes"]
+      319 LOADK                            R23 K60 ["AmbientOcclusion"]
+      320 NAMECALL                         R20 R4 K28 ["getText"]
+      322 CALL                             R20 3 1
+      323 SETTABLEKS                       R20 R19 K25 ["Title"]
+      325 LOADK                            R22 K38 ["StudioModes"]
+      326 LOADK                            R23 K67 ["AmbientOcclusionToolTip"]
+      327 NAMECALL                         R20 R4 K28 ["getText"]
+      329 CALL                             R20 3 1
+      330 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      332 GETTABLEKS                       R20 R0 K36 ["Actions"]
+      334 SETTABLEKS                       R20 R19 K36 ["Actions"]
+      336 CALL                             R17 2 1
+      337 SETTABLEKS                       R17 R16 K60 ["AmbientOcclusion"]
+      339 CALL                             R13 3 1
+      340 SETTABLEKS                       R13 R12 K15 ["Lighting"]
+      342 GETUPVAL                         R13 7
+      343 GETTABLEKS                       R13 R13 K11 ["createElement"]
+      345 LOADK                            R14 K24 ["VisualizationModeCategory"]
+      346 DUPTABLE                         R15 K26 [{"Title"}]
+      347 LOADK                            R18 K27 ["VisualizationModeCategories"]
+      348 LOADK                            R19 K16 ["Animation"]
+      349 NAMECALL                         R16 R4 K28 ["getText"]
+      351 CALL                             R16 3 1
+      352 SETTABLEKS                       R16 R15 K25 ["Title"]
+      354 DUPTABLE                         R16 K73 [{"ShowAnimationSkeleton", "ShowAnimationSkeletonAxes", "ShowAnimationSkeletonAttachments", "ShowAnimationSkeletonText", "ShowAnimationSkeletonRotations"}]
+      355 GETUPVAL                         R17 7
+      356 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      358 GETUPVAL                         R18 10
+      359 DUPTABLE                         R19 K75 [{["Title"], ["ToolTip"], ["SortOrder"] = 1, ["Setting"], ["Property"] = "Show Animation Skeleton"}]
+      360 LOADK                            R22 K38 ["StudioModes"]
+      361 LOADK                            R23 K68 ["ShowAnimationSkeleton"]
+      362 NAMECALL                         R20 R4 K28 ["getText"]
+      364 CALL                             R20 3 1
+      365 SETTABLEKS                       R20 R19 K25 ["Title"]
+      367 LOADK                            R22 K38 ["StudioModes"]
+      368 LOADK                            R23 K76 ["ShowAnimationSkeletonToolTip"]
+      369 NAMECALL                         R20 R4 K28 ["getText"]
+      371 CALL                             R20 3 1
+      372 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      374 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      376 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      378 CALL                             R17 2 1
+      379 SETTABLEKS                       R17 R16 K68 ["ShowAnimationSkeleton"]
+      381 MOVE                             R17 R5
+      382 JUMPIFNOT                        R17 ; [+24]
+      383 GETUPVAL                         R17 7
+      384 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      386 GETUPVAL                         R18 10
+      387 DUPTABLE                         R19 K79 [{["Title"], ["ToolTip"], ["SortOrder"] = 2, ["Setting"], ["Property"] = "Show Animation Skeleton Axes"}]
+      388 LOADK                            R22 K38 ["StudioModes"]
+      389 LOADK                            R23 K69 ["ShowAnimationSkeletonAxes"]
+      390 NAMECALL                         R20 R4 K28 ["getText"]
+      392 CALL                             R20 3 1
+      393 SETTABLEKS                       R20 R19 K25 ["Title"]
+      395 LOADK                            R22 K38 ["StudioModes"]
+      396 LOADK                            R23 K80 ["ShowAnimationSkeletonAxesToolTip"]
+      397 NAMECALL                         R20 R4 K28 ["getText"]
+      399 CALL                             R20 3 1
+      400 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      402 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      404 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      406 CALL                             R17 2 1
+      407 SETTABLEKS                       R17 R16 K69 ["ShowAnimationSkeletonAxes"]
+      409 MOVE                             R17 R5
+      410 JUMPIFNOT                        R17 ; [+24]
+      411 GETUPVAL                         R17 7
+      412 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      414 GETUPVAL                         R18 10
+      415 DUPTABLE                         R19 K83 [{["Title"], ["ToolTip"], ["SortOrder"] = 3, ["Setting"], ["Property"] = "Show Animation Skeleton Attachments"}]
+      416 LOADK                            R22 K38 ["StudioModes"]
+      417 LOADK                            R23 K70 ["ShowAnimationSkeletonAttachments"]
+      418 NAMECALL                         R20 R4 K28 ["getText"]
+      420 CALL                             R20 3 1
+      421 SETTABLEKS                       R20 R19 K25 ["Title"]
+      423 LOADK                            R22 K38 ["StudioModes"]
+      424 LOADK                            R23 K84 ["ShowAnimationSkeletonAttachmentsToolTip"]
+      425 NAMECALL                         R20 R4 K28 ["getText"]
+      427 CALL                             R20 3 1
+      428 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      430 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      432 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      434 CALL                             R17 2 1
+      435 SETTABLEKS                       R17 R16 K70 ["ShowAnimationSkeletonAttachments"]
+      437 MOVE                             R17 R5
+      438 JUMPIFNOT                        R17 ; [+24]
+      439 GETUPVAL                         R17 7
+      440 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      442 GETUPVAL                         R18 10
+      443 DUPTABLE                         R19 K87 [{["Title"], ["ToolTip"], ["SortOrder"] = 4, ["Setting"], ["Property"] = "Show Animation Skeleton Text"}]
+      444 LOADK                            R22 K38 ["StudioModes"]
+      445 LOADK                            R23 K71 ["ShowAnimationSkeletonText"]
+      446 NAMECALL                         R20 R4 K28 ["getText"]
+      448 CALL                             R20 3 1
+      449 SETTABLEKS                       R20 R19 K25 ["Title"]
+      451 LOADK                            R22 K38 ["StudioModes"]
+      452 LOADK                            R23 K88 ["ShowAnimationSkeletonTextToolTip"]
+      453 NAMECALL                         R20 R4 K28 ["getText"]
+      455 CALL                             R20 3 1
+      456 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      458 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      460 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      462 CALL                             R17 2 1
+      463 SETTABLEKS                       R17 R16 K71 ["ShowAnimationSkeletonText"]
+      465 MOVE                             R17 R5
+      466 JUMPIFNOT                        R17 ; [+24]
+      467 GETUPVAL                         R17 7
+      468 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      470 GETUPVAL                         R18 10
+      471 DUPTABLE                         R19 K91 [{["Title"], ["ToolTip"], ["SortOrder"] = 5, ["Setting"], ["Property"] = "Show Animation Skeleton Rotations"}]
+      472 LOADK                            R22 K38 ["StudioModes"]
+      473 LOADK                            R23 K72 ["ShowAnimationSkeletonRotations"]
+      474 NAMECALL                         R20 R4 K28 ["getText"]
+      476 CALL                             R20 3 1
+      477 SETTABLEKS                       R20 R19 K25 ["Title"]
+      479 LOADK                            R22 K38 ["StudioModes"]
+      480 LOADK                            R23 K92 ["ShowAnimationSkeletonRotationsToolTip"]
+      481 NAMECALL                         R20 R4 K28 ["getText"]
+      483 CALL                             R20 3 1
+      484 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      486 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      488 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      490 CALL                             R17 2 1
+      491 SETTABLEKS                       R17 R16 K72 ["ShowAnimationSkeletonRotations"]
+      493 CALL                             R13 3 1
+      494 SETTABLEKS                       R13 R12 K16 ["Animation"]
+      496 MOVE                             R13 R2
+      497 JUMPIFNOT                        R13 ; [+68]
+      498 GETUPVAL                         R13 7
+      499 GETTABLEKS                       R13 R13 K11 ["createElement"]
+      501 LOADK                            R14 K24 ["VisualizationModeCategory"]
+      502 DUPTABLE                         R15 K26 [{"Title"}]
+      503 LOADK                            R18 K27 ["VisualizationModeCategories"]
+      504 LOADK                            R19 K17 ["Audio"]
+      505 NAMECALL                         R16 R4 K28 ["getText"]
+      507 CALL                             R16 3 1
+      508 SETTABLEKS                       R16 R15 K25 ["Title"]
+      510 DUPTABLE                         R16 K95 [{"ShowSources", "ShowInactiveSources"}]
+      511 GETUPVAL                         R17 7
+      512 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      514 GETUPVAL                         R18 8
+      515 DUPTABLE                         R19 K96 [{["Title"], ["ToolTip"], ["SortOrder"] = 1, ["FeatureId"] = "AudioViewportVisualizations", ["ActionId"] = "Toggle", ["Actions"]}]
+      516 LOADK                            R22 K38 ["StudioModes"]
+      517 LOADK                            R23 K97 ["ShowAudioSources"]
+      518 NAMECALL                         R20 R4 K28 ["getText"]
+      520 CALL                             R20 3 1
+      521 SETTABLEKS                       R20 R19 K25 ["Title"]
+      523 LOADK                            R22 K38 ["StudioModes"]
+      524 LOADK                            R23 K98 ["ShowAudioSourcesToolTip"]
+      525 NAMECALL                         R20 R4 K28 ["getText"]
+      527 CALL                             R20 3 1
+      528 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      530 GETTABLEKS                       R20 R0 K36 ["Actions"]
+      532 SETTABLEKS                       R20 R19 K36 ["Actions"]
+      534 CALL                             R17 2 1
+      535 SETTABLEKS                       R17 R16 K93 ["ShowSources"]
+      537 MOVE                             R17 R6
+      538 JUMPIFNOT                        R17 ; [+24]
+      539 GETUPVAL                         R17 7
+      540 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      542 GETUPVAL                         R18 8
+      543 DUPTABLE                         R19 K100 [{["Title"], ["ToolTip"], ["SortOrder"] = 2, ["FeatureId"] = "AudioViewportVisualizations", ["ActionId"] = "ToggleShowInactiveSources", ["Actions"]}]
+      544 LOADK                            R22 K38 ["StudioModes"]
+      545 LOADK                            R23 K101 ["ShowAudioInactiveSources"]
+      546 NAMECALL                         R20 R4 K28 ["getText"]
+      548 CALL                             R20 3 1
+      549 SETTABLEKS                       R20 R19 K25 ["Title"]
+      551 LOADK                            R22 K38 ["StudioModes"]
+      552 LOADK                            R23 K102 ["ShowAudioInactiveSourcesToolTip"]
+      553 NAMECALL                         R20 R4 K28 ["getText"]
+      555 CALL                             R20 3 1
+      556 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      558 GETTABLEKS                       R20 R0 K36 ["Actions"]
+      560 SETTABLEKS                       R20 R19 K36 ["Actions"]
+      562 CALL                             R17 2 1
+      563 SETTABLEKS                       R17 R16 K94 ["ShowInactiveSources"]
+      565 CALL                             R13 3 1
+      566 SETTABLEKS                       R13 R12 K17 ["Audio"]
+      568 GETUPVAL                         R13 7
+      569 GETTABLEKS                       R13 R13 K11 ["createElement"]
+      571 LOADK                            R14 K24 ["VisualizationModeCategory"]
+      572 DUPTABLE                         R15 K26 [{"Title"}]
+      573 LOADK                            R18 K27 ["VisualizationModeCategories"]
+      574 LOADK                            R19 K18 ["Pathfinding"]
+      575 NAMECALL                         R16 R4 K28 ["getText"]
+      577 CALL                             R16 3 1
+      578 SETTABLEKS                       R16 R15 K25 ["Title"]
+      580 DUPTABLE                         R16 K106 [{"PathfindingMesh", "PathfindingModifiers", "PathfindingLinks"}]
+      581 GETUPVAL                         R17 7
+      582 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      584 GETUPVAL                         R18 10
+      585 DUPTABLE                         R19 K108 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Navigation Mesh"}]
+      586 LOADK                            R22 K38 ["StudioModes"]
+      587 LOADK                            R23 K103 ["PathfindingMesh"]
+      588 NAMECALL                         R20 R4 K28 ["getText"]
+      590 CALL                             R20 3 1
+      591 SETTABLEKS                       R20 R19 K25 ["Title"]
+      593 LOADK                            R22 K38 ["StudioModes"]
+      594 LOADK                            R23 K109 ["PathfindingMeshToolTip"]
+      595 NAMECALL                         R20 R4 K28 ["getText"]
+      597 CALL                             R20 3 1
+      598 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      600 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      602 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      604 CALL                             R17 2 1
+      605 SETTABLEKS                       R17 R16 K103 ["PathfindingMesh"]
+      607 GETUPVAL                         R17 7
+      608 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      610 GETUPVAL                         R18 10
+      611 DUPTABLE                         R19 K111 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Navigation Labels"}]
+      612 LOADK                            R22 K38 ["StudioModes"]
+      613 LOADK                            R23 K104 ["PathfindingModifiers"]
+      614 NAMECALL                         R20 R4 K28 ["getText"]
+      616 CALL                             R20 3 1
+      617 SETTABLEKS                       R20 R19 K25 ["Title"]
+      619 LOADK                            R22 K38 ["StudioModes"]
+      620 LOADK                            R23 K112 ["PathfindingModifiersToolTip"]
+      621 NAMECALL                         R20 R4 K28 ["getText"]
+      623 CALL                             R20 3 1
+      624 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      626 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      628 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      630 CALL                             R17 2 1
+      631 SETTABLEKS                       R17 R16 K104 ["PathfindingModifiers"]
+      633 GETUPVAL                         R17 7
+      634 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      636 GETUPVAL                         R18 10
+      637 DUPTABLE                         R19 K114 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "Show Pathfinding Links"}]
+      638 LOADK                            R22 K38 ["StudioModes"]
+      639 LOADK                            R23 K105 ["PathfindingLinks"]
+      640 NAMECALL                         R20 R4 K28 ["getText"]
+      642 CALL                             R20 3 1
+      643 SETTABLEKS                       R20 R19 K25 ["Title"]
+      645 LOADK                            R22 K38 ["StudioModes"]
+      646 LOADK                            R23 K115 ["PathfindingLinksToolTip"]
+      647 NAMECALL                         R20 R4 K28 ["getText"]
+      649 CALL                             R20 3 1
+      650 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      652 GETTABLEKS                       R20 R3 K5 ["Studio"]
+      654 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      656 CALL                             R17 2 1
+      657 SETTABLEKS                       R17 R16 K105 ["PathfindingLinks"]
+      659 CALL                             R13 3 1
+      660 SETTABLEKS                       R13 R12 K18 ["Pathfinding"]
+      662 GETUPVAL                         R13 7
+      663 GETTABLEKS                       R13 R13 K11 ["createElement"]
+      665 LOADK                            R14 K24 ["VisualizationModeCategory"]
+      666 DUPTABLE                         R15 K26 [{"Title"}]
+      667 LOADK                            R18 K27 ["VisualizationModeCategories"]
+      668 LOADK                            R19 K19 ["PhysicsConstraints"]
+      669 NAMECALL                         R16 R4 K28 ["getText"]
+      671 CALL                             R16 3 1
+      672 SETTABLEKS                       R16 R15 K25 ["Title"]
+      674 DUPTABLE                         R16 K118 [{"Constraints", "Welds"}]
+      675 GETUPVAL                         R17 7
+      676 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      678 GETUPVAL                         R18 8
+      679 DUPTABLE                         R19 K120 [{["Title"], ["ToolTip"], ["FeatureId"] = "Constraints", ["ActionId"] = "ShowDetails", ["Actions"]}]
+      680 LOADK                            R22 K38 ["StudioModes"]
+      681 LOADK                            R23 K116 ["Constraints"]
+      682 NAMECALL                         R20 R4 K28 ["getText"]
+      684 CALL                             R20 3 1
+      685 SETTABLEKS                       R20 R19 K25 ["Title"]
+      687 LOADK                            R22 K38 ["StudioModes"]
+      688 LOADK                            R23 K121 ["ConstraintsToolTip"]
+      689 NAMECALL                         R20 R4 K28 ["getText"]
+      691 CALL                             R20 3 1
+      692 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      694 GETTABLEKS                       R20 R0 K36 ["Actions"]
+      696 SETTABLEKS                       R20 R19 K36 ["Actions"]
+      698 CALL                             R17 2 1
+      699 SETTABLEKS                       R17 R16 K116 ["Constraints"]
+      701 GETUPVAL                         R17 7
+      702 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      704 GETUPVAL                         R18 8
+      705 DUPTABLE                         R19 K123 [{["Title"], ["ToolTip"], ["FeatureId"] = "Constraints", ["ActionId"] = "ShowWelds", ["Actions"]}]
+      706 LOADK                            R22 K38 ["StudioModes"]
+      707 LOADK                            R23 K117 ["Welds"]
+      708 NAMECALL                         R20 R4 K28 ["getText"]
+      710 CALL                             R20 3 1
+      711 SETTABLEKS                       R20 R19 K25 ["Title"]
+      713 LOADK                            R22 K38 ["StudioModes"]
+      714 LOADK                            R23 K124 ["WeldsToolTip"]
+      715 NAMECALL                         R20 R4 K28 ["getText"]
+      717 CALL                             R20 3 1
+      718 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      720 GETTABLEKS                       R20 R0 K36 ["Actions"]
+      722 SETTABLEKS                       R20 R19 K36 ["Actions"]
+      724 CALL                             R17 2 1
+      725 SETTABLEKS                       R17 R16 K117 ["Welds"]
+      727 CALL                             R13 3 1
+      728 SETTABLEKS                       R13 R12 K19 ["PhysicsConstraints"]
+      730 GETUPVAL                         R13 7
+      731 GETTABLEKS                       R13 R13 K11 ["createElement"]
+      733 LOADK                            R14 K24 ["VisualizationModeCategory"]
+      734 DUPTABLE                         R15 K26 [{"Title"}]
+      735 LOADK                            R18 K27 ["VisualizationModeCategories"]
+      736 LOADK                            R19 K20 ["PhysicsLabels"]
+      737 NAMECALL                         R16 R4 K28 ["getText"]
+      739 CALL                             R16 3 1
+      740 SETTABLEKS                       R16 R15 K25 ["Title"]
+      742 DUPTABLE                         R16 K130 [{"AnchoredParts", "AwakeParts", "Assemblies", "Mechanisms", "NetworkOwner"}]
+      743 GETUPVAL                         R17 7
+      744 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      746 GETUPVAL                         R18 10
+      747 DUPTABLE                         R19 K132 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreAnchorsShown"}]
+      748 LOADK                            R22 K38 ["StudioModes"]
+      749 LOADK                            R23 K125 ["AnchoredParts"]
+      750 NAMECALL                         R20 R4 K28 ["getText"]
+      752 CALL                             R20 3 1
+      753 SETTABLEKS                       R20 R19 K25 ["Title"]
+      755 LOADK                            R22 K38 ["StudioModes"]
+      756 LOADK                            R23 K133 ["AnchoredPartsToolTip"]
+      757 NAMECALL                         R20 R4 K28 ["getText"]
+      759 CALL                             R20 3 1
+      760 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      762 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      764 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      766 CALL                             R17 2 1
+      767 SETTABLEKS                       R17 R16 K125 ["AnchoredParts"]
+      769 GETUPVAL                         R17 7
+      770 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      772 GETUPVAL                         R18 10
+      773 DUPTABLE                         R19 K136 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreAwakePartsHighlighted"}]
+      774 LOADK                            R22 K38 ["StudioModes"]
+      775 LOADK                            R23 K126 ["AwakeParts"]
+      776 NAMECALL                         R20 R4 K28 ["getText"]
+      778 CALL                             R20 3 1
+      779 SETTABLEKS                       R20 R19 K25 ["Title"]
+      781 LOADK                            R22 K38 ["StudioModes"]
+      782 LOADK                            R23 K137 ["AwakePartsToolTip"]
+      783 NAMECALL                         R20 R4 K28 ["getText"]
+      785 CALL                             R20 3 1
+      786 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      788 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      790 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      792 CALL                             R17 2 1
+      793 SETTABLEKS                       R17 R16 K126 ["AwakeParts"]
+      795 GETUPVAL                         R17 7
+      796 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      798 GETUPVAL                         R18 10
+      799 DUPTABLE                         R19 K139 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreAssembliesShown"}]
+      800 LOADK                            R22 K38 ["StudioModes"]
+      801 LOADK                            R23 K140 ["ShowAssemblies"]
+      802 NAMECALL                         R20 R4 K28 ["getText"]
+      804 CALL                             R20 3 1
+      805 SETTABLEKS                       R20 R19 K25 ["Title"]
+      807 LOADK                            R22 K38 ["StudioModes"]
+      808 LOADK                            R23 K141 ["ShowAssembliesToolTip"]
+      809 NAMECALL                         R20 R4 K28 ["getText"]
+      811 CALL                             R20 3 1
+      812 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      814 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      816 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      818 CALL                             R17 2 1
+      819 SETTABLEKS                       R17 R16 K127 ["Assemblies"]
+      821 GETUPVAL                         R17 7
+      822 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      824 GETUPVAL                         R18 10
+      825 DUPTABLE                         R19 K143 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreMechanismsShown"}]
+      826 LOADK                            R22 K38 ["StudioModes"]
+      827 LOADK                            R23 K128 ["Mechanisms"]
+      828 NAMECALL                         R20 R4 K28 ["getText"]
+      830 CALL                             R20 3 1
+      831 SETTABLEKS                       R20 R19 K25 ["Title"]
+      833 LOADK                            R22 K38 ["StudioModes"]
+      834 LOADK                            R23 K144 ["MechanismsToolTip"]
+      835 NAMECALL                         R20 R4 K28 ["getText"]
+      837 CALL                             R20 3 1
+      838 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      840 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      842 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      844 CALL                             R17 2 1
+      845 SETTABLEKS                       R17 R16 K128 ["Mechanisms"]
+      847 GETUPVAL                         R17 7
+      848 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      850 GETUPVAL                         R18 10
+      851 DUPTABLE                         R19 K146 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreOwnersShown"}]
+      852 LOADK                            R22 K38 ["StudioModes"]
+      853 LOADK                            R23 K129 ["NetworkOwner"]
+      854 NAMECALL                         R20 R4 K28 ["getText"]
+      856 CALL                             R20 3 1
+      857 SETTABLEKS                       R20 R19 K25 ["Title"]
+      859 LOADK                            R22 K38 ["StudioModes"]
+      860 LOADK                            R23 K147 ["NetworkOwnerToolTip"]
+      861 NAMECALL                         R20 R4 K28 ["getText"]
+      863 CALL                             R20 3 1
+      864 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      866 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      868 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      870 CALL                             R17 2 1
+      871 SETTABLEKS                       R17 R16 K129 ["NetworkOwner"]
+      873 CALL                             R13 3 1
+      874 SETTABLEKS                       R13 R12 K20 ["PhysicsLabels"]
+      876 GETUPVAL                         R13 7
+      877 GETTABLEKS                       R13 R13 K11 ["createElement"]
+      879 LOADK                            R14 K24 ["VisualizationModeCategory"]
+      880 DUPTABLE                         R15 K26 [{"Title"}]
+      881 LOADK                            R18 K27 ["VisualizationModeCategories"]
+      882 LOADK                            R19 K21 ["PhysicsSimulation"]
+      883 NAMECALL                         R16 R4 K28 ["getText"]
+      885 CALL                             R16 3 1
+      886 SETTABLEKS                       R16 R15 K25 ["Title"]
+      888 DUPTABLE                         R16 K152 [{"CollisionFidelity", "ContactPoints", "Shapecasts", "WindDirection"}]
+      889 GETUPVAL                         R18 13
+      890 CALL                             R18 0 1
+      891 JUMPIF                           R18 ; [+25]
+      892 GETUPVAL                         R17 7
+      893 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      895 GETUPVAL                         R18 10
+      896 DUPTABLE                         R19 K154 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "ShowDecompositionGeometry"}]
+      897 LOADK                            R22 K38 ["StudioModes"]
+      898 LOADK                            R23 K148 ["CollisionFidelity"]
+      899 NAMECALL                         R20 R4 K28 ["getText"]
+      901 CALL                             R20 3 1
+      902 SETTABLEKS                       R20 R19 K25 ["Title"]
+      904 LOADK                            R22 K38 ["StudioModes"]
+      905 LOADK                            R23 K155 ["CollisionFidelityToolTip"]
+      906 NAMECALL                         R20 R4 K28 ["getText"]
+      908 CALL                             R20 3 1
+      909 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      911 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      913 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      915 CALL                             R17 2 1
+      916 JUMP                             ; [+1]
+      917 LOADNIL                          R17
+      918 SETTABLEKS                       R17 R16 K148 ["CollisionFidelity"]
       920 GETUPVAL                         R17 7
       921 GETTABLEKS                       R17 R17 K11 ["createElement"]
       923 GETUPVAL                         R18 10
-      924 DUPTABLE                         R19 K157 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "DrawShapecast"}]
+      924 DUPTABLE                         R19 K157 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "AreContactPointsShown"}]
       925 LOADK                            R22 K38 ["StudioModes"]
-      926 LOADK                            R23 K147 ["Shapecasts"]
+      926 LOADK                            R23 K149 ["ContactPoints"]
       927 NAMECALL                         R20 R4 K28 ["getText"]
       929 CALL                             R20 3 1
       930 SETTABLEKS                       R20 R19 K25 ["Title"]
       932 LOADK                            R22 K38 ["StudioModes"]
-      933 LOADK                            R23 K158 ["ShapecastsToolTip"]
+      933 LOADK                            R23 K158 ["ContactPointsToolTip"]
       934 NAMECALL                         R20 R4 K28 ["getText"]
       936 CALL                             R20 3 1
       937 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      939 GETTABLEKS                       R20 R3 K131 ["Physics"]
-      941 SETTABLEKS                       R20 R19 K47 ["Setting"]
+      939 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      941 SETTABLEKS                       R20 R19 K48 ["Setting"]
       943 CALL                             R17 2 1
-      944 SETTABLEKS                       R17 R16 K147 ["Shapecasts"]
-      946 GETUPVAL                         R17 7
-      947 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      949 GETUPVAL                         R18 8
-      950 DUPTABLE                         R19 K160 [{["Title"], ["ToolTip"], ["FeatureId"] = "WindControl", ["ActionId"] = "Toggle", ["Actions"]}]
-      951 LOADK                            R22 K38 ["StudioModes"]
-      952 LOADK                            R23 K148 ["WindDirection"]
-      953 NAMECALL                         R20 R4 K28 ["getText"]
-      955 CALL                             R20 3 1
-      956 SETTABLEKS                       R20 R19 K25 ["Title"]
-      958 LOADK                            R22 K38 ["StudioModes"]
-      959 LOADK                            R23 K161 ["WindDirectionToolTip"]
-      960 NAMECALL                         R20 R4 K28 ["getText"]
-      962 CALL                             R20 3 1
-      963 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-      965 GETTABLEKS                       R20 R0 K36 ["Actions"]
-      967 SETTABLEKS                       R20 R19 K36 ["Actions"]
-      969 CALL                             R17 2 1
-      970 SETTABLEKS                       R17 R16 K148 ["WindDirection"]
-      972 CALL                             R13 3 1
-      973 SETTABLEKS                       R13 R12 K21 ["PhysicsSimulation"]
-      975 GETUPVAL                         R13 7
-      976 GETTABLEKS                       R13 R13 K11 ["createElement"]
-      978 LOADK                            R14 K24 ["VisualizationModeCategory"]
-      979 DUPTABLE                         R15 K26 [{"Title"}]
-      980 LOADK                            R18 K27 ["VisualizationModeCategories"]
-      981 LOADK                            R19 K22 ["View"]
-      982 NAMECALL                         R16 R4 K28 ["getText"]
-      984 CALL                             R16 3 1
-      985 SETTABLEKS                       R16 R15 K25 ["Title"]
-      987 DUPTABLE                         R16 K166 [{"ViewSelector", "Grid", "GridMaterial", "CollaboratorHighlights"}]
-      988 GETUPVAL                         R17 7
-      989 GETTABLEKS                       R17 R17 K11 ["createElement"]
-      991 GETUPVAL                         R18 8
-      992 DUPTABLE                         R19 K167 [{["Title"], ["ToolTip"], ["FeatureId"] = "ViewSelector", ["ActionId"] = "Toggle", ["Actions"]}]
-      993 LOADK                            R22 K38 ["StudioModes"]
-      994 LOADK                            R23 K162 ["ViewSelector"]
-      995 NAMECALL                         R20 R4 K28 ["getText"]
-      997 CALL                             R20 3 1
-      998 SETTABLEKS                       R20 R19 K25 ["Title"]
-     1000 LOADK                            R22 K38 ["StudioModes"]
-     1001 LOADK                            R23 K168 ["ViewSelectorToolTip"]
-     1002 NAMECALL                         R20 R4 K28 ["getText"]
-     1004 CALL                             R20 3 1
-     1005 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-     1007 GETTABLEKS                       R20 R0 K36 ["Actions"]
-     1009 SETTABLEKS                       R20 R19 K36 ["Actions"]
-     1011 CALL                             R17 2 1
-     1012 SETTABLEKS                       R17 R16 K162 ["ViewSelector"]
-     1014 GETUPVAL                         R17 7
-     1015 GETTABLEKS                       R17 R17 K11 ["createElement"]
-     1017 GETUPVAL                         R18 8
-     1018 DUPTABLE                         R19 K170 [{["Title"], ["ToolTip"], ["FeatureId"] = "3DGrid", ["ActionId"] = "Toggle", ["Actions"]}]
-     1019 LOADK                            R22 K38 ["StudioModes"]
-     1020 LOADK                            R23 K163 ["Grid"]
-     1021 NAMECALL                         R20 R4 K28 ["getText"]
-     1023 CALL                             R20 3 1
-     1024 SETTABLEKS                       R20 R19 K25 ["Title"]
-     1026 LOADK                            R22 K38 ["StudioModes"]
-     1027 LOADK                            R23 K171 ["GridToolTip"]
-     1028 NAMECALL                         R20 R4 K28 ["getText"]
-     1030 CALL                             R20 3 1
-     1031 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-     1033 GETTABLEKS                       R20 R0 K36 ["Actions"]
-     1035 SETTABLEKS                       R20 R19 K36 ["Actions"]
-     1037 CALL                             R17 2 1
-     1038 SETTABLEKS                       R17 R16 K163 ["Grid"]
-     1040 GETUPVAL                         R17 7
-     1041 GETTABLEKS                       R17 R17 K11 ["createElement"]
-     1043 GETUPVAL                         R18 8
-     1044 DUPTABLE                         R19 K172 [{["Title"], ["ToolTip"], ["FeatureId"] = "GridMaterial", ["ActionId"] = "Toggle", ["Actions"]}]
-     1045 LOADK                            R22 K38 ["StudioModes"]
-     1046 LOADK                            R23 K164 ["GridMaterial"]
-     1047 NAMECALL                         R20 R4 K28 ["getText"]
-     1049 CALL                             R20 3 1
-     1050 SETTABLEKS                       R20 R19 K25 ["Title"]
-     1052 LOADK                            R22 K38 ["StudioModes"]
-     1053 LOADK                            R23 K173 ["GridMaterialToolTip"]
-     1054 NAMECALL                         R20 R4 K28 ["getText"]
-     1056 CALL                             R20 3 1
-     1057 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-     1059 GETTABLEKS                       R20 R0 K36 ["Actions"]
-     1061 SETTABLEKS                       R20 R19 K36 ["Actions"]
-     1063 CALL                             R17 2 1
-     1064 SETTABLEKS                       R17 R16 K164 ["GridMaterial"]
-     1066 GETUPVAL                         R17 7
-     1067 GETTABLEKS                       R17 R17 K11 ["createElement"]
-     1069 GETUPVAL                         R18 14
-     1070 DUPTABLE                         R19 K175 [{"Title", "ToolTip", "UseState"}]
-     1071 LOADK                            R22 K38 ["StudioModes"]
-     1072 LOADK                            R23 K165 ["CollaboratorHighlights"]
-     1073 NAMECALL                         R20 R4 K28 ["getText"]
-     1075 CALL                             R20 3 1
-     1076 SETTABLEKS                       R20 R19 K25 ["Title"]
-     1078 LOADK                            R22 K38 ["StudioModes"]
-     1079 LOADK                            R23 K176 ["CollaboratorHighlightsToolTip"]
-     1080 NAMECALL                         R20 R4 K28 ["getText"]
-     1082 CALL                             R20 3 1
-     1083 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
-     1085 GETUPVAL                         R20 15
-     1086 SETTABLEKS                       R20 R19 K174 ["UseState"]
-     1088 CALL                             R17 2 1
-     1089 SETTABLEKS                       R17 R16 K165 ["CollaboratorHighlights"]
-     1091 CALL                             R13 3 1
-     1092 SETTABLEKS                       R13 R12 K22 ["View"]
-     1094 CALL                             R9 3 -1
-     1095 RETURN                           R9 -1
+      944 SETTABLEKS                       R17 R16 K149 ["ContactPoints"]
+      946 GETUPVAL                         R17 14
+      947 CALL                             R17 0 1
+      948 JUMPIFNOT                        R17 ; [+24]
+      949 GETUPVAL                         R17 7
+      950 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      952 GETUPVAL                         R18 10
+      953 DUPTABLE                         R19 K160 [{["Title"], ["ToolTip"], ["Setting"], ["Property"] = "DrawShapecast"}]
+      954 LOADK                            R22 K38 ["StudioModes"]
+      955 LOADK                            R23 K150 ["Shapecasts"]
+      956 NAMECALL                         R20 R4 K28 ["getText"]
+      958 CALL                             R20 3 1
+      959 SETTABLEKS                       R20 R19 K25 ["Title"]
+      961 LOADK                            R22 K38 ["StudioModes"]
+      962 LOADK                            R23 K161 ["ShapecastsToolTip"]
+      963 NAMECALL                         R20 R4 K28 ["getText"]
+      965 CALL                             R20 3 1
+      966 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      968 GETTABLEKS                       R20 R3 K134 ["Physics"]
+      970 SETTABLEKS                       R20 R19 K48 ["Setting"]
+      972 CALL                             R17 2 1
+      973 SETTABLEKS                       R17 R16 K150 ["Shapecasts"]
+      975 GETUPVAL                         R17 7
+      976 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      978 GETUPVAL                         R18 8
+      979 DUPTABLE                         R19 K163 [{["Title"], ["ToolTip"], ["FeatureId"] = "WindControl", ["ActionId"] = "Toggle", ["Actions"]}]
+      980 LOADK                            R22 K38 ["StudioModes"]
+      981 LOADK                            R23 K151 ["WindDirection"]
+      982 NAMECALL                         R20 R4 K28 ["getText"]
+      984 CALL                             R20 3 1
+      985 SETTABLEKS                       R20 R19 K25 ["Title"]
+      987 LOADK                            R22 K38 ["StudioModes"]
+      988 LOADK                            R23 K164 ["WindDirectionToolTip"]
+      989 NAMECALL                         R20 R4 K28 ["getText"]
+      991 CALL                             R20 3 1
+      992 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+      994 GETTABLEKS                       R20 R0 K36 ["Actions"]
+      996 SETTABLEKS                       R20 R19 K36 ["Actions"]
+      998 CALL                             R17 2 1
+      999 SETTABLEKS                       R17 R16 K151 ["WindDirection"]
+     1001 CALL                             R13 3 1
+     1002 SETTABLEKS                       R13 R12 K21 ["PhysicsSimulation"]
+     1004 GETUPVAL                         R13 7
+     1005 GETTABLEKS                       R13 R13 K11 ["createElement"]
+     1007 LOADK                            R14 K24 ["VisualizationModeCategory"]
+     1008 DUPTABLE                         R15 K26 [{"Title"}]
+     1009 LOADK                            R18 K27 ["VisualizationModeCategories"]
+     1010 LOADK                            R19 K22 ["View"]
+     1011 NAMECALL                         R16 R4 K28 ["getText"]
+     1013 CALL                             R16 3 1
+     1014 SETTABLEKS                       R16 R15 K25 ["Title"]
+     1016 DUPTABLE                         R16 K169 [{"ViewSelector", "Grid", "GridMaterial", "CollaboratorHighlights"}]
+     1017 GETUPVAL                         R17 7
+     1018 GETTABLEKS                       R17 R17 K11 ["createElement"]
+     1020 GETUPVAL                         R18 8
+     1021 DUPTABLE                         R19 K170 [{["Title"], ["ToolTip"], ["FeatureId"] = "ViewSelector", ["ActionId"] = "Toggle", ["Actions"]}]
+     1022 LOADK                            R22 K38 ["StudioModes"]
+     1023 LOADK                            R23 K165 ["ViewSelector"]
+     1024 NAMECALL                         R20 R4 K28 ["getText"]
+     1026 CALL                             R20 3 1
+     1027 SETTABLEKS                       R20 R19 K25 ["Title"]
+     1029 LOADK                            R22 K38 ["StudioModes"]
+     1030 LOADK                            R23 K171 ["ViewSelectorToolTip"]
+     1031 NAMECALL                         R20 R4 K28 ["getText"]
+     1033 CALL                             R20 3 1
+     1034 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+     1036 GETTABLEKS                       R20 R0 K36 ["Actions"]
+     1038 SETTABLEKS                       R20 R19 K36 ["Actions"]
+     1040 CALL                             R17 2 1
+     1041 SETTABLEKS                       R17 R16 K165 ["ViewSelector"]
+     1043 GETUPVAL                         R17 7
+     1044 GETTABLEKS                       R17 R17 K11 ["createElement"]
+     1046 GETUPVAL                         R18 8
+     1047 DUPTABLE                         R19 K173 [{["Title"], ["ToolTip"], ["FeatureId"] = "3DGrid", ["ActionId"] = "Toggle", ["Actions"]}]
+     1048 LOADK                            R22 K38 ["StudioModes"]
+     1049 LOADK                            R23 K166 ["Grid"]
+     1050 NAMECALL                         R20 R4 K28 ["getText"]
+     1052 CALL                             R20 3 1
+     1053 SETTABLEKS                       R20 R19 K25 ["Title"]
+     1055 LOADK                            R22 K38 ["StudioModes"]
+     1056 LOADK                            R23 K174 ["GridToolTip"]
+     1057 NAMECALL                         R20 R4 K28 ["getText"]
+     1059 CALL                             R20 3 1
+     1060 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+     1062 GETTABLEKS                       R20 R0 K36 ["Actions"]
+     1064 SETTABLEKS                       R20 R19 K36 ["Actions"]
+     1066 CALL                             R17 2 1
+     1067 SETTABLEKS                       R17 R16 K166 ["Grid"]
+     1069 GETUPVAL                         R17 7
+     1070 GETTABLEKS                       R17 R17 K11 ["createElement"]
+     1072 GETUPVAL                         R18 8
+     1073 DUPTABLE                         R19 K175 [{["Title"], ["ToolTip"], ["FeatureId"] = "GridMaterial", ["ActionId"] = "Toggle", ["Actions"]}]
+     1074 LOADK                            R22 K38 ["StudioModes"]
+     1075 LOADK                            R23 K167 ["GridMaterial"]
+     1076 NAMECALL                         R20 R4 K28 ["getText"]
+     1078 CALL                             R20 3 1
+     1079 SETTABLEKS                       R20 R19 K25 ["Title"]
+     1081 LOADK                            R22 K38 ["StudioModes"]
+     1082 LOADK                            R23 K176 ["GridMaterialToolTip"]
+     1083 NAMECALL                         R20 R4 K28 ["getText"]
+     1085 CALL                             R20 3 1
+     1086 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+     1088 GETTABLEKS                       R20 R0 K36 ["Actions"]
+     1090 SETTABLEKS                       R20 R19 K36 ["Actions"]
+     1092 CALL                             R17 2 1
+     1093 SETTABLEKS                       R17 R16 K167 ["GridMaterial"]
+     1095 GETUPVAL                         R17 7
+     1096 GETTABLEKS                       R17 R17 K11 ["createElement"]
+     1098 GETUPVAL                         R18 15
+     1099 DUPTABLE                         R19 K178 [{"Title", "ToolTip", "UseState"}]
+     1100 LOADK                            R22 K38 ["StudioModes"]
+     1101 LOADK                            R23 K168 ["CollaboratorHighlights"]
+     1102 NAMECALL                         R20 R4 K28 ["getText"]
+     1104 CALL                             R20 3 1
+     1105 SETTABLEKS                       R20 R19 K25 ["Title"]
+     1107 LOADK                            R22 K38 ["StudioModes"]
+     1108 LOADK                            R23 K179 ["CollaboratorHighlightsToolTip"]
+     1109 NAMECALL                         R20 R4 K28 ["getText"]
+     1111 CALL                             R20 3 1
+     1112 SETTABLEKS                       R20 R19 K32 ["ToolTip"]
+     1114 GETUPVAL                         R20 16
+     1115 SETTABLEKS                       R20 R19 K177 ["UseState"]
+     1117 CALL                             R17 2 1
+     1118 SETTABLEKS                       R17 R16 K168 ["CollaboratorHighlights"]
+     1120 CALL                             R13 3 1
+     1121 SETTABLEKS                       R13 R12 K22 ["View"]
+     1123 CALL                             R9 3 -1
+     1124 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -844,54 +865,60 @@ MAIN:
        82 GETIMPORT                        R10 K5 [require]
        84 GETTABLEKS                       R11 R0 K10 ["Src"]
        86 GETTABLEKS                       R11 R11 K19 ["Flags"]
-       88 GETTABLEKS                       R11 R11 K20 ["getEngineFeatureStudioVisualizationModesAmbientOcclusion"]
+       88 GETTABLEKS                       R11 R11 K20 ["getEngineFeatureStudioAutoPlayAnimatedImagesSetting"]
        90 CALL                             R10 1 1
        91 GETIMPORT                        R11 K5 [require]
        93 GETTABLEKS                       R12 R0 K10 ["Src"]
        95 GETTABLEKS                       R12 R12 K19 ["Flags"]
-       97 GETTABLEKS                       R12 R12 K21 ["getFFlagStudioVisualizationModesTestSupport"]
+       97 GETTABLEKS                       R12 R12 K21 ["getEngineFeatureStudioVisualizationModesAmbientOcclusion"]
        99 CALL                             R11 1 1
       100 GETIMPORT                        R12 K5 [require]
       102 GETTABLEKS                       R13 R0 K10 ["Src"]
       104 GETTABLEKS                       R13 R13 K19 ["Flags"]
-      106 GETTABLEKS                       R13 R13 K22 ["getFFlagStudioVisualizationModesShowAudio"]
+      106 GETTABLEKS                       R13 R13 K22 ["getFFlagStudioVisualizationModesTestSupport"]
       108 CALL                             R12 1 1
       109 GETIMPORT                        R13 K5 [require]
       111 GETTABLEKS                       R14 R0 K10 ["Src"]
       113 GETTABLEKS                       R14 R14 K19 ["Flags"]
-      115 GETTABLEKS                       R14 R14 K23 ["getFFlagUseAdornBasedCDDebugVis"]
+      115 GETTABLEKS                       R14 R14 K23 ["getFFlagStudioVisualizationModesShowAudio"]
       117 CALL                             R13 1 1
       118 GETIMPORT                        R14 K5 [require]
       120 GETTABLEKS                       R15 R0 K10 ["Src"]
       122 GETTABLEKS                       R15 R15 K19 ["Flags"]
-      124 GETTABLEKS                       R15 R15 K24 ["getFFlagUseNewShapecasts"]
+      124 GETTABLEKS                       R15 R15 K24 ["getFFlagUseAdornBasedCDDebugVis"]
       126 CALL                             R14 1 1
       127 GETIMPORT                        R15 K5 [require]
       129 GETTABLEKS                       R16 R0 K10 ["Src"]
       131 GETTABLEKS                       R16 R16 K19 ["Flags"]
-      133 GETTABLEKS                       R16 R16 K25 ["getEngineFeatureDeviceSimulatorToolbarHide"]
+      133 GETTABLEKS                       R16 R16 K25 ["getFFlagUseNewShapecasts"]
       135 CALL                             R15 1 1
       136 GETIMPORT                        R16 K5 [require]
       138 GETTABLEKS                       R17 R0 K10 ["Src"]
       140 GETTABLEKS                       R17 R17 K19 ["Flags"]
-      142 GETTABLEKS                       R17 R17 K26 ["getRenameEmulatorToSimulatorEngineFeature"]
+      142 GETTABLEKS                       R17 R17 K26 ["getEngineFeatureDeviceSimulatorToolbarHide"]
       144 CALL                             R16 1 1
-      145 GETTABLEKS                       R17 R1 K27 ["ContextServices"]
-      147 DUPCLOSURE                       R18 K28 [PROTO_0]
-      148 CAPTURE                          VAL R11
-      149 CAPTURE                          VAL R12
-      150 CAPTURE                          VAL R17
-      151 CAPTURE                          VAL R7
-      152 CAPTURE                          VAL R8
-      153 CAPTURE                          VAL R15
-      154 CAPTURE                          VAL R3
-      155 CAPTURE                          VAL R2
-      156 CAPTURE                          VAL R5
-      157 CAPTURE                          VAL R16
-      158 CAPTURE                          VAL R4
-      159 CAPTURE                          VAL R10
-      160 CAPTURE                          VAL R13
-      161 CAPTURE                          VAL R14
-      162 CAPTURE                          VAL R9
-      163 CAPTURE                          VAL R6
-      164 RETURN                           R18 1
+      145 GETIMPORT                        R17 K5 [require]
+      147 GETTABLEKS                       R18 R0 K10 ["Src"]
+      149 GETTABLEKS                       R18 R18 K19 ["Flags"]
+      151 GETTABLEKS                       R18 R18 K27 ["getRenameEmulatorToSimulatorEngineFeature"]
+      153 CALL                             R17 1 1
+      154 GETTABLEKS                       R18 R1 K28 ["ContextServices"]
+      156 DUPCLOSURE                       R19 K29 [PROTO_0]
+      157 CAPTURE                          VAL R12
+      158 CAPTURE                          VAL R13
+      159 CAPTURE                          VAL R18
+      160 CAPTURE                          VAL R7
+      161 CAPTURE                          VAL R8
+      162 CAPTURE                          VAL R16
+      163 CAPTURE                          VAL R3
+      164 CAPTURE                          VAL R2
+      165 CAPTURE                          VAL R5
+      166 CAPTURE                          VAL R17
+      167 CAPTURE                          VAL R4
+      168 CAPTURE                          VAL R10
+      169 CAPTURE                          VAL R11
+      170 CAPTURE                          VAL R14
+      171 CAPTURE                          VAL R15
+      172 CAPTURE                          VAL R9
+      173 CAPTURE                          VAL R6
+      174 RETURN                           R19 1

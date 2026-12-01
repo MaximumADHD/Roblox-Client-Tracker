@@ -15,7 +15,7 @@ MAIN:
        22 CALL                             R3 1 1
        23 GETTABLEKS                       R4 R1 K10 ["join"]
        25 MOVE                             R5 R3
-       26 DUPTABLE                         R6 K18 [{"dispatchWorldClick", "getMouseTarget", "getNextSelectables", "isExclusiveSelectable", "SelectionInfo", "JointRotateHandlesImplementation", "JointTranslateHandlesImplementation"}]
+       26 DUPTABLE                         R6 K19 [{"dispatchWorldClick", "getMouseTarget", "getNextSelectables", "isExclusiveSelectable", "SelectionInfo", "JointRotateHandlesImplementation", "JointTranslateHandlesImplementation", "JointSizeHandlesImplementation"}]
        27 GETIMPORT                        R7 K5 [require]
        29 GETIMPORT                        R8 K1 [script]
        31 GETTABLEKS                       R8 R8 K11 ["dispatchWorldClick"]
@@ -51,5 +51,10 @@ MAIN:
        85 GETTABLEKS                       R8 R8 K17 ["JointTranslateHandlesImplementation"]
        87 CALL                             R7 1 1
        88 SETTABLEKS                       R7 R6 K17 ["JointTranslateHandlesImplementation"]
-       90 CALL                             R4 2 -1
-       91 RETURN                           R4 -1
+       90 GETIMPORT                        R7 K5 [require]
+       92 GETIMPORT                        R8 K1 [script]
+       94 GETTABLEKS                       R8 R8 K18 ["JointSizeHandlesImplementation"]
+       96 CALL                             R7 1 1
+       97 SETTABLEKS                       R7 R6 K18 ["JointSizeHandlesImplementation"]
+       99 CALL                             R4 2 -1
+      100 RETURN                           R4 -1

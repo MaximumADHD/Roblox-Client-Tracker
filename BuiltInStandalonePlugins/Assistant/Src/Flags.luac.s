@@ -23,7 +23,7 @@ MAIN:
        13 CALL                             R1 1 1
        14 GETTABLEKS                       R2 R1 K8 ["FlagUtils"]
        16 GETTABLEKS                       R2 R2 K9 ["TestableFlags"]
-       18 NEWTABLE                         R4 64 0
+       18 NEWTABLE                         R4 128 0
        20 DUPTABLE                         R5 K11 [{"__newindex"}]
        21 DUPCLOSURE                       R6 K12 [PROTO_0]
        22 CAPTURE                          VAL R2
@@ -47,345 +47,381 @@ MAIN:
        48 CALL                             R4 0 1
        49 SETTABLEKS                       R4 R3 K22 ["FFlagAssistantAnimationGenEnableExternalMCP"]
        51 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-       53 LOADK                            R5 K23 ["AssistantBuildName"]
+       53 LOADK                            R5 K23 ["AssistantAttachTeamCreateFieldForCAS"]
        54 CALL                             R4 1 1
        55 CALL                             R4 0 1
-       56 SETTABLEKS                       R4 R3 K24 ["FFlagAssistantBuildName"]
+       56 SETTABLEKS                       R4 R3 K24 ["FFlagAssistantAttachTeamCreateFieldForCAS"]
        58 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-       60 LOADK                            R5 K25 ["AssistantDisableSafeEmptyTableJsonEncode"]
+       60 LOADK                            R5 K25 ["AssistantBuildName"]
        61 CALL                             R4 1 1
        62 CALL                             R4 0 1
-       63 SETTABLEKS                       R4 R3 K26 ["FFlagAssistantDisableSafeEmptyTableJsonEncode"]
+       63 SETTABLEKS                       R4 R3 K26 ["FFlagAssistantBuildName"]
        65 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-       67 LOADK                            R5 K27 ["AssistantExternalMCPRetryOnStartFailure"]
+       67 LOADK                            R5 K27 ["AssistantDisableSafeEmptyTableJsonEncode"]
        68 CALL                             R4 1 1
        69 CALL                             R4 0 1
-       70 SETTABLEKS                       R4 R3 K28 ["FFlagAssistantExternalMCPRetryOnStartFailure"]
+       70 SETTABLEKS                       R4 R3 K28 ["FFlagAssistantDisableSafeEmptyTableJsonEncode"]
        72 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-       74 LOADK                            R5 K29 ["AssistantFixToolDisappear2"]
+       74 LOADK                            R5 K29 ["AssistantExternalMCPRetryOnStartFailure"]
        75 CALL                             R4 1 1
        76 CALL                             R4 0 1
-       77 SETTABLEKS                       R4 R3 K30 ["FFlagAssistantFixToolDisappear"]
+       77 SETTABLEKS                       R4 R3 K30 ["FFlagAssistantExternalMCPRetryOnStartFailure"]
        79 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-       81 LOADK                            R5 K31 ["AssistantLLMNotificationGapRecovery"]
+       81 LOADK                            R5 K31 ["AssistantFixToolDisappear2"]
        82 CALL                             R4 1 1
        83 CALL                             R4 0 1
-       84 SETTABLEKS                       R4 R3 K32 ["FFlagAssistantLLMNotificationGapRecovery"]
+       84 SETTABLEKS                       R4 R3 K32 ["FFlagAssistantFixToolDisappear"]
        86 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-       88 LOADK                            R5 K33 ["AssistantLogStudioSessionId"]
+       88 LOADK                            R5 K33 ["AssistantLLMNotificationGapRecovery"]
        89 CALL                             R4 1 1
        90 CALL                             R4 0 1
-       91 SETTABLEKS                       R4 R3 K34 ["FFlagAssistantLogStudioSessionId"]
+       91 SETTABLEKS                       R4 R3 K34 ["FFlagAssistantLLMNotificationGapRecovery"]
        93 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-       95 LOADK                            R5 K35 ["AssistantLogUnifiedActivitySessionId"]
+       95 LOADK                            R5 K35 ["AssistantLogStudioSessionId"]
        96 CALL                             R4 1 1
        97 CALL                             R4 0 1
-       98 SETTABLEKS                       R4 R3 K36 ["FFlagAssistantLogUnifiedActivitySessionId"]
+       98 SETTABLEKS                       R4 R3 K36 ["FFlagAssistantLogStudioSessionId"]
       100 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      102 LOADK                            R5 K37 ["AssistantGen3dAsyncAssetUpload"]
+      102 LOADK                            R5 K37 ["AssistantLogUnifiedActivitySessionId"]
       103 CALL                             R4 1 1
       104 CALL                             R4 0 1
-      105 SETTABLEKS                       R4 R3 K38 ["FFlagAssistantGen3dAsyncAssetUpload"]
+      105 SETTABLEKS                       R4 R3 K38 ["FFlagAssistantLogUnifiedActivitySessionId"]
       107 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      109 LOADK                            R5 K39 ["AssistantMcpCaptureAllToolCalls"]
+      109 LOADK                            R5 K39 ["AssistantGen3dAsyncAssetUpload"]
       110 CALL                             R4 1 1
       111 CALL                             R4 0 1
-      112 SETTABLEKS                       R4 R3 K40 ["FFlagAssistantMcpCaptureAllToolCalls"]
+      112 SETTABLEKS                       R4 R3 K40 ["FFlagAssistantGen3dAsyncAssetUpload"]
       114 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      116 LOADK                            R5 K41 ["AssistantMcpCaptureUpload"]
+      116 LOADK                            R5 K41 ["AssistantMcpCaptureAllToolCalls"]
       117 CALL                             R4 1 1
       118 CALL                             R4 0 1
-      119 SETTABLEKS                       R4 R3 K42 ["FFlagAssistantMcpCaptureUpload"]
+      119 SETTABLEKS                       R4 R3 K42 ["FFlagAssistantMcpCaptureAllToolCalls"]
       121 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      123 LOADK                            R5 K43 ["AssistantMcpStudioIdRouting"]
+      123 LOADK                            R5 K43 ["AssistantMcpCaptureUpload"]
       124 CALL                             R4 1 1
       125 CALL                             R4 0 1
-      126 SETTABLEKS                       R4 R3 K44 ["FFlagAssistantMcpStudioIdRouting"]
+      126 SETTABLEKS                       R4 R3 K44 ["FFlagAssistantMcpCaptureUpload"]
       128 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      130 LOADK                            R5 K45 ["AssistantQualityChangeWidgetTitle"]
+      130 LOADK                            R5 K45 ["AssistantMcpPinSkillTools"]
       131 CALL                             R4 1 1
       132 CALL                             R4 0 1
-      133 SETTABLEKS                       R4 R3 K46 ["FFlagAssistantQualityChangeWidgetTitle"]
+      133 SETTABLEKS                       R4 R3 K46 ["FFlagAssistantMcpPinSkillTools"]
       135 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      137 LOADK                            R5 K47 ["AssistantResetMcpSessionOnPlaceClose"]
+      137 LOADK                            R5 K47 ["AssistantMcpRobloxSkillToolNames"]
       138 CALL                             R4 1 1
       139 CALL                             R4 0 1
-      140 SETTABLEKS                       R4 R3 K48 ["FFlagAssistantResetMcpSessionOnPlaceClose"]
+      140 SETTABLEKS                       R4 R3 K48 ["FFlagAssistantMcpRobloxSkillToolNames"]
       142 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      144 LOADK                            R5 K49 ["AssistantRetryMessageLoadWithSmallerLimit"]
+      144 LOADK                            R5 K49 ["AssistantMcpSkillToolDescriptions"]
       145 CALL                             R4 1 1
       146 CALL                             R4 0 1
-      147 SETTABLEKS                       R4 R3 K50 ["FFlagAssistantRetryMessageLoadWithSmallerLimit"]
+      147 SETTABLEKS                       R4 R3 K50 ["FFlagAssistantMcpSkillToolDescriptions"]
       149 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      151 LOADK                            R5 K51 ["AssistantStartMcpServerWithoutUI"]
+      151 LOADK                            R5 K51 ["AssistantMcpStudioIdRouting"]
       152 CALL                             R4 1 1
       153 CALL                             R4 0 1
-      154 SETTABLEKS                       R4 R3 K52 ["FFlagAssistantStartMcpServerWithoutUI"]
+      154 SETTABLEKS                       R4 R3 K52 ["FFlagAssistantMcpStudioIdRouting"]
       156 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      158 LOADK                            R5 K53 ["AssistantUseNewOpenAPIClients2"]
+      158 LOADK                            R5 K53 ["AssistantQualityChangeWidgetTitle"]
       159 CALL                             R4 1 1
       160 CALL                             R4 0 1
-      161 SETTABLEKS                       R4 R3 K54 ["FFlagAssistantUseNewOpenAPIClients"]
+      161 SETTABLEKS                       R4 R3 K54 ["FFlagAssistantQualityChangeWidgetTitle"]
       163 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      165 LOADK                            R5 K55 ["DebugAssistantCreditMeteringLogging"]
+      165 LOADK                            R5 K55 ["AssistantResetMcpSessionOnPlaceClose"]
       166 CALL                             R4 1 1
       167 CALL                             R4 0 1
-      168 SETTABLEKS                       R4 R3 K56 ["FFlagDebugAssistantCreditMeteringLogging"]
+      168 SETTABLEKS                       R4 R3 K56 ["FFlagAssistantResetMcpSessionOnPlaceClose"]
       170 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      172 LOADK                            R5 K57 ["DebugAssistantForceCloseTooltip"]
+      172 LOADK                            R5 K57 ["AssistantRetryMessageLoadWithSmallerLimit"]
       173 CALL                             R4 1 1
       174 CALL                             R4 0 1
-      175 SETTABLEKS                       R4 R3 K58 ["FFlagDebugAssistantForceCloseTooltip"]
+      175 SETTABLEKS                       R4 R3 K58 ["FFlagAssistantRetryMessageLoadWithSmallerLimit"]
       177 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      179 LOADK                            R5 K59 ["FixTargetIsNotReachable"]
+      179 LOADK                            R5 K59 ["AssistantStartMcpServerWithoutUI"]
       180 CALL                             R4 1 1
       181 CALL                             R4 0 1
-      182 SETTABLEKS                       R4 R3 K60 ["FFlagFixTargetIsNotReachable"]
+      182 SETTABLEKS                       R4 R3 K60 ["FFlagAssistantStartMcpServerWithoutUI"]
       184 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      186 LOADK                            R5 K61 ["IsLuobuBuild"]
+      186 LOADK                            R5 K61 ["AssistantUseNewOpenAPIClients2"]
       187 CALL                             R4 1 1
       188 CALL                             R4 0 1
-      189 SETTABLEKS                       R4 R3 K62 ["FFlagIsLuobuBuild"]
+      189 SETTABLEKS                       R4 R3 K62 ["FFlagAssistantUseNewOpenAPIClients"]
       191 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      193 LOADK                            R5 K63 ["MaterialGeneratorCounterEnabled"]
+      193 LOADK                            R5 K63 ["DebugAssistantCreditMeteringLogging"]
       194 CALL                             R4 1 1
       195 CALL                             R4 0 1
-      196 SETTABLEKS                       R4 R3 K64 ["FFlagMaterialGeneratorCounterEnabled"]
+      196 SETTABLEKS                       R4 R3 K64 ["FFlagDebugAssistantCreditMeteringLogging"]
       198 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      200 LOADK                            R5 K65 ["MCPAssistantPlaceID"]
+      200 LOADK                            R5 K65 ["DebugAssistantForceCloseTooltip"]
       201 CALL                             R4 1 1
       202 CALL                             R4 0 1
-      203 SETTABLEKS                       R4 R3 K66 ["FFlagMCPAssistantPlaceID"]
+      203 SETTABLEKS                       R4 R3 K66 ["FFlagDebugAssistantForceCloseTooltip"]
       205 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      207 LOADK                            R5 K67 ["MCPAssistantTooManyRequestLog"]
+      207 LOADK                            R5 K67 ["EnableBuildPlugin"]
       208 CALL                             R4 1 1
       209 CALL                             R4 0 1
-      210 SETTABLEKS                       R4 R3 K68 ["FFlagMCPAssistantTooManyRequestLog"]
+      210 SETTABLEKS                       R4 R3 K68 ["FFlagEnableBuildPlugin"]
       212 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      214 LOADK                            R5 K69 ["SendApplicationFieldFromAssistant"]
+      214 LOADK                            R5 K69 ["FixTargetIsNotReachable"]
       215 CALL                             R4 1 1
       216 CALL                             R4 0 1
-      217 SETTABLEKS                       R4 R3 K70 ["FFlagSendApplicationFieldFromAssistant"]
+      217 SETTABLEKS                       R4 R3 K70 ["FFlagFixTargetIsNotReachable"]
       219 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      221 LOADK                            R5 K71 ["SkipExternalToolsNoDebugMode"]
+      221 LOADK                            R5 K71 ["IsLuobuBuild"]
       222 CALL                             R4 1 1
       223 CALL                             R4 0 1
-      224 SETTABLEKS                       R4 R3 K72 ["FFlagSkipExternalToolsNoDebugMode"]
+      224 SETTABLEKS                       R4 R3 K72 ["FFlagIsLuobuBuild"]
       226 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      228 LOADK                            R5 K73 ["StudioAssistantCloseTooltip"]
+      228 LOADK                            R5 K73 ["MaterialGeneratorCounterEnabled"]
       229 CALL                             R4 1 1
       230 CALL                             R4 0 1
-      231 SETTABLEKS                       R4 R3 K74 ["FFlagStudioAssistantCloseTooltip"]
+      231 SETTABLEKS                       R4 R3 K74 ["FFlagMaterialGeneratorCounterEnabled"]
       233 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
-      235 LOADK                            R5 K75 ["StudioDialogManagerSuppression"]
+      235 LOADK                            R5 K75 ["MCPAssistantPlaceID"]
       236 CALL                             R4 1 1
       237 CALL                             R4 0 1
-      238 SETTABLEKS                       R4 R3 K76 ["FFlagStudioDialogManagerSuppression"]
-      240 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      242 LOADK                            R5 K78 ["AssistantAvatarAutoSetupIdleTimeoutMs"]
-      243 LOADK                            R6 K79 [300000]
-      244 CALL                             R4 2 1
-      245 CALL                             R4 0 1
-      246 SETTABLEKS                       R4 R3 K80 ["FIntAssistantAvatarAutoSetupIdleTimeoutMs"]
-      248 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      250 LOADK                            R5 K81 ["AssistantAvatarAutoSetupMaxSerializedModelToSendBytes"]
-      251 LOADK                            R6 K82 [25000000]
-      252 CALL                             R4 2 1
-      253 CALL                             R4 0 1
-      254 SETTABLEKS                       R4 R3 K83 ["FIntAssistantAvatarAutoSetupMaxSerializedModelToSendBytes"]
-      256 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      258 LOADK                            R5 K84 ["AssistantCreditMeteringPostCheckoutPollDelaySeconds"]
-      259 LOADN                            R6 30
-      260 CALL                             R4 2 1
-      261 CALL                             R4 0 1
-      262 SETTABLEKS                       R4 R3 K85 ["FIntAssistantCreditMeteringPostCheckoutPollDelaySeconds"]
-      264 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      266 LOADK                            R5 K86 ["AssistantCreditMeteringPostCheckoutPollIntervalSeconds"]
-      267 LOADN                            R6 3
-      268 CALL                             R4 2 1
-      269 CALL                             R4 0 1
-      270 SETTABLEKS                       R4 R3 K87 ["FIntAssistantCreditMeteringPostCheckoutPollIntervalSeconds"]
-      272 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      274 LOADK                            R5 K88 ["AssistantCreditMeteringPostCheckoutPollMaxAttempts"]
-      275 LOADN                            R6 8
-      276 CALL                             R4 2 1
-      277 CALL                             R4 0 1
-      278 SETTABLEKS                       R4 R3 K89 ["FIntAssistantCreditMeteringPostCheckoutPollMaxAttempts"]
-      280 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      282 LOADK                            R5 K90 ["AssistantCreditResetRefreshBufferSeconds"]
-      283 LOADN                            R6 5
-      284 CALL                             R4 2 1
-      285 CALL                             R4 0 1
-      286 SETTABLEKS                       R4 R3 K91 ["FIntAssistantCreditResetRefreshBufferSeconds"]
-      288 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      290 LOADK                            R5 K92 ["AssistantDisconnectDelaySeconds"]
-      291 LOADN                            R6 3
-      292 CALL                             R4 2 1
-      293 CALL                             R4 0 1
-      294 SETTABLEKS                       R4 R3 K93 ["FIntAssistantDisconnectDelaySeconds"]
-      296 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      298 LOADK                            R5 K94 ["AssistantExperimentReadyTimeoutSeconds"]
-      299 LOADN                            R6 2
-      300 CALL                             R4 2 1
-      301 CALL                             R4 0 1
-      302 SETTABLEKS                       R4 R3 K95 ["FIntAssistantExperimentReadyTimeoutSeconds"]
-      304 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      306 LOADK                            R5 K96 ["AssistantLLMNotificationGapRecoverySeconds"]
-      307 LOADN                            R6 20
-      308 CALL                             R4 2 1
-      309 CALL                             R4 0 1
-      310 SETTABLEKS                       R4 R3 K97 ["FIntAssistantLLMNotificationGapRecoverySeconds"]
-      312 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      314 LOADK                            R5 K98 ["AssistantMcpCaptureBufferMinutes"]
-      315 LOADN                            R6 30
-      316 CALL                             R4 2 1
-      317 CALL                             R4 0 1
-      318 SETTABLEKS                       R4 R3 K99 ["FIntAssistantMcpCaptureBufferMinutes"]
-      320 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      322 LOADK                            R5 K100 ["AssistantMcpCaptureIntervalSeconds"]
-      323 LOADN                            R6 5
-      324 CALL                             R4 2 1
-      325 CALL                             R4 0 1
-      326 SETTABLEKS                       R4 R3 K101 ["FIntAssistantMcpCaptureIntervalSeconds"]
-      328 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      330 LOADK                            R5 K102 ["AssistantStudioNameCheckInterval"]
-      331 LOADN                            R6 10
-      332 CALL                             R4 2 1
-      333 CALL                             R4 0 1
-      334 SETTABLEKS                       R4 R3 K103 ["FIntAssistantStudioNameCheckInterval"]
-      336 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      338 LOADK                            R5 K104 ["ConvAIAssistantMaxTokens"]
-      339 LOADN                            R6 16000
-      340 CALL                             R4 2 1
-      341 CALL                             R4 0 1
-      342 SETTABLEKS                       R4 R3 K105 ["FIntConvAIAssistantMaxTokens"]
-      344 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      346 LOADK                            R5 K106 ["MarkdownErrorEventThrottlingHundredthPercent"]
-      347 LOADN                            R6 10000
-      348 CALL                             R4 2 1
-      349 CALL                             R4 0 1
-      350 SETTABLEKS                       R4 R3 K107 ["FIntMarkdownErrorEventThrottlingHundredthPercent"]
-      352 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      354 LOADK                            R5 K108 ["MaterialGenerationServicePollLimit"]
-      355 LOADN                            R6 5
-      356 CALL                             R4 2 1
-      357 CALL                             R4 0 1
-      358 SETTABLEKS                       R4 R3 K109 ["FIntMaterialGenerationServicePollLimit"]
-      360 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      362 LOADK                            R5 K110 ["MaterialGenerationServiceRePollDelaySeconds"]
-      363 LOADN                            R6 10
-      364 CALL                             R4 2 1
-      365 CALL                             R4 0 1
-      366 SETTABLEKS                       R4 R3 K111 ["FIntMaterialGenerationServiceRePollDelaySeconds"]
-      368 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      370 LOADK                            R5 K112 ["MaterialGenerationServiceUploadHttpTimeoutMs"]
-      371 LOADN                            R6 15000
-      372 CALL                             R4 2 1
-      373 CALL                             R4 0 1
-      374 SETTABLEKS                       R4 R3 K113 ["FIntMaterialGenerationServiceUploadHttpTimeoutMs"]
-      376 GETTABLEKS                       R4 R2 K77 ["createGetFInt"]
-      378 LOADK                            R5 K114 ["UserMessageSentEventThrottlingHundredthPercent"]
-      379 LOADN                            R6 10000
-      380 CALL                             R4 2 1
-      381 CALL                             R4 0 1
-      382 SETTABLEKS                       R4 R3 K115 ["FIntUserMessageSentEventThrottlingHundredthPercent"]
-      384 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      386 LOADK                            R5 K117 ["AssistantDisableContextCompactionKey"]
-      387 LOADK                            R6 K118 ["DisableContextCompaction"]
-      388 CALL                             R4 2 1
-      389 CALL                             R4 0 1
-      390 SETTABLEKS                       R4 R3 K119 ["FStringAssistantDisableContextCompactionKey"]
-      392 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      394 LOADK                            R5 K120 ["AssistantDisabledToolsKey"]
-      395 LOADK                            R6 K121 ["disabledTools"]
-      396 CALL                             R4 2 1
-      397 CALL                             R4 0 1
-      398 SETTABLEKS                       R4 R3 K122 ["FStringAssistantDisabledToolsKey"]
-      400 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      402 LOADK                            R5 K123 ["AssistantGroupNameKey"]
-      403 LOADK                            R6 K124 ["GROUP_NAME"]
-      404 CALL                             R4 2 1
-      405 CALL                             R4 0 1
-      406 SETTABLEKS                       R4 R3 K125 ["FStringAssistantGroupNameKey"]
-      408 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      410 LOADK                            R5 K126 ["CubeGenerationGatewayApiKey"]
-      411 LOADK                            R6 K127 [""]
-      412 CALL                             R4 2 1
-      413 CALL                             R4 0 1
-      414 SETTABLEKS                       R4 R3 K128 ["FStringCubeGenerationGatewayApiKey"]
-      416 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      418 LOADK                            R5 K129 ["CubeGenerationGatewayBaseUrlOverride"]
-      419 LOADK                            R6 K127 [""]
-      420 CALL                             R4 2 1
-      421 CALL                             R4 0 1
-      422 SETTABLEKS                       R4 R3 K130 ["FStringCubeGenerationGatewayBaseUrlOverride"]
-      424 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      426 LOADK                            R5 K131 ["CubeGenerationGatewaySceneAdminOptions"]
-      427 LOADK                            R6 K127 [""]
-      428 CALL                             R4 2 1
-      429 CALL                             R4 0 1
-      430 SETTABLEKS                       R4 R3 K132 ["FStringCubeGenerationGatewaySceneAdminOptions"]
-      432 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      434 LOADK                            R5 K133 ["DebugAssistantStudioSystemMessage"]
-      435 LOADK                            R6 K127 [""]
-      436 CALL                             R4 2 1
-      437 CALL                             R4 0 1
-      438 SETTABLEKS                       R4 R3 K134 ["FStringDebugAssistantStudioSystemMessage"]
-      440 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      442 LOADK                            R5 K135 ["DebugAssistantMcpCaptureUrlOverride"]
-      443 LOADK                            R6 K127 [""]
-      444 CALL                             R4 2 1
-      445 CALL                             R4 0 1
-      446 SETTABLEKS                       R4 R3 K136 ["FStringDebugAssistantMcpCaptureUrlOverride"]
-      448 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      450 LOADK                            R5 K137 ["DebugCASBaseUrlOverride"]
-      451 LOADK                            R6 K127 [""]
-      452 CALL                             R4 2 1
-      453 CALL                             R4 0 1
-      454 SETTABLEKS                       R4 R3 K138 ["FStringDebugCASBaseUrlOverride"]
-      456 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      458 LOADK                            R5 K139 ["DebugLogAssistantUILogLevel"]
-      459 LOADK                            R6 K140 ["Debug"]
-      460 CALL                             R4 2 1
-      461 CALL                             R4 0 1
-      462 SETTABLEKS                       R4 R3 K141 ["FStringDebugLogAssistantUILogLevel"]
-      464 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      466 LOADK                            R5 K142 ["DebugRemoteACPExperimentSpecVersion"]
-      467 LOADK                            R6 K127 [""]
-      468 CALL                             R4 2 1
-      469 CALL                             R4 0 1
-      470 SETTABLEKS                       R4 R3 K143 ["FStringDebugRemoteACPExperimentSpecVersion"]
-      472 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      474 LOADK                            R5 K144 ["DebugRemoteACPPlaceId"]
-      475 LOADK                            R6 K127 [""]
-      476 CALL                             R4 2 1
-      477 CALL                             R4 0 1
-      478 SETTABLEKS                       R4 R3 K145 ["FStringDebugRemoteACPPlaceId"]
-      480 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      482 LOADK                            R5 K146 ["DebugRemoteACPUniverseId"]
-      483 LOADK                            R6 K127 [""]
-      484 CALL                             R4 2 1
-      485 CALL                             R4 0 1
-      486 SETTABLEKS                       R4 R3 K147 ["FStringDebugRemoteACPUniverseId"]
-      488 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      490 LOADK                            R5 K148 ["MCPAssistantThinkingMode"]
-      491 LOADK                            R6 K127 [""]
-      492 CALL                             R4 2 1
-      493 CALL                             R4 0 1
-      494 SETTABLEKS                       R4 R3 K149 ["FStringMCPAssistantThinkingMode"]
-      496 GETTABLEKS                       R4 R2 K116 ["createGetFString"]
-      498 LOADK                            R5 K150 ["NewAssistantExperimentLayer"]
-      499 LOADK                            R6 K151 ["Creator.Assistant.MCPAssistant.CreatorId"]
-      500 CALL                             R4 2 1
-      501 CALL                             R4 0 1
-      502 SETTABLEKS                       R4 R3 K152 ["FStringNewAssistantExperimentLayer"]
-      504 DUPTABLE                         R6 K154 [{"__index", "__newindex"}]
-      505 GETTABLEKS                       R7 R1 K155 ["Flags"]
-      507 SETTABLEKS                       R7 R6 K153 ["__index"]
-      509 GETTABLEKS                       R7 R1 K155 ["Flags"]
-      511 SETTABLEKS                       R7 R6 K10 ["__newindex"]
-      513 FASTCALL2                        SETMETATABLE R3 R6 ; [+4]
-      515 MOVE                             R5 R3
-      516 GETIMPORT                        R4 K14 [setmetatable]
+      238 SETTABLEKS                       R4 R3 K76 ["FFlagMCPAssistantPlaceID"]
+      240 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
+      242 LOADK                            R5 K77 ["MCPAssistantTooManyRequestLog"]
+      243 CALL                             R4 1 1
+      244 CALL                             R4 0 1
+      245 SETTABLEKS                       R4 R3 K78 ["FFlagMCPAssistantTooManyRequestLog"]
+      247 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
+      249 LOADK                            R5 K79 ["MCPReportServerMemory"]
+      250 CALL                             R4 1 1
+      251 CALL                             R4 0 1
+      252 SETTABLEKS                       R4 R3 K80 ["FFlagMCPReportServerMemory"]
+      254 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
+      256 LOADK                            R5 K81 ["SendApplicationFieldFromAssistant"]
+      257 CALL                             R4 1 1
+      258 CALL                             R4 0 1
+      259 SETTABLEKS                       R4 R3 K82 ["FFlagSendApplicationFieldFromAssistant"]
+      261 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
+      263 LOADK                            R5 K83 ["SkipExternalToolsNoDebugMode"]
+      264 CALL                             R4 1 1
+      265 CALL                             R4 0 1
+      266 SETTABLEKS                       R4 R3 K84 ["FFlagSkipExternalToolsNoDebugMode"]
+      268 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
+      270 LOADK                            R5 K85 ["StudioAssistantCloseTooltip"]
+      271 CALL                             R4 1 1
+      272 CALL                             R4 0 1
+      273 SETTABLEKS                       R4 R3 K86 ["FFlagStudioAssistantCloseTooltip"]
+      275 GETTABLEKS                       R4 R2 K20 ["createGetFFlag"]
+      277 LOADK                            R5 K87 ["StudioDialogManagerSuppression"]
+      278 CALL                             R4 1 1
+      279 CALL                             R4 0 1
+      280 SETTABLEKS                       R4 R3 K88 ["FFlagStudioDialogManagerSuppression"]
+      282 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      284 LOADK                            R5 K90 ["AssistantAvatarAutoSetupIdleTimeoutMs"]
+      285 LOADK                            R6 K91 [300000]
+      286 CALL                             R4 2 1
+      287 CALL                             R4 0 1
+      288 SETTABLEKS                       R4 R3 K92 ["FIntAssistantAvatarAutoSetupIdleTimeoutMs"]
+      290 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      292 LOADK                            R5 K93 ["AssistantAvatarAutoSetupMaxSerializedModelToSendBytes"]
+      293 LOADK                            R6 K94 [25000000]
+      294 CALL                             R4 2 1
+      295 CALL                             R4 0 1
+      296 SETTABLEKS                       R4 R3 K95 ["FIntAssistantAvatarAutoSetupMaxSerializedModelToSendBytes"]
+      298 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      300 LOADK                            R5 K96 ["AssistantCreditMeteringPostCheckoutPollDelaySeconds"]
+      301 LOADN                            R6 30
+      302 CALL                             R4 2 1
+      303 CALL                             R4 0 1
+      304 SETTABLEKS                       R4 R3 K97 ["FIntAssistantCreditMeteringPostCheckoutPollDelaySeconds"]
+      306 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      308 LOADK                            R5 K98 ["AssistantCreditMeteringPostCheckoutPollIntervalSeconds"]
+      309 LOADN                            R6 3
+      310 CALL                             R4 2 1
+      311 CALL                             R4 0 1
+      312 SETTABLEKS                       R4 R3 K99 ["FIntAssistantCreditMeteringPostCheckoutPollIntervalSeconds"]
+      314 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      316 LOADK                            R5 K100 ["AssistantCreditMeteringPostCheckoutPollMaxAttempts"]
+      317 LOADN                            R6 8
+      318 CALL                             R4 2 1
+      319 CALL                             R4 0 1
+      320 SETTABLEKS                       R4 R3 K101 ["FIntAssistantCreditMeteringPostCheckoutPollMaxAttempts"]
+      322 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      324 LOADK                            R5 K102 ["AssistantCreditResetRefreshBufferSeconds"]
+      325 LOADN                            R6 5
+      326 CALL                             R4 2 1
+      327 CALL                             R4 0 1
+      328 SETTABLEKS                       R4 R3 K103 ["FIntAssistantCreditResetRefreshBufferSeconds"]
+      330 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      332 LOADK                            R5 K104 ["AssistantDisconnectDelaySeconds"]
+      333 LOADN                            R6 3
+      334 CALL                             R4 2 1
+      335 CALL                             R4 0 1
+      336 SETTABLEKS                       R4 R3 K105 ["FIntAssistantDisconnectDelaySeconds"]
+      338 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      340 LOADK                            R5 K106 ["AssistantExperimentReadyTimeoutSeconds"]
+      341 LOADN                            R6 2
+      342 CALL                             R4 2 1
+      343 CALL                             R4 0 1
+      344 SETTABLEKS                       R4 R3 K107 ["FIntAssistantExperimentReadyTimeoutSeconds"]
+      346 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      348 LOADK                            R5 K108 ["AssistantLLMNotificationGapRecoverySeconds"]
+      349 LOADN                            R6 20
+      350 CALL                             R4 2 1
+      351 CALL                             R4 0 1
+      352 SETTABLEKS                       R4 R3 K109 ["FIntAssistantLLMNotificationGapRecoverySeconds"]
+      354 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      356 LOADK                            R5 K110 ["AssistantMcpCaptureBufferMinutes"]
+      357 LOADN                            R6 30
+      358 CALL                             R4 2 1
+      359 CALL                             R4 0 1
+      360 SETTABLEKS                       R4 R3 K111 ["FIntAssistantMcpCaptureBufferMinutes"]
+      362 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      364 LOADK                            R5 K112 ["AssistantMcpCaptureIntervalSeconds"]
+      365 LOADN                            R6 5
+      366 CALL                             R4 2 1
+      367 CALL                             R4 0 1
+      368 SETTABLEKS                       R4 R3 K113 ["FIntAssistantMcpCaptureIntervalSeconds"]
+      370 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      372 LOADK                            R5 K114 ["AssistantServerMemoryStaleTimeoutSeconds"]
+      373 LOADN                            R6 10
+      374 CALL                             R4 2 1
+      375 CALL                             R4 0 1
+      376 SETTABLEKS                       R4 R3 K115 ["FIntAssistantServerMemoryStaleTimeoutSeconds"]
+      378 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      380 LOADK                            R5 K116 ["AssistantStudioNameCheckInterval"]
+      381 LOADN                            R6 10
+      382 CALL                             R4 2 1
+      383 CALL                             R4 0 1
+      384 SETTABLEKS                       R4 R3 K117 ["FIntAssistantStudioNameCheckInterval"]
+      386 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      388 LOADK                            R5 K118 ["ConvAIAssistantMaxTokens"]
+      389 LOADN                            R6 16000
+      390 CALL                             R4 2 1
+      391 CALL                             R4 0 1
+      392 SETTABLEKS                       R4 R3 K119 ["FIntConvAIAssistantMaxTokens"]
+      394 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      396 LOADK                            R5 K120 ["MarkdownErrorEventThrottlingHundredthPercent"]
+      397 LOADN                            R6 10000
+      398 CALL                             R4 2 1
+      399 CALL                             R4 0 1
+      400 SETTABLEKS                       R4 R3 K121 ["FIntMarkdownErrorEventThrottlingHundredthPercent"]
+      402 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      404 LOADK                            R5 K122 ["MaterialGenerationServicePollLimit"]
+      405 LOADN                            R6 5
+      406 CALL                             R4 2 1
+      407 CALL                             R4 0 1
+      408 SETTABLEKS                       R4 R3 K123 ["FIntMaterialGenerationServicePollLimit"]
+      410 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      412 LOADK                            R5 K124 ["MaterialGenerationServiceRePollDelaySeconds"]
+      413 LOADN                            R6 10
+      414 CALL                             R4 2 1
+      415 CALL                             R4 0 1
+      416 SETTABLEKS                       R4 R3 K125 ["FIntMaterialGenerationServiceRePollDelaySeconds"]
+      418 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      420 LOADK                            R5 K126 ["MaterialGenerationServiceUploadHttpTimeoutMs"]
+      421 LOADN                            R6 15000
+      422 CALL                             R4 2 1
+      423 CALL                             R4 0 1
+      424 SETTABLEKS                       R4 R3 K127 ["FIntMaterialGenerationServiceUploadHttpTimeoutMs"]
+      426 GETTABLEKS                       R4 R2 K89 ["createGetFInt"]
+      428 LOADK                            R5 K128 ["UserMessageSentEventThrottlingHundredthPercent"]
+      429 LOADN                            R6 10000
+      430 CALL                             R4 2 1
+      431 CALL                             R4 0 1
+      432 SETTABLEKS                       R4 R3 K129 ["FIntUserMessageSentEventThrottlingHundredthPercent"]
+      434 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      436 LOADK                            R5 K131 ["AssistantDisableContextCompactionKey"]
+      437 LOADK                            R6 K132 ["DisableContextCompaction"]
+      438 CALL                             R4 2 1
+      439 CALL                             R4 0 1
+      440 SETTABLEKS                       R4 R3 K133 ["FStringAssistantDisableContextCompactionKey"]
+      442 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      444 LOADK                            R5 K134 ["AssistantDisabledToolsKey"]
+      445 LOADK                            R6 K135 ["disabledTools"]
+      446 CALL                             R4 2 1
+      447 CALL                             R4 0 1
+      448 SETTABLEKS                       R4 R3 K136 ["FStringAssistantDisabledToolsKey"]
+      450 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      452 LOADK                            R5 K137 ["AssistantGroupNameKey"]
+      453 LOADK                            R6 K138 ["GROUP_NAME"]
+      454 CALL                             R4 2 1
+      455 CALL                             R4 0 1
+      456 SETTABLEKS                       R4 R3 K139 ["FStringAssistantGroupNameKey"]
+      458 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      460 LOADK                            R5 K140 ["CubeGenerationGatewayApiKey"]
+      461 LOADK                            R6 K141 [""]
+      462 CALL                             R4 2 1
+      463 CALL                             R4 0 1
+      464 SETTABLEKS                       R4 R3 K142 ["FStringCubeGenerationGatewayApiKey"]
+      466 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      468 LOADK                            R5 K143 ["CubeGenerationGatewayBaseUrlOverride"]
+      469 LOADK                            R6 K141 [""]
+      470 CALL                             R4 2 1
+      471 CALL                             R4 0 1
+      472 SETTABLEKS                       R4 R3 K144 ["FStringCubeGenerationGatewayBaseUrlOverride"]
+      474 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      476 LOADK                            R5 K145 ["CubeGenerationGatewaySceneAdminOptions"]
+      477 LOADK                            R6 K141 [""]
+      478 CALL                             R4 2 1
+      479 CALL                             R4 0 1
+      480 SETTABLEKS                       R4 R3 K146 ["FStringCubeGenerationGatewaySceneAdminOptions"]
+      482 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      484 LOADK                            R5 K147 ["DebugAssistantStudioSystemMessage"]
+      485 LOADK                            R6 K141 [""]
+      486 CALL                             R4 2 1
+      487 CALL                             R4 0 1
+      488 SETTABLEKS                       R4 R3 K148 ["FStringDebugAssistantStudioSystemMessage"]
+      490 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      492 LOADK                            R5 K149 ["DebugAssistantMcpCaptureUrlOverride"]
+      493 LOADK                            R6 K141 [""]
+      494 CALL                             R4 2 1
+      495 CALL                             R4 0 1
+      496 SETTABLEKS                       R4 R3 K150 ["FStringDebugAssistantMcpCaptureUrlOverride"]
+      498 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      500 LOADK                            R5 K151 ["DebugCASBaseUrlOverride"]
+      501 LOADK                            R6 K141 [""]
+      502 CALL                             R4 2 1
+      503 CALL                             R4 0 1
+      504 SETTABLEKS                       R4 R3 K152 ["FStringDebugCASBaseUrlOverride"]
+      506 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      508 LOADK                            R5 K153 ["DebugLogAssistantUILogLevel"]
+      509 LOADK                            R6 K154 ["Debug"]
+      510 CALL                             R4 2 1
+      511 CALL                             R4 0 1
+      512 SETTABLEKS                       R4 R3 K155 ["FStringDebugLogAssistantUILogLevel"]
+      514 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      516 LOADK                            R5 K156 ["DebugRemoteACPExperimentSpecVersion"]
+      517 LOADK                            R6 K141 [""]
       518 CALL                             R4 2 1
-      519 RETURN                           R4 1
+      519 CALL                             R4 0 1
+      520 SETTABLEKS                       R4 R3 K157 ["FStringDebugRemoteACPExperimentSpecVersion"]
+      522 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      524 LOADK                            R5 K158 ["DebugRemoteACPPlaceId"]
+      525 LOADK                            R6 K141 [""]
+      526 CALL                             R4 2 1
+      527 CALL                             R4 0 1
+      528 SETTABLEKS                       R4 R3 K159 ["FStringDebugRemoteACPPlaceId"]
+      530 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      532 LOADK                            R5 K160 ["DebugRemoteACPUniverseId"]
+      533 LOADK                            R6 K141 [""]
+      534 CALL                             R4 2 1
+      535 CALL                             R4 0 1
+      536 SETTABLEKS                       R4 R3 K161 ["FStringDebugRemoteACPUniverseId"]
+      538 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      540 LOADK                            R5 K162 ["MCPAssistantThinkingMode"]
+      541 LOADK                            R6 K141 [""]
+      542 CALL                             R4 2 1
+      543 CALL                             R4 0 1
+      544 SETTABLEKS                       R4 R3 K163 ["FStringMCPAssistantThinkingMode"]
+      546 GETTABLEKS                       R4 R2 K130 ["createGetFString"]
+      548 LOADK                            R5 K164 ["NewAssistantExperimentLayer"]
+      549 LOADK                            R6 K165 ["Creator.Assistant.MCPAssistant.CreatorId"]
+      550 CALL                             R4 2 1
+      551 CALL                             R4 0 1
+      552 SETTABLEKS                       R4 R3 K166 ["FStringNewAssistantExperimentLayer"]
+      554 DUPTABLE                         R6 K168 [{"__index", "__newindex"}]
+      555 GETTABLEKS                       R7 R1 K169 ["Flags"]
+      557 SETTABLEKS                       R7 R6 K167 ["__index"]
+      559 GETTABLEKS                       R7 R1 K169 ["Flags"]
+      561 SETTABLEKS                       R7 R6 K10 ["__newindex"]
+      563 FASTCALL2                        SETMETATABLE R3 R6 ; [+4]
+      565 MOVE                             R5 R3
+      566 GETIMPORT                        R4 K14 [setmetatable]
+      568 CALL                             R4 2 1
+      569 RETURN                           R4 1

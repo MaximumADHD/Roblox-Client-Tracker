@@ -83,26 +83,42 @@ MAIN:
        14 GETTABLEKS                       R2 R1 K8 ["Gen3dTypes"]
        16 GETTABLEKS                       R2 R2 K9 ["Enums"]
        18 GETTABLEKS                       R2 R2 K10 ["PreviewState"]
-       20 DUPTABLE                         R3 K23 [{["SetPrompt"] = "setPrompt", ["SetOptions"] = "setOptions", ["GenerateReferences"] = "generateReferences", ["SelectReference"] = "selectReference", ["Generate"] = "generate", ["Cancel"] = "cancel"}]
-       21 GETIMPORT                        R4 K26 [table.freeze]
-       23 DUPTABLE                         R5 K31 [{["output"] = "meshAndTexture", ["parts"] = "auto"}]
-       24 CALL                             R4 1 1
-       25 DUPCLOSURE                       R5 K32 [PROTO_0]
-       26 CAPTURE                          VAL R2
-       27 NEWTABLE                         R6 2 0
-       29 DUPCLOSURE                       R7 K33 [PROTO_1]
-       30 SETTABLEKS                       R7 R6 K34 ["publish"]
-       32 DUPCLOSURE                       R7 K35 [PROTO_3]
-       33 SETTABLEKS                       R7 R6 K36 ["onIntent"]
-       35 NEWTABLE                         R7 2 0
-       37 DUPCLOSURE                       R8 K37 [PROTO_5]
-       38 SETTABLEKS                       R8 R7 K38 ["subscribe"]
-       40 DUPCLOSURE                       R8 K39 [PROTO_6]
-       41 SETTABLEKS                       R8 R7 K40 ["sendIntent"]
-       43 DUPTABLE                         R8 K48 [{["Model"], ["View"], ["Intents"], ["DEFAULT_OPTIONS"], ["isInProgress"], ["REFERENCE_COUNT"] = 3}]
-       44 SETTABLEKS                       R6 R8 K41 ["Model"]
-       46 SETTABLEKS                       R7 R8 K42 ["View"]
-       48 SETTABLEKS                       R3 R8 K43 ["Intents"]
-       50 SETTABLEKS                       R4 R8 K44 ["DEFAULT_OPTIONS"]
-       52 SETTABLEKS                       R5 R8 K45 ["isInProgress"]
-       54 RETURN                           R8 1
+       20 DUPTABLE                         R3 K29 [{["SetPrompt"] = "setPrompt", ["AddPromptImage"] = "addPromptImage", ["RemovePromptImage"] = "removePromptImage", ["SetOptions"] = "setOptions", ["GenerateReferences"] = "generateReferences", ["SelectReference"] = "selectReference", ["Generate"] = "generate", ["Cancel"] = "cancel", ["Close"] = "close"}]
+       21 DUPTABLE                         R4 K32 [{["type"] = "auto"}]
+       22 GETIMPORT                        R5 K35 [table.freeze]
+       24 DUPTABLE                         R6 K39 [{["imageIds"], ["isLoading"] = False}]
+       25 GETIMPORT                        R7 K35 [table.freeze]
+       27 NEWTABLE                         R8 0 0
+       29 CALL                             R7 1 1
+       30 SETTABLEKS                       R7 R6 K36 ["imageIds"]
+       32 CALL                             R5 1 1
+       33 GETIMPORT                        R6 K35 [table.freeze]
+       35 DUPTABLE                         R7 K44 [{["output"] = "meshAndTexture", ["parts"], ["maxTriangles"]}]
+       36 GETIMPORT                        R8 K35 [table.freeze]
+       38 MOVE                             R9 R4
+       39 CALL                             R8 1 1
+       40 SETTABLEKS                       R8 R7 K42 ["parts"]
+       42 GETTABLEKS                       R8 R1 K45 ["MeshGenConstants"]
+       44 GETTABLEKS                       R8 R8 K46 ["DEFAULT_MAX_TRIANGLES"]
+       46 SETTABLEKS                       R8 R7 K43 ["maxTriangles"]
+       48 CALL                             R6 1 1
+       49 DUPCLOSURE                       R7 K47 [PROTO_0]
+       50 CAPTURE                          VAL R2
+       51 NEWTABLE                         R8 2 0
+       53 DUPCLOSURE                       R9 K48 [PROTO_1]
+       54 SETTABLEKS                       R9 R8 K49 ["publish"]
+       56 DUPCLOSURE                       R9 K50 [PROTO_3]
+       57 SETTABLEKS                       R9 R8 K51 ["onIntent"]
+       59 NEWTABLE                         R9 2 0
+       61 DUPCLOSURE                       R10 K52 [PROTO_5]
+       62 SETTABLEKS                       R10 R9 K53 ["subscribe"]
+       64 DUPCLOSURE                       R10 K54 [PROTO_6]
+       65 SETTABLEKS                       R10 R9 K55 ["sendIntent"]
+       67 DUPTABLE                         R10 K66 [{["Model"], ["View"], ["Intents"], ["DEFAULT_OPTIONS"], ["NO_PROMPT_IMAGES"], ["MAX_PROMPT_IMAGES"] = 4, ["isInProgress"], ["REFERENCE_COUNT"] = 3}]
+       68 SETTABLEKS                       R8 R10 K56 ["Model"]
+       70 SETTABLEKS                       R9 R10 K57 ["View"]
+       72 SETTABLEKS                       R3 R10 K58 ["Intents"]
+       74 SETTABLEKS                       R6 R10 K59 ["DEFAULT_OPTIONS"]
+       76 SETTABLEKS                       R5 R10 K60 ["NO_PROMPT_IMAGES"]
+       78 SETTABLEKS                       R7 R10 K63 ["isInProgress"]
+       80 RETURN                           R10 1

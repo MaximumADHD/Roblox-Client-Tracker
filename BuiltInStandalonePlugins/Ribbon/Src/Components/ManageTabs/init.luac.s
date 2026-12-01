@@ -117,140 +117,132 @@ PROTO_7:
        24 GETUPVAL                         R6 6
        25 LOADNIL                          R7
        26 CALL                             R6 1 1
-       27 GETUPVAL                         R8 7
-       28 JUMPIFNOT                        R8 ; [+12]
-       29 GETUPVAL                         R7 8
-       30 NEWCLOSURE                       R8 P0
-       31 CAPTURE                          UPVAL U9
-       32 CAPTURE                          UPVAL U10
-       33 CAPTURE                          VAL R2
-       34 NEWTABLE                         R9 0 1
-       36 MOVE                             R10 R2
-       37 SETLIST                          R9 R10 1 [1]
-       39 CALL                             R7 2 1
-       40 JUMP                             ; [+1]
-       41 LOADNIL                          R7
-       42 GETUPVAL                         R9 7
-       43 JUMPIFNOT                        R9 ; [+12]
-       44 GETUPVAL                         R8 8
-       45 NEWCLOSURE                       R9 P1
-       46 CAPTURE                          UPVAL U9
-       47 CAPTURE                          UPVAL U10
-       48 CAPTURE                          VAL R2
-       49 NEWTABLE                         R10 0 1
-       51 MOVE                             R11 R2
-       52 SETLIST                          R10 R11 1 [1]
-       54 CALL                             R8 2 1
-       55 JUMP                             ; [+1]
-       56 LOADNIL                          R8
-       57 GETUPVAL                         R9 11
-       58 DUPTABLE                         R10 K12 [{["Intent"] = "Destructive", ["Title"], ["ToolDialog"] = True, ["Modal"] = True, ["Heading"], ["ActionPrimary"], ["ActionSecondary"], ["MigrateToStudioFoundation"]}]
-       59 LOADK                            R13 K13 ["Plugin"]
-       60 LOADK                            R14 K14 ["ResetTabs_Title"]
-       61 NAMECALL                         R11 R3 K15 ["getText"]
-       63 CALL                             R11 3 1
-       64 SETTABLEKS                       R11 R10 K4 ["Title"]
-       66 LOADK                            R13 K13 ["Plugin"]
-       67 LOADK                            R14 K16 ["ResetTabs_Text"]
-       68 NAMECALL                         R11 R3 K15 ["getText"]
-       70 CALL                             R11 3 1
-       71 SETTABLEKS                       R11 R10 K8 ["Heading"]
-       73 GETUPVAL                         R11 12
-       74 GETUPVAL                         R12 13
-       75 GETTABLEKS                       R12 R12 K17 ["OK"]
-       77 DUPTABLE                         R13 K19 [{"OnActivated"}]
-       78 GETTABLEKS                       R14 R0 K20 ["ResetAllTabs"]
-       80 SETTABLEKS                       R14 R13 K18 ["OnActivated"]
-       82 CALL                             R11 2 1
-       83 SETTABLEKS                       R11 R10 K9 ["ActionPrimary"]
-       85 GETUPVAL                         R11 13
-       86 GETTABLEKS                       R11 R11 K21 ["CANCEL"]
-       88 SETTABLEKS                       R11 R10 K10 ["ActionSecondary"]
-       90 SETTABLEKS                       R7 R10 K11 ["MigrateToStudioFoundation"]
-       92 CALL                             R9 1 1
-       93 GETUPVAL                         R10 6
-       94 LOADNIL                          R11
-       95 CALL                             R10 1 1
-       96 GETUPVAL                         R11 14
-       97 NEWCLOSURE                       R12 P2
-       98 CAPTURE                          VAL R10
-       99 CAPTURE                          VAL R0
-      100 NEWTABLE                         R13 0 1
-      102 GETTABLEKS                       R14 R0 K22 ["DeleteTab"]
-      104 SETLIST                          R13 R14 1 [1]
-      106 CALL                             R11 2 1
-      107 GETUPVAL                         R12 11
-      108 DUPTABLE                         R13 K12 [{["Intent"] = "Destructive", ["Title"], ["ToolDialog"] = True, ["Modal"] = True, ["Heading"], ["ActionPrimary"], ["ActionSecondary"], ["MigrateToStudioFoundation"]}]
-      109 LOADK                            R16 K13 ["Plugin"]
-      110 LOADK                            R17 K23 ["DeleteTab_Title"]
-      111 NAMECALL                         R14 R3 K15 ["getText"]
-      113 CALL                             R14 3 1
-      114 SETTABLEKS                       R14 R13 K4 ["Title"]
-      116 LOADK                            R16 K13 ["Plugin"]
-      117 LOADK                            R17 K24 ["DeleteTab_Text"]
-      118 NAMECALL                         R14 R3 K15 ["getText"]
-      120 CALL                             R14 3 1
-      121 SETTABLEKS                       R14 R13 K8 ["Heading"]
-      123 GETUPVAL                         R14 12
-      124 GETUPVAL                         R15 13
-      125 GETTABLEKS                       R15 R15 K17 ["OK"]
-      127 DUPTABLE                         R16 K19 [{"OnActivated"}]
-      128 SETTABLEKS                       R11 R16 K18 ["OnActivated"]
-      130 CALL                             R14 2 1
-      131 SETTABLEKS                       R14 R13 K9 ["ActionPrimary"]
-      133 GETUPVAL                         R14 13
-      134 GETTABLEKS                       R14 R14 K21 ["CANCEL"]
-      136 SETTABLEKS                       R14 R13 K10 ["ActionSecondary"]
-      138 SETTABLEKS                       R8 R13 K11 ["MigrateToStudioFoundation"]
-      140 CALL                             R12 1 1
-      141 NEWCLOSURE                       R13 P3
-      142 CAPTURE                          VAL R10
-      143 CAPTURE                          VAL R12
-      144 GETUPVAL                         R14 15
-      145 NEWCLOSURE                       R15 P4
-      146 CAPTURE                          VAL R6
-      147 CAPTURE                          VAL R5
-      148 CAPTURE                          UPVAL U16
-      149 CAPTURE                          VAL R3
-      150 CAPTURE                          VAL R2
-      151 CAPTURE                          VAL R9
-      152 CAPTURE                          UPVAL U17
-      153 NEWTABLE                         R16 0 1
-      155 MOVE                             R17 R9
-      156 SETLIST                          R16 R17 1 [1]
-      158 CALL                             R14 2 0
-      159 JUMPIFNOT                        R4 ; [+39]
-      160 GETTABLEKS                       R15 R6 K25 ["current"]
-      162 JUMPIFNOT                        R15 ; [+36]
-      163 GETUPVAL                         R14 18
-      164 GETTABLEKS                       R14 R14 K26 ["createPortal"]
-      166 GETUPVAL                         R15 19
-      167 LOADK                            R16 K27 ["Frame"]
-      168 NEWTABLE                         R17 1 0
-      170 GETUPVAL                         R18 20
-      171 GETTABLEKS                       R18 R18 K28 ["Tag"]
-      173 LOADK                            R19 K29 ["Role-Surface X-Fit"]
-      174 SETTABLE                         R19 R17 R18
-      175 DUPTABLE                         R18 K32 [{"View", "StyleLink"}]
-      176 GETUPVAL                         R19 19
-      177 GETUPVAL                         R20 21
-      178 DUPTABLE                         R21 K34 [{"ResetTabs", "DeleteTab"}]
-      179 SETTABLEKS                       R9 R21 K33 ["ResetTabs"]
-      181 SETTABLEKS                       R13 R21 K22 ["DeleteTab"]
+       27 GETUPVAL                         R7 7
+       28 NEWCLOSURE                       R8 P0
+       29 CAPTURE                          UPVAL U8
+       30 CAPTURE                          UPVAL U9
+       31 CAPTURE                          VAL R2
+       32 NEWTABLE                         R9 0 1
+       34 MOVE                             R10 R2
+       35 SETLIST                          R9 R10 1 [1]
+       37 CALL                             R7 2 1
+       38 GETUPVAL                         R8 7
+       39 NEWCLOSURE                       R9 P1
+       40 CAPTURE                          UPVAL U8
+       41 CAPTURE                          UPVAL U9
+       42 CAPTURE                          VAL R2
+       43 NEWTABLE                         R10 0 1
+       45 MOVE                             R11 R2
+       46 SETLIST                          R10 R11 1 [1]
+       48 CALL                             R8 2 1
+       49 GETUPVAL                         R9 10
+       50 DUPTABLE                         R10 K12 [{["Intent"] = "Destructive", ["Title"], ["ToolDialog"] = True, ["Modal"] = True, ["Heading"], ["ActionPrimary"], ["ActionSecondary"], ["MigrateToStudioFoundation"]}]
+       51 LOADK                            R13 K13 ["Plugin"]
+       52 LOADK                            R14 K14 ["ResetTabs_Title"]
+       53 NAMECALL                         R11 R3 K15 ["getText"]
+       55 CALL                             R11 3 1
+       56 SETTABLEKS                       R11 R10 K4 ["Title"]
+       58 LOADK                            R13 K13 ["Plugin"]
+       59 LOADK                            R14 K16 ["ResetTabs_Text"]
+       60 NAMECALL                         R11 R3 K15 ["getText"]
+       62 CALL                             R11 3 1
+       63 SETTABLEKS                       R11 R10 K8 ["Heading"]
+       65 GETUPVAL                         R11 11
+       66 GETUPVAL                         R12 12
+       67 GETTABLEKS                       R12 R12 K17 ["OK"]
+       69 DUPTABLE                         R13 K19 [{"OnActivated"}]
+       70 GETTABLEKS                       R14 R0 K20 ["ResetAllTabs"]
+       72 SETTABLEKS                       R14 R13 K18 ["OnActivated"]
+       74 CALL                             R11 2 1
+       75 SETTABLEKS                       R11 R10 K9 ["ActionPrimary"]
+       77 GETUPVAL                         R11 12
+       78 GETTABLEKS                       R11 R11 K21 ["CANCEL"]
+       80 SETTABLEKS                       R11 R10 K10 ["ActionSecondary"]
+       82 SETTABLEKS                       R7 R10 K11 ["MigrateToStudioFoundation"]
+       84 CALL                             R9 1 1
+       85 GETUPVAL                         R10 6
+       86 LOADNIL                          R11
+       87 CALL                             R10 1 1
+       88 GETUPVAL                         R11 13
+       89 NEWCLOSURE                       R12 P2
+       90 CAPTURE                          VAL R10
+       91 CAPTURE                          VAL R0
+       92 NEWTABLE                         R13 0 1
+       94 GETTABLEKS                       R14 R0 K22 ["DeleteTab"]
+       96 SETLIST                          R13 R14 1 [1]
+       98 CALL                             R11 2 1
+       99 GETUPVAL                         R12 10
+      100 DUPTABLE                         R13 K12 [{["Intent"] = "Destructive", ["Title"], ["ToolDialog"] = True, ["Modal"] = True, ["Heading"], ["ActionPrimary"], ["ActionSecondary"], ["MigrateToStudioFoundation"]}]
+      101 LOADK                            R16 K13 ["Plugin"]
+      102 LOADK                            R17 K23 ["DeleteTab_Title"]
+      103 NAMECALL                         R14 R3 K15 ["getText"]
+      105 CALL                             R14 3 1
+      106 SETTABLEKS                       R14 R13 K4 ["Title"]
+      108 LOADK                            R16 K13 ["Plugin"]
+      109 LOADK                            R17 K24 ["DeleteTab_Text"]
+      110 NAMECALL                         R14 R3 K15 ["getText"]
+      112 CALL                             R14 3 1
+      113 SETTABLEKS                       R14 R13 K8 ["Heading"]
+      115 GETUPVAL                         R14 11
+      116 GETUPVAL                         R15 12
+      117 GETTABLEKS                       R15 R15 K17 ["OK"]
+      119 DUPTABLE                         R16 K19 [{"OnActivated"}]
+      120 SETTABLEKS                       R11 R16 K18 ["OnActivated"]
+      122 CALL                             R14 2 1
+      123 SETTABLEKS                       R14 R13 K9 ["ActionPrimary"]
+      125 GETUPVAL                         R14 12
+      126 GETTABLEKS                       R14 R14 K21 ["CANCEL"]
+      128 SETTABLEKS                       R14 R13 K10 ["ActionSecondary"]
+      130 SETTABLEKS                       R8 R13 K11 ["MigrateToStudioFoundation"]
+      132 CALL                             R12 1 1
+      133 NEWCLOSURE                       R13 P3
+      134 CAPTURE                          VAL R10
+      135 CAPTURE                          VAL R12
+      136 GETUPVAL                         R14 14
+      137 NEWCLOSURE                       R15 P4
+      138 CAPTURE                          VAL R6
+      139 CAPTURE                          VAL R5
+      140 CAPTURE                          UPVAL U15
+      141 CAPTURE                          VAL R3
+      142 CAPTURE                          VAL R2
+      143 CAPTURE                          VAL R9
+      144 CAPTURE                          UPVAL U16
+      145 NEWTABLE                         R16 0 1
+      147 MOVE                             R17 R9
+      148 SETLIST                          R16 R17 1 [1]
+      150 CALL                             R14 2 0
+      151 JUMPIFNOT                        R4 ; [+39]
+      152 GETTABLEKS                       R15 R6 K25 ["current"]
+      154 JUMPIFNOT                        R15 ; [+36]
+      155 GETUPVAL                         R14 17
+      156 GETTABLEKS                       R14 R14 K26 ["createPortal"]
+      158 GETUPVAL                         R15 18
+      159 LOADK                            R16 K27 ["Frame"]
+      160 NEWTABLE                         R17 1 0
+      162 GETUPVAL                         R18 19
+      163 GETTABLEKS                       R18 R18 K28 ["Tag"]
+      165 LOADK                            R19 K29 ["Role-Surface X-Fit"]
+      166 SETTABLE                         R19 R17 R18
+      167 DUPTABLE                         R18 K32 [{"View", "StyleLink"}]
+      168 GETUPVAL                         R19 18
+      169 GETUPVAL                         R20 20
+      170 DUPTABLE                         R21 K34 [{"ResetTabs", "DeleteTab"}]
+      171 SETTABLEKS                       R9 R21 K33 ["ResetTabs"]
+      173 SETTABLEKS                       R13 R21 K22 ["DeleteTab"]
+      175 CALL                             R19 2 1
+      176 SETTABLEKS                       R19 R18 K30 ["View"]
+      178 GETUPVAL                         R19 18
+      179 LOADK                            R20 K31 ["StyleLink"]
+      180 DUPTABLE                         R21 K36 [{"StyleSheet"}]
+      181 SETTABLEKS                       R1 R21 K35 ["StyleSheet"]
       183 CALL                             R19 2 1
-      184 SETTABLEKS                       R19 R18 K30 ["View"]
-      186 GETUPVAL                         R19 19
-      187 LOADK                            R20 K31 ["StyleLink"]
-      188 DUPTABLE                         R21 K36 [{"StyleSheet"}]
-      189 SETTABLEKS                       R1 R21 K35 ["StyleSheet"]
-      191 CALL                             R19 2 1
-      192 SETTABLEKS                       R19 R18 K31 ["StyleLink"]
-      194 CALL                             R15 3 1
-      195 GETTABLEKS                       R16 R6 K25 ["current"]
-      197 CALL                             R14 2 1
-      198 RETURN                           R14 1
-      199 LOADNIL                          R14
-      200 RETURN                           R14 1
+      184 SETTABLEKS                       R19 R18 K31 ["StyleLink"]
+      186 CALL                             R15 3 1
+      187 GETTABLEKS                       R16 R6 K25 ["current"]
+      189 CALL                             R14 2 1
+      190 RETURN                           R14 1
+      191 LOADNIL                          R14
+      192 RETURN                           R14 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -321,33 +313,26 @@ MAIN:
       118 GETIMPORT                        R27 K1 [script]
       120 GETTABLEKS                       R27 R27 K38 ["ManageTabsView"]
       122 CALL                             R26 1 1
-      123 GETIMPORT                        R27 K5 [require]
-      125 GETTABLEKS                       R28 R0 K16 ["Src"]
-      127 GETTABLEKS                       R28 R28 K39 ["SharedFlags"]
-      129 GETTABLEKS                       R28 R28 K40 ["getFFlagRibbonMigrateUseDialog"]
-      131 CALL                             R27 1 1
-      132 CALL                             R27 0 1
-      133 DUPCLOSURE                       R28 K41 [PROTO_7]
-      134 CAPTURE                          VAL R5
-      135 CAPTURE                          VAL R10
-      136 CAPTURE                          VAL R20
-      137 CAPTURE                          VAL R21
-      138 CAPTURE                          VAL R22
-      139 CAPTURE                          VAL R9
-      140 CAPTURE                          VAL R8
-      141 CAPTURE                          VAL R27
-      142 CAPTURE                          VAL R7
-      143 CAPTURE                          VAL R15
-      144 CAPTURE                          VAL R16
-      145 CAPTURE                          VAL R17
-      146 CAPTURE                          VAL R12
-      147 CAPTURE                          VAL R18
-      148 CAPTURE                          VAL R4
-      149 CAPTURE                          VAL R6
-      150 CAPTURE                          VAL R24
-      151 CAPTURE                          VAL R25
-      152 CAPTURE                          VAL R2
-      153 CAPTURE                          VAL R3
-      154 CAPTURE                          VAL R1
-      155 CAPTURE                          VAL R26
-      156 RETURN                           R28 1
+      123 DUPCLOSURE                       R27 K39 [PROTO_7]
+      124 CAPTURE                          VAL R5
+      125 CAPTURE                          VAL R10
+      126 CAPTURE                          VAL R20
+      127 CAPTURE                          VAL R21
+      128 CAPTURE                          VAL R22
+      129 CAPTURE                          VAL R9
+      130 CAPTURE                          VAL R8
+      131 CAPTURE                          VAL R7
+      132 CAPTURE                          VAL R15
+      133 CAPTURE                          VAL R16
+      134 CAPTURE                          VAL R17
+      135 CAPTURE                          VAL R12
+      136 CAPTURE                          VAL R18
+      137 CAPTURE                          VAL R4
+      138 CAPTURE                          VAL R6
+      139 CAPTURE                          VAL R24
+      140 CAPTURE                          VAL R25
+      141 CAPTURE                          VAL R2
+      142 CAPTURE                          VAL R3
+      143 CAPTURE                          VAL R1
+      144 CAPTURE                          VAL R26
+      145 RETURN                           R27 1

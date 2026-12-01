@@ -224,6 +224,96 @@ PROTO_11:
         5 RETURN                           R3 1
 
 PROTO_12:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["get"]
+        3 CALL                             R0 0 1
+        4 GETTABLEKS                       R0 R0 K1 ["getUserSettingsAsync"]
+        6 GETUPVAL                         R1 1
+        7 GETTABLEKS                       R1 R1 K2 ["Constants"]
+        9 GETTABLEKS                       R1 R1 K3 ["AGENT_SPEC_VERSION_KEY"]
+       11 CALL                             R0 1 -1
+       12 RETURN                           R0 -1
+
+PROTO_13:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["FFlagDebugAssistantAgentSpecPicker"]
+        3 JUMPIFNOT                        R0 ; [+18]
+        4 DUPCLOSURE                       R1 K1 [PROTO_12]
+        5 CAPTURE                          UPVAL U1
+        6 CAPTURE                          UPVAL U2
+        7 FASTPCALL                        pcall 1 ; [+2]
+        8 GETIMPORT                        R0 K3 [pcall]
+       10 CALL                             R0 1 2
+       11 JUMPIFNOT                        R0 ; [+10]
+       12 FASTCALL1                        TYPEOF R1 ; [+3]
+       13 MOVE                             R3 R1
+       14 GETIMPORT                        R2 K5 [typeof]
+       16 CALL                             R2 1 1
+       17 JUMPIFNOTEQKS                    R2 K6 ["string"] ; [+4]
+       19 JUMPIFEQKS                       R1 K7 [""] ; [+2]
+       21 RETURN                           R1 1
+       22 GETUPVAL                         R0 0
+       23 GETTABLEKS                       R0 R0 K8 ["FStringDebugRemoteACPExperimentSpecVersion"]
+       25 FASTCALL1                        TYPEOF R0 ; [+3]
+       26 MOVE                             R2 R0
+       27 GETIMPORT                        R1 K5 [typeof]
+       29 CALL                             R1 1 1
+       30 JUMPIFNOTEQKS                    R1 K6 ["string"] ; [+3]
+       32 JUMPIFNOTEQKS                    R0 K7 [""] ; [+3]
+       34 LOADNIL                          R1
+       35 RETURN                           R1 1
+       36 RETURN                           R0 1
+
+PROTO_14:
+        0 GETUPVAL                         R0 0
+        1 CALL                             R0 0 1
+        2 JUMPIFNOTEQKNIL                  R0 ; [+3]
+        4 LOADNIL                          R1
+        5 RETURN                           R1 1
+        6 DUPTABLE                         R1 K4 [{[1] = "studio", ["specVersion"], ["clientToolConfig"]}]
+        7 SETTABLEKS                       R0 R1 K2 ["specVersion"]
+        9 DUPTABLE                         R2 K8 [{["mode"] = "exclude", ["tools"]}]
+       10 NEWTABLE                         R3 0 0
+       12 SETTABLEKS                       R3 R2 K7 ["tools"]
+       14 SETTABLEKS                       R2 R1 K3 ["clientToolConfig"]
+       16 RETURN                           R1 1
+
+PROTO_15:
+        0 JUMPIFNOT                        R1 ; [+22]
+        1 LOADK                            R2 K0 ["%* agent spec override=%*/%*"]
+        2 MOVE                             R4 R0
+        3 GETTABLEKS                       R5 R1 K1 ["specName"]
+        5 GETTABLEKS                       R6 R1 K2 ["specVersion"]
+        7 NAMECALL                         R2 R2 K3 ["format"]
+        9 CALL                             R2 4 1
+       10 GETUPVAL                         R3 0
+       11 MOVE                             R4 R2
+       12 CALL                             R3 1 1
+       13 GETUPVAL                         R4 1
+       14 GETTABLEKS                       R4 R4 K4 ["FFlagDebugLogAssistantUI"]
+       16 JUMPIFNOT                        R4 ; [+23]
+       17 GETIMPORT                        R4 K6 [warn]
+       19 MOVE                             R5 R3
+       20 CALL                             R4 1 0
+       21 RETURN                           R0 0
+       22 RETURN                           R0 0
+       23 LOADK                            R2 K7 ["%* agent spec override=none (CAS default)"]
+       24 MOVE                             R4 R0
+       25 NAMECALL                         R2 R2 K3 ["format"]
+       27 CALL                             R2 2 1
+       28 GETUPVAL                         R3 0
+       29 MOVE                             R4 R2
+       30 CALL                             R3 1 1
+       31 GETUPVAL                         R4 1
+       32 GETTABLEKS                       R4 R4 K4 ["FFlagDebugLogAssistantUI"]
+       34 JUMPIFNOT                        R4 ; [+5]
+       35 GETIMPORT                        R4 K6 [warn]
+       37 MOVE                             R5 R3
+       38 CALL                             R4 1 0
+       39 RETURN                           R0 0
+       40 RETURN                           R0 0
+
+PROTO_16:
         0 GETIMPORT                        R2 K2 [table.clone]
         2 MOVE                             R3 R0
         3 CALL                             R2 1 1
@@ -307,88 +397,173 @@ PROTO_12:
       113 SETTABLEKS                       R11 R10 K25 ["createdApp"]
       115 LOADK                            R11 K24 ["studio"]
       116 SETTABLEKS                       R11 R10 K26 ["application"]
-      118 GETUPVAL                         R11 0
-      119 GETTABLEKS                       R11 R11 K27 ["FStringDebugRemoteACPExperimentSpecVersion"]
-      121 FASTCALL1                        TYPEOF R11 ; [+3]
-      122 MOVE                             R13 R11
-      123 GETIMPORT                        R12 K22 [typeof]
-      125 CALL                             R12 1 1
-      126 JUMPIFNOTEQKS                    R12 K28 ["string"] ; [+20]
-      128 JUMPIFEQKS                       R11 K29 [""] ; [+18]
-      130 DUPTABLE                         R12 K31 [{"specVersion"}]
-      131 SETTABLEKS                       R11 R12 K30 ["specVersion"]
-      133 SETTABLEKS                       R12 R10 K32 ["experiment"]
-      135 GETUPVAL                         R12 0
-      136 GETTABLEKS                       R12 R12 K16 ["FFlagDebugLogAssistantUI"]
-      138 JUMPIFNOT                        R12 ; [+8]
-      139 GETIMPORT                        R12 K18 [print]
-      141 LOADK                            R13 K33 ["[Remote ACP] debug experiment specVersion=%*"]
-      142 MOVE                             R15 R11
-      143 NAMECALL                         R13 R13 K15 ["format"]
-      145 CALL                             R13 2 1
-      146 CALL                             R12 1 0
-      147 SETTABLEKS                       R10 R9 K23 ["_roblox"]
-      149 SETTABLEKS                       R9 R2 K20 ["_meta"]
-      151 RETURN                           R2 1
+      118 GETUPVAL                         R11 2
+      119 CALL                             R11 0 1
+      120 JUMPIFNOT                        R11 ; [+21]
+      121 LOADK                            R12 K27 ["session/new agent spec override=%*/%*"]
+      122 GETTABLEKS                       R14 R11 K28 ["specName"]
+      124 GETTABLEKS                       R15 R11 K29 ["specVersion"]
+      126 NAMECALL                         R12 R12 K15 ["format"]
+      128 CALL                             R12 3 1
+      129 GETUPVAL                         R13 3
+      130 MOVE                             R14 R12
+      131 CALL                             R13 1 1
+      132 GETUPVAL                         R14 0
+      133 GETTABLEKS                       R14 R14 K16 ["FFlagDebugLogAssistantUI"]
+      135 JUMPIFNOT                        R14 ; [+18]
+      136 GETIMPORT                        R14 K31 [warn]
+      138 MOVE                             R15 R13
+      139 CALL                             R14 1 0
+      140 JUMP                             ; [+13]
+      141 JUMP                             ; [+12]
+      142 GETUPVAL                         R12 3
+      143 LOADK                            R13 K32 ["session/new agent spec override=none (CAS default)"]
+      144 CALL                             R12 1 1
+      145 GETUPVAL                         R13 0
+      146 GETTABLEKS                       R13 R13 K16 ["FFlagDebugLogAssistantUI"]
+      148 JUMPIFNOT                        R13 ; [+5]
+      149 GETIMPORT                        R13 K31 [warn]
+      151 MOVE                             R14 R12
+      152 CALL                             R13 1 0
+      153 JUMP                             ; [0]
+      154 JUMPIFNOT                        R11 ; [+2]
+      155 SETTABLEKS                       R11 R10 K33 ["experiment"]
+      157 SETTABLEKS                       R10 R9 K23 ["_roblox"]
+      159 SETTABLEKS                       R9 R2 K20 ["_meta"]
+      161 RETURN                           R2 1
 
-PROTO_13:
-        0 GETIMPORT                        R1 K2 [table.clone]
-        2 MOVE                             R2 R0
-        3 CALL                             R1 1 1
-        4 GETTABLEKS                       R4 R1 K3 ["_meta"]
-        6 FASTCALL1                        TYPEOF R4 ; [+2]
-        7 GETIMPORT                        R3 K5 [typeof]
-        9 CALL                             R3 1 1
-       10 JUMPIFNOTEQKS                    R3 K0 ["table"] ; [+7]
-       12 GETIMPORT                        R2 K2 [table.clone]
-       14 GETTABLEKS                       R3 R1 K3 ["_meta"]
-       16 CALL                             R2 1 1
+PROTO_17:
+        0 MOVE                             R2 R0
+        1 FASTPCALL                        pcall 1 ; [+2]
+        2 GETIMPORT                        R1 K1 [pcall]
+        4 CALL                             R1 1 2
+        5 MOVE                             R3 R1
+        6 JUMPIFNOT                        R3 ; [+19]
+        7 LOADB                            R3 0
+        8 JUMPIFEQKNIL                     R2 ; [+17]
+       10 LOADB                            R3 0
+       11 GETTABLEKS                       R4 R2 K2 ["universeId"]
+       13 JUMPIFEQKN                       R4 K3 [0] ; [+12]
+       15 LOADB                            R3 0
+       16 GETTABLEKS                       R4 R2 K4 ["placeId"]
+       18 JUMPIFEQKN                       R4 K3 [0] ; [+7]
+       20 GETTABLEKS                       R4 R2 K5 ["teamCreateEnabled"]
+       22 JUMPIFEQKB                       R4 TRUE ; [+2]
+       24 LOADB                            R3 0 +1
+       25 LOADB                            R3 1
+       26 RETURN                           R3 1
+
+PROTO_18:
+        0 GETIMPORT                        R2 K2 [table.clone]
+        2 MOVE                             R3 R0
+        3 CALL                             R2 1 1
+        4 GETTABLEKS                       R5 R2 K3 ["_meta"]
+        6 FASTCALL1                        TYPEOF R5 ; [+2]
+        7 GETIMPORT                        R4 K5 [typeof]
+        9 CALL                             R4 1 1
+       10 JUMPIFNOTEQKS                    R4 K0 ["table"] ; [+7]
+       12 GETIMPORT                        R3 K2 [table.clone]
+       14 GETTABLEKS                       R4 R2 K3 ["_meta"]
+       16 CALL                             R3 1 1
        17 JUMP                             ; [+2]
-       18 NEWTABLE                         R2 0 0
-       20 GETTABLEKS                       R5 R2 K6 ["_roblox"]
-       22 FASTCALL1                        TYPEOF R5 ; [+2]
-       23 GETIMPORT                        R4 K5 [typeof]
-       25 CALL                             R4 1 1
-       26 JUMPIFNOTEQKS                    R4 K0 ["table"] ; [+7]
-       28 GETIMPORT                        R3 K2 [table.clone]
-       30 GETTABLEKS                       R4 R2 K6 ["_roblox"]
-       32 CALL                             R3 1 1
+       18 NEWTABLE                         R3 0 0
+       20 GETTABLEKS                       R6 R3 K6 ["_roblox"]
+       22 FASTCALL1                        TYPEOF R6 ; [+2]
+       23 GETIMPORT                        R5 K5 [typeof]
+       25 CALL                             R5 1 1
+       26 JUMPIFNOTEQKS                    R5 K0 ["table"] ; [+7]
+       28 GETIMPORT                        R4 K2 [table.clone]
+       30 GETTABLEKS                       R5 R3 K6 ["_roblox"]
+       32 CALL                             R4 1 1
        33 JUMP                             ; [+2]
-       34 NEWTABLE                         R3 0 0
-       36 GETTABLEKS                       R5 R3 K7 ["allowedTools"]
-       38 FASTCALL1                        TYPEOF R5 ; [+2]
-       39 GETIMPORT                        R4 K5 [typeof]
-       41 CALL                             R4 1 1
-       42 JUMPIFNOTEQKS                    R4 K0 ["table"] ; [+31]
-       44 NEWTABLE                         R4 0 0
-       46 GETTABLEKS                       R5 R3 K7 ["allowedTools"]
-       48 LOADNIL                          R6
-       49 LOADNIL                          R7
-       50 FORGPREP                         R5
-       51 FASTCALL1                        TYPEOF R9 ; [+3]
-       52 MOVE                             R11 R9
-       53 GETIMPORT                        R10 K5 [typeof]
-       55 CALL                             R10 1 1
-       56 JUMPIFNOTEQKS                    R10 K8 ["string"] ; [+13]
-       58 DUPTABLE                         R12 K11 [{"name", "inputSchema"}]
-       59 SETTABLEKS                       R9 R12 K9 ["name"]
-       61 DUPTABLE                         R13 K14 [{["type"] = "object"}]
-       62 SETTABLEKS                       R13 R12 K10 ["inputSchema"]
-       64 FASTCALL2                        TABLE_INSERT R4 R12 ; [+4]
-       66 MOVE                             R11 R4
-       67 GETIMPORT                        R10 K16 [table.insert]
-       69 CALL                             R10 2 0
-       70 FORGLOOP                         R5 2 ; [-20]
-       72 SETTABLEKS                       R4 R3 K17 ["localTools"]
-       74 LOADNIL                          R4
-       75 SETTABLEKS                       R4 R3 K7 ["allowedTools"]
-       77 LOADK                            R4 K18 ["studio"]
-       78 SETTABLEKS                       R4 R3 K19 ["application"]
-       80 SETTABLEKS                       R3 R2 K6 ["_roblox"]
-       82 SETTABLEKS                       R2 R1 K3 ["_meta"]
-       84 RETURN                           R1 1
+       34 NEWTABLE                         R4 0 0
+       36 GETTABLEKS                       R6 R4 K7 ["allowedTools"]
+       38 FASTCALL1                        TYPEOF R6 ; [+2]
+       39 GETIMPORT                        R5 K5 [typeof]
+       41 CALL                             R5 1 1
+       42 JUMPIFNOTEQKS                    R5 K0 ["table"] ; [+31]
+       44 NEWTABLE                         R5 0 0
+       46 GETTABLEKS                       R6 R4 K7 ["allowedTools"]
+       48 LOADNIL                          R7
+       49 LOADNIL                          R8
+       50 FORGPREP                         R6
+       51 FASTCALL1                        TYPEOF R10 ; [+3]
+       52 MOVE                             R12 R10
+       53 GETIMPORT                        R11 K5 [typeof]
+       55 CALL                             R11 1 1
+       56 JUMPIFNOTEQKS                    R11 K8 ["string"] ; [+13]
+       58 DUPTABLE                         R13 K11 [{"name", "inputSchema"}]
+       59 SETTABLEKS                       R10 R13 K9 ["name"]
+       61 DUPTABLE                         R14 K14 [{["type"] = "object"}]
+       62 SETTABLEKS                       R14 R13 K10 ["inputSchema"]
+       64 FASTCALL2                        TABLE_INSERT R5 R13 ; [+4]
+       66 MOVE                             R12 R5
+       67 GETIMPORT                        R11 K16 [table.insert]
+       69 CALL                             R11 2 0
+       70 FORGLOOP                         R6 2 ; [-20]
+       72 SETTABLEKS                       R5 R4 K17 ["localTools"]
+       74 LOADNIL                          R5
+       75 SETTABLEKS                       R5 R4 K7 ["allowedTools"]
+       77 LOADK                            R5 K18 ["studio"]
+       78 SETTABLEKS                       R5 R4 K19 ["application"]
+       80 GETUPVAL                         R5 0
+       81 GETTABLEKS                       R5 R5 K20 ["FFlagAssistantAttachTeamCreateFieldForCAS"]
+       83 JUMPIFNOT                        R5 ; [+28]
+       84 MOVE                             R7 R1
+       85 FASTPCALL                        pcall 1 ; [+2]
+       86 GETIMPORT                        R6 K22 [pcall]
+       88 CALL                             R6 1 2
+       89 MOVE                             R5 R6
+       90 JUMPIFNOT                        R5 ; [+19]
+       91 LOADB                            R5 0
+       92 JUMPIFEQKNIL                     R7 ; [+17]
+       94 LOADB                            R5 0
+       95 GETTABLEKS                       R8 R7 K23 ["universeId"]
+       97 JUMPIFEQKN                       R8 K24 [0] ; [+12]
+       99 LOADB                            R5 0
+      100 GETTABLEKS                       R8 R7 K25 ["placeId"]
+      102 JUMPIFEQKN                       R8 K24 [0] ; [+7]
+      104 GETTABLEKS                       R8 R7 K26 ["teamCreateEnabled"]
+      106 JUMPIFEQKB                       R8 TRUE ; [+2]
+      108 LOADB                            R5 0 +1
+      109 LOADB                            R5 1
+      110 SETTABLEKS                       R5 R4 K26 ["teamCreateEnabled"]
+      112 GETUPVAL                         R5 1
+      113 CALL                             R5 0 1
+      114 JUMPIFNOT                        R5 ; [+21]
+      115 LOADK                            R6 K27 ["session/prompt agent spec override=%*/%*"]
+      116 GETTABLEKS                       R8 R5 K28 ["specName"]
+      118 GETTABLEKS                       R9 R5 K29 ["specVersion"]
+      120 NAMECALL                         R6 R6 K30 ["format"]
+      122 CALL                             R6 3 1
+      123 GETUPVAL                         R7 2
+      124 MOVE                             R8 R6
+      125 CALL                             R7 1 1
+      126 GETUPVAL                         R8 0
+      127 GETTABLEKS                       R8 R8 K31 ["FFlagDebugLogAssistantUI"]
+      129 JUMPIFNOT                        R8 ; [+18]
+      130 GETIMPORT                        R8 K33 [warn]
+      132 MOVE                             R9 R7
+      133 CALL                             R8 1 0
+      134 JUMP                             ; [+13]
+      135 JUMP                             ; [+12]
+      136 GETUPVAL                         R6 2
+      137 LOADK                            R7 K34 ["session/prompt agent spec override=none (CAS default)"]
+      138 CALL                             R6 1 1
+      139 GETUPVAL                         R7 0
+      140 GETTABLEKS                       R7 R7 K31 ["FFlagDebugLogAssistantUI"]
+      142 JUMPIFNOT                        R7 ; [+5]
+      143 GETIMPORT                        R7 K33 [warn]
+      145 MOVE                             R8 R6
+      146 CALL                             R7 1 0
+      147 JUMP                             ; [0]
+      148 JUMPIFNOT                        R5 ; [+2]
+      149 SETTABLEKS                       R5 R4 K35 ["experiment"]
+      151 SETTABLEKS                       R4 R3 K6 ["_roblox"]
+      153 SETTABLEKS                       R3 R2 K3 ["_meta"]
+      155 RETURN                           R2 1
 
-PROTO_14:
+PROTO_19:
         0 GETIMPORT                        R1 K2 [table.clone]
         2 MOVE                             R2 R0
         3 CALL                             R1 1 1
@@ -418,7 +593,7 @@ PROTO_14:
        41 SETTABLEKS                       R2 R1 K3 ["_meta"]
        43 RETURN                           R1 1
 
-PROTO_15:
+PROTO_20:
         0 MOVE                             R3 R1
         1 FASTPCALL                        pcall 1 ; [+2]
         2 GETIMPORT                        R2 K1 [pcall]
@@ -483,7 +658,7 @@ PROTO_15:
        82 SETTABLEKS                       R7 R6 K18 ["params"]
        84 RETURN                           R6 1
 
-PROTO_16:
+PROTO_21:
         0 FASTCALL1                        TYPEOF R0 ; [+3]
         1 MOVE                             R3 R0
         2 GETIMPORT                        R2 K1 [typeof]
@@ -520,7 +695,7 @@ PROTO_16:
        51 SETTABLEKS                       R2 R1 K5 ["_meta"]
        53 RETURN                           R1 1
 
-PROTO_17:
+PROTO_22:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["body"]
@@ -528,7 +703,7 @@ PROTO_17:
         6 CALL                             R0 2 -1
         7 RETURN                           R0 -1
 
-PROTO_18:
+PROTO_23:
         0 MOVE                             R4 R0
         1 GETTABLEKS                       R5 R0 K0 ["method"]
         3 JUMPIFNOTEQKS                    R5 K1 ["session/new"] ; [+22]
@@ -546,217 +721,266 @@ PROTO_18:
        21 MOVE                             R7 R2
        22 CALL                             R5 2 1
        23 SETTABLEKS                       R5 R4 K2 ["params"]
-       25 JUMP                             ; [+77]
+       25 JUMP                             ; [+78]
        26 GETTABLEKS                       R5 R0 K0 ["method"]
-       28 JUMPIFNOTEQKS                    R5 K8 ["session/prompt"] ; [+21]
+       28 JUMPIFNOTEQKS                    R5 K8 ["session/prompt"] ; [+22]
        30 GETTABLEKS                       R6 R0 K2 ["params"]
        32 FASTCALL1                        TYPEOF R6 ; [+2]
        33 GETIMPORT                        R5 K4 [typeof]
        35 CALL                             R5 1 1
-       36 JUMPIFNOTEQKS                    R5 K5 ["table"] ; [+13]
+       36 JUMPIFNOTEQKS                    R5 K5 ["table"] ; [+14]
        38 GETIMPORT                        R5 K7 [table.clone]
        40 MOVE                             R6 R0
        41 CALL                             R5 1 1
        42 MOVE                             R4 R5
        43 GETUPVAL                         R5 1
        44 GETTABLEKS                       R6 R0 K2 ["params"]
-       46 CALL                             R5 1 1
-       47 SETTABLEKS                       R5 R4 K2 ["params"]
-       49 JUMP                             ; [+53]
-       50 GETTABLEKS                       R5 R0 K0 ["method"]
-       52 JUMPIFNOTEQKS                    R5 K9 ["_roblox/session/tool_call"] ; [+21]
-       54 GETTABLEKS                       R6 R0 K2 ["params"]
-       56 FASTCALL1                        TYPEOF R6 ; [+2]
-       57 GETIMPORT                        R5 K4 [typeof]
-       59 CALL                             R5 1 1
-       60 JUMPIFNOTEQKS                    R5 K5 ["table"] ; [+13]
-       62 GETIMPORT                        R5 K7 [table.clone]
-       64 MOVE                             R6 R0
-       65 CALL                             R5 1 1
-       66 MOVE                             R4 R5
-       67 GETUPVAL                         R5 2
-       68 GETTABLEKS                       R6 R0 K2 ["params"]
-       70 CALL                             R5 1 1
-       71 SETTABLEKS                       R5 R4 K2 ["params"]
-       73 JUMP                             ; [+29]
-       74 GETTABLEKS                       R5 R0 K0 ["method"]
-       76 JUMPIFNOTEQKS                    R5 K10 ["session/list"] ; [+26]
-       78 GETUPVAL                         R5 3
-       79 MOVE                             R6 R0
-       80 MOVE                             R7 R2
-       81 CALL                             R5 2 1
-       82 JUMPIFNOTEQKNIL                  R5 ; [+19]
-       84 LOADB                            R6 1
-       85 DUPTABLE                         R7 K14 [{"jsonrpc", "id", "result"}]
-       86 GETTABLEKS                       R8 R0 K11 ["jsonrpc"]
-       88 SETTABLEKS                       R8 R7 K11 ["jsonrpc"]
-       90 GETTABLEKS                       R8 R0 K12 ["id"]
-       92 SETTABLEKS                       R8 R7 K12 ["id"]
-       94 DUPTABLE                         R8 K16 [{"sessions"}]
-       95 NEWTABLE                         R9 0 0
-       97 SETTABLEKS                       R9 R8 K15 ["sessions"]
-       99 SETTABLEKS                       R8 R7 K13 ["result"]
-      101 RETURN                           R6 2
-      102 MOVE                             R4 R5
-      103 GETUPVAL                         R5 4
-      104 CALL                             R5 0 1
-      105 JUMPIFNOT                        R5 ; [+29]
-      106 GETTABLEKS                       R6 R0 K0 ["method"]
-      108 FASTCALL1                        TYPEOF R6 ; [+2]
-      109 GETIMPORT                        R5 K4 [typeof]
-      111 CALL                             R5 1 1
-      112 JUMPIFNOTEQKS                    R5 K17 ["string"] ; [+22]
-      114 GETIMPORT                        R5 K7 [table.clone]
-      116 MOVE                             R6 R4
-      117 CALL                             R5 1 1
-      118 MOVE                             R4 R5
-      119 GETUPVAL                         R5 5
-      120 GETTABLEKS                       R8 R4 K2 ["params"]
-      122 FASTCALL1                        TYPEOF R8 ; [+2]
-      123 GETIMPORT                        R7 K4 [typeof]
-      125 CALL                             R7 1 1
-      126 JUMPIFNOTEQKS                    R7 K5 ["table"] ; [+4]
-      128 GETTABLEKS                       R6 R4 K2 ["params"]
-      130 JUMP                             ; [+1]
-      131 LOADNIL                          R6
-      132 CALL                             R5 1 1
-      133 SETTABLEKS                       R5 R4 K2 ["params"]
-      135 GETTABLEKS                       R7 R0 K0 ["method"]
-      137 FASTCALL1                        TYPEOF R7 ; [+2]
-      138 GETIMPORT                        R6 K4 [typeof]
-      140 CALL                             R6 1 1
-      141 JUMPIFNOTEQKS                    R6 K17 ["string"] ; [+4]
-      143 GETTABLEKS                       R5 R0 K0 ["method"]
-      145 JUMP                             ; [+1]
-      146 LOADK                            R5 K18 ["tool_result"]
-      147 LOADK                            R6 K19 ["rpc method=%* endpoint=%*"]
-      148 MOVE                             R8 R5
-      149 MOVE                             R9 R3
-      150 NAMECALL                         R6 R6 K20 ["format"]
-      152 CALL                             R6 3 1
-      153 GETUPVAL                         R7 6
-      154 MOVE                             R8 R6
-      155 CALL                             R7 1 1
-      156 GETUPVAL                         R8 7
-      157 GETTABLEKS                       R8 R8 K21 ["FFlagDebugLogAssistantUI"]
-      159 JUMPIFNOT                        R8 ; [+5]
-      160 GETIMPORT                        R8 K23 [warn]
-      162 MOVE                             R9 R7
-      163 CALL                             R8 1 0
-      164 JUMP                             ; [0]
-      165 MOVE                             R6 R1
-      166 DUPTABLE                         R7 K25 [{"body"}]
-      167 SETTABLEKS                       R4 R7 K24 ["body"]
-      169 CALL                             R6 1 1
-      170 GETTABLEKS                       R7 R6 K26 ["success"]
-      172 JUMPIFNOT                        R7 ; [+4]
-      173 LOADB                            R7 1
-      174 GETTABLEKS                       R8 R6 K27 ["data"]
-      176 RETURN                           R7 2
-      177 GETTABLEKS                       R7 R6 K28 ["errorDetails"]
-      179 GETTABLEKS                       R8 R7 K29 ["kind"]
-      181 JUMPIFNOTEQKS                    R8 K30 ["Validation"] ; [+35]
-      183 GETTABLEKS                       R9 R7 K24 ["body"]
-      185 FASTCALL1                        TYPEOF R9 ; [+2]
-      186 GETIMPORT                        R8 K4 [typeof]
-      188 CALL                             R8 1 1
-      189 JUMPIFNOTEQKS                    R8 K17 ["string"] ; [+5]
-      191 GETTABLEKS                       R8 R7 K24 ["body"]
-      193 JUMPIFNOTEQKS                    R8 K31 [""] ; [+4]
-      195 LOADB                            R8 1
-      196 LOADNIL                          R9
-      197 RETURN                           R8 2
-      198 NEWCLOSURE                       R9 P0
-      199 CAPTURE                          UPVAL U8
-      200 CAPTURE                          VAL R7
-      201 FASTPCALL                        pcall 1 ; [+2]
-      202 GETIMPORT                        R8 K33 [pcall]
-      204 CALL                             R8 1 2
-      205 JUMPIFNOT                        R8 ; [+105]
-      206 FASTCALL1                        TYPEOF R9 ; [+3]
-      207 MOVE                             R11 R9
-      208 GETIMPORT                        R10 K4 [typeof]
-      210 CALL                             R10 1 1
-      211 JUMPIFNOTEQKS                    R10 K5 ["table"] ; [+99]
-      213 LOADB                            R10 1
-      214 MOVE                             R11 R9
-      215 RETURN                           R10 2
-      216 JUMP                             ; [+94]
-      217 GETTABLEKS                       R8 R7 K29 ["kind"]
-      219 JUMPIFNOTEQKS                    R8 K34 ["HttpStatusCode"] ; [+78]
-      221 GETUPVAL                         R8 9
-      222 LOADK                            R9 K35 ["rpc http error method=%* status=%*"]
-      223 MOVE                             R11 R5
-      224 GETTABLEKS                       R13 R7 K36 ["statusCode"]
-      226 FASTCALL1                        TOSTRING R13 ; [+2]
-      227 GETIMPORT                        R12 K38 [tostring]
-      229 CALL                             R12 1 1
-      230 NAMECALL                         R9 R9 K20 ["format"]
-      232 CALL                             R9 3 1
-      233 CALL                             R8 1 0
-      234 LOADK                            R8 K39 ["body=%*"]
-      235 GETTABLEKS                       R11 R7 K24 ["body"]
-      237 FASTCALL1                        TOSTRING R11 ; [+2]
-      238 GETIMPORT                        R10 K38 [tostring]
-      240 CALL                             R10 1 1
-      241 NAMECALL                         R8 R8 K20 ["format"]
-      243 CALL                             R8 2 1
-      244 GETUPVAL                         R9 6
-      245 MOVE                             R10 R8
-      246 CALL                             R9 1 1
-      247 GETUPVAL                         R10 7
-      248 GETTABLEKS                       R10 R10 K21 ["FFlagDebugLogAssistantUI"]
-      250 JUMPIFNOT                        R10 ; [+5]
-      251 GETIMPORT                        R10 K23 [warn]
-      253 MOVE                             R11 R9
-      254 CALL                             R10 1 0
-      255 JUMP                             ; [+12]
-      256 GETUPVAL                         R11 10
-      257 GETTABLEKS                       R11 R11 K40 ["get"]
-      259 FASTPCALL                        pcall 1 ; [+2]
-      260 GETIMPORT                        R10 K33 [pcall]
-      262 CALL                             R10 1 2
-      263 JUMPIFNOT                        R10 ; [+4]
-      264 GETTABLEKS                       R12 R11 K41 ["printToStudioLogAsync"]
-      266 MOVE                             R13 R9
-      267 CALL                             R12 1 0
-      268 GETTABLEKS                       R9 R7 K24 ["body"]
-      270 FASTCALL1                        TYPEOF R9 ; [+2]
-      271 GETIMPORT                        R8 K4 [typeof]
-      273 CALL                             R8 1 1
-      274 JUMPIFNOTEQKS                    R8 K17 ["string"] ; [+36]
-      276 GETUPVAL                         R9 8
-      277 GETTABLEKS                       R9 R9 K42 ["JSONDecode"]
-      279 GETUPVAL                         R10 8
-      280 GETTABLEKS                       R11 R7 K24 ["body"]
-      282 FASTPCALL                        pcall 3 ; [+2]
-      283 GETIMPORT                        R8 K33 [pcall]
-      285 CALL                             R8 3 2
-      286 JUMPIFNOT                        R8 ; [+24]
-      287 FASTCALL1                        TYPEOF R9 ; [+3]
-      288 MOVE                             R11 R9
-      289 GETIMPORT                        R10 K4 [typeof]
-      291 CALL                             R10 1 1
-      292 JUMPIFNOTEQKS                    R10 K5 ["table"] ; [+18]
-      294 LOADB                            R10 0
-      295 MOVE                             R11 R9
-      296 RETURN                           R10 2
-      297 JUMP                             ; [+13]
-      298 GETUPVAL                         R8 9
-      299 LOADK                            R9 K43 ["rpc network error method=%* detail=%*"]
-      300 MOVE                             R11 R5
-      301 GETTABLEKS                       R13 R7 K44 ["networkError"]
-      303 FASTCALL1                        TOSTRING R13 ; [+2]
-      304 GETIMPORT                        R12 K38 [tostring]
-      306 CALL                             R12 1 1
-      307 NAMECALL                         R9 R9 K20 ["format"]
-      309 CALL                             R9 3 1
-      310 CALL                             R8 1 0
-      311 LOADB                            R8 0
-      312 LOADNIL                          R9
-      313 RETURN                           R8 2
+       46 MOVE                             R7 R2
+       47 CALL                             R5 2 1
+       48 SETTABLEKS                       R5 R4 K2 ["params"]
+       50 JUMP                             ; [+53]
+       51 GETTABLEKS                       R5 R0 K0 ["method"]
+       53 JUMPIFNOTEQKS                    R5 K9 ["_roblox/session/tool_call"] ; [+21]
+       55 GETTABLEKS                       R6 R0 K2 ["params"]
+       57 FASTCALL1                        TYPEOF R6 ; [+2]
+       58 GETIMPORT                        R5 K4 [typeof]
+       60 CALL                             R5 1 1
+       61 JUMPIFNOTEQKS                    R5 K5 ["table"] ; [+13]
+       63 GETIMPORT                        R5 K7 [table.clone]
+       65 MOVE                             R6 R0
+       66 CALL                             R5 1 1
+       67 MOVE                             R4 R5
+       68 GETUPVAL                         R5 2
+       69 GETTABLEKS                       R6 R0 K2 ["params"]
+       71 CALL                             R5 1 1
+       72 SETTABLEKS                       R5 R4 K2 ["params"]
+       74 JUMP                             ; [+29]
+       75 GETTABLEKS                       R5 R0 K0 ["method"]
+       77 JUMPIFNOTEQKS                    R5 K10 ["session/list"] ; [+26]
+       79 GETUPVAL                         R5 3
+       80 MOVE                             R6 R0
+       81 MOVE                             R7 R2
+       82 CALL                             R5 2 1
+       83 JUMPIFNOTEQKNIL                  R5 ; [+19]
+       85 LOADB                            R6 1
+       86 DUPTABLE                         R7 K14 [{"jsonrpc", "id", "result"}]
+       87 GETTABLEKS                       R8 R0 K11 ["jsonrpc"]
+       89 SETTABLEKS                       R8 R7 K11 ["jsonrpc"]
+       91 GETTABLEKS                       R8 R0 K12 ["id"]
+       93 SETTABLEKS                       R8 R7 K12 ["id"]
+       95 DUPTABLE                         R8 K16 [{"sessions"}]
+       96 NEWTABLE                         R9 0 0
+       98 SETTABLEKS                       R9 R8 K15 ["sessions"]
+      100 SETTABLEKS                       R8 R7 K13 ["result"]
+      102 RETURN                           R6 2
+      103 MOVE                             R4 R5
+      104 GETUPVAL                         R5 4
+      105 CALL                             R5 0 1
+      106 JUMPIFNOT                        R5 ; [+29]
+      107 GETTABLEKS                       R6 R0 K0 ["method"]
+      109 FASTCALL1                        TYPEOF R6 ; [+2]
+      110 GETIMPORT                        R5 K4 [typeof]
+      112 CALL                             R5 1 1
+      113 JUMPIFNOTEQKS                    R5 K17 ["string"] ; [+22]
+      115 GETIMPORT                        R5 K7 [table.clone]
+      117 MOVE                             R6 R4
+      118 CALL                             R5 1 1
+      119 MOVE                             R4 R5
+      120 GETUPVAL                         R5 5
+      121 GETTABLEKS                       R8 R4 K2 ["params"]
+      123 FASTCALL1                        TYPEOF R8 ; [+2]
+      124 GETIMPORT                        R7 K4 [typeof]
+      126 CALL                             R7 1 1
+      127 JUMPIFNOTEQKS                    R7 K5 ["table"] ; [+4]
+      129 GETTABLEKS                       R6 R4 K2 ["params"]
+      131 JUMP                             ; [+1]
+      132 LOADNIL                          R6
+      133 CALL                             R5 1 1
+      134 SETTABLEKS                       R5 R4 K2 ["params"]
+      136 GETTABLEKS                       R7 R0 K0 ["method"]
+      138 FASTCALL1                        TYPEOF R7 ; [+2]
+      139 GETIMPORT                        R6 K4 [typeof]
+      141 CALL                             R6 1 1
+      142 JUMPIFNOTEQKS                    R6 K17 ["string"] ; [+4]
+      144 GETTABLEKS                       R5 R0 K0 ["method"]
+      146 JUMP                             ; [+1]
+      147 LOADK                            R5 K18 ["tool_result"]
+      148 LOADK                            R6 K19 ["rpc method=%* endpoint=%*"]
+      149 MOVE                             R8 R5
+      150 MOVE                             R9 R3
+      151 NAMECALL                         R6 R6 K20 ["format"]
+      153 CALL                             R6 3 1
+      154 GETUPVAL                         R7 6
+      155 MOVE                             R8 R6
+      156 CALL                             R7 1 1
+      157 GETUPVAL                         R8 7
+      158 GETTABLEKS                       R8 R8 K21 ["FFlagDebugLogAssistantUI"]
+      160 JUMPIFNOT                        R8 ; [+5]
+      161 GETIMPORT                        R8 K23 [warn]
+      163 MOVE                             R9 R7
+      164 CALL                             R8 1 0
+      165 JUMP                             ; [0]
+      166 GETUPVAL                         R6 7
+      167 GETTABLEKS                       R6 R6 K21 ["FFlagDebugLogAssistantUI"]
+      169 JUMPIFNOT                        R6 ; [+63]
+      170 GETTABLEKS                       R6 R0 K0 ["method"]
+      172 JUMPIFNOTEQKS                    R6 K8 ["session/prompt"] ; [+60]
+      174 GETTABLEKS                       R8 R4 K2 ["params"]
+      176 FASTCALL1                        TYPEOF R8 ; [+2]
+      177 GETIMPORT                        R7 K4 [typeof]
+      179 CALL                             R7 1 1
+      180 JUMPIFNOTEQKS                    R7 K5 ["table"] ; [+18]
+      182 GETTABLEKS                       R8 R4 K2 ["params"]
+      184 GETTABLEKS                       R8 R8 K24 ["_meta"]
+      186 FASTCALL1                        TYPEOF R8 ; [+2]
+      187 GETIMPORT                        R7 K4 [typeof]
+      189 CALL                             R7 1 1
+      190 JUMPIFNOTEQKS                    R7 K5 ["table"] ; [+8]
+      192 GETTABLEKS                       R6 R4 K2 ["params"]
+      194 GETTABLEKS                       R6 R6 K24 ["_meta"]
+      196 GETTABLEKS                       R6 R6 K25 ["_roblox"]
+      198 JUMP                             ; [+1]
+      199 LOADNIL                          R6
+      200 GETUPVAL                         R8 8
+      201 GETTABLEKS                       R8 R8 K26 ["JSONEncode"]
+      203 GETUPVAL                         R9 8
+      204 MOVE                             R10 R6
+      205 FASTPCALL                        pcall 3 ; [+2]
+      206 GETIMPORT                        R7 K28 [pcall]
+      208 CALL                             R7 3 2
+      209 LOADK                            R9 K29 ["session/prompt _meta._roblox=%*"]
+      210 JUMPIFNOT                        R7 ; [+2]
+      211 MOVE                             R11 R8
+      212 JUMP                             ; [+5]
+      213 FASTCALL1                        TOSTRING R6 ; [+3]
+      214 MOVE                             R12 R6
+      215 GETIMPORT                        R11 K31 [tostring]
+      217 CALL                             R11 1 1
+      218 NAMECALL                         R9 R9 K20 ["format"]
+      220 CALL                             R9 2 1
+      221 GETUPVAL                         R10 6
+      222 MOVE                             R11 R9
+      223 CALL                             R10 1 1
+      224 GETUPVAL                         R11 7
+      225 GETTABLEKS                       R11 R11 K21 ["FFlagDebugLogAssistantUI"]
+      227 JUMPIFNOT                        R11 ; [+5]
+      228 GETIMPORT                        R11 K23 [warn]
+      230 MOVE                             R12 R10
+      231 CALL                             R11 1 0
+      232 JUMP                             ; [0]
+      233 MOVE                             R6 R1
+      234 DUPTABLE                         R7 K33 [{"body"}]
+      235 SETTABLEKS                       R4 R7 K32 ["body"]
+      237 CALL                             R6 1 1
+      238 GETTABLEKS                       R7 R6 K34 ["success"]
+      240 JUMPIFNOT                        R7 ; [+4]
+      241 LOADB                            R7 1
+      242 GETTABLEKS                       R8 R6 K35 ["data"]
+      244 RETURN                           R7 2
+      245 GETTABLEKS                       R7 R6 K36 ["errorDetails"]
+      247 GETTABLEKS                       R8 R7 K37 ["kind"]
+      249 JUMPIFNOTEQKS                    R8 K38 ["Validation"] ; [+35]
+      251 GETTABLEKS                       R9 R7 K32 ["body"]
+      253 FASTCALL1                        TYPEOF R9 ; [+2]
+      254 GETIMPORT                        R8 K4 [typeof]
+      256 CALL                             R8 1 1
+      257 JUMPIFNOTEQKS                    R8 K17 ["string"] ; [+5]
+      259 GETTABLEKS                       R8 R7 K32 ["body"]
+      261 JUMPIFNOTEQKS                    R8 K39 [""] ; [+4]
+      263 LOADB                            R8 1
+      264 LOADNIL                          R9
+      265 RETURN                           R8 2
+      266 NEWCLOSURE                       R9 P0
+      267 CAPTURE                          UPVAL U8
+      268 CAPTURE                          VAL R7
+      269 FASTPCALL                        pcall 1 ; [+2]
+      270 GETIMPORT                        R8 K28 [pcall]
+      272 CALL                             R8 1 2
+      273 JUMPIFNOT                        R8 ; [+105]
+      274 FASTCALL1                        TYPEOF R9 ; [+3]
+      275 MOVE                             R11 R9
+      276 GETIMPORT                        R10 K4 [typeof]
+      278 CALL                             R10 1 1
+      279 JUMPIFNOTEQKS                    R10 K5 ["table"] ; [+99]
+      281 LOADB                            R10 1
+      282 MOVE                             R11 R9
+      283 RETURN                           R10 2
+      284 JUMP                             ; [+94]
+      285 GETTABLEKS                       R8 R7 K37 ["kind"]
+      287 JUMPIFNOTEQKS                    R8 K40 ["HttpStatusCode"] ; [+78]
+      289 GETUPVAL                         R8 9
+      290 LOADK                            R9 K41 ["rpc http error method=%* status=%*"]
+      291 MOVE                             R11 R5
+      292 GETTABLEKS                       R13 R7 K42 ["statusCode"]
+      294 FASTCALL1                        TOSTRING R13 ; [+2]
+      295 GETIMPORT                        R12 K31 [tostring]
+      297 CALL                             R12 1 1
+      298 NAMECALL                         R9 R9 K20 ["format"]
+      300 CALL                             R9 3 1
+      301 CALL                             R8 1 0
+      302 LOADK                            R8 K43 ["body=%*"]
+      303 GETTABLEKS                       R11 R7 K32 ["body"]
+      305 FASTCALL1                        TOSTRING R11 ; [+2]
+      306 GETIMPORT                        R10 K31 [tostring]
+      308 CALL                             R10 1 1
+      309 NAMECALL                         R8 R8 K20 ["format"]
+      311 CALL                             R8 2 1
+      312 GETUPVAL                         R9 6
+      313 MOVE                             R10 R8
+      314 CALL                             R9 1 1
+      315 GETUPVAL                         R10 7
+      316 GETTABLEKS                       R10 R10 K21 ["FFlagDebugLogAssistantUI"]
+      318 JUMPIFNOT                        R10 ; [+5]
+      319 GETIMPORT                        R10 K23 [warn]
+      321 MOVE                             R11 R9
+      322 CALL                             R10 1 0
+      323 JUMP                             ; [+12]
+      324 GETUPVAL                         R11 10
+      325 GETTABLEKS                       R11 R11 K44 ["get"]
+      327 FASTPCALL                        pcall 1 ; [+2]
+      328 GETIMPORT                        R10 K28 [pcall]
+      330 CALL                             R10 1 2
+      331 JUMPIFNOT                        R10 ; [+4]
+      332 GETTABLEKS                       R12 R11 K45 ["printToStudioLogAsync"]
+      334 MOVE                             R13 R9
+      335 CALL                             R12 1 0
+      336 GETTABLEKS                       R9 R7 K32 ["body"]
+      338 FASTCALL1                        TYPEOF R9 ; [+2]
+      339 GETIMPORT                        R8 K4 [typeof]
+      341 CALL                             R8 1 1
+      342 JUMPIFNOTEQKS                    R8 K17 ["string"] ; [+36]
+      344 GETUPVAL                         R9 8
+      345 GETTABLEKS                       R9 R9 K46 ["JSONDecode"]
+      347 GETUPVAL                         R10 8
+      348 GETTABLEKS                       R11 R7 K32 ["body"]
+      350 FASTPCALL                        pcall 3 ; [+2]
+      351 GETIMPORT                        R8 K28 [pcall]
+      353 CALL                             R8 3 2
+      354 JUMPIFNOT                        R8 ; [+24]
+      355 FASTCALL1                        TYPEOF R9 ; [+3]
+      356 MOVE                             R11 R9
+      357 GETIMPORT                        R10 K4 [typeof]
+      359 CALL                             R10 1 1
+      360 JUMPIFNOTEQKS                    R10 K5 ["table"] ; [+18]
+      362 LOADB                            R10 0
+      363 MOVE                             R11 R9
+      364 RETURN                           R10 2
+      365 JUMP                             ; [+13]
+      366 GETUPVAL                         R8 9
+      367 LOADK                            R9 K47 ["rpc network error method=%* detail=%*"]
+      368 MOVE                             R11 R5
+      369 GETTABLEKS                       R13 R7 K48 ["networkError"]
+      371 FASTCALL1                        TOSTRING R13 ; [+2]
+      372 GETIMPORT                        R12 K31 [tostring]
+      374 CALL                             R12 1 1
+      375 NAMECALL                         R9 R9 K20 ["format"]
+      377 CALL                             R9 3 1
+      378 CALL                             R8 1 0
+      379 LOADB                            R8 0
+      380 LOADNIL                          R9
+      381 RETURN                           R8 2
 
-PROTO_19:
+PROTO_24:
         0 GETTABLEKS                       R1 R0 K0 ["stallTimer"]
         2 JUMPIFNOT                        R1 ; [+7]
         3 LOADNIL                          R2
@@ -766,7 +990,7 @@ PROTO_19:
         9 CALL                             R2 1 0
        10 RETURN                           R0 0
 
-PROTO_20:
+PROTO_25:
         0 LOADNIL                          R1
         1 GETTABLEKS                       R2 R0 K0 ["pending"]
         3 LOADNIL                          R3
@@ -778,7 +1002,7 @@ PROTO_20:
        11 FORGLOOP                         R2 1 ; [-6]
        13 RETURN                           R1 1
 
-PROTO_21:
+PROTO_26:
         0 GETTABLEKS                       R1 R0 K0 ["delivering"]
         2 JUMPIFNOT                        R1 ; [+1]
         3 RETURN                           R0 0
@@ -803,7 +1027,7 @@ PROTO_21:
        30 SETTABLEKS                       R1 R0 K0 ["delivering"]
        32 RETURN                           R0 0
 
-PROTO_22:
+PROTO_27:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 SETTABLEKS                       R1 R0 K0 ["stallTimer"]
@@ -843,7 +1067,7 @@ PROTO_22:
        48 CALL                             R1 2 0
        49 RETURN                           R0 0
 
-PROTO_23:
+PROTO_28:
         0 GETTABLEKS                       R2 R1 K0 ["stallTimer"]
         2 JUMPIFNOTEQKNIL                  R2 ; [+8]
         4 GETIMPORT                        R2 K2 [next]
@@ -862,7 +1086,7 @@ PROTO_23:
        21 SETTABLEKS                       R2 R1 K0 ["stallTimer"]
        23 RETURN                           R0 0
 
-PROTO_24:
+PROTO_29:
         0 GETUPVAL                         R4 0
         1 GETTABLE                         R3 R4 R0
         2 JUMPIFNOTEQKNIL                  R3 ; [+24]
@@ -925,7 +1149,7 @@ PROTO_24:
        83 SETTABLEKS                       R5 R3 K13 ["stallTimer"]
        85 RETURN                           R0 0
 
-PROTO_25:
+PROTO_30:
         0 GETUPVAL                         R3 0
         1 GETTABLE                         R2 R3 R0
         2 JUMPIFNOTEQKNIL                  R2 ; [+24]
@@ -1002,7 +1226,7 @@ PROTO_25:
       102 SETTABLEKS                       R3 R2 K13 ["stallTimer"]
       104 RETURN                           R0 0
 
-PROTO_26:
+PROTO_31:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 LOADNIL                          R2
@@ -1020,10 +1244,10 @@ PROTO_26:
        19 CALL                             R0 1 0
        20 RETURN                           R0 0
 
-PROTO_27:
+PROTO_32:
         0 NEWTABLE                         R1 0 0
-        2 DUPCLOSURE                       R2 K0 [PROTO_19]
-        3 DUPCLOSURE                       R3 K1 [PROTO_20]
+        2 DUPCLOSURE                       R2 K0 [PROTO_24]
+        3 DUPCLOSURE                       R3 K1 [PROTO_25]
         4 NEWCLOSURE                       R4 P2
         5 CAPTURE                          VAL R0
         6 NEWCLOSURE                       R5 P3
@@ -1047,7 +1271,7 @@ PROTO_27:
        26 SETTABLEKS                       R8 R9 K4 ["reset"]
        28 RETURN                           R9 1
 
-PROTO_28:
+PROTO_33:
         0 GETUPVAL                         R1 0
         1 JUMPIFNOT                        R1 ; [+3]
         2 MOVE                             R2 R1
@@ -1055,7 +1279,7 @@ PROTO_28:
         4 CALL                             R2 1 0
         5 RETURN                           R0 0
 
-PROTO_29:
+PROTO_34:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["detail"]
@@ -1063,7 +1287,7 @@ PROTO_29:
         6 CALL                             R0 2 -1
         7 RETURN                           R0 -1
 
-PROTO_30:
+PROTO_35:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["message"]
@@ -1071,7 +1295,7 @@ PROTO_30:
         6 CALL                             R0 2 -1
         7 RETURN                           R0 -1
 
-PROTO_31:
+PROTO_36:
         0 NEWCLOSURE                       R2 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R0
@@ -1152,7 +1376,7 @@ PROTO_31:
       105 CALL                             R7 1 0
       106 RETURN                           R0 0
 
-PROTO_32:
+PROTO_37:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["FFlagDebugLogAssistantUI"]
         3 JUMPIFNOT                        R0 ; [+4]
@@ -1173,7 +1397,7 @@ PROTO_32:
        21 SETUPVAL                         R0 3
        22 RETURN                           R0 0
 
-PROTO_33:
+PROTO_38:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FFlagDebugLogAssistantUI"]
         3 JUMPIFNOT                        R1 ; [+4]
@@ -1201,7 +1425,7 @@ PROTO_33:
        28 CLOSEUPVALS                      R2
        29 RETURN                           R3 1
 
-PROTO_34:
+PROTO_39:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 GETUPVAL                         R3 1
@@ -1288,7 +1512,7 @@ PROTO_34:
       115 CALL                             R7 2 0
       116 RETURN                           R1 2
 
-PROTO_35:
+PROTO_40:
         0 LOADNIL                          R3
         1 GETUPVAL                         R4 0
         2 NEWCLOSURE                       R5 P0
@@ -1312,7 +1536,7 @@ PROTO_35:
        22 CLOSEUPVALS                      R3
        23 RETURN                           R6 1
 
-PROTO_36:
+PROTO_41:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["FStringDebugCASBaseUrlOverride"]
         3 JUMPIFEQKS                       R1 K1 [""] ; [+3]
@@ -1392,36 +1616,36 @@ MAIN:
        17 GETTABLEKS                       R3 R3 K11 ["AssistantUI"]
        19 CALL                             R2 1 1
        20 GETIMPORT                        R3 K9 [require]
-       22 GETTABLEKS                       R4 R0 K10 ["Packages"]
-       24 GETTABLEKS                       R4 R4 K12 ["Framework"]
+       22 GETTABLEKS                       R4 R0 K12 ["Src"]
+       24 GETTABLEKS                       R4 R4 K13 ["Flags"]
        26 CALL                             R3 1 1
        27 GETIMPORT                        R4 K9 [require]
-       29 GETTABLEKS                       R5 R0 K13 ["Src"]
-       31 GETTABLEKS                       R5 R5 K14 ["Util"]
-       33 GETTABLEKS                       R5 R5 K15 ["NotificationManagerStore"]
-       35 CALL                             R4 1 1
-       36 GETIMPORT                        R5 K9 [require]
-       38 GETTABLEKS                       R6 R0 K10 ["Packages"]
-       40 GETTABLEKS                       R6 R6 K16 ["OpenApiCreatorAgentsService"]
+       29 GETTABLEKS                       R5 R0 K10 ["Packages"]
+       31 GETTABLEKS                       R5 R5 K14 ["Framework"]
+       33 CALL                             R4 1 1
+       34 GETIMPORT                        R5 K9 [require]
+       36 GETTABLEKS                       R6 R0 K12 ["Src"]
+       38 GETTABLEKS                       R6 R6 K15 ["Util"]
+       40 GETTABLEKS                       R6 R6 K16 ["NotificationManagerStore"]
        42 CALL                             R5 1 1
        43 GETIMPORT                        R6 K9 [require]
-       45 GETTABLEKS                       R7 R0 K13 ["Src"]
-       47 GETTABLEKS                       R7 R7 K14 ["Util"]
-       49 GETTABLEKS                       R7 R7 K17 ["StudioGameMetadata"]
-       51 CALL                             R6 1 1
-       52 GETIMPORT                        R7 K9 [require]
-       54 GETTABLEKS                       R8 R0 K13 ["Src"]
-       56 GETTABLEKS                       R8 R8 K18 ["Flags"]
+       45 GETTABLEKS                       R7 R0 K10 ["Packages"]
+       47 GETTABLEKS                       R7 R7 K17 ["OpenApiCreatorAgentsService"]
+       49 CALL                             R6 1 1
+       50 GETIMPORT                        R7 K9 [require]
+       52 GETTABLEKS                       R8 R0 K12 ["Src"]
+       54 GETTABLEKS                       R8 R8 K15 ["Util"]
+       56 GETTABLEKS                       R8 R8 K18 ["StudioGameMetadata"]
        58 CALL                             R7 1 1
        59 GETTABLEKS                       R8 R2 K19 ["Guest"]
        61 GETTABLEKS                       R8 R8 K20 ["Environment"]
        63 GETTABLEKS                       R9 R2 K21 ["FlagUtils"]
        65 GETTABLEKS                       R9 R9 K22 ["getIsCreditMeteringEnabled"]
-       67 GETTABLEKS                       R10 R3 K23 ["Http"]
+       67 GETTABLEKS                       R10 R4 K23 ["Http"]
        69 GETTABLEKS                       R10 R10 K24 ["Networking"]
        71 GETTABLEKS                       R10 R10 K25 ["new"]
        73 DUPTABLE                         R11 K29 [{["isInternal"] = True, ["loggingLevel"]}]
-       74 GETTABLEKS                       R13 R7 K30 ["FFlagDebugLogAssistantUI"]
+       74 GETTABLEKS                       R13 R3 K30 ["FFlagDebugLogAssistantUI"]
        76 JUMPIFNOT                        R13 ; [+2]
        77 LOADN                            R12 4
        78 JUMP                             ; [+1]
@@ -1429,58 +1653,73 @@ MAIN:
        80 SETTABLEKS                       R12 R11 K28 ["loggingLevel"]
        82 CALL                             R10 1 1
        83 DUPCLOSURE                       R11 K31 [PROTO_0]
-       84 CAPTURE                          VAL R7
+       84 CAPTURE                          VAL R3
        85 DUPCLOSURE                       R12 K32 [PROTO_1]
        86 DUPCLOSURE                       R13 K33 [PROTO_2]
        87 CAPTURE                          VAL R12
-       88 CAPTURE                          VAL R7
+       88 CAPTURE                          VAL R3
        89 CAPTURE                          VAL R8
        90 DUPCLOSURE                       R14 K34 [PROTO_3]
        91 DUPCLOSURE                       R15 K35 [PROTO_4]
        92 DUPCLOSURE                       R16 K36 [PROTO_5]
        93 DUPCLOSURE                       R17 K37 [PROTO_11]
        94 CAPTURE                          VAL R1
-       95 DUPCLOSURE                       R18 K38 [PROTO_12]
-       96 CAPTURE                          VAL R7
-       97 CAPTURE                          VAL R14
-       98 DUPCLOSURE                       R19 K39 [PROTO_13]
-       99 DUPCLOSURE                       R20 K40 [PROTO_14]
-      100 DUPCLOSURE                       R21 K41 [PROTO_15]
-      101 CAPTURE                          VAL R7
+       95 DUPCLOSURE                       R18 K38 [PROTO_13]
+       96 CAPTURE                          VAL R3
+       97 CAPTURE                          VAL R8
+       98 CAPTURE                          VAL R2
+       99 DUPCLOSURE                       R19 K39 [PROTO_14]
+      100 CAPTURE                          VAL R18
+      101 DUPCLOSURE                       R20 K40 [PROTO_15]
       102 CAPTURE                          VAL R12
-      103 DUPCLOSURE                       R22 K42 [PROTO_16]
-      104 DUPCLOSURE                       R23 K43 [PROTO_18]
-      105 CAPTURE                          VAL R18
-      106 CAPTURE                          VAL R19
-      107 CAPTURE                          VAL R20
-      108 CAPTURE                          VAL R21
-      109 CAPTURE                          VAL R9
-      110 CAPTURE                          VAL R22
-      111 CAPTURE                          VAL R12
-      112 CAPTURE                          VAL R7
-      113 CAPTURE                          VAL R1
-      114 CAPTURE                          VAL R14
-      115 CAPTURE                          VAL R8
-      116 DUPCLOSURE                       R24 K44 [PROTO_27]
-      117 CAPTURE                          VAL R7
-      118 DUPCLOSURE                       R25 K45 [PROTO_35]
-      119 CAPTURE                          VAL R24
-      120 CAPTURE                          VAL R7
-      121 CAPTURE                          VAL R1
-      122 CAPTURE                          VAL R4
-      123 CAPTURE                          VAL R23
-      124 DUPCLOSURE                       R26 K46 [PROTO_36]
-      125 CAPTURE                          VAL R7
-      126 CAPTURE                          VAL R8
-      127 CAPTURE                          VAL R10
+      103 CAPTURE                          VAL R3
+      104 DUPCLOSURE                       R21 K41 [PROTO_16]
+      105 CAPTURE                          VAL R3
+      106 CAPTURE                          VAL R14
+      107 CAPTURE                          VAL R19
+      108 CAPTURE                          VAL R12
+      109 DUPCLOSURE                       R22 K42 [PROTO_17]
+      110 DUPCLOSURE                       R23 K43 [PROTO_18]
+      111 CAPTURE                          VAL R3
+      112 CAPTURE                          VAL R19
+      113 CAPTURE                          VAL R12
+      114 DUPCLOSURE                       R24 K44 [PROTO_19]
+      115 DUPCLOSURE                       R25 K45 [PROTO_20]
+      116 CAPTURE                          VAL R3
+      117 CAPTURE                          VAL R12
+      118 DUPCLOSURE                       R26 K46 [PROTO_21]
+      119 DUPCLOSURE                       R27 K47 [PROTO_23]
+      120 CAPTURE                          VAL R21
+      121 CAPTURE                          VAL R23
+      122 CAPTURE                          VAL R24
+      123 CAPTURE                          VAL R25
+      124 CAPTURE                          VAL R9
+      125 CAPTURE                          VAL R26
+      126 CAPTURE                          VAL R12
+      127 CAPTURE                          VAL R3
       128 CAPTURE                          VAL R1
-      129 CAPTURE                          VAL R5
-      130 CAPTURE                          VAL R25
-      131 CAPTURE                          VAL R6
-      132 DUPTABLE                         R27 K52 [{"createRemoteACPAgentDeps", "createSessionUpdateSequencer", "makeAcpEndpoint", "makeLocalPostAcpAsync", "makeRemoteACPAgentDeps"}]
-      133 SETTABLEKS                       R26 R27 K47 ["createRemoteACPAgentDeps"]
-      135 SETTABLEKS                       R24 R27 K48 ["createSessionUpdateSequencer"]
-      137 SETTABLEKS                       R16 R27 K49 ["makeAcpEndpoint"]
-      139 SETTABLEKS                       R17 R27 K50 ["makeLocalPostAcpAsync"]
-      141 SETTABLEKS                       R25 R27 K51 ["makeRemoteACPAgentDeps"]
-      143 RETURN                           R27 1
+      129 CAPTURE                          VAL R14
+      130 CAPTURE                          VAL R8
+      131 DUPCLOSURE                       R28 K48 [PROTO_32]
+      132 CAPTURE                          VAL R3
+      133 DUPCLOSURE                       R29 K49 [PROTO_40]
+      134 CAPTURE                          VAL R28
+      135 CAPTURE                          VAL R3
+      136 CAPTURE                          VAL R1
+      137 CAPTURE                          VAL R5
+      138 CAPTURE                          VAL R27
+      139 DUPCLOSURE                       R30 K50 [PROTO_41]
+      140 CAPTURE                          VAL R3
+      141 CAPTURE                          VAL R8
+      142 CAPTURE                          VAL R10
+      143 CAPTURE                          VAL R1
+      144 CAPTURE                          VAL R6
+      145 CAPTURE                          VAL R29
+      146 CAPTURE                          VAL R7
+      147 DUPTABLE                         R31 K56 [{"createRemoteACPAgentDeps", "createSessionUpdateSequencer", "makeAcpEndpoint", "makeLocalPostAcpAsync", "makeRemoteACPAgentDeps"}]
+      148 SETTABLEKS                       R30 R31 K51 ["createRemoteACPAgentDeps"]
+      150 SETTABLEKS                       R28 R31 K52 ["createSessionUpdateSequencer"]
+      152 SETTABLEKS                       R16 R31 K53 ["makeAcpEndpoint"]
+      154 SETTABLEKS                       R17 R31 K54 ["makeLocalPostAcpAsync"]
+      156 SETTABLEKS                       R29 R31 K55 ["makeRemoteACPAgentDeps"]
+      158 RETURN                           R31 1

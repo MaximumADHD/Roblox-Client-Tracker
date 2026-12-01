@@ -58,7 +58,7 @@ MAIN:
        62 JUMPIFEQ                         R8 R9 ; [+2]
        64 LOADB                            R7 0 +1
        65 LOADB                            R7 1
-       66 JUMPIFNOT                        R7 ; [+196]
+       66 JUMPIFNOT                        R7 ; [+217]
        67 GETIMPORT                        R8 K6 [require]
        69 GETTABLEKS                       R9 R1 K21 ["ReactDeveloperTools"]
        71 CALL                             R8 1 1
@@ -139,47 +139,60 @@ MAIN:
       192 GETIMPORT                        R17 K51 [plugin]
       194 MOVE                             R18 R14
       195 CALL                             R16 2 0
-      196 GETIMPORT                        R16 K6 [require]
-      198 GETTABLEKS                       R17 R0 K28 ["Src"]
-      200 GETTABLEKS                       R17 R17 K62 ["toolInit"]
-      202 CALL                             R16 1 1
-      203 MOVE                             R17 R16
-      204 GETIMPORT                        R18 K51 [plugin]
-      206 MOVE                             R19 R14
-      207 MOVE                             R20 R7
-      208 CALL                             R17 3 1
-      209 GETTABLEKS                       R18 R12 K63 ["FFlagDebugAssistantEval"]
-      211 JUMPIFNOT                        R18 ; [+25]
-      212 GETTABLEKS                       R18 R9 K64 ["Guest"]
-      214 GETTABLEKS                       R18 R18 K65 ["Environment"]
-      216 GETIMPORT                        R19 K6 [require]
-      218 GETTABLEKS                       R20 R0 K28 ["Src"]
-      220 GETTABLEKS                       R20 R20 K66 ["EvalDriver"]
-      222 GETTABLEKS                       R20 R20 K67 ["ExternalEvalDriver"]
-      224 CALL                             R19 1 1
-      225 GETTABLEKS                       R20 R19 K55 ["init"]
-      227 GETIMPORT                        R21 K51 [plugin]
-      229 MOVE                             R22 R14
-      230 GETTABLEKS                       R23 R18 K19 ["get"]
-      232 CALL                             R23 0 1
-      233 GETTABLEKS                       R23 R23 K68 ["getStudioSessionId"]
-      235 CALL                             R23 0 -1
-      236 CALL                             R20 -1 0
-      237 GETIMPORT                        R18 K6 [require]
-      239 GETTABLEKS                       R19 R0 K15 ["Bin"]
-      241 GETTABLEKS                       R19 R19 K16 ["Common"]
-      243 GETTABLEKS                       R19 R19 K69 ["setup"]
-      245 CALL                             R18 1 1
-      246 GETIMPORT                        R19 K6 [require]
-      248 GETTABLEKS                       R20 R0 K15 ["Bin"]
-      250 GETTABLEKS                       R20 R20 K16 ["Common"]
-      252 GETTABLEKS                       R20 R20 K70 ["setupMain"]
-      254 CALL                             R19 1 1
-      255 MOVE                             R20 R18
-      256 GETIMPORT                        R21 K51 [plugin]
-      258 DUPCLOSURE                       R22 K71 [PROTO_1]
-      259 CAPTURE                          VAL R19
-      260 CAPTURE                          VAL R17
-      261 LOADB                            R23 1
-      262 CALL                             R20 3 0
-      263 RETURN                           R0 0
+      196 GETTABLEKS                       R16 R12 K62 ["FFlagMCPReportServerMemory"]
+      198 JUMPIFNOT                        R16 ; [+15]
+      199 GETIMPORT                        R16 K6 [require]
+      201 GETTABLEKS                       R17 R0 K28 ["Src"]
+      203 GETTABLEKS                       R17 R17 K29 ["Util"]
+      205 GETTABLEKS                       R17 R17 K63 ["StudioPerformance"]
+      207 CALL                             R16 1 1
+      208 GETTABLEKS                       R17 R16 K55 ["init"]
+      210 GETIMPORT                        R18 K51 [plugin]
+      212 MOVE                             R19 R14
+      213 CALL                             R17 2 0
+      214 GETIMPORT                        R16 K6 [require]
+      216 GETTABLEKS                       R17 R0 K28 ["Src"]
+      218 GETTABLEKS                       R17 R17 K64 ["toolInit"]
+      220 CALL                             R16 1 1
+      221 MOVE                             R17 R16
+      222 GETIMPORT                        R18 K51 [plugin]
+      224 MOVE                             R19 R14
+      225 MOVE                             R20 R7
+      226 CALL                             R17 3 1
+      227 GETTABLEKS                       R18 R12 K65 ["FFlagDebugAssistantEval"]
+      229 JUMPIFNOT                        R18 ; [+25]
+      230 GETTABLEKS                       R18 R9 K66 ["Guest"]
+      232 GETTABLEKS                       R18 R18 K67 ["Environment"]
+      234 GETIMPORT                        R19 K6 [require]
+      236 GETTABLEKS                       R20 R0 K28 ["Src"]
+      238 GETTABLEKS                       R20 R20 K68 ["EvalDriver"]
+      240 GETTABLEKS                       R20 R20 K69 ["ExternalEvalDriver"]
+      242 CALL                             R19 1 1
+      243 GETTABLEKS                       R20 R19 K55 ["init"]
+      245 GETIMPORT                        R21 K51 [plugin]
+      247 MOVE                             R22 R14
+      248 GETTABLEKS                       R23 R18 K19 ["get"]
+      250 CALL                             R23 0 1
+      251 GETTABLEKS                       R23 R23 K70 ["getStudioSessionId"]
+      253 CALL                             R23 0 -1
+      254 CALL                             R20 -1 0
+      255 GETTABLEKS                       R18 R12 K71 ["FFlagEnableBuildPlugin"]
+      257 JUMPIF                           R18 ; [+26]
+      258 GETIMPORT                        R18 K6 [require]
+      260 GETTABLEKS                       R19 R0 K15 ["Bin"]
+      262 GETTABLEKS                       R19 R19 K16 ["Common"]
+      264 GETTABLEKS                       R19 R19 K72 ["setup"]
+      266 CALL                             R18 1 1
+      267 GETIMPORT                        R19 K6 [require]
+      269 GETTABLEKS                       R20 R0 K15 ["Bin"]
+      271 GETTABLEKS                       R20 R20 K16 ["Common"]
+      273 GETTABLEKS                       R20 R20 K73 ["setupMain"]
+      275 CALL                             R19 1 1
+      276 MOVE                             R20 R18
+      277 GETIMPORT                        R21 K51 [plugin]
+      279 DUPCLOSURE                       R22 K74 [PROTO_1]
+      280 CAPTURE                          VAL R19
+      281 CAPTURE                          VAL R17
+      282 LOADB                            R23 1
+      283 CALL                             R20 3 0
+      284 RETURN                           R0 0

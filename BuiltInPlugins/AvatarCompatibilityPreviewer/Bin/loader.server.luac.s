@@ -51,7 +51,7 @@ MAIN:
        25 FASTPCALL                        pcall 1 ; [+2]
        26 GETIMPORT                        R3 K15 [pcall]
        28 CALL                             R3 1 2
-       29 JUMPIFNOT                        R3 ; [+96]
+       29 JUMPIFNOT                        R3 ; [+94]
        30 GETIMPORT                        R5 K8 [require]
        32 GETTABLEKS                       R6 R0 K9 ["Packages"]
        34 GETTABLEKS                       R6 R6 K16 ["Dev"]
@@ -83,102 +83,101 @@ MAIN:
        74 JUMP                             ; [+1]
        75 MOVE                             R11 R7
        76 SETTABLEKS                       R11 R10 K33 ["testPathPattern"]
-       78 NEWTABLE                         R11 0 2
+       78 NEWTABLE                         R11 0 1
        80 GETTABLEKS                       R12 R0 K28 ["Src"]
-       82 GETTABLEKS                       R13 R0 K35 ["RhodiumTests"]
-       84 SETLIST                          R11 R12 2 [1]
-       86 CALL                             R8 3 1
-       87 NAMECALL                         R8 R8 K36 ["awaitStatus"]
-       89 CALL                             R8 1 2
-       90 JUMPIFNOTEQKS                    R8 K37 ["Resolved"] ; [+15]
-       92 GETTABLEKS                       R10 R9 K38 ["results"]
-       94 GETTABLEKS                       R10 R10 K39 ["numFailedTestSuites"]
-       96 LOADN                            R11 0
-       97 JUMPIFLT                         R11 R10 ; [+8]
-       99 GETTABLEKS                       R10 R9 K38 ["results"]
-      101 GETTABLEKS                       R10 R10 K40 ["numFailedTests"]
-      103 LOADN                            R11 0
-      104 JUMPIFNOTLT                      R11 R10 ; [+16]
-      106 JUMPIFNOTEQKS                    R8 K41 ["Rejected"] ; [+5]
-      108 GETIMPORT                        R10 K43 [print]
-      110 MOVE                             R11 R9
-      111 CALL                             R10 1 0
-      112 LOADK                            R12 K44 ["Jest 3 test run failed"]
-      113 NAMECALL                         R10 R1 K45 ["Error"]
-      115 CALL                             R10 2 0
-      116 LOADN                            R12 1
-      117 NAMECALL                         R10 R4 K46 ["ExitAsync"]
-      119 CALL                             R10 2 0
-      120 RETURN                           R0 0
-      121 LOADN                            R12 0
-      122 NAMECALL                         R10 R4 K46 ["ExitAsync"]
-      124 CALL                             R10 2 0
-      125 RETURN                           R0 0
-      126 GETTABLEKS                       R5 R2 K47 ["launch"]
-      128 LOADK                            R6 K48 ["AvatarCompatibilityPreviewer"]
-      129 GETTABLEKS                       R7 R0 K28 ["Src"]
-      131 CALL                             R5 2 0
-      132 GETTABLEKS                       R5 R2 K49 ["isCli"]
-      134 CALL                             R5 0 1
-      135 JUMPIFNOT                        R5 ; [+1]
-      136 RETURN                           R0 0
-      137 GETIMPORT                        R5 K8 [require]
-      139 GETTABLEKS                       R6 R0 K9 ["Packages"]
-      141 GETTABLEKS                       R6 R6 K50 ["PluginLoader"]
-      143 CALL                             R5 1 1
-      144 GETTABLEKS                       R6 R5 K51 ["PluginLoaderBuilder"]
-      146 GETTABLEKS                       R7 R0 K28 ["Src"]
-      148 GETTABLEKS                       R7 R7 K52 ["Resources"]
-      150 GETTABLEKS                       R7 R7 K53 ["Localization"]
-      152 GETTABLEKS                       R7 R7 K54 ["SourceStrings"]
-      154 GETTABLEKS                       R8 R0 K28 ["Src"]
-      156 GETTABLEKS                       R8 R8 K52 ["Resources"]
-      158 GETTABLEKS                       R8 R8 K53 ["Localization"]
-      160 GETTABLEKS                       R8 R8 K55 ["LocalizedStrings"]
-      162 DUPTABLE                         R9 K65 [{["plugin"], ["pluginName"] = "AvatarCompatibilityPreviewer", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["getToolbarName"], ["buttonInfo"], ["dockWidgetInfo"]}]
-      163 GETIMPORT                        R10 K12 [plugin]
-      165 SETTABLEKS                       R10 R9 K11 ["plugin"]
-      167 SETTABLEKS                       R8 R9 K57 ["translationResourceTable"]
-      169 SETTABLEKS                       R7 R9 K58 ["fallbackResourceTable"]
-      171 DUPCLOSURE                       R10 K66 [PROTO_1]
-      172 SETTABLEKS                       R10 R9 K62 ["getToolbarName"]
-      174 DUPTABLE                         R10 K71 [{["getName"], ["getDescription"], ["icon"] = "", ["text"] = }]
-      175 DUPCLOSURE                       R11 K72 [PROTO_2]
-      176 SETTABLEKS                       R11 R10 K67 ["getName"]
-      178 DUPCLOSURE                       R11 K73 [PROTO_3]
-      179 SETTABLEKS                       R11 R10 K68 ["getDescription"]
-      181 SETTABLEKS                       R10 R9 K63 ["buttonInfo"]
-      183 DUPTABLE                         R10 K78 [{["id"] = "AvatarCompatibilityPreviewer", ["dockWidgetPluginGuiInfo"], ["getDockTitle"], ["zIndexBehavior"]}]
-      184 GETIMPORT                        R11 K81 [DockWidgetPluginGuiInfo.new]
-      186 GETIMPORT                        R12 K85 [Enum.InitialDockState.Left]
-      188 LOADB                            R13 0
-      189 LOADB                            R14 0
-      190 LOADN                            R15 450
-      191 LOADN                            R16 600
-      192 LOADN                            R17 240
-      193 LOADN                            R18 250
-      194 CALL                             R11 7 1
-      195 SETTABLEKS                       R11 R10 K75 ["dockWidgetPluginGuiInfo"]
-      197 DUPCLOSURE                       R11 K86 [PROTO_4]
-      198 SETTABLEKS                       R11 R10 K76 ["getDockTitle"]
-      200 GETIMPORT                        R11 K89 [Enum.ZIndexBehavior.Sibling]
-      202 SETTABLEKS                       R11 R10 K77 ["zIndexBehavior"]
-      204 SETTABLEKS                       R10 R9 K64 ["dockWidgetInfo"]
-      206 GETTABLEKS                       R10 R6 K90 ["build"]
-      208 MOVE                             R11 R9
-      209 CALL                             R10 1 1
-      210 GETTABLEKS                       R11 R10 K91 ["pluginLoader"]
-      212 NAMECALL                         R11 R11 K92 ["waitForUserInteraction"]
-      214 CALL                             R11 1 1
-      215 JUMPIF                           R11 ; [+1]
-      216 RETURN                           R0 0
-      217 GETIMPORT                        R12 K8 [require]
-      219 GETIMPORT                        R13 K1 [script]
-      221 GETTABLEKS                       R13 R13 K2 ["Parent"]
-      223 GETTABLEKS                       R13 R13 K93 ["main"]
-      225 CALL                             R12 1 1
-      226 MOVE                             R13 R12
-      227 GETIMPORT                        R14 K12 [plugin]
-      229 MOVE                             R15 R10
-      230 CALL                             R13 2 0
-      231 RETURN                           R0 0
+       82 SETLIST                          R11 R12 1 [1]
+       84 CALL                             R8 3 1
+       85 NAMECALL                         R8 R8 K35 ["awaitStatus"]
+       87 CALL                             R8 1 2
+       88 JUMPIFNOTEQKS                    R8 K36 ["Resolved"] ; [+15]
+       90 GETTABLEKS                       R10 R9 K37 ["results"]
+       92 GETTABLEKS                       R10 R10 K38 ["numFailedTestSuites"]
+       94 LOADN                            R11 0
+       95 JUMPIFLT                         R11 R10 ; [+8]
+       97 GETTABLEKS                       R10 R9 K37 ["results"]
+       99 GETTABLEKS                       R10 R10 K39 ["numFailedTests"]
+      101 LOADN                            R11 0
+      102 JUMPIFNOTLT                      R11 R10 ; [+16]
+      104 JUMPIFNOTEQKS                    R8 K40 ["Rejected"] ; [+5]
+      106 GETIMPORT                        R10 K42 [print]
+      108 MOVE                             R11 R9
+      109 CALL                             R10 1 0
+      110 LOADK                            R12 K43 ["Jest 3 test run failed"]
+      111 NAMECALL                         R10 R1 K44 ["Error"]
+      113 CALL                             R10 2 0
+      114 LOADN                            R12 1
+      115 NAMECALL                         R10 R4 K45 ["ExitAsync"]
+      117 CALL                             R10 2 0
+      118 RETURN                           R0 0
+      119 LOADN                            R12 0
+      120 NAMECALL                         R10 R4 K45 ["ExitAsync"]
+      122 CALL                             R10 2 0
+      123 RETURN                           R0 0
+      124 GETTABLEKS                       R5 R2 K46 ["launch"]
+      126 LOADK                            R6 K47 ["AvatarCompatibilityPreviewer"]
+      127 GETTABLEKS                       R7 R0 K28 ["Src"]
+      129 CALL                             R5 2 0
+      130 GETTABLEKS                       R5 R2 K48 ["isCli"]
+      132 CALL                             R5 0 1
+      133 JUMPIFNOT                        R5 ; [+1]
+      134 RETURN                           R0 0
+      135 GETIMPORT                        R5 K8 [require]
+      137 GETTABLEKS                       R6 R0 K9 ["Packages"]
+      139 GETTABLEKS                       R6 R6 K49 ["PluginLoader"]
+      141 CALL                             R5 1 1
+      142 GETTABLEKS                       R6 R5 K50 ["PluginLoaderBuilder"]
+      144 GETTABLEKS                       R7 R0 K28 ["Src"]
+      146 GETTABLEKS                       R7 R7 K51 ["Resources"]
+      148 GETTABLEKS                       R7 R7 K52 ["Localization"]
+      150 GETTABLEKS                       R7 R7 K53 ["SourceStrings"]
+      152 GETTABLEKS                       R8 R0 K28 ["Src"]
+      154 GETTABLEKS                       R8 R8 K51 ["Resources"]
+      156 GETTABLEKS                       R8 R8 K52 ["Localization"]
+      158 GETTABLEKS                       R8 R8 K54 ["LocalizedStrings"]
+      160 DUPTABLE                         R9 K64 [{["plugin"], ["pluginName"] = "AvatarCompatibilityPreviewer", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["getToolbarName"], ["buttonInfo"], ["dockWidgetInfo"]}]
+      161 GETIMPORT                        R10 K12 [plugin]
+      163 SETTABLEKS                       R10 R9 K11 ["plugin"]
+      165 SETTABLEKS                       R8 R9 K56 ["translationResourceTable"]
+      167 SETTABLEKS                       R7 R9 K57 ["fallbackResourceTable"]
+      169 DUPCLOSURE                       R10 K65 [PROTO_1]
+      170 SETTABLEKS                       R10 R9 K61 ["getToolbarName"]
+      172 DUPTABLE                         R10 K70 [{["getName"], ["getDescription"], ["icon"] = "", ["text"] = }]
+      173 DUPCLOSURE                       R11 K71 [PROTO_2]
+      174 SETTABLEKS                       R11 R10 K66 ["getName"]
+      176 DUPCLOSURE                       R11 K72 [PROTO_3]
+      177 SETTABLEKS                       R11 R10 K67 ["getDescription"]
+      179 SETTABLEKS                       R10 R9 K62 ["buttonInfo"]
+      181 DUPTABLE                         R10 K77 [{["id"] = "AvatarCompatibilityPreviewer", ["dockWidgetPluginGuiInfo"], ["getDockTitle"], ["zIndexBehavior"]}]
+      182 GETIMPORT                        R11 K80 [DockWidgetPluginGuiInfo.new]
+      184 GETIMPORT                        R12 K84 [Enum.InitialDockState.Left]
+      186 LOADB                            R13 0
+      187 LOADB                            R14 0
+      188 LOADN                            R15 450
+      189 LOADN                            R16 600
+      190 LOADN                            R17 240
+      191 LOADN                            R18 250
+      192 CALL                             R11 7 1
+      193 SETTABLEKS                       R11 R10 K74 ["dockWidgetPluginGuiInfo"]
+      195 DUPCLOSURE                       R11 K85 [PROTO_4]
+      196 SETTABLEKS                       R11 R10 K75 ["getDockTitle"]
+      198 GETIMPORT                        R11 K88 [Enum.ZIndexBehavior.Sibling]
+      200 SETTABLEKS                       R11 R10 K76 ["zIndexBehavior"]
+      202 SETTABLEKS                       R10 R9 K63 ["dockWidgetInfo"]
+      204 GETTABLEKS                       R10 R6 K89 ["build"]
+      206 MOVE                             R11 R9
+      207 CALL                             R10 1 1
+      208 GETTABLEKS                       R11 R10 K90 ["pluginLoader"]
+      210 NAMECALL                         R11 R11 K91 ["waitForUserInteraction"]
+      212 CALL                             R11 1 1
+      213 JUMPIF                           R11 ; [+1]
+      214 RETURN                           R0 0
+      215 GETIMPORT                        R12 K8 [require]
+      217 GETIMPORT                        R13 K1 [script]
+      219 GETTABLEKS                       R13 R13 K2 ["Parent"]
+      221 GETTABLEKS                       R13 R13 K92 ["main"]
+      223 CALL                             R12 1 1
+      224 MOVE                             R13 R12
+      225 GETIMPORT                        R14 K12 [plugin]
+      227 MOVE                             R15 R10
+      228 CALL                             R13 2 0
+      229 RETURN                           R0 0

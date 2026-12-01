@@ -33,61 +33,57 @@ PROTO_2:
         4 GETUPVAL                         R6 1
         5 GETTABLEKS                       R6 R6 K0 ["RunTests"]
         7 CALL                             R6 0 1
-        8 JUMPIF                           R6 ; [+4]
-        9 GETUPVAL                         R6 1
-       10 GETTABLEKS                       R6 R6 K1 ["RunRhodiumTests"]
-       12 CALL                             R6 0 1
-       13 LOADNIL                          R7
-       14 JUMPIFNOT                        R6 ; [+6]
-       15 GETUPVAL                         R8 2
-       16 GETTABLEKS                       R8 R8 K2 ["mock"]
-       18 CALL                             R8 0 1
-       19 MOVE                             R7 R8
-       20 JUMP                             ; [+5]
-       21 GETUPVAL                         R8 2
-       22 GETTABLEKS                       R8 R8 K3 ["makePluginTheme"]
-       24 CALL                             R8 0 1
-       25 MOVE                             R7 R8
-       26 GETUPVAL                         R8 3
-       27 GETTABLEKS                       R8 R8 K4 ["provide"]
-       29 NEWTABLE                         R9 0 4
-       31 MOVE                             R10 R1
-       32 MOVE                             R11 R7
-       33 MOVE                             R12 R0
-       34 GETUPVAL                         R13 4
-       35 GETTABLEKS                       R13 R13 K5 ["new"]
-       37 NAMECALL                         R14 R0 K6 ["get"]
-       39 CALL                             R14 1 1
-       40 NAMECALL                         R14 R14 K7 ["getMouse"]
-       42 CALL                             R14 1 -1
-       43 CALL                             R13 -1 -1
-       44 SETLIST                          R9 R10 -1 [1]
-       46 NEWTABLE                         R10 0 1
-       48 GETUPVAL                         R11 0
-       49 GETTABLEKS                       R11 R11 K8 ["createElement"]
-       51 MOVE                             R12 R2
-       52 GETUPVAL                         R13 5
-       53 GETTABLEKS                       R13 R13 K9 ["Dictionary"]
-       55 GETTABLEKS                       R13 R13 K10 ["join"]
-       57 MOVE                             R14 R3
-       58 DUPTABLE                         R15 K12 [{"OnClose"}]
-       59 NEWCLOSURE                       R16 P1
-       60 CAPTURE                          VAL R3
-       61 CAPTURE                          REF R4
-       62 CAPTURE                          UPVAL U0
-       63 SETTABLEKS                       R16 R15 K11 ["OnClose"]
-       65 CALL                             R13 2 -1
-       66 CALL                             R11 -1 -1
-       67 SETLIST                          R10 R11 -1 [1]
-       69 CALL                             R8 2 1
-       70 GETUPVAL                         R9 0
-       71 GETTABLEKS                       R9 R9 K13 ["mount"]
-       73 MOVE                             R10 R8
-       74 LOADNIL                          R11
-       75 CALL                             R9 2 1
-       76 MOVE                             R4 R9
-       77 CLOSEUPVALS                      R4
-       78 RETURN                           R5 1
+        8 LOADNIL                          R7
+        9 JUMPIFNOT                        R6 ; [+6]
+       10 GETUPVAL                         R8 2
+       11 GETTABLEKS                       R8 R8 K1 ["mock"]
+       13 CALL                             R8 0 1
+       14 MOVE                             R7 R8
+       15 JUMP                             ; [+5]
+       16 GETUPVAL                         R8 2
+       17 GETTABLEKS                       R8 R8 K2 ["makePluginTheme"]
+       19 CALL                             R8 0 1
+       20 MOVE                             R7 R8
+       21 GETUPVAL                         R8 3
+       22 GETTABLEKS                       R8 R8 K3 ["provide"]
+       24 NEWTABLE                         R9 0 4
+       26 MOVE                             R10 R1
+       27 MOVE                             R11 R7
+       28 MOVE                             R12 R0
+       29 GETUPVAL                         R13 4
+       30 GETTABLEKS                       R13 R13 K4 ["new"]
+       32 NAMECALL                         R14 R0 K5 ["get"]
+       34 CALL                             R14 1 1
+       35 NAMECALL                         R14 R14 K6 ["getMouse"]
+       37 CALL                             R14 1 -1
+       38 CALL                             R13 -1 -1
+       39 SETLIST                          R9 R10 -1 [1]
+       41 NEWTABLE                         R10 0 1
+       43 GETUPVAL                         R11 0
+       44 GETTABLEKS                       R11 R11 K7 ["createElement"]
+       46 MOVE                             R12 R2
+       47 GETUPVAL                         R13 5
+       48 GETTABLEKS                       R13 R13 K8 ["Dictionary"]
+       50 GETTABLEKS                       R13 R13 K9 ["join"]
+       52 MOVE                             R14 R3
+       53 DUPTABLE                         R15 K11 [{"OnClose"}]
+       54 NEWCLOSURE                       R16 P1
+       55 CAPTURE                          VAL R3
+       56 CAPTURE                          REF R4
+       57 CAPTURE                          UPVAL U0
+       58 SETTABLEKS                       R16 R15 K10 ["OnClose"]
+       60 CALL                             R13 2 -1
+       61 CALL                             R11 -1 -1
+       62 SETLIST                          R10 R11 -1 [1]
+       64 CALL                             R8 2 1
+       65 GETUPVAL                         R9 0
+       66 GETTABLEKS                       R9 R9 K12 ["mount"]
+       68 MOVE                             R10 R8
+       69 LOADNIL                          R11
+       70 CALL                             R9 2 1
+       71 MOVE                             R4 R9
+       72 CLOSEUPVALS                      R4
+       73 RETURN                           R5 1
 
 MAIN:
         0 PREPVARARGS                      0

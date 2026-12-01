@@ -92,33 +92,42 @@ PROTO_9:
         7 RETURN                           R0 0
         8 GETUPVAL                         R1 0
         9 GETTABLEKS                       R1 R1 K1 ["FFlagAssistantRestoreMostRecentThread"]
-       11 JUMPIFNOT                        R1 ; [+9]
-       12 SETUPVAL                         R0 2
-       13 GETUPVAL                         R1 3
-       14 JUMPIFNOT                        R1 ; [+7]
-       15 GETUPVAL                         R1 3
-       16 MOVE                             R3 R0
-       17 NAMECALL                         R1 R1 K2 ["Fire"]
-       19 CALL                             R1 2 0
-       20 JUMP                             ; [+1]
-       21 SETUPVAL                         R0 2
-       22 GETUPVAL                         R1 0
-       23 GETTABLEKS                       R1 R1 K3 ["FFlagDebugLogAssistantUI"]
-       25 JUMPIFNOT                        R1 ; [+16]
-       26 GETUPVAL                         R2 0
-       27 GETTABLEKS                       R2 R2 K0 ["FFlagAssistantDisableApplyEditDataModelAvailability"]
-       29 JUMPIFNOT                        R2 ; [+2]
-       30 LOADK                            R1 K4 ["[Remote ACP]"]
-       31 JUMP                             ; [+1]
-       32 LOADK                            R1 K5 ["[Assistant]"]
-       33 GETIMPORT                        R2 K7 [print]
-       35 LOADK                            R3 K8 ["%* EditDataModelAvailabilityChanged: %*"]
-       36 MOVE                             R5 R1
-       37 MOVE                             R6 R0
-       38 NAMECALL                         R3 R3 K9 ["format"]
-       40 CALL                             R3 3 1
-       41 CALL                             R2 1 0
-       42 RETURN                           R0 0
+       11 JUMPIF                           R1 ; [+12]
+       12 GETUPVAL                         R1 0
+       13 GETTABLEKS                       R1 R1 K2 ["FFlagAssistantBuildParityUXExp"]
+       15 JUMPIF                           R1 ; [+8]
+       16 GETUPVAL                         R1 0
+       17 GETTABLEKS                       R1 R1 K3 ["FFlagAssistantBuildParityUX"]
+       19 JUMPIF                           R1 ; [+4]
+       20 GETUPVAL                         R1 0
+       21 GETTABLEKS                       R1 R1 K4 ["FFlagAssistantForceBuildParityUXForInternal"]
+       23 JUMPIFNOT                        R1 ; [+9]
+       24 SETUPVAL                         R0 2
+       25 GETUPVAL                         R1 3
+       26 JUMPIFNOT                        R1 ; [+7]
+       27 GETUPVAL                         R1 3
+       28 MOVE                             R3 R0
+       29 NAMECALL                         R1 R1 K5 ["Fire"]
+       31 CALL                             R1 2 0
+       32 JUMP                             ; [+1]
+       33 SETUPVAL                         R0 2
+       34 GETUPVAL                         R1 0
+       35 GETTABLEKS                       R1 R1 K6 ["FFlagDebugLogAssistantUI"]
+       37 JUMPIFNOT                        R1 ; [+16]
+       38 GETUPVAL                         R2 0
+       39 GETTABLEKS                       R2 R2 K0 ["FFlagAssistantDisableApplyEditDataModelAvailability"]
+       41 JUMPIFNOT                        R2 ; [+2]
+       42 LOADK                            R1 K7 ["[Remote ACP]"]
+       43 JUMP                             ; [+1]
+       44 LOADK                            R1 K8 ["[Assistant]"]
+       45 GETIMPORT                        R2 K10 [print]
+       47 LOADK                            R3 K11 ["%* EditDataModelAvailabilityChanged: %*"]
+       48 MOVE                             R5 R1
+       49 MOVE                             R6 R0
+       50 NAMECALL                         R3 R3 K12 ["format"]
+       52 CALL                             R3 3 1
+       53 CALL                             R2 1 0
+       54 RETURN                           R0 0
 
 PROTO_10:
         0 GETUPVAL                         R0 0
@@ -132,41 +141,9 @@ PROTO_10:
 
 PROTO_11:
         0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["FFlagAssistantDisableApplyEditDataModelAvailability"]
-        3 JUMPIFNOT                        R2 ; [+4]
-        4 GETUPVAL                         R2 1
-        5 CALL                             R2 0 1
-        6 JUMPIF                           R2 ; [+1]
-        7 RETURN                           R0 0
-        8 GETUPVAL                         R2 0
-        9 GETTABLEKS                       R2 R2 K1 ["FFlagAssistantRestoreMostRecentThread"]
-       11 JUMPIFNOT                        R2 ; [+9]
-       12 SETUPVAL                         R1 2
-       13 GETUPVAL                         R2 3
-       14 JUMPIFNOT                        R2 ; [+7]
-       15 GETUPVAL                         R2 3
-       16 MOVE                             R4 R1
-       17 NAMECALL                         R2 R2 K2 ["Fire"]
-       19 CALL                             R2 2 0
-       20 JUMP                             ; [+1]
-       21 SETUPVAL                         R1 2
-       22 GETUPVAL                         R2 0
-       23 GETTABLEKS                       R2 R2 K3 ["FFlagDebugLogAssistantUI"]
-       25 JUMPIFNOT                        R2 ; [+16]
-       26 GETUPVAL                         R3 0
-       27 GETTABLEKS                       R3 R3 K0 ["FFlagAssistantDisableApplyEditDataModelAvailability"]
-       29 JUMPIFNOT                        R3 ; [+2]
-       30 LOADK                            R2 K4 ["[Remote ACP]"]
-       31 JUMP                             ; [+1]
-       32 LOADK                            R2 K5 ["[Assistant]"]
-       33 GETIMPORT                        R3 K7 [print]
-       35 LOADK                            R4 K8 ["%* EditDataModelAvailabilityChanged: %*"]
-       36 MOVE                             R6 R2
-       37 MOVE                             R7 R1
-       38 NAMECALL                         R4 R4 K9 ["format"]
-       40 CALL                             R4 3 1
-       41 CALL                             R3 1 0
-       42 RETURN                           R0 0
+        1 MOVE                             R3 R1
+        2 CALL                             R2 1 0
+        3 RETURN                           R0 0
 
 PROTO_12:
         0 GETUPVAL                         R0 0
@@ -372,48 +349,45 @@ PROTO_21:
        13 GETUPVAL                         R4 3
        14 GETTABLEKS                       R4 R4 K4 ["EditDataModelAvailabilityChangedEventKey"]
        16 CALL                             R2 2 1
-       17 NEWCLOSURE                       R5 P1
+       17 DUPCLOSURE                       R5 K5 [PROTO_11]
        18 CAPTURE                          UPVAL U4
-       19 CAPTURE                          UPVAL U5
-       20 CAPTURE                          UPVAL U6
-       21 CAPTURE                          UPVAL U7
-       22 NAMECALL                         R3 R2 K2 ["Connect"]
-       24 CALL                             R3 2 1
-       25 GETUPVAL                         R4 1
-       26 NEWCLOSURE                       R5 P2
-       27 CAPTURE                          VAL R3
-       28 SETTABLEKS                       R5 R4 K5 ["editDataModelAvailability"]
-       30 NEWTABLE                         R4 2 0
-       32 NEWTABLE                         R5 0 0
-       34 NEWCLOSURE                       R6 P3
-       35 CAPTURE                          VAL R4
-       36 CAPTURE                          VAL R5
-       37 CAPTURE                          UPVAL U8
-       38 NEWCLOSURE                       R7 P4
-       39 CAPTURE                          VAL R6
-       40 CAPTURE                          UPVAL U9
-       41 CAPTURE                          UPVAL U8
-       42 CAPTURE                          VAL R5
-       43 CAPTURE                          VAL R4
-       44 MOVE                             R8 R7
-       45 GETUPVAL                         R9 0
-       46 GETTABLEKS                       R9 R9 K6 ["MultipleDocumentInterfaceInstance"]
-       48 CALL                             R8 1 0
-       49 GETUPVAL                         R8 0
-       50 LOADK                            R10 K6 ["MultipleDocumentInterfaceInstance"]
-       51 NAMECALL                         R8 R8 K7 ["GetPropertyChangedSignal"]
-       53 CALL                             R8 2 1
-       54 NEWCLOSURE                       R10 P5
-       55 CAPTURE                          VAL R7
-       56 CAPTURE                          UPVAL U0
-       57 NAMECALL                         R8 R8 K2 ["Connect"]
-       59 CALL                             R8 2 1
-       60 GETUPVAL                         R9 1
-       61 NEWCLOSURE                       R10 P6
-       62 CAPTURE                          VAL R8
-       63 CAPTURE                          VAL R6
-       64 SETTABLEKS                       R10 R9 K8 ["mdiBinding"]
-       66 RETURN                           R0 0
+       19 NAMECALL                         R3 R2 K2 ["Connect"]
+       21 CALL                             R3 2 1
+       22 GETUPVAL                         R4 1
+       23 NEWCLOSURE                       R5 P2
+       24 CAPTURE                          VAL R3
+       25 SETTABLEKS                       R5 R4 K6 ["editDataModelAvailability"]
+       27 NEWTABLE                         R4 2 0
+       29 NEWTABLE                         R5 0 0
+       31 NEWCLOSURE                       R6 P3
+       32 CAPTURE                          VAL R4
+       33 CAPTURE                          VAL R5
+       34 CAPTURE                          UPVAL U5
+       35 NEWCLOSURE                       R7 P4
+       36 CAPTURE                          VAL R6
+       37 CAPTURE                          UPVAL U6
+       38 CAPTURE                          UPVAL U5
+       39 CAPTURE                          VAL R5
+       40 CAPTURE                          VAL R4
+       41 MOVE                             R8 R7
+       42 GETUPVAL                         R9 0
+       43 GETTABLEKS                       R9 R9 K7 ["MultipleDocumentInterfaceInstance"]
+       45 CALL                             R8 1 0
+       46 GETUPVAL                         R8 0
+       47 LOADK                            R10 K7 ["MultipleDocumentInterfaceInstance"]
+       48 NAMECALL                         R8 R8 K8 ["GetPropertyChangedSignal"]
+       50 CALL                             R8 2 1
+       51 NEWCLOSURE                       R10 P5
+       52 CAPTURE                          VAL R7
+       53 CAPTURE                          UPVAL U0
+       54 NAMECALL                         R8 R8 K2 ["Connect"]
+       56 CALL                             R8 2 1
+       57 GETUPVAL                         R9 1
+       58 NEWCLOSURE                       R10 P6
+       59 CAPTURE                          VAL R8
+       60 CAPTURE                          VAL R6
+       61 SETTABLEKS                       R10 R9 K9 ["mdiBinding"]
+       63 RETURN                           R0 0
 
 PROTO_22:
         0 GETUPVAL                         R0 0
@@ -559,26 +533,23 @@ MAIN:
       115 CAPTURE                          VAL R8
       116 CAPTURE                          VAL R7
       117 CAPTURE                          VAL R1
-      118 CAPTURE                          VAL R6
-      119 CAPTURE                          VAL R5
-      120 CAPTURE                          REF R11
-      121 CAPTURE                          REF R12
+      118 CAPTURE                          VAL R21
+      119 CAPTURE                          REF R9
+      120 CAPTURE                          REF R13
+      121 NEWCLOSURE                       R23 P9
       122 CAPTURE                          REF R9
-      123 CAPTURE                          REF R13
-      124 NEWCLOSURE                       R23 P9
-      125 CAPTURE                          REF R9
-      126 NEWCLOSURE                       R24 P10
-      127 CAPTURE                          REF R10
-      128 NEWCLOSURE                       R25 P11
-      129 CAPTURE                          REF R10
-      130 CAPTURE                          VAL R3
-      131 DUPTABLE                         R26 K30 [{"init", "getStudioPlayState", "getFocusedDataModelEnum", "getFocusedDataModelType", "isEditDataModelAvailable", "subscribeEditDataModelAvailabilityChanged", "subscribeFocusedDataModelTypeChanged"}]
-      132 SETTABLEKS                       R22 R26 K23 ["init"]
-      134 SETTABLEKS                       R23 R26 K24 ["getStudioPlayState"]
-      136 SETTABLEKS                       R24 R26 K25 ["getFocusedDataModelEnum"]
-      138 SETTABLEKS                       R25 R26 K26 ["getFocusedDataModelType"]
-      140 SETTABLEKS                       R14 R26 K27 ["isEditDataModelAvailable"]
-      142 SETTABLEKS                       R15 R26 K28 ["subscribeEditDataModelAvailabilityChanged"]
-      144 SETTABLEKS                       R17 R26 K29 ["subscribeFocusedDataModelTypeChanged"]
-      146 CLOSEUPVALS                      R9
-      147 RETURN                           R26 1
+      123 NEWCLOSURE                       R24 P10
+      124 CAPTURE                          REF R10
+      125 NEWCLOSURE                       R25 P11
+      126 CAPTURE                          REF R10
+      127 CAPTURE                          VAL R3
+      128 DUPTABLE                         R26 K30 [{"init", "getStudioPlayState", "getFocusedDataModelEnum", "getFocusedDataModelType", "isEditDataModelAvailable", "subscribeEditDataModelAvailabilityChanged", "subscribeFocusedDataModelTypeChanged"}]
+      129 SETTABLEKS                       R22 R26 K23 ["init"]
+      131 SETTABLEKS                       R23 R26 K24 ["getStudioPlayState"]
+      133 SETTABLEKS                       R24 R26 K25 ["getFocusedDataModelEnum"]
+      135 SETTABLEKS                       R25 R26 K26 ["getFocusedDataModelType"]
+      137 SETTABLEKS                       R14 R26 K27 ["isEditDataModelAvailable"]
+      139 SETTABLEKS                       R15 R26 K28 ["subscribeEditDataModelAvailabilityChanged"]
+      141 SETTABLEKS                       R17 R26 K29 ["subscribeFocusedDataModelTypeChanged"]
+      143 CLOSEUPVALS                      R9
+      144 RETURN                           R26 1

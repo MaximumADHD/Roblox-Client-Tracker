@@ -51,81 +51,99 @@ PROTO_2:
 
 MAIN:
         0 PREPVARARGS                      0
-        1 GETIMPORT                        R0 K1 [plugin]
-        3 JUMPIF                           R0 ; [+1]
-        4 RETURN                           R0 0
-        5 GETIMPORT                        R0 K3 [require]
-        7 GETIMPORT                        R1 K5 [script]
-        9 GETTABLEKS                       R1 R1 K6 ["Parent"]
-       11 GETTABLEKS                       R1 R1 K7 ["defineLuaFlags"]
-       13 CALL                             R0 1 0
-       14 GETIMPORT                        R0 K9 [game]
-       16 LOADK                            R2 K10 ["DebugAvatarInternalToolsPlugin"]
-       17 NAMECALL                         R0 R0 K11 ["GetFastFlag"]
-       19 CALL                             R0 2 1
-       20 JUMPIF                           R0 ; [+1]
-       21 RETURN                           R0 0
-       22 DUPCLOSURE                       R1 K12 [PROTO_0]
-       23 FASTPCALL                        pcall 1 ; [+2]
-       24 GETIMPORT                        R0 K14 [pcall]
-       26 CALL                             R0 1 2
-       27 JUMPIFNOT                        R0 ; [+1]
-       28 JUMPIF                           R1 ; [+1]
-       29 RETURN                           R0 0
-       30 GETIMPORT                        R2 K5 [script]
-       32 GETTABLEKS                       R2 R2 K6 ["Parent"]
-       34 GETTABLEKS                       R2 R2 K6 ["Parent"]
-       36 GETIMPORT                        R3 K3 [require]
-       38 GETTABLEKS                       R4 R2 K15 ["Src"]
-       40 GETTABLEKS                       R4 R4 K16 ["Util"]
-       42 GETTABLEKS                       R4 R4 K17 ["DebugFlags"]
-       44 CALL                             R3 1 1
-       45 GETTABLEKS                       R4 R3 K18 ["RunTests"]
-       47 CALL                             R4 0 1
-       48 JUMPIFNOT                        R4 ; [+1]
-       49 RETURN                           R0 0
-       50 GETIMPORT                        R5 K3 [require]
-       52 GETIMPORT                        R6 K5 [script]
-       54 GETTABLEKS                       R6 R6 K6 ["Parent"]
-       56 GETTABLEKS                       R6 R6 K19 ["commonInit"]
-       58 CALL                             R5 1 1
-       59 MOVE                             R6 R5
-       60 CALL                             R6 0 0
-       61 GETIMPORT                        R6 K3 [require]
-       63 GETTABLEKS                       R7 R2 K20 ["Packages"]
-       65 GETTABLEKS                       R7 R7 K21 ["Roact"]
-       67 CALL                             R6 1 1
-       68 GETIMPORT                        R7 K3 [require]
-       70 GETTABLEKS                       R8 R2 K15 ["Src"]
-       72 GETTABLEKS                       R8 R8 K22 ["MainPlugin"]
-       74 CALL                             R7 1 1
-       75 LOADNIL                          R8
-       76 LOADNIL                          R9
-       77 JUMPIFNOT                        R1 ; [+15]
-       78 GETIMPORT                        R10 K3 [require]
-       80 GETTABLEKS                       R11 R2 K20 ["Packages"]
-       82 GETTABLEKS                       R11 R11 K23 ["DeveloperTools"]
-       84 CALL                             R10 1 1
-       85 GETTABLEKS                       R10 R10 K24 ["forPlugin"]
-       87 GETTABLEKS                       R11 R2 K25 ["Name"]
-       89 GETIMPORT                        R12 K1 [plugin]
-       91 CALL                             R10 2 1
-       92 MOVE                             R9 R10
-       93 NEWCLOSURE                       R10 P1
-       94 CAPTURE                          VAL R2
-       95 CAPTURE                          VAL R6
-       96 CAPTURE                          VAL R7
-       97 CAPTURE                          REF R8
-       98 CAPTURE                          REF R9
-       99 GETIMPORT                        R11 K1 [plugin]
-      101 GETTABLEKS                       R11 R11 K26 ["Unloading"]
-      103 NEWCLOSURE                       R13 P2
-      104 CAPTURE                          REF R9
-      105 CAPTURE                          REF R8
-      106 CAPTURE                          VAL R6
-      107 NAMECALL                         R11 R11 K27 ["Connect"]
-      109 CALL                             R11 2 0
-      110 MOVE                             R11 R10
-      111 CALL                             R11 0 0
-      112 CLOSEUPVALS                      R8
-      113 RETURN                           R0 0
+        1 GETIMPORT                        R0 K1 [require]
+        3 GETIMPORT                        R1 K3 [script]
+        5 GETTABLEKS                       R1 R1 K4 ["Parent"]
+        7 GETTABLEKS                       R1 R1 K5 ["defineLuaFlags"]
+        9 CALL                             R0 1 0
+       10 GETIMPORT                        R0 K1 [require]
+       12 GETIMPORT                        R1 K3 [script]
+       14 GETTABLEKS                       R1 R1 K4 ["Parent"]
+       16 GETTABLEKS                       R1 R1 K4 ["Parent"]
+       18 GETTABLEKS                       R1 R1 K6 ["Packages"]
+       20 GETTABLEKS                       R1 R1 K7 ["TestLoader"]
+       22 CALL                             R0 1 1
+       23 GETTABLEKS                       R1 R0 K8 ["launch"]
+       25 LOADK                            R2 K9 ["InternalAvatarTools"]
+       26 GETIMPORT                        R3 K3 [script]
+       28 GETTABLEKS                       R3 R3 K4 ["Parent"]
+       30 GETTABLEKS                       R3 R3 K4 ["Parent"]
+       32 GETTABLEKS                       R3 R3 K10 ["Src"]
+       34 CALL                             R1 2 0
+       35 GETTABLEKS                       R1 R0 K11 ["isCli"]
+       37 CALL                             R1 0 1
+       38 JUMPIFNOT                        R1 ; [+1]
+       39 RETURN                           R0 0
+       40 GETIMPORT                        R1 K13 [plugin]
+       42 JUMPIF                           R1 ; [+1]
+       43 RETURN                           R0 0
+       44 GETIMPORT                        R1 K15 [game]
+       46 LOADK                            R3 K16 ["DebugAvatarInternalToolsPlugin"]
+       47 NAMECALL                         R1 R1 K17 ["GetFastFlag"]
+       49 CALL                             R1 2 1
+       50 JUMPIF                           R1 ; [+1]
+       51 RETURN                           R0 0
+       52 DUPCLOSURE                       R2 K18 [PROTO_0]
+       53 FASTPCALL                        pcall 1 ; [+2]
+       54 GETIMPORT                        R1 K20 [pcall]
+       56 CALL                             R1 1 2
+       57 JUMPIFNOT                        R1 ; [+1]
+       58 JUMPIF                           R2 ; [+1]
+       59 RETURN                           R0 0
+       60 GETIMPORT                        R3 K3 [script]
+       62 GETTABLEKS                       R3 R3 K4 ["Parent"]
+       64 GETTABLEKS                       R3 R3 K4 ["Parent"]
+       66 GETIMPORT                        R4 K1 [require]
+       68 GETTABLEKS                       R5 R3 K10 ["Src"]
+       70 GETTABLEKS                       R5 R5 K21 ["Util"]
+       72 GETTABLEKS                       R5 R5 K22 ["DebugFlags"]
+       74 CALL                             R4 1 1
+       75 GETTABLEKS                       R5 R4 K23 ["RunTests"]
+       77 CALL                             R5 0 1
+       78 JUMPIFNOT                        R5 ; [+1]
+       79 RETURN                           R0 0
+       80 GETIMPORT                        R6 K1 [require]
+       82 GETIMPORT                        R7 K3 [script]
+       84 GETTABLEKS                       R7 R7 K4 ["Parent"]
+       86 GETTABLEKS                       R7 R7 K24 ["commonInit"]
+       88 CALL                             R6 1 1
+       89 MOVE                             R7 R6
+       90 CALL                             R7 0 0
+       91 GETIMPORT                        R7 K1 [require]
+       93 GETTABLEKS                       R8 R3 K6 ["Packages"]
+       95 GETTABLEKS                       R8 R8 K25 ["Roact"]
+       97 CALL                             R7 1 1
+       98 GETIMPORT                        R8 K1 [require]
+      100 GETTABLEKS                       R9 R3 K10 ["Src"]
+      102 GETTABLEKS                       R9 R9 K26 ["MainPlugin"]
+      104 CALL                             R8 1 1
+      105 LOADNIL                          R9
+      106 LOADNIL                          R10
+      107 JUMPIFNOT                        R2 ; [+15]
+      108 GETIMPORT                        R11 K1 [require]
+      110 GETTABLEKS                       R12 R3 K6 ["Packages"]
+      112 GETTABLEKS                       R12 R12 K27 ["DeveloperTools"]
+      114 CALL                             R11 1 1
+      115 GETTABLEKS                       R11 R11 K28 ["forPlugin"]
+      117 GETTABLEKS                       R12 R3 K29 ["Name"]
+      119 GETIMPORT                        R13 K13 [plugin]
+      121 CALL                             R11 2 1
+      122 MOVE                             R10 R11
+      123 NEWCLOSURE                       R11 P1
+      124 CAPTURE                          VAL R3
+      125 CAPTURE                          VAL R7
+      126 CAPTURE                          VAL R8
+      127 CAPTURE                          REF R9
+      128 CAPTURE                          REF R10
+      129 GETIMPORT                        R12 K13 [plugin]
+      131 GETTABLEKS                       R12 R12 K30 ["Unloading"]
+      133 NEWCLOSURE                       R14 P2
+      134 CAPTURE                          REF R10
+      135 CAPTURE                          REF R9
+      136 CAPTURE                          VAL R7
+      137 NAMECALL                         R12 R12 K31 ["Connect"]
+      139 CALL                             R12 2 0
+      140 MOVE                             R12 R11
+      141 CALL                             R12 0 0
+      142 CLOSEUPVALS                      R9
+      143 RETURN                           R0 0

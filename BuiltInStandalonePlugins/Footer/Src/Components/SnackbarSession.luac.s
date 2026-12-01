@@ -741,11 +741,11 @@ PROTO_29:
       342 DUPTABLE                         R35 K31 [{"Snackbar"}]
       343 GETUPVAL                         R36 11
       344 GETUPVAL                         R37 16
-      345 GETTABLEKS                       R37 R37 K30 ["Snackbar"]
-      347 DUPTABLE                         R38 K35 [{"title", "icon", "action", "onClose"}]
-      348 SETTABLEKS                       R3 R38 K32 ["title"]
-      350 SETTABLEKS                       R20 R38 K33 ["icon"]
-      352 SETTABLEKS                       R21 R38 K34 ["action"]
+      345 GETTABLEKS                       R37 R37 K32 ["Snackbar_DEPRECATED"]
+      347 DUPTABLE                         R38 K36 [{"title", "icon", "action", "onClose"}]
+      348 SETTABLEKS                       R3 R38 K33 ["title"]
+      350 SETTABLEKS                       R20 R38 K34 ["icon"]
+      352 SETTABLEKS                       R21 R38 K35 ["action"]
       354 SETTABLEKS                       R19 R38 K16 ["onClose"]
       356 CALL                             R36 2 1
       357 SETTABLEKS                       R36 R35 K30 ["Snackbar"]

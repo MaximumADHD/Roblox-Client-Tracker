@@ -65,12 +65,17 @@ PROTO_2:
        49 RETURN                           R3 1
 
 PROTO_3:
-        0 GETUPVAL                         R1 0
-        1 GETUPVAL                         R2 1
-        2 GETTABLE                         R0 R1 R2
-        3 JUMPIF                           R0 ; [+2]
-        4 NEWTABLE                         R0 0 0
-        6 RETURN                           R0 1
+        0 GETUPVAL                         R0 0
+        1 CALL                             R0 0 1
+        2 JUMPIFNOT                        R0 ; [+3]
+        3 NEWTABLE                         R0 0 0
+        5 RETURN                           R0 1
+        6 GETUPVAL                         R1 1
+        7 GETUPVAL                         R2 2
+        8 GETTABLE                         R0 R1 R2
+        9 JUMPIF                           R0 ; [+2]
+       10 NEWTABLE                         R0 0 0
+       12 RETURN                           R0 1
 
 PROTO_4:
         0 GETIMPORT                        R1 K2 [table.clone]
@@ -189,109 +194,110 @@ PROTO_10:
        12 GETUPVAL                         R7 1
        13 GETTABLEKS                       R7 R7 K1 ["useMemo"]
        15 NEWCLOSURE                       R8 P0
-       16 CAPTURE                          VAL R4
-       17 CAPTURE                          VAL R6
-       18 NEWTABLE                         R9 0 2
-       20 MOVE                             R10 R4
-       21 MOVE                             R11 R6
-       22 SETLIST                          R9 R10 2 [1]
-       24 CALL                             R7 2 1
-       25 GETUPVAL                         R8 1
-       26 GETTABLEKS                       R8 R8 K2 ["useCallback"]
-       28 NEWCLOSURE                       R9 P1
-       29 CAPTURE                          VAL R4
-       30 CAPTURE                          VAL R6
-       31 CAPTURE                          VAL R5
-       32 NEWTABLE                         R10 0 3
-       34 MOVE                             R11 R4
-       35 MOVE                             R12 R6
-       36 MOVE                             R13 R5
-       37 SETLIST                          R10 R11 3 [1]
-       39 CALL                             R8 2 1
-       40 LOADNIL                          R9
-       41 LOADNIL                          R10
-       42 GETUPVAL                         R11 4
-       43 GETTABLEKS                       R11 R11 K3 ["FFlagAssistantMultiPlayerAgents"]
-       45 JUMPIFNOT                        R11 ; [+6]
-       46 GETUPVAL                         R11 5
-       47 CALL                             R11 0 1
-       48 GETTABLEKS                       R9 R11 K4 ["isMultiPlayerClientAgent"]
-       50 GETTABLEKS                       R10 R11 K5 ["isMultiPlayerClientAgentRunning"]
-       52 GETUPVAL                         R11 4
-       53 GETTABLEKS                       R11 R11 K6 ["FFlagAssistantFixToolDisappear"]
-       55 JUMPIFNOT                        R11 ; [+14]
-       56 GETUPVAL                         R11 1
-       57 GETTABLEKS                       R11 R11 K7 ["useEffect"]
-       59 NEWCLOSURE                       R12 P2
-       60 CAPTURE                          VAL R7
-       61 CAPTURE                          VAL R2
-       62 CAPTURE                          UPVAL U6
-       63 NEWTABLE                         R13 0 2
-       65 MOVE                             R14 R7
-       66 MOVE                             R15 R2
-       67 SETLIST                          R13 R14 2 [1]
-       69 CALL                             R11 2 0
-       70 LOADNIL                          R11
-       71 GETUPVAL                         R12 1
-       72 GETTABLEKS                       R12 R12 K8 ["useContext"]
-       74 GETUPVAL                         R13 7
-       75 GETTABLEKS                       R13 R13 K9 ["Context"]
-       77 CALL                             R12 1 1
-       78 GETUPVAL                         R13 8
-       79 CALL                             R13 0 1
-       80 JUMPIF                           R13 ; [+13]
-       81 MOVE                             R13 R12
-       82 JUMPIFNOT                        R13 ; [+11]
-       83 GETTABLEKS                       R14 R12 K10 ["selectedProvider"]
-       85 GETUPVAL                         R15 9
-       86 GETTABLEKS                       R15 R15 K11 ["LLMProviderTypes"]
-       88 GETTABLEKS                       R15 R15 K12 ["Studio"]
-       90 JUMPIFEQ                         R14 R15 ; [+2]
-       92 LOADB                            R13 0 +1
-       93 LOADB                            R13 1
-       94 MOVE                             R11 R13
-       95 GETUPVAL                         R13 1
-       96 GETTABLEKS                       R13 R13 K7 ["useEffect"]
-       98 NEWCLOSURE                       R14 P3
-       99 CAPTURE                          VAL R1
-      100 CAPTURE                          REF R11
-      101 CAPTURE                          VAL R6
-      102 CAPTURE                          UPVAL U4
-      103 CAPTURE                          REF R9
-      104 CAPTURE                          REF R10
-      105 CAPTURE                          VAL R3
-      106 NEWTABLE                         R15 0 5
-      108 MOVE                             R16 R1
-      109 MOVE                             R17 R11
-      110 MOVE                             R18 R6
-      111 MOVE                             R19 R9
-      112 MOVE                             R20 R10
-      113 SETLIST                          R15 R16 5 [1]
-      115 CALL                             R13 2 0
-      116 GETUPVAL                         R13 1
-      117 GETTABLEKS                       R13 R13 K1 ["useMemo"]
-      119 NEWCLOSURE                       R14 P4
-      120 CAPTURE                          UPVAL U10
-      121 CAPTURE                          VAL R2
-      122 CAPTURE                          VAL R7
-      123 CAPTURE                          VAL R8
-      124 NEWTABLE                         R15 0 3
-      126 MOVE                             R16 R2
-      127 MOVE                             R17 R7
-      128 MOVE                             R18 R8
-      129 SETLIST                          R15 R16 3 [1]
-      131 CALL                             R13 2 1
-      132 GETUPVAL                         R14 11
-      133 GETUPVAL                         R15 12
-      134 GETTABLEKS                       R15 R15 K13 ["Components"]
-      136 GETTABLEKS                       R15 R15 K14 ["Contexts"]
-      138 GETTABLEKS                       R15 R15 K15 ["OptionsContextProvider"]
-      140 DUPTABLE                         R16 K17 [{"options"}]
-      141 SETTABLEKS                       R13 R16 K16 ["options"]
-      143 GETTABLEKS                       R17 R0 K18 ["children"]
-      145 CALL                             R14 3 -1
-      146 CLOSEUPVALS                      R9
-      147 RETURN                           R14 -1
+       16 CAPTURE                          UPVAL U4
+       17 CAPTURE                          VAL R4
+       18 CAPTURE                          VAL R6
+       19 NEWTABLE                         R9 0 2
+       21 MOVE                             R10 R4
+       22 MOVE                             R11 R6
+       23 SETLIST                          R9 R10 2 [1]
+       25 CALL                             R7 2 1
+       26 GETUPVAL                         R8 1
+       27 GETTABLEKS                       R8 R8 K2 ["useCallback"]
+       29 NEWCLOSURE                       R9 P1
+       30 CAPTURE                          VAL R4
+       31 CAPTURE                          VAL R6
+       32 CAPTURE                          VAL R5
+       33 NEWTABLE                         R10 0 3
+       35 MOVE                             R11 R4
+       36 MOVE                             R12 R6
+       37 MOVE                             R13 R5
+       38 SETLIST                          R10 R11 3 [1]
+       40 CALL                             R8 2 1
+       41 LOADNIL                          R9
+       42 LOADNIL                          R10
+       43 GETUPVAL                         R11 5
+       44 GETTABLEKS                       R11 R11 K3 ["FFlagAssistantMultiPlayerAgents"]
+       46 JUMPIFNOT                        R11 ; [+6]
+       47 GETUPVAL                         R11 6
+       48 CALL                             R11 0 1
+       49 GETTABLEKS                       R9 R11 K4 ["isMultiPlayerClientAgent"]
+       51 GETTABLEKS                       R10 R11 K5 ["isMultiPlayerClientAgentRunning"]
+       53 GETUPVAL                         R11 5
+       54 GETTABLEKS                       R11 R11 K6 ["FFlagAssistantFixToolDisappear"]
+       56 JUMPIFNOT                        R11 ; [+14]
+       57 GETUPVAL                         R11 1
+       58 GETTABLEKS                       R11 R11 K7 ["useEffect"]
+       60 NEWCLOSURE                       R12 P2
+       61 CAPTURE                          VAL R7
+       62 CAPTURE                          VAL R2
+       63 CAPTURE                          UPVAL U7
+       64 NEWTABLE                         R13 0 2
+       66 MOVE                             R14 R7
+       67 MOVE                             R15 R2
+       68 SETLIST                          R13 R14 2 [1]
+       70 CALL                             R11 2 0
+       71 LOADNIL                          R11
+       72 GETUPVAL                         R12 1
+       73 GETTABLEKS                       R12 R12 K8 ["useContext"]
+       75 GETUPVAL                         R13 8
+       76 GETTABLEKS                       R13 R13 K9 ["Context"]
+       78 CALL                             R12 1 1
+       79 GETUPVAL                         R13 9
+       80 CALL                             R13 0 1
+       81 JUMPIF                           R13 ; [+13]
+       82 MOVE                             R13 R12
+       83 JUMPIFNOT                        R13 ; [+11]
+       84 GETTABLEKS                       R14 R12 K10 ["selectedProvider"]
+       86 GETUPVAL                         R15 10
+       87 GETTABLEKS                       R15 R15 K11 ["LLMProviderTypes"]
+       89 GETTABLEKS                       R15 R15 K12 ["Studio"]
+       91 JUMPIFEQ                         R14 R15 ; [+2]
+       93 LOADB                            R13 0 +1
+       94 LOADB                            R13 1
+       95 MOVE                             R11 R13
+       96 GETUPVAL                         R13 1
+       97 GETTABLEKS                       R13 R13 K7 ["useEffect"]
+       99 NEWCLOSURE                       R14 P3
+      100 CAPTURE                          VAL R1
+      101 CAPTURE                          REF R11
+      102 CAPTURE                          VAL R6
+      103 CAPTURE                          UPVAL U5
+      104 CAPTURE                          REF R9
+      105 CAPTURE                          REF R10
+      106 CAPTURE                          VAL R3
+      107 NEWTABLE                         R15 0 5
+      109 MOVE                             R16 R1
+      110 MOVE                             R17 R11
+      111 MOVE                             R18 R6
+      112 MOVE                             R19 R9
+      113 MOVE                             R20 R10
+      114 SETLIST                          R15 R16 5 [1]
+      116 CALL                             R13 2 0
+      117 GETUPVAL                         R13 1
+      118 GETTABLEKS                       R13 R13 K1 ["useMemo"]
+      120 NEWCLOSURE                       R14 P4
+      121 CAPTURE                          UPVAL U11
+      122 CAPTURE                          VAL R2
+      123 CAPTURE                          VAL R7
+      124 CAPTURE                          VAL R8
+      125 NEWTABLE                         R15 0 3
+      127 MOVE                             R16 R2
+      128 MOVE                             R17 R7
+      129 MOVE                             R18 R8
+      130 SETLIST                          R15 R16 3 [1]
+      132 CALL                             R13 2 1
+      133 GETUPVAL                         R14 12
+      134 GETUPVAL                         R15 13
+      135 GETTABLEKS                       R15 R15 K13 ["Components"]
+      137 GETTABLEKS                       R15 R15 K14 ["Contexts"]
+      139 GETTABLEKS                       R15 R15 K15 ["OptionsContextProvider"]
+      141 DUPTABLE                         R16 K17 [{"options"}]
+      142 SETTABLEKS                       R13 R16 K16 ["options"]
+      144 GETTABLEKS                       R17 R0 K18 ["children"]
+      146 CALL                             R14 3 -1
+      147 CLOSEUPVALS                      R9
+      148 RETURN                           R14 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -346,108 +352,112 @@ MAIN:
        90 GETTABLEKS                       R15 R1 K30 ["FlagUtils"]
        92 GETTABLEKS                       R15 R15 K31 ["getIsAnimationGenEnabled"]
        94 GETTABLEKS                       R16 R1 K30 ["FlagUtils"]
-       96 GETTABLEKS                       R16 R16 K32 ["getIsAssistantUseRemoteService"]
+       96 GETTABLEKS                       R16 R16 K32 ["getIsAssistantBuildParityUX"]
        98 GETTABLEKS                       R16 R16 K33 ["get"]
-      100 GETTABLEKS                       R17 R3 K34 ["createElement"]
-      102 NEWTABLE                         R18 32 0
-      104 GETTABLEKS                       R19 R14 K35 ["AnimationGen"]
-      106 MOVE                             R21 R15
-      107 CALL                             R21 0 1
-      108 JUMPIFNOT                        R21 ; [+2]
-      109 LOADK                            R20 K35 ["AnimationGen"]
-      110 JUMP                             ; [+1]
-      111 LOADNIL                          R20
-      112 SETTABLE                         R20 R18 R19
-      113 GETTABLEKS                       R19 R14 K36 ["AssetInsert"]
-      115 LOADK                            R20 K36 ["AssetInsert"]
-      116 SETTABLE                         R20 R18 R19
-      117 GETTABLEKS                       R19 R14 K37 ["AssetSearch"]
-      119 LOADK                            R20 K37 ["AssetSearch"]
-      120 SETTABLE                         R20 R18 R19
-      121 GETTABLEKS                       R19 R14 K38 ["AvatarAutoSetup"]
-      123 GETTABLEKS                       R21 R10 K39 ["FFlagAssistantAvatarAutoSetupTool"]
-      125 JUMPIFNOT                        R21 ; [+2]
-      126 LOADK                            R20 K38 ["AvatarAutoSetup"]
-      127 JUMP                             ; [+1]
-      128 LOADNIL                          R20
-      129 SETTABLE                         R20 R18 R19
-      130 GETTABLEKS                       R19 R14 K40 ["AvatarGen"]
-      132 GETTABLEKS                       R21 R10 K41 ["FFlagAssistantAvatarGenTool"]
-      134 JUMPIFNOT                        R21 ; [+2]
-      135 LOADK                            R20 K40 ["AvatarGen"]
-      136 JUMP                             ; [+1]
-      137 LOADNIL                          R20
-      138 SETTABLE                         R20 R18 R19
-      139 GETTABLEKS                       R19 R14 K42 ["CharacterNavigation"]
-      141 LOADK                            R20 K42 ["CharacterNavigation"]
-      142 SETTABLE                         R20 R18 R19
-      143 GETTABLEKS                       R19 R14 K43 ["ExecuteLuau"]
-      145 LOADK                            R20 K43 ["ExecuteLuau"]
-      146 SETTABLE                         R20 R18 R19
-      147 GETTABLEKS                       R19 R14 K44 ["GetConsoleOutput"]
-      149 LOADK                            R20 K44 ["GetConsoleOutput"]
-      150 SETTABLE                         R20 R18 R19
-      151 GETTABLEKS                       R19 R14 K45 ["GetStudioState"]
-      153 LOADK                            R20 K45 ["GetStudioState"]
-      154 SETTABLE                         R20 R18 R19
-      155 GETTABLEKS                       R19 R14 K46 ["MaterialGen"]
-      157 LOADK                            R20 K47 ["GenerateMaterial"]
-      158 SETTABLE                         R20 R18 R19
-      159 GETTABLEKS                       R19 R14 K48 ["MeshGen"]
-      161 LOADK                            R20 K48 ["MeshGen"]
-      162 SETTABLE                         R20 R18 R19
-      163 GETTABLEKS                       R19 R14 K49 ["MultiEdit"]
-      165 LOADK                            R20 K50 ["MultiEditUpdated"]
-      166 SETTABLE                         R20 R18 R19
-      167 GETTABLEKS                       R19 R14 K51 ["PrimitiveGen"]
-      169 LOADK                            R20 K51 ["PrimitiveGen"]
-      170 SETTABLE                         R20 R18 R19
-      171 GETTABLEKS                       R19 R14 K52 ["ScreenCapture"]
-      173 LOADK                            R20 K52 ["ScreenCapture"]
-      174 SETTABLE                         R20 R18 R19
-      175 GETTABLEKS                       R19 R14 K53 ["StartStopPlay"]
-      177 LOADK                            R20 K53 ["StartStopPlay"]
-      178 SETTABLE                         R20 R18 R19
-      179 GETTABLEKS                       R19 R14 K54 ["UploadImage"]
-      181 LOADK                            R20 K54 ["UploadImage"]
-      182 SETTABLE                         R20 R18 R19
-      183 GETTABLEKS                       R19 R14 K55 ["UserKeyboardInput"]
-      185 LOADK                            R20 K55 ["UserKeyboardInput"]
-      186 SETTABLE                         R20 R18 R19
-      187 GETTABLEKS                       R19 R14 K56 ["UserMouseInput"]
-      189 LOADK                            R20 K56 ["UserMouseInput"]
-      190 SETTABLE                         R20 R18 R19
-      191 GETTABLEKS                       R19 R10 K57 ["FFlagAssistantMultiPlayerAgents"]
-      193 JUMPIFNOT                        R19 ; [+16]
-      194 GETTABLEKS                       R19 R14 K58 ["StartMultiPlayerAgents"]
-      196 LOADK                            R20 K58 ["StartMultiPlayerAgents"]
-      197 SETTABLE                         R20 R18 R19
-      198 GETTABLEKS                       R19 R14 K59 ["StopMultiPlayerAgents"]
-      200 LOADK                            R20 K59 ["StopMultiPlayerAgents"]
-      201 SETTABLE                         R20 R18 R19
-      202 GETTABLEKS                       R19 R14 K60 ["MultiPlayerAgentsCommunication"]
-      204 LOADK                            R20 K60 ["MultiPlayerAgentsCommunication"]
-      205 SETTABLE                         R20 R18 R19
-      206 GETTABLEKS                       R19 R14 K61 ["WaitForMultiPlayerAgentsCommunication"]
-      208 LOADK                            R20 K61 ["WaitForMultiPlayerAgentsCommunication"]
-      209 SETTABLE                         R20 R18 R19
-      210 DUPCLOSURE                       R19 K62 [PROTO_2]
-      211 CAPTURE                          VAL R18
-      212 CAPTURE                          VAL R13
-      213 CAPTURE                          VAL R10
-      214 CAPTURE                          VAL R12
-      215 DUPCLOSURE                       R20 K63 [PROTO_10]
-      216 CAPTURE                          VAL R11
-      217 CAPTURE                          VAL R3
-      218 CAPTURE                          VAL R8
-      219 CAPTURE                          VAL R6
-      220 CAPTURE                          VAL R10
-      221 CAPTURE                          VAL R7
-      222 CAPTURE                          VAL R4
-      223 CAPTURE                          VAL R9
-      224 CAPTURE                          VAL R16
-      225 CAPTURE                          VAL R5
-      226 CAPTURE                          VAL R19
-      227 CAPTURE                          VAL R17
-      228 CAPTURE                          VAL R1
-      229 RETURN                           R20 1
+      100 GETTABLEKS                       R17 R1 K30 ["FlagUtils"]
+      102 GETTABLEKS                       R17 R17 K34 ["getIsAssistantUseRemoteService"]
+      104 GETTABLEKS                       R17 R17 K33 ["get"]
+      106 GETTABLEKS                       R18 R3 K35 ["createElement"]
+      108 NEWTABLE                         R19 32 0
+      110 GETTABLEKS                       R20 R14 K36 ["AnimationGen"]
+      112 MOVE                             R22 R15
+      113 CALL                             R22 0 1
+      114 JUMPIFNOT                        R22 ; [+2]
+      115 LOADK                            R21 K36 ["AnimationGen"]
+      116 JUMP                             ; [+1]
+      117 LOADNIL                          R21
+      118 SETTABLE                         R21 R19 R20
+      119 GETTABLEKS                       R20 R14 K37 ["AssetInsert"]
+      121 LOADK                            R21 K37 ["AssetInsert"]
+      122 SETTABLE                         R21 R19 R20
+      123 GETTABLEKS                       R20 R14 K38 ["AssetSearch"]
+      125 LOADK                            R21 K38 ["AssetSearch"]
+      126 SETTABLE                         R21 R19 R20
+      127 GETTABLEKS                       R20 R14 K39 ["AvatarAutoSetup"]
+      129 GETTABLEKS                       R22 R10 K40 ["FFlagAssistantAvatarAutoSetupTool"]
+      131 JUMPIFNOT                        R22 ; [+2]
+      132 LOADK                            R21 K39 ["AvatarAutoSetup"]
+      133 JUMP                             ; [+1]
+      134 LOADNIL                          R21
+      135 SETTABLE                         R21 R19 R20
+      136 GETTABLEKS                       R20 R14 K41 ["AvatarGen"]
+      138 GETTABLEKS                       R22 R10 K42 ["FFlagAssistantAvatarGenTool"]
+      140 JUMPIFNOT                        R22 ; [+2]
+      141 LOADK                            R21 K41 ["AvatarGen"]
+      142 JUMP                             ; [+1]
+      143 LOADNIL                          R21
+      144 SETTABLE                         R21 R19 R20
+      145 GETTABLEKS                       R20 R14 K43 ["CharacterNavigation"]
+      147 LOADK                            R21 K43 ["CharacterNavigation"]
+      148 SETTABLE                         R21 R19 R20
+      149 GETTABLEKS                       R20 R14 K44 ["ExecuteLuau"]
+      151 LOADK                            R21 K44 ["ExecuteLuau"]
+      152 SETTABLE                         R21 R19 R20
+      153 GETTABLEKS                       R20 R14 K45 ["GetConsoleOutput"]
+      155 LOADK                            R21 K45 ["GetConsoleOutput"]
+      156 SETTABLE                         R21 R19 R20
+      157 GETTABLEKS                       R20 R14 K46 ["GetStudioState"]
+      159 LOADK                            R21 K46 ["GetStudioState"]
+      160 SETTABLE                         R21 R19 R20
+      161 GETTABLEKS                       R20 R14 K47 ["MaterialGen"]
+      163 LOADK                            R21 K48 ["GenerateMaterial"]
+      164 SETTABLE                         R21 R19 R20
+      165 GETTABLEKS                       R20 R14 K49 ["MeshGen"]
+      167 LOADK                            R21 K49 ["MeshGen"]
+      168 SETTABLE                         R21 R19 R20
+      169 GETTABLEKS                       R20 R14 K50 ["MultiEdit"]
+      171 LOADK                            R21 K51 ["MultiEditUpdated"]
+      172 SETTABLE                         R21 R19 R20
+      173 GETTABLEKS                       R20 R14 K52 ["PrimitiveGen"]
+      175 LOADK                            R21 K52 ["PrimitiveGen"]
+      176 SETTABLE                         R21 R19 R20
+      177 GETTABLEKS                       R20 R14 K53 ["ScreenCapture"]
+      179 LOADK                            R21 K53 ["ScreenCapture"]
+      180 SETTABLE                         R21 R19 R20
+      181 GETTABLEKS                       R20 R14 K54 ["StartStopPlay"]
+      183 LOADK                            R21 K54 ["StartStopPlay"]
+      184 SETTABLE                         R21 R19 R20
+      185 GETTABLEKS                       R20 R14 K55 ["UploadImage"]
+      187 LOADK                            R21 K55 ["UploadImage"]
+      188 SETTABLE                         R21 R19 R20
+      189 GETTABLEKS                       R20 R14 K56 ["UserKeyboardInput"]
+      191 LOADK                            R21 K56 ["UserKeyboardInput"]
+      192 SETTABLE                         R21 R19 R20
+      193 GETTABLEKS                       R20 R14 K57 ["UserMouseInput"]
+      195 LOADK                            R21 K57 ["UserMouseInput"]
+      196 SETTABLE                         R21 R19 R20
+      197 GETTABLEKS                       R20 R10 K58 ["FFlagAssistantMultiPlayerAgents"]
+      199 JUMPIFNOT                        R20 ; [+16]
+      200 GETTABLEKS                       R20 R14 K59 ["StartMultiPlayerAgents"]
+      202 LOADK                            R21 K59 ["StartMultiPlayerAgents"]
+      203 SETTABLE                         R21 R19 R20
+      204 GETTABLEKS                       R20 R14 K60 ["StopMultiPlayerAgents"]
+      206 LOADK                            R21 K60 ["StopMultiPlayerAgents"]
+      207 SETTABLE                         R21 R19 R20
+      208 GETTABLEKS                       R20 R14 K61 ["MultiPlayerAgentsCommunication"]
+      210 LOADK                            R21 K61 ["MultiPlayerAgentsCommunication"]
+      211 SETTABLE                         R21 R19 R20
+      212 GETTABLEKS                       R20 R14 K62 ["WaitForMultiPlayerAgentsCommunication"]
+      214 LOADK                            R21 K62 ["WaitForMultiPlayerAgentsCommunication"]
+      215 SETTABLE                         R21 R19 R20
+      216 DUPCLOSURE                       R20 K63 [PROTO_2]
+      217 CAPTURE                          VAL R19
+      218 CAPTURE                          VAL R13
+      219 CAPTURE                          VAL R10
+      220 CAPTURE                          VAL R12
+      221 DUPCLOSURE                       R21 K64 [PROTO_10]
+      222 CAPTURE                          VAL R11
+      223 CAPTURE                          VAL R3
+      224 CAPTURE                          VAL R8
+      225 CAPTURE                          VAL R6
+      226 CAPTURE                          VAL R16
+      227 CAPTURE                          VAL R10
+      228 CAPTURE                          VAL R7
+      229 CAPTURE                          VAL R4
+      230 CAPTURE                          VAL R9
+      231 CAPTURE                          VAL R17
+      232 CAPTURE                          VAL R5
+      233 CAPTURE                          VAL R20
+      234 CAPTURE                          VAL R18
+      235 CAPTURE                          VAL R1
+      236 RETURN                           R21 1

@@ -25,46 +25,27 @@ MAIN:
         7 GETTABLEKS                       R0 R0 K2 ["Parent"]
         9 GETIMPORT                        R1 K4 [require]
        11 GETTABLEKS                       R2 R0 K5 ["Packages"]
-       13 GETTABLEKS                       R2 R2 K6 ["Rodux"]
+       13 GETTABLEKS                       R2 R2 K6 ["Framework"]
        15 CALL                             R1 1 1
-       16 GETIMPORT                        R2 K4 [require]
-       18 GETTABLEKS                       R3 R0 K5 ["Packages"]
-       20 GETTABLEKS                       R3 R3 K7 ["Framework"]
-       22 CALL                             R2 1 1
-       23 GETTABLEKS                       R3 R2 K8 ["TestHelpers"]
-       25 GETTABLEKS                       R4 R2 K9 ["ContextServices"]
-       27 GETIMPORT                        R5 K4 [require]
-       29 GETTABLEKS                       R6 R0 K10 ["Src"]
-       31 GETTABLEKS                       R6 R6 K11 ["Reducers"]
-       33 GETTABLEKS                       R6 R6 K12 ["MainReducer"]
-       35 CALL                             R5 1 1
-       36 GETIMPORT                        R6 K4 [require]
-       38 GETTABLEKS                       R7 R0 K10 ["Src"]
-       40 GETTABLEKS                       R7 R7 K13 ["Resources"]
-       42 GETTABLEKS                       R7 R7 K14 ["MakeTheme"]
-       44 CALL                             R6 1 1
-       45 NEWTABLE                         R7 0 4
-       47 GETTABLEKS                       R8 R4 K15 ["Analytics"]
-       49 GETTABLEKS                       R8 R8 K16 ["mock"]
-       51 CALL                             R8 0 1
-       52 GETTABLEKS                       R9 R4 K17 ["Localization"]
-       54 GETTABLEKS                       R9 R9 K16 ["mock"]
-       56 CALL                             R9 0 1
-       57 GETTABLEKS                       R10 R4 K18 ["Store"]
-       59 GETTABLEKS                       R10 R10 K19 ["new"]
-       61 GETTABLEKS                       R11 R1 K18 ["Store"]
-       63 GETTABLEKS                       R11 R11 K19 ["new"]
-       65 MOVE                             R12 R5
-       66 LOADNIL                          R13
-       67 LOADNIL                          R14
-       68 LOADNIL                          R15
-       69 CALL                             R11 4 -1
-       70 CALL                             R10 -1 1
-       71 MOVE                             R11 R6
-       72 LOADB                            R12 1
-       73 CALL                             R11 1 -1
-       74 SETLIST                          R7 R8 -1 [1]
-       76 DUPCLOSURE                       R8 K20 [PROTO_0]
-       77 CAPTURE                          VAL R3
-       78 CAPTURE                          VAL R7
-       79 RETURN                           R8 1
+       16 GETTABLEKS                       R2 R1 K7 ["TestHelpers"]
+       18 GETTABLEKS                       R3 R1 K8 ["ContextServices"]
+       20 GETIMPORT                        R4 K4 [require]
+       22 GETTABLEKS                       R5 R0 K9 ["Src"]
+       24 GETTABLEKS                       R5 R5 K10 ["Resources"]
+       26 GETTABLEKS                       R5 R5 K11 ["MakeTheme"]
+       28 CALL                             R4 1 1
+       29 NEWTABLE                         R5 0 3
+       31 GETTABLEKS                       R6 R3 K12 ["Analytics"]
+       33 GETTABLEKS                       R6 R6 K13 ["mock"]
+       35 CALL                             R6 0 1
+       36 GETTABLEKS                       R7 R3 K14 ["Localization"]
+       38 GETTABLEKS                       R7 R7 K13 ["mock"]
+       40 CALL                             R7 0 1
+       41 MOVE                             R8 R4
+       42 LOADB                            R9 1
+       43 CALL                             R8 1 -1
+       44 SETLIST                          R5 R6 -1 [1]
+       46 DUPCLOSURE                       R6 K15 [PROTO_0]
+       47 CAPTURE                          VAL R2
+       48 CAPTURE                          VAL R5
+       49 RETURN                           R6 1

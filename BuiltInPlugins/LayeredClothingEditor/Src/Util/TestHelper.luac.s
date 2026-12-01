@@ -5,12 +5,20 @@ PROTO_0:
         4 RETURN                           R0 0
 
 PROTO_1:
-        0 GETIMPORT                        R0 K1 [wait]
-        2 LOADK                            R1 K2 [0.1]
-        3 CALL                             R0 1 0
-        4 RETURN                           R0 0
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["act"]
+        3 DUPCLOSURE                       R1 K1 [PROTO_0]
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
 
 PROTO_2:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["act"]
+        3 DUPCLOSURE                       R1 K1 [PROTO_0]
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
+
+PROTO_3:
         0 NEWTABLE                         R0 0 1
         2 GETUPVAL                         R1 0
         3 GETTABLEKS                       R1 R1 K0 ["thunkMiddleware"]
@@ -24,43 +32,16 @@ PROTO_2:
        15 CALL                             R1 3 -1
        16 RETURN                           R1 -1
 
-PROTO_3:
-        0 MOVE                             R4 R1
-        1 NAMECALL                         R2 R0 K0 ["click"]
-        3 CALL                             R2 2 0
-        4 GETIMPORT                        R2 K2 [wait]
-        6 LOADK                            R3 K3 [0.1]
-        7 CALL                             R2 1 0
-        8 RETURN                           R0 0
-
 PROTO_4:
         0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["clickXPath"]
-        3 MOVE                             R3 R0
-        4 LOADN                            R4 2
-        5 CALL                             R2 2 1
-        6 GETIMPORT                        R3 K2 [wait]
-        8 LOADK                            R4 K3 [0.1]
-        9 CALL                             R3 1 0
-       10 GETIMPORT                        R5 K7 [Enum.KeyCode.Backspace]
-       12 NAMECALL                         R3 R2 K8 ["sendKey"]
-       14 CALL                             R3 2 0
-       15 GETIMPORT                        R3 K2 [wait]
-       17 LOADK                            R4 K3 [0.1]
-       18 CALL                             R3 1 0
-       19 MOVE                             R5 R1
-       20 NAMECALL                         R3 R2 K9 ["sendText"]
-       22 CALL                             R3 2 0
-       23 GETIMPORT                        R3 K2 [wait]
-       25 LOADK                            R4 K3 [0.1]
-       26 CALL                             R3 1 0
-       27 GETIMPORT                        R5 K11 [Enum.KeyCode.Return]
-       29 NAMECALL                         R3 R2 K8 ["sendKey"]
-       31 CALL                             R3 2 0
-       32 GETIMPORT                        R3 K2 [wait]
-       34 LOADK                            R4 K3 [0.1]
-       35 CALL                             R3 1 0
-       36 RETURN                           R0 0
+        1 MOVE                             R3 R0
+        2 MOVE                             R4 R1
+        3 CALL                             R2 2 0
+        4 GETUPVAL                         R2 1
+        5 GETTABLEKS                       R2 R2 K0 ["act"]
+        7 DUPCLOSURE                       R3 K1 [PROTO_0]
+        8 CALL                             R2 1 0
+        9 RETURN                           R0 0
 
 PROTO_5:
         0 GETUPVAL                         R0 0
@@ -72,25 +53,30 @@ PROTO_5:
         8 CALL                             R0 3 1
         9 GETUPVAL                         R1 1
        10 GETTABLEKS                       R1 R1 K4 ["new"]
-       12 GETIMPORT                        R3 K6 [game]
-       14 GETTABLEKS                       R3 R3 K7 ["CoreGui"]
-       16 GETTABLE                         R2 R3 R0
-       17 CALL                             R1 1 1
-       18 GETUPVAL                         R4 1
-       19 GETTABLEKS                       R4 R4 K4 ["new"]
-       21 LOADK                            R5 K8 ["SolidBackground.ButtonContainer.1.Contents.TextButton"]
-       22 CALL                             R4 1 -1
-       23 NAMECALL                         R2 R1 K9 ["cat"]
-       25 CALL                             R2 -1 1
-       26 GETUPVAL                         R3 2
-       27 GETTABLEKS                       R3 R3 K10 ["waitForXPathInstance"]
-       29 MOVE                             R4 R2
-       30 CALL                             R3 1 0
-       31 GETUPVAL                         R3 2
-       32 GETTABLEKS                       R3 R3 K11 ["clickXPath"]
-       34 MOVE                             R4 R2
-       35 CALL                             R3 1 0
-       36 RETURN                           R0 0
+       12 GETIMPORT                        R2 K6 [game]
+       14 GETTABLEKS                       R2 R2 K7 ["CoreGui"]
+       16 CALL                             R1 1 1
+       17 GETUPVAL                         R3 1
+       18 GETTABLEKS                       R3 R3 K8 ["fromChildName"]
+       20 MOVE                             R4 R0
+       21 CALL                             R3 1 -1
+       22 NAMECALL                         R1 R1 K9 ["cat"]
+       24 CALL                             R1 -1 1
+       25 GETUPVAL                         R4 1
+       26 GETTABLEKS                       R4 R4 K4 ["new"]
+       28 LOADK                            R5 K10 ["SolidBackground.ButtonContainer.1.Contents.TextButton"]
+       29 CALL                             R4 1 -1
+       30 NAMECALL                         R2 R1 K9 ["cat"]
+       32 CALL                             R2 -1 1
+       33 GETUPVAL                         R3 2
+       34 GETTABLEKS                       R3 R3 K11 ["waitForXPathInstance"]
+       36 MOVE                             R4 R2
+       37 CALL                             R3 1 0
+       38 GETUPVAL                         R3 2
+       39 GETTABLEKS                       R3 R3 K12 ["clickXPath"]
+       41 MOVE                             R4 R2
+       42 CALL                             R3 1 0
+       43 RETURN                           R0 0
 
 PROTO_6:
         0 GETUPVAL                         R2 0
@@ -129,10 +115,11 @@ PROTO_6:
        42 GETTABLEKS                       R5 R5 K9 ["clickXPath"]
        44 MOVE                             R6 R4
        45 CALL                             R5 1 0
-       46 GETIMPORT                        R5 K11 [wait]
-       48 LOADK                            R6 K12 [0.1]
-       49 CALL                             R5 1 0
-       50 RETURN                           R0 0
+       46 GETUPVAL                         R5 2
+       47 GETTABLEKS                       R5 R5 K10 ["act"]
+       49 DUPCLOSURE                       R6 K11 [PROTO_0]
+       50 CALL                             R5 1 0
+       51 RETURN                           R0 0
 
 PROTO_7:
         0 GETUPVAL                         R2 0
@@ -216,10 +203,11 @@ PROTO_7:
        99 GETTABLEKS                       R8 R8 K10 ["clickXPath"]
       101 MOVE                             R9 R7
       102 CALL                             R8 1 0
-      103 GETIMPORT                        R8 K12 [wait]
-      105 LOADK                            R9 K13 [0.1]
-      106 CALL                             R8 1 0
-      107 RETURN                           R0 0
+      103 GETUPVAL                         R8 2
+      104 GETTABLEKS                       R8 R8 K11 ["act"]
+      106 DUPCLOSURE                       R9 K12 [PROTO_0]
+      107 CALL                             R8 1 0
+      108 RETURN                           R0 0
 
 PROTO_8:
         0 GETUPVAL                         R1 0
@@ -287,22 +275,31 @@ PROTO_10:
 
 PROTO_11:
         0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["new"]
+        1 GETTABLEKS                       R2 R2 K0 ["waitForXPathInstance"]
         3 MOVE                             R3 R0
         4 CALL                             R2 1 1
-        5 GETUPVAL                         R3 1
-        6 GETTABLEKS                       R3 R3 K1 ["clickElement"]
-        8 MOVE                             R4 R2
-        9 MOVE                             R5 R1
-       10 CALL                             R3 2 0
-       11 RETURN                           R2 1
+        5 LOADK                            R5 K1 ["clickXPath found no instance at %*"]
+        6 NAMECALL                         R7 R0 K2 ["toString"]
+        8 CALL                             R7 1 1
+        9 NAMECALL                         R5 R5 K3 ["format"]
+       11 CALL                             R5 2 1
+       12 FASTCALL2                        ASSERT R2 R5 ; [+4]
+       14 MOVE                             R4 R2
+       15 GETIMPORT                        R3 K5 [assert]
+       17 CALL                             R3 2 0
+       18 GETUPVAL                         R3 0
+       19 GETTABLEKS                       R3 R3 K6 ["clickInstance"]
+       21 MOVE                             R4 R2
+       22 MOVE                             R5 R1
+       23 CALL                             R3 2 0
+       24 RETURN                           R2 1
 
 PROTO_12:
         0 GETIMPORT                        R1 K2 [os.time]
         2 CALL                             R1 0 1
         3 MOVE                             R2 R0
         4 CALL                             R2 0 1
-        5 JUMPIF                           R2 ; [+14]
+        5 JUMPIF                           R2 ; [+15]
         6 GETIMPORT                        R3 K2 [os.time]
         8 CALL                             R3 0 1
         9 SUB                              R2 R3 R1
@@ -310,12 +307,13 @@ PROTO_12:
        11 JUMPIFNOTLT                      R3 R2 ; [+3]
        13 LOADB                            R2 0
        14 RETURN                           R2 1
-       15 GETIMPORT                        R2 K4 [wait]
-       17 LOADK                            R3 K5 [0.1]
-       18 CALL                             R2 1 0
-       19 JUMPBACK                         ; [-17]
-       20 LOADB                            R2 1
-       21 RETURN                           R2 1
+       15 GETUPVAL                         R2 0
+       16 GETTABLEKS                       R2 R2 K3 ["act"]
+       18 DUPCLOSURE                       R3 K4 [PROTO_0]
+       19 CALL                             R2 1 0
+       20 JUMPBACK                         ; [-18]
+       21 LOADB                            R2 1
+       22 RETURN                           R2 1
 
 PROTO_13:
         0 GETUPVAL                         R1 0
@@ -342,12 +340,56 @@ PROTO_15:
        10 RETURN                           R2 1
 
 PROTO_16:
+        0 GETIMPORT                        R0 K1 [game]
+        2 LOADK                            R2 K2 ["InsertService"]
+        3 NAMECALL                         R0 R0 K3 ["GetService"]
+        5 CALL                             R0 2 1
+        6 GETUPVAL                         R2 0
+        7 GETTABLEKS                       R2 R2 K4 ["MANNEQUIN_MOCK_PATH"]
+        9 NAMECALL                         R0 R0 K5 ["LoadLocalAsset"]
+       11 CALL                             R0 2 -1
+       12 RETURN                           R0 -1
+
+PROTO_17:
+        0 GETUPVAL                         R0 0
+        1 JUMPIFNOTEQKNIL                  R0 ; [+14]
+        3 DUPCLOSURE                       R1 K0 [PROTO_16]
+        4 CAPTURE                          UPVAL U1
+        5 FASTPCALL                        pcall 1 ; [+2]
+        6 GETIMPORT                        R0 K2 [pcall]
+        8 CALL                             R0 1 2
+        9 MOVE                             R2 R0
+       10 JUMPIFNOT                        R2 ; [+4]
+       11 JUMPIFNOTEQKNIL                  R1 ; [+2]
+       13 LOADB                            R2 0 +1
+       14 LOADB                            R2 1
+       15 SETUPVAL                         R2 0
+       16 GETUPVAL                         R0 0
+       17 RETURN                           R0 1
+
+PROTO_18:
+        0 GETUPVAL                         R1 0
+        1 NAMECALL                         R1 R1 K0 ["getFirstInstance"]
+        3 CALL                             R1 1 1
+        4 JUMPIFEQKNIL                     R1 ; [+2]
+        6 LOADB                            R0 0 +1
+        7 LOADB                            R0 1
+        8 RETURN                           R0 1
+
+PROTO_19:
+        0 GETUPVAL                         R1 0
+        1 NEWCLOSURE                       R2 P0
+        2 CAPTURE                          VAL R0
+        3 CALL                             R1 1 1
+        4 RETURN                           R1 1
+
+PROTO_20:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLE                         R0 R1 R2
         3 RETURN                           R0 1
 
-PROTO_17:
+PROTO_21:
         0 NEWCLOSURE                       R3 P0
         1 CAPTURE                          VAL R0
         2 CAPTURE                          VAL R1
@@ -360,7 +402,7 @@ PROTO_17:
        11 LOADNIL                          R4
        12 RETURN                           R4 1
 
-PROTO_18:
+PROTO_22:
         0 GETUPVAL                         R2 0
         1 GETUPVAL                         R3 1
         2 NEWCLOSURE                       R5 P0
@@ -379,7 +421,7 @@ PROTO_18:
        18 LOADB                            R0 1
        19 RETURN                           R0 1
 
-PROTO_19:
+PROTO_23:
         0 GETUPVAL                         R3 0
         1 NEWCLOSURE                       R4 P0
         2 CAPTURE                          VAL R0
@@ -388,7 +430,7 @@ PROTO_19:
         5 CALL                             R3 1 1
         6 RETURN                           R3 1
 
-PROTO_20:
+PROTO_24:
         0 GETUPVAL                         R2 0
         1 NAMECALL                         R2 R2 K0 ["GetChildren"]
         3 CALL                             R2 1 1
@@ -399,7 +441,7 @@ PROTO_20:
         9 LOADB                            R0 1
        10 RETURN                           R0 1
 
-PROTO_21:
+PROTO_25:
         0 GETUPVAL                         R2 0
         1 NEWCLOSURE                       R3 P0
         2 CAPTURE                          VAL R0
@@ -407,7 +449,7 @@ PROTO_21:
         4 CALL                             R2 1 1
         5 RETURN                           R2 1
 
-PROTO_22:
+PROTO_26:
         0 JUMPIFNOT                        R0 ; [+6]
         1 GETUPVAL                         R1 0
         2 GETTABLEKS                       R1 R1 K0 ["new"]
@@ -420,14 +462,14 @@ PROTO_22:
        11 CALL                             R1 1 -1
        12 RETURN                           R1 -1
 
-PROTO_23:
+PROTO_27:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["new"]
         3 LOADK                            R1 K1 ["game.CoreGui.PluginMockGui.Container.MainFrame"]
         4 CALL                             R0 1 -1
         5 RETURN                           R0 -1
 
-PROTO_24:
+PROTO_28:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["getTempInstancesFolder"]
         3 CALL                             R0 0 1
@@ -442,7 +484,7 @@ PROTO_24:
        15 CALL                             R2 1 0
        16 RETURN                           R0 0
 
-PROTO_25:
+PROTO_29:
         0 GETIMPORT                        R0 K1 [workspace]
         2 LOADK                            R2 K2 ["TempInstancesFolder"]
         3 NAMECALL                         R0 R0 K3 ["FindFirstChild"]
@@ -459,7 +501,7 @@ PROTO_25:
        18 SETTABLEKS                       R1 R0 K9 ["Parent"]
        20 RETURN                           R0 1
 
-PROTO_26:
+PROTO_30:
         0 GETIMPORT                        R0 K1 [game]
         2 GETTABLEKS                       R0 R0 K2 ["CoreGui"]
         4 LOADK                            R2 K3 ["TempScreenGui"]
@@ -479,7 +521,7 @@ PROTO_26:
        24 SETTABLEKS                       R1 R0 K11 ["ZIndexBehavior"]
        26 RETURN                           R0 1
 
-PROTO_27:
+PROTO_31:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Model"]
         3 CALL                             R1 1 1
@@ -494,7 +536,7 @@ PROTO_27:
        15 SETTABLEKS                       R2 R1 K7 ["Parent"]
        17 RETURN                           R1 1
 
-PROTO_28:
+PROTO_32:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Model"]
         3 CALL                             R1 1 1
@@ -513,7 +555,7 @@ PROTO_28:
        20 SETTABLEKS                       R3 R1 K8 ["Parent"]
        22 RETURN                           R2 1
 
-PROTO_29:
+PROTO_33:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Model"]
         3 CALL                             R1 1 1
@@ -548,7 +590,7 @@ PROTO_29:
        44 SETTABLEKS                       R5 R4 K12 ["ReferenceMeshId"]
        46 RETURN                           R2 1
 
-PROTO_30:
+PROTO_34:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Model"]
         3 CALL                             R1 1 1
@@ -580,7 +622,7 @@ PROTO_30:
        39 SETTABLEKS                       R5 R4 K11 ["CageMeshId"]
        41 RETURN                           R2 1
 
-PROTO_31:
+PROTO_35:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Model"]
         3 CALL                             R1 1 1
@@ -699,13 +741,13 @@ PROTO_31:
       155 CALL                             R19 2 0
       156 RETURN                           R1 1
 
-PROTO_32:
+PROTO_36:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 CALL                             R1 1 1
         3 RETURN                           R1 1
 
-PROTO_33:
+PROTO_37:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 CALL                             R1 1 1
@@ -739,7 +781,7 @@ PROTO_33:
        41 SETTABLEKS                       R3 R1 K11 ["PrimaryPart"]
        43 RETURN                           R1 1
 
-PROTO_34:
+PROTO_38:
         0 GETIMPORT                        R1 K1 [game]
         2 LOADK                            R3 K2 ["Selection"]
         3 NAMECALL                         R1 R1 K3 ["GetService"]
@@ -749,12 +791,13 @@ PROTO_34:
         9 SETLIST                          R4 R5 1 [1]
        11 NAMECALL                         R2 R1 K4 ["Set"]
        13 CALL                             R2 2 0
-       14 GETIMPORT                        R2 K6 [wait]
-       16 LOADK                            R3 K7 [0.1]
-       17 CALL                             R2 1 0
-       18 RETURN                           R0 0
+       14 GETUPVAL                         R2 0
+       15 GETTABLEKS                       R2 R2 K5 ["act"]
+       17 DUPCLOSURE                       R3 K6 [PROTO_0]
+       18 CALL                             R2 1 0
+       19 RETURN                           R0 0
 
-PROTO_35:
+PROTO_39:
         0 JUMPIF                           R1 ; [+1]
         1 RETURN                           R0 0
         2 GETUPVAL                         R2 0
@@ -770,15 +813,16 @@ PROTO_35:
        16 SETLIST                          R5 R6 1 [1]
        18 NAMECALL                         R3 R2 K5 ["Set"]
        20 CALL                             R3 2 0
-       21 GETIMPORT                        R3 K7 [wait]
-       23 LOADK                            R4 K8 [0.1]
-       24 CALL                             R3 1 0
-       25 GETUPVAL                         R2 0
-       26 GETTABLEKS                       R2 R2 K9 ["confirmDialog"]
-       28 CALL                             R2 0 0
-       29 RETURN                           R0 0
+       21 GETUPVAL                         R3 1
+       22 GETTABLEKS                       R3 R3 K6 ["act"]
+       24 DUPCLOSURE                       R4 K7 [PROTO_0]
+       25 CALL                             R3 1 0
+       26 GETUPVAL                         R2 0
+       27 GETTABLEKS                       R2 R2 K8 ["confirmDialog"]
+       29 CALL                             R2 0 0
+       30 RETURN                           R0 0
 
-PROTO_36:
+PROTO_40:
         0 GETIMPORT                        R0 K2 [Instance.new]
         2 LOADK                            R1 K3 ["Part"]
         3 CALL                             R0 1 1
@@ -795,12 +839,13 @@ PROTO_36:
        19 SETLIST                          R4 R5 1 [1]
        21 NAMECALL                         R2 R1 K10 ["Set"]
        23 CALL                             R2 2 0
-       24 GETIMPORT                        R2 K12 [wait]
-       26 LOADK                            R3 K13 [0.1]
-       27 CALL                             R2 1 0
-       28 RETURN                           R0 1
+       24 GETUPVAL                         R2 1
+       25 GETTABLEKS                       R2 R2 K11 ["act"]
+       27 DUPCLOSURE                       R3 K12 [PROTO_0]
+       28 CALL                             R2 1 0
+       29 RETURN                           R0 1
 
-PROTO_37:
+PROTO_41:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["createClothesWithoutCage"]
         3 CALL                             R0 0 1
@@ -823,12 +868,13 @@ PROTO_37:
        28 SETLIST                          R5 R6 1 [1]
        30 NAMECALL                         R3 R2 K13 ["Set"]
        32 CALL                             R3 2 0
-       33 GETIMPORT                        R3 K15 [wait]
-       35 LOADK                            R4 K16 [0.1]
-       36 CALL                             R3 1 0
-       37 RETURN                           R0 1
+       33 GETUPVAL                         R3 1
+       34 GETTABLEKS                       R3 R3 K14 ["act"]
+       36 DUPCLOSURE                       R4 K15 [PROTO_0]
+       37 CALL                             R3 1 0
+       38 RETURN                           R0 1
 
-PROTO_38:
+PROTO_42:
         0 MOVE                             R1 R0
         1 JUMPIF                           R1 ; [+4]
         2 GETUPVAL                         R1 0
@@ -851,12 +897,13 @@ PROTO_38:
        25 SETLIST                          R5 R6 1 [1]
        27 NAMECALL                         R3 R2 K8 ["Set"]
        29 CALL                             R3 2 0
-       30 GETIMPORT                        R3 K10 [wait]
-       32 LOADK                            R4 K11 [0.1]
-       33 CALL                             R3 1 0
-       34 RETURN                           R1 1
+       30 GETUPVAL                         R3 2
+       31 GETTABLEKS                       R3 R3 K9 ["act"]
+       33 DUPCLOSURE                       R4 K10 [PROTO_0]
+       34 CALL                             R3 1 0
+       35 RETURN                           R1 1
 
-PROTO_39:
+PROTO_43:
         0 MOVE                             R1 R0
         1 JUMPIF                           R1 ; [+4]
         2 GETUPVAL                         R1 0
@@ -878,12 +925,13 @@ PROTO_39:
        24 SETLIST                          R5 R6 1 [1]
        26 NAMECALL                         R3 R2 K8 ["Set"]
        28 CALL                             R3 2 0
-       29 GETIMPORT                        R3 K10 [wait]
-       31 LOADK                            R4 K11 [0.1]
-       32 CALL                             R3 1 0
-       33 RETURN                           R1 1
+       29 GETUPVAL                         R3 2
+       30 GETTABLEKS                       R3 R3 K9 ["act"]
+       32 DUPCLOSURE                       R4 K10 [PROTO_0]
+       33 CALL                             R3 1 0
+       34 RETURN                           R1 1
 
-PROTO_40:
+PROTO_44:
         0 MOVE                             R1 R0
         1 JUMPIF                           R1 ; [+4]
         2 GETUPVAL                         R1 0
@@ -905,12 +953,13 @@ PROTO_40:
        24 SETLIST                          R5 R6 1 [1]
        26 NAMECALL                         R3 R2 K8 ["Set"]
        28 CALL                             R3 2 0
-       29 GETIMPORT                        R3 K10 [wait]
-       31 LOADK                            R4 K11 [0.1]
-       32 CALL                             R3 1 0
-       33 RETURN                           R1 1
+       29 GETUPVAL                         R3 2
+       30 GETTABLEKS                       R3 R3 K9 ["act"]
+       32 DUPCLOSURE                       R4 K10 [PROTO_0]
+       33 CALL                             R3 1 0
+       34 RETURN                           R1 1
 
-PROTO_41:
+PROTO_45:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["createAvatarWithFullCages"]
         3 CALL                             R0 0 1
@@ -930,12 +979,13 @@ PROTO_41:
        22 SETLIST                          R4 R5 1 [1]
        24 NAMECALL                         R2 R1 K8 ["Set"]
        26 CALL                             R2 2 0
-       27 GETIMPORT                        R2 K10 [wait]
-       29 LOADK                            R3 K11 [0.1]
-       30 CALL                             R2 1 0
-       31 RETURN                           R0 1
+       27 GETUPVAL                         R2 2
+       28 GETTABLEKS                       R2 R2 K9 ["act"]
+       30 DUPCLOSURE                       R3 K10 [PROTO_0]
+       31 CALL                             R2 1 0
+       32 RETURN                           R0 1
 
-PROTO_42:
+PROTO_46:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["createClothesWithFullCages"]
         3 CALL                             R0 0 1
@@ -962,12 +1012,13 @@ PROTO_42:
        32 SETLIST                          R5 R6 1 [1]
        34 NAMECALL                         R3 R2 K13 ["Set"]
        36 CALL                             R3 2 0
-       37 GETIMPORT                        R3 K15 [wait]
-       39 LOADK                            R4 K16 [0.1]
-       40 CALL                             R3 1 0
-       41 RETURN                           R0 1
+       37 GETUPVAL                         R3 2
+       38 GETTABLEKS                       R3 R3 K14 ["act"]
+       40 DUPCLOSURE                       R4 K15 [PROTO_0]
+       41 CALL                             R3 1 0
+       42 RETURN                           R0 1
 
-PROTO_43:
+PROTO_47:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["getEditScreenContainer"]
         3 CALL                             R1 0 1
@@ -1018,15 +1069,16 @@ PROTO_43:
        62 SETLIST                          R9 R10 1 [1]
        64 NAMECALL                         R7 R6 K13 ["Set"]
        66 CALL                             R7 2 0
-       67 GETIMPORT                        R7 K15 [wait]
-       69 LOADK                            R8 K16 [0.1]
-       70 CALL                             R7 1 0
-       71 GETUPVAL                         R6 0
-       72 GETTABLEKS                       R6 R6 K17 ["confirmDialog"]
-       74 CALL                             R6 0 0
-       75 RETURN                           R0 0
+       67 GETUPVAL                         R7 2
+       68 GETTABLEKS                       R7 R7 K14 ["act"]
+       70 DUPCLOSURE                       R8 K15 [PROTO_0]
+       71 CALL                             R7 1 0
+       72 GETUPVAL                         R6 0
+       73 GETTABLEKS                       R6 R6 K16 ["confirmDialog"]
+       75 CALL                             R6 0 0
+       76 RETURN                           R0 0
 
-PROTO_44:
+PROTO_48:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["createAvatarWithFullCages"]
@@ -1034,7 +1086,7 @@ PROTO_44:
         5 CALL                             R0 -1 0
         6 RETURN                           R0 0
 
-PROTO_45:
+PROTO_49:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["createClothesWithFullCages"]
@@ -1054,170 +1106,200 @@ MAIN:
        15 CALL                             R1 1 1
        16 GETIMPORT                        R2 K4 [require]
        18 GETTABLEKS                       R3 R0 K5 ["Packages"]
-       20 GETTABLEKS                       R3 R3 K7 ["Rodux"]
+       20 GETTABLEKS                       R3 R3 K7 ["Roact"]
        22 CALL                             R2 1 1
        23 GETIMPORT                        R3 K4 [require]
        25 GETTABLEKS                       R4 R0 K5 ["Packages"]
-       27 GETTABLEKS                       R4 R4 K8 ["AvatarToolsShared"]
+       27 GETTABLEKS                       R4 R4 K8 ["Rodux"]
        29 CALL                             R3 1 1
-       30 GETTABLEKS                       R4 R3 K9 ["Util"]
-       32 GETTABLEKS                       R4 R4 K10 ["AccessoryAndBodyToolShared"]
-       34 GETTABLEKS                       R5 R4 K11 ["ItemCharacteristics"]
-       36 GETIMPORT                        R6 K4 [require]
-       38 GETTABLEKS                       R7 R0 K5 ["Packages"]
-       40 GETTABLEKS                       R7 R7 K12 ["Dev"]
-       42 GETTABLEKS                       R7 R7 K13 ["Rhodium"]
-       44 CALL                             R6 1 1
-       45 GETTABLEKS                       R7 R6 K14 ["Element"]
-       47 GETTABLEKS                       R8 R6 K15 ["XPath"]
-       49 GETTABLEKS                       R9 R1 K16 ["ContextServices"]
-       51 GETTABLEKS                       R10 R9 K17 ["Localization"]
-       53 GETIMPORT                        R11 K4 [require]
-       55 GETTABLEKS                       R12 R0 K18 ["Src"]
-       57 GETTABLEKS                       R12 R12 K19 ["Reducers"]
-       59 GETTABLEKS                       R12 R12 K20 ["MainReducer"]
-       61 CALL                             R11 1 1
-       62 NEWTABLE                         R12 64 0
-       64 LOADK                            R13 K21 ["clothes"]
-       65 SETTABLEKS                       R13 R12 K22 ["DefaultClothesName"]
-       67 LOADK                            R13 K23 ["dummy"]
-       68 SETTABLEKS                       R13 R12 K24 ["DefaultAvatarName"]
-       70 GETIMPORT                        R13 K27 [CFrame.new]
-       72 LOADN                            R14 10
-       73 LOADN                            R15 20
-       74 LOADN                            R16 10
-       75 CALL                             R13 3 1
-       76 SETTABLEKS                       R13 R12 K28 ["AttachmentCFrame"]
-       78 LOADK                            R13 K29 ["WaistFrontAttachment"]
-       79 SETTABLEKS                       R13 R12 K30 ["DefaultAttachmentName"]
-       81 LOADK                            R13 K31 ["https://assetdelivery.roblox.com/v1/asset/?id=6799863967"]
-       82 SETTABLEKS                       R13 R12 K32 ["DefaultMeshId"]
-       84 DUPCLOSURE                       R13 K33 [PROTO_0]
-       85 DUPCLOSURE                       R14 K34 [PROTO_1]
-       86 SETTABLEKS                       R14 R12 K35 ["delay"]
-       88 DUPCLOSURE                       R14 K36 [PROTO_2]
-       89 CAPTURE                          VAL R2
-       90 CAPTURE                          VAL R11
-       91 SETTABLEKS                       R14 R12 K37 ["createTestStore"]
-       93 DUPCLOSURE                       R14 K38 [PROTO_3]
-       94 SETTABLEKS                       R14 R12 K39 ["clickElement"]
-       96 DUPCLOSURE                       R14 K40 [PROTO_4]
-       97 CAPTURE                          VAL R12
-       98 SETTABLEKS                       R14 R12 K41 ["sendInputToXPath"]
-      100 DUPCLOSURE                       R14 K42 [PROTO_5]
-      101 CAPTURE                          VAL R10
-      102 CAPTURE                          VAL R8
-      103 CAPTURE                          VAL R12
-      104 SETTABLEKS                       R14 R12 K43 ["confirmDialog"]
-      106 DUPCLOSURE                       R14 K44 [PROTO_6]
-      107 CAPTURE                          VAL R12
-      108 CAPTURE                          VAL R8
-      109 SETTABLEKS                       R14 R12 K45 ["goToAssetTypeScreenFromStart"]
-      111 DUPCLOSURE                       R14 K46 [PROTO_7]
-      112 CAPTURE                          VAL R12
-      113 CAPTURE                          VAL R8
-      114 SETTABLEKS                       R14 R12 K47 ["goToEditScreenFromStart"]
-      116 DUPCLOSURE                       R14 K48 [PROTO_8]
-      117 CAPTURE                          VAL R12
-      118 CAPTURE                          VAL R8
-      119 SETTABLEKS                       R14 R12 K49 ["clickEquippableGridTile"]
-      121 DUPCLOSURE                       R14 K50 [PROTO_9]
-      122 CAPTURE                          VAL R12
-      123 CAPTURE                          VAL R8
-      124 SETTABLEKS                       R14 R12 K51 ["getEquippableGridTilePath"]
-      126 DUPCLOSURE                       R14 K52 [PROTO_10]
-      127 CAPTURE                          VAL R12
-      128 SETTABLEKS                       R14 R12 K53 ["getEquippableGridTileInstance"]
-      130 DUPCLOSURE                       R14 K54 [PROTO_11]
-      131 CAPTURE                          VAL R7
-      132 CAPTURE                          VAL R12
-      133 SETTABLEKS                       R14 R12 K55 ["clickXPath"]
-      135 DUPCLOSURE                       R14 K56 [PROTO_12]
-      136 DUPCLOSURE                       R15 K57 [PROTO_13]
-      137 CAPTURE                          VAL R14
-      138 SETTABLEKS                       R15 R12 K58 ["waitForValid"]
-      140 DUPCLOSURE                       R15 K59 [PROTO_15]
-      141 CAPTURE                          VAL R14
-      142 SETTABLEKS                       R15 R12 K60 ["waitForXPathInstance"]
-      144 DUPCLOSURE                       R15 K61 [PROTO_17]
-      145 DUPCLOSURE                       R16 K62 [PROTO_19]
-      146 CAPTURE                          VAL R14
-      147 SETTABLEKS                       R16 R12 K63 ["waitForPropertyEqualTo"]
-      149 DUPCLOSURE                       R16 K64 [PROTO_21]
-      150 CAPTURE                          VAL R14
-      151 SETTABLEKS                       R16 R12 K65 ["waitForChildrenCountEqualTo"]
-      153 DUPCLOSURE                       R16 K66 [PROTO_22]
-      154 CAPTURE                          VAL R8
-      155 SETTABLEKS                       R16 R12 K67 ["getScreenFlow"]
-      157 DUPCLOSURE                       R16 K68 [PROTO_23]
-      158 CAPTURE                          VAL R8
-      159 SETTABLEKS                       R16 R12 K69 ["getEditScreenContainer"]
-      161 DUPCLOSURE                       R16 K70 [PROTO_24]
-      162 CAPTURE                          VAL R12
-      163 SETTABLEKS                       R16 R12 K71 ["cleanTempInstances"]
-      165 DUPCLOSURE                       R16 K72 [PROTO_25]
-      166 SETTABLEKS                       R16 R12 K73 ["getTempInstancesFolder"]
-      168 DUPCLOSURE                       R16 K74 [PROTO_26]
-      169 SETTABLEKS                       R16 R12 K75 ["getTempScreenGui"]
-      171 DUPCLOSURE                       R16 K76 [PROTO_27]
-      172 CAPTURE                          VAL R12
-      173 SETTABLEKS                       R16 R12 K77 ["createNonAvatar"]
-      175 DUPCLOSURE                       R16 K78 [PROTO_28]
-      176 CAPTURE                          VAL R12
-      177 SETTABLEKS                       R16 R12 K79 ["createClothesWithoutCage"]
-      179 DUPCLOSURE                       R16 K80 [PROTO_29]
-      180 CAPTURE                          VAL R12
-      181 SETTABLEKS                       R16 R12 K81 ["createClothesWithFullCages"]
-      183 DUPCLOSURE                       R16 K82 [PROTO_30]
-      184 CAPTURE                          VAL R12
-      185 SETTABLEKS                       R16 R12 K83 ["createClothesWithOuterCage"]
-      187 DUPCLOSURE                       R16 K84 [PROTO_31]
-      188 CAPTURE                          VAL R12
-      189 DUPCLOSURE                       R17 K85 [PROTO_32]
-      190 CAPTURE                          VAL R16
-      191 SETTABLEKS                       R17 R12 K86 ["createAvatarWithoutCages"]
-      193 DUPCLOSURE                       R17 K87 [PROTO_33]
-      194 CAPTURE                          VAL R16
-      195 CAPTURE                          VAL R12
-      196 SETTABLEKS                       R17 R12 K88 ["createAvatarWithFullCages"]
-      198 DUPCLOSURE                       R17 K89 [PROTO_34]
-      199 DUPCLOSURE                       R18 K90 [PROTO_35]
-      200 CAPTURE                          VAL R12
-      201 DUPCLOSURE                       R19 K91 [PROTO_36]
-      202 CAPTURE                          VAL R12
-      203 SETTABLEKS                       R19 R12 K92 ["addRegularPartFromExplorer"]
-      205 DUPCLOSURE                       R19 K93 [PROTO_37]
-      206 CAPTURE                          VAL R12
-      207 SETTABLEKS                       R19 R12 K94 ["addLCItemWithAttachmentFromExplorer"]
-      209 DUPCLOSURE                       R19 K95 [PROTO_38]
-      210 CAPTURE                          VAL R12
-      211 CAPTURE                          VAL R5
-      212 SETTABLEKS                       R19 R12 K96 ["addLCItemWithoutCageFromExplorer"]
-      214 DUPCLOSURE                       R19 K97 [PROTO_39]
-      215 CAPTURE                          VAL R12
-      216 CAPTURE                          VAL R5
-      217 SETTABLEKS                       R19 R12 K98 ["addLCItemWithFullCageFromExplorer"]
-      219 DUPCLOSURE                       R19 K99 [PROTO_40]
-      220 CAPTURE                          VAL R12
-      221 CAPTURE                          VAL R5
-      222 SETTABLEKS                       R19 R12 K100 ["addLCItemWithOuterCageFromExplorer"]
-      224 DUPCLOSURE                       R19 K101 [PROTO_41]
-      225 CAPTURE                          VAL R12
-      226 CAPTURE                          VAL R5
-      227 SETTABLEKS                       R19 R12 K102 ["addAvatarWithFullCagesFromExplorer"]
-      229 DUPCLOSURE                       R19 K103 [PROTO_42]
-      230 CAPTURE                          VAL R12
-      231 CAPTURE                          VAL R5
-      232 SETTABLEKS                       R19 R12 K104 ["addLCItemWithInvalidCageFromExplorer"]
-      234 DUPCLOSURE                       R19 K105 [PROTO_43]
-      235 CAPTURE                          VAL R12
-      236 CAPTURE                          VAL R8
-      237 DUPCLOSURE                       R20 K106 [PROTO_44]
-      238 CAPTURE                          VAL R19
-      239 CAPTURE                          VAL R12
-      240 SETTABLEKS                       R20 R12 K107 ["addAvatarToGrid"]
-      242 DUPCLOSURE                       R20 K108 [PROTO_45]
-      243 CAPTURE                          VAL R19
-      244 CAPTURE                          VAL R12
-      245 SETTABLEKS                       R20 R12 K109 ["addClothesItemToGrid"]
-      247 RETURN                           R12 1
+       30 GETIMPORT                        R4 K4 [require]
+       32 GETTABLEKS                       R5 R0 K5 ["Packages"]
+       34 GETTABLEKS                       R5 R5 K9 ["AvatarToolsShared"]
+       36 CALL                             R4 1 1
+       37 GETTABLEKS                       R5 R4 K10 ["Util"]
+       39 GETTABLEKS                       R5 R5 K11 ["AccessoryAndBodyToolShared"]
+       41 GETTABLEKS                       R6 R5 K12 ["ItemCharacteristics"]
+       43 GETTABLEKS                       R7 R5 K13 ["Constants"]
+       45 GETIMPORT                        R8 K4 [require]
+       47 GETTABLEKS                       R9 R0 K14 ["Src"]
+       49 GETTABLEKS                       R9 R9 K10 ["Util"]
+       51 GETTABLEKS                       R9 R9 K15 ["TestXPath"]
+       53 CALL                             R8 1 1
+       54 GETIMPORT                        R9 K4 [require]
+       56 GETTABLEKS                       R10 R0 K14 ["Src"]
+       58 GETTABLEKS                       R10 R10 K10 ["Util"]
+       60 GETTABLEKS                       R10 R10 K16 ["clickTestInstance"]
+       62 CALL                             R9 1 1
+       63 GETTABLEKS                       R10 R1 K17 ["ContextServices"]
+       65 GETTABLEKS                       R11 R10 K18 ["Localization"]
+       67 GETIMPORT                        R12 K4 [require]
+       69 GETTABLEKS                       R13 R0 K14 ["Src"]
+       71 GETTABLEKS                       R13 R13 K19 ["Reducers"]
+       73 GETTABLEKS                       R13 R13 K20 ["MainReducer"]
+       75 CALL                             R12 1 1
+       76 NEWTABLE                         R13 64 0
+       78 LOADK                            R14 K21 ["clothes"]
+       79 SETTABLEKS                       R14 R13 K22 ["DefaultClothesName"]
+       81 LOADK                            R14 K23 ["dummy"]
+       82 SETTABLEKS                       R14 R13 K24 ["DefaultAvatarName"]
+       84 GETIMPORT                        R14 K27 [CFrame.new]
+       86 LOADN                            R15 10
+       87 LOADN                            R16 20
+       88 LOADN                            R17 10
+       89 CALL                             R14 3 1
+       90 SETTABLEKS                       R14 R13 K28 ["AttachmentCFrame"]
+       92 LOADK                            R14 K29 ["WaistFrontAttachment"]
+       93 SETTABLEKS                       R14 R13 K30 ["DefaultAttachmentName"]
+       95 LOADK                            R14 K31 ["rbxasset://avatar/heads/headA.mesh"]
+       96 SETTABLEKS                       R14 R13 K32 ["DefaultMeshId"]
+       98 DUPCLOSURE                       R14 K33 [PROTO_1]
+       99 CAPTURE                          VAL R2
+      100 DUPCLOSURE                       R15 K34 [PROTO_2]
+      101 CAPTURE                          VAL R2
+      102 SETTABLEKS                       R15 R13 K35 ["delay"]
+      104 DUPCLOSURE                       R15 K36 [PROTO_3]
+      105 CAPTURE                          VAL R3
+      106 CAPTURE                          VAL R12
+      107 SETTABLEKS                       R15 R13 K37 ["createTestStore"]
+      109 DUPCLOSURE                       R15 K38 [PROTO_4]
+      110 CAPTURE                          VAL R9
+      111 CAPTURE                          VAL R2
+      112 SETTABLEKS                       R15 R13 K39 ["clickInstance"]
+      114 DUPCLOSURE                       R15 K40 [PROTO_5]
+      115 CAPTURE                          VAL R11
+      116 CAPTURE                          VAL R8
+      117 CAPTURE                          VAL R13
+      118 SETTABLEKS                       R15 R13 K41 ["confirmDialog"]
+      120 DUPCLOSURE                       R15 K42 [PROTO_6]
+      121 CAPTURE                          VAL R13
+      122 CAPTURE                          VAL R8
+      123 CAPTURE                          VAL R2
+      124 SETTABLEKS                       R15 R13 K43 ["goToAssetTypeScreenFromStart"]
+      126 DUPCLOSURE                       R15 K44 [PROTO_7]
+      127 CAPTURE                          VAL R13
+      128 CAPTURE                          VAL R8
+      129 CAPTURE                          VAL R2
+      130 SETTABLEKS                       R15 R13 K45 ["goToEditScreenFromStart"]
+      132 DUPCLOSURE                       R15 K46 [PROTO_8]
+      133 CAPTURE                          VAL R13
+      134 CAPTURE                          VAL R8
+      135 SETTABLEKS                       R15 R13 K47 ["clickEquippableGridTile"]
+      137 DUPCLOSURE                       R15 K48 [PROTO_9]
+      138 CAPTURE                          VAL R13
+      139 CAPTURE                          VAL R8
+      140 SETTABLEKS                       R15 R13 K49 ["getEquippableGridTilePath"]
+      142 DUPCLOSURE                       R15 K50 [PROTO_10]
+      143 CAPTURE                          VAL R13
+      144 SETTABLEKS                       R15 R13 K51 ["getEquippableGridTileInstance"]
+      146 DUPCLOSURE                       R15 K52 [PROTO_11]
+      147 CAPTURE                          VAL R13
+      148 SETTABLEKS                       R15 R13 K53 ["clickXPath"]
+      150 DUPCLOSURE                       R15 K54 [PROTO_12]
+      151 CAPTURE                          VAL R2
+      152 DUPCLOSURE                       R16 K55 [PROTO_13]
+      153 CAPTURE                          VAL R15
+      154 SETTABLEKS                       R16 R13 K56 ["waitForValid"]
+      156 DUPCLOSURE                       R16 K57 [PROTO_15]
+      157 CAPTURE                          VAL R15
+      158 SETTABLEKS                       R16 R13 K58 ["waitForXPathInstance"]
+      160 LOADNIL                          R16
+      161 NEWCLOSURE                       R17 P14
+      162 CAPTURE                          REF R16
+      163 CAPTURE                          VAL R7
+      164 SETTABLEKS                       R17 R13 K59 ["hasMannequinAsset"]
+      166 DUPCLOSURE                       R17 K60 [PROTO_19]
+      167 CAPTURE                          VAL R15
+      168 SETTABLEKS                       R17 R13 K61 ["waitForXPathInstanceGone"]
+      170 DUPCLOSURE                       R17 K62 [PROTO_21]
+      171 DUPCLOSURE                       R18 K63 [PROTO_23]
+      172 CAPTURE                          VAL R15
+      173 SETTABLEKS                       R18 R13 K64 ["waitForPropertyEqualTo"]
+      175 DUPCLOSURE                       R18 K65 [PROTO_25]
+      176 CAPTURE                          VAL R15
+      177 SETTABLEKS                       R18 R13 K66 ["waitForChildrenCountEqualTo"]
+      179 DUPCLOSURE                       R18 K67 [PROTO_26]
+      180 CAPTURE                          VAL R8
+      181 SETTABLEKS                       R18 R13 K68 ["getScreenFlow"]
+      183 DUPCLOSURE                       R18 K69 [PROTO_27]
+      184 CAPTURE                          VAL R8
+      185 SETTABLEKS                       R18 R13 K70 ["getEditScreenContainer"]
+      187 DUPCLOSURE                       R18 K71 [PROTO_28]
+      188 CAPTURE                          VAL R13
+      189 SETTABLEKS                       R18 R13 K72 ["cleanTempInstances"]
+      191 DUPCLOSURE                       R18 K73 [PROTO_29]
+      192 SETTABLEKS                       R18 R13 K74 ["getTempInstancesFolder"]
+      194 DUPCLOSURE                       R18 K75 [PROTO_30]
+      195 SETTABLEKS                       R18 R13 K76 ["getTempScreenGui"]
+      197 DUPCLOSURE                       R18 K77 [PROTO_31]
+      198 CAPTURE                          VAL R13
+      199 SETTABLEKS                       R18 R13 K78 ["createNonAvatar"]
+      201 DUPCLOSURE                       R18 K79 [PROTO_32]
+      202 CAPTURE                          VAL R13
+      203 SETTABLEKS                       R18 R13 K80 ["createClothesWithoutCage"]
+      205 DUPCLOSURE                       R18 K81 [PROTO_33]
+      206 CAPTURE                          VAL R13
+      207 SETTABLEKS                       R18 R13 K82 ["createClothesWithFullCages"]
+      209 DUPCLOSURE                       R18 K83 [PROTO_34]
+      210 CAPTURE                          VAL R13
+      211 SETTABLEKS                       R18 R13 K84 ["createClothesWithOuterCage"]
+      213 DUPCLOSURE                       R18 K85 [PROTO_35]
+      214 CAPTURE                          VAL R13
+      215 DUPCLOSURE                       R19 K86 [PROTO_36]
+      216 CAPTURE                          VAL R18
+      217 SETTABLEKS                       R19 R13 K87 ["createAvatarWithoutCages"]
+      219 DUPCLOSURE                       R19 K88 [PROTO_37]
+      220 CAPTURE                          VAL R18
+      221 CAPTURE                          VAL R13
+      222 SETTABLEKS                       R19 R13 K89 ["createAvatarWithFullCages"]
+      224 DUPCLOSURE                       R19 K90 [PROTO_38]
+      225 CAPTURE                          VAL R2
+      226 DUPCLOSURE                       R20 K91 [PROTO_39]
+      227 CAPTURE                          VAL R13
+      228 CAPTURE                          VAL R2
+      229 DUPCLOSURE                       R21 K92 [PROTO_40]
+      230 CAPTURE                          VAL R13
+      231 CAPTURE                          VAL R2
+      232 SETTABLEKS                       R21 R13 K93 ["addRegularPartFromExplorer"]
+      234 DUPCLOSURE                       R21 K94 [PROTO_41]
+      235 CAPTURE                          VAL R13
+      236 CAPTURE                          VAL R2
+      237 SETTABLEKS                       R21 R13 K95 ["addLCItemWithAttachmentFromExplorer"]
+      239 DUPCLOSURE                       R21 K96 [PROTO_42]
+      240 CAPTURE                          VAL R13
+      241 CAPTURE                          VAL R6
+      242 CAPTURE                          VAL R2
+      243 SETTABLEKS                       R21 R13 K97 ["addLCItemWithoutCageFromExplorer"]
+      245 DUPCLOSURE                       R21 K98 [PROTO_43]
+      246 CAPTURE                          VAL R13
+      247 CAPTURE                          VAL R6
+      248 CAPTURE                          VAL R2
+      249 SETTABLEKS                       R21 R13 K99 ["addLCItemWithFullCageFromExplorer"]
+      251 DUPCLOSURE                       R21 K100 [PROTO_44]
+      252 CAPTURE                          VAL R13
+      253 CAPTURE                          VAL R6
+      254 CAPTURE                          VAL R2
+      255 SETTABLEKS                       R21 R13 K101 ["addLCItemWithOuterCageFromExplorer"]
+      257 DUPCLOSURE                       R21 K102 [PROTO_45]
+      258 CAPTURE                          VAL R13
+      259 CAPTURE                          VAL R6
+      260 CAPTURE                          VAL R2
+      261 SETTABLEKS                       R21 R13 K103 ["addAvatarWithFullCagesFromExplorer"]
+      263 DUPCLOSURE                       R21 K104 [PROTO_46]
+      264 CAPTURE                          VAL R13
+      265 CAPTURE                          VAL R6
+      266 CAPTURE                          VAL R2
+      267 SETTABLEKS                       R21 R13 K105 ["addLCItemWithInvalidCageFromExplorer"]
+      269 DUPCLOSURE                       R21 K106 [PROTO_47]
+      270 CAPTURE                          VAL R13
+      271 CAPTURE                          VAL R8
+      272 CAPTURE                          VAL R2
+      273 DUPCLOSURE                       R22 K107 [PROTO_48]
+      274 CAPTURE                          VAL R21
+      275 CAPTURE                          VAL R13
+      276 SETTABLEKS                       R22 R13 K108 ["addAvatarToGrid"]
+      278 DUPCLOSURE                       R22 K109 [PROTO_49]
+      279 CAPTURE                          VAL R21
+      280 CAPTURE                          VAL R13
+      281 SETTABLEKS                       R22 R13 K110 ["addClothesItemToGrid"]
+      283 CLOSEUPVALS                      R16
+      284 RETURN                           R13 1

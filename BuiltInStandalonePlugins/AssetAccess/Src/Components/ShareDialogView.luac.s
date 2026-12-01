@@ -114,201 +114,189 @@ PROTO_6:
        24 GETTABLEKS                       R6 R2 K2 ["state"]
        26 JUMPIFNOTEQKS                    R6 K5 ["CantShare"] ; [+3]
        28 GETTABLEKS                       R5 R2 K6 ["assetModels"]
-       30 GETUPVAL                         R7 3
-       31 JUMPIFNOT                        R7 ; [+14]
-       32 GETUPVAL                         R6 4
-       33 GETTABLEKS                       R6 R6 K7 ["useMemo"]
-       35 NEWCLOSURE                       R7 P0
-       36 CAPTURE                          UPVAL U5
-       37 CAPTURE                          UPVAL U6
-       38 CAPTURE                          VAL R1
-       39 NEWTABLE                         R8 0 1
-       41 MOVE                             R9 R1
-       42 SETLIST                          R8 R9 1 [1]
-       44 CALL                             R6 2 1
-       45 JUMP                             ; [+1]
-       46 LOADNIL                          R6
-       47 GETUPVAL                         R8 3
-       48 JUMPIFNOT                        R8 ; [+14]
-       49 GETUPVAL                         R7 4
-       50 GETTABLEKS                       R7 R7 K7 ["useMemo"]
-       52 NEWCLOSURE                       R8 P1
-       53 CAPTURE                          UPVAL U5
-       54 CAPTURE                          UPVAL U6
-       55 CAPTURE                          VAL R1
-       56 NEWTABLE                         R9 0 1
-       58 MOVE                             R10 R1
-       59 SETLIST                          R9 R10 1 [1]
-       61 CALL                             R7 2 1
-       62 JUMP                             ; [+1]
-       63 LOADNIL                          R7
-       64 GETUPVAL                         R9 3
-       65 JUMPIFNOT                        R9 ; [+14]
-       66 GETUPVAL                         R8 4
-       67 GETTABLEKS                       R8 R8 K7 ["useMemo"]
-       69 NEWCLOSURE                       R9 P2
-       70 CAPTURE                          UPVAL U5
-       71 CAPTURE                          UPVAL U6
-       72 CAPTURE                          VAL R1
-       73 NEWTABLE                         R10 0 1
-       75 MOVE                             R11 R1
-       76 SETLIST                          R10 R11 1 [1]
-       78 CALL                             R8 2 1
-       79 JUMP                             ; [+1]
-       80 LOADNIL                          R8
-       81 GETUPVAL                         R9 7
-       82 DUPTABLE                         R10 K21 [{["Intent"] = "Warning", ["Heading"], ["Body"], ["Contents"], ["ActionPrimary"], ["ActionSecondary"], ["Modal"] = True, ["OnClosed"], ["Width"] = 727, ["MigrateToStudioFoundation"]}]
-       83 LOADK                            R13 K22 ["ShareDialogView"]
-       84 LOADK                            R14 K23 ["PromptHeading"]
-       85 NAMECALL                         R11 R0 K24 ["getText"]
-       87 CALL                             R11 3 1
-       88 SETTABLEKS                       R11 R10 K10 ["Heading"]
-       90 LOADK                            R13 K22 ["ShareDialogView"]
-       91 LOADK                            R14 K25 ["PromptBody"]
-       92 NAMECALL                         R11 R0 K24 ["getText"]
-       94 CALL                             R11 3 1
-       95 SETTABLEKS                       R11 R10 K11 ["Body"]
-       97 GETUPVAL                         R11 4
-       98 GETTABLEKS                       R11 R11 K26 ["createElement"]
-      100 GETUPVAL                         R12 8
-      101 DUPTABLE                         R13 K28 [{"AssetModels"}]
-      102 SETTABLEKS                       R5 R13 K27 ["AssetModels"]
-      104 CALL                             R11 2 1
-      105 SETTABLEKS                       R11 R10 K12 ["Contents"]
-      107 JUMPIFNOT                        R2 ; [+25]
-      108 GETTABLEKS                       R12 R2 K2 ["state"]
-      110 JUMPIFNOTEQKS                    R12 K3 ["Prompt"] ; [+22]
-      112 DUPTABLE                         R11 K32 [{"Label", "OnActivated", "Enabled"}]
-      113 LOADK                            R14 K22 ["ShareDialogView"]
-      114 LOADK                            R15 K33 ["PromptActionShare"]
-      115 NAMECALL                         R12 R0 K24 ["getText"]
-      117 CALL                             R12 3 1
-      118 SETTABLEKS                       R12 R11 K29 ["Label"]
-      120 SETTABLEKS                       R3 R11 K30 ["OnActivated"]
-      122 GETIMPORT                        R13 K35 [next]
-      124 MOVE                             R14 R5
-      125 CALL                             R13 1 1
-      126 JUMPIFNOTEQKNIL                  R13 ; [+2]
-      128 LOADB                            R12 0 +1
-      129 LOADB                            R12 1
-      130 SETTABLEKS                       R12 R11 K31 ["Enabled"]
-      132 JUMP                             ; [+15]
-      133 JUMPIFNOT                        R2 ; [+13]
-      134 GETTABLEKS                       R12 R2 K2 ["state"]
-      136 JUMPIFNOTEQKS                    R12 K4 ["Sharing"] ; [+10]
-      138 DUPTABLE                         R11 K37 [{["Label"], ["Enabled"] = False}]
-      139 LOADK                            R14 K22 ["ShareDialogView"]
-      140 LOADK                            R15 K38 ["PromptActionSharing"]
-      141 NAMECALL                         R12 R0 K24 ["getText"]
-      143 CALL                             R12 3 1
-      144 SETTABLEKS                       R12 R11 K29 ["Label"]
-      146 JUMP                             ; [+1]
-      147 LOADNIL                          R11
-      148 SETTABLEKS                       R11 R10 K13 ["ActionPrimary"]
-      150 GETUPVAL                         R12 9
-      151 GETTABLEKS                       R12 R12 K39 ["CLOSE"]
-      153 DUPTABLE                         R13 K40 [{"OnActivated"}]
-      154 SETTABLEKS                       R4 R13 K30 ["OnActivated"]
-      156 GETIMPORT                        R14 K43 [table.clone]
-      158 MOVE                             R15 R12
-      159 CALL                             R14 1 1
-      160 MOVE                             R11 R14
-      161 MOVE                             R14 R13
-      162 LOADNIL                          R15
-      163 LOADNIL                          R16
-      164 FORGPREP                         R14
-      165 SETTABLE                         R18 R11 R17
-      166 FORGLOOP                         R14 2 ; [-2]
-      168 SETTABLEKS                       R11 R10 K14 ["ActionSecondary"]
-      170 SETTABLEKS                       R4 R10 K17 ["OnClosed"]
-      172 SETTABLEKS                       R6 R10 K20 ["MigrateToStudioFoundation"]
-      174 CALL                             R9 1 2
-      175 GETUPVAL                         R11 7
-      176 DUPTABLE                         R12 K45 [{["Intent"] = "Error", ["Heading"], ["Body"], ["Contents"], ["ActionPrimary"], ["Modal"] = True, ["OnClosed"], ["Width"] = 727, ["MigrateToStudioFoundation"]}]
-      177 LOADK                            R15 K22 ["ShareDialogView"]
-      178 LOADK                            R16 K46 ["CantShareHeading"]
-      179 NAMECALL                         R13 R0 K24 ["getText"]
-      181 CALL                             R13 3 1
-      182 SETTABLEKS                       R13 R12 K10 ["Heading"]
-      184 LOADK                            R15 K22 ["ShareDialogView"]
-      185 LOADK                            R16 K47 ["CantShareBody"]
-      186 NAMECALL                         R13 R0 K24 ["getText"]
-      188 CALL                             R13 3 1
-      189 SETTABLEKS                       R13 R12 K11 ["Body"]
-      191 GETUPVAL                         R13 4
-      192 GETTABLEKS                       R13 R13 K26 ["createElement"]
-      194 GETUPVAL                         R14 8
-      195 DUPTABLE                         R15 K28 [{"AssetModels"}]
-      196 SETTABLEKS                       R5 R15 K27 ["AssetModels"]
-      198 CALL                             R13 2 1
-      199 SETTABLEKS                       R13 R12 K12 ["Contents"]
-      201 GETUPVAL                         R14 9
-      202 GETTABLEKS                       R14 R14 K48 ["OK"]
-      204 DUPTABLE                         R15 K40 [{"OnActivated"}]
-      205 SETTABLEKS                       R4 R15 K30 ["OnActivated"]
-      207 GETIMPORT                        R16 K43 [table.clone]
-      209 MOVE                             R17 R14
-      210 CALL                             R16 1 1
-      211 MOVE                             R13 R16
-      212 MOVE                             R16 R15
-      213 LOADNIL                          R17
-      214 LOADNIL                          R18
-      215 FORGPREP                         R16
-      216 SETTABLE                         R20 R13 R19
-      217 FORGLOOP                         R16 2 ; [-2]
-      219 SETTABLEKS                       R13 R12 K13 ["ActionPrimary"]
-      221 SETTABLEKS                       R4 R12 K17 ["OnClosed"]
-      223 SETTABLEKS                       R7 R12 K20 ["MigrateToStudioFoundation"]
-      225 CALL                             R11 1 2
-      226 GETUPVAL                         R13 7
-      227 DUPTABLE                         R14 K49 [{["Intent"] = "Error", ["Heading"], ["Body"], ["ActionPrimary"], ["Modal"] = True, ["OnClosed"], ["MigrateToStudioFoundation"]}]
-      228 LOADK                            R17 K22 ["ShareDialogView"]
-      229 LOADK                            R18 K50 ["UnexpectedErrorHeading"]
-      230 NAMECALL                         R15 R0 K24 ["getText"]
-      232 CALL                             R15 3 1
-      233 SETTABLEKS                       R15 R14 K10 ["Heading"]
-      235 LOADK                            R17 K22 ["ShareDialogView"]
-      236 LOADK                            R18 K51 ["UnexpectedErrorBody"]
-      237 NAMECALL                         R15 R0 K24 ["getText"]
-      239 CALL                             R15 3 1
-      240 SETTABLEKS                       R15 R14 K11 ["Body"]
-      242 GETUPVAL                         R16 9
-      243 GETTABLEKS                       R16 R16 K48 ["OK"]
-      245 DUPTABLE                         R17 K40 [{"OnActivated"}]
-      246 SETTABLEKS                       R4 R17 K30 ["OnActivated"]
-      248 GETIMPORT                        R18 K43 [table.clone]
-      250 MOVE                             R19 R16
-      251 CALL                             R18 1 1
-      252 MOVE                             R15 R18
-      253 MOVE                             R18 R17
-      254 LOADNIL                          R19
-      255 LOADNIL                          R20
-      256 FORGPREP                         R18
-      257 SETTABLE                         R22 R15 R21
-      258 FORGLOOP                         R18 2 ; [-2]
-      260 SETTABLEKS                       R15 R14 K13 ["ActionPrimary"]
-      262 SETTABLEKS                       R4 R14 K17 ["OnClosed"]
-      264 SETTABLEKS                       R8 R14 K20 ["MigrateToStudioFoundation"]
-      266 CALL                             R13 1 2
-      267 GETUPVAL                         R15 4
-      268 GETTABLEKS                       R15 R15 K52 ["useEffect"]
-      270 NEWCLOSURE                       R16 P3
-      271 CAPTURE                          VAL R2
-      272 CAPTURE                          VAL R9
-      273 CAPTURE                          VAL R11
-      274 CAPTURE                          VAL R13
-      275 CAPTURE                          VAL R10
-      276 CAPTURE                          VAL R12
-      277 CAPTURE                          VAL R14
-      278 NEWTABLE                         R17 0 1
-      280 JUMPIFNOT                        R2 ; [+3]
-      281 GETTABLEKS                       R18 R2 K2 ["state"]
-      283 JUMP                             ; [+1]
-      284 LOADK                            R18 K53 ["Inactive"]
-      285 SETLIST                          R17 R18 1 [1]
-      287 CALL                             R15 2 0
-      288 LOADNIL                          R15
-      289 RETURN                           R15 1
+       30 GETUPVAL                         R6 3
+       31 GETTABLEKS                       R6 R6 K7 ["useMemo"]
+       33 NEWCLOSURE                       R7 P0
+       34 CAPTURE                          UPVAL U4
+       35 CAPTURE                          UPVAL U5
+       36 CAPTURE                          VAL R1
+       37 NEWTABLE                         R8 0 1
+       39 MOVE                             R9 R1
+       40 SETLIST                          R8 R9 1 [1]
+       42 CALL                             R6 2 1
+       43 GETUPVAL                         R7 3
+       44 GETTABLEKS                       R7 R7 K7 ["useMemo"]
+       46 NEWCLOSURE                       R8 P1
+       47 CAPTURE                          UPVAL U4
+       48 CAPTURE                          UPVAL U5
+       49 CAPTURE                          VAL R1
+       50 NEWTABLE                         R9 0 1
+       52 MOVE                             R10 R1
+       53 SETLIST                          R9 R10 1 [1]
+       55 CALL                             R7 2 1
+       56 GETUPVAL                         R8 3
+       57 GETTABLEKS                       R8 R8 K7 ["useMemo"]
+       59 NEWCLOSURE                       R9 P2
+       60 CAPTURE                          UPVAL U4
+       61 CAPTURE                          UPVAL U5
+       62 CAPTURE                          VAL R1
+       63 NEWTABLE                         R10 0 1
+       65 MOVE                             R11 R1
+       66 SETLIST                          R10 R11 1 [1]
+       68 CALL                             R8 2 1
+       69 GETUPVAL                         R9 6
+       70 DUPTABLE                         R10 K21 [{["Intent"] = "Warning", ["Heading"], ["Body"], ["Contents"], ["ActionPrimary"], ["ActionSecondary"], ["Modal"] = True, ["OnClosed"], ["Width"] = 727, ["MigrateToStudioFoundation"]}]
+       71 LOADK                            R13 K22 ["ShareDialogView"]
+       72 LOADK                            R14 K23 ["PromptHeading"]
+       73 NAMECALL                         R11 R0 K24 ["getText"]
+       75 CALL                             R11 3 1
+       76 SETTABLEKS                       R11 R10 K10 ["Heading"]
+       78 LOADK                            R13 K22 ["ShareDialogView"]
+       79 LOADK                            R14 K25 ["PromptBody"]
+       80 NAMECALL                         R11 R0 K24 ["getText"]
+       82 CALL                             R11 3 1
+       83 SETTABLEKS                       R11 R10 K11 ["Body"]
+       85 GETUPVAL                         R11 3
+       86 GETTABLEKS                       R11 R11 K26 ["createElement"]
+       88 GETUPVAL                         R12 7
+       89 DUPTABLE                         R13 K28 [{"AssetModels"}]
+       90 SETTABLEKS                       R5 R13 K27 ["AssetModels"]
+       92 CALL                             R11 2 1
+       93 SETTABLEKS                       R11 R10 K12 ["Contents"]
+       95 JUMPIFNOT                        R2 ; [+25]
+       96 GETTABLEKS                       R12 R2 K2 ["state"]
+       98 JUMPIFNOTEQKS                    R12 K3 ["Prompt"] ; [+22]
+      100 DUPTABLE                         R11 K32 [{"Label", "OnActivated", "Enabled"}]
+      101 LOADK                            R14 K22 ["ShareDialogView"]
+      102 LOADK                            R15 K33 ["PromptActionShare"]
+      103 NAMECALL                         R12 R0 K24 ["getText"]
+      105 CALL                             R12 3 1
+      106 SETTABLEKS                       R12 R11 K29 ["Label"]
+      108 SETTABLEKS                       R3 R11 K30 ["OnActivated"]
+      110 GETIMPORT                        R13 K35 [next]
+      112 MOVE                             R14 R5
+      113 CALL                             R13 1 1
+      114 JUMPIFNOTEQKNIL                  R13 ; [+2]
+      116 LOADB                            R12 0 +1
+      117 LOADB                            R12 1
+      118 SETTABLEKS                       R12 R11 K31 ["Enabled"]
+      120 JUMP                             ; [+15]
+      121 JUMPIFNOT                        R2 ; [+13]
+      122 GETTABLEKS                       R12 R2 K2 ["state"]
+      124 JUMPIFNOTEQKS                    R12 K4 ["Sharing"] ; [+10]
+      126 DUPTABLE                         R11 K37 [{["Label"], ["Enabled"] = False}]
+      127 LOADK                            R14 K22 ["ShareDialogView"]
+      128 LOADK                            R15 K38 ["PromptActionSharing"]
+      129 NAMECALL                         R12 R0 K24 ["getText"]
+      131 CALL                             R12 3 1
+      132 SETTABLEKS                       R12 R11 K29 ["Label"]
+      134 JUMP                             ; [+1]
+      135 LOADNIL                          R11
+      136 SETTABLEKS                       R11 R10 K13 ["ActionPrimary"]
+      138 GETUPVAL                         R12 8
+      139 GETTABLEKS                       R12 R12 K39 ["CLOSE"]
+      141 DUPTABLE                         R13 K40 [{"OnActivated"}]
+      142 SETTABLEKS                       R4 R13 K30 ["OnActivated"]
+      144 GETIMPORT                        R14 K43 [table.clone]
+      146 MOVE                             R15 R12
+      147 CALL                             R14 1 1
+      148 MOVE                             R11 R14
+      149 MOVE                             R14 R13
+      150 LOADNIL                          R15
+      151 LOADNIL                          R16
+      152 FORGPREP                         R14
+      153 SETTABLE                         R18 R11 R17
+      154 FORGLOOP                         R14 2 ; [-2]
+      156 SETTABLEKS                       R11 R10 K14 ["ActionSecondary"]
+      158 SETTABLEKS                       R4 R10 K17 ["OnClosed"]
+      160 SETTABLEKS                       R6 R10 K20 ["MigrateToStudioFoundation"]
+      162 CALL                             R9 1 2
+      163 GETUPVAL                         R11 6
+      164 DUPTABLE                         R12 K45 [{["Intent"] = "Error", ["Heading"], ["Body"], ["Contents"], ["ActionPrimary"], ["Modal"] = True, ["OnClosed"], ["Width"] = 727, ["MigrateToStudioFoundation"]}]
+      165 LOADK                            R15 K22 ["ShareDialogView"]
+      166 LOADK                            R16 K46 ["CantShareHeading"]
+      167 NAMECALL                         R13 R0 K24 ["getText"]
+      169 CALL                             R13 3 1
+      170 SETTABLEKS                       R13 R12 K10 ["Heading"]
+      172 LOADK                            R15 K22 ["ShareDialogView"]
+      173 LOADK                            R16 K47 ["CantShareBody"]
+      174 NAMECALL                         R13 R0 K24 ["getText"]
+      176 CALL                             R13 3 1
+      177 SETTABLEKS                       R13 R12 K11 ["Body"]
+      179 GETUPVAL                         R13 3
+      180 GETTABLEKS                       R13 R13 K26 ["createElement"]
+      182 GETUPVAL                         R14 7
+      183 DUPTABLE                         R15 K28 [{"AssetModels"}]
+      184 SETTABLEKS                       R5 R15 K27 ["AssetModels"]
+      186 CALL                             R13 2 1
+      187 SETTABLEKS                       R13 R12 K12 ["Contents"]
+      189 GETUPVAL                         R14 8
+      190 GETTABLEKS                       R14 R14 K48 ["OK"]
+      192 DUPTABLE                         R15 K40 [{"OnActivated"}]
+      193 SETTABLEKS                       R4 R15 K30 ["OnActivated"]
+      195 GETIMPORT                        R16 K43 [table.clone]
+      197 MOVE                             R17 R14
+      198 CALL                             R16 1 1
+      199 MOVE                             R13 R16
+      200 MOVE                             R16 R15
+      201 LOADNIL                          R17
+      202 LOADNIL                          R18
+      203 FORGPREP                         R16
+      204 SETTABLE                         R20 R13 R19
+      205 FORGLOOP                         R16 2 ; [-2]
+      207 SETTABLEKS                       R13 R12 K13 ["ActionPrimary"]
+      209 SETTABLEKS                       R4 R12 K17 ["OnClosed"]
+      211 SETTABLEKS                       R7 R12 K20 ["MigrateToStudioFoundation"]
+      213 CALL                             R11 1 2
+      214 GETUPVAL                         R13 6
+      215 DUPTABLE                         R14 K49 [{["Intent"] = "Error", ["Heading"], ["Body"], ["ActionPrimary"], ["Modal"] = True, ["OnClosed"], ["MigrateToStudioFoundation"]}]
+      216 LOADK                            R17 K22 ["ShareDialogView"]
+      217 LOADK                            R18 K50 ["UnexpectedErrorHeading"]
+      218 NAMECALL                         R15 R0 K24 ["getText"]
+      220 CALL                             R15 3 1
+      221 SETTABLEKS                       R15 R14 K10 ["Heading"]
+      223 LOADK                            R17 K22 ["ShareDialogView"]
+      224 LOADK                            R18 K51 ["UnexpectedErrorBody"]
+      225 NAMECALL                         R15 R0 K24 ["getText"]
+      227 CALL                             R15 3 1
+      228 SETTABLEKS                       R15 R14 K11 ["Body"]
+      230 GETUPVAL                         R16 8
+      231 GETTABLEKS                       R16 R16 K48 ["OK"]
+      233 DUPTABLE                         R17 K40 [{"OnActivated"}]
+      234 SETTABLEKS                       R4 R17 K30 ["OnActivated"]
+      236 GETIMPORT                        R18 K43 [table.clone]
+      238 MOVE                             R19 R16
+      239 CALL                             R18 1 1
+      240 MOVE                             R15 R18
+      241 MOVE                             R18 R17
+      242 LOADNIL                          R19
+      243 LOADNIL                          R20
+      244 FORGPREP                         R18
+      245 SETTABLE                         R22 R15 R21
+      246 FORGLOOP                         R18 2 ; [-2]
+      248 SETTABLEKS                       R15 R14 K13 ["ActionPrimary"]
+      250 SETTABLEKS                       R4 R14 K17 ["OnClosed"]
+      252 SETTABLEKS                       R8 R14 K20 ["MigrateToStudioFoundation"]
+      254 CALL                             R13 1 2
+      255 GETUPVAL                         R15 3
+      256 GETTABLEKS                       R15 R15 K52 ["useEffect"]
+      258 NEWCLOSURE                       R16 P3
+      259 CAPTURE                          VAL R2
+      260 CAPTURE                          VAL R9
+      261 CAPTURE                          VAL R11
+      262 CAPTURE                          VAL R13
+      263 CAPTURE                          VAL R10
+      264 CAPTURE                          VAL R12
+      265 CAPTURE                          VAL R14
+      266 NEWTABLE                         R17 0 1
+      268 JUMPIFNOT                        R2 ; [+3]
+      269 GETTABLEKS                       R18 R2 K2 ["state"]
+      271 JUMP                             ; [+1]
+      272 LOADK                            R18 K53 ["Inactive"]
+      273 SETLIST                          R17 R18 1 [1]
+      275 CALL                             R15 2 0
+      276 LOADNIL                          R15
+      277 RETURN                           R15 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -343,30 +331,23 @@ MAIN:
        52 GETTABLEKS                       R9 R9 K20 ["StudioUri"]
        54 GETIMPORT                        R10 K5 [require]
        56 GETTABLEKS                       R11 R0 K21 ["Src"]
-       58 GETTABLEKS                       R11 R11 K22 ["Flags"]
-       60 GETTABLEKS                       R11 R11 K23 ["getFFlagAssetAccessMigrateUseDialog"]
+       58 GETTABLEKS                       R11 R11 K18 ["Components"]
+       60 GETTABLEKS                       R11 R11 K22 ["AssetMetadataTable"]
        62 CALL                             R10 1 1
-       63 CALL                             R10 0 1
-       64 GETIMPORT                        R11 K5 [require]
-       66 GETTABLEKS                       R12 R0 K21 ["Src"]
-       68 GETTABLEKS                       R12 R12 K18 ["Components"]
-       70 GETTABLEKS                       R12 R12 K24 ["AssetMetadataTable"]
-       72 CALL                             R11 1 1
-       73 GETIMPORT                        R12 K5 [require]
-       75 GETTABLEKS                       R13 R0 K21 ["Src"]
-       77 GETTABLEKS                       R13 R13 K16 ["Hooks"]
-       79 GETTABLEKS                       R13 R13 K25 ["useShareDialogModel"]
-       81 CALL                             R12 1 1
-       82 DUPCLOSURE                       R13 K26 [PROTO_0]
-       83 DUPCLOSURE                       R14 K27 [PROTO_6]
-       84 CAPTURE                          VAL R5
-       85 CAPTURE                          VAL R6
-       86 CAPTURE                          VAL R12
-       87 CAPTURE                          VAL R10
-       88 CAPTURE                          VAL R2
-       89 CAPTURE                          VAL R8
-       90 CAPTURE                          VAL R9
-       91 CAPTURE                          VAL R7
-       92 CAPTURE                          VAL R11
-       93 CAPTURE                          VAL R4
-       94 RETURN                           R14 1
+       63 GETIMPORT                        R11 K5 [require]
+       65 GETTABLEKS                       R12 R0 K21 ["Src"]
+       67 GETTABLEKS                       R12 R12 K16 ["Hooks"]
+       69 GETTABLEKS                       R12 R12 K23 ["useShareDialogModel"]
+       71 CALL                             R11 1 1
+       72 DUPCLOSURE                       R12 K24 [PROTO_0]
+       73 DUPCLOSURE                       R13 K25 [PROTO_6]
+       74 CAPTURE                          VAL R5
+       75 CAPTURE                          VAL R6
+       76 CAPTURE                          VAL R11
+       77 CAPTURE                          VAL R2
+       78 CAPTURE                          VAL R8
+       79 CAPTURE                          VAL R9
+       80 CAPTURE                          VAL R7
+       81 CAPTURE                          VAL R10
+       82 CAPTURE                          VAL R4
+       83 RETURN                           R13 1

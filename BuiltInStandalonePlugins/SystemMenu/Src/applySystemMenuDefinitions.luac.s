@@ -28,13 +28,29 @@ PROTO_1:
        28 GETIMPORT                        R10 K8 [table.insert]
        30 CALL                             R10 2 0
        31 FORGLOOP                         R5 2 ; [-22]
-       33 LOADK                            R7 K9 ["SystemMenuController"]
-       34 NAMECALL                         R5 R0 K10 ["GetPluginComponent"]
-       36 CALL                             R5 2 1
-       37 MOVE                             R8 R4
-       38 NAMECALL                         R6 R5 K11 ["SetSystemMenuAsync"]
-       40 CALL                             R6 2 0
-       41 RETURN                           R0 0
+       33 GETUPVAL                         R5 1
+       34 GETTABLEKS                       R5 R5 K9 ["getFFlagEnableSystemMenuDebugLogging"]
+       36 CALL                             R5 0 1
+       37 JUMPIFNOT                        R5 ; [+4]
+       38 GETIMPORT                        R6 K11 [print]
+       40 LOADK                            R7 K12 ["[SystemMenu] Localized menu definitions; acquiring SystemMenuController"]
+       41 CALL                             R6 1 0
+       42 LOADK                            R8 K13 ["SystemMenuController"]
+       43 NAMECALL                         R6 R0 K14 ["GetPluginComponent"]
+       45 CALL                             R6 2 1
+       46 JUMPIFNOT                        R5 ; [+5]
+       47 GETIMPORT                        R7 K11 [print]
+       49 LOADK                            R8 K15 ["[SystemMenu] SystemMenuController acquired; setting menu options:"]
+       50 LENGTH                           R9 R4
+       51 CALL                             R7 2 0
+       52 MOVE                             R9 R4
+       53 NAMECALL                         R7 R6 K16 ["SetSystemMenuAsync"]
+       55 CALL                             R7 2 0
+       56 JUMPIFNOT                        R5 ; [+4]
+       57 GETIMPORT                        R7 K11 [print]
+       59 LOADK                            R8 K17 ["[SystemMenu] Menu definitions applied"]
+       60 CALL                             R7 1 0
+       61 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -43,14 +59,20 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Util"]
-       13 GETTABLEKS                       R2 R2 K8 ["getLocalizedText"]
+        9 GETTABLEKS                       R2 R0 K6 ["Bin"]
+       11 GETTABLEKS                       R2 R2 K7 ["Common"]
+       13 GETTABLEKS                       R2 R2 K8 ["defineLuaFlags"]
        15 CALL                             R1 1 1
        16 GETIMPORT                        R2 K5 [require]
-       18 GETTABLEKS                       R3 R0 K6 ["Src"]
-       20 GETTABLEKS                       R3 R3 K9 ["Types"]
-       22 CALL                             R2 1 1
-       23 DUPCLOSURE                       R3 K10 [PROTO_1]
-       24 CAPTURE                          VAL R1
-       25 RETURN                           R3 1
+       18 GETTABLEKS                       R3 R0 K9 ["Src"]
+       20 GETTABLEKS                       R3 R3 K10 ["Util"]
+       22 GETTABLEKS                       R3 R3 K11 ["getLocalizedText"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K9 ["Src"]
+       29 GETTABLEKS                       R4 R4 K12 ["Types"]
+       31 CALL                             R3 1 1
+       32 DUPCLOSURE                       R4 K13 [PROTO_1]
+       33 CAPTURE                          VAL R2
+       34 CAPTURE                          VAL R1
+       35 RETURN                           R4 1

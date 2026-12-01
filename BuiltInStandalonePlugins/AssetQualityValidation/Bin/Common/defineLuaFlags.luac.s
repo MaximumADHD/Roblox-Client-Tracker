@@ -43,6 +43,13 @@ PROTO_5:
         5 CALL                             R0 2 -1
         6 RETURN                           R0 -1
 
+PROTO_6:
+        0 GETIMPORT                        R0 K1 [game]
+        2 LOADK                            R2 K2 ["EngineUGCValidationConsumerEntrypoint"]
+        3 NAMECALL                         R0 R0 K3 ["GetEngineFeature"]
+        5 CALL                             R0 2 -1
+        6 RETURN                           R0 -1
+
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [game]
@@ -70,17 +77,19 @@ MAIN:
        32 LOADK                            R3 K9 ["shadow"]
        33 NAMECALL                         R0 R0 K10 ["DefineFastString"]
        35 CALL                             R0 3 0
-       36 DUPTABLE                         R0 K17 [{"getEngineFeatureAssetQualityVisualizationShapes", "getFFlagAQVFollowup", "getFFlagEnableAssetQualityValidation", "getFFlagEnableAssetQualityValidationIcon", "getFIntAssetQualityValidationTimeoutSeconds", "getFStringAssetQualityValidationMode"}]
-       37 DUPCLOSURE                       R1 K18 [PROTO_0]
+       36 DUPTABLE                         R0 K18 [{"getEngineFeatureAssetQualityVisualizationShapes", "getFFlagAQVFollowup", "getFFlagEnableAssetQualityValidation", "getFFlagEnableAssetQualityValidationIcon", "getFIntAssetQualityValidationTimeoutSeconds", "getFStringAssetQualityValidationMode", "getEngineFeatureUGCValidationConsumerEntrypoint"}]
+       37 DUPCLOSURE                       R1 K19 [PROTO_0]
        38 SETTABLEKS                       R1 R0 K11 ["getEngineFeatureAssetQualityVisualizationShapes"]
-       40 DUPCLOSURE                       R1 K19 [PROTO_1]
+       40 DUPCLOSURE                       R1 K20 [PROTO_1]
        41 SETTABLEKS                       R1 R0 K12 ["getFFlagAQVFollowup"]
-       43 DUPCLOSURE                       R1 K20 [PROTO_2]
+       43 DUPCLOSURE                       R1 K21 [PROTO_2]
        44 SETTABLEKS                       R1 R0 K13 ["getFFlagEnableAssetQualityValidation"]
-       46 DUPCLOSURE                       R1 K21 [PROTO_3]
+       46 DUPCLOSURE                       R1 K22 [PROTO_3]
        47 SETTABLEKS                       R1 R0 K14 ["getFFlagEnableAssetQualityValidationIcon"]
-       49 DUPCLOSURE                       R1 K22 [PROTO_4]
+       49 DUPCLOSURE                       R1 K23 [PROTO_4]
        50 SETTABLEKS                       R1 R0 K15 ["getFIntAssetQualityValidationTimeoutSeconds"]
-       52 DUPCLOSURE                       R1 K23 [PROTO_5]
+       52 DUPCLOSURE                       R1 K24 [PROTO_5]
        53 SETTABLEKS                       R1 R0 K16 ["getFStringAssetQualityValidationMode"]
-       55 RETURN                           R0 1
+       55 DUPCLOSURE                       R1 K25 [PROTO_6]
+       56 SETTABLEKS                       R1 R0 K17 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
+       58 RETURN                           R0 1

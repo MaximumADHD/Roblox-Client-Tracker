@@ -149,43 +149,40 @@ MAIN:
        84 RETURN                           R0 0
        85 GETTABLEKS                       R9 R7 K23 ["RunTests"]
        87 CALL                             R9 0 1
-       88 JUMPIF                           R9 ; [+3]
-       89 GETTABLEKS                       R9 R7 K24 ["RunRhodiumTests"]
-       91 CALL                             R9 0 1
-       92 GETTABLEKS                       R10 R6 K25 ["setGlobalConfig"]
-       94 NEWTABLE                         R11 0 0
-       96 CALL                             R10 1 0
-       97 JUMPIFNOT                        R9 ; [+1]
-       98 RETURN                           R0 0
-       99 GETIMPORT                        R10 K7 [require]
-      101 GETTABLEKS                       R11 R3 K12 ["Src"]
-      103 GETTABLEKS                       R11 R11 K13 ["Components"]
-      105 GETTABLEKS                       R11 R11 K26 ["LayeredClothingEditorPlugin"]
-      107 CALL                             R10 1 1
-      108 LOADNIL                          R11
-      109 DUPCLOSURE                       R12 K27 [PROTO_0]
-      110 CAPTURE                          VAL R2
-      111 CAPTURE                          VAL R1
-      112 NEWCLOSURE                       R13 P1
-      113 CAPTURE                          VAL R0
-      114 CAPTURE                          VAL R4
-      115 CAPTURE                          VAL R5
-      116 CAPTURE                          VAL R2
-      117 CAPTURE                          VAL R1
-      118 CAPTURE                          VAL R6
-      119 CAPTURE                          VAL R10
-      120 CAPTURE                          REF R11
-      121 GETIMPORT                        R14 K29 [plugin]
-      123 GETTABLEKS                       R14 R14 K30 ["Unloading"]
-      125 NEWCLOSURE                       R16 P2
-      126 CAPTURE                          VAL R0
-      127 CAPTURE                          VAL R4
-      128 CAPTURE                          VAL R5
-      129 CAPTURE                          REF R11
-      130 CAPTURE                          VAL R6
-      131 NAMECALL                         R14 R14 K31 ["Connect"]
-      133 CALL                             R14 2 0
-      134 MOVE                             R14 R13
-      135 CALL                             R14 0 0
-      136 CLOSEUPVALS                      R11
-      137 RETURN                           R0 0
+       88 GETTABLEKS                       R10 R6 K24 ["setGlobalConfig"]
+       90 NEWTABLE                         R11 0 0
+       92 CALL                             R10 1 0
+       93 JUMPIFNOT                        R9 ; [+1]
+       94 RETURN                           R0 0
+       95 GETIMPORT                        R10 K7 [require]
+       97 GETTABLEKS                       R11 R3 K12 ["Src"]
+       99 GETTABLEKS                       R11 R11 K13 ["Components"]
+      101 GETTABLEKS                       R11 R11 K25 ["LayeredClothingEditorPlugin"]
+      103 CALL                             R10 1 1
+      104 LOADNIL                          R11
+      105 DUPCLOSURE                       R12 K26 [PROTO_0]
+      106 CAPTURE                          VAL R2
+      107 CAPTURE                          VAL R1
+      108 NEWCLOSURE                       R13 P1
+      109 CAPTURE                          VAL R0
+      110 CAPTURE                          VAL R4
+      111 CAPTURE                          VAL R5
+      112 CAPTURE                          VAL R2
+      113 CAPTURE                          VAL R1
+      114 CAPTURE                          VAL R6
+      115 CAPTURE                          VAL R10
+      116 CAPTURE                          REF R11
+      117 GETIMPORT                        R14 K28 [plugin]
+      119 GETTABLEKS                       R14 R14 K29 ["Unloading"]
+      121 NEWCLOSURE                       R16 P2
+      122 CAPTURE                          VAL R0
+      123 CAPTURE                          VAL R4
+      124 CAPTURE                          VAL R5
+      125 CAPTURE                          REF R11
+      126 CAPTURE                          VAL R6
+      127 NAMECALL                         R14 R14 K30 ["Connect"]
+      129 CALL                             R14 2 0
+      130 MOVE                             R14 R13
+      131 CALL                             R14 0 0
+      132 CLOSEUPVALS                      R11
+      133 RETURN                           R0 0

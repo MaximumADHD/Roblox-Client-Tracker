@@ -188,16 +188,16 @@ PROTO_10:
        47 GETTABLEKS                       R10 R10 K6 ["createElement"]
        49 GETUPVAL                         R11 3
        50 GETTABLEKS                       R11 R11 K7 ["View"]
-       52 DUPTABLE                         R12 K11 [{["tag"] = "size-full-0 auto-y", ["ref"]}]
-       53 SETTABLEKS                       R4 R12 K10 ["ref"]
-       55 DUPTABLE                         R13 K14 [{"Input", "DropdownPopover"}]
-       56 GETUPVAL                         R14 1
-       57 GETTABLEKS                       R14 R14 K6 ["createElement"]
-       59 GETUPVAL                         R15 3
-       60 GETTABLEKS                       R15 R15 K15 ["TextInput"]
-       62 DUPTABLE                         R16 K28 [{["LayoutOrder"], ["label"] = "", ["placeholder"], ["text"], ["iconTrailing"], ["onChanged"], ["onFocusGained"], ["width"], ["size"], ["isDisabled"], ["testId"] = "collaborators-dropdown"}]
-       63 GETTABLEKS                       R17 R0 K16 ["LayoutOrder"]
-       65 SETTABLEKS                       R17 R16 K16 ["LayoutOrder"]
+       52 DUPTABLE                         R12 K12 [{["LayoutOrder"], ["tag"] = "size-full-0 auto-y", ["ref"]}]
+       53 GETTABLEKS                       R13 R0 K8 ["LayoutOrder"]
+       55 SETTABLEKS                       R13 R12 K8 ["LayoutOrder"]
+       57 SETTABLEKS                       R4 R12 K11 ["ref"]
+       59 DUPTABLE                         R13 K15 [{"Input", "DropdownPopover"}]
+       60 GETUPVAL                         R14 1
+       61 GETTABLEKS                       R14 R14 K6 ["createElement"]
+       63 GETUPVAL                         R15 3
+       64 GETTABLEKS                       R15 R15 K16 ["TextInput"]
+       66 DUPTABLE                         R16 K28 [{["label"] = "", ["placeholder"], ["text"], ["iconTrailing"], ["onChanged"], ["onFocusGained"], ["width"], ["size"], ["isDisabled"], ["testId"] = "collaborators-dropdown"}]
        67 LOADK                            R19 K29 ["QuickShare"]
        68 LOADK                            R20 K30 ["CollaboratorPlaceholder"]
        69 NAMECALL                         R17 R1 K31 ["getText"]
@@ -236,7 +236,7 @@ PROTO_10:
       120 GETTABLEKS                       R17 R0 K25 ["isDisabled"]
       122 SETTABLEKS                       R17 R16 K25 ["isDisabled"]
       124 CALL                             R14 2 1
-      125 SETTABLEKS                       R14 R13 K12 ["Input"]
+      125 SETTABLEKS                       R14 R13 K13 ["Input"]
       127 GETUPVAL                         R14 1
       128 GETTABLEKS                       R14 R14 K6 ["createElement"]
       130 GETUPVAL                         R15 3
@@ -285,7 +285,7 @@ PROTO_10:
       198 CALL                             R18 -1 1
       199 SETTABLEKS                       R18 R17 K48 ["Content"]
       201 CALL                             R14 3 1
-      202 SETTABLEKS                       R14 R13 K13 ["DropdownPopover"]
+      202 SETTABLEKS                       R14 R13 K14 ["DropdownPopover"]
       204 CALL                             R10 3 -1
       205 RETURN                           R10 -1
 

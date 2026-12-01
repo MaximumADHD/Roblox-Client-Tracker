@@ -120,6 +120,17 @@ PROTO_9:
 
 PROTO_10:
         0 GETUPVAL                         R1 0
+        1 GETUPVAL                         R3 1
+        2 GETTABLEKS                       R3 R3 K0 ["ASSET_MANAGER"]
+        4 GETTABLEKS                       R3 R3 K1 ["CPC_EVENTS"]
+        6 GETTABLEKS                       R3 R3 K2 ["ADD_TO_PROJECT"]
+        8 MOVE                             R4 R0
+        9 NAMECALL                         R1 R1 K3 ["Fire"]
+       11 CALL                             R1 3 0
+       12 RETURN                           R0 0
+
+PROTO_11:
+        0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["new"]
         3 GETUPVAL                         R2 1
         4 GETTABLEKS                       R2 R2 K1 ["ASSET_MANAGER"]
@@ -204,8 +215,18 @@ PROTO_10:
       107 NAMECALL                         R4 R0 K11 ["OnInvoke"]
       109 CALL                             R4 3 1
       110 SETTABLEKS                       R4 R2 K26 ["OnImportAssetVersionConnection"]
-      112 CLOSEUPVALS                      R3
-      113 RETURN                           R2 1
+      112 GETUPVAL                         R4 10
+      113 CALL                             R4 0 1
+      114 JUMPIFNOT                        R4 ; [+9]
+      115 LOADK                            R6 K27 ["OnAddToProject"]
+      116 NEWCLOSURE                       R7 P9
+      117 CAPTURE                          VAL R1
+      118 CAPTURE                          UPVAL U1
+      119 NAMECALL                         R4 R0 K11 ["OnInvoke"]
+      121 CALL                             R4 3 1
+      122 SETTABLEKS                       R4 R2 K28 ["OnAddToProjectConnection"]
+      124 CLOSEUPVALS                      R3
+      125 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -264,22 +285,28 @@ MAIN:
        94 GETIMPORT                        R11 K5 [require]
        96 GETTABLEKS                       R12 R0 K11 ["Src"]
        98 GETTABLEKS                       R12 R12 K19 ["Flags"]
-      100 GETTABLEKS                       R12 R12 K21 ["getFFlagAmrEnablePublishOption"]
+      100 GETTABLEKS                       R12 R12 K21 ["getFFlagAmrDragPayloadAssets"]
       102 CALL                             R11 1 1
       103 GETIMPORT                        R12 K5 [require]
       105 GETTABLEKS                       R13 R0 K11 ["Src"]
       107 GETTABLEKS                       R13 R13 K19 ["Flags"]
-      109 GETTABLEKS                       R13 R13 K22 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
+      109 GETTABLEKS                       R13 R13 K22 ["getFFlagAmrEnablePublishOption"]
       111 CALL                             R12 1 1
-      112 DUPCLOSURE                       R13 K23 [PROTO_10]
-      113 CAPTURE                          VAL R3
-      114 CAPTURE                          VAL R2
-      115 CAPTURE                          VAL R6
-      116 CAPTURE                          VAL R10
-      117 CAPTURE                          VAL R8
-      118 CAPTURE                          VAL R11
-      119 CAPTURE                          VAL R9
-      120 CAPTURE                          VAL R4
-      121 CAPTURE                          VAL R12
-      122 CAPTURE                          VAL R7
-      123 RETURN                           R13 1
+      112 GETIMPORT                        R13 K5 [require]
+      114 GETTABLEKS                       R14 R0 K11 ["Src"]
+      116 GETTABLEKS                       R14 R14 K19 ["Flags"]
+      118 GETTABLEKS                       R14 R14 K23 ["getFFlagAmrPublishInsertUsesInventoryDraftState"]
+      120 CALL                             R13 1 1
+      121 DUPCLOSURE                       R14 K24 [PROTO_11]
+      122 CAPTURE                          VAL R3
+      123 CAPTURE                          VAL R2
+      124 CAPTURE                          VAL R6
+      125 CAPTURE                          VAL R10
+      126 CAPTURE                          VAL R8
+      127 CAPTURE                          VAL R12
+      128 CAPTURE                          VAL R9
+      129 CAPTURE                          VAL R4
+      130 CAPTURE                          VAL R13
+      131 CAPTURE                          VAL R7
+      132 CAPTURE                          VAL R11
+      133 RETURN                           R14 1

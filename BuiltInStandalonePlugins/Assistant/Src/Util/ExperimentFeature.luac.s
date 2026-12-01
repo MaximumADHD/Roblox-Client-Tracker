@@ -130,7 +130,7 @@ MAIN:
        18 GETTABLEKS                       R3 R0 K6 ["Src"]
        20 GETTABLEKS                       R3 R3 K9 ["Flags"]
        22 CALL                             R2 1 1
-       23 DUPTABLE                         R3 K12 [{["AssistantUseRemoteService"] = "AssistantUseRemoteService", ["AssistantCreditMeteringLocalBackend"] = "AssistantCreditMeteringLocalBackend"}]
+       23 DUPTABLE                         R3 K13 [{["AssistantUseRemoteService"] = "AssistantUseRemoteService", ["AssistantCreditMeteringLocalBackend"] = "AssistantCreditMeteringLocalBackend", ["AssistantBuildParityUX"] = "AssistantBuildParityUX"}]
        24 NEWTABLE                         R4 0 0
        26 LOADNIL                          R5
        27 LOADNIL                          R6
@@ -148,12 +148,12 @@ MAIN:
        39 NEWCLOSURE                       R10 P3
        40 CAPTURE                          VAL R8
        41 CAPTURE                          REF R6
-       42 DUPTABLE                         R11 K19 [{"FeatureNames", "ForceEnabledFeatureNames", "setIxpService", "getExperimentFeatureEnabled", "getOnExperimentChanged", "onceExperimentFeatureEnabled"}]
-       43 SETTABLEKS                       R3 R11 K13 ["FeatureNames"]
-       45 SETTABLEKS                       R4 R11 K14 ["ForceEnabledFeatureNames"]
-       47 SETTABLEKS                       R7 R11 K15 ["setIxpService"]
-       49 SETTABLEKS                       R8 R11 K16 ["getExperimentFeatureEnabled"]
-       51 SETTABLEKS                       R9 R11 K17 ["getOnExperimentChanged"]
-       53 SETTABLEKS                       R10 R11 K18 ["onceExperimentFeatureEnabled"]
+       42 DUPTABLE                         R11 K20 [{"FeatureNames", "ForceEnabledFeatureNames", "setIxpService", "getExperimentFeatureEnabled", "getOnExperimentChanged", "onceExperimentFeatureEnabled"}]
+       43 SETTABLEKS                       R3 R11 K14 ["FeatureNames"]
+       45 SETTABLEKS                       R4 R11 K15 ["ForceEnabledFeatureNames"]
+       47 SETTABLEKS                       R7 R11 K16 ["setIxpService"]
+       49 SETTABLEKS                       R8 R11 K17 ["getExperimentFeatureEnabled"]
+       51 SETTABLEKS                       R9 R11 K18 ["getOnExperimentChanged"]
+       53 SETTABLEKS                       R10 R11 K19 ["onceExperimentFeatureEnabled"]
        55 CLOSEUPVALS                      R5
        56 RETURN                           R11 1

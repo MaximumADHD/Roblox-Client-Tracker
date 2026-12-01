@@ -61,74 +61,65 @@ MAIN:
        41 GETIMPORT                        R4 K12 [require]
        43 GETTABLEKS                       R5 R2 K18 ["Bin"]
        45 GETTABLEKS                       R5 R5 K19 ["Common"]
-       47 GETTABLEKS                       R5 R5 K20 ["defineLuaFlags"]
+       47 GETTABLEKS                       R5 R5 K20 ["pluginType"]
        49 CALL                             R4 1 1
-       50 GETTABLEKS                       R5 R4 K21 ["getFFlagEnableInputActionManager"]
-       52 CALL                             R5 0 1
-       53 JUMPIF                           R5 ; [+1]
-       54 RETURN                           R0 0
-       55 GETIMPORT                        R5 K12 [require]
-       57 GETTABLEKS                       R6 R2 K18 ["Bin"]
-       59 GETTABLEKS                       R6 R6 K19 ["Common"]
-       61 GETTABLEKS                       R6 R6 K22 ["pluginType"]
-       63 CALL                             R5 1 1
-       64 GETIMPORT                        R6 K12 [require]
-       66 GETTABLEKS                       R7 R2 K16 ["Src"]
-       68 GETTABLEKS                       R7 R7 K23 ["Guest"]
-       70 GETTABLEKS                       R7 R7 K24 ["createGuestInterface"]
-       72 CALL                             R6 1 1
-       73 GETIMPORT                        R7 K12 [require]
-       75 GETTABLEKS                       R8 R2 K18 ["Bin"]
-       77 GETTABLEKS                       R8 R8 K19 ["Common"]
-       79 GETTABLEKS                       R8 R8 K25 ["StudioNetworking"]
-       81 CALL                             R7 1 1
-       82 GETTABLEKS                       R8 R7 K26 ["create"]
-       84 DUPTABLE                         R9 K30 [{["plugin"], ["isGuest"], ["isHost"] = True}]
-       85 GETIMPORT                        R10 K6 [plugin]
-       87 SETTABLEKS                       R10 R9 K5 ["plugin"]
-       89 GETTABLEKS                       R11 R5 K31 ["get"]
-       91 CALL                             R11 0 1
-       92 GETTABLEKS                       R12 R5 K32 ["Asset"]
-       94 JUMPIFEQ                         R11 R12 ; [+2]
-       96 LOADB                            R10 0 +1
-       97 LOADB                            R10 1
-       98 SETTABLEKS                       R10 R9 K27 ["isGuest"]
-      100 CALL                             R8 1 0
-      101 GETTABLEKS                       R8 R7 K31 ["get"]
-      103 CALL                             R8 0 1
-      104 MOVE                             R9 R6
-      105 MOVE                             R10 R8
-      106 GETIMPORT                        R11 K6 [plugin]
-      108 CALL                             R9 2 1
-      109 GETIMPORT                        R10 K6 [plugin]
-      111 GETTABLEKS                       R10 R10 K33 ["Unloading"]
-      113 DUPCLOSURE                       R12 K34 [PROTO_0]
-      114 CAPTURE                          VAL R8
-      115 CAPTURE                          VAL R9
-      116 NAMECALL                         R10 R10 K35 ["Connect"]
-      118 CALL                             R10 2 0
-      119 GETTABLEKS                       R10 R0 K36 ["OpenInputActionManagerSignal"]
-      121 DUPCLOSURE                       R12 K37 [PROTO_1]
-      122 CAPTURE                          VAL R1
-      123 NAMECALL                         R10 R10 K35 ["Connect"]
-      125 CALL                             R10 2 0
-      126 GETTABLEKS                       R10 R5 K31 ["get"]
-      128 CALL                             R10 0 1
-      129 GETTABLEKS                       R11 R5 K32 ["Asset"]
-      131 JUMPIFEQ                         R10 R11 ; [+2]
-      133 RETURN                           R0 0
-      134 GETIMPORT                        R10 K12 [require]
-      136 GETTABLEKS                       R11 R2 K18 ["Bin"]
-      138 GETTABLEKS                       R11 R11 K19 ["Common"]
-      140 GETTABLEKS                       R11 R11 K38 ["setup"]
-      142 CALL                             R10 1 1
-      143 GETIMPORT                        R11 K12 [require]
-      145 GETTABLEKS                       R12 R2 K18 ["Bin"]
-      147 GETTABLEKS                       R12 R12 K19 ["Common"]
-      149 GETTABLEKS                       R12 R12 K39 ["setupMain"]
-      151 CALL                             R11 1 1
-      152 MOVE                             R12 R10
-      153 GETIMPORT                        R13 K6 [plugin]
-      155 MOVE                             R14 R11
-      156 CALL                             R12 2 0
-      157 RETURN                           R0 0
+       50 GETIMPORT                        R5 K12 [require]
+       52 GETTABLEKS                       R6 R2 K16 ["Src"]
+       54 GETTABLEKS                       R6 R6 K21 ["Guest"]
+       56 GETTABLEKS                       R6 R6 K22 ["createGuestInterface"]
+       58 CALL                             R5 1 1
+       59 GETIMPORT                        R6 K12 [require]
+       61 GETTABLEKS                       R7 R2 K18 ["Bin"]
+       63 GETTABLEKS                       R7 R7 K19 ["Common"]
+       65 GETTABLEKS                       R7 R7 K23 ["StudioNetworking"]
+       67 CALL                             R6 1 1
+       68 GETTABLEKS                       R7 R6 K24 ["create"]
+       70 DUPTABLE                         R8 K28 [{["plugin"], ["isGuest"], ["isHost"] = True}]
+       71 GETIMPORT                        R9 K6 [plugin]
+       73 SETTABLEKS                       R9 R8 K5 ["plugin"]
+       75 GETTABLEKS                       R10 R4 K29 ["get"]
+       77 CALL                             R10 0 1
+       78 GETTABLEKS                       R11 R4 K30 ["Asset"]
+       80 JUMPIFEQ                         R10 R11 ; [+2]
+       82 LOADB                            R9 0 +1
+       83 LOADB                            R9 1
+       84 SETTABLEKS                       R9 R8 K25 ["isGuest"]
+       86 CALL                             R7 1 0
+       87 GETTABLEKS                       R7 R6 K29 ["get"]
+       89 CALL                             R7 0 1
+       90 MOVE                             R8 R5
+       91 MOVE                             R9 R7
+       92 GETIMPORT                        R10 K6 [plugin]
+       94 CALL                             R8 2 1
+       95 GETIMPORT                        R9 K6 [plugin]
+       97 GETTABLEKS                       R9 R9 K31 ["Unloading"]
+       99 DUPCLOSURE                       R11 K32 [PROTO_0]
+      100 CAPTURE                          VAL R7
+      101 CAPTURE                          VAL R8
+      102 NAMECALL                         R9 R9 K33 ["Connect"]
+      104 CALL                             R9 2 0
+      105 GETTABLEKS                       R9 R0 K34 ["OpenInputActionManagerSignal"]
+      107 DUPCLOSURE                       R11 K35 [PROTO_1]
+      108 CAPTURE                          VAL R1
+      109 NAMECALL                         R9 R9 K33 ["Connect"]
+      111 CALL                             R9 2 0
+      112 GETTABLEKS                       R9 R4 K29 ["get"]
+      114 CALL                             R9 0 1
+      115 GETTABLEKS                       R10 R4 K30 ["Asset"]
+      117 JUMPIFEQ                         R9 R10 ; [+2]
+      119 RETURN                           R0 0
+      120 GETIMPORT                        R9 K12 [require]
+      122 GETTABLEKS                       R10 R2 K18 ["Bin"]
+      124 GETTABLEKS                       R10 R10 K19 ["Common"]
+      126 GETTABLEKS                       R10 R10 K36 ["setup"]
+      128 CALL                             R9 1 1
+      129 GETIMPORT                        R10 K12 [require]
+      131 GETTABLEKS                       R11 R2 K18 ["Bin"]
+      133 GETTABLEKS                       R11 R11 K19 ["Common"]
+      135 GETTABLEKS                       R11 R11 K37 ["setupMain"]
+      137 CALL                             R10 1 1
+      138 MOVE                             R11 R9
+      139 GETIMPORT                        R12 K6 [plugin]
+      141 MOVE                             R13 R10
+      142 CALL                             R11 2 0
+      143 RETURN                           R0 0

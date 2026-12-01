@@ -161,7 +161,7 @@ MAIN:
        60 GETIMPORT                        R11 K5 [require]
        62 GETTABLEKS                       R12 R0 K8 ["Src"]
        64 GETTABLEKS                       R12 R12 K20 ["Controllers"]
-       66 GETTABLEKS                       R12 R12 K21 ["SingleMeshController"]
+       66 GETTABLEKS                       R12 R12 K21 ["SingleImportController"]
        68 CALL                             R11 1 1
        69 DUPCLOSURE                       R12 K22 [PROTO_5]
        70 CAPTURE                          VAL R11

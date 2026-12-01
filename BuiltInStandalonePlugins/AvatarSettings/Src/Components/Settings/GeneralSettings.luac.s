@@ -1,5 +1,113 @@
 PROTO_0:
         0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["AbsolutePosition"]
+        3 GETTABLEKS                       R1 R1 K1 ["X"]
+        5 GETUPVAL                         R2 0
+        6 GETTABLEKS                       R2 R2 K2 ["CanvasPosition"]
+        8 GETTABLEKS                       R2 R2 K1 ["X"]
+       10 SUB                              R0 R1 R2
+       11 GETUPVAL                         R2 1
+       12 GETTABLEKS                       R2 R2 K0 ["AbsolutePosition"]
+       14 GETTABLEKS                       R2 R2 K1 ["X"]
+       16 SUB                              R1 R2 R0
+       17 GETUPVAL                         R4 0
+       18 GETTABLEKS                       R4 R4 K3 ["AbsoluteWindowSize"]
+       20 GETTABLEKS                       R4 R4 K1 ["X"]
+       22 SUB                              R3 R4 R1
+       23 GETUPVAL                         R4 2
+       24 GETTABLEKS                       R4 R4 K4 ["MODESELECTOR_SIDE_MARGIN"]
+       26 SUB                              R2 R3 R4
+       27 GETUPVAL                         R3 3
+       28 FASTCALL1                        MATH_FLOOR R2 ; [+3]
+       29 MOVE                             R6 R2
+       30 GETIMPORT                        R5 K7 [math.floor]
+       32 CALL                             R5 1 1
+       33 LOADN                            R6 0
+       34 GETUPVAL                         R7 4
+       35 GETTABLEKS                       R7 R7 K1 ["X"]
+       37 FASTCALL                         MATH_CLAMP ; [+2]
+       38 GETIMPORT                        R4 K9 [math.clamp]
+       40 CALL                             R4 3 1
+       41 CALL                             R3 1 0
+       42 RETURN                           R0 0
+
+PROTO_1:
+        0 GETUPVAL                         R0 0
+        1 LOADNIL                          R1
+        2 LOADNIL                          R2
+        3 FORGPREP                         R0
+        4 NAMECALL                         R5 R4 K0 ["Disconnect"]
+        6 CALL                             R5 1 0
+        7 FORGLOOP                         R0 2 ; [-4]
+        9 RETURN                           R0 0
+
+PROTO_2:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["current"]
+        3 GETUPVAL                         R1 1
+        4 CALL                             R1 0 1
+        5 JUMPIFNOT                        R1 ; [+2]
+        6 JUMPIFNOTEQKNIL                  R0 ; [+3]
+        8 LOADNIL                          R1
+        9 RETURN                           R1 1
+       10 LOADK                            R3 K1 ["ScrollingFrame"]
+       11 NAMECALL                         R1 R0 K2 ["FindFirstAncestorWhichIsA"]
+       13 CALL                             R1 2 1
+       14 JUMPIFNOTEQKNIL                  R1 ; [+3]
+       16 LOADNIL                          R2
+       17 RETURN                           R2 1
+       18 NEWCLOSURE                       R2 P0
+       19 CAPTURE                          VAL R1
+       20 CAPTURE                          VAL R0
+       21 CAPTURE                          UPVAL U2
+       22 CAPTURE                          UPVAL U3
+       23 CAPTURE                          UPVAL U4
+       24 GETTABLEKS                       R4 R1 K3 ["AbsolutePosition"]
+       26 GETTABLEKS                       R4 R4 K4 ["X"]
+       28 GETTABLEKS                       R5 R1 K5 ["CanvasPosition"]
+       30 GETTABLEKS                       R5 R5 K4 ["X"]
+       32 SUB                              R3 R4 R5
+       33 GETTABLEKS                       R5 R0 K3 ["AbsolutePosition"]
+       35 GETTABLEKS                       R5 R5 K4 ["X"]
+       37 SUB                              R4 R5 R3
+       38 GETTABLEKS                       R7 R1 K6 ["AbsoluteWindowSize"]
+       40 GETTABLEKS                       R7 R7 K4 ["X"]
+       42 SUB                              R6 R7 R4
+       43 GETUPVAL                         R7 2
+       44 GETTABLEKS                       R7 R7 K7 ["MODESELECTOR_SIDE_MARGIN"]
+       46 SUB                              R5 R6 R7
+       47 GETUPVAL                         R6 3
+       48 FASTCALL1                        MATH_FLOOR R5 ; [+3]
+       49 MOVE                             R9 R5
+       50 GETIMPORT                        R8 K10 [math.floor]
+       52 CALL                             R8 1 1
+       53 LOADN                            R9 0
+       54 GETUPVAL                         R10 4
+       55 GETTABLEKS                       R10 R10 K4 ["X"]
+       57 FASTCALL                         MATH_CLAMP ; [+2]
+       58 GETIMPORT                        R7 K12 [math.clamp]
+       60 CALL                             R7 3 1
+       61 CALL                             R6 1 0
+       62 NEWTABLE                         R3 0 2
+       64 LOADK                            R6 K6 ["AbsoluteWindowSize"]
+       65 NAMECALL                         R4 R1 K13 ["GetPropertyChangedSignal"]
+       67 CALL                             R4 2 1
+       68 MOVE                             R6 R2
+       69 NAMECALL                         R4 R4 K14 ["Connect"]
+       71 CALL                             R4 2 1
+       72 LOADK                            R7 K3 ["AbsolutePosition"]
+       73 NAMECALL                         R5 R0 K13 ["GetPropertyChangedSignal"]
+       75 CALL                             R5 2 1
+       76 MOVE                             R7 R2
+       77 NAMECALL                         R5 R5 K14 ["Connect"]
+       79 CALL                             R5 2 -1
+       80 SETLIST                          R3 R4 -1 [1]
+       82 NEWCLOSURE                       R4 P1
+       83 CAPTURE                          VAL R3
+       84 RETURN                           R4 1
+
+PROTO_3:
+        0 GETUPVAL                         R1 0
         1 JUMPIFEQ                         R0 R1 ; [+9]
         3 GETUPVAL                         R1 1
         4 LOADK                            R3 K0 ["PresetSelected"]
@@ -31,7 +139,7 @@ PROTO_0:
        43 CALL                             R1 1 0
        44 RETURN                           R0 0
 
-PROTO_1:
+PROTO_4:
         0 GETUPVAL                         R1 0
         1 NAMECALL                         R1 R1 K0 ["use"]
         3 CALL                             R1 1 1
@@ -70,315 +178,380 @@ PROTO_1:
        47 CALL                             R9 3 1
        48 SETTABLEKS                       R9 R8 K9 ["Label"]
        50 SETLIST                          R6 R7 2 [1]
-       52 GETUPVAL                         R7 6
-       53 GETUPVAL                         R8 7
-       54 NEWTABLE                         R9 1 0
-       56 GETUPVAL                         R10 3
-       57 GETTABLEKS                       R10 R10 K17 ["Tag"]
-       59 LOADK                            R11 K18 ["AvatarSettings-SettingsPage X-Column"]
-       60 SETTABLE                         R11 R9 R10
-       61 DUPTABLE                         R10 K20 [{"PresetSection"}]
-       62 GETUPVAL                         R11 6
-       63 GETUPVAL                         R12 8
-       64 DUPTABLE                         R13 K25 [{["alwaysExpanded"] = True, ["text"], ["layoutOrder"]}]
-       65 LOADK                            R16 K26 ["GeneralSettings"]
-       66 LOADK                            R17 K19 ["PresetSection"]
-       67 NAMECALL                         R14 R1 K13 ["getText"]
-       69 CALL                             R14 3 1
-       70 SETTABLEKS                       R14 R13 K23 ["text"]
-       72 MOVE                             R14 R3
-       73 CALL                             R14 0 1
-       74 SETTABLEKS                       R14 R13 K24 ["layoutOrder"]
-       76 DUPTABLE                         R14 K29 [{"GenericModeSelector", "TextContent"}]
-       77 GETUPVAL                         R15 6
-       78 GETUPVAL                         R16 9
-       79 DUPTABLE                         R17 K33 [{"layoutOrder", "items", "selected", "onItemActivated"}]
-       80 MOVE                             R18 R3
-       81 CALL                             R18 0 1
-       82 SETTABLEKS                       R18 R17 K24 ["layoutOrder"]
-       84 SETTABLEKS                       R6 R17 K30 ["items"]
-       86 SETTABLEKS                       R5 R17 K31 ["selected"]
-       88 NEWCLOSURE                       R18 P0
-       89 CAPTURE                          VAL R5
-       90 CAPTURE                          VAL R2
-       91 CAPTURE                          VAL R4
-       92 SETTABLEKS                       R18 R17 K32 ["onItemActivated"]
-       94 CALL                             R15 2 1
-       95 SETTABLEKS                       R15 R14 K27 ["GenericModeSelector"]
-       97 GETUPVAL                         R15 6
-       98 GETUPVAL                         R16 7
-       99 NEWTABLE                         R17 4 0
-      101 GETUPVAL                         R18 3
-      102 GETTABLEKS                       R18 R18 K17 ["Tag"]
-      104 LOADK                            R19 K34 ["X-Column X-Left ColumnSpacing-Standard"]
-      105 SETTABLE                         R19 R17 R18
-      106 MOVE                             R18 R3
-      107 CALL                             R18 0 1
-      108 SETTABLEKS                       R18 R17 K35 ["LayoutOrder"]
-      110 GETIMPORT                        R18 K38 [UDim2.new]
-      112 LOADN                            R19 1
-      113 GETUPVAL                         R21 10
-      114 GETTABLEKS                       R21 R21 K39 ["MODESELECTOR_SIDE_MARGIN"]
-      116 MINUS                            R20 R21
-      117 LOADN                            R21 0
-      118 LOADN                            R22 0
-      119 CALL                             R18 4 1
-      120 SETTABLEKS                       R18 R17 K40 ["Size"]
-      122 GETIMPORT                        R18 K44 [Enum.AutomaticSize.Y]
-      124 SETTABLEKS                       R18 R17 K42 ["AutomaticSize"]
-      126 DUPTABLE                         R18 K52 [{"Alert", "PresetImage", "DescriptionText", "Divider1", "GameplayDescriptionText", "Divider2", "LowerTextSection"}]
-      127 JUMPIFNOTEQKNIL                  R5 ; [+24]
-      129 GETUPVAL                         R19 6
-      130 GETUPVAL                         R20 11
-      131 DUPTABLE                         R21 K57 [{["LayoutOrder"], ["Style"] = "Info", ["Title"], ["Description"]}]
-      132 MOVE                             R22 R3
-      133 CALL                             R22 0 1
-      134 SETTABLEKS                       R22 R21 K35 ["LayoutOrder"]
-      136 LOADK                            R24 K26 ["GeneralSettings"]
-      137 LOADK                            R25 K58 ["CustomizedSettingsAlertTitle"]
-      138 NAMECALL                         R22 R1 K13 ["getText"]
-      140 CALL                             R22 3 1
-      141 SETTABLEKS                       R22 R21 K55 ["Title"]
-      143 LOADK                            R24 K26 ["GeneralSettings"]
-      144 LOADK                            R25 K59 ["CustomSettingsAlertDescription"]
-      145 NAMECALL                         R22 R1 K13 ["getText"]
-      147 CALL                             R22 3 1
-      148 SETTABLEKS                       R22 R21 K56 ["Description"]
-      150 CALL                             R19 2 1
-      151 JUMP                             ; [+1]
-      152 LOADNIL                          R19
-      153 SETTABLEKS                       R19 R18 K45 ["Alert"]
-      155 JUMPIFEQKNIL                     R5 ; [+26]
-      157 GETUPVAL                         R19 6
-      158 LOADK                            R20 K60 ["ImageLabel"]
-      159 NEWTABLE                         R21 4 0
-      161 GETUPVAL                         R22 3
-      162 GETTABLEKS                       R22 R22 K17 ["Tag"]
-      164 GETUPVAL                         R23 12
-      165 LOADK                            R24 K46 ["PresetImage"]
-      166 JUMPIFNOTEQKS                    R5 K8 ["PlayerChoice"] ; [+3]
-      168 LOADK                            R25 K8 ["PlayerChoice"]
-      169 JUMP                             ; [+1]
-      170 LOADK                            R25 K61 ["Consistent"]
-      171 CALL                             R23 2 1
-      172 SETTABLE                         R23 R21 R22
-      173 MOVE                             R22 R3
-      174 CALL                             R22 0 1
-      175 SETTABLEKS                       R22 R21 K35 ["LayoutOrder"]
-      177 GETUPVAL                         R22 13
-      178 SETTABLEKS                       R22 R21 K40 ["Size"]
-      180 CALL                             R19 2 1
-      181 JUMP                             ; [+1]
-      182 LOADNIL                          R19
-      183 SETTABLEKS                       R19 R18 K46 ["PresetImage"]
-      185 JUMPIFEQKNIL                     R5 ; [+43]
-      187 GETUPVAL                         R19 6
-      188 LOADK                            R20 K62 ["TextLabel"]
-      189 NEWTABLE                         R21 8 0
-      191 GETUPVAL                         R22 3
-      192 GETTABLEKS                       R22 R22 K17 ["Tag"]
-      194 LOADK                            R23 K63 ["Component-TextLabel SubText"]
-      195 SETTABLE                         R23 R21 R22
-      196 GETIMPORT                        R22 K65 [UDim2.fromScale]
-      198 LOADN                            R23 1
-      199 LOADN                            R24 0
-      200 CALL                             R22 2 1
-      201 SETTABLEKS                       R22 R21 K40 ["Size"]
-      203 GETIMPORT                        R22 K67 [Enum.AutomaticSize.XY]
-      205 SETTABLEKS                       R22 R21 K42 ["AutomaticSize"]
-      207 LOADK                            R24 K26 ["GeneralSettings"]
-      208 MOVE                             R26 R5
-      209 LOADK                            R27 K56 ["Description"]
-      210 CONCAT                           R25 R26 R27
-      211 NAMECALL                         R22 R1 K13 ["getText"]
-      213 CALL                             R22 3 1
-      214 SETTABLEKS                       R22 R21 K68 ["Text"]
-      216 GETIMPORT                        R22 K71 [Enum.TextXAlignment.Left]
-      218 SETTABLEKS                       R22 R21 K69 ["TextXAlignment"]
-      220 LOADB                            R22 1
-      221 SETTABLEKS                       R22 R21 K72 ["TextWrapped"]
-      223 MOVE                             R22 R3
-      224 CALL                             R22 0 1
-      225 SETTABLEKS                       R22 R21 K35 ["LayoutOrder"]
-      227 CALL                             R19 2 1
-      228 JUMP                             ; [+1]
-      229 LOADNIL                          R19
-      230 SETTABLEKS                       R19 R18 K47 ["DescriptionText"]
-      232 JUMPIFEQKNIL                     R5 ; [+21]
-      234 GETUPVAL                         R19 6
-      235 GETUPVAL                         R20 7
-      236 NEWTABLE                         R21 2 0
-      238 GETUPVAL                         R22 3
-      239 GETTABLEKS                       R22 R22 K17 ["Tag"]
-      241 GETUPVAL                         R24 14
-      242 CALL                             R24 0 1
-      243 JUMPIFNOT                        R24 ; [+2]
-      244 LOADK                            R23 K73 ["Separator"]
-      245 JUMP                             ; [+1]
-      246 LOADK                            R23 K74 ["PresetHoverTooltipDivider"]
-      247 SETTABLE                         R23 R21 R22
-      248 MOVE                             R22 R3
-      249 CALL                             R22 0 1
-      250 SETTABLEKS                       R22 R21 K35 ["LayoutOrder"]
-      252 CALL                             R19 2 1
-      253 JUMP                             ; [+1]
-      254 LOADNIL                          R19
-      255 SETTABLEKS                       R19 R18 K48 ["Divider1"]
-      257 JUMPIFEQKNIL                     R5 ; [+156]
-      259 GETUPVAL                         R19 6
-      260 GETUPVAL                         R20 7
-      261 NEWTABLE                         R21 4 0
-      263 GETUPVAL                         R22 3
-      264 GETTABLEKS                       R22 R22 K17 ["Tag"]
-      266 LOADK                            R23 K75 ["X-Row X-Middle"]
-      267 SETTABLE                         R23 R21 R22
-      268 GETIMPORT                        R22 K38 [UDim2.new]
-      270 LOADN                            R23 1
-      271 LOADN                            R24 0
-      272 LOADN                            R25 0
-      273 GETUPVAL                         R26 10
-      274 GETTABLEKS                       R26 R26 K76 ["STANDARD_IMAGE_SIZE"]
-      276 CALL                             R22 4 1
-      277 SETTABLEKS                       R22 R21 K40 ["Size"]
-      279 GETIMPORT                        R22 K67 [Enum.AutomaticSize.XY]
-      281 SETTABLEKS                       R22 R21 K42 ["AutomaticSize"]
-      283 MOVE                             R22 R3
-      284 CALL                             R22 0 1
-      285 SETTABLEKS                       R22 R21 K35 ["LayoutOrder"]
-      287 DUPTABLE                         R22 K78 [{"ImageContainer", "Text"}]
-      288 GETUPVAL                         R23 6
-      289 GETUPVAL                         R24 7
-      290 DUPTABLE                         R25 K79 [{"Size", "LayoutOrder"}]
-      291 GETIMPORT                        R26 K81 [UDim2.fromOffset]
-      293 GETUPVAL                         R27 10
-      294 GETTABLEKS                       R27 R27 K76 ["STANDARD_IMAGE_SIZE"]
-      296 GETUPVAL                         R28 10
-      297 GETTABLEKS                       R28 R28 K76 ["STANDARD_IMAGE_SIZE"]
-      299 CALL                             R26 2 1
-      300 SETTABLEKS                       R26 R25 K40 ["Size"]
-      302 MOVE                             R26 R3
-      303 CALL                             R26 0 1
-      304 SETTABLEKS                       R26 R25 K35 ["LayoutOrder"]
-      306 DUPTABLE                         R26 K83 [{"Image"}]
-      307 GETUPVAL                         R27 6
-      308 LOADK                            R28 K60 ["ImageLabel"]
-      309 NEWTABLE                         R29 8 0
-      311 GETUPVAL                         R30 3
-      312 GETTABLEKS                       R30 R30 K17 ["Tag"]
-      314 LOADK                            R31 K84 ["GeneralSettingsGameplayDescriptionImage"]
-      315 SETTABLE                         R31 R29 R30
-      316 GETIMPORT                        R30 K65 [UDim2.fromScale]
-      318 LOADK                            R31 K85 [0.5]
-      319 LOADK                            R32 K85 [0.5]
-      320 CALL                             R30 2 1
-      321 SETTABLEKS                       R30 R29 K86 ["Position"]
-      323 GETIMPORT                        R30 K88 [Vector2.new]
-      325 LOADK                            R31 K85 [0.5]
-      326 LOADK                            R32 K85 [0.5]
-      327 CALL                             R30 2 1
-      328 SETTABLEKS                       R30 R29 K89 ["AnchorPoint"]
-      330 GETUPVAL                         R30 15
-      331 SETTABLEKS                       R30 R29 K40 ["Size"]
-      333 GETIMPORT                        R30 K92 [Enum.SizeConstraint.RelativeYY]
-      335 SETTABLEKS                       R30 R29 K90 ["SizeConstraint"]
-      337 LOADN                            R30 1
-      338 SETTABLEKS                       R30 R29 K93 ["BackgroundTransparency"]
-      340 MOVE                             R30 R3
-      341 CALL                             R30 0 1
-      342 SETTABLEKS                       R30 R29 K35 ["LayoutOrder"]
-      344 CALL                             R27 2 1
-      345 SETTABLEKS                       R27 R26 K82 ["Image"]
-      347 CALL                             R23 3 1
-      348 SETTABLEKS                       R23 R22 K77 ["ImageContainer"]
-      350 GETUPVAL                         R23 6
-      351 LOADK                            R24 K62 ["TextLabel"]
-      352 NEWTABLE                         R25 8 0
-      354 GETUPVAL                         R26 3
-      355 GETTABLEKS                       R26 R26 K17 ["Tag"]
-      357 LOADK                            R27 K63 ["Component-TextLabel SubText"]
-      358 SETTABLE                         R27 R25 R26
-      359 GETIMPORT                        R26 K38 [UDim2.new]
-      361 LOADN                            R27 1
-      362 GETUPVAL                         R29 10
-      363 GETTABLEKS                       R29 R29 K76 ["STANDARD_IMAGE_SIZE"]
-      365 MINUS                            R28 R29
-      366 LOADN                            R29 0
-      367 LOADN                            R30 0
-      368 CALL                             R26 4 1
-      369 SETTABLEKS                       R26 R25 K40 ["Size"]
-      371 GETIMPORT                        R26 K67 [Enum.AutomaticSize.XY]
-      373 SETTABLEKS                       R26 R25 K42 ["AutomaticSize"]
-      375 LOADK                            R28 K26 ["GeneralSettings"]
-      376 MOVE                             R30 R5
-      377 LOADK                            R31 K94 ["GameplayDescription"]
-      378 CONCAT                           R29 R30 R31
-      379 NAMECALL                         R26 R1 K13 ["getText"]
-      381 CALL                             R26 3 1
-      382 SETTABLEKS                       R26 R25 K68 ["Text"]
-      384 GETIMPORT                        R26 K71 [Enum.TextXAlignment.Left]
-      386 SETTABLEKS                       R26 R25 K69 ["TextXAlignment"]
-      388 LOADB                            R26 1
-      389 SETTABLEKS                       R26 R25 K72 ["TextWrapped"]
-      391 MOVE                             R26 R3
-      392 CALL                             R26 0 1
-      393 SETTABLEKS                       R26 R25 K35 ["LayoutOrder"]
-      395 DUPTABLE                         R26 K96 [{"UIPadding"}]
-      396 GETUPVAL                         R27 6
-      397 LOADK                            R28 K95 ["UIPadding"]
-      398 DUPTABLE                         R29 K98 [{"PaddingLeft"}]
-      399 GETIMPORT                        R30 K100 [UDim.new]
-      401 LOADN                            R31 0
-      402 LOADN                            R32 4
-      403 CALL                             R30 2 1
-      404 SETTABLEKS                       R30 R29 K97 ["PaddingLeft"]
-      406 CALL                             R27 2 1
-      407 SETTABLEKS                       R27 R26 K95 ["UIPadding"]
-      409 CALL                             R23 3 1
-      410 SETTABLEKS                       R23 R22 K68 ["Text"]
-      412 CALL                             R19 3 1
-      413 JUMP                             ; [+1]
-      414 LOADNIL                          R19
-      415 SETTABLEKS                       R19 R18 K49 ["GameplayDescriptionText"]
-      417 JUMPIFEQKNIL                     R5 ; [+21]
-      419 GETUPVAL                         R19 6
-      420 GETUPVAL                         R20 7
-      421 NEWTABLE                         R21 2 0
-      423 GETUPVAL                         R22 3
-      424 GETTABLEKS                       R22 R22 K17 ["Tag"]
-      426 GETUPVAL                         R24 14
-      427 CALL                             R24 0 1
-      428 JUMPIFNOT                        R24 ; [+2]
-      429 LOADK                            R23 K73 ["Separator"]
-      430 JUMP                             ; [+1]
-      431 LOADK                            R23 K74 ["PresetHoverTooltipDivider"]
-      432 SETTABLE                         R23 R21 R22
-      433 MOVE                             R22 R3
-      434 CALL                             R22 0 1
-      435 SETTABLEKS                       R22 R21 K35 ["LayoutOrder"]
-      437 CALL                             R19 2 1
-      438 JUMP                             ; [+1]
-      439 LOADNIL                          R19
-      440 SETTABLEKS                       R19 R18 K50 ["Divider2"]
-      442 JUMPIFEQKNIL                     R5 ; [+15]
-      444 GETUPVAL                         R19 6
-      445 GETUPVAL                         R20 16
-      446 DUPTABLE                         R21 K104 [{["size"], ["layoutOrder"], ["currentPreset"], ["removePadding"] = True}]
-      447 GETUPVAL                         R22 17
-      448 SETTABLEKS                       R22 R21 K101 ["size"]
-      450 MOVE                             R22 R3
-      451 CALL                             R22 0 1
-      452 SETTABLEKS                       R22 R21 K24 ["layoutOrder"]
-      454 SETTABLEKS                       R5 R21 K102 ["currentPreset"]
-      456 CALL                             R19 2 1
-      457 JUMP                             ; [+1]
-      458 LOADNIL                          R19
-      459 SETTABLEKS                       R19 R18 K51 ["LowerTextSection"]
-      461 CALL                             R15 3 1
-      462 SETTABLEKS                       R15 R14 K28 ["TextContent"]
-      464 CALL                             R11 3 1
-      465 SETTABLEKS                       R11 R10 K19 ["PresetSection"]
-      467 CALL                             R7 3 -1
-      468 RETURN                           R7 -1
+       52 GETUPVAL                         R7 3
+       53 GETTABLEKS                       R7 R7 K17 ["useRef"]
+       55 LOADNIL                          R8
+       56 CALL                             R7 1 1
+       57 GETUPVAL                         R8 3
+       58 GETTABLEKS                       R8 R8 K18 ["useState"]
+       60 GETUPVAL                         R9 6
+       61 GETTABLEKS                       R9 R9 K19 ["X"]
+       63 CALL                             R8 1 2
+       64 JUMPIFNOTEQKNIL                  R5 ; [+2]
+       66 LOADB                            R10 0 +1
+       67 LOADB                            R10 1
+       68 GETUPVAL                         R11 3
+       69 GETTABLEKS                       R11 R11 K20 ["useEffect"]
+       71 NEWCLOSURE                       R12 P0
+       72 CAPTURE                          VAL R7
+       73 CAPTURE                          UPVAL U7
+       74 CAPTURE                          UPVAL U8
+       75 CAPTURE                          VAL R9
+       76 CAPTURE                          UPVAL U6
+       77 NEWTABLE                         R13 0 1
+       79 MOVE                             R14 R10
+       80 SETLIST                          R13 R14 1 [1]
+       82 CALL                             R11 2 0
+       83 GETUPVAL                         R12 7
+       84 CALL                             R12 0 1
+       85 JUMPIFNOT                        R12 ; [+33]
+       86 DUPTABLE                         R11 K23 [{"AspectRatio", "MaxSize"}]
+       87 GETUPVAL                         R12 9
+       88 LOADK                            R13 K24 ["UIAspectRatioConstraint"]
+       89 DUPTABLE                         R14 K27 [{"AspectRatio", "AspectType", "DominantAxis"}]
+       90 GETUPVAL                         R15 10
+       91 SETTABLEKS                       R15 R14 K21 ["AspectRatio"]
+       93 GETIMPORT                        R15 K30 [Enum.AspectType.FitWithinMaxSize]
+       95 SETTABLEKS                       R15 R14 K25 ["AspectType"]
+       97 GETIMPORT                        R15 K32 [Enum.DominantAxis.Width]
+       99 SETTABLEKS                       R15 R14 K26 ["DominantAxis"]
+      101 CALL                             R12 2 1
+      102 SETTABLEKS                       R12 R11 K21 ["AspectRatio"]
+      104 GETUPVAL                         R12 9
+      105 LOADK                            R13 K33 ["UISizeConstraint"]
+      106 DUPTABLE                         R14 K34 [{"MaxSize"}]
+      107 GETIMPORT                        R15 K37 [Vector2.new]
+      109 MOVE                             R16 R8
+      110 GETUPVAL                         R18 10
+      111 DIV                              R17 R8 R18
+      112 CALL                             R15 2 1
+      113 SETTABLEKS                       R15 R14 K22 ["MaxSize"]
+      115 CALL                             R12 2 1
+      116 SETTABLEKS                       R12 R11 K22 ["MaxSize"]
+      118 JUMP                             ; [+1]
+      119 LOADNIL                          R11
+      120 GETUPVAL                         R12 9
+      121 GETUPVAL                         R13 11
+      122 NEWTABLE                         R14 1 0
+      124 GETUPVAL                         R15 3
+      125 GETTABLEKS                       R15 R15 K38 ["Tag"]
+      127 LOADK                            R16 K39 ["AvatarSettings-SettingsPage X-Column"]
+      128 SETTABLE                         R16 R14 R15
+      129 DUPTABLE                         R15 K41 [{"PresetSection"}]
+      130 GETUPVAL                         R16 9
+      131 GETUPVAL                         R17 12
+      132 DUPTABLE                         R18 K46 [{["alwaysExpanded"] = True, ["text"], ["layoutOrder"]}]
+      133 LOADK                            R21 K47 ["GeneralSettings"]
+      134 LOADK                            R22 K40 ["PresetSection"]
+      135 NAMECALL                         R19 R1 K13 ["getText"]
+      137 CALL                             R19 3 1
+      138 SETTABLEKS                       R19 R18 K44 ["text"]
+      140 MOVE                             R19 R3
+      141 CALL                             R19 0 1
+      142 SETTABLEKS                       R19 R18 K45 ["layoutOrder"]
+      144 DUPTABLE                         R19 K50 [{"GenericModeSelector", "TextContent"}]
+      145 GETUPVAL                         R20 9
+      146 GETUPVAL                         R21 13
+      147 DUPTABLE                         R22 K54 [{"layoutOrder", "items", "selected", "onItemActivated"}]
+      148 MOVE                             R23 R3
+      149 CALL                             R23 0 1
+      150 SETTABLEKS                       R23 R22 K45 ["layoutOrder"]
+      152 SETTABLEKS                       R6 R22 K51 ["items"]
+      154 SETTABLEKS                       R5 R22 K52 ["selected"]
+      156 NEWCLOSURE                       R23 P1
+      157 CAPTURE                          VAL R5
+      158 CAPTURE                          VAL R2
+      159 CAPTURE                          VAL R4
+      160 SETTABLEKS                       R23 R22 K53 ["onItemActivated"]
+      162 CALL                             R20 2 1
+      163 SETTABLEKS                       R20 R19 K48 ["GenericModeSelector"]
+      165 GETUPVAL                         R20 9
+      166 GETUPVAL                         R21 11
+      167 NEWTABLE                         R22 4 0
+      169 GETUPVAL                         R23 3
+      170 GETTABLEKS                       R23 R23 K38 ["Tag"]
+      172 LOADK                            R24 K55 ["X-Column X-Left ColumnSpacing-Standard"]
+      173 SETTABLE                         R24 R22 R23
+      174 MOVE                             R23 R3
+      175 CALL                             R23 0 1
+      176 SETTABLEKS                       R23 R22 K56 ["LayoutOrder"]
+      178 GETIMPORT                        R23 K58 [UDim2.new]
+      180 LOADN                            R24 1
+      181 GETUPVAL                         R26 8
+      182 GETTABLEKS                       R26 R26 K59 ["MODESELECTOR_SIDE_MARGIN"]
+      184 MINUS                            R25 R26
+      185 LOADN                            R26 0
+      186 LOADN                            R27 0
+      187 CALL                             R23 4 1
+      188 SETTABLEKS                       R23 R22 K60 ["Size"]
+      190 GETIMPORT                        R23 K63 [Enum.AutomaticSize.Y]
+      192 SETTABLEKS                       R23 R22 K61 ["AutomaticSize"]
+      194 DUPTABLE                         R23 K71 [{"Alert", "PresetImage", "DescriptionText", "Divider1", "GameplayDescriptionText", "Divider2", "LowerTextSection"}]
+      195 JUMPIFNOTEQKNIL                  R5 ; [+24]
+      197 GETUPVAL                         R24 9
+      198 GETUPVAL                         R25 14
+      199 DUPTABLE                         R26 K76 [{["LayoutOrder"], ["Style"] = "Info", ["Title"], ["Description"]}]
+      200 MOVE                             R27 R3
+      201 CALL                             R27 0 1
+      202 SETTABLEKS                       R27 R26 K56 ["LayoutOrder"]
+      204 LOADK                            R29 K47 ["GeneralSettings"]
+      205 LOADK                            R30 K77 ["CustomizedSettingsAlertTitle"]
+      206 NAMECALL                         R27 R1 K13 ["getText"]
+      208 CALL                             R27 3 1
+      209 SETTABLEKS                       R27 R26 K74 ["Title"]
+      211 LOADK                            R29 K47 ["GeneralSettings"]
+      212 LOADK                            R30 K78 ["CustomSettingsAlertDescription"]
+      213 NAMECALL                         R27 R1 K13 ["getText"]
+      215 CALL                             R27 3 1
+      216 SETTABLEKS                       R27 R26 K75 ["Description"]
+      218 CALL                             R24 2 1
+      219 JUMP                             ; [+1]
+      220 LOADNIL                          R24
+      221 SETTABLEKS                       R24 R23 K64 ["Alert"]
+      223 JUMPIFEQKNIL                     R5 ; [+40]
+      225 GETUPVAL                         R24 9
+      226 LOADK                            R25 K79 ["ImageLabel"]
+      227 NEWTABLE                         R26 4 0
+      229 GETUPVAL                         R27 3
+      230 GETTABLEKS                       R27 R27 K38 ["Tag"]
+      232 GETUPVAL                         R28 15
+      233 LOADK                            R29 K65 ["PresetImage"]
+      234 JUMPIFNOTEQKS                    R5 K8 ["PlayerChoice"] ; [+3]
+      236 LOADK                            R30 K8 ["PlayerChoice"]
+      237 JUMP                             ; [+1]
+      238 LOADK                            R30 K80 ["Consistent"]
+      239 CALL                             R28 2 1
+      240 SETTABLE                         R28 R26 R27
+      241 MOVE                             R27 R3
+      242 CALL                             R27 0 1
+      243 SETTABLEKS                       R27 R26 K56 ["LayoutOrder"]
+      245 GETUPVAL                         R28 7
+      246 CALL                             R28 0 1
+      247 JUMPIFNOT                        R28 ; [+2]
+      248 GETUPVAL                         R27 16
+      249 JUMP                             ; [+1]
+      250 GETUPVAL                         R27 17
+      251 SETTABLEKS                       R27 R26 K60 ["Size"]
+      253 GETUPVAL                         R28 7
+      254 CALL                             R28 0 1
+      255 JUMPIFNOT                        R28 ; [+2]
+      256 MOVE                             R27 R7
+      257 JUMP                             ; [+1]
+      258 LOADNIL                          R27
+      259 SETTABLEKS                       R27 R26 K81 ["ref"]
+      261 MOVE                             R27 R11
+      262 CALL                             R24 3 1
+      263 JUMP                             ; [+1]
+      264 LOADNIL                          R24
+      265 SETTABLEKS                       R24 R23 K65 ["PresetImage"]
+      267 JUMPIFEQKNIL                     R5 ; [+43]
+      269 GETUPVAL                         R24 9
+      270 LOADK                            R25 K82 ["TextLabel"]
+      271 NEWTABLE                         R26 8 0
+      273 GETUPVAL                         R27 3
+      274 GETTABLEKS                       R27 R27 K38 ["Tag"]
+      276 LOADK                            R28 K83 ["Component-TextLabel SubText"]
+      277 SETTABLE                         R28 R26 R27
+      278 GETIMPORT                        R27 K85 [UDim2.fromScale]
+      280 LOADN                            R28 1
+      281 LOADN                            R29 0
+      282 CALL                             R27 2 1
+      283 SETTABLEKS                       R27 R26 K60 ["Size"]
+      285 GETIMPORT                        R27 K87 [Enum.AutomaticSize.XY]
+      287 SETTABLEKS                       R27 R26 K61 ["AutomaticSize"]
+      289 LOADK                            R29 K47 ["GeneralSettings"]
+      290 MOVE                             R31 R5
+      291 LOADK                            R32 K75 ["Description"]
+      292 CONCAT                           R30 R31 R32
+      293 NAMECALL                         R27 R1 K13 ["getText"]
+      295 CALL                             R27 3 1
+      296 SETTABLEKS                       R27 R26 K88 ["Text"]
+      298 GETIMPORT                        R27 K91 [Enum.TextXAlignment.Left]
+      300 SETTABLEKS                       R27 R26 K89 ["TextXAlignment"]
+      302 LOADB                            R27 1
+      303 SETTABLEKS                       R27 R26 K92 ["TextWrapped"]
+      305 MOVE                             R27 R3
+      306 CALL                             R27 0 1
+      307 SETTABLEKS                       R27 R26 K56 ["LayoutOrder"]
+      309 CALL                             R24 2 1
+      310 JUMP                             ; [+1]
+      311 LOADNIL                          R24
+      312 SETTABLEKS                       R24 R23 K66 ["DescriptionText"]
+      314 JUMPIFEQKNIL                     R5 ; [+21]
+      316 GETUPVAL                         R24 9
+      317 GETUPVAL                         R25 11
+      318 NEWTABLE                         R26 2 0
+      320 GETUPVAL                         R27 3
+      321 GETTABLEKS                       R27 R27 K38 ["Tag"]
+      323 GETUPVAL                         R29 18
+      324 CALL                             R29 0 1
+      325 JUMPIFNOT                        R29 ; [+2]
+      326 LOADK                            R28 K93 ["Separator"]
+      327 JUMP                             ; [+1]
+      328 LOADK                            R28 K94 ["PresetHoverTooltipDivider"]
+      329 SETTABLE                         R28 R26 R27
+      330 MOVE                             R27 R3
+      331 CALL                             R27 0 1
+      332 SETTABLEKS                       R27 R26 K56 ["LayoutOrder"]
+      334 CALL                             R24 2 1
+      335 JUMP                             ; [+1]
+      336 LOADNIL                          R24
+      337 SETTABLEKS                       R24 R23 K67 ["Divider1"]
+      339 JUMPIFEQKNIL                     R5 ; [+156]
+      341 GETUPVAL                         R24 9
+      342 GETUPVAL                         R25 11
+      343 NEWTABLE                         R26 4 0
+      345 GETUPVAL                         R27 3
+      346 GETTABLEKS                       R27 R27 K38 ["Tag"]
+      348 LOADK                            R28 K95 ["X-Row X-Middle"]
+      349 SETTABLE                         R28 R26 R27
+      350 GETIMPORT                        R27 K58 [UDim2.new]
+      352 LOADN                            R28 1
+      353 LOADN                            R29 0
+      354 LOADN                            R30 0
+      355 GETUPVAL                         R31 8
+      356 GETTABLEKS                       R31 R31 K96 ["STANDARD_IMAGE_SIZE"]
+      358 CALL                             R27 4 1
+      359 SETTABLEKS                       R27 R26 K60 ["Size"]
+      361 GETIMPORT                        R27 K87 [Enum.AutomaticSize.XY]
+      363 SETTABLEKS                       R27 R26 K61 ["AutomaticSize"]
+      365 MOVE                             R27 R3
+      366 CALL                             R27 0 1
+      367 SETTABLEKS                       R27 R26 K56 ["LayoutOrder"]
+      369 DUPTABLE                         R27 K98 [{"ImageContainer", "Text"}]
+      370 GETUPVAL                         R28 9
+      371 GETUPVAL                         R29 11
+      372 DUPTABLE                         R30 K99 [{"Size", "LayoutOrder"}]
+      373 GETIMPORT                        R31 K101 [UDim2.fromOffset]
+      375 GETUPVAL                         R32 8
+      376 GETTABLEKS                       R32 R32 K96 ["STANDARD_IMAGE_SIZE"]
+      378 GETUPVAL                         R33 8
+      379 GETTABLEKS                       R33 R33 K96 ["STANDARD_IMAGE_SIZE"]
+      381 CALL                             R31 2 1
+      382 SETTABLEKS                       R31 R30 K60 ["Size"]
+      384 MOVE                             R31 R3
+      385 CALL                             R31 0 1
+      386 SETTABLEKS                       R31 R30 K56 ["LayoutOrder"]
+      388 DUPTABLE                         R31 K103 [{"Image"}]
+      389 GETUPVAL                         R32 9
+      390 LOADK                            R33 K79 ["ImageLabel"]
+      391 NEWTABLE                         R34 8 0
+      393 GETUPVAL                         R35 3
+      394 GETTABLEKS                       R35 R35 K38 ["Tag"]
+      396 LOADK                            R36 K104 ["GeneralSettingsGameplayDescriptionImage"]
+      397 SETTABLE                         R36 R34 R35
+      398 GETIMPORT                        R35 K85 [UDim2.fromScale]
+      400 LOADK                            R36 K105 [0.5]
+      401 LOADK                            R37 K105 [0.5]
+      402 CALL                             R35 2 1
+      403 SETTABLEKS                       R35 R34 K106 ["Position"]
+      405 GETIMPORT                        R35 K37 [Vector2.new]
+      407 LOADK                            R36 K105 [0.5]
+      408 LOADK                            R37 K105 [0.5]
+      409 CALL                             R35 2 1
+      410 SETTABLEKS                       R35 R34 K107 ["AnchorPoint"]
+      412 GETUPVAL                         R35 19
+      413 SETTABLEKS                       R35 R34 K60 ["Size"]
+      415 GETIMPORT                        R35 K110 [Enum.SizeConstraint.RelativeYY]
+      417 SETTABLEKS                       R35 R34 K108 ["SizeConstraint"]
+      419 LOADN                            R35 1
+      420 SETTABLEKS                       R35 R34 K111 ["BackgroundTransparency"]
+      422 MOVE                             R35 R3
+      423 CALL                             R35 0 1
+      424 SETTABLEKS                       R35 R34 K56 ["LayoutOrder"]
+      426 CALL                             R32 2 1
+      427 SETTABLEKS                       R32 R31 K102 ["Image"]
+      429 CALL                             R28 3 1
+      430 SETTABLEKS                       R28 R27 K97 ["ImageContainer"]
+      432 GETUPVAL                         R28 9
+      433 LOADK                            R29 K82 ["TextLabel"]
+      434 NEWTABLE                         R30 8 0
+      436 GETUPVAL                         R31 3
+      437 GETTABLEKS                       R31 R31 K38 ["Tag"]
+      439 LOADK                            R32 K83 ["Component-TextLabel SubText"]
+      440 SETTABLE                         R32 R30 R31
+      441 GETIMPORT                        R31 K58 [UDim2.new]
+      443 LOADN                            R32 1
+      444 GETUPVAL                         R34 8
+      445 GETTABLEKS                       R34 R34 K96 ["STANDARD_IMAGE_SIZE"]
+      447 MINUS                            R33 R34
+      448 LOADN                            R34 0
+      449 LOADN                            R35 0
+      450 CALL                             R31 4 1
+      451 SETTABLEKS                       R31 R30 K60 ["Size"]
+      453 GETIMPORT                        R31 K87 [Enum.AutomaticSize.XY]
+      455 SETTABLEKS                       R31 R30 K61 ["AutomaticSize"]
+      457 LOADK                            R33 K47 ["GeneralSettings"]
+      458 MOVE                             R35 R5
+      459 LOADK                            R36 K112 ["GameplayDescription"]
+      460 CONCAT                           R34 R35 R36
+      461 NAMECALL                         R31 R1 K13 ["getText"]
+      463 CALL                             R31 3 1
+      464 SETTABLEKS                       R31 R30 K88 ["Text"]
+      466 GETIMPORT                        R31 K91 [Enum.TextXAlignment.Left]
+      468 SETTABLEKS                       R31 R30 K89 ["TextXAlignment"]
+      470 LOADB                            R31 1
+      471 SETTABLEKS                       R31 R30 K92 ["TextWrapped"]
+      473 MOVE                             R31 R3
+      474 CALL                             R31 0 1
+      475 SETTABLEKS                       R31 R30 K56 ["LayoutOrder"]
+      477 DUPTABLE                         R31 K114 [{"UIPadding"}]
+      478 GETUPVAL                         R32 9
+      479 LOADK                            R33 K113 ["UIPadding"]
+      480 DUPTABLE                         R34 K116 [{"PaddingLeft"}]
+      481 GETIMPORT                        R35 K118 [UDim.new]
+      483 LOADN                            R36 0
+      484 LOADN                            R37 4
+      485 CALL                             R35 2 1
+      486 SETTABLEKS                       R35 R34 K115 ["PaddingLeft"]
+      488 CALL                             R32 2 1
+      489 SETTABLEKS                       R32 R31 K113 ["UIPadding"]
+      491 CALL                             R28 3 1
+      492 SETTABLEKS                       R28 R27 K88 ["Text"]
+      494 CALL                             R24 3 1
+      495 JUMP                             ; [+1]
+      496 LOADNIL                          R24
+      497 SETTABLEKS                       R24 R23 K68 ["GameplayDescriptionText"]
+      499 JUMPIFEQKNIL                     R5 ; [+21]
+      501 GETUPVAL                         R24 9
+      502 GETUPVAL                         R25 11
+      503 NEWTABLE                         R26 2 0
+      505 GETUPVAL                         R27 3
+      506 GETTABLEKS                       R27 R27 K38 ["Tag"]
+      508 GETUPVAL                         R29 18
+      509 CALL                             R29 0 1
+      510 JUMPIFNOT                        R29 ; [+2]
+      511 LOADK                            R28 K93 ["Separator"]
+      512 JUMP                             ; [+1]
+      513 LOADK                            R28 K94 ["PresetHoverTooltipDivider"]
+      514 SETTABLE                         R28 R26 R27
+      515 MOVE                             R27 R3
+      516 CALL                             R27 0 1
+      517 SETTABLEKS                       R27 R26 K56 ["LayoutOrder"]
+      519 CALL                             R24 2 1
+      520 JUMP                             ; [+1]
+      521 LOADNIL                          R24
+      522 SETTABLEKS                       R24 R23 K69 ["Divider2"]
+      524 JUMPIFEQKNIL                     R5 ; [+15]
+      526 GETUPVAL                         R24 9
+      527 GETUPVAL                         R25 20
+      528 DUPTABLE                         R26 K122 [{["size"], ["layoutOrder"], ["currentPreset"], ["removePadding"] = True}]
+      529 GETUPVAL                         R27 21
+      530 SETTABLEKS                       R27 R26 K119 ["size"]
+      532 MOVE                             R27 R3
+      533 CALL                             R27 0 1
+      534 SETTABLEKS                       R27 R26 K45 ["layoutOrder"]
+      536 SETTABLEKS                       R5 R26 K120 ["currentPreset"]
+      538 CALL                             R24 2 1
+      539 JUMP                             ; [+1]
+      540 LOADNIL                          R24
+      541 SETTABLEKS                       R24 R23 K70 ["LowerTextSection"]
+      543 CALL                             R20 3 1
+      544 SETTABLEKS                       R20 R19 K49 ["TextContent"]
+      546 CALL                             R16 3 1
+      547 SETTABLEKS                       R16 R15 K40 ["PresetSection"]
+      549 CALL                             R12 3 -1
+      550 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -439,52 +612,74 @@ MAIN:
        97 GETTABLEKS                       R12 R12 K21 ["Flags"]
        99 GETTABLEKS                       R12 R12 K22 ["getFFlagAvatarSettingsChangeSeparatorColor"]
       101 CALL                             R11 1 1
-      102 GETTABLEKS                       R12 R6 K23 ["ContextServices"]
-      104 GETTABLEKS                       R13 R12 K24 ["Localization"]
-      106 GETTABLEKS                       R14 R6 K25 ["Styling"]
-      108 GETTABLEKS                       R14 R14 K26 ["joinTags"]
-      110 GETIMPORT                        R15 K5 [require]
-      112 GETTABLEKS                       R16 R0 K6 ["Src"]
-      114 GETTABLEKS                       R16 R16 K7 ["Util"]
-      116 GETTABLEKS                       R16 R16 K27 ["Telemetry"]
-      118 GETTABLEKS                       R16 R16 K28 ["TelemetryContext"]
-      120 CALL                             R15 1 1
-      121 GETTABLEKS                       R16 R6 K29 ["UI"]
-      123 GETTABLEKS                       R17 R16 K30 ["Alert"]
-      125 GETTABLEKS                       R18 R16 K31 ["Pane"]
-      127 GETTABLEKS                       R19 R10 K32 ["createNextOrder"]
-      129 GETTABLEKS                       R20 R9 K33 ["createElement"]
-      131 GETIMPORT                        R21 K36 [UDim2.fromOffset]
-      133 LOADN                            R22 526
-      134 LOADN                            R23 285
-      135 CALL                             R21 2 1
-      136 GETIMPORT                        R22 K38 [UDim2.new]
-      138 LOADN                            R23 1
-      139 LOADN                            R24 0
-      140 LOADN                            R25 0
-      141 LOADN                            R26 80
-      142 CALL                             R22 4 1
-      143 GETIMPORT                        R23 K36 [UDim2.fromOffset]
-      145 LOADN                            R24 14
-      146 LOADN                            R25 14
-      147 CALL                             R23 2 1
-      148 DUPCLOSURE                       R24 K39 [PROTO_1]
-      149 CAPTURE                          VAL R13
-      150 CAPTURE                          VAL R15
-      151 CAPTURE                          VAL R19
-      152 CAPTURE                          VAL R9
-      153 CAPTURE                          VAL R2
-      154 CAPTURE                          VAL R1
-      155 CAPTURE                          VAL R20
-      156 CAPTURE                          VAL R18
-      157 CAPTURE                          VAL R5
-      158 CAPTURE                          VAL R7
-      159 CAPTURE                          VAL R4
-      160 CAPTURE                          VAL R17
-      161 CAPTURE                          VAL R14
-      162 CAPTURE                          VAL R21
-      163 CAPTURE                          VAL R11
-      164 CAPTURE                          VAL R23
-      165 CAPTURE                          VAL R8
-      166 CAPTURE                          VAL R22
-      167 RETURN                           R24 1
+      102 GETIMPORT                        R12 K5 [require]
+      104 GETTABLEKS                       R13 R0 K6 ["Src"]
+      106 GETTABLEKS                       R13 R13 K21 ["Flags"]
+      108 GETTABLEKS                       R13 R13 K23 ["getFFlagAvatarSettingsResponsivePresetImage"]
+      110 CALL                             R12 1 1
+      111 GETTABLEKS                       R13 R6 K24 ["ContextServices"]
+      113 GETTABLEKS                       R14 R13 K25 ["Localization"]
+      115 GETTABLEKS                       R15 R6 K26 ["Styling"]
+      117 GETTABLEKS                       R15 R15 K27 ["joinTags"]
+      119 GETIMPORT                        R16 K5 [require]
+      121 GETTABLEKS                       R17 R0 K6 ["Src"]
+      123 GETTABLEKS                       R17 R17 K7 ["Util"]
+      125 GETTABLEKS                       R17 R17 K28 ["Telemetry"]
+      127 GETTABLEKS                       R17 R17 K29 ["TelemetryContext"]
+      129 CALL                             R16 1 1
+      130 GETTABLEKS                       R17 R6 K30 ["UI"]
+      132 GETTABLEKS                       R18 R17 K31 ["Alert"]
+      134 GETTABLEKS                       R19 R17 K32 ["Pane"]
+      136 GETTABLEKS                       R20 R10 K33 ["createNextOrder"]
+      138 GETTABLEKS                       R21 R9 K34 ["createElement"]
+      140 GETIMPORT                        R22 K37 [UDim2.fromOffset]
+      142 LOADN                            R23 526
+      143 LOADN                            R24 285
+      144 CALL                             R22 2 1
+      145 GETIMPORT                        R23 K40 [Vector2.new]
+      147 LOADN                            R24 526
+      148 LOADN                            R25 285
+      149 CALL                             R23 2 1
+      150 GETTABLEKS                       R25 R23 K41 ["X"]
+      152 GETTABLEKS                       R26 R23 K42 ["Y"]
+      154 DIV                              R24 R25 R26
+      155 GETIMPORT                        R25 K43 [UDim2.new]
+      157 LOADN                            R26 1
+      158 LOADN                            R27 0
+      159 LOADN                            R28 0
+      160 GETTABLEKS                       R29 R23 K42 ["Y"]
+      162 CALL                             R25 4 1
+      163 GETIMPORT                        R26 K43 [UDim2.new]
+      165 LOADN                            R27 1
+      166 LOADN                            R28 0
+      167 LOADN                            R29 0
+      168 LOADN                            R30 80
+      169 CALL                             R26 4 1
+      170 GETIMPORT                        R27 K37 [UDim2.fromOffset]
+      172 LOADN                            R28 14
+      173 LOADN                            R29 14
+      174 CALL                             R27 2 1
+      175 DUPCLOSURE                       R28 K44 [PROTO_4]
+      176 CAPTURE                          VAL R14
+      177 CAPTURE                          VAL R16
+      178 CAPTURE                          VAL R20
+      179 CAPTURE                          VAL R9
+      180 CAPTURE                          VAL R2
+      181 CAPTURE                          VAL R1
+      182 CAPTURE                          VAL R23
+      183 CAPTURE                          VAL R12
+      184 CAPTURE                          VAL R4
+      185 CAPTURE                          VAL R21
+      186 CAPTURE                          VAL R24
+      187 CAPTURE                          VAL R19
+      188 CAPTURE                          VAL R5
+      189 CAPTURE                          VAL R7
+      190 CAPTURE                          VAL R18
+      191 CAPTURE                          VAL R15
+      192 CAPTURE                          VAL R25
+      193 CAPTURE                          VAL R22
+      194 CAPTURE                          VAL R11
+      195 CAPTURE                          VAL R27
+      196 CAPTURE                          VAL R8
+      197 CAPTURE                          VAL R26
+      198 RETURN                           R28 1

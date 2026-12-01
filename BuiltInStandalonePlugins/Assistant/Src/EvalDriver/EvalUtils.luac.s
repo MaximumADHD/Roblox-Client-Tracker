@@ -267,6 +267,148 @@ PROTO_16:
        11 RETURN                           R0 0
 
 PROTO_17:
+        0 GETIMPORT                        R1 K1 [print]
+        2 LOADK                            R2 K2 ["[StudioEvalDriver] saveToRoblox %*"]
+        3 MOVE                             R4 R0
+        4 NAMECALL                         R2 R2 K3 ["format"]
+        6 CALL                             R2 2 1
+        7 CALL                             R1 1 0
+        8 RETURN                           R0 0
+
+PROTO_18:
+        0 GETIMPORT                        R0 K2 [string.format]
+        2 LOADK                            R1 K3 ["%.1fs"]
+        3 GETIMPORT                        R3 K6 [os.clock]
+        5 CALL                             R3 0 1
+        6 GETUPVAL                         R4 0
+        7 SUB                              R2 R3 R4
+        8 CALL                             R0 2 -1
+        9 RETURN                           R0 -1
+
+PROTO_19:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 NAMECALL                         R0 R0 K0 ["ActivateAsync"]
+        4 CALL                             R0 2 -1
+        5 RETURN                           R0 -1
+
+PROTO_20:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["PlaceManagementSaveToRoblox"]
+        3 GETIMPORT                        R1 K3 [os.clock]
+        5 CALL                             R1 0 1
+        6 NEWCLOSURE                       R2 P0
+        7 CAPTURE                          VAL R1
+        8 LOADK                            R3 K4 ["start enabled=%*"]
+        9 GETUPVAL                         R7 1
+       10 NEWTABLE                         R9 0 1
+       12 MOVE                             R10 R0
+       13 SETLIST                          R9 R10 1 [1]
+       15 NAMECALL                         R7 R7 K5 ["GetAsync"]
+       17 CALL                             R7 2 1
+       18 GETTABLEN                        R6 R7 1
+       19 GETTABLEKS                       R5 R6 K6 ["Enabled"]
+       21 NAMECALL                         R3 R3 K7 ["format"]
+       23 CALL                             R3 2 1
+       24 GETIMPORT                        R4 K9 [print]
+       26 LOADK                            R5 K10 ["[StudioEvalDriver] saveToRoblox %*"]
+       27 MOVE                             R7 R3
+       28 NAMECALL                         R5 R5 K7 ["format"]
+       30 CALL                             R5 2 1
+       31 CALL                             R4 1 0
+       32 GETUPVAL                         R5 1
+       33 NEWTABLE                         R7 0 1
+       35 MOVE                             R8 R0
+       36 SETLIST                          R7 R8 1 [1]
+       38 NAMECALL                         R5 R5 K5 ["GetAsync"]
+       40 CALL                             R5 2 1
+       41 GETTABLEN                        R4 R5 1
+       42 GETTABLEKS                       R3 R4 K6 ["Enabled"]
+       44 JUMPIF                           R3 ; [+40]
+       45 GETIMPORT                        R4 K3 [os.clock]
+       47 CALL                             R4 0 1
+       48 SUB                              R3 R4 R1
+       49 LOADN                            R4 30
+       50 JUMPIFNOTLT                      R4 R3 ; [+29]
+       52 LOADK                            R3 K11 ["action still disabled after %*"]
+       53 GETIMPORT                        R5 K13 [string.format]
+       55 LOADK                            R6 K14 ["%.1fs"]
+       56 GETIMPORT                        R8 K3 [os.clock]
+       58 CALL                             R8 0 1
+       59 SUB                              R7 R8 R1
+       60 CALL                             R5 2 1
+       61 NAMECALL                         R3 R3 K7 ["format"]
+       63 CALL                             R3 2 1
+       64 GETIMPORT                        R4 K9 [print]
+       66 LOADK                            R5 K10 ["[StudioEvalDriver] saveToRoblox %*"]
+       67 MOVE                             R7 R3
+       68 NAMECALL                         R5 R5 K7 ["format"]
+       70 CALL                             R5 2 1
+       71 CALL                             R4 1 0
+       72 GETIMPORT                        R3 K16 [error]
+       74 LOADK                            R4 K17 ["PlaceManagement/SaveToRoblox stayed disabled for %*s"]
+       75 LOADN                            R6 30
+       76 NAMECALL                         R4 R4 K7 ["format"]
+       78 CALL                             R4 2 1
+       79 CALL                             R3 1 0
+       80 GETIMPORT                        R3 K20 [task.wait]
+       82 LOADK                            R4 K21 [0.1]
+       83 CALL                             R3 1 0
+       84 JUMPBACK                         ; [-53]
+       85 LOADK                            R3 K22 ["activating after %*"]
+       86 GETIMPORT                        R5 K13 [string.format]
+       88 LOADK                            R6 K14 ["%.1fs"]
+       89 GETIMPORT                        R8 K3 [os.clock]
+       91 CALL                             R8 0 1
+       92 SUB                              R7 R8 R1
+       93 CALL                             R5 2 1
+       94 NAMECALL                         R3 R3 K7 ["format"]
+       96 CALL                             R3 2 1
+       97 GETIMPORT                        R4 K9 [print]
+       99 LOADK                            R5 K10 ["[StudioEvalDriver] saveToRoblox %*"]
+      100 MOVE                             R7 R3
+      101 NAMECALL                         R5 R5 K7 ["format"]
+      103 CALL                             R5 2 1
+      104 CALL                             R4 1 0
+      105 NEWCLOSURE                       R4 P1
+      106 CAPTURE                          UPVAL U1
+      107 CAPTURE                          VAL R0
+      108 FASTPCALL                        pcall 1 ; [+2]
+      109 GETIMPORT                        R3 K24 [pcall]
+      111 CALL                             R3 1 2
+      112 LOADK                            R5 K25 ["activate returned ok=%* result=%* elapsed=%*"]
+      113 MOVE                             R7 R3
+      114 FASTCALL1                        TOSTRING R4 ; [+3]
+      115 MOVE                             R9 R4
+      116 GETIMPORT                        R8 K27 [tostring]
+      118 CALL                             R8 1 1
+      119 GETIMPORT                        R9 K13 [string.format]
+      121 LOADK                            R10 K14 ["%.1fs"]
+      122 GETIMPORT                        R12 K3 [os.clock]
+      124 CALL                             R12 0 1
+      125 SUB                              R11 R12 R1
+      126 CALL                             R9 2 1
+      127 NAMECALL                         R5 R5 K7 ["format"]
+      129 CALL                             R5 4 1
+      130 GETIMPORT                        R6 K9 [print]
+      132 LOADK                            R7 K10 ["[StudioEvalDriver] saveToRoblox %*"]
+      133 MOVE                             R9 R5
+      134 NAMECALL                         R7 R7 K7 ["format"]
+      136 CALL                             R7 2 1
+      137 CALL                             R6 1 0
+      138 JUMPIF                           R3 ; [+12]
+      139 GETIMPORT                        R5 K16 [error]
+      141 LOADK                            R6 K28 ["PlaceManagement/SaveToRoblox failed: %*"]
+      142 FASTCALL1                        TOSTRING R4 ; [+3]
+      143 MOVE                             R9 R4
+      144 GETIMPORT                        R8 K27 [tostring]
+      146 CALL                             R8 1 1
+      147 NAMECALL                         R6 R6 K7 ["format"]
+      149 CALL                             R6 2 1
+      150 CALL                             R5 1 0
+      151 RETURN                           R0 0
+
+PROTO_21:
         0 GETIMPORT                        R0 K1 [game]
         2 LOADK                            R2 K2 ["LoadedCode"]
         3 NAMECALL                         R0 R0 K3 ["FindFirstChild"]
@@ -286,7 +428,7 @@ PROTO_17:
        25 SETTABLEKS                       R2 R1 K9 ["Parent"]
        27 RETURN                           R0 0
 
-PROTO_18:
+PROTO_22:
         0 GETIMPORT                        R2 K2 [string.split]
         2 MOVE                             R3 R0
         3 LOADK                            R4 K3 ["."]
@@ -320,7 +462,7 @@ PROTO_18:
        36 FORGLOOP                         R4 2 ; [-9]
        38 RETURN                           R3 1
 
-PROTO_19:
+PROTO_23:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["PlaceOpener"]
         2 NAMECALL                         R1 R1 K1 ["GetPluginComponent"]
@@ -333,7 +475,7 @@ PROTO_19:
        12 CALL                             R2 1 0
        13 RETURN                           R0 0
 
-PROTO_20:
+PROTO_24:
         0 GETIMPORT                        R1 K1 [game]
         2 LOADK                            R3 K2 ["ReplicatedStorage"]
         3 NAMECALL                         R1 R1 K3 ["GetService"]
@@ -346,7 +488,7 @@ PROTO_20:
        13 LOADB                            R0 1
        14 RETURN                           R0 1
 
-PROTO_21:
+PROTO_25:
         0 GETIMPORT                        R0 K1 [game]
         2 LOADK                            R2 K2 ["ReplicatedStorage"]
         3 NAMECALL                         R0 R0 K3 ["GetService"]
@@ -370,11 +512,11 @@ PROTO_21:
        29 SETTABLEKS                       R1 R0 K12 ["Parent"]
        31 RETURN                           R0 1
 
-PROTO_22:
+PROTO_26:
         0 SETUPVAL                         R0 0
         1 RETURN                           R0 0
 
-PROTO_23:
+PROTO_27:
         0 GETUPVAL                         R0 0
         1 RETURN                           R0 1
 
@@ -402,106 +544,116 @@ MAIN:
        33 LOADNIL                          R6
        34 LOADNIL                          R7
        35 DUPTABLE                         R8 K21 [{["Test"] = 0, ["TestHere"] = 1, ["Run"] = 2, ["ServerAndClients"] = 4}]
-       36 DUPTABLE                         R9 K26 [{"CleanupServerAndClients", "Stop", "LaunchTestMode", "PlaceManagementSaveToFile"}]
-       37 GETTABLEKS                       R10 R4 K27 ["fromAction"]
-       39 LOADK                            R11 K28 ["RunTools"]
+       36 DUPTABLE                         R9 K27 [{"CleanupServerAndClients", "Stop", "LaunchTestMode", "PlaceManagementSaveToFile", "PlaceManagementSaveToRoblox"}]
+       37 GETTABLEKS                       R10 R4 K28 ["fromAction"]
+       39 LOADK                            R11 K29 ["RunTools"]
        40 LOADK                            R12 K22 ["CleanupServerAndClients"]
        41 CALL                             R10 2 1
        42 SETTABLEKS                       R10 R9 K22 ["CleanupServerAndClients"]
-       44 GETTABLEKS                       R10 R4 K27 ["fromAction"]
-       46 LOADK                            R11 K28 ["RunTools"]
+       44 GETTABLEKS                       R10 R4 K28 ["fromAction"]
+       46 LOADK                            R11 K29 ["RunTools"]
        47 LOADK                            R12 K23 ["Stop"]
        48 CALL                             R10 2 1
        49 SETTABLEKS                       R10 R9 K23 ["Stop"]
-       51 GETTABLEKS                       R10 R4 K27 ["fromAction"]
-       53 LOADK                            R11 K28 ["RunTools"]
+       51 GETTABLEKS                       R10 R4 K28 ["fromAction"]
+       53 LOADK                            R11 K29 ["RunTools"]
        54 LOADK                            R12 K24 ["LaunchTestMode"]
        55 CALL                             R10 2 1
        56 SETTABLEKS                       R10 R9 K24 ["LaunchTestMode"]
-       58 GETTABLEKS                       R10 R4 K27 ["fromAction"]
-       60 LOADK                            R11 K29 ["PlaceManagement"]
-       61 LOADK                            R12 K30 ["SaveToFile"]
+       58 GETTABLEKS                       R10 R4 K28 ["fromAction"]
+       60 LOADK                            R11 K30 ["PlaceManagement"]
+       61 LOADK                            R12 K31 ["SaveToFile"]
        62 CALL                             R10 2 1
        63 SETTABLEKS                       R10 R9 K25 ["PlaceManagementSaveToFile"]
-       65 NEWCLOSURE                       R10 P0
-       66 CAPTURE                          REF R6
-       67 NEWCLOSURE                       R11 P1
-       68 CAPTURE                          REF R6
-       69 NEWCLOSURE                       R12 P2
-       70 CAPTURE                          REF R5
-       71 NEWCLOSURE                       R13 P3
-       72 CAPTURE                          REF R5
-       73 NEWCLOSURE                       R14 P4
-       74 CAPTURE                          REF R5
-       75 CAPTURE                          VAL R1
-       76 NEWCLOSURE                       R15 P5
+       65 GETTABLEKS                       R10 R4 K28 ["fromAction"]
+       67 LOADK                            R11 K30 ["PlaceManagement"]
+       68 LOADK                            R12 K32 ["SaveToRoblox"]
+       69 CALL                             R10 2 1
+       70 SETTABLEKS                       R10 R9 K26 ["PlaceManagementSaveToRoblox"]
+       72 NEWCLOSURE                       R10 P0
+       73 CAPTURE                          REF R6
+       74 NEWCLOSURE                       R11 P1
+       75 CAPTURE                          REF R6
+       76 NEWCLOSURE                       R12 P2
        77 CAPTURE                          REF R5
-       78 CAPTURE                          REF R6
-       79 NEWCLOSURE                       R16 P6
-       80 CAPTURE                          VAL R4
+       78 NEWCLOSURE                       R13 P3
+       79 CAPTURE                          REF R5
+       80 NEWCLOSURE                       R14 P4
        81 CAPTURE                          REF R5
-       82 NEWCLOSURE                       R17 P7
-       83 CAPTURE                          VAL R4
+       82 CAPTURE                          VAL R1
+       83 NEWCLOSURE                       R15 P5
        84 CAPTURE                          REF R5
-       85 NEWCLOSURE                       R18 P8
-       86 CAPTURE                          VAL R9
-       87 CAPTURE                          VAL R11
-       88 CAPTURE                          REF R6
-       89 NEWCLOSURE                       R19 P9
-       90 CAPTURE                          VAL R9
-       91 CAPTURE                          VAL R11
-       92 CAPTURE                          REF R6
-       93 NEWCLOSURE                       R20 P10
-       94 CAPTURE                          VAL R9
-       95 CAPTURE                          VAL R11
-       96 CAPTURE                          REF R6
-       97 NEWCLOSURE                       R21 P11
-       98 CAPTURE                          VAL R8
-       99 CAPTURE                          VAL R4
-      100 CAPTURE                          REF R5
+       85 CAPTURE                          REF R6
+       86 NEWCLOSURE                       R16 P6
+       87 CAPTURE                          VAL R4
+       88 CAPTURE                          REF R5
+       89 NEWCLOSURE                       R17 P7
+       90 CAPTURE                          VAL R4
+       91 CAPTURE                          REF R5
+       92 NEWCLOSURE                       R18 P8
+       93 CAPTURE                          VAL R9
+       94 CAPTURE                          VAL R11
+       95 CAPTURE                          REF R6
+       96 NEWCLOSURE                       R19 P9
+       97 CAPTURE                          VAL R9
+       98 CAPTURE                          VAL R11
+       99 CAPTURE                          REF R6
+      100 NEWCLOSURE                       R20 P10
       101 CAPTURE                          VAL R9
       102 CAPTURE                          VAL R11
       103 CAPTURE                          REF R6
-      104 NEWCLOSURE                       R22 P12
-      105 CAPTURE                          VAL R9
-      106 CAPTURE                          REF R6
-      107 NEWCLOSURE                       R23 P13
+      104 NEWCLOSURE                       R21 P11
+      105 CAPTURE                          VAL R8
+      106 CAPTURE                          VAL R4
+      107 CAPTURE                          REF R5
       108 CAPTURE                          VAL R9
-      109 CAPTURE                          REF R6
-      110 DUPCLOSURE                       R24 K31 [PROTO_15]
-      111 NEWCLOSURE                       R25 P15
+      109 CAPTURE                          VAL R11
+      110 CAPTURE                          REF R6
+      111 NEWCLOSURE                       R22 P12
       112 CAPTURE                          VAL R9
-      113 CAPTURE                          VAL R11
-      114 CAPTURE                          REF R6
-      115 DUPCLOSURE                       R26 K32 [PROTO_17]
-      116 DUPCLOSURE                       R27 K33 [PROTO_18]
-      117 NEWCLOSURE                       R28 P18
-      118 CAPTURE                          REF R5
-      119 DUPCLOSURE                       R29 K34 [PROTO_20]
-      120 DUPCLOSURE                       R30 K35 [PROTO_21]
-      121 NEWCLOSURE                       R31 P21
-      122 CAPTURE                          REF R7
-      123 NEWCLOSURE                       R32 P22
-      124 CAPTURE                          REF R7
-      125 DUPTABLE                         R33 K55 [{"RunModeEnum", "init", "getUserSettingsAsync", "setUserSettingsAsync", "loadCode", "runWithMode", "stopPlay", "cleanupServerAndClients", "waitForLocalPlayerReady", "installLoadedCode", "openPlaceFile", "savePlace", "getInstanceByPath", "getAssistantEvalBridge", "hasAssistantEvalFolder", "setMcpClient", "getMcpClient", "isCleanupServerAndClientsAvailable", "getStopMultiPlayerTestStateChangedSignal"}]
-      126 SETTABLEKS                       R8 R33 K36 ["RunModeEnum"]
-      128 SETTABLEKS                       R15 R33 K37 ["init"]
-      130 SETTABLEKS                       R12 R33 K38 ["getUserSettingsAsync"]
-      132 SETTABLEKS                       R13 R33 K39 ["setUserSettingsAsync"]
-      134 SETTABLEKS                       R14 R33 K40 ["loadCode"]
-      136 SETTABLEKS                       R21 R33 K41 ["runWithMode"]
-      138 SETTABLEKS                       R19 R33 K42 ["stopPlay"]
-      140 SETTABLEKS                       R20 R33 K43 ["cleanupServerAndClients"]
-      142 SETTABLEKS                       R24 R33 K44 ["waitForLocalPlayerReady"]
-      144 SETTABLEKS                       R26 R33 K45 ["installLoadedCode"]
-      146 SETTABLEKS                       R28 R33 K46 ["openPlaceFile"]
-      148 SETTABLEKS                       R25 R33 K47 ["savePlace"]
-      150 SETTABLEKS                       R27 R33 K48 ["getInstanceByPath"]
-      152 SETTABLEKS                       R30 R33 K49 ["getAssistantEvalBridge"]
-      154 SETTABLEKS                       R29 R33 K50 ["hasAssistantEvalFolder"]
-      156 SETTABLEKS                       R31 R33 K51 ["setMcpClient"]
-      158 SETTABLEKS                       R32 R33 K52 ["getMcpClient"]
-      160 SETTABLEKS                       R22 R33 K53 ["isCleanupServerAndClientsAvailable"]
-      162 SETTABLEKS                       R23 R33 K54 ["getStopMultiPlayerTestStateChangedSignal"]
-      164 CLOSEUPVALS                      R5
-      165 RETURN                           R33 1
+      113 CAPTURE                          REF R6
+      114 NEWCLOSURE                       R23 P13
+      115 CAPTURE                          VAL R9
+      116 CAPTURE                          REF R6
+      117 DUPCLOSURE                       R24 K33 [PROTO_15]
+      118 NEWCLOSURE                       R25 P15
+      119 CAPTURE                          VAL R9
+      120 CAPTURE                          VAL R11
+      121 CAPTURE                          REF R6
+      122 DUPCLOSURE                       R26 K34 [PROTO_17]
+      123 NEWCLOSURE                       R27 P17
+      124 CAPTURE                          VAL R9
+      125 CAPTURE                          REF R6
+      126 DUPCLOSURE                       R28 K35 [PROTO_21]
+      127 DUPCLOSURE                       R29 K36 [PROTO_22]
+      128 NEWCLOSURE                       R30 P20
+      129 CAPTURE                          REF R5
+      130 DUPCLOSURE                       R31 K37 [PROTO_24]
+      131 DUPCLOSURE                       R32 K38 [PROTO_25]
+      132 NEWCLOSURE                       R33 P23
+      133 CAPTURE                          REF R7
+      134 NEWCLOSURE                       R34 P24
+      135 CAPTURE                          REF R7
+      136 DUPTABLE                         R35 K59 [{"RunModeEnum", "init", "getUserSettingsAsync", "setUserSettingsAsync", "loadCode", "runWithMode", "stopPlay", "cleanupServerAndClients", "waitForLocalPlayerReady", "installLoadedCode", "openPlaceFile", "savePlace", "saveToRoblox", "getInstanceByPath", "getAssistantEvalBridge", "hasAssistantEvalFolder", "setMcpClient", "getMcpClient", "isCleanupServerAndClientsAvailable", "getStopMultiPlayerTestStateChangedSignal"}]
+      137 SETTABLEKS                       R8 R35 K39 ["RunModeEnum"]
+      139 SETTABLEKS                       R15 R35 K40 ["init"]
+      141 SETTABLEKS                       R12 R35 K41 ["getUserSettingsAsync"]
+      143 SETTABLEKS                       R13 R35 K42 ["setUserSettingsAsync"]
+      145 SETTABLEKS                       R14 R35 K43 ["loadCode"]
+      147 SETTABLEKS                       R21 R35 K44 ["runWithMode"]
+      149 SETTABLEKS                       R19 R35 K45 ["stopPlay"]
+      151 SETTABLEKS                       R20 R35 K46 ["cleanupServerAndClients"]
+      153 SETTABLEKS                       R24 R35 K47 ["waitForLocalPlayerReady"]
+      155 SETTABLEKS                       R28 R35 K48 ["installLoadedCode"]
+      157 SETTABLEKS                       R30 R35 K49 ["openPlaceFile"]
+      159 SETTABLEKS                       R25 R35 K50 ["savePlace"]
+      161 SETTABLEKS                       R27 R35 K51 ["saveToRoblox"]
+      163 SETTABLEKS                       R29 R35 K52 ["getInstanceByPath"]
+      165 SETTABLEKS                       R32 R35 K53 ["getAssistantEvalBridge"]
+      167 SETTABLEKS                       R31 R35 K54 ["hasAssistantEvalFolder"]
+      169 SETTABLEKS                       R33 R35 K55 ["setMcpClient"]
+      171 SETTABLEKS                       R34 R35 K56 ["getMcpClient"]
+      173 SETTABLEKS                       R22 R35 K57 ["isCleanupServerAndClientsAvailable"]
+      175 SETTABLEKS                       R23 R35 K58 ["getStopMultiPlayerTestStateChangedSignal"]
+      177 CLOSEUPVALS                      R5
+      178 RETURN                           R35 1

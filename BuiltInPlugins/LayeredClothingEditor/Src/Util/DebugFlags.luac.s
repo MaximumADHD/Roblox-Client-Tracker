@@ -37,23 +37,6 @@ PROTO_2:
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
         4 CALL                             R1 2 1
         5 JUMPIFNOT                        R1 ; [+11]
-        6 LOADK                            R4 K2 ["RunRhodiumTests"]
-        7 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
-        9 CALL                             R2 2 1
-       10 MOVE                             R0 R2
-       11 JUMPIFNOT                        R0 ; [+6]
-       12 GETTABLEKS                       R0 R1 K2 ["RunRhodiumTests"]
-       14 GETTABLEKS                       R0 R0 K3 ["Value"]
-       16 RETURN                           R0 1
-       17 LOADB                            R0 0
-       18 RETURN                           R0 1
-
-PROTO_3:
-        0 GETUPVAL                         R1 0
-        1 LOADK                            R3 K0 ["LayeredClothingEditorFlags"]
-        2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
-        4 CALL                             R1 2 1
-        5 JUMPIFNOT                        R1 ; [+11]
         6 LOADK                            R4 K2 ["LogRoduxEvents"]
         7 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
         9 CALL                             R2 2 1
@@ -65,7 +48,7 @@ PROTO_3:
        17 LOADB                            R0 0
        18 RETURN                           R0 1
 
-PROTO_4:
+PROTO_3:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["LayeredClothingEditorFlags"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -82,7 +65,7 @@ PROTO_4:
        17 LOADB                            R0 0
        18 RETURN                           R0 1
 
-PROTO_5:
+PROTO_4:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["LayeredClothingEditorFlags"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -99,7 +82,7 @@ PROTO_5:
        17 LOADB                            R0 0
        18 RETURN                           R0 1
 
-PROTO_6:
+PROTO_5:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["LayeredClothingEditorFlags"]
         2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
@@ -130,17 +113,14 @@ MAIN:
        13 SETTABLEKS                       R3 R1 K6 ["RunTests"]
        15 DUPCLOSURE                       R3 K7 [PROTO_2]
        16 CAPTURE                          VAL R0
-       17 SETTABLEKS                       R3 R1 K8 ["RunRhodiumTests"]
+       17 SETTABLEKS                       R3 R1 K8 ["LogRoduxEvents"]
        19 DUPCLOSURE                       R3 K9 [PROTO_3]
        20 CAPTURE                          VAL R0
-       21 SETTABLEKS                       R3 R1 K10 ["LogRoduxEvents"]
+       21 SETTABLEKS                       R3 R1 K10 ["LogAnalytics"]
        23 DUPCLOSURE                       R3 K11 [PROTO_4]
        24 CAPTURE                          VAL R0
-       25 SETTABLEKS                       R3 R1 K12 ["LogAnalytics"]
+       25 SETTABLEKS                       R3 R1 K12 ["MockItemHasFullCage"]
        27 DUPCLOSURE                       R3 K13 [PROTO_5]
        28 CAPTURE                          VAL R0
-       29 SETTABLEKS                       R3 R1 K14 ["MockItemHasFullCage"]
-       31 DUPCLOSURE                       R3 K15 [PROTO_6]
-       32 CAPTURE                          VAL R0
-       33 SETTABLEKS                       R3 R1 K16 ["UseMockCages"]
-       35 RETURN                           R1 1
+       29 SETTABLEKS                       R3 R1 K14 ["UseMockCages"]
+       31 RETURN                           R1 1

@@ -79,59 +79,73 @@ MAIN:
        21 GETTABLEKS                       R3 R1 K8 ["defineLuaFlags"]
        23 CALL                             R2 1 0
        24 GETIMPORT                        R2 K7 [require]
-       26 GETTABLEKS                       R3 R1 K4 ["Parent"]
-       28 GETTABLEKS                       R3 R3 K9 ["Src"]
-       30 GETTABLEKS                       R3 R3 K10 ["Util"]
-       32 GETTABLEKS                       R3 R3 K11 ["DebugFlags"]
-       34 CALL                             R2 1 1
-       35 GETTABLEKS                       R3 R2 K12 ["RunningUnderCLI"]
-       37 CALL                             R3 0 1
-       38 JUMPIFNOT                        R3 ; [+1]
-       39 RETURN                           R0 0
-       40 GETIMPORT                        R3 K14 [game]
-       42 LOADK                            R5 K15 ["DebuggerUIService"]
-       43 NAMECALL                         R3 R3 K16 ["FindService"]
-       45 CALL                             R3 2 1
-       46 JUMPIF                           R3 ; [+1]
-       47 RETURN                           R0 0
-       48 GETIMPORT                        R3 K7 [require]
-       50 GETTABLEKS                       R4 R1 K17 ["commonInit"]
-       52 CALL                             R3 1 1
-       53 MOVE                             R4 R3
-       54 CALL                             R4 0 0
-       55 GETIMPORT                        R4 K14 [game]
-       57 LOADK                            R6 K18 ["StudioService"]
-       58 NAMECALL                         R4 R4 K19 ["GetService"]
-       60 CALL                             R4 2 1
-       61 NAMECALL                         R4 R4 K20 ["HasInternalPermission"]
-       63 CALL                             R4 1 1
-       64 GETIMPORT                        R5 K7 [require]
-       66 GETTABLEKS                       R6 R0 K21 ["Packages"]
-       68 GETTABLEKS                       R6 R6 K22 ["Roact"]
-       70 CALL                             R5 1 1
-       71 GETIMPORT                        R6 K7 [require]
-       73 GETTABLEKS                       R7 R0 K9 ["Src"]
-       75 GETTABLEKS                       R7 R7 K23 ["MainPlugin"]
-       77 CALL                             R6 1 1
-       78 LOADNIL                          R7
-       79 LOADNIL                          R8
-       80 NEWCLOSURE                       R9 P0
-       81 CAPTURE                          VAL R0
-       82 CAPTURE                          VAL R5
-       83 CAPTURE                          VAL R6
-       84 CAPTURE                          REF R7
-       85 CAPTURE                          VAL R4
-       86 CAPTURE                          REF R8
-       87 NEWCLOSURE                       R10 P1
-       88 CAPTURE                          REF R8
-       89 CAPTURE                          REF R7
-       90 CAPTURE                          VAL R5
-       91 GETIMPORT                        R11 K1 [plugin]
-       93 GETTABLEKS                       R11 R11 K24 ["Unloading"]
-       95 MOVE                             R13 R10
-       96 NAMECALL                         R11 R11 K25 ["Connect"]
-       98 CALL                             R11 2 0
-       99 MOVE                             R11 R9
-      100 CALL                             R11 0 0
-      101 CLOSEUPVALS                      R7
-      102 RETURN                           R0 0
+       26 GETTABLEKS                       R3 R0 K9 ["Packages"]
+       28 GETTABLEKS                       R3 R3 K10 ["TestLoader"]
+       30 CALL                             R2 1 1
+       31 GETTABLEKS                       R3 R2 K11 ["getDebugFlags"]
+       33 LOADK                            R4 K12 ["Debugger"]
+       34 CALL                             R3 1 1
+       35 GETTABLEKS                       R4 R3 K13 ["RunTests"]
+       37 JUMPIF                           R4 ; [+6]
+       38 GETTABLEKS                       R4 R3 K14 ["RunRhodiumTests"]
+       40 JUMPIF                           R4 ; [+3]
+       41 GETTABLEKS                       R4 R3 K15 ["RunUnitTests"]
+       43 JUMPIFNOT                        R4 ; [+5]
+       44 GETIMPORT                        R4 K17 [_G]
+       46 LOADB                            R5 1
+       47 SETTABLEKS                       R5 R4 K18 ["__ROACT_17_COMPAT_LEGACY_ROOT__"]
+       49 GETTABLEKS                       R4 R2 K19 ["launch"]
+       51 LOADK                            R5 K12 ["Debugger"]
+       52 GETTABLEKS                       R6 R0 K20 ["Src"]
+       54 CALL                             R4 2 0
+       55 GETTABLEKS                       R4 R2 K21 ["isCli"]
+       57 CALL                             R4 0 1
+       58 JUMPIFNOT                        R4 ; [+1]
+       59 RETURN                           R0 0
+       60 GETIMPORT                        R4 K23 [game]
+       62 LOADK                            R6 K24 ["DebuggerUIService"]
+       63 NAMECALL                         R4 R4 K25 ["FindService"]
+       65 CALL                             R4 2 1
+       66 JUMPIF                           R4 ; [+1]
+       67 RETURN                           R0 0
+       68 GETIMPORT                        R4 K7 [require]
+       70 GETTABLEKS                       R5 R1 K26 ["commonInit"]
+       72 CALL                             R4 1 1
+       73 MOVE                             R5 R4
+       74 CALL                             R5 0 0
+       75 GETIMPORT                        R5 K23 [game]
+       77 LOADK                            R7 K27 ["StudioService"]
+       78 NAMECALL                         R5 R5 K28 ["GetService"]
+       80 CALL                             R5 2 1
+       81 NAMECALL                         R5 R5 K29 ["HasInternalPermission"]
+       83 CALL                             R5 1 1
+       84 GETIMPORT                        R6 K7 [require]
+       86 GETTABLEKS                       R7 R0 K9 ["Packages"]
+       88 GETTABLEKS                       R7 R7 K30 ["Roact"]
+       90 CALL                             R6 1 1
+       91 GETIMPORT                        R7 K7 [require]
+       93 GETTABLEKS                       R8 R0 K20 ["Src"]
+       95 GETTABLEKS                       R8 R8 K31 ["MainPlugin"]
+       97 CALL                             R7 1 1
+       98 LOADNIL                          R8
+       99 LOADNIL                          R9
+      100 NEWCLOSURE                       R10 P0
+      101 CAPTURE                          VAL R0
+      102 CAPTURE                          VAL R6
+      103 CAPTURE                          VAL R7
+      104 CAPTURE                          REF R8
+      105 CAPTURE                          VAL R5
+      106 CAPTURE                          REF R9
+      107 NEWCLOSURE                       R11 P1
+      108 CAPTURE                          REF R9
+      109 CAPTURE                          REF R8
+      110 CAPTURE                          VAL R6
+      111 GETIMPORT                        R12 K1 [plugin]
+      113 GETTABLEKS                       R12 R12 K32 ["Unloading"]
+      115 MOVE                             R14 R11
+      116 NAMECALL                         R12 R12 K33 ["Connect"]
+      118 CALL                             R12 2 0
+      119 MOVE                             R12 R10
+      120 CALL                             R12 0 0
+      121 CLOSEUPVALS                      R8
+      122 RETURN                           R0 0

@@ -87,20 +87,24 @@ PROTO_1:
       102 SETTABLEKS                       R7 R6 K26 ["disabled"]
       104 GETUPVAL                         R7 5
       105 SETTABLEKS                       R7 R6 K27 ["width"]
-      107 JUMPIFNOT                        R2 ; [+7]
-      108 GETUPVAL                         R7 3
-      109 MOVE                             R8 R1
-      110 LOADK                            R9 K34 ["Common"]
-      111 LOADK                            R10 K35 ["Beta"]
-      112 LOADK                            R11 K35 ["Beta"]
-      113 CALL                             R7 4 1
-      114 JUMP                             ; [+1]
-      115 LOADNIL                          R7
-      116 SETTABLEKS                       R7 R6 K28 ["badge"]
-      118 GETTABLEKS                       R7 R0 K29 ["testId"]
-      120 SETTABLEKS                       R7 R6 K29 ["testId"]
-      122 CALL                             R4 2 -1
-      123 RETURN                           R4 -1
+      107 JUMPIFNOT                        R2 ; [+12]
+      108 GETUPVAL                         R8 6
+      109 GETTABLEKS                       R8 R8 K34 ["getFFlagTexture2ModelSupportBetaFeature"]
+      111 CALL                             R8 0 1
+      112 JUMPIFNOT                        R8 ; [+7]
+      113 GETUPVAL                         R7 3
+      114 MOVE                             R8 R1
+      115 LOADK                            R9 K35 ["Common"]
+      116 LOADK                            R10 K36 ["Beta"]
+      117 LOADK                            R11 K36 ["Beta"]
+      118 CALL                             R7 4 1
+      119 JUMP                             ; [+1]
+      120 LOADNIL                          R7
+      121 SETTABLEKS                       R7 R6 K28 ["badge"]
+      123 GETTABLEKS                       R7 R0 K29 ["testId"]
+      125 SETTABLEKS                       R7 R6 K29 ["testId"]
+      127 CALL                             R4 2 -1
+      128 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -136,18 +140,24 @@ MAIN:
        52 GETTABLEKS                       R7 R7 K16 ["Util"]
        54 GETTABLEKS                       R7 R7 K17 ["getLocalizedTextOrDefault"]
        56 CALL                             R6 1 1
-       57 GETTABLEKS                       R7 R4 K18 ["Constants"]
-       59 GETTABLEKS                       R7 R7 K19 ["Enums"]
-       61 GETTABLEKS                       R7 R7 K20 ["TextureGenModel"]
-       63 GETIMPORT                        R8 K23 [UDim.new]
-       65 LOADN                            R9 0
-       66 LOADN                            R10 500
-       67 CALL                             R8 2 1
-       68 DUPCLOSURE                       R9 K24 [PROTO_1]
-       69 CAPTURE                          VAL R1
-       70 CAPTURE                          VAL R3
-       71 CAPTURE                          VAL R7
-       72 CAPTURE                          VAL R6
-       73 CAPTURE                          VAL R5
-       74 CAPTURE                          VAL R8
-       75 RETURN                           R9 1
+       57 GETIMPORT                        R7 K5 [require]
+       59 GETTABLEKS                       R8 R0 K18 ["Bin"]
+       61 GETTABLEKS                       R8 R8 K19 ["Common"]
+       63 GETTABLEKS                       R8 R8 K20 ["defineLuaFlags"]
+       65 CALL                             R7 1 1
+       66 GETTABLEKS                       R8 R4 K21 ["Constants"]
+       68 GETTABLEKS                       R8 R8 K22 ["Enums"]
+       70 GETTABLEKS                       R8 R8 K23 ["TextureGenModel"]
+       72 GETIMPORT                        R9 K26 [UDim.new]
+       74 LOADN                            R10 0
+       75 LOADN                            R11 500
+       76 CALL                             R9 2 1
+       77 DUPCLOSURE                       R10 K27 [PROTO_1]
+       78 CAPTURE                          VAL R1
+       79 CAPTURE                          VAL R3
+       80 CAPTURE                          VAL R8
+       81 CAPTURE                          VAL R6
+       82 CAPTURE                          VAL R5
+       83 CAPTURE                          VAL R9
+       84 CAPTURE                          VAL R7
+       85 RETURN                           R10 1

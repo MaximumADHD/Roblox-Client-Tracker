@@ -13,6 +13,19 @@ PROTO_0:
 
 PROTO_1:
         0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["getServerMemoryMB"]
+        3 CALL                             R0 0 1
+        4 JUMPIF                           R0 ; [+2]
+        5 LOADNIL                          R1
+        6 RETURN                           R1 1
+        7 LOADK                            R1 K1 ["Server memory usage: %*MB."]
+        8 MOVE                             R3 R0
+        9 NAMECALL                         R1 R1 K2 ["format"]
+       11 CALL                             R1 2 1
+       12 RETURN                           R1 1
+
+PROTO_2:
+        0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["getFocusedDataModelType"]
         3 CALL                             R0 0 1
         4 GETUPVAL                         R1 0
@@ -70,9 +83,30 @@ PROTO_1:
        78 NAMECALL                         R6 R6 K15 ["format"]
        80 CALL                             R6 2 1
        81 CONCAT                           R3 R4 R6
-       82 RETURN                           R3 1
+       82 GETUPVAL                         R4 2
+       83 GETTABLEKS                       R4 R4 K21 ["FFlagMCPReportServerMemory"]
+       85 JUMPIFNOT                        R4 ; [+21]
+       86 GETUPVAL                         R5 4
+       87 GETTABLEKS                       R5 R5 K22 ["getServerMemoryMB"]
+       89 CALL                             R5 0 1
+       90 JUMPIF                           R5 ; [+2]
+       91 LOADNIL                          R4
+       92 JUMP                             ; [+6]
+       93 LOADK                            R6 K23 ["Server memory usage: %*MB."]
+       94 MOVE                             R8 R5
+       95 NAMECALL                         R6 R6 K15 ["format"]
+       97 CALL                             R6 2 1
+       98 MOVE                             R4 R6
+       99 JUMPIFNOT                        R4 ; [+7]
+      100 MOVE                             R5 R3
+      101 LOADK                            R6 K24 ["\n- %*"]
+      102 MOVE                             R8 R4
+      103 NAMECALL                         R6 R6 K15 ["format"]
+      105 CALL                             R6 2 1
+      106 CONCAT                           R3 R5 R6
+      107 RETURN                           R3 1
 
-PROTO_2:
+PROTO_3:
         0 NEWTABLE                         R1 0 0
         2 GETTABLEKS                       R2 R0 K0 ["tools"]
         4 GETUPVAL                         R3 0
@@ -124,7 +158,7 @@ PROTO_2:
        63 CALL                             R6 2 0
        64 RETURN                           R1 1
 
-PROTO_3:
+PROTO_4:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
         2 GETUPVAL                         R1 1
@@ -171,53 +205,61 @@ MAIN:
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K9 ["Src"]
        25 GETTABLEKS                       R4 R4 K10 ["Util"]
-       27 GETTABLEKS                       R4 R4 K11 ["StudioState"]
+       27 GETTABLEKS                       R4 R4 K11 ["StudioPerformance"]
        29 CALL                             R3 1 1
        30 GETIMPORT                        R4 K5 [require]
        32 GETTABLEKS                       R5 R0 K9 ["Src"]
-       34 GETTABLEKS                       R5 R5 K12 ["Flags"]
-       36 CALL                             R4 1 1
-       37 GETTABLEKS                       R5 R1 K13 ["Utils"]
-       39 GETTABLEKS                       R5 R5 K14 ["DataModelType"]
-       41 GETTABLEKS                       R6 R1 K15 ["Guest"]
-       43 GETTABLEKS                       R6 R6 K16 ["Environment"]
-       45 GETTABLEKS                       R7 R1 K17 ["Components"]
-       47 GETTABLEKS                       R7 R7 K18 ["Hooks"]
-       49 GETTABLEKS                       R7 R7 K19 ["useAssistantMode"]
-       51 GETTABLEKS                       R8 R1 K17 ["Components"]
-       53 GETTABLEKS                       R8 R8 K18 ["Hooks"]
-       55 GETTABLEKS                       R8 R8 K20 ["SystemReminders"]
-       57 GETTABLEKS                       R8 R8 K21 ["usePersistentPlanSystemReminder"]
-       59 GETTABLEKS                       R9 R1 K17 ["Components"]
-       61 GETTABLEKS                       R9 R9 K18 ["Hooks"]
-       63 GETTABLEKS                       R9 R9 K20 ["SystemReminders"]
-       65 GETTABLEKS                       R9 R9 K22 ["usePlanModeSystemReminder"]
-       67 GETTABLEKS                       R10 R1 K17 ["Components"]
-       69 GETTABLEKS                       R10 R10 K18 ["Hooks"]
-       71 GETTABLEKS                       R10 R10 K20 ["SystemReminders"]
-       73 GETTABLEKS                       R10 R10 K23 ["useSystemSkillsStateSystemReminder"]
-       75 GETTABLEKS                       R11 R1 K17 ["Components"]
-       77 GETTABLEKS                       R11 R11 K18 ["Hooks"]
-       79 GETTABLEKS                       R11 R11 K20 ["SystemReminders"]
-       81 GETTABLEKS                       R11 R11 K24 ["useToolsChangedSystemReminders"]
-       83 DUPCLOSURE                       R12 K25 [PROTO_0]
-       84 CAPTURE                          VAL R4
-       85 CAPTURE                          VAL R6
-       86 DUPCLOSURE                       R13 K26 [PROTO_1]
-       87 CAPTURE                          VAL R3
-       88 CAPTURE                          VAL R5
-       89 CAPTURE                          VAL R4
-       90 CAPTURE                          VAL R6
-       91 DUPCLOSURE                       R14 K27 [PROTO_3]
-       92 CAPTURE                          VAL R7
-       93 CAPTURE                          VAL R11
-       94 CAPTURE                          VAL R8
-       95 CAPTURE                          VAL R9
-       96 CAPTURE                          VAL R10
-       97 CAPTURE                          VAL R2
-       98 CAPTURE                          VAL R13
-       99 CAPTURE                          VAL R4
-      100 DUPTABLE                         R15 K30 [{"useGetSystemReminders", "getStudioStateString"}]
-      101 SETTABLEKS                       R14 R15 K28 ["useGetSystemReminders"]
-      103 SETTABLEKS                       R13 R15 K29 ["getStudioStateString"]
-      105 RETURN                           R15 1
+       34 GETTABLEKS                       R5 R5 K10 ["Util"]
+       36 GETTABLEKS                       R5 R5 K12 ["StudioState"]
+       38 CALL                             R4 1 1
+       39 GETIMPORT                        R5 K5 [require]
+       41 GETTABLEKS                       R6 R0 K9 ["Src"]
+       43 GETTABLEKS                       R6 R6 K13 ["Flags"]
+       45 CALL                             R5 1 1
+       46 GETTABLEKS                       R6 R1 K14 ["Utils"]
+       48 GETTABLEKS                       R6 R6 K15 ["DataModelType"]
+       50 GETTABLEKS                       R7 R1 K16 ["Guest"]
+       52 GETTABLEKS                       R7 R7 K17 ["Environment"]
+       54 GETTABLEKS                       R8 R1 K18 ["Components"]
+       56 GETTABLEKS                       R8 R8 K19 ["Hooks"]
+       58 GETTABLEKS                       R8 R8 K20 ["useAssistantMode"]
+       60 GETTABLEKS                       R9 R1 K18 ["Components"]
+       62 GETTABLEKS                       R9 R9 K19 ["Hooks"]
+       64 GETTABLEKS                       R9 R9 K21 ["SystemReminders"]
+       66 GETTABLEKS                       R9 R9 K22 ["usePersistentPlanSystemReminder"]
+       68 GETTABLEKS                       R10 R1 K18 ["Components"]
+       70 GETTABLEKS                       R10 R10 K19 ["Hooks"]
+       72 GETTABLEKS                       R10 R10 K21 ["SystemReminders"]
+       74 GETTABLEKS                       R10 R10 K23 ["usePlanModeSystemReminder"]
+       76 GETTABLEKS                       R11 R1 K18 ["Components"]
+       78 GETTABLEKS                       R11 R11 K19 ["Hooks"]
+       80 GETTABLEKS                       R11 R11 K21 ["SystemReminders"]
+       82 GETTABLEKS                       R11 R11 K24 ["useSystemSkillsStateSystemReminder"]
+       84 GETTABLEKS                       R12 R1 K18 ["Components"]
+       86 GETTABLEKS                       R12 R12 K19 ["Hooks"]
+       88 GETTABLEKS                       R12 R12 K21 ["SystemReminders"]
+       90 GETTABLEKS                       R12 R12 K25 ["useToolsChangedSystemReminders"]
+       92 DUPCLOSURE                       R13 K26 [PROTO_0]
+       93 CAPTURE                          VAL R5
+       94 CAPTURE                          VAL R7
+       95 DUPCLOSURE                       R14 K27 [PROTO_1]
+       96 CAPTURE                          VAL R3
+       97 DUPCLOSURE                       R15 K28 [PROTO_2]
+       98 CAPTURE                          VAL R4
+       99 CAPTURE                          VAL R6
+      100 CAPTURE                          VAL R5
+      101 CAPTURE                          VAL R7
+      102 CAPTURE                          VAL R3
+      103 DUPCLOSURE                       R16 K29 [PROTO_4]
+      104 CAPTURE                          VAL R8
+      105 CAPTURE                          VAL R12
+      106 CAPTURE                          VAL R9
+      107 CAPTURE                          VAL R10
+      108 CAPTURE                          VAL R11
+      109 CAPTURE                          VAL R2
+      110 CAPTURE                          VAL R15
+      111 CAPTURE                          VAL R5
+      112 DUPTABLE                         R17 K32 [{"useGetSystemReminders", "getStudioStateString"}]
+      113 SETTABLEKS                       R16 R17 K30 ["useGetSystemReminders"]
+      115 SETTABLEKS                       R15 R17 K31 ["getStudioStateString"]
+      117 RETURN                           R17 1

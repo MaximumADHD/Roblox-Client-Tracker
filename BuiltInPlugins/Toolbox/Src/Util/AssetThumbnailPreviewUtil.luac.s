@@ -1,4 +1,26 @@
 PROTO_0:
+        0 JUMPIFNOTEQKNIL                  R0 ; [+3]
+        2 LOADB                            R1 0
+        3 RETURN                           R1 1
+        4 GETUPVAL                         R1 0
+        5 CALL                             R1 0 1
+        6 LOADN                            R2 0
+        7 MOVE                             R3 R0
+        8 LOADNIL                          R4
+        9 LOADNIL                          R5
+       10 FORGPREP                         R3
+       11 NAMECALL                         R9 R7 K0 ["GetDescendants"]
+       13 CALL                             R9 1 1
+       14 LENGTH                           R8 R9
+       15 ADD                              R2 R2 R8
+       16 JUMPIFNOTLE                      R1 R2 ; [+3]
+       18 LOADB                            R8 0
+       19 RETURN                           R8 1
+       20 FORGLOOP                         R3 2 ; [-10]
+       22 LOADB                            R3 1
+       23 RETURN                           R3 1
+
+PROTO_1:
         0 JUMPIFEQKNIL                     R1 ; [+3]
         2 JUMPIFNOTEQKNIL                  R2 ; [+2]
         4 RETURN                           R0 0
@@ -47,11 +69,14 @@ PROTO_0:
        60 NAMECALL                         R12 R8 K11 ["Destroy"]
        62 CALL                             R12 1 0
        63 FORGLOOP                         R4 2 ; [-38]
-       65 GETUPVAL                         R4 0
-       66 GETTABLEKS                       R4 R4 K12 ["sanitizeForValidation"]
-       68 MOVE                             R5 R0
-       69 CALL                             R4 1 0
-       70 RETURN                           R0 0
+       65 GETUPVAL                         R4 2
+       66 CALL                             R4 0 1
+       67 JUMPIF                           R4 ; [+5]
+       68 GETUPVAL                         R4 0
+       69 GETTABLEKS                       R4 R4 K12 ["sanitizeForValidation"]
+       71 MOVE                             R5 R0
+       72 CALL                             R4 1 0
+       73 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -69,9 +94,23 @@ MAIN:
        20 GETTABLEKS                       R3 R3 K7 ["Util"]
        22 GETTABLEKS                       R3 R3 K9 ["AssetConfigUtil"]
        24 CALL                             R2 1 1
-       25 NEWTABLE                         R3 1 0
-       27 DUPCLOSURE                       R4 K10 [PROTO_0]
-       28 CAPTURE                          VAL R2
-       29 CAPTURE                          VAL R1
-       30 SETTABLEKS                       R4 R3 K11 ["removeAllUGCBUndleUnknownMeshParts"]
-       32 RETURN                           R3 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K6 ["Src"]
+       29 GETTABLEKS                       R4 R4 K10 ["Flags"]
+       31 GETTABLEKS                       R4 R4 K11 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
+       33 CALL                             R3 1 1
+       34 GETIMPORT                        R4 K5 [require]
+       36 GETTABLEKS                       R5 R0 K6 ["Src"]
+       38 GETTABLEKS                       R5 R5 K10 ["Flags"]
+       40 GETTABLEKS                       R5 R5 K12 ["getFIntAssetConfigDescendantsPreviewLimit"]
+       42 CALL                             R4 1 1
+       43 NEWTABLE                         R5 2 0
+       45 DUPCLOSURE                       R6 K13 [PROTO_0]
+       46 CAPTURE                          VAL R4
+       47 SETTABLEKS                       R6 R5 K14 ["isWithinPreviewLimit"]
+       49 DUPCLOSURE                       R6 K15 [PROTO_1]
+       50 CAPTURE                          VAL R2
+       51 CAPTURE                          VAL R1
+       52 CAPTURE                          VAL R3
+       53 SETTABLEKS                       R6 R5 K16 ["removeAllUGCBUndleUnknownMeshParts"]
+       55 RETURN                           R5 1

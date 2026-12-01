@@ -84,49 +84,53 @@ PROTO_3:
        30 CALL                             R1 -1 0
        31 GETUPVAL                         R1 6
        32 CALL                             R1 0 1
-       33 JUMPIFNOT                        R1 ; [+55]
+       33 JUMPIFNOT                        R1 ; [+59]
        34 GETUPVAL                         R1 5
-       35 GETTABLEKS                       R1 R1 K13 ["Humanoid"]
-       37 LOADK                            R3 K14 ["HumanoidDescription"]
-       38 NAMECALL                         R1 R1 K15 ["FindFirstChildOfClass"]
-       40 CALL                             R1 2 1
-       41 MOVE                             R2 R1
-       42 JUMPIFNOT                        R2 ; [+6]
-       43 GETUPVAL                         R4 7
-       44 GETTABLEKS                       R4 R4 K16 ["MARKETPLACE_ITEMS_VALUE_NAME"]
-       46 NAMECALL                         R2 R1 K17 ["FindFirstChild"]
-       48 CALL                             R2 2 1
-       49 JUMPIFNOT                        R2 ; [+39]
-       50 LOADK                            R5 K18 ["StringValue"]
-       51 NAMECALL                         R3 R2 K19 ["IsA"]
-       53 CALL                             R3 2 1
-       54 JUMPIFNOT                        R3 ; [+34]
-       55 NEWTABLE                         R3 0 0
-       57 NAMECALL                         R4 R2 K11 ["GetChildren"]
-       59 CALL                             R4 1 3
-       60 FORGPREP                         R4
-       61 LOADK                            R11 K18 ["StringValue"]
-       62 NAMECALL                         R9 R8 K19 ["IsA"]
-       64 CALL                             R9 2 1
-       65 JUMPIFNOT                        R9 ; [+11]
-       66 MOVE                             R10 R3
-       67 GETUPVAL                         R11 7
-       68 GETTABLEKS                       R11 R11 K20 ["decodeMarketplaceItem"]
-       70 GETTABLEKS                       R12 R8 K21 ["Value"]
-       72 CALL                             R11 1 -1
-       73 FASTCALL                         TABLE_INSERT ; [+2]
-       74 GETIMPORT                        R9 K24 [table.insert]
-       76 CALL                             R9 -1 0
-       77 FORGLOOP                         R4 2 ; [-17]
-       79 NAMECALL                         R4 R2 K25 ["Destroy"]
-       81 CALL                             R4 1 0
-       82 LENGTH                           R4 R3
-       83 LOADN                            R5 0
-       84 JUMPIFNOTLT                      R5 R4 ; [+4]
-       86 GETUPVAL                         R4 8
-       87 MOVE                             R5 R3
-       88 CALL                             R4 1 0
-       89 RETURN                           R0 0
+       35 LOADK                            R3 K13 ["Humanoid"]
+       36 NAMECALL                         R1 R1 K14 ["FindFirstChildOfClass"]
+       38 CALL                             R1 2 1
+       39 MOVE                             R2 R1
+       40 JUMPIFNOT                        R2 ; [+4]
+       41 LOADK                            R4 K15 ["HumanoidDescription"]
+       42 NAMECALL                         R2 R1 K14 ["FindFirstChildOfClass"]
+       44 CALL                             R2 2 1
+       45 MOVE                             R3 R2
+       46 JUMPIFNOT                        R3 ; [+6]
+       47 GETUPVAL                         R5 7
+       48 GETTABLEKS                       R5 R5 K16 ["MARKETPLACE_ITEMS_VALUE_NAME"]
+       50 NAMECALL                         R3 R2 K17 ["FindFirstChild"]
+       52 CALL                             R3 2 1
+       53 JUMPIFNOT                        R3 ; [+39]
+       54 LOADK                            R6 K18 ["StringValue"]
+       55 NAMECALL                         R4 R3 K19 ["IsA"]
+       57 CALL                             R4 2 1
+       58 JUMPIFNOT                        R4 ; [+34]
+       59 NEWTABLE                         R4 0 0
+       61 NAMECALL                         R5 R3 K11 ["GetChildren"]
+       63 CALL                             R5 1 3
+       64 FORGPREP                         R5
+       65 LOADK                            R12 K18 ["StringValue"]
+       66 NAMECALL                         R10 R9 K19 ["IsA"]
+       68 CALL                             R10 2 1
+       69 JUMPIFNOT                        R10 ; [+11]
+       70 MOVE                             R11 R4
+       71 GETUPVAL                         R12 7
+       72 GETTABLEKS                       R12 R12 K20 ["decodeMarketplaceItem"]
+       74 GETTABLEKS                       R13 R9 K21 ["Value"]
+       76 CALL                             R12 1 -1
+       77 FASTCALL                         TABLE_INSERT ; [+2]
+       78 GETIMPORT                        R10 K24 [table.insert]
+       80 CALL                             R10 -1 0
+       81 FORGLOOP                         R5 2 ; [-17]
+       83 NAMECALL                         R5 R3 K25 ["Destroy"]
+       85 CALL                             R5 1 0
+       86 LENGTH                           R5 R4
+       87 LOADN                            R6 0
+       88 JUMPIFNOTLT                      R6 R5 ; [+4]
+       90 GETUPVAL                         R5 8
+       91 MOVE                             R6 R4
+       92 CALL                             R5 1 0
+       93 RETURN                           R0 0
 
 PROTO_4:
         0 GETUPVAL                         R0 0

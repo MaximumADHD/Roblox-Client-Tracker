@@ -1,4 +1,31 @@
 PROTO_0:
+        0 NEWTABLE                         R0 0 0
+        2 GETUPVAL                         R1 0
+        3 GETTABLEKS                       R1 R1 K0 ["imageIds"]
+        5 LOADNIL                          R2
+        6 LOADNIL                          R3
+        7 FORGPREP                         R1
+        8 MOVE                             R7 R0
+        9 GETIMPORT                        R8 K3 [Content.fromUri]
+       11 MOVE                             R9 R5
+       12 CALL                             R8 1 -1
+       13 FASTCALL                         TABLE_INSERT ; [+2]
+       14 GETIMPORT                        R6 K6 [table.insert]
+       16 CALL                             R6 -1 0
+       17 FORGLOOP                         R1 2 ; [-10]
+       19 RETURN                           R0 1
+
+PROTO_1:
+        0 GETUPVAL                         R2 0
+        1 GETTABLEKS                       R2 R2 K0 ["imageIds"]
+        3 GETTABLE                         R1 R2 R0
+        4 JUMPIFNOT                        R1 ; [+3]
+        5 GETUPVAL                         R2 1
+        6 MOVE                             R3 R1
+        7 CALL                             R2 1 0
+        8 RETURN                           R0 0
+
+PROTO_2:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["cancel"]
         3 CALL                             R0 0 0
@@ -7,134 +34,182 @@ PROTO_0:
         7 CALL                             R0 0 0
         8 RETURN                           R0 0
 
-PROTO_1:
+PROTO_3:
         0 GETTABLEKS                       R1 R0 K0 ["viewModel"]
         2 GETTABLEKS                       R2 R1 K1 ["generation"]
-        4 NEWTABLE                         R3 0 3
-        6 DUPTABLE                         R4 K10 [{["name"] = "Prompt", ["hasCloseButton"] = True, ["content"], ["leadingActions"], ["secondaryAction"], ["primaryAction"]}]
-        7 DUPTABLE                         R5 K11 [{"Prompt"}]
-        8 GETUPVAL                         R6 0
-        9 GETUPVAL                         R7 1
-       10 GETTABLEKS                       R7 R7 K12 ["createElement"]
-       12 GETUPVAL                         R8 2
-       13 DUPTABLE                         R9 K15 [{"prompt", "onPromptChanged"}]
-       14 GETTABLEKS                       R10 R1 K13 ["prompt"]
-       16 SETTABLEKS                       R10 R9 K13 ["prompt"]
-       18 GETTABLEKS                       R10 R1 K16 ["setPrompt"]
-       20 SETTABLEKS                       R10 R9 K14 ["onPromptChanged"]
-       22 CALL                             R7 2 -1
-       23 CALL                             R6 -1 1
-       24 SETTABLEKS                       R6 R5 K3 ["Prompt"]
-       26 SETTABLEKS                       R5 R4 K6 ["content"]
-       28 DUPTABLE                         R5 K18 [{"Options"}]
-       29 GETUPVAL                         R6 0
-       30 GETUPVAL                         R7 1
-       31 GETTABLEKS                       R7 R7 K12 ["createElement"]
-       33 GETUPVAL                         R8 3
-       34 DUPTABLE                         R9 K21 [{"options", "onOptionsChanged"}]
-       35 GETTABLEKS                       R10 R1 K19 ["options"]
-       37 SETTABLEKS                       R10 R9 K19 ["options"]
-       39 GETTABLEKS                       R10 R1 K22 ["setOptions"]
-       41 SETTABLEKS                       R10 R9 K20 ["onOptionsChanged"]
-       43 CALL                             R7 2 -1
-       44 CALL                             R6 -1 1
-       45 SETTABLEKS                       R6 R5 K17 ["Options"]
-       47 SETTABLEKS                       R5 R4 K7 ["leadingActions"]
-       49 DUPTABLE                         R5 K28 [{["text"] = "Cancel", ["onActivated"], ["testId"] = "MeshGenCancel"}]
-       50 GETTABLEKS                       R6 R0 K29 ["onClose"]
-       52 SETTABLEKS                       R6 R5 K25 ["onActivated"]
-       54 SETTABLEKS                       R5 R4 K8 ["secondaryAction"]
-       56 DUPTABLE                         R5 K33 [{["text"] = "Preview", ["testId"] = "MeshGenPreview", ["isDisabled"], ["onActivated"]}]
-       57 GETTABLEKS                       R7 R1 K13 ["prompt"]
-       59 JUMPIFEQKS                       R7 K34 [""] ; [+2]
-       61 LOADB                            R6 0 +1
-       62 LOADB                            R6 1
-       63 SETTABLEKS                       R6 R5 K32 ["isDisabled"]
-       65 GETTABLEKS                       R6 R1 K35 ["generateReferences"]
-       67 SETTABLEKS                       R6 R5 K25 ["onActivated"]
-       69 SETTABLEKS                       R5 R4 K9 ["primaryAction"]
-       71 DUPTABLE                         R5 K38 [{["name"] = "Reference", ["hasCloseButton"] = False, ["content"], ["secondaryAction"], ["primaryAction"]}]
-       72 DUPTABLE                         R6 K39 [{"Reference"}]
-       73 GETUPVAL                         R7 0
-       74 GETUPVAL                         R8 1
-       75 GETTABLEKS                       R8 R8 K12 ["createElement"]
-       77 GETUPVAL                         R9 4
-       78 DUPTABLE                         R10 K43 [{"slots", "selectedIndex", "onSelect"}]
-       79 GETTABLEKS                       R11 R1 K44 ["referenceSlots"]
-       81 SETTABLEKS                       R11 R10 K40 ["slots"]
-       83 GETTABLEKS                       R11 R1 K45 ["selectedReferenceIndex"]
-       85 SETTABLEKS                       R11 R10 K41 ["selectedIndex"]
-       87 GETTABLEKS                       R11 R1 K46 ["selectReference"]
-       89 SETTABLEKS                       R11 R10 K42 ["onSelect"]
-       91 CALL                             R8 2 -1
-       92 CALL                             R7 -1 1
-       93 SETTABLEKS                       R7 R6 K36 ["Reference"]
-       95 SETTABLEKS                       R6 R5 K6 ["content"]
-       97 DUPTABLE                         R6 K28 [{["text"] = "Cancel", ["onActivated"], ["testId"] = "MeshGenCancel"}]
-       98 GETTABLEKS                       R7 R0 K29 ["onClose"]
-      100 SETTABLEKS                       R7 R6 K25 ["onActivated"]
-      102 SETTABLEKS                       R6 R5 K8 ["secondaryAction"]
-      104 DUPTABLE                         R6 K49 [{["text"] = "Generate", ["testId"] = "MeshGenGenerate", ["isDisabled"], ["onActivated"]}]
-      105 GETTABLEKS                       R8 R1 K45 ["selectedReferenceIndex"]
-      107 JUMPIFEQKNIL                     R8 ; [+2]
-      109 LOADB                            R7 0 +1
-      110 LOADB                            R7 1
-      111 SETTABLEKS                       R7 R6 K32 ["isDisabled"]
-      113 GETTABLEKS                       R7 R1 K50 ["generate"]
-      115 SETTABLEKS                       R7 R6 K25 ["onActivated"]
-      117 SETTABLEKS                       R6 R5 K9 ["primaryAction"]
-      119 DUPTABLE                         R6 K53 [{["name"] = "Completion", ["hasCloseButton"] = True, ["hasBackButton"] = False, ["content"], ["leadingActions"], ["secondaryAction"]}]
-      120 DUPTABLE                         R7 K54 [{"Completion"}]
-      121 GETUPVAL                         R8 0
-      122 GETUPVAL                         R9 1
-      123 GETTABLEKS                       R9 R9 K12 ["createElement"]
-      125 GETUPVAL                         R10 5
-      126 DUPTABLE                         R11 K57 [{["prompt"], ["generation"], ["modelName"] = "Cube 3D"}]
-      127 GETTABLEKS                       R12 R1 K13 ["prompt"]
-      129 SETTABLEKS                       R12 R11 K13 ["prompt"]
-      131 SETTABLEKS                       R2 R11 K1 ["generation"]
-      133 CALL                             R9 2 -1
-      134 CALL                             R8 -1 1
-      135 SETTABLEKS                       R8 R7 K51 ["Completion"]
-      137 SETTABLEKS                       R7 R6 K6 ["content"]
-      139 DUPTABLE                         R7 K59 [{"Elapsed"}]
-      140 JUMPIFNOT                        R2 ; [+19]
-      141 GETUPVAL                         R9 6
-      142 GETTABLEKS                       R9 R9 K60 ["isInProgress"]
-      144 MOVE                             R10 R2
-      145 CALL                             R9 1 1
-      146 JUMPIFNOT                        R9 ; [+13]
-      147 GETUPVAL                         R8 0
-      148 GETUPVAL                         R9 1
-      149 GETTABLEKS                       R9 R9 K12 ["createElement"]
-      151 GETUPVAL                         R10 7
-      152 DUPTABLE                         R11 K62 [{"startTime"}]
-      153 GETTABLEKS                       R12 R2 K61 ["startTime"]
-      155 SETTABLEKS                       R12 R11 K61 ["startTime"]
-      157 CALL                             R9 2 -1
-      158 CALL                             R8 -1 1
-      159 JUMP                             ; [+1]
-      160 LOADNIL                          R8
-      161 SETTABLEKS                       R8 R7 K58 ["Elapsed"]
-      163 SETTABLEKS                       R7 R6 K7 ["leadingActions"]
-      165 DUPTABLE                         R7 K63 [{["text"] = "Cancel", ["testId"] = "MeshGenCancel", ["onActivated"]}]
-      166 NEWCLOSURE                       R8 P0
-      167 CAPTURE                          VAL R1
-      168 CAPTURE                          VAL R0
-      169 SETTABLEKS                       R8 R7 K25 ["onActivated"]
-      171 SETTABLEKS                       R7 R6 K8 ["secondaryAction"]
-      173 SETLIST                          R3 R4 3 [1]
-      175 GETUPVAL                         R4 1
-      176 GETTABLEKS                       R4 R4 K12 ["createElement"]
-      178 GETUPVAL                         R5 8
-      179 DUPTABLE                         R6 K70 [{["pages"], ["onClose"], ["closeTestId"] = "MeshGenClose", ["backTestId"] = "MeshGenBack", ["LayoutOrder"]}]
-      180 SETTABLEKS                       R3 R6 K64 ["pages"]
-      182 GETTABLEKS                       R7 R0 K29 ["onClose"]
-      184 SETTABLEKS                       R7 R6 K29 ["onClose"]
-      186 GETTABLEKS                       R7 R0 K69 ["LayoutOrder"]
-      188 SETTABLEKS                       R7 R6 K69 ["LayoutOrder"]
-      190 CALL                             R4 2 -1
-      191 RETURN                           R4 -1
+        4 GETTABLEKS                       R3 R1 K2 ["promptImages"]
+        6 GETUPVAL                         R4 0
+        7 GETTABLEKS                       R4 R4 K3 ["useMemo"]
+        9 NEWCLOSURE                       R5 P0
+       10 CAPTURE                          VAL R3
+       11 NEWTABLE                         R6 0 1
+       13 GETTABLEKS                       R7 R3 K4 ["imageIds"]
+       15 SETLIST                          R6 R7 1 [1]
+       17 CALL                             R4 2 1
+       18 GETTABLEKS                       R5 R1 K5 ["removePromptImage"]
+       20 GETUPVAL                         R6 0
+       21 GETTABLEKS                       R6 R6 K6 ["useCallback"]
+       23 NEWCLOSURE                       R7 P1
+       24 CAPTURE                          VAL R3
+       25 CAPTURE                          VAL R5
+       26 NEWTABLE                         R8 0 2
+       28 GETTABLEKS                       R9 R3 K4 ["imageIds"]
+       30 MOVE                             R10 R5
+       31 SETLIST                          R8 R9 2 [1]
+       33 CALL                             R6 2 1
+       34 NEWTABLE                         R7 0 3
+       36 DUPTABLE                         R8 K15 [{["name"] = "Prompt", ["hasCloseButton"] = True, ["content"], ["leadingActions"], ["secondaryAction"], ["primaryAction"]}]
+       37 DUPTABLE                         R9 K17 [{"PromptImages", "Prompt"}]
+       38 GETUPVAL                         R10 1
+       39 GETUPVAL                         R11 0
+       40 GETTABLEKS                       R11 R11 K18 ["createElement"]
+       42 GETUPVAL                         R12 2
+       43 DUPTABLE                         R13 K28 [{["images"], ["isLoading"], ["errorMessage"], ["onRemove"], ["thumbnailSize"], ["testId"] = "MeshGenPromptImage", ["LayoutOrder"] = 1}]
+       44 SETTABLEKS                       R4 R13 K19 ["images"]
+       46 GETTABLEKS                       R14 R3 K20 ["isLoading"]
+       48 SETTABLEKS                       R14 R13 K20 ["isLoading"]
+       50 GETTABLEKS                       R14 R3 K21 ["errorMessage"]
+       52 SETTABLEKS                       R14 R13 K21 ["errorMessage"]
+       54 SETTABLEKS                       R6 R13 K22 ["onRemove"]
+       56 GETUPVAL                         R14 3
+       57 SETTABLEKS                       R14 R13 K23 ["thumbnailSize"]
+       59 CALL                             R11 2 -1
+       60 CALL                             R10 -1 1
+       61 SETTABLEKS                       R10 R9 K16 ["PromptImages"]
+       63 GETUPVAL                         R10 1
+       64 GETUPVAL                         R11 0
+       65 GETTABLEKS                       R11 R11 K18 ["createElement"]
+       67 GETUPVAL                         R12 4
+       68 DUPTABLE                         R13 K32 [{["prompt"], ["onPromptChanged"], ["LayoutOrder"] = 2}]
+       69 GETTABLEKS                       R14 R1 K29 ["prompt"]
+       71 SETTABLEKS                       R14 R13 K29 ["prompt"]
+       73 GETTABLEKS                       R14 R1 K33 ["setPrompt"]
+       75 SETTABLEKS                       R14 R13 K30 ["onPromptChanged"]
+       77 CALL                             R11 2 -1
+       78 CALL                             R10 -1 1
+       79 SETTABLEKS                       R10 R9 K8 ["Prompt"]
+       81 SETTABLEKS                       R9 R8 K11 ["content"]
+       83 DUPTABLE                         R9 K35 [{"Options"}]
+       84 GETUPVAL                         R10 1
+       85 GETUPVAL                         R11 0
+       86 GETTABLEKS                       R11 R11 K18 ["createElement"]
+       88 GETUPVAL                         R12 5
+       89 DUPTABLE                         R13 K40 [{"options", "onOptionsChanged", "onAddImage", "isAddImageDisabled"}]
+       90 GETTABLEKS                       R14 R1 K36 ["options"]
+       92 SETTABLEKS                       R14 R13 K36 ["options"]
+       94 GETTABLEKS                       R14 R1 K41 ["setOptions"]
+       96 SETTABLEKS                       R14 R13 K37 ["onOptionsChanged"]
+       98 GETTABLEKS                       R14 R1 K42 ["addPromptImage"]
+      100 SETTABLEKS                       R14 R13 K38 ["onAddImage"]
+      102 GETTABLEKS                       R14 R3 K20 ["isLoading"]
+      104 JUMPIF                           R14 ; [+10]
+      105 GETTABLEKS                       R16 R3 K4 ["imageIds"]
+      107 LENGTH                           R15 R16
+      108 GETUPVAL                         R16 6
+      109 GETTABLEKS                       R16 R16 K43 ["MAX_PROMPT_IMAGES"]
+      111 JUMPIFLE                         R16 R15 ; [+2]
+      113 LOADB                            R14 0 +1
+      114 LOADB                            R14 1
+      115 SETTABLEKS                       R14 R13 K39 ["isAddImageDisabled"]
+      117 CALL                             R11 2 -1
+      118 CALL                             R10 -1 1
+      119 SETTABLEKS                       R10 R9 K34 ["Options"]
+      121 SETTABLEKS                       R9 R8 K12 ["leadingActions"]
+      123 DUPTABLE                         R9 K48 [{["text"] = "Cancel", ["onActivated"], ["testId"] = "MeshGenCancel"}]
+      124 GETTABLEKS                       R10 R0 K49 ["onClose"]
+      126 SETTABLEKS                       R10 R9 K46 ["onActivated"]
+      128 SETTABLEKS                       R9 R8 K13 ["secondaryAction"]
+      130 DUPTABLE                         R9 K53 [{["text"] = "Preview", ["testId"] = "MeshGenPreview", ["isDisabled"], ["onActivated"]}]
+      131 LOADB                            R10 1
+      132 GETTABLEKS                       R11 R1 K29 ["prompt"]
+      134 JUMPIFEQKS                       R11 K54 [""] ; [+3]
+      136 GETTABLEKS                       R10 R3 K20 ["isLoading"]
+      138 SETTABLEKS                       R10 R9 K52 ["isDisabled"]
+      140 GETTABLEKS                       R10 R1 K55 ["generateReferences"]
+      142 SETTABLEKS                       R10 R9 K46 ["onActivated"]
+      144 SETTABLEKS                       R9 R8 K14 ["primaryAction"]
+      146 DUPTABLE                         R9 K58 [{["name"] = "Reference", ["hasCloseButton"] = False, ["content"], ["secondaryAction"], ["primaryAction"]}]
+      147 DUPTABLE                         R10 K59 [{"Reference"}]
+      148 GETUPVAL                         R11 1
+      149 GETUPVAL                         R12 0
+      150 GETTABLEKS                       R12 R12 K18 ["createElement"]
+      152 GETUPVAL                         R13 7
+      153 DUPTABLE                         R14 K63 [{"slots", "selectedIndex", "onSelect"}]
+      154 GETTABLEKS                       R15 R1 K64 ["referenceSlots"]
+      156 SETTABLEKS                       R15 R14 K60 ["slots"]
+      158 GETTABLEKS                       R15 R1 K65 ["selectedReferenceIndex"]
+      160 SETTABLEKS                       R15 R14 K61 ["selectedIndex"]
+      162 GETTABLEKS                       R15 R1 K66 ["selectReference"]
+      164 SETTABLEKS                       R15 R14 K62 ["onSelect"]
+      166 CALL                             R12 2 -1
+      167 CALL                             R11 -1 1
+      168 SETTABLEKS                       R11 R10 K56 ["Reference"]
+      170 SETTABLEKS                       R10 R9 K11 ["content"]
+      172 DUPTABLE                         R10 K48 [{["text"] = "Cancel", ["onActivated"], ["testId"] = "MeshGenCancel"}]
+      173 GETTABLEKS                       R11 R0 K49 ["onClose"]
+      175 SETTABLEKS                       R11 R10 K46 ["onActivated"]
+      177 SETTABLEKS                       R10 R9 K13 ["secondaryAction"]
+      179 DUPTABLE                         R10 K69 [{["text"] = "Generate", ["testId"] = "MeshGenGenerate", ["isDisabled"], ["onActivated"]}]
+      180 GETTABLEKS                       R12 R1 K65 ["selectedReferenceIndex"]
+      182 JUMPIFEQKNIL                     R12 ; [+2]
+      184 LOADB                            R11 0 +1
+      185 LOADB                            R11 1
+      186 SETTABLEKS                       R11 R10 K52 ["isDisabled"]
+      188 GETTABLEKS                       R11 R1 K70 ["generate"]
+      190 SETTABLEKS                       R11 R10 K46 ["onActivated"]
+      192 SETTABLEKS                       R10 R9 K14 ["primaryAction"]
+      194 DUPTABLE                         R10 K73 [{["name"] = "Completion", ["hasCloseButton"] = True, ["hasBackButton"] = False, ["content"], ["leadingActions"], ["secondaryAction"]}]
+      195 DUPTABLE                         R11 K74 [{"Completion"}]
+      196 GETUPVAL                         R12 1
+      197 GETUPVAL                         R13 0
+      198 GETTABLEKS                       R13 R13 K18 ["createElement"]
+      200 GETUPVAL                         R14 8
+      201 DUPTABLE                         R15 K77 [{["prompt"], ["generation"], ["modelName"] = "Cube 3D"}]
+      202 GETTABLEKS                       R16 R1 K29 ["prompt"]
+      204 SETTABLEKS                       R16 R15 K29 ["prompt"]
+      206 SETTABLEKS                       R2 R15 K1 ["generation"]
+      208 CALL                             R13 2 -1
+      209 CALL                             R12 -1 1
+      210 SETTABLEKS                       R12 R11 K71 ["Completion"]
+      212 SETTABLEKS                       R11 R10 K11 ["content"]
+      214 DUPTABLE                         R11 K79 [{"Elapsed"}]
+      215 JUMPIFNOT                        R2 ; [+19]
+      216 GETUPVAL                         R13 6
+      217 GETTABLEKS                       R13 R13 K80 ["isInProgress"]
+      219 MOVE                             R14 R2
+      220 CALL                             R13 1 1
+      221 JUMPIFNOT                        R13 ; [+13]
+      222 GETUPVAL                         R12 1
+      223 GETUPVAL                         R13 0
+      224 GETTABLEKS                       R13 R13 K18 ["createElement"]
+      226 GETUPVAL                         R14 9
+      227 DUPTABLE                         R15 K82 [{"startTime"}]
+      228 GETTABLEKS                       R16 R2 K81 ["startTime"]
+      230 SETTABLEKS                       R16 R15 K81 ["startTime"]
+      232 CALL                             R13 2 -1
+      233 CALL                             R12 -1 1
+      234 JUMP                             ; [+1]
+      235 LOADNIL                          R12
+      236 SETTABLEKS                       R12 R11 K78 ["Elapsed"]
+      238 SETTABLEKS                       R11 R10 K12 ["leadingActions"]
+      240 DUPTABLE                         R11 K83 [{["text"] = "Cancel", ["testId"] = "MeshGenCancel", ["onActivated"]}]
+      241 NEWCLOSURE                       R12 P2
+      242 CAPTURE                          VAL R1
+      243 CAPTURE                          VAL R0
+      244 SETTABLEKS                       R12 R11 K46 ["onActivated"]
+      246 SETTABLEKS                       R11 R10 K13 ["secondaryAction"]
+      248 SETLIST                          R7 R8 3 [1]
+      250 GETUPVAL                         R8 0
+      251 GETTABLEKS                       R8 R8 K18 ["createElement"]
+      253 GETUPVAL                         R9 10
+      254 DUPTABLE                         R10 K89 [{["pages"], ["onClose"], ["closeTestId"] = "MeshGenClose", ["backTestId"] = "MeshGenBack", ["LayoutOrder"]}]
+      255 SETTABLEKS                       R7 R10 K84 ["pages"]
+      257 GETTABLEKS                       R11 R0 K49 ["onClose"]
+      259 SETTABLEKS                       R11 R10 K49 ["onClose"]
+      261 GETTABLEKS                       R11 R0 K26 ["LayoutOrder"]
+      263 SETTABLEKS                       R11 R10 K26 ["LayoutOrder"]
+      265 CALL                             R8 2 -1
+      266 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -183,15 +258,23 @@ MAIN:
        75 GETTABLEKS                       R10 R10 K19 ["ImagePreviewRow"]
        77 CALL                             R9 1 1
        78 GETTABLEKS                       R10 R1 K17 ["Components"]
-       80 GETTABLEKS                       R10 R10 K20 ["PageLayout"]
-       82 DUPCLOSURE                       R11 K21 [PROTO_1]
-       83 CAPTURE                          VAL R3
-       84 CAPTURE                          VAL R2
-       85 CAPTURE                          VAL R7
-       86 CAPTURE                          VAL R8
-       87 CAPTURE                          VAL R9
-       88 CAPTURE                          VAL R5
-       89 CAPTURE                          VAL R4
-       90 CAPTURE                          VAL R6
-       91 CAPTURE                          VAL R10
-       92 RETURN                           R11 1
+       80 GETTABLEKS                       R10 R10 K20 ["ImageAttachments"]
+       82 GETTABLEKS                       R11 R1 K17 ["Components"]
+       84 GETTABLEKS                       R11 R11 K21 ["PageLayout"]
+       86 GETIMPORT                        R12 K24 [UDim2.fromOffset]
+       88 LOADN                            R13 96
+       89 LOADN                            R14 96
+       90 CALL                             R12 2 1
+       91 DUPCLOSURE                       R13 K25 [PROTO_3]
+       92 CAPTURE                          VAL R2
+       93 CAPTURE                          VAL R3
+       94 CAPTURE                          VAL R10
+       95 CAPTURE                          VAL R12
+       96 CAPTURE                          VAL R7
+       97 CAPTURE                          VAL R8
+       98 CAPTURE                          VAL R4
+       99 CAPTURE                          VAL R9
+      100 CAPTURE                          VAL R5
+      101 CAPTURE                          VAL R6
+      102 CAPTURE                          VAL R11
+      103 RETURN                           R13 1

@@ -1,81 +1,95 @@
 PROTO_0:
-        0 GETUPVAL                         R2 0
-        1 JUMPIFNOT                        R2 ; [+17]
-        2 GETUPVAL                         R1 1
-        3 MOVE                             R2 R0
-        4 GETUPVAL                         R3 2
-        5 GETTABLEKS                       R3 R3 K0 ["FontSize"]
-        7 GETUPVAL                         R4 2
-        8 GETTABLEKS                       R4 R4 K1 ["Font"]
-       10 GETIMPORT                        R5 K4 [Vector2.new]
-       12 LOADK                            R6 K5 [Infinity]
-       13 LOADK                            R7 K5 [Infinity]
-       14 CALL                             R5 2 -1
-       15 CALL                             R1 -1 1
-       16 GETTABLEKS                       R1 R1 K6 ["X"]
-       18 RETURN                           R1 1
-       19 GETUPVAL                         R1 3
-       20 MOVE                             R3 R0
-       21 GETUPVAL                         R4 2
-       22 GETTABLEKS                       R4 R4 K0 ["FontSize"]
-       24 GETUPVAL                         R5 2
-       25 GETTABLEKS                       R5 R5 K1 ["Font"]
-       27 GETIMPORT                        R6 K4 [Vector2.new]
-       29 LOADK                            R7 K5 [Infinity]
-       30 LOADK                            R8 K5 [Infinity]
-       31 CALL                             R6 2 -1
-       32 NAMECALL                         R1 R1 K7 ["GetTextSize"]
-       34 CALL                             R1 -1 1
-       35 GETTABLEKS                       R1 R1 K8 ["x"]
-       37 RETURN                           R1 1
+        0 GETUPVAL                         R1 0
+        1 MOVE                             R2 R0
+        2 GETUPVAL                         R3 1
+        3 GETTABLEKS                       R3 R3 K0 ["FontSize"]
+        5 GETUPVAL                         R4 1
+        6 GETTABLEKS                       R4 R4 K1 ["Font"]
+        8 GETIMPORT                        R5 K4 [Vector2.new]
+       10 LOADK                            R6 K5 [Infinity]
+       11 LOADK                            R7 K5 [Infinity]
+       12 CALL                             R5 2 -1
+       13 CALL                             R1 -1 1
+       14 GETTABLEKS                       R1 R1 K6 ["X"]
+       16 RETURN                           R1 1
 
 PROTO_1:
         0 NEWCLOSURE                       R3 P0
         1 CAPTURE                          UPVAL U0
-        2 CAPTURE                          UPVAL U1
-        3 CAPTURE                          VAL R2
-        4 CAPTURE                          UPVAL U2
-        5 MOVE                             R4 R3
-        6 MOVE                             R5 R1
-        7 CALL                             R4 1 1
-        8 GETTABLEKS                       R5 R0 K0 ["AbsoluteSize"]
-       10 GETTABLEKS                       R5 R5 K1 ["X"]
-       12 LENGTH                           R6 R1
-       13 JUMPIFEQKN                       R6 K2 [0] ; [+3]
-       15 JUMPIFNOTLE                      R4 R5 ; [+2]
-       17 RETURN                           R1 1
-       18 MOVE                             R6 R3
-       19 GETUPVAL                         R7 3
-       20 CALL                             R6 1 1
-       21 MOVE                             R7 R3
-       22 FASTCALL2K                       STRING_SUB R1 K3 ; [+5]
-       24 MOVE                             R9 R1
-       25 LOADK                            R10 K3 [-1]
-       26 GETIMPORT                        R8 K6 [string.sub]
-       28 CALL                             R8 2 1
-       29 CALL                             R7 1 1
-       30 ADD                              R8 R6 R7
-       31 LOADK                            R9 K7 [""]
-       32 LENGTH                           R12 R1
-       33 LOADN                            R10 1
-       34 LOADN                            R11 -1
-       35 FORNPREP                         R10
-       36 LENGTH                           R16 R1
-       37 FASTCALL3                        STRING_SUB R1 R12 R16
-       39 MOVE                             R14 R1
-       40 MOVE                             R15 R12
-       41 GETIMPORT                        R13 K6 [string.sub]
-       43 CALL                             R13 3 1
-       44 MOVE                             R14 R3
-       45 MOVE                             R15 R13
-       46 CALL                             R14 1 1
-       47 ADD                              R15 R14 R8
-       48 JUMPIFLT                         R5 R15 ; [+5]
-       50 GETUPVAL                         R15 3
-       51 MOVE                             R16 R13
-       52 CONCAT                           R9 R15 R16
-       53 FORNLOOP                         R10
-       54 RETURN                           R9 1
+        2 CAPTURE                          VAL R2
+        3 GETUPVAL                         R4 0
+        4 MOVE                             R5 R1
+        5 GETTABLEKS                       R6 R2 K0 ["FontSize"]
+        7 GETTABLEKS                       R7 R2 K1 ["Font"]
+        9 GETIMPORT                        R8 K4 [Vector2.new]
+       11 LOADK                            R9 K5 [Infinity]
+       12 LOADK                            R10 K5 [Infinity]
+       13 CALL                             R8 2 -1
+       14 CALL                             R4 -1 1
+       15 GETTABLEKS                       R4 R4 K6 ["X"]
+       17 GETTABLEKS                       R5 R0 K7 ["AbsoluteSize"]
+       19 GETTABLEKS                       R5 R5 K6 ["X"]
+       21 LENGTH                           R6 R1
+       22 JUMPIFEQKN                       R6 K8 [0] ; [+3]
+       24 JUMPIFNOTLE                      R4 R5 ; [+2]
+       26 RETURN                           R1 1
+       27 GETUPVAL                         R7 1
+       28 GETUPVAL                         R8 0
+       29 MOVE                             R9 R7
+       30 GETTABLEKS                       R10 R2 K0 ["FontSize"]
+       32 GETTABLEKS                       R11 R2 K1 ["Font"]
+       34 GETIMPORT                        R12 K4 [Vector2.new]
+       36 LOADK                            R13 K5 [Infinity]
+       37 LOADK                            R14 K5 [Infinity]
+       38 CALL                             R12 2 -1
+       39 CALL                             R8 -1 1
+       40 MOVE                             R6 R8
+       41 GETTABLEKS                       R6 R6 K6 ["X"]
+       43 FASTCALL2K                       STRING_SUB R1 K9 ; [+5]
+       45 MOVE                             R9 R1
+       46 LOADK                            R10 K9 [-1]
+       47 GETIMPORT                        R8 K12 [string.sub]
+       49 CALL                             R8 2 1
+       50 GETUPVAL                         R9 0
+       51 MOVE                             R10 R8
+       52 GETTABLEKS                       R11 R2 K0 ["FontSize"]
+       54 GETTABLEKS                       R12 R2 K1 ["Font"]
+       56 GETIMPORT                        R13 K4 [Vector2.new]
+       58 LOADK                            R14 K5 [Infinity]
+       59 LOADK                            R15 K5 [Infinity]
+       60 CALL                             R13 2 -1
+       61 CALL                             R9 -1 1
+       62 MOVE                             R7 R9
+       63 GETTABLEKS                       R7 R7 K6 ["X"]
+       65 ADD                              R8 R6 R7
+       66 LOADK                            R9 K13 [""]
+       67 LENGTH                           R12 R1
+       68 LOADN                            R10 1
+       69 LOADN                            R11 -1
+       70 FORNPREP                         R10
+       71 LENGTH                           R16 R1
+       72 FASTCALL3                        STRING_SUB R1 R12 R16
+       74 MOVE                             R14 R1
+       75 MOVE                             R15 R12
+       76 GETIMPORT                        R13 K12 [string.sub]
+       78 CALL                             R13 3 1
+       79 GETUPVAL                         R14 0
+       80 MOVE                             R15 R13
+       81 GETTABLEKS                       R16 R2 K0 ["FontSize"]
+       83 GETTABLEKS                       R17 R2 K1 ["Font"]
+       85 GETIMPORT                        R18 K4 [Vector2.new]
+       87 LOADK                            R19 K5 [Infinity]
+       88 LOADK                            R20 K5 [Infinity]
+       89 CALL                             R18 2 -1
+       90 CALL                             R14 -1 1
+       91 GETTABLEKS                       R14 R14 K6 ["X"]
+       93 ADD                              R15 R14 R8
+       94 JUMPIFLT                         R5 R15 ; [+5]
+       96 GETUPVAL                         R15 1
+       97 MOVE                             R16 R13
+       98 CONCAT                           R9 R15 R16
+       99 FORNLOOP                         R10
+      100 RETURN                           R9 1
 
 PROTO_2:
         0 GETTABLEKS                       R1 R0 K0 ["Sessions"]
@@ -252,59 +266,46 @@ MAIN:
         4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Utility"]
-       13 GETTABLEKS                       R2 R2 K8 ["Services"]
-       15 CALL                             R1 1 1
-       16 GETTABLEKS                       R2 R1 K9 ["GetService"]
-       18 LOADK                            R3 K10 ["TextService"]
-       19 CALL                             R2 1 1
-       20 GETIMPORT                        R3 K5 [require]
-       22 GETTABLEKS                       R4 R0 K11 ["Packages"]
-       24 GETTABLEKS                       R4 R4 K12 ["React"]
-       26 CALL                             R3 1 1
-       27 GETTABLEKS                       R4 R3 K13 ["createElement"]
-       29 GETIMPORT                        R5 K5 [require]
-       31 GETTABLEKS                       R6 R0 K11 ["Packages"]
-       33 GETTABLEKS                       R6 R6 K14 ["Foundation"]
-       35 CALL                             R5 1 1
-       36 GETTABLEKS                       R6 R5 K7 ["Utility"]
-       38 GETTABLEKS                       R6 R6 K15 ["Flags"]
-       40 GETTABLEKS                       R6 R6 K16 ["FoundationStudioFontFaceMigration"]
-       42 GETIMPORT                        R7 K5 [require]
-       44 GETTABLEKS                       R8 R0 K11 ["Packages"]
-       46 GETTABLEKS                       R8 R8 K17 ["Framework"]
-       48 CALL                             R7 1 1
-       49 GETTABLEKS                       R8 R7 K18 ["Util"]
-       51 GETTABLEKS                       R8 R8 K19 ["GetTextSize"]
-       53 GETIMPORT                        R9 K5 [require]
-       55 GETTABLEKS                       R10 R0 K6 ["Src"]
-       57 GETTABLEKS                       R10 R10 K20 ["Controllers"]
-       59 GETTABLEKS                       R10 R10 K21 ["FileController"]
-       61 CALL                             R9 1 1
-       62 GETIMPORT                        R10 K5 [require]
-       64 GETTABLEKS                       R11 R0 K6 ["Src"]
-       66 GETTABLEKS                       R11 R11 K22 ["Hooks"]
-       68 GETTABLEKS                       R11 R11 K23 ["useSelector"]
-       70 CALL                             R10 1 1
-       71 GETIMPORT                        R11 K5 [require]
-       73 GETTABLEKS                       R12 R0 K6 ["Src"]
-       75 GETTABLEKS                       R12 R12 K24 ["Types"]
-       77 GETTABLEKS                       R12 R12 K25 ["QueuedSession"]
-       79 CALL                             R11 1 1
-       80 GETIMPORT                        R12 K28 [utf8.char]
-       82 LOADN                            R13 8230
-       83 CALL                             R12 1 1
-       84 DUPCLOSURE                       R13 K29 [PROTO_1]
-       85 CAPTURE                          VAL R6
-       86 CAPTURE                          VAL R8
-       87 CAPTURE                          VAL R2
-       88 CAPTURE                          VAL R12
-       89 DUPCLOSURE                       R14 K30 [PROTO_8]
-       90 CAPTURE                          VAL R9
-       91 CAPTURE                          VAL R10
-       92 CAPTURE                          VAL R5
-       93 CAPTURE                          VAL R3
-       94 CAPTURE                          VAL R13
-       95 CAPTURE                          VAL R4
-       96 RETURN                           R14 1
+        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K7 ["React"]
+       13 CALL                             R1 1 1
+       14 GETTABLEKS                       R2 R1 K8 ["createElement"]
+       16 GETIMPORT                        R3 K5 [require]
+       18 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       20 GETTABLEKS                       R4 R4 K9 ["Foundation"]
+       22 CALL                             R3 1 1
+       23 GETIMPORT                        R4 K5 [require]
+       25 GETTABLEKS                       R5 R0 K6 ["Packages"]
+       27 GETTABLEKS                       R5 R5 K10 ["Framework"]
+       29 CALL                             R4 1 1
+       30 GETTABLEKS                       R5 R4 K11 ["Util"]
+       32 GETTABLEKS                       R5 R5 K12 ["GetTextSize"]
+       34 GETIMPORT                        R6 K5 [require]
+       36 GETTABLEKS                       R7 R0 K13 ["Src"]
+       38 GETTABLEKS                       R7 R7 K14 ["Controllers"]
+       40 GETTABLEKS                       R7 R7 K15 ["FileController"]
+       42 CALL                             R6 1 1
+       43 GETIMPORT                        R7 K5 [require]
+       45 GETTABLEKS                       R8 R0 K13 ["Src"]
+       47 GETTABLEKS                       R8 R8 K16 ["Hooks"]
+       49 GETTABLEKS                       R8 R8 K17 ["useSelector"]
+       51 CALL                             R7 1 1
+       52 GETIMPORT                        R8 K5 [require]
+       54 GETTABLEKS                       R9 R0 K13 ["Src"]
+       56 GETTABLEKS                       R9 R9 K18 ["Types"]
+       58 GETTABLEKS                       R9 R9 K19 ["QueuedSession"]
+       60 CALL                             R8 1 1
+       61 GETIMPORT                        R9 K22 [utf8.char]
+       63 LOADN                            R10 8230
+       64 CALL                             R9 1 1
+       65 DUPCLOSURE                       R10 K23 [PROTO_1]
+       66 CAPTURE                          VAL R5
+       67 CAPTURE                          VAL R9
+       68 DUPCLOSURE                       R11 K24 [PROTO_8]
+       69 CAPTURE                          VAL R6
+       70 CAPTURE                          VAL R7
+       71 CAPTURE                          VAL R3
+       72 CAPTURE                          VAL R1
+       73 CAPTURE                          VAL R10
+       74 CAPTURE                          VAL R2
+       75 RETURN                           R11 1

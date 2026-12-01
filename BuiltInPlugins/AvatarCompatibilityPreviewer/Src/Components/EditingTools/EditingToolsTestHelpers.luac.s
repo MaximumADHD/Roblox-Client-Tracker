@@ -47,22 +47,23 @@ MAIN:
        13 GETTABLEKS                       R2 R2 K8 ["Types"]
        15 CALL                             R1 1 1
        16 GETIMPORT                        R2 K5 [require]
-       18 GETTABLEKS                       R3 R0 K9 ["RhodiumTests"]
-       20 GETTABLEKS                       R3 R3 K10 ["RhodiumTestHelpers"]
-       22 CALL                             R2 1 1
-       23 GETIMPORT                        R3 K5 [require]
-       25 GETTABLEKS                       R4 R0 K11 ["Src"]
-       27 GETTABLEKS                       R4 R4 K8 ["Types"]
-       29 CALL                             R3 1 1
-       30 GETIMPORT                        R4 K5 [require]
-       32 GETTABLEKS                       R5 R0 K11 ["Src"]
-       34 GETTABLEKS                       R5 R5 K12 ["Components"]
-       36 GETTABLEKS                       R5 R5 K13 ["EditingTools"]
-       38 GETTABLEKS                       R5 R5 K14 ["createSymmetryMapAsync"]
-       40 CALL                             R4 1 1
-       41 NEWTABLE                         R5 1 0
-       43 DUPCLOSURE                       R6 K15 [PROTO_1]
-       44 CAPTURE                          VAL R2
-       45 CAPTURE                          VAL R4
-       46 SETTABLEKS                       R6 R5 K16 ["cloneLizardAndSymmetryMapAsync"]
-       48 RETURN                           R5 1
+       18 GETTABLEKS                       R3 R0 K9 ["Src"]
+       20 GETTABLEKS                       R3 R3 K10 ["Testing"]
+       22 GETTABLEKS                       R3 R3 K11 ["PreviewerTestHelpers"]
+       24 CALL                             R2 1 1
+       25 GETIMPORT                        R3 K5 [require]
+       27 GETTABLEKS                       R4 R0 K9 ["Src"]
+       29 GETTABLEKS                       R4 R4 K8 ["Types"]
+       31 CALL                             R3 1 1
+       32 GETIMPORT                        R4 K5 [require]
+       34 GETTABLEKS                       R5 R0 K9 ["Src"]
+       36 GETTABLEKS                       R5 R5 K12 ["Components"]
+       38 GETTABLEKS                       R5 R5 K13 ["EditingTools"]
+       40 GETTABLEKS                       R5 R5 K14 ["createSymmetryMapAsync"]
+       42 CALL                             R4 1 1
+       43 NEWTABLE                         R5 1 0
+       45 DUPCLOSURE                       R6 K15 [PROTO_1]
+       46 CAPTURE                          VAL R2
+       47 CAPTURE                          VAL R4
+       48 SETTABLEKS                       R6 R5 K16 ["cloneLizardAndSymmetryMapAsync"]
+       50 RETURN                           R5 1

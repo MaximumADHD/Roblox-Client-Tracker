@@ -68,140 +68,152 @@ MAIN:
         1 GETIMPORT                        R0 K1 [script]
         3 GETTABLEKS                       R0 R0 K2 ["Parent"]
         5 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        7 GETIMPORT                        R1 K4 [game]
-        9 LOADK                            R3 K5 ["DebugEnableRobloxAvatarItemConfigurer"]
-       10 LOADB                            R4 0
-       11 NAMECALL                         R1 R1 K6 ["DefineFastFlag"]
-       13 CALL                             R1 3 0
-       14 DUPCLOSURE                       R2 K7 [PROTO_0]
-       15 FASTPCALL                        pcall 1 ; [+2]
-       16 GETIMPORT                        R1 K9 [pcall]
-       18 CALL                             R1 1 2
-       19 AND                              R3 R1 R2
-       20 GETIMPORT                        R4 K4 [game]
-       22 LOADK                            R6 K5 ["DebugEnableRobloxAvatarItemConfigurer"]
-       23 NAMECALL                         R4 R4 K10 ["GetFastFlag"]
-       25 CALL                             R4 2 1
-       26 JUMPIFNOT                        R4 ; [+1]
-       27 JUMPIF                           R3 ; [+1]
-       28 RETURN                           R0 0
-       29 GETIMPORT                        R4 K12 [require]
-       31 GETTABLEKS                       R5 R0 K13 ["Bin"]
-       33 GETTABLEKS                       R5 R5 K14 ["defineLuaFlags"]
-       35 CALL                             R4 1 0
-       36 GETIMPORT                        R4 K12 [require]
-       38 GETTABLEKS                       R5 R0 K15 ["src"]
-       40 GETTABLEKS                       R5 R5 K16 ["Constants"]
-       42 CALL                             R4 1 1
-       43 GETIMPORT                        R5 K12 [require]
-       45 GETTABLEKS                       R6 R0 K15 ["src"]
-       47 GETTABLEKS                       R6 R6 K17 ["Globals"]
-       49 CALL                             R5 1 1
-       50 GETIMPORT                        R6 K19 [plugin]
-       52 SETTABLEKS                       R6 R5 K18 ["plugin"]
-       54 GETTABLEKS                       R6 R5 K18 ["plugin"]
-       56 GETTABLEKS                       R8 R4 K20 ["TOOLBAR_NAME"]
-       58 NAMECALL                         R6 R6 K21 ["CreateToolbar"]
-       60 CALL                             R6 2 1
-       61 SETTABLEKS                       R6 R5 K22 ["toolbar"]
-       63 GETIMPORT                        R6 K12 [require]
-       65 GETTABLEKS                       R7 R0 K23 ["Packages"]
-       67 GETTABLEKS                       R7 R7 K24 ["Roact"]
-       69 CALL                             R6 1 1
-       70 GETIMPORT                        R7 K12 [require]
-       72 GETTABLEKS                       R8 R0 K23 ["Packages"]
-       74 GETTABLEKS                       R8 R8 K25 ["Rodux"]
-       76 CALL                             R7 1 1
-       77 GETIMPORT                        R8 K12 [require]
-       79 GETTABLEKS                       R9 R0 K23 ["Packages"]
-       81 GETTABLEKS                       R9 R9 K26 ["RoactRodux"]
-       83 CALL                             R8 1 1
-       84 GETIMPORT                        R9 K12 [require]
-       86 GETTABLEKS                       R10 R0 K15 ["src"]
-       88 GETTABLEKS                       R10 R10 K27 ["components"]
-       90 GETTABLEKS                       R10 R10 K28 ["AvatarImporter"]
-       92 CALL                             R9 1 1
-       93 GETIMPORT                        R10 K12 [require]
-       95 GETTABLEKS                       R11 R0 K15 ["src"]
-       97 GETTABLEKS                       R11 R11 K29 ["reducers"]
-       99 CALL                             R10 1 1
-      100 GETIMPORT                        R11 K12 [require]
-      102 GETTABLEKS                       R12 R0 K15 ["src"]
-      104 GETTABLEKS                       R12 R12 K30 ["actions"]
-      106 GETTABLEKS                       R12 R12 K31 ["ClosePlugin"]
-      108 CALL                             R11 1 1
-      109 GETIMPORT                        R12 K12 [require]
-      111 GETTABLEKS                       R13 R0 K15 ["src"]
-      113 GETTABLEKS                       R13 R13 K30 ["actions"]
-      115 GETTABLEKS                       R13 R13 K32 ["TogglePlugin"]
-      117 CALL                             R12 1 1
-      118 GETTABLEKS                       R13 R7 K33 ["Store"]
-      120 GETTABLEKS                       R13 R13 K34 ["new"]
-      122 MOVE                             R14 R10
-      123 LOADNIL                          R15
-      124 NEWTABLE                         R16 0 1
-      126 GETTABLEKS                       R17 R7 K35 ["thunkMiddleware"]
-      128 SETLIST                          R16 R17 1 [1]
-      130 CALL                             R13 3 1
-      131 GETTABLEKS                       R14 R5 K18 ["plugin"]
-      133 GETTABLEKS                       R16 R4 K36 ["NAME"]
-      135 DUPTABLE                         R17 K44 [{["Enabled"] = False, ["Title"], ["Name"], ["Modal"] = True, ["Size"]}]
-      136 GETTABLEKS                       R18 R4 K45 ["TITLE"]
-      138 SETTABLEKS                       R18 R17 K39 ["Title"]
-      140 GETTABLEKS                       R18 R4 K36 ["NAME"]
-      142 SETTABLEKS                       R18 R17 K40 ["Name"]
-      144 GETIMPORT                        R18 K47 [Vector2.new]
-      146 GETTABLEKS                       R19 R4 K48 ["BACKGROUND_WIDTH"]
-      148 GETTABLEKS                       R20 R4 K49 ["BACKGROUND_HEIGHT"]
-      150 CALL                             R18 2 1
-      151 SETTABLEKS                       R18 R17 K43 ["Size"]
-      153 NAMECALL                         R14 R14 K50 ["CreateQWidgetPluginGui"]
-      155 CALL                             R14 3 1
-      156 GETTABLEKS                       R15 R4 K36 ["NAME"]
-      158 SETTABLEKS                       R15 R14 K40 ["Name"]
-      160 DUPCLOSURE                       R17 K51 [PROTO_1]
-      161 CAPTURE                          VAL R13
-      162 CAPTURE                          VAL R11
-      163 NAMECALL                         R15 R14 K52 ["BindToClose"]
-      165 CALL                             R15 2 0
-      166 DUPCLOSURE                       R15 K53 [PROTO_2]
-      167 CAPTURE                          VAL R6
-      168 CAPTURE                          VAL R8
-      169 CAPTURE                          VAL R13
-      170 CAPTURE                          VAL R9
-      171 CAPTURE                          VAL R14
-      172 GETTABLEKS                       R16 R6 K54 ["mount"]
-      174 MOVE                             R17 R15
-      175 CALL                             R17 0 1
-      176 MOVE                             R18 R14
-      177 CALL                             R16 2 1
-      178 GETTABLEKS                       R17 R5 K22 ["toolbar"]
-      180 GETTABLEKS                       R19 R4 K55 ["BUTTON_NAME"]
-      182 GETTABLEKS                       R20 R4 K56 ["BUTTON_TOOLTIP"]
-      184 LOADK                            R21 K57 ["rbxlocaltheme://AvatarImporter"]
-      185 NAMECALL                         R17 R17 K58 ["CreateButton"]
-      187 CALL                             R17 4 1
-      188 GETTABLEKS                       R18 R17 K59 ["Click"]
-      190 DUPCLOSURE                       R20 K60 [PROTO_3]
-      191 CAPTURE                          VAL R13
-      192 CAPTURE                          VAL R12
-      193 NAMECALL                         R18 R18 K61 ["Connect"]
-      195 CALL                             R18 2 0
-      196 GETTABLEKS                       R18 R13 K62 ["changed"]
-      198 DUPCLOSURE                       R20 K63 [PROTO_4]
-      199 CAPTURE                          VAL R17
-      200 CAPTURE                          VAL R14
-      201 NAMECALL                         R18 R18 K64 ["connect"]
-      203 CALL                             R18 2 0
-      204 GETIMPORT                        R18 K66 [settings]
-      206 CALL                             R18 0 1
-      207 GETTABLEKS                       R18 R18 K67 ["Studio"]
-      209 GETTABLEKS                       R18 R18 K68 ["ThemeChanged"]
-      211 DUPCLOSURE                       R20 K69 [PROTO_5]
-      212 CAPTURE                          VAL R6
-      213 CAPTURE                          VAL R16
-      214 CAPTURE                          VAL R15
-      215 NAMECALL                         R18 R18 K61 ["Connect"]
-      217 CALL                             R18 2 0
-      218 LOADNIL                          R18
-      219 RETURN                           R18 1
+        7 GETIMPORT                        R1 K4 [require]
+        9 GETTABLEKS                       R2 R0 K5 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K6 ["TestLoader"]
+       13 CALL                             R1 1 1
+       14 GETTABLEKS                       R2 R1 K7 ["launch"]
+       16 LOADK                            R3 K8 ["AvatarImporter"]
+       17 GETTABLEKS                       R4 R0 K9 ["src"]
+       19 CALL                             R2 2 0
+       20 GETTABLEKS                       R2 R1 K10 ["isCli"]
+       22 CALL                             R2 0 1
+       23 JUMPIFNOT                        R2 ; [+1]
+       24 RETURN                           R0 0
+       25 GETIMPORT                        R2 K12 [game]
+       27 LOADK                            R4 K13 ["DebugEnableRobloxAvatarItemConfigurer"]
+       28 LOADB                            R5 0
+       29 NAMECALL                         R2 R2 K14 ["DefineFastFlag"]
+       31 CALL                             R2 3 0
+       32 DUPCLOSURE                       R3 K15 [PROTO_0]
+       33 FASTPCALL                        pcall 1 ; [+2]
+       34 GETIMPORT                        R2 K17 [pcall]
+       36 CALL                             R2 1 2
+       37 AND                              R4 R2 R3
+       38 GETIMPORT                        R5 K12 [game]
+       40 LOADK                            R7 K13 ["DebugEnableRobloxAvatarItemConfigurer"]
+       41 NAMECALL                         R5 R5 K18 ["GetFastFlag"]
+       43 CALL                             R5 2 1
+       44 JUMPIFNOT                        R5 ; [+1]
+       45 JUMPIF                           R4 ; [+1]
+       46 RETURN                           R0 0
+       47 GETIMPORT                        R5 K4 [require]
+       49 GETTABLEKS                       R6 R0 K19 ["Bin"]
+       51 GETTABLEKS                       R6 R6 K20 ["defineLuaFlags"]
+       53 CALL                             R5 1 0
+       54 GETIMPORT                        R5 K4 [require]
+       56 GETTABLEKS                       R6 R0 K9 ["src"]
+       58 GETTABLEKS                       R6 R6 K21 ["Constants"]
+       60 CALL                             R5 1 1
+       61 GETIMPORT                        R6 K4 [require]
+       63 GETTABLEKS                       R7 R0 K9 ["src"]
+       65 GETTABLEKS                       R7 R7 K22 ["Globals"]
+       67 CALL                             R6 1 1
+       68 GETIMPORT                        R7 K24 [plugin]
+       70 SETTABLEKS                       R7 R6 K23 ["plugin"]
+       72 GETTABLEKS                       R7 R6 K23 ["plugin"]
+       74 GETTABLEKS                       R9 R5 K25 ["TOOLBAR_NAME"]
+       76 NAMECALL                         R7 R7 K26 ["CreateToolbar"]
+       78 CALL                             R7 2 1
+       79 SETTABLEKS                       R7 R6 K27 ["toolbar"]
+       81 GETIMPORT                        R7 K4 [require]
+       83 GETTABLEKS                       R8 R0 K5 ["Packages"]
+       85 GETTABLEKS                       R8 R8 K28 ["Roact"]
+       87 CALL                             R7 1 1
+       88 GETIMPORT                        R8 K4 [require]
+       90 GETTABLEKS                       R9 R0 K5 ["Packages"]
+       92 GETTABLEKS                       R9 R9 K29 ["Rodux"]
+       94 CALL                             R8 1 1
+       95 GETIMPORT                        R9 K4 [require]
+       97 GETTABLEKS                       R10 R0 K5 ["Packages"]
+       99 GETTABLEKS                       R10 R10 K30 ["RoactRodux"]
+      101 CALL                             R9 1 1
+      102 GETIMPORT                        R10 K4 [require]
+      104 GETTABLEKS                       R11 R0 K9 ["src"]
+      106 GETTABLEKS                       R11 R11 K31 ["components"]
+      108 GETTABLEKS                       R11 R11 K8 ["AvatarImporter"]
+      110 CALL                             R10 1 1
+      111 GETIMPORT                        R11 K4 [require]
+      113 GETTABLEKS                       R12 R0 K9 ["src"]
+      115 GETTABLEKS                       R12 R12 K32 ["reducers"]
+      117 CALL                             R11 1 1
+      118 GETIMPORT                        R12 K4 [require]
+      120 GETTABLEKS                       R13 R0 K9 ["src"]
+      122 GETTABLEKS                       R13 R13 K33 ["actions"]
+      124 GETTABLEKS                       R13 R13 K34 ["ClosePlugin"]
+      126 CALL                             R12 1 1
+      127 GETIMPORT                        R13 K4 [require]
+      129 GETTABLEKS                       R14 R0 K9 ["src"]
+      131 GETTABLEKS                       R14 R14 K33 ["actions"]
+      133 GETTABLEKS                       R14 R14 K35 ["TogglePlugin"]
+      135 CALL                             R13 1 1
+      136 GETTABLEKS                       R14 R8 K36 ["Store"]
+      138 GETTABLEKS                       R14 R14 K37 ["new"]
+      140 MOVE                             R15 R11
+      141 LOADNIL                          R16
+      142 NEWTABLE                         R17 0 1
+      144 GETTABLEKS                       R18 R8 K38 ["thunkMiddleware"]
+      146 SETLIST                          R17 R18 1 [1]
+      148 CALL                             R14 3 1
+      149 GETTABLEKS                       R15 R6 K23 ["plugin"]
+      151 GETTABLEKS                       R17 R5 K39 ["NAME"]
+      153 DUPTABLE                         R18 K47 [{["Enabled"] = False, ["Title"], ["Name"], ["Modal"] = True, ["Size"]}]
+      154 GETTABLEKS                       R19 R5 K48 ["TITLE"]
+      156 SETTABLEKS                       R19 R18 K42 ["Title"]
+      158 GETTABLEKS                       R19 R5 K39 ["NAME"]
+      160 SETTABLEKS                       R19 R18 K43 ["Name"]
+      162 GETIMPORT                        R19 K50 [Vector2.new]
+      164 GETTABLEKS                       R20 R5 K51 ["BACKGROUND_WIDTH"]
+      166 GETTABLEKS                       R21 R5 K52 ["BACKGROUND_HEIGHT"]
+      168 CALL                             R19 2 1
+      169 SETTABLEKS                       R19 R18 K46 ["Size"]
+      171 NAMECALL                         R15 R15 K53 ["CreateQWidgetPluginGui"]
+      173 CALL                             R15 3 1
+      174 GETTABLEKS                       R16 R5 K39 ["NAME"]
+      176 SETTABLEKS                       R16 R15 K43 ["Name"]
+      178 DUPCLOSURE                       R18 K54 [PROTO_1]
+      179 CAPTURE                          VAL R14
+      180 CAPTURE                          VAL R12
+      181 NAMECALL                         R16 R15 K55 ["BindToClose"]
+      183 CALL                             R16 2 0
+      184 DUPCLOSURE                       R16 K56 [PROTO_2]
+      185 CAPTURE                          VAL R7
+      186 CAPTURE                          VAL R9
+      187 CAPTURE                          VAL R14
+      188 CAPTURE                          VAL R10
+      189 CAPTURE                          VAL R15
+      190 GETTABLEKS                       R17 R7 K57 ["mount"]
+      192 MOVE                             R18 R16
+      193 CALL                             R18 0 1
+      194 MOVE                             R19 R15
+      195 CALL                             R17 2 1
+      196 GETTABLEKS                       R18 R6 K27 ["toolbar"]
+      198 GETTABLEKS                       R20 R5 K58 ["BUTTON_NAME"]
+      200 GETTABLEKS                       R21 R5 K59 ["BUTTON_TOOLTIP"]
+      202 LOADK                            R22 K60 ["rbxlocaltheme://AvatarImporter"]
+      203 NAMECALL                         R18 R18 K61 ["CreateButton"]
+      205 CALL                             R18 4 1
+      206 GETTABLEKS                       R19 R18 K62 ["Click"]
+      208 DUPCLOSURE                       R21 K63 [PROTO_3]
+      209 CAPTURE                          VAL R14
+      210 CAPTURE                          VAL R13
+      211 NAMECALL                         R19 R19 K64 ["Connect"]
+      213 CALL                             R19 2 0
+      214 GETTABLEKS                       R19 R14 K65 ["changed"]
+      216 DUPCLOSURE                       R21 K66 [PROTO_4]
+      217 CAPTURE                          VAL R18
+      218 CAPTURE                          VAL R15
+      219 NAMECALL                         R19 R19 K67 ["connect"]
+      221 CALL                             R19 2 0
+      222 GETIMPORT                        R19 K69 [settings]
+      224 CALL                             R19 0 1
+      225 GETTABLEKS                       R19 R19 K70 ["Studio"]
+      227 GETTABLEKS                       R19 R19 K71 ["ThemeChanged"]
+      229 DUPCLOSURE                       R21 K72 [PROTO_5]
+      230 CAPTURE                          VAL R7
+      231 CAPTURE                          VAL R17
+      232 CAPTURE                          VAL R16
+      233 NAMECALL                         R19 R19 K64 ["Connect"]
+      235 CALL                             R19 2 0
+      236 LOADNIL                          R19
+      237 RETURN                           R19 1

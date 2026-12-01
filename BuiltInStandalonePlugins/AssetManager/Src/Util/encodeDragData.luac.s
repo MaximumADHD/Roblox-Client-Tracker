@@ -9,12 +9,12 @@ PROTO_0:
        10 FORGPREP                         R2
        11 GETTABLEKS                       R8 R0 K4 ["Types"]
        13 GETTABLE                         R7 R8 R5
-       14 DUPTABLE                         R10 K9 [{"AssetId", "VersionNumber", "Name", "AssetType"}]
+       14 DUPTABLE                         R10 K10 [{"AssetId", "VersionNumber", "Name", "AssetType", "IsPackage"}]
        15 SETTABLEKS                       R6 R10 K5 ["AssetId"]
-       17 GETTABLEKS                       R12 R0 K10 ["VersionNumbers"]
+       17 GETTABLEKS                       R12 R0 K11 ["VersionNumbers"]
        19 GETTABLE                         R11 R12 R5
        20 SETTABLEKS                       R11 R10 K6 ["VersionNumber"]
-       22 GETTABLEKS                       R12 R0 K11 ["Names"]
+       22 GETTABLEKS                       R12 R0 K12 ["Names"]
        24 GETTABLE                         R11 R12 R5
        25 SETTABLEKS                       R11 R10 K7 ["Name"]
        27 JUMPIFNOT                        R7 ; [+3]
@@ -22,17 +22,20 @@ PROTO_0:
        30 JUMP                             ; [+1]
        31 LOADNIL                          R11
        32 SETTABLEKS                       R11 R10 K8 ["AssetType"]
-       34 FASTCALL2                        TABLE_INSERT R1 R10 ; [+4]
-       36 MOVE                             R9 R1
-       37 GETIMPORT                        R8 K13 [table.insert]
-       39 CALL                             R8 2 0
-       40 FORGLOOP                         R2 2 ; [-30]
-       42 GETUPVAL                         R2 0
-       43 DUPTABLE                         R4 K15 [{"Items"}]
-       44 SETTABLEKS                       R1 R4 K14 ["Items"]
-       46 NAMECALL                         R2 R2 K16 ["JSONEncode"]
-       48 CALL                             R2 2 -1
-       49 RETURN                           R2 -1
+       34 GETTABLEKS                       R12 R0 K9 ["IsPackage"]
+       36 GETTABLE                         R11 R12 R5
+       37 SETTABLEKS                       R11 R10 K9 ["IsPackage"]
+       39 FASTCALL2                        TABLE_INSERT R1 R10 ; [+4]
+       41 MOVE                             R9 R1
+       42 GETIMPORT                        R8 K14 [table.insert]
+       44 CALL                             R8 2 0
+       45 FORGLOOP                         R2 2 ; [-35]
+       47 GETUPVAL                         R2 0
+       48 DUPTABLE                         R4 K16 [{"Items"}]
+       49 SETTABLEKS                       R1 R4 K15 ["Items"]
+       51 NAMECALL                         R2 R2 K17 ["JSONEncode"]
+       53 CALL                             R2 2 -1
+       54 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

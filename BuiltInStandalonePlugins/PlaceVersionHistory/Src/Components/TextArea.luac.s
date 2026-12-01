@@ -174,56 +174,46 @@ PROTO_5:
       187 SETTABLEKS                       R22 R21 K68 ["RichText"]
       189 LOADB                            R22 1
       190 SETTABLEKS                       R22 R21 K69 ["Interactable"]
-      192 GETUPVAL                         R23 6
-      193 JUMPIFNOT                        R23 ; [+2]
-      194 LOADNIL                          R22
-      195 JUMP                             ; [+2]
-      196 GETTABLEKS                       R22 R2 K70 ["Font"]
-      198 SETTABLEKS                       R22 R21 K70 ["Font"]
-      200 GETUPVAL                         R23 6
-      201 JUMPIFNOT                        R23 ; [+5]
-      202 GETUPVAL                         R22 7
-      203 GETTABLEKS                       R23 R2 K70 ["Font"]
-      205 CALL                             R22 1 1
-      206 JUMP                             ; [+1]
-      207 LOADNIL                          R22
-      208 SETTABLEKS                       R22 R21 K71 ["FontFace"]
-      210 GETTABLEKS                       R22 R2 K72 ["FontSize"]
-      212 SETTABLEKS                       R22 R21 K73 ["TextSize"]
-      214 GETTABLEKS                       R22 R2 K74 ["LineHeight"]
-      216 SETTABLEKS                       R22 R21 K74 ["LineHeight"]
-      218 GETTABLEKS                       R22 R3 K47 ["Color3"]
-      220 SETTABLEKS                       R22 R21 K75 ["TextColor3"]
-      222 LOADN                            R22 1
-      223 SETTABLEKS                       R22 R21 K34 ["BackgroundTransparency"]
-      225 LOADN                            R22 0
-      226 SETTABLEKS                       R22 R21 K36 ["BorderSizePixel"]
+      192 GETUPVAL                         R22 6
+      193 GETTABLEKS                       R23 R2 K70 ["Font"]
+      195 CALL                             R22 1 1
+      196 SETTABLEKS                       R22 R21 K71 ["FontFace"]
+      198 GETTABLEKS                       R22 R2 K72 ["FontSize"]
+      200 SETTABLEKS                       R22 R21 K73 ["TextSize"]
+      202 GETTABLEKS                       R22 R2 K74 ["LineHeight"]
+      204 SETTABLEKS                       R22 R21 K74 ["LineHeight"]
+      206 GETTABLEKS                       R22 R3 K47 ["Color3"]
+      208 SETTABLEKS                       R22 R21 K75 ["TextColor3"]
+      210 LOADN                            R22 1
+      211 SETTABLEKS                       R22 R21 K34 ["BackgroundTransparency"]
+      213 LOADN                            R22 0
+      214 SETTABLEKS                       R22 R21 K36 ["BorderSizePixel"]
+      216 GETUPVAL                         R22 1
+      217 GETTABLEKS                       R22 R22 K76 ["Change"]
+      219 GETTABLEKS                       R22 R22 K53 ["Text"]
+      221 SETTABLE                         R8 R21 R22
+      222 GETUPVAL                         R22 1
+      223 GETTABLEKS                       R22 R22 K77 ["Event"]
+      225 GETTABLEKS                       R22 R22 K78 ["Focused"]
+      227 SETTABLE                         R9 R21 R22
       228 GETUPVAL                         R22 1
-      229 GETTABLEKS                       R22 R22 K76 ["Change"]
-      231 GETTABLEKS                       R22 R22 K53 ["Text"]
-      233 SETTABLE                         R8 R21 R22
-      234 GETUPVAL                         R22 1
-      235 GETTABLEKS                       R22 R22 K77 ["Event"]
-      237 GETTABLEKS                       R22 R22 K78 ["Focused"]
-      239 SETTABLE                         R9 R21 R22
-      240 GETUPVAL                         R22 1
-      241 GETTABLEKS                       R22 R22 K77 ["Event"]
-      243 GETTABLEKS                       R22 R22 K79 ["FocusLost"]
-      245 SETTABLE                         R10 R21 R22
+      229 GETTABLEKS                       R22 R22 K77 ["Event"]
+      231 GETTABLEKS                       R22 R22 K79 ["FocusLost"]
+      233 SETTABLE                         R10 R21 R22
+      234 CALL                             R19 2 1
+      235 SETTABLEKS                       R19 R18 K48 ["TextBox"]
+      237 GETUPVAL                         R19 1
+      238 GETTABLEKS                       R19 R19 K14 ["createElement"]
+      240 LOADK                            R20 K49 ["UIFlexItem"]
+      241 DUPTABLE                         R21 K81 [{"FlexMode"}]
+      242 GETIMPORT                        R22 K84 [Enum.UIFlexMode.Fill]
+      244 SETTABLEKS                       R22 R21 K80 ["FlexMode"]
       246 CALL                             R19 2 1
-      247 SETTABLEKS                       R19 R18 K48 ["TextBox"]
-      249 GETUPVAL                         R19 1
-      250 GETTABLEKS                       R19 R19 K14 ["createElement"]
-      252 LOADK                            R20 K49 ["UIFlexItem"]
-      253 DUPTABLE                         R21 K81 [{"FlexMode"}]
-      254 GETIMPORT                        R22 K84 [Enum.UIFlexMode.Fill]
-      256 SETTABLEKS                       R22 R21 K80 ["FlexMode"]
-      258 CALL                             R19 2 1
-      259 SETTABLEKS                       R19 R18 K49 ["UIFlexItem"]
-      261 CALL                             R15 3 1
-      262 SETTABLEKS                       R15 R14 K26 ["ScrollingFrame"]
-      264 CALL                             R11 3 -1
-      265 RETURN                           R11 -1
+      247 SETTABLEKS                       R19 R18 K49 ["UIFlexItem"]
+      249 CALL                             R15 3 1
+      250 SETTABLEKS                       R15 R14 K26 ["ScrollingFrame"]
+      252 CALL                             R11 3 -1
+      253 RETURN                           R11 -1
 
 PROTO_6:
         0 GETUPVAL                         R1 0
@@ -320,49 +310,45 @@ MAIN:
        25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
        27 CALL                             R3 1 1
        28 GETTABLEKS                       R4 R3 K10 ["Utility"]
-       30 GETTABLEKS                       R4 R4 K11 ["Flags"]
-       32 GETTABLEKS                       R4 R4 K12 ["FoundationStudioFontFaceMigration"]
-       34 GETTABLEKS                       R5 R3 K10 ["Utility"]
-       36 GETTABLEKS                       R5 R5 K13 ["normalizeFontFace"]
-       38 GETTABLEKS                       R6 R2 K14 ["createNextOrder"]
-       40 GETIMPORT                        R7 K17 [UDim2.new]
-       42 LOADN                            R8 1
-       43 LOADN                            R9 0
-       44 LOADN                            R10 0
-       45 LOADN                            R11 0
-       46 CALL                             R7 4 1
-       47 GETIMPORT                        R8 K17 [UDim2.new]
-       49 LOADN                            R9 1
-       50 LOADN                            R10 0
-       51 LOADN                            R11 1
-       52 LOADN                            R12 0
-       53 CALL                             R8 4 1
-       54 GETIMPORT                        R9 K17 [UDim2.new]
-       56 LOADN                            R10 1
-       57 LOADN                            R11 0
-       58 LOADN                            R12 0
-       59 LOADN                            R13 17
-       60 CALL                             R9 4 1
-       61 GETIMPORT                        R10 K17 [UDim2.new]
-       63 LOADN                            R11 1
-       64 LOADN                            R12 0
-       65 LOADN                            R13 0
-       66 LOADN                            R14 0
-       67 CALL                             R10 4 1
-       68 DUPCLOSURE                       R11 K18 [PROTO_0]
-       69 DUPCLOSURE                       R12 K19 [PROTO_1]
-       70 DUPCLOSURE                       R13 K20 [PROTO_5]
-       71 CAPTURE                          VAL R3
-       72 CAPTURE                          VAL R1
-       73 CAPTURE                          VAL R7
-       74 CAPTURE                          VAL R10
-       75 CAPTURE                          VAL R9
-       76 CAPTURE                          VAL R8
-       77 CAPTURE                          VAL R4
-       78 CAPTURE                          VAL R5
-       79 DUPCLOSURE                       R14 K21 [PROTO_6]
-       80 CAPTURE                          VAL R6
-       81 CAPTURE                          VAL R1
-       82 CAPTURE                          VAL R3
-       83 CAPTURE                          VAL R13
-       84 RETURN                           R14 1
+       30 GETTABLEKS                       R4 R4 K11 ["normalizeFontFace"]
+       32 GETTABLEKS                       R5 R2 K12 ["createNextOrder"]
+       34 GETIMPORT                        R6 K15 [UDim2.new]
+       36 LOADN                            R7 1
+       37 LOADN                            R8 0
+       38 LOADN                            R9 0
+       39 LOADN                            R10 0
+       40 CALL                             R6 4 1
+       41 GETIMPORT                        R7 K15 [UDim2.new]
+       43 LOADN                            R8 1
+       44 LOADN                            R9 0
+       45 LOADN                            R10 1
+       46 LOADN                            R11 0
+       47 CALL                             R7 4 1
+       48 GETIMPORT                        R8 K15 [UDim2.new]
+       50 LOADN                            R9 1
+       51 LOADN                            R10 0
+       52 LOADN                            R11 0
+       53 LOADN                            R12 17
+       54 CALL                             R8 4 1
+       55 GETIMPORT                        R9 K15 [UDim2.new]
+       57 LOADN                            R10 1
+       58 LOADN                            R11 0
+       59 LOADN                            R12 0
+       60 LOADN                            R13 0
+       61 CALL                             R9 4 1
+       62 DUPCLOSURE                       R10 K16 [PROTO_0]
+       63 DUPCLOSURE                       R11 K17 [PROTO_1]
+       64 DUPCLOSURE                       R12 K18 [PROTO_5]
+       65 CAPTURE                          VAL R3
+       66 CAPTURE                          VAL R1
+       67 CAPTURE                          VAL R6
+       68 CAPTURE                          VAL R9
+       69 CAPTURE                          VAL R8
+       70 CAPTURE                          VAL R7
+       71 CAPTURE                          VAL R4
+       72 DUPCLOSURE                       R13 K19 [PROTO_6]
+       73 CAPTURE                          VAL R5
+       74 CAPTURE                          VAL R1
+       75 CAPTURE                          VAL R3
+       76 CAPTURE                          VAL R12
+       77 RETURN                           R13 1

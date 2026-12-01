@@ -172,113 +172,129 @@ MAIN:
       238 GETIMPORT                        R22 K1 [plugin]
       240 MOVE                             R23 R18
       241 CALL                             R20 3 0
-      242 GETTABLEKS                       R19 R12 K70 ["FFlagDebugAssistantEval"]
-      244 JUMPIFNOT                        R19 ; [+105]
-      245 GETIMPORT                        R19 K8 [require]
-      247 GETTABLEKS                       R20 R0 K11 ["Src"]
-      249 GETTABLEKS                       R20 R20 K71 ["EvalDriver"]
-      251 GETTABLEKS                       R20 R20 K72 ["EvalUtils"]
-      253 CALL                             R19 1 1
-      254 GETTABLEKS                       R20 R19 K60 ["init"]
-      256 GETIMPORT                        R21 K1 [plugin]
-      258 CALL                             R20 1 0
-      259 GETTABLEKS                       R20 R13 K61 ["Types"]
-      261 GETTABLEKS                       R20 R20 K68 ["Server"]
-      263 JUMPIFNOTEQ                      R14 R20 ; [+30]
-      265 GETIMPORT                        R20 K8 [require]
-      267 GETTABLEKS                       R21 R0 K11 ["Src"]
-      269 GETTABLEKS                       R21 R21 K71 ["EvalDriver"]
-      271 GETTABLEKS                       R21 R21 K73 ["EvalDriverPlaySoloServerDM"]
-      273 CALL                             R20 1 1
-      274 GETIMPORT                        R21 K8 [require]
-      276 GETTABLEKS                       R22 R0 K11 ["Src"]
-      278 GETTABLEKS                       R22 R22 K71 ["EvalDriver"]
-      280 GETTABLEKS                       R22 R22 K74 ["EvalDriverMultiPlayers"]
-      282 CALL                             R21 1 1
-      283 GETTABLEKS                       R22 R20 K60 ["init"]
-      285 GETIMPORT                        R23 K1 [plugin]
-      287 MOVE                             R24 R18
-      288 CALL                             R22 2 0
-      289 GETTABLEKS                       R22 R21 K60 ["init"]
-      291 GETIMPORT                        R23 K1 [plugin]
-      293 CALL                             R22 1 0
-      294 GETTABLEKS                       R20 R13 K61 ["Types"]
-      296 GETTABLEKS                       R20 R20 K62 ["Client"]
-      298 JUMPIFNOTEQ                      R14 R20 ; [+30]
-      300 GETIMPORT                        R20 K8 [require]
-      302 GETTABLEKS                       R21 R0 K11 ["Src"]
-      304 GETTABLEKS                       R21 R21 K71 ["EvalDriver"]
-      306 GETTABLEKS                       R21 R21 K75 ["EvalDriverPlaySoloClientDM"]
-      308 CALL                             R20 1 1
-      309 GETIMPORT                        R21 K8 [require]
-      311 GETTABLEKS                       R22 R0 K11 ["Src"]
-      313 GETTABLEKS                       R22 R22 K71 ["EvalDriver"]
-      315 GETTABLEKS                       R22 R22 K74 ["EvalDriverMultiPlayers"]
-      317 CALL                             R21 1 1
-      318 GETTABLEKS                       R22 R20 K60 ["init"]
-      320 GETIMPORT                        R23 K1 [plugin]
-      322 MOVE                             R24 R18
-      323 CALL                             R22 2 0
-      324 GETTABLEKS                       R22 R21 K60 ["init"]
-      326 GETIMPORT                        R23 K1 [plugin]
-      328 CALL                             R22 1 0
-      329 GETTABLEKS                       R20 R13 K61 ["Types"]
-      331 GETTABLEKS                       R20 R20 K76 ["Edit"]
-      333 JUMPIFNOTEQ                      R14 R20 ; [+16]
-      335 GETIMPORT                        R20 K8 [require]
-      337 GETTABLEKS                       R21 R0 K11 ["Src"]
-      339 GETTABLEKS                       R21 R21 K71 ["EvalDriver"]
-      341 GETTABLEKS                       R21 R21 K77 ["EvalDriverEditDM"]
-      343 CALL                             R20 1 1
-      344 GETTABLEKS                       R21 R20 K60 ["init"]
-      346 GETIMPORT                        R22 K1 [plugin]
-      348 MOVE                             R23 R18
-      349 CALL                             R21 2 0
-      350 GETIMPORT                        R19 K8 [require]
-      352 GETTABLEKS                       R20 R0 K11 ["Src"]
-      354 GETTABLEKS                       R20 R20 K78 ["toolInit"]
-      356 CALL                             R19 1 1
-      357 MOVE                             R20 R19
-      358 GETIMPORT                        R21 K1 [plugin]
-      360 MOVE                             R22 R18
-      361 MOVE                             R23 R8
-      362 CALL                             R20 3 1
-      363 GETTABLEKS                       R21 R12 K64 ["FFlagAssistantMultiPlayerAgents"]
-      365 JUMPIFNOT                        R21 ; [+32]
-      366 GETTABLEKS                       R21 R13 K61 ["Types"]
-      368 GETTABLEKS                       R21 R21 K76 ["Edit"]
-      370 JUMPIFNOTEQ                      R14 R21 ; [+27]
-      372 GETIMPORT                        R21 K8 [require]
-      374 GETTABLEKS                       R22 R0 K11 ["Src"]
-      376 GETTABLEKS                       R22 R22 K71 ["EvalDriver"]
-      378 GETTABLEKS                       R22 R22 K72 ["EvalUtils"]
-      380 CALL                             R21 1 1
-      381 GETTABLEKS                       R22 R21 K60 ["init"]
-      383 GETIMPORT                        R23 K1 [plugin]
-      385 CALL                             R22 1 0
-      386 GETTABLEKS                       R22 R15 K60 ["init"]
-      388 CALL                             R22 0 0
-      389 GETIMPORT                        R22 K1 [plugin]
-      391 GETTABLEKS                       R22 R22 K65 ["Unloading"]
-      393 DUPCLOSURE                       R24 K79 [PROTO_1]
-      394 CAPTURE                          VAL R15
-      395 NAMECALL                         R22 R22 K67 ["Connect"]
-      397 CALL                             R22 2 0
-      398 JUMPIFNOT                        R8 ; [+25]
-      399 GETIMPORT                        R21 K8 [require]
-      401 GETTABLEKS                       R22 R0 K16 ["Bin"]
-      403 GETTABLEKS                       R22 R22 K17 ["Common"]
-      405 GETTABLEKS                       R22 R22 K80 ["setup"]
-      407 CALL                             R21 1 1
-      408 GETIMPORT                        R22 K8 [require]
-      410 GETTABLEKS                       R23 R0 K16 ["Bin"]
-      412 GETTABLEKS                       R23 R23 K17 ["Common"]
-      414 GETTABLEKS                       R23 R23 K81 ["setupMain"]
-      416 CALL                             R22 1 1
-      417 MOVE                             R23 R21
-      418 GETIMPORT                        R24 K1 [plugin]
-      420 DUPCLOSURE                       R25 K82 [PROTO_2]
-      421 CAPTURE                          VAL R22
-      422 CAPTURE                          VAL R20
-      423 CALL                             R23 2 0
-      424 RETURN                           R0 0
+      242 GETTABLEKS                       R19 R13 K61 ["Types"]
+      244 GETTABLEKS                       R19 R19 K70 ["Edit"]
+      246 JUMPIFNOTEQ                      R14 R19 ; [+19]
+      248 GETTABLEKS                       R19 R12 K71 ["FFlagMCPReportServerMemory"]
+      250 JUMPIFNOT                        R19 ; [+15]
+      251 GETIMPORT                        R19 K8 [require]
+      253 GETTABLEKS                       R20 R0 K11 ["Src"]
+      255 GETTABLEKS                       R20 R20 K34 ["Util"]
+      257 GETTABLEKS                       R20 R20 K72 ["StudioPerformance"]
+      259 CALL                             R19 1 1
+      260 GETTABLEKS                       R20 R19 K60 ["init"]
+      262 GETIMPORT                        R21 K1 [plugin]
+      264 MOVE                             R22 R18
+      265 CALL                             R20 2 0
+      266 GETTABLEKS                       R19 R12 K73 ["FFlagDebugAssistantEval"]
+      268 JUMPIFNOT                        R19 ; [+105]
+      269 GETIMPORT                        R19 K8 [require]
+      271 GETTABLEKS                       R20 R0 K11 ["Src"]
+      273 GETTABLEKS                       R20 R20 K74 ["EvalDriver"]
+      275 GETTABLEKS                       R20 R20 K75 ["EvalUtils"]
+      277 CALL                             R19 1 1
+      278 GETTABLEKS                       R20 R19 K60 ["init"]
+      280 GETIMPORT                        R21 K1 [plugin]
+      282 CALL                             R20 1 0
+      283 GETTABLEKS                       R20 R13 K61 ["Types"]
+      285 GETTABLEKS                       R20 R20 K68 ["Server"]
+      287 JUMPIFNOTEQ                      R14 R20 ; [+30]
+      289 GETIMPORT                        R20 K8 [require]
+      291 GETTABLEKS                       R21 R0 K11 ["Src"]
+      293 GETTABLEKS                       R21 R21 K74 ["EvalDriver"]
+      295 GETTABLEKS                       R21 R21 K76 ["EvalDriverPlaySoloServerDM"]
+      297 CALL                             R20 1 1
+      298 GETIMPORT                        R21 K8 [require]
+      300 GETTABLEKS                       R22 R0 K11 ["Src"]
+      302 GETTABLEKS                       R22 R22 K74 ["EvalDriver"]
+      304 GETTABLEKS                       R22 R22 K77 ["EvalDriverMultiPlayers"]
+      306 CALL                             R21 1 1
+      307 GETTABLEKS                       R22 R20 K60 ["init"]
+      309 GETIMPORT                        R23 K1 [plugin]
+      311 MOVE                             R24 R18
+      312 CALL                             R22 2 0
+      313 GETTABLEKS                       R22 R21 K60 ["init"]
+      315 GETIMPORT                        R23 K1 [plugin]
+      317 CALL                             R22 1 0
+      318 GETTABLEKS                       R20 R13 K61 ["Types"]
+      320 GETTABLEKS                       R20 R20 K62 ["Client"]
+      322 JUMPIFNOTEQ                      R14 R20 ; [+30]
+      324 GETIMPORT                        R20 K8 [require]
+      326 GETTABLEKS                       R21 R0 K11 ["Src"]
+      328 GETTABLEKS                       R21 R21 K74 ["EvalDriver"]
+      330 GETTABLEKS                       R21 R21 K78 ["EvalDriverPlaySoloClientDM"]
+      332 CALL                             R20 1 1
+      333 GETIMPORT                        R21 K8 [require]
+      335 GETTABLEKS                       R22 R0 K11 ["Src"]
+      337 GETTABLEKS                       R22 R22 K74 ["EvalDriver"]
+      339 GETTABLEKS                       R22 R22 K77 ["EvalDriverMultiPlayers"]
+      341 CALL                             R21 1 1
+      342 GETTABLEKS                       R22 R20 K60 ["init"]
+      344 GETIMPORT                        R23 K1 [plugin]
+      346 MOVE                             R24 R18
+      347 CALL                             R22 2 0
+      348 GETTABLEKS                       R22 R21 K60 ["init"]
+      350 GETIMPORT                        R23 K1 [plugin]
+      352 CALL                             R22 1 0
+      353 GETTABLEKS                       R20 R13 K61 ["Types"]
+      355 GETTABLEKS                       R20 R20 K70 ["Edit"]
+      357 JUMPIFNOTEQ                      R14 R20 ; [+16]
+      359 GETIMPORT                        R20 K8 [require]
+      361 GETTABLEKS                       R21 R0 K11 ["Src"]
+      363 GETTABLEKS                       R21 R21 K74 ["EvalDriver"]
+      365 GETTABLEKS                       R21 R21 K79 ["EvalDriverEditDM"]
+      367 CALL                             R20 1 1
+      368 GETTABLEKS                       R21 R20 K60 ["init"]
+      370 GETIMPORT                        R22 K1 [plugin]
+      372 MOVE                             R23 R18
+      373 CALL                             R21 2 0
+      374 GETIMPORT                        R19 K8 [require]
+      376 GETTABLEKS                       R20 R0 K11 ["Src"]
+      378 GETTABLEKS                       R20 R20 K80 ["toolInit"]
+      380 CALL                             R19 1 1
+      381 MOVE                             R20 R19
+      382 GETIMPORT                        R21 K1 [plugin]
+      384 MOVE                             R22 R18
+      385 MOVE                             R23 R8
+      386 CALL                             R20 3 1
+      387 GETTABLEKS                       R21 R12 K64 ["FFlagAssistantMultiPlayerAgents"]
+      389 JUMPIFNOT                        R21 ; [+32]
+      390 GETTABLEKS                       R21 R13 K61 ["Types"]
+      392 GETTABLEKS                       R21 R21 K70 ["Edit"]
+      394 JUMPIFNOTEQ                      R14 R21 ; [+27]
+      396 GETIMPORT                        R21 K8 [require]
+      398 GETTABLEKS                       R22 R0 K11 ["Src"]
+      400 GETTABLEKS                       R22 R22 K74 ["EvalDriver"]
+      402 GETTABLEKS                       R22 R22 K75 ["EvalUtils"]
+      404 CALL                             R21 1 1
+      405 GETTABLEKS                       R22 R21 K60 ["init"]
+      407 GETIMPORT                        R23 K1 [plugin]
+      409 CALL                             R22 1 0
+      410 GETTABLEKS                       R22 R15 K60 ["init"]
+      412 CALL                             R22 0 0
+      413 GETIMPORT                        R22 K1 [plugin]
+      415 GETTABLEKS                       R22 R22 K65 ["Unloading"]
+      417 DUPCLOSURE                       R24 K81 [PROTO_1]
+      418 CAPTURE                          VAL R15
+      419 NAMECALL                         R22 R22 K67 ["Connect"]
+      421 CALL                             R22 2 0
+      422 JUMPIFNOT                        R8 ; [+28]
+      423 GETTABLEKS                       R21 R12 K82 ["FFlagEnableBuildPlugin"]
+      425 JUMPIF                           R21 ; [+25]
+      426 GETIMPORT                        R21 K8 [require]
+      428 GETTABLEKS                       R22 R0 K16 ["Bin"]
+      430 GETTABLEKS                       R22 R22 K17 ["Common"]
+      432 GETTABLEKS                       R22 R22 K83 ["setup"]
+      434 CALL                             R21 1 1
+      435 GETIMPORT                        R22 K8 [require]
+      437 GETTABLEKS                       R23 R0 K16 ["Bin"]
+      439 GETTABLEKS                       R23 R23 K17 ["Common"]
+      441 GETTABLEKS                       R23 R23 K84 ["setupMain"]
+      443 CALL                             R22 1 1
+      444 MOVE                             R23 R21
+      445 GETIMPORT                        R24 K1 [plugin]
+      447 DUPCLOSURE                       R25 K85 [PROTO_2]
+      448 CAPTURE                          VAL R22
+      449 CAPTURE                          VAL R20
+      450 CALL                             R23 2 0
+      451 RETURN                           R0 0

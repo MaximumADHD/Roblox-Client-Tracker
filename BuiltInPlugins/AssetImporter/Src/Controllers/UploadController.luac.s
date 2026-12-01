@@ -679,7 +679,7 @@ PROTO_18:
        16 LOADNIL                          R3
        17 SETTABLE                         R3 R1 R2
        18 GETTABLEKS                       R1 R0 K5 ["Succeeded"]
-       20 JUMPIFNOT                        R1 ; [+93]
+       20 JUMPIFNOT                        R1 ; [+97]
        21 GETTABLEKS                       R2 R0 K6 ["AssetIds"]
        23 FASTCALL2K                       ASSERT R2 K7 ; [+4]
        25 LOADK                            R3 K7 ["Successful scene import result must return assetIds"]
@@ -694,114 +694,117 @@ PROTO_18:
        38 GETUPVAL                         R4 3
        39 MOVE                             R5 R0
        40 MOVE                             R6 R1
-       41 CALL                             R4 2 -1
-       42 NAMECALL                         R2 R2 K11 ["dispatch"]
-       44 CALL                             R2 -1 0
-       45 GETUPVAL                         R2 4
-       46 GETTABLEKS                       R3 R0 K6 ["AssetIds"]
-       48 CALL                             R2 1 0
-       49 GETUPVAL                         R2 1
-       50 GETTABLEKS                       R2 R2 K12 ["_telemetry"]
-       52 GETUPVAL                         R4 2
-       53 GETTABLEKS                       R4 R4 K13 ["fileType"]
-       55 LOADNIL                          R5
-       56 GETUPVAL                         R6 2
-       57 GETTABLEKS                       R6 R6 K4 ["filepath"]
-       59 NAMECALL                         R2 R2 K14 ["logImportSucceeded"]
-       61 CALL                             R2 4 0
-       62 GETUPVAL                         R2 5
-       63 CALL                             R2 0 1
-       64 JUMPIFNOT                        R2 ; [+15]
-       65 GETUPVAL                         R3 6
-       66 LENGTH                           R2 R3
-       67 LOADN                            R3 0
-       68 JUMPIFNOTLT                      R3 R2 ; [+11]
-       70 GETTABLEKS                       R2 R0 K15 ["Instance"]
-       72 JUMPIFNOT                        R2 ; [+7]
-       73 GETUPVAL                         R2 7
-       74 GETTABLEKS                       R2 R2 K16 ["saveToAnimSaves"]
-       76 GETTABLEKS                       R3 R0 K15 ["Instance"]
-       78 GETUPVAL                         R4 6
-       79 CALL                             R2 2 0
-       80 GETUPVAL                         R3 0
-       81 CALL                             R3 0 1
-       82 JUMPIFNOT                        R3 ; [+7]
-       83 GETTABLEKS                       R3 R0 K15 ["Instance"]
-       85 JUMPIFNOTEQKNIL                  R3 ; [+2]
-       87 LOADB                            R2 0 +1
-       88 LOADB                            R2 1
-       89 JUMP                             ; [+1]
-       90 LOADB                            R2 1
-       91 GETUPVAL                         R3 8
-       92 CALL                             R3 0 1
-       93 JUMPIFNOT                        R3 ; [+8]
-       94 JUMPIFNOT                        R2 ; [+7]
-       95 GETUPVAL                         R3 1
-       96 GETUPVAL                         R5 2
-       97 GETTABLEKS                       R6 R0 K15 ["Instance"]
-       99 NAMECALL                         R3 R3 K17 ["fireImportSuccessPluginEvent"]
-      101 CALL                             R3 3 0
-      102 GETUPVAL                         R3 9
-      103 JUMPIFNOT                        R3 ; [+61]
-      104 GETUPVAL                         R3 1
-      105 GETUPVAL                         R5 2
-      106 GETTABLEKS                       R5 R5 K4 ["filepath"]
-      108 LOADB                            R6 1
-      109 LOADK                            R7 K18 ["VersionImportSuccess"]
-      110 NAMECALL                         R3 R3 K19 ["notifyVersionImport"]
-      112 CALL                             R3 4 0
-      113 JUMP                             ; [+51]
-      114 GETTABLEKS                       R1 R0 K5 ["Succeeded"]
-      116 JUMPIF                           R1 ; [+48]
-      117 GETTABLEKS                       R2 R0 K20 ["ErrorMessages"]
-      119 FASTCALL2K                       ASSERT R2 K21 ; [+4]
-      121 LOADK                            R3 K21 ["Scene import lists no reasons for failure"]
-      122 GETIMPORT                        R1 K2 [assert]
-      124 CALL                             R1 2 0
-      125 GETTABLEKS                       R1 R0 K20 ["ErrorMessages"]
-      127 LOADNIL                          R2
-      128 LOADNIL                          R3
-      129 FORGPREP                         R1
-      130 GETTABLEKS                       R6 R0 K20 ["ErrorMessages"]
-      132 GETUPVAL                         R7 10
-      133 MOVE                             R8 R5
-      134 GETUPVAL                         R9 1
-      135 GETTABLEKS                       R9 R9 K22 ["_localization"]
-      137 CALL                             R7 2 1
-      138 SETTABLE                         R7 R6 R4
-      139 FORGLOOP                         R1 2 ; [-10]
-      141 GETUPVAL                         R1 1
-      142 GETTABLEKS                       R1 R1 K12 ["_telemetry"]
-      144 GETUPVAL                         R3 2
-      145 GETTABLEKS                       R3 R3 K13 ["fileType"]
-      147 LOADNIL                          R4
-      148 GETUPVAL                         R5 2
-      149 GETTABLEKS                       R5 R5 K4 ["filepath"]
-      151 NAMECALL                         R1 R1 K23 ["logImportFailed"]
-      153 CALL                             R1 4 0
-      154 GETUPVAL                         R1 9
-      155 JUMPIFNOT                        R1 ; [+9]
-      156 GETUPVAL                         R1 1
-      157 GETUPVAL                         R3 2
-      158 GETTABLEKS                       R3 R3 K4 ["filepath"]
-      160 LOADB                            R4 0
-      161 LOADK                            R5 K24 ["VersionImportError"]
-      162 NAMECALL                         R1 R1 K19 ["notifyVersionImport"]
-      164 CALL                             R1 4 0
-      165 GETUPVAL                         R1 1
-      166 GETTABLEKS                       R1 R1 K10 ["_store"]
-      168 GETUPVAL                         R3 11
-      169 GETUPVAL                         R4 2
-      170 DUPTABLE                         R5 K29 [{["uploadResults"], ["state"], ["enabled"] = False}]
-      171 SETTABLEKS                       R0 R5 K25 ["uploadResults"]
-      173 GETUPVAL                         R6 12
-      174 GETTABLEKS                       R6 R6 K30 ["SessionState"]
-      176 GETTABLEKS                       R6 R6 K31 ["Imported"]
-      178 SETTABLEKS                       R6 R5 K26 ["state"]
-      180 CALL                             R3 2 -1
-      181 NAMECALL                         R1 R1 K11 ["dispatch"]
-      183 CALL                             R1 -1 0
-      184 RETURN                           R0 0
+       41 LOADNIL                          R7
+       42 GETUPVAL                         R8 1
+       43 GETTABLEKS                       R8 R8 K11 ["_plugin"]
+       45 CALL                             R4 4 -1
+       46 NAMECALL                         R2 R2 K12 ["dispatch"]
+       48 CALL                             R2 -1 0
+       49 GETUPVAL                         R2 4
+       50 GETTABLEKS                       R3 R0 K6 ["AssetIds"]
+       52 CALL                             R2 1 0
+       53 GETUPVAL                         R2 1
+       54 GETTABLEKS                       R2 R2 K13 ["_telemetry"]
+       56 GETUPVAL                         R4 2
+       57 GETTABLEKS                       R4 R4 K14 ["fileType"]
+       59 LOADNIL                          R5
+       60 GETUPVAL                         R6 2
+       61 GETTABLEKS                       R6 R6 K4 ["filepath"]
+       63 NAMECALL                         R2 R2 K15 ["logImportSucceeded"]
+       65 CALL                             R2 4 0
+       66 GETUPVAL                         R2 5
+       67 CALL                             R2 0 1
+       68 JUMPIFNOT                        R2 ; [+15]
+       69 GETUPVAL                         R3 6
+       70 LENGTH                           R2 R3
+       71 LOADN                            R3 0
+       72 JUMPIFNOTLT                      R3 R2 ; [+11]
+       74 GETTABLEKS                       R2 R0 K16 ["Instance"]
+       76 JUMPIFNOT                        R2 ; [+7]
+       77 GETUPVAL                         R2 7
+       78 GETTABLEKS                       R2 R2 K17 ["saveToAnimSaves"]
+       80 GETTABLEKS                       R3 R0 K16 ["Instance"]
+       82 GETUPVAL                         R4 6
+       83 CALL                             R2 2 0
+       84 GETUPVAL                         R3 0
+       85 CALL                             R3 0 1
+       86 JUMPIFNOT                        R3 ; [+7]
+       87 GETTABLEKS                       R3 R0 K16 ["Instance"]
+       89 JUMPIFNOTEQKNIL                  R3 ; [+2]
+       91 LOADB                            R2 0 +1
+       92 LOADB                            R2 1
+       93 JUMP                             ; [+1]
+       94 LOADB                            R2 1
+       95 GETUPVAL                         R3 8
+       96 CALL                             R3 0 1
+       97 JUMPIFNOT                        R3 ; [+8]
+       98 JUMPIFNOT                        R2 ; [+7]
+       99 GETUPVAL                         R3 1
+      100 GETUPVAL                         R5 2
+      101 GETTABLEKS                       R6 R0 K16 ["Instance"]
+      103 NAMECALL                         R3 R3 K18 ["fireImportSuccessPluginEvent"]
+      105 CALL                             R3 3 0
+      106 GETUPVAL                         R3 9
+      107 JUMPIFNOT                        R3 ; [+61]
+      108 GETUPVAL                         R3 1
+      109 GETUPVAL                         R5 2
+      110 GETTABLEKS                       R5 R5 K4 ["filepath"]
+      112 LOADB                            R6 1
+      113 LOADK                            R7 K19 ["VersionImportSuccess"]
+      114 NAMECALL                         R3 R3 K20 ["notifyVersionImport"]
+      116 CALL                             R3 4 0
+      117 JUMP                             ; [+51]
+      118 GETTABLEKS                       R1 R0 K5 ["Succeeded"]
+      120 JUMPIF                           R1 ; [+48]
+      121 GETTABLEKS                       R2 R0 K21 ["ErrorMessages"]
+      123 FASTCALL2K                       ASSERT R2 K22 ; [+4]
+      125 LOADK                            R3 K22 ["Scene import lists no reasons for failure"]
+      126 GETIMPORT                        R1 K2 [assert]
+      128 CALL                             R1 2 0
+      129 GETTABLEKS                       R1 R0 K21 ["ErrorMessages"]
+      131 LOADNIL                          R2
+      132 LOADNIL                          R3
+      133 FORGPREP                         R1
+      134 GETTABLEKS                       R6 R0 K21 ["ErrorMessages"]
+      136 GETUPVAL                         R7 10
+      137 MOVE                             R8 R5
+      138 GETUPVAL                         R9 1
+      139 GETTABLEKS                       R9 R9 K23 ["_localization"]
+      141 CALL                             R7 2 1
+      142 SETTABLE                         R7 R6 R4
+      143 FORGLOOP                         R1 2 ; [-10]
+      145 GETUPVAL                         R1 1
+      146 GETTABLEKS                       R1 R1 K13 ["_telemetry"]
+      148 GETUPVAL                         R3 2
+      149 GETTABLEKS                       R3 R3 K14 ["fileType"]
+      151 LOADNIL                          R4
+      152 GETUPVAL                         R5 2
+      153 GETTABLEKS                       R5 R5 K4 ["filepath"]
+      155 NAMECALL                         R1 R1 K24 ["logImportFailed"]
+      157 CALL                             R1 4 0
+      158 GETUPVAL                         R1 9
+      159 JUMPIFNOT                        R1 ; [+9]
+      160 GETUPVAL                         R1 1
+      161 GETUPVAL                         R3 2
+      162 GETTABLEKS                       R3 R3 K4 ["filepath"]
+      164 LOADB                            R4 0
+      165 LOADK                            R5 K25 ["VersionImportError"]
+      166 NAMECALL                         R1 R1 K20 ["notifyVersionImport"]
+      168 CALL                             R1 4 0
+      169 GETUPVAL                         R1 1
+      170 GETTABLEKS                       R1 R1 K10 ["_store"]
+      172 GETUPVAL                         R3 11
+      173 GETUPVAL                         R4 2
+      174 DUPTABLE                         R5 K30 [{["uploadResults"], ["state"], ["enabled"] = False}]
+      175 SETTABLEKS                       R0 R5 K26 ["uploadResults"]
+      177 GETUPVAL                         R6 12
+      178 GETTABLEKS                       R6 R6 K31 ["SessionState"]
+      180 GETTABLEKS                       R6 R6 K32 ["Imported"]
+      182 SETTABLEKS                       R6 R5 K27 ["state"]
+      184 CALL                             R3 2 -1
+      185 NAMECALL                         R1 R1 K12 ["dispatch"]
+      187 CALL                             R1 -1 0
+      188 RETURN                           R0 0
 
 PROTO_19:
         0 GETUPVAL                         R1 0

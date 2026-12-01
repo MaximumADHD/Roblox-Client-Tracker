@@ -195,12 +195,38 @@ PROTO_11:
        59 GETTABLEKS                       R3 R3 K13 ["changeEmulatedDevice"]
        61 MOVE                             R4 R1
        62 CALL                             R3 1 0
-       63 GETUPVAL                         R3 3
-       64 DUPTABLE                         R5 K17 [{["uiDmLoaded"] = True, ["isTVMode"]}]
-       65 SETTABLEKS                       R2 R5 K16 ["isTVMode"]
-       67 NAMECALL                         R3 R3 K18 ["setState"]
-       69 CALL                             R3 2 0
-       70 RETURN                           R0 0
+       63 GETUPVAL                         R3 1
+       64 GETTABLEKS                       R3 R3 K14 ["getFFlagStandaloneLazyLoad"]
+       66 CALL                             R3 0 1
+       67 JUMPIFNOT                        R3 ; [+26]
+       68 MOVE                             R3 R2
+       69 JUMPIF                           R3 ; [+9]
+       70 GETUPVAL                         R4 3
+       71 GETTABLEKS                       R4 R4 K15 ["adoptedFromPreinit"]
+       73 JUMPIFNOT                        R4 ; [+4]
+       74 GETUPVAL                         R3 3
+       75 GETTABLEKS                       R3 R3 K16 ["isTVModeNow"]
+       77 JUMPIF                           R3 ; [+1]
+       78 LOADB                            R3 0
+       79 GETUPVAL                         R4 3
+       80 SETTABLEKS                       R3 R4 K16 ["isTVModeNow"]
+       82 GETUPVAL                         R4 3
+       83 DUPTABLE                         R6 K20 [{["uiDmLoaded"] = True, ["isTVMode"]}]
+       84 SETTABLEKS                       R3 R6 K19 ["isTVMode"]
+       86 NAMECALL                         R4 R4 K21 ["setState"]
+       88 CALL                             R4 2 0
+       89 GETUPVAL                         R4 3
+       90 GETTABLEKS                       R4 R4 K22 ["connectGamepadIfPlayingAndWanted"]
+       92 CALL                             R4 0 0
+       93 RETURN                           R0 0
+       94 GETUPVAL                         R3 3
+       95 SETTABLEKS                       R2 R3 K16 ["isTVModeNow"]
+       97 GETUPVAL                         R3 3
+       98 DUPTABLE                         R5 K20 [{["uiDmLoaded"] = True, ["isTVMode"]}]
+       99 SETTABLEKS                       R2 R5 K19 ["isTVMode"]
+      101 NAMECALL                         R3 R3 K21 ["setState"]
+      103 CALL                             R3 2 0
+      104 RETURN                           R0 0
 
 PROTO_12:
         0 GETUPVAL                         R0 0
@@ -239,11 +265,20 @@ PROTO_13:
        39 LOADB                            R1 0 +1
        40 LOADB                            R1 1
        41 GETUPVAL                         R2 0
-       42 DUPTABLE                         R4 K7 [{"isTVMode"}]
-       43 SETTABLEKS                       R1 R4 K6 ["isTVMode"]
-       45 NAMECALL                         R2 R2 K8 ["setState"]
-       47 CALL                             R2 2 0
-       48 RETURN                           R0 0
+       42 SETTABLEKS                       R1 R2 K6 ["isTVModeNow"]
+       44 GETUPVAL                         R2 0
+       45 DUPTABLE                         R4 K8 [{"isTVMode"}]
+       46 SETTABLEKS                       R1 R4 K7 ["isTVMode"]
+       48 NAMECALL                         R2 R2 K9 ["setState"]
+       50 CALL                             R2 2 0
+       51 GETUPVAL                         R2 1
+       52 GETTABLEKS                       R2 R2 K10 ["getFFlagStandaloneLazyLoad"]
+       54 CALL                             R2 0 1
+       55 JUMPIFNOT                        R2 ; [+4]
+       56 GETUPVAL                         R2 0
+       57 GETTABLEKS                       R2 R2 K11 ["connectGamepadIfPlayingAndWanted"]
+       59 CALL                             R2 0 0
+       60 RETURN                           R0 0
 
 PROTO_14:
         0 GETUPVAL                         R1 0
@@ -270,38 +305,220 @@ PROTO_15:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["state"]
-        4 GETTABLEKS                       R2 R2 K1 ["gamepadId"]
-        6 GETUPVAL                         R4 2
-        7 GETTABLEKS                       R4 R4 K2 ["GAMEPAD_ID_TO_ENUM"]
-        9 GETUPVAL                         R5 1
-       10 GETTABLEKS                       R5 R5 K0 ["state"]
-       12 GETTABLEKS                       R5 R5 K1 ["gamepadId"]
-       14 GETTABLE                         R3 R4 R5
-       15 NAMECALL                         R0 R0 K3 ["ConnectGamepadAsync"]
-       17 CALL                             R0 3 0
-       18 GETUPVAL                         R0 0
-       19 LOADB                            R2 1
-       20 NAMECALL                         R0 R0 K4 ["SetGamepadEmulationEnabledAsync"]
-       22 CALL                             R0 2 0
+        4 GETTABLEKS                       R2 R2 K1 ["enabled"]
+        6 JUMPIF                           R2 ; [+1]
+        7 GETUPVAL                         R2 2
+        8 NAMECALL                         R0 R0 K2 ["SetGamepadEmulationEnabledAsync"]
+       10 CALL                             R0 2 0
+       11 GETUPVAL                         R0 2
+       12 JUMPIFNOT                        R0 ; [+15]
+       13 GETUPVAL                         R0 0
+       14 GETUPVAL                         R2 3
+       15 GETUPVAL                         R4 4
+       16 GETTABLEKS                       R4 R4 K3 ["GAMEPAD_ID_TO_ENUM"]
+       18 GETUPVAL                         R5 3
+       19 GETTABLE                         R3 R4 R5
+       20 NAMECALL                         R0 R0 K4 ["ConnectGamepadAsync"]
+       22 CALL                             R0 3 0
        23 GETUPVAL                         R0 0
-       24 GETUPVAL                         R2 1
-       25 GETTABLEKS                       R2 R2 K0 ["state"]
-       27 GETTABLEKS                       R2 R2 K1 ["gamepadId"]
-       29 NAMECALL                         R0 R0 K5 ["SetActiveGamepadAsync"]
-       31 CALL                             R0 2 0
-       32 RETURN                           R0 0
+       24 GETUPVAL                         R2 3
+       25 NAMECALL                         R0 R0 K5 ["SetActiveGamepadAsync"]
+       27 CALL                             R0 2 0
+       28 RETURN                           R0 0
 
 PROTO_16:
-        0 NEWCLOSURE                       R1 P0
-        1 CAPTURE                          UPVAL U0
-        2 CAPTURE                          UPVAL U1
-        3 CAPTURE                          UPVAL U2
-        4 FASTPCALL                        pcall 1 ; [+2]
-        5 GETIMPORT                        R0 K1 [pcall]
-        7 CALL                             R0 1 0
-        8 RETURN                           R0 0
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["getFFlagStandaloneLazyLoad"]
+        3 CALL                             R1 0 1
+        4 JUMPIFNOT                        R1 ; [+4]
+        5 GETUPVAL                         R1 1
+        6 LOADNIL                          R2
+        7 SETTABLEKS                       R2 R1 K1 ["connectedGamepadId"]
+        9 GETUPVAL                         R2 2
+       10 GETTABLEKS                       R2 R2 K3 ["GAMEPAD_TYPE_TO_ID"]
+       12 GETTABLEKS                       R1 R2 K2 ["TVRemote"]
+       14 NEWCLOSURE                       R3 P0
+       15 CAPTURE                          UPVAL U3
+       16 CAPTURE                          UPVAL U1
+       17 CAPTURE                          VAL R0
+       18 CAPTURE                          VAL R1
+       19 CAPTURE                          UPVAL U2
+       20 FASTPCALL                        pcall 1 ; [+2]
+       21 GETIMPORT                        R2 K5 [pcall]
+       23 CALL                             R2 1 1
+       24 GETUPVAL                         R3 0
+       25 GETTABLEKS                       R3 R3 K0 ["getFFlagStandaloneLazyLoad"]
+       27 CALL                             R3 0 1
+       28 JUMPIFNOT                        R3 ; [+5]
+       29 JUMPIFNOT                        R2 ; [+4]
+       30 JUMPIFNOT                        R0 ; [+3]
+       31 GETUPVAL                         R3 1
+       32 SETTABLEKS                       R1 R3 K1 ["connectedGamepadId"]
+       34 RETURN                           R0 0
 
 PROTO_17:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["getFFlagStandaloneLazyLoad"]
+        3 CALL                             R0 0 1
+        4 JUMPIF                           R0 ; [+1]
+        5 RETURN                           R0 0
+        6 GETUPVAL                         R0 1
+        7 GETTABLEKS                       R0 R0 K1 ["caughtUpGamepadEmulator"]
+        9 JUMPIF                           R0 ; [+4]
+       10 GETUPVAL                         R0 1
+       11 GETTABLEKS                       R0 R0 K2 ["adoptedFromPreinit"]
+       13 JUMPIF                           R0 ; [+1]
+       14 RETURN                           R0 0
+       15 GETUPVAL                         R0 1
+       16 GETTABLEKS                       R0 R0 K3 ["currentDmType"]
+       18 GETIMPORT                        R1 K7 [Enum.StudioDataModelType.PlayClient]
+       20 JUMPIFEQ                         R0 R1 ; [+2]
+       22 RETURN                           R0 0
+       23 GETUPVAL                         R0 1
+       24 LOADB                            R1 1
+       25 SETTABLEKS                       R1 R0 K1 ["caughtUpGamepadEmulator"]
+       27 GETUPVAL                         R0 1
+       28 GETTABLEKS                       R0 R0 K8 ["applyGamepadEmulatorStartUp"]
+       30 GETUPVAL                         R1 1
+       31 GETTABLEKS                       R1 R1 K9 ["isTVModeNow"]
+       33 CALL                             R0 1 0
+       34 RETURN                           R0 0
+
+PROTO_18:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["catchUpGamepadEmulatorStartUp"]
+        3 CALL                             R0 0 0
+        4 GETUPVAL                         R1 0
+        5 GETTABLEKS                       R1 R1 K1 ["isTVModeNow"]
+        7 JUMPIFNOT                        R1 ; [+12]
+        8 GETUPVAL                         R1 0
+        9 GETTABLEKS                       R1 R1 K2 ["state"]
+       11 GETTABLEKS                       R1 R1 K3 ["enabled"]
+       13 JUMPIF                           R1 ; [+6]
+       14 GETUPVAL                         R1 1
+       15 GETTABLEKS                       R1 R1 K5 ["GAMEPAD_TYPE_TO_ID"]
+       17 GETTABLEKS                       R0 R1 K4 ["TVRemote"]
+       19 JUMP                             ; [+5]
+       20 GETUPVAL                         R0 0
+       21 GETTABLEKS                       R0 R0 K2 ["state"]
+       23 GETTABLEKS                       R0 R0 K6 ["gamepadId"]
+       25 GETUPVAL                         R1 2
+       26 GETUPVAL                         R2 0
+       27 GETTABLEKS                       R2 R2 K7 ["currentDmType"]
+       29 GETUPVAL                         R3 0
+       30 GETTABLEKS                       R3 R3 K1 ["isTVModeNow"]
+       32 GETUPVAL                         R4 0
+       33 GETTABLEKS                       R4 R4 K2 ["state"]
+       35 GETTABLEKS                       R4 R4 K3 ["enabled"]
+       37 MOVE                             R5 R0
+       38 GETUPVAL                         R6 0
+       39 GETTABLEKS                       R6 R6 K8 ["connectedGamepadId"]
+       41 CALL                             R1 5 1
+       42 JUMPIFNOT                        R1 ; [+5]
+       43 GETUPVAL                         R2 0
+       44 GETTABLEKS                       R2 R2 K9 ["connectGamepad"]
+       46 MOVE                             R3 R0
+       47 CALL                             R2 1 0
+       48 RETURN                           R0 0
+
+PROTO_19:
+        0 DUPTABLE                         R0 K1 [{"inPlayClient"}]
+        1 GETUPVAL                         R1 0
+        2 SETTABLEKS                       R1 R0 K0 ["inPlayClient"]
+        4 RETURN                           R0 1
+
+PROTO_20:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["getFFlagStandaloneLazyLoad"]
+        3 CALL                             R1 0 1
+        4 JUMPIFNOT                        R1 ; [+13]
+        5 GETUPVAL                         R1 1
+        6 GETTABLEKS                       R1 R1 K1 ["currentDmType"]
+        8 JUMPIFNOTEQKNIL                  R1 ; [+9]
+       10 GETIMPORT                        R1 K5 [Enum.StudioDataModelType.PlayClient]
+       12 JUMPIFEQ                         R0 R1 ; [+5]
+       14 GETUPVAL                         R1 1
+       15 LOADB                            R2 1
+       16 SETTABLEKS                       R2 R1 K6 ["caughtUpGamepadEmulator"]
+       18 LOADB                            R1 0
+       19 GETUPVAL                         R2 1
+       20 SETTABLEKS                       R0 R2 K1 ["currentDmType"]
+       22 GETIMPORT                        R2 K5 [Enum.StudioDataModelType.PlayClient]
+       24 JUMPIFNOTEQ                      R0 R2 ; [+29]
+       26 LOADB                            R1 1
+       27 GETUPVAL                         R2 0
+       28 GETTABLEKS                       R2 R2 K0 ["getFFlagStandaloneLazyLoad"]
+       30 CALL                             R2 0 1
+       31 JUMPIFNOT                        R2 ; [+5]
+       32 GETUPVAL                         R2 1
+       33 GETTABLEKS                       R2 R2 K7 ["connectGamepadIfPlayingAndWanted"]
+       35 CALL                             R2 0 0
+       36 JUMP                             ; [+22]
+       37 GETUPVAL                         R2 1
+       38 GETTABLEKS                       R2 R2 K8 ["state"]
+       40 GETTABLEKS                       R2 R2 K9 ["enabled"]
+       42 JUMPIF                           R2 ; [+6]
+       43 GETUPVAL                         R2 1
+       44 GETTABLEKS                       R2 R2 K8 ["state"]
+       46 GETTABLEKS                       R2 R2 K10 ["isTVMode"]
+       48 JUMPIFNOT                        R2 ; [+10]
+       49 GETUPVAL                         R2 1
+       50 GETTABLEKS                       R2 R2 K11 ["connectGamepad"]
+       52 CALL                             R2 0 0
+       53 JUMP                             ; [+5]
+       54 GETIMPORT                        R2 K13 [Enum.StudioDataModelType.Edit]
+       56 JUMPIFNOTEQ                      R0 R2 ; [+2]
+       58 LOADB                            R1 0
+       59 GETUPVAL                         R2 1
+       60 NEWCLOSURE                       R4 P0
+       61 CAPTURE                          REF R1
+       62 NAMECALL                         R2 R2 K14 ["setState"]
+       64 CALL                             R2 2 0
+       65 CLOSEUPVALS                      R1
+       66 RETURN                           R0 0
+
+PROTO_21:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 GETUPVAL                         R4 2
+        3 GETTABLEKS                       R4 R4 K0 ["GAMEPAD_ID_TO_ENUM"]
+        5 GETUPVAL                         R5 1
+        6 GETTABLE                         R3 R4 R5
+        7 NAMECALL                         R0 R0 K1 ["ConnectGamepadAsync"]
+        9 CALL                             R0 3 0
+       10 GETUPVAL                         R0 0
+       11 LOADB                            R2 1
+       12 NAMECALL                         R0 R0 K2 ["SetGamepadEmulationEnabledAsync"]
+       14 CALL                             R0 2 0
+       15 GETUPVAL                         R0 0
+       16 GETUPVAL                         R2 1
+       17 NAMECALL                         R0 R0 K3 ["SetActiveGamepadAsync"]
+       19 CALL                             R0 2 0
+       20 RETURN                           R0 0
+
+PROTO_22:
+        0 MOVE                             R1 R0
+        1 JUMPIF                           R1 ; [+5]
+        2 GETUPVAL                         R1 0
+        3 GETTABLEKS                       R1 R1 K0 ["state"]
+        5 GETTABLEKS                       R1 R1 K1 ["gamepadId"]
+        7 NEWCLOSURE                       R3 P0
+        8 CAPTURE                          UPVAL U1
+        9 CAPTURE                          VAL R1
+       10 CAPTURE                          UPVAL U2
+       11 FASTPCALL                        pcall 1 ; [+2]
+       12 GETIMPORT                        R2 K3 [pcall]
+       14 CALL                             R2 1 1
+       15 GETUPVAL                         R3 3
+       16 GETTABLEKS                       R3 R3 K4 ["getFFlagStandaloneLazyLoad"]
+       18 CALL                             R3 0 1
+       19 JUMPIFNOT                        R3 ; [+4]
+       20 JUMPIFNOT                        R2 ; [+3]
+       21 GETUPVAL                         R3 0
+       22 SETTABLEKS                       R1 R3 K5 ["connectedGamepadId"]
+       24 RETURN                           R0 0
+
+PROTO_23:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["state"]
@@ -314,20 +531,27 @@ PROTO_17:
        13 CALL                             R0 2 0
        14 RETURN                           R0 0
 
-PROTO_18:
-        0 NEWCLOSURE                       R1 P0
-        1 CAPTURE                          UPVAL U0
-        2 CAPTURE                          UPVAL U1
-        3 FASTPCALL                        pcall 1 ; [+2]
-        4 GETIMPORT                        R0 K1 [pcall]
-        6 CALL                             R0 1 0
-        7 RETURN                           R0 0
+PROTO_24:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["getFFlagStandaloneLazyLoad"]
+        3 CALL                             R0 0 1
+        4 JUMPIFNOT                        R0 ; [+4]
+        5 GETUPVAL                         R0 1
+        6 LOADNIL                          R1
+        7 SETTABLEKS                       R1 R0 K1 ["connectedGamepadId"]
+        9 NEWCLOSURE                       R1 P0
+       10 CAPTURE                          UPVAL U2
+       11 CAPTURE                          UPVAL U1
+       12 FASTPCALL                        pcall 1 ; [+2]
+       13 GETIMPORT                        R0 K3 [pcall]
+       15 CALL                             R0 1 0
+       16 RETURN                           R0 0
 
-PROTO_19:
+PROTO_25:
         0 NEWTABLE                         R0 0 0
         2 RETURN                           R0 1
 
-PROTO_20:
+PROTO_26:
         0 GETTABLEKS                       R2 R1 K0 ["Plugin"]
         2 GETUPVAL                         R6 0
         3 GETTABLEKS                       R6 R6 K2 ["TOOLTIP_SHOWN_COUNT_SETTING"]
@@ -339,96 +563,169 @@ PROTO_20:
        12 JUMPIFLT                         R3 R5 ; [+2]
        14 LOADB                            R4 0 +1
        15 LOADB                            R4 1
-       16 GETUPVAL                         R5 1
-       17 GETTABLEKS                       R5 R5 K5 ["createRef"]
-       19 CALL                             R5 0 1
-       20 SETTABLEKS                       R5 R0 K6 ["callbacksRef"]
-       22 NEWTABLE                         R5 0 0
-       24 SETTABLEKS                       R5 R0 K7 ["connections"]
-       26 DUPTABLE                         R5 K22 [{["enabled"] = False, ["inPlayClient"] = False, ["uiDmLoaded"] = False, ["tooltipCount"], ["shouldShowTooltip"], ["wrapperRef"] = , ["activeInputs"], ["isVRConnected"] = False, ["activeVRUserCFrames"], ["translationSensitivity"] = 5, ["isTVMode"] = False}]
-       27 SETTABLEKS                       R3 R5 K12 ["tooltipCount"]
-       29 SETTABLEKS                       R4 R5 K13 ["shouldShowTooltip"]
-       31 NEWTABLE                         R6 0 0
-       33 SETTABLEKS                       R6 R5 K16 ["activeInputs"]
-       35 NEWTABLE                         R6 4 0
-       37 GETIMPORT                        R7 K26 [Enum.UserCFrame.Head]
-       39 LOADB                            R8 1
-       40 SETTABLE                         R8 R6 R7
-       41 GETIMPORT                        R7 K28 [Enum.UserCFrame.LeftHand]
-       43 LOADB                            R8 1
-       44 SETTABLE                         R8 R6 R7
-       45 GETIMPORT                        R7 K30 [Enum.UserCFrame.RightHand]
-       47 LOADB                            R8 1
-       48 SETTABLE                         R8 R6 R7
-       49 SETTABLEKS                       R6 R5 K18 ["activeVRUserCFrames"]
-       51 SETTABLEKS                       R5 R0 K31 ["state"]
-       53 NEWCLOSURE                       R5 P0
-       54 CAPTURE                          VAL R0
-       55 NEWCLOSURE                       R6 P1
-       56 CAPTURE                          VAL R0
-       57 SETTABLEKS                       R6 R0 K32 ["toggleEnabled"]
-       59 NEWCLOSURE                       R6 P2
-       60 CAPTURE                          VAL R0
-       61 SETTABLEKS                       R6 R0 K33 ["onClose"]
-       63 NEWCLOSURE                       R6 P3
-       64 CAPTURE                          VAL R0
-       65 SETTABLEKS                       R6 R0 K34 ["onRestore"]
-       67 NEWCLOSURE                       R6 P4
-       68 CAPTURE                          VAL R0
-       69 SETTABLEKS                       R6 R0 K35 ["onWidgetEnabledChanged"]
-       71 NEWCLOSURE                       R6 P5
-       72 CAPTURE                          VAL R0
-       73 CAPTURE                          UPVAL U2
-       74 CAPTURE                          UPVAL U3
-       75 SETTABLEKS                       R6 R0 K36 ["onDockWidgetCreated"]
-       77 NEWCLOSURE                       R6 P6
-       78 CAPTURE                          UPVAL U2
-       79 CAPTURE                          UPVAL U4
-       80 CAPTURE                          UPVAL U0
-       81 CAPTURE                          VAL R0
-       82 SETTABLEKS                       R6 R0 K37 ["placeOpened"]
-       84 NEWCLOSURE                       R6 P7
-       85 CAPTURE                          VAL R0
-       86 SETTABLEKS                       R6 R0 K38 ["placeClosed"]
-       88 NEWCLOSURE                       R6 P8
-       89 CAPTURE                          VAL R0
-       90 CAPTURE                          UPVAL U4
-       91 CAPTURE                          UPVAL U0
-       92 SETTABLEKS                       R6 R0 K39 ["onEmulatedDeviceChanged"]
-       94 NEWCLOSURE                       R6 P9
-       95 CAPTURE                          VAL R0
-       96 CAPTURE                          UPVAL U2
-       97 SETTABLEKS                       R6 R0 K40 ["reconnectEmulatedDeviceChanged"]
-       99 NEWCLOSURE                       R6 P10
-      100 CAPTURE                          UPVAL U2
-      101 CAPTURE                          VAL R0
-      102 CAPTURE                          UPVAL U0
-      103 SETTABLEKS                       R6 R0 K41 ["connectGamepad"]
-      105 NEWCLOSURE                       R6 P11
-      106 CAPTURE                          UPVAL U2
-      107 CAPTURE                          VAL R0
-      108 SETTABLEKS                       R6 R0 K42 ["disconnectGamepad"]
-      110 GETGLOBAL                        R6 K43 ["getLocalization"]
-      112 CALL                             R6 0 1
-      113 SETTABLEKS                       R6 R0 K44 ["localization"]
-      115 GETUPVAL                         R6 5
-      116 GETTABLEKS                       R6 R6 K45 ["Analytics"]
-      118 GETTABLEKS                       R6 R6 K46 ["new"]
-      120 DUPCLOSURE                       R7 K47 [PROTO_19]
-      121 NEWTABLE                         R8 0 0
-      123 CALL                             R6 2 1
-      124 SETTABLEKS                       R6 R0 K48 ["analytics"]
-      126 GETUPVAL                         R6 6
-      127 GETTABLEKS                       R6 R6 K46 ["new"]
-      129 CALL                             R6 0 1
-      130 SETTABLEKS                       R6 R0 K49 ["DEPRECATED_stylizer"]
-      132 GETUPVAL                         R6 7
-      133 GETTABLEKS                       R7 R1 K0 ["Plugin"]
-      135 CALL                             R6 1 1
-      136 SETTABLEKS                       R6 R0 K50 ["design"]
-      138 RETURN                           R0 0
+       16 LOADB                            R5 0
+       17 LOADB                            R6 0
+       18 LOADB                            R7 0
+       19 GETUPVAL                         R8 1
+       20 GETTABLEKS                       R8 R8 K5 ["getFFlagStandaloneLazyLoad"]
+       22 CALL                             R8 0 1
+       23 JUMPIFNOT                        R8 ; [+46]
+       24 GETTABLEKS                       R8 R1 K6 ["PluginLoaderContext"]
+       26 JUMPIFEQKNIL                     R8 ; [+4]
+       28 GETTABLEKS                       R9 R8 K7 ["adoptedFromPreinit"]
+       30 JUMPIF                           R9 ; [+1]
+       31 LOADB                            R9 0
+       32 MOVE                             R7 R9
+       33 MOVE                             R9 R7
+       34 JUMPIFNOT                        R9 ; [+2]
+       35 GETTABLEKS                       R9 R8 K8 ["mainDockWidget"]
+       37 JUMPIFNOT                        R9 ; [+3]
+       38 GETTABLEKS                       R10 R9 K10 ["Enabled"]
+       40 JUMP                             ; [+1]
+       41 LOADB                            R10 0
+       42 ORK                              R5 R10 K9 [False]
+       43 MOVE                             R10 R8
+       44 JUMPIFNOT                        R10 ; [+2]
+       45 GETTABLEKS                       R10 R8 K11 ["openReason"]
+       47 GETUPVAL                         R11 1
+       48 GETTABLEKS                       R11 R11 K12 ["getFFlagStudioDeviceSimulatorAndroidTV"]
+       50 CALL                             R11 0 1
+       51 JUMPIFNOT                        R11 ; [+17]
+       52 LOADB                            R11 0
+       53 JUMPIFEQKNIL                     R10 ; [+15]
+       55 LOADB                            R11 0
+       56 GETTABLEKS                       R12 R10 K13 ["type"]
+       58 JUMPIFNOTEQKS                    R12 K14 ["wake"] ; [+10]
+       60 GETTABLEKS                       R12 R10 K15 ["wakeName"]
+       62 GETUPVAL                         R13 2
+       63 GETTABLEKS                       R13 R13 K16 ["TV_PLAY_STARTED"]
+       65 JUMPIFEQ                         R12 R13 ; [+2]
+       67 LOADB                            R11 0 +1
+       68 LOADB                            R11 1
+       69 MOVE                             R6 R11
+       70 GETUPVAL                         R8 3
+       71 GETTABLEKS                       R8 R8 K17 ["createRef"]
+       73 CALL                             R8 0 1
+       74 SETTABLEKS                       R8 R0 K18 ["callbacksRef"]
+       76 NEWTABLE                         R8 0 0
+       78 SETTABLEKS                       R8 R0 K19 ["connections"]
+       80 SETTABLEKS                       R6 R0 K20 ["isTVModeNow"]
+       82 LOADNIL                          R8
+       83 SETTABLEKS                       R8 R0 K21 ["currentDmType"]
+       85 LOADNIL                          R8
+       86 SETTABLEKS                       R8 R0 K22 ["connectedGamepadId"]
+       88 SETTABLEKS                       R7 R0 K7 ["adoptedFromPreinit"]
+       90 LOADB                            R8 0
+       91 SETTABLEKS                       R8 R0 K23 ["caughtUpGamepadEmulator"]
+       93 LOADB                            R8 0
+       94 SETTABLEKS                       R8 R0 K24 ["sawRealDmChange"]
+       96 DUPTABLE                         R8 K38 [{["enabled"], ["inPlayClient"] = False, ["uiDmLoaded"] = False, ["tooltipCount"], ["shouldShowTooltip"], ["wrapperRef"] = , ["activeInputs"], ["isVRConnected"] = False, ["activeVRUserCFrames"], ["translationSensitivity"] = 5, ["isTVMode"]}]
+       97 SETTABLEKS                       R5 R8 K25 ["enabled"]
+       99 SETTABLEKS                       R3 R8 K28 ["tooltipCount"]
+      101 SETTABLEKS                       R4 R8 K29 ["shouldShowTooltip"]
+      103 NEWTABLE                         R9 0 0
+      105 SETTABLEKS                       R9 R8 K32 ["activeInputs"]
+      107 NEWTABLE                         R9 4 0
+      109 GETIMPORT                        R10 K42 [Enum.UserCFrame.Head]
+      111 LOADB                            R11 1
+      112 SETTABLE                         R11 R9 R10
+      113 GETIMPORT                        R10 K44 [Enum.UserCFrame.LeftHand]
+      115 LOADB                            R11 1
+      116 SETTABLE                         R11 R9 R10
+      117 GETIMPORT                        R10 K46 [Enum.UserCFrame.RightHand]
+      119 LOADB                            R11 1
+      120 SETTABLE                         R11 R9 R10
+      121 SETTABLEKS                       R9 R8 K34 ["activeVRUserCFrames"]
+      123 SETTABLEKS                       R6 R8 K37 ["isTVMode"]
+      125 SETTABLEKS                       R8 R0 K47 ["state"]
+      127 NEWCLOSURE                       R8 P0
+      128 CAPTURE                          VAL R0
+      129 NEWCLOSURE                       R9 P1
+      130 CAPTURE                          VAL R0
+      131 SETTABLEKS                       R9 R0 K48 ["toggleEnabled"]
+      133 NEWCLOSURE                       R9 P2
+      134 CAPTURE                          VAL R0
+      135 SETTABLEKS                       R9 R0 K49 ["onClose"]
+      137 NEWCLOSURE                       R9 P3
+      138 CAPTURE                          VAL R0
+      139 SETTABLEKS                       R9 R0 K50 ["onRestore"]
+      141 NEWCLOSURE                       R9 P4
+      142 CAPTURE                          VAL R0
+      143 SETTABLEKS                       R9 R0 K51 ["onWidgetEnabledChanged"]
+      145 NEWCLOSURE                       R9 P5
+      146 CAPTURE                          VAL R0
+      147 CAPTURE                          UPVAL U4
+      148 CAPTURE                          UPVAL U5
+      149 SETTABLEKS                       R9 R0 K52 ["onDockWidgetCreated"]
+      151 NEWCLOSURE                       R9 P6
+      152 CAPTURE                          UPVAL U4
+      153 CAPTURE                          UPVAL U1
+      154 CAPTURE                          UPVAL U0
+      155 CAPTURE                          VAL R0
+      156 SETTABLEKS                       R9 R0 K53 ["placeOpened"]
+      158 NEWCLOSURE                       R9 P7
+      159 CAPTURE                          VAL R0
+      160 SETTABLEKS                       R9 R0 K54 ["placeClosed"]
+      162 NEWCLOSURE                       R9 P8
+      163 CAPTURE                          VAL R0
+      164 CAPTURE                          UPVAL U1
+      165 CAPTURE                          UPVAL U0
+      166 SETTABLEKS                       R9 R0 K55 ["onEmulatedDeviceChanged"]
+      168 NEWCLOSURE                       R9 P9
+      169 CAPTURE                          VAL R0
+      170 CAPTURE                          UPVAL U4
+      171 SETTABLEKS                       R9 R0 K56 ["reconnectEmulatedDeviceChanged"]
+      173 NEWCLOSURE                       R9 P10
+      174 CAPTURE                          UPVAL U1
+      175 CAPTURE                          VAL R0
+      176 CAPTURE                          UPVAL U0
+      177 CAPTURE                          UPVAL U4
+      178 SETTABLEKS                       R9 R0 K57 ["applyGamepadEmulatorStartUp"]
+      180 NEWCLOSURE                       R9 P11
+      181 CAPTURE                          UPVAL U1
+      182 CAPTURE                          VAL R0
+      183 SETTABLEKS                       R9 R0 K58 ["catchUpGamepadEmulatorStartUp"]
+      185 NEWCLOSURE                       R9 P12
+      186 CAPTURE                          VAL R0
+      187 CAPTURE                          UPVAL U0
+      188 CAPTURE                          UPVAL U6
+      189 SETTABLEKS                       R9 R0 K59 ["connectGamepadIfPlayingAndWanted"]
+      191 NEWCLOSURE                       R9 P13
+      192 CAPTURE                          UPVAL U1
+      193 CAPTURE                          VAL R0
+      194 SETTABLEKS                       R9 R0 K60 ["onDmChanged"]
+      196 NEWCLOSURE                       R9 P14
+      197 CAPTURE                          VAL R0
+      198 CAPTURE                          UPVAL U4
+      199 CAPTURE                          UPVAL U0
+      200 CAPTURE                          UPVAL U1
+      201 SETTABLEKS                       R9 R0 K61 ["connectGamepad"]
+      203 NEWCLOSURE                       R9 P15
+      204 CAPTURE                          UPVAL U1
+      205 CAPTURE                          VAL R0
+      206 CAPTURE                          UPVAL U4
+      207 SETTABLEKS                       R9 R0 K62 ["disconnectGamepad"]
+      209 GETGLOBAL                        R9 K63 ["getLocalization"]
+      211 CALL                             R9 0 1
+      212 SETTABLEKS                       R9 R0 K64 ["localization"]
+      214 GETUPVAL                         R9 7
+      215 GETTABLEKS                       R9 R9 K65 ["Analytics"]
+      217 GETTABLEKS                       R9 R9 K66 ["new"]
+      219 DUPCLOSURE                       R10 K67 [PROTO_25]
+      220 NEWTABLE                         R11 0 0
+      222 CALL                             R9 2 1
+      223 SETTABLEKS                       R9 R0 K68 ["analytics"]
+      225 GETUPVAL                         R9 8
+      226 GETTABLEKS                       R9 R9 K66 ["new"]
+      228 CALL                             R9 0 1
+      229 SETTABLEKS                       R9 R0 K69 ["DEPRECATED_stylizer"]
+      231 GETUPVAL                         R9 9
+      232 GETTABLEKS                       R10 R1 K0 ["Plugin"]
+      234 CALL                             R9 1 1
+      235 SETTABLEKS                       R9 R0 K70 ["design"]
+      237 RETURN                           R0 0
 
-PROTO_21:
+PROTO_27:
         0 GETTABLEKS                       R1 R0 K0 ["isVRConnected"]
         2 JUMPIFNOT                        R1 ; [+22]
         3 GETTABLEKS                       R1 R0 K1 ["shouldShowTooltip"]
@@ -451,7 +748,7 @@ PROTO_21:
        28 SETTABLEKS                       R2 R1 K1 ["shouldShowTooltip"]
        30 RETURN                           R1 1
 
-PROTO_22:
+PROTO_28:
         0 GETTABLEKS                       R3 R0 K0 ["props"]
         2 GETTABLEKS                       R3 R3 K1 ["PluginLoaderContext"]
         4 GETTABLEKS                       R3 R3 K2 ["mainButton"]
@@ -459,75 +756,72 @@ PROTO_22:
         8 GETTABLEKS                       R5 R5 K4 ["enabled"]
        10 NAMECALL                         R3 R3 K5 ["SetActive"]
        12 CALL                             R3 2 0
-       13 GETTABLEKS                       R3 R0 K3 ["state"]
-       15 GETTABLEKS                       R3 R3 K6 ["inPlayClient"]
-       17 JUMPIFNOT                        R3 ; [+28]
-       18 GETTABLEKS                       R3 R2 K4 ["enabled"]
-       20 JUMPIF                           R3 ; [+9]
-       21 GETTABLEKS                       R3 R0 K3 ["state"]
-       23 GETTABLEKS                       R3 R3 K4 ["enabled"]
-       25 JUMPIFNOT                        R3 ; [+4]
-       26 GETTABLEKS                       R3 R0 K7 ["connectGamepad"]
-       28 CALL                             R3 0 0
-       29 JUMP                             ; [+16]
-       30 GETTABLEKS                       R3 R2 K4 ["enabled"]
-       32 JUMPIFNOT                        R3 ; [+13]
-       33 GETTABLEKS                       R3 R0 K3 ["state"]
-       35 GETTABLEKS                       R3 R3 K4 ["enabled"]
-       37 JUMPIF                           R3 ; [+8]
-       38 GETTABLEKS                       R3 R0 K3 ["state"]
-       40 GETTABLEKS                       R3 R3 K8 ["isTVMode"]
-       42 JUMPIF                           R3 ; [+3]
-       43 GETTABLEKS                       R3 R0 K9 ["disconnectGamepad"]
-       45 CALL                             R3 0 0
-       46 NEWCLOSURE                       R5 P0
-       47 CAPTURE                          VAL R0
-       48 CAPTURE                          UPVAL U0
-       49 NAMECALL                         R3 R0 K10 ["setState"]
-       51 CALL                             R3 2 0
-       52 RETURN                           R0 0
+       13 GETUPVAL                         R3 0
+       14 GETTABLEKS                       R3 R3 K6 ["getFFlagStandaloneLazyLoad"]
+       16 CALL                             R3 0 1
+       17 JUMPIFNOT                        R3 ; [+13]
+       18 GETTABLEKS                       R3 R2 K7 ["gamepadId"]
+       20 JUMPIFNOTEQKNIL                  R3 ; [+10]
+       22 GETTABLEKS                       R3 R0 K3 ["state"]
+       24 GETTABLEKS                       R3 R3 K7 ["gamepadId"]
+       26 JUMPIFEQKNIL                     R3 ; [+4]
+       28 GETTABLEKS                       R3 R0 K8 ["connectGamepadIfPlayingAndWanted"]
+       30 CALL                             R3 0 0
+       31 GETTABLEKS                       R3 R0 K3 ["state"]
+       33 GETTABLEKS                       R3 R3 K9 ["inPlayClient"]
+       35 JUMPIFNOT                        R3 ; [+28]
+       36 GETTABLEKS                       R3 R2 K4 ["enabled"]
+       38 JUMPIF                           R3 ; [+9]
+       39 GETTABLEKS                       R3 R0 K3 ["state"]
+       41 GETTABLEKS                       R3 R3 K4 ["enabled"]
+       43 JUMPIFNOT                        R3 ; [+4]
+       44 GETTABLEKS                       R3 R0 K10 ["connectGamepad"]
+       46 CALL                             R3 0 0
+       47 JUMP                             ; [+16]
+       48 GETTABLEKS                       R3 R2 K4 ["enabled"]
+       50 JUMPIFNOT                        R3 ; [+13]
+       51 GETTABLEKS                       R3 R0 K3 ["state"]
+       53 GETTABLEKS                       R3 R3 K4 ["enabled"]
+       55 JUMPIF                           R3 ; [+8]
+       56 GETTABLEKS                       R3 R0 K3 ["state"]
+       58 GETTABLEKS                       R3 R3 K11 ["isTVMode"]
+       60 JUMPIF                           R3 ; [+3]
+       61 GETTABLEKS                       R3 R0 K12 ["disconnectGamepad"]
+       63 CALL                             R3 0 0
+       64 NEWCLOSURE                       R5 P0
+       65 CAPTURE                          VAL R0
+       66 CAPTURE                          UPVAL U1
+       67 NAMECALL                         R3 R0 K13 ["setState"]
+       69 CALL                             R3 2 0
+       70 RETURN                           R0 0
 
-PROTO_23:
+PROTO_29:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["IsPlaceDocumentOpen"]
         3 CALL                             R0 1 -1
         4 RETURN                           R0 -1
 
-PROTO_24:
-        0 DUPTABLE                         R0 K1 [{"inPlayClient"}]
-        1 GETUPVAL                         R1 0
-        2 SETTABLEKS                       R1 R0 K0 ["inPlayClient"]
-        4 RETURN                           R0 1
+PROTO_30:
+        0 GETUPVAL                         R1 0
+        1 LOADB                            R2 1
+        2 SETTABLEKS                       R2 R1 K0 ["sawRealDmChange"]
+        4 GETUPVAL                         R1 0
+        5 GETTABLEKS                       R1 R1 K1 ["onDmChanged"]
+        7 MOVE                             R2 R0
+        8 CALL                             R1 1 0
+        9 RETURN                           R0 0
 
-PROTO_25:
-        0 LOADB                            R1 0
-        1 GETIMPORT                        R2 K3 [Enum.StudioDataModelType.PlayClient]
-        3 JUMPIFNOTEQ                      R0 R2 ; [+19]
-        5 LOADB                            R1 1
-        6 GETUPVAL                         R2 0
-        7 GETTABLEKS                       R2 R2 K4 ["state"]
-        9 GETTABLEKS                       R2 R2 K5 ["enabled"]
-       11 JUMPIF                           R2 ; [+6]
-       12 GETUPVAL                         R2 0
-       13 GETTABLEKS                       R2 R2 K4 ["state"]
-       15 GETTABLEKS                       R2 R2 K6 ["isTVMode"]
-       17 JUMPIFNOT                        R2 ; [+10]
-       18 GETUPVAL                         R2 0
-       19 GETTABLEKS                       R2 R2 K7 ["connectGamepad"]
-       21 CALL                             R2 0 0
-       22 JUMP                             ; [+5]
-       23 GETIMPORT                        R2 K9 [Enum.StudioDataModelType.Edit]
-       25 JUMPIFNOTEQ                      R0 R2 ; [+2]
-       27 LOADB                            R1 0
-       28 GETUPVAL                         R2 0
-       29 NEWCLOSURE                       R4 P0
-       30 CAPTURE                          REF R1
-       31 NAMECALL                         R2 R2 K10 ["setState"]
-       33 CALL                             R2 2 0
-       34 CLOSEUPVALS                      R1
-       35 RETURN                           R0 0
+PROTO_31:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["sawRealDmChange"]
+        3 JUMPIF                           R1 ; [+5]
+        4 GETUPVAL                         R1 0
+        5 GETTABLEKS                       R1 R1 K1 ["onDmChanged"]
+        7 MOVE                             R2 R0
+        8 CALL                             R1 1 0
+        9 RETURN                           R0 0
 
-PROTO_26:
+PROTO_32:
         0 GETIMPORT                        R1 K3 [Enum.StudioDataModelType.PlayClient]
         2 JUMPIFNOTEQ                      R0 R1 ; [+5]
         4 GETUPVAL                         R1 0
@@ -535,7 +829,7 @@ PROTO_26:
         7 CALL                             R1 0 0
         8 RETURN                           R0 0
 
-PROTO_27:
+PROTO_33:
         0 DUPTABLE                         R1 K1 [{"activeVRUserCFrames"}]
         1 GETUPVAL                         R2 0
         2 GETTABLEKS                       R2 R2 K2 ["Dictionary"]
@@ -549,7 +843,7 @@ PROTO_27:
        14 SETTABLEKS                       R2 R1 K0 ["activeVRUserCFrames"]
        16 RETURN                           R1 1
 
-PROTO_28:
+PROTO_34:
         0 GETUPVAL                         R2 0
         1 NEWCLOSURE                       R4 P0
         2 CAPTURE                          UPVAL U1
@@ -579,45 +873,23 @@ PROTO_28:
        36 CALL                             R2 3 0
        37 RETURN                           R0 0
 
-PROTO_29:
+PROTO_35:
         0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["state"]
-        3 GETTABLEKS                       R0 R0 K1 ["isTVMode"]
-        5 GETUPVAL                         R1 1
-        6 GETUPVAL                         R4 0
-        7 GETTABLEKS                       R4 R4 K0 ["state"]
-        9 GETTABLEKS                       R4 R4 K2 ["enabled"]
-       11 OR                               R3 R4 R0
-       12 NAMECALL                         R1 R1 K3 ["SetGamepadEmulationEnabledAsync"]
-       14 CALL                             R1 2 0
-       15 JUMPIFNOT                        R0 ; [+19]
-       16 GETUPVAL                         R2 2
-       17 GETTABLEKS                       R2 R2 K5 ["GAMEPAD_TYPE_TO_ID"]
-       19 GETTABLEKS                       R1 R2 K4 ["TVRemote"]
-       21 GETUPVAL                         R2 1
-       22 MOVE                             R4 R1
-       23 GETUPVAL                         R6 2
-       24 GETTABLEKS                       R6 R6 K6 ["GAMEPAD_ID_TO_ENUM"]
-       26 GETTABLE                         R5 R6 R1
-       27 NAMECALL                         R2 R2 K7 ["ConnectGamepadAsync"]
-       29 CALL                             R2 3 0
-       30 GETUPVAL                         R2 1
-       31 MOVE                             R4 R1
-       32 NAMECALL                         R2 R2 K8 ["SetActiveGamepadAsync"]
-       34 CALL                             R2 2 0
-       35 RETURN                           R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["getFFlagStandaloneLazyLoad"]
+        3 CALL                             R0 0 1
+        4 JUMPIFNOT                        R0 ; [+4]
+        5 GETUPVAL                         R0 1
+        6 LOADB                            R1 1
+        7 SETTABLEKS                       R1 R0 K1 ["caughtUpGamepadEmulator"]
+        9 GETUPVAL                         R0 1
+       10 GETTABLEKS                       R0 R0 K2 ["applyGamepadEmulatorStartUp"]
+       12 GETUPVAL                         R1 1
+       13 GETTABLEKS                       R1 R1 K3 ["state"]
+       15 GETTABLEKS                       R1 R1 K4 ["isTVMode"]
+       17 CALL                             R0 1 0
+       18 RETURN                           R0 0
 
-PROTO_30:
-        0 NEWCLOSURE                       R1 P0
-        1 CAPTURE                          UPVAL U0
-        2 CAPTURE                          UPVAL U1
-        3 CAPTURE                          UPVAL U2
-        4 FASTPCALL                        pcall 1 ; [+2]
-        5 GETIMPORT                        R0 K1 [pcall]
-        7 CALL                             R0 1 0
-        8 RETURN                           R0 0
-
-PROTO_31:
+PROTO_36:
         0 GETIMPORT                        R0 K1 [pairs]
         2 GETUPVAL                         R1 0
         3 GETTABLEKS                       R1 R1 K2 ["state"]
@@ -638,7 +910,7 @@ PROTO_31:
        25 CALL                             R0 2 0
        26 RETURN                           R0 0
 
-PROTO_32:
+PROTO_37:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
@@ -647,7 +919,7 @@ PROTO_32:
         6 CALL                             R0 1 0
         7 RETURN                           R0 0
 
-PROTO_33:
+PROTO_38:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R1 K1 ["Plugin"]
         4 LOADK                            R5 K2 ["PlaceManager"]
@@ -678,56 +950,77 @@ PROTO_33:
        40 CAPTURE                          VAL R0
        41 CALL                             R7 2 1
        42 SETTABLEKS                       R7 R6 K13 ["CurrentDataModelTypeChangedConnection"]
-       44 GETTABLEKS                       R6 R0 K11 ["connections"]
-       46 GETUPVAL                         R7 0
-       47 GETTABLEKS                       R7 R7 K14 ["connectOnDmAboutToChange"]
-       49 MOVE                             R8 R2
-       50 NEWCLOSURE                       R9 P2
-       51 CAPTURE                          VAL R0
-       52 CALL                             R7 2 1
-       53 SETTABLEKS                       R7 R6 K15 ["CurrentDataModelTypeAboutToChangeConnection"]
-       55 GETUPVAL                         R6 1
-       56 GETTABLEKS                       R6 R6 K16 ["getFFlagReconnectDeviceSignalOnReopen"]
-       58 CALL                             R6 0 1
-       59 JUMPIF                           R6 ; [+12]
+       44 GETUPVAL                         R6 1
+       45 GETTABLEKS                       R6 R6 K14 ["getFFlagStandaloneLazyLoad"]
+       47 CALL                             R6 0 1
+       48 JUMPIFNOT                        R6 ; [+11]
+       49 GETTABLEKS                       R6 R0 K11 ["connections"]
+       51 GETUPVAL                         R7 0
+       52 GETTABLEKS                       R7 R7 K15 ["connectOnDmReplayed"]
+       54 MOVE                             R8 R2
+       55 NEWCLOSURE                       R9 P2
+       56 CAPTURE                          VAL R0
+       57 CALL                             R7 2 1
+       58 SETTABLEKS                       R7 R6 K16 ["DmReplayedConnection"]
        60 GETTABLEKS                       R6 R0 K11 ["connections"]
-       62 GETUPVAL                         R7 2
-       63 GETTABLEKS                       R7 R7 K17 ["EmulatedDeviceChanged"]
-       65 GETTABLEKS                       R9 R0 K18 ["onEmulatedDeviceChanged"]
-       67 NAMECALL                         R7 R7 K6 ["Connect"]
-       69 CALL                             R7 2 1
-       70 SETTABLEKS                       R7 R6 K19 ["EmulatedDeviceChangeConnection"]
-       72 GETTABLEKS                       R6 R0 K11 ["connections"]
-       74 GETUPVAL                         R7 2
-       75 GETTABLEKS                       R7 R7 K20 ["VRUserCFrameChanged"]
-       77 NEWCLOSURE                       R9 P3
-       78 CAPTURE                          VAL R0
-       79 CAPTURE                          UPVAL U3
-       80 NAMECALL                         R7 R7 K6 ["Connect"]
-       82 CALL                             R7 2 1
-       83 SETTABLEKS                       R7 R6 K21 ["VRActiveUserCFrameChangedConnection"]
-       85 GETTABLEKS                       R6 R0 K11 ["connections"]
-       87 GETUPVAL                         R7 2
-       88 GETTABLEKS                       R7 R7 K22 ["GamepadEmulatorStartUp"]
-       90 NEWCLOSURE                       R9 P4
-       91 CAPTURE                          VAL R0
-       92 CAPTURE                          UPVAL U2
-       93 CAPTURE                          UPVAL U4
-       94 NAMECALL                         R7 R7 K6 ["Connect"]
-       96 CALL                             R7 2 1
-       97 SETTABLEKS                       R7 R6 K22 ["GamepadEmulatorStartUp"]
-       99 GETTABLEKS                       R6 R0 K11 ["connections"]
-      101 GETUPVAL                         R7 2
-      102 GETTABLEKS                       R7 R7 K23 ["VREmulatorStartUp"]
-      104 NEWCLOSURE                       R9 P5
-      105 CAPTURE                          VAL R0
-      106 CAPTURE                          UPVAL U2
-      107 NAMECALL                         R7 R7 K6 ["Connect"]
-      109 CALL                             R7 2 1
-      110 SETTABLEKS                       R7 R6 K23 ["VREmulatorStartUp"]
-      112 RETURN                           R0 0
+       62 GETUPVAL                         R7 0
+       63 GETTABLEKS                       R7 R7 K17 ["connectOnDmAboutToChange"]
+       65 MOVE                             R8 R2
+       66 NEWCLOSURE                       R9 P3
+       67 CAPTURE                          VAL R0
+       68 CALL                             R7 2 1
+       69 SETTABLEKS                       R7 R6 K18 ["CurrentDataModelTypeAboutToChangeConnection"]
+       71 GETUPVAL                         R6 1
+       72 GETTABLEKS                       R6 R6 K19 ["getFFlagReconnectDeviceSignalOnReopen"]
+       74 CALL                             R6 0 1
+       75 JUMPIF                           R6 ; [+12]
+       76 GETTABLEKS                       R6 R0 K11 ["connections"]
+       78 GETUPVAL                         R7 2
+       79 GETTABLEKS                       R7 R7 K20 ["EmulatedDeviceChanged"]
+       81 GETTABLEKS                       R9 R0 K21 ["onEmulatedDeviceChanged"]
+       83 NAMECALL                         R7 R7 K6 ["Connect"]
+       85 CALL                             R7 2 1
+       86 SETTABLEKS                       R7 R6 K22 ["EmulatedDeviceChangeConnection"]
+       88 GETTABLEKS                       R6 R0 K11 ["connections"]
+       90 GETUPVAL                         R7 2
+       91 GETTABLEKS                       R7 R7 K23 ["VRUserCFrameChanged"]
+       93 NEWCLOSURE                       R9 P4
+       94 CAPTURE                          VAL R0
+       95 CAPTURE                          UPVAL U3
+       96 NAMECALL                         R7 R7 K6 ["Connect"]
+       98 CALL                             R7 2 1
+       99 SETTABLEKS                       R7 R6 K24 ["VRActiveUserCFrameChangedConnection"]
+      101 GETTABLEKS                       R6 R0 K11 ["connections"]
+      103 GETUPVAL                         R7 2
+      104 GETTABLEKS                       R7 R7 K25 ["GamepadEmulatorStartUp"]
+      106 NEWCLOSURE                       R9 P5
+      107 CAPTURE                          UPVAL U1
+      108 CAPTURE                          VAL R0
+      109 NAMECALL                         R7 R7 K6 ["Connect"]
+      111 CALL                             R7 2 1
+      112 SETTABLEKS                       R7 R6 K25 ["GamepadEmulatorStartUp"]
+      114 GETTABLEKS                       R6 R0 K11 ["connections"]
+      116 GETUPVAL                         R7 2
+      117 GETTABLEKS                       R7 R7 K26 ["VREmulatorStartUp"]
+      119 NEWCLOSURE                       R9 P6
+      120 CAPTURE                          VAL R0
+      121 CAPTURE                          UPVAL U2
+      122 NAMECALL                         R7 R7 K6 ["Connect"]
+      124 CALL                             R7 2 1
+      125 SETTABLEKS                       R7 R6 K26 ["VREmulatorStartUp"]
+      127 GETUPVAL                         R6 1
+      128 GETTABLEKS                       R6 R6 K14 ["getFFlagStandaloneLazyLoad"]
+      130 CALL                             R6 0 1
+      131 JUMPIFNOT                        R6 ; [+8]
+      132 GETUPVAL                         R6 4
+      133 GETTABLEKS                       R6 R6 K27 ["fire"]
+      135 MOVE                             R7 R2
+      136 GETUPVAL                         R8 5
+      137 GETTABLEKS                       R8 R8 K28 ["PANEL_OPENED"]
+      139 CALL                             R6 2 0
+      140 RETURN                           R0 0
 
-PROTO_34:
+PROTO_39:
         0 GETTABLEKS                       R1 R0 K0 ["connections"]
         2 LOADNIL                          R2
         3 LOADNIL                          R3
@@ -737,7 +1030,7 @@ PROTO_34:
         8 FORGLOOP                         R1 2 ; [-4]
        10 RETURN                           R0 0
 
-PROTO_35:
+PROTO_40:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["callbacksRef"]
         3 GETTABLEKS                       R0 R0 K1 ["current"]
@@ -746,7 +1039,7 @@ PROTO_35:
         8 CALL                             R0 1 0
         9 RETURN                           R0 0
 
-PROTO_36:
+PROTO_41:
         0 GETIMPORT                        R0 K2 [task.delay]
         2 LOADN                            R1 0
         3 NEWCLOSURE                       R2 P0
@@ -754,7 +1047,7 @@ PROTO_36:
         5 CALL                             R0 2 0
         6 RETURN                           R0 0
 
-PROTO_37:
+PROTO_42:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["setIsMappingsDialogOpen"]
         3 GETUPVAL                         R2 1
@@ -763,7 +1056,7 @@ PROTO_37:
         7 CALL                             R0 1 0
         8 RETURN                           R0 0
 
-PROTO_38:
+PROTO_43:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["callbacksRef"]
         3 GETUPVAL                         R2 1
@@ -1116,7 +1409,7 @@ PROTO_38:
       498 CALL                             R2 2 -1
       499 RETURN                           R2 -1
 
-PROTO_39:
+PROTO_44:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["createElement"]
         3 GETUPVAL                         R2 1
@@ -1150,7 +1443,7 @@ PROTO_39:
        32 CALL                             R1 3 -1
        33 RETURN                           R1 -1
 
-PROTO_40:
+PROTO_45:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R0 K1 ["state"]
         4 GETTABLEKS                       R3 R1 K2 ["Plugin"]
@@ -1191,7 +1484,7 @@ PROTO_40:
        45 CALL                             R6 3 -1
        46 RETURN                           R6 -1
 
-PROTO_41:
+PROTO_46:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["createElement"]
         3 GETUPVAL                         R2 1
@@ -1279,112 +1572,131 @@ MAIN:
       121 CALL                             R23 1 1
       122 GETIMPORT                        R24 K5 [require]
       124 GETTABLEKS                       R25 R0 K24 ["Src"]
-      126 GETTABLEKS                       R25 R25 K35 ["Components"]
-      128 GETTABLEKS                       R25 R25 K40 ["RootContainerInputContextProvider"]
+      126 GETTABLEKS                       R25 R25 K18 ["Util"]
+      128 GETTABLEKS                       R25 R25 K40 ["shouldConnectGamepad"]
       130 CALL                             R24 1 1
       131 GETIMPORT                        R25 K5 [require]
       133 GETTABLEKS                       R26 R0 K24 ["Src"]
       135 GETTABLEKS                       R26 R26 K35 ["Components"]
-      137 GETTABLEKS                       R26 R26 K41 ["MappingsContextProvider"]
+      137 GETTABLEKS                       R26 R26 K41 ["RootContainerInputContextProvider"]
       139 CALL                             R25 1 1
       140 GETIMPORT                        R26 K5 [require]
       142 GETTABLEKS                       R27 R0 K24 ["Src"]
-      144 GETTABLEKS                       R27 R27 K18 ["Util"]
-      146 GETTABLEKS                       R27 R27 K42 ["MappingsContext"]
+      144 GETTABLEKS                       R27 R27 K35 ["Components"]
+      146 GETTABLEKS                       R27 R27 K42 ["MappingsContextProvider"]
       148 CALL                             R26 1 1
       149 GETIMPORT                        R27 K5 [require]
       151 GETTABLEKS                       R28 R0 K24 ["Src"]
       153 GETTABLEKS                       R28 R28 K18 ["Util"]
-      155 GETTABLEKS                       R28 R28 K43 ["MappingsActionsContext"]
+      155 GETTABLEKS                       R28 R28 K43 ["MappingsContext"]
       157 CALL                             R27 1 1
       158 GETIMPORT                        R28 K5 [require]
       160 GETTABLEKS                       R29 R0 K24 ["Src"]
       162 GETTABLEKS                       R29 R29 K18 ["Util"]
-      164 GETTABLEKS                       R29 R29 K44 ["MockableProxyPluginComponents"]
+      164 GETTABLEKS                       R29 R29 K44 ["MappingsActionsContext"]
       166 CALL                             R28 1 1
-      167 GETTABLEKS                       R28 R28 K45 ["StudioDeviceEmulator"]
-      169 GETIMPORT                        R29 K5 [require]
-      171 GETTABLEKS                       R30 R0 K24 ["Src"]
-      173 GETTABLEKS                       R30 R30 K35 ["Components"]
-      175 GETTABLEKS                       R30 R30 K46 ["MappingsDialog"]
-      177 CALL                             R29 1 1
+      167 GETIMPORT                        R29 K5 [require]
+      169 GETTABLEKS                       R30 R0 K24 ["Src"]
+      171 GETTABLEKS                       R30 R30 K18 ["Util"]
+      173 GETTABLEKS                       R30 R30 K45 ["MockableProxyPluginComponents"]
+      175 CALL                             R29 1 1
+      176 GETTABLEKS                       R29 R29 K46 ["StudioDeviceEmulator"]
       178 GETIMPORT                        R30 K5 [require]
       180 GETTABLEKS                       R31 R0 K24 ["Src"]
       182 GETTABLEKS                       R31 R31 K35 ["Components"]
-      184 GETTABLEKS                       R31 R31 K47 ["KeyboardInputsForwarder"]
+      184 GETTABLEKS                       R31 R31 K47 ["MappingsDialog"]
       186 CALL                             R30 1 1
       187 GETIMPORT                        R31 K5 [require]
       189 GETTABLEKS                       R32 R0 K24 ["Src"]
-      191 GETTABLEKS                       R32 R32 K18 ["Util"]
-      193 GETTABLEKS                       R32 R32 K48 ["activeInputsReducer"]
+      191 GETTABLEKS                       R32 R32 K35 ["Components"]
+      193 GETTABLEKS                       R32 R32 K48 ["KeyboardInputsForwarder"]
       195 CALL                             R31 1 1
       196 GETIMPORT                        R32 K5 [require]
       198 GETTABLEKS                       R33 R0 K24 ["Src"]
-      200 GETTABLEKS                       R33 R33 K35 ["Components"]
-      202 GETTABLEKS                       R33 R33 K49 ["VRControls"]
+      200 GETTABLEKS                       R33 R33 K18 ["Util"]
+      202 GETTABLEKS                       R33 R33 K49 ["activeInputsReducer"]
       204 CALL                             R32 1 1
-      205 GETTABLEKS                       R33 R1 K50 ["PureComponent"]
-      207 LOADK                            R35 K51 ["MainPlugin"]
-      208 NAMECALL                         R33 R33 K52 ["extend"]
-      210 CALL                             R33 2 1
-      211 GETIMPORT                        R34 K5 [require]
-      213 GETTABLEKS                       R35 R0 K24 ["Src"]
-      215 GETTABLEKS                       R35 R35 K18 ["Util"]
-      217 GETTABLEKS                       R35 R35 K53 ["DmBridge"]
-      219 CALL                             R34 1 1
-      220 LOADNIL                          R35
-      221 NEWCLOSURE                       R36 P0
-      222 CAPTURE                          REF R35
-      223 CAPTURE                          VAL R10
-      224 CAPTURE                          VAL R17
-      225 CAPTURE                          VAL R18
-      226 SETGLOBAL                        R36 K54 ["getLocalization"]
-      228 DUPCLOSURE                       R36 K55 [PROTO_20]
-      229 CAPTURE                          VAL R23
-      230 CAPTURE                          VAL R1
-      231 CAPTURE                          VAL R28
-      232 CAPTURE                          VAL R31
-      233 CAPTURE                          VAL R5
-      234 CAPTURE                          VAL R10
-      235 CAPTURE                          VAL R14
-      236 CAPTURE                          VAL R15
-      237 SETTABLEKS                       R36 R33 K56 ["init"]
-      239 DUPCLOSURE                       R36 K57 [PROTO_22]
-      240 CAPTURE                          VAL R23
-      241 SETTABLEKS                       R36 R33 K58 ["didUpdate"]
-      243 DUPCLOSURE                       R36 K59 [PROTO_33]
-      244 CAPTURE                          VAL R34
-      245 CAPTURE                          VAL R5
-      246 CAPTURE                          VAL R28
-      247 CAPTURE                          VAL R4
-      248 CAPTURE                          VAL R23
-      249 SETTABLEKS                       R36 R33 K60 ["didMount"]
-      251 DUPCLOSURE                       R36 K61 [PROTO_34]
-      252 SETTABLEKS                       R36 R33 K62 ["willUnmount"]
-      254 DUPCLOSURE                       R36 K63 [PROTO_40]
-      255 CAPTURE                          VAL R1
-      256 CAPTURE                          VAL R27
-      257 CAPTURE                          VAL R26
-      258 CAPTURE                          VAL R10
-      259 CAPTURE                          VAL R11
-      260 CAPTURE                          VAL R12
-      261 CAPTURE                          VAL R13
-      262 CAPTURE                          VAL R6
-      263 CAPTURE                          VAL R3
-      264 CAPTURE                          VAL R22
-      265 CAPTURE                          VAL R9
-      266 CAPTURE                          VAL R21
-      267 CAPTURE                          VAL R24
-      268 CAPTURE                          VAL R30
-      269 CAPTURE                          VAL R23
-      270 CAPTURE                          VAL R20
-      271 CAPTURE                          VAL R32
-      272 CAPTURE                          VAL R7
-      273 CAPTURE                          VAL R29
-      274 SETTABLEKS                       R36 R33 K64 ["render"]
-      276 DUPCLOSURE                       R36 K65 [PROTO_41]
-      277 CAPTURE                          VAL R1
-      278 CAPTURE                          VAL R25
-      279 CAPTURE                          VAL R33
-      280 CLOSEUPVALS                      R35
-      281 RETURN                           R36 1
+      205 GETIMPORT                        R33 K5 [require]
+      207 GETTABLEKS                       R34 R0 K24 ["Src"]
+      209 GETTABLEKS                       R34 R34 K35 ["Components"]
+      211 GETTABLEKS                       R34 R34 K50 ["VRControls"]
+      213 CALL                             R33 1 1
+      214 GETTABLEKS                       R34 R1 K51 ["PureComponent"]
+      216 LOADK                            R36 K52 ["MainPlugin"]
+      217 NAMECALL                         R34 R34 K53 ["extend"]
+      219 CALL                             R34 2 1
+      220 GETIMPORT                        R35 K5 [require]
+      222 GETTABLEKS                       R36 R0 K24 ["Src"]
+      224 GETTABLEKS                       R36 R36 K18 ["Util"]
+      226 GETTABLEKS                       R36 R36 K54 ["DmBridge"]
+      228 CALL                             R35 1 1
+      229 GETIMPORT                        R36 K5 [require]
+      231 GETTABLEKS                       R37 R0 K24 ["Src"]
+      233 GETTABLEKS                       R37 R37 K18 ["Util"]
+      235 GETTABLEKS                       R37 R37 K55 ["CrossDmSignals"]
+      237 CALL                             R36 1 1
+      238 GETIMPORT                        R37 K5 [require]
+      240 GETTABLEKS                       R38 R0 K6 ["Packages"]
+      242 GETTABLEKS                       R38 R38 K56 ["PluginLoader"]
+      244 CALL                             R37 1 1
+      245 GETTABLEKS                       R37 R37 K57 ["QueuedOneShotCrossDMPluginInvoke"]
+      247 LOADNIL                          R38
+      248 NEWCLOSURE                       R39 P0
+      249 CAPTURE                          REF R38
+      250 CAPTURE                          VAL R10
+      251 CAPTURE                          VAL R17
+      252 CAPTURE                          VAL R18
+      253 SETGLOBAL                        R39 K58 ["getLocalization"]
+      255 DUPCLOSURE                       R39 K59 [PROTO_26]
+      256 CAPTURE                          VAL R23
+      257 CAPTURE                          VAL R5
+      258 CAPTURE                          VAL R36
+      259 CAPTURE                          VAL R1
+      260 CAPTURE                          VAL R29
+      261 CAPTURE                          VAL R32
+      262 CAPTURE                          VAL R24
+      263 CAPTURE                          VAL R10
+      264 CAPTURE                          VAL R14
+      265 CAPTURE                          VAL R15
+      266 SETTABLEKS                       R39 R34 K60 ["init"]
+      268 DUPCLOSURE                       R39 K61 [PROTO_28]
+      269 CAPTURE                          VAL R5
+      270 CAPTURE                          VAL R23
+      271 SETTABLEKS                       R39 R34 K62 ["didUpdate"]
+      273 DUPCLOSURE                       R39 K63 [PROTO_38]
+      274 CAPTURE                          VAL R35
+      275 CAPTURE                          VAL R5
+      276 CAPTURE                          VAL R29
+      277 CAPTURE                          VAL R4
+      278 CAPTURE                          VAL R37
+      279 CAPTURE                          VAL R36
+      280 SETTABLEKS                       R39 R34 K64 ["didMount"]
+      282 DUPCLOSURE                       R39 K65 [PROTO_39]
+      283 SETTABLEKS                       R39 R34 K66 ["willUnmount"]
+      285 DUPCLOSURE                       R39 K67 [PROTO_45]
+      286 CAPTURE                          VAL R1
+      287 CAPTURE                          VAL R28
+      288 CAPTURE                          VAL R27
+      289 CAPTURE                          VAL R10
+      290 CAPTURE                          VAL R11
+      291 CAPTURE                          VAL R12
+      292 CAPTURE                          VAL R13
+      293 CAPTURE                          VAL R6
+      294 CAPTURE                          VAL R3
+      295 CAPTURE                          VAL R22
+      296 CAPTURE                          VAL R9
+      297 CAPTURE                          VAL R21
+      298 CAPTURE                          VAL R25
+      299 CAPTURE                          VAL R31
+      300 CAPTURE                          VAL R23
+      301 CAPTURE                          VAL R20
+      302 CAPTURE                          VAL R33
+      303 CAPTURE                          VAL R7
+      304 CAPTURE                          VAL R30
+      305 SETTABLEKS                       R39 R34 K68 ["render"]
+      307 DUPCLOSURE                       R39 K69 [PROTO_46]
+      308 CAPTURE                          VAL R1
+      309 CAPTURE                          VAL R26
+      310 CAPTURE                          VAL R34
+      311 CLOSEUPVALS                      R38
+      312 RETURN                           R39 1

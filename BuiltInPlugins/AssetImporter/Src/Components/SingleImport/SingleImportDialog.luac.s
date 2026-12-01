@@ -107,7 +107,7 @@ MAIN:
        49 GETIMPORT                        R10 K5 [require]
        51 GETTABLEKS                       R11 R0 K18 ["Src"]
        53 GETTABLEKS                       R11 R11 K19 ["Controllers"]
-       55 GETTABLEKS                       R11 R11 K20 ["SingleMeshController"]
+       55 GETTABLEKS                       R11 R11 K20 ["SingleImportController"]
        57 CALL                             R10 1 1
        58 GETIMPORT                        R11 K5 [require]
        60 GETTABLEKS                       R12 R0 K18 ["Src"]

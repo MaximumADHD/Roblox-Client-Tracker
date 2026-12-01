@@ -28,43 +28,68 @@ PROTO_1:
        15 RETURN                           R2 -1
 
 PROTO_2:
-        0 DUPTABLE                         R1 K2 [{"input", "options"}]
-        1 DUPTABLE                         R2 K9 [{["textPrompt"], ["schema"] = , ["predefinedSchema"], ["schemaDefinition"], ["imageS3Url"]}]
-        2 GETTABLEKS                       R3 R0 K3 ["textPrompt"]
-        4 SETTABLEKS                       R3 R2 K3 ["textPrompt"]
-        6 GETTABLEKS                       R4 R0 K10 ["partNames"]
-        8 JUMPIFNOTEQKNIL                  R4 ; [+7]
-       10 GETUPVAL                         R3 0
-       11 GETTABLEKS                       R3 R3 K11 ["MeshGenConstants"]
-       13 GETTABLEKS                       R3 R3 K12 ["PREDEFINED_SCHEMA_BODY"]
-       15 JUMP                             ; [+1]
-       16 LOADNIL                          R3
-       17 SETTABLEKS                       R3 R2 K6 ["predefinedSchema"]
-       19 GETTABLEKS                       R3 R0 K10 ["partNames"]
-       21 SETTABLEKS                       R3 R2 K7 ["schemaDefinition"]
-       23 GETTABLEKS                       R3 R0 K13 ["imageUrl"]
-       25 SETTABLEKS                       R3 R2 K8 ["imageS3Url"]
-       27 SETTABLEKS                       R2 R1 K0 ["input"]
-       29 DUPTABLE                         R2 K18 [{["adminOptions"] = , ["suggestedSize"], ["maxTriangleCount"], ["shouldGenerateTexture"]}]
-       30 DUPTABLE                         R3 K22 [{"x", "y", "z"}]
-       31 GETTABLEKS                       R4 R0 K23 ["size"]
-       33 GETTABLEKS                       R4 R4 K24 ["X"]
-       35 SETTABLEKS                       R4 R3 K19 ["x"]
-       37 GETTABLEKS                       R4 R0 K23 ["size"]
-       39 GETTABLEKS                       R4 R4 K25 ["Y"]
-       41 SETTABLEKS                       R4 R3 K20 ["y"]
-       43 GETTABLEKS                       R4 R0 K23 ["size"]
-       45 GETTABLEKS                       R4 R4 K26 ["Z"]
-       47 SETTABLEKS                       R4 R3 K21 ["z"]
-       49 SETTABLEKS                       R3 R2 K15 ["suggestedSize"]
-       51 GETTABLEKS                       R3 R0 K27 ["maxTriangles"]
-       53 SETTABLEKS                       R3 R2 K16 ["maxTriangleCount"]
-       55 GETTABLEKS                       R3 R0 K28 ["generateTextures"]
-       57 SETTABLEKS                       R3 R2 K17 ["shouldGenerateTexture"]
-       59 SETTABLEKS                       R2 R1 K1 ["options"]
-       61 RETURN                           R1 1
+        0 GETTABLEKS                       R1 R0 K0 ["type"]
+        2 JUMPIFNOTEQKS                    R1 K1 ["custom"] ; [+4]
+        4 GETTABLEKS                       R1 R0 K2 ["names"]
+        6 RETURN                           R1 1
+        7 GETTABLEKS                       R1 R0 K0 ["type"]
+        9 JUMPIFNOTEQKS                    R1 K3 ["number"] ; [+19]
+       11 GETIMPORT                        R1 K6 [table.create]
+       13 GETTABLEKS                       R2 R0 K7 ["count"]
+       15 CALL                             R1 1 1
+       16 LOADN                            R4 1
+       17 GETTABLEKS                       R2 R0 K7 ["count"]
+       19 LOADN                            R3 1
+       20 FORNPREP                         R2
+       21 LOADK                            R5 K8 ["Part%*"]
+       22 MOVE                             R7 R4
+       23 NAMECALL                         R5 R5 K9 ["format"]
+       25 CALL                             R5 2 1
+       26 SETTABLE                         R5 R1 R4
+       27 FORNLOOP                         R2
+       28 RETURN                           R1 1
+       29 LOADNIL                          R1
+       30 RETURN                           R1 1
 
 PROTO_3:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R2 R0 K0 ["parts"]
+        3 CALL                             R1 1 1
+        4 DUPTABLE                         R2 K3 [{"input", "options"}]
+        5 DUPTABLE                         R3 K10 [{["textPrompt"], ["schema"] = , ["predefinedSchema"], ["schemaDefinition"], ["imageS3Url"]}]
+        6 GETTABLEKS                       R4 R0 K4 ["textPrompt"]
+        8 SETTABLEKS                       R4 R3 K4 ["textPrompt"]
+       10 JUMPIFNOTEQKNIL                  R1 ; [+7]
+       12 GETUPVAL                         R4 1
+       13 GETTABLEKS                       R4 R4 K11 ["MeshGenConstants"]
+       15 GETTABLEKS                       R4 R4 K12 ["PREDEFINED_SCHEMA_BODY"]
+       17 JUMP                             ; [+1]
+       18 LOADNIL                          R4
+       19 SETTABLEKS                       R4 R3 K7 ["predefinedSchema"]
+       21 SETTABLEKS                       R1 R3 K8 ["schemaDefinition"]
+       23 GETTABLEKS                       R4 R0 K13 ["imageUrl"]
+       25 SETTABLEKS                       R4 R3 K9 ["imageS3Url"]
+       27 SETTABLEKS                       R3 R2 K1 ["input"]
+       29 DUPTABLE                         R3 K18 [{["adminOptions"] = , ["suggestedSize"], ["maxTriangleCount"], ["shouldGenerateTexture"]}]
+       30 DUPTABLE                         R4 K22 [{"x", "y", "z"}]
+       31 GETTABLEKS                       R5 R0 K23 ["size"]
+       33 GETTABLEKS                       R5 R5 K24 ["X"]
+       35 SETTABLEKS                       R5 R4 K19 ["x"]
+       37 GETTABLEKS                       R5 R0 K23 ["size"]
+       39 GETTABLEKS                       R5 R5 K25 ["Y"]
+       41 SETTABLEKS                       R5 R4 K20 ["y"]
+       43 GETTABLEKS                       R5 R0 K23 ["size"]
+       45 GETTABLEKS                       R5 R5 K26 ["Z"]
+       47 SETTABLEKS                       R5 R4 K21 ["z"]
+       49 SETTABLEKS                       R4 R3 K15 ["suggestedSize"]
+       51 GETTABLEKS                       R4 R0 K27 ["maxTriangles"]
+       53 SETTABLEKS                       R4 R3 K16 ["maxTriangleCount"]
+       55 GETTABLEKS                       R4 R0 K28 ["generateTextures"]
+       57 SETTABLEKS                       R4 R3 K17 ["shouldGenerateTexture"]
+       59 SETTABLEKS                       R3 R2 K2 ["options"]
+       61 RETURN                           R2 1
+
+PROTO_4:
         0 LENGTH                           R3 R0
         1 LOADN                            R4 0
         2 JUMPIFLT                         R4 R3 ; [+2]
@@ -117,7 +142,7 @@ PROTO_3:
        66 CALL                             R4 1 0
        67 RETURN                           R1 1
 
-PROTO_4:
+PROTO_5:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["CurrentCamera"]
         3 JUMPIFNOTEQKNIL                  R1 ; [+2]
@@ -149,7 +174,7 @@ PROTO_4:
        41 CALL                             R6 2 0
        42 RETURN                           R0 0
 
-PROTO_5:
+PROTO_6:
         0 GETIMPORT                        R1 K1 [game]
         2 LOADK                            R3 K2 ["rbxassetid://%*"]
         3 MOVE                             R5 R0
@@ -159,7 +184,7 @@ PROTO_5:
         9 CALL                             R1 2 -1
        10 RETURN                           R1 -1
 
-PROTO_6:
+PROTO_7:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["postGenerateModelAsync"]
         3 DUPTABLE                         R1 K6 [{["robloxctxRcc"] = False, ["robloxctxAuthenticatedUserid"], ["robloxApiKey"], ["body"]}]
@@ -189,7 +214,7 @@ PROTO_6:
        35 CALL                             R0 1 -1
        36 RETURN                           R0 -1
 
-PROTO_7:
+PROTO_8:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["callWithOptions"]
         3 NEWCLOSURE                       R2 P0
@@ -234,7 +259,7 @@ PROTO_7:
        55 CALL                             R3 2 0
        56 RETURN                           R2 1
 
-PROTO_8:
+PROTO_9:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["getModelGenerationStatusAsync"]
         3 DUPTABLE                         R1 K6 [{["robloxctxRcc"] = False, ["robloxctxAuthenticatedUserid"], ["modelGenerationId"], ["robloxApiKey"]}]
@@ -262,7 +287,7 @@ PROTO_8:
        33 CALL                             R0 1 -1
        34 RETURN                           R0 -1
 
-PROTO_9:
+PROTO_10:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["callWithOptions"]
         3 NEWCLOSURE                       R2 P0
@@ -305,17 +330,17 @@ PROTO_9:
        55 SETTABLEKS                       R3 R2 K15 ["status"]
        57 RETURN                           R2 1
 
-PROTO_10:
+PROTO_11:
         0 GETUPVAL                         R0 0
         1 RETURN                           R0 1
 
-PROTO_11:
+PROTO_12:
         0 GETUPVAL                         R3 0
         1 GETTABLE                         R2 R3 R0
         2 ORK                              R1 R2 K0 ["Failed to generate mesh."]
         3 RETURN                           R1 1
 
-PROTO_12:
+PROTO_13:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 CALL                             R1 1 1
@@ -326,14 +351,14 @@ PROTO_12:
         9 MOVE                             R4 R1
        10 NEWCLOSURE                       R5 P0
        11 CAPTURE                          VAL R1
-       12 DUPCLOSURE                       R6 K2 [PROTO_11]
+       12 DUPCLOSURE                       R6 K2 [PROTO_12]
        13 CAPTURE                          UPVAL U3
        14 LOADK                            R7 K3 ["FailedToGenerate"]
        15 LOADK                            R8 K4 ["MeshGen"]
        16 CALL                             R2 6 -1
        17 RETURN                           R2 -1
 
-PROTO_13:
+PROTO_14:
         0 GETIMPORT                        R1 K1 [error]
         2 GETUPVAL                         R2 0
         3 GETIMPORT                        R3 K3 [select]
@@ -351,7 +376,7 @@ PROTO_13:
        18 CALL                             R1 2 0
        19 RETURN                           R0 0
 
-PROTO_14:
+PROTO_15:
         0 GETIMPORT                        R1 K1 [game]
         2 GETTABLEKS                       R1 R1 K2 ["GameId"]
         4 GETUPVAL                         R2 0
@@ -386,7 +411,7 @@ PROTO_14:
        44 LOADNIL                          R5
        45 SETTABLEKS                       R5 R4 K8 ["robloxApiKey"]
        47 DUPTABLE                         R5 K19 [{"throwError", "debugLog"}]
-       48 DUPCLOSURE                       R6 K20 [PROTO_13]
+       48 DUPCLOSURE                       R6 K20 [PROTO_14]
        49 CAPTURE                          UPVAL U4
        50 CAPTURE                          UPVAL U5
        51 SETTABLEKS                       R6 R5 K17 ["throwError"]
@@ -398,7 +423,7 @@ PROTO_14:
        60 GETTABLEKS                       R3 R2 K22 ["assetId"]
        62 RETURN                           R3 1
 
-PROTO_15:
+PROTO_16:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R3 R0 K0 ["assetId"]
@@ -436,7 +461,7 @@ PROTO_15:
        48 CALL                             R3 1 0
        49 RETURN                           R1 1
 
-PROTO_16:
+PROTO_17:
         0 MOVE                             R1 R0
         1 JUMPIF                           R1 ; [+2]
         2 NEWTABLE                         R1 0 0
@@ -520,50 +545,57 @@ MAIN:
        33 GETIMPORT                        R5 K10 [require]
        35 GETTABLEKS                       R6 R2 K14 ["Src"]
        37 GETTABLEKS                       R6 R6 K15 ["Util"]
-       39 GETTABLEKS                       R6 R6 K16 ["StudioEndpointUtil"]
+       39 GETTABLEKS                       R6 R6 K16 ["MeshGenViewModel"]
        41 CALL                             R5 1 1
        42 GETIMPORT                        R6 K10 [require]
        44 GETTABLEKS                       R7 R2 K14 ["Src"]
-       46 GETTABLEKS                       R7 R7 K17 ["Host"]
-       48 GETTABLEKS                       R7 R7 K18 ["Services"]
-       50 GETTABLEKS                       R7 R7 K19 ["createRecordingService"]
-       52 CALL                             R6 1 1
-       53 GETIMPORT                        R7 K10 [require]
-       55 GETTABLEKS                       R8 R2 K20 ["Bin"]
-       57 GETTABLEKS                       R8 R8 K21 ["Common"]
-       59 GETTABLEKS                       R8 R8 K22 ["defineLuaFlags"]
+       46 GETTABLEKS                       R7 R7 K15 ["Util"]
+       48 GETTABLEKS                       R7 R7 K17 ["StudioEndpointUtil"]
+       50 CALL                             R6 1 1
+       51 GETIMPORT                        R7 K10 [require]
+       53 GETTABLEKS                       R8 R2 K14 ["Src"]
+       55 GETTABLEKS                       R8 R8 K18 ["Host"]
+       57 GETTABLEKS                       R8 R8 K19 ["Services"]
+       59 GETTABLEKS                       R8 R8 K20 ["createRecordingService"]
        61 CALL                             R7 1 1
        62 GETIMPORT                        R8 K10 [require]
-       64 GETTABLEKS                       R9 R2 K14 ["Src"]
-       66 GETTABLEKS                       R9 R9 K15 ["Util"]
-       68 GETTABLEKS                       R9 R9 K23 ["formatBackendError"]
+       64 GETTABLEKS                       R9 R2 K21 ["Bin"]
+       66 GETTABLEKS                       R9 R9 K22 ["Common"]
+       68 GETTABLEKS                       R9 R9 K23 ["defineLuaFlags"]
        70 CALL                             R8 1 1
-       71 DUPTABLE                         R9 K28 [{["FailedToGenerate"] = "Failed to generate mesh.", ["UserCancelled"] = "Mesh generation was canceled."}]
-       72 DUPCLOSURE                       R10 K29 [PROTO_0]
-       73 CAPTURE                          VAL R7
-       74 DUPCLOSURE                       R11 K30 [PROTO_1]
-       75 CAPTURE                          VAL R8
-       76 CAPTURE                          VAL R5
-       77 DUPCLOSURE                       R12 K31 [PROTO_2]
-       78 CAPTURE                          VAL R3
-       79 DUPCLOSURE                       R13 K32 [PROTO_3]
-       80 CAPTURE                          VAL R3
-       81 DUPCLOSURE                       R14 K33 [PROTO_4]
-       82 CAPTURE                          VAL R1
-       83 CAPTURE                          VAL R3
-       84 DUPCLOSURE                       R15 K34 [PROTO_5]
-       85 DUPCLOSURE                       R16 K35 [PROTO_16]
-       86 CAPTURE                          VAL R4
-       87 CAPTURE                          VAL R15
-       88 CAPTURE                          VAL R6
+       71 GETIMPORT                        R9 K10 [require]
+       73 GETTABLEKS                       R10 R2 K14 ["Src"]
+       75 GETTABLEKS                       R10 R10 K15 ["Util"]
+       77 GETTABLEKS                       R10 R10 K24 ["formatBackendError"]
+       79 CALL                             R9 1 1
+       80 DUPTABLE                         R10 K29 [{["FailedToGenerate"] = "Failed to generate mesh.", ["UserCancelled"] = "Mesh generation was canceled."}]
+       81 DUPCLOSURE                       R11 K30 [PROTO_0]
+       82 CAPTURE                          VAL R8
+       83 DUPCLOSURE                       R12 K31 [PROTO_1]
+       84 CAPTURE                          VAL R9
+       85 CAPTURE                          VAL R6
+       86 DUPCLOSURE                       R13 K32 [PROTO_2]
+       87 DUPCLOSURE                       R14 K33 [PROTO_3]
+       88 CAPTURE                          VAL R13
        89 CAPTURE                          VAL R3
-       90 CAPTURE                          VAL R5
-       91 CAPTURE                          VAL R0
-       92 CAPTURE                          VAL R7
-       93 CAPTURE                          VAL R12
-       94 CAPTURE                          VAL R8
-       95 CAPTURE                          VAL R9
-       96 CAPTURE                          VAL R13
-       97 CAPTURE                          VAL R14
-       98 CAPTURE                          VAL R1
-       99 RETURN                           R16 1
+       90 DUPCLOSURE                       R15 K34 [PROTO_4]
+       91 CAPTURE                          VAL R3
+       92 DUPCLOSURE                       R16 K35 [PROTO_5]
+       93 CAPTURE                          VAL R1
+       94 CAPTURE                          VAL R3
+       95 DUPCLOSURE                       R17 K36 [PROTO_6]
+       96 DUPCLOSURE                       R18 K37 [PROTO_17]
+       97 CAPTURE                          VAL R4
+       98 CAPTURE                          VAL R17
+       99 CAPTURE                          VAL R7
+      100 CAPTURE                          VAL R3
+      101 CAPTURE                          VAL R6
+      102 CAPTURE                          VAL R0
+      103 CAPTURE                          VAL R8
+      104 CAPTURE                          VAL R14
+      105 CAPTURE                          VAL R9
+      106 CAPTURE                          VAL R10
+      107 CAPTURE                          VAL R15
+      108 CAPTURE                          VAL R16
+      109 CAPTURE                          VAL R1
+      110 RETURN                           R18 1

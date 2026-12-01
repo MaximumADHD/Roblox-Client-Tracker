@@ -212,27 +212,80 @@ PROTO_8:
         8 RETURN                           R0 0
 
 PROTO_9:
+        0 LOADB                            R1 1
+        1 SETUPVAL                         R1 0
+        2 GETUPVAL                         R1 1
+        3 GETTABLEKS                       R1 R1 K0 ["setRect"]
+        5 MOVE                             R2 R0
+        6 CALL                             R1 1 0
+        7 RETURN                           R0 0
+
+PROTO_10:
+        0 GETUPVAL                         R0 0
+        1 NAMECALL                         R0 R0 K0 ["GetSystemButtonRectAsync"]
+        3 CALL                             R0 1 1
+        4 GETUPVAL                         R1 1
+        5 JUMPIFNOT                        R1 ; [+7]
+        6 GETUPVAL                         R1 2
+        7 JUMPIF                           R1 ; [+5]
+        8 GETUPVAL                         R1 3
+        9 GETTABLEKS                       R1 R1 K1 ["setRect"]
+       11 MOVE                             R2 R0
+       12 CALL                             R1 1 0
+       13 RETURN                           R0 0
+
+PROTO_11:
+        0 LOADB                            R0 0
+        1 SETUPVAL                         R0 0
+        2 GETUPVAL                         R0 1
+        3 NAMECALL                         R0 R0 K0 ["Disconnect"]
+        5 CALL                             R0 1 0
+        6 RETURN                           R0 0
+
+PROTO_12:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["WindowChromeController"]
         2 NAMECALL                         R0 R0 K1 ["GetPluginComponent"]
         4 CALL                             R0 2 1
-        5 GETIMPORT                        R1 K4 [task.spawn]
-        7 NEWCLOSURE                       R2 P0
-        8 CAPTURE                          VAL R0
-        9 CAPTURE                          UPVAL U1
-       10 CALL                             R1 1 1
-       11 GETTABLEKS                       R2 R0 K5 ["SystemButtonRectChanged"]
-       13 NEWCLOSURE                       R4 P1
-       14 CAPTURE                          VAL R1
-       15 CAPTURE                          UPVAL U1
-       16 NAMECALL                         R2 R2 K6 ["Connect"]
-       18 CALL                             R2 2 1
-       19 NEWCLOSURE                       R3 P2
-       20 CAPTURE                          VAL R1
-       21 CAPTURE                          VAL R2
-       22 RETURN                           R3 1
+        5 GETUPVAL                         R1 1
+        6 JUMPIF                           R1 ; [+18]
+        7 GETIMPORT                        R1 K4 [task.spawn]
+        9 NEWCLOSURE                       R2 P0
+       10 CAPTURE                          VAL R0
+       11 CAPTURE                          UPVAL U2
+       12 CALL                             R1 1 1
+       13 GETTABLEKS                       R2 R0 K5 ["SystemButtonRectChanged"]
+       15 NEWCLOSURE                       R4 P1
+       16 CAPTURE                          VAL R1
+       17 CAPTURE                          UPVAL U2
+       18 NAMECALL                         R2 R2 K6 ["Connect"]
+       20 CALL                             R2 2 1
+       21 NEWCLOSURE                       R3 P2
+       22 CAPTURE                          VAL R1
+       23 CAPTURE                          VAL R2
+       24 RETURN                           R3 1
+       25 LOADB                            R1 1
+       26 LOADB                            R2 0
+       27 GETTABLEKS                       R3 R0 K5 ["SystemButtonRectChanged"]
+       29 NEWCLOSURE                       R5 P3
+       30 CAPTURE                          REF R2
+       31 CAPTURE                          UPVAL U2
+       32 NAMECALL                         R3 R3 K6 ["Connect"]
+       34 CALL                             R3 2 1
+       35 GETIMPORT                        R4 K4 [task.spawn]
+       37 NEWCLOSURE                       R5 P4
+       38 CAPTURE                          VAL R0
+       39 CAPTURE                          REF R1
+       40 CAPTURE                          REF R2
+       41 CAPTURE                          UPVAL U2
+       42 CALL                             R4 1 0
+       43 NEWCLOSURE                       R4 P5
+       44 CAPTURE                          REF R1
+       45 CAPTURE                          VAL R3
+       46 CLOSEUPVALS                      R1
+       47 RETURN                           R4 1
 
-PROTO_10:
+PROTO_13:
         0 GETUPVAL                         R2 0
         1 CALL                             R2 0 1
         2 FASTCALL2K                       ASSERT R2 K0 ; [+4]
@@ -256,29 +309,30 @@ PROTO_10:
        25 GETUPVAL                         R3 6
        26 NEWCLOSURE                       R4 P2
        27 CAPTURE                          VAL R0
-       28 CAPTURE                          VAL R1
-       29 NEWTABLE                         R5 0 2
-       31 MOVE                             R6 R0
-       32 MOVE                             R7 R1
-       33 SETLIST                          R5 R6 2 [1]
-       35 CALL                             R3 2 0
-       36 GETUPVAL                         R3 7
-       37 GETTABLEKS                       R3 R3 K4 ["useSignalBinding"]
-       39 GETTABLEKS                       R4 R1 K5 ["getLeftPadding"]
-       41 CALL                             R3 1 1
-       42 GETUPVAL                         R4 7
-       43 GETTABLEKS                       R4 R4 K4 ["useSignalBinding"]
-       45 GETTABLEKS                       R5 R1 K6 ["getRightPadding"]
-       47 CALL                             R4 1 1
-       48 GETUPVAL                         R5 7
-       49 GETTABLEKS                       R5 R5 K7 ["useSignalState"]
-       51 GETTABLEKS                       R6 R1 K8 ["getSide"]
-       53 CALL                             R5 1 1
-       54 MOVE                             R6 R3
-       55 MOVE                             R7 R4
-       56 MOVE                             R8 R5
-       57 MOVE                             R9 R2
-       58 RETURN                           R6 4
+       28 CAPTURE                          UPVAL U7
+       29 CAPTURE                          VAL R1
+       30 NEWTABLE                         R5 0 2
+       32 MOVE                             R6 R0
+       33 MOVE                             R7 R1
+       34 SETLIST                          R5 R6 2 [1]
+       36 CALL                             R3 2 0
+       37 GETUPVAL                         R3 8
+       38 GETTABLEKS                       R3 R3 K4 ["useSignalBinding"]
+       40 GETTABLEKS                       R4 R1 K5 ["getLeftPadding"]
+       42 CALL                             R3 1 1
+       43 GETUPVAL                         R4 8
+       44 GETTABLEKS                       R4 R4 K4 ["useSignalBinding"]
+       46 GETTABLEKS                       R5 R1 K6 ["getRightPadding"]
+       48 CALL                             R4 1 1
+       49 GETUPVAL                         R5 8
+       50 GETTABLEKS                       R5 R5 K7 ["useSignalState"]
+       52 GETTABLEKS                       R6 R1 K8 ["getSide"]
+       54 CALL                             R5 1 1
+       55 MOVE                             R6 R3
+       56 MOVE                             R7 R4
+       57 MOVE                             R8 R5
+       58 MOVE                             R9 R2
+       59 RETURN                           R6 4
 
 MAIN:
         0 PREPVARARGS                      0
@@ -306,20 +360,25 @@ MAIN:
        38 GETTABLEKS                       R8 R8 K14 ["SharedFlags"]
        40 GETTABLEKS                       R8 R8 K15 ["getFeatureStudioCustomWindowChrome"]
        42 CALL                             R7 1 1
-       43 GETIMPORT                        R8 K18 [Rect.new]
-       45 GETIMPORT                        R9 K21 [Vector2.zero]
-       47 GETIMPORT                        R10 K21 [Vector2.zero]
-       49 CALL                             R8 2 1
-       50 GETIMPORT                        R9 K23 [UDim2.new]
-       52 CALL                             R9 0 1
-       53 DUPCLOSURE                       R10 K24 [PROTO_0]
-       54 DUPCLOSURE                       R11 K25 [PROTO_10]
-       55 CAPTURE                          VAL R7
-       56 CAPTURE                          VAL R6
-       57 CAPTURE                          VAL R2
-       58 CAPTURE                          VAL R8
-       59 CAPTURE                          VAL R9
-       60 CAPTURE                          VAL R4
-       61 CAPTURE                          VAL R5
-       62 CAPTURE                          VAL R3
-       63 RETURN                           R11 1
+       43 GETIMPORT                        R8 K17 [game]
+       45 LOADK                            R10 K18 ["RibbonSystemMenuHeightFix"]
+       46 NAMECALL                         R8 R8 K19 ["GetFastFlag"]
+       48 CALL                             R8 2 1
+       49 GETIMPORT                        R9 K22 [Rect.new]
+       51 GETIMPORT                        R10 K25 [Vector2.zero]
+       53 GETIMPORT                        R11 K25 [Vector2.zero]
+       55 CALL                             R9 2 1
+       56 GETIMPORT                        R10 K27 [UDim2.new]
+       58 CALL                             R10 0 1
+       59 DUPCLOSURE                       R11 K28 [PROTO_0]
+       60 DUPCLOSURE                       R12 K29 [PROTO_13]
+       61 CAPTURE                          VAL R7
+       62 CAPTURE                          VAL R6
+       63 CAPTURE                          VAL R2
+       64 CAPTURE                          VAL R9
+       65 CAPTURE                          VAL R10
+       66 CAPTURE                          VAL R4
+       67 CAPTURE                          VAL R5
+       68 CAPTURE                          VAL R8
+       69 CAPTURE                          VAL R3
+       70 RETURN                           R12 1

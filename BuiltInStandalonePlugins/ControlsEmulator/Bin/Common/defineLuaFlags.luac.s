@@ -28,6 +28,13 @@ PROTO_3:
 
 PROTO_4:
         0 GETIMPORT                        R0 K1 [game]
+        2 LOADK                            R2 K2 ["ControlsEmulatorStandaloneLazyLoad"]
+        3 NAMECALL                         R0 R0 K3 ["GetFastFlag"]
+        5 CALL                             R0 2 -1
+        6 RETURN                           R0 -1
+
+PROTO_5:
+        0 GETIMPORT                        R0 K1 [game]
         2 LOADK                            R2 K2 ["EnableMicroGamepadKeycodes"]
         3 NAMECALL                         R0 R0 K3 ["GetEngineFeature"]
         5 CALL                             R0 2 -1
@@ -55,15 +62,22 @@ MAIN:
        25 LOADB                            R3 0
        26 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
        28 CALL                             R0 3 0
-       29 DUPTABLE                         R0 K12 [{"getFFlagStudioDeviceSimulatorAndroidTV", "getFFlagReconnectDeviceSignalOnReopen", "getFFlagWaitForDeviceEmulator", "getFFlagVRFooterFitContent", "getEngineFeatureEnableMicroGamepadKeycodes"}]
-       30 DUPCLOSURE                       R1 K13 [PROTO_0]
-       31 SETTABLEKS                       R1 R0 K7 ["getFFlagStudioDeviceSimulatorAndroidTV"]
-       33 DUPCLOSURE                       R1 K14 [PROTO_1]
-       34 SETTABLEKS                       R1 R0 K8 ["getFFlagReconnectDeviceSignalOnReopen"]
-       36 DUPCLOSURE                       R1 K15 [PROTO_2]
-       37 SETTABLEKS                       R1 R0 K9 ["getFFlagWaitForDeviceEmulator"]
-       39 DUPCLOSURE                       R1 K16 [PROTO_3]
-       40 SETTABLEKS                       R1 R0 K10 ["getFFlagVRFooterFitContent"]
-       42 DUPCLOSURE                       R1 K17 [PROTO_4]
-       43 SETTABLEKS                       R1 R0 K11 ["getEngineFeatureEnableMicroGamepadKeycodes"]
-       45 RETURN                           R0 1
+       29 GETIMPORT                        R0 K1 [game]
+       31 LOADK                            R2 K7 ["ControlsEmulatorStandaloneLazyLoad"]
+       32 LOADB                            R3 0
+       33 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
+       35 CALL                             R0 3 0
+       36 DUPTABLE                         R0 K14 [{"getFFlagStudioDeviceSimulatorAndroidTV", "getFFlagReconnectDeviceSignalOnReopen", "getFFlagWaitForDeviceEmulator", "getFFlagVRFooterFitContent", "getFFlagStandaloneLazyLoad", "getEngineFeatureEnableMicroGamepadKeycodes"}]
+       37 DUPCLOSURE                       R1 K15 [PROTO_0]
+       38 SETTABLEKS                       R1 R0 K8 ["getFFlagStudioDeviceSimulatorAndroidTV"]
+       40 DUPCLOSURE                       R1 K16 [PROTO_1]
+       41 SETTABLEKS                       R1 R0 K9 ["getFFlagReconnectDeviceSignalOnReopen"]
+       43 DUPCLOSURE                       R1 K17 [PROTO_2]
+       44 SETTABLEKS                       R1 R0 K10 ["getFFlagWaitForDeviceEmulator"]
+       46 DUPCLOSURE                       R1 K18 [PROTO_3]
+       47 SETTABLEKS                       R1 R0 K11 ["getFFlagVRFooterFitContent"]
+       49 DUPCLOSURE                       R1 K19 [PROTO_4]
+       50 SETTABLEKS                       R1 R0 K12 ["getFFlagStandaloneLazyLoad"]
+       52 DUPCLOSURE                       R1 K20 [PROTO_5]
+       53 SETTABLEKS                       R1 R0 K13 ["getEngineFeatureEnableMicroGamepadKeycodes"]
+       55 RETURN                           R0 1

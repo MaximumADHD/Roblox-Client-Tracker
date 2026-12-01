@@ -5,5 +5,20 @@ MAIN:
         4 LOADB                            R3 0
         5 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
         7 CALL                             R0 3 0
-        8 LOADNIL                          R0
-        9 RETURN                           R0 1
+        8 GETIMPORT                        R0 K1 [game]
+       10 LOADK                            R2 K4 ["RibbonSystemMenuHeightFix"]
+       11 LOADB                            R3 0
+       12 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
+       14 CALL                             R0 3 0
+       15 GETIMPORT                        R0 K1 [game]
+       17 LOADK                            R2 K5 ["EnableSystemMenuDebugLogging"]
+       18 LOADB                            R3 0
+       19 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
+       21 CALL                             R0 3 0
+       22 GETIMPORT                        R0 K1 [game]
+       24 LOADK                            R2 K6 ["SystemMenuTopBarHeight"]
+       25 LOADN                            R3 32
+       26 NAMECALL                         R0 R0 K7 ["DefineFastInt"]
+       28 CALL                             R0 3 0
+       29 LOADNIL                          R0
+       30 RETURN                           R0 1

@@ -22,6 +22,13 @@ PROTO_2:
         8 RETURN                           R0 0
 
 PROTO_3:
+        0 LOADB                            R0 0
+        1 RETURN                           R0 1
+
+PROTO_4:
+        0 RETURN                           R1 1
+
+PROTO_5:
         0 GETUPVAL                         R0 0
         1 JUMPIF                           R0 ; [+2]
         2 LOADNIL                          R0
@@ -98,92 +105,129 @@ PROTO_3:
        96 NEWCLOSURE                       R5 P2
        97 CAPTURE                          UPVAL U9
        98 SETTABLEKS                       R5 R4 K8 ["onClickAway"]
-      100 GETUPVAL                         R5 10
-      101 GETTABLEKS                       R5 R5 K24 ["JointTranslateHandlesImplementation"]
-      103 GETTABLEKS                       R5 R5 K1 ["new"]
-      105 MOVE                             R6 R1
-      106 GETUPVAL                         R7 12
-      107 GETUPVAL                         R8 0
-      108 GETUPVAL                         R9 13
-      109 CALL                             R5 4 1
-      110 GETUPVAL                         R6 10
-      111 GETTABLEKS                       R6 R6 K25 ["JointRotateHandlesImplementation"]
-      113 GETTABLEKS                       R6 R6 K1 ["new"]
-      115 MOVE                             R7 R1
-      116 GETUPVAL                         R8 12
-      117 GETUPVAL                         R9 0
-      118 GETUPVAL                         R10 13
-      119 CALL                             R6 4 1
-      120 NEWTABLE                         R7 0 2
-      122 GETUPVAL                         R8 14
-      123 GETTABLEKS                       R8 R8 K1 ["new"]
-      125 MOVE                             R9 R1
-      126 DUPTABLE                         R10 K28 [{["Summonable"] = True}]
-      127 MOVE                             R11 R5
-      128 CALL                             R8 3 1
-      129 GETUPVAL                         R9 15
-      130 GETTABLEKS                       R9 R9 K1 ["new"]
-      132 MOVE                             R10 R1
-      133 DUPTABLE                         R11 K28 [{["Summonable"] = True}]
-      134 MOVE                             R12 R6
-      135 CALL                             R9 3 1
-      136 SETLIST                          R7 R8 2 [1]
-      138 MOVE                             R2 R7
-      139 DUPTABLE                         R7 K13 [{"Mouse", "DraggerContext", "DraggerSchema", "DraggerSettings"}]
-      140 SETTABLEKS                       R0 R7 K9 ["Mouse"]
-      142 SETTABLEKS                       R1 R7 K10 ["DraggerContext"]
-      144 GETUPVAL                         R8 10
-      145 SETTABLEKS                       R8 R7 K11 ["DraggerSchema"]
-      147 DUPTABLE                         R8 K29 [{["AnalyticsName"] = "HRDDragger", ["AllowDragSelect"] = False, ["AllowFreeformDrag"] = False, ["ShowLocalSpaceIndicator"] = True, ["ShowPivotIndicator"] = True, ["HandlesList"]}]
-      148 SETTABLEKS                       R2 R8 K21 ["HandlesList"]
-      150 SETTABLEKS                       R8 R7 K12 ["DraggerSettings"]
-      152 RETURN                           R7 1
+      100 GETUPVAL                         R5 12
+      101 JUMPIFNOT                        R5 ; [+40]
+      102 DUPCLOSURE                       R5 K24 [PROTO_3]
+      103 SETTABLEKS                       R5 R4 K25 ["shouldGridSnap"]
+      105 DUPCLOSURE                       R5 K26 [PROTO_4]
+      106 SETTABLEKS                       R5 R4 K27 ["snapToGridSize"]
+      108 GETUPVAL                         R5 10
+      109 GETTABLEKS                       R5 R5 K28 ["JointSizeHandlesImplementation"]
+      111 GETTABLEKS                       R5 R5 K1 ["new"]
+      113 MOVE                             R6 R1
+      114 GETUPVAL                         R7 0
+      115 GETUPVAL                         R8 13
+      116 CALL                             R5 3 1
+      117 DUPTABLE                         R6 K13 [{"Mouse", "DraggerContext", "DraggerSchema", "DraggerSettings"}]
+      118 SETTABLEKS                       R0 R6 K9 ["Mouse"]
+      120 SETTABLEKS                       R1 R6 K10 ["DraggerContext"]
+      122 GETUPVAL                         R7 10
+      123 SETTABLEKS                       R7 R6 K11 ["DraggerSchema"]
+      125 DUPTABLE                         R7 K22 [{["AnalyticsName"] = "HRDDragger", ["AllowDragSelect"] = False, ["AllowFreeformDrag"] = False, ["ShowLocalSpaceIndicator"] = False, ["ShowPivotIndicator"] = False, ["HandlesList"]}]
+      126 NEWTABLE                         R8 0 1
+      128 GETUPVAL                         R9 14
+      129 GETTABLEKS                       R9 R9 K1 ["new"]
+      131 MOVE                             R10 R1
+      132 DUPTABLE                         R11 K30 [{["Summonable"] = False}]
+      133 MOVE                             R12 R5
+      134 CALL                             R9 3 1
+      135 SETLIST                          R8 R9 1 [1]
+      137 SETTABLEKS                       R8 R7 K21 ["HandlesList"]
+      139 SETTABLEKS                       R7 R6 K12 ["DraggerSettings"]
+      141 RETURN                           R6 1
+      142 GETUPVAL                         R5 10
+      143 GETTABLEKS                       R5 R5 K31 ["JointTranslateHandlesImplementation"]
+      145 GETTABLEKS                       R5 R5 K1 ["new"]
+      147 MOVE                             R6 R1
+      148 GETUPVAL                         R7 15
+      149 GETUPVAL                         R8 0
+      150 GETUPVAL                         R9 13
+      151 CALL                             R5 4 1
+      152 GETUPVAL                         R6 10
+      153 GETTABLEKS                       R6 R6 K32 ["JointRotateHandlesImplementation"]
+      155 GETTABLEKS                       R6 R6 K1 ["new"]
+      157 MOVE                             R7 R1
+      158 GETUPVAL                         R8 15
+      159 GETUPVAL                         R9 0
+      160 GETUPVAL                         R10 13
+      161 CALL                             R6 4 1
+      162 NEWTABLE                         R7 0 2
+      164 GETUPVAL                         R8 16
+      165 GETTABLEKS                       R8 R8 K1 ["new"]
+      167 MOVE                             R9 R1
+      168 DUPTABLE                         R10 K34 [{["Summonable"] = True}]
+      169 MOVE                             R11 R5
+      170 CALL                             R8 3 1
+      171 GETUPVAL                         R9 17
+      172 GETTABLEKS                       R9 R9 K1 ["new"]
+      174 MOVE                             R10 R1
+      175 DUPTABLE                         R11 K34 [{["Summonable"] = True}]
+      176 MOVE                             R12 R6
+      177 CALL                             R9 3 1
+      178 SETLIST                          R7 R8 2 [1]
+      180 MOVE                             R2 R7
+      181 DUPTABLE                         R7 K13 [{"Mouse", "DraggerContext", "DraggerSchema", "DraggerSettings"}]
+      182 SETTABLEKS                       R0 R7 K9 ["Mouse"]
+      184 SETTABLEKS                       R1 R7 K10 ["DraggerContext"]
+      186 GETUPVAL                         R8 10
+      187 SETTABLEKS                       R8 R7 K11 ["DraggerSchema"]
+      189 DUPTABLE                         R8 K35 [{["AnalyticsName"] = "HRDDragger", ["AllowDragSelect"] = False, ["AllowFreeformDrag"] = False, ["ShowLocalSpaceIndicator"] = True, ["ShowPivotIndicator"] = True, ["HandlesList"]}]
+      190 SETTABLEKS                       R2 R8 K21 ["HandlesList"]
+      192 SETTABLEKS                       R8 R7 K12 ["DraggerSettings"]
+      194 RETURN                           R7 1
 
-PROTO_4:
-        0 GETUPVAL                         R7 0
-        1 NAMECALL                         R7 R7 K0 ["use"]
-        3 CALL                             R7 1 1
-        4 NAMECALL                         R7 R7 K1 ["get"]
-        6 CALL                             R7 1 1
-        7 GETUPVAL                         R8 1
-        8 GETTABLEKS                       R8 R8 K2 ["useRef"]
-       10 LOADNIL                          R9
-       11 CALL                             R8 1 1
-       12 GETUPVAL                         R9 1
-       13 GETTABLEKS                       R9 R9 K2 ["useRef"]
-       15 MOVE                             R10 R4
-       16 CALL                             R9 1 1
-       17 SETTABLEKS                       R4 R9 K3 ["current"]
-       19 GETUPVAL                         R10 1
-       20 GETTABLEKS                       R10 R10 K4 ["useMemo"]
-       22 NEWCLOSURE                       R11 P0
-       23 CAPTURE                          VAL R1
-       24 CAPTURE                          VAL R6
-       25 CAPTURE                          VAL R0
-       26 CAPTURE                          UPVAL U2
-       27 CAPTURE                          VAL R4
-       28 CAPTURE                          VAL R7
-       29 CAPTURE                          UPVAL U3
-       30 CAPTURE                          UPVAL U4
-       31 CAPTURE                          VAL R5
-       32 CAPTURE                          VAL R9
-       33 CAPTURE                          UPVAL U5
-       34 CAPTURE                          VAL R8
-       35 CAPTURE                          VAL R3
-       36 CAPTURE                          VAL R2
-       37 CAPTURE                          UPVAL U6
-       38 CAPTURE                          UPVAL U7
-       39 NEWTABLE                         R12 0 7
-       41 MOVE                             R13 R7
-       42 MOVE                             R14 R0
-       43 MOVE                             R15 R1
-       44 MOVE                             R16 R2
-       45 MOVE                             R17 R3
-       46 MOVE                             R18 R5
-       47 MOVE                             R19 R6
-       48 SETLIST                          R12 R13 7 [1]
-       50 CALL                             R10 2 -1
-       51 RETURN                           R10 -1
+PROTO_6:
+        0 GETUPVAL                         R8 0
+        1 NAMECALL                         R8 R8 K0 ["use"]
+        3 CALL                             R8 1 1
+        4 NAMECALL                         R8 R8 K1 ["get"]
+        6 CALL                             R8 1 1
+        7 GETUPVAL                         R9 1
+        8 GETTABLEKS                       R9 R9 K2 ["useRef"]
+       10 LOADNIL                          R10
+       11 CALL                             R9 1 1
+       12 GETUPVAL                         R10 1
+       13 GETTABLEKS                       R10 R10 K2 ["useRef"]
+       15 MOVE                             R11 R4
+       16 CALL                             R10 1 1
+       17 SETTABLEKS                       R4 R10 K3 ["current"]
+       19 JUMPIFNOTEQKNIL                  R4 ; [+2]
+       21 LOADB                            R11 0 +1
+       22 LOADB                            R11 1
+       23 GETUPVAL                         R12 1
+       24 GETTABLEKS                       R12 R12 K4 ["useMemo"]
+       26 NEWCLOSURE                       R13 P0
+       27 CAPTURE                          VAL R1
+       28 CAPTURE                          VAL R6
+       29 CAPTURE                          VAL R0
+       30 CAPTURE                          UPVAL U2
+       31 CAPTURE                          VAL R11
+       32 CAPTURE                          VAL R8
+       33 CAPTURE                          UPVAL U3
+       34 CAPTURE                          UPVAL U4
+       35 CAPTURE                          VAL R5
+       36 CAPTURE                          VAL R10
+       37 CAPTURE                          UPVAL U5
+       38 CAPTURE                          VAL R9
+       39 CAPTURE                          VAL R7
+       40 CAPTURE                          VAL R2
+       41 CAPTURE                          UPVAL U6
+       42 CAPTURE                          VAL R3
+       43 CAPTURE                          UPVAL U7
+       44 CAPTURE                          UPVAL U8
+       45 NEWTABLE                         R14 0 9
+       47 MOVE                             R15 R8
+       48 MOVE                             R16 R0
+       49 MOVE                             R17 R1
+       50 MOVE                             R18 R2
+       51 MOVE                             R19 R3
+       52 MOVE                             R20 R5
+       53 MOVE                             R21 R6
+       54 MOVE                             R22 R7
+       55 MOVE                             R23 R11
+       56 SETLIST                          R14 R15 9 [1]
+       58 CALL                             R12 2 -1
+       59 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -227,17 +271,20 @@ MAIN:
        67 GETTABLEKS                       R9 R9 K21 ["MoveHandles"]
        69 GETTABLEKS                       R10 R3 K20 ["Handles"]
        71 GETTABLEKS                       R10 R10 K22 ["RotateHandles"]
-       73 GETIMPORT                        R11 K5 [require]
-       75 GETTABLEKS                       R12 R0 K8 ["Src"]
-       77 GETTABLEKS                       R12 R12 K23 ["Types"]
-       79 CALL                             R11 1 1
-       80 DUPCLOSURE                       R12 K24 [PROTO_4]
-       81 CAPTURE                          VAL R8
-       82 CAPTURE                          VAL R1
-       83 CAPTURE                          VAL R2
-       84 CAPTURE                          VAL R6
-       85 CAPTURE                          VAL R4
-       86 CAPTURE                          VAL R5
-       87 CAPTURE                          VAL R9
-       88 CAPTURE                          VAL R10
-       89 RETURN                           R12 1
+       73 GETTABLEKS                       R11 R3 K20 ["Handles"]
+       75 GETTABLEKS                       R11 R11 K23 ["ExtrudeHandles"]
+       77 GETIMPORT                        R12 K5 [require]
+       79 GETTABLEKS                       R13 R0 K8 ["Src"]
+       81 GETTABLEKS                       R13 R13 K24 ["Types"]
+       83 CALL                             R12 1 1
+       84 DUPCLOSURE                       R13 K25 [PROTO_6]
+       85 CAPTURE                          VAL R8
+       86 CAPTURE                          VAL R1
+       87 CAPTURE                          VAL R2
+       88 CAPTURE                          VAL R6
+       89 CAPTURE                          VAL R4
+       90 CAPTURE                          VAL R5
+       91 CAPTURE                          VAL R11
+       92 CAPTURE                          VAL R9
+       93 CAPTURE                          VAL R10
+       94 RETURN                           R13 1

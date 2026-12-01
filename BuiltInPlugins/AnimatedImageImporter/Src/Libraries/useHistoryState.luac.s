@@ -113,66 +113,74 @@ PROTO_6:
         8 RETURN                           R0 1
 
 PROTO_7:
-        0 GETUPVAL                         R3 0
-        1 FASTCALL1                        TYPEOF R3 ; [+2]
-        2 GETIMPORT                        R2 K1 [typeof]
-        4 CALL                             R2 1 1
-        5 JUMPIFNOTEQKS                    R2 K2 ["function"] ; [+9]
-        7 GETUPVAL                         R1 0
-        8 GETTABLEKS                       R3 R0 K3 ["memory"]
-       10 GETTABLEKS                       R4 R0 K4 ["cursor"]
-       12 GETTABLE                         R2 R3 R4
-       13 CALL                             R1 1 1
-       14 JUMP                             ; [+1]
-       15 GETUPVAL                         R1 0
-       16 GETUPVAL                         R2 1
-       17 GETTABLEKS                       R4 R0 K3 ["memory"]
-       19 GETTABLEKS                       R5 R0 K4 ["cursor"]
-       21 GETTABLE                         R3 R4 R5
-       22 MOVE                             R4 R1
-       23 CALL                             R2 2 1
-       24 JUMPIFNOT                        R2 ; [+1]
-       25 RETURN                           R0 1
-       26 GETIMPORT                        R2 K7 [table.clone]
-       28 MOVE                             R3 R0
-       29 CALL                             R2 1 1
-       30 MOVE                             R0 R2
-       31 GETIMPORT                        R2 K7 [table.clone]
-       33 GETTABLEKS                       R3 R0 K3 ["memory"]
-       35 CALL                             R2 1 1
-       36 SETTABLEKS                       R2 R0 K3 ["memory"]
-       38 GETTABLEKS                       R2 R0 K8 ["recordingState"]
-       40 JUMPIFNOTEQKS                    R2 K9 ["active"] ; [+7]
-       42 GETTABLEKS                       R2 R0 K3 ["memory"]
-       44 GETTABLEKS                       R3 R0 K4 ["cursor"]
-       46 SETTABLE                         R1 R2 R3
-       47 RETURN                           R0 1
-       48 GETTABLEKS                       R3 R0 K3 ["memory"]
-       50 GETTABLEKS                       R4 R0 K4 ["cursor"]
-       52 LENGTH                           R5 R3
-       53 JUMPIFNOTLE                      R5 R4 ; [+3]
-       55 MOVE                             R2 R3
-       56 JUMP                             ; [+10]
-       57 GETIMPORT                        R5 K11 [table.move]
-       59 MOVE                             R6 R3
-       60 LOADN                            R7 1
-       61 MOVE                             R8 R4
-       62 LOADN                            R9 1
-       63 NEWTABLE                         R10 0 0
-       65 CALL                             R5 5 1
-       66 MOVE                             R2 R5
-       67 SETTABLEKS                       R2 R0 K3 ["memory"]
-       69 GETTABLEKS                       R3 R0 K3 ["memory"]
-       71 FASTCALL2                        TABLE_INSERT R3 R1 ; [+4]
-       73 MOVE                             R4 R1
-       74 GETIMPORT                        R2 K13 [table.insert]
-       76 CALL                             R2 2 0
-       77 GETTABLEKS                       R2 R0 K4 ["cursor"]
-       79 ADDK                             R2 R2 K14 [1]
-       80 SETTABLEKS                       R2 R0 K4 ["cursor"]
-       82 LOADK                            R2 K9 ["active"]
-       83 SETTABLEKS                       R2 R0 K8 ["recordingState"]
-       85 RETURN                           R0 1
+        0 GETTABLEKS                       R2 R0 K0 ["recordingState"]
+        2 JUMPIFNOTEQKS                    R2 K1 ["active"] ; [+8]
+        4 GETTABLEKS                       R2 R0 K2 ["memory"]
+        6 GETTABLEKS                       R4 R0 K4 ["cursor"]
+        8 SUBK                             R3 R4 K3 [1]
+        9 GETTABLE                         R1 R2 R3
+       10 JUMP                             ; [+5]
+       11 GETTABLEKS                       R2 R0 K2 ["memory"]
+       13 GETTABLEKS                       R3 R0 K4 ["cursor"]
+       15 GETTABLE                         R1 R2 R3
+       16 GETUPVAL                         R4 0
+       17 FASTCALL1                        TYPEOF R4 ; [+2]
+       18 GETIMPORT                        R3 K6 [typeof]
+       20 CALL                             R3 1 1
+       21 JUMPIFNOTEQKS                    R3 K7 ["function"] ; [+5]
+       23 GETUPVAL                         R2 0
+       24 MOVE                             R3 R1
+       25 CALL                             R2 1 1
+       26 JUMP                             ; [+1]
+       27 GETUPVAL                         R2 0
+       28 GETUPVAL                         R3 1
+       29 GETTABLEKS                       R5 R0 K2 ["memory"]
+       31 GETTABLEKS                       R6 R0 K4 ["cursor"]
+       33 GETTABLE                         R4 R5 R6
+       34 MOVE                             R5 R2
+       35 CALL                             R3 2 1
+       36 JUMPIFNOT                        R3 ; [+1]
+       37 RETURN                           R0 1
+       38 GETIMPORT                        R3 K10 [table.clone]
+       40 MOVE                             R4 R0
+       41 CALL                             R3 1 1
+       42 MOVE                             R0 R3
+       43 GETIMPORT                        R3 K10 [table.clone]
+       45 GETTABLEKS                       R4 R0 K2 ["memory"]
+       47 CALL                             R3 1 1
+       48 SETTABLEKS                       R3 R0 K2 ["memory"]
+       50 GETTABLEKS                       R3 R0 K0 ["recordingState"]
+       52 JUMPIFNOTEQKS                    R3 K1 ["active"] ; [+7]
+       54 GETTABLEKS                       R3 R0 K2 ["memory"]
+       56 GETTABLEKS                       R4 R0 K4 ["cursor"]
+       58 SETTABLE                         R2 R3 R4
+       59 RETURN                           R0 1
+       60 GETTABLEKS                       R4 R0 K2 ["memory"]
+       62 GETTABLEKS                       R5 R0 K4 ["cursor"]
+       64 LENGTH                           R6 R4
+       65 JUMPIFNOTLE                      R6 R5 ; [+3]
+       67 MOVE                             R3 R4
+       68 JUMP                             ; [+10]
+       69 GETIMPORT                        R6 K12 [table.move]
+       71 MOVE                             R7 R4
+       72 LOADN                            R8 1
+       73 MOVE                             R9 R5
+       74 LOADN                            R10 1
+       75 NEWTABLE                         R11 0 0
+       77 CALL                             R6 5 1
+       78 MOVE                             R3 R6
+       79 SETTABLEKS                       R3 R0 K2 ["memory"]
+       81 GETTABLEKS                       R4 R0 K2 ["memory"]
+       83 FASTCALL2                        TABLE_INSERT R4 R2 ; [+4]
+       85 MOVE                             R5 R2
+       86 GETIMPORT                        R3 K14 [table.insert]
+       88 CALL                             R3 2 0
+       89 GETTABLEKS                       R3 R0 K4 ["cursor"]
+       91 ADDK                             R3 R3 K3 [1]
+       92 SETTABLEKS                       R3 R0 K4 ["cursor"]
+       94 LOADK                            R3 K1 ["active"]
+       95 SETTABLEKS                       R3 R0 K0 ["recordingState"]
+       97 RETURN                           R0 1
 
 PROTO_8:
         0 GETUPVAL                         R3 0

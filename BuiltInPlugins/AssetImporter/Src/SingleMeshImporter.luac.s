@@ -29,7 +29,7 @@ PROTO_1:
        16 NAMECALL                         R3 R2 K3 ["Get"]
        18 CALL                             R3 1 1
        19 GETUPVAL                         R4 1
-       20 GETTABLEKS                       R4 R4 K4 ["singleMeshController"]
+       20 GETTABLEKS                       R4 R4 K4 ["singleImportController"]
        22 MOVE                             R6 R0
        23 MOVE                             R7 R1
        24 MOVE                             R8 R3
@@ -106,7 +106,7 @@ PROTO_3:
        75 MOVE                             R4 R0
        76 MOVE                             R5 R1
        77 CALL                             R3 2 1
-       78 SETTABLEKS                       R3 R2 K18 ["singleMeshController"]
+       78 SETTABLEKS                       R3 R2 K18 ["singleImportController"]
        80 GETUPVAL                         R3 9
        81 GETTABLEKS                       R3 R3 K19 ["StartSingleMeshImport"]
        83 NEWCLOSURE                       R5 P0
@@ -177,7 +177,7 @@ PROTO_7:
         3 NEWTABLE                         R2 0 4
         5 GETTABLEKS                       R3 R0 K1 ["pluginContext"]
         7 GETTABLEKS                       R4 R0 K2 ["localization"]
-        9 GETTABLEKS                       R5 R0 K3 ["singleMeshController"]
+        9 GETTABLEKS                       R5 R0 K3 ["singleImportController"]
        11 NAMECALL                         R6 R0 K4 ["_getDesign"]
        13 CALL                             R6 1 -1
        14 SETLIST                          R2 R3 -1 [1]
@@ -198,7 +198,7 @@ PROTO_7:
 PROTO_8:
         0 NAMECALL                         R2 R0 K0 ["_setupUI"]
         2 CALL                             R2 1 0
-        3 GETTABLEKS                       R2 R0 K1 ["singleMeshController"]
+        3 GETTABLEKS                       R2 R0 K1 ["singleImportController"]
         5 MOVE                             R4 R1
         6 NAMECALL                         R2 R2 K2 ["startImport"]
         8 CALL                             R2 2 0
@@ -250,7 +250,7 @@ PROTO_9:
        56 RETURN                           R0 0
        57 NAMECALL                         R5 R0 K15 ["_setupUI"]
        59 CALL                             R5 1 0
-       60 GETTABLEKS                       R5 R0 K16 ["singleMeshController"]
+       60 GETTABLEKS                       R5 R0 K16 ["singleImportController"]
        62 MOVE                             R7 R4
        63 MOVE                             R8 R1
        64 LOADNIL                          R9
@@ -293,13 +293,13 @@ PROTO_10:
        41 CALL                             R1 1 0
        42 LOADNIL                          R1
        43 SETTABLEKS                       R1 R0 K4 ["_root"]
-       45 GETTABLEKS                       R1 R0 K6 ["singleMeshController"]
+       45 GETTABLEKS                       R1 R0 K6 ["singleImportController"]
        47 JUMPIFNOT                        R1 ; [+8]
-       48 GETTABLEKS                       R1 R0 K6 ["singleMeshController"]
+       48 GETTABLEKS                       R1 R0 K6 ["singleImportController"]
        50 NAMECALL                         R1 R1 K5 ["destroy"]
        52 CALL                             R1 1 0
        53 LOADNIL                          R1
-       54 SETTABLEKS                       R1 R0 K6 ["singleMeshController"]
+       54 SETTABLEKS                       R1 R0 K6 ["singleImportController"]
        56 RETURN                           R0 0
 
 MAIN:
@@ -348,7 +348,7 @@ MAIN:
        73 GETIMPORT                        R13 K5 [require]
        75 GETTABLEKS                       R14 R0 K6 ["Src"]
        77 GETTABLEKS                       R14 R14 K25 ["Controllers"]
-       79 GETTABLEKS                       R14 R14 K26 ["SingleMeshController"]
+       79 GETTABLEKS                       R14 R14 K26 ["SingleImportController"]
        81 CALL                             R13 1 1
        82 GETIMPORT                        R14 K5 [require]
        84 GETTABLEKS                       R15 R0 K6 ["Src"]

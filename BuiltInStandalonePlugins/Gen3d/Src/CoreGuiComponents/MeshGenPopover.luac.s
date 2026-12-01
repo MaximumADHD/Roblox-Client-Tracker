@@ -1,10 +1,4 @@
 PROTO_0:
-        0 GETIMPORT                        R0 K1 [print]
-        2 LOADK                            R1 K2 ["Closing"]
-        3 CALL                             R0 1 0
-        4 RETURN                           R0 0
-
-PROTO_1:
         0 JUMPIFNOT                        R1 ; [+1]
         1 RETURN                           R0 0
         2 GETTABLEKS                       R2 R0 K0 ["KeyCode"]
@@ -14,50 +8,50 @@ PROTO_1:
         9 CALL                             R2 0 0
        10 RETURN                           R0 0
 
-PROTO_2:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["useCallback"]
-        3 DUPCLOSURE                       R2 K1 [PROTO_0]
-        4 CALL                             R1 1 1
-        5 GETUPVAL                         R2 1
-        6 GETTABLEKS                       R2 R2 K2 ["useEventConnection"]
-        8 GETUPVAL                         R3 2
-        9 GETTABLEKS                       R3 R3 K3 ["InputBegan"]
-       11 NEWCLOSURE                       R4 P1
-       12 CAPTURE                          VAL R1
-       13 NEWTABLE                         R5 0 0
-       15 CALL                             R2 3 0
-       16 GETUPVAL                         R2 0
-       17 GETTABLEKS                       R2 R2 K4 ["createElement"]
-       19 GETUPVAL                         R3 3
-       20 GETTABLEKS                       R3 R3 K5 ["View"]
-       22 DUPTABLE                         R4 K12 [{["tag"] = "anchor-bottom-center auto-y", ["Active"] = True, ["Position"], ["Size"]}]
-       23 GETIMPORT                        R5 K15 [UDim2.new]
-       25 LOADK                            R6 K16 [0.5]
-       26 LOADN                            R7 0
-       27 LOADN                            R8 1
-       28 LOADN                            R9 -48
-       29 CALL                             R5 4 1
-       30 SETTABLEKS                       R5 R4 K10 ["Position"]
-       32 GETIMPORT                        R5 K18 [UDim2.fromOffset]
-       34 LOADN                            R6 480
-       35 LOADN                            R7 0
-       36 CALL                             R5 2 1
-       37 SETTABLEKS                       R5 R4 K11 ["Size"]
-       39 DUPTABLE                         R5 K20 [{"Panel"}]
-       40 GETUPVAL                         R6 4
-       41 GETUPVAL                         R7 0
-       42 GETTABLEKS                       R7 R7 K4 ["createElement"]
-       44 GETUPVAL                         R8 5
-       45 DUPTABLE                         R9 K23 [{"viewModel", "onClose"}]
-       46 GETTABLEKS                       R10 R0 K21 ["viewModel"]
-       48 SETTABLEKS                       R10 R9 K21 ["viewModel"]
-       50 SETTABLEKS                       R1 R9 K22 ["onClose"]
-       52 CALL                             R7 2 -1
-       53 CALL                             R6 -1 1
-       54 SETTABLEKS                       R6 R5 K19 ["Panel"]
-       56 CALL                             R2 3 -1
-       57 RETURN                           R2 -1
+PROTO_1:
+        0 GETTABLEKS                       R1 R0 K0 ["viewModel"]
+        2 GETTABLEKS                       R1 R1 K1 ["close"]
+        4 GETUPVAL                         R2 0
+        5 GETTABLEKS                       R2 R2 K2 ["useEventConnection"]
+        7 GETUPVAL                         R3 1
+        8 GETTABLEKS                       R3 R3 K3 ["InputBegan"]
+       10 NEWCLOSURE                       R4 P0
+       11 CAPTURE                          VAL R1
+       12 NEWTABLE                         R5 0 1
+       14 MOVE                             R6 R1
+       15 SETLIST                          R5 R6 1 [1]
+       17 CALL                             R2 3 0
+       18 GETUPVAL                         R2 2
+       19 GETTABLEKS                       R2 R2 K4 ["createElement"]
+       21 GETUPVAL                         R3 3
+       22 GETTABLEKS                       R3 R3 K5 ["View"]
+       24 DUPTABLE                         R4 K12 [{["tag"] = "anchor-bottom-center auto-y", ["Active"] = True, ["Position"], ["Size"]}]
+       25 GETIMPORT                        R5 K15 [UDim2.new]
+       27 LOADK                            R6 K16 [0.5]
+       28 LOADN                            R7 0
+       29 LOADN                            R8 1
+       30 LOADN                            R9 -48
+       31 CALL                             R5 4 1
+       32 SETTABLEKS                       R5 R4 K10 ["Position"]
+       34 GETIMPORT                        R5 K18 [UDim2.fromOffset]
+       36 LOADN                            R6 480
+       37 LOADN                            R7 0
+       38 CALL                             R5 2 1
+       39 SETTABLEKS                       R5 R4 K11 ["Size"]
+       41 DUPTABLE                         R5 K20 [{"Panel"}]
+       42 GETUPVAL                         R6 4
+       43 GETUPVAL                         R7 2
+       44 GETTABLEKS                       R7 R7 K4 ["createElement"]
+       46 GETUPVAL                         R8 5
+       47 DUPTABLE                         R9 K22 [{"viewModel", "onClose"}]
+       48 GETTABLEKS                       R10 R0 K0 ["viewModel"]
+       50 SETTABLEKS                       R10 R9 K0 ["viewModel"]
+       52 SETTABLEKS                       R1 R9 K21 ["onClose"]
+       54 CALL                             R7 2 -1
+       55 CALL                             R6 -1 1
+       56 SETTABLEKS                       R6 R5 K19 ["Panel"]
+       58 CALL                             R2 3 -1
+       59 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -96,10 +90,10 @@ MAIN:
        56 GETTABLEKS                       R8 R8 K11 ["Util"]
        58 GETTABLEKS                       R8 R8 K19 ["MeshGenViewModel"]
        60 CALL                             R7 1 1
-       61 DUPCLOSURE                       R8 K20 [PROTO_2]
-       62 CAPTURE                          VAL R4
-       63 CAPTURE                          VAL R5
-       64 CAPTURE                          VAL R0
+       61 DUPCLOSURE                       R8 K20 [PROTO_1]
+       62 CAPTURE                          VAL R5
+       63 CAPTURE                          VAL R0
+       64 CAPTURE                          VAL R4
        65 CAPTURE                          VAL R3
        66 CAPTURE                          VAL R2
        67 CAPTURE                          VAL R6

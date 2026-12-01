@@ -249,20 +249,27 @@ PROTO_15:
 
 PROTO_16:
         0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["PluginLoaderContext"]
-        3 GETTABLEKS                       R1 R1 K1 ["actionTriggeredSignals"]
-        5 GETTABLEN                        R0 R1 2
-        6 JUMPIF                           R0 ; [+1]
-        7 RETURN                           R0 0
-        8 NEWCLOSURE                       R3 P0
-        9 CAPTURE                          UPVAL U1
-       10 CAPTURE                          UPVAL U2
-       11 CAPTURE                          UPVAL U3
-       12 NAMECALL                         R1 R0 K2 ["Connect"]
-       14 CALL                             R1 2 1
-       15 NEWCLOSURE                       R2 P1
-       16 CAPTURE                          VAL R1
-       17 RETURN                           R2 1
+        1 GETTABLEKS                       R1 R1 K0 ["getFFlagGen3dUseActionsDirectly"]
+        3 CALL                             R1 0 1
+        4 JUMPIFNOT                        R1 ; [+4]
+        5 GETUPVAL                         R0 1
+        6 GETTABLEKS                       R0 R0 K1 ["ToggleActionTriggered"]
+        8 JUMP                             ; [+6]
+        9 GETUPVAL                         R1 1
+       10 GETTABLEKS                       R1 R1 K2 ["PluginLoaderContext"]
+       12 GETTABLEKS                       R1 R1 K3 ["actionTriggeredSignals"]
+       14 GETTABLEN                        R0 R1 2
+       15 JUMPIF                           R0 ; [+1]
+       16 RETURN                           R0 0
+       17 NEWCLOSURE                       R3 P0
+       18 CAPTURE                          UPVAL U2
+       19 CAPTURE                          UPVAL U3
+       20 CAPTURE                          UPVAL U4
+       21 NAMECALL                         R1 R0 K4 ["Connect"]
+       23 CALL                             R1 2 1
+       24 NEWCLOSURE                       R2 P1
+       25 CAPTURE                          VAL R1
+       26 RETURN                           R2 1
 
 PROTO_17:
         0 GETIMPORT                        R1 K2 [table.clone]
@@ -1110,118 +1117,125 @@ PROTO_38:
       267 GETUPVAL                         R39 0
       268 GETTABLEKS                       R39 R39 K15 ["useEffect"]
       270 NEWCLOSURE                       R40 P11
-      271 CAPTURE                          VAL R0
-      272 CAPTURE                          VAL R32
-      273 CAPTURE                          VAL R38
-      274 CAPTURE                          VAL R4
-      275 NEWTABLE                         R41 0 2
-      277 GETTABLEKS                       R42 R0 K16 ["PluginLoaderContext"]
-      279 MOVE                             R43 R38
-      280 SETLIST                          R41 R42 2 [1]
-      282 CALL                             R39 2 0
-      283 GETUPVAL                         R39 0
-      284 GETTABLEKS                       R39 R39 K15 ["useEffect"]
-      286 NEWCLOSURE                       R40 P12
-      287 CAPTURE                          VAL R2
-      288 CAPTURE                          UPVAL U8
-      289 CAPTURE                          VAL R31
-      290 CAPTURE                          VAL R35
-      291 CAPTURE                          VAL R33
-      292 CAPTURE                          VAL R37
-      293 CAPTURE                          VAL R4
-      294 CAPTURE                          VAL R34
-      295 NEWTABLE                         R41 0 4
-      297 MOVE                             R42 R2
-      298 MOVE                             R43 R34
-      299 MOVE                             R44 R35
-      300 MOVE                             R45 R37
-      301 SETLIST                          R41 R42 4 [1]
-      303 CALL                             R39 2 0
-      304 GETUPVAL                         R39 0
-      305 GETTABLEKS                       R39 R39 K15 ["useEffect"]
-      307 NEWCLOSURE                       R40 P13
-      308 CAPTURE                          VAL R31
-      309 CAPTURE                          VAL R33
-      310 NEWTABLE                         R41 0 0
+      271 CAPTURE                          UPVAL U3
+      272 CAPTURE                          VAL R0
+      273 CAPTURE                          VAL R32
+      274 CAPTURE                          VAL R38
+      275 CAPTURE                          VAL R4
+      276 NEWTABLE                         R41 0 2
+      278 GETUPVAL                         R43 3
+      279 GETTABLEKS                       R43 R43 K16 ["getFFlagGen3dUseActionsDirectly"]
+      281 CALL                             R43 0 1
+      282 JUMPIFNOT                        R43 ; [+3]
+      283 GETTABLEKS                       R42 R0 K17 ["ToggleActionTriggered"]
+      285 JUMP                             ; [+2]
+      286 GETTABLEKS                       R42 R0 K18 ["PluginLoaderContext"]
+      288 MOVE                             R43 R38
+      289 SETLIST                          R41 R42 2 [1]
+      291 CALL                             R39 2 0
+      292 GETUPVAL                         R39 0
+      293 GETTABLEKS                       R39 R39 K15 ["useEffect"]
+      295 NEWCLOSURE                       R40 P12
+      296 CAPTURE                          VAL R2
+      297 CAPTURE                          UPVAL U8
+      298 CAPTURE                          VAL R31
+      299 CAPTURE                          VAL R35
+      300 CAPTURE                          VAL R33
+      301 CAPTURE                          VAL R37
+      302 CAPTURE                          VAL R4
+      303 CAPTURE                          VAL R34
+      304 NEWTABLE                         R41 0 4
+      306 MOVE                             R42 R2
+      307 MOVE                             R43 R34
+      308 MOVE                             R44 R35
+      309 MOVE                             R45 R37
+      310 SETLIST                          R41 R42 4 [1]
       312 CALL                             R39 2 0
       313 GETUPVAL                         R39 0
       314 GETTABLEKS                       R39 R39 K15 ["useEffect"]
-      316 NEWCLOSURE                       R40 P14
-      317 CAPTURE                          VAL R3
-      318 CAPTURE                          VAL R11
-      319 CAPTURE                          UPVAL U9
-      320 CAPTURE                          VAL R5
-      321 CAPTURE                          VAL R7
-      322 CAPTURE                          VAL R9
-      323 CAPTURE                          VAL R27
-      324 CAPTURE                          VAL R13
-      325 CAPTURE                          VAL R14
-      326 CAPTURE                          VAL R15
-      327 CAPTURE                          VAL R17
-      328 CAPTURE                          VAL R19
-      329 CAPTURE                          UPVAL U4
-      330 CAPTURE                          VAL R1
-      331 NEWTABLE                         R41 0 14
-      333 MOVE                             R42 R1
-      334 MOVE                             R43 R3
-      335 MOVE                             R44 R11
-      336 MOVE                             R45 R5
-      337 MOVE                             R46 R7
-      338 MOVE                             R47 R9
-      339 GETTABLEKS                       R48 R27 K17 ["imageIds"]
-      341 GETTABLEKS                       R49 R27 K18 ["loading"]
-      343 GETTABLEKS                       R50 R27 K19 ["errorMessage"]
-      345 MOVE                             R51 R13
-      346 MOVE                             R52 R14
-      347 MOVE                             R53 R15
-      348 MOVE                             R54 R17
-      349 MOVE                             R55 R19
-      350 SETLIST                          R41 R42 14 [1]
-      352 CALL                             R39 2 0
-      353 GETUPVAL                         R39 0
-      354 GETTABLEKS                       R39 R39 K15 ["useEffect"]
-      356 NEWCLOSURE                       R40 P15
-      357 CAPTURE                          UPVAL U4
-      358 CAPTURE                          VAL R1
-      359 CAPTURE                          UPVAL U10
-      360 CAPTURE                          VAL R14
-      361 CAPTURE                          VAL R33
-      362 CAPTURE                          VAL R23
-      363 CAPTURE                          VAL R28
-      364 CAPTURE                          VAL R18
-      365 CAPTURE                          VAL R20
-      366 CAPTURE                          VAL R21
-      367 CAPTURE                          VAL R22
-      368 CAPTURE                          VAL R16
-      369 CAPTURE                          VAL R2
-      370 CAPTURE                          UPVAL U8
-      371 CAPTURE                          VAL R24
-      372 CAPTURE                          VAL R6
-      373 CAPTURE                          VAL R29
-      374 CAPTURE                          VAL R8
-      375 CAPTURE                          VAL R30
-      376 CAPTURE                          VAL R10
-      377 CAPTURE                          VAL R31
-      378 CAPTURE                          UPVAL U9
-      379 CAPTURE                          UPVAL U11
-      380 CAPTURE                          VAL R34
-      381 CAPTURE                          VAL R4
-      382 CAPTURE                          VAL R32
-      383 CAPTURE                          VAL R38
-      384 CAPTURE                          VAL R35
-      385 CAPTURE                          VAL R37
-      386 NEWTABLE                         R41 0 7
-      388 MOVE                             R42 R1
-      389 MOVE                             R43 R2
-      390 MOVE                             R44 R38
-      391 MOVE                             R45 R34
-      392 MOVE                             R46 R35
-      393 MOVE                             R47 R37
-      394 MOVE                             R48 R14
-      395 SETLIST                          R41 R42 7 [1]
-      397 CALL                             R39 2 0
-      398 LOADNIL                          R39
-      399 RETURN                           R39 1
+      316 NEWCLOSURE                       R40 P13
+      317 CAPTURE                          VAL R31
+      318 CAPTURE                          VAL R33
+      319 NEWTABLE                         R41 0 0
+      321 CALL                             R39 2 0
+      322 GETUPVAL                         R39 0
+      323 GETTABLEKS                       R39 R39 K15 ["useEffect"]
+      325 NEWCLOSURE                       R40 P14
+      326 CAPTURE                          VAL R3
+      327 CAPTURE                          VAL R11
+      328 CAPTURE                          UPVAL U9
+      329 CAPTURE                          VAL R5
+      330 CAPTURE                          VAL R7
+      331 CAPTURE                          VAL R9
+      332 CAPTURE                          VAL R27
+      333 CAPTURE                          VAL R13
+      334 CAPTURE                          VAL R14
+      335 CAPTURE                          VAL R15
+      336 CAPTURE                          VAL R17
+      337 CAPTURE                          VAL R19
+      338 CAPTURE                          UPVAL U4
+      339 CAPTURE                          VAL R1
+      340 NEWTABLE                         R41 0 14
+      342 MOVE                             R42 R1
+      343 MOVE                             R43 R3
+      344 MOVE                             R44 R11
+      345 MOVE                             R45 R5
+      346 MOVE                             R46 R7
+      347 MOVE                             R47 R9
+      348 GETTABLEKS                       R48 R27 K19 ["imageIds"]
+      350 GETTABLEKS                       R49 R27 K20 ["loading"]
+      352 GETTABLEKS                       R50 R27 K21 ["errorMessage"]
+      354 MOVE                             R51 R13
+      355 MOVE                             R52 R14
+      356 MOVE                             R53 R15
+      357 MOVE                             R54 R17
+      358 MOVE                             R55 R19
+      359 SETLIST                          R41 R42 14 [1]
+      361 CALL                             R39 2 0
+      362 GETUPVAL                         R39 0
+      363 GETTABLEKS                       R39 R39 K15 ["useEffect"]
+      365 NEWCLOSURE                       R40 P15
+      366 CAPTURE                          UPVAL U4
+      367 CAPTURE                          VAL R1
+      368 CAPTURE                          UPVAL U10
+      369 CAPTURE                          VAL R14
+      370 CAPTURE                          VAL R33
+      371 CAPTURE                          VAL R23
+      372 CAPTURE                          VAL R28
+      373 CAPTURE                          VAL R18
+      374 CAPTURE                          VAL R20
+      375 CAPTURE                          VAL R21
+      376 CAPTURE                          VAL R22
+      377 CAPTURE                          VAL R16
+      378 CAPTURE                          VAL R2
+      379 CAPTURE                          UPVAL U8
+      380 CAPTURE                          VAL R24
+      381 CAPTURE                          VAL R6
+      382 CAPTURE                          VAL R29
+      383 CAPTURE                          VAL R8
+      384 CAPTURE                          VAL R30
+      385 CAPTURE                          VAL R10
+      386 CAPTURE                          VAL R31
+      387 CAPTURE                          UPVAL U9
+      388 CAPTURE                          UPVAL U11
+      389 CAPTURE                          VAL R34
+      390 CAPTURE                          VAL R4
+      391 CAPTURE                          VAL R32
+      392 CAPTURE                          VAL R38
+      393 CAPTURE                          VAL R35
+      394 CAPTURE                          VAL R37
+      395 NEWTABLE                         R41 0 7
+      397 MOVE                             R42 R1
+      398 MOVE                             R43 R2
+      399 MOVE                             R44 R38
+      400 MOVE                             R45 R34
+      401 MOVE                             R46 R35
+      402 MOVE                             R47 R37
+      403 MOVE                             R48 R14
+      404 SETLIST                          R41 R42 7 [1]
+      406 CALL                             R39 2 0
+      407 LOADNIL                          R39
+      408 RETURN                           R39 1
 
 PROTO_39:
         0 GETUPVAL                         R1 0

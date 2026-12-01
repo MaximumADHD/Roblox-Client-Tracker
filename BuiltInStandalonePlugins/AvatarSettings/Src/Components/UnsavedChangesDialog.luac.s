@@ -415,85 +415,81 @@ PROTO_16:
       189 CAPTURE                          UPVAL U12
       190 CAPTURE                          VAL R7
       191 SETTABLEKS                       R20 R19 K13 ["OnActivated"]
-      193 GETUPVAL                         R21 13
-      194 JUMPIFNOT                        R21 ; [+14]
-      195 GETUPVAL                         R20 3
-      196 GETTABLEKS                       R20 R20 K23 ["useMemo"]
-      198 NEWCLOSURE                       R21 P10
-      199 CAPTURE                          UPVAL U14
-      200 CAPTURE                          UPVAL U15
-      201 CAPTURE                          VAL R9
-      202 NEWTABLE                         R22 0 1
-      204 MOVE                             R23 R9
-      205 SETLIST                          R22 R23 1 [1]
-      207 CALL                             R20 2 1
-      208 JUMP                             ; [+1]
-      209 LOADNIL                          R20
-      210 GETUPVAL                         R21 16
-      211 DUPTABLE                         R22 K36 [{["Intent"], ["Heading"], ["Body"], ["ActionPrimary"], ["ActionSecondary"], ["ActionTertiary"], ["DisableTitleBar"], ["OnClosed"], ["Width"] = 410, ["Modal"] = True, ["MigrateToStudioFoundation"]}]
-      212 GETTABLEKS                       R24 R5 K37 ["current"]
-      214 JUMPIFNOT                        R24 ; [+2]
-      215 LOADK                            R23 K38 ["Destructive"]
-      216 JUMP                             ; [+1]
-      217 LOADK                            R23 K39 ["Warning"]
-      218 SETTABLEKS                       R23 R22 K24 ["Intent"]
-      220 LOADK                            R25 K15 ["UnsavedChangesDialog"]
-      221 LOADK                            R26 K40 ["Title"]
-      222 NAMECALL                         R23 R10 K17 ["getText"]
-      224 CALL                             R23 3 1
-      225 SETTABLEKS                       R23 R22 K25 ["Heading"]
-      227 GETTABLEKS                       R24 R5 K37 ["current"]
-      229 JUMPIFNOT                        R24 ; [+6]
-      230 LOADK                            R25 K15 ["UnsavedChangesDialog"]
-      231 LOADK                            R26 K41 ["ServerRestartDescription"]
-      232 NAMECALL                         R23 R10 K17 ["getText"]
-      234 CALL                             R23 3 1
-      235 JUMP                             ; [+5]
-      236 LOADK                            R25 K15 ["UnsavedChangesDialog"]
-      237 LOADK                            R26 K42 ["Description"]
-      238 NAMECALL                         R23 R10 K17 ["getText"]
-      240 CALL                             R23 3 1
-      241 SETTABLEKS                       R23 R22 K26 ["Body"]
-      243 GETTABLEKS                       R24 R5 K37 ["current"]
-      245 JUMPIFNOT                        R24 ; [+2]
-      246 MOVE                             R23 R16
-      247 JUMP                             ; [+1]
-      248 MOVE                             R23 R15
-      249 SETTABLEKS                       R23 R22 K27 ["ActionPrimary"]
-      251 JUMPIFNOT                        R3 ; [+2]
-      252 MOVE                             R23 R17
-      253 JUMP                             ; [+1]
-      254 MOVE                             R23 R18
-      255 SETTABLEKS                       R23 R22 K28 ["ActionSecondary"]
-      257 JUMPIF                           R3 ; [+2]
-      258 MOVE                             R23 R17
-      259 JUMP                             ; [+6]
-      260 GETTABLEKS                       R24 R2 K18 ["hasInvalidSettings"]
-      262 JUMPIFNOT                        R24 ; [+2]
-      263 MOVE                             R23 R19
-      264 JUMP                             ; [+1]
-      265 LOADNIL                          R23
-      266 SETTABLEKS                       R23 R22 K29 ["ActionTertiary"]
-      268 NOT                              R23 R8
-      269 SETTABLEKS                       R23 R22 K30 ["DisableTitleBar"]
-      271 GETTABLEKS                       R23 R18 K13 ["OnActivated"]
-      273 SETTABLEKS                       R23 R22 K31 ["OnClosed"]
-      275 SETTABLEKS                       R20 R22 K35 ["MigrateToStudioFoundation"]
-      277 CALL                             R21 1 2
-      278 GETUPVAL                         R23 11
-      279 NEWCLOSURE                       R24 P11
-      280 CAPTURE                          VAL R6
-      281 CAPTURE                          VAL R21
-      282 CAPTURE                          VAL R22
-      283 NEWTABLE                         R25 0 1
-      285 MOVE                             R26 R6
-      286 SETLIST                          R25 R26 1 [1]
-      288 CALL                             R23 2 0
-      289 GETUPVAL                         R23 17
-      290 GETUPVAL                         R24 3
-      291 GETTABLEKS                       R24 R24 K43 ["Fragment"]
-      293 CALL                             R23 1 -1
-      294 RETURN                           R23 -1
+      193 GETUPVAL                         R20 3
+      194 GETTABLEKS                       R20 R20 K23 ["useMemo"]
+      196 NEWCLOSURE                       R21 P10
+      197 CAPTURE                          UPVAL U13
+      198 CAPTURE                          UPVAL U14
+      199 CAPTURE                          VAL R9
+      200 NEWTABLE                         R22 0 1
+      202 MOVE                             R23 R9
+      203 SETLIST                          R22 R23 1 [1]
+      205 CALL                             R20 2 1
+      206 GETUPVAL                         R21 15
+      207 DUPTABLE                         R22 K36 [{["Intent"], ["Heading"], ["Body"], ["ActionPrimary"], ["ActionSecondary"], ["ActionTertiary"], ["DisableTitleBar"], ["OnClosed"], ["Width"] = 410, ["Modal"] = True, ["MigrateToStudioFoundation"]}]
+      208 GETTABLEKS                       R24 R5 K37 ["current"]
+      210 JUMPIFNOT                        R24 ; [+2]
+      211 LOADK                            R23 K38 ["Destructive"]
+      212 JUMP                             ; [+1]
+      213 LOADK                            R23 K39 ["Warning"]
+      214 SETTABLEKS                       R23 R22 K24 ["Intent"]
+      216 LOADK                            R25 K15 ["UnsavedChangesDialog"]
+      217 LOADK                            R26 K40 ["Title"]
+      218 NAMECALL                         R23 R10 K17 ["getText"]
+      220 CALL                             R23 3 1
+      221 SETTABLEKS                       R23 R22 K25 ["Heading"]
+      223 GETTABLEKS                       R24 R5 K37 ["current"]
+      225 JUMPIFNOT                        R24 ; [+6]
+      226 LOADK                            R25 K15 ["UnsavedChangesDialog"]
+      227 LOADK                            R26 K41 ["ServerRestartDescription"]
+      228 NAMECALL                         R23 R10 K17 ["getText"]
+      230 CALL                             R23 3 1
+      231 JUMP                             ; [+5]
+      232 LOADK                            R25 K15 ["UnsavedChangesDialog"]
+      233 LOADK                            R26 K42 ["Description"]
+      234 NAMECALL                         R23 R10 K17 ["getText"]
+      236 CALL                             R23 3 1
+      237 SETTABLEKS                       R23 R22 K26 ["Body"]
+      239 GETTABLEKS                       R24 R5 K37 ["current"]
+      241 JUMPIFNOT                        R24 ; [+2]
+      242 MOVE                             R23 R16
+      243 JUMP                             ; [+1]
+      244 MOVE                             R23 R15
+      245 SETTABLEKS                       R23 R22 K27 ["ActionPrimary"]
+      247 JUMPIFNOT                        R3 ; [+2]
+      248 MOVE                             R23 R17
+      249 JUMP                             ; [+1]
+      250 MOVE                             R23 R18
+      251 SETTABLEKS                       R23 R22 K28 ["ActionSecondary"]
+      253 JUMPIF                           R3 ; [+2]
+      254 MOVE                             R23 R17
+      255 JUMP                             ; [+6]
+      256 GETTABLEKS                       R24 R2 K18 ["hasInvalidSettings"]
+      258 JUMPIFNOT                        R24 ; [+2]
+      259 MOVE                             R23 R19
+      260 JUMP                             ; [+1]
+      261 LOADNIL                          R23
+      262 SETTABLEKS                       R23 R22 K29 ["ActionTertiary"]
+      264 NOT                              R23 R8
+      265 SETTABLEKS                       R23 R22 K30 ["DisableTitleBar"]
+      267 GETTABLEKS                       R23 R18 K13 ["OnActivated"]
+      269 SETTABLEKS                       R23 R22 K31 ["OnClosed"]
+      271 SETTABLEKS                       R20 R22 K35 ["MigrateToStudioFoundation"]
+      273 CALL                             R21 1 2
+      274 GETUPVAL                         R23 11
+      275 NEWCLOSURE                       R24 P11
+      276 CAPTURE                          VAL R6
+      277 CAPTURE                          VAL R21
+      278 CAPTURE                          VAL R22
+      279 NEWTABLE                         R25 0 1
+      281 MOVE                             R26 R6
+      282 SETLIST                          R25 R26 1 [1]
+      284 CALL                             R23 2 0
+      285 GETUPVAL                         R23 16
+      286 GETUPVAL                         R24 3
+      287 GETTABLEKS                       R24 R24 K43 ["Fragment"]
+      289 CALL                             R23 1 -1
+      290 RETURN                           R23 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -559,37 +555,30 @@ MAIN:
       109 GETIMPORT                        R19 K5 [require]
       111 GETTABLEKS                       R20 R0 K6 ["Src"]
       113 GETTABLEKS                       R20 R20 K33 ["Flags"]
-      115 GETTABLEKS                       R20 R20 K34 ["getFFlagAvatarSettingsMigrateUseDialog"]
+      115 GETTABLEKS                       R20 R20 K34 ["getFFlagReportPresetOnPublish"]
       117 CALL                             R19 1 1
       118 CALL                             R19 0 1
       119 GETIMPORT                        R20 K5 [require]
       121 GETTABLEKS                       R21 R0 K6 ["Src"]
       123 GETTABLEKS                       R21 R21 K33 ["Flags"]
-      125 GETTABLEKS                       R21 R21 K35 ["getFFlagReportPresetOnPublish"]
+      125 GETTABLEKS                       R21 R21 K35 ["getFFlagAvatarSettingsUnsavedDialogHoldResolution"]
       127 CALL                             R20 1 1
-      128 CALL                             R20 0 1
-      129 GETIMPORT                        R21 K5 [require]
-      131 GETTABLEKS                       R22 R0 K6 ["Src"]
-      133 GETTABLEKS                       R22 R22 K33 ["Flags"]
-      135 GETTABLEKS                       R22 R22 K36 ["getFFlagAvatarSettingsUnsavedDialogHoldResolution"]
-      137 CALL                             R21 1 1
-      138 DUPCLOSURE                       R22 K37 [PROTO_16]
-      139 CAPTURE                          VAL R17
-      140 CAPTURE                          VAL R4
-      141 CAPTURE                          VAL R15
-      142 CAPTURE                          VAL R5
-      143 CAPTURE                          VAL R21
-      144 CAPTURE                          VAL R11
-      145 CAPTURE                          VAL R12
-      146 CAPTURE                          VAL R2
-      147 CAPTURE                          VAL R20
-      148 CAPTURE                          VAL R1
-      149 CAPTURE                          VAL R13
-      150 CAPTURE                          VAL R16
-      151 CAPTURE                          VAL R18
-      152 CAPTURE                          VAL R19
-      153 CAPTURE                          VAL R8
-      154 CAPTURE                          VAL R9
-      155 CAPTURE                          VAL R7
-      156 CAPTURE                          VAL R14
-      157 RETURN                           R22 1
+      128 DUPCLOSURE                       R21 K36 [PROTO_16]
+      129 CAPTURE                          VAL R17
+      130 CAPTURE                          VAL R4
+      131 CAPTURE                          VAL R15
+      132 CAPTURE                          VAL R5
+      133 CAPTURE                          VAL R20
+      134 CAPTURE                          VAL R11
+      135 CAPTURE                          VAL R12
+      136 CAPTURE                          VAL R2
+      137 CAPTURE                          VAL R19
+      138 CAPTURE                          VAL R1
+      139 CAPTURE                          VAL R13
+      140 CAPTURE                          VAL R16
+      141 CAPTURE                          VAL R18
+      142 CAPTURE                          VAL R8
+      143 CAPTURE                          VAL R9
+      144 CAPTURE                          VAL R7
+      145 CAPTURE                          VAL R14
+      146 RETURN                           R21 1
