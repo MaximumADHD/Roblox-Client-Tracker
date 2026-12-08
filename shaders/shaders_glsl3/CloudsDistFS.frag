@@ -4,7 +4,7 @@
 #include <RayFrame.h>
 #include <Globals.h>
 uniform vec4 CB4[2];
-uniform vec4 CB0[61];
+uniform vec4 CB0[62];
 out vec2 _entryPointOutput;
 
 void main()

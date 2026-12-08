@@ -4,7 +4,7 @@
 #include <Params.h>
 #include <Globals.h>
 uniform vec4 CB1[3];
-uniform vec4 CB0[61];
+uniform vec4 CB0[62];
 in vec4 POSITION;
 in vec2 TEXCOORD0;
 out vec2 VARYING0;

@@ -3,8 +3,8 @@
 #extension GL_ARB_shading_language_include : require
 #include <PartMaterialConsts.h>
 #include <Globals.h>
-uniform vec4 CB2[5];
-uniform vec4 CB0[61];
+uniform vec4 CB2[6];
+uniform vec4 CB0[62];
 uniform sampler2D NoiseMapTexture;
 uniform sampler2D DiffuseMapTexture;
 
