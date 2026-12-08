@@ -19,6 +19,7 @@ AdornSelfLitVS,Vertex
 AdornUnlitFS,Fragment
 AdornVS,Vertex
 AdvSkyEnvFS,Fragment
+AdvSkyEnvVS,Vertex
 AdvSkyFS,Fragment
 AdvSkyLinearEnvFS,Fragment
 AdvSkyLinearFS,Fragment
@@ -165,7 +166,6 @@ DefaultUnifiedModelLodFS,Fragment
 DefaultUnifiedModelLodVS,Vertex
 DefaultUnifiedPlasticReflectionFS_00000800,Fragment
 DefaultUnifiedPlasticReflectionFS_10000000,Fragment
-DefaultUnifiedPlasticReflectionFS_10000400,Fragment
 DefaultUnifiedPlasticReflectionVS_00000800,Vertex
 DefaultUnifiedPlasticReflectionVS_00000802,Vertex
 DefaultUnifiedPlasticReflectionVS_00000806,Vertex
@@ -335,6 +335,7 @@ PassThroughPosViewportVS,Vertex
 PassThroughPosVS,Vertex
 PassThroughRedFS,Fragment
 PassThroughRotationVS,Vertex
+PassThroughUvTransformVS,Vertex
 PassThroughViewportRotationVS,Vertex
 PassThroughViewportVS,Vertex
 PassThroughVS,Vertex
@@ -418,6 +419,7 @@ TrailVS,Vertex
 TrailVSLight,Vertex
 TrailVSQuad,Vertex
 TrailVSQuadLight,Vertex
+UIBackdropSceneCaptureFS,Fragment
 UIBlurDualKawaseDownFS,Fragment
 UIBlurDualKawaseUpFS,Fragment
 UIBlurGaussianFS,Fragment
