@@ -16,7 +16,6 @@ export type Props = {
 	richText: boolean?,
 	textTruncate: Enum.TextTruncate?,
 	textWrapped: boolean?,
-	automaticSize: Enum.AutomaticSize?,
 }
 
 local function CellLabel(props: Props)
@@ -44,7 +43,6 @@ local function CellLabel(props: Props)
 		LayoutOrder = layoutOrder,
 
 		RichText = richText,
-		AutomaticSize = props.automaticSize,
 	})
 end
 

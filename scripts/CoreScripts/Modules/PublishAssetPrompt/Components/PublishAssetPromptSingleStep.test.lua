@@ -2,9 +2,11 @@ local CorePackages = game:GetService("CorePackages")
 
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
 local afterEach = JestGlobals.afterEach
+local beforeEach = JestGlobals.beforeEach
 local describe = JestGlobals.describe
 local expect = JestGlobals.expect
 local it = JestGlobals.it
+local jest = JestGlobals.jest
 
 local Roact = require(CorePackages.Packages.Roact)
 local ReactRoblox = require(CorePackages.Packages.ReactRoblox)
@@ -23,15 +25,6 @@ local PublishAssetPromptFolder = script.Parent.Parent
 local Reducer = require(PublishAssetPromptFolder.Reducer)
 local OpenPublishAssetPrompt = require(PublishAssetPromptFolder.Actions.OpenPublishAssetPrompt)
 local PromptType = require(PublishAssetPromptFolder.PromptType)
-local FFlagUseSignalsForPublishAssetPrompt =
-	require(PublishAssetPromptFolder.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local GetIECPublishPromptStore = require(PublishAssetPromptFolder.Stores.GetIECPublishPromptStore)
-
-JestGlobals.afterEach(function()
-	if FFlagUseSignalsForPublishAssetPrompt then
-		GetIECPublishPromptStore(--[[scope =]] false).reset()
-	end
-end)
 
 local EngineFeatureEnableImagePublish = game:GetEngineFeature("EnableImagePublish")
 
@@ -51,15 +44,6 @@ local function mountWithAsset(assetInstance, assetType)
 			{ Enum.ExperienceAuthScope.CreatorAssetsCreate }
 		)
 	)
-
-	if FFlagUseSignalsForPublishAssetPrompt then
-		GetIECPublishPromptStore(--[[scope =]] false).openPublishAssetPrompt(
-			assetInstance,
-			assetType,
-			"test-guid-12345",
-			{ Enum.ExperienceAuthScope.CreatorAssetsCreate }
-		)
-	end
 
 	local element = Roact.createElement(RoactRodux.StoreProvider, {
 		store = store,
@@ -199,26 +183,38 @@ local function nameTextBox(container: Instance): TextBox
 	return matched :: TextBox
 end
 
+local function advance(millis: number)
+	act(function()
+		jest.advanceTimersByTime(millis)
+	end)
+end
+
 local function setName(container: Instance, name: string)
-	waitForEvents.act()
+	-- Fake timers plus the test scheduler flush the prompt on the next advance.
+	advance(0)
 	local textBox = nameTextBox(container)
 	act(function()
 		textBox.Text = name
 	end)
 	-- Deferred signal behavior runs Change.Text on a later resume.
 	waitForEvents.act()
+	advance(0)
 end
 
 describe("publish button requires a name", function()
-	-- Fake timers reset os.clock(), which Signals uses to version cached props across these tests.
+	beforeEach(function()
+		jest.useFakeTimers().setEngineFrameTime(1000 / 60)
+	end)
+
 	afterEach(function()
 		cleanupMountedPrompt()
+		jest.useRealTimers()
 	end)
 
 	if FFlagDisablePublishPlatformContentWithoutName then
 		it("disables publish when the name is empty", function()
 			local container = mountPrompt(Enum.AssetType.Package)
-			waitForEvents.act()
+			advance(0)
 
 			-- Selectable follows isDisabled. Active stays false during the submit
 			-- button's input delay even when the button is not disabled.
@@ -231,7 +227,7 @@ describe("publish button requires a name", function()
 		it("enables publish once a name is entered and leaves description optional", function()
 			local container = mountPrompt(Enum.AssetType.Package)
 			setName(container, "Cool Hat")
-			waitForEvents.act()
+			advance(0)
 
 			local submitButton = buttonWithText(container, SUBMIT_TEXT)
 			expect(nameTextBox(container).Text).toBe("Cool Hat")
@@ -241,21 +237,21 @@ describe("publish button requires a name", function()
 		it("keeps publish disabled when the name is only spaces", function()
 			local container = mountPrompt(Enum.AssetType.Package)
 			setName(container, "   ")
-			waitForEvents.act()
+			advance(0)
 
 			expect(buttonWithText(container, SUBMIT_TEXT).Selectable).toBe(false)
 		end)
 
 		it("keeps the original placeholder after a valid name is cleared", function()
 			local container = mountPrompt(Enum.AssetType.Package)
-			waitForEvents.act()
+			advance(0)
 
 			local textBox = nameTextBox(container)
 			local originalPlaceholder = textBox.PlaceholderText
 			setName(container, "Cool Hat")
-			waitForEvents.act()
+			advance(0)
 			setName(container, "")
-			waitForEvents.act()
+			advance(0)
 
 			textBox = nameTextBox(container)
 			expect(textBox.Text).toBe("")
@@ -265,7 +261,7 @@ describe("publish button requires a name", function()
 
 		it("leaves publish enabled for a model default name", function()
 			local container = mountPrompt(Enum.AssetType.Model)
-			waitForEvents.act()
+			advance(0)
 
 			local textBox = nameTextBox(container)
 			expect(textBox.Text).never.toBe("")
@@ -274,9 +270,9 @@ describe("publish button requires a name", function()
 
 			local originalPlaceholder = textBox.PlaceholderText
 			setName(container, "Other Name")
-			waitForEvents.act()
+			advance(0)
 			setName(container, "")
-			waitForEvents.act()
+			advance(0)
 
 			textBox = nameTextBox(container)
 			expect(textBox.PlaceholderText).toBe(originalPlaceholder)
@@ -285,7 +281,7 @@ describe("publish button requires a name", function()
 	else
 		it("leaves publish enabled when the name is empty", function()
 			local container = mountPrompt(Enum.AssetType.Package)
-			waitForEvents.act()
+			advance(0)
 
 			local submitButton = buttonWithText(container, SUBMIT_TEXT)
 			expect(submitButton.Selectable).toBe(true)

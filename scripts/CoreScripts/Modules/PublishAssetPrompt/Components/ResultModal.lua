@@ -3,9 +3,6 @@
 	so that a player sees the result of their publish attempt
 ]]
 local CorePackages = game:GetService("CorePackages")
-local PublishPromptRoot = script:FindFirstAncestor("PublishAssetPrompt")
-local FFlagUseSignalsForPublishAssetPrompt = require(PublishPromptRoot.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local connectIECPromptWrapper = require(PublishPromptRoot.connectIECPromptWrapper)
 local UserInputService = game:GetService("UserInputService")
 
 local UIBlox = require(CorePackages.Packages.UIBlox)
@@ -111,13 +108,4 @@ local function mapDispatchToProps(dispatch)
 	}
 end
 
-local function mapSignalsToProps(store, scope)
-	return {
-		resultModalType = store.getResultModalType(scope),
-		closeResultModal = store.closeResultModal,
-	}
-end
-
-return if FFlagUseSignalsForPublishAssetPrompt
-	then connectIECPromptWrapper(mapSignalsToProps)(ResultModal)
-	else RoactRodux.connect(mapStateToProps, mapDispatchToProps)(ResultModal)
+return RoactRodux.connect(mapStateToProps, mapDispatchToProps)(ResultModal)

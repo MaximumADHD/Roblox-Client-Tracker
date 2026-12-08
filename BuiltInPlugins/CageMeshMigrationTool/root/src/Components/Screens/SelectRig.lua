@@ -76,7 +76,7 @@ function SelectRig:render()
 
 	return Roact.createElement("Frame", {
 		BackgroundColor3 = props.Stylizer[StyleKey.MainBackground],
-		Size = UDim2.fromScale(1, 1),
+		Size = UDim2.new(1, 0, 1, 0),
 	}, {
 		UIPadding = Roact.createElement("UIPadding", {
 			PaddingBottom = UDim.new(0, PADDING),

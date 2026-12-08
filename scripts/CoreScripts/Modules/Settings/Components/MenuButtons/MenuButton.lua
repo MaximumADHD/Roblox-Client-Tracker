@@ -19,6 +19,8 @@ local TraversalHistoryMenu = require(RobloxGui.Modules.Settings.Components.Trave
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagAddTraversalHistoryReactMenuButtons = require(RobloxGui.Modules.Settings.Flags.FFlagAddTraversalHistoryReactMenuButtons)
+local FIntRelocateMobileMenuButtonsVariant = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
+local FFlagMenuButtonsIncreaseIconSize = game:DefineFastFlag("MenuButtonsIncreaseIconSize", false)
 local FFlagIEMFocusNavSupportNewButtons = require(RobloxGui.Modules.Settings.Flags.FFlagIEMFocusNavSupportNewButtons)
 local FFlagGamepadIconSupportCheck = SharedFlags.FFlagGamepadIconSupportCheck
 
@@ -69,10 +71,10 @@ local function KeyLabelIcon(key: string?, isDisabled: boolean)
 end
 
 local function Hint(props) : React.React_Node
-	if Utility:IsSmallTouchScreen() then 
+	if FIntRelocateMobileMenuButtonsVariant == 2 and Utility:IsSmallTouchScreen() then 
 		return nil
 	elseif props.lastInput == Responsive.Input.Pointer or props.lastInput == Responsive.Input.Directional then
-		local shouldIncreaseIconSize = props.lastInput ~= Responsive.Input.Directional
+		local shouldIncreaseIconSize = FFlagMenuButtonsIncreaseIconSize and props.lastInput ~= Responsive.Input.Directional
 
 		return React.createElement(Image, {
 			Image = if props.lastInput == Responsive.Input.Directional then props.gamepadButtonImageHint else props.keyboardButtonImageHint,
@@ -173,7 +175,7 @@ local function MenuButton(props: Props)
 		end
 	end, { props.gamepadButton, props.lastInput } :: { unknown })
 
-	local shouldIncreaseIconSize = props.lastInput ~= Responsive.Input.Directional
+	local shouldIncreaseIconSize = FFlagMenuButtonsIncreaseIconSize and props.lastInput ~= Responsive.Input.Directional
 
 	return React.createElement(View, {
 		onActivated = props.onActivated,
@@ -213,7 +215,7 @@ local function MenuButton(props: Props)
 			}),
 		}) else nil,
 		Hint = if (not FFlagGamepadIconSupportCheck or showHint) and not FFlagAddTraversalHistoryReactMenuButtons then 
-			(if Utility:IsSmallTouchScreen() then nil
+			(if FIntRelocateMobileMenuButtonsVariant == 2 and Utility:IsSmallTouchScreen() then nil
 			elseif props.lastInput == Responsive.Input.Pointer or props.lastInput == Responsive.Input.Directional then React.createElement(Image, {
 				Image = if props.lastInput == Responsive.Input.Directional then props.gamepadButtonImageHint else props.keyboardButtonImageHint,
 				imageStyle = {

@@ -91,6 +91,15 @@ jest.mock(CorePackages.Packages.RoactRodux, function()
 	end
 	return actual
 end)
+jest.mock(TopBar.TopBarAppPolicy, function()
+	return {
+		connect = function()
+			return function(component)
+				return component
+			end
+		end,
+	}
+end)
 jest.mock(TopBar.Components.Connection, function()
 	return control
 end)
@@ -212,6 +221,7 @@ local LegacyTopBarApp = require(TopBar.Components.TopBarApp)
 local Localization = require(Packages.InExperienceLocales).Localization
 local LocalizationProvider = require(Packages.Localization).LocalizationProvider
 local FFlagExperienceAgeRatingBadge = require(Packages.InExperienceTopBar).Flags.FFlagExperienceAgeRatingBadge
+local FFlagShowGameAgeRating = require(Packages.SharedFlags).FFlagShowGameAgeRating
 local SharedFlags = require(Packages.SharedFlags)
 local flags = require(Packages.CoreGuiCommon).Flags
 
@@ -267,7 +277,7 @@ local function render(legacy)
 end
 
 describe("ExperienceAgeRating V2 menu sizing", function()
-	if FFlagExperienceAgeRatingBadge then
+	if FFlagExperienceAgeRatingBadge and FFlagShowGameAgeRating then
 		it("passes the scaled button height to the menu icon when the badge layout is enabled", function()
 			RTL.render(element(false))
 			local props = mockMenuIcon.mock.calls[1][1]
@@ -285,7 +295,7 @@ end)
 
 for _, legacy in { false, true } do
 	describe(if legacy then "ExperienceAgeRating legacy" else "ExperienceAgeRating V2", function()
-		if not FFlagExperienceAgeRatingBadge then
+		if not (FFlagExperienceAgeRatingBadge and FFlagShowGameAgeRating) then
 			it("does not add a badge while rollout is disabled", function()
 				expect(render(legacy).queryByText("16+")).toBeNil()
 			end)

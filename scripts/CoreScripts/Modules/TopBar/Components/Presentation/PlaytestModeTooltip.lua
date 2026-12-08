@@ -25,9 +25,10 @@ local PopoverSide = Foundation.Enums.PopoverSide
 local PopoverAlign = Foundation.Enums.PopoverAlign
 local ButtonVariant = Foundation.Enums.ButtonVariant
 
+local FFlagPlaytestModeDismissTooltip = game:DefineFastFlag("PlaytestModeDismissTooltip", false)
 local FFlagEnableConsoleExpControls = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableConsoleExpControls
-local ChromeEnabled = require(CorePackages.Workspace.Packages.Chrome).Enabled()
-local GamepadConnector = if FFlagEnableConsoleExpControls and ChromeEnabled
+local ChromeEnabled = if FFlagPlaytestModeDismissTooltip then require(CorePackages.Workspace.Packages.Chrome).Enabled() else nil
+local GamepadConnector = if FFlagPlaytestModeDismissTooltip and FFlagEnableConsoleExpControls and ChromeEnabled
 		then require(script.Parent.Parent.GamepadConnector)
 		else nil
 
@@ -46,7 +47,9 @@ export type PlaytestModeTooltipProps = {
 
 local sawTooltip = false
 local hasRecordedTooltipSeen = false
-local defaultShowTopBar = ObservableValue.new(false)
+local defaultShowTopBar = if FFlagPlaytestModeDismissTooltip
+	then ObservableValue.new(false)
+	else nil :: never
 
 local function getCanShow(
 	anchorRef: React.RefObject<GuiObject?>?,
@@ -74,7 +77,7 @@ local function getCanShow(
 		return false
 	end
 
-	return anchorRef ~= nil and anchorRef.current ~= nil and showTopBar ~= false
+	return anchorRef ~= nil and anchorRef.current ~= nil and (not FFlagPlaytestModeDismissTooltip or showTopBar ~= false)
 end
 
 local function PlaytestModeTooltip(props: PlaytestModeTooltipProps): React.ReactNode
@@ -98,13 +101,18 @@ local function PlaytestModeTooltip(props: PlaytestModeTooltipProps): React.React
 	if FFlagPlaytestModeTooltipOnlyPrivateTesters then
 		isPrivatePlaytester = SignalsReact.useSignalState(getPlaytestModeStore(false).getIsPrivatePlaytester)
 	end
-	local showTopBar = useObservableValue(
-		if GamepadConnector == nil then defaultShowTopBar else GamepadConnector:getShowTopBar()
-	)
+	local showTopBar
+	if FFlagPlaytestModeDismissTooltip then
+		showTopBar = useObservableValue(
+			if GamepadConnector == nil
+				then defaultShowTopBar
+				else GamepadConnector:getShowTopBar()
+		)
+	end
 
 	local isOpen, setIsOpen = React.useState(getCanShow(
 		props.anchorRef,
-		showTopBar,
+		if FFlagPlaytestModeDismissTooltip then showTopBar else nil,
 		isPlaytestMode,
 		isPrivatePlaytester
 	))
@@ -129,40 +137,47 @@ local function PlaytestModeTooltip(props: PlaytestModeTooltipProps): React.React
 
 	local onLearnMore = React.useCallback(function()
 		LinkingProtocol.default:openURL(FStringPlaytestModeTooltipLearnMoreUrl)
-		onClose()
-	end, { onClose } :: { unknown })
+		if FFlagPlaytestModeDismissTooltip then
+			onClose()
+		else
+			sawTooltip = true
+			setIsOpen(false)
+		end
+	end, { if FFlagPlaytestModeDismissTooltip then onClose else nil } :: { unknown })
 
 	React.useEffect(function()
 		setIsOpen(getCanShow(
 			props.anchorRef,
-			showTopBar,
+			if FFlagPlaytestModeDismissTooltip then showTopBar else nil,
 			isPlaytestMode,
 			isPrivatePlaytester
 		))
 	end, {
 		props.anchorRef,
-		showTopBar,
+		if FFlagPlaytestModeDismissTooltip then showTopBar else nil,
 		if FFlagPlaytestModeTooltipOncePerWeek then isPlaytestMode else nil,
 		if FFlagPlaytestModeTooltipOnlyPrivateTesters then isPrivatePlaytester else nil,
 	} :: { unknown })
 
-	React.useEffect(function()
-		if isOpen and not showTopBar then
-			onClose()
-		end
-	end, { isOpen, showTopBar } :: { unknown })
-
-	React.useEffect(function()
-		local settingsShowConnection = SettingsShowSignal:connect(function(isSettingsOpen)
-			if isSettingsOpen then
+	if FFlagPlaytestModeDismissTooltip then
+		React.useEffect(function()
+			if isOpen and not showTopBar then
 				onClose()
 			end
-		end)
+		end, { isOpen, showTopBar } :: { unknown })
 
-		return function()
-			settingsShowConnection:Disconnect()
-		end
-	end, { onClose } :: { unknown })
+		React.useEffect(function()
+			local settingsShowConnection = SettingsShowSignal:connect(function(isSettingsOpen)
+				if isSettingsOpen then
+					onClose()
+				end
+			end)
+
+			return function()
+				settingsShowConnection:Disconnect()
+			end
+		end, { onClose } :: { unknown })
+	end
 
 	if (not FFlagPlaytestModeTooltipOncePerWeek and (sawTooltip or not isPlaytestMode)) or not isOpen then
 		return nil

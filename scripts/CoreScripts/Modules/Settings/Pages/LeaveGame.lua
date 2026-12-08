@@ -14,12 +14,14 @@ local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
+local GuiService = game:GetService("GuiService")
 local AnalyticsService = game:GetService("RbxAnalyticsService")
 local LocalizationService = game:GetService("LocalizationService")
 
 ----------- UTILITIES --------------
 local utility = require(RobloxGui.Modules.Settings.Utility)
 local leaveGame = require(RobloxGui.Modules.Settings.leaveGame)
+local Create = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local React = require(CorePackages.Packages.React)
 local ReactRoblox = require(CorePackages.Packages.ReactRoblox)
 
@@ -58,6 +60,8 @@ local FFlagChromeShortcutRemoveRespawnOnLeavePage = SharedFlags.FFlagChromeShort
 local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 local PioneerLeaveReason = require(CorePackages.Workspace.Packages.PioneerUtils).PioneerLeaveReason
 local FFlagPioneerLeaveLogsOut = SharedFlags.FFlagPioneerLeaveLogsOut
+local FFlagRefactorMenuConfirmationButtons =
+	require(RobloxGui.Modules.Settings.Flags.FFlagRefactorMenuConfirmationButtons)
 local FFlagConfirmationButtonsUseGreyButtons =
 	require(RobloxGui.Modules.Settings.Flags.FFlagConfirmationButtonsUseGreyButtons)
 local FFlagLeaveGameButtonKeepsFocusWhileLeaving =
@@ -73,6 +77,8 @@ local FFlagPioneerLogoutButtonLabel = InExperienceSideSheet.Flags.FFlagPioneerLo
 local focusNavigationService =
 	ReactFocusNavigation.FocusNavigationService.new(ReactFocusNavigation.EngineInterface.CoreGui)
 
+local Theme = require(RobloxGui.Modules.Settings.Theme)
+
 local FoundationProvider = Foundation.FoundationProvider
 local Button = Foundation.Button
 local ButtonVariant = Foundation.Enums.ButtonVariant
@@ -80,11 +86,13 @@ local InputSize = Foundation.Enums.InputSize
 local Text = Foundation.Text
 local View = Foundation.View
 
+local RobloxTranslator = require(CorePackages.Workspace.Packages.RobloxTranslator)
+
 ----------- CLASS DECLARATION --------------
 
 type Props = {
 	dontLeaveFromButton: (isUsingGamepad: boolean) -> (),
-	setShowLeaving: ((showLeaving: ((isLeaving: boolean) -> boolean)?) -> ())?,
+	setShowLeaving: ((showLeaving: ((isLeaving: boolean) -> ())?) -> ())?,
 }
 
 local function LeaveButtonsContainer(props: Props)
@@ -92,12 +100,6 @@ local function LeaveButtonsContainer(props: Props)
 	local isLeaving, setIsLeaving
 	if FFlagLeaveGameButtonKeepsFocusWhileLeaving then
 		isLeaving, setIsLeaving = React.useState(false)
-	end
-	-- The state renders isLoading. The ref answers at once, before that render, so a second press cannot leave again.
-	local isLeavingRef = if FFlagLeaveGameButtonKeepsFocusWhileLeaving then React.useRef(false) else nil
-	local function setLeaving(leaving: boolean)
-		isLeavingRef.current = leaving
-		setIsLeaving(leaving)
 	end
 
 	local lastInput = useLastInput()
@@ -142,15 +144,11 @@ local function LeaveButtonsContainer(props: Props)
 			if not setShowLeaving then
 				return nil
 			end
-			setShowLeaving(function(leaving: boolean): boolean
-				if leaving and isLeavingRef.current then
-					return false
-				end
-				setLeaving(leaving)
+			setShowLeaving(function(leaving: boolean)
+				setIsLeaving(leaving)
 				if leaving then
 					focusGuiObject(leaveButtonRef.current)
 				end
-				return true
 			end)
 			return function()
 				setShowLeaving(nil)
@@ -160,10 +158,7 @@ local function LeaveButtonsContainer(props: Props)
 
 	local onLeaveGame = React.useCallback(function()
 		if FFlagLeaveGameButtonKeepsFocusWhileLeaving then
-			if isLeavingRef.current then
-				return
-			end
-			setLeaving(true)
+			setIsLeaving(true)
 		end
 		if FFlagPioneerLeaveLogsOut and isPioneerLaunch() then
 			leaveGame(false, {
@@ -181,7 +176,7 @@ local function LeaveButtonsContainer(props: Props)
 		end
 		-- The Pioneer leaves hand off to the app and return, and the page stays open if the app does not leave.
 		if FFlagLeaveGameButtonKeepsFocusWhileLeaving and isPioneerLaunch() then
-			setLeaving(false)
+			setIsLeaving(false)
 		end
 	end, { leaveGame })
 
@@ -292,9 +287,8 @@ local function Initialize()
 		this.DontLeaveFunc(isUsingGamepad)
 	end
 	-- Set while the React page is mounted. The leave shortcut calls it to reflect the loading state on the Leave button.
-	-- ShowLeaving(true) returns false while a leave is already running, and the shortcut then does not leave again.
-	this.ShowLeaving = nil :: ((isLeaving: boolean) -> boolean)?
-	this.SetShowLeaving = function(showLeaving: ((isLeaving: boolean) -> boolean)?)
+	this.ShowLeaving = nil :: ((isLeaving: boolean) -> ())?
+	this.SetShowLeaving = function(showLeaving: ((isLeaving: boolean) -> ())?)
 		this.ShowLeaving = showLeaving
 	end
 
@@ -306,21 +300,110 @@ local function Initialize()
 	this.ShouldShowBottomBar = false
 	this.ShouldShowHubBar = false
 
-	this.RenderPage = function()
-		this.PageRoot = ReactRoblox.createRoot(this.Page)
-		this.PageRoot:render(React.createElement(LeaveGameContainer, {
-			dontLeaveFromButton = this.DontLeaveFromButton,
-			setShowLeaving = if FFlagLeaveGameButtonKeepsFocusWhileLeaving then this.SetShowLeaving else nil,
-		}))
-	end
-
-	this.UnmountPage = function()
-		if this.PageRoot then
-			this.PageRoot:unmount()
+	if FFlagRefactorMenuConfirmationButtons then
+		this.RenderPage = function()
+			this.PageRoot = ReactRoblox.createRoot(this.Page)
+			this.PageRoot:render(React.createElement(LeaveGameContainer, {
+				dontLeaveFromButton = this.DontLeaveFromButton,
+				setShowLeaving = if FFlagLeaveGameButtonKeepsFocusWhileLeaving then this.SetShowLeaving else nil,
+			}))
 		end
-	end
 
-	this.Page.Size = UDim2.new(1, 0, 0, 0)
+		this.UnmountPage = function()
+			if this.PageRoot then
+				this.PageRoot:unmount()
+			end
+		end
+
+		this.Page.Size = UDim2.new(1, 0, 0, 0)
+	else
+		local leaveGameConfirmationText = if isPioneerLaunch() and not FFlagPioneerLeaveLogsOut
+			then RobloxTranslator:FormatByKey(SideSheetLocalizationKeys.QuitConfirmation)
+			elseif
+				FFlagPioneerLogoutButtonLabel
+				and isPioneerLaunch()
+				and FFlagPioneerLeaveLogsOut
+			then RobloxTranslator:FormatByKey(SideSheetLocalizationKeys.LogoutConfirmation)
+			else RobloxTranslator:FormatByKey(Constants.ConfirmLeaveGameLocalizedKey)
+
+		local leaveGameText = Create("TextLabel")({
+			Name = "LeaveGameText",
+			Text = leaveGameConfirmationText,
+			Font = Theme.font(Enum.Font.SourceSansBold, "Confirmation"),
+			FontSize = Theme.fontSize(Enum.FontSize.Size36, "Confirmation"),
+			TextColor3 = Color3.new(1, 1, 1),
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 0, 200),
+			TextWrapped = true,
+			ZIndex = 2,
+			Parent = this.Page,
+			Position = isTenFootInterface and UDim2.new(0, 0, 0, 100) or UDim2.new(0, 0, 0, 0),
+		})
+
+		local leaveButtonContainer = Create("Frame")({
+			Name = "LeaveButtonContainer",
+			Parent = leaveGameText,
+			Size = UDim2.new(1, 0, 0, 400),
+			BackgroundTransparency = 1,
+			Position = UDim2.new(0, 0, 1, 0),
+		})
+
+		local _leaveButtonLayout = Create("UIGridLayout")({
+			Name = "LeavetButtonsLayout",
+			CellSize = isTenFootInterface and UDim2.new(0, 300, 0, 80) or UDim2.new(0, 200, 0, 50),
+			CellPadding = UDim2.new(0, 20, 0, 20),
+			FillDirection = Enum.FillDirection.Horizontal,
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			VerticalAlignment = Enum.VerticalAlignment.Top,
+			Parent = leaveButtonContainer,
+		})
+
+		if utility:IsSmallTouchScreen() then
+			leaveGameText.FontSize = Enum.FontSize.Size24
+			leaveGameText.Size = UDim2.new(1, 0, 0, 100)
+		elseif isTenFootInterface then
+			leaveGameText.FontSize = Enum.FontSize.Size48
+		end
+
+		local leaveButtonText = if isPioneerLaunch() and not FFlagPioneerLeaveLogsOut
+			then RobloxTranslator:FormatByKey(SideSheetLocalizationKeys.QuitButton)
+			elseif
+				FFlagPioneerLogoutButtonLabel
+				and isPioneerLaunch()
+				and FFlagPioneerLeaveLogsOut
+			then RobloxTranslator:FormatByKey(SideSheetLocalizationKeys.LogoutButton)
+			else "Leave"
+		this.LeaveGameButton = utility:MakeStyledButton("LeaveGame", leaveButtonText, nil, function()
+			if FFlagPioneerLeaveLogsOut and isPioneerLaunch() then
+				leaveGame(false, {
+					leaveReason = PioneerLeaveReason.Logout,
+					inhibitAppRating = true,
+				})
+			elseif isPioneerLaunch() then
+				leaveGame(false, {
+					shouldNativeExit = true,
+				})
+			else
+				leaveGame(true)
+			end
+		end)
+		this.LeaveGameButton.NextSelectionRight = nil
+		this.LeaveGameButton.Parent = leaveButtonContainer
+
+		------------- Init ----------------------------------
+
+		local dontleaveGameButton = utility:MakeStyledButton(
+			"DontLeaveGame",
+			RobloxTranslator:FormatByKey("Feature.SettingsHub.Label.DontLeaveButton"),
+			nil,
+			this.DontLeaveFromButton
+		)
+		dontleaveGameButton.NextSelectionLeft = nil
+		dontleaveGameButton.Parent = leaveButtonContainer
+
+		this.Page.Size = UDim2.new(1, 0, 0, dontleaveGameButton.AbsolutePosition.Y + dontleaveGameButton.AbsoluteSize.Y)
+	end
 
 	return this
 end
@@ -329,7 +412,12 @@ end
 PageInstance = Initialize()
 
 PageInstance.Displayed.Event:connect(function()
-	PageInstance.RenderPage()
+	if FFlagRefactorMenuConfirmationButtons then
+		PageInstance.RenderPage()
+	end
+	if not FFlagRefactorMenuConfirmationButtons then
+		GuiService.SelectedCoreObject = PageInstance.LeaveGameButton
+	end
 	if FFlagEnableConsoleExpControls then
 		if ChromeEnabled then
 			if FFlagChromeShortcutRemoveRespawnOnLeavePage then
@@ -349,7 +437,9 @@ PageInstance.Displayed.Event:connect(function()
 end)
 
 PageInstance.Hidden.Event:connect(function()
-	PageInstance.UnmountPage()
+	if FFlagRefactorMenuConfirmationButtons then
+		PageInstance.UnmountPage()
+	end
 	ContextActionService:UnbindCoreAction(LEAVE_GAME_ACTION)
 end)
 

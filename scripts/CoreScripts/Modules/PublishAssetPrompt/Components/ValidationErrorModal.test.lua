@@ -16,15 +16,6 @@ local PublishAvatarPromptFolder = script.Parent.Parent
 local Reducer = require(PublishAvatarPromptFolder.Reducer)
 local OpenPublishAvatarPrompt = require(PublishAvatarPromptFolder.Actions.OpenPublishAvatarPrompt)
 local PromptType = require(PublishAvatarPromptFolder.PromptType)
-local FFlagUseSignalsForPublishAssetPrompt =
-	require(PublishAvatarPromptFolder.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local GetIECPublishPromptStore = require(PublishAvatarPromptFolder.Stores.GetIECPublishPromptStore)
-
-JestGlobals.afterEach(function()
-	if FFlagUseSignalsForPublishAssetPrompt then
-		GetIECPublishPromptStore(--[[scope =]] false).reset()
-	end
-end)
 local OpenValidationErrorModal = require(PublishAvatarPromptFolder.Actions.OpenValidationErrorModal)
 
 describe("ValidationErrorModal", function()
@@ -40,13 +31,6 @@ describe("ValidationErrorModal", function()
 			OpenPublishAvatarPrompt(PromptType.PublishAvatar, "12345", { Enum.ExperienceAuthScope.CreatorAssetsCreate })
 		)
 
-		if FFlagUseSignalsForPublishAssetPrompt then
-			GetIECPublishPromptStore(--[[scope =]] false).openPublishAvatarPrompt(
-				"12345",
-				{ Enum.ExperienceAuthScope.CreatorAssetsCreate }
-			)
-		end
-
 		local element = Roact.createElement(RoactRodux.StoreProvider, {
 			store = store,
 		}, {
@@ -60,11 +44,7 @@ describe("ValidationErrorModal", function()
 				}),
 			}),
 		})
-		if FFlagUseSignalsForPublishAssetPrompt then
-			GetIECPublishPromptStore(--[[scope =]] false).openValidationErrorModal("error")
-		else
-			store:dispatch(OpenValidationErrorModal("error"))
-		end
+		store:dispatch(OpenValidationErrorModal("error"))
 
 		local instance = Roact.mount(element)
 		Roact.unmount(instance)

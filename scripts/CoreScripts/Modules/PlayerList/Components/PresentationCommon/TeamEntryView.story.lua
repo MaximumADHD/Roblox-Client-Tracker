@@ -67,6 +67,8 @@ local function TeamList(props: {
 			teamColor = team.color,
 			gameStats = GAME_STATS,
 			teamStats = TEAM_STATS,
+			gameStatsCount = 0,
+			teamStatsCount = 0,
 			isSmallTouchDevice = props.isSmallTouchDevice,
 			isDirectionalPreferred = props.isDirectionalPreferred,
 		})

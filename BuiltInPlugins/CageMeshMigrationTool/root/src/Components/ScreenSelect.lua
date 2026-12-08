@@ -28,7 +28,7 @@ function ScreenSelect:render()
 	local currentScreen = props.currentScreen
 
 	return Roact.createElement("Frame", {
-		Size = UDim2.fromScale(1, 1),
+		Size = UDim2.new(1, 0, 1, 0),
 		BackgroundTransparency = 1,
 	}, {
 		InputBundleId = showInputBundleId(currentScreen) and Roact.createElement(InputBundleId, {}),

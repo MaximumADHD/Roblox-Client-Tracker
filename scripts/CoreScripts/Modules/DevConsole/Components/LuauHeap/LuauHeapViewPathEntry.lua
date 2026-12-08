@@ -3,9 +3,6 @@
 local CorePackages = game:GetService("CorePackages")
 
 local Roact = require(CorePackages.Packages.Roact)
-local Foundation = require(CorePackages.Packages.Foundation)
-local FoundationHeapRow = require(script.Parent.FoundationHeapRow)
-local FFlagLuauHeapProfilerFoundationUI = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 
 local Components = script.Parent.Parent.Parent.Components
 local CellLabel = require(Components.CellLabel)
@@ -40,22 +37,6 @@ function LuauHeapViewPathEntry:init()
 end
 
 function LuauHeapViewPathEntry:renderChildren(paths: LuauHeapTypes.UniqueRefEntryPath)
-	if FFlagLuauHeapProfilerFoundationUI then
-		local children = {}
-		if self.state.expanded and paths then
-			for index, name in paths do
-				children[index] = Roact.createElement(FoundationHeapRow, {
-					tokens = self.props.tokens,
-					name = name,
-					depth = self.props.depth + 1,
-					reserveChevron = true,
-					hasDivider = false,
-					layoutOrder = index,
-				})
-			end
-		end
-		return children
-	end
 	local children = {}
 
 	local inset = 2 * DEPTH_INDENT + CELL_PADDING
@@ -75,27 +56,6 @@ function LuauHeapViewPathEntry:renderChildren(paths: LuauHeapTypes.UniqueRefEntr
 end
 
 function LuauHeapViewPathEntry:render()
-	if FFlagLuauHeapProfilerFoundationUI then
-		local isExpandable = #self.props.data > 0
-
-		return Roact.createElement(Foundation.View, {
-			tag = "col size-full-0 auto-y",
-			Size = self.props.size,
-			LayoutOrder = self.props.layoutOrder,
-		}, {
-			Row = Roact.createElement(FoundationHeapRow, {
-				tokens = self.props.tokens,
-				name = self.props.name,
-				depth = self.props.depth,
-				reserveChevron = true,
-				isExpandable = isExpandable,
-				isExpanded = self.state.expanded,
-				onActivated = if isExpandable then self.onButtonPress else nil,
-				layoutOrder = -1,
-			}),
-			Children = Roact.createFragment(self:renderChildren(self.props.data)),
-		})
-	end
 	local props = self.props
 
 	local size = props.size or UDim2.new(1, 0, 0, PATH_ENTRY_HEIGHT)

@@ -17,9 +17,11 @@ local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local TopBar = script.Parent.Parent
 local MenuNavigationPromptTokenMapper = require(TopBar.TokenMappers.MenuNavigationPromptTokenMapper)
 local Reducer = require(TopBar.Reducer)
+local TopBarAppPolicy = require(TopBar.TopBarAppPolicy)
 
 local RoactAppPolicy = UniversalAppPolicy.RoactAppPolicy
 local AppFeaturePolicies = UniversalAppPolicy.AppFeaturePolicies
+local FFlagShowGameAgeRating = SharedFlags.FFlagShowGameAgeRating
 
 local defaultStyle = {
 	themeName = "dark",
@@ -43,9 +45,10 @@ local function renderTopBarApp(TopBarApp, parent: Instance?)
 	local element = Roact.createElement(RoactRodux.StoreProvider, {
 		store = store,
 	}, {
-		PolicyProvider = Roact.createElement(RoactAppPolicy.Provider,
+		PolicyProvider = Roact.createElement(
+			if FFlagShowGameAgeRating then RoactAppPolicy.Provider else TopBarAppPolicy.Provider,
 			{
-				policy = { AppFeaturePolicies },
+				policy = if FFlagShowGameAgeRating then { AppFeaturePolicies } else { TopBarAppPolicy.Mapper },
 			},
 			{
 				LocalizationProvider = Roact.createElement(LocalizationProvider, {

@@ -72,11 +72,15 @@ end
 
 local lightTokens = if FFlagEnablePlaytestModeUnibar then Foundation.Utility.getTokens(Foundation.Enums.ColorMode.Light) else nil
 
+local BADGE_INDENT = 1
+
 local DEFAULT_DELAY_TIME = 0.65
 local MENU_TOOLTIP_LABEL = "CoreScripts.TopBar.RobloxMenu"
 local MENU_TOOLTIP_FALLBACK = "Roblox Menu"
 local TOOLTIP_DISPLAY_ORDER = 10
 local TOGGLE_MENU_HOTKEYS = { Enum.KeyCode.Escape }
+local BADGE_INDENT = 1
+local BADGE_OFFSET = 4
 
 type Tokens = Foundation.Tokens
 
@@ -108,6 +112,8 @@ local function MenuIcon(props: MenuIconProps)
 	local uiScale = SignalsReact.useSignalState(function(scope) 
 		return Display.GetDisplayStore(scope).getUIScale(scope)
 	end)
+	local topBarButtonPadding = Constants.TopBarButtonPadding * uiScale
+
 	local baseMenuIconSize = Constants.MENU_ICON_SIZE * uiScale
     local iconSizeStates = React.useMemo(function() 
         return {
@@ -317,7 +323,9 @@ local function MenuIcon(props: MenuIconProps)
             onStateChanged = if not isSideSheetEnabled then menuIconStateChanged else nil,
         }, {
             BadgeOver12 = if props.showBadgeOver12 then
-                React.createElement(BadgeOver12) else nil,
+                React.createElement(BadgeOver12, {
+                    position = UDim2.new(0, BADGE_INDENT, 1,  -(topBarButtonPadding + BADGE_INDENT)),
+                }) else nil,
             Icon = React.createElement(Icon, {
                 name = Foundation.Enums.IconName.Tilt,
                 size = menuIconSize.size,

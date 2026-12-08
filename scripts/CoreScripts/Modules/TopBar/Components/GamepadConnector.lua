@@ -26,6 +26,7 @@ local FFlagConsoleChatUseChromeFocusUtils = SharedFlags.FFlagConsoleChatUseChrom
 local FFlagExperienceMenuGamepadExposureEnabled = SharedFlags.FFlagExperienceMenuGamepadExposureEnabled
 local EngineFeaturePTFBackButtonAlwaysAsButtonB = game:GetEngineFeature("PTFBackButtonAlwaysAsButtonB")
 
+local FFlagAddNewPlayerListFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListFocusNav
 local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local Modules = script.Parent.Parent.Parent
@@ -166,7 +167,9 @@ function GamepadConnector.new(): GamepadConnector
 	if ChromeEnabled and FFlagEnableConsoleExpControls then
 		self._gamepadActive = (ObservableValue :: never).new(isInputGamepad(UserInputService:GetLastInputType()))
 		self._tiltMenuOpen = (ObservableValue :: never).new(false)
-		self._playerListModalOpen = (ObservableValue :: never).new(false)
+		self._playerListModalOpen = if FFlagAddNewPlayerListFocusNav
+			then (ObservableValue :: never).new(false)
+			else nil :: never
 		self._showTopBar = (ObservableValue :: never).new(true)
 
 		UserInputService.LastInputTypeChanged:Connect(function(lastInputType)
@@ -177,10 +180,12 @@ function GamepadConnector.new(): GamepadConnector
 			self._tiltMenuOpen:set(isOpen)
 		end)
 
-		PlayerListManager:GetVisibilityChangedEvent().Event:Connect(function()
-			local isModal = if FFlagAddNewPlayerListMobileFocusNav then PlayerListManager:GetIsModal() else true
-			self._playerListModalOpen:set(isModal and PlayerListManager:GetVisibility())
-		end)
+		if FFlagAddNewPlayerListFocusNav then
+			PlayerListManager:GetVisibilityChangedEvent().Event:Connect(function()
+				local isModal = if FFlagAddNewPlayerListMobileFocusNav then PlayerListManager:GetIsModal() else true
+				self._playerListModalOpen:set(isModal and PlayerListManager:GetVisibility())
+			end)
+		end
 
 		if not isSpatial() then
 			local shouldShowTopBar = function()
@@ -189,7 +194,7 @@ function GamepadConnector.new(): GamepadConnector
 					or (self._selectedCoreObject:get() ~= nil and (not FFlagEnableUISelector or not GetUiSelectorSignalStore(false).getVisibility()))
 					or UserInputService.TouchEnabled
 					or self._tiltMenuOpen:get()
-					or self._playerListModalOpen:get()
+					or (FFlagAddNewPlayerListFocusNav and self._playerListModalOpen:get())
 					or (FFlagShowUnibarOnVirtualCursor and GamepadService.GamepadCursorEnabled)
 					or GamepadService.GamepadCursorEnabled
 				self._showTopBar:set(showTopBar)

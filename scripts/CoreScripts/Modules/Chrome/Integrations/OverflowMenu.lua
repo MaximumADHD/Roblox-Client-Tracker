@@ -53,12 +53,14 @@ local GetFIntRobloxConnectFtuxDismissDelayMs = require(Chrome.Flags.GetFIntRoblo
 local GetFFlagEnableAppChatInExperience =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableAppChatInExperience
 local GetShouldShowPlatformChatBasedOnPolicy = require(Chrome.Flags.GetShouldShowPlatformChatBasedOnPolicy)
+local FFlagFixInventoryFilledIcon = game:DefineFastFlag("FixInventoryFilledIcon", false)
 
 local ChromeSharedFlags = require(Chrome.ChromeShared.Flags)
 local FFlagTokenizeUnibarConstantsWithStyleProvider = ChromeSharedFlags.FFlagTokenizeUnibarConstantsWithStyleProvider
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlags.FFlagKeepSideSheetOpenBesideMenu
+local FFlagShowGameAgeRating = SharedFlags.FFlagShowGameAgeRating
 local FFlagExperienceAgeRatingBadge =
 	require(CorePackages.Workspace.Packages.InExperienceTopBar).Flags.FFlagExperienceAgeRatingBadge
 local MenuIconContext = require(script.Parent.Parent.Parent.TopBar.Components.MenuIconContext)
@@ -289,7 +291,11 @@ local backpack = ChromeService:register({
 	isActivated = backpackActivatedSignal,
 	components = {
 		Icon = function(props)
-			return CommonIcon("icons/menu/inventoryOff", "icons/menu/inventoryOn", backpackVisibility)
+			return CommonIcon(
+				"icons/menu/inventoryOff",
+				if FFlagFixInventoryFilledIcon then "icons/menu/inventoryOn" else "icons/menu/inventory",
+				backpackVisibility
+			)
 		end,
 	},
 })
@@ -411,9 +417,13 @@ function HamburgerButton(props)
 		})
 		else nil
 
-	local showGameAgeRating = useAppPolicy(function(appPolicy)
-		return appPolicy.getShowGameAgeRating()
-	end)
+	local showGameAgeRating = if FFlagShowGameAgeRating
+		then useAppPolicy(function(appPolicy)
+			return appPolicy.getShowGameAgeRating()
+		end)
+		else useAppPolicy(function(appPolicy)
+			return appPolicy.getShowBadgeOver12()
+		end)
 	local replacesAgeRating = false
 	if FFlagExperienceAgeRatingBadge then
 		replacesAgeRating = React.useContext(MenuIconContext).replacesAgeRating

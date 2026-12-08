@@ -12,10 +12,10 @@ export type UniqueRefEntry = {
 export type UniqueRefReport = {
 	Version: number,
 	Roots: { UniqueRefEntry },
-	UnparentedReferences: { UniqueRefEntry },
+	UnparentedReferences: { UniqueRefEntry }
 }
 
-export type HeapReportStatEntry = {
+export type HeapReportStatsEntry = {
 	Name: string,
 	Size: number,
 	Count: number,
@@ -31,9 +31,9 @@ export type HeapReportGraphEntry = {
 
 export type HeapReport = {
 	Version: number,
-	TagBreakdown: { HeapReportStatEntry },
-	MemcatBreakdown: { HeapReportStatEntry },
-	UserdataBreakdown: { HeapReportStatEntry },
+	TagBreakdown: { HeapReportStatsEntry },
+	MemcatBreakdown: { HeapReportStatsEntry },
+	UserdataBreakdown: { HeapReportStatsEntry },
 	Graph: HeapReportGraphEntry,
 
 	Refs: UniqueRefReport?,

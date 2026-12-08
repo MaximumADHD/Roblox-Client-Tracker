@@ -11,10 +11,7 @@ local clearTimeout = LuauPolyfill.clearTimeout
 
 local useTrackerMode = require(script.Parent.useTrackerMode)
 local FaceChatUtils = require(script.Parent.Parent.Utils.FaceChatUtils)
-local getTrackerMessageText = require(script.Parent.Parent.Utils.getTrackerMessageText)
 local useLocalization = require(CorePackages.Workspace.Packages.Localization).Hooks.useLocalization
-
-local FFlagSelfieViewUseExtractedModules = require(script.Parent.Parent.Parent.Flags.FFlagSelfieViewUseExtractedModules)
 
 local TRACKER_VANISH_DELAY_MS: number = 2000
 
@@ -43,16 +40,6 @@ return function(): TrackerMessage
 		React.useState({ visible = false, text = localized.controlMessageMotion, status = localized.controlMessageOff })
 	local removeMessageTimeoutID: { current: number? } = React.useRef(nil)
 	local getTrackerMessage = function(): TrackerMessage
-		if FFlagSelfieViewUseExtractedModules then
-			local message = getTrackerMessageText(trackerMode, lastTrackerMode.current, localized)
-			lastTrackerMode.current = trackerMode
-			return {
-				visible = true,
-				text = message.text,
-				status = message.status,
-			}
-		end
-
 		-- Defaults to "Motion Off"
 		local text = localized.controlMessageMotion
 		local status = localized.controlMessageOff

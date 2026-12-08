@@ -9,7 +9,6 @@ local it = JestGlobals.it
 local jestExpect = JestGlobals.expect
 local jest = JestGlobals.jest
 local afterEach = JestGlobals.afterEach
-local beforeEach = JestGlobals.beforeEach
 local VoiceChatPromptFrame = require(script.Parent.VoiceChatPromptFrame)
 local FFlagVoiceChatBanDurationUseServerTime =
 	require(script.Parent.Parent.Parent.VoiceChat.Flags.FFlagVoiceChatBanDurationUseServerTime)
@@ -18,7 +17,6 @@ local bannedUntilFixture = if FFlagVoiceChatBanDurationUseServerTime
 	else "20"
 local InGameMenuPolicy = require(script.Parent.Parent.Parent.InGameMenu.InGameMenuPolicy)
 local waitForEvents = require(CorePackages.Workspace.Packages.TestUtils).DeferredLuaHelpers.waitForEvents
-local waitUntil = require(CorePackages.Workspace.Packages.TestUtils).waitUntil
 local Rhodium = require(CorePackages.Packages.Dev.Rhodium)
 local rtl = require(CorePackages.Packages.Dev.ReactTestingLibrary)
 local RhodiumHelpers = require(CorePackages.Workspace.Packages.RhodiumHelpers)
@@ -27,9 +25,6 @@ local Roact = require(CorePackages.Packages.Roact)
 local PromptType = require(script.Parent.Parent.PromptType)
 local VoiceChatCore = require(CorePackages.Workspace.Packages.VoiceChatCore)
 local GetFFlagMicConsumerRegistry = VoiceChatCore.Flags and VoiceChatCore.Flags.GetFFlagMicConsumerRegistry
-local FFlagMicPrivacyToastInformative = require(RobloxGui.Modules.VoiceChat.Flags.FFlagMicPrivacyToastInformative)
-local FFlagAgeCheckJoinIntentUnmutes =
-	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAgeCheckJoinIntentUnmutes
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local GetFFlagDisablePVUpsellDataConsent = SharedFlags.GetFFlagDisablePVUpsellDataConsent
 
@@ -441,182 +436,6 @@ describe("VoiceChatPromptFrame", function()
 			jestExpect(toastSubtitle).toBeDefined()
 		end)
 	end
-
-	describe("mic first unmute privacy toast", function()
-		local previousMicConsumerRegistry
-
-		beforeEach(function()
-			previousMicConsumerRegistry = game:SetFastFlagForTesting("MicConsumerRegistry", true)
-		end)
-
-		afterEach(function()
-			game:SetFastFlagForTesting("MicConsumerRegistry", previousMicConsumerRegistry)
-		end)
-
-		local function mountPromptFrame(): (...string) -> ()
-			local signal = Instance.new("BindableEvent")
-			local element = Roact.createElement(VoiceChatPromptFrame, {
-				promptSignal = signal.Event,
-			})
-			local policyWrappedElement = Roact.createElement(InGameMenuPolicy.Provider, {
-				policy = { InGameMenuPolicy.Mapper },
-			}, {
-				Content = element,
-			})
-			currentInstance = Roact.mount(policyWrappedElement, RobloxGui, "VoiceChatPromptFrame")
-
-			return function(...)
-				local promptTypes = { ... }
-				Roact.act(function()
-					for _, promptType in promptTypes do
-						signal:Fire(promptType)
-					end
-					waitForEvents()
-				end)
-			end
-		end
-
-		local function showPrivacyToast()
-			mountPromptFrame()(PromptType.MicFirstUnmutePrivacy)
-		end
-
-		-- A tappable UIBlox toast scales on press; an informative one has no press feedback.
-		local function hasTapFeedback(title: string): boolean
-			local instance = RhodiumHelpers.findFirstInstance(CoreGui, { text = title })
-			assert(instance, "Expected the toast to show " .. title)
-			while instance and not instance:IsA("GuiButton") do
-				if instance:FindFirstChildWhichIsA("UIScale") then
-					return true
-				end
-				instance = instance.Parent
-			end
-			return false
-		end
-
-		if FFlagMicPrivacyToastInformative then
-			it("shows the mic active copy without asking the user to tap", function()
-				showPrivacyToast()
-
-				jestExpect(RhodiumHelpers.findFirstInstance(CoreGui, { text = "Microphone is active" })).toBeDefined()
-				jestExpect(RhodiumHelpers.findFirstInstance(CoreGui, {
-					text = "We process and then delete your audio per our privacy policy.",
-				})).toBeDefined()
-			end)
-
-			it("isn't tappable", function()
-				showPrivacyToast()
-
-				jestExpect(hasTapFeedback("Microphone is active")).toBe(false)
-			end)
-		else
-			it("shows the mic active copy as a tappable toast", function()
-				showPrivacyToast()
-
-				jestExpect(RhodiumHelpers.findFirstInstance(CoreGui, {
-					text = "We process and then delete your audio. Tap to view our privacy policy.",
-				})).toBeDefined()
-				jestExpect(hasTapFeedback("Microphone is active")).toBe(true)
-			end)
-		end
-
-		describe("triggered with the voice chat connected toast", function()
-			local privacyToastTitle = "Microphone is active"
-			local connectedToastTitle = RobloxTranslator:FormatByKey("Feature.SettingsHub.Prompt.JoinedVoiceChat")
-
-			local function findToast(title: string)
-				return RhodiumHelpers.findFirstInstance(CoreGui, { text = title })
-			end
-
-			local otherInstance = nil
-
-			afterEach(function()
-				if otherInstance then
-					Roact.unmount(otherInstance)
-					otherInstance = nil
-				end
-			end)
-
-			-- VoiceChatServiceManager:showPrompt mounts a new frame for every prompt, all with the same manager.
-			local function showPromptsInSeparateFrames(firstPromptType: string, secondPromptType: string)
-				local manager = setmetatable({}, { __index = VCSMock })
-				local function mountFrame(name: string)
-					local signal = Instance.new("BindableEvent")
-					local instance = Roact.mount(
-						Roact.createElement(InGameMenuPolicy.Provider, {
-							policy = { InGameMenuPolicy.Mapper },
-						}, {
-							Content = Roact.createElement(VoiceChatPromptFrame, {
-								promptSignal = signal.Event,
-								VoiceChatServiceManager = manager,
-							}),
-						}),
-						RobloxGui,
-						name
-					)
-					return instance, signal
-				end
-
-				local firstSignal
-				otherInstance, firstSignal = mountFrame("FirstVoiceChatPromptFrame")
-				Roact.act(function()
-					firstSignal:Fire(firstPromptType)
-					waitForEvents()
-				end)
-
-				local secondSignal
-				currentInstance, secondSignal = mountFrame("SecondVoiceChatPromptFrame")
-				Roact.act(function()
-					secondSignal:Fire(secondPromptType)
-					waitForEvents()
-				end)
-			end
-
-			if FFlagAgeCheckJoinIntentUnmutes then
-				describe("with the connected toast still on screen", function()
-					beforeEach(function()
-						jest.useFakeTimers()
-					end)
-
-					afterEach(function()
-						jest.useRealTimers()
-					end)
-
-					it("shows after the connected toast", function()
-						showPromptsInSeparateFrames(
-							PromptType.VoiceConsentAcceptedToast,
-							PromptType.MicFirstUnmutePrivacy
-						)
-
-						jestExpect(findToast(connectedToastTitle)).never.toBeNil()
-						jestExpect(findToast(privacyToastTitle)).toBeNil()
-
-						-- The connected toast is on screen for its slide-in plus its 3 second duration.
-						Roact.act(function()
-							jest.advanceTimersByTime(3000)
-						end)
-						jestExpect(findToast(privacyToastTitle)).toBeNil()
-
-						Roact.act(function()
-							jest.advanceTimersByTime(1000)
-						end)
-						-- The toast slide animations run on frames, which fake timers don't drive.
-						jest.useRealTimers()
-						waitUntil(function()
-							return findToast(privacyToastTitle) ~= nil
-						end, 3)
-
-						jestExpect(findToast(privacyToastTitle)).never.toBeNil()
-					end)
-				end)
-			else
-				it("shows over the connected toast", function()
-					showPromptsInSeparateFrames(PromptType.VoiceConsentAcceptedToast, PromptType.MicFirstUnmutePrivacy)
-
-					jestExpect(findToast(privacyToastTitle)).never.toBeNil()
-				end)
-			end
-		end)
-	end)
 
 	it("should display voice consent declined toast correctly", function()
 		local signal = Instance.new("BindableEvent")

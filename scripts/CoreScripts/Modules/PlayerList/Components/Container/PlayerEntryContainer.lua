@@ -19,7 +19,8 @@ local FFlagReplacePlayerIconRoduxWithSignal = SharedFlags.FFlagReplacePlayerIcon
 
 local PlayerIconInfoStore = if FFlagReplacePlayerIconRoduxWithSignal then PlayerIconInfoStorePackage.PlayerIconInfoStore else nil::never
 
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
+local FFlagPlayerListFixLeaderstatsStacking = SharedFlags.FFlagPlayerListFixLeaderstatsStacking
+local FFlagPlayerListUseFocusNavHook = PlayerListPackage.Flags.FFlagPlayerListUseFocusNavHook
 
 type PlayerEntryViewProps = PlayerEntryView.PlayerEntryViewProps
 
@@ -50,6 +51,7 @@ type PlayerEntryContainerProps = {
 	-- Dropdown data
 	dropdownOpen: boolean?,
 	selectedPlayer: Player?,
+	firstPlayerRef: React.Ref<GuiObject?>?,
 	openDropdown: ((Player) -> ())?,
 	closeDropdown: (() -> ())?,
 	setDropDownPlayerDimensionY: ((vec2: Vector2) -> ())?,
@@ -80,10 +82,13 @@ local function PlayerEntryContainer(props: PlayerEntryContainerProps)
 	local gameStats: GameStatList = leaderboardStore.getGameStatsList()
 	local playerData: PlayerEntry? = leaderboardStore.getPlayerEntry(props.player, false :: any)
 
+	local gameStatsCount: number? = if FFlagPlayerListFixLeaderstatsStacking then nil else SignalsReact.useSignalState(gameStats.getCount)
+
 	return if playerData 
 		then React.createElement(PlayerEntryView, {
 				playerData = playerData,
 				gameStats = gameStats,
+				gameStatsCount = if FFlagPlayerListFixLeaderstatsStacking then nil else gameStatsCount,
 				size = props.size,
 				entrySizeX = props.entrySizeX,
 				layoutOrder = props.layoutOrder,
@@ -93,14 +98,15 @@ local function PlayerEntryContainer(props: PlayerEntryContainerProps)
 				playerRelationship = props.playerRelationship,
 				dropdownOpen = props.dropdownOpen,
 				selectedPlayer = props.selectedPlayer,
+				firstPlayerRef = props.firstPlayerRef,
 				openDropdown = props.openDropdown,
 				closeDropdown = props.closeDropdown,
 				setDropDownPlayerDimensionY = props.setDropDownPlayerDimensionY,
 				prevFocusedEntry = props.prevFocusedEntry,
 				destroyedFocusedPlayerId = props.destroyedFocusedPlayerId,
-				registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then props.registerPlayerInstance else nil,
-				unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then props.unregisterPlayerInstance else nil,
-				setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then props.setSelectedPlayerId else nil,
+				registerPlayerInstance = if FFlagPlayerListUseFocusNavHook then props.registerPlayerInstance else nil,
+				unregisterPlayerInstance = if FFlagPlayerListUseFocusNavHook then props.unregisterPlayerInstance else nil,
+				setSelectedPlayerId = if FFlagPlayerListUseFocusNavHook then props.setSelectedPlayerId else nil,
 				isSmallTouchDevice = props.isSmallTouchDevice,
 				isDirectionalPreferred = props.isDirectionalPreferred,
 			})

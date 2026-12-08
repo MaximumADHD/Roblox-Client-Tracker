@@ -31,6 +31,7 @@ local Emoji = UIBlox.App.Emoji.Enum.Emoji
 
 local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableVerifiedBadgeStore = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableVerifiedBadgeStore
+local FFlagPlayerListDropDownShowPlatformName = PlayerListPackage.Flags.FFlagPlayerListDropDownShowPlatformName
 
 local _, PlatformFriendsService = pcall(function()
 	return game:GetService("PlatformFriendsService")
@@ -63,10 +64,10 @@ function DropDownPlayerHeader:render()
 			local avatarBackgroundImage = "rbxasset://textures/ui/PlayerList/NewAvatarBackground.png"
 			local showVerifiedBadge = if FFlagEnableVerifiedBadgeStore then self.props.showVerifiedBadge else UserLib.Utils.isPlayerVerified(player)
 
-			local hasPlatformName = if FFlagEnableMobilePlayerListOnConsole
+			local hasPlatformName = if FFlagPlayerListDropDownShowPlatformName
 				then self.props.platformName and self.props.platformName ~= ""
 				else nil :: never
-			local canShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole
+			local canShowPlatformProfile = if FFlagPlayerListDropDownShowPlatformName
 				then self.props.canShowPlatformProfile
 				else nil :: never
 
@@ -157,7 +158,7 @@ function DropDownPlayerHeader:render()
 								}),
 						}),
 
-						PlatformName = hasPlatformName and Roact.createElement(View, {
+						PlatformName = FFlagPlayerListDropDownShowPlatformName and hasPlatformName and Roact.createElement(View, {
 							LayoutOrder = 3,
 							tag = "row align-y-center gap-xsmall radius-small",
 							Size = UDim2.new(1, 0, 0, textHeight),
@@ -233,7 +234,7 @@ local DropDownPlayerHeaderWrapper = function(props)
 	local platformName
 	local platformProfileId
 	local canShowPlatformProfile 
-	if FFlagEnableMobilePlayerListOnConsole then
+	if FFlagPlayerListDropDownShowPlatformName then
 		local userId = tostring(props.player.UserId)
 		local platformNamesFetch = UserProfiles.Hooks.useUserProfilesFetch({
 			userIds = { userId },
@@ -257,9 +258,9 @@ local DropDownPlayerHeaderWrapper = function(props)
 		layoutValues = layoutValues,
 		tokens = tokens,
 		showVerifiedBadge = if FFlagEnableVerifiedBadgeStore then showVerifiedBadge else nil,
-		platformName = if FFlagEnableMobilePlayerListOnConsole then platformName else nil,
-		platformProfileId = if FFlagEnableMobilePlayerListOnConsole then platformProfileId else nil,
-		canShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole then canShowPlatformProfile else nil,
+		platformName = if FFlagPlayerListDropDownShowPlatformName then platformName else nil,
+		platformProfileId = if FFlagPlayerListDropDownShowPlatformName then platformProfileId else nil,
+		canShowPlatformProfile = if FFlagPlayerListDropDownShowPlatformName then canShowPlatformProfile else nil,
 	}))
 end
 

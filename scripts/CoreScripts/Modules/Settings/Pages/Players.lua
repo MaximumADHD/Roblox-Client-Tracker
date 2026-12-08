@@ -53,6 +53,9 @@ local FFlagUserProfilePlatformProfile = SharedFlags.FFlagUserProfilePlatformProf
 local GetFFlagLuaAppEnableOpenTypeSupport = SharedFlags.GetFFlagLuaAppEnableOpenTypeSupport
 local FFlagIEMTabFocusNav = SharedFlags.FFlagIEMTabFocusNav
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
+local FFlagRelocateMobileMenuButtons = require(RobloxGui.Modules.Settings.Flags.FFlagRelocateMobileMenuButtons)
+local FIntRelocateMobileMenuButtonsVariant = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
+local FFlagMenuButtonsMountWithIEM = require(RobloxGui.Modules.Settings.Flags.FFlagMenuButtonsMountWithIEM)
 local EngineFeatureRbxAnalyticsServiceExposePlaySessionId = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 local FFlagHidePeoplePageInviteFriends = SharedFlags.FFlagHidePeoplePageInviteFriends
 local FFlagAddInviteFriendsIntegration = SharedFlags.FFlagAddInviteFriendsIntegration
@@ -105,6 +108,8 @@ end
 local GetFFlagVoiceChatUILogging = require(RobloxGui.Modules.Flags.GetFFlagVoiceChatUILogging)
 local GetFFlagDefaultFriendingLabelTextNonEmpty =
 	require(RobloxGui.Modules.Settings.Flags.GetFFlagDefaultFriendingLabelTextNonEmpty)
+local GetFFlagEnableLeaveGameUpsellEntrypoint =
+	require(RobloxGui.Modules.Settings.Flags.GetFFlagEnableLeaveGameUpsellEntrypoint)
 local GetFFlagDestroyPlayerCardOnLeave =
 	require(RobloxGui.Modules.Settings.Flags.GetFFlagDestroyPlayerCardOnLeave)
 local GetFFlagEnableConsoleJoinVoice =
@@ -702,10 +707,11 @@ local function Initialize()
 	})
 	this.ButtonsContainer = buttonsContainer
 
-	if isSideSheetEnabled then
+	if isSideSheetEnabled or (FFlagRelocateMobileMenuButtons and (FIntRelocateMobileMenuButtonsVariant == 1 or FIntRelocateMobileMenuButtonsVariant == 3)) then
 		buttonsContainer.Parent = nil
 	end
 
+	local buttonPadding = 12
 	Create("UIPadding")({
 		PaddingBottom = UDim.new(0, 1),
 		PaddingTop = UDim.new(0, 1),
@@ -713,6 +719,98 @@ local function Initialize()
 		PaddingRight = UDim.new(0, 1),
 		Parent = buttonsContainer,
 	})
+
+	local leaveGameFunc = function()
+		if
+			GetFFlagEnableLeaveGameUpsellEntrypoint()
+			and this.HubRef.leaveGameUpsellProp ~= VoiceConstants.PHONE_UPSELL_VALUE_PROP.None
+		then
+			this.HubRef:SwitchToPage(this.HubRef.LeaveGameUpsellPage, nil, 1, true)
+		else
+			this.HubRef:SwitchToPage(this.HubRef.LeaveGamePage, false, 1)
+		end
+	end
+
+	local leaveGameText = "Leave"
+
+	local leaveButton, leaveLabel =
+		utility:MakeStyledButton("LeaveButton", leaveGameText, UDim2.new(1 / 3, -buttonPadding, 1, 0), leaveGameFunc)
+	leaveButton.AnchorPoint = Vector2.new(0, 0)
+	leaveButton.Position = UDim2.new(0, 0, 0, 0)
+	leaveLabel.Size = UDim2.new(1, -4, 1, 0)
+	leaveLabel.Position = UDim2.new(0, 2, 0, 0)
+	Create "UIListLayout" {
+		FillDirection = Enum.FillDirection.Horizontal,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+
+		Parent = leaveButton,
+	}
+	Create "UIPadding" {
+		PaddingLeft = UDim.new(0.025, 0),
+
+		Parent = leaveButton,
+	}
+	-- replacing full width with flex grow width
+	leaveLabel.Size = UDim2.new(0, 0, 1, 0)
+
+	Create "UIFlexItem" {
+		FlexMode = Enum.UIFlexMode.Grow,
+		Parent = leaveLabel,
+	}
+
+	if not FFlagRelocateMobileMenuButtons or FIntRelocateMobileMenuButtonsVariant == 0 then
+		leaveButton.Parent = buttonsContainer
+	end
+
+	local resetFunc = function()
+		this.HubRef:SwitchToPage(this.HubRef.ResetCharacterPage, false, 1)
+	end
+
+	-- Adds to mobile
+	local RESET_TEXT = LocalizationStrings[localeId]:Format(Constants.RespawnLocalizedKey)
+	local resetButton, resetLabel =
+		utility:MakeStyledButton("ResetButton", RESET_TEXT, UDim2.new(1 / 3, -buttonPadding, 1, 0), resetFunc)
+	resetButton.AnchorPoint = Vector2.new(0.5, 0)
+	resetButton.Position = UDim2.new(0.5, 0, 0, 0)
+	resetLabel.Size = UDim2.new(1, -4, 1, 0)
+	resetLabel.Position = UDim2.new(0, 2, 0, 0)
+
+	if not FFlagRelocateMobileMenuButtons or FIntRelocateMobileMenuButtonsVariant == 0 then
+		resetButton.Parent = buttonsContainer
+	end
+
+	local resumeGameFunc = function()
+		this.HubRef:SetVisibility(false)
+		AnalyticsService:SetRBXEventStream(
+			Constants.AnalyticsTargetName,
+			Constants.AnalyticsResumeGameName,
+			Constants.AnalyticsMenuActionName,
+			{
+				source = Constants.AnalyticsResumeButtonSource,
+				playsessionid = this.playSessionId ,
+				universeid = tostring(game.GameId) ,
+			}
+		)
+	end
+
+	local resumeGameText = "Resume"
+
+	local resumeButton, resumeLabel =
+		utility:MakeStyledButton("ResumeButton", resumeGameText, UDim2.new(1 / 3, -buttonPadding, 1, 0), resumeGameFunc)
+	resumeButton.AnchorPoint = Vector2.new(1, 0)
+	resumeButton.Position = UDim2.new(1, 0, 0, 0)
+	resumeLabel.Size = UDim2.new(1, -4, 1, 0)
+	resumeLabel.Position = UDim2.new(0, 2, 0, 0)
+
+	if not FFlagRelocateMobileMenuButtons or FIntRelocateMobileMenuButtonsVariant == 0 then
+		resumeButton.Parent = buttonsContainer
+
+		if FFlagIEMTabFocusNav then
+			this.FirstSelectableObjects = {resumeButton, resetButton, leaveButton}
+			this.FirstSelectableObjectsUpdated:fire()
+		end
+	end
 
 	local function pollImage()
 		local newMuted = VoiceChatServiceManager.localMuted
@@ -731,6 +829,18 @@ local function Initialize()
 		return image
 	end
 
+	local function updateButtonPosition(buttonName, position, size, anchorPoint)
+		-- We need to concat "ButtonButton" because addBottomBarButton creates name+"Button" and sends that to util.createButton
+		-- which creates a button instance using name+"Button"...
+		local buttonInstance = buttonsContainer:FindFirstChild(buttonName .. "Button", true)
+		if not buttonInstance then
+			return
+		end
+		buttonInstance.Position = position
+		buttonInstance.Size = size
+		buttonInstance.AnchorPoint = anchorPoint
+	end
+
 	local function muteButtonReset()
 		local buttonInstance = buttonsContainer:FindFirstChild("PlayerMuteButtonButton", true)
 		if buttonInstance then
@@ -739,6 +849,26 @@ local function Initialize()
 	end
 
 	local function resetButtonRow()
+		if not FFlagRelocateMobileMenuButtons or FIntRelocateMobileMenuButtonsVariant == 0 then
+			updateButtonPosition(
+				"ResumeButton",
+				UDim2.new(1, 0, 0, 0),
+				UDim2.new(1 / 3, -buttonPadding, 1, 0),
+				Vector2.new(1, 0)
+			)
+			updateButtonPosition(
+				"ResetButton",
+				UDim2.new(0.5, 0, 0, 0),
+				UDim2.new(1 / 3, -buttonPadding, 1, 0),
+				Vector2.new(0.5, 0)
+			)
+			updateButtonPosition(
+				"LeaveButton",
+				UDim2.new(0, 0, 0, 0),
+				UDim2.new(1 / 3, -buttonPadding, 1, 0),
+				Vector2.new(0, 0)
+			)
+		end
 		muteButtonReset()
 	end
 
@@ -761,8 +891,14 @@ local function Initialize()
 
 	utility:OnResized(buttonsContainer, function(newSize, isPortrait)
 		if (isPortrait or utility:IsSmallTouchScreen()) and (not Theme.AlwaysShowBottomBar()) then
+			local buttonsFontSize = isPortrait and Theme.textSize(18) or Theme.textSize(24)
 			buttonsContainer.Visible = true
 			buttonsContainer.Size = UDim2.new(1, 0, 0, Theme.ButtonHeight)
+			if not FFlagRelocateMobileMenuButtons or FIntRelocateMobileMenuButtonsVariant == 0 then
+				resetLabel.TextSize = buttonsFontSize
+				leaveLabel.TextSize = buttonsFontSize
+				resumeLabel.TextSize = buttonsFontSize
+			end
 		else
 			buttonsContainer.Visible = false
 			buttonsContainer.Size = UDim2.new(1, 0, 0, 0)
@@ -2286,29 +2422,33 @@ local function Initialize()
 	end)
 
 	function this:CreateMenuButtonsContainer()
-		if this.buttonsContainerRoot then
-			return
-		end
+		if FIntRelocateMobileMenuButtonsVariant == 2 then
+			if this.buttonsContainerRoot then
+				return
+			end
 
-		this.buttonsContainerRoot = ReactRoblox.createRoot(buttonsContainer)
-		local experienceControlStore = this.HubRef:GetExperienceControlStore()
-		this.buttonsContainerRoot:render(React.createElement(MenuButtonsContainer, {
-			onLeaveGame = experienceControlStore.onLeaveGame,
-			onRespawn = experienceControlStore.onRespawn,
-			onResume = experienceControlStore.onResume,
-			setAddMenuKeyBindings = function() end,
-			setRemoveMenuKeyBindings = function() end,
-			getVisibility = function()
-				return true
-			end,
-			getCanRespawn = experienceControlStore.getCanRespawn,
-		}))
+			this.buttonsContainerRoot = ReactRoblox.createRoot(buttonsContainer)
+			local experienceControlStore = this.HubRef:GetExperienceControlStore()
+			this.buttonsContainerRoot:render(React.createElement(MenuButtonsContainer, {
+				onLeaveGame = experienceControlStore.onLeaveGame,
+				onRespawn = experienceControlStore.onRespawn,
+				onResume = experienceControlStore.onResume,
+				setAddMenuKeyBindings = function() end,
+				setRemoveMenuKeyBindings = function() end,
+				getVisibility = function()
+					return true
+				end,
+				getCanRespawn = experienceControlStore.getCanRespawn,
+			}))
+		end
 	end
 
 	function this:UnmountMenuButtonsContainer()
-		if this.buttonsContainerRoot then
-			this.buttonsContainerRoot:unmount()
-			this.buttonsContainerRoot = nil
+		if FFlagMenuButtonsMountWithIEM and FIntRelocateMobileMenuButtonsVariant == 2 then
+			if this.buttonsContainerRoot then
+				this.buttonsContainerRoot:unmount()
+				this.buttonsContainerRoot = nil
+			end
 		end
 	end
 

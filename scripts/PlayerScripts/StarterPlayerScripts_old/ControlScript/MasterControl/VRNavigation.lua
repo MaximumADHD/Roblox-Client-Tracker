@@ -345,7 +345,7 @@ local function onHeartbeat(dt)
 			end
 		else
 			local ignoreTable = {
-				(Players.LocalPlayer :: Player).Character,
+				(game.Players.LocalPlayer :: Player).Character,
 				workspace.CurrentCamera
 			}
 			local obstructRay = Ray.new(currentPosition - Vector3.new(0, 1, 0), moveDir * 3)

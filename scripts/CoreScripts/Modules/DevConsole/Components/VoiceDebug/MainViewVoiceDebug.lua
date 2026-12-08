@@ -19,7 +19,6 @@ local STAT_ROW_HEIGHT = 20
 local HEADER_ROW_HEIGHT = 18
 local UtilAndTab = require(Components.UtilAndTab)
 
-local DATA_LAG_NOTE_FORMAT = "Data may lag up to %ds"
 local ROW_ACCENT_WIDTH = 3
 local ROW_LABEL_LEFT_PAD = 8
 local ROW_COLUMN_GAP = 8
@@ -61,7 +60,6 @@ local TWO_DECIMAL_FIELDS = {
 	outgoingJitterMs = true,
 	jitterBufferDelayMs = true,
 	incomingLossPercent = true,
-	outgoingLossPercent = true,
 }
 
 local GROUP_ORDER = { "Connection", "Incoming", "Outgoing" }
@@ -72,19 +70,6 @@ local VoiceDebugFieldMeta = require(script.Parent.VoiceDebugFieldMeta)
 local VoiceDebugFieldDisplayOrder = require(script.Parent.VoiceDebugFieldDisplayOrder)
 
 local getFFlagVoiceDebugConsoleV2 = require(script.Parent.GetFFlagVoiceDebugConsoleV2)
-local shouldShowVoiceDebugRoleViews = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
-local getFFlagDevConsoleVoiceDebugRoleSwitcher = require(script.Parent.Parent.GetFFlagDevConsoleVoiceDebugRoleSwitcher)
-
-local InfoBanner = require(Components.InfoBanner)
-local VoiceDebugViewerRole = require(script.Parent.VoiceDebugViewerRole)
-local VoiceDebugRoleAccess = require(script.Parent.VoiceDebugRoleAccess)
-local VoiceDebugRoleDerived = require(script.Parent.VoiceDebugRoleDerived)
-local RoleConstants = require(script.Parent.VoiceDebugRoleConstants)
-local VoiceDebugRoleConnectivity = require(script.Parent.VoiceDebugRoleConnectivity)
-local VoiceDebugRoleSubscriptions = require(script.Parent.VoiceDebugRoleSubscriptions)
-local VoiceDebugRoleMessageLog = require(script.Parent.VoiceDebugRoleMessageLog)
-local VoiceDebugRoleClientActivity = require(script.Parent.VoiceDebugRoleClientActivity)
-local VoiceDebugRoleSwitcher = require(script.Parent.VoiceDebugRoleSwitcher)
 
 local FreezeToggle = require(script.Parent.FreezeToggle)
 local VoiceSourceToggle = require(script.Parent.VoiceSourceToggle)
@@ -117,12 +102,6 @@ local COMBINED_DISPLAY_ORDER = table.clone(VoiceDebugFieldDisplayOrder)
 for _, key in EXTENDED_DISPLAY_ORDER do
 	table.insert(COMBINED_DISPLAY_ORDER, key)
 end
-
-table.insert(
-	COMBINED_DISPLAY_ORDER,
-	(table.find(COMBINED_DISPLAY_ORDER, "incomingLossPercent") :: number) + 1,
-	"outgoingLossPercent"
-)
 
 local function getX(entry)
 	return entry.time
@@ -204,7 +183,6 @@ local function HealthCard(props)
 		Stroke = Roact.createElement("UIStroke", {
 			Color = Constants.Color.BorderGray,
 			Thickness = 1,
-			BorderStrokePosition = Enum.BorderStrokePosition.Inner,
 			Transparency = 0.5,
 		}),
 
@@ -305,15 +283,6 @@ function MainViewVoiceDebug:init()
 			-- row) doesn't mix frozen stat values with live series/graph data.
 			self:setState({ frozen = true, series = self.props.VoiceDebugData:getSeriesSnapshot() })
 		end
-	end
-
-	self.onViewerRoleSelected = function(role)
-		if not getFFlagDevConsoleVoiceDebugRoleSwitcher() then
-			return
-		end
-		self:setState({
-			viewerRoleOverride = role,
-		})
 	end
 
 	local statsUpdatedSignal = self.props.VoiceDebugData:Signal()
@@ -420,141 +389,6 @@ function MainViewVoiceDebug:renderHealthStrip()
 			severity = nil,
 			subCaption = "in / out",
 		}),
-	})
-end
-
-function MainViewVoiceDebug:getViewerRole()
-	if getFFlagDevConsoleVoiceDebugRoleSwitcher() then
-		return VoiceDebugViewerRole.resolveViewerRole(self.props.viewerRole, self.state.viewerRoleOverride)
-	else
-		return self.props.viewerRole
-	end
-end
-
-function MainViewVoiceDebug:isRoleSwitcherVisible(): boolean
-	return getFFlagDevConsoleVoiceDebugRoleSwitcher()
-		and #VoiceDebugViewerRole.permittedRoles(self.props.viewerRole) >= RoleConstants.MIN_SWITCHABLE_ROLES
-end
-
-function MainViewVoiceDebug:renderRoleSwitcher(layoutOrder: number)
-	if not self:isRoleSwitcherVisible() then
-		return nil
-	end
-	return Roact.createElement(VoiceDebugRoleSwitcher, {
-		tabRole = self.props.viewerRole,
-		selectedRole = VoiceDebugViewerRole.resolveTabRole(self:getViewerRole()),
-		onRoleSelected = self.onViewerRoleSelected,
-		layoutOrder = layoutOrder,
-	})
-end
-
-function MainViewVoiceDebug:isRoleView(): boolean
-	return shouldShowVoiceDebugRoleViews() and VoiceDebugViewerRole.isRoleView(self:getViewerRole())
-end
-
-function MainViewVoiceDebug:renderRoleHealthStrip()
-	if not shouldShowVoiceDebugRoleViews() then
-		return nil
-	end
-	local stats = self.state.stats
-	local series = self.state.series
-	local isPlayer = self:getViewerRole() == VoiceDebugViewerRole.Player
-	local quality = VoiceDebugRoleDerived.rateConnectionQuality(stats)
-	local Text = RoleConstants.Text
-
-	local cards: { [string]: any } = {
-		Layout = Roact.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Horizontal,
-			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, PADDING),
-		}),
-
-		Quality = Roact.createElement(HealthCard, {
-			layoutOrder = 1,
-			caption = Text.ConnectionCaption,
-			value = quality or Text.Unknown,
-			severity = quality and RoleConstants.QUALITY_SEVERITY[quality],
-			subCaption = if isPlayer then Text.ConnectionSubCaptionPlayer else Text.ConnectionSubCaptionCreator,
-		}),
-	}
-
-	if isPlayer then
-		local incomingStreams = stats.incomingStreams
-		local outgoingStreams = stats.outgoingStreams
-		local micConnected = type(outgoingStreams) == "number" and outgoingStreams >= RoleConstants.MIN_ACTIVE_STREAMS
-
-		cards.Hearing = Roact.createElement(HealthCard, {
-			layoutOrder = 2,
-			caption = Text.HearingCaption,
-			value = if type(incomingStreams) == "number"
-				then string.format(
-					if incomingStreams == RoleConstants.SINGULAR_COUNT then Text.HearingValueSingularFormat else Text.HearingValueFormat,
-					incomingStreams
-				)
-				else Text.Unknown,
-			severity = nil,
-			subCaption = if type(outgoingStreams) ~= "number"
-				then Text.Unknown
-				elseif micConnected then Text.MicConnected
-				else Text.NoMicConnected,
-		})
-	else
-		cards.RoundTrip = Roact.createElement(HealthCard, {
-			layoutOrder = 2,
-			caption = Text.RoundTripCaption,
-			value = formatCardValue(stats.rttMs, RoleConstants.RTT_DECIMALS),
-			severity = getFieldSeverity("rttMs", stats.rttMs),
-			subCaption = formatCardSubCaption(series.rttMs, Text.MillisecondsUnit),
-		})
-		cards.LossIn = Roact.createElement(HealthCard, {
-			layoutOrder = 3,
-			caption = Text.LossInCaption,
-			value = formatCardValue(stats.incomingLossPercent, RoleConstants.LOSS_DECIMALS),
-			severity = getFieldSeverity("incomingLossPercent", stats.incomingLossPercent),
-			subCaption = formatCardSubCaption(series.incomingLossPercent, Text.PercentUnit),
-		})
-		cards.JitterIn = Roact.createElement(HealthCard, {
-			layoutOrder = 4,
-			caption = Text.JitterInCaption,
-			value = formatCardValue(stats.incomingJitterMs, RoleConstants.JITTER_DECIMALS),
-			severity = getFieldSeverity("incomingJitterMs", stats.incomingJitterMs),
-			subCaption = formatCardSubCaption(series.incomingJitterMs, Text.MillisecondsUnit),
-		})
-		cards.Streams = Roact.createElement(HealthCard, {
-			layoutOrder = 5,
-			caption = Text.StreamsCaption,
-			value = string.format(
-				Text.StreamsValueFormat,
-				tostring(stats.incomingStreams or Text.Unknown),
-				tostring(stats.outgoingStreams or Text.Unknown)
-			),
-			severity = nil,
-			subCaption = Text.StreamsSubCaption,
-		})
-	end
-
-	return Roact.createElement("Frame", {
-		LayoutOrder = 0,
-		Size = UDim2.new(1, 0, 0, HEALTH_CARD_HEIGHT),
-		BackgroundTransparency = 1,
-	}, cards)
-end
-
-function MainViewVoiceDebug:renderRoleTipBanner()
-	if not shouldShowVoiceDebugRoleViews() then
-		return nil
-	end
-	if self:getViewerRole() ~= VoiceDebugViewerRole.Player then
-		return nil
-	end
-	local quality = VoiceDebugRoleDerived.rateConnectionQuality(self.state.stats)
-	if quality == nil or quality == RoleConstants.QualityRating.Good then
-		return nil
-	end
-	return Roact.createElement(InfoBanner, {
-		layoutOrder = 1,
-		text = RoleConstants.Text.PlayerTip,
-		autoHeight = true,
 	})
 end
 
@@ -772,18 +606,10 @@ function MainViewVoiceDebug:renderStatLabels(displayOrder: { string })
 		end
 	end
 
-	if self:isRoleView() then
-		for key in self.state.stats do
-			if not labels[key] and VoiceDebugRoleAccess.canSeeStat(self:getViewerRole(), key) then
-				addRow(key)
-			end
-		end
-	else
-		local isV2 = getFFlagVoiceDebugConsoleV2()
-		for key in self.state.stats do
-			if not labels[key] and (isV2 or not FALLBACK_GATED_FIELDS[key]) then
-				addRow(key)
-			end
+	local isV2 = getFFlagVoiceDebugConsoleV2()
+	for key in self.state.stats do
+		if not labels[key] and (isV2 or not FALLBACK_GATED_FIELDS[key]) then
+			addRow(key)
 		end
 	end
 
@@ -832,16 +658,7 @@ function MainViewVoiceDebug:render()
 	local formFactor = self.props.formFactor
 	local tabList = self.props.tabList
 
-	local isRoleView = self:isRoleView()
-	local viewerRole = if isRoleView then self:getViewerRole() else nil
-	local switcherInUtilBar = size.X.Offset >= RoleConstants.ROLE_SWITCHER_INLINE_MIN_WINDOW_WIDTH
-
-	local displayOrder
-	if isRoleView then
-		displayOrder = VoiceDebugRoleAccess.filterStatKeys(viewerRole, COMBINED_DISPLAY_ORDER)
-	else
-		displayOrder = getFFlagVoiceDebugConsoleV2() and COMBINED_DISPLAY_ORDER or VoiceDebugFieldDisplayOrder
-	end
+	local displayOrder = getFFlagVoiceDebugConsoleV2() and COMBINED_DISPLAY_ORDER or VoiceDebugFieldDisplayOrder
 
 	local statLabels, statsHeight = self:renderStatLabels(displayOrder)
 	local graphs, graphCount = self:renderGraphs(displayOrder)
@@ -873,7 +690,6 @@ function MainViewVoiceDebug:render()
 			layoutOrder = 1,
 			refForParent = self.utilRef,
 			onHeightChanged = self.onUtilTabHeightChanged,
-			hideSearch = true,
 
 			extraContent = getFFlagVoiceDebugConsoleV2() and Roact.createElement("Frame", {
 				AutomaticSize = Enum.AutomaticSize.X,
@@ -893,7 +709,6 @@ function MainViewVoiceDebug:render()
 					VerticalAlignment = Enum.VerticalAlignment.Center,
 					Padding = UDim.new(0, UTIL_BAR_ITEM_GAP),
 				}),
-				RoleSwitcher = if switcherInUtilBar then self:renderRoleSwitcher(RoleConstants.ROLE_SWITCHER_LAYOUT_ORDER) else nil,
 				VoiceSourceToggle = getFFlagVoiceDebugConsoleV2() and Roact.createElement(VoiceSourceToggle, {
 					source = self.state.source,
 					onSourceChanged = self.onSourceChanged,
@@ -923,78 +738,44 @@ function MainViewVoiceDebug:render()
 				PaddingRight = UDim.new(0, CONTENT_RIGHT_PADDING),
 			}),
 
-			RoleSwitcherRow = if switcherInUtilBar then nil else self:renderRoleSwitcher(0),
-
 			MetricsSection = Roact.createElement(CollapsibleSection, {
 				title = "Metrics",
-				headerNote = string.format(
-					DATA_LAG_NOTE_FORMAT,
-					self.props.VoiceDebugData.PARTY_STATS_POLL_INTERVAL_SECONDS
-				),
 				layoutOrder = 1,
 			}, {
-				HealthStrip = if isRoleView then self:renderRoleHealthStrip() else self:renderHealthStrip(),
+				HealthStrip = self:renderHealthStrip(),
 
-				TipBanner = if isRoleView then self:renderRoleTipBanner() else nil,
-
-				StatsContainer = if isRoleView and viewerRole == VoiceDebugViewerRole.Player
-					then nil
-					else Roact.createElement("Frame", {
-						LayoutOrder = 2,
-						Size = UDim2.new(1, 0, 0, statsHeight),
-						BackgroundTransparency = 1,
-					}, {
-						UIListLayout = Roact.createElement("UIListLayout", {
-							SortOrder = Enum.SortOrder.LayoutOrder,
-						}),
-
-						Labels = Roact.createFragment(statLabels),
+				StatsContainer = Roact.createElement("Frame", {
+					LayoutOrder = 2,
+					Size = UDim2.new(1, 0, 0, statsHeight),
+					BackgroundTransparency = 1,
+				}, {
+					UIListLayout = Roact.createElement("UIListLayout", {
+						SortOrder = Enum.SortOrder.LayoutOrder,
 					}),
+
+					Labels = Roact.createFragment(statLabels),
+				}),
 			}),
 
-			ConnectivityContainer = if isRoleView
-				then Roact.createElement(VoiceDebugRoleConnectivity, {
-					connectivity = self.state.connectivity,
-					viewerRole = viewerRole,
-					layoutOrder = 2,
-				})
-				else Roact.createElement(ConnectivityPanel, {
-					connectivity = self.state.connectivity,
-					layoutOrder = 2,
-				}),
+			ConnectivityContainer = Roact.createElement(ConnectivityPanel, {
+				connectivity = self.state.connectivity,
+				layoutOrder = 2,
+			}),
 
-			SubscriptionsContainer = if isRoleView
-				then Roact.createElement(VoiceDebugRoleSubscriptions, {
-					subscriptions = self.state.subscriptions,
-					viewerRole = viewerRole,
-					layoutOrder = 3,
-				})
-				else Roact.createElement(SubscriptionsPanel, {
-					subscriptions = self.state.subscriptions,
-					layoutOrder = 3,
-				}),
+			SubscriptionsContainer = Roact.createElement(SubscriptionsPanel, {
+				subscriptions = self.state.subscriptions,
+				layoutOrder = 3,
+			}),
 
-			RemoteOperationsContainer = if isRoleView
-				then Roact.createElement(VoiceDebugRoleMessageLog, {
-					remoteOperations = self.state.remoteOperations,
-					viewerRole = viewerRole,
-					layoutOrder = 4,
-				})
-				else Roact.createElement(RemoteOperationsPanel, {
-					remoteOperations = self.state.remoteOperations,
-					layoutOrder = 4,
-				}),
+			RemoteOperationsContainer = Roact.createElement(RemoteOperationsPanel, {
+				remoteOperations = self.state.remoteOperations,
+				layoutOrder = 4,
+			}),
 
-			ClientOperationQueueContainer = if isRoleView
-				then Roact.createElement(VoiceDebugRoleClientActivity, {
-					remoteOperations = self.state.remoteOperations,
-					viewerRole = viewerRole,
-					layoutOrder = 5,
-				})
-				else Roact.createElement(ClientOperationQueuePanel, {
-					remoteOperations = self.state.remoteOperations,
-					layoutOrder = 5,
-				}),
+			ClientOperationQueueContainer = Roact.createElement(ClientOperationQueuePanel, {
+				remoteOperations = self.state.remoteOperations,
+				layoutOrder = 5,
+			}),
 
 			BottomSpacer = Roact.createElement("Frame", {
 				Size = UDim2.new(1, 0, 0, BOTTOM_SPACER_HEIGHT),

@@ -1,29 +1,18 @@
 --!nonstrict
 
 local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local LoggingProtocol = require(CorePackages.Workspace.Packages.LoggingProtocol).default
-local MockableProxyServices = require(CorePackages.Workspace.Packages.MockableProxyServices)
-local FFlagFacialAnimationStreamingUseExtractedModules =
-	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingUseExtractedModules)
 
--- With the extraction flag on, services resolve through MockableProxyServices so tests can swap them.
-local Players = if FFlagFacialAnimationStreamingUseExtractedModules
-	then MockableProxyServices.Players
-	else game:GetService("Players")
-local AnalyticsService = if FFlagFacialAnimationStreamingUseExtractedModules
-	then MockableProxyServices.RbxAnalyticsService
-	else game:GetService("RbxAnalyticsService")
-local FaceAnimatorService = if FFlagFacialAnimationStreamingUseExtractedModules
-	then MockableProxyServices.FaceAnimatorService
-	else game:GetService("FaceAnimatorService")
+local AnalyticsService = game:GetService("RbxAnalyticsService")
 
-local GetFIntFacialAnimationStreamingHeartbeatStatsIntervalSec =
-	require(RobloxGui.Modules.Flags.GetFIntFacialAnimationStreamingHeartbeatStatsIntervalSec)
+local FaceAnimatorService = game:GetService("FaceAnimatorService")
 
-local EngineFeatureRbxAnalyticsServiceExposePlaySessionId =
-	game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
+local GetFIntFacialAnimationStreamingHeartbeatStatsIntervalSec = require(RobloxGui.Modules.Flags.GetFIntFacialAnimationStreamingHeartbeatStatsIntervalSec)
+
+local EngineFeatureRbxAnalyticsServiceExposePlaySessionId = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 
 local avatarChatHeartbeatStats = require(script.Parent.RobloxTelemetryConfigs.AvatarChatHeartbeatStats)
 
@@ -35,14 +24,14 @@ local TrackingMode = {
 	None = 0,
 	AudioOnly = 1,
 	VideoOnly = 2,
-	AudioVideo = 3,
+	AudioVideo = 3
 }
 local trackingMode = TrackingMode.None
 local trackingTimes = {}
 local lastTrackingChangedTime = nil
 
-type connectionMap = { [string]: RBXScriptConnection }
-local connections: connectionMap = {}
+type connectionMap = {[string]: RBXScriptConnection}
+local connections : connectionMap = {}
 
 local Connection = {
 	VideoAnimationEnabled = "videoAnimationEnabled",
@@ -89,7 +78,7 @@ local function startHeartbeat()
 	if interval > 0 and not heartbeatOn then
 		heartbeatOn = true
 		task.spawn(function()
-			while heartbeatOn do
+			while (heartbeatOn) do
 				reportHeartbeat()
 				task.wait(interval)
 			end
@@ -121,17 +110,13 @@ function FacialAnimationStreamingHeartbeatStats.Initialize()
 		trackingTimes[mode] = 0
 	end
 
-	connections[Connection.VideoAnimationEnabled] = FaceAnimatorService
-		:GetPropertyChangedSignal("VideoAnimationEnabled")
-		:Connect(function()
-			updateTrackingMode()
-		end)
+	connections[Connection.VideoAnimationEnabled] = FaceAnimatorService:GetPropertyChangedSignal("VideoAnimationEnabled"):Connect(function()
+		updateTrackingMode()
+	end)
 
-	connections[Connection.AudioAnimationEnabled] = FaceAnimatorService
-		:GetPropertyChangedSignal("AudioAnimationEnabled")
-		:Connect(function()
-			updateTrackingMode()
-		end)
+	connections[Connection.AudioAnimationEnabled] = FaceAnimatorService:GetPropertyChangedSignal("AudioAnimationEnabled"):Connect(function()
+		updateTrackingMode()
+	end)
 
 	updateTrackingMode()
 	startHeartbeat()

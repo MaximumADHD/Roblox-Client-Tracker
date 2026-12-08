@@ -4,9 +4,6 @@
 	Supports multi-line input and re-positions the canvas scrolling to fit the cursor position.
 ]]
 local CorePackages = game:GetService("CorePackages")
-local PublishPromptRoot = script:FindFirstAncestor("PublishAssetPrompt")
-local FFlagUseSignalsForPublishAssetPrompt = require(PublishPromptRoot.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local connectIECPromptWrapper = require(PublishPromptRoot.connectIECPromptWrapper)
 
 local Roact = require(CorePackages.Packages.Roact)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
@@ -300,12 +297,4 @@ local function mapStateToProps(state)
 	}
 end
 
-local function mapSignalsToProps(store, scope)
-	return {
-		assetType = store.getAssetType(scope),
-	}
-end
-
-return if FFlagUseSignalsForPublishAssetPrompt
-	then connectIECPromptWrapper(mapSignalsToProps)(AssetDescriptionTextBox)
-	else RoactRodux.connect(mapStateToProps)(AssetDescriptionTextBox)
+return RoactRodux.connect(mapStateToProps)(AssetDescriptionTextBox)

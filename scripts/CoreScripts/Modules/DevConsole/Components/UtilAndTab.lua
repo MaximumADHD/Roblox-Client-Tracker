@@ -100,7 +100,6 @@ function UtilAndTab:render()
 	local layoutOrder = self.props.layoutOrder
 	local isClientView = self.props.isClientView
 	local searchTerm = self.props.searchTerm
-	local hideSearch = getFFlagVoiceDebugConsoleV2() and self.props.hideSearch
 
 	local onClientButton = self.props.onClientButton
 	local onServerButton = self.props.onServerButton
@@ -212,7 +211,7 @@ function UtilAndTab:render()
 					}),
 				}),
 
-				SearchButton = not hideSearch and Roact.createElement("ImageButton", {
+				SearchButton = Roact.createElement("ImageButton", {
 					Size = UDim2.new(0, SMALL_UTIL_HEIGHT, 0, SMALL_UTIL_HEIGHT),
 					Position = UDim2.new(1, -SMALL_UTIL_HEIGHT, 0, 0),
 					BackgroundTransparency = 1,

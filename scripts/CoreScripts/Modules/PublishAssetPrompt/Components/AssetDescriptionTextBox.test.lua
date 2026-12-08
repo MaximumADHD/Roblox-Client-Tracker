@@ -7,9 +7,7 @@ local it = JestGlobals.it
 local expect = JestGlobals.expect
 local jest = JestGlobals.jest
 
-local PublishAssetPromptFolder = script.Parent.Parent
-
--- Captures the unconnected component so tests can hold a ref to its instance; both connectors still wrap it as usual.
+-- Captures the unconnected component so tests can hold a ref to its instance; connect still wraps it as usual.
 local UnconnectedAssetDescriptionTextBox
 jest.mock(CorePackages.Packages.RoactRodux, function()
 	local RoactRoduxActual = jest.requireActual(CorePackages.Packages.RoactRodux)
@@ -24,17 +22,6 @@ jest.mock(CorePackages.Packages.RoactRodux, function()
 	return mockRoactRodux
 end)
 
-jest.mock(PublishAssetPromptFolder.connectIECPromptWrapper, function()
-	local connectIECPromptWrapper = jest.requireActual(PublishAssetPromptFolder.connectIECPromptWrapper)
-	return function(...)
-		local wrap = connectIECPromptWrapper(...)
-		return function(component)
-			UnconnectedAssetDescriptionTextBox = component
-			return wrap(component)
-		end
-	end
-end)
-
 local Roact = require(CorePackages.Packages.Roact)
 local Rodux = require(CorePackages.Packages.Rodux)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
@@ -42,6 +29,7 @@ local UnitTestHelpers = require(CorePackages.Workspace.Packages.UnitTestHelpers)
 local UIBlox = require(CorePackages.Packages.UIBlox)
 local waitForEvents = require(CorePackages.Workspace.Packages.TestUtils).DeferredLuaHelpers.waitForEvents
 
+local PublishAssetPromptFolder = script.Parent.Parent
 local Reducer = require(PublishAssetPromptFolder.Reducer)
 
 local AssetDescriptionTextBox = require(script.Parent.AssetDescriptionTextBox)

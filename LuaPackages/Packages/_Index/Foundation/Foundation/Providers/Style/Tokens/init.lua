@@ -52,7 +52,6 @@ local function buildTokens(generator: (number) -> Tokens, scale: number, tokenOv
 	local tokens = generator(scale)
 
 	local filteredTokens = {
-		Assets = tokens.Assets,
 		Color = tokens.Color,
 		Config = tokens.Config,
 		DarkMode = tokens.DarkMode,

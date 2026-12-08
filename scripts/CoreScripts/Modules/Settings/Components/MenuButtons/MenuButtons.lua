@@ -23,9 +23,12 @@ local useLastInput = Responsive.useLastInput
 
 local View = Foundation.View
 
+local FIntRelocateMobileMenuButtonsVariant = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
 local FFlagAddTraversalHistoryReactMenuButtons = require(RobloxGui.Modules.Settings.Flags.FFlagAddTraversalHistoryReactMenuButtons)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagGamepadIconSupportCheck = SharedFlags.FFlagGamepadIconSupportCheck
+
+local FFlagMenuButtonsDisconnectGamepadConnected = game:DefineFastFlag("MenuButtonsDisconnectGamepadConnected", false)
 local FFlagMenuButtonsUseGreyResumeButton = game:DefineFastFlag("MenuButtonsUseGreyResumeButton", false)
 local FFlagIEMFocusNavSupportNewButtons = require(RobloxGui.Modules.Settings.Flags.FFlagIEMFocusNavSupportNewButtons)
 
@@ -157,7 +160,7 @@ local function MenuButtons(props: MenuButtonsProps)
 					gamepadButtonImage = resumeHintImage,
 					setGamepadButtonImage = setResumeHintImage,
 				},
-				isEmphasized = not FFlagMenuButtonsUseGreyResumeButton,
+				isEmphasized = if FFlagMenuButtonsUseGreyResumeButton then false else not (FIntRelocateMobileMenuButtonsVariant == 1),
 				getIsDisabled = function()
 					return false
 				end,
@@ -246,7 +249,9 @@ local function MenuButtons(props: MenuButtonsProps)
 		end)
 
 		return function()
-			gamepadConnectedConnection:Disconnect()
+			if FFlagMenuButtonsDisconnectGamepadConnected then
+				gamepadConnectedConnection:Disconnect()
+			end
 		end
 	end, { buttonsData })
 

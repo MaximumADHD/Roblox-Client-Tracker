@@ -7,7 +7,6 @@ local Roact = require(CorePackages.Packages.Roact)
 local ReactRoblox = require(CorePackages.Packages.ReactRoblox)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
 local Store = require(CorePackages.Packages.Rodux).Store
-local Constants = require(script.Parent.Parent.Parent.Constants)
 local DataContext = require(script.Parent.Parent.DataContext)
 local MainViewVoiceDebug = require(script.Parent.MainViewVoiceDebug)
 local VoiceDebugData = require(script.Parent.VoiceDebugData)
@@ -50,21 +49,31 @@ local function allTexts(instance): { string }
 end
 
 it("should create and destroy without errors", function()
-	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
-	local instance = mountVoiceDebugWithDirectData()
-	Roact.unmount(instance)
-	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+	if game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+		-- Mounted via DataContext.Provider directly, not through the real DataProvider: DataProvider
+		-- only supplies a VoiceDebugData context value when FFlagVoiceDebugConsoleV2 is also on,
+		-- which this test doesn't control, so going through it here would crash whenever the two
+		-- default-off flags aren't forced on together (e.g. this file's own branch, before
+		-- DataProvider's flag-gated wiring lands).
+		local instance = mountVoiceDebugWithDirectData()
+		Roact.unmount(instance)
+	end
 end)
 
-describe("getFFlagVoiceDebugConsoleV2", function()
+describe("FFlagVoiceDebugConsoleV2", function()
 	it("keeps the plain flat row list -- no health strip or group headers -- when off", function()
-		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
+		if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+			return
+		end
+		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local container = Instance.new("Frame")
 		local instance = mountVoiceDebugWithDirectData(container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(table.find(texts, "Connection")).toBe(nil)
 		expect(table.find(texts, "Round-trip")).toBe(nil)
@@ -76,27 +85,17 @@ describe("getFFlagVoiceDebugConsoleV2", function()
 		expect(table.find(texts, "Subscriber audio level: —")).toBe(nil)
 	end)
 
-	it("shows a data lag note built from the party stats poll interval when on", function()
-		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
-		local container = Instance.new("Frame")
-		local instance = mountVoiceDebugWithDirectData(container)
-
-		local texts = allTexts(container)
-		Roact.unmount(instance)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
-
-		local expectedNote = string.format("Data may lag up to %ds", VoiceDebugData.PARTY_STATS_POLL_INTERVAL_SECONDS)
-		expect(table.find(texts, expectedNote)).never.toBe(nil)
-	end)
-
 	it("renders the health strip, grouped sections, and sparkline rows when on", function()
-		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+		if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+			return
+		end
+		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
 		local container = Instance.new("Frame")
 		local instance = mountVoiceDebugWithDirectData(container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
 
 		expect(table.find(texts, "Round-trip")).never.toBe(nil)
 		expect(table.find(texts, "Loss in")).never.toBe(nil)
@@ -121,7 +120,11 @@ describe("getFFlagVoiceDebugConsoleV2", function()
 end)
 
 it("rounds bitrate and jitter to two decimal places instead of raw floating-point noise", function()
-	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
+	if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+		return
+	end
+	local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+	local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 
 	local voiceDebugData = VoiceDebugData.new()
 	local statsData = voiceDebugData:getCurrentData()
@@ -139,7 +142,8 @@ it("rounds bitrate and jitter to two decimal places instead of raw floating-poin
 
 	local texts = allTexts(container)
 	Roact.unmount(instance)
-	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+	game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+	VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 	expect(table.find(texts, "Round-trip time: 55.68 ms")).never.toBe(nil)
 	expect(table.find(texts, "Incoming jitter: 3.46 ms")).never.toBe(nil)
@@ -148,7 +152,11 @@ it("rounds bitrate and jitter to two decimal places instead of raw floating-poin
 end)
 
 it("does not leak V2-only fields through the display-order fallback when the flag is off", function()
-	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
+	if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+		return
+	end
+	local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+	local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 
 	local voiceDebugData = VoiceDebugData.new()
 	local statsData = voiceDebugData:getCurrentData()
@@ -166,7 +174,8 @@ it("does not leak V2-only fields through the display-order fallback when the fla
 
 	local texts = allTexts(container)
 	Roact.unmount(instance)
-	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+	game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+	VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 	for _, text in texts do
 		expect((string.find(text, "Concealment events"))).toBe(nil)
@@ -174,7 +183,10 @@ it("does not leak V2-only fields through the display-order fallback when the fla
 end)
 
 it("rounds incoming loss percent to two decimal places instead of raw floating-point noise", function()
-	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+	if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+		return
+	end
+	local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
 
 	local voiceDebugData = VoiceDebugData.new()
 	local statsData = voiceDebugData:getCurrentData()
@@ -189,14 +201,17 @@ it("rounds incoming loss percent to two decimal places instead of raw floating-p
 
 	local texts = allTexts(container)
 	Roact.unmount(instance)
-	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+	game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
 
 	expect(table.find(texts, "37.69")).never.toBe(nil)
 	expect(table.find(texts, "37.692307692")).toBe(nil)
 end)
 
 it("rounds the Round-trip health card's value to two decimal places", function()
-	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+	if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+		return
+	end
+	local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
 
 	local voiceDebugData = VoiceDebugData.new()
 	local statsData = voiceDebugData:getCurrentData()
@@ -211,97 +226,74 @@ it("rounds the Round-trip health card's value to two decimal places", function()
 
 	local texts = allTexts(container)
 	Roact.unmount(instance)
-	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+	game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
 
 	expect(table.find(texts, "55.68")).never.toBe(nil)
 	expect(table.find(texts, "56")).toBe(nil)
 end)
 
--- Regression: the Sparkline's color prop referenced the global `warn` function (Roblox's
--- console-warning builtin, not a local), which is always truthy -- so every plottable row's
--- sparkline rendered WarningYellow regardless of actual severity, never the "ok" HighlightBlue.
-it("colors the sparkline by field severity, not unconditionally WarningYellow", function()
-	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
-
-	local voiceDebugData = VoiceDebugData.new()
-	-- rttMs's warn threshold is 150 (VoiceDebugFieldMeta.lua) -- 21 is well inside "ok", so a
-	-- correct implementation renders HighlightBlue, not WarningYellow.
-	voiceDebugData:_updateSeriesValue("rttMs", 20, 1)
-	voiceDebugData:_updateSeriesValue("rttMs", 21, 2)
-	local statsData = voiceDebugData:getCurrentData()
-	statsData.rttMs = 21
-
-	local container = Instance.new("Frame")
-	local instance = mountVoiceDebugWithDirectData(container, voiceDebugData)
-
-	ReactRoblox.act(function()
-		(voiceDebugData:Signal() :: any):Fire(statsData)
-	end)
-
-	local segmentColors = {}
-	for _, descendant in container:GetDescendants() do
-		if descendant:IsA("Frame") and descendant.Name:match("^seg%d+$") then
-			table.insert(segmentColors, descendant.BackgroundColor3)
-		end
-	end
-
-	Roact.unmount(instance)
-	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
-
-	expect(#segmentColors > 0).toBe(true)
-	for _, color in segmentColors do
-		expect(color).toBe(Constants.Color.HighlightBlue)
-	end
-end)
-
-describe("Freeze util bar button (getFFlagVoiceDebugConsoleV2)", function()
+describe("Freeze util bar button (FFlagVoiceDebugConsoleV2)", function()
 	it("does not render when the flag is off", function()
-		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
+		if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+			return
+		end
+		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
 		local container = Instance.new("Frame")
 		local instance = mountVoiceDebugWithDirectData(container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
 
 		expect(table.find(texts, "Freeze")).toBe(nil)
 	end)
 
 	it("renders when the flag is on", function()
-		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+		if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+			return
+		end
+		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
 		local container = Instance.new("Frame")
 		local instance = mountVoiceDebugWithDirectData(container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
 
 		expect(table.find(texts, "Freeze")).never.toBe(nil)
 	end)
 end)
 
-describe("Voice source toggle util bar button (getFFlagVoiceDebugConsoleV2)", function()
+describe("Voice source toggle util bar button (FFlagVoiceDebugConsoleV2)", function()
 	it("does not render when the flag is off", function()
-		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
+		if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+			return
+		end
+		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local container = Instance.new("Frame")
 		local instance = mountVoiceDebugWithDirectData(container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(table.find(texts, "In-experience")).toBe(nil)
 		expect(table.find(texts, "Party voice")).toBe(nil)
 	end)
 
 	it("renders both segments alongside Freeze when the flag is on", function()
-		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+		if not game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") then
+			return
+		end
+		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
 		local container = Instance.new("Frame")
 		local instance = mountVoiceDebugWithDirectData(container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
 
 		expect(table.find(texts, "In-experience")).never.toBe(nil)
 		expect(table.find(texts, "Party voice")).never.toBe(nil)

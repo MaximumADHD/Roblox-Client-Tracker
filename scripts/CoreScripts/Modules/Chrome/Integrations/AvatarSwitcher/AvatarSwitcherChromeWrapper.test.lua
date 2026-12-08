@@ -58,14 +58,8 @@ jest.mock(Chrome.ChromeShared.Service.WindowSizeSignal, function()
 	return {}
 end)
 
-local getRespawnBehaviourMock = jest.fn()
-local respawnBehaviourChangedEvent = Instance.new("BindableEvent")
-
 jest.mock(RobloxGui.Modules.Settings.SettingsHub, function()
-	return {
-		GetRespawnBehaviour = getRespawnBehaviourMock,
-		RespawnBehaviourChangedEvent = respawnBehaviourChangedEvent,
-	}
+	return {}
 end)
 
 jest.mock(CorePackages.Workspace.Packages.AvatarSwitcher, function()
@@ -221,13 +215,6 @@ describe("AvatarSwitcherChromeWrapper", function()
 
 			expect(toggleWindowMock).toHaveBeenCalledTimes(1)
 			expect(toggleWindowMock.mock.calls[1][2]).toBe(AVATAR_SWITCHER_ID)
-		end)
-
-		it("should give Avatar Workshop the experience's respawn behavior", function()
-			renderWrapper(true, 400, 700)
-
-			expect(avatarWorkshopWindowProps.getRespawnBehaviour).toBe(getRespawnBehaviourMock)
-			expect(avatarWorkshopWindowProps.respawnBehaviorChangedEvent).toBe(respawnBehaviourChangedEvent)
 		end)
 	end)
 

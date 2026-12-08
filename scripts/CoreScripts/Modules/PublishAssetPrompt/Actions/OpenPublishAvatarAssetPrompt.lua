@@ -1,5 +1,3 @@
--- Remove with FFlagUseSignalsForPublishAssetPrompt
-
 --[[
 	This action is triggered by the game-engine function AvatarCreationService:PromptCreateAvatarAssetAsync
 	It causes a "Publish Avatar Accessory" prompt to appear on-screen. We need to pass an instance and Enum.AccessoryType to this prompt.

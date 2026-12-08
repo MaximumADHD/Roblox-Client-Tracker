@@ -5,9 +5,6 @@
 	and item description rows.
 ]]
 local CorePackages = game:GetService("CorePackages")
-local PublishPromptRoot = script:FindFirstAncestor("PublishAssetPrompt")
-local FFlagUseSignalsForPublishAssetPrompt = require(PublishPromptRoot.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local connectIECPromptWrapper = require(PublishPromptRoot.connectIECPromptWrapper)
 local CoreGui = game:GetService("CoreGui")
 local ExperienceAuthService = game:GetService("ExperienceAuthService")
 local ContextActionService = game:GetService("ContextActionService")
@@ -500,17 +497,4 @@ local function mapDispatchToProps(dispatch)
 	}
 end
 
-local function mapSignalsToProps(store, scope)
-	return {
-		guid = store.getGuid(scope),
-		scopes = store.getScopes(scope),
-		errorMessage = store.getErrorMessage(scope),
-		promptVisible = store.getPromptVisible(scope),
-		closePrompt = store.closeOpenPrompt,
-		SetPromptVisibility = store.setPromptVisibility,
-	}
-end
-
-return if FFlagUseSignalsForPublishAssetPrompt
-	then connectIECPromptWrapper(mapSignalsToProps)(BasePublishPrompt)
-	else RoactRodux.connect(mapStateToProps, mapDispatchToProps)(BasePublishPrompt)
+return RoactRodux.connect(mapStateToProps, mapDispatchToProps)(BasePublishPrompt)

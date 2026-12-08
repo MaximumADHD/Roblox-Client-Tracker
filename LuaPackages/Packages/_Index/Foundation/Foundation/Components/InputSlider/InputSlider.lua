@@ -29,9 +29,6 @@ type ControlState = ControlState.ControlState
 
 local InputLabelSize = require(Foundation.Enums.InputLabelSize)
 
-local InputVariant = require(Foundation.Enums.InputVariant)
-type InputVariant = InputVariant.InputVariant
-
 local InputMode = require(Foundation.Utility.Input.InputMode)
 type InputMode = InputMode.InputMode
 
@@ -91,8 +88,6 @@ export type InputSliderProps = {
 	onDragEnded: (() -> ())?,
 	-- Whether the field ignores input and renders at reduced opacity.
 	isDisabled: boolean?,
-	-- Style of the field. `Contrast` has a stronger track and no outline at rest, for surfaces such as Studio panels. `Utility` never has an outline or hover highlight, hides its track at rest, and shows the `Standard` track on hover, while scrubbing, and during gamepad adjustment. Defaults to `Standard`.
-	variant: InputVariant?,
 	-- Width of the component. Defaults to filling the parent.
 	width: UDim?,
 } & Types.CommonProps
@@ -100,7 +95,6 @@ export type InputSliderProps = {
 local defaultProps = {
 	sensitivity = DEFAULT_SENSITIVITY,
 	isDisabled = false,
-	variant = if Flags.FoundationInputSliderVariant then InputVariant.Standard else nil :: never,
 	testId = "--foundation-input-slider",
 }
 
@@ -482,13 +476,7 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 		end
 	end, { plugin, showsResizeCursor } :: { unknown })
 
-	local variantProps = useInputSliderVariants(
-		tokens,
-		isActive,
-		isDisabled,
-		props.variant :: InputVariant,
-		showsResizeCursor or isCaptured
-	)
+	local variantProps = useInputSliderVariants(tokens, isActive, isDisabled)
 	local fill = useInputSliderFill(
 		props.value,
 		range,
@@ -506,11 +494,9 @@ local function InputSlider(inputSliderProps: InputSliderProps, ref: React.Ref<Gu
 		end)
 	end, { isFocused, typedText, props.value, range } :: { unknown })
 
-	local isUtility = Flags.FoundationInputSliderVariant and props.variant :: InputVariant == InputVariant.Utility
 	local stateLayerStyle = if isDisabled
 			or isFocused
 			or isCaptured
-			or isUtility
 		then nil
 		else getFieldStateLayerStyle(tokens, fieldState, isScrubbing)
 	local textBoxTag = useStyleTags(variantProps.textBox.tag)

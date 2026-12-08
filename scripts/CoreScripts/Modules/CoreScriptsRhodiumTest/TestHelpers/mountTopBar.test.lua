@@ -27,12 +27,14 @@ local defaultStyle = {
 
 local TopBar = Modules.TopBar
 local Reducer = require(TopBar.Reducer)
+local TopBarAppPolicy = require(TopBar.TopBarAppPolicy)
 local SetScreenSize = require(TopBar.Actions.SetScreenSize)
 
 local CoreGuiCommon = require(CorePackages.Workspace.Packages.CoreGuiCommon)
 local InExperienceTopBar = require(CorePackages.Workspace.Packages.InExperienceTopBar)
 local FFlagTopBarSignalizeSetCores = InExperienceTopBar.Flags.FFlagTopBarSignalizeSetCores
 local FFlagTopBarSignalizeScreenSize = CoreGuiCommon.Flags.FFlagTopBarSignalizeScreenSize
+local FFlagShowGameAgeRating = SharedFlags.FFlagShowGameAgeRating
 
 local registerSetCores = require(TopBar.registerSetCores)
 
@@ -68,9 +70,10 @@ return function(overrideConfig)
 		TopBar = Roact.createElement(RoactRodux.StoreProvider, {
 			store = store,
 		}, {
-			PolicyProvider = Roact.createElement(RoactAppPolicy.Provider,
+			PolicyProvider = Roact.createElement(
+				if FFlagShowGameAgeRating then RoactAppPolicy.Provider else TopBarAppPolicy.Provider,
 				{
-					policy = { AppFeaturePolicies },
+					policy = if FFlagShowGameAgeRating then { AppFeaturePolicies } else { TopBarAppPolicy.Mapper },
 				},
 				{
 					LocalizationProvider = Roact.createElement(LocalizationProvider, {

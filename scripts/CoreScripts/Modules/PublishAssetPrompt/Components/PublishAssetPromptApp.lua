@@ -4,9 +4,6 @@
 	on the AssetType. In addition to PromptPublishAssetSingleStep, eventually we may add multi-step prompts.
 ]]
 local CorePackages = game:GetService("CorePackages")
-local PublishPromptRoot = script:FindFirstAncestor("PublishAssetPrompt")
-local FFlagUseSignalsForPublishAssetPrompt = require(PublishPromptRoot.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local connectIECPromptWrapper = require(PublishPromptRoot.connectIECPromptWrapper)
 local UserInputService = game:GetService("UserInputService")
 
 local Roact = require(CorePackages.Packages.Roact)
@@ -36,6 +33,8 @@ local FocusNavigationRegistryProvider = FocusNavigableSurfaceRegistry.Provider
 local FocusRoot = FocusNavigationUtils.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtils.FocusNavigableSurfaceIdentifierEnum
 
+local GetFFlagUploadMakeupSupport = require(Components.Parent.Flags.GetFFlagUploadMakeupSupport)
+
 --Displays behind the in-game menu so that developers can't block interaction with the InGameMenu by constantly prompting.
 --The in-game menu displays at level 0, to render behind it we need to display at level -1.
 local DISPLAY_ORDER = -1
@@ -46,8 +45,6 @@ PublishAssetPromptApp.validateProps = t.strictInterface({
 	--Dispatch
 	assetType = t.optional(t.enum(Enum.AssetType)),
 	assetInstance = t.optional(t.Instance), -- The individual publish prompts (like SingleStep) should support different asset types.
-	promptType = if FFlagUseSignalsForPublishAssetPrompt then t.optional(t.string) else nil,
-	resultModalType = if FFlagUseSignalsForPublishAssetPrompt then t.optional(t.EnumItem) else nil,
 })
 
 local function isGamepadInput(inputType)
@@ -94,7 +91,7 @@ function PublishAssetPromptApp:render()
 		promptElement = Roact.createElement(PublishAvatarAssetPrompt, {
 			screenSize = self.state.screenSize,
 		})
-	elseif self.props.promptType == PromptType.PublishMakeupLook then
+	elseif GetFFlagUploadMakeupSupport() and self.props.promptType == PromptType.PublishMakeupLook then
 		promptElement = Roact.createElement(PublishMakeupLookPrompt, {
 			screenSize = self.state.screenSize,
 		})
@@ -159,15 +156,4 @@ local function mapStateToProps(state)
 	}
 end
 
-local function mapSignalsToProps(store, scope)
-	return {
-		resultModalType = store.getResultModalType(scope),
-		promptType = store.getPromptType(scope),
-		assetInstance = store.getAssetInstance(scope),
-		assetType = store.getAssetType(scope),
-	}
-end
-
-return if FFlagUseSignalsForPublishAssetPrompt
-	then connectIECPromptWrapper(mapSignalsToProps)(PublishAssetPromptApp)
-	else RoactRodux.connect(mapStateToProps)(PublishAssetPromptApp)
+return RoactRodux.connect(mapStateToProps)(PublishAssetPromptApp)

@@ -109,7 +109,6 @@ describe("JoinVoice", function()
 			VoiceJoinProgressChanged = event(),
 			showVoiceUI = event(),
 			hideVoiceUI = event(),
-			ageCheckEndedWithoutVoice = event(),
 		}
 	end)
 
@@ -128,27 +127,6 @@ describe("JoinVoice", function()
 		waitForEvents()
 		expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
 	end)
-
-	if SharedFlags.FFlagAgeCheckJoinIntentUnmutes then
-		it("hides Join Voice when the age check ends without voice", function()
-			local joinVoice = loadJoinVoice()
-			expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Available)
-
-			manager.ageCheckEndedWithoutVoice:Fire()
-			waitForEvents()
-
-			expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
-		end)
-	else
-		it("keeps Join Voice when the age check ends without voice", function()
-			local joinVoice = loadJoinVoice()
-
-			manager.ageCheckEndedWithoutVoice:Fire()
-			waitForEvents()
-
-			expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Available)
-		end)
-	end
 
 	if FFlagProactiveVoiceRestrictionsUFR then
 		it("suppresses activation while restricted and after the restriction clears until rejoin", function()

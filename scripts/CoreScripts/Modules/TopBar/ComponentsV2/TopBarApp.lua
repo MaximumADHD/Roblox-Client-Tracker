@@ -47,7 +47,8 @@ local isInExperienceUIVREnabled =
 	require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local isSpatial = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local useAgeRatingLayout = FFlagExperienceAgeRatingBadge
+local FFlagShowGameAgeRating = SharedFlags.FFlagShowGameAgeRating
+local useAgeRatingLayout = FFlagExperienceAgeRatingBadge and FFlagShowGameAgeRating
 local FFlagAppNavMyStatsTab = SharedFlags.FFlagAppNavMyStatsTab
 local InExperienceShop = require(CorePackages.Workspace.Packages.InExperienceShop)
 local FFlagEnableInExperienceShop = SharedFlags.FFlagEnableInExperienceShop
@@ -173,9 +174,13 @@ local function getIsConfirmationOpen(scope)
 end
 
 local function TopBarApp(props: TopBarProps)
-	local showGameAgeRating = UniversalAppPolicy.useAppPolicy(function(appPolicy)
-		return appPolicy.getShowGameAgeRating()
-	end)
+	local showGameAgeRating = if FFlagShowGameAgeRating
+		then UniversalAppPolicy.useAppPolicy(function(appPolicy)
+			return appPolicy.getShowGameAgeRating()
+		end)
+		else UniversalAppPolicy.useAppPolicy(function(appPolicy)
+			return appPolicy.getShowBadgeOver12()
+		end)
 
 	local keepOutAreasStore = SignalsReact.useSignalState(function(scope) 
 		return CoreGuiCommon.Stores.GetKeepOutAreasStore(scope)

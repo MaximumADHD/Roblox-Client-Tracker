@@ -2,9 +2,6 @@
 	The prompt UI opened for Avatar body part outfit publishing.
 ]]
 local CorePackages = game:GetService("CorePackages")
-local PublishPromptRoot = script:FindFirstAncestor("PublishAssetPrompt")
-local FFlagUseSignalsForPublishAssetPrompt = require(PublishPromptRoot.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local connectIECPromptWrapper = require(PublishPromptRoot.connectIECPromptWrapper)
 local Players = game:GetService("Players")
 
 local Roact = require(CorePackages.Packages.Roact)
@@ -45,7 +42,6 @@ PublishAvatarPrompt.validateProps = t.strictInterface({
 	-- Mapped state
 	guid = t.any,
 	scopes = t.any,
-	priceInRobux = if FFlagUseSignalsForPublishAssetPrompt then t.optional(t.number) else nil,
 
 	-- Dispatch props
 	SetPromptVisibility = t.callback,
@@ -279,16 +275,4 @@ local function mapDispatchToProps(dispatch)
 	}
 end
 
-local function mapSignalsToProps(store, scope)
-	return {
-		humanoidModel = store.getHumanoidModel(scope),
-		guid = store.getGuid(scope),
-		scopes = store.getScopes(scope),
-		priceInRobux = store.getPriceInRobux(scope),
-		SetPromptVisibility = store.setPromptVisibility,
-	}
-end
-
-return if FFlagUseSignalsForPublishAssetPrompt
-	then connectIECPromptWrapper(mapSignalsToProps)(PublishAvatarPrompt)
-	else RoactRodux.connect(mapStateToProps, mapDispatchToProps)(PublishAvatarPrompt)
+return RoactRodux.connect(mapStateToProps, mapDispatchToProps)(PublishAvatarPrompt)

@@ -5,15 +5,15 @@
 -- The chat language switcher uses DropDownSelection which requires the hub to work
 -- This file is only intended for use as a helper initializer for the GameSettings page. See that page for usage.
 
-local ChatTranslationOptionsServices = require(script.Parent.ChatTranslationOptionsServices)
-local TextChatService = ChatTranslationOptionsServices.TextChatService
-local HttpService = ChatTranslationOptionsServices.HttpService
+local TextChatService = game:GetService("TextChatService")
+local HttpService = game:GetService('HttpService')
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local Url = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Url
-local GameSettings = ChatTranslationOptionsServices.GameSettings
-local Players = ChatTranslationOptionsServices.Players
+local Settings = UserSettings()
+local GameSettings = Settings.GameSettings
+local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 local utility = require(RobloxGui.Modules.Settings.Utility)
 local log = require(CorePackages.Workspace.Packages.CoreScriptsInitializer).CoreLogger:new(script.Name)
@@ -23,8 +23,6 @@ local RobloxTranslator = require(CorePackages.Workspace.Packages.RobloxTranslato
 local FFlagFixChatLanguageSwitcherLabel = game:DefineFastFlag("FixChatLanguageSwitcherLabel", false)
 local GetFStringChatTranslationEnabledLocales = require(RobloxGui.Modules.Flags.GetFStringChatTranslationEnabledLocales)
 local ChatTranslationSettingsMoved = game:GetEngineFeature("TextChatServiceSettingsSaved")
-local FFlagChatTranslationReadsUserGameSettings =
-    require(CorePackages.Workspace.Packages.SharedFlags).FFlagChatTranslationReadsUserGameSettings
 
 local UNAVAILABLE_TEXT = RobloxTranslator:FormatByKey("Feature.SettingsHub.LanguageSelection.Unavailable")
 
@@ -146,10 +144,7 @@ return function(menu, layoutOrderTable, reportSettingsChangeForAnalyticsFunc)
             onChatSelectionIndexUpdated
         )
 
-        local toggleEnabled = if FFlagChatTranslationReadsUserGameSettings
-            then GameSettings.ChatTranslationToggleEnabled
-            else TextChatService.ChatTranslationToggleEnabled
-        local chatTranslationToggleEnabled = if toggleEnabled then 1 else 2
+        local chatTranslationToggleEnabled = if TextChatService.ChatTranslationToggleEnabled then 1 else 2
 
         -- Chat translation on/off toggle for ability for users to view untranslated messages in chat
         menu.ChatTranslationToggleFrame, menu.ChatTranslationToggleLabel, menu.ChatTranslationToggleEnabler =
@@ -165,9 +160,7 @@ return function(menu, layoutOrderTable, reportSettingsChangeForAnalyticsFunc)
         menu.ChatTranslationToggleEnabler.IndexChanged:connect(
             function(newIndex)
                 local newSettingsValue = if newIndex == 1 then true else false
-                local oldSettingsValue = if FFlagChatTranslationReadsUserGameSettings
-                    then GameSettings.ChatTranslationToggleEnabled
-                    else TextChatService.ChatTranslationToggleEnabled
+                local oldSettingsValue = TextChatService.ChatTranslationToggleEnabled
 
                 if newSettingsValue ~= oldSettingsValue then
                     if ChatTranslationSettingsMoved then
@@ -184,10 +177,7 @@ return function(menu, layoutOrderTable, reportSettingsChangeForAnalyticsFunc)
         )
 
         -- Chat translation on/off toggle
-        local translationEnabled = if FFlagChatTranslationReadsUserGameSettings
-            then GameSettings.ChatTranslationEnabled
-            else TextChatService.ChatTranslationEnabled
-        local chatTranslationStartingIndex = if translationEnabled then 1 else 2
+        local chatTranslationStartingIndex = if TextChatService.ChatTranslationEnabled then 1 else 2
         -- Hide visibility of other chat related settings depending on if chat translation is enabled or not
         if chatTranslationStartingIndex == 2 then
             menu.ChatLanguageSelectorFrame.Visible = false
@@ -207,9 +197,7 @@ return function(menu, layoutOrderTable, reportSettingsChangeForAnalyticsFunc)
         menu.ChatTranslationEnabler.IndexChanged:connect(
             function(newIndex)
                 local newSettingsValue = if newIndex == 1 then true else false
-                local oldSettingsValue = if FFlagChatTranslationReadsUserGameSettings
-                    then GameSettings.ChatTranslationEnabled
-                    else TextChatService.ChatTranslationEnabled
+                local oldSettingsValue = TextChatService.ChatTranslationEnabled
 
                 if ChatTranslationSettingsMoved then
                     GameSettings.ChatTranslationEnabled = newSettingsValue

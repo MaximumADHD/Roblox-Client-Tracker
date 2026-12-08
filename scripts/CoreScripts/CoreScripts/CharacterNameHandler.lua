@@ -5,6 +5,9 @@ local CoreGui = game:GetService("CoreGui")
 local UserProfiles = require(CorePackages.Workspace.Packages.UserProfiles)
 local UserProfileStore = UserProfiles.Stores.UserProfileStore
 
+local FFlagFixCharacterNameHandlerNilProfileCrash =
+	game:DefineFastFlag("FixCharacterNameHandlerNilProfileCrash", false)
+
 local playerConnections = {}
 
 local Connections = {
@@ -81,7 +84,7 @@ local function setCurrentPlayersNames()
 		if status == "success" then
 			for _, profile in profiles do
 				local player = playersFormatted[profile.userId]
-				if (not player or profile.names == nil) then
+				if FFlagFixCharacterNameHandlerNilProfileCrash and (not player or profile.names == nil) then
 					continue
 				end
 				setNameOnCharacterAdded(player, {
@@ -98,7 +101,9 @@ end
 local function onPlayerAdded(player: Player)
 	UserProfileStore.get().fetchNamesByUserIds({ tostring(player.UserId) }, function(result)
 			local status, profiles = result.status, result.data
-			local hasValidProfile = #profiles > 0 and profiles[1].names ~= nil
+			local hasValidProfile = if FFlagFixCharacterNameHandlerNilProfileCrash
+				then #profiles > 0 and profiles[1].names ~= nil
+				else true
 			if status == "success" and hasValidProfile then
 				local profile = profiles[1]
 				setNameOnCharacterAdded(player, {

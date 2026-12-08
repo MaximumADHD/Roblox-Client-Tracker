@@ -19,6 +19,7 @@ local ClosePlayerDropDown = require(PlayerList.Actions.ClosePlayerDropDown)
 
 local FFlagPlayerListReduceRerenders = require(PlayerList.Flags.FFlagPlayerListReduceRerenders)
 local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
+local FFlagPlayerListUseMobileOnSmallDisplay = PlayerListPackage.Flags.FFlagPlayerListUseMobileOnSmallDisplay
 
 local ContextActionsBinder = Roact.PureComponent:extend("ContextActionsBinder")
 
@@ -39,7 +40,7 @@ end
 
 function ContextActionsBinder:bindActions()
 	ContextActionService:BindCoreAction(TOGGLE_CONTEXT_ACTION_NAME, function(actionName, inputState, inputObject)
-		if FFlagAddNewPlayerListMobileFocusNav then
+		if FFlagPlayerListUseMobileOnSmallDisplay then
 			if self.props.displayOptions.isSmallTouchDevice then
 				return Enum.ContextActionResult.Pass
 			end

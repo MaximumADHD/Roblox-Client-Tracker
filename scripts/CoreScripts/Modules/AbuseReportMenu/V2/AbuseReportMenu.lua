@@ -2,7 +2,6 @@ local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
-local RunService = game:GetService("RunService")
 
 local RobloxGui = CoreGui.RobloxGui
 local root = script:FindFirstAncestor("AbuseReportMenu")
@@ -32,9 +31,6 @@ local FFlagReportFocusNavCloseButton = require(root.Flags.FFlagReportFocusNavClo
 local FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelay =
 	require(root.Flags.FIntAbuseReportTabClearCapturedScreenshotOnCloseFixDelay)
 local safetyServiceSignals = require(script.Parent.safetyServiceSignals)
-local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagInAppBugReporterReportMenuEntry = SharedFlags.FFlagInAppBugReporterReportMenuEntry
-local GetFFlagEnableInAppBugReporting = SharedFlags.GetFFlagEnableInAppBugReporting
 
 local inExpChatMessagesLoader = require(script.Parent.inExpChatMessagesLoader)
 local inExpVoiceUsersLoader = require(script.Parent.inExpVoiceUsersLoader)
@@ -72,8 +68,6 @@ type InnerProps = {
 	onClose: () -> (),
 	onReportFinish: () -> (),
 	getSettingsHubRef: (() -> any)?,
-	isInAppBugReportAvailable: boolean?,
-	openInAppBugReport: (() -> ())?,
 }
 
 -- Pure, props-driven view. Knows nothing about the imperative host bridge or the
@@ -121,8 +115,6 @@ local function AbuseReportMenuContentInner(props: InnerProps)
 				voiceChatServiceManager = VoiceChatServiceManager,
 				preselectedPlayer = props.preselectedPlayer,
 				onReportFinish = props.onReportFinish,
-				isInAppBugReportAvailable = props.isInAppBugReportAvailable,
-				openInAppBugReport = props.openInAppBugReport,
 			}),
 		}),
 	})
@@ -131,7 +123,7 @@ end
 -- Adapter: translates the legacy host's imperative register*/hide/show bridge into
 -- declarative props for AbuseReportMenuContentInner. Owns the screenshot capture
 -- window, the open/close safety signals, and preselection.
-local function AbuseReportMenuContent(props: Props): React.ReactElement
+local function AbuseReportMenuContent(props: Props)
 	-- Logical "the user has the report tab open". The screenshot capture briefly hides
 	-- and re-shows the IGM, but that is invisible to this state: tabVisible stays true
 	-- across the whole capture window.
@@ -244,22 +236,6 @@ local function AbuseReportMenuContent(props: Props): React.ReactElement
 		} :: { unknown }
 	)
 
-	local isInAppBugReportAvailable = FFlagInAppBugReporterReportMenuEntry
-		and GetFFlagEnableInAppBugReporting()
-		and require(CorePackages.Workspace.Packages.BugReporting).isInAppFeedbackAbuseReportEnabled()
-
-	-- The barrel gates GetInExpBugReportStore behind FFlagInAppBugReporterReportMenuEntry
-	-- (nil :: never when off); its only call site here sits behind the same flag.
-	-- The report flow closes the menu right after calling this. The bug report takes
-	-- its screenshot as it opens, so it waits a frame for the menu to leave the screen.
-	local openInAppBugReport = if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReporting()
-		then React.useCallback(function()
-			RunService.Heartbeat:Once(function()
-				require(CorePackages.Workspace.Packages.BugReporting).GetInExpBugReportStore(false).open()
-			end)
-		end, {})
-		else nil
-
 	return React.createElement(AbuseReportMenuContentInner, {
 		isReportTabVisible = tabVisible,
 		preselectedPlayer = preselectedPlayer,
@@ -269,10 +245,6 @@ local function AbuseReportMenuContent(props: Props): React.ReactElement
 		onReportFinish = function()
 			setPreselectedPlayer(nil)
 		end,
-		isInAppBugReportAvailable = isInAppBugReportAvailable,
-		openInAppBugReport = if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReporting()
-			then openInAppBugReport
-			else nil,
 	})
 end
 

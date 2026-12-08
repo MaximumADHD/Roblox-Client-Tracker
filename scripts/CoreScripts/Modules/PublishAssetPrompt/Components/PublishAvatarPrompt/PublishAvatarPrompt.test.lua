@@ -29,15 +29,6 @@ local PublishAvatarPromptFolder = script.Parent.Parent.Parent
 local Reducer = require(PublishAvatarPromptFolder.Reducer)
 local OpenPublishAvatarPrompt = require(PublishAvatarPromptFolder.Actions.OpenPublishAvatarPrompt)
 local PromptType = require(PublishAvatarPromptFolder.PromptType)
-local FFlagUseSignalsForPublishAssetPrompt =
-	require(PublishAvatarPromptFolder.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local GetIECPublishPromptStore = require(PublishAvatarPromptFolder.Stores.GetIECPublishPromptStore)
-
-JestGlobals.afterEach(function()
-	if FFlagUseSignalsForPublishAssetPrompt then
-		GetIECPublishPromptStore(--[[scope =]] false).reset()
-	end
-end)
 
 describe("PublishAvatarPrompt", function()
 	it("should create and destroy without errors", function()
@@ -50,13 +41,6 @@ describe("PublishAvatarPrompt", function()
 		store:dispatch(
 			OpenPublishAvatarPrompt(PromptType.PublishAvatar, "12345", { Enum.ExperienceAuthScope.CreatorAssetsCreate })
 		)
-
-		if FFlagUseSignalsForPublishAssetPrompt then
-			GetIECPublishPromptStore(--[[scope =]] false).openPublishAvatarPrompt(
-				"12345",
-				{ Enum.ExperienceAuthScope.CreatorAssetsCreate }
-			)
-		end
 
 		local element = Roact.createElement(RoactRodux.StoreProvider, {
 			store = store,

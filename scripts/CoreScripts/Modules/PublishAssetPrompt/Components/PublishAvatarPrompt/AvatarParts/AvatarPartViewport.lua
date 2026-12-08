@@ -12,6 +12,8 @@ local CameraUtility = require(CorePackages.Packages.Thumbnailing).CameraUtility
 local MannequinUtility = require(CorePackages.Packages.Thumbnailing).MannequinUtility
 local Constants = require(script.Parent.Parent.Parent.Parent.Constants)
 local MakeupPreviewUtils = require(script.Parent.Parent.Parent.Parent.MakeupPreviewUtils)
+local GetFFlagSingleUploadMakeupSupport =
+	require(script.Parent.Parent.Parent.Parent.Flags.GetFFlagSingleUploadMakeupSupport)
 
 local AvatarPartViewport = Roact.PureComponent:extend("AvatarPartViewport")
 
@@ -100,8 +102,11 @@ function AvatarPartViewport:didMount()
 		if asset:IsA("MeshPart") then
 			self:addHeadModelToViewport()
 		elseif
-			asset:IsA("Decal")
-			or (self.props.assetType and MakeupPreviewUtils.isMakeupAssetType(self.props.assetType))
+			GetFFlagSingleUploadMakeupSupport()
+			and (
+				asset:IsA("Decal")
+				or (self.props.assetType and MakeupPreviewUtils.isMakeupAssetType(self.props.assetType))
+			)
 		then
 			self:addMakeupDecalToViewport()
 		else

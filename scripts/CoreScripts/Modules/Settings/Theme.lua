@@ -19,6 +19,8 @@ local InGameMenuConstants = require(CorePackages.Workspace.Packages.CoreScriptsC
 local FFlagIncreaseUtilityRowTextSizeConsole = game:DefineFastFlag("IncreaseUtilityRowTextSizeConsole", false)
 local isInExperienceUIVREnabled =
 	require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
+local FFlagRelocateMobileMenuButtons = require(RobloxGui.Modules.Settings.Flags.FFlagRelocateMobileMenuButtons)
+local FIntRelocateMobileMenuButtonsVariant = require(RobloxGui.Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
 
 local AppFontBaseSize = 16 * 1.2
 
@@ -262,11 +264,12 @@ local HubPadding = {
 	PaddingRight = UDim.new(0, InGameMenuConstants.HubPaddingX),
 	PaddingBottom = UDim.new(0, InGameMenuConstants.HubPaddingBottom),
 }
+local extraHubBottomPaddingMobile = 12
 local HubPaddingMobile = {
 	PaddingTop = UDim.new(0, 0),
 	PaddingLeft = UDim.new(0, 12),
 	PaddingRight = UDim.new(0, 12),
-	PaddingBottom = UDim.new(0, 12),
+	PaddingBottom = if FFlagRelocateMobileMenuButtons and (FIntRelocateMobileMenuButtonsVariant == 1 or FIntRelocateMobileMenuButtonsVariant == 3) then UDim.new(0, 12 + extraHubBottomPaddingMobile) else UDim.new(0, 12),
 }
 
 local MenuContainerPosition = {
@@ -295,19 +298,28 @@ return {
 	UseInspectAndBuyPanel = function()
 		return IsSmallTouchScreen
 	end,
+	ExtraHubBottomPaddingMobile = extraHubBottomPaddingMobile,
 	HubPadding = function()
-		-- IsSmallTouchScreen does not return the correct value on initial render, call a function to get the value instead
-		local isSmallTouchScreen = function()
-			local viewportSize = getViewportSize()
-			return viewportSize
-					and UserInputService.TouchEnabled
-					and (viewportSize.Y < 500 or viewportSize.X < 700)
-		end
+		if FFlagRelocateMobileMenuButtons and FIntRelocateMobileMenuButtonsVariant ~= 0 then
+			-- IsSmallTouchScreen does not return the correct value on initial render, call a function to get the value instead
+			local isSmallTouchScreen = function()
+				local viewportSize = getViewportSize()
+				return viewportSize
+						and UserInputService.TouchEnabled
+						and (viewportSize.Y < 500 or viewportSize.X < 700)
+			end
 
-		if isSmallTouchScreen() then
-			return HubPaddingMobile
+			if isSmallTouchScreen() then
+				return HubPaddingMobile
+			else
+				return HubPadding
+			end
 		else
-			return HubPadding
+			if IsSmallTouchScreen then
+				return HubPaddingMobile
+			else
+				return HubPadding
+			end
 		end
 	end,
 	MenuContainerPosition = function(settingsUIDelegate: any?)

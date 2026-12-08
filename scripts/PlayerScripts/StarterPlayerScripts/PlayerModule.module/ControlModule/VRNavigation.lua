@@ -372,7 +372,7 @@ function VRNavigation:OnHeartbeat(dt)
 			end
 		else
 			if FFlagUserRaycastUpdateAPI then
-				raycastParams.FilterDescendantsInstances = { (Players.LocalPlayer :: Player).Character, workspace.CurrentCamera}
+				raycastParams.FilterDescendantsInstances = { (game.Players.LocalPlayer :: Player).Character, workspace.CurrentCamera}
 				local raycastResult = workspace:Raycast(currentPosition - Vector3.yAxis, moveDir * 3, raycastParams)
 			
 				if raycastResult then
@@ -385,7 +385,7 @@ function VRNavigation:OnHeartbeat(dt)
 				end
 			else
 				local ignoreTable = {
-					(Players.LocalPlayer :: Player).Character,
+					(game.Players.LocalPlayer :: Player).Character,
 					workspace.CurrentCamera
 				}
 				local obstructRay = Ray.new(currentPosition - Vector3.new(0, 1, 0), moveDir * 3)

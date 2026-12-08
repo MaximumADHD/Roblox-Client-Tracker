@@ -25,9 +25,6 @@
 	     If the target server is gone or full, it falls back to any server. If that
 	     fails the player stays in the place; invoking RoCaptchaVerify again retries
 	     the teleport.
-
-	With FFlagRoCaptchaTrace, the experience can also upload session recording chunks
-	through ServerStorage.RoCaptchaTrace (see Modules/Server/RoCaptcha/RoCaptchaTrace).
 ]]
 
 local HttpService = game:GetService("HttpService")
@@ -41,9 +38,7 @@ local CoreGui = game:GetService("CoreGui")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local Url = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Url
 local Promise = require(CorePackages.Packages.Promise)
-local RoCaptchaTrace = require(RobloxGui.Modules.Server.RoCaptcha.RoCaptchaTrace)
 local RoCaptchaUtils = require(RobloxGui.Modules.Server.RoCaptcha.RoCaptchaUtils)
-local FFlagRoCaptchaTrace = require(RobloxGui.Modules.Server.RoCaptcha.FFlagRoCaptchaTrace)
 local FStringRoCaptchaUniverseIds = require(RobloxGui.Modules.Common.Flags.FStringRoCaptchaUniverseIds)
 local FFlagRoCaptchaExperienceValidate = game:DefineFastFlag("RoCaptchaExperienceValidate", false)
 -- Requires RoCaptchaValidate: without it the experience can't learn a player was rejected.
@@ -183,37 +178,6 @@ type Session = {
 
 local sessions: { [Player]: Session } = {}
 
-local traceController: RoCaptchaTrace.TraceController? = if FFlagRoCaptchaTrace
-	then RoCaptchaTrace.mount({
-		ServerStorage = ServerStorage,
-		traceUrl = ROCAPTCHA_BASE .. "trace",
-		-- PostAsyncFullUrl returns only on 2xx (without the code) and otherwise throws "HTTP <status> (...)".
-		postTrace = function(url: string, bodyJson: string): number?
-			local ok, err = pcall(
-				HttpRbxApiService.PostAsyncFullUrl,
-				HttpRbxApiService,
-				url,
-				bodyJson,
-				Enum.ThrottlingPriority.Default,
-				Enum.HttpContentType.ApplicationJson
-			)
-			if ok then
-				return 200
-			end
-			return tonumber(string.match(tostring(err), "HTTP (%d%d%d)"))
-		end,
-		getJobId = function()
-			return game.JobId
-		end,
-		getPlaceId = function()
-			return game.PlaceId
-		end,
-		bindToClose = function(callback: () -> ())
-			game:BindToClose(callback)
-		end,
-	})
-	else nil
-
 local function createSession(player: Player): Session?
 	local joinData = player:GetJoinData()
 	local launchData = RoCaptchaUtils.parseLaunchData(joinData and joinData.LaunchData)
@@ -284,9 +248,6 @@ local function onPlayerAdded(player: Player)
 		-- Transient failure: verify re-checks ownership, so let the player continue.
 		warn("[RoCaptcha] validate unavailable - deferring to verify")
 		session.state = State.Ready
-		if FFlagRoCaptchaTrace and traceController then
-			traceController.startSession(player, session.challengeId)
-		end
 		return
 	end
 
@@ -300,10 +261,6 @@ local function onPlayerAdded(player: Player)
 	end
 
 	session.state = State.Ready
-	-- LaunchData is client-controlled, so a challengeId validate rejected never reaches the trace path.
-	if FFlagRoCaptchaTrace and traceController then
-		traceController.startSession(player, session.challengeId)
-	end
 end
 
 -- Shared by PlayerAdded and RoCaptchaValidate: the experience's PlayerAdded may run
@@ -348,9 +305,6 @@ Players.PlayerRemoving:Connect(function(player: Player)
 	sessions[player] = nil
 	validations[player] = nil
 	rejections[player] = nil
-	if FFlagRoCaptchaTrace and traceController then
-		traceController.endSession(player)
-	end
 end)
 
 --------------------------------------------------------------------------------

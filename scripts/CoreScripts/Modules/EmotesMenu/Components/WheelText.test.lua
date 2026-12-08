@@ -16,6 +16,7 @@ local RobloxTranslator = require(CorePackages.Workspace.Packages.RobloxTranslato
 local EmotesMenu = script.Parent.Parent
 local Constants = require(EmotesMenu.Constants)
 local EmotesMenuReducer = require(EmotesMenu.Reducers.EmotesMenuReducer)
+local FFlagFixEmotesMenuAvailability = require(EmotesMenu.Flags.FFlagFixEmotesMenuAvailability)
 local WheelText = require(script.Parent.WheelText)
 
 local locale = "en-us"
@@ -70,10 +71,17 @@ describe("EmotesMenu WheelText", function()
 	end)
 
 	for _, count in ipairs({ -1, 8 }) do
-		it("shows no equipped emotes for an enabled empty wheel with loaded count " .. count, function()
-			local result = renderWheel(count)
-			expect(result.getByText(translated(Constants.LocalizationKeys.NoEmotesEquipped))).never.toBeNil()
-		end)
+		if FFlagFixEmotesMenuAvailability then
+			it("shows no equipped emotes for an enabled empty wheel with loaded count " .. count, function()
+				local result = renderWheel(count)
+				expect(result.getByText(translated(Constants.LocalizationKeys.NoEmotesEquipped))).never.toBeNil()
+			end)
+		else
+			it("preserves the legacy empty-wheel message with loaded count " .. count, function()
+				local result = renderWheel(count)
+				expect(result.getByText(translated(Constants.LocalizationKeys.EmotesDisabled))).never.toBeNil()
+			end)
+		end
 	end
 
 	for _, count in ipairs({ -1, 0, 8 }) do

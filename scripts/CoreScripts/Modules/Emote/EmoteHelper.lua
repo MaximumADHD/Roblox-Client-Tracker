@@ -5,14 +5,8 @@ local CorePackages = game:GetService("CorePackages")
 
 local log = require(CorePackages.Workspace.Packages.CoreScriptsInitializer).CoreLogger:new(script.Name)
 
-local FFlagEmoteHelperInjectableWait = require(script.Parent.Flags.FFlagEmoteHelperInjectableWait)
-
 EmoteHelper.EMOTE_LOOP_TRANSITION_WAIT_TIME = 0.3 -- in seconds
 EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT = 5 -- in seconds
-
--- With the extraction flag on, the loop timeout and transition delay go through this field so
--- tests can swap in `task.wait`, which Jest fake timers drive. Production keeps the global.
-EmoteHelper.wait = (if FFlagEmoteHelperInjectableWait then wait else nil) :: ((number?) -> ...number)?
 
 EmoteHelper.LegacyDefaultEmotes = {
 	wave = true,
@@ -33,7 +27,7 @@ end
 -- Gets any track that correspond to a valid Emote available for Chat.
 -- Note: Not all Emotes are available for Chat, but only a small group.
 -- This method searches only for Emotes in that small group.
-function EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(player): AnimationTrack?
+function EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(player) : AnimationTrack?
 	if not player.Character then
 		return nil
 	end
@@ -51,7 +45,7 @@ function EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(player): Animati
 	end
 
 	-- get all playing animations
-	local animationTracks = animator:GetPlayingAnimationTracks() :: { AnimationTrack | AnimationStreamTrack }
+	local animationTracks = animator:GetPlayingAnimationTracks() :: {AnimationTrack | AnimationStreamTrack}
 
 	-- Check all animation tracks to see if one of them is a default chat emote
 	for i, track in pairs(animationTracks) do
@@ -66,7 +60,7 @@ function EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(player): Animati
 	return nil
 end
 
-local function waitForEmoteEventInternal(player, emoteTrack: AnimationTrack, isChatTriggered, onDone)
+local function waitForEmoteEventInternal(player, emoteTrack : AnimationTrack, isChatTriggered, onDone)
 	-- event that will notify the Emote finished
 	local loopFinishedEvent = Instance.new("BindableEvent")
 
@@ -108,11 +102,7 @@ local function waitForEmoteEventInternal(player, emoteTrack: AnimationTrack, isC
 		local elapsedTimeWaitingForEmoteLoop = os.clock() - emoteLoopStartedTime
 		while waitingForEmote and elapsedTimeWaitingForEmoteLoop < EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT do
 			-- wait for the remaining time
-			if FFlagEmoteHelperInjectableWait then
-				(EmoteHelper.wait :: any)(EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT - elapsedTimeWaitingForEmoteLoop)
-			else
-				wait(EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT - elapsedTimeWaitingForEmoteLoop)
-			end
+			wait(EmoteHelper.EMOTE_LOOP_WAIT_TIMEOUT - elapsedTimeWaitingForEmoteLoop)
 			-- update elapsed time
 			elapsedTimeWaitingForEmoteLoop = os.clock() - emoteLoopStartedTime
 		end
@@ -132,11 +122,7 @@ local function waitForEmoteEventInternal(player, emoteTrack: AnimationTrack, isC
 
 	if isChatTriggered then
 		-- Add a delay to account for fade time of animations (in case of loop)
-		if FFlagEmoteHelperInjectableWait then
-			(EmoteHelper.wait :: any)(EmoteHelper.EMOTE_LOOP_TRANSITION_WAIT_TIME)
-		else
-			wait(EmoteHelper.EMOTE_LOOP_TRANSITION_WAIT_TIME)
-		end
+		wait(EmoteHelper.EMOTE_LOOP_TRANSITION_WAIT_TIME)
 		local newEmoteTrack = EmoteHelper.getAnyActiveDefaultChatTriggeredEmoteTrack(player)
 		if newEmoteTrack then
 			waitForEmoteEventInternal(player, newEmoteTrack, isChatTriggered, onDone)

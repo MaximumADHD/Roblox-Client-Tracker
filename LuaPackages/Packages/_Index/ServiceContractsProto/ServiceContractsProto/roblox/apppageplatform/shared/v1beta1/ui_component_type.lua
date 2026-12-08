@@ -22,9 +22,6 @@ export type UiComponentType =
 	| "UI_COMPONENT_TYPE_VARIABLE_ITEM_WIDTH_CAROUSEL"
 	| "UI_COMPONENT_TYPE_OPTION_SELECTOR_COLLECTION"
 	| "UI_COMPONENT_TYPE_COLLECTION_SLOTS_LAYOUT"
-	| "UI_COMPONENT_TYPE_COLLECTION_GRID_PLACEHOLDER"
-	| "UI_COMPONENT_TYPE_OPTION_SELECTOR_FEED"
-	| "UI_COMPONENT_TYPE_OPTION_SELECTOR_ROW"
 	| "UI_COMPONENT_TYPE_TILE"
 	| "UI_COMPONENT_TYPE_GAME_TILE"
 	| "UI_COMPONENT_TYPE_SEE_ALL_TILE"
@@ -129,8 +126,6 @@ export type UiComponentType =
 	| "UI_COMPONENT_TYPE_DROPDOWN_CHIP"
 	| "UI_COMPONENT_TYPE_FULL_BLEED_HERO"
 	| "UI_COMPONENT_TYPE_AVATAR_ICON"
-	| "UI_COMPONENT_TYPE_LOADING"
-	| "UI_COMPONENT_TYPE_AVATAR"
 	| "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 	| "UI_COMPONENT_TYPE_FRAGMENT"
 	| "UI_COMPONENT_TYPE_EXPERIMENTAL"
@@ -155,8 +150,6 @@ export type UiComponentType =
 	| "UI_COMPONENT_TYPE_GROUP_SIDEBAR"
 	| "UI_COMPONENT_TYPE_GROUP_SECTION"
 	| "UI_COMPONENT_TYPE_GROUP_HEADER"
-	| "UI_COMPONENT_TYPE_GROUP_MEMBERS_LIST"
-	| "UI_COMPONENT_TYPE_PARENTAL_CONTROLS_BAR_CHART"
 	| "UI_COMPONENT_TYPE_MOCK_COMPONENT"
 	| number -- Unknown
 
@@ -180,12 +173,6 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_OPTION_SELECTOR_COLLECTION"
 		elseif value == 17 then
 			return "UI_COMPONENT_TYPE_COLLECTION_SLOTS_LAYOUT"
-		elseif value == 18 then
-			return "UI_COMPONENT_TYPE_COLLECTION_GRID_PLACEHOLDER"
-		elseif value == 19 then
-			return "UI_COMPONENT_TYPE_OPTION_SELECTOR_FEED"
-		elseif value == 20 then
-			return "UI_COMPONENT_TYPE_OPTION_SELECTOR_ROW"
 		elseif value == 100 then
 			return "UI_COMPONENT_TYPE_TILE"
 		elseif value == 101 then
@@ -394,10 +381,6 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_FULL_BLEED_HERO"
 		elseif value == 292 then
 			return "UI_COMPONENT_TYPE_AVATAR_ICON"
-		elseif value == 293 then
-			return "UI_COMPONENT_TYPE_LOADING"
-		elseif value == 294 then
-			return "UI_COMPONENT_TYPE_AVATAR"
 		elseif value == 300 then
 			return "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 		elseif value == 400 then
@@ -446,10 +429,6 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_GROUP_SECTION"
 		elseif value == 903 then
 			return "UI_COMPONENT_TYPE_GROUP_HEADER"
-		elseif value == 904 then
-			return "UI_COMPONENT_TYPE_GROUP_MEMBERS_LIST"
-		elseif value == 1000 then
-			return "UI_COMPONENT_TYPE_PARENTAL_CONTROLS_BAR_CHART"
 		elseif value == 9999 then
 			return "UI_COMPONENT_TYPE_MOCK_COMPONENT"
 		else
@@ -476,12 +455,6 @@ messages.UiComponentType = {
 			return 15
 		elseif self == "UI_COMPONENT_TYPE_COLLECTION_SLOTS_LAYOUT" then
 			return 17
-		elseif self == "UI_COMPONENT_TYPE_COLLECTION_GRID_PLACEHOLDER" then
-			return 18
-		elseif self == "UI_COMPONENT_TYPE_OPTION_SELECTOR_FEED" then
-			return 19
-		elseif self == "UI_COMPONENT_TYPE_OPTION_SELECTOR_ROW" then
-			return 20
 		elseif self == "UI_COMPONENT_TYPE_TILE" then
 			return 100
 		elseif self == "UI_COMPONENT_TYPE_GAME_TILE" then
@@ -690,10 +663,6 @@ messages.UiComponentType = {
 			return 291
 		elseif self == "UI_COMPONENT_TYPE_AVATAR_ICON" then
 			return 292
-		elseif self == "UI_COMPONENT_TYPE_LOADING" then
-			return 293
-		elseif self == "UI_COMPONENT_TYPE_AVATAR" then
-			return 294
 		elseif self == "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS" then
 			return 300
 		elseif self == "UI_COMPONENT_TYPE_FRAGMENT" then
@@ -742,10 +711,6 @@ messages.UiComponentType = {
 			return 902
 		elseif self == "UI_COMPONENT_TYPE_GROUP_HEADER" then
 			return 903
-		elseif self == "UI_COMPONENT_TYPE_GROUP_MEMBERS_LIST" then
-			return 904
-		elseif self == "UI_COMPONENT_TYPE_PARENTAL_CONTROLS_BAR_CHART" then
-			return 1000
 		elseif self == "UI_COMPONENT_TYPE_MOCK_COMPONENT" then
 			return 9999
 		else
@@ -772,12 +737,6 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_OPTION_SELECTOR_COLLECTION"
 		elseif name == "UI_COMPONENT_TYPE_COLLECTION_SLOTS_LAYOUT" then
 			return "UI_COMPONENT_TYPE_COLLECTION_SLOTS_LAYOUT"
-		elseif name == "UI_COMPONENT_TYPE_COLLECTION_GRID_PLACEHOLDER" then
-			return "UI_COMPONENT_TYPE_COLLECTION_GRID_PLACEHOLDER"
-		elseif name == "UI_COMPONENT_TYPE_OPTION_SELECTOR_FEED" then
-			return "UI_COMPONENT_TYPE_OPTION_SELECTOR_FEED"
-		elseif name == "UI_COMPONENT_TYPE_OPTION_SELECTOR_ROW" then
-			return "UI_COMPONENT_TYPE_OPTION_SELECTOR_ROW"
 		elseif name == "UI_COMPONENT_TYPE_TILE" then
 			return "UI_COMPONENT_TYPE_TILE"
 		elseif name == "UI_COMPONENT_TYPE_GAME_TILE" then
@@ -986,10 +945,6 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_FULL_BLEED_HERO"
 		elseif name == "UI_COMPONENT_TYPE_AVATAR_ICON" then
 			return "UI_COMPONENT_TYPE_AVATAR_ICON"
-		elseif name == "UI_COMPONENT_TYPE_LOADING" then
-			return "UI_COMPONENT_TYPE_LOADING"
-		elseif name == "UI_COMPONENT_TYPE_AVATAR" then
-			return "UI_COMPONENT_TYPE_AVATAR"
 		elseif name == "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS" then
 			return "UI_COMPONENT_TYPE_FOCUS_NAV_ACTIONS"
 		elseif name == "UI_COMPONENT_TYPE_FRAGMENT" then
@@ -1038,10 +993,6 @@ messages.UiComponentType = {
 			return "UI_COMPONENT_TYPE_GROUP_SECTION"
 		elseif name == "UI_COMPONENT_TYPE_GROUP_HEADER" then
 			return "UI_COMPONENT_TYPE_GROUP_HEADER"
-		elseif name == "UI_COMPONENT_TYPE_GROUP_MEMBERS_LIST" then
-			return "UI_COMPONENT_TYPE_GROUP_MEMBERS_LIST"
-		elseif name == "UI_COMPONENT_TYPE_PARENTAL_CONTROLS_BAR_CHART" then
-			return "UI_COMPONENT_TYPE_PARENTAL_CONTROLS_BAR_CHART"
 		elseif name == "UI_COMPONENT_TYPE_MOCK_COMPONENT" then
 			return "UI_COMPONENT_TYPE_MOCK_COMPONENT"
 		else

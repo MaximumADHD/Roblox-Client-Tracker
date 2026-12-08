@@ -18,6 +18,7 @@ CanPlayEmotes.Value = true
 local EmotesMenuMaster = require(EmotesMenu.EmotesMenuMaster)
 CanPlayEmotes.Value = originalCanPlayEmotesValue
 local EmotesMenuReducer = require(EmotesMenu.Reducers.EmotesMenuReducer)
+local FFlagFixEmotesMenuAvailability = require(EmotesMenu.Flags.FFlagFixEmotesMenuAvailability)
 
 describe("EmotesMenuMaster loaded count", function()
 	local master
@@ -50,19 +51,21 @@ describe("EmotesMenuMaster loaded count", function()
 		end)
 	end
 
-	it("reads later property changes and notifies when emotes become loaded or empty", function()
-		master:_onHumanoidDescriptionChanged(humanoidDescription)
+	if FFlagFixEmotesMenuAvailability then
+		it("reads later property changes and notifies when emotes become loaded or empty", function()
+			master:_onHumanoidDescriptionChanged(humanoidDescription)
 
-		humanoidDescription.NumberEmotesLoaded = 8
-		waitForEvents()
-		expect(master.store:getState().emotesPage.numberEmotesLoaded).toBe(8)
-		expect(master:isEmotesLoaded()).toBe(true)
-		expect(fireEmotesLoaded).toHaveBeenLastCalledWith(master.EmotesLoaded, true)
+			humanoidDescription.NumberEmotesLoaded = 8
+			waitForEvents()
+			expect(master.store:getState().emotesPage.numberEmotesLoaded).toBe(8)
+			expect(master:isEmotesLoaded()).toBe(true)
+			expect(fireEmotesLoaded).toHaveBeenLastCalledWith(master.EmotesLoaded, true)
 
-		humanoidDescription.NumberEmotesLoaded = 0
-		waitForEvents()
-		expect(master.store:getState().emotesPage.numberEmotesLoaded).toBe(0)
-		expect(master:isEmotesLoaded()).toBe(false)
-		expect(fireEmotesLoaded).toHaveBeenLastCalledWith(master.EmotesLoaded, false)
-	end)
+			humanoidDescription.NumberEmotesLoaded = 0
+			waitForEvents()
+			expect(master.store:getState().emotesPage.numberEmotesLoaded).toBe(0)
+			expect(master:isEmotesLoaded()).toBe(false)
+			expect(fireEmotesLoaded).toHaveBeenLastCalledWith(master.EmotesLoaded, false)
+		end)
+	end
 end)

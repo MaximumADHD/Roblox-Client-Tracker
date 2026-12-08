@@ -13,8 +13,6 @@ local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CoreScriptsCommon = require(CorePackages.Workspace.Packages.CoreScriptsCommon)
 local ConnectionUtil = CoreScriptsCommon.ConnectionUtil
 local AvatarUtil = CoreScriptsCommon.AvatarUtil
-local FFlagVRAvatarUseExtractedModules = require(RobloxGui.Modules.Flags.FFlagVRAvatarUseExtractedModules)
-local VRGesturesMath = require(script.Parent.VRGesturesMath)
 
 local FIRST_PERSON_THRESHOLD_DISTANCE = 5
 local HEAD_OFFSET_FORWARD_RATIO = 1/8
@@ -31,14 +29,6 @@ local FIntVRAvatarGesturesAnalyticsThrottleHundrethsPercent = game:DefineFastInt
 local VR_AVATAR_GESTURES_ANALYTICS_EVENT_NAME = "VRAvatarGestures"
 
 local function isVRFirstPerson(camera: Camera): boolean
-	if FFlagVRAvatarUseExtractedModules then
-		return VRGesturesMath.isVRFirstPerson(
-			camera.CFrame.Position,
-			camera.Focus.Position,
-			camera.HeadScale,
-			FFlagVRAvatarGesturesFixFirstPersonHeadScale
-		)
-	end
 	local threshold = FIRST_PERSON_THRESHOLD_DISTANCE
 	if FFlagVRAvatarGesturesFixFirstPersonHeadScale then
 		-- Third-person distance ~VR_ZOOM*HeadScale; scale the threshold so small avatars aren't misread as first person.
@@ -234,11 +224,7 @@ function VRAvatarGesturesClient:updateCFrames(partName, cframeOffset)
 				alignOrientation.CFrame = headRelativeCFrame * CFrame.Angles(math.pi/2, 0, 0)
 			else
 				local rootPartCFrame = (character.PrimaryPart :: BasePart).CFrame
-				if FFlagVRAvatarUseExtractedModules then
-					alignPosition.Position = VRGesturesMath.getThirdPersonHeadTargetPosition(rootPartCFrame)
-				else
-					alignPosition.Position = (rootPartCFrame * CFrame.new(0, rootPartCFrame.Position.Y * HEAD_OFFSET_HEIGHT_RATIO, -rootPartCFrame.Position.Y * HEAD_OFFSET_FORWARD_RATIO)).Position
-				end
+				alignPosition.Position = (rootPartCFrame * CFrame.new(0, rootPartCFrame.Position.Y * HEAD_OFFSET_HEIGHT_RATIO, -rootPartCFrame.Position.Y * HEAD_OFFSET_FORWARD_RATIO)).Position
 				-- instead of using the camera to position the head orientation in the world, the orientation of the head should be relative to
 				-- the avatar's root part. That is, if the player is looking at the front of their avatar (in third person), the avatar's head should
 				-- still be facing forward, not matching the player's head orientation.

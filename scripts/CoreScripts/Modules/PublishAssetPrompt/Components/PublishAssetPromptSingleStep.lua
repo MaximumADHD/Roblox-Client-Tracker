@@ -9,9 +9,6 @@
 		- Cancel and Submit buttons.
 ]]
 local CorePackages = game:GetService("CorePackages")
-local PublishPromptRoot = script:FindFirstAncestor("PublishAssetPrompt")
-local FFlagUseSignalsForPublishAssetPrompt = require(PublishPromptRoot.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local connectIECPromptWrapper = require(PublishPromptRoot.connectIECPromptWrapper)
 local ExperienceAuthService = game:GetService("ExperienceAuthService")
 local Players = game:GetService("Players")
 
@@ -375,16 +372,4 @@ local function mapDispatchToProps(dispatch)
 	}
 end
 
-local function mapSignalsToProps(store, scope)
-	return {
-		assetInstance = store.getAssetInstance(scope),
-		assetType = store.getAssetType(scope),
-		guid = store.getGuid(scope),
-		scopes = store.getScopes(scope),
-		closePrompt = store.closeOpenPrompt,
-	}
-end
-
-return if FFlagUseSignalsForPublishAssetPrompt
-	then connectIECPromptWrapper(mapSignalsToProps)(PublishAssetPromptSingleStep)
-	else RoactRodux.connect(mapStateToProps, mapDispatchToProps)(PublishAssetPromptSingleStep)
+return RoactRodux.connect(mapStateToProps, mapDispatchToProps)(PublishAssetPromptSingleStep)

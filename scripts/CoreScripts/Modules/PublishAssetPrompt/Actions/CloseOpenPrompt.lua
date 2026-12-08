@@ -1,5 +1,3 @@
--- Remove with FFlagUseSignalsForPublishAssetPrompt
-
 local CorePackages = game:GetService("CorePackages")
 local Rodux = require(CorePackages.Packages.Rodux)
 

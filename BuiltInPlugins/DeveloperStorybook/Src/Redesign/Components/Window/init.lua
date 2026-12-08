@@ -287,7 +287,7 @@ function Window(props: { sideBarPadding: number? })
 			UDim.new(1, -paneWidth),
 		},
 		Position = UDim2.fromOffset(0, 0),
-		Size = UDim2.fromScale(1, 1),
+		Size = UDim2.new(1, 0, 1, 0),
 	}, {
 		-- Do not assing table keys, it will break split pane
 		sidebar,

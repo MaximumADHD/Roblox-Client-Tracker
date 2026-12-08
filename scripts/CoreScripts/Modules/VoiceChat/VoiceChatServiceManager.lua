@@ -56,8 +56,6 @@ local GetFFlagAvatarChatServiceEnabled =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagAvatarChatServiceEnabled
 local GetFFlagVoiceChatServiceManagerUseAvatarChat = VoiceChatCore.Flags.GetFFlagVoiceChatServiceManagerUseAvatarChat
 local GetFFlagNonVoiceFTUX = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagNonVoiceFTUX
-local FFlagAgeCheckJoinIntentUnmutes =
-	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAgeCheckJoinIntentUnmutes
 local GetFFlagJoinWithoutMicPermissions =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagJoinWithoutMicPermissions
 local GetFIntVoiceReverseNudgeUXDisplayTimeSeconds =
@@ -282,8 +280,6 @@ local VoiceChatServiceManager = {
 	attemptVoiceRejoin = Instance.new("BindableEvent"),
 	showVoiceUI = Instance.new("BindableEvent"),
 	hideVoiceUI = Instance.new("BindableEvent"),
-	-- Fired when the age check started from the Join icon ends without voice (e.g. U13), so the Join icon goes away.
-	ageCheckEndedWithoutVoice = if FFlagAgeCheckJoinIntentUnmutes then Instance.new("BindableEvent") else nil,
 	voiceUIVisible = false,
 	mutedNonFriends = Instance.new("BindableEvent"),
 	userAgencySelected = Instance.new("BindableEvent"),
@@ -612,12 +608,6 @@ function VoiceChatServiceManager.new(
 		end)
 	end
 
-	if FFlagAgeCheckJoinIntentUnmutes then
-		self.coreVoiceManager:subscribe("OnAgeCheckCompletedWithoutVoice", function()
-			self:_applyJoinIntentWithoutVoice()
-		end)
-	end
-
 	if DebugShowAudioDeviceInputDebugger then
 		self.coreVoiceManager:subscribe("OnDevicePlayerChanged", function()
 			self:UpdateAudioDeviceInputDebugger()
@@ -828,20 +818,6 @@ function VoiceChatServiceManager.new(
 			self:SetVoiceConnectCookieValue(true)
 		else
 			self:showPrompt(VoiceChatPromptType.VoiceConsentAcceptedToast)
-		end
-
-		-- Toggles the mic after an age check because the A JOIN_VOICE entrypoint already toggles the mic 
-		if
-			FFlagAgeCheckJoinIntentUnmutes
-			and self.coreVoiceManager:ConsumeAgeCheckJoinIntent()
-			and self.inExpUpsellEntrypoint ~= VoiceConstants.IN_EXP_UPSELL_ENTRYPOINTS.JOIN_VOICE
-		then
-			local micManager = self:GetMicManager()
-			if micManager then
-				micManager:SetMicActive(true)
-			elseif self.localMuted == true then
-				self:ToggleMic()
-			end
 		end
 
 		if GetFFlagEnableVoiceChatMuteForVideoCaptures() and self.CaptureService:IsCapturingVideo() then
@@ -1395,7 +1371,7 @@ end
 -- A nudge or an already-expired timeout only shows the dialog; an active timeout also leaves voice.
 function VoiceChatServiceManager:_onUFRInterventionReceived(interventionDetail)
 	-- The signal also fires for nudges, which only get the UFR dialog.
-	if interventionDetail.type ~= InterventionConstants.NotificationDialogType.Timeout then
+	if interventionDetail.type ~= InterventionConstants.NotificationDialogType.ChatTimeout then
 		return
 	end
 
@@ -2152,21 +2128,6 @@ function VoiceChatServiceManager:JoinVoice(hubRef: any?)
 		task.spawn(function()
 			self.coreVoiceManager:PostUserVoiceConnectionStatus(true)
 		end)
-	end
-end
-
--- The age check can leave the user unable to use voice (e.g. U13) while they can still use the mic for STT or other
--- developer audio input. A retry is still possible while ShouldShowJoinVoice is true, e.g. after a cancelled check.
-function VoiceChatServiceManager:_applyJoinIntentWithoutVoice()
-	if self:ShouldShowJoinVoice() then
-		return
-	end
-	-- The Join click is used up here, so a later access change doesn't turn the mic back on.
-	self.coreVoiceManager.hasOptedToJoinVoiceOnAgeVerification = false
-	self.ageCheckEndedWithoutVoice:Fire()
-	local micManager = self:GetMicManager()
-	if micManager and micManager:GetConsumerCount() > 0 then
-		micManager:SetMicActiveForAllConsumers(true, "AgeCheckJoinIntent")
 	end
 end
 

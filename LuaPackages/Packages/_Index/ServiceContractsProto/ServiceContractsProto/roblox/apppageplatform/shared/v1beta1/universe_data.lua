@@ -57,14 +57,6 @@ type _UniverseDataFields = {
 	is_community_licensed: boolean?,
 	summary: string?,
 	tags: { string },
-	rating_authority: string?,
-	age_rating_display_text: string?,
-	rating_minimized_icon_content_id: string?,
-	rating_descriptors: { string },
-	interactive_elements: { string },
-	rating_full_icon_content_id: string?,
-	rating_minimized_icon_aspect_ratio: number?,
-	rating_full_icon_aspect_ratio: number?,
 }
 
 type _UniverseDataPartialFields = {
@@ -101,14 +93,6 @@ type _UniverseDataPartialFields = {
 	is_community_licensed: boolean?,
 	summary: string?,
 	tags: { string }?,
-	rating_authority: string?,
-	age_rating_display_text: string?,
-	rating_minimized_icon_content_id: string?,
-	rating_descriptors: { string }?,
-	interactive_elements: { string }?,
-	rating_full_icon_content_id: string?,
-	rating_minimized_icon_aspect_ratio: number?,
-	rating_full_icon_aspect_ratio: number?,
 }
 
 export type UniverseData = typeof(setmetatable({} :: _UniverseDataFields, {} :: _UniverseDataImpl))
@@ -167,27 +151,6 @@ do
 				else data.is_community_licensed,
 			summary = if data == nil or data.summary == nil then nil else data.summary,
 			tags = if data == nil or data.tags == nil then {} else data.tags,
-			rating_authority = if data == nil or data.rating_authority == nil then nil else data.rating_authority,
-			age_rating_display_text = if data == nil or data.age_rating_display_text == nil
-				then nil
-				else data.age_rating_display_text,
-			rating_minimized_icon_content_id = if data == nil or data.rating_minimized_icon_content_id == nil
-				then nil
-				else data.rating_minimized_icon_content_id,
-			rating_descriptors = if data == nil or data.rating_descriptors == nil then {} else data.rating_descriptors,
-			interactive_elements = if data == nil or data.interactive_elements == nil
-				then {}
-				else data.interactive_elements,
-			rating_full_icon_content_id = if data == nil or data.rating_full_icon_content_id == nil
-				then nil
-				else data.rating_full_icon_content_id,
-			rating_minimized_icon_aspect_ratio = if data == nil
-					or data.rating_minimized_icon_aspect_ratio == nil
-				then nil
-				else data.rating_minimized_icon_aspect_ratio,
-			rating_full_icon_aspect_ratio = if data == nil or data.rating_full_icon_aspect_ratio == nil
-				then nil
-				else data.rating_full_icon_aspect_ratio,
 		}, _UniverseDataImpl :: _UniverseDataImpl)
 	end
 
@@ -360,50 +323,6 @@ do
 				output, cursor = proto.writeTag(output, cursor, 33, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeString(output, cursor, value)
 			end
-		end
-
-		if self.rating_authority ~= nil then
-			output, cursor = proto.writeTag(output, cursor, 34, proto.wireTypes.lengthDelimited)
-			output, cursor = proto.writeString(output, cursor, self.rating_authority)
-		end
-
-		if self.age_rating_display_text ~= nil then
-			output, cursor = proto.writeTag(output, cursor, 35, proto.wireTypes.lengthDelimited)
-			output, cursor = proto.writeString(output, cursor, self.age_rating_display_text)
-		end
-
-		if self.rating_minimized_icon_content_id ~= nil then
-			output, cursor = proto.writeTag(output, cursor, 36, proto.wireTypes.lengthDelimited)
-			output, cursor = proto.writeString(output, cursor, self.rating_minimized_icon_content_id)
-		end
-
-		if self.rating_descriptors ~= nil and #self.rating_descriptors > 0 then
-			for _, value in self.rating_descriptors do
-				output, cursor = proto.writeTag(output, cursor, 37, proto.wireTypes.lengthDelimited)
-				output, cursor = proto.writeString(output, cursor, value)
-			end
-		end
-
-		if self.interactive_elements ~= nil and #self.interactive_elements > 0 then
-			for _, value in self.interactive_elements do
-				output, cursor = proto.writeTag(output, cursor, 38, proto.wireTypes.lengthDelimited)
-				output, cursor = proto.writeString(output, cursor, value)
-			end
-		end
-
-		if self.rating_full_icon_content_id ~= nil then
-			output, cursor = proto.writeTag(output, cursor, 39, proto.wireTypes.lengthDelimited)
-			output, cursor = proto.writeString(output, cursor, self.rating_full_icon_content_id)
-		end
-
-		if self.rating_minimized_icon_aspect_ratio ~= nil then
-			output, cursor = proto.writeTag(output, cursor, 40, proto.wireTypes.i32)
-			output, cursor = proto.writeFloat(output, cursor, self.rating_minimized_icon_aspect_ratio)
-		end
-
-		if self.rating_full_icon_aspect_ratio ~= nil then
-			output, cursor = proto.writeTag(output, cursor, 41, proto.wireTypes.i32)
-			output, cursor = proto.writeFloat(output, cursor, self.rating_full_icon_aspect_ratio)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -590,36 +509,6 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					table.insert(self.tags, buffer.tostring(value))
 					continue
-				elseif field == 34 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-					self.rating_authority = buffer.tostring(value)
-					continue
-				elseif field == 35 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-					self.age_rating_display_text = buffer.tostring(value)
-					continue
-				elseif field == 36 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-					self.rating_minimized_icon_content_id = buffer.tostring(value)
-					continue
-				elseif field == 37 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-					table.insert(self.rating_descriptors, buffer.tostring(value))
-					continue
-				elseif field == 38 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-					table.insert(self.interactive_elements, buffer.tostring(value))
-					continue
-				elseif field == 39 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-					self.rating_full_icon_content_id = buffer.tostring(value)
-					continue
 				end
 
 				local length
@@ -627,17 +516,7 @@ do
 
 				cursor += length
 			elseif wireType == proto.wireTypes.i32 then
-				if field == 40 then
-					local value
-					value, cursor = proto.readFloat(input, cursor)
-					self.rating_minimized_icon_aspect_ratio = value
-					continue
-				elseif field == 41 then
-					local value
-					value, cursor = proto.readFloat(input, cursor)
-					self.rating_full_icon_aspect_ratio = value
-					continue
-				end
+				-- No fields
 
 				local _
 				_, cursor = proto.readFixed32(input, cursor)
@@ -791,46 +670,6 @@ do
 				table.insert(newOutput, value)
 			end
 			output.tags = newOutput
-		end
-
-		if self.rating_authority ~= nil then
-			output.ratingAuthority = self.rating_authority
-		end
-
-		if self.age_rating_display_text ~= nil then
-			output.ageRatingDisplayText = self.age_rating_display_text
-		end
-
-		if self.rating_minimized_icon_content_id ~= nil then
-			output.ratingMinimizedIconContentId = self.rating_minimized_icon_content_id
-		end
-
-		if self.rating_descriptors ~= nil and #self.rating_descriptors > 0 then
-			local newOutput = {}
-			for _, value in self.rating_descriptors do
-				table.insert(newOutput, value)
-			end
-			output.ratingDescriptors = newOutput
-		end
-
-		if self.interactive_elements ~= nil and #self.interactive_elements > 0 then
-			local newOutput = {}
-			for _, value in self.interactive_elements do
-				table.insert(newOutput, value)
-			end
-			output.interactiveElements = newOutput
-		end
-
-		if self.rating_full_icon_content_id ~= nil then
-			output.ratingFullIconContentId = self.rating_full_icon_content_id
-		end
-
-		if self.rating_minimized_icon_aspect_ratio ~= nil then
-			output.ratingMinimizedIconAspectRatio = proto.json.serializeNumber(self.rating_minimized_icon_aspect_ratio)
-		end
-
-		if self.rating_full_icon_aspect_ratio ~= nil then
-			output.ratingFullIconAspectRatio = proto.json.serializeNumber(self.rating_full_icon_aspect_ratio)
 		end
 
 		return output
@@ -1086,91 +925,6 @@ do
 			end
 
 			self.tags = newOutput
-		end
-
-		if input.rating_authority ~= nil then
-			self.rating_authority = input.rating_authority
-		end
-
-		if input.ratingAuthority ~= nil then
-			self.rating_authority = input.ratingAuthority
-		end
-
-		if input.age_rating_display_text ~= nil then
-			self.age_rating_display_text = input.age_rating_display_text
-		end
-
-		if input.ageRatingDisplayText ~= nil then
-			self.age_rating_display_text = input.ageRatingDisplayText
-		end
-
-		if input.rating_minimized_icon_content_id ~= nil then
-			self.rating_minimized_icon_content_id = input.rating_minimized_icon_content_id
-		end
-
-		if input.ratingMinimizedIconContentId ~= nil then
-			self.rating_minimized_icon_content_id = input.ratingMinimizedIconContentId
-		end
-
-		if input.rating_descriptors ~= nil then
-			local newOutput: { string } = {}
-			for _, value in input.rating_descriptors do
-				table.insert(newOutput, value)
-			end
-
-			self.rating_descriptors = newOutput
-		end
-
-		if input.ratingDescriptors ~= nil then
-			local newOutput: { string } = {}
-			for _, value in input.ratingDescriptors do
-				table.insert(newOutput, value)
-			end
-
-			self.rating_descriptors = newOutput
-		end
-
-		if input.interactive_elements ~= nil then
-			local newOutput: { string } = {}
-			for _, value in input.interactive_elements do
-				table.insert(newOutput, value)
-			end
-
-			self.interactive_elements = newOutput
-		end
-
-		if input.interactiveElements ~= nil then
-			local newOutput: { string } = {}
-			for _, value in input.interactiveElements do
-				table.insert(newOutput, value)
-			end
-
-			self.interactive_elements = newOutput
-		end
-
-		if input.rating_full_icon_content_id ~= nil then
-			self.rating_full_icon_content_id = input.rating_full_icon_content_id
-		end
-
-		if input.ratingFullIconContentId ~= nil then
-			self.rating_full_icon_content_id = input.ratingFullIconContentId
-		end
-
-		if input.rating_minimized_icon_aspect_ratio ~= nil then
-			self.rating_minimized_icon_aspect_ratio =
-				proto.json.deserializeNumber(input.rating_minimized_icon_aspect_ratio)
-		end
-
-		if input.ratingMinimizedIconAspectRatio ~= nil then
-			self.rating_minimized_icon_aspect_ratio = proto.json.deserializeNumber(input.ratingMinimizedIconAspectRatio)
-		end
-
-		if input.rating_full_icon_aspect_ratio ~= nil then
-			self.rating_full_icon_aspect_ratio = proto.json.deserializeNumber(input.rating_full_icon_aspect_ratio)
-		end
-
-		if input.ratingFullIconAspectRatio ~= nil then
-			self.rating_full_icon_aspect_ratio = proto.json.deserializeNumber(input.ratingFullIconAspectRatio)
 		end
 
 		return self

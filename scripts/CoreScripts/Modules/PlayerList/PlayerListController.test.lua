@@ -15,14 +15,14 @@ local waitUntil = require(CorePackages.Workspace.Packages.TestUtils).waitUntil
 
 local PlayerList = script.Parent
 local PlayerListController = require(PlayerList.PlayerListController)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
+local FFlagPlayerListUseMobileOnSmallDisplay = PlayerListPackage.Flags.FFlagPlayerListUseMobileOnSmallDisplay
 local FFlagEnableMobilePlayerListOnGamepad = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnGamepad
 local FFlagPlayerListReskin = PlayerListPackage.Flags.FFlagPlayerListReskin
 local FFlagPlayerListPersistVisibility = require(PlayerList.Flags.FFlagPlayerListPersistVisibility)
 
 it("should render PlayerList", function()
 	local _list = PlayerListController.new()
-	if FFlagAddNewPlayerListMobileFocusNav then
+	if FFlagPlayerListUseMobileOnSmallDisplay then
 		local PlayerListApp = CoreGui:FindFirstChild("PlayerListApp", true)
 		expect(PlayerListApp).toBeDefined()
 	else

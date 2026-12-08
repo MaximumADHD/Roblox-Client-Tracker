@@ -78,6 +78,16 @@ jest.mock(CorePackages.Packages.RoactRodux, function()
 	return actual
 end)
 
+jest.mock(TopBar.TopBarAppPolicy, function()
+	return {
+		connect = function()
+			return function(component)
+				return component
+			end
+		end,
+	}
+end)
+
 jest.mock(TopBar.Components.GamepadConnector, function()
 	return {
 		getShowTopBar = function()

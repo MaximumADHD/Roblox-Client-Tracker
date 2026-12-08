@@ -1689,12 +1689,11 @@ afterEach(function()
 end)
 
 -- With FFlagMicIndicatorRequiresVoiceDevice the voice consumer waits for the local player's default voice device,
--- which the server tags and parents under the player after they join.
+-- which the server parents under the player after they join.
 local function addLocalVoiceDevice()
 	local localPlayer = game:GetService("Players").LocalPlayer
 	local device = Instance.new("AudioDeviceInput")
 	device.Player = localPlayer
-	device:AddTag("RbxDefaultVoiceDevice")
 	device.Parent = localPlayer
 	VoiceChatServiceManager.coreVoiceManager:_onAudioDeviceInputAdded(device)
 	table.insert(localVoiceDevices, device)
@@ -2303,165 +2302,6 @@ describe("VoiceChatServiceManager connect and disconnect Grafana metrics", funct
 
 					expect(manager.Analytics.reportVoiceConnected).never.toHaveBeenCalled()
 					expect(manager.Analytics.reportVoiceDisconnected).never.toHaveBeenCalled()
-				end)
-			end
-		end)
-	end
-end)
-
-describe("VoiceChatServiceManager Join intent through the age check", function()
-	-- The allOn sweep can't force the flag off, so that half only runs in the default sweep.
-	local flagStates = if game:GetFastFlag("AgeCheckJoinIntentUnmutes") then { true } else { false, true }
-	for _, flagEnabled in flagStates do
-		describe("WHEN AgeCheckJoinIntentUnmutes is " .. tostring(flagEnabled), function()
-			local context = setUpFreshRewarmManager({
-				AgeCheckJoinIntentUnmutes = flagEnabled,
-			})
-
-			-- Without a mic manager (FFlagCoreMicManagerRefactor off), the unmute falls back to ToggleMic.
-			local function createJoiningManager(fromAgeCheck: boolean, muted: boolean, hasMicManager: boolean?)
-				local manager = context.createManager(nil)
-				manager.IsSeamlessVoice = stub(false)
-				manager.coreVoiceManager._ageCheckJoinIntentPending = fromAgeCheck
-				manager.coreVoiceManager.localMuted = muted
-				manager.ToggleMic = jest.fn()
-				local micManager = if hasMicManager then { SetMicActive = jest.fn() } else nil
-				manager.GetMicManager = stub(micManager)
-				return manager, micManager
-			end
-
-			local function createManagerEndingAgeCheckWithoutVoice(shouldShowJoinVoice: boolean, consumerCount: number)
-				local manager = context.createManager(nil)
-				manager.ShouldShowJoinVoice = stub(shouldShowJoinVoice)
-				local micManager = {
-					GetConsumerCount = stub(consumerCount),
-					SetMicActiveForAllConsumers = jest.fn(),
-				}
-				manager.GetMicManager = stub(micManager)
-				local joinHidden = jest.fn()
-				local connection = if manager.ageCheckEndedWithoutVoice
-					then manager.ageCheckEndedWithoutVoice.Event:Connect(function()
-						joinHidden()
-					end)
-					else nil
-				manager.coreVoiceManager.hasOptedToJoinVoiceOnAgeVerification = true
-				manager.coreVoiceManager:emit("OnAgeCheckCompletedWithoutVoice")
-				waitForEvents()
-				if connection then
-					connection:Disconnect()
-				end
-				return micManager, joinHidden, manager
-			end
-
-			if flagEnabled then
-				it("SHOULD unmute through the mic manager WHEN voice joins after a Join age check", function()
-					local manager, micManager = createJoiningManager(true, true, true)
-
-					manager.coreVoiceManager:emit("OnVoiceJoin")
-
-					expect(micManager.SetMicActive).toHaveBeenCalledTimes(1)
-					expect(micManager.SetMicActive).toHaveBeenCalledWith(micManager, true)
-					expect(manager.ToggleMic).never.toHaveBeenCalled()
-					expect(manager.coreVoiceManager:ConsumeAgeCheckJoinIntent()).toBe(false)
-				end)
-
-				it("SHOULD unmute with ToggleMic WHEN there's no mic manager", function()
-					local manager = createJoiningManager(true, true)
-
-					manager.coreVoiceManager:emit("OnVoiceJoin")
-
-					expect(manager.ToggleMic).toHaveBeenCalledTimes(1)
-					expect(manager.coreVoiceManager:ConsumeAgeCheckJoinIntent()).toBe(false)
-				end)
-
-				for _, hasMicManager in { false, true } do
-					local suffix = if hasMicManager then " with a mic manager" else " without a mic manager"
-
-					it("SHOULD stay muted WHEN voice joins without an age check started from Join" .. suffix, function()
-						local manager, micManager = createJoiningManager(false, true, hasMicManager)
-
-						manager.coreVoiceManager:emit("OnVoiceJoin")
-
-						expect(manager.ToggleMic).never.toHaveBeenCalled()
-						if micManager then
-							expect(micManager.SetMicActive).never.toHaveBeenCalled()
-						end
-					end)
-
-					it("SHOULD leave the unmute to the Join route WHEN entering from JOIN_VOICE" .. suffix, function()
-						local manager, micManager = createJoiningManager(true, true, hasMicManager)
-						manager.inExpUpsellEntrypoint = VoiceChatConstants.IN_EXP_UPSELL_ENTRYPOINTS.JOIN_VOICE
-
-						manager.coreVoiceManager:emit("OnVoiceJoin")
-
-						expect(manager.ToggleMic).never.toHaveBeenCalled()
-						if micManager then
-							expect(micManager.SetMicActive).never.toHaveBeenCalled()
-						end
-						expect(manager.coreVoiceManager:ConsumeAgeCheckJoinIntent()).toBe(false)
-					end)
-				end
-
-				it("SHOULD NOT toggle the mic WHEN voice joins already unmuted without a mic manager", function()
-					local manager = createJoiningManager(true, false)
-
-					manager.coreVoiceManager:emit("OnVoiceJoin")
-
-					expect(manager.ToggleMic).never.toHaveBeenCalled()
-				end)
-
-				it("SHOULD hide Join and turn the mic on WHEN the age check ends without voice", function()
-					local micManager, joinHidden = createManagerEndingAgeCheckWithoutVoice(false, 1)
-
-					expect(joinHidden).toHaveBeenCalledTimes(1)
-					expect(micManager.SetMicActiveForAllConsumers).toHaveBeenCalledWith(
-						micManager,
-						true,
-						"AgeCheckJoinIntent"
-					)
-				end)
-
-				it("SHOULD hide Join without turning the mic on WHEN there's no mic consumer", function()
-					local micManager, joinHidden = createManagerEndingAgeCheckWithoutVoice(false, 0)
-
-					expect(joinHidden).toHaveBeenCalledTimes(1)
-					expect(micManager.SetMicActiveForAllConsumers).never.toHaveBeenCalled()
-				end)
-
-				it("SHOULD keep Join and the Join click WHEN the user can still retry the age check", function()
-					local micManager, joinHidden, manager = createManagerEndingAgeCheckWithoutVoice(true, 1)
-
-					expect(joinHidden).never.toHaveBeenCalled()
-					expect(micManager.SetMicActiveForAllConsumers).never.toHaveBeenCalled()
-					expect(manager.coreVoiceManager.hasOptedToJoinVoiceOnAgeVerification).toBe(true)
-				end)
-
-				it("SHOULD use up the Join click WHEN the age check ends without voice", function()
-					local _, _, manager = createManagerEndingAgeCheckWithoutVoice(false, 1)
-
-					expect(manager.coreVoiceManager.hasOptedToJoinVoiceOnAgeVerification).toBe(false)
-				end)
-			else
-				for _, hasMicManager in { false, true } do
-					local suffix = if hasMicManager then " with a mic manager" else " without a mic manager"
-
-					it("SHOULD stay muted WHEN voice joins after an age check started from Join" .. suffix, function()
-						local manager, micManager = createJoiningManager(true, true, hasMicManager)
-
-						manager.coreVoiceManager:emit("OnVoiceJoin")
-
-						expect(manager.ToggleMic).never.toHaveBeenCalled()
-						if micManager then
-							expect(micManager.SetMicActive).never.toHaveBeenCalled()
-						end
-					end)
-				end
-
-				it("SHOULD keep Join and the mic WHEN the age check ends without voice", function()
-					local micManager, _, manager = createManagerEndingAgeCheckWithoutVoice(false, 1)
-
-					expect(manager.ageCheckEndedWithoutVoice).toBeNil()
-					expect(micManager.SetMicActiveForAllConsumers).never.toHaveBeenCalled()
 				end)
 			end
 		end)

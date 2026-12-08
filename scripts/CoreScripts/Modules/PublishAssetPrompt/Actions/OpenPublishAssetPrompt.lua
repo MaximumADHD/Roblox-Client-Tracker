@@ -1,5 +1,3 @@
--- Remove with FFlagUseSignalsForPublishAssetPrompt
-
 --[[
 	This action is triggered by the game-engine function AssetService:PromptCreatePlatformContentAsync
 	It causes a "Publish Asset" prompt to appear on-screen. We need to pass an instance and Enum.AssetType to this prompt.

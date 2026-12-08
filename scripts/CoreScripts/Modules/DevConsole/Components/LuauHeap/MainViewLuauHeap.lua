@@ -8,7 +8,6 @@ local Players = game:GetService("Players")
 
 local AppCommonLib = require(CorePackages.Workspace.Packages.AppCommonLib)
 local Roact = require(CorePackages.Packages.Roact)
-local React = require(CorePackages.Packages.React)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
 
 local memoize = AppCommonLib.memoize
@@ -19,11 +18,6 @@ local UtilAndTab = require(Components.UtilAndTab)
 local BoxButton = require(Components.BoxButton)
 local LuauHeapView = require(script.Parent.LuauHeapView)
 local LuauHeapTypes = require(script.Parent.LuauHeapTypes)
-local getLuauHeapSnapshot = require(script.Parent.getLuauHeapSnapshot)
-local Foundation = require(CorePackages.Packages.Foundation)
-local ReactFocusNavigation = require(CorePackages.Packages.ReactFocusNavigation)
-local FocusNavigationUtils = require(CorePackages.Workspace.Packages.FocusNavigationUtils)
-local FFlagLuauHeapProfilerFoundationUI = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 
 local Actions = script.Parent.Parent.Parent.Actions
 local SetLuauHeapState = require(Actions.SetLuauHeapState)
@@ -97,9 +91,9 @@ local function filterNode(entry: any, term: string?): any?
 end
 
 local function filterHeapReportsStatEntryList(
-	statList: { LuauHeapTypes.HeapReportStatEntry },
+	statList: { LuauHeapTypes.HeapReportStatsEntry },
 	term: string?
-): { LuauHeapTypes.HeapReportStatEntry }
+): { LuauHeapTypes.HeapReportStatsEntry }
 	if term == nil then
 		return statList
 	end
@@ -107,7 +101,7 @@ local function filterHeapReportsStatEntryList(
 	local newStatList = {}
 	for _, stat in statList do
 		if string.find(string.lower(stat.Name), string.lower(term), 1, true) ~= nil then
-			local newStat = table.clone(stat) :: LuauHeapTypes.HeapReportStatEntry
+			local newStat = table.clone(stat) :: LuauHeapTypes.HeapReportStatsEntry
 			table.insert(newStatList, newStat)
 		end
 	end
@@ -116,10 +110,7 @@ local function filterHeapReportsStatEntryList(
 end
 
 local function filterHeapReportGraph(
-	graph: LuauHeapTypes.HeapReportGraphEntry,
-	term: string?,
-	depth: number
-): LuauHeapTypes.HeapReportGraphEntry?
+	graph: LuauHeapTypes.HeapReportGraphEntry, term: string?, depth : number): LuauHeapTypes.HeapReportGraphEntry?
 	if term == nil then
 		return graph
 	end
@@ -150,9 +141,7 @@ local function filterHeapReportGraph(
 end
 
 local function filterUniqueRefEntryPath(
-	entry: LuauHeapTypes.UniqueRefEntryPath,
-	term: string?
-): LuauHeapTypes.UniqueRefEntryPath?
+	entry: LuauHeapTypes.UniqueRefEntryPath, term: string?): LuauHeapTypes.UniqueRefEntryPath?
 	if term == nil then
 		return entry
 	end
@@ -170,7 +159,10 @@ local function filterUniqueRefEntryPath(
 	end
 end
 
-local function filterUniqueRefEntryPathList(paths: { LuauHeapTypes.UniqueRefEntryPath }, term: string?)
+local function filterUniqueRefEntryPathList(
+	paths :{ LuauHeapTypes.UniqueRefEntryPath },
+	term: string?
+)
 	if term == nil then
 		return paths
 	end
@@ -184,34 +176,15 @@ local function filterUniqueRefEntryPathList(paths: { LuauHeapTypes.UniqueRefEntr
 	end
 
 	return newPaths
+
 end
 
-local function filterUniqueRefEntry(entry: LuauHeapTypes.UniqueRefEntry, term: string?): LuauHeapTypes.UniqueRefEntry?
+local function filterUniqueRefEntry(
+	entry: LuauHeapTypes.UniqueRefEntry,
+	term: string?
+): LuauHeapTypes.UniqueRefEntry?
 	if term == nil then
 		return entry
-	end
-	if FFlagLuauHeapProfilerFoundationUI then
-		local lowerTerm = string.lower(term)
-		if string.find(string.lower(entry.Name), lowerTerm, 1, true) ~= nil then
-			return entry
-		end
-
-		local matchingPaths = {}
-		for _, path in entry.Paths do
-			for _, segment in path do
-				if string.find(string.lower(segment), lowerTerm, 1, true) ~= nil then
-					table.insert(matchingPaths, path)
-					break
-				end
-			end
-		end
-		if #matchingPaths == 0 then
-			return nil
-		end
-
-		local match = table.clone(entry)
-		match.Paths = matchingPaths
-		return match
 	end
 	local entry = table.clone(entry) :: LuauHeapTypes.UniqueRefEntry
 
@@ -220,19 +193,19 @@ local function filterUniqueRefEntry(entry: LuauHeapTypes.UniqueRefEntry, term: s
 		shouldReturn = true
 	end
 
-	local newPaths = filterUniqueRefEntryPathList(entry.Paths, term)
+	local newPaths = filterUniqueRefEntryPathList(entry.Paths, term)	
 
-	entry.Paths = newPaths
+	entry.Paths = newPaths	
 
 	if #newPaths > 0 then
 		shouldReturn = true
 	end
-
+	
 	if shouldReturn then
 		return entry
 	else
 		return nil
-	end
+	end	
 end
 
 local function filterUniqueRefReport(
@@ -251,25 +224,10 @@ local function filterUniqueRefReport(
 		end
 	end
 	refs.Roots = newRoots
-
-	if FFlagLuauHeapProfilerFoundationUI and refs.UnparentedReferences then
-		local newUnparented = {}
-		for _, entry in refs.UnparentedReferences do
-			local match = filterUniqueRefEntry(entry, term)
-			if match then
-				table.insert(newUnparented, match)
-			end
-		end
-		refs.UnparentedReferences = newUnparented
-	end
 	return refs
 end
 
-local function filterSnapshots(
-	snapshots: { LuauHeapTypes.HeapReport },
-	term: string?,
-	version: number
-): { LuauHeapTypes.HeapReport }
+local function filterSnapshots(snapshots: { LuauHeapTypes.HeapReport }, term: string?, version : number): { LuauHeapTypes.HeapReport }
 	if term == nil then
 		return snapshots
 	end
@@ -281,7 +239,7 @@ local function filterSnapshots(
 		-- Filter newState.TagBreakdown
 		newSnapshot.TagBreakdown = filterHeapReportsStatEntryList(newSnapshot.TagBreakdown, term)
 
-		newSnapshot.MemcatBreakdown = filterHeapReportsStatEntryList(newSnapshot.MemcatBreakdown, term)
+		newSnapshot.MemcatBreakdown = filterHeapReportsStatEntryList(newSnapshot.MemcatBreakdown, term) 
 
 		newSnapshot.UserdataBreakdown = filterHeapReportsStatEntryList(newSnapshot.UserdataBreakdown, term)
 
@@ -305,47 +263,6 @@ function MainViewLuauHeap:getActiveState(): (boolean, LuauHeapTypes.SessionState
 	return self.props.isClientView, self:getState(self.props.isClientView)
 end
 
-function MainViewLuauHeap:captureSnapshot()
-	local isClientView = self.props.isClientView
-	local target = if isClientView then "Client" else "Server"
-	local captureStateKey = if isClientView then "clientCapture" else "serverCapture"
-	if self.captureRequests[target] then
-		return
-	end
-
-	local request = {}
-	self.captureRequests[target] = request
-	self:setState({ [captureStateKey] = { isLoading = true } })
-
-	task.defer(function()
-		if self.captureRequests[target] ~= request then
-			return
-		end
-		local success, result = pcall(getLuauHeapSnapshot, isClientView)
-		if self.captureRequests[target] ~= request then
-			return
-		end
-		self.captureRequests[target] = nil
-		if not success then
-			self:setState({
-				[captureStateKey] = {
-					isLoading = false,
-					error = `Could not capture the {target} snapshot: {tostring(result)}. Try again.`,
-				},
-			})
-			return
-		end
-
-		-- The list or target can change while the service request is pending
-		local newState: LuauHeapTypes.SessionState = table.clone(self:getState(isClientView))
-		newState.snapshots = table.clone(newState.snapshots)
-		table.insert(newState.snapshots, result)
-		newState.active = #newState.snapshots
-		self.dispatchSetLuauHeapState(isClientView, newState)
-		self:setState({ [captureStateKey] = { isLoading = false } })
-	end)
-end
-
 function MainViewLuauHeap:init()
 	self.onUtilTabHeightChanged = function(utilTabHeight)
 		self:setState({
@@ -366,19 +283,14 @@ function MainViewLuauHeap:init()
 	self.onServerButton = function()
 		self.props.dispatchSetLuauHeapProfileTarget(false)
 	end
-
+	
 	self.filterSnapshots = memoize(filterSnapshots)
 
 	self.onCreateSnapshot = function()
-		if FFlagLuauHeapProfilerFoundationUI then
-			self:captureSnapshot()
-			return
-		end
 		local isClientView, state = self:getActiveState()
 		local success, message = nil, nil
 		if isClientView then
-			success, message =
-				pcall(HeapProfilerService.ClientRequestDataAsync, HeapProfilerService, Players.LocalPlayer :: Player)
+			success, message = pcall(HeapProfilerService.ClientRequestDataAsync, HeapProfilerService, Players.LocalPlayer :: Player)
 		else
 			success, message = pcall(HeapProfilerService.ServerRequestDataAsync, HeapProfilerService)
 		end
@@ -407,14 +319,9 @@ function MainViewLuauHeap:init()
 
 		local newState: LuauHeapTypes.SessionState = table.clone(state)
 
-		if FFlagLuauHeapProfilerFoundationUI then
-			newState.snapshots = {}
-			newState.compare = 0
-		else
-			table.clear(newState.snapshots)
-		end
+		table.clear(newState.snapshots)
 		newState.active = 0
-
+		
 		self.dispatchSetLuauHeapState(isClientView, newState)
 	end
 
@@ -424,12 +331,6 @@ function MainViewLuauHeap:init()
 		searchTerm = nil,
 		utilTabHeight = 0,
 	}
-	if FFlagLuauHeapProfilerFoundationUI then
-		self.foundationRootRef = Roact.createRef()
-		self.captureRequests = {}
-		self.state.clientCapture = { isLoading = false }
-		self.state.serverCapture = { isLoading = false }
-	end
 
 	self.onSearchTermChanged = function(searchTerm: string?)
 		if searchTerm == nil or searchTerm == "" then
@@ -445,21 +346,6 @@ function MainViewLuauHeap:init()
 end
 
 function MainViewLuauHeap:didMount()
-	if FFlagLuauHeapProfilerFoundationUI then
-		local screenGui = self.foundationRootRef.current:FindFirstAncestorWhichIsA("ScreenGui")
-		if screenGui then
-			-- Foundation CanvasGroup fades require hierarchical stacking to be on
-			self.screenGui = screenGui
-			self.previousZIndexBehavior = screenGui.ZIndexBehavior
-			screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-			self:setState({ overlayGui = screenGui })
-		end
-
-		-- Search expands inside the toolbar without updating this component props
-		self.utilSizeConnection = self.utilRef.current:GetPropertyChangedSignal("Size"):Connect(function()
-			self.onUtilTabHeightChanged(self.utilRef.current.Size.Y.Offset)
-		end)
-	end
 	local utilSize = self.utilRef.current.Size
 	self:setState({
 		utilTabHeight = utilSize.Y.Offset,
@@ -467,15 +353,6 @@ function MainViewLuauHeap:didMount()
 end
 
 function MainViewLuauHeap:willUnmount()
-	if FFlagLuauHeapProfilerFoundationUI then
-		table.clear(self.captureRequests)
-		if self.screenGui then
-			self.screenGui.ZIndexBehavior = self.previousZIndexBehavior
-		end
-		if self.utilSizeConnection then
-			self.utilSizeConnection:Disconnect()
-		end
-	end
 end
 
 function MainViewLuauHeap:didUpdate()
@@ -488,58 +365,6 @@ function MainViewLuauHeap:didUpdate()
 end
 
 function MainViewLuauHeap:render()
-	if FFlagLuauHeapProfilerFoundationUI then
-		local isClientView, state = self:getActiveState()
-		local capture = if isClientView then self.state.clientCapture else self.state.serverCapture
-		return Roact.createElement(Foundation.OverlayProvider, {
-			-- The console renders above core blur, but a separate default overlay does not
-			gui = self.state.overlayGui,
-		}, {
-			OverlayStyle = if self.state.overlayGui
-				then Roact.createElement(Roact.Portal, { target = self.state.overlayGui }, {
-					Style = Roact.createElement("StyleLink", {
-						Name = "LuauHeapOverlayStyle",
-						StyleSheet = self.props.styleSheet,
-					}),
-				})
-				else nil,
-			Content = Roact.createElement(Foundation.View, {
-				Size = self.props.size,
-				ref = self.foundationRootRef,
-				tag = "col gap-small padding-small bg-surface-100",
-				LayoutOrder = 3,
-				testId = "--luau-heap-profiler",
-			}, {
-				UtilAndTab = Roact.createElement(UtilAndTab, {
-					windowWidth = self.props.size.X.Offset - self.props.tokens.Gap.Small * 2,
-					formFactor = self.props.formFactor,
-					tabList = self.props.tabList,
-					layoutOrder = 1,
-					isClientView = isClientView,
-					onClientButton = self.onClientButton,
-					onServerButton = self.onServerButton,
-					onSearchTermChanged = self.onSearchTermChanged,
-					searchTerm = self.state.searchTerm,
-					refForParent = self.utilRef,
-					onHeightChanged = self.onUtilTabHeightChanged,
-				}),
-				LuauHeapView = Roact.createElement(LuauHeapView, {
-					size = UDim2.fromScale(1, 0),
-					layoutOrder = 2,
-					data = self.filterSnapshots(state.snapshots, self.state.searchTerm, self.version),
-					activeSnapshot = state.active,
-					compareSnapshot = state.compare,
-					onCreateSnapshot = self.onCreateSnapshot,
-					onClearSnapshots = self.onClearSnapshots,
-					captureTarget = if capture.isLoading then (if isClientView then "Client" else "Server") else nil,
-					captureError = capture.error,
-					searchTerm = self.state.searchTerm,
-					tokens = self.props.tokens,
-				}),
-			}),
-		})
-	end
-
 	local size = self.props.size
 	local formFactor = self.props.formFactor
 	local tabList = self.props.tabList
@@ -616,48 +441,4 @@ local function mapDispatchToProps(dispatch)
 end
 
 -- TODO: CLI-163924 Remove LuauHeapData provider
-local ConnectedMainView = RoactRodux.UNSTABLE_connect2(mapStateToProps, mapDispatchToProps)(
-	if FFlagLuauHeapProfilerFoundationUI then MainViewLuauHeap else DataConsumer(MainViewLuauHeap, "LuauHeapData")
-)
-
-type ViewProps = {
-	size: UDim2,
-	formFactor: number?,
-	tabList: { [string]: { tab: string, layoutOrder: number, hasClientServer: boolean? } },
-}
-
-local function ThemedMainView(props: ViewProps)
-	local tokens = Foundation.Hooks.useTokens()
-	local styleSheet = Foundation.Hooks.useStyleSheet()
-	return Roact.createElement(ConnectedMainView, {
-		size = props.size,
-		formFactor = props.formFactor,
-		tabList = props.tabList,
-		tokens = tokens,
-		styleSheet = styleSheet,
-	})
-end
-
-local function FoundationMainView(props: ViewProps)
-	local focusNavigation, setFocusNavigation = React.useState(nil :: ReactFocusNavigation.FocusNavigationService?)
-	React.useEffect(function()
-		local service = ReactFocusNavigation.FocusNavigationService.new(ReactFocusNavigation.EngineInterface.CoreGui)
-		setFocusNavigation(service)
-		return function()
-			service:teardown()
-		end
-	end, {})
-	return Roact.createElement(Foundation.FoundationProvider, {
-		colorMode = Foundation.Enums.ColorMode.Dark,
-	}, {
-		FocusNavigation = Roact.createElement(ReactFocusNavigation.FocusNavigationContext.Provider, {
-			value = focusNavigation,
-		}, {
-			Registry = Roact.createElement(FocusNavigationUtils.FocusNavigableSurfaceRegistry.Provider, nil, {
-				View = Roact.createElement(ThemedMainView, props),
-			}),
-		}),
-	})
-end
-
-return if FFlagLuauHeapProfilerFoundationUI then FoundationMainView else ConnectedMainView
+return RoactRodux.UNSTABLE_connect2(mapStateToProps, mapDispatchToProps)(DataConsumer(MainViewLuauHeap, "LuauHeapData"))

@@ -16,8 +16,6 @@ local SystemInfoProtocol = if FFlagCoreScriptSentryReportDeviceContext
 
 local FFlagCoreScriptSentrySetUser = require(script.Parent.Parent.Flags.FFlagCoreScriptSentrySetUser)
 local FFlagCoreScriptSentryReportTags = require(script.Parent.Parent.Flags.FFlagCoreScriptSentryReportTags)
-local FFlagCoreScriptSentryReportCountryCode =
-	require(script.Parent.Parent.Flags.FFlagCoreScriptSentryReportCountryCode)
 
 export type Config = {
 	dsn: string,
@@ -73,18 +71,6 @@ local function getSentryUserId(appStorageService): string
 	return HttpService:GenerateGUID(false)
 end
 
--- "Unknown" matches the Universal App's country_code tag for a missing value, so
--- both Sentry projects can be filtered the same way.
-local function getCountryCode(appStorageService): string
-	local success, countryCode = pcall(function()
-		return appStorageService:GetItem("CountryCode")
-	end)
-	if success and countryCode ~= nil and countryCode ~= "" then
-		return countryCode
-	end
-	return "Unknown"
-end
-
 local TAG_ATTRIBUTES = {
 	client_platform = "Platform",
 	place_id = "PlaceId",
@@ -103,8 +89,8 @@ local function getTags(attributes): { [string]: string }
 	return tags
 end
 
--- Returns nil rather than erroring so a bad DSN can't break the CoreScript
--- error reporter.
+-- Returns nil rather than erroring so a bad DSN can't break Backtrace
+-- reporting, which runs alongside Sentry during the migration.
 local function createCoreScriptSentryReporter(config: Config)
 	local runService = config.runService or RunService
 	local appStorageService = config.appStorageService or AppStorageService
@@ -112,7 +98,7 @@ local function createCoreScriptSentryReporter(config: Config)
 
 	-- Sentry only forwards the attributes it has context mappings for, so copy
 	-- them into a custom metadata group (sent as its own Sentry context) to keep
-	-- fields like PlaceId and ServerVersion that triage relies on.
+	-- fields like PlaceId and ServerVersion that Backtrace triage relies on.
 	local function processErrorReport(report)
 		local processedReport = config.processErrorReportMethod(report)
 		processedReport:addCustomMetadata({
@@ -120,10 +106,6 @@ local function createCoreScriptSentryReporter(config: Config)
 		})
 		if FFlagCoreScriptSentryReportTags then
 			processedReport.tags = getTags(processedReport.attributes)
-		end
-		if FFlagCoreScriptSentryReportCountryCode then
-			processedReport.tags = processedReport.tags or {}
-			processedReport.tags.country_code = getCountryCode(appStorageService)
 		end
 		if FFlagCoreScriptSentryReportDeviceContext then
 			processedReport:addAttributes(getDeviceAttributes(runService))

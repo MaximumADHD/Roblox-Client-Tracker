@@ -3,7 +3,9 @@ local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 game:DefineFastInt("LuaVoiceChatAnalyticsPointsThrottle", 0)
 game:DefineFastFlag("LuaVoiceChatAnalyticsUsePointsV2", false)
 game:DefineFastFlag("LuaVoiceChatAnalyticsUseCounterV2", false)
+game:DefineFastFlag("LuaVoiceChatAnalyticsUseEventsV2", false)
 game:DefineFastFlag("LuaVoiceChatAnalyticsBanMessage", true)
+game:DefineFastFlag("LuaVoiceChatReconnectMissedSequence", false)
 
 type EventStreamFn = (AnalyticsService, string, string, string, { [string]: any }) -> ()
 type DiagFn = (AnalyticsService, string, number) -> ()
@@ -156,7 +158,9 @@ function Analytics:_report(context, name, extraName, args)
 
 		self._impl:ReportCounter(finalName, 1)
 	end
+	if game:GetFastFlag("LuaVoiceChatAnalyticsUseEventsV2") then
 		self._impl:SendEventDeferred("client", context, name, args)
+	end
 end
 
 function Analytics:reportVoiceChatJoinResult(success, result, level)
@@ -183,7 +187,9 @@ function Analytics:reportBanMessageEventV2(eventType: string, banReason: number,
 end
 
 function Analytics:reportReconnectDueToMissedSequence()
-	self._impl:ReportCounter("voiceChat-reconnectMissedSequence", 1)
+	if game:GetFastFlag("LuaVoiceChatReconnectMissedSequence") then
+		self._impl:ReportCounter("voiceChat-reconnectMissedSequence", 1)
+	end
 end
 
 function Analytics:reportOutOfOrderSequence()

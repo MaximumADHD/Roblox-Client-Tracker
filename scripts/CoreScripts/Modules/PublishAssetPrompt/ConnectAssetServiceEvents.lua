@@ -10,12 +10,8 @@ local AvatarCreationService = game:GetService("AvatarCreationService")
 local ExpAuthSvc = game:GetService("ExperienceAuthService")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local CorePackages = game:GetService("CorePackages")
-local SignalsExperimental = require(CorePackages.Packages.SignalsExperimental)
 
 local PublishAssetPrompt = script.Parent
-local FFlagUseSignalsForPublishAssetPrompt = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
-local createIECPublishPromptStore =
-	require(PublishAssetPrompt.Stores.GetIECPublishPromptStore.createIECPublishPromptStore)
 local OpenPublishAssetPrompt = require(PublishAssetPrompt.Thunks.OpenPublishAssetPrompt)
 local OpenPublishAvatarPrompt = require(PublishAssetPrompt.Thunks.OpenPublishAvatarPrompt)
 local OpenPublishAvatarAssetPrompt = require(PublishAssetPrompt.Thunks.OpenPublishAvatarAssetPrompt)
@@ -27,6 +23,9 @@ local SetPriceInRobux = require(PublishAssetPrompt.Actions.SetPriceInRobux)
 local OpenValidationErrorModal = require(PublishAssetPrompt.Actions.OpenValidationErrorModal)
 local Analytics = require(CorePackages.Workspace.Packages.PurchasePrompt).PublishAssetAnalytics
 
+local GetFFlagUploadMakeupSupport = require(PublishAssetPrompt.Flags.GetFFlagUploadMakeupSupport)
+local FFlagPublishAssetPromptItemDetailsTelemetry =
+	require(PublishAssetPrompt.Flags.FFlagPublishAssetPromptItemDetailsTelemetry)
 local EngineFeaturePromptImportAnimationClipFromVideoAsyncEnabled =
 	game:GetEngineFeature("PromptImportAnimationClipFromVideoAsyncEnabled")
 
@@ -66,16 +65,7 @@ local function setAnalyticsItemDetails(metadata)
 	end
 end
 
--- Remove with FFlagUseSignalsForPublishAssetPrompt.
-type LegacyStore = {
-	getState: (LegacyStore) -> { promptRequest: { promptInfo: { promptType: string?, guid: string? } } },
-	dispatch: (LegacyStore, any) -> (),
-}
-
-local function ConnectAssetServiceEvents(promptStore: createIECPublishPromptStore.Store | LegacyStore)
-	-- The rollout flag selects the implementation, but cannot narrow this union for Luau.
-	local signalsStore = promptStore :: createIECPublishPromptStore.Store
-	local store = promptStore :: LegacyStore -- Remove with FFlagUseSignalsForPublishAssetPrompt.
+local function ConnectAssetServiceEvents(store)
 	local connections = {}
 
 	-- Event that fires when the dev triggers the in-experience "Publish Asset" prompt.
@@ -90,49 +80,26 @@ local function ConnectAssetServiceEvents(promptStore: createIECPublishPromptStor
 				and scopes[1] == Enum.ExperienceAuthScope.CreatorAssetsCreate
 				and not isVideoToAnimationFlow
 			then
-				setAnalyticsItemDetails(metadata)
+				if FFlagPublishAssetPromptItemDetailsTelemetry then
+					setAnalyticsItemDetails(metadata)
+				end
 
 				-- We need to handle asset passed as either instance or as serialized string.
 				if metadata["instanceToPublish"] then
-					if FFlagUseSignalsForPublishAssetPrompt then
-						signalsStore.openPublishAssetPrompt(
-							metadata["instanceToPublish"],
-							metadata["assetType"],
-							guid,
-							scopes
-						)
-					else
-						store:dispatch(
-							OpenPublishAssetPrompt(metadata["instanceToPublish"], metadata["assetType"], guid, scopes)
-						)
-					end
+					store:dispatch(
+						OpenPublishAssetPrompt(metadata["instanceToPublish"], metadata["assetType"], guid, scopes)
+					)
 				elseif metadata["serializedInstance"] then
 					local instance = AssetService:DeserializeInstance(metadata["serializedInstance"])
-					if FFlagUseSignalsForPublishAssetPrompt then
-						signalsStore.openPublishAssetPrompt(instance, metadata["assetType"], guid, scopes)
-					else
-						store:dispatch(OpenPublishAssetPrompt(instance, metadata["assetType"], guid, scopes))
-					end
+					store:dispatch(OpenPublishAssetPrompt(instance, metadata["assetType"], guid, scopes))
 				elseif metadata["outfitToPublish"] then
-					if FFlagUseSignalsForPublishAssetPrompt then
-						signalsStore.openPublishAvatarPrompt(guid, scopes)
-					else
-						store:dispatch(OpenPublishAvatarPrompt(guid, scopes))
-					end
-				elseif metadata["makeupLookToPublish"] then
+					store:dispatch(OpenPublishAvatarPrompt(guid, scopes))
+				elseif GetFFlagUploadMakeupSupport() and metadata["makeupLookToPublish"] then
 					local makeupEntries = metadata["makeupEntries"]
-					if FFlagUseSignalsForPublishAssetPrompt then
-						signalsStore.openPublishMakeupLookPrompt(guid, scopes, makeupEntries)
-					else
-						store:dispatch(OpenPublishMakeupLookPrompt(guid, scopes, makeupEntries))
-					end
+					store:dispatch(OpenPublishMakeupLookPrompt(guid, scopes, makeupEntries))
 				elseif metadata["accessoryToPublish"] then
 					local accessoryType = metadata["accessoryType"]
-					if FFlagUseSignalsForPublishAssetPrompt then
-						signalsStore.openPublishAvatarAssetPrompt(accessoryType, guid, scopes)
-					else
-						store:dispatch(OpenPublishAvatarAssetPrompt(accessoryType, guid, scopes))
-					end
+					store:dispatch(OpenPublishAvatarAssetPrompt(accessoryType, guid, scopes))
 				end
 			end
 		end)
@@ -142,11 +109,7 @@ local function ConnectAssetServiceEvents(promptStore: createIECPublishPromptStor
 	table.insert(
 		connections,
 		AssetService.OpenPublishResultModal:Connect(function(statusCode)
-			if FFlagUseSignalsForPublishAssetPrompt then
-				signalsStore.openResultModal(statusCode)
-			else
-				store:dispatch(OpenResultModal(statusCode))
-			end
+			store:dispatch(OpenResultModal(statusCode))
 		end)
 	)
 	local function checkNewEventsExist()
@@ -158,55 +121,35 @@ local function ConnectAssetServiceEvents(promptStore: createIECPublishPromptStor
 		table.insert(
 			connections,
 			AvatarCreationService.UgcValidationSuccess:Connect(function(guid, serializedModel, priceFromToken)
-				local isAccessoryOrMakeupPrompt
-				local isMatchingGuid
-				if FFlagUseSignalsForPublishAssetPrompt then
-					local promptType = signalsStore.getPromptType(--[[scope =]] false)
-					isAccessoryOrMakeupPrompt = promptType == "PublishAvatarAsset" or promptType == "PublishMakeupLook"
-					isMatchingGuid = signalsStore.getGuid(--[[scope =]] false) == guid
-				else
-					local state = store:getState()
-					isAccessoryOrMakeupPrompt = state
-						and (
-							state.promptRequest.promptInfo.promptType == "PublishAvatarAsset"
-							or state.promptRequest.promptInfo.promptType == "PublishMakeupLook"
+				local state = store:getState()
+				if
+					state
+					and (
+						state.promptRequest.promptInfo.promptType == "PublishAvatarAsset"
+						or (
+							GetFFlagUploadMakeupSupport()
+							and state.promptRequest.promptInfo.promptType == "PublishMakeupLook"
 						)
-					isMatchingGuid = state and state.promptRequest.promptInfo.guid == guid
-				end
-				if isAccessoryOrMakeupPrompt then
+					)
+				then
 					local avatarAssetInstance = AvatarCreationService:DeserializeAvatarModel(serializedModel)
-					if FFlagUseSignalsForPublishAssetPrompt then
-						SignalsExperimental.batch(function()
-							signalsStore.setAccessoryInstance(avatarAssetInstance)
-							if priceFromToken then
-								signalsStore.setPriceInRobux(priceFromToken)
-							end
-						end)
-					else
-						store:dispatch(SetAccessoryInstance(avatarAssetInstance))
-						if priceFromToken then
-							store:dispatch(SetPriceInRobux(priceFromToken))
-						end
+					store:dispatch(SetAccessoryInstance(avatarAssetInstance))
+
+					if priceFromToken then
+						store:dispatch(SetPriceInRobux(priceFromToken))
 					end
 
 					return
 				end
 
 				-- check that guid matches for the prompt to update humanoid model
-				if isMatchingGuid then
+				if state and state.promptRequest.promptInfo.guid == guid then
 					local deserializedModel = AvatarCreationService:DeserializeAvatarModel(serializedModel)
 
 					updateModelAttachmentsWithWrapDeformers(deserializedModel)
 
-					if FFlagUseSignalsForPublishAssetPrompt then
-						SignalsExperimental.batch(function()
-							signalsStore.setHumanoidModel(deserializedModel)
-							signalsStore.setPriceInRobux(priceFromToken)
-						end)
-					else
-						store:dispatch(SetHumanoidModel(deserializedModel))
-						store:dispatch(SetPriceInRobux(priceFromToken))
-					end
+					store:dispatch(SetHumanoidModel(deserializedModel))
+					store:dispatch(SetPriceInRobux(priceFromToken))
 				end
 			end)
 		)
@@ -217,20 +160,10 @@ local function ConnectAssetServiceEvents(promptStore: createIECPublishPromptStor
 		table.insert(
 			connections,
 			AvatarCreationService.UgcValidationFailure:Connect(function(guid, errorMessage)
-				local isMatchingGuid
-				if FFlagUseSignalsForPublishAssetPrompt then
-					isMatchingGuid = signalsStore.getGuid(--[[scope =]] false) == guid
-				else
-					local state = store:getState()
-					isMatchingGuid = state and state.promptRequest.promptInfo.guid == guid
-				end
+				local state = store:getState()
 				-- check that guid matches for the prompt to show related error message
-				if isMatchingGuid then
-					if FFlagUseSignalsForPublishAssetPrompt then
-						signalsStore.openValidationErrorModal(errorMessage)
-					else
-						store:dispatch(OpenValidationErrorModal(errorMessage))
-					end
+				if state and state.promptRequest.promptInfo.guid == guid then
+					store:dispatch(OpenValidationErrorModal(errorMessage))
 				end
 			end)
 		)

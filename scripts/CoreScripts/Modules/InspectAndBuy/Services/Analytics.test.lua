@@ -12,10 +12,6 @@ local UnifiedLoggingSurface =
 	require(CorePackages.Workspace.Packages.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local FFlagAXUnifiedEventStrictPayloads =
 	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXUnifiedEventStrictPayloads
-local FFlagAXUnifiedEventJourneySession =
-	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXUnifiedEventJourneySession
-
-local expectedJourneySessionId = if FFlagAXUnifiedEventJourneySession then expect.any("string") else nil
 
 local Analytics = require(script.Parent.Analytics)
 
@@ -44,7 +40,6 @@ describe("Analytics unified purchase events", function()
 				itemType = UnifiedEventLogEnums.MarketplaceUnifiedItemType.ASSET,
 				assetType = 8,
 				organicItemPrice = 50,
-				journeySessionId = expectedJourneySessionId,
 			})
 		end)
 
@@ -62,7 +57,6 @@ describe("Analytics unified purchase events", function()
 				itemType = UnifiedEventLogEnums.MarketplaceUnifiedItemType.BUNDLE,
 				bundleType = 1,
 				organicItemPrice = 0,
-				journeySessionId = expectedJourneySessionId,
 			})
 		end)
 
@@ -99,32 +93,6 @@ describe("Analytics unified purchase events", function()
 			expect(fields.itemType).toBe("Asset")
 			expect(fields.itemId).toBe(123)
 			expect(fields.assetType).toBe("8")
-		end)
-	end
-end)
-
-describe("Analytics journey session", function()
-	if FFlagAXUnifiedEventJourneySession then
-		it("SHOULD stamp the shared journey session id on unified events", function()
-			local analytics = Analytics.new("1", "ctx")
-			local sendTelemetryEvent = jest.fn()
-			analytics.eventStream = { sendTelemetryEvent = sendTelemetryEvent }
-
-			analytics.reportPurchaseAttemptUnifiedEvent("Asset", 123, { itemSubType = "8", price = 50 })
-
-			local fields = getUnifiedEventFields(sendTelemetryEvent) :: { [string]: any }
-			expect(fields.journeySessionId).toBe(AvatarExperienceAnalytics.Lib.JourneySession.get())
-		end)
-	else
-		it("SHOULD NOT stamp a journey session id", function()
-			local analytics = Analytics.new("1", "ctx")
-			local sendTelemetryEvent = jest.fn()
-			analytics.eventStream = { sendTelemetryEvent = sendTelemetryEvent }
-
-			analytics.reportPurchaseAttemptUnifiedEvent("Asset", 123, { itemSubType = "8", price = 50 })
-
-			local fields = getUnifiedEventFields(sendTelemetryEvent) :: { [string]: any }
-			expect(fields.journeySessionId).toBeNil()
 		end)
 	end
 end)

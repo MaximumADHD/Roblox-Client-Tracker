@@ -36,6 +36,7 @@ local TopStatConnector = require(Connection.TopStatConnector)
 local LayoutValues = require(Connection.LayoutValues)
 local WithLayoutValues = LayoutValues.WithLayoutValues
 
+local FFlagAddNewPlayerListFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListFocusNav
 local FFlagPlayerListFixPlatformLeaderboardSizing = PlayerListPackage.Flags.FFlagPlayerListFixPlatformLeaderboardSizing
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListPackage.Flags.FFlagPlayerListTwoTabsOnLegacy
 local FFlagPlayerListRemoveTopStat = require(PlayerList.Flags.FFlagPlayerListRemoveTopStat)
@@ -113,7 +114,7 @@ function PlayerListApp:render()
 		return Roact.createFragment({
 			Roact.createElement(ContextActionsBinder),
 			-- TODO: Remove when playerIconInfo and playerRelationship data gets moved to leaderboard store (APPEXP-2963)
-			Roact.createElement(EventConnections),
+			if FFlagAddNewPlayerListFocusNav then Roact.createElement(EventConnections) else nil,
 		})
 	end
 	return WithLayoutValues(function(layoutValues)
@@ -205,7 +206,7 @@ function PlayerListApp:render()
 		childElements["PlayerScrollList"] = Roact.createElement(PlayerListDisplayContainer, {
 			screenSizeY = self.props.screenSizeY,
 			entrySize = entrySize,
-			isVisible = self.state.visible,
+			isVisible = if FFlagAddNewPlayerListFocusNav then self.state.visible else nil,
 		})
 		childElements["EventConnections"] = Roact.createElement(EventConnections)
 		childElements["ContextActionsBindings"] = Roact.createElement(ContextActionsBinder)

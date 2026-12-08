@@ -3,7 +3,6 @@
 local CorePackages = game:GetService("CorePackages")
 
 local Roact = require(CorePackages.Packages.Roact)
-local Foundation = require(CorePackages.Packages.Foundation)
 
 local Components = script.Parent.Parent.Parent.Components
 local CellLabel = require(Components.CellLabel)
@@ -11,9 +10,6 @@ local BannerButton = require(Components.BannerButton)
 local Tooltip = require(Components.Tooltip)
 
 local LuauHeapTypes = require(script.Parent.LuauHeapTypes)
-local FoundationHeapRow = require(script.Parent.FoundationHeapRow)
-local formatHeapComparisonValue = require(script.Parent.formatHeapComparisonValue)
-local FFlagLuauHeapProfilerFoundationUI = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 
 local Constants = require(script.Parent.Parent.Parent.Constants)
 local LINE_WIDTH = Constants.GeneralFormatting.LineWidth
@@ -58,52 +54,6 @@ function LuauHeapViewEntry:init()
 		showTooltip = false,
 		tooltipPos = UDim2.fromOffset(0, 0),
 	}
-	if FFlagLuauHeapProfilerFoundationUI then
-		self.state.nameSize = Vector2.zero
-		self.state.nameTruncated = false
-
-		self.updateNameFits = function()
-			local label = self.nameLabel
-			-- A newly mounted tooltip label has no layout yet; wait for its measured cell bounds.
-			if
-				not label
-				or self.state.nameSize.X <= 0
-				or math.abs(label.AbsoluteSize.X - self.state.nameSize.X) > 1
-			then
-				return
-			end
-			local truncated = not label.TextFits
-			if truncated ~= self.state.nameTruncated then
-				self:setState({ nameTruncated = truncated })
-			end
-		end
-
-		self.onNameSizeChanged = function(instance: GuiObject)
-			if instance.AbsoluteSize ~= self.state.nameSize then
-				self:setState({ nameSize = instance.AbsoluteSize })
-			end
-		end
-
-		self.onNameRefChanged = function(instance: GuiObject?)
-			if self.nameFitsConnection then
-				self.nameFitsConnection:Disconnect()
-				self.nameFitsConnection = nil
-			end
-
-			self.nameLabel = instance
-
-			if instance then
-				local label = instance :: TextLabel
-				self.nameFitsConnection = label.Changed:Connect(function(property: string)
-					if property == "TextFits" or property == "AbsoluteSize" or property == "TextBounds" then
-						self.updateNameFits()
-					end
-				end)
-
-				self.updateNameFits()
-			end
-		end
-	end
 
 	self.onButtonPress = function()
 		self:setState(function(oldState)
@@ -137,18 +87,6 @@ function LuauHeapViewEntry:init()
 		self:setState({
 			showTooltip = false,
 		})
-	end
-end
-
-function LuauHeapViewEntry:willUnmount()
-	if self.nameFitsConnection then
-		self.nameFitsConnection:Disconnect()
-	end
-end
-
-function LuauHeapViewEntry:didUpdate()
-	if FFlagLuauHeapProfilerFoundationUI then
-		self.updateNameFits()
 	end
 end
 
@@ -213,7 +151,6 @@ function LuauHeapViewEntry:renderChildren(
 		lastKey += 1
 
 		children[lastKey] = Roact.createElement(LuauHeapViewEntry, {
-			tokens = self.props.tokens,
 			layoutOrder = (totalSize - data.TotalSize), -- Sort by reverse size
 			depth = childDepth,
 			data = data,
@@ -226,7 +163,6 @@ function LuauHeapViewEntry:renderChildren(
 		lastKey += 1
 
 		children[lastKey] = Roact.createElement(LuauHeapViewEntry, {
-			tokens = self.props.tokens,
 			layoutOrder = totalSize, -- Sort by reverse size
 			depth = childDepth,
 			data = {
@@ -273,7 +209,6 @@ function LuauHeapViewEntry:renderChildren(
 			lastKey += 1
 
 			children[lastKey] = Roact.createElement(LuauHeapViewEntry, {
-				tokens = self.props.tokens,
 				layoutOrder = totalSize, -- Sort by reverse size
 				depth = childDepth,
 				data = data,
@@ -301,51 +236,6 @@ function LuauHeapViewEntry:renderValues(values)
 end
 
 function LuauHeapViewEntry:render()
-	if FFlagLuauHeapProfilerFoundationUI then
-		local props = self.props
-		local data = props.data :: LuauHeapTypes.HeapReportGraphEntry
-		local compare = props.compare :: LuauHeapTypes.HeapReportGraphEntry?
-		local tokens = props.tokens
-
-		local name = if data.Name and data.Name ~= ""
-			then data.Name
-			else if props.depth == 0 then "<root>" else "<anonymous>"
-
-		local source = if data.Source and data.Source ~= "" then data.Source else name
-
-		local isExpandable = #data.Children > 0
-			or (compare ~= nil and #compare.Children > 0)
-			or props.customButtonPress ~= nil
-
-		return Roact.createElement(Foundation.View, {
-			tag = "col size-full-0 auto-y",
-			Size = props.size,
-			LayoutOrder = props.layoutOrder,
-		}, {
-			Row = Roact.createElement(FoundationHeapRow, {
-				tokens = tokens,
-				name = name,
-				values = {
-					formatHeapComparisonValue(data.TotalSize, if compare then compare.TotalSize else nil, tokens),
-					formatHeapComparisonValue(data.Size, if compare then compare.Size else nil, tokens),
-				},
-				depth = props.depth,
-				reserveChevron = true,
-				isExpandable = isExpandable,
-				isExpanded = self.state.expanded,
-				onActivated = if isExpandable then props.customButtonPress or self.onButtonPress else nil,
-				layoutOrder = -1,
-				tooltipText = if source ~= name or self.state.nameTruncated then source else nil,
-				nameSize = self.state.nameSize,
-				onNameSizeChanged = self.onNameSizeChanged,
-				nameRef = self.onNameRefChanged,
-			}),
-			Children = Roact.createFragment(
-				self:renderChildren(data.Children, if compare then compare.Children else nil)
-			),
-		})
-	end
-
 	local props = self.props
 
 	local size = props.size or UDim2.new(1, 0, 0, ENTRY_HEIGHT)

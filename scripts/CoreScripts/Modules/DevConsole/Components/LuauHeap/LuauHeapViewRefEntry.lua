@@ -3,15 +3,12 @@
 local CorePackages = game:GetService("CorePackages")
 
 local Roact = require(CorePackages.Packages.Roact)
-local Foundation = require(CorePackages.Packages.Foundation)
 
 local Components = script.Parent.Parent.Parent.Components
 local CellLabel = require(Components.CellLabel)
 local BannerButton = require(Components.BannerButton)
 
 local LuauHeapTypes = require(script.Parent.LuauHeapTypes)
-local FoundationHeapRow = require(script.Parent.FoundationHeapRow)
-local FFlagLuauHeapProfilerFoundationUI = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 
 local Constants = require(script.Parent.Parent.Parent.Constants)
 local LINE_WIDTH = Constants.GeneralFormatting.LineWidth
@@ -86,7 +83,6 @@ function LuauHeapViewRefEntry:renderChildren(paths: { LuauHeapTypes.UniqueRefEnt
 	if self.state.expanded and paths and #paths then
 		for key, data in ipairs(paths) do
 			children[key] = Roact.createElement(LuauHeapViewPathEntry, {
-				tokens = self.props.tokens,
 				layoutOrder = key,
 				depth = 1,
 				name = `Path #{key}`,
@@ -99,27 +95,6 @@ function LuauHeapViewRefEntry:renderChildren(paths: { LuauHeapTypes.UniqueRefEnt
 end
 
 function LuauHeapViewRefEntry:render()
-	if FFlagLuauHeapProfilerFoundationUI then
-		local data = self.props.data :: LuauHeapTypes.UniqueRefEntry
-		local isExpandable = data.Paths ~= nil and #data.Paths > 0
-		return Roact.createElement(Foundation.View, {
-			tag = "col size-full-0 auto-y",
-			Size = self.props.size,
-			LayoutOrder = self.props.layoutOrder,
-		}, {
-			Row = Roact.createElement(FoundationHeapRow, {
-				tokens = self.props.tokens,
-				name = data.Name,
-				values = { `{data.Count}`, `{data.Instances}` },
-				reserveChevron = true,
-				isExpandable = isExpandable,
-				isExpanded = self.state.expanded,
-				onActivated = if isExpandable then self.onButtonPress else nil,
-				layoutOrder = -1,
-			}),
-			Children = Roact.createFragment(self:renderChildren(data.Paths)),
-		})
-	end
 	local props = self.props
 
 	local size = props.size or UDim2.new(1, 0, 0, REF_ENTRY_HEIGHT)

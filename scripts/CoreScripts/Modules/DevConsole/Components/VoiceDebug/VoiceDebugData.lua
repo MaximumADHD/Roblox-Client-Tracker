@@ -34,7 +34,6 @@ export type StatsData = {
 	outgoingBitrateKbps: number?,
 	outgoingCodec: string?,
 	incomingLossPercent: number?,
-	outgoingLossPercent: number?,
 	[string]: any,
 }
 
@@ -80,7 +79,6 @@ export type RemoteOperationsData = {
 	sent: { RemoteOperationEntry }?,
 	received: { RemoteOperationEntry }?,
 	operations: { RemoteOperationEntry }?,
-	nativeNowSeconds: number?,
 	sentCaptureEnabled: boolean?,
 	receivedCaptureEnabled: boolean?,
 	opQueueCaptureEnabled: boolean?,
@@ -119,12 +117,6 @@ local SOURCE_PARTY = VoiceDebugSource.Party
 
 local PARTY_ACTIVITY_POLL_INTERVAL_SECONDS = 1
 local PARTY_STATS_POLL_INTERVAL_SECONDS = 30
--- Several default native stats intervals (30s); longer than that without a sample is a new session.
-local IN_EXPERIENCE_SESSION_GAP_SECONDS = 180
-
-local BITS_PER_BYTE = 8
-local BITS_PER_KILOBIT = 1000
-local MS_PER_SECOND = 1000
 
 local getFFlagVoiceDebugConsoleV2 = require(script.Parent.GetFFlagVoiceDebugConsoleV2)
 
@@ -151,22 +143,7 @@ local function computeBitrateKbps(currentBytes: number?, prevBytes: number?, dtS
 	if currentBytes < prevBytes then
 		return nil
 	end
-	return (currentBytes - prevBytes) * BITS_PER_BYTE / dtSeconds / BITS_PER_KILOBIT
-end
-
--- lastVoiceChatStats()'s incomingBytes/outgoingBytes are already a per-reporting-interval delta
--- (see getLastVoiceRtcStatsIntervalSummary()/IntervalDifferenceFrom natively, which diffs against
--- the previous cumulative snapshot before this ever reaches Lua) -- not a cumulative session
--- total like the per-subscription incomingBytes computeBitrateKbps diffs above. Re-diffing an
--- already-diffed value here compared two unrelated intervals and went nil (empty) whenever the
--- more recent interval happened to carry fewer bytes than the one before it -- a frequent,
--- expected case (e.g. a brief lull in speech), not a rare edge case. Bitrate is just
--- bytes-this-interval / seconds-this-interval; no previous-sample subtraction needed.
-local function computeIntervalBitrateKbps(intervalBytes: number?, dtSeconds: number?): number?
-	if type(intervalBytes) ~= "number" or type(dtSeconds) ~= "number" or dtSeconds <= 0 then
-		return nil
-	end
-	return intervalBytes * BITS_PER_BYTE / dtSeconds / BITS_PER_KILOBIT
+	return (currentBytes - prevBytes) * 8 / dtSeconds / 1000
 end
 
 export type SubscriptionBytesEntry = {
@@ -198,24 +175,6 @@ local function computeSubscriptionBitrates(
 	end
 end
 
--- lastVoiceChatStats()'s native incomingStreams counts negotiated WebRTC receivers, which persist
--- for the life of a subscription regardless of audibility culling (culling is a data-channel
--- on/off signal, not an SDP renegotiation) -- so it doesn't reflect who's actually sending audio
--- right now. It's also only refreshed once per VoiceRtcStatsCollectionIntervalMs (30s default),
--- while subscriptions are read live -- so right after a subscription count changes, this can lag
--- the Subscriptions panel by up to that interval. Deriving the count from the same live
--- per-subscription bitrate deltas computeSubscriptionBitrates() already computes gives a number
--- that's both live and reflects actual current audio flow.
-local function countActiveIncomingStreams(subscriptions: { SubscriptionData }): number
-	local count = 0
-	for _, subscription in subscriptions do
-		if type(subscription.incomingBitrateKbps) == "number" and subscription.incomingBitrateKbps > 0 then
-			count += 1
-		end
-	end
-	return count
-end
-
 local function computeLossPercent(packets: number?, packetsLost: number?): number?
 	if type(packets) ~= "number" or type(packetsLost) ~= "number" then
 		return nil
@@ -227,18 +186,37 @@ local function computeLossPercent(packets: number?, packetsLost: number?): numbe
 	return packetsLost / total * 100
 end
 
-local function computeOutgoingLossPercent(packetsSent: number?, packetsLost: number?): number?
-	if type(packetsSent) ~= "number" or type(packetsLost) ~= "number" or packetsSent <= 0 then
+-- packets/packetsLost from lastVoiceChatStats() are cumulative session totals (same as the
+-- incomingBytes/outgoingBytes computeBitrateKbps diffs above), so computeLossPercent needs a delta
+-- since the previous sample, not the raw totals -- otherwise a short loss burst early in a call
+-- permanently inflates the session-average loss percent for everything after it.
+local function deltaSince(current: number?, prev: number?): number?
+	if type(current) ~= "number" or type(prev) ~= "number" or current < prev then
 		return nil
 	end
-	return math.min(packetsLost / packetsSent * 100, 100)
+	return current - prev
 end
 
-local function computeIntervalJitterBufferDelayMs(intervalDelaySeconds: number?, intervalEmittedCount: number?): number?
-	if type(intervalDelaySeconds) ~= "number" or type(intervalEmittedCount) ~= "number" or intervalEmittedCount <= 0 then
+local function computeJitterBufferDelayMs(
+	totalDelaySeconds: number?,
+	prevDelaySeconds: number?,
+	totalEmittedCount: number?,
+	prevEmittedCount: number?
+): number?
+	if
+		type(totalDelaySeconds) ~= "number"
+		or type(prevDelaySeconds) ~= "number"
+		or type(totalEmittedCount) ~= "number"
+		or type(prevEmittedCount) ~= "number"
+	then
 		return nil
 	end
-	return intervalDelaySeconds * MS_PER_SECOND / intervalEmittedCount
+	local deltaCount = totalEmittedCount - prevEmittedCount
+	local deltaDelaySeconds = totalDelaySeconds - prevDelaySeconds
+	if deltaCount <= 0 or deltaDelaySeconds < 0 then
+		return nil
+	end
+	return deltaDelaySeconds * 1000 / deltaCount
 end
 
 local function nativeSecondsToWallClockSeconds(timestampSeconds: number, nativeNowSeconds: number, wallClockNow: number): number
@@ -272,7 +250,6 @@ local function decorateRemoteOperationsPayload(rawRemoteOperations: any): any
 		sent = decorateOperationEntries(rawRemoteOperations.sent or {}, nativeNowSeconds, wallClockNow),
 		received = decorateOperationEntries(rawRemoteOperations.received or {}, nativeNowSeconds, wallClockNow),
 		operations = decorateOperationEntries(rawRemoteOperations.operations or {}, nativeNowSeconds, wallClockNow),
-		nativeNowSeconds = rawRemoteOperations.nativeNowSeconds,
 		sentCaptureEnabled = rawRemoteOperations.sentCaptureEnabled == true,
 		receivedCaptureEnabled = rawRemoteOperations.receivedCaptureEnabled == true,
 		opQueueCaptureEnabled = rawRemoteOperations.opQueueCaptureEnabled == true,
@@ -281,18 +258,11 @@ end
 
 local VoiceDebugData = {}
 VoiceDebugData.__index = VoiceDebugData
-VoiceDebugData.PARTY_STATS_POLL_INTERVAL_SECONDS = PARTY_STATS_POLL_INTERVAL_SECONDS
 
 function VoiceDebugData.new()
 	local self = {}
 	setmetatable(self, VoiceDebugData)
 
-	-- Signal.lua has no exported class type, so its inferred return type (an exact
-	-- `{_listeners: {}}` record) doesn't structurally match the `{Fire: ...}` shape :Fire()/
-	-- :Connect() calls need -- ascribed `any` here rather than typing Signal.lua itself, which
-	-- many other DevConsole panels also consume untyped without hitting this (VoiceDebugData is
-	-- the only one that stores a Signal instance alongside other fields in one exact self-type
-	-- with methods that chain through self, which is what actually surfaces the mismatch).
 	self._statsUpdated = Signal.new() :: any
 	self._statsData = {} :: StatsData
 	self._series = {} :: SeriesMap
@@ -302,14 +272,6 @@ function VoiceDebugData.new()
 	self._prevSubscriptionBytesBySsrc = {} :: { [number]: SubscriptionBytesEntry }
 	self._isRunning = false
 
-	-- Set only once :start() actually connects (native VoiceChatStatsCollected); declared here
-	-- (rather than left for :start() to introduce) so :stop()'s `= nil` has a stable optional
-	-- type from construction instead of being inferred non-optional from :start()'s first write.
-	self._statsListenerConnection = nil :: any
-
-	-- Voice source toggle state -- both pipelines' own stores,
-	-- independent of which one is currently selected. See :getCurrentData()/:getSeries()/
-	-- :getConnectivity()/:setSource() below.
 	self._source = SOURCE_IN_EXPERIENCE
 	self._partyStatsData = {} :: StatsData
 	self._partySeries = {} :: SeriesMap
@@ -319,9 +281,25 @@ function VoiceDebugData.new()
 	self._isPartyActive = false
 	self._partyPollTask = nil :: thread?
 	self._partyPollGeneration = 0 :: number
+	self._prevPartyJitterBufferDelaySeconds = nil :: number?
+	self._prevPartyJitterBufferEmittedCount = nil :: number?
+	self._prevPartyIncomingBytes = nil :: number?
+	self._prevPartyOutgoingBytes = nil :: number?
+
 	self._prevPartySubscriptionBytesBySsrc = {} :: { [number]: SubscriptionBytesEntry }
 
+	-- Remaining prev-sample fields (in-experience bitrate/loss/jitter-buffer derivation in
+	-- :start()) are otherwise only ever first assigned outside .new() -- declared here with
+	-- their real optional types so both :stop()'s `= nil` resets and external callers (e.g.
+	-- VoiceDebugData.spec.lua) see a stable shape, not one inferred solely from whichever of
+	-- those call sites happens to run first.
 	self._prevBytesClock = nil :: number?
+	self._prevIncomingBytes = nil :: number?
+	self._prevOutgoingBytes = nil :: number?
+	self._prevIncomingPackets = nil :: number?
+	self._prevIncomingPacketsLost = nil :: number?
+	self._prevJitterBufferDelaySeconds = nil :: number?
+	self._prevJitterBufferEmittedCount = nil :: number?
 
 	return self
 end
@@ -475,36 +453,36 @@ function VoiceDebugData:start()
 					self._remoteOperationsData = {} :: any
 				end
 				local clockNow = os.clock()
-				local prevBytesClock: number? = self._prevBytesClock
-				if prevBytesClock and (clockNow - prevBytesClock) > IN_EXPERIENCE_SESSION_GAP_SECONDS then
-					-- Voice dropped or was rejoined in between: don't plot or diff across the gap.
-					self._series = {} :: SeriesMap
-					self._prevSubscriptionBytesBySsrc = {}
-					prevBytesClock = nil
-				end
-				local dt = if prevBytesClock then clockNow - prevBytesClock else nil
-				self._statsData.incomingBitrateKbps = computeIntervalBitrateKbps(self._statsData.incomingBytes, dt)
-				self._statsData.outgoingBitrateKbps = computeIntervalBitrateKbps(self._statsData.outgoingBytes, dt)
+				local dt = self._prevBytesClock and (clockNow - self._prevBytesClock) or nil
+				self._statsData.incomingBitrateKbps =
+					computeBitrateKbps(self._statsData.incomingBytes, self._prevIncomingBytes, dt)
+				self._statsData.outgoingBitrateKbps =
+					computeBitrateKbps(self._statsData.outgoingBytes, self._prevOutgoingBytes, dt)
+				self._prevIncomingBytes = self._statsData.incomingBytes
+				self._prevOutgoingBytes = self._statsData.outgoingBytes
 				self._prevBytesClock = clockNow
 
 				self._statsData.outgoingCodec = parseCodecFromSdp(self._connectivityData.sdpPublishOffer)
 
-				self._statsData.incomingLossPercent =
-					computeLossPercent(self._statsData.incomingPackets, self._statsData.incomingPacketsLost)
-				self._statsData.outgoingLossPercent =
-					computeOutgoingLossPercent(self._statsData.outgoingPackets, self._statsData.outgoingPacketsLost)
-
-				self._statsData.jitterBufferDelayMs = computeIntervalJitterBufferDelayMs(
-					self._statsData.jitterBufferDelayMs,
-					self._statsData.jitterBufferEmittedCount
+				self._statsData.incomingLossPercent = computeLossPercent(
+					deltaSince(self._statsData.incomingPackets, self._prevIncomingPackets),
+					deltaSince(self._statsData.incomingPacketsLost, self._prevIncomingPacketsLost)
 				)
+				self._prevIncomingPackets = self._statsData.incomingPackets
+				self._prevIncomingPacketsLost = self._statsData.incomingPacketsLost
+
+				local rawDelaySeconds = self._statsData.jitterBufferDelayMs
+				local rawEmittedCount = self._statsData.jitterBufferEmittedCount
+				self._statsData.jitterBufferDelayMs = computeJitterBufferDelayMs(
+					rawDelaySeconds,
+					self._prevJitterBufferDelaySeconds,
+					rawEmittedCount,
+					self._prevJitterBufferEmittedCount
+				)
+				self._prevJitterBufferDelaySeconds = rawDelaySeconds
+				self._prevJitterBufferEmittedCount = rawEmittedCount
 
 				computeSubscriptionBitrates(self._subscriptionsData.subscriptions or {}, self._prevSubscriptionBytesBySsrc, dt)
-				-- Without a previous sample every subscription bitrate is nil, which would count as zero
-				-- active streams rather than unknown.
-				if dt then
-					self._statsData.incomingStreams = countActiveIncomingStreams(self._subscriptionsData.subscriptions or {})
-				end
 			end
 
 			for key, value in self._statsData do
@@ -527,10 +505,16 @@ function VoiceDebugData:start()
 end
 
 function VoiceDebugData:_correctPartyJitterBufferDelay()
-	self._partyStatsData.jitterBufferDelayMs = computeIntervalJitterBufferDelayMs(
-		self._partyStatsData.jitterBufferDelayMs,
-		self._partyStatsData.jitterBufferEmittedCount
+	local rawDelaySeconds = self._partyStatsData.jitterBufferDelayMs
+	local rawEmittedCount = self._partyStatsData.jitterBufferEmittedCount
+	self._partyStatsData.jitterBufferDelayMs = computeJitterBufferDelayMs(
+		rawDelaySeconds,
+		self._prevPartyJitterBufferDelaySeconds,
+		rawEmittedCount,
+		self._prevPartyJitterBufferEmittedCount
 	)
+	self._prevPartyJitterBufferDelaySeconds = rawDelaySeconds
+	self._prevPartyJitterBufferEmittedCount = rawEmittedCount
 end
 
 function VoiceDebugData:_correctPartyAggregateStats(dt: number?)
@@ -538,31 +522,21 @@ function VoiceDebugData:_correctPartyAggregateStats(dt: number?)
 		return
 	end
 
-	self._partyStatsData.incomingBitrateKbps = computeIntervalBitrateKbps(self._partyStatsData.incomingBytes, dt)
-	self._partyStatsData.outgoingBitrateKbps = computeIntervalBitrateKbps(self._partyStatsData.outgoingBytes, dt)
+	self._partyStatsData.incomingBitrateKbps =
+		computeBitrateKbps(self._partyStatsData.incomingBytes, self._prevPartyIncomingBytes, dt)
+	self._partyStatsData.outgoingBitrateKbps =
+		computeBitrateKbps(self._partyStatsData.outgoingBytes, self._prevPartyOutgoingBytes, dt)
+	self._prevPartyIncomingBytes = self._partyStatsData.incomingBytes
+	self._prevPartyOutgoingBytes = self._partyStatsData.outgoingBytes
 
 	self._partyStatsData.outgoingCodec = parseCodecFromSdp(self._partyConnectivityData.sdpPublishOffer)
 
-	self._partyStatsData.incomingLossPercent =
-		computeLossPercent(self._partyStatsData.incomingPackets, self._partyStatsData.incomingPacketsLost)
-	self._partyStatsData.outgoingLossPercent =
-		computeOutgoingLossPercent(self._partyStatsData.outgoingPackets, self._partyStatsData.outgoingPacketsLost)
-end
-
--- Called when the party poll observes an active->inactive transition. Without this, the party
--- store keeps the last-connected snapshot forever (nothing else clears or re-fires it), so
--- MainViewVoiceDebug -- which only re-renders off the Signal, not its own timer -- would show a
--- frozen "still connected" view after the real party call ends.
-function VoiceDebugData:_clearPartyDataOnDisconnect()
-	self._partyStatsData = {} :: StatsData
-	self._partyConnectivityData = {} :: ConnectivityData
-	self._partyRemoteOperationsData = {} :: RemoteOperationsData
-	self._partySubscriptionsData = {} :: SubscriptionsData
-	self._partySeries = {} :: SeriesMap
-	self._prevPartySubscriptionBytesBySsrc = {} :: { [number]: SubscriptionBytesEntry }
-	if self._source == SOURCE_PARTY then
-		self._statsUpdated:Fire(self._partyStatsData)
-	end
+	self._partyStatsData.incomingLossPercent = computeLossPercent(
+		deltaSince(self._partyStatsData.incomingPackets, self._prevPartyIncomingPackets),
+		deltaSince(self._partyStatsData.incomingPacketsLost, self._prevPartyIncomingPacketsLost)
+	)
+	self._prevPartyIncomingPackets = self._partyStatsData.incomingPackets
+	self._prevPartyIncomingPacketsLost = self._partyStatsData.incomingPacketsLost
 end
 
 function VoiceDebugData:_startPartyPipeline()
@@ -578,95 +552,62 @@ function VoiceDebugData:_startPartyPipeline()
 	local generation = self._partyPollGeneration :: number
 
 	self._partyPollTask = task.spawn(function()
-		local lastStatsPollClock: number? = nil
+		local lastStatsPollClock = nil
 		while self._isRunning and generation == self._partyPollGeneration do
-			local ok, shouldStop = pcall(function(): boolean
-				local pollSuccess, isActive = false, false
-				if game:GetEngineFeature("CEVGetBackgroundState") then
-					pollSuccess, isActive = CrossExperienceVoiceManager:getIsBackgroundDMActive():await()
-				end
-				if not self._isRunning or generation ~= self._partyPollGeneration then
-					return true
-				end
-				local wasPartyActive = self._isPartyActive
-				self._isPartyActive = pollSuccess and isActive == true
-
-				if wasPartyActive and not self._isPartyActive then
-					self:_clearPartyDataOnDisconnect()
-					lastStatsPollClock = nil
-				end
-
-				local now = os.clock()
-				local shouldFetchStats = self._isPartyActive
-					and (not lastStatsPollClock or (now - lastStatsPollClock) >= PARTY_STATS_POLL_INTERVAL_SECONDS)
-
-				if shouldFetchStats then
-					local fetchSuccess, reply = CrossExperienceVoiceManager:getPartyVoiceDebugStats():await()
-					if not self._isRunning or generation ~= self._partyPollGeneration then
-						return true
-					end
-					if fetchSuccess and reply then
-						local sampleClock = os.clock()
-						local dt = lastStatsPollClock and (sampleClock - lastStatsPollClock) or nil
-						lastStatsPollClock = sampleClock
-						self._partyStatsData = reply.stats or {}
-						self._partyConnectivityData = reply.connectivity or {}
-						self._partySubscriptionsData = reply.subscriptions or {}
-						local rawRemoteOperations = reply.remoteOperations or {}
-						self._partyRemoteOperationsData = rawRemoteOperations.nativeNowSeconds
-							and decorateRemoteOperationsPayload(rawRemoteOperations)
-							or {}
-						self:_correctPartyJitterBufferDelay()
-						self:_correctPartyAggregateStats(dt)
-						computeSubscriptionBitrates(
-							self._partySubscriptionsData.subscriptions or {},
-							self._prevPartySubscriptionBytesBySsrc,
-							dt
-						)
-						if dt then
-							self._partyStatsData.incomingStreams =
-								countActiveIncomingStreams(self._partySubscriptionsData.subscriptions or {})
-						end
-
-						local time = os.time()
-						for key, value in self._partyStatsData do
-							local meta = VoiceDebugFieldMeta[key]
-							if meta and meta.plottable and type(value) == "number" then
-								self:_updateSeriesValueInto(self._partySeries, key, value, time)
-							end
-						end
-
-						if self._source == SOURCE_PARTY then
-							self._statsUpdated:Fire(self._partyStatsData)
-						end
-					end
-				end
-
-				return false
-			end)
-
-			if not ok then
-				warn(string.format("VoiceDebugData: party poll tick failed, continuing next interval: %s", tostring(shouldStop)))
-			elseif shouldStop then
+			local pollSuccess, isActive = false, false
+			if game:GetEngineFeature("CEVGetBackgroundState") then
+				pollSuccess, isActive = CrossExperienceVoiceManager:getIsBackgroundDMActive():await()
+			end
+			if not self._isRunning or generation ~= self._partyPollGeneration then
 				break
+			end
+			self._isPartyActive = pollSuccess and isActive == true
+
+			local now = os.clock()
+			local shouldFetchStats = self._isPartyActive
+				and (not lastStatsPollClock or (now - lastStatsPollClock) >= PARTY_STATS_POLL_INTERVAL_SECONDS)
+
+			if shouldFetchStats then
+				local fetchSuccess, reply = CrossExperienceVoiceManager:getPartyVoiceDebugStats():await()
+				if not self._isRunning or generation ~= self._partyPollGeneration then
+					break
+				end
+				if fetchSuccess and reply then
+					local sampleClock = os.clock()
+					local dt = lastStatsPollClock and (sampleClock - lastStatsPollClock) or nil
+					lastStatsPollClock = sampleClock
+					self._partyStatsData = reply.stats or {}
+					self._partyConnectivityData = reply.connectivity or {}
+					self._partySubscriptionsData = reply.subscriptions or {}
+					local rawRemoteOperations = reply.remoteOperations or {}
+					self._partyRemoteOperationsData = rawRemoteOperations.nativeNowSeconds
+						and decorateRemoteOperationsPayload(rawRemoteOperations)
+						or {}
+					self:_correctPartyJitterBufferDelay()
+					self:_correctPartyAggregateStats(dt)
+					computeSubscriptionBitrates(
+						self._partySubscriptionsData.subscriptions or {},
+						self._prevPartySubscriptionBytesBySsrc,
+						dt
+					)
+
+					local time = os.time()
+					for key, value in self._partyStatsData do
+						local meta = VoiceDebugFieldMeta[key]
+						if meta and meta.plottable and type(value) == "number" then
+							self:_updateSeriesValueInto(self._partySeries, key, value, time)
+						end
+					end
+
+					if self._source == SOURCE_PARTY then
+						self._statsUpdated:Fire(self._partyStatsData)
+					end
+				end
 			end
 
 			task.wait(PARTY_ACTIVITY_POLL_INTERVAL_SECONDS)
 		end
 	end)
-end
-
--- The party poll calls across VMs every second, so it only runs while the Dev Console is visible.
-function VoiceDebugData:pausePartyPoll()
-	self._partyPollTask = nil
-	self._partyPollGeneration = (self._partyPollGeneration :: number) + 1
-	self._prevPartySubscriptionBytesBySsrc = {}
-end
-
-function VoiceDebugData:resumePartyPoll()
-	if self._isRunning and getFFlagVoiceDebugConsoleV2() then
-		self:_startPartyPipeline()
-	end
 end
 
 function VoiceDebugData:stop()
@@ -681,18 +622,29 @@ function VoiceDebugData:stop()
 	-- Clear so the first sample after a resume is treated as having no previous sample (nil
 	-- deltas), rather than being averaged/diffed over the paused interval.
 	self._prevBytesClock = nil
+	self._prevIncomingBytes = nil
+	self._prevOutgoingBytes = nil
+	self._prevIncomingPackets = nil
+	self._prevIncomingPacketsLost = nil
+	self._prevJitterBufferDelaySeconds = nil
+	self._prevJitterBufferEmittedCount = nil
 	self._prevSubscriptionBytesBySsrc = {}
+
+	self._prevPartyIncomingBytes = nil
+	self._prevPartyOutgoingBytes = nil
+	self._prevPartyIncomingPackets = nil
+	self._prevPartyIncomingPacketsLost = nil
+	self._prevPartyJitterBufferDelaySeconds = nil
+	self._prevPartyJitterBufferEmittedCount = nil
 	self._prevPartySubscriptionBytesBySsrc = {}
 end
 
 VoiceDebugData._parseCodecFromSdp = parseCodecFromSdp
 VoiceDebugData._computeBitrateKbps = computeBitrateKbps
-VoiceDebugData._computeIntervalBitrateKbps = computeIntervalBitrateKbps
 VoiceDebugData._computeLossPercent = computeLossPercent
-VoiceDebugData._computeOutgoingLossPercent = computeOutgoingLossPercent
-VoiceDebugData._computeIntervalJitterBufferDelayMs = computeIntervalJitterBufferDelayMs
+VoiceDebugData._deltaSince = deltaSince
+VoiceDebugData._computeJitterBufferDelayMs = computeJitterBufferDelayMs
 VoiceDebugData._computeSubscriptionBitrates = computeSubscriptionBitrates
-VoiceDebugData._countActiveIncomingStreams = countActiveIncomingStreams
 VoiceDebugData._nativeSecondsToWallClockSeconds = nativeSecondsToWallClockSeconds
 VoiceDebugData._formatWallClockTime = formatWallClockTime
 VoiceDebugData._decorateOperationEntries = decorateOperationEntries

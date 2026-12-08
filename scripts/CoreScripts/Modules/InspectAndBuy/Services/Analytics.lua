@@ -28,9 +28,6 @@ local FFlagAXUnifiedEventCounters =
 	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXUnifiedEventCounters
 local FFlagAXUnifiedEventStrictPayloads =
 	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXUnifiedEventStrictPayloads
-local FFlagAXUnifiedEventJourneySession =
-	require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXUnifiedEventJourneySession
-local JourneySession = require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).Lib.JourneySession
 local getMarketplaceUnifiedItemType =
 	require(CorePackages.Workspace.Packages.AvatarExperienceAnalytics).Utils.getMarketplaceUnifiedItemType
 local getMarketplaceUnifiedAssetType =
@@ -262,11 +259,7 @@ function Analytics:reportUnifiedEvent(additionalFields)
 		surface = UnifiedLoggingSurface.IN_EXPERIENCE_INSPECT_BUY,
 	}
 
-	local fields = Cryo.Dictionary.join(
-		defaultFields,
-		additionalFields,
-		if FFlagAXUnifiedEventJourneySession then { journeySessionId = JourneySession.get() } else {}
-	)
+	local fields = Cryo.Dictionary.join(defaultFields, additionalFields)
 
 	if FFlagAXUnifiedEventCounters then
 		UnifiedEventCounterAggregator.record(fields, AXUnifiedEventFilter.filter(fields, { skipReporting = true }))

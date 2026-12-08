@@ -11,7 +11,6 @@ type _Messages = {
 	CatalogSortCardItemFooter: _CatalogSortCardItemFooterMessage,
 	CatalogSortCardStyle: _CatalogSortCardStyleMessage,
 	CatalogSortData: _CatalogSortDataMessage,
-	CatalogSortData_PreviewColumnsByScreenSizeEntry: _CatalogSortData_PreviewColumnsByScreenSizeEntryMessage,
 }
 local messages: _Messages = {} :: _Messages
 
@@ -120,7 +119,6 @@ type _CatalogSortDataFields = {
 	card_style: CatalogSortCardStyle?,
 	card_footers: { CatalogSortCardItemFooter },
 	tag_id: string,
-	preview_columns_by_screen_size: { [string]: number },
 }
 
 type _CatalogSortDataPartialFields = {
@@ -135,42 +133,10 @@ type _CatalogSortDataPartialFields = {
 	card_style: CatalogSortCardStyle?,
 	card_footers: { CatalogSortCardItemFooter }?,
 	tag_id: string?,
-	preview_columns_by_screen_size: { [string]: number }?,
 }
 
 export type CatalogSortData = typeof(setmetatable({} :: _CatalogSortDataFields, {} :: _CatalogSortDataImpl))
 type _CatalogSortDataMessage = proto.Message<CatalogSortData, _CatalogSortDataPartialFields>
-
-type _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl = {
-	__index: _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl,
-	new: (
-		fields: _CatalogSortData_PreviewColumnsByScreenSizeEntryPartialFields?
-	) -> CatalogSortData_PreviewColumnsByScreenSizeEntry,
-	encode: (self: CatalogSortData_PreviewColumnsByScreenSizeEntry) -> buffer,
-	decode: (input: buffer) -> CatalogSortData_PreviewColumnsByScreenSizeEntry,
-	jsonEncode: (self: CatalogSortData_PreviewColumnsByScreenSizeEntry) -> { [string]: any },
-	jsonDecode: (input: { [string]: any }) -> CatalogSortData_PreviewColumnsByScreenSizeEntry,
-	descriptor: proto.Descriptor,
-}
-
-type _CatalogSortData_PreviewColumnsByScreenSizeEntryFields = {
-	key: string,
-	value: number,
-}
-
-type _CatalogSortData_PreviewColumnsByScreenSizeEntryPartialFields = {
-	key: string?,
-	value: number?,
-}
-
-export type CatalogSortData_PreviewColumnsByScreenSizeEntry = typeof(setmetatable(
-	{} :: _CatalogSortData_PreviewColumnsByScreenSizeEntryFields,
-	{} :: _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl
-))
-type _CatalogSortData_PreviewColumnsByScreenSizeEntryMessage = proto.Message<
-	CatalogSortData_PreviewColumnsByScreenSizeEntry,
-	_CatalogSortData_PreviewColumnsByScreenSizeEntryPartialFields
->
 
 do
 	local _CatalogSortContentDataImpl = {}
@@ -585,9 +551,6 @@ do
 			card_style = if data == nil or data.card_style == nil then nil else data.card_style,
 			card_footers = if data == nil or data.card_footers == nil then {} else data.card_footers,
 			tag_id = if data == nil or data.tag_id == nil then "" else data.tag_id,
-			preview_columns_by_screen_size = if data == nil or data.preview_columns_by_screen_size == nil
-				then {}
-				else data.preview_columns_by_screen_size,
 		}, _CatalogSortDataImpl :: _CatalogSortDataImpl)
 	end
 
@@ -655,19 +618,6 @@ do
 		if self.tag_id ~= nil and self.tag_id ~= "" then
 			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.tag_id)
-		end
-
-		if self.preview_columns_by_screen_size ~= nil and next(self.preview_columns_by_screen_size) ~= nil then
-			for key, value in self.preview_columns_by_screen_size do
-				local mapBuffer = buffer.create(0)
-				local mapCursor = 0
-				mapBuffer, mapCursor = proto.writeTag(mapBuffer, mapCursor, 1, proto.wireTypes.lengthDelimited)
-				mapBuffer, mapCursor = proto.writeString(mapBuffer, mapCursor, key)
-				mapBuffer, mapCursor = proto.writeTag(mapBuffer, mapCursor, 2, proto.wireTypes.varint)
-				mapBuffer, mapCursor = proto.writeVarInt(mapBuffer, mapCursor, value)
-				output, cursor = proto.writeTag(output, cursor, 12, proto.wireTypes.lengthDelimited)
-				output, cursor = proto.writeBuffer(output, cursor, mapBuffer, mapCursor)
-			end
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -743,18 +693,6 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.tag_id = buffer.tostring(value)
-					continue
-				elseif field == 12 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-
-					local mapEntry = messages.CatalogSortData_PreviewColumnsByScreenSizeEntry.decode(value)
-
-					local keyDefault = ""
-					local valueDefault = 0
-
-					self.preview_columns_by_screen_size[mapEntry.key or keyDefault] = mapEntry.value or valueDefault
-
 					continue
 				end
 
@@ -833,14 +771,6 @@ do
 
 		if self.tag_id ~= nil and self.tag_id ~= "" then
 			output.tagId = self.tag_id
-		end
-
-		if self.preview_columns_by_screen_size ~= nil and next(self.preview_columns_by_screen_size) ~= nil then
-			local newOutput = {}
-			for key, value in self.preview_columns_by_screen_size do
-				newOutput[key] = value
-			end
-			output.previewColumnsByScreenSize = newOutput
 		end
 
 		return output
@@ -932,24 +862,6 @@ do
 			self.tag_id = input.tagId
 		end
 
-		if input.preview_columns_by_screen_size ~= nil then
-			local newOutput: { [string]: number } = {}
-			for key, value in input.preview_columns_by_screen_size do
-				newOutput[key] = value
-			end
-
-			self.preview_columns_by_screen_size = newOutput
-		end
-
-		if input.previewColumnsByScreenSize ~= nil then
-			local newOutput: { [string]: number } = {}
-			for key, value in input.previewColumnsByScreenSize do
-				newOutput[key] = value
-			end
-
-			self.preview_columns_by_screen_size = newOutput
-		end
-
 		return self
 	end
 
@@ -961,133 +873,6 @@ do
 	messages.CatalogSortData = _CatalogSortDataImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.CatalogSortData)
-end
-
-do
-	local _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl = {}
-	_CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.__index = _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl
-
-	function _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.new(
-		data: _CatalogSortData_PreviewColumnsByScreenSizeEntryPartialFields?
-	): CatalogSortData_PreviewColumnsByScreenSizeEntry
-		return setmetatable({
-			key = if data == nil or data.key == nil then "" else data.key,
-			value = if data == nil or data.value == nil then 0 else data.value,
-		}, _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl :: _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl)
-	end
-
-	function _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.encode(
-		self: CatalogSortData_PreviewColumnsByScreenSizeEntry
-	): buffer
-		local output = buffer.create(0)
-		local cursor = 0
-
-		if self.key ~= nil and self.key ~= "" then
-			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
-			output, cursor = proto.writeString(output, cursor, self.key)
-		end
-
-		if self.value ~= nil and self.value ~= 0 then
-			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.varint)
-			output, cursor = proto.writeVarInt(output, cursor, self.value)
-		end
-
-		local shrunkBuffer = buffer.create(cursor)
-		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
-		return shrunkBuffer
-	end
-
-	function _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.decode(
-		input: buffer
-	): CatalogSortData_PreviewColumnsByScreenSizeEntry
-		local self = _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.new()
-		local cursor = 0
-
-		while cursor < buffer.len(input) do
-			local field, wireType
-			field, wireType, cursor = proto.readTag(input, cursor)
-
-			if wireType == proto.wireTypes.varint then
-				if field == 2 then
-					local value
-					value, cursor = proto.readVarIntI32(input, cursor)
-					self.value = value
-					continue
-				end
-
-				local _
-				_, cursor = proto.readVarInt(input, cursor)
-			elseif wireType == proto.wireTypes.lengthDelimited then
-				if field == 1 then
-					local value
-					value, cursor = proto.readBuffer(input, cursor)
-					self.key = buffer.tostring(value)
-					continue
-				end
-
-				local length
-				length, cursor = proto.readVarInt(input, cursor)
-
-				cursor += length
-			elseif wireType == proto.wireTypes.i32 then
-				-- No fields
-
-				local _
-				_, cursor = proto.readFixed32(input, cursor)
-			elseif wireType == proto.wireTypes.i64 then
-				-- No fields
-
-				local _
-				_, cursor = proto.readFixed64(input, cursor)
-			else
-				error("Unsupported wire type: " .. wireType)
-			end
-		end
-
-		return self
-	end
-
-	function _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.jsonEncode(
-		self: CatalogSortData_PreviewColumnsByScreenSizeEntry
-	): any
-		local output = {}
-
-		if self.key ~= nil and self.key ~= "" then
-			output.key = self.key
-		end
-
-		if self.value ~= nil and self.value ~= 0 then
-			output.value = self.value
-		end
-
-		return output
-	end
-
-	function _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.jsonDecode(
-		input: { [string]: any }
-	): CatalogSortData_PreviewColumnsByScreenSizeEntry
-		local self = _CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.new()
-
-		if input.key ~= nil then
-			self.key = input.key
-		end
-
-		if input.value ~= nil then
-			self.value = input.value
-		end
-
-		return self
-	end
-
-	_CatalogSortData_PreviewColumnsByScreenSizeEntryImpl.descriptor = {
-		name = "CatalogSortData_PreviewColumnsByScreenSizeEntry",
-		fullName = "roblox.apppageplatform.shared.v1beta1.PreviewColumnsByScreenSizeEntry",
-	}
-
-	messages.CatalogSortData_PreviewColumnsByScreenSizeEntry =
-		_CatalogSortData_PreviewColumnsByScreenSizeEntryImpl :: any -- Luau: Not sure why this intersection fails.
-
-	typeRegistry.default:register(messages.CatalogSortData_PreviewColumnsByScreenSizeEntry)
 end
 
 return {

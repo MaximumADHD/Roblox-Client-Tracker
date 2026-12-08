@@ -28,10 +28,6 @@ local mockSharedFlags = {
 local mockIsCloudClient = false
 local mockEligibleForSelfieView = true
 local mockPermissionsEnabled = true
--- Override the place (cam/mic enabled) or user (cam/mic eligible) half of the permissions
--- independently; nil falls back to mockPermissionsEnabled.
-local mockPlacePermissions: boolean? = nil
-local mockUserEligible: boolean? = nil
 
 jest.mock(SharedFlagsModule, function()
 	return setmetatable(mockSharedFlags, { __index = jest.requireActual(SharedFlagsModule) })
@@ -95,13 +91,11 @@ end)
 jest.mock(SelfieViewModule.Utils.FaceChatUtils, function()
 	return {
 		getPermissions = function()
-			local place = if mockPlacePermissions == nil then mockPermissionsEnabled else mockPlacePermissions
-			local user = if mockUserEligible == nil then mockPermissionsEnabled else mockUserEligible
 			return {
-				placeCamEnabled = place,
-				placeMicEnabled = place,
-				userCamEligible = user,
-				userMicEligible = user,
+				placeCamEnabled = mockPermissionsEnabled,
+				placeMicEnabled = mockPermissionsEnabled,
+				userCamEligible = mockPermissionsEnabled,
+				userMicEligible = mockPermissionsEnabled,
 				userCamEnabled = mockPermissionsEnabled,
 				userMicEnabled = mockPermissionsEnabled,
 			}
@@ -134,14 +128,10 @@ local function loadIntegration(options: {
 	isCloudClient: boolean,
 	eligible: boolean?,
 	permissionsEnabled: boolean?,
-	placePermissions: boolean?,
-	userEligible: boolean?,
 })
 	mockIsCloudClient = options.isCloudClient
 	mockEligibleForSelfieView = options.eligible ~= false
 	mockPermissionsEnabled = options.permissionsEnabled ~= false
-	mockPlacePermissions = options.placePermissions
-	mockUserEligible = options.userEligible
 	lastRegisterProps = nil
 	availability = nil
 	toggleWindow.mockClear()
@@ -207,43 +197,6 @@ describe("SelfieView integration", function()
 			props.activated()
 			expect(toggleWindow).toHaveBeenCalledTimes(1)
 			expect(showUnsupportedFeatureSnackbar).never.toHaveBeenCalled()
-		end)
-	end)
-
-	-- Runs in both the default and allOn lest configs, so it covers the inline path production
-	-- uses today and the extracted getSelfieViewAvailability path, and catches drift between them.
-	describe("WHEN not in Cloud Play", function()
-		it("SHOULD make Self View unavailable WHEN the place has cam and mic off", function()
-			loadIntegration({ isCloudClient = false, placePermissions = false })
-
-			expect(availability.available).never.toHaveBeenCalled()
-			expect(availability.unavailable).toHaveBeenCalled()
-		end)
-
-		it("SHOULD make Self View unavailable WHEN the user is ineligible for cam and mic", function()
-			loadIntegration({ isCloudClient = false, userEligible = false })
-
-			expect(availability.available).never.toHaveBeenCalled()
-			expect(availability.unavailable).toHaveBeenCalled()
-		end)
-
-		it("SHOULD make Self View available WHEN the place allows and the user is eligible", function()
-			loadIntegration({ isCloudClient = false })
-
-			expect(availability.unavailable).never.toHaveBeenCalled()
-			expect(availability.available).toHaveBeenCalled()
-		end)
-
-		it("SHOULD keep Self View available WHEN eligible but the user has cam and mic turned off", function()
-			loadIntegration({
-				isCloudClient = false,
-				placePermissions = true,
-				userEligible = true,
-				permissionsEnabled = false,
-			})
-
-			expect(availability.unavailable).never.toHaveBeenCalled()
-			expect(availability.available).toHaveBeenCalled()
 		end)
 	end)
 end)

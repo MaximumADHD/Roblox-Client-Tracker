@@ -24,27 +24,21 @@ local FFlagLoadStreamAnimationReplaceErrorsWithTelemetry =
 local FFlagFaceAnimatorNotifyLODRecommendCameraInputDisable =
 	game:GetEngineFeature("FaceAnimatorNotifyLODRecommendCameraInputDisable")
 local FFlagFacialAnimationStreamingClearTrackImprovementsV2 =
-	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingClearTrackImprovementsV2)
-local FFlagFacialAnimationStreamingValidateAnimatorBeforeRemoving =
-	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingValidateAnimatorBeforeRemoving)
-local FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimator =
-	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimator)
-local FFlagStopStreamTrackOnDeath = require(RobloxGui.Modules.Flags.FFlagStopStreamTrackOnDeath)
-local FFlagFacialAnimationStreamingClearAllConnectionsFix2 =
-	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingClearAllConnectionsFix2)
-local FFlagFacialAnimationStreamingClearCharacterConnections =
-	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingClearCharacterConnections)
-local FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C =
-	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C)
+	game:DefineFastFlag("FacialAnimationStreamingClearTrackImprovementsV2", false)
+game:DefineFastFlag("FacialAnimationStreamingValidateAnimatorBeforeRemoving", false)
+game:DefineFastFlag("FacialAnimationStreamingSearchForReplacementWhenRemovingAnimator", false)
+game:DefineFastFlag("StopStreamTrackOnDeath", false)
+game:DefineFastFlag("FacialAnimationStreamingClearAllConnectionsFix2", false)
+game:DefineFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C", false)
 local GetFFlagAvatarChatServiceEnabled =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagAvatarChatServiceEnabled
 local AvatarChatService = if GetFFlagAvatarChatServiceEnabled() then game:GetService("AvatarChatService") else nil
 local FaceAnimatorService = game:GetService("FaceAnimatorService")
-local FFlagUXForCameraPerformanceEnabled = require(RobloxGui.Modules.Flags.FFlagUXForCameraPerformanceEnabled)
-local FFlagDisableCameraOnLowspecAndroidCalls = require(RobloxGui.Modules.Flags.FFlagDisableCameraOnLowspecAndroidCalls)
+local FFlagUXForCameraPerformanceEnabled = game:DefineFastFlag("UXForCameraPerformanceEnabled", false)
+local FFlagDisableCameraOnLowspecAndroidCalls = game:DefineFastFlag("DisableCameraOnLowspecAndroidCalls", false)
 
-local FIntUXForCameraPerformanceSessionDelay = require(RobloxGui.Modules.Flags.FIntUXForCameraPerformanceSessionDelay) -- in seconds
-local FIntUXForCameraPerformanceDeviceDelay = require(RobloxGui.Modules.Flags.FIntUXForCameraPerformanceDeviceDelay) -- in seconds
+local FIntUXForCameraPerformanceSessionDelay = game:DefineFastInt("UXForCameraPerformanceSessionDelay", 300) -- in seconds
+local FIntUXForCameraPerformanceDeviceDelay = game:DefineFastInt("UXForCameraPerformanceDeviceDelay", 43200) -- in seconds
 local GetFFlagUXForCameraPerformanceIXPEnabled =
 	require(RobloxGui.Modules.Flags.GetFFlagUXForCameraPerformanceIXPEnabled)
 local GetFStringUXForCameraPerformanceIXPLayerName =
@@ -85,21 +79,6 @@ local Connections = {
 	PlayerDied = "PlayerDied",
 }
 
--- Connections bound to one character's instances. They are released on
--- CharacterRemoving so a character that is removed but not destroyed keeps no
--- listeners; the player-level connections stay so the next character is set up.
-local CharacterConnections = {
-	Connections.CharacterDescendantAdded,
-	Connections.CharacterDescendantRemoving,
-	Connections.AnimatorDataModelReady,
-	Connections.PlayerEmoted,
-	Connections.EmoteFinished,
-	Connections.PlayerDied,
-}
-
-local clearAllConnectionsFixEnabled = FFlagFacialAnimationStreamingClearAllConnectionsFix2
-	or FFlagFacialAnimationStreamingClearCharacterConnections
-
 local PlaceUnavailableMessage = RobloxTranslator:FormatByKey("Feature.FaceChat.Message.PlaceUnavailable")
 
 local facialAnimationStreamingInited = false
@@ -116,8 +95,6 @@ local playerAnimations = {}
 local playerConnections = {}
 local playerAnimators = {}
 local playerFaceControls = {}
--- The character model each player's character-scoped connections are bound to.
-local playerCharacters = {}
 
 local trackerErrorConnection = nil
 local trackerPromptConnection = nil
@@ -148,7 +125,7 @@ local function clearConnection(player, connectionType)
 end
 
 local function clearAllConnections(player)
-	if clearAllConnectionsFixEnabled then
+	if game:GetFastFlag("FacialAnimationStreamingClearAllConnectionsFix2") then
 		for _, connectionType in pairs(Connections) do
 			clearConnection(player, connectionType)
 		end
@@ -342,7 +319,7 @@ local function onAnimatorAdded(player, animator)
 			pauseStreamingAnimationForPlayer(player)
 		end
 
-		if FFlagFacialAnimationStreamingValidateAnimatorBeforeRemoving then
+		if game:GetFastFlag("FacialAnimationStreamingValidateAnimatorBeforeRemoving") then
 			-- set animator
 			playerAnimators[player.UserId] = animator
 		end
@@ -382,7 +359,7 @@ local function onHumanoidAdded(player, humanoid)
 		end
 	)
 
-	if FFlagStopStreamTrackOnDeath then
+	if game:GetFastFlag("StopStreamTrackOnDeath") then
 		-- listen for when player dies
 		clearConnection(player, Connections.PlayerDied)
 		playerConnections[player.UserId][Connections.PlayerDied] = humanoid.Died:Connect(function()
@@ -392,7 +369,7 @@ local function onHumanoidAdded(player, humanoid)
 end
 
 local function onFaceControlsAdded(player, faceControls)
-	assert(FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C)
+	assert(game:GetFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C"))
 
 	-- only process local player
 	if player ~= Players.LocalPlayer then
@@ -434,12 +411,14 @@ local function onCharacterDescendantAdded(player, descendant)
 		elseif descendant:IsA("Humanoid") then
 			onHumanoidAdded(player, descendant)
 		elseif
-			FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C
+			game:GetFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C")
 			and descendant:IsA("MeshPart")
 			and descendant.Name == "Head"
 		then
 			onFaceControlsAdded(player, getPlayerFaceControls(player))
-		elseif FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C and descendant:IsA("FaceControls") then
+		elseif
+			game:GetFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C") and descendant:IsA("FaceControls")
+		then
 			onFaceControlsAdded(player, descendant)
 		end
 	end
@@ -447,14 +426,14 @@ end
 
 local function onCharacterDescendantRemoving(player, descendant)
 	if descendant:IsA("Animator") then
-		if FFlagFacialAnimationStreamingValidateAnimatorBeforeRemoving then
+		if game:GetFastFlag("FacialAnimationStreamingValidateAnimatorBeforeRemoving") then
 			if descendant == playerAnimators[player.UserId] then
 				clearConnection(player, Connections.AnimatorDataModelReady)
 				clearCharacterAnimations(player)
 				playerAnimators[player.UserId] = nil
 
 				-- check for any remaining animator in the hierarchy
-				if FFlagFacialAnimationStreamingSearchForReplacementWhenRemovingAnimator then
+				if game:GetFastFlag("FacialAnimationStreamingSearchForReplacementWhenRemovingAnimator") then
 					local animator = getPlayerAnimator(player)
 					if animator then
 						onAnimatorAdded(player, animator)
@@ -467,11 +446,11 @@ local function onCharacterDescendantRemoving(player, descendant)
 		end
 	elseif descendant:IsA("Humanoid") then
 		clearConnection(player, Connections.PlayerEmoted)
-		if FFlagStopStreamTrackOnDeath then
+		if game:GetFastFlag("StopStreamTrackOnDeath") then
 			clearConnection(player, Connections.PlayerDied)
 		end
 	elseif
-		FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C
+		game:GetFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C")
 		and ((descendant:IsA("MeshPart") and descendant.Name == "Head") or descendant:IsA("FaceControls"))
 	then
 		onFaceControlsAdded(player, getPlayerFaceControls(player))
@@ -480,10 +459,6 @@ end
 
 local function onCharacterAdded(player, character)
 	playerTrace("Player character added", player)
-
-	if FFlagFacialAnimationStreamingClearCharacterConnections then
-		playerCharacters[player.UserId] = character
-	end
 
 	-- clear previous connections
 	clearConnection(player, Connections.CharacterDescendantAdded)
@@ -501,7 +476,7 @@ local function onCharacterAdded(player, character)
 		end
 	)
 
-	if FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C then
+	if game:GetFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C") then
 		onFaceControlsAdded(player, getPlayerFaceControls(player))
 	end
 	-- check if we have the humanoid ready to observe emotes
@@ -514,20 +489,7 @@ local function onCharacterRemoving(player, character)
 	playerTrace("Player character removing", player)
 
 	-- clear previous connections
-	if FFlagFacialAnimationStreamingClearCharacterConnections then
-		-- A removal for a model other than the one the connections are bound to
-		-- is stale; handling it would tear down the current character's setup.
-		local boundCharacter = playerCharacters[player.UserId]
-		if boundCharacter ~= nil and character ~= boundCharacter then
-			playerTrace("Ignoring removal of a character that is no longer bound", player)
-			return
-		end
-		playerCharacters[player.UserId] = nil
-
-		for _, connectionType in CharacterConnections do
-			clearConnection(player, connectionType)
-		end
-	elseif FFlagFacialAnimationStreamingClearAllConnectionsFix2 then
+	if game:GetFastFlag("FacialAnimationStreamingClearAllConnectionsFix2") then
 		clearConnection(player, Connections.CharacterDescendantAdded)
 		clearConnection(player, Connections.CharacterDescendantRemoving)
 	else
@@ -543,7 +505,7 @@ local function playerUpdate(player)
 	-- Setup the player animation
 	local setupPlayer = playerJoinedGame[player.UserId]
 
-	if clearAllConnectionsFixEnabled then
+	if game:GetFastFlag("FacialAnimationStreamingClearAllConnectionsFix2") then
 		if setupPlayer and playerAnimations[player.UserId] then
 			playerTrace("Player already setup", player)
 			return
@@ -553,7 +515,7 @@ local function playerUpdate(player)
 	clearAllConnections(player)
 
 	if setupPlayer then
-		if not clearAllConnectionsFixEnabled then
+		if not game:GetFastFlag("FacialAnimationStreamingClearAllConnectionsFix2") then
 			if playerAnimations[player.UserId] then
 				playerTrace("Player already setup", player)
 				return
@@ -579,14 +541,6 @@ local function playerUpdate(player)
 	else -- Player left game/chat
 		playerTrace("Player update - left", player)
 		clearCharacterAnimations(player)
-
-		if FFlagFacialAnimationStreamingClearCharacterConnections then
-			-- drop every per-player entry so a departed player keeps no references
-			playerConnections[player.UserId] = nil
-			playerAnimators[player.UserId] = nil
-			playerFaceControls[player.UserId] = nil
-			playerCharacters[player.UserId] = nil
-		end
 	end
 end
 
@@ -735,7 +689,7 @@ function InitializeVoiceChat()
 
 		-- Sync VoiceChat mute status with FaceAnimatorService.AudioAnimationEnabled
 		voiceChatMuteConnection = VoiceChatServiceManager.muteChanged.Event:connect(function(muted)
-			if FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C then
+			if game:GetFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C") then
 				local faceControls = getPlayerFaceControls(Players.LocalPlayer)
 				log:trace(
 					"Syncing audio processing with VoiceChat mute changed: muted="
@@ -759,7 +713,7 @@ function InitializeVoiceChat()
 			)
 			initialAudioEnabled = not VoiceChatServiceManager.localMuted
 		end
-		if FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2C then
+		if game:GetFastFlag("FacialAnimationStreamingIfNoDynamicHeadDisableA2C") then
 			local faceControls = getPlayerFaceControls(Players.LocalPlayer)
 			log:trace(
 				"Syncing audio processing with Dynamic Head status: hasFaceControls=" .. tostring(faceControls ~= nil)
