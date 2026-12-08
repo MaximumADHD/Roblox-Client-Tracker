@@ -5872,18 +5872,6 @@ Studio.App.EmulatorMainWidget.AverageMacbook,,,Average Macbook,Average Macbook
 Studio.App.EmulatorMainWidget.AverageWindows,,,Average Windows,Average Windows
 Studio.App.EmulatorMainWidget.AverageMacBook,,,Average MacBook,Average MacBook
 Studio.App.Actions.ParticleEmitter2D,,,ParticleEmitter2D,ParticleEmitter2D
-Studio.App.ScriptingCmd.FIXALL,,,Fix All Issues,Fix All Issues
-Studio.App.ScriptingCmd.FIXALLTooltip,,,Apply every suggested fix in this script,Apply every suggested fix in this script
-Studio.App.Property.CameraModeTooltip,,,Adaptive switches between flying in first person and orbiting as you move or focus the camera. First Person and Orbit keep the camera in that mode until you change it.,Adaptive switches between flying in first person and orbiting as you move or focus the camera. First Person and Orbit keep the camera in that mode until you change it.
-Studio.App.Property.CameraMode,,,Camera Mode,Camera Mode
-Studio.App.Property.CameraLogarithmicZoom,,,Proportional Zoom,Proportional Zoom
-Studio.App.Property.CameraLogarithmicZoomTooltip,,,"Should each scroll step zoom by a fraction of the distance to what you are zooming toward? Zooming then slows as the camera gets close. When off, every step moves the camera by the Zoom Step distance.","Should each scroll step zoom by a fraction of the distance to what you are zooming toward? Zooming then slows as the camera gets close. When off, every step moves the camera by the Zoom Step distance."
-Studio.App.Property.CameraZoomStep,,,Linear Zoom Step,Linear Zoom Step
-Studio.App.Property.CameraZoomStepTooltip,,,"How many studs each scroll step moves the camera when there is nothing under the cursor to zoom toward, or on every step when Proportional Zoom is off.","How many studs each scroll step moves the camera when there is nothing under the cursor to zoom toward, or on every step when Proportional Zoom is off."
-Studio.App.PropertyEnum.Adaptive,,,Adaptive,Adaptive
-Studio.App.PropertyEnum.FirstPerson,,,First Person,First Person
-Studio.App.PropertyEnum.Orbit,,,Orbit,Orbit
-Studio.App.Property.EnableFlagEditor,,,Enable Flag Editor,Enable Flag Editor
 Studio.GameSettings.General.PluginName,,,Game Settings,Game Settings
 Studio.GameSettings.General.PluginDescription,,,Update settings related to current game,Update settings related to current game
 Studio.GameSettings.General.SettingOn,,,On,On
@@ -8450,7 +8438,6 @@ Studio.Toolbox.AssetConfig.FrontLeftLabel,,,Front Left,Front Left
 Studio.Toolbox.AssetConfig.BackLeftLabel,,,Back Left,Back Left
 Studio.Toolbox.AssetConfig.BackRightLabel,,,Back Right,Back Right
 Studio.Toolbox.AssetConfig.BackLabel,,,Back,Back
-Studio.Toolbox.AssetConfig.ResetLabel,,,Reset,Reset
 Studio.Common.Action.Apply,,,Apply,Apply
 Studio.Common.Action.Back,,,Back,Back
 Studio.Common.Action.Cancel,,,Cancel,Cancel
@@ -9301,7 +9288,6 @@ Studio.AnimationClipEditor.TextPrompt,,,Text Prompt,Text Prompt
 Studio.AnimationClipEditor.Tooltip.RecordPhysics,,,Record From Start With Physics Enabled,Record From Start With Physics Enabled
 Studio.AnimationClipEditor.Title.CreateNewRig,,,Create and Load a new rig.,Create and Load a new rig.
 Studio.AnimationClipEditor.Tooltip.ResetPhysics,,,Stop Recording Physics,Stop Recording Physics
-Studio.AnimationClipEditor.Studio.AnimationClipEditor.Menu.Other,,,Other,Other
 Studio.ConvertToPackage.Meta.PluginName,,,Convert To Package,Convert To Package
 Studio.ConvertToPackage.General.Submit,,,Submit,Submit
 Studio.ConvertToPackage.General.Comments,,,Allow Comments,Allow Comments
@@ -9964,7 +9950,6 @@ Studio.AssetManager.Filters.SearchAllPlaceholder,,,Search all...,Search all...
 Studio.AssetManager.AssetPermission.AccessAndSharing,,,Access & Sharing,Access & Sharing
 Studio.AssetManager.Publish.ErrorTitle,,,Some assets can't be published,Some assets can't be published
 Studio.AssetManager.Publish.ErrorDescription,,,Remove the assets with issues from your selection. Then try again.,Remove the assets with issues from your selection. Then try again.
-Studio.AssetManager.AssetStatus.Published,,,Published,Published
 Studio.EventEmulator.Plugin.Name,,,EventEmulator,EventEmulator
 Studio.EventEmulator.Plugin.Toolbar,,,Event Emulator,Event Emulator
 Studio.EventEmulator.Plugin.Button,,,Toggle,Toggle
@@ -12263,7 +12248,6 @@ Studio.RobloxPropertiesWidget.SelectIncoming,,,Select incoming,Select incoming
 Studio.RobloxPropertiesWidget.Category.RewardedVideo,,,Rewarded Video,Rewarded Video
 Studio.RobloxPropertiesWidget.LoadStringEnabledWarning,,,Activating the LoadStringEnabled property might make your game vulnerable to exploits. Are you sure you want to enable this?,Activating the LoadStringEnabled property might make your game vulnerable to exploits. Are you sure you want to enable this?
 Studio.RobloxPropertiesWidget.Category.AmbientOcclusion,,,Ambient Occlusion,Ambient Occlusion
-Studio.RobloxPropertiesWidget.Studio.RobloxPropertiesWidget.Category.Custom,,,Custom,Custom
 Studio.DynamicHeadExportTool.Plugin.Name,,,DynamicHeadExportTool,DynamicHeadExportTool
 Studio.DynamicHeadExportTool.Plugin.Toolbar,,,DynamicHeadExportTool,DynamicHeadExportTool
 Studio.DynamicHeadExportTool.Plugin.Button,,,Toggle,Toggle
@@ -14070,9 +14054,6 @@ Studio.Ribbon.Plugin.TeamTestJoin,,,Join,Join
 Studio.Ribbon.Plugin.RenameTeamTest_NameLabel,,,Name,Name
 Studio.Ribbon.Plugin.RenameTeamTest_Save,,,Save,Save
 Studio.Ribbon.Plugin.RenameTeamTest_Cancel,,,Cancel,Cancel
-Studio.Ribbon.CameraControlsTooltip.Title,,,Studio has new camera controls,Studio has new camera controls
-Studio.Ribbon.CameraControlsTooltip.GotIt,,,Got it,Got it
-Studio.Ribbon.CameraControlsTooltip.LearnMore,,,Learn more...,Learn more...
 Studio.VisualizationModes.Plugin.Name,,,Visualization Modes,Visualization Modes
 Studio.VisualizationModes.Plugin.Text,,,Hello World,Hello World
 Studio.VisualizationModes.Plugin.Button,,,Visualization Modes,Visualization Modes
@@ -14211,8 +14192,6 @@ Studio.VisualizationModes.PhysicsSimulationSection.ShowTouchableParts,,,Show non
 Studio.VisualizationModes.PhysicsSimulationSection.ShowTouchablePartsToolTip,,,"When disabled, hides all parts with CanTouch = false","When disabled, hides all parts with CanTouch = false"
 Studio.VisualizationModes.StudioModes.ShapecastsToolTip,,,Draw the swept volume and hit result of shapecast queries,Draw the swept volume and hit result of shapecast queries
 Studio.VisualizationModes.StudioModes.Shapecasts,,,Shapecasts,Shapecasts
-Studio.VisualizationModes.StudioModes.AmbientOcclusion,,,Ambient occlusion,Ambient occlusion
-Studio.VisualizationModes.StudioModes.AmbientOcclusionToolTip,,,"Shows the ambient occlusion buffer that is used for lighting, with darker areas being more occluded and receiving less light.","Shows the ambient occlusion buffer that is used for lighting, with darker areas being more occluded and receiving less light."
 Studio.VisualizationModes.VisualizationModeCategories.DeviceSimulation,,,Device simulation,Device simulation
 Studio.VisualizationModes.StudioModes.EnableSimulation,,,Enable simulation,Enable simulation
 Studio.VisualizationModes.StudioModes.ShowSimulationBar,,,Show simulation bar,Show simulation bar
@@ -14998,117 +14977,8 @@ Studio.StartPage.Plugin.GroupSelector.Sort.Priority,,,Priority,Priority
 Studio.StartPage.Plugin.CreateGroup,,,Create Group,Create Group
 Studio.StartPage.ChannelSwitcher.Label,,,Channel:,Channel:
 Studio.StartPage.ChannelSwitcher.Default,,,Default ({channel}),Default ({channel})
-Studio.StartPage.Plugin.PageMenu.McpPermissions,,,MCP Permissions,MCP Permissions
 Studio.StartPage.Plugin.PageMenu.Show,,,Show,Show
 Studio.StartPage.Plugin.PageMenu.Hub,,,Hub,Hub
-Studio.StartPage.Plugin.McpPermissions.RowAds,,,Ad campaigns,Ad campaigns
-Studio.StartPage.Plugin.McpPermissions.RowInventory,,,Inventory,Inventory
-Studio.StartPage.Plugin.McpPermissions.AccountGroups,,,Groups,Groups
-Studio.StartPage.Plugin.McpPermissions.AccessAsk,,,Always ask,Always ask
-Studio.StartPage.Plugin.McpPermissions.AccessDeny,,,Deny,Deny
-Studio.StartPage.Plugin.McpPermissions.AccountDescription,,,"Your account, and the groups you're in.","Your account, and the groups you're in."
-Studio.StartPage.Plugin.McpPermissions.AccountExperiences,,,Experiences,Experiences
-Studio.StartPage.Plugin.McpPermissions.AccountExperiencesNote,,,On your account,On your account
-Studio.StartPage.Plugin.McpPermissions.AccountGroupsNote,,,Every group you're in,Every group you're in
-Studio.StartPage.Plugin.McpPermissions.AccountTitle,,,Account,Account
-Studio.StartPage.Plugin.McpPermissions.AccountYou,,,You,You
-Studio.StartPage.Plugin.McpPermissions.AccountYouNote,,,"Profile, inventory and saves","Profile, inventory and saves"
-Studio.StartPage.Plugin.McpPermissions.AssetsDescription,,,Every inventory agents can reach.,Every inventory agents can reach.
-Studio.StartPage.Plugin.McpPermissions.AssetsStore,,,Creator Store & ads,Creator Store & ads
-Studio.StartPage.Plugin.McpPermissions.AssetsTitle,,,Assets,Assets
-Studio.StartPage.Plugin.McpPermissions.AssetsUploads,,,Uploads & sharing,Uploads & sharing
-Studio.StartPage.Plugin.McpPermissions.AssetsUploadsNote,,,"Models, images, audio and more","Models, images, audio and more"
-Studio.StartPage.Plugin.McpPermissions.Cancel,,,Cancel,Cancel
-Studio.StartPage.Plugin.McpPermissions.CantManage,,,Can't manage,Can't manage
-Studio.StartPage.Plugin.McpPermissions.Capabilities,,,Capabilities,Capabilities
-Studio.StartPage.Plugin.McpPermissions.CapabilitiesDescription,,,"The actions agents can take, from reading your work to publishing it.","The actions agents can take, from reading your work to publishing it."
-Studio.StartPage.Plugin.McpPermissions.ColumnRead,,,Read,Read
-Studio.StartPage.Plugin.McpPermissions.SectionMonetization,,,Monetization,Monetization
-Studio.StartPage.Plugin.McpPermissions.ColumnWrite,,,Write,Write
-Studio.StartPage.Plugin.McpPermissions.DefaultExperience,,,Default,Default
-Studio.StartPage.Plugin.McpPermissions.DefaultNote,,,Every experience that follows Default,Every experience that follows Default
-Studio.StartPage.Plugin.McpPermissions.ExperienceLoadFailed,,,Couldn't load this experience's permissions.,Couldn't load this experience's permissions.
-Studio.StartPage.Plugin.McpPermissions.RowEvents,,,Events,Events
-Studio.StartPage.Plugin.McpPermissions.RowSubs,,,Subscriptions,Subscriptions
-Studio.StartPage.Plugin.McpPermissions.ExperienceLoading,,,Loading this experience's permissions...,Loading this experience's permissions...
-Studio.StartPage.Plugin.McpPermissions.ExperienceLocked,,,You can't manage this experience's permissions.,You can't manage this experience's permissions.
-Studio.StartPage.Plugin.McpPermissions.ExperiencesDescription,,,Set per experience. Experiences without their own settings use Default.,Set per experience. Experiences without their own settings use Default.
-Studio.StartPage.Plugin.McpPermissions.ExperiencesTitle,,,Experiences,Experiences
-Studio.StartPage.Plugin.McpPermissions.FilterNoResults,,,No permissions match “{query}”.,No permissions match “{query}”.
-Studio.StartPage.Plugin.McpPermissions.FilterPlaceholder,,,Search permissions,Search permissions
-Studio.StartPage.Plugin.McpPermissions.FollowsDefault,,,Follows Default,Follows Default
-Studio.StartPage.Plugin.McpPermissions.GroupExperiencesDescription,,,Set per experience. Agents can't do anything in an experience without its own settings.,Set per experience. Agents can't do anything in an experience without its own settings.
-Studio.StartPage.Plugin.McpPermissions.RowListings,,,Creator Store listings,Creator Store listings
-Studio.StartPage.Plugin.McpPermissions.LevelCustom,,,Custom,Custom
-Studio.StartPage.Plugin.McpPermissions.LevelLocked,,,Capabilities · {preset},Capabilities · {preset}
-Studio.StartPage.Plugin.McpPermissions.LevelNone,,,No access,No access
-Studio.StartPage.Plugin.McpPermissions.ListTruncated,,,Some experiences aren't listed because there are more than this page can show. Changes to Account or Assets can't be saved. That includes picking a preset that changes them.,Some experiences aren't listed because there are more than this page can show. Changes to Account or Assets can't be saved. That includes picking a preset that changes them.
-Studio.StartPage.Plugin.McpPermissions.ListTruncatedExperiences,,,Some experiences aren't listed because there are more than this page can show.,Some experiences aren't listed because there are more than this page can show.
-Studio.StartPage.Plugin.McpPermissions.LoadFailed,,,Couldn't load permissions.,Couldn't load permissions.
-Studio.StartPage.Plugin.McpPermissions.Loading,,,Loading permissions...,Loading permissions...
-Studio.StartPage.Plugin.McpPermissions.OwnSettings,,,Own settings · {level},Own settings · {level}
-Studio.StartPage.Plugin.McpPermissions.LocalFolder,,,Local folder access,Local folder access
-Studio.StartPage.Plugin.McpPermissions.LocalFolderNote,,,"On this computer, through Studio","On this computer, through Studio"
-Studio.StartPage.Plugin.McpPermissions.LocalFolderPath,,,Folder path,Folder path
-Studio.StartPage.Plugin.McpPermissions.LocalFolderPathEmpty,,,Enter a path to choose the folder.,Enter a path to choose the folder.
-Studio.StartPage.Plugin.McpPermissions.LocalFolderPathHint,,,Studio asks you to confirm the folder the first time an agent uses it.,Studio asks you to confirm the folder the first time an agent uses it.
-Studio.StartPage.Plugin.McpPermissions.LocalFolderPathPlaceholder,,,Documents/Roblox,Documents/Roblox
-Studio.StartPage.Plugin.McpPermissions.LocalFolderToggle,,,Let agents use a local folder,Let agents use a local folder
-Studio.StartPage.Plugin.McpPermissions.LocalFolderToggleDescription,,,"Agents can read and write files in this folder, and nowhere else on this computer.","Agents can read and write files in this folder, and nowhere else on this computer."
-Studio.StartPage.Plugin.McpPermissions.Locked,,,Set by Capabilities: {preset}. Choose Manual to change it.,Set by Capabilities: {preset}. Choose Manual to change it.
-Studio.StartPage.Plugin.McpPermissions.New,,,New,New
-Studio.StartPage.Plugin.McpPermissions.NoExperiences,,,No experiences yet.,No experiences yet.
-Studio.StartPage.Plugin.McpPermissions.Overview,,,Overview,Overview
-Studio.StartPage.Plugin.McpPermissions.PermissionsAccess,,,Permissions access,Permissions access
-Studio.StartPage.Plugin.McpPermissions.PermissionsControl,,,Permissions control,Permissions control
-Studio.StartPage.Plugin.McpPermissions.PickerFilterPlaceholder,,,Find an experience,Find an experience
-Studio.StartPage.Plugin.McpPermissions.PickerNoMatches,,,No experiences match,No experiences match
-Studio.StartPage.Plugin.McpPermissions.PresetBalanced,,,Balanced,Balanced
-Studio.StartPage.Plugin.McpPermissions.PresetManual,,,Manual,Manual
-Studio.StartPage.Plugin.McpPermissions.PresetReadOnly,,,Read only,Read only
-Studio.StartPage.Plugin.McpPermissions.PresetYolo,,,Yolo,Yolo
-Studio.StartPage.Plugin.McpPermissions.Retry,,,Retry,Retry
-Studio.StartPage.Plugin.McpPermissions.RowAnalytics,,,Analytics,Analytics
-Studio.StartPage.Plugin.McpPermissions.RowAssetperms,,,Asset permissions,Asset permissions
-Studio.StartPage.Plugin.McpPermissions.RowAssets,,,Assets,Assets
-Studio.StartPage.Plugin.McpPermissions.RowBans,,,Bans,Bans
-Studio.StartPage.Plugin.McpPermissions.RowBilling,,,Ad billing,Ad billing
-Studio.StartPage.Plugin.McpPermissions.RowConfig,,,Experience settings,Experience settings
-Studio.StartPage.Plugin.McpPermissions.RowData,,,Data stores,Data stores
-Studio.StartPage.Plugin.McpPermissions.RowDevprod,,,Developer products,Developer products
-Studio.StartPage.Plugin.McpPermissions.RowGforums,,,Forums,Forums
-Studio.StartPage.Plugin.McpPermissions.RowGmembers,,,Members & roles,Members & roles
-Studio.StartPage.Plugin.McpPermissions.RowInstances,,,Place contents,Place contents
-Studio.StartPage.Plugin.McpPermissions.RowLuau,,,Luau tasks,Luau tasks
-Studio.StartPage.Plugin.McpPermissions.RowMemstore,,,Memory store status,Memory store status
-Studio.StartPage.Plugin.McpPermissions.RowMessaging,,,Live server messages,Live server messages
-Studio.StartPage.Plugin.McpPermissions.RowNetwork,,,Internet access,Internet access
-Studio.StartPage.Plugin.McpPermissions.RowNotify,,,Player notifications,Player notifications
-Studio.StartPage.Plugin.McpPermissions.RowOrdered,,,Ordered data stores,Ordered data stores
-Studio.StartPage.Plugin.McpPermissions.RowPasses,,,Passes,Passes
-Studio.StartPage.Plugin.McpPermissions.RowPlaces,,,Edit places,Edit places
-Studio.StartPage.Plugin.McpPermissions.RowProfile,,,Profile & social,Profile & social
-Studio.StartPage.Plugin.McpPermissions.RowPublish,,,Publish places,Publish places
-Studio.StartPage.Plugin.McpPermissions.RowQueues,,,Memory store queues,Memory store queues
-Studio.StartPage.Plugin.McpPermissions.RowSaves,,,Creator Store saves,Creator Store saves
-Studio.StartPage.Plugin.McpPermissions.RowSecrets,,,Secrets,Secrets
-Studio.StartPage.Plugin.McpPermissions.RowSortedmap,,,Memory store sorted maps,Memory store sorted maps
-Studio.StartPage.Plugin.McpPermissions.RowThumbs,,,Thumbnails,Thumbnails
-Studio.StartPage.Plugin.McpPermissions.RowUcreate,,,Create experiences,Create experiences
-Studio.StartPage.Plugin.McpPermissions.Save,,,Save,Save
-Studio.StartPage.Plugin.McpPermissions.SaveFailed,,,Couldn't save permissions. Try again.,Couldn't save permissions. Try again.
-Studio.StartPage.Plugin.McpPermissions.SaveFailedUnreadable,,,"Couldn't save because {names} couldn't be read. Retry them, then save again.","Couldn't save because {names} couldn't be read. Retry them, then save again."
-Studio.StartPage.Plugin.McpPermissions.SaveFailedUnreadableMore,,,"Couldn't save because {names} and {count} more couldn't be read. Retry them, then save again.","Couldn't save because {names} and {count} more couldn't be read. Retry them, then save again."
-Studio.StartPage.Plugin.McpPermissions.Saving,,,Saving permissions...,Saving permissions...
-Studio.StartPage.Plugin.McpPermissions.SectionData,,,Data,Data
-Studio.StartPage.Plugin.McpPermissions.SectionExperience,,,Experience,Experience
-Studio.StartPage.Plugin.McpPermissions.SectionOther,,,Other,Other
-Studio.StartPage.Plugin.McpPermissions.SectionPlayers,,,Players & security,Players & security
-Studio.StartPage.Plugin.McpPermissions.SharedNote,,,"{name} is shared with you, so it doesn't use Default.","{name} is shared with you, so it doesn't use Default."
-Studio.StartPage.Plugin.McpPermissions.SharedWithYou,,,Shared with you,Shared with you
-Studio.StartPage.Plugin.McpPermissions.Subheader,,,Permissions,Permissions
-Studio.StartPage.Plugin.McpPermissions.Unavailable,,,Unavailable,Unavailable
-Studio.StartPage.Plugin.PageMenu.BackgroundAgents,,,Background agents,Background agents
 Studio.ConstraintTool.Plugin.Name,,,Attachment Tool,Attachment Tool
 Studio.ConstraintTool.Plugin.Toolbar,,,Attachment Tool,Attachment Tool
 Studio.ConstraintTool.Plugin.Button,,,Create,Create
@@ -16079,11 +15949,6 @@ Studio.Assistant.AnimationGen.AnimationClipRequired,,,An animation clip is requi
 Studio.Assistant.Permissions.FilterPlaceholder,,,Filter,Filter
 Studio.Assistant.Permissions.FilterNoResults,,,"No permissions match ""{query}""","No permissions match ""{query}"""
 Studio.Assistant.InputArea.DescribeAnIdea,,,Describe an idea,Describe an idea
-Studio.Assistant.GenerationIndicator.StillWorking,,,"Still working on it, please wait…","Still working on it, please wait…"
-Studio.Assistant.Permissions.UnsavedChangesBody,,,Your changes to MCP permissions haven't been saved. Discard them?,Your changes to MCP permissions haven't been saved. Discard them?
-Studio.Assistant.Permissions.UnsavedChangesDiscard,,,Discard changes,Discard changes
-Studio.Assistant.Permissions.UnsavedChangesKeepEditing,,,Keep editing,Keep editing
-Studio.Assistant.Permissions.UnsavedChangesTitle,,,Discard unsaved changes?,Discard unsaved changes?
 Studio.PropertiesPlugin.Plugin.Button,,,Properties Plugin,Properties Plugin
 Studio.PropertiesPlugin.Plugin.Name,,,PropertiesPlugin,PropertiesPlugin
 Studio.PropertiesPlugin.Plugin.Description,,,A template for all your studio plugin needs!,A template for all your studio plugin needs!
@@ -16893,12 +16758,6 @@ Studio.BetaFeatures.TeamTestRemoteOutputDescription,,,"See other participants' o
 Studio.BetaFeatures.TeamTestRemoteOutputTitle,,,Team Test Client Logs,Team Test Client Logs
 Studio.BetaFeatures.AnimatedImagesTitle,,,AnimatedImage,AnimatedImage
 Studio.BetaFeatures.AnimatedImagesDescription,,,"Import .ase, .gif, spritesheets, and image series as AnimatedImages, and configure clips at run-time with the new AnimationPlayer API.","Import .ase, .gif, spritesheets, and image series as AnimatedImages, and configure clips at run-time with the new AnimationPlayer API."
-Studio.BetaFeatures.UIBlurTitle,,,UIBlur,UIBlur
-Studio.BetaFeatures.UIBlurDescription,,,Enables the UIBlur UI component which blurs the content behind its parent GuiObject.,Enables the UIBlur UI component which blurs the content behind its parent GuiObject.
-Studio.BetaFeatures.ScriptAnalysisRulesTitle,,,Expanded Script Analysis,Expanded Script Analysis
-Studio.BetaFeatures.ScriptAnalysisRulesDescription,,,"Adds more lint rules to Script Analysis and the Script Editor, including Roblox API checks, and a Fix All Issues command in the editor's Format menu.","Adds more lint rules to Script Analysis and the Script Editor, including Roblox API checks, and a Fix All Issues command in the editor's Format menu."
-Studio.BetaFeatures.ScriptableAudioTitle,,,Scriptable Audio,Scriptable Audio
-Studio.BetaFeatures.ScriptableAudioDescription,,,"Enables AudioStreamReader, AudioStreamWriter, and AudioRecorder instances which can be used to read, write, and record audio data from scripts.","Enables AudioStreamReader, AudioStreamWriter, and AudioRecorder instances which can be used to read, write, and record audio data from scripts."
 Studio.Warnings.TextChatServiceMigration,,,Your experience has been auto-migrated and will now use TextChatService at runtime.,Your experience has been auto-migrated and will now use TextChatService at runtime.
 Studio.LegacyChatDeprecation.General.Body,,,"Please migrate to TextChatService by setting TextChatService.ChatVersion to TextChatService to ensure compatibility when Legacy is removed. If you are experiencing issues, please click “Learn More” to access documentation.","Please migrate to TextChatService by setting TextChatService.ChatVersion to TextChatService to ensure compatibility when Legacy is removed. If you are experiencing issues, please click “Learn More” to access documentation."
 Studio.LegacyChatDeprecation.Label.Title,,,This project uses the Legacy Chat system,This project uses the Legacy Chat system
@@ -17364,7 +17223,6 @@ Studio.SystemMenu.Tooltip.PublishToRobloxWithNotes,,,Publish active document to 
 Studio.SystemMenu.Title.UIAuthoring,,,Designer,Designer
 Studio.SystemMenu.PublishLatest,,,Publish,Publish
 Studio.SystemMenu.PublishAs,,,Publish As,Publish As
-Studio.SystemMenu.Title.ShowAmbientOcclusion,,,Show Ambient Occlusion,Show Ambient Occlusion
 Studio.PlaceUpload.ErrorMessage.BadRequest,,,Place save was rejected. Check your network and try again later.,Place save was rejected. Check your network and try again later.
 Studio.DistributedScripts.AddBehaviorBindingPopup.CreateBehaviorBindingFmt1,,,Create and bind Behavior: %1,Create and bind Behavior: %1
 Studio.DistributedScripts.AddBehaviorBindingPopup.LineEditText,,,Search for a Behavior to bind to,Search for a Behavior to bind to
@@ -18057,20 +17915,8 @@ Studio.DialogPlugin.Dependencies.IssueRetryable,,,Retryable,Retryable
 Studio.DialogPlugin.Dependencies.Issue,,,Issue,Issue
 Studio.DialogPlugin.Dependencies.PlaceIssuesTitleSingular,,,Fix issues in {count:int} asset,Fix issues in {count:int} asset
 Studio.DialogPlugin.Dependencies.PlaceIssuesTitlePlural,,,Fix issues in {count:int} assets,Fix issues in {count:int} assets
-Studio.DialogPlugin.Dependencies.IssueModerationRejected,,,Violation,Violation
-Studio.DialogPlugin.Dependencies.IssueModerationPending,,,Processing,Processing
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Body.FullAccess,,,"Code you run here has full access to your experience. It can make changes you can't undo, including hiding malicious scripts in your place.","Code you run here has full access to your experience. It can make changes you can't undo, including hiding malicious scripts in your place."
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Body.LikelyScam,,,"If a person, a model, or a popup told you to paste code here, it's likely a scam. Don't paste code you don't understand or trust.","If a person, a model, or a popup told you to paste code here, it's likely a scam. Don't paste code you don't understand or trust."
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Body.NeverAsk,,,Roblox will never ask you to paste code into the Command Bar.,Roblox will never ask you to paste code into the Command Bar.
-Studio.DialogPlugin.CommandBarPasteWarningDialog.PasteButton,,,Paste,Paste
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Phrase.1,,,I trust this code,I trust this code
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Phrase.2,,,allow pasting,allow pasting
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Phrase.3,,,I understand the risks,I understand the risks
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Phrase.4,,,paste anyway,paste anyway
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Phrase.5,,,I reviewed this code,I reviewed this code
-Studio.DialogPlugin.CommandBarPasteWarningDialog.Title,,,Stop! Only paste code you trust,Stop! Only paste code you trust
-Studio.DialogPlugin.CommandBarPasteWarningDialog.TypePrompt,,,"To continue, type: {phrase}","To continue, type: {phrase}"
-Studio.DialogPlugin.CommandBarPasteWarningDialog.UsernamePhrase,,,{username}: {phrase},{username}: {phrase}
+Studio.DialogPlugin.Dependencies.IssueModerationRejected,,,Moderated,Moderated
+Studio.DialogPlugin.Dependencies.IssueModerationPending,,,Pending Moderation,Pending Moderation
 Studio.IndividuallyRoundedCorners.CornerRadiusWarning,,,Overridden by some or all Individual Corners,Overridden by some or all Individual Corners
 Studio.Platform.YouHaveBeenKicked1,,,"You have been kicked by this experience or its moderators. Moderation message: 
 
@@ -18108,7 +17954,6 @@ Studio.AssetQualityValidation.Text.Cancel,,,Cancel,Cancel
 Studio.AssetQualityValidation.Text.SelectAssetType,,,Select Asset Type,Select Asset Type
 Studio.AssetQualityValidation.Text.ValidationTimedOut,,,Validation timed out. Please try again.,Validation timed out. Please try again.
 Studio.AssetQualityValidation.Text.NoIssuesFound,,,No issues found.,No issues found.
-Studio.AssetQualityValidation.Text.SeverityLegend,,,A red icon means the issue blocks upload. A yellow icon means it doesn't. Colors in the 3D view only mark where an issue is.,A red icon means the issue blocks upload. A yellow icon means it doesn't. Colors in the 3D view only mark where an issue is.
 Studio.InputActionManager.Binding.Backward,,,Backward,Backward
 Studio.InputActionManager.Header.Search,,,Search,Search
 Studio.InputActionManager.Plugin.Name,,,Input Action Manager,Input Action Manager
@@ -18394,16 +18239,6 @@ Studio.AnimatedImageImporter.Shell.ClipCountSingular,,,{count:int} clip,{count:i
 Studio.AnimatedImageImporter.Shell.ClipCountPlural,,,{count:int} clips,{count:int} clips
 Studio.AnimatedImageImporter.Shell.FrameCountSingular,,,{count:int} frame,{count:int} frame
 Studio.AnimatedImageImporter.Shell.FrameCountPlural,,,{count:int} frames,{count:int} frames
-Studio.AnimatedImageImporter.Problem.OpenFailedDescription,,,Something went wrong while opening the file. Try again or choose a different file.,Something went wrong while opening the file. Try again or choose a different file.
-Studio.AnimatedImageImporter.Problem.UploadFailedDescriptionWithProblem,,,The upload failed: {problem},The upload failed: {problem}
-Studio.AnimatedImageImporter.Common.Ok,,,OK,OK
-Studio.AnimatedImageImporter.Problem.NoImagesDescription,,,The selected images are empty or couldn't be loaded.,The selected images are empty or couldn't be loaded.
-Studio.AnimatedImageImporter.Problem.NoImagesTitle,,,No images to import,No images to import
-Studio.AnimatedImageImporter.Problem.OpenFailedTitle,,,Couldn't open file,Couldn't open file
-Studio.AnimatedImageImporter.Problem.SliceFailedDescription,,,Something went wrong while slicing the image. Try again.,Something went wrong while slicing the image. Try again.
-Studio.AnimatedImageImporter.Problem.SliceFailedTitle,,,Couldn't slice image,Couldn't slice image
-Studio.AnimatedImageImporter.Problem.UploadFailedDescription,,,Something went wrong while uploading. Try again.,Something went wrong while uploading. Try again.
-Studio.AnimatedImageImporter.Problem.UploadFailedTitle,,,Couldn't create AnimatedImage,Couldn't create AnimatedImage
 Studio.MoveDragger.Plugin.Description,,,Move an Object,Move an Object
 Studio.RotateDragger.Plugin.Description,,,Rotate an Object,Rotate an Object
 Studio.ScaleDragger.Plugin.Description,,,Scale an Object,Scale an Object
@@ -18538,28 +18373,6 @@ Studio.ProjectView.Inspector.AssetIdNotPublished,,,Not published yet,Not publish
 Studio.ProjectView.Dialog.ImportNeedsTeamCreateTitle,,,Turn on Team Create to import,Turn on Team Create to import
 Studio.ProjectView.Dialog.ImportNeedsTeamCreatePublishedBody,,,Importing files from your computer needs Team Create. Turning it on publishes your current changes and reopens the place.,Importing files from your computer needs Team Create. Turning it on publishes your current changes and reopens the place.
 Studio.ProjectView.Dialog.ImportNeedsTeamCreateUnpublishedBody,,,"Importing files from your computer needs Team Create. Save the place to Roblox with Team Create on, then try again.","Importing files from your computer needs Team Create. Save the place to Roblox with Team Create on, then try again."
-Studio.ProjectView.Inspector.RenameFailed,,,Couldn't rename the Compute Function.,Couldn't rename the Compute Function.
-Studio.ProjectView.Inspector.ConfigUnavailable,,,Couldn't load config.json.,Couldn't load config.json.
-Studio.ProjectView.Inspector.ValueQueueTrigger,,,Queue,Queue
-Studio.ProjectView.Tree.ComputeFunctionsSection,,,Compute Functions,Compute Functions
-Studio.ProjectView.Tree.ComputeFunctionAssetId,,,Asset {id},Asset {id}
-Studio.ProjectView.Tree.ComputeFunctionSessionId,,,Unsaved · {id},Unsaved · {id}
-Studio.ProjectView.Menu.AddScript,,,New Script,New Script
-Studio.ProjectView.Inspector.LabelName,,,Name,Name
-Studio.ProjectView.Inspector.LabelEntryScript,,,Entry script,Entry script
-Studio.ProjectView.Inspector.LabelTrigger,,,Trigger,Trigger
-Studio.ProjectView.Inspector.LabelQueueName,,,Queue name,Queue name
-Studio.ProjectView.Inspector.QueueNamePlaceholder,,,Enter a queue name,Enter a queue name
-Studio.ProjectView.Inspector.LabelConfig,,,Config,Config
-Studio.ProjectView.Inspector.ConfigProblem,,,Fix config.json: {message},Fix config.json: {message}
-Studio.ProjectView.Inspector.ConfigUnreadable,,,"config.json can't be read, so edit it in the Script Editor: {message}","config.json can't be read, so edit it in the Script Editor: {message}"
-Studio.ProjectView.Inspector.ConfigSaveFailed,,,Couldn't change the setting: {message},Couldn't change the setting: {message}
-Studio.ProjectView.Menu.SaveComputeFunction,,,Save,Save
-Studio.ProjectView.Inspector.ValueNotSaved,,,Not saved,Not saved
-Studio.ProjectView.Inspector.LabelLoadComputeFunction,,,Load by asset ID,Load by asset ID
-Studio.ProjectView.Inspector.LoadFailed,,,Couldn't load the Compute Function: {message},Couldn't load the Compute Function: {message}
-Studio.ProjectView.Inspector.ComputeFunctionUnsavedChanges,,,Unsaved changes. They save when you save the place.,Unsaved changes. They save when you save the place.
-Studio.ProjectView.Tree.ComputeFunctionUnsavedChanges,,,Unsaved changes,Unsaved changes
 Studio.SdfTerrainEditor.BrushSettings.Strength,,,Strength,Strength
 Studio.SdfTerrainEditor.SplineToolbar.LockDescription,,,Locked tangents rotate and resize together.,Locked tangents rotate and resize together.
 Studio.SdfTerrainEditor.Category.TransformSettings,,,Transform Settings,Transform Settings
@@ -18768,7 +18581,7 @@ Studio.SdfTerrainEditor.BrushSettings.Roundness,,,Roundness,Roundness
 Studio.SdfTerrainEditor.BrushSettings.Snapping,,,Snapping,Snapping
 Studio.SdfTerrainEditor.BrushShape.Octahedron,,,Octahedron,Octahedron
 Studio.SdfTerrainEditor.BrushShape.Plateau,,,Plateau,Plateau
-Studio.SdfTerrainEditor.BrushShape.Taper,,,Box,Box
+Studio.SdfTerrainEditor.BrushShape.Taper,,,Taper,Taper
 Studio.SdfTerrainEditor.BrushSizeAxis.BaseDiameter,,,B,B
 Studio.SdfTerrainEditor.BrushSizeAxis.Depth,,,D,D
 Studio.SdfTerrainEditor.BrushSizeAxis.Height,,,H,H
@@ -18839,38 +18652,6 @@ Studio.SdfTerrainEditor.PlaneLock.Up,,,Up,Up
 Studio.SdfTerrainEditor.BrushSettings.Falloff,,,Falloff,Falloff
 Studio.SdfTerrainEditor.BaseTool.FillWater,,,Fill Water,Fill Water
 Studio.SdfTerrainEditor.BaseTool.Wax,,,Wax,Wax
-Studio.SdfTerrainEditor.DrawMode.Point,,,Stamp,Stamp
-Studio.SdfTerrainEditor.BrushSettings.DrawMode,,,Draw Mode,Draw Mode
-Studio.SdfTerrainEditor.DrawMode.Stroke,,,Stroke,Stroke
-Studio.SdfTerrainEditor.DrawMode.Stamp,,,Stamp,Stamp
-Studio.SdfTerrainEditor.WaterMethod.RegionEdit,,,Manual,Manual
-Studio.SdfTerrainEditor.BaseTool.Select.Tooltip,,,Selects a terrain region to transform,Selects a terrain region to transform
-Studio.SdfTerrainEditor.BrushSettings.Mask,,,Mask,Mask
-Studio.SdfTerrainEditor.BrushSettings.MaskScale,,,Mask Scale,Mask Scale
-Studio.SdfTerrainEditor.Category.WaterSettings,,,Water Settings,Water Settings
-Studio.SdfTerrainEditor.DecalSettings.AddSelectedDecal,,,Add selected decal as Preset,Add selected decal as Preset
-Studio.SdfTerrainEditor.DecalSettings.PresetLabel,,,Preset,Preset
-Studio.SdfTerrainEditor.PlaneSettings.Plane,,,Plane,Plane
-Studio.SdfTerrainEditor.WaterMethod.Point,,,Auto,Auto
-Studio.SdfTerrainEditor.WaterMode.Evaporate,,,Evaporate,Evaporate
-Studio.SdfTerrainEditor.WaterMode.Fill,,,Fill,Fill
-Studio.SdfTerrainEditor.WaterSettings.Apply,,,Apply,Apply
-Studio.SdfTerrainEditor.WaterSettings.FillRegion,,,Fill Region,Fill Region
-Studio.SdfTerrainEditor.WaterSettings.Method,,,Method,Method
-Studio.SdfTerrainEditor.WaterSettings.Mode,,,Mode,Mode
-Studio.SdfTerrainEditor.BaseTool.Draw.Tooltip,,,Hand draw or stamp shapes on terrain,Hand draw or stamp shapes on terrain
-Studio.SdfTerrainEditor.BaseTool.Sculpt.Tooltip,,,Gradually raises or lowers terrain to create elevations,Gradually raises or lowers terrain to create elevations
-Studio.SdfTerrainEditor.BaseTool.Paint.Tooltip,,,Paint or replace a material in affected area,Paint or replace a material in affected area
-Studio.SdfTerrainEditor.BaseTool.Flatten.Tooltip,,,Levels terrain against a plane to create flat surfaces,Levels terrain against a plane to create flat surfaces
-Studio.SdfTerrainEditor.BaseTool.Smooth.Tooltip,,,Softens bumps and sharp edges to even out the terrain surface,Softens bumps and sharp edges to even out the terrain surface
-Studio.SdfTerrainEditor.BaseTool.Water.Tooltip,,,Fills or evaporates water in cavities or region,Fills or evaporates water in cavities or region
-Studio.SdfTerrainEditor.BaseTool.Fill.Tooltip,,,Select a terrain region then fill or replace it using a material,Select a terrain region then fill or replace it using a material
-Studio.SdfTerrainEditor.BaseTool.Transform.Tooltip,,,"Move, rotate, or scale a selected terrain region","Move, rotate, or scale a selected terrain region"
-Studio.SdfTerrainEditor.PlaneSettings.Plane.SurfaceTooltip,,,Aligns the brush to the terrain surface under the cursor,Aligns the brush to the terrain surface under the cursor
-Studio.SdfTerrainEditor.PlaneSettings.Plane.UpTooltip,,,Aligns the brush always facing straight up,Aligns the brush always facing straight up
-Studio.SdfTerrainEditor.PlaneSettings.Plane.ScreenTooltip,,,Aligns the brush on a plane facing the camera,Aligns the brush on a plane facing the camera
-Studio.SdfTerrainEditor.PlaneSettings.Plane.ManualTooltip,,,Aligns the brush on a plane specified manually,Aligns the brush on a plane specified manually
-Studio.SdfTerrainEditor.PlaneSettings.LockPlane.Tooltip,,,Locks the brush to a plane captured on initial click instead of continuously updating it,Locks the brush to a plane captured on initial click instead of continuously updating it
 Studio.Permissions.Scope.AssetWrite,,,"Upload, update, archive, restore, and roll back assets.","Upload, update, archive, restore, and roll back assets."
 Studio.Permissions.Category.AssetsName,,,Publish & manage assets,Publish & manage assets
 Studio.Permissions.Scope.StoreProductRead,,,Read Creator Store product listings and search the toolbox.,Read Creator Store product listings and search the toolbox.
@@ -19067,15 +18848,3 @@ Studio.TeamTestSessions.Plugin.TeamTestJoin,,,Join,Join
 Studio.TeamTestSessions.Plugin.RenameTeamTest_NameLabel,,,Name,Name
 Studio.TeamTestSessions.Plugin.RenameTeamTest_Save,,,Save,Save
 Studio.TeamTestSessions.Plugin.RenameTeamTest_Cancel,,,Cancel,Cancel
-Studio.BuildPlugin.Plugin.Name,,,Build,Build
-Studio.BuildPlugin.Plugin.Button,,,Build,Build
-Studio.BuildPlugin.Plugin.Description,,,Build,Build
-Studio.FlagEditor.Window.Title,,,Flag Editor,Flag Editor
-Studio.FlagEditor.Dialog.AppliedTitle,,,Flag Overrides Applied,Flag Overrides Applied
-Studio.FlagEditor.Dialog.AppliedBody,,,"Flag overrides changes have been applied dynamically, studio behavior may be unstable until the next restart.","Flag overrides changes have been applied dynamically, studio behavior may be unstable until the next restart."
-Studio.FlagEditor.Dialog.SavedTitle,,,Overrides Saved,Overrides Saved
-Studio.FlagEditor.Dialog.SavedBody,,,You must restart Studio for fast flag changes to take effect.,You must restart Studio for fast flag changes to take effect.
-Studio.FlagEditor.Dialog.RestartFailedBody,,,Couldn't restart Studio. You must restart Studio for fast flag changes to take effect.,Couldn't restart Studio. You must restart Studio for fast flag changes to take effect.
-Studio.FlagEditor.Button.Ok,,,OK,OK
-Studio.FlagEditor.Button.RestartLater,,,Restart Later,Restart Later
-Studio.FlagEditor.Button.Restart,,,Restart,Restart

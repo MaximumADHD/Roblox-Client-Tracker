@@ -19,7 +19,6 @@ AdornSelfLitVS,Vertex
 AdornUnlitFS,Fragment
 AdornVS,Vertex
 AdvSkyEnvFS,Fragment
-AdvSkyEnvVS,Vertex
 AdvSkyFS,Fragment
 AdvSkyLinearEnvFS,Fragment
 AdvSkyLinearFS,Fragment
@@ -221,6 +220,7 @@ DefaultUnifiedSurfaceAppearanceFS_00000810,Fragment
 DefaultUnifiedSurfaceAppearanceFS_02000800,Fragment
 DefaultUnifiedSurfaceAppearanceFS_02000810,Fragment
 DefaultUnifiedSurfaceAppearanceFS_10000010,Fragment
+DefaultUnifiedSurfaceAppearanceFS_10000410,Fragment
 DefaultUnifiedSurfaceAppearanceFS_12000000,Fragment
 DefaultUnifiedSurfaceAppearanceFS_12000010,Fragment
 DefaultUnifiedSurfaceAppearanceFS_12000400,Fragment
@@ -331,7 +331,6 @@ PassThroughPosViewportVS,Vertex
 PassThroughPosVS,Vertex
 PassThroughRedFS,Fragment
 PassThroughRotationVS,Vertex
-PassThroughUvTransformVS,Vertex
 PassThroughViewportRotationVS,Vertex
 PassThroughViewportVS,Vertex
 PassThroughVS,Vertex
@@ -408,7 +407,6 @@ TrailVS,Vertex
 TrailVSLight,Vertex
 TrailVSQuad,Vertex
 TrailVSQuadLight,Vertex
-UIBackdropSceneCaptureFS,Fragment
 UIBlurDualKawaseDownFS,Fragment
 UIBlurDualKawaseUpFS,Fragment
 UIBlurGaussianFS,Fragment
