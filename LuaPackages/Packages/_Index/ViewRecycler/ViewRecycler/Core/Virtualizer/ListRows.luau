@@ -3,6 +3,7 @@
 -- Slot binding and keeps one immutable View state. Rows track their own staleness,
 -- so an apply reads only the keys, payloads, and layouts that may have moved.
 local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
+local FFlagViewRecyclerReact085 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact085
 local Src = script:FindFirstAncestor("ViewRecycler")
 
 local DataSource = require(Src.Core.DataSource)
@@ -40,6 +41,9 @@ export type ViewState<T> = {
 	canvasPlacement: Placement.ItemPlacement,
 	viewportPlacement: Placement.ItemPlacement?,
 	contentStartOffset: number,
+	-- True for an Arriving Item: it mounted unmeasured in the transaction
+	-- that applied a DataSource change, and is not measured yet.
+	arriving: boolean,
 }
 
 export type MountedView<ItemView, T> = {
@@ -125,6 +129,7 @@ type Row<ItemView, T, ItemViewType> = {
 	epoch: number,
 	entered: boolean,
 	changed: boolean,
+	arriving: boolean,
 	state: ViewState<T>,
 	record: MountedView<ItemView, T>,
 }
@@ -308,6 +313,9 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 	local payloadsDirty = false
 	local layoutDirty = false
 	local updatedKeys: { [string]: boolean } = {}
+	-- Rows that enter in the next apply arrive: a DataSource change is
+	-- placing them beside rows already mounted.
+	local arrivalsPending = false
 
 	-- Keys of the last released range stay valid for reactivation until a
 	-- data change moves keys inside that range.
@@ -322,6 +330,9 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 	end
 
 	local function noteDataChange(changeBatch: Types.DataSourceChangeBatch)
+		if FFlagViewRecyclerReact085 then
+			arrivalsPending = applied and #rows > 0
+		end
 		for _, change in changeBatch.changes do
 			local kind = change.type
 			if kind == DataSourceChangeType.Reset then
@@ -371,7 +382,8 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 		itemLayout: Types.ItemLayout,
 		canvasPlacement: Placement.ItemPlacement,
 		viewportPlacement: Placement.ItemPlacement?,
-		contentStartOffset: number
+		contentStartOffset: number,
+		arriving: boolean
 	): boolean
 		local state = row.state
 		local assignment = row.assignment
@@ -384,6 +396,7 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 			and state.canvasPlacement == canvasPlacement
 			and state.viewportPlacement == viewportPlacement
 			and state.contentStartOffset == contentStartOffset
+			and state.arriving == arriving
 			and row.record.itemView == row.view
 		then
 			return false
@@ -396,6 +409,7 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 			canvasPlacement = canvasPlacement,
 			viewportPlacement = viewportPlacement,
 			contentStartOffset = contentStartOffset,
+			arriving = arriving,
 		})
 		row.state = nextState
 		row.record = table.freeze({ itemView = row.view, state = nextState })
@@ -435,6 +449,7 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 			epoch = currentEpoch,
 			entered = true,
 			changed = true,
+			arriving = arrivalsPending,
 		} :: any
 		enteredCount += 1
 		table.insert(slots, row :: any)
@@ -513,7 +528,11 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 		if placement ~= nil or (state ~= nil and state.canvasPlacement ~= EMPTY_PLACEMENT) then
 			canvasPlacement, viewportPlacement = resolvePlacement(placement, scrollOffset, state)
 		end
-		if publish(row, itemLayout, canvasPlacement, viewportPlacement, contentStartOffset) then
+		if row.arriving then
+			local isItemMeasured = layout.isItemMeasured
+			row.arriving = index ~= nil and not row.side and isItemMeasured ~= nil and not isItemMeasured(index)
+		end
+		if publish(row, itemLayout, canvasPlacement, viewportPlacement, contentStartOffset, row.arriving) then
 			if row.entered then
 				entered = if table.isfrozen(entered) then {} else entered
 				table.insert(entered, row.record)
@@ -609,6 +628,7 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 			and not hasUpdates
 			and plan == appliedPlan
 		then
+			arrivalsPending = false
 			return nil, nil
 		end
 
@@ -874,6 +894,7 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 			table.clear(updatedKeys)
 		end
 		releasedKeys = nil
+		arrivalsPending = false
 
 		local departed = changes.departed
 		if not orderChanged and #entered == 0 and #updated == 0 and #departed == 0 then
@@ -921,6 +942,7 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 			releasedKeys = nil
 		end
 		keysDirty = false
+		arrivalsPending = false
 		local views = binder.releaseAll()
 		rows = {}
 		sideRows = {}
@@ -974,6 +996,9 @@ local function createListRows<ItemView, T, ItemViewType>(options: Options<ItemVi
 				local row = rowsByView[measurement.itemView]
 				local state = measurement.state
 				if row ~= nil and measuresSameContent(row.state, state) then
+					-- Its measurement ends the arrival, which the next apply
+					-- publishes even when no length changed.
+					layoutDirty = layoutDirty or row.arriving
 					table.insert(accepted, {
 						index = row.index,
 						key = row.key,

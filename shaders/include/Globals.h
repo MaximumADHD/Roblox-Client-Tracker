@@ -20,7 +20,7 @@ struct Globals
     vec4 ShadowMatrix0;
     vec4 ShadowMatrix1;
     vec4 ShadowMatrix2;
-    vec4 RefractionBias_FadeDistance_GlowFactor_Free;
+    vec4 RefractionBias_FadeDistance_MacroOccScale_MicroOccScale;
     vec4 TextureData_ShadowInfo;
     vec4 SkyGradientTop_EnvDiffuse;
     vec4 SkyGradientBottom_EnvSpec;
@@ -49,4 +49,5 @@ struct Globals
     vec4 SkyboxRotation0;
     vec4 SkyboxRotation1;
     vec4 SkyboxRotation2;
+    vec4 OcclusionFadeParams;
 };

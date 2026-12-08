@@ -4,8 +4,8 @@ struct ScreenSpaceSSAOCB
     vec4 ViewportScale;
     vec4 SSAOParams;
     vec4 SSAOFilterParams;
-    vec4 Params3_UNUSED;
-    vec4 Params4_UNUSED;
+    vec4 HbaoNormalBias;
+    vec4 SSAOTuning;
     vec3 ViewSpaceScale;
     float isPerspective;
     vec3 ViewSpaceBias;
