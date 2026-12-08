@@ -10,43 +10,46 @@ PROTO_0:
        12 SETTABLEKS                       R4 R3 K1 ["standardizedFields"]
        14 NAMECALL                         R0 R0 K10 ["LogCounter"]
        16 CALL                             R0 3 1
-       17 FASTCALL1                        ASSERT R0 ; [+3]
-       18 MOVE                             R2 R0
-       19 GETIMPORT                        R1 K12 [assert]
-       21 CALL                             R1 1 0
-       22 GETUPVAL                         R1 0
-       23 GETUPVAL                         R3 2
-       24 DUPTABLE                         R4 K15 [{[1], ["standardizedFields"], ["eventContext"] = "my_context"}]
-       25 DUPTABLE                         R5 K22 [{["customField1"] = "meow meow", ["customField2"] = 123, ["customField3"] = True}]
-       26 SETTABLEKS                       R5 R4 K0 ["customFields"]
-       28 NEWTABLE                         R5 0 3
-       30 GETIMPORT                        R6 K9 [Enum.TelemetryStandardizedField.AddOsInfo]
-       32 GETIMPORT                        R7 K24 [Enum.TelemetryStandardizedField.AddSessionInfo]
-       34 GETIMPORT                        R8 K26 [Enum.TelemetryStandardizedField.AddUniverseId]
-       36 SETLIST                          R5 R6 3 [1]
-       38 SETTABLEKS                       R5 R4 K1 ["standardizedFields"]
-       40 NAMECALL                         R1 R1 K27 ["LogEvent"]
-       42 CALL                             R1 3 1
-       43 FASTCALL1                        ASSERT R1 ; [+3]
-       44 MOVE                             R3 R1
-       45 GETIMPORT                        R2 K12 [assert]
-       47 CALL                             R2 1 0
-       48 GETUPVAL                         R2 0
-       49 GETUPVAL                         R4 3
-       50 DUPTABLE                         R5 K2 [{"customFields", "standardizedFields"}]
-       51 DUPTABLE                         R6 K30 [{["exampleField"] = "throttled"}]
-       52 SETTABLEKS                       R6 R5 K0 ["customFields"]
-       54 NEWTABLE                         R6 0 1
-       56 GETIMPORT                        R7 K24 [Enum.TelemetryStandardizedField.AddSessionInfo]
-       58 SETLIST                          R6 R7 1 [1]
-       60 SETTABLEKS                       R6 R5 K1 ["standardizedFields"]
-       62 NAMECALL                         R2 R2 K27 ["LogEvent"]
-       64 CALL                             R2 3 1
-       65 FASTCALL1                        ASSERT R2 ; [+3]
-       66 MOVE                             R4 R2
-       67 GETIMPORT                        R3 K12 [assert]
-       69 CALL                             R3 1 0
-       70 RETURN                           R0 0
+       17 FASTCALL2K                       ASSERT R0 K11 ; [+5]
+       19 MOVE                             R2 R0
+       20 LOADK                            R3 K11 ["LogCounter rejected CounterExampleEvent or its data"]
+       21 GETIMPORT                        R1 K13 [assert]
+       23 CALL                             R1 2 0
+       24 GETUPVAL                         R1 0
+       25 GETUPVAL                         R3 2
+       26 DUPTABLE                         R4 K16 [{[1], ["standardizedFields"], ["eventContext"] = "my_context"}]
+       27 DUPTABLE                         R5 K23 [{["customField1"] = "meow meow", ["customField2"] = 123, ["customField3"] = True}]
+       28 SETTABLEKS                       R5 R4 K0 ["customFields"]
+       30 NEWTABLE                         R5 0 3
+       32 GETIMPORT                        R6 K9 [Enum.TelemetryStandardizedField.AddOsInfo]
+       34 GETIMPORT                        R7 K25 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       36 GETIMPORT                        R8 K27 [Enum.TelemetryStandardizedField.AddUniverseId]
+       38 SETLIST                          R5 R6 3 [1]
+       40 SETTABLEKS                       R5 R4 K1 ["standardizedFields"]
+       42 NAMECALL                         R1 R1 K28 ["LogEvent"]
+       44 CALL                             R1 3 1
+       45 FASTCALL2K                       ASSERT R1 K29 ; [+5]
+       47 MOVE                             R3 R1
+       48 LOADK                            R4 K29 ["LogEvent rejected EventExampleEvent or its data"]
+       49 GETIMPORT                        R2 K13 [assert]
+       51 CALL                             R2 2 0
+       52 GETUPVAL                         R2 0
+       53 GETUPVAL                         R4 3
+       54 DUPTABLE                         R5 K2 [{"customFields", "standardizedFields"}]
+       55 DUPTABLE                         R6 K32 [{["exampleField"] = "throttled"}]
+       56 SETTABLEKS                       R6 R5 K0 ["customFields"]
+       58 NEWTABLE                         R6 0 1
+       60 GETIMPORT                        R7 K25 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       62 SETLIST                          R6 R7 1 [1]
+       64 SETTABLEKS                       R6 R5 K1 ["standardizedFields"]
+       66 NAMECALL                         R2 R2 K28 ["LogEvent"]
+       68 CALL                             R2 3 1
+       69 FASTCALL2K                       ASSERT R2 K33 ; [+5]
+       71 MOVE                             R4 R2
+       72 LOADK                            R5 K33 ["LogEvent rejected ThrottledEventExample or its data"]
+       73 GETIMPORT                        R3 K13 [assert]
+       75 CALL                             R3 2 0
+       76 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

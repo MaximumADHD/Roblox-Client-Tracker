@@ -41,64 +41,62 @@ PROTO_4:
         5 GETTABLEKS                       R2 R2 K2 ["createElement"]
         7 LOADK                            R3 K3 ["Frame"]
         8 DUPTABLE                         R4 K7 [{["BackgroundTransparency"] = 1, ["Size"]}]
-        9 GETIMPORT                        R5 K10 [UDim2.new]
+        9 GETIMPORT                        R5 K10 [UDim2.fromScale]
        11 LOADN                            R6 1
-       12 LOADN                            R7 0
-       13 LOADN                            R8 1
-       14 LOADN                            R9 0
-       15 CALL                             R5 4 1
-       16 SETTABLEKS                       R5 R4 K6 ["Size"]
-       18 DUPTABLE                         R5 K15 [{"AvatarPrompt", "LoadingPrompt", "ErrorPrompt", "RedirectRigPrompt"}]
-       19 GETUPVAL                         R7 1
-       20 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
-       22 GETTABLEKS                       R7 R7 K17 ["AVATAR"]
-       24 JUMPIFEQ                         R1 R7 ; [+2]
-       26 LOADB                            R6 0 +1
-       27 LOADB                            R6 1
-       28 JUMPIFNOT                        R6 ; [+5]
-       29 GETUPVAL                         R6 0
-       30 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       32 GETUPVAL                         R7 2
-       33 CALL                             R6 1 1
-       34 SETTABLEKS                       R6 R5 K11 ["AvatarPrompt"]
-       36 GETUPVAL                         R7 1
-       37 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
-       39 GETTABLEKS                       R7 R7 K18 ["LOADING"]
-       41 JUMPIFEQ                         R1 R7 ; [+2]
-       43 LOADB                            R6 0 +1
-       44 LOADB                            R6 1
-       45 JUMPIFNOT                        R6 ; [+5]
-       46 GETUPVAL                         R6 0
-       47 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       49 GETUPVAL                         R7 3
-       50 CALL                             R6 1 1
-       51 SETTABLEKS                       R6 R5 K12 ["LoadingPrompt"]
-       53 GETUPVAL                         R7 1
-       54 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
-       56 GETTABLEKS                       R7 R7 K19 ["ERROR"]
-       58 JUMPIFEQ                         R1 R7 ; [+2]
-       60 LOADB                            R6 0 +1
-       61 LOADB                            R6 1
-       62 JUMPIFNOT                        R6 ; [+5]
-       63 GETUPVAL                         R6 0
-       64 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       66 GETUPVAL                         R7 4
-       67 CALL                             R6 1 1
-       68 SETTABLEKS                       R6 R5 K13 ["ErrorPrompt"]
-       70 GETUPVAL                         R7 1
-       71 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
-       73 GETTABLEKS                       R7 R7 K20 ["REDIRECT_RIG"]
-       75 JUMPIFEQ                         R1 R7 ; [+2]
-       77 LOADB                            R6 0 +1
-       78 LOADB                            R6 1
-       79 JUMPIFNOT                        R6 ; [+5]
-       80 GETUPVAL                         R6 0
-       81 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       83 GETUPVAL                         R7 5
-       84 CALL                             R6 1 1
-       85 SETTABLEKS                       R6 R5 K14 ["RedirectRigPrompt"]
-       87 CALL                             R2 3 -1
-       88 RETURN                           R2 -1
+       12 LOADN                            R7 1
+       13 CALL                             R5 2 1
+       14 SETTABLEKS                       R5 R4 K6 ["Size"]
+       16 DUPTABLE                         R5 K15 [{"AvatarPrompt", "LoadingPrompt", "ErrorPrompt", "RedirectRigPrompt"}]
+       17 GETUPVAL                         R7 1
+       18 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
+       20 GETTABLEKS                       R7 R7 K17 ["AVATAR"]
+       22 JUMPIFEQ                         R1 R7 ; [+2]
+       24 LOADB                            R6 0 +1
+       25 LOADB                            R6 1
+       26 JUMPIFNOT                        R6 ; [+5]
+       27 GETUPVAL                         R6 0
+       28 GETTABLEKS                       R6 R6 K2 ["createElement"]
+       30 GETUPVAL                         R7 2
+       31 CALL                             R6 1 1
+       32 SETTABLEKS                       R6 R5 K11 ["AvatarPrompt"]
+       34 GETUPVAL                         R7 1
+       35 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
+       37 GETTABLEKS                       R7 R7 K18 ["LOADING"]
+       39 JUMPIFEQ                         R1 R7 ; [+2]
+       41 LOADB                            R6 0 +1
+       42 LOADB                            R6 1
+       43 JUMPIFNOT                        R6 ; [+5]
+       44 GETUPVAL                         R6 0
+       45 GETTABLEKS                       R6 R6 K2 ["createElement"]
+       47 GETUPVAL                         R7 3
+       48 CALL                             R6 1 1
+       49 SETTABLEKS                       R6 R5 K12 ["LoadingPrompt"]
+       51 GETUPVAL                         R7 1
+       52 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
+       54 GETTABLEKS                       R7 R7 K19 ["ERROR"]
+       56 JUMPIFEQ                         R1 R7 ; [+2]
+       58 LOADB                            R6 0 +1
+       59 LOADB                            R6 1
+       60 JUMPIFNOT                        R6 ; [+5]
+       61 GETUPVAL                         R6 0
+       62 GETTABLEKS                       R6 R6 K2 ["createElement"]
+       64 GETUPVAL                         R7 4
+       65 CALL                             R6 1 1
+       66 SETTABLEKS                       R6 R5 K13 ["ErrorPrompt"]
+       68 GETUPVAL                         R7 1
+       69 GETTABLEKS                       R7 R7 K16 ["SCREENS"]
+       71 GETTABLEKS                       R7 R7 K20 ["REDIRECT_RIG"]
+       73 JUMPIFEQ                         R1 R7 ; [+2]
+       75 LOADB                            R6 0 +1
+       76 LOADB                            R6 1
+       77 JUMPIFNOT                        R6 ; [+5]
+       78 GETUPVAL                         R6 0
+       79 GETTABLEKS                       R6 R6 K2 ["createElement"]
+       81 GETUPVAL                         R7 5
+       82 CALL                             R6 1 1
+       83 SETTABLEKS                       R6 R5 K14 ["RedirectRigPrompt"]
+       85 CALL                             R2 3 -1
+       86 RETURN                           R2 -1
 
 PROTO_5:
         0 MOVE                             R1 R0

@@ -5,79 +5,73 @@ PROTO_0:
         6 GETTABLEKS                       R4 R1 K3 ["Position"]
         8 GETTABLEKS                       R5 R1 K4 ["Size"]
        10 GETTABLEKS                       R6 R1 K5 ["ZIndex"]
-       12 GETIMPORT                        R7 K8 [UDim2.new]
-       14 LOADN                            R8 0
-       15 GETTABLEKS                       R10 R5 K10 ["Y"]
-       17 GETTABLEKS                       R10 R10 K11 ["Offset"]
-       19 SUBK                             R9 R10 K9 [4]
-       20 LOADN                            R10 0
-       21 GETTABLEKS                       R12 R5 K10 ["Y"]
-       23 GETTABLEKS                       R12 R12 K11 ["Offset"]
-       25 SUBK                             R11 R12 K9 [4]
-       26 CALL                             R7 4 1
-       27 GETTABLEKS                       R8 R1 K12 ["Primary"]
-       29 JUMPIFNOT                        R8 ; [+3]
-       30 GETTABLEKS                       R9 R3 K13 ["primaryClusterColor"]
-       32 JUMPIF                           R9 ; [+2]
-       33 GETTABLEKS                       R9 R3 K14 ["clusterColor"]
-       35 GETUPVAL                         R10 0
-       36 GETTABLEKS                       R10 R10 K15 ["createElement"]
-       38 LOADK                            R11 K16 ["Frame"]
-       39 DUPTABLE                         R12 K21 [{["BackgroundColor3"], ["ZIndex"], ["Position"], ["AnchorPoint"], ["BorderSizePixel"] = 0, ["Size"]}]
-       40 SETTABLEKS                       R9 R12 K17 ["BackgroundColor3"]
-       42 SETTABLEKS                       R6 R12 K5 ["ZIndex"]
-       44 SETTABLEKS                       R4 R12 K3 ["Position"]
-       46 GETIMPORT                        R13 K23 [Vector2.new]
-       48 LOADN                            R14 0
-       49 LOADK                            R15 K24 [0.5]
-       50 CALL                             R13 2 1
-       51 SETTABLEKS                       R13 R12 K18 ["AnchorPoint"]
-       53 SETTABLEKS                       R5 R12 K4 ["Size"]
-       55 DUPTABLE                         R13 K27 [{"LeftDiamond", "RightDiamond"}]
-       56 GETUPVAL                         R14 0
-       57 GETTABLEKS                       R14 R14 K15 ["createElement"]
-       59 LOADK                            R15 K16 ["Frame"]
-       60 DUPTABLE                         R16 K30 [{["BackgroundColor3"], ["Position"], ["ZIndex"], ["Size"], ["BorderSizePixel"] = 0, ["AnchorPoint"], ["Rotation"] = 45}]
-       61 SETTABLEKS                       R9 R16 K17 ["BackgroundColor3"]
-       63 GETIMPORT                        R17 K8 [UDim2.new]
-       65 LOADN                            R18 0
-       66 LOADN                            R19 0
-       67 LOADK                            R20 K24 [0.5]
-       68 LOADN                            R21 0
-       69 CALL                             R17 4 1
-       70 SETTABLEKS                       R17 R16 K3 ["Position"]
-       72 SETTABLEKS                       R6 R16 K5 ["ZIndex"]
-       74 SETTABLEKS                       R7 R16 K4 ["Size"]
-       76 GETIMPORT                        R17 K23 [Vector2.new]
-       78 LOADK                            R18 K24 [0.5]
-       79 LOADK                            R19 K24 [0.5]
-       80 CALL                             R17 2 1
-       81 SETTABLEKS                       R17 R16 K18 ["AnchorPoint"]
-       83 CALL                             R14 2 1
-       84 SETTABLEKS                       R14 R13 K25 ["LeftDiamond"]
-       86 GETUPVAL                         R14 0
-       87 GETTABLEKS                       R14 R14 K15 ["createElement"]
-       89 LOADK                            R15 K16 ["Frame"]
-       90 DUPTABLE                         R16 K30 [{["BackgroundColor3"], ["Position"], ["ZIndex"], ["Size"], ["BorderSizePixel"] = 0, ["AnchorPoint"], ["Rotation"] = 45}]
-       91 SETTABLEKS                       R9 R16 K17 ["BackgroundColor3"]
-       93 GETIMPORT                        R17 K8 [UDim2.new]
-       95 LOADN                            R18 1
-       96 LOADN                            R19 0
-       97 LOADK                            R20 K24 [0.5]
-       98 LOADN                            R21 0
-       99 CALL                             R17 4 1
-      100 SETTABLEKS                       R17 R16 K3 ["Position"]
-      102 SETTABLEKS                       R6 R16 K5 ["ZIndex"]
-      104 SETTABLEKS                       R7 R16 K4 ["Size"]
-      106 GETIMPORT                        R17 K23 [Vector2.new]
-      108 LOADK                            R18 K24 [0.5]
-      109 LOADK                            R19 K24 [0.5]
-      110 CALL                             R17 2 1
-      111 SETTABLEKS                       R17 R16 K18 ["AnchorPoint"]
-      113 CALL                             R14 2 1
-      114 SETTABLEKS                       R14 R13 K26 ["RightDiamond"]
-      116 CALL                             R10 3 -1
-      117 RETURN                           R10 -1
+       12 GETIMPORT                        R7 K8 [UDim2.fromOffset]
+       14 GETTABLEKS                       R9 R5 K10 ["Y"]
+       16 GETTABLEKS                       R9 R9 K11 ["Offset"]
+       18 SUBK                             R8 R9 K9 [4]
+       19 GETTABLEKS                       R10 R5 K10 ["Y"]
+       21 GETTABLEKS                       R10 R10 K11 ["Offset"]
+       23 SUBK                             R9 R10 K9 [4]
+       24 CALL                             R7 2 1
+       25 GETTABLEKS                       R8 R1 K12 ["Primary"]
+       27 JUMPIFNOT                        R8 ; [+3]
+       28 GETTABLEKS                       R9 R3 K13 ["primaryClusterColor"]
+       30 JUMPIF                           R9 ; [+2]
+       31 GETTABLEKS                       R9 R3 K14 ["clusterColor"]
+       33 GETUPVAL                         R10 0
+       34 GETTABLEKS                       R10 R10 K15 ["createElement"]
+       36 LOADK                            R11 K16 ["Frame"]
+       37 DUPTABLE                         R12 K21 [{["BackgroundColor3"], ["ZIndex"], ["Position"], ["AnchorPoint"], ["BorderSizePixel"] = 0, ["Size"]}]
+       38 SETTABLEKS                       R9 R12 K17 ["BackgroundColor3"]
+       40 SETTABLEKS                       R6 R12 K5 ["ZIndex"]
+       42 SETTABLEKS                       R4 R12 K3 ["Position"]
+       44 GETIMPORT                        R13 K24 [Vector2.new]
+       46 LOADN                            R14 0
+       47 LOADK                            R15 K25 [0.5]
+       48 CALL                             R13 2 1
+       49 SETTABLEKS                       R13 R12 K18 ["AnchorPoint"]
+       51 SETTABLEKS                       R5 R12 K4 ["Size"]
+       53 DUPTABLE                         R13 K28 [{"LeftDiamond", "RightDiamond"}]
+       54 GETUPVAL                         R14 0
+       55 GETTABLEKS                       R14 R14 K15 ["createElement"]
+       57 LOADK                            R15 K16 ["Frame"]
+       58 DUPTABLE                         R16 K31 [{["BackgroundColor3"], ["Position"], ["ZIndex"], ["Size"], ["BorderSizePixel"] = 0, ["AnchorPoint"], ["Rotation"] = 45}]
+       59 SETTABLEKS                       R9 R16 K17 ["BackgroundColor3"]
+       61 GETIMPORT                        R17 K33 [UDim2.fromScale]
+       63 LOADN                            R18 0
+       64 LOADK                            R19 K25 [0.5]
+       65 CALL                             R17 2 1
+       66 SETTABLEKS                       R17 R16 K3 ["Position"]
+       68 SETTABLEKS                       R6 R16 K5 ["ZIndex"]
+       70 SETTABLEKS                       R7 R16 K4 ["Size"]
+       72 GETIMPORT                        R17 K24 [Vector2.new]
+       74 LOADK                            R18 K25 [0.5]
+       75 LOADK                            R19 K25 [0.5]
+       76 CALL                             R17 2 1
+       77 SETTABLEKS                       R17 R16 K18 ["AnchorPoint"]
+       79 CALL                             R14 2 1
+       80 SETTABLEKS                       R14 R13 K26 ["LeftDiamond"]
+       82 GETUPVAL                         R14 0
+       83 GETTABLEKS                       R14 R14 K15 ["createElement"]
+       85 LOADK                            R15 K16 ["Frame"]
+       86 DUPTABLE                         R16 K31 [{["BackgroundColor3"], ["Position"], ["ZIndex"], ["Size"], ["BorderSizePixel"] = 0, ["AnchorPoint"], ["Rotation"] = 45}]
+       87 SETTABLEKS                       R9 R16 K17 ["BackgroundColor3"]
+       89 GETIMPORT                        R17 K33 [UDim2.fromScale]
+       91 LOADN                            R18 1
+       92 LOADK                            R19 K25 [0.5]
+       93 CALL                             R17 2 1
+       94 SETTABLEKS                       R17 R16 K3 ["Position"]
+       96 SETTABLEKS                       R6 R16 K5 ["ZIndex"]
+       98 SETTABLEKS                       R7 R16 K4 ["Size"]
+      100 GETIMPORT                        R17 K24 [Vector2.new]
+      102 LOADK                            R18 K25 [0.5]
+      103 LOADK                            R19 K25 [0.5]
+      104 CALL                             R17 2 1
+      105 SETTABLEKS                       R17 R16 K18 ["AnchorPoint"]
+      107 CALL                             R14 2 1
+      108 SETTABLEKS                       R14 R13 K27 ["RightDiamond"]
+      110 CALL                             R10 3 -1
+      111 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

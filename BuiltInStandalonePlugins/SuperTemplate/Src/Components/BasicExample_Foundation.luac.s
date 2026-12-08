@@ -10,37 +10,42 @@ PROTO_0:
        11 GETUPVAL                         R3 0
        12 GETTABLEKS                       R3 R3 K3 ["createElement"]
        14 GETUPVAL                         R4 3
-       15 DUPTABLE                         R5 K6 [{["tag"] = "col align-x-center align-y-center size-full-full padding-medium bg-surface-200"}]
-       16 DUPTABLE                         R6 K9 [{"OptionalContent", "VersionLabel"}]
-       17 GETTABLEKS                       R8 R0 K10 ["showContent"]
-       19 JUMPIFNOT                        R8 ; [+11]
+       15 DUPTABLE                         R5 K8 [{["tag"] = "col align-x-center align-y-center size-full-full padding-medium bg-surface-200", ["testId"] = "--basic-example"}]
+       16 DUPTABLE                         R6 K11 [{"OptionalContent", "VersionLabel"}]
+       17 GETTABLEKS                       R8 R0 K12 ["showContent"]
+       19 JUMPIFNOT                        R8 ; [+18]
        20 GETUPVAL                         R7 0
        21 GETTABLEKS                       R7 R7 K3 ["createElement"]
        23 GETUPVAL                         R8 4
-       24 DUPTABLE                         R9 K15 [{["Text"] = "Kangaroos are great!", ["tag"] = "auto-xy padding-small text-heading-medium radius-small bg-action-standard content-action-standard", ["LayoutOrder"]}]
-       25 MOVE                             R10 R2
-       26 CALL                             R10 0 1
-       27 SETTABLEKS                       R10 R9 K14 ["LayoutOrder"]
-       29 CALL                             R7 2 1
-       30 JUMP                             ; [+1]
-       31 LOADNIL                          R7
-       32 SETTABLEKS                       R7 R6 K7 ["OptionalContent"]
-       34 GETUPVAL                         R7 0
-       35 GETTABLEKS                       R7 R7 K3 ["createElement"]
-       37 GETUPVAL                         R8 4
-       38 DUPTABLE                         R9 K17 [{["Text"], ["tag"] = "auto-xy padding-small text-body-small radius-small bg-action-standard content-action-standard", ["LayoutOrder"]}]
-       39 LOADK                            R10 K18 ["Version: %*"]
-       40 GETUPVAL                         R12 5
-       41 NAMECALL                         R10 R10 K19 ["format"]
-       43 CALL                             R10 2 1
-       44 SETTABLEKS                       R10 R9 K11 ["Text"]
-       46 MOVE                             R10 R2
-       47 CALL                             R10 0 1
-       48 SETTABLEKS                       R10 R9 K14 ["LayoutOrder"]
-       50 CALL                             R7 2 1
-       51 SETTABLEKS                       R7 R6 K8 ["VersionLabel"]
-       53 CALL                             R3 3 -1
-       54 RETURN                           R3 -1
+       24 DUPTABLE                         R9 K17 [{["Text"], ["tag"] = "auto-xy padding-small text-heading-medium radius-small bg-action-standard content-action-standard", ["LayoutOrder"], ["testId"] = "--basic-example-content"}]
+       25 LOADK                            R12 K18 ["BasicExample"]
+       26 LOADK                            R13 K13 ["Text"]
+       27 NAMECALL                         R10 R1 K19 ["getText"]
+       29 CALL                             R10 3 1
+       30 SETTABLEKS                       R10 R9 K13 ["Text"]
+       32 MOVE                             R10 R2
+       33 CALL                             R10 0 1
+       34 SETTABLEKS                       R10 R9 K15 ["LayoutOrder"]
+       36 CALL                             R7 2 1
+       37 JUMP                             ; [+1]
+       38 LOADNIL                          R7
+       39 SETTABLEKS                       R7 R6 K9 ["OptionalContent"]
+       41 GETUPVAL                         R7 0
+       42 GETTABLEKS                       R7 R7 K3 ["createElement"]
+       44 GETUPVAL                         R8 4
+       45 DUPTABLE                         R9 K22 [{["Text"], ["tag"] = "auto-xy padding-small text-body-small radius-small bg-action-standard content-action-standard", ["LayoutOrder"], ["testId"] = "--basic-example-version"}]
+       46 LOADK                            R10 K23 ["Version: %*"]
+       47 GETUPVAL                         R12 5
+       48 NAMECALL                         R10 R10 K24 ["format"]
+       50 CALL                             R10 2 1
+       51 SETTABLEKS                       R10 R9 K13 ["Text"]
+       53 MOVE                             R10 R2
+       54 CALL                             R10 0 1
+       55 SETTABLEKS                       R10 R9 K15 ["LayoutOrder"]
+       57 CALL                             R7 2 1
+       58 SETTABLEKS                       R7 R6 K10 ["VersionLabel"]
+       60 CALL                             R3 3 -1
+       61 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0

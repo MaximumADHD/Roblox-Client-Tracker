@@ -53,85 +53,79 @@ PROTO_0:
        82 GETTABLEKS                       R22 R22 K15 ["createElement"]
        84 LOADK                            R23 K20 ["Frame"]
        85 DUPTABLE                         R24 K39 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 1, ["Size"]}]
-       86 GETIMPORT                        R25 K42 [UDim2.new]
-       88 LOADN                            R26 0
+       86 GETIMPORT                        R25 K42 [UDim2.fromOffset]
+       88 LOADN                            R26 50
        89 LOADN                            R27 50
-       90 LOADN                            R28 0
-       91 LOADN                            R29 50
-       92 CALL                             R25 4 1
-       93 SETTABLEKS                       R25 R24 K6 ["Size"]
-       95 DUPTABLE                         R25 K44 [{"SmallIcon"}]
-       96 GETUPVAL                         R26 0
-       97 GETTABLEKS                       R26 R26 K15 ["createElement"]
-       99 LOADK                            R27 K20 ["Frame"]
-      100 DUPTABLE                         R28 K49 [{["AnchorPoint"], ["BackgroundColor3"], ["BorderSizePixel"] = 0, ["Position"], ["Size"]}]
-      101 GETIMPORT                        R29 K51 [Vector2.new]
-      103 LOADK                            R30 K52 [0.5]
-      104 LOADK                            R31 K52 [0.5]
-      105 CALL                             R29 2 1
-      106 SETTABLEKS                       R29 R28 K45 ["AnchorPoint"]
-      108 SETTABLEKS                       R13 R28 K46 ["BackgroundColor3"]
-      110 GETIMPORT                        R29 K42 [UDim2.new]
-      112 LOADK                            R30 K52 [0.5]
-      113 LOADN                            R31 0
-      114 LOADK                            R32 K52 [0.5]
-      115 LOADN                            R33 0
-      116 CALL                             R29 4 1
-      117 SETTABLEKS                       R29 R28 K48 ["Position"]
-      119 GETIMPORT                        R29 K42 [UDim2.new]
-      121 LOADN                            R30 0
-      122 LOADN                            R31 32
-      123 LOADN                            R32 0
-      124 LOADN                            R33 32
-      125 CALL                             R29 4 1
-      126 SETTABLEKS                       R29 R28 K6 ["Size"]
-      128 DUPTABLE                         R29 K53 [{"Icon"}]
-      129 SETTABLEKS                       R3 R29 K2 ["Icon"]
-      131 CALL                             R26 3 1
-      132 SETTABLEKS                       R26 R25 K43 ["SmallIcon"]
-      134 CALL                             R22 3 1
-      135 SETTABLEKS                       R22 R21 K30 ["IconFrame"]
-      137 GETUPVAL                         R22 0
-      138 GETTABLEKS                       R22 R22 K15 ["createElement"]
-      140 LOADK                            R23 K31 ["TextLabel"]
-      141 DUPTABLE                         R24 K63 [{["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["Font"], ["LayoutOrder"] = 2, ["Size"], ["Text"], ["TextColor3"], ["TextSize"], ["TextWrapped"] = True, ["TextXAlignment"]}]
-      142 GETUPVAL                         R25 2
-      143 GETTABLEKS                       R25 R25 K64 ["FONT"]
-      145 SETTABLEKS                       R25 R24 K56 ["Font"]
-      147 GETIMPORT                        R25 K42 [UDim2.new]
-      149 LOADN                            R26 1
-      150 MOVE                             R27 R12
-      151 LOADN                            R28 0
-      152 LOADN                            R29 50
-      153 CALL                             R25 4 1
-      154 SETTABLEKS                       R25 R24 K6 ["Size"]
-      156 SETTABLEKS                       R4 R24 K58 ["Text"]
-      158 GETTABLEKS                       R25 R9 K9 ["assetConfig"]
-      160 GETTABLEKS                       R25 R25 K65 ["textColor"]
-      162 SETTABLEKS                       R25 R24 K59 ["TextColor3"]
-      164 GETUPVAL                         R25 2
-      165 GETTABLEKS                       R25 R25 K66 ["FONT_SIZE_TITLE"]
-      167 SETTABLEKS                       R25 R24 K60 ["TextSize"]
-      169 GETIMPORT                        R25 K68 [Enum.TextXAlignment.Left]
-      171 SETTABLEKS                       R25 R24 K62 ["TextXAlignment"]
-      173 DUPTABLE                         R25 K70 [{"Padding"}]
-      174 GETUPVAL                         R26 0
-      175 GETTABLEKS                       R26 R26 K15 ["createElement"]
-      177 LOADK                            R27 K71 ["UIPadding"]
-      178 DUPTABLE                         R28 K73 [{"PaddingLeft"}]
-      179 GETIMPORT                        R29 K75 [UDim.new]
-      181 LOADN                            R30 0
-      182 MOVE                             R31 R8
-      183 CALL                             R29 2 1
-      184 SETTABLEKS                       R29 R28 K72 ["PaddingLeft"]
-      186 CALL                             R26 2 1
-      187 SETTABLEKS                       R26 R25 K69 ["Padding"]
-      189 CALL                             R22 3 1
-      190 SETTABLEKS                       R22 R21 K31 ["TextLabel"]
-      192 CALL                             R18 3 1
-      193 SETTABLEKS                       R18 R17 K18 ["Container"]
-      195 CALL                             R14 3 -1
-      196 RETURN                           R14 -1
+       90 CALL                             R25 2 1
+       91 SETTABLEKS                       R25 R24 K6 ["Size"]
+       93 DUPTABLE                         R25 K44 [{"SmallIcon"}]
+       94 GETUPVAL                         R26 0
+       95 GETTABLEKS                       R26 R26 K15 ["createElement"]
+       97 LOADK                            R27 K20 ["Frame"]
+       98 DUPTABLE                         R28 K49 [{["AnchorPoint"], ["BackgroundColor3"], ["BorderSizePixel"] = 0, ["Position"], ["Size"]}]
+       99 GETIMPORT                        R29 K52 [Vector2.new]
+      101 LOADK                            R30 K53 [0.5]
+      102 LOADK                            R31 K53 [0.5]
+      103 CALL                             R29 2 1
+      104 SETTABLEKS                       R29 R28 K45 ["AnchorPoint"]
+      106 SETTABLEKS                       R13 R28 K46 ["BackgroundColor3"]
+      108 GETIMPORT                        R29 K55 [UDim2.fromScale]
+      110 LOADK                            R30 K53 [0.5]
+      111 LOADK                            R31 K53 [0.5]
+      112 CALL                             R29 2 1
+      113 SETTABLEKS                       R29 R28 K48 ["Position"]
+      115 GETIMPORT                        R29 K42 [UDim2.fromOffset]
+      117 LOADN                            R30 32
+      118 LOADN                            R31 32
+      119 CALL                             R29 2 1
+      120 SETTABLEKS                       R29 R28 K6 ["Size"]
+      122 DUPTABLE                         R29 K56 [{"Icon"}]
+      123 SETTABLEKS                       R3 R29 K2 ["Icon"]
+      125 CALL                             R26 3 1
+      126 SETTABLEKS                       R26 R25 K43 ["SmallIcon"]
+      128 CALL                             R22 3 1
+      129 SETTABLEKS                       R22 R21 K30 ["IconFrame"]
+      131 GETUPVAL                         R22 0
+      132 GETTABLEKS                       R22 R22 K15 ["createElement"]
+      134 LOADK                            R23 K31 ["TextLabel"]
+      135 DUPTABLE                         R24 K66 [{["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["Font"], ["LayoutOrder"] = 2, ["Size"], ["Text"], ["TextColor3"], ["TextSize"], ["TextWrapped"] = True, ["TextXAlignment"]}]
+      136 GETUPVAL                         R25 2
+      137 GETTABLEKS                       R25 R25 K67 ["FONT"]
+      139 SETTABLEKS                       R25 R24 K59 ["Font"]
+      141 GETIMPORT                        R25 K68 [UDim2.new]
+      143 LOADN                            R26 1
+      144 MOVE                             R27 R12
+      145 LOADN                            R28 0
+      146 LOADN                            R29 50
+      147 CALL                             R25 4 1
+      148 SETTABLEKS                       R25 R24 K6 ["Size"]
+      150 SETTABLEKS                       R4 R24 K61 ["Text"]
+      152 GETTABLEKS                       R25 R9 K9 ["assetConfig"]
+      154 GETTABLEKS                       R25 R25 K69 ["textColor"]
+      156 SETTABLEKS                       R25 R24 K62 ["TextColor3"]
+      158 GETUPVAL                         R25 2
+      159 GETTABLEKS                       R25 R25 K70 ["FONT_SIZE_TITLE"]
+      161 SETTABLEKS                       R25 R24 K63 ["TextSize"]
+      163 GETIMPORT                        R25 K72 [Enum.TextXAlignment.Left]
+      165 SETTABLEKS                       R25 R24 K65 ["TextXAlignment"]
+      167 DUPTABLE                         R25 K74 [{"Padding"}]
+      168 GETUPVAL                         R26 0
+      169 GETTABLEKS                       R26 R26 K15 ["createElement"]
+      171 LOADK                            R27 K75 ["UIPadding"]
+      172 DUPTABLE                         R28 K77 [{"PaddingLeft"}]
+      173 GETIMPORT                        R29 K79 [UDim.new]
+      175 LOADN                            R30 0
+      176 MOVE                             R31 R8
+      177 CALL                             R29 2 1
+      178 SETTABLEKS                       R29 R28 K76 ["PaddingLeft"]
+      180 CALL                             R26 2 1
+      181 SETTABLEKS                       R26 R25 K73 ["Padding"]
+      183 CALL                             R22 3 1
+      184 SETTABLEKS                       R22 R21 K31 ["TextLabel"]
+      186 CALL                             R18 3 1
+      187 SETTABLEKS                       R18 R17 K18 ["Container"]
+      189 CALL                             R14 3 -1
+      190 RETURN                           R14 -1
 
 MAIN:
         0 PREPVARARGS                      0

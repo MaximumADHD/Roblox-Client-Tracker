@@ -84,17 +84,15 @@ PROTO_1:
        11 GETTABLEKS                       R5 R5 K4 ["createElement"]
        13 LOADK                            R6 K5 ["Frame"]
        14 DUPTABLE                         R7 K11 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["ZIndex"] = 0}]
-       15 GETIMPORT                        R8 K14 [UDim2.new]
+       15 GETIMPORT                        R8 K14 [UDim2.fromScale]
        17 LOADN                            R9 1
-       18 LOADN                            R10 0
-       19 LOADN                            R11 1
-       20 LOADN                            R12 0
-       21 CALL                             R8 4 1
-       22 SETTABLEKS                       R8 R7 K6 ["Size"]
-       24 SETTABLEKS                       R4 R7 K3 ["Position"]
-       26 MOVE                             R8 R3
-       27 CALL                             R5 3 -1
-       28 RETURN                           R5 -1
+       18 LOADN                            R10 1
+       19 CALL                             R8 2 1
+       20 SETTABLEKS                       R8 R7 K6 ["Size"]
+       22 SETTABLEKS                       R4 R7 K3 ["Position"]
+       24 MOVE                             R8 R3
+       25 CALL                             R5 3 -1
+       26 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -1,42 +1,4 @@
 PROTO_0:
-        0 GETTABLEKS                       R1 R0 K0 ["ClassName"]
-        2 JUMPIFEQKS                       R1 K1 ["Model"] ; [+3]
-        4 LOADB                            R1 0
-        5 RETURN                           R1 1
-        6 LOADK                            R4 K1 ["Model"]
-        7 NAMECALL                         R2 R0 K2 ["IsA"]
-        9 CALL                             R2 2 -1
-       10 FASTCALL                         ASSERT ; [+2]
-       11 GETIMPORT                        R1 K4 [assert]
-       13 CALL                             R1 -1 0
-       14 NAMECALL                         R2 R0 K5 ["GetChildren"]
-       16 CALL                             R2 1 1
-       17 LENGTH                           R1 R2
-       18 LOADN                            R2 0
-       19 JUMPIFNOTLT                      R2 R1 ; [+3]
-       21 LOADB                            R1 0
-       22 RETURN                           R1 1
-       23 GETTABLEKS                       R1 R0 K6 ["WorldPivot"]
-       25 GETIMPORT                        R2 K9 [CFrame.identity]
-       27 JUMPIFEQ                         R1 R2 ; [+3]
-       29 LOADB                            R1 0
-       30 RETURN                           R1 1
-       31 GETIMPORT                        R1 K11 [next]
-       33 NAMECALL                         R2 R0 K12 ["GetTags"]
-       35 CALL                             R2 1 -1
-       36 CALL                             R1 -1 1
-       37 JUMPIFNOTEQKNIL                  R1 ; [+9]
-       39 GETIMPORT                        R1 K11 [next]
-       41 NAMECALL                         R2 R0 K13 ["GetAttributes"]
-       43 CALL                             R2 1 -1
-       44 CALL                             R1 -1 1
-       45 JUMPIFEQKNIL                     R1 ; [+3]
-       47 LOADB                            R1 0
-       48 RETURN                           R1 1
-       49 LOADB                            R1 1
-       50 RETURN                           R1 1
-
-PROTO_1:
         0 JUMPIFNOT                        R2 ; [+3]
         1 GETTABLEKS                       R3 R2 K0 ["anchor"]
         3 JUMPIF                           R3 ; [+1]
@@ -44,105 +6,85 @@ PROTO_1:
         5 GETTABLEKS                       R4 R0 K1 ["Parent"]
         7 LOADNIL                          R5
         8 SETTABLEKS                       R5 R1 K1 ["Parent"]
-       10 MOVE                             R5 R1
-       11 GETUPVAL                         R6 0
-       12 CALL                             R6 0 1
-       13 JUMPIF                           R6 ; [+15]
-       14 GETUPVAL                         R6 1
-       15 MOVE                             R7 R0
-       16 CALL                             R6 1 1
-       17 JUMPIFNOT                        R6 ; [+11]
-       18 NAMECALL                         R8 R0 K2 ["GetPivot"]
-       20 CALL                             R8 1 -1
-       21 NAMECALL                         R6 R1 K3 ["PivotTo"]
-       23 CALL                             R6 -1 0
-       24 LOADNIL                          R6
-       25 SETTABLEKS                       R6 R0 K1 ["Parent"]
-       27 MOVE                             R5 R1
-       28 JUMP                             ; [+103]
-       29 NAMECALL                         R8 R0 K4 ["GetScale"]
-       31 CALL                             R8 1 -1
-       32 NAMECALL                         R6 R1 K5 ["ScaleTo"]
-       34 CALL                             R6 -1 0
-       35 JUMPIFEQKNIL                     R3 ; [+63]
-       37 LOADK                            R8 K6 ["MeshPart"]
-       38 NAMECALL                         R6 R3 K7 ["IsA"]
-       40 CALL                             R6 2 1
-       41 JUMPIF                           R6 ; [+8]
-       42 LOADNIL                          R6
-       43 LOADK                            R7 K8 ["Relative target instance must be a MeshPart, got %*"]
-       44 GETTABLEKS                       R9 R3 K9 ["ClassName"]
-       46 NAMECALL                         R7 R7 K10 ["format"]
-       48 CALL                             R7 2 1
-       49 RETURN                           R6 2
-       50 GETUPVAL                         R6 2
-       51 GETTABLEKS                       R6 R6 K11 ["findMatching"]
-       53 MOVE                             R7 R0
-       54 MOVE                             R8 R3
-       55 MOVE                             R9 R1
-       56 CALL                             R6 3 1
-       57 JUMPIFNOTEQKNIL                  R6 ; [+9]
-       59 LOADNIL                          R7
-       60 LOADK                            R8 K12 ["No match for relative target instance %* found in incoming tree"]
-       61 GETTABLEKS                       R10 R3 K13 ["Name"]
-       63 NAMECALL                         R8 R8 K10 ["format"]
-       65 CALL                             R8 2 1
-       66 RETURN                           R7 2
-       67 LOADK                            R9 K6 ["MeshPart"]
-       68 NAMECALL                         R7 R6 K7 ["IsA"]
-       70 CALL                             R7 2 1
-       71 JUMPIF                           R7 ; [+8]
-       72 LOADNIL                          R7
-       73 LOADK                            R8 K14 ["relative Target instance must be a MeshPart, matching instance in incoming tree has class: %*"]
-       74 GETTABLEKS                       R10 R6 K9 ["ClassName"]
-       76 NAMECALL                         R8 R8 K10 ["format"]
-       78 CALL                             R8 2 1
-       79 RETURN                           R7 2
-       80 NAMECALL                         R8 R3 K2 ["GetPivot"]
-       82 CALL                             R8 1 1
-       83 NAMECALL                         R9 R6 K2 ["GetPivot"]
-       85 CALL                             R9 1 1
-       86 NAMECALL                         R9 R9 K15 ["Inverse"]
-       88 CALL                             R9 1 1
-       89 MUL                              R7 R8 R9
-       90 NAMECALL                         R9 R1 K2 ["GetPivot"]
-       92 CALL                             R9 1 1
-       93 MUL                              R8 R9 R7
-       94 MOVE                             R11 R8
-       95 NAMECALL                         R9 R1 K3 ["PivotTo"]
-       97 CALL                             R9 2 0
-       98 JUMP                             ; [+6]
-       99 NAMECALL                         R8 R0 K2 ["GetPivot"]
-      101 CALL                             R8 1 -1
-      102 NAMECALL                         R6 R1 K3 ["PivotTo"]
-      104 CALL                             R6 -1 0
-      105 GETUPVAL                         R6 2
-      106 GETTABLEKS                       R6 R6 K16 ["applyTree"]
-      108 MOVE                             R7 R0
-      109 MOVE                             R8 R1
-      110 CALL                             R6 2 2
-      111 JUMPIFEQKNIL                     R7 ; [+4]
-      113 LOADNIL                          R8
-      114 MOVE                             R9 R7
-      115 RETURN                           R8 2
-      116 FASTCALL1                        ASSERT R6 ; [+3]
-      117 MOVE                             R9 R6
-      118 GETIMPORT                        R8 K18 [assert]
-      120 CALL                             R8 1 0
-      121 GETUPVAL                         R8 0
-      122 CALL                             R8 0 1
-      123 JUMPIFNOT                        R8 ; [+4]
-      124 GETTABLEKS                       R8 R1 K19 ["WorldPivot"]
-      126 SETTABLEKS                       R8 R6 K19 ["WorldPivot"]
-      128 MOVE                             R5 R6
-      129 LOADNIL                          R8
-      130 SETTABLEKS                       R8 R1 K1 ["Parent"]
-      132 SETTABLEKS                       R4 R5 K1 ["Parent"]
-      134 MOVE                             R6 R5
-      135 LOADNIL                          R7
-      136 RETURN                           R6 2
+       10 NAMECALL                         R7 R0 K2 ["GetScale"]
+       12 CALL                             R7 1 -1
+       13 NAMECALL                         R5 R1 K3 ["ScaleTo"]
+       15 CALL                             R5 -1 0
+       16 JUMPIFEQKNIL                     R3 ; [+63]
+       18 LOADK                            R7 K4 ["MeshPart"]
+       19 NAMECALL                         R5 R3 K5 ["IsA"]
+       21 CALL                             R5 2 1
+       22 JUMPIF                           R5 ; [+8]
+       23 LOADNIL                          R5
+       24 LOADK                            R6 K6 ["Relative target instance must be a MeshPart, got %*"]
+       25 GETTABLEKS                       R8 R3 K7 ["ClassName"]
+       27 NAMECALL                         R6 R6 K8 ["format"]
+       29 CALL                             R6 2 1
+       30 RETURN                           R5 2
+       31 GETUPVAL                         R5 0
+       32 GETTABLEKS                       R5 R5 K9 ["findMatching"]
+       34 MOVE                             R6 R0
+       35 MOVE                             R7 R3
+       36 MOVE                             R8 R1
+       37 CALL                             R5 3 1
+       38 JUMPIFNOTEQKNIL                  R5 ; [+9]
+       40 LOADNIL                          R6
+       41 LOADK                            R7 K10 ["No match for relative target instance %* found in incoming tree"]
+       42 GETTABLEKS                       R9 R3 K11 ["Name"]
+       44 NAMECALL                         R7 R7 K8 ["format"]
+       46 CALL                             R7 2 1
+       47 RETURN                           R6 2
+       48 LOADK                            R8 K4 ["MeshPart"]
+       49 NAMECALL                         R6 R5 K5 ["IsA"]
+       51 CALL                             R6 2 1
+       52 JUMPIF                           R6 ; [+8]
+       53 LOADNIL                          R6
+       54 LOADK                            R7 K12 ["relative Target instance must be a MeshPart, matching instance in incoming tree has class: %*"]
+       55 GETTABLEKS                       R9 R5 K7 ["ClassName"]
+       57 NAMECALL                         R7 R7 K8 ["format"]
+       59 CALL                             R7 2 1
+       60 RETURN                           R6 2
+       61 NAMECALL                         R7 R3 K13 ["GetPivot"]
+       63 CALL                             R7 1 1
+       64 NAMECALL                         R8 R5 K13 ["GetPivot"]
+       66 CALL                             R8 1 1
+       67 NAMECALL                         R8 R8 K14 ["Inverse"]
+       69 CALL                             R8 1 1
+       70 MUL                              R6 R7 R8
+       71 NAMECALL                         R8 R1 K13 ["GetPivot"]
+       73 CALL                             R8 1 1
+       74 MUL                              R7 R8 R6
+       75 MOVE                             R10 R7
+       76 NAMECALL                         R8 R1 K15 ["PivotTo"]
+       78 CALL                             R8 2 0
+       79 JUMP                             ; [+6]
+       80 NAMECALL                         R7 R0 K13 ["GetPivot"]
+       82 CALL                             R7 1 -1
+       83 NAMECALL                         R5 R1 K15 ["PivotTo"]
+       85 CALL                             R5 -1 0
+       86 GETUPVAL                         R5 0
+       87 GETTABLEKS                       R5 R5 K16 ["applyTree"]
+       89 MOVE                             R6 R0
+       90 MOVE                             R7 R1
+       91 CALL                             R5 2 2
+       92 JUMPIFEQKNIL                     R6 ; [+4]
+       94 LOADNIL                          R7
+       95 MOVE                             R8 R6
+       96 RETURN                           R7 2
+       97 FASTCALL1                        ASSERT R5 ; [+3]
+       98 MOVE                             R8 R5
+       99 GETIMPORT                        R7 K18 [assert]
+      101 CALL                             R7 1 0
+      102 GETTABLEKS                       R7 R1 K19 ["WorldPivot"]
+      104 SETTABLEKS                       R7 R5 K19 ["WorldPivot"]
+      106 LOADNIL                          R7
+      107 SETTABLEKS                       R7 R1 K1 ["Parent"]
+      109 SETTABLEKS                       R4 R5 K1 ["Parent"]
+      111 MOVE                             R7 R5
+      112 LOADNIL                          R8
+      113 RETURN                           R7 2
 
-PROTO_2:
+PROTO_1:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R3 1
         2 MULK                             R2 R3 K0 [0.6]
@@ -153,7 +95,7 @@ PROTO_2:
         8 CALL                             R1 1 0
         9 RETURN                           R0 0
 
-PROTO_3:
+PROTO_2:
         0 SETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 GETUPVAL                         R4 0
@@ -165,13 +107,13 @@ PROTO_3:
         9 CALL                             R2 1 0
        10 RETURN                           R0 0
 
-PROTO_4:
+PROTO_3:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["success"]
         3 CALL                             R0 0 0
         4 RETURN                           R0 0
 
-PROTO_5:
+PROTO_4:
         0 LOADN                            R1 1
         1 SETUPVAL                         R1 0
         2 GETUPVAL                         R2 1
@@ -210,66 +152,85 @@ PROTO_5:
        47 CALL                             R2 1 0
        48 RETURN                           R0 0
        49 GETUPVAL                         R2 3
-       50 LOADK                            R4 K13 ["Reimport apply instance"]
-       51 NAMECALL                         R2 R2 K14 ["TryBeginRecording"]
-       53 CALL                             R2 2 1
-       54 DUPTABLE                         R3 K16 [{"anchor"}]
-       55 GETUPVAL                         R4 4
-       56 GETTABLEKS                       R4 R4 K15 ["anchor"]
-       58 SETTABLEKS                       R4 R3 K15 ["anchor"]
-       60 GETUPVAL                         R4 5
-       61 GETTABLEKS                       R4 R4 K17 ["doReimportApply"]
-       63 GETUPVAL                         R5 6
-       64 MOVE                             R6 R1
-       65 MOVE                             R7 R3
-       66 CALL                             R4 3 2
-       67 JUMPIFNOT                        R5 ; [+6]
-       68 GETUPVAL                         R6 2
-       69 GETTABLEKS                       R6 R6 K10 ["error"]
-       71 MOVE                             R7 R5
-       72 CALL                             R6 1 0
-       73 RETURN                           R0 0
-       74 FASTCALL1                        ASSERT R4 ; [+3]
-       75 MOVE                             R7 R4
-       76 GETIMPORT                        R6 K19 [assert]
-       78 CALL                             R6 1 0
-       79 GETUPVAL                         R6 1
-       80 ADDK                             R6 R6 K20 [0.2]
-       81 SETUPVAL                         R6 1
-       82 GETUPVAL                         R7 1
-       83 GETUPVAL                         R9 0
-       84 MULK                             R8 R9 K0 [0.6]
-       85 ADD                              R6 R7 R8
-       86 GETUPVAL                         R7 2
-       87 GETTABLEKS                       R7 R7 K1 ["progress"]
-       89 MOVE                             R8 R6
-       90 CALL                             R7 1 0
-       91 GETUPVAL                         R6 7
-       92 JUMPIFNOTEQKNIL                  R6 ; [+7]
-       94 GETUPVAL                         R6 8
-       95 GETTABLEKS                       R6 R6 K21 ["newConfig"]
-       97 GETUPVAL                         R7 9
-       98 CALL                             R6 1 1
-       99 SETUPVAL                         R6 7
-      100 GETUPVAL                         R8 8
-      101 GETTABLEKS                       R8 R8 K22 ["ATTRIBUTE_KEY"]
-      103 GETUPVAL                         R9 7
-      104 NAMECALL                         R6 R4 K23 ["SetAttribute"]
-      106 CALL                             R6 3 0
-      107 JUMPIFNOT                        R2 ; [+7]
-      108 GETUPVAL                         R6 3
-      109 MOVE                             R8 R2
-      110 GETIMPORT                        R9 K27 [Enum.FinishRecordingOperation.Commit]
-      112 NAMECALL                         R6 R6 K28 ["FinishRecording"]
-      114 CALL                             R6 3 0
-      115 GETIMPORT                        R6 K31 [task.delay]
-      117 LOADK                            R7 K32 [0.3]
-      118 NEWCLOSURE                       R8 P0
-      119 CAPTURE                          UPVAL U2
-      120 CALL                             R6 2 0
-      121 RETURN                           R0 0
+       50 CALL                             R2 0 1
+       51 JUMPIFNOT                        R2 ; [+21]
+       52 GETIMPORT                        R2 K14 [script]
+       54 LOADK                            R4 K15 ["Plugin"]
+       55 NAMECALL                         R2 R2 K16 ["FindFirstAncestorWhichIsA"]
+       57 CALL                             R2 2 1
+       58 GETUPVAL                         R3 4
+       59 GETTABLEKS                       R3 R3 K17 ["Utils"]
+       61 GETTABLEKS                       R3 R3 K18 ["publishUploadResultsForInsert"]
+       63 MOVE                             R4 R2
+       64 MOVE                             R5 R0
+       65 CALL                             R3 2 1
+       66 JUMPIF                           R3 ; [+6]
+       67 GETUPVAL                         R4 2
+       68 GETTABLEKS                       R4 R4 K10 ["error"]
+       70 LOADK                            R5 K19 ["Some assets could not be published or shared with the experience"]
+       71 CALL                             R4 1 0
+       72 RETURN                           R0 0
+       73 GETUPVAL                         R2 5
+       74 LOADK                            R4 K20 ["Reimport apply instance"]
+       75 NAMECALL                         R2 R2 K21 ["TryBeginRecording"]
+       77 CALL                             R2 2 1
+       78 DUPTABLE                         R3 K23 [{"anchor"}]
+       79 GETUPVAL                         R4 6
+       80 GETTABLEKS                       R4 R4 K22 ["anchor"]
+       82 SETTABLEKS                       R4 R3 K22 ["anchor"]
+       84 GETUPVAL                         R4 7
+       85 GETTABLEKS                       R4 R4 K24 ["doReimportApply"]
+       87 GETUPVAL                         R5 8
+       88 MOVE                             R6 R1
+       89 MOVE                             R7 R3
+       90 CALL                             R4 3 2
+       91 JUMPIFNOT                        R5 ; [+6]
+       92 GETUPVAL                         R6 2
+       93 GETTABLEKS                       R6 R6 K10 ["error"]
+       95 MOVE                             R7 R5
+       96 CALL                             R6 1 0
+       97 RETURN                           R0 0
+       98 FASTCALL1                        ASSERT R4 ; [+3]
+       99 MOVE                             R7 R4
+      100 GETIMPORT                        R6 K26 [assert]
+      102 CALL                             R6 1 0
+      103 GETUPVAL                         R6 1
+      104 ADDK                             R6 R6 K27 [0.2]
+      105 SETUPVAL                         R6 1
+      106 GETUPVAL                         R7 1
+      107 GETUPVAL                         R9 0
+      108 MULK                             R8 R9 K0 [0.6]
+      109 ADD                              R6 R7 R8
+      110 GETUPVAL                         R7 2
+      111 GETTABLEKS                       R7 R7 K1 ["progress"]
+      113 MOVE                             R8 R6
+      114 CALL                             R7 1 0
+      115 GETUPVAL                         R6 9
+      116 JUMPIFNOTEQKNIL                  R6 ; [+7]
+      118 GETUPVAL                         R6 10
+      119 GETTABLEKS                       R6 R6 K28 ["newConfig"]
+      121 GETUPVAL                         R7 11
+      122 CALL                             R6 1 1
+      123 SETUPVAL                         R6 9
+      124 GETUPVAL                         R8 10
+      125 GETTABLEKS                       R8 R8 K29 ["ATTRIBUTE_KEY"]
+      127 GETUPVAL                         R9 9
+      128 NAMECALL                         R6 R4 K30 ["SetAttribute"]
+      130 CALL                             R6 3 0
+      131 JUMPIFNOT                        R2 ; [+7]
+      132 GETUPVAL                         R6 5
+      133 MOVE                             R8 R2
+      134 GETIMPORT                        R9 K34 [Enum.FinishRecordingOperation.Commit]
+      136 NAMECALL                         R6 R6 K35 ["FinishRecording"]
+      138 CALL                             R6 3 0
+      139 GETIMPORT                        R6 K38 [task.delay]
+      141 LOADK                            R7 K39 [0.3]
+      142 NEWCLOSURE                       R8 P0
+      143 CAPTURE                          UPVAL U2
+      144 CALL                             R6 2 0
+      145 RETURN                           R0 0
 
-PROTO_6:
+PROTO_5:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 1
         2 JUMPIFNOT                        R1 ; [+6]
@@ -283,7 +244,7 @@ PROTO_6:
        11 CALL                             R1 1 0
        12 RETURN                           R0 0
 
-PROTO_7:
+PROTO_6:
         0 JUMPIFNOT                        R2 ; [+2]
         1 MOVE                             R3 R2
         2 JUMP                             ; [+2]
@@ -364,77 +325,79 @@ PROTO_7:
        97 CAPTURE                          REF R4
        98 CAPTURE                          VAL R1
        99 CAPTURE                          UPVAL U2
-      100 CAPTURE                          VAL R3
-      101 CAPTURE                          UPVAL U3
-      102 CAPTURE                          VAL R0
-      103 CAPTURE                          REF R7
-      104 CAPTURE                          UPVAL U0
-      105 CAPTURE                          REF R8
-      106 LOADNIL                          R11
-      107 GETTABLEKS                       R12 R9 K19 ["UploadComplete"]
-      109 NEWCLOSURE                       R14 P3
-      110 CAPTURE                          UPVAL U4
-      111 CAPTURE                          REF R11
-      112 CAPTURE                          VAL R10
-      113 NAMECALL                         R12 R12 K18 ["Connect"]
-      115 CALL                             R12 2 0
-      116 NAMECALL                         R12 R9 K14 ["GetImportTree"]
-      118 CALL                             R12 1 1
-      119 LOADB                            R13 0
-      120 SETTABLEKS                       R13 R12 K20 ["AddModelToInventory"]
-      122 GETTABLEKS                       R13 R8 K21 ["creatorId"]
-      124 JUMPIFEQKNIL                     R13 ; [+5]
-      126 GETTABLEKS                       R13 R8 K21 ["creatorId"]
-      128 SETTABLEKS                       R13 R12 K22 ["PreferredUploadId"]
-      130 GETTABLEKS                       R13 R8 K23 ["preset"]
-      132 JUMPIFEQKNIL                     R13 ; [+11]
-      134 GETUPVAL                         R13 1
-      135 GETTABLEKS                       R15 R8 K23 ["preset"]
-      137 NAMECALL                         R13 R13 K24 ["GetPreset"]
-      139 CALL                             R13 2 1
-      140 MOVE                             R16 R13
-      141 NAMECALL                         R14 R9 K25 ["ApplyPreset"]
-      143 CALL                             R14 2 0
-      144 GETTABLEKS                       R13 R12 K26 ["MergeMeshes"]
-      146 JUMPIFNOT                        R13 ; [+6]
-      147 GETTABLEKS                       R13 R1 K2 ["error"]
-      149 LOADK                            R14 K27 ["Reimport does not support merged meshes. Please select a different import preset."]
-      150 CALL                             R13 1 0
-      151 CLOSEUPVALS                      R4
-      152 RETURN                           R0 0
-      153 GETUPVAL                         R13 5
-      154 CALL                             R13 0 1
-      155 JUMPIFNOT                        R13 ; [+13]
-      156 GETUPVAL                         R13 6
-      157 MOVE                             R14 R9
-      158 MOVE                             R15 R0
-      159 GETTABLEKS                       R16 R8 K21 ["creatorId"]
-      161 CALL                             R13 3 2
-      162 JUMPIF                           R13 ; [+6]
-      163 GETTABLEKS                       R15 R1 K2 ["error"]
-      165 MOVE                             R16 R14
-      166 CALL                             R15 1 0
-      167 CLOSEUPVALS                      R4
-      168 RETURN                           R0 0
-      169 GETUPVAL                         R13 4
-      170 CALL                             R13 0 1
-      171 JUMPIFNOT                        R13 ; [+9]
-      172 GETUPVAL                         R13 7
-      173 GETTABLEKS                       R13 R13 K28 ["acquireLock"]
-      175 GETTABLEKS                       R14 R8 K5 ["filepath"]
-      177 GETTABLEKS                       R15 R8 K21 ["creatorId"]
-      179 CALL                             R13 2 1
-      180 MOVE                             R11 R13
-      181 NAMECALL                         R13 R9 K29 ["Upload"]
-      183 CALL                             R13 1 0
-      184 ADDK                             R4 R4 K16 [0.1]
-      185 MULK                             R14 R5 K8 [0.6]
-      186 ADD                              R13 R4 R14
-      187 GETTABLEKS                       R14 R1 K9 ["progress"]
-      189 MOVE                             R15 R13
-      190 CALL                             R14 1 0
-      191 CLOSEUPVALS                      R4
-      192 RETURN                           R0 0
+      100 CAPTURE                          UPVAL U3
+      101 CAPTURE                          UPVAL U4
+      102 CAPTURE                          VAL R3
+      103 CAPTURE                          UPVAL U5
+      104 CAPTURE                          VAL R0
+      105 CAPTURE                          REF R7
+      106 CAPTURE                          UPVAL U0
+      107 CAPTURE                          REF R8
+      108 LOADNIL                          R11
+      109 GETTABLEKS                       R12 R9 K19 ["UploadComplete"]
+      111 NEWCLOSURE                       R14 P3
+      112 CAPTURE                          UPVAL U6
+      113 CAPTURE                          REF R11
+      114 CAPTURE                          VAL R10
+      115 NAMECALL                         R12 R12 K18 ["Connect"]
+      117 CALL                             R12 2 0
+      118 NAMECALL                         R12 R9 K14 ["GetImportTree"]
+      120 CALL                             R12 1 1
+      121 LOADB                            R13 0
+      122 SETTABLEKS                       R13 R12 K20 ["AddModelToInventory"]
+      124 GETTABLEKS                       R13 R8 K21 ["creatorId"]
+      126 JUMPIFEQKNIL                     R13 ; [+5]
+      128 GETTABLEKS                       R13 R8 K21 ["creatorId"]
+      130 SETTABLEKS                       R13 R12 K22 ["PreferredUploadId"]
+      132 GETTABLEKS                       R13 R8 K23 ["preset"]
+      134 JUMPIFEQKNIL                     R13 ; [+11]
+      136 GETUPVAL                         R13 1
+      137 GETTABLEKS                       R15 R8 K23 ["preset"]
+      139 NAMECALL                         R13 R13 K24 ["GetPreset"]
+      141 CALL                             R13 2 1
+      142 MOVE                             R16 R13
+      143 NAMECALL                         R14 R9 K25 ["ApplyPreset"]
+      145 CALL                             R14 2 0
+      146 GETTABLEKS                       R13 R12 K26 ["MergeMeshes"]
+      148 JUMPIFNOT                        R13 ; [+6]
+      149 GETTABLEKS                       R13 R1 K2 ["error"]
+      151 LOADK                            R14 K27 ["Reimport does not support merged meshes. Please select a different import preset."]
+      152 CALL                             R13 1 0
+      153 CLOSEUPVALS                      R4
+      154 RETURN                           R0 0
+      155 GETUPVAL                         R13 7
+      156 CALL                             R13 0 1
+      157 JUMPIFNOT                        R13 ; [+13]
+      158 GETUPVAL                         R13 8
+      159 MOVE                             R14 R9
+      160 MOVE                             R15 R0
+      161 GETTABLEKS                       R16 R8 K21 ["creatorId"]
+      163 CALL                             R13 3 2
+      164 JUMPIF                           R13 ; [+6]
+      165 GETTABLEKS                       R15 R1 K2 ["error"]
+      167 MOVE                             R16 R14
+      168 CALL                             R15 1 0
+      169 CLOSEUPVALS                      R4
+      170 RETURN                           R0 0
+      171 GETUPVAL                         R13 6
+      172 CALL                             R13 0 1
+      173 JUMPIFNOT                        R13 ; [+9]
+      174 GETUPVAL                         R13 9
+      175 GETTABLEKS                       R13 R13 K28 ["acquireLock"]
+      177 GETTABLEKS                       R14 R8 K5 ["filepath"]
+      179 GETTABLEKS                       R15 R8 K21 ["creatorId"]
+      181 CALL                             R13 2 1
+      182 MOVE                             R11 R13
+      183 NAMECALL                         R13 R9 K29 ["Upload"]
+      185 CALL                             R13 1 0
+      186 ADDK                             R4 R4 K16 [0.1]
+      187 MULK                             R14 R5 K8 [0.6]
+      188 ADD                              R13 R4 R14
+      189 GETTABLEKS                       R14 R1 K9 ["progress"]
+      191 MOVE                             R15 R13
+      192 CALL                             R14 1 0
+      193 CLOSEUPVALS                      R4
+      194 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -458,52 +421,55 @@ MAIN:
        31 GETTABLEKS                       R4 R4 K11 ["InjectVersionedAssetIds"]
        33 CALL                             R3 1 1
        34 GETIMPORT                        R4 K5 [require]
-       36 GETTABLEKS                       R5 R0 K6 ["Lib"]
-       38 GETTABLEKS                       R5 R5 K10 ["Reimport"]
-       40 GETTABLEKS                       R5 R5 K12 ["ReimportConfigs"]
-       42 CALL                             R4 1 1
-       43 GETIMPORT                        R5 K5 [require]
-       45 GETTABLEKS                       R6 R0 K6 ["Lib"]
-       47 GETTABLEKS                       R6 R6 K10 ["Reimport"]
-       49 GETTABLEKS                       R6 R6 K13 ["TreeMerge"]
-       51 CALL                             R5 1 1
-       52 GETIMPORT                        R6 K5 [require]
-       54 GETTABLEKS                       R7 R0 K6 ["Lib"]
-       56 GETTABLEKS                       R7 R7 K10 ["Reimport"]
-       58 GETTABLEKS                       R7 R7 K14 ["UploadUtils"]
-       60 CALL                             R6 1 1
-       61 GETIMPORT                        R7 K5 [require]
-       63 GETTABLEKS                       R8 R0 K15 ["Flags"]
-       65 GETTABLEKS                       R8 R8 K16 ["GetFFlagReimportVersionedModels"]
+       36 GETTABLEKS                       R5 R0 K12 ["Packages"]
+       38 GETTABLEKS                       R5 R5 K13 ["AssetInsertFramework"]
+       40 CALL                             R4 1 1
+       41 GETIMPORT                        R5 K5 [require]
+       43 GETTABLEKS                       R6 R0 K6 ["Lib"]
+       45 GETTABLEKS                       R6 R6 K10 ["Reimport"]
+       47 GETTABLEKS                       R6 R6 K14 ["ReimportConfigs"]
+       49 CALL                             R5 1 1
+       50 GETIMPORT                        R6 K5 [require]
+       52 GETTABLEKS                       R7 R0 K6 ["Lib"]
+       54 GETTABLEKS                       R7 R7 K10 ["Reimport"]
+       56 GETTABLEKS                       R7 R7 K15 ["TreeMerge"]
+       58 CALL                             R6 1 1
+       59 GETIMPORT                        R7 K5 [require]
+       61 GETTABLEKS                       R8 R0 K6 ["Lib"]
+       63 GETTABLEKS                       R8 R8 K10 ["Reimport"]
+       65 GETTABLEKS                       R8 R8 K16 ["UploadUtils"]
        67 CALL                             R7 1 1
        68 GETIMPORT                        R8 K5 [require]
-       70 GETTABLEKS                       R9 R0 K15 ["Flags"]
-       72 GETTABLEKS                       R9 R9 K17 ["GetFFlagReimportEmptyModelPivotFix"]
+       70 GETTABLEKS                       R9 R0 K17 ["Flags"]
+       72 GETTABLEKS                       R9 R9 K18 ["GetFFlagReimportVersionedModels"]
        74 CALL                             R8 1 1
        75 GETIMPORT                        R9 K5 [require]
-       77 GETTABLEKS                       R10 R0 K15 ["Flags"]
-       79 GETTABLEKS                       R10 R10 K18 ["GetFFlagReimportFileWatcher"]
+       77 GETTABLEKS                       R10 R0 K17 ["Flags"]
+       79 GETTABLEKS                       R10 R10 K19 ["GetFFlagReimportPublishDraftAssets"]
        81 CALL                             R9 1 1
        82 GETIMPORT                        R10 K5 [require]
-       84 GETIMPORT                        R11 K1 [script]
-       86 GETTABLEKS                       R11 R11 K19 ["Parent"]
-       88 GETTABLEKS                       R11 R11 K20 ["Types"]
-       90 CALL                             R10 1 1
-       91 DUPCLOSURE                       R11 K21 [PROTO_0]
-       92 NEWTABLE                         R12 2 0
-       94 DUPCLOSURE                       R13 K22 [PROTO_1]
-       95 CAPTURE                          VAL R8
-       96 CAPTURE                          VAL R11
-       97 CAPTURE                          VAL R5
-       98 SETTABLEKS                       R13 R12 K23 ["doReimportApply"]
-      100 DUPCLOSURE                       R13 K24 [PROTO_7]
-      101 CAPTURE                          VAL R4
-      102 CAPTURE                          VAL R1
-      103 CAPTURE                          VAL R2
-      104 CAPTURE                          VAL R12
-      105 CAPTURE                          VAL R9
-      106 CAPTURE                          VAL R7
-      107 CAPTURE                          VAL R3
-      108 CAPTURE                          VAL R6
-      109 SETTABLEKS                       R13 R12 K25 ["reimport"]
-      111 RETURN                           R12 1
+       84 GETTABLEKS                       R11 R0 K17 ["Flags"]
+       86 GETTABLEKS                       R11 R11 K20 ["GetFFlagReimportFileWatcher"]
+       88 CALL                             R10 1 1
+       89 GETIMPORT                        R11 K5 [require]
+       91 GETIMPORT                        R12 K1 [script]
+       93 GETTABLEKS                       R12 R12 K21 ["Parent"]
+       95 GETTABLEKS                       R12 R12 K22 ["Types"]
+       97 CALL                             R11 1 1
+       98 NEWTABLE                         R12 2 0
+      100 DUPCLOSURE                       R13 K23 [PROTO_0]
+      101 CAPTURE                          VAL R6
+      102 SETTABLEKS                       R13 R12 K24 ["doReimportApply"]
+      104 DUPCLOSURE                       R13 K25 [PROTO_6]
+      105 CAPTURE                          VAL R5
+      106 CAPTURE                          VAL R1
+      107 CAPTURE                          VAL R9
+      108 CAPTURE                          VAL R4
+      109 CAPTURE                          VAL R2
+      110 CAPTURE                          VAL R12
+      111 CAPTURE                          VAL R10
+      112 CAPTURE                          VAL R8
+      113 CAPTURE                          VAL R3
+      114 CAPTURE                          VAL R7
+      115 SETTABLEKS                       R13 R12 K26 ["reimport"]
+      117 RETURN                           R12 1

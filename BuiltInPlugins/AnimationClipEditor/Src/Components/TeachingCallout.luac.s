@@ -72,26 +72,22 @@ PROTO_4:
        14 NEWTABLE                         R4 4 0
        16 LOADN                            R5 1
        17 SETTABLEKS                       R5 R4 K7 ["BackgroundTransparency"]
-       19 GETIMPORT                        R5 K9 [UDim2.new]
-       21 LOADN                            R6 0
-       22 GETTABLEKS                       R7 R1 K10 ["X"]
-       24 LOADN                            R8 0
-       25 GETTABLEKS                       R9 R1 K11 ["Y"]
-       27 CALL                             R5 4 1
-       28 SETTABLEKS                       R5 R4 K12 ["Position"]
-       30 GETIMPORT                        R5 K9 [UDim2.new]
-       32 LOADN                            R6 1
-       33 LOADN                            R7 0
-       34 LOADN                            R8 1
-       35 LOADN                            R9 0
-       36 CALL                             R5 4 1
-       37 SETTABLEKS                       R5 R4 K13 ["Size"]
-       39 GETUPVAL                         R5 0
-       40 GETTABLEKS                       R5 R5 K14 ["Ref"]
-       42 GETTABLEKS                       R6 R0 K15 ["targetRef"]
-       44 SETTABLE                         R6 R4 R5
-       45 CALL                             R2 2 -1
-       46 RETURN                           R2 -1
+       19 GETIMPORT                        R5 K10 [UDim2.fromOffset]
+       21 GETTABLEKS                       R6 R1 K11 ["X"]
+       23 GETTABLEKS                       R7 R1 K12 ["Y"]
+       25 CALL                             R5 2 1
+       26 SETTABLEKS                       R5 R4 K13 ["Position"]
+       28 GETIMPORT                        R5 K15 [UDim2.fromScale]
+       30 LOADN                            R6 1
+       31 LOADN                            R7 1
+       32 CALL                             R5 2 1
+       33 SETTABLEKS                       R5 R4 K16 ["Size"]
+       35 GETUPVAL                         R5 0
+       36 GETTABLEKS                       R5 R5 K17 ["Ref"]
+       38 GETTABLEKS                       R6 R0 K18 ["targetRef"]
+       40 SETTABLE                         R6 R4 R5
+       41 CALL                             R2 2 -1
+       42 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

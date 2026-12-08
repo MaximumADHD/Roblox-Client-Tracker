@@ -94,34 +94,32 @@ PROTO_4:
        71 GETTABLEKS                       R8 R8 K11 ["createElement"]
        73 LOADK                            R9 K12 ["Frame"]
        74 NEWTABLE                         R10 2 0
-       76 GETIMPORT                        R11 K23 [UDim2.new]
+       76 GETIMPORT                        R11 K23 [UDim2.fromScale]
        78 LOADN                            R12 1
-       79 LOADN                            R13 0
-       80 LOADN                            R14 1
-       81 LOADN                            R15 0
-       82 CALL                             R11 4 1
-       83 SETTABLEKS                       R11 R10 K13 ["Size"]
-       85 GETUPVAL                         R11 3
-       86 GETTABLEKS                       R11 R11 K19 ["Tag"]
-       88 LOADK                            R13 K24 ["StartPage-NoBorder StartPage-ShimmerForeground "]
-       89 MOVE                             R14 R3
-       90 CONCAT                           R12 R13 R14
-       91 SETTABLE                         R12 R10 R11
-       92 GETUPVAL                         R11 3
-       93 GETTABLEKS                       R11 R11 K11 ["createElement"]
-       95 LOADK                            R12 K25 ["UIGradient"]
-       96 NEWTABLE                         R13 4 0
-       98 SETTABLEKS                       R4 R13 K6 ["Rotation"]
-      100 GETUPVAL                         R14 4
-      101 SETTABLEKS                       R14 R13 K26 ["Offset"]
-      103 GETUPVAL                         R14 3
-      104 GETTABLEKS                       R14 R14 K19 ["Tag"]
-      106 LOADK                            R15 K27 ["StartPage-ShimmerGradient"]
-      107 SETTABLE                         R15 R13 R14
-      108 CALL                             R11 2 -1
-      109 CALL                             R8 -1 -1
-      110 CALL                             R5 -1 -1
-      111 RETURN                           R5 -1
+       79 LOADN                            R13 1
+       80 CALL                             R11 2 1
+       81 SETTABLEKS                       R11 R10 K13 ["Size"]
+       83 GETUPVAL                         R11 3
+       84 GETTABLEKS                       R11 R11 K19 ["Tag"]
+       86 LOADK                            R13 K24 ["StartPage-NoBorder StartPage-ShimmerForeground "]
+       87 MOVE                             R14 R3
+       88 CONCAT                           R12 R13 R14
+       89 SETTABLE                         R12 R10 R11
+       90 GETUPVAL                         R11 3
+       91 GETTABLEKS                       R11 R11 K11 ["createElement"]
+       93 LOADK                            R12 K25 ["UIGradient"]
+       94 NEWTABLE                         R13 4 0
+       96 SETTABLEKS                       R4 R13 K6 ["Rotation"]
+       98 GETUPVAL                         R14 4
+       99 SETTABLEKS                       R14 R13 K26 ["Offset"]
+      101 GETUPVAL                         R14 3
+      102 GETTABLEKS                       R14 R14 K19 ["Tag"]
+      104 LOADK                            R15 K27 ["StartPage-ShimmerGradient"]
+      105 SETTABLE                         R15 R13 R14
+      106 CALL                             R11 2 -1
+      107 CALL                             R8 -1 -1
+      108 CALL                             R5 -1 -1
+      109 RETURN                           R5 -1
 
 PROTO_5:
         0 GETIMPORT                        R1 K3 [os.clock]

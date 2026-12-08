@@ -87,251 +87,247 @@ MAIN:
       110 LOADN                            R21 102
       111 CALL                             R17 4 1
       112 SETTABLEKS                       R17 R16 K24 ["Size"]
-      114 GETIMPORT                        R17 K59 [UDim2.new]
-      116 LOADN                            R18 0
-      117 LOADN                            R19 150
-      118 LOADN                            R20 0
-      119 LOADN                            R21 44
-      120 CALL                             R17 4 1
-      121 SETTABLEKS                       R17 R16 K45 ["RetryButtonSize"]
-      123 GETTABLEKS                       R17 R5 K60 ["TextSecondary"]
-      125 SETTABLEKS                       R17 R16 K46 ["ErrorMessageTextColor"]
-      127 GETTABLEKS                       R17 R5 K61 ["MainText"]
-      129 SETTABLEKS                       R17 R16 K47 ["AddImageButtonIconColor"]
-      131 GETTABLEKS                       R17 R5 K61 ["MainText"]
-      133 SETTABLEKS                       R17 R16 K48 ["AddImageButtonIconColorNoImage"]
-      135 GETIMPORT                        R17 K63 [UDim.new]
-      137 LOADN                            R18 0
-      138 LOADN                            R19 8
-      139 CALL                             R17 2 1
-      140 SETTABLEKS                       R17 R16 K51 ["ImageCornerRadius"]
-      142 GETTABLEKS                       R17 R5 K64 ["InputFieldBackground"]
-      144 SETTABLEKS                       R17 R16 K52 ["ImageBackgroundColor3"]
-      146 GETIMPORT                        R17 K66 [Color3.new]
-      148 LOADN                            R18 1
-      149 LOADN                            R19 1
-      150 LOADN                            R20 1
-      151 CALL                             R17 3 1
-      152 SETTABLEKS                       R17 R16 K53 ["ImageColor3"]
-      154 GETTABLEKS                       R17 R5 K67 ["InputFieldBorder"]
-      156 SETTABLEKS                       R17 R16 K54 ["ImageBorderColor"]
-      158 SETTABLEKS                       R16 R15 K68 ["Header"]
-      160 GETTABLEKS                       R16 R11 K69 ["Selected"]
-      162 DUPTABLE                         R17 K70 [{"Header"}]
-      163 DUPTABLE                         R18 K71 [{"ImageColor3", "ImageBorderColor", "AddImageButtonIconColor"}]
-      164 GETIMPORT                        R19 K66 [Color3.new]
-      166 LOADK                            R20 K72 [0.5]
-      167 LOADK                            R21 K72 [0.5]
-      168 LOADK                            R22 K72 [0.5]
-      169 CALL                             R19 3 1
-      170 SETTABLEKS                       R19 R18 K53 ["ImageColor3"]
-      172 GETTABLEKS                       R19 R5 K73 ["InputFieldBorderSelected"]
-      174 SETTABLEKS                       R19 R18 K54 ["ImageBorderColor"]
-      176 GETIMPORT                        R19 K66 [Color3.new]
-      178 LOADN                            R20 1
-      179 LOADN                            R21 1
-      180 LOADN                            R22 1
-      181 CALL                             R19 3 1
-      182 SETTABLEKS                       R19 R18 K47 ["AddImageButtonIconColor"]
-      184 SETTABLEKS                       R18 R17 K68 ["Header"]
-      186 SETTABLE                         R17 R15 R16
-      187 GETTABLEKS                       R16 R11 K74 ["Hover"]
-      189 DUPTABLE                         R17 K76 [{"Header", "TextureItem"}]
-      190 DUPTABLE                         R18 K71 [{"ImageColor3", "ImageBorderColor", "AddImageButtonIconColor"}]
-      191 GETIMPORT                        R19 K66 [Color3.new]
-      193 LOADK                            R20 K72 [0.5]
-      194 LOADK                            R21 K72 [0.5]
-      195 LOADK                            R22 K72 [0.5]
-      196 CALL                             R19 3 1
-      197 SETTABLEKS                       R19 R18 K53 ["ImageColor3"]
-      199 GETTABLEKS                       R19 R5 K77 ["InputFieldBorderHover"]
-      201 SETTABLEKS                       R19 R18 K54 ["ImageBorderColor"]
-      203 GETIMPORT                        R19 K66 [Color3.new]
-      205 LOADN                            R20 1
-      206 LOADN                            R21 1
-      207 LOADN                            R22 1
-      208 CALL                             R19 3 1
-      209 SETTABLEKS                       R19 R18 K47 ["AddImageButtonIconColor"]
-      211 SETTABLEKS                       R18 R17 K68 ["Header"]
-      213 DUPTABLE                         R18 K78 [{"ImageColor3"}]
-      214 GETIMPORT                        R19 K66 [Color3.new]
-      216 LOADK                            R20 K79 [0.9]
-      217 LOADK                            R21 K79 [0.9]
-      218 LOADK                            R22 K79 [0.9]
-      219 CALL                             R19 3 1
-      220 SETTABLEKS                       R19 R18 K53 ["ImageColor3"]
-      222 SETTABLEKS                       R18 R17 K75 ["TextureItem"]
-      224 SETTABLE                         R17 R15 R16
-      225 DUPTABLE                         R16 K88 [{["Padding"] = 32, ["MaxWidth"] = 400, ["PrimaryColor"], ["CornerRadius"] = 8, ["CloseButtonPosition"], ["CloseButtonSize"], ["RightPadding"] = 15}]
-      226 GETTABLEKS                       R17 R5 K26 ["ErrorText"]
-      228 SETTABLEKS                       R17 R16 K82 ["PrimaryColor"]
-      230 GETIMPORT                        R17 K59 [UDim2.new]
-      232 LOADN                            R18 1
-      233 LOADN                            R19 19
-      234 LOADK                            R20 K72 [0.5]
-      235 LOADN                            R21 0
-      236 CALL                             R17 4 1
-      237 SETTABLEKS                       R17 R16 K84 ["CloseButtonPosition"]
-      239 GETIMPORT                        R17 K57 [UDim2.fromOffset]
-      241 LOADN                            R18 13
-      242 LOADN                            R19 13
-      243 CALL                             R17 2 1
-      244 SETTABLEKS                       R17 R16 K85 ["CloseButtonSize"]
-      246 SETTABLEKS                       R16 R15 K89 ["ErrorBox"]
-      248 DUPTABLE                         R16 K94 [{["ErrorPadding"] = 8, ["ErrorInnerPadding"] = 12, ["ErrorMaxWidth"] = Infinity}]
-      249 SETTABLEKS                       R16 R15 K95 ["MainView"]
-      251 DUPTABLE                         R16 K108 [{["LabelWidth"] = 100, ["Padding"] = 8, ["PreviewHeight"] = 192, ["PreviewTileSize"], ["PrimarySettingsGroupBackgroundColor"], ["SaveAndApplyButtonSize"], ["ApplyButtonSize"], ["SettingsGroupPadding"], ["SettingsGroupSpacing"] = 10, ["SettingSpacing"] = 6, ["StudsPerTileSettingSize"], ["VerticalSpacing"] = 6}]
-      252 GETIMPORT                        R17 K59 [UDim2.new]
-      254 LOADN                            R18 0
-      255 LOADN                            R19 192
-      256 LOADN                            R20 0
-      257 LOADN                            R21 192
-      258 CALL                             R17 4 1
-      259 SETTABLEKS                       R17 R16 K100 ["PreviewTileSize"]
-      261 GETTABLEKS                       R17 R5 K109 ["ForegroundContrast"]
-      263 SETTABLEKS                       R17 R16 K101 ["PrimarySettingsGroupBackgroundColor"]
-      265 GETIMPORT                        R17 K57 [UDim2.fromOffset]
-      267 LOADN                            R18 220
-      268 LOADN                            R19 32
-      269 CALL                             R17 2 1
-      270 SETTABLEKS                       R17 R16 K102 ["SaveAndApplyButtonSize"]
-      272 GETIMPORT                        R17 K57 [UDim2.fromOffset]
-      274 LOADN                            R18 120
-      275 LOADN                            R19 32
-      276 CALL                             R17 2 1
-      277 SETTABLEKS                       R17 R16 K103 ["ApplyButtonSize"]
-      279 DUPTABLE                         R17 K112 [{["Left"] = 6, ["Right"] = 6}]
-      280 SETTABLEKS                       R17 R16 K104 ["SettingsGroupPadding"]
-      282 GETIMPORT                        R17 K59 [UDim2.new]
-      284 LOADN                            R18 1
-      285 LOADN                            R19 0
-      286 LOADN                            R20 0
-      287 LOADN                            R21 32
-      288 CALL                             R17 4 1
-      289 SETTABLEKS                       R17 R16 K107 ["StudsPerTileSettingSize"]
-      291 SETTABLEKS                       R16 R15 K113 ["MaterialView"]
-      293 DUPTABLE                         R16 K116 [{["CloseButtonSize"], ["ContentSize"], ["Transparency"] = 0.5}]
-      294 GETIMPORT                        R17 K57 [UDim2.fromOffset]
-      296 LOADN                            R18 24
-      297 LOADN                            R19 24
-      298 CALL                             R17 2 1
-      299 SETTABLEKS                       R17 R16 K85 ["CloseButtonSize"]
-      301 GETIMPORT                        R17 K59 [UDim2.new]
-      303 LOADN                            R18 1
-      304 LOADN                            R19 -30
-      305 LOADN                            R20 1
-      306 LOADN                            R21 -30
-      307 CALL                             R17 4 1
-      308 SETTABLEKS                       R17 R16 K114 ["ContentSize"]
-      310 SETTABLEKS                       R16 R15 K117 ["ModalView"]
-      312 DUPTABLE                         R16 K122 [{["HorizontalSpacing"] = 16, ["Size"], ["ValueLabelWidth"] = 30}]
-      313 GETIMPORT                        R17 K59 [UDim2.new]
-      315 LOADN                            R18 1
-      316 LOADN                            R19 0
-      317 LOADN                            R20 0
-      318 LOADN                            R21 30
-      319 CALL                             R17 4 1
-      320 SETTABLEKS                       R17 R16 K24 ["Size"]
-      322 SETTABLEKS                       R16 R15 K123 ["Setting"]
-      324 DUPTABLE                         R16 K126 [{"CellPadding", "CellSize", "Padding"}]
-      325 GETIMPORT                        R17 K57 [UDim2.fromOffset]
-      327 LOADN                            R18 6
-      328 LOADN                            R19 6
-      329 CALL                             R17 2 1
-      330 SETTABLEKS                       R17 R16 K124 ["CellPadding"]
-      332 GETIMPORT                        R17 K57 [UDim2.fromOffset]
-      334 LOADN                            R18 128
-      335 LOADN                            R19 128
-      336 CALL                             R17 2 1
-      337 SETTABLEKS                       R17 R16 K125 ["CellSize"]
-      339 DUPTABLE                         R17 K129 [{["Top"] = 4, ["Left"] = 10, ["Right"] = 10}]
-      340 SETTABLEKS                       R17 R16 K34 ["Padding"]
-      342 SETTABLEKS                       R16 R15 K130 ["TextureBrowser"]
-      344 DUPTABLE                         R16 K136 [{["BackgroundColor"], ["BorderColor"], ["CornerRadius"], ["ImageColor3"], ["BorderThickness"] = 2, ["SelectedBorderColor"], ["Size"]}]
-      345 GETTABLEKS                       R17 R5 K137 ["ForegroundMain"]
-      347 SETTABLEKS                       R17 R16 K131 ["BackgroundColor"]
-      349 GETTABLEKS                       R17 R5 K109 ["ForegroundContrast"]
-      351 SETTABLEKS                       R17 R16 K132 ["BorderColor"]
-      353 GETIMPORT                        R17 K63 [UDim.new]
-      355 LOADN                            R18 0
-      356 LOADN                            R19 6
-      357 CALL                             R17 2 1
-      358 SETTABLEKS                       R17 R16 K83 ["CornerRadius"]
-      360 GETIMPORT                        R17 K66 [Color3.new]
-      362 LOADN                            R18 1
-      363 LOADN                            R19 1
-      364 LOADN                            R20 1
-      365 CALL                             R17 3 1
-      366 SETTABLEKS                       R17 R16 K53 ["ImageColor3"]
-      368 GETTABLEKS                       R17 R5 K138 ["ActionSelected"]
-      370 SETTABLEKS                       R17 R16 K135 ["SelectedBorderColor"]
-      372 GETIMPORT                        R17 K57 [UDim2.fromOffset]
-      374 LOADN                            R18 128
-      375 LOADN                            R19 128
-      376 CALL                             R17 2 1
-      377 SETTABLEKS                       R17 R16 K24 ["Size"]
-      379 SETTABLEKS                       R16 R15 K75 ["TextureItem"]
-      381 GETTABLEKS                       R16 R7 K139 ["Button"]
-      383 GETTABLEKS                       R17 R1 K140 ["join"]
-      385 MOVE                             R18 R6
-      386 LOADK                            R19 K139 ["Button"]
-      387 CALL                             R18 1 1
-      388 NEWTABLE                         R19 2 0
-      390 NEWTABLE                         R20 4 0
-      392 SETTABLEKS                       R9 R20 K141 ["Background"]
-      394 DUPTABLE                         R21 K145 [{["AnchorPoint"], ["Image"] = "rbxasset://textures/ui/TopBar/close.png", ["Color"], ["Position"], ["Size"]}]
-      395 GETIMPORT                        R22 K147 [Vector2.new]
-      397 LOADK                            R23 K72 [0.5]
-      398 LOADK                            R24 K72 [0.5]
-      399 CALL                             R22 2 1
-      400 SETTABLEKS                       R22 R21 K142 ["AnchorPoint"]
-      402 GETTABLEKS                       R22 R5 K148 ["ButtonText"]
-      404 SETTABLEKS                       R22 R21 K23 ["Color"]
-      406 GETIMPORT                        R22 K29 [UDim2.fromScale]
-      408 LOADK                            R23 K72 [0.5]
-      409 LOADK                            R24 K72 [0.5]
-      410 CALL                             R22 2 1
-      411 SETTABLEKS                       R22 R21 K144 ["Position"]
-      413 GETIMPORT                        R22 K57 [UDim2.fromOffset]
-      415 LOADN                            R23 18
-      416 LOADN                            R24 18
-      417 CALL                             R22 2 1
-      418 SETTABLEKS                       R22 R21 K24 ["Size"]
-      420 SETTABLEKS                       R21 R20 K149 ["BackgroundStyle"]
-      422 GETTABLEKS                       R21 R11 K74 ["Hover"]
-      424 DUPTABLE                         R22 K150 [{"BackgroundStyle"}]
-      425 DUPTABLE                         R23 K145 [{["AnchorPoint"], ["Image"] = "rbxasset://textures/ui/TopBar/close.png", ["Color"], ["Position"], ["Size"]}]
-      426 GETIMPORT                        R24 K147 [Vector2.new]
-      428 LOADK                            R25 K72 [0.5]
-      429 LOADK                            R26 K72 [0.5]
-      430 CALL                             R24 2 1
-      431 SETTABLEKS                       R24 R23 K142 ["AnchorPoint"]
-      433 GETTABLEKS                       R24 R5 K151 ["BrightText"]
-      435 SETTABLEKS                       R24 R23 K23 ["Color"]
-      437 GETIMPORT                        R24 K29 [UDim2.fromScale]
-      439 LOADK                            R25 K72 [0.5]
-      440 LOADK                            R26 K72 [0.5]
-      441 CALL                             R24 2 1
-      442 SETTABLEKS                       R24 R23 K144 ["Position"]
-      444 GETIMPORT                        R24 K57 [UDim2.fromOffset]
-      446 LOADN                            R25 18
-      447 LOADN                            R26 18
-      448 CALL                             R24 2 1
-      449 SETTABLEKS                       R24 R23 K24 ["Size"]
-      451 SETTABLEKS                       R23 R22 K149 ["BackgroundStyle"]
-      453 SETTABLE                         R22 R20 R21
-      454 SETTABLEKS                       R20 R19 K152 ["&Close"]
-      456 NEWTABLE                         R20 4 0
-      458 SETTABLEKS                       R9 R20 K141 ["Background"]
-      460 SETTABLEKS                       R14 R20 K149 ["BackgroundStyle"]
-      462 GETTABLEKS                       R21 R11 K74 ["Hover"]
-      464 DUPTABLE                         R22 K150 [{"BackgroundStyle"}]
-      465 SETTABLEKS                       R14 R22 K149 ["BackgroundStyle"]
-      467 SETTABLE                         R22 R20 R21
-      468 SETTABLEKS                       R20 R19 K153 ["&ErrorClose"]
-      470 CALL                             R17 2 1
-      471 SETTABLE                         R17 R15 R16
-      472 DUPCLOSURE                       R16 K154 [PROTO_0]
-      473 CAPTURE                          VAL R12
-      474 CAPTURE                          VAL R13
-      475 RETURN                           R16 1
+      114 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      116 LOADN                            R18 150
+      117 LOADN                            R19 44
+      118 CALL                             R17 2 1
+      119 SETTABLEKS                       R17 R16 K45 ["RetryButtonSize"]
+      121 GETTABLEKS                       R17 R5 K60 ["TextSecondary"]
+      123 SETTABLEKS                       R17 R16 K46 ["ErrorMessageTextColor"]
+      125 GETTABLEKS                       R17 R5 K61 ["MainText"]
+      127 SETTABLEKS                       R17 R16 K47 ["AddImageButtonIconColor"]
+      129 GETTABLEKS                       R17 R5 K61 ["MainText"]
+      131 SETTABLEKS                       R17 R16 K48 ["AddImageButtonIconColorNoImage"]
+      133 GETIMPORT                        R17 K63 [UDim.new]
+      135 LOADN                            R18 0
+      136 LOADN                            R19 8
+      137 CALL                             R17 2 1
+      138 SETTABLEKS                       R17 R16 K51 ["ImageCornerRadius"]
+      140 GETTABLEKS                       R17 R5 K64 ["InputFieldBackground"]
+      142 SETTABLEKS                       R17 R16 K52 ["ImageBackgroundColor3"]
+      144 GETIMPORT                        R17 K66 [Color3.new]
+      146 LOADN                            R18 1
+      147 LOADN                            R19 1
+      148 LOADN                            R20 1
+      149 CALL                             R17 3 1
+      150 SETTABLEKS                       R17 R16 K53 ["ImageColor3"]
+      152 GETTABLEKS                       R17 R5 K67 ["InputFieldBorder"]
+      154 SETTABLEKS                       R17 R16 K54 ["ImageBorderColor"]
+      156 SETTABLEKS                       R16 R15 K68 ["Header"]
+      158 GETTABLEKS                       R16 R11 K69 ["Selected"]
+      160 DUPTABLE                         R17 K70 [{"Header"}]
+      161 DUPTABLE                         R18 K71 [{"ImageColor3", "ImageBorderColor", "AddImageButtonIconColor"}]
+      162 GETIMPORT                        R19 K66 [Color3.new]
+      164 LOADK                            R20 K72 [0.5]
+      165 LOADK                            R21 K72 [0.5]
+      166 LOADK                            R22 K72 [0.5]
+      167 CALL                             R19 3 1
+      168 SETTABLEKS                       R19 R18 K53 ["ImageColor3"]
+      170 GETTABLEKS                       R19 R5 K73 ["InputFieldBorderSelected"]
+      172 SETTABLEKS                       R19 R18 K54 ["ImageBorderColor"]
+      174 GETIMPORT                        R19 K66 [Color3.new]
+      176 LOADN                            R20 1
+      177 LOADN                            R21 1
+      178 LOADN                            R22 1
+      179 CALL                             R19 3 1
+      180 SETTABLEKS                       R19 R18 K47 ["AddImageButtonIconColor"]
+      182 SETTABLEKS                       R18 R17 K68 ["Header"]
+      184 SETTABLE                         R17 R15 R16
+      185 GETTABLEKS                       R16 R11 K74 ["Hover"]
+      187 DUPTABLE                         R17 K76 [{"Header", "TextureItem"}]
+      188 DUPTABLE                         R18 K71 [{"ImageColor3", "ImageBorderColor", "AddImageButtonIconColor"}]
+      189 GETIMPORT                        R19 K66 [Color3.new]
+      191 LOADK                            R20 K72 [0.5]
+      192 LOADK                            R21 K72 [0.5]
+      193 LOADK                            R22 K72 [0.5]
+      194 CALL                             R19 3 1
+      195 SETTABLEKS                       R19 R18 K53 ["ImageColor3"]
+      197 GETTABLEKS                       R19 R5 K77 ["InputFieldBorderHover"]
+      199 SETTABLEKS                       R19 R18 K54 ["ImageBorderColor"]
+      201 GETIMPORT                        R19 K66 [Color3.new]
+      203 LOADN                            R20 1
+      204 LOADN                            R21 1
+      205 LOADN                            R22 1
+      206 CALL                             R19 3 1
+      207 SETTABLEKS                       R19 R18 K47 ["AddImageButtonIconColor"]
+      209 SETTABLEKS                       R18 R17 K68 ["Header"]
+      211 DUPTABLE                         R18 K78 [{"ImageColor3"}]
+      212 GETIMPORT                        R19 K66 [Color3.new]
+      214 LOADK                            R20 K79 [0.9]
+      215 LOADK                            R21 K79 [0.9]
+      216 LOADK                            R22 K79 [0.9]
+      217 CALL                             R19 3 1
+      218 SETTABLEKS                       R19 R18 K53 ["ImageColor3"]
+      220 SETTABLEKS                       R18 R17 K75 ["TextureItem"]
+      222 SETTABLE                         R17 R15 R16
+      223 DUPTABLE                         R16 K88 [{["Padding"] = 32, ["MaxWidth"] = 400, ["PrimaryColor"], ["CornerRadius"] = 8, ["CloseButtonPosition"], ["CloseButtonSize"], ["RightPadding"] = 15}]
+      224 GETTABLEKS                       R17 R5 K26 ["ErrorText"]
+      226 SETTABLEKS                       R17 R16 K82 ["PrimaryColor"]
+      228 GETIMPORT                        R17 K59 [UDim2.new]
+      230 LOADN                            R18 1
+      231 LOADN                            R19 19
+      232 LOADK                            R20 K72 [0.5]
+      233 LOADN                            R21 0
+      234 CALL                             R17 4 1
+      235 SETTABLEKS                       R17 R16 K84 ["CloseButtonPosition"]
+      237 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      239 LOADN                            R18 13
+      240 LOADN                            R19 13
+      241 CALL                             R17 2 1
+      242 SETTABLEKS                       R17 R16 K85 ["CloseButtonSize"]
+      244 SETTABLEKS                       R16 R15 K89 ["ErrorBox"]
+      246 DUPTABLE                         R16 K94 [{["ErrorPadding"] = 8, ["ErrorInnerPadding"] = 12, ["ErrorMaxWidth"] = Infinity}]
+      247 SETTABLEKS                       R16 R15 K95 ["MainView"]
+      249 DUPTABLE                         R16 K108 [{["LabelWidth"] = 100, ["Padding"] = 8, ["PreviewHeight"] = 192, ["PreviewTileSize"], ["PrimarySettingsGroupBackgroundColor"], ["SaveAndApplyButtonSize"], ["ApplyButtonSize"], ["SettingsGroupPadding"], ["SettingsGroupSpacing"] = 10, ["SettingSpacing"] = 6, ["StudsPerTileSettingSize"], ["VerticalSpacing"] = 6}]
+      250 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      252 LOADN                            R18 192
+      253 LOADN                            R19 192
+      254 CALL                             R17 2 1
+      255 SETTABLEKS                       R17 R16 K100 ["PreviewTileSize"]
+      257 GETTABLEKS                       R17 R5 K109 ["ForegroundContrast"]
+      259 SETTABLEKS                       R17 R16 K101 ["PrimarySettingsGroupBackgroundColor"]
+      261 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      263 LOADN                            R18 220
+      264 LOADN                            R19 32
+      265 CALL                             R17 2 1
+      266 SETTABLEKS                       R17 R16 K102 ["SaveAndApplyButtonSize"]
+      268 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      270 LOADN                            R18 120
+      271 LOADN                            R19 32
+      272 CALL                             R17 2 1
+      273 SETTABLEKS                       R17 R16 K103 ["ApplyButtonSize"]
+      275 DUPTABLE                         R17 K112 [{["Left"] = 6, ["Right"] = 6}]
+      276 SETTABLEKS                       R17 R16 K104 ["SettingsGroupPadding"]
+      278 GETIMPORT                        R17 K59 [UDim2.new]
+      280 LOADN                            R18 1
+      281 LOADN                            R19 0
+      282 LOADN                            R20 0
+      283 LOADN                            R21 32
+      284 CALL                             R17 4 1
+      285 SETTABLEKS                       R17 R16 K107 ["StudsPerTileSettingSize"]
+      287 SETTABLEKS                       R16 R15 K113 ["MaterialView"]
+      289 DUPTABLE                         R16 K116 [{["CloseButtonSize"], ["ContentSize"], ["Transparency"] = 0.5}]
+      290 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      292 LOADN                            R18 24
+      293 LOADN                            R19 24
+      294 CALL                             R17 2 1
+      295 SETTABLEKS                       R17 R16 K85 ["CloseButtonSize"]
+      297 GETIMPORT                        R17 K59 [UDim2.new]
+      299 LOADN                            R18 1
+      300 LOADN                            R19 -30
+      301 LOADN                            R20 1
+      302 LOADN                            R21 -30
+      303 CALL                             R17 4 1
+      304 SETTABLEKS                       R17 R16 K114 ["ContentSize"]
+      306 SETTABLEKS                       R16 R15 K117 ["ModalView"]
+      308 DUPTABLE                         R16 K122 [{["HorizontalSpacing"] = 16, ["Size"], ["ValueLabelWidth"] = 30}]
+      309 GETIMPORT                        R17 K59 [UDim2.new]
+      311 LOADN                            R18 1
+      312 LOADN                            R19 0
+      313 LOADN                            R20 0
+      314 LOADN                            R21 30
+      315 CALL                             R17 4 1
+      316 SETTABLEKS                       R17 R16 K24 ["Size"]
+      318 SETTABLEKS                       R16 R15 K123 ["Setting"]
+      320 DUPTABLE                         R16 K126 [{"CellPadding", "CellSize", "Padding"}]
+      321 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      323 LOADN                            R18 6
+      324 LOADN                            R19 6
+      325 CALL                             R17 2 1
+      326 SETTABLEKS                       R17 R16 K124 ["CellPadding"]
+      328 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      330 LOADN                            R18 128
+      331 LOADN                            R19 128
+      332 CALL                             R17 2 1
+      333 SETTABLEKS                       R17 R16 K125 ["CellSize"]
+      335 DUPTABLE                         R17 K129 [{["Top"] = 4, ["Left"] = 10, ["Right"] = 10}]
+      336 SETTABLEKS                       R17 R16 K34 ["Padding"]
+      338 SETTABLEKS                       R16 R15 K130 ["TextureBrowser"]
+      340 DUPTABLE                         R16 K136 [{["BackgroundColor"], ["BorderColor"], ["CornerRadius"], ["ImageColor3"], ["BorderThickness"] = 2, ["SelectedBorderColor"], ["Size"]}]
+      341 GETTABLEKS                       R17 R5 K137 ["ForegroundMain"]
+      343 SETTABLEKS                       R17 R16 K131 ["BackgroundColor"]
+      345 GETTABLEKS                       R17 R5 K109 ["ForegroundContrast"]
+      347 SETTABLEKS                       R17 R16 K132 ["BorderColor"]
+      349 GETIMPORT                        R17 K63 [UDim.new]
+      351 LOADN                            R18 0
+      352 LOADN                            R19 6
+      353 CALL                             R17 2 1
+      354 SETTABLEKS                       R17 R16 K83 ["CornerRadius"]
+      356 GETIMPORT                        R17 K66 [Color3.new]
+      358 LOADN                            R18 1
+      359 LOADN                            R19 1
+      360 LOADN                            R20 1
+      361 CALL                             R17 3 1
+      362 SETTABLEKS                       R17 R16 K53 ["ImageColor3"]
+      364 GETTABLEKS                       R17 R5 K138 ["ActionSelected"]
+      366 SETTABLEKS                       R17 R16 K135 ["SelectedBorderColor"]
+      368 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      370 LOADN                            R18 128
+      371 LOADN                            R19 128
+      372 CALL                             R17 2 1
+      373 SETTABLEKS                       R17 R16 K24 ["Size"]
+      375 SETTABLEKS                       R16 R15 K75 ["TextureItem"]
+      377 GETTABLEKS                       R16 R7 K139 ["Button"]
+      379 GETTABLEKS                       R17 R1 K140 ["join"]
+      381 MOVE                             R18 R6
+      382 LOADK                            R19 K139 ["Button"]
+      383 CALL                             R18 1 1
+      384 NEWTABLE                         R19 2 0
+      386 NEWTABLE                         R20 4 0
+      388 SETTABLEKS                       R9 R20 K141 ["Background"]
+      390 DUPTABLE                         R21 K145 [{["AnchorPoint"], ["Image"] = "rbxasset://textures/ui/TopBar/close.png", ["Color"], ["Position"], ["Size"]}]
+      391 GETIMPORT                        R22 K147 [Vector2.new]
+      393 LOADK                            R23 K72 [0.5]
+      394 LOADK                            R24 K72 [0.5]
+      395 CALL                             R22 2 1
+      396 SETTABLEKS                       R22 R21 K142 ["AnchorPoint"]
+      398 GETTABLEKS                       R22 R5 K148 ["ButtonText"]
+      400 SETTABLEKS                       R22 R21 K23 ["Color"]
+      402 GETIMPORT                        R22 K29 [UDim2.fromScale]
+      404 LOADK                            R23 K72 [0.5]
+      405 LOADK                            R24 K72 [0.5]
+      406 CALL                             R22 2 1
+      407 SETTABLEKS                       R22 R21 K144 ["Position"]
+      409 GETIMPORT                        R22 K57 [UDim2.fromOffset]
+      411 LOADN                            R23 18
+      412 LOADN                            R24 18
+      413 CALL                             R22 2 1
+      414 SETTABLEKS                       R22 R21 K24 ["Size"]
+      416 SETTABLEKS                       R21 R20 K149 ["BackgroundStyle"]
+      418 GETTABLEKS                       R21 R11 K74 ["Hover"]
+      420 DUPTABLE                         R22 K150 [{"BackgroundStyle"}]
+      421 DUPTABLE                         R23 K145 [{["AnchorPoint"], ["Image"] = "rbxasset://textures/ui/TopBar/close.png", ["Color"], ["Position"], ["Size"]}]
+      422 GETIMPORT                        R24 K147 [Vector2.new]
+      424 LOADK                            R25 K72 [0.5]
+      425 LOADK                            R26 K72 [0.5]
+      426 CALL                             R24 2 1
+      427 SETTABLEKS                       R24 R23 K142 ["AnchorPoint"]
+      429 GETTABLEKS                       R24 R5 K151 ["BrightText"]
+      431 SETTABLEKS                       R24 R23 K23 ["Color"]
+      433 GETIMPORT                        R24 K29 [UDim2.fromScale]
+      435 LOADK                            R25 K72 [0.5]
+      436 LOADK                            R26 K72 [0.5]
+      437 CALL                             R24 2 1
+      438 SETTABLEKS                       R24 R23 K144 ["Position"]
+      440 GETIMPORT                        R24 K57 [UDim2.fromOffset]
+      442 LOADN                            R25 18
+      443 LOADN                            R26 18
+      444 CALL                             R24 2 1
+      445 SETTABLEKS                       R24 R23 K24 ["Size"]
+      447 SETTABLEKS                       R23 R22 K149 ["BackgroundStyle"]
+      449 SETTABLE                         R22 R20 R21
+      450 SETTABLEKS                       R20 R19 K152 ["&Close"]
+      452 NEWTABLE                         R20 4 0
+      454 SETTABLEKS                       R9 R20 K141 ["Background"]
+      456 SETTABLEKS                       R14 R20 K149 ["BackgroundStyle"]
+      458 GETTABLEKS                       R21 R11 K74 ["Hover"]
+      460 DUPTABLE                         R22 K150 [{"BackgroundStyle"}]
+      461 SETTABLEKS                       R14 R22 K149 ["BackgroundStyle"]
+      463 SETTABLE                         R22 R20 R21
+      464 SETTABLEKS                       R20 R19 K153 ["&ErrorClose"]
+      466 CALL                             R17 2 1
+      467 SETTABLE                         R17 R15 R16
+      468 DUPCLOSURE                       R16 K154 [PROTO_0]
+      469 CAPTURE                          VAL R12
+      470 CAPTURE                          VAL R13
+      471 RETURN                           R16 1

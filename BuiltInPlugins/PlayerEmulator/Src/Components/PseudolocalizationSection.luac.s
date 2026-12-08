@@ -302,48 +302,46 @@ PROTO_15:
       215 NOT                              R17 R3
       216 SETTABLEKS                       R17 R16 K59 ["Disabled"]
       218 SETTABLEKS                       R5 R16 K81 ["Value"]
-      220 GETIMPORT                        R17 K23 [UDim2.new]
-      222 LOADN                            R18 0
-      223 LOADN                            R19 100
-      224 LOADN                            R20 0
-      225 GETTABLEKS                       R21 R6 K24 ["TOGGLE_BUTTON_HEIGHT"]
-      227 CALL                             R17 4 1
-      228 SETTABLEKS                       R17 R16 K11 ["Size"]
-      230 DUPCLOSURE                       R17 K86 [PROTO_14]
-      231 CAPTURE                          UPVAL U6
-      232 SETTABLEKS                       R17 R16 K84 ["OnValueChanged"]
-      234 CALL                             R14 2 1
-      235 SETTABLEKS                       R14 R13 K74 ["Slider"]
-      237 CALL                             R10 3 1
-      238 GETUPVAL                         R11 0
-      239 GETTABLEKS                       R11 R11 K8 ["createElement"]
-      241 LOADK                            R12 K9 ["Frame"]
-      242 DUPTABLE                         R13 K87 [{["AutomaticSize"], ["Size"], ["BackgroundTransparency"] = 1, ["LayoutOrder"]}]
-      243 GETIMPORT                        R14 K20 [Enum.AutomaticSize.Y]
-      245 SETTABLEKS                       R14 R13 K10 ["AutomaticSize"]
-      247 GETIMPORT                        R14 K89 [UDim2.fromScale]
-      249 LOADN                            R15 1
-      250 LOADN                            R16 0
-      251 CALL                             R14 2 1
-      252 SETTABLEKS                       R14 R13 K11 ["Size"]
-      254 SETTABLEKS                       R8 R13 K7 ["LayoutOrder"]
-      256 DUPTABLE                         R14 K92 [{"Layout", "PseudolocalizationModule", "ElongateModule"}]
-      257 GETUPVAL                         R15 0
-      258 GETTABLEKS                       R15 R15 K8 ["createElement"]
-      260 LOADK                            R16 K29 ["UIListLayout"]
-      261 DUPTABLE                         R17 K94 [{"SortOrder", "FillDirection", "Padding"}]
-      262 GETIMPORT                        R18 K38 [Enum.SortOrder.LayoutOrder]
-      264 SETTABLEKS                       R18 R17 K31 ["SortOrder"]
-      266 GETIMPORT                        R18 K96 [Enum.FillDirection.Vertical]
-      268 SETTABLEKS                       R18 R17 K32 ["FillDirection"]
-      270 GETTABLEKS                       R18 R6 K97 ["HORIZONTAL_LISTLAYOUT_PADDING"]
-      272 SETTABLEKS                       R18 R17 K93 ["Padding"]
-      274 CALL                             R15 2 1
-      275 SETTABLEKS                       R15 R14 K25 ["Layout"]
-      277 SETTABLEKS                       R9 R14 K90 ["PseudolocalizationModule"]
-      279 SETTABLEKS                       R10 R14 K91 ["ElongateModule"]
-      281 CALL                             R11 3 -1
-      282 RETURN                           R11 -1
+      220 GETIMPORT                        R17 K87 [UDim2.fromOffset]
+      222 LOADN                            R18 100
+      223 GETTABLEKS                       R19 R6 K24 ["TOGGLE_BUTTON_HEIGHT"]
+      225 CALL                             R17 2 1
+      226 SETTABLEKS                       R17 R16 K11 ["Size"]
+      228 DUPCLOSURE                       R17 K88 [PROTO_14]
+      229 CAPTURE                          UPVAL U6
+      230 SETTABLEKS                       R17 R16 K84 ["OnValueChanged"]
+      232 CALL                             R14 2 1
+      233 SETTABLEKS                       R14 R13 K74 ["Slider"]
+      235 CALL                             R10 3 1
+      236 GETUPVAL                         R11 0
+      237 GETTABLEKS                       R11 R11 K8 ["createElement"]
+      239 LOADK                            R12 K9 ["Frame"]
+      240 DUPTABLE                         R13 K89 [{["AutomaticSize"], ["Size"], ["BackgroundTransparency"] = 1, ["LayoutOrder"]}]
+      241 GETIMPORT                        R14 K20 [Enum.AutomaticSize.Y]
+      243 SETTABLEKS                       R14 R13 K10 ["AutomaticSize"]
+      245 GETIMPORT                        R14 K91 [UDim2.fromScale]
+      247 LOADN                            R15 1
+      248 LOADN                            R16 0
+      249 CALL                             R14 2 1
+      250 SETTABLEKS                       R14 R13 K11 ["Size"]
+      252 SETTABLEKS                       R8 R13 K7 ["LayoutOrder"]
+      254 DUPTABLE                         R14 K94 [{"Layout", "PseudolocalizationModule", "ElongateModule"}]
+      255 GETUPVAL                         R15 0
+      256 GETTABLEKS                       R15 R15 K8 ["createElement"]
+      258 LOADK                            R16 K29 ["UIListLayout"]
+      259 DUPTABLE                         R17 K96 [{"SortOrder", "FillDirection", "Padding"}]
+      260 GETIMPORT                        R18 K38 [Enum.SortOrder.LayoutOrder]
+      262 SETTABLEKS                       R18 R17 K31 ["SortOrder"]
+      264 GETIMPORT                        R18 K98 [Enum.FillDirection.Vertical]
+      266 SETTABLEKS                       R18 R17 K32 ["FillDirection"]
+      268 GETTABLEKS                       R18 R6 K99 ["HORIZONTAL_LISTLAYOUT_PADDING"]
+      270 SETTABLEKS                       R18 R17 K95 ["Padding"]
+      272 CALL                             R15 2 1
+      273 SETTABLEKS                       R15 R14 K25 ["Layout"]
+      275 SETTABLEKS                       R9 R14 K92 ["PseudolocalizationModule"]
+      277 SETTABLEKS                       R10 R14 K93 ["ElongateModule"]
+      279 CALL                             R11 3 -1
+      280 RETURN                           R11 -1
 
 PROTO_16:
         0 DUPTABLE                         R2 K1 [{"mainSwitchEnabled"}]

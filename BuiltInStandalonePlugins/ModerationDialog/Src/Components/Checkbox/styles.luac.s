@@ -30,30 +30,28 @@ MAIN:
        43 MOVE                             R8 R2
        44 LOADK                            R9 K24 [">> ImageButton"]
        45 DUPTABLE                         R10 K28 [{["Size"], ["BackgroundTransparency"] = 1}]
-       46 GETIMPORT                        R11 K30 [UDim2.new]
-       48 LOADN                            R12 0
+       46 GETIMPORT                        R11 K31 [UDim2.fromOffset]
+       48 LOADN                            R12 18
        49 LOADN                            R13 18
-       50 LOADN                            R14 0
-       51 LOADN                            R15 18
-       52 CALL                             R11 4 1
-       53 SETTABLEKS                       R11 R10 K25 ["Size"]
-       55 CALL                             R8 2 1
-       56 MOVE                             R9 R2
-       57 LOADK                            R10 K31 [">> .Unchecked"]
-       58 DUPTABLE                         R11 K36 [{["Image"] = "$CheckboxUncheckedImage", ["HoverImage"] = "$CheckboxHoveredImage"}]
-       59 CALL                             R9 2 1
-       60 MOVE                             R10 R2
-       61 LOADK                            R11 K37 [">> .Checked"]
-       62 DUPTABLE                         R12 K39 [{["Image"] = "$CheckboxCheckedImage"}]
-       63 CALL                             R10 2 1
-       64 MOVE                             R11 R2
-       65 LOADK                            R12 K40 [">> TextButton"]
-       66 DUPTABLE                         R13 K50 [{["Font"], ["TextColor3"] = "$TextPrimary", ["TextSize"] = 16, ["TextWrapped"] = True, ["RichText"] = True, ["TextXAlignment"], ["BackgroundTransparency"] = 1}]
-       67 GETIMPORT                        R14 K52 [Enum.Font.SourceSans]
-       69 SETTABLEKS                       R14 R13 K41 ["Font"]
-       71 GETIMPORT                        R14 K54 [Enum.TextXAlignment.Left]
-       73 SETTABLEKS                       R14 R13 K49 ["TextXAlignment"]
-       75 CALL                             R11 2 -1
-       76 SETLIST                          R6 R7 -1 [1]
-       78 CALL                             R3 3 -1
-       79 RETURN                           R3 -1
+       50 CALL                             R11 2 1
+       51 SETTABLEKS                       R11 R10 K25 ["Size"]
+       53 CALL                             R8 2 1
+       54 MOVE                             R9 R2
+       55 LOADK                            R10 K32 [">> .Unchecked"]
+       56 DUPTABLE                         R11 K37 [{["Image"] = "$CheckboxUncheckedImage", ["HoverImage"] = "$CheckboxHoveredImage"}]
+       57 CALL                             R9 2 1
+       58 MOVE                             R10 R2
+       59 LOADK                            R11 K38 [">> .Checked"]
+       60 DUPTABLE                         R12 K40 [{["Image"] = "$CheckboxCheckedImage"}]
+       61 CALL                             R10 2 1
+       62 MOVE                             R11 R2
+       63 LOADK                            R12 K41 [">> TextButton"]
+       64 DUPTABLE                         R13 K51 [{["Font"], ["TextColor3"] = "$TextPrimary", ["TextSize"] = 16, ["TextWrapped"] = True, ["RichText"] = True, ["TextXAlignment"], ["BackgroundTransparency"] = 1}]
+       65 GETIMPORT                        R14 K53 [Enum.Font.SourceSans]
+       67 SETTABLEKS                       R14 R13 K42 ["Font"]
+       69 GETIMPORT                        R14 K55 [Enum.TextXAlignment.Left]
+       71 SETTABLEKS                       R14 R13 K50 ["TextXAlignment"]
+       73 CALL                             R11 2 -1
+       74 SETLIST                          R6 R7 -1 [1]
+       76 CALL                             R3 3 -1
+       77 RETURN                           R3 -1

@@ -87,16 +87,18 @@ PROTO_4:
        51 GETUPVAL                         R7 3
        52 GETTABLEKS                       R7 R7 K17 ["createElement"]
        54 GETUPVAL                         R8 4
-       55 DUPTABLE                         R9 K19 [{"Title"}]
+       55 DUPTABLE                         R9 K22 [{"Title", "Theme"}]
        56 LOADK                            R12 K2 ["Plugin"]
        57 LOADK                            R13 K20 ["WindowTitle"]
        58 NAMECALL                         R10 R2 K21 ["getText"]
        60 CALL                             R10 3 1
        61 SETTABLEKS                       R10 R9 K18 ["Title"]
-       63 CALL                             R7 2 1
-       64 SETTABLEKS                       R7 R6 K15 ["Preview"]
-       66 CALL                             R4 2 -1
-       67 RETURN                           R4 -1
+       63 GETTABLEKS                       R10 R1 K7 ["Theme"]
+       65 SETTABLEKS                       R10 R9 K7 ["Theme"]
+       67 CALL                             R7 2 1
+       68 SETTABLEKS                       R7 R6 K15 ["Preview"]
+       70 CALL                             R4 2 -1
+       71 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

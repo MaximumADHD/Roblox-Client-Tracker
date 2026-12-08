@@ -79,47 +79,43 @@ PROTO_2:
       110 GETUPVAL                         R15 1
       111 DUPTABLE                         R16 K54 [{["LayoutOrder"] = 2, ["OnClick"], ["Size"], ["Style"] = "Round", ["Text"]}]
       112 SETTABLEKS                       R7 R16 K50 ["OnClick"]
-      114 GETIMPORT                        R17 K56 [UDim2.new]
-      116 LOADN                            R18 0
-      117 LOADN                            R19 120
-      118 LOADN                            R20 0
-      119 LOADN                            R21 35
-      120 CALL                             R17 4 1
-      121 SETTABLEKS                       R17 R16 K3 ["Size"]
-      123 LOADK                            R19 K57 ["Action"]
-      124 LOADK                            R20 K58 ["Cancel"]
-      125 NAMECALL                         R17 R2 K59 ["getText"]
-      127 CALL                             R17 3 1
-      128 SETTABLEKS                       R17 R16 K53 ["Text"]
-      130 CALL                             R14 2 1
-      131 SETTABLEKS                       R14 R13 K24 ["CancelButton"]
-      133 GETUPVAL                         R14 0
-      134 GETTABLEKS                       R14 R14 K11 ["createElement"]
-      136 GETUPVAL                         R15 1
-      137 DUPTABLE                         R16 K63 [{["LayoutOrder"] = 3, ["OnClick"], ["Size"], ["Style"] = "RoundPrimary", ["StyleModifier"], ["Text"]}]
-      138 SETTABLEKS                       R6 R16 K50 ["OnClick"]
-      140 GETIMPORT                        R17 K56 [UDim2.new]
-      142 LOADN                            R18 0
-      143 LOADN                            R19 120
-      144 LOADN                            R20 0
-      145 LOADN                            R21 35
-      146 CALL                             R17 4 1
-      147 SETTABLEKS                       R17 R16 K3 ["Size"]
-      149 JUMPIF                           R9 ; [+4]
-      150 GETUPVAL                         R17 2
-      151 GETTABLEKS                       R17 R17 K64 ["Disabled"]
-      153 JUMP                             ; [+1]
-      154 LOADNIL                          R17
-      155 SETTABLEKS                       R17 R16 K62 ["StyleModifier"]
-      157 LOADK                            R19 K57 ["Action"]
-      158 LOADK                            R20 K65 ["Submit"]
-      159 NAMECALL                         R17 R2 K59 ["getText"]
-      161 CALL                             R17 3 1
-      162 SETTABLEKS                       R17 R16 K53 ["Text"]
-      164 CALL                             R14 2 1
-      165 SETTABLEKS                       R14 R13 K25 ["PublishButton"]
-      167 CALL                             R10 3 -1
-      168 RETURN                           R10 -1
+      114 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      116 LOADN                            R18 120
+      117 LOADN                            R19 35
+      118 CALL                             R17 2 1
+      119 SETTABLEKS                       R17 R16 K3 ["Size"]
+      121 LOADK                            R19 K58 ["Action"]
+      122 LOADK                            R20 K59 ["Cancel"]
+      123 NAMECALL                         R17 R2 K60 ["getText"]
+      125 CALL                             R17 3 1
+      126 SETTABLEKS                       R17 R16 K53 ["Text"]
+      128 CALL                             R14 2 1
+      129 SETTABLEKS                       R14 R13 K24 ["CancelButton"]
+      131 GETUPVAL                         R14 0
+      132 GETTABLEKS                       R14 R14 K11 ["createElement"]
+      134 GETUPVAL                         R15 1
+      135 DUPTABLE                         R16 K64 [{["LayoutOrder"] = 3, ["OnClick"], ["Size"], ["Style"] = "RoundPrimary", ["StyleModifier"], ["Text"]}]
+      136 SETTABLEKS                       R6 R16 K50 ["OnClick"]
+      138 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      140 LOADN                            R18 120
+      141 LOADN                            R19 35
+      142 CALL                             R17 2 1
+      143 SETTABLEKS                       R17 R16 K3 ["Size"]
+      145 JUMPIF                           R9 ; [+4]
+      146 GETUPVAL                         R17 2
+      147 GETTABLEKS                       R17 R17 K65 ["Disabled"]
+      149 JUMP                             ; [+1]
+      150 LOADNIL                          R17
+      151 SETTABLEKS                       R17 R16 K63 ["StyleModifier"]
+      153 LOADK                            R19 K58 ["Action"]
+      154 LOADK                            R20 K66 ["Submit"]
+      155 NAMECALL                         R17 R2 K60 ["getText"]
+      157 CALL                             R17 3 1
+      158 SETTABLEKS                       R17 R16 K53 ["Text"]
+      160 CALL                             R14 2 1
+      161 SETTABLEKS                       R14 R13 K25 ["PublishButton"]
+      163 CALL                             R10 3 -1
+      164 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

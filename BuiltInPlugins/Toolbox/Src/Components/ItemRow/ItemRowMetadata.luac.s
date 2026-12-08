@@ -62,74 +62,72 @@ PROTO_0:
        94 SETTABLEKS                       R19 R18 K38 ["TextColor"]
        96 GETIMPORT                        R19 K43 [Enum.TextXAlignment.Left]
        98 SETTABLEKS                       R19 R18 K39 ["TextXAlignment"]
-      100 GETIMPORT                        R19 K45 [UDim2.new]
+      100 GETIMPORT                        R19 K46 [UDim2.fromScale]
       102 LOADN                            R20 1
       103 LOADN                            R21 0
-      104 LOADN                            R22 0
-      105 LOADN                            R23 0
-      106 CALL                             R19 4 1
-      107 SETTABLEKS                       R19 R18 K7 ["Size"]
-      109 CALL                             R16 2 1
-      110 SETTABLEKS                       R16 R15 K34 ["Header"]
-      112 JUMPIFNOT                        R9 ; [+38]
-      113 GETUPVAL                         R16 3
-      114 GETTABLEKS                       R16 R16 K17 ["createElement"]
-      116 GETUPVAL                         R17 7
-      117 DUPTABLE                         R18 K51 [{["LayoutOrder"], ["OnClick"], ["Size"], ["Style"] = "ToolboxItemRowInnerLink", ["Text"], ["TextSize"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"]}]
-      118 NAMECALL                         R19 R10 K41 ["getNextOrder"]
-      120 CALL                             R19 1 1
-      121 SETTABLEKS                       R19 R18 K4 ["LayoutOrder"]
-      123 SETTABLEKS                       R9 R18 K9 ["OnClick"]
-      125 GETIMPORT                        R19 K45 [UDim2.new]
-      127 LOADN                            R20 1
-      128 LOADN                            R21 0
-      129 LOADN                            R22 0
-      130 MOVE                             R23 R11
-      131 CALL                             R19 4 1
-      132 SETTABLEKS                       R19 R18 K7 ["Size"]
-      134 ORK                              R19 R8 K52 [""]
-      135 SETTABLEKS                       R19 R18 K8 ["Text"]
-      137 GETTABLEKS                       R19 R2 K12 ["textSize"]
-      139 SETTABLEKS                       R19 R18 K47 ["TextSize"]
-      141 GETIMPORT                        R19 K43 [Enum.TextXAlignment.Left]
-      143 SETTABLEKS                       R19 R18 K39 ["TextXAlignment"]
-      145 GETIMPORT                        R19 K53 [Enum.TextYAlignment.Top]
-      147 SETTABLEKS                       R19 R18 K50 ["TextYAlignment"]
-      149 CALL                             R16 2 1
-      150 JUMP                             ; [+47]
-      151 GETUPVAL                         R16 3
-      152 GETTABLEKS                       R16 R16 K17 ["createElement"]
-      154 GETUPVAL                         R17 8
-      155 DUPTABLE                         R18 K56 [{["LayoutOrder"], ["AutomaticSize"], ["ClipsDescendants"] = True, ["Size"], ["Style"] = "ToolboxItemRowInnerText", ["Text"], ["TextSize"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"], ["VerticalAlignment"]}]
-      156 NAMECALL                         R19 R10 K41 ["getNextOrder"]
-      158 CALL                             R19 1 1
-      159 SETTABLEKS                       R19 R18 K4 ["LayoutOrder"]
-      161 JUMPIFNOT                        R5 ; [+3]
-      162 GETIMPORT                        R19 K58 [Enum.AutomaticSize.None]
-      164 JUMP                             ; [+2]
-      165 GETIMPORT                        R19 K26 [Enum.AutomaticSize.Y]
-      167 SETTABLEKS                       R19 R18 K18 ["AutomaticSize"]
-      169 GETIMPORT                        R19 K45 [UDim2.new]
-      171 LOADN                            R20 1
-      172 LOADN                            R21 0
-      173 LOADN                            R22 0
-      174 MOVE                             R23 R11
-      175 CALL                             R19 4 1
-      176 SETTABLEKS                       R19 R18 K7 ["Size"]
-      178 ORK                              R19 R8 K52 [""]
-      179 SETTABLEKS                       R19 R18 K8 ["Text"]
-      181 GETTABLEKS                       R19 R2 K12 ["textSize"]
-      183 SETTABLEKS                       R19 R18 K47 ["TextSize"]
-      185 GETIMPORT                        R19 K43 [Enum.TextXAlignment.Left]
-      187 SETTABLEKS                       R19 R18 K39 ["TextXAlignment"]
-      189 GETIMPORT                        R19 K53 [Enum.TextYAlignment.Top]
-      191 SETTABLEKS                       R19 R18 K50 ["TextYAlignment"]
-      193 GETIMPORT                        R19 K33 [Enum.VerticalAlignment.Top]
-      195 SETTABLEKS                       R19 R18 K23 ["VerticalAlignment"]
-      197 CALL                             R16 2 1
-      198 SETTABLEKS                       R16 R15 K8 ["Text"]
-      200 CALL                             R12 3 -1
-      201 RETURN                           R12 -1
+      104 CALL                             R19 2 1
+      105 SETTABLEKS                       R19 R18 K7 ["Size"]
+      107 CALL                             R16 2 1
+      108 SETTABLEKS                       R16 R15 K34 ["Header"]
+      110 JUMPIFNOT                        R9 ; [+38]
+      111 GETUPVAL                         R16 3
+      112 GETTABLEKS                       R16 R16 K17 ["createElement"]
+      114 GETUPVAL                         R17 7
+      115 DUPTABLE                         R18 K52 [{["LayoutOrder"], ["OnClick"], ["Size"], ["Style"] = "ToolboxItemRowInnerLink", ["Text"], ["TextSize"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"]}]
+      116 NAMECALL                         R19 R10 K41 ["getNextOrder"]
+      118 CALL                             R19 1 1
+      119 SETTABLEKS                       R19 R18 K4 ["LayoutOrder"]
+      121 SETTABLEKS                       R9 R18 K9 ["OnClick"]
+      123 GETIMPORT                        R19 K53 [UDim2.new]
+      125 LOADN                            R20 1
+      126 LOADN                            R21 0
+      127 LOADN                            R22 0
+      128 MOVE                             R23 R11
+      129 CALL                             R19 4 1
+      130 SETTABLEKS                       R19 R18 K7 ["Size"]
+      132 ORK                              R19 R8 K54 [""]
+      133 SETTABLEKS                       R19 R18 K8 ["Text"]
+      135 GETTABLEKS                       R19 R2 K12 ["textSize"]
+      137 SETTABLEKS                       R19 R18 K48 ["TextSize"]
+      139 GETIMPORT                        R19 K43 [Enum.TextXAlignment.Left]
+      141 SETTABLEKS                       R19 R18 K39 ["TextXAlignment"]
+      143 GETIMPORT                        R19 K55 [Enum.TextYAlignment.Top]
+      145 SETTABLEKS                       R19 R18 K51 ["TextYAlignment"]
+      147 CALL                             R16 2 1
+      148 JUMP                             ; [+47]
+      149 GETUPVAL                         R16 3
+      150 GETTABLEKS                       R16 R16 K17 ["createElement"]
+      152 GETUPVAL                         R17 8
+      153 DUPTABLE                         R18 K58 [{["LayoutOrder"], ["AutomaticSize"], ["ClipsDescendants"] = True, ["Size"], ["Style"] = "ToolboxItemRowInnerText", ["Text"], ["TextSize"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"], ["VerticalAlignment"]}]
+      154 NAMECALL                         R19 R10 K41 ["getNextOrder"]
+      156 CALL                             R19 1 1
+      157 SETTABLEKS                       R19 R18 K4 ["LayoutOrder"]
+      159 JUMPIFNOT                        R5 ; [+3]
+      160 GETIMPORT                        R19 K60 [Enum.AutomaticSize.None]
+      162 JUMP                             ; [+2]
+      163 GETIMPORT                        R19 K26 [Enum.AutomaticSize.Y]
+      165 SETTABLEKS                       R19 R18 K18 ["AutomaticSize"]
+      167 GETIMPORT                        R19 K53 [UDim2.new]
+      169 LOADN                            R20 1
+      170 LOADN                            R21 0
+      171 LOADN                            R22 0
+      172 MOVE                             R23 R11
+      173 CALL                             R19 4 1
+      174 SETTABLEKS                       R19 R18 K7 ["Size"]
+      176 ORK                              R19 R8 K54 [""]
+      177 SETTABLEKS                       R19 R18 K8 ["Text"]
+      179 GETTABLEKS                       R19 R2 K12 ["textSize"]
+      181 SETTABLEKS                       R19 R18 K48 ["TextSize"]
+      183 GETIMPORT                        R19 K43 [Enum.TextXAlignment.Left]
+      185 SETTABLEKS                       R19 R18 K39 ["TextXAlignment"]
+      187 GETIMPORT                        R19 K55 [Enum.TextYAlignment.Top]
+      189 SETTABLEKS                       R19 R18 K51 ["TextYAlignment"]
+      191 GETIMPORT                        R19 K33 [Enum.VerticalAlignment.Top]
+      193 SETTABLEKS                       R19 R18 K23 ["VerticalAlignment"]
+      195 CALL                             R16 2 1
+      196 SETTABLEKS                       R16 R15 K8 ["Text"]
+      198 CALL                             R12 3 -1
+      199 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

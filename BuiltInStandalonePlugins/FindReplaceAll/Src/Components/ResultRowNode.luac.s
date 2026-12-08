@@ -531,48 +531,46 @@ PROTO_12:
       392 NEWTABLE                         R27 16 0
       394 GETIMPORT                        R28 K76 [Enum.AutomaticSize.XY]
       396 SETTABLEKS                       R28 R27 K58 ["AutomaticSize"]
-      398 GETIMPORT                        R28 K61 [UDim2.new]
+      398 GETIMPORT                        R28 K44 [UDim2.fromOffset]
       400 LOADN                            R29 0
-      401 LOADN                            R30 0
-      402 LOADN                            R31 0
-      403 GETUPVAL                         R33 12
-      404 GETTABLEKS                       R33 R33 K77 ["resultRowHeight"]
-      406 GETUPVAL                         R34 12
-      407 GETTABLEKS                       R34 R34 K78 ["circleOffset"]
-      409 SUB                              R32 R33 R34
-      410 CALL                             R28 4 1
-      411 SETTABLEKS                       R28 R27 K19 ["Size"]
-      413 LOADB                            R28 1
-      414 SETTABLEKS                       R28 R27 K63 ["ClipsDescendants"]
-      416 MOVE                             R28 R1
-      417 CALL                             R28 0 1
-      418 SETTABLEKS                       R28 R27 K32 ["LayoutOrder"]
-      420 GETIMPORT                        R28 K80 [Enum.TextXAlignment.Center]
-      422 SETTABLEKS                       R28 R27 K67 ["TextXAlignment"]
-      424 GETTABLEKS                       R28 R5 K11 ["getBinding"]
-      426 CALL                             R28 0 1
-      427 DUPCLOSURE                       R30 K81 [PROTO_10]
-      428 NAMECALL                         R28 R28 K13 ["map"]
-      430 CALL                             R28 2 1
-      431 SETTABLEKS                       R28 R27 K14 ["Visible"]
-      433 GETTABLEKS                       R28 R5 K11 ["getBinding"]
-      435 CALL                             R28 0 1
-      436 DUPCLOSURE                       R30 K82 [PROTO_11]
-      437 NAMECALL                         R28 R28 K13 ["map"]
-      439 CALL                             R28 2 1
-      440 SETTABLEKS                       R28 R27 K71 ["Text"]
-      442 LOADN                            R28 1
-      443 SETTABLEKS                       R28 R27 K20 ["ZIndex"]
-      445 GETUPVAL                         R28 1
-      446 GETTABLEKS                       R28 R28 K27 ["Tag"]
-      448 LOADK                            R29 K83 ["FindReplaceAll-ResultRowNode-Pill FindReplaceAll-SidePadM FindReplaceAll-Text-Size-12 data-testid=ResultRowNode-Pill"]
-      449 SETTABLE                         R29 R27 R28
-      450 CALL                             R25 2 1
-      451 SETTABLEKS                       R25 R24 K52 ["NumOfMatches"]
-      453 CALL                             R21 3 1
-      454 SETTABLEKS                       R21 R20 K30 ["Contents"]
-      456 CALL                             R17 3 -1
-      457 RETURN                           R17 -1
+      401 GETUPVAL                         R31 12
+      402 GETTABLEKS                       R31 R31 K77 ["resultRowHeight"]
+      404 GETUPVAL                         R32 12
+      405 GETTABLEKS                       R32 R32 K78 ["circleOffset"]
+      407 SUB                              R30 R31 R32
+      408 CALL                             R28 2 1
+      409 SETTABLEKS                       R28 R27 K19 ["Size"]
+      411 LOADB                            R28 1
+      412 SETTABLEKS                       R28 R27 K63 ["ClipsDescendants"]
+      414 MOVE                             R28 R1
+      415 CALL                             R28 0 1
+      416 SETTABLEKS                       R28 R27 K32 ["LayoutOrder"]
+      418 GETIMPORT                        R28 K80 [Enum.TextXAlignment.Center]
+      420 SETTABLEKS                       R28 R27 K67 ["TextXAlignment"]
+      422 GETTABLEKS                       R28 R5 K11 ["getBinding"]
+      424 CALL                             R28 0 1
+      425 DUPCLOSURE                       R30 K81 [PROTO_10]
+      426 NAMECALL                         R28 R28 K13 ["map"]
+      428 CALL                             R28 2 1
+      429 SETTABLEKS                       R28 R27 K14 ["Visible"]
+      431 GETTABLEKS                       R28 R5 K11 ["getBinding"]
+      433 CALL                             R28 0 1
+      434 DUPCLOSURE                       R30 K82 [PROTO_11]
+      435 NAMECALL                         R28 R28 K13 ["map"]
+      437 CALL                             R28 2 1
+      438 SETTABLEKS                       R28 R27 K71 ["Text"]
+      440 LOADN                            R28 1
+      441 SETTABLEKS                       R28 R27 K20 ["ZIndex"]
+      443 GETUPVAL                         R28 1
+      444 GETTABLEKS                       R28 R28 K27 ["Tag"]
+      446 LOADK                            R29 K83 ["FindReplaceAll-ResultRowNode-Pill FindReplaceAll-SidePadM FindReplaceAll-Text-Size-12 data-testid=ResultRowNode-Pill"]
+      447 SETTABLE                         R29 R27 R28
+      448 CALL                             R25 2 1
+      449 SETTABLEKS                       R25 R24 K52 ["NumOfMatches"]
+      451 CALL                             R21 3 1
+      452 SETTABLEKS                       R21 R20 K30 ["Contents"]
+      454 CALL                             R17 3 -1
+      455 RETURN                           R17 -1
 
 MAIN:
         0 PREPVARARGS                      0

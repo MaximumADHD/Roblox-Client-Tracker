@@ -210,7 +210,7 @@ PROTO_9:
        29 MOVE                             R7 R4
        30 GETUPVAL                         R8 4
        31 MOVE                             R10 R1
-       32 NAMECALL                         R8 R8 K10 ["urlEncode"]
+       32 NAMECALL                         R8 R8 K10 ["UrlEncode"]
        34 CALL                             R8 2 -1
        35 CALL                             R5 -1 1
        36 MOVE                             R3 R5
@@ -222,7 +222,7 @@ PROTO_9:
        44 MOVE                             R8 R5
        45 GETUPVAL                         R9 4
        46 MOVE                             R11 R1
-       47 NAMECALL                         R9 R9 K10 ["urlEncode"]
+       47 NAMECALL                         R9 R9 K10 ["UrlEncode"]
        49 CALL                             R9 2 -1
        50 CALL                             R6 -1 1
        51 MOVE                             R3 R6
@@ -247,7 +247,7 @@ PROTO_9:
        74 MOVE                             R7 R4
        75 GETUPVAL                         R8 4
        76 MOVE                             R10 R1
-       77 NAMECALL                         R8 R8 K10 ["urlEncode"]
+       77 NAMECALL                         R8 R8 K10 ["UrlEncode"]
        79 CALL                             R8 2 -1
        80 CALL                             R5 -1 1
        81 MOVE                             R3 R5
@@ -259,7 +259,7 @@ PROTO_9:
        89 MOVE                             R8 R5
        90 GETUPVAL                         R9 4
        91 MOVE                             R11 R1
-       92 NAMECALL                         R9 R9 K10 ["urlEncode"]
+       92 NAMECALL                         R9 R9 K10 ["UrlEncode"]
        94 CALL                             R9 2 -1
        95 CALL                             R6 -1 1
        96 MOVE                             R3 R6
@@ -423,261 +423,264 @@ PROTO_12:
       197 SETTABLEKS                       R29 R28 K36 ["Size"]
       199 DUPTABLE                         R29 K50 [{"ModelPreview", "ThumbnailPreview", "CopyID", "OriginalCopyID", "NewCopyID", "LoadingResultSuccess", "LoadingResultFailure", "DependencyWarningDialog", "Footer"}]
       200 MOVE                             R30 R9
-      201 JUMPIFNOT                        R30 ; [+46]
+      201 JUMPIFNOT                        R30 ; [+53]
       202 GETUPVAL                         R30 8
       203 GETTABLEKS                       R30 R30 K30 ["createElement"]
       205 GETUPVAL                         R31 9
-      206 DUPTABLE                         R32 K59 [{["title"], ["titleHeight"] = 24, ["titlePadding"] = 12, ["Position"], ["Size"], ["AssetType"], ["UploadSucceeded"], ["CameraPreset"]}]
-      207 GETTABLEKS                       R34 R1 K61 ["assetName"]
-      209 ORK                              R33 R34 K60 []
+      206 DUPTABLE                         R32 K60 [{["title"], ["titleHeight"] = 24, ["titlePadding"] = 12, ["Position"], ["Size"], ["AssetType"], ["UploadSucceeded"], ["CameraPreset"], ["SkinColor"]}]
+      207 GETTABLEKS                       R34 R1 K62 ["assetName"]
+      209 ORK                              R33 R34 K61 []
       210 SETTABLEKS                       R33 R32 K51 ["title"]
-      212 GETIMPORT                        R33 K64 [UDim2.new]
-      214 LOADK                            R34 K65 [0.5]
+      212 GETIMPORT                        R33 K65 [UDim2.new]
+      214 LOADK                            R34 K66 [0.5]
       215 LOADN                            R35 -75
       216 LOADN                            R36 0
       217 LOADN                            R37 48
       218 CALL                             R33 4 1
       219 SETTABLEKS                       R33 R32 K56 ["Position"]
-      221 GETIMPORT                        R33 K64 [UDim2.new]
-      223 LOADN                            R34 0
-      224 LOADN                            R35 150
-      225 LOADN                            R36 0
-      226 MOVE                             R37 R22
-      227 CALL                             R33 4 1
-      228 SETTABLEKS                       R33 R32 K36 ["Size"]
-      230 GETTABLEKS                       R33 R1 K7 ["assetTypeEnum"]
-      232 SETTABLEKS                       R33 R32 K26 ["AssetType"]
-      234 GETTABLEKS                       R33 R1 K18 ["uploadSucceeded"]
-      236 SETTABLEKS                       R33 R32 K57 ["UploadSucceeded"]
-      238 GETUPVAL                         R34 10
-      239 CALL                             R34 0 1
-      240 JUMPIFNOT                        R34 ; [+3]
-      241 GETTABLEKS                       R33 R1 K66 ["thumbnailCameraPreset"]
-      243 JUMP                             ; [+1]
-      244 LOADNIL                          R33
-      245 SETTABLEKS                       R33 R32 K58 ["CameraPreset"]
-      247 CALL                             R30 2 1
-      248 SETTABLEKS                       R30 R29 K15 ["ModelPreview"]
-      250 MOVE                             R30 R10
-      251 JUMPIFNOT                        R30 ; [+44]
-      252 GETUPVAL                         R30 8
-      253 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      255 LOADK                            R31 K67 ["ImageLabel"]
-      256 DUPTABLE                         R32 K71 [{["Position"], ["Size"], ["Image"], ["ScaleType"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-      257 GETIMPORT                        R33 K64 [UDim2.new]
-      259 LOADK                            R34 K65 [0.5]
-      260 LOADN                            R35 -75
-      261 LOADN                            R36 0
-      262 LOADN                            R37 48
-      263 CALL                             R33 4 1
-      264 SETTABLEKS                       R33 R32 K56 ["Position"]
-      266 GETIMPORT                        R33 K64 [UDim2.new]
-      268 LOADN                            R34 0
-      269 LOADN                            R35 150
-      270 LOADN                            R36 0
-      271 LOADN                            R37 150
-      272 CALL                             R33 4 1
-      273 SETTABLEKS                       R33 R32 K36 ["Size"]
-      275 MOVE                             R33 R8
-      276 JUMPIF                           R33 ; [+8]
-      277 GETUPVAL                         R33 1
-      278 GETTABLEKS                       R33 R33 K72 ["getResultThumbnail"]
-      280 GETTABLEKS                       R34 R1 K22 ["assetId"]
-      282 GETTABLEKS                       R35 R1 K73 ["iconFile"]
-      284 CALL                             R33 2 1
-      285 SETTABLEKS                       R33 R32 K68 ["Image"]
-      287 JUMPIFEQKNIL                     R8 ; [+4]
-      289 GETIMPORT                        R33 K75 [Enum.ScaleType.Fit]
-      291 JUMP                             ; [+1]
-      292 LOADNIL                          R33
-      293 SETTABLEKS                       R33 R32 K69 ["ScaleType"]
-      295 CALL                             R30 2 1
-      296 SETTABLEKS                       R30 R29 K42 ["ThumbnailPreview"]
-      298 MOVE                             R30 R11
-      299 JUMPIFNOT                        R30 ; [+12]
-      300 NOT                              R30 R24
-      301 JUMPIFNOT                        R30 ; [+10]
-      302 GETUPVAL                         R30 8
-      303 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      305 GETUPVAL                         R31 11
-      306 DUPTABLE                         R32 K79 [{["YPos"] = 240, ["AssetId"]}]
-      307 GETTABLEKS                       R33 R1 K22 ["assetId"]
-      309 SETTABLEKS                       R33 R32 K78 ["AssetId"]
-      311 CALL                             R30 2 1
-      312 SETTABLEKS                       R30 R29 K43 ["CopyID"]
-      314 MOVE                             R30 R24
-      315 JUMPIFNOT                        R30 ; [+17]
-      316 GETUPVAL                         R30 8
-      317 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      319 GETUPVAL                         R31 11
-      320 DUPTABLE                         R32 K81 [{["YPos"] = 240, ["AssetId"], ["Label"]}]
-      321 SETTABLEKS                       R23 R32 K78 ["AssetId"]
-      323 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      325 LOADK                            R35 K83 ["AssetUploadResult"]
-      326 LOADK                            R36 K84 ["UpdateOriginalIdLabel"]
-      327 NAMECALL                         R33 R33 K85 ["getText"]
-      329 CALL                             R33 3 1
-      330 SETTABLEKS                       R33 R32 K80 ["Label"]
-      332 CALL                             R30 2 1
-      333 SETTABLEKS                       R30 R29 K44 ["OriginalCopyID"]
-      335 MOVE                             R30 R24
-      336 JUMPIFNOT                        R30 ; [+19]
-      337 GETUPVAL                         R30 8
-      338 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      340 GETUPVAL                         R31 11
-      341 DUPTABLE                         R32 K87 [{["YPos"] = 268, ["AssetId"], ["Label"]}]
-      342 GETTABLEKS                       R33 R1 K22 ["assetId"]
-      344 SETTABLEKS                       R33 R32 K78 ["AssetId"]
-      346 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      348 LOADK                            R35 K83 ["AssetUploadResult"]
-      349 LOADK                            R36 K88 ["UpdateRefIdLabel"]
-      350 NAMECALL                         R33 R33 K85 ["getText"]
-      352 CALL                             R33 3 1
-      353 SETTABLEKS                       R33 R32 K80 ["Label"]
-      355 CALL                             R30 2 1
-      356 SETTABLEKS                       R30 R29 K45 ["NewCopyID"]
-      358 MOVE                             R30 R11
-      359 JUMPIFNOT                        R30 ; [+71]
-      360 GETUPVAL                         R30 12
-      361 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      363 GETUPVAL                         R31 13
-      364 DUPTABLE                         R32 K98 [{"displayCreatorDashboardMessage", "onDashboardLinkClicked", "Text", "showCreatorStoreConfigurationLink", "showModeration", "moderationMessageOverride", "creatorStoreConfigurationUrl", "url", "resultYPos", "Localization", "Stylizer"}]
-      365 SETTABLEKS                       R18 R32 K89 ["displayCreatorDashboardMessage"]
-      367 GETUPVAL                         R34 1
-      368 GETTABLEKS                       R34 R34 K20 ["isUGCBundleType"]
-      370 GETTABLEKS                       R35 R1 K7 ["assetTypeEnum"]
-      372 CALL                             R34 1 1
-      373 JUMPIFNOT                        R34 ; [+4]
-      374 NEWCLOSURE                       R33 P0
-      375 CAPTURE                          VAL R0
-      376 CAPTURE                          VAL R1
-      377 JUMP                             ; [+3]
-      378 NEWCLOSURE                       R33 P1
-      379 CAPTURE                          VAL R0
-      380 CAPTURE                          VAL R25
-      381 SETTABLEKS                       R33 R32 K90 ["onDashboardLinkClicked"]
-      383 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      385 LOADK                            R35 K83 ["AssetUploadResult"]
-      386 LOADK                            R36 K99 ["CreatorDashboardMessage"]
-      387 DUPTABLE                         R37 K101 [{"creatorDashboardLink"}]
-      388 GETUPVAL                         R38 14
-      389 GETTABLEKS                       R38 R38 K102 ["CREATOR_DASHBOARD_LINK_PLACEHOLDER"]
-      391 SETTABLEKS                       R38 R37 K100 ["creatorDashboardLink"]
-      393 NAMECALL                         R33 R33 K85 ["getText"]
-      395 CALL                             R33 4 1
-      396 SETTABLEKS                       R33 R32 K91 ["Text"]
-      398 SETTABLEKS                       R21 R32 K92 ["showCreatorStoreConfigurationLink"]
-      400 SETTABLEKS                       R5 R32 K93 ["showModeration"]
-      402 JUMPIFNOT                        R6 ; [+8]
-      403 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      405 LOADK                            R35 K83 ["AssetUploadResult"]
-      406 LOADK                            R36 K103 ["UpdateSubmittedMessage"]
-      407 NAMECALL                         R33 R33 K85 ["getText"]
-      409 CALL                             R33 3 1
-      410 JUMPIF                           R33 ; [+1]
-      411 LOADNIL                          R33
-      412 SETTABLEKS                       R33 R32 K94 ["moderationMessageOverride"]
-      414 SETTABLEKS                       R20 R32 K95 ["creatorStoreConfigurationUrl"]
-      416 SETTABLEKS                       R19 R32 K96 ["url"]
-      418 JUMPIFNOT                        R24 ; [+2]
-      419 LOADN                            R33 300
-      420 JUMP                             ; [+1]
-      421 LOADNIL                          R33
-      422 SETTABLEKS                       R33 R32 K97 ["resultYPos"]
-      424 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      426 SETTABLEKS                       R33 R32 K82 ["Localization"]
-      428 SETTABLEKS                       R2 R32 K1 ["Stylizer"]
-      430 CALL                             R30 2 1
-      431 SETTABLEKS                       R30 R29 K46 ["LoadingResultSuccess"]
-      433 MOVE                             R30 R12
-      434 JUMPIFNOT                        R30 ; [+18]
-      435 GETUPVAL                         R30 12
-      436 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      438 GETUPVAL                         R31 15
-      439 DUPTABLE                         R32 K104 [{"Localization", "Stylizer", "networkError", "onDashboardLinkClicked"}]
-      440 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      442 SETTABLEKS                       R33 R32 K82 ["Localization"]
-      444 SETTABLEKS                       R2 R32 K1 ["Stylizer"]
-      446 SETTABLEKS                       R3 R32 K2 ["networkError"]
-      448 GETTABLEKS                       R33 R0 K105 ["openCreatorDashboardCreationsPage"]
-      450 SETTABLEKS                       R33 R32 K90 ["onDashboardLinkClicked"]
-      452 CALL                             R30 2 1
-      453 SETTABLEKS                       R30 R29 K47 ["LoadingResultFailure"]
-      455 GETUPVAL                         R31 16
-      456 CALL                             R31 0 1
-      457 JUMPIFNOT                        R31 ; [+20]
-      458 GETTABLEKS                       R31 R0 K106 ["state"]
-      460 GETTABLEKS                       R31 R31 K107 ["showWarning"]
-      462 JUMPIFNOT                        R31 ; [+15]
-      463 GETUPVAL                         R30 8
-      464 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      466 GETUPVAL                         R31 17
-      467 DUPTABLE                         R32 K110 [{"NonBlockingDependencyIssues", "OnClose"}]
-      468 GETTABLEKS                       R33 R1 K111 ["nonBlockingDependencyIssues"]
-      470 SETTABLEKS                       R33 R32 K108 ["NonBlockingDependencyIssues"]
-      472 GETTABLEKS                       R33 R0 K112 ["onWarningDialogClose"]
-      474 SETTABLEKS                       R33 R32 K109 ["OnClose"]
-      476 CALL                             R30 2 1
-      477 JUMP                             ; [+1]
-      478 LOADNIL                          R30
-      479 SETTABLEKS                       R30 R29 K48 ["DependencyWarningDialog"]
-      481 GETUPVAL                         R30 12
-      482 GETTABLEKS                       R30 R30 K30 ["createElement"]
-      484 GETUPVAL                         R31 18
-      485 DUPTABLE                         R32 K119 [{"Localization", "primaryButtonText", "onPrimaryButtonActivated", "showCloseLink", "showBackLink", "onGoToNextScreen", "onClose"}]
-      486 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      488 SETTABLEKS                       R33 R32 K82 ["Localization"]
-      490 JUMPIFNOT                        R14 ; [+8]
-      491 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      493 LOADK                            R35 K83 ["AssetUploadResult"]
-      494 LOADK                            R36 K120 ["SubmitAsDevelopmentItem"]
-      495 NAMECALL                         R33 R33 K85 ["getText"]
-      497 CALL                             R33 3 1
-      498 JUMP                             ; [+19]
-      499 JUMPIFNOT                        R17 ; [+8]
-      500 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      502 LOADK                            R35 K83 ["AssetUploadResult"]
-      503 LOADK                            R36 K121 ["NextSubmit"]
-      504 NAMECALL                         R33 R33 K85 ["getText"]
-      506 CALL                             R33 3 1
-      507 JUMP                             ; [+10]
-      508 JUMPIFNOT                        R15 ; [+8]
-      509 GETTABLEKS                       R33 R1 K82 ["Localization"]
-      511 LOADK                            R35 K83 ["AssetUploadResult"]
-      512 LOADK                            R36 K122 ["Close"]
-      513 NAMECALL                         R33 R33 K85 ["getText"]
-      515 CALL                             R33 3 1
-      516 JUMP                             ; [+1]
-      517 LOADNIL                          R33
-      518 SETTABLEKS                       R33 R32 K113 ["primaryButtonText"]
-      520 JUMPIFNOT                        R14 ; [+3]
-      521 GETTABLEKS                       R33 R0 K123 ["goToNextScreen"]
-      523 JUMP                             ; [+2]
-      524 GETTABLEKS                       R33 R0 K118 ["onClose"]
-      526 SETTABLEKS                       R33 R32 K114 ["onPrimaryButtonActivated"]
-      528 SETTABLEKS                       R14 R32 K115 ["showCloseLink"]
-      530 SETTABLEKS                       R16 R32 K116 ["showBackLink"]
-      532 GETTABLEKS                       R33 R0 K123 ["goToNextScreen"]
-      534 SETTABLEKS                       R33 R32 K117 ["onGoToNextScreen"]
-      536 GETTABLEKS                       R33 R0 K118 ["onClose"]
-      538 SETTABLEKS                       R33 R32 K118 ["onClose"]
-      540 CALL                             R30 2 1
-      541 SETTABLEKS                       R30 R29 K49 ["Footer"]
-      543 CALL                             R26 3 -1
-      544 RETURN                           R26 -1
+      221 GETIMPORT                        R33 K68 [UDim2.fromOffset]
+      223 LOADN                            R34 150
+      224 MOVE                             R35 R22
+      225 CALL                             R33 2 1
+      226 SETTABLEKS                       R33 R32 K36 ["Size"]
+      228 GETTABLEKS                       R33 R1 K7 ["assetTypeEnum"]
+      230 SETTABLEKS                       R33 R32 K26 ["AssetType"]
+      232 GETTABLEKS                       R33 R1 K18 ["uploadSucceeded"]
+      234 SETTABLEKS                       R33 R32 K57 ["UploadSucceeded"]
+      236 GETUPVAL                         R34 10
+      237 CALL                             R34 0 1
+      238 JUMPIFNOT                        R34 ; [+3]
+      239 GETTABLEKS                       R33 R1 K69 ["thumbnailCameraPreset"]
+      241 JUMP                             ; [+1]
+      242 LOADNIL                          R33
+      243 SETTABLEKS                       R33 R32 K58 ["CameraPreset"]
+      245 GETUPVAL                         R34 11
+      246 CALL                             R34 0 1
+      247 JUMPIFNOT                        R34 ; [+3]
+      248 GETTABLEKS                       R33 R1 K70 ["thumbnailSkinColor"]
+      250 JUMP                             ; [+1]
+      251 LOADNIL                          R33
+      252 SETTABLEKS                       R33 R32 K59 ["SkinColor"]
+      254 CALL                             R30 2 1
+      255 SETTABLEKS                       R30 R29 K15 ["ModelPreview"]
+      257 MOVE                             R30 R10
+      258 JUMPIFNOT                        R30 ; [+42]
+      259 GETUPVAL                         R30 8
+      260 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      262 LOADK                            R31 K71 ["ImageLabel"]
+      263 DUPTABLE                         R32 K75 [{["Position"], ["Size"], ["Image"], ["ScaleType"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+      264 GETIMPORT                        R33 K65 [UDim2.new]
+      266 LOADK                            R34 K66 [0.5]
+      267 LOADN                            R35 -75
+      268 LOADN                            R36 0
+      269 LOADN                            R37 48
+      270 CALL                             R33 4 1
+      271 SETTABLEKS                       R33 R32 K56 ["Position"]
+      273 GETIMPORT                        R33 K68 [UDim2.fromOffset]
+      275 LOADN                            R34 150
+      276 LOADN                            R35 150
+      277 CALL                             R33 2 1
+      278 SETTABLEKS                       R33 R32 K36 ["Size"]
+      280 MOVE                             R33 R8
+      281 JUMPIF                           R33 ; [+8]
+      282 GETUPVAL                         R33 1
+      283 GETTABLEKS                       R33 R33 K76 ["getResultThumbnail"]
+      285 GETTABLEKS                       R34 R1 K22 ["assetId"]
+      287 GETTABLEKS                       R35 R1 K77 ["iconFile"]
+      289 CALL                             R33 2 1
+      290 SETTABLEKS                       R33 R32 K72 ["Image"]
+      292 JUMPIFEQKNIL                     R8 ; [+4]
+      294 GETIMPORT                        R33 K79 [Enum.ScaleType.Fit]
+      296 JUMP                             ; [+1]
+      297 LOADNIL                          R33
+      298 SETTABLEKS                       R33 R32 K73 ["ScaleType"]
+      300 CALL                             R30 2 1
+      301 SETTABLEKS                       R30 R29 K42 ["ThumbnailPreview"]
+      303 MOVE                             R30 R11
+      304 JUMPIFNOT                        R30 ; [+12]
+      305 NOT                              R30 R24
+      306 JUMPIFNOT                        R30 ; [+10]
+      307 GETUPVAL                         R30 8
+      308 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      310 GETUPVAL                         R31 12
+      311 DUPTABLE                         R32 K83 [{["YPos"] = 240, ["AssetId"]}]
+      312 GETTABLEKS                       R33 R1 K22 ["assetId"]
+      314 SETTABLEKS                       R33 R32 K82 ["AssetId"]
+      316 CALL                             R30 2 1
+      317 SETTABLEKS                       R30 R29 K43 ["CopyID"]
+      319 MOVE                             R30 R24
+      320 JUMPIFNOT                        R30 ; [+17]
+      321 GETUPVAL                         R30 8
+      322 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      324 GETUPVAL                         R31 12
+      325 DUPTABLE                         R32 K85 [{["YPos"] = 240, ["AssetId"], ["Label"]}]
+      326 SETTABLEKS                       R23 R32 K82 ["AssetId"]
+      328 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      330 LOADK                            R35 K87 ["AssetUploadResult"]
+      331 LOADK                            R36 K88 ["UpdateOriginalIdLabel"]
+      332 NAMECALL                         R33 R33 K89 ["getText"]
+      334 CALL                             R33 3 1
+      335 SETTABLEKS                       R33 R32 K84 ["Label"]
+      337 CALL                             R30 2 1
+      338 SETTABLEKS                       R30 R29 K44 ["OriginalCopyID"]
+      340 MOVE                             R30 R24
+      341 JUMPIFNOT                        R30 ; [+19]
+      342 GETUPVAL                         R30 8
+      343 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      345 GETUPVAL                         R31 12
+      346 DUPTABLE                         R32 K91 [{["YPos"] = 268, ["AssetId"], ["Label"]}]
+      347 GETTABLEKS                       R33 R1 K22 ["assetId"]
+      349 SETTABLEKS                       R33 R32 K82 ["AssetId"]
+      351 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      353 LOADK                            R35 K87 ["AssetUploadResult"]
+      354 LOADK                            R36 K92 ["UpdateRefIdLabel"]
+      355 NAMECALL                         R33 R33 K89 ["getText"]
+      357 CALL                             R33 3 1
+      358 SETTABLEKS                       R33 R32 K84 ["Label"]
+      360 CALL                             R30 2 1
+      361 SETTABLEKS                       R30 R29 K45 ["NewCopyID"]
+      363 MOVE                             R30 R11
+      364 JUMPIFNOT                        R30 ; [+71]
+      365 GETUPVAL                         R30 13
+      366 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      368 GETUPVAL                         R31 14
+      369 DUPTABLE                         R32 K102 [{"displayCreatorDashboardMessage", "onDashboardLinkClicked", "Text", "showCreatorStoreConfigurationLink", "showModeration", "moderationMessageOverride", "creatorStoreConfigurationUrl", "url", "resultYPos", "Localization", "Stylizer"}]
+      370 SETTABLEKS                       R18 R32 K93 ["displayCreatorDashboardMessage"]
+      372 GETUPVAL                         R34 1
+      373 GETTABLEKS                       R34 R34 K20 ["isUGCBundleType"]
+      375 GETTABLEKS                       R35 R1 K7 ["assetTypeEnum"]
+      377 CALL                             R34 1 1
+      378 JUMPIFNOT                        R34 ; [+4]
+      379 NEWCLOSURE                       R33 P0
+      380 CAPTURE                          VAL R0
+      381 CAPTURE                          VAL R1
+      382 JUMP                             ; [+3]
+      383 NEWCLOSURE                       R33 P1
+      384 CAPTURE                          VAL R0
+      385 CAPTURE                          VAL R25
+      386 SETTABLEKS                       R33 R32 K94 ["onDashboardLinkClicked"]
+      388 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      390 LOADK                            R35 K87 ["AssetUploadResult"]
+      391 LOADK                            R36 K103 ["CreatorDashboardMessage"]
+      392 DUPTABLE                         R37 K105 [{"creatorDashboardLink"}]
+      393 GETUPVAL                         R38 15
+      394 GETTABLEKS                       R38 R38 K106 ["CREATOR_DASHBOARD_LINK_PLACEHOLDER"]
+      396 SETTABLEKS                       R38 R37 K104 ["creatorDashboardLink"]
+      398 NAMECALL                         R33 R33 K89 ["getText"]
+      400 CALL                             R33 4 1
+      401 SETTABLEKS                       R33 R32 K95 ["Text"]
+      403 SETTABLEKS                       R21 R32 K96 ["showCreatorStoreConfigurationLink"]
+      405 SETTABLEKS                       R5 R32 K97 ["showModeration"]
+      407 JUMPIFNOT                        R6 ; [+8]
+      408 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      410 LOADK                            R35 K87 ["AssetUploadResult"]
+      411 LOADK                            R36 K107 ["UpdateSubmittedMessage"]
+      412 NAMECALL                         R33 R33 K89 ["getText"]
+      414 CALL                             R33 3 1
+      415 JUMPIF                           R33 ; [+1]
+      416 LOADNIL                          R33
+      417 SETTABLEKS                       R33 R32 K98 ["moderationMessageOverride"]
+      419 SETTABLEKS                       R20 R32 K99 ["creatorStoreConfigurationUrl"]
+      421 SETTABLEKS                       R19 R32 K100 ["url"]
+      423 JUMPIFNOT                        R24 ; [+2]
+      424 LOADN                            R33 300
+      425 JUMP                             ; [+1]
+      426 LOADNIL                          R33
+      427 SETTABLEKS                       R33 R32 K101 ["resultYPos"]
+      429 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      431 SETTABLEKS                       R33 R32 K86 ["Localization"]
+      433 SETTABLEKS                       R2 R32 K1 ["Stylizer"]
+      435 CALL                             R30 2 1
+      436 SETTABLEKS                       R30 R29 K46 ["LoadingResultSuccess"]
+      438 MOVE                             R30 R12
+      439 JUMPIFNOT                        R30 ; [+18]
+      440 GETUPVAL                         R30 13
+      441 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      443 GETUPVAL                         R31 16
+      444 DUPTABLE                         R32 K108 [{"Localization", "Stylizer", "networkError", "onDashboardLinkClicked"}]
+      445 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      447 SETTABLEKS                       R33 R32 K86 ["Localization"]
+      449 SETTABLEKS                       R2 R32 K1 ["Stylizer"]
+      451 SETTABLEKS                       R3 R32 K2 ["networkError"]
+      453 GETTABLEKS                       R33 R0 K109 ["openCreatorDashboardCreationsPage"]
+      455 SETTABLEKS                       R33 R32 K94 ["onDashboardLinkClicked"]
+      457 CALL                             R30 2 1
+      458 SETTABLEKS                       R30 R29 K47 ["LoadingResultFailure"]
+      460 GETUPVAL                         R31 17
+      461 CALL                             R31 0 1
+      462 JUMPIFNOT                        R31 ; [+20]
+      463 GETTABLEKS                       R31 R0 K110 ["state"]
+      465 GETTABLEKS                       R31 R31 K111 ["showWarning"]
+      467 JUMPIFNOT                        R31 ; [+15]
+      468 GETUPVAL                         R30 8
+      469 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      471 GETUPVAL                         R31 18
+      472 DUPTABLE                         R32 K114 [{"NonBlockingDependencyIssues", "OnClose"}]
+      473 GETTABLEKS                       R33 R1 K115 ["nonBlockingDependencyIssues"]
+      475 SETTABLEKS                       R33 R32 K112 ["NonBlockingDependencyIssues"]
+      477 GETTABLEKS                       R33 R0 K116 ["onWarningDialogClose"]
+      479 SETTABLEKS                       R33 R32 K113 ["OnClose"]
+      481 CALL                             R30 2 1
+      482 JUMP                             ; [+1]
+      483 LOADNIL                          R30
+      484 SETTABLEKS                       R30 R29 K48 ["DependencyWarningDialog"]
+      486 GETUPVAL                         R30 13
+      487 GETTABLEKS                       R30 R30 K30 ["createElement"]
+      489 GETUPVAL                         R31 19
+      490 DUPTABLE                         R32 K123 [{"Localization", "primaryButtonText", "onPrimaryButtonActivated", "showCloseLink", "showBackLink", "onGoToNextScreen", "onClose"}]
+      491 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      493 SETTABLEKS                       R33 R32 K86 ["Localization"]
+      495 JUMPIFNOT                        R14 ; [+8]
+      496 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      498 LOADK                            R35 K87 ["AssetUploadResult"]
+      499 LOADK                            R36 K124 ["SubmitAsDevelopmentItem"]
+      500 NAMECALL                         R33 R33 K89 ["getText"]
+      502 CALL                             R33 3 1
+      503 JUMP                             ; [+19]
+      504 JUMPIFNOT                        R17 ; [+8]
+      505 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      507 LOADK                            R35 K87 ["AssetUploadResult"]
+      508 LOADK                            R36 K125 ["NextSubmit"]
+      509 NAMECALL                         R33 R33 K89 ["getText"]
+      511 CALL                             R33 3 1
+      512 JUMP                             ; [+10]
+      513 JUMPIFNOT                        R15 ; [+8]
+      514 GETTABLEKS                       R33 R1 K86 ["Localization"]
+      516 LOADK                            R35 K87 ["AssetUploadResult"]
+      517 LOADK                            R36 K126 ["Close"]
+      518 NAMECALL                         R33 R33 K89 ["getText"]
+      520 CALL                             R33 3 1
+      521 JUMP                             ; [+1]
+      522 LOADNIL                          R33
+      523 SETTABLEKS                       R33 R32 K117 ["primaryButtonText"]
+      525 JUMPIFNOT                        R14 ; [+3]
+      526 GETTABLEKS                       R33 R0 K127 ["goToNextScreen"]
+      528 JUMP                             ; [+2]
+      529 GETTABLEKS                       R33 R0 K122 ["onClose"]
+      531 SETTABLEKS                       R33 R32 K118 ["onPrimaryButtonActivated"]
+      533 SETTABLEKS                       R14 R32 K119 ["showCloseLink"]
+      535 SETTABLEKS                       R16 R32 K120 ["showBackLink"]
+      537 GETTABLEKS                       R33 R0 K127 ["goToNextScreen"]
+      539 SETTABLEKS                       R33 R32 K121 ["onGoToNextScreen"]
+      541 GETTABLEKS                       R33 R0 K122 ["onClose"]
+      543 SETTABLEKS                       R33 R32 K122 ["onClose"]
+      545 CALL                             R30 2 1
+      546 SETTABLEKS                       R30 R29 K49 ["Footer"]
+      548 CALL                             R26 3 -1
+      549 RETURN                           R26 -1
 
 PROTO_13:
         0 MOVE                             R2 R0
         1 JUMPIF                           R2 ; [+2]
         2 NEWTABLE                         R2 0 0
         4 MOVE                             R0 R2
-        5 DUPTABLE                         R2 K21 [{"assetId", "assetName", "uploadSucceeded", "instances", "networkError", "screenFlowType", "assetConfigData", "assetTypeEnum", "currentTab", "updateOriginalAssetId", "thumbnailStatus", "networkTable", "iconFile", "thumbnailCameraPreset", "hasSubsequent", "animationPackType", "animationPackSubName", "animationPackWeight", "animationPackParentModelName", "animationSectionValid", "nonBlockingDependencyIssues"}]
+        5 DUPTABLE                         R2 K22 [{"assetId", "assetName", "uploadSucceeded", "instances", "networkError", "screenFlowType", "assetConfigData", "assetTypeEnum", "currentTab", "updateOriginalAssetId", "thumbnailStatus", "networkTable", "iconFile", "thumbnailCameraPreset", "thumbnailSkinColor", "hasSubsequent", "animationPackType", "animationPackSubName", "animationPackWeight", "animationPackParentModelName", "animationSectionValid", "nonBlockingDependencyIssues"}]
         6 GETTABLEKS                       R3 R0 K0 ["assetId"]
         8 SETTABLEKS                       R3 R2 K0 ["assetId"]
-       10 GETTABLEKS                       R4 R0 K22 ["changed"]
+       10 GETTABLEKS                       R4 R0 K23 ["changed"]
        12 JUMPIFNOT                        R4 ; [+5]
-       13 GETTABLEKS                       R3 R0 K22 ["changed"]
-       15 GETTABLEKS                       R3 R3 K23 ["AssetConfigName"]
+       13 GETTABLEKS                       R3 R0 K23 ["changed"]
+       15 GETTABLEKS                       R3 R3 K24 ["AssetConfigName"]
        17 JUMPIF                           R3 ; [+2]
        18 GETTABLEKS                       R3 R0 K1 ["assetName"]
        20 SETTABLEKS                       R3 R2 K1 ["assetName"]
@@ -722,26 +725,33 @@ PROTO_13:
        84 JUMP                             ; [+1]
        85 LOADNIL                          R3
        86 SETTABLEKS                       R3 R2 K13 ["thumbnailCameraPreset"]
-       88 GETTABLEKS                       R3 R0 K14 ["hasSubsequent"]
-       90 SETTABLEKS                       R3 R2 K14 ["hasSubsequent"]
-       92 GETTABLEKS                       R3 R0 K15 ["animationPackType"]
-       94 SETTABLEKS                       R3 R2 K15 ["animationPackType"]
-       96 GETTABLEKS                       R3 R0 K16 ["animationPackSubName"]
-       98 SETTABLEKS                       R3 R2 K16 ["animationPackSubName"]
-      100 GETTABLEKS                       R3 R0 K17 ["animationPackWeight"]
-      102 SETTABLEKS                       R3 R2 K17 ["animationPackWeight"]
-      104 GETTABLEKS                       R3 R0 K18 ["animationPackParentModelName"]
-      106 SETTABLEKS                       R3 R2 K18 ["animationPackParentModelName"]
-      108 GETTABLEKS                       R3 R0 K19 ["animationSectionValid"]
-      110 SETTABLEKS                       R3 R2 K19 ["animationSectionValid"]
-      112 GETUPVAL                         R4 2
-      113 CALL                             R4 0 1
-      114 JUMPIFNOT                        R4 ; [+3]
-      115 GETTABLEKS                       R3 R0 K20 ["nonBlockingDependencyIssues"]
-      117 JUMP                             ; [+1]
-      118 LOADNIL                          R3
-      119 SETTABLEKS                       R3 R2 K20 ["nonBlockingDependencyIssues"]
-      121 RETURN                           R2 1
+       88 GETUPVAL                         R4 2
+       89 CALL                             R4 0 1
+       90 JUMPIFNOT                        R4 ; [+3]
+       91 GETTABLEKS                       R3 R0 K14 ["thumbnailSkinColor"]
+       93 JUMP                             ; [+1]
+       94 LOADNIL                          R3
+       95 SETTABLEKS                       R3 R2 K14 ["thumbnailSkinColor"]
+       97 GETTABLEKS                       R3 R0 K15 ["hasSubsequent"]
+       99 SETTABLEKS                       R3 R2 K15 ["hasSubsequent"]
+      101 GETTABLEKS                       R3 R0 K16 ["animationPackType"]
+      103 SETTABLEKS                       R3 R2 K16 ["animationPackType"]
+      105 GETTABLEKS                       R3 R0 K17 ["animationPackSubName"]
+      107 SETTABLEKS                       R3 R2 K17 ["animationPackSubName"]
+      109 GETTABLEKS                       R3 R0 K18 ["animationPackWeight"]
+      111 SETTABLEKS                       R3 R2 K18 ["animationPackWeight"]
+      113 GETTABLEKS                       R3 R0 K19 ["animationPackParentModelName"]
+      115 SETTABLEKS                       R3 R2 K19 ["animationPackParentModelName"]
+      117 GETTABLEKS                       R3 R0 K20 ["animationSectionValid"]
+      119 SETTABLEKS                       R3 R2 K20 ["animationSectionValid"]
+      121 GETUPVAL                         R4 3
+      122 CALL                             R4 0 1
+      123 JUMPIFNOT                        R4 ; [+3]
+      124 GETTABLEKS                       R3 R0 K21 ["nonBlockingDependencyIssues"]
+      126 JUMP                             ; [+1]
+      127 LOADNIL                          R3
+      128 SETTABLEKS                       R3 R2 K21 ["nonBlockingDependencyIssues"]
+      130 RETURN                           R2 1
 
 PROTO_14:
         0 GETUPVAL                         R1 0
@@ -895,72 +905,79 @@ MAIN:
       198 GETTABLEKS                       R36 R36 K48 ["Flags"]
       200 GETTABLEKS                       R36 R36 K50 ["getFFlagToolboxThumbnailCameraPresets"]
       202 CALL                             R35 1 1
-      203 GETTABLEKS                       R36 R7 K51 ["PureComponent"]
-      205 LOADK                            R38 K52 ["AssetUploadResult"]
-      206 NAMECALL                         R36 R36 K53 ["extend"]
-      208 CALL                             R36 2 1
-      209 DUPCLOSURE                       R37 K54 [PROTO_7]
-      210 CAPTURE                          VAL R33
-      211 CAPTURE                          VAL R12
-      212 CAPTURE                          VAL R4
-      213 CAPTURE                          VAL R18
-      214 CAPTURE                          VAL R1
-      215 CAPTURE                          VAL R3
-      216 SETTABLEKS                       R37 R36 K55 ["init"]
-      218 DUPCLOSURE                       R37 K56 [PROTO_8]
+      203 GETIMPORT                        R36 K16 [require]
+      205 GETTABLEKS                       R37 R5 K20 ["Src"]
+      207 GETTABLEKS                       R37 R37 K48 ["Flags"]
+      209 GETTABLEKS                       R37 R37 K51 ["getFFlagToolboxThumbnailSkinColor"]
+      211 CALL                             R36 1 1
+      212 GETTABLEKS                       R37 R7 K52 ["PureComponent"]
+      214 LOADK                            R39 K53 ["AssetUploadResult"]
+      215 NAMECALL                         R37 R37 K54 ["extend"]
+      217 CALL                             R37 2 1
+      218 DUPCLOSURE                       R38 K55 [PROTO_7]
       219 CAPTURE                          VAL R33
-      220 CAPTURE                          VAL R15
-      221 CAPTURE                          VAL R16
-      222 SETTABLEKS                       R37 R36 K57 ["didMount"]
-      224 DUPCLOSURE                       R37 K58 [PROTO_9]
-      225 CAPTURE                          VAL R12
-      226 CAPTURE                          VAL R14
-      227 CAPTURE                          VAL R0
-      228 CAPTURE                          VAL R18
-      229 CAPTURE                          VAL R2
-      230 DUPCLOSURE                       R38 K59 [PROTO_12]
-      231 CAPTURE                          VAL R12
-      232 CAPTURE                          VAL R14
-      233 CAPTURE                          VAL R34
-      234 CAPTURE                          VAL R17
-      235 CAPTURE                          VAL R32
-      236 CAPTURE                          VAL R13
-      237 CAPTURE                          VAL R37
-      238 CAPTURE                          VAL R18
-      239 CAPTURE                          VAL R7
-      240 CAPTURE                          VAL R23
-      241 CAPTURE                          VAL R35
-      242 CAPTURE                          VAL R24
-      243 CAPTURE                          VAL R8
-      244 CAPTURE                          VAL R26
-      245 CAPTURE                          VAL R11
-      246 CAPTURE                          VAL R27
-      247 CAPTURE                          VAL R33
-      248 CAPTURE                          VAL R25
-      249 CAPTURE                          VAL R28
-      250 SETTABLEKS                       R38 R36 K60 ["render"]
-      252 DUPCLOSURE                       R38 K61 [PROTO_13]
-      253 CAPTURE                          VAL R34
-      254 CAPTURE                          VAL R35
-      255 CAPTURE                          VAL R33
-      256 DUPCLOSURE                       R39 K62 [PROTO_16]
-      257 CAPTURE                          VAL R31
-      258 CAPTURE                          VAL R30
-      259 CAPTURE                          VAL R12
-      260 MOVE                             R40 R20
-      261 DUPTABLE                         R41 K65 [{"Stylizer", "Localization"}]
-      262 GETTABLEKS                       R42 R19 K63 ["Stylizer"]
-      264 SETTABLEKS                       R42 R41 K63 ["Stylizer"]
-      266 GETTABLEKS                       R42 R19 K64 ["Localization"]
-      268 SETTABLEKS                       R42 R41 K64 ["Localization"]
-      270 CALL                             R40 1 1
-      271 MOVE                             R41 R36
-      272 CALL                             R40 1 1
-      273 MOVE                             R36 R40
-      274 GETTABLEKS                       R40 R9 K66 ["connect"]
-      276 MOVE                             R41 R38
-      277 MOVE                             R42 R39
-      278 CALL                             R40 2 1
-      279 MOVE                             R41 R36
-      280 CALL                             R40 1 -1
-      281 RETURN                           R40 -1
+      220 CAPTURE                          VAL R12
+      221 CAPTURE                          VAL R4
+      222 CAPTURE                          VAL R18
+      223 CAPTURE                          VAL R1
+      224 CAPTURE                          VAL R3
+      225 SETTABLEKS                       R38 R37 K56 ["init"]
+      227 DUPCLOSURE                       R38 K57 [PROTO_8]
+      228 CAPTURE                          VAL R33
+      229 CAPTURE                          VAL R15
+      230 CAPTURE                          VAL R16
+      231 SETTABLEKS                       R38 R37 K58 ["didMount"]
+      233 DUPCLOSURE                       R38 K59 [PROTO_9]
+      234 CAPTURE                          VAL R12
+      235 CAPTURE                          VAL R14
+      236 CAPTURE                          VAL R0
+      237 CAPTURE                          VAL R18
+      238 CAPTURE                          VAL R2
+      239 DUPCLOSURE                       R39 K60 [PROTO_12]
+      240 CAPTURE                          VAL R12
+      241 CAPTURE                          VAL R14
+      242 CAPTURE                          VAL R34
+      243 CAPTURE                          VAL R17
+      244 CAPTURE                          VAL R32
+      245 CAPTURE                          VAL R13
+      246 CAPTURE                          VAL R38
+      247 CAPTURE                          VAL R18
+      248 CAPTURE                          VAL R7
+      249 CAPTURE                          VAL R23
+      250 CAPTURE                          VAL R35
+      251 CAPTURE                          VAL R36
+      252 CAPTURE                          VAL R24
+      253 CAPTURE                          VAL R8
+      254 CAPTURE                          VAL R26
+      255 CAPTURE                          VAL R11
+      256 CAPTURE                          VAL R27
+      257 CAPTURE                          VAL R33
+      258 CAPTURE                          VAL R25
+      259 CAPTURE                          VAL R28
+      260 SETTABLEKS                       R39 R37 K61 ["render"]
+      262 DUPCLOSURE                       R39 K62 [PROTO_13]
+      263 CAPTURE                          VAL R34
+      264 CAPTURE                          VAL R35
+      265 CAPTURE                          VAL R36
+      266 CAPTURE                          VAL R33
+      267 DUPCLOSURE                       R40 K63 [PROTO_16]
+      268 CAPTURE                          VAL R31
+      269 CAPTURE                          VAL R30
+      270 CAPTURE                          VAL R12
+      271 MOVE                             R41 R20
+      272 DUPTABLE                         R42 K66 [{"Stylizer", "Localization"}]
+      273 GETTABLEKS                       R43 R19 K64 ["Stylizer"]
+      275 SETTABLEKS                       R43 R42 K64 ["Stylizer"]
+      277 GETTABLEKS                       R43 R19 K65 ["Localization"]
+      279 SETTABLEKS                       R43 R42 K65 ["Localization"]
+      281 CALL                             R41 1 1
+      282 MOVE                             R42 R37
+      283 CALL                             R41 1 1
+      284 MOVE                             R37 R41
+      285 GETTABLEKS                       R41 R9 K67 ["connect"]
+      287 MOVE                             R42 R39
+      288 MOVE                             R43 R40
+      289 CALL                             R41 2 1
+      290 MOVE                             R42 R37
+      291 CALL                             R41 1 -1
+      292 RETURN                           R41 -1

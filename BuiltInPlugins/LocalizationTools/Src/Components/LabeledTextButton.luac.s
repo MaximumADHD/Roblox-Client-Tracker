@@ -79,39 +79,37 @@ PROTO_1:
       108 CALL                             R19 2 1
       109 SETTABLEKS                       R19 R18 K45 ["AnchorPoint"]
       111 SETTABLEKS                       R7 R18 K46 ["OnClick"]
-      113 GETIMPORT                        R19 K16 [UDim2.new]
+      113 GETIMPORT                        R19 K54 [UDim2.fromScale]
       115 LOADK                            R20 K52 [0.5]
-      116 LOADN                            R21 0
-      117 LOADK                            R22 K52 [0.5]
-      118 LOADN                            R23 0
-      119 CALL                             R19 4 1
-      120 SETTABLEKS                       R19 R18 K47 ["Position"]
-      122 GETIMPORT                        R19 K16 [UDim2.new]
-      124 LOADN                            R20 1
-      125 LOADN                            R21 0
-      126 LOADN                            R22 0
-      127 GETTABLEKS                       R23 R2 K53 ["ButtonHeight"]
-      129 CALL                             R19 4 1
-      130 SETTABLEKS                       R19 R18 K12 ["Size"]
-      132 JUMPIFNOT                        R6 ; [+2]
-      133 LOADK                            R19 K54 ["TextButton"]
-      134 JUMP                             ; [+1]
-      135 LOADK                            R19 K55 ["DisabledTextButton"]
-      136 SETTABLEKS                       R19 R18 K48 ["Style"]
-      138 SETTABLEKS                       R5 R18 K30 ["Text"]
-      140 NEWTABLE                         R19 0 1
-      142 GETUPVAL                         R20 0
-      143 GETTABLEKS                       R20 R20 K8 ["createElement"]
-      145 GETUPVAL                         R21 4
-      146 DUPTABLE                         R22 K58 [{["Cursor"] = "PointingHand"}]
-      147 CALL                             R20 2 -1
-      148 SETLIST                          R19 R20 -1 [1]
-      150 CALL                             R16 3 1
-      151 SETTABLEKS                       R16 R15 K43 ["Button"]
-      153 CALL                             R12 3 1
-      154 SETTABLEKS                       R12 R11 K20 ["ButtonContainer"]
-      156 CALL                             R8 3 -1
-      157 RETURN                           R8 -1
+      116 LOADK                            R21 K52 [0.5]
+      117 CALL                             R19 2 1
+      118 SETTABLEKS                       R19 R18 K47 ["Position"]
+      120 GETIMPORT                        R19 K16 [UDim2.new]
+      122 LOADN                            R20 1
+      123 LOADN                            R21 0
+      124 LOADN                            R22 0
+      125 GETTABLEKS                       R23 R2 K55 ["ButtonHeight"]
+      127 CALL                             R19 4 1
+      128 SETTABLEKS                       R19 R18 K12 ["Size"]
+      130 JUMPIFNOT                        R6 ; [+2]
+      131 LOADK                            R19 K56 ["TextButton"]
+      132 JUMP                             ; [+1]
+      133 LOADK                            R19 K57 ["DisabledTextButton"]
+      134 SETTABLEKS                       R19 R18 K48 ["Style"]
+      136 SETTABLEKS                       R5 R18 K30 ["Text"]
+      138 NEWTABLE                         R19 0 1
+      140 GETUPVAL                         R20 0
+      141 GETTABLEKS                       R20 R20 K8 ["createElement"]
+      143 GETUPVAL                         R21 4
+      144 DUPTABLE                         R22 K60 [{["Cursor"] = "PointingHand"}]
+      145 CALL                             R20 2 -1
+      146 SETLIST                          R19 R20 -1 [1]
+      148 CALL                             R16 3 1
+      149 SETTABLEKS                       R16 R15 K43 ["Button"]
+      151 CALL                             R12 3 1
+      152 SETTABLEKS                       R12 R11 K20 ["ButtonContainer"]
+      154 CALL                             R8 3 -1
+      155 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

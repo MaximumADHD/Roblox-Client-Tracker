@@ -23,19 +23,17 @@ PROTO_0:
        34 GETTABLEKS                       R17 R7 K21 ["ShortHeight"]
        36 CALL                             R15 2 1
        37 SETTABLEKS                       R15 R14 K13 ["Size"]
-       39 GETIMPORT                        R15 K23 [UDim2.new]
+       39 GETIMPORT                        R15 K23 [UDim2.fromScale]
        41 LOADK                            R16 K24 [0.1]
        42 LOADN                            R17 0
-       43 LOADN                            R18 0
-       44 LOADN                            R19 0
-       45 CALL                             R15 4 1
-       46 SETTABLEKS                       R15 R14 K14 ["Position"]
-       48 SETTABLEKS                       R3 R14 K3 ["Text"]
-       50 SETTABLEKS                       R5 R14 K15 ["OnTextChanged"]
-       52 CALL                             R12 2 1
-       53 SETTABLEKS                       R12 R11 K11 ["TextBox"]
-       55 CALL                             R8 3 -1
-       56 RETURN                           R8 -1
+       43 CALL                             R15 2 1
+       44 SETTABLEKS                       R15 R14 K14 ["Position"]
+       46 SETTABLEKS                       R3 R14 K3 ["Text"]
+       48 SETTABLEKS                       R5 R14 K15 ["OnTextChanged"]
+       50 CALL                             R12 2 1
+       51 SETTABLEKS                       R12 R11 K11 ["TextBox"]
+       53 CALL                             R8 3 -1
+       54 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

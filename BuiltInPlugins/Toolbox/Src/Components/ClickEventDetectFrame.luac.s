@@ -3,23 +3,19 @@ PROTO_0:
         1 GETTABLEKS                       R2 R2 K0 ["createElement"]
         3 LOADK                            R3 K1 ["ScrollingFrame"]
         4 DUPTABLE                         R4 K11 [{["Size"], ["ScrollingEnabled"] = True, ["CanvasSize"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["ScrollBarThickness"] = 0}]
-        5 GETIMPORT                        R5 K14 [UDim2.new]
+        5 GETIMPORT                        R5 K14 [UDim2.fromScale]
         7 LOADN                            R6 1
-        8 LOADN                            R7 0
-        9 LOADN                            R8 1
-       10 LOADN                            R9 0
-       11 CALL                             R5 4 1
-       12 SETTABLEKS                       R5 R4 K2 ["Size"]
-       14 GETIMPORT                        R5 K14 [UDim2.new]
-       16 LOADN                            R6 1
-       17 LOADN                            R7 0
-       18 LOADN                            R8 1
-       19 LOADN                            R9 0
-       20 CALL                             R5 4 1
-       21 SETTABLEKS                       R5 R4 K5 ["CanvasSize"]
-       23 MOVE                             R5 R1
-       24 CALL                             R2 3 -1
-       25 RETURN                           R2 -1
+        8 LOADN                            R7 1
+        9 CALL                             R5 2 1
+       10 SETTABLEKS                       R5 R4 K2 ["Size"]
+       12 GETIMPORT                        R5 K14 [UDim2.fromScale]
+       14 LOADN                            R6 1
+       15 LOADN                            R7 1
+       16 CALL                             R5 2 1
+       17 SETTABLEKS                       R5 R4 K5 ["CanvasSize"]
+       19 MOVE                             R5 R1
+       20 CALL                             R2 3 -1
+       21 RETURN                           R2 -1
 
 PROTO_1:
         0 DUPTABLE                         R3 K1 [{"ScrollBlocker"}]
@@ -37,186 +33,174 @@ PROTO_1:
        16 LOADN                            R11 0
        17 CALL                             R7 4 1
        18 SETTABLEKS                       R7 R6 K7 ["Position"]
-       20 GETIMPORT                        R7 K14 [UDim2.new]
+       20 GETIMPORT                        R7 K16 [UDim2.fromScale]
        22 LOADN                            R8 1
-       23 LOADN                            R9 0
-       24 LOADN                            R10 1
-       25 LOADN                            R11 0
-       26 CALL                             R7 4 1
-       27 SETTABLEKS                       R7 R6 K8 ["Size"]
-       29 DUPTABLE                         R7 K20 [{"Top", "Left", "Right", "Bottom", "Content"}]
-       30 GETUPVAL                         R8 0
-       31 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       33 LOADK                            R9 K21 ["ImageButton"]
-       34 NEWTABLE                         R10 8 0
-       36 LOADB                            R11 0
-       37 SETTABLEKS                       R11 R10 K22 ["AutoButtonColor"]
-       39 LOADN                            R11 1
-       40 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
-       42 GETIMPORT                        R11 K14 [UDim2.new]
-       44 LOADN                            R12 0
-       45 LOADN                            R13 0
-       46 LOADN                            R14 0
-       47 LOADN                            R15 0
-       48 CALL                             R11 4 1
-       49 SETTABLEKS                       R11 R10 K7 ["Position"]
-       51 GETIMPORT                        R11 K14 [UDim2.new]
-       53 LOADN                            R12 1
-       54 LOADN                            R13 0
-       55 LOADN                            R14 0
-       56 GETTABLEKS                       R15 R1 K23 ["Y"]
-       58 CALL                             R11 4 1
-       59 SETTABLEKS                       R11 R10 K8 ["Size"]
-       61 GETUPVAL                         R11 0
-       62 GETTABLEKS                       R11 R11 K24 ["Event"]
-       64 GETTABLEKS                       R11 R11 K25 ["Activated"]
-       66 GETTABLEKS                       R13 R0 K26 ["props"]
-       68 GETUPVAL                         R14 0
-       69 GETTABLEKS                       R14 R14 K24 ["Event"]
-       71 GETTABLEKS                       R14 R14 K25 ["Activated"]
-       73 GETTABLE                         R12 R13 R14
-       74 SETTABLE                         R12 R10 R11
-       75 MOVE                             R11 R3
-       76 CALL                             R8 3 1
-       77 SETTABLEKS                       R8 R7 K15 ["Top"]
-       79 GETUPVAL                         R8 0
-       80 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       82 LOADK                            R9 K21 ["ImageButton"]
-       83 NEWTABLE                         R10 8 0
-       85 LOADB                            R11 0
-       86 SETTABLEKS                       R11 R10 K22 ["AutoButtonColor"]
-       88 LOADN                            R11 1
-       89 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
-       91 GETIMPORT                        R11 K14 [UDim2.new]
-       93 LOADN                            R12 0
-       94 LOADN                            R13 0
-       95 LOADN                            R14 0
-       96 GETTABLEKS                       R15 R1 K23 ["Y"]
-       98 CALL                             R11 4 1
-       99 SETTABLEKS                       R11 R10 K7 ["Position"]
-      101 GETIMPORT                        R11 K14 [UDim2.new]
-      103 LOADN                            R12 0
-      104 GETTABLEKS                       R13 R1 K27 ["X"]
-      106 LOADN                            R14 0
-      107 GETTABLEKS                       R15 R2 K23 ["Y"]
-      109 CALL                             R11 4 1
-      110 SETTABLEKS                       R11 R10 K8 ["Size"]
-      112 GETUPVAL                         R11 0
-      113 GETTABLEKS                       R11 R11 K24 ["Event"]
-      115 GETTABLEKS                       R11 R11 K25 ["Activated"]
-      117 GETTABLEKS                       R13 R0 K26 ["props"]
-      119 GETUPVAL                         R14 0
-      120 GETTABLEKS                       R14 R14 K24 ["Event"]
-      122 GETTABLEKS                       R14 R14 K25 ["Activated"]
-      124 GETTABLE                         R12 R13 R14
-      125 SETTABLE                         R12 R10 R11
-      126 MOVE                             R11 R3
-      127 CALL                             R8 3 1
-      128 SETTABLEKS                       R8 R7 K16 ["Left"]
-      130 GETUPVAL                         R8 0
-      131 GETTABLEKS                       R8 R8 K3 ["createElement"]
-      133 LOADK                            R9 K21 ["ImageButton"]
-      134 NEWTABLE                         R10 8 0
-      136 LOADB                            R11 0
-      137 SETTABLEKS                       R11 R10 K22 ["AutoButtonColor"]
-      139 LOADN                            R11 1
-      140 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
-      142 GETIMPORT                        R11 K14 [UDim2.new]
-      144 LOADN                            R12 0
-      145 GETTABLEKS                       R14 R1 K27 ["X"]
-      147 GETTABLEKS                       R15 R2 K27 ["X"]
-      149 ADD                              R13 R14 R15
-      150 LOADN                            R14 0
-      151 GETTABLEKS                       R15 R1 K23 ["Y"]
-      153 CALL                             R11 4 1
-      154 SETTABLEKS                       R11 R10 K7 ["Position"]
-      156 GETIMPORT                        R11 K14 [UDim2.new]
-      158 LOADN                            R12 1
-      159 GETTABLEKS                       R15 R1 K27 ["X"]
-      161 GETTABLEKS                       R16 R2 K27 ["X"]
-      163 ADD                              R14 R15 R16
-      164 MINUS                            R13 R14
-      165 LOADN                            R14 0
-      166 GETTABLEKS                       R15 R2 K23 ["Y"]
-      168 CALL                             R11 4 1
-      169 SETTABLEKS                       R11 R10 K8 ["Size"]
-      171 GETUPVAL                         R11 0
-      172 GETTABLEKS                       R11 R11 K24 ["Event"]
-      174 GETTABLEKS                       R11 R11 K25 ["Activated"]
-      176 GETTABLEKS                       R13 R0 K26 ["props"]
-      178 GETUPVAL                         R14 0
-      179 GETTABLEKS                       R14 R14 K24 ["Event"]
-      181 GETTABLEKS                       R14 R14 K25 ["Activated"]
-      183 GETTABLE                         R12 R13 R14
-      184 SETTABLE                         R12 R10 R11
-      185 MOVE                             R11 R3
-      186 CALL                             R8 3 1
-      187 SETTABLEKS                       R8 R7 K17 ["Right"]
-      189 GETUPVAL                         R8 0
-      190 GETTABLEKS                       R8 R8 K3 ["createElement"]
-      192 LOADK                            R9 K21 ["ImageButton"]
-      193 NEWTABLE                         R10 8 0
-      195 LOADB                            R11 0
-      196 SETTABLEKS                       R11 R10 K22 ["AutoButtonColor"]
-      198 LOADN                            R11 1
-      199 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
-      201 GETIMPORT                        R11 K14 [UDim2.new]
-      203 LOADN                            R12 0
-      204 LOADN                            R13 0
-      205 LOADN                            R14 0
-      206 GETTABLEKS                       R16 R1 K23 ["Y"]
-      208 GETTABLEKS                       R17 R2 K23 ["Y"]
-      210 ADD                              R15 R16 R17
-      211 CALL                             R11 4 1
-      212 SETTABLEKS                       R11 R10 K7 ["Position"]
-      214 GETIMPORT                        R11 K14 [UDim2.new]
-      216 LOADN                            R12 1
-      217 LOADN                            R13 0
-      218 LOADN                            R14 1
-      219 GETTABLEKS                       R17 R1 K23 ["Y"]
-      221 GETTABLEKS                       R18 R2 K23 ["Y"]
-      223 ADD                              R16 R17 R18
-      224 MINUS                            R15 R16
-      225 CALL                             R11 4 1
-      226 SETTABLEKS                       R11 R10 K8 ["Size"]
-      228 GETUPVAL                         R11 0
-      229 GETTABLEKS                       R11 R11 K24 ["Event"]
-      231 GETTABLEKS                       R11 R11 K25 ["Activated"]
-      233 GETTABLEKS                       R13 R0 K26 ["props"]
-      235 GETUPVAL                         R14 0
-      236 GETTABLEKS                       R14 R14 K24 ["Event"]
-      238 GETTABLEKS                       R14 R14 K25 ["Activated"]
-      240 GETTABLE                         R12 R13 R14
-      241 SETTABLE                         R12 R10 R11
-      242 MOVE                             R11 R3
-      243 CALL                             R8 3 1
-      244 SETTABLEKS                       R8 R7 K18 ["Bottom"]
-      246 GETUPVAL                         R8 0
-      247 GETTABLEKS                       R8 R8 K3 ["createElement"]
-      249 LOADK                            R9 K4 ["Frame"]
-      250 DUPTABLE                         R10 K28 [{["BackgroundTransparency"] = 1, ["Position"], ["Size"]}]
-      251 GETIMPORT                        R11 K14 [UDim2.new]
-      253 LOADN                            R12 0
-      254 LOADN                            R13 0
-      255 LOADN                            R14 0
-      256 LOADN                            R15 0
-      257 CALL                             R11 4 1
-      258 SETTABLEKS                       R11 R10 K7 ["Position"]
-      260 GETIMPORT                        R11 K14 [UDim2.new]
-      262 LOADN                            R12 1
-      263 LOADN                            R13 0
-      264 LOADN                            R14 1
-      265 LOADN                            R15 0
-      266 CALL                             R11 4 1
-      267 SETTABLEKS                       R11 R10 K8 ["Size"]
-      269 GETTABLEKS                       R12 R0 K26 ["props"]
-      271 GETUPVAL                         R13 0
-      272 GETTABLEKS                       R13 R13 K29 ["Children"]
-      274 GETTABLE                         R11 R12 R13
-      275 CALL                             R8 3 1
-      276 SETTABLEKS                       R8 R7 K19 ["Content"]
-      278 CALL                             R4 3 -1
-      279 RETURN                           R4 -1
+       23 LOADN                            R9 1
+       24 CALL                             R7 2 1
+       25 SETTABLEKS                       R7 R6 K8 ["Size"]
+       27 DUPTABLE                         R7 K22 [{"Top", "Left", "Right", "Bottom", "Content"}]
+       28 GETUPVAL                         R8 0
+       29 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       31 LOADK                            R9 K23 ["ImageButton"]
+       32 NEWTABLE                         R10 8 0
+       34 LOADB                            R11 0
+       35 SETTABLEKS                       R11 R10 K24 ["AutoButtonColor"]
+       37 LOADN                            R11 1
+       38 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
+       40 GETIMPORT                        R11 K14 [UDim2.new]
+       42 LOADN                            R12 0
+       43 LOADN                            R13 0
+       44 LOADN                            R14 0
+       45 LOADN                            R15 0
+       46 CALL                             R11 4 1
+       47 SETTABLEKS                       R11 R10 K7 ["Position"]
+       49 GETIMPORT                        R11 K14 [UDim2.new]
+       51 LOADN                            R12 1
+       52 LOADN                            R13 0
+       53 LOADN                            R14 0
+       54 GETTABLEKS                       R15 R1 K25 ["Y"]
+       56 CALL                             R11 4 1
+       57 SETTABLEKS                       R11 R10 K8 ["Size"]
+       59 GETUPVAL                         R11 0
+       60 GETTABLEKS                       R11 R11 K26 ["Event"]
+       62 GETTABLEKS                       R11 R11 K27 ["Activated"]
+       64 GETTABLEKS                       R13 R0 K28 ["props"]
+       66 GETUPVAL                         R14 0
+       67 GETTABLEKS                       R14 R14 K26 ["Event"]
+       69 GETTABLEKS                       R14 R14 K27 ["Activated"]
+       71 GETTABLE                         R12 R13 R14
+       72 SETTABLE                         R12 R10 R11
+       73 MOVE                             R11 R3
+       74 CALL                             R8 3 1
+       75 SETTABLEKS                       R8 R7 K17 ["Top"]
+       77 GETUPVAL                         R8 0
+       78 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       80 LOADK                            R9 K23 ["ImageButton"]
+       81 NEWTABLE                         R10 8 0
+       83 LOADB                            R11 0
+       84 SETTABLEKS                       R11 R10 K24 ["AutoButtonColor"]
+       86 LOADN                            R11 1
+       87 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
+       89 GETIMPORT                        R11 K30 [UDim2.fromOffset]
+       91 LOADN                            R12 0
+       92 GETTABLEKS                       R13 R1 K25 ["Y"]
+       94 CALL                             R11 2 1
+       95 SETTABLEKS                       R11 R10 K7 ["Position"]
+       97 GETIMPORT                        R11 K30 [UDim2.fromOffset]
+       99 GETTABLEKS                       R12 R1 K31 ["X"]
+      101 GETTABLEKS                       R13 R2 K25 ["Y"]
+      103 CALL                             R11 2 1
+      104 SETTABLEKS                       R11 R10 K8 ["Size"]
+      106 GETUPVAL                         R11 0
+      107 GETTABLEKS                       R11 R11 K26 ["Event"]
+      109 GETTABLEKS                       R11 R11 K27 ["Activated"]
+      111 GETTABLEKS                       R13 R0 K28 ["props"]
+      113 GETUPVAL                         R14 0
+      114 GETTABLEKS                       R14 R14 K26 ["Event"]
+      116 GETTABLEKS                       R14 R14 K27 ["Activated"]
+      118 GETTABLE                         R12 R13 R14
+      119 SETTABLE                         R12 R10 R11
+      120 MOVE                             R11 R3
+      121 CALL                             R8 3 1
+      122 SETTABLEKS                       R8 R7 K18 ["Left"]
+      124 GETUPVAL                         R8 0
+      125 GETTABLEKS                       R8 R8 K3 ["createElement"]
+      127 LOADK                            R9 K23 ["ImageButton"]
+      128 NEWTABLE                         R10 8 0
+      130 LOADB                            R11 0
+      131 SETTABLEKS                       R11 R10 K24 ["AutoButtonColor"]
+      133 LOADN                            R11 1
+      134 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
+      136 GETIMPORT                        R11 K30 [UDim2.fromOffset]
+      138 GETTABLEKS                       R13 R1 K31 ["X"]
+      140 GETTABLEKS                       R14 R2 K31 ["X"]
+      142 ADD                              R12 R13 R14
+      143 GETTABLEKS                       R13 R1 K25 ["Y"]
+      145 CALL                             R11 2 1
+      146 SETTABLEKS                       R11 R10 K7 ["Position"]
+      148 GETIMPORT                        R11 K14 [UDim2.new]
+      150 LOADN                            R12 1
+      151 GETTABLEKS                       R15 R1 K31 ["X"]
+      153 GETTABLEKS                       R16 R2 K31 ["X"]
+      155 ADD                              R14 R15 R16
+      156 MINUS                            R13 R14
+      157 LOADN                            R14 0
+      158 GETTABLEKS                       R15 R2 K25 ["Y"]
+      160 CALL                             R11 4 1
+      161 SETTABLEKS                       R11 R10 K8 ["Size"]
+      163 GETUPVAL                         R11 0
+      164 GETTABLEKS                       R11 R11 K26 ["Event"]
+      166 GETTABLEKS                       R11 R11 K27 ["Activated"]
+      168 GETTABLEKS                       R13 R0 K28 ["props"]
+      170 GETUPVAL                         R14 0
+      171 GETTABLEKS                       R14 R14 K26 ["Event"]
+      173 GETTABLEKS                       R14 R14 K27 ["Activated"]
+      175 GETTABLE                         R12 R13 R14
+      176 SETTABLE                         R12 R10 R11
+      177 MOVE                             R11 R3
+      178 CALL                             R8 3 1
+      179 SETTABLEKS                       R8 R7 K19 ["Right"]
+      181 GETUPVAL                         R8 0
+      182 GETTABLEKS                       R8 R8 K3 ["createElement"]
+      184 LOADK                            R9 K23 ["ImageButton"]
+      185 NEWTABLE                         R10 8 0
+      187 LOADB                            R11 0
+      188 SETTABLEKS                       R11 R10 K24 ["AutoButtonColor"]
+      190 LOADN                            R11 1
+      191 SETTABLEKS                       R11 R10 K9 ["BackgroundTransparency"]
+      193 GETIMPORT                        R11 K30 [UDim2.fromOffset]
+      195 LOADN                            R12 0
+      196 GETTABLEKS                       R14 R1 K25 ["Y"]
+      198 GETTABLEKS                       R15 R2 K25 ["Y"]
+      200 ADD                              R13 R14 R15
+      201 CALL                             R11 2 1
+      202 SETTABLEKS                       R11 R10 K7 ["Position"]
+      204 GETIMPORT                        R11 K14 [UDim2.new]
+      206 LOADN                            R12 1
+      207 LOADN                            R13 0
+      208 LOADN                            R14 1
+      209 GETTABLEKS                       R17 R1 K25 ["Y"]
+      211 GETTABLEKS                       R18 R2 K25 ["Y"]
+      213 ADD                              R16 R17 R18
+      214 MINUS                            R15 R16
+      215 CALL                             R11 4 1
+      216 SETTABLEKS                       R11 R10 K8 ["Size"]
+      218 GETUPVAL                         R11 0
+      219 GETTABLEKS                       R11 R11 K26 ["Event"]
+      221 GETTABLEKS                       R11 R11 K27 ["Activated"]
+      223 GETTABLEKS                       R13 R0 K28 ["props"]
+      225 GETUPVAL                         R14 0
+      226 GETTABLEKS                       R14 R14 K26 ["Event"]
+      228 GETTABLEKS                       R14 R14 K27 ["Activated"]
+      230 GETTABLE                         R12 R13 R14
+      231 SETTABLE                         R12 R10 R11
+      232 MOVE                             R11 R3
+      233 CALL                             R8 3 1
+      234 SETTABLEKS                       R8 R7 K20 ["Bottom"]
+      236 GETUPVAL                         R8 0
+      237 GETTABLEKS                       R8 R8 K3 ["createElement"]
+      239 LOADK                            R9 K4 ["Frame"]
+      240 DUPTABLE                         R10 K32 [{["BackgroundTransparency"] = 1, ["Position"], ["Size"]}]
+      241 GETIMPORT                        R11 K14 [UDim2.new]
+      243 LOADN                            R12 0
+      244 LOADN                            R13 0
+      245 LOADN                            R14 0
+      246 LOADN                            R15 0
+      247 CALL                             R11 4 1
+      248 SETTABLEKS                       R11 R10 K7 ["Position"]
+      250 GETIMPORT                        R11 K16 [UDim2.fromScale]
+      252 LOADN                            R12 1
+      253 LOADN                            R13 1
+      254 CALL                             R11 2 1
+      255 SETTABLEKS                       R11 R10 K8 ["Size"]
+      257 GETTABLEKS                       R12 R0 K28 ["props"]
+      259 GETUPVAL                         R13 0
+      260 GETTABLEKS                       R13 R13 K33 ["Children"]
+      262 GETTABLE                         R11 R12 R13
+      263 CALL                             R8 3 1
+      264 SETTABLEKS                       R8 R7 K21 ["Content"]
+      266 CALL                             R4 3 -1
+      267 RETURN                           R4 -1
 
 PROTO_2:
         0 GETUPVAL                         R1 0
@@ -232,36 +216,34 @@ PROTO_2:
        14 LOADN                            R8 0
        15 CALL                             R4 4 1
        16 SETTABLEKS                       R4 R3 K6 ["Position"]
-       18 GETIMPORT                        R4 K5 [UDim2.new]
+       18 GETIMPORT                        R4 K8 [UDim2.fromScale]
        20 LOADN                            R5 1
-       21 LOADN                            R6 0
-       22 LOADN                            R7 1
-       23 LOADN                            R8 0
-       24 CALL                             R4 4 1
-       25 SETTABLEKS                       R4 R3 K7 ["Size"]
-       27 LOADN                            R4 1
-       28 SETTABLEKS                       R4 R3 K8 ["BackgroundTransparency"]
-       30 LOADB                            R4 0
-       31 SETTABLEKS                       R4 R3 K9 ["AutoButtonColor"]
-       33 GETUPVAL                         R4 0
-       34 GETTABLEKS                       R4 R4 K10 ["Event"]
-       36 GETTABLEKS                       R4 R4 K11 ["Activated"]
-       38 GETTABLEKS                       R6 R0 K12 ["props"]
-       40 GETUPVAL                         R7 0
-       41 GETTABLEKS                       R7 R7 K10 ["Event"]
-       43 GETTABLEKS                       R7 R7 K11 ["Activated"]
-       45 GETTABLE                         R5 R6 R7
-       46 SETTABLE                         R5 R3 R4
-       47 DUPTABLE                         R4 K14 [{"ScrollBlocker"}]
-       48 GETTABLEKS                       R8 R0 K12 ["props"]
-       50 GETUPVAL                         R9 0
-       51 GETTABLEKS                       R9 R9 K15 ["Children"]
-       53 GETTABLE                         R7 R8 R9
-       54 NAMECALL                         R5 R0 K16 ["getScrollBlocker"]
-       56 CALL                             R5 2 1
-       57 SETTABLEKS                       R5 R4 K13 ["ScrollBlocker"]
-       59 CALL                             R1 3 -1
-       60 RETURN                           R1 -1
+       21 LOADN                            R6 1
+       22 CALL                             R4 2 1
+       23 SETTABLEKS                       R4 R3 K9 ["Size"]
+       25 LOADN                            R4 1
+       26 SETTABLEKS                       R4 R3 K10 ["BackgroundTransparency"]
+       28 LOADB                            R4 0
+       29 SETTABLEKS                       R4 R3 K11 ["AutoButtonColor"]
+       31 GETUPVAL                         R4 0
+       32 GETTABLEKS                       R4 R4 K12 ["Event"]
+       34 GETTABLEKS                       R4 R4 K13 ["Activated"]
+       36 GETTABLEKS                       R6 R0 K14 ["props"]
+       38 GETUPVAL                         R7 0
+       39 GETTABLEKS                       R7 R7 K12 ["Event"]
+       41 GETTABLEKS                       R7 R7 K13 ["Activated"]
+       43 GETTABLE                         R5 R6 R7
+       44 SETTABLE                         R5 R3 R4
+       45 DUPTABLE                         R4 K16 [{"ScrollBlocker"}]
+       46 GETTABLEKS                       R8 R0 K14 ["props"]
+       48 GETUPVAL                         R9 0
+       49 GETTABLEKS                       R9 R9 K17 ["Children"]
+       51 GETTABLE                         R7 R8 R9
+       52 NAMECALL                         R5 R0 K18 ["getScrollBlocker"]
+       54 CALL                             R5 2 1
+       55 SETTABLEKS                       R5 R4 K15 ["ScrollBlocker"]
+       57 CALL                             R1 3 -1
+       58 RETURN                           R1 -1
 
 PROTO_3:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

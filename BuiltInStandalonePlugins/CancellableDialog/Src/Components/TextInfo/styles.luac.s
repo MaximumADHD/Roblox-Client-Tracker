@@ -47,55 +47,53 @@ MAIN:
        61 LOADK                            R16 K42 [0.5]
        62 CALL                             R14 2 1
        63 SETTABLEKS                       R14 R13 K37 ["AnchorPoint"]
-       65 GETIMPORT                        R14 K44 [UDim2.new]
+       65 GETIMPORT                        R14 K45 [UDim2.fromScale]
        67 LOADK                            R15 K42 [0.5]
-       68 LOADN                            R16 0
-       69 LOADK                            R17 K42 [0.5]
-       70 LOADN                            R18 0
-       71 CALL                             R14 4 1
-       72 SETTABLEKS                       R14 R13 K38 ["Position"]
-       74 CALL                             R11 2 1
-       75 MOVE                             R12 R2
-       76 LOADK                            R13 K45 [">> .StatusTextFrame"]
-       77 DUPTABLE                         R14 K46 [{"Size"}]
-       78 GETIMPORT                        R15 K44 [UDim2.new]
-       80 LOADN                            R16 1
-       81 LOADN                            R17 0
-       82 LOADN                            R18 0
-       83 LOADN                            R19 20
-       84 CALL                             R15 4 1
-       85 SETTABLEKS                       R15 R14 K29 ["Size"]
-       87 NEWTABLE                         R15 0 2
-       89 MOVE                             R16 R2
-       90 LOADK                            R17 K11 ["::UIListLayout"]
-       91 DUPTABLE                         R18 K48 [{"Padding", "VerticalAlignment"}]
-       92 GETIMPORT                        R19 K16 [UDim.new]
-       94 LOADN                            R20 0
-       95 LOADN                            R21 4
-       96 CALL                             R19 2 1
-       97 SETTABLEKS                       R19 R18 K12 ["Padding"]
-       99 GETIMPORT                        R19 K50 [Enum.VerticalAlignment.Center]
-      101 SETTABLEKS                       R19 R18 K47 ["VerticalAlignment"]
-      103 CALL                             R16 2 1
-      104 MOVE                             R17 R2
-      105 LOADK                            R18 K51 [">> .StatusText"]
-      106 DUPTABLE                         R19 K53 [{["TextColor3"] = "$TextPrimary", ["TextYAlignment"]}]
-      107 GETIMPORT                        R20 K54 [Enum.TextYAlignment.Center]
-      109 SETTABLEKS                       R20 R19 K52 ["TextYAlignment"]
-      111 CALL                             R17 2 -1
-      112 SETLIST                          R15 R16 -1 [1]
-      114 CALL                             R12 3 -1
-      115 SETLIST                          R6 R7 -1 [1]
-      117 DUPTABLE                         R7 K57 [{"IconSize", "IconToContentPadding"}]
-      118 GETIMPORT                        R8 K59 [UDim2.fromOffset]
-      120 LOADN                            R9 16
-      121 LOADN                            R10 16
-      122 CALL                             R8 2 1
-      123 SETTABLEKS                       R8 R7 K55 ["IconSize"]
-      125 GETIMPORT                        R8 K16 [UDim.new]
-      127 LOADN                            R9 0
-      128 LOADN                            R10 8
-      129 CALL                             R8 2 1
-      130 SETTABLEKS                       R8 R7 K56 ["IconToContentPadding"]
-      132 CALL                             R3 4 -1
-      133 RETURN                           R3 -1
+       68 LOADK                            R16 K42 [0.5]
+       69 CALL                             R14 2 1
+       70 SETTABLEKS                       R14 R13 K38 ["Position"]
+       72 CALL                             R11 2 1
+       73 MOVE                             R12 R2
+       74 LOADK                            R13 K46 [">> .StatusTextFrame"]
+       75 DUPTABLE                         R14 K47 [{"Size"}]
+       76 GETIMPORT                        R15 K48 [UDim2.new]
+       78 LOADN                            R16 1
+       79 LOADN                            R17 0
+       80 LOADN                            R18 0
+       81 LOADN                            R19 20
+       82 CALL                             R15 4 1
+       83 SETTABLEKS                       R15 R14 K29 ["Size"]
+       85 NEWTABLE                         R15 0 2
+       87 MOVE                             R16 R2
+       88 LOADK                            R17 K11 ["::UIListLayout"]
+       89 DUPTABLE                         R18 K50 [{"Padding", "VerticalAlignment"}]
+       90 GETIMPORT                        R19 K16 [UDim.new]
+       92 LOADN                            R20 0
+       93 LOADN                            R21 4
+       94 CALL                             R19 2 1
+       95 SETTABLEKS                       R19 R18 K12 ["Padding"]
+       97 GETIMPORT                        R19 K52 [Enum.VerticalAlignment.Center]
+       99 SETTABLEKS                       R19 R18 K49 ["VerticalAlignment"]
+      101 CALL                             R16 2 1
+      102 MOVE                             R17 R2
+      103 LOADK                            R18 K53 [">> .StatusText"]
+      104 DUPTABLE                         R19 K55 [{["TextColor3"] = "$TextPrimary", ["TextYAlignment"]}]
+      105 GETIMPORT                        R20 K56 [Enum.TextYAlignment.Center]
+      107 SETTABLEKS                       R20 R19 K54 ["TextYAlignment"]
+      109 CALL                             R17 2 -1
+      110 SETLIST                          R15 R16 -1 [1]
+      112 CALL                             R12 3 -1
+      113 SETLIST                          R6 R7 -1 [1]
+      115 DUPTABLE                         R7 K59 [{"IconSize", "IconToContentPadding"}]
+      116 GETIMPORT                        R8 K61 [UDim2.fromOffset]
+      118 LOADN                            R9 16
+      119 LOADN                            R10 16
+      120 CALL                             R8 2 1
+      121 SETTABLEKS                       R8 R7 K57 ["IconSize"]
+      123 GETIMPORT                        R8 K16 [UDim.new]
+      125 LOADN                            R9 0
+      126 LOADN                            R10 8
+      127 CALL                             R8 2 1
+      128 SETTABLEKS                       R8 R7 K58 ["IconToContentPadding"]
+      130 CALL                             R3 4 -1
+      131 RETURN                           R3 -1

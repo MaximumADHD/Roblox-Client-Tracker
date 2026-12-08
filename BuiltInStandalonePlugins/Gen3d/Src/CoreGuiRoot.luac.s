@@ -178,28 +178,31 @@ PROTO_4:
       178 GETUPVAL                         R31 13
       179 GETTABLEKS                       R31 R31 K40 ["getFFlagGen3dMeshGen"]
       181 CALL                             R31 0 1
-      182 JUMPIFNOT                        R31 ; [+13]
+      182 JUMPIFNOT                        R31 ; [+19]
       183 GETUPVAL                         R30 1
       184 GETTABLEKS                       R30 R30 K14 ["createElement"]
       186 GETUPVAL                         R31 19
-      187 DUPTABLE                         R32 K39 [{"Plugin", "EditSessionId"}]
+      187 DUPTABLE                         R32 K42 [{"Plugin", "EditSessionId", "Boxes"}]
       188 SETTABLEKS                       R1 R32 K0 ["Plugin"]
       190 GETTABLEKS                       R33 R0 K9 ["EditSessionId"]
       192 SETTABLEKS                       R33 R32 K9 ["EditSessionId"]
-      194 CALL                             R30 2 1
-      195 JUMP                             ; [+1]
-      196 LOADNIL                          R30
-      197 SETTABLEKS                       R30 R29 K36 ["MeshGen"]
-      199 CALL                             R26 3 1
-      200 SETTABLEKS                       R26 R25 K32 ["ToggleProvider"]
-      202 CALL                             R22 3 1
-      203 SETTABLEKS                       R22 R21 K28 ["ViewModelProvider"]
-      205 CALL                             R18 3 1
-      206 SETTABLEKS                       R18 R17 K23 ["LocalizationProvider"]
-      208 CALL                             R14 3 1
-      209 SETTABLEKS                       R14 R13 K17 ["FoundationProvider"]
-      211 CALL                             R11 2 -1
-      212 RETURN                           R11 -1
+      194 GETTABLEKS                       R33 R0 K41 ["Boxes"]
+      196 GETTABLEKS                       R33 R33 K36 ["MeshGen"]
+      198 SETTABLEKS                       R33 R32 K41 ["Boxes"]
+      200 CALL                             R30 2 1
+      201 JUMP                             ; [+1]
+      202 LOADNIL                          R30
+      203 SETTABLEKS                       R30 R29 K36 ["MeshGen"]
+      205 CALL                             R26 3 1
+      206 SETTABLEKS                       R26 R25 K32 ["ToggleProvider"]
+      208 CALL                             R22 3 1
+      209 SETTABLEKS                       R22 R21 K28 ["ViewModelProvider"]
+      211 CALL                             R18 3 1
+      212 SETTABLEKS                       R18 R17 K23 ["LocalizationProvider"]
+      214 CALL                             R14 3 1
+      215 SETTABLEKS                       R14 R13 K17 ["FoundationProvider"]
+      217 CALL                             R11 2 -1
+      218 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -265,50 +268,55 @@ MAIN:
       110 CALL                             R18 1 1
       111 GETIMPORT                        R19 K5 [require]
       113 GETTABLEKS                       R20 R0 K21 ["Src"]
-      115 GETTABLEKS                       R20 R20 K31 ["CoreGuiComponents"]
-      117 GETTABLEKS                       R20 R20 K33 ["MeshGenView"]
+      115 GETTABLEKS                       R20 R20 K33 ["Host"]
+      117 GETTABLEKS                       R20 R20 K34 ["createBoxSessionsHost"]
       119 CALL                             R19 1 1
       120 GETIMPORT                        R20 K5 [require]
       122 GETTABLEKS                       R21 R0 K21 ["Src"]
       124 GETTABLEKS                       R21 R21 K31 ["CoreGuiComponents"]
-      126 GETTABLEKS                       R21 R21 K34 ["SceneGenView"]
+      126 GETTABLEKS                       R21 R21 K35 ["MeshGenView"]
       128 CALL                             R20 1 1
       129 GETIMPORT                        R21 K5 [require]
-      131 GETTABLEKS                       R22 R0 K35 ["Bin"]
-      133 GETTABLEKS                       R22 R22 K36 ["Common"]
-      135 GETTABLEKS                       R22 R22 K37 ["defineLuaFlags"]
+      131 GETTABLEKS                       R22 R0 K21 ["Src"]
+      133 GETTABLEKS                       R22 R22 K31 ["CoreGuiComponents"]
+      135 GETTABLEKS                       R22 R22 K36 ["SceneGenView"]
       137 CALL                             R21 1 1
-      138 GETTABLEKS                       R22 R6 K13 ["Localization"]
-      140 GETTABLEKS                       R22 R22 K38 ["new"]
-      142 DUPTABLE                         R23 K42 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "Gen3d"}]
-      143 SETTABLEKS                       R12 R23 K39 ["stringResourceTable"]
-      145 SETTABLEKS                       R13 R23 K40 ["translationResourceTable"]
-      147 CALL                             R22 1 1
-      148 GETTABLEKS                       R23 R5 K13 ["Localization"]
-      150 GETTABLEKS                       R23 R23 K38 ["new"]
-      152 DUPTABLE                         R24 K42 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "Gen3d"}]
-      153 SETTABLEKS                       R12 R24 K39 ["stringResourceTable"]
-      155 SETTABLEKS                       R13 R24 K40 ["translationResourceTable"]
-      157 CALL                             R23 1 1
-      158 DUPCLOSURE                       R24 K43 [PROTO_4]
-      159 CAPTURE                          VAL R17
-      160 CAPTURE                          VAL R1
-      161 CAPTURE                          VAL R3
-      162 CAPTURE                          VAL R11
-      163 CAPTURE                          VAL R16
-      164 CAPTURE                          VAL R18
-      165 CAPTURE                          VAL R6
-      166 CAPTURE                          VAL R7
-      167 CAPTURE                          VAL R8
-      168 CAPTURE                          VAL R9
-      169 CAPTURE                          VAL R22
-      170 CAPTURE                          VAL R10
-      171 CAPTURE                          VAL R4
-      172 CAPTURE                          VAL R21
-      173 CAPTURE                          VAL R5
-      174 CAPTURE                          VAL R23
-      175 CAPTURE                          VAL R14
-      176 CAPTURE                          VAL R15
-      177 CAPTURE                          VAL R20
-      178 CAPTURE                          VAL R19
-      179 RETURN                           R24 1
+      138 GETIMPORT                        R22 K5 [require]
+      140 GETTABLEKS                       R23 R0 K37 ["Bin"]
+      142 GETTABLEKS                       R23 R23 K38 ["Common"]
+      144 GETTABLEKS                       R23 R23 K39 ["defineLuaFlags"]
+      146 CALL                             R22 1 1
+      147 GETTABLEKS                       R23 R6 K13 ["Localization"]
+      149 GETTABLEKS                       R23 R23 K40 ["new"]
+      151 DUPTABLE                         R24 K44 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "Gen3d"}]
+      152 SETTABLEKS                       R12 R24 K41 ["stringResourceTable"]
+      154 SETTABLEKS                       R13 R24 K42 ["translationResourceTable"]
+      156 CALL                             R23 1 1
+      157 GETTABLEKS                       R24 R5 K13 ["Localization"]
+      159 GETTABLEKS                       R24 R24 K40 ["new"]
+      161 DUPTABLE                         R25 K44 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "Gen3d"}]
+      162 SETTABLEKS                       R12 R25 K41 ["stringResourceTable"]
+      164 SETTABLEKS                       R13 R25 K42 ["translationResourceTable"]
+      166 CALL                             R24 1 1
+      167 DUPCLOSURE                       R25 K45 [PROTO_4]
+      168 CAPTURE                          VAL R17
+      169 CAPTURE                          VAL R1
+      170 CAPTURE                          VAL R3
+      171 CAPTURE                          VAL R11
+      172 CAPTURE                          VAL R16
+      173 CAPTURE                          VAL R18
+      174 CAPTURE                          VAL R6
+      175 CAPTURE                          VAL R7
+      176 CAPTURE                          VAL R8
+      177 CAPTURE                          VAL R9
+      178 CAPTURE                          VAL R23
+      179 CAPTURE                          VAL R10
+      180 CAPTURE                          VAL R4
+      181 CAPTURE                          VAL R22
+      182 CAPTURE                          VAL R5
+      183 CAPTURE                          VAL R24
+      184 CAPTURE                          VAL R14
+      185 CAPTURE                          VAL R15
+      186 CAPTURE                          VAL R21
+      187 CAPTURE                          VAL R20
+      188 RETURN                           R25 1

@@ -235,189 +235,191 @@ PROTO_12:
         8 GETIMPORT                        R1 K4 [assert]
        10 CALL                             R1 2 0
        11 GETIMPORT                        R1 K6 [game]
-       13 GETTABLEKS                       R1 R1 K7 ["CoreGui"]
-       15 LOADK                            R3 K8 ["PlaceAnnotations"]
-       16 NAMECALL                         R1 R1 K9 ["FindFirstChild"]
-       18 CALL                             R1 2 1
-       19 JUMPIFNOT                        R1 ; [+8]
-       20 NAMECALL                         R4 R0 K10 ["GetStringUniqueId"]
-       22 CALL                             R4 1 1
-       23 LOADB                            R5 1
-       24 NAMECALL                         R2 R1 K9 ["FindFirstChild"]
-       26 CALL                             R2 3 1
-       27 JUMPIFNOT                        R2 ; [+3]
-       28 LOADNIL                          R2
-       29 LOADNIL                          R3
-       30 RETURN                           R2 2
-       31 GETTABLEKS                       R3 R0 K11 ["ReplyCount"]
-       33 JUMPIFEQKN                       R3 K12 [0] ; [+2]
-       35 LOADB                            R2 0 +1
-       36 LOADB                            R2 1
-       37 GETIMPORT                        R3 K15 [Instance.new]
-       39 LOADK                            R4 K16 ["BillboardGui"]
-       40 CALL                             R3 1 1
-       41 NAMECALL                         R4 R0 K10 ["GetStringUniqueId"]
-       43 CALL                             R4 1 1
-       44 SETTABLEKS                       R4 R3 K17 ["Name"]
-       46 GETTABLEKS                       R4 R0 K0 ["Adornee"]
-       48 SETTABLEKS                       R4 R3 K0 ["Adornee"]
-       50 GETTABLEKS                       R4 R0 K1 ["AdorneeOffset"]
-       52 SETTABLEKS                       R4 R3 K18 ["StudsOffsetWorldSpace"]
-       54 LOADB                            R4 1
-       55 SETTABLEKS                       R4 R3 K19 ["AlwaysOnTop"]
-       57 JUMPIFNOT                        R2 ; [+8]
-       58 GETIMPORT                        R4 K21 [UDim2.new]
-       60 LOADN                            R5 2
-       61 GETUPVAL                         R6 0
-       62 LOADN                            R7 2
-       63 GETUPVAL                         R8 0
-       64 CALL                             R4 4 1
-       65 JUMP                             ; [+8]
-       66 GETIMPORT                        R4 K21 [UDim2.new]
-       68 LOADN                            R5 3
-       69 GETUPVAL                         R7 0
-       70 MULK                             R6 R7 K22 [1.5]
-       71 LOADN                            R7 2
-       72 GETUPVAL                         R8 0
-       73 CALL                             R4 4 1
-       74 SETTABLEKS                       R4 R3 K23 ["Size"]
-       76 GETIMPORT                        R4 K25 [Vector2.new]
-       78 LOADK                            R5 K26 [0.5]
-       79 LOADK                            R6 K26 [0.5]
-       80 CALL                             R4 2 1
-       81 SETTABLEKS                       R4 R3 K27 ["SizeOffset"]
-       83 LOADB                            R4 1
-       84 SETTABLEKS                       R4 R3 K28 ["Active"]
-       86 SETTABLEKS                       R1 R3 K29 ["Parent"]
-       88 LOADK                            R6 K30 ["IsDraft"]
-       89 NAMECALL                         R4 R0 K31 ["GetAttribute"]
-       91 CALL                             R4 2 1
-       92 JUMPIFNOT                        R4 ; [+20]
-       93 LOADK                            R4 K32 ["Draft"]
-       94 SETTABLEKS                       R4 R3 K17 ["Name"]
-       96 LOADB                            R4 1
-       97 SETTABLEKS                       R4 R3 K33 ["Enabled"]
-       99 LOADK                            R6 K30 ["IsDraft"]
-      100 LOADB                            R7 1
-      101 NAMECALL                         R4 R3 K34 ["SetAttribute"]
-      103 CALL                             R4 3 0
-      104 GETTABLEKS                       R4 R0 K35 ["RequestCompleted"]
-      106 NEWCLOSURE                       R6 P0
-      107 CAPTURE                          UPVAL U1
-      108 CAPTURE                          VAL R3
-      109 NAMECALL                         R4 R4 K36 ["Once"]
-      111 CALL                             R4 2 0
-      112 JUMP                             ; [+5]
-      113 GETUPVAL                         R4 2
-      114 GETTABLEKS                       R4 R4 K37 ["AnnotationsVisible"]
-      116 SETTABLEKS                       R4 R3 K33 ["Enabled"]
-      118 GETTABLEKS                       R4 R0 K38 ["Destroying"]
-      120 NEWCLOSURE                       R6 P1
-      121 CAPTURE                          VAL R3
-      122 NAMECALL                         R4 R4 K39 ["Connect"]
-      124 CALL                             R4 2 0
-      125 GETIMPORT                        R4 K15 [Instance.new]
-      127 LOADK                            R5 K40 ["ImageButton"]
-      128 MOVE                             R6 R3
-      129 CALL                             R4 2 1
-      130 LOADK                            R5 K41 ["Indicator"]
-      131 SETTABLEKS                       R5 R4 K17 ["Name"]
-      133 JUMPIFNOT                        R2 ; [+2]
-      134 LOADK                            R5 K42 ["rbxasset://textures/PlaceAnnotations/AnnotationSingle.png"]
-      135 JUMP                             ; [+1]
-      136 LOADK                            R5 K43 ["rbxasset://textures/PlaceAnnotations/AnnotationMulti.png"]
-      137 SETTABLEKS                       R5 R4 K44 ["Image"]
-      139 LOADN                            R5 0
-      140 SETTABLEKS                       R5 R4 K45 ["BorderSizePixel"]
-      142 LOADN                            R5 1
-      143 SETTABLEKS                       R5 R4 K46 ["BackgroundTransparency"]
-      145 GETIMPORT                        R5 K48 [UDim2.fromScale]
-      147 LOADN                            R6 1
-      148 LOADN                            R7 1
-      149 CALL                             R5 2 1
-      150 SETTABLEKS                       R5 R4 K23 ["Size"]
-      152 GETIMPORT                        R5 K25 [Vector2.new]
-      154 LOADN                            R6 0
-      155 LOADN                            R7 1
-      156 CALL                             R5 2 1
-      157 SETTABLEKS                       R5 R4 K49 ["AnchorPoint"]
-      159 GETIMPORT                        R5 K48 [UDim2.fromScale]
-      161 LOADN                            R6 0
-      162 LOADN                            R7 1
-      163 CALL                             R5 2 1
-      164 SETTABLEKS                       R5 R4 K50 ["Position"]
-      166 GETIMPORT                        R5 K15 [Instance.new]
-      168 LOADK                            R6 K51 ["UISizeConstraint"]
-      169 MOVE                             R7 R4
-      170 CALL                             R5 2 1
-      171 JUMPIFNOT                        R2 ; [+15]
-      172 GETIMPORT                        R6 K25 [Vector2.new]
-      174 GETUPVAL                         R7 3
-      175 GETUPVAL                         R8 3
-      176 CALL                             R6 2 1
-      177 SETTABLEKS                       R6 R5 K52 ["MaxSize"]
-      179 GETIMPORT                        R6 K25 [Vector2.new]
-      181 GETUPVAL                         R7 0
-      182 GETUPVAL                         R8 0
-      183 CALL                             R6 2 1
-      184 SETTABLEKS                       R6 R5 K53 ["MinSize"]
-      186 JUMP                             ; [+16]
-      187 GETIMPORT                        R6 K25 [Vector2.new]
-      189 GETUPVAL                         R8 3
-      190 MULK                             R7 R8 K22 [1.5]
+       13 LOADK                            R3 K7 ["CoreGui"]
+       14 NAMECALL                         R1 R1 K8 ["GetService"]
+       16 CALL                             R1 2 1
+       17 LOADK                            R3 K9 ["PlaceAnnotations"]
+       18 NAMECALL                         R1 R1 K10 ["FindFirstChild"]
+       20 CALL                             R1 2 1
+       21 JUMPIFNOT                        R1 ; [+8]
+       22 NAMECALL                         R4 R0 K11 ["GetStringUniqueId"]
+       24 CALL                             R4 1 1
+       25 LOADB                            R5 1
+       26 NAMECALL                         R2 R1 K10 ["FindFirstChild"]
+       28 CALL                             R2 3 1
+       29 JUMPIFNOT                        R2 ; [+3]
+       30 LOADNIL                          R2
+       31 LOADNIL                          R3
+       32 RETURN                           R2 2
+       33 GETTABLEKS                       R3 R0 K12 ["ReplyCount"]
+       35 JUMPIFEQKN                       R3 K13 [0] ; [+2]
+       37 LOADB                            R2 0 +1
+       38 LOADB                            R2 1
+       39 GETIMPORT                        R3 K16 [Instance.new]
+       41 LOADK                            R4 K17 ["BillboardGui"]
+       42 CALL                             R3 1 1
+       43 NAMECALL                         R4 R0 K11 ["GetStringUniqueId"]
+       45 CALL                             R4 1 1
+       46 SETTABLEKS                       R4 R3 K18 ["Name"]
+       48 GETTABLEKS                       R4 R0 K0 ["Adornee"]
+       50 SETTABLEKS                       R4 R3 K0 ["Adornee"]
+       52 GETTABLEKS                       R4 R0 K1 ["AdorneeOffset"]
+       54 SETTABLEKS                       R4 R3 K19 ["StudsOffsetWorldSpace"]
+       56 LOADB                            R4 1
+       57 SETTABLEKS                       R4 R3 K20 ["AlwaysOnTop"]
+       59 JUMPIFNOT                        R2 ; [+8]
+       60 GETIMPORT                        R4 K22 [UDim2.new]
+       62 LOADN                            R5 2
+       63 GETUPVAL                         R6 0
+       64 LOADN                            R7 2
+       65 GETUPVAL                         R8 0
+       66 CALL                             R4 4 1
+       67 JUMP                             ; [+8]
+       68 GETIMPORT                        R4 K22 [UDim2.new]
+       70 LOADN                            R5 3
+       71 GETUPVAL                         R7 0
+       72 MULK                             R6 R7 K23 [1.5]
+       73 LOADN                            R7 2
+       74 GETUPVAL                         R8 0
+       75 CALL                             R4 4 1
+       76 SETTABLEKS                       R4 R3 K24 ["Size"]
+       78 GETIMPORT                        R4 K26 [Vector2.new]
+       80 LOADK                            R5 K27 [0.5]
+       81 LOADK                            R6 K27 [0.5]
+       82 CALL                             R4 2 1
+       83 SETTABLEKS                       R4 R3 K28 ["SizeOffset"]
+       85 LOADB                            R4 1
+       86 SETTABLEKS                       R4 R3 K29 ["Active"]
+       88 SETTABLEKS                       R1 R3 K30 ["Parent"]
+       90 LOADK                            R6 K31 ["IsDraft"]
+       91 NAMECALL                         R4 R0 K32 ["GetAttribute"]
+       93 CALL                             R4 2 1
+       94 JUMPIFNOT                        R4 ; [+20]
+       95 LOADK                            R4 K33 ["Draft"]
+       96 SETTABLEKS                       R4 R3 K18 ["Name"]
+       98 LOADB                            R4 1
+       99 SETTABLEKS                       R4 R3 K34 ["Enabled"]
+      101 LOADK                            R6 K31 ["IsDraft"]
+      102 LOADB                            R7 1
+      103 NAMECALL                         R4 R3 K35 ["SetAttribute"]
+      105 CALL                             R4 3 0
+      106 GETTABLEKS                       R4 R0 K36 ["RequestCompleted"]
+      108 NEWCLOSURE                       R6 P0
+      109 CAPTURE                          UPVAL U1
+      110 CAPTURE                          VAL R3
+      111 NAMECALL                         R4 R4 K37 ["Once"]
+      113 CALL                             R4 2 0
+      114 JUMP                             ; [+5]
+      115 GETUPVAL                         R4 2
+      116 GETTABLEKS                       R4 R4 K38 ["AnnotationsVisible"]
+      118 SETTABLEKS                       R4 R3 K34 ["Enabled"]
+      120 GETTABLEKS                       R4 R0 K39 ["Destroying"]
+      122 NEWCLOSURE                       R6 P1
+      123 CAPTURE                          VAL R3
+      124 NAMECALL                         R4 R4 K40 ["Connect"]
+      126 CALL                             R4 2 0
+      127 GETIMPORT                        R4 K16 [Instance.new]
+      129 LOADK                            R5 K41 ["ImageButton"]
+      130 MOVE                             R6 R3
+      131 CALL                             R4 2 1
+      132 LOADK                            R5 K42 ["Indicator"]
+      133 SETTABLEKS                       R5 R4 K18 ["Name"]
+      135 JUMPIFNOT                        R2 ; [+2]
+      136 LOADK                            R5 K43 ["rbxasset://textures/PlaceAnnotations/AnnotationSingle.png"]
+      137 JUMP                             ; [+1]
+      138 LOADK                            R5 K44 ["rbxasset://textures/PlaceAnnotations/AnnotationMulti.png"]
+      139 SETTABLEKS                       R5 R4 K45 ["Image"]
+      141 LOADN                            R5 0
+      142 SETTABLEKS                       R5 R4 K46 ["BorderSizePixel"]
+      144 LOADN                            R5 1
+      145 SETTABLEKS                       R5 R4 K47 ["BackgroundTransparency"]
+      147 GETIMPORT                        R5 K49 [UDim2.fromScale]
+      149 LOADN                            R6 1
+      150 LOADN                            R7 1
+      151 CALL                             R5 2 1
+      152 SETTABLEKS                       R5 R4 K24 ["Size"]
+      154 GETIMPORT                        R5 K26 [Vector2.new]
+      156 LOADN                            R6 0
+      157 LOADN                            R7 1
+      158 CALL                             R5 2 1
+      159 SETTABLEKS                       R5 R4 K50 ["AnchorPoint"]
+      161 GETIMPORT                        R5 K49 [UDim2.fromScale]
+      163 LOADN                            R6 0
+      164 LOADN                            R7 1
+      165 CALL                             R5 2 1
+      166 SETTABLEKS                       R5 R4 K51 ["Position"]
+      168 GETIMPORT                        R5 K16 [Instance.new]
+      170 LOADK                            R6 K52 ["UISizeConstraint"]
+      171 MOVE                             R7 R4
+      172 CALL                             R5 2 1
+      173 JUMPIFNOT                        R2 ; [+15]
+      174 GETIMPORT                        R6 K26 [Vector2.new]
+      176 GETUPVAL                         R7 3
+      177 GETUPVAL                         R8 3
+      178 CALL                             R6 2 1
+      179 SETTABLEKS                       R6 R5 K53 ["MaxSize"]
+      181 GETIMPORT                        R6 K26 [Vector2.new]
+      183 GETUPVAL                         R7 0
+      184 GETUPVAL                         R8 0
+      185 CALL                             R6 2 1
+      186 SETTABLEKS                       R6 R5 K54 ["MinSize"]
+      188 JUMP                             ; [+16]
+      189 GETIMPORT                        R6 K26 [Vector2.new]
       191 GETUPVAL                         R8 3
-      192 CALL                             R6 2 1
-      193 SETTABLEKS                       R6 R5 K52 ["MaxSize"]
-      195 GETIMPORT                        R6 K25 [Vector2.new]
-      197 GETUPVAL                         R8 0
-      198 MULK                             R7 R8 K22 [1.5]
+      192 MULK                             R7 R8 K23 [1.5]
+      193 GETUPVAL                         R8 3
+      194 CALL                             R6 2 1
+      195 SETTABLEKS                       R6 R5 K53 ["MaxSize"]
+      197 GETIMPORT                        R6 K26 [Vector2.new]
       199 GETUPVAL                         R8 0
-      200 CALL                             R6 2 1
-      201 SETTABLEKS                       R6 R5 K53 ["MinSize"]
-      203 GETIMPORT                        R6 K15 [Instance.new]
-      205 LOADK                            R7 K54 ["ImageLabel"]
-      206 MOVE                             R8 R4
-      207 CALL                             R6 2 1
-      208 LOADK                            R7 K55 ["Highlight"]
-      209 SETTABLEKS                       R7 R6 K17 ["Name"]
-      211 JUMPIFNOT                        R2 ; [+2]
-      212 LOADK                            R7 K56 ["rbxasset://textures/PlaceAnnotations/AnnotationSingleHighlight.png"]
-      213 JUMP                             ; [+1]
-      214 LOADK                            R7 K57 ["rbxasset://textures/PlaceAnnotations/AnnotationMultiHighlight.png"]
-      215 SETTABLEKS                       R7 R6 K44 ["Image"]
-      217 LOADN                            R7 0
-      218 SETTABLEKS                       R7 R6 K45 ["BorderSizePixel"]
-      220 LOADN                            R7 1
-      221 SETTABLEKS                       R7 R6 K46 ["BackgroundTransparency"]
-      223 GETIMPORT                        R7 K48 [UDim2.fromScale]
-      225 LOADN                            R8 1
-      226 LOADN                            R9 1
-      227 CALL                             R7 2 1
-      228 SETTABLEKS                       R7 R6 K23 ["Size"]
-      230 GETIMPORT                        R7 K60 [Color3.fromHex]
-      232 LOADK                            R8 K61 ["#2BB1FF"]
-      233 CALL                             R7 1 1
-      234 SETTABLEKS                       R7 R6 K62 ["ImageColor3"]
-      236 LOADB                            R7 0
-      237 SETTABLEKS                       R7 R6 K63 ["Visible"]
-      239 GETUPVAL                         R7 4
-      240 MOVE                             R8 R0
-      241 CALL                             R7 1 1
-      242 SETTABLEKS                       R4 R7 K29 ["Parent"]
-      244 GETTABLEKS                       R8 R0 K11 ["ReplyCount"]
-      246 LOADN                            R9 0
-      247 JUMPIFNOTLT                      R9 R8 ; [+6]
-      249 GETUPVAL                         R8 5
-      250 MOVE                             R9 R0
-      251 CALL                             R8 1 1
-      252 SETTABLEKS                       R4 R8 K29 ["Parent"]
-      254 GETUPVAL                         R8 6
-      255 MOVE                             R9 R0
-      256 MOVE                             R10 R4
-      257 CALL                             R8 2 0
-      258 MOVE                             R8 R4
-      259 MOVE                             R9 R6
-      260 RETURN                           R8 2
+      200 MULK                             R7 R8 K23 [1.5]
+      201 GETUPVAL                         R8 0
+      202 CALL                             R6 2 1
+      203 SETTABLEKS                       R6 R5 K54 ["MinSize"]
+      205 GETIMPORT                        R6 K16 [Instance.new]
+      207 LOADK                            R7 K55 ["ImageLabel"]
+      208 MOVE                             R8 R4
+      209 CALL                             R6 2 1
+      210 LOADK                            R7 K56 ["Highlight"]
+      211 SETTABLEKS                       R7 R6 K18 ["Name"]
+      213 JUMPIFNOT                        R2 ; [+2]
+      214 LOADK                            R7 K57 ["rbxasset://textures/PlaceAnnotations/AnnotationSingleHighlight.png"]
+      215 JUMP                             ; [+1]
+      216 LOADK                            R7 K58 ["rbxasset://textures/PlaceAnnotations/AnnotationMultiHighlight.png"]
+      217 SETTABLEKS                       R7 R6 K45 ["Image"]
+      219 LOADN                            R7 0
+      220 SETTABLEKS                       R7 R6 K46 ["BorderSizePixel"]
+      222 LOADN                            R7 1
+      223 SETTABLEKS                       R7 R6 K47 ["BackgroundTransparency"]
+      225 GETIMPORT                        R7 K49 [UDim2.fromScale]
+      227 LOADN                            R8 1
+      228 LOADN                            R9 1
+      229 CALL                             R7 2 1
+      230 SETTABLEKS                       R7 R6 K24 ["Size"]
+      232 GETIMPORT                        R7 K61 [Color3.fromHex]
+      234 LOADK                            R8 K62 ["#2BB1FF"]
+      235 CALL                             R7 1 1
+      236 SETTABLEKS                       R7 R6 K63 ["ImageColor3"]
+      238 LOADB                            R7 0
+      239 SETTABLEKS                       R7 R6 K64 ["Visible"]
+      241 GETUPVAL                         R7 4
+      242 MOVE                             R8 R0
+      243 CALL                             R7 1 1
+      244 SETTABLEKS                       R4 R7 K30 ["Parent"]
+      246 GETTABLEKS                       R8 R0 K12 ["ReplyCount"]
+      248 LOADN                            R9 0
+      249 JUMPIFNOTLT                      R9 R8 ; [+6]
+      251 GETUPVAL                         R8 5
+      252 MOVE                             R9 R0
+      253 CALL                             R8 1 1
+      254 SETTABLEKS                       R4 R8 K30 ["Parent"]
+      256 GETUPVAL                         R8 6
+      257 MOVE                             R9 R0
+      258 MOVE                             R10 R4
+      259 CALL                             R8 2 0
+      260 MOVE                             R8 R4
+      261 MOVE                             R9 R6
+      262 RETURN                           R8 2
 
 PROTO_13:
         0 GETTABLEKS                       R2 R0 K0 ["ReplyCount"]

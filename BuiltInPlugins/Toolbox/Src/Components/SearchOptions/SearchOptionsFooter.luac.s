@@ -143,80 +143,76 @@ PROTO_4:
       160 GETTABLEKS                       R16 R16 K15 ["createElement"]
       162 LOADK                            R17 K53 ["TextLabel"]
       163 DUPTABLE                         R18 K59 [{["Size"], ["BackgroundTransparency"] = 1, ["Font"], ["TextSize"], ["Text"], ["TextColor3"]}]
-      164 GETIMPORT                        R19 K25 [UDim2.new]
+      164 GETIMPORT                        R19 K61 [UDim2.fromScale]
       166 LOADN                            R20 1
-      167 LOADN                            R21 0
-      168 LOADN                            R22 1
-      169 LOADN                            R23 0
-      170 CALL                             R19 4 1
-      171 SETTABLEKS                       R19 R18 K20 ["Size"]
-      173 GETUPVAL                         R19 2
-      174 GETTABLEKS                       R19 R19 K60 ["FONT"]
-      176 SETTABLEKS                       R19 R18 K55 ["Font"]
-      178 GETUPVAL                         R19 2
-      179 GETTABLEKS                       R19 R19 K61 ["FONT_SIZE_MEDIUM"]
-      181 SETTABLEKS                       R19 R18 K56 ["TextSize"]
-      183 SETTABLEKS                       R3 R18 K57 ["Text"]
-      185 GETTABLEKS                       R19 R6 K62 ["textColor"]
-      187 SETTABLEKS                       R19 R18 K58 ["TextColor3"]
-      189 CALL                             R16 2 1
-      190 SETTABLEKS                       R16 R15 K53 ["TextLabel"]
-      192 CALL                             R12 3 1
-      193 SETTABLEKS                       R12 R11 K28 ["CancelButton"]
-      195 GETUPVAL                         R12 1
-      196 GETTABLEKS                       R12 R12 K15 ["createElement"]
-      198 GETUPVAL                         R13 3
-      199 NEWTABLE                         R14 8 0
-      201 LOADN                            R15 2
-      202 SETTABLEKS                       R15 R14 K19 ["LayoutOrder"]
-      204 GETIMPORT                        R15 K25 [UDim2.new]
-      206 LOADN                            R16 0
-      207 LOADN                            R18 55
-      208 FASTCALL2                        MATH_MAX R18 R4 ; [+4]
-      210 MOVE                             R19 R4
-      211 GETIMPORT                        R17 K46 [math.max]
-      213 CALL                             R17 2 1
-      214 LOADN                            R18 1
-      215 LOADN                            R19 0
-      216 CALL                             R15 4 1
-      217 SETTABLEKS                       R15 R14 K20 ["Size"]
-      219 GETTABLEKS                       R15 R7 K47 ["backgroundColor"]
-      221 SETTABLEKS                       R15 R14 K48 ["BackgroundColor3"]
-      223 GETTABLEKS                       R15 R7 K49 ["borderColor"]
-      225 SETTABLEKS                       R15 R14 K50 ["BorderColor3"]
-      227 GETUPVAL                         R15 1
-      228 GETTABLEKS                       R15 R15 K51 ["Event"]
-      230 GETTABLEKS                       R15 R15 K52 ["Activated"]
-      232 NEWCLOSURE                       R16 P1
-      233 CAPTURE                          VAL R0
-      234 SETTABLE                         R16 R14 R15
-      235 DUPTABLE                         R15 K54 [{"TextLabel"}]
-      236 GETUPVAL                         R16 1
-      237 GETTABLEKS                       R16 R16 K15 ["createElement"]
-      239 LOADK                            R17 K53 ["TextLabel"]
-      240 DUPTABLE                         R18 K59 [{["Size"], ["BackgroundTransparency"] = 1, ["Font"], ["TextSize"], ["Text"], ["TextColor3"]}]
-      241 GETIMPORT                        R19 K25 [UDim2.new]
-      243 LOADN                            R20 1
-      244 LOADN                            R21 0
-      245 LOADN                            R22 1
-      246 LOADN                            R23 0
-      247 CALL                             R19 4 1
-      248 SETTABLEKS                       R19 R18 K20 ["Size"]
-      250 GETUPVAL                         R19 2
-      251 GETTABLEKS                       R19 R19 K60 ["FONT"]
-      253 SETTABLEKS                       R19 R18 K55 ["Font"]
-      255 GETUPVAL                         R19 2
-      256 GETTABLEKS                       R19 R19 K61 ["FONT_SIZE_MEDIUM"]
-      258 SETTABLEKS                       R19 R18 K56 ["TextSize"]
-      260 SETTABLEKS                       R2 R18 K57 ["Text"]
-      262 GETTABLEKS                       R19 R7 K62 ["textColor"]
-      264 SETTABLEKS                       R19 R18 K58 ["TextColor3"]
-      266 CALL                             R16 2 1
-      267 SETTABLEKS                       R16 R15 K53 ["TextLabel"]
-      269 CALL                             R12 3 1
-      270 SETTABLEKS                       R12 R11 K29 ["ApplyButton"]
-      272 CALL                             R8 3 -1
-      273 RETURN                           R8 -1
+      167 LOADN                            R21 1
+      168 CALL                             R19 2 1
+      169 SETTABLEKS                       R19 R18 K20 ["Size"]
+      171 GETUPVAL                         R19 2
+      172 GETTABLEKS                       R19 R19 K62 ["FONT"]
+      174 SETTABLEKS                       R19 R18 K55 ["Font"]
+      176 GETUPVAL                         R19 2
+      177 GETTABLEKS                       R19 R19 K63 ["FONT_SIZE_MEDIUM"]
+      179 SETTABLEKS                       R19 R18 K56 ["TextSize"]
+      181 SETTABLEKS                       R3 R18 K57 ["Text"]
+      183 GETTABLEKS                       R19 R6 K64 ["textColor"]
+      185 SETTABLEKS                       R19 R18 K58 ["TextColor3"]
+      187 CALL                             R16 2 1
+      188 SETTABLEKS                       R16 R15 K53 ["TextLabel"]
+      190 CALL                             R12 3 1
+      191 SETTABLEKS                       R12 R11 K28 ["CancelButton"]
+      193 GETUPVAL                         R12 1
+      194 GETTABLEKS                       R12 R12 K15 ["createElement"]
+      196 GETUPVAL                         R13 3
+      197 NEWTABLE                         R14 8 0
+      199 LOADN                            R15 2
+      200 SETTABLEKS                       R15 R14 K19 ["LayoutOrder"]
+      202 GETIMPORT                        R15 K25 [UDim2.new]
+      204 LOADN                            R16 0
+      205 LOADN                            R18 55
+      206 FASTCALL2                        MATH_MAX R18 R4 ; [+4]
+      208 MOVE                             R19 R4
+      209 GETIMPORT                        R17 K46 [math.max]
+      211 CALL                             R17 2 1
+      212 LOADN                            R18 1
+      213 LOADN                            R19 0
+      214 CALL                             R15 4 1
+      215 SETTABLEKS                       R15 R14 K20 ["Size"]
+      217 GETTABLEKS                       R15 R7 K47 ["backgroundColor"]
+      219 SETTABLEKS                       R15 R14 K48 ["BackgroundColor3"]
+      221 GETTABLEKS                       R15 R7 K49 ["borderColor"]
+      223 SETTABLEKS                       R15 R14 K50 ["BorderColor3"]
+      225 GETUPVAL                         R15 1
+      226 GETTABLEKS                       R15 R15 K51 ["Event"]
+      228 GETTABLEKS                       R15 R15 K52 ["Activated"]
+      230 NEWCLOSURE                       R16 P1
+      231 CAPTURE                          VAL R0
+      232 SETTABLE                         R16 R14 R15
+      233 DUPTABLE                         R15 K54 [{"TextLabel"}]
+      234 GETUPVAL                         R16 1
+      235 GETTABLEKS                       R16 R16 K15 ["createElement"]
+      237 LOADK                            R17 K53 ["TextLabel"]
+      238 DUPTABLE                         R18 K59 [{["Size"], ["BackgroundTransparency"] = 1, ["Font"], ["TextSize"], ["Text"], ["TextColor3"]}]
+      239 GETIMPORT                        R19 K61 [UDim2.fromScale]
+      241 LOADN                            R20 1
+      242 LOADN                            R21 1
+      243 CALL                             R19 2 1
+      244 SETTABLEKS                       R19 R18 K20 ["Size"]
+      246 GETUPVAL                         R19 2
+      247 GETTABLEKS                       R19 R19 K62 ["FONT"]
+      249 SETTABLEKS                       R19 R18 K55 ["Font"]
+      251 GETUPVAL                         R19 2
+      252 GETTABLEKS                       R19 R19 K63 ["FONT_SIZE_MEDIUM"]
+      254 SETTABLEKS                       R19 R18 K56 ["TextSize"]
+      256 SETTABLEKS                       R2 R18 K57 ["Text"]
+      258 GETTABLEKS                       R19 R7 K64 ["textColor"]
+      260 SETTABLEKS                       R19 R18 K58 ["TextColor3"]
+      262 CALL                             R16 2 1
+      263 SETTABLEKS                       R16 R15 K53 ["TextLabel"]
+      265 CALL                             R12 3 1
+      266 SETTABLEKS                       R12 R11 K29 ["ApplyButton"]
+      268 CALL                             R8 3 -1
+      269 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

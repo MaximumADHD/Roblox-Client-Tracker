@@ -150,7 +150,7 @@ PROTO_4:
         6 FASTPCALL                        pcall 1 ; [+2]
         7 GETIMPORT                        R0 K2 [pcall]
         9 CALL                             R0 1 2
-       10 JUMPIF                           R0 ; [+13]
+       10 JUMPIF                           R0 ; [+18]
        11 GETUPVAL                         R2 0
        12 LOADB                            R3 0
        13 SETTABLEKS                       R3 R2 K0 ["current"]
@@ -160,53 +160,67 @@ PROTO_4:
        19 NAMECALL                         R3 R3 K6 ["format"]
        21 CALL                             R3 2 1
        22 CALL                             R2 1 0
-       23 RETURN                           R0 0
-       24 JUMPIFEQKNIL                     R1 ; [+3]
-       26 JUMPIFNOTEQKS                    R1 K7 [""] ; [+6]
-       28 GETUPVAL                         R2 0
-       29 LOADB                            R3 0
-       30 SETTABLEKS                       R3 R2 K0 ["current"]
-       32 RETURN                           R0 0
-       33 GETIMPORT                        R3 K11 [string.match]
-       35 MOVE                             R4 R1
-       36 LOADK                            R5 K12 ["([^/\\]+)%.[^%./\\]+$"]
-       37 CALL                             R3 2 1
-       38 ORK                              R2 R3 K8 ["AnimatedImage"]
-       39 NEWCLOSURE                       R4 P1
-       40 CAPTURE                          UPVAL U1
-       41 CAPTURE                          VAL R1
-       42 CAPTURE                          VAL R2
-       43 CAPTURE                          UPVAL U2
-       44 FASTPCALL                        pcall 1 ; [+2]
-       45 GETIMPORT                        R3 K2 [pcall]
-       47 CALL                             R3 1 2
-       48 GETUPVAL                         R5 0
-       49 LOADB                            R6 0
-       50 SETTABLEKS                       R6 R5 K0 ["current"]
-       52 JUMPIF                           R3 ; [+9]
-       53 GETIMPORT                        R5 K4 [warn]
-       55 LOADK                            R6 K13 ["Couldn't upload animated image file: %*"]
-       56 MOVE                             R8 R4
-       57 NAMECALL                         R6 R6 K6 ["format"]
-       59 CALL                             R6 2 1
-       60 CALL                             R5 1 0
-       61 RETURN                           R0 0
-       62 GETTABLEKS                       R5 R4 K14 ["type"]
-       64 JUMPIFNOTEQKS                    R5 K15 ["error"] ; [+11]
-       66 GETIMPORT                        R5 K4 [warn]
-       68 LOADK                            R6 K16 ["Problem uploading: %*"]
-       69 GETTABLEKS                       R8 R4 K17 ["problem"]
-       71 NAMECALL                         R6 R6 K6 ["format"]
-       73 CALL                             R6 2 1
-       74 CALL                             R5 1 0
-       75 RETURN                           R0 0
-       76 GETUPVAL                         R5 3
-       77 GETTABLEKS                       R6 R4 K18 ["assetId"]
-       79 CALL                             R5 1 0
-       80 GETUPVAL                         R5 4
-       81 GETTABLEKS                       R5 R5 K19 ["onClose"]
-       83 CALL                             R5 0 0
-       84 RETURN                           R0 0
+       23 GETUPVAL                         R2 2
+       24 GETTABLEKS                       R2 R2 K7 ["showProblem"]
+       26 DUPTABLE                         R3 K10 [{["type"] = "openFailed"}]
+       27 CALL                             R2 1 0
+       28 RETURN                           R0 0
+       29 JUMPIFEQKNIL                     R1 ; [+3]
+       31 JUMPIFNOTEQKS                    R1 K11 [""] ; [+6]
+       33 GETUPVAL                         R2 0
+       34 LOADB                            R3 0
+       35 SETTABLEKS                       R3 R2 K0 ["current"]
+       37 RETURN                           R0 0
+       38 GETIMPORT                        R3 K15 [string.match]
+       40 MOVE                             R4 R1
+       41 LOADK                            R5 K16 ["([^/\\]+)%.[^%./\\]+$"]
+       42 CALL                             R3 2 1
+       43 ORK                              R2 R3 K12 ["AnimatedImage"]
+       44 NEWCLOSURE                       R4 P1
+       45 CAPTURE                          UPVAL U1
+       46 CAPTURE                          VAL R1
+       47 CAPTURE                          VAL R2
+       48 CAPTURE                          UPVAL U3
+       49 FASTPCALL                        pcall 1 ; [+2]
+       50 GETIMPORT                        R3 K2 [pcall]
+       52 CALL                             R3 1 2
+       53 GETUPVAL                         R5 0
+       54 LOADB                            R6 0
+       55 SETTABLEKS                       R6 R5 K0 ["current"]
+       57 JUMPIF                           R3 ; [+14]
+       58 GETIMPORT                        R5 K4 [warn]
+       60 LOADK                            R6 K17 ["Couldn't upload animated image file: %*"]
+       61 MOVE                             R8 R4
+       62 NAMECALL                         R6 R6 K6 ["format"]
+       64 CALL                             R6 2 1
+       65 CALL                             R5 1 0
+       66 GETUPVAL                         R5 2
+       67 GETTABLEKS                       R5 R5 K7 ["showProblem"]
+       69 DUPTABLE                         R6 K19 [{["type"] = "uploadFailed"}]
+       70 CALL                             R5 1 0
+       71 RETURN                           R0 0
+       72 GETTABLEKS                       R5 R4 K8 ["type"]
+       74 JUMPIFNOTEQKS                    R5 K20 ["error"] ; [+20]
+       76 GETIMPORT                        R5 K4 [warn]
+       78 LOADK                            R6 K21 ["Problem uploading: %*"]
+       79 GETTABLEKS                       R8 R4 K22 ["problem"]
+       81 NAMECALL                         R6 R6 K6 ["format"]
+       83 CALL                             R6 2 1
+       84 CALL                             R5 1 0
+       85 GETUPVAL                         R5 2
+       86 GETTABLEKS                       R5 R5 K7 ["showProblem"]
+       88 DUPTABLE                         R6 K23 [{["type"] = "uploadFailed", ["problem"]}]
+       89 GETTABLEKS                       R7 R4 K22 ["problem"]
+       91 SETTABLEKS                       R7 R6 K22 ["problem"]
+       93 CALL                             R5 1 0
+       94 RETURN                           R0 0
+       95 GETUPVAL                         R5 4
+       96 GETTABLEKS                       R6 R4 K24 ["assetId"]
+       98 CALL                             R5 1 0
+       99 GETUPVAL                         R5 2
+      100 GETTABLEKS                       R5 R5 K25 ["onClose"]
+      102 CALL                             R5 0 0
+      103 RETURN                           R0 0
 
 PROTO_5:
         0 GETUPVAL                         R0 0
@@ -240,23 +254,44 @@ PROTO_7:
         7 FASTPCALL                        pcall 1 ; [+2]
         8 GETIMPORT                        R0 K2 [pcall]
        10 CALL                             R0 1 2
-       11 JUMPIF                           R0 ; [+5]
+       11 JUMPIF                           R0 ; [+18]
        12 GETUPVAL                         R2 0
        13 LOADB                            R3 0
        14 SETTABLEKS                       R3 R2 K0 ["current"]
-       16 RETURN                           R0 0
-       17 GETUPVAL                         R2 3
-       18 MOVE                             R3 R1
-       19 CALL                             R2 1 1
-       20 GETUPVAL                         R3 0
-       21 LOADB                            R4 0
-       22 SETTABLEKS                       R4 R3 K0 ["current"]
-       24 JUMPIFEQKNIL                     R2 ; [+6]
-       26 GETUPVAL                         R3 4
-       27 GETTABLEKS                       R3 R3 K3 ["setScreen"]
-       29 MOVE                             R4 R2
-       30 CALL                             R3 1 0
-       31 RETURN                           R0 0
+       16 GETIMPORT                        R2 K4 [warn]
+       18 LOADK                            R3 K5 ["Couldn't import images: %*"]
+       19 MOVE                             R5 R1
+       20 NAMECALL                         R3 R3 K6 ["format"]
+       22 CALL                             R3 2 1
+       23 CALL                             R2 1 0
+       24 GETUPVAL                         R2 3
+       25 GETTABLEKS                       R2 R2 K7 ["showProblem"]
+       27 DUPTABLE                         R3 K10 [{["type"] = "openFailed"}]
+       28 CALL                             R2 1 0
+       29 RETURN                           R0 0
+       30 LENGTH                           R2 R1
+       31 JUMPIFNOTEQKN                    R2 K11 [0] ; [+6]
+       33 GETUPVAL                         R2 0
+       34 LOADB                            R3 0
+       35 SETTABLEKS                       R3 R2 K0 ["current"]
+       37 RETURN                           R0 0
+       38 GETUPVAL                         R2 4
+       39 MOVE                             R3 R1
+       40 CALL                             R2 1 1
+       41 GETUPVAL                         R3 0
+       42 LOADB                            R4 0
+       43 SETTABLEKS                       R4 R3 K0 ["current"]
+       45 JUMPIFNOTEQKNIL                  R2 ; [+7]
+       47 GETUPVAL                         R3 3
+       48 GETTABLEKS                       R3 R3 K7 ["showProblem"]
+       50 DUPTABLE                         R4 K13 [{["type"] = "noImages"}]
+       51 CALL                             R3 1 0
+       52 RETURN                           R0 0
+       53 GETUPVAL                         R3 3
+       54 GETTABLEKS                       R3 R3 K14 ["setScreen"]
+       56 MOVE                             R4 R2
+       57 CALL                             R3 1 0
+       58 RETURN                           R0 0
 
 PROTO_8:
         0 GETUPVAL                         R0 0
@@ -302,9 +337,9 @@ PROTO_9:
        37 NEWCLOSURE                       R6 P0
        38 CAPTURE                          VAL R4
        39 CAPTURE                          VAL R3
-       40 CAPTURE                          UPVAL U5
-       41 CAPTURE                          UPVAL U6
-       42 CAPTURE                          VAL R0
+       40 CAPTURE                          VAL R0
+       41 CAPTURE                          UPVAL U5
+       42 CAPTURE                          UPVAL U6
        43 CALL                             R5 1 1
        44 GETUPVAL                         R6 4
        45 GETTABLEKS                       R6 R6 K9 ["useEventCallback"]
@@ -312,8 +347,8 @@ PROTO_9:
        48 CAPTURE                          VAL R4
        49 CAPTURE                          VAL R3
        50 CAPTURE                          UPVAL U7
-       51 CAPTURE                          UPVAL U8
-       52 CAPTURE                          VAL R0
+       51 CAPTURE                          VAL R0
+       52 CAPTURE                          UPVAL U8
        53 CALL                             R6 1 1
        54 GETUPVAL                         R7 4
        55 GETTABLEKS                       R7 R7 K10 ["createNextOrder"]

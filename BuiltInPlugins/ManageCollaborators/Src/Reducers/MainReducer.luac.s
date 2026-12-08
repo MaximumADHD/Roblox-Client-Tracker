@@ -122,11 +122,6 @@ MAIN:
       207 JUMP                             ; [+1]
       208 LOADNIL                          R19
       209 SETTABLEKS                       R19 R18 K22 ["EarlyTesters"]
-      211 GETTABLEKS                       R20 R2 K33 ["fflagAddPlayTesterPermission"]
-      213 JUMPIFNOT                        R20 ; [+2]
-      214 MOVE                             R19 R15
-      215 JUMP                             ; [+1]
-      216 LOADNIL                          R19
-      217 SETTABLEKS                       R19 R18 K23 ["PendingPlayTesters"]
-      219 CALL                             R17 1 1
-      220 RETURN                           R17 1
+      211 SETTABLEKS                       R15 R18 K23 ["PendingPlayTesters"]
+      213 CALL                             R17 1 1
+      214 RETURN                           R17 1

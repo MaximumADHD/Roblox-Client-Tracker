@@ -224,123 +224,117 @@ PROTO_11:
       129 MOVE                             R14 R16
       130 GETTABLEKS                       R15 R0 K0 ["props"]
       132 GETTABLEKS                       R15 R15 K8 ["RootInstance"]
-      134 JUMPIFNOT                        R15 ; [+171]
+      134 JUMPIFNOT                        R15 ; [+165]
       135 GETUPVAL                         R15 3
       136 GETTABLEKS                       R15 R15 K34 ["createElement"]
       138 LOADK                            R16 K42 ["Frame"]
       139 DUPTABLE                         R17 K50 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["AnchorPoint"], ["LayoutOrder"] = 2}]
       140 GETTABLEKS                       R18 R2 K43 ["Position"]
       142 SETTABLEKS                       R18 R17 K43 ["Position"]
-      144 GETIMPORT                        R18 K52 [UDim2.new]
-      146 LOADN                            R19 0
-      147 MOVE                             R20 R13
-      148 LOADN                            R21 0
-      149 LOADN                            R22 18
-      150 CALL                             R18 4 1
-      151 SETTABLEKS                       R18 R17 K44 ["Size"]
-      153 GETIMPORT                        R18 K17 [Vector2.new]
-      155 LOADN                            R19 0
-      156 LOADK                            R20 K53 [0.5]
-      157 CALL                             R18 2 1
-      158 SETTABLEKS                       R18 R17 K47 ["AnchorPoint"]
-      160 DUPTABLE                         R18 K56 [{"FaceControlsEditorButton", "FaceControlsEditorWindow"}]
-      161 GETTABLEKS                       R19 R2 K8 ["RootInstance"]
-      163 JUMPIFNOT                        R19 ; [+90]
-      164 MOVE                             R19 R8
-      165 JUMPIFNOT                        R19 ; [+88]
-      166 GETUPVAL                         R19 3
-      167 GETTABLEKS                       R19 R19 K34 ["createElement"]
-      169 GETUPVAL                         R20 5
-      170 DUPTABLE                         R21 K59 [{"Style", "Size", "OnClick"}]
-      171 GETTABLEKS                       R23 R6 K60 ["showFaceControlsEditorPanel"]
-      173 JUMPIFNOT                        R23 ; [+3]
-      174 GETTABLEKS                       R22 R5 K61 ["FaceControlsEditorActive"]
-      176 JUMPIF                           R22 ; [+2]
-      177 GETTABLEKS                       R22 R5 K62 ["FaceControlsEditorDefault"]
-      179 SETTABLEKS                       R22 R21 K57 ["Style"]
-      181 GETIMPORT                        R22 K52 [UDim2.new]
-      183 LOADN                            R23 1
-      184 LOADN                            R24 0
-      185 LOADN                            R25 1
-      186 LOADN                            R26 0
-      187 CALL                             R22 4 1
-      188 SETTABLEKS                       R22 R21 K44 ["Size"]
-      190 SETTABLEKS                       R7 R21 K58 ["OnClick"]
-      192 DUPTABLE                         R22 K64 [{"Label"}]
-      193 GETUPVAL                         R23 3
-      194 GETTABLEKS                       R23 R23 K34 ["createElement"]
-      196 LOADK                            R24 K65 ["TextLabel"]
-      197 DUPTABLE                         R25 K71 [{["BackgroundTransparency"] = 1, ["Size"], ["TextYAlignment"], ["TextSize"], ["Text"], ["Font"], ["TextColor3"]}]
-      198 GETIMPORT                        R26 K52 [UDim2.new]
-      200 LOADN                            R27 1
-      201 LOADN                            R28 0
-      202 LOADN                            R29 1
-      203 LOADN                            R30 0
-      204 CALL                             R26 4 1
-      205 SETTABLEKS                       R26 R25 K44 ["Size"]
-      207 GETIMPORT                        R26 K74 [Enum.TextYAlignment.Center]
-      209 SETTABLEKS                       R26 R25 K66 ["TextYAlignment"]
-      211 GETTABLEKS                       R26 R3 K12 ["ikTheme"]
-      213 GETTABLEKS                       R26 R26 K13 ["textSize"]
-      215 SETTABLEKS                       R26 R25 K67 ["TextSize"]
-      217 LOADK                            R28 K9 ["Title"]
-      218 LOADK                            R29 K10 ["FACE"]
-      219 NAMECALL                         R26 R1 K11 ["getText"]
-      221 CALL                             R26 3 1
-      222 SETTABLEKS                       R26 R25 K68 ["Text"]
-      224 GETTABLEKS                       R26 R3 K14 ["font"]
-      226 SETTABLEKS                       R26 R25 K69 ["Font"]
-      228 GETTABLEKS                       R26 R3 K12 ["ikTheme"]
-      230 GETTABLEKS                       R26 R26 K75 ["textColor"]
-      232 SETTABLEKS                       R26 R25 K70 ["TextColor3"]
-      234 DUPTABLE                         R26 K77 [{"TeachingCallout"}]
-      235 GETUPVAL                         R27 3
-      236 GETTABLEKS                       R27 R27 K34 ["createElement"]
-      238 GETUPVAL                         R28 6
-      239 DUPTABLE                         R29 K82 [{["Offset"], ["DefinitionId"] = "FaceControlsEditorCallout", ["LocationId"] = "FaceControlsEditorButton"}]
-      240 GETIMPORT                        R30 K17 [Vector2.new]
-      242 LOADN                            R31 0
-      243 LOADN                            R32 6
-      244 CALL                             R30 2 1
-      245 SETTABLEKS                       R30 R29 K78 ["Offset"]
-      247 CALL                             R27 2 1
-      248 SETTABLEKS                       R27 R26 K76 ["TeachingCallout"]
-      250 CALL                             R23 3 1
-      251 SETTABLEKS                       R23 R22 K63 ["Label"]
-      253 CALL                             R19 3 1
-      254 SETTABLEKS                       R19 R18 K54 ["FaceControlsEditorButton"]
-      256 GETUPVAL                         R20 2
-      257 CALL                             R20 0 1
-      258 JUMPIFNOT                        R20 ; [+2]
-      259 MOVE                             R19 R14
-      260 JUMP                             ; [+42]
-      261 GETTABLEKS                       R19 R2 K33 ["ShowFaceControlsEditorPanel"]
-      263 JUMPIFNOT                        R19 ; [+39]
-      264 GETTABLEKS                       R19 R6 K60 ["showFaceControlsEditorPanel"]
-      266 JUMPIFNOT                        R19 ; [+36]
-      267 GETUPVAL                         R19 3
-      268 GETTABLEKS                       R19 R19 K34 ["createElement"]
-      270 GETUPVAL                         R20 7
-      271 DUPTABLE                         R21 K89 [{"RootInstance", "FaceControlsEditorEnabled", "ShowFaceControlsEditorPanel", "SelectedTrack", "SetSelectedTracks", "ToggleFaceControlsEditorEnabled", "SetShowFaceControlsEditorPanel", "SetFaceControlsEditorEnabled"}]
-      272 GETTABLEKS                       R22 R2 K8 ["RootInstance"]
-      274 SETTABLEKS                       R22 R21 K8 ["RootInstance"]
-      276 GETTABLEKS                       R22 R2 K83 ["FaceControlsEditorEnabled"]
-      278 SETTABLEKS                       R22 R21 K83 ["FaceControlsEditorEnabled"]
-      280 GETTABLEKS                       R22 R2 K33 ["ShowFaceControlsEditorPanel"]
-      282 SETTABLEKS                       R22 R21 K33 ["ShowFaceControlsEditorPanel"]
-      284 SETTABLEKS                       R4 R21 K84 ["SelectedTrack"]
-      286 GETTABLEKS                       R22 R2 K85 ["SetSelectedTracks"]
-      288 SETTABLEKS                       R22 R21 K85 ["SetSelectedTracks"]
-      290 GETTABLEKS                       R22 R0 K90 ["toggleFaceControlsEditorEnabledHandler"]
-      292 SETTABLEKS                       R22 R21 K86 ["ToggleFaceControlsEditorEnabled"]
-      294 GETTABLEKS                       R22 R2 K87 ["SetShowFaceControlsEditorPanel"]
-      296 SETTABLEKS                       R22 R21 K87 ["SetShowFaceControlsEditorPanel"]
-      298 GETTABLEKS                       R22 R2 K88 ["SetFaceControlsEditorEnabled"]
-      300 SETTABLEKS                       R22 R21 K88 ["SetFaceControlsEditorEnabled"]
-      302 CALL                             R19 2 1
-      303 SETTABLEKS                       R19 R18 K55 ["FaceControlsEditorWindow"]
-      305 CALL                             R15 3 1
-      306 RETURN                           R15 1
+      144 GETIMPORT                        R18 K53 [UDim2.fromOffset]
+      146 MOVE                             R19 R13
+      147 LOADN                            R20 18
+      148 CALL                             R18 2 1
+      149 SETTABLEKS                       R18 R17 K44 ["Size"]
+      151 GETIMPORT                        R18 K17 [Vector2.new]
+      153 LOADN                            R19 0
+      154 LOADK                            R20 K54 [0.5]
+      155 CALL                             R18 2 1
+      156 SETTABLEKS                       R18 R17 K47 ["AnchorPoint"]
+      158 DUPTABLE                         R18 K57 [{"FaceControlsEditorButton", "FaceControlsEditorWindow"}]
+      159 GETTABLEKS                       R19 R2 K8 ["RootInstance"]
+      161 JUMPIFNOT                        R19 ; [+86]
+      162 MOVE                             R19 R8
+      163 JUMPIFNOT                        R19 ; [+84]
+      164 GETUPVAL                         R19 3
+      165 GETTABLEKS                       R19 R19 K34 ["createElement"]
+      167 GETUPVAL                         R20 5
+      168 DUPTABLE                         R21 K60 [{"Style", "Size", "OnClick"}]
+      169 GETTABLEKS                       R23 R6 K61 ["showFaceControlsEditorPanel"]
+      171 JUMPIFNOT                        R23 ; [+3]
+      172 GETTABLEKS                       R22 R5 K62 ["FaceControlsEditorActive"]
+      174 JUMPIF                           R22 ; [+2]
+      175 GETTABLEKS                       R22 R5 K63 ["FaceControlsEditorDefault"]
+      177 SETTABLEKS                       R22 R21 K58 ["Style"]
+      179 GETIMPORT                        R22 K65 [UDim2.fromScale]
+      181 LOADN                            R23 1
+      182 LOADN                            R24 1
+      183 CALL                             R22 2 1
+      184 SETTABLEKS                       R22 R21 K44 ["Size"]
+      186 SETTABLEKS                       R7 R21 K59 ["OnClick"]
+      188 DUPTABLE                         R22 K67 [{"Label"}]
+      189 GETUPVAL                         R23 3
+      190 GETTABLEKS                       R23 R23 K34 ["createElement"]
+      192 LOADK                            R24 K68 ["TextLabel"]
+      193 DUPTABLE                         R25 K74 [{["BackgroundTransparency"] = 1, ["Size"], ["TextYAlignment"], ["TextSize"], ["Text"], ["Font"], ["TextColor3"]}]
+      194 GETIMPORT                        R26 K65 [UDim2.fromScale]
+      196 LOADN                            R27 1
+      197 LOADN                            R28 1
+      198 CALL                             R26 2 1
+      199 SETTABLEKS                       R26 R25 K44 ["Size"]
+      201 GETIMPORT                        R26 K77 [Enum.TextYAlignment.Center]
+      203 SETTABLEKS                       R26 R25 K69 ["TextYAlignment"]
+      205 GETTABLEKS                       R26 R3 K12 ["ikTheme"]
+      207 GETTABLEKS                       R26 R26 K13 ["textSize"]
+      209 SETTABLEKS                       R26 R25 K70 ["TextSize"]
+      211 LOADK                            R28 K9 ["Title"]
+      212 LOADK                            R29 K10 ["FACE"]
+      213 NAMECALL                         R26 R1 K11 ["getText"]
+      215 CALL                             R26 3 1
+      216 SETTABLEKS                       R26 R25 K71 ["Text"]
+      218 GETTABLEKS                       R26 R3 K14 ["font"]
+      220 SETTABLEKS                       R26 R25 K72 ["Font"]
+      222 GETTABLEKS                       R26 R3 K12 ["ikTheme"]
+      224 GETTABLEKS                       R26 R26 K78 ["textColor"]
+      226 SETTABLEKS                       R26 R25 K73 ["TextColor3"]
+      228 DUPTABLE                         R26 K80 [{"TeachingCallout"}]
+      229 GETUPVAL                         R27 3
+      230 GETTABLEKS                       R27 R27 K34 ["createElement"]
+      232 GETUPVAL                         R28 6
+      233 DUPTABLE                         R29 K85 [{["Offset"], ["DefinitionId"] = "FaceControlsEditorCallout", ["LocationId"] = "FaceControlsEditorButton"}]
+      234 GETIMPORT                        R30 K17 [Vector2.new]
+      236 LOADN                            R31 0
+      237 LOADN                            R32 6
+      238 CALL                             R30 2 1
+      239 SETTABLEKS                       R30 R29 K81 ["Offset"]
+      241 CALL                             R27 2 1
+      242 SETTABLEKS                       R27 R26 K79 ["TeachingCallout"]
+      244 CALL                             R23 3 1
+      245 SETTABLEKS                       R23 R22 K66 ["Label"]
+      247 CALL                             R19 3 1
+      248 SETTABLEKS                       R19 R18 K55 ["FaceControlsEditorButton"]
+      250 GETUPVAL                         R20 2
+      251 CALL                             R20 0 1
+      252 JUMPIFNOT                        R20 ; [+2]
+      253 MOVE                             R19 R14
+      254 JUMP                             ; [+42]
+      255 GETTABLEKS                       R19 R2 K33 ["ShowFaceControlsEditorPanel"]
+      257 JUMPIFNOT                        R19 ; [+39]
+      258 GETTABLEKS                       R19 R6 K61 ["showFaceControlsEditorPanel"]
+      260 JUMPIFNOT                        R19 ; [+36]
+      261 GETUPVAL                         R19 3
+      262 GETTABLEKS                       R19 R19 K34 ["createElement"]
+      264 GETUPVAL                         R20 7
+      265 DUPTABLE                         R21 K92 [{"RootInstance", "FaceControlsEditorEnabled", "ShowFaceControlsEditorPanel", "SelectedTrack", "SetSelectedTracks", "ToggleFaceControlsEditorEnabled", "SetShowFaceControlsEditorPanel", "SetFaceControlsEditorEnabled"}]
+      266 GETTABLEKS                       R22 R2 K8 ["RootInstance"]
+      268 SETTABLEKS                       R22 R21 K8 ["RootInstance"]
+      270 GETTABLEKS                       R22 R2 K86 ["FaceControlsEditorEnabled"]
+      272 SETTABLEKS                       R22 R21 K86 ["FaceControlsEditorEnabled"]
+      274 GETTABLEKS                       R22 R2 K33 ["ShowFaceControlsEditorPanel"]
+      276 SETTABLEKS                       R22 R21 K33 ["ShowFaceControlsEditorPanel"]
+      278 SETTABLEKS                       R4 R21 K87 ["SelectedTrack"]
+      280 GETTABLEKS                       R22 R2 K88 ["SetSelectedTracks"]
+      282 SETTABLEKS                       R22 R21 K88 ["SetSelectedTracks"]
+      284 GETTABLEKS                       R22 R0 K93 ["toggleFaceControlsEditorEnabledHandler"]
+      286 SETTABLEKS                       R22 R21 K89 ["ToggleFaceControlsEditorEnabled"]
+      288 GETTABLEKS                       R22 R2 K90 ["SetShowFaceControlsEditorPanel"]
+      290 SETTABLEKS                       R22 R21 K90 ["SetShowFaceControlsEditorPanel"]
+      292 GETTABLEKS                       R22 R2 K91 ["SetFaceControlsEditorEnabled"]
+      294 SETTABLEKS                       R22 R21 K91 ["SetFaceControlsEditorEnabled"]
+      296 CALL                             R19 2 1
+      297 SETTABLEKS                       R19 R18 K56 ["FaceControlsEditorWindow"]
+      299 CALL                             R15 3 1
+      300 RETURN                           R15 1
 
 PROTO_12:
         0 GETUPVAL                         R2 0

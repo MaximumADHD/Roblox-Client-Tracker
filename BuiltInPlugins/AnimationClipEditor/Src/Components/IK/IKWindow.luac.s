@@ -157,209 +157,199 @@ PROTO_6:
        74 SETTABLEKS                       R23 R22 K38 ["BorderSizePixel"]
        76 GETTABLEKS                       R23 R3 K39 ["backgroundColor"]
        78 SETTABLEKS                       R23 R22 K40 ["BackgroundColor3"]
-       80 GETIMPORT                        R23 K43 [UDim2.new]
+       80 GETIMPORT                        R23 K43 [UDim2.fromScale]
        82 LOADN                            R24 1
-       83 LOADN                            R25 0
-       84 LOADN                            R26 1
-       85 LOADN                            R27 0
-       86 CALL                             R23 4 1
-       87 SETTABLEKS                       R23 R22 K23 ["Size"]
-       89 GETUPVAL                         R23 0
-       90 GETTABLEKS                       R23 R23 K44 ["Event"]
-       92 GETTABLEKS                       R23 R23 K45 ["InputBegan"]
-       94 GETTABLEKS                       R24 R0 K46 ["onInputBegan"]
-       96 SETTABLE                         R24 R22 R23
-       97 DUPTABLE                         R23 K51 [{"IKModeControls", "TreeView", "EnableIKPrompt", "BottomFrame"}]
-       98 MOVE                             R24 R6
-       99 JUMPIFNOT                        R24 ; [+12]
-      100 MOVE                             R24 R8
-      101 JUMPIFNOT                        R24 ; [+10]
-      102 GETUPVAL                         R24 0
-      103 GETTABLEKS                       R24 R24 K13 ["createElement"]
-      105 GETUPVAL                         R25 3
-      106 DUPTABLE                         R26 K54 [{["Height"] = 32, ["IKMode"], ["SetIKMode"]}]
-      107 SETTABLEKS                       R7 R26 K6 ["IKMode"]
-      109 SETTABLEKS                       R13 R26 K12 ["SetIKMode"]
-      111 CALL                             R24 2 1
-      112 SETTABLEKS                       R24 R23 K47 ["IKModeControls"]
-      114 MOVE                             R24 R4
-      115 JUMPIFNOT                        R24 ; [+52]
-      116 MOVE                             R24 R8
-      117 JUMPIFNOT                        R24 ; [+50]
-      118 GETUPVAL                         R24 0
-      119 GETTABLEKS                       R24 R24 K13 ["createElement"]
-      121 GETUPVAL                         R25 4
-      122 DUPTABLE                         R26 K59 [{"Size", "Position", "RootInstance", "PinnedParts", "TogglePinnedPart", "SelectedTrack", "SetSelectedTracks", "Chain", "IKMode", "TreeArray", "OnTreeUpdated"}]
-      123 GETIMPORT                        R27 K43 [UDim2.new]
-      125 LOADN                            R28 1
-      126 LOADN                            R29 0
-      127 LOADN                            R30 1
-      128 MOVE                             R31 R15
-      129 CALL                             R27 4 1
-      130 SETTABLEKS                       R27 R26 K23 ["Size"]
-      132 GETIMPORT                        R27 K43 [UDim2.new]
-      134 LOADN                            R28 0
-      135 LOADN                            R29 0
-      136 LOADN                            R30 0
-      137 MOVE                             R31 R14
-      138 CALL                             R27 4 1
-      139 SETTABLEKS                       R27 R26 K55 ["Position"]
-      141 SETTABLEKS                       R4 R26 K3 ["RootInstance"]
-      143 SETTABLEKS                       R5 R26 K4 ["PinnedParts"]
-      145 SETTABLEKS                       R11 R26 K10 ["TogglePinnedPart"]
-      147 SETTABLEKS                       R9 R26 K8 ["SelectedTrack"]
-      149 SETTABLEKS                       R10 R26 K9 ["SetSelectedTracks"]
-      151 GETTABLEKS                       R27 R2 K56 ["Chain"]
-      153 SETTABLEKS                       R27 R26 K56 ["Chain"]
-      155 SETTABLEKS                       R7 R26 K6 ["IKMode"]
-      157 GETTABLEKS                       R27 R0 K60 ["state"]
-      159 GETTABLEKS                       R27 R27 K61 ["treeArray"]
-      161 SETTABLEKS                       R27 R26 K57 ["TreeArray"]
-      163 GETTABLEKS                       R27 R0 K62 ["onTreeUpdated"]
-      165 SETTABLEKS                       R27 R26 K58 ["OnTreeUpdated"]
-      167 CALL                             R24 2 1
-      168 SETTABLEKS                       R24 R23 K48 ["TreeView"]
-      170 NOT                              R24 R8
-      171 JUMPIFNOT                        R24 ; [+62]
-      172 GETUPVAL                         R24 0
-      173 GETTABLEKS                       R24 R24 K13 ["createElement"]
-      175 LOADK                            R25 K63 ["TextLabel"]
-      176 DUPTABLE                         R26 K74 [{["AnchorPoint"], ["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["TextXAlignment"], ["TextYAlignment"], ["TextSize"], ["TextColor3"], ["TextWrapped"] = True, ["Font"], ["Text"]}]
-      177 GETIMPORT                        R27 K76 [Vector2.new]
-      179 LOADK                            R28 K77 [0.5]
-      180 LOADK                            R29 K77 [0.5]
-      181 CALL                             R27 2 1
-      182 SETTABLEKS                       R27 R26 K64 ["AnchorPoint"]
-      184 GETIMPORT                        R27 K43 [UDim2.new]
-      186 LOADK                            R28 K77 [0.5]
-      187 LOADN                            R29 0
-      188 LOADK                            R30 K77 [0.5]
-      189 LOADN                            R31 0
-      190 CALL                             R27 4 1
-      191 SETTABLEKS                       R27 R26 K55 ["Position"]
-      193 GETIMPORT                        R27 K43 [UDim2.new]
-      195 LOADN                            R28 1
-      196 LOADN                            R29 -8
-      197 LOADN                            R30 1
-      198 LOADN                            R31 -40
-      199 CALL                             R27 4 1
-      200 SETTABLEKS                       R27 R26 K23 ["Size"]
-      202 GETIMPORT                        R27 K79 [Enum.TextXAlignment.Center]
-      204 SETTABLEKS                       R27 R26 K67 ["TextXAlignment"]
-      206 GETIMPORT                        R27 K80 [Enum.TextYAlignment.Center]
-      208 SETTABLEKS                       R27 R26 K68 ["TextYAlignment"]
-      210 GETTABLEKS                       R27 R3 K81 ["ikTheme"]
-      212 GETTABLEKS                       R27 R27 K82 ["textSize"]
-      214 SETTABLEKS                       R27 R26 K69 ["TextSize"]
-      216 GETTABLEKS                       R27 R3 K81 ["ikTheme"]
-      218 GETTABLEKS                       R27 R27 K83 ["textColor"]
-      220 SETTABLEKS                       R27 R26 K70 ["TextColor3"]
-      222 GETTABLEKS                       R27 R3 K84 ["font"]
-      224 SETTABLEKS                       R27 R26 K72 ["Font"]
-      226 LOADK                            R29 K85 ["IKMenu"]
-      227 LOADK                            R30 K86 ["Prompt"]
-      228 NAMECALL                         R27 R1 K28 ["getText"]
-      230 CALL                             R27 3 1
-      231 SETTABLEKS                       R27 R26 K73 ["Text"]
-      233 CALL                             R24 2 1
-      234 SETTABLEKS                       R24 R23 K49 ["EnableIKPrompt"]
-      236 GETUPVAL                         R24 0
-      237 GETTABLEKS                       R24 R24 K13 ["createElement"]
-      239 LOADK                            R25 K37 ["Frame"]
-      240 DUPTABLE                         R26 K88 [{["Size"], ["Position"], ["AnchorPoint"], ["BackgroundColor3"], ["BorderSizePixel"] = 1, ["BorderColor3"]}]
-      241 GETIMPORT                        R27 K43 [UDim2.new]
-      243 LOADN                            R28 1
-      244 LOADN                            R29 0
-      245 LOADN                            R30 0
-      246 LOADN                            R31 48
-      247 CALL                             R27 4 1
-      248 SETTABLEKS                       R27 R26 K23 ["Size"]
-      250 GETIMPORT                        R27 K43 [UDim2.new]
-      252 LOADN                            R28 0
-      253 LOADN                            R29 0
-      254 LOADN                            R30 1
-      255 LOADN                            R31 0
-      256 CALL                             R27 4 1
-      257 SETTABLEKS                       R27 R26 K55 ["Position"]
-      259 GETIMPORT                        R27 K76 [Vector2.new]
-      261 LOADN                            R28 0
-      262 LOADN                            R29 1
-      263 CALL                             R27 2 1
-      264 SETTABLEKS                       R27 R26 K64 ["AnchorPoint"]
-      266 GETTABLEKS                       R27 R3 K81 ["ikTheme"]
-      268 GETTABLEKS                       R27 R27 K89 ["headerColor"]
-      270 SETTABLEKS                       R27 R26 K40 ["BackgroundColor3"]
-      272 GETTABLEKS                       R27 R3 K81 ["ikTheme"]
-      274 GETTABLEKS                       R27 R27 K90 ["headerBorder"]
-      276 SETTABLEKS                       R27 R26 K87 ["BorderColor3"]
-      278 DUPTABLE                         R27 K92 [{"EnableIKButton"}]
-      279 GETUPVAL                         R28 0
-      280 GETTABLEKS                       R28 R28 K13 ["createElement"]
-      282 GETUPVAL                         R29 5
-      283 DUPTABLE                         R30 K95 [{["AnchorPoint"], ["Position"], ["IsRound"] = True, ["Size"], ["OnClick"]}]
-      284 GETIMPORT                        R31 K76 [Vector2.new]
-      286 LOADK                            R32 K77 [0.5]
-      287 LOADN                            R33 1
-      288 CALL                             R31 2 1
-      289 SETTABLEKS                       R31 R30 K64 ["AnchorPoint"]
-      291 GETIMPORT                        R31 K43 [UDim2.new]
-      293 LOADK                            R32 K77 [0.5]
-      294 LOADN                            R33 0
-      295 LOADN                            R34 1
-      296 LOADN                            R35 -8
-      297 CALL                             R31 4 1
-      298 SETTABLEKS                       R31 R30 K55 ["Position"]
-      300 GETIMPORT                        R31 K43 [UDim2.new]
-      302 LOADN                            R32 1
-      303 LOADN                            R33 -8
-      304 LOADN                            R34 0
-      305 LOADN                            R35 32
-      306 CALL                             R31 4 1
-      307 SETTABLEKS                       R31 R30 K23 ["Size"]
-      309 SETTABLEKS                       R12 R30 K94 ["OnClick"]
-      311 DUPTABLE                         R31 K96 [{"TextLabel"}]
-      312 GETUPVAL                         R32 0
-      313 GETTABLEKS                       R32 R32 K13 ["createElement"]
-      315 LOADK                            R33 K63 ["TextLabel"]
-      316 DUPTABLE                         R34 K97 [{["BackgroundTransparency"] = 1, ["Size"], ["TextYAlignment"], ["TextSize"], ["Text"], ["Font"], ["TextColor3"]}]
-      317 GETIMPORT                        R35 K43 [UDim2.new]
-      319 LOADN                            R36 1
-      320 LOADN                            R37 0
-      321 LOADN                            R38 1
-      322 LOADN                            R39 0
-      323 CALL                             R35 4 1
-      324 SETTABLEKS                       R35 R34 K23 ["Size"]
-      326 GETIMPORT                        R35 K80 [Enum.TextYAlignment.Center]
-      328 SETTABLEKS                       R35 R34 K68 ["TextYAlignment"]
-      330 GETTABLEKS                       R35 R3 K81 ["ikTheme"]
-      332 GETTABLEKS                       R35 R35 K82 ["textSize"]
-      334 SETTABLEKS                       R35 R34 K69 ["TextSize"]
-      336 JUMPIFNOT                        R8 ; [+6]
-      337 LOADK                            R37 K85 ["IKMenu"]
-      338 LOADK                            R38 K98 ["DisableIK"]
-      339 NAMECALL                         R35 R1 K28 ["getText"]
-      341 CALL                             R35 3 1
-      342 JUMPIF                           R35 ; [+5]
-      343 LOADK                            R37 K85 ["IKMenu"]
-      344 LOADK                            R38 K99 ["EnableIK"]
-      345 NAMECALL                         R35 R1 K28 ["getText"]
-      347 CALL                             R35 3 1
-      348 SETTABLEKS                       R35 R34 K73 ["Text"]
-      350 GETTABLEKS                       R35 R3 K84 ["font"]
-      352 SETTABLEKS                       R35 R34 K72 ["Font"]
-      354 GETTABLEKS                       R35 R3 K81 ["ikTheme"]
-      356 GETTABLEKS                       R35 R35 K83 ["textColor"]
-      358 SETTABLEKS                       R35 R34 K70 ["TextColor3"]
-      360 CALL                             R32 2 1
-      361 SETTABLEKS                       R32 R31 K63 ["TextLabel"]
-      363 CALL                             R28 3 1
-      364 SETTABLEKS                       R28 R27 K91 ["EnableIKButton"]
-      366 CALL                             R24 3 1
-      367 SETTABLEKS                       R24 R23 K50 ["BottomFrame"]
-      369 CALL                             R20 3 1
-      370 SETTABLEKS                       R20 R19 K35 ["Container"]
-      372 CALL                             R16 3 -1
-      373 RETURN                           R16 -1
+       83 LOADN                            R25 1
+       84 CALL                             R23 2 1
+       85 SETTABLEKS                       R23 R22 K23 ["Size"]
+       87 GETUPVAL                         R23 0
+       88 GETTABLEKS                       R23 R23 K44 ["Event"]
+       90 GETTABLEKS                       R23 R23 K45 ["InputBegan"]
+       92 GETTABLEKS                       R24 R0 K46 ["onInputBegan"]
+       94 SETTABLE                         R24 R22 R23
+       95 DUPTABLE                         R23 K51 [{"IKModeControls", "TreeView", "EnableIKPrompt", "BottomFrame"}]
+       96 MOVE                             R24 R6
+       97 JUMPIFNOT                        R24 ; [+12]
+       98 MOVE                             R24 R8
+       99 JUMPIFNOT                        R24 ; [+10]
+      100 GETUPVAL                         R24 0
+      101 GETTABLEKS                       R24 R24 K13 ["createElement"]
+      103 GETUPVAL                         R25 3
+      104 DUPTABLE                         R26 K54 [{["Height"] = 32, ["IKMode"], ["SetIKMode"]}]
+      105 SETTABLEKS                       R7 R26 K6 ["IKMode"]
+      107 SETTABLEKS                       R13 R26 K12 ["SetIKMode"]
+      109 CALL                             R24 2 1
+      110 SETTABLEKS                       R24 R23 K47 ["IKModeControls"]
+      112 MOVE                             R24 R4
+      113 JUMPIFNOT                        R24 ; [+50]
+      114 MOVE                             R24 R8
+      115 JUMPIFNOT                        R24 ; [+48]
+      116 GETUPVAL                         R24 0
+      117 GETTABLEKS                       R24 R24 K13 ["createElement"]
+      119 GETUPVAL                         R25 4
+      120 DUPTABLE                         R26 K59 [{"Size", "Position", "RootInstance", "PinnedParts", "TogglePinnedPart", "SelectedTrack", "SetSelectedTracks", "Chain", "IKMode", "TreeArray", "OnTreeUpdated"}]
+      121 GETIMPORT                        R27 K61 [UDim2.new]
+      123 LOADN                            R28 1
+      124 LOADN                            R29 0
+      125 LOADN                            R30 1
+      126 MOVE                             R31 R15
+      127 CALL                             R27 4 1
+      128 SETTABLEKS                       R27 R26 K23 ["Size"]
+      130 GETIMPORT                        R27 K63 [UDim2.fromOffset]
+      132 LOADN                            R28 0
+      133 MOVE                             R29 R14
+      134 CALL                             R27 2 1
+      135 SETTABLEKS                       R27 R26 K55 ["Position"]
+      137 SETTABLEKS                       R4 R26 K3 ["RootInstance"]
+      139 SETTABLEKS                       R5 R26 K4 ["PinnedParts"]
+      141 SETTABLEKS                       R11 R26 K10 ["TogglePinnedPart"]
+      143 SETTABLEKS                       R9 R26 K8 ["SelectedTrack"]
+      145 SETTABLEKS                       R10 R26 K9 ["SetSelectedTracks"]
+      147 GETTABLEKS                       R27 R2 K56 ["Chain"]
+      149 SETTABLEKS                       R27 R26 K56 ["Chain"]
+      151 SETTABLEKS                       R7 R26 K6 ["IKMode"]
+      153 GETTABLEKS                       R27 R0 K64 ["state"]
+      155 GETTABLEKS                       R27 R27 K65 ["treeArray"]
+      157 SETTABLEKS                       R27 R26 K57 ["TreeArray"]
+      159 GETTABLEKS                       R27 R0 K66 ["onTreeUpdated"]
+      161 SETTABLEKS                       R27 R26 K58 ["OnTreeUpdated"]
+      163 CALL                             R24 2 1
+      164 SETTABLEKS                       R24 R23 K48 ["TreeView"]
+      166 NOT                              R24 R8
+      167 JUMPIFNOT                        R24 ; [+60]
+      168 GETUPVAL                         R24 0
+      169 GETTABLEKS                       R24 R24 K13 ["createElement"]
+      171 LOADK                            R25 K67 ["TextLabel"]
+      172 DUPTABLE                         R26 K78 [{["AnchorPoint"], ["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["TextXAlignment"], ["TextYAlignment"], ["TextSize"], ["TextColor3"], ["TextWrapped"] = True, ["Font"], ["Text"]}]
+      173 GETIMPORT                        R27 K80 [Vector2.new]
+      175 LOADK                            R28 K81 [0.5]
+      176 LOADK                            R29 K81 [0.5]
+      177 CALL                             R27 2 1
+      178 SETTABLEKS                       R27 R26 K68 ["AnchorPoint"]
+      180 GETIMPORT                        R27 K43 [UDim2.fromScale]
+      182 LOADK                            R28 K81 [0.5]
+      183 LOADK                            R29 K81 [0.5]
+      184 CALL                             R27 2 1
+      185 SETTABLEKS                       R27 R26 K55 ["Position"]
+      187 GETIMPORT                        R27 K61 [UDim2.new]
+      189 LOADN                            R28 1
+      190 LOADN                            R29 -8
+      191 LOADN                            R30 1
+      192 LOADN                            R31 -40
+      193 CALL                             R27 4 1
+      194 SETTABLEKS                       R27 R26 K23 ["Size"]
+      196 GETIMPORT                        R27 K83 [Enum.TextXAlignment.Center]
+      198 SETTABLEKS                       R27 R26 K71 ["TextXAlignment"]
+      200 GETIMPORT                        R27 K84 [Enum.TextYAlignment.Center]
+      202 SETTABLEKS                       R27 R26 K72 ["TextYAlignment"]
+      204 GETTABLEKS                       R27 R3 K85 ["ikTheme"]
+      206 GETTABLEKS                       R27 R27 K86 ["textSize"]
+      208 SETTABLEKS                       R27 R26 K73 ["TextSize"]
+      210 GETTABLEKS                       R27 R3 K85 ["ikTheme"]
+      212 GETTABLEKS                       R27 R27 K87 ["textColor"]
+      214 SETTABLEKS                       R27 R26 K74 ["TextColor3"]
+      216 GETTABLEKS                       R27 R3 K88 ["font"]
+      218 SETTABLEKS                       R27 R26 K76 ["Font"]
+      220 LOADK                            R29 K89 ["IKMenu"]
+      221 LOADK                            R30 K90 ["Prompt"]
+      222 NAMECALL                         R27 R1 K28 ["getText"]
+      224 CALL                             R27 3 1
+      225 SETTABLEKS                       R27 R26 K77 ["Text"]
+      227 CALL                             R24 2 1
+      228 SETTABLEKS                       R24 R23 K49 ["EnableIKPrompt"]
+      230 GETUPVAL                         R24 0
+      231 GETTABLEKS                       R24 R24 K13 ["createElement"]
+      233 LOADK                            R25 K37 ["Frame"]
+      234 DUPTABLE                         R26 K92 [{["Size"], ["Position"], ["AnchorPoint"], ["BackgroundColor3"], ["BorderSizePixel"] = 1, ["BorderColor3"]}]
+      235 GETIMPORT                        R27 K61 [UDim2.new]
+      237 LOADN                            R28 1
+      238 LOADN                            R29 0
+      239 LOADN                            R30 0
+      240 LOADN                            R31 48
+      241 CALL                             R27 4 1
+      242 SETTABLEKS                       R27 R26 K23 ["Size"]
+      244 GETIMPORT                        R27 K43 [UDim2.fromScale]
+      246 LOADN                            R28 0
+      247 LOADN                            R29 1
+      248 CALL                             R27 2 1
+      249 SETTABLEKS                       R27 R26 K55 ["Position"]
+      251 GETIMPORT                        R27 K80 [Vector2.new]
+      253 LOADN                            R28 0
+      254 LOADN                            R29 1
+      255 CALL                             R27 2 1
+      256 SETTABLEKS                       R27 R26 K68 ["AnchorPoint"]
+      258 GETTABLEKS                       R27 R3 K85 ["ikTheme"]
+      260 GETTABLEKS                       R27 R27 K93 ["headerColor"]
+      262 SETTABLEKS                       R27 R26 K40 ["BackgroundColor3"]
+      264 GETTABLEKS                       R27 R3 K85 ["ikTheme"]
+      266 GETTABLEKS                       R27 R27 K94 ["headerBorder"]
+      268 SETTABLEKS                       R27 R26 K91 ["BorderColor3"]
+      270 DUPTABLE                         R27 K96 [{"EnableIKButton"}]
+      271 GETUPVAL                         R28 0
+      272 GETTABLEKS                       R28 R28 K13 ["createElement"]
+      274 GETUPVAL                         R29 5
+      275 DUPTABLE                         R30 K99 [{["AnchorPoint"], ["Position"], ["IsRound"] = True, ["Size"], ["OnClick"]}]
+      276 GETIMPORT                        R31 K80 [Vector2.new]
+      278 LOADK                            R32 K81 [0.5]
+      279 LOADN                            R33 1
+      280 CALL                             R31 2 1
+      281 SETTABLEKS                       R31 R30 K68 ["AnchorPoint"]
+      283 GETIMPORT                        R31 K61 [UDim2.new]
+      285 LOADK                            R32 K81 [0.5]
+      286 LOADN                            R33 0
+      287 LOADN                            R34 1
+      288 LOADN                            R35 -8
+      289 CALL                             R31 4 1
+      290 SETTABLEKS                       R31 R30 K55 ["Position"]
+      292 GETIMPORT                        R31 K61 [UDim2.new]
+      294 LOADN                            R32 1
+      295 LOADN                            R33 -8
+      296 LOADN                            R34 0
+      297 LOADN                            R35 32
+      298 CALL                             R31 4 1
+      299 SETTABLEKS                       R31 R30 K23 ["Size"]
+      301 SETTABLEKS                       R12 R30 K98 ["OnClick"]
+      303 DUPTABLE                         R31 K100 [{"TextLabel"}]
+      304 GETUPVAL                         R32 0
+      305 GETTABLEKS                       R32 R32 K13 ["createElement"]
+      307 LOADK                            R33 K67 ["TextLabel"]
+      308 DUPTABLE                         R34 K101 [{["BackgroundTransparency"] = 1, ["Size"], ["TextYAlignment"], ["TextSize"], ["Text"], ["Font"], ["TextColor3"]}]
+      309 GETIMPORT                        R35 K43 [UDim2.fromScale]
+      311 LOADN                            R36 1
+      312 LOADN                            R37 1
+      313 CALL                             R35 2 1
+      314 SETTABLEKS                       R35 R34 K23 ["Size"]
+      316 GETIMPORT                        R35 K84 [Enum.TextYAlignment.Center]
+      318 SETTABLEKS                       R35 R34 K72 ["TextYAlignment"]
+      320 GETTABLEKS                       R35 R3 K85 ["ikTheme"]
+      322 GETTABLEKS                       R35 R35 K86 ["textSize"]
+      324 SETTABLEKS                       R35 R34 K73 ["TextSize"]
+      326 JUMPIFNOT                        R8 ; [+6]
+      327 LOADK                            R37 K89 ["IKMenu"]
+      328 LOADK                            R38 K102 ["DisableIK"]
+      329 NAMECALL                         R35 R1 K28 ["getText"]
+      331 CALL                             R35 3 1
+      332 JUMPIF                           R35 ; [+5]
+      333 LOADK                            R37 K89 ["IKMenu"]
+      334 LOADK                            R38 K103 ["EnableIK"]
+      335 NAMECALL                         R35 R1 K28 ["getText"]
+      337 CALL                             R35 3 1
+      338 SETTABLEKS                       R35 R34 K77 ["Text"]
+      340 GETTABLEKS                       R35 R3 K88 ["font"]
+      342 SETTABLEKS                       R35 R34 K76 ["Font"]
+      344 GETTABLEKS                       R35 R3 K85 ["ikTheme"]
+      346 GETTABLEKS                       R35 R35 K87 ["textColor"]
+      348 SETTABLEKS                       R35 R34 K74 ["TextColor3"]
+      350 CALL                             R32 2 1
+      351 SETTABLEKS                       R32 R31 K67 ["TextLabel"]
+      353 CALL                             R28 3 1
+      354 SETTABLEKS                       R28 R27 K95 ["EnableIKButton"]
+      356 CALL                             R24 3 1
+      357 SETTABLEKS                       R24 R23 K50 ["BottomFrame"]
+      359 CALL                             R20 3 1
+      360 SETTABLEKS                       R20 R19 K35 ["Container"]
+      362 CALL                             R16 3 -1
+      363 RETURN                           R16 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -442,60 +442,56 @@ PROTO_9:
       301 NEWTABLE                         R18 8 0
       303 LOADN                            R19 1
       304 SETTABLEKS                       R19 R18 K89 ["BackgroundTransparency"]
-      306 GETIMPORT                        R19 K38 [UDim2.new]
-      308 LOADN                            R20 0
-      309 MOVE                             R21 R12
-      310 LOADN                            R22 0
-      311 LOADN                            R23 0
-      312 CALL                             R19 4 1
-      313 SETTABLEKS                       R19 R18 K33 ["Position"]
-      315 GETIMPORT                        R19 K38 [UDim2.new]
-      317 LOADN                            R20 1
-      318 MINUS                            R21 R12
-      319 LOADN                            R22 1
-      320 GETTABLEKS                       R24 R2 K90 ["FOOTER_HEIGHT"]
-      322 MINUS                            R23 R24
-      323 CALL                             R19 4 1
-      324 SETTABLEKS                       R19 R18 K56 ["Size"]
-      326 GETIMPORT                        R19 K38 [UDim2.new]
-      328 LOADN                            R20 1
-      329 MINUS                            R21 R12
-      330 LOADN                            R22 0
-      331 LOADN                            R23 0
-      332 CALL                             R19 4 1
-      333 SETTABLEKS                       R19 R18 K91 ["CanvasSize"]
-      335 GETIMPORT                        R19 K93 [Enum.AutomaticSize.Y]
-      337 SETTABLEKS                       R19 R18 K94 ["AutomaticCanvasSize"]
-      339 GETUPVAL                         R19 2
-      340 GETTABLEKS                       R19 R19 K95 ["Ref"]
-      342 GETTABLEKS                       R20 R0 K96 ["scrollingFrameRef"]
-      344 SETTABLE                         R20 R18 R19
-      345 NEWTABLE                         R19 0 1
-      347 GETUPVAL                         R20 2
-      348 GETTABLEKS                       R20 R20 K15 ["createElement"]
-      350 GETUPVAL                         R21 21
-      351 DUPTABLE                         R22 K97 [{"IsPublish"}]
-      352 SETTABLEKS                       R9 R22 K9 ["IsPublish"]
-      354 CALL                             R20 2 -1
-      355 SETLIST                          R19 R20 -1 [1]
-      357 CALL                             R16 3 1
-      358 SETTABLEKS                       R16 R15 K98 ["Page"]
-      360 GETUPVAL                         R16 2
-      361 GETTABLEKS                       R16 R16 K15 ["createElement"]
-      363 LOADK                            R17 K99 ["Frame"]
-      364 DUPTABLE                         R18 K101 [{"Size", "BackgroundColor3"}]
-      365 GETIMPORT                        R19 K38 [UDim2.new]
-      367 LOADN                            R20 1
-      368 LOADN                            R21 0
-      369 LOADN                            R22 1
-      370 LOADN                            R23 0
-      371 CALL                             R19 4 1
-      372 SETTABLEKS                       R19 R18 K56 ["Size"]
-      374 GETTABLEKS                       R19 R2 K102 ["backgroundColor"]
-      376 SETTABLEKS                       R19 R18 K100 ["BackgroundColor3"]
-      378 MOVE                             R19 R15
-      379 CALL                             R16 3 -1
-      380 RETURN                           R16 -1
+      306 GETIMPORT                        R19 K91 [UDim2.fromOffset]
+      308 MOVE                             R20 R12
+      309 LOADN                            R21 0
+      310 CALL                             R19 2 1
+      311 SETTABLEKS                       R19 R18 K33 ["Position"]
+      313 GETIMPORT                        R19 K38 [UDim2.new]
+      315 LOADN                            R20 1
+      316 MINUS                            R21 R12
+      317 LOADN                            R22 1
+      318 GETTABLEKS                       R24 R2 K92 ["FOOTER_HEIGHT"]
+      320 MINUS                            R23 R24
+      321 CALL                             R19 4 1
+      322 SETTABLEKS                       R19 R18 K56 ["Size"]
+      324 GETIMPORT                        R19 K38 [UDim2.new]
+      326 LOADN                            R20 1
+      327 MINUS                            R21 R12
+      328 LOADN                            R22 0
+      329 LOADN                            R23 0
+      330 CALL                             R19 4 1
+      331 SETTABLEKS                       R19 R18 K93 ["CanvasSize"]
+      333 GETIMPORT                        R19 K95 [Enum.AutomaticSize.Y]
+      335 SETTABLEKS                       R19 R18 K96 ["AutomaticCanvasSize"]
+      337 GETUPVAL                         R19 2
+      338 GETTABLEKS                       R19 R19 K97 ["Ref"]
+      340 GETTABLEKS                       R20 R0 K98 ["scrollingFrameRef"]
+      342 SETTABLE                         R20 R18 R19
+      343 NEWTABLE                         R19 0 1
+      345 GETUPVAL                         R20 2
+      346 GETTABLEKS                       R20 R20 K15 ["createElement"]
+      348 GETUPVAL                         R21 21
+      349 DUPTABLE                         R22 K99 [{"IsPublish"}]
+      350 SETTABLEKS                       R9 R22 K9 ["IsPublish"]
+      352 CALL                             R20 2 -1
+      353 SETLIST                          R19 R20 -1 [1]
+      355 CALL                             R16 3 1
+      356 SETTABLEKS                       R16 R15 K100 ["Page"]
+      358 GETUPVAL                         R16 2
+      359 GETTABLEKS                       R16 R16 K15 ["createElement"]
+      361 LOADK                            R17 K101 ["Frame"]
+      362 DUPTABLE                         R18 K103 [{"Size", "BackgroundColor3"}]
+      363 GETIMPORT                        R19 K105 [UDim2.fromScale]
+      365 LOADN                            R20 1
+      366 LOADN                            R21 1
+      367 CALL                             R19 2 1
+      368 SETTABLEKS                       R19 R18 K56 ["Size"]
+      370 GETTABLEKS                       R19 R2 K106 ["backgroundColor"]
+      372 SETTABLEKS                       R19 R18 K102 ["BackgroundColor3"]
+      374 MOVE                             R19 R15
+      375 CALL                             R16 3 -1
+      376 RETURN                           R16 -1
 
 PROTO_10:
         0 GETTABLEKS                       R2 R0 K0 ["NewGameSettings"]

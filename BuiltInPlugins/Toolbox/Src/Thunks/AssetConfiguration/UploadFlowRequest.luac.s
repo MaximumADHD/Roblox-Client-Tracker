@@ -142,335 +142,372 @@ PROTO_2:
       116 CALL                             R15 -1 0
       117 GETUPVAL                         R14 10
       118 CALL                             R14 0 1
-      119 JUMPIFNOT                        R14 ; [+63]
-      120 GETUPVAL                         R14 5
-      121 GETTABLEKS                       R14 R14 K26 ["isTextDocumentAsset"]
-      123 MOVE                             R15 R2
-      124 CALL                             R14 1 1
-      125 JUMPIFNOT                        R14 ; [+57]
-      126 MOVE                             R14 R4
-      127 JUMPIFNOT                        R14 ; [+1]
-      128 GETTABLEN                        R14 R4 1
-      129 LOADB                            R16 0
-      130 JUMPIFEQKNIL                     R14 ; [+5]
-      132 LOADK                            R18 K27 ["TextDocument"]
-      133 NAMECALL                         R16 R14 K28 ["IsA"]
-      135 CALL                             R16 2 1
-      136 FASTCALL2K                       ASSERT R16 K29 ; [+4]
-      138 LOADK                            R17 K29 ["TextDocument upload requires a TextDocument"]
-      139 GETIMPORT                        R15 K31 [assert]
-      141 CALL                             R15 2 0
-      142 GETUPVAL                         R17 11
-      143 DUPTABLE                         R18 K37 [{"name", "description", "groupId", "instance", "overrideAssetId"}]
-      144 GETUPVAL                         R19 0
-      145 GETTABLEKS                       R19 R19 K32 ["name"]
-      147 SETTABLEKS                       R19 R18 K32 ["name"]
-      149 GETUPVAL                         R20 0
-      150 GETTABLEKS                       R20 R20 K33 ["description"]
-      152 ORK                              R19 R20 K38 [""]
-      153 SETTABLEKS                       R19 R18 K33 ["description"]
-      155 GETUPVAL                         R19 0
-      156 GETTABLEKS                       R19 R19 K34 ["groupId"]
-      158 SETTABLEKS                       R19 R18 K34 ["groupId"]
-      160 SETTABLEKS                       R14 R18 K35 ["instance"]
-      162 GETUPVAL                         R20 8
-      163 MOVE                             R22 R3
-      164 NAMECALL                         R20 R20 K21 ["isOverride"]
-      166 CALL                             R20 2 1
-      167 JUMPIFNOT                        R20 ; [+4]
-      168 GETUPVAL                         R19 0
-      169 GETTABLEKS                       R19 R19 K36 ["overrideAssetId"]
-      171 JUMP                             ; [+1]
-      172 LOADNIL                          R19
-      173 SETTABLEKS                       R19 R18 K36 ["overrideAssetId"]
-      175 GETUPVAL                         R19 0
-      176 GETTABLEKS                       R19 R19 K39 ["localization"]
-      178 CALL                             R17 2 -1
-      179 NAMECALL                         R15 R0 K25 ["dispatch"]
-      181 CALL                             R15 -1 0
-      182 RETURN                           R0 0
-      183 GETIMPORT                        R14 K43 [Enum.AssetType.Animation]
-      185 JUMPIFEQ                         R2 R14 ; [+5]
-      187 GETIMPORT                        R14 K45 [Enum.AssetType.EmoteAnimation]
-      189 JUMPIFNOTEQ                      R2 R14 ; [+63]
-      191 GETUPVAL                         R14 8
-      192 MOVE                             R16 R3
-      193 NAMECALL                         R14 R14 K21 ["isOverride"]
-      195 CALL                             R14 2 1
-      196 JUMPIFNOT                        R14 ; [+13]
-      197 GETUPVAL                         R16 12
-      198 GETUPVAL                         R17 0
-      199 GETTABLEKS                       R17 R17 K46 ["networkInterface"]
-      201 GETUPVAL                         R18 0
-      202 GETTABLEKS                       R18 R18 K36 ["overrideAssetId"]
-      204 MOVE                             R19 R4
-      205 CALL                             R16 3 -1
-      206 NAMECALL                         R14 R0 K25 ["dispatch"]
-      208 CALL                             R14 -1 0
-      209 RETURN                           R0 0
-      210 GETUPVAL                         R16 13
-      211 DUPTABLE                         R17 K51 [{["networkInterface"], ["assetId"] = 0, ["name"], ["description"], ["userId"], ["groupId"], ["assetTypeEnum"], ["expectedPrice"], ["instance"], ["publishService"]}]
-      212 GETUPVAL                         R18 0
-      213 GETTABLEKS                       R18 R18 K46 ["networkInterface"]
-      215 SETTABLEKS                       R18 R17 K46 ["networkInterface"]
-      217 GETUPVAL                         R18 0
-      218 GETTABLEKS                       R18 R18 K32 ["name"]
-      220 SETTABLEKS                       R18 R17 K32 ["name"]
-      222 GETUPVAL                         R19 0
-      223 GETTABLEKS                       R19 R19 K33 ["description"]
-      225 ORK                              R18 R19 K38 [""]
-      226 SETTABLEKS                       R18 R17 K33 ["description"]
-      228 GETUPVAL                         R18 14
-      229 CALL                             R18 0 1
-      230 SETTABLEKS                       R18 R17 K48 ["userId"]
-      232 GETUPVAL                         R18 0
-      233 GETTABLEKS                       R18 R18 K34 ["groupId"]
-      235 SETTABLEKS                       R18 R17 K34 ["groupId"]
-      237 SETTABLEKS                       R2 R17 K1 ["assetTypeEnum"]
-      239 SETTABLEKS                       R6 R17 K49 ["expectedPrice"]
-      241 SETTABLEKS                       R4 R17 K35 ["instance"]
-      243 GETUPVAL                         R18 0
-      244 GETTABLEKS                       R18 R18 K50 ["publishService"]
-      246 SETTABLEKS                       R18 R17 K50 ["publishService"]
-      248 CALL                             R16 1 -1
-      249 NAMECALL                         R14 R0 K25 ["dispatch"]
-      251 CALL                             R14 -1 0
-      252 RETURN                           R0 0
-      253 GETUPVAL                         R14 5
-      254 GETTABLEKS                       R14 R14 K52 ["isCatalogAsset"]
-      256 MOVE                             R15 R2
-      257 CALL                             R14 1 1
-      258 JUMPIFNOT                        R14 ; [+138]
-      259 GETUPVAL                         R14 15
-      260 CALL                             R14 0 1
-      261 JUMPIFNOT                        R14 ; [+68]
-      262 GETUPVAL                         R14 5
-      263 GETTABLEKS                       R14 R14 K53 ["isAvatarItemUpdateSupported"]
-      265 MOVE                             R15 R2
-      266 CALL                             R14 1 1
-      267 JUMPIFNOT                        R14 ; [+62]
-      268 GETUPVAL                         R14 8
-      269 MOVE                             R16 R3
-      270 NAMECALL                         R14 R14 K21 ["isOverride"]
-      272 CALL                             R14 2 1
-      273 JUMPIFNOT                        R14 ; [+56]
-      274 GETUPVAL                         R14 0
-      275 GETTABLEKS                       R14 R14 K36 ["overrideAssetId"]
-      277 JUMPIFNOT                        R14 ; [+52]
-      278 GETUPVAL                         R14 16
-      279 MOVE                             R15 R4
-      280 CALL                             R14 1 1
-      281 GETUPVAL                         R17 17
-      282 DUPTABLE                         R18 K56 [{"networkInterface", "name", "description", "assetTypeEnum", "instances", "groupId", "originalAssetId", "dataSharingLicenseTypes", "localization", "uploadFee"}]
-      283 GETUPVAL                         R19 0
-      284 GETTABLEKS                       R19 R19 K46 ["networkInterface"]
-      286 SETTABLEKS                       R19 R18 K46 ["networkInterface"]
-      288 GETUPVAL                         R19 0
-      289 GETTABLEKS                       R19 R19 K32 ["name"]
-      291 SETTABLEKS                       R19 R18 K32 ["name"]
-      293 GETUPVAL                         R20 0
-      294 GETTABLEKS                       R20 R20 K33 ["description"]
-      296 ORK                              R19 R20 K38 [""]
-      297 SETTABLEKS                       R19 R18 K33 ["description"]
-      299 SETTABLEKS                       R2 R18 K1 ["assetTypeEnum"]
-      301 SETTABLEKS                       R14 R18 K3 ["instances"]
-      303 GETUPVAL                         R19 0
-      304 GETTABLEKS                       R19 R19 K34 ["groupId"]
-      306 SETTABLEKS                       R19 R18 K34 ["groupId"]
-      308 GETUPVAL                         R19 0
-      309 GETTABLEKS                       R19 R19 K36 ["overrideAssetId"]
-      311 SETTABLEKS                       R19 R18 K54 ["originalAssetId"]
-      313 GETUPVAL                         R19 0
-      314 GETTABLEKS                       R19 R19 K55 ["dataSharingLicenseTypes"]
-      316 SETTABLEKS                       R19 R18 K55 ["dataSharingLicenseTypes"]
-      318 GETUPVAL                         R19 0
-      319 GETTABLEKS                       R19 R19 K39 ["localization"]
-      321 SETTABLEKS                       R19 R18 K39 ["localization"]
-      323 SETTABLEKS                       R6 R18 K5 ["uploadFee"]
-      325 CALL                             R17 1 -1
-      326 NAMECALL                         R15 R0 K25 ["dispatch"]
-      328 CALL                             R15 -1 0
-      329 RETURN                           R0 0
-      330 JUMPIFNOT                        R5 ; [+34]
-      331 GETUPVAL                         R14 16
-      332 MOVE                             R15 R4
-      333 CALL                             R14 1 1
-      334 GETUPVAL                         R17 18
-      335 GETUPVAL                         R18 0
-      336 GETTABLEKS                       R18 R18 K46 ["networkInterface"]
-      338 GETUPVAL                         R19 0
-      339 GETTABLEKS                       R19 R19 K32 ["name"]
-      341 GETUPVAL                         R21 0
-      342 GETTABLEKS                       R21 R21 K33 ["description"]
-      344 ORK                              R20 R21 K38 [""]
-      345 MOVE                             R21 R2
-      346 MOVE                             R22 R14
-      347 GETUPVAL                         R23 0
-      348 GETTABLEKS                       R23 R23 K34 ["groupId"]
-      350 GETUPVAL                         R24 0
-      351 GETTABLEKS                       R24 R24 K55 ["dataSharingLicenseTypes"]
-      353 GETUPVAL                         R25 0
-      354 GETTABLEKS                       R25 R25 K39 ["localization"]
-      356 MOVE                             R26 R6
-      357 GETUPVAL                         R27 0
-      358 GETTABLEKS                       R27 R27 K57 ["publishOnApprovalCreationContext"]
-      360 CALL                             R17 10 -1
-      361 NAMECALL                         R15 R0 K25 ["dispatch"]
-      363 CALL                             R15 -1 0
-      364 RETURN                           R0 0
-      365 GETUPVAL                         R14 19
-      366 CALL                             R14 0 1
-      367 JUMPIF                           R14 ; [+205]
-      368 GETUPVAL                         R14 20
-      369 MOVE                             R15 R7
-      370 MOVE                             R16 R2
-      371 CALL                             R14 2 1
-      372 GETUPVAL                         R17 21
-      373 GETUPVAL                         R18 0
-      374 GETTABLEKS                       R18 R18 K46 ["networkInterface"]
-      376 GETUPVAL                         R19 0
-      377 GETTABLEKS                       R19 R19 K32 ["name"]
-      379 MOVE                             R20 R14
-      380 GETUPVAL                         R22 0
-      381 GETTABLEKS                       R22 R22 K33 ["description"]
-      383 ORK                              R21 R22 K38 [""]
-      384 MOVE                             R22 R2
-      385 MOVE                             R23 R4
-      386 GETUPVAL                         R24 0
-      387 GETTABLEKS                       R24 R24 K55 ["dataSharingLicenseTypes"]
-      389 GETUPVAL                         R25 0
-      390 GETTABLEKS                       R25 R25 K39 ["localization"]
-      392 CALL                             R17 8 -1
-      393 NAMECALL                         R15 R0 K25 ["dispatch"]
-      395 CALL                             R15 -1 0
-      396 RETURN                           R0 0
-      397 GETUPVAL                         R14 5
-      398 GETTABLEKS                       R14 R14 K58 ["isUGCBundleType"]
-      400 MOVE                             R15 R2
-      401 CALL                             R14 1 1
-      402 JUMPIFNOT                        R14 ; [+63]
-      403 LOADNIL                          R14
-      404 GETUPVAL                         R15 0
-      405 GETTABLEKS                       R15 R15 K59 ["dataSharingEnabled"]
-      407 JUMPIFNOT                        R15 ; [+17]
-      408 GETUPVAL                         R15 0
-      409 GETTABLEKS                       R15 R15 K60 ["dataSharingToggled"]
-      411 JUMPIFNOT                        R15 ; [+11]
-      412 NEWTABLE                         R15 0 1
-      414 GETUPVAL                         R16 22
-      415 GETTABLEKS                       R16 R16 K61 ["DataSharingLicenseTypes"]
-      417 GETTABLEKS                       R16 R16 K62 ["RobloxGlobal"]
-      419 SETLIST                          R15 R16 1 [1]
-      421 MOVE                             R14 R15
-      422 JUMP                             ; [+2]
-      423 NEWTABLE                         R14 0 0
-      425 GETUPVAL                         R15 23
-      426 GETTABLEKS                       R15 R15 K63 ["isEmissiveFromAttributes"]
-      428 MOVE                             R16 R10
-      429 CALL                             R15 1 1
-      430 GETUPVAL                         R18 24
-      431 GETUPVAL                         R19 0
-      432 GETTABLEKS                       R19 R19 K46 ["networkInterface"]
-      434 MOVE                             R20 R4
-      435 JUMPIFNOT                        R20 ; [+1]
-      436 GETTABLEN                        R20 R4 1
-      437 MOVE                             R21 R2
-      438 GETUPVAL                         R22 0
-      439 GETTABLEKS                       R22 R22 K32 ["name"]
-      441 GETUPVAL                         R24 0
-      442 GETTABLEKS                       R24 R24 K33 ["description"]
-      444 ORK                              R23 R24 K38 [""]
-      445 MOVE                             R24 R8
-      446 GETUPVAL                         R25 0
-      447 GETTABLEKS                       R25 R25 K39 ["localization"]
-      449 MOVE                             R26 R6
-      450 MOVE                             R27 R14
-      451 GETUPVAL                         R28 0
-      452 GETTABLEKS                       R28 R28 K50 ["publishService"]
-      454 JUMPIFNOT                        R9 ; [+4]
-      455 GETUPVAL                         R29 0
-      456 GETTABLEKS                       R29 R29 K34 ["groupId"]
-      458 JUMP                             ; [+1]
-      459 LOADNIL                          R29
-      460 MOVE                             R30 R15
-      461 CALL                             R18 12 -1
-      462 NAMECALL                         R16 R0 K25 ["dispatch"]
-      464 CALL                             R16 -1 0
-      465 RETURN                           R0 0
-      466 GETUPVAL                         R14 5
-      467 GETTABLEKS                       R14 R14 K64 ["isMarketplaceAsset"]
-      469 MOVE                             R15 R2
-      470 CALL                             R14 1 1
-      471 JUMPIFNOT                        R14 ; [+24]
-      472 GETUPVAL                         R14 8
-      473 MOVE                             R16 R3
-      474 NAMECALL                         R14 R14 K21 ["isOverride"]
-      476 CALL                             R14 2 1
-      477 JUMPIFNOT                        R14 ; [+18]
-      478 GETUPVAL                         R16 25
-      479 GETUPVAL                         R17 0
-      480 GETTABLEKS                       R17 R17 K46 ["networkInterface"]
-      482 GETUPVAL                         R18 0
-      483 GETTABLEKS                       R18 R18 K36 ["overrideAssetId"]
-      485 GETTABLEKS                       R19 R2 K65 ["Name"]
-      487 MOVE                             R20 R4
-      488 GETUPVAL                         R21 0
-      489 GETTABLEKS                       R21 R21 K39 ["localization"]
-      491 CALL                             R16 5 -1
-      492 NAMECALL                         R14 R0 K25 ["dispatch"]
-      494 CALL                             R14 -1 0
-      495 RETURN                           R0 0
-      496 GETUPVAL                         R16 26
-      497 DUPTABLE                         R17 K74 [{["networkInterface"], ["assetId"] = 0, ["assetTypeEnum"], ["name"], ["description"], ["copyOn"], ["commentOn"], ["groupId"], ["instances"], ["isMarketplaceModelsAsPackagesEnabled"], ["saleStatus"], ["price"], ["iconFile"], ["assetMediaUpdateData"], ["basePrice"]}]
-      498 GETUPVAL                         R18 0
-      499 GETTABLEKS                       R18 R18 K46 ["networkInterface"]
-      501 SETTABLEKS                       R18 R17 K46 ["networkInterface"]
-      503 SETTABLEKS                       R2 R17 K1 ["assetTypeEnum"]
-      505 GETUPVAL                         R18 0
-      506 GETTABLEKS                       R18 R18 K32 ["name"]
-      508 SETTABLEKS                       R18 R17 K32 ["name"]
-      510 GETUPVAL                         R19 0
-      511 GETTABLEKS                       R19 R19 K33 ["description"]
-      513 ORK                              R18 R19 K38 [""]
-      514 SETTABLEKS                       R18 R17 K33 ["description"]
-      516 GETUPVAL                         R18 0
-      517 GETTABLEKS                       R18 R18 K66 ["copyOn"]
-      519 SETTABLEKS                       R18 R17 K66 ["copyOn"]
-      521 GETUPVAL                         R18 0
-      522 GETTABLEKS                       R18 R18 K67 ["commentOn"]
-      524 SETTABLEKS                       R18 R17 K67 ["commentOn"]
-      526 GETUPVAL                         R18 0
-      527 GETTABLEKS                       R18 R18 K34 ["groupId"]
-      529 SETTABLEKS                       R18 R17 K34 ["groupId"]
-      531 SETTABLEKS                       R4 R17 K3 ["instances"]
-      533 JUMPIFNOT                        R13 ; [+2]
-      534 LOADB                            R18 1
-      535 JUMP                             ; [+1]
-      536 LOADNIL                          R18
-      537 SETTABLEKS                       R18 R17 K68 ["isMarketplaceModelsAsPackagesEnabled"]
-      539 GETUPVAL                         R18 0
-      540 GETTABLEKS                       R18 R18 K75 ["status"]
-      542 SETTABLEKS                       R18 R17 K69 ["saleStatus"]
-      544 GETUPVAL                         R18 0
-      545 GETTABLEKS                       R18 R18 K70 ["price"]
-      547 SETTABLEKS                       R18 R17 K70 ["price"]
-      549 GETUPVAL                         R18 0
-      550 GETTABLEKS                       R18 R18 K71 ["iconFile"]
-      552 SETTABLEKS                       R18 R17 K71 ["iconFile"]
-      554 GETUPVAL                         R18 0
-      555 GETTABLEKS                       R18 R18 K72 ["assetMediaUpdateData"]
-      557 SETTABLEKS                       R18 R17 K72 ["assetMediaUpdateData"]
-      559 JUMPIFNOT                        R12 ; [+3]
-      560 GETTABLEKS                       R18 R12 K73 ["basePrice"]
-      562 JUMP                             ; [+1]
-      563 LOADNIL                          R18
-      564 SETTABLEKS                       R18 R17 K73 ["basePrice"]
+      119 JUMPIFNOT                        R14 ; [+42]
+      120 LOADNIL                          R14
+      121 GETUPVAL                         R15 0
+      122 GETTABLEKS                       R15 R15 K26 ["thumbnailSkinColor"]
+      124 JUMPIFNOT                        R15 ; [+23]
+      125 GETUPVAL                         R15 8
+      126 MOVE                             R17 R3
+      127 NAMECALL                         R15 R15 K21 ["isOverride"]
+      129 CALL                             R15 2 1
+      130 JUMPIF                           R15 ; [+17]
+      131 GETUPVAL                         R15 11
+      132 GETTABLEKS                       R15 R15 K22 ["canApply"]
+      134 MOVE                             R16 R2
+      135 MOVE                             R17 R4
+      136 CALL                             R15 2 1
+      137 JUMPIFNOT                        R15 ; [+10]
+      138 GETUPVAL                         R15 0
+      139 GETTABLEKS                       R14 R15 K26 ["thumbnailSkinColor"]
+      141 GETUPVAL                         R15 11
+      142 GETTABLEKS                       R15 R15 K23 ["prepareInstancesForUpload"]
+      144 MOVE                             R16 R4
+      145 MOVE                             R17 R14
+      146 CALL                             R15 2 1
+      147 MOVE                             R4 R15
+      148 GETUPVAL                         R17 9
+      149 DUPTABLE                         R18 K27 [{"thumbnailSkinColor"}]
+      150 JUMPIFNOT                        R14 ; [+2]
+      151 MOVE                             R19 R14
+      152 JUMP                             ; [+3]
+      153 GETUPVAL                         R19 12
+      154 GETTABLEKS                       R19 R19 K28 ["None"]
+      156 SETTABLEKS                       R19 R18 K26 ["thumbnailSkinColor"]
+      158 CALL                             R17 1 -1
+      159 NAMECALL                         R15 R0 K25 ["dispatch"]
+      161 CALL                             R15 -1 0
+      162 GETUPVAL                         R14 13
+      163 CALL                             R14 0 1
+      164 JUMPIFNOT                        R14 ; [+63]
+      165 GETUPVAL                         R14 5
+      166 GETTABLEKS                       R14 R14 K29 ["isTextDocumentAsset"]
+      168 MOVE                             R15 R2
+      169 CALL                             R14 1 1
+      170 JUMPIFNOT                        R14 ; [+57]
+      171 MOVE                             R14 R4
+      172 JUMPIFNOT                        R14 ; [+1]
+      173 GETTABLEN                        R14 R4 1
+      174 LOADB                            R16 0
+      175 JUMPIFEQKNIL                     R14 ; [+5]
+      177 LOADK                            R18 K30 ["TextDocument"]
+      178 NAMECALL                         R16 R14 K31 ["IsA"]
+      180 CALL                             R16 2 1
+      181 FASTCALL2K                       ASSERT R16 K32 ; [+4]
+      183 LOADK                            R17 K32 ["TextDocument upload requires a TextDocument"]
+      184 GETIMPORT                        R15 K34 [assert]
+      186 CALL                             R15 2 0
+      187 GETUPVAL                         R17 14
+      188 DUPTABLE                         R18 K40 [{"name", "description", "groupId", "instance", "overrideAssetId"}]
+      189 GETUPVAL                         R19 0
+      190 GETTABLEKS                       R19 R19 K35 ["name"]
+      192 SETTABLEKS                       R19 R18 K35 ["name"]
+      194 GETUPVAL                         R20 0
+      195 GETTABLEKS                       R20 R20 K36 ["description"]
+      197 ORK                              R19 R20 K41 [""]
+      198 SETTABLEKS                       R19 R18 K36 ["description"]
+      200 GETUPVAL                         R19 0
+      201 GETTABLEKS                       R19 R19 K37 ["groupId"]
+      203 SETTABLEKS                       R19 R18 K37 ["groupId"]
+      205 SETTABLEKS                       R14 R18 K38 ["instance"]
+      207 GETUPVAL                         R20 8
+      208 MOVE                             R22 R3
+      209 NAMECALL                         R20 R20 K21 ["isOverride"]
+      211 CALL                             R20 2 1
+      212 JUMPIFNOT                        R20 ; [+4]
+      213 GETUPVAL                         R19 0
+      214 GETTABLEKS                       R19 R19 K39 ["overrideAssetId"]
+      216 JUMP                             ; [+1]
+      217 LOADNIL                          R19
+      218 SETTABLEKS                       R19 R18 K39 ["overrideAssetId"]
+      220 GETUPVAL                         R19 0
+      221 GETTABLEKS                       R19 R19 K42 ["localization"]
+      223 CALL                             R17 2 -1
+      224 NAMECALL                         R15 R0 K25 ["dispatch"]
+      226 CALL                             R15 -1 0
+      227 RETURN                           R0 0
+      228 GETIMPORT                        R14 K46 [Enum.AssetType.Animation]
+      230 JUMPIFEQ                         R2 R14 ; [+5]
+      232 GETIMPORT                        R14 K48 [Enum.AssetType.EmoteAnimation]
+      234 JUMPIFNOTEQ                      R2 R14 ; [+63]
+      236 GETUPVAL                         R14 8
+      237 MOVE                             R16 R3
+      238 NAMECALL                         R14 R14 K21 ["isOverride"]
+      240 CALL                             R14 2 1
+      241 JUMPIFNOT                        R14 ; [+13]
+      242 GETUPVAL                         R16 15
+      243 GETUPVAL                         R17 0
+      244 GETTABLEKS                       R17 R17 K49 ["networkInterface"]
+      246 GETUPVAL                         R18 0
+      247 GETTABLEKS                       R18 R18 K39 ["overrideAssetId"]
+      249 MOVE                             R19 R4
+      250 CALL                             R16 3 -1
+      251 NAMECALL                         R14 R0 K25 ["dispatch"]
+      253 CALL                             R14 -1 0
+      254 RETURN                           R0 0
+      255 GETUPVAL                         R16 16
+      256 DUPTABLE                         R17 K54 [{["networkInterface"], ["assetId"] = 0, ["name"], ["description"], ["userId"], ["groupId"], ["assetTypeEnum"], ["expectedPrice"], ["instance"], ["publishService"]}]
+      257 GETUPVAL                         R18 0
+      258 GETTABLEKS                       R18 R18 K49 ["networkInterface"]
+      260 SETTABLEKS                       R18 R17 K49 ["networkInterface"]
+      262 GETUPVAL                         R18 0
+      263 GETTABLEKS                       R18 R18 K35 ["name"]
+      265 SETTABLEKS                       R18 R17 K35 ["name"]
+      267 GETUPVAL                         R19 0
+      268 GETTABLEKS                       R19 R19 K36 ["description"]
+      270 ORK                              R18 R19 K41 [""]
+      271 SETTABLEKS                       R18 R17 K36 ["description"]
+      273 GETUPVAL                         R18 17
+      274 CALL                             R18 0 1
+      275 SETTABLEKS                       R18 R17 K51 ["userId"]
+      277 GETUPVAL                         R18 0
+      278 GETTABLEKS                       R18 R18 K37 ["groupId"]
+      280 SETTABLEKS                       R18 R17 K37 ["groupId"]
+      282 SETTABLEKS                       R2 R17 K1 ["assetTypeEnum"]
+      284 SETTABLEKS                       R6 R17 K52 ["expectedPrice"]
+      286 SETTABLEKS                       R4 R17 K38 ["instance"]
+      288 GETUPVAL                         R18 0
+      289 GETTABLEKS                       R18 R18 K53 ["publishService"]
+      291 SETTABLEKS                       R18 R17 K53 ["publishService"]
+      293 CALL                             R16 1 -1
+      294 NAMECALL                         R14 R0 K25 ["dispatch"]
+      296 CALL                             R14 -1 0
+      297 RETURN                           R0 0
+      298 GETUPVAL                         R14 5
+      299 GETTABLEKS                       R14 R14 K55 ["isCatalogAsset"]
+      301 MOVE                             R15 R2
+      302 CALL                             R14 1 1
+      303 JUMPIFNOT                        R14 ; [+138]
+      304 GETUPVAL                         R14 18
+      305 CALL                             R14 0 1
+      306 JUMPIFNOT                        R14 ; [+68]
+      307 GETUPVAL                         R14 5
+      308 GETTABLEKS                       R14 R14 K56 ["isAvatarItemUpdateSupported"]
+      310 MOVE                             R15 R2
+      311 CALL                             R14 1 1
+      312 JUMPIFNOT                        R14 ; [+62]
+      313 GETUPVAL                         R14 8
+      314 MOVE                             R16 R3
+      315 NAMECALL                         R14 R14 K21 ["isOverride"]
+      317 CALL                             R14 2 1
+      318 JUMPIFNOT                        R14 ; [+56]
+      319 GETUPVAL                         R14 0
+      320 GETTABLEKS                       R14 R14 K39 ["overrideAssetId"]
+      322 JUMPIFNOT                        R14 ; [+52]
+      323 GETUPVAL                         R14 19
+      324 MOVE                             R15 R4
+      325 CALL                             R14 1 1
+      326 GETUPVAL                         R17 20
+      327 DUPTABLE                         R18 K59 [{"networkInterface", "name", "description", "assetTypeEnum", "instances", "groupId", "originalAssetId", "dataSharingLicenseTypes", "localization", "uploadFee"}]
+      328 GETUPVAL                         R19 0
+      329 GETTABLEKS                       R19 R19 K49 ["networkInterface"]
+      331 SETTABLEKS                       R19 R18 K49 ["networkInterface"]
+      333 GETUPVAL                         R19 0
+      334 GETTABLEKS                       R19 R19 K35 ["name"]
+      336 SETTABLEKS                       R19 R18 K35 ["name"]
+      338 GETUPVAL                         R20 0
+      339 GETTABLEKS                       R20 R20 K36 ["description"]
+      341 ORK                              R19 R20 K41 [""]
+      342 SETTABLEKS                       R19 R18 K36 ["description"]
+      344 SETTABLEKS                       R2 R18 K1 ["assetTypeEnum"]
+      346 SETTABLEKS                       R14 R18 K3 ["instances"]
+      348 GETUPVAL                         R19 0
+      349 GETTABLEKS                       R19 R19 K37 ["groupId"]
+      351 SETTABLEKS                       R19 R18 K37 ["groupId"]
+      353 GETUPVAL                         R19 0
+      354 GETTABLEKS                       R19 R19 K39 ["overrideAssetId"]
+      356 SETTABLEKS                       R19 R18 K57 ["originalAssetId"]
+      358 GETUPVAL                         R19 0
+      359 GETTABLEKS                       R19 R19 K58 ["dataSharingLicenseTypes"]
+      361 SETTABLEKS                       R19 R18 K58 ["dataSharingLicenseTypes"]
+      363 GETUPVAL                         R19 0
+      364 GETTABLEKS                       R19 R19 K42 ["localization"]
+      366 SETTABLEKS                       R19 R18 K42 ["localization"]
+      368 SETTABLEKS                       R6 R18 K5 ["uploadFee"]
+      370 CALL                             R17 1 -1
+      371 NAMECALL                         R15 R0 K25 ["dispatch"]
+      373 CALL                             R15 -1 0
+      374 RETURN                           R0 0
+      375 JUMPIFNOT                        R5 ; [+34]
+      376 GETUPVAL                         R14 19
+      377 MOVE                             R15 R4
+      378 CALL                             R14 1 1
+      379 GETUPVAL                         R17 21
+      380 GETUPVAL                         R18 0
+      381 GETTABLEKS                       R18 R18 K49 ["networkInterface"]
+      383 GETUPVAL                         R19 0
+      384 GETTABLEKS                       R19 R19 K35 ["name"]
+      386 GETUPVAL                         R21 0
+      387 GETTABLEKS                       R21 R21 K36 ["description"]
+      389 ORK                              R20 R21 K41 [""]
+      390 MOVE                             R21 R2
+      391 MOVE                             R22 R14
+      392 GETUPVAL                         R23 0
+      393 GETTABLEKS                       R23 R23 K37 ["groupId"]
+      395 GETUPVAL                         R24 0
+      396 GETTABLEKS                       R24 R24 K58 ["dataSharingLicenseTypes"]
+      398 GETUPVAL                         R25 0
+      399 GETTABLEKS                       R25 R25 K42 ["localization"]
+      401 MOVE                             R26 R6
+      402 GETUPVAL                         R27 0
+      403 GETTABLEKS                       R27 R27 K60 ["publishOnApprovalCreationContext"]
+      405 CALL                             R17 10 -1
+      406 NAMECALL                         R15 R0 K25 ["dispatch"]
+      408 CALL                             R15 -1 0
+      409 RETURN                           R0 0
+      410 GETUPVAL                         R14 22
+      411 CALL                             R14 0 1
+      412 JUMPIF                           R14 ; [+205]
+      413 GETUPVAL                         R14 23
+      414 MOVE                             R15 R7
+      415 MOVE                             R16 R2
+      416 CALL                             R14 2 1
+      417 GETUPVAL                         R17 24
+      418 GETUPVAL                         R18 0
+      419 GETTABLEKS                       R18 R18 K49 ["networkInterface"]
+      421 GETUPVAL                         R19 0
+      422 GETTABLEKS                       R19 R19 K35 ["name"]
+      424 MOVE                             R20 R14
+      425 GETUPVAL                         R22 0
+      426 GETTABLEKS                       R22 R22 K36 ["description"]
+      428 ORK                              R21 R22 K41 [""]
+      429 MOVE                             R22 R2
+      430 MOVE                             R23 R4
+      431 GETUPVAL                         R24 0
+      432 GETTABLEKS                       R24 R24 K58 ["dataSharingLicenseTypes"]
+      434 GETUPVAL                         R25 0
+      435 GETTABLEKS                       R25 R25 K42 ["localization"]
+      437 CALL                             R17 8 -1
+      438 NAMECALL                         R15 R0 K25 ["dispatch"]
+      440 CALL                             R15 -1 0
+      441 RETURN                           R0 0
+      442 GETUPVAL                         R14 5
+      443 GETTABLEKS                       R14 R14 K61 ["isUGCBundleType"]
+      445 MOVE                             R15 R2
+      446 CALL                             R14 1 1
+      447 JUMPIFNOT                        R14 ; [+63]
+      448 LOADNIL                          R14
+      449 GETUPVAL                         R15 0
+      450 GETTABLEKS                       R15 R15 K62 ["dataSharingEnabled"]
+      452 JUMPIFNOT                        R15 ; [+17]
+      453 GETUPVAL                         R15 0
+      454 GETTABLEKS                       R15 R15 K63 ["dataSharingToggled"]
+      456 JUMPIFNOT                        R15 ; [+11]
+      457 NEWTABLE                         R15 0 1
+      459 GETUPVAL                         R16 25
+      460 GETTABLEKS                       R16 R16 K64 ["DataSharingLicenseTypes"]
+      462 GETTABLEKS                       R16 R16 K65 ["RobloxGlobal"]
+      464 SETLIST                          R15 R16 1 [1]
+      466 MOVE                             R14 R15
+      467 JUMP                             ; [+2]
+      468 NEWTABLE                         R14 0 0
+      470 GETUPVAL                         R15 26
+      471 GETTABLEKS                       R15 R15 K66 ["isEmissiveFromAttributes"]
+      473 MOVE                             R16 R10
+      474 CALL                             R15 1 1
+      475 GETUPVAL                         R18 27
+      476 GETUPVAL                         R19 0
+      477 GETTABLEKS                       R19 R19 K49 ["networkInterface"]
+      479 MOVE                             R20 R4
+      480 JUMPIFNOT                        R20 ; [+1]
+      481 GETTABLEN                        R20 R4 1
+      482 MOVE                             R21 R2
+      483 GETUPVAL                         R22 0
+      484 GETTABLEKS                       R22 R22 K35 ["name"]
+      486 GETUPVAL                         R24 0
+      487 GETTABLEKS                       R24 R24 K36 ["description"]
+      489 ORK                              R23 R24 K41 [""]
+      490 MOVE                             R24 R8
+      491 GETUPVAL                         R25 0
+      492 GETTABLEKS                       R25 R25 K42 ["localization"]
+      494 MOVE                             R26 R6
+      495 MOVE                             R27 R14
+      496 GETUPVAL                         R28 0
+      497 GETTABLEKS                       R28 R28 K53 ["publishService"]
+      499 JUMPIFNOT                        R9 ; [+4]
+      500 GETUPVAL                         R29 0
+      501 GETTABLEKS                       R29 R29 K37 ["groupId"]
+      503 JUMP                             ; [+1]
+      504 LOADNIL                          R29
+      505 MOVE                             R30 R15
+      506 CALL                             R18 12 -1
+      507 NAMECALL                         R16 R0 K25 ["dispatch"]
+      509 CALL                             R16 -1 0
+      510 RETURN                           R0 0
+      511 GETUPVAL                         R14 5
+      512 GETTABLEKS                       R14 R14 K67 ["isMarketplaceAsset"]
+      514 MOVE                             R15 R2
+      515 CALL                             R14 1 1
+      516 JUMPIFNOT                        R14 ; [+24]
+      517 GETUPVAL                         R14 8
+      518 MOVE                             R16 R3
+      519 NAMECALL                         R14 R14 K21 ["isOverride"]
+      521 CALL                             R14 2 1
+      522 JUMPIFNOT                        R14 ; [+18]
+      523 GETUPVAL                         R16 28
+      524 GETUPVAL                         R17 0
+      525 GETTABLEKS                       R17 R17 K49 ["networkInterface"]
+      527 GETUPVAL                         R18 0
+      528 GETTABLEKS                       R18 R18 K39 ["overrideAssetId"]
+      530 GETTABLEKS                       R19 R2 K68 ["Name"]
+      532 MOVE                             R20 R4
+      533 GETUPVAL                         R21 0
+      534 GETTABLEKS                       R21 R21 K42 ["localization"]
+      536 CALL                             R16 5 -1
+      537 NAMECALL                         R14 R0 K25 ["dispatch"]
+      539 CALL                             R14 -1 0
+      540 RETURN                           R0 0
+      541 GETUPVAL                         R16 29
+      542 DUPTABLE                         R17 K77 [{["networkInterface"], ["assetId"] = 0, ["assetTypeEnum"], ["name"], ["description"], ["copyOn"], ["commentOn"], ["groupId"], ["instances"], ["isMarketplaceModelsAsPackagesEnabled"], ["saleStatus"], ["price"], ["iconFile"], ["assetMediaUpdateData"], ["basePrice"]}]
+      543 GETUPVAL                         R18 0
+      544 GETTABLEKS                       R18 R18 K49 ["networkInterface"]
+      546 SETTABLEKS                       R18 R17 K49 ["networkInterface"]
+      548 SETTABLEKS                       R2 R17 K1 ["assetTypeEnum"]
+      550 GETUPVAL                         R18 0
+      551 GETTABLEKS                       R18 R18 K35 ["name"]
+      553 SETTABLEKS                       R18 R17 K35 ["name"]
+      555 GETUPVAL                         R19 0
+      556 GETTABLEKS                       R19 R19 K36 ["description"]
+      558 ORK                              R18 R19 K41 [""]
+      559 SETTABLEKS                       R18 R17 K36 ["description"]
+      561 GETUPVAL                         R18 0
+      562 GETTABLEKS                       R18 R18 K69 ["copyOn"]
+      564 SETTABLEKS                       R18 R17 K69 ["copyOn"]
       566 GETUPVAL                         R18 0
-      567 GETTABLEKS                       R18 R18 K39 ["localization"]
-      569 CALL                             R16 2 -1
-      570 NAMECALL                         R14 R0 K25 ["dispatch"]
-      572 CALL                             R14 -1 0
-      573 RETURN                           R0 0
+      567 GETTABLEKS                       R18 R18 K70 ["commentOn"]
+      569 SETTABLEKS                       R18 R17 K70 ["commentOn"]
+      571 GETUPVAL                         R18 0
+      572 GETTABLEKS                       R18 R18 K37 ["groupId"]
+      574 SETTABLEKS                       R18 R17 K37 ["groupId"]
+      576 SETTABLEKS                       R4 R17 K3 ["instances"]
+      578 JUMPIFNOT                        R13 ; [+2]
+      579 LOADB                            R18 1
+      580 JUMP                             ; [+1]
+      581 LOADNIL                          R18
+      582 SETTABLEKS                       R18 R17 K71 ["isMarketplaceModelsAsPackagesEnabled"]
+      584 GETUPVAL                         R18 0
+      585 GETTABLEKS                       R18 R18 K78 ["status"]
+      587 SETTABLEKS                       R18 R17 K72 ["saleStatus"]
+      589 GETUPVAL                         R18 0
+      590 GETTABLEKS                       R18 R18 K73 ["price"]
+      592 SETTABLEKS                       R18 R17 K73 ["price"]
+      594 GETUPVAL                         R18 0
+      595 GETTABLEKS                       R18 R18 K74 ["iconFile"]
+      597 SETTABLEKS                       R18 R17 K74 ["iconFile"]
+      599 GETUPVAL                         R18 0
+      600 GETTABLEKS                       R18 R18 K75 ["assetMediaUpdateData"]
+      602 SETTABLEKS                       R18 R17 K75 ["assetMediaUpdateData"]
+      604 JUMPIFNOT                        R12 ; [+3]
+      605 GETTABLEKS                       R18 R12 K76 ["basePrice"]
+      607 JUMP                             ; [+1]
+      608 LOADNIL                          R18
+      609 SETTABLEKS                       R18 R17 K76 ["basePrice"]
+      611 GETUPVAL                         R18 0
+      612 GETTABLEKS                       R18 R18 K42 ["localization"]
+      614 CALL                             R16 2 -1
+      615 NAMECALL                         R14 R0 K25 ["dispatch"]
+      617 CALL                             R14 -1 0
+      618 RETURN                           R0 0
 
 PROTO_3:
         0 NEWCLOSURE                       R1 P0
@@ -501,7 +538,10 @@ PROTO_3:
        25 CAPTURE                          UPVAL U23
        26 CAPTURE                          UPVAL U24
        27 CAPTURE                          UPVAL U25
-       28 RETURN                           R1 1
+       28 CAPTURE                          UPVAL U26
+       29 CAPTURE                          UPVAL U27
+       30 CAPTURE                          UPVAL U28
+       31 RETURN                           R1 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -538,126 +578,141 @@ MAIN:
        54 GETTABLEKS                       R7 R7 K11 ["Flags"]
        56 GETTABLEKS                       R7 R7 K15 ["getFFlagToolboxThumbnailCameraPresets"]
        58 CALL                             R6 1 1
-       59 GETTABLEKS                       R7 R0 K10 ["Src"]
-       61 GETTABLEKS                       R7 R7 K16 ["Util"]
-       63 GETIMPORT                        R8 K9 [require]
-       65 GETTABLEKS                       R9 R7 K17 ["AssetConfigUtil"]
-       67 CALL                             R8 1 1
-       68 GETIMPORT                        R9 K9 [require]
-       70 GETTABLEKS                       R10 R7 K18 ["ThumbnailCameraPresets"]
-       72 CALL                             R9 1 1
-       73 GETIMPORT                        R10 K9 [require]
-       75 GETTABLEKS                       R11 R7 K19 ["Constants"]
-       77 CALL                             R10 1 1
-       78 GETIMPORT                        R11 K9 [require]
-       80 GETTABLEKS                       R12 R7 K20 ["MetadataType"]
-       82 CALL                             R11 1 1
-       83 GETIMPORT                        R12 K9 [require]
-       85 GETTABLEKS                       R13 R7 K21 ["FiatUtil"]
-       87 CALL                             R12 1 1
-       88 GETIMPORT                        R13 K9 [require]
-       90 GETTABLEKS                       R14 R7 K22 ["getUserId"]
-       92 CALL                             R13 1 1
-       93 GETIMPORT                        R14 K9 [require]
-       95 GETTABLEKS                       R15 R7 K23 ["fixUpPreValidation"]
-       97 CALL                             R14 1 1
-       98 GETIMPORT                        R15 K9 [require]
-      100 GETTABLEKS                       R16 R0 K10 ["Src"]
-      102 GETTABLEKS                       R16 R16 K11 ["Flags"]
-      104 GETTABLEKS                       R16 R16 K24 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
+       59 GETIMPORT                        R7 K9 [require]
+       61 GETTABLEKS                       R8 R0 K10 ["Src"]
+       63 GETTABLEKS                       R8 R8 K11 ["Flags"]
+       65 GETTABLEKS                       R8 R8 K16 ["getFFlagToolboxThumbnailSkinColor"]
+       67 CALL                             R7 1 1
+       68 GETTABLEKS                       R8 R0 K10 ["Src"]
+       70 GETTABLEKS                       R8 R8 K17 ["Util"]
+       72 GETIMPORT                        R9 K9 [require]
+       74 GETTABLEKS                       R10 R8 K18 ["AssetConfigUtil"]
+       76 CALL                             R9 1 1
+       77 GETIMPORT                        R10 K9 [require]
+       79 GETTABLEKS                       R11 R8 K19 ["ThumbnailCameraPresets"]
+       81 CALL                             R10 1 1
+       82 GETIMPORT                        R11 K9 [require]
+       84 GETTABLEKS                       R12 R8 K20 ["ThumbnailSkinColor"]
+       86 CALL                             R11 1 1
+       87 GETIMPORT                        R12 K9 [require]
+       89 GETTABLEKS                       R13 R8 K21 ["Constants"]
+       91 CALL                             R12 1 1
+       92 GETIMPORT                        R13 K9 [require]
+       94 GETTABLEKS                       R14 R8 K22 ["MetadataType"]
+       96 CALL                             R13 1 1
+       97 GETIMPORT                        R14 K9 [require]
+       99 GETTABLEKS                       R15 R8 K23 ["FiatUtil"]
+      101 CALL                             R14 1 1
+      102 GETIMPORT                        R15 K9 [require]
+      104 GETTABLEKS                       R16 R8 K24 ["getUserId"]
       106 CALL                             R15 1 1
       107 GETIMPORT                        R16 K9 [require]
-      109 GETTABLEKS                       R17 R7 K25 ["Services"]
+      109 GETTABLEKS                       R17 R8 K25 ["fixUpPreValidation"]
       111 CALL                             R16 1 1
-      112 GETTABLEKS                       R16 R16 K26 ["GetService"]
-      114 LOADK                            R17 K27 ["AssetQualityService"]
-      115 CALL                             R16 1 1
-      116 LOADNIL                          R17
-      117 JUMPIFNOT                        R2 ; [+6]
-      118 GETIMPORT                        R18 K9 [require]
-      120 GETTABLEKS                       R19 R7 K28 ["getIsIXPVariableEnabled"]
-      122 CALL                             R18 1 1
-      123 MOVE                             R17 R18
-      124 GETIMPORT                        R18 K9 [require]
-      126 GETTABLEKS                       R19 R0 K10 ["Src"]
-      128 GETTABLEKS                       R19 R19 K29 ["Types"]
-      130 GETTABLEKS                       R19 R19 K30 ["ConfigTypes"]
-      132 CALL                             R18 1 1
-      133 GETIMPORT                        R19 K9 [require]
-      135 GETTABLEKS                       R20 R0 K10 ["Src"]
-      137 GETTABLEKS                       R20 R20 K31 ["Actions"]
-      139 GETTABLEKS                       R20 R20 K32 ["UpdateAssetConfigStore"]
-      141 CALL                             R19 1 1
-      142 GETTABLEKS                       R20 R0 K10 ["Src"]
-      144 GETTABLEKS                       R20 R20 K33 ["Networking"]
-      146 GETTABLEKS                       R20 R20 K34 ["Requests"]
-      148 LOADNIL                          R21
-      149 MOVE                             R22 R4
-      150 CALL                             R22 0 1
-      151 JUMPIF                           R22 ; [+6]
-      152 GETIMPORT                        R22 K9 [require]
-      154 GETTABLEKS                       R23 R20 K35 ["UploadCatalogItemRequest"]
-      156 CALL                             R22 1 1
-      157 MOVE                             R21 R22
-      158 GETIMPORT                        R22 K9 [require]
-      160 GETTABLEKS                       R23 R20 K36 ["PostUploadAssetRequest"]
+      112 GETIMPORT                        R17 K9 [require]
+      114 GETTABLEKS                       R18 R0 K10 ["Src"]
+      116 GETTABLEKS                       R18 R18 K11 ["Flags"]
+      118 GETTABLEKS                       R18 R18 K26 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
+      120 CALL                             R17 1 1
+      121 GETIMPORT                        R18 K9 [require]
+      123 GETTABLEKS                       R19 R8 K27 ["Services"]
+      125 CALL                             R18 1 1
+      126 GETTABLEKS                       R18 R18 K28 ["GetService"]
+      128 LOADK                            R19 K29 ["AssetQualityService"]
+      129 CALL                             R18 1 1
+      130 LOADNIL                          R19
+      131 JUMPIFNOT                        R2 ; [+6]
+      132 GETIMPORT                        R20 K9 [require]
+      134 GETTABLEKS                       R21 R8 K30 ["getIsIXPVariableEnabled"]
+      136 CALL                             R20 1 1
+      137 MOVE                             R19 R20
+      138 GETIMPORT                        R20 K9 [require]
+      140 GETTABLEKS                       R21 R0 K31 ["Packages"]
+      142 GETTABLEKS                       R21 R21 K32 ["Cryo"]
+      144 CALL                             R20 1 1
+      145 GETIMPORT                        R21 K9 [require]
+      147 GETTABLEKS                       R22 R0 K10 ["Src"]
+      149 GETTABLEKS                       R22 R22 K33 ["Types"]
+      151 GETTABLEKS                       R22 R22 K34 ["ConfigTypes"]
+      153 CALL                             R21 1 1
+      154 GETIMPORT                        R22 K9 [require]
+      156 GETTABLEKS                       R23 R0 K10 ["Src"]
+      158 GETTABLEKS                       R23 R23 K35 ["Actions"]
+      160 GETTABLEKS                       R23 R23 K36 ["UpdateAssetConfigStore"]
       162 CALL                             R22 1 1
-      163 GETIMPORT                        R23 K9 [require]
-      165 GETTABLEKS                       R24 R20 K37 ["PostUploadTextDocumentRequest"]
-      167 CALL                             R23 1 1
-      168 GETIMPORT                        R24 K9 [require]
-      170 GETTABLEKS                       R25 R20 K38 ["PostOverrideAssetRequest"]
-      172 CALL                             R24 1 1
+      163 GETTABLEKS                       R23 R0 K10 ["Src"]
+      165 GETTABLEKS                       R23 R23 K37 ["Networking"]
+      167 GETTABLEKS                       R23 R23 K38 ["Requests"]
+      169 LOADNIL                          R24
+      170 MOVE                             R25 R4
+      171 CALL                             R25 0 1
+      172 JUMPIF                           R25 ; [+6]
       173 GETIMPORT                        R25 K9 [require]
-      175 GETTABLEKS                       R26 R20 K39 ["PostUploadAnimationRequest"]
+      175 GETTABLEKS                       R26 R23 K39 ["UploadCatalogItemRequest"]
       177 CALL                             R25 1 1
-      178 GETIMPORT                        R26 K9 [require]
-      180 GETTABLEKS                       R27 R20 K40 ["PostOverrideAnimationRequest"]
-      182 CALL                             R26 1 1
-      183 GETIMPORT                        R27 K9 [require]
-      185 GETTABLEKS                       R28 R20 K41 ["UGCBundleUploadRequest"]
-      187 CALL                             R27 1 1
-      188 GETIMPORT                        R28 K9 [require]
-      190 GETTABLEKS                       R29 R20 K42 ["UGCAccessoryUploadRequest"]
-      192 CALL                             R28 1 1
-      193 GETIMPORT                        R29 K9 [require]
-      195 GETTABLEKS                       R30 R20 K43 ["AvatarItemUpdateUploadRequest"]
-      197 CALL                             R29 1 1
-      198 LOADNIL                          R30
-      199 MOVE                             R31 R4
-      200 CALL                             R31 0 1
-      201 JUMPIF                           R31 ; [+1]
-      202 DUPCLOSURE                       R30 K44 [PROTO_0]
-      203 DUPCLOSURE                       R31 K45 [PROTO_1]
-      204 CAPTURE                          VAL R15
-      205 CAPTURE                          VAL R16
-      206 CAPTURE                          VAL R14
-      207 NEWCLOSURE                       R32 P2
-      208 CAPTURE                          VAL R12
-      209 CAPTURE                          VAL R1
-      210 CAPTURE                          VAL R2
-      211 CAPTURE                          REF R17
-      212 CAPTURE                          VAL R8
-      213 CAPTURE                          VAL R6
-      214 CAPTURE                          VAL R9
-      215 CAPTURE                          VAL R18
-      216 CAPTURE                          VAL R19
-      217 CAPTURE                          VAL R5
-      218 CAPTURE                          VAL R23
-      219 CAPTURE                          VAL R26
-      220 CAPTURE                          VAL R25
-      221 CAPTURE                          VAL R13
-      222 CAPTURE                          VAL R3
-      223 CAPTURE                          VAL R31
-      224 CAPTURE                          VAL R29
-      225 CAPTURE                          VAL R28
-      226 CAPTURE                          VAL R4
-      227 CAPTURE                          REF R30
-      228 CAPTURE                          REF R21
-      229 CAPTURE                          VAL R10
-      230 CAPTURE                          VAL R11
-      231 CAPTURE                          VAL R27
-      232 CAPTURE                          VAL R24
-      233 CAPTURE                          VAL R22
-      234 CLOSEUPVALS                      R17
-      235 RETURN                           R32 1
+      178 MOVE                             R24 R25
+      179 GETIMPORT                        R25 K9 [require]
+      181 GETTABLEKS                       R26 R23 K40 ["PostUploadAssetRequest"]
+      183 CALL                             R25 1 1
+      184 GETIMPORT                        R26 K9 [require]
+      186 GETTABLEKS                       R27 R23 K41 ["PostUploadTextDocumentRequest"]
+      188 CALL                             R26 1 1
+      189 GETIMPORT                        R27 K9 [require]
+      191 GETTABLEKS                       R28 R23 K42 ["PostOverrideAssetRequest"]
+      193 CALL                             R27 1 1
+      194 GETIMPORT                        R28 K9 [require]
+      196 GETTABLEKS                       R29 R23 K43 ["PostUploadAnimationRequest"]
+      198 CALL                             R28 1 1
+      199 GETIMPORT                        R29 K9 [require]
+      201 GETTABLEKS                       R30 R23 K44 ["PostOverrideAnimationRequest"]
+      203 CALL                             R29 1 1
+      204 GETIMPORT                        R30 K9 [require]
+      206 GETTABLEKS                       R31 R23 K45 ["UGCBundleUploadRequest"]
+      208 CALL                             R30 1 1
+      209 GETIMPORT                        R31 K9 [require]
+      211 GETTABLEKS                       R32 R23 K46 ["UGCAccessoryUploadRequest"]
+      213 CALL                             R31 1 1
+      214 GETIMPORT                        R32 K9 [require]
+      216 GETTABLEKS                       R33 R23 K47 ["AvatarItemUpdateUploadRequest"]
+      218 CALL                             R32 1 1
+      219 LOADNIL                          R33
+      220 MOVE                             R34 R4
+      221 CALL                             R34 0 1
+      222 JUMPIF                           R34 ; [+1]
+      223 DUPCLOSURE                       R33 K48 [PROTO_0]
+      224 DUPCLOSURE                       R34 K49 [PROTO_1]
+      225 CAPTURE                          VAL R17
+      226 CAPTURE                          VAL R18
+      227 CAPTURE                          VAL R16
+      228 NEWCLOSURE                       R35 P2
+      229 CAPTURE                          VAL R14
+      230 CAPTURE                          VAL R1
+      231 CAPTURE                          VAL R2
+      232 CAPTURE                          REF R19
+      233 CAPTURE                          VAL R9
+      234 CAPTURE                          VAL R6
+      235 CAPTURE                          VAL R10
+      236 CAPTURE                          VAL R21
+      237 CAPTURE                          VAL R22
+      238 CAPTURE                          VAL R7
+      239 CAPTURE                          VAL R11
+      240 CAPTURE                          VAL R20
+      241 CAPTURE                          VAL R5
+      242 CAPTURE                          VAL R26
+      243 CAPTURE                          VAL R29
+      244 CAPTURE                          VAL R28
+      245 CAPTURE                          VAL R15
+      246 CAPTURE                          VAL R3
+      247 CAPTURE                          VAL R34
+      248 CAPTURE                          VAL R32
+      249 CAPTURE                          VAL R31
+      250 CAPTURE                          VAL R4
+      251 CAPTURE                          REF R33
+      252 CAPTURE                          REF R24
+      253 CAPTURE                          VAL R12
+      254 CAPTURE                          VAL R13
+      255 CAPTURE                          VAL R30
+      256 CAPTURE                          VAL R27
+      257 CAPTURE                          VAL R25
+      258 CLOSEUPVALS                      R19
+      259 RETURN                           R35 1

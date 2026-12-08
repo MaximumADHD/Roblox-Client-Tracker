@@ -62,15 +62,13 @@ PROTO_3:
        23 SETTABLEKS                       R5 R4 K5 ["OnExpansionChange"]
        25 GETTABLEKS                       R5 R0 K12 ["onSelectTarget"]
        27 SETTABLEKS                       R5 R4 K6 ["OnSelectionChange"]
-       29 GETIMPORT                        R5 K15 [UDim2.new]
+       29 GETIMPORT                        R5 K15 [UDim2.fromScale]
        31 LOADN                            R6 1
-       32 LOADN                            R7 0
-       33 LOADN                            R8 1
-       34 LOADN                            R9 0
-       35 CALL                             R5 4 1
-       36 SETTABLEKS                       R5 R4 K7 ["Size"]
-       38 CALL                             R2 2 -1
-       39 RETURN                           R2 -1
+       32 LOADN                            R7 1
+       33 CALL                             R5 2 1
+       34 SETTABLEKS                       R5 R4 K7 ["Size"]
+       36 CALL                             R2 2 -1
+       37 RETURN                           R2 -1
 
 PROTO_4:
         0 DUPTABLE                         R2 K2 [{"Instances", "Expansion"}]

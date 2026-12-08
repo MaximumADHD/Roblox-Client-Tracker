@@ -112,34 +112,32 @@ PROTO_3:
        98 GETTABLEKS                       R21 R6 K36 ["BorderSize"]
       100 CALL                             R17 4 1
       101 SETTABLEKS                       R17 R16 K21 ["Size"]
-      103 GETIMPORT                        R17 K25 [UDim2.new]
+      103 GETIMPORT                        R17 K38 [UDim2.fromScale]
       105 LOADN                            R18 0
-      106 LOADN                            R19 0
-      107 LOADN                            R20 1
-      108 LOADN                            R21 0
-      109 CALL                             R17 4 1
-      110 SETTABLEKS                       R17 R16 K30 ["Position"]
-      112 GETIMPORT                        R17 K38 [Vector2.new]
-      114 LOADN                            R18 0
-      115 LOADN                            R19 1
-      116 CALL                             R17 2 1
-      117 SETTABLEKS                       R17 R16 K31 ["AnchorPoint"]
-      119 GETTABLEKS                       R17 R6 K39 ["BorderColor"]
-      121 SETTABLEKS                       R17 R16 K32 ["BackgroundColor"]
-      123 CALL                             R14 2 1
-      124 SETTABLEKS                       R14 R13 K27 ["BottomLine"]
-      126 GETUPVAL                         R14 3
-      127 GETTABLEKS                       R14 R14 K20 ["createElement"]
-      129 GETUPVAL                         R15 5
-      130 DUPTABLE                         R16 K41 [{"Tabs", "OnTabSelected", "SelectedTab"}]
-      131 SETTABLEKS                       R7 R16 K28 ["Tabs"]
-      133 GETTABLEKS                       R17 R0 K42 ["onClick"]
-      135 SETTABLEKS                       R17 R16 K40 ["OnTabSelected"]
-      137 SETTABLEKS                       R9 R16 K3 ["SelectedTab"]
-      139 CALL                             R14 2 1
-      140 SETTABLEKS                       R14 R13 K28 ["Tabs"]
-      142 CALL                             R10 3 -1
-      143 RETURN                           R10 -1
+      106 LOADN                            R19 1
+      107 CALL                             R17 2 1
+      108 SETTABLEKS                       R17 R16 K30 ["Position"]
+      110 GETIMPORT                        R17 K40 [Vector2.new]
+      112 LOADN                            R18 0
+      113 LOADN                            R19 1
+      114 CALL                             R17 2 1
+      115 SETTABLEKS                       R17 R16 K31 ["AnchorPoint"]
+      117 GETTABLEKS                       R17 R6 K41 ["BorderColor"]
+      119 SETTABLEKS                       R17 R16 K32 ["BackgroundColor"]
+      121 CALL                             R14 2 1
+      122 SETTABLEKS                       R14 R13 K27 ["BottomLine"]
+      124 GETUPVAL                         R14 3
+      125 GETTABLEKS                       R14 R14 K20 ["createElement"]
+      127 GETUPVAL                         R15 5
+      128 DUPTABLE                         R16 K43 [{"Tabs", "OnTabSelected", "SelectedTab"}]
+      129 SETTABLEKS                       R7 R16 K28 ["Tabs"]
+      131 GETTABLEKS                       R17 R0 K44 ["onClick"]
+      133 SETTABLEKS                       R17 R16 K42 ["OnTabSelected"]
+      135 SETTABLEKS                       R9 R16 K3 ["SelectedTab"]
+      137 CALL                             R14 2 1
+      138 SETTABLEKS                       R14 R13 K28 ["Tabs"]
+      140 CALL                             R10 3 -1
+      141 RETURN                           R10 -1
 
 PROTO_4:
         0 GETTABLEKS                       R2 R0 K0 ["previewStatus"]

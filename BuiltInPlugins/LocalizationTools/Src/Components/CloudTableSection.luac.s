@@ -149,7 +149,7 @@ PROTO_7:
        31 LOADB                            R7 0 +1
        32 LOADB                            R7 1
        33 LOADNIL                          R8
-       34 JUMPIFNOT                        R7 ; [+181]
+       34 JUMPIFNOT                        R7 ; [+179]
        35 DUPTABLE                         R9 K15 [{"Padding", "Download", "Update", "Collapsible", "LinkTextFrame"}]
        36 GETUPVAL                         R10 1
        37 GETTABLEKS                       R10 R10 K16 ["createElement"]
@@ -246,116 +246,114 @@ PROTO_7:
       165 LOADK                            R19 K62 [0.5]
       166 CALL                             R17 2 1
       167 SETTABLEKS                       R17 R16 K55 ["AnchorPoint"]
-      169 GETIMPORT                        R17 K51 [UDim2.new]
+      169 GETIMPORT                        R17 K64 [UDim2.fromScale]
       171 LOADN                            R18 0
-      172 LOADN                            R19 0
-      173 LOADK                            R20 K62 [0.5]
-      174 LOADN                            R21 0
-      175 CALL                             R17 4 1
-      176 SETTABLEKS                       R17 R16 K56 ["Position"]
-      178 GETTABLEKS                       R17 R0 K63 ["openLocalizationSettings"]
-      180 SETTABLEKS                       R17 R16 K57 ["OnClick"]
-      182 LOADK                            R19 K31 ["CloudTableSection"]
-      183 LOADK                            R20 K64 ["CloudTablePageLinkText"]
-      184 NAMECALL                         R17 R3 K33 ["getText"]
-      186 CALL                             R17 3 1
-      187 SETTABLEKS                       R17 R16 K58 ["Text"]
-      189 CALL                             R14 2 1
-      190 SETTABLEKS                       R14 R13 K53 ["LinkText"]
-      192 CALL                             R10 3 1
-      193 SETTABLEKS                       R10 R9 K14 ["LinkTextFrame"]
-      195 GETUPVAL                         R10 1
-      196 GETTABLEKS                       R10 R10 K16 ["createElement"]
-      198 GETUPVAL                         R11 5
-      199 DUPTABLE                         R12 K68 [{["AutomaticSize"], ["HorizontalAlignment"], ["Layout"], ["LayoutOrder"] = 2}]
-      200 GETIMPORT                        R13 K71 [Enum.AutomaticSize.Y]
-      202 SETTABLEKS                       R13 R12 K65 ["AutomaticSize"]
-      204 GETIMPORT                        R13 K73 [Enum.HorizontalAlignment.Left]
-      206 SETTABLEKS                       R13 R12 K66 ["HorizontalAlignment"]
-      208 GETIMPORT                        R13 K76 [Enum.FillDirection.Vertical]
-      210 SETTABLEKS                       R13 R12 K67 ["Layout"]
-      212 MOVE                             R13 R9
-      213 CALL                             R10 3 1
-      214 MOVE                             R8 R10
-      215 JUMP                             ; [+56]
-      216 GETUPVAL                         R9 1
-      217 GETTABLEKS                       R9 R9 K16 ["createElement"]
-      219 GETUPVAL                         R10 5
-      220 DUPTABLE                         R11 K81 [{["Size"], ["BackgroundColor3"], ["BackgroundTransparency"] = 0, ["BorderSizePixel"] = 1, ["BorderColor3"], ["LayoutOrder"] = 2, ["Layout"]}]
-      221 GETIMPORT                        R12 K51 [UDim2.new]
-      223 LOADN                            R13 1
-      224 LOADN                            R14 0
-      225 LOADN                            R15 0
-      226 GETTABLEKS                       R16 R2 K82 ["PublishMessageHeight"]
-      228 CALL                             R12 4 1
-      229 SETTABLEKS                       R12 R11 K48 ["Size"]
-      231 GETTABLEKS                       R12 R2 K83 ["MessageFrameBackground"]
-      233 SETTABLEKS                       R12 R11 K77 ["BackgroundColor3"]
-      235 GETTABLEKS                       R12 R2 K84 ["MessageFrameBorder"]
-      237 SETTABLEKS                       R12 R11 K80 ["BorderColor3"]
-      239 GETIMPORT                        R12 K76 [Enum.FillDirection.Vertical]
-      241 SETTABLEKS                       R12 R11 K67 ["Layout"]
-      243 DUPTABLE                         R12 K86 [{"PublishPlaceMessage"}]
-      244 GETUPVAL                         R13 1
-      245 GETTABLEKS                       R13 R13 K16 ["createElement"]
-      247 GETUPVAL                         R14 6
-      248 DUPTABLE                         R15 K89 [{["AutomaticSize"], ["Size"], ["Text"], ["TextWrapped"] = True}]
-      249 GETIMPORT                        R16 K71 [Enum.AutomaticSize.Y]
-      251 SETTABLEKS                       R16 R15 K65 ["AutomaticSize"]
-      253 GETIMPORT                        R16 K91 [UDim2.fromScale]
-      255 LOADN                            R17 1
-      256 LOADN                            R18 0
-      257 CALL                             R16 2 1
-      258 SETTABLEKS                       R16 R15 K48 ["Size"]
-      260 LOADK                            R18 K31 ["CloudTableSection"]
-      261 LOADK                            R19 K85 ["PublishPlaceMessage"]
-      262 NAMECALL                         R16 R3 K33 ["getText"]
-      264 CALL                             R16 3 1
-      265 SETTABLEKS                       R16 R15 K58 ["Text"]
-      267 CALL                             R13 2 1
-      268 SETTABLEKS                       R13 R12 K85 ["PublishPlaceMessage"]
-      270 CALL                             R9 3 1
-      271 MOVE                             R8 R9
-      272 DUPTABLE                         R9 K94 [{"Padding", "SectionLabel", "Content"}]
-      273 GETUPVAL                         R10 1
-      274 GETTABLEKS                       R10 R10 K16 ["createElement"]
-      276 LOADK                            R11 K17 ["UIPadding"]
-      277 DUPTABLE                         R12 K95 [{"PaddingTop"}]
-      278 GETIMPORT                        R13 K23 [UDim.new]
-      280 LOADN                            R14 0
-      281 GETTABLEKS                       R15 R2 K18 ["PaddingTop"]
-      283 CALL                             R13 2 1
-      284 SETTABLEKS                       R13 R12 K18 ["PaddingTop"]
-      286 CALL                             R10 2 1
-      287 SETTABLEKS                       R10 R9 K10 ["Padding"]
-      289 GETUPVAL                         R10 1
-      290 GETTABLEKS                       R10 R10 K16 ["createElement"]
-      292 GETUPVAL                         R11 6
-      293 DUPTABLE                         R12 K98 [{["AutomaticSize"], ["LayoutOrder"] = 1, ["Style"] = "Subtitle", ["Text"]}]
-      294 GETIMPORT                        R13 K100 [Enum.AutomaticSize.XY]
-      296 SETTABLEKS                       R13 R12 K65 ["AutomaticSize"]
-      298 LOADK                            R15 K31 ["CloudTableSection"]
-      299 LOADK                            R16 K92 ["SectionLabel"]
-      300 NAMECALL                         R13 R3 K33 ["getText"]
-      302 CALL                             R13 3 1
-      303 SETTABLEKS                       R13 R12 K58 ["Text"]
-      305 CALL                             R10 2 1
-      306 SETTABLEKS                       R10 R9 K92 ["SectionLabel"]
-      308 SETTABLEKS                       R8 R9 K93 ["Content"]
-      310 GETUPVAL                         R10 1
-      311 GETTABLEKS                       R10 R10 K16 ["createElement"]
-      313 GETUPVAL                         R11 5
-      314 DUPTABLE                         R12 K101 [{"AutomaticSize", "HorizontalAlignment", "Layout", "LayoutOrder"}]
-      315 GETIMPORT                        R13 K71 [Enum.AutomaticSize.Y]
-      317 SETTABLEKS                       R13 R12 K65 ["AutomaticSize"]
-      319 GETIMPORT                        R13 K73 [Enum.HorizontalAlignment.Left]
-      321 SETTABLEKS                       R13 R12 K66 ["HorizontalAlignment"]
-      323 GETIMPORT                        R13 K76 [Enum.FillDirection.Vertical]
-      325 SETTABLEKS                       R13 R12 K67 ["Layout"]
-      327 SETTABLEKS                       R4 R12 K3 ["LayoutOrder"]
-      329 MOVE                             R13 R9
-      330 CALL                             R10 3 -1
-      331 RETURN                           R10 -1
+      172 LOADK                            R19 K62 [0.5]
+      173 CALL                             R17 2 1
+      174 SETTABLEKS                       R17 R16 K56 ["Position"]
+      176 GETTABLEKS                       R17 R0 K65 ["openLocalizationSettings"]
+      178 SETTABLEKS                       R17 R16 K57 ["OnClick"]
+      180 LOADK                            R19 K31 ["CloudTableSection"]
+      181 LOADK                            R20 K66 ["CloudTablePageLinkText"]
+      182 NAMECALL                         R17 R3 K33 ["getText"]
+      184 CALL                             R17 3 1
+      185 SETTABLEKS                       R17 R16 K58 ["Text"]
+      187 CALL                             R14 2 1
+      188 SETTABLEKS                       R14 R13 K53 ["LinkText"]
+      190 CALL                             R10 3 1
+      191 SETTABLEKS                       R10 R9 K14 ["LinkTextFrame"]
+      193 GETUPVAL                         R10 1
+      194 GETTABLEKS                       R10 R10 K16 ["createElement"]
+      196 GETUPVAL                         R11 5
+      197 DUPTABLE                         R12 K70 [{["AutomaticSize"], ["HorizontalAlignment"], ["Layout"], ["LayoutOrder"] = 2}]
+      198 GETIMPORT                        R13 K73 [Enum.AutomaticSize.Y]
+      200 SETTABLEKS                       R13 R12 K67 ["AutomaticSize"]
+      202 GETIMPORT                        R13 K75 [Enum.HorizontalAlignment.Left]
+      204 SETTABLEKS                       R13 R12 K68 ["HorizontalAlignment"]
+      206 GETIMPORT                        R13 K78 [Enum.FillDirection.Vertical]
+      208 SETTABLEKS                       R13 R12 K69 ["Layout"]
+      210 MOVE                             R13 R9
+      211 CALL                             R10 3 1
+      212 MOVE                             R8 R10
+      213 JUMP                             ; [+56]
+      214 GETUPVAL                         R9 1
+      215 GETTABLEKS                       R9 R9 K16 ["createElement"]
+      217 GETUPVAL                         R10 5
+      218 DUPTABLE                         R11 K83 [{["Size"], ["BackgroundColor3"], ["BackgroundTransparency"] = 0, ["BorderSizePixel"] = 1, ["BorderColor3"], ["LayoutOrder"] = 2, ["Layout"]}]
+      219 GETIMPORT                        R12 K51 [UDim2.new]
+      221 LOADN                            R13 1
+      222 LOADN                            R14 0
+      223 LOADN                            R15 0
+      224 GETTABLEKS                       R16 R2 K84 ["PublishMessageHeight"]
+      226 CALL                             R12 4 1
+      227 SETTABLEKS                       R12 R11 K48 ["Size"]
+      229 GETTABLEKS                       R12 R2 K85 ["MessageFrameBackground"]
+      231 SETTABLEKS                       R12 R11 K79 ["BackgroundColor3"]
+      233 GETTABLEKS                       R12 R2 K86 ["MessageFrameBorder"]
+      235 SETTABLEKS                       R12 R11 K82 ["BorderColor3"]
+      237 GETIMPORT                        R12 K78 [Enum.FillDirection.Vertical]
+      239 SETTABLEKS                       R12 R11 K69 ["Layout"]
+      241 DUPTABLE                         R12 K88 [{"PublishPlaceMessage"}]
+      242 GETUPVAL                         R13 1
+      243 GETTABLEKS                       R13 R13 K16 ["createElement"]
+      245 GETUPVAL                         R14 6
+      246 DUPTABLE                         R15 K91 [{["AutomaticSize"], ["Size"], ["Text"], ["TextWrapped"] = True}]
+      247 GETIMPORT                        R16 K73 [Enum.AutomaticSize.Y]
+      249 SETTABLEKS                       R16 R15 K67 ["AutomaticSize"]
+      251 GETIMPORT                        R16 K64 [UDim2.fromScale]
+      253 LOADN                            R17 1
+      254 LOADN                            R18 0
+      255 CALL                             R16 2 1
+      256 SETTABLEKS                       R16 R15 K48 ["Size"]
+      258 LOADK                            R18 K31 ["CloudTableSection"]
+      259 LOADK                            R19 K87 ["PublishPlaceMessage"]
+      260 NAMECALL                         R16 R3 K33 ["getText"]
+      262 CALL                             R16 3 1
+      263 SETTABLEKS                       R16 R15 K58 ["Text"]
+      265 CALL                             R13 2 1
+      266 SETTABLEKS                       R13 R12 K87 ["PublishPlaceMessage"]
+      268 CALL                             R9 3 1
+      269 MOVE                             R8 R9
+      270 DUPTABLE                         R9 K94 [{"Padding", "SectionLabel", "Content"}]
+      271 GETUPVAL                         R10 1
+      272 GETTABLEKS                       R10 R10 K16 ["createElement"]
+      274 LOADK                            R11 K17 ["UIPadding"]
+      275 DUPTABLE                         R12 K95 [{"PaddingTop"}]
+      276 GETIMPORT                        R13 K23 [UDim.new]
+      278 LOADN                            R14 0
+      279 GETTABLEKS                       R15 R2 K18 ["PaddingTop"]
+      281 CALL                             R13 2 1
+      282 SETTABLEKS                       R13 R12 K18 ["PaddingTop"]
+      284 CALL                             R10 2 1
+      285 SETTABLEKS                       R10 R9 K10 ["Padding"]
+      287 GETUPVAL                         R10 1
+      288 GETTABLEKS                       R10 R10 K16 ["createElement"]
+      290 GETUPVAL                         R11 6
+      291 DUPTABLE                         R12 K98 [{["AutomaticSize"], ["LayoutOrder"] = 1, ["Style"] = "Subtitle", ["Text"]}]
+      292 GETIMPORT                        R13 K100 [Enum.AutomaticSize.XY]
+      294 SETTABLEKS                       R13 R12 K67 ["AutomaticSize"]
+      296 LOADK                            R15 K31 ["CloudTableSection"]
+      297 LOADK                            R16 K92 ["SectionLabel"]
+      298 NAMECALL                         R13 R3 K33 ["getText"]
+      300 CALL                             R13 3 1
+      301 SETTABLEKS                       R13 R12 K58 ["Text"]
+      303 CALL                             R10 2 1
+      304 SETTABLEKS                       R10 R9 K92 ["SectionLabel"]
+      306 SETTABLEKS                       R8 R9 K93 ["Content"]
+      308 GETUPVAL                         R10 1
+      309 GETTABLEKS                       R10 R10 K16 ["createElement"]
+      311 GETUPVAL                         R11 5
+      312 DUPTABLE                         R12 K101 [{"AutomaticSize", "HorizontalAlignment", "Layout", "LayoutOrder"}]
+      313 GETIMPORT                        R13 K73 [Enum.AutomaticSize.Y]
+      315 SETTABLEKS                       R13 R12 K67 ["AutomaticSize"]
+      317 GETIMPORT                        R13 K75 [Enum.HorizontalAlignment.Left]
+      319 SETTABLEKS                       R13 R12 K68 ["HorizontalAlignment"]
+      321 GETIMPORT                        R13 K78 [Enum.FillDirection.Vertical]
+      323 SETTABLEKS                       R13 R12 K69 ["Layout"]
+      325 SETTABLEKS                       R4 R12 K3 ["LayoutOrder"]
+      327 MOVE                             R13 R9
+      328 CALL                             R10 3 -1
+      329 RETURN                           R10 -1
 
 PROTO_8:
         0 DUPTABLE                         R2 K5 [{"AllLanguages", "LocalesToLanguages", "CanManageTranslation", "CloudTableId", "IsBusy"}]

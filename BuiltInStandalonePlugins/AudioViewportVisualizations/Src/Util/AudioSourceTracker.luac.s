@@ -429,9 +429,9 @@ PROTO_15:
        45 SETTABLE                         R6 R0 R5
        46 GETUPVAL                         R9 3
        47 GETTABLE                         R8 R9 R5
-       48 JUMPIFNOT                        R8 ; [+19]
+       48 JUMPIFNOT                        R8 ; [+24]
        49 ADDK                             R1 R1 K6 [1]
-       50 JUMP                             ; [+17]
+       50 JUMP                             ; [+22]
        51 GETUPVAL                         R9 4
        52 GETTABLE                         R8 R9 R5
        53 JUMPIF                           R8 ; [+1]
@@ -447,23 +447,27 @@ PROTO_15:
        64 GETTABLEKS                       R8 R8 K8 ["removeInstance"]
        66 MOVE                             R9 R5
        67 CALL                             R8 1 0
-       68 FORGLOOP                         R2 2 ; [-62]
-       70 MOVE                             R2 R0
-       71 LOADNIL                          R3
-       72 LOADNIL                          R4
-       73 FORGPREP                         R2
-       74 GETUPVAL                         R7 7
-       75 MOVE                             R8 R5
-       76 MOVE                             R9 R6
-       77 JUMPIFEQKN                       R1 K6 [1] ; [+2]
-       79 LOADB                            R10 0 +1
-       80 LOADB                            R10 1
-       81 CALL                             R7 3 0
-       82 FORGLOOP                         R2 2 ; [-9]
-       84 GETUPVAL                         R2 6
-       85 GETTABLEKS                       R2 R2 K9 ["updateBillboards"]
-       87 CALL                             R2 0 0
-       88 RETURN                           R0 0
+       68 GETUPVAL                         R8 7
+       69 GETTABLEKS                       R8 R8 K9 ["clearHeldLevel"]
+       71 MOVE                             R9 R5
+       72 CALL                             R8 1 0
+       73 FORGLOOP                         R2 2 ; [-67]
+       75 MOVE                             R2 R0
+       76 LOADNIL                          R3
+       77 LOADNIL                          R4
+       78 FORGPREP                         R2
+       79 GETUPVAL                         R7 8
+       80 MOVE                             R8 R5
+       81 MOVE                             R9 R6
+       82 JUMPIFEQKN                       R1 K6 [1] ; [+2]
+       84 LOADB                            R10 0 +1
+       85 LOADB                            R10 1
+       86 CALL                             R7 3 0
+       87 FORGLOOP                         R2 2 ; [-9]
+       89 GETUPVAL                         R2 6
+       90 GETTABLEKS                       R2 R2 K10 ["updateBillboards"]
+       92 CALL                             R2 0 0
+       93 RETURN                           R0 0
 
 PROTO_16:
         0 GETUPVAL                         R2 0
@@ -997,77 +1001,78 @@ MAIN:
       166 CAPTURE                          REF R16
       167 CAPTURE                          VAL R3
       168 CAPTURE                          VAL R6
-      169 CAPTURE                          VAL R36
-      170 SETTABLEKS                       R37 R13 K40 ["updateInstances"]
-      172 NEWCLOSURE                       R37 P14
-      173 CAPTURE                          REF R15
-      174 CAPTURE                          REF R16
-      175 CAPTURE                          VAL R3
-      176 CAPTURE                          VAL R6
-      177 CAPTURE                          VAL R4
-      178 CAPTURE                          VAL R28
-      179 NEWCLOSURE                       R38 P15
-      180 CAPTURE                          REF R15
-      181 CAPTURE                          VAL R1
-      182 CAPTURE                          VAL R27
-      183 CAPTURE                          VAL R32
-      184 NEWCLOSURE                       R39 P16
-      185 CAPTURE                          REF R17
-      186 CAPTURE                          VAL R1
-      187 CAPTURE                          VAL R10
-      188 CAPTURE                          VAL R6
-      189 CAPTURE                          VAL R3
-      190 DUPCLOSURE                       R40 K41 [PROTO_20]
-      191 CAPTURE                          VAL R10
-      192 CAPTURE                          VAL R1
-      193 CAPTURE                          VAL R2
-      194 NEWCLOSURE                       R41 P18
-      195 CAPTURE                          VAL R10
-      196 CAPTURE                          REF R16
-      197 NEWCLOSURE                       R42 P19
-      198 CAPTURE                          REF R18
-      199 CAPTURE                          VAL R11
-      200 CAPTURE                          VAL R10
-      201 CAPTURE                          REF R16
-      202 CAPTURE                          VAL R5
-      203 NEWCLOSURE                       R43 P20
-      204 CAPTURE                          REF R14
-      205 SETTABLEKS                       R43 R13 K42 ["init"]
-      207 NEWCLOSURE                       R43 P21
-      208 CAPTURE                          REF R19
-      209 CAPTURE                          VAL R13
-      210 CAPTURE                          VAL R6
-      211 CAPTURE                          REF R14
-      212 CAPTURE                          VAL R4
-      213 CAPTURE                          VAL R3
-      214 CAPTURE                          REF R18
-      215 CAPTURE                          VAL R10
-      216 CAPTURE                          VAL R39
-      217 CAPTURE                          VAL R38
-      218 CAPTURE                          VAL R37
-      219 CAPTURE                          VAL R9
-      220 CAPTURE                          VAL R11
-      221 CAPTURE                          REF R16
-      222 CAPTURE                          VAL R5
-      223 CAPTURE                          REF R15
-      224 CAPTURE                          VAL R1
-      225 CAPTURE                          VAL R27
-      226 CAPTURE                          VAL R32
-      227 SETTABLEKS                       R43 R13 K43 ["onOpenView"]
-      229 NEWCLOSURE                       R43 P22
-      230 CAPTURE                          REF R19
-      231 CAPTURE                          REF R18
-      232 CAPTURE                          REF R17
-      233 CAPTURE                          REF R16
-      234 CAPTURE                          REF R15
-      235 CAPTURE                          VAL R29
-      236 CAPTURE                          VAL R6
-      237 CAPTURE                          VAL R4
-      238 CAPTURE                          VAL R3
-      239 SETTABLEKS                       R43 R13 K44 ["onCloseView"]
-      241 NEWCLOSURE                       R43 P23
-      242 CAPTURE                          REF R20
-      243 CAPTURE                          VAL R40
-      244 SETTABLEKS                       R43 R13 K45 ["setShowInactiveEnabled"]
-      246 CLOSEUPVALS                      R14
-      247 RETURN                           R13 1
+      169 CAPTURE                          VAL R4
+      170 CAPTURE                          VAL R36
+      171 SETTABLEKS                       R37 R13 K40 ["updateInstances"]
+      173 NEWCLOSURE                       R37 P14
+      174 CAPTURE                          REF R15
+      175 CAPTURE                          REF R16
+      176 CAPTURE                          VAL R3
+      177 CAPTURE                          VAL R6
+      178 CAPTURE                          VAL R4
+      179 CAPTURE                          VAL R28
+      180 NEWCLOSURE                       R38 P15
+      181 CAPTURE                          REF R15
+      182 CAPTURE                          VAL R1
+      183 CAPTURE                          VAL R27
+      184 CAPTURE                          VAL R32
+      185 NEWCLOSURE                       R39 P16
+      186 CAPTURE                          REF R17
+      187 CAPTURE                          VAL R1
+      188 CAPTURE                          VAL R10
+      189 CAPTURE                          VAL R6
+      190 CAPTURE                          VAL R3
+      191 DUPCLOSURE                       R40 K41 [PROTO_20]
+      192 CAPTURE                          VAL R10
+      193 CAPTURE                          VAL R1
+      194 CAPTURE                          VAL R4
+      195 NEWCLOSURE                       R41 P18
+      196 CAPTURE                          VAL R10
+      197 CAPTURE                          REF R16
+      198 NEWCLOSURE                       R42 P19
+      199 CAPTURE                          REF R18
+      200 CAPTURE                          VAL R11
+      201 CAPTURE                          VAL R10
+      202 CAPTURE                          REF R16
+      203 CAPTURE                          VAL R5
+      204 NEWCLOSURE                       R43 P20
+      205 CAPTURE                          REF R14
+      206 SETTABLEKS                       R43 R13 K42 ["init"]
+      208 NEWCLOSURE                       R43 P21
+      209 CAPTURE                          REF R19
+      210 CAPTURE                          VAL R13
+      211 CAPTURE                          VAL R6
+      212 CAPTURE                          REF R14
+      213 CAPTURE                          VAL R4
+      214 CAPTURE                          VAL R3
+      215 CAPTURE                          REF R18
+      216 CAPTURE                          VAL R10
+      217 CAPTURE                          VAL R39
+      218 CAPTURE                          VAL R38
+      219 CAPTURE                          VAL R37
+      220 CAPTURE                          VAL R9
+      221 CAPTURE                          VAL R11
+      222 CAPTURE                          REF R16
+      223 CAPTURE                          VAL R5
+      224 CAPTURE                          REF R15
+      225 CAPTURE                          VAL R1
+      226 CAPTURE                          VAL R27
+      227 CAPTURE                          VAL R32
+      228 SETTABLEKS                       R43 R13 K43 ["onOpenView"]
+      230 NEWCLOSURE                       R43 P22
+      231 CAPTURE                          REF R19
+      232 CAPTURE                          REF R18
+      233 CAPTURE                          REF R17
+      234 CAPTURE                          REF R16
+      235 CAPTURE                          REF R15
+      236 CAPTURE                          VAL R29
+      237 CAPTURE                          VAL R6
+      238 CAPTURE                          VAL R4
+      239 CAPTURE                          VAL R3
+      240 SETTABLEKS                       R43 R13 K44 ["onCloseView"]
+      242 NEWCLOSURE                       R43 P23
+      243 CAPTURE                          REF R20
+      244 CAPTURE                          VAL R40
+      245 SETTABLEKS                       R43 R13 K45 ["setShowInactiveEnabled"]
+      247 CLOSEUPVALS                      R14
+      248 RETURN                           R13 1

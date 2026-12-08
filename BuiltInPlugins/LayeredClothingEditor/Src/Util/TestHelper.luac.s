@@ -54,29 +54,31 @@ PROTO_5:
         9 GETUPVAL                         R1 1
        10 GETTABLEKS                       R1 R1 K4 ["new"]
        12 GETIMPORT                        R2 K6 [game]
-       14 GETTABLEKS                       R2 R2 K7 ["CoreGui"]
-       16 CALL                             R1 1 1
-       17 GETUPVAL                         R3 1
-       18 GETTABLEKS                       R3 R3 K8 ["fromChildName"]
-       20 MOVE                             R4 R0
-       21 CALL                             R3 1 -1
-       22 NAMECALL                         R1 R1 K9 ["cat"]
-       24 CALL                             R1 -1 1
-       25 GETUPVAL                         R4 1
-       26 GETTABLEKS                       R4 R4 K4 ["new"]
-       28 LOADK                            R5 K10 ["SolidBackground.ButtonContainer.1.Contents.TextButton"]
-       29 CALL                             R4 1 -1
-       30 NAMECALL                         R2 R1 K9 ["cat"]
-       32 CALL                             R2 -1 1
-       33 GETUPVAL                         R3 2
-       34 GETTABLEKS                       R3 R3 K11 ["waitForXPathInstance"]
-       36 MOVE                             R4 R2
-       37 CALL                             R3 1 0
-       38 GETUPVAL                         R3 2
-       39 GETTABLEKS                       R3 R3 K12 ["clickXPath"]
-       41 MOVE                             R4 R2
-       42 CALL                             R3 1 0
-       43 RETURN                           R0 0
+       14 LOADK                            R4 K7 ["CoreGui"]
+       15 NAMECALL                         R2 R2 K8 ["GetService"]
+       17 CALL                             R2 2 -1
+       18 CALL                             R1 -1 1
+       19 GETUPVAL                         R3 1
+       20 GETTABLEKS                       R3 R3 K9 ["fromChildName"]
+       22 MOVE                             R4 R0
+       23 CALL                             R3 1 -1
+       24 NAMECALL                         R1 R1 K10 ["cat"]
+       26 CALL                             R1 -1 1
+       27 GETUPVAL                         R4 1
+       28 GETTABLEKS                       R4 R4 K4 ["new"]
+       30 LOADK                            R5 K11 ["SolidBackground.ButtonContainer.1.Contents.TextButton"]
+       31 CALL                             R4 1 -1
+       32 NAMECALL                         R2 R1 K10 ["cat"]
+       34 CALL                             R2 -1 1
+       35 GETUPVAL                         R3 2
+       36 GETTABLEKS                       R3 R3 K12 ["waitForXPathInstance"]
+       38 MOVE                             R4 R2
+       39 CALL                             R3 1 0
+       40 GETUPVAL                         R3 2
+       41 GETTABLEKS                       R3 R3 K13 ["clickXPath"]
+       43 MOVE                             R4 R2
+       44 CALL                             R3 1 0
+       45 RETURN                           R0 0
 
 PROTO_6:
         0 GETUPVAL                         R2 0
@@ -503,23 +505,27 @@ PROTO_29:
 
 PROTO_30:
         0 GETIMPORT                        R0 K1 [game]
-        2 GETTABLEKS                       R0 R0 K2 ["CoreGui"]
-        4 LOADK                            R2 K3 ["TempScreenGui"]
-        5 NAMECALL                         R0 R0 K4 ["FindFirstChild"]
-        7 CALL                             R0 2 1
-        8 JUMPIFNOT                        R0 ; [+1]
-        9 RETURN                           R0 1
-       10 GETIMPORT                        R1 K7 [Instance.new]
-       12 LOADK                            R2 K8 ["ScreenGui"]
-       13 GETIMPORT                        R3 K1 [game]
-       15 GETTABLEKS                       R3 R3 K2 ["CoreGui"]
-       17 CALL                             R1 2 1
-       18 MOVE                             R0 R1
-       19 LOADK                            R1 K3 ["TempScreenGui"]
-       20 SETTABLEKS                       R1 R0 K9 ["Name"]
-       22 GETIMPORT                        R1 K13 [Enum.ZIndexBehavior.Sibling]
-       24 SETTABLEKS                       R1 R0 K11 ["ZIndexBehavior"]
-       26 RETURN                           R0 1
+        2 LOADK                            R2 K2 ["CoreGui"]
+        3 NAMECALL                         R0 R0 K3 ["GetService"]
+        5 CALL                             R0 2 1
+        6 LOADK                            R2 K4 ["TempScreenGui"]
+        7 NAMECALL                         R0 R0 K5 ["FindFirstChild"]
+        9 CALL                             R0 2 1
+       10 JUMPIFNOT                        R0 ; [+1]
+       11 RETURN                           R0 1
+       12 GETIMPORT                        R1 K8 [Instance.new]
+       14 LOADK                            R2 K9 ["ScreenGui"]
+       15 GETIMPORT                        R3 K1 [game]
+       17 LOADK                            R5 K2 ["CoreGui"]
+       18 NAMECALL                         R3 R3 K3 ["GetService"]
+       20 CALL                             R3 2 -1
+       21 CALL                             R1 -1 1
+       22 MOVE                             R0 R1
+       23 LOADK                            R1 K4 ["TempScreenGui"]
+       24 SETTABLEKS                       R1 R0 K10 ["Name"]
+       26 GETIMPORT                        R1 K14 [Enum.ZIndexBehavior.Sibling]
+       28 SETTABLEKS                       R1 R0 K12 ["ZIndexBehavior"]
+       30 RETURN                           R0 1
 
 PROTO_31:
         0 GETIMPORT                        R1 K2 [Instance.new]

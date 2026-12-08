@@ -201,64 +201,62 @@ PROTO_3:
       157 SETTABLEKS                       R3 R13 K2 ["Title"]
       159 DUPTABLE                         R14 K41 [{"DropDown", "OwnerType"}]
       160 GETTABLEKS                       R16 R0 K20 ["allowOwnerEdit"]
-      162 JUMPIFNOT                        R16 ; [+44]
+      162 JUMPIFNOT                        R16 ; [+42]
       163 GETUPVAL                         R15 4
       164 GETTABLEKS                       R15 R15 K33 ["createElement"]
       166 GETUPVAL                         R16 6
       167 GETTABLEKS                       R16 R16 K42 ["View"]
       169 DUPTABLE                         R17 K45 [{["tag"] = "bg-transparency-100", ["Size"], ["LayoutOrder"] = 1}]
-      170 GETIMPORT                        R18 K38 [UDim2.new]
-      172 LOADN                            R19 0
-      173 LOADN                            R20 400
-      174 LOADN                            R21 0
-      175 LOADN                            R22 38
-      176 CALL                             R18 4 1
-      177 SETTABLEKS                       R18 R17 K34 ["Size"]
-      179 DUPTABLE                         R18 K47 [{"Dropdown"}]
-      180 GETUPVAL                         R19 4
-      181 GETTABLEKS                       R19 R19 K33 ["createElement"]
-      183 GETUPVAL                         R20 7
-      184 DUPTABLE                         R21 K56 [{["LayoutOrder"] = 1, ["items"], ["selectedDropDownIndex"], ["onItemClicked"], ["placeholder"], ["isDisabled"] = False, ["width"] = 400}]
-      185 GETTABLEKS                       R22 R0 K17 ["dropdownContent"]
-      187 SETTABLEKS                       R22 R21 K48 ["items"]
-      189 SETTABLEKS                       R7 R21 K49 ["selectedDropDownIndex"]
-      191 SETTABLEKS                       R9 R21 K50 ["onItemClicked"]
-      193 GETTABLEKS                       R22 R1 K16 ["Localization"]
-      195 LOADK                            R24 K46 ["Dropdown"]
-      196 LOADK                            R25 K57 ["ChooseOne"]
-      197 NAMECALL                         R22 R22 K27 ["getText"]
-      199 CALL                             R22 3 1
-      200 SETTABLEKS                       R22 R21 K51 ["placeholder"]
-      202 CALL                             R19 2 1
-      203 SETTABLEKS                       R19 R18 K46 ["Dropdown"]
-      205 CALL                             R15 3 1
-      206 JUMPIF                           R15 ; [+1]
-      207 LOADNIL                          R15
-      208 SETTABLEKS                       R15 R14 K39 ["DropDown"]
-      210 GETTABLEKS                       R16 R0 K20 ["allowOwnerEdit"]
-      212 JUMPIF                           R16 ; [+25]
-      213 GETUPVAL                         R15 4
-      214 GETTABLEKS                       R15 R15 K33 ["createElement"]
-      216 GETUPVAL                         R16 6
-      217 GETTABLEKS                       R16 R16 K58 ["Text"]
-      219 DUPTABLE                         R17 K60 [{["tag"] = "text-title-small text-align-x-left text-align-y-center content-default", ["Text"], ["LayoutOrder"] = 1, ["Size"]}]
-      220 SETTABLEKS                       R10 R17 K58 ["Text"]
-      222 GETIMPORT                        R18 K38 [UDim2.new]
-      224 LOADN                            R19 1
-      225 GETUPVAL                         R21 8
-      226 GETTABLEKS                       R21 R21 K61 ["TITLE_GUTTER_WIDTH"]
-      228 MINUS                            R20 R21
-      229 LOADN                            R21 0
-      230 GETUPVAL                         R22 9
-      231 GETTABLEKS                       R22 R22 K62 ["FONT_SIZE_TITLE"]
-      233 CALL                             R18 4 1
-      234 SETTABLEKS                       R18 R17 K34 ["Size"]
-      236 CALL                             R15 2 1
-      237 JUMPIF                           R15 ; [+1]
-      238 LOADNIL                          R15
-      239 SETTABLEKS                       R15 R14 K40 ["OwnerType"]
-      241 CALL                             R11 3 -1
-      242 RETURN                           R11 -1
+      170 GETIMPORT                        R18 K47 [UDim2.fromOffset]
+      172 LOADN                            R19 400
+      173 LOADN                            R20 38
+      174 CALL                             R18 2 1
+      175 SETTABLEKS                       R18 R17 K34 ["Size"]
+      177 DUPTABLE                         R18 K49 [{"Dropdown"}]
+      178 GETUPVAL                         R19 4
+      179 GETTABLEKS                       R19 R19 K33 ["createElement"]
+      181 GETUPVAL                         R20 7
+      182 DUPTABLE                         R21 K58 [{["LayoutOrder"] = 1, ["items"], ["selectedDropDownIndex"], ["onItemClicked"], ["placeholder"], ["isDisabled"] = False, ["width"] = 400}]
+      183 GETTABLEKS                       R22 R0 K17 ["dropdownContent"]
+      185 SETTABLEKS                       R22 R21 K50 ["items"]
+      187 SETTABLEKS                       R7 R21 K51 ["selectedDropDownIndex"]
+      189 SETTABLEKS                       R9 R21 K52 ["onItemClicked"]
+      191 GETTABLEKS                       R22 R1 K16 ["Localization"]
+      193 LOADK                            R24 K48 ["Dropdown"]
+      194 LOADK                            R25 K59 ["ChooseOne"]
+      195 NAMECALL                         R22 R22 K27 ["getText"]
+      197 CALL                             R22 3 1
+      198 SETTABLEKS                       R22 R21 K53 ["placeholder"]
+      200 CALL                             R19 2 1
+      201 SETTABLEKS                       R19 R18 K48 ["Dropdown"]
+      203 CALL                             R15 3 1
+      204 JUMPIF                           R15 ; [+1]
+      205 LOADNIL                          R15
+      206 SETTABLEKS                       R15 R14 K39 ["DropDown"]
+      208 GETTABLEKS                       R16 R0 K20 ["allowOwnerEdit"]
+      210 JUMPIF                           R16 ; [+25]
+      211 GETUPVAL                         R15 4
+      212 GETTABLEKS                       R15 R15 K33 ["createElement"]
+      214 GETUPVAL                         R16 6
+      215 GETTABLEKS                       R16 R16 K60 ["Text"]
+      217 DUPTABLE                         R17 K62 [{["tag"] = "text-title-small text-align-x-left text-align-y-center content-default", ["Text"], ["LayoutOrder"] = 1, ["Size"]}]
+      218 SETTABLEKS                       R10 R17 K60 ["Text"]
+      220 GETIMPORT                        R18 K38 [UDim2.new]
+      222 LOADN                            R19 1
+      223 GETUPVAL                         R21 8
+      224 GETTABLEKS                       R21 R21 K63 ["TITLE_GUTTER_WIDTH"]
+      226 MINUS                            R20 R21
+      227 LOADN                            R21 0
+      228 GETUPVAL                         R22 9
+      229 GETTABLEKS                       R22 R22 K64 ["FONT_SIZE_TITLE"]
+      231 CALL                             R18 4 1
+      232 SETTABLEKS                       R18 R17 K34 ["Size"]
+      234 CALL                             R15 2 1
+      235 JUMPIF                           R15 ; [+1]
+      236 LOADNIL                          R15
+      237 SETTABLEKS                       R15 R14 K40 ["OwnerType"]
+      239 CALL                             R11 3 -1
+      240 RETURN                           R11 -1
 
 PROTO_4:
         0 MOVE                             R2 R0

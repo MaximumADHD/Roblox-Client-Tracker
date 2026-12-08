@@ -87,52 +87,48 @@ PROTO_0:
       134 NAMECALL                         R18 R6 K35 ["getNextOrder"]
       136 CALL                             R18 1 1
       137 SETTABLEKS                       R18 R17 K19 ["LayoutOrder"]
-      139 GETIMPORT                        R18 K29 [UDim2.new]
-      141 LOADN                            R19 0
-      142 GETTABLEKS                       R20 R2 K30 ["warningDialog"]
-      144 GETTABLEKS                       R20 R20 K66 ["icon"]
-      146 GETTABLEKS                       R20 R20 K67 ["size"]
-      148 LOADN                            R21 0
-      149 GETTABLEKS                       R22 R2 K30 ["warningDialog"]
-      151 GETTABLEKS                       R22 R22 K66 ["icon"]
-      153 GETTABLEKS                       R22 R22 K67 ["size"]
-      155 CALL                             R18 4 1
-      156 SETTABLEKS                       R18 R17 K17 ["Size"]
-      158 CALL                             R15 2 1
-      159 SETTABLEKS                       R15 R14 K45 ["Warning"]
-      161 GETUPVAL                         R15 1
-      162 GETTABLEKS                       R15 R15 K6 ["createElement"]
-      164 LOADK                            R16 K11 ["TextLabel"]
-      165 GETUPVAL                         R17 3
-      166 GETTABLEKS                       R17 R17 K12 ["Dictionary"]
-      168 GETTABLEKS                       R17 R17 K13 ["join"]
-      170 GETTABLEKS                       R18 R2 K14 ["fontStyle"]
-      172 GETTABLEKS                       R18 R18 K45 ["Warning"]
-      174 DUPTABLE                         R19 K70 [{["AutomaticSize"], ["LayoutOrder"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextWrapped"] = True}]
-      175 GETIMPORT                        R20 K27 [Enum.AutomaticSize.Y]
-      177 SETTABLEKS                       R20 R19 K16 ["AutomaticSize"]
-      179 NAMECALL                         R20 R6 K35 ["getNextOrder"]
-      181 CALL                             R20 1 1
-      182 SETTABLEKS                       R20 R19 K19 ["LayoutOrder"]
-      184 GETIMPORT                        R20 K29 [UDim2.new]
-      186 LOADN                            R21 0
-      187 GETTABLEKS                       R22 R2 K30 ["warningDialog"]
-      189 GETTABLEKS                       R22 R22 K71 ["description"]
-      191 GETTABLEKS                       R22 R22 K72 ["length"]
-      193 LOADN                            R23 0
-      194 LOADN                            R24 0
-      195 CALL                             R20 4 1
-      196 SETTABLEKS                       R20 R19 K17 ["Size"]
-      198 SETTABLEKS                       R5 R19 K22 ["Text"]
-      200 GETIMPORT                        R20 K37 [Enum.TextXAlignment.Left]
-      202 SETTABLEKS                       R20 R19 K23 ["TextXAlignment"]
-      204 CALL                             R17 2 -1
-      205 CALL                             R15 -1 1
-      206 SETTABLEKS                       R15 R14 K4 ["Description"]
-      208 CALL                             R11 3 1
-      209 SETTABLEKS                       R11 R10 K9 ["WarningDescription"]
-      211 CALL                             R7 3 -1
-      212 RETURN                           R7 -1
+      139 GETIMPORT                        R18 K67 [UDim2.fromOffset]
+      141 GETTABLEKS                       R19 R2 K30 ["warningDialog"]
+      143 GETTABLEKS                       R19 R19 K68 ["icon"]
+      145 GETTABLEKS                       R19 R19 K69 ["size"]
+      147 GETTABLEKS                       R20 R2 K30 ["warningDialog"]
+      149 GETTABLEKS                       R20 R20 K68 ["icon"]
+      151 GETTABLEKS                       R20 R20 K69 ["size"]
+      153 CALL                             R18 2 1
+      154 SETTABLEKS                       R18 R17 K17 ["Size"]
+      156 CALL                             R15 2 1
+      157 SETTABLEKS                       R15 R14 K45 ["Warning"]
+      159 GETUPVAL                         R15 1
+      160 GETTABLEKS                       R15 R15 K6 ["createElement"]
+      162 LOADK                            R16 K11 ["TextLabel"]
+      163 GETUPVAL                         R17 3
+      164 GETTABLEKS                       R17 R17 K12 ["Dictionary"]
+      166 GETTABLEKS                       R17 R17 K13 ["join"]
+      168 GETTABLEKS                       R18 R2 K14 ["fontStyle"]
+      170 GETTABLEKS                       R18 R18 K45 ["Warning"]
+      172 DUPTABLE                         R19 K72 [{["AutomaticSize"], ["LayoutOrder"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextWrapped"] = True}]
+      173 GETIMPORT                        R20 K27 [Enum.AutomaticSize.Y]
+      175 SETTABLEKS                       R20 R19 K16 ["AutomaticSize"]
+      177 NAMECALL                         R20 R6 K35 ["getNextOrder"]
+      179 CALL                             R20 1 1
+      180 SETTABLEKS                       R20 R19 K19 ["LayoutOrder"]
+      182 GETIMPORT                        R20 K67 [UDim2.fromOffset]
+      184 GETTABLEKS                       R21 R2 K30 ["warningDialog"]
+      186 GETTABLEKS                       R21 R21 K73 ["description"]
+      188 GETTABLEKS                       R21 R21 K74 ["length"]
+      190 LOADN                            R22 0
+      191 CALL                             R20 2 1
+      192 SETTABLEKS                       R20 R19 K17 ["Size"]
+      194 SETTABLEKS                       R5 R19 K22 ["Text"]
+      196 GETIMPORT                        R20 K37 [Enum.TextXAlignment.Left]
+      198 SETTABLEKS                       R20 R19 K23 ["TextXAlignment"]
+      200 CALL                             R17 2 -1
+      201 CALL                             R15 -1 1
+      202 SETTABLEKS                       R15 R14 K4 ["Description"]
+      204 CALL                             R11 3 1
+      205 SETTABLEKS                       R11 R10 K9 ["WarningDescription"]
+      207 CALL                             R7 3 -1
+      208 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

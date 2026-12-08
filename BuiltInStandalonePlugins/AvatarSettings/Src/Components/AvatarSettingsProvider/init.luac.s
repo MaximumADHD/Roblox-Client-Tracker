@@ -41,6 +41,15 @@ PROTO_2:
 
 PROTO_3:
         0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["select"]
+        3 GETUPVAL                         R2 1
+        4 MOVE                             R3 R0
+        5 GETUPVAL                         R4 2
+        6 CALL                             R1 3 0
+        7 RETURN                           R0 0
+
+PROTO_4:
+        0 GETUPVAL                         R1 0
         1 LOADK                            R2 K0 [196.2]
         2 CALL                             R1 1 1
         3 GETUPVAL                         R2 1
@@ -56,95 +65,109 @@ PROTO_3:
        16 CAPTURE                          VAL R4
        17 CAPTURE                          VAL R2
        18 CAPTURE                          UPVAL U3
-       19 DUPTABLE                         R6 K6 [{"settings"}]
-       20 DUPTABLE                         R7 K17 [{"workspaceGravity", "navigationBarSettings", "currentSettingsPage", "setCurrentSettingsPage", "categoryListExpanded", "bodySettings", "movementSettings", "animationSettings", "accessoriesSettings", "clothingSettings"}]
-       21 SETTABLEKS                       R1 R7 K7 ["workspaceGravity"]
-       23 GETUPVAL                         R8 4
-       24 MOVE                             R9 R2
-       25 CALL                             R8 1 1
-       26 SETTABLEKS                       R8 R7 K8 ["navigationBarSettings"]
-       28 SETTABLEKS                       R3 R7 K9 ["currentSettingsPage"]
-       30 SETTABLEKS                       R5 R7 K10 ["setCurrentSettingsPage"]
-       32 GETUPVAL                         R8 5
-       33 LOADB                            R9 0
-       34 CALL                             R8 1 1
-       35 SETTABLEKS                       R8 R7 K11 ["categoryListExpanded"]
-       37 GETUPVAL                         R8 6
-       38 MOVE                             R9 R2
-       39 CALL                             R8 1 1
-       40 SETTABLEKS                       R8 R7 K12 ["bodySettings"]
-       42 GETUPVAL                         R8 7
-       43 MOVE                             R9 R2
-       44 CALL                             R8 1 1
-       45 SETTABLEKS                       R8 R7 K13 ["movementSettings"]
-       47 GETUPVAL                         R8 8
-       48 MOVE                             R9 R2
-       49 CALL                             R8 1 1
-       50 SETTABLEKS                       R8 R7 K14 ["animationSettings"]
-       52 GETUPVAL                         R8 9
-       53 MOVE                             R9 R2
-       54 CALL                             R8 1 1
-       55 SETTABLEKS                       R8 R7 K15 ["accessoriesSettings"]
-       57 GETUPVAL                         R8 10
-       58 MOVE                             R9 R2
-       59 CALL                             R8 1 1
-       60 SETTABLEKS                       R8 R7 K16 ["clothingSettings"]
-       62 SETTABLEKS                       R7 R6 K5 ["settings"]
-       64 GETTABLEKS                       R9 R6 K5 ["settings"]
-       66 JUMPIFNOTEQKNIL                  R9 ; [+2]
-       68 LOADB                            R8 0 +1
-       69 LOADB                            R8 1
-       70 FASTCALL2K                       ASSERT R8 K18 ; [+4]
-       72 LOADK                            R9 K18 ["Settings must not be nil in AvatarSettingsContext"]
-       73 GETIMPORT                        R7 K20 [assert]
-       75 CALL                             R7 2 0
-       76 GETTABLEKS                       R7 R6 K5 ["settings"]
-       78 GETTABLEKS                       R7 R7 K8 ["navigationBarSettings"]
-       80 GETUPVAL                         R8 11
-       81 GETTABLEKS                       R8 R8 K21 ["createPresetTypeSetter"]
-       83 MOVE                             R9 R6
-       84 CALL                             R8 1 1
-       85 SETTABLEKS                       R8 R7 K22 ["setAvatarPreset"]
-       87 GETUPVAL                         R7 12
-       88 MOVE                             R8 R6
-       89 MOVE                             R9 R2
-       90 CALL                             R7 2 0
-       91 GETUPVAL                         R7 13
-       92 MOVE                             R8 R6
-       93 MOVE                             R9 R2
-       94 CALL                             R7 2 0
-       95 GETUPVAL                         R7 14
-       96 MOVE                             R8 R6
-       97 MOVE                             R9 R2
-       98 CALL                             R7 2 0
-       99 GETUPVAL                         R7 15
-      100 MOVE                             R8 R6
-      101 MOVE                             R9 R2
-      102 CALL                             R7 2 0
-      103 GETUPVAL                         R7 16
-      104 MOVE                             R8 R6
-      105 MOVE                             R9 R2
-      106 CALL                             R7 2 0
-      107 GETUPVAL                         R7 17
-      108 MOVE                             R8 R6
-      109 MOVE                             R9 R2
-      110 CALL                             R7 2 0
-      111 GETUPVAL                         R7 18
-      112 MOVE                             R8 R6
-      113 MOVE                             R9 R2
-      114 CALL                             R7 2 0
-      115 GETUPVAL                         R7 19
-      116 MOVE                             R8 R6
-      117 MOVE                             R9 R2
-      118 CALL                             R7 2 0
-      119 GETUPVAL                         R7 20
-      120 GETUPVAL                         R8 21
-      121 GETTABLEKS                       R8 R8 K23 ["Provider"]
-      123 DUPTABLE                         R9 K25 [{"value"}]
-      124 SETTABLEKS                       R6 R9 K24 ["value"]
-      126 GETTABLEKS                       R10 R0 K26 ["children"]
-      128 CALL                             R7 3 -1
-      129 RETURN                           R7 -1
+       19 GETUPVAL                         R6 2
+       20 GETTABLEKS                       R6 R6 K5 ["useRef"]
+       22 LOADNIL                          R7
+       23 CALL                             R6 1 1
+       24 DUPTABLE                         R7 K7 [{"settings"}]
+       25 DUPTABLE                         R8 K18 [{"workspaceGravity", "navigationBarSettings", "currentSettingsPage", "setCurrentSettingsPage", "categoryListExpanded", "bodySettings", "movementSettings", "animationSettings", "accessoriesSettings", "clothingSettings"}]
+       26 SETTABLEKS                       R1 R8 K8 ["workspaceGravity"]
+       28 GETUPVAL                         R9 4
+       29 MOVE                             R10 R2
+       30 CALL                             R9 1 1
+       31 SETTABLEKS                       R9 R8 K9 ["navigationBarSettings"]
+       33 SETTABLEKS                       R3 R8 K10 ["currentSettingsPage"]
+       35 SETTABLEKS                       R5 R8 K11 ["setCurrentSettingsPage"]
+       37 GETUPVAL                         R9 5
+       38 LOADB                            R10 0
+       39 CALL                             R9 1 1
+       40 SETTABLEKS                       R9 R8 K12 ["categoryListExpanded"]
+       42 GETUPVAL                         R9 6
+       43 MOVE                             R10 R2
+       44 CALL                             R9 1 1
+       45 SETTABLEKS                       R9 R8 K13 ["bodySettings"]
+       47 GETUPVAL                         R9 7
+       48 MOVE                             R10 R2
+       49 CALL                             R9 1 1
+       50 SETTABLEKS                       R9 R8 K14 ["movementSettings"]
+       52 GETUPVAL                         R9 8
+       53 MOVE                             R10 R2
+       54 CALL                             R9 1 1
+       55 SETTABLEKS                       R9 R8 K15 ["animationSettings"]
+       57 GETUPVAL                         R9 9
+       58 MOVE                             R10 R2
+       59 CALL                             R9 1 1
+       60 SETTABLEKS                       R9 R8 K16 ["accessoriesSettings"]
+       62 GETUPVAL                         R9 10
+       63 MOVE                             R10 R2
+       64 CALL                             R9 1 1
+       65 SETTABLEKS                       R9 R8 K17 ["clothingSettings"]
+       67 SETTABLEKS                       R8 R7 K6 ["settings"]
+       69 GETTABLEKS                       R10 R7 K6 ["settings"]
+       71 JUMPIFNOTEQKNIL                  R10 ; [+2]
+       73 LOADB                            R9 0 +1
+       74 LOADB                            R9 1
+       75 FASTCALL2K                       ASSERT R9 K19 ; [+4]
+       77 LOADK                            R10 K19 ["Settings must not be nil in AvatarSettingsContext"]
+       78 GETIMPORT                        R8 K21 [assert]
+       80 CALL                             R8 2 0
+       81 GETTABLEKS                       R8 R7 K6 ["settings"]
+       83 GETTABLEKS                       R8 R8 K9 ["navigationBarSettings"]
+       85 GETUPVAL                         R9 11
+       86 GETTABLEKS                       R9 R9 K22 ["createPresetTypeSetter"]
+       88 MOVE                             R10 R7
+       89 CALL                             R9 1 1
+       90 SETTABLEKS                       R9 R8 K23 ["setAvatarPreset"]
+       92 GETTABLEKS                       R8 R7 K6 ["settings"]
+       94 GETTABLEKS                       R9 R8 K14 ["movementSettings"]
+       96 GETTABLEKS                       R9 R9 K24 ["highFidelityMotionEnabledSetting"]
+       98 JUMPIFNOT                        R9 ; [+8]
+       99 GETTABLEKS                       R9 R8 K14 ["movementSettings"]
+      101 NEWCLOSURE                       R10 P1
+      102 CAPTURE                          UPVAL U12
+      103 CAPTURE                          VAL R8
+      104 CAPTURE                          VAL R6
+      105 SETTABLEKS                       R10 R9 K25 ["selectMotionSystem"]
+      107 GETUPVAL                         R9 13
+      108 MOVE                             R10 R7
+      109 MOVE                             R11 R2
+      110 CALL                             R9 2 0
+      111 GETUPVAL                         R9 14
+      112 MOVE                             R10 R7
+      113 MOVE                             R11 R2
+      114 CALL                             R9 2 0
+      115 GETUPVAL                         R9 15
+      116 MOVE                             R10 R7
+      117 MOVE                             R11 R2
+      118 CALL                             R9 2 0
+      119 GETUPVAL                         R9 16
+      120 MOVE                             R10 R7
+      121 MOVE                             R11 R2
+      122 CALL                             R9 2 0
+      123 GETUPVAL                         R9 17
+      124 MOVE                             R10 R7
+      125 MOVE                             R11 R2
+      126 CALL                             R9 2 0
+      127 GETUPVAL                         R9 18
+      128 MOVE                             R10 R7
+      129 MOVE                             R11 R2
+      130 CALL                             R9 2 0
+      131 GETUPVAL                         R9 19
+      132 MOVE                             R10 R7
+      133 MOVE                             R11 R2
+      134 CALL                             R9 2 0
+      135 GETUPVAL                         R9 20
+      136 MOVE                             R10 R7
+      137 MOVE                             R11 R2
+      138 CALL                             R9 2 0
+      139 GETUPVAL                         R9 21
+      140 GETUPVAL                         R10 22
+      141 GETTABLEKS                       R10 R10 K26 ["Provider"]
+      143 DUPTABLE                         R11 K28 [{"value"}]
+      144 SETTABLEKS                       R7 R11 K27 ["value"]
+      146 GETTABLEKS                       R12 R0 K29 ["children"]
+      148 CALL                             R9 3 -1
+      149 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -184,129 +207,135 @@ MAIN:
        59 GETIMPORT                        R7 K5 [require]
        61 GETTABLEKS                       R8 R0 K6 ["Src"]
        63 GETTABLEKS                       R8 R8 K7 ["Util"]
-       65 GETTABLEKS                       R8 R8 K17 ["settingUtil"]
+       65 GETTABLEKS                       R8 R8 K17 ["motionSystemUtil"]
        67 CALL                             R7 1 1
        68 GETIMPORT                        R8 K5 [require]
        70 GETTABLEKS                       R9 R0 K6 ["Src"]
        72 GETTABLEKS                       R9 R9 K7 ["Util"]
-       74 GETTABLEKS                       R9 R9 K18 ["BridgingFiles"]
-       76 GETTABLEKS                       R9 R9 K19 ["StandaloneFiles"]
-       78 GETTABLEKS                       R9 R9 K20 ["useConnectAccessoriesSettingInvokes"]
-       80 CALL                             R8 1 1
-       81 GETIMPORT                        R9 K5 [require]
-       83 GETTABLEKS                       R10 R0 K6 ["Src"]
-       85 GETTABLEKS                       R10 R10 K7 ["Util"]
-       87 GETTABLEKS                       R10 R10 K18 ["BridgingFiles"]
-       89 GETTABLEKS                       R10 R10 K19 ["StandaloneFiles"]
-       91 GETTABLEKS                       R10 R10 K21 ["useConnectAnimationSettingInvokes"]
-       93 CALL                             R9 1 1
-       94 GETIMPORT                        R10 K5 [require]
-       96 GETTABLEKS                       R11 R0 K6 ["Src"]
-       98 GETTABLEKS                       R11 R11 K7 ["Util"]
-      100 GETTABLEKS                       R11 R11 K18 ["BridgingFiles"]
-      102 GETTABLEKS                       R11 R11 K19 ["StandaloneFiles"]
-      104 GETTABLEKS                       R11 R11 K22 ["useConnectBodySettingInvokes"]
-      106 CALL                             R10 1 1
-      107 GETIMPORT                        R11 K5 [require]
-      109 GETTABLEKS                       R12 R0 K6 ["Src"]
-      111 GETTABLEKS                       R12 R12 K7 ["Util"]
-      113 GETTABLEKS                       R12 R12 K18 ["BridgingFiles"]
-      115 GETTABLEKS                       R12 R12 K19 ["StandaloneFiles"]
-      117 GETTABLEKS                       R12 R12 K23 ["useConnectClothingSettingInvokes"]
-      119 CALL                             R11 1 1
-      120 GETIMPORT                        R12 K5 [require]
-      122 GETTABLEKS                       R13 R0 K6 ["Src"]
-      124 GETTABLEKS                       R13 R13 K7 ["Util"]
-      126 GETTABLEKS                       R13 R13 K18 ["BridgingFiles"]
-      128 GETTABLEKS                       R13 R13 K19 ["StandaloneFiles"]
-      130 GETTABLEKS                       R13 R13 K24 ["useConnectGeneralInvokes"]
-      132 CALL                             R12 1 1
-      133 GETIMPORT                        R13 K5 [require]
-      135 GETTABLEKS                       R14 R0 K6 ["Src"]
-      137 GETTABLEKS                       R14 R14 K7 ["Util"]
-      139 GETTABLEKS                       R14 R14 K18 ["BridgingFiles"]
-      141 GETTABLEKS                       R14 R14 K19 ["StandaloneFiles"]
-      143 GETTABLEKS                       R14 R14 K25 ["useConnectMovementSettingInvokes"]
-      145 CALL                             R13 1 1
-      146 GETIMPORT                        R14 K5 [require]
-      148 GETTABLEKS                       R15 R0 K6 ["Src"]
-      150 GETTABLEKS                       R15 R15 K7 ["Util"]
-      152 GETTABLEKS                       R15 R15 K18 ["BridgingFiles"]
-      154 GETTABLEKS                       R15 R15 K19 ["StandaloneFiles"]
-      156 GETTABLEKS                       R15 R15 K26 ["useConnectPreviewFunctionalityInvokes"]
-      158 CALL                             R14 1 1
-      159 GETIMPORT                        R15 K5 [require]
-      161 GETTABLEKS                       R16 R0 K6 ["Src"]
-      163 GETTABLEKS                       R16 R16 K7 ["Util"]
-      165 GETTABLEKS                       R16 R16 K18 ["BridgingFiles"]
-      167 GETTABLEKS                       R16 R16 K19 ["StandaloneFiles"]
-      169 GETTABLEKS                       R16 R16 K27 ["useConnectSyncBehavior"]
-      171 CALL                             R15 1 1
-      172 GETIMPORT                        R16 K5 [require]
-      174 GETTABLEKS                       R17 R0 K6 ["Src"]
-      176 GETTABLEKS                       R17 R17 K9 ["Components"]
-      178 GETTABLEKS                       R17 R17 K28 ["AvatarSettingsProvider"]
-      180 GETTABLEKS                       R17 R17 K29 ["useGetAccessoriesSettingStates"]
-      182 CALL                             R16 1 1
-      183 GETIMPORT                        R17 K5 [require]
-      185 GETTABLEKS                       R18 R0 K6 ["Src"]
-      187 GETTABLEKS                       R18 R18 K9 ["Components"]
-      189 GETTABLEKS                       R18 R18 K28 ["AvatarSettingsProvider"]
-      191 GETTABLEKS                       R18 R18 K30 ["useGetAnimationSettingStates"]
-      193 CALL                             R17 1 1
-      194 GETIMPORT                        R18 K5 [require]
-      196 GETTABLEKS                       R19 R0 K6 ["Src"]
-      198 GETTABLEKS                       R19 R19 K9 ["Components"]
-      200 GETTABLEKS                       R19 R19 K28 ["AvatarSettingsProvider"]
-      202 GETTABLEKS                       R19 R19 K31 ["useGetBodySettingStates"]
-      204 CALL                             R18 1 1
-      205 GETIMPORT                        R19 K5 [require]
-      207 GETTABLEKS                       R20 R0 K6 ["Src"]
-      209 GETTABLEKS                       R20 R20 K9 ["Components"]
-      211 GETTABLEKS                       R20 R20 K28 ["AvatarSettingsProvider"]
-      213 GETTABLEKS                       R20 R20 K32 ["useGetClothingSettingStates"]
-      215 CALL                             R19 1 1
-      216 GETIMPORT                        R20 K5 [require]
-      218 GETTABLEKS                       R21 R0 K6 ["Src"]
-      220 GETTABLEKS                       R21 R21 K9 ["Components"]
-      222 GETTABLEKS                       R21 R21 K28 ["AvatarSettingsProvider"]
-      224 GETTABLEKS                       R21 R21 K33 ["useGetMovementSettingStates"]
-      226 CALL                             R20 1 1
-      227 GETIMPORT                        R21 K5 [require]
-      229 GETTABLEKS                       R22 R0 K6 ["Src"]
-      231 GETTABLEKS                       R22 R22 K34 ["Hooks"]
-      233 GETTABLEKS                       R22 R22 K35 ["useToggleState"]
+       74 GETTABLEKS                       R9 R9 K18 ["settingUtil"]
+       76 CALL                             R8 1 1
+       77 GETIMPORT                        R9 K5 [require]
+       79 GETTABLEKS                       R10 R0 K6 ["Src"]
+       81 GETTABLEKS                       R10 R10 K7 ["Util"]
+       83 GETTABLEKS                       R10 R10 K19 ["BridgingFiles"]
+       85 GETTABLEKS                       R10 R10 K20 ["StandaloneFiles"]
+       87 GETTABLEKS                       R10 R10 K21 ["useConnectAccessoriesSettingInvokes"]
+       89 CALL                             R9 1 1
+       90 GETIMPORT                        R10 K5 [require]
+       92 GETTABLEKS                       R11 R0 K6 ["Src"]
+       94 GETTABLEKS                       R11 R11 K7 ["Util"]
+       96 GETTABLEKS                       R11 R11 K19 ["BridgingFiles"]
+       98 GETTABLEKS                       R11 R11 K20 ["StandaloneFiles"]
+      100 GETTABLEKS                       R11 R11 K22 ["useConnectAnimationSettingInvokes"]
+      102 CALL                             R10 1 1
+      103 GETIMPORT                        R11 K5 [require]
+      105 GETTABLEKS                       R12 R0 K6 ["Src"]
+      107 GETTABLEKS                       R12 R12 K7 ["Util"]
+      109 GETTABLEKS                       R12 R12 K19 ["BridgingFiles"]
+      111 GETTABLEKS                       R12 R12 K20 ["StandaloneFiles"]
+      113 GETTABLEKS                       R12 R12 K23 ["useConnectBodySettingInvokes"]
+      115 CALL                             R11 1 1
+      116 GETIMPORT                        R12 K5 [require]
+      118 GETTABLEKS                       R13 R0 K6 ["Src"]
+      120 GETTABLEKS                       R13 R13 K7 ["Util"]
+      122 GETTABLEKS                       R13 R13 K19 ["BridgingFiles"]
+      124 GETTABLEKS                       R13 R13 K20 ["StandaloneFiles"]
+      126 GETTABLEKS                       R13 R13 K24 ["useConnectClothingSettingInvokes"]
+      128 CALL                             R12 1 1
+      129 GETIMPORT                        R13 K5 [require]
+      131 GETTABLEKS                       R14 R0 K6 ["Src"]
+      133 GETTABLEKS                       R14 R14 K7 ["Util"]
+      135 GETTABLEKS                       R14 R14 K19 ["BridgingFiles"]
+      137 GETTABLEKS                       R14 R14 K20 ["StandaloneFiles"]
+      139 GETTABLEKS                       R14 R14 K25 ["useConnectGeneralInvokes"]
+      141 CALL                             R13 1 1
+      142 GETIMPORT                        R14 K5 [require]
+      144 GETTABLEKS                       R15 R0 K6 ["Src"]
+      146 GETTABLEKS                       R15 R15 K7 ["Util"]
+      148 GETTABLEKS                       R15 R15 K19 ["BridgingFiles"]
+      150 GETTABLEKS                       R15 R15 K20 ["StandaloneFiles"]
+      152 GETTABLEKS                       R15 R15 K26 ["useConnectMovementSettingInvokes"]
+      154 CALL                             R14 1 1
+      155 GETIMPORT                        R15 K5 [require]
+      157 GETTABLEKS                       R16 R0 K6 ["Src"]
+      159 GETTABLEKS                       R16 R16 K7 ["Util"]
+      161 GETTABLEKS                       R16 R16 K19 ["BridgingFiles"]
+      163 GETTABLEKS                       R16 R16 K20 ["StandaloneFiles"]
+      165 GETTABLEKS                       R16 R16 K27 ["useConnectPreviewFunctionalityInvokes"]
+      167 CALL                             R15 1 1
+      168 GETIMPORT                        R16 K5 [require]
+      170 GETTABLEKS                       R17 R0 K6 ["Src"]
+      172 GETTABLEKS                       R17 R17 K7 ["Util"]
+      174 GETTABLEKS                       R17 R17 K19 ["BridgingFiles"]
+      176 GETTABLEKS                       R17 R17 K20 ["StandaloneFiles"]
+      178 GETTABLEKS                       R17 R17 K28 ["useConnectSyncBehavior"]
+      180 CALL                             R16 1 1
+      181 GETIMPORT                        R17 K5 [require]
+      183 GETTABLEKS                       R18 R0 K6 ["Src"]
+      185 GETTABLEKS                       R18 R18 K9 ["Components"]
+      187 GETTABLEKS                       R18 R18 K29 ["AvatarSettingsProvider"]
+      189 GETTABLEKS                       R18 R18 K30 ["useGetAccessoriesSettingStates"]
+      191 CALL                             R17 1 1
+      192 GETIMPORT                        R18 K5 [require]
+      194 GETTABLEKS                       R19 R0 K6 ["Src"]
+      196 GETTABLEKS                       R19 R19 K9 ["Components"]
+      198 GETTABLEKS                       R19 R19 K29 ["AvatarSettingsProvider"]
+      200 GETTABLEKS                       R19 R19 K31 ["useGetAnimationSettingStates"]
+      202 CALL                             R18 1 1
+      203 GETIMPORT                        R19 K5 [require]
+      205 GETTABLEKS                       R20 R0 K6 ["Src"]
+      207 GETTABLEKS                       R20 R20 K9 ["Components"]
+      209 GETTABLEKS                       R20 R20 K29 ["AvatarSettingsProvider"]
+      211 GETTABLEKS                       R20 R20 K32 ["useGetBodySettingStates"]
+      213 CALL                             R19 1 1
+      214 GETIMPORT                        R20 K5 [require]
+      216 GETTABLEKS                       R21 R0 K6 ["Src"]
+      218 GETTABLEKS                       R21 R21 K9 ["Components"]
+      220 GETTABLEKS                       R21 R21 K29 ["AvatarSettingsProvider"]
+      222 GETTABLEKS                       R21 R21 K33 ["useGetClothingSettingStates"]
+      224 CALL                             R20 1 1
+      225 GETIMPORT                        R21 K5 [require]
+      227 GETTABLEKS                       R22 R0 K6 ["Src"]
+      229 GETTABLEKS                       R22 R22 K9 ["Components"]
+      231 GETTABLEKS                       R22 R22 K29 ["AvatarSettingsProvider"]
+      233 GETTABLEKS                       R22 R22 K34 ["useGetMovementSettingStates"]
       235 CALL                             R21 1 1
-      236 GETTABLEKS                       R22 R4 K36 ["ContextServices"]
-      238 GETTABLEKS                       R23 R22 K37 ["Plugin"]
-      240 GETTABLEKS                       R24 R7 K38 ["useSetting"]
-      242 GETTABLEKS                       R25 R5 K39 ["createElement"]
-      244 DUPCLOSURE                       R26 K40 [PROTO_1]
-      245 CAPTURE                          VAL R24
-      246 CAPTURE                          VAL R7
-      247 CAPTURE                          VAL R6
-      248 CAPTURE                          VAL R5
-      249 DUPCLOSURE                       R27 K41 [PROTO_3]
-      250 CAPTURE                          VAL R24
-      251 CAPTURE                          VAL R23
-      252 CAPTURE                          VAL R5
-      253 CAPTURE                          VAL R6
-      254 CAPTURE                          VAL R26
-      255 CAPTURE                          VAL R21
-      256 CAPTURE                          VAL R18
-      257 CAPTURE                          VAL R20
-      258 CAPTURE                          VAL R17
-      259 CAPTURE                          VAL R16
-      260 CAPTURE                          VAL R19
-      261 CAPTURE                          VAL R1
-      262 CAPTURE                          VAL R15
-      263 CAPTURE                          VAL R12
-      264 CAPTURE                          VAL R10
-      265 CAPTURE                          VAL R13
-      266 CAPTURE                          VAL R9
-      267 CAPTURE                          VAL R8
-      268 CAPTURE                          VAL R11
-      269 CAPTURE                          VAL R14
-      270 CAPTURE                          VAL R25
-      271 CAPTURE                          VAL R2
-      272 RETURN                           R27 1
+      236 GETIMPORT                        R22 K5 [require]
+      238 GETTABLEKS                       R23 R0 K6 ["Src"]
+      240 GETTABLEKS                       R23 R23 K35 ["Hooks"]
+      242 GETTABLEKS                       R23 R23 K36 ["useToggleState"]
+      244 CALL                             R22 1 1
+      245 GETTABLEKS                       R23 R4 K37 ["ContextServices"]
+      247 GETTABLEKS                       R24 R23 K38 ["Plugin"]
+      249 GETTABLEKS                       R25 R8 K39 ["useSetting"]
+      251 GETTABLEKS                       R26 R5 K40 ["createElement"]
+      253 DUPCLOSURE                       R27 K41 [PROTO_1]
+      254 CAPTURE                          VAL R25
+      255 CAPTURE                          VAL R8
+      256 CAPTURE                          VAL R6
+      257 CAPTURE                          VAL R5
+      258 DUPCLOSURE                       R28 K42 [PROTO_4]
+      259 CAPTURE                          VAL R25
+      260 CAPTURE                          VAL R24
+      261 CAPTURE                          VAL R5
+      262 CAPTURE                          VAL R6
+      263 CAPTURE                          VAL R27
+      264 CAPTURE                          VAL R22
+      265 CAPTURE                          VAL R19
+      266 CAPTURE                          VAL R21
+      267 CAPTURE                          VAL R18
+      268 CAPTURE                          VAL R17
+      269 CAPTURE                          VAL R20
+      270 CAPTURE                          VAL R1
+      271 CAPTURE                          VAL R7
+      272 CAPTURE                          VAL R16
+      273 CAPTURE                          VAL R13
+      274 CAPTURE                          VAL R11
+      275 CAPTURE                          VAL R14
+      276 CAPTURE                          VAL R10
+      277 CAPTURE                          VAL R9
+      278 CAPTURE                          VAL R12
+      279 CAPTURE                          VAL R15
+      280 CAPTURE                          VAL R26
+      281 CAPTURE                          VAL R2
+      282 RETURN                           R28 1

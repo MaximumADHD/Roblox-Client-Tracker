@@ -97,41 +97,39 @@ PROTO_0:
       148 DUPTABLE                         R22 K66 [{["AutomaticSize"], ["Size"], ["LayoutOrder"], ["Text"], ["TextColor"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"]}]
       149 GETIMPORT                        R23 K67 [Enum.AutomaticSize.Y]
       151 SETTABLEKS                       R23 R22 K38 ["AutomaticSize"]
-      153 GETIMPORT                        R23 K69 [UDim2.new]
-      155 LOADN                            R24 0
-      156 GETUPVAL                         R25 3
-      157 GETTABLEKS                       R25 R25 K12 ["PROMPT_SIZE"]
-      159 GETTABLEKS                       R25 R25 K10 ["X"]
-      161 GETTABLEKS                       R25 R25 K11 ["Offset"]
-      163 LOADN                            R26 0
-      164 LOADN                            R27 0
-      165 CALL                             R23 4 1
-      166 SETTABLEKS                       R23 R22 K59 ["Size"]
-      168 NAMECALL                         R23 R9 K61 ["getNextOrder"]
-      170 CALL                             R23 1 1
-      171 SETTABLEKS                       R23 R22 K40 ["LayoutOrder"]
-      173 LOADK                            R25 K25 ["Purchase"]
-      174 LOADK                            R26 K70 ["FiatBuyPrompt"]
-      175 DUPTABLE                         R27 K74 [{"name", "creator", "price"}]
-      176 SETTABLEKS                       R4 R27 K71 ["name"]
-      178 SETTABLEKS                       R3 R27 K72 ["creator"]
-      180 SETTABLEKS                       R7 R27 K73 ["price"]
-      182 NAMECALL                         R23 R1 K27 ["getText"]
-      184 CALL                             R23 4 1
-      185 SETTABLEKS                       R23 R22 K23 ["Text"]
-      187 GETTABLEKS                       R23 R2 K75 ["purchaseDialog"]
-      189 GETTABLEKS                       R23 R23 K76 ["promptText"]
-      191 SETTABLEKS                       R23 R22 K62 ["TextColor"]
-      193 GETIMPORT                        R23 K78 [Enum.TextXAlignment.Left]
-      195 SETTABLEKS                       R23 R22 K64 ["TextXAlignment"]
-      197 GETIMPORT                        R23 K79 [Enum.TextYAlignment.Top]
-      199 SETTABLEKS                       R23 R22 K65 ["TextYAlignment"]
-      201 CALL                             R20 2 1
-      202 SETTABLEKS                       R20 R19 K53 ["Prompt"]
-      204 CALL                             R16 3 1
-      205 SETTABLEKS                       R16 R15 K36 ["Container"]
-      207 CALL                             R12 3 -1
-      208 RETURN                           R12 -1
+      153 GETIMPORT                        R23 K70 [UDim2.fromOffset]
+      155 GETUPVAL                         R24 3
+      156 GETTABLEKS                       R24 R24 K12 ["PROMPT_SIZE"]
+      158 GETTABLEKS                       R24 R24 K10 ["X"]
+      160 GETTABLEKS                       R24 R24 K11 ["Offset"]
+      162 LOADN                            R25 0
+      163 CALL                             R23 2 1
+      164 SETTABLEKS                       R23 R22 K59 ["Size"]
+      166 NAMECALL                         R23 R9 K61 ["getNextOrder"]
+      168 CALL                             R23 1 1
+      169 SETTABLEKS                       R23 R22 K40 ["LayoutOrder"]
+      171 LOADK                            R25 K25 ["Purchase"]
+      172 LOADK                            R26 K71 ["FiatBuyPrompt"]
+      173 DUPTABLE                         R27 K75 [{"name", "creator", "price"}]
+      174 SETTABLEKS                       R4 R27 K72 ["name"]
+      176 SETTABLEKS                       R3 R27 K73 ["creator"]
+      178 SETTABLEKS                       R7 R27 K74 ["price"]
+      180 NAMECALL                         R23 R1 K27 ["getText"]
+      182 CALL                             R23 4 1
+      183 SETTABLEKS                       R23 R22 K23 ["Text"]
+      185 GETTABLEKS                       R23 R2 K76 ["purchaseDialog"]
+      187 GETTABLEKS                       R23 R23 K77 ["promptText"]
+      189 SETTABLEKS                       R23 R22 K62 ["TextColor"]
+      191 GETIMPORT                        R23 K79 [Enum.TextXAlignment.Left]
+      193 SETTABLEKS                       R23 R22 K64 ["TextXAlignment"]
+      195 GETIMPORT                        R23 K80 [Enum.TextYAlignment.Top]
+      197 SETTABLEKS                       R23 R22 K65 ["TextYAlignment"]
+      199 CALL                             R20 2 1
+      200 SETTABLEKS                       R20 R19 K53 ["Prompt"]
+      202 CALL                             R16 3 1
+      203 SETTABLEKS                       R16 R15 K36 ["Container"]
+      205 CALL                             R12 3 -1
+      206 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

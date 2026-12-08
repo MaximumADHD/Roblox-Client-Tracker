@@ -18,7 +18,7 @@ PROTO_0:
        23 GETTABLEKS                       R7 R7 K9 ["Position"]
        25 NAMECALL                         R5 R2 K10 ["worldToViewportPoint"]
        27 CALL                             R5 2 2
-       28 JUMPIFNOT                        R6 ; [+66]
+       28 JUMPIFNOT                        R6 ; [+62]
        29 GETUPVAL                         R7 1
        30 GETTABLEKS                       R7 R7 K11 ["createElement"]
        32 GETUPVAL                         R8 1
@@ -39,35 +39,31 @@ PROTO_0:
        53 DUPTABLE                         R17 K28 [{["Image"], ["ImageColor3"], ["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1}]
        54 SETTABLEKS                       R3 R17 K22 ["Image"]
        56 SETTABLEKS                       R4 R17 K23 ["ImageColor3"]
-       58 GETIMPORT                        R18 K31 [UDim2.new]
-       60 LOADN                            R19 0
+       58 GETIMPORT                        R18 K31 [UDim2.fromOffset]
+       60 LOADN                            R19 32
        61 LOADN                            R20 32
-       62 LOADN                            R21 0
-       63 LOADN                            R22 32
-       64 CALL                             R18 4 1
-       65 SETTABLEKS                       R18 R17 K24 ["Size"]
-       67 GETIMPORT                        R18 K33 [Vector2.new]
-       69 LOADK                            R19 K34 [0.5]
-       70 LOADK                            R20 K34 [0.5]
-       71 CALL                             R18 2 1
-       72 SETTABLEKS                       R18 R17 K25 ["AnchorPoint"]
-       74 GETIMPORT                        R18 K31 [UDim2.new]
-       76 LOADN                            R19 0
-       77 GETTABLEKS                       R21 R5 K35 ["X"]
-       79 ADDK                             R20 R21 K34 [0.5]
-       80 LOADN                            R21 0
-       81 GETTABLEKS                       R23 R5 K36 ["Y"]
-       83 ADDK                             R22 R23 K34 [0.5]
-       84 CALL                             R18 4 1
-       85 SETTABLEKS                       R18 R17 K9 ["Position"]
-       87 CALL                             R15 2 1
-       88 SETTABLEKS                       R15 R14 K19 ["PivotHoverImage"]
-       90 CALL                             R11 3 1
-       91 SETTABLEKS                       R11 R10 K16 ["PivotHoverHighlight"]
-       93 CALL                             R7 3 -1
-       94 RETURN                           R7 -1
-       95 LOADNIL                          R7
-       96 RETURN                           R7 1
+       62 CALL                             R18 2 1
+       63 SETTABLEKS                       R18 R17 K24 ["Size"]
+       65 GETIMPORT                        R18 K34 [Vector2.new]
+       67 LOADK                            R19 K35 [0.5]
+       68 LOADK                            R20 K35 [0.5]
+       69 CALL                             R18 2 1
+       70 SETTABLEKS                       R18 R17 K25 ["AnchorPoint"]
+       72 GETIMPORT                        R18 K31 [UDim2.fromOffset]
+       74 GETTABLEKS                       R20 R5 K36 ["X"]
+       76 ADDK                             R19 R20 K35 [0.5]
+       77 GETTABLEKS                       R21 R5 K37 ["Y"]
+       79 ADDK                             R20 R21 K35 [0.5]
+       80 CALL                             R18 2 1
+       81 SETTABLEKS                       R18 R17 K9 ["Position"]
+       83 CALL                             R15 2 1
+       84 SETTABLEKS                       R15 R14 K19 ["PivotHoverImage"]
+       86 CALL                             R11 3 1
+       87 SETTABLEKS                       R11 R10 K16 ["PivotHoverHighlight"]
+       89 CALL                             R7 3 -1
+       90 RETURN                           R7 -1
+       91 LOADNIL                          R7
+       92 RETURN                           R7 1
 
 MAIN:
         0 PREPVARARGS                      0

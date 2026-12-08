@@ -132,17 +132,15 @@ PROTO_5:
       130 SETTABLEKS                       R12 R11 K36 ["TextSize"]
       132 GETTABLEKS                       R12 R3 K44 ["textColor"]
       134 SETTABLEKS                       R12 R11 K39 ["TextColor3"]
-      136 GETIMPORT                        R12 K47 [UDim2.new]
+      136 GETIMPORT                        R12 K47 [UDim2.fromScale]
       138 LOADN                            R13 1
-      139 LOADN                            R14 0
-      140 LOADN                            R15 1
-      141 LOADN                            R16 0
-      142 CALL                             R12 4 1
-      143 SETTABLEKS                       R12 R11 K13 ["Size"]
-      145 CALL                             R9 2 1
-      146 SETTABLEKS                       R9 R8 K31 ["Title"]
-      148 CALL                             R5 3 -1
-      149 RETURN                           R5 -1
+      139 LOADN                            R14 1
+      140 CALL                             R12 2 1
+      141 SETTABLEKS                       R12 R11 K13 ["Size"]
+      143 CALL                             R9 2 1
+      144 SETTABLEKS                       R9 R8 K31 ["Title"]
+      146 CALL                             R5 3 -1
+      147 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

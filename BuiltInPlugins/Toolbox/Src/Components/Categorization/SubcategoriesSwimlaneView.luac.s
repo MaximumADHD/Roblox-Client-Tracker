@@ -228,35 +228,33 @@ PROTO_6:
       102 SETTABLEKS                       R28 R27 K38 ["HorizontalAlignment"]
       104 GETIMPORT                        R28 K52 [Enum.FillDirection.Vertical]
       106 SETTABLEKS                       R28 R27 K39 ["Layout"]
-      108 GETIMPORT                        R28 K55 [UDim2.new]
+      108 GETIMPORT                        R28 K55 [UDim2.fromScale]
       110 LOADN                            R29 1
       111 LOADN                            R30 0
-      112 LOADN                            R31 0
-      113 LOADN                            R32 0
-      114 CALL                             R28 4 1
-      115 SETTABLEKS                       R28 R27 K4 ["Size"]
-      117 GETIMPORT                        R28 K57 [Enum.VerticalAlignment.Top]
-      119 SETTABLEKS                       R28 R27 K43 ["VerticalAlignment"]
-      121 GETUPVAL                         R28 2
-      122 GETTABLEKS                       R28 R28 K21 ["join"]
-      124 DUPTABLE                         R29 K59 [{"BackButton"}]
-      125 GETUPVAL                         R30 3
-      126 GETTABLEKS                       R30 R30 K26 ["createElement"]
-      128 GETUPVAL                         R31 7
-      129 DUPTABLE                         R32 K65 [{["LayoutOrder"] = -1, ["OnClick"], ["Style"] = "Unobtrusive", ["Text"]}]
-      130 GETTABLEKS                       R33 R0 K66 ["onClickBack"]
-      132 SETTABLEKS                       R33 R32 K61 ["OnClick"]
-      134 SETTABLEKS                       R15 R32 K64 ["Text"]
-      136 CALL                             R30 2 1
-      137 SETTABLEKS                       R30 R29 K58 ["BackButton"]
-      139 MOVE                             R30 R14
-      140 CALL                             R28 2 -1
-      141 CALL                             R25 -1 1
-      142 SETTABLEKS                       R25 R24 K35 ["Contents"]
-      144 CALL                             R21 3 1
-      145 SETTABLEKS                       R21 R20 K27 ["ScrollingFrame"]
-      147 CALL                             R17 3 -1
-      148 RETURN                           R17 -1
+      112 CALL                             R28 2 1
+      113 SETTABLEKS                       R28 R27 K4 ["Size"]
+      115 GETIMPORT                        R28 K57 [Enum.VerticalAlignment.Top]
+      117 SETTABLEKS                       R28 R27 K43 ["VerticalAlignment"]
+      119 GETUPVAL                         R28 2
+      120 GETTABLEKS                       R28 R28 K21 ["join"]
+      122 DUPTABLE                         R29 K59 [{"BackButton"}]
+      123 GETUPVAL                         R30 3
+      124 GETTABLEKS                       R30 R30 K26 ["createElement"]
+      126 GETUPVAL                         R31 7
+      127 DUPTABLE                         R32 K65 [{["LayoutOrder"] = -1, ["OnClick"], ["Style"] = "Unobtrusive", ["Text"]}]
+      128 GETTABLEKS                       R33 R0 K66 ["onClickBack"]
+      130 SETTABLEKS                       R33 R32 K61 ["OnClick"]
+      132 SETTABLEKS                       R15 R32 K64 ["Text"]
+      134 CALL                             R30 2 1
+      135 SETTABLEKS                       R30 R29 K58 ["BackButton"]
+      137 MOVE                             R30 R14
+      138 CALL                             R28 2 -1
+      139 CALL                             R25 -1 1
+      140 SETTABLEKS                       R25 R24 K35 ["Contents"]
+      142 CALL                             R21 3 1
+      143 SETTABLEKS                       R21 R20 K27 ["ScrollingFrame"]
+      145 CALL                             R17 3 -1
+      146 RETURN                           R17 -1
 
 PROTO_7:
         0 MOVE                             R2 R0
@@ -357,53 +355,51 @@ MAIN:
       146 NAMECALL                         R23 R23 K39 ["extend"]
       148 CALL                             R23 2 1
       149 DUPTABLE                         R24 K41 [{"Size"}]
-      150 GETIMPORT                        R25 K44 [UDim2.new]
+      150 GETIMPORT                        R25 K44 [UDim2.fromScale]
       152 LOADN                            R26 1
-      153 LOADN                            R27 0
-      154 LOADN                            R28 1
-      155 LOADN                            R29 0
-      156 CALL                             R25 4 1
-      157 SETTABLEKS                       R25 R24 K40 ["Size"]
-      159 SETTABLEKS                       R24 R23 K45 ["defaultProps"]
-      161 DUPCLOSURE                       R24 K46 [PROTO_5]
-      162 CAPTURE                          VAL R4
-      163 CAPTURE                          VAL R15
-      164 CAPTURE                          VAL R6
-      165 CAPTURE                          VAL R2
-      166 CAPTURE                          VAL R13
-      167 CAPTURE                          VAL R22
-      168 CAPTURE                          VAL R20
-      169 SETTABLEKS                       R24 R23 K47 ["init"]
-      171 DUPCLOSURE                       R24 K48 [PROTO_6]
-      172 CAPTURE                          VAL R4
-      173 CAPTURE                          VAL R16
-      174 CAPTURE                          VAL R6
-      175 CAPTURE                          VAL R2
-      176 CAPTURE                          VAL R11
-      177 CAPTURE                          VAL R18
-      178 CAPTURE                          VAL R20
-      179 CAPTURE                          VAL R10
-      180 SETTABLEKS                       R24 R23 K49 ["render"]
-      182 DUPCLOSURE                       R24 K50 [PROTO_7]
-      183 SETGLOBAL                        R24 K51 ["mapStateToProps"]
-      185 MOVE                             R24 R8
-      186 DUPTABLE                         R25 K54 [{"Localization", "Stylizer", "Network"}]
-      187 GETTABLEKS                       R26 R7 K27 ["Localization"]
-      189 SETTABLEKS                       R26 R25 K27 ["Localization"]
-      191 GETTABLEKS                       R26 R7 K52 ["Stylizer"]
-      193 SETTABLEKS                       R26 R25 K52 ["Stylizer"]
-      195 SETTABLEKS                       R9 R25 K53 ["Network"]
+      153 LOADN                            R27 1
+      154 CALL                             R25 2 1
+      155 SETTABLEKS                       R25 R24 K40 ["Size"]
+      157 SETTABLEKS                       R24 R23 K45 ["defaultProps"]
+      159 DUPCLOSURE                       R24 K46 [PROTO_5]
+      160 CAPTURE                          VAL R4
+      161 CAPTURE                          VAL R15
+      162 CAPTURE                          VAL R6
+      163 CAPTURE                          VAL R2
+      164 CAPTURE                          VAL R13
+      165 CAPTURE                          VAL R22
+      166 CAPTURE                          VAL R20
+      167 SETTABLEKS                       R24 R23 K47 ["init"]
+      169 DUPCLOSURE                       R24 K48 [PROTO_6]
+      170 CAPTURE                          VAL R4
+      171 CAPTURE                          VAL R16
+      172 CAPTURE                          VAL R6
+      173 CAPTURE                          VAL R2
+      174 CAPTURE                          VAL R11
+      175 CAPTURE                          VAL R18
+      176 CAPTURE                          VAL R20
+      177 CAPTURE                          VAL R10
+      178 SETTABLEKS                       R24 R23 K49 ["render"]
+      180 DUPCLOSURE                       R24 K50 [PROTO_7]
+      181 SETGLOBAL                        R24 K51 ["mapStateToProps"]
+      183 MOVE                             R24 R8
+      184 DUPTABLE                         R25 K54 [{"Localization", "Stylizer", "Network"}]
+      185 GETTABLEKS                       R26 R7 K27 ["Localization"]
+      187 SETTABLEKS                       R26 R25 K27 ["Localization"]
+      189 GETTABLEKS                       R26 R7 K52 ["Stylizer"]
+      191 SETTABLEKS                       R26 R25 K52 ["Stylizer"]
+      193 SETTABLEKS                       R9 R25 K53 ["Network"]
+      195 CALL                             R24 1 1
+      196 MOVE                             R25 R23
       197 CALL                             R24 1 1
-      198 MOVE                             R25 R23
-      199 CALL                             R24 1 1
-      200 MOVE                             R23 R24
-      201 GETTABLEKS                       R24 R5 K55 ["connect"]
-      203 GETGLOBAL                        R25 K51 ["mapStateToProps"]
+      198 MOVE                             R23 R24
+      199 GETTABLEKS                       R24 R5 K55 ["connect"]
+      201 GETGLOBAL                        R25 K51 ["mapStateToProps"]
+      203 CALL                             R24 1 1
+      204 MOVE                             R25 R23
       205 CALL                             R24 1 1
-      206 MOVE                             R25 R23
-      207 CALL                             R24 1 1
-      208 MOVE                             R23 R24
-      209 MOVE                             R24 R21
-      210 MOVE                             R25 R23
-      211 CALL                             R24 1 -1
-      212 RETURN                           R24 -1
+      206 MOVE                             R23 R24
+      207 MOVE                             R24 R21
+      208 MOVE                             R25 R23
+      209 CALL                             R24 1 -1
+      210 RETURN                           R24 -1

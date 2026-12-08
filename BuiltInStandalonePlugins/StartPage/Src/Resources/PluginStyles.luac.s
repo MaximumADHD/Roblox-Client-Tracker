@@ -276,92 +276,84 @@ MAIN:
       347 MOVE                             R19 R2
       348 LOADK                            R20 K124 [".StartPage-NoExperiences"]
       349 DUPTABLE                         R21 K127 [{["Image"] = "$NoExperiences", ["Size"]}]
-      350 GETIMPORT                        R22 K129 [UDim2.new]
-      352 LOADN                            R23 0
-      353 LOADN                            R24 320
-      354 LOADN                            R25 0
-      355 LOADN                            R26 180
-      356 CALL                             R22 4 1
-      357 SETTABLEKS                       R22 R21 K51 ["Size"]
-      359 CALL                             R19 2 1
-      360 JUMPIFNOT                        R4 ; [+5]
-      361 MOVE                             R20 R2
-      362 LOADK                            R21 K130 [".StartPage-Placeholder"]
-      363 DUPTABLE                         R22 K132 [{["Image"] = "$Placeholder"}]
-      364 CALL                             R20 2 1
-      365 JUMP                             ; [+1]
-      366 LOADNIL                          R20
-      367 MOVE                             R21 R2
-      368 LOADK                            R22 K133 [".StartPage-KebabIcon"]
-      369 DUPTABLE                         R23 K136 [{["Image"] = "$Kebab", ["Size"] = "$IconSizeL"}]
-      370 CALL                             R21 2 1
-      371 SETLIST                          R5 R6 16 [17]
-      373 MOVE                             R6 R2
-      374 LOADK                            R7 K137 [".StartPage-BlackCancelIcon"]
-      375 DUPTABLE                         R8 K142 [{["Image"] = "$Cancel", ["ImageColor3"] = "$BlackColor", ["Size"] = "$IconSizeS"}]
-      376 CALL                             R6 2 1
-      377 MOVE                             R7 R2
-      378 LOADK                            R8 K143 [".StartPage-TeamCreateOnlineBackground"]
-      379 DUPTABLE                         R9 K145 [{["BackgroundColor3"] = "$TeamCreatePresenceOnlineColor"}]
-      380 CALL                             R7 2 1
-      381 MOVE                             R8 R2
-      382 LOADK                            R9 K146 [".StartPage-SearchResultRowColumn"]
-      383 NEWTABLE                         R10 0 0
-      385 NEWTABLE                         R11 0 1
-      387 MOVE                             R12 R2
-      388 LOADK                            R13 K147 ["::UIListLayout"]
-      389 DUPTABLE                         R14 K151 [{"FillDirection", "Padding", "SortOrder"}]
-      390 GETIMPORT                        R15 K153 [Enum.FillDirection.Vertical]
-      392 SETTABLEKS                       R15 R14 K148 ["FillDirection"]
-      394 GETIMPORT                        R15 K62 [UDim.new]
-      396 LOADN                            R16 0
-      397 LOADN                            R17 6
-      398 CALL                             R15 2 1
-      399 SETTABLEKS                       R15 R14 K149 ["Padding"]
-      401 GETIMPORT                        R15 K155 [Enum.SortOrder.LayoutOrder]
-      403 SETTABLEKS                       R15 R14 K150 ["SortOrder"]
-      405 CALL                             R12 2 -1
-      406 SETLIST                          R11 R12 -1 [1]
-      408 CALL                             R8 3 -1
-      409 SETLIST                          R5 R6 -1 [33]
-      411 DUPTABLE                         R6 K163 [{["IconSizeS"], ["IconSizeM"], ["IconSizeL"], ["CornerSize8"], ["TextSize"] = 16, ["TeamCreatePresenceOnlineColor"], ["BlackColor"]}]
-      412 GETIMPORT                        R7 K129 [UDim2.new]
-      414 LOADN                            R8 0
-      415 LOADN                            R9 12
-      416 LOADN                            R10 0
-      417 LOADN                            R11 12
-      418 CALL                             R7 4 1
-      419 SETTABLEKS                       R7 R6 K156 ["IconSizeS"]
-      421 GETIMPORT                        R7 K129 [UDim2.new]
-      423 LOADN                            R8 0
-      424 LOADN                            R9 24
-      425 LOADN                            R10 0
-      426 LOADN                            R11 24
-      427 CALL                             R7 4 1
-      428 SETTABLEKS                       R7 R6 K157 ["IconSizeM"]
-      430 GETIMPORT                        R7 K129 [UDim2.new]
-      432 LOADN                            R8 0
-      433 LOADN                            R9 32
-      434 LOADN                            R10 0
-      435 LOADN                            R11 32
-      436 CALL                             R7 4 1
-      437 SETTABLEKS                       R7 R6 K158 ["IconSizeL"]
-      439 GETIMPORT                        R7 K62 [UDim.new]
-      441 LOADN                            R8 0
-      442 LOADN                            R9 8
-      443 CALL                             R7 2 1
-      444 SETTABLEKS                       R7 R6 K159 ["CornerSize8"]
-      446 GETIMPORT                        R7 K166 [Color3.fromHex]
-      448 LOADK                            R8 K167 ["#0fb369"]
-      449 CALL                             R7 1 1
-      450 SETTABLEKS                       R7 R6 K161 ["TeamCreatePresenceOnlineColor"]
-      452 GETIMPORT                        R7 K166 [Color3.fromHex]
-      454 LOADK                            R8 K168 ["#000000"]
-      455 CALL                             R7 1 1
-      456 SETTABLEKS                       R7 R6 K162 ["BlackColor"]
-      458 MOVE                             R7 R3
-      459 LOADK                            R8 K2 ["StartPage"]
-      460 MOVE                             R9 R5
-      461 MOVE                             R10 R6
-      462 CALL                             R7 3 -1
-      463 RETURN                           R7 -1
+      350 GETIMPORT                        R22 K130 [UDim2.fromOffset]
+      352 LOADN                            R23 320
+      353 LOADN                            R24 180
+      354 CALL                             R22 2 1
+      355 SETTABLEKS                       R22 R21 K51 ["Size"]
+      357 CALL                             R19 2 1
+      358 JUMPIFNOT                        R4 ; [+5]
+      359 MOVE                             R20 R2
+      360 LOADK                            R21 K131 [".StartPage-Placeholder"]
+      361 DUPTABLE                         R22 K133 [{["Image"] = "$Placeholder"}]
+      362 CALL                             R20 2 1
+      363 JUMP                             ; [+1]
+      364 LOADNIL                          R20
+      365 MOVE                             R21 R2
+      366 LOADK                            R22 K134 [".StartPage-KebabIcon"]
+      367 DUPTABLE                         R23 K137 [{["Image"] = "$Kebab", ["Size"] = "$IconSizeL"}]
+      368 CALL                             R21 2 1
+      369 SETLIST                          R5 R6 16 [17]
+      371 MOVE                             R6 R2
+      372 LOADK                            R7 K138 [".StartPage-BlackCancelIcon"]
+      373 DUPTABLE                         R8 K143 [{["Image"] = "$Cancel", ["ImageColor3"] = "$BlackColor", ["Size"] = "$IconSizeS"}]
+      374 CALL                             R6 2 1
+      375 MOVE                             R7 R2
+      376 LOADK                            R8 K144 [".StartPage-TeamCreateOnlineBackground"]
+      377 DUPTABLE                         R9 K146 [{["BackgroundColor3"] = "$TeamCreatePresenceOnlineColor"}]
+      378 CALL                             R7 2 1
+      379 MOVE                             R8 R2
+      380 LOADK                            R9 K147 [".StartPage-SearchResultRowColumn"]
+      381 NEWTABLE                         R10 0 0
+      383 NEWTABLE                         R11 0 1
+      385 MOVE                             R12 R2
+      386 LOADK                            R13 K148 ["::UIListLayout"]
+      387 DUPTABLE                         R14 K152 [{"FillDirection", "Padding", "SortOrder"}]
+      388 GETIMPORT                        R15 K154 [Enum.FillDirection.Vertical]
+      390 SETTABLEKS                       R15 R14 K149 ["FillDirection"]
+      392 GETIMPORT                        R15 K62 [UDim.new]
+      394 LOADN                            R16 0
+      395 LOADN                            R17 6
+      396 CALL                             R15 2 1
+      397 SETTABLEKS                       R15 R14 K150 ["Padding"]
+      399 GETIMPORT                        R15 K156 [Enum.SortOrder.LayoutOrder]
+      401 SETTABLEKS                       R15 R14 K151 ["SortOrder"]
+      403 CALL                             R12 2 -1
+      404 SETLIST                          R11 R12 -1 [1]
+      406 CALL                             R8 3 -1
+      407 SETLIST                          R5 R6 -1 [33]
+      409 DUPTABLE                         R6 K164 [{["IconSizeS"], ["IconSizeM"], ["IconSizeL"], ["CornerSize8"], ["TextSize"] = 16, ["TeamCreatePresenceOnlineColor"], ["BlackColor"]}]
+      410 GETIMPORT                        R7 K130 [UDim2.fromOffset]
+      412 LOADN                            R8 12
+      413 LOADN                            R9 12
+      414 CALL                             R7 2 1
+      415 SETTABLEKS                       R7 R6 K157 ["IconSizeS"]
+      417 GETIMPORT                        R7 K130 [UDim2.fromOffset]
+      419 LOADN                            R8 24
+      420 LOADN                            R9 24
+      421 CALL                             R7 2 1
+      422 SETTABLEKS                       R7 R6 K158 ["IconSizeM"]
+      424 GETIMPORT                        R7 K130 [UDim2.fromOffset]
+      426 LOADN                            R8 32
+      427 LOADN                            R9 32
+      428 CALL                             R7 2 1
+      429 SETTABLEKS                       R7 R6 K159 ["IconSizeL"]
+      431 GETIMPORT                        R7 K62 [UDim.new]
+      433 LOADN                            R8 0
+      434 LOADN                            R9 8
+      435 CALL                             R7 2 1
+      436 SETTABLEKS                       R7 R6 K160 ["CornerSize8"]
+      438 GETIMPORT                        R7 K167 [Color3.fromHex]
+      440 LOADK                            R8 K168 ["#0fb369"]
+      441 CALL                             R7 1 1
+      442 SETTABLEKS                       R7 R6 K162 ["TeamCreatePresenceOnlineColor"]
+      444 GETIMPORT                        R7 K167 [Color3.fromHex]
+      446 LOADK                            R8 K169 ["#000000"]
+      447 CALL                             R7 1 1
+      448 SETTABLEKS                       R7 R6 K163 ["BlackColor"]
+      450 MOVE                             R7 R3
+      451 LOADK                            R8 K2 ["StartPage"]
+      452 MOVE                             R9 R5
+      453 MOVE                             R10 R6
+      454 CALL                             R7 3 -1
+      455 RETURN                           R7 -1

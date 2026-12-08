@@ -30,95 +30,93 @@ PROTO_1:
        31 LOADN                            R11 1
        32 CALL                             R9 2 1
        33 SETTABLEKS                       R9 R8 K13 ["AnchorPoint"]
-       35 GETIMPORT                        R9 K22 [UDim2.new]
+       35 GETIMPORT                        R9 K23 [UDim2.fromScale]
        37 LOADK                            R10 K20 [0.5]
-       38 LOADN                            R11 0
-       39 LOADN                            R12 1
-       40 LOADN                            R13 0
-       41 CALL                             R9 4 1
-       42 SETTABLEKS                       R9 R8 K4 ["Position"]
-       44 GETIMPORT                        R9 K22 [UDim2.new]
-       46 LOADN                            R10 0
-       47 GETTABLEKS                       R12 R0 K5 ["Thickness"]
-       49 ORK                              R11 R12 K23 [2]
-       50 LOADN                            R12 1
-       51 GETTABLEKS                       R14 R0 K25 ["HeightAboveGraph"]
-       53 ORK                              R13 R14 K24 [0]
-       54 CALL                             R9 4 1
-       55 SETTABLEKS                       R9 R8 K14 ["Size"]
-       57 GETTABLEKS                       R9 R0 K26 ["ColorStyle"]
-       59 SETTABLEKS                       R9 R8 K15 ["backgroundStyle"]
-       61 DUPTABLE                         R9 K28 [{"Flag"}]
-       62 GETTABLEKS                       R10 R0 K0 ["FlagEnabled"]
-       64 JUMPIFNOT                        R10 ; [+84]
-       65 GETUPVAL                         R10 0
-       66 GETTABLEKS                       R10 R10 K1 ["createElement"]
-       68 GETUPVAL                         R11 2
-       69 DUPTABLE                         R12 K31 [{["AnchorPoint"], ["Position"], ["tag"] = "size-300-300"}]
-       70 GETIMPORT                        R13 K19 [Vector2.new]
-       72 LOADK                            R14 K20 [0.5]
-       73 LOADK                            R15 K20 [0.5]
-       74 CALL                             R13 2 1
-       75 SETTABLEKS                       R13 R12 K13 ["AnchorPoint"]
-       77 GETIMPORT                        R13 K33 [UDim2.fromScale]
-       79 LOADK                            R14 K20 [0.5]
-       80 LOADN                            R15 0
-       81 CALL                             R13 2 1
-       82 SETTABLEKS                       R13 R12 K4 ["Position"]
-       84 DUPTABLE                         R13 K36 [{"Icon", "Drag"}]
-       85 GETUPVAL                         R14 0
-       86 GETTABLEKS                       R14 R14 K1 ["createElement"]
-       88 GETUPVAL                         R15 3
-       89 DUPTABLE                         R16 K41 [{"name", "variant", "AnchorPoint", "Position", "size", "style"}]
-       90 GETUPVAL                         R17 4
-       91 GETTABLEKS                       R17 R17 K42 ["Enums"]
-       93 GETTABLEKS                       R17 R17 K43 ["IconName"]
-       95 GETTABLEKS                       R17 R17 K44 ["DiamondSimplified"]
-       97 SETTABLEKS                       R17 R16 K37 ["name"]
-       99 GETUPVAL                         R17 4
-      100 GETTABLEKS                       R17 R17 K42 ["Enums"]
-      102 GETTABLEKS                       R17 R17 K45 ["IconVariant"]
-      104 GETTABLEKS                       R17 R17 K46 ["Filled"]
-      106 SETTABLEKS                       R17 R16 K38 ["variant"]
-      108 GETIMPORT                        R17 K19 [Vector2.new]
-      110 LOADK                            R18 K20 [0.5]
-      111 LOADK                            R19 K20 [0.5]
-      112 CALL                             R17 2 1
-      113 SETTABLEKS                       R17 R16 K13 ["AnchorPoint"]
-      115 GETIMPORT                        R17 K33 [UDim2.fromScale]
-      117 LOADK                            R18 K20 [0.5]
-      118 LOADK                            R19 K20 [0.5]
-      119 CALL                             R17 2 1
-      120 SETTABLEKS                       R17 R16 K4 ["Position"]
-      122 GETUPVAL                         R17 4
-      123 GETTABLEKS                       R17 R17 K42 ["Enums"]
-      125 GETTABLEKS                       R17 R17 K47 ["IconSize"]
-      127 GETTABLEKS                       R17 R17 K48 ["Small"]
-      129 SETTABLEKS                       R17 R16 K39 ["size"]
-      131 GETTABLEKS                       R17 R0 K26 ["ColorStyle"]
-      133 SETTABLEKS                       R17 R16 K40 ["style"]
-      135 CALL                             R14 2 1
-      136 SETTABLEKS                       R14 R13 K34 ["Icon"]
-      138 GETUPVAL                         R14 0
-      139 GETTABLEKS                       R14 R14 K1 ["createElement"]
-      141 GETUPVAL                         R15 5
-      142 DUPTABLE                         R16 K50 [{"OnDragMoved"}]
-      143 SETTABLEKS                       R1 R16 K49 ["OnDragMoved"]
-      145 CALL                             R14 2 1
-      146 SETTABLEKS                       R14 R13 K35 ["Drag"]
-      148 CALL                             R10 3 1
-      149 SETTABLEKS                       R10 R9 K27 ["Flag"]
-      151 CALL                             R6 3 1
-      152 SETTABLEKS                       R6 R5 K10 ["View"]
-      154 GETUPVAL                         R6 0
-      155 GETTABLEKS                       R6 R6 K1 ["createElement"]
-      157 GETUPVAL                         R7 5
-      158 DUPTABLE                         R8 K53 [{["Inflate"] = 3, ["OnDragMoved"]}]
-      159 SETTABLEKS                       R1 R8 K49 ["OnDragMoved"]
-      161 CALL                             R6 2 1
-      162 SETTABLEKS                       R6 R5 K11 ["LineDrag"]
-      164 CALL                             R2 3 -1
-      165 RETURN                           R2 -1
+       38 LOADN                            R11 1
+       39 CALL                             R9 2 1
+       40 SETTABLEKS                       R9 R8 K4 ["Position"]
+       42 GETIMPORT                        R9 K24 [UDim2.new]
+       44 LOADN                            R10 0
+       45 GETTABLEKS                       R12 R0 K5 ["Thickness"]
+       47 ORK                              R11 R12 K25 [2]
+       48 LOADN                            R12 1
+       49 GETTABLEKS                       R14 R0 K27 ["HeightAboveGraph"]
+       51 ORK                              R13 R14 K26 [0]
+       52 CALL                             R9 4 1
+       53 SETTABLEKS                       R9 R8 K14 ["Size"]
+       55 GETTABLEKS                       R9 R0 K28 ["ColorStyle"]
+       57 SETTABLEKS                       R9 R8 K15 ["backgroundStyle"]
+       59 DUPTABLE                         R9 K30 [{"Flag"}]
+       60 GETTABLEKS                       R10 R0 K0 ["FlagEnabled"]
+       62 JUMPIFNOT                        R10 ; [+84]
+       63 GETUPVAL                         R10 0
+       64 GETTABLEKS                       R10 R10 K1 ["createElement"]
+       66 GETUPVAL                         R11 2
+       67 DUPTABLE                         R12 K33 [{["AnchorPoint"], ["Position"], ["tag"] = "size-300-300"}]
+       68 GETIMPORT                        R13 K19 [Vector2.new]
+       70 LOADK                            R14 K20 [0.5]
+       71 LOADK                            R15 K20 [0.5]
+       72 CALL                             R13 2 1
+       73 SETTABLEKS                       R13 R12 K13 ["AnchorPoint"]
+       75 GETIMPORT                        R13 K23 [UDim2.fromScale]
+       77 LOADK                            R14 K20 [0.5]
+       78 LOADN                            R15 0
+       79 CALL                             R13 2 1
+       80 SETTABLEKS                       R13 R12 K4 ["Position"]
+       82 DUPTABLE                         R13 K36 [{"Icon", "Drag"}]
+       83 GETUPVAL                         R14 0
+       84 GETTABLEKS                       R14 R14 K1 ["createElement"]
+       86 GETUPVAL                         R15 3
+       87 DUPTABLE                         R16 K41 [{"name", "variant", "AnchorPoint", "Position", "size", "style"}]
+       88 GETUPVAL                         R17 4
+       89 GETTABLEKS                       R17 R17 K42 ["Enums"]
+       91 GETTABLEKS                       R17 R17 K43 ["IconName"]
+       93 GETTABLEKS                       R17 R17 K44 ["DiamondSimplified"]
+       95 SETTABLEKS                       R17 R16 K37 ["name"]
+       97 GETUPVAL                         R17 4
+       98 GETTABLEKS                       R17 R17 K42 ["Enums"]
+      100 GETTABLEKS                       R17 R17 K45 ["IconVariant"]
+      102 GETTABLEKS                       R17 R17 K46 ["Filled"]
+      104 SETTABLEKS                       R17 R16 K38 ["variant"]
+      106 GETIMPORT                        R17 K19 [Vector2.new]
+      108 LOADK                            R18 K20 [0.5]
+      109 LOADK                            R19 K20 [0.5]
+      110 CALL                             R17 2 1
+      111 SETTABLEKS                       R17 R16 K13 ["AnchorPoint"]
+      113 GETIMPORT                        R17 K23 [UDim2.fromScale]
+      115 LOADK                            R18 K20 [0.5]
+      116 LOADK                            R19 K20 [0.5]
+      117 CALL                             R17 2 1
+      118 SETTABLEKS                       R17 R16 K4 ["Position"]
+      120 GETUPVAL                         R17 4
+      121 GETTABLEKS                       R17 R17 K42 ["Enums"]
+      123 GETTABLEKS                       R17 R17 K47 ["IconSize"]
+      125 GETTABLEKS                       R17 R17 K48 ["Small"]
+      127 SETTABLEKS                       R17 R16 K39 ["size"]
+      129 GETTABLEKS                       R17 R0 K28 ["ColorStyle"]
+      131 SETTABLEKS                       R17 R16 K40 ["style"]
+      133 CALL                             R14 2 1
+      134 SETTABLEKS                       R14 R13 K34 ["Icon"]
+      136 GETUPVAL                         R14 0
+      137 GETTABLEKS                       R14 R14 K1 ["createElement"]
+      139 GETUPVAL                         R15 5
+      140 DUPTABLE                         R16 K50 [{"OnDragMoved"}]
+      141 SETTABLEKS                       R1 R16 K49 ["OnDragMoved"]
+      143 CALL                             R14 2 1
+      144 SETTABLEKS                       R14 R13 K35 ["Drag"]
+      146 CALL                             R10 3 1
+      147 SETTABLEKS                       R10 R9 K29 ["Flag"]
+      149 CALL                             R6 3 1
+      150 SETTABLEKS                       R6 R5 K10 ["View"]
+      152 GETUPVAL                         R6 0
+      153 GETTABLEKS                       R6 R6 K1 ["createElement"]
+      155 GETUPVAL                         R7 5
+      156 DUPTABLE                         R8 K53 [{["Inflate"] = 3, ["OnDragMoved"]}]
+      157 SETTABLEKS                       R1 R8 K49 ["OnDragMoved"]
+      159 CALL                             R6 2 1
+      160 SETTABLEKS                       R6 R5 K11 ["LineDrag"]
+      162 CALL                             R2 3 -1
+      163 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

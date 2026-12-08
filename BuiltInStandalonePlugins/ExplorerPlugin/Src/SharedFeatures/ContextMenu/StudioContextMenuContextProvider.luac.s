@@ -8,34 +8,27 @@ PROTO_0:
         9 GETUPVAL                         R2 2
        10 MOVE                             R3 R1
        11 CALL                             R2 1 1
-       12 GETUPVAL                         R4 1
-       13 GETTABLEKS                       R4 R4 K3 ["Flags"]
-       15 GETTABLEKS                       R4 R4 K4 ["getFFlagExplorerStreaming"]
-       17 CALL                             R4 0 1
-       18 JUMPIFNOT                        R4 ; [+3]
-       19 GETUPVAL                         R3 3
-       20 CALL                             R3 0 1
-       21 JUMP                             ; [+1]
-       22 LOADNIL                          R3
-       23 GETUPVAL                         R4 4
-       24 GETUPVAL                         R5 1
-       25 GETTABLEKS                       R5 R5 K5 ["Components"]
-       27 GETTABLEKS                       R5 R5 K6 ["Contexts"]
-       29 GETTABLEKS                       R5 R5 K7 ["ContextMenuContextProvider"]
-       31 DUPTABLE                         R6 K12 [{"showContextMenu", "actionTriggeredSignal", "showStreamingContextMenu", "streamingActionTriggeredSignal"}]
-       32 SETTABLEKS                       R2 R6 K8 ["showContextMenu"]
-       34 SETTABLEKS                       R1 R6 K9 ["actionTriggeredSignal"]
-       36 MOVE                             R7 R3
-       37 JUMPIFNOT                        R7 ; [+2]
-       38 GETTABLEKS                       R7 R3 K10 ["showStreamingContextMenu"]
-       40 SETTABLEKS                       R7 R6 K10 ["showStreamingContextMenu"]
-       42 MOVE                             R7 R3
-       43 JUMPIFNOT                        R7 ; [+2]
-       44 GETTABLEKS                       R7 R3 K11 ["streamingActionTriggeredSignal"]
-       46 SETTABLEKS                       R7 R6 K11 ["streamingActionTriggeredSignal"]
-       48 GETTABLEKS                       R7 R0 K13 ["children"]
-       50 CALL                             R4 3 -1
-       51 RETURN                           R4 -1
+       12 GETUPVAL                         R3 3
+       13 CALL                             R3 0 1
+       14 GETUPVAL                         R4 4
+       15 GETUPVAL                         R5 1
+       16 GETTABLEKS                       R5 R5 K3 ["Components"]
+       18 GETTABLEKS                       R5 R5 K4 ["Contexts"]
+       20 GETTABLEKS                       R5 R5 K5 ["ContextMenuContextProvider"]
+       22 DUPTABLE                         R6 K10 [{"showContextMenu", "actionTriggeredSignal", "showStreamingContextMenu", "streamingActionTriggeredSignal"}]
+       23 SETTABLEKS                       R2 R6 K6 ["showContextMenu"]
+       25 SETTABLEKS                       R1 R6 K7 ["actionTriggeredSignal"]
+       27 MOVE                             R7 R3
+       28 JUMPIFNOT                        R7 ; [+2]
+       29 GETTABLEKS                       R7 R3 K8 ["showStreamingContextMenu"]
+       31 SETTABLEKS                       R7 R6 K8 ["showStreamingContextMenu"]
+       33 MOVE                             R7 R3
+       34 JUMPIFNOT                        R7 ; [+2]
+       35 GETTABLEKS                       R7 R3 K9 ["streamingActionTriggeredSignal"]
+       37 SETTABLEKS                       R7 R6 K9 ["streamingActionTriggeredSignal"]
+       39 GETTABLEKS                       R7 R0 K11 ["children"]
+       41 CALL                             R4 3 -1
+       42 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -71,20 +71,18 @@ PROTO_0:
       103 GETTABLEKS                       R11 R11 K6 ["createElement"]
       105 GETUPVAL                         R12 2
       106 DUPTABLE                         R13 K44 [{["Size"], ["ShowTitle"] = False, ["LayoutOrder"]}]
-      107 GETIMPORT                        R14 K15 [UDim2.new]
-      109 LOADN                            R15 0
+      107 GETIMPORT                        R14 K46 [UDim2.fromOffset]
+      109 LOADN                            R15 150
       110 LOADN                            R16 150
-      111 LOADN                            R17 0
-      112 LOADN                            R18 150
-      113 CALL                             R14 4 1
-      114 SETTABLEKS                       R14 R13 K8 ["Size"]
-      116 NAMECALL                         R14 R6 K45 ["getNextOrder"]
-      118 CALL                             R14 1 1
-      119 SETTABLEKS                       R14 R13 K3 ["LayoutOrder"]
-      121 CALL                             R11 2 1
-      122 SETTABLEKS                       R11 R10 K19 ["AssetThumbnailPreview"]
-      124 CALL                             R7 3 -1
-      125 RETURN                           R7 -1
+      111 CALL                             R14 2 1
+      112 SETTABLEKS                       R14 R13 K8 ["Size"]
+      114 NAMECALL                         R14 R6 K47 ["getNextOrder"]
+      116 CALL                             R14 1 1
+      117 SETTABLEKS                       R14 R13 K3 ["LayoutOrder"]
+      119 CALL                             R11 2 1
+      120 SETTABLEKS                       R11 R10 K19 ["AssetThumbnailPreview"]
+      122 CALL                             R7 3 -1
+      123 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

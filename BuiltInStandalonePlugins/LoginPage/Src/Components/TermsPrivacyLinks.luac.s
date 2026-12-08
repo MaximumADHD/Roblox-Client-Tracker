@@ -94,54 +94,52 @@ PROTO_3:
        15 JUMPIF                           R4 ; [+1]
        16 GETUPVAL                         R4 3
        17 GETTABLEKS                       R5 R0 K5 ["layout"]
-       19 JUMPIFNOTEQKS                    R5 K6 ["webPanelBottom"] ; [+45]
+       19 JUMPIFNOTEQKS                    R5 K6 ["webPanelBottom"] ; [+43]
        21 GETUPVAL                         R5 1
        22 GETTABLEKS                       R5 R5 K7 ["createElement"]
        24 GETUPVAL                         R6 4
        25 DUPTABLE                         R7 K12 [{"Size", "AutomaticSize", "AnchorPoint", "Position"}]
-       26 GETIMPORT                        R8 K15 [UDim2.new]
+       26 GETIMPORT                        R8 K15 [UDim2.fromScale]
        28 LOADN                            R9 1
        29 LOADN                            R10 0
-       30 LOADN                            R11 0
-       31 LOADN                            R12 0
-       32 CALL                             R8 4 1
-       33 SETTABLEKS                       R8 R7 K8 ["Size"]
-       35 GETIMPORT                        R8 K18 [Enum.AutomaticSize.Y]
-       37 SETTABLEKS                       R8 R7 K9 ["AutomaticSize"]
-       39 GETIMPORT                        R8 K20 [Vector2.new]
-       41 LOADN                            R9 0
-       42 LOADN                            R10 1
-       43 CALL                             R8 2 1
-       44 SETTABLEKS                       R8 R7 K10 ["AnchorPoint"]
-       46 GETIMPORT                        R8 K15 [UDim2.new]
-       48 LOADN                            R9 0
-       49 LOADN                            R10 0
-       50 LOADN                            R11 1
-       51 MINUS                            R12 R3
-       52 CALL                             R8 4 1
-       53 SETTABLEKS                       R8 R7 K11 ["Position"]
-       55 DUPTABLE                         R8 K22 [{"Row"}]
-       56 GETUPVAL                         R9 5
-       57 MOVE                             R10 R1
-       58 MOVE                             R11 R2
-       59 MOVE                             R12 R4
-       60 CALL                             R9 3 1
-       61 SETTABLEKS                       R9 R8 K21 ["Row"]
-       63 CALL                             R5 3 -1
-       64 RETURN                           R5 -1
-       65 GETUPVAL                         R5 1
-       66 GETTABLEKS                       R5 R5 K7 ["createElement"]
-       68 GETUPVAL                         R6 4
-       69 DUPTABLE                         R7 K25 [{["tag"] = "size-full-0 auto-y"}]
-       70 DUPTABLE                         R8 K22 [{"Row"}]
-       71 GETUPVAL                         R9 5
-       72 MOVE                             R10 R1
-       73 MOVE                             R11 R2
-       74 MOVE                             R12 R4
-       75 CALL                             R9 3 1
-       76 SETTABLEKS                       R9 R8 K21 ["Row"]
-       78 CALL                             R5 3 -1
-       79 RETURN                           R5 -1
+       30 CALL                             R8 2 1
+       31 SETTABLEKS                       R8 R7 K8 ["Size"]
+       33 GETIMPORT                        R8 K18 [Enum.AutomaticSize.Y]
+       35 SETTABLEKS                       R8 R7 K9 ["AutomaticSize"]
+       37 GETIMPORT                        R8 K21 [Vector2.new]
+       39 LOADN                            R9 0
+       40 LOADN                            R10 1
+       41 CALL                             R8 2 1
+       42 SETTABLEKS                       R8 R7 K10 ["AnchorPoint"]
+       44 GETIMPORT                        R8 K22 [UDim2.new]
+       46 LOADN                            R9 0
+       47 LOADN                            R10 0
+       48 LOADN                            R11 1
+       49 MINUS                            R12 R3
+       50 CALL                             R8 4 1
+       51 SETTABLEKS                       R8 R7 K11 ["Position"]
+       53 DUPTABLE                         R8 K24 [{"Row"}]
+       54 GETUPVAL                         R9 5
+       55 MOVE                             R10 R1
+       56 MOVE                             R11 R2
+       57 MOVE                             R12 R4
+       58 CALL                             R9 3 1
+       59 SETTABLEKS                       R9 R8 K23 ["Row"]
+       61 CALL                             R5 3 -1
+       62 RETURN                           R5 -1
+       63 GETUPVAL                         R5 1
+       64 GETTABLEKS                       R5 R5 K7 ["createElement"]
+       66 GETUPVAL                         R6 4
+       67 DUPTABLE                         R7 K27 [{["tag"] = "size-full-0 auto-y"}]
+       68 DUPTABLE                         R8 K24 [{"Row"}]
+       69 GETUPVAL                         R9 5
+       70 MOVE                             R10 R1
+       71 MOVE                             R11 R2
+       72 MOVE                             R12 R4
+       73 CALL                             R9 3 1
+       74 SETTABLEKS                       R9 R8 K23 ["Row"]
+       76 CALL                             R5 3 -1
+       77 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

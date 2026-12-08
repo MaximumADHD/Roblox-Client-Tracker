@@ -344,6 +344,19 @@ PROTO_13:
        16 RETURN                           R0 0
 
 PROTO_14:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["ItemsController"]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K1 ["AssetInfoField"]
+        6 GETTABLEKS                       R2 R2 K2 ["DraftStatus"]
+        8 GETUPVAL                         R3 1
+        9 GETTABLEKS                       R3 R3 K2 ["DraftStatus"]
+       11 GETTABLEKS                       R3 R3 K3 ["Published"]
+       13 NAMECALL                         R0 R0 K4 ["toggleFilter"]
+       15 CALL                             R0 3 0
+       16 RETURN                           R0 0
+
+PROTO_15:
         0 NEWTABLE                         R2 0 0
         2 DUPTABLE                         R3 K3 [{"Text", "OnClick", "Enabled"}]
         3 GETTABLEKS                       R4 R1 K4 ["Localization"]
@@ -451,16 +464,60 @@ PROTO_14:
       147 MOVE                             R9 R6
       148 GETIMPORT                        R7 K11 [table.insert]
       150 CALL                             R7 2 0
-      151 RETURN                           R2 1
+      151 GETUPVAL                         R7 0
+      152 GETTABLEKS                       R7 R7 K8 ["AssetInfoField"]
+      154 GETTABLEKS                       R7 R7 K16 ["DraftStatus"]
+      156 GETUPVAL                         R8 0
+      157 GETTABLEKS                       R8 R8 K16 ["DraftStatus"]
+      159 GETTABLEKS                       R8 R8 K20 ["Published"]
+      161 GETTABLE                         R9 R0 R7
+      162 JUMPIFNOTEQKNIL                  R9 ; [+3]
+      164 LOADB                            R6 0
+      165 JUMP                             ; [+12]
+      166 JUMPIFNOTEQKNIL                  R8 ; [+6]
+      168 JUMPIFEQKB                       R9 TRUE ; [+2]
+      170 LOADB                            R6 0 +1
+      171 LOADB                            R6 1
+      172 JUMP                             ; [+5]
+      173 GETTABLE                         R10 R9 R8
+      174 JUMPIFEQKB                       R10 TRUE ; [+2]
+      176 LOADB                            R6 0 +1
+      177 LOADB                            R6 1
+      178 GETUPVAL                         R7 1
+      179 CALL                             R7 0 1
+      180 JUMPIFNOT                        R7 ; [+31]
+      181 JUMPIF                           R6 ; [+6]
+      182 GETTABLEKS                       R7 R1 K18 ["ItemsController"]
+      184 NAMECALL                         R7 R7 K19 ["currentScopeHasDraftAssets"]
+      186 CALL                             R7 1 1
+      187 JUMPIFNOT                        R7 ; [+24]
+      188 DUPTABLE                         R7 K3 [{"Text", "OnClick", "Enabled"}]
+      189 GETTABLEKS                       R8 R1 K4 ["Localization"]
+      191 LOADK                            R10 K12 ["AssetStatus"]
+      192 LOADK                            R11 K20 ["Published"]
+      193 NAMECALL                         R8 R8 K7 ["getText"]
+      195 CALL                             R8 3 1
+      196 SETTABLEKS                       R8 R7 K0 ["Text"]
+      198 NEWCLOSURE                       R8 P3
+      199 CAPTURE                          VAL R1
+      200 CAPTURE                          UPVAL U0
+      201 SETTABLEKS                       R8 R7 K1 ["OnClick"]
+      203 SETTABLEKS                       R6 R7 K2 ["Enabled"]
+      205 FASTCALL2                        TABLE_INSERT R2 R7 ; [+5]
+      207 MOVE                             R9 R2
+      208 MOVE                             R10 R7
+      209 GETIMPORT                        R8 K11 [table.insert]
+      211 CALL                             R8 2 0
+      212 RETURN                           R2 1
 
-PROTO_15:
+PROTO_16:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 0
         2 ADDK                             R1 R1 K0 [1]
         3 SETUPVAL                         R1 0
         4 RETURN                           R0 1
 
-PROTO_16:
+PROTO_17:
         0 LOADN                            R1 1
         1 NEWCLOSURE                       R2 P0
         2 CAPTURE                          REF R1
@@ -569,7 +626,7 @@ PROTO_16:
       145 CLOSEUPVALS                      R1
       146 RETURN                           R6 1
 
-PROTO_17:
+PROTO_18:
         0 GETUPVAL                         R0 1
         1 NAMECALL                         R0 R0 K0 ["currentScopeHasDraftAssets"]
         3 CALL                             R0 1 1
@@ -581,7 +638,7 @@ PROTO_17:
         9 CALL                             R0 1 0
        10 RETURN                           R0 0
 
-PROTO_18:
+PROTO_19:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["currentScopeHasDraftAssets"]
         3 CALL                             R0 1 1
@@ -598,13 +655,13 @@ PROTO_18:
        16 CALL                             R0 1 0
        17 RETURN                           R0 0
 
-PROTO_19:
+PROTO_20:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 CALL                             R0 1 0
         3 RETURN                           R0 0
 
-PROTO_20:
+PROTO_21:
         0 NEWTABLE                         R0 0 0
         2 GETUPVAL                         R1 0
         3 NAMECALL                         R1 R1 K0 ["currentScopeHasDraftAssets"]
@@ -674,7 +731,7 @@ PROTO_20:
        83 CLOSEUPVALS                      R1
        84 RETURN                           R3 1
 
-PROTO_21:
+PROTO_22:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["use"]
         3 CALL                             R0 0 1
@@ -814,16 +871,16 @@ MAIN:
       140 CAPTURE                          VAL R2
       141 CAPTURE                          VAL R6
       142 CAPTURE                          VAL R1
-      143 DUPCLOSURE                       R24 K35 [PROTO_14]
+      143 DUPCLOSURE                       R24 K35 [PROTO_15]
       144 CAPTURE                          VAL R2
       145 CAPTURE                          VAL R18
-      146 DUPCLOSURE                       R25 K36 [PROTO_16]
+      146 DUPCLOSURE                       R25 K36 [PROTO_17]
       147 CAPTURE                          VAL R2
       148 CAPTURE                          VAL R21
       149 CAPTURE                          VAL R22
       150 CAPTURE                          VAL R24
       151 CAPTURE                          VAL R23
-      152 DUPCLOSURE                       R26 K37 [PROTO_21]
+      152 DUPCLOSURE                       R26 K37 [PROTO_22]
       153 CAPTURE                          VAL R10
       154 CAPTURE                          VAL R9
       155 CAPTURE                          VAL R13

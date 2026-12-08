@@ -241,439 +241,186 @@ PROTO_11:
         1 GETUPVAL                         R1 0
         2 GETTABLEKS                       R1 R1 K2 ["createElement"]
         4 GETUPVAL                         R2 1
-        5 DUPTABLE                         R3 K7 [{["tag"] = "col gap-small auto-y", ["Size"], ["LayoutOrder"]}]
-        6 GETIMPORT                        R4 K10 [UDim2.fromOffset]
+        5 DUPTABLE                         R3 K8 [{["tag"] = "col gap-small auto-y", ["Size"], ["LayoutOrder"] = 2}]
+        6 GETIMPORT                        R4 K11 [UDim2.fromOffset]
         8 LOADN                            R5 130
         9 LOADN                            R6 0
        10 CALL                             R4 2 1
        11 SETTABLEKS                       R4 R3 K5 ["Size"]
-       13 GETUPVAL                         R5 2
-       14 CALL                             R5 0 1
-       15 JUMPIFNOT                        R5 ; [+2]
-       16 LOADN                            R4 2
-       17 JUMP                             ; [+1]
-       18 LOADNIL                          R4
-       19 SETTABLEKS                       R4 R3 K6 ["LayoutOrder"]
-       21 DUPTABLE                         R4 K12 [{"Dropdown"}]
-       22 GETUPVAL                         R5 0
-       23 GETTABLEKS                       R5 R5 K2 ["createElement"]
-       25 GETUPVAL                         R6 3
-       26 DUPTABLE                         R7 K27 [{["testId"] = "lone-mesh-part-asset-type", ["label"] = "", ["placeholder"], ["value"], ["items"], ["maxHeight"] = 200, ["onItemChanged"], ["isDisabled"] = False, ["width"], ["size"]}]
+       13 DUPTABLE                         R4 K13 [{"Dropdown"}]
+       14 GETUPVAL                         R5 0
+       15 GETTABLEKS                       R5 R5 K2 ["createElement"]
+       17 GETUPVAL                         R6 2
+       18 DUPTABLE                         R7 K28 [{["testId"] = "lone-mesh-part-asset-type", ["label"] = "", ["placeholder"], ["value"], ["items"], ["maxHeight"] = 200, ["onItemChanged"], ["isDisabled"] = False, ["width"], ["size"]}]
+       19 GETUPVAL                         R8 3
+       20 LOADK                            R10 K29 ["DisambiguationMenu"]
+       21 LOADK                            R11 K30 ["AssetTypeDropdownPlaceholder"]
+       22 NAMECALL                         R8 R8 K31 ["getText"]
+       24 CALL                             R8 3 1
+       25 SETTABLEKS                       R8 R7 K18 ["placeholder"]
        27 GETUPVAL                         R8 4
-       28 LOADK                            R10 K28 ["DisambiguationMenu"]
-       29 LOADK                            R11 K29 ["AssetTypeDropdownPlaceholder"]
-       30 NAMECALL                         R8 R8 K30 ["getText"]
-       32 CALL                             R8 3 1
-       33 SETTABLEKS                       R8 R7 K17 ["placeholder"]
-       35 GETUPVAL                         R8 5
-       36 SETTABLEKS                       R8 R7 K18 ["value"]
-       38 GETUPVAL                         R8 6
-       39 SETTABLEKS                       R8 R7 K19 ["items"]
-       41 NEWCLOSURE                       R8 P0
-       42 CAPTURE                          UPVAL U7
-       43 CAPTURE                          UPVAL U8
-       44 SETTABLEKS                       R8 R7 K22 ["onItemChanged"]
-       46 GETIMPORT                        R8 K33 [UDim.new]
-       48 LOADN                            R9 0
-       49 LOADN                            R10 130
-       50 CALL                             R8 2 1
-       51 SETTABLEKS                       R8 R7 K25 ["width"]
-       53 GETUPVAL                         R8 9
-       54 GETTABLEKS                       R8 R8 K34 ["Small"]
-       56 SETTABLEKS                       R8 R7 K26 ["size"]
-       58 CALL                             R5 2 1
-       59 SETTABLEKS                       R5 R4 K11 ["Dropdown"]
-       61 CALL                             R1 3 1
-       62 SETTABLEKS                       R1 R0 K0 ["AssetTypeDropdown"]
+       28 SETTABLEKS                       R8 R7 K19 ["value"]
+       30 GETUPVAL                         R8 5
+       31 SETTABLEKS                       R8 R7 K20 ["items"]
+       33 NEWCLOSURE                       R8 P0
+       34 CAPTURE                          UPVAL U6
+       35 CAPTURE                          UPVAL U7
+       36 SETTABLEKS                       R8 R7 K23 ["onItemChanged"]
+       38 GETIMPORT                        R8 K34 [UDim.new]
+       40 LOADN                            R9 0
+       41 LOADN                            R10 130
+       42 CALL                             R8 2 1
+       43 SETTABLEKS                       R8 R7 K26 ["width"]
+       45 GETUPVAL                         R8 8
+       46 GETTABLEKS                       R8 R8 K35 ["Small"]
+       48 SETTABLEKS                       R8 R7 K27 ["size"]
+       50 CALL                             R5 2 1
+       51 SETTABLEKS                       R5 R4 K12 ["Dropdown"]
+       53 CALL                             R1 3 1
+       54 SETTABLEKS                       R1 R0 K0 ["AssetTypeDropdown"]
+       56 GETUPVAL                         R1 9
+       57 JUMPIFNOT                        R1 ; [+73]
+       58 GETUPVAL                         R1 10
+       59 JUMPIFNOT                        R1 ; [+71]
+       60 GETUPVAL                         R1 10
+       61 GETTABLEKS                       R1 R1 K36 ["assetType"]
+       63 JUMPIFNOT                        R1 ; [+67]
        64 GETUPVAL                         R1 10
-       65 JUMPIFNOT                        R1 ; [+81]
-       66 GETUPVAL                         R1 11
-       67 JUMPIFNOT                        R1 ; [+79]
-       68 GETUPVAL                         R1 11
-       69 GETTABLEKS                       R1 R1 K35 ["assetType"]
-       71 JUMPIFNOT                        R1 ; [+75]
-       72 GETUPVAL                         R1 11
-       73 GETTABLEKS                       R1 R1 K35 ["assetType"]
-       75 GETUPVAL                         R2 12
-       76 GETTABLEKS                       R2 R2 K36 ["map"]
-       78 GETUPVAL                         R4 7
-       79 GETTABLE                         R3 R4 R1
-       80 NEWCLOSURE                       R4 P1
-       81 CAPTURE                          UPVAL U4
-       82 CALL                             R2 2 1
-       83 GETUPVAL                         R3 0
-       84 GETTABLEKS                       R3 R3 K2 ["createElement"]
-       86 GETUPVAL                         R4 1
-       87 DUPTABLE                         R5 K7 [{["tag"] = "col gap-small auto-y", ["Size"], ["LayoutOrder"]}]
-       88 GETIMPORT                        R6 K10 [UDim2.fromOffset]
-       90 LOADN                            R7 130
-       91 LOADN                            R8 0
-       92 CALL                             R6 2 1
-       93 SETTABLEKS                       R6 R5 K5 ["Size"]
-       95 GETUPVAL                         R7 2
-       96 CALL                             R7 0 1
-       97 JUMPIFNOT                        R7 ; [+2]
-       98 LOADN                            R6 1
-       99 JUMP                             ; [+1]
-      100 LOADNIL                          R6
-      101 SETTABLEKS                       R6 R5 K6 ["LayoutOrder"]
-      103 DUPTABLE                         R6 K12 [{"Dropdown"}]
-      104 GETUPVAL                         R7 0
-      105 GETTABLEKS                       R7 R7 K2 ["createElement"]
-      107 GETUPVAL                         R8 3
-      108 DUPTABLE                         R9 K38 [{["testId"] = "lone-mesh-part-attachment", ["label"] = "", ["placeholder"], ["value"], ["items"], ["maxHeight"] = 200, ["onItemChanged"], ["isDisabled"] = False, ["width"], ["size"]}]
-      109 GETUPVAL                         R10 4
-      110 LOADK                            R12 K28 ["DisambiguationMenu"]
-      111 LOADK                            R13 K39 ["Category"]
-      112 NAMECALL                         R10 R10 K30 ["getText"]
-      114 CALL                             R10 3 1
-      115 SETTABLEKS                       R10 R9 K17 ["placeholder"]
-      117 GETUPVAL                         R10 11
-      118 GETTABLEKS                       R10 R10 K40 ["attachmentName"]
-      120 SETTABLEKS                       R10 R9 K18 ["value"]
-      122 SETTABLEKS                       R2 R9 K19 ["items"]
-      124 NEWCLOSURE                       R10 P2
-      125 CAPTURE                          UPVAL U11
-      126 CAPTURE                          UPVAL U8
-      127 SETTABLEKS                       R10 R9 K22 ["onItemChanged"]
-      129 GETIMPORT                        R10 K33 [UDim.new]
-      131 LOADN                            R11 0
-      132 LOADN                            R12 130
-      133 CALL                             R10 2 1
-      134 SETTABLEKS                       R10 R9 K25 ["width"]
-      136 GETUPVAL                         R10 9
-      137 GETTABLEKS                       R10 R10 K34 ["Small"]
-      139 SETTABLEKS                       R10 R9 K26 ["size"]
-      141 CALL                             R7 2 1
-      142 SETTABLEKS                       R7 R6 K11 ["Dropdown"]
-      144 CALL                             R3 3 1
-      145 SETTABLEKS                       R3 R0 K41 ["AttachmentDropdown"]
-      147 GETUPVAL                         R1 0
-      148 GETTABLEKS                       R1 R1 K2 ["createElement"]
-      150 GETUPVAL                         R2 1
-      151 DUPTABLE                         R3 K43 [{["tag"] = "row align-y-center gap-small auto-y"}]
-      152 MOVE                             R4 R0
-      153 CALL                             R1 3 -1
-      154 RETURN                           R1 -1
+       65 GETTABLEKS                       R1 R1 K36 ["assetType"]
+       67 GETUPVAL                         R2 11
+       68 GETTABLEKS                       R2 R2 K37 ["map"]
+       70 GETUPVAL                         R4 6
+       71 GETTABLE                         R3 R4 R1
+       72 NEWCLOSURE                       R4 P1
+       73 CAPTURE                          UPVAL U3
+       74 CALL                             R2 2 1
+       75 GETUPVAL                         R3 0
+       76 GETTABLEKS                       R3 R3 K2 ["createElement"]
+       78 GETUPVAL                         R4 1
+       79 DUPTABLE                         R5 K39 [{["tag"] = "col gap-small auto-y", ["Size"], ["LayoutOrder"] = 1}]
+       80 GETIMPORT                        R6 K11 [UDim2.fromOffset]
+       82 LOADN                            R7 130
+       83 LOADN                            R8 0
+       84 CALL                             R6 2 1
+       85 SETTABLEKS                       R6 R5 K5 ["Size"]
+       87 DUPTABLE                         R6 K13 [{"Dropdown"}]
+       88 GETUPVAL                         R7 0
+       89 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       91 GETUPVAL                         R8 2
+       92 DUPTABLE                         R9 K41 [{["testId"] = "lone-mesh-part-attachment", ["label"] = "", ["placeholder"], ["value"], ["items"], ["maxHeight"] = 200, ["onItemChanged"], ["isDisabled"] = False, ["width"], ["size"]}]
+       93 GETUPVAL                         R10 3
+       94 LOADK                            R12 K29 ["DisambiguationMenu"]
+       95 LOADK                            R13 K42 ["Category"]
+       96 NAMECALL                         R10 R10 K31 ["getText"]
+       98 CALL                             R10 3 1
+       99 SETTABLEKS                       R10 R9 K18 ["placeholder"]
+      101 GETUPVAL                         R10 10
+      102 GETTABLEKS                       R10 R10 K43 ["attachmentName"]
+      104 SETTABLEKS                       R10 R9 K19 ["value"]
+      106 SETTABLEKS                       R2 R9 K20 ["items"]
+      108 NEWCLOSURE                       R10 P2
+      109 CAPTURE                          UPVAL U10
+      110 CAPTURE                          UPVAL U7
+      111 SETTABLEKS                       R10 R9 K23 ["onItemChanged"]
+      113 GETIMPORT                        R10 K34 [UDim.new]
+      115 LOADN                            R11 0
+      116 LOADN                            R12 130
+      117 CALL                             R10 2 1
+      118 SETTABLEKS                       R10 R9 K26 ["width"]
+      120 GETUPVAL                         R10 8
+      121 GETTABLEKS                       R10 R10 K35 ["Small"]
+      123 SETTABLEKS                       R10 R9 K27 ["size"]
+      125 CALL                             R7 2 1
+      126 SETTABLEKS                       R7 R6 K12 ["Dropdown"]
+      128 CALL                             R3 3 1
+      129 SETTABLEKS                       R3 R0 K44 ["AttachmentDropdown"]
+      131 GETUPVAL                         R1 0
+      132 GETTABLEKS                       R1 R1 K2 ["createElement"]
+      134 GETUPVAL                         R2 1
+      135 DUPTABLE                         R3 K46 [{["tag"] = "row align-y-center gap-small auto-y"}]
+      136 MOVE                             R4 R0
+      137 CALL                             R1 3 -1
+      138 RETURN                           R1 -1
 
 PROTO_12:
-        0 GETTABLEKS                       R3 R0 K0 ["Label"]
-        2 GETTABLEKS                       R4 R1 K0 ["Label"]
-        4 JUMPIFLT                         R3 R4 ; [+2]
-        6 LOADB                            R2 0 +1
-        7 LOADB                            R2 1
-        8 RETURN                           R2 1
-
-PROTO_13:
-        0 GETUPVAL                         R0 0
-        1 CALL                             R0 0 2
-        2 MOVE                             R2 R0
-        3 LOADNIL                          R3
-        4 LOADNIL                          R4
-        5 FORGPREP                         R2
-        6 GETUPVAL                         R7 1
-        7 LOADK                            R9 K0 ["AssetType"]
-        8 GETTABLEKS                       R10 R6 K1 ["Label"]
-       10 NAMECALL                         R7 R7 K2 ["getText"]
-       12 CALL                             R7 3 1
-       13 SETTABLEKS                       R7 R6 K1 ["Label"]
-       15 FORGLOOP                         R2 2 ; [-10]
-       17 GETIMPORT                        R2 K5 [table.sort]
-       19 MOVE                             R3 R0
-       20 DUPCLOSURE                       R4 K6 [PROTO_12]
-       21 CALL                             R2 2 0
-       22 LOADN                            R4 1
-       23 DUPTABLE                         R5 K9 [{["Id"] = "Ignore", ["Label"]}]
-       24 GETUPVAL                         R6 1
-       25 LOADK                            R8 K10 ["DisambiguationMenu"]
-       26 LOADK                            R9 K8 ["Ignore"]
-       27 NAMECALL                         R6 R6 K2 ["getText"]
-       29 CALL                             R6 3 1
-       30 SETTABLEKS                       R6 R5 K1 ["Label"]
-       32 FASTCALL3                        TABLE_INSERT R0 R4 R5
-       34 MOVE                             R3 R0
-       35 GETIMPORT                        R2 K12 [table.insert]
-       37 CALL                             R2 3 0
-       38 RETURN                           R0 2
-
-PROTO_14:
-        0 DUPTABLE                         R1 K2 [{"Id", "Label"}]
-        1 GETTABLEKS                       R2 R0 K3 ["attachmentName"]
-        3 SETTABLEKS                       R2 R1 K0 ["Id"]
-        5 GETUPVAL                         R2 0
-        6 LOADK                            R4 K4 ["AccessoryAttachment"]
-        7 GETTABLEKS                       R5 R0 K5 ["label"]
-        9 NAMECALL                         R2 R2 K6 ["getText"]
-       11 CALL                             R2 3 1
-       12 SETTABLEKS                       R2 R1 K1 ["Label"]
-       14 RETURN                           R1 1
-
-PROTO_15:
-        0 GETIMPORT                        R1 K2 [table.clone]
-        2 GETUPVAL                         R2 0
-        3 GETTABLEKS                       R2 R2 K3 ["Assignment"]
-        5 CALL                             R1 1 1
-        6 GETTABLEKS                       R2 R0 K4 ["Id"]
-        8 SETTABLEKS                       R2 R1 K5 ["attachmentName"]
-       10 GETUPVAL                         R2 0
-       11 GETTABLEKS                       R2 R2 K6 ["SetAssignment"]
-       13 MOVE                             R3 R1
-       14 CALL                             R2 1 0
-       15 RETURN                           R0 0
-
-PROTO_16:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["SetAssignment"]
-        3 DUPTABLE                         R2 K4 [{"meshPart", "assetType", "attachmentName"}]
-        4 GETUPVAL                         R3 0
-        5 GETTABLEKS                       R3 R3 K5 ["MeshPart"]
-        7 SETTABLEKS                       R3 R2 K1 ["meshPart"]
-        9 GETTABLEKS                       R4 R0 K6 ["Id"]
-       11 JUMPIFNOTEQKS                    R4 K7 ["Ignore"] ; [+3]
-       13 LOADNIL                          R3
-       14 JUMP                             ; [+5]
-       15 GETIMPORT                        R4 K10 [Enum.AssetType]
-       17 GETTABLEKS                       R5 R0 K6 ["Id"]
-       19 GETTABLE                         R3 R4 R5
-       20 SETTABLEKS                       R3 R2 K2 ["assetType"]
-       22 GETTABLEKS                       R4 R0 K6 ["Id"]
-       24 JUMPIFNOTEQKS                    R4 K7 ["Ignore"] ; [+3]
-       26 LOADK                            R3 K7 ["Ignore"]
-       27 JUMP                             ; [+10]
-       28 GETUPVAL                         R5 1
-       29 GETIMPORT                        R7 K10 [Enum.AssetType]
-       31 GETTABLEKS                       R8 R0 K6 ["Id"]
-       33 GETTABLE                         R6 R7 R8
-       34 GETTABLE                         R4 R5 R6
-       35 GETTABLEN                        R3 R4 1
-       36 GETTABLEKS                       R3 R3 K3 ["attachmentName"]
-       38 SETTABLEKS                       R3 R2 K3 ["attachmentName"]
-       40 CALL                             R1 1 0
-       41 RETURN                           R0 0
-
-PROTO_17:
         0 GETUPVAL                         R1 0
         1 NAMECALL                         R1 R1 K0 ["use"]
         3 CALL                             R1 1 1
-        4 GETUPVAL                         R2 1
-        5 LOADK                            R4 K1 ["DisambiguationMenu"]
-        6 NAMECALL                         R2 R2 K0 ["use"]
-        8 CALL                             R2 2 1
-        9 GETUPVAL                         R3 2
-       10 CALL                             R3 0 1
-       11 JUMPIFNOT                        R3 ; [+98]
-       12 GETTABLEKS                       R3 R0 K2 ["Assignment"]
-       14 GETUPVAL                         R4 3
-       15 GETTABLEKS                       R4 R4 K3 ["useMemo"]
-       17 NEWCLOSURE                       R5 P0
-       18 CAPTURE                          VAL R0
-       19 NEWTABLE                         R6 0 1
-       21 GETTABLEKS                       R7 R0 K4 ["MeshPart"]
-       23 SETLIST                          R6 R7 1 [1]
-       25 CALL                             R4 2 1
-       26 GETUPVAL                         R5 3
-       27 GETTABLEKS                       R5 R5 K3 ["useMemo"]
-       29 NEWCLOSURE                       R6 P1
-       30 CAPTURE                          UPVAL U4
-       31 CAPTURE                          UPVAL U5
-       32 CAPTURE                          VAL R1
-       33 CAPTURE                          VAL R3
-       34 CAPTURE                          VAL R4
-       35 CAPTURE                          UPVAL U6
-       36 NEWTABLE                         R7 0 2
-       38 MOVE                             R10 R3
-       39 MOVE                             R11 R4
-       40 SETLIST                          R7 R10 2 [1]
-       42 CALL                             R5 2 5
-       43 GETUPVAL                         R10 3
-       44 GETTABLEKS                       R10 R10 K3 ["useMemo"]
-       46 NEWCLOSURE                       R11 P2
-       47 CAPTURE                          UPVAL U3
-       48 CAPTURE                          UPVAL U7
-       49 CAPTURE                          UPVAL U8
-       50 CAPTURE                          UPVAL U9
-       51 CAPTURE                          VAL R1
-       52 CAPTURE                          VAL R7
-       53 CAPTURE                          VAL R5
-       54 CAPTURE                          VAL R6
-       55 CAPTURE                          VAL R0
-       56 CAPTURE                          UPVAL U10
-       57 CAPTURE                          VAL R8
-       58 CAPTURE                          VAL R3
-       59 CAPTURE                          UPVAL U5
-       60 NEWTABLE                         R12 0 7
-       62 MOVE                             R13 R7
-       63 MOVE                             R14 R5
-       64 MOVE                             R15 R6
-       65 GETTABLEKS                       R16 R0 K5 ["SetAssignment"]
-       67 GETTABLEKS                       R17 R0 K4 ["MeshPart"]
-       69 MOVE                             R18 R8
-       70 MOVE                             R19 R3
-       71 SETLIST                          R12 R13 7 [1]
-       73 CALL                             R10 2 1
-       74 GETUPVAL                         R11 3
-       75 GETTABLEKS                       R11 R11 K6 ["createElement"]
-       77 GETUPVAL                         R12 11
-       78 DUPTABLE                         R13 K13 [{"Instance", "Name", "Subtitle", "WarningText", "LayoutOrder", "hasSecondaryDropdown"}]
-       79 GETTABLEKS                       R14 R0 K4 ["MeshPart"]
-       81 SETTABLEKS                       R14 R13 K7 ["Instance"]
-       83 GETTABLEKS                       R14 R0 K4 ["MeshPart"]
-       85 GETTABLEKS                       R14 R14 K8 ["Name"]
-       87 SETTABLEKS                       R14 R13 K8 ["Name"]
-       89 LOADK                            R16 K1 ["DisambiguationMenu"]
-       90 JUMPIFNOT                        R4 ; [+2]
-       91 LOADK                            R17 K14 ["LayeredClothing"]
-       92 JUMP                             ; [+1]
-       93 LOADK                            R17 K15 ["RigidAccessory"]
-       94 NAMECALL                         R14 R1 K16 ["getText"]
-       96 CALL                             R14 3 1
-       97 SETTABLEKS                       R14 R13 K9 ["Subtitle"]
-       99 SETTABLEKS                       R9 R13 K10 ["WarningText"]
-      101 GETTABLEKS                       R14 R0 K11 ["LayoutOrder"]
-      103 SETTABLEKS                       R14 R13 K11 ["LayoutOrder"]
-      105 SETTABLEKS                       R8 R13 K12 ["hasSecondaryDropdown"]
-      107 MOVE                             R14 R10
-      108 CALL                             R11 3 -1
-      109 RETURN                           R11 -1
-      110 GETUPVAL                         R3 12
-      111 GETTABLEKS                       R3 R3 K17 ["new"]
-      113 CALL                             R3 0 1
-      114 GETTABLEKS                       R5 R0 K4 ["MeshPart"]
-      116 LOADK                            R7 K18 ["WrapLayer"]
-      117 NAMECALL                         R5 R5 K19 ["FindFirstChildWhichIsA"]
-      119 CALL                             R5 2 1
-      120 JUMPIFNOTEQKNIL                  R5 ; [+2]
-      122 LOADB                            R4 0 +1
-      123 LOADB                            R4 1
-      124 GETUPVAL                         R5 3
-      125 GETTABLEKS                       R5 R5 K3 ["useMemo"]
-      127 NEWCLOSURE                       R6 P3
-      128 CAPTURE                          UPVAL U4
-      129 CAPTURE                          VAL R1
-      130 NEWTABLE                         R7 0 0
-      132 CALL                             R5 2 2
-      133 GETUPVAL                         R7 6
-      134 GETTABLEKS                       R8 R0 K2 ["Assignment"]
-      136 MOVE                             R9 R4
-      137 MOVE                             R10 R1
-      138 CALL                             R7 3 1
-      139 GETUPVAL                         R8 3
-      140 GETTABLEKS                       R8 R8 K6 ["createElement"]
-      142 GETUPVAL                         R9 11
-      143 DUPTABLE                         R10 K20 [{"Instance", "Name", "Subtitle", "WarningText", "LayoutOrder"}]
-      144 GETTABLEKS                       R11 R0 K4 ["MeshPart"]
-      146 SETTABLEKS                       R11 R10 K7 ["Instance"]
-      148 GETTABLEKS                       R11 R0 K4 ["MeshPart"]
-      150 GETTABLEKS                       R11 R11 K8 ["Name"]
-      152 SETTABLEKS                       R11 R10 K8 ["Name"]
-      154 JUMPIFNOT                        R4 ; [+6]
-      155 LOADK                            R13 K1 ["DisambiguationMenu"]
-      156 LOADK                            R14 K14 ["LayeredClothing"]
-      157 NAMECALL                         R11 R1 K16 ["getText"]
-      159 CALL                             R11 3 1
-      160 JUMP                             ; [+5]
-      161 LOADK                            R13 K1 ["DisambiguationMenu"]
-      162 LOADK                            R14 K15 ["RigidAccessory"]
-      163 NAMECALL                         R11 R1 K16 ["getText"]
-      165 CALL                             R11 3 1
-      166 SETTABLEKS                       R11 R10 K9 ["Subtitle"]
-      168 SETTABLEKS                       R7 R10 K10 ["WarningText"]
-      170 GETTABLEKS                       R11 R0 K11 ["LayoutOrder"]
-      172 SETTABLEKS                       R11 R10 K11 ["LayoutOrder"]
-      174 GETUPVAL                         R11 3
-      175 GETTABLEKS                       R11 R11 K6 ["createElement"]
-      177 GETUPVAL                         R12 13
-      178 DUPTABLE                         R13 K24 [{"AutomaticSize", "Layout", "Spacing"}]
-      179 GETIMPORT                        R14 K27 [Enum.AutomaticSize.XY]
-      181 SETTABLEKS                       R14 R13 K21 ["AutomaticSize"]
-      183 GETIMPORT                        R14 K30 [Enum.FillDirection.Horizontal]
-      185 SETTABLEKS                       R14 R13 K22 ["Layout"]
-      187 GETTABLEKS                       R14 R2 K31 ["HorizontalSpacing"]
-      189 SETTABLEKS                       R14 R13 K23 ["Spacing"]
-      191 DUPTABLE                         R14 K34 [{"AttachmentDropdown", "AssetTypeDropdown"}]
-      192 GETTABLEKS                       R15 R0 K2 ["Assignment"]
-      194 JUMPIFNOT                        R15 ; [+57]
-      195 LOADB                            R15 0
-      196 GETTABLEKS                       R16 R0 K2 ["Assignment"]
-      198 GETTABLEKS                       R16 R16 K35 ["assetType"]
-      200 JUMPIFEQKNIL                     R16 ; [+51]
-      202 LOADB                            R15 0
-      203 GETTABLEKS                       R18 R0 K2 ["Assignment"]
-      205 GETTABLEKS                       R18 R18 K35 ["assetType"]
-      207 GETTABLE                         R17 R6 R18
-      208 LENGTH                           R16 R17
-      209 LOADN                            R17 1
-      210 JUMPIFNOTLT                      R17 R16 ; [+41]
-      212 NOT                              R15 R4
-      213 JUMPIFNOT                        R15 ; [+38]
-      214 GETUPVAL                         R15 3
-      215 GETTABLEKS                       R15 R15 K6 ["createElement"]
-      217 GETUPVAL                         R16 14
-      218 DUPTABLE                         R17 K40 [{"LayoutOrder", "Width", "SelectedId", "Items", "OnItemActivated"}]
-      219 NAMECALL                         R18 R3 K41 ["getNextOrder"]
-      221 CALL                             R18 1 1
-      222 SETTABLEKS                       R18 R17 K11 ["LayoutOrder"]
-      224 GETTABLEKS                       R18 R2 K42 ["AttachmentDropdownWidth"]
-      226 SETTABLEKS                       R18 R17 K36 ["Width"]
-      228 GETTABLEKS                       R18 R0 K2 ["Assignment"]
-      230 GETTABLEKS                       R18 R18 K43 ["attachmentName"]
-      232 SETTABLEKS                       R18 R17 K37 ["SelectedId"]
-      234 GETUPVAL                         R18 5
-      235 GETTABLEKS                       R18 R18 K44 ["map"]
-      237 GETTABLEKS                       R20 R0 K2 ["Assignment"]
-      239 GETTABLEKS                       R20 R20 K35 ["assetType"]
-      241 GETTABLE                         R19 R6 R20
-      242 NEWCLOSURE                       R20 P4
-      243 CAPTURE                          VAL R1
-      244 CALL                             R18 2 1
-      245 SETTABLEKS                       R18 R17 K38 ["Items"]
-      247 NEWCLOSURE                       R18 P5
-      248 CAPTURE                          VAL R0
-      249 SETTABLEKS                       R18 R17 K39 ["OnItemActivated"]
-      251 CALL                             R15 2 1
-      252 SETTABLEKS                       R15 R14 K32 ["AttachmentDropdown"]
-      254 GETUPVAL                         R15 3
-      255 GETTABLEKS                       R15 R15 K6 ["createElement"]
-      257 GETUPVAL                         R16 14
-      258 DUPTABLE                         R17 K46 [{"LayoutOrder", "PlaceholderText", "Width", "SelectedId", "Items", "OnItemActivated"}]
-      259 NAMECALL                         R18 R3 K41 ["getNextOrder"]
-      261 CALL                             R18 1 1
-      262 SETTABLEKS                       R18 R17 K11 ["LayoutOrder"]
-      264 LOADK                            R20 K1 ["DisambiguationMenu"]
-      265 LOADK                            R21 K47 ["AssetTypeDropdownPlaceholder"]
-      266 NAMECALL                         R18 R1 K16 ["getText"]
-      268 CALL                             R18 3 1
-      269 SETTABLEKS                       R18 R17 K45 ["PlaceholderText"]
-      271 GETTABLEKS                       R18 R2 K48 ["DropdownWidth"]
-      273 SETTABLEKS                       R18 R17 K36 ["Width"]
-      275 GETTABLEKS                       R19 R0 K2 ["Assignment"]
-      277 JUMPIFEQKNIL                     R19 ; [+9]
-      279 GETTABLEKS                       R19 R0 K2 ["Assignment"]
-      281 GETTABLEKS                       R19 R19 K35 ["assetType"]
-      283 JUMPIFNOTEQKNIL                  R19 ; [+3]
-      285 LOADK                            R18 K49 ["Ignore"]
-      286 JUMP                             ; [+18]
-      287 GETTABLEKS                       R19 R0 K2 ["Assignment"]
-      289 JUMPIFEQKNIL                     R19 ; [+14]
-      291 GETTABLEKS                       R19 R0 K2 ["Assignment"]
-      293 GETTABLEKS                       R19 R19 K35 ["assetType"]
-      295 JUMPIFEQKNIL                     R19 ; [+8]
-      297 GETTABLEKS                       R18 R0 K2 ["Assignment"]
-      299 GETTABLEKS                       R18 R18 K35 ["assetType"]
-      301 GETTABLEKS                       R18 R18 K8 ["Name"]
-      303 JUMP                             ; [+1]
-      304 LOADNIL                          R18
-      305 SETTABLEKS                       R18 R17 K37 ["SelectedId"]
-      307 SETTABLEKS                       R5 R17 K38 ["Items"]
-      309 NEWCLOSURE                       R18 P6
-      310 CAPTURE                          VAL R0
-      311 CAPTURE                          VAL R6
-      312 SETTABLEKS                       R18 R17 K39 ["OnItemActivated"]
-      314 CALL                             R15 2 1
-      315 SETTABLEKS                       R15 R14 K33 ["AssetTypeDropdown"]
-      317 CALL                             R11 3 -1
-      318 CALL                             R8 -1 -1
-      319 RETURN                           R8 -1
+        4 GETTABLEKS                       R2 R0 K1 ["Assignment"]
+        6 GETUPVAL                         R3 1
+        7 GETTABLEKS                       R3 R3 K2 ["useMemo"]
+        9 NEWCLOSURE                       R4 P0
+       10 CAPTURE                          VAL R0
+       11 NEWTABLE                         R5 0 1
+       13 GETTABLEKS                       R6 R0 K3 ["MeshPart"]
+       15 SETLIST                          R5 R6 1 [1]
+       17 CALL                             R3 2 1
+       18 GETUPVAL                         R4 1
+       19 GETTABLEKS                       R4 R4 K2 ["useMemo"]
+       21 NEWCLOSURE                       R5 P1
+       22 CAPTURE                          UPVAL U2
+       23 CAPTURE                          UPVAL U3
+       24 CAPTURE                          VAL R1
+       25 CAPTURE                          VAL R2
+       26 CAPTURE                          VAL R3
+       27 CAPTURE                          UPVAL U4
+       28 NEWTABLE                         R6 0 2
+       30 MOVE                             R9 R2
+       31 MOVE                             R10 R3
+       32 SETLIST                          R6 R9 2 [1]
+       34 CALL                             R4 2 5
+       35 GETUPVAL                         R9 1
+       36 GETTABLEKS                       R9 R9 K2 ["useMemo"]
+       38 NEWCLOSURE                       R10 P2
+       39 CAPTURE                          UPVAL U1
+       40 CAPTURE                          UPVAL U5
+       41 CAPTURE                          UPVAL U6
+       42 CAPTURE                          VAL R1
+       43 CAPTURE                          VAL R6
+       44 CAPTURE                          VAL R4
+       45 CAPTURE                          VAL R5
+       46 CAPTURE                          VAL R0
+       47 CAPTURE                          UPVAL U7
+       48 CAPTURE                          VAL R7
+       49 CAPTURE                          VAL R2
+       50 CAPTURE                          UPVAL U3
+       51 NEWTABLE                         R11 0 7
+       53 MOVE                             R12 R6
+       54 MOVE                             R13 R4
+       55 MOVE                             R14 R5
+       56 GETTABLEKS                       R15 R0 K4 ["SetAssignment"]
+       58 GETTABLEKS                       R16 R0 K3 ["MeshPart"]
+       60 MOVE                             R17 R7
+       61 MOVE                             R18 R2
+       62 SETLIST                          R11 R12 7 [1]
+       64 CALL                             R9 2 1
+       65 GETUPVAL                         R10 1
+       66 GETTABLEKS                       R10 R10 K5 ["createElement"]
+       68 GETUPVAL                         R11 8
+       69 DUPTABLE                         R12 K12 [{"Instance", "Name", "Subtitle", "WarningText", "LayoutOrder", "hasSecondaryDropdown"}]
+       70 GETTABLEKS                       R13 R0 K3 ["MeshPart"]
+       72 SETTABLEKS                       R13 R12 K6 ["Instance"]
+       74 GETTABLEKS                       R13 R0 K3 ["MeshPart"]
+       76 GETTABLEKS                       R13 R13 K7 ["Name"]
+       78 SETTABLEKS                       R13 R12 K7 ["Name"]
+       80 JUMPIFNOT                        R3 ; [+6]
+       81 LOADK                            R15 K13 ["DisambiguationMenu"]
+       82 LOADK                            R16 K14 ["LayeredClothing"]
+       83 NAMECALL                         R13 R1 K15 ["getText"]
+       85 CALL                             R13 3 1
+       86 JUMP                             ; [+5]
+       87 LOADK                            R15 K13 ["DisambiguationMenu"]
+       88 LOADK                            R16 K16 ["RigidAccessory"]
+       89 NAMECALL                         R13 R1 K15 ["getText"]
+       91 CALL                             R13 3 1
+       92 SETTABLEKS                       R13 R12 K8 ["Subtitle"]
+       94 SETTABLEKS                       R8 R12 K9 ["WarningText"]
+       96 GETTABLEKS                       R13 R0 K10 ["LayoutOrder"]
+       98 SETTABLEKS                       R13 R12 K10 ["LayoutOrder"]
+      100 SETTABLEKS                       R7 R12 K11 ["hasSecondaryDropdown"]
+      102 MOVE                             R13 R9
+      103 CALL                             R10 3 -1
+      104 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -701,68 +448,40 @@ MAIN:
        38 CALL                             R4 1 1
        39 GETIMPORT                        R5 K5 [require]
        41 GETTABLEKS                       R6 R0 K8 ["Src"]
-       43 GETTABLEKS                       R6 R6 K14 ["Resources"]
-       45 GETTABLEKS                       R6 R6 K15 ["Theme"]
-       47 CALL                             R5 1 1
-       48 GETIMPORT                        R6 K5 [require]
-       50 GETTABLEKS                       R7 R0 K8 ["Src"]
-       52 GETTABLEKS                       R7 R7 K16 ["Types"]
-       54 CALL                             R6 1 1
-       55 GETIMPORT                        R7 K5 [require]
-       57 GETTABLEKS                       R8 R0 K6 ["Packages"]
-       59 GETTABLEKS                       R8 R8 K17 ["UGCValidation"]
-       61 CALL                             R7 1 1
-       62 GETIMPORT                        R8 K5 [require]
-       64 GETTABLEKS                       R9 R0 K8 ["Src"]
-       66 GETTABLEKS                       R9 R9 K9 ["Components"]
-       68 GETTABLEKS                       R9 R9 K10 ["DisambiguationMenu"]
-       70 GETTABLEKS                       R9 R9 K18 ["getChoosableAssetTypes"]
-       72 CALL                             R8 1 1
-       73 GETIMPORT                        R9 K5 [require]
-       75 GETTABLEKS                       R10 R0 K8 ["Src"]
-       77 GETTABLEKS                       R10 R10 K19 ["Flags"]
-       79 GETTABLEKS                       R10 R10 K20 ["getFFlagAvatarPreviewerUpdateDialogUI"]
-       81 CALL                             R9 1 1
-       82 GETIMPORT                        R10 K5 [require]
-       84 GETTABLEKS                       R11 R0 K8 ["Src"]
-       86 GETTABLEKS                       R11 R11 K19 ["Flags"]
-       88 GETTABLEKS                       R11 R11 K21 ["getFFlagAvatarPreviewerFixDisambiguationDropdownClipping"]
-       90 CALL                             R10 1 1
-       91 GETTABLEKS                       R11 R3 K22 ["UI"]
-       93 GETTABLEKS                       R12 R11 K23 ["Pane"]
-       95 GETTABLEKS                       R13 R11 K24 ["SelectInput"]
-       97 GETTABLEKS                       R14 R3 K25 ["Util"]
-       99 GETTABLEKS                       R14 R14 K26 ["LayoutOrderIterator"]
-      101 GETTABLEKS                       R15 R3 K27 ["ContextServices"]
-      103 GETTABLEKS                       R15 R15 K28 ["Localization"]
-      105 GETTABLEKS                       R16 R3 K27 ["ContextServices"]
-      107 GETTABLEKS                       R16 R16 K29 ["Stylizer"]
-      109 GETIMPORT                        R17 K5 [require]
-      111 GETTABLEKS                       R18 R0 K6 ["Packages"]
-      113 GETTABLEKS                       R18 R18 K30 ["Foundation"]
-      115 CALL                             R17 1 1
-      116 GETTABLEKS                       R18 R17 K31 ["Dropdown"]
-      118 GETTABLEKS                       R18 R18 K32 ["Root"]
-      120 GETTABLEKS                       R19 R17 K33 ["Enums"]
-      122 GETTABLEKS                       R19 R19 K34 ["InputSize"]
-      124 GETTABLEKS                       R20 R17 K35 ["View"]
-      126 DUPCLOSURE                       R21 K36 [PROTO_1]
-      127 CAPTURE                          VAL R7
-      128 DUPCLOSURE                       R22 K37 [PROTO_2]
-      129 DUPCLOSURE                       R23 K38 [PROTO_17]
-      130 CAPTURE                          VAL R15
-      131 CAPTURE                          VAL R16
-      132 CAPTURE                          VAL R9
-      133 CAPTURE                          VAL R4
-      134 CAPTURE                          VAL R8
-      135 CAPTURE                          VAL R1
-      136 CAPTURE                          VAL R21
-      137 CAPTURE                          VAL R20
-      138 CAPTURE                          VAL R10
-      139 CAPTURE                          VAL R18
-      140 CAPTURE                          VAL R19
-      141 CAPTURE                          VAL R2
-      142 CAPTURE                          VAL R14
-      143 CAPTURE                          VAL R12
-      144 CAPTURE                          VAL R13
-      145 RETURN                           R23 1
+       43 GETTABLEKS                       R6 R6 K14 ["Types"]
+       45 CALL                             R5 1 1
+       46 GETIMPORT                        R6 K5 [require]
+       48 GETTABLEKS                       R7 R0 K6 ["Packages"]
+       50 GETTABLEKS                       R7 R7 K15 ["UGCValidation"]
+       52 CALL                             R6 1 1
+       53 GETIMPORT                        R7 K5 [require]
+       55 GETTABLEKS                       R8 R0 K8 ["Src"]
+       57 GETTABLEKS                       R8 R8 K9 ["Components"]
+       59 GETTABLEKS                       R8 R8 K10 ["DisambiguationMenu"]
+       61 GETTABLEKS                       R8 R8 K16 ["getChoosableAssetTypes"]
+       63 CALL                             R7 1 1
+       64 GETTABLEKS                       R8 R3 K17 ["ContextServices"]
+       66 GETTABLEKS                       R8 R8 K18 ["Localization"]
+       68 GETIMPORT                        R9 K5 [require]
+       70 GETTABLEKS                       R10 R0 K6 ["Packages"]
+       72 GETTABLEKS                       R10 R10 K19 ["Foundation"]
+       74 CALL                             R9 1 1
+       75 GETTABLEKS                       R10 R9 K20 ["Dropdown"]
+       77 GETTABLEKS                       R10 R10 K21 ["Root"]
+       79 GETTABLEKS                       R11 R9 K22 ["Enums"]
+       81 GETTABLEKS                       R11 R11 K23 ["InputSize"]
+       83 GETTABLEKS                       R12 R9 K24 ["View"]
+       85 DUPCLOSURE                       R13 K25 [PROTO_1]
+       86 CAPTURE                          VAL R6
+       87 DUPCLOSURE                       R14 K26 [PROTO_2]
+       88 DUPCLOSURE                       R15 K27 [PROTO_12]
+       89 CAPTURE                          VAL R8
+       90 CAPTURE                          VAL R4
+       91 CAPTURE                          VAL R7
+       92 CAPTURE                          VAL R1
+       93 CAPTURE                          VAL R13
+       94 CAPTURE                          VAL R12
+       95 CAPTURE                          VAL R10
+       96 CAPTURE                          VAL R11
+       97 CAPTURE                          VAL R2
+       98 RETURN                           R15 1

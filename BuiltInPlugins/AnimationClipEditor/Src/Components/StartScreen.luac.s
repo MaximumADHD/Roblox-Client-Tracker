@@ -16,43 +16,41 @@ PROTO_0:
        25 SETTABLEKS                       R6 R10 K5 ["LayoutOrder"]
        27 DUPTABLE                         R11 K13 [{"SelectScreen"}]
        28 LOADB                            R12 0
-       29 JUMPIFNOTEQKNIL                  R7 ; [+51]
+       29 JUMPIFNOTEQKNIL                  R7 ; [+49]
        31 GETUPVAL                         R12 0
        32 GETTABLEKS                       R12 R12 K7 ["createElement"]
        34 LOADK                            R13 K14 ["TextLabel"]
        35 DUPTABLE                         R14 K21 [{"Size", "Text", "Font", "TextSize", "TextColor3", "TextTruncate", "BackgroundColor3"}]
-       36 GETIMPORT                        R15 K24 [UDim2.new]
+       36 GETIMPORT                        R15 K24 [UDim2.fromScale]
        38 LOADN                            R16 1
-       39 LOADN                            R17 0
-       40 LOADN                            R18 1
-       41 LOADN                            R19 0
-       42 CALL                             R15 4 1
-       43 SETTABLEKS                       R15 R14 K4 ["Size"]
-       45 LOADK                            R17 K25 ["Title"]
-       46 LOADK                            R18 K26 ["SelectARig"]
-       47 NAMECALL                         R15 R2 K27 ["getText"]
-       49 CALL                             R15 3 1
-       50 SETTABLEKS                       R15 R14 K15 ["Text"]
-       52 GETTABLEKS                       R15 R1 K28 ["font"]
-       54 SETTABLEKS                       R15 R14 K16 ["Font"]
-       56 GETTABLEKS                       R15 R3 K29 ["textSize"]
-       58 SETTABLEKS                       R15 R14 K17 ["TextSize"]
-       60 GETTABLEKS                       R15 R3 K30 ["textColor"]
-       62 SETTABLEKS                       R15 R14 K18 ["TextColor3"]
-       64 GETIMPORT                        R15 K33 [Enum.TextTruncate.AtEnd]
-       66 SETTABLEKS                       R15 R14 K19 ["TextTruncate"]
-       68 GETTABLEKS                       R15 R1 K34 ["backgroundColor"]
-       70 SETTABLEKS                       R15 R14 K20 ["BackgroundColor3"]
-       72 DUPTABLE                         R15 K36 [{"CaptureFocus"}]
-       73 GETUPVAL                         R16 0
-       74 GETTABLEKS                       R16 R16 K7 ["createElement"]
-       76 GETUPVAL                         R17 1
-       77 CALL                             R16 1 1
-       78 SETTABLEKS                       R16 R15 K35 ["CaptureFocus"]
-       80 CALL                             R12 3 1
-       81 SETTABLEKS                       R12 R11 K12 ["SelectScreen"]
-       83 CALL                             R8 3 -1
-       84 RETURN                           R8 -1
+       39 LOADN                            R17 1
+       40 CALL                             R15 2 1
+       41 SETTABLEKS                       R15 R14 K4 ["Size"]
+       43 LOADK                            R17 K25 ["Title"]
+       44 LOADK                            R18 K26 ["SelectARig"]
+       45 NAMECALL                         R15 R2 K27 ["getText"]
+       47 CALL                             R15 3 1
+       48 SETTABLEKS                       R15 R14 K15 ["Text"]
+       50 GETTABLEKS                       R15 R1 K28 ["font"]
+       52 SETTABLEKS                       R15 R14 K16 ["Font"]
+       54 GETTABLEKS                       R15 R3 K29 ["textSize"]
+       56 SETTABLEKS                       R15 R14 K17 ["TextSize"]
+       58 GETTABLEKS                       R15 R3 K30 ["textColor"]
+       60 SETTABLEKS                       R15 R14 K18 ["TextColor3"]
+       62 GETIMPORT                        R15 K33 [Enum.TextTruncate.AtEnd]
+       64 SETTABLEKS                       R15 R14 K19 ["TextTruncate"]
+       66 GETTABLEKS                       R15 R1 K34 ["backgroundColor"]
+       68 SETTABLEKS                       R15 R14 K20 ["BackgroundColor3"]
+       70 DUPTABLE                         R15 K36 [{"CaptureFocus"}]
+       71 GETUPVAL                         R16 0
+       72 GETTABLEKS                       R16 R16 K7 ["createElement"]
+       74 GETUPVAL                         R17 1
+       75 CALL                             R16 1 1
+       76 SETTABLEKS                       R16 R15 K35 ["CaptureFocus"]
+       78 CALL                             R12 3 1
+       79 SETTABLEKS                       R12 R11 K12 ["SelectScreen"]
+       81 CALL                             R8 3 -1
+       82 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

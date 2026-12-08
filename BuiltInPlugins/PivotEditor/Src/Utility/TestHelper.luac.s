@@ -7,11 +7,13 @@ PROTO_0:
 
 PROTO_1:
         0 GETIMPORT                        R0 K1 [game]
-        2 GETTABLEKS                       R0 R0 K2 ["CoreGui"]
-        4 LOADK                            R2 K3 ["TempScreenGui"]
-        5 NAMECALL                         R0 R0 K4 ["FindFirstChild"]
-        7 CALL                             R0 2 -1
-        8 RETURN                           R0 -1
+        2 LOADK                            R2 K2 ["CoreGui"]
+        3 NAMECALL                         R0 R0 K3 ["GetService"]
+        5 CALL                             R0 2 1
+        6 LOADK                            R2 K4 ["TempScreenGui"]
+        7 NAMECALL                         R0 R0 K5 ["FindFirstChild"]
+        9 CALL                             R0 2 -1
+       10 RETURN                           R0 -1
 
 PROTO_2:
         0 GETIMPORT                        R0 K1 [workspace]
@@ -22,14 +24,16 @@ PROTO_2:
         7 NAMECALL                         R1 R0 K4 ["Destroy"]
         9 CALL                             R1 1 0
        10 GETIMPORT                        R1 K6 [game]
-       12 GETTABLEKS                       R1 R1 K7 ["CoreGui"]
-       14 LOADK                            R3 K8 ["TempScreenGui"]
-       15 NAMECALL                         R1 R1 K3 ["FindFirstChild"]
-       17 CALL                             R1 2 1
-       18 JUMPIFNOT                        R1 ; [+3]
-       19 NAMECALL                         R2 R1 K4 ["Destroy"]
-       21 CALL                             R2 1 0
-       22 RETURN                           R0 0
+       12 LOADK                            R3 K7 ["CoreGui"]
+       13 NAMECALL                         R1 R1 K8 ["GetService"]
+       15 CALL                             R1 2 1
+       16 LOADK                            R3 K9 ["TempScreenGui"]
+       17 NAMECALL                         R1 R1 K3 ["FindFirstChild"]
+       19 CALL                             R1 2 1
+       20 JUMPIFNOT                        R1 ; [+3]
+       21 NAMECALL                         R2 R1 K4 ["Destroy"]
+       23 CALL                             R2 1 0
+       24 RETURN                           R0 0
 
 PROTO_3:
         0 GETIMPORT                        R0 K1 [workspace]
@@ -50,23 +54,27 @@ PROTO_3:
 
 PROTO_4:
         0 GETIMPORT                        R0 K1 [game]
-        2 GETTABLEKS                       R0 R0 K2 ["CoreGui"]
-        4 LOADK                            R2 K3 ["TempScreenGui"]
-        5 NAMECALL                         R0 R0 K4 ["FindFirstChild"]
-        7 CALL                             R0 2 1
-        8 JUMPIFNOT                        R0 ; [+1]
-        9 RETURN                           R0 1
-       10 GETIMPORT                        R1 K7 [Instance.new]
-       12 LOADK                            R2 K8 ["ScreenGui"]
-       13 GETIMPORT                        R3 K1 [game]
-       15 GETTABLEKS                       R3 R3 K2 ["CoreGui"]
-       17 CALL                             R1 2 1
-       18 MOVE                             R0 R1
-       19 LOADK                            R1 K3 ["TempScreenGui"]
-       20 SETTABLEKS                       R1 R0 K9 ["Name"]
-       22 GETIMPORT                        R1 K13 [Enum.ZIndexBehavior.Sibling]
-       24 SETTABLEKS                       R1 R0 K11 ["ZIndexBehavior"]
-       26 RETURN                           R0 1
+        2 LOADK                            R2 K2 ["CoreGui"]
+        3 NAMECALL                         R0 R0 K3 ["GetService"]
+        5 CALL                             R0 2 1
+        6 LOADK                            R2 K4 ["TempScreenGui"]
+        7 NAMECALL                         R0 R0 K5 ["FindFirstChild"]
+        9 CALL                             R0 2 1
+       10 JUMPIFNOT                        R0 ; [+1]
+       11 RETURN                           R0 1
+       12 GETIMPORT                        R1 K8 [Instance.new]
+       14 LOADK                            R2 K9 ["ScreenGui"]
+       15 GETIMPORT                        R3 K1 [game]
+       17 LOADK                            R5 K2 ["CoreGui"]
+       18 NAMECALL                         R3 R3 K3 ["GetService"]
+       20 CALL                             R3 2 -1
+       21 CALL                             R1 -1 1
+       22 MOVE                             R0 R1
+       23 LOADK                            R1 K4 ["TempScreenGui"]
+       24 SETTABLEKS                       R1 R0 K10 ["Name"]
+       26 GETIMPORT                        R1 K14 [Enum.ZIndexBehavior.Sibling]
+       28 SETTABLEKS                       R1 R0 K12 ["ZIndexBehavior"]
+       30 RETURN                           R0 1
 
 PROTO_5:
         0 GETUPVAL                         R1 0

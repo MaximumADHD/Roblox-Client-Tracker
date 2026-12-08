@@ -47,50 +47,83 @@ MAIN:
        42 GETTABLEKS                       R4 R4 K14 ["Constants"]
        44 CALL                             R3 1 1
        45 GETIMPORT                        R4 K4 [require]
-       47 GETTABLEKS                       R5 R0 K15 ["Packages"]
-       49 GETTABLEKS                       R5 R5 K16 ["PluginLoader"]
-       51 CALL                             R4 1 1
-       52 GETTABLEKS                       R5 R4 K17 ["PluginLoaderBuilder"]
-       54 GETTABLEKS                       R6 R0 K5 ["Src"]
-       56 GETTABLEKS                       R6 R6 K18 ["Resources"]
-       58 GETTABLEKS                       R6 R6 K19 ["SourceStrings"]
-       60 GETTABLEKS                       R7 R0 K5 ["Src"]
-       62 GETTABLEKS                       R7 R7 K18 ["Resources"]
-       64 GETTABLEKS                       R7 R7 K20 ["LocalizedStrings"]
-       66 DUPTABLE                         R8 K33 [{["plugin"], ["pluginName"] = "PlayerEmulator", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["getToolbarName"], ["buttonInfo"], ["dockWidgetInfo"] = , ["shouldImmediatelyOpen"]}]
-       67 GETIMPORT                        R9 K34 [plugin]
-       69 SETTABLEKS                       R9 R8 K21 ["plugin"]
-       71 SETTABLEKS                       R7 R8 K24 ["translationResourceTable"]
-       73 SETTABLEKS                       R6 R8 K25 ["fallbackResourceTable"]
-       75 DUPCLOSURE                       R9 K35 [PROTO_0]
-       76 SETTABLEKS                       R9 R8 K29 ["getToolbarName"]
-       78 DUPTABLE                         R9 K44 [{["getName"], ["getDescription"], ["icon"] = "rbxlocaltheme://Player", ["text"] = , ["clickableWhenViewportHidden"] = True, ["enabled"]}]
-       79 DUPCLOSURE                       R10 K45 [PROTO_1]
-       80 SETTABLEKS                       R10 R9 K36 ["getName"]
-       82 DUPCLOSURE                       R10 K46 [PROTO_2]
-       83 SETTABLEKS                       R10 R9 K37 ["getDescription"]
-       85 NAMECALL                         R10 R2 K47 ["IsEdit"]
-       87 CALL                             R10 1 1
-       88 SETTABLEKS                       R10 R9 K43 ["enabled"]
-       90 SETTABLEKS                       R9 R8 K30 ["buttonInfo"]
-       92 DUPCLOSURE                       R9 K48 [PROTO_3]
-       93 CAPTURE                          VAL R3
-       94 SETTABLEKS                       R9 R8 K32 ["shouldImmediatelyOpen"]
-       96 GETTABLEKS                       R9 R5 K49 ["build"]
-       98 MOVE                             R10 R8
-       99 CALL                             R9 1 1
-      100 GETTABLEKS                       R10 R9 K50 ["pluginLoader"]
-      102 NAMECALL                         R10 R10 K51 ["waitForUserInteraction"]
-      104 CALL                             R10 1 1
-      105 JUMPIF                           R10 ; [+1]
-      106 RETURN                           R0 0
-      107 GETIMPORT                        R11 K4 [require]
-      109 GETIMPORT                        R12 K1 [script]
-      111 GETTABLEKS                       R12 R12 K2 ["Parent"]
-      113 GETTABLEKS                       R12 R12 K52 ["main"]
-      115 CALL                             R11 1 1
-      116 MOVE                             R12 R11
-      117 GETIMPORT                        R13 K34 [plugin]
-      119 MOVE                             R14 R9
-      120 CALL                             R12 2 0
-      121 RETURN                           R0 0
+       47 GETTABLEKS                       R5 R0 K5 ["Src"]
+       49 GETTABLEKS                       R5 R5 K15 ["Flags"]
+       51 GETTABLEKS                       R5 R5 K16 ["getEngineFeatureStudioPrerollAdSimulation"]
+       53 CALL                             R4 1 1
+       54 GETIMPORT                        R5 K4 [require]
+       56 GETTABLEKS                       R6 R0 K5 ["Src"]
+       58 GETTABLEKS                       R6 R6 K15 ["Flags"]
+       60 GETTABLEKS                       R6 R6 K17 ["getFFlagPlayerEmulatorPrerollAdDefaultOn"]
+       62 CALL                             R5 1 1
+       63 GETIMPORT                        R6 K4 [require]
+       65 GETTABLEKS                       R7 R0 K5 ["Src"]
+       67 GETTABLEKS                       R7 R7 K6 ["Util"]
+       69 GETTABLEKS                       R7 R7 K18 ["PrerollAdEnabledProperty"]
+       71 CALL                             R6 1 1
+       72 GETIMPORT                        R7 K4 [require]
+       74 GETTABLEKS                       R8 R0 K5 ["Src"]
+       76 GETTABLEKS                       R8 R8 K6 ["Util"]
+       78 GETTABLEKS                       R8 R8 K19 ["PrerollAdPreference"]
+       80 CALL                             R7 1 1
+       81 GETIMPORT                        R8 K4 [require]
+       83 GETTABLEKS                       R9 R0 K20 ["Packages"]
+       85 GETTABLEKS                       R9 R9 K21 ["PluginLoader"]
+       87 CALL                             R8 1 1
+       88 GETTABLEKS                       R9 R8 K22 ["PluginLoaderBuilder"]
+       90 GETTABLEKS                       R10 R0 K5 ["Src"]
+       92 GETTABLEKS                       R10 R10 K23 ["Resources"]
+       94 GETTABLEKS                       R10 R10 K24 ["SourceStrings"]
+       96 GETTABLEKS                       R11 R0 K5 ["Src"]
+       98 GETTABLEKS                       R11 R11 K23 ["Resources"]
+      100 GETTABLEKS                       R11 R11 K25 ["LocalizedStrings"]
+      102 DUPTABLE                         R12 K38 [{["plugin"], ["pluginName"] = "PlayerEmulator", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["getToolbarName"], ["buttonInfo"], ["dockWidgetInfo"] = , ["shouldImmediatelyOpen"]}]
+      103 GETIMPORT                        R13 K39 [plugin]
+      105 SETTABLEKS                       R13 R12 K26 ["plugin"]
+      107 SETTABLEKS                       R11 R12 K29 ["translationResourceTable"]
+      109 SETTABLEKS                       R10 R12 K30 ["fallbackResourceTable"]
+      111 DUPCLOSURE                       R13 K40 [PROTO_0]
+      112 SETTABLEKS                       R13 R12 K34 ["getToolbarName"]
+      114 DUPTABLE                         R13 K49 [{["getName"], ["getDescription"], ["icon"] = "rbxlocaltheme://Player", ["text"] = , ["clickableWhenViewportHidden"] = True, ["enabled"]}]
+      115 DUPCLOSURE                       R14 K50 [PROTO_1]
+      116 SETTABLEKS                       R14 R13 K41 ["getName"]
+      118 DUPCLOSURE                       R14 K51 [PROTO_2]
+      119 SETTABLEKS                       R14 R13 K42 ["getDescription"]
+      121 NAMECALL                         R14 R2 K52 ["IsEdit"]
+      123 CALL                             R14 1 1
+      124 SETTABLEKS                       R14 R13 K48 ["enabled"]
+      126 SETTABLEKS                       R13 R12 K35 ["buttonInfo"]
+      128 DUPCLOSURE                       R13 K53 [PROTO_3]
+      129 CAPTURE                          VAL R3
+      130 SETTABLEKS                       R13 R12 K37 ["shouldImmediatelyOpen"]
+      132 MOVE                             R13 R5
+      133 CALL                             R13 0 1
+      134 JUMPIFNOT                        R13 ; [+13]
+      135 NAMECALL                         R13 R2 K52 ["IsEdit"]
+      137 CALL                             R13 1 1
+      138 JUMPIFNOT                        R13 ; [+9]
+      139 MOVE                             R13 R4
+      140 CALL                             R13 0 1
+      141 JUMPIFNOT                        R13 ; [+6]
+      142 GETTABLEKS                       R13 R7 K54 ["apply"]
+      144 GETIMPORT                        R14 K39 [plugin]
+      146 MOVE                             R15 R6
+      147 CALL                             R13 2 0
+      148 GETTABLEKS                       R13 R9 K55 ["build"]
+      150 MOVE                             R14 R12
+      151 CALL                             R13 1 1
+      152 GETTABLEKS                       R14 R13 K56 ["pluginLoader"]
+      154 NAMECALL                         R14 R14 K57 ["waitForUserInteraction"]
+      156 CALL                             R14 1 1
+      157 JUMPIF                           R14 ; [+1]
+      158 RETURN                           R0 0
+      159 GETIMPORT                        R15 K4 [require]
+      161 GETIMPORT                        R16 K1 [script]
+      163 GETTABLEKS                       R16 R16 K2 ["Parent"]
+      165 GETTABLEKS                       R16 R16 K58 ["main"]
+      167 CALL                             R15 1 1
+      168 MOVE                             R16 R15
+      169 GETIMPORT                        R17 K39 [plugin]
+      171 MOVE                             R18 R13
+      172 CALL                             R16 2 0
+      173 RETURN                           R0 0

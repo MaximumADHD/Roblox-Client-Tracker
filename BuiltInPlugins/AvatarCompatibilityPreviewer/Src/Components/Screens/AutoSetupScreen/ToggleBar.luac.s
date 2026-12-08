@@ -54,32 +54,30 @@ PROTO_0:
        77 LOADK                            R11 K18 [0.5]
        78 CALL                             R9 2 1
        79 SETTABLEKS                       R9 R8 K4 ["AnchorPoint"]
-       81 GETIMPORT                        R9 K14 [UDim2.new]
+       81 GETIMPORT                        R9 K23 [UDim2.fromScale]
        83 LOADN                            R10 1
-       84 LOADN                            R11 0
-       85 LOADK                            R12 K18 [0.5]
-       86 LOADN                            R13 0
-       87 CALL                             R9 4 1
-       88 SETTABLEKS                       R9 R8 K6 ["Position"]
-       90 DUPTABLE                         R9 K42 [{"Icon"}]
-       91 GETUPVAL                         R10 1
-       92 GETTABLEKS                       R10 R10 K1 ["createElement"]
-       94 GETUPVAL                         R11 4
-       95 DUPTABLE                         R12 K46 [{["Rotation"], ["Style"] = "Collapse", ["ImageColor3"]}]
-       96 GETTABLEKS                       R14 R0 K47 ["isTableHidden"]
-       98 JUMPIFNOT                        R14 ; [+2]
-       99 LOADN                            R13 180
-      100 JUMP                             ; [+1]
-      101 LOADN                            R13 0
-      102 SETTABLEKS                       R13 R12 K43 ["Rotation"]
-      104 GETTABLEKS                       R13 R0 K48 ["ButtonColor"]
-      106 SETTABLEKS                       R13 R12 K45 ["ImageColor3"]
-      108 CALL                             R10 2 1
-      109 SETTABLEKS                       R10 R9 K41 ["Icon"]
-      111 CALL                             R6 3 1
-      112 SETTABLEKS                       R6 R5 K25 ["Toggle"]
-      114 CALL                             R2 3 -1
-      115 RETURN                           R2 -1
+       84 LOADK                            R11 K18 [0.5]
+       85 CALL                             R9 2 1
+       86 SETTABLEKS                       R9 R8 K6 ["Position"]
+       88 DUPTABLE                         R9 K42 [{"Icon"}]
+       89 GETUPVAL                         R10 1
+       90 GETTABLEKS                       R10 R10 K1 ["createElement"]
+       92 GETUPVAL                         R11 4
+       93 DUPTABLE                         R12 K46 [{["Rotation"], ["Style"] = "Collapse", ["ImageColor3"]}]
+       94 GETTABLEKS                       R14 R0 K47 ["isTableHidden"]
+       96 JUMPIFNOT                        R14 ; [+2]
+       97 LOADN                            R13 180
+       98 JUMP                             ; [+1]
+       99 LOADN                            R13 0
+      100 SETTABLEKS                       R13 R12 K43 ["Rotation"]
+      102 GETTABLEKS                       R13 R0 K48 ["ButtonColor"]
+      104 SETTABLEKS                       R13 R12 K45 ["ImageColor3"]
+      106 CALL                             R10 2 1
+      107 SETTABLEKS                       R10 R9 K41 ["Icon"]
+      109 CALL                             R6 3 1
+      110 SETTABLEKS                       R6 R5 K25 ["Toggle"]
+      112 CALL                             R2 3 -1
+      113 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

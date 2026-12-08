@@ -6,7 +6,7 @@ PROTO_0:
         5 MOVE                             R5 R0
         6 GETIMPORT                        R4 K2 [tostring]
         8 CALL                             R4 1 1
-        9 NAMECALL                         R1 R1 K3 ["setItem"]
+        9 NAMECALL                         R1 R1 K3 ["SetItem"]
        11 CALL                             R1 3 0
        12 GETUPVAL                         R1 2
        13 DUPTABLE                         R3 K5 [{"enabled"}]

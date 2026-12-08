@@ -259,77 +259,79 @@ PROTO_6:
 
 PROTO_7:
         0 GETIMPORT                        R1 K1 [game]
-        2 GETTABLEKS                       R1 R1 K2 ["CoreGui"]
-        4 LOADK                            R3 K3 ["MultiTouchScreenGui"]
-        5 NAMECALL                         R1 R1 K4 ["FindFirstChild"]
-        7 CALL                             R1 2 1
-        8 JUMPIFNOT                        R1 ; [+4]
-        9 NAMECALL                         R2 R1 K5 ["ClearAllChildren"]
-       11 CALL                             R2 1 0
-       12 RETURN                           R1 1
-       13 GETIMPORT                        R2 K8 [Instance.new]
-       15 LOADK                            R3 K9 ["ScreenGui"]
-       16 CALL                             R2 1 1
-       17 MOVE                             R1 R2
-       18 LOADK                            R2 K3 ["MultiTouchScreenGui"]
-       19 SETTABLEKS                       R2 R1 K10 ["Name"]
-       21 LOADB                            R2 1
-       22 SETTABLEKS                       R2 R1 K11 ["IgnoreGuiInset"]
-       24 LOADB                            R2 0
-       25 SETTABLEKS                       R2 R1 K12 ["Enabled"]
-       27 GETIMPORT                        R2 K1 [game]
-       29 GETTABLEKS                       R2 R2 K2 ["CoreGui"]
-       31 SETTABLEKS                       R2 R1 K13 ["Parent"]
-       33 RETURN                           R1 1
+        2 LOADK                            R3 K2 ["CoreGui"]
+        3 NAMECALL                         R1 R1 K3 ["GetService"]
+        5 CALL                             R1 2 1
+        6 LOADK                            R3 K4 ["MultiTouchScreenGui"]
+        7 NAMECALL                         R1 R1 K5 ["FindFirstChild"]
+        9 CALL                             R1 2 1
+       10 JUMPIFNOT                        R1 ; [+4]
+       11 NAMECALL                         R2 R1 K6 ["ClearAllChildren"]
+       13 CALL                             R2 1 0
+       14 RETURN                           R1 1
+       15 GETIMPORT                        R2 K9 [Instance.new]
+       17 LOADK                            R3 K10 ["ScreenGui"]
+       18 CALL                             R2 1 1
+       19 MOVE                             R1 R2
+       20 LOADK                            R2 K4 ["MultiTouchScreenGui"]
+       21 SETTABLEKS                       R2 R1 K11 ["Name"]
+       23 LOADB                            R2 1
+       24 SETTABLEKS                       R2 R1 K12 ["IgnoreGuiInset"]
+       26 LOADB                            R2 0
+       27 SETTABLEKS                       R2 R1 K13 ["Enabled"]
+       29 GETIMPORT                        R2 K1 [game]
+       31 LOADK                            R4 K2 ["CoreGui"]
+       32 NAMECALL                         R2 R2 K3 ["GetService"]
+       34 CALL                             R2 2 1
+       35 SETTABLEKS                       R2 R1 K14 ["Parent"]
+       37 RETURN                           R1 1
 
 PROTO_8:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Frame"]
         3 CALL                             R1 1 1
-        4 GETIMPORT                        R2 K5 [UDim2.new]
-        6 LOADK                            R3 K6 [0.05]
-        7 LOADN                            R4 0
-        8 LOADK                            R5 K6 [0.05]
-        9 LOADN                            R6 0
-       10 CALL                             R2 4 1
-       11 SETTABLEKS                       R2 R1 K7 ["Size"]
-       13 GETIMPORT                        R2 K9 [Vector2.new]
-       15 LOADK                            R3 K10 [0.5]
-       16 LOADK                            R4 K10 [0.5]
-       17 CALL                             R2 2 1
-       18 SETTABLEKS                       R2 R1 K11 ["AnchorPoint"]
-       20 GETIMPORT                        R2 K14 [Color3.fromRGB]
-       22 LOADN                            R3 0
-       23 LOADN                            R4 0
-       24 LOADN                            R5 0
-       25 CALL                             R2 3 1
-       26 SETTABLEKS                       R2 R1 K15 ["BackgroundColor3"]
-       28 LOADK                            R2 K10 [0.5]
-       29 SETTABLEKS                       R2 R1 K16 ["BackgroundTransparency"]
-       31 GETTABLEKS                       R2 R0 K17 ["_screenGui"]
-       33 SETTABLEKS                       R2 R1 K18 ["Parent"]
-       35 GETIMPORT                        R2 K2 [Instance.new]
-       37 LOADK                            R3 K19 ["UIAspectRatioConstraint"]
-       38 CALL                             R2 1 1
-       39 LOADN                            R3 1
-       40 SETTABLEKS                       R3 R2 K20 ["AspectRatio"]
-       42 SETTABLEKS                       R1 R2 K18 ["Parent"]
-       44 GETIMPORT                        R3 K2 [Instance.new]
-       46 LOADK                            R4 K21 ["UICorner"]
-       47 CALL                             R3 1 1
-       48 GETIMPORT                        R4 K23 [UDim.new]
-       50 LOADN                            R5 1
-       51 LOADN                            R6 0
-       52 CALL                             R4 2 1
-       53 SETTABLEKS                       R4 R3 K24 ["CornerRadius"]
-       55 SETTABLEKS                       R1 R3 K18 ["Parent"]
-       57 GETIMPORT                        R4 K2 [Instance.new]
-       59 LOADK                            R5 K25 ["UIStroke"]
-       60 CALL                             R4 1 1
-       61 LOADK                            R5 K10 [0.5]
-       62 SETTABLEKS                       R5 R4 K26 ["Transparency"]
-       64 SETTABLEKS                       R1 R4 K18 ["Parent"]
-       66 RETURN                           R1 1
+        4 GETIMPORT                        R2 K6 [UDim2.fromScale]
+        6 LOADK                            R3 K7 [0.05]
+        7 LOADK                            R4 K7 [0.05]
+        8 CALL                             R2 2 1
+        9 SETTABLEKS                       R2 R1 K8 ["Size"]
+       11 GETIMPORT                        R2 K10 [Vector2.new]
+       13 LOADK                            R3 K11 [0.5]
+       14 LOADK                            R4 K11 [0.5]
+       15 CALL                             R2 2 1
+       16 SETTABLEKS                       R2 R1 K12 ["AnchorPoint"]
+       18 GETIMPORT                        R2 K15 [Color3.fromRGB]
+       20 LOADN                            R3 0
+       21 LOADN                            R4 0
+       22 LOADN                            R5 0
+       23 CALL                             R2 3 1
+       24 SETTABLEKS                       R2 R1 K16 ["BackgroundColor3"]
+       26 LOADK                            R2 K11 [0.5]
+       27 SETTABLEKS                       R2 R1 K17 ["BackgroundTransparency"]
+       29 GETTABLEKS                       R2 R0 K18 ["_screenGui"]
+       31 SETTABLEKS                       R2 R1 K19 ["Parent"]
+       33 GETIMPORT                        R2 K2 [Instance.new]
+       35 LOADK                            R3 K20 ["UIAspectRatioConstraint"]
+       36 CALL                             R2 1 1
+       37 LOADN                            R3 1
+       38 SETTABLEKS                       R3 R2 K21 ["AspectRatio"]
+       40 SETTABLEKS                       R1 R2 K19 ["Parent"]
+       42 GETIMPORT                        R3 K2 [Instance.new]
+       44 LOADK                            R4 K22 ["UICorner"]
+       45 CALL                             R3 1 1
+       46 GETIMPORT                        R4 K24 [UDim.new]
+       48 LOADN                            R5 1
+       49 LOADN                            R6 0
+       50 CALL                             R4 2 1
+       51 SETTABLEKS                       R4 R3 K25 ["CornerRadius"]
+       53 SETTABLEKS                       R1 R3 K19 ["Parent"]
+       55 GETIMPORT                        R4 K2 [Instance.new]
+       57 LOADK                            R5 K26 ["UIStroke"]
+       58 CALL                             R4 1 1
+       59 LOADK                            R5 K11 [0.5]
+       60 SETTABLEKS                       R5 R4 K27 ["Transparency"]
+       62 SETTABLEKS                       R1 R4 K19 ["Parent"]
+       64 RETURN                           R1 1
 
 PROTO_9:
         0 GETIMPORT                        R1 K2 [Instance.new]
@@ -337,42 +339,40 @@ PROTO_9:
         3 CALL                             R1 1 1
         4 GETTABLEKS                       R2 R0 K4 ["_screenGui"]
         6 SETTABLEKS                       R2 R1 K5 ["Parent"]
-        8 GETIMPORT                        R2 K7 [UDim2.new]
-       10 LOADK                            R3 K8 [0.01]
-       11 LOADN                            R4 0
-       12 LOADK                            R5 K8 [0.01]
-       13 LOADN                            R6 0
-       14 CALL                             R2 4 1
-       15 SETTABLEKS                       R2 R1 K9 ["Size"]
-       17 GETIMPORT                        R2 K11 [Vector2.new]
-       19 LOADK                            R3 K12 [0.5]
-       20 LOADK                            R4 K12 [0.5]
-       21 CALL                             R2 2 1
-       22 SETTABLEKS                       R2 R1 K13 ["AnchorPoint"]
-       24 GETIMPORT                        R2 K16 [Color3.fromRGB]
-       26 LOADN                            R3 0
-       27 LOADN                            R4 0
-       28 LOADN                            R5 0
-       29 CALL                             R2 3 1
-       30 SETTABLEKS                       R2 R1 K17 ["BackgroundColor3"]
-       32 LOADK                            R2 K12 [0.5]
-       33 SETTABLEKS                       R2 R1 K18 ["BackgroundTransparency"]
-       35 GETIMPORT                        R2 K2 [Instance.new]
-       37 LOADK                            R3 K19 ["UIAspectRatioConstraint"]
-       38 CALL                             R2 1 1
-       39 LOADN                            R3 1
-       40 SETTABLEKS                       R3 R2 K20 ["AspectRatio"]
-       42 SETTABLEKS                       R1 R2 K5 ["Parent"]
-       44 GETIMPORT                        R3 K2 [Instance.new]
-       46 LOADK                            R4 K21 ["UICorner"]
-       47 CALL                             R3 1 1
-       48 GETIMPORT                        R4 K23 [UDim.new]
-       50 LOADN                            R5 1
-       51 LOADN                            R6 0
-       52 CALL                             R4 2 1
-       53 SETTABLEKS                       R4 R3 K24 ["CornerRadius"]
-       55 SETTABLEKS                       R1 R3 K5 ["Parent"]
-       57 RETURN                           R1 1
+        8 GETIMPORT                        R2 K8 [UDim2.fromScale]
+       10 LOADK                            R3 K9 [0.01]
+       11 LOADK                            R4 K9 [0.01]
+       12 CALL                             R2 2 1
+       13 SETTABLEKS                       R2 R1 K10 ["Size"]
+       15 GETIMPORT                        R2 K12 [Vector2.new]
+       17 LOADK                            R3 K13 [0.5]
+       18 LOADK                            R4 K13 [0.5]
+       19 CALL                             R2 2 1
+       20 SETTABLEKS                       R2 R1 K14 ["AnchorPoint"]
+       22 GETIMPORT                        R2 K17 [Color3.fromRGB]
+       24 LOADN                            R3 0
+       25 LOADN                            R4 0
+       26 LOADN                            R5 0
+       27 CALL                             R2 3 1
+       28 SETTABLEKS                       R2 R1 K18 ["BackgroundColor3"]
+       30 LOADK                            R2 K13 [0.5]
+       31 SETTABLEKS                       R2 R1 K19 ["BackgroundTransparency"]
+       33 GETIMPORT                        R2 K2 [Instance.new]
+       35 LOADK                            R3 K20 ["UIAspectRatioConstraint"]
+       36 CALL                             R2 1 1
+       37 LOADN                            R3 1
+       38 SETTABLEKS                       R3 R2 K21 ["AspectRatio"]
+       40 SETTABLEKS                       R1 R2 K5 ["Parent"]
+       42 GETIMPORT                        R3 K2 [Instance.new]
+       44 LOADK                            R4 K22 ["UICorner"]
+       45 CALL                             R3 1 1
+       46 GETIMPORT                        R4 K24 [UDim.new]
+       48 LOADN                            R5 1
+       49 LOADN                            R6 0
+       50 CALL                             R4 2 1
+       51 SETTABLEKS                       R4 R3 K25 ["CornerRadius"]
+       53 SETTABLEKS                       R1 R3 K5 ["Parent"]
+       55 RETURN                           R1 1
 
 PROTO_10:
         0 GETIMPORT                        R1 K2 [Instance.new]
@@ -394,14 +394,12 @@ PROTO_10:
        23 RETURN                           R1 1
 
 PROTO_11:
-        0 GETIMPORT                        R3 K2 [UDim2.new]
-        2 LOADN                            R4 0
-        3 GETTABLEKS                       R5 R2 K3 ["x"]
-        5 LOADN                            R6 0
-        6 GETTABLEKS                       R7 R2 K4 ["y"]
-        8 CALL                             R3 4 1
-        9 SETTABLEKS                       R3 R1 K5 ["Position"]
-       11 RETURN                           R0 0
+        0 GETIMPORT                        R3 K2 [UDim2.fromOffset]
+        2 GETTABLEKS                       R4 R2 K3 ["x"]
+        4 GETTABLEKS                       R5 R2 K4 ["y"]
+        6 CALL                             R3 2 1
+        7 SETTABLEKS                       R3 R1 K5 ["Position"]
+        9 RETURN                           R0 0
 
 PROTO_12:
         0 JUMPIFNOT                        R2 ; [+9]
@@ -435,39 +433,35 @@ PROTO_13:
        22 GETTABLEKS                       R6 R2 K1 ["Position"]
        24 GETTABLEKS                       R6 R6 K4 ["Y"]
        26 GETTABLEKS                       R6 R6 K3 ["Offset"]
-       28 GETIMPORT                        R7 K7 [UDim2.new]
-       30 LOADN                            R8 0
-       31 SUB                              R12 R5 R3
-       32 POWK                             R11 R12 K8 [2]
-       33 SUB                              R13 R6 R4
-       34 POWK                             R12 R13 K8 [2]
-       35 ADD                              R10 R11 R12
-       36 FASTCALL1                        MATH_SQRT R10 ; [+2]
-       37 GETIMPORT                        R9 K11 [math.sqrt]
-       39 CALL                             R9 1 1
-       40 LOADN                            R10 0
-       41 LOADK                            R11 K12 [0.5]
-       42 CALL                             R7 4 1
-       43 SETTABLEKS                       R7 R1 K13 ["Size"]
-       45 GETIMPORT                        R7 K7 [UDim2.new]
-       47 LOADN                            R8 0
-       48 ADD                              R10 R3 R5
-       49 DIVK                             R9 R10 K8 [2]
-       50 LOADN                            R10 0
-       51 ADD                              R12 R4 R6
-       52 DIVK                             R11 R12 K8 [2]
-       53 CALL                             R7 4 1
-       54 SETTABLEKS                       R7 R1 K1 ["Position"]
-       56 SUB                              R9 R6 R4
-       57 SUB                              R10 R5 R3
-       58 FASTCALL2                        MATH_ATAN2 R9 R10 ; [+3]
-       60 GETIMPORT                        R8 K15 [math.atan2]
-       62 CALL                             R8 2 1
-       63 FASTCALL1                        MATH_DEG R8 ; [+2]
-       64 GETIMPORT                        R7 K17 [math.deg]
-       66 CALL                             R7 1 1
-       67 SETTABLEKS                       R7 R1 K18 ["Rotation"]
-       69 RETURN                           R0 0
+       28 GETIMPORT                        R7 K7 [UDim2.fromOffset]
+       30 SUB                              R11 R5 R3
+       31 POWK                             R10 R11 K8 [2]
+       32 SUB                              R12 R6 R4
+       33 POWK                             R11 R12 K8 [2]
+       34 ADD                              R9 R10 R11
+       35 FASTCALL1                        MATH_SQRT R9 ; [+2]
+       36 GETIMPORT                        R8 K11 [math.sqrt]
+       38 CALL                             R8 1 1
+       39 LOADK                            R9 K12 [0.5]
+       40 CALL                             R7 2 1
+       41 SETTABLEKS                       R7 R1 K13 ["Size"]
+       43 GETIMPORT                        R7 K7 [UDim2.fromOffset]
+       45 ADD                              R9 R3 R5
+       46 DIVK                             R8 R9 K8 [2]
+       47 ADD                              R10 R4 R6
+       48 DIVK                             R9 R10 K8 [2]
+       49 CALL                             R7 2 1
+       50 SETTABLEKS                       R7 R1 K1 ["Position"]
+       52 SUB                              R9 R6 R4
+       53 SUB                              R10 R5 R3
+       54 FASTCALL2                        MATH_ATAN2 R9 R10 ; [+3]
+       56 GETIMPORT                        R8 K15 [math.atan2]
+       58 CALL                             R8 2 1
+       59 FASTCALL1                        MATH_DEG R8 ; [+2]
+       60 GETIMPORT                        R7 K17 [math.deg]
+       62 CALL                             R7 1 1
+       63 SETTABLEKS                       R7 R1 K18 ["Rotation"]
+       65 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

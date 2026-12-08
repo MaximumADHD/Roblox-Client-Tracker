@@ -136,81 +136,77 @@ PROTO_4:
       118 SETTABLEKS                       R4 R18 K58 ["max"]
       120 GETTABLEKS                       R19 R0 K63 ["onMinDurationChange"]
       122 SETTABLEKS                       R19 R18 K60 ["onDurationChange"]
-      124 GETIMPORT                        R19 K40 [UDim2.new]
-      126 LOADN                            R20 0
-      127 GETUPVAL                         R21 2
-      128 GETTABLEKS                       R21 R21 K52 ["X"]
-      130 LOADN                            R22 0
-      131 GETUPVAL                         R23 2
-      132 GETTABLEKS                       R23 R23 K18 ["Y"]
-      134 CALL                             R19 4 1
-      135 SETTABLEKS                       R19 R18 K61 ["size"]
-      137 CALL                             R16 2 1
-      138 SETTABLEKS                       R16 R15 K41 ["MinTextBox"]
-      140 GETUPVAL                         R16 0
-      141 GETTABLEKS                       R16 R16 K10 ["createElement"]
-      143 LOADK                            R17 K64 ["TextLabel"]
-      144 DUPTABLE                         R18 K68 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 2, ["Size"], ["Text"], ["TextColor3"]}]
-      145 GETIMPORT                        R19 K40 [UDim2.new]
-      147 LOADN                            R20 0
-      148 LOADN                            R21 20
-      149 LOADN                            R22 1
-      150 LOADN                            R23 0
-      151 CALL                             R19 4 1
-      152 SETTABLEKS                       R19 R18 K15 ["Size"]
-      154 SETTABLEKS                       R7 R18 K66 ["Text"]
-      156 GETTABLEKS                       R19 R5 K69 ["textColor"]
-      158 SETTABLEKS                       R19 R18 K67 ["TextColor3"]
-      160 CALL                             R16 2 1
-      161 SETTABLEKS                       R16 R15 K42 ["ToLabel"]
-      163 GETUPVAL                         R16 0
-      164 GETTABLEKS                       R16 R16 K10 ["createElement"]
-      166 GETUPVAL                         R17 3
-      167 DUPTABLE                         R18 K71 [{["currentValue"], ["defaultValue"], ["layoutOrder"] = 3, ["max"], ["min"], ["onDurationChange"], ["size"]}]
-      168 SETTABLEKS                       R4 R18 K54 ["currentValue"]
-      170 GETUPVAL                         R19 4
-      171 SETTABLEKS                       R19 R18 K55 ["defaultValue"]
-      173 GETUPVAL                         R19 4
-      174 SETTABLEKS                       R19 R18 K58 ["max"]
-      176 SETTABLEKS                       R3 R18 K59 ["min"]
-      178 GETTABLEKS                       R19 R0 K72 ["onMaxDurationChange"]
-      180 SETTABLEKS                       R19 R18 K60 ["onDurationChange"]
-      182 GETIMPORT                        R19 K40 [UDim2.new]
-      184 LOADN                            R20 0
+      124 GETIMPORT                        R19 K65 [UDim2.fromOffset]
+      126 GETUPVAL                         R20 2
+      127 GETTABLEKS                       R20 R20 K52 ["X"]
+      129 GETUPVAL                         R21 2
+      130 GETTABLEKS                       R21 R21 K18 ["Y"]
+      132 CALL                             R19 2 1
+      133 SETTABLEKS                       R19 R18 K61 ["size"]
+      135 CALL                             R16 2 1
+      136 SETTABLEKS                       R16 R15 K41 ["MinTextBox"]
+      138 GETUPVAL                         R16 0
+      139 GETTABLEKS                       R16 R16 K10 ["createElement"]
+      141 LOADK                            R17 K66 ["TextLabel"]
+      142 DUPTABLE                         R18 K70 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 2, ["Size"], ["Text"], ["TextColor3"]}]
+      143 GETIMPORT                        R19 K40 [UDim2.new]
+      145 LOADN                            R20 0
+      146 LOADN                            R21 20
+      147 LOADN                            R22 1
+      148 LOADN                            R23 0
+      149 CALL                             R19 4 1
+      150 SETTABLEKS                       R19 R18 K15 ["Size"]
+      152 SETTABLEKS                       R7 R18 K68 ["Text"]
+      154 GETTABLEKS                       R19 R5 K71 ["textColor"]
+      156 SETTABLEKS                       R19 R18 K69 ["TextColor3"]
+      158 CALL                             R16 2 1
+      159 SETTABLEKS                       R16 R15 K42 ["ToLabel"]
+      161 GETUPVAL                         R16 0
+      162 GETTABLEKS                       R16 R16 K10 ["createElement"]
+      164 GETUPVAL                         R17 3
+      165 DUPTABLE                         R18 K73 [{["currentValue"], ["defaultValue"], ["layoutOrder"] = 3, ["max"], ["min"], ["onDurationChange"], ["size"]}]
+      166 SETTABLEKS                       R4 R18 K54 ["currentValue"]
+      168 GETUPVAL                         R19 4
+      169 SETTABLEKS                       R19 R18 K55 ["defaultValue"]
+      171 GETUPVAL                         R19 4
+      172 SETTABLEKS                       R19 R18 K58 ["max"]
+      174 SETTABLEKS                       R3 R18 K59 ["min"]
+      176 GETTABLEKS                       R19 R0 K74 ["onMaxDurationChange"]
+      178 SETTABLEKS                       R19 R18 K60 ["onDurationChange"]
+      180 GETIMPORT                        R19 K65 [UDim2.fromOffset]
+      182 GETUPVAL                         R20 2
+      183 GETTABLEKS                       R20 R20 K52 ["X"]
       185 GETUPVAL                         R21 2
-      186 GETTABLEKS                       R21 R21 K52 ["X"]
-      188 LOADN                            R22 0
-      189 GETUPVAL                         R23 2
-      190 GETTABLEKS                       R23 R23 K18 ["Y"]
-      192 CALL                             R19 4 1
-      193 SETTABLEKS                       R19 R18 K61 ["size"]
-      195 CALL                             R16 2 1
-      196 SETTABLEKS                       R16 R15 K43 ["MaxTextBox"]
-      198 CALL                             R12 3 1
-      199 SETTABLEKS                       R12 R11 K24 ["AudioDuration"]
-      201 GETUPVAL                         R12 0
-      202 GETTABLEKS                       R12 R12 K10 ["createElement"]
-      204 GETUPVAL                         R13 5
-      205 DUPTABLE                         R14 K79 [{["LayoutOrder"] = 2, ["LowerRangeValue"], ["UpperRangeValue"], ["Min"], ["Max"], ["OnValuesChanged"], ["Size"], ["SnapIncrement"] = 1}]
-      206 SETTABLEKS                       R3 R14 K73 ["LowerRangeValue"]
-      208 SETTABLEKS                       R4 R14 K74 ["UpperRangeValue"]
-      210 GETUPVAL                         R15 6
-      211 SETTABLEKS                       R15 R14 K75 ["Min"]
-      213 GETUPVAL                         R15 4
-      214 SETTABLEKS                       R15 R14 K76 ["Max"]
-      216 GETTABLEKS                       R15 R0 K80 ["onSliderChange"]
-      218 SETTABLEKS                       R15 R14 K77 ["OnValuesChanged"]
-      220 GETIMPORT                        R15 K40 [UDim2.new]
-      222 LOADN                            R16 1
-      223 LOADN                            R17 0
-      224 LOADN                            R18 0
-      225 LOADN                            R19 20
-      226 CALL                             R15 4 1
-      227 SETTABLEKS                       R15 R14 K15 ["Size"]
-      229 CALL                             R12 2 1
-      230 SETTABLEKS                       R12 R11 K25 ["RangeSlider"]
-      232 CALL                             R8 3 -1
-      233 RETURN                           R8 -1
+      186 GETTABLEKS                       R21 R21 K18 ["Y"]
+      188 CALL                             R19 2 1
+      189 SETTABLEKS                       R19 R18 K61 ["size"]
+      191 CALL                             R16 2 1
+      192 SETTABLEKS                       R16 R15 K43 ["MaxTextBox"]
+      194 CALL                             R12 3 1
+      195 SETTABLEKS                       R12 R11 K24 ["AudioDuration"]
+      197 GETUPVAL                         R12 0
+      198 GETTABLEKS                       R12 R12 K10 ["createElement"]
+      200 GETUPVAL                         R13 5
+      201 DUPTABLE                         R14 K81 [{["LayoutOrder"] = 2, ["LowerRangeValue"], ["UpperRangeValue"], ["Min"], ["Max"], ["OnValuesChanged"], ["Size"], ["SnapIncrement"] = 1}]
+      202 SETTABLEKS                       R3 R14 K75 ["LowerRangeValue"]
+      204 SETTABLEKS                       R4 R14 K76 ["UpperRangeValue"]
+      206 GETUPVAL                         R15 6
+      207 SETTABLEKS                       R15 R14 K77 ["Min"]
+      209 GETUPVAL                         R15 4
+      210 SETTABLEKS                       R15 R14 K78 ["Max"]
+      212 GETTABLEKS                       R15 R0 K82 ["onSliderChange"]
+      214 SETTABLEKS                       R15 R14 K79 ["OnValuesChanged"]
+      216 GETIMPORT                        R15 K40 [UDim2.new]
+      218 LOADN                            R16 1
+      219 LOADN                            R17 0
+      220 LOADN                            R18 0
+      221 LOADN                            R19 20
+      222 CALL                             R15 4 1
+      223 SETTABLEKS                       R15 R14 K15 ["Size"]
+      225 CALL                             R12 2 1
+      226 SETTABLEKS                       R12 R11 K25 ["RangeSlider"]
+      228 CALL                             R8 3 -1
+      229 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -157,69 +157,67 @@ PROTO_6:
        80 SETTABLEKS                       R20 R19 K43 ["AnchorPoint"]
        82 GETTABLEKS                       R20 R0 K53 ["uploadImageAssetIds"]
        84 SETTABLEKS                       R20 R19 K44 ["OnClick"]
-       86 GETIMPORT                        R20 K39 [UDim2.new]
+       86 GETIMPORT                        R20 K55 [UDim2.fromScale]
        88 LOADK                            R21 K52 [0.5]
-       89 LOADN                            R22 0
-       90 LOADK                            R23 K52 [0.5]
-       91 LOADN                            R24 0
-       92 CALL                             R20 4 1
-       93 SETTABLEKS                       R20 R19 K45 ["Position"]
-       95 GETIMPORT                        R20 K39 [UDim2.new]
-       97 LOADN                            R21 1
-       98 LOADN                            R22 0
-       99 LOADN                            R23 0
-      100 GETTABLEKS                       R24 R2 K54 ["ButtonHeight"]
-      102 CALL                             R20 4 1
-      103 SETTABLEKS                       R20 R19 K35 ["Size"]
-      105 LOADK                            R22 K26 ["ImageLocalizationSection"]
-      106 LOADK                            R23 K55 ["UploadButton"]
-      107 NAMECALL                         R20 R3 K28 ["getText"]
-      109 CALL                             R20 3 1
-      110 SETTABLEKS                       R20 R19 K48 ["Text"]
-      112 NEWTABLE                         R20 0 1
-      114 GETUPVAL                         R21 0
-      115 GETTABLEKS                       R21 R21 K8 ["createElement"]
-      117 GETUPVAL                         R22 4
-      118 DUPTABLE                         R23 K58 [{["Cursor"] = "PointingHand"}]
-      119 CALL                             R21 2 -1
-      120 SETLIST                          R20 R21 -1 [1]
-      122 CALL                             R17 3 1
-      123 SETTABLEKS                       R17 R16 K41 ["Button"]
-      125 CALL                             R13 3 1
-      126 SETTABLEKS                       R13 R12 K30 ["ButtonContainer"]
-      128 CALL                             R9 3 1
-      129 SETTABLEKS                       R9 R8 K21 ["Upload"]
-      131 CALL                             R5 3 1
-      132 GETUPVAL                         R6 0
-      133 GETTABLEKS                       R6 R6 K8 ["createElement"]
-      135 GETUPVAL                         R7 1
-      136 DUPTABLE                         R8 K60 [{"LayoutOrder", "AutomaticSize", "Padding", "Spacing"}]
-      137 SETTABLEKS                       R4 R8 K7 ["LayoutOrder"]
-      139 GETIMPORT                        R9 K15 [Enum.AutomaticSize.XY]
-      141 SETTABLEKS                       R9 R8 K10 ["AutomaticSize"]
-      143 DUPTABLE                         R9 K61 [{"Top"}]
-      144 GETTABLEKS                       R10 R2 K19 ["PaddingTop"]
-      146 SETTABLEKS                       R10 R9 K16 ["Top"]
-      148 SETTABLEKS                       R9 R8 K11 ["Padding"]
-      150 GETTABLEKS                       R9 R2 K59 ["Spacing"]
-      152 SETTABLEKS                       R9 R8 K59 ["Spacing"]
-      154 DUPTABLE                         R9 K64 [{"SectionLabel", "Content"}]
-      155 GETUPVAL                         R10 0
-      156 GETTABLEKS                       R10 R10 K8 ["createElement"]
-      158 GETUPVAL                         R11 5
-      159 DUPTABLE                         R12 K66 [{["AutomaticSize"], ["LayoutOrder"] = 1, ["Style"] = "Label", ["Text"]}]
-      160 GETIMPORT                        R13 K15 [Enum.AutomaticSize.XY]
-      162 SETTABLEKS                       R13 R12 K10 ["AutomaticSize"]
-      164 LOADK                            R15 K26 ["ImageLocalizationSection"]
-      165 LOADK                            R16 K62 ["SectionLabel"]
-      166 NAMECALL                         R13 R3 K28 ["getText"]
-      168 CALL                             R13 3 1
-      169 SETTABLEKS                       R13 R12 K48 ["Text"]
-      171 CALL                             R10 2 1
-      172 SETTABLEKS                       R10 R9 K62 ["SectionLabel"]
-      174 SETTABLEKS                       R5 R9 K63 ["Content"]
-      176 CALL                             R6 3 -1
-      177 RETURN                           R6 -1
+       89 LOADK                            R22 K52 [0.5]
+       90 CALL                             R20 2 1
+       91 SETTABLEKS                       R20 R19 K45 ["Position"]
+       93 GETIMPORT                        R20 K39 [UDim2.new]
+       95 LOADN                            R21 1
+       96 LOADN                            R22 0
+       97 LOADN                            R23 0
+       98 GETTABLEKS                       R24 R2 K56 ["ButtonHeight"]
+      100 CALL                             R20 4 1
+      101 SETTABLEKS                       R20 R19 K35 ["Size"]
+      103 LOADK                            R22 K26 ["ImageLocalizationSection"]
+      104 LOADK                            R23 K57 ["UploadButton"]
+      105 NAMECALL                         R20 R3 K28 ["getText"]
+      107 CALL                             R20 3 1
+      108 SETTABLEKS                       R20 R19 K48 ["Text"]
+      110 NEWTABLE                         R20 0 1
+      112 GETUPVAL                         R21 0
+      113 GETTABLEKS                       R21 R21 K8 ["createElement"]
+      115 GETUPVAL                         R22 4
+      116 DUPTABLE                         R23 K60 [{["Cursor"] = "PointingHand"}]
+      117 CALL                             R21 2 -1
+      118 SETLIST                          R20 R21 -1 [1]
+      120 CALL                             R17 3 1
+      121 SETTABLEKS                       R17 R16 K41 ["Button"]
+      123 CALL                             R13 3 1
+      124 SETTABLEKS                       R13 R12 K30 ["ButtonContainer"]
+      126 CALL                             R9 3 1
+      127 SETTABLEKS                       R9 R8 K21 ["Upload"]
+      129 CALL                             R5 3 1
+      130 GETUPVAL                         R6 0
+      131 GETTABLEKS                       R6 R6 K8 ["createElement"]
+      133 GETUPVAL                         R7 1
+      134 DUPTABLE                         R8 K62 [{"LayoutOrder", "AutomaticSize", "Padding", "Spacing"}]
+      135 SETTABLEKS                       R4 R8 K7 ["LayoutOrder"]
+      137 GETIMPORT                        R9 K15 [Enum.AutomaticSize.XY]
+      139 SETTABLEKS                       R9 R8 K10 ["AutomaticSize"]
+      141 DUPTABLE                         R9 K63 [{"Top"}]
+      142 GETTABLEKS                       R10 R2 K19 ["PaddingTop"]
+      144 SETTABLEKS                       R10 R9 K16 ["Top"]
+      146 SETTABLEKS                       R9 R8 K11 ["Padding"]
+      148 GETTABLEKS                       R9 R2 K61 ["Spacing"]
+      150 SETTABLEKS                       R9 R8 K61 ["Spacing"]
+      152 DUPTABLE                         R9 K66 [{"SectionLabel", "Content"}]
+      153 GETUPVAL                         R10 0
+      154 GETTABLEKS                       R10 R10 K8 ["createElement"]
+      156 GETUPVAL                         R11 5
+      157 DUPTABLE                         R12 K68 [{["AutomaticSize"], ["LayoutOrder"] = 1, ["Style"] = "Label", ["Text"]}]
+      158 GETIMPORT                        R13 K15 [Enum.AutomaticSize.XY]
+      160 SETTABLEKS                       R13 R12 K10 ["AutomaticSize"]
+      162 LOADK                            R15 K26 ["ImageLocalizationSection"]
+      163 LOADK                            R16 K64 ["SectionLabel"]
+      164 NAMECALL                         R13 R3 K28 ["getText"]
+      166 CALL                             R13 3 1
+      167 SETTABLEKS                       R13 R12 K48 ["Text"]
+      169 CALL                             R10 2 1
+      170 SETTABLEKS                       R10 R9 K64 ["SectionLabel"]
+      172 SETTABLEKS                       R5 R9 K65 ["Content"]
+      174 CALL                             R6 3 -1
+      175 RETURN                           R6 -1
 
 PROTO_7:
         0 DUPTABLE                         R2 K1 [{"IsBusy"}]

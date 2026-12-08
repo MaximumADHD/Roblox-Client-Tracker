@@ -42,98 +42,96 @@ PROTO_1:
        36 GETTABLEKS                       R5 R5 K6 ["createElement"]
        38 GETUPVAL                         R6 3
        39 DUPTABLE                         R7 K13 [{["tag"] = "row align-y-top gap-medium padding-bottom-xlarge", ["Size"], ["AutomaticSize"], ["LayoutOrder"], ["GroupTransparency"]}]
-       40 GETIMPORT                        R8 K16 [UDim2.new]
+       40 GETIMPORT                        R8 K16 [UDim2.fromScale]
        42 LOADN                            R9 1
        43 LOADN                            R10 0
-       44 LOADN                            R11 0
-       45 LOADN                            R12 0
-       46 CALL                             R8 4 1
-       47 SETTABLEKS                       R8 R7 K9 ["Size"]
-       49 GETIMPORT                        R8 K19 [Enum.AutomaticSize.Y]
-       51 SETTABLEKS                       R8 R7 K10 ["AutomaticSize"]
-       53 GETTABLEKS                       R8 R0 K11 ["LayoutOrder"]
-       55 SETTABLEKS                       R8 R7 K11 ["LayoutOrder"]
-       57 JUMPIFNOT                        R2 ; [+2]
-       58 LOADK                            R8 K20 [0.5]
-       59 JUMP                             ; [+1]
-       60 LOADN                            R8 0
-       61 SETTABLEKS                       R8 R7 K12 ["GroupTransparency"]
-       63 DUPTABLE                         R8 K24 [{"Thumbnail", "Details", "CheckboxContainer"}]
-       64 GETUPVAL                         R9 2
-       65 GETTABLEKS                       R9 R9 K6 ["createElement"]
-       67 GETUPVAL                         R10 3
-       68 DUPTABLE                         R11 K27 [{["tag"] = "stroke-default radius-medium", ["Size"], ["LayoutOrder"] = 1}]
-       69 GETIMPORT                        R12 K29 [UDim2.fromOffset]
-       71 LOADN                            R13 40
-       72 LOADN                            R14 40
-       73 CALL                             R12 2 1
-       74 SETTABLEKS                       R12 R11 K9 ["Size"]
-       76 DUPTABLE                         R12 K31 [{"ColorSwatch"}]
-       77 GETTABLEKS                       R13 R0 K32 ["color"]
-       79 JUMPIFNOT                        R13 ; [+33]
-       80 GETUPVAL                         R13 2
-       81 GETTABLEKS                       R13 R13 K6 ["createElement"]
-       83 LOADK                            R14 K33 ["Frame"]
-       84 DUPTABLE                         R15 K37 [{["Size"], ["BackgroundColor3"], ["BorderSizePixel"] = 0}]
-       85 GETIMPORT                        R16 K39 [UDim2.fromScale]
-       87 LOADN                            R17 1
-       88 LOADN                            R18 1
-       89 CALL                             R16 2 1
-       90 SETTABLEKS                       R16 R15 K9 ["Size"]
-       92 GETTABLEKS                       R16 R0 K32 ["color"]
-       94 SETTABLEKS                       R16 R15 K34 ["BackgroundColor3"]
-       96 DUPTABLE                         R16 K41 [{"UICorner"}]
-       97 GETUPVAL                         R17 2
-       98 GETTABLEKS                       R17 R17 K6 ["createElement"]
-      100 LOADK                            R18 K40 ["UICorner"]
-      101 DUPTABLE                         R19 K43 [{"CornerRadius"}]
-      102 GETIMPORT                        R20 K45 [UDim.new]
-      104 LOADN                            R21 0
-      105 LOADN                            R22 4
-      106 CALL                             R20 2 1
-      107 SETTABLEKS                       R20 R19 K42 ["CornerRadius"]
-      109 CALL                             R17 2 1
-      110 SETTABLEKS                       R17 R16 K40 ["UICorner"]
-      112 CALL                             R13 3 1
-      113 SETTABLEKS                       R13 R12 K30 ["ColorSwatch"]
-      115 CALL                             R9 3 1
-      116 SETTABLEKS                       R9 R8 K21 ["Thumbnail"]
-      118 GETUPVAL                         R9 2
-      119 GETTABLEKS                       R9 R9 K6 ["createElement"]
-      121 GETUPVAL                         R10 3
-      122 DUPTABLE                         R11 K48 [{["tag"] = "col grow auto-y", ["LayoutOrder"] = 2}]
-      123 DUPTABLE                         R12 K50 [{"Label"}]
-      124 GETUPVAL                         R13 2
-      125 GETTABLEKS                       R13 R13 K6 ["createElement"]
-      127 GETUPVAL                         R14 4
-      128 DUPTABLE                         R15 K53 [{["Text"], ["tag"] = "auto-xy text-label-medium content-emphasis", ["LayoutOrder"] = 1}]
-      129 LOADK                            R18 K54 ["LookComposerDialog"]
-      130 LOADK                            R19 K55 ["SkinColor"]
-      131 NAMECALL                         R16 R1 K56 ["getText"]
-      133 CALL                             R16 3 1
-      134 SETTABLEKS                       R16 R15 K51 ["Text"]
-      136 CALL                             R13 2 1
-      137 SETTABLEKS                       R13 R12 K49 ["Label"]
-      139 CALL                             R9 3 1
-      140 SETTABLEKS                       R9 R8 K22 ["Details"]
-      142 GETUPVAL                         R9 2
-      143 GETTABLEKS                       R9 R9 K6 ["createElement"]
-      145 GETUPVAL                         R10 3
-      146 DUPTABLE                         R11 K59 [{["tag"] = "auto-xy padding-left-medium", ["LayoutOrder"] = 3}]
-      147 DUPTABLE                         R12 K61 [{"Checkbox"}]
-      148 GETUPVAL                         R13 2
-      149 GETTABLEKS                       R13 R13 K6 ["createElement"]
-      151 GETUPVAL                         R14 5
-      152 DUPTABLE                         R15 K69 [{["isChecked"], ["isDisabled"], ["label"] = "", ["onActivated"], ["size"] = "Small"}]
-      153 SETTABLEKS                       R3 R15 K62 ["isChecked"]
-      155 SETTABLEKS                       R2 R15 K63 ["isDisabled"]
-      157 SETTABLEKS                       R4 R15 K66 ["onActivated"]
-      159 CALL                             R13 2 1
-      160 SETTABLEKS                       R13 R12 K60 ["Checkbox"]
-      162 CALL                             R9 3 1
-      163 SETTABLEKS                       R9 R8 K23 ["CheckboxContainer"]
-      165 CALL                             R5 3 -1
-      166 RETURN                           R5 -1
+       44 CALL                             R8 2 1
+       45 SETTABLEKS                       R8 R7 K9 ["Size"]
+       47 GETIMPORT                        R8 K19 [Enum.AutomaticSize.Y]
+       49 SETTABLEKS                       R8 R7 K10 ["AutomaticSize"]
+       51 GETTABLEKS                       R8 R0 K11 ["LayoutOrder"]
+       53 SETTABLEKS                       R8 R7 K11 ["LayoutOrder"]
+       55 JUMPIFNOT                        R2 ; [+2]
+       56 LOADK                            R8 K20 [0.5]
+       57 JUMP                             ; [+1]
+       58 LOADN                            R8 0
+       59 SETTABLEKS                       R8 R7 K12 ["GroupTransparency"]
+       61 DUPTABLE                         R8 K24 [{"Thumbnail", "Details", "CheckboxContainer"}]
+       62 GETUPVAL                         R9 2
+       63 GETTABLEKS                       R9 R9 K6 ["createElement"]
+       65 GETUPVAL                         R10 3
+       66 DUPTABLE                         R11 K27 [{["tag"] = "stroke-default radius-medium", ["Size"], ["LayoutOrder"] = 1}]
+       67 GETIMPORT                        R12 K29 [UDim2.fromOffset]
+       69 LOADN                            R13 40
+       70 LOADN                            R14 40
+       71 CALL                             R12 2 1
+       72 SETTABLEKS                       R12 R11 K9 ["Size"]
+       74 DUPTABLE                         R12 K31 [{"ColorSwatch"}]
+       75 GETTABLEKS                       R13 R0 K32 ["color"]
+       77 JUMPIFNOT                        R13 ; [+33]
+       78 GETUPVAL                         R13 2
+       79 GETTABLEKS                       R13 R13 K6 ["createElement"]
+       81 LOADK                            R14 K33 ["Frame"]
+       82 DUPTABLE                         R15 K37 [{["Size"], ["BackgroundColor3"], ["BorderSizePixel"] = 0}]
+       83 GETIMPORT                        R16 K16 [UDim2.fromScale]
+       85 LOADN                            R17 1
+       86 LOADN                            R18 1
+       87 CALL                             R16 2 1
+       88 SETTABLEKS                       R16 R15 K9 ["Size"]
+       90 GETTABLEKS                       R16 R0 K32 ["color"]
+       92 SETTABLEKS                       R16 R15 K34 ["BackgroundColor3"]
+       94 DUPTABLE                         R16 K39 [{"UICorner"}]
+       95 GETUPVAL                         R17 2
+       96 GETTABLEKS                       R17 R17 K6 ["createElement"]
+       98 LOADK                            R18 K38 ["UICorner"]
+       99 DUPTABLE                         R19 K41 [{"CornerRadius"}]
+      100 GETIMPORT                        R20 K44 [UDim.new]
+      102 LOADN                            R21 0
+      103 LOADN                            R22 4
+      104 CALL                             R20 2 1
+      105 SETTABLEKS                       R20 R19 K40 ["CornerRadius"]
+      107 CALL                             R17 2 1
+      108 SETTABLEKS                       R17 R16 K38 ["UICorner"]
+      110 CALL                             R13 3 1
+      111 SETTABLEKS                       R13 R12 K30 ["ColorSwatch"]
+      113 CALL                             R9 3 1
+      114 SETTABLEKS                       R9 R8 K21 ["Thumbnail"]
+      116 GETUPVAL                         R9 2
+      117 GETTABLEKS                       R9 R9 K6 ["createElement"]
+      119 GETUPVAL                         R10 3
+      120 DUPTABLE                         R11 K47 [{["tag"] = "col grow auto-y", ["LayoutOrder"] = 2}]
+      121 DUPTABLE                         R12 K49 [{"Label"}]
+      122 GETUPVAL                         R13 2
+      123 GETTABLEKS                       R13 R13 K6 ["createElement"]
+      125 GETUPVAL                         R14 4
+      126 DUPTABLE                         R15 K52 [{["Text"], ["tag"] = "auto-xy text-label-medium content-emphasis", ["LayoutOrder"] = 1}]
+      127 LOADK                            R18 K53 ["LookComposerDialog"]
+      128 LOADK                            R19 K54 ["SkinColor"]
+      129 NAMECALL                         R16 R1 K55 ["getText"]
+      131 CALL                             R16 3 1
+      132 SETTABLEKS                       R16 R15 K50 ["Text"]
+      134 CALL                             R13 2 1
+      135 SETTABLEKS                       R13 R12 K48 ["Label"]
+      137 CALL                             R9 3 1
+      138 SETTABLEKS                       R9 R8 K22 ["Details"]
+      140 GETUPVAL                         R9 2
+      141 GETTABLEKS                       R9 R9 K6 ["createElement"]
+      143 GETUPVAL                         R10 3
+      144 DUPTABLE                         R11 K58 [{["tag"] = "auto-xy padding-left-medium", ["LayoutOrder"] = 3}]
+      145 DUPTABLE                         R12 K60 [{"Checkbox"}]
+      146 GETUPVAL                         R13 2
+      147 GETTABLEKS                       R13 R13 K6 ["createElement"]
+      149 GETUPVAL                         R14 5
+      150 DUPTABLE                         R15 K68 [{["isChecked"], ["isDisabled"], ["label"] = "", ["onActivated"], ["size"] = "Small"}]
+      151 SETTABLEKS                       R3 R15 K61 ["isChecked"]
+      153 SETTABLEKS                       R2 R15 K62 ["isDisabled"]
+      155 SETTABLEKS                       R4 R15 K65 ["onActivated"]
+      157 CALL                             R13 2 1
+      158 SETTABLEKS                       R13 R12 K59 ["Checkbox"]
+      160 CALL                             R9 3 1
+      161 SETTABLEKS                       R9 R8 K23 ["CheckboxContainer"]
+      163 CALL                             R5 3 -1
+      164 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

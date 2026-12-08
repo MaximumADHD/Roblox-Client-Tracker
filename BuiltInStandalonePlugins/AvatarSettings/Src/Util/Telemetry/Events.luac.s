@@ -166,7 +166,7 @@ MAIN:
       250 MOVE                             R10 R8
       251 GETIMPORT                        R9 K53 [table.insert]
       253 CALL                             R9 2 0
-      254 NEWTABLE                         R9 0 14
+      254 NEWTABLE                         R9 0 15
       256 NEWTABLE                         R10 0 3
       258 LOADK                            R11 K64 ["AbilityCharacterControllerMode"]
       259 LOADK                            R12 K65 ["abilityCharacterControllerMode"]
@@ -228,67 +228,72 @@ MAIN:
       337 LOADK                            R24 K97 ["PlayerChoice, CustomClothing"]
       338 SETLIST                          R21 R22 3 [1]
       340 NEWTABLE                         R22 0 3
-      342 LOADK                            R23 K98 ["Preset"]
-      343 LOADK                            R24 K99 ["presetType"]
-      344 LOADK                            R25 K100 ["PlayerChoice, ConsistentGameplay"]
+      342 LOADK                            R23 K98 ["MotionSystem"]
+      343 LOADK                            R24 K99 ["motionSystem"]
+      344 LOADK                            R25 K100 ["HighFidelity, ClassicMovement, LegacyHumanoid"]
       345 SETLIST                          R22 R23 3 [1]
       347 NEWTABLE                         R23 0 3
-      349 LOADK                            R24 K101 ["ScaleMode"]
-      350 LOADK                            R25 K102 ["scaleMode"]
-      351 LOADK                            R26 K103 ["PlayerChoice, CustomScale"]
+      349 LOADK                            R24 K101 ["Preset"]
+      350 LOADK                            R25 K102 ["presetType"]
+      351 LOADK                            R26 K103 ["PlayerChoice, ConsistentGameplay"]
       352 SETLIST                          R23 R24 3 [1]
-      354 SETLIST                          R9 R10 14 [1]
-      356 DUPTABLE                         R10 K109 [{["throttlingPercentage"], ["lastUpdated"], ["backends"], ["links"] = "https://grafana.rbx.com/d/feutjrfrb5kw0b/avatar-settings-plugin-telemetry?orgId=1"}]
-      357 SETTABLEKS                       R2 R10 K104 ["throttlingPercentage"]
-      359 NEWTABLE                         R11 0 3
-      361 LOADN                            R12 2025
-      362 LOADN                            R13 8
-      363 LOADN                            R14 14
-      364 SETLIST                          R11 R12 3 [1]
-      366 SETTABLEKS                       R11 R10 K105 ["lastUpdated"]
-      368 NEWTABLE                         R11 0 1
-      370 LOADK                            R12 K110 ["RobloxTelemetryCounter"]
-      371 SETLIST                          R11 R12 1 [1]
-      373 SETTABLEKS                       R11 R10 K106 ["backends"]
-      375 MOVE                             R11 R9
-      376 LOADNIL                          R12
-      377 LOADNIL                          R13
-      378 FORGPREP                         R11
-      379 FASTCALL1                        TABLE_UNPACK R15 ; [+3]
-      380 MOVE                             R17 R15
-      381 GETIMPORT                        R16 K112 [table.unpack]
-      383 CALL                             R16 1 3
-      384 MOVE                             R20 R16
-      385 LOADK                            R21 K113 ["Selected"]
-      386 CONCAT                           R19 R20 R21
-      387 GETTABLEKS                       R20 R1 K114 ["Dictionary"]
-      389 GETTABLEKS                       R20 R20 K115 ["join"]
-      391 MOVE                             R21 R10
-      392 DUPTABLE                         R22 K117 [{"description"}]
-      393 GETIMPORT                        R23 K120 [string.format]
-      395 LOADK                            R24 K121 ["Counter to track %s selections. Additional fields: %s: [%s]"]
-      396 MOVE                             R25 R16
-      397 MOVE                             R26 R17
-      398 MOVE                             R27 R18
-      399 CALL                             R23 4 1
-      400 SETTABLEKS                       R23 R22 K116 ["description"]
-      402 CALL                             R20 2 1
-      403 SETTABLE                         R20 R7 R19
-      404 FORGLOOP                         R11 2 ; [-26]
-      406 MOVE                             R11 R8
-      407 LOADNIL                          R12
-      408 LOADNIL                          R13
-      409 FORGPREP                         R11
-      410 FASTCALL1                        TABLE_UNPACK R15 ; [+3]
-      411 MOVE                             R17 R15
-      412 GETIMPORT                        R16 K112 [table.unpack]
-      414 CALL                             R16 1 2
-      415 GETTABLEKS                       R18 R1 K114 ["Dictionary"]
-      417 GETTABLEKS                       R18 R18 K115 ["join"]
-      419 MOVE                             R19 R10
-      420 DUPTABLE                         R20 K117 [{"description"}]
-      421 SETTABLEKS                       R17 R20 K116 ["description"]
-      423 CALL                             R18 2 1
-      424 SETTABLE                         R18 R7 R16
-      425 FORGLOOP                         R11 2 ; [-16]
-      427 RETURN                           R7 1
+      354 NEWTABLE                         R24 0 3
+      356 LOADK                            R25 K104 ["ScaleMode"]
+      357 LOADK                            R26 K105 ["scaleMode"]
+      358 LOADK                            R27 K106 ["PlayerChoice, CustomScale"]
+      359 SETLIST                          R24 R25 3 [1]
+      361 SETLIST                          R9 R10 15 [1]
+      363 DUPTABLE                         R10 K112 [{["throttlingPercentage"], ["lastUpdated"], ["backends"], ["links"] = "https://grafana.rbx.com/d/feutjrfrb5kw0b/avatar-settings-plugin-telemetry?orgId=1"}]
+      364 SETTABLEKS                       R2 R10 K107 ["throttlingPercentage"]
+      366 NEWTABLE                         R11 0 3
+      368 LOADN                            R12 2025
+      369 LOADN                            R13 8
+      370 LOADN                            R14 14
+      371 SETLIST                          R11 R12 3 [1]
+      373 SETTABLEKS                       R11 R10 K108 ["lastUpdated"]
+      375 NEWTABLE                         R11 0 1
+      377 LOADK                            R12 K113 ["RobloxTelemetryCounter"]
+      378 SETLIST                          R11 R12 1 [1]
+      380 SETTABLEKS                       R11 R10 K109 ["backends"]
+      382 MOVE                             R11 R9
+      383 LOADNIL                          R12
+      384 LOADNIL                          R13
+      385 FORGPREP                         R11
+      386 FASTCALL1                        TABLE_UNPACK R15 ; [+3]
+      387 MOVE                             R17 R15
+      388 GETIMPORT                        R16 K115 [table.unpack]
+      390 CALL                             R16 1 3
+      391 MOVE                             R20 R16
+      392 LOADK                            R21 K116 ["Selected"]
+      393 CONCAT                           R19 R20 R21
+      394 GETTABLEKS                       R20 R1 K117 ["Dictionary"]
+      396 GETTABLEKS                       R20 R20 K118 ["join"]
+      398 MOVE                             R21 R10
+      399 DUPTABLE                         R22 K120 [{"description"}]
+      400 GETIMPORT                        R23 K123 [string.format]
+      402 LOADK                            R24 K124 ["Counter to track %s selections. Additional fields: %s: [%s]"]
+      403 MOVE                             R25 R16
+      404 MOVE                             R26 R17
+      405 MOVE                             R27 R18
+      406 CALL                             R23 4 1
+      407 SETTABLEKS                       R23 R22 K119 ["description"]
+      409 CALL                             R20 2 1
+      410 SETTABLE                         R20 R7 R19
+      411 FORGLOOP                         R11 2 ; [-26]
+      413 MOVE                             R11 R8
+      414 LOADNIL                          R12
+      415 LOADNIL                          R13
+      416 FORGPREP                         R11
+      417 FASTCALL1                        TABLE_UNPACK R15 ; [+3]
+      418 MOVE                             R17 R15
+      419 GETIMPORT                        R16 K115 [table.unpack]
+      421 CALL                             R16 1 2
+      422 GETTABLEKS                       R18 R1 K117 ["Dictionary"]
+      424 GETTABLEKS                       R18 R18 K118 ["join"]
+      426 MOVE                             R19 R10
+      427 DUPTABLE                         R20 K120 [{"description"}]
+      428 SETTABLEKS                       R17 R20 K119 ["description"]
+      430 CALL                             R18 2 1
+      431 SETTABLE                         R18 R7 R16
+      432 FORGLOOP                         R11 2 ; [-16]
+      434 RETURN                           R7 1

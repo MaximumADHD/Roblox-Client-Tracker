@@ -198,48 +198,44 @@ PROTO_1:
       121 JUMP                             ; [+1]
       122 LOADK                            R12 K47 ["bg-surface-300"]
       123 SETTABLEKS                       R12 R11 K1 ["tag"]
-      125 GETIMPORT                        R12 K38 [UDim2.new]
+      125 GETIMPORT                        R12 K19 [UDim2.fromScale]
       127 LOADK                            R13 K20 [0.5]
-      128 LOADN                            R14 0
-      129 LOADN                            R15 1
-      130 LOADN                            R16 0
-      131 CALL                             R12 4 1
-      132 SETTABLEKS                       R12 R11 K15 ["Size"]
-      134 GETIMPORT                        R12 K19 [UDim2.fromScale]
-      136 LOADN                            R13 0
-      137 LOADN                            R14 0
-      138 CALL                             R12 2 1
-      139 SETTABLEKS                       R12 R11 K42 ["Position"]
-      141 CALL                             R9 2 1
-      142 SETTABLEKS                       R9 R8 K39 ["LeftDivider"]
-      144 GETUPVAL                         R9 1
-      145 GETTABLEKS                       R9 R9 K0 ["createElement"]
-      147 GETUPVAL                         R10 2
-      148 DUPTABLE                         R11 K45 [{["tag"], ["Size"], ["Position"], ["BackgroundTransparency"] = 0}]
-      149 GETTABLEKS                       R13 R0 K29 ["dialogStage"]
-      151 JUMPIFNOTEQKS                    R13 K30 ["EditInfo"] ; [+3]
-      153 LOADK                            R12 K46 ["bg-system-contrast"]
-      154 JUMP                             ; [+1]
-      155 LOADK                            R12 K47 ["bg-surface-300"]
-      156 SETTABLEKS                       R12 R11 K1 ["tag"]
-      158 GETIMPORT                        R12 K38 [UDim2.new]
-      160 LOADK                            R13 K20 [0.5]
-      161 LOADN                            R14 0
-      162 LOADN                            R15 1
-      163 LOADN                            R16 0
-      164 CALL                             R12 4 1
-      165 SETTABLEKS                       R12 R11 K15 ["Size"]
-      167 GETIMPORT                        R12 K19 [UDim2.fromScale]
-      169 LOADK                            R13 K20 [0.5]
-      170 LOADN                            R14 0
-      171 CALL                             R12 2 1
-      172 SETTABLEKS                       R12 R11 K42 ["Position"]
-      174 CALL                             R9 2 1
-      175 SETTABLEKS                       R9 R8 K40 ["RightDivider"]
-      177 CALL                             R5 3 1
-      178 SETTABLEKS                       R5 R4 K6 ["DividerContainer"]
-      180 CALL                             R1 3 -1
-      181 RETURN                           R1 -1
+      128 LOADN                            R14 1
+      129 CALL                             R12 2 1
+      130 SETTABLEKS                       R12 R11 K15 ["Size"]
+      132 GETIMPORT                        R12 K19 [UDim2.fromScale]
+      134 LOADN                            R13 0
+      135 LOADN                            R14 0
+      136 CALL                             R12 2 1
+      137 SETTABLEKS                       R12 R11 K42 ["Position"]
+      139 CALL                             R9 2 1
+      140 SETTABLEKS                       R9 R8 K39 ["LeftDivider"]
+      142 GETUPVAL                         R9 1
+      143 GETTABLEKS                       R9 R9 K0 ["createElement"]
+      145 GETUPVAL                         R10 2
+      146 DUPTABLE                         R11 K45 [{["tag"], ["Size"], ["Position"], ["BackgroundTransparency"] = 0}]
+      147 GETTABLEKS                       R13 R0 K29 ["dialogStage"]
+      149 JUMPIFNOTEQKS                    R13 K30 ["EditInfo"] ; [+3]
+      151 LOADK                            R12 K46 ["bg-system-contrast"]
+      152 JUMP                             ; [+1]
+      153 LOADK                            R12 K47 ["bg-surface-300"]
+      154 SETTABLEKS                       R12 R11 K1 ["tag"]
+      156 GETIMPORT                        R12 K19 [UDim2.fromScale]
+      158 LOADK                            R13 K20 [0.5]
+      159 LOADN                            R14 1
+      160 CALL                             R12 2 1
+      161 SETTABLEKS                       R12 R11 K15 ["Size"]
+      163 GETIMPORT                        R12 K19 [UDim2.fromScale]
+      165 LOADK                            R13 K20 [0.5]
+      166 LOADN                            R14 0
+      167 CALL                             R12 2 1
+      168 SETTABLEKS                       R12 R11 K42 ["Position"]
+      170 CALL                             R9 2 1
+      171 SETTABLEKS                       R9 R8 K40 ["RightDivider"]
+      173 CALL                             R5 3 1
+      174 SETTABLEKS                       R5 R4 K6 ["DividerContainer"]
+      176 CALL                             R1 3 -1
+      177 RETURN                           R1 -1
 
 MAIN:
         0 PREPVARARGS                      0

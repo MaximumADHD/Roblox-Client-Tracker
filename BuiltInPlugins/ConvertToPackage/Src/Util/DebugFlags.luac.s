@@ -79,7 +79,7 @@ PROTO_6:
         5 JUMPIF                           R1 ; [+2]
         6 LOADB                            R0 0
         7 RETURN                           R0 1
-        8 LOADK                            R4 K2 ["RunTests"]
+        8 LOADK                            R4 K2 ["ToolboxDisableTooltips"]
         9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
        11 CALL                             R2 2 1
        12 JUMPIFNOT                        R2 ; [+3]
@@ -96,7 +96,7 @@ PROTO_7:
         5 JUMPIF                           R1 ; [+2]
         6 LOADB                            R0 0
         7 RETURN                           R0 1
-        8 LOADK                            R4 K2 ["ToolboxDisableTooltips"]
+        8 LOADK                            R4 K2 ["ToolboxDebugUrls"]
         9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
        11 CALL                             R2 2 1
        12 JUMPIFNOT                        R2 ; [+3]
@@ -113,7 +113,7 @@ PROTO_8:
         5 JUMPIF                           R1 ; [+2]
         6 LOADB                            R0 0
         7 RETURN                           R0 1
-        8 LOADK                            R4 K2 ["ToolboxDebugUrls"]
+        8 LOADK                            R4 K2 ["ToolboxDebugState"]
         9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
        11 CALL                             R2 2 1
        12 JUMPIFNOT                        R2 ; [+3]
@@ -130,7 +130,7 @@ PROTO_9:
         5 JUMPIF                           R1 ; [+2]
         6 LOADB                            R0 0
         7 RETURN                           R0 1
-        8 LOADK                            R4 K2 ["ToolboxDebugState"]
+        8 LOADK                            R4 K2 ["ToolboxDebugWarnings"]
         9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
        11 CALL                             R2 2 1
        12 JUMPIFNOT                        R2 ; [+3]
@@ -147,7 +147,7 @@ PROTO_10:
         5 JUMPIF                           R1 ; [+2]
         6 LOADB                            R0 0
         7 RETURN                           R0 1
-        8 LOADK                            R4 K2 ["ToolboxDebugWarnings"]
+        8 LOADK                            R4 K2 ["ToolboxLogSettings"]
         9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
        11 CALL                             R2 2 1
        12 JUMPIFNOT                        R2 ; [+3]
@@ -164,7 +164,7 @@ PROTO_11:
         5 JUMPIF                           R1 ; [+2]
         6 LOADB                            R0 0
         7 RETURN                           R0 1
-        8 LOADK                            R4 K2 ["ToolboxLogSettings"]
+        8 LOADK                            R4 K2 ["ToolboxUseTestCustomLocale"]
         9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
        11 CALL                             R2 2 1
        12 JUMPIFNOT                        R2 ; [+3]
@@ -181,23 +181,6 @@ PROTO_12:
         5 JUMPIF                           R1 ; [+2]
         6 LOADB                            R0 0
         7 RETURN                           R0 1
-        8 LOADK                            R4 K2 ["ToolboxUseTestCustomLocale"]
-        9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
-       11 CALL                             R2 2 1
-       12 JUMPIFNOT                        R2 ; [+3]
-       13 GETTABLEKS                       R0 R2 K3 ["Value"]
-       15 RETURN                           R0 1
-       16 LOADB                            R0 0
-       17 RETURN                           R0 1
-
-PROTO_13:
-        0 GETUPVAL                         R1 0
-        1 LOADK                            R3 K0 ["ConvertToPackageFlags"]
-        2 NAMECALL                         R1 R1 K1 ["FindFirstChild"]
-        4 CALL                             R1 2 1
-        5 JUMPIF                           R1 ; [+2]
-        6 LOADB                            R0 0
-        7 RETURN                           R0 1
         8 LOADK                            R4 K2 ["ToolboxUseTestRealLocaleId"]
         9 NAMECALL                         R2 R1 K1 ["FindFirstChild"]
        11 CALL                             R2 2 1
@@ -207,7 +190,7 @@ PROTO_13:
        16 LOADB                            R0 0
        17 RETURN                           R0 1
 
-PROTO_14:
+PROTO_13:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["ConvertToPackageFlags"]
         2 NAMECALL                         R0 R0 K1 ["FindFirstChild"]
@@ -236,7 +219,7 @@ PROTO_14:
        33 SETTABLEKS                       R0 R1 K7 ["Parent"]
        35 RETURN                           R1 1
 
-PROTO_15:
+PROTO_14:
         0 GETUPVAL                         R0 0
         1 LOADK                            R2 K0 ["ConvertToPackageFlags"]
         2 NAMECALL                         R0 R0 K1 ["FindFirstChild"]
@@ -295,32 +278,29 @@ MAIN:
        30 SETTABLEKS                       R7 R6 K13 ["runningUnderCli"]
        32 DUPCLOSURE                       R7 K14 [PROTO_6]
        33 CAPTURE                          VAL R0
-       34 SETTABLEKS                       R7 R6 K15 ["RunTests"]
+       34 SETTABLEKS                       R7 R6 K15 ["shouldDisableTooltips"]
        36 DUPCLOSURE                       R7 K16 [PROTO_7]
        37 CAPTURE                          VAL R0
-       38 SETTABLEKS                       R7 R6 K17 ["shouldDisableTooltips"]
+       38 SETTABLEKS                       R7 R6 K17 ["shouldDebugUrls"]
        40 DUPCLOSURE                       R7 K18 [PROTO_8]
        41 CAPTURE                          VAL R0
-       42 SETTABLEKS                       R7 R6 K19 ["shouldDebugUrls"]
+       42 SETTABLEKS                       R7 R6 K19 ["shouldDebugState"]
        44 DUPCLOSURE                       R7 K20 [PROTO_9]
        45 CAPTURE                          VAL R0
-       46 SETTABLEKS                       R7 R6 K21 ["shouldDebugState"]
+       46 SETTABLEKS                       R7 R6 K21 ["shouldDebugWarnings"]
        48 DUPCLOSURE                       R7 K22 [PROTO_10]
        49 CAPTURE                          VAL R0
-       50 SETTABLEKS                       R7 R6 K23 ["shouldDebugWarnings"]
+       50 SETTABLEKS                       R7 R6 K23 ["shouldLogSettings"]
        52 DUPCLOSURE                       R7 K24 [PROTO_11]
        53 CAPTURE                          VAL R0
-       54 SETTABLEKS                       R7 R6 K25 ["shouldLogSettings"]
+       54 SETTABLEKS                       R7 R6 K25 ["shouldUseTestCustomLocale"]
        56 DUPCLOSURE                       R7 K26 [PROTO_12]
        57 CAPTURE                          VAL R0
-       58 SETTABLEKS                       R7 R6 K27 ["shouldUseTestCustomLocale"]
+       58 SETTABLEKS                       R7 R6 K27 ["shouldUseTestRealLocale"]
        60 DUPCLOSURE                       R7 K28 [PROTO_13]
        61 CAPTURE                          VAL R0
-       62 SETTABLEKS                       R7 R6 K29 ["shouldUseTestRealLocale"]
+       62 SETTABLEKS                       R7 R6 K29 ["getOrCreateTestCustomLocale"]
        64 DUPCLOSURE                       R7 K30 [PROTO_14]
        65 CAPTURE                          VAL R0
-       66 SETTABLEKS                       R7 R6 K31 ["getOrCreateTestCustomLocale"]
-       68 DUPCLOSURE                       R7 K32 [PROTO_15]
-       69 CAPTURE                          VAL R0
-       70 SETTABLEKS                       R7 R6 K33 ["getOrCreateTestRealLocale"]
-       72 RETURN                           R6 1
+       66 SETTABLEKS                       R7 R6 K31 ["getOrCreateTestRealLocale"]
+       68 RETURN                           R6 1

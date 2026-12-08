@@ -150,7 +150,7 @@ PROTO_5:
       146 SETTABLEKS                       R14 R13 K37 ["NewIcon"]
       148 SETTABLEKS                       R9 R13 K38 ["Notes"]
       150 MOVE                             R14 R5
-      151 JUMPIFNOT                        R14 ; [+78]
+      151 JUMPIFNOT                        R14 ; [+76]
       152 GETUPVAL                         R14 0
       153 GETTABLEKS                       R14 R14 K14 ["createElement"]
       155 LOADK                            R15 K49 ["TextButton"]
@@ -176,70 +176,66 @@ PROTO_5:
       186 LOADN                            R23 18
       187 CALL                             R19 4 1
       188 SETTABLEKS                       R19 R18 K17 ["Size"]
-      190 GETIMPORT                        R19 K61 [UDim2.new]
-      192 LOADN                            R20 0
-      193 LOADN                            R21 180
-      194 LOADN                            R22 0
-      195 LOADN                            R23 92
-      196 CALL                             R19 4 1
-      197 SETTABLEKS                       R19 R18 K16 ["Position"]
-      199 GETIMPORT                        R19 K65 [Enum.TextXAlignment.Left]
-      201 SETTABLEKS                       R19 R18 K63 ["TextXAlignment"]
-      203 GETUPVAL                         R19 0
-      204 GETTABLEKS                       R19 R19 K66 ["Event"]
-      206 GETTABLEKS                       R19 R19 K67 ["MouseEnter"]
-      208 GETTABLEKS                       R20 R0 K68 ["mouseEnter"]
-      210 SETTABLE                         R20 R18 R19
-      211 GETUPVAL                         R19 0
-      212 GETTABLEKS                       R19 R19 K66 ["Event"]
-      214 GETTABLEKS                       R19 R19 K69 ["MouseLeave"]
-      216 GETTABLEKS                       R20 R0 K70 ["mouseLeave"]
-      218 SETTABLE                         R20 R18 R19
-      219 GETUPVAL                         R19 0
-      220 GETTABLEKS                       R19 R19 K66 ["Event"]
-      222 GETTABLEKS                       R19 R19 K71 ["Activated"]
-      224 DUPCLOSURE                       R20 K72 [PROTO_4]
-      225 CAPTURE                          UPVAL U9
-      226 CAPTURE                          UPVAL U10
-      227 SETTABLE                         R20 R18 R19
-      228 CALL                             R16 2 -1
-      229 CALL                             R14 -1 1
-      230 SETTABLEKS                       R14 R13 K39 ["NewNote"]
-      232 MOVE                             R14 R3
-      233 JUMPIFNOT                        R14 ; [+44]
-      234 GETUPVAL                         R14 0
-      235 GETTABLEKS                       R14 R14 K14 ["createElement"]
-      237 LOADK                            R15 K73 ["TextLabel"]
-      238 GETUPVAL                         R16 8
-      239 GETTABLEKS                       R16 R16 K50 ["Dictionary"]
-      241 GETTABLEKS                       R16 R16 K51 ["join"]
-      243 GETTABLEKS                       R17 R6 K52 ["fontStyle"]
-      245 GETTABLEKS                       R17 R17 K74 ["Error"]
-      247 DUPTABLE                         R18 K76 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["Text"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"]}]
-      248 GETIMPORT                        R19 K61 [UDim2.new]
-      250 LOADN                            R20 1
-      251 LOADN                            R21 -180
-      252 LOADN                            R22 0
-      253 LOADN                            R23 40
-      254 CALL                             R19 4 1
-      255 SETTABLEKS                       R19 R18 K17 ["Size"]
-      257 GETIMPORT                        R19 K61 [UDim2.new]
-      259 LOADN                            R20 0
-      260 LOADN                            R21 180
-      261 LOADN                            R22 0
-      262 LOADN                            R23 122
-      263 CALL                             R19 4 1
-      264 SETTABLEKS                       R19 R18 K16 ["Position"]
-      266 SETTABLEKS                       R3 R18 K56 ["Text"]
-      268 GETIMPORT                        R19 K65 [Enum.TextXAlignment.Left]
-      270 SETTABLEKS                       R19 R18 K63 ["TextXAlignment"]
-      272 GETIMPORT                        R19 K78 [Enum.TextYAlignment.Center]
-      274 SETTABLEKS                       R19 R18 K75 ["TextYAlignment"]
-      276 CALL                             R16 2 -1
-      277 CALL                             R14 -1 1
-      278 SETTABLEKS                       R14 R13 K3 ["ErrorMessage"]
-      280 CALL                             R10 3 -1
-      281 RETURN                           R10 -1
+      190 GETIMPORT                        R19 K63 [UDim2.fromOffset]
+      192 LOADN                            R20 180
+      193 LOADN                            R21 92
+      194 CALL                             R19 2 1
+      195 SETTABLEKS                       R19 R18 K16 ["Position"]
+      197 GETIMPORT                        R19 K67 [Enum.TextXAlignment.Left]
+      199 SETTABLEKS                       R19 R18 K65 ["TextXAlignment"]
+      201 GETUPVAL                         R19 0
+      202 GETTABLEKS                       R19 R19 K68 ["Event"]
+      204 GETTABLEKS                       R19 R19 K69 ["MouseEnter"]
+      206 GETTABLEKS                       R20 R0 K70 ["mouseEnter"]
+      208 SETTABLE                         R20 R18 R19
+      209 GETUPVAL                         R19 0
+      210 GETTABLEKS                       R19 R19 K68 ["Event"]
+      212 GETTABLEKS                       R19 R19 K71 ["MouseLeave"]
+      214 GETTABLEKS                       R20 R0 K72 ["mouseLeave"]
+      216 SETTABLE                         R20 R18 R19
+      217 GETUPVAL                         R19 0
+      218 GETTABLEKS                       R19 R19 K68 ["Event"]
+      220 GETTABLEKS                       R19 R19 K73 ["Activated"]
+      222 DUPCLOSURE                       R20 K74 [PROTO_4]
+      223 CAPTURE                          UPVAL U9
+      224 CAPTURE                          UPVAL U10
+      225 SETTABLE                         R20 R18 R19
+      226 CALL                             R16 2 -1
+      227 CALL                             R14 -1 1
+      228 SETTABLEKS                       R14 R13 K39 ["NewNote"]
+      230 MOVE                             R14 R3
+      231 JUMPIFNOT                        R14 ; [+42]
+      232 GETUPVAL                         R14 0
+      233 GETTABLEKS                       R14 R14 K14 ["createElement"]
+      235 LOADK                            R15 K75 ["TextLabel"]
+      236 GETUPVAL                         R16 8
+      237 GETTABLEKS                       R16 R16 K50 ["Dictionary"]
+      239 GETTABLEKS                       R16 R16 K51 ["join"]
+      241 GETTABLEKS                       R17 R6 K52 ["fontStyle"]
+      243 GETTABLEKS                       R17 R17 K76 ["Error"]
+      245 DUPTABLE                         R18 K78 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["Text"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"]}]
+      246 GETIMPORT                        R19 K61 [UDim2.new]
+      248 LOADN                            R20 1
+      249 LOADN                            R21 -180
+      250 LOADN                            R22 0
+      251 LOADN                            R23 40
+      252 CALL                             R19 4 1
+      253 SETTABLEKS                       R19 R18 K17 ["Size"]
+      255 GETIMPORT                        R19 K63 [UDim2.fromOffset]
+      257 LOADN                            R20 180
+      258 LOADN                            R21 122
+      259 CALL                             R19 2 1
+      260 SETTABLEKS                       R19 R18 K16 ["Position"]
+      262 SETTABLEKS                       R3 R18 K56 ["Text"]
+      264 GETIMPORT                        R19 K67 [Enum.TextXAlignment.Left]
+      266 SETTABLEKS                       R19 R18 K65 ["TextXAlignment"]
+      268 GETIMPORT                        R19 K80 [Enum.TextYAlignment.Center]
+      270 SETTABLEKS                       R19 R18 K77 ["TextYAlignment"]
+      272 CALL                             R16 2 -1
+      273 CALL                             R14 -1 1
+      274 SETTABLEKS                       R14 R13 K3 ["ErrorMessage"]
+      276 CALL                             R10 3 -1
+      277 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -251,91 +247,89 @@ MAIN:
         9 LOADK                            R3 K4 ["HttpRbxApiService"]
        10 NAMECALL                         R1 R1 K3 ["GetService"]
        12 CALL                             R1 2 1
-       13 GETIMPORT                        R2 K7 [UDim2.new]
-       15 LOADN                            R3 0
-       16 LOADN                            R4 180
-       17 LOADN                            R5 0
-       18 LOADN                            R6 0
-       19 CALL                             R2 4 1
-       20 GETIMPORT                        R3 K7 [UDim2.new]
-       22 LOADN                            R4 1
-       23 LOADN                            R5 -180
-       24 LOADN                            R6 0
-       25 LOADN                            R7 100
-       26 CALL                             R3 4 1
-       27 GETIMPORT                        R4 K9 [script]
-       29 GETTABLEKS                       R4 R4 K10 ["Parent"]
-       31 GETTABLEKS                       R4 R4 K10 ["Parent"]
-       33 GETTABLEKS                       R4 R4 K10 ["Parent"]
-       35 GETTABLEKS                       R4 R4 K10 ["Parent"]
-       37 GETIMPORT                        R5 K12 [require]
-       39 GETTABLEKS                       R6 R4 K13 ["Packages"]
-       41 GETTABLEKS                       R6 R6 K14 ["Roact"]
-       43 CALL                             R5 1 1
-       44 GETIMPORT                        R6 K12 [require]
-       46 GETTABLEKS                       R7 R4 K13 ["Packages"]
-       48 GETTABLEKS                       R7 R7 K15 ["Framework"]
-       50 CALL                             R6 1 1
-       51 GETIMPORT                        R7 K12 [require]
-       53 GETTABLEKS                       R8 R4 K13 ["Packages"]
-       55 GETTABLEKS                       R8 R8 K16 ["Cryo"]
-       57 CALL                             R7 1 1
-       58 GETTABLEKS                       R8 R6 K17 ["UI"]
-       60 GETTABLEKS                       R9 R8 K18 ["BulletList"]
-       62 GETTABLEKS                       R10 R8 K19 ["TitledFrame"]
-       64 GETIMPORT                        R11 K12 [require]
-       66 GETTABLEKS                       R12 R4 K20 ["Src"]
-       68 GETTABLEKS                       R12 R12 K21 ["Util"]
-       70 GETTABLEKS                       R12 R12 K22 ["DEPRECATED_Constants"]
-       72 CALL                             R11 1 1
-       73 GETTABLEKS                       R12 R6 K23 ["ContextServices"]
-       75 GETTABLEKS                       R13 R12 K24 ["withContext"]
-       77 LOADK                            R16 K25 ["articles/Game-Icons-Tips"]
-       78 NAMECALL                         R14 R1 K26 ["GetDocumentationUrl"]
-       80 CALL                             R14 2 1
-       81 GETIMPORT                        R15 K12 [require]
-       83 GETTABLEKS                       R16 R4 K20 ["Src"]
-       85 GETTABLEKS                       R16 R16 K27 ["Components"]
-       87 GETTABLEKS                       R16 R16 K28 ["UploadableIcon"]
-       89 GETTABLEKS                       R16 R16 K28 ["UploadableIcon"]
-       91 CALL                             R15 1 1
-       92 GETIMPORT                        R16 K12 [require]
-       94 GETTABLEKS                       R17 R4 K20 ["Src"]
-       96 GETTABLEKS                       R17 R17 K27 ["Components"]
-       98 GETTABLEKS                       R17 R17 K28 ["UploadableIcon"]
-      100 GETTABLEKS                       R17 R17 K29 ["NewUploadableIcon"]
-      102 CALL                             R16 1 1
-      103 GETTABLEKS                       R17 R5 K30 ["PureComponent"]
-      105 LOADK                            R19 K31 ["UploadableIconWidget"]
-      106 NAMECALL                         R17 R17 K32 ["extend"]
-      108 CALL                             R17 2 1
-      109 DUPCLOSURE                       R18 K33 [PROTO_2]
-      110 SETTABLEKS                       R18 R17 K34 ["init"]
-      112 DUPCLOSURE                       R18 K35 [PROTO_3]
-      113 SETTABLEKS                       R18 R17 K36 ["mouseHoverChanged"]
-      115 DUPCLOSURE                       R18 K37 [PROTO_5]
-      116 CAPTURE                          VAL R5
-      117 CAPTURE                          VAL R9
-      118 CAPTURE                          VAL R11
-      119 CAPTURE                          VAL R2
-      120 CAPTURE                          VAL R3
-      121 CAPTURE                          VAL R10
-      122 CAPTURE                          VAL R15
-      123 CAPTURE                          VAL R16
-      124 CAPTURE                          VAL R7
-      125 CAPTURE                          VAL R0
-      126 CAPTURE                          VAL R14
-      127 SETTABLEKS                       R18 R17 K38 ["render"]
-      129 MOVE                             R18 R13
-      130 DUPTABLE                         R19 K42 [{"Stylizer", "Localization", "Mouse"}]
-      131 GETTABLEKS                       R20 R12 K39 ["Stylizer"]
-      133 SETTABLEKS                       R20 R19 K39 ["Stylizer"]
-      135 GETTABLEKS                       R20 R12 K40 ["Localization"]
-      137 SETTABLEKS                       R20 R19 K40 ["Localization"]
-      139 GETTABLEKS                       R20 R12 K41 ["Mouse"]
-      141 SETTABLEKS                       R20 R19 K41 ["Mouse"]
+       13 GETIMPORT                        R2 K7 [UDim2.fromOffset]
+       15 LOADN                            R3 180
+       16 LOADN                            R4 0
+       17 CALL                             R2 2 1
+       18 GETIMPORT                        R3 K9 [UDim2.new]
+       20 LOADN                            R4 1
+       21 LOADN                            R5 -180
+       22 LOADN                            R6 0
+       23 LOADN                            R7 100
+       24 CALL                             R3 4 1
+       25 GETIMPORT                        R4 K11 [script]
+       27 GETTABLEKS                       R4 R4 K12 ["Parent"]
+       29 GETTABLEKS                       R4 R4 K12 ["Parent"]
+       31 GETTABLEKS                       R4 R4 K12 ["Parent"]
+       33 GETTABLEKS                       R4 R4 K12 ["Parent"]
+       35 GETIMPORT                        R5 K14 [require]
+       37 GETTABLEKS                       R6 R4 K15 ["Packages"]
+       39 GETTABLEKS                       R6 R6 K16 ["Roact"]
+       41 CALL                             R5 1 1
+       42 GETIMPORT                        R6 K14 [require]
+       44 GETTABLEKS                       R7 R4 K15 ["Packages"]
+       46 GETTABLEKS                       R7 R7 K17 ["Framework"]
+       48 CALL                             R6 1 1
+       49 GETIMPORT                        R7 K14 [require]
+       51 GETTABLEKS                       R8 R4 K15 ["Packages"]
+       53 GETTABLEKS                       R8 R8 K18 ["Cryo"]
+       55 CALL                             R7 1 1
+       56 GETTABLEKS                       R8 R6 K19 ["UI"]
+       58 GETTABLEKS                       R9 R8 K20 ["BulletList"]
+       60 GETTABLEKS                       R10 R8 K21 ["TitledFrame"]
+       62 GETIMPORT                        R11 K14 [require]
+       64 GETTABLEKS                       R12 R4 K22 ["Src"]
+       66 GETTABLEKS                       R12 R12 K23 ["Util"]
+       68 GETTABLEKS                       R12 R12 K24 ["DEPRECATED_Constants"]
+       70 CALL                             R11 1 1
+       71 GETTABLEKS                       R12 R6 K25 ["ContextServices"]
+       73 GETTABLEKS                       R13 R12 K26 ["withContext"]
+       75 LOADK                            R16 K27 ["articles/Game-Icons-Tips"]
+       76 NAMECALL                         R14 R1 K28 ["GetDocumentationUrl"]
+       78 CALL                             R14 2 1
+       79 GETIMPORT                        R15 K14 [require]
+       81 GETTABLEKS                       R16 R4 K22 ["Src"]
+       83 GETTABLEKS                       R16 R16 K29 ["Components"]
+       85 GETTABLEKS                       R16 R16 K30 ["UploadableIcon"]
+       87 GETTABLEKS                       R16 R16 K30 ["UploadableIcon"]
+       89 CALL                             R15 1 1
+       90 GETIMPORT                        R16 K14 [require]
+       92 GETTABLEKS                       R17 R4 K22 ["Src"]
+       94 GETTABLEKS                       R17 R17 K29 ["Components"]
+       96 GETTABLEKS                       R17 R17 K30 ["UploadableIcon"]
+       98 GETTABLEKS                       R17 R17 K31 ["NewUploadableIcon"]
+      100 CALL                             R16 1 1
+      101 GETTABLEKS                       R17 R5 K32 ["PureComponent"]
+      103 LOADK                            R19 K33 ["UploadableIconWidget"]
+      104 NAMECALL                         R17 R17 K34 ["extend"]
+      106 CALL                             R17 2 1
+      107 DUPCLOSURE                       R18 K35 [PROTO_2]
+      108 SETTABLEKS                       R18 R17 K36 ["init"]
+      110 DUPCLOSURE                       R18 K37 [PROTO_3]
+      111 SETTABLEKS                       R18 R17 K38 ["mouseHoverChanged"]
+      113 DUPCLOSURE                       R18 K39 [PROTO_5]
+      114 CAPTURE                          VAL R5
+      115 CAPTURE                          VAL R9
+      116 CAPTURE                          VAL R11
+      117 CAPTURE                          VAL R2
+      118 CAPTURE                          VAL R3
+      119 CAPTURE                          VAL R10
+      120 CAPTURE                          VAL R15
+      121 CAPTURE                          VAL R16
+      122 CAPTURE                          VAL R7
+      123 CAPTURE                          VAL R0
+      124 CAPTURE                          VAL R14
+      125 SETTABLEKS                       R18 R17 K40 ["render"]
+      127 MOVE                             R18 R13
+      128 DUPTABLE                         R19 K44 [{"Stylizer", "Localization", "Mouse"}]
+      129 GETTABLEKS                       R20 R12 K41 ["Stylizer"]
+      131 SETTABLEKS                       R20 R19 K41 ["Stylizer"]
+      133 GETTABLEKS                       R20 R12 K42 ["Localization"]
+      135 SETTABLEKS                       R20 R19 K42 ["Localization"]
+      137 GETTABLEKS                       R20 R12 K43 ["Mouse"]
+      139 SETTABLEKS                       R20 R19 K43 ["Mouse"]
+      141 CALL                             R18 1 1
+      142 MOVE                             R19 R17
       143 CALL                             R18 1 1
-      144 MOVE                             R19 R17
-      145 CALL                             R18 1 1
-      146 MOVE                             R17 R18
-      147 RETURN                           R17 1
+      144 MOVE                             R17 R18
+      145 RETURN                           R17 1

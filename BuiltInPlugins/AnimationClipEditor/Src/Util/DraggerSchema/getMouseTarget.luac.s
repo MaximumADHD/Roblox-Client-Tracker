@@ -63,12 +63,12 @@ PROTO_1:
        61 GETTABLEKS                       R10 R1 K13 ["Origin"]
        63 GETTABLEKS                       R11 R1 K14 ["Direction"]
        65 MOVE                             R12 R5
-       66 NAMECALL                         R8 R8 K20 ["raycast"]
+       66 NAMECALL                         R8 R8 K15 ["Raycast"]
        68 CALL                             R8 4 1
        69 JUMPIFNOT                        R8 ; [+10]
-       70 GETTABLEKS                       R9 R8 K21 ["Position"]
-       72 GETTABLEKS                       R11 R7 K21 ["Position"]
-       74 NAMECALL                         R9 R9 K22 ["FuzzyEq"]
+       70 GETTABLEKS                       R9 R8 K20 ["Position"]
+       72 GETTABLEKS                       R11 R7 K20 ["Position"]
+       74 NAMECALL                         R9 R9 K21 ["FuzzyEq"]
        76 CALL                             R9 2 1
        77 JUMPIFNOT                        R9 ; [+2]
        78 GETTABLEKS                       R3 R8 K16 ["Instance"]
@@ -76,10 +76,10 @@ PROTO_1:
        82 GETTABLEKS                       R11 R1 K14 ["Direction"]
        84 GETIMPORT                        R12 K3 [RaycastParams.new]
        86 CALL                             R12 0 -1
-       87 NAMECALL                         R8 R0 K23 ["gizmoRaycast"]
+       87 NAMECALL                         R8 R0 K22 ["gizmoRaycast"]
        89 CALL                             R8 -1 1
        90 JUMPIFNOT                        R8 ; [+15]
-       91 NAMECALL                         R9 R0 K24 ["shouldDrawConstraintsOnTop"]
+       91 NAMECALL                         R9 R0 K23 ["shouldDrawConstraintsOnTop"]
        93 CALL                             R9 1 1
        94 JUMPIF                           R9 ; [+7]
        95 JUMPIFNOT                        R7 ; [+10]
@@ -88,10 +88,10 @@ PROTO_1:
       100 JUMPIFNOTLT                      R9 R10 ; [+5]
       102 GETTABLEKS                       R3 R8 K16 ["Instance"]
       104 GETTABLEKS                       R4 R8 K17 ["Distance"]
-      106 GETTABLEKS                       R9 R0 K25 ["VisualizeBones"]
+      106 GETTABLEKS                       R9 R0 K24 ["VisualizeBones"]
       108 JUMPIFNOT                        R9 ; [+12]
       109 GETUPVAL                         R9 3
-      110 GETTABLEKS                       R9 R9 K26 ["getBoneHit"]
+      110 GETTABLEKS                       R9 R9 K25 ["getBoneHit"]
       112 MOVE                             R10 R1
       113 GETTABLEKS                       R11 R0 K0 ["RootInstance"]
       115 CALL                             R9 2 2
@@ -103,27 +103,27 @@ PROTO_1:
       121 JUMPIFNOT                        R3 ; [+44]
       122 MOVE                             R9 R3
       123 GETUPVAL                         R10 1
-      124 GETTABLEKS                       R10 R10 K27 ["getRigInfo"]
+      124 GETTABLEKS                       R10 R10 K26 ["getRigInfo"]
       126 GETTABLEKS                       R11 R0 K0 ["RootInstance"]
       128 CALL                             R10 1 1
-      129 GETTABLEKS                       R11 R10 K28 ["PartNameToMotor"]
-      131 GETTABLEKS                       R12 R10 K29 ["PartNameToAnimConstraint"]
+      129 GETTABLEKS                       R11 R10 K27 ["PartNameToMotor"]
+      131 GETTABLEKS                       R12 R10 K28 ["PartNameToAnimConstraint"]
       133 GETTABLEKS                       R14 R0 K0 ["RootInstance"]
       135 MOVE                             R17 R14
-      136 NAMECALL                         R15 R9 K30 ["IsDescendantOf"]
+      136 NAMECALL                         R15 R9 K29 ["IsDescendantOf"]
       138 CALL                             R15 2 1
       139 MOVE                             R13 R15
       140 JUMPIFNOT                        R13 ; [+19]
-      141 LOADK                            R17 K31 ["BasePart"]
-      142 NAMECALL                         R15 R9 K32 ["IsA"]
+      141 LOADK                            R17 K30 ["BasePart"]
+      142 NAMECALL                         R15 R9 K31 ["IsA"]
       144 CALL                             R15 2 1
       145 MOVE                             R13 R15
       146 JUMPIFNOT                        R13 ; [+13]
       147 LOADB                            R13 1
-      148 GETTABLEKS                       R16 R9 K33 ["Name"]
+      148 GETTABLEKS                       R16 R9 K32 ["Name"]
       150 GETTABLE                         R15 R11 R16
       151 JUMPIFNOTEQKNIL                  R15 ; [+8]
-      153 GETTABLEKS                       R16 R9 K33 ["Name"]
+      153 GETTABLEKS                       R16 R9 K32 ["Name"]
       155 GETTABLE                         R15 R12 R16
       156 JUMPIFNOTEQKNIL                  R15 ; [+2]
       158 LOADB                            R13 0 +1

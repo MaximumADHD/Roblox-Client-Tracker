@@ -31,114 +31,104 @@ PROTO_0:
        46 LOADK                            R15 K28 [0.5]
        47 CALL                             R13 2 1
        48 SETTABLEKS                       R13 R12 K18 ["AnchorPoint"]
-       50 GETIMPORT                        R13 K30 [UDim2.new]
-       52 LOADN                            R14 0
-       53 MULK                             R15 R5 K31 [2]
-       54 LOADN                            R16 0
-       55 LOADN                            R17 9
-       56 CALL                             R13 4 1
-       57 SETTABLEKS                       R13 R12 K19 ["Size"]
-       59 SETTABLEKS                       R9 R12 K23 ["Rotation"]
-       61 SETTABLEKS                       R8 R12 K9 ["ZIndex"]
-       63 DUPTABLE                         R13 K34 [{"Line", "Control"}]
-       64 GETUPVAL                         R14 1
-       65 GETTABLEKS                       R14 R14 K16 ["createElement"]
-       67 LOADK                            R15 K17 ["Frame"]
-       68 DUPTABLE                         R16 K36 [{["Position"], ["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 0, ["BackgroundColor3"]}]
-       69 GETIMPORT                        R17 K30 [UDim2.new]
-       71 JUMPIFNOT                        R6 ; [+2]
-       72 LOADN                            R18 0
-       73 JUMP                             ; [+1]
-       74 LOADK                            R18 K28 [0.5]
-       75 LOADN                            R19 0
-       76 LOADK                            R20 K28 [0.5]
-       77 LOADN                            R21 0
-       78 CALL                             R17 4 1
-       79 SETTABLEKS                       R17 R16 K2 ["Position"]
-       81 GETIMPORT                        R17 K30 [UDim2.new]
-       83 LOADN                            R18 0
-       84 MOVE                             R19 R5
-       85 LOADN                            R20 0
-       86 LOADN                            R21 1
-       87 CALL                             R17 4 1
-       88 SETTABLEKS                       R17 R16 K19 ["Size"]
-       90 GETTABLEKS                       R17 R2 K37 ["curveTheme"]
-       92 GETTABLEKS                       R17 R17 K38 ["tangentControlColor"]
-       94 SETTABLEKS                       R17 R16 K35 ["BackgroundColor3"]
-       96 CALL                             R14 2 1
-       97 SETTABLEKS                       R14 R13 K32 ["Line"]
-       99 GETUPVAL                         R14 1
-      100 GETTABLEKS                       R14 R14 K16 ["createElement"]
-      102 LOADK                            R15 K39 ["ImageButton"]
-      103 NEWTABLE                         R16 16 0
-      105 GETIMPORT                        R17 K30 [UDim2.new]
-      107 LOADN                            R18 0
-      108 LOADN                            R19 9
-      109 LOADN                            R20 0
-      110 LOADN                            R21 9
-      111 CALL                             R17 4 1
-      112 SETTABLEKS                       R17 R16 K19 ["Size"]
-      114 GETIMPORT                        R17 K27 [Vector2.new]
-      116 JUMPIFNOT                        R6 ; [+2]
-      117 LOADN                            R18 1
-      118 JUMP                             ; [+1]
+       50 GETIMPORT                        R13 K31 [UDim2.fromOffset]
+       52 MULK                             R14 R5 K32 [2]
+       53 LOADN                            R15 9
+       54 CALL                             R13 2 1
+       55 SETTABLEKS                       R13 R12 K19 ["Size"]
+       57 SETTABLEKS                       R9 R12 K23 ["Rotation"]
+       59 SETTABLEKS                       R8 R12 K9 ["ZIndex"]
+       61 DUPTABLE                         R13 K35 [{"Line", "Control"}]
+       62 GETUPVAL                         R14 1
+       63 GETTABLEKS                       R14 R14 K16 ["createElement"]
+       65 LOADK                            R15 K17 ["Frame"]
+       66 DUPTABLE                         R16 K37 [{["Position"], ["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 0, ["BackgroundColor3"]}]
+       67 GETIMPORT                        R17 K39 [UDim2.fromScale]
+       69 JUMPIFNOT                        R6 ; [+2]
+       70 LOADN                            R18 0
+       71 JUMP                             ; [+1]
+       72 LOADK                            R18 K28 [0.5]
+       73 LOADK                            R19 K28 [0.5]
+       74 CALL                             R17 2 1
+       75 SETTABLEKS                       R17 R16 K2 ["Position"]
+       77 GETIMPORT                        R17 K31 [UDim2.fromOffset]
+       79 MOVE                             R18 R5
+       80 LOADN                            R19 1
+       81 CALL                             R17 2 1
+       82 SETTABLEKS                       R17 R16 K19 ["Size"]
+       84 GETTABLEKS                       R17 R2 K40 ["curveTheme"]
+       86 GETTABLEKS                       R17 R17 K41 ["tangentControlColor"]
+       88 SETTABLEKS                       R17 R16 K36 ["BackgroundColor3"]
+       90 CALL                             R14 2 1
+       91 SETTABLEKS                       R14 R13 K33 ["Line"]
+       93 GETUPVAL                         R14 1
+       94 GETTABLEKS                       R14 R14 K16 ["createElement"]
+       96 LOADK                            R15 K42 ["ImageButton"]
+       97 NEWTABLE                         R16 16 0
+       99 GETIMPORT                        R17 K31 [UDim2.fromOffset]
+      101 LOADN                            R18 9
+      102 LOADN                            R19 9
+      103 CALL                             R17 2 1
+      104 SETTABLEKS                       R17 R16 K19 ["Size"]
+      106 GETIMPORT                        R17 K27 [Vector2.new]
+      108 JUMPIFNOT                        R6 ; [+2]
+      109 LOADN                            R18 1
+      110 JUMP                             ; [+1]
+      111 LOADN                            R18 0
+      112 LOADK                            R19 K28 [0.5]
+      113 CALL                             R17 2 1
+      114 SETTABLEKS                       R17 R16 K18 ["AnchorPoint"]
+      116 GETIMPORT                        R17 K39 [UDim2.fromScale]
+      118 JUMPIFNOT                        R6 ; [+2]
       119 LOADN                            R18 0
-      120 LOADK                            R19 K28 [0.5]
-      121 CALL                             R17 2 1
-      122 SETTABLEKS                       R17 R16 K18 ["AnchorPoint"]
-      124 GETIMPORT                        R17 K30 [UDim2.new]
-      126 JUMPIFNOT                        R6 ; [+2]
-      127 LOADN                            R18 0
-      128 JUMP                             ; [+1]
-      129 LOADN                            R18 1
-      130 LOADN                            R19 0
-      131 LOADK                            R20 K28 [0.5]
-      132 LOADN                            R21 0
-      133 CALL                             R17 4 1
-      134 SETTABLEKS                       R17 R16 K2 ["Position"]
-      136 JUMPIFNOT                        R7 ; [+5]
-      137 GETTABLEKS                       R17 R2 K37 ["curveTheme"]
-      139 GETTABLEKS                       R17 R17 K40 ["tangentAutoButton"]
-      141 JUMP                             ; [+4]
-      142 GETTABLEKS                       R17 R2 K37 ["curveTheme"]
-      144 GETTABLEKS                       R17 R17 K41 ["tangentDefinedButton"]
-      146 SETTABLEKS                       R17 R16 K42 ["Image"]
-      148 GETTABLEKS                       R17 R2 K37 ["curveTheme"]
-      150 GETTABLEKS                       R17 R17 K38 ["tangentControlColor"]
-      152 SETTABLEKS                       R17 R16 K43 ["ImageColor3"]
-      154 LOADN                            R17 0
-      155 SETTABLEKS                       R17 R16 K44 ["ImageTransparency"]
-      157 LOADN                            R17 1
-      158 SETTABLEKS                       R17 R16 K20 ["BackgroundTransparency"]
-      160 LOADB                            R17 0
-      161 SETTABLEKS                       R17 R16 K45 ["AutoButtonColor"]
-      163 LOADN                            R17 1
-      164 SETTABLEKS                       R17 R16 K21 ["BorderSizePixel"]
-      166 GETTABLEKS                       R17 R2 K37 ["curveTheme"]
-      168 GETTABLEKS                       R17 R17 K38 ["tangentControlColor"]
-      170 SETTABLEKS                       R17 R16 K46 ["BorderColor3"]
-      172 GETTABLEKS                       R17 R2 K37 ["curveTheme"]
-      174 GETTABLEKS                       R17 R17 K38 ["tangentControlColor"]
-      176 SETTABLEKS                       R17 R16 K35 ["BackgroundColor3"]
-      178 GETUPVAL                         R17 1
-      179 GETTABLEKS                       R17 R17 K47 ["Event"]
-      181 GETTABLEKS                       R17 R17 K48 ["MouseButton2Click"]
-      183 GETTABLEKS                       R18 R1 K49 ["OnRightClick"]
-      185 SETTABLE                         R18 R16 R17
-      186 GETUPVAL                         R17 1
-      187 GETTABLEKS                       R17 R17 K47 ["Event"]
-      189 GETTABLEKS                       R17 R17 K50 ["InputBegan"]
-      191 GETTABLEKS                       R18 R1 K51 ["OnInputBegan"]
-      193 SETTABLE                         R18 R16 R17
-      194 GETUPVAL                         R17 1
-      195 GETTABLEKS                       R17 R17 K47 ["Event"]
-      197 GETTABLEKS                       R17 R17 K52 ["InputEnded"]
-      199 GETTABLEKS                       R18 R1 K53 ["OnInputEnded"]
-      201 SETTABLE                         R18 R16 R17
-      202 CALL                             R14 2 1
-      203 SETTABLEKS                       R14 R13 K33 ["Control"]
-      205 CALL                             R10 3 -1
-      206 RETURN                           R10 -1
+      120 JUMP                             ; [+1]
+      121 LOADN                            R18 1
+      122 LOADK                            R19 K28 [0.5]
+      123 CALL                             R17 2 1
+      124 SETTABLEKS                       R17 R16 K2 ["Position"]
+      126 JUMPIFNOT                        R7 ; [+5]
+      127 GETTABLEKS                       R17 R2 K40 ["curveTheme"]
+      129 GETTABLEKS                       R17 R17 K43 ["tangentAutoButton"]
+      131 JUMP                             ; [+4]
+      132 GETTABLEKS                       R17 R2 K40 ["curveTheme"]
+      134 GETTABLEKS                       R17 R17 K44 ["tangentDefinedButton"]
+      136 SETTABLEKS                       R17 R16 K45 ["Image"]
+      138 GETTABLEKS                       R17 R2 K40 ["curveTheme"]
+      140 GETTABLEKS                       R17 R17 K41 ["tangentControlColor"]
+      142 SETTABLEKS                       R17 R16 K46 ["ImageColor3"]
+      144 LOADN                            R17 0
+      145 SETTABLEKS                       R17 R16 K47 ["ImageTransparency"]
+      147 LOADN                            R17 1
+      148 SETTABLEKS                       R17 R16 K20 ["BackgroundTransparency"]
+      150 LOADB                            R17 0
+      151 SETTABLEKS                       R17 R16 K48 ["AutoButtonColor"]
+      153 LOADN                            R17 1
+      154 SETTABLEKS                       R17 R16 K21 ["BorderSizePixel"]
+      156 GETTABLEKS                       R17 R2 K40 ["curveTheme"]
+      158 GETTABLEKS                       R17 R17 K41 ["tangentControlColor"]
+      160 SETTABLEKS                       R17 R16 K49 ["BorderColor3"]
+      162 GETTABLEKS                       R17 R2 K40 ["curveTheme"]
+      164 GETTABLEKS                       R17 R17 K41 ["tangentControlColor"]
+      166 SETTABLEKS                       R17 R16 K36 ["BackgroundColor3"]
+      168 GETUPVAL                         R17 1
+      169 GETTABLEKS                       R17 R17 K50 ["Event"]
+      171 GETTABLEKS                       R17 R17 K51 ["MouseButton2Click"]
+      173 GETTABLEKS                       R18 R1 K52 ["OnRightClick"]
+      175 SETTABLE                         R18 R16 R17
+      176 GETUPVAL                         R17 1
+      177 GETTABLEKS                       R17 R17 K50 ["Event"]
+      179 GETTABLEKS                       R17 R17 K53 ["InputBegan"]
+      181 GETTABLEKS                       R18 R1 K54 ["OnInputBegan"]
+      183 SETTABLE                         R18 R16 R17
+      184 GETUPVAL                         R17 1
+      185 GETTABLEKS                       R17 R17 K50 ["Event"]
+      187 GETTABLEKS                       R17 R17 K55 ["InputEnded"]
+      189 GETTABLEKS                       R18 R1 K56 ["OnInputEnded"]
+      191 SETTABLE                         R18 R16 R17
+      192 CALL                             R14 2 1
+      193 SETTABLEKS                       R14 R13 K34 ["Control"]
+      195 CALL                             R10 3 -1
+      196 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

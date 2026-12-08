@@ -46,144 +46,140 @@ PROTO_1:
        58 LOADNIL                          R10
        59 MOVE                             R11 R9
        60 GETTABLEKS                       R12 R1 K27 ["UseGridLayout"]
-       62 JUMPIFNOT                        R12 ; [+50]
+       62 JUMPIFNOT                        R12 ; [+46]
        63 NEWTABLE                         R12 0 1
        65 GETUPVAL                         R13 0
        66 GETTABLEKS                       R13 R13 K17 ["createElement"]
        68 LOADK                            R14 K28 ["UIGridLayout"]
        69 NEWTABLE                         R15 8 0
-       71 GETIMPORT                        R16 K30 [UDim2.new]
-       73 LOADN                            R17 0
-       74 GETTABLEKS                       R18 R2 K31 ["SCREEN_CHOOSE_GAME"]
-       76 GETTABLEKS                       R18 R18 K32 ["ICON_SIZE"]
-       78 LOADN                            R19 0
-       79 LOADN                            R20 25
-       80 CALL                             R16 4 1
-       81 SETTABLEKS                       R16 R15 K33 ["CellSize"]
-       83 GETIMPORT                        R16 K30 [UDim2.new]
-       85 LOADN                            R17 0
-       86 GETTABLEKS                       R18 R2 K31 ["SCREEN_CHOOSE_GAME"]
-       88 GETTABLEKS                       R18 R18 K34 ["CELL_PADDING_X"]
-       90 LOADN                            R19 0
-       91 LOADN                            R20 2
-       92 CALL                             R16 4 1
-       93 SETTABLEKS                       R16 R15 K35 ["CellPadding"]
-       95 GETUPVAL                         R16 0
-       96 GETTABLEKS                       R16 R16 K36 ["Ref"]
-       98 GETTABLEKS                       R17 R0 K37 ["layoutRef"]
-      100 SETTABLE                         R17 R15 R16
-      101 LOADN                            R16 2
-      102 SETTABLEKS                       R16 R15 K38 ["FillDirectionMaxCells"]
-      104 GETIMPORT                        R16 K41 [Enum.FillDirection.Vertical]
-      106 SETTABLEKS                       R16 R15 K39 ["FillDirection"]
-      108 CALL                             R13 2 -1
-      109 SETLIST                          R12 R13 -1 [1]
-      111 MOVE                             R10 R12
-      112 MOVE                             R11 R10
-      113 GETIMPORT                        R12 K43 [ipairs]
-      115 MOVE                             R13 R5
-      116 CALL                             R12 1 3
-      117 FORGPREP_INEXT                   R12
-      118 MOVE                             R18 R11
-      119 GETUPVAL                         R19 0
-      120 GETTABLEKS                       R19 R19 K17 ["createElement"]
-      122 GETUPVAL                         R20 1
-      123 DUPTABLE                         R21 K49 [{"Checked", "Disabled", "Key", "LayoutOrder", "OnClick", "Text"}]
-      124 LOADB                            R22 0
-      125 GETTABLEKS                       R23 R16 K50 ["Selected"]
-      127 JUMPIFEQKNIL                     R23 ; [+3]
-      129 GETTABLEKS                       R22 R16 K50 ["Selected"]
-      131 SETTABLEKS                       R22 R21 K44 ["Checked"]
-      133 NOT                              R22 R6
-      134 SETTABLEKS                       R22 R21 K45 ["Disabled"]
-      136 GETTABLEKS                       R22 R16 K51 ["Id"]
-      138 SETTABLEKS                       R22 R21 K46 ["Key"]
-      140 SETTABLEKS                       R15 R21 K4 ["LayoutOrder"]
-      142 NEWCLOSURE                       R22 P0
-      143 CAPTURE                          VAL R7
-      144 CAPTURE                          VAL R16
-      145 SETTABLEKS                       R22 R21 K47 ["OnClick"]
-      147 GETTABLEKS                       R22 R16 K2 ["Title"]
-      149 SETTABLEKS                       R22 R21 K48 ["Text"]
-      151 DUPTABLE                         R22 K53 [{"Link"}]
-      152 GETTABLEKS                       R23 R16 K54 ["LinkTextFrame"]
-      154 SETTABLEKS                       R23 R22 K52 ["Link"]
-      156 CALL                             R19 3 -1
-      157 FASTCALL                         TABLE_INSERT ; [+2]
-      158 GETIMPORT                        R17 K56 [table.insert]
-      160 CALL                             R17 -1 0
-      161 FORGLOOP                         R12 2 [inext] ; [-44]
-      163 GETTABLEKS                       R12 R1 K27 ["UseGridLayout"]
-      165 JUMPIFNOT                        R12 ; [+14]
-      166 GETIMPORT                        R12 K43 [ipairs]
-      168 MOVE                             R13 R10
-      169 CALL                             R12 1 3
-      170 FORGPREP_INEXT                   R12
-      171 FASTCALL2                        TABLE_INSERT R9 R16 ; [+5]
-      173 MOVE                             R18 R9
-      174 MOVE                             R19 R16
-      175 GETIMPORT                        R17 K56 [table.insert]
-      177 CALL                             R17 2 0
-      178 FORGLOOP                         R12 2 [inext] ; [-8]
-      180 GETUPVAL                         R13 0
-      181 GETTABLEKS                       R13 R13 K57 ["Children"]
-      183 GETTABLE                         R12 R1 R13
-      184 JUMPIFNOT                        R12 ; [+12]
-      185 GETUPVAL                         R12 2
-      186 GETTABLEKS                       R12 R12 K58 ["Dictionary"]
-      188 GETTABLEKS                       R12 R12 K59 ["join"]
-      190 GETUPVAL                         R14 0
-      191 GETTABLEKS                       R14 R14 K57 ["Children"]
-      193 GETTABLE                         R13 R1 R14
-      194 MOVE                             R14 R9
-      195 CALL                             R12 2 1
-      196 MOVE                             R9 R12
-      197 JUMPIFNOT                        R8 ; [+43]
-      198 GETUPVAL                         R12 0
-      199 GETTABLEKS                       R12 R12 K17 ["createElement"]
-      201 LOADK                            R13 K60 ["TextLabel"]
-      202 DUPTABLE                         R14 K69 [{["LayoutOrder"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextSize"] = 16, ["TextXAlignment"], ["TextYAlignment"], ["Font"], ["TextColor3"]}]
-      203 LENGTH                           R16 R5
-      204 ADDK                             R15 R16 K3 [1]
-      205 SETTABLEKS                       R15 R14 K4 ["LayoutOrder"]
-      207 GETIMPORT                        R15 K30 [UDim2.new]
-      209 LOADN                            R16 1
-      210 LOADN                            R17 0
-      211 LOADN                            R18 0
-      212 LOADN                            R19 20
-      213 CALL                             R15 4 1
-      214 SETTABLEKS                       R15 R14 K61 ["Size"]
-      216 SETTABLEKS                       R8 R14 K48 ["Text"]
-      218 GETIMPORT                        R15 K71 [Enum.TextXAlignment.Left]
-      220 SETTABLEKS                       R15 R14 K65 ["TextXAlignment"]
-      222 GETIMPORT                        R15 K73 [Enum.TextYAlignment.Center]
-      224 SETTABLEKS                       R15 R14 K66 ["TextYAlignment"]
-      226 GETTABLEKS                       R15 R2 K74 ["checkboxset"]
-      228 GETTABLEKS                       R15 R15 K75 ["font"]
-      230 SETTABLEKS                       R15 R14 K67 ["Font"]
-      232 GETTABLEKS                       R15 R2 K74 ["checkboxset"]
-      234 GETTABLEKS                       R15 R15 K76 ["error"]
-      236 SETTABLEKS                       R15 R14 K68 ["TextColor3"]
-      238 CALL                             R12 2 1
-      239 SETTABLEKS                       R12 R9 K77 ["Error"]
-      241 LENGTH                           R13 R5
-      242 MULK                             R12 R13 K78 [28]
-      243 GETTABLEKS                       R13 R1 K79 ["MaxHeight"]
-      245 JUMPIFNOT                        R13 ; [+3]
-      246 GETTABLEKS                       R13 R1 K79 ["MaxHeight"]
-      248 ADD                              R12 R12 R13
-      249 GETTABLEKS                       R13 R1 K80 ["AbsoluteMaxHeight"]
-      251 JUMPIFNOT                        R13 ; [+2]
-      252 GETTABLEKS                       R12 R1 K80 ["AbsoluteMaxHeight"]
-      254 GETUPVAL                         R13 0
-      255 GETTABLEKS                       R13 R13 K17 ["createElement"]
-      257 GETUPVAL                         R14 3
-      258 DUPTABLE                         R15 K81 [{"LayoutOrder", "Title"}]
-      259 SETTABLEKS                       R4 R15 K4 ["LayoutOrder"]
-      261 SETTABLEKS                       R3 R15 K2 ["Title"]
-      263 MOVE                             R16 R9
-      264 CALL                             R13 3 -1
-      265 RETURN                           R13 -1
+       71 GETIMPORT                        R16 K31 [UDim2.fromOffset]
+       73 GETTABLEKS                       R17 R2 K32 ["SCREEN_CHOOSE_GAME"]
+       75 GETTABLEKS                       R17 R17 K33 ["ICON_SIZE"]
+       77 LOADN                            R18 25
+       78 CALL                             R16 2 1
+       79 SETTABLEKS                       R16 R15 K34 ["CellSize"]
+       81 GETIMPORT                        R16 K31 [UDim2.fromOffset]
+       83 GETTABLEKS                       R17 R2 K32 ["SCREEN_CHOOSE_GAME"]
+       85 GETTABLEKS                       R17 R17 K35 ["CELL_PADDING_X"]
+       87 LOADN                            R18 2
+       88 CALL                             R16 2 1
+       89 SETTABLEKS                       R16 R15 K36 ["CellPadding"]
+       91 GETUPVAL                         R16 0
+       92 GETTABLEKS                       R16 R16 K37 ["Ref"]
+       94 GETTABLEKS                       R17 R0 K38 ["layoutRef"]
+       96 SETTABLE                         R17 R15 R16
+       97 LOADN                            R16 2
+       98 SETTABLEKS                       R16 R15 K39 ["FillDirectionMaxCells"]
+      100 GETIMPORT                        R16 K42 [Enum.FillDirection.Vertical]
+      102 SETTABLEKS                       R16 R15 K40 ["FillDirection"]
+      104 CALL                             R13 2 -1
+      105 SETLIST                          R12 R13 -1 [1]
+      107 MOVE                             R10 R12
+      108 MOVE                             R11 R10
+      109 GETIMPORT                        R12 K44 [ipairs]
+      111 MOVE                             R13 R5
+      112 CALL                             R12 1 3
+      113 FORGPREP_INEXT                   R12
+      114 MOVE                             R18 R11
+      115 GETUPVAL                         R19 0
+      116 GETTABLEKS                       R19 R19 K17 ["createElement"]
+      118 GETUPVAL                         R20 1
+      119 DUPTABLE                         R21 K50 [{"Checked", "Disabled", "Key", "LayoutOrder", "OnClick", "Text"}]
+      120 LOADB                            R22 0
+      121 GETTABLEKS                       R23 R16 K51 ["Selected"]
+      123 JUMPIFEQKNIL                     R23 ; [+3]
+      125 GETTABLEKS                       R22 R16 K51 ["Selected"]
+      127 SETTABLEKS                       R22 R21 K45 ["Checked"]
+      129 NOT                              R22 R6
+      130 SETTABLEKS                       R22 R21 K46 ["Disabled"]
+      132 GETTABLEKS                       R22 R16 K52 ["Id"]
+      134 SETTABLEKS                       R22 R21 K47 ["Key"]
+      136 SETTABLEKS                       R15 R21 K4 ["LayoutOrder"]
+      138 NEWCLOSURE                       R22 P0
+      139 CAPTURE                          VAL R7
+      140 CAPTURE                          VAL R16
+      141 SETTABLEKS                       R22 R21 K48 ["OnClick"]
+      143 GETTABLEKS                       R22 R16 K2 ["Title"]
+      145 SETTABLEKS                       R22 R21 K49 ["Text"]
+      147 DUPTABLE                         R22 K54 [{"Link"}]
+      148 GETTABLEKS                       R23 R16 K55 ["LinkTextFrame"]
+      150 SETTABLEKS                       R23 R22 K53 ["Link"]
+      152 CALL                             R19 3 -1
+      153 FASTCALL                         TABLE_INSERT ; [+2]
+      154 GETIMPORT                        R17 K57 [table.insert]
+      156 CALL                             R17 -1 0
+      157 FORGLOOP                         R12 2 [inext] ; [-44]
+      159 GETTABLEKS                       R12 R1 K27 ["UseGridLayout"]
+      161 JUMPIFNOT                        R12 ; [+14]
+      162 GETIMPORT                        R12 K44 [ipairs]
+      164 MOVE                             R13 R10
+      165 CALL                             R12 1 3
+      166 FORGPREP_INEXT                   R12
+      167 FASTCALL2                        TABLE_INSERT R9 R16 ; [+5]
+      169 MOVE                             R18 R9
+      170 MOVE                             R19 R16
+      171 GETIMPORT                        R17 K57 [table.insert]
+      173 CALL                             R17 2 0
+      174 FORGLOOP                         R12 2 [inext] ; [-8]
+      176 GETUPVAL                         R13 0
+      177 GETTABLEKS                       R13 R13 K58 ["Children"]
+      179 GETTABLE                         R12 R1 R13
+      180 JUMPIFNOT                        R12 ; [+12]
+      181 GETUPVAL                         R12 2
+      182 GETTABLEKS                       R12 R12 K59 ["Dictionary"]
+      184 GETTABLEKS                       R12 R12 K60 ["join"]
+      186 GETUPVAL                         R14 0
+      187 GETTABLEKS                       R14 R14 K58 ["Children"]
+      189 GETTABLE                         R13 R1 R14
+      190 MOVE                             R14 R9
+      191 CALL                             R12 2 1
+      192 MOVE                             R9 R12
+      193 JUMPIFNOT                        R8 ; [+43]
+      194 GETUPVAL                         R12 0
+      195 GETTABLEKS                       R12 R12 K17 ["createElement"]
+      197 LOADK                            R13 K61 ["TextLabel"]
+      198 DUPTABLE                         R14 K70 [{["LayoutOrder"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextSize"] = 16, ["TextXAlignment"], ["TextYAlignment"], ["Font"], ["TextColor3"]}]
+      199 LENGTH                           R16 R5
+      200 ADDK                             R15 R16 K3 [1]
+      201 SETTABLEKS                       R15 R14 K4 ["LayoutOrder"]
+      203 GETIMPORT                        R15 K71 [UDim2.new]
+      205 LOADN                            R16 1
+      206 LOADN                            R17 0
+      207 LOADN                            R18 0
+      208 LOADN                            R19 20
+      209 CALL                             R15 4 1
+      210 SETTABLEKS                       R15 R14 K62 ["Size"]
+      212 SETTABLEKS                       R8 R14 K49 ["Text"]
+      214 GETIMPORT                        R15 K73 [Enum.TextXAlignment.Left]
+      216 SETTABLEKS                       R15 R14 K66 ["TextXAlignment"]
+      218 GETIMPORT                        R15 K75 [Enum.TextYAlignment.Center]
+      220 SETTABLEKS                       R15 R14 K67 ["TextYAlignment"]
+      222 GETTABLEKS                       R15 R2 K76 ["checkboxset"]
+      224 GETTABLEKS                       R15 R15 K77 ["font"]
+      226 SETTABLEKS                       R15 R14 K68 ["Font"]
+      228 GETTABLEKS                       R15 R2 K76 ["checkboxset"]
+      230 GETTABLEKS                       R15 R15 K78 ["error"]
+      232 SETTABLEKS                       R15 R14 K69 ["TextColor3"]
+      234 CALL                             R12 2 1
+      235 SETTABLEKS                       R12 R9 K79 ["Error"]
+      237 LENGTH                           R13 R5
+      238 MULK                             R12 R13 K80 [28]
+      239 GETTABLEKS                       R13 R1 K81 ["MaxHeight"]
+      241 JUMPIFNOT                        R13 ; [+3]
+      242 GETTABLEKS                       R13 R1 K81 ["MaxHeight"]
+      244 ADD                              R12 R12 R13
+      245 GETTABLEKS                       R13 R1 K82 ["AbsoluteMaxHeight"]
+      247 JUMPIFNOT                        R13 ; [+2]
+      248 GETTABLEKS                       R12 R1 K82 ["AbsoluteMaxHeight"]
+      250 GETUPVAL                         R13 0
+      251 GETTABLEKS                       R13 R13 K17 ["createElement"]
+      253 GETUPVAL                         R14 3
+      254 DUPTABLE                         R15 K83 [{"LayoutOrder", "Title"}]
+      255 SETTABLEKS                       R4 R15 K4 ["LayoutOrder"]
+      257 SETTABLEKS                       R3 R15 K2 ["Title"]
+      259 MOVE                             R16 R9
+      260 CALL                             R13 3 -1
+      261 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0

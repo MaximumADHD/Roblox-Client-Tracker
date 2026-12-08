@@ -35,352 +35,352 @@ PROTO_1:
        32 LOADK                            R5 K17 [4.5]
        33 CALL                             R2 3 1
        34 SETTABLEKS                       R2 R1 K14 ["CFrame"]
-       36 LOADK                            R2 K18 ["Smooth"]
-       37 SETTABLEKS                       R2 R1 K19 ["BottomSurface"]
-       39 LOADK                            R2 K18 ["Smooth"]
-       40 SETTABLEKS                       R2 R1 K20 ["TopSurface"]
-       42 SETTABLEKS                       R1 R0 K21 ["PrimaryPart"]
-       44 GETIMPORT                        R2 K2 [Instance.new]
-       46 LOADK                            R3 K6 ["Part"]
-       47 CALL                             R2 1 1
-       48 LOADK                            R3 K22 ["Torso"]
-       49 SETTABLEKS                       R3 R2 K5 ["Name"]
-       51 LOADB                            R3 0
-       52 SETTABLEKS                       R3 R2 K8 ["Anchored"]
-       54 LOADB                            R3 0
-       55 SETTABLEKS                       R3 R2 K9 ["CanCollide"]
-       57 LOADK                            R3 K11 [{2, 2, 1}]
-       58 SETTABLEKS                       R3 R2 K12 ["Size"]
-       60 SETTABLEKS                       R0 R2 K13 ["Parent"]
-       62 GETIMPORT                        R3 K15 [CFrame.new]
-       64 LOADN                            R4 0
-       65 LOADK                            R5 K16 [5.2]
-       66 LOADK                            R6 K17 [4.5]
-       67 CALL                             R3 3 1
-       68 SETTABLEKS                       R3 R2 K14 ["CFrame"]
-       70 LOADK                            R3 K18 ["Smooth"]
-       71 SETTABLEKS                       R3 R2 K19 ["BottomSurface"]
-       73 LOADK                            R3 K18 ["Smooth"]
-       74 SETTABLEKS                       R3 R2 K20 ["TopSurface"]
-       76 GETIMPORT                        R3 K15 [CFrame.new]
-       78 LOADN                            R4 0
-       79 LOADN                            R5 0
-       80 LOADN                            R6 0
-       81 LOADN                            R7 -1
-       82 LOADN                            R8 0
-       83 LOADN                            R9 0
-       84 LOADN                            R10 0
-       85 LOADN                            R11 0
-       86 LOADN                            R12 1
-       87 LOADN                            R13 0
-       88 LOADN                            R14 1
-       89 LOADN                            R15 0
-       90 CALL                             R3 12 1
-       91 GETIMPORT                        R4 K2 [Instance.new]
-       93 LOADK                            R5 K23 ["Motor6D"]
-       94 CALL                             R4 1 1
-       95 SETTABLEKS                       R1 R4 K24 ["Part0"]
-       97 SETTABLEKS                       R2 R4 K25 ["Part1"]
-       99 SETTABLEKS                       R3 R4 K26 ["C0"]
-      101 SETTABLEKS                       R3 R4 K27 ["C1"]
-      103 SETTABLEKS                       R1 R4 K13 ["Parent"]
-      105 LOADK                            R5 K28 ["Root Hip"]
-      106 SETTABLEKS                       R5 R4 K5 ["Name"]
-      108 LOADK                            R5 K29 [0.1]
-      109 SETTABLEKS                       R5 R4 K30 ["MaxVelocity"]
-      111 GETIMPORT                        R5 K2 [Instance.new]
-      113 LOADK                            R6 K6 ["Part"]
-      114 MOVE                             R7 R0
-      115 CALL                             R5 2 1
-      116 LOADK                            R6 K31 ["Left Leg"]
-      117 SETTABLEKS                       R6 R5 K5 ["Name"]
-      119 LOADB                            R6 0
-      120 SETTABLEKS                       R6 R5 K8 ["Anchored"]
-      122 LOADB                            R6 0
-      123 SETTABLEKS                       R6 R5 K9 ["CanCollide"]
-      125 LOADK                            R6 K32 [{1, 2, 1}]
-      126 SETTABLEKS                       R6 R5 K12 ["Size"]
-      128 GETIMPORT                        R6 K15 [CFrame.new]
-      130 LOADK                            R7 K33 [0.5]
-      131 LOADK                            R8 K34 [3.2]
-      132 LOADK                            R9 K17 [4.5]
-      133 CALL                             R6 3 1
-      134 SETTABLEKS                       R6 R5 K14 ["CFrame"]
-      136 LOADK                            R6 K18 ["Smooth"]
-      137 SETTABLEKS                       R6 R5 K19 ["BottomSurface"]
-      139 LOADK                            R6 K18 ["Smooth"]
-      140 SETTABLEKS                       R6 R5 K20 ["TopSurface"]
-      142 GETIMPORT                        R7 K15 [CFrame.new]
-      144 LOADN                            R8 -1
-      145 LOADN                            R9 -1
-      146 LOADN                            R10 0
-      147 CALL                             R7 3 1
-      148 GETIMPORT                        R8 K36 [CFrame.fromAxisAngle]
-      150 LOADK                            R9 K37 [{0, 1, 0}]
-      151 LOADK                            R10 K38 [-1.5707963267948966]
-      152 CALL                             R8 2 1
-      153 MUL                              R6 R7 R8
-      154 GETIMPORT                        R8 K15 [CFrame.new]
-      156 LOADK                            R9 K39 [-0.5]
-      157 LOADN                            R10 1
-      158 LOADN                            R11 0
-      159 CALL                             R8 3 1
-      160 GETIMPORT                        R9 K36 [CFrame.fromAxisAngle]
-      162 LOADK                            R10 K37 [{0, 1, 0}]
-      163 LOADK                            R11 K38 [-1.5707963267948966]
-      164 CALL                             R9 2 1
-      165 MUL                              R7 R8 R9
-      166 GETIMPORT                        R8 K2 [Instance.new]
-      168 LOADK                            R9 K23 ["Motor6D"]
-      169 CALL                             R8 1 1
-      170 SETTABLEKS                       R2 R8 K24 ["Part0"]
-      172 SETTABLEKS                       R5 R8 K25 ["Part1"]
-      174 SETTABLEKS                       R6 R8 K26 ["C0"]
-      176 SETTABLEKS                       R7 R8 K27 ["C1"]
-      178 SETTABLEKS                       R2 R8 K13 ["Parent"]
-      180 LOADK                            R9 K40 ["Left Hip"]
-      181 SETTABLEKS                       R9 R8 K5 ["Name"]
-      183 LOADK                            R9 K29 [0.1]
-      184 SETTABLEKS                       R9 R8 K30 ["MaxVelocity"]
-      186 GETIMPORT                        R9 K2 [Instance.new]
-      188 LOADK                            R10 K6 ["Part"]
-      189 MOVE                             R11 R0
-      190 CALL                             R9 2 1
-      191 LOADK                            R10 K41 ["Right Leg"]
-      192 SETTABLEKS                       R10 R9 K5 ["Name"]
-      194 LOADB                            R10 0
-      195 SETTABLEKS                       R10 R9 K8 ["Anchored"]
-      197 LOADB                            R10 0
-      198 SETTABLEKS                       R10 R9 K9 ["CanCollide"]
-      200 LOADK                            R10 K32 [{1, 2, 1}]
-      201 SETTABLEKS                       R10 R9 K12 ["Size"]
-      203 GETIMPORT                        R10 K15 [CFrame.new]
-      205 LOADK                            R11 K39 [-0.5]
-      206 LOADK                            R12 K34 [3.2]
-      207 LOADK                            R13 K17 [4.5]
-      208 CALL                             R10 3 1
-      209 SETTABLEKS                       R10 R9 K14 ["CFrame"]
-      211 LOADK                            R10 K18 ["Smooth"]
-      212 SETTABLEKS                       R10 R9 K19 ["BottomSurface"]
-      214 LOADK                            R10 K18 ["Smooth"]
-      215 SETTABLEKS                       R10 R9 K20 ["TopSurface"]
-      217 GETIMPORT                        R11 K15 [CFrame.new]
-      219 LOADN                            R12 1
-      220 LOADN                            R13 -1
-      221 LOADN                            R14 0
-      222 CALL                             R11 3 1
-      223 GETIMPORT                        R12 K36 [CFrame.fromAxisAngle]
-      225 LOADK                            R13 K42 [{0, -1, 0}]
-      226 LOADK                            R14 K38 [-1.5707963267948966]
-      227 CALL                             R12 2 1
-      228 MUL                              R10 R11 R12
-      229 GETIMPORT                        R12 K15 [CFrame.new]
-      231 LOADK                            R13 K33 [0.5]
-      232 LOADN                            R14 1
-      233 LOADN                            R15 0
-      234 CALL                             R12 3 1
-      235 GETIMPORT                        R13 K36 [CFrame.fromAxisAngle]
-      237 LOADK                            R14 K37 [{0, 1, 0}]
-      238 LOADK                            R15 K43 [1.5707963267948966]
-      239 CALL                             R13 2 1
-      240 MUL                              R11 R12 R13
-      241 GETIMPORT                        R12 K2 [Instance.new]
-      243 LOADK                            R13 K23 ["Motor6D"]
-      244 CALL                             R12 1 1
-      245 SETTABLEKS                       R2 R12 K24 ["Part0"]
-      247 SETTABLEKS                       R9 R12 K25 ["Part1"]
-      249 SETTABLEKS                       R10 R12 K26 ["C0"]
-      251 SETTABLEKS                       R11 R12 K27 ["C1"]
-      253 SETTABLEKS                       R2 R12 K13 ["Parent"]
-      255 LOADK                            R13 K44 ["Right Hip"]
-      256 SETTABLEKS                       R13 R12 K5 ["Name"]
-      258 LOADK                            R13 K29 [0.1]
-      259 SETTABLEKS                       R13 R12 K30 ["MaxVelocity"]
-      261 GETIMPORT                        R13 K2 [Instance.new]
-      263 LOADK                            R14 K6 ["Part"]
-      264 MOVE                             R15 R0
-      265 CALL                             R13 2 1
-      266 LOADK                            R14 K45 ["Left Arm"]
-      267 SETTABLEKS                       R14 R13 K5 ["Name"]
-      269 LOADB                            R14 0
-      270 SETTABLEKS                       R14 R13 K8 ["Anchored"]
-      272 LOADB                            R14 0
-      273 SETTABLEKS                       R14 R13 K9 ["CanCollide"]
-      275 LOADK                            R14 K32 [{1, 2, 1}]
-      276 SETTABLEKS                       R14 R13 K12 ["Size"]
-      278 GETIMPORT                        R14 K15 [CFrame.new]
-      280 LOADK                            R15 K46 [1.5]
-      281 LOADK                            R16 K16 [5.2]
-      282 LOADK                            R17 K17 [4.5]
-      283 CALL                             R14 3 1
-      284 SETTABLEKS                       R14 R13 K14 ["CFrame"]
-      286 LOADK                            R14 K18 ["Smooth"]
-      287 SETTABLEKS                       R14 R13 K19 ["BottomSurface"]
-      289 LOADK                            R14 K18 ["Smooth"]
-      290 SETTABLEKS                       R14 R13 K20 ["TopSurface"]
-      292 GETIMPORT                        R15 K15 [CFrame.new]
-      294 LOADN                            R16 -1
-      295 LOADK                            R17 K33 [0.5]
-      296 LOADN                            R18 0
-      297 CALL                             R15 3 1
-      298 GETIMPORT                        R16 K36 [CFrame.fromAxisAngle]
-      300 LOADK                            R17 K37 [{0, 1, 0}]
-      301 LOADK                            R18 K38 [-1.5707963267948966]
-      302 CALL                             R16 2 1
-      303 MUL                              R14 R15 R16
-      304 GETIMPORT                        R16 K15 [CFrame.new]
-      306 LOADK                            R17 K33 [0.5]
-      307 LOADK                            R18 K33 [0.5]
-      308 LOADN                            R19 0
-      309 CALL                             R16 3 1
-      310 GETIMPORT                        R17 K36 [CFrame.fromAxisAngle]
-      312 LOADK                            R18 K37 [{0, 1, 0}]
-      313 LOADK                            R19 K38 [-1.5707963267948966]
-      314 CALL                             R17 2 1
-      315 MUL                              R15 R16 R17
-      316 GETIMPORT                        R16 K2 [Instance.new]
-      318 LOADK                            R17 K23 ["Motor6D"]
-      319 CALL                             R16 1 1
-      320 SETTABLEKS                       R2 R16 K24 ["Part0"]
-      322 SETTABLEKS                       R13 R16 K25 ["Part1"]
-      324 SETTABLEKS                       R14 R16 K26 ["C0"]
-      326 SETTABLEKS                       R15 R16 K27 ["C1"]
-      328 SETTABLEKS                       R2 R16 K13 ["Parent"]
-      330 LOADK                            R17 K47 ["Left Shoulder"]
-      331 SETTABLEKS                       R17 R16 K5 ["Name"]
-      333 LOADK                            R17 K29 [0.1]
-      334 SETTABLEKS                       R17 R16 K30 ["MaxVelocity"]
-      336 GETIMPORT                        R17 K2 [Instance.new]
-      338 LOADK                            R18 K6 ["Part"]
-      339 MOVE                             R19 R0
-      340 CALL                             R17 2 1
-      341 LOADK                            R18 K48 ["Right Arm"]
-      342 SETTABLEKS                       R18 R17 K5 ["Name"]
-      344 LOADB                            R18 0
-      345 SETTABLEKS                       R18 R17 K8 ["Anchored"]
-      347 LOADB                            R18 0
-      348 SETTABLEKS                       R18 R17 K9 ["CanCollide"]
-      350 LOADK                            R18 K32 [{1, 2, 1}]
-      351 SETTABLEKS                       R18 R17 K12 ["Size"]
-      353 GETIMPORT                        R18 K15 [CFrame.new]
-      355 LOADK                            R19 K49 [-1.5]
-      356 LOADK                            R20 K16 [5.2]
-      357 LOADK                            R21 K17 [4.5]
-      358 CALL                             R18 3 1
-      359 SETTABLEKS                       R18 R17 K14 ["CFrame"]
-      361 LOADK                            R18 K18 ["Smooth"]
-      362 SETTABLEKS                       R18 R17 K19 ["BottomSurface"]
-      364 LOADK                            R18 K18 ["Smooth"]
-      365 SETTABLEKS                       R18 R17 K20 ["TopSurface"]
-      367 GETIMPORT                        R19 K15 [CFrame.new]
-      369 LOADN                            R20 1
-      370 LOADK                            R21 K33 [0.5]
-      371 LOADN                            R22 0
-      372 CALL                             R19 3 1
-      373 GETIMPORT                        R20 K36 [CFrame.fromAxisAngle]
-      375 LOADK                            R21 K42 [{0, -1, 0}]
-      376 LOADK                            R22 K38 [-1.5707963267948966]
-      377 CALL                             R20 2 1
-      378 MUL                              R18 R19 R20
-      379 GETIMPORT                        R20 K15 [CFrame.new]
-      381 LOADK                            R21 K39 [-0.5]
-      382 LOADK                            R22 K33 [0.5]
-      383 LOADN                            R23 0
-      384 CALL                             R20 3 1
-      385 GETIMPORT                        R21 K36 [CFrame.fromAxisAngle]
-      387 LOADK                            R22 K37 [{0, 1, 0}]
-      388 LOADK                            R23 K43 [1.5707963267948966]
-      389 CALL                             R21 2 1
-      390 MUL                              R19 R20 R21
-      391 GETIMPORT                        R20 K2 [Instance.new]
-      393 LOADK                            R21 K23 ["Motor6D"]
-      394 CALL                             R20 1 1
-      395 SETTABLEKS                       R2 R20 K24 ["Part0"]
-      397 SETTABLEKS                       R17 R20 K25 ["Part1"]
-      399 SETTABLEKS                       R18 R20 K26 ["C0"]
-      401 SETTABLEKS                       R19 R20 K27 ["C1"]
-      403 SETTABLEKS                       R2 R20 K13 ["Parent"]
-      405 LOADK                            R21 K50 ["Right Shoulder"]
-      406 SETTABLEKS                       R21 R20 K5 ["Name"]
-      408 LOADK                            R21 K29 [0.1]
-      409 SETTABLEKS                       R21 R20 K30 ["MaxVelocity"]
-      411 GETIMPORT                        R21 K2 [Instance.new]
-      413 LOADK                            R22 K6 ["Part"]
-      414 MOVE                             R23 R0
-      415 CALL                             R21 2 1
-      416 LOADK                            R22 K51 ["Head"]
-      417 SETTABLEKS                       R22 R21 K5 ["Name"]
-      419 LOADB                            R22 0
-      420 SETTABLEKS                       R22 R21 K8 ["Anchored"]
-      422 LOADB                            R22 1
-      423 SETTABLEKS                       R22 R21 K9 ["CanCollide"]
-      425 LOADK                            R22 K52 [{2, 1, 1}]
-      426 SETTABLEKS                       R22 R21 K12 ["Size"]
-      428 GETIMPORT                        R22 K15 [CFrame.new]
-      430 LOADN                            R23 0
-      431 LOADK                            R24 K53 [6.7]
-      432 LOADK                            R25 K17 [4.5]
-      433 CALL                             R22 3 1
-      434 SETTABLEKS                       R22 R21 K14 ["CFrame"]
-      436 LOADK                            R22 K18 ["Smooth"]
-      437 SETTABLEKS                       R22 R21 K19 ["BottomSurface"]
-      439 LOADK                            R22 K18 ["Smooth"]
-      440 SETTABLEKS                       R22 R21 K20 ["TopSurface"]
-      442 GETIMPORT                        R22 K15 [CFrame.new]
-      444 LOADN                            R23 0
-      445 LOADN                            R24 1
-      446 LOADN                            R25 0
-      447 LOADN                            R26 -1
-      448 LOADN                            R27 0
-      449 LOADN                            R28 0
-      450 LOADN                            R29 0
-      451 LOADN                            R30 0
-      452 LOADN                            R31 1
-      453 LOADN                            R32 0
-      454 LOADN                            R33 1
-      455 LOADN                            R34 0
-      456 CALL                             R22 12 1
-      457 GETIMPORT                        R23 K15 [CFrame.new]
-      459 LOADN                            R24 0
-      460 LOADK                            R25 K39 [-0.5]
-      461 LOADN                            R26 0
-      462 LOADN                            R27 -1
+       36 GETIMPORT                        R2 K21 [Enum.SurfaceType.Smooth]
+       38 SETTABLEKS                       R2 R1 K22 ["BottomSurface"]
+       40 GETIMPORT                        R2 K21 [Enum.SurfaceType.Smooth]
+       42 SETTABLEKS                       R2 R1 K23 ["TopSurface"]
+       44 SETTABLEKS                       R1 R0 K24 ["PrimaryPart"]
+       46 GETIMPORT                        R2 K2 [Instance.new]
+       48 LOADK                            R3 K6 ["Part"]
+       49 CALL                             R2 1 1
+       50 LOADK                            R3 K25 ["Torso"]
+       51 SETTABLEKS                       R3 R2 K5 ["Name"]
+       53 LOADB                            R3 0
+       54 SETTABLEKS                       R3 R2 K8 ["Anchored"]
+       56 LOADB                            R3 0
+       57 SETTABLEKS                       R3 R2 K9 ["CanCollide"]
+       59 LOADK                            R3 K11 [{2, 2, 1}]
+       60 SETTABLEKS                       R3 R2 K12 ["Size"]
+       62 SETTABLEKS                       R0 R2 K13 ["Parent"]
+       64 GETIMPORT                        R3 K15 [CFrame.new]
+       66 LOADN                            R4 0
+       67 LOADK                            R5 K16 [5.2]
+       68 LOADK                            R6 K17 [4.5]
+       69 CALL                             R3 3 1
+       70 SETTABLEKS                       R3 R2 K14 ["CFrame"]
+       72 GETIMPORT                        R3 K21 [Enum.SurfaceType.Smooth]
+       74 SETTABLEKS                       R3 R2 K22 ["BottomSurface"]
+       76 GETIMPORT                        R3 K21 [Enum.SurfaceType.Smooth]
+       78 SETTABLEKS                       R3 R2 K23 ["TopSurface"]
+       80 GETIMPORT                        R3 K15 [CFrame.new]
+       82 LOADN                            R4 0
+       83 LOADN                            R5 0
+       84 LOADN                            R6 0
+       85 LOADN                            R7 -1
+       86 LOADN                            R8 0
+       87 LOADN                            R9 0
+       88 LOADN                            R10 0
+       89 LOADN                            R11 0
+       90 LOADN                            R12 1
+       91 LOADN                            R13 0
+       92 LOADN                            R14 1
+       93 LOADN                            R15 0
+       94 CALL                             R3 12 1
+       95 GETIMPORT                        R4 K2 [Instance.new]
+       97 LOADK                            R5 K26 ["Motor6D"]
+       98 CALL                             R4 1 1
+       99 SETTABLEKS                       R1 R4 K27 ["Part0"]
+      101 SETTABLEKS                       R2 R4 K28 ["Part1"]
+      103 SETTABLEKS                       R3 R4 K29 ["C0"]
+      105 SETTABLEKS                       R3 R4 K30 ["C1"]
+      107 SETTABLEKS                       R1 R4 K13 ["Parent"]
+      109 LOADK                            R5 K31 ["Root Hip"]
+      110 SETTABLEKS                       R5 R4 K5 ["Name"]
+      112 LOADK                            R5 K32 [0.1]
+      113 SETTABLEKS                       R5 R4 K33 ["MaxVelocity"]
+      115 GETIMPORT                        R5 K2 [Instance.new]
+      117 LOADK                            R6 K6 ["Part"]
+      118 MOVE                             R7 R0
+      119 CALL                             R5 2 1
+      120 LOADK                            R6 K34 ["Left Leg"]
+      121 SETTABLEKS                       R6 R5 K5 ["Name"]
+      123 LOADB                            R6 0
+      124 SETTABLEKS                       R6 R5 K8 ["Anchored"]
+      126 LOADB                            R6 0
+      127 SETTABLEKS                       R6 R5 K9 ["CanCollide"]
+      129 LOADK                            R6 K35 [{1, 2, 1}]
+      130 SETTABLEKS                       R6 R5 K12 ["Size"]
+      132 GETIMPORT                        R6 K15 [CFrame.new]
+      134 LOADK                            R7 K36 [0.5]
+      135 LOADK                            R8 K37 [3.2]
+      136 LOADK                            R9 K17 [4.5]
+      137 CALL                             R6 3 1
+      138 SETTABLEKS                       R6 R5 K14 ["CFrame"]
+      140 GETIMPORT                        R6 K21 [Enum.SurfaceType.Smooth]
+      142 SETTABLEKS                       R6 R5 K22 ["BottomSurface"]
+      144 GETIMPORT                        R6 K21 [Enum.SurfaceType.Smooth]
+      146 SETTABLEKS                       R6 R5 K23 ["TopSurface"]
+      148 GETIMPORT                        R7 K15 [CFrame.new]
+      150 LOADN                            R8 -1
+      151 LOADN                            R9 -1
+      152 LOADN                            R10 0
+      153 CALL                             R7 3 1
+      154 GETIMPORT                        R8 K39 [CFrame.fromAxisAngle]
+      156 LOADK                            R9 K40 [{0, 1, 0}]
+      157 LOADK                            R10 K41 [-1.5707963267948966]
+      158 CALL                             R8 2 1
+      159 MUL                              R6 R7 R8
+      160 GETIMPORT                        R8 K15 [CFrame.new]
+      162 LOADK                            R9 K42 [-0.5]
+      163 LOADN                            R10 1
+      164 LOADN                            R11 0
+      165 CALL                             R8 3 1
+      166 GETIMPORT                        R9 K39 [CFrame.fromAxisAngle]
+      168 LOADK                            R10 K40 [{0, 1, 0}]
+      169 LOADK                            R11 K41 [-1.5707963267948966]
+      170 CALL                             R9 2 1
+      171 MUL                              R7 R8 R9
+      172 GETIMPORT                        R8 K2 [Instance.new]
+      174 LOADK                            R9 K26 ["Motor6D"]
+      175 CALL                             R8 1 1
+      176 SETTABLEKS                       R2 R8 K27 ["Part0"]
+      178 SETTABLEKS                       R5 R8 K28 ["Part1"]
+      180 SETTABLEKS                       R6 R8 K29 ["C0"]
+      182 SETTABLEKS                       R7 R8 K30 ["C1"]
+      184 SETTABLEKS                       R2 R8 K13 ["Parent"]
+      186 LOADK                            R9 K43 ["Left Hip"]
+      187 SETTABLEKS                       R9 R8 K5 ["Name"]
+      189 LOADK                            R9 K32 [0.1]
+      190 SETTABLEKS                       R9 R8 K33 ["MaxVelocity"]
+      192 GETIMPORT                        R9 K2 [Instance.new]
+      194 LOADK                            R10 K6 ["Part"]
+      195 MOVE                             R11 R0
+      196 CALL                             R9 2 1
+      197 LOADK                            R10 K44 ["Right Leg"]
+      198 SETTABLEKS                       R10 R9 K5 ["Name"]
+      200 LOADB                            R10 0
+      201 SETTABLEKS                       R10 R9 K8 ["Anchored"]
+      203 LOADB                            R10 0
+      204 SETTABLEKS                       R10 R9 K9 ["CanCollide"]
+      206 LOADK                            R10 K35 [{1, 2, 1}]
+      207 SETTABLEKS                       R10 R9 K12 ["Size"]
+      209 GETIMPORT                        R10 K15 [CFrame.new]
+      211 LOADK                            R11 K42 [-0.5]
+      212 LOADK                            R12 K37 [3.2]
+      213 LOADK                            R13 K17 [4.5]
+      214 CALL                             R10 3 1
+      215 SETTABLEKS                       R10 R9 K14 ["CFrame"]
+      217 GETIMPORT                        R10 K21 [Enum.SurfaceType.Smooth]
+      219 SETTABLEKS                       R10 R9 K22 ["BottomSurface"]
+      221 GETIMPORT                        R10 K21 [Enum.SurfaceType.Smooth]
+      223 SETTABLEKS                       R10 R9 K23 ["TopSurface"]
+      225 GETIMPORT                        R11 K15 [CFrame.new]
+      227 LOADN                            R12 1
+      228 LOADN                            R13 -1
+      229 LOADN                            R14 0
+      230 CALL                             R11 3 1
+      231 GETIMPORT                        R12 K39 [CFrame.fromAxisAngle]
+      233 LOADK                            R13 K45 [{0, -1, 0}]
+      234 LOADK                            R14 K41 [-1.5707963267948966]
+      235 CALL                             R12 2 1
+      236 MUL                              R10 R11 R12
+      237 GETIMPORT                        R12 K15 [CFrame.new]
+      239 LOADK                            R13 K36 [0.5]
+      240 LOADN                            R14 1
+      241 LOADN                            R15 0
+      242 CALL                             R12 3 1
+      243 GETIMPORT                        R13 K39 [CFrame.fromAxisAngle]
+      245 LOADK                            R14 K40 [{0, 1, 0}]
+      246 LOADK                            R15 K46 [1.5707963267948966]
+      247 CALL                             R13 2 1
+      248 MUL                              R11 R12 R13
+      249 GETIMPORT                        R12 K2 [Instance.new]
+      251 LOADK                            R13 K26 ["Motor6D"]
+      252 CALL                             R12 1 1
+      253 SETTABLEKS                       R2 R12 K27 ["Part0"]
+      255 SETTABLEKS                       R9 R12 K28 ["Part1"]
+      257 SETTABLEKS                       R10 R12 K29 ["C0"]
+      259 SETTABLEKS                       R11 R12 K30 ["C1"]
+      261 SETTABLEKS                       R2 R12 K13 ["Parent"]
+      263 LOADK                            R13 K47 ["Right Hip"]
+      264 SETTABLEKS                       R13 R12 K5 ["Name"]
+      266 LOADK                            R13 K32 [0.1]
+      267 SETTABLEKS                       R13 R12 K33 ["MaxVelocity"]
+      269 GETIMPORT                        R13 K2 [Instance.new]
+      271 LOADK                            R14 K6 ["Part"]
+      272 MOVE                             R15 R0
+      273 CALL                             R13 2 1
+      274 LOADK                            R14 K48 ["Left Arm"]
+      275 SETTABLEKS                       R14 R13 K5 ["Name"]
+      277 LOADB                            R14 0
+      278 SETTABLEKS                       R14 R13 K8 ["Anchored"]
+      280 LOADB                            R14 0
+      281 SETTABLEKS                       R14 R13 K9 ["CanCollide"]
+      283 LOADK                            R14 K35 [{1, 2, 1}]
+      284 SETTABLEKS                       R14 R13 K12 ["Size"]
+      286 GETIMPORT                        R14 K15 [CFrame.new]
+      288 LOADK                            R15 K49 [1.5]
+      289 LOADK                            R16 K16 [5.2]
+      290 LOADK                            R17 K17 [4.5]
+      291 CALL                             R14 3 1
+      292 SETTABLEKS                       R14 R13 K14 ["CFrame"]
+      294 GETIMPORT                        R14 K21 [Enum.SurfaceType.Smooth]
+      296 SETTABLEKS                       R14 R13 K22 ["BottomSurface"]
+      298 GETIMPORT                        R14 K21 [Enum.SurfaceType.Smooth]
+      300 SETTABLEKS                       R14 R13 K23 ["TopSurface"]
+      302 GETIMPORT                        R15 K15 [CFrame.new]
+      304 LOADN                            R16 -1
+      305 LOADK                            R17 K36 [0.5]
+      306 LOADN                            R18 0
+      307 CALL                             R15 3 1
+      308 GETIMPORT                        R16 K39 [CFrame.fromAxisAngle]
+      310 LOADK                            R17 K40 [{0, 1, 0}]
+      311 LOADK                            R18 K41 [-1.5707963267948966]
+      312 CALL                             R16 2 1
+      313 MUL                              R14 R15 R16
+      314 GETIMPORT                        R16 K15 [CFrame.new]
+      316 LOADK                            R17 K36 [0.5]
+      317 LOADK                            R18 K36 [0.5]
+      318 LOADN                            R19 0
+      319 CALL                             R16 3 1
+      320 GETIMPORT                        R17 K39 [CFrame.fromAxisAngle]
+      322 LOADK                            R18 K40 [{0, 1, 0}]
+      323 LOADK                            R19 K41 [-1.5707963267948966]
+      324 CALL                             R17 2 1
+      325 MUL                              R15 R16 R17
+      326 GETIMPORT                        R16 K2 [Instance.new]
+      328 LOADK                            R17 K26 ["Motor6D"]
+      329 CALL                             R16 1 1
+      330 SETTABLEKS                       R2 R16 K27 ["Part0"]
+      332 SETTABLEKS                       R13 R16 K28 ["Part1"]
+      334 SETTABLEKS                       R14 R16 K29 ["C0"]
+      336 SETTABLEKS                       R15 R16 K30 ["C1"]
+      338 SETTABLEKS                       R2 R16 K13 ["Parent"]
+      340 LOADK                            R17 K50 ["Left Shoulder"]
+      341 SETTABLEKS                       R17 R16 K5 ["Name"]
+      343 LOADK                            R17 K32 [0.1]
+      344 SETTABLEKS                       R17 R16 K33 ["MaxVelocity"]
+      346 GETIMPORT                        R17 K2 [Instance.new]
+      348 LOADK                            R18 K6 ["Part"]
+      349 MOVE                             R19 R0
+      350 CALL                             R17 2 1
+      351 LOADK                            R18 K51 ["Right Arm"]
+      352 SETTABLEKS                       R18 R17 K5 ["Name"]
+      354 LOADB                            R18 0
+      355 SETTABLEKS                       R18 R17 K8 ["Anchored"]
+      357 LOADB                            R18 0
+      358 SETTABLEKS                       R18 R17 K9 ["CanCollide"]
+      360 LOADK                            R18 K35 [{1, 2, 1}]
+      361 SETTABLEKS                       R18 R17 K12 ["Size"]
+      363 GETIMPORT                        R18 K15 [CFrame.new]
+      365 LOADK                            R19 K52 [-1.5]
+      366 LOADK                            R20 K16 [5.2]
+      367 LOADK                            R21 K17 [4.5]
+      368 CALL                             R18 3 1
+      369 SETTABLEKS                       R18 R17 K14 ["CFrame"]
+      371 GETIMPORT                        R18 K21 [Enum.SurfaceType.Smooth]
+      373 SETTABLEKS                       R18 R17 K22 ["BottomSurface"]
+      375 GETIMPORT                        R18 K21 [Enum.SurfaceType.Smooth]
+      377 SETTABLEKS                       R18 R17 K23 ["TopSurface"]
+      379 GETIMPORT                        R19 K15 [CFrame.new]
+      381 LOADN                            R20 1
+      382 LOADK                            R21 K36 [0.5]
+      383 LOADN                            R22 0
+      384 CALL                             R19 3 1
+      385 GETIMPORT                        R20 K39 [CFrame.fromAxisAngle]
+      387 LOADK                            R21 K45 [{0, -1, 0}]
+      388 LOADK                            R22 K41 [-1.5707963267948966]
+      389 CALL                             R20 2 1
+      390 MUL                              R18 R19 R20
+      391 GETIMPORT                        R20 K15 [CFrame.new]
+      393 LOADK                            R21 K42 [-0.5]
+      394 LOADK                            R22 K36 [0.5]
+      395 LOADN                            R23 0
+      396 CALL                             R20 3 1
+      397 GETIMPORT                        R21 K39 [CFrame.fromAxisAngle]
+      399 LOADK                            R22 K40 [{0, 1, 0}]
+      400 LOADK                            R23 K46 [1.5707963267948966]
+      401 CALL                             R21 2 1
+      402 MUL                              R19 R20 R21
+      403 GETIMPORT                        R20 K2 [Instance.new]
+      405 LOADK                            R21 K26 ["Motor6D"]
+      406 CALL                             R20 1 1
+      407 SETTABLEKS                       R2 R20 K27 ["Part0"]
+      409 SETTABLEKS                       R17 R20 K28 ["Part1"]
+      411 SETTABLEKS                       R18 R20 K29 ["C0"]
+      413 SETTABLEKS                       R19 R20 K30 ["C1"]
+      415 SETTABLEKS                       R2 R20 K13 ["Parent"]
+      417 LOADK                            R21 K53 ["Right Shoulder"]
+      418 SETTABLEKS                       R21 R20 K5 ["Name"]
+      420 LOADK                            R21 K32 [0.1]
+      421 SETTABLEKS                       R21 R20 K33 ["MaxVelocity"]
+      423 GETIMPORT                        R21 K2 [Instance.new]
+      425 LOADK                            R22 K6 ["Part"]
+      426 MOVE                             R23 R0
+      427 CALL                             R21 2 1
+      428 LOADK                            R22 K54 ["Head"]
+      429 SETTABLEKS                       R22 R21 K5 ["Name"]
+      431 LOADB                            R22 0
+      432 SETTABLEKS                       R22 R21 K8 ["Anchored"]
+      434 LOADB                            R22 1
+      435 SETTABLEKS                       R22 R21 K9 ["CanCollide"]
+      437 LOADK                            R22 K55 [{2, 1, 1}]
+      438 SETTABLEKS                       R22 R21 K12 ["Size"]
+      440 GETIMPORT                        R22 K15 [CFrame.new]
+      442 LOADN                            R23 0
+      443 LOADK                            R24 K56 [6.7]
+      444 LOADK                            R25 K17 [4.5]
+      445 CALL                             R22 3 1
+      446 SETTABLEKS                       R22 R21 K14 ["CFrame"]
+      448 GETIMPORT                        R22 K21 [Enum.SurfaceType.Smooth]
+      450 SETTABLEKS                       R22 R21 K22 ["BottomSurface"]
+      452 GETIMPORT                        R22 K21 [Enum.SurfaceType.Smooth]
+      454 SETTABLEKS                       R22 R21 K23 ["TopSurface"]
+      456 GETIMPORT                        R22 K15 [CFrame.new]
+      458 LOADN                            R23 0
+      459 LOADN                            R24 1
+      460 LOADN                            R25 0
+      461 LOADN                            R26 -1
+      462 LOADN                            R27 0
       463 LOADN                            R28 0
       464 LOADN                            R29 0
       465 LOADN                            R30 0
-      466 LOADN                            R31 0
-      467 LOADN                            R32 1
-      468 LOADN                            R33 0
-      469 LOADN                            R34 1
-      470 LOADN                            R35 0
-      471 CALL                             R23 12 1
-      472 GETIMPORT                        R24 K2 [Instance.new]
-      474 LOADK                            R25 K23 ["Motor6D"]
-      475 CALL                             R24 1 1
-      476 SETTABLEKS                       R2 R24 K24 ["Part0"]
-      478 SETTABLEKS                       R21 R24 K25 ["Part1"]
-      480 SETTABLEKS                       R22 R24 K26 ["C0"]
-      482 SETTABLEKS                       R23 R24 K27 ["C1"]
-      484 SETTABLEKS                       R2 R24 K13 ["Parent"]
-      486 LOADK                            R25 K54 ["Neck"]
-      487 SETTABLEKS                       R25 R24 K5 ["Name"]
-      489 LOADK                            R25 K29 [0.1]
-      490 SETTABLEKS                       R25 R24 K30 ["MaxVelocity"]
-      492 GETIMPORT                        R25 K2 [Instance.new]
-      494 LOADK                            R26 K55 ["Decal"]
-      495 MOVE                             R27 R21
-      496 CALL                             R25 2 1
-      497 LOADK                            R26 K56 ["Face"]
-      498 SETTABLEKS                       R26 R25 K5 ["Name"]
-      500 LOADK                            R26 K57 ["rbxasset://textures/face.png"]
-      501 SETTABLEKS                       R26 R25 K58 ["Texture"]
-      503 GETIMPORT                        R26 K2 [Instance.new]
-      505 LOADK                            R27 K59 ["Humanoid"]
-      506 MOVE                             R28 R0
-      507 CALL                             R26 2 0
-      508 GETIMPORT                        R26 K61 [workspace]
-      510 SETTABLEKS                       R26 R0 K13 ["Parent"]
-      512 RETURN                           R0 1
+      466 LOADN                            R31 1
+      467 LOADN                            R32 0
+      468 LOADN                            R33 1
+      469 LOADN                            R34 0
+      470 CALL                             R22 12 1
+      471 GETIMPORT                        R23 K15 [CFrame.new]
+      473 LOADN                            R24 0
+      474 LOADK                            R25 K42 [-0.5]
+      475 LOADN                            R26 0
+      476 LOADN                            R27 -1
+      477 LOADN                            R28 0
+      478 LOADN                            R29 0
+      479 LOADN                            R30 0
+      480 LOADN                            R31 0
+      481 LOADN                            R32 1
+      482 LOADN                            R33 0
+      483 LOADN                            R34 1
+      484 LOADN                            R35 0
+      485 CALL                             R23 12 1
+      486 GETIMPORT                        R24 K2 [Instance.new]
+      488 LOADK                            R25 K26 ["Motor6D"]
+      489 CALL                             R24 1 1
+      490 SETTABLEKS                       R2 R24 K27 ["Part0"]
+      492 SETTABLEKS                       R21 R24 K28 ["Part1"]
+      494 SETTABLEKS                       R22 R24 K29 ["C0"]
+      496 SETTABLEKS                       R23 R24 K30 ["C1"]
+      498 SETTABLEKS                       R2 R24 K13 ["Parent"]
+      500 LOADK                            R25 K57 ["Neck"]
+      501 SETTABLEKS                       R25 R24 K5 ["Name"]
+      503 LOADK                            R25 K32 [0.1]
+      504 SETTABLEKS                       R25 R24 K33 ["MaxVelocity"]
+      506 GETIMPORT                        R25 K2 [Instance.new]
+      508 LOADK                            R26 K58 ["Decal"]
+      509 MOVE                             R27 R21
+      510 CALL                             R25 2 1
+      511 LOADK                            R26 K59 ["Face"]
+      512 SETTABLEKS                       R26 R25 K5 ["Name"]
+      514 LOADK                            R26 K60 ["rbxasset://textures/face.png"]
+      515 SETTABLEKS                       R26 R25 K61 ["Texture"]
+      517 GETIMPORT                        R26 K2 [Instance.new]
+      519 LOADK                            R27 K62 ["Humanoid"]
+      520 MOVE                             R28 R0
+      521 CALL                             R26 2 0
+      522 GETIMPORT                        R26 K64 [workspace]
+      524 SETTABLEKS                       R26 R0 K13 ["Parent"]
+      526 RETURN                           R0 1
 
 PROTO_2:
         0 JUMPIFNOTEQKS                    R0 K0 ["HumanoidRootPart"] ; [+3]

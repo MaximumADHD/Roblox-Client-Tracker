@@ -10,21 +10,21 @@ PROTO_0:
        10 LOADN                            R1 1
        11 SETTABLEKS                       R1 R0 K6 ["BackgroundTransparency"]
        13 GETUPVAL                         R0 0
-       14 GETIMPORT                        R1 K8 [Color3.new]
+       14 GETIMPORT                        R1 K9 [Color3.fromRGB]
        16 LOADN                            R2 0
        17 LOADN                            R3 0
        18 LOADN                            R4 255
        19 CALL                             R1 3 1
-       20 SETTABLEKS                       R1 R0 K9 ["BackgroundColor3"]
+       20 SETTABLEKS                       R1 R0 K10 ["BackgroundColor3"]
        22 GETUPVAL                         R0 0
        23 LOADN                            R1 0
-       24 SETTABLEKS                       R1 R0 K10 ["BorderSizePixel"]
+       24 SETTABLEKS                       R1 R0 K11 ["BorderSizePixel"]
        26 GETUPVAL                         R0 0
        27 GETUPVAL                         R1 1
-       28 LOADK                            R3 K11 ["RotationHandles"]
-       29 NAMECALL                         R1 R1 K12 ["findOrCreateScreenGui"]
+       28 LOADK                            R3 K12 ["RotationHandles"]
+       29 NAMECALL                         R1 R1 K13 ["findOrCreateScreenGui"]
        31 CALL                             R1 2 1
-       32 SETTABLEKS                       R1 R0 K13 ["Parent"]
+       32 SETTABLEKS                       R1 R0 K14 ["Parent"]
        34 RETURN                           R0 0
 
 PROTO_1:
@@ -157,131 +157,115 @@ PROTO_8:
        80 NEWTABLE                         R1 8 0
        82 GETUPVAL                         R2 1
        83 GETTABLEKS                       R2 R2 K3 ["E"]
-       85 GETIMPORT                        R3 K16 [UDim2.new]
+       85 GETIMPORT                        R3 K17 [UDim2.fromScale]
        87 LOADN                            R4 1
-       88 LOADN                            R5 0
-       89 LOADK                            R6 K7 [0.5]
-       90 LOADN                            R7 0
-       91 CALL                             R3 4 1
-       92 SETTABLE                         R3 R1 R2
-       93 GETUPVAL                         R2 1
-       94 GETTABLEKS                       R2 R2 K8 ["SE"]
-       96 GETIMPORT                        R3 K16 [UDim2.new]
-       98 LOADN                            R4 1
-       99 LOADN                            R5 0
-      100 LOADN                            R6 1
-      101 LOADN                            R7 0
-      102 CALL                             R3 4 1
-      103 SETTABLE                         R3 R1 R2
-      104 GETUPVAL                         R2 1
-      105 GETTABLEKS                       R2 R2 K9 ["S"]
-      107 GETIMPORT                        R3 K16 [UDim2.new]
-      109 LOADK                            R4 K7 [0.5]
-      110 LOADN                            R5 0
-      111 LOADN                            R6 1
-      112 LOADN                            R7 0
-      113 CALL                             R3 4 1
-      114 SETTABLE                         R3 R1 R2
-      115 GETUPVAL                         R2 1
-      116 GETTABLEKS                       R2 R2 K10 ["SW"]
-      118 GETIMPORT                        R3 K16 [UDim2.new]
-      120 LOADN                            R4 0
-      121 LOADN                            R5 0
-      122 LOADN                            R6 1
-      123 LOADN                            R7 0
-      124 CALL                             R3 4 1
-      125 SETTABLE                         R3 R1 R2
-      126 GETUPVAL                         R2 1
-      127 GETTABLEKS                       R2 R2 K11 ["W"]
-      129 GETIMPORT                        R3 K16 [UDim2.new]
-      131 LOADN                            R4 0
-      132 LOADN                            R5 0
-      133 LOADK                            R6 K7 [0.5]
-      134 LOADN                            R7 0
-      135 CALL                             R3 4 1
-      136 SETTABLE                         R3 R1 R2
-      137 GETUPVAL                         R2 1
-      138 GETTABLEKS                       R2 R2 K12 ["NW"]
-      140 GETIMPORT                        R3 K16 [UDim2.new]
-      142 LOADN                            R4 0
-      143 LOADN                            R5 0
-      144 LOADN                            R6 0
-      145 LOADN                            R7 0
-      146 CALL                             R3 4 1
-      147 SETTABLE                         R3 R1 R2
-      148 GETUPVAL                         R2 1
-      149 GETTABLEKS                       R2 R2 K13 ["N"]
-      151 GETIMPORT                        R3 K16 [UDim2.new]
-      153 LOADK                            R4 K7 [0.5]
-      154 LOADN                            R5 0
-      155 LOADN                            R6 0
-      156 LOADN                            R7 0
-      157 CALL                             R3 4 1
-      158 SETTABLE                         R3 R1 R2
+       88 LOADK                            R5 K7 [0.5]
+       89 CALL                             R3 2 1
+       90 SETTABLE                         R3 R1 R2
+       91 GETUPVAL                         R2 1
+       92 GETTABLEKS                       R2 R2 K8 ["SE"]
+       94 GETIMPORT                        R3 K17 [UDim2.fromScale]
+       96 LOADN                            R4 1
+       97 LOADN                            R5 1
+       98 CALL                             R3 2 1
+       99 SETTABLE                         R3 R1 R2
+      100 GETUPVAL                         R2 1
+      101 GETTABLEKS                       R2 R2 K9 ["S"]
+      103 GETIMPORT                        R3 K17 [UDim2.fromScale]
+      105 LOADK                            R4 K7 [0.5]
+      106 LOADN                            R5 1
+      107 CALL                             R3 2 1
+      108 SETTABLE                         R3 R1 R2
+      109 GETUPVAL                         R2 1
+      110 GETTABLEKS                       R2 R2 K10 ["SW"]
+      112 GETIMPORT                        R3 K17 [UDim2.fromScale]
+      114 LOADN                            R4 0
+      115 LOADN                            R5 1
+      116 CALL                             R3 2 1
+      117 SETTABLE                         R3 R1 R2
+      118 GETUPVAL                         R2 1
+      119 GETTABLEKS                       R2 R2 K11 ["W"]
+      121 GETIMPORT                        R3 K17 [UDim2.fromScale]
+      123 LOADN                            R4 0
+      124 LOADK                            R5 K7 [0.5]
+      125 CALL                             R3 2 1
+      126 SETTABLE                         R3 R1 R2
+      127 GETUPVAL                         R2 1
+      128 GETTABLEKS                       R2 R2 K12 ["NW"]
+      130 GETIMPORT                        R3 K18 [UDim2.new]
+      132 LOADN                            R4 0
+      133 LOADN                            R5 0
+      134 LOADN                            R6 0
+      135 LOADN                            R7 0
+      136 CALL                             R3 4 1
+      137 SETTABLE                         R3 R1 R2
+      138 GETUPVAL                         R2 1
+      139 GETTABLEKS                       R2 R2 K13 ["N"]
+      141 GETIMPORT                        R3 K17 [UDim2.fromScale]
+      143 LOADK                            R4 K7 [0.5]
+      144 LOADN                            R5 0
+      145 CALL                             R3 2 1
+      146 SETTABLE                         R3 R1 R2
+      147 GETUPVAL                         R2 1
+      148 GETTABLEKS                       R2 R2 K14 ["NE"]
+      150 GETIMPORT                        R3 K17 [UDim2.fromScale]
+      152 LOADN                            R4 1
+      153 LOADN                            R5 0
+      154 CALL                             R3 2 1
+      155 SETTABLE                         R3 R1 R2
+      156 GETUPVAL                         R4 1
+      157 GETTABLEKS                       R4 R4 K19 ["FIRST"]
       159 GETUPVAL                         R2 1
-      160 GETTABLEKS                       R2 R2 K14 ["NE"]
-      162 GETIMPORT                        R3 K16 [UDim2.new]
-      164 LOADN                            R4 1
-      165 LOADN                            R5 0
-      166 LOADN                            R6 0
-      167 LOADN                            R7 0
-      168 CALL                             R3 4 1
-      169 SETTABLE                         R3 R1 R2
-      170 GETUPVAL                         R4 1
-      171 GETTABLEKS                       R4 R4 K17 ["FIRST"]
-      173 GETUPVAL                         R2 1
-      174 GETTABLEKS                       R2 R2 K18 ["LAST"]
-      176 LOADN                            R3 1
-      177 FORNPREP                         R2
-      178 GETIMPORT                        R5 K20 [Instance.new]
-      180 LOADK                            R6 K21 ["Frame"]
-      181 CALL                             R5 1 1
-      182 LOADK                            R7 K22 ["RotationHandle_"]
-      183 GETUPVAL                         R8 1
-      184 MOVE                             R10 R4
-      185 NAMECALL                         R8 R8 K23 ["toShortName"]
-      187 CALL                             R8 2 1
-      188 CONCAT                           R6 R7 R8
-      189 SETTABLEKS                       R6 R5 K24 ["Name"]
-      191 GETTABLE                         R6 R0 R4
-      192 SETTABLEKS                       R6 R5 K25 ["AnchorPoint"]
-      194 GETIMPORT                        R6 K16 [UDim2.new]
-      196 LOADN                            R7 0
-      197 LOADN                            R8 20
-      198 LOADN                            R9 0
-      199 LOADN                            R10 20
-      200 CALL                             R6 4 1
-      201 SETTABLEKS                       R6 R5 K26 ["Size"]
-      203 GETTABLE                         R6 R1 R4
-      204 SETTABLEKS                       R6 R5 K27 ["Position"]
-      206 GETIMPORT                        R6 K29 [Color3.new]
-      208 LOADN                            R7 0
-      209 LOADN                            R8 255
-      210 LOADN                            R9 0
-      211 CALL                             R6 3 1
-      212 SETTABLEKS                       R6 R5 K30 ["BackgroundColor3"]
-      214 LOADN                            R6 1
-      215 SETTABLEKS                       R6 R5 K31 ["BackgroundTransparency"]
-      217 LOADN                            R6 0
-      218 SETTABLEKS                       R6 R5 K32 ["BorderSizePixel"]
-      220 GETTABLEKS                       R6 R5 K33 ["MouseEnter"]
-      222 NEWCLOSURE                       R8 P0
-      223 CAPTURE                          VAL R4
-      224 CAPTURE                          UPVAL U2
-      225 NAMECALL                         R6 R6 K34 ["connect"]
-      227 CALL                             R6 2 0
-      228 GETTABLEKS                       R6 R5 K35 ["MouseLeave"]
-      230 NEWCLOSURE                       R8 P1
-      231 CAPTURE                          VAL R4
-      232 CAPTURE                          UPVAL U2
-      233 NAMECALL                         R6 R6 K34 ["connect"]
-      235 CALL                             R6 2 0
-      236 GETUPVAL                         R6 0
-      237 SETTABLEKS                       R6 R5 K36 ["Parent"]
-      239 GETUPVAL                         R6 3
-      240 SETTABLE                         R5 R6 R4
-      241 FORNLOOP                         R2
-      242 RETURN                           R0 0
+      160 GETTABLEKS                       R2 R2 K20 ["LAST"]
+      162 LOADN                            R3 1
+      163 FORNPREP                         R2
+      164 GETIMPORT                        R5 K22 [Instance.new]
+      166 LOADK                            R6 K23 ["Frame"]
+      167 CALL                             R5 1 1
+      168 LOADK                            R7 K24 ["RotationHandle_"]
+      169 GETUPVAL                         R8 1
+      170 MOVE                             R10 R4
+      171 NAMECALL                         R8 R8 K25 ["toShortName"]
+      173 CALL                             R8 2 1
+      174 CONCAT                           R6 R7 R8
+      175 SETTABLEKS                       R6 R5 K26 ["Name"]
+      177 GETTABLE                         R6 R0 R4
+      178 SETTABLEKS                       R6 R5 K27 ["AnchorPoint"]
+      180 GETIMPORT                        R6 K29 [UDim2.fromOffset]
+      182 LOADN                            R7 20
+      183 LOADN                            R8 20
+      184 CALL                             R6 2 1
+      185 SETTABLEKS                       R6 R5 K30 ["Size"]
+      187 GETTABLE                         R6 R1 R4
+      188 SETTABLEKS                       R6 R5 K31 ["Position"]
+      190 GETIMPORT                        R6 K34 [Color3.fromRGB]
+      192 LOADN                            R7 0
+      193 LOADN                            R8 255
+      194 LOADN                            R9 0
+      195 CALL                             R6 3 1
+      196 SETTABLEKS                       R6 R5 K35 ["BackgroundColor3"]
+      198 LOADN                            R6 1
+      199 SETTABLEKS                       R6 R5 K36 ["BackgroundTransparency"]
+      201 LOADN                            R6 0
+      202 SETTABLEKS                       R6 R5 K37 ["BorderSizePixel"]
+      204 GETTABLEKS                       R6 R5 K38 ["MouseEnter"]
+      206 NEWCLOSURE                       R8 P0
+      207 CAPTURE                          VAL R4
+      208 CAPTURE                          UPVAL U2
+      209 NAMECALL                         R6 R6 K39 ["connect"]
+      211 CALL                             R6 2 0
+      212 GETTABLEKS                       R6 R5 K40 ["MouseLeave"]
+      214 NEWCLOSURE                       R8 P1
+      215 CAPTURE                          VAL R4
+      216 CAPTURE                          UPVAL U2
+      217 NAMECALL                         R6 R6 K39 ["connect"]
+      219 CALL                             R6 2 0
+      220 GETUPVAL                         R6 0
+      221 SETTABLEKS                       R6 R5 K41 ["Parent"]
+      223 GETUPVAL                         R6 3
+      224 SETTABLE                         R5 R6 R4
+      225 FORNLOOP                         R2
+      226 RETURN                           R0 0
 
 PROTO_9:
         0 GETIMPORT                        R0 K2 [Instance.new]
@@ -295,21 +279,21 @@ PROTO_9:
        10 LOADN                            R1 1
        11 SETTABLEKS                       R1 R0 K6 ["BackgroundTransparency"]
        13 GETUPVAL                         R0 0
-       14 GETIMPORT                        R1 K8 [Color3.new]
+       14 GETIMPORT                        R1 K9 [Color3.fromRGB]
        16 LOADN                            R2 0
        17 LOADN                            R3 0
        18 LOADN                            R4 255
        19 CALL                             R1 3 1
-       20 SETTABLEKS                       R1 R0 K9 ["BackgroundColor3"]
+       20 SETTABLEKS                       R1 R0 K10 ["BackgroundColor3"]
        22 GETUPVAL                         R0 0
        23 LOADN                            R1 0
-       24 SETTABLEKS                       R1 R0 K10 ["BorderSizePixel"]
+       24 SETTABLEKS                       R1 R0 K11 ["BorderSizePixel"]
        26 GETUPVAL                         R0 0
        27 GETUPVAL                         R1 1
-       28 LOADK                            R3 K11 ["RotationHandles"]
-       29 NAMECALL                         R1 R1 K12 ["findOrCreateScreenGui"]
+       28 LOADK                            R3 K12 ["RotationHandles"]
+       29 NAMECALL                         R1 R1 K13 ["findOrCreateScreenGui"]
        31 CALL                             R1 2 1
-       32 SETTABLEKS                       R1 R0 K13 ["Parent"]
+       32 SETTABLEKS                       R1 R0 K14 ["Parent"]
        34 GETUPVAL                         R0 2
        35 CALL                             R0 0 0
        36 RETURN                           R0 0
@@ -593,28 +577,24 @@ PROTO_20:
        11 GETUPVAL                         R1 0
        12 GETTABLEKS                       R1 R1 K2 ["AbsolutePosition"]
        14 GETUPVAL                         R2 1
-       15 GETIMPORT                        R3 K5 [UDim2.new]
-       17 LOADN                            R4 0
-       18 GETTABLEKS                       R5 R1 K6 ["X"]
-       20 LOADN                            R6 0
-       21 GETTABLEKS                       R7 R1 K7 ["Y"]
-       23 CALL                             R3 4 1
-       24 SETTABLEKS                       R3 R2 K8 ["Position"]
-       26 GETUPVAL                         R2 0
-       27 GETTABLEKS                       R2 R2 K9 ["AbsoluteSize"]
-       29 GETUPVAL                         R3 1
-       30 GETIMPORT                        R4 K5 [UDim2.new]
-       32 LOADN                            R5 0
-       33 GETTABLEKS                       R6 R2 K6 ["X"]
-       35 LOADN                            R7 0
-       36 GETTABLEKS                       R8 R2 K7 ["Y"]
-       38 CALL                             R4 4 1
-       39 SETTABLEKS                       R4 R3 K10 ["Size"]
-       41 GETUPVAL                         R3 1
-       42 GETUPVAL                         R4 0
-       43 GETTABLEKS                       R4 R4 K11 ["AbsoluteRotation"]
-       45 SETTABLEKS                       R4 R3 K12 ["Rotation"]
-       47 RETURN                           R0 0
+       15 GETIMPORT                        R3 K5 [UDim2.fromOffset]
+       17 GETTABLEKS                       R4 R1 K6 ["X"]
+       19 GETTABLEKS                       R5 R1 K7 ["Y"]
+       21 CALL                             R3 2 1
+       22 SETTABLEKS                       R3 R2 K8 ["Position"]
+       24 GETUPVAL                         R2 0
+       25 GETTABLEKS                       R2 R2 K9 ["AbsoluteSize"]
+       27 GETUPVAL                         R3 1
+       28 GETIMPORT                        R4 K5 [UDim2.fromOffset]
+       30 GETTABLEKS                       R5 R2 K6 ["X"]
+       32 GETTABLEKS                       R6 R2 K7 ["Y"]
+       34 CALL                             R4 2 1
+       35 SETTABLEKS                       R4 R3 K10 ["Size"]
+       37 GETUPVAL                         R3 1
+       38 GETUPVAL                         R4 0
+       39 GETTABLEKS                       R4 R4 K11 ["AbsoluteRotation"]
+       41 SETTABLEKS                       R4 R3 K12 ["Rotation"]
+       43 RETURN                           R0 0
 
 PROTO_21:
         0 GETUPVAL                         R1 0
@@ -650,27 +630,27 @@ PROTO_22:
        10 LOADN                            R2 1
        11 SETTABLEKS                       R2 R1 K6 ["BackgroundTransparency"]
        13 GETUPVAL                         R1 0
-       14 GETIMPORT                        R2 K8 [Color3.new]
+       14 GETIMPORT                        R2 K9 [Color3.fromRGB]
        16 LOADN                            R3 0
        17 LOADN                            R4 0
        18 LOADN                            R5 255
        19 CALL                             R2 3 1
-       20 SETTABLEKS                       R2 R1 K9 ["BackgroundColor3"]
+       20 SETTABLEKS                       R2 R1 K10 ["BackgroundColor3"]
        22 GETUPVAL                         R1 0
        23 LOADN                            R2 0
-       24 SETTABLEKS                       R2 R1 K10 ["BorderSizePixel"]
+       24 SETTABLEKS                       R2 R1 K11 ["BorderSizePixel"]
        26 GETUPVAL                         R1 0
        27 GETUPVAL                         R2 1
-       28 LOADK                            R4 K11 ["RotationHandles"]
-       29 NAMECALL                         R2 R2 K12 ["findOrCreateScreenGui"]
+       28 LOADK                            R4 K12 ["RotationHandles"]
+       29 NAMECALL                         R2 R2 K13 ["findOrCreateScreenGui"]
        31 CALL                             R2 2 1
-       32 SETTABLEKS                       R2 R1 K13 ["Parent"]
+       32 SETTABLEKS                       R2 R1 K14 ["Parent"]
        34 GETUPVAL                         R1 2
        35 CALL                             R1 0 0
        36 GETUPVAL                         R3 3
-       37 GETTABLEKS                       R3 R3 K14 ["FIRST"]
+       37 GETTABLEKS                       R3 R3 K15 ["FIRST"]
        39 GETUPVAL                         R1 3
-       40 GETTABLEKS                       R1 R1 K15 ["LAST"]
+       40 GETTABLEKS                       R1 R1 K16 ["LAST"]
        42 LOADN                            R2 1
        43 FORNPREP                         R1
        44 GETUPVAL                         R4 4
@@ -680,7 +660,7 @@ PROTO_22:
        48 LOADB                            R1 0
        49 SETUPVAL                         R1 5
        50 GETUPVAL                         R1 6
-       51 NAMECALL                         R1 R1 K16 ["update"]
+       51 NAMECALL                         R1 R1 K17 ["update"]
        53 CALL                             R1 1 0
        54 RETURN                           R0 0
 

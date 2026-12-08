@@ -35,112 +35,102 @@ PROTO_3:
        13 GETTABLEKS                       R6 R6 K7 ["join"]
        15 MOVE                             R7 R1
        16 NEWTABLE                         R8 16 0
-       18 GETIMPORT                        R9 K10 [UDim2.new]
+       18 GETIMPORT                        R9 K10 [UDim2.fromScale]
        20 LOADN                            R10 1
-       21 LOADN                            R11 0
-       22 LOADN                            R12 1
-       23 LOADN                            R13 0
-       24 CALL                             R9 4 1
-       25 SETTABLEKS                       R9 R8 K11 ["Size"]
-       27 GETIMPORT                        R9 K15 [Enum.SizeConstraint.RelativeYY]
-       29 SETTABLEKS                       R9 R8 K13 ["SizeConstraint"]
-       31 LOADN                            R9 1
-       32 SETTABLEKS                       R9 R8 K16 ["BackgroundTransparency"]
-       34 LOADN                            R9 0
-       35 SETTABLEKS                       R9 R8 K17 ["BorderSizePixel"]
-       37 GETUPVAL                         R9 1
-       38 GETTABLEKS                       R9 R9 K18 ["Event"]
-       40 GETTABLEKS                       R9 R9 K19 ["MouseEnter"]
-       42 GETTABLEKS                       R10 R0 K20 ["onHovered"]
-       44 SETTABLE                         R10 R8 R9
-       45 GETUPVAL                         R9 1
-       46 GETTABLEKS                       R9 R9 K18 ["Event"]
-       48 GETTABLEKS                       R9 R9 K21 ["MouseLeave"]
-       50 GETTABLEKS                       R10 R0 K22 ["onHoverEnded"]
-       52 SETTABLE                         R10 R8 R9
-       53 LOADK                            R9 K23 [""]
-       54 SETTABLEKS                       R9 R8 K24 ["Image"]
-       56 GETUPVAL                         R9 0
-       57 GETTABLEKS                       R9 R9 K25 ["None"]
-       59 SETTABLEKS                       R9 R8 K26 ["Icon"]
-       61 GETUPVAL                         R9 0
-       62 GETTABLEKS                       R9 R9 K25 ["None"]
-       64 SETTABLEKS                       R9 R8 K2 ["Stylizer"]
-       66 CALL                             R6 2 1
-       67 GETUPVAL                         R7 1
-       68 GETTABLEKS                       R7 R7 K27 ["createElement"]
-       70 LOADK                            R8 K28 ["ImageButton"]
-       71 MOVE                             R9 R6
-       72 DUPTABLE                         R10 K30 [{"Background"}]
-       73 GETUPVAL                         R11 1
-       74 GETTABLEKS                       R11 R11 K27 ["createElement"]
-       76 LOADK                            R12 K31 ["Frame"]
-       77 DUPTABLE                         R13 K36 [{["AnchorPoint"], ["Position"], ["Size"], ["BackgroundTransparency"], ["BorderSizePixel"] = 1, ["BackgroundColor3"]}]
-       78 GETIMPORT                        R14 K38 [Vector2.new]
-       80 LOADK                            R15 K39 [0.5]
-       81 LOADK                            R16 K39 [0.5]
-       82 CALL                             R14 2 1
-       83 SETTABLEKS                       R14 R13 K32 ["AnchorPoint"]
-       85 GETIMPORT                        R14 K10 [UDim2.new]
-       87 LOADK                            R15 K39 [0.5]
-       88 LOADN                            R16 0
-       89 LOADK                            R17 K39 [0.5]
-       90 LOADN                            R18 0
-       91 CALL                             R14 4 1
-       92 SETTABLEKS                       R14 R13 K33 ["Position"]
-       94 GETIMPORT                        R14 K10 [UDim2.new]
-       96 LOADN                            R15 0
-       97 MOVE                             R16 R4
-       98 LOADN                            R17 0
-       99 MOVE                             R18 R4
-      100 CALL                             R14 4 1
-      101 SETTABLEKS                       R14 R13 K11 ["Size"]
-      103 GETTABLEKS                       R15 R2 K40 ["isHovered"]
-      105 JUMPIFNOT                        R15 ; [+2]
-      106 LOADN                            R14 0
-      107 JUMP                             ; [+1]
-      108 LOADN                            R14 1
-      109 SETTABLEKS                       R14 R13 K16 ["BackgroundTransparency"]
-      111 GETTABLEKS                       R14 R3 K41 ["ToolbarButtonBackgroundColor"]
-      113 SETTABLEKS                       R14 R13 K35 ["BackgroundColor3"]
-      115 DUPTABLE                         R14 K42 [{"Icon"}]
-      116 GETUPVAL                         R15 1
-      117 GETTABLEKS                       R15 R15 K27 ["createElement"]
-      119 LOADK                            R16 K43 ["ImageLabel"]
-      120 DUPTABLE                         R17 K45 [{["AnchorPoint"], ["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 1, ["Image"], ["ImageColor3"]}]
-      121 GETIMPORT                        R18 K38 [Vector2.new]
-      123 LOADK                            R19 K39 [0.5]
-      124 LOADK                            R20 K39 [0.5]
-      125 CALL                             R18 2 1
-      126 SETTABLEKS                       R18 R17 K32 ["AnchorPoint"]
-      128 GETIMPORT                        R18 K10 [UDim2.new]
-      130 LOADK                            R19 K39 [0.5]
-      131 LOADN                            R20 0
-      132 LOADK                            R21 K39 [0.5]
-      133 LOADN                            R22 0
-      134 CALL                             R18 4 1
-      135 SETTABLEKS                       R18 R17 K33 ["Position"]
-      137 GETIMPORT                        R18 K10 [UDim2.new]
-      139 LOADN                            R19 0
-      140 MOVE                             R20 R5
-      141 LOADN                            R21 0
-      142 MOVE                             R22 R5
-      143 CALL                             R18 4 1
-      144 SETTABLEKS                       R18 R17 K11 ["Size"]
-      146 GETTABLEKS                       R18 R1 K26 ["Icon"]
-      148 SETTABLEKS                       R18 R17 K24 ["Image"]
-      150 GETTABLEKS                       R19 R2 K40 ["isHovered"]
-      152 JUMPIFNOT                        R19 ; [+3]
-      153 GETTABLEKS                       R18 R3 K46 ["ButtonIconHoveredColor"]
-      155 JUMPIF                           R18 ; [+2]
-      156 GETTABLEKS                       R18 R3 K47 ["ButtonIconColor"]
-      158 SETTABLEKS                       R18 R17 K44 ["ImageColor3"]
-      160 CALL                             R15 2 1
-      161 SETTABLEKS                       R15 R14 K26 ["Icon"]
-      163 CALL                             R11 3 1
-      164 SETTABLEKS                       R11 R10 K29 ["Background"]
-      166 CALL                             R7 3 -1
-      167 RETURN                           R7 -1
+       21 LOADN                            R11 1
+       22 CALL                             R9 2 1
+       23 SETTABLEKS                       R9 R8 K11 ["Size"]
+       25 GETIMPORT                        R9 K15 [Enum.SizeConstraint.RelativeYY]
+       27 SETTABLEKS                       R9 R8 K13 ["SizeConstraint"]
+       29 LOADN                            R9 1
+       30 SETTABLEKS                       R9 R8 K16 ["BackgroundTransparency"]
+       32 LOADN                            R9 0
+       33 SETTABLEKS                       R9 R8 K17 ["BorderSizePixel"]
+       35 GETUPVAL                         R9 1
+       36 GETTABLEKS                       R9 R9 K18 ["Event"]
+       38 GETTABLEKS                       R9 R9 K19 ["MouseEnter"]
+       40 GETTABLEKS                       R10 R0 K20 ["onHovered"]
+       42 SETTABLE                         R10 R8 R9
+       43 GETUPVAL                         R9 1
+       44 GETTABLEKS                       R9 R9 K18 ["Event"]
+       46 GETTABLEKS                       R9 R9 K21 ["MouseLeave"]
+       48 GETTABLEKS                       R10 R0 K22 ["onHoverEnded"]
+       50 SETTABLE                         R10 R8 R9
+       51 LOADK                            R9 K23 [""]
+       52 SETTABLEKS                       R9 R8 K24 ["Image"]
+       54 GETUPVAL                         R9 0
+       55 GETTABLEKS                       R9 R9 K25 ["None"]
+       57 SETTABLEKS                       R9 R8 K26 ["Icon"]
+       59 GETUPVAL                         R9 0
+       60 GETTABLEKS                       R9 R9 K25 ["None"]
+       62 SETTABLEKS                       R9 R8 K2 ["Stylizer"]
+       64 CALL                             R6 2 1
+       65 GETUPVAL                         R7 1
+       66 GETTABLEKS                       R7 R7 K27 ["createElement"]
+       68 LOADK                            R8 K28 ["ImageButton"]
+       69 MOVE                             R9 R6
+       70 DUPTABLE                         R10 K30 [{"Background"}]
+       71 GETUPVAL                         R11 1
+       72 GETTABLEKS                       R11 R11 K27 ["createElement"]
+       74 LOADK                            R12 K31 ["Frame"]
+       75 DUPTABLE                         R13 K36 [{["AnchorPoint"], ["Position"], ["Size"], ["BackgroundTransparency"], ["BorderSizePixel"] = 1, ["BackgroundColor3"]}]
+       76 GETIMPORT                        R14 K39 [Vector2.new]
+       78 LOADK                            R15 K40 [0.5]
+       79 LOADK                            R16 K40 [0.5]
+       80 CALL                             R14 2 1
+       81 SETTABLEKS                       R14 R13 K32 ["AnchorPoint"]
+       83 GETIMPORT                        R14 K10 [UDim2.fromScale]
+       85 LOADK                            R15 K40 [0.5]
+       86 LOADK                            R16 K40 [0.5]
+       87 CALL                             R14 2 1
+       88 SETTABLEKS                       R14 R13 K33 ["Position"]
+       90 GETIMPORT                        R14 K42 [UDim2.fromOffset]
+       92 MOVE                             R15 R4
+       93 MOVE                             R16 R4
+       94 CALL                             R14 2 1
+       95 SETTABLEKS                       R14 R13 K11 ["Size"]
+       97 GETTABLEKS                       R15 R2 K43 ["isHovered"]
+       99 JUMPIFNOT                        R15 ; [+2]
+      100 LOADN                            R14 0
+      101 JUMP                             ; [+1]
+      102 LOADN                            R14 1
+      103 SETTABLEKS                       R14 R13 K16 ["BackgroundTransparency"]
+      105 GETTABLEKS                       R14 R3 K44 ["ToolbarButtonBackgroundColor"]
+      107 SETTABLEKS                       R14 R13 K35 ["BackgroundColor3"]
+      109 DUPTABLE                         R14 K45 [{"Icon"}]
+      110 GETUPVAL                         R15 1
+      111 GETTABLEKS                       R15 R15 K27 ["createElement"]
+      113 LOADK                            R16 K46 ["ImageLabel"]
+      114 DUPTABLE                         R17 K48 [{["AnchorPoint"], ["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 1, ["Image"], ["ImageColor3"]}]
+      115 GETIMPORT                        R18 K39 [Vector2.new]
+      117 LOADK                            R19 K40 [0.5]
+      118 LOADK                            R20 K40 [0.5]
+      119 CALL                             R18 2 1
+      120 SETTABLEKS                       R18 R17 K32 ["AnchorPoint"]
+      122 GETIMPORT                        R18 K10 [UDim2.fromScale]
+      124 LOADK                            R19 K40 [0.5]
+      125 LOADK                            R20 K40 [0.5]
+      126 CALL                             R18 2 1
+      127 SETTABLEKS                       R18 R17 K33 ["Position"]
+      129 GETIMPORT                        R18 K42 [UDim2.fromOffset]
+      131 MOVE                             R19 R5
+      132 MOVE                             R20 R5
+      133 CALL                             R18 2 1
+      134 SETTABLEKS                       R18 R17 K11 ["Size"]
+      136 GETTABLEKS                       R18 R1 K26 ["Icon"]
+      138 SETTABLEKS                       R18 R17 K24 ["Image"]
+      140 GETTABLEKS                       R19 R2 K43 ["isHovered"]
+      142 JUMPIFNOT                        R19 ; [+3]
+      143 GETTABLEKS                       R18 R3 K49 ["ButtonIconHoveredColor"]
+      145 JUMPIF                           R18 ; [+2]
+      146 GETTABLEKS                       R18 R3 K50 ["ButtonIconColor"]
+      148 SETTABLEKS                       R18 R17 K47 ["ImageColor3"]
+      150 CALL                             R15 2 1
+      151 SETTABLEKS                       R15 R14 K26 ["Icon"]
+      153 CALL                             R11 3 1
+      154 SETTABLEKS                       R11 R10 K29 ["Background"]
+      156 CALL                             R7 3 -1
+      157 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

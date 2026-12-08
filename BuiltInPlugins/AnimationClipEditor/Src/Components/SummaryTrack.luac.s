@@ -124,16 +124,14 @@ PROTO_5:
        10 LOADN                            R12 0
        11 CALL                             R8 4 1
        12 SETTABLEKS                       R8 R7 K3 ["Position"]
-       14 GETIMPORT                        R8 K9 [UDim2.new]
-       16 LOADN                            R9 0
-       17 SUB                              R10 R2 R1
-       18 LOADN                            R11 0
-       19 MOVE                             R12 R3
-       20 CALL                             R8 4 1
-       21 SETTABLEKS                       R8 R7 K4 ["Size"]
-       23 SETTABLEKS                       R4 R7 K5 ["ZIndex"]
-       25 CALL                             R5 2 -1
-       26 RETURN                           R5 -1
+       14 GETIMPORT                        R8 K12 [UDim2.fromOffset]
+       16 SUB                              R9 R2 R1
+       17 MOVE                             R10 R3
+       18 CALL                             R8 2 1
+       19 SETTABLEKS                       R8 R7 K4 ["Size"]
+       21 SETTABLEKS                       R4 R7 K5 ["ZIndex"]
+       23 CALL                             R5 2 -1
+       24 RETURN                           R5 -1
 
 PROTO_6:
         0 NAMECALL                         R2 R0 K0 ["getSummaryKeyframes"]

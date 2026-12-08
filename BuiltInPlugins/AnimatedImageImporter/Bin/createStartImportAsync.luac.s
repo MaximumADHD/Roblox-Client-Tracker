@@ -13,106 +13,107 @@ PROTO_0:
        14 RETURN                           R0 1
 
 PROTO_1:
-        0 GETUPVAL                         R2 0
-        1 JUMPIFEQKNIL                     R2 ; [+3]
-        3 GETUPVAL                         R1 0
+        0 GETUPVAL                         R3 0
+        1 JUMPIFEQKNIL                     R3 ; [+3]
+        3 GETUPVAL                         R2 0
         4 JUMP                             ; [+10]
-        5 GETUPVAL                         R2 1
-        6 GETTABLEKS                       R2 R2 K0 ["createRoot"]
-        8 GETIMPORT                        R3 K3 [Instance.new]
-       10 LOADK                            R4 K4 ["Folder"]
-       11 CALL                             R3 1 -1
-       12 CALL                             R2 -1 1
-       13 SETUPVAL                         R2 0
-       14 MOVE                             R1 R2
-       15 GETUPVAL                         R3 2
-       16 GETTABLEKS                       R3 R3 K5 ["ContextServices"]
-       18 GETTABLEKS                       R3 R3 K6 ["provide"]
-       20 NEWTABLE                         R4 0 2
-       22 GETUPVAL                         R5 2
-       23 GETTABLEKS                       R5 R5 K5 ["ContextServices"]
-       25 GETTABLEKS                       R5 R5 K7 ["Plugin"]
-       27 GETTABLEKS                       R5 R5 K2 ["new"]
-       29 GETUPVAL                         R6 3
-       30 CALL                             R5 1 1
-       31 GETUPVAL                         R6 2
-       32 GETTABLEKS                       R6 R6 K5 ["ContextServices"]
-       34 GETTABLEKS                       R6 R6 K8 ["Design"]
-       36 GETTABLEKS                       R6 R6 K2 ["new"]
-       38 GETIMPORT                        R7 K3 [Instance.new]
-       40 LOADK                            R8 K9 ["StyleSheet"]
-       41 CALL                             R7 1 -1
-       42 CALL                             R6 -1 -1
-       43 SETLIST                          R4 R5 -1 [1]
-       45 GETUPVAL                         R5 4
-       46 GETTABLEKS                       R5 R5 K10 ["createElement"]
-       48 GETUPVAL                         R6 5
-       49 GETTABLEKS                       R6 R6 K11 ["ContextStack"]
-       51 DUPTABLE                         R7 K13 [{"providers"}]
-       52 NEWTABLE                         R8 0 2
-       54 GETUPVAL                         R9 4
-       55 GETTABLEKS                       R9 R9 K10 ["createElement"]
-       57 GETUPVAL                         R10 6
-       58 GETTABLEKS                       R10 R10 K14 ["Components"]
-       60 GETTABLEKS                       R10 R10 K15 ["FoundationProviderAdapter"]
-       62 DUPTABLE                         R11 K17 [{"overlayGui"}]
-       63 GETUPVAL                         R12 7
-       64 GETIMPORT                        R13 K3 [Instance.new]
-       66 LOADK                            R14 K18 ["ScreenGui"]
-       67 CALL                             R13 1 -1
-       68 CALL                             R12 -1 1
-       69 SETTABLEKS                       R12 R11 K16 ["overlayGui"]
-       71 CALL                             R9 2 1
-       72 GETUPVAL                         R10 4
-       73 GETTABLEKS                       R10 R10 K10 ["createElement"]
-       75 GETUPVAL                         R11 6
-       76 GETTABLEKS                       R11 R11 K19 ["Contexts"]
-       78 GETTABLEKS                       R11 R11 K20 ["Localization"]
-       80 GETTABLEKS                       R11 R11 K21 ["Provider"]
-       82 DUPTABLE                         R12 K23 [{"localization"}]
-       83 GETUPVAL                         R13 6
-       84 GETTABLEKS                       R13 R13 K19 ["Contexts"]
-       86 GETTABLEKS                       R13 R13 K20 ["Localization"]
-       88 GETTABLEKS                       R13 R13 K20 ["Localization"]
-       90 GETTABLEKS                       R13 R13 K2 ["new"]
-       92 DUPTABLE                         R14 K28 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "AnimatedImageImporter"}]
-       93 GETUPVAL                         R15 8
-       94 GETTABLEKS                       R15 R15 K29 ["Src"]
-       96 GETTABLEKS                       R15 R15 K30 ["Resources"]
-       98 GETTABLEKS                       R15 R15 K20 ["Localization"]
-      100 GETTABLEKS                       R15 R15 K31 ["SourceStrings"]
-      102 SETTABLEKS                       R15 R14 K24 ["stringResourceTable"]
-      104 GETUPVAL                         R15 8
-      105 GETTABLEKS                       R15 R15 K29 ["Src"]
-      107 GETTABLEKS                       R15 R15 K30 ["Resources"]
-      109 GETTABLEKS                       R15 R15 K20 ["Localization"]
-      111 GETTABLEKS                       R15 R15 K32 ["LocalizedStrings"]
-      113 SETTABLEKS                       R15 R14 K25 ["translationResourceTable"]
-      115 CALL                             R13 1 1
-      116 SETTABLEKS                       R13 R12 K22 ["localization"]
-      118 CALL                             R10 2 -1
-      119 SETLIST                          R8 R9 -1 [1]
-      121 SETTABLEKS                       R8 R7 K12 ["providers"]
-      123 GETUPVAL                         R8 4
-      124 GETTABLEKS                       R8 R8 K10 ["createElement"]
-      126 GETUPVAL                         R9 9
-      127 DUPTABLE                         R10 K35 [{"key", "initialScreen"}]
-      128 GETIMPORT                        R12 K38 [os.clock]
-      130 CALL                             R12 0 -1
+        5 GETUPVAL                         R3 1
+        6 GETTABLEKS                       R3 R3 K0 ["createRoot"]
+        8 GETIMPORT                        R4 K3 [Instance.new]
+       10 LOADK                            R5 K4 ["Folder"]
+       11 CALL                             R4 1 -1
+       12 CALL                             R3 -1 1
+       13 SETUPVAL                         R3 0
+       14 MOVE                             R2 R3
+       15 GETUPVAL                         R4 2
+       16 GETTABLEKS                       R4 R4 K5 ["ContextServices"]
+       18 GETTABLEKS                       R4 R4 K6 ["provide"]
+       20 NEWTABLE                         R5 0 2
+       22 GETUPVAL                         R6 2
+       23 GETTABLEKS                       R6 R6 K5 ["ContextServices"]
+       25 GETTABLEKS                       R6 R6 K7 ["Plugin"]
+       27 GETTABLEKS                       R6 R6 K2 ["new"]
+       29 GETUPVAL                         R7 3
+       30 CALL                             R6 1 1
+       31 GETUPVAL                         R7 2
+       32 GETTABLEKS                       R7 R7 K5 ["ContextServices"]
+       34 GETTABLEKS                       R7 R7 K8 ["Design"]
+       36 GETTABLEKS                       R7 R7 K2 ["new"]
+       38 GETIMPORT                        R8 K3 [Instance.new]
+       40 LOADK                            R9 K9 ["StyleSheet"]
+       41 CALL                             R8 1 -1
+       42 CALL                             R7 -1 -1
+       43 SETLIST                          R5 R6 -1 [1]
+       45 GETUPVAL                         R6 4
+       46 GETTABLEKS                       R6 R6 K10 ["createElement"]
+       48 GETUPVAL                         R7 5
+       49 GETTABLEKS                       R7 R7 K11 ["ContextStack"]
+       51 DUPTABLE                         R8 K13 [{"providers"}]
+       52 NEWTABLE                         R9 0 2
+       54 GETUPVAL                         R10 4
+       55 GETTABLEKS                       R10 R10 K10 ["createElement"]
+       57 GETUPVAL                         R11 6
+       58 GETTABLEKS                       R11 R11 K14 ["Components"]
+       60 GETTABLEKS                       R11 R11 K15 ["FoundationProviderAdapter"]
+       62 DUPTABLE                         R12 K17 [{"overlayGui"}]
+       63 GETUPVAL                         R13 7
+       64 GETIMPORT                        R14 K3 [Instance.new]
+       66 LOADK                            R15 K18 ["ScreenGui"]
+       67 CALL                             R14 1 -1
+       68 CALL                             R13 -1 1
+       69 SETTABLEKS                       R13 R12 K16 ["overlayGui"]
+       71 CALL                             R10 2 1
+       72 GETUPVAL                         R11 4
+       73 GETTABLEKS                       R11 R11 K10 ["createElement"]
+       75 GETUPVAL                         R12 6
+       76 GETTABLEKS                       R12 R12 K19 ["Contexts"]
+       78 GETTABLEKS                       R12 R12 K20 ["Localization"]
+       80 GETTABLEKS                       R12 R12 K21 ["Provider"]
+       82 DUPTABLE                         R13 K23 [{"localization"}]
+       83 GETUPVAL                         R14 6
+       84 GETTABLEKS                       R14 R14 K19 ["Contexts"]
+       86 GETTABLEKS                       R14 R14 K20 ["Localization"]
+       88 GETTABLEKS                       R14 R14 K20 ["Localization"]
+       90 GETTABLEKS                       R14 R14 K2 ["new"]
+       92 DUPTABLE                         R15 K28 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "AnimatedImageImporter"}]
+       93 GETUPVAL                         R16 8
+       94 GETTABLEKS                       R16 R16 K29 ["Src"]
+       96 GETTABLEKS                       R16 R16 K30 ["Resources"]
+       98 GETTABLEKS                       R16 R16 K20 ["Localization"]
+      100 GETTABLEKS                       R16 R16 K31 ["SourceStrings"]
+      102 SETTABLEKS                       R16 R15 K24 ["stringResourceTable"]
+      104 GETUPVAL                         R16 8
+      105 GETTABLEKS                       R16 R16 K29 ["Src"]
+      107 GETTABLEKS                       R16 R16 K30 ["Resources"]
+      109 GETTABLEKS                       R16 R16 K20 ["Localization"]
+      111 GETTABLEKS                       R16 R16 K32 ["LocalizedStrings"]
+      113 SETTABLEKS                       R16 R15 K25 ["translationResourceTable"]
+      115 CALL                             R14 1 1
+      116 SETTABLEKS                       R14 R13 K22 ["localization"]
+      118 CALL                             R11 2 -1
+      119 SETLIST                          R9 R10 -1 [1]
+      121 SETTABLEKS                       R9 R8 K12 ["providers"]
+      123 GETUPVAL                         R9 4
+      124 GETTABLEKS                       R9 R9 K10 ["createElement"]
+      126 GETUPVAL                         R10 9
+      127 DUPTABLE                         R11 K36 [{"key", "initialScreen", "initialProblem"}]
+      128 GETIMPORT                        R13 K39 [os.clock]
+      130 CALL                             R13 0 -1
       131 FASTCALL                         TOSTRING ; [+2]
-      132 GETIMPORT                        R11 K40 [tostring]
-      134 CALL                             R11 -1 1
-      135 SETTABLEKS                       R11 R10 K33 ["key"]
-      137 MOVE                             R11 R0
-      138 JUMPIF                           R11 ; [+1]
-      139 DUPTABLE                         R11 K43 [{["type"] = "fileDialog"}]
-      140 SETTABLEKS                       R11 R10 K34 ["initialScreen"]
-      142 CALL                             R8 2 -1
-      143 CALL                             R5 -1 -1
-      144 CALL                             R3 -1 -1
-      145 NAMECALL                         R1 R1 K44 ["render"]
-      147 CALL                             R1 -1 0
-      148 RETURN                           R0 0
+      132 GETIMPORT                        R12 K41 [tostring]
+      134 CALL                             R12 -1 1
+      135 SETTABLEKS                       R12 R11 K33 ["key"]
+      137 MOVE                             R12 R0
+      138 JUMPIF                           R12 ; [+1]
+      139 DUPTABLE                         R12 K44 [{["type"] = "fileDialog"}]
+      140 SETTABLEKS                       R12 R11 K34 ["initialScreen"]
+      142 SETTABLEKS                       R1 R11 K35 ["initialProblem"]
+      144 CALL                             R9 2 -1
+      145 CALL                             R6 -1 -1
+      146 CALL                             R4 -1 -1
+      147 NAMECALL                         R2 R2 K45 ["render"]
+      149 CALL                             R2 -1 0
+      150 RETURN                           R0 0
 
 PROTO_2:
         0 LOADNIL                          R0

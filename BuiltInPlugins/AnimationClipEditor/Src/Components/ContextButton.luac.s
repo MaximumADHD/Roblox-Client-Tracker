@@ -85,42 +85,40 @@ PROTO_5:
        30 GETTABLEKS                       R11 R11 K12 ["createElement"]
        32 LOADK                            R12 K13 ["ImageButton"]
        33 NEWTABLE                         R13 16 0
-       35 GETIMPORT                        R14 K16 [UDim2.new]
-       37 LOADN                            R15 0
-       38 GETUPVAL                         R16 1
-       39 GETTABLEKS                       R16 R16 K17 ["TRACKLIST_BUTTON_SIZE"]
-       41 LOADN                            R17 0
-       42 GETUPVAL                         R18 1
-       43 GETTABLEKS                       R18 R18 K17 ["TRACKLIST_BUTTON_SIZE"]
-       45 CALL                             R14 4 1
-       46 SETTABLEKS                       R14 R13 K18 ["Size"]
-       48 SETTABLEKS                       R5 R13 K4 ["AnchorPoint"]
-       50 SETTABLEKS                       R6 R13 K5 ["Position"]
-       52 LOADN                            R14 1
-       53 SETTABLEKS                       R14 R13 K19 ["BackgroundTransparency"]
-       55 SETTABLEKS                       R7 R13 K6 ["ZIndex"]
-       57 GETTABLEKS                       R14 R4 K20 ["contextMenu"]
-       59 SETTABLEKS                       R14 R13 K21 ["Image"]
-       61 SETTABLEKS                       R10 R13 K22 ["ImageColor3"]
-       63 GETIMPORT                        R14 K26 [Enum.ScaleType.Fit]
-       65 SETTABLEKS                       R14 R13 K24 ["ScaleType"]
-       67 GETUPVAL                         R14 0
-       68 GETTABLEKS                       R14 R14 K27 ["Event"]
-       70 GETTABLEKS                       R14 R14 K28 ["Activated"]
-       72 GETTABLEKS                       R15 R0 K29 ["onActivated"]
-       74 SETTABLE                         R15 R13 R14
-       75 GETUPVAL                         R14 0
-       76 GETTABLEKS                       R14 R14 K27 ["Event"]
-       78 GETTABLEKS                       R14 R14 K30 ["MouseEnter"]
-       80 GETTABLEKS                       R15 R0 K31 ["mouseEnter"]
-       82 SETTABLE                         R15 R13 R14
-       83 GETUPVAL                         R14 0
-       84 GETTABLEKS                       R14 R14 K27 ["Event"]
-       86 GETTABLEKS                       R14 R14 K32 ["MouseLeave"]
-       88 GETTABLEKS                       R15 R0 K33 ["mouseLeave"]
-       90 SETTABLE                         R15 R13 R14
-       91 CALL                             R11 2 -1
-       92 RETURN                           R11 -1
+       35 GETIMPORT                        R14 K16 [UDim2.fromOffset]
+       37 GETUPVAL                         R15 1
+       38 GETTABLEKS                       R15 R15 K17 ["TRACKLIST_BUTTON_SIZE"]
+       40 GETUPVAL                         R16 1
+       41 GETTABLEKS                       R16 R16 K17 ["TRACKLIST_BUTTON_SIZE"]
+       43 CALL                             R14 2 1
+       44 SETTABLEKS                       R14 R13 K18 ["Size"]
+       46 SETTABLEKS                       R5 R13 K4 ["AnchorPoint"]
+       48 SETTABLEKS                       R6 R13 K5 ["Position"]
+       50 LOADN                            R14 1
+       51 SETTABLEKS                       R14 R13 K19 ["BackgroundTransparency"]
+       53 SETTABLEKS                       R7 R13 K6 ["ZIndex"]
+       55 GETTABLEKS                       R14 R4 K20 ["contextMenu"]
+       57 SETTABLEKS                       R14 R13 K21 ["Image"]
+       59 SETTABLEKS                       R10 R13 K22 ["ImageColor3"]
+       61 GETIMPORT                        R14 K26 [Enum.ScaleType.Fit]
+       63 SETTABLEKS                       R14 R13 K24 ["ScaleType"]
+       65 GETUPVAL                         R14 0
+       66 GETTABLEKS                       R14 R14 K27 ["Event"]
+       68 GETTABLEKS                       R14 R14 K28 ["Activated"]
+       70 GETTABLEKS                       R15 R0 K29 ["onActivated"]
+       72 SETTABLE                         R15 R13 R14
+       73 GETUPVAL                         R14 0
+       74 GETTABLEKS                       R14 R14 K27 ["Event"]
+       76 GETTABLEKS                       R14 R14 K30 ["MouseEnter"]
+       78 GETTABLEKS                       R15 R0 K31 ["mouseEnter"]
+       80 SETTABLE                         R15 R13 R14
+       81 GETUPVAL                         R14 0
+       82 GETTABLEKS                       R14 R14 K27 ["Event"]
+       84 GETTABLEKS                       R14 R14 K32 ["MouseLeave"]
+       86 GETTABLEKS                       R15 R0 K33 ["mouseLeave"]
+       88 SETTABLE                         R15 R13 R14
+       89 CALL                             R11 2 -1
+       90 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

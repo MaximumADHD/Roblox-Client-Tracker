@@ -131,7 +131,7 @@ PROTO_5:
        76 RETURN                           R8 -1
        77 GETUPVAL                         R8 0
        78 GETTABLEKS                       R8 R8 K23 ["Loaded"]
-       80 JUMPIFNOTEQ                      R4 R8 ; [+232]
+       80 JUMPIFNOTEQ                      R4 R8 ; [+230]
        82 GETUPVAL                         R8 1
        83 GETTABLEKS                       R8 R8 K8 ["createElement"]
        85 GETUPVAL                         R9 7
@@ -261,34 +261,32 @@ PROTO_5:
       269 GETTABLEKS                       R15 R2 K38 ["settingsPage"]
       271 GETTABLEKS                       R15 R15 K44 ["settingPadding"]
       273 SETTABLEKS                       R15 R14 K45 ["Spacing"]
-      275 JUMP                             ; [+27]
+      275 JUMP                             ; [+25]
       276 DUPTABLE                         R14 K77 [{["LayoutOrder"] = 2, ["BackgroundTransparency"] = 1, ["axis"], ["minimumSize"], ["contentPadding"]}]
       277 GETUPVAL                         R15 10
       278 GETTABLEKS                       R15 R15 K78 ["Axis"]
       280 GETTABLEKS                       R15 R15 K30 ["Vertical"]
       282 SETTABLEKS                       R15 R14 K74 ["axis"]
-      284 GETIMPORT                        R15 K79 [UDim2.new]
+      284 GETIMPORT                        R15 K19 [UDim2.fromScale]
       286 LOADN                            R16 1
       287 LOADN                            R17 0
-      288 LOADN                            R18 0
-      289 LOADN                            R19 0
-      290 CALL                             R15 4 1
-      291 SETTABLEKS                       R15 R14 K75 ["minimumSize"]
-      293 GETIMPORT                        R15 K43 [UDim.new]
-      295 LOADN                            R16 0
-      296 GETTABLEKS                       R17 R2 K38 ["settingsPage"]
-      298 GETTABLEKS                       R17 R17 K44 ["settingPadding"]
-      300 CALL                             R15 2 1
-      301 SETTABLEKS                       R15 R14 K76 ["contentPadding"]
-      303 GETTABLEKS                       R15 R0 K0 ["props"]
-      305 GETTABLEKS                       R15 R15 K80 ["CreateChildren"]
-      307 CALL                             R15 0 -1
-      308 CALL                             R12 -1 1
-      309 SETTABLEKS                       R12 R11 K49 ["Content"]
-      311 CALL                             R8 3 -1
-      312 RETURN                           R8 -1
-      313 LOADNIL                          R8
-      314 RETURN                           R8 1
+      288 CALL                             R15 2 1
+      289 SETTABLEKS                       R15 R14 K75 ["minimumSize"]
+      291 GETIMPORT                        R15 K43 [UDim.new]
+      293 LOADN                            R16 0
+      294 GETTABLEKS                       R17 R2 K38 ["settingsPage"]
+      296 GETTABLEKS                       R17 R17 K44 ["settingPadding"]
+      298 CALL                             R15 2 1
+      299 SETTABLEKS                       R15 R14 K76 ["contentPadding"]
+      301 GETTABLEKS                       R15 R0 K0 ["props"]
+      303 GETTABLEKS                       R15 R15 K79 ["CreateChildren"]
+      305 CALL                             R15 0 -1
+      306 CALL                             R12 -1 1
+      307 SETTABLEKS                       R12 R11 K49 ["Content"]
+      309 CALL                             R8 3 -1
+      310 RETURN                           R8 -1
+      311 LOADNIL                          R8
+      312 RETURN                           R8 1
 
 PROTO_6:
         0 GETTABLEKS                       R2 R1 K0 ["PageId"]

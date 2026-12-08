@@ -66,54 +66,50 @@ PROTO_6:
         2 GETTABLEKS                       R2 R1 K1 ["IsBusy"]
         4 GETTABLEKS                       R3 R1 K2 ["Stylizer"]
         6 MOVE                             R4 R2
-        7 JUMPIFNOT                        R4 ; [+69]
+        7 JUMPIFNOT                        R4 ; [+65]
         8 GETUPVAL                         R4 0
         9 GETTABLEKS                       R4 R4 K3 ["createElement"]
        11 LOADK                            R5 K4 ["ImageLabel"]
        12 NEWTABLE                         R6 16 0
-       14 GETIMPORT                        R7 K7 [UDim2.new]
+       14 GETIMPORT                        R7 K7 [UDim2.fromScale]
        16 LOADK                            R8 K8 [0.5]
-       17 LOADN                            R9 0
-       18 LOADK                            R10 K8 [0.5]
-       19 LOADN                            R11 0
-       20 CALL                             R7 4 1
-       21 SETTABLEKS                       R7 R6 K9 ["Position"]
-       23 GETIMPORT                        R7 K7 [UDim2.new]
-       25 LOADN                            R8 0
-       26 GETTABLEKS                       R9 R3 K10 ["Size"]
-       28 LOADN                            R10 0
-       29 GETTABLEKS                       R11 R3 K10 ["Size"]
-       31 CALL                             R7 4 1
-       32 SETTABLEKS                       R7 R6 K10 ["Size"]
-       34 GETIMPORT                        R7 K12 [Vector2.new]
-       36 LOADK                            R8 K8 [0.5]
-       37 LOADK                            R9 K8 [0.5]
-       38 CALL                             R7 2 1
-       39 SETTABLEKS                       R7 R6 K13 ["AnchorPoint"]
-       41 LOADN                            R7 0
-       42 SETTABLEKS                       R7 R6 K14 ["BorderSizePixel"]
-       44 LOADN                            R7 1
-       45 SETTABLEKS                       R7 R6 K15 ["BackgroundTransparency"]
-       47 LOADN                            R7 10
-       48 SETTABLEKS                       R7 R6 K16 ["ZIndex"]
-       50 GETTABLEKS                       R7 R3 K17 ["ProgressSpinnerImageUrl"]
-       52 SETTABLEKS                       R7 R6 K18 ["Image"]
-       54 GETIMPORT                        R7 K12 [Vector2.new]
-       56 GETTABLEKS                       R8 R3 K19 ["ImageRectSize"]
-       58 GETTABLEKS                       R9 R3 K19 ["ImageRectSize"]
-       60 CALL                             R7 2 1
-       61 SETTABLEKS                       R7 R6 K19 ["ImageRectSize"]
-       63 GETIMPORT                        R7 K12 [Vector2.new]
-       65 LOADK                            R8 K8 [0.5]
-       66 LOADK                            R9 K8 [0.5]
-       67 CALL                             R7 2 1
-       68 SETTABLEKS                       R7 R6 K20 ["ImageRectOffset"]
-       70 GETUPVAL                         R7 0
-       71 GETTABLEKS                       R7 R7 K21 ["Ref"]
-       73 GETTABLEKS                       R8 R0 K22 ["progressSpinnerRef"]
-       75 SETTABLE                         R8 R6 R7
-       76 CALL                             R4 2 1
-       77 RETURN                           R4 1
+       17 LOADK                            R9 K8 [0.5]
+       18 CALL                             R7 2 1
+       19 SETTABLEKS                       R7 R6 K9 ["Position"]
+       21 GETIMPORT                        R7 K11 [UDim2.fromOffset]
+       23 GETTABLEKS                       R8 R3 K12 ["Size"]
+       25 GETTABLEKS                       R9 R3 K12 ["Size"]
+       27 CALL                             R7 2 1
+       28 SETTABLEKS                       R7 R6 K12 ["Size"]
+       30 GETIMPORT                        R7 K15 [Vector2.new]
+       32 LOADK                            R8 K8 [0.5]
+       33 LOADK                            R9 K8 [0.5]
+       34 CALL                             R7 2 1
+       35 SETTABLEKS                       R7 R6 K16 ["AnchorPoint"]
+       37 LOADN                            R7 0
+       38 SETTABLEKS                       R7 R6 K17 ["BorderSizePixel"]
+       40 LOADN                            R7 1
+       41 SETTABLEKS                       R7 R6 K18 ["BackgroundTransparency"]
+       43 LOADN                            R7 10
+       44 SETTABLEKS                       R7 R6 K19 ["ZIndex"]
+       46 GETTABLEKS                       R7 R3 K20 ["ProgressSpinnerImageUrl"]
+       48 SETTABLEKS                       R7 R6 K21 ["Image"]
+       50 GETIMPORT                        R7 K15 [Vector2.new]
+       52 GETTABLEKS                       R8 R3 K22 ["ImageRectSize"]
+       54 GETTABLEKS                       R9 R3 K22 ["ImageRectSize"]
+       56 CALL                             R7 2 1
+       57 SETTABLEKS                       R7 R6 K22 ["ImageRectSize"]
+       59 GETIMPORT                        R7 K15 [Vector2.new]
+       61 LOADK                            R8 K8 [0.5]
+       62 LOADK                            R9 K8 [0.5]
+       63 CALL                             R7 2 1
+       64 SETTABLEKS                       R7 R6 K23 ["ImageRectOffset"]
+       66 GETUPVAL                         R7 0
+       67 GETTABLEKS                       R7 R7 K24 ["Ref"]
+       69 GETTABLEKS                       R8 R0 K25 ["progressSpinnerRef"]
+       71 SETTABLE                         R8 R6 R7
+       72 CALL                             R4 2 1
+       73 RETURN                           R4 1
 
 PROTO_7:
         0 DUPTABLE                         R2 K1 [{"IsBusy"}]

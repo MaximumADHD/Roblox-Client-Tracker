@@ -7,7 +7,7 @@ PROTO_0:
 PROTO_1:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["View"]
-        3 GETTABLEKS                       R0 R0 K1 ["subscribe"]
+        3 GETTABLEKS                       R0 R0 K1 ["subscribePopup"]
         5 GETUPVAL                         R1 1
         6 NEWCLOSURE                       R2 P0
         7 CAPTURE                          UPVAL U2
@@ -17,15 +17,34 @@ PROTO_1:
 PROTO_2:
         0 PREPVARARGS                      1
         1 GETUPVAL                         R1 0
-        2 GETTABLEKS                       R1 R1 K0 ["View"]
-        4 GETTABLEKS                       R1 R1 K1 ["sendIntent"]
-        6 GETUPVAL                         R2 1
-        7 MOVE                             R3 R0
-        8 GETVARARGS                       R4 -1
-        9 CALL                             R1 -1 0
-       10 RETURN                           R0 0
+        2 JUMPIFNOT                        R1 ; [+10]
+        3 GETUPVAL                         R1 1
+        4 GETTABLEKS                       R1 R1 K0 ["View"]
+        6 GETTABLEKS                       R1 R1 K1 ["sendSessionIntent"]
+        8 GETUPVAL                         R2 2
+        9 GETUPVAL                         R3 0
+       10 MOVE                             R4 R0
+       11 GETVARARGS                       R5 -1
+       12 CALL                             R1 -1 0
+       13 RETURN                           R0 0
 
 PROTO_3:
+        0 GETUPVAL                         R1 0
+        1 JUMPIFNOT                        R1 ; [+16]
+        2 GETUPVAL                         R1 1
+        3 GETTABLEKS                       R1 R1 K0 ["BoxSessions"]
+        5 GETTABLEKS                       R1 R1 K1 ["Edit"]
+        7 GETTABLEKS                       R1 R1 K2 ["sendIntent"]
+        9 GETUPVAL                         R2 2
+       10 GETUPVAL                         R3 3
+       11 GETTABLEKS                       R3 R3 K3 ["Intents"]
+       13 GETTABLEKS                       R3 R3 K4 ["Action"]
+       15 GETUPVAL                         R4 0
+       16 MOVE                             R5 R0
+       17 CALL                             R1 4 0
+       18 RETURN                           R0 0
+
+PROTO_4:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["SetPrompt"]
@@ -33,14 +52,14 @@ PROTO_3:
         5 CALL                             R1 2 0
         6 RETURN                           R0 0
 
-PROTO_4:
+PROTO_5:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["AddPromptImage"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_5:
+PROTO_6:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["RemovePromptImage"]
@@ -48,7 +67,7 @@ PROTO_5:
         5 CALL                             R1 2 0
         6 RETURN                           R0 0
 
-PROTO_6:
+PROTO_7:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["SetOptions"]
@@ -56,14 +75,14 @@ PROTO_6:
         5 CALL                             R1 2 0
         6 RETURN                           R0 0
 
-PROTO_7:
+PROTO_8:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["GenerateReferences"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_8:
+PROTO_9:
         0 GETUPVAL                         R1 0
         1 GETUPVAL                         R2 1
         2 GETTABLEKS                       R2 R2 K0 ["SelectReference"]
@@ -71,72 +90,139 @@ PROTO_8:
         5 CALL                             R1 2 0
         6 RETURN                           R0 0
 
-PROTO_9:
+PROTO_10:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["Generate"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_10:
+PROTO_11:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["Cancel"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_11:
+PROTO_12:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["Revert"]
+        3 GETUPVAL                         R1 1
+        4 JUMPIFNOT                        R1 ; [+16]
+        5 GETUPVAL                         R1 2
+        6 GETTABLEKS                       R1 R1 K1 ["BoxSessions"]
+        8 GETTABLEKS                       R1 R1 K2 ["Edit"]
+       10 GETTABLEKS                       R1 R1 K3 ["sendIntent"]
+       12 GETUPVAL                         R2 3
+       13 GETUPVAL                         R3 4
+       14 GETTABLEKS                       R3 R3 K4 ["Intents"]
+       16 GETTABLEKS                       R3 R3 K5 ["Action"]
+       18 GETUPVAL                         R4 1
+       19 MOVE                             R5 R0
+       20 CALL                             R1 4 0
+       21 RETURN                           R0 0
+
+PROTO_13:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["Accept"]
+        3 GETUPVAL                         R1 1
+        4 JUMPIFNOT                        R1 ; [+16]
+        5 GETUPVAL                         R1 2
+        6 GETTABLEKS                       R1 R1 K1 ["BoxSessions"]
+        8 GETTABLEKS                       R1 R1 K2 ["Edit"]
+       10 GETTABLEKS                       R1 R1 K3 ["sendIntent"]
+       12 GETUPVAL                         R2 3
+       13 GETUPVAL                         R3 4
+       14 GETTABLEKS                       R3 R3 K4 ["Intents"]
+       16 GETTABLEKS                       R3 R3 K5 ["Action"]
+       18 GETUPVAL                         R4 1
+       19 MOVE                             R5 R0
+       20 CALL                             R1 4 0
+       21 RETURN                           R0 0
+
+PROTO_14:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R1 1
+        2 GETTABLEKS                       R1 R1 K0 ["Discard"]
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
+
+PROTO_15:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["Close"]
         4 CALL                             R0 1 0
         5 RETURN                           R0 0
 
-PROTO_12:
+PROTO_16:
         0 NEWCLOSURE                       R0 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
-        3 DUPTABLE                         R1 K9 [{"setPrompt", "addPromptImage", "removePromptImage", "setOptions", "generateReferences", "selectReference", "generate", "cancel", "close"}]
-        4 NEWCLOSURE                       R2 P1
-        5 CAPTURE                          VAL R0
-        6 CAPTURE                          UPVAL U2
-        7 SETTABLEKS                       R2 R1 K0 ["setPrompt"]
-        9 NEWCLOSURE                       R2 P2
-       10 CAPTURE                          VAL R0
-       11 CAPTURE                          UPVAL U2
-       12 SETTABLEKS                       R2 R1 K1 ["addPromptImage"]
-       14 NEWCLOSURE                       R2 P3
-       15 CAPTURE                          VAL R0
-       16 CAPTURE                          UPVAL U2
-       17 SETTABLEKS                       R2 R1 K2 ["removePromptImage"]
-       19 NEWCLOSURE                       R2 P4
-       20 CAPTURE                          VAL R0
-       21 CAPTURE                          UPVAL U2
-       22 SETTABLEKS                       R2 R1 K3 ["setOptions"]
-       24 NEWCLOSURE                       R2 P5
-       25 CAPTURE                          VAL R0
-       26 CAPTURE                          UPVAL U2
-       27 SETTABLEKS                       R2 R1 K4 ["generateReferences"]
-       29 NEWCLOSURE                       R2 P6
-       30 CAPTURE                          VAL R0
-       31 CAPTURE                          UPVAL U2
-       32 SETTABLEKS                       R2 R1 K5 ["selectReference"]
-       34 NEWCLOSURE                       R2 P7
-       35 CAPTURE                          VAL R0
-       36 CAPTURE                          UPVAL U2
-       37 SETTABLEKS                       R2 R1 K6 ["generate"]
-       39 NEWCLOSURE                       R2 P8
-       40 CAPTURE                          VAL R0
-       41 CAPTURE                          UPVAL U2
-       42 SETTABLEKS                       R2 R1 K7 ["cancel"]
-       44 NEWCLOSURE                       R2 P9
-       45 CAPTURE                          VAL R0
-       46 CAPTURE                          UPVAL U2
-       47 SETTABLEKS                       R2 R1 K8 ["close"]
-       49 RETURN                           R1 1
+        3 CAPTURE                          UPVAL U2
+        4 NEWCLOSURE                       R1 P1
+        5 CAPTURE                          UPVAL U0
+        6 CAPTURE                          UPVAL U1
+        7 CAPTURE                          UPVAL U2
+        8 CAPTURE                          UPVAL U3
+        9 DUPTABLE                         R2 K12 [{"setPrompt", "addPromptImage", "removePromptImage", "setOptions", "generateReferences", "selectReference", "generate", "cancel", "revert", "accept", "discard", "close"}]
+       10 NEWCLOSURE                       R3 P2
+       11 CAPTURE                          VAL R0
+       12 CAPTURE                          UPVAL U4
+       13 SETTABLEKS                       R3 R2 K0 ["setPrompt"]
+       15 NEWCLOSURE                       R3 P3
+       16 CAPTURE                          VAL R0
+       17 CAPTURE                          UPVAL U4
+       18 SETTABLEKS                       R3 R2 K1 ["addPromptImage"]
+       20 NEWCLOSURE                       R3 P4
+       21 CAPTURE                          VAL R0
+       22 CAPTURE                          UPVAL U4
+       23 SETTABLEKS                       R3 R2 K2 ["removePromptImage"]
+       25 NEWCLOSURE                       R3 P5
+       26 CAPTURE                          VAL R0
+       27 CAPTURE                          UPVAL U4
+       28 SETTABLEKS                       R3 R2 K3 ["setOptions"]
+       30 NEWCLOSURE                       R3 P6
+       31 CAPTURE                          VAL R0
+       32 CAPTURE                          UPVAL U4
+       33 SETTABLEKS                       R3 R2 K4 ["generateReferences"]
+       35 NEWCLOSURE                       R3 P7
+       36 CAPTURE                          VAL R0
+       37 CAPTURE                          UPVAL U4
+       38 SETTABLEKS                       R3 R2 K5 ["selectReference"]
+       40 NEWCLOSURE                       R3 P8
+       41 CAPTURE                          VAL R0
+       42 CAPTURE                          UPVAL U4
+       43 SETTABLEKS                       R3 R2 K6 ["generate"]
+       45 NEWCLOSURE                       R3 P9
+       46 CAPTURE                          VAL R0
+       47 CAPTURE                          UPVAL U4
+       48 SETTABLEKS                       R3 R2 K7 ["cancel"]
+       50 NEWCLOSURE                       R3 P10
+       51 CAPTURE                          UPVAL U5
+       52 CAPTURE                          UPVAL U0
+       53 CAPTURE                          UPVAL U1
+       54 CAPTURE                          UPVAL U2
+       55 CAPTURE                          UPVAL U3
+       56 SETTABLEKS                       R3 R2 K8 ["revert"]
+       58 NEWCLOSURE                       R3 P11
+       59 CAPTURE                          UPVAL U5
+       60 CAPTURE                          UPVAL U0
+       61 CAPTURE                          UPVAL U1
+       62 CAPTURE                          UPVAL U2
+       63 CAPTURE                          UPVAL U3
+       64 SETTABLEKS                       R3 R2 K9 ["accept"]
+       66 NEWCLOSURE                       R3 P12
+       67 CAPTURE                          VAL R0
+       68 CAPTURE                          UPVAL U4
+       69 SETTABLEKS                       R3 R2 K10 ["discard"]
+       71 NEWCLOSURE                       R3 P13
+       72 CAPTURE                          VAL R0
+       73 CAPTURE                          UPVAL U4
+       74 SETTABLEKS                       R3 R2 K11 ["close"]
+       76 RETURN                           R2 1
 
-PROTO_13:
-        0 DUPTABLE                         R0 K15 [{"prompt", "promptImages", "options", "referenceSlots", "selectedReferenceIndex", "generation", "setPrompt", "addPromptImage", "removePromptImage", "setOptions", "generateReferences", "selectReference", "generate", "cancel", "close"}]
+PROTO_17:
+        0 DUPTABLE                         R0 K18 [{"prompt", "promptImages", "options", "referenceSlots", "selectedReferenceIndex", "generation", "setPrompt", "addPromptImage", "removePromptImage", "setOptions", "generateReferences", "selectReference", "generate", "cancel", "revert", "accept", "discard", "close"}]
         1 GETUPVAL                         R1 0
         2 SETTABLEKS                       R1 R0 K0 ["prompt"]
         4 GETUPVAL                         R1 1
@@ -174,11 +260,20 @@ PROTO_13:
        55 GETTABLEKS                       R1 R1 K13 ["cancel"]
        57 SETTABLEKS                       R1 R0 K13 ["cancel"]
        59 GETUPVAL                         R1 6
-       60 GETTABLEKS                       R1 R1 K14 ["close"]
-       62 SETTABLEKS                       R1 R0 K14 ["close"]
-       64 RETURN                           R0 1
+       60 GETTABLEKS                       R1 R1 K14 ["revert"]
+       62 SETTABLEKS                       R1 R0 K14 ["revert"]
+       64 GETUPVAL                         R1 6
+       65 GETTABLEKS                       R1 R1 K15 ["accept"]
+       67 SETTABLEKS                       R1 R0 K15 ["accept"]
+       69 GETUPVAL                         R1 6
+       70 GETTABLEKS                       R1 R1 K16 ["discard"]
+       72 SETTABLEKS                       R1 R0 K16 ["discard"]
+       74 GETUPVAL                         R1 6
+       75 GETTABLEKS                       R1 R1 K17 ["close"]
+       77 SETTABLEKS                       R1 R0 K17 ["close"]
+       79 RETURN                           R0 1
 
-PROTO_14:
+PROTO_18:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["useState"]
         3 LOADNIL                          R3
@@ -193,75 +288,90 @@ PROTO_14:
        14 MOVE                             R7 R0
        15 SETLIST                          R6 R7 1 [1]
        17 CALL                             R4 2 0
-       18 GETUPVAL                         R4 0
-       19 GETTABLEKS                       R4 R4 K2 ["useMemo"]
-       21 NEWCLOSURE                       R5 P1
-       22 CAPTURE                          UPVAL U1
-       23 CAPTURE                          VAL R0
-       24 CAPTURE                          UPVAL U2
-       25 NEWTABLE                         R6 0 1
-       27 MOVE                             R7 R0
-       28 SETLIST                          R6 R7 1 [1]
-       30 CALL                             R4 2 1
-       31 LOADB                            R5 0
-       32 JUMPIFEQKNIL                     R2 ; [+12]
-       34 LOADB                            R5 0
-       35 GETTABLEKS                       R6 R2 K3 ["editSessionId"]
-       37 JUMPIFNOTEQ                      R6 R1 ; [+7]
-       39 GETTABLEKS                       R6 R2 K4 ["visible"]
-       41 JUMPIFEQKB                       R6 TRUE ; [+2]
-       43 LOADB                            R5 0 +1
-       44 LOADB                            R5 1
-       45 JUMPIFNOT                        R2 ; [+3]
-       46 GETTABLEKS                       R6 R2 K5 ["prompt"]
-       48 JUMP                             ; [+1]
-       49 LOADK                            R6 K6 [""]
-       50 JUMPIFNOT                        R2 ; [+3]
-       51 GETTABLEKS                       R7 R2 K7 ["promptImages"]
-       53 JUMP                             ; [+3]
-       54 GETUPVAL                         R7 1
-       55 GETTABLEKS                       R7 R7 K8 ["NO_PROMPT_IMAGES"]
-       57 JUMPIFNOT                        R2 ; [+3]
-       58 GETTABLEKS                       R8 R2 K9 ["options"]
-       60 JUMP                             ; [+3]
-       61 GETUPVAL                         R8 1
-       62 GETTABLEKS                       R8 R8 K10 ["DEFAULT_OPTIONS"]
-       64 JUMPIFNOT                        R2 ; [+3]
-       65 GETTABLEKS                       R9 R2 K11 ["referenceSlots"]
-       67 JUMP                             ; [+1]
-       68 GETUPVAL                         R9 3
-       69 JUMPIFNOT                        R2 ; [+3]
-       70 GETTABLEKS                       R10 R2 K12 ["selectedReferenceIndex"]
-       72 JUMP                             ; [+1]
-       73 LOADNIL                          R10
-       74 JUMPIFNOT                        R2 ; [+3]
-       75 GETTABLEKS                       R11 R2 K13 ["generation"]
-       77 JUMP                             ; [+1]
-       78 LOADNIL                          R11
-       79 GETUPVAL                         R12 0
-       80 GETTABLEKS                       R12 R12 K2 ["useMemo"]
-       82 NEWCLOSURE                       R13 P2
-       83 CAPTURE                          VAL R6
-       84 CAPTURE                          VAL R7
-       85 CAPTURE                          VAL R8
-       86 CAPTURE                          VAL R9
-       87 CAPTURE                          VAL R10
-       88 CAPTURE                          VAL R11
-       89 CAPTURE                          VAL R4
-       90 NEWTABLE                         R14 0 7
-       92 MOVE                             R15 R6
-       93 MOVE                             R16 R7
-       94 MOVE                             R17 R8
-       95 MOVE                             R18 R9
-       96 MOVE                             R19 R10
-       97 MOVE                             R20 R11
-       98 MOVE                             R21 R4
-       99 SETLIST                          R14 R15 7 [1]
-      101 CALL                             R12 2 1
-      102 DUPTABLE                         R13 K15 [{"visible", "value"}]
-      103 SETTABLEKS                       R5 R13 K4 ["visible"]
-      105 SETTABLEKS                       R12 R13 K14 ["value"]
-      107 RETURN                           R13 1
+       18 JUMPIFNOT                        R2 ; [+6]
+       19 GETTABLEKS                       R5 R2 K2 ["editSessionId"]
+       21 JUMPIFNOTEQ                      R5 R1 ; [+3]
+       23 MOVE                             R4 R2
+       24 JUMP                             ; [+1]
+       25 LOADNIL                          R4
+       26 JUMPIFNOT                        R4 ; [+3]
+       27 GETTABLEKS                       R5 R4 K3 ["sessionId"]
+       29 JUMP                             ; [+1]
+       30 LOADNIL                          R5
+       31 JUMPIFNOT                        R4 ; [+3]
+       32 GETTABLEKS                       R6 R4 K4 ["panel"]
+       34 JUMP                             ; [+1]
+       35 LOADNIL                          R6
+       36 GETUPVAL                         R7 0
+       37 GETTABLEKS                       R7 R7 K5 ["useMemo"]
+       39 NEWCLOSURE                       R8 P1
+       40 CAPTURE                          VAL R5
+       41 CAPTURE                          UPVAL U1
+       42 CAPTURE                          VAL R0
+       43 CAPTURE                          UPVAL U2
+       44 CAPTURE                          UPVAL U3
+       45 CAPTURE                          UPVAL U4
+       46 NEWTABLE                         R9 0 2
+       48 MOVE                             R10 R0
+       49 MOVE                             R11 R5
+       50 SETLIST                          R9 R10 2 [1]
+       52 CALL                             R7 2 1
+       53 LOADB                            R8 0
+       54 JUMPIFEQKNIL                     R5 ; [+5]
+       56 JUMPIFNOTEQKNIL                  R6 ; [+2]
+       58 LOADB                            R8 0 +1
+       59 LOADB                            R8 1
+       60 JUMPIFNOT                        R6 ; [+3]
+       61 GETTABLEKS                       R9 R6 K6 ["prompt"]
+       63 JUMP                             ; [+1]
+       64 LOADK                            R9 K7 [""]
+       65 JUMPIFNOT                        R6 ; [+3]
+       66 GETTABLEKS                       R10 R6 K8 ["promptImages"]
+       68 JUMP                             ; [+3]
+       69 GETUPVAL                         R10 1
+       70 GETTABLEKS                       R10 R10 K9 ["NO_PROMPT_IMAGES"]
+       72 JUMPIFNOT                        R6 ; [+3]
+       73 GETTABLEKS                       R11 R6 K10 ["options"]
+       75 JUMP                             ; [+3]
+       76 GETUPVAL                         R11 1
+       77 GETTABLEKS                       R11 R11 K11 ["DEFAULT_OPTIONS"]
+       79 JUMPIFNOT                        R6 ; [+3]
+       80 GETTABLEKS                       R12 R6 K12 ["referenceSlots"]
+       82 JUMP                             ; [+1]
+       83 GETUPVAL                         R12 5
+       84 JUMPIFNOT                        R6 ; [+3]
+       85 GETTABLEKS                       R13 R6 K13 ["selectedReferenceIndex"]
+       87 JUMP                             ; [+1]
+       88 LOADNIL                          R13
+       89 JUMPIFNOT                        R6 ; [+3]
+       90 GETTABLEKS                       R14 R6 K14 ["generation"]
+       92 JUMP                             ; [+1]
+       93 LOADNIL                          R14
+       94 GETUPVAL                         R15 0
+       95 GETTABLEKS                       R15 R15 K5 ["useMemo"]
+       97 NEWCLOSURE                       R16 P2
+       98 CAPTURE                          VAL R9
+       99 CAPTURE                          VAL R10
+      100 CAPTURE                          VAL R11
+      101 CAPTURE                          VAL R12
+      102 CAPTURE                          VAL R13
+      103 CAPTURE                          VAL R14
+      104 CAPTURE                          VAL R7
+      105 NEWTABLE                         R17 0 7
+      107 MOVE                             R18 R9
+      108 MOVE                             R19 R10
+      109 MOVE                             R20 R11
+      110 MOVE                             R21 R12
+      111 MOVE                             R22 R13
+      112 MOVE                             R23 R14
+      113 MOVE                             R24 R7
+      114 SETLIST                          R17 R18 7 [1]
+      116 CALL                             R15 2 1
+      117 DUPTABLE                         R16 K17 [{"visible", "sessionId", "value"}]
+      118 SETTABLEKS                       R8 R16 K15 ["visible"]
+      120 SETTABLEKS                       R5 R16 K3 ["sessionId"]
+      122 SETTABLEKS                       R15 R16 K16 ["value"]
+      124 RETURN                           R16 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -276,15 +386,23 @@ MAIN:
        14 GETIMPORT                        R2 K5 [require]
        16 GETTABLEKS                       R3 R0 K8 ["Src"]
        18 GETTABLEKS                       R3 R3 K9 ["Util"]
-       20 GETTABLEKS                       R3 R3 K10 ["MeshGenViewModel"]
+       20 GETTABLEKS                       R3 R3 K10 ["BoxSessionsViewModel"]
        22 CALL                             R2 1 1
-       23 GETTABLEKS                       R3 R2 K11 ["Intents"]
-       25 GETIMPORT                        R4 K14 [table.freeze]
-       27 NEWTABLE                         R5 0 0
-       29 CALL                             R4 1 1
-       30 DUPCLOSURE                       R5 K15 [PROTO_14]
-       31 CAPTURE                          VAL R1
-       32 CAPTURE                          VAL R2
-       33 CAPTURE                          VAL R3
-       34 CAPTURE                          VAL R4
-       35 RETURN                           R5 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K8 ["Src"]
+       27 GETTABLEKS                       R4 R4 K9 ["Util"]
+       29 GETTABLEKS                       R4 R4 K11 ["MeshGenViewModel"]
+       31 CALL                             R3 1 1
+       32 GETTABLEKS                       R4 R3 K12 ["Intents"]
+       34 GETTABLEKS                       R5 R2 K13 ["ResultActions"]
+       36 GETIMPORT                        R6 K16 [table.freeze]
+       38 NEWTABLE                         R7 0 0
+       40 CALL                             R6 1 1
+       41 DUPCLOSURE                       R7 K17 [PROTO_18]
+       42 CAPTURE                          VAL R1
+       43 CAPTURE                          VAL R3
+       44 CAPTURE                          VAL R2
+       45 CAPTURE                          VAL R4
+       46 CAPTURE                          VAL R5
+       47 CAPTURE                          VAL R6
+       48 RETURN                           R7 1

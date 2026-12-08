@@ -112,7 +112,7 @@ PROTO_2:
       153 CALL                             R18 3 1
       154 SETTABLEKS                       R18 R17 K37 ["Content"]
       156 GETTABLEKS                       R18 R1 K67 ["learnMoreUrl"]
-      158 JUMPIFNOT                        R18 ; [+38]
+      158 JUMPIFNOT                        R18 ; [+36]
       159 GETUPVAL                         R18 1
       160 GETTABLEKS                       R18 R18 K23 ["createElement"]
       162 GETUPVAL                         R19 5
@@ -131,17 +131,15 @@ PROTO_2:
       181 GETTABLEKS                       R22 R22 K78 ["Blue"]
       183 SETTABLEKS                       R22 R21 K64 ["TextColor"]
       185 SETTABLEKS                       R21 R20 K71 ["Style"]
-      187 GETIMPORT                        R21 K80 [UDim2.new]
+      187 GETIMPORT                        R21 K81 [UDim2.fromOffset]
       189 LOADN                            R22 0
-      190 LOADN                            R23 0
-      191 LOADN                            R24 0
-      192 LOADN                            R25 157
-      193 CALL                             R21 4 1
-      194 SETTABLEKS                       R21 R20 K72 ["Position"]
-      196 CALL                             R18 2 1
-      197 SETTABLEKS                       R18 R17 K38 ["LinkText"]
-      199 CALL                             R14 3 -1
-      200 RETURN                           R14 -1
+      190 LOADN                            R23 157
+      191 CALL                             R21 2 1
+      192 SETTABLEKS                       R21 R20 K72 ["Position"]
+      194 CALL                             R18 2 1
+      195 SETTABLEKS                       R18 R17 K38 ["LinkText"]
+      197 CALL                             R14 3 -1
+      198 RETURN                           R14 -1
 
 MAIN:
         0 PREPVARARGS                      0

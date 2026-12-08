@@ -90,57 +90,49 @@ MAIN:
       124 LOADN                            R11 40
       125 CALL                             R7 4 1
       126 SETTABLEKS                       R7 R6 K45 ["HeaderSize"]
-      128 GETIMPORT                        R7 K81 [UDim2.new]
-      130 LOADN                            R8 0
+      128 GETIMPORT                        R7 K83 [UDim2.fromOffset]
+      130 LOADN                            R8 20
       131 LOADN                            R9 20
-      132 LOADN                            R10 0
-      133 LOADN                            R11 20
-      134 CALL                             R7 4 1
-      135 SETTABLEKS                       R7 R6 K50 ["HeaderIconSize"]
-      137 GETIMPORT                        R7 K79 [UDim.new]
-      139 LOADN                            R8 0
-      140 LOADN                            R9 14
-      141 CALL                             R7 2 1
-      142 SETTABLEKS                       R7 R6 K51 ["HeaderLeftMargin"]
-      144 GETIMPORT                        R7 K79 [UDim.new]
-      146 LOADN                            R8 0
-      147 LOADN                            R9 4
-      148 CALL                             R7 2 1
-      149 SETTABLEKS                       R7 R6 K56 ["ButtonBorderRadius"]
-      151 GETIMPORT                        R7 K79 [UDim.new]
-      153 LOADN                            R8 0
-      154 LOADN                            R9 6
-      155 CALL                             R7 2 1
-      156 SETTABLEKS                       R7 R6 K57 ["CardBorderRadius"]
-      158 GETIMPORT                        R7 K81 [UDim2.new]
-      160 LOADN                            R8 0
-      161 LOADN                            R9 16
-      162 LOADN                            R10 0
-      163 LOADN                            R11 16
-      164 CALL                             R7 4 1
-      165 SETTABLEKS                       R7 R6 K58 ["CardIconSize"]
-      167 GETIMPORT                        R7 K79 [UDim.new]
-      169 LOADN                            R8 0
-      170 LOADN                            R9 4
-      171 CALL                             R7 2 1
-      172 SETTABLEKS                       R7 R6 K59 ["CardIconTextMargin"]
-      174 GETIMPORT                        R7 K81 [UDim2.new]
-      176 LOADN                            R8 0
-      177 LOADN                            R9 16
-      178 LOADN                            R10 0
-      179 LOADN                            R11 16
-      180 CALL                             R7 4 1
-      181 SETTABLEKS                       R7 R6 K60 ["CardStatusIndicatorSize"]
-      183 GETIMPORT                        R7 K81 [UDim2.new]
-      185 LOADN                            R8 0
-      186 LOADN                            R9 16
-      187 LOADN                            R10 0
-      188 LOADN                            R11 16
-      189 CALL                             R7 4 1
-      190 SETTABLEKS                       R7 R6 K63 ["CardUnsubscribeButtonSize"]
-      192 MOVE                             R7 R3
-      193 LOADK                            R8 K82 ["NotificationsPlugin"]
-      194 MOVE                             R9 R5
-      195 MOVE                             R10 R6
-      196 CALL                             R7 3 -1
-      197 RETURN                           R7 -1
+      132 CALL                             R7 2 1
+      133 SETTABLEKS                       R7 R6 K50 ["HeaderIconSize"]
+      135 GETIMPORT                        R7 K79 [UDim.new]
+      137 LOADN                            R8 0
+      138 LOADN                            R9 14
+      139 CALL                             R7 2 1
+      140 SETTABLEKS                       R7 R6 K51 ["HeaderLeftMargin"]
+      142 GETIMPORT                        R7 K79 [UDim.new]
+      144 LOADN                            R8 0
+      145 LOADN                            R9 4
+      146 CALL                             R7 2 1
+      147 SETTABLEKS                       R7 R6 K56 ["ButtonBorderRadius"]
+      149 GETIMPORT                        R7 K79 [UDim.new]
+      151 LOADN                            R8 0
+      152 LOADN                            R9 6
+      153 CALL                             R7 2 1
+      154 SETTABLEKS                       R7 R6 K57 ["CardBorderRadius"]
+      156 GETIMPORT                        R7 K83 [UDim2.fromOffset]
+      158 LOADN                            R8 16
+      159 LOADN                            R9 16
+      160 CALL                             R7 2 1
+      161 SETTABLEKS                       R7 R6 K58 ["CardIconSize"]
+      163 GETIMPORT                        R7 K79 [UDim.new]
+      165 LOADN                            R8 0
+      166 LOADN                            R9 4
+      167 CALL                             R7 2 1
+      168 SETTABLEKS                       R7 R6 K59 ["CardIconTextMargin"]
+      170 GETIMPORT                        R7 K83 [UDim2.fromOffset]
+      172 LOADN                            R8 16
+      173 LOADN                            R9 16
+      174 CALL                             R7 2 1
+      175 SETTABLEKS                       R7 R6 K60 ["CardStatusIndicatorSize"]
+      177 GETIMPORT                        R7 K83 [UDim2.fromOffset]
+      179 LOADN                            R8 16
+      180 LOADN                            R9 16
+      181 CALL                             R7 2 1
+      182 SETTABLEKS                       R7 R6 K63 ["CardUnsubscribeButtonSize"]
+      184 MOVE                             R7 R3
+      185 LOADK                            R8 K84 ["NotificationsPlugin"]
+      186 MOVE                             R9 R5
+      187 MOVE                             R10 R6
+      188 CALL                             R7 3 -1
+      189 RETURN                           R7 -1

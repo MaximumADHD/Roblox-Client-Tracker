@@ -696,649 +696,617 @@ MAIN:
      1050 LOADN                            R27 5
      1051 CALL                             R25 2 1
      1052 SETTABLEKS                       R25 R24 K103 ["Spacing"]
-     1054 GETIMPORT                        R25 K68 [UDim2.new]
-     1056 LOADN                            R26 0
-     1057 LOADN                            R27 15
-     1058 LOADN                            R28 0
-     1059 LOADN                            R29 1
-     1060 CALL                             R25 4 1
-     1061 SETTABLEKS                       R25 R24 K336 ["LineSize"]
-     1063 GETTABLEKS                       R25 R6 K349 ["EmptyState"]
-     1065 SETTABLEKS                       R25 R24 K28 ["Image"]
-     1067 SETTABLE                         R24 R22 R23
-     1068 LOADK                            R25 K350 ["SkinPreview"]
-     1069 NAMECALL                         R23 R8 K40 ["add"]
-     1071 CALL                             R23 2 0
-     1072 GETTABLEKS                       R23 R8 K350 ["SkinPreview"]
-     1074 DUPTABLE                         R24 K356 [{["HoveredBorderColor"], ["HoveredBorderThickness"] = 1, ["SelectedBorderColor"], ["SelectedBorderThickness"] = 2, ["DisabledColorToBlend"]}]
-     1075 GETTABLEKS                       R25 R6 K357 ["SecondaryStatesHoverOutlineBorder"]
-     1077 SETTABLEKS                       R25 R24 K351 ["HoveredBorderColor"]
-     1079 GETTABLEKS                       R25 R6 K358 ["PrimaryMain"]
-     1081 SETTABLEKS                       R25 R24 K353 ["SelectedBorderColor"]
-     1083 GETIMPORT                        R25 K309 [Color3.fromRGB]
-     1085 LOADN                            R26 76
-     1086 LOADN                            R27 76
-     1087 LOADN                            R28 76
-     1088 CALL                             R25 3 1
-     1089 SETTABLEKS                       R25 R24 K355 ["DisabledColorToBlend"]
-     1091 SETTABLE                         R24 R22 R23
-     1092 LOADK                            R25 K359 ["SortClothingTable"]
-     1093 NAMECALL                         R23 R8 K40 ["add"]
-     1095 CALL                             R23 2 0
-     1096 GETTABLEKS                       R23 R8 K359 ["SortClothingTable"]
-     1098 DUPTABLE                         R24 K364 [{["CellPadding"], ["RowHeight"] = 28, ["TableHeight"] = 200}]
-     1099 DUPTABLE                         R25 K365 [{["Left"] = 4, ["Right"] = 4, ["Top"] = 2, ["Bottom"] = 2}]
-     1100 SETTABLEKS                       R25 R24 K360 ["CellPadding"]
-     1102 SETTABLE                         R24 R22 R23
-     1103 LOADK                            R25 K366 ["StageSelector"]
-     1104 NAMECALL                         R23 R8 K40 ["add"]
-     1106 CALL                             R23 2 0
-     1107 GETTABLEKS                       R23 R8 K366 ["StageSelector"]
-     1109 DUPTABLE                         R24 K371 [{["BackgroundColor"], ["BorderColor"], ["ButtonSelectedBackgroundColor"], ["ButtonHeight"] = 32, ["IconColor"], ["IconColorDisabled"], ["IconSize"] = 18, ["MenuIndicatorSize"] = 20, ["Width"] = 64}]
-     1110 GETTABLEKS                       R25 R6 K372 ["MainBackground"]
-     1112 SETTABLEKS                       R25 R24 K92 ["BackgroundColor"]
-     1114 GETTABLEKS                       R25 R6 K373 ["BackgroundPaper"]
-     1116 SETTABLEKS                       R25 R24 K367 ["BorderColor"]
-     1118 GETTABLEKS                       R25 R6 K374 ["ButtonHover"]
-     1120 SETTABLEKS                       R25 R24 K368 ["ButtonSelectedBackgroundColor"]
-     1122 GETTABLEKS                       R25 R6 K375 ["MainText"]
-     1124 SETTABLEKS                       R25 R24 K333 ["IconColor"]
-     1126 GETTABLEKS                       R25 R6 K376 ["MainTextDisabled"]
-     1128 SETTABLEKS                       R25 R24 K369 ["IconColorDisabled"]
-     1130 SETTABLE                         R24 R22 R23
-     1131 LOADK                            R25 K377 ["Stars"]
-     1132 NAMECALL                         R23 R8 K40 ["add"]
-     1134 CALL                             R23 2 0
-     1135 GETTABLEKS                       R23 R8 K377 ["Stars"]
-     1137 DUPTABLE                         R24 K384 [{["StarColor"], ["StarSize"], ["StarFilled"], ["StarUnfilled"], ["StarSpacing"] = 4, ["RatingSpacing"] = 10}]
-     1138 GETTABLEKS                       R25 R6 K375 ["MainText"]
-     1140 SETTABLEKS                       R25 R24 K378 ["StarColor"]
-     1142 GETIMPORT                        R25 K193 [UDim2.fromOffset]
-     1144 LOADN                            R26 16
-     1145 LOADN                            R27 16
-     1146 CALL                             R25 2 1
-     1147 SETTABLEKS                       R25 R24 K379 ["StarSize"]
-     1149 GETTABLEKS                       R25 R6 K385 ["Star"]
-     1151 SETTABLEKS                       R25 R24 K380 ["StarFilled"]
-     1153 GETTABLEKS                       R25 R6 K381 ["StarUnfilled"]
-     1155 SETTABLEKS                       R25 R24 K381 ["StarUnfilled"]
-     1157 SETTABLE                         R24 R22 R23
-     1158 LOADK                            R25 K386 ["SubmitDialog"]
-     1159 NAMECALL                         R23 R8 K40 ["add"]
-     1161 CALL                             R23 2 0
-     1162 GETTABLEKS                       R23 R8 K386 ["SubmitDialog"]
-     1164 DUPTABLE                         R24 K387 [{["Width"] = 500}]
-     1165 SETTABLE                         R24 R22 R23
-     1166 LOADK                            R25 K388 ["SubmitInner"]
-     1167 NAMECALL                         R23 R8 K40 ["add"]
-     1169 CALL                             R23 2 0
-     1170 GETTABLEKS                       R23 R8 K388 ["SubmitInner"]
-     1172 DUPTABLE                         R24 K393 [{["CallToActionSpacing"], ["CheckboxSpacing"], ["ContentPadding"] = 40}]
-     1173 GETIMPORT                        R25 K60 [UDim.new]
-     1175 LOADN                            R26 0
-     1176 LOADN                            R27 18
-     1177 CALL                             R25 2 1
-     1178 SETTABLEKS                       R25 R24 K389 ["CallToActionSpacing"]
-     1180 GETIMPORT                        R25 K60 [UDim.new]
-     1182 LOADN                            R26 0
-     1183 LOADN                            R27 4
-     1184 CALL                             R25 2 1
-     1185 SETTABLEKS                       R25 R24 K390 ["CheckboxSpacing"]
-     1187 SETTABLE                         R24 R22 R23
-     1188 LOADK                            R25 K394 ["Survey"]
-     1189 NAMECALL                         R23 R8 K40 ["add"]
-     1191 CALL                             R23 2 0
-     1192 GETTABLEKS                       R23 R8 K394 ["Survey"]
-     1194 DUPTABLE                         R24 K398 [{["HeadIndent"] = 22, ["Spacing"] = 10, ["MessageHeight"] = 96}]
-     1195 SETTABLE                         R24 R22 R23
-     1196 LOADK                            R25 K399 ["SurveyDialog"]
-     1197 NAMECALL                         R23 R8 K40 ["add"]
-     1199 CALL                             R23 2 0
-     1200 GETTABLEKS                       R23 R8 K399 ["SurveyDialog"]
-     1202 DUPTABLE                         R24 K402 [{["Width"] = 440, ["FinishDialogSize"]}]
-     1203 GETIMPORT                        R25 K129 [Vector2.new]
-     1205 LOADN                            R26 250
-     1206 LOADN                            R27 30
-     1207 CALL                             R25 2 1
-     1208 SETTABLEKS                       R25 R24 K401 ["FinishDialogSize"]
-     1210 SETTABLE                         R24 R22 R23
-     1211 LOADK                            R25 K403 ["TabBar"]
-     1212 NAMECALL                         R23 R8 K40 ["add"]
-     1214 CALL                             R23 2 0
-     1215 GETTABLEKS                       R23 R8 K403 ["TabBar"]
-     1217 DUPTABLE                         R24 K404 [{"BackgroundColor", "BackgroundColorHover"}]
-     1218 GETTABLEKS                       R25 R6 K152 ["SubBackground"]
-     1220 SETTABLEKS                       R25 R24 K92 ["BackgroundColor"]
-     1222 GETTABLEKS                       R25 R6 K96 ["ActionHover"]
-     1224 SETTABLEKS                       R25 R24 K93 ["BackgroundColorHover"]
-     1226 SETTABLE                         R24 R22 R23
-     1227 LOADK                            R25 K405 ["TestingScreen"]
-     1228 NAMECALL                         R23 R8 K40 ["add"]
-     1230 CALL                             R23 2 0
-     1231 GETTABLEKS                       R23 R8 K405 ["TestingScreen"]
-     1233 DUPTABLE                         R24 K330 [{["ButtonHeight"] = 24, ["Spacing"]}]
-     1234 GETIMPORT                        R25 K60 [UDim.new]
-     1236 LOADN                            R26 0
-     1237 LOADN                            R27 18
-     1238 CALL                             R25 2 1
-     1239 SETTABLEKS                       R25 R24 K103 ["Spacing"]
-     1241 SETTABLE                         R24 R22 R23
-     1242 LOADK                            R25 K406 ["ResizeNotice"]
-     1243 NAMECALL                         R23 R8 K40 ["add"]
-     1245 CALL                             R23 2 0
-     1246 GETTABLEKS                       R23 R8 K406 ["ResizeNotice"]
-     1248 DUPTABLE                         R24 K407 [{"BackgroundColor", "Position", "AnchorPoint", "Size"}]
-     1249 GETTABLEKS                       R25 R6 K152 ["SubBackground"]
-     1251 SETTABLEKS                       R25 R24 K92 ["BackgroundColor"]
-     1253 GETIMPORT                        R25 K68 [UDim2.new]
-     1255 LOADN                            R26 0
-     1256 LOADN                            R27 10
-     1257 LOADN                            R28 0
-     1258 LOADN                            R29 60
-     1259 CALL                             R25 4 1
-     1260 SETTABLEKS                       R25 R24 K64 ["Position"]
-     1262 GETIMPORT                        R25 K129 [Vector2.new]
-     1264 LOADN                            R26 0
-     1265 LOADN                            R27 0
-     1266 CALL                             R25 2 1
-     1267 SETTABLEKS                       R25 R24 K117 ["AnchorPoint"]
-     1269 GETIMPORT                        R25 K68 [UDim2.new]
-     1271 LOADN                            R26 1
-     1272 LOADN                            R27 -95
-     1273 LOADN                            R28 0
-     1274 LOADN                            R29 0
-     1275 CALL                             R25 4 1
-     1276 SETTABLEKS                       R25 R24 K65 ["Size"]
-     1278 SETTABLE                         R24 R22 R23
-     1279 LOADK                            R25 K408 ["UGCValidationErrorDialog"]
-     1280 NAMECALL                         R23 R8 K40 ["add"]
-     1282 CALL                             R23 2 0
-     1283 GETTABLEKS                       R23 R8 K408 ["UGCValidationErrorDialog"]
-     1285 DUPTABLE                         R24 K418 [{["DetailsSpacing"] = 12, ["IconTextSpacing"] = 4, ["TitleDetailsSpacing"] = 26, ["AlertMinContentSize"], ["TextSize"] = 18, ["WarningColor"], ["WarningFont"], ["WarningImage"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/warning.png"}]
-     1286 GETIMPORT                        R25 K129 [Vector2.new]
-     1288 LOADN                            R26 500
-     1289 LOADN                            R27 300
-     1290 CALL                             R25 2 1
-     1291 SETTABLEKS                       R25 R24 K413 ["AlertMinContentSize"]
-     1293 GETTABLEKS                       R25 R6 K419 ["WarningText"]
-     1295 SETTABLEKS                       R25 R24 K414 ["WarningColor"]
-     1297 GETIMPORT                        R25 K421 [Enum.Font.SourceSansSemibold]
-     1299 SETTABLEKS                       R25 R24 K415 ["WarningFont"]
-     1301 SETTABLE                         R24 R22 R23
-     1302 LOADK                            R25 K422 ["UGCValidationNotice"]
-     1303 NAMECALL                         R23 R8 K40 ["add"]
-     1305 CALL                             R23 2 0
-     1306 GETTABLEKS                       R23 R8 K422 ["UGCValidationNotice"]
-     1308 DUPTABLE                         R24 K424 [{["Position"], ["Size"], ["ValidationIconSize"], ["WarningColor"], ["WarningImage"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/warning.png"}]
-     1309 GETIMPORT                        R25 K193 [UDim2.fromOffset]
-     1311 LOADN                            R26 10
-     1312 LOADN                            R27 10
-     1313 CALL                             R25 2 1
-     1314 SETTABLEKS                       R25 R24 K64 ["Position"]
-     1316 GETIMPORT                        R25 K68 [UDim2.new]
-     1318 LOADN                            R26 1
-     1319 LOADN                            R27 -95
-     1320 LOADN                            R28 0
-     1321 LOADN                            R29 48
-     1322 CALL                             R25 4 1
-     1323 SETTABLEKS                       R25 R24 K65 ["Size"]
-     1325 GETIMPORT                        R25 K193 [UDim2.fromOffset]
-     1327 LOADN                            R26 24
-     1328 LOADN                            R27 24
-     1329 CALL                             R25 2 1
-     1330 SETTABLEKS                       R25 R24 K423 ["ValidationIconSize"]
-     1332 GETTABLEKS                       R25 R6 K419 ["WarningText"]
-     1334 SETTABLEKS                       R25 R24 K414 ["WarningColor"]
-     1336 SETTABLE                         R24 R22 R23
-     1337 LOADK                            R25 K425 ["UGCValidationStatusIcon"]
-     1338 NAMECALL                         R23 R8 K40 ["add"]
-     1340 CALL                             R23 2 0
-     1341 DUPTABLE                         R23 K426 [{"Color", "Position", "Size"}]
-     1342 GETIMPORT                        R24 K291 [Color3.new]
-     1344 LOADN                            R25 1
-     1345 LOADN                            R26 1
-     1346 LOADN                            R27 1
-     1347 CALL                             R24 3 1
-     1348 SETTABLEKS                       R24 R23 K200 ["Color"]
-     1350 GETIMPORT                        R24 K193 [UDim2.fromOffset]
-     1352 LOADN                            R25 4
-     1353 LOADN                            R26 14
-     1354 CALL                             R24 2 1
-     1355 SETTABLEKS                       R24 R23 K64 ["Position"]
-     1357 GETIMPORT                        R24 K193 [UDim2.fromOffset]
-     1359 LOADN                            R25 24
-     1360 LOADN                            R26 24
-     1361 CALL                             R24 2 1
-     1362 SETTABLEKS                       R24 R23 K65 ["Size"]
-     1364 GETTABLEKS                       R24 R8 K425 ["UGCValidationStatusIcon"]
-     1366 NEWTABLE                         R25 4 0
-     1368 GETTABLEKS                       R26 R1 K97 ["Dictionary"]
-     1370 GETTABLEKS                       R26 R26 K98 ["join"]
-     1372 MOVE                             R27 R23
-     1373 DUPTABLE                         R28 K427 [{["Color"], ["Image"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/warning.png"}]
-     1374 GETTABLEKS                       R29 R6 K419 ["WarningText"]
-     1376 SETTABLEKS                       R29 R28 K200 ["Color"]
-     1378 CALL                             R26 2 1
-     1379 SETTABLEKS                       R26 R25 K428 ["&Failure"]
-     1381 GETTABLEKS                       R26 R1 K97 ["Dictionary"]
-     1383 GETTABLEKS                       R26 R26 K98 ["join"]
-     1385 MOVE                             R27 R23
-     1386 DUPTABLE                         R28 K158 [{"Image"}]
-     1387 GETTABLEKS                       R29 R6 K429 ["UGCValidationSuccessImage"]
-     1389 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1391 CALL                             R26 2 1
-     1392 SETTABLEKS                       R26 R25 K430 ["&Success"]
-     1394 DUPTABLE                         R26 K432 [{["Color"], ["Position"], ["Size"], ["Image"] = "rbxasset://textures/StudioToolbox/AssetConfig/recent.png"}]
-     1395 GETTABLEKS                       R27 R6 K433 ["DimmedText"]
-     1397 SETTABLEKS                       R27 R26 K200 ["Color"]
-     1399 GETIMPORT                        R27 K193 [UDim2.fromOffset]
-     1401 LOADN                            R28 4
-     1402 LOADN                            R29 14
-     1403 CALL                             R27 2 1
-     1404 SETTABLEKS                       R27 R26 K64 ["Position"]
-     1406 GETIMPORT                        R27 K193 [UDim2.fromOffset]
-     1408 LOADN                            R28 20
-     1409 LOADN                            R29 20
-     1410 CALL                             R27 2 1
-     1411 SETTABLEKS                       R27 R26 K65 ["Size"]
-     1413 SETTABLEKS                       R26 R25 K434 ["&InProgress"]
-     1415 SETTABLE                         R25 R22 R24
-     1416 LOADK                            R26 K435 ["DisambiguationMenu"]
-     1417 NAMECALL                         R24 R8 K40 ["add"]
-     1419 CALL                             R24 2 0
-     1420 GETTABLEKS                       R24 R8 K435 ["DisambiguationMenu"]
-     1422 DUPTABLE                         R25 K447 [{["MinContentSize"], ["ConfirmCancelContentSize"], ["HorizontalSpacing"] = 8, ["VerticalSpacing"] = 8, ["TitleContentsSpacing"] = 24, ["TextSpacing"] = 8, ["DropdownWidth"] = 150, ["AttachmentDropdownWidth"] = 120, ["IconBackground"], ["IconSize"]}]
-     1423 GETIMPORT                        R26 K129 [Vector2.new]
-     1425 LOADN                            R27 500
-     1426 LOADN                            R28 300
-     1427 CALL                             R26 2 1
-     1428 SETTABLEKS                       R26 R25 K436 ["MinContentSize"]
-     1430 GETIMPORT                        R26 K129 [Vector2.new]
-     1432 LOADN                            R27 200
-     1433 LOADN                            R28 150
-     1434 CALL                             R26 2 1
-     1435 SETTABLEKS                       R26 R25 K437 ["ConfirmCancelContentSize"]
-     1437 GETTABLEKS                       R26 R6 K152 ["SubBackground"]
-     1439 SETTABLEKS                       R26 R25 K446 ["IconBackground"]
-     1441 GETIMPORT                        R26 K193 [UDim2.fromOffset]
-     1443 LOADN                            R27 72
-     1444 LOADN                            R28 72
-     1445 CALL                             R26 2 1
-     1446 SETTABLEKS                       R26 R25 K246 ["IconSize"]
-     1448 SETTABLE                         R25 R22 R24
-     1449 LOADK                            R26 K448 ["AvatarSizeRuler"]
-     1450 NAMECALL                         R24 R8 K40 ["add"]
-     1452 CALL                             R24 2 0
-     1453 GETTABLEKS                       R24 R8 K448 ["AvatarSizeRuler"]
-     1455 DUPTABLE                         R25 K457 [{["GridSize"] = 0.1, ["DimTransparency"] = 0.75, ["MainTransparency"] = 0.5, ["Padding"] = 30, ["TextSize"] = 60, ["PixelsPerStud"] = 200, ["MajorStep"] = 10, ["RulerColor"]}]
-     1456 GETIMPORT                        R26 K291 [Color3.new]
-     1458 LOADN                            R27 1
-     1459 LOADN                            R28 1
-     1460 LOADN                            R29 1
-     1461 CALL                             R26 3 1
-     1462 SETTABLEKS                       R26 R25 K456 ["RulerColor"]
-     1464 SETTABLE                         R25 R22 R24
-     1465 LOADK                            R26 K458 ["AvatarSizingBoundingBox"]
-     1466 NAMECALL                         R24 R8 K40 ["add"]
-     1468 CALL                             R24 2 0
-     1469 GETTABLEKS                       R24 R8 K458 ["AvatarSizingBoundingBox"]
-     1471 DUPTABLE                         R25 K464 [{["NeutralColor"], ["ValidColor"], ["InvalidColor"], ["ValidTransparency"] = 0.8, ["NeutralTransparency"] = 0.5}]
-     1472 GETIMPORT                        R26 K291 [Color3.new]
-     1474 LOADK                            R27 K79 [0.5]
-     1475 LOADK                            R28 K79 [0.5]
-     1476 LOADK                            R29 K79 [0.5]
-     1477 CALL                             R26 3 1
-     1478 SETTABLEKS                       R26 R25 K459 ["NeutralColor"]
-     1480 GETIMPORT                        R26 K291 [Color3.new]
-     1482 LOADK                            R27 K79 [0.5]
-     1483 LOADN                            R28 1
-     1484 LOADK                            R29 K79 [0.5]
-     1485 CALL                             R26 3 1
-     1486 SETTABLEKS                       R26 R25 K460 ["ValidColor"]
-     1488 GETIMPORT                        R26 K291 [Color3.new]
-     1490 LOADN                            R27 1
-     1491 LOADK                            R28 K79 [0.5]
-     1492 LOADK                            R29 K79 [0.5]
-     1493 CALL                             R26 3 1
-     1494 SETTABLEKS                       R26 R25 K461 ["InvalidColor"]
-     1496 SETTABLE                         R25 R22 R24
-     1497 GETTABLEKS                       R24 R8 K23 ["Alert"]
-     1499 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1501 GETTABLEKS                       R25 R25 K98 ["join"]
-     1503 MOVE                             R26 R10
-     1504 NEWTABLE                         R27 8 0
-     1506 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
-     1508 GETTABLEKS                       R28 R28 K98 ["join"]
-     1510 GETTABLEKS                       R29 R10 K465 ["&Warning"]
-     1512 DUPTABLE                         R30 K468 [{"HorizontalPadding", "TopPadding"}]
-     1513 GETIMPORT                        R31 K60 [UDim.new]
-     1515 LOADN                            R32 0
-     1516 LOADN                            R33 0
-     1517 CALL                             R31 2 1
-     1518 SETTABLEKS                       R31 R30 K466 ["HorizontalPadding"]
-     1520 GETIMPORT                        R31 K60 [UDim.new]
-     1522 LOADN                            R32 0
-     1523 LOADN                            R33 0
-     1524 CALL                             R31 2 1
-     1525 SETTABLEKS                       R31 R30 K467 ["TopPadding"]
-     1527 CALL                             R28 2 1
-     1528 SETTABLEKS                       R28 R27 K465 ["&Warning"]
-     1530 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
-     1532 GETTABLEKS                       R28 R28 K98 ["join"]
-     1534 GETTABLEKS                       R29 R10 K469 ["&Error"]
-     1536 DUPTABLE                         R30 K468 [{"HorizontalPadding", "TopPadding"}]
-     1537 GETIMPORT                        R31 K60 [UDim.new]
-     1539 LOADN                            R32 0
-     1540 LOADN                            R33 0
-     1541 CALL                             R31 2 1
-     1542 SETTABLEKS                       R31 R30 K466 ["HorizontalPadding"]
-     1544 GETIMPORT                        R31 K60 [UDim.new]
-     1546 LOADN                            R32 0
-     1547 LOADN                            R33 0
-     1548 CALL                             R31 2 1
-     1549 SETTABLEKS                       R31 R30 K467 ["TopPadding"]
-     1551 CALL                             R28 2 1
-     1552 SETTABLEKS                       R28 R27 K469 ["&Error"]
-     1554 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
-     1556 GETTABLEKS                       R28 R28 K98 ["join"]
-     1558 GETTABLEKS                       R29 R10 K430 ["&Success"]
-     1560 DUPTABLE                         R30 K468 [{"HorizontalPadding", "TopPadding"}]
-     1561 GETIMPORT                        R31 K60 [UDim.new]
-     1563 LOADN                            R32 0
-     1564 LOADN                            R33 0
-     1565 CALL                             R31 2 1
-     1566 SETTABLEKS                       R31 R30 K466 ["HorizontalPadding"]
-     1568 GETIMPORT                        R31 K60 [UDim.new]
-     1570 LOADN                            R32 0
-     1571 LOADN                            R33 0
-     1572 CALL                             R31 2 1
-     1573 SETTABLEKS                       R31 R30 K467 ["TopPadding"]
-     1575 CALL                             R28 2 1
-     1576 SETTABLEKS                       R28 R27 K430 ["&Success"]
-     1578 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
-     1580 GETTABLEKS                       R28 R28 K98 ["join"]
-     1582 GETTABLEKS                       R29 R10 K470 ["&Info"]
-     1584 DUPTABLE                         R30 K468 [{"HorizontalPadding", "TopPadding"}]
-     1585 GETIMPORT                        R31 K60 [UDim.new]
-     1587 LOADN                            R32 0
-     1588 LOADN                            R33 0
-     1589 CALL                             R31 2 1
-     1590 SETTABLEKS                       R31 R30 K466 ["HorizontalPadding"]
-     1592 GETIMPORT                        R31 K60 [UDim.new]
-     1594 LOADN                            R32 0
-     1595 LOADN                            R33 0
-     1596 CALL                             R31 2 1
-     1597 SETTABLEKS                       R31 R30 K467 ["TopPadding"]
-     1599 CALL                             R28 2 1
-     1600 SETTABLEKS                       R28 R27 K470 ["&Info"]
-     1602 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
-     1604 GETTABLEKS                       R28 R28 K98 ["join"]
-     1606 GETTABLEKS                       R29 R10 K465 ["&Warning"]
-     1608 DUPTABLE                         R30 K472 [{["HorizontalPadding"], ["TopPadding"], ["MaxWidth"] = 900}]
-     1609 GETIMPORT                        R31 K60 [UDim.new]
-     1611 LOADN                            R32 0
-     1612 LOADN                            R33 0
-     1613 CALL                             R31 2 1
-     1614 SETTABLEKS                       R31 R30 K466 ["HorizontalPadding"]
-     1616 GETIMPORT                        R31 K60 [UDim.new]
-     1618 LOADN                            R32 0
-     1619 LOADN                            R33 0
-     1620 CALL                             R31 2 1
-     1621 SETTABLEKS                       R31 R30 K467 ["TopPadding"]
-     1623 CALL                             R28 2 1
-     1624 SETTABLEKS                       R28 R27 K473 ["&WarningLong"]
-     1626 CALL                             R25 2 1
-     1627 SETTABLE                         R25 R22 R24
-     1628 GETTABLEKS                       R24 R8 K25 ["Button"]
-     1630 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1632 GETTABLEKS                       R25 R25 K98 ["join"]
-     1634 MOVE                             R26 R11
-     1635 NEWTABLE                         R27 1 0
-     1637 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
-     1639 GETTABLEKS                       R28 R28 K98 ["join"]
-     1641 GETTABLEKS                       R29 R11 K474 ["&Round"]
-     1643 NEWTABLE                         R30 2 0
-     1645 GETTABLEKS                       R31 R1 K97 ["Dictionary"]
-     1647 GETTABLEKS                       R31 R31 K98 ["join"]
-     1649 GETTABLEKS                       R32 R11 K475 ["BackgroundStyle"]
-     1651 DUPTABLE                         R33 K476 [{"BorderColor"}]
-     1652 GETTABLEKS                       R34 R6 K477 ["SubText"]
-     1654 SETTABLEKS                       R34 R33 K367 ["BorderColor"]
-     1656 CALL                             R31 2 1
-     1657 SETTABLEKS                       R31 R30 K475 ["BackgroundStyle"]
-     1659 GETTABLEKS                       R31 R7 K478 ["Hover"]
-     1661 GETTABLEKS                       R32 R1 K97 ["Dictionary"]
-     1663 GETTABLEKS                       R32 R32 K98 ["join"]
-     1665 GETTABLEKS                       R34 R7 K478 ["Hover"]
-     1667 GETTABLE                         R33 R11 R34
-     1668 DUPTABLE                         R34 K479 [{"BackgroundStyle"}]
-     1669 GETTABLEKS                       R35 R1 K97 ["Dictionary"]
-     1671 GETTABLEKS                       R35 R35 K98 ["join"]
-     1673 GETTABLEKS                       R37 R7 K478 ["Hover"]
-     1675 GETTABLE                         R36 R11 R37
-     1676 GETTABLEKS                       R36 R36 K475 ["BackgroundStyle"]
-     1678 DUPTABLE                         R37 K476 [{"BorderColor"}]
-     1679 GETTABLEKS                       R38 R6 K477 ["SubText"]
-     1681 SETTABLEKS                       R38 R37 K367 ["BorderColor"]
-     1683 CALL                             R35 2 1
-     1684 SETTABLEKS                       R35 R34 K475 ["BackgroundStyle"]
-     1686 CALL                             R32 2 1
-     1687 SETTABLE                         R32 R30 R31
-     1688 CALL                             R28 2 1
-     1689 SETTABLEKS                       R28 R27 K480 ["&RoundHighlighted"]
-     1691 CALL                             R25 2 1
-     1692 SETTABLE                         R25 R22 R24
-     1693 JUMPIFNOT                        R21 ; [+30]
-     1694 GETTABLEKS                       R24 R8 K26 ["DropdownMenu"]
-     1696 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1698 GETTABLEKS                       R25 R25 K98 ["join"]
-     1700 MOVE                             R26 R12
-     1701 DUPTABLE                         R27 K483 [{["MaxHeight"] = Infinity}]
-     1702 CALL                             R25 2 1
-     1703 SETTABLE                         R25 R22 R24
-     1704 GETTABLEKS                       R24 R8 K31 ["SelectInput"]
-     1706 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1708 GETTABLEKS                       R25 R25 K98 ["join"]
-     1710 MOVE                             R26 R17
-     1711 DUPTABLE                         R27 K484 [{"DropdownMenu"}]
-     1712 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
-     1714 GETTABLEKS                       R28 R28 K98 ["join"]
-     1716 GETTABLEKS                       R29 R17 K26 ["DropdownMenu"]
-     1718 DUPTABLE                         R30 K483 [{["MaxHeight"] = Infinity}]
-     1719 CALL                             R28 2 1
-     1720 SETTABLEKS                       R28 R27 K26 ["DropdownMenu"]
-     1722 CALL                             R25 2 1
-     1723 SETTABLE                         R25 R22 R24
-     1724 GETTABLEKS                       R24 R8 K27 ["IconButton"]
-     1726 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1728 GETTABLEKS                       R25 R25 K98 ["join"]
-     1730 MOVE                             R26 R13
-     1731 NEWTABLE                         R27 1 0
-     1733 DUPTABLE                         R28 K485 [{"BackgroundColor", "TextColor", "Hover"}]
-     1734 GETTABLEKS                       R29 R6 K486 ["IconButtonSecondaryMain"]
-     1736 SETTABLEKS                       R29 R28 K92 ["BackgroundColor"]
-     1738 GETTABLEKS                       R29 R6 K269 ["TextPrimary"]
-     1740 SETTABLEKS                       R29 R28 K256 ["TextColor"]
-     1742 DUPTABLE                         R29 K487 [{"Background"}]
-     1743 GETTABLEKS                       R30 R6 K488 ["IconButtonSecondaryHover"]
-     1745 SETTABLEKS                       R30 R29 K157 ["Background"]
-     1747 SETTABLEKS                       R29 R28 K478 ["Hover"]
-     1749 SETTABLEKS                       R28 R27 K489 ["&Secondary"]
-     1751 CALL                             R25 2 1
-     1752 SETTABLE                         R25 R22 R24
-     1753 GETTABLEKS                       R24 R8 K28 ["Image"]
-     1755 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1757 GETTABLEKS                       R25 R25 K98 ["join"]
-     1759 MOVE                             R26 R14
-     1760 NEWTABLE                         R27 16 0
-     1762 DUPTABLE                         R28 K490 [{"Image", "Size"}]
-     1763 GETTABLEKS                       R29 R6 K491 ["Collapse"]
-     1765 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1767 GETIMPORT                        R29 K193 [UDim2.fromOffset]
-     1769 LOADN                            R30 16
-     1770 LOADN                            R31 16
-     1771 CALL                             R29 2 1
-     1772 SETTABLEKS                       R29 R28 K65 ["Size"]
-     1774 SETTABLEKS                       R28 R27 K492 ["&Collapse"]
-     1776 DUPTABLE                         R28 K158 [{"Image"}]
-     1777 GETTABLEKS                       R29 R6 K493 ["Hide"]
-     1779 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1781 SETTABLEKS                       R28 R27 K494 ["&EquippedItemHideIcon"]
-     1783 DUPTABLE                         R28 K158 [{"Image"}]
-     1784 GETTABLEKS                       R29 R6 K495 ["HideHover"]
-     1786 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1788 SETTABLEKS                       R28 R27 K496 ["&EquippedItemHideHoverIcon"]
-     1790 DUPTABLE                         R28 K158 [{"Image"}]
-     1791 GETTABLEKS                       R29 R6 K497 ["HoverMenu"]
-     1793 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1795 SETTABLEKS                       R28 R27 K498 ["&EquippedItemHoverMenuBackground"]
-     1797 DUPTABLE                         R28 K158 [{"Image"}]
-     1798 GETTABLEKS                       R29 R6 K499 ["Unhide"]
-     1800 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1802 SETTABLEKS                       R28 R27 K500 ["&EquippedItemUnhideIcon"]
-     1804 DUPTABLE                         R28 K158 [{"Image"}]
-     1805 GETTABLEKS                       R29 R6 K501 ["UnhideHover"]
-     1807 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1809 SETTABLEKS                       R28 R27 K502 ["&EquippedItemUnhideHoverIcon"]
-     1811 DUPTABLE                         R28 K158 [{"Image"}]
-     1812 GETTABLEKS                       R29 R6 K503 ["HoverMenuDisabled"]
-     1814 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1816 SETTABLEKS                       R28 R27 K504 ["&EquippedItemDisabledBackground"]
-     1818 NEWTABLE                         R28 4 0
-     1820 GETTABLEKS                       R29 R6 K505 ["Dots"]
-     1822 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1824 GETTABLEKS                       R29 R6 K25 ["Button"]
-     1826 SETTABLEKS                       R29 R28 K506 ["ImageColor3"]
-     1828 GETTABLEKS                       R29 R7 K478 ["Hover"]
-     1830 DUPTABLE                         R30 K507 [{"ImageColor3"}]
-     1831 GETTABLEKS                       R31 R6 K508 ["ImageButtonHover"]
-     1833 SETTABLEKS                       R31 R30 K506 ["ImageColor3"]
-     1835 SETTABLE                         R30 R28 R29
-     1836 SETTABLEKS                       R28 R27 K509 ["&EquippedItemDotsIcon"]
-     1838 DUPTABLE                         R28 K490 [{"Image", "Size"}]
-     1839 GETTABLEKS                       R29 R6 K510 ["DotsVertical"]
-     1841 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1843 GETIMPORT                        R29 K193 [UDim2.fromOffset]
-     1845 LOADN                            R30 20
-     1846 LOADN                            R31 20
-     1847 CALL                             R29 2 1
-     1848 SETTABLEKS                       R29 R28 K65 ["Size"]
-     1850 SETTABLEKS                       R28 R27 K511 ["&PickTabMenu"]
-     1852 DUPTABLE                         R28 K490 [{"Image", "Size"}]
-     1853 GETTABLEKS                       R29 R6 K512 ["Unfold"]
-     1855 SETTABLEKS                       R29 R28 K28 ["Image"]
-     1857 GETIMPORT                        R29 K193 [UDim2.fromOffset]
-     1859 LOADN                            R30 32
-     1860 LOADN                            R31 32
-     1861 CALL                             R29 2 1
-     1862 SETTABLEKS                       R29 R28 K65 ["Size"]
-     1864 SETTABLEKS                       R28 R27 K513 ["&Unfold"]
-     1866 CALL                             R25 2 1
-     1867 SETTABLE                         R25 R22 R24
-     1868 GETTABLEKS                       R24 R8 K32 ["Separator"]
-     1870 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1872 GETTABLEKS                       R25 R25 K98 ["join"]
-     1874 MOVE                             R26 R18
-     1875 NEWTABLE                         R27 1 0
-     1877 DUPTABLE                         R28 K515 [{["StretchMargin"] = 5}]
-     1878 SETTABLEKS                       R28 R27 K516 ["&SelectScreenSeparator"]
-     1880 CALL                             R25 2 1
-     1881 SETTABLE                         R25 R22 R24
-     1882 GETTABLEKS                       R24 R8 K29 ["Pane"]
-     1884 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1886 GETTABLEKS                       R25 R25 K98 ["join"]
-     1888 MOVE                             R26 R15
-     1889 NEWTABLE                         R27 4 0
-     1891 NEWTABLE                         R28 4 0
-     1893 GETTABLEKS                       R29 R6 K25 ["Button"]
-     1895 SETTABLEKS                       R29 R28 K157 ["Background"]
-     1897 GETIMPORT                        R29 K60 [UDim.new]
-     1899 LOADN                            R30 0
-     1900 LOADN                            R31 4
-     1901 CALL                             R29 2 1
-     1902 SETTABLEKS                       R29 R28 K234 ["CornerRadius"]
-     1904 GETTABLEKS                       R29 R7 K478 ["Hover"]
-     1906 DUPTABLE                         R30 K487 [{"Background"}]
-     1907 GETTABLEKS                       R31 R6 K374 ["ButtonHover"]
-     1909 SETTABLEKS                       R31 R30 K157 ["Background"]
-     1911 SETTABLE                         R30 R28 R29
-     1912 GETTABLEKS                       R29 R7 K517 ["Disabled"]
-     1914 DUPTABLE                         R30 K487 [{"Background"}]
-     1915 GETTABLEKS                       R31 R6 K518 ["ButtonPressed"]
-     1917 SETTABLEKS                       R31 R30 K157 ["Background"]
-     1919 SETTABLE                         R30 R28 R29
-     1920 SETTABLEKS                       R28 R27 K519 ["&EquippedItemPreview"]
-     1922 DUPTABLE                         R28 K520 [{"CornerRadius"}]
-     1923 GETIMPORT                        R29 K60 [UDim.new]
-     1925 LOADN                            R30 0
-     1926 LOADN                            R31 4
-     1927 CALL                             R29 2 1
-     1928 SETTABLEKS                       R29 R28 K234 ["CornerRadius"]
-     1930 SETTABLEKS                       R28 R27 K521 ["&EquippedItemPreviewInner"]
-     1932 DUPTABLE                         R28 K487 [{"Background"}]
-     1933 GETTABLEKS                       R29 R6 K522 ["ForegroundMuted"]
-     1935 SETTABLEKS                       R29 R28 K157 ["Background"]
-     1937 SETTABLEKS                       R28 R27 K523 ["&EquippedItemHoverMenu"]
-     1939 DUPTABLE                         R28 K520 [{"CornerRadius"}]
-     1940 GETIMPORT                        R29 K60 [UDim.new]
-     1942 LOADN                            R30 0
-     1943 LOADN                            R31 4
-     1944 CALL                             R29 2 1
-     1945 SETTABLEKS                       R29 R28 K234 ["CornerRadius"]
-     1947 SETTABLEKS                       R28 R27 K524 ["&SkinPreview"]
-     1949 CALL                             R25 2 1
-     1950 SETTABLE                         R25 R22 R24
-     1951 GETTABLEKS                       R24 R8 K33 ["SimpleTab"]
-     1953 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     1955 GETTABLEKS                       R25 R25 K98 ["join"]
-     1957 MOVE                             R26 R19
-     1958 NEWTABLE                         R27 2 0
-     1960 NEWTABLE                         R28 8 0
-     1962 GETTABLEKS                       R29 R6 K95 ["SubBackground2"]
-     1964 SETTABLEKS                       R29 R28 K92 ["BackgroundColor"]
-     1966 LOADN                            R29 1
-     1967 SETTABLEKS                       R29 R28 K100 ["BackgroundTransparency"]
-     1969 LOADN                            R29 0
-     1970 SETTABLEKS                       R29 R28 K525 ["BorderSize"]
-     1972 DUPTABLE                         R29 K526 [{["Left"] = 12, ["Top"] = 2, ["Bottom"] = 0, ["Right"] = 12}]
-     1973 SETTABLEKS                       R29 R28 K62 ["Padding"]
-     1975 LOADN                            R29 0
-     1976 SETTABLEKS                       R29 R28 K527 ["TopLineHeight"]
-     1978 GETTABLEKS                       R29 R7 K528 ["Selected"]
-     1980 DUPTABLE                         R30 K529 [{"BackgroundColor", "Font"}]
-     1981 GETTABLEKS                       R31 R6 K95 ["SubBackground2"]
-     1983 SETTABLEKS                       R31 R30 K92 ["BackgroundColor"]
-     1985 GETIMPORT                        R31 K265 [Enum.Font.SourceSansBold]
-     1987 SETTABLEKS                       R31 R30 K263 ["Font"]
-     1989 SETTABLE                         R30 R28 R29
-     1990 SETTABLEKS                       R28 R27 K530 ["&AssetPaletteTab"]
-     1992 DUPTABLE                         R28 K532 [{["BorderSize"] = 0, ["TopLineHeight"] = 3}]
-     1993 SETTABLEKS                       R28 R27 K533 ["&CategoryTab"]
-     1995 CALL                             R25 2 1
-     1996 SETTABLE                         R25 R22 R24
-     1997 GETTABLEKS                       R24 R8 K34 ["Tooltip"]
-     1999 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
-     2001 GETTABLEKS                       R25 R25 K98 ["join"]
-     2003 MOVE                             R26 R20
-     2004 NEWTABLE                         R27 1 0
-     2006 DUPTABLE                         R28 K535 [{["ShowDelay"] = 0}]
-     2007 SETTABLEKS                       R28 R27 K536 ["&NoDelay"]
-     2009 CALL                             R25 2 1
-     2010 SETTABLE                         R25 R22 R24
-     2011 LOADK                            R26 K537 ["StageInfoBar"]
-     2012 NAMECALL                         R24 R8 K40 ["add"]
-     2014 CALL                             R24 2 0
-     2015 GETTABLEKS                       R24 R8 K537 ["StageInfoBar"]
-     2017 DUPTABLE                         R25 K543 [{"CircleBackground", "CircleStrokeSelected", "CircleStrokeUnselected", "DividerSelected", "DividerUnselected"}]
-     2018 GETTABLEKS                       R26 R6 K152 ["SubBackground"]
-     2020 SETTABLEKS                       R26 R25 K538 ["CircleBackground"]
-     2022 GETTABLEKS                       R26 R6 K269 ["TextPrimary"]
-     2024 SETTABLEKS                       R26 R25 K539 ["CircleStrokeSelected"]
-     2026 GETTABLEKS                       R26 R6 K187 ["Border"]
-     2028 SETTABLEKS                       R26 R25 K540 ["CircleStrokeUnselected"]
-     2030 GETTABLEKS                       R26 R6 K269 ["TextPrimary"]
-     2032 SETTABLEKS                       R26 R25 K541 ["DividerSelected"]
-     2034 GETTABLEKS                       R26 R6 K187 ["Border"]
-     2036 SETTABLEKS                       R26 R25 K542 ["DividerUnselected"]
-     2038 SETTABLE                         R25 R22 R24
-     2039 RETURN                           R22 1
+     1054 GETIMPORT                        R25 K193 [UDim2.fromOffset]
+     1056 LOADN                            R26 15
+     1057 LOADN                            R27 1
+     1058 CALL                             R25 2 1
+     1059 SETTABLEKS                       R25 R24 K336 ["LineSize"]
+     1061 GETTABLEKS                       R25 R6 K349 ["EmptyState"]
+     1063 SETTABLEKS                       R25 R24 K28 ["Image"]
+     1065 SETTABLE                         R24 R22 R23
+     1066 LOADK                            R25 K350 ["SkinPreview"]
+     1067 NAMECALL                         R23 R8 K40 ["add"]
+     1069 CALL                             R23 2 0
+     1070 GETTABLEKS                       R23 R8 K350 ["SkinPreview"]
+     1072 DUPTABLE                         R24 K356 [{["HoveredBorderColor"], ["HoveredBorderThickness"] = 1, ["SelectedBorderColor"], ["SelectedBorderThickness"] = 2, ["DisabledColorToBlend"]}]
+     1073 GETTABLEKS                       R25 R6 K357 ["SecondaryStatesHoverOutlineBorder"]
+     1075 SETTABLEKS                       R25 R24 K351 ["HoveredBorderColor"]
+     1077 GETTABLEKS                       R25 R6 K358 ["PrimaryMain"]
+     1079 SETTABLEKS                       R25 R24 K353 ["SelectedBorderColor"]
+     1081 GETIMPORT                        R25 K309 [Color3.fromRGB]
+     1083 LOADN                            R26 76
+     1084 LOADN                            R27 76
+     1085 LOADN                            R28 76
+     1086 CALL                             R25 3 1
+     1087 SETTABLEKS                       R25 R24 K355 ["DisabledColorToBlend"]
+     1089 SETTABLE                         R24 R22 R23
+     1090 LOADK                            R25 K359 ["SortClothingTable"]
+     1091 NAMECALL                         R23 R8 K40 ["add"]
+     1093 CALL                             R23 2 0
+     1094 GETTABLEKS                       R23 R8 K359 ["SortClothingTable"]
+     1096 DUPTABLE                         R24 K364 [{["CellPadding"], ["RowHeight"] = 28, ["TableHeight"] = 200}]
+     1097 DUPTABLE                         R25 K365 [{["Left"] = 4, ["Right"] = 4, ["Top"] = 2, ["Bottom"] = 2}]
+     1098 SETTABLEKS                       R25 R24 K360 ["CellPadding"]
+     1100 SETTABLE                         R24 R22 R23
+     1101 LOADK                            R25 K366 ["StageSelector"]
+     1102 NAMECALL                         R23 R8 K40 ["add"]
+     1104 CALL                             R23 2 0
+     1105 GETTABLEKS                       R23 R8 K366 ["StageSelector"]
+     1107 DUPTABLE                         R24 K371 [{["BackgroundColor"], ["BorderColor"], ["ButtonSelectedBackgroundColor"], ["ButtonHeight"] = 32, ["IconColor"], ["IconColorDisabled"], ["IconSize"] = 18, ["MenuIndicatorSize"] = 20, ["Width"] = 64}]
+     1108 GETTABLEKS                       R25 R6 K372 ["MainBackground"]
+     1110 SETTABLEKS                       R25 R24 K92 ["BackgroundColor"]
+     1112 GETTABLEKS                       R25 R6 K373 ["BackgroundPaper"]
+     1114 SETTABLEKS                       R25 R24 K367 ["BorderColor"]
+     1116 GETTABLEKS                       R25 R6 K374 ["ButtonHover"]
+     1118 SETTABLEKS                       R25 R24 K368 ["ButtonSelectedBackgroundColor"]
+     1120 GETTABLEKS                       R25 R6 K375 ["MainText"]
+     1122 SETTABLEKS                       R25 R24 K333 ["IconColor"]
+     1124 GETTABLEKS                       R25 R6 K376 ["MainTextDisabled"]
+     1126 SETTABLEKS                       R25 R24 K369 ["IconColorDisabled"]
+     1128 SETTABLE                         R24 R22 R23
+     1129 LOADK                            R25 K377 ["Stars"]
+     1130 NAMECALL                         R23 R8 K40 ["add"]
+     1132 CALL                             R23 2 0
+     1133 GETTABLEKS                       R23 R8 K377 ["Stars"]
+     1135 DUPTABLE                         R24 K384 [{["StarColor"], ["StarSize"], ["StarFilled"], ["StarUnfilled"], ["StarSpacing"] = 4, ["RatingSpacing"] = 10}]
+     1136 GETTABLEKS                       R25 R6 K375 ["MainText"]
+     1138 SETTABLEKS                       R25 R24 K378 ["StarColor"]
+     1140 GETIMPORT                        R25 K193 [UDim2.fromOffset]
+     1142 LOADN                            R26 16
+     1143 LOADN                            R27 16
+     1144 CALL                             R25 2 1
+     1145 SETTABLEKS                       R25 R24 K379 ["StarSize"]
+     1147 GETTABLEKS                       R25 R6 K385 ["Star"]
+     1149 SETTABLEKS                       R25 R24 K380 ["StarFilled"]
+     1151 GETTABLEKS                       R25 R6 K381 ["StarUnfilled"]
+     1153 SETTABLEKS                       R25 R24 K381 ["StarUnfilled"]
+     1155 SETTABLE                         R24 R22 R23
+     1156 LOADK                            R25 K386 ["SubmitDialog"]
+     1157 NAMECALL                         R23 R8 K40 ["add"]
+     1159 CALL                             R23 2 0
+     1160 GETTABLEKS                       R23 R8 K386 ["SubmitDialog"]
+     1162 DUPTABLE                         R24 K387 [{["Width"] = 500}]
+     1163 SETTABLE                         R24 R22 R23
+     1164 LOADK                            R25 K388 ["Survey"]
+     1165 NAMECALL                         R23 R8 K40 ["add"]
+     1167 CALL                             R23 2 0
+     1168 GETTABLEKS                       R23 R8 K388 ["Survey"]
+     1170 DUPTABLE                         R24 K392 [{["HeadIndent"] = 22, ["Spacing"] = 10, ["MessageHeight"] = 96}]
+     1171 SETTABLE                         R24 R22 R23
+     1172 LOADK                            R25 K393 ["SurveyDialog"]
+     1173 NAMECALL                         R23 R8 K40 ["add"]
+     1175 CALL                             R23 2 0
+     1176 GETTABLEKS                       R23 R8 K393 ["SurveyDialog"]
+     1178 DUPTABLE                         R24 K396 [{["Width"] = 440, ["FinishDialogSize"]}]
+     1179 GETIMPORT                        R25 K129 [Vector2.new]
+     1181 LOADN                            R26 250
+     1182 LOADN                            R27 30
+     1183 CALL                             R25 2 1
+     1184 SETTABLEKS                       R25 R24 K395 ["FinishDialogSize"]
+     1186 SETTABLE                         R24 R22 R23
+     1187 LOADK                            R25 K397 ["TabBar"]
+     1188 NAMECALL                         R23 R8 K40 ["add"]
+     1190 CALL                             R23 2 0
+     1191 GETTABLEKS                       R23 R8 K397 ["TabBar"]
+     1193 DUPTABLE                         R24 K398 [{"BackgroundColor", "BackgroundColorHover"}]
+     1194 GETTABLEKS                       R25 R6 K152 ["SubBackground"]
+     1196 SETTABLEKS                       R25 R24 K92 ["BackgroundColor"]
+     1198 GETTABLEKS                       R25 R6 K96 ["ActionHover"]
+     1200 SETTABLEKS                       R25 R24 K93 ["BackgroundColorHover"]
+     1202 SETTABLE                         R24 R22 R23
+     1203 LOADK                            R25 K399 ["TestingScreen"]
+     1204 NAMECALL                         R23 R8 K40 ["add"]
+     1206 CALL                             R23 2 0
+     1207 GETTABLEKS                       R23 R8 K399 ["TestingScreen"]
+     1209 DUPTABLE                         R24 K330 [{["ButtonHeight"] = 24, ["Spacing"]}]
+     1210 GETIMPORT                        R25 K60 [UDim.new]
+     1212 LOADN                            R26 0
+     1213 LOADN                            R27 18
+     1214 CALL                             R25 2 1
+     1215 SETTABLEKS                       R25 R24 K103 ["Spacing"]
+     1217 SETTABLE                         R24 R22 R23
+     1218 LOADK                            R25 K400 ["ResizeNotice"]
+     1219 NAMECALL                         R23 R8 K40 ["add"]
+     1221 CALL                             R23 2 0
+     1222 GETTABLEKS                       R23 R8 K400 ["ResizeNotice"]
+     1224 DUPTABLE                         R24 K401 [{"BackgroundColor", "Position", "AnchorPoint", "Size"}]
+     1225 GETTABLEKS                       R25 R6 K152 ["SubBackground"]
+     1227 SETTABLEKS                       R25 R24 K92 ["BackgroundColor"]
+     1229 GETIMPORT                        R25 K193 [UDim2.fromOffset]
+     1231 LOADN                            R26 10
+     1232 LOADN                            R27 60
+     1233 CALL                             R25 2 1
+     1234 SETTABLEKS                       R25 R24 K64 ["Position"]
+     1236 GETIMPORT                        R25 K129 [Vector2.new]
+     1238 LOADN                            R26 0
+     1239 LOADN                            R27 0
+     1240 CALL                             R25 2 1
+     1241 SETTABLEKS                       R25 R24 K117 ["AnchorPoint"]
+     1243 GETIMPORT                        R25 K68 [UDim2.new]
+     1245 LOADN                            R26 1
+     1246 LOADN                            R27 -95
+     1247 LOADN                            R28 0
+     1248 LOADN                            R29 0
+     1249 CALL                             R25 4 1
+     1250 SETTABLEKS                       R25 R24 K65 ["Size"]
+     1252 SETTABLE                         R24 R22 R23
+     1253 LOADK                            R25 K402 ["UGCValidationErrorDialog"]
+     1254 NAMECALL                         R23 R8 K40 ["add"]
+     1256 CALL                             R23 2 0
+     1257 GETTABLEKS                       R23 R8 K402 ["UGCValidationErrorDialog"]
+     1259 DUPTABLE                         R24 K412 [{["DetailsSpacing"] = 12, ["IconTextSpacing"] = 4, ["TitleDetailsSpacing"] = 26, ["AlertMinContentSize"], ["TextSize"] = 18, ["WarningColor"], ["WarningFont"], ["WarningImage"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/warning.png"}]
+     1260 GETIMPORT                        R25 K129 [Vector2.new]
+     1262 LOADN                            R26 500
+     1263 LOADN                            R27 300
+     1264 CALL                             R25 2 1
+     1265 SETTABLEKS                       R25 R24 K407 ["AlertMinContentSize"]
+     1267 GETTABLEKS                       R25 R6 K413 ["WarningText"]
+     1269 SETTABLEKS                       R25 R24 K408 ["WarningColor"]
+     1271 GETIMPORT                        R25 K415 [Enum.Font.SourceSansSemibold]
+     1273 SETTABLEKS                       R25 R24 K409 ["WarningFont"]
+     1275 SETTABLE                         R24 R22 R23
+     1276 LOADK                            R25 K416 ["UGCValidationNotice"]
+     1277 NAMECALL                         R23 R8 K40 ["add"]
+     1279 CALL                             R23 2 0
+     1280 GETTABLEKS                       R23 R8 K416 ["UGCValidationNotice"]
+     1282 DUPTABLE                         R24 K418 [{["Position"], ["Size"], ["ValidationIconSize"], ["WarningColor"], ["WarningImage"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/warning.png"}]
+     1283 GETIMPORT                        R25 K193 [UDim2.fromOffset]
+     1285 LOADN                            R26 10
+     1286 LOADN                            R27 10
+     1287 CALL                             R25 2 1
+     1288 SETTABLEKS                       R25 R24 K64 ["Position"]
+     1290 GETIMPORT                        R25 K68 [UDim2.new]
+     1292 LOADN                            R26 1
+     1293 LOADN                            R27 -95
+     1294 LOADN                            R28 0
+     1295 LOADN                            R29 48
+     1296 CALL                             R25 4 1
+     1297 SETTABLEKS                       R25 R24 K65 ["Size"]
+     1299 GETIMPORT                        R25 K193 [UDim2.fromOffset]
+     1301 LOADN                            R26 24
+     1302 LOADN                            R27 24
+     1303 CALL                             R25 2 1
+     1304 SETTABLEKS                       R25 R24 K417 ["ValidationIconSize"]
+     1306 GETTABLEKS                       R25 R6 K413 ["WarningText"]
+     1308 SETTABLEKS                       R25 R24 K408 ["WarningColor"]
+     1310 SETTABLE                         R24 R22 R23
+     1311 LOADK                            R25 K419 ["UGCValidationStatusIcon"]
+     1312 NAMECALL                         R23 R8 K40 ["add"]
+     1314 CALL                             R23 2 0
+     1315 DUPTABLE                         R23 K420 [{"Color", "Position", "Size"}]
+     1316 GETIMPORT                        R24 K291 [Color3.new]
+     1318 LOADN                            R25 1
+     1319 LOADN                            R26 1
+     1320 LOADN                            R27 1
+     1321 CALL                             R24 3 1
+     1322 SETTABLEKS                       R24 R23 K200 ["Color"]
+     1324 GETIMPORT                        R24 K193 [UDim2.fromOffset]
+     1326 LOADN                            R25 4
+     1327 LOADN                            R26 14
+     1328 CALL                             R24 2 1
+     1329 SETTABLEKS                       R24 R23 K64 ["Position"]
+     1331 GETIMPORT                        R24 K193 [UDim2.fromOffset]
+     1333 LOADN                            R25 24
+     1334 LOADN                            R26 24
+     1335 CALL                             R24 2 1
+     1336 SETTABLEKS                       R24 R23 K65 ["Size"]
+     1338 GETTABLEKS                       R24 R8 K419 ["UGCValidationStatusIcon"]
+     1340 NEWTABLE                         R25 4 0
+     1342 GETTABLEKS                       R26 R1 K97 ["Dictionary"]
+     1344 GETTABLEKS                       R26 R26 K98 ["join"]
+     1346 MOVE                             R27 R23
+     1347 DUPTABLE                         R28 K421 [{["Color"], ["Image"] = "rbxasset://studio_svg_textures/Lua/AvatarCompatibilityPreviewer/Dark/Large/warning.png"}]
+     1348 GETTABLEKS                       R29 R6 K413 ["WarningText"]
+     1350 SETTABLEKS                       R29 R28 K200 ["Color"]
+     1352 CALL                             R26 2 1
+     1353 SETTABLEKS                       R26 R25 K422 ["&Failure"]
+     1355 GETTABLEKS                       R26 R1 K97 ["Dictionary"]
+     1357 GETTABLEKS                       R26 R26 K98 ["join"]
+     1359 MOVE                             R27 R23
+     1360 DUPTABLE                         R28 K158 [{"Image"}]
+     1361 GETTABLEKS                       R29 R6 K423 ["UGCValidationSuccessImage"]
+     1363 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1365 CALL                             R26 2 1
+     1366 SETTABLEKS                       R26 R25 K424 ["&Success"]
+     1368 DUPTABLE                         R26 K426 [{["Color"], ["Position"], ["Size"], ["Image"] = "rbxasset://textures/StudioToolbox/AssetConfig/recent.png"}]
+     1369 GETTABLEKS                       R27 R6 K427 ["DimmedText"]
+     1371 SETTABLEKS                       R27 R26 K200 ["Color"]
+     1373 GETIMPORT                        R27 K193 [UDim2.fromOffset]
+     1375 LOADN                            R28 4
+     1376 LOADN                            R29 14
+     1377 CALL                             R27 2 1
+     1378 SETTABLEKS                       R27 R26 K64 ["Position"]
+     1380 GETIMPORT                        R27 K193 [UDim2.fromOffset]
+     1382 LOADN                            R28 20
+     1383 LOADN                            R29 20
+     1384 CALL                             R27 2 1
+     1385 SETTABLEKS                       R27 R26 K65 ["Size"]
+     1387 SETTABLEKS                       R26 R25 K428 ["&InProgress"]
+     1389 SETTABLE                         R25 R22 R24
+     1390 LOADK                            R26 K429 ["DisambiguationMenu"]
+     1391 NAMECALL                         R24 R8 K40 ["add"]
+     1393 CALL                             R24 2 0
+     1394 GETTABLEKS                       R24 R8 K429 ["DisambiguationMenu"]
+     1396 DUPTABLE                         R25 K431 [{"MinContentSize"}]
+     1397 GETIMPORT                        R26 K129 [Vector2.new]
+     1399 LOADN                            R27 500
+     1400 LOADN                            R28 300
+     1401 CALL                             R26 2 1
+     1402 SETTABLEKS                       R26 R25 K430 ["MinContentSize"]
+     1404 SETTABLE                         R25 R22 R24
+     1405 LOADK                            R26 K432 ["AvatarSizeRuler"]
+     1406 NAMECALL                         R24 R8 K40 ["add"]
+     1408 CALL                             R24 2 0
+     1409 GETTABLEKS                       R24 R8 K432 ["AvatarSizeRuler"]
+     1411 DUPTABLE                         R25 K441 [{["GridSize"] = 0.1, ["DimTransparency"] = 0.75, ["MainTransparency"] = 0.5, ["Padding"] = 30, ["TextSize"] = 60, ["PixelsPerStud"] = 200, ["MajorStep"] = 10, ["RulerColor"]}]
+     1412 GETIMPORT                        R26 K291 [Color3.new]
+     1414 LOADN                            R27 1
+     1415 LOADN                            R28 1
+     1416 LOADN                            R29 1
+     1417 CALL                             R26 3 1
+     1418 SETTABLEKS                       R26 R25 K440 ["RulerColor"]
+     1420 SETTABLE                         R25 R22 R24
+     1421 LOADK                            R26 K442 ["AvatarSizingBoundingBox"]
+     1422 NAMECALL                         R24 R8 K40 ["add"]
+     1424 CALL                             R24 2 0
+     1425 GETTABLEKS                       R24 R8 K442 ["AvatarSizingBoundingBox"]
+     1427 DUPTABLE                         R25 K448 [{["NeutralColor"], ["ValidColor"], ["InvalidColor"], ["ValidTransparency"] = 0.8, ["NeutralTransparency"] = 0.5}]
+     1428 GETIMPORT                        R26 K291 [Color3.new]
+     1430 LOADK                            R27 K79 [0.5]
+     1431 LOADK                            R28 K79 [0.5]
+     1432 LOADK                            R29 K79 [0.5]
+     1433 CALL                             R26 3 1
+     1434 SETTABLEKS                       R26 R25 K443 ["NeutralColor"]
+     1436 GETIMPORT                        R26 K291 [Color3.new]
+     1438 LOADK                            R27 K79 [0.5]
+     1439 LOADN                            R28 1
+     1440 LOADK                            R29 K79 [0.5]
+     1441 CALL                             R26 3 1
+     1442 SETTABLEKS                       R26 R25 K444 ["ValidColor"]
+     1444 GETIMPORT                        R26 K291 [Color3.new]
+     1446 LOADN                            R27 1
+     1447 LOADK                            R28 K79 [0.5]
+     1448 LOADK                            R29 K79 [0.5]
+     1449 CALL                             R26 3 1
+     1450 SETTABLEKS                       R26 R25 K445 ["InvalidColor"]
+     1452 SETTABLE                         R25 R22 R24
+     1453 GETTABLEKS                       R24 R8 K23 ["Alert"]
+     1455 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1457 GETTABLEKS                       R25 R25 K98 ["join"]
+     1459 MOVE                             R26 R10
+     1460 NEWTABLE                         R27 8 0
+     1462 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
+     1464 GETTABLEKS                       R28 R28 K98 ["join"]
+     1466 GETTABLEKS                       R29 R10 K449 ["&Warning"]
+     1468 DUPTABLE                         R30 K452 [{"HorizontalPadding", "TopPadding"}]
+     1469 GETIMPORT                        R31 K60 [UDim.new]
+     1471 LOADN                            R32 0
+     1472 LOADN                            R33 0
+     1473 CALL                             R31 2 1
+     1474 SETTABLEKS                       R31 R30 K450 ["HorizontalPadding"]
+     1476 GETIMPORT                        R31 K60 [UDim.new]
+     1478 LOADN                            R32 0
+     1479 LOADN                            R33 0
+     1480 CALL                             R31 2 1
+     1481 SETTABLEKS                       R31 R30 K451 ["TopPadding"]
+     1483 CALL                             R28 2 1
+     1484 SETTABLEKS                       R28 R27 K449 ["&Warning"]
+     1486 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
+     1488 GETTABLEKS                       R28 R28 K98 ["join"]
+     1490 GETTABLEKS                       R29 R10 K453 ["&Error"]
+     1492 DUPTABLE                         R30 K452 [{"HorizontalPadding", "TopPadding"}]
+     1493 GETIMPORT                        R31 K60 [UDim.new]
+     1495 LOADN                            R32 0
+     1496 LOADN                            R33 0
+     1497 CALL                             R31 2 1
+     1498 SETTABLEKS                       R31 R30 K450 ["HorizontalPadding"]
+     1500 GETIMPORT                        R31 K60 [UDim.new]
+     1502 LOADN                            R32 0
+     1503 LOADN                            R33 0
+     1504 CALL                             R31 2 1
+     1505 SETTABLEKS                       R31 R30 K451 ["TopPadding"]
+     1507 CALL                             R28 2 1
+     1508 SETTABLEKS                       R28 R27 K453 ["&Error"]
+     1510 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
+     1512 GETTABLEKS                       R28 R28 K98 ["join"]
+     1514 GETTABLEKS                       R29 R10 K424 ["&Success"]
+     1516 DUPTABLE                         R30 K452 [{"HorizontalPadding", "TopPadding"}]
+     1517 GETIMPORT                        R31 K60 [UDim.new]
+     1519 LOADN                            R32 0
+     1520 LOADN                            R33 0
+     1521 CALL                             R31 2 1
+     1522 SETTABLEKS                       R31 R30 K450 ["HorizontalPadding"]
+     1524 GETIMPORT                        R31 K60 [UDim.new]
+     1526 LOADN                            R32 0
+     1527 LOADN                            R33 0
+     1528 CALL                             R31 2 1
+     1529 SETTABLEKS                       R31 R30 K451 ["TopPadding"]
+     1531 CALL                             R28 2 1
+     1532 SETTABLEKS                       R28 R27 K424 ["&Success"]
+     1534 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
+     1536 GETTABLEKS                       R28 R28 K98 ["join"]
+     1538 GETTABLEKS                       R29 R10 K454 ["&Info"]
+     1540 DUPTABLE                         R30 K452 [{"HorizontalPadding", "TopPadding"}]
+     1541 GETIMPORT                        R31 K60 [UDim.new]
+     1543 LOADN                            R32 0
+     1544 LOADN                            R33 0
+     1545 CALL                             R31 2 1
+     1546 SETTABLEKS                       R31 R30 K450 ["HorizontalPadding"]
+     1548 GETIMPORT                        R31 K60 [UDim.new]
+     1550 LOADN                            R32 0
+     1551 LOADN                            R33 0
+     1552 CALL                             R31 2 1
+     1553 SETTABLEKS                       R31 R30 K451 ["TopPadding"]
+     1555 CALL                             R28 2 1
+     1556 SETTABLEKS                       R28 R27 K454 ["&Info"]
+     1558 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
+     1560 GETTABLEKS                       R28 R28 K98 ["join"]
+     1562 GETTABLEKS                       R29 R10 K449 ["&Warning"]
+     1564 DUPTABLE                         R30 K456 [{["HorizontalPadding"], ["TopPadding"], ["MaxWidth"] = 900}]
+     1565 GETIMPORT                        R31 K60 [UDim.new]
+     1567 LOADN                            R32 0
+     1568 LOADN                            R33 0
+     1569 CALL                             R31 2 1
+     1570 SETTABLEKS                       R31 R30 K450 ["HorizontalPadding"]
+     1572 GETIMPORT                        R31 K60 [UDim.new]
+     1574 LOADN                            R32 0
+     1575 LOADN                            R33 0
+     1576 CALL                             R31 2 1
+     1577 SETTABLEKS                       R31 R30 K451 ["TopPadding"]
+     1579 CALL                             R28 2 1
+     1580 SETTABLEKS                       R28 R27 K457 ["&WarningLong"]
+     1582 CALL                             R25 2 1
+     1583 SETTABLE                         R25 R22 R24
+     1584 GETTABLEKS                       R24 R8 K25 ["Button"]
+     1586 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1588 GETTABLEKS                       R25 R25 K98 ["join"]
+     1590 MOVE                             R26 R11
+     1591 NEWTABLE                         R27 1 0
+     1593 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
+     1595 GETTABLEKS                       R28 R28 K98 ["join"]
+     1597 GETTABLEKS                       R29 R11 K458 ["&Round"]
+     1599 NEWTABLE                         R30 2 0
+     1601 GETTABLEKS                       R31 R1 K97 ["Dictionary"]
+     1603 GETTABLEKS                       R31 R31 K98 ["join"]
+     1605 GETTABLEKS                       R32 R11 K459 ["BackgroundStyle"]
+     1607 DUPTABLE                         R33 K460 [{"BorderColor"}]
+     1608 GETTABLEKS                       R34 R6 K461 ["SubText"]
+     1610 SETTABLEKS                       R34 R33 K367 ["BorderColor"]
+     1612 CALL                             R31 2 1
+     1613 SETTABLEKS                       R31 R30 K459 ["BackgroundStyle"]
+     1615 GETTABLEKS                       R31 R7 K462 ["Hover"]
+     1617 GETTABLEKS                       R32 R1 K97 ["Dictionary"]
+     1619 GETTABLEKS                       R32 R32 K98 ["join"]
+     1621 GETTABLEKS                       R34 R7 K462 ["Hover"]
+     1623 GETTABLE                         R33 R11 R34
+     1624 DUPTABLE                         R34 K463 [{"BackgroundStyle"}]
+     1625 GETTABLEKS                       R35 R1 K97 ["Dictionary"]
+     1627 GETTABLEKS                       R35 R35 K98 ["join"]
+     1629 GETTABLEKS                       R37 R7 K462 ["Hover"]
+     1631 GETTABLE                         R36 R11 R37
+     1632 GETTABLEKS                       R36 R36 K459 ["BackgroundStyle"]
+     1634 DUPTABLE                         R37 K460 [{"BorderColor"}]
+     1635 GETTABLEKS                       R38 R6 K461 ["SubText"]
+     1637 SETTABLEKS                       R38 R37 K367 ["BorderColor"]
+     1639 CALL                             R35 2 1
+     1640 SETTABLEKS                       R35 R34 K459 ["BackgroundStyle"]
+     1642 CALL                             R32 2 1
+     1643 SETTABLE                         R32 R30 R31
+     1644 CALL                             R28 2 1
+     1645 SETTABLEKS                       R28 R27 K464 ["&RoundHighlighted"]
+     1647 CALL                             R25 2 1
+     1648 SETTABLE                         R25 R22 R24
+     1649 JUMPIFNOT                        R21 ; [+30]
+     1650 GETTABLEKS                       R24 R8 K26 ["DropdownMenu"]
+     1652 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1654 GETTABLEKS                       R25 R25 K98 ["join"]
+     1656 MOVE                             R26 R12
+     1657 DUPTABLE                         R27 K467 [{["MaxHeight"] = Infinity}]
+     1658 CALL                             R25 2 1
+     1659 SETTABLE                         R25 R22 R24
+     1660 GETTABLEKS                       R24 R8 K31 ["SelectInput"]
+     1662 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1664 GETTABLEKS                       R25 R25 K98 ["join"]
+     1666 MOVE                             R26 R17
+     1667 DUPTABLE                         R27 K468 [{"DropdownMenu"}]
+     1668 GETTABLEKS                       R28 R1 K97 ["Dictionary"]
+     1670 GETTABLEKS                       R28 R28 K98 ["join"]
+     1672 GETTABLEKS                       R29 R17 K26 ["DropdownMenu"]
+     1674 DUPTABLE                         R30 K467 [{["MaxHeight"] = Infinity}]
+     1675 CALL                             R28 2 1
+     1676 SETTABLEKS                       R28 R27 K26 ["DropdownMenu"]
+     1678 CALL                             R25 2 1
+     1679 SETTABLE                         R25 R22 R24
+     1680 GETTABLEKS                       R24 R8 K27 ["IconButton"]
+     1682 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1684 GETTABLEKS                       R25 R25 K98 ["join"]
+     1686 MOVE                             R26 R13
+     1687 NEWTABLE                         R27 1 0
+     1689 DUPTABLE                         R28 K469 [{"BackgroundColor", "TextColor", "Hover"}]
+     1690 GETTABLEKS                       R29 R6 K470 ["IconButtonSecondaryMain"]
+     1692 SETTABLEKS                       R29 R28 K92 ["BackgroundColor"]
+     1694 GETTABLEKS                       R29 R6 K269 ["TextPrimary"]
+     1696 SETTABLEKS                       R29 R28 K256 ["TextColor"]
+     1698 DUPTABLE                         R29 K471 [{"Background"}]
+     1699 GETTABLEKS                       R30 R6 K472 ["IconButtonSecondaryHover"]
+     1701 SETTABLEKS                       R30 R29 K157 ["Background"]
+     1703 SETTABLEKS                       R29 R28 K462 ["Hover"]
+     1705 SETTABLEKS                       R28 R27 K473 ["&Secondary"]
+     1707 CALL                             R25 2 1
+     1708 SETTABLE                         R25 R22 R24
+     1709 GETTABLEKS                       R24 R8 K28 ["Image"]
+     1711 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1713 GETTABLEKS                       R25 R25 K98 ["join"]
+     1715 MOVE                             R26 R14
+     1716 NEWTABLE                         R27 16 0
+     1718 DUPTABLE                         R28 K474 [{"Image", "Size"}]
+     1719 GETTABLEKS                       R29 R6 K475 ["Collapse"]
+     1721 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1723 GETIMPORT                        R29 K193 [UDim2.fromOffset]
+     1725 LOADN                            R30 16
+     1726 LOADN                            R31 16
+     1727 CALL                             R29 2 1
+     1728 SETTABLEKS                       R29 R28 K65 ["Size"]
+     1730 SETTABLEKS                       R28 R27 K476 ["&Collapse"]
+     1732 DUPTABLE                         R28 K158 [{"Image"}]
+     1733 GETTABLEKS                       R29 R6 K477 ["Hide"]
+     1735 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1737 SETTABLEKS                       R28 R27 K478 ["&EquippedItemHideIcon"]
+     1739 DUPTABLE                         R28 K158 [{"Image"}]
+     1740 GETTABLEKS                       R29 R6 K479 ["HideHover"]
+     1742 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1744 SETTABLEKS                       R28 R27 K480 ["&EquippedItemHideHoverIcon"]
+     1746 DUPTABLE                         R28 K158 [{"Image"}]
+     1747 GETTABLEKS                       R29 R6 K481 ["HoverMenu"]
+     1749 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1751 SETTABLEKS                       R28 R27 K482 ["&EquippedItemHoverMenuBackground"]
+     1753 DUPTABLE                         R28 K158 [{"Image"}]
+     1754 GETTABLEKS                       R29 R6 K483 ["Unhide"]
+     1756 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1758 SETTABLEKS                       R28 R27 K484 ["&EquippedItemUnhideIcon"]
+     1760 DUPTABLE                         R28 K158 [{"Image"}]
+     1761 GETTABLEKS                       R29 R6 K485 ["UnhideHover"]
+     1763 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1765 SETTABLEKS                       R28 R27 K486 ["&EquippedItemUnhideHoverIcon"]
+     1767 DUPTABLE                         R28 K158 [{"Image"}]
+     1768 GETTABLEKS                       R29 R6 K487 ["HoverMenuDisabled"]
+     1770 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1772 SETTABLEKS                       R28 R27 K488 ["&EquippedItemDisabledBackground"]
+     1774 NEWTABLE                         R28 4 0
+     1776 GETTABLEKS                       R29 R6 K489 ["Dots"]
+     1778 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1780 GETTABLEKS                       R29 R6 K25 ["Button"]
+     1782 SETTABLEKS                       R29 R28 K490 ["ImageColor3"]
+     1784 GETTABLEKS                       R29 R7 K462 ["Hover"]
+     1786 DUPTABLE                         R30 K491 [{"ImageColor3"}]
+     1787 GETTABLEKS                       R31 R6 K492 ["ImageButtonHover"]
+     1789 SETTABLEKS                       R31 R30 K490 ["ImageColor3"]
+     1791 SETTABLE                         R30 R28 R29
+     1792 SETTABLEKS                       R28 R27 K493 ["&EquippedItemDotsIcon"]
+     1794 DUPTABLE                         R28 K474 [{"Image", "Size"}]
+     1795 GETTABLEKS                       R29 R6 K494 ["DotsVertical"]
+     1797 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1799 GETIMPORT                        R29 K193 [UDim2.fromOffset]
+     1801 LOADN                            R30 20
+     1802 LOADN                            R31 20
+     1803 CALL                             R29 2 1
+     1804 SETTABLEKS                       R29 R28 K65 ["Size"]
+     1806 SETTABLEKS                       R28 R27 K495 ["&PickTabMenu"]
+     1808 DUPTABLE                         R28 K474 [{"Image", "Size"}]
+     1809 GETTABLEKS                       R29 R6 K496 ["Unfold"]
+     1811 SETTABLEKS                       R29 R28 K28 ["Image"]
+     1813 GETIMPORT                        R29 K193 [UDim2.fromOffset]
+     1815 LOADN                            R30 32
+     1816 LOADN                            R31 32
+     1817 CALL                             R29 2 1
+     1818 SETTABLEKS                       R29 R28 K65 ["Size"]
+     1820 SETTABLEKS                       R28 R27 K497 ["&Unfold"]
+     1822 CALL                             R25 2 1
+     1823 SETTABLE                         R25 R22 R24
+     1824 GETTABLEKS                       R24 R8 K32 ["Separator"]
+     1826 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1828 GETTABLEKS                       R25 R25 K98 ["join"]
+     1830 MOVE                             R26 R18
+     1831 NEWTABLE                         R27 1 0
+     1833 DUPTABLE                         R28 K499 [{["StretchMargin"] = 5}]
+     1834 SETTABLEKS                       R28 R27 K500 ["&SelectScreenSeparator"]
+     1836 CALL                             R25 2 1
+     1837 SETTABLE                         R25 R22 R24
+     1838 GETTABLEKS                       R24 R8 K29 ["Pane"]
+     1840 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1842 GETTABLEKS                       R25 R25 K98 ["join"]
+     1844 MOVE                             R26 R15
+     1845 NEWTABLE                         R27 4 0
+     1847 NEWTABLE                         R28 4 0
+     1849 GETTABLEKS                       R29 R6 K25 ["Button"]
+     1851 SETTABLEKS                       R29 R28 K157 ["Background"]
+     1853 GETIMPORT                        R29 K60 [UDim.new]
+     1855 LOADN                            R30 0
+     1856 LOADN                            R31 4
+     1857 CALL                             R29 2 1
+     1858 SETTABLEKS                       R29 R28 K234 ["CornerRadius"]
+     1860 GETTABLEKS                       R29 R7 K462 ["Hover"]
+     1862 DUPTABLE                         R30 K471 [{"Background"}]
+     1863 GETTABLEKS                       R31 R6 K374 ["ButtonHover"]
+     1865 SETTABLEKS                       R31 R30 K157 ["Background"]
+     1867 SETTABLE                         R30 R28 R29
+     1868 GETTABLEKS                       R29 R7 K501 ["Disabled"]
+     1870 DUPTABLE                         R30 K471 [{"Background"}]
+     1871 GETTABLEKS                       R31 R6 K502 ["ButtonPressed"]
+     1873 SETTABLEKS                       R31 R30 K157 ["Background"]
+     1875 SETTABLE                         R30 R28 R29
+     1876 SETTABLEKS                       R28 R27 K503 ["&EquippedItemPreview"]
+     1878 DUPTABLE                         R28 K504 [{"CornerRadius"}]
+     1879 GETIMPORT                        R29 K60 [UDim.new]
+     1881 LOADN                            R30 0
+     1882 LOADN                            R31 4
+     1883 CALL                             R29 2 1
+     1884 SETTABLEKS                       R29 R28 K234 ["CornerRadius"]
+     1886 SETTABLEKS                       R28 R27 K505 ["&EquippedItemPreviewInner"]
+     1888 DUPTABLE                         R28 K471 [{"Background"}]
+     1889 GETTABLEKS                       R29 R6 K506 ["ForegroundMuted"]
+     1891 SETTABLEKS                       R29 R28 K157 ["Background"]
+     1893 SETTABLEKS                       R28 R27 K507 ["&EquippedItemHoverMenu"]
+     1895 DUPTABLE                         R28 K504 [{"CornerRadius"}]
+     1896 GETIMPORT                        R29 K60 [UDim.new]
+     1898 LOADN                            R30 0
+     1899 LOADN                            R31 4
+     1900 CALL                             R29 2 1
+     1901 SETTABLEKS                       R29 R28 K234 ["CornerRadius"]
+     1903 SETTABLEKS                       R28 R27 K508 ["&SkinPreview"]
+     1905 CALL                             R25 2 1
+     1906 SETTABLE                         R25 R22 R24
+     1907 GETTABLEKS                       R24 R8 K33 ["SimpleTab"]
+     1909 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1911 GETTABLEKS                       R25 R25 K98 ["join"]
+     1913 MOVE                             R26 R19
+     1914 NEWTABLE                         R27 2 0
+     1916 NEWTABLE                         R28 8 0
+     1918 GETTABLEKS                       R29 R6 K95 ["SubBackground2"]
+     1920 SETTABLEKS                       R29 R28 K92 ["BackgroundColor"]
+     1922 LOADN                            R29 1
+     1923 SETTABLEKS                       R29 R28 K100 ["BackgroundTransparency"]
+     1925 LOADN                            R29 0
+     1926 SETTABLEKS                       R29 R28 K509 ["BorderSize"]
+     1928 DUPTABLE                         R29 K510 [{["Left"] = 12, ["Top"] = 2, ["Bottom"] = 0, ["Right"] = 12}]
+     1929 SETTABLEKS                       R29 R28 K62 ["Padding"]
+     1931 LOADN                            R29 0
+     1932 SETTABLEKS                       R29 R28 K511 ["TopLineHeight"]
+     1934 GETTABLEKS                       R29 R7 K512 ["Selected"]
+     1936 DUPTABLE                         R30 K513 [{"BackgroundColor", "Font"}]
+     1937 GETTABLEKS                       R31 R6 K95 ["SubBackground2"]
+     1939 SETTABLEKS                       R31 R30 K92 ["BackgroundColor"]
+     1941 GETIMPORT                        R31 K265 [Enum.Font.SourceSansBold]
+     1943 SETTABLEKS                       R31 R30 K263 ["Font"]
+     1945 SETTABLE                         R30 R28 R29
+     1946 SETTABLEKS                       R28 R27 K514 ["&AssetPaletteTab"]
+     1948 DUPTABLE                         R28 K516 [{["BorderSize"] = 0, ["TopLineHeight"] = 3}]
+     1949 SETTABLEKS                       R28 R27 K517 ["&CategoryTab"]
+     1951 CALL                             R25 2 1
+     1952 SETTABLE                         R25 R22 R24
+     1953 GETTABLEKS                       R24 R8 K34 ["Tooltip"]
+     1955 GETTABLEKS                       R25 R1 K97 ["Dictionary"]
+     1957 GETTABLEKS                       R25 R25 K98 ["join"]
+     1959 MOVE                             R26 R20
+     1960 NEWTABLE                         R27 1 0
+     1962 DUPTABLE                         R28 K519 [{["ShowDelay"] = 0}]
+     1963 SETTABLEKS                       R28 R27 K520 ["&NoDelay"]
+     1965 CALL                             R25 2 1
+     1966 SETTABLE                         R25 R22 R24
+     1967 LOADK                            R26 K521 ["StageInfoBar"]
+     1968 NAMECALL                         R24 R8 K40 ["add"]
+     1970 CALL                             R24 2 0
+     1971 GETTABLEKS                       R24 R8 K521 ["StageInfoBar"]
+     1973 DUPTABLE                         R25 K527 [{"CircleBackground", "CircleStrokeSelected", "CircleStrokeUnselected", "DividerSelected", "DividerUnselected"}]
+     1974 GETTABLEKS                       R26 R6 K152 ["SubBackground"]
+     1976 SETTABLEKS                       R26 R25 K522 ["CircleBackground"]
+     1978 GETTABLEKS                       R26 R6 K269 ["TextPrimary"]
+     1980 SETTABLEKS                       R26 R25 K523 ["CircleStrokeSelected"]
+     1982 GETTABLEKS                       R26 R6 K187 ["Border"]
+     1984 SETTABLEKS                       R26 R25 K524 ["CircleStrokeUnselected"]
+     1986 GETTABLEKS                       R26 R6 K269 ["TextPrimary"]
+     1988 SETTABLEKS                       R26 R25 K525 ["DividerSelected"]
+     1990 GETTABLEKS                       R26 R6 K187 ["Border"]
+     1992 SETTABLEKS                       R26 R25 K526 ["DividerUnselected"]
+     1994 SETTABLE                         R25 R22 R24
+     1995 RETURN                           R22 1

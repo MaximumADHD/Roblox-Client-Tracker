@@ -229,26 +229,34 @@ PROTO_7:
 
 PROTO_8:
         0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["onPublishSettings"]
-        3 CALL                             R0 0 1
-        4 GETUPVAL                         R1 1
-        5 GETTABLEKS                       R1 R1 K1 ["setLatestPublishSuccess"]
-        7 MOVE                             R2 R0
-        8 CALL                             R1 1 0
-        9 GETUPVAL                         R1 2
-       10 CALL                             R1 0 1
-       11 JUMPIFNOT                        R1 ; [+6]
-       12 JUMPIFNOT                        R0 ; [+5]
-       13 GETUPVAL                         R1 3
-       14 GETTABLEKS                       R1 R1 K2 ["captureBaseline"]
-       16 GETUPVAL                         R2 4
+        1 CALL                             R0 0 1
+        2 JUMPIFNOT                        R0 ; [+6]
+        3 GETUPVAL                         R0 1
+        4 GETTABLEKS                       R0 R0 K0 ["handlePublishSettings"]
+        6 GETUPVAL                         R1 2
+        7 CALL                             R0 1 0
+        8 RETURN                           R0 0
+        9 GETUPVAL                         R0 3
+       10 GETTABLEKS                       R0 R0 K1 ["onPublishSettings"]
+       12 CALL                             R0 0 1
+       13 GETUPVAL                         R1 4
+       14 GETTABLEKS                       R1 R1 K2 ["setLatestPublishSuccess"]
+       16 MOVE                             R2 R0
        17 CALL                             R1 1 0
-       18 GETUPVAL                         R1 4
-       19 GETUPVAL                         R3 5
-       20 GETTABLEKS                       R3 R3 K3 ["onSettingsPublished"]
-       22 NAMECALL                         R1 R1 K4 ["Invoke"]
-       24 CALL                             R1 2 0
-       25 RETURN                           R0 0
+       18 GETUPVAL                         R1 5
+       19 CALL                             R1 0 1
+       20 JUMPIFNOT                        R1 ; [+6]
+       21 JUMPIFNOT                        R0 ; [+5]
+       22 GETUPVAL                         R1 6
+       23 GETTABLEKS                       R1 R1 K3 ["captureBaseline"]
+       25 GETUPVAL                         R2 2
+       26 CALL                             R1 1 0
+       27 GETUPVAL                         R1 2
+       28 GETUPVAL                         R3 7
+       29 GETTABLEKS                       R3 R3 K4 ["onSettingsPublished"]
+       31 NAMECALL                         R1 R1 K5 ["Invoke"]
+       33 CALL                             R1 2 0
+       34 RETURN                           R0 0
 
 PROTO_9:
         0 GETUPVAL                         R0 0
@@ -305,7 +313,7 @@ PROTO_10:
        55 CALL                             R0 0 1
        56 JUMPIFNOT                        R0 ; [+2]
        57 GETUPVAL                         R0 9
-       58 JUMPIF                           R0 ; [+19]
+       58 JUMPIF                           R0 ; [+21]
        59 GETUPVAL                         R0 8
        60 CALL                             R0 0 1
        61 JUMPIFNOT                        R0 ; [+2]
@@ -316,33 +324,35 @@ PROTO_10:
        66 GETTABLEKS                       R2 R2 K10 ["publishSettings"]
        68 NEWCLOSURE                       R3 P1
        69 CAPTURE                          UPVAL U10
-       70 CAPTURE                          UPVAL U4
-       71 CAPTURE                          UPVAL U5
-       72 CAPTURE                          UPVAL U6
-       73 CAPTURE                          UPVAL U2
-       74 CAPTURE                          UPVAL U3
-       75 NAMECALL                         R0 R0 K8 ["OnInvoke"]
-       77 CALL                             R0 3 0
-       78 GETUPVAL                         R0 2
-       79 GETUPVAL                         R2 3
-       80 GETTABLEKS                       R2 R2 K11 ["discardSettings"]
-       82 DUPCLOSURE                       R3 K12 [PROTO_9]
-       83 CAPTURE                          UPVAL U10
-       84 NAMECALL                         R0 R0 K8 ["OnInvoke"]
-       86 CALL                             R0 3 0
-       87 GETUPVAL                         R0 10
-       88 GETTABLEKS                       R0 R0 K13 ["setupHolds"]
-       90 GETUPVAL                         R1 2
-       91 CALL                             R0 1 0
-       92 GETUPVAL                         R0 10
-       93 GETTABLEKS                       R0 R0 K14 ["connectRefreshPluginState"]
-       95 GETUPVAL                         R1 2
-       96 CALL                             R0 1 0
-       97 GETUPVAL                         R0 11
-       98 LOADK                            R2 K15 ["AvatarSettings Initialization"]
-       99 NAMECALL                         R0 R0 K16 ["SetWaypoint"]
-      101 CALL                             R0 2 0
-      102 RETURN                           R0 0
+       70 CAPTURE                          UPVAL U11
+       71 CAPTURE                          UPVAL U2
+       72 CAPTURE                          UPVAL U12
+       73 CAPTURE                          UPVAL U4
+       74 CAPTURE                          UPVAL U5
+       75 CAPTURE                          UPVAL U6
+       76 CAPTURE                          UPVAL U3
+       77 NAMECALL                         R0 R0 K8 ["OnInvoke"]
+       79 CALL                             R0 3 0
+       80 GETUPVAL                         R0 2
+       81 GETUPVAL                         R2 3
+       82 GETTABLEKS                       R2 R2 K11 ["discardSettings"]
+       84 DUPCLOSURE                       R3 K12 [PROTO_9]
+       85 CAPTURE                          UPVAL U12
+       86 NAMECALL                         R0 R0 K8 ["OnInvoke"]
+       88 CALL                             R0 3 0
+       89 GETUPVAL                         R0 12
+       90 GETTABLEKS                       R0 R0 K13 ["setupHolds"]
+       92 GETUPVAL                         R1 2
+       93 CALL                             R0 1 0
+       94 GETUPVAL                         R0 12
+       95 GETTABLEKS                       R0 R0 K14 ["connectRefreshPluginState"]
+       97 GETUPVAL                         R1 2
+       98 CALL                             R0 1 0
+       99 GETUPVAL                         R0 13
+      100 LOADK                            R2 K15 ["AvatarSettings Initialization"]
+      101 NAMECALL                         R0 R0 K16 ["SetWaypoint"]
+      103 CALL                             R0 2 0
+      104 RETURN                           R0 0
 
 PROTO_11:
         0 GETUPVAL                         R1 0
@@ -467,16 +477,18 @@ PROTO_11:
       150 CAPTURE                          UPVAL U28
       151 CAPTURE                          UPVAL U29
       152 CAPTURE                          UPVAL U30
-      153 CAPTURE                          UPVAL U8
-      154 CAPTURE                          UPVAL U31
-      155 NAMECALL                         R2 R0 K15 ["OnInvoke"]
-      157 CALL                             R2 3 0
-      158 GETUPVAL                         R4 6
-      159 GETTABLEKS                       R4 R4 K20 ["onInitialization"]
-      161 GETTABLEKS                       R4 R4 K19 ["fromAssetDm"]
-      163 NAMECALL                         R2 R0 K9 ["Invoke"]
-      165 CALL                             R2 2 0
-      166 RETURN                           R0 0
+      153 CAPTURE                          UPVAL U31
+      154 CAPTURE                          UPVAL U32
+      155 CAPTURE                          UPVAL U8
+      156 CAPTURE                          UPVAL U33
+      157 NAMECALL                         R2 R0 K15 ["OnInvoke"]
+      159 CALL                             R2 3 0
+      160 GETUPVAL                         R4 6
+      161 GETTABLEKS                       R4 R4 K20 ["onInitialization"]
+      163 GETTABLEKS                       R4 R4 K19 ["fromAssetDm"]
+      165 NAMECALL                         R2 R0 K9 ["Invoke"]
+      167 CALL                             R2 2 0
+      168 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -548,163 +560,177 @@ MAIN:
       116 GETTABLEKS                       R12 R12 K12 ["Util"]
       118 GETTABLEKS                       R12 R12 K13 ["BridgingFiles"]
       120 GETTABLEKS                       R12 R12 K14 ["AssetDmFiles"]
-      122 GETTABLEKS                       R12 R12 K23 ["assetDmUtils"]
+      122 GETTABLEKS                       R12 R12 K23 ["assetDmPublishSettings"]
       124 CALL                             R11 1 1
       125 GETIMPORT                        R12 K10 [require]
       127 GETTABLEKS                       R13 R0 K11 ["Src"]
       129 GETTABLEKS                       R13 R13 K12 ["Util"]
       131 GETTABLEKS                       R13 R13 K13 ["BridgingFiles"]
       133 GETTABLEKS                       R13 R13 K14 ["AssetDmFiles"]
-      135 GETTABLEKS                       R13 R13 K24 ["assetDmAbilitySettingBridge"]
+      135 GETTABLEKS                       R13 R13 K24 ["assetDmUtils"]
       137 CALL                             R12 1 1
       138 GETIMPORT                        R13 K10 [require]
       140 GETTABLEKS                       R14 R0 K11 ["Src"]
       142 GETTABLEKS                       R14 R14 K12 ["Util"]
       144 GETTABLEKS                       R14 R14 K13 ["BridgingFiles"]
       146 GETTABLEKS                       R14 R14 K14 ["AssetDmFiles"]
-      148 GETTABLEKS                       R14 R14 K25 ["assetDmAccessoriesSettingBridge"]
+      148 GETTABLEKS                       R14 R14 K25 ["assetDmAbilitySettingBridge"]
       150 CALL                             R13 1 1
       151 GETIMPORT                        R14 K10 [require]
       153 GETTABLEKS                       R15 R0 K11 ["Src"]
       155 GETTABLEKS                       R15 R15 K12 ["Util"]
       157 GETTABLEKS                       R15 R15 K13 ["BridgingFiles"]
       159 GETTABLEKS                       R15 R15 K14 ["AssetDmFiles"]
-      161 GETTABLEKS                       R15 R15 K26 ["assetDmAnimationSettingBridge"]
+      161 GETTABLEKS                       R15 R15 K26 ["assetDmAccessoriesSettingBridge"]
       163 CALL                             R14 1 1
       164 GETIMPORT                        R15 K10 [require]
       166 GETTABLEKS                       R16 R0 K11 ["Src"]
       168 GETTABLEKS                       R16 R16 K12 ["Util"]
       170 GETTABLEKS                       R16 R16 K13 ["BridgingFiles"]
       172 GETTABLEKS                       R16 R16 K14 ["AssetDmFiles"]
-      174 GETTABLEKS                       R16 R16 K27 ["assetDmAvatarRulesSettingBridge"]
+      174 GETTABLEKS                       R16 R16 K27 ["assetDmAnimationSettingBridge"]
       176 CALL                             R15 1 1
       177 GETIMPORT                        R16 K10 [require]
       179 GETTABLEKS                       R17 R0 K11 ["Src"]
       181 GETTABLEKS                       R17 R17 K12 ["Util"]
       183 GETTABLEKS                       R17 R17 K13 ["BridgingFiles"]
       185 GETTABLEKS                       R17 R17 K14 ["AssetDmFiles"]
-      187 GETTABLEKS                       R17 R17 K28 ["assetDmBodySettingBridge"]
+      187 GETTABLEKS                       R17 R17 K28 ["assetDmAvatarRulesSettingBridge"]
       189 CALL                             R16 1 1
       190 GETIMPORT                        R17 K10 [require]
       192 GETTABLEKS                       R18 R0 K11 ["Src"]
       194 GETTABLEKS                       R18 R18 K12 ["Util"]
       196 GETTABLEKS                       R18 R18 K13 ["BridgingFiles"]
       198 GETTABLEKS                       R18 R18 K14 ["AssetDmFiles"]
-      200 GETTABLEKS                       R18 R18 K29 ["assetDmClothingSettingBridge"]
+      200 GETTABLEKS                       R18 R18 K29 ["assetDmBodySettingBridge"]
       202 CALL                             R17 1 1
       203 GETIMPORT                        R18 K10 [require]
       205 GETTABLEKS                       R19 R0 K11 ["Src"]
       207 GETTABLEKS                       R19 R19 K12 ["Util"]
       209 GETTABLEKS                       R19 R19 K13 ["BridgingFiles"]
       211 GETTABLEKS                       R19 R19 K14 ["AssetDmFiles"]
-      213 GETTABLEKS                       R19 R19 K30 ["assetDmCollisionSettingBridge"]
+      213 GETTABLEKS                       R19 R19 K30 ["assetDmClothingSettingBridge"]
       215 CALL                             R18 1 1
       216 GETIMPORT                        R19 K10 [require]
       218 GETTABLEKS                       R20 R0 K11 ["Src"]
       220 GETTABLEKS                       R20 R20 K12 ["Util"]
       222 GETTABLEKS                       R20 R20 K13 ["BridgingFiles"]
       224 GETTABLEKS                       R20 R20 K14 ["AssetDmFiles"]
-      226 GETTABLEKS                       R20 R20 K31 ["assetDmPreviewFunctionalityBridge"]
+      226 GETTABLEKS                       R20 R20 K31 ["assetDmCollisionSettingBridge"]
       228 CALL                             R19 1 1
       229 GETIMPORT                        R20 K10 [require]
       231 GETTABLEKS                       R21 R0 K11 ["Src"]
       233 GETTABLEKS                       R21 R21 K12 ["Util"]
       235 GETTABLEKS                       R21 R21 K13 ["BridgingFiles"]
       237 GETTABLEKS                       R21 R21 K14 ["AssetDmFiles"]
-      239 GETTABLEKS                       R21 R21 K32 ["assetDmWorkspaceSettingBridge"]
+      239 GETTABLEKS                       R21 R21 K32 ["assetDmPreviewFunctionalityBridge"]
       241 CALL                             R20 1 1
       242 GETIMPORT                        R21 K10 [require]
       244 GETTABLEKS                       R22 R0 K11 ["Src"]
-      246 GETTABLEKS                       R22 R22 K33 ["Flags"]
-      248 GETTABLEKS                       R22 R22 K34 ["getFFlagAvatarSettingsEditUnsavedPlace"]
-      250 CALL                             R21 1 1
-      251 GETIMPORT                        R22 K10 [require]
-      253 GETTABLEKS                       R23 R0 K11 ["Src"]
-      255 GETTABLEKS                       R23 R23 K33 ["Flags"]
-      257 GETTABLEKS                       R23 R23 K35 ["getFFlagAvatarSettingsRemoveLegacyCollisionMode"]
-      259 CALL                             R22 1 1
-      260 GETIMPORT                        R23 K10 [require]
-      262 GETTABLEKS                       R24 R0 K11 ["Src"]
-      264 GETTABLEKS                       R24 R24 K33 ["Flags"]
-      266 GETTABLEKS                       R24 R24 K36 ["getFFlagAvatarSettingsSyncPublishedSnapshot"]
-      268 CALL                             R23 1 1
-      269 GETIMPORT                        R24 K10 [require]
-      271 GETTABLEKS                       R25 R0 K11 ["Src"]
-      273 GETTABLEKS                       R25 R25 K33 ["Flags"]
-      275 GETTABLEKS                       R25 R25 K37 ["getFFlagAvatarSettingsWriteOverrides"]
-      277 CALL                             R24 1 1
-      278 GETIMPORT                        R25 K10 [require]
-      280 GETTABLEKS                       R26 R0 K11 ["Src"]
-      282 GETTABLEKS                       R26 R26 K12 ["Util"]
-      284 GETTABLEKS                       R26 R26 K13 ["BridgingFiles"]
-      286 GETTABLEKS                       R26 R26 K14 ["AssetDmFiles"]
-      288 GETTABLEKS                       R26 R26 K38 ["getPropertiesTable"]
+      246 GETTABLEKS                       R22 R22 K12 ["Util"]
+      248 GETTABLEKS                       R22 R22 K13 ["BridgingFiles"]
+      250 GETTABLEKS                       R22 R22 K14 ["AssetDmFiles"]
+      252 GETTABLEKS                       R22 R22 K33 ["assetDmWorkspaceSettingBridge"]
+      254 CALL                             R21 1 1
+      255 GETIMPORT                        R22 K10 [require]
+      257 GETTABLEKS                       R23 R0 K11 ["Src"]
+      259 GETTABLEKS                       R23 R23 K34 ["Flags"]
+      261 GETTABLEKS                       R23 R23 K35 ["getFFlagAvatarSettingsEditUnsavedPlace"]
+      263 CALL                             R22 1 1
+      264 GETIMPORT                        R23 K10 [require]
+      266 GETTABLEKS                       R24 R0 K11 ["Src"]
+      268 GETTABLEKS                       R24 R24 K34 ["Flags"]
+      270 GETTABLEKS                       R24 R24 K36 ["getFFlagAvatarSettingsGatePublishOnResult"]
+      272 CALL                             R23 1 1
+      273 GETIMPORT                        R24 K10 [require]
+      275 GETTABLEKS                       R25 R0 K11 ["Src"]
+      277 GETTABLEKS                       R25 R25 K34 ["Flags"]
+      279 GETTABLEKS                       R25 R25 K37 ["getFFlagAvatarSettingsRemoveLegacyCollisionMode"]
+      281 CALL                             R24 1 1
+      282 GETIMPORT                        R25 K10 [require]
+      284 GETTABLEKS                       R26 R0 K11 ["Src"]
+      286 GETTABLEKS                       R26 R26 K34 ["Flags"]
+      288 GETTABLEKS                       R26 R26 K38 ["getFFlagAvatarSettingsSyncPublishedSnapshot"]
       290 CALL                             R25 1 1
       291 GETIMPORT                        R26 K10 [require]
       293 GETTABLEKS                       R27 R0 K11 ["Src"]
-      295 GETTABLEKS                       R27 R27 K12 ["Util"]
-      297 GETTABLEKS                       R27 R27 K39 ["InvokeKeys"]
+      295 GETTABLEKS                       R27 R27 K34 ["Flags"]
+      297 GETTABLEKS                       R27 R27 K39 ["getFFlagAvatarSettingsWriteOverrides"]
       299 CALL                             R26 1 1
       300 GETIMPORT                        R27 K10 [require]
       302 GETTABLEKS                       R28 R0 K11 ["Src"]
       304 GETTABLEKS                       R28 R28 K12 ["Util"]
-      306 GETTABLEKS                       R28 R28 K40 ["PluginItemKeys"]
-      308 CALL                             R27 1 1
-      309 GETIMPORT                        R28 K10 [require]
-      311 GETTABLEKS                       R29 R0 K11 ["Src"]
-      313 GETTABLEKS                       R29 R29 K12 ["Util"]
-      315 GETTABLEKS                       R29 R29 K13 ["BridgingFiles"]
-      317 GETTABLEKS                       R29 R29 K14 ["AssetDmFiles"]
-      319 GETTABLEKS                       R29 R29 K41 ["assetDmSettingsSnapshot"]
+      306 GETTABLEKS                       R28 R28 K13 ["BridgingFiles"]
+      308 GETTABLEKS                       R28 R28 K14 ["AssetDmFiles"]
+      310 GETTABLEKS                       R28 R28 K40 ["getPropertiesTable"]
+      312 CALL                             R27 1 1
+      313 GETIMPORT                        R28 K10 [require]
+      315 GETTABLEKS                       R29 R0 K11 ["Src"]
+      317 GETTABLEKS                       R29 R29 K12 ["Util"]
+      319 GETTABLEKS                       R29 R29 K41 ["InvokeKeys"]
       321 CALL                             R28 1 1
       322 GETIMPORT                        R29 K10 [require]
       324 GETTABLEKS                       R30 R0 K11 ["Src"]
-      326 GETTABLEKS                       R30 R30 K33 ["Flags"]
-      328 GETTABLEKS                       R30 R30 K42 ["getEngineFeatureAvatarSettingsPlaceAvatarRules"]
+      326 GETTABLEKS                       R30 R30 K12 ["Util"]
+      328 GETTABLEKS                       R30 R30 K42 ["PluginItemKeys"]
       330 CALL                             R29 1 1
       331 GETIMPORT                        R30 K10 [require]
       333 GETTABLEKS                       R31 R0 K11 ["Src"]
-      335 GETTABLEKS                       R31 R31 K33 ["Flags"]
-      337 GETTABLEKS                       R31 R31 K43 ["getFFlagPluginInvokeGuard"]
-      339 CALL                             R30 1 1
-      340 LOADB                            R31 0
-      341 LOADB                            R32 0
-      342 NEWCLOSURE                       R33 P0
-      343 CAPTURE                          REF R32
-      344 CAPTURE                          VAL R26
-      345 CAPTURE                          VAL R10
-      346 NEWCLOSURE                       R34 P1
-      347 CAPTURE                          VAL R22
-      348 CAPTURE                          VAL R3
-      349 CAPTURE                          VAL R27
-      350 CAPTURE                          VAL R24
-      351 CAPTURE                          VAL R9
-      352 CAPTURE                          VAL R6
-      353 CAPTURE                          VAL R26
-      354 CAPTURE                          VAL R21
-      355 CAPTURE                          VAL R5
-      356 CAPTURE                          VAL R4
-      357 CAPTURE                          VAL R11
-      358 CAPTURE                          VAL R1
-      359 CAPTURE                          VAL R8
-      360 CAPTURE                          VAL R23
-      361 CAPTURE                          VAL R28
-      362 CAPTURE                          VAL R25
-      363 CAPTURE                          VAL R15
-      364 CAPTURE                          VAL R16
-      365 CAPTURE                          VAL R18
-      366 CAPTURE                          VAL R12
-      367 CAPTURE                          VAL R14
-      368 CAPTURE                          VAL R13
-      369 CAPTURE                          VAL R17
-      370 CAPTURE                          VAL R19
-      371 CAPTURE                          VAL R20
-      372 CAPTURE                          VAL R7
-      373 CAPTURE                          VAL R29
-      374 CAPTURE                          VAL R10
-      375 CAPTURE                          REF R32
-      376 CAPTURE                          VAL R30
-      377 CAPTURE                          REF R31
-      378 CAPTURE                          VAL R2
-      379 CLOSEUPVALS                      R31
-      380 RETURN                           R34 1
+      335 GETTABLEKS                       R31 R31 K12 ["Util"]
+      337 GETTABLEKS                       R31 R31 K13 ["BridgingFiles"]
+      339 GETTABLEKS                       R31 R31 K14 ["AssetDmFiles"]
+      341 GETTABLEKS                       R31 R31 K43 ["assetDmSettingsSnapshot"]
+      343 CALL                             R30 1 1
+      344 GETIMPORT                        R31 K10 [require]
+      346 GETTABLEKS                       R32 R0 K11 ["Src"]
+      348 GETTABLEKS                       R32 R32 K34 ["Flags"]
+      350 GETTABLEKS                       R32 R32 K44 ["getEngineFeatureAvatarSettingsPlaceAvatarRules"]
+      352 CALL                             R31 1 1
+      353 GETIMPORT                        R32 K10 [require]
+      355 GETTABLEKS                       R33 R0 K11 ["Src"]
+      357 GETTABLEKS                       R33 R33 K34 ["Flags"]
+      359 GETTABLEKS                       R33 R33 K45 ["getFFlagPluginInvokeGuard"]
+      361 CALL                             R32 1 1
+      362 LOADB                            R33 0
+      363 LOADB                            R34 0
+      364 NEWCLOSURE                       R35 P0
+      365 CAPTURE                          REF R34
+      366 CAPTURE                          VAL R28
+      367 CAPTURE                          VAL R10
+      368 NEWCLOSURE                       R36 P1
+      369 CAPTURE                          VAL R24
+      370 CAPTURE                          VAL R3
+      371 CAPTURE                          VAL R29
+      372 CAPTURE                          VAL R26
+      373 CAPTURE                          VAL R9
+      374 CAPTURE                          VAL R6
+      375 CAPTURE                          VAL R28
+      376 CAPTURE                          VAL R22
+      377 CAPTURE                          VAL R5
+      378 CAPTURE                          VAL R4
+      379 CAPTURE                          VAL R12
+      380 CAPTURE                          VAL R1
+      381 CAPTURE                          VAL R8
+      382 CAPTURE                          VAL R25
+      383 CAPTURE                          VAL R30
+      384 CAPTURE                          VAL R27
+      385 CAPTURE                          VAL R16
+      386 CAPTURE                          VAL R17
+      387 CAPTURE                          VAL R19
+      388 CAPTURE                          VAL R13
+      389 CAPTURE                          VAL R15
+      390 CAPTURE                          VAL R14
+      391 CAPTURE                          VAL R18
+      392 CAPTURE                          VAL R20
+      393 CAPTURE                          VAL R21
+      394 CAPTURE                          VAL R7
+      395 CAPTURE                          VAL R31
+      396 CAPTURE                          VAL R10
+      397 CAPTURE                          REF R34
+      398 CAPTURE                          VAL R32
+      399 CAPTURE                          REF R33
+      400 CAPTURE                          VAL R23
+      401 CAPTURE                          VAL R11
+      402 CAPTURE                          VAL R2
+      403 CLOSEUPVALS                      R33
+      404 RETURN                           R36 1

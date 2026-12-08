@@ -237,31 +237,29 @@ PROTO_0:
       365 GETTABLEKS                       R18 R18 K20 ["createElement"]
       367 LOADK                            R19 K53 ["TextLabel"]
       368 DUPTABLE                         R20 K109 [{["LayoutOrder"] = 3, ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextSize"], ["Font"], ["TextXAlignment"], ["TextColor3"]}]
-      369 GETIMPORT                        R21 K88 [UDim2.new]
+      369 GETIMPORT                        R21 K111 [UDim2.fromScale]
       371 LOADN                            R22 1
-      372 LOADN                            R23 0
-      373 LOADN                            R24 1
-      374 LOADN                            R25 0
-      375 CALL                             R21 4 1
-      376 SETTABLEKS                       R21 R20 K54 ["Size"]
-      378 SETTABLEKS                       R4 R20 K36 ["Text"]
-      380 GETUPVAL                         R21 1
-      381 GETTABLEKS                       R21 R21 K11 ["FONT_SIZE_MEDIUM"]
-      383 SETTABLEKS                       R21 R20 K57 ["TextSize"]
-      385 GETUPVAL                         R21 1
-      386 GETTABLEKS                       R21 R21 K81 ["FONT"]
-      388 SETTABLEKS                       R21 R20 K58 ["Font"]
-      390 GETIMPORT                        R21 K66 [Enum.TextXAlignment.Left]
-      392 SETTABLEKS                       R21 R20 K59 ["TextXAlignment"]
-      394 GETTABLEKS                       R21 R6 K67 ["purchaseDialog"]
-      396 GETTABLEKS                       R21 R21 K102 ["balanceText"]
-      398 SETTABLEKS                       R21 R20 K60 ["TextColor3"]
-      400 CALL                             R18 2 1
-      401 SETTABLEKS                       R18 R17 K91 ["Robux"]
-      403 CALL                             R14 3 1
-      404 SETTABLEKS                       R14 R13 K4 ["Balance"]
-      406 CALL                             R10 3 -1
-      407 RETURN                           R10 -1
+      372 LOADN                            R23 1
+      373 CALL                             R21 2 1
+      374 SETTABLEKS                       R21 R20 K54 ["Size"]
+      376 SETTABLEKS                       R4 R20 K36 ["Text"]
+      378 GETUPVAL                         R21 1
+      379 GETTABLEKS                       R21 R21 K11 ["FONT_SIZE_MEDIUM"]
+      381 SETTABLEKS                       R21 R20 K57 ["TextSize"]
+      383 GETUPVAL                         R21 1
+      384 GETTABLEKS                       R21 R21 K81 ["FONT"]
+      386 SETTABLEKS                       R21 R20 K58 ["Font"]
+      388 GETIMPORT                        R21 K66 [Enum.TextXAlignment.Left]
+      390 SETTABLEKS                       R21 R20 K59 ["TextXAlignment"]
+      392 GETTABLEKS                       R21 R6 K67 ["purchaseDialog"]
+      394 GETTABLEKS                       R21 R21 K102 ["balanceText"]
+      396 SETTABLEKS                       R21 R20 K60 ["TextColor3"]
+      398 CALL                             R18 2 1
+      399 SETTABLEKS                       R18 R17 K91 ["Robux"]
+      401 CALL                             R14 3 1
+      402 SETTABLEKS                       R14 R13 K4 ["Balance"]
+      404 CALL                             R10 3 -1
+      405 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

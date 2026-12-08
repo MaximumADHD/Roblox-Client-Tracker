@@ -550,68 +550,66 @@ MAIN:
       265 NAMECALL                         R33 R33 K52 ["extend"]
       267 CALL                             R33 2 1
       268 DUPTABLE                         R34 K54 [{"Size"}]
-      269 GETIMPORT                        R35 K57 [UDim2.new]
+      269 GETIMPORT                        R35 K57 [UDim2.fromScale]
       271 LOADN                            R36 1
-      272 LOADN                            R37 0
-      273 LOADN                            R38 1
-      274 LOADN                            R39 0
-      275 CALL                             R35 4 1
-      276 SETTABLEKS                       R35 R34 K53 ["Size"]
-      278 SETTABLEKS                       R34 R33 K58 ["defaultProps"]
-      280 DUPCLOSURE                       R34 K59 [PROTO_3]
-      281 SETTABLEKS                       R34 R33 K60 ["init"]
-      283 DUPCLOSURE                       R34 K61 [PROTO_4]
-      284 CAPTURE                          VAL R6
-      285 SETTABLEKS                       R34 R33 K62 ["didMount"]
-      287 DUPCLOSURE                       R34 K63 [PROTO_7]
-      288 CAPTURE                          VAL R30
-      289 CAPTURE                          VAL R8
-      290 CAPTURE                          VAL R2
-      291 CAPTURE                          VAL R16
-      292 CAPTURE                          VAL R11
-      293 CAPTURE                          VAL R4
-      294 CAPTURE                          VAL R13
-      295 CAPTURE                          VAL R29
-      296 CAPTURE                          VAL R9
-      297 CAPTURE                          VAL R14
-      298 CAPTURE                          VAL R31
-      299 CAPTURE                          VAL R10
-      300 CAPTURE                          VAL R32
-      301 SETTABLEKS                       R34 R33 K64 ["render"]
-      303 MOVE                             R34 R12
-      304 MOVE                             R35 R33
-      305 CALL                             R34 1 1
-      306 MOVE                             R33 R34
-      307 MOVE                             R34 R24
-      308 DUPTABLE                         R35 K68 [{"IXP", "Localization", "Settings", "Network"}]
-      309 MOVE                             R37 R30
-      310 CALL                             R37 0 1
-      311 JUMPIFNOT                        R37 ; [+2]
-      312 MOVE                             R36 R7
-      313 JUMP                             ; [+1]
-      314 LOADNIL                          R36
-      315 SETTABLEKS                       R36 R35 K65 ["IXP"]
-      317 GETTABLEKS                       R36 R23 K66 ["Localization"]
-      319 SETTABLEKS                       R36 R35 K66 ["Localization"]
-      321 SETTABLEKS                       R25 R35 K39 ["Settings"]
-      323 SETTABLEKS                       R26 R35 K67 ["Network"]
+      272 LOADN                            R37 1
+      273 CALL                             R35 2 1
+      274 SETTABLEKS                       R35 R34 K53 ["Size"]
+      276 SETTABLEKS                       R34 R33 K58 ["defaultProps"]
+      278 DUPCLOSURE                       R34 K59 [PROTO_3]
+      279 SETTABLEKS                       R34 R33 K60 ["init"]
+      281 DUPCLOSURE                       R34 K61 [PROTO_4]
+      282 CAPTURE                          VAL R6
+      283 SETTABLEKS                       R34 R33 K62 ["didMount"]
+      285 DUPCLOSURE                       R34 K63 [PROTO_7]
+      286 CAPTURE                          VAL R30
+      287 CAPTURE                          VAL R8
+      288 CAPTURE                          VAL R2
+      289 CAPTURE                          VAL R16
+      290 CAPTURE                          VAL R11
+      291 CAPTURE                          VAL R4
+      292 CAPTURE                          VAL R13
+      293 CAPTURE                          VAL R29
+      294 CAPTURE                          VAL R9
+      295 CAPTURE                          VAL R14
+      296 CAPTURE                          VAL R31
+      297 CAPTURE                          VAL R10
+      298 CAPTURE                          VAL R32
+      299 SETTABLEKS                       R34 R33 K64 ["render"]
+      301 MOVE                             R34 R12
+      302 MOVE                             R35 R33
+      303 CALL                             R34 1 1
+      304 MOVE                             R33 R34
+      305 MOVE                             R34 R24
+      306 DUPTABLE                         R35 K68 [{"IXP", "Localization", "Settings", "Network"}]
+      307 MOVE                             R37 R30
+      308 CALL                             R37 0 1
+      309 JUMPIFNOT                        R37 ; [+2]
+      310 MOVE                             R36 R7
+      311 JUMP                             ; [+1]
+      312 LOADNIL                          R36
+      313 SETTABLEKS                       R36 R35 K65 ["IXP"]
+      315 GETTABLEKS                       R36 R23 K66 ["Localization"]
+      317 SETTABLEKS                       R36 R35 K66 ["Localization"]
+      319 SETTABLEKS                       R25 R35 K39 ["Settings"]
+      321 SETTABLEKS                       R26 R35 K67 ["Network"]
+      323 CALL                             R34 1 1
+      324 MOVE                             R35 R33
       325 CALL                             R34 1 1
-      326 MOVE                             R35 R33
-      327 CALL                             R34 1 1
-      328 MOVE                             R33 R34
-      329 DUPCLOSURE                       R34 K69 [PROTO_8]
-      330 CAPTURE                          VAL R8
-      331 CAPTURE                          VAL R30
-      332 DUPCLOSURE                       R35 K70 [PROTO_14]
-      333 CAPTURE                          VAL R28
-      334 CAPTURE                          VAL R21
-      335 CAPTURE                          VAL R19
-      336 CAPTURE                          VAL R27
-      337 CAPTURE                          VAL R20
-      338 GETTABLEKS                       R36 R3 K71 ["connect"]
-      340 MOVE                             R37 R34
-      341 MOVE                             R38 R35
-      342 CALL                             R36 2 1
-      343 MOVE                             R37 R33
-      344 CALL                             R36 1 -1
-      345 RETURN                           R36 -1
+      326 MOVE                             R33 R34
+      327 DUPCLOSURE                       R34 K69 [PROTO_8]
+      328 CAPTURE                          VAL R8
+      329 CAPTURE                          VAL R30
+      330 DUPCLOSURE                       R35 K70 [PROTO_14]
+      331 CAPTURE                          VAL R28
+      332 CAPTURE                          VAL R21
+      333 CAPTURE                          VAL R19
+      334 CAPTURE                          VAL R27
+      335 CAPTURE                          VAL R20
+      336 GETTABLEKS                       R36 R3 K71 ["connect"]
+      338 MOVE                             R37 R34
+      339 MOVE                             R38 R35
+      340 CALL                             R36 2 1
+      341 MOVE                             R37 R33
+      342 CALL                             R36 1 -1
+      343 RETURN                           R36 -1

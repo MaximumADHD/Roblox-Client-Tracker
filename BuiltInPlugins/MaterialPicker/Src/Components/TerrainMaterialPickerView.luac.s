@@ -28,48 +28,56 @@ PROTO_1:
        20 GETUPVAL                         R5 0
        21 GETTABLEKS                       R5 R5 K0 ["createElement"]
        23 GETUPVAL                         R6 2
-       24 DUPTABLE                         R7 K18 [{["align"], ["isOpen"], ["items"], ["onActivated"], ["onPressedOutside"], ["Position"], ["side"], ["testId"] = "terrain-material-context-menu", ["width"]}]
+       24 DUPTABLE                         R7 K19 [{["align"], ["isOpen"], ["items"], ["onActivated"], ["onPressedOutside"], ["Position"], ["side"], ["size"], ["testId"] = "terrain-material-context-menu", ["width"]}]
        25 GETUPVAL                         R8 3
-       26 GETTABLEKS                       R8 R8 K19 ["Start"]
+       26 GETTABLEKS                       R8 R8 K20 ["Start"]
        28 SETTABLEKS                       R8 R7 K8 ["align"]
        30 GETTABLEKS                       R8 R0 K9 ["isOpen"]
        32 SETTABLEKS                       R8 R7 K9 ["isOpen"]
        34 NEWTABLE                         R8 0 1
-       36 DUPTABLE                         R9 K23 [{["id"] = "edit", ["text"]}]
-       37 GETTABLEKS                       R10 R0 K24 ["itemText"]
-       39 SETTABLEKS                       R10 R9 K22 ["text"]
+       36 DUPTABLE                         R9 K24 [{["id"] = "edit", ["text"]}]
+       37 GETTABLEKS                       R10 R0 K25 ["itemText"]
+       39 SETTABLEKS                       R10 R9 K23 ["text"]
        41 SETLIST                          R8 R9 1 [1]
        43 SETTABLEKS                       R8 R7 K10 ["items"]
        45 GETTABLEKS                       R8 R0 K11 ["onActivated"]
        47 SETTABLEKS                       R8 R7 K11 ["onActivated"]
        49 GETTABLEKS                       R8 R0 K12 ["onPressedOutside"]
        51 SETTABLEKS                       R8 R7 K12 ["onPressedOutside"]
-       53 GETTABLEKS                       R8 R0 K25 ["position"]
+       53 GETTABLEKS                       R8 R0 K26 ["position"]
        55 SETTABLEKS                       R8 R7 K13 ["Position"]
        57 GETUPVAL                         R8 4
-       58 GETTABLEKS                       R8 R8 K26 ["Bottom"]
+       58 GETTABLEKS                       R8 R8 K27 ["Bottom"]
        60 SETTABLEKS                       R8 R7 K14 ["side"]
-       62 GETIMPORT                        R8 K29 [UDim.new]
-       64 LOADN                            R9 0
-       65 LOADN                            R10 260
-       66 CALL                             R8 2 1
-       67 SETTABLEKS                       R8 R7 K17 ["width"]
-       69 DUPTABLE                         R8 K31 [{"Anchor"}]
-       70 GETUPVAL                         R9 0
-       71 GETTABLEKS                       R9 R9 K0 ["createElement"]
-       73 GETUPVAL                         R10 5
-       74 DUPTABLE                         R11 K33 [{"Size"}]
-       75 GETIMPORT                        R12 K36 [UDim2.fromOffset]
-       77 LOADN                            R13 1
-       78 LOADN                            R14 1
-       79 CALL                             R12 2 1
-       80 SETTABLEKS                       R12 R11 K32 ["Size"]
-       82 CALL                             R9 2 1
-       83 SETTABLEKS                       R9 R8 K30 ["Anchor"]
-       85 CALL                             R5 3 1
-       86 SETTABLEKS                       R5 R4 K6 ["Menu"]
-       88 CALL                             R1 3 -1
-       89 RETURN                           R1 -1
+       62 GETUPVAL                         R9 5
+       63 CALL                             R9 0 1
+       64 JUMPIFNOT                        R9 ; [+4]
+       65 GETUPVAL                         R8 6
+       66 GETTABLEKS                       R8 R8 K28 ["XSmall"]
+       68 JUMP                             ; [+1]
+       69 LOADNIL                          R8
+       70 SETTABLEKS                       R8 R7 K15 ["size"]
+       72 GETIMPORT                        R8 K31 [UDim.new]
+       74 LOADN                            R9 0
+       75 LOADN                            R10 260
+       76 CALL                             R8 2 1
+       77 SETTABLEKS                       R8 R7 K18 ["width"]
+       79 DUPTABLE                         R8 K33 [{"Anchor"}]
+       80 GETUPVAL                         R9 0
+       81 GETTABLEKS                       R9 R9 K0 ["createElement"]
+       83 GETUPVAL                         R10 7
+       84 DUPTABLE                         R11 K35 [{"Size"}]
+       85 GETIMPORT                        R12 K38 [UDim2.fromOffset]
+       87 LOADN                            R13 1
+       88 LOADN                            R14 1
+       89 CALL                             R12 2 1
+       90 SETTABLEKS                       R12 R11 K34 ["Size"]
+       92 CALL                             R9 2 1
+       93 SETTABLEKS                       R9 R8 K32 ["Anchor"]
+       95 CALL                             R5 3 1
+       96 SETTABLEKS                       R5 R4 K6 ["Menu"]
+       98 CALL                             R1 3 -1
+       99 RETURN                           R1 -1
 
 PROTO_2:
         0 GETUPVAL                         R1 0
@@ -741,311 +749,309 @@ PROTO_23:
       533 MOVE                             R49 R33
       534 CALL                             R49 0 1
       535 SETTABLEKS                       R49 R48 K75 ["LayoutOrder"]
-      537 GETIMPORT                        R49 K73 [UDim2.new]
+      537 GETIMPORT                        R49 K72 [UDim2.fromOffset]
       539 LOADN                            R50 0
-      540 LOADN                            R51 0
-      541 LOADN                            R52 0
-      542 LOADN                            R53 28
-      543 CALL                             R49 4 1
-      544 SETTABLEKS                       R49 R48 K23 ["Size"]
-      546 GETTABLEKS                       R49 R3 K102 ["Color"]
-      548 GETTABLEKS                       R49 R49 K119 ["Shift"]
-      550 GETTABLEKS                       R49 R49 K120 ["Shift_100"]
-      552 SETTABLEKS                       R49 R48 K99 ["backgroundStyle"]
-      554 DUPTABLE                         R49 K122 [{"Input"}]
-      555 GETUPVAL                         R50 0
-      556 GETTABLEKS                       R50 R50 K52 ["createElement"]
-      558 GETUPVAL                         R51 9
-      559 DUPTABLE                         R52 K132 [{["Position"], ["onChanged"], ["placeholder"], ["shape"], ["size"], ["text"], ["testId"] = "terrain-material-search", ["variant"], ["width"]}]
-      560 GETIMPORT                        R53 K72 [UDim2.fromOffset]
-      562 LOADN                            R54 0
-      563 LOADN                            R55 2
-      564 CALL                             R53 2 1
-      565 SETTABLEKS                       R53 R52 K123 ["Position"]
-      567 SETTABLEKS                       R26 R52 K124 ["onChanged"]
-      569 LOADK                            R55 K133 ["SearchBar"]
-      570 LOADK                            R56 K134 ["SearchMaterials"]
-      571 NAMECALL                         R53 R1 K135 ["getText"]
-      573 CALL                             R53 3 1
-      574 SETTABLEKS                       R53 R52 K125 ["placeholder"]
-      576 GETUPVAL                         R53 10
-      577 GETTABLEKS                       R53 R53 K136 ["Box"]
-      579 SETTABLEKS                       R53 R52 K126 ["shape"]
-      581 GETUPVAL                         R53 11
-      582 GETTABLEKS                       R53 R53 K112 ["XSmall"]
-      584 SETTABLEKS                       R53 R52 K127 ["size"]
-      586 SETTABLEKS                       R4 R52 K128 ["text"]
-      588 GETUPVAL                         R53 12
-      589 GETTABLEKS                       R53 R53 K137 ["Utility"]
-      591 SETTABLEKS                       R53 R52 K130 ["variant"]
-      593 GETIMPORT                        R53 K85 [UDim.new]
-      595 LOADN                            R54 1
-      596 LOADN                            R55 0
-      597 CALL                             R53 2 1
-      598 SETTABLEKS                       R53 R52 K131 ["width"]
-      600 CALL                             R50 2 1
-      601 SETTABLEKS                       R50 R49 K121 ["Input"]
-      603 CALL                             R46 3 1
-      604 SETTABLEKS                       R46 R45 K113 ["Search"]
-      606 GETUPVAL                         R46 0
-      607 GETTABLEKS                       R46 R46 K52 ["createElement"]
-      609 GETUPVAL                         R47 8
-      610 DUPTABLE                         R48 K139 [{["LayoutOrder"], ["tag"] = "auto-xy"}]
-      611 MOVE                             R49 R33
-      612 CALL                             R49 0 1
-      613 SETTABLEKS                       R49 R48 K75 ["LayoutOrder"]
-      615 DUPTABLE                         R49 K141 [{"Menu"}]
-      616 GETUPVAL                         R50 0
-      617 GETTABLEKS                       R50 R50 K52 ["createElement"]
-      619 GETUPVAL                         R51 13
-      620 DUPTABLE                         R52 K150 [{"colorMode", "isDisabled", "isOpen", "onPressedOutside", "onSortTypeChanged", "onToggle", "onViewTypeChanged", "overlayGui", "preferences", "sortType", "viewType"}]
-      621 GETTABLEKS                       R53 R3 K151 ["Config"]
-      623 GETTABLEKS                       R53 R53 K152 ["ColorMode"]
-      625 GETTABLEKS                       R53 R53 K16 ["Name"]
-      627 SETTABLEKS                       R53 R52 K142 ["colorMode"]
-      629 SETTABLEKS                       R6 R52 K54 ["isDisabled"]
-      631 GETTABLEKS                       R53 R9 K89 ["enabled"]
-      633 SETTABLEKS                       R53 R52 K143 ["isOpen"]
-      635 GETTABLEKS                       R53 R9 K153 ["disable"]
-      637 SETTABLEKS                       R53 R52 K144 ["onPressedOutside"]
-      639 SETTABLEKS                       R25 R52 K145 ["onSortTypeChanged"]
-      641 GETTABLEKS                       R53 R9 K154 ["toggle"]
-      643 SETTABLEKS                       R53 R52 K146 ["onToggle"]
-      645 SETTABLEKS                       R24 R52 K147 ["onViewTypeChanged"]
-      647 SETTABLEKS                       R12 R52 K148 ["overlayGui"]
-      649 SETTABLEKS                       R2 R52 K149 ["preferences"]
-      651 GETTABLEKS                       R53 R0 K46 ["sortType"]
-      653 SETTABLEKS                       R53 R52 K46 ["sortType"]
-      655 GETTABLEKS                       R53 R0 K51 ["viewType"]
-      657 SETTABLEKS                       R53 R52 K51 ["viewType"]
-      659 CALL                             R50 2 1
-      660 SETTABLEKS                       R50 R49 K140 ["Menu"]
-      662 CALL                             R46 3 1
-      663 SETTABLEKS                       R46 R45 K114 ["ViewSort"]
-      665 GETUPVAL                         R46 0
-      666 GETTABLEKS                       R46 R46 K52 ["createElement"]
-      668 GETUPVAL                         R47 14
-      669 GETTABLEKS                       R47 R47 K155 ["Root"]
-      671 DUPTABLE                         R48 K157 [{["isOpen"], ["testId"] = "terrain-material-quick-add"}]
-      672 GETTABLEKS                       R49 R7 K89 ["enabled"]
-      674 SETTABLEKS                       R49 R48 K143 ["isOpen"]
-      676 DUPTABLE                         R49 K159 [{"Anchor", "Content"}]
-      677 GETUPVAL                         R50 0
-      678 GETTABLEKS                       R50 R50 K52 ["createElement"]
-      680 GETUPVAL                         R51 14
-      681 GETTABLEKS                       R51 R51 K158 ["Anchor"]
-      683 DUPTABLE                         R52 K160 [{"LayoutOrder"}]
-      684 MOVE                             R53 R33
-      685 CALL                             R53 0 1
-      686 SETTABLEKS                       R53 R52 K75 ["LayoutOrder"]
-      688 DUPTABLE                         R53 K162 [{"Tooltip"}]
-      689 GETUPVAL                         R54 0
-      690 GETTABLEKS                       R54 R54 K52 ["createElement"]
-      692 GETUPVAL                         R55 15
-      693 DUPTABLE                         R56 K164 [{"title"}]
-      694 LOADK                            R59 K165 ["Plugin"]
-      695 LOADK                            R60 K166 ["AddIconTooltip"]
-      696 NAMECALL                         R57 R1 K135 ["getText"]
-      698 CALL                             R57 3 1
-      699 SETTABLEKS                       R57 R56 K163 ["title"]
-      701 GETUPVAL                         R57 0
-      702 GETTABLEKS                       R57 R57 K52 ["createElement"]
-      704 GETUPVAL                         R58 16
-      705 DUPTABLE                         R59 K169 [{["icon"], ["isDisabled"], ["onActivated"], ["size"], ["testId"] = "terrain-material-quick-add-button"}]
-      706 GETUPVAL                         R60 2
-      707 GETTABLEKS                       R60 R60 K170 ["Enums"]
-      709 GETTABLEKS                       R60 R60 K171 ["IconName"]
-      711 GETTABLEKS                       R60 R60 K172 ["PlusSmall"]
-      713 SETTABLEKS                       R60 R59 K167 ["icon"]
-      715 SETTABLEKS                       R6 R59 K54 ["isDisabled"]
-      717 SETTABLEKS                       R31 R59 K57 ["onActivated"]
-      719 GETUPVAL                         R60 11
-      720 GETTABLEKS                       R60 R60 K112 ["XSmall"]
-      722 SETTABLEKS                       R60 R59 K127 ["size"]
-      724 CALL                             R57 2 -1
-      725 CALL                             R54 -1 1
-      726 SETTABLEKS                       R54 R53 K161 ["Tooltip"]
-      728 CALL                             R50 3 1
-      729 SETTABLEKS                       R50 R49 K158 ["Anchor"]
-      731 GETUPVAL                         R50 0
-      732 GETTABLEKS                       R50 R50 K52 ["createElement"]
-      734 GETUPVAL                         R51 14
-      735 GETTABLEKS                       R51 R51 K96 ["Content"]
-      737 DUPTABLE                         R52 K179 [{["align"], ["hasArrow"] = False, ["isFocusable"] = True, ["onPressedOutside"], ["side"]}]
-      738 DUPTABLE                         R53 K182 [{"position", "offset"}]
-      739 GETUPVAL                         R54 17
-      740 GETTABLEKS                       R54 R54 K183 ["Start"]
-      742 SETTABLEKS                       R54 R53 K180 ["position"]
-      744 GETTABLEKS                       R55 R3 K86 ["Padding"]
-      746 GETTABLEKS                       R55 R55 K112 ["XSmall"]
-      748 MINUS                            R54 R55
-      749 SETTABLEKS                       R54 R53 K181 ["offset"]
-      751 SETTABLEKS                       R53 R52 K173 ["align"]
-      753 SETTABLEKS                       R30 R52 K144 ["onPressedOutside"]
-      755 DUPTABLE                         R53 K184 [{["position"], ["offset"] = 4}]
-      756 GETUPVAL                         R54 18
-      757 GETTABLEKS                       R54 R54 K185 ["Right"]
-      759 SETTABLEKS                       R54 R53 K180 ["position"]
-      761 SETTABLEKS                       R53 R52 K178 ["side"]
-      763 DUPTABLE                         R53 K187 [{"Form"}]
-      764 GETUPVAL                         R54 0
-      765 GETTABLEKS                       R54 R54 K52 ["createElement"]
-      767 GETUPVAL                         R55 19
-      768 DUPTABLE                         R56 K191 [{"onCancel", "onCreate", "onResult"}]
-      769 SETTABLEKS                       R30 R56 K188 ["onCancel"]
-      771 GETTABLEKS                       R57 R0 K192 ["onCreateSlot"]
-      773 SETTABLEKS                       R57 R56 K189 ["onCreate"]
-      775 SETTABLEKS                       R32 R56 K190 ["onResult"]
-      777 CALL                             R54 2 1
-      778 SETTABLEKS                       R54 R53 K186 ["Form"]
-      780 CALL                             R50 3 1
-      781 SETTABLEKS                       R50 R49 K96 ["Content"]
-      783 CALL                             R46 3 1
-      784 SETTABLEKS                       R46 R45 K115 ["QuickAdd"]
-      786 CALL                             R42 3 1
-      787 SETTABLEKS                       R42 R41 K105 ["Toolbar"]
-      789 GETTABLEKS                       R43 R0 K7 ["request"]
-      791 GETTABLEKS                       R43 R43 K193 ["allowInvalidSource"]
-      793 JUMPIFNOT                        R43 ; [+45]
-      794 GETUPVAL                         R42 0
-      795 GETTABLEKS                       R42 R42 K52 ["createElement"]
-      797 GETUPVAL                         R43 8
-      798 DUPTABLE                         R44 K196 [{["LayoutOrder"], ["Size"], ["tag"] = "row align-y-center padding-small", ["testId"] = "terrain-material-invalid-source-row"}]
-      799 MOVE                             R45 R33
-      800 CALL                             R45 0 1
-      801 SETTABLEKS                       R45 R44 K75 ["LayoutOrder"]
-      803 GETIMPORT                        R45 K73 [UDim2.new]
-      805 LOADN                            R46 1
-      806 LOADN                            R47 0
-      807 LOADN                            R48 0
-      808 LOADN                            R49 40
-      809 CALL                             R45 4 1
-      810 SETTABLEKS                       R45 R44 K23 ["Size"]
-      812 DUPTABLE                         R45 K198 [{"Checkbox"}]
-      813 GETUPVAL                         R46 0
-      814 GETTABLEKS                       R46 R46 K52 ["createElement"]
-      816 GETUPVAL                         R47 20
-      817 DUPTABLE                         R48 K202 [{["isChecked"], ["label"], ["onActivated"], ["size"], ["testId"] = "terrain-material-invalid-source-checkbox"}]
-      818 SETTABLEKS                       R6 R48 K199 ["isChecked"]
-      820 LOADK                            R51 K165 ["Plugin"]
-      821 LOADK                            R52 K203 ["InvalidMaterialCheckbox"]
-      822 NAMECALL                         R49 R1 K135 ["getText"]
-      824 CALL                             R49 3 1
-      825 SETTABLEKS                       R49 R48 K200 ["label"]
-      827 SETTABLEKS                       R27 R48 K57 ["onActivated"]
-      829 GETUPVAL                         R49 11
-      830 GETTABLEKS                       R49 R49 K112 ["XSmall"]
-      832 SETTABLEKS                       R49 R48 K127 ["size"]
-      834 CALL                             R46 2 1
-      835 SETTABLEKS                       R46 R45 K197 ["Checkbox"]
-      837 CALL                             R42 3 1
-      838 JUMP                             ; [+1]
-      839 LOADNIL                          R42
-      840 SETTABLEKS                       R42 R41 K106 ["InvalidSource"]
-      842 GETUPVAL                         R42 0
-      843 GETTABLEKS                       R42 R42 K52 ["createElement"]
-      845 GETUPVAL                         R43 21
-      846 DUPTABLE                         R44 K207 [{["LayoutOrder"], ["backgroundStyle"], ["tag"] = "grow size-full-0", ["scrollingFrameRef"], ["scroll"], ["testId"]}]
-      847 MOVE                             R45 R33
-      848 CALL                             R45 0 1
-      849 SETTABLEKS                       R45 R44 K75 ["LayoutOrder"]
-      851 GETTABLEKS                       R45 R3 K102 ["Color"]
-      853 GETTABLEKS                       R45 R45 K103 ["Surface"]
-      855 GETTABLEKS                       R45 R45 K208 ["Surface_300"]
-      857 SETTABLEKS                       R45 R44 K99 ["backgroundStyle"]
-      859 SETTABLEKS                       R14 R44 K205 ["scrollingFrameRef"]
-      861 DUPTABLE                         R45 K214 [{"AutomaticCanvasSize", "CanvasSize", "ScrollingDirection", "VerticalScrollBarInset", "scrollBarVisibility"}]
-      862 GETIMPORT                        R46 K217 [Enum.AutomaticSize.Y]
-      864 SETTABLEKS                       R46 R45 K209 ["AutomaticCanvasSize"]
-      866 GETIMPORT                        R46 K72 [UDim2.fromOffset]
-      868 LOADN                            R47 0
-      869 LOADN                            R48 0
-      870 CALL                             R46 2 1
-      871 SETTABLEKS                       R46 R45 K210 ["CanvasSize"]
-      873 GETIMPORT                        R46 K218 [Enum.ScrollingDirection.Y]
-      875 SETTABLEKS                       R46 R45 K211 ["ScrollingDirection"]
-      877 GETIMPORT                        R46 K221 [Enum.ScrollBarInset.Always]
-      879 SETTABLEKS                       R46 R45 K212 ["VerticalScrollBarInset"]
-      881 GETUPVAL                         R46 22
-      882 GETTABLEKS                       R46 R46 K222 ["Auto"]
-      884 SETTABLEKS                       R46 R45 K213 ["scrollBarVisibility"]
-      886 SETTABLEKS                       R45 R44 K206 ["scroll"]
-      888 GETTABLEKS                       R46 R0 K51 ["viewType"]
-      890 JUMPIFNOTEQKS                    R46 K63 ["grid"] ; [+3]
-      892 LOADK                            R45 K223 ["terrain-material-grid"]
-      893 JUMP                             ; [+1]
-      894 LOADK                            R45 K224 ["terrain-material-list"]
-      895 SETTABLEKS                       R45 R44 K93 ["testId"]
-      897 LENGTH                           R46 R16
-      898 LOADN                            R47 0
-      899 JUMPIFNOTLT                      R47 R46 ; [+3]
-      901 MOVE                             R45 R23
-      902 JUMP                             ; [+27]
-      903 DUPTABLE                         R45 K226 [{"Empty"}]
-      904 GETUPVAL                         R46 0
-      905 GETTABLEKS                       R46 R46 K52 ["createElement"]
-      907 GETUPVAL                         R47 8
-      908 DUPTABLE                         R48 K229 [{["Size"], ["tag"] = "row align-x-center align-y-center", ["testId"] = "terrain-material-empty"}]
-      909 GETIMPORT                        R49 K73 [UDim2.new]
-      911 LOADN                            R50 1
-      912 LOADN                            R51 0
-      913 LOADN                            R52 0
-      914 LOADN                            R53 160
-      915 CALL                             R49 4 1
-      916 SETTABLEKS                       R49 R48 K23 ["Size"]
-      918 DUPTABLE                         R49 K231 [{"Label"}]
-      919 GETUPVAL                         R50 0
-      920 GETTABLEKS                       R50 R50 K52 ["createElement"]
-      922 GETUPVAL                         R51 23
-      923 DUPTABLE                         R52 K235 [{["Text"] = "No results found", ["tag"] = "auto-xy text-body-small content-muted"}]
-      924 CALL                             R50 2 1
-      925 SETTABLEKS                       R50 R49 K230 ["Label"]
-      927 CALL                             R46 3 1
-      928 SETTABLEKS                       R46 R45 K225 ["Empty"]
-      930 CALL                             R42 3 1
-      931 SETTABLEKS                       R42 R41 K107 ["Materials"]
-      933 CALL                             R38 3 1
-      934 SETTABLEKS                       R38 R37 K96 ["Content"]
-      936 GETUPVAL                         R38 0
-      937 GETTABLEKS                       R38 R38 K52 ["createElement"]
-      939 GETUPVAL                         R39 24
-      940 DUPTABLE                         R40 K237 [{"colorMode", "isOpen", "itemText", "onActivated", "onPressedOutside", "overlayGui", "position", "preferences"}]
-      941 GETTABLEKS                       R41 R3 K151 ["Config"]
-      943 GETTABLEKS                       R41 R41 K152 ["ColorMode"]
-      945 GETTABLEKS                       R41 R41 K16 ["Name"]
-      947 SETTABLEKS                       R41 R40 K142 ["colorMode"]
-      949 JUMPIFNOTEQKNIL                  R18 ; [+2]
-      951 LOADB                            R41 0 +1
-      952 LOADB                            R41 1
-      953 SETTABLEKS                       R41 R40 K143 ["isOpen"]
-      955 LOADK                            R43 K165 ["Plugin"]
-      956 LOADK                            R44 K238 ["EditInTerrainMaterialManager"]
-      957 NAMECALL                         R41 R1 K135 ["getText"]
-      959 CALL                             R41 3 1
-      960 SETTABLEKS                       R41 R40 K236 ["itemText"]
-      962 SETTABLEKS                       R22 R40 K57 ["onActivated"]
-      964 SETTABLEKS                       R20 R40 K144 ["onPressedOutside"]
-      966 SETTABLEKS                       R12 R40 K148 ["overlayGui"]
-      968 GETIMPORT                        R41 K72 [UDim2.fromOffset]
-      970 JUMPIFNOT                        R18 ; [+6]
-      971 GETTABLEKS                       R43 R18 K239 ["clickOffset"]
-      973 GETTABLEKS                       R43 R43 K240 ["X"]
-      975 ADDK                             R42 R43 K68 [4]
-      976 JUMP                             ; [+1]
-      977 LOADN                            R42 0
-      978 JUMPIFNOT                        R18 ; [+5]
-      979 GETTABLEKS                       R43 R18 K239 ["clickOffset"]
-      981 GETTABLEKS                       R43 R43 K216 ["Y"]
-      983 JUMP                             ; [+1]
-      984 LOADN                            R43 0
-      985 CALL                             R41 2 1
-      986 SETTABLEKS                       R41 R40 K180 ["position"]
-      988 SETTABLEKS                       R2 R40 K149 ["preferences"]
-      990 CALL                             R38 2 1
-      991 SETTABLEKS                       R38 R37 K97 ["ContextMenu"]
-      993 CALL                             R34 3 -1
-      994 CLOSEUPVALS                      R16
-      995 RETURN                           R34 -1
+      540 LOADN                            R51 28
+      541 CALL                             R49 2 1
+      542 SETTABLEKS                       R49 R48 K23 ["Size"]
+      544 GETTABLEKS                       R49 R3 K102 ["Color"]
+      546 GETTABLEKS                       R49 R49 K119 ["Shift"]
+      548 GETTABLEKS                       R49 R49 K120 ["Shift_100"]
+      550 SETTABLEKS                       R49 R48 K99 ["backgroundStyle"]
+      552 DUPTABLE                         R49 K122 [{"Input"}]
+      553 GETUPVAL                         R50 0
+      554 GETTABLEKS                       R50 R50 K52 ["createElement"]
+      556 GETUPVAL                         R51 9
+      557 DUPTABLE                         R52 K132 [{["Position"], ["onChanged"], ["placeholder"], ["shape"], ["size"], ["text"], ["testId"] = "terrain-material-search", ["variant"], ["width"]}]
+      558 GETIMPORT                        R53 K72 [UDim2.fromOffset]
+      560 LOADN                            R54 0
+      561 LOADN                            R55 2
+      562 CALL                             R53 2 1
+      563 SETTABLEKS                       R53 R52 K123 ["Position"]
+      565 SETTABLEKS                       R26 R52 K124 ["onChanged"]
+      567 LOADK                            R55 K133 ["SearchBar"]
+      568 LOADK                            R56 K134 ["SearchMaterials"]
+      569 NAMECALL                         R53 R1 K135 ["getText"]
+      571 CALL                             R53 3 1
+      572 SETTABLEKS                       R53 R52 K125 ["placeholder"]
+      574 GETUPVAL                         R53 10
+      575 GETTABLEKS                       R53 R53 K136 ["Box"]
+      577 SETTABLEKS                       R53 R52 K126 ["shape"]
+      579 GETUPVAL                         R53 11
+      580 GETTABLEKS                       R53 R53 K112 ["XSmall"]
+      582 SETTABLEKS                       R53 R52 K127 ["size"]
+      584 SETTABLEKS                       R4 R52 K128 ["text"]
+      586 GETUPVAL                         R53 12
+      587 GETTABLEKS                       R53 R53 K137 ["Utility"]
+      589 SETTABLEKS                       R53 R52 K130 ["variant"]
+      591 GETIMPORT                        R53 K85 [UDim.new]
+      593 LOADN                            R54 1
+      594 LOADN                            R55 0
+      595 CALL                             R53 2 1
+      596 SETTABLEKS                       R53 R52 K131 ["width"]
+      598 CALL                             R50 2 1
+      599 SETTABLEKS                       R50 R49 K121 ["Input"]
+      601 CALL                             R46 3 1
+      602 SETTABLEKS                       R46 R45 K113 ["Search"]
+      604 GETUPVAL                         R46 0
+      605 GETTABLEKS                       R46 R46 K52 ["createElement"]
+      607 GETUPVAL                         R47 8
+      608 DUPTABLE                         R48 K139 [{["LayoutOrder"], ["tag"] = "auto-xy"}]
+      609 MOVE                             R49 R33
+      610 CALL                             R49 0 1
+      611 SETTABLEKS                       R49 R48 K75 ["LayoutOrder"]
+      613 DUPTABLE                         R49 K141 [{"Menu"}]
+      614 GETUPVAL                         R50 0
+      615 GETTABLEKS                       R50 R50 K52 ["createElement"]
+      617 GETUPVAL                         R51 13
+      618 DUPTABLE                         R52 K150 [{"colorMode", "isDisabled", "isOpen", "onPressedOutside", "onSortTypeChanged", "onToggle", "onViewTypeChanged", "overlayGui", "preferences", "sortType", "viewType"}]
+      619 GETTABLEKS                       R53 R3 K151 ["Config"]
+      621 GETTABLEKS                       R53 R53 K152 ["ColorMode"]
+      623 GETTABLEKS                       R53 R53 K16 ["Name"]
+      625 SETTABLEKS                       R53 R52 K142 ["colorMode"]
+      627 SETTABLEKS                       R6 R52 K54 ["isDisabled"]
+      629 GETTABLEKS                       R53 R9 K89 ["enabled"]
+      631 SETTABLEKS                       R53 R52 K143 ["isOpen"]
+      633 GETTABLEKS                       R53 R9 K153 ["disable"]
+      635 SETTABLEKS                       R53 R52 K144 ["onPressedOutside"]
+      637 SETTABLEKS                       R25 R52 K145 ["onSortTypeChanged"]
+      639 GETTABLEKS                       R53 R9 K154 ["toggle"]
+      641 SETTABLEKS                       R53 R52 K146 ["onToggle"]
+      643 SETTABLEKS                       R24 R52 K147 ["onViewTypeChanged"]
+      645 SETTABLEKS                       R12 R52 K148 ["overlayGui"]
+      647 SETTABLEKS                       R2 R52 K149 ["preferences"]
+      649 GETTABLEKS                       R53 R0 K46 ["sortType"]
+      651 SETTABLEKS                       R53 R52 K46 ["sortType"]
+      653 GETTABLEKS                       R53 R0 K51 ["viewType"]
+      655 SETTABLEKS                       R53 R52 K51 ["viewType"]
+      657 CALL                             R50 2 1
+      658 SETTABLEKS                       R50 R49 K140 ["Menu"]
+      660 CALL                             R46 3 1
+      661 SETTABLEKS                       R46 R45 K114 ["ViewSort"]
+      663 GETUPVAL                         R46 0
+      664 GETTABLEKS                       R46 R46 K52 ["createElement"]
+      666 GETUPVAL                         R47 14
+      667 GETTABLEKS                       R47 R47 K155 ["Root"]
+      669 DUPTABLE                         R48 K157 [{["isOpen"], ["testId"] = "terrain-material-quick-add"}]
+      670 GETTABLEKS                       R49 R7 K89 ["enabled"]
+      672 SETTABLEKS                       R49 R48 K143 ["isOpen"]
+      674 DUPTABLE                         R49 K159 [{"Anchor", "Content"}]
+      675 GETUPVAL                         R50 0
+      676 GETTABLEKS                       R50 R50 K52 ["createElement"]
+      678 GETUPVAL                         R51 14
+      679 GETTABLEKS                       R51 R51 K158 ["Anchor"]
+      681 DUPTABLE                         R52 K160 [{"LayoutOrder"}]
+      682 MOVE                             R53 R33
+      683 CALL                             R53 0 1
+      684 SETTABLEKS                       R53 R52 K75 ["LayoutOrder"]
+      686 DUPTABLE                         R53 K162 [{"Tooltip"}]
+      687 GETUPVAL                         R54 0
+      688 GETTABLEKS                       R54 R54 K52 ["createElement"]
+      690 GETUPVAL                         R55 15
+      691 DUPTABLE                         R56 K164 [{"title"}]
+      692 LOADK                            R59 K165 ["Plugin"]
+      693 LOADK                            R60 K166 ["AddIconTooltip"]
+      694 NAMECALL                         R57 R1 K135 ["getText"]
+      696 CALL                             R57 3 1
+      697 SETTABLEKS                       R57 R56 K163 ["title"]
+      699 GETUPVAL                         R57 0
+      700 GETTABLEKS                       R57 R57 K52 ["createElement"]
+      702 GETUPVAL                         R58 16
+      703 DUPTABLE                         R59 K169 [{["icon"], ["isDisabled"], ["onActivated"], ["size"], ["testId"] = "terrain-material-quick-add-button"}]
+      704 GETUPVAL                         R60 2
+      705 GETTABLEKS                       R60 R60 K170 ["Enums"]
+      707 GETTABLEKS                       R60 R60 K171 ["IconName"]
+      709 GETTABLEKS                       R60 R60 K172 ["PlusSmall"]
+      711 SETTABLEKS                       R60 R59 K167 ["icon"]
+      713 SETTABLEKS                       R6 R59 K54 ["isDisabled"]
+      715 SETTABLEKS                       R31 R59 K57 ["onActivated"]
+      717 GETUPVAL                         R60 11
+      718 GETTABLEKS                       R60 R60 K112 ["XSmall"]
+      720 SETTABLEKS                       R60 R59 K127 ["size"]
+      722 CALL                             R57 2 -1
+      723 CALL                             R54 -1 1
+      724 SETTABLEKS                       R54 R53 K161 ["Tooltip"]
+      726 CALL                             R50 3 1
+      727 SETTABLEKS                       R50 R49 K158 ["Anchor"]
+      729 GETUPVAL                         R50 0
+      730 GETTABLEKS                       R50 R50 K52 ["createElement"]
+      732 GETUPVAL                         R51 14
+      733 GETTABLEKS                       R51 R51 K96 ["Content"]
+      735 DUPTABLE                         R52 K179 [{["align"], ["hasArrow"] = False, ["isFocusable"] = True, ["onPressedOutside"], ["side"]}]
+      736 DUPTABLE                         R53 K182 [{"position", "offset"}]
+      737 GETUPVAL                         R54 17
+      738 GETTABLEKS                       R54 R54 K183 ["Start"]
+      740 SETTABLEKS                       R54 R53 K180 ["position"]
+      742 GETTABLEKS                       R55 R3 K86 ["Padding"]
+      744 GETTABLEKS                       R55 R55 K112 ["XSmall"]
+      746 MINUS                            R54 R55
+      747 SETTABLEKS                       R54 R53 K181 ["offset"]
+      749 SETTABLEKS                       R53 R52 K173 ["align"]
+      751 SETTABLEKS                       R30 R52 K144 ["onPressedOutside"]
+      753 DUPTABLE                         R53 K184 [{["position"], ["offset"] = 4}]
+      754 GETUPVAL                         R54 18
+      755 GETTABLEKS                       R54 R54 K185 ["Right"]
+      757 SETTABLEKS                       R54 R53 K180 ["position"]
+      759 SETTABLEKS                       R53 R52 K178 ["side"]
+      761 DUPTABLE                         R53 K187 [{"Form"}]
+      762 GETUPVAL                         R54 0
+      763 GETTABLEKS                       R54 R54 K52 ["createElement"]
+      765 GETUPVAL                         R55 19
+      766 DUPTABLE                         R56 K191 [{"onCancel", "onCreate", "onResult"}]
+      767 SETTABLEKS                       R30 R56 K188 ["onCancel"]
+      769 GETTABLEKS                       R57 R0 K192 ["onCreateSlot"]
+      771 SETTABLEKS                       R57 R56 K189 ["onCreate"]
+      773 SETTABLEKS                       R32 R56 K190 ["onResult"]
+      775 CALL                             R54 2 1
+      776 SETTABLEKS                       R54 R53 K186 ["Form"]
+      778 CALL                             R50 3 1
+      779 SETTABLEKS                       R50 R49 K96 ["Content"]
+      781 CALL                             R46 3 1
+      782 SETTABLEKS                       R46 R45 K115 ["QuickAdd"]
+      784 CALL                             R42 3 1
+      785 SETTABLEKS                       R42 R41 K105 ["Toolbar"]
+      787 GETTABLEKS                       R43 R0 K7 ["request"]
+      789 GETTABLEKS                       R43 R43 K193 ["allowInvalidSource"]
+      791 JUMPIFNOT                        R43 ; [+45]
+      792 GETUPVAL                         R42 0
+      793 GETTABLEKS                       R42 R42 K52 ["createElement"]
+      795 GETUPVAL                         R43 8
+      796 DUPTABLE                         R44 K196 [{["LayoutOrder"], ["Size"], ["tag"] = "row align-y-center padding-small", ["testId"] = "terrain-material-invalid-source-row"}]
+      797 MOVE                             R45 R33
+      798 CALL                             R45 0 1
+      799 SETTABLEKS                       R45 R44 K75 ["LayoutOrder"]
+      801 GETIMPORT                        R45 K73 [UDim2.new]
+      803 LOADN                            R46 1
+      804 LOADN                            R47 0
+      805 LOADN                            R48 0
+      806 LOADN                            R49 40
+      807 CALL                             R45 4 1
+      808 SETTABLEKS                       R45 R44 K23 ["Size"]
+      810 DUPTABLE                         R45 K198 [{"Checkbox"}]
+      811 GETUPVAL                         R46 0
+      812 GETTABLEKS                       R46 R46 K52 ["createElement"]
+      814 GETUPVAL                         R47 20
+      815 DUPTABLE                         R48 K202 [{["isChecked"], ["label"], ["onActivated"], ["size"], ["testId"] = "terrain-material-invalid-source-checkbox"}]
+      816 SETTABLEKS                       R6 R48 K199 ["isChecked"]
+      818 LOADK                            R51 K165 ["Plugin"]
+      819 LOADK                            R52 K203 ["InvalidMaterialCheckbox"]
+      820 NAMECALL                         R49 R1 K135 ["getText"]
+      822 CALL                             R49 3 1
+      823 SETTABLEKS                       R49 R48 K200 ["label"]
+      825 SETTABLEKS                       R27 R48 K57 ["onActivated"]
+      827 GETUPVAL                         R49 11
+      828 GETTABLEKS                       R49 R49 K112 ["XSmall"]
+      830 SETTABLEKS                       R49 R48 K127 ["size"]
+      832 CALL                             R46 2 1
+      833 SETTABLEKS                       R46 R45 K197 ["Checkbox"]
+      835 CALL                             R42 3 1
+      836 JUMP                             ; [+1]
+      837 LOADNIL                          R42
+      838 SETTABLEKS                       R42 R41 K106 ["InvalidSource"]
+      840 GETUPVAL                         R42 0
+      841 GETTABLEKS                       R42 R42 K52 ["createElement"]
+      843 GETUPVAL                         R43 21
+      844 DUPTABLE                         R44 K207 [{["LayoutOrder"], ["backgroundStyle"], ["tag"] = "grow size-full-0", ["scrollingFrameRef"], ["scroll"], ["testId"]}]
+      845 MOVE                             R45 R33
+      846 CALL                             R45 0 1
+      847 SETTABLEKS                       R45 R44 K75 ["LayoutOrder"]
+      849 GETTABLEKS                       R45 R3 K102 ["Color"]
+      851 GETTABLEKS                       R45 R45 K103 ["Surface"]
+      853 GETTABLEKS                       R45 R45 K208 ["Surface_300"]
+      855 SETTABLEKS                       R45 R44 K99 ["backgroundStyle"]
+      857 SETTABLEKS                       R14 R44 K205 ["scrollingFrameRef"]
+      859 DUPTABLE                         R45 K214 [{"AutomaticCanvasSize", "CanvasSize", "ScrollingDirection", "VerticalScrollBarInset", "scrollBarVisibility"}]
+      860 GETIMPORT                        R46 K217 [Enum.AutomaticSize.Y]
+      862 SETTABLEKS                       R46 R45 K209 ["AutomaticCanvasSize"]
+      864 GETIMPORT                        R46 K72 [UDim2.fromOffset]
+      866 LOADN                            R47 0
+      867 LOADN                            R48 0
+      868 CALL                             R46 2 1
+      869 SETTABLEKS                       R46 R45 K210 ["CanvasSize"]
+      871 GETIMPORT                        R46 K218 [Enum.ScrollingDirection.Y]
+      873 SETTABLEKS                       R46 R45 K211 ["ScrollingDirection"]
+      875 GETIMPORT                        R46 K221 [Enum.ScrollBarInset.Always]
+      877 SETTABLEKS                       R46 R45 K212 ["VerticalScrollBarInset"]
+      879 GETUPVAL                         R46 22
+      880 GETTABLEKS                       R46 R46 K222 ["Auto"]
+      882 SETTABLEKS                       R46 R45 K213 ["scrollBarVisibility"]
+      884 SETTABLEKS                       R45 R44 K206 ["scroll"]
+      886 GETTABLEKS                       R46 R0 K51 ["viewType"]
+      888 JUMPIFNOTEQKS                    R46 K63 ["grid"] ; [+3]
+      890 LOADK                            R45 K223 ["terrain-material-grid"]
+      891 JUMP                             ; [+1]
+      892 LOADK                            R45 K224 ["terrain-material-list"]
+      893 SETTABLEKS                       R45 R44 K93 ["testId"]
+      895 LENGTH                           R46 R16
+      896 LOADN                            R47 0
+      897 JUMPIFNOTLT                      R47 R46 ; [+3]
+      899 MOVE                             R45 R23
+      900 JUMP                             ; [+27]
+      901 DUPTABLE                         R45 K226 [{"Empty"}]
+      902 GETUPVAL                         R46 0
+      903 GETTABLEKS                       R46 R46 K52 ["createElement"]
+      905 GETUPVAL                         R47 8
+      906 DUPTABLE                         R48 K229 [{["Size"], ["tag"] = "row align-x-center align-y-center", ["testId"] = "terrain-material-empty"}]
+      907 GETIMPORT                        R49 K73 [UDim2.new]
+      909 LOADN                            R50 1
+      910 LOADN                            R51 0
+      911 LOADN                            R52 0
+      912 LOADN                            R53 160
+      913 CALL                             R49 4 1
+      914 SETTABLEKS                       R49 R48 K23 ["Size"]
+      916 DUPTABLE                         R49 K231 [{"Label"}]
+      917 GETUPVAL                         R50 0
+      918 GETTABLEKS                       R50 R50 K52 ["createElement"]
+      920 GETUPVAL                         R51 23
+      921 DUPTABLE                         R52 K235 [{["Text"] = "No results found", ["tag"] = "auto-xy text-body-small content-muted"}]
+      922 CALL                             R50 2 1
+      923 SETTABLEKS                       R50 R49 K230 ["Label"]
+      925 CALL                             R46 3 1
+      926 SETTABLEKS                       R46 R45 K225 ["Empty"]
+      928 CALL                             R42 3 1
+      929 SETTABLEKS                       R42 R41 K107 ["Materials"]
+      931 CALL                             R38 3 1
+      932 SETTABLEKS                       R38 R37 K96 ["Content"]
+      934 GETUPVAL                         R38 0
+      935 GETTABLEKS                       R38 R38 K52 ["createElement"]
+      937 GETUPVAL                         R39 24
+      938 DUPTABLE                         R40 K237 [{"colorMode", "isOpen", "itemText", "onActivated", "onPressedOutside", "overlayGui", "position", "preferences"}]
+      939 GETTABLEKS                       R41 R3 K151 ["Config"]
+      941 GETTABLEKS                       R41 R41 K152 ["ColorMode"]
+      943 GETTABLEKS                       R41 R41 K16 ["Name"]
+      945 SETTABLEKS                       R41 R40 K142 ["colorMode"]
+      947 JUMPIFNOTEQKNIL                  R18 ; [+2]
+      949 LOADB                            R41 0 +1
+      950 LOADB                            R41 1
+      951 SETTABLEKS                       R41 R40 K143 ["isOpen"]
+      953 LOADK                            R43 K165 ["Plugin"]
+      954 LOADK                            R44 K238 ["EditInTerrainMaterialManager"]
+      955 NAMECALL                         R41 R1 K135 ["getText"]
+      957 CALL                             R41 3 1
+      958 SETTABLEKS                       R41 R40 K236 ["itemText"]
+      960 SETTABLEKS                       R22 R40 K57 ["onActivated"]
+      962 SETTABLEKS                       R20 R40 K144 ["onPressedOutside"]
+      964 SETTABLEKS                       R12 R40 K148 ["overlayGui"]
+      966 GETIMPORT                        R41 K72 [UDim2.fromOffset]
+      968 JUMPIFNOT                        R18 ; [+6]
+      969 GETTABLEKS                       R43 R18 K239 ["clickOffset"]
+      971 GETTABLEKS                       R43 R43 K240 ["X"]
+      973 ADDK                             R42 R43 K68 [4]
+      974 JUMP                             ; [+1]
+      975 LOADN                            R42 0
+      976 JUMPIFNOT                        R18 ; [+5]
+      977 GETTABLEKS                       R43 R18 K239 ["clickOffset"]
+      979 GETTABLEKS                       R43 R43 K216 ["Y"]
+      981 JUMP                             ; [+1]
+      982 LOADN                            R43 0
+      983 CALL                             R41 2 1
+      984 SETTABLEKS                       R41 R40 K180 ["position"]
+      986 SETTABLEKS                       R2 R40 K149 ["preferences"]
+      988 CALL                             R38 2 1
+      989 SETTABLEKS                       R38 R37 K97 ["ContextMenu"]
+      991 CALL                             R34 3 -1
+      992 CLOSEUPVALS                      R16
+      993 RETURN                           R34 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -1094,67 +1100,74 @@ MAIN:
        75 CALL                             R9 1 1
        76 GETIMPORT                        R10 K5 [require]
        78 GETTABLEKS                       R11 R0 K12 ["Src"]
-       80 GETTABLEKS                       R11 R11 K19 ["Util"]
-       82 GETTABLEKS                       R11 R11 K20 ["sortTerrainMaterialCatalog"]
+       80 GETTABLEKS                       R11 R11 K19 ["Flags"]
+       82 GETTABLEKS                       R11 R11 K20 ["getFFlagMaterialPickerSmallerContextMenu"]
        84 CALL                             R10 1 1
-       85 GETTABLEKS                       R11 R1 K21 ["Checkbox"]
-       87 GETTABLEKS                       R12 R1 K22 ["IconButton"]
-       89 GETTABLEKS                       R13 R1 K23 ["Enums"]
-       91 GETTABLEKS                       R13 R13 K24 ["InputSize"]
-       93 GETTABLEKS                       R14 R1 K23 ["Enums"]
-       95 GETTABLEKS                       R14 R14 K25 ["InputVariant"]
-       97 GETTABLEKS                       R15 R4 K26 ["Contexts"]
-       99 GETTABLEKS                       R15 R15 K27 ["Localization"]
-      101 GETTABLEKS                       R16 R1 K28 ["Menu"]
-      103 GETTABLEKS                       R17 R1 K29 ["Popover"]
-      105 GETTABLEKS                       R18 R1 K23 ["Enums"]
-      107 GETTABLEKS                       R18 R18 K30 ["PopoverAlign"]
-      109 GETTABLEKS                       R19 R1 K23 ["Enums"]
-      111 GETTABLEKS                       R19 R19 K31 ["PopoverSide"]
-      113 GETTABLEKS                       R20 R1 K32 ["ScrollView"]
-      115 GETTABLEKS                       R21 R1 K33 ["SearchInput"]
-      117 GETTABLEKS                       R22 R1 K23 ["Enums"]
-      119 GETTABLEKS                       R22 R22 K34 ["SearchInputShape"]
-      121 GETTABLEKS                       R23 R1 K35 ["Text"]
-      123 GETTABLEKS                       R24 R1 K36 ["Tooltip"]
-      125 GETTABLEKS                       R25 R1 K37 ["View"]
-      127 GETTABLEKS                       R26 R1 K23 ["Enums"]
-      129 GETTABLEKS                       R26 R26 K38 ["Visibility"]
-      131 GETTABLEKS                       R27 R3 K39 ["createNextOrder"]
-      133 GETTABLEKS                       R28 R3 K40 ["useEventCallback"]
-      135 GETTABLEKS                       R29 R3 K41 ["useToggleState"]
-      137 DUPCLOSURE                       R30 K42 [PROTO_0]
-      138 DUPCLOSURE                       R31 K43 [PROTO_1]
-      139 CAPTURE                          VAL R2
-      140 CAPTURE                          VAL R1
-      141 CAPTURE                          VAL R16
-      142 CAPTURE                          VAL R18
-      143 CAPTURE                          VAL R19
-      144 CAPTURE                          VAL R25
-      145 DUPCLOSURE                       R32 K44 [PROTO_23]
-      146 CAPTURE                          VAL R2
-      147 CAPTURE                          VAL R15
-      148 CAPTURE                          VAL R1
-      149 CAPTURE                          VAL R29
-      150 CAPTURE                          VAL R10
-      151 CAPTURE                          VAL R28
-      152 CAPTURE                          VAL R7
-      153 CAPTURE                          VAL R27
-      154 CAPTURE                          VAL R25
-      155 CAPTURE                          VAL R21
-      156 CAPTURE                          VAL R22
-      157 CAPTURE                          VAL R13
-      158 CAPTURE                          VAL R14
-      159 CAPTURE                          VAL R8
-      160 CAPTURE                          VAL R17
-      161 CAPTURE                          VAL R24
-      162 CAPTURE                          VAL R12
-      163 CAPTURE                          VAL R18
-      164 CAPTURE                          VAL R19
-      165 CAPTURE                          VAL R6
-      166 CAPTURE                          VAL R11
-      167 CAPTURE                          VAL R20
-      168 CAPTURE                          VAL R26
-      169 CAPTURE                          VAL R23
-      170 CAPTURE                          VAL R31
-      171 RETURN                           R32 1
+       85 GETIMPORT                        R11 K5 [require]
+       87 GETTABLEKS                       R12 R0 K12 ["Src"]
+       89 GETTABLEKS                       R12 R12 K21 ["Util"]
+       91 GETTABLEKS                       R12 R12 K22 ["sortTerrainMaterialCatalog"]
+       93 CALL                             R11 1 1
+       94 GETTABLEKS                       R12 R1 K23 ["Checkbox"]
+       96 GETTABLEKS                       R13 R1 K24 ["IconButton"]
+       98 GETTABLEKS                       R14 R1 K25 ["Enums"]
+      100 GETTABLEKS                       R14 R14 K26 ["InputSize"]
+      102 GETTABLEKS                       R15 R1 K25 ["Enums"]
+      104 GETTABLEKS                       R15 R15 K27 ["InputVariant"]
+      106 GETTABLEKS                       R16 R4 K28 ["Contexts"]
+      108 GETTABLEKS                       R16 R16 K29 ["Localization"]
+      110 GETTABLEKS                       R17 R1 K30 ["Menu"]
+      112 GETTABLEKS                       R18 R1 K31 ["Popover"]
+      114 GETTABLEKS                       R19 R1 K25 ["Enums"]
+      116 GETTABLEKS                       R19 R19 K32 ["PopoverAlign"]
+      118 GETTABLEKS                       R20 R1 K25 ["Enums"]
+      120 GETTABLEKS                       R20 R20 K33 ["PopoverSide"]
+      122 GETTABLEKS                       R21 R1 K34 ["ScrollView"]
+      124 GETTABLEKS                       R22 R1 K35 ["SearchInput"]
+      126 GETTABLEKS                       R23 R1 K25 ["Enums"]
+      128 GETTABLEKS                       R23 R23 K36 ["SearchInputShape"]
+      130 GETTABLEKS                       R24 R1 K37 ["Text"]
+      132 GETTABLEKS                       R25 R1 K38 ["Tooltip"]
+      134 GETTABLEKS                       R26 R1 K39 ["View"]
+      136 GETTABLEKS                       R27 R1 K25 ["Enums"]
+      138 GETTABLEKS                       R27 R27 K40 ["Visibility"]
+      140 GETTABLEKS                       R28 R3 K41 ["createNextOrder"]
+      142 GETTABLEKS                       R29 R3 K42 ["useEventCallback"]
+      144 GETTABLEKS                       R30 R3 K43 ["useToggleState"]
+      146 DUPCLOSURE                       R31 K44 [PROTO_0]
+      147 DUPCLOSURE                       R32 K45 [PROTO_1]
+      148 CAPTURE                          VAL R2
+      149 CAPTURE                          VAL R1
+      150 CAPTURE                          VAL R17
+      151 CAPTURE                          VAL R19
+      152 CAPTURE                          VAL R20
+      153 CAPTURE                          VAL R10
+      154 CAPTURE                          VAL R14
+      155 CAPTURE                          VAL R26
+      156 DUPCLOSURE                       R33 K46 [PROTO_23]
+      157 CAPTURE                          VAL R2
+      158 CAPTURE                          VAL R16
+      159 CAPTURE                          VAL R1
+      160 CAPTURE                          VAL R30
+      161 CAPTURE                          VAL R11
+      162 CAPTURE                          VAL R29
+      163 CAPTURE                          VAL R7
+      164 CAPTURE                          VAL R28
+      165 CAPTURE                          VAL R26
+      166 CAPTURE                          VAL R22
+      167 CAPTURE                          VAL R23
+      168 CAPTURE                          VAL R14
+      169 CAPTURE                          VAL R15
+      170 CAPTURE                          VAL R8
+      171 CAPTURE                          VAL R18
+      172 CAPTURE                          VAL R25
+      173 CAPTURE                          VAL R13
+      174 CAPTURE                          VAL R19
+      175 CAPTURE                          VAL R20
+      176 CAPTURE                          VAL R6
+      177 CAPTURE                          VAL R12
+      178 CAPTURE                          VAL R21
+      179 CAPTURE                          VAL R27
+      180 CAPTURE                          VAL R24
+      181 CAPTURE                          VAL R32
+      182 RETURN                           R33 1

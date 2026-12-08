@@ -138,35 +138,33 @@ PROTO_2:
       194 GETUPVAL                         R15 4
       195 DUPTABLE                         R16 K68 [{["LayoutOrder"] = 2, ["Style"] = "GameSettingsPrimaryButton", ["Text"], ["Size"], ["OnClick"]}]
       196 SETTABLEKS                       R6 R16 K51 ["Text"]
-      198 GETIMPORT                        R17 K69 [UDim2.new]
-      200 LOADN                            R18 0
-      201 GETTABLEKS                       R20 R9 K11 ["X"]
-      203 GETTABLEKS                       R21 R2 K12 ["settingsPage"]
-      205 GETTABLEKS                       R21 R21 K70 ["reloadButton"]
-      207 GETTABLEKS                       R21 R21 K71 ["paddingX"]
-      209 ADD                              R19 R20 R21
-      210 LOADN                            R20 0
-      211 GETTABLEKS                       R22 R9 K58 ["Y"]
-      213 GETTABLEKS                       R23 R2 K12 ["settingsPage"]
-      215 GETTABLEKS                       R23 R23 K70 ["reloadButton"]
-      217 GETTABLEKS                       R23 R23 K72 ["paddingY"]
-      219 ADD                              R21 R22 R23
-      220 CALL                             R17 4 1
-      221 SETTABLEKS                       R17 R16 K52 ["Size"]
-      223 NEWCLOSURE                       R17 P0
-      224 CAPTURE                          VAL R4
-      225 SETTABLEKS                       R17 R16 K67 ["OnClick"]
-      227 NEWTABLE                         R17 0 1
-      229 GETUPVAL                         R18 1
-      230 GETTABLEKS                       R18 R18 K23 ["createElement"]
-      232 GETUPVAL                         R19 5
-      233 DUPTABLE                         R20 K75 [{["Cursor"] = "PointingHand"}]
-      234 CALL                             R18 2 -1
-      235 SETLIST                          R17 R18 -1 [1]
-      237 CALL                             R14 3 1
-      238 SETTABLEKS                       R14 R13 K27 ["PublishButton"]
-      240 CALL                             R10 3 -1
-      241 RETURN                           R10 -1
+      198 GETIMPORT                        R17 K57 [UDim2.fromOffset]
+      200 GETTABLEKS                       R19 R9 K11 ["X"]
+      202 GETTABLEKS                       R20 R2 K12 ["settingsPage"]
+      204 GETTABLEKS                       R20 R20 K69 ["reloadButton"]
+      206 GETTABLEKS                       R20 R20 K70 ["paddingX"]
+      208 ADD                              R18 R19 R20
+      209 GETTABLEKS                       R20 R9 K58 ["Y"]
+      211 GETTABLEKS                       R21 R2 K12 ["settingsPage"]
+      213 GETTABLEKS                       R21 R21 K69 ["reloadButton"]
+      215 GETTABLEKS                       R21 R21 K71 ["paddingY"]
+      217 ADD                              R19 R20 R21
+      218 CALL                             R17 2 1
+      219 SETTABLEKS                       R17 R16 K52 ["Size"]
+      221 NEWCLOSURE                       R17 P0
+      222 CAPTURE                          VAL R4
+      223 SETTABLEKS                       R17 R16 K67 ["OnClick"]
+      225 NEWTABLE                         R17 0 1
+      227 GETUPVAL                         R18 1
+      228 GETTABLEKS                       R18 R18 K23 ["createElement"]
+      230 GETUPVAL                         R19 5
+      231 DUPTABLE                         R20 K74 [{["Cursor"] = "PointingHand"}]
+      232 CALL                             R18 2 -1
+      233 SETLIST                          R17 R18 -1 [1]
+      235 CALL                             R14 3 1
+      236 SETTABLEKS                       R14 R13 K27 ["PublishButton"]
+      238 CALL                             R10 3 -1
+      239 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

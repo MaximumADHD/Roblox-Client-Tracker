@@ -1349,51 +1349,79 @@ PROTO_35:
        29 GETTABLEKS                       R1 R1 K8 ["logEvent"]
        31 GETUPVAL                         R2 3
        32 DUPTABLE                         R3 K10 [{"customFields", "standardizedFields"}]
-       33 DUPTABLE                         R5 K16 [{"requestId", "conversationId", "toolId", "toolName", "isStudioTool", "startTime", "endTime", "failureReason", "assistantMode"}]
-       34 GETTABLEKS                       R6 R0 K17 ["messageGuid"]
+       33 DUPTABLE                         R5 K19 [{"requestId", "conversationId", "toolId", "toolName", "rawToolName", "isStudioTool", "startTime", "endTime", "failureReason", "assistantMode", "experimentGroup", "featureTag"}]
+       34 GETTABLEKS                       R6 R0 K20 ["messageGuid"]
        36 SETTABLEKS                       R6 R5 K11 ["requestId"]
-       38 GETTABLEKS                       R6 R0 K18 ["sessionId"]
+       38 GETTABLEKS                       R6 R0 K21 ["sessionId"]
        40 SETTABLEKS                       R6 R5 K12 ["conversationId"]
        42 GETTABLEKS                       R6 R0 K13 ["toolId"]
        44 SETTABLEKS                       R6 R5 K13 ["toolId"]
        46 GETTABLEKS                       R6 R0 K3 ["toolName"]
        48 SETTABLEKS                       R6 R5 K3 ["toolName"]
-       50 GETTABLEKS                       R6 R0 K4 ["isStudioTool"]
-       52 SETTABLEKS                       R6 R5 K4 ["isStudioTool"]
-       54 GETTABLEKS                       R6 R0 K14 ["startTime"]
-       56 SETTABLEKS                       R6 R5 K14 ["startTime"]
-       58 GETTABLEKS                       R6 R0 K15 ["endTime"]
-       60 SETTABLEKS                       R6 R5 K15 ["endTime"]
-       62 GETTABLEKS                       R6 R0 K5 ["failureReason"]
-       64 SETTABLEKS                       R6 R5 K5 ["failureReason"]
-       66 GETTABLEKS                       R6 R0 K6 ["assistantMode"]
-       68 SETTABLEKS                       R6 R5 K6 ["assistantMode"]
-       70 GETUPVAL                         R6 4
-       71 GETTABLEKS                       R6 R6 K19 ["assign"]
-       73 MOVE                             R7 R5
-       74 DUPTABLE                         R8 K21 [{"timestampMilliseconds"}]
-       75 GETUPVAL                         R9 5
-       76 GETTABLEKS                       R9 R9 K22 ["getTimestampMilliseconds"]
-       78 CALL                             R9 0 1
-       79 SETTABLEKS                       R9 R8 K20 ["timestampMilliseconds"]
-       81 CALL                             R6 2 1
-       82 MOVE                             R4 R6
-       83 SETTABLEKS                       R4 R3 K1 ["customFields"]
-       85 NEWTABLE                         R4 0 0
-       87 GETUPVAL                         R5 6
-       88 GETTABLEKS                       R5 R5 K23 ["StandardizedFields"]
+       50 GETTABLEKS                       R6 R0 K14 ["rawToolName"]
+       52 SETTABLEKS                       R6 R5 K14 ["rawToolName"]
+       54 GETTABLEKS                       R6 R0 K4 ["isStudioTool"]
+       56 SETTABLEKS                       R6 R5 K4 ["isStudioTool"]
+       58 GETTABLEKS                       R6 R0 K15 ["startTime"]
+       60 SETTABLEKS                       R6 R5 K15 ["startTime"]
+       62 GETTABLEKS                       R6 R0 K16 ["endTime"]
+       64 SETTABLEKS                       R6 R5 K16 ["endTime"]
+       66 GETTABLEKS                       R6 R0 K5 ["failureReason"]
+       68 SETTABLEKS                       R6 R5 K5 ["failureReason"]
+       70 GETTABLEKS                       R6 R0 K6 ["assistantMode"]
+       72 SETTABLEKS                       R6 R5 K6 ["assistantMode"]
+       74 GETUPVAL                         R7 4
+       75 NAMECALL                         R7 R7 K22 ["get"]
+       77 CALL                             R7 1 1
+       78 JUMPIFNOTEQKNIL                  R7 ; [+3]
+       80 LOADNIL                          R6
+       81 JUMP                             ; [+16]
+       82 GETUPVAL                         R9 5
+       83 GETTABLE                         R8 R7 R9
+       84 JUMPIFNOTEQKNIL                  R8 ; [+3]
+       86 GETTABLEKS                       R8 R7 K23 ["generatedExperimentVariantDistributionVariable"]
+       88 JUMPIFNOTEQKNIL                  R8 ; [+3]
        90 LOADNIL                          R6
-       91 LOADNIL                          R7
-       92 FORGPREP                         R5
-       93 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-       95 MOVE                             R11 R4
-       96 MOVE                             R12 R9
-       97 GETIMPORT                        R10 K26 [table.insert]
-       99 CALL                             R10 2 0
-      100 FORGLOOP                         R5 2 ; [-8]
-      102 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
-      104 CALL                             R1 2 0
-      105 RETURN                           R0 0
+       91 JUMP                             ; [+6]
+       92 FASTCALL1                        TOSTRING R8 ; [+3]
+       93 MOVE                             R10 R8
+       94 GETIMPORT                        R9 K25 [tostring]
+       96 CALL                             R9 1 1
+       97 MOVE                             R6 R9
+       98 SETTABLEKS                       R6 R5 K17 ["experimentGroup"]
+      100 GETUPVAL                         R7 6
+      101 CALL                             R7 0 1
+      102 JUMPIFNOT                        R7 ; [+2]
+      103 LOADK                            R6 K26 ["Remote"]
+      104 JUMP                             ; [+1]
+      105 LOADK                            R6 K27 ["Local"]
+      106 SETTABLEKS                       R6 R5 K18 ["featureTag"]
+      108 GETUPVAL                         R6 7
+      109 GETTABLEKS                       R6 R6 K28 ["assign"]
+      111 MOVE                             R7 R5
+      112 DUPTABLE                         R8 K30 [{"timestampMilliseconds"}]
+      113 GETUPVAL                         R9 8
+      114 GETTABLEKS                       R9 R9 K31 ["getTimestampMilliseconds"]
+      116 CALL                             R9 0 1
+      117 SETTABLEKS                       R9 R8 K29 ["timestampMilliseconds"]
+      119 CALL                             R6 2 1
+      120 MOVE                             R4 R6
+      121 SETTABLEKS                       R4 R3 K1 ["customFields"]
+      123 NEWTABLE                         R4 0 0
+      125 GETUPVAL                         R5 9
+      126 GETTABLEKS                       R5 R5 K32 ["StandardizedFields"]
+      128 LOADNIL                          R6
+      129 LOADNIL                          R7
+      130 FORGPREP                         R5
+      131 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
+      133 MOVE                             R11 R4
+      134 MOVE                             R12 R9
+      135 GETIMPORT                        R10 K35 [table.insert]
+      137 CALL                             R10 2 0
+      138 FORGLOOP                         R5 2 ; [-8]
+      140 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
+      142 CALL                             R1 2 0
+      143 RETURN                           R0 0
 
 PROTO_36:
         0 DUPTABLE                         R2 K4 [{"requestId", "toolName", "warningMessage", "serverName"}]
@@ -2593,7 +2621,7 @@ PROTO_57:
        29 GETTABLEKS                       R1 R1 K8 ["logEvent"]
        31 GETUPVAL                         R2 3
        32 DUPTABLE                         R3 K10 [{"customFields", "standardizedFields"}]
-       33 DUPTABLE                         R5 K30 [{"requestId", "generationId", "jobId", "conversationId", "generationMode", "entryPoint", "success", "failureReason", "errorMessage", "durationMilliseconds", "prompt", "inputAssetId", "requestedDuration", "clipDuration", "editSessionId", "parentGenerationId", "rigType", "rigInserted", "editedPoseCount", "usedBackend", "publishedAssetId", "publishError", "clipGuid"}]
+       33 DUPTABLE                         R5 K31 [{"requestId", "generationId", "jobId", "conversationId", "generationMode", "entryPoint", "success", "failureReason", "errorMessage", "durationMilliseconds", "prompt", "inputAssetId", "requestedDuration", "clipDuration", "editSessionId", "parentGenerationId", "rigType", "rigInserted", "rigInsertFailed", "editedPoseCount", "usedBackend", "publishedAssetId", "publishError", "clipGuid"}]
        34 GETTABLEKS                       R6 R0 K11 ["requestId"]
        36 SETTABLEKS                       R6 R5 K11 ["requestId"]
        38 GETTABLEKS                       R6 R0 K12 ["generationId"]
@@ -2624,7 +2652,7 @@ PROTO_57:
        80 LOADN                            R10 500
        81 CALL                             R8 2 1
        82 MOVE                             R9 R8
-       83 LOADK                            R10 K31 ["..."]
+       83 LOADK                            R10 K32 ["..."]
        84 CONCAT                           R6 R9 R10
        85 SETTABLEKS                       R6 R5 K15 ["errorMessage"]
        87 GETTABLEKS                       R6 R0 K16 ["durationMilliseconds"]
@@ -2643,7 +2671,7 @@ PROTO_57:
       105 LOADN                            R10 500
       106 CALL                             R8 2 1
       107 MOVE                             R9 R8
-      108 LOADK                            R10 K31 ["..."]
+      108 LOADK                            R10 K32 ["..."]
       109 CONCAT                           R6 R9 R10
       110 SETTABLEKS                       R6 R5 K17 ["prompt"]
       112 GETTABLEKS                       R6 R0 K18 ["inputAssetId"]
@@ -2660,57 +2688,59 @@ PROTO_57:
       134 SETTABLEKS                       R6 R5 K23 ["rigType"]
       136 GETTABLEKS                       R6 R0 K24 ["rigInserted"]
       138 SETTABLEKS                       R6 R5 K24 ["rigInserted"]
-      140 GETTABLEKS                       R6 R0 K25 ["editedPoseCount"]
-      142 SETTABLEKS                       R6 R5 K25 ["editedPoseCount"]
-      144 GETTABLEKS                       R6 R0 K26 ["usedBackend"]
-      146 SETTABLEKS                       R6 R5 K26 ["usedBackend"]
-      148 GETTABLEKS                       R6 R0 K27 ["publishedAssetId"]
-      150 SETTABLEKS                       R6 R5 K27 ["publishedAssetId"]
-      152 GETTABLEKS                       R7 R0 K28 ["publishError"]
-      154 JUMPIFNOTEQKNIL                  R7 ; [+3]
-      156 LOADNIL                          R6
-      157 JUMP                             ; [+13]
-      158 LENGTH                           R8 R7
-      159 LOADN                            R9 500
-      160 JUMPIFNOTLE                      R8 R9 ; [+3]
-      162 MOVE                             R6 R7
-      163 JUMP                             ; [+7]
-      164 GETUPVAL                         R8 4
-      165 MOVE                             R9 R7
-      166 LOADN                            R10 500
-      167 CALL                             R8 2 1
-      168 MOVE                             R9 R8
-      169 LOADK                            R10 K31 ["..."]
-      170 CONCAT                           R6 R9 R10
-      171 SETTABLEKS                       R6 R5 K28 ["publishError"]
-      173 GETTABLEKS                       R6 R0 K29 ["clipGuid"]
-      175 SETTABLEKS                       R6 R5 K29 ["clipGuid"]
-      177 GETUPVAL                         R6 5
-      178 GETTABLEKS                       R6 R6 K32 ["assign"]
-      180 MOVE                             R7 R5
-      181 DUPTABLE                         R8 K34 [{"timestampMilliseconds"}]
-      182 GETUPVAL                         R9 6
-      183 GETTABLEKS                       R9 R9 K35 ["getTimestampMilliseconds"]
-      185 CALL                             R9 0 1
-      186 SETTABLEKS                       R9 R8 K33 ["timestampMilliseconds"]
-      188 CALL                             R6 2 1
-      189 MOVE                             R4 R6
-      190 SETTABLEKS                       R4 R3 K1 ["customFields"]
-      192 NEWTABLE                         R4 0 0
-      194 GETUPVAL                         R5 7
-      195 GETTABLEKS                       R5 R5 K36 ["StandardizedFields"]
-      197 LOADNIL                          R6
-      198 LOADNIL                          R7
-      199 FORGPREP                         R5
-      200 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
-      202 MOVE                             R11 R4
-      203 MOVE                             R12 R9
-      204 GETIMPORT                        R10 K39 [table.insert]
-      206 CALL                             R10 2 0
-      207 FORGLOOP                         R5 2 ; [-8]
-      209 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
-      211 CALL                             R1 2 0
-      212 RETURN                           R0 0
+      140 GETTABLEKS                       R6 R0 K25 ["rigInsertFailed"]
+      142 SETTABLEKS                       R6 R5 K25 ["rigInsertFailed"]
+      144 GETTABLEKS                       R6 R0 K26 ["editedPoseCount"]
+      146 SETTABLEKS                       R6 R5 K26 ["editedPoseCount"]
+      148 GETTABLEKS                       R6 R0 K27 ["usedBackend"]
+      150 SETTABLEKS                       R6 R5 K27 ["usedBackend"]
+      152 GETTABLEKS                       R6 R0 K28 ["publishedAssetId"]
+      154 SETTABLEKS                       R6 R5 K28 ["publishedAssetId"]
+      156 GETTABLEKS                       R7 R0 K29 ["publishError"]
+      158 JUMPIFNOTEQKNIL                  R7 ; [+3]
+      160 LOADNIL                          R6
+      161 JUMP                             ; [+13]
+      162 LENGTH                           R8 R7
+      163 LOADN                            R9 500
+      164 JUMPIFNOTLE                      R8 R9 ; [+3]
+      166 MOVE                             R6 R7
+      167 JUMP                             ; [+7]
+      168 GETUPVAL                         R8 4
+      169 MOVE                             R9 R7
+      170 LOADN                            R10 500
+      171 CALL                             R8 2 1
+      172 MOVE                             R9 R8
+      173 LOADK                            R10 K32 ["..."]
+      174 CONCAT                           R6 R9 R10
+      175 SETTABLEKS                       R6 R5 K29 ["publishError"]
+      177 GETTABLEKS                       R6 R0 K30 ["clipGuid"]
+      179 SETTABLEKS                       R6 R5 K30 ["clipGuid"]
+      181 GETUPVAL                         R6 5
+      182 GETTABLEKS                       R6 R6 K33 ["assign"]
+      184 MOVE                             R7 R5
+      185 DUPTABLE                         R8 K35 [{"timestampMilliseconds"}]
+      186 GETUPVAL                         R9 6
+      187 GETTABLEKS                       R9 R9 K36 ["getTimestampMilliseconds"]
+      189 CALL                             R9 0 1
+      190 SETTABLEKS                       R9 R8 K34 ["timestampMilliseconds"]
+      192 CALL                             R6 2 1
+      193 MOVE                             R4 R6
+      194 SETTABLEKS                       R4 R3 K1 ["customFields"]
+      196 NEWTABLE                         R4 0 0
+      198 GETUPVAL                         R5 7
+      199 GETTABLEKS                       R5 R5 K37 ["StandardizedFields"]
+      201 LOADNIL                          R6
+      202 LOADNIL                          R7
+      203 FORGPREP                         R5
+      204 FASTCALL2                        TABLE_INSERT R4 R9 ; [+5]
+      206 MOVE                             R11 R4
+      207 MOVE                             R12 R9
+      208 GETIMPORT                        R10 K40 [table.insert]
+      210 CALL                             R10 2 0
+      211 FORGLOOP                         R5 2 ; [-8]
+      213 SETTABLEKS                       R4 R3 K9 ["standardizedFields"]
+      215 CALL                             R1 2 0
+      216 RETURN                           R0 0
 
 PROTO_58:
         0 GETUPVAL                         R1 0
@@ -3859,398 +3889,401 @@ PROTO_82:
       101 CAPTURE                          UPVAL U31
       102 CAPTURE                          UPVAL U6
       103 CAPTURE                          UPVAL U32
-      104 CAPTURE                          UPVAL U7
-      105 CAPTURE                          UPVAL U8
-      106 CAPTURE                          UPVAL U10
-      107 DUPCLOSURE                       R15 K10 [PROTO_36]
-      108 CAPTURE                          UPVAL U7
-      109 CAPTURE                          UPVAL U8
-      110 CAPTURE                          UPVAL U4
-      111 CAPTURE                          UPVAL U33
-      112 CAPTURE                          UPVAL U10
-      113 DUPCLOSURE                       R16 K11 [PROTO_37]
-      114 CAPTURE                          UPVAL U7
-      115 CAPTURE                          UPVAL U8
-      116 CAPTURE                          UPVAL U4
-      117 CAPTURE                          UPVAL U34
-      118 CAPTURE                          UPVAL U10
-      119 DUPCLOSURE                       R17 K12 [PROTO_38]
-      120 CAPTURE                          UPVAL U4
-      121 CAPTURE                          UPVAL U35
-      122 CAPTURE                          UPVAL U6
-      123 CAPTURE                          UPVAL U0
-      124 CAPTURE                          UPVAL U1
-      125 CAPTURE                          UPVAL U7
-      126 CAPTURE                          UPVAL U8
-      127 CAPTURE                          UPVAL U2
-      128 CAPTURE                          UPVAL U3
-      129 CAPTURE                          UPVAL U36
-      130 CAPTURE                          UPVAL U10
-      131 DUPCLOSURE                       R18 K13 [PROTO_39]
-      132 CAPTURE                          UPVAL U7
-      133 CAPTURE                          UPVAL U8
-      134 CAPTURE                          UPVAL U4
-      135 CAPTURE                          UPVAL U37
-      136 CAPTURE                          UPVAL U10
-      137 DUPCLOSURE                       R19 K14 [PROTO_40]
-      138 CAPTURE                          UPVAL U4
-      139 CAPTURE                          UPVAL U38
-      140 CAPTURE                          UPVAL U6
-      141 DUPCLOSURE                       R20 K15 [PROTO_41]
-      142 CAPTURE                          UPVAL U4
-      143 CAPTURE                          UPVAL U39
-      144 CAPTURE                          UPVAL U6
-      145 CAPTURE                          UPVAL U40
-      146 CAPTURE                          UPVAL U24
-      147 CAPTURE                          UPVAL U7
-      148 CAPTURE                          UPVAL U8
-      149 CAPTURE                          UPVAL U41
-      150 CAPTURE                          UPVAL U10
-      151 DUPCLOSURE                       R21 K16 [PROTO_42]
-      152 CAPTURE                          UPVAL U4
-      153 CAPTURE                          UPVAL U42
-      154 CAPTURE                          UPVAL U6
-      155 CAPTURE                          UPVAL U43
-      156 CAPTURE                          UPVAL U7
-      157 CAPTURE                          UPVAL U8
+      104 CAPTURE                          UPVAL U0
+      105 CAPTURE                          UPVAL U1
+      106 CAPTURE                          UPVAL U33
+      107 CAPTURE                          UPVAL U7
+      108 CAPTURE                          UPVAL U8
+      109 CAPTURE                          UPVAL U10
+      110 DUPCLOSURE                       R15 K10 [PROTO_36]
+      111 CAPTURE                          UPVAL U7
+      112 CAPTURE                          UPVAL U8
+      113 CAPTURE                          UPVAL U4
+      114 CAPTURE                          UPVAL U34
+      115 CAPTURE                          UPVAL U10
+      116 DUPCLOSURE                       R16 K11 [PROTO_37]
+      117 CAPTURE                          UPVAL U7
+      118 CAPTURE                          UPVAL U8
+      119 CAPTURE                          UPVAL U4
+      120 CAPTURE                          UPVAL U35
+      121 CAPTURE                          UPVAL U10
+      122 DUPCLOSURE                       R17 K12 [PROTO_38]
+      123 CAPTURE                          UPVAL U4
+      124 CAPTURE                          UPVAL U36
+      125 CAPTURE                          UPVAL U6
+      126 CAPTURE                          UPVAL U0
+      127 CAPTURE                          UPVAL U1
+      128 CAPTURE                          UPVAL U7
+      129 CAPTURE                          UPVAL U8
+      130 CAPTURE                          UPVAL U2
+      131 CAPTURE                          UPVAL U3
+      132 CAPTURE                          UPVAL U37
+      133 CAPTURE                          UPVAL U10
+      134 DUPCLOSURE                       R18 K13 [PROTO_39]
+      135 CAPTURE                          UPVAL U7
+      136 CAPTURE                          UPVAL U8
+      137 CAPTURE                          UPVAL U4
+      138 CAPTURE                          UPVAL U38
+      139 CAPTURE                          UPVAL U10
+      140 DUPCLOSURE                       R19 K14 [PROTO_40]
+      141 CAPTURE                          UPVAL U4
+      142 CAPTURE                          UPVAL U39
+      143 CAPTURE                          UPVAL U6
+      144 DUPCLOSURE                       R20 K15 [PROTO_41]
+      145 CAPTURE                          UPVAL U4
+      146 CAPTURE                          UPVAL U40
+      147 CAPTURE                          UPVAL U6
+      148 CAPTURE                          UPVAL U41
+      149 CAPTURE                          UPVAL U24
+      150 CAPTURE                          UPVAL U7
+      151 CAPTURE                          UPVAL U8
+      152 CAPTURE                          UPVAL U42
+      153 CAPTURE                          UPVAL U10
+      154 DUPCLOSURE                       R21 K16 [PROTO_42]
+      155 CAPTURE                          UPVAL U4
+      156 CAPTURE                          UPVAL U43
+      157 CAPTURE                          UPVAL U6
       158 CAPTURE                          UPVAL U44
-      159 CAPTURE                          UPVAL U10
-      160 DUPCLOSURE                       R22 K17 [PROTO_43]
-      161 CAPTURE                          UPVAL U4
-      162 CAPTURE                          UPVAL U45
-      163 CAPTURE                          UPVAL U6
-      164 CAPTURE                          UPVAL U46
-      165 CAPTURE                          UPVAL U7
-      166 CAPTURE                          UPVAL U8
+      159 CAPTURE                          UPVAL U7
+      160 CAPTURE                          UPVAL U8
+      161 CAPTURE                          UPVAL U45
+      162 CAPTURE                          UPVAL U10
+      163 DUPCLOSURE                       R22 K17 [PROTO_43]
+      164 CAPTURE                          UPVAL U4
+      165 CAPTURE                          UPVAL U46
+      166 CAPTURE                          UPVAL U6
       167 CAPTURE                          UPVAL U47
-      168 CAPTURE                          UPVAL U10
-      169 DUPCLOSURE                       R23 K18 [PROTO_44]
-      170 CAPTURE                          UPVAL U4
-      171 CAPTURE                          UPVAL U48
-      172 CAPTURE                          UPVAL U6
-      173 CAPTURE                          UPVAL U24
-      174 CAPTURE                          UPVAL U7
-      175 CAPTURE                          UPVAL U8
-      176 CAPTURE                          UPVAL U49
-      177 CAPTURE                          UPVAL U10
-      178 DUPCLOSURE                       R24 K19 [PROTO_45]
-      179 CAPTURE                          UPVAL U4
-      180 CAPTURE                          UPVAL U50
-      181 CAPTURE                          UPVAL U7
-      182 CAPTURE                          UPVAL U8
-      183 CAPTURE                          UPVAL U10
-      184 DUPCLOSURE                       R25 K20 [PROTO_46]
-      185 CAPTURE                          UPVAL U4
-      186 CAPTURE                          UPVAL U51
-      187 CAPTURE                          UPVAL U7
-      188 CAPTURE                          UPVAL U8
-      189 CAPTURE                          UPVAL U10
-      190 DUPCLOSURE                       R26 K21 [PROTO_47]
-      191 CAPTURE                          UPVAL U4
-      192 CAPTURE                          UPVAL U52
-      193 CAPTURE                          UPVAL U7
-      194 CAPTURE                          UPVAL U8
-      195 CAPTURE                          UPVAL U10
-      196 DUPCLOSURE                       R27 K22 [PROTO_48]
-      197 CAPTURE                          UPVAL U4
-      198 CAPTURE                          UPVAL U53
-      199 CAPTURE                          UPVAL U7
-      200 CAPTURE                          UPVAL U8
-      201 CAPTURE                          UPVAL U10
-      202 CAPTURE                          UPVAL U54
-      203 CAPTURE                          UPVAL U6
-      204 DUPCLOSURE                       R28 K23 [PROTO_49]
-      205 CAPTURE                          UPVAL U4
-      206 CAPTURE                          UPVAL U55
-      207 CAPTURE                          UPVAL U7
-      208 CAPTURE                          UPVAL U8
-      209 CAPTURE                          UPVAL U10
-      210 CAPTURE                          UPVAL U56
-      211 CAPTURE                          UPVAL U6
-      212 DUPCLOSURE                       R29 K24 [PROTO_50]
-      213 CAPTURE                          UPVAL U3
-      214 CAPTURE                          UPVAL U4
-      215 CAPTURE                          UPVAL U57
-      216 CAPTURE                          UPVAL U6
-      217 DUPCLOSURE                       R30 K25 [PROTO_51]
-      218 CAPTURE                          UPVAL U3
-      219 CAPTURE                          UPVAL U4
-      220 CAPTURE                          UPVAL U58
-      221 CAPTURE                          UPVAL U7
-      222 CAPTURE                          UPVAL U8
-      223 CAPTURE                          UPVAL U10
-      224 DUPCLOSURE                       R31 K26 [PROTO_52]
-      225 CAPTURE                          UPVAL U3
-      226 CAPTURE                          UPVAL U4
-      227 CAPTURE                          UPVAL U59
-      228 CAPTURE                          UPVAL U24
-      229 CAPTURE                          UPVAL U7
-      230 CAPTURE                          UPVAL U8
-      231 CAPTURE                          UPVAL U10
-      232 DUPCLOSURE                       R32 K27 [PROTO_53]
-      233 CAPTURE                          UPVAL U3
-      234 CAPTURE                          UPVAL U4
-      235 CAPTURE                          UPVAL U60
-      236 CAPTURE                          UPVAL U6
-      237 CAPTURE                          UPVAL U61
-      238 CAPTURE                          UPVAL U7
-      239 CAPTURE                          UPVAL U8
-      240 CAPTURE                          UPVAL U10
-      241 DUPCLOSURE                       R33 K28 [PROTO_54]
-      242 CAPTURE                          UPVAL U3
-      243 CAPTURE                          UPVAL U4
-      244 CAPTURE                          UPVAL U62
-      245 CAPTURE                          UPVAL U6
-      246 CAPTURE                          UPVAL U63
-      247 CAPTURE                          UPVAL U7
-      248 CAPTURE                          UPVAL U8
-      249 CAPTURE                          UPVAL U10
-      250 DUPCLOSURE                       R34 K29 [PROTO_55]
-      251 CAPTURE                          UPVAL U4
-      252 CAPTURE                          UPVAL U64
-      253 CAPTURE                          UPVAL U6
-      254 CAPTURE                          UPVAL U65
-      255 CAPTURE                          UPVAL U7
-      256 CAPTURE                          UPVAL U8
-      257 CAPTURE                          UPVAL U10
-      258 DUPCLOSURE                       R35 K30 [PROTO_56]
-      259 CAPTURE                          UPVAL U4
-      260 CAPTURE                          UPVAL U66
-      261 CAPTURE                          UPVAL U6
-      262 CAPTURE                          UPVAL U67
-      263 CAPTURE                          UPVAL U25
-      264 CAPTURE                          UPVAL U7
-      265 CAPTURE                          UPVAL U8
-      266 CAPTURE                          UPVAL U10
-      267 DUPCLOSURE                       R36 K31 [PROTO_57]
-      268 CAPTURE                          UPVAL U4
-      269 CAPTURE                          UPVAL U68
-      270 CAPTURE                          UPVAL U6
-      271 CAPTURE                          UPVAL U69
-      272 CAPTURE                          UPVAL U25
-      273 CAPTURE                          UPVAL U7
-      274 CAPTURE                          UPVAL U8
-      275 CAPTURE                          UPVAL U10
-      276 DUPCLOSURE                       R37 K32 [PROTO_58]
-      277 CAPTURE                          UPVAL U4
-      278 CAPTURE                          UPVAL U70
-      279 CAPTURE                          UPVAL U7
-      280 CAPTURE                          UPVAL U8
-      281 CAPTURE                          UPVAL U10
-      282 DUPCLOSURE                       R38 K33 [PROTO_59]
-      283 CAPTURE                          UPVAL U4
-      284 CAPTURE                          UPVAL U71
-      285 CAPTURE                          UPVAL U6
-      286 CAPTURE                          UPVAL U72
-      287 CAPTURE                          UPVAL U7
-      288 CAPTURE                          UPVAL U8
-      289 CAPTURE                          UPVAL U10
-      290 DUPCLOSURE                       R39 K34 [PROTO_60]
-      291 CAPTURE                          UPVAL U4
-      292 CAPTURE                          UPVAL U73
-      293 CAPTURE                          UPVAL U7
-      294 CAPTURE                          UPVAL U8
-      295 CAPTURE                          UPVAL U10
-      296 DUPCLOSURE                       R40 K35 [PROTO_61]
-      297 CAPTURE                          UPVAL U4
-      298 CAPTURE                          UPVAL U74
-      299 CAPTURE                          UPVAL U7
-      300 CAPTURE                          UPVAL U8
-      301 CAPTURE                          UPVAL U10
-      302 CAPTURE                          UPVAL U75
-      303 CAPTURE                          UPVAL U6
-      304 DUPCLOSURE                       R41 K36 [PROTO_62]
-      305 CAPTURE                          UPVAL U4
-      306 CAPTURE                          UPVAL U76
-      307 CAPTURE                          UPVAL U25
-      308 CAPTURE                          UPVAL U7
-      309 CAPTURE                          UPVAL U8
-      310 CAPTURE                          UPVAL U10
-      311 CAPTURE                          UPVAL U77
-      312 CAPTURE                          UPVAL U6
-      313 DUPCLOSURE                       R42 K37 [PROTO_63]
-      314 CAPTURE                          UPVAL U4
-      315 CAPTURE                          UPVAL U78
-      316 CAPTURE                          UPVAL U7
-      317 CAPTURE                          UPVAL U8
-      318 CAPTURE                          UPVAL U10
-      319 CAPTURE                          UPVAL U79
-      320 CAPTURE                          UPVAL U6
-      321 DUPCLOSURE                       R43 K38 [PROTO_64]
-      322 CAPTURE                          UPVAL U4
-      323 CAPTURE                          UPVAL U80
-      324 CAPTURE                          UPVAL U6
-      325 CAPTURE                          UPVAL U7
-      326 CAPTURE                          UPVAL U8
-      327 CAPTURE                          UPVAL U81
-      328 CAPTURE                          UPVAL U10
-      329 DUPCLOSURE                       R44 K39 [PROTO_65]
-      330 CAPTURE                          UPVAL U4
-      331 CAPTURE                          UPVAL U82
-      332 CAPTURE                          UPVAL U6
-      333 CAPTURE                          UPVAL U7
-      334 CAPTURE                          UPVAL U8
-      335 CAPTURE                          UPVAL U83
-      336 CAPTURE                          UPVAL U10
-      337 DUPCLOSURE                       R45 K40 [PROTO_66]
-      338 CAPTURE                          UPVAL U4
-      339 CAPTURE                          UPVAL U84
-      340 DUPCLOSURE                       R46 K41 [PROTO_67]
+      168 CAPTURE                          UPVAL U7
+      169 CAPTURE                          UPVAL U8
+      170 CAPTURE                          UPVAL U48
+      171 CAPTURE                          UPVAL U10
+      172 DUPCLOSURE                       R23 K18 [PROTO_44]
+      173 CAPTURE                          UPVAL U4
+      174 CAPTURE                          UPVAL U49
+      175 CAPTURE                          UPVAL U6
+      176 CAPTURE                          UPVAL U24
+      177 CAPTURE                          UPVAL U7
+      178 CAPTURE                          UPVAL U8
+      179 CAPTURE                          UPVAL U50
+      180 CAPTURE                          UPVAL U10
+      181 DUPCLOSURE                       R24 K19 [PROTO_45]
+      182 CAPTURE                          UPVAL U4
+      183 CAPTURE                          UPVAL U51
+      184 CAPTURE                          UPVAL U7
+      185 CAPTURE                          UPVAL U8
+      186 CAPTURE                          UPVAL U10
+      187 DUPCLOSURE                       R25 K20 [PROTO_46]
+      188 CAPTURE                          UPVAL U4
+      189 CAPTURE                          UPVAL U52
+      190 CAPTURE                          UPVAL U7
+      191 CAPTURE                          UPVAL U8
+      192 CAPTURE                          UPVAL U10
+      193 DUPCLOSURE                       R26 K21 [PROTO_47]
+      194 CAPTURE                          UPVAL U4
+      195 CAPTURE                          UPVAL U53
+      196 CAPTURE                          UPVAL U7
+      197 CAPTURE                          UPVAL U8
+      198 CAPTURE                          UPVAL U10
+      199 DUPCLOSURE                       R27 K22 [PROTO_48]
+      200 CAPTURE                          UPVAL U4
+      201 CAPTURE                          UPVAL U54
+      202 CAPTURE                          UPVAL U7
+      203 CAPTURE                          UPVAL U8
+      204 CAPTURE                          UPVAL U10
+      205 CAPTURE                          UPVAL U55
+      206 CAPTURE                          UPVAL U6
+      207 DUPCLOSURE                       R28 K23 [PROTO_49]
+      208 CAPTURE                          UPVAL U4
+      209 CAPTURE                          UPVAL U56
+      210 CAPTURE                          UPVAL U7
+      211 CAPTURE                          UPVAL U8
+      212 CAPTURE                          UPVAL U10
+      213 CAPTURE                          UPVAL U57
+      214 CAPTURE                          UPVAL U6
+      215 DUPCLOSURE                       R29 K24 [PROTO_50]
+      216 CAPTURE                          UPVAL U3
+      217 CAPTURE                          UPVAL U4
+      218 CAPTURE                          UPVAL U58
+      219 CAPTURE                          UPVAL U6
+      220 DUPCLOSURE                       R30 K25 [PROTO_51]
+      221 CAPTURE                          UPVAL U3
+      222 CAPTURE                          UPVAL U4
+      223 CAPTURE                          UPVAL U59
+      224 CAPTURE                          UPVAL U7
+      225 CAPTURE                          UPVAL U8
+      226 CAPTURE                          UPVAL U10
+      227 DUPCLOSURE                       R31 K26 [PROTO_52]
+      228 CAPTURE                          UPVAL U3
+      229 CAPTURE                          UPVAL U4
+      230 CAPTURE                          UPVAL U60
+      231 CAPTURE                          UPVAL U24
+      232 CAPTURE                          UPVAL U7
+      233 CAPTURE                          UPVAL U8
+      234 CAPTURE                          UPVAL U10
+      235 DUPCLOSURE                       R32 K27 [PROTO_53]
+      236 CAPTURE                          UPVAL U3
+      237 CAPTURE                          UPVAL U4
+      238 CAPTURE                          UPVAL U61
+      239 CAPTURE                          UPVAL U6
+      240 CAPTURE                          UPVAL U62
+      241 CAPTURE                          UPVAL U7
+      242 CAPTURE                          UPVAL U8
+      243 CAPTURE                          UPVAL U10
+      244 DUPCLOSURE                       R33 K28 [PROTO_54]
+      245 CAPTURE                          UPVAL U3
+      246 CAPTURE                          UPVAL U4
+      247 CAPTURE                          UPVAL U63
+      248 CAPTURE                          UPVAL U6
+      249 CAPTURE                          UPVAL U64
+      250 CAPTURE                          UPVAL U7
+      251 CAPTURE                          UPVAL U8
+      252 CAPTURE                          UPVAL U10
+      253 DUPCLOSURE                       R34 K29 [PROTO_55]
+      254 CAPTURE                          UPVAL U4
+      255 CAPTURE                          UPVAL U65
+      256 CAPTURE                          UPVAL U6
+      257 CAPTURE                          UPVAL U66
+      258 CAPTURE                          UPVAL U7
+      259 CAPTURE                          UPVAL U8
+      260 CAPTURE                          UPVAL U10
+      261 DUPCLOSURE                       R35 K30 [PROTO_56]
+      262 CAPTURE                          UPVAL U4
+      263 CAPTURE                          UPVAL U67
+      264 CAPTURE                          UPVAL U6
+      265 CAPTURE                          UPVAL U68
+      266 CAPTURE                          UPVAL U25
+      267 CAPTURE                          UPVAL U7
+      268 CAPTURE                          UPVAL U8
+      269 CAPTURE                          UPVAL U10
+      270 DUPCLOSURE                       R36 K31 [PROTO_57]
+      271 CAPTURE                          UPVAL U4
+      272 CAPTURE                          UPVAL U69
+      273 CAPTURE                          UPVAL U6
+      274 CAPTURE                          UPVAL U70
+      275 CAPTURE                          UPVAL U25
+      276 CAPTURE                          UPVAL U7
+      277 CAPTURE                          UPVAL U8
+      278 CAPTURE                          UPVAL U10
+      279 DUPCLOSURE                       R37 K32 [PROTO_58]
+      280 CAPTURE                          UPVAL U4
+      281 CAPTURE                          UPVAL U71
+      282 CAPTURE                          UPVAL U7
+      283 CAPTURE                          UPVAL U8
+      284 CAPTURE                          UPVAL U10
+      285 DUPCLOSURE                       R38 K33 [PROTO_59]
+      286 CAPTURE                          UPVAL U4
+      287 CAPTURE                          UPVAL U72
+      288 CAPTURE                          UPVAL U6
+      289 CAPTURE                          UPVAL U73
+      290 CAPTURE                          UPVAL U7
+      291 CAPTURE                          UPVAL U8
+      292 CAPTURE                          UPVAL U10
+      293 DUPCLOSURE                       R39 K34 [PROTO_60]
+      294 CAPTURE                          UPVAL U4
+      295 CAPTURE                          UPVAL U74
+      296 CAPTURE                          UPVAL U7
+      297 CAPTURE                          UPVAL U8
+      298 CAPTURE                          UPVAL U10
+      299 DUPCLOSURE                       R40 K35 [PROTO_61]
+      300 CAPTURE                          UPVAL U4
+      301 CAPTURE                          UPVAL U75
+      302 CAPTURE                          UPVAL U7
+      303 CAPTURE                          UPVAL U8
+      304 CAPTURE                          UPVAL U10
+      305 CAPTURE                          UPVAL U76
+      306 CAPTURE                          UPVAL U6
+      307 DUPCLOSURE                       R41 K36 [PROTO_62]
+      308 CAPTURE                          UPVAL U4
+      309 CAPTURE                          UPVAL U77
+      310 CAPTURE                          UPVAL U25
+      311 CAPTURE                          UPVAL U7
+      312 CAPTURE                          UPVAL U8
+      313 CAPTURE                          UPVAL U10
+      314 CAPTURE                          UPVAL U78
+      315 CAPTURE                          UPVAL U6
+      316 DUPCLOSURE                       R42 K37 [PROTO_63]
+      317 CAPTURE                          UPVAL U4
+      318 CAPTURE                          UPVAL U79
+      319 CAPTURE                          UPVAL U7
+      320 CAPTURE                          UPVAL U8
+      321 CAPTURE                          UPVAL U10
+      322 CAPTURE                          UPVAL U80
+      323 CAPTURE                          UPVAL U6
+      324 DUPCLOSURE                       R43 K38 [PROTO_64]
+      325 CAPTURE                          UPVAL U4
+      326 CAPTURE                          UPVAL U81
+      327 CAPTURE                          UPVAL U6
+      328 CAPTURE                          UPVAL U7
+      329 CAPTURE                          UPVAL U8
+      330 CAPTURE                          UPVAL U82
+      331 CAPTURE                          UPVAL U10
+      332 DUPCLOSURE                       R44 K39 [PROTO_65]
+      333 CAPTURE                          UPVAL U4
+      334 CAPTURE                          UPVAL U83
+      335 CAPTURE                          UPVAL U6
+      336 CAPTURE                          UPVAL U7
+      337 CAPTURE                          UPVAL U8
+      338 CAPTURE                          UPVAL U84
+      339 CAPTURE                          UPVAL U10
+      340 DUPCLOSURE                       R45 K40 [PROTO_66]
       341 CAPTURE                          UPVAL U4
       342 CAPTURE                          UPVAL U85
-      343 CAPTURE                          UPVAL U7
-      344 CAPTURE                          UPVAL U8
-      345 CAPTURE                          UPVAL U10
-      346 DUPCLOSURE                       R47 K42 [PROTO_68]
-      347 CAPTURE                          UPVAL U4
-      348 CAPTURE                          UPVAL U86
-      349 CAPTURE                          UPVAL U7
-      350 CAPTURE                          UPVAL U8
-      351 CAPTURE                          UPVAL U10
-      352 DUPCLOSURE                       R48 K43 [PROTO_69]
-      353 CAPTURE                          UPVAL U4
-      354 CAPTURE                          UPVAL U87
-      355 CAPTURE                          UPVAL U7
-      356 CAPTURE                          UPVAL U8
-      357 CAPTURE                          UPVAL U10
-      358 DUPCLOSURE                       R49 K44 [PROTO_70]
-      359 CAPTURE                          UPVAL U4
-      360 CAPTURE                          UPVAL U88
-      361 CAPTURE                          UPVAL U7
-      362 CAPTURE                          UPVAL U8
-      363 CAPTURE                          UPVAL U10
-      364 DUPCLOSURE                       R50 K45 [PROTO_71]
-      365 CAPTURE                          UPVAL U4
-      366 CAPTURE                          UPVAL U89
-      367 CAPTURE                          UPVAL U7
-      368 CAPTURE                          UPVAL U8
-      369 CAPTURE                          UPVAL U10
-      370 DUPCLOSURE                       R51 K46 [PROTO_72]
-      371 CAPTURE                          UPVAL U4
-      372 CAPTURE                          UPVAL U90
-      373 CAPTURE                          UPVAL U7
-      374 CAPTURE                          UPVAL U8
-      375 CAPTURE                          UPVAL U10
-      376 DUPCLOSURE                       R52 K47 [PROTO_73]
-      377 CAPTURE                          UPVAL U4
-      378 CAPTURE                          UPVAL U91
-      379 CAPTURE                          UPVAL U7
-      380 CAPTURE                          UPVAL U8
+      343 DUPCLOSURE                       R46 K41 [PROTO_67]
+      344 CAPTURE                          UPVAL U4
+      345 CAPTURE                          UPVAL U86
+      346 CAPTURE                          UPVAL U7
+      347 CAPTURE                          UPVAL U8
+      348 CAPTURE                          UPVAL U10
+      349 DUPCLOSURE                       R47 K42 [PROTO_68]
+      350 CAPTURE                          UPVAL U4
+      351 CAPTURE                          UPVAL U87
+      352 CAPTURE                          UPVAL U7
+      353 CAPTURE                          UPVAL U8
+      354 CAPTURE                          UPVAL U10
+      355 DUPCLOSURE                       R48 K43 [PROTO_69]
+      356 CAPTURE                          UPVAL U4
+      357 CAPTURE                          UPVAL U88
+      358 CAPTURE                          UPVAL U7
+      359 CAPTURE                          UPVAL U8
+      360 CAPTURE                          UPVAL U10
+      361 DUPCLOSURE                       R49 K44 [PROTO_70]
+      362 CAPTURE                          UPVAL U4
+      363 CAPTURE                          UPVAL U89
+      364 CAPTURE                          UPVAL U7
+      365 CAPTURE                          UPVAL U8
+      366 CAPTURE                          UPVAL U10
+      367 DUPCLOSURE                       R50 K45 [PROTO_71]
+      368 CAPTURE                          UPVAL U4
+      369 CAPTURE                          UPVAL U90
+      370 CAPTURE                          UPVAL U7
+      371 CAPTURE                          UPVAL U8
+      372 CAPTURE                          UPVAL U10
+      373 DUPCLOSURE                       R51 K46 [PROTO_72]
+      374 CAPTURE                          UPVAL U4
+      375 CAPTURE                          UPVAL U91
+      376 CAPTURE                          UPVAL U7
+      377 CAPTURE                          UPVAL U8
+      378 CAPTURE                          UPVAL U10
+      379 DUPCLOSURE                       R52 K47 [PROTO_73]
+      380 CAPTURE                          UPVAL U4
       381 CAPTURE                          UPVAL U92
-      382 CAPTURE                          UPVAL U6
-      383 DUPCLOSURE                       R53 K48 [PROTO_74]
-      384 CAPTURE                          UPVAL U4
-      385 CAPTURE                          UPVAL U93
-      386 CAPTURE                          UPVAL U6
-      387 DUPCLOSURE                       R54 K49 [PROTO_75]
-      388 CAPTURE                          UPVAL U4
-      389 CAPTURE                          UPVAL U94
-      390 CAPTURE                          UPVAL U7
-      391 CAPTURE                          UPVAL U8
-      392 CAPTURE                          UPVAL U10
-      393 DUPCLOSURE                       R55 K50 [PROTO_76]
-      394 CAPTURE                          UPVAL U4
-      395 CAPTURE                          UPVAL U95
-      396 CAPTURE                          UPVAL U6
-      397 CAPTURE                          UPVAL U96
-      398 CAPTURE                          UPVAL U7
-      399 CAPTURE                          UPVAL U8
-      400 CAPTURE                          UPVAL U10
-      401 DUPCLOSURE                       R56 K51 [PROTO_77]
-      402 CAPTURE                          UPVAL U4
-      403 CAPTURE                          UPVAL U97
-      404 CAPTURE                          UPVAL U6
-      405 CAPTURE                          UPVAL U98
-      406 CAPTURE                          UPVAL U7
-      407 CAPTURE                          UPVAL U8
-      408 CAPTURE                          UPVAL U10
-      409 DUPCLOSURE                       R57 K52 [PROTO_78]
-      410 CAPTURE                          UPVAL U4
-      411 CAPTURE                          UPVAL U99
-      412 CAPTURE                          UPVAL U7
-      413 CAPTURE                          UPVAL U8
-      414 CAPTURE                          UPVAL U10
-      415 DUPCLOSURE                       R58 K53 [PROTO_79]
-      416 CAPTURE                          UPVAL U100
-      417 CAPTURE                          UPVAL U4
-      418 CAPTURE                          UPVAL U101
-      419 CAPTURE                          UPVAL U7
-      420 CAPTURE                          UPVAL U8
-      421 CAPTURE                          UPVAL U10
-      422 DUPCLOSURE                       R59 K54 [PROTO_80]
-      423 CAPTURE                          UPVAL U4
-      424 CAPTURE                          UPVAL U102
-      425 CAPTURE                          UPVAL U7
-      426 CAPTURE                          UPVAL U8
-      427 CAPTURE                          UPVAL U10
-      428 DUPCLOSURE                       R60 K55 [PROTO_81]
-      429 CAPTURE                          UPVAL U4
-      430 CAPTURE                          UPVAL U103
-      431 CAPTURE                          UPVAL U6
-      432 CAPTURE                          UPVAL U104
-      433 CAPTURE                          UPVAL U105
-      434 NEWTABLE                         R61 64 0
-      436 SETTABLEKS                       R1 R61 K56 ["logUserMessageSent"]
-      438 SETTABLEKS                       R2 R61 K57 ["logAssistantMessageSent"]
-      440 SETTABLEKS                       R3 R61 K58 ["logApiKeyAdded"]
-      442 SETTABLEKS                       R4 R61 K59 ["logErrorEvent"]
-      444 SETTABLEKS                       R18 R61 K60 ["logExternalAPIError"]
-      446 SETTABLEKS                       R5 R61 K61 ["logThumbsUp"]
-      448 SETTABLEKS                       R6 R61 K62 ["logThumbsDown"]
-      450 SETTABLEKS                       R7 R61 K63 ["logInitialResponseLatency"]
-      452 SETTABLEKS                       R8 R61 K64 ["logNotificationGapSkipped"]
-      454 SETTABLEKS                       R9 R61 K65 ["logMarkdownError"]
-      456 SETTABLEKS                       R10 R61 K66 ["logRetry"]
-      458 SETTABLEKS                       R11 R61 K67 ["logStopGeneration"]
-      460 SETTABLEKS                       R12 R61 K68 ["logToolStarted"]
-      462 SETTABLEKS                       R13 R61 K69 ["logToolEnded"]
-      464 SETTABLEKS                       R14 R61 K70 ["logFailedToolInvocation"]
-      466 SETTABLEKS                       R15 R61 K71 ["logToolConfirmationShown"]
-      468 SETTABLEKS                       R16 R61 K72 ["logToolConfirmationResult"]
-      470 SETTABLEKS                       R17 R61 K73 ["logRequestJourney"]
-      472 SETTABLEKS                       R19 R61 K74 ["logMeshGenActivated"]
-      474 SETTABLEKS                       R20 R61 K75 ["logMeshGenCompleted"]
-      476 SETTABLEKS                       R21 R61 K76 ["logMeshGenPublishedAssets"]
-      478 SETTABLEKS                       R22 R61 K77 ["logMeshGenMeshInserted"]
-      480 SETTABLEKS                       R23 R61 K78 ["logPrimitiveGen"]
-      482 SETTABLEKS                       R24 R61 K79 ["logAvatarAutoSetupRequested"]
-      484 SETTABLEKS                       R25 R61 K80 ["logAvatarAutoSetupOptions"]
-      486 SETTABLEKS                       R26 R61 K81 ["logAvatarAutoSetupJobInitialized"]
-      488 SETTABLEKS                       R27 R61 K82 ["logAvatarAutoSetupFinish"]
-      490 SETTABLEKS                       R28 R61 K83 ["logAvatarAutoSetupFailure"]
-      492 SETTABLEKS                       R29 R61 K84 ["logGen3DSegmentationRefresh"]
-      494 SETTABLEKS                       R30 R61 K85 ["logGen3DInstanceDeleted"]
-      496 SETTABLEKS                       R31 R61 K86 ["logGen3DImageImpression"]
-      498 SETTABLEKS                       R32 R61 K87 ["logGen3DImageAction"]
-      500 SETTABLEKS                       R33 R61 K88 ["logGen3DAssetPublished"]
-      502 SETTABLEKS                       R34 R61 K89 ["logTextureGenCompleted"]
-      504 SETTABLEKS                       R35 R61 K90 ["logSceneGenCompleted"]
-      506 SETTABLEKS                       R36 R61 K91 ["logAnimationGenCompleted"]
-      508 SETTABLEKS                       R37 R61 K92 ["logAnimationGenEditSession"]
-      510 SETTABLEKS                       R38 R61 K93 ["logAnimationGenClipAction"]
-      512 SETTABLEKS                       R39 R61 K94 ["logIntegrationEvent"]
-      514 SETTABLEKS                       R40 R61 K95 ["logExternalServerConnected"]
-      516 SETTABLEKS                       R41 R61 K96 ["logMCPProxyTokenRead"]
-      518 SETTABLEKS                       R42 R61 K97 ["logMCPProxyAuthRejected"]
-      520 SETTABLEKS                       R43 R61 K98 ["logQuestionAnswerCompleted"]
-      522 SETTABLEKS                       R44 R61 K99 ["logPlanDecision"]
-      524 SETTABLEKS                       R51 R61 K100 ["logQuickSetupToggled"]
-      526 SETTABLEKS                       R52 R61 K101 ["logMcpCaptureHooksInstall"]
-      528 SETTABLEKS                       R53 R61 K102 ["logMcpCaptureUpload"]
-      530 SETTABLEKS                       R45 R61 K103 ["logMaterialGeneratorSavedMaterial"]
-      532 SETTABLEKS                       R55 R61 K104 ["logCompactionSuccess"]
-      534 SETTABLEKS                       R56 R61 K105 ["logCompactionFallback"]
-      536 SETTABLEKS                       R57 R61 K106 ["logUserSkillEvent"]
-      538 SETTABLEKS                       R58 R61 K107 ["logMcpFeedback"]
-      540 SETTABLEKS                       R59 R61 K108 ["logThinkingBlock"]
-      542 SETTABLEKS                       R46 R61 K109 ["logThreadCreated"]
-      544 SETTABLEKS                       R47 R61 K110 ["logThreadRenamed"]
-      546 SETTABLEKS                       R48 R61 K111 ["logThreadPinnedChanged"]
-      548 SETTABLEKS                       R49 R61 K112 ["logThreadDeleted"]
-      550 SETTABLEKS                       R50 R61 K113 ["logThreadDuplicated"]
-      552 SETTABLEKS                       R54 R61 K114 ["logThreadSwitched"]
-      554 SETTABLEKS                       R60 R61 K115 ["logPersistenceOperation"]
-      556 RETURN                           R61 1
+      382 CAPTURE                          UPVAL U7
+      383 CAPTURE                          UPVAL U8
+      384 CAPTURE                          UPVAL U93
+      385 CAPTURE                          UPVAL U6
+      386 DUPCLOSURE                       R53 K48 [PROTO_74]
+      387 CAPTURE                          UPVAL U4
+      388 CAPTURE                          UPVAL U94
+      389 CAPTURE                          UPVAL U6
+      390 DUPCLOSURE                       R54 K49 [PROTO_75]
+      391 CAPTURE                          UPVAL U4
+      392 CAPTURE                          UPVAL U95
+      393 CAPTURE                          UPVAL U7
+      394 CAPTURE                          UPVAL U8
+      395 CAPTURE                          UPVAL U10
+      396 DUPCLOSURE                       R55 K50 [PROTO_76]
+      397 CAPTURE                          UPVAL U4
+      398 CAPTURE                          UPVAL U96
+      399 CAPTURE                          UPVAL U6
+      400 CAPTURE                          UPVAL U97
+      401 CAPTURE                          UPVAL U7
+      402 CAPTURE                          UPVAL U8
+      403 CAPTURE                          UPVAL U10
+      404 DUPCLOSURE                       R56 K51 [PROTO_77]
+      405 CAPTURE                          UPVAL U4
+      406 CAPTURE                          UPVAL U98
+      407 CAPTURE                          UPVAL U6
+      408 CAPTURE                          UPVAL U99
+      409 CAPTURE                          UPVAL U7
+      410 CAPTURE                          UPVAL U8
+      411 CAPTURE                          UPVAL U10
+      412 DUPCLOSURE                       R57 K52 [PROTO_78]
+      413 CAPTURE                          UPVAL U4
+      414 CAPTURE                          UPVAL U100
+      415 CAPTURE                          UPVAL U7
+      416 CAPTURE                          UPVAL U8
+      417 CAPTURE                          UPVAL U10
+      418 DUPCLOSURE                       R58 K53 [PROTO_79]
+      419 CAPTURE                          UPVAL U101
+      420 CAPTURE                          UPVAL U4
+      421 CAPTURE                          UPVAL U102
+      422 CAPTURE                          UPVAL U7
+      423 CAPTURE                          UPVAL U8
+      424 CAPTURE                          UPVAL U10
+      425 DUPCLOSURE                       R59 K54 [PROTO_80]
+      426 CAPTURE                          UPVAL U4
+      427 CAPTURE                          UPVAL U103
+      428 CAPTURE                          UPVAL U7
+      429 CAPTURE                          UPVAL U8
+      430 CAPTURE                          UPVAL U10
+      431 DUPCLOSURE                       R60 K55 [PROTO_81]
+      432 CAPTURE                          UPVAL U4
+      433 CAPTURE                          UPVAL U104
+      434 CAPTURE                          UPVAL U6
+      435 CAPTURE                          UPVAL U105
+      436 CAPTURE                          UPVAL U106
+      437 NEWTABLE                         R61 64 0
+      439 SETTABLEKS                       R1 R61 K56 ["logUserMessageSent"]
+      441 SETTABLEKS                       R2 R61 K57 ["logAssistantMessageSent"]
+      443 SETTABLEKS                       R3 R61 K58 ["logApiKeyAdded"]
+      445 SETTABLEKS                       R4 R61 K59 ["logErrorEvent"]
+      447 SETTABLEKS                       R18 R61 K60 ["logExternalAPIError"]
+      449 SETTABLEKS                       R5 R61 K61 ["logThumbsUp"]
+      451 SETTABLEKS                       R6 R61 K62 ["logThumbsDown"]
+      453 SETTABLEKS                       R7 R61 K63 ["logInitialResponseLatency"]
+      455 SETTABLEKS                       R8 R61 K64 ["logNotificationGapSkipped"]
+      457 SETTABLEKS                       R9 R61 K65 ["logMarkdownError"]
+      459 SETTABLEKS                       R10 R61 K66 ["logRetry"]
+      461 SETTABLEKS                       R11 R61 K67 ["logStopGeneration"]
+      463 SETTABLEKS                       R12 R61 K68 ["logToolStarted"]
+      465 SETTABLEKS                       R13 R61 K69 ["logToolEnded"]
+      467 SETTABLEKS                       R14 R61 K70 ["logFailedToolInvocation"]
+      469 SETTABLEKS                       R15 R61 K71 ["logToolConfirmationShown"]
+      471 SETTABLEKS                       R16 R61 K72 ["logToolConfirmationResult"]
+      473 SETTABLEKS                       R17 R61 K73 ["logRequestJourney"]
+      475 SETTABLEKS                       R19 R61 K74 ["logMeshGenActivated"]
+      477 SETTABLEKS                       R20 R61 K75 ["logMeshGenCompleted"]
+      479 SETTABLEKS                       R21 R61 K76 ["logMeshGenPublishedAssets"]
+      481 SETTABLEKS                       R22 R61 K77 ["logMeshGenMeshInserted"]
+      483 SETTABLEKS                       R23 R61 K78 ["logPrimitiveGen"]
+      485 SETTABLEKS                       R24 R61 K79 ["logAvatarAutoSetupRequested"]
+      487 SETTABLEKS                       R25 R61 K80 ["logAvatarAutoSetupOptions"]
+      489 SETTABLEKS                       R26 R61 K81 ["logAvatarAutoSetupJobInitialized"]
+      491 SETTABLEKS                       R27 R61 K82 ["logAvatarAutoSetupFinish"]
+      493 SETTABLEKS                       R28 R61 K83 ["logAvatarAutoSetupFailure"]
+      495 SETTABLEKS                       R29 R61 K84 ["logGen3DSegmentationRefresh"]
+      497 SETTABLEKS                       R30 R61 K85 ["logGen3DInstanceDeleted"]
+      499 SETTABLEKS                       R31 R61 K86 ["logGen3DImageImpression"]
+      501 SETTABLEKS                       R32 R61 K87 ["logGen3DImageAction"]
+      503 SETTABLEKS                       R33 R61 K88 ["logGen3DAssetPublished"]
+      505 SETTABLEKS                       R34 R61 K89 ["logTextureGenCompleted"]
+      507 SETTABLEKS                       R35 R61 K90 ["logSceneGenCompleted"]
+      509 SETTABLEKS                       R36 R61 K91 ["logAnimationGenCompleted"]
+      511 SETTABLEKS                       R37 R61 K92 ["logAnimationGenEditSession"]
+      513 SETTABLEKS                       R38 R61 K93 ["logAnimationGenClipAction"]
+      515 SETTABLEKS                       R39 R61 K94 ["logIntegrationEvent"]
+      517 SETTABLEKS                       R40 R61 K95 ["logExternalServerConnected"]
+      519 SETTABLEKS                       R41 R61 K96 ["logMCPProxyTokenRead"]
+      521 SETTABLEKS                       R42 R61 K97 ["logMCPProxyAuthRejected"]
+      523 SETTABLEKS                       R43 R61 K98 ["logQuestionAnswerCompleted"]
+      525 SETTABLEKS                       R44 R61 K99 ["logPlanDecision"]
+      527 SETTABLEKS                       R51 R61 K100 ["logQuickSetupToggled"]
+      529 SETTABLEKS                       R52 R61 K101 ["logMcpCaptureHooksInstall"]
+      531 SETTABLEKS                       R53 R61 K102 ["logMcpCaptureUpload"]
+      533 SETTABLEKS                       R45 R61 K103 ["logMaterialGeneratorSavedMaterial"]
+      535 SETTABLEKS                       R55 R61 K104 ["logCompactionSuccess"]
+      537 SETTABLEKS                       R56 R61 K105 ["logCompactionFallback"]
+      539 SETTABLEKS                       R57 R61 K106 ["logUserSkillEvent"]
+      541 SETTABLEKS                       R58 R61 K107 ["logMcpFeedback"]
+      543 SETTABLEKS                       R59 R61 K108 ["logThinkingBlock"]
+      545 SETTABLEKS                       R46 R61 K109 ["logThreadCreated"]
+      547 SETTABLEKS                       R47 R61 K110 ["logThreadRenamed"]
+      549 SETTABLEKS                       R48 R61 K111 ["logThreadPinnedChanged"]
+      551 SETTABLEKS                       R49 R61 K112 ["logThreadDeleted"]
+      553 SETTABLEKS                       R50 R61 K113 ["logThreadDuplicated"]
+      555 SETTABLEKS                       R54 R61 K114 ["logThreadSwitched"]
+      557 SETTABLEKS                       R60 R61 K115 ["logPersistenceOperation"]
+      559 RETURN                           R61 1
 
 PROTO_83:
         0 GETUPVAL                         R1 0
@@ -5738,82 +5771,83 @@ MAIN:
      2122 CAPTURE                          VAL R50
      2123 CAPTURE                          VAL R55
      2124 CAPTURE                          VAL R54
-     2125 CAPTURE                          VAL R56
-     2126 CAPTURE                          VAL R57
-     2127 CAPTURE                          VAL R43
-     2128 CAPTURE                          VAL R44
-     2129 CAPTURE                          VAL R58
-     2130 CAPTURE                          VAL R59
-     2131 CAPTURE                          VAL R60
-     2132 CAPTURE                          VAL R61
-     2133 CAPTURE                          VAL R62
-     2134 CAPTURE                          VAL R63
-     2135 CAPTURE                          VAL R64
-     2136 CAPTURE                          VAL R65
-     2137 CAPTURE                          VAL R66
-     2138 CAPTURE                          VAL R67
-     2139 CAPTURE                          VAL R68
-     2140 CAPTURE                          VAL R69
-     2141 CAPTURE                          VAL R70
-     2142 CAPTURE                          VAL R71
-     2143 CAPTURE                          VAL R72
-     2144 CAPTURE                          VAL R73
-     2145 CAPTURE                          VAL R74
-     2146 CAPTURE                          VAL R76
-     2147 CAPTURE                          VAL R75
-     2148 CAPTURE                          VAL R77
-     2149 CAPTURE                          VAL R78
-     2150 CAPTURE                          VAL R79
-     2151 CAPTURE                          VAL R80
-     2152 CAPTURE                          VAL R81
-     2153 CAPTURE                          VAL R82
-     2154 CAPTURE                          VAL R84
-     2155 CAPTURE                          VAL R83
-     2156 CAPTURE                          VAL R86
-     2157 CAPTURE                          VAL R85
-     2158 CAPTURE                          VAL R88
-     2159 CAPTURE                          VAL R87
-     2160 CAPTURE                          VAL R90
-     2161 CAPTURE                          VAL R89
-     2162 CAPTURE                          VAL R91
-     2163 CAPTURE                          VAL R93
-     2164 CAPTURE                          VAL R92
-     2165 CAPTURE                          VAL R94
-     2166 CAPTURE                          VAL R95
-     2167 CAPTURE                          VAL R96
-     2168 CAPTURE                          VAL R97
-     2169 CAPTURE                          VAL R98
-     2170 CAPTURE                          VAL R99
-     2171 CAPTURE                          VAL R100
-     2172 CAPTURE                          VAL R102
-     2173 CAPTURE                          VAL R101
-     2174 CAPTURE                          VAL R104
-     2175 CAPTURE                          VAL R103
-     2176 CAPTURE                          VAL R105
-     2177 CAPTURE                          VAL R106
-     2178 CAPTURE                          VAL R107
-     2179 CAPTURE                          VAL R108
-     2180 CAPTURE                          VAL R109
-     2181 CAPTURE                          VAL R110
-     2182 CAPTURE                          VAL R115
-     2183 CAPTURE                          VAL R116
-     2184 CAPTURE                          VAL R117
-     2185 CAPTURE                          VAL R118
-     2186 CAPTURE                          VAL R119
-     2187 CAPTURE                          VAL R112
-     2188 CAPTURE                          VAL R111
-     2189 CAPTURE                          VAL R114
-     2190 CAPTURE                          VAL R113
-     2191 CAPTURE                          VAL R120
-     2192 CAPTURE                          VAL R8
-     2193 CAPTURE                          VAL R121
-     2194 CAPTURE                          VAL R122
-     2195 CAPTURE                          VAL R125
-     2196 CAPTURE                          VAL R123
-     2197 CAPTURE                          VAL R124
-     2198 DUPCLOSURE                       R133 K349 [PROTO_83]
-     2199 CAPTURE                          VAL R132
-     2200 DUPTABLE                         R134 K352 [{"makeStudioTelemetryEvents", "createStudioEventLogger"}]
-     2201 SETTABLEKS                       R132 R134 K350 ["makeStudioTelemetryEvents"]
-     2203 SETTABLEKS                       R133 R134 K351 ["createStudioEventLogger"]
-     2205 RETURN                           R134 1
+     2125 CAPTURE                          VAL R16
+     2126 CAPTURE                          VAL R56
+     2127 CAPTURE                          VAL R57
+     2128 CAPTURE                          VAL R43
+     2129 CAPTURE                          VAL R44
+     2130 CAPTURE                          VAL R58
+     2131 CAPTURE                          VAL R59
+     2132 CAPTURE                          VAL R60
+     2133 CAPTURE                          VAL R61
+     2134 CAPTURE                          VAL R62
+     2135 CAPTURE                          VAL R63
+     2136 CAPTURE                          VAL R64
+     2137 CAPTURE                          VAL R65
+     2138 CAPTURE                          VAL R66
+     2139 CAPTURE                          VAL R67
+     2140 CAPTURE                          VAL R68
+     2141 CAPTURE                          VAL R69
+     2142 CAPTURE                          VAL R70
+     2143 CAPTURE                          VAL R71
+     2144 CAPTURE                          VAL R72
+     2145 CAPTURE                          VAL R73
+     2146 CAPTURE                          VAL R74
+     2147 CAPTURE                          VAL R76
+     2148 CAPTURE                          VAL R75
+     2149 CAPTURE                          VAL R77
+     2150 CAPTURE                          VAL R78
+     2151 CAPTURE                          VAL R79
+     2152 CAPTURE                          VAL R80
+     2153 CAPTURE                          VAL R81
+     2154 CAPTURE                          VAL R82
+     2155 CAPTURE                          VAL R84
+     2156 CAPTURE                          VAL R83
+     2157 CAPTURE                          VAL R86
+     2158 CAPTURE                          VAL R85
+     2159 CAPTURE                          VAL R88
+     2160 CAPTURE                          VAL R87
+     2161 CAPTURE                          VAL R90
+     2162 CAPTURE                          VAL R89
+     2163 CAPTURE                          VAL R91
+     2164 CAPTURE                          VAL R93
+     2165 CAPTURE                          VAL R92
+     2166 CAPTURE                          VAL R94
+     2167 CAPTURE                          VAL R95
+     2168 CAPTURE                          VAL R96
+     2169 CAPTURE                          VAL R97
+     2170 CAPTURE                          VAL R98
+     2171 CAPTURE                          VAL R99
+     2172 CAPTURE                          VAL R100
+     2173 CAPTURE                          VAL R102
+     2174 CAPTURE                          VAL R101
+     2175 CAPTURE                          VAL R104
+     2176 CAPTURE                          VAL R103
+     2177 CAPTURE                          VAL R105
+     2178 CAPTURE                          VAL R106
+     2179 CAPTURE                          VAL R107
+     2180 CAPTURE                          VAL R108
+     2181 CAPTURE                          VAL R109
+     2182 CAPTURE                          VAL R110
+     2183 CAPTURE                          VAL R115
+     2184 CAPTURE                          VAL R116
+     2185 CAPTURE                          VAL R117
+     2186 CAPTURE                          VAL R118
+     2187 CAPTURE                          VAL R119
+     2188 CAPTURE                          VAL R112
+     2189 CAPTURE                          VAL R111
+     2190 CAPTURE                          VAL R114
+     2191 CAPTURE                          VAL R113
+     2192 CAPTURE                          VAL R120
+     2193 CAPTURE                          VAL R8
+     2194 CAPTURE                          VAL R121
+     2195 CAPTURE                          VAL R122
+     2196 CAPTURE                          VAL R125
+     2197 CAPTURE                          VAL R123
+     2198 CAPTURE                          VAL R124
+     2199 DUPCLOSURE                       R133 K349 [PROTO_83]
+     2200 CAPTURE                          VAL R132
+     2201 DUPTABLE                         R134 K352 [{"makeStudioTelemetryEvents", "createStudioEventLogger"}]
+     2202 SETTABLEKS                       R132 R134 K350 ["makeStudioTelemetryEvents"]
+     2204 SETTABLEKS                       R133 R134 K351 ["createStudioEventLogger"]
+     2206 RETURN                           R134 1

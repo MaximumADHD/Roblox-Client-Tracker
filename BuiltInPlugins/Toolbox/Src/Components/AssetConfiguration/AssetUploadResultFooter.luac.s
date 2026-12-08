@@ -57,96 +57,94 @@ PROTO_1:
        34 MINUS                            R11 R3
        35 CALL                             R7 4 1
        36 SETTABLEKS                       R7 R6 K10 ["Position"]
-       38 GETIMPORT                        R7 K17 [UDim2.new]
+       38 GETIMPORT                        R7 K19 [UDim2.fromScale]
        40 LOADN                            R8 1
        41 LOADN                            R9 0
-       42 LOADN                            R10 0
-       43 LOADN                            R11 0
-       44 CALL                             R7 4 1
-       45 SETTABLEKS                       R7 R6 K11 ["Size"]
-       47 DUPTABLE                         R7 K21 [{"PrimaryButton", "CloseLink", "BackLink"}]
-       48 GETTABLEKS                       R9 R0 K2 ["primaryButtonText"]
-       50 JUMPIFNOT                        R9 ; [+29]
-       51 GETUPVAL                         R8 2
-       52 GETTABLEKS                       R8 R8 K5 ["createElement"]
-       54 GETUPVAL                         R9 3
-       55 GETTABLEKS                       R9 R9 K22 ["Button"]
-       57 DUPTABLE                         R10 K27 [{"text", "onActivated", "size", "LayoutOrder"}]
-       58 GETTABLEKS                       R11 R0 K2 ["primaryButtonText"]
-       60 SETTABLEKS                       R11 R10 K23 ["text"]
-       62 GETTABLEKS                       R11 R0 K28 ["onPrimaryButtonActivated"]
-       64 SETTABLEKS                       R11 R10 K24 ["onActivated"]
-       66 GETUPVAL                         R11 4
-       67 GETTABLEKS                       R11 R11 K29 ["InputSize"]
-       69 GETTABLEKS                       R11 R11 K30 ["Medium"]
-       71 SETTABLEKS                       R11 R10 K25 ["size"]
-       73 NAMECALL                         R11 R2 K31 ["getNextOrder"]
-       75 CALL                             R11 1 1
-       76 SETTABLEKS                       R11 R10 K26 ["LayoutOrder"]
-       78 CALL                             R8 2 1
-       79 JUMPIF                           R8 ; [+1]
-       80 LOADNIL                          R8
-       81 SETTABLEKS                       R8 R7 K18 ["PrimaryButton"]
-       83 GETTABLEKS                       R9 R0 K3 ["showCloseLink"]
-       85 JUMPIFNOT                        R9 ; [+39]
-       86 GETUPVAL                         R8 2
-       87 GETTABLEKS                       R8 R8 K5 ["createElement"]
-       89 GETUPVAL                         R9 3
-       90 GETTABLEKS                       R9 R9 K22 ["Button"]
-       92 DUPTABLE                         R10 K33 [{"text", "variant", "onActivated", "size", "LayoutOrder"}]
-       93 LOADK                            R13 K34 ["AssetUploadResult"]
-       94 LOADK                            R14 K35 ["Close"]
-       95 NAMECALL                         R11 R1 K36 ["getText"]
-       97 CALL                             R11 3 1
-       98 SETTABLEKS                       R11 R10 K23 ["text"]
-      100 GETUPVAL                         R11 4
-      101 GETTABLEKS                       R11 R11 K37 ["ButtonVariant"]
-      103 GETTABLEKS                       R11 R11 K38 ["Link"]
-      105 SETTABLEKS                       R11 R10 K32 ["variant"]
-      107 GETTABLEKS                       R11 R0 K39 ["onClose"]
-      109 SETTABLEKS                       R11 R10 K24 ["onActivated"]
-      111 GETUPVAL                         R11 4
-      112 GETTABLEKS                       R11 R11 K29 ["InputSize"]
-      114 GETTABLEKS                       R11 R11 K40 ["Small"]
-      116 SETTABLEKS                       R11 R10 K25 ["size"]
-      118 NAMECALL                         R11 R2 K31 ["getNextOrder"]
-      120 CALL                             R11 1 1
-      121 SETTABLEKS                       R11 R10 K26 ["LayoutOrder"]
-      123 CALL                             R8 2 1
-      124 JUMPIF                           R8 ; [+1]
-      125 LOADNIL                          R8
-      126 SETTABLEKS                       R8 R7 K19 ["CloseLink"]
-      128 GETTABLEKS                       R9 R0 K4 ["showBackLink"]
-      130 JUMPIFNOT                        R9 ; [+39]
-      131 GETUPVAL                         R8 2
-      132 GETTABLEKS                       R8 R8 K5 ["createElement"]
-      134 GETUPVAL                         R9 3
-      135 GETTABLEKS                       R9 R9 K22 ["Button"]
-      137 DUPTABLE                         R10 K33 [{"text", "variant", "onActivated", "size", "LayoutOrder"}]
-      138 LOADK                            R13 K34 ["AssetUploadResult"]
-      139 LOADK                            R14 K41 ["Back"]
-      140 NAMECALL                         R11 R1 K36 ["getText"]
-      142 CALL                             R11 3 1
-      143 SETTABLEKS                       R11 R10 K23 ["text"]
-      145 GETUPVAL                         R11 4
-      146 GETTABLEKS                       R11 R11 K37 ["ButtonVariant"]
-      148 GETTABLEKS                       R11 R11 K38 ["Link"]
-      150 SETTABLEKS                       R11 R10 K32 ["variant"]
-      152 GETTABLEKS                       R11 R0 K42 ["onGoToNextScreen"]
-      154 SETTABLEKS                       R11 R10 K24 ["onActivated"]
-      156 GETUPVAL                         R11 4
-      157 GETTABLEKS                       R11 R11 K29 ["InputSize"]
-      159 GETTABLEKS                       R11 R11 K40 ["Small"]
-      161 SETTABLEKS                       R11 R10 K25 ["size"]
-      163 NAMECALL                         R11 R2 K31 ["getNextOrder"]
-      165 CALL                             R11 1 1
-      166 SETTABLEKS                       R11 R10 K26 ["LayoutOrder"]
-      168 CALL                             R8 2 1
-      169 JUMPIF                           R8 ; [+1]
-      170 LOADNIL                          R8
-      171 SETTABLEKS                       R8 R7 K20 ["BackLink"]
-      173 CALL                             R4 3 -1
-      174 RETURN                           R4 -1
+       42 CALL                             R7 2 1
+       43 SETTABLEKS                       R7 R6 K11 ["Size"]
+       45 DUPTABLE                         R7 K23 [{"PrimaryButton", "CloseLink", "BackLink"}]
+       46 GETTABLEKS                       R9 R0 K2 ["primaryButtonText"]
+       48 JUMPIFNOT                        R9 ; [+29]
+       49 GETUPVAL                         R8 2
+       50 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       52 GETUPVAL                         R9 3
+       53 GETTABLEKS                       R9 R9 K24 ["Button"]
+       55 DUPTABLE                         R10 K29 [{"text", "onActivated", "size", "LayoutOrder"}]
+       56 GETTABLEKS                       R11 R0 K2 ["primaryButtonText"]
+       58 SETTABLEKS                       R11 R10 K25 ["text"]
+       60 GETTABLEKS                       R11 R0 K30 ["onPrimaryButtonActivated"]
+       62 SETTABLEKS                       R11 R10 K26 ["onActivated"]
+       64 GETUPVAL                         R11 4
+       65 GETTABLEKS                       R11 R11 K31 ["InputSize"]
+       67 GETTABLEKS                       R11 R11 K32 ["Medium"]
+       69 SETTABLEKS                       R11 R10 K27 ["size"]
+       71 NAMECALL                         R11 R2 K33 ["getNextOrder"]
+       73 CALL                             R11 1 1
+       74 SETTABLEKS                       R11 R10 K28 ["LayoutOrder"]
+       76 CALL                             R8 2 1
+       77 JUMPIF                           R8 ; [+1]
+       78 LOADNIL                          R8
+       79 SETTABLEKS                       R8 R7 K20 ["PrimaryButton"]
+       81 GETTABLEKS                       R9 R0 K3 ["showCloseLink"]
+       83 JUMPIFNOT                        R9 ; [+39]
+       84 GETUPVAL                         R8 2
+       85 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       87 GETUPVAL                         R9 3
+       88 GETTABLEKS                       R9 R9 K24 ["Button"]
+       90 DUPTABLE                         R10 K35 [{"text", "variant", "onActivated", "size", "LayoutOrder"}]
+       91 LOADK                            R13 K36 ["AssetUploadResult"]
+       92 LOADK                            R14 K37 ["Close"]
+       93 NAMECALL                         R11 R1 K38 ["getText"]
+       95 CALL                             R11 3 1
+       96 SETTABLEKS                       R11 R10 K25 ["text"]
+       98 GETUPVAL                         R11 4
+       99 GETTABLEKS                       R11 R11 K39 ["ButtonVariant"]
+      101 GETTABLEKS                       R11 R11 K40 ["Link"]
+      103 SETTABLEKS                       R11 R10 K34 ["variant"]
+      105 GETTABLEKS                       R11 R0 K41 ["onClose"]
+      107 SETTABLEKS                       R11 R10 K26 ["onActivated"]
+      109 GETUPVAL                         R11 4
+      110 GETTABLEKS                       R11 R11 K31 ["InputSize"]
+      112 GETTABLEKS                       R11 R11 K42 ["Small"]
+      114 SETTABLEKS                       R11 R10 K27 ["size"]
+      116 NAMECALL                         R11 R2 K33 ["getNextOrder"]
+      118 CALL                             R11 1 1
+      119 SETTABLEKS                       R11 R10 K28 ["LayoutOrder"]
+      121 CALL                             R8 2 1
+      122 JUMPIF                           R8 ; [+1]
+      123 LOADNIL                          R8
+      124 SETTABLEKS                       R8 R7 K21 ["CloseLink"]
+      126 GETTABLEKS                       R9 R0 K4 ["showBackLink"]
+      128 JUMPIFNOT                        R9 ; [+39]
+      129 GETUPVAL                         R8 2
+      130 GETTABLEKS                       R8 R8 K5 ["createElement"]
+      132 GETUPVAL                         R9 3
+      133 GETTABLEKS                       R9 R9 K24 ["Button"]
+      135 DUPTABLE                         R10 K35 [{"text", "variant", "onActivated", "size", "LayoutOrder"}]
+      136 LOADK                            R13 K36 ["AssetUploadResult"]
+      137 LOADK                            R14 K43 ["Back"]
+      138 NAMECALL                         R11 R1 K38 ["getText"]
+      140 CALL                             R11 3 1
+      141 SETTABLEKS                       R11 R10 K25 ["text"]
+      143 GETUPVAL                         R11 4
+      144 GETTABLEKS                       R11 R11 K39 ["ButtonVariant"]
+      146 GETTABLEKS                       R11 R11 K40 ["Link"]
+      148 SETTABLEKS                       R11 R10 K34 ["variant"]
+      150 GETTABLEKS                       R11 R0 K44 ["onGoToNextScreen"]
+      152 SETTABLEKS                       R11 R10 K26 ["onActivated"]
+      154 GETUPVAL                         R11 4
+      155 GETTABLEKS                       R11 R11 K31 ["InputSize"]
+      157 GETTABLEKS                       R11 R11 K42 ["Small"]
+      159 SETTABLEKS                       R11 R10 K27 ["size"]
+      161 NAMECALL                         R11 R2 K33 ["getNextOrder"]
+      163 CALL                             R11 1 1
+      164 SETTABLEKS                       R11 R10 K28 ["LayoutOrder"]
+      166 CALL                             R8 2 1
+      167 JUMPIF                           R8 ; [+1]
+      168 LOADNIL                          R8
+      169 SETTABLEKS                       R8 R7 K22 ["BackLink"]
+      171 CALL                             R4 3 -1
+      172 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

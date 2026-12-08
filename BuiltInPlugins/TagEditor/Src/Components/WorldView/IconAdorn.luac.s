@@ -29,42 +29,38 @@ PROTO_0:
        39 GETUPVAL                         R7 1
        40 DUPTABLE                         R8 K19 [{["Name"], ["Size"], ["Style"] = "WorldView", ["TextScaled"] = True}]
        41 SETTABLEKS                       R5 R8 K13 ["Name"]
-       43 GETIMPORT                        R9 K21 [UDim2.new]
+       43 GETIMPORT                        R9 K22 [UDim2.fromScale]
        45 GETTABLEKS                       R12 R0 K0 ["Icon"]
        47 LENGTH                           R11 R12
-       48 DIVRK                            R10 K22 [1] R11
-       49 LOADN                            R11 0
-       50 LOADN                            R12 1
-       51 LOADN                            R13 0
-       52 CALL                             R9 4 1
-       53 SETTABLEKS                       R9 R8 K14 ["Size"]
-       55 CALL                             R6 2 1
-       56 SETTABLE                         R6 R1 R4
-       57 FORNLOOP                         R2
-       58 GETUPVAL                         R2 0
-       59 GETTABLEKS                       R2 R2 K1 ["createElement"]
-       61 LOADK                            R3 K23 ["BillboardGui"]
-       62 DUPTABLE                         R4 K29 [{["Adornee"], ["Size"], ["SizeOffset"], ["ExtentsOffsetWorldSpace"] = {1, 1, 1}, ["AlwaysOnTop"]}]
-       63 GETTABLEKS                       R5 R0 K24 ["Adornee"]
-       65 SETTABLEKS                       R5 R4 K24 ["Adornee"]
-       67 GETIMPORT                        R5 K21 [UDim2.new]
-       69 GETTABLEKS                       R7 R0 K0 ["Icon"]
-       71 LENGTH                           R6 R7
-       72 LOADN                            R7 0
-       73 LOADN                            R8 1
-       74 LOADN                            R9 0
-       75 CALL                             R5 4 1
-       76 SETTABLEKS                       R5 R4 K14 ["Size"]
-       78 GETIMPORT                        R5 K31 [Vector2.new]
-       80 LOADK                            R6 K32 [0.5]
-       81 LOADK                            R7 K32 [0.5]
-       82 CALL                             R5 2 1
-       83 SETTABLEKS                       R5 R4 K25 ["SizeOffset"]
-       85 GETTABLEKS                       R5 R0 K28 ["AlwaysOnTop"]
-       87 SETTABLEKS                       R5 R4 K28 ["AlwaysOnTop"]
-       89 MOVE                             R5 R1
-       90 CALL                             R2 3 -1
-       91 RETURN                           R2 -1
+       48 DIVRK                            R10 K23 [1] R11
+       49 LOADN                            R11 1
+       50 CALL                             R9 2 1
+       51 SETTABLEKS                       R9 R8 K14 ["Size"]
+       53 CALL                             R6 2 1
+       54 SETTABLE                         R6 R1 R4
+       55 FORNLOOP                         R2
+       56 GETUPVAL                         R2 0
+       57 GETTABLEKS                       R2 R2 K1 ["createElement"]
+       59 LOADK                            R3 K24 ["BillboardGui"]
+       60 DUPTABLE                         R4 K30 [{["Adornee"], ["Size"], ["SizeOffset"], ["ExtentsOffsetWorldSpace"] = {1, 1, 1}, ["AlwaysOnTop"]}]
+       61 GETTABLEKS                       R5 R0 K25 ["Adornee"]
+       63 SETTABLEKS                       R5 R4 K25 ["Adornee"]
+       65 GETIMPORT                        R5 K22 [UDim2.fromScale]
+       67 GETTABLEKS                       R7 R0 K0 ["Icon"]
+       69 LENGTH                           R6 R7
+       70 LOADN                            R7 1
+       71 CALL                             R5 2 1
+       72 SETTABLEKS                       R5 R4 K14 ["Size"]
+       74 GETIMPORT                        R5 K32 [Vector2.new]
+       76 LOADK                            R6 K33 [0.5]
+       77 LOADK                            R7 K33 [0.5]
+       78 CALL                             R5 2 1
+       79 SETTABLEKS                       R5 R4 K26 ["SizeOffset"]
+       81 GETTABLEKS                       R5 R0 K29 ["AlwaysOnTop"]
+       83 SETTABLEKS                       R5 R4 K29 ["AlwaysOnTop"]
+       85 MOVE                             R5 R1
+       86 CALL                             R2 3 -1
+       87 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

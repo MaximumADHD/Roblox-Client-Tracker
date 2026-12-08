@@ -905,81 +905,75 @@ PROTO_23:
       251 SETTABLEKS                       R33 R32 K8 ["Active"]
       253 LOADN                            R33 2
       254 SETTABLEKS                       R33 R32 K9 ["LayoutOrder"]
-      256 GETIMPORT                        R33 K11 [UDim2.new]
-      258 LOADN                            R34 0
-      259 LOADN                            R36 35
-      260 GETUPVAL                         R37 13
-      261 GETTABLEKS                       R37 R37 K21 ["X"]
-      263 ADD                              R35 R36 R37
-      264 LOADN                            R36 0
-      265 LOADN                            R38 35
-      266 GETUPVAL                         R39 13
-      267 GETTABLEKS                       R39 R39 K22 ["Y"]
-      269 ADD                              R37 R38 R39
-      270 CALL                             R33 4 1
-      271 SETTABLEKS                       R33 R32 K23 ["Position"]
-      273 GETIMPORT                        R33 K11 [UDim2.new]
-      275 LOADN                            R34 1
-      276 LOADN                            R35 -70
-      277 LOADN                            R36 1
-      278 LOADN                            R37 -70
-      279 CALL                             R33 4 1
-      280 SETTABLEKS                       R33 R32 K13 ["Size"]
-      282 LOADN                            R33 1
-      283 SETTABLEKS                       R33 R32 K24 ["BackgroundTransparency"]
-      285 SETTABLEKS                       R1 R32 K25 ["ForwardRef"]
-      287 GETUPVAL                         R33 10
-      288 GETTABLEKS                       R33 R33 K26 ["Change"]
-      290 GETTABLEKS                       R33 R33 K27 ["AbsoluteSize"]
-      292 GETTABLEKS                       R34 R0 K28 ["OnSizeChanged"]
-      294 SETTABLE                         R34 R32 R33
-      295 GETUPVAL                         R33 10
-      296 GETTABLEKS                       R33 R33 K16 ["Event"]
-      298 GETTABLEKS                       R33 R33 K29 ["InputBegan"]
-      300 NEWCLOSURE                       R34 P15
-      301 CAPTURE                          VAL R21
-      302 CAPTURE                          VAL R18
-      303 SETTABLE                         R34 R32 R33
-      304 GETUPVAL                         R33 10
-      305 GETTABLEKS                       R33 R33 K16 ["Event"]
-      307 GETTABLEKS                       R33 R33 K17 ["InputChanged"]
-      309 NEWCLOSURE                       R34 P16
-      310 CAPTURE                          VAL R20
-      311 SETTABLE                         R34 R32 R33
-      312 GETUPVAL                         R33 10
-      313 GETTABLEKS                       R33 R33 K16 ["Event"]
-      315 GETTABLEKS                       R33 R33 K30 ["InputEnded"]
-      317 NEWCLOSURE                       R34 P17
-      318 CAPTURE                          VAL R19
-      319 SETTABLE                         R34 R32 R33
-      320 MOVE                             R33 R25
-      321 CALL                             R30 3 1
-      322 SETTABLEKS                       R30 R29 K18 ["CurveContainer"]
-      324 GETUPVAL                         R30 10
-      325 GETTABLEKS                       R30 R30 K7 ["createElement"]
-      327 GETUPVAL                         R31 12
-      328 DUPTABLE                         R32 K33 [{["Active"] = True, ["LayoutOrder"] = 1, ["Position"], ["Size"], ["BackgroundTransparency"] = 1}]
-      329 GETIMPORT                        R33 K11 [UDim2.new]
-      331 LOADN                            R34 0
+      256 GETIMPORT                        R33 K22 [UDim2.fromOffset]
+      258 LOADN                            R35 35
+      259 GETUPVAL                         R36 13
+      260 GETTABLEKS                       R36 R36 K23 ["X"]
+      262 ADD                              R34 R35 R36
+      263 LOADN                            R36 35
+      264 GETUPVAL                         R37 13
+      265 GETTABLEKS                       R37 R37 K24 ["Y"]
+      267 ADD                              R35 R36 R37
+      268 CALL                             R33 2 1
+      269 SETTABLEKS                       R33 R32 K25 ["Position"]
+      271 GETIMPORT                        R33 K11 [UDim2.new]
+      273 LOADN                            R34 1
+      274 LOADN                            R35 -70
+      275 LOADN                            R36 1
+      276 LOADN                            R37 -70
+      277 CALL                             R33 4 1
+      278 SETTABLEKS                       R33 R32 K13 ["Size"]
+      280 LOADN                            R33 1
+      281 SETTABLEKS                       R33 R32 K26 ["BackgroundTransparency"]
+      283 SETTABLEKS                       R1 R32 K27 ["ForwardRef"]
+      285 GETUPVAL                         R33 10
+      286 GETTABLEKS                       R33 R33 K28 ["Change"]
+      288 GETTABLEKS                       R33 R33 K29 ["AbsoluteSize"]
+      290 GETTABLEKS                       R34 R0 K30 ["OnSizeChanged"]
+      292 SETTABLE                         R34 R32 R33
+      293 GETUPVAL                         R33 10
+      294 GETTABLEKS                       R33 R33 K16 ["Event"]
+      296 GETTABLEKS                       R33 R33 K31 ["InputBegan"]
+      298 NEWCLOSURE                       R34 P15
+      299 CAPTURE                          VAL R21
+      300 CAPTURE                          VAL R18
+      301 SETTABLE                         R34 R32 R33
+      302 GETUPVAL                         R33 10
+      303 GETTABLEKS                       R33 R33 K16 ["Event"]
+      305 GETTABLEKS                       R33 R33 K17 ["InputChanged"]
+      307 NEWCLOSURE                       R34 P16
+      308 CAPTURE                          VAL R20
+      309 SETTABLE                         R34 R32 R33
+      310 GETUPVAL                         R33 10
+      311 GETTABLEKS                       R33 R33 K16 ["Event"]
+      313 GETTABLEKS                       R33 R33 K32 ["InputEnded"]
+      315 NEWCLOSURE                       R34 P17
+      316 CAPTURE                          VAL R19
+      317 SETTABLE                         R34 R32 R33
+      318 MOVE                             R33 R25
+      319 CALL                             R30 3 1
+      320 SETTABLEKS                       R30 R29 K18 ["CurveContainer"]
+      322 GETUPVAL                         R30 10
+      323 GETTABLEKS                       R30 R30 K7 ["createElement"]
+      325 GETUPVAL                         R31 12
+      326 DUPTABLE                         R32 K35 [{["Active"] = True, ["LayoutOrder"] = 1, ["Position"], ["Size"], ["BackgroundTransparency"] = 1}]
+      327 GETIMPORT                        R33 K22 [UDim2.fromOffset]
+      329 GETUPVAL                         R34 13
+      330 GETTABLEKS                       R34 R34 K23 ["X"]
       332 GETUPVAL                         R35 13
-      333 GETTABLEKS                       R35 R35 K21 ["X"]
-      335 LOADN                            R36 0
-      336 GETUPVAL                         R37 13
-      337 GETTABLEKS                       R37 R37 K22 ["Y"]
-      339 CALL                             R33 4 1
-      340 SETTABLEKS                       R33 R32 K23 ["Position"]
-      342 GETIMPORT                        R33 K11 [UDim2.new]
-      344 LOADN                            R34 1
-      345 LOADN                            R35 0
-      346 LOADN                            R36 1
-      347 LOADN                            R37 0
-      348 CALL                             R33 4 1
-      349 SETTABLEKS                       R33 R32 K13 ["Size"]
-      351 MOVE                             R33 R24
-      352 CALL                             R30 3 1
-      353 SETTABLEKS                       R30 R29 K19 ["GridLineContainer"]
-      355 CALL                             R26 3 -1
-      356 RETURN                           R26 -1
+      333 GETTABLEKS                       R35 R35 K24 ["Y"]
+      335 CALL                             R33 2 1
+      336 SETTABLEKS                       R33 R32 K25 ["Position"]
+      338 GETIMPORT                        R33 K37 [UDim2.fromScale]
+      340 LOADN                            R34 1
+      341 LOADN                            R35 1
+      342 CALL                             R33 2 1
+      343 SETTABLEKS                       R33 R32 K13 ["Size"]
+      345 MOVE                             R33 R24
+      346 CALL                             R30 3 1
+      347 SETTABLEKS                       R30 R29 K19 ["GridLineContainer"]
+      349 CALL                             R26 3 -1
+      350 RETURN                           R26 -1
 
 MAIN:
         0 PREPVARARGS                      0

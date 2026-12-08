@@ -35,71 +35,69 @@ PROTO_0:
        52 DUPTABLE                         R17 K23 [{["Style"] = "GroupLabel", ["TextWrapped"] = True, ["TextTruncate"], ["Size"], ["Text"]}]
        53 GETIMPORT                        R18 K26 [Enum.TextTruncate.AtEnd]
        55 SETTABLEKS                       R18 R17 K21 ["TextTruncate"]
-       57 GETIMPORT                        R18 K29 [UDim2.new]
+       57 GETIMPORT                        R18 K29 [UDim2.fromScale]
        59 LOADN                            R19 1
-       60 LOADN                            R20 0
-       61 LOADN                            R21 1
-       62 LOADN                            R22 0
-       63 CALL                             R18 4 1
-       64 SETTABLEKS                       R18 R17 K8 ["Size"]
-       66 SETTABLEKS                       R9 R17 K22 ["Text"]
-       68 CALL                             R15 2 1
-       69 SETTABLEKS                       R15 R14 K17 ["TextLabel"]
-       71 CALL                             R11 3 1
-       72 SETTABLE                         R11 R3 R10
-       73 FORGLOOP                         R4 2 [inext] ; [-60]
-       75 GETUPVAL                         R4 0
-       76 GETTABLEKS                       R4 R4 K7 ["createElement"]
-       78 GETUPVAL                         R5 1
-       79 DUPTABLE                         R6 K34 [{["Size"], ["LayoutOrder"], ["Layout"], ["Padding"], ["Spacing"] = -1}]
-       80 GETIMPORT                        R7 K29 [UDim2.new]
-       82 LOADN                            R8 1
-       83 LOADN                            R9 0
-       84 LOADN                            R10 0
-       85 GETUPVAL                         R11 2
-       86 GETTABLEKS                       R11 R11 K35 ["GroupRowHeight"]
-       88 CALL                             R7 4 1
-       89 SETTABLEKS                       R7 R6 K8 ["Size"]
-       91 GETTABLEKS                       R7 R1 K12 ["LayoutOrder"]
-       93 SETTABLEKS                       R7 R6 K12 ["LayoutOrder"]
-       95 GETIMPORT                        R7 K38 [Enum.FillDirection.Horizontal]
-       97 SETTABLEKS                       R7 R6 K30 ["Layout"]
-       99 GETTABLEKS                       R7 R2 K31 ["Padding"]
-      101 SETTABLEKS                       R7 R6 K31 ["Padding"]
-      103 DUPTABLE                         R7 K41 [{"GroupCountDisplay", "Headers"}]
-      104 GETUPVAL                         R8 0
-      105 GETTABLEKS                       R8 R8 K7 ["createElement"]
-      107 GETUPVAL                         R9 5
-      108 DUPTABLE                         R10 K44 [{["GroupCount"], ["LayoutOrder"] = 1}]
-      109 GETTABLEKS                       R12 R1 K5 ["Groups"]
-      111 LENGTH                           R11 R12
-      112 SETTABLEKS                       R11 R10 K42 ["GroupCount"]
-      114 CALL                             R8 2 1
-      115 SETTABLEKS                       R8 R7 K39 ["GroupCountDisplay"]
-      117 GETUPVAL                         R8 0
-      118 GETTABLEKS                       R8 R8 K7 ["createElement"]
-      120 GETUPVAL                         R9 6
-      121 DUPTABLE                         R10 K53 [{["Size"], ["AutomaticCanvasSize"], ["CanvasPosition"], ["ScrollingDirection"], ["Layout"], ["Padding"], ["LayoutOrder"] = 2, ["ScrollBarThickness"] = 0, ["ScrollingEnabled"] = False}]
-      122 GETTABLEKS                       R11 R2 K54 ["ScrollingFrameSize"]
-      124 SETTABLEKS                       R11 R10 K8 ["Size"]
-      126 GETIMPORT                        R11 K57 [Enum.AutomaticSize.XY]
-      128 SETTABLEKS                       R11 R10 K45 ["AutomaticCanvasSize"]
-      130 GETIMPORT                        R11 K59 [Vector2.new]
-      132 GETTABLEKS                       R12 R1 K60 ["ScrollPositionX"]
-      134 LOADN                            R13 0
-      135 CALL                             R11 2 1
-      136 SETTABLEKS                       R11 R10 K46 ["CanvasPosition"]
-      138 GETIMPORT                        R11 K62 [Enum.ScrollingDirection.X]
-      140 SETTABLEKS                       R11 R10 K47 ["ScrollingDirection"]
-      142 GETIMPORT                        R11 K38 [Enum.FillDirection.Horizontal]
-      144 SETTABLEKS                       R11 R10 K30 ["Layout"]
-      146 GETTABLEKS                       R11 R2 K63 ["ScrollingFramePadding"]
-      148 SETTABLEKS                       R11 R10 K31 ["Padding"]
-      150 MOVE                             R11 R3
-      151 CALL                             R8 3 1
-      152 SETTABLEKS                       R8 R7 K40 ["Headers"]
-      154 CALL                             R4 3 -1
-      155 RETURN                           R4 -1
+       60 LOADN                            R20 1
+       61 CALL                             R18 2 1
+       62 SETTABLEKS                       R18 R17 K8 ["Size"]
+       64 SETTABLEKS                       R9 R17 K22 ["Text"]
+       66 CALL                             R15 2 1
+       67 SETTABLEKS                       R15 R14 K17 ["TextLabel"]
+       69 CALL                             R11 3 1
+       70 SETTABLE                         R11 R3 R10
+       71 FORGLOOP                         R4 2 [inext] ; [-58]
+       73 GETUPVAL                         R4 0
+       74 GETTABLEKS                       R4 R4 K7 ["createElement"]
+       76 GETUPVAL                         R5 1
+       77 DUPTABLE                         R6 K34 [{["Size"], ["LayoutOrder"], ["Layout"], ["Padding"], ["Spacing"] = -1}]
+       78 GETIMPORT                        R7 K36 [UDim2.new]
+       80 LOADN                            R8 1
+       81 LOADN                            R9 0
+       82 LOADN                            R10 0
+       83 GETUPVAL                         R11 2
+       84 GETTABLEKS                       R11 R11 K37 ["GroupRowHeight"]
+       86 CALL                             R7 4 1
+       87 SETTABLEKS                       R7 R6 K8 ["Size"]
+       89 GETTABLEKS                       R7 R1 K12 ["LayoutOrder"]
+       91 SETTABLEKS                       R7 R6 K12 ["LayoutOrder"]
+       93 GETIMPORT                        R7 K40 [Enum.FillDirection.Horizontal]
+       95 SETTABLEKS                       R7 R6 K30 ["Layout"]
+       97 GETTABLEKS                       R7 R2 K31 ["Padding"]
+       99 SETTABLEKS                       R7 R6 K31 ["Padding"]
+      101 DUPTABLE                         R7 K43 [{"GroupCountDisplay", "Headers"}]
+      102 GETUPVAL                         R8 0
+      103 GETTABLEKS                       R8 R8 K7 ["createElement"]
+      105 GETUPVAL                         R9 5
+      106 DUPTABLE                         R10 K46 [{["GroupCount"], ["LayoutOrder"] = 1}]
+      107 GETTABLEKS                       R12 R1 K5 ["Groups"]
+      109 LENGTH                           R11 R12
+      110 SETTABLEKS                       R11 R10 K44 ["GroupCount"]
+      112 CALL                             R8 2 1
+      113 SETTABLEKS                       R8 R7 K41 ["GroupCountDisplay"]
+      115 GETUPVAL                         R8 0
+      116 GETTABLEKS                       R8 R8 K7 ["createElement"]
+      118 GETUPVAL                         R9 6
+      119 DUPTABLE                         R10 K55 [{["Size"], ["AutomaticCanvasSize"], ["CanvasPosition"], ["ScrollingDirection"], ["Layout"], ["Padding"], ["LayoutOrder"] = 2, ["ScrollBarThickness"] = 0, ["ScrollingEnabled"] = False}]
+      120 GETTABLEKS                       R11 R2 K56 ["ScrollingFrameSize"]
+      122 SETTABLEKS                       R11 R10 K8 ["Size"]
+      124 GETIMPORT                        R11 K59 [Enum.AutomaticSize.XY]
+      126 SETTABLEKS                       R11 R10 K47 ["AutomaticCanvasSize"]
+      128 GETIMPORT                        R11 K61 [Vector2.new]
+      130 GETTABLEKS                       R12 R1 K62 ["ScrollPositionX"]
+      132 LOADN                            R13 0
+      133 CALL                             R11 2 1
+      134 SETTABLEKS                       R11 R10 K48 ["CanvasPosition"]
+      136 GETIMPORT                        R11 K64 [Enum.ScrollingDirection.X]
+      138 SETTABLEKS                       R11 R10 K49 ["ScrollingDirection"]
+      140 GETIMPORT                        R11 K40 [Enum.FillDirection.Horizontal]
+      142 SETTABLEKS                       R11 R10 K30 ["Layout"]
+      144 GETTABLEKS                       R11 R2 K65 ["ScrollingFramePadding"]
+      146 SETTABLEKS                       R11 R10 K31 ["Padding"]
+      148 MOVE                             R11 R3
+      149 CALL                             R8 3 1
+      150 SETTABLEKS                       R8 R7 K42 ["Headers"]
+      152 CALL                             R4 3 -1
+      153 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

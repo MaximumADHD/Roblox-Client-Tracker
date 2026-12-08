@@ -35,103 +35,99 @@ PROTO_1:
        37 GETTABLEKS                       R8 R8 K1 ["createElement"]
        39 LOADK                            R9 K2 ["Frame"]
        40 NEWTABLE                         R10 4 0
-       42 GETIMPORT                        R11 K16 [UDim2.new]
+       42 GETIMPORT                        R11 K16 [UDim2.fromScale]
        44 LOADN                            R12 1
-       45 LOADN                            R13 0
-       46 LOADN                            R14 1
-       47 LOADN                            R15 0
-       48 CALL                             R11 4 1
-       49 SETTABLEKS                       R11 R10 K5 ["Size"]
-       51 LOADK                            R11 K17 [0.4]
-       52 SETTABLEKS                       R11 R10 K18 ["BackgroundTransparency"]
-       54 LOADN                            R11 100
-       55 SETTABLEKS                       R11 R10 K8 ["ZIndex"]
-       57 GETUPVAL                         R11 2
-       58 GETTABLEKS                       R11 R11 K9 ["Tag"]
-       60 LOADK                            R12 K19 ["StartPage-PageBackground StartPage-NoBorder"]
-       61 SETTABLE                         R12 R10 R11
-       62 DUPTABLE                         R11 K21 [{"UIGradient"}]
-       63 GETUPVAL                         R12 2
-       64 GETTABLEKS                       R12 R12 K1 ["createElement"]
-       66 LOADK                            R13 K20 ["UIGradient"]
-       67 DUPTABLE                         R14 K23 [{"Transparency"}]
-       68 GETIMPORT                        R15 K25 [NumberSequence.new]
-       70 NEWTABLE                         R16 0 2
-       72 GETIMPORT                        R17 K27 [NumberSequenceKeypoint.new]
-       74 LOADN                            R18 0
-       75 LOADN                            R19 1
-       76 CALL                             R17 2 1
-       77 GETIMPORT                        R18 K27 [NumberSequenceKeypoint.new]
-       79 LOADN                            R19 1
-       80 LOADN                            R20 0
-       81 CALL                             R18 2 -1
-       82 SETLIST                          R16 R17 -1 [1]
-       84 CALL                             R15 1 1
-       85 SETTABLEKS                       R15 R14 K22 ["Transparency"]
-       87 CALL                             R12 2 1
-       88 SETTABLEKS                       R12 R11 K20 ["UIGradient"]
-       90 CALL                             R8 3 1
-       91 SETTABLEKS                       R8 R7 K11 ["UIGradientFrame"]
-       93 GETUPVAL                         R8 2
-       94 GETTABLEKS                       R8 R8 K1 ["createElement"]
-       96 LOADK                            R9 K28 ["ImageButton"]
-       97 NEWTABLE                         R10 8 0
-       99 GETIMPORT                        R11 K16 [UDim2.new]
-      101 LOADN                            R12 0
-      102 LOADN                            R13 36
-      103 LOADN                            R14 0
-      104 LOADN                            R15 36
-      105 CALL                             R11 4 1
-      106 SETTABLEKS                       R11 R10 K5 ["Size"]
-      108 GETIMPORT                        R11 K16 [UDim2.new]
-      110 LOADK                            R12 K29 [0.5]
-      111 LOADN                            R13 -18
-      112 LOADK                            R14 K29 [0.5]
-      113 LOADN                            R15 -18
-      114 CALL                             R11 4 1
-      115 SETTABLEKS                       R11 R10 K6 ["Position"]
-      117 GETUPVAL                         R11 2
-      118 GETTABLEKS                       R11 R11 K30 ["Event"]
-      120 GETTABLEKS                       R11 R11 K31 ["Activated"]
-      122 NEWCLOSURE                       R12 P0
-      123 CAPTURE                          VAL R0
-      124 SETTABLE                         R12 R10 R11
-      125 GETUPVAL                         R11 2
-      126 GETTABLEKS                       R11 R11 K30 ["Event"]
-      128 GETTABLEKS                       R11 R11 K32 ["MouseEnter"]
-      130 SETTABLE                         R1 R10 R11
-      131 GETUPVAL                         R11 2
-      132 GETTABLEKS                       R11 R11 K30 ["Event"]
-      134 GETTABLEKS                       R11 R11 K33 ["MouseLeave"]
-      136 SETTABLE                         R2 R10 R11
-      137 LOADN                            R11 101
-      138 SETTABLEKS                       R11 R10 K8 ["ZIndex"]
-      140 GETUPVAL                         R11 2
-      141 GETTABLEKS                       R11 R11 K9 ["Tag"]
-      143 LOADK                            R12 K34 ["X-Middle X-Center StartPage-Circular StartPage-Contrast"]
-      144 SETTABLE                         R12 R10 R11
-      145 GETUPVAL                         R11 2
-      146 GETTABLEKS                       R11 R11 K1 ["createElement"]
-      148 GETUPVAL                         R12 3
-      149 DUPTABLE                         R13 K39 [{"name", "variant", "size", "style"}]
-      150 GETUPVAL                         R14 4
-      151 GETTABLEKS                       R14 R14 K40 ["ChevronSmallRight"]
-      153 SETTABLEKS                       R14 R13 K35 ["name"]
-      155 GETUPVAL                         R14 5
-      156 GETTABLEKS                       R14 R14 K41 ["Filled"]
-      158 SETTABLEKS                       R14 R13 K36 ["variant"]
-      160 GETUPVAL                         R14 6
-      161 GETTABLEKS                       R14 R14 K42 ["Medium"]
-      163 SETTABLEKS                       R14 R13 K37 ["size"]
-      165 GETTABLEKS                       R14 R3 K43 ["Color"]
-      167 GETTABLEKS                       R14 R14 K44 ["Content"]
-      169 GETTABLEKS                       R14 R14 K45 ["Emphasis"]
-      171 SETTABLEKS                       R14 R13 K38 ["style"]
-      173 CALL                             R11 2 -1
-      174 CALL                             R8 -1 1
-      175 SETTABLEKS                       R8 R7 K12 ["Chevron"]
-      177 CALL                             R4 3 -1
-      178 RETURN                           R4 -1
+       45 LOADN                            R13 1
+       46 CALL                             R11 2 1
+       47 SETTABLEKS                       R11 R10 K5 ["Size"]
+       49 LOADK                            R11 K17 [0.4]
+       50 SETTABLEKS                       R11 R10 K18 ["BackgroundTransparency"]
+       52 LOADN                            R11 100
+       53 SETTABLEKS                       R11 R10 K8 ["ZIndex"]
+       55 GETUPVAL                         R11 2
+       56 GETTABLEKS                       R11 R11 K9 ["Tag"]
+       58 LOADK                            R12 K19 ["StartPage-PageBackground StartPage-NoBorder"]
+       59 SETTABLE                         R12 R10 R11
+       60 DUPTABLE                         R11 K21 [{"UIGradient"}]
+       61 GETUPVAL                         R12 2
+       62 GETTABLEKS                       R12 R12 K1 ["createElement"]
+       64 LOADK                            R13 K20 ["UIGradient"]
+       65 DUPTABLE                         R14 K23 [{"Transparency"}]
+       66 GETIMPORT                        R15 K26 [NumberSequence.new]
+       68 NEWTABLE                         R16 0 2
+       70 GETIMPORT                        R17 K28 [NumberSequenceKeypoint.new]
+       72 LOADN                            R18 0
+       73 LOADN                            R19 1
+       74 CALL                             R17 2 1
+       75 GETIMPORT                        R18 K28 [NumberSequenceKeypoint.new]
+       77 LOADN                            R19 1
+       78 LOADN                            R20 0
+       79 CALL                             R18 2 -1
+       80 SETLIST                          R16 R17 -1 [1]
+       82 CALL                             R15 1 1
+       83 SETTABLEKS                       R15 R14 K22 ["Transparency"]
+       85 CALL                             R12 2 1
+       86 SETTABLEKS                       R12 R11 K20 ["UIGradient"]
+       88 CALL                             R8 3 1
+       89 SETTABLEKS                       R8 R7 K11 ["UIGradientFrame"]
+       91 GETUPVAL                         R8 2
+       92 GETTABLEKS                       R8 R8 K1 ["createElement"]
+       94 LOADK                            R9 K29 ["ImageButton"]
+       95 NEWTABLE                         R10 8 0
+       97 GETIMPORT                        R11 K31 [UDim2.fromOffset]
+       99 LOADN                            R12 36
+      100 LOADN                            R13 36
+      101 CALL                             R11 2 1
+      102 SETTABLEKS                       R11 R10 K5 ["Size"]
+      104 GETIMPORT                        R11 K32 [UDim2.new]
+      106 LOADK                            R12 K33 [0.5]
+      107 LOADN                            R13 -18
+      108 LOADK                            R14 K33 [0.5]
+      109 LOADN                            R15 -18
+      110 CALL                             R11 4 1
+      111 SETTABLEKS                       R11 R10 K6 ["Position"]
+      113 GETUPVAL                         R11 2
+      114 GETTABLEKS                       R11 R11 K34 ["Event"]
+      116 GETTABLEKS                       R11 R11 K35 ["Activated"]
+      118 NEWCLOSURE                       R12 P0
+      119 CAPTURE                          VAL R0
+      120 SETTABLE                         R12 R10 R11
+      121 GETUPVAL                         R11 2
+      122 GETTABLEKS                       R11 R11 K34 ["Event"]
+      124 GETTABLEKS                       R11 R11 K36 ["MouseEnter"]
+      126 SETTABLE                         R1 R10 R11
+      127 GETUPVAL                         R11 2
+      128 GETTABLEKS                       R11 R11 K34 ["Event"]
+      130 GETTABLEKS                       R11 R11 K37 ["MouseLeave"]
+      132 SETTABLE                         R2 R10 R11
+      133 LOADN                            R11 101
+      134 SETTABLEKS                       R11 R10 K8 ["ZIndex"]
+      136 GETUPVAL                         R11 2
+      137 GETTABLEKS                       R11 R11 K9 ["Tag"]
+      139 LOADK                            R12 K38 ["X-Middle X-Center StartPage-Circular StartPage-Contrast"]
+      140 SETTABLE                         R12 R10 R11
+      141 GETUPVAL                         R11 2
+      142 GETTABLEKS                       R11 R11 K1 ["createElement"]
+      144 GETUPVAL                         R12 3
+      145 DUPTABLE                         R13 K43 [{"name", "variant", "size", "style"}]
+      146 GETUPVAL                         R14 4
+      147 GETTABLEKS                       R14 R14 K44 ["ChevronSmallRight"]
+      149 SETTABLEKS                       R14 R13 K39 ["name"]
+      151 GETUPVAL                         R14 5
+      152 GETTABLEKS                       R14 R14 K45 ["Filled"]
+      154 SETTABLEKS                       R14 R13 K40 ["variant"]
+      156 GETUPVAL                         R14 6
+      157 GETTABLEKS                       R14 R14 K46 ["Medium"]
+      159 SETTABLEKS                       R14 R13 K41 ["size"]
+      161 GETTABLEKS                       R14 R3 K47 ["Color"]
+      163 GETTABLEKS                       R14 R14 K48 ["Content"]
+      165 GETTABLEKS                       R14 R14 K49 ["Emphasis"]
+      167 SETTABLEKS                       R14 R13 K42 ["style"]
+      169 CALL                             R11 2 -1
+      170 CALL                             R8 -1 1
+      171 SETTABLEKS                       R8 R7 K12 ["Chevron"]
+      173 CALL                             R4 3 -1
+      174 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

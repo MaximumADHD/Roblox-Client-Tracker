@@ -40,46 +40,39 @@ PROTO_2:
        32 SETTABLEKS                       R6 R5 K7 ["listenForVisibilityChanges"]
        34 GETUPVAL                         R6 6
        35 SETTABLEKS                       R6 R5 K8 ["instancePicker"]
-       37 GETUPVAL                         R7 0
-       38 GETTABLEKS                       R7 R7 K21 ["Flags"]
-       40 GETTABLEKS                       R7 R7 K22 ["getFFlagExplorerStreaming"]
-       42 CALL                             R7 0 1
-       43 JUMPIFNOT                        R7 ; [+3]
-       44 GETUPVAL                         R6 7
-       45 CALL                             R6 0 1
-       46 JUMP                             ; [+1]
-       47 LOADNIL                          R6
-       48 SETTABLEKS                       R6 R5 K9 ["streamingInterface"]
-       50 GETUPVAL                         R6 8
-       51 SETTABLEKS                       R6 R5 K10 ["isServiceVisible"]
-       53 GETUPVAL                         R7 9
-       54 CALL                             R7 0 1
-       55 JUMPIFNOT                        R7 ; [+2]
-       56 GETUPVAL                         R6 10
-       57 JUMP                             ; [+1]
-       58 LOADNIL                          R6
-       59 SETTABLEKS                       R6 R5 K11 ["clickScript"]
-       61 GETUPVAL                         R6 11
-       62 SETTABLEKS                       R6 R5 K12 ["DEPRECATED_openScript"]
-       64 GETUPVAL                         R6 12
-       65 SETTABLEKS                       R6 R5 K13 ["instanceOpener"]
-       67 DUPTABLE                         R6 K26 [{"createLiveSyncStatusWatcher", "createInstanceFileSyncStatusWatcher", "createCollaboratorSelectionWatcher"}]
-       68 GETUPVAL                         R7 13
-       69 SETTABLEKS                       R7 R6 K23 ["createLiveSyncStatusWatcher"]
-       71 GETUPVAL                         R7 14
-       72 SETTABLEKS                       R7 R6 K24 ["createInstanceFileSyncStatusWatcher"]
-       74 GETUPVAL                         R7 15
-       75 SETTABLEKS                       R7 R6 K25 ["createCollaboratorSelectionWatcher"]
-       77 SETTABLEKS                       R6 R5 K14 ["fieldsConfig"]
-       79 GETUPVAL                         R6 2
-       80 GETTABLEKS                       R6 R6 K27 ["HostDataModelType"]
-       82 GETTABLEKS                       R6 R6 K28 ["Name"]
-       84 SETTABLEKS                       R6 R5 K15 ["DEBUG_dataModelType"]
-       86 GETIMPORT                        R6 K31 [os.clock]
-       88 CALL                             R6 0 1
-       89 SETTABLEKS                       R6 R5 K16 ["DEBUG_startTime"]
-       91 CALL                             R1 4 -1
-       92 RETURN                           R1 -1
+       37 GETUPVAL                         R6 7
+       38 CALL                             R6 0 1
+       39 SETTABLEKS                       R6 R5 K9 ["streamingInterface"]
+       41 GETUPVAL                         R6 8
+       42 SETTABLEKS                       R6 R5 K10 ["isServiceVisible"]
+       44 GETUPVAL                         R7 9
+       45 CALL                             R7 0 1
+       46 JUMPIFNOT                        R7 ; [+2]
+       47 GETUPVAL                         R6 10
+       48 JUMP                             ; [+1]
+       49 LOADNIL                          R6
+       50 SETTABLEKS                       R6 R5 K11 ["clickScript"]
+       52 GETUPVAL                         R6 11
+       53 SETTABLEKS                       R6 R5 K12 ["DEPRECATED_openScript"]
+       55 GETUPVAL                         R6 12
+       56 SETTABLEKS                       R6 R5 K13 ["instanceOpener"]
+       58 DUPTABLE                         R6 K24 [{"createLiveSyncStatusWatcher", "createInstanceFileSyncStatusWatcher", "createCollaboratorSelectionWatcher"}]
+       59 GETUPVAL                         R7 13
+       60 SETTABLEKS                       R7 R6 K21 ["createLiveSyncStatusWatcher"]
+       62 GETUPVAL                         R7 14
+       63 SETTABLEKS                       R7 R6 K22 ["createInstanceFileSyncStatusWatcher"]
+       65 GETUPVAL                         R7 15
+       66 SETTABLEKS                       R7 R6 K23 ["createCollaboratorSelectionWatcher"]
+       68 SETTABLEKS                       R6 R5 K14 ["fieldsConfig"]
+       70 GETUPVAL                         R6 2
+       71 GETTABLEKS                       R6 R6 K25 ["HostDataModelType"]
+       73 GETTABLEKS                       R6 R6 K26 ["Name"]
+       75 SETTABLEKS                       R6 R5 K15 ["DEBUG_dataModelType"]
+       77 GETIMPORT                        R6 K29 [os.clock]
+       79 CALL                             R6 0 1
+       80 SETTABLEKS                       R6 R5 K16 ["DEBUG_startTime"]
+       82 CALL                             R1 4 -1
+       83 RETURN                           R1 -1
 
 PROTO_3:
         0 GETUPVAL                         R0 0

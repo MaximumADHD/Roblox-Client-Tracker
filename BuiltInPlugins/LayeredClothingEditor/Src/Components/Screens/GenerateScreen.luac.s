@@ -207,77 +207,73 @@ PROTO_6:
        36 GETTABLEKS                       R11 R11 K13 ["createElement"]
        38 GETUPVAL                         R12 2
        39 DUPTABLE                         R13 K20 [{["Size"], ["Layout"], ["HorizontalAlignment"], ["VerticalAlignment"], ["Spacing"] = 10}]
-       40 GETIMPORT                        R14 K22 [UDim2.new]
+       40 GETIMPORT                        R14 K23 [UDim2.fromScale]
        42 LOADN                            R15 1
-       43 LOADN                            R16 0
-       44 LOADN                            R17 1
-       45 LOADN                            R18 0
-       46 CALL                             R14 4 1
-       47 SETTABLEKS                       R14 R13 K14 ["Size"]
-       49 GETIMPORT                        R14 K26 [Enum.FillDirection.Horizontal]
-       51 SETTABLEKS                       R14 R13 K15 ["Layout"]
-       53 GETIMPORT                        R14 K28 [Enum.HorizontalAlignment.Center]
-       55 SETTABLEKS                       R14 R13 K16 ["HorizontalAlignment"]
-       57 GETIMPORT                        R14 K29 [Enum.VerticalAlignment.Center]
-       59 SETTABLEKS                       R14 R13 K17 ["VerticalAlignment"]
-       61 DUPTABLE                         R14 K32 [{"BackButton", "GenerateDropdownButton"}]
-       62 GETUPVAL                         R15 1
-       63 GETTABLEKS                       R15 R15 K13 ["createElement"]
-       65 GETUPVAL                         R16 3
-       66 DUPTABLE                         R17 K38 [{["Text"], ["Style"] = "Round", ["Size"], ["OnClick"], ["LayoutOrder"]}]
-       67 LOADK                            R20 K39 ["Flow"]
-       68 LOADK                            R21 K40 ["Back"]
-       69 NAMECALL                         R18 R7 K10 ["getText"]
-       71 CALL                             R18 3 1
-       72 SETTABLEKS                       R18 R17 K33 ["Text"]
-       74 GETIMPORT                        R18 K22 [UDim2.new]
-       76 LOADN                            R19 0
-       77 GETTABLEKS                       R20 R8 K41 ["BackButtonWidth"]
-       79 LOADN                            R21 0
-       80 GETTABLEKS                       R22 R8 K42 ["GenerateDropdownButtonHeight"]
-       82 CALL                             R18 4 1
-       83 SETTABLEKS                       R18 R17 K14 ["Size"]
-       85 SETTABLEKS                       R6 R17 K36 ["OnClick"]
-       87 NAMECALL                         R18 R10 K43 ["getNextOrder"]
-       89 CALL                             R18 1 1
-       90 SETTABLEKS                       R18 R17 K37 ["LayoutOrder"]
-       92 CALL                             R15 2 1
-       93 SETTABLEKS                       R15 R14 K30 ["BackButton"]
-       95 GETUPVAL                         R15 1
-       96 GETTABLEKS                       R15 R15 K13 ["createElement"]
-       98 GETUPVAL                         R16 4
-       99 DUPTABLE                         R17 K55 [{"AutomaticSize", "Height", "ButtonWidth", "ArrowWidth", "LayoutOrder", "TooltipText", "ButtonIcon", "IconSize", "ButtonText", "Items", "ItemHeight", "OnSelectItem", "OnClick"}]
-      100 GETIMPORT                        R18 K57 [Enum.AutomaticSize.XY]
-      102 SETTABLEKS                       R18 R17 K44 ["AutomaticSize"]
-      104 GETTABLEKS                       R18 R8 K42 ["GenerateDropdownButtonHeight"]
-      106 SETTABLEKS                       R18 R17 K45 ["Height"]
-      108 GETTABLEKS                       R18 R8 K58 ["GenerateDropdownButtonWidth"]
-      110 SETTABLEKS                       R18 R17 K46 ["ButtonWidth"]
-      112 GETTABLEKS                       R18 R8 K47 ["ArrowWidth"]
-      114 SETTABLEKS                       R18 R17 K47 ["ArrowWidth"]
-      116 NAMECALL                         R18 R10 K43 ["getNextOrder"]
-      118 CALL                             R18 1 1
-      119 SETTABLEKS                       R18 R17 K37 ["LayoutOrder"]
-      121 SETTABLEKS                       R9 R17 K48 ["TooltipText"]
-      123 JUMPIF                           R5 ; [+3]
-      124 GETTABLEKS                       R18 R8 K59 ["WarningIcon"]
-      126 JUMP                             ; [+1]
-      127 LOADNIL                          R18
-      128 SETTABLEKS                       R18 R17 K49 ["ButtonIcon"]
-      130 GETTABLEKS                       R18 R8 K50 ["IconSize"]
-      132 SETTABLEKS                       R18 R17 K50 ["IconSize"]
-      134 SETTABLEKS                       R4 R17 K51 ["ButtonText"]
-      136 SETTABLEKS                       R3 R17 K52 ["Items"]
-      138 GETTABLEKS                       R18 R8 K60 ["DropdownItemHeight"]
-      140 SETTABLEKS                       R18 R17 K53 ["ItemHeight"]
-      142 GETTABLEKS                       R18 R0 K61 ["onSelectGenerateDropdownItem"]
-      144 SETTABLEKS                       R18 R17 K54 ["OnSelectItem"]
-      146 GETTABLEKS                       R18 R0 K62 ["onGenerateClicked"]
-      148 SETTABLEKS                       R18 R17 K36 ["OnClick"]
-      150 CALL                             R15 2 1
-      151 SETTABLEKS                       R15 R14 K31 ["GenerateDropdownButton"]
-      153 CALL                             R11 3 -1
-      154 RETURN                           R11 -1
+       43 LOADN                            R16 1
+       44 CALL                             R14 2 1
+       45 SETTABLEKS                       R14 R13 K14 ["Size"]
+       47 GETIMPORT                        R14 K27 [Enum.FillDirection.Horizontal]
+       49 SETTABLEKS                       R14 R13 K15 ["Layout"]
+       51 GETIMPORT                        R14 K29 [Enum.HorizontalAlignment.Center]
+       53 SETTABLEKS                       R14 R13 K16 ["HorizontalAlignment"]
+       55 GETIMPORT                        R14 K30 [Enum.VerticalAlignment.Center]
+       57 SETTABLEKS                       R14 R13 K17 ["VerticalAlignment"]
+       59 DUPTABLE                         R14 K33 [{"BackButton", "GenerateDropdownButton"}]
+       60 GETUPVAL                         R15 1
+       61 GETTABLEKS                       R15 R15 K13 ["createElement"]
+       63 GETUPVAL                         R16 3
+       64 DUPTABLE                         R17 K39 [{["Text"], ["Style"] = "Round", ["Size"], ["OnClick"], ["LayoutOrder"]}]
+       65 LOADK                            R20 K40 ["Flow"]
+       66 LOADK                            R21 K41 ["Back"]
+       67 NAMECALL                         R18 R7 K10 ["getText"]
+       69 CALL                             R18 3 1
+       70 SETTABLEKS                       R18 R17 K34 ["Text"]
+       72 GETIMPORT                        R18 K43 [UDim2.fromOffset]
+       74 GETTABLEKS                       R19 R8 K44 ["BackButtonWidth"]
+       76 GETTABLEKS                       R20 R8 K45 ["GenerateDropdownButtonHeight"]
+       78 CALL                             R18 2 1
+       79 SETTABLEKS                       R18 R17 K14 ["Size"]
+       81 SETTABLEKS                       R6 R17 K37 ["OnClick"]
+       83 NAMECALL                         R18 R10 K46 ["getNextOrder"]
+       85 CALL                             R18 1 1
+       86 SETTABLEKS                       R18 R17 K38 ["LayoutOrder"]
+       88 CALL                             R15 2 1
+       89 SETTABLEKS                       R15 R14 K31 ["BackButton"]
+       91 GETUPVAL                         R15 1
+       92 GETTABLEKS                       R15 R15 K13 ["createElement"]
+       94 GETUPVAL                         R16 4
+       95 DUPTABLE                         R17 K58 [{"AutomaticSize", "Height", "ButtonWidth", "ArrowWidth", "LayoutOrder", "TooltipText", "ButtonIcon", "IconSize", "ButtonText", "Items", "ItemHeight", "OnSelectItem", "OnClick"}]
+       96 GETIMPORT                        R18 K60 [Enum.AutomaticSize.XY]
+       98 SETTABLEKS                       R18 R17 K47 ["AutomaticSize"]
+      100 GETTABLEKS                       R18 R8 K45 ["GenerateDropdownButtonHeight"]
+      102 SETTABLEKS                       R18 R17 K48 ["Height"]
+      104 GETTABLEKS                       R18 R8 K61 ["GenerateDropdownButtonWidth"]
+      106 SETTABLEKS                       R18 R17 K49 ["ButtonWidth"]
+      108 GETTABLEKS                       R18 R8 K50 ["ArrowWidth"]
+      110 SETTABLEKS                       R18 R17 K50 ["ArrowWidth"]
+      112 NAMECALL                         R18 R10 K46 ["getNextOrder"]
+      114 CALL                             R18 1 1
+      115 SETTABLEKS                       R18 R17 K38 ["LayoutOrder"]
+      117 SETTABLEKS                       R9 R17 K51 ["TooltipText"]
+      119 JUMPIF                           R5 ; [+3]
+      120 GETTABLEKS                       R18 R8 K62 ["WarningIcon"]
+      122 JUMP                             ; [+1]
+      123 LOADNIL                          R18
+      124 SETTABLEKS                       R18 R17 K52 ["ButtonIcon"]
+      126 GETTABLEKS                       R18 R8 K53 ["IconSize"]
+      128 SETTABLEKS                       R18 R17 K53 ["IconSize"]
+      130 SETTABLEKS                       R4 R17 K54 ["ButtonText"]
+      132 SETTABLEKS                       R3 R17 K55 ["Items"]
+      134 GETTABLEKS                       R18 R8 K63 ["DropdownItemHeight"]
+      136 SETTABLEKS                       R18 R17 K56 ["ItemHeight"]
+      138 GETTABLEKS                       R18 R0 K64 ["onSelectGenerateDropdownItem"]
+      140 SETTABLEKS                       R18 R17 K57 ["OnSelectItem"]
+      142 GETTABLEKS                       R18 R0 K65 ["onGenerateClicked"]
+      144 SETTABLEKS                       R18 R17 K37 ["OnClick"]
+      146 CALL                             R15 2 1
+      147 SETTABLEKS                       R15 R14 K32 ["GenerateDropdownButton"]
+      149 CALL                             R11 3 -1
+      150 RETURN                           R11 -1
 
 PROTO_7:
         0 RETURN                           R0 0

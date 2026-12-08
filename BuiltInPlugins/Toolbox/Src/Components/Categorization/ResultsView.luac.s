@@ -33,10 +33,10 @@ PROTO_1:
 
 PROTO_2:
         0 GETTABLEKS                       R1 R0 K0 ["loading"]
-        2 JUMPIFNOT                        R1 ; [+57]
+        2 JUMPIFNOT                        R1 ; [+55]
         3 GETTABLEKS                       R2 R0 K1 ["assetIds"]
         5 LENGTH                           R1 R2
-        6 JUMPIFNOTEQKN                    R1 K2 [0] ; [+53]
+        6 JUMPIFNOTEQKN                    R1 K2 [0] ; [+51]
         8 GETUPVAL                         R1 0
         9 GETTABLEKS                       R1 R1 K3 ["createElement"]
        11 LOADK                            R2 K4 ["Frame"]
@@ -63,98 +63,96 @@ PROTO_2:
        42 LOADK                            R10 K18 [0.5]
        43 CALL                             R8 2 1
        44 SETTABLEKS                       R8 R7 K13 ["AnchorPoint"]
-       46 GETIMPORT                        R8 K20 [UDim2.new]
+       46 GETIMPORT                        R8 K21 [UDim2.fromScale]
        48 LOADK                            R9 K18 [0.5]
-       49 LOADN                            R10 0
-       50 LOADK                            R11 K18 [0.5]
-       51 LOADN                            R12 0
-       52 CALL                             R8 4 1
-       53 SETTABLEKS                       R8 R7 K7 ["Position"]
-       55 CALL                             R5 2 1
-       56 SETTABLEKS                       R5 R4 K11 ["LoadingIndicator"]
-       58 CALL                             R1 3 -1
-       59 RETURN                           R1 -1
-       60 GETUPVAL                         R1 4
-       61 GETTABLEKS                       R1 R1 K21 ["categoryIsAudio"]
-       63 GETUPVAL                         R2 2
-       64 GETTABLEKS                       R2 R2 K22 ["CategoryName"]
-       66 CALL                             R1 1 1
-       67 JUMPIFNOT                        R1 ; [+48]
-       68 GETUPVAL                         R1 0
-       69 GETTABLEKS                       R1 R1 K3 ["createElement"]
-       71 GETUPVAL                         R2 5
-       72 DUPTABLE                         R3 K28 [{"ResultsState", "PageSize", "RenderTopContent", "SwimlaneName", "AssetLogicWrapperProps"}]
-       73 SETTABLEKS                       R0 R3 K23 ["ResultsState"]
-       75 GETUPVAL                         R4 6
-       76 SETTABLEKS                       R4 R3 K24 ["PageSize"]
-       78 GETUPVAL                         R4 7
-       79 SETTABLEKS                       R4 R3 K25 ["RenderTopContent"]
-       81 GETUPVAL                         R4 2
-       82 GETTABLEKS                       R4 R4 K26 ["SwimlaneName"]
-       84 SETTABLEKS                       R4 R3 K26 ["SwimlaneName"]
-       86 DUPTABLE                         R4 K34 [{"CanInsertAsset", "LogAssetImpression", "OnAssetPreviewButtonClicked", "TryInsert", "TryOpenAssetConfig"}]
-       87 GETUPVAL                         R5 2
-       88 GETTABLEKS                       R5 R5 K29 ["CanInsertAsset"]
-       90 SETTABLEKS                       R5 R4 K29 ["CanInsertAsset"]
-       92 GETUPVAL                         R5 2
-       93 GETTABLEKS                       R5 R5 K30 ["LogAssetImpression"]
-       95 SETTABLEKS                       R5 R4 K30 ["LogAssetImpression"]
-       97 GETUPVAL                         R5 2
-       98 GETTABLEKS                       R5 R5 K31 ["OnAssetPreviewButtonClicked"]
-      100 SETTABLEKS                       R5 R4 K31 ["OnAssetPreviewButtonClicked"]
-      102 GETUPVAL                         R5 2
-      103 GETTABLEKS                       R5 R5 K32 ["TryInsert"]
-      105 SETTABLEKS                       R5 R4 K32 ["TryInsert"]
-      107 GETUPVAL                         R5 2
-      108 GETTABLEKS                       R5 R5 K33 ["TryOpenAssetConfig"]
-      110 SETTABLEKS                       R5 R4 K33 ["TryOpenAssetConfig"]
-      112 SETTABLEKS                       R4 R3 K27 ["AssetLogicWrapperProps"]
-      114 CALL                             R1 2 -1
-      115 RETURN                           R1 -1
-      116 GETUPVAL                         R1 8
-      117 DUPTABLE                         R2 K39 [{"AssetIds", "AssetMap", "LayoutOrder", "Position", "RenderTopContent", "RequestNextPage", "Size", "CanInsertAsset", "LogAssetImpression", "OnAssetPreviewButtonClicked", "OnSearchByCreator", "TryInsert", "TryOpenAssetConfig"}]
-      118 GETTABLEKS                       R3 R0 K1 ["assetIds"]
-      120 SETTABLEKS                       R3 R2 K35 ["AssetIds"]
-      122 GETTABLEKS                       R3 R0 K40 ["assetMap"]
-      124 SETTABLEKS                       R3 R2 K36 ["AssetMap"]
-      126 GETUPVAL                         R3 2
-      127 GETTABLEKS                       R3 R3 K6 ["LayoutOrder"]
-      129 SETTABLEKS                       R3 R2 K6 ["LayoutOrder"]
-      131 GETUPVAL                         R3 2
-      132 GETTABLEKS                       R3 R3 K7 ["Position"]
-      134 SETTABLEKS                       R3 R2 K7 ["Position"]
-      136 GETUPVAL                         R3 7
-      137 SETTABLEKS                       R3 R2 K25 ["RenderTopContent"]
-      139 GETTABLEKS                       R3 R0 K41 ["fetchNextPage"]
-      141 SETTABLEKS                       R3 R2 K37 ["RequestNextPage"]
-      143 GETUPVAL                         R3 2
-      144 GETTABLEKS                       R3 R3 K8 ["Size"]
-      146 SETTABLEKS                       R3 R2 K8 ["Size"]
-      148 GETUPVAL                         R3 2
-      149 GETTABLEKS                       R3 R3 K29 ["CanInsertAsset"]
-      151 SETTABLEKS                       R3 R2 K29 ["CanInsertAsset"]
-      153 GETUPVAL                         R3 2
-      154 GETTABLEKS                       R3 R3 K30 ["LogAssetImpression"]
-      156 SETTABLEKS                       R3 R2 K30 ["LogAssetImpression"]
-      158 GETUPVAL                         R3 2
-      159 GETTABLEKS                       R3 R3 K31 ["OnAssetPreviewButtonClicked"]
-      161 SETTABLEKS                       R3 R2 K31 ["OnAssetPreviewButtonClicked"]
-      163 GETUPVAL                         R4 9
-      164 CALL                             R4 0 1
-      165 JUMPIFNOT                        R4 ; [+4]
-      166 GETUPVAL                         R3 2
-      167 GETTABLEKS                       R3 R3 K38 ["OnSearchByCreator"]
-      169 JUMP                             ; [+1]
-      170 LOADNIL                          R3
-      171 SETTABLEKS                       R3 R2 K38 ["OnSearchByCreator"]
-      173 GETUPVAL                         R3 2
-      174 GETTABLEKS                       R3 R3 K32 ["TryInsert"]
-      176 SETTABLEKS                       R3 R2 K32 ["TryInsert"]
-      178 GETUPVAL                         R3 2
-      179 GETTABLEKS                       R3 R3 K33 ["TryOpenAssetConfig"]
-      181 SETTABLEKS                       R3 R2 K33 ["TryOpenAssetConfig"]
-      183 CALL                             R1 1 -1
-      184 RETURN                           R1 -1
+       49 LOADK                            R10 K18 [0.5]
+       50 CALL                             R8 2 1
+       51 SETTABLEKS                       R8 R7 K7 ["Position"]
+       53 CALL                             R5 2 1
+       54 SETTABLEKS                       R5 R4 K11 ["LoadingIndicator"]
+       56 CALL                             R1 3 -1
+       57 RETURN                           R1 -1
+       58 GETUPVAL                         R1 4
+       59 GETTABLEKS                       R1 R1 K22 ["categoryIsAudio"]
+       61 GETUPVAL                         R2 2
+       62 GETTABLEKS                       R2 R2 K23 ["CategoryName"]
+       64 CALL                             R1 1 1
+       65 JUMPIFNOT                        R1 ; [+48]
+       66 GETUPVAL                         R1 0
+       67 GETTABLEKS                       R1 R1 K3 ["createElement"]
+       69 GETUPVAL                         R2 5
+       70 DUPTABLE                         R3 K29 [{"ResultsState", "PageSize", "RenderTopContent", "SwimlaneName", "AssetLogicWrapperProps"}]
+       71 SETTABLEKS                       R0 R3 K24 ["ResultsState"]
+       73 GETUPVAL                         R4 6
+       74 SETTABLEKS                       R4 R3 K25 ["PageSize"]
+       76 GETUPVAL                         R4 7
+       77 SETTABLEKS                       R4 R3 K26 ["RenderTopContent"]
+       79 GETUPVAL                         R4 2
+       80 GETTABLEKS                       R4 R4 K27 ["SwimlaneName"]
+       82 SETTABLEKS                       R4 R3 K27 ["SwimlaneName"]
+       84 DUPTABLE                         R4 K35 [{"CanInsertAsset", "LogAssetImpression", "OnAssetPreviewButtonClicked", "TryInsert", "TryOpenAssetConfig"}]
+       85 GETUPVAL                         R5 2
+       86 GETTABLEKS                       R5 R5 K30 ["CanInsertAsset"]
+       88 SETTABLEKS                       R5 R4 K30 ["CanInsertAsset"]
+       90 GETUPVAL                         R5 2
+       91 GETTABLEKS                       R5 R5 K31 ["LogAssetImpression"]
+       93 SETTABLEKS                       R5 R4 K31 ["LogAssetImpression"]
+       95 GETUPVAL                         R5 2
+       96 GETTABLEKS                       R5 R5 K32 ["OnAssetPreviewButtonClicked"]
+       98 SETTABLEKS                       R5 R4 K32 ["OnAssetPreviewButtonClicked"]
+      100 GETUPVAL                         R5 2
+      101 GETTABLEKS                       R5 R5 K33 ["TryInsert"]
+      103 SETTABLEKS                       R5 R4 K33 ["TryInsert"]
+      105 GETUPVAL                         R5 2
+      106 GETTABLEKS                       R5 R5 K34 ["TryOpenAssetConfig"]
+      108 SETTABLEKS                       R5 R4 K34 ["TryOpenAssetConfig"]
+      110 SETTABLEKS                       R4 R3 K28 ["AssetLogicWrapperProps"]
+      112 CALL                             R1 2 -1
+      113 RETURN                           R1 -1
+      114 GETUPVAL                         R1 8
+      115 DUPTABLE                         R2 K40 [{"AssetIds", "AssetMap", "LayoutOrder", "Position", "RenderTopContent", "RequestNextPage", "Size", "CanInsertAsset", "LogAssetImpression", "OnAssetPreviewButtonClicked", "OnSearchByCreator", "TryInsert", "TryOpenAssetConfig"}]
+      116 GETTABLEKS                       R3 R0 K1 ["assetIds"]
+      118 SETTABLEKS                       R3 R2 K36 ["AssetIds"]
+      120 GETTABLEKS                       R3 R0 K41 ["assetMap"]
+      122 SETTABLEKS                       R3 R2 K37 ["AssetMap"]
+      124 GETUPVAL                         R3 2
+      125 GETTABLEKS                       R3 R3 K6 ["LayoutOrder"]
+      127 SETTABLEKS                       R3 R2 K6 ["LayoutOrder"]
+      129 GETUPVAL                         R3 2
+      130 GETTABLEKS                       R3 R3 K7 ["Position"]
+      132 SETTABLEKS                       R3 R2 K7 ["Position"]
+      134 GETUPVAL                         R3 7
+      135 SETTABLEKS                       R3 R2 K26 ["RenderTopContent"]
+      137 GETTABLEKS                       R3 R0 K42 ["fetchNextPage"]
+      139 SETTABLEKS                       R3 R2 K38 ["RequestNextPage"]
+      141 GETUPVAL                         R3 2
+      142 GETTABLEKS                       R3 R3 K8 ["Size"]
+      144 SETTABLEKS                       R3 R2 K8 ["Size"]
+      146 GETUPVAL                         R3 2
+      147 GETTABLEKS                       R3 R3 K30 ["CanInsertAsset"]
+      149 SETTABLEKS                       R3 R2 K30 ["CanInsertAsset"]
+      151 GETUPVAL                         R3 2
+      152 GETTABLEKS                       R3 R3 K31 ["LogAssetImpression"]
+      154 SETTABLEKS                       R3 R2 K31 ["LogAssetImpression"]
+      156 GETUPVAL                         R3 2
+      157 GETTABLEKS                       R3 R3 K32 ["OnAssetPreviewButtonClicked"]
+      159 SETTABLEKS                       R3 R2 K32 ["OnAssetPreviewButtonClicked"]
+      161 GETUPVAL                         R4 9
+      162 CALL                             R4 0 1
+      163 JUMPIFNOT                        R4 ; [+4]
+      164 GETUPVAL                         R3 2
+      165 GETTABLEKS                       R3 R3 K39 ["OnSearchByCreator"]
+      167 JUMP                             ; [+1]
+      168 LOADNIL                          R3
+      169 SETTABLEKS                       R3 R2 K39 ["OnSearchByCreator"]
+      171 GETUPVAL                         R3 2
+      172 GETTABLEKS                       R3 R3 K33 ["TryInsert"]
+      174 SETTABLEKS                       R3 R2 K33 ["TryInsert"]
+      176 GETUPVAL                         R3 2
+      177 GETTABLEKS                       R3 R3 K34 ["TryOpenAssetConfig"]
+      179 SETTABLEKS                       R3 R2 K34 ["TryOpenAssetConfig"]
+      181 CALL                             R1 1 -1
+      182 RETURN                           R1 -1
 
 PROTO_3:
         0 GETUPVAL                         R1 0
@@ -317,38 +315,36 @@ MAIN:
       148 GETTABLEKS                       R18 R1 K34 ["useCallback"]
       150 GETTABLEKS                       R19 R8 K35 ["TOOLBOX_ITEM_SEARCH_LIMIT"]
       152 DUPTABLE                         R20 K41 [{["Size"], ["Category"], ["SearchTerm"] = , ["SectionName"] = , ["SortName"]}]
-      153 GETIMPORT                        R21 K44 [UDim2.new]
+      153 GETIMPORT                        R21 K44 [UDim2.fromScale]
       155 LOADN                            R22 1
       156 LOADN                            R23 0
-      157 LOADN                            R24 0
-      158 LOADN                            R25 0
-      159 CALL                             R21 4 1
-      160 SETTABLEKS                       R21 R20 K36 ["Size"]
-      162 GETTABLEKS                       R21 R7 K45 ["FREE_MODELS"]
-      164 GETTABLEKS                       R21 R21 K46 ["name"]
-      166 SETTABLEKS                       R21 R20 K17 ["Category"]
-      168 GETTABLEKS                       R21 R13 K47 ["getDefaultSortNameForCategory"]
-      170 GETTABLEKS                       R22 R7 K45 ["FREE_MODELS"]
-      172 GETTABLEKS                       R22 R22 K46 ["name"]
-      174 CALL                             R21 1 1
-      175 SETTABLEKS                       R21 R20 K40 ["SortName"]
-      177 DUPCLOSURE                       R21 K48 [PROTO_0]
-      178 DUPCLOSURE                       R22 K49 [PROTO_3]
-      179 CAPTURE                          VAL R3
-      180 CAPTURE                          VAL R20
-      181 CAPTURE                          VAL R2
-      182 CAPTURE                          VAL R11
-      183 CAPTURE                          VAL R14
-      184 CAPTURE                          VAL R21
-      185 CAPTURE                          VAL R18
-      186 CAPTURE                          VAL R9
-      187 CAPTURE                          VAL R1
-      188 CAPTURE                          VAL R17
-      189 CAPTURE                          VAL R16
-      190 CAPTURE                          VAL R7
-      191 CAPTURE                          VAL R6
-      192 CAPTURE                          VAL R19
-      193 CAPTURE                          VAL R4
-      194 CAPTURE                          VAL R15
-      195 CAPTURE                          VAL R12
-      196 RETURN                           R22 1
+      157 CALL                             R21 2 1
+      158 SETTABLEKS                       R21 R20 K36 ["Size"]
+      160 GETTABLEKS                       R21 R7 K45 ["FREE_MODELS"]
+      162 GETTABLEKS                       R21 R21 K46 ["name"]
+      164 SETTABLEKS                       R21 R20 K17 ["Category"]
+      166 GETTABLEKS                       R21 R13 K47 ["getDefaultSortNameForCategory"]
+      168 GETTABLEKS                       R22 R7 K45 ["FREE_MODELS"]
+      170 GETTABLEKS                       R22 R22 K46 ["name"]
+      172 CALL                             R21 1 1
+      173 SETTABLEKS                       R21 R20 K40 ["SortName"]
+      175 DUPCLOSURE                       R21 K48 [PROTO_0]
+      176 DUPCLOSURE                       R22 K49 [PROTO_3]
+      177 CAPTURE                          VAL R3
+      178 CAPTURE                          VAL R20
+      179 CAPTURE                          VAL R2
+      180 CAPTURE                          VAL R11
+      181 CAPTURE                          VAL R14
+      182 CAPTURE                          VAL R21
+      183 CAPTURE                          VAL R18
+      184 CAPTURE                          VAL R9
+      185 CAPTURE                          VAL R1
+      186 CAPTURE                          VAL R17
+      187 CAPTURE                          VAL R16
+      188 CAPTURE                          VAL R7
+      189 CAPTURE                          VAL R6
+      190 CAPTURE                          VAL R19
+      191 CAPTURE                          VAL R4
+      192 CAPTURE                          VAL R15
+      193 CAPTURE                          VAL R12
+      194 RETURN                           R22 1

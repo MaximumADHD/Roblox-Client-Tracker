@@ -82,7 +82,7 @@ PROTO_5:
        10 LOADK                            R4 K4 [""]
        11 SETTABLEKS                       R4 R1 K2 ["Text"]
        13 GETUPVAL                         R4 2
-       14 JUMPIF                           R4 ; [+127]
+       14 JUMPIF                           R4 ; [+123]
        15 GETIMPORT                        R4 K7 [Instance.new]
        17 LOADK                            R5 K8 ["ScreenGui"]
        18 GETUPVAL                         R6 3
@@ -96,91 +96,87 @@ PROTO_5:
        28 CALL                             R4 1 1
        29 SETUPVAL                         R4 4
        30 GETUPVAL                         R4 4
-       31 GETIMPORT                        R5 K13 [UDim2.new]
-       33 LOADN                            R6 0
-       34 GETTABLEKS                       R7 R2 K14 ["X"]
-       36 LOADN                            R8 0
-       37 GETTABLEKS                       R9 R2 K15 ["Y"]
-       39 CALL                             R5 4 1
-       40 SETTABLEKS                       R5 R4 K16 ["Position"]
-       42 GETUPVAL                         R4 4
-       43 GETIMPORT                        R5 K13 [UDim2.new]
-       45 LOADN                            R6 0
-       46 GETTABLEKS                       R7 R3 K14 ["X"]
-       48 LOADN                            R8 0
-       49 GETTABLEKS                       R9 R3 K15 ["Y"]
-       51 CALL                             R5 4 1
-       52 SETTABLEKS                       R5 R4 K17 ["Size"]
+       31 GETIMPORT                        R5 K14 [UDim2.fromOffset]
+       33 GETTABLEKS                       R6 R2 K15 ["X"]
+       35 GETTABLEKS                       R7 R2 K16 ["Y"]
+       37 CALL                             R5 2 1
+       38 SETTABLEKS                       R5 R4 K17 ["Position"]
+       40 GETUPVAL                         R4 4
+       41 GETIMPORT                        R5 K14 [UDim2.fromOffset]
+       43 GETTABLEKS                       R6 R3 K15 ["X"]
+       45 GETTABLEKS                       R7 R3 K16 ["Y"]
+       47 CALL                             R5 2 1
+       48 SETTABLEKS                       R5 R4 K18 ["Size"]
+       50 GETUPVAL                         R4 4
+       51 LOADN                            R5 1
+       52 SETTABLEKS                       R5 R4 K19 ["BackgroundTransparency"]
        54 GETUPVAL                         R4 4
-       55 LOADN                            R5 1
-       56 SETTABLEKS                       R5 R4 K18 ["BackgroundTransparency"]
+       55 LOADN                            R5 0
+       56 SETTABLEKS                       R5 R4 K20 ["BorderSizePixel"]
        58 GETUPVAL                         R4 4
-       59 LOADN                            R5 0
-       60 SETTABLEKS                       R5 R4 K19 ["BorderSizePixel"]
-       62 GETUPVAL                         R4 4
-       63 GETUPVAL                         R5 0
-       64 LOADK                            R7 K20 ["Font"]
-       65 NAMECALL                         R5 R5 K3 ["GetStyled"]
-       67 CALL                             R5 2 1
-       68 SETTABLEKS                       R5 R4 K20 ["Font"]
-       70 GETUPVAL                         R4 4
-       71 GETUPVAL                         R5 0
-       72 LOADK                            R7 K21 ["TextColor3"]
-       73 NAMECALL                         R5 R5 K3 ["GetStyled"]
-       75 CALL                             R5 2 1
-       76 SETTABLEKS                       R5 R4 K21 ["TextColor3"]
+       59 GETUPVAL                         R5 0
+       60 LOADK                            R7 K21 ["Font"]
+       61 NAMECALL                         R5 R5 K3 ["GetStyled"]
+       63 CALL                             R5 2 1
+       64 SETTABLEKS                       R5 R4 K21 ["Font"]
+       66 GETUPVAL                         R4 4
+       67 GETUPVAL                         R5 0
+       68 LOADK                            R7 K22 ["TextColor3"]
+       69 NAMECALL                         R5 R5 K3 ["GetStyled"]
+       71 CALL                             R5 2 1
+       72 SETTABLEKS                       R5 R4 K22 ["TextColor3"]
+       74 GETUPVAL                         R4 4
+       75 GETUPVAL                         R5 1
+       76 SETTABLEKS                       R5 R4 K2 ["Text"]
        78 GETUPVAL                         R4 4
-       79 GETUPVAL                         R5 1
-       80 SETTABLEKS                       R5 R4 K2 ["Text"]
-       82 GETUPVAL                         R4 4
-       83 GETUPVAL                         R5 0
-       84 LOADK                            R7 K22 ["TextSize"]
-       85 NAMECALL                         R5 R5 K3 ["GetStyled"]
-       87 CALL                             R5 2 1
-       88 SETTABLEKS                       R5 R4 K22 ["TextSize"]
-       90 GETUPVAL                         R4 4
-       91 GETUPVAL                         R5 0
-       92 LOADK                            R7 K23 ["TextScaled"]
-       93 NAMECALL                         R5 R5 K3 ["GetStyled"]
-       95 CALL                             R5 2 1
-       96 SETTABLEKS                       R5 R4 K23 ["TextScaled"]
-       98 GETUPVAL                         R4 4
-       99 GETUPVAL                         R5 0
-      100 LOADK                            R7 K24 ["TextWrapped"]
-      101 NAMECALL                         R5 R5 K3 ["GetStyled"]
-      103 CALL                             R5 2 1
-      104 SETTABLEKS                       R5 R4 K24 ["TextWrapped"]
-      106 GETUPVAL                         R4 4
-      107 GETUPVAL                         R5 0
-      108 LOADK                            R7 K25 ["TextXAlignment"]
-      109 NAMECALL                         R5 R5 K3 ["GetStyled"]
-      111 CALL                             R5 2 1
-      112 SETTABLEKS                       R5 R4 K25 ["TextXAlignment"]
-      114 GETUPVAL                         R4 4
-      115 GETUPVAL                         R5 0
-      116 LOADK                            R7 K26 ["TextYAlignment"]
-      117 NAMECALL                         R5 R5 K3 ["GetStyled"]
-      119 CALL                             R5 2 1
-      120 SETTABLEKS                       R5 R4 K26 ["TextYAlignment"]
+       79 GETUPVAL                         R5 0
+       80 LOADK                            R7 K23 ["TextSize"]
+       81 NAMECALL                         R5 R5 K3 ["GetStyled"]
+       83 CALL                             R5 2 1
+       84 SETTABLEKS                       R5 R4 K23 ["TextSize"]
+       86 GETUPVAL                         R4 4
+       87 GETUPVAL                         R5 0
+       88 LOADK                            R7 K24 ["TextScaled"]
+       89 NAMECALL                         R5 R5 K3 ["GetStyled"]
+       91 CALL                             R5 2 1
+       92 SETTABLEKS                       R5 R4 K24 ["TextScaled"]
+       94 GETUPVAL                         R4 4
+       95 GETUPVAL                         R5 0
+       96 LOADK                            R7 K25 ["TextWrapped"]
+       97 NAMECALL                         R5 R5 K3 ["GetStyled"]
+       99 CALL                             R5 2 1
+      100 SETTABLEKS                       R5 R4 K25 ["TextWrapped"]
+      102 GETUPVAL                         R4 4
+      103 GETUPVAL                         R5 0
+      104 LOADK                            R7 K26 ["TextXAlignment"]
+      105 NAMECALL                         R5 R5 K3 ["GetStyled"]
+      107 CALL                             R5 2 1
+      108 SETTABLEKS                       R5 R4 K26 ["TextXAlignment"]
+      110 GETUPVAL                         R4 4
+      111 GETUPVAL                         R5 0
+      112 LOADK                            R7 K27 ["TextYAlignment"]
+      113 NAMECALL                         R5 R5 K3 ["GetStyled"]
+      115 CALL                             R5 2 1
+      116 SETTABLEKS                       R5 R4 K27 ["TextYAlignment"]
+      118 GETUPVAL                         R4 4
+      119 GETUPVAL                         R5 2
+      120 SETTABLEKS                       R5 R4 K28 ["Parent"]
       122 GETUPVAL                         R4 4
-      123 GETUPVAL                         R5 2
-      124 SETTABLEKS                       R5 R4 K27 ["Parent"]
-      126 GETUPVAL                         R4 4
-      127 GETTABLEKS                       R4 R4 K28 ["FocusLost"]
-      129 GETUPVAL                         R6 6
-      130 NAMECALL                         R4 R4 K29 ["connect"]
-      132 CALL                             R4 2 1
-      133 SETUPVAL                         R4 5
+      123 GETTABLEKS                       R4 R4 K29 ["FocusLost"]
+      125 GETUPVAL                         R6 6
+      126 NAMECALL                         R4 R4 K30 ["connect"]
+      128 CALL                             R4 2 1
+      129 SETUPVAL                         R4 5
+      130 GETUPVAL                         R4 4
+      131 LOADB                            R5 0
+      132 SETTABLEKS                       R5 R4 K31 ["ClearTextOnFocus"]
       134 GETUPVAL                         R4 4
-      135 LOADB                            R5 0
-      136 SETTABLEKS                       R5 R4 K30 ["ClearTextOnFocus"]
-      138 GETUPVAL                         R4 4
-      139 NAMECALL                         R4 R4 K31 ["CaptureFocus"]
+      135 NAMECALL                         R4 R4 K32 ["CaptureFocus"]
+      137 CALL                             R4 1 0
+      138 GETUPVAL                         R4 7
+      139 NAMECALL                         R4 R4 K33 ["onTextEditorBegan"]
       141 CALL                             R4 1 0
-      142 GETUPVAL                         R4 7
-      143 NAMECALL                         R4 R4 K32 ["onTextEditorBegan"]
-      145 CALL                             R4 1 0
-      146 RETURN                           R0 0
+      142 RETURN                           R0 0
 
 PROTO_6:
         0 SETUPVAL                         R1 0

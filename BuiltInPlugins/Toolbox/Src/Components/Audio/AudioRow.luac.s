@@ -465,128 +465,126 @@ PROTO_23:
        34 LOADB                            R9 0 +1
        35 LOADB                            R9 1
        36 NEWTABLE                         R10 4 0
-       38 GETIMPORT                        R11 K16 [UDim2.new]
-       40 LOADN                            R12 0
-       41 GETUPVAL                         R13 2
-       42 GETTABLEKS                       R13 R13 K17 ["AUDIO_ROW"]
-       44 GETTABLEKS                       R13 R13 K18 ["ICON_SIZE"]
-       46 LOADN                            R14 0
-       47 GETUPVAL                         R15 2
-       48 GETTABLEKS                       R15 R15 K17 ["AUDIO_ROW"]
-       50 GETTABLEKS                       R15 R15 K18 ["ICON_SIZE"]
-       52 CALL                             R11 4 1
-       53 SETTABLEKS                       R11 R10 K19 ["Size"]
-       55 GETUPVAL                         R11 3
-       56 GETTABLEKS                       R11 R11 K20 ["Event"]
-       58 GETTABLEKS                       R11 R11 K21 ["MouseEnter"]
-       60 GETUPVAL                         R12 0
-       61 GETTABLEKS                       R12 R12 K22 ["onPlayButtonMouseEnter"]
-       63 SETTABLE                         R12 R10 R11
-       64 GETUPVAL                         R11 3
-       65 GETTABLEKS                       R11 R11 K20 ["Event"]
-       67 GETTABLEKS                       R11 R11 K23 ["MouseLeave"]
-       69 GETUPVAL                         R12 0
-       70 GETTABLEKS                       R12 R12 K24 ["onPlayButtonMouseLeave"]
-       72 SETTABLE                         R12 R10 R11
-       73 JUMPIF                           R2 ; [+2]
-       74 JUMPIF                           R4 ; [+1]
-       75 JUMPIFNOT                        R6 ; [+40]
-       76 GETUPVAL                         R11 4
-       77 GETTABLEKS                       R11 R11 K25 ["join"]
-       79 MOVE                             R12 R10
-       80 NEWTABLE                         R13 4 0
-       82 JUMPIF                           R6 ; [+1]
-       83 JUMPIFNOT                        R5 ; [+3]
-       84 GETTABLEKS                       R14 R3 K26 ["pauseButtonColor"]
-       86 JUMP                             ; [+2]
-       87 GETTABLEKS                       R14 R3 K27 ["playButtonColor"]
-       89 SETTABLEKS                       R14 R13 K28 ["BackgroundColor3"]
-       91 LOADN                            R14 0
-       92 SETTABLEKS                       R14 R13 K29 ["BackgroundTransparency"]
-       94 JUMPIFNOT                        R6 ; [+4]
-       95 GETUPVAL                         R14 5
-       96 GETTABLEKS                       R14 R14 K30 ["AUDIO_PREVIEW_PAUSE"]
-       98 JUMP                             ; [+3]
-       99 GETUPVAL                         R14 5
-      100 GETTABLEKS                       R14 R14 K31 ["AUDIO_PREVIEW_PLAY"]
-      102 SETTABLEKS                       R14 R13 K32 ["Image"]
-      104 GETUPVAL                         R14 3
-      105 GETTABLEKS                       R14 R14 K20 ["Event"]
-      107 GETTABLEKS                       R14 R14 K33 ["MouseButton1Click"]
-      109 GETUPVAL                         R15 0
-      110 GETTABLEKS                       R15 R15 K34 ["toggleIsPlayer"]
-      112 SETTABLE                         R15 R13 R14
-      113 CALL                             R11 2 1
-      114 MOVE                             R10 R11
-      115 JUMP                             ; [+21]
-      116 GETUPVAL                         R11 4
-      117 GETTABLEKS                       R11 R11 K25 ["join"]
-      119 MOVE                             R12 R10
-      120 DUPTABLE                         R13 K37 [{["BackgroundTransparency"] = 1, ["ImageColor3"], ["Image"]}]
-      121 GETTABLEKS                       R14 R3 K38 ["primaryIconColor"]
-      123 SETTABLEKS                       R14 R13 K36 ["ImageColor3"]
-      125 JUMPIFNOT                        R9 ; [+4]
-      126 GETUPVAL                         R14 5
-      127 GETTABLEKS                       R14 R14 K39 ["SOUND_EFFECT_ICON"]
-      129 JUMP                             ; [+3]
-      130 GETUPVAL                         R14 5
-      131 GETTABLEKS                       R14 R14 K40 ["MUSIC_ICON"]
-      133 SETTABLEKS                       R14 R13 K32 ["Image"]
-      135 CALL                             R11 2 1
-      136 MOVE                             R10 R11
-      137 GETUPVAL                         R11 3
-      138 GETTABLEKS                       R11 R11 K41 ["createElement"]
-      140 LOADK                            R12 K42 ["Frame"]
-      141 DUPTABLE                         R13 K43 [{["BackgroundTransparency"] = 1, ["Size"]}]
-      142 GETIMPORT                        R14 K16 [UDim2.new]
-      144 LOADN                            R15 0
-      145 GETUPVAL                         R17 2
-      146 GETTABLEKS                       R17 R17 K17 ["AUDIO_ROW"]
-      148 GETTABLEKS                       R17 R17 K18 ["ICON_SIZE"]
-      150 GETUPVAL                         R19 6
-      151 CALL                             R19 0 1
-      152 JUMPIFNOT                        R19 ; [+7]
-      153 GETUPVAL                         R19 2
-      154 GETTABLEKS                       R19 R19 K45 ["ITEM_ROW"]
-      156 GETTABLEKS                       R19 R19 K46 ["LEFT_RIGHT_PADDING"]
-      158 MULK                             R18 R19 K44 [2]
-      159 JUMP                             ; [+6]
-      160 GETUPVAL                         R19 2
-      161 GETTABLEKS                       R19 R19 K17 ["AUDIO_ROW"]
-      163 GETTABLEKS                       R19 R19 K46 ["LEFT_RIGHT_PADDING"]
-      165 MULK                             R18 R19 K44 [2]
-      166 ADD                              R16 R17 R18
-      167 LOADN                            R17 1
-      168 LOADN                            R18 0
-      169 CALL                             R14 4 1
-      170 SETTABLEKS                       R14 R13 K19 ["Size"]
-      172 DUPTABLE                         R14 K48 [{"Button"}]
-      173 GETUPVAL                         R15 3
-      174 GETTABLEKS                       R15 R15 K41 ["createElement"]
-      176 LOADK                            R16 K49 ["ImageButton"]
-      177 MOVE                             R17 R10
-      178 DUPTABLE                         R18 K52 [{"UICorner", "HoverArea"}]
-      179 GETUPVAL                         R19 3
-      180 GETTABLEKS                       R19 R19 K41 ["createElement"]
-      182 LOADK                            R20 K50 ["UICorner"]
-      183 DUPTABLE                         R21 K54 [{"CornerRadius"}]
-      184 GETIMPORT                        R22 K56 [UDim.new]
-      186 LOADN                            R23 0
-      187 LOADN                            R24 15
-      188 CALL                             R22 2 1
-      189 SETTABLEKS                       R22 R21 K53 ["CornerRadius"]
-      191 CALL                             R19 2 1
-      192 SETTABLEKS                       R19 R18 K50 ["UICorner"]
-      194 GETUPVAL                         R19 3
-      195 GETTABLEKS                       R19 R19 K41 ["createElement"]
-      197 GETUPVAL                         R20 7
-      198 DUPTABLE                         R21 K59 [{["Cursor"] = "PointingHand"}]
-      199 CALL                             R19 2 1
-      200 SETTABLEKS                       R19 R18 K51 ["HoverArea"]
-      202 CALL                             R15 3 1
-      203 SETTABLEKS                       R15 R14 K47 ["Button"]
-      205 CALL                             R11 3 -1
-      206 RETURN                           R11 -1
+       38 GETIMPORT                        R11 K16 [UDim2.fromOffset]
+       40 GETUPVAL                         R12 2
+       41 GETTABLEKS                       R12 R12 K17 ["AUDIO_ROW"]
+       43 GETTABLEKS                       R12 R12 K18 ["ICON_SIZE"]
+       45 GETUPVAL                         R13 2
+       46 GETTABLEKS                       R13 R13 K17 ["AUDIO_ROW"]
+       48 GETTABLEKS                       R13 R13 K18 ["ICON_SIZE"]
+       50 CALL                             R11 2 1
+       51 SETTABLEKS                       R11 R10 K19 ["Size"]
+       53 GETUPVAL                         R11 3
+       54 GETTABLEKS                       R11 R11 K20 ["Event"]
+       56 GETTABLEKS                       R11 R11 K21 ["MouseEnter"]
+       58 GETUPVAL                         R12 0
+       59 GETTABLEKS                       R12 R12 K22 ["onPlayButtonMouseEnter"]
+       61 SETTABLE                         R12 R10 R11
+       62 GETUPVAL                         R11 3
+       63 GETTABLEKS                       R11 R11 K20 ["Event"]
+       65 GETTABLEKS                       R11 R11 K23 ["MouseLeave"]
+       67 GETUPVAL                         R12 0
+       68 GETTABLEKS                       R12 R12 K24 ["onPlayButtonMouseLeave"]
+       70 SETTABLE                         R12 R10 R11
+       71 JUMPIF                           R2 ; [+2]
+       72 JUMPIF                           R4 ; [+1]
+       73 JUMPIFNOT                        R6 ; [+40]
+       74 GETUPVAL                         R11 4
+       75 GETTABLEKS                       R11 R11 K25 ["join"]
+       77 MOVE                             R12 R10
+       78 NEWTABLE                         R13 4 0
+       80 JUMPIF                           R6 ; [+1]
+       81 JUMPIFNOT                        R5 ; [+3]
+       82 GETTABLEKS                       R14 R3 K26 ["pauseButtonColor"]
+       84 JUMP                             ; [+2]
+       85 GETTABLEKS                       R14 R3 K27 ["playButtonColor"]
+       87 SETTABLEKS                       R14 R13 K28 ["BackgroundColor3"]
+       89 LOADN                            R14 0
+       90 SETTABLEKS                       R14 R13 K29 ["BackgroundTransparency"]
+       92 JUMPIFNOT                        R6 ; [+4]
+       93 GETUPVAL                         R14 5
+       94 GETTABLEKS                       R14 R14 K30 ["AUDIO_PREVIEW_PAUSE"]
+       96 JUMP                             ; [+3]
+       97 GETUPVAL                         R14 5
+       98 GETTABLEKS                       R14 R14 K31 ["AUDIO_PREVIEW_PLAY"]
+      100 SETTABLEKS                       R14 R13 K32 ["Image"]
+      102 GETUPVAL                         R14 3
+      103 GETTABLEKS                       R14 R14 K20 ["Event"]
+      105 GETTABLEKS                       R14 R14 K33 ["MouseButton1Click"]
+      107 GETUPVAL                         R15 0
+      108 GETTABLEKS                       R15 R15 K34 ["toggleIsPlayer"]
+      110 SETTABLE                         R15 R13 R14
+      111 CALL                             R11 2 1
+      112 MOVE                             R10 R11
+      113 JUMP                             ; [+21]
+      114 GETUPVAL                         R11 4
+      115 GETTABLEKS                       R11 R11 K25 ["join"]
+      117 MOVE                             R12 R10
+      118 DUPTABLE                         R13 K37 [{["BackgroundTransparency"] = 1, ["ImageColor3"], ["Image"]}]
+      119 GETTABLEKS                       R14 R3 K38 ["primaryIconColor"]
+      121 SETTABLEKS                       R14 R13 K36 ["ImageColor3"]
+      123 JUMPIFNOT                        R9 ; [+4]
+      124 GETUPVAL                         R14 5
+      125 GETTABLEKS                       R14 R14 K39 ["SOUND_EFFECT_ICON"]
+      127 JUMP                             ; [+3]
+      128 GETUPVAL                         R14 5
+      129 GETTABLEKS                       R14 R14 K40 ["MUSIC_ICON"]
+      131 SETTABLEKS                       R14 R13 K32 ["Image"]
+      133 CALL                             R11 2 1
+      134 MOVE                             R10 R11
+      135 GETUPVAL                         R11 3
+      136 GETTABLEKS                       R11 R11 K41 ["createElement"]
+      138 LOADK                            R12 K42 ["Frame"]
+      139 DUPTABLE                         R13 K43 [{["BackgroundTransparency"] = 1, ["Size"]}]
+      140 GETIMPORT                        R14 K45 [UDim2.new]
+      142 LOADN                            R15 0
+      143 GETUPVAL                         R17 2
+      144 GETTABLEKS                       R17 R17 K17 ["AUDIO_ROW"]
+      146 GETTABLEKS                       R17 R17 K18 ["ICON_SIZE"]
+      148 GETUPVAL                         R19 6
+      149 CALL                             R19 0 1
+      150 JUMPIFNOT                        R19 ; [+7]
+      151 GETUPVAL                         R19 2
+      152 GETTABLEKS                       R19 R19 K47 ["ITEM_ROW"]
+      154 GETTABLEKS                       R19 R19 K48 ["LEFT_RIGHT_PADDING"]
+      156 MULK                             R18 R19 K46 [2]
+      157 JUMP                             ; [+6]
+      158 GETUPVAL                         R19 2
+      159 GETTABLEKS                       R19 R19 K17 ["AUDIO_ROW"]
+      161 GETTABLEKS                       R19 R19 K48 ["LEFT_RIGHT_PADDING"]
+      163 MULK                             R18 R19 K46 [2]
+      164 ADD                              R16 R17 R18
+      165 LOADN                            R17 1
+      166 LOADN                            R18 0
+      167 CALL                             R14 4 1
+      168 SETTABLEKS                       R14 R13 K19 ["Size"]
+      170 DUPTABLE                         R14 K50 [{"Button"}]
+      171 GETUPVAL                         R15 3
+      172 GETTABLEKS                       R15 R15 K41 ["createElement"]
+      174 LOADK                            R16 K51 ["ImageButton"]
+      175 MOVE                             R17 R10
+      176 DUPTABLE                         R18 K54 [{"UICorner", "HoverArea"}]
+      177 GETUPVAL                         R19 3
+      178 GETTABLEKS                       R19 R19 K41 ["createElement"]
+      180 LOADK                            R20 K52 ["UICorner"]
+      181 DUPTABLE                         R21 K56 [{"CornerRadius"}]
+      182 GETIMPORT                        R22 K58 [UDim.new]
+      184 LOADN                            R23 0
+      185 LOADN                            R24 15
+      186 CALL                             R22 2 1
+      187 SETTABLEKS                       R22 R21 K55 ["CornerRadius"]
+      189 CALL                             R19 2 1
+      190 SETTABLEKS                       R19 R18 K52 ["UICorner"]
+      192 GETUPVAL                         R19 3
+      193 GETTABLEKS                       R19 R19 K41 ["createElement"]
+      195 GETUPVAL                         R20 7
+      196 DUPTABLE                         R21 K61 [{["Cursor"] = "PointingHand"}]
+      197 CALL                             R19 2 1
+      198 SETTABLEKS                       R19 R18 K53 ["HoverArea"]
+      200 CALL                             R15 3 1
+      201 SETTABLEKS                       R15 R14 K49 ["Button"]
+      203 CALL                             R11 3 -1
+      204 RETURN                           R11 -1
 
 PROTO_24:
         0 GETUPVAL                         R0 0

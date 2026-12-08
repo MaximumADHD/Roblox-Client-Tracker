@@ -18,6 +18,36 @@ PROTO_0:
        28 RETURN                           R0 -1
 
 PROTO_1:
+        0 GETUPVAL                         R2 0
+        1 MOVE                             R4 R0
+        2 MOVE                             R5 R1
+        3 NAMECALL                         R2 R2 K0 ["PostAsyncFullUrl"]
+        5 CALL                             R2 3 -1
+        6 RETURN                           R2 -1
+
+PROTO_2:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["new"]
+        3 LOADNIL                          R2
+        4 CALL                             R1 1 1
+        5 GETTABLEKS                       R1 R1 K1 ["APIS_URL"]
+        7 GETUPVAL                         R2 1
+        8 GETTABLEKS                       R2 R2 K2 ["AssetPermissionOps"]
+       10 GETTABLEKS                       R2 R2 K3 ["createChecker"]
+       12 MOVE                             R3 R1
+       13 GETUPVAL                         R4 2
+       14 GETUPVAL                         R5 3
+       15 NAMECALL                         R5 R5 K4 ["GetUserId"]
+       17 CALL                             R5 1 1
+       18 GETIMPORT                        R6 K6 [game]
+       20 GETTABLEKS                       R6 R6 K7 ["GameId"]
+       22 CALL                             R2 4 1
+       23 MOVE                             R3 R2
+       24 MOVE                             R4 R0
+       25 CALL                             R3 1 -1
+       26 RETURN                           R3 -1
+
+PROTO_3:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 GETUPVAL                         R4 1
@@ -27,21 +57,21 @@ PROTO_1:
         8 CALL                             R1 -1 -1
         9 RETURN                           R1 -1
 
-PROTO_2:
+PROTO_4:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["ExportMeshToGlbAsync"]
         4 CALL                             R1 2 -1
         5 RETURN                           R1 -1
 
-PROTO_3:
+PROTO_5:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["LoadModelFromUrlAsync"]
         4 CALL                             R1 2 -1
         5 RETURN                           R1 -1
 
-PROTO_4:
+PROTO_6:
         0 GETIMPORT                        R3 K1 [game]
         2 GETTABLEKS                       R3 R3 K2 ["CreatorType"]
         4 GETIMPORT                        R4 K5 [Enum.CreatorType.Group]
@@ -96,26 +126,32 @@ PROTO_4:
        78 GETTABLEKS                       R6 R5 K24 ["AssetId"]
        80 RETURN                           R6 1
 
-PROTO_5:
-        0 DUPTABLE                         R0 K4 [{"exportInstanceToGlbAsync", "exportMeshToGlbAsync", "loadModelFromUrlAsync", "publishInstanceAsAssetAsync"}]
-        1 DUPCLOSURE                       R1 K5 [PROTO_1]
+PROTO_7:
+        0 DUPTABLE                         R0 K5 [{"checkAssetPermissionsAsync", "exportInstanceToGlbAsync", "exportMeshToGlbAsync", "loadModelFromUrlAsync", "publishInstanceAsAssetAsync"}]
+        1 DUPCLOSURE                       R1 K6 [PROTO_2]
         2 CAPTURE                          UPVAL U0
         3 CAPTURE                          UPVAL U1
-        4 SETTABLEKS                       R1 R0 K0 ["exportInstanceToGlbAsync"]
-        6 DUPCLOSURE                       R1 K6 [PROTO_2]
-        7 CAPTURE                          UPVAL U0
-        8 SETTABLEKS                       R1 R0 K1 ["exportMeshToGlbAsync"]
-       10 DUPCLOSURE                       R1 K7 [PROTO_3]
-       11 CAPTURE                          UPVAL U0
-       12 SETTABLEKS                       R1 R0 K2 ["loadModelFromUrlAsync"]
-       14 DUPCLOSURE                       R1 K8 [PROTO_4]
-       15 CAPTURE                          UPVAL U1
-       16 CAPTURE                          UPVAL U2
-       17 CAPTURE                          UPVAL U3
+        4 CAPTURE                          UPVAL U2
+        5 CAPTURE                          UPVAL U3
+        6 SETTABLEKS                       R1 R0 K0 ["checkAssetPermissionsAsync"]
+        8 DUPCLOSURE                       R1 K7 [PROTO_3]
+        9 CAPTURE                          UPVAL U4
+       10 CAPTURE                          UPVAL U3
+       11 SETTABLEKS                       R1 R0 K1 ["exportInstanceToGlbAsync"]
+       13 DUPCLOSURE                       R1 K8 [PROTO_4]
+       14 CAPTURE                          UPVAL U4
+       15 SETTABLEKS                       R1 R0 K2 ["exportMeshToGlbAsync"]
+       17 DUPCLOSURE                       R1 K9 [PROTO_5]
        18 CAPTURE                          UPVAL U4
-       19 CAPTURE                          UPVAL U5
-       20 SETTABLEKS                       R1 R0 K3 ["publishInstanceAsAssetAsync"]
-       22 RETURN                           R0 1
+       19 SETTABLEKS                       R1 R0 K3 ["loadModelFromUrlAsync"]
+       21 DUPCLOSURE                       R1 K10 [PROTO_6]
+       22 CAPTURE                          UPVAL U3
+       23 CAPTURE                          UPVAL U1
+       24 CAPTURE                          UPVAL U5
+       25 CAPTURE                          UPVAL U6
+       26 CAPTURE                          UPVAL U7
+       27 SETTABLEKS                       R1 R0 K4 ["publishInstanceAsAssetAsync"]
+       29 RETURN                           R0 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -135,26 +171,39 @@ MAIN:
        21 LOADK                            R5 K6 ["StudioAssetService"]
        22 NAMECALL                         R3 R3 K3 ["GetService"]
        24 CALL                             R3 2 1
-       25 GETIMPORT                        R4 K8 [script]
-       27 LOADK                            R6 K9 ["Gen3d"]
-       28 NAMECALL                         R4 R4 K10 ["FindFirstAncestor"]
+       25 GETIMPORT                        R4 K1 [game]
+       27 LOADK                            R6 K7 ["HttpRbxApiService"]
+       28 NAMECALL                         R4 R4 K3 ["GetService"]
        30 CALL                             R4 2 1
-       31 GETIMPORT                        R5 K12 [require]
-       33 GETTABLEKS                       R6 R4 K13 ["Packages"]
-       35 GETTABLEKS                       R6 R6 K14 ["Gen3dCore"]
-       37 CALL                             R5 1 1
-       38 GETIMPORT                        R6 K12 [require]
-       40 GETTABLEKS                       R7 R4 K15 ["Bin"]
-       42 GETTABLEKS                       R7 R7 K16 ["Common"]
-       44 GETTABLEKS                       R7 R7 K17 ["defineLuaFlags"]
-       46 CALL                             R6 1 1
-       47 DUPCLOSURE                       R7 K18 [PROTO_0]
-       48 CAPTURE                          VAL R1
-       49 DUPCLOSURE                       R8 K19 [PROTO_5]
-       50 CAPTURE                          VAL R0
-       51 CAPTURE                          VAL R1
-       52 CAPTURE                          VAL R5
-       53 CAPTURE                          VAL R3
-       54 CAPTURE                          VAL R2
-       55 CAPTURE                          VAL R6
-       56 RETURN                           R8 1
+       31 GETIMPORT                        R5 K9 [script]
+       33 LOADK                            R7 K10 ["Gen3d"]
+       34 NAMECALL                         R5 R5 K11 ["FindFirstAncestor"]
+       36 CALL                             R5 2 1
+       37 GETIMPORT                        R6 K13 [require]
+       39 GETTABLEKS                       R7 R5 K14 ["Packages"]
+       41 GETTABLEKS                       R7 R7 K15 ["Framework"]
+       43 CALL                             R6 1 1
+       44 GETIMPORT                        R7 K13 [require]
+       46 GETTABLEKS                       R8 R5 K14 ["Packages"]
+       48 GETTABLEKS                       R8 R8 K16 ["Gen3dCore"]
+       50 CALL                             R7 1 1
+       51 GETIMPORT                        R8 K13 [require]
+       53 GETTABLEKS                       R9 R5 K17 ["Bin"]
+       55 GETTABLEKS                       R9 R9 K18 ["Common"]
+       57 GETTABLEKS                       R9 R9 K19 ["defineLuaFlags"]
+       59 CALL                             R8 1 1
+       60 GETTABLEKS                       R9 R6 K20 ["Url"]
+       62 DUPCLOSURE                       R10 K21 [PROTO_0]
+       63 CAPTURE                          VAL R1
+       64 DUPCLOSURE                       R11 K22 [PROTO_1]
+       65 CAPTURE                          VAL R4
+       66 DUPCLOSURE                       R12 K23 [PROTO_7]
+       67 CAPTURE                          VAL R9
+       68 CAPTURE                          VAL R7
+       69 CAPTURE                          VAL R11
+       70 CAPTURE                          VAL R1
+       71 CAPTURE                          VAL R0
+       72 CAPTURE                          VAL R3
+       73 CAPTURE                          VAL R2
+       74 CAPTURE                          VAL R8
+       75 RETURN                           R12 1

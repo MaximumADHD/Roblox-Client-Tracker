@@ -52,118 +52,112 @@ PROTO_2:
        44 LOADN                            R16 1
        45 CALL                             R14 2 1
        46 SETTABLEKS                       R14 R13 K16 ["AnchorPoint"]
-       48 GETIMPORT                        R14 K24 [UDim2.new]
+       48 GETIMPORT                        R14 K29 [UDim2.fromScale]
        50 LOADN                            R15 0
-       51 LOADN                            R16 0
-       52 LOADN                            R17 1
-       53 LOADN                            R18 0
-       54 CALL                             R14 4 1
-       55 SETTABLEKS                       R14 R13 K17 ["Position"]
-       57 DUPTABLE                         R14 K31 [{"Gradient", "SaveSettings", "GotoNextScreen"}]
-       58 GETUPVAL                         R15 0
-       59 GETTABLEKS                       R15 R15 K10 ["createElement"]
-       61 LOADK                            R16 K32 ["ImageLabel"]
-       62 DUPTABLE                         R17 K41 [{["Size"], ["AnchorPoint"], ["Image"] = "rbxasset://textures/gradient.png", ["ImageRectSize"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["ImageColor3"], ["ImageTransparency"] = 0.9, ["ZIndex"] = 1}]
-       63 GETIMPORT                        R18 K24 [UDim2.new]
-       65 LOADN                            R19 1
-       66 LOADN                            R20 0
-       67 LOADN                            R21 0
-       68 LOADN                            R22 3
-       69 CALL                             R18 4 1
-       70 SETTABLEKS                       R18 R17 K15 ["Size"]
-       72 GETIMPORT                        R18 K27 [Vector2.new]
-       74 LOADN                            R19 0
-       75 LOADN                            R20 1
-       76 CALL                             R18 2 1
-       77 SETTABLEKS                       R18 R17 K16 ["AnchorPoint"]
-       79 GETUPVAL                         R18 1
-       80 SETTABLEKS                       R18 R17 K35 ["ImageRectSize"]
-       82 GETTABLEKS                       R18 R2 K42 ["footer"]
-       84 GETTABLEKS                       R18 R18 K43 ["gradient"]
-       86 SETTABLEKS                       R18 R17 K38 ["ImageColor3"]
-       88 CALL                             R15 2 1
-       89 SETTABLEKS                       R15 R14 K28 ["Gradient"]
-       91 GETUPVAL                         R15 0
-       92 GETTABLEKS                       R15 R15 K10 ["createElement"]
-       94 GETUPVAL                         R16 2
-       95 DUPTABLE                         R17 K47 [{["ZIndex"] = 2, ["Buttons"], ["HorizontalAlignment"], ["buttonActivated"]}]
-       96 NEWTABLE                         R18 0 2
-       98 DUPTABLE                         R19 K54 [{["Name"] = "Cancel", ["Active"] = True, ["Value"] = False}]
-       99 DUPTABLE                         R20 K56 [{["Name"], ["Default"] = True, ["Active"], ["Value"] = True}]
-      100 GETTABLEKS                       R21 R5 K48 ["Name"]
-      102 SETTABLEKS                       R21 R20 K48 ["Name"]
-      104 GETTABLEKS                       R21 R5 K50 ["Active"]
-      106 SETTABLEKS                       R21 R20 K50 ["Active"]
-      108 SETLIST                          R18 R19 2 [1]
-      110 SETTABLEKS                       R18 R17 K44 ["Buttons"]
-      112 GETIMPORT                        R18 K59 [Enum.HorizontalAlignment.Right]
-      114 SETTABLEKS                       R18 R17 K45 ["HorizontalAlignment"]
-      116 NEWCLOSURE                       R18 P0
-      117 CAPTURE                          VAL R5
-      118 CAPTURE                          UPVAL U3
-      119 CAPTURE                          VAL R9
-      120 CAPTURE                          UPVAL U4
-      121 CAPTURE                          VAL R4
-      122 SETTABLEKS                       R18 R17 K46 ["buttonActivated"]
-      124 MOVE                             R18 R10
-      125 CALL                             R15 3 1
-      126 SETTABLEKS                       R15 R14 K29 ["SaveSettings"]
-      128 LOADB                            R15 0
-      129 JUMPIFEQKNIL                     R6 ; [+76]
-      131 GETUPVAL                         R15 0
-      132 GETTABLEKS                       R15 R15 K10 ["createElement"]
-      134 LOADK                            R16 K60 ["TextButton"]
-      135 NEWTABLE                         R17 16 0
-      137 GETIMPORT                        R18 K24 [UDim2.new]
-      139 LOADK                            R19 K61 [0.15]
-      140 LOADN                            R20 0
-      141 LOADK                            R21 K62 [0.5]
-      142 LOADN                            R22 0
-      143 CALL                             R18 4 1
-      144 SETTABLEKS                       R18 R17 K15 ["Size"]
-      146 GETIMPORT                        R18 K24 [UDim2.new]
-      148 LOADK                            R19 K63 [0.13]
-      149 LOADN                            R20 0
-      150 LOADK                            R21 K62 [0.5]
-      151 LOADN                            R22 0
-      152 CALL                             R18 4 1
-      153 SETTABLEKS                       R18 R17 K17 ["Position"]
-      155 GETIMPORT                        R18 K27 [Vector2.new]
-      157 LOADK                            R19 K62 [0.5]
-      158 LOADK                            R20 K62 [0.5]
-      159 CALL                             R18 2 1
-      160 SETTABLEKS                       R18 R17 K16 ["AnchorPoint"]
-      162 LOADN                            R18 3
-      163 SETTABLEKS                       R18 R17 K13 ["BorderSizePixel"]
-      165 GETTABLEKS                       R18 R2 K64 ["defaultButton"]
-      167 GETTABLEKS                       R18 R18 K65 ["ButtonColor"]
-      169 SETTABLEKS                       R18 R17 K66 ["TextColor3"]
-      171 LOADN                            R18 1
-      172 SETTABLEKS                       R18 R17 K36 ["BackgroundTransparency"]
-      174 GETIMPORT                        R18 K69 [Enum.TextXAlignment.Left]
-      176 SETTABLEKS                       R18 R17 K67 ["TextXAlignment"]
-      178 LOADN                            R18 20
-      179 SETTABLEKS                       R18 R17 K70 ["TextSize"]
-      181 GETTABLEKS                       R18 R2 K42 ["footer"]
-      183 GETTABLEKS                       R18 R18 K71 ["textbutton"]
-      185 GETTABLEKS                       R18 R18 K72 ["font"]
-      187 SETTABLEKS                       R18 R17 K73 ["Font"]
-      189 LOADK                            R20 K74 ["FooterButton"]
-      190 MOVE                             R21 R7
-      191 NAMECALL                         R18 R3 K75 ["getText"]
-      193 CALL                             R18 3 1
-      194 SETTABLEKS                       R18 R17 K76 ["Text"]
-      196 GETUPVAL                         R18 0
-      197 GETTABLEKS                       R18 R18 K77 ["Event"]
-      199 GETTABLEKS                       R18 R18 K78 ["Activated"]
-      201 NEWCLOSURE                       R19 P1
-      202 CAPTURE                          VAL R8
-      203 CAPTURE                          VAL R6
-      204 SETTABLE                         R19 R17 R18
-      205 CALL                             R15 2 1
-      206 SETTABLEKS                       R15 R14 K30 ["GotoNextScreen"]
-      208 CALL                             R11 3 -1
-      209 RETURN                           R11 -1
+       51 LOADN                            R16 1
+       52 CALL                             R14 2 1
+       53 SETTABLEKS                       R14 R13 K17 ["Position"]
+       55 DUPTABLE                         R14 K33 [{"Gradient", "SaveSettings", "GotoNextScreen"}]
+       56 GETUPVAL                         R15 0
+       57 GETTABLEKS                       R15 R15 K10 ["createElement"]
+       59 LOADK                            R16 K34 ["ImageLabel"]
+       60 DUPTABLE                         R17 K43 [{["Size"], ["AnchorPoint"], ["Image"] = "rbxasset://textures/gradient.png", ["ImageRectSize"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["ImageColor3"], ["ImageTransparency"] = 0.9, ["ZIndex"] = 1}]
+       61 GETIMPORT                        R18 K24 [UDim2.new]
+       63 LOADN                            R19 1
+       64 LOADN                            R20 0
+       65 LOADN                            R21 0
+       66 LOADN                            R22 3
+       67 CALL                             R18 4 1
+       68 SETTABLEKS                       R18 R17 K15 ["Size"]
+       70 GETIMPORT                        R18 K27 [Vector2.new]
+       72 LOADN                            R19 0
+       73 LOADN                            R20 1
+       74 CALL                             R18 2 1
+       75 SETTABLEKS                       R18 R17 K16 ["AnchorPoint"]
+       77 GETUPVAL                         R18 1
+       78 SETTABLEKS                       R18 R17 K37 ["ImageRectSize"]
+       80 GETTABLEKS                       R18 R2 K44 ["footer"]
+       82 GETTABLEKS                       R18 R18 K45 ["gradient"]
+       84 SETTABLEKS                       R18 R17 K40 ["ImageColor3"]
+       86 CALL                             R15 2 1
+       87 SETTABLEKS                       R15 R14 K30 ["Gradient"]
+       89 GETUPVAL                         R15 0
+       90 GETTABLEKS                       R15 R15 K10 ["createElement"]
+       92 GETUPVAL                         R16 2
+       93 DUPTABLE                         R17 K49 [{["ZIndex"] = 2, ["Buttons"], ["HorizontalAlignment"], ["buttonActivated"]}]
+       94 NEWTABLE                         R18 0 2
+       96 DUPTABLE                         R19 K56 [{["Name"] = "Cancel", ["Active"] = True, ["Value"] = False}]
+       97 DUPTABLE                         R20 K58 [{["Name"], ["Default"] = True, ["Active"], ["Value"] = True}]
+       98 GETTABLEKS                       R21 R5 K50 ["Name"]
+      100 SETTABLEKS                       R21 R20 K50 ["Name"]
+      102 GETTABLEKS                       R21 R5 K52 ["Active"]
+      104 SETTABLEKS                       R21 R20 K52 ["Active"]
+      106 SETLIST                          R18 R19 2 [1]
+      108 SETTABLEKS                       R18 R17 K46 ["Buttons"]
+      110 GETIMPORT                        R18 K61 [Enum.HorizontalAlignment.Right]
+      112 SETTABLEKS                       R18 R17 K47 ["HorizontalAlignment"]
+      114 NEWCLOSURE                       R18 P0
+      115 CAPTURE                          VAL R5
+      116 CAPTURE                          UPVAL U3
+      117 CAPTURE                          VAL R9
+      118 CAPTURE                          UPVAL U4
+      119 CAPTURE                          VAL R4
+      120 SETTABLEKS                       R18 R17 K48 ["buttonActivated"]
+      122 MOVE                             R18 R10
+      123 CALL                             R15 3 1
+      124 SETTABLEKS                       R15 R14 K31 ["SaveSettings"]
+      126 LOADB                            R15 0
+      127 JUMPIFEQKNIL                     R6 ; [+72]
+      129 GETUPVAL                         R15 0
+      130 GETTABLEKS                       R15 R15 K10 ["createElement"]
+      132 LOADK                            R16 K62 ["TextButton"]
+      133 NEWTABLE                         R17 16 0
+      135 GETIMPORT                        R18 K29 [UDim2.fromScale]
+      137 LOADK                            R19 K63 [0.15]
+      138 LOADK                            R20 K64 [0.5]
+      139 CALL                             R18 2 1
+      140 SETTABLEKS                       R18 R17 K15 ["Size"]
+      142 GETIMPORT                        R18 K29 [UDim2.fromScale]
+      144 LOADK                            R19 K65 [0.13]
+      145 LOADK                            R20 K64 [0.5]
+      146 CALL                             R18 2 1
+      147 SETTABLEKS                       R18 R17 K17 ["Position"]
+      149 GETIMPORT                        R18 K27 [Vector2.new]
+      151 LOADK                            R19 K64 [0.5]
+      152 LOADK                            R20 K64 [0.5]
+      153 CALL                             R18 2 1
+      154 SETTABLEKS                       R18 R17 K16 ["AnchorPoint"]
+      156 LOADN                            R18 3
+      157 SETTABLEKS                       R18 R17 K13 ["BorderSizePixel"]
+      159 GETTABLEKS                       R18 R2 K66 ["defaultButton"]
+      161 GETTABLEKS                       R18 R18 K67 ["ButtonColor"]
+      163 SETTABLEKS                       R18 R17 K68 ["TextColor3"]
+      165 LOADN                            R18 1
+      166 SETTABLEKS                       R18 R17 K38 ["BackgroundTransparency"]
+      168 GETIMPORT                        R18 K71 [Enum.TextXAlignment.Left]
+      170 SETTABLEKS                       R18 R17 K69 ["TextXAlignment"]
+      172 LOADN                            R18 20
+      173 SETTABLEKS                       R18 R17 K72 ["TextSize"]
+      175 GETTABLEKS                       R18 R2 K44 ["footer"]
+      177 GETTABLEKS                       R18 R18 K73 ["textbutton"]
+      179 GETTABLEKS                       R18 R18 K74 ["font"]
+      181 SETTABLEKS                       R18 R17 K75 ["Font"]
+      183 LOADK                            R20 K76 ["FooterButton"]
+      184 MOVE                             R21 R7
+      185 NAMECALL                         R18 R3 K77 ["getText"]
+      187 CALL                             R18 3 1
+      188 SETTABLEKS                       R18 R17 K78 ["Text"]
+      190 GETUPVAL                         R18 0
+      191 GETTABLEKS                       R18 R18 K79 ["Event"]
+      193 GETTABLEKS                       R18 R18 K80 ["Activated"]
+      195 NEWCLOSURE                       R19 P1
+      196 CAPTURE                          VAL R8
+      197 CAPTURE                          VAL R6
+      198 SETTABLE                         R19 R17 R18
+      199 CALL                             R15 2 1
+      200 SETTABLEKS                       R15 R14 K32 ["GotoNextScreen"]
+      202 CALL                             R11 3 -1
+      203 RETURN                           R11 -1
 
 PROTO_3:
         0 GETUPVAL                         R1 0

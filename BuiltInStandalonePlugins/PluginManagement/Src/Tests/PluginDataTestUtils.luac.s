@@ -31,6 +31,18 @@ PROTO_3:
        15 RETURN                           R1 1
 
 PROTO_4:
+        0 DUPTABLE                         R5 K7 [{[1], ["AssetId"], ["Path"], ["RealPath"], ["IsDirectory"] = True, ["AccessMode"]}]
+        1 SETTABLEKS                       R0 R5 K0 ["PluginId"]
+        3 SETTABLEKS                       R1 R5 K1 ["AssetId"]
+        5 SETTABLEKS                       R2 R5 K2 ["Path"]
+        7 SETTABLEKS                       R3 R5 K3 ["RealPath"]
+        9 MOVE                             R6 R4
+       10 JUMPIF                           R6 ; [+2]
+       11 GETIMPORT                        R6 K11 [Enum.VirtualFileAccessMode.Read]
+       13 SETTABLEKS                       R6 R5 K6 ["AccessMode"]
+       15 RETURN                           R5 1
+
+PROTO_5:
         0 NEWTABLE                         R1 0 0
         2 MOVE                             R2 R0
         3 LOADNIL                          R3
@@ -67,13 +79,13 @@ PROTO_4:
        52 FORGLOOP                         R2 2 ; [-47]
        54 RETURN                           R1 1
 
-PROTO_5:
+PROTO_6:
         0 GETUPVAL                         R2 0
         1 NAMECALL                         R2 R2 K0 ["mark"]
         3 CALL                             R2 1 0
         4 RETURN                           R0 0
 
-PROTO_6:
+PROTO_7:
         0 NEWTABLE                         R2 0 0
         2 GETIMPORT                        R3 K1 [ipairs]
         4 MOVE                             R4 R1
@@ -104,13 +116,13 @@ PROTO_6:
        38 CALL                             R5 1 0
        39 RETURN                           R0 0
 
-PROTO_7:
+PROTO_8:
         0 GETUPVAL                         R2 0
         1 NAMECALL                         R2 R2 K0 ["mark"]
         3 CALL                             R2 1 0
         4 RETURN                           R0 0
 
-PROTO_8:
+PROTO_9:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["new"]
         3 CALL                             R2 0 1
@@ -130,7 +142,42 @@ PROTO_8:
        22 CALL                             R4 1 0
        23 RETURN                           R0 0
 
-PROTO_9:
+PROTO_10:
+        0 GETUPVAL                         R4 0
+        1 MOVE                             R5 R1
+        2 CALL                             R4 1 -1
+        3 NAMECALL                         R2 R0 K0 ["dispatch"]
+        5 CALL                             R2 -1 0
+        6 NEWTABLE                         R2 0 0
+        8 MOVE                             R3 R1
+        9 LOADNIL                          R4
+       10 LOADNIL                          R5
+       11 FORGPREP                         R3
+       12 GETTABLEKS                       R9 R7 K1 ["AssetId"]
+       14 FASTCALL1                        TONUMBER R9 ; [+2]
+       15 GETIMPORT                        R8 K3 [tonumber]
+       17 CALL                             R8 1 1
+       18 GETUPVAL                         R9 1
+       19 GETTABLEKS                       R9 R9 K4 ["LOCAL_PLUGIN_ASSET_ID"]
+       21 JUMPIFNOTEQ                      R8 R9 ; [+17]
+       23 GETTABLEKS                       R8 R7 K5 ["PluginId"]
+       25 DUPTABLE                         R9 K9 [{"pluginId", "name", "description"}]
+       26 GETTABLEKS                       R10 R7 K5 ["PluginId"]
+       28 SETTABLEKS                       R10 R9 K6 ["pluginId"]
+       30 GETTABLEKS                       R10 R7 K5 ["PluginId"]
+       32 SETTABLEKS                       R10 R9 K7 ["name"]
+       34 GETTABLEKS                       R10 R7 K5 ["PluginId"]
+       36 SETTABLEKS                       R10 R9 K8 ["description"]
+       38 SETTABLE                         R9 R2 R8
+       39 FORGLOOP                         R3 2 ; [-28]
+       41 GETUPVAL                         R5 2
+       42 MOVE                             R6 R2
+       43 CALL                             R5 1 -1
+       44 NAMECALL                         R3 R0 K0 ["dispatch"]
+       46 CALL                             R3 -1 0
+       47 RETURN                           R0 0
+
+PROTO_11:
         0 GETUPVAL                         R3 0
         1 MOVE                             R4 R2
         2 CALL                             R3 1 1
@@ -143,7 +190,7 @@ PROTO_9:
        10 CALL                             R4 2 0
        11 RETURN                           R0 0
 
-PROTO_10:
+PROTO_12:
         0 GETUPVAL                         R3 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R2
@@ -159,7 +206,7 @@ PROTO_10:
        13 FORGLOOP                         R3 2 ; [-6]
        15 RETURN                           R0 0
 
-PROTO_11:
+PROTO_13:
         0 GETTABLEKS                       R2 R0 K0 ["Develop"]
         2 GETTABLEKS                       R2 R2 K1 ["V1"]
         4 GETTABLEKS                       R2 R2 K2 ["plugin"]
@@ -169,7 +216,7 @@ PROTO_11:
        10 CALL                             R2 1 -1
        11 RETURN                           R2 -1
 
-PROTO_12:
+PROTO_14:
         0 LENGTH                           R3 R0
         1 JUMPIFEQKN                       R3 K0 [1] ; [+2]
         3 LOADB                            R2 0 +1
@@ -189,7 +236,7 @@ PROTO_12:
        22 CALL                             R3 3 1
        23 RETURN                           R3 1
 
-PROTO_13:
+PROTO_15:
         0 NEWTABLE                         R2 0 0
         2 MOVE                             R3 R1
         3 LOADNIL                          R4
@@ -245,48 +292,70 @@ MAIN:
        18 GETIMPORT                        R2 K4 [require]
        20 GETTABLEKS                       R3 R0 K5 ["Src"]
        22 GETTABLEKS                       R3 R3 K6 ["Actions"]
-       24 GETTABLEKS                       R3 R3 K8 ["SetLoadedPluginData"]
+       24 GETTABLEKS                       R3 R3 K8 ["SetAllFileAccessGrants"]
        26 CALL                             R2 1 1
        27 GETIMPORT                        R3 K4 [require]
        29 GETTABLEKS                       R4 R0 K5 ["Src"]
-       31 GETTABLEKS                       R4 R4 K9 ["Util"]
-       33 GETTABLEKS                       R4 R4 K10 ["Types"]
+       31 GETTABLEKS                       R4 R4 K6 ["Actions"]
+       33 GETTABLEKS                       R4 R4 K9 ["SetLoadedPluginData"]
        35 CALL                             R3 1 1
        36 GETIMPORT                        R4 K4 [require]
        38 GETTABLEKS                       R5 R0 K5 ["Src"]
-       40 GETTABLEKS                       R5 R5 K11 ["Tests"]
-       42 GETTABLEKS                       R5 R5 K12 ["SyncFlag"]
+       40 GETTABLEKS                       R5 R5 K6 ["Actions"]
+       42 GETTABLEKS                       R5 R5 K10 ["SetLoadedLocalPluginData"]
        44 CALL                             R4 1 1
-       45 DUPCLOSURE                       R5 K13 [PROTO_0]
-       46 DUPCLOSURE                       R6 K14 [PROTO_1]
-       47 DUPCLOSURE                       R7 K15 [PROTO_2]
-       48 DUPCLOSURE                       R8 K16 [PROTO_3]
-       49 DUPCLOSURE                       R9 K17 [PROTO_4]
-       50 DUPCLOSURE                       R10 K18 [PROTO_6]
-       51 CAPTURE                          VAL R4
-       52 CAPTURE                          VAL R2
-       53 DUPCLOSURE                       R11 K19 [PROTO_8]
-       54 CAPTURE                          VAL R4
-       55 CAPTURE                          VAL R1
-       56 DUPCLOSURE                       R12 K20 [PROTO_9]
-       57 CAPTURE                          VAL R9
-       58 CAPTURE                          VAL R10
-       59 DUPCLOSURE                       R13 K21 [PROTO_10]
-       60 CAPTURE                          VAL R11
-       61 DUPCLOSURE                       R14 K22 [PROTO_11]
-       62 DUPCLOSURE                       R15 K23 [PROTO_12]
-       63 DUPCLOSURE                       R16 K24 [PROTO_13]
-       64 DUPTABLE                         R17 K37 [{"generateCreator", "generatePluginData", "generateInstalledPluginData", "generateInstalledPluginDataMap", "pluginStoreDataFromInstalledPluginData", "loadStoreWithPluginList", "loadStoreWithPermissions", "loadMockServiesAndStoreWithInstalledPluginData", "loadMockServicesAndStoreWithPluginPermissions", "generatePluginInfoUrl", "generatePluginInfoBody", "generatePluginInfoNetworkResponse"}]
-       65 SETTABLEKS                       R5 R17 K25 ["generateCreator"]
-       67 SETTABLEKS                       R6 R17 K26 ["generatePluginData"]
-       69 SETTABLEKS                       R7 R17 K27 ["generateInstalledPluginData"]
-       71 SETTABLEKS                       R8 R17 K28 ["generateInstalledPluginDataMap"]
-       73 SETTABLEKS                       R9 R17 K29 ["pluginStoreDataFromInstalledPluginData"]
-       75 SETTABLEKS                       R10 R17 K30 ["loadStoreWithPluginList"]
-       77 SETTABLEKS                       R11 R17 K31 ["loadStoreWithPermissions"]
-       79 SETTABLEKS                       R12 R17 K32 ["loadMockServiesAndStoreWithInstalledPluginData"]
-       81 SETTABLEKS                       R13 R17 K33 ["loadMockServicesAndStoreWithPluginPermissions"]
-       83 SETTABLEKS                       R14 R17 K34 ["generatePluginInfoUrl"]
-       85 SETTABLEKS                       R15 R17 K35 ["generatePluginInfoBody"]
-       87 SETTABLEKS                       R16 R17 K36 ["generatePluginInfoNetworkResponse"]
-       89 RETURN                           R17 1
+       45 GETIMPORT                        R5 K4 [require]
+       47 GETTABLEKS                       R6 R0 K5 ["Src"]
+       49 GETTABLEKS                       R6 R6 K11 ["Util"]
+       51 GETTABLEKS                       R6 R6 K12 ["Constants"]
+       53 CALL                             R5 1 1
+       54 GETIMPORT                        R6 K4 [require]
+       56 GETTABLEKS                       R7 R0 K5 ["Src"]
+       58 GETTABLEKS                       R7 R7 K11 ["Util"]
+       60 GETTABLEKS                       R7 R7 K13 ["Types"]
+       62 CALL                             R6 1 1
+       63 GETIMPORT                        R7 K4 [require]
+       65 GETTABLEKS                       R8 R0 K5 ["Src"]
+       67 GETTABLEKS                       R8 R8 K14 ["Tests"]
+       69 GETTABLEKS                       R8 R8 K15 ["SyncFlag"]
+       71 CALL                             R7 1 1
+       72 DUPCLOSURE                       R8 K16 [PROTO_0]
+       73 DUPCLOSURE                       R9 K17 [PROTO_1]
+       74 DUPCLOSURE                       R10 K18 [PROTO_2]
+       75 DUPCLOSURE                       R11 K19 [PROTO_3]
+       76 DUPCLOSURE                       R12 K20 [PROTO_4]
+       77 DUPCLOSURE                       R13 K21 [PROTO_5]
+       78 DUPCLOSURE                       R14 K22 [PROTO_7]
+       79 CAPTURE                          VAL R7
+       80 CAPTURE                          VAL R3
+       81 DUPCLOSURE                       R15 K23 [PROTO_9]
+       82 CAPTURE                          VAL R7
+       83 CAPTURE                          VAL R1
+       84 DUPCLOSURE                       R16 K24 [PROTO_10]
+       85 CAPTURE                          VAL R2
+       86 CAPTURE                          VAL R5
+       87 CAPTURE                          VAL R4
+       88 DUPCLOSURE                       R17 K25 [PROTO_11]
+       89 CAPTURE                          VAL R13
+       90 CAPTURE                          VAL R14
+       91 DUPCLOSURE                       R18 K26 [PROTO_12]
+       92 CAPTURE                          VAL R15
+       93 DUPCLOSURE                       R19 K27 [PROTO_13]
+       94 DUPCLOSURE                       R20 K28 [PROTO_14]
+       95 DUPCLOSURE                       R21 K29 [PROTO_15]
+       96 DUPTABLE                         R22 K44 [{"generateCreator", "generatePluginData", "generateInstalledPluginData", "generateInstalledPluginDataMap", "generateFileAccessGrant", "pluginStoreDataFromInstalledPluginData", "loadStoreWithPluginList", "loadStoreWithPermissions", "loadStoreWithFileAccessGrants", "loadMockServiesAndStoreWithInstalledPluginData", "loadMockServicesAndStoreWithPluginPermissions", "generatePluginInfoUrl", "generatePluginInfoBody", "generatePluginInfoNetworkResponse"}]
+       97 SETTABLEKS                       R8 R22 K30 ["generateCreator"]
+       99 SETTABLEKS                       R9 R22 K31 ["generatePluginData"]
+      101 SETTABLEKS                       R10 R22 K32 ["generateInstalledPluginData"]
+      103 SETTABLEKS                       R11 R22 K33 ["generateInstalledPluginDataMap"]
+      105 SETTABLEKS                       R12 R22 K34 ["generateFileAccessGrant"]
+      107 SETTABLEKS                       R13 R22 K35 ["pluginStoreDataFromInstalledPluginData"]
+      109 SETTABLEKS                       R14 R22 K36 ["loadStoreWithPluginList"]
+      111 SETTABLEKS                       R15 R22 K37 ["loadStoreWithPermissions"]
+      113 SETTABLEKS                       R16 R22 K38 ["loadStoreWithFileAccessGrants"]
+      115 SETTABLEKS                       R17 R22 K39 ["loadMockServiesAndStoreWithInstalledPluginData"]
+      117 SETTABLEKS                       R18 R22 K40 ["loadMockServicesAndStoreWithPluginPermissions"]
+      119 SETTABLEKS                       R19 R22 K41 ["generatePluginInfoUrl"]
+      121 SETTABLEKS                       R20 R22 K42 ["generatePluginInfoBody"]
+      123 SETTABLEKS                       R21 R22 K43 ["generatePluginInfoNetworkResponse"]
+      125 RETURN                           R22 1

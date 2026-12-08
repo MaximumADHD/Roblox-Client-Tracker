@@ -11,7 +11,7 @@ PROTO_1:
         1 GETTABLEKS                       R0 R0 K0 ["arrowDestination"]
         3 GETUPVAL                         R1 0
         4 GETTABLEKS                       R1 R1 K1 ["arrowBendPoint"]
-        6 JUMPIFNOT                        R1 ; [+41]
+        6 JUMPIFNOT                        R1 ; [+39]
         7 GETUPVAL                         R4 0
         8 GETTABLEKS                       R4 R4 K0 ["arrowDestination"]
        10 GETTABLEKS                       R4 R4 K2 ["X"]
@@ -29,24 +29,22 @@ PROTO_1:
        29 GETTABLEKS                       R3 R3 K2 ["X"]
        31 GETTABLEKS                       R3 R3 K3 ["Scale"]
        33 ADD                              R1 R2 R3
-       34 GETIMPORT                        R2 K7 [UDim2.new]
+       34 GETIMPORT                        R2 K7 [UDim2.fromScale]
        36 MOVE                             R3 R1
-       37 LOADN                            R4 0
-       38 GETUPVAL                         R5 0
-       39 GETTABLEKS                       R5 R5 K4 ["arrowStart"]
-       41 GETTABLEKS                       R5 R5 K8 ["Y"]
-       43 GETTABLEKS                       R5 R5 K3 ["Scale"]
-       45 LOADN                            R6 0
-       46 CALL                             R2 4 1
-       47 MOVE                             R0 R2
-       48 NEWTABLE                         R1 0 3
-       50 GETUPVAL                         R2 0
-       51 GETTABLEKS                       R2 R2 K4 ["arrowStart"]
-       53 MOVE                             R3 R0
-       54 GETUPVAL                         R4 0
-       55 GETTABLEKS                       R4 R4 K0 ["arrowDestination"]
-       57 SETLIST                          R1 R2 3 [1]
-       59 RETURN                           R1 1
+       37 GETUPVAL                         R4 0
+       38 GETTABLEKS                       R4 R4 K4 ["arrowStart"]
+       40 GETTABLEKS                       R4 R4 K8 ["Y"]
+       42 GETTABLEKS                       R4 R4 K3 ["Scale"]
+       44 CALL                             R2 2 1
+       45 MOVE                             R0 R2
+       46 NEWTABLE                         R1 0 3
+       48 GETUPVAL                         R2 0
+       49 GETTABLEKS                       R2 R2 K4 ["arrowStart"]
+       51 MOVE                             R3 R0
+       52 GETUPVAL                         R4 0
+       53 GETTABLEKS                       R4 R4 K0 ["arrowDestination"]
+       55 SETLIST                          R1 R2 3 [1]
+       57 RETURN                           R1 1
 
 PROTO_2:
         0 GETUPVAL                         R0 0

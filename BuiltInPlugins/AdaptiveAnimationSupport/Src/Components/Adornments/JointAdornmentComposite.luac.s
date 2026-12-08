@@ -1343,8 +1343,8 @@ PROTO_32:
       342 SETTABLE                         R34 R26 R32
       343 FORGLOOP                         R29 2 ; [-57]
       345 LOADNIL                          R29
-      346 JUMPIFNOT                        R9 ; [+146]
-      347 JUMPIFNOT                        R11 ; [+145]
+      346 JUMPIFNOT                        R9 ; [+144]
+      347 JUMPIFNOT                        R11 ; [+143]
       348 GETUPVAL                         R30 11
       349 GETTABLEKS                       R30 R30 K59 ["createPortal"]
       351 GETUPVAL                         R31 2
@@ -1365,105 +1365,103 @@ PROTO_32:
       371 LOADN                            R42 0
       372 CALL                             R38 4 1
       373 SETTABLEKS                       R38 R37 K74 ["Size"]
-      375 GETIMPORT                        R38 K79 [UDim2.new]
-      377 LOADN                            R39 0
-      378 GETTABLEKS                       R40 R13 K80 ["X"]
-      380 LOADN                            R41 0
-      381 GETTABLEKS                       R42 R13 K81 ["Y"]
-      383 CALL                             R38 4 1
-      384 SETTABLEKS                       R38 R37 K75 ["Position"]
-      386 DUPTABLE                         R38 K83 [{"Tooltip"}]
-      387 GETUPVAL                         R39 2
-      388 GETTABLEKS                       R39 R39 K23 ["createElement"]
-      390 LOADK                            R40 K84 ["TextLabel"]
-      391 DUPTABLE                         R41 K96 [{["BackgroundColor3"], ["BackgroundTransparency"] = 0.25, ["TextColor3"], ["Font"], ["TextSize"] = 14, ["AutomaticSize"], ["BorderSizePixel"] = 0, ["Text"], ["ZIndex"] = 201}]
-      392 GETIMPORT                        R42 K97 [Color3.new]
-      394 LOADN                            R43 0
-      395 LOADN                            R44 0
-      396 LOADN                            R45 0
-      397 CALL                             R42 3 1
-      398 SETTABLEKS                       R42 R41 K85 ["BackgroundColor3"]
-      400 GETIMPORT                        R42 K97 [Color3.new]
-      402 LOADN                            R43 1
-      403 LOADN                            R44 1
-      404 LOADN                            R45 1
-      405 CALL                             R42 3 1
-      406 SETTABLEKS                       R42 R41 K87 ["TextColor3"]
-      408 GETIMPORT                        R42 K99 [Enum.Font.SourceSans]
-      410 SETTABLEKS                       R42 R41 K88 ["Font"]
-      412 GETIMPORT                        R42 K101 [Enum.AutomaticSize.XY]
-      414 SETTABLEKS                       R42 R41 K91 ["AutomaticSize"]
-      416 LOADK                            R42 K102 ["%*: %*"]
-      417 GETTABLEKS                       R44 R2 K103 ["ClassName"]
-      419 GETTABLEKS                       R45 R2 K11 ["Name"]
-      421 NAMECALL                         R42 R42 K104 ["format"]
-      423 CALL                             R42 3 1
-      424 SETTABLEKS                       R42 R41 K94 ["Text"]
-      426 DUPTABLE                         R42 K107 [{"UICorner", "Padding"}]
-      427 GETUPVAL                         R43 2
-      428 GETTABLEKS                       R43 R43 K23 ["createElement"]
-      430 LOADK                            R44 K105 ["UICorner"]
-      431 DUPTABLE                         R45 K109 [{"CornerRadius"}]
-      432 GETIMPORT                        R46 K111 [UDim.new]
-      434 LOADN                            R47 0
-      435 LOADN                            R48 6
-      436 CALL                             R46 2 1
-      437 SETTABLEKS                       R46 R45 K108 ["CornerRadius"]
-      439 CALL                             R43 2 1
-      440 SETTABLEKS                       R43 R42 K105 ["UICorner"]
-      442 GETUPVAL                         R43 2
-      443 GETTABLEKS                       R43 R43 K23 ["createElement"]
-      445 LOADK                            R44 K112 ["UIPadding"]
-      446 DUPTABLE                         R45 K117 [{"PaddingLeft", "PaddingRight", "PaddingTop", "PaddingBottom"}]
-      447 GETIMPORT                        R46 K111 [UDim.new]
-      449 LOADN                            R47 0
-      450 LOADN                            R48 8
-      451 CALL                             R46 2 1
-      452 SETTABLEKS                       R46 R45 K113 ["PaddingLeft"]
-      454 GETIMPORT                        R46 K111 [UDim.new]
-      456 LOADN                            R47 0
-      457 LOADN                            R48 8
-      458 CALL                             R46 2 1
-      459 SETTABLEKS                       R46 R45 K114 ["PaddingRight"]
-      461 GETIMPORT                        R46 K111 [UDim.new]
-      463 LOADN                            R47 0
-      464 LOADN                            R48 4
-      465 CALL                             R46 2 1
-      466 SETTABLEKS                       R46 R45 K115 ["PaddingTop"]
-      468 GETIMPORT                        R46 K111 [UDim.new]
-      470 LOADN                            R47 0
-      471 LOADN                            R48 4
-      472 CALL                             R46 2 1
-      473 SETTABLEKS                       R46 R45 K116 ["PaddingBottom"]
-      475 CALL                             R43 2 1
-      476 SETTABLEKS                       R43 R42 K106 ["Padding"]
-      478 CALL                             R39 3 1
-      479 SETTABLEKS                       R39 R38 K82 ["Tooltip"]
-      481 CALL                             R35 3 1
-      482 SETTABLEKS                       R35 R34 K69 ["Positioner"]
-      484 CALL                             R31 3 1
-      485 GETIMPORT                        R32 K119 [game]
-      487 LOADK                            R34 K120 ["CoreGui"]
-      488 NAMECALL                         R32 R32 K121 ["GetService"]
-      490 CALL                             R32 2 -1
-      491 CALL                             R30 -1 1
-      492 MOVE                             R29 R30
-      493 GETUPVAL                         R30 2
-      494 GETTABLEKS                       R30 R30 K23 ["createElement"]
-      496 GETUPVAL                         R31 2
-      497 GETTABLEKS                       R31 R31 K122 ["Fragment"]
-      499 LOADNIL                          R32
-      500 DUPTABLE                         R33 K125 [{"World", "TooltipPortal"}]
-      501 GETUPVAL                         R34 2
-      502 GETTABLEKS                       R34 R34 K23 ["createElement"]
-      504 LOADK                            R35 K126 ["Folder"]
-      505 LOADNIL                          R36
-      506 MOVE                             R37 R26
-      507 CALL                             R34 3 1
-      508 SETTABLEKS                       R34 R33 K123 ["World"]
-      510 SETTABLEKS                       R29 R33 K124 ["TooltipPortal"]
-      512 CALL                             R30 3 -1
-      513 RETURN                           R30 -1
+      375 GETIMPORT                        R38 K81 [UDim2.fromOffset]
+      377 GETTABLEKS                       R39 R13 K82 ["X"]
+      379 GETTABLEKS                       R40 R13 K83 ["Y"]
+      381 CALL                             R38 2 1
+      382 SETTABLEKS                       R38 R37 K75 ["Position"]
+      384 DUPTABLE                         R38 K85 [{"Tooltip"}]
+      385 GETUPVAL                         R39 2
+      386 GETTABLEKS                       R39 R39 K23 ["createElement"]
+      388 LOADK                            R40 K86 ["TextLabel"]
+      389 DUPTABLE                         R41 K98 [{["BackgroundColor3"], ["BackgroundTransparency"] = 0.25, ["TextColor3"], ["Font"], ["TextSize"] = 14, ["AutomaticSize"], ["BorderSizePixel"] = 0, ["Text"], ["ZIndex"] = 201}]
+      390 GETIMPORT                        R42 K99 [Color3.new]
+      392 LOADN                            R43 0
+      393 LOADN                            R44 0
+      394 LOADN                            R45 0
+      395 CALL                             R42 3 1
+      396 SETTABLEKS                       R42 R41 K87 ["BackgroundColor3"]
+      398 GETIMPORT                        R42 K99 [Color3.new]
+      400 LOADN                            R43 1
+      401 LOADN                            R44 1
+      402 LOADN                            R45 1
+      403 CALL                             R42 3 1
+      404 SETTABLEKS                       R42 R41 K89 ["TextColor3"]
+      406 GETIMPORT                        R42 K101 [Enum.Font.SourceSans]
+      408 SETTABLEKS                       R42 R41 K90 ["Font"]
+      410 GETIMPORT                        R42 K103 [Enum.AutomaticSize.XY]
+      412 SETTABLEKS                       R42 R41 K93 ["AutomaticSize"]
+      414 LOADK                            R42 K104 ["%*: %*"]
+      415 GETTABLEKS                       R44 R2 K105 ["ClassName"]
+      417 GETTABLEKS                       R45 R2 K11 ["Name"]
+      419 NAMECALL                         R42 R42 K106 ["format"]
+      421 CALL                             R42 3 1
+      422 SETTABLEKS                       R42 R41 K96 ["Text"]
+      424 DUPTABLE                         R42 K109 [{"UICorner", "Padding"}]
+      425 GETUPVAL                         R43 2
+      426 GETTABLEKS                       R43 R43 K23 ["createElement"]
+      428 LOADK                            R44 K107 ["UICorner"]
+      429 DUPTABLE                         R45 K111 [{"CornerRadius"}]
+      430 GETIMPORT                        R46 K113 [UDim.new]
+      432 LOADN                            R47 0
+      433 LOADN                            R48 6
+      434 CALL                             R46 2 1
+      435 SETTABLEKS                       R46 R45 K110 ["CornerRadius"]
+      437 CALL                             R43 2 1
+      438 SETTABLEKS                       R43 R42 K107 ["UICorner"]
+      440 GETUPVAL                         R43 2
+      441 GETTABLEKS                       R43 R43 K23 ["createElement"]
+      443 LOADK                            R44 K114 ["UIPadding"]
+      444 DUPTABLE                         R45 K119 [{"PaddingLeft", "PaddingRight", "PaddingTop", "PaddingBottom"}]
+      445 GETIMPORT                        R46 K113 [UDim.new]
+      447 LOADN                            R47 0
+      448 LOADN                            R48 8
+      449 CALL                             R46 2 1
+      450 SETTABLEKS                       R46 R45 K115 ["PaddingLeft"]
+      452 GETIMPORT                        R46 K113 [UDim.new]
+      454 LOADN                            R47 0
+      455 LOADN                            R48 8
+      456 CALL                             R46 2 1
+      457 SETTABLEKS                       R46 R45 K116 ["PaddingRight"]
+      459 GETIMPORT                        R46 K113 [UDim.new]
+      461 LOADN                            R47 0
+      462 LOADN                            R48 4
+      463 CALL                             R46 2 1
+      464 SETTABLEKS                       R46 R45 K117 ["PaddingTop"]
+      466 GETIMPORT                        R46 K113 [UDim.new]
+      468 LOADN                            R47 0
+      469 LOADN                            R48 4
+      470 CALL                             R46 2 1
+      471 SETTABLEKS                       R46 R45 K118 ["PaddingBottom"]
+      473 CALL                             R43 2 1
+      474 SETTABLEKS                       R43 R42 K108 ["Padding"]
+      476 CALL                             R39 3 1
+      477 SETTABLEKS                       R39 R38 K84 ["Tooltip"]
+      479 CALL                             R35 3 1
+      480 SETTABLEKS                       R35 R34 K69 ["Positioner"]
+      482 CALL                             R31 3 1
+      483 GETIMPORT                        R32 K121 [game]
+      485 LOADK                            R34 K122 ["CoreGui"]
+      486 NAMECALL                         R32 R32 K123 ["GetService"]
+      488 CALL                             R32 2 -1
+      489 CALL                             R30 -1 1
+      490 MOVE                             R29 R30
+      491 GETUPVAL                         R30 2
+      492 GETTABLEKS                       R30 R30 K23 ["createElement"]
+      494 GETUPVAL                         R31 2
+      495 GETTABLEKS                       R31 R31 K124 ["Fragment"]
+      497 LOADNIL                          R32
+      498 DUPTABLE                         R33 K127 [{"World", "TooltipPortal"}]
+      499 GETUPVAL                         R34 2
+      500 GETTABLEKS                       R34 R34 K23 ["createElement"]
+      502 LOADK                            R35 K128 ["Folder"]
+      503 LOADNIL                          R36
+      504 MOVE                             R37 R26
+      505 CALL                             R34 3 1
+      506 SETTABLEKS                       R34 R33 K125 ["World"]
+      508 SETTABLEKS                       R29 R33 K126 ["TooltipPortal"]
+      510 CALL                             R30 3 -1
+      511 RETURN                           R30 -1
 
 PROTO_33:
         0 JUMPIFNOTEQ                      R0 R1 ; [+3]

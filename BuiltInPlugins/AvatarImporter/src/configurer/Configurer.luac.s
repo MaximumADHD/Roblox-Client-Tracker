@@ -320,25 +320,23 @@ PROTO_13:
        21 MUL                              R11 R12 R13
        22 SETTABLEKS                       R9 R10 K10 ["Name"]
        24 GETTABLEKS                       R13 R2 K11 ["Position"]
-       26 GETIMPORT                        R14 K14 [UDim2.new]
+       26 GETIMPORT                        R14 K14 [UDim2.fromOffset]
        28 LOADN                            R15 0
-       29 LOADN                            R16 0
-       30 LOADN                            R17 0
-       31 MOVE                             R18 R11
-       32 CALL                             R14 4 1
-       33 ADD                              R12 R13 R14
-       34 SETTABLEKS                       R12 R10 K11 ["Position"]
-       36 GETTABLEKS                       R12 R10 K15 ["Description"]
-       38 SETTABLEKS                       R9 R12 K16 ["Text"]
-       40 GETUPVAL                         R12 0
-       41 MOVE                             R13 R10
-       42 CALL                             R12 1 0
-       43 LENGTH                           R13 R4
-       44 ADDK                             R12 R13 K6 [1]
-       45 SETTABLE                         R10 R4 R12
-       46 SETTABLEKS                       R1 R10 K17 ["Parent"]
-       48 FORGLOOP                         R5 2 ; [-38]
-       50 RETURN                           R4 1
+       29 MOVE                             R16 R11
+       30 CALL                             R14 2 1
+       31 ADD                              R12 R13 R14
+       32 SETTABLEKS                       R12 R10 K11 ["Position"]
+       34 GETTABLEKS                       R12 R10 K15 ["Description"]
+       36 SETTABLEKS                       R9 R12 K16 ["Text"]
+       38 GETUPVAL                         R12 0
+       39 MOVE                             R13 R10
+       40 CALL                             R12 1 0
+       41 LENGTH                           R13 R4
+       42 ADDK                             R12 R13 K6 [1]
+       43 SETTABLE                         R10 R4 R12
+       44 SETTABLEKS                       R1 R10 K17 ["Parent"]
+       46 FORGLOOP                         R5 2 ; [-36]
+       48 RETURN                           R4 1
 
 PROTO_14:
         0 GETIMPORT                        R1 K2 [Instance.new]
@@ -406,77 +404,73 @@ PROTO_15:
        59 RETURN                           R3 1
 
 PROTO_16:
-        0 GETIMPORT                        R2 K2 [UDim2.new]
-        2 LOADN                            R3 0
-        3 LOADN                            R4 5
-        4 LOADN                            R5 0
-        5 LOADN                            R6 0
-        6 CALL                             R2 4 1
-        7 GETIMPORT                        R3 K4 [Instance.new]
-        9 LOADK                            R4 K5 ["Frame"]
-       10 CALL                             R3 1 1
-       11 MOVE                             R1 R3
-       12 LOADK                            R3 K6 ["EntryBox"]
-       13 SETTABLEKS                       R3 R1 K7 ["Name"]
-       15 LOADN                            R3 1
-       16 SETTABLEKS                       R3 R1 K8 ["BackgroundTransparency"]
-       18 LOADN                            R3 0
-       19 SETTABLEKS                       R3 R1 K9 ["BorderSizePixel"]
-       21 GETIMPORT                        R3 K2 [UDim2.new]
-       23 LOADN                            R4 1
-       24 LOADN                            R5 -10
-       25 LOADN                            R6 0
-       26 LOADN                            R7 25
-       27 CALL                             R3 4 1
-       28 SETTABLEKS                       R3 R1 K10 ["Size"]
-       30 SETTABLEKS                       R2 R1 K11 ["Position"]
-       32 GETIMPORT                        R2 K4 [Instance.new]
-       34 LOADK                            R3 K12 ["TextLabel"]
-       35 CALL                             R2 1 1
-       36 LOADK                            R3 K13 ["Description"]
-       37 SETTABLEKS                       R3 R2 K7 ["Name"]
-       39 LOADN                            R3 1
-       40 SETTABLEKS                       R3 R2 K8 ["BackgroundTransparency"]
-       42 LOADN                            R3 0
-       43 SETTABLEKS                       R3 R2 K9 ["BorderSizePixel"]
-       45 GETIMPORT                        R3 K2 [UDim2.new]
-       47 LOADN                            R4 0
-       48 LOADN                            R5 0
-       49 LOADN                            R6 0
-       50 LOADN                            R7 0
-       51 CALL                             R3 4 1
-       52 SETTABLEKS                       R3 R2 K11 ["Position"]
-       54 GETIMPORT                        R3 K2 [UDim2.new]
-       56 LOADK                            R4 K14 [0.5]
-       57 LOADN                            R5 -5
-       58 LOADN                            R6 0
-       59 LOADN                            R7 25
-       60 CALL                             R3 4 1
-       61 SETTABLEKS                       R3 R2 K10 ["Size"]
-       63 GETIMPORT                        R3 K18 [Enum.Font.SourceSansBold]
-       65 SETTABLEKS                       R3 R2 K16 ["Font"]
-       67 LOADN                            R3 14
-       68 SETTABLEKS                       R3 R2 K19 ["TextSize"]
-       70 GETIMPORT                        R3 K22 [Color3.fromRGB]
-       72 LOADN                            R4 255
-       73 LOADN                            R5 255
-       74 LOADN                            R6 255
-       75 CALL                             R3 3 1
-       76 SETTABLEKS                       R3 R2 K23 ["TextColor3"]
-       78 LOADN                            R3 1
-       79 SETTABLEKS                       R3 R2 K24 ["TextStrokeTransparency"]
-       81 SETTABLEKS                       R1 R2 K25 ["Parent"]
-       83 GETUPVAL                         R3 0
-       84 MOVE                             R4 R1
-       85 MOVE                             R5 R0
-       86 GETIMPORT                        R6 K2 [UDim2.new]
-       88 LOADK                            R7 K14 [0.5]
-       89 LOADN                            R8 0
-       90 LOADN                            R9 0
-       91 LOADN                            R10 0
-       92 CALL                             R6 4 -1
-       93 CALL                             R3 -1 0
-       94 RETURN                           R1 1
+        0 GETIMPORT                        R2 K2 [UDim2.fromOffset]
+        2 LOADN                            R3 5
+        3 LOADN                            R4 0
+        4 CALL                             R2 2 1
+        5 GETIMPORT                        R3 K5 [Instance.new]
+        7 LOADK                            R4 K6 ["Frame"]
+        8 CALL                             R3 1 1
+        9 MOVE                             R1 R3
+       10 LOADK                            R3 K7 ["EntryBox"]
+       11 SETTABLEKS                       R3 R1 K8 ["Name"]
+       13 LOADN                            R3 1
+       14 SETTABLEKS                       R3 R1 K9 ["BackgroundTransparency"]
+       16 LOADN                            R3 0
+       17 SETTABLEKS                       R3 R1 K10 ["BorderSizePixel"]
+       19 GETIMPORT                        R3 K11 [UDim2.new]
+       21 LOADN                            R4 1
+       22 LOADN                            R5 -10
+       23 LOADN                            R6 0
+       24 LOADN                            R7 25
+       25 CALL                             R3 4 1
+       26 SETTABLEKS                       R3 R1 K12 ["Size"]
+       28 SETTABLEKS                       R2 R1 K13 ["Position"]
+       30 GETIMPORT                        R2 K5 [Instance.new]
+       32 LOADK                            R3 K14 ["TextLabel"]
+       33 CALL                             R2 1 1
+       34 LOADK                            R3 K15 ["Description"]
+       35 SETTABLEKS                       R3 R2 K8 ["Name"]
+       37 LOADN                            R3 1
+       38 SETTABLEKS                       R3 R2 K9 ["BackgroundTransparency"]
+       40 LOADN                            R3 0
+       41 SETTABLEKS                       R3 R2 K10 ["BorderSizePixel"]
+       43 GETIMPORT                        R3 K11 [UDim2.new]
+       45 LOADN                            R4 0
+       46 LOADN                            R5 0
+       47 LOADN                            R6 0
+       48 LOADN                            R7 0
+       49 CALL                             R3 4 1
+       50 SETTABLEKS                       R3 R2 K13 ["Position"]
+       52 GETIMPORT                        R3 K11 [UDim2.new]
+       54 LOADK                            R4 K16 [0.5]
+       55 LOADN                            R5 -5
+       56 LOADN                            R6 0
+       57 LOADN                            R7 25
+       58 CALL                             R3 4 1
+       59 SETTABLEKS                       R3 R2 K12 ["Size"]
+       61 GETIMPORT                        R3 K20 [Enum.Font.SourceSansBold]
+       63 SETTABLEKS                       R3 R2 K18 ["Font"]
+       65 LOADN                            R3 14
+       66 SETTABLEKS                       R3 R2 K21 ["TextSize"]
+       68 GETIMPORT                        R3 K24 [Color3.fromRGB]
+       70 LOADN                            R4 255
+       71 LOADN                            R5 255
+       72 LOADN                            R6 255
+       73 CALL                             R3 3 1
+       74 SETTABLEKS                       R3 R2 K25 ["TextColor3"]
+       76 LOADN                            R3 1
+       77 SETTABLEKS                       R3 R2 K26 ["TextStrokeTransparency"]
+       79 SETTABLEKS                       R1 R2 K27 ["Parent"]
+       81 GETUPVAL                         R3 0
+       82 MOVE                             R4 R1
+       83 MOVE                             R5 R0
+       84 GETIMPORT                        R6 K29 [UDim2.fromScale]
+       86 LOADK                            R7 K16 [0.5]
+       87 LOADN                            R8 0
+       88 CALL                             R6 2 -1
+       89 CALL                             R3 -1 0
+       90 RETURN                           R1 1
 
 PROTO_17:
         0 GETIMPORT                        R2 K2 [Instance.new]
@@ -683,85 +677,81 @@ PROTO_22:
        93 RETURN                           R0 0
 
 PROTO_23:
-        0 GETIMPORT                        R3 K2 [UDim2.new]
-        2 LOADN                            R4 0
-        3 LOADN                            R5 5
-        4 LOADN                            R6 0
-        5 LOADN                            R7 45
-        6 CALL                             R3 4 1
-        7 GETIMPORT                        R4 K4 [Instance.new]
-        9 LOADK                            R5 K5 ["Frame"]
-       10 CALL                             R4 1 1
-       11 MOVE                             R2 R4
-       12 LOADK                            R4 K6 ["EntryBox"]
-       13 SETTABLEKS                       R4 R2 K7 ["Name"]
-       15 LOADN                            R4 1
-       16 SETTABLEKS                       R4 R2 K8 ["BackgroundTransparency"]
-       18 LOADN                            R4 0
-       19 SETTABLEKS                       R4 R2 K9 ["BorderSizePixel"]
-       21 GETIMPORT                        R4 K2 [UDim2.new]
-       23 LOADN                            R5 1
-       24 LOADN                            R6 -10
-       25 LOADN                            R7 0
-       26 LOADN                            R8 25
-       27 CALL                             R4 4 1
-       28 SETTABLEKS                       R4 R2 K10 ["Size"]
-       30 SETTABLEKS                       R3 R2 K11 ["Position"]
-       32 GETUPVAL                         R3 0
-       33 MOVE                             R4 R2
-       34 LOADK                            R5 K12 ["BaseTextureId"]
-       35 GETIMPORT                        R6 K2 [UDim2.new]
-       37 LOADN                            R7 0
-       38 LOADN                            R8 0
-       39 LOADN                            R9 0
-       40 LOADN                            R10 0
-       41 CALL                             R6 4 -1
-       42 CALL                             R3 -1 1
-       43 GETUPVAL                         R4 0
-       44 MOVE                             R5 R2
-       45 LOADK                            R6 K13 ["OverlayTextureId"]
-       46 GETIMPORT                        R7 K2 [UDim2.new]
-       48 LOADK                            R8 K14 [0.5]
-       49 LOADN                            R9 0
-       50 LOADN                            R10 0
-       51 LOADN                            R11 0
-       52 CALL                             R7 4 -1
-       53 CALL                             R4 -1 1
-       54 GETUPVAL                         R5 1
-       55 MOVE                             R6 R2
-       56 CALL                             R5 1 0
-       57 NEWCLOSURE                       R5 P0
-       58 CAPTURE                          UPVAL U2
-       59 CAPTURE                          VAL R0
-       60 LOADK                            R8 K15 ["Text"]
-       61 NAMECALL                         R6 R3 K16 ["GetPropertyChangedSignal"]
-       63 CALL                             R6 2 1
-       64 NEWCLOSURE                       R8 P1
-       65 CAPTURE                          VAL R3
-       66 CAPTURE                          UPVAL U2
-       67 CAPTURE                          VAL R0
-       68 NAMECALL                         R6 R6 K17 ["Connect"]
-       70 CALL                             R6 2 0
-       71 LOADK                            R8 K15 ["Text"]
-       72 NAMECALL                         R6 R4 K16 ["GetPropertyChangedSignal"]
-       74 CALL                             R6 2 1
-       75 NEWCLOSURE                       R8 P2
-       76 CAPTURE                          VAL R4
-       77 CAPTURE                          UPVAL U2
-       78 CAPTURE                          VAL R0
-       79 NAMECALL                         R6 R6 K17 ["Connect"]
-       81 CALL                             R6 2 0
-       82 GETTABLEKS                       R6 R0 K18 ["_onConfigureStarted"]
-       84 GETTABLEKS                       R6 R6 K19 ["Event"]
-       86 NEWCLOSURE                       R8 P3
-       87 CAPTURE                          VAL R0
-       88 CAPTURE                          UPVAL U2
-       89 CAPTURE                          VAL R3
-       90 CAPTURE                          VAL R4
-       91 NAMECALL                         R6 R6 K17 ["Connect"]
-       93 CALL                             R6 2 0
-       94 SETTABLEKS                       R1 R2 K20 ["Parent"]
-       96 RETURN                           R0 0
+        0 GETIMPORT                        R3 K2 [UDim2.fromOffset]
+        2 LOADN                            R4 5
+        3 LOADN                            R5 45
+        4 CALL                             R3 2 1
+        5 GETIMPORT                        R4 K5 [Instance.new]
+        7 LOADK                            R5 K6 ["Frame"]
+        8 CALL                             R4 1 1
+        9 MOVE                             R2 R4
+       10 LOADK                            R4 K7 ["EntryBox"]
+       11 SETTABLEKS                       R4 R2 K8 ["Name"]
+       13 LOADN                            R4 1
+       14 SETTABLEKS                       R4 R2 K9 ["BackgroundTransparency"]
+       16 LOADN                            R4 0
+       17 SETTABLEKS                       R4 R2 K10 ["BorderSizePixel"]
+       19 GETIMPORT                        R4 K11 [UDim2.new]
+       21 LOADN                            R5 1
+       22 LOADN                            R6 -10
+       23 LOADN                            R7 0
+       24 LOADN                            R8 25
+       25 CALL                             R4 4 1
+       26 SETTABLEKS                       R4 R2 K12 ["Size"]
+       28 SETTABLEKS                       R3 R2 K13 ["Position"]
+       30 GETUPVAL                         R3 0
+       31 MOVE                             R4 R2
+       32 LOADK                            R5 K14 ["BaseTextureId"]
+       33 GETIMPORT                        R6 K11 [UDim2.new]
+       35 LOADN                            R7 0
+       36 LOADN                            R8 0
+       37 LOADN                            R9 0
+       38 LOADN                            R10 0
+       39 CALL                             R6 4 -1
+       40 CALL                             R3 -1 1
+       41 GETUPVAL                         R4 0
+       42 MOVE                             R5 R2
+       43 LOADK                            R6 K15 ["OverlayTextureId"]
+       44 GETIMPORT                        R7 K17 [UDim2.fromScale]
+       46 LOADK                            R8 K18 [0.5]
+       47 LOADN                            R9 0
+       48 CALL                             R7 2 -1
+       49 CALL                             R4 -1 1
+       50 GETUPVAL                         R5 1
+       51 MOVE                             R6 R2
+       52 CALL                             R5 1 0
+       53 NEWCLOSURE                       R5 P0
+       54 CAPTURE                          UPVAL U2
+       55 CAPTURE                          VAL R0
+       56 LOADK                            R8 K19 ["Text"]
+       57 NAMECALL                         R6 R3 K20 ["GetPropertyChangedSignal"]
+       59 CALL                             R6 2 1
+       60 NEWCLOSURE                       R8 P1
+       61 CAPTURE                          VAL R3
+       62 CAPTURE                          UPVAL U2
+       63 CAPTURE                          VAL R0
+       64 NAMECALL                         R6 R6 K21 ["Connect"]
+       66 CALL                             R6 2 0
+       67 LOADK                            R8 K19 ["Text"]
+       68 NAMECALL                         R6 R4 K20 ["GetPropertyChangedSignal"]
+       70 CALL                             R6 2 1
+       71 NEWCLOSURE                       R8 P2
+       72 CAPTURE                          VAL R4
+       73 CAPTURE                          UPVAL U2
+       74 CAPTURE                          VAL R0
+       75 NAMECALL                         R6 R6 K21 ["Connect"]
+       77 CALL                             R6 2 0
+       78 GETTABLEKS                       R6 R0 K22 ["_onConfigureStarted"]
+       80 GETTABLEKS                       R6 R6 K23 ["Event"]
+       82 NEWCLOSURE                       R8 P3
+       83 CAPTURE                          VAL R0
+       84 CAPTURE                          UPVAL U2
+       85 CAPTURE                          VAL R3
+       86 CAPTURE                          VAL R4
+       87 NAMECALL                         R6 R6 K21 ["Connect"]
+       89 CALL                             R6 2 0
+       90 SETTABLEKS                       R1 R2 K24 ["Parent"]
+       92 RETURN                           R0 0
 
 PROTO_24:
         0 GETUPVAL                         R2 0
@@ -817,28 +807,26 @@ PROTO_25:
        18 LOADN                            R7 175
        19 CALL                             R3 4 1
        20 SETTABLEKS                       R3 R2 K10 ["Size"]
-       22 GETIMPORT                        R3 K9 [UDim2.new]
+       22 GETIMPORT                        R3 K12 [UDim2.fromOffset]
        24 LOADN                            R4 0
-       25 LOADN                            R5 0
-       26 LOADN                            R6 0
-       27 LOADN                            R7 125
-       28 CALL                             R3 4 1
-       29 SETTABLEKS                       R3 R2 K11 ["Position"]
-       31 GETUPVAL                         R3 0
-       32 LOADK                            R4 K12 ["MeshId"]
-       33 CALL                             R3 1 1
-       34 GETTABLEKS                       R4 R0 K13 ["_onConfigureStarted"]
-       36 GETTABLEKS                       R4 R4 K14 ["Event"]
-       38 NEWCLOSURE                       R6 P0
-       39 CAPTURE                          VAL R2
-       40 CAPTURE                          UPVAL U1
-       41 CAPTURE                          VAL R0
-       42 CAPTURE                          VAL R3
-       43 CAPTURE                          UPVAL U2
-       44 NAMECALL                         R4 R4 K15 ["Connect"]
-       46 CALL                             R4 2 0
-       47 SETTABLEKS                       R1 R2 K16 ["Parent"]
-       49 RETURN                           R0 0
+       25 LOADN                            R5 125
+       26 CALL                             R3 2 1
+       27 SETTABLEKS                       R3 R2 K13 ["Position"]
+       29 GETUPVAL                         R3 0
+       30 LOADK                            R4 K14 ["MeshId"]
+       31 CALL                             R3 1 1
+       32 GETTABLEKS                       R4 R0 K15 ["_onConfigureStarted"]
+       34 GETTABLEKS                       R4 R4 K16 ["Event"]
+       36 NEWCLOSURE                       R6 P0
+       37 CAPTURE                          VAL R2
+       38 CAPTURE                          UPVAL U1
+       39 CAPTURE                          VAL R0
+       40 CAPTURE                          VAL R3
+       41 CAPTURE                          UPVAL U2
+       42 NAMECALL                         R4 R4 K17 ["Connect"]
+       44 CALL                             R4 2 0
+       45 SETTABLEKS                       R1 R2 K18 ["Parent"]
+       47 RETURN                           R0 0
 
 PROTO_26:
         0 JUMPIFEQKS                       R0 K0 [""] ; [+26]
@@ -916,40 +904,38 @@ PROTO_29:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["TextureId"]
         2 CALL                             R2 1 1
-        3 GETIMPORT                        R3 K3 [UDim2.new]
-        5 LOADN                            R4 0
-        6 LOADN                            R5 5
-        7 LOADN                            R6 0
-        8 LOADN                            R7 315
-        9 CALL                             R3 4 1
-       10 SETTABLEKS                       R3 R2 K4 ["Position"]
-       12 NEWCLOSURE                       R3 P0
-       13 CAPTURE                          VAL R2
-       14 CAPTURE                          UPVAL U1
-       15 CAPTURE                          VAL R0
-       16 GETTABLEKS                       R4 R2 K5 ["Description"]
-       18 LOADK                            R5 K6 ["Texture ID:"]
-       19 SETTABLEKS                       R5 R4 K7 ["Text"]
-       21 GETTABLEKS                       R4 R2 K0 ["TextureId"]
-       23 LOADK                            R6 K7 ["Text"]
-       24 NAMECALL                         R4 R4 K8 ["GetPropertyChangedSignal"]
-       26 CALL                             R4 2 1
-       27 NEWCLOSURE                       R6 P1
-       28 CAPTURE                          VAL R2
-       29 CAPTURE                          UPVAL U1
-       30 CAPTURE                          VAL R0
-       31 NAMECALL                         R4 R4 K9 ["Connect"]
-       33 CALL                             R4 2 0
-       34 GETTABLEKS                       R4 R0 K10 ["_onConfigureStarted"]
-       36 GETTABLEKS                       R4 R4 K11 ["Event"]
-       38 NEWCLOSURE                       R6 P2
-       39 CAPTURE                          UPVAL U1
-       40 CAPTURE                          VAL R2
-       41 CAPTURE                          VAL R0
-       42 NAMECALL                         R4 R4 K9 ["Connect"]
-       44 CALL                             R4 2 0
-       45 SETTABLEKS                       R1 R2 K12 ["Parent"]
-       47 RETURN                           R0 0
+        3 GETIMPORT                        R3 K3 [UDim2.fromOffset]
+        5 LOADN                            R4 5
+        6 LOADN                            R5 315
+        7 CALL                             R3 2 1
+        8 SETTABLEKS                       R3 R2 K4 ["Position"]
+       10 NEWCLOSURE                       R3 P0
+       11 CAPTURE                          VAL R2
+       12 CAPTURE                          UPVAL U1
+       13 CAPTURE                          VAL R0
+       14 GETTABLEKS                       R4 R2 K5 ["Description"]
+       16 LOADK                            R5 K6 ["Texture ID:"]
+       17 SETTABLEKS                       R5 R4 K7 ["Text"]
+       19 GETTABLEKS                       R4 R2 K0 ["TextureId"]
+       21 LOADK                            R6 K7 ["Text"]
+       22 NAMECALL                         R4 R4 K8 ["GetPropertyChangedSignal"]
+       24 CALL                             R4 2 1
+       25 NEWCLOSURE                       R6 P1
+       26 CAPTURE                          VAL R2
+       27 CAPTURE                          UPVAL U1
+       28 CAPTURE                          VAL R0
+       29 NAMECALL                         R4 R4 K9 ["Connect"]
+       31 CALL                             R4 2 0
+       32 GETTABLEKS                       R4 R0 K10 ["_onConfigureStarted"]
+       34 GETTABLEKS                       R4 R4 K11 ["Event"]
+       36 NEWCLOSURE                       R6 P2
+       37 CAPTURE                          UPVAL U1
+       38 CAPTURE                          VAL R2
+       39 CAPTURE                          VAL R0
+       40 NAMECALL                         R4 R4 K9 ["Connect"]
+       42 CALL                             R4 2 0
+       43 SETTABLEKS                       R1 R2 K12 ["Parent"]
+       45 RETURN                           R0 0
 
 PROTO_30:
         0 GETIMPORT                        R2 K2 [Instance.new]
@@ -961,67 +947,59 @@ PROTO_30:
         8 SETTABLEKS                       R3 R2 K6 ["BackgroundTransparency"]
        10 LOADN                            R3 0
        11 SETTABLEKS                       R3 R2 K7 ["BorderSizePixel"]
-       13 GETIMPORT                        R3 K9 [UDim2.new]
+       13 GETIMPORT                        R3 K10 [UDim2.fromOffset]
        15 LOADN                            R4 0
-       16 LOADN                            R5 0
-       17 LOADN                            R6 0
-       18 LOADN                            R7 40
-       19 CALL                             R3 4 1
-       20 SETTABLEKS                       R3 R2 K10 ["Position"]
-       22 GETIMPORT                        R3 K9 [UDim2.new]
-       24 LOADK                            R4 K11 [0.5]
-       25 LOADN                            R5 0
-       26 LOADN                            R6 1
-       27 LOADN                            R7 -25
-       28 CALL                             R3 4 1
-       29 SETTABLEKS                       R3 R2 K12 ["Size"]
-       31 LOADN                            R3 2
-       32 SETTABLEKS                       R3 R2 K13 ["ZIndex"]
-       34 GETUPVAL                         R3 0
-       35 MOVE                             R4 R2
-       36 LOADK                            R5 K4 ["R6"]
-       37 CALL                             R3 2 0
-       38 GETUPVAL                         R3 1
-       39 MOVE                             R4 R2
-       40 LOADK                            R5 K14 ["Enter Texture IDs"]
-       41 GETIMPORT                        R6 K9 [UDim2.new]
-       43 LOADN                            R7 0
-       44 LOADN                            R8 5
-       45 LOADN                            R9 0
-       46 LOADN                            R10 20
-       47 CALL                             R6 4 -1
-       48 CALL                             R3 -1 0
-       49 MOVE                             R5 R2
-       50 NAMECALL                         R3 R0 K15 ["_constructR6TextureBoxes"]
-       52 CALL                             R3 2 0
-       53 GETUPVAL                         R3 1
-       54 MOVE                             R4 R2
-       55 LOADK                            R5 K16 ["Enter Character Mesh IDs"]
-       56 GETIMPORT                        R6 K9 [UDim2.new]
-       58 LOADN                            R7 0
-       59 LOADN                            R8 5
-       60 LOADN                            R9 0
-       61 LOADN                            R10 100
-       62 CALL                             R6 4 -1
-       63 CALL                             R3 -1 0
-       64 MOVE                             R5 R2
-       65 NAMECALL                         R3 R0 K17 ["_constructR6MeshBoxes"]
-       67 CALL                             R3 2 0
-       68 GETUPVAL                         R3 1
-       69 MOVE                             R4 R2
-       70 LOADK                            R5 K18 ["Face Texture ID"]
-       71 GETIMPORT                        R6 K9 [UDim2.new]
-       73 LOADN                            R7 0
-       74 LOADN                            R8 5
-       75 LOADN                            R9 0
-       76 LOADN                            R10 290
-       77 CALL                             R6 4 -1
-       78 CALL                             R3 -1 0
-       79 MOVE                             R5 R2
-       80 NAMECALL                         R3 R0 K19 ["_constructFaceTextureEntry"]
-       82 CALL                             R3 2 0
-       83 SETTABLEKS                       R1 R2 K20 ["Parent"]
-       85 RETURN                           R0 0
+       16 LOADN                            R5 40
+       17 CALL                             R3 2 1
+       18 SETTABLEKS                       R3 R2 K11 ["Position"]
+       20 GETIMPORT                        R3 K12 [UDim2.new]
+       22 LOADK                            R4 K13 [0.5]
+       23 LOADN                            R5 0
+       24 LOADN                            R6 1
+       25 LOADN                            R7 -25
+       26 CALL                             R3 4 1
+       27 SETTABLEKS                       R3 R2 K14 ["Size"]
+       29 LOADN                            R3 2
+       30 SETTABLEKS                       R3 R2 K15 ["ZIndex"]
+       32 GETUPVAL                         R3 0
+       33 MOVE                             R4 R2
+       34 LOADK                            R5 K4 ["R6"]
+       35 CALL                             R3 2 0
+       36 GETUPVAL                         R3 1
+       37 MOVE                             R4 R2
+       38 LOADK                            R5 K16 ["Enter Texture IDs"]
+       39 GETIMPORT                        R6 K10 [UDim2.fromOffset]
+       41 LOADN                            R7 5
+       42 LOADN                            R8 20
+       43 CALL                             R6 2 -1
+       44 CALL                             R3 -1 0
+       45 MOVE                             R5 R2
+       46 NAMECALL                         R3 R0 K17 ["_constructR6TextureBoxes"]
+       48 CALL                             R3 2 0
+       49 GETUPVAL                         R3 1
+       50 MOVE                             R4 R2
+       51 LOADK                            R5 K18 ["Enter Character Mesh IDs"]
+       52 GETIMPORT                        R6 K10 [UDim2.fromOffset]
+       54 LOADN                            R7 5
+       55 LOADN                            R8 100
+       56 CALL                             R6 2 -1
+       57 CALL                             R3 -1 0
+       58 MOVE                             R5 R2
+       59 NAMECALL                         R3 R0 K19 ["_constructR6MeshBoxes"]
+       61 CALL                             R3 2 0
+       62 GETUPVAL                         R3 1
+       63 MOVE                             R4 R2
+       64 LOADK                            R5 K20 ["Face Texture ID"]
+       65 GETIMPORT                        R6 K10 [UDim2.fromOffset]
+       67 LOADN                            R7 5
+       68 LOADN                            R8 290
+       69 CALL                             R6 2 -1
+       70 CALL                             R3 -1 0
+       71 MOVE                             R5 R2
+       72 NAMECALL                         R3 R0 K21 ["_constructFaceTextureEntry"]
+       74 CALL                             R3 2 0
+       75 SETTABLEKS                       R1 R2 K22 ["Parent"]
+       77 RETURN                           R0 0
 
 PROTO_31:
         0 GETUPVAL                         R1 0
@@ -1077,28 +1055,26 @@ PROTO_32:
        18 LOADN                            R7 -20
        19 CALL                             R3 4 1
        20 SETTABLEKS                       R3 R2 K10 ["Size"]
-       22 GETIMPORT                        R3 K9 [UDim2.new]
+       22 GETIMPORT                        R3 K12 [UDim2.fromOffset]
        24 LOADN                            R4 0
-       25 LOADN                            R5 0
-       26 LOADN                            R6 0
-       27 LOADN                            R7 45
-       28 CALL                             R3 4 1
-       29 SETTABLEKS                       R3 R2 K11 ["Position"]
-       31 GETUPVAL                         R3 0
-       32 LOADK                            R4 K12 ["TextureID"]
-       33 CALL                             R3 1 1
-       34 GETTABLEKS                       R4 R0 K13 ["_onConfigureStarted"]
-       36 GETTABLEKS                       R4 R4 K14 ["Event"]
-       38 NEWCLOSURE                       R6 P0
-       39 CAPTURE                          VAL R2
-       40 CAPTURE                          UPVAL U1
-       41 CAPTURE                          VAL R0
-       42 CAPTURE                          VAL R3
-       43 CAPTURE                          UPVAL U2
-       44 NAMECALL                         R4 R4 K15 ["Connect"]
-       46 CALL                             R4 2 0
-       47 SETTABLEKS                       R1 R2 K16 ["Parent"]
-       49 RETURN                           R0 0
+       25 LOADN                            R5 45
+       26 CALL                             R3 2 1
+       27 SETTABLEKS                       R3 R2 K13 ["Position"]
+       29 GETUPVAL                         R3 0
+       30 LOADK                            R4 K14 ["TextureID"]
+       31 CALL                             R3 1 1
+       32 GETTABLEKS                       R4 R0 K15 ["_onConfigureStarted"]
+       34 GETTABLEKS                       R4 R4 K16 ["Event"]
+       36 NEWCLOSURE                       R6 P0
+       37 CAPTURE                          VAL R2
+       38 CAPTURE                          UPVAL U1
+       39 CAPTURE                          VAL R0
+       40 CAPTURE                          VAL R3
+       41 CAPTURE                          UPVAL U2
+       42 NAMECALL                         R4 R4 K17 ["Connect"]
+       44 CALL                             R4 2 0
+       45 SETTABLEKS                       R1 R2 K18 ["Parent"]
+       47 RETURN                           R0 0
 
 PROTO_33:
         0 GETIMPORT                        R2 K2 [Instance.new]
@@ -1133,18 +1109,16 @@ PROTO_33:
        38 GETUPVAL                         R3 1
        39 MOVE                             R4 R2
        40 LOADK                            R5 K14 ["Enter Texture IDs"]
-       41 GETIMPORT                        R6 K9 [UDim2.new]
-       43 LOADN                            R7 0
-       44 LOADN                            R8 5
-       45 LOADN                            R9 0
-       46 LOADN                            R10 20
-       47 CALL                             R6 4 -1
-       48 CALL                             R3 -1 0
-       49 MOVE                             R5 R2
-       50 NAMECALL                         R3 R0 K15 ["_constructConfigureTextures"]
-       52 CALL                             R3 2 0
-       53 SETTABLEKS                       R1 R2 K16 ["Parent"]
-       55 RETURN                           R0 0
+       41 GETIMPORT                        R6 K16 [UDim2.fromOffset]
+       43 LOADN                            R7 5
+       44 LOADN                            R8 20
+       45 CALL                             R6 2 -1
+       46 CALL                             R3 -1 0
+       47 MOVE                             R5 R2
+       48 NAMECALL                         R3 R0 K17 ["_constructConfigureTextures"]
+       50 CALL                             R3 2 0
+       51 SETTABLEKS                       R1 R2 K18 ["Parent"]
+       53 RETURN                           R0 0
 
 PROTO_34:
         0 GETUPVAL                         R0 0
@@ -1183,254 +1157,246 @@ PROTO_36:
        29 LOADN                            R7 -250
        30 CALL                             R3 4 1
        31 SETTABLEKS                       R3 R2 K16 ["Position"]
-       33 GETIMPORT                        R3 K15 [UDim2.new]
-       35 LOADN                            R4 0
-       36 LOADN                            R5 600
-       37 LOADN                            R6 0
-       38 LOADN                            R7 400
-       39 CALL                             R3 4 1
-       40 SETTABLEKS                       R3 R2 K17 ["Size"]
-       42 GETIMPORT                        R3 K2 [Instance.new]
-       44 LOADK                            R4 K3 ["Frame"]
-       45 CALL                             R3 1 1
-       46 LOADK                            R4 K18 ["Divide"]
-       47 SETTABLEKS                       R4 R3 K5 ["Name"]
-       49 GETIMPORT                        R4 K9 [Color3.fromRGB]
-       51 LOADN                            R5 255
-       52 LOADN                            R6 165
-       53 LOADN                            R7 10
-       54 CALL                             R4 3 1
-       55 SETTABLEKS                       R4 R3 K10 ["BackgroundColor3"]
-       57 LOADN                            R4 0
-       58 SETTABLEKS                       R4 R3 K12 ["BackgroundTransparency"]
-       60 GETIMPORT                        R4 K9 [Color3.fromRGB]
-       62 LOADN                            R5 27
-       63 LOADN                            R6 42
-       64 LOADN                            R7 53
-       65 CALL                             R4 3 1
-       66 SETTABLEKS                       R4 R3 K19 ["BorderColor3"]
-       68 GETIMPORT                        R4 K15 [UDim2.new]
-       70 LOADK                            R5 K11 [0.5]
-       71 LOADN                            R6 2
-       72 LOADN                            R7 0
-       73 LOADN                            R8 60
-       74 CALL                             R4 4 1
-       75 SETTABLEKS                       R4 R3 K16 ["Position"]
-       77 GETIMPORT                        R4 K15 [UDim2.new]
-       79 LOADN                            R5 0
-       80 LOADN                            R6 2
-       81 LOADN                            R7 1
-       82 LOADN                            R8 -66
-       83 CALL                             R4 4 1
-       84 SETTABLEKS                       R4 R3 K17 ["Size"]
-       86 SETTABLEKS                       R2 R3 K20 ["Parent"]
-       88 GETIMPORT                        R4 K2 [Instance.new]
-       90 LOADK                            R5 K21 ["TextLabel"]
-       91 CALL                             R4 1 1
-       92 LOADK                            R5 K22 ["Title"]
-       93 SETTABLEKS                       R5 R4 K5 ["Name"]
-       95 LOADK                            R5 K23 ["Configure Imported Rig"]
-       96 SETTABLEKS                       R5 R4 K24 ["Text"]
-       98 GETIMPORT                        R5 K9 [Color3.fromRGB]
-      100 LOADN                            R6 49
-      101 LOADN                            R7 49
-      102 LOADN                            R8 49
-      103 CALL                             R5 3 1
-      104 SETTABLEKS                       R5 R4 K10 ["BackgroundColor3"]
-      106 LOADN                            R5 1
-      107 SETTABLEKS                       R5 R4 K12 ["BackgroundTransparency"]
-      109 LOADN                            R5 0
-      110 SETTABLEKS                       R5 R4 K13 ["BorderSizePixel"]
-      112 GETIMPORT                        R5 K15 [UDim2.new]
-      114 LOADN                            R6 0
-      115 LOADN                            R7 15
-      116 LOADN                            R8 0
-      117 LOADN                            R9 5
-      118 CALL                             R5 4 1
-      119 SETTABLEKS                       R5 R4 K16 ["Position"]
-      121 GETIMPORT                        R5 K15 [UDim2.new]
-      123 LOADN                            R6 1
-      124 LOADN                            R7 0
-      125 LOADN                            R8 0
-      126 LOADN                            R9 40
-      127 CALL                             R5 4 1
-      128 SETTABLEKS                       R5 R4 K17 ["Size"]
-      130 LOADN                            R5 18
-      131 SETTABLEKS                       R5 R4 K25 ["TextSize"]
-      133 GETIMPORT                        R5 K29 [Enum.Font.SourceSansBold]
-      135 SETTABLEKS                       R5 R4 K27 ["Font"]
-      137 LOADN                            R5 1
-      138 SETTABLEKS                       R5 R4 K30 ["TextStrokeTransparency"]
-      140 GETIMPORT                        R5 K9 [Color3.fromRGB]
-      142 LOADN                            R6 255
-      143 LOADN                            R7 255
-      144 LOADN                            R8 255
-      145 CALL                             R5 3 1
-      146 SETTABLEKS                       R5 R4 K31 ["TextColor3"]
-      148 SETTABLEKS                       R2 R4 K20 ["Parent"]
-      150 GETIMPORT                        R5 K2 [Instance.new]
-      152 LOADK                            R6 K21 ["TextLabel"]
-      153 CALL                             R5 1 1
-      154 LOADK                            R6 K32 ["Topbar"]
-      155 SETTABLEKS                       R6 R5 K5 ["Name"]
-      157 GETIMPORT                        R6 K9 [Color3.fromRGB]
-      159 LOADN                            R7 49
-      160 LOADN                            R8 49
-      161 LOADN                            R9 49
-      162 CALL                             R6 3 1
-      163 SETTABLEKS                       R6 R5 K10 ["BackgroundColor3"]
-      165 LOADN                            R6 0
-      166 SETTABLEKS                       R6 R5 K12 ["BackgroundTransparency"]
-      168 GETIMPORT                        R6 K9 [Color3.fromRGB]
-      170 LOADN                            R7 27
-      171 LOADN                            R8 42
-      172 LOADN                            R9 53
-      173 CALL                             R6 3 1
-      174 SETTABLEKS                       R6 R5 K19 ["BorderColor3"]
-      176 GETIMPORT                        R6 K15 [UDim2.new]
-      178 LOADN                            R7 0
-      179 LOADN                            R8 0
-      180 LOADN                            R9 0
-      181 LOADN                            R10 0
-      182 CALL                             R6 4 1
-      183 SETTABLEKS                       R6 R5 K16 ["Position"]
-      185 GETIMPORT                        R6 K15 [UDim2.new]
-      187 LOADN                            R7 1
-      188 LOADN                            R8 0
-      189 LOADN                            R9 0
-      190 LOADN                            R10 5
-      191 CALL                             R6 4 1
-      192 SETTABLEKS                       R6 R5 K17 ["Size"]
-      194 LOADK                            R6 K33 [""]
-      195 SETTABLEKS                       R6 R5 K24 ["Text"]
-      197 SETTABLEKS                       R2 R5 K20 ["Parent"]
-      199 GETIMPORT                        R6 K2 [Instance.new]
-      201 LOADK                            R7 K34 ["TextButton"]
-      202 CALL                             R6 1 1
-      203 LOADK                            R7 K35 ["Cancel"]
-      204 SETTABLEKS                       R7 R6 K5 ["Name"]
-      206 GETIMPORT                        R7 K9 [Color3.fromRGB]
-      208 LOADN                            R8 132
-      209 LOADN                            R9 132
-      210 LOADN                            R10 132
-      211 CALL                             R7 3 1
-      212 SETTABLEKS                       R7 R6 K10 ["BackgroundColor3"]
-      214 LOADN                            R7 0
-      215 SETTABLEKS                       R7 R6 K12 ["BackgroundTransparency"]
-      217 GETIMPORT                        R7 K9 [Color3.fromRGB]
-      219 LOADN                            R8 49
-      220 LOADN                            R9 49
-      221 LOADN                            R10 49
-      222 CALL                             R7 3 1
-      223 SETTABLEKS                       R7 R6 K19 ["BorderColor3"]
-      225 GETIMPORT                        R7 K15 [UDim2.new]
-      227 LOADN                            R8 1
-      228 LOADN                            R9 -270
-      229 LOADN                            R10 1
-      230 LOADN                            R11 -40
-      231 CALL                             R7 4 1
-      232 SETTABLEKS                       R7 R6 K16 ["Position"]
-      234 GETIMPORT                        R7 K15 [UDim2.new]
-      236 LOADN                            R8 0
-      237 LOADN                            R9 120
-      238 LOADN                            R10 0
-      239 LOADN                            R11 30
-      240 CALL                             R7 4 1
-      241 SETTABLEKS                       R7 R6 K17 ["Size"]
-      243 LOADK                            R7 K35 ["Cancel"]
-      244 SETTABLEKS                       R7 R6 K24 ["Text"]
-      246 GETIMPORT                        R7 K29 [Enum.Font.SourceSansBold]
-      248 SETTABLEKS                       R7 R6 K27 ["Font"]
-      250 GETIMPORT                        R7 K9 [Color3.fromRGB]
-      252 LOADN                            R8 255
-      253 LOADN                            R9 255
-      254 LOADN                            R10 255
-      255 CALL                             R7 3 1
-      256 SETTABLEKS                       R7 R6 K31 ["TextColor3"]
-      258 LOADN                            R7 14
-      259 SETTABLEKS                       R7 R6 K25 ["TextSize"]
-      261 GETIMPORT                        R7 K9 [Color3.fromRGB]
-      263 LOADN                            R8 0
-      264 LOADN                            R9 0
-      265 LOADN                            R10 0
-      266 CALL                             R7 3 1
-      267 SETTABLEKS                       R7 R6 K36 ["TextStrokeColor3"]
-      269 LOADK                            R7 K37 [0.75]
-      270 SETTABLEKS                       R7 R6 K30 ["TextStrokeTransparency"]
-      272 GETTABLEKS                       R7 R6 K38 ["MouseButton1Down"]
-      274 NEWCLOSURE                       R9 P0
-      275 CAPTURE                          VAL R0
-      276 NAMECALL                         R7 R7 K39 ["Connect"]
-      278 CALL                             R7 2 0
-      279 SETTABLEKS                       R2 R6 K20 ["Parent"]
-      281 GETIMPORT                        R7 K2 [Instance.new]
-      283 LOADK                            R8 K34 ["TextButton"]
-      284 CALL                             R7 1 1
-      285 LOADK                            R8 K40 ["Done"]
-      286 SETTABLEKS                       R8 R7 K5 ["Name"]
-      288 GETIMPORT                        R8 K9 [Color3.fromRGB]
-      290 LOADN                            R9 255
-      291 LOADN                            R10 165
-      292 LOADN                            R11 10
-      293 CALL                             R8 3 1
-      294 SETTABLEKS                       R8 R7 K10 ["BackgroundColor3"]
-      296 LOADN                            R8 0
-      297 SETTABLEKS                       R8 R7 K12 ["BackgroundTransparency"]
-      299 GETIMPORT                        R8 K9 [Color3.fromRGB]
-      301 LOADN                            R9 49
-      302 LOADN                            R10 49
-      303 LOADN                            R11 49
-      304 CALL                             R8 3 1
-      305 SETTABLEKS                       R8 R7 K19 ["BorderColor3"]
-      307 GETIMPORT                        R8 K15 [UDim2.new]
-      309 LOADN                            R9 1
-      310 LOADN                            R10 -140
-      311 LOADN                            R11 1
-      312 LOADN                            R12 -40
-      313 CALL                             R8 4 1
-      314 SETTABLEKS                       R8 R7 K16 ["Position"]
-      316 GETIMPORT                        R8 K15 [UDim2.new]
-      318 LOADN                            R9 0
-      319 LOADN                            R10 120
-      320 LOADN                            R11 0
-      321 LOADN                            R12 30
-      322 CALL                             R8 4 1
-      323 SETTABLEKS                       R8 R7 K17 ["Size"]
-      325 LOADK                            R8 K40 ["Done"]
-      326 SETTABLEKS                       R8 R7 K24 ["Text"]
-      328 GETIMPORT                        R8 K29 [Enum.Font.SourceSansBold]
-      330 SETTABLEKS                       R8 R7 K27 ["Font"]
-      332 GETIMPORT                        R8 K9 [Color3.fromRGB]
-      334 LOADN                            R9 255
-      335 LOADN                            R10 255
-      336 LOADN                            R11 255
-      337 CALL                             R8 3 1
-      338 SETTABLEKS                       R8 R7 K31 ["TextColor3"]
-      340 LOADN                            R8 14
-      341 SETTABLEKS                       R8 R7 K25 ["TextSize"]
-      343 GETIMPORT                        R8 K9 [Color3.fromRGB]
-      345 LOADN                            R9 0
-      346 LOADN                            R10 0
-      347 LOADN                            R11 0
-      348 CALL                             R8 3 1
-      349 SETTABLEKS                       R8 R7 K36 ["TextStrokeColor3"]
-      351 LOADK                            R8 K37 [0.75]
-      352 SETTABLEKS                       R8 R7 K30 ["TextStrokeTransparency"]
-      354 GETTABLEKS                       R8 R7 K38 ["MouseButton1Down"]
-      356 NEWCLOSURE                       R10 P1
-      357 CAPTURE                          VAL R0
-      358 NAMECALL                         R8 R8 K39 ["Connect"]
-      360 CALL                             R8 2 0
-      361 SETTABLEKS                       R2 R7 K20 ["Parent"]
-      363 MOVE                             R10 R2
-      364 NAMECALL                         R8 R0 K41 ["_constructConfigureR6"]
-      366 CALL                             R8 2 0
-      367 MOVE                             R10 R2
-      368 NAMECALL                         R8 R0 K42 ["_constructConfigureR15"]
-      370 CALL                             R8 2 0
-      371 SETTABLEKS                       R1 R2 K20 ["Parent"]
-      373 SETTABLEKS                       R2 R0 K43 ["_configureFrame"]
-      375 RETURN                           R0 0
+       33 GETIMPORT                        R3 K18 [UDim2.fromOffset]
+       35 LOADN                            R4 600
+       36 LOADN                            R5 400
+       37 CALL                             R3 2 1
+       38 SETTABLEKS                       R3 R2 K19 ["Size"]
+       40 GETIMPORT                        R3 K2 [Instance.new]
+       42 LOADK                            R4 K3 ["Frame"]
+       43 CALL                             R3 1 1
+       44 LOADK                            R4 K20 ["Divide"]
+       45 SETTABLEKS                       R4 R3 K5 ["Name"]
+       47 GETIMPORT                        R4 K9 [Color3.fromRGB]
+       49 LOADN                            R5 255
+       50 LOADN                            R6 165
+       51 LOADN                            R7 10
+       52 CALL                             R4 3 1
+       53 SETTABLEKS                       R4 R3 K10 ["BackgroundColor3"]
+       55 LOADN                            R4 0
+       56 SETTABLEKS                       R4 R3 K12 ["BackgroundTransparency"]
+       58 GETIMPORT                        R4 K9 [Color3.fromRGB]
+       60 LOADN                            R5 27
+       61 LOADN                            R6 42
+       62 LOADN                            R7 53
+       63 CALL                             R4 3 1
+       64 SETTABLEKS                       R4 R3 K21 ["BorderColor3"]
+       66 GETIMPORT                        R4 K15 [UDim2.new]
+       68 LOADK                            R5 K11 [0.5]
+       69 LOADN                            R6 2
+       70 LOADN                            R7 0
+       71 LOADN                            R8 60
+       72 CALL                             R4 4 1
+       73 SETTABLEKS                       R4 R3 K16 ["Position"]
+       75 GETIMPORT                        R4 K15 [UDim2.new]
+       77 LOADN                            R5 0
+       78 LOADN                            R6 2
+       79 LOADN                            R7 1
+       80 LOADN                            R8 -66
+       81 CALL                             R4 4 1
+       82 SETTABLEKS                       R4 R3 K19 ["Size"]
+       84 SETTABLEKS                       R2 R3 K22 ["Parent"]
+       86 GETIMPORT                        R4 K2 [Instance.new]
+       88 LOADK                            R5 K23 ["TextLabel"]
+       89 CALL                             R4 1 1
+       90 LOADK                            R5 K24 ["Title"]
+       91 SETTABLEKS                       R5 R4 K5 ["Name"]
+       93 LOADK                            R5 K25 ["Configure Imported Rig"]
+       94 SETTABLEKS                       R5 R4 K26 ["Text"]
+       96 GETIMPORT                        R5 K9 [Color3.fromRGB]
+       98 LOADN                            R6 49
+       99 LOADN                            R7 49
+      100 LOADN                            R8 49
+      101 CALL                             R5 3 1
+      102 SETTABLEKS                       R5 R4 K10 ["BackgroundColor3"]
+      104 LOADN                            R5 1
+      105 SETTABLEKS                       R5 R4 K12 ["BackgroundTransparency"]
+      107 LOADN                            R5 0
+      108 SETTABLEKS                       R5 R4 K13 ["BorderSizePixel"]
+      110 GETIMPORT                        R5 K18 [UDim2.fromOffset]
+      112 LOADN                            R6 15
+      113 LOADN                            R7 5
+      114 CALL                             R5 2 1
+      115 SETTABLEKS                       R5 R4 K16 ["Position"]
+      117 GETIMPORT                        R5 K15 [UDim2.new]
+      119 LOADN                            R6 1
+      120 LOADN                            R7 0
+      121 LOADN                            R8 0
+      122 LOADN                            R9 40
+      123 CALL                             R5 4 1
+      124 SETTABLEKS                       R5 R4 K19 ["Size"]
+      126 LOADN                            R5 18
+      127 SETTABLEKS                       R5 R4 K27 ["TextSize"]
+      129 GETIMPORT                        R5 K31 [Enum.Font.SourceSansBold]
+      131 SETTABLEKS                       R5 R4 K29 ["Font"]
+      133 LOADN                            R5 1
+      134 SETTABLEKS                       R5 R4 K32 ["TextStrokeTransparency"]
+      136 GETIMPORT                        R5 K9 [Color3.fromRGB]
+      138 LOADN                            R6 255
+      139 LOADN                            R7 255
+      140 LOADN                            R8 255
+      141 CALL                             R5 3 1
+      142 SETTABLEKS                       R5 R4 K33 ["TextColor3"]
+      144 SETTABLEKS                       R2 R4 K22 ["Parent"]
+      146 GETIMPORT                        R5 K2 [Instance.new]
+      148 LOADK                            R6 K23 ["TextLabel"]
+      149 CALL                             R5 1 1
+      150 LOADK                            R6 K34 ["Topbar"]
+      151 SETTABLEKS                       R6 R5 K5 ["Name"]
+      153 GETIMPORT                        R6 K9 [Color3.fromRGB]
+      155 LOADN                            R7 49
+      156 LOADN                            R8 49
+      157 LOADN                            R9 49
+      158 CALL                             R6 3 1
+      159 SETTABLEKS                       R6 R5 K10 ["BackgroundColor3"]
+      161 LOADN                            R6 0
+      162 SETTABLEKS                       R6 R5 K12 ["BackgroundTransparency"]
+      164 GETIMPORT                        R6 K9 [Color3.fromRGB]
+      166 LOADN                            R7 27
+      167 LOADN                            R8 42
+      168 LOADN                            R9 53
+      169 CALL                             R6 3 1
+      170 SETTABLEKS                       R6 R5 K21 ["BorderColor3"]
+      172 GETIMPORT                        R6 K15 [UDim2.new]
+      174 LOADN                            R7 0
+      175 LOADN                            R8 0
+      176 LOADN                            R9 0
+      177 LOADN                            R10 0
+      178 CALL                             R6 4 1
+      179 SETTABLEKS                       R6 R5 K16 ["Position"]
+      181 GETIMPORT                        R6 K15 [UDim2.new]
+      183 LOADN                            R7 1
+      184 LOADN                            R8 0
+      185 LOADN                            R9 0
+      186 LOADN                            R10 5
+      187 CALL                             R6 4 1
+      188 SETTABLEKS                       R6 R5 K19 ["Size"]
+      190 LOADK                            R6 K35 [""]
+      191 SETTABLEKS                       R6 R5 K26 ["Text"]
+      193 SETTABLEKS                       R2 R5 K22 ["Parent"]
+      195 GETIMPORT                        R6 K2 [Instance.new]
+      197 LOADK                            R7 K36 ["TextButton"]
+      198 CALL                             R6 1 1
+      199 LOADK                            R7 K37 ["Cancel"]
+      200 SETTABLEKS                       R7 R6 K5 ["Name"]
+      202 GETIMPORT                        R7 K9 [Color3.fromRGB]
+      204 LOADN                            R8 132
+      205 LOADN                            R9 132
+      206 LOADN                            R10 132
+      207 CALL                             R7 3 1
+      208 SETTABLEKS                       R7 R6 K10 ["BackgroundColor3"]
+      210 LOADN                            R7 0
+      211 SETTABLEKS                       R7 R6 K12 ["BackgroundTransparency"]
+      213 GETIMPORT                        R7 K9 [Color3.fromRGB]
+      215 LOADN                            R8 49
+      216 LOADN                            R9 49
+      217 LOADN                            R10 49
+      218 CALL                             R7 3 1
+      219 SETTABLEKS                       R7 R6 K21 ["BorderColor3"]
+      221 GETIMPORT                        R7 K15 [UDim2.new]
+      223 LOADN                            R8 1
+      224 LOADN                            R9 -270
+      225 LOADN                            R10 1
+      226 LOADN                            R11 -40
+      227 CALL                             R7 4 1
+      228 SETTABLEKS                       R7 R6 K16 ["Position"]
+      230 GETIMPORT                        R7 K18 [UDim2.fromOffset]
+      232 LOADN                            R8 120
+      233 LOADN                            R9 30
+      234 CALL                             R7 2 1
+      235 SETTABLEKS                       R7 R6 K19 ["Size"]
+      237 LOADK                            R7 K37 ["Cancel"]
+      238 SETTABLEKS                       R7 R6 K26 ["Text"]
+      240 GETIMPORT                        R7 K31 [Enum.Font.SourceSansBold]
+      242 SETTABLEKS                       R7 R6 K29 ["Font"]
+      244 GETIMPORT                        R7 K9 [Color3.fromRGB]
+      246 LOADN                            R8 255
+      247 LOADN                            R9 255
+      248 LOADN                            R10 255
+      249 CALL                             R7 3 1
+      250 SETTABLEKS                       R7 R6 K33 ["TextColor3"]
+      252 LOADN                            R7 14
+      253 SETTABLEKS                       R7 R6 K27 ["TextSize"]
+      255 GETIMPORT                        R7 K9 [Color3.fromRGB]
+      257 LOADN                            R8 0
+      258 LOADN                            R9 0
+      259 LOADN                            R10 0
+      260 CALL                             R7 3 1
+      261 SETTABLEKS                       R7 R6 K38 ["TextStrokeColor3"]
+      263 LOADK                            R7 K39 [0.75]
+      264 SETTABLEKS                       R7 R6 K32 ["TextStrokeTransparency"]
+      266 GETTABLEKS                       R7 R6 K40 ["MouseButton1Down"]
+      268 NEWCLOSURE                       R9 P0
+      269 CAPTURE                          VAL R0
+      270 NAMECALL                         R7 R7 K41 ["Connect"]
+      272 CALL                             R7 2 0
+      273 SETTABLEKS                       R2 R6 K22 ["Parent"]
+      275 GETIMPORT                        R7 K2 [Instance.new]
+      277 LOADK                            R8 K36 ["TextButton"]
+      278 CALL                             R7 1 1
+      279 LOADK                            R8 K42 ["Done"]
+      280 SETTABLEKS                       R8 R7 K5 ["Name"]
+      282 GETIMPORT                        R8 K9 [Color3.fromRGB]
+      284 LOADN                            R9 255
+      285 LOADN                            R10 165
+      286 LOADN                            R11 10
+      287 CALL                             R8 3 1
+      288 SETTABLEKS                       R8 R7 K10 ["BackgroundColor3"]
+      290 LOADN                            R8 0
+      291 SETTABLEKS                       R8 R7 K12 ["BackgroundTransparency"]
+      293 GETIMPORT                        R8 K9 [Color3.fromRGB]
+      295 LOADN                            R9 49
+      296 LOADN                            R10 49
+      297 LOADN                            R11 49
+      298 CALL                             R8 3 1
+      299 SETTABLEKS                       R8 R7 K21 ["BorderColor3"]
+      301 GETIMPORT                        R8 K15 [UDim2.new]
+      303 LOADN                            R9 1
+      304 LOADN                            R10 -140
+      305 LOADN                            R11 1
+      306 LOADN                            R12 -40
+      307 CALL                             R8 4 1
+      308 SETTABLEKS                       R8 R7 K16 ["Position"]
+      310 GETIMPORT                        R8 K18 [UDim2.fromOffset]
+      312 LOADN                            R9 120
+      313 LOADN                            R10 30
+      314 CALL                             R8 2 1
+      315 SETTABLEKS                       R8 R7 K19 ["Size"]
+      317 LOADK                            R8 K42 ["Done"]
+      318 SETTABLEKS                       R8 R7 K26 ["Text"]
+      320 GETIMPORT                        R8 K31 [Enum.Font.SourceSansBold]
+      322 SETTABLEKS                       R8 R7 K29 ["Font"]
+      324 GETIMPORT                        R8 K9 [Color3.fromRGB]
+      326 LOADN                            R9 255
+      327 LOADN                            R10 255
+      328 LOADN                            R11 255
+      329 CALL                             R8 3 1
+      330 SETTABLEKS                       R8 R7 K33 ["TextColor3"]
+      332 LOADN                            R8 14
+      333 SETTABLEKS                       R8 R7 K27 ["TextSize"]
+      335 GETIMPORT                        R8 K9 [Color3.fromRGB]
+      337 LOADN                            R9 0
+      338 LOADN                            R10 0
+      339 LOADN                            R11 0
+      340 CALL                             R8 3 1
+      341 SETTABLEKS                       R8 R7 K38 ["TextStrokeColor3"]
+      343 LOADK                            R8 K39 [0.75]
+      344 SETTABLEKS                       R8 R7 K32 ["TextStrokeTransparency"]
+      346 GETTABLEKS                       R8 R7 K40 ["MouseButton1Down"]
+      348 NEWCLOSURE                       R10 P1
+      349 CAPTURE                          VAL R0
+      350 NAMECALL                         R8 R8 K41 ["Connect"]
+      352 CALL                             R8 2 0
+      353 SETTABLEKS                       R2 R7 K22 ["Parent"]
+      355 MOVE                             R10 R2
+      356 NAMECALL                         R8 R0 K43 ["_constructConfigureR6"]
+      358 CALL                             R8 2 0
+      359 MOVE                             R10 R2
+      360 NAMECALL                         R8 R0 K44 ["_constructConfigureR15"]
+      362 CALL                             R8 2 0
+      363 SETTABLEKS                       R1 R2 K22 ["Parent"]
+      365 SETTABLEKS                       R2 R0 K45 ["_configureFrame"]
+      367 RETURN                           R0 0
 
 PROTO_37:
         0 GETUPVAL                         R1 0

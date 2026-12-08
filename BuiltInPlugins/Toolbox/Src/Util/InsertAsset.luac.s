@@ -1100,7 +1100,7 @@ PROTO_25:
        29 SETTABLEKS                       R5 R4 K4 ["Parent"]
        31 GETUPVAL                         R4 3
        32 MOVE                             R6 R1
-       33 NAMECALL                         R4 R4 K5 ["set"]
+       33 NAMECALL                         R4 R4 K5 ["Set"]
        35 CALL                             R4 2 0
        36 GETTABLEN                        R4 R1 1
        37 CLOSEUPVALS                      R1
@@ -1140,20 +1140,18 @@ PROTO_26:
        36 JUMPIF                           R4 ; [+1]
        37 GETUPVAL                         R4 3
        38 SETTABLEKS                       R4 R3 K14 ["Parent"]
-       40 GETIMPORT                        R4 K16 [UDim2.new]
+       40 GETIMPORT                        R4 K17 [UDim2.fromScale]
        42 LOADN                            R5 1
-       43 LOADN                            R6 0
-       44 LOADN                            R7 1
-       45 LOADN                            R8 0
-       46 CALL                             R4 4 1
-       47 SETTABLEKS                       R4 R3 K17 ["Size"]
-       49 GETUPVAL                         R4 2
-       50 NEWTABLE                         R6 0 1
-       52 MOVE                             R7 R3
-       53 SETLIST                          R6 R7 1 [1]
-       55 NAMECALL                         R4 R4 K18 ["Set"]
-       57 CALL                             R4 2 0
-       58 RETURN                           R3 1
+       43 LOADN                            R6 1
+       44 CALL                             R4 2 1
+       45 SETTABLEKS                       R4 R3 K18 ["Size"]
+       47 GETUPVAL                         R4 2
+       48 NEWTABLE                         R6 0 1
+       50 MOVE                             R7 R3
+       51 SETLIST                          R6 R7 1 [1]
+       53 NAMECALL                         R4 R4 K19 ["Set"]
+       55 CALL                             R4 2 0
+       56 RETURN                           R3 1
 
 PROTO_27:
         0 GETUPVAL                         R3 0
@@ -1189,20 +1187,18 @@ PROTO_27:
        39 JUMP                             ; [+1]
        40 GETUPVAL                         R6 4
        41 SETTABLEKS                       R6 R5 K14 ["Parent"]
-       43 GETIMPORT                        R6 K16 [UDim2.new]
+       43 GETIMPORT                        R6 K17 [UDim2.fromScale]
        45 LOADN                            R7 1
-       46 LOADN                            R8 0
-       47 LOADN                            R9 1
-       48 LOADN                            R10 0
-       49 CALL                             R6 4 1
-       50 SETTABLEKS                       R6 R5 K17 ["Size"]
-       52 GETUPVAL                         R6 3
-       53 NEWTABLE                         R8 0 1
-       55 MOVE                             R9 R5
-       56 SETLIST                          R8 R9 1 [1]
-       58 NAMECALL                         R6 R6 K18 ["Set"]
-       60 CALL                             R6 2 0
-       61 RETURN                           R5 1
+       46 LOADN                            R8 1
+       47 CALL                             R6 2 1
+       48 SETTABLEKS                       R6 R5 K18 ["Size"]
+       50 GETUPVAL                         R6 3
+       51 NEWTABLE                         R8 0 1
+       53 MOVE                             R9 R5
+       54 SETLIST                          R8 R9 1 [1]
+       56 NAMECALL                         R6 R6 K19 ["Set"]
+       58 CALL                             R6 2 0
+       59 RETURN                           R5 1
 
 PROTO_28:
         0 RETURN                           R0 0

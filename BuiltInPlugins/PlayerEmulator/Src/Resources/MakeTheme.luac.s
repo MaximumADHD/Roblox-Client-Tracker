@@ -60,105 +60,87 @@ PROTO_0:
        86 LOADN                            R6 10
        87 CALL                             R4 2 1
        88 SETTABLEKS                       R4 R3 K37 ["MAINVIEW_PADDING_LEFT"]
-       90 GETIMPORT                        R4 K77 [UDim2.new]
-       92 LOADN                            R5 0
-       93 LOADN                            R6 150
-       94 LOADN                            R7 0
-       95 LOADN                            R8 25
-       96 CALL                             R4 4 1
-       97 SETTABLEKS                       R4 R3 K38 ["MAINSWITCH_LABEL_SIZE"]
-       99 GETIMPORT                        R4 K75 [UDim.new]
-      101 LOADN                            R5 0
-      102 LOADN                            R6 4
-      103 CALL                             R4 2 1
-      104 SETTABLEKS                       R4 R3 K39 ["TEXT_INDENT_PADDING"]
-      106 GETIMPORT                        R4 K75 [UDim.new]
-      108 LOADN                            R5 0
-      109 LOADN                            R6 5
-      110 CALL                             R4 2 1
-      111 SETTABLEKS                       R4 R3 K40 ["HORIZONTAL_LISTLAYOUT_PADDING"]
-      113 GETIMPORT                        R4 K77 [UDim2.new]
-      115 LOADN                            R5 0
-      116 LOADN                            R6 170
-      117 LOADN                            R7 0
-      118 LOADN                            R8 25
-      119 CALL                             R4 4 1
-      120 SETTABLEKS                       R4 R3 K41 ["DROPDOWN_BUTTON_SIZE"]
-      122 GETIMPORT                        R4 K77 [UDim2.new]
-      124 LOADN                            R5 1
-      125 LOADN                            R6 -15
-      126 LOADK                            R7 K78 [0.5]
-      127 LOADN                            R8 0
-      128 CALL                             R4 4 1
-      129 SETTABLEKS                       R4 R3 K44 ["DROPDOWN_ARROW_POSITION"]
-      131 GETIMPORT                        R4 K77 [UDim2.new]
-      133 LOADN                            R5 0
-      134 LOADN                            R6 5
-      135 LOADN                            R7 0
-      136 LOADN                            R8 3
-      137 CALL                             R4 4 1
-      138 SETTABLEKS                       R4 R3 K45 ["DROPDOWN_ARROW_SIZE"]
-      140 GETIMPORT                        R4 K77 [UDim2.new]
-      142 LOADN                            R5 0
-      143 LOADN                            R6 300
-      144 LOADN                            R7 0
-      145 LOADN                            R8 32
-      146 CALL                             R4 4 1
-      147 SETTABLEKS                       R4 R3 K46 ["SELECTOR_SIZE"]
-      149 GETIMPORT                        R4 K77 [UDim2.new]
-      151 LOADN                            R5 0
-      152 LOADN                            R6 300
-      153 LOADN                            R7 0
-      154 LOADN                            R8 50
-      155 CALL                             R4 4 1
-      156 SETTABLEKS                       R4 R3 K51 ["LANGUAGE_SECTION_SIZE"]
-      158 GETIMPORT                        R4 K77 [UDim2.new]
-      160 LOADN                            R5 0
-      161 LOADN                            R6 300
-      162 LOADN                            R7 0
-      163 LOADN                            R8 20
-      164 CALL                             R4 4 1
-      165 SETTABLEKS                       R4 R3 K52 ["LANGUAGE_INSTRUCTION_SIZE"]
-      167 GETIMPORT                        R4 K77 [UDim2.new]
-      169 LOADN                            R5 0
-      170 LOADN                            R6 90
-      171 LOADN                            R7 0
-      172 LOADN                            R8 25
-      173 CALL                             R4 4 1
-      174 SETTABLEKS                       R4 R3 K55 ["LOCALEID_TEXTBOX_SIZE"]
-      176 GETIMPORT                        R4 K77 [UDim2.new]
+       90 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+       92 LOADN                            R5 150
+       93 LOADN                            R6 25
+       94 CALL                             R4 2 1
+       95 SETTABLEKS                       R4 R3 K38 ["MAINSWITCH_LABEL_SIZE"]
+       97 GETIMPORT                        R4 K75 [UDim.new]
+       99 LOADN                            R5 0
+      100 LOADN                            R6 4
+      101 CALL                             R4 2 1
+      102 SETTABLEKS                       R4 R3 K39 ["TEXT_INDENT_PADDING"]
+      104 GETIMPORT                        R4 K75 [UDim.new]
+      106 LOADN                            R5 0
+      107 LOADN                            R6 5
+      108 CALL                             R4 2 1
+      109 SETTABLEKS                       R4 R3 K40 ["HORIZONTAL_LISTLAYOUT_PADDING"]
+      111 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      113 LOADN                            R5 170
+      114 LOADN                            R6 25
+      115 CALL                             R4 2 1
+      116 SETTABLEKS                       R4 R3 K41 ["DROPDOWN_BUTTON_SIZE"]
+      118 GETIMPORT                        R4 K79 [UDim2.new]
+      120 LOADN                            R5 1
+      121 LOADN                            R6 -15
+      122 LOADK                            R7 K80 [0.5]
+      123 LOADN                            R8 0
+      124 CALL                             R4 4 1
+      125 SETTABLEKS                       R4 R3 K44 ["DROPDOWN_ARROW_POSITION"]
+      127 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      129 LOADN                            R5 5
+      130 LOADN                            R6 3
+      131 CALL                             R4 2 1
+      132 SETTABLEKS                       R4 R3 K45 ["DROPDOWN_ARROW_SIZE"]
+      134 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      136 LOADN                            R5 300
+      137 LOADN                            R6 32
+      138 CALL                             R4 2 1
+      139 SETTABLEKS                       R4 R3 K46 ["SELECTOR_SIZE"]
+      141 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      143 LOADN                            R5 300
+      144 LOADN                            R6 50
+      145 CALL                             R4 2 1
+      146 SETTABLEKS                       R4 R3 K51 ["LANGUAGE_SECTION_SIZE"]
+      148 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      150 LOADN                            R5 300
+      151 LOADN                            R6 20
+      152 CALL                             R4 2 1
+      153 SETTABLEKS                       R4 R3 K52 ["LANGUAGE_INSTRUCTION_SIZE"]
+      155 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      157 LOADN                            R5 90
+      158 LOADN                            R6 25
+      159 CALL                             R4 2 1
+      160 SETTABLEKS                       R4 R3 K55 ["LOCALEID_TEXTBOX_SIZE"]
+      162 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      164 LOADN                            R5 300
+      165 LOADN                            R6 50
+      166 CALL                             R4 2 1
+      167 SETTABLEKS                       R4 R3 K56 ["PSEUDOLOCALIZATION_SECTION_SIZE"]
+      169 GETIMPORT                        R4 K78 [UDim2.fromOffset]
+      171 LOADN                            R5 300
+      172 LOADN                            R6 25
+      173 CALL                             R4 2 1
+      174 SETTABLEKS                       R4 R3 K57 ["TOGGLE_ITEM_FRAME_SIZE"]
+      176 GETIMPORT                        R4 K75 [UDim.new]
       178 LOADN                            R5 0
-      179 LOADN                            R6 300
-      180 LOADN                            R7 0
-      181 LOADN                            R8 50
-      182 CALL                             R4 4 1
-      183 SETTABLEKS                       R4 R3 K56 ["PSEUDOLOCALIZATION_SECTION_SIZE"]
-      185 GETIMPORT                        R4 K77 [UDim2.new]
-      187 LOADN                            R5 0
-      188 LOADN                            R6 300
-      189 LOADN                            R7 0
-      190 LOADN                            R8 25
-      191 CALL                             R4 4 1
-      192 SETTABLEKS                       R4 R3 K57 ["TOGGLE_ITEM_FRAME_SIZE"]
-      194 GETIMPORT                        R4 K75 [UDim.new]
-      196 LOADN                            R5 0
-      197 LOADN                            R6 20
-      198 CALL                             R4 2 1
-      199 SETTABLEKS                       R4 R3 K65 ["LISTITEM_INDENT_LEFT"]
-      201 GETIMPORT                        R4 K77 [UDim2.new]
-      203 LOADN                            R5 1
-      204 LOADN                            R6 0
-      205 LOADN                            R7 0
-      206 LOADN                            R8 20
-      207 CALL                             R4 4 1
-      208 SETTABLEKS                       R4 R3 K68 ["CHECKBOX_FRAME_SIZE"]
-      210 GETUPVAL                         R4 2
-      211 GETTABLEKS                       R4 R4 K79 ["Dictionary"]
-      213 GETTABLEKS                       R4 R4 K80 ["join"]
-      215 MOVE                             R5 R2
-      216 MOVE                             R6 R3
-      217 CALL                             R4 2 -1
-      218 RETURN                           R4 -1
+      179 LOADN                            R6 20
+      180 CALL                             R4 2 1
+      181 SETTABLEKS                       R4 R3 K65 ["LISTITEM_INDENT_LEFT"]
+      183 GETIMPORT                        R4 K79 [UDim2.new]
+      185 LOADN                            R5 1
+      186 LOADN                            R6 0
+      187 LOADN                            R7 0
+      188 LOADN                            R8 20
+      189 CALL                             R4 4 1
+      190 SETTABLEKS                       R4 R3 K68 ["CHECKBOX_FRAME_SIZE"]
+      192 GETUPVAL                         R4 2
+      193 GETTABLEKS                       R4 R4 K81 ["Dictionary"]
+      195 GETTABLEKS                       R4 R4 K82 ["join"]
+      197 MOVE                             R5 R2
+      198 MOVE                             R6 R3
+      199 CALL                             R4 2 -1
+      200 RETURN                           R4 -1
 
 PROTO_1:
         0 GETUPVAL                         R0 0

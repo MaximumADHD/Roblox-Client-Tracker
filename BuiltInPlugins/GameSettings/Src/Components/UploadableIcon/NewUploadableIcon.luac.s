@@ -62,69 +62,63 @@ PROTO_4:
        45 GETTABLEKS                       R7 R3 K11 ["dottedBorder"]
        47 GETTABLEKS                       R7 R7 K23 ["sliceCenter"]
        49 SETTABLEKS                       R7 R6 K24 ["SliceCenter"]
-       51 GETIMPORT                        R7 K27 [UDim2.new]
-       53 LOADN                            R8 0
+       51 GETIMPORT                        R7 K27 [UDim2.fromOffset]
+       53 LOADN                            R8 150
        54 LOADN                            R9 150
-       55 LOADN                            R10 0
-       56 LOADN                            R11 150
-       57 CALL                             R7 4 1
-       58 SETTABLEKS                       R7 R6 K28 ["Size"]
-       60 GETUPVAL                         R7 0
-       61 GETTABLEKS                       R7 R7 K29 ["Event"]
-       63 GETTABLEKS                       R7 R7 K30 ["MouseEnter"]
-       65 GETTABLEKS                       R8 R0 K31 ["mouseEnter"]
-       67 SETTABLE                         R8 R6 R7
-       68 GETUPVAL                         R7 0
-       69 GETTABLEKS                       R7 R7 K29 ["Event"]
-       71 GETTABLEKS                       R7 R7 K32 ["MouseLeave"]
-       73 GETTABLEKS                       R8 R0 K33 ["mouseLeave"]
-       75 SETTABLE                         R8 R6 R7
-       76 GETUPVAL                         R7 0
-       77 GETTABLEKS                       R7 R7 K29 ["Event"]
-       79 GETTABLEKS                       R7 R7 K34 ["Activated"]
-       81 GETTABLEKS                       R8 R0 K0 ["props"]
-       83 GETTABLEKS                       R8 R8 K35 ["OnClick"]
-       85 SETTABLE                         R8 R6 R7
-       86 DUPTABLE                         R7 K37 [{"Plus"}]
-       87 GETUPVAL                         R8 0
-       88 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       90 LOADK                            R9 K38 ["ImageLabel"]
-       91 DUPTABLE                         R10 K49 [{["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["ImageTransparency"] = 0.4, ["ImageRectSize"], ["ImageRectOffset"], ["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 2}]
-       92 GETTABLEKS                       R11 R3 K50 ["plus"]
-       94 GETTABLEKS                       R11 R11 K13 ["image"]
-       96 SETTABLEKS                       R11 R10 K14 ["Image"]
-       98 GETTABLEKS                       R11 R3 K6 ["newThumbnail"]
-      100 GETTABLEKS                       R11 R11 K50 ["plus"]
-      102 SETTABLEKS                       R11 R10 K10 ["ImageColor3"]
-      104 GETTABLEKS                       R11 R3 K50 ["plus"]
-      106 GETTABLEKS                       R11 R11 K51 ["rectSize"]
-      108 SETTABLEKS                       R11 R10 K43 ["ImageRectSize"]
-      110 GETTABLEKS                       R11 R3 K50 ["plus"]
-      112 GETTABLEKS                       R11 R11 K52 ["rectOffset"]
-      114 SETTABLEKS                       R11 R10 K44 ["ImageRectOffset"]
-      116 GETIMPORT                        R11 K27 [UDim2.new]
-      118 LOADN                            R12 0
-      119 LOADN                            R13 24
-      120 LOADN                            R14 0
-      121 LOADN                            R15 24
-      122 CALL                             R11 4 1
-      123 SETTABLEKS                       R11 R10 K28 ["Size"]
-      125 GETIMPORT                        R11 K27 [UDim2.new]
-      127 LOADK                            R12 K53 [0.5]
-      128 LOADN                            R13 0
-      129 LOADK                            R14 K53 [0.5]
-      130 LOADN                            R15 0
-      131 CALL                             R11 4 1
-      132 SETTABLEKS                       R11 R10 K45 ["Position"]
-      134 GETIMPORT                        R11 K55 [Vector2.new]
-      136 LOADK                            R12 K53 [0.5]
-      137 LOADK                            R13 K53 [0.5]
-      138 CALL                             R11 2 1
-      139 SETTABLEKS                       R11 R10 K46 ["AnchorPoint"]
-      141 CALL                             R8 2 1
-      142 SETTABLEKS                       R8 R7 K36 ["Plus"]
-      144 CALL                             R4 3 -1
-      145 RETURN                           R4 -1
+       55 CALL                             R7 2 1
+       56 SETTABLEKS                       R7 R6 K28 ["Size"]
+       58 GETUPVAL                         R7 0
+       59 GETTABLEKS                       R7 R7 K29 ["Event"]
+       61 GETTABLEKS                       R7 R7 K30 ["MouseEnter"]
+       63 GETTABLEKS                       R8 R0 K31 ["mouseEnter"]
+       65 SETTABLE                         R8 R6 R7
+       66 GETUPVAL                         R7 0
+       67 GETTABLEKS                       R7 R7 K29 ["Event"]
+       69 GETTABLEKS                       R7 R7 K32 ["MouseLeave"]
+       71 GETTABLEKS                       R8 R0 K33 ["mouseLeave"]
+       73 SETTABLE                         R8 R6 R7
+       74 GETUPVAL                         R7 0
+       75 GETTABLEKS                       R7 R7 K29 ["Event"]
+       77 GETTABLEKS                       R7 R7 K34 ["Activated"]
+       79 GETTABLEKS                       R8 R0 K0 ["props"]
+       81 GETTABLEKS                       R8 R8 K35 ["OnClick"]
+       83 SETTABLE                         R8 R6 R7
+       84 DUPTABLE                         R7 K37 [{"Plus"}]
+       85 GETUPVAL                         R8 0
+       86 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       88 LOADK                            R9 K38 ["ImageLabel"]
+       89 DUPTABLE                         R10 K49 [{["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["ImageTransparency"] = 0.4, ["ImageRectSize"], ["ImageRectOffset"], ["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 2}]
+       90 GETTABLEKS                       R11 R3 K50 ["plus"]
+       92 GETTABLEKS                       R11 R11 K13 ["image"]
+       94 SETTABLEKS                       R11 R10 K14 ["Image"]
+       96 GETTABLEKS                       R11 R3 K6 ["newThumbnail"]
+       98 GETTABLEKS                       R11 R11 K50 ["plus"]
+      100 SETTABLEKS                       R11 R10 K10 ["ImageColor3"]
+      102 GETTABLEKS                       R11 R3 K50 ["plus"]
+      104 GETTABLEKS                       R11 R11 K51 ["rectSize"]
+      106 SETTABLEKS                       R11 R10 K43 ["ImageRectSize"]
+      108 GETTABLEKS                       R11 R3 K50 ["plus"]
+      110 GETTABLEKS                       R11 R11 K52 ["rectOffset"]
+      112 SETTABLEKS                       R11 R10 K44 ["ImageRectOffset"]
+      114 GETIMPORT                        R11 K27 [UDim2.fromOffset]
+      116 LOADN                            R12 24
+      117 LOADN                            R13 24
+      118 CALL                             R11 2 1
+      119 SETTABLEKS                       R11 R10 K28 ["Size"]
+      121 GETIMPORT                        R11 K54 [UDim2.fromScale]
+      123 LOADK                            R12 K55 [0.5]
+      124 LOADK                            R13 K55 [0.5]
+      125 CALL                             R11 2 1
+      126 SETTABLEKS                       R11 R10 K45 ["Position"]
+      128 GETIMPORT                        R11 K58 [Vector2.new]
+      130 LOADK                            R12 K55 [0.5]
+      131 LOADK                            R13 K55 [0.5]
+      132 CALL                             R11 2 1
+      133 SETTABLEKS                       R11 R10 K46 ["AnchorPoint"]
+      135 CALL                             R8 2 1
+      136 SETTABLEKS                       R8 R7 K36 ["Plus"]
+      138 CALL                             R4 3 -1
+      139 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

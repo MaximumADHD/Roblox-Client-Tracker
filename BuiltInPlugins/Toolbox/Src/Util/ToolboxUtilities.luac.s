@@ -255,11 +255,11 @@ MAIN:
        93 NAMECALL                         R9 R9 K74 ["GetService"]
        95 CALL                             R9 2 1
        96 LOADK                            R12 K75 ["Toolbox"]
-       97 NAMECALL                         R10 R9 K76 ["getPluginPolicy"]
+       97 NAMECALL                         R10 R9 K76 ["GetPluginPolicy"]
        99 CALL                             R10 2 1
       100 MOVE                             R7 R10
       101 LOADK                            R12 K77 ["RenameFriendsToConnections"]
-      102 NAMECALL                         R10 R9 K76 ["getPluginPolicy"]
+      102 NAMECALL                         R10 R9 K76 ["GetPluginPolicy"]
       104 CALL                             R10 2 1
       105 MOVE                             R8 R10
       106 NEWTABLE                         R9 32 0

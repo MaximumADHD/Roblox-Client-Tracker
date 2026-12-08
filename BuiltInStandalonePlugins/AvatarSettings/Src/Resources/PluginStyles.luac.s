@@ -269,456 +269,454 @@ MAIN:
       342 MOVE                             R21 R2
       343 LOADK                            R22 K121 [".Component-ExpandableSection"]
       344 DUPTABLE                         R23 K122 [{["BackgroundTransparency"] = 1, ["Size"], ["AutomaticSize"]}]
-      345 GETIMPORT                        R24 K76 [UDim2.new]
+      345 GETIMPORT                        R24 K24 [UDim2.fromScale]
       347 LOADN                            R25 1
       348 LOADN                            R26 0
-      349 LOADN                            R27 0
-      350 LOADN                            R28 0
-      351 CALL                             R24 4 1
-      352 SETTABLEKS                       R24 R23 K15 ["Size"]
-      354 GETIMPORT                        R24 K124 [Enum.AutomaticSize.Y]
-      356 SETTABLEKS                       R24 R23 K20 ["AutomaticSize"]
-      358 CALL                             R21 2 1
-      359 SETLIST                          R5 R6 16 [1]
-      361 MOVE                             R6 R2
-      362 LOADK                            R7 K125 [".Component-ExpandableSection-Header"]
-      363 DUPTABLE                         R8 K126 [{["BorderColor3"] = "$Divider", ["BackgroundColor3"] = "$ForegroundContrast", ["Size"], ["BackgroundTransparency"] = 0, ["BorderSizePixel"] = 1}]
-      364 GETIMPORT                        R9 K76 [UDim2.new]
-      366 LOADN                            R10 1
-      367 LOADN                            R11 0
-      368 LOADN                            R12 0
-      369 LOADN                            R13 24
-      370 CALL                             R9 4 1
-      371 SETTABLEKS                       R9 R8 K15 ["Size"]
-      373 NEWTABLE                         R9 0 2
-      375 MOVE                             R10 R2
-      376 LOADK                            R11 K77 ["::UIPadding"]
-      377 DUPTABLE                         R12 K128 [{"PaddingLeft"}]
-      378 GETIMPORT                        R13 K82 [UDim.new]
-      380 LOADN                            R14 0
-      381 LOADN                            R15 5
-      382 CALL                             R13 2 1
-      383 SETTABLEKS                       R13 R12 K127 ["PaddingLeft"]
-      385 CALL                             R10 2 1
-      386 MOVE                             R11 R2
-      387 LOADK                            R12 K115 ["::UIListLayout"]
-      388 DUPTABLE                         R13 K117 [{"Padding"}]
-      389 GETIMPORT                        R14 K82 [UDim.new]
-      391 LOADN                            R15 0
-      392 LOADN                            R16 10
-      393 CALL                             R14 2 1
-      394 SETTABLEKS                       R14 R13 K116 ["Padding"]
-      396 CALL                             R11 2 -1
-      397 SETLIST                          R9 R10 -1 [1]
-      399 CALL                             R6 3 1
-      400 MOVE                             R7 R2
-      401 LOADK                            R8 K129 [".Component-ExpandableSection-Content"]
-      402 DUPTABLE                         R9 K131 [{"AutomaticSize", "Position", "Size"}]
-      403 GETIMPORT                        R10 K94 [Enum.AutomaticSize.XY]
-      405 SETTABLEKS                       R10 R9 K20 ["AutomaticSize"]
-      407 GETIMPORT                        R10 K92 [UDim2.fromOffset]
-      409 LOADN                            R11 0
-      410 LOADN                            R12 24
-      411 CALL                             R10 2 1
-      412 SETTABLEKS                       R10 R9 K130 ["Position"]
-      414 GETIMPORT                        R10 K24 [UDim2.fromScale]
-      416 LOADN                            R11 1
-      417 LOADN                            R12 0
-      418 CALL                             R10 2 1
-      419 SETTABLEKS                       R10 R9 K15 ["Size"]
-      421 NEWTABLE                         R10 0 2
-      423 MOVE                             R11 R2
-      424 LOADK                            R12 K77 ["::UIPadding"]
-      425 DUPTABLE                         R13 K132 [{"PaddingLeft", "PaddingTop", "PaddingBottom"}]
-      426 GETIMPORT                        R14 K82 [UDim.new]
-      428 LOADN                            R15 0
-      429 LOADN                            R16 24
-      430 CALL                             R14 2 1
-      431 SETTABLEKS                       R14 R13 K127 ["PaddingLeft"]
-      433 GETIMPORT                        R14 K82 [UDim.new]
-      435 LOADN                            R15 0
-      436 LOADN                            R16 16
-      437 CALL                             R14 2 1
-      438 SETTABLEKS                       R14 R13 K78 ["PaddingTop"]
-      440 GETIMPORT                        R14 K82 [UDim.new]
-      442 LOADN                            R15 0
-      443 LOADN                            R16 16
-      444 CALL                             R14 2 1
-      445 SETTABLEKS                       R14 R13 K79 ["PaddingBottom"]
-      447 CALL                             R11 2 1
-      448 MOVE                             R12 R2
-      449 LOADK                            R13 K115 ["::UIListLayout"]
-      450 DUPTABLE                         R14 K117 [{"Padding"}]
-      451 GETIMPORT                        R15 K82 [UDim.new]
-      453 LOADN                            R16 0
-      454 LOADN                            R17 8
-      455 CALL                             R15 2 1
-      456 SETTABLEKS                       R15 R14 K116 ["Padding"]
-      458 CALL                             R12 2 -1
-      459 SETLIST                          R10 R11 -1 [1]
-      461 CALL                             R7 3 1
-      462 MOVE                             R8 R2
-      463 LOADK                            R9 K133 [".Component-ExpandableSection-Arrow"]
-      464 DUPTABLE                         R10 K136 [{["Image"] = "$ArrowRightImage", ["ImageRectSize"], ["Size"]}]
-      465 GETIMPORT                        R11 K87 [Vector2.new]
-      467 LOADN                            R12 16
-      468 LOADN                            R13 16
-      469 CALL                             R11 2 1
-      470 SETTABLEKS                       R11 R10 K135 ["ImageRectSize"]
-      472 GETIMPORT                        R11 K92 [UDim2.fromOffset]
-      474 LOADN                            R12 16
-      475 LOADN                            R13 16
-      476 CALL                             R11 2 1
-      477 SETTABLEKS                       R11 R10 K15 ["Size"]
-      479 NEWTABLE                         R11 0 2
-      481 MOVE                             R12 R2
-      482 LOADK                            R13 K64 [".Expanded"]
-      483 DUPTABLE                         R14 K138 [{["Image"] = "$ArrowDownImage"}]
-      484 CALL                             R12 2 1
-      485 MOVE                             R13 R2
-      486 LOADK                            R14 K139 [".Invisible"]
-      487 DUPTABLE                         R15 K141 [{["BackgroundTransparency"] = 1, ["ImageTransparency"] = 1}]
-      488 CALL                             R13 2 -1
-      489 SETLIST                          R11 R12 -1 [1]
-      491 CALL                             R8 3 1
-      492 MOVE                             R9 R2
-      493 LOADK                            R10 K142 [".Component-WarningIcon"]
-      494 DUPTABLE                         R11 K145 [{["BackgroundTransparency"] = 1, ["Image"] = "$WarningLargeImage", ["Size"], ["SizeConstraint"]}]
-      495 GETIMPORT                        R12 K24 [UDim2.fromScale]
-      497 LOADK                            R13 K146 [0.8]
-      498 LOADK                            R14 K146 [0.8]
-      499 CALL                             R12 2 1
-      500 SETTABLEKS                       R12 R11 K15 ["Size"]
-      502 GETIMPORT                        R12 K148 [Enum.SizeConstraint.RelativeYY]
-      504 SETTABLEKS                       R12 R11 K144 ["SizeConstraint"]
-      506 NEWTABLE                         R12 0 2
-      508 MOVE                             R13 R2
-      509 LOADK                            R14 K149 [".AssetIdSelector"]
-      510 DUPTABLE                         R15 K150 [{"Size"}]
-      511 GETIMPORT                        R16 K92 [UDim2.fromOffset]
-      513 LOADN                            R17 20
-      514 LOADN                            R18 20
-      515 CALL                             R16 2 1
-      516 SETTABLEKS                       R16 R15 K15 ["Size"]
-      518 CALL                             R13 2 1
-      519 MOVE                             R14 R2
-      520 LOADK                            R15 K151 [".ConsistentGameplayOff"]
-      521 DUPTABLE                         R16 K150 [{"Size"}]
-      522 GETIMPORT                        R17 K92 [UDim2.fromOffset]
-      524 LOADN                            R18 16
-      525 LOADN                            R19 16
-      526 CALL                             R17 2 1
-      527 SETTABLEKS                       R17 R16 K15 ["Size"]
-      529 CALL                             R14 2 -1
-      530 SETLIST                          R12 R13 -1 [1]
-      532 CALL                             R9 3 1
-      533 MOVE                             R10 R2
-      534 LOADK                            R11 K152 [".Component-HoverTextBox"]
-      535 DUPTABLE                         R12 K157 [{["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"], ["AutomaticSize"], ["BackgroundColor3"] = "$ActionEnabled"}]
-      536 GETIMPORT                        R13 K159 [Enum.TextXAlignment.Center]
-      538 SETTABLEKS                       R13 R12 K30 ["TextXAlignment"]
-      540 GETIMPORT                        R13 K160 [Enum.TextYAlignment.Center]
-      542 SETTABLEKS                       R13 R12 K155 ["TextYAlignment"]
-      544 GETIMPORT                        R13 K94 [Enum.AutomaticSize.XY]
-      546 SETTABLEKS                       R13 R12 K20 ["AutomaticSize"]
-      548 NEWTABLE                         R13 0 2
-      550 MOVE                             R14 R2
-      551 LOADK                            R15 K107 ["::UICorner"]
-      552 CALL                             R14 1 1
-      553 MOVE                             R15 R2
-      554 LOADK                            R16 K77 ["::UIPadding"]
-      555 DUPTABLE                         R17 K162 [{"PaddingBottom", "PaddingLeft", "PaddingRight", "PaddingTop"}]
-      556 GETIMPORT                        R18 K82 [UDim.new]
-      558 LOADN                            R19 0
-      559 LOADN                            R20 4
-      560 CALL                             R18 2 1
-      561 SETTABLEKS                       R18 R17 K79 ["PaddingBottom"]
-      563 GETIMPORT                        R18 K82 [UDim.new]
-      565 LOADN                            R19 0
-      566 LOADN                            R20 8
-      567 CALL                             R18 2 1
-      568 SETTABLEKS                       R18 R17 K127 ["PaddingLeft"]
-      570 GETIMPORT                        R18 K82 [UDim.new]
-      572 LOADN                            R19 0
-      573 LOADN                            R20 8
-      574 CALL                             R18 2 1
-      575 SETTABLEKS                       R18 R17 K161 ["PaddingRight"]
-      577 GETIMPORT                        R18 K82 [UDim.new]
-      579 LOADN                            R19 0
-      580 LOADN                            R20 4
-      581 CALL                             R18 2 1
-      582 SETTABLEKS                       R18 R17 K78 ["PaddingTop"]
-      584 CALL                             R15 2 -1
-      585 SETLIST                          R13 R14 -1 [1]
-      587 CALL                             R10 3 1
-      588 MOVE                             R11 R2
-      589 LOADK                            R12 K163 [".GenericModeSelector-Subtext"]
-      590 DUPTABLE                         R13 K166 [{["TextXAlignment"], ["TextYAlignment"], ["TextWrapped"] = True, ["AutomaticSize"], ["TextColor3"] = "$TextSecondary", ["TextSize"] = 18}]
-      591 GETIMPORT                        R14 K35 [Enum.TextXAlignment.Left]
-      593 SETTABLEKS                       R14 R13 K30 ["TextXAlignment"]
-      595 GETIMPORT                        R14 K168 [Enum.TextYAlignment.Top]
-      597 SETTABLEKS                       R14 R13 K155 ["TextYAlignment"]
-      599 GETIMPORT                        R14 K124 [Enum.AutomaticSize.Y]
-      601 SETTABLEKS                       R14 R13 K20 ["AutomaticSize"]
-      603 CALL                             R11 2 1
-      604 MOVE                             R12 R2
-      605 LOADK                            R13 K169 [".AvatarSettings-DeathCollisionCheckbox >> TextLabel"]
-      606 DUPTABLE                         R14 K170 [{["TextSize"] = 18}]
-      607 CALL                             R12 2 1
-      608 MOVE                             R13 R2
-      609 LOADK                            R14 K171 [".AvatarSettings-ConsistentGameplayOffWarning"]
-      610 DUPTABLE                         R15 K173 [{["TextSize"] = 16, ["TextColor3"] = "$TextSecondary", ["TextXAlignment"], ["TextWrapped"] = True, ["AutomaticSize"]}]
-      611 GETIMPORT                        R16 K35 [Enum.TextXAlignment.Left]
-      613 SETTABLEKS                       R16 R15 K30 ["TextXAlignment"]
-      615 GETIMPORT                        R16 K94 [Enum.AutomaticSize.XY]
-      617 SETTABLEKS                       R16 R15 K20 ["AutomaticSize"]
-      619 CALL                             R13 2 1
-      620 MOVE                             R14 R2
-      621 LOADK                            R15 K174 [".AvatarSettings-DeathCollisionDescription"]
-      622 DUPTABLE                         R16 K175 [{["TextSize"] = 16, ["TextColor3"] = "$TextSecondary", ["TextXAlignment"], ["TextYAlignment"], ["TextWrapped"] = True, ["AutomaticSize"]}]
-      623 GETIMPORT                        R17 K35 [Enum.TextXAlignment.Left]
-      625 SETTABLEKS                       R17 R16 K30 ["TextXAlignment"]
-      627 GETIMPORT                        R17 K168 [Enum.TextYAlignment.Top]
-      629 SETTABLEKS                       R17 R16 K155 ["TextYAlignment"]
-      631 GETIMPORT                        R17 K124 [Enum.AutomaticSize.Y]
-      633 SETTABLEKS                       R17 R16 K20 ["AutomaticSize"]
-      635 NEWTABLE                         R17 0 1
-      637 MOVE                             R18 R2
-      638 LOADK                            R19 K77 ["::UIPadding"]
-      639 DUPTABLE                         R20 K128 [{"PaddingLeft"}]
-      640 GETIMPORT                        R21 K82 [UDim.new]
-      642 LOADN                            R22 0
-      643 LOADN                            R23 24
-      644 CALL                             R21 2 1
-      645 SETTABLEKS                       R21 R20 K127 ["PaddingLeft"]
-      647 CALL                             R18 2 -1
-      648 SETLIST                          R17 R18 -1 [1]
-      650 CALL                             R14 3 1
-      651 MOVE                             R15 R2
-      652 LOADK                            R16 K176 [".RadioButtonContainer >> TextLabel #DescriptionTextLabel"]
-      653 DUPTABLE                         R17 K177 [{["TextSize"] = 16, ["TextColor3"] = "$TextSecondary"}]
-      654 CALL                             R15 2 1
-      655 MOVE                             R16 R2
-      656 LOADK                            R17 K178 [".PresetHoverTooltipDivider"]
-      657 DUPTABLE                         R18 K179 [{["Size"], ["BackgroundTransparency"] = 0, ["BackgroundColor3"] = "$TextPrimary"}]
-      658 GETIMPORT                        R19 K76 [UDim2.new]
-      660 LOADN                            R20 1
-      661 LOADN                            R21 0
-      662 LOADN                            R22 0
-      663 LOADN                            R23 1
-      664 CALL                             R19 4 1
-      665 SETTABLEKS                       R19 R18 K15 ["Size"]
-      667 CALL                             R16 2 1
-      668 MOVE                             R17 R2
-      669 LOADK                            R18 K180 [".Separator"]
-      670 DUPTABLE                         R19 K182 [{["Size"], ["BackgroundTransparency"] = 0, ["BackgroundColor3"] = "$OtherDivider"}]
-      671 GETIMPORT                        R20 K76 [UDim2.new]
-      673 LOADN                            R21 1
-      674 LOADN                            R22 0
-      675 LOADN                            R23 0
-      676 LOADN                            R24 1
-      677 CALL                             R20 4 1
-      678 SETTABLEKS                       R20 R19 K15 ["Size"]
-      680 CALL                             R17 2 1
-      681 MOVE                             R18 R2
-      682 LOADK                            R19 K183 [".PresetHoverTooltip"]
-      683 NEWTABLE                         R20 0 0
-      685 NEWTABLE                         R21 0 2
-      687 MOVE                             R22 R2
-      688 LOADK                            R23 K184 [">> Frame #ContentPane"]
-      689 DUPTABLE                         R24 K185 [{"AutomaticSize"}]
-      690 GETIMPORT                        R25 K94 [Enum.AutomaticSize.XY]
-      692 SETTABLEKS                       R25 R24 K20 ["AutomaticSize"]
-      694 CALL                             R22 2 1
-      695 MOVE                             R23 R2
-      696 LOADK                            R24 K186 [">> ImageLabel #DropShadow"]
-      697 DUPTABLE                         R25 K185 [{"AutomaticSize"}]
-      698 GETIMPORT                        R26 K94 [Enum.AutomaticSize.XY]
-      700 SETTABLEKS                       R26 R25 K20 ["AutomaticSize"]
-      702 CALL                             R23 2 -1
-      703 SETLIST                          R21 R22 -1 [1]
-      705 CALL                             R18 3 1
-      706 MOVE                             R19 R2
-      707 LOADK                            R20 K187 [".PresetHoverTooltipCheckImage"]
-      708 DUPTABLE                         R21 K189 [{["Image"] = "$PresetTooltipCheckImage"}]
-      709 CALL                             R19 2 1
-      710 MOVE                             R20 R2
-      711 LOADK                            R21 K190 [".PresetHoverTooltipXImage"]
-      712 DUPTABLE                         R22 K192 [{["Image"] = "$PresetTooltipXImage"}]
-      713 CALL                             R20 2 1
-      714 MOVE                             R21 R2
-      715 LOADK                            R22 K193 [".GeneralSettingsGameplayDescriptionImage"]
-      716 DUPTABLE                         R23 K195 [{["Image"] = "$PresetInfoImage"}]
-      717 CALL                             R21 2 1
-      718 SETLIST                          R5 R6 16 [17]
-      720 MOVE                             R6 R2
-      721 LOADK                            R7 K196 [".ColumnSpacing-Standard ::UIListLayout"]
-      722 DUPTABLE                         R8 K117 [{"Padding"}]
-      723 GETIMPORT                        R9 K82 [UDim.new]
-      725 LOADN                            R10 0
-      726 LOADN                            R11 8
-      727 CALL                             R9 2 1
-      728 SETTABLEKS                       R9 R8 K116 ["Padding"]
-      730 CALL                             R6 2 1
-      731 MOVE                             R7 R2
-      732 LOADK                            R8 K197 [".VerticalFlex-Fill ::UIListLayout"]
-      733 DUPTABLE                         R9 K199 [{"VerficalFlex"}]
-      734 GETIMPORT                        R10 K202 [Enum.UIFlexAlignment.Fill]
-      736 SETTABLEKS                       R10 R9 K198 ["VerficalFlex"]
-      738 CALL                             R7 2 1
-      739 MOVE                             R8 R2
-      740 LOADK                            R9 K203 [".AvatarSettings-BodyOnlyDialog >> TextLabel #Heading"]
-      741 DUPTABLE                         R10 K206 [{["Visible"] = False}]
-      742 CALL                             R8 2 1
-      743 MOVE                             R9 R2
-      744 LOADK                            R10 K207 [".PublishBar"]
-      745 DUPTABLE                         R11 K208 [{["BackgroundTransparency"] = 1}]
-      746 NEWTABLE                         R12 0 3
-      748 MOVE                             R13 R2
-      749 LOADK                            R14 K95 ["::UIStroke"]
-      750 DUPTABLE                         R15 K209 [{["Color"] = "$Divider"}]
-      751 CALL                             R13 2 1
-      752 MOVE                             R14 R2
-      753 LOADK                            R15 K77 ["::UIPadding"]
-      754 DUPTABLE                         R16 K210 [{"PaddingRight"}]
-      755 GETIMPORT                        R17 K82 [UDim.new]
-      757 LOADN                            R18 0
-      758 LOADN                            R19 8
-      759 CALL                             R17 2 1
-      760 SETTABLEKS                       R17 R16 K161 ["PaddingRight"]
-      762 CALL                             R14 2 1
-      763 MOVE                             R15 R2
-      764 LOADK                            R16 K115 ["::UIListLayout"]
-      765 DUPTABLE                         R17 K117 [{"Padding"}]
-      766 GETIMPORT                        R18 K82 [UDim.new]
-      768 LOADN                            R19 0
-      769 LOADN                            R20 8
-      770 CALL                             R18 2 1
-      771 SETTABLEKS                       R18 R17 K116 ["Padding"]
-      773 CALL                             R15 2 -1
-      774 SETLIST                          R12 R13 -1 [1]
-      776 CALL                             R9 3 1
-      777 MOVE                             R10 R2
-      778 LOADK                            R11 K211 [".TitledComponentLabel"]
-      779 DUPTABLE                         R12 K213 [{"FontFace"}]
-      780 GETIMPORT                        R13 K215 [Font.new]
-      782 LOADK                            R14 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
-      783 GETIMPORT                        R15 K219 [Enum.FontWeight.Regular]
-      785 GETIMPORT                        R16 K222 [Enum.FontStyle.Normal]
-      787 CALL                             R13 3 1
-      788 SETTABLEKS                       R13 R12 K212 ["FontFace"]
-      790 CALL                             R10 2 1
-      791 MOVE                             R11 R2
-      792 LOADK                            R12 K223 [".PresetImage"]
-      793 NEWTABLE                         R13 0 0
-      795 NEWTABLE                         R14 0 3
-      797 MOVE                             R15 R2
-      798 LOADK                            R16 K77 ["::UIPadding"]
-      799 DUPTABLE                         R17 K80 [{"PaddingTop", "PaddingBottom"}]
-      800 GETIMPORT                        R18 K82 [UDim.new]
-      802 LOADN                            R19 0
-      803 LOADN                            R20 8
-      804 CALL                             R18 2 1
-      805 SETTABLEKS                       R18 R17 K78 ["PaddingTop"]
-      807 GETIMPORT                        R18 K82 [UDim.new]
-      809 LOADN                            R19 0
-      810 LOADN                            R20 8
-      811 CALL                             R18 2 1
-      812 SETTABLEKS                       R18 R17 K79 ["PaddingBottom"]
-      814 CALL                             R15 2 1
-      815 MOVE                             R16 R2
-      816 LOADK                            R17 K224 [".PlayerChoice"]
-      817 DUPTABLE                         R18 K226 [{["Image"] = "$PlayerChoicePresetImage"}]
-      818 CALL                             R16 2 1
-      819 MOVE                             R17 R2
-      820 LOADK                            R18 K227 [".Consistent"]
-      821 DUPTABLE                         R19 K229 [{["Image"] = "$ConsistentPresetImage"}]
-      822 CALL                             R17 2 -1
-      823 SETLIST                          R14 R15 -1 [1]
-      825 CALL                             R11 3 1
-      826 MOVE                             R12 R2
-      827 LOADK                            R13 K230 [".HoverTooltipPresetImage"]
-      828 NEWTABLE                         R14 0 0
-      830 NEWTABLE                         R15 0 2
-      832 MOVE                             R16 R2
-      833 LOADK                            R17 K224 [".PlayerChoice"]
-      834 DUPTABLE                         R18 K226 [{["Image"] = "$PlayerChoicePresetImage"}]
-      835 CALL                             R16 2 1
-      836 MOVE                             R17 R2
-      837 LOADK                            R18 K227 [".Consistent"]
-      838 DUPTABLE                         R19 K229 [{["Image"] = "$ConsistentPresetImage"}]
-      839 CALL                             R17 2 -1
-      840 SETLIST                          R15 R16 -1 [1]
-      842 CALL                             R12 3 1
-      843 MOVE                             R13 R2
-      844 LOADK                            R14 K231 [".SaveToRobloxButton"]
-      845 NEWTABLE                         R15 0 0
-      847 NEWTABLE                         R16 0 1
-      849 MOVE                             R17 R2
-      850 LOADK                            R18 K232 [">> TextLabel"]
-      851 DUPTABLE                         R19 K234 [{["TextSize"] = 20, ["FontFace"]}]
-      852 GETIMPORT                        R20 K215 [Font.new]
-      854 LOADK                            R21 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
-      855 GETIMPORT                        R22 K236 [Enum.FontWeight.Bold]
-      857 GETIMPORT                        R23 K222 [Enum.FontStyle.Normal]
-      859 CALL                             R20 3 1
-      860 SETTABLEKS                       R20 R19 K212 ["FontFace"]
-      862 NEWTABLE                         R20 0 1
-      864 MOVE                             R21 R2
-      865 LOADK                            R22 K237 ["UIPadding"]
-      866 DUPTABLE                         R23 K80 [{"PaddingTop", "PaddingBottom"}]
-      867 GETIMPORT                        R24 K82 [UDim.new]
-      869 LOADN                            R25 0
-      870 LOADN                            R26 4
-      871 CALL                             R24 2 1
-      872 SETTABLEKS                       R24 R23 K78 ["PaddingTop"]
-      874 GETIMPORT                        R24 K82 [UDim.new]
-      876 LOADN                            R25 0
-      877 LOADN                            R26 4
-      878 CALL                             R24 2 1
-      879 SETTABLEKS                       R24 R23 K79 ["PaddingBottom"]
-      881 CALL                             R21 2 -1
-      882 SETLIST                          R20 R21 -1 [1]
-      884 CALL                             R17 3 -1
-      885 SETLIST                          R16 R17 -1 [1]
-      887 CALL                             R13 3 1
-      888 MOVE                             R14 R2
-      889 LOADK                            R15 K238 ["TextLabel"]
-      890 NEWTABLE                         R16 0 0
-      892 NEWTABLE                         R17 0 1
-      894 MOVE                             R18 R2
-      895 LOADK                            R19 K239 [".Bold"]
-      896 DUPTABLE                         R20 K213 [{"FontFace"}]
-      897 GETIMPORT                        R21 K215 [Font.new]
-      899 LOADK                            R22 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
-      900 GETIMPORT                        R23 K236 [Enum.FontWeight.Bold]
-      902 GETIMPORT                        R24 K222 [Enum.FontStyle.Normal]
-      904 CALL                             R21 3 1
-      905 SETTABLEKS                       R21 R20 K212 ["FontFace"]
-      907 CALL                             R18 2 -1
-      908 SETLIST                          R17 R18 -1 [1]
-      910 CALL                             R14 3 1
-      911 MOVE                             R15 R2
-      912 LOADK                            R16 K240 ["TextButton"]
-      913 DUPTABLE                         R17 K241 [{["FontFace"], ["TextSize"] = 18}]
-      914 GETIMPORT                        R18 K215 [Font.new]
-      916 LOADK                            R19 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
-      917 GETIMPORT                        R20 K243 [Enum.FontWeight.Medium]
-      919 GETIMPORT                        R21 K222 [Enum.FontStyle.Normal]
-      921 CALL                             R18 3 1
-      922 SETTABLEKS                       R18 R17 K212 ["FontFace"]
-      924 CALL                             R15 2 1
-      925 MOVE                             R16 R2
-      926 LOADK                            R17 K244 ["UIListLayout"]
-      927 DUPTABLE                         R18 K246 [{"SortOrder"}]
-      928 GETIMPORT                        R19 K248 [Enum.SortOrder.LayoutOrder]
-      930 SETTABLEKS                       R19 R18 K245 ["SortOrder"]
-      932 CALL                             R16 2 -1
-      933 SETLIST                          R5 R6 -1 [33]
-      935 NEWTABLE                         R6 0 0
-      937 MOVE                             R7 R3
-      938 LOADK                            R8 K2 ["AvatarSettings"]
-      939 MOVE                             R9 R5
-      940 MOVE                             R10 R6
-      941 CALL                             R7 3 -1
-      942 RETURN                           R7 -1
+      349 CALL                             R24 2 1
+      350 SETTABLEKS                       R24 R23 K15 ["Size"]
+      352 GETIMPORT                        R24 K124 [Enum.AutomaticSize.Y]
+      354 SETTABLEKS                       R24 R23 K20 ["AutomaticSize"]
+      356 CALL                             R21 2 1
+      357 SETLIST                          R5 R6 16 [1]
+      359 MOVE                             R6 R2
+      360 LOADK                            R7 K125 [".Component-ExpandableSection-Header"]
+      361 DUPTABLE                         R8 K126 [{["BorderColor3"] = "$Divider", ["BackgroundColor3"] = "$ForegroundContrast", ["Size"], ["BackgroundTransparency"] = 0, ["BorderSizePixel"] = 1}]
+      362 GETIMPORT                        R9 K76 [UDim2.new]
+      364 LOADN                            R10 1
+      365 LOADN                            R11 0
+      366 LOADN                            R12 0
+      367 LOADN                            R13 24
+      368 CALL                             R9 4 1
+      369 SETTABLEKS                       R9 R8 K15 ["Size"]
+      371 NEWTABLE                         R9 0 2
+      373 MOVE                             R10 R2
+      374 LOADK                            R11 K77 ["::UIPadding"]
+      375 DUPTABLE                         R12 K128 [{"PaddingLeft"}]
+      376 GETIMPORT                        R13 K82 [UDim.new]
+      378 LOADN                            R14 0
+      379 LOADN                            R15 5
+      380 CALL                             R13 2 1
+      381 SETTABLEKS                       R13 R12 K127 ["PaddingLeft"]
+      383 CALL                             R10 2 1
+      384 MOVE                             R11 R2
+      385 LOADK                            R12 K115 ["::UIListLayout"]
+      386 DUPTABLE                         R13 K117 [{"Padding"}]
+      387 GETIMPORT                        R14 K82 [UDim.new]
+      389 LOADN                            R15 0
+      390 LOADN                            R16 10
+      391 CALL                             R14 2 1
+      392 SETTABLEKS                       R14 R13 K116 ["Padding"]
+      394 CALL                             R11 2 -1
+      395 SETLIST                          R9 R10 -1 [1]
+      397 CALL                             R6 3 1
+      398 MOVE                             R7 R2
+      399 LOADK                            R8 K129 [".Component-ExpandableSection-Content"]
+      400 DUPTABLE                         R9 K131 [{"AutomaticSize", "Position", "Size"}]
+      401 GETIMPORT                        R10 K94 [Enum.AutomaticSize.XY]
+      403 SETTABLEKS                       R10 R9 K20 ["AutomaticSize"]
+      405 GETIMPORT                        R10 K92 [UDim2.fromOffset]
+      407 LOADN                            R11 0
+      408 LOADN                            R12 24
+      409 CALL                             R10 2 1
+      410 SETTABLEKS                       R10 R9 K130 ["Position"]
+      412 GETIMPORT                        R10 K24 [UDim2.fromScale]
+      414 LOADN                            R11 1
+      415 LOADN                            R12 0
+      416 CALL                             R10 2 1
+      417 SETTABLEKS                       R10 R9 K15 ["Size"]
+      419 NEWTABLE                         R10 0 2
+      421 MOVE                             R11 R2
+      422 LOADK                            R12 K77 ["::UIPadding"]
+      423 DUPTABLE                         R13 K132 [{"PaddingLeft", "PaddingTop", "PaddingBottom"}]
+      424 GETIMPORT                        R14 K82 [UDim.new]
+      426 LOADN                            R15 0
+      427 LOADN                            R16 24
+      428 CALL                             R14 2 1
+      429 SETTABLEKS                       R14 R13 K127 ["PaddingLeft"]
+      431 GETIMPORT                        R14 K82 [UDim.new]
+      433 LOADN                            R15 0
+      434 LOADN                            R16 16
+      435 CALL                             R14 2 1
+      436 SETTABLEKS                       R14 R13 K78 ["PaddingTop"]
+      438 GETIMPORT                        R14 K82 [UDim.new]
+      440 LOADN                            R15 0
+      441 LOADN                            R16 16
+      442 CALL                             R14 2 1
+      443 SETTABLEKS                       R14 R13 K79 ["PaddingBottom"]
+      445 CALL                             R11 2 1
+      446 MOVE                             R12 R2
+      447 LOADK                            R13 K115 ["::UIListLayout"]
+      448 DUPTABLE                         R14 K117 [{"Padding"}]
+      449 GETIMPORT                        R15 K82 [UDim.new]
+      451 LOADN                            R16 0
+      452 LOADN                            R17 8
+      453 CALL                             R15 2 1
+      454 SETTABLEKS                       R15 R14 K116 ["Padding"]
+      456 CALL                             R12 2 -1
+      457 SETLIST                          R10 R11 -1 [1]
+      459 CALL                             R7 3 1
+      460 MOVE                             R8 R2
+      461 LOADK                            R9 K133 [".Component-ExpandableSection-Arrow"]
+      462 DUPTABLE                         R10 K136 [{["Image"] = "$ArrowRightImage", ["ImageRectSize"], ["Size"]}]
+      463 GETIMPORT                        R11 K87 [Vector2.new]
+      465 LOADN                            R12 16
+      466 LOADN                            R13 16
+      467 CALL                             R11 2 1
+      468 SETTABLEKS                       R11 R10 K135 ["ImageRectSize"]
+      470 GETIMPORT                        R11 K92 [UDim2.fromOffset]
+      472 LOADN                            R12 16
+      473 LOADN                            R13 16
+      474 CALL                             R11 2 1
+      475 SETTABLEKS                       R11 R10 K15 ["Size"]
+      477 NEWTABLE                         R11 0 2
+      479 MOVE                             R12 R2
+      480 LOADK                            R13 K64 [".Expanded"]
+      481 DUPTABLE                         R14 K138 [{["Image"] = "$ArrowDownImage"}]
+      482 CALL                             R12 2 1
+      483 MOVE                             R13 R2
+      484 LOADK                            R14 K139 [".Invisible"]
+      485 DUPTABLE                         R15 K141 [{["BackgroundTransparency"] = 1, ["ImageTransparency"] = 1}]
+      486 CALL                             R13 2 -1
+      487 SETLIST                          R11 R12 -1 [1]
+      489 CALL                             R8 3 1
+      490 MOVE                             R9 R2
+      491 LOADK                            R10 K142 [".Component-WarningIcon"]
+      492 DUPTABLE                         R11 K145 [{["BackgroundTransparency"] = 1, ["Image"] = "$WarningLargeImage", ["Size"], ["SizeConstraint"]}]
+      493 GETIMPORT                        R12 K24 [UDim2.fromScale]
+      495 LOADK                            R13 K146 [0.8]
+      496 LOADK                            R14 K146 [0.8]
+      497 CALL                             R12 2 1
+      498 SETTABLEKS                       R12 R11 K15 ["Size"]
+      500 GETIMPORT                        R12 K148 [Enum.SizeConstraint.RelativeYY]
+      502 SETTABLEKS                       R12 R11 K144 ["SizeConstraint"]
+      504 NEWTABLE                         R12 0 2
+      506 MOVE                             R13 R2
+      507 LOADK                            R14 K149 [".AssetIdSelector"]
+      508 DUPTABLE                         R15 K150 [{"Size"}]
+      509 GETIMPORT                        R16 K92 [UDim2.fromOffset]
+      511 LOADN                            R17 20
+      512 LOADN                            R18 20
+      513 CALL                             R16 2 1
+      514 SETTABLEKS                       R16 R15 K15 ["Size"]
+      516 CALL                             R13 2 1
+      517 MOVE                             R14 R2
+      518 LOADK                            R15 K151 [".ConsistentGameplayOff"]
+      519 DUPTABLE                         R16 K150 [{"Size"}]
+      520 GETIMPORT                        R17 K92 [UDim2.fromOffset]
+      522 LOADN                            R18 16
+      523 LOADN                            R19 16
+      524 CALL                             R17 2 1
+      525 SETTABLEKS                       R17 R16 K15 ["Size"]
+      527 CALL                             R14 2 -1
+      528 SETLIST                          R12 R13 -1 [1]
+      530 CALL                             R9 3 1
+      531 MOVE                             R10 R2
+      532 LOADK                            R11 K152 [".Component-HoverTextBox"]
+      533 DUPTABLE                         R12 K157 [{["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"], ["AutomaticSize"], ["BackgroundColor3"] = "$ActionEnabled"}]
+      534 GETIMPORT                        R13 K159 [Enum.TextXAlignment.Center]
+      536 SETTABLEKS                       R13 R12 K30 ["TextXAlignment"]
+      538 GETIMPORT                        R13 K160 [Enum.TextYAlignment.Center]
+      540 SETTABLEKS                       R13 R12 K155 ["TextYAlignment"]
+      542 GETIMPORT                        R13 K94 [Enum.AutomaticSize.XY]
+      544 SETTABLEKS                       R13 R12 K20 ["AutomaticSize"]
+      546 NEWTABLE                         R13 0 2
+      548 MOVE                             R14 R2
+      549 LOADK                            R15 K107 ["::UICorner"]
+      550 CALL                             R14 1 1
+      551 MOVE                             R15 R2
+      552 LOADK                            R16 K77 ["::UIPadding"]
+      553 DUPTABLE                         R17 K162 [{"PaddingBottom", "PaddingLeft", "PaddingRight", "PaddingTop"}]
+      554 GETIMPORT                        R18 K82 [UDim.new]
+      556 LOADN                            R19 0
+      557 LOADN                            R20 4
+      558 CALL                             R18 2 1
+      559 SETTABLEKS                       R18 R17 K79 ["PaddingBottom"]
+      561 GETIMPORT                        R18 K82 [UDim.new]
+      563 LOADN                            R19 0
+      564 LOADN                            R20 8
+      565 CALL                             R18 2 1
+      566 SETTABLEKS                       R18 R17 K127 ["PaddingLeft"]
+      568 GETIMPORT                        R18 K82 [UDim.new]
+      570 LOADN                            R19 0
+      571 LOADN                            R20 8
+      572 CALL                             R18 2 1
+      573 SETTABLEKS                       R18 R17 K161 ["PaddingRight"]
+      575 GETIMPORT                        R18 K82 [UDim.new]
+      577 LOADN                            R19 0
+      578 LOADN                            R20 4
+      579 CALL                             R18 2 1
+      580 SETTABLEKS                       R18 R17 K78 ["PaddingTop"]
+      582 CALL                             R15 2 -1
+      583 SETLIST                          R13 R14 -1 [1]
+      585 CALL                             R10 3 1
+      586 MOVE                             R11 R2
+      587 LOADK                            R12 K163 [".GenericModeSelector-Subtext"]
+      588 DUPTABLE                         R13 K166 [{["TextXAlignment"], ["TextYAlignment"], ["TextWrapped"] = True, ["AutomaticSize"], ["TextColor3"] = "$TextSecondary", ["TextSize"] = 18}]
+      589 GETIMPORT                        R14 K35 [Enum.TextXAlignment.Left]
+      591 SETTABLEKS                       R14 R13 K30 ["TextXAlignment"]
+      593 GETIMPORT                        R14 K168 [Enum.TextYAlignment.Top]
+      595 SETTABLEKS                       R14 R13 K155 ["TextYAlignment"]
+      597 GETIMPORT                        R14 K124 [Enum.AutomaticSize.Y]
+      599 SETTABLEKS                       R14 R13 K20 ["AutomaticSize"]
+      601 CALL                             R11 2 1
+      602 MOVE                             R12 R2
+      603 LOADK                            R13 K169 [".AvatarSettings-DeathCollisionCheckbox >> TextLabel"]
+      604 DUPTABLE                         R14 K170 [{["TextSize"] = 18}]
+      605 CALL                             R12 2 1
+      606 MOVE                             R13 R2
+      607 LOADK                            R14 K171 [".AvatarSettings-ConsistentGameplayOffWarning"]
+      608 DUPTABLE                         R15 K173 [{["TextSize"] = 16, ["TextColor3"] = "$TextSecondary", ["TextXAlignment"], ["TextWrapped"] = True, ["AutomaticSize"]}]
+      609 GETIMPORT                        R16 K35 [Enum.TextXAlignment.Left]
+      611 SETTABLEKS                       R16 R15 K30 ["TextXAlignment"]
+      613 GETIMPORT                        R16 K94 [Enum.AutomaticSize.XY]
+      615 SETTABLEKS                       R16 R15 K20 ["AutomaticSize"]
+      617 CALL                             R13 2 1
+      618 MOVE                             R14 R2
+      619 LOADK                            R15 K174 [".AvatarSettings-DeathCollisionDescription"]
+      620 DUPTABLE                         R16 K175 [{["TextSize"] = 16, ["TextColor3"] = "$TextSecondary", ["TextXAlignment"], ["TextYAlignment"], ["TextWrapped"] = True, ["AutomaticSize"]}]
+      621 GETIMPORT                        R17 K35 [Enum.TextXAlignment.Left]
+      623 SETTABLEKS                       R17 R16 K30 ["TextXAlignment"]
+      625 GETIMPORT                        R17 K168 [Enum.TextYAlignment.Top]
+      627 SETTABLEKS                       R17 R16 K155 ["TextYAlignment"]
+      629 GETIMPORT                        R17 K124 [Enum.AutomaticSize.Y]
+      631 SETTABLEKS                       R17 R16 K20 ["AutomaticSize"]
+      633 NEWTABLE                         R17 0 1
+      635 MOVE                             R18 R2
+      636 LOADK                            R19 K77 ["::UIPadding"]
+      637 DUPTABLE                         R20 K128 [{"PaddingLeft"}]
+      638 GETIMPORT                        R21 K82 [UDim.new]
+      640 LOADN                            R22 0
+      641 LOADN                            R23 24
+      642 CALL                             R21 2 1
+      643 SETTABLEKS                       R21 R20 K127 ["PaddingLeft"]
+      645 CALL                             R18 2 -1
+      646 SETLIST                          R17 R18 -1 [1]
+      648 CALL                             R14 3 1
+      649 MOVE                             R15 R2
+      650 LOADK                            R16 K176 [".RadioButtonContainer >> TextLabel #DescriptionTextLabel"]
+      651 DUPTABLE                         R17 K177 [{["TextSize"] = 16, ["TextColor3"] = "$TextSecondary"}]
+      652 CALL                             R15 2 1
+      653 MOVE                             R16 R2
+      654 LOADK                            R17 K178 [".PresetHoverTooltipDivider"]
+      655 DUPTABLE                         R18 K179 [{["Size"], ["BackgroundTransparency"] = 0, ["BackgroundColor3"] = "$TextPrimary"}]
+      656 GETIMPORT                        R19 K76 [UDim2.new]
+      658 LOADN                            R20 1
+      659 LOADN                            R21 0
+      660 LOADN                            R22 0
+      661 LOADN                            R23 1
+      662 CALL                             R19 4 1
+      663 SETTABLEKS                       R19 R18 K15 ["Size"]
+      665 CALL                             R16 2 1
+      666 MOVE                             R17 R2
+      667 LOADK                            R18 K180 [".Separator"]
+      668 DUPTABLE                         R19 K182 [{["Size"], ["BackgroundTransparency"] = 0, ["BackgroundColor3"] = "$OtherDivider"}]
+      669 GETIMPORT                        R20 K76 [UDim2.new]
+      671 LOADN                            R21 1
+      672 LOADN                            R22 0
+      673 LOADN                            R23 0
+      674 LOADN                            R24 1
+      675 CALL                             R20 4 1
+      676 SETTABLEKS                       R20 R19 K15 ["Size"]
+      678 CALL                             R17 2 1
+      679 MOVE                             R18 R2
+      680 LOADK                            R19 K183 [".PresetHoverTooltip"]
+      681 NEWTABLE                         R20 0 0
+      683 NEWTABLE                         R21 0 2
+      685 MOVE                             R22 R2
+      686 LOADK                            R23 K184 [">> Frame #ContentPane"]
+      687 DUPTABLE                         R24 K185 [{"AutomaticSize"}]
+      688 GETIMPORT                        R25 K94 [Enum.AutomaticSize.XY]
+      690 SETTABLEKS                       R25 R24 K20 ["AutomaticSize"]
+      692 CALL                             R22 2 1
+      693 MOVE                             R23 R2
+      694 LOADK                            R24 K186 [">> ImageLabel #DropShadow"]
+      695 DUPTABLE                         R25 K185 [{"AutomaticSize"}]
+      696 GETIMPORT                        R26 K94 [Enum.AutomaticSize.XY]
+      698 SETTABLEKS                       R26 R25 K20 ["AutomaticSize"]
+      700 CALL                             R23 2 -1
+      701 SETLIST                          R21 R22 -1 [1]
+      703 CALL                             R18 3 1
+      704 MOVE                             R19 R2
+      705 LOADK                            R20 K187 [".PresetHoverTooltipCheckImage"]
+      706 DUPTABLE                         R21 K189 [{["Image"] = "$PresetTooltipCheckImage"}]
+      707 CALL                             R19 2 1
+      708 MOVE                             R20 R2
+      709 LOADK                            R21 K190 [".PresetHoverTooltipXImage"]
+      710 DUPTABLE                         R22 K192 [{["Image"] = "$PresetTooltipXImage"}]
+      711 CALL                             R20 2 1
+      712 MOVE                             R21 R2
+      713 LOADK                            R22 K193 [".GeneralSettingsGameplayDescriptionImage"]
+      714 DUPTABLE                         R23 K195 [{["Image"] = "$PresetInfoImage"}]
+      715 CALL                             R21 2 1
+      716 SETLIST                          R5 R6 16 [17]
+      718 MOVE                             R6 R2
+      719 LOADK                            R7 K196 [".ColumnSpacing-Standard ::UIListLayout"]
+      720 DUPTABLE                         R8 K117 [{"Padding"}]
+      721 GETIMPORT                        R9 K82 [UDim.new]
+      723 LOADN                            R10 0
+      724 LOADN                            R11 8
+      725 CALL                             R9 2 1
+      726 SETTABLEKS                       R9 R8 K116 ["Padding"]
+      728 CALL                             R6 2 1
+      729 MOVE                             R7 R2
+      730 LOADK                            R8 K197 [".VerticalFlex-Fill ::UIListLayout"]
+      731 DUPTABLE                         R9 K199 [{"VerficalFlex"}]
+      732 GETIMPORT                        R10 K202 [Enum.UIFlexAlignment.Fill]
+      734 SETTABLEKS                       R10 R9 K198 ["VerficalFlex"]
+      736 CALL                             R7 2 1
+      737 MOVE                             R8 R2
+      738 LOADK                            R9 K203 [".AvatarSettings-BodyOnlyDialog >> TextLabel #Heading"]
+      739 DUPTABLE                         R10 K206 [{["Visible"] = False}]
+      740 CALL                             R8 2 1
+      741 MOVE                             R9 R2
+      742 LOADK                            R10 K207 [".PublishBar"]
+      743 DUPTABLE                         R11 K208 [{["BackgroundTransparency"] = 1}]
+      744 NEWTABLE                         R12 0 3
+      746 MOVE                             R13 R2
+      747 LOADK                            R14 K95 ["::UIStroke"]
+      748 DUPTABLE                         R15 K209 [{["Color"] = "$Divider"}]
+      749 CALL                             R13 2 1
+      750 MOVE                             R14 R2
+      751 LOADK                            R15 K77 ["::UIPadding"]
+      752 DUPTABLE                         R16 K210 [{"PaddingRight"}]
+      753 GETIMPORT                        R17 K82 [UDim.new]
+      755 LOADN                            R18 0
+      756 LOADN                            R19 8
+      757 CALL                             R17 2 1
+      758 SETTABLEKS                       R17 R16 K161 ["PaddingRight"]
+      760 CALL                             R14 2 1
+      761 MOVE                             R15 R2
+      762 LOADK                            R16 K115 ["::UIListLayout"]
+      763 DUPTABLE                         R17 K117 [{"Padding"}]
+      764 GETIMPORT                        R18 K82 [UDim.new]
+      766 LOADN                            R19 0
+      767 LOADN                            R20 8
+      768 CALL                             R18 2 1
+      769 SETTABLEKS                       R18 R17 K116 ["Padding"]
+      771 CALL                             R15 2 -1
+      772 SETLIST                          R12 R13 -1 [1]
+      774 CALL                             R9 3 1
+      775 MOVE                             R10 R2
+      776 LOADK                            R11 K211 [".TitledComponentLabel"]
+      777 DUPTABLE                         R12 K213 [{"FontFace"}]
+      778 GETIMPORT                        R13 K215 [Font.new]
+      780 LOADK                            R14 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
+      781 GETIMPORT                        R15 K219 [Enum.FontWeight.Regular]
+      783 GETIMPORT                        R16 K222 [Enum.FontStyle.Normal]
+      785 CALL                             R13 3 1
+      786 SETTABLEKS                       R13 R12 K212 ["FontFace"]
+      788 CALL                             R10 2 1
+      789 MOVE                             R11 R2
+      790 LOADK                            R12 K223 [".PresetImage"]
+      791 NEWTABLE                         R13 0 0
+      793 NEWTABLE                         R14 0 3
+      795 MOVE                             R15 R2
+      796 LOADK                            R16 K77 ["::UIPadding"]
+      797 DUPTABLE                         R17 K80 [{"PaddingTop", "PaddingBottom"}]
+      798 GETIMPORT                        R18 K82 [UDim.new]
+      800 LOADN                            R19 0
+      801 LOADN                            R20 8
+      802 CALL                             R18 2 1
+      803 SETTABLEKS                       R18 R17 K78 ["PaddingTop"]
+      805 GETIMPORT                        R18 K82 [UDim.new]
+      807 LOADN                            R19 0
+      808 LOADN                            R20 8
+      809 CALL                             R18 2 1
+      810 SETTABLEKS                       R18 R17 K79 ["PaddingBottom"]
+      812 CALL                             R15 2 1
+      813 MOVE                             R16 R2
+      814 LOADK                            R17 K224 [".PlayerChoice"]
+      815 DUPTABLE                         R18 K226 [{["Image"] = "$PlayerChoicePresetImage"}]
+      816 CALL                             R16 2 1
+      817 MOVE                             R17 R2
+      818 LOADK                            R18 K227 [".Consistent"]
+      819 DUPTABLE                         R19 K229 [{["Image"] = "$ConsistentPresetImage"}]
+      820 CALL                             R17 2 -1
+      821 SETLIST                          R14 R15 -1 [1]
+      823 CALL                             R11 3 1
+      824 MOVE                             R12 R2
+      825 LOADK                            R13 K230 [".HoverTooltipPresetImage"]
+      826 NEWTABLE                         R14 0 0
+      828 NEWTABLE                         R15 0 2
+      830 MOVE                             R16 R2
+      831 LOADK                            R17 K224 [".PlayerChoice"]
+      832 DUPTABLE                         R18 K226 [{["Image"] = "$PlayerChoicePresetImage"}]
+      833 CALL                             R16 2 1
+      834 MOVE                             R17 R2
+      835 LOADK                            R18 K227 [".Consistent"]
+      836 DUPTABLE                         R19 K229 [{["Image"] = "$ConsistentPresetImage"}]
+      837 CALL                             R17 2 -1
+      838 SETLIST                          R15 R16 -1 [1]
+      840 CALL                             R12 3 1
+      841 MOVE                             R13 R2
+      842 LOADK                            R14 K231 [".SaveToRobloxButton"]
+      843 NEWTABLE                         R15 0 0
+      845 NEWTABLE                         R16 0 1
+      847 MOVE                             R17 R2
+      848 LOADK                            R18 K232 [">> TextLabel"]
+      849 DUPTABLE                         R19 K234 [{["TextSize"] = 20, ["FontFace"]}]
+      850 GETIMPORT                        R20 K215 [Font.new]
+      852 LOADK                            R21 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
+      853 GETIMPORT                        R22 K236 [Enum.FontWeight.Bold]
+      855 GETIMPORT                        R23 K222 [Enum.FontStyle.Normal]
+      857 CALL                             R20 3 1
+      858 SETTABLEKS                       R20 R19 K212 ["FontFace"]
+      860 NEWTABLE                         R20 0 1
+      862 MOVE                             R21 R2
+      863 LOADK                            R22 K237 ["UIPadding"]
+      864 DUPTABLE                         R23 K80 [{"PaddingTop", "PaddingBottom"}]
+      865 GETIMPORT                        R24 K82 [UDim.new]
+      867 LOADN                            R25 0
+      868 LOADN                            R26 4
+      869 CALL                             R24 2 1
+      870 SETTABLEKS                       R24 R23 K78 ["PaddingTop"]
+      872 GETIMPORT                        R24 K82 [UDim.new]
+      874 LOADN                            R25 0
+      875 LOADN                            R26 4
+      876 CALL                             R24 2 1
+      877 SETTABLEKS                       R24 R23 K79 ["PaddingBottom"]
+      879 CALL                             R21 2 -1
+      880 SETLIST                          R20 R21 -1 [1]
+      882 CALL                             R17 3 -1
+      883 SETLIST                          R16 R17 -1 [1]
+      885 CALL                             R13 3 1
+      886 MOVE                             R14 R2
+      887 LOADK                            R15 K238 ["TextLabel"]
+      888 NEWTABLE                         R16 0 0
+      890 NEWTABLE                         R17 0 1
+      892 MOVE                             R18 R2
+      893 LOADK                            R19 K239 [".Bold"]
+      894 DUPTABLE                         R20 K213 [{"FontFace"}]
+      895 GETIMPORT                        R21 K215 [Font.new]
+      897 LOADK                            R22 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
+      898 GETIMPORT                        R23 K236 [Enum.FontWeight.Bold]
+      900 GETIMPORT                        R24 K222 [Enum.FontStyle.Normal]
+      902 CALL                             R21 3 1
+      903 SETTABLEKS                       R21 R20 K212 ["FontFace"]
+      905 CALL                             R18 2 -1
+      906 SETLIST                          R17 R18 -1 [1]
+      908 CALL                             R14 3 1
+      909 MOVE                             R15 R2
+      910 LOADK                            R16 K240 ["TextButton"]
+      911 DUPTABLE                         R17 K241 [{["FontFace"], ["TextSize"] = 18}]
+      912 GETIMPORT                        R18 K215 [Font.new]
+      914 LOADK                            R19 K216 ["rbxasset://fonts/families/SourceSansPro.json"]
+      915 GETIMPORT                        R20 K243 [Enum.FontWeight.Medium]
+      917 GETIMPORT                        R21 K222 [Enum.FontStyle.Normal]
+      919 CALL                             R18 3 1
+      920 SETTABLEKS                       R18 R17 K212 ["FontFace"]
+      922 CALL                             R15 2 1
+      923 MOVE                             R16 R2
+      924 LOADK                            R17 K244 ["UIListLayout"]
+      925 DUPTABLE                         R18 K246 [{"SortOrder"}]
+      926 GETIMPORT                        R19 K248 [Enum.SortOrder.LayoutOrder]
+      928 SETTABLEKS                       R19 R18 K245 ["SortOrder"]
+      930 CALL                             R16 2 -1
+      931 SETLIST                          R5 R6 -1 [33]
+      933 NEWTABLE                         R6 0 0
+      935 MOVE                             R7 R3
+      936 LOADK                            R8 K2 ["AvatarSettings"]
+      937 MOVE                             R9 R5
+      938 MOVE                             R10 R6
+      939 CALL                             R7 3 -1
+      940 RETURN                           R7 -1

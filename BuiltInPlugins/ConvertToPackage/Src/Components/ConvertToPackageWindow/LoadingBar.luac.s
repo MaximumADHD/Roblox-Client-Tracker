@@ -117,58 +117,54 @@ PROTO_5:
        50 GETUPVAL                         R13 1
        51 GETTABLEKS                       R13 R13 K35 ["FONT"]
        53 SETTABLEKS                       R13 R12 K28 ["Font"]
-       55 GETIMPORT                        R13 K38 [UDim2.new]
+       55 GETIMPORT                        R13 K38 [UDim2.fromOffset]
        57 LOADN                            R14 0
-       58 LOADN                            R15 0
-       59 LOADN                            R16 0
-       60 LOADN                            R17 -30
-       61 CALL                             R13 4 1
-       62 SETTABLEKS                       R13 R12 K22 ["Position"]
-       64 GETIMPORT                        R13 K38 [UDim2.new]
-       66 LOADN                            R14 1
-       67 LOADN                            R15 0
-       68 LOADN                            R16 0
-       69 LOADN                            R17 20
-       70 CALL                             R13 4 1
-       71 SETTABLEKS                       R13 R12 K21 ["Size"]
-       73 SETTABLEKS                       R5 R12 K29 ["Text"]
-       75 GETTABLEKS                       R13 R2 K39 ["loading"]
-       77 GETTABLEKS                       R13 R13 K40 ["text"]
-       79 SETTABLEKS                       R13 R12 K30 ["TextColor3"]
-       81 GETUPVAL                         R13 1
-       82 GETTABLEKS                       R13 R13 K41 ["FONT_SIZE_MEDIUM"]
-       84 SETTABLEKS                       R13 R12 K31 ["TextSize"]
-       86 GETIMPORT                        R13 K44 [Enum.TextXAlignment.Center]
-       88 SETTABLEKS                       R13 R12 K32 ["TextXAlignment"]
-       90 GETIMPORT                        R13 K45 [Enum.TextYAlignment.Center]
-       92 SETTABLEKS                       R13 R12 K33 ["TextYAlignment"]
-       94 CALL                             R10 2 1
-       95 SETTABLEKS                       R10 R9 K24 ["LoadingTitle"]
-       97 GETUPVAL                         R10 0
-       98 GETTABLEKS                       R10 R10 K18 ["createElement"]
-      100 GETUPVAL                         R11 2
-      101 DUPTABLE                         R12 K48 [{["Style"] = "BorderBox"}]
-      102 DUPTABLE                         R13 K50 [{"LoadingBar"}]
-      103 GETUPVAL                         R14 0
-      104 GETTABLEKS                       R14 R14 K18 ["createElement"]
-      106 GETUPVAL                         R15 2
-      107 DUPTABLE                         R16 K53 [{["Style"] = "Box", ["BackgroundColor"], ["Size"]}]
-      108 GETTABLEKS                       R17 R2 K39 ["loading"]
-      110 GETTABLEKS                       R17 R17 K54 ["bar"]
-      112 SETTABLEKS                       R17 R16 K52 ["BackgroundColor"]
-      114 GETIMPORT                        R17 K38 [UDim2.new]
-      116 MOVE                             R18 R4
-      117 LOADN                            R19 0
-      118 LOADN                            R20 1
-      119 LOADN                            R21 0
-      120 CALL                             R17 4 1
-      121 SETTABLEKS                       R17 R16 K21 ["Size"]
-      123 CALL                             R14 2 1
-      124 SETTABLEKS                       R14 R13 K49 ["LoadingBar"]
-      126 CALL                             R10 3 1
-      127 SETTABLEKS                       R10 R9 K25 ["LoadingBackgroundBar"]
-      129 CALL                             R6 3 -1
-      130 RETURN                           R6 -1
+       58 LOADN                            R15 -30
+       59 CALL                             R13 2 1
+       60 SETTABLEKS                       R13 R12 K22 ["Position"]
+       62 GETIMPORT                        R13 K40 [UDim2.new]
+       64 LOADN                            R14 1
+       65 LOADN                            R15 0
+       66 LOADN                            R16 0
+       67 LOADN                            R17 20
+       68 CALL                             R13 4 1
+       69 SETTABLEKS                       R13 R12 K21 ["Size"]
+       71 SETTABLEKS                       R5 R12 K29 ["Text"]
+       73 GETTABLEKS                       R13 R2 K41 ["loading"]
+       75 GETTABLEKS                       R13 R13 K42 ["text"]
+       77 SETTABLEKS                       R13 R12 K30 ["TextColor3"]
+       79 GETUPVAL                         R13 1
+       80 GETTABLEKS                       R13 R13 K43 ["FONT_SIZE_MEDIUM"]
+       82 SETTABLEKS                       R13 R12 K31 ["TextSize"]
+       84 GETIMPORT                        R13 K46 [Enum.TextXAlignment.Center]
+       86 SETTABLEKS                       R13 R12 K32 ["TextXAlignment"]
+       88 GETIMPORT                        R13 K47 [Enum.TextYAlignment.Center]
+       90 SETTABLEKS                       R13 R12 K33 ["TextYAlignment"]
+       92 CALL                             R10 2 1
+       93 SETTABLEKS                       R10 R9 K24 ["LoadingTitle"]
+       95 GETUPVAL                         R10 0
+       96 GETTABLEKS                       R10 R10 K18 ["createElement"]
+       98 GETUPVAL                         R11 2
+       99 DUPTABLE                         R12 K50 [{["Style"] = "BorderBox"}]
+      100 DUPTABLE                         R13 K52 [{"LoadingBar"}]
+      101 GETUPVAL                         R14 0
+      102 GETTABLEKS                       R14 R14 K18 ["createElement"]
+      104 GETUPVAL                         R15 2
+      105 DUPTABLE                         R16 K55 [{["Style"] = "Box", ["BackgroundColor"], ["Size"]}]
+      106 GETTABLEKS                       R17 R2 K41 ["loading"]
+      108 GETTABLEKS                       R17 R17 K56 ["bar"]
+      110 SETTABLEKS                       R17 R16 K54 ["BackgroundColor"]
+      112 GETIMPORT                        R17 K58 [UDim2.fromScale]
+      114 MOVE                             R18 R4
+      115 LOADN                            R19 1
+      116 CALL                             R17 2 1
+      117 SETTABLEKS                       R17 R16 K21 ["Size"]
+      119 CALL                             R14 2 1
+      120 SETTABLEKS                       R14 R13 K51 ["LoadingBar"]
+      122 CALL                             R10 3 1
+      123 SETTABLEKS                       R10 R9 K25 ["LoadingBackgroundBar"]
+      125 CALL                             R6 3 -1
+      126 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

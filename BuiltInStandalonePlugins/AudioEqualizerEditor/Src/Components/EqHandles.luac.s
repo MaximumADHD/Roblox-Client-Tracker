@@ -252,7 +252,7 @@ PROTO_7:
        46 SETLIST                          R10 R11 6 [1]
        48 CALL                             R8 2 1
        49 MOVE                             R9 R1
-       50 JUMPIFNOT                        R9 ; [+25]
+       50 JUMPIFNOT                        R9 ; [+23]
        51 GETUPVAL                         R9 3
        52 GETTABLEKS                       R9 R9 K5 ["createElement"]
        54 GETUPVAL                         R10 6
@@ -264,16 +264,14 @@ PROTO_7:
        61 LOADN                            R16 0
        62 CALL                             R12 4 1
        63 SETTABLEKS                       R12 R11 K10 ["Position"]
-       65 GETIMPORT                        R12 K17 [UDim2.new]
+       65 GETIMPORT                        R12 K19 [UDim2.fromScale]
        67 LOADN                            R13 1
-       68 LOADN                            R14 0
-       69 LOADN                            R15 1
-       70 LOADN                            R16 0
-       71 CALL                             R12 4 1
-       72 SETTABLEKS                       R12 R11 K11 ["Size"]
-       74 MOVE                             R12 R8
-       75 CALL                             R9 3 1
-       76 RETURN                           R9 1
+       68 LOADN                            R14 1
+       69 CALL                             R12 2 1
+       70 SETTABLEKS                       R12 R11 K11 ["Size"]
+       72 MOVE                             R12 R8
+       73 CALL                             R9 3 1
+       74 RETURN                           R9 1
 
 MAIN:
         0 PREPVARARGS                      0

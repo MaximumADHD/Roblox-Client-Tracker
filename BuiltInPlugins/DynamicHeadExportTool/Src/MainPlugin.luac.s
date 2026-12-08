@@ -211,136 +211,134 @@ PROTO_9:
         5 GETTABLEKS                       R3 R3 K2 ["createElement"]
         7 LOADK                            R4 K3 ["Frame"]
         8 DUPTABLE                         R5 K7 [{["Size"], ["BackgroundTransparency"] = 1}]
-        9 GETIMPORT                        R6 K10 [UDim2.new]
+        9 GETIMPORT                        R6 K10 [UDim2.fromScale]
        11 LOADN                            R7 1
-       12 LOADN                            R8 0
-       13 LOADN                            R9 1
-       14 LOADN                            R10 0
-       15 CALL                             R6 4 1
-       16 SETTABLEKS                       R6 R5 K4 ["Size"]
-       18 DUPTABLE                         R6 K13 [{"Toolbar", "MainWidget"}]
-       19 GETUPVAL                         R7 0
-       20 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       22 GETUPVAL                         R8 1
-       23 DUPTABLE                         R9 K16 [{"Title", "RenderButtons"}]
-       24 LOADK                            R12 K17 ["Plugin"]
-       25 LOADK                            R13 K11 ["Toolbar"]
-       26 NAMECALL                         R10 R2 K18 ["getText"]
-       28 CALL                             R10 3 1
-       29 SETTABLEKS                       R10 R9 K14 ["Title"]
-       31 NEWCLOSURE                       R10 P0
-       32 CAPTURE                          VAL R0
-       33 SETTABLEKS                       R10 R9 K15 ["RenderButtons"]
-       35 CALL                             R7 2 1
-       36 SETTABLEKS                       R7 R6 K11 ["Toolbar"]
-       38 GETTABLEKS                       R8 R1 K19 ["enabled"]
-       40 JUMPIFNOT                        R8 ; [+155]
-       41 GETUPVAL                         R7 0
-       42 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       44 GETUPVAL                         R8 2
-       45 NEWTABLE                         R9 8 0
-       47 GETTABLEKS                       R10 R1 K19 ["enabled"]
-       49 SETTABLEKS                       R10 R9 K20 ["Enabled"]
-       51 LOADB                            R10 1
-       52 SETTABLEKS                       R10 R9 K21 ["Modal"]
-       54 LOADK                            R12 K17 ["Plugin"]
-       55 LOADK                            R13 K22 ["Name"]
-       56 NAMECALL                         R10 R2 K18 ["getText"]
-       58 CALL                             R10 3 1
-       59 SETTABLEKS                       R10 R9 K14 ["Title"]
-       61 LOADB                            R10 0
-       62 SETTABLEKS                       R10 R9 K23 ["Resizable"]
-       64 GETIMPORT                        R10 K27 [Enum.ZIndexBehavior.Sibling]
-       66 SETTABLEKS                       R10 R9 K25 ["ZIndexBehavior"]
-       68 GETUPVAL                         R10 3
-       69 GETTABLEKS                       R10 R10 K28 ["WindowSize"]
-       71 SETTABLEKS                       R10 R9 K4 ["Size"]
-       73 GETTABLEKS                       R10 R0 K29 ["onClose"]
-       75 SETTABLEKS                       R10 R9 K30 ["OnClose"]
-       77 GETUPVAL                         R10 0
-       78 GETTABLEKS                       R10 R10 K31 ["Change"]
-       80 GETTABLEKS                       R10 R10 K20 ["Enabled"]
-       82 GETTABLEKS                       R11 R0 K29 ["onClose"]
-       84 SETTABLE                         R11 R9 R10
-       85 DUPTABLE                         R10 K38 [{"SelectRigScreen", "InputSurfaceAppearanceIdsScreen", "InputAccessoryTypeScreen", "InputAnimationIdScreen", "ErrorScreen", "OwnershipTransferScreen"}]
-       86 GETTABLEKS                       R12 R1 K39 ["screen"]
-       88 GETUPVAL                         R13 3
-       89 GETTABLEKS                       R13 R13 K40 ["Screens"]
-       91 GETTABLEKS                       R13 R13 K41 ["SelectRig"]
-       93 JUMPIFNOTEQ                      R12 R13 ; [+7]
-       95 GETUPVAL                         R11 0
-       96 GETTABLEKS                       R11 R11 K2 ["createElement"]
-       98 GETUPVAL                         R12 4
-       99 CALL                             R11 1 1
-      100 JUMP                             ; [+1]
-      101 LOADNIL                          R11
-      102 SETTABLEKS                       R11 R10 K32 ["SelectRigScreen"]
-      104 GETTABLEKS                       R12 R1 K39 ["screen"]
-      106 GETUPVAL                         R13 3
-      107 GETTABLEKS                       R13 R13 K40 ["Screens"]
-      109 GETTABLEKS                       R13 R13 K42 ["InputSurfaceAppearanceIds"]
-      111 JUMPIFNOTEQ                      R12 R13 ; [+7]
-      113 GETUPVAL                         R11 0
-      114 GETTABLEKS                       R11 R11 K2 ["createElement"]
-      116 GETUPVAL                         R12 5
-      117 CALL                             R11 1 1
-      118 JUMP                             ; [+1]
-      119 LOADNIL                          R11
-      120 SETTABLEKS                       R11 R10 K33 ["InputSurfaceAppearanceIdsScreen"]
-      122 GETTABLEKS                       R12 R1 K39 ["screen"]
-      124 GETUPVAL                         R13 3
-      125 GETTABLEKS                       R13 R13 K40 ["Screens"]
-      127 GETTABLEKS                       R13 R13 K43 ["InputAccessoryType"]
-      129 JUMPIFNOTEQ                      R12 R13 ; [+7]
-      131 GETUPVAL                         R11 0
-      132 GETTABLEKS                       R11 R11 K2 ["createElement"]
-      134 GETUPVAL                         R12 6
-      135 CALL                             R11 1 1
-      136 JUMP                             ; [+1]
-      137 LOADNIL                          R11
-      138 SETTABLEKS                       R11 R10 K34 ["InputAccessoryTypeScreen"]
-      140 GETTABLEKS                       R12 R1 K39 ["screen"]
-      142 GETUPVAL                         R13 3
-      143 GETTABLEKS                       R13 R13 K40 ["Screens"]
-      145 GETTABLEKS                       R13 R13 K44 ["InputAnimationId"]
-      147 JUMPIFNOTEQ                      R12 R13 ; [+7]
-      149 GETUPVAL                         R11 0
-      150 GETTABLEKS                       R11 R11 K2 ["createElement"]
-      152 GETUPVAL                         R12 7
-      153 CALL                             R11 1 1
-      154 JUMP                             ; [+1]
-      155 LOADNIL                          R11
-      156 SETTABLEKS                       R11 R10 K35 ["InputAnimationIdScreen"]
-      158 GETTABLEKS                       R12 R1 K39 ["screen"]
-      160 GETUPVAL                         R13 3
-      161 GETTABLEKS                       R13 R13 K40 ["Screens"]
-      163 GETTABLEKS                       R13 R13 K45 ["Error"]
-      165 JUMPIFNOTEQ                      R12 R13 ; [+7]
-      167 GETUPVAL                         R11 0
-      168 GETTABLEKS                       R11 R11 K2 ["createElement"]
-      170 GETUPVAL                         R12 8
-      171 CALL                             R11 1 1
-      172 JUMP                             ; [+1]
-      173 LOADNIL                          R11
-      174 SETTABLEKS                       R11 R10 K36 ["ErrorScreen"]
-      176 GETTABLEKS                       R12 R1 K39 ["screen"]
-      178 GETUPVAL                         R13 3
-      179 GETTABLEKS                       R13 R13 K40 ["Screens"]
-      181 GETTABLEKS                       R13 R13 K46 ["OwnershipTransfer"]
-      183 JUMPIFNOTEQ                      R12 R13 ; [+7]
-      185 GETUPVAL                         R11 0
-      186 GETTABLEKS                       R11 R11 K2 ["createElement"]
-      188 GETUPVAL                         R12 9
-      189 CALL                             R11 1 1
-      190 JUMP                             ; [+1]
-      191 LOADNIL                          R11
-      192 SETTABLEKS                       R11 R10 K37 ["OwnershipTransferScreen"]
-      194 CALL                             R7 3 1
-      195 JUMPIF                           R7 ; [+1]
-      196 LOADNIL                          R7
-      197 SETTABLEKS                       R7 R6 K12 ["MainWidget"]
-      199 CALL                             R3 3 -1
-      200 RETURN                           R3 -1
+       12 LOADN                            R8 1
+       13 CALL                             R6 2 1
+       14 SETTABLEKS                       R6 R5 K4 ["Size"]
+       16 DUPTABLE                         R6 K13 [{"Toolbar", "MainWidget"}]
+       17 GETUPVAL                         R7 0
+       18 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       20 GETUPVAL                         R8 1
+       21 DUPTABLE                         R9 K16 [{"Title", "RenderButtons"}]
+       22 LOADK                            R12 K17 ["Plugin"]
+       23 LOADK                            R13 K11 ["Toolbar"]
+       24 NAMECALL                         R10 R2 K18 ["getText"]
+       26 CALL                             R10 3 1
+       27 SETTABLEKS                       R10 R9 K14 ["Title"]
+       29 NEWCLOSURE                       R10 P0
+       30 CAPTURE                          VAL R0
+       31 SETTABLEKS                       R10 R9 K15 ["RenderButtons"]
+       33 CALL                             R7 2 1
+       34 SETTABLEKS                       R7 R6 K11 ["Toolbar"]
+       36 GETTABLEKS                       R8 R1 K19 ["enabled"]
+       38 JUMPIFNOT                        R8 ; [+155]
+       39 GETUPVAL                         R7 0
+       40 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       42 GETUPVAL                         R8 2
+       43 NEWTABLE                         R9 8 0
+       45 GETTABLEKS                       R10 R1 K19 ["enabled"]
+       47 SETTABLEKS                       R10 R9 K20 ["Enabled"]
+       49 LOADB                            R10 1
+       50 SETTABLEKS                       R10 R9 K21 ["Modal"]
+       52 LOADK                            R12 K17 ["Plugin"]
+       53 LOADK                            R13 K22 ["Name"]
+       54 NAMECALL                         R10 R2 K18 ["getText"]
+       56 CALL                             R10 3 1
+       57 SETTABLEKS                       R10 R9 K14 ["Title"]
+       59 LOADB                            R10 0
+       60 SETTABLEKS                       R10 R9 K23 ["Resizable"]
+       62 GETIMPORT                        R10 K27 [Enum.ZIndexBehavior.Sibling]
+       64 SETTABLEKS                       R10 R9 K25 ["ZIndexBehavior"]
+       66 GETUPVAL                         R10 3
+       67 GETTABLEKS                       R10 R10 K28 ["WindowSize"]
+       69 SETTABLEKS                       R10 R9 K4 ["Size"]
+       71 GETTABLEKS                       R10 R0 K29 ["onClose"]
+       73 SETTABLEKS                       R10 R9 K30 ["OnClose"]
+       75 GETUPVAL                         R10 0
+       76 GETTABLEKS                       R10 R10 K31 ["Change"]
+       78 GETTABLEKS                       R10 R10 K20 ["Enabled"]
+       80 GETTABLEKS                       R11 R0 K29 ["onClose"]
+       82 SETTABLE                         R11 R9 R10
+       83 DUPTABLE                         R10 K38 [{"SelectRigScreen", "InputSurfaceAppearanceIdsScreen", "InputAccessoryTypeScreen", "InputAnimationIdScreen", "ErrorScreen", "OwnershipTransferScreen"}]
+       84 GETTABLEKS                       R12 R1 K39 ["screen"]
+       86 GETUPVAL                         R13 3
+       87 GETTABLEKS                       R13 R13 K40 ["Screens"]
+       89 GETTABLEKS                       R13 R13 K41 ["SelectRig"]
+       91 JUMPIFNOTEQ                      R12 R13 ; [+7]
+       93 GETUPVAL                         R11 0
+       94 GETTABLEKS                       R11 R11 K2 ["createElement"]
+       96 GETUPVAL                         R12 4
+       97 CALL                             R11 1 1
+       98 JUMP                             ; [+1]
+       99 LOADNIL                          R11
+      100 SETTABLEKS                       R11 R10 K32 ["SelectRigScreen"]
+      102 GETTABLEKS                       R12 R1 K39 ["screen"]
+      104 GETUPVAL                         R13 3
+      105 GETTABLEKS                       R13 R13 K40 ["Screens"]
+      107 GETTABLEKS                       R13 R13 K42 ["InputSurfaceAppearanceIds"]
+      109 JUMPIFNOTEQ                      R12 R13 ; [+7]
+      111 GETUPVAL                         R11 0
+      112 GETTABLEKS                       R11 R11 K2 ["createElement"]
+      114 GETUPVAL                         R12 5
+      115 CALL                             R11 1 1
+      116 JUMP                             ; [+1]
+      117 LOADNIL                          R11
+      118 SETTABLEKS                       R11 R10 K33 ["InputSurfaceAppearanceIdsScreen"]
+      120 GETTABLEKS                       R12 R1 K39 ["screen"]
+      122 GETUPVAL                         R13 3
+      123 GETTABLEKS                       R13 R13 K40 ["Screens"]
+      125 GETTABLEKS                       R13 R13 K43 ["InputAccessoryType"]
+      127 JUMPIFNOTEQ                      R12 R13 ; [+7]
+      129 GETUPVAL                         R11 0
+      130 GETTABLEKS                       R11 R11 K2 ["createElement"]
+      132 GETUPVAL                         R12 6
+      133 CALL                             R11 1 1
+      134 JUMP                             ; [+1]
+      135 LOADNIL                          R11
+      136 SETTABLEKS                       R11 R10 K34 ["InputAccessoryTypeScreen"]
+      138 GETTABLEKS                       R12 R1 K39 ["screen"]
+      140 GETUPVAL                         R13 3
+      141 GETTABLEKS                       R13 R13 K40 ["Screens"]
+      143 GETTABLEKS                       R13 R13 K44 ["InputAnimationId"]
+      145 JUMPIFNOTEQ                      R12 R13 ; [+7]
+      147 GETUPVAL                         R11 0
+      148 GETTABLEKS                       R11 R11 K2 ["createElement"]
+      150 GETUPVAL                         R12 7
+      151 CALL                             R11 1 1
+      152 JUMP                             ; [+1]
+      153 LOADNIL                          R11
+      154 SETTABLEKS                       R11 R10 K35 ["InputAnimationIdScreen"]
+      156 GETTABLEKS                       R12 R1 K39 ["screen"]
+      158 GETUPVAL                         R13 3
+      159 GETTABLEKS                       R13 R13 K40 ["Screens"]
+      161 GETTABLEKS                       R13 R13 K45 ["Error"]
+      163 JUMPIFNOTEQ                      R12 R13 ; [+7]
+      165 GETUPVAL                         R11 0
+      166 GETTABLEKS                       R11 R11 K2 ["createElement"]
+      168 GETUPVAL                         R12 8
+      169 CALL                             R11 1 1
+      170 JUMP                             ; [+1]
+      171 LOADNIL                          R11
+      172 SETTABLEKS                       R11 R10 K36 ["ErrorScreen"]
+      174 GETTABLEKS                       R12 R1 K39 ["screen"]
+      176 GETUPVAL                         R13 3
+      177 GETTABLEKS                       R13 R13 K40 ["Screens"]
+      179 GETTABLEKS                       R13 R13 K46 ["OwnershipTransfer"]
+      181 JUMPIFNOTEQ                      R12 R13 ; [+7]
+      183 GETUPVAL                         R11 0
+      184 GETTABLEKS                       R11 R11 K2 ["createElement"]
+      186 GETUPVAL                         R12 9
+      187 CALL                             R11 1 1
+      188 JUMP                             ; [+1]
+      189 LOADNIL                          R11
+      190 SETTABLEKS                       R11 R10 K37 ["OwnershipTransferScreen"]
+      192 CALL                             R7 3 1
+      193 JUMPIF                           R7 ; [+1]
+      194 LOADNIL                          R7
+      195 SETTABLEKS                       R7 R6 K12 ["MainWidget"]
+      197 CALL                             R3 3 -1
+      198 RETURN                           R3 -1
 
 PROTO_10:
         0 DUPTABLE                         R2 K2 [{"enabled", "screen"}]

@@ -96,32 +96,30 @@ PROTO_6:
        12 LOADN                            R7 0
        13 CALL                             R3 4 1
        14 GETTABLEKS                       R4 R1 K6 ["Size"]
-       16 JUMPIF                           R4 ; [+7]
-       17 GETIMPORT                        R4 K5 [UDim2.new]
+       16 JUMPIF                           R4 ; [+5]
+       17 GETIMPORT                        R4 K8 [UDim2.fromScale]
        19 LOADN                            R5 1
-       20 LOADN                            R6 0
-       21 LOADN                            R7 1
-       22 LOADN                            R8 0
-       23 CALL                             R4 4 1
-       24 GETTABLEKS                       R5 R0 K7 ["camera"]
-       26 GETUPVAL                         R6 0
-       27 GETTABLEKS                       R6 R6 K8 ["createElement"]
-       29 LOADK                            R7 K9 ["ViewportFrame"]
-       30 NEWTABLE                         R8 8 0
-       32 SETTABLEKS                       R2 R8 K1 ["LayoutOrder"]
-       34 SETTABLEKS                       R3 R8 K2 ["Position"]
-       36 SETTABLEKS                       R4 R8 K6 ["Size"]
-       38 LOADN                            R9 0
-       39 SETTABLEKS                       R9 R8 K10 ["BorderSizePixel"]
-       41 LOADN                            R9 1
-       42 SETTABLEKS                       R9 R8 K11 ["BackgroundTransparency"]
-       44 SETTABLEKS                       R5 R8 K12 ["CurrentCamera"]
-       46 GETUPVAL                         R9 0
-       47 GETTABLEKS                       R9 R9 K13 ["Ref"]
-       49 GETTABLEKS                       R10 R0 K14 ["viewportFrameRef"]
-       51 SETTABLE                         R10 R8 R9
-       52 CALL                             R6 2 -1
-       53 RETURN                           R6 -1
+       20 LOADN                            R6 1
+       21 CALL                             R4 2 1
+       22 GETTABLEKS                       R5 R0 K9 ["camera"]
+       24 GETUPVAL                         R6 0
+       25 GETTABLEKS                       R6 R6 K10 ["createElement"]
+       27 LOADK                            R7 K11 ["ViewportFrame"]
+       28 NEWTABLE                         R8 8 0
+       30 SETTABLEKS                       R2 R8 K1 ["LayoutOrder"]
+       32 SETTABLEKS                       R3 R8 K2 ["Position"]
+       34 SETTABLEKS                       R4 R8 K6 ["Size"]
+       36 LOADN                            R9 0
+       37 SETTABLEKS                       R9 R8 K12 ["BorderSizePixel"]
+       39 LOADN                            R9 1
+       40 SETTABLEKS                       R9 R8 K13 ["BackgroundTransparency"]
+       42 SETTABLEKS                       R5 R8 K14 ["CurrentCamera"]
+       44 GETUPVAL                         R9 0
+       45 GETTABLEKS                       R9 R9 K15 ["Ref"]
+       47 GETTABLEKS                       R10 R0 K16 ["viewportFrameRef"]
+       49 SETTABLE                         R10 R8 R9
+       50 CALL                             R6 2 -1
+       51 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

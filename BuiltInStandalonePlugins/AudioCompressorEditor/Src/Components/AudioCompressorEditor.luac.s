@@ -64,7 +64,7 @@ PROTO_3:
        41 LOADK                            R8 K5 [""]
        42 CALL                             R7 1 2
        43 GETTABLEKS                       R9 R0 K6 ["Enabled"]
-       45 JUMPIFNOT                        R9 ; [+225]
+       45 JUMPIFNOT                        R9 ; [+223]
        46 GETUPVAL                         R9 6
        47 GETTABLEKS                       R9 R9 K7 ["createElement"]
        49 GETUPVAL                         R10 7
@@ -132,96 +132,94 @@ PROTO_3:
       135 GETTABLEKS                       R21 R21 K7 ["createElement"]
       137 GETUPVAL                         R22 7
       138 NEWTABLE                         R23 8 0
-      140 GETIMPORT                        R24 K26 [UDim2.new]
-      142 LOADN                            R25 0
+      140 GETIMPORT                        R24 K38 [UDim2.fromOffset]
+      142 LOADN                            R25 25
       143 LOADN                            R26 25
-      144 LOADN                            R27 0
-      145 LOADN                            R28 25
-      146 CALL                             R24 4 1
-      147 SETTABLEKS                       R24 R23 K37 ["Position"]
-      149 GETIMPORT                        R24 K26 [UDim2.new]
-      151 LOADN                            R25 1
-      152 LOADN                            R26 -50
-      153 LOADN                            R27 1
-      154 LOADN                            R28 -50
-      155 CALL                             R24 4 1
-      156 SETTABLEKS                       R24 R23 K11 ["Size"]
-      158 LOADN                            R24 1
-      159 SETTABLEKS                       R24 R23 K38 ["BackgroundTransparency"]
-      161 SETTABLEKS                       R3 R23 K39 ["ForwardRef"]
-      163 GETUPVAL                         R24 6
-      164 GETTABLEKS                       R24 R24 K40 ["Change"]
-      166 GETTABLEKS                       R24 R24 K41 ["AbsoluteSize"]
-      168 SETTABLE                         R6 R23 R24
-      169 DUPTABLE                         R24 K46 [{"Grid", "MeteringLine", "Curve", "Handles"}]
-      170 GETUPVAL                         R25 6
-      171 GETTABLEKS                       R25 R25 K7 ["createElement"]
-      173 GETUPVAL                         R26 11
-      174 DUPTABLE                         R27 K48 [{"PlotAbsoluteSize"}]
-      175 SETTABLEKS                       R1 R27 K47 ["PlotAbsoluteSize"]
-      177 CALL                             R25 2 1
-      178 SETTABLEKS                       R25 R24 K42 ["Grid"]
-      180 GETUPVAL                         R25 6
-      181 GETTABLEKS                       R25 R25 K7 ["createElement"]
-      183 GETUPVAL                         R26 12
-      184 DUPTABLE                         R27 K51 [{"InstanceType", "DisplaySettings", "PlotAbsoluteSize", "ForceRefresh"}]
-      185 GETTABLEKS                       R28 R5 K52 ["instanceType"]
-      187 SETTABLEKS                       R28 R27 K49 ["InstanceType"]
-      189 GETTABLEKS                       R28 R0 K22 ["DisplaySettings"]
-      191 SETTABLEKS                       R28 R27 K22 ["DisplaySettings"]
-      193 SETTABLEKS                       R1 R27 K47 ["PlotAbsoluteSize"]
-      195 GETUPVAL                         R28 5
-      196 SETTABLEKS                       R28 R27 K50 ["ForceRefresh"]
-      198 CALL                             R25 2 1
-      199 SETTABLEKS                       R25 R24 K43 ["MeteringLine"]
-      201 GETUPVAL                         R25 6
-      202 GETTABLEKS                       R25 R25 K7 ["createElement"]
-      204 GETUPVAL                         R26 13
-      205 DUPTABLE                         R27 K53 [{"Enabled", "DataHook", "PlotAbsoluteSize"}]
-      206 GETTABLEKS                       R28 R0 K22 ["DisplaySettings"]
-      208 GETTABLEKS                       R28 R28 K54 ["ShowEnvelope"]
-      210 SETTABLEKS                       R28 R27 K6 ["Enabled"]
-      212 SETTABLEKS                       R5 R27 K21 ["DataHook"]
-      214 SETTABLEKS                       R1 R27 K47 ["PlotAbsoluteSize"]
-      216 CALL                             R25 2 1
-      217 SETTABLEKS                       R25 R24 K44 ["Curve"]
-      219 GETUPVAL                         R25 6
-      220 GETTABLEKS                       R25 R25 K7 ["createElement"]
-      222 GETUPVAL                         R26 14
-      223 DUPTABLE                         R27 K56 [{"DataHook", "ActiveControl", "PlotAbsoluteSize"}]
-      224 SETTABLEKS                       R5 R27 K21 ["DataHook"]
-      226 SETTABLEKS                       R7 R27 K55 ["ActiveControl"]
-      228 SETTABLEKS                       R1 R27 K47 ["PlotAbsoluteSize"]
-      230 CALL                             R25 2 1
-      231 SETTABLEKS                       R25 R24 K45 ["Handles"]
-      233 CALL                             R21 3 1
-      234 SETTABLEKS                       R21 R20 K35 ["PlotCanvas"]
-      236 CALL                             R17 3 1
-      237 SETTABLEKS                       R17 R16 K29 ["Canvas"]
-      239 GETUPVAL                         R17 6
-      240 GETTABLEKS                       R17 R17 K7 ["createElement"]
-      242 GETUPVAL                         R18 7
-      243 DUPTABLE                         R19 K58 [{["Size"], ["LayoutOrder"] = 2}]
-      244 GETIMPORT                        R20 K10 [UDim2.fromScale]
-      246 LOADK                            R21 K59 [0.25]
-      247 LOADN                            R22 1
-      248 CALL                             R20 2 1
-      249 SETTABLEKS                       R20 R19 K11 ["Size"]
-      251 DUPTABLE                         R20 K61 [{"MainControls"}]
-      252 GETUPVAL                         R21 6
-      253 GETTABLEKS                       R21 R21 K7 ["createElement"]
-      255 GETUPVAL                         R22 15
-      256 DUPTABLE                         R23 K63 [{"DataHook", "SetActiveControl"}]
-      257 SETTABLEKS                       R5 R23 K21 ["DataHook"]
-      259 SETTABLEKS                       R8 R23 K62 ["SetActiveControl"]
-      261 CALL                             R21 2 1
-      262 SETTABLEKS                       R21 R20 K60 ["MainControls"]
-      264 CALL                             R17 3 1
-      265 SETTABLEKS                       R17 R16 K30 ["MainControlsPanel"]
-      267 CALL                             R13 3 1
-      268 SETTABLEKS                       R13 R12 K16 ["MainPanel"]
-      270 CALL                             R9 3 1
-      271 RETURN                           R9 1
+      144 CALL                             R24 2 1
+      145 SETTABLEKS                       R24 R23 K39 ["Position"]
+      147 GETIMPORT                        R24 K26 [UDim2.new]
+      149 LOADN                            R25 1
+      150 LOADN                            R26 -50
+      151 LOADN                            R27 1
+      152 LOADN                            R28 -50
+      153 CALL                             R24 4 1
+      154 SETTABLEKS                       R24 R23 K11 ["Size"]
+      156 LOADN                            R24 1
+      157 SETTABLEKS                       R24 R23 K40 ["BackgroundTransparency"]
+      159 SETTABLEKS                       R3 R23 K41 ["ForwardRef"]
+      161 GETUPVAL                         R24 6
+      162 GETTABLEKS                       R24 R24 K42 ["Change"]
+      164 GETTABLEKS                       R24 R24 K43 ["AbsoluteSize"]
+      166 SETTABLE                         R6 R23 R24
+      167 DUPTABLE                         R24 K48 [{"Grid", "MeteringLine", "Curve", "Handles"}]
+      168 GETUPVAL                         R25 6
+      169 GETTABLEKS                       R25 R25 K7 ["createElement"]
+      171 GETUPVAL                         R26 11
+      172 DUPTABLE                         R27 K50 [{"PlotAbsoluteSize"}]
+      173 SETTABLEKS                       R1 R27 K49 ["PlotAbsoluteSize"]
+      175 CALL                             R25 2 1
+      176 SETTABLEKS                       R25 R24 K44 ["Grid"]
+      178 GETUPVAL                         R25 6
+      179 GETTABLEKS                       R25 R25 K7 ["createElement"]
+      181 GETUPVAL                         R26 12
+      182 DUPTABLE                         R27 K53 [{"InstanceType", "DisplaySettings", "PlotAbsoluteSize", "ForceRefresh"}]
+      183 GETTABLEKS                       R28 R5 K54 ["instanceType"]
+      185 SETTABLEKS                       R28 R27 K51 ["InstanceType"]
+      187 GETTABLEKS                       R28 R0 K22 ["DisplaySettings"]
+      189 SETTABLEKS                       R28 R27 K22 ["DisplaySettings"]
+      191 SETTABLEKS                       R1 R27 K49 ["PlotAbsoluteSize"]
+      193 GETUPVAL                         R28 5
+      194 SETTABLEKS                       R28 R27 K52 ["ForceRefresh"]
+      196 CALL                             R25 2 1
+      197 SETTABLEKS                       R25 R24 K45 ["MeteringLine"]
+      199 GETUPVAL                         R25 6
+      200 GETTABLEKS                       R25 R25 K7 ["createElement"]
+      202 GETUPVAL                         R26 13
+      203 DUPTABLE                         R27 K55 [{"Enabled", "DataHook", "PlotAbsoluteSize"}]
+      204 GETTABLEKS                       R28 R0 K22 ["DisplaySettings"]
+      206 GETTABLEKS                       R28 R28 K56 ["ShowEnvelope"]
+      208 SETTABLEKS                       R28 R27 K6 ["Enabled"]
+      210 SETTABLEKS                       R5 R27 K21 ["DataHook"]
+      212 SETTABLEKS                       R1 R27 K49 ["PlotAbsoluteSize"]
+      214 CALL                             R25 2 1
+      215 SETTABLEKS                       R25 R24 K46 ["Curve"]
+      217 GETUPVAL                         R25 6
+      218 GETTABLEKS                       R25 R25 K7 ["createElement"]
+      220 GETUPVAL                         R26 14
+      221 DUPTABLE                         R27 K58 [{"DataHook", "ActiveControl", "PlotAbsoluteSize"}]
+      222 SETTABLEKS                       R5 R27 K21 ["DataHook"]
+      224 SETTABLEKS                       R7 R27 K57 ["ActiveControl"]
+      226 SETTABLEKS                       R1 R27 K49 ["PlotAbsoluteSize"]
+      228 CALL                             R25 2 1
+      229 SETTABLEKS                       R25 R24 K47 ["Handles"]
+      231 CALL                             R21 3 1
+      232 SETTABLEKS                       R21 R20 K35 ["PlotCanvas"]
+      234 CALL                             R17 3 1
+      235 SETTABLEKS                       R17 R16 K29 ["Canvas"]
+      237 GETUPVAL                         R17 6
+      238 GETTABLEKS                       R17 R17 K7 ["createElement"]
+      240 GETUPVAL                         R18 7
+      241 DUPTABLE                         R19 K60 [{["Size"], ["LayoutOrder"] = 2}]
+      242 GETIMPORT                        R20 K10 [UDim2.fromScale]
+      244 LOADK                            R21 K61 [0.25]
+      245 LOADN                            R22 1
+      246 CALL                             R20 2 1
+      247 SETTABLEKS                       R20 R19 K11 ["Size"]
+      249 DUPTABLE                         R20 K63 [{"MainControls"}]
+      250 GETUPVAL                         R21 6
+      251 GETTABLEKS                       R21 R21 K7 ["createElement"]
+      253 GETUPVAL                         R22 15
+      254 DUPTABLE                         R23 K65 [{"DataHook", "SetActiveControl"}]
+      255 SETTABLEKS                       R5 R23 K21 ["DataHook"]
+      257 SETTABLEKS                       R8 R23 K64 ["SetActiveControl"]
+      259 CALL                             R21 2 1
+      260 SETTABLEKS                       R21 R20 K62 ["MainControls"]
+      262 CALL                             R17 3 1
+      263 SETTABLEKS                       R17 R16 K30 ["MainControlsPanel"]
+      265 CALL                             R13 3 1
+      266 SETTABLEKS                       R13 R12 K16 ["MainPanel"]
+      268 CALL                             R9 3 1
+      269 RETURN                           R9 1
 
 MAIN:
         0 PREPVARARGS                      0

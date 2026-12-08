@@ -664,14 +664,12 @@ PROTO_18:
        93 CALL                             R6 2 1
        94 SETTABLEKS                       R6 R5 K18 ["AnchorPoint"]
        96 GETUPVAL                         R5 1
-       97 GETIMPORT                        R6 K20 [UDim2.new]
+       97 GETIMPORT                        R6 K21 [UDim2.fromScale]
        99 MOVE                             R7 R2
-      100 LOADN                            R8 0
-      101 MOVE                             R9 R4
-      102 LOADN                            R10 0
-      103 CALL                             R6 4 1
-      104 SETTABLEKS                       R6 R5 K21 ["Position"]
-      106 RETURN                           R0 0
+      100 MOVE                             R8 R4
+      101 CALL                             R6 2 1
+      102 SETTABLEKS                       R6 R5 K22 ["Position"]
+      104 RETURN                           R0 0
 
 PROTO_19:
         0 GETTABLEKS                       R1 R0 K0 ["UserInputType"]
@@ -762,24 +760,22 @@ PROTO_23:
        27 MOVE                             R5 R2
        28 NAMECALL                         R3 R3 K5 ["WorldToViewportPoint"]
        30 CALL                             R3 2 2
-       31 JUMPIFNOT                        R4 ; [+19]
+       31 JUMPIFNOT                        R4 ; [+17]
        32 LOADB                            R5 1
        33 SETTABLEKS                       R5 R0 K6 ["Visible"]
-       35 GETIMPORT                        R5 K9 [UDim2.new]
-       37 LOADN                            R6 0
-       38 GETTABLEKS                       R8 R3 K10 ["X"]
-       40 GETUPVAL                         R9 4
-       41 MUL                              R7 R8 R9
-       42 LOADN                            R8 0
-       43 GETTABLEKS                       R10 R3 K11 ["Y"]
-       45 GETUPVAL                         R11 4
-       46 MUL                              R9 R10 R11
-       47 CALL                             R5 4 1
-       48 SETTABLEKS                       R5 R0 K12 ["Position"]
-       50 RETURN                           R0 0
-       51 LOADB                            R5 0
-       52 SETTABLEKS                       R5 R0 K6 ["Visible"]
-       54 RETURN                           R0 0
+       35 GETIMPORT                        R5 K9 [UDim2.fromOffset]
+       37 GETTABLEKS                       R7 R3 K10 ["X"]
+       39 GETUPVAL                         R8 4
+       40 MUL                              R6 R7 R8
+       41 GETTABLEKS                       R8 R3 K11 ["Y"]
+       43 GETUPVAL                         R9 4
+       44 MUL                              R7 R8 R9
+       45 CALL                             R5 2 1
+       46 SETTABLEKS                       R5 R0 K12 ["Position"]
+       48 RETURN                           R0 0
+       49 LOADB                            R5 0
+       50 SETTABLEKS                       R5 R0 K6 ["Visible"]
+       52 RETURN                           R0 0
 
 PROTO_24:
         0 GETIMPORT                        R0 K1 [game]
@@ -1180,81 +1176,79 @@ PROTO_30:
       293 MOVE                             R37 R33
       294 CALL                             R35 2 1
       295 SETTABLEKS                       R35 R5 K62 ["AnchorPoint"]
-      297 GETIMPORT                        R35 K64 [UDim2.new]
+      297 GETIMPORT                        R35 K65 [UDim2.fromScale]
       299 MOVE                             R36 R32
-      300 LOADN                            R37 0
-      301 MOVE                             R38 R34
-      302 LOADN                            R39 0
-      303 CALL                             R35 4 1
-      304 SETTABLEKS                       R35 R5 K65 ["Position"]
-      306 GETTABLEKS                       R30 R8 K66 ["MouseMoved"]
-      308 MOVE                             R32 R18
-      309 NAMECALL                         R30 R30 K67 ["Connect"]
-      311 CALL                             R30 2 0
-      312 GETTABLEKS                       R30 R8 K68 ["MouseEnter"]
-      314 MOVE                             R32 R20
-      315 NAMECALL                         R30 R30 K67 ["Connect"]
-      317 CALL                             R30 2 0
-      318 GETTABLEKS                       R30 R8 K69 ["MouseLeave"]
-      320 MOVE                             R32 R21
-      321 NAMECALL                         R30 R30 K67 ["Connect"]
-      323 CALL                             R30 2 0
-      324 GETTABLEKS                       R30 R8 K70 ["MouseButton1Down"]
-      326 MOVE                             R32 R25
-      327 NAMECALL                         R30 R30 K67 ["Connect"]
-      329 CALL                             R30 2 0
-      330 GETTABLEKS                       R30 R8 K71 ["MouseButton1Up"]
-      332 MOVE                             R32 R27
-      333 NAMECALL                         R30 R30 K67 ["Connect"]
-      335 CALL                             R30 2 0
-      336 GETUPVAL                         R30 11
-      337 GETTABLEKS                       R30 R30 K72 ["InputChanged"]
-      339 MOVE                             R32 R22
-      340 NAMECALL                         R30 R30 K67 ["Connect"]
-      342 CALL                             R30 2 0
-      343 GETUPVAL                         R30 11
-      344 GETTABLEKS                       R30 R30 K73 ["InputEnded"]
-      346 MOVE                             R32 R24
-      347 NAMECALL                         R30 R30 K67 ["Connect"]
-      349 CALL                             R30 2 0
-      350 MOVE                             R30 R29
-      351 LOADK                            R33 K74 ["RightArrow"]
-      352 NAMECALL                         R31 R13 K5 ["WaitForChild"]
-      354 CALL                             R31 2 1
-      355 GETIMPORT                        R32 K61 [Vector2.new]
-      357 LOADN                            R33 1
-      358 LOADN                            R34 0
-      359 CALL                             R32 2 -1
-      360 CALL                             R30 -1 0
-      361 MOVE                             R30 R29
-      362 LOADK                            R33 K75 ["LeftArrow"]
-      363 NAMECALL                         R31 R13 K5 ["WaitForChild"]
-      365 CALL                             R31 2 1
-      366 GETIMPORT                        R32 K61 [Vector2.new]
-      368 LOADN                            R33 -1
-      369 LOADN                            R34 0
-      370 CALL                             R32 2 -1
-      371 CALL                             R30 -1 0
-      372 MOVE                             R30 R29
-      373 LOADK                            R33 K76 ["UpArrow"]
-      374 NAMECALL                         R31 R13 K5 ["WaitForChild"]
-      376 CALL                             R31 2 1
-      377 GETIMPORT                        R32 K61 [Vector2.new]
-      379 LOADN                            R33 0
-      380 LOADN                            R34 1
-      381 CALL                             R32 2 -1
-      382 CALL                             R30 -1 0
-      383 MOVE                             R30 R29
-      384 LOADK                            R33 K77 ["DownArrow"]
-      385 NAMECALL                         R31 R13 K5 ["WaitForChild"]
-      387 CALL                             R31 2 1
-      388 GETIMPORT                        R32 K61 [Vector2.new]
-      390 LOADN                            R33 0
-      391 LOADN                            R34 -1
-      392 CALL                             R32 2 -1
-      393 CALL                             R30 -1 0
-      394 CLOSEUPVALS                      R1
-      395 RETURN                           R0 0
+      300 MOVE                             R37 R34
+      301 CALL                             R35 2 1
+      302 SETTABLEKS                       R35 R5 K66 ["Position"]
+      304 GETTABLEKS                       R30 R8 K67 ["MouseMoved"]
+      306 MOVE                             R32 R18
+      307 NAMECALL                         R30 R30 K68 ["Connect"]
+      309 CALL                             R30 2 0
+      310 GETTABLEKS                       R30 R8 K69 ["MouseEnter"]
+      312 MOVE                             R32 R20
+      313 NAMECALL                         R30 R30 K68 ["Connect"]
+      315 CALL                             R30 2 0
+      316 GETTABLEKS                       R30 R8 K70 ["MouseLeave"]
+      318 MOVE                             R32 R21
+      319 NAMECALL                         R30 R30 K68 ["Connect"]
+      321 CALL                             R30 2 0
+      322 GETTABLEKS                       R30 R8 K71 ["MouseButton1Down"]
+      324 MOVE                             R32 R25
+      325 NAMECALL                         R30 R30 K68 ["Connect"]
+      327 CALL                             R30 2 0
+      328 GETTABLEKS                       R30 R8 K72 ["MouseButton1Up"]
+      330 MOVE                             R32 R27
+      331 NAMECALL                         R30 R30 K68 ["Connect"]
+      333 CALL                             R30 2 0
+      334 GETUPVAL                         R30 11
+      335 GETTABLEKS                       R30 R30 K73 ["InputChanged"]
+      337 MOVE                             R32 R22
+      338 NAMECALL                         R30 R30 K68 ["Connect"]
+      340 CALL                             R30 2 0
+      341 GETUPVAL                         R30 11
+      342 GETTABLEKS                       R30 R30 K74 ["InputEnded"]
+      344 MOVE                             R32 R24
+      345 NAMECALL                         R30 R30 K68 ["Connect"]
+      347 CALL                             R30 2 0
+      348 MOVE                             R30 R29
+      349 LOADK                            R33 K75 ["RightArrow"]
+      350 NAMECALL                         R31 R13 K5 ["WaitForChild"]
+      352 CALL                             R31 2 1
+      353 GETIMPORT                        R32 K61 [Vector2.new]
+      355 LOADN                            R33 1
+      356 LOADN                            R34 0
+      357 CALL                             R32 2 -1
+      358 CALL                             R30 -1 0
+      359 MOVE                             R30 R29
+      360 LOADK                            R33 K76 ["LeftArrow"]
+      361 NAMECALL                         R31 R13 K5 ["WaitForChild"]
+      363 CALL                             R31 2 1
+      364 GETIMPORT                        R32 K61 [Vector2.new]
+      366 LOADN                            R33 -1
+      367 LOADN                            R34 0
+      368 CALL                             R32 2 -1
+      369 CALL                             R30 -1 0
+      370 MOVE                             R30 R29
+      371 LOADK                            R33 K77 ["UpArrow"]
+      372 NAMECALL                         R31 R13 K5 ["WaitForChild"]
+      374 CALL                             R31 2 1
+      375 GETIMPORT                        R32 K61 [Vector2.new]
+      377 LOADN                            R33 0
+      378 LOADN                            R34 1
+      379 CALL                             R32 2 -1
+      380 CALL                             R30 -1 0
+      381 MOVE                             R30 R29
+      382 LOADK                            R33 K78 ["DownArrow"]
+      383 NAMECALL                         R31 R13 K5 ["WaitForChild"]
+      385 CALL                             R31 2 1
+      386 GETIMPORT                        R32 K61 [Vector2.new]
+      388 LOADN                            R33 0
+      389 LOADN                            R34 -1
+      390 CALL                             R32 2 -1
+      391 CALL                             R30 -1 0
+      392 CLOSEUPVALS                      R1
+      393 RETURN                           R0 0
 
 PROTO_31:
         0 NEWCLOSURE                       R2 P0
@@ -1289,15 +1283,13 @@ PROTO_33:
         4 DUPTABLE                         R3 K8 [{["ref"], ["Size"], ["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True}]
         5 GETTABLEKS                       R4 R0 K9 ["frame"]
         7 SETTABLEKS                       R4 R3 K2 ["ref"]
-        9 GETIMPORT                        R4 K12 [UDim2.new]
-       11 LOADN                            R5 0
+        9 GETIMPORT                        R4 K12 [UDim2.fromOffset]
+       11 LOADN                            R5 128
        12 LOADN                            R6 128
-       13 LOADN                            R7 0
-       14 LOADN                            R8 128
-       15 CALL                             R4 4 1
-       16 SETTABLEKS                       R4 R3 K3 ["Size"]
-       18 CALL                             R1 2 -1
-       19 RETURN                           R1 -1
+       13 CALL                             R4 2 1
+       14 SETTABLEKS                       R4 R3 K3 ["Size"]
+       16 CALL                             R1 2 -1
+       17 RETURN                           R1 -1
 
 MAIN:
         0 PREPVARARGS                      0

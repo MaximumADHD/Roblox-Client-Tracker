@@ -1069,16 +1069,18 @@ PROTO_35:
        31 JUMPIFNOT                        R8 ; [+1]
        32 MOVE                             R6 R8
        33 GETIMPORT                        R8 K10 [game]
-       35 GETTABLEKS                       R8 R8 K11 ["Selection"]
-       37 NAMECALL                         R10 R6 K4 ["GetChildren"]
-       39 CALL                             R10 1 -1
-       40 NAMECALL                         R8 R8 K12 ["Set"]
-       42 CALL                             R8 -1 0
-       43 MOVE                             R10 R7
-       44 NAMECALL                         R8 R0 K13 ["PromptSaveSelection"]
-       46 CALL                             R8 2 0
-       47 FORGLOOP                         R2 2 ; [-32]
-       49 RETURN                           R0 0
+       35 LOADK                            R10 K11 ["Selection"]
+       36 NAMECALL                         R8 R8 K12 ["GetService"]
+       38 CALL                             R8 2 1
+       39 NAMECALL                         R10 R6 K4 ["GetChildren"]
+       41 CALL                             R10 1 -1
+       42 NAMECALL                         R8 R8 K13 ["Set"]
+       44 CALL                             R8 -1 0
+       45 MOVE                             R10 R7
+       46 NAMECALL                         R8 R0 K14 ["PromptSaveSelection"]
+       48 CALL                             R8 2 0
+       49 FORGLOOP                         R2 2 ; [-34]
+       51 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

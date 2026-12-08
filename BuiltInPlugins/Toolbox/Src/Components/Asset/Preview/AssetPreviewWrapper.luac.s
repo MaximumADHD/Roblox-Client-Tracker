@@ -1522,162 +1522,158 @@ PROTO_37:
       171 GETTABLEKS                       R20 R20 K49 ["createElement"]
       173 GETUPVAL                         R21 6
       174 NEWTABLE                         R22 64 0
-      176 GETIMPORT                        R23 K52 [UDim2.new]
+      176 GETIMPORT                        R23 K52 [UDim2.fromScale]
       178 LOADK                            R24 K53 [0.5]
-      179 LOADN                            R25 0
-      180 LOADK                            R26 K53 [0.5]
-      181 LOADN                            R27 0
-      182 CALL                             R23 4 1
-      183 SETTABLEKS                       R23 R22 K54 ["Position"]
-      185 GETIMPORT                        R23 K56 [Vector2.new]
-      187 LOADK                            R24 K53 [0.5]
-      188 LOADK                            R25 K53 [0.5]
-      189 CALL                             R23 2 1
-      190 SETTABLEKS                       R23 R22 K57 ["AnchorPoint"]
-      192 GETIMPORT                        R23 K59 [UDim2.fromOffset]
-      194 MOVE                             R24 R8
-      195 MOVE                             R25 R9
-      196 CALL                             R23 2 1
-      197 SETTABLEKS                       R23 R22 K60 ["Size"]
-      199 LOADN                            R23 2
-      200 SETTABLEKS                       R23 R22 K61 ["ZIndex"]
-      202 SETTABLEKS                       R6 R22 K62 ["AssetData"]
-      204 SETTABLEKS                       R10 R22 K63 ["AssetInstance"]
-      206 SETTABLEKS                       R12 R22 K64 ["OnClickContext"]
-      208 SETTABLEKS                       R11 R22 K65 ["ActionEnabled"]
-      210 GETTABLEKS                       R23 R1 K66 ["ShowRobuxIcon"]
-      212 SETTABLEKS                       R23 R22 K66 ["ShowRobuxIcon"]
-      214 SETTABLEKS                       R17 R22 K67 ["ActionSubText"]
-      216 GETTABLEKS                       R24 R1 K68 ["ActionBarText"]
-      218 FASTCALL1                        TOSTRING R24 ; [+2]
-      219 GETIMPORT                        R23 K70 [tostring]
-      221 CALL                             R23 1 1
-      222 SETTABLEKS                       R23 R22 K71 ["ActionText"]
-      224 GETTABLEKS                       R23 R1 K72 ["TryInsert"]
-      226 SETTABLEKS                       R23 R22 K73 ["OnClickAction"]
-      228 SETTABLEKS                       R13 R22 K74 ["Favorites"]
-      230 SETTABLEKS                       R14 R22 K75 ["Voting"]
-      232 SETTABLEKS                       R15 R22 K27 ["IsUninstalledPlugin"]
-      234 GETTABLEKS                       R23 R0 K76 ["onVoteUpButtonActivated"]
-      236 SETTABLEKS                       R23 R22 K77 ["OnVoteUp"]
-      238 GETTABLEKS                       R23 R0 K78 ["onVoteDownButtonActivated"]
-      240 SETTABLEKS                       R23 R22 K79 ["OnVoteDown"]
-      242 GETUPVAL                         R24 7
-      243 CALL                             R24 0 1
-      244 JUMPIFNOT                        R24 ; [+4]
-      245 NEWCLOSURE                       R23 P1
-      246 CAPTURE                          VAL R0
-      247 CAPTURE                          VAL R6
-      248 JUMP                             ; [+2]
-      249 GETTABLEKS                       R23 R0 K80 ["searchByCreator"]
-      251 SETTABLEKS                       R23 R22 K81 ["OnClickCreator"]
-      253 GETTABLEKS                       R23 R0 K82 ["onClickReport"]
-      255 SETTABLEKS                       R23 R22 K83 ["OnClickReport"]
-      257 GETTABLEKS                       R23 R0 K84 ["onClickDescriptionLink"]
-      259 SETTABLEKS                       R23 R22 K85 ["OnClickDescriptionLink"]
-      261 GETTABLEKS                       R23 R0 K86 ["renderAndGetSuggestions"]
-      263 SETTABLEKS                       R23 R22 K87 ["RenderSuggestions"]
-      265 GETTABLEKS                       R23 R0 K88 ["renderFooter"]
-      267 SETTABLEKS                       R23 R22 K89 ["RenderFooter"]
-      269 GETTABLEKS                       R23 R6 K90 ["Creator"]
-      271 JUMPIFNOT                        R23 ; [+17]
-      272 LOADB                            R23 0
-      273 GETTABLEKS                       R24 R6 K90 ["Creator"]
-      275 GETTABLEKS                       R24 R24 K91 ["Id"]
-      277 JUMPIFEQKN                       R24 K92 [1] ; [+11]
-      279 GETTABLEKS                       R24 R6 K90 ["Creator"]
-      281 GETTABLEKS                       R24 R24 K91 ["Id"]
-      283 GETUPVAL                         R25 8
-      284 CALL                             R25 0 1
-      285 JUMPIFNOTEQ                      R24 R25 ; [+2]
-      287 LOADB                            R23 0 +1
-      288 LOADB                            R23 1
-      289 SETTABLEKS                       R23 R22 K93 ["CanFlagAsset"]
-      291 SETTABLEKS                       R16 R22 K94 ["IsPackage"]
-      293 JUMPIFNOT                        R19 ; [+4]
-      294 GETUPVAL                         R23 0
-      295 GETTABLEKS                       R23 R23 K95 ["ASSET_PREVIEW_IMAGE_CAROUSEL_AUTO_ADVANCE_TIMER"]
-      297 JUMP                             ; [+1]
-      298 LOADNIL                          R23
-      299 SETTABLEKS                       R23 R22 K96 ["ImageCarouselAutoAdvanceTimer"]
-      301 GETTABLEKS                       R23 R0 K97 ["OnImageCarouselChange"]
-      303 SETTABLEKS                       R23 R22 K98 ["OnImageCarouselImageChanged"]
-      305 GETUPVAL                         R23 0
-      306 GETTABLEKS                       R23 R23 K99 ["IMAGE_CAROUSEL_ON_IMAGE_CHANGE_TRANSPARENCY_THRESHOLD"]
-      308 SETTABLEKS                       R23 R22 K100 ["ImageCarouselTransparencyThreshold"]
-      310 GETTABLEKS                       R23 R0 K101 ["OnSetImageCarouselImages"]
-      312 SETTABLEKS                       R23 R22 K101 ["OnSetImageCarouselImages"]
-      314 SETTABLEKS                       R19 R22 K102 ["UseImageCarousel"]
-      316 GETIMPORT                        R23 K106 [Enum.UsageContext.Preview]
-      318 SETTABLEKS                       R23 R22 K104 ["UsageContext"]
-      320 LOADB                            R23 1
-      321 SETTABLEKS                       R23 R22 K107 ["ShouldMuteModelSounds"]
-      323 GETTABLEKS                       R23 R0 K108 ["assetPreviewScrollingRef"]
-      325 SETTABLEKS                       R23 R22 K109 ["ScrollingRef"]
-      327 GETTABLEKS                       R23 R2 K110 ["creatingUniverseId"]
-      329 SETTABLEKS                       R23 R22 K111 ["CreatingUniverseId"]
-      331 GETTABLEKS                       R23 R2 K112 ["creatingUniverseName"]
-      333 SETTABLEKS                       R23 R22 K113 ["CreatingUniverseName"]
-      335 GETTABLEKS                       R23 R2 K114 ["creatingUniverseRootPlaceId"]
-      337 SETTABLEKS                       R23 R22 K115 ["CreatingUniverseRootPlaceId"]
-      339 GETUPVAL                         R24 9
-      340 GETTABLEKS                       R25 R2 K116 ["IXP"]
-      342 CALL                             R24 1 1
-      343 JUMPIFNOT                        R24 ; [+3]
-      344 GETTABLEKS                       R23 R2 K117 ["codeSummary"]
-      346 JUMP                             ; [+1]
-      347 LOADNIL                          R23
-      348 SETTABLEKS                       R23 R22 K118 ["CodeSummary"]
-      350 LOADB                            R23 1
-      351 SETTABLEKS                       R23 R22 K119 ["Hide3DPreviewForAssetsWithMeshes"]
-      353 CALL                             R20 2 1
-      354 MOVE                             R21 R5
-      355 JUMPIFNOT                        R21 ; [+65]
-      356 GETUPVAL                         R21 5
-      357 GETTABLEKS                       R21 R21 K49 ["createElement"]
-      359 GETUPVAL                         R22 5
-      360 GETTABLEKS                       R22 R22 K120 ["Portal"]
-      362 DUPTABLE                         R23 K122 [{"target"}]
-      363 SETTABLEKS                       R5 R23 K121 ["target"]
-      365 DUPTABLE                         R24 K124 [{"ScreenClickDetector", "AssetPreview"}]
-      366 GETUPVAL                         R25 5
-      367 GETTABLEKS                       R25 R25 K49 ["createElement"]
-      369 LOADK                            R26 K125 ["TextButton"]
-      370 NEWTABLE                         R27 8 0
-      372 GETIMPORT                        R28 K52 [UDim2.new]
-      374 LOADN                            R29 1
-      375 LOADN                            R30 0
-      376 LOADN                            R31 1
-      377 LOADN                            R32 0
-      378 CALL                             R28 4 1
-      379 SETTABLEKS                       R28 R27 K60 ["Size"]
-      381 LOADK                            R28 K126 [0.25]
-      382 SETTABLEKS                       R28 R27 K127 ["BackgroundTransparency"]
-      384 GETUPVAL                         R28 10
-      385 SETTABLEKS                       R28 R27 K128 ["BackgroundColor3"]
-      387 LOADN                            R28 1
-      388 SETTABLEKS                       R28 R27 K61 ["ZIndex"]
-      390 LOADB                            R28 0
-      391 SETTABLEKS                       R28 R27 K129 ["AutoButtonColor"]
-      393 GETUPVAL                         R28 5
-      394 GETTABLEKS                       R28 R28 K130 ["Event"]
-      396 GETTABLEKS                       R28 R28 K131 ["Activated"]
-      398 GETTABLEKS                       R29 R0 K132 ["onCloseButtonClicked"]
-      400 SETTABLE                         R29 R27 R28
-      401 GETUPVAL                         R28 5
-      402 GETTABLEKS                       R28 R28 K133 ["Ref"]
-      404 GETTABLEKS                       R29 R0 K134 ["ClickDetectorRef"]
-      406 SETTABLE                         R29 R27 R28
-      407 GETUPVAL                         R28 5
-      408 GETTABLEKS                       R28 R28 K135 ["Change"]
-      410 GETTABLEKS                       R28 R28 K136 ["AbsoluteSize"]
-      412 GETTABLEKS                       R29 R0 K137 ["onDetectorABSSizeChange"]
-      414 SETTABLE                         R29 R27 R28
-      415 CALL                             R25 2 1
-      416 SETTABLEKS                       R25 R24 K123 ["ScreenClickDetector"]
-      418 SETTABLEKS                       R20 R24 K38 ["AssetPreview"]
-      420 CALL                             R21 3 1
-      421 RETURN                           R21 1
+      179 LOADK                            R25 K53 [0.5]
+      180 CALL                             R23 2 1
+      181 SETTABLEKS                       R23 R22 K54 ["Position"]
+      183 GETIMPORT                        R23 K57 [Vector2.new]
+      185 LOADK                            R24 K53 [0.5]
+      186 LOADK                            R25 K53 [0.5]
+      187 CALL                             R23 2 1
+      188 SETTABLEKS                       R23 R22 K58 ["AnchorPoint"]
+      190 GETIMPORT                        R23 K60 [UDim2.fromOffset]
+      192 MOVE                             R24 R8
+      193 MOVE                             R25 R9
+      194 CALL                             R23 2 1
+      195 SETTABLEKS                       R23 R22 K61 ["Size"]
+      197 LOADN                            R23 2
+      198 SETTABLEKS                       R23 R22 K62 ["ZIndex"]
+      200 SETTABLEKS                       R6 R22 K63 ["AssetData"]
+      202 SETTABLEKS                       R10 R22 K64 ["AssetInstance"]
+      204 SETTABLEKS                       R12 R22 K65 ["OnClickContext"]
+      206 SETTABLEKS                       R11 R22 K66 ["ActionEnabled"]
+      208 GETTABLEKS                       R23 R1 K67 ["ShowRobuxIcon"]
+      210 SETTABLEKS                       R23 R22 K67 ["ShowRobuxIcon"]
+      212 SETTABLEKS                       R17 R22 K68 ["ActionSubText"]
+      214 GETTABLEKS                       R24 R1 K69 ["ActionBarText"]
+      216 FASTCALL1                        TOSTRING R24 ; [+2]
+      217 GETIMPORT                        R23 K71 [tostring]
+      219 CALL                             R23 1 1
+      220 SETTABLEKS                       R23 R22 K72 ["ActionText"]
+      222 GETTABLEKS                       R23 R1 K73 ["TryInsert"]
+      224 SETTABLEKS                       R23 R22 K74 ["OnClickAction"]
+      226 SETTABLEKS                       R13 R22 K75 ["Favorites"]
+      228 SETTABLEKS                       R14 R22 K76 ["Voting"]
+      230 SETTABLEKS                       R15 R22 K27 ["IsUninstalledPlugin"]
+      232 GETTABLEKS                       R23 R0 K77 ["onVoteUpButtonActivated"]
+      234 SETTABLEKS                       R23 R22 K78 ["OnVoteUp"]
+      236 GETTABLEKS                       R23 R0 K79 ["onVoteDownButtonActivated"]
+      238 SETTABLEKS                       R23 R22 K80 ["OnVoteDown"]
+      240 GETUPVAL                         R24 7
+      241 CALL                             R24 0 1
+      242 JUMPIFNOT                        R24 ; [+4]
+      243 NEWCLOSURE                       R23 P1
+      244 CAPTURE                          VAL R0
+      245 CAPTURE                          VAL R6
+      246 JUMP                             ; [+2]
+      247 GETTABLEKS                       R23 R0 K81 ["searchByCreator"]
+      249 SETTABLEKS                       R23 R22 K82 ["OnClickCreator"]
+      251 GETTABLEKS                       R23 R0 K83 ["onClickReport"]
+      253 SETTABLEKS                       R23 R22 K84 ["OnClickReport"]
+      255 GETTABLEKS                       R23 R0 K85 ["onClickDescriptionLink"]
+      257 SETTABLEKS                       R23 R22 K86 ["OnClickDescriptionLink"]
+      259 GETTABLEKS                       R23 R0 K87 ["renderAndGetSuggestions"]
+      261 SETTABLEKS                       R23 R22 K88 ["RenderSuggestions"]
+      263 GETTABLEKS                       R23 R0 K89 ["renderFooter"]
+      265 SETTABLEKS                       R23 R22 K90 ["RenderFooter"]
+      267 GETTABLEKS                       R23 R6 K91 ["Creator"]
+      269 JUMPIFNOT                        R23 ; [+17]
+      270 LOADB                            R23 0
+      271 GETTABLEKS                       R24 R6 K91 ["Creator"]
+      273 GETTABLEKS                       R24 R24 K92 ["Id"]
+      275 JUMPIFEQKN                       R24 K93 [1] ; [+11]
+      277 GETTABLEKS                       R24 R6 K91 ["Creator"]
+      279 GETTABLEKS                       R24 R24 K92 ["Id"]
+      281 GETUPVAL                         R25 8
+      282 CALL                             R25 0 1
+      283 JUMPIFNOTEQ                      R24 R25 ; [+2]
+      285 LOADB                            R23 0 +1
+      286 LOADB                            R23 1
+      287 SETTABLEKS                       R23 R22 K94 ["CanFlagAsset"]
+      289 SETTABLEKS                       R16 R22 K95 ["IsPackage"]
+      291 JUMPIFNOT                        R19 ; [+4]
+      292 GETUPVAL                         R23 0
+      293 GETTABLEKS                       R23 R23 K96 ["ASSET_PREVIEW_IMAGE_CAROUSEL_AUTO_ADVANCE_TIMER"]
+      295 JUMP                             ; [+1]
+      296 LOADNIL                          R23
+      297 SETTABLEKS                       R23 R22 K97 ["ImageCarouselAutoAdvanceTimer"]
+      299 GETTABLEKS                       R23 R0 K98 ["OnImageCarouselChange"]
+      301 SETTABLEKS                       R23 R22 K99 ["OnImageCarouselImageChanged"]
+      303 GETUPVAL                         R23 0
+      304 GETTABLEKS                       R23 R23 K100 ["IMAGE_CAROUSEL_ON_IMAGE_CHANGE_TRANSPARENCY_THRESHOLD"]
+      306 SETTABLEKS                       R23 R22 K101 ["ImageCarouselTransparencyThreshold"]
+      308 GETTABLEKS                       R23 R0 K102 ["OnSetImageCarouselImages"]
+      310 SETTABLEKS                       R23 R22 K102 ["OnSetImageCarouselImages"]
+      312 SETTABLEKS                       R19 R22 K103 ["UseImageCarousel"]
+      314 GETIMPORT                        R23 K107 [Enum.UsageContext.Preview]
+      316 SETTABLEKS                       R23 R22 K105 ["UsageContext"]
+      318 LOADB                            R23 1
+      319 SETTABLEKS                       R23 R22 K108 ["ShouldMuteModelSounds"]
+      321 GETTABLEKS                       R23 R0 K109 ["assetPreviewScrollingRef"]
+      323 SETTABLEKS                       R23 R22 K110 ["ScrollingRef"]
+      325 GETTABLEKS                       R23 R2 K111 ["creatingUniverseId"]
+      327 SETTABLEKS                       R23 R22 K112 ["CreatingUniverseId"]
+      329 GETTABLEKS                       R23 R2 K113 ["creatingUniverseName"]
+      331 SETTABLEKS                       R23 R22 K114 ["CreatingUniverseName"]
+      333 GETTABLEKS                       R23 R2 K115 ["creatingUniverseRootPlaceId"]
+      335 SETTABLEKS                       R23 R22 K116 ["CreatingUniverseRootPlaceId"]
+      337 GETUPVAL                         R24 9
+      338 GETTABLEKS                       R25 R2 K117 ["IXP"]
+      340 CALL                             R24 1 1
+      341 JUMPIFNOT                        R24 ; [+3]
+      342 GETTABLEKS                       R23 R2 K118 ["codeSummary"]
+      344 JUMP                             ; [+1]
+      345 LOADNIL                          R23
+      346 SETTABLEKS                       R23 R22 K119 ["CodeSummary"]
+      348 LOADB                            R23 1
+      349 SETTABLEKS                       R23 R22 K120 ["Hide3DPreviewForAssetsWithMeshes"]
+      351 CALL                             R20 2 1
+      352 MOVE                             R21 R5
+      353 JUMPIFNOT                        R21 ; [+63]
+      354 GETUPVAL                         R21 5
+      355 GETTABLEKS                       R21 R21 K49 ["createElement"]
+      357 GETUPVAL                         R22 5
+      358 GETTABLEKS                       R22 R22 K121 ["Portal"]
+      360 DUPTABLE                         R23 K123 [{"target"}]
+      361 SETTABLEKS                       R5 R23 K122 ["target"]
+      363 DUPTABLE                         R24 K125 [{"ScreenClickDetector", "AssetPreview"}]
+      364 GETUPVAL                         R25 5
+      365 GETTABLEKS                       R25 R25 K49 ["createElement"]
+      367 LOADK                            R26 K126 ["TextButton"]
+      368 NEWTABLE                         R27 8 0
+      370 GETIMPORT                        R28 K52 [UDim2.fromScale]
+      372 LOADN                            R29 1
+      373 LOADN                            R30 1
+      374 CALL                             R28 2 1
+      375 SETTABLEKS                       R28 R27 K61 ["Size"]
+      377 LOADK                            R28 K127 [0.25]
+      378 SETTABLEKS                       R28 R27 K128 ["BackgroundTransparency"]
+      380 GETUPVAL                         R28 10
+      381 SETTABLEKS                       R28 R27 K129 ["BackgroundColor3"]
+      383 LOADN                            R28 1
+      384 SETTABLEKS                       R28 R27 K62 ["ZIndex"]
+      386 LOADB                            R28 0
+      387 SETTABLEKS                       R28 R27 K130 ["AutoButtonColor"]
+      389 GETUPVAL                         R28 5
+      390 GETTABLEKS                       R28 R28 K131 ["Event"]
+      392 GETTABLEKS                       R28 R28 K132 ["Activated"]
+      394 GETTABLEKS                       R29 R0 K133 ["onCloseButtonClicked"]
+      396 SETTABLE                         R29 R27 R28
+      397 GETUPVAL                         R28 5
+      398 GETTABLEKS                       R28 R28 K134 ["Ref"]
+      400 GETTABLEKS                       R29 R0 K135 ["ClickDetectorRef"]
+      402 SETTABLE                         R29 R27 R28
+      403 GETUPVAL                         R28 5
+      404 GETTABLEKS                       R28 R28 K136 ["Change"]
+      406 GETTABLEKS                       R28 R28 K137 ["AbsoluteSize"]
+      408 GETTABLEKS                       R29 R0 K138 ["onDetectorABSSizeChange"]
+      410 SETTABLE                         R29 R27 R28
+      411 CALL                             R25 2 1
+      412 SETTABLEKS                       R25 R24 K124 ["ScreenClickDetector"]
+      414 SETTABLEKS                       R20 R24 K38 ["AssetPreview"]
+      416 CALL                             R21 3 1
+      417 RETURN                           R21 1
 
 PROTO_38:
         0 MOVE                             R2 R0

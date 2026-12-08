@@ -842,24 +842,33 @@ PROTO_33:
         3 FORGPREP                         R2
         4 GETTABLEKS                       R8 R0 K0 ["_scopes"]
         6 GETTABLE                         R7 R8 R6
-        7 JUMPIFNOT                        R7 ; [+21]
+        7 JUMPIFNOT                        R7 ; [+32]
         8 GETTABLEKS                       R8 R0 K1 ["_folderReadyMap"]
        10 LOADNIL                          R9
        11 SETTABLE                         R9 R8 R6
        12 GETTABLEKS                       R8 R0 K2 ["OnFolderReadyMapChanged"]
        14 NAMECALL                         R8 R8 K3 ["Fire"]
        16 CALL                             R8 1 0
-       17 GETTABLEKS                       R8 R0 K4 ["_networking"]
-       19 MOVE                             R10 R7
-       20 NAMECALL                         R8 R8 K5 ["fetchInventoryFolderReadyAsync"]
-       22 CALL                             R8 2 1
-       23 NEWCLOSURE                       R10 P0
-       24 CAPTURE                          VAL R0
-       25 CAPTURE                          VAL R6
-       26 NAMECALL                         R8 R8 K6 ["andThen"]
-       28 CALL                             R8 2 0
-       29 FORGLOOP                         R2 2 ; [-26]
-       31 RETURN                           R0 0
+       17 GETUPVAL                         R9 0
+       18 CALL                             R9 0 1
+       19 JUMPIFNOT                        R9 ; [+8]
+       20 GETUPVAL                         R8 1
+       21 GETTABLEKS                       R8 R8 K4 ["Networking"]
+       23 GETTABLEKS                       R8 R8 K5 ["fetchInventoryFolderReadyAsync"]
+       25 MOVE                             R9 R7
+       26 CALL                             R8 1 1
+       27 JUMP                             ; [+6]
+       28 GETTABLEKS                       R8 R0 K6 ["_networking"]
+       30 MOVE                             R10 R7
+       31 NAMECALL                         R8 R8 K5 ["fetchInventoryFolderReadyAsync"]
+       33 CALL                             R8 2 1
+       34 NEWCLOSURE                       R11 P0
+       35 CAPTURE                          VAL R0
+       36 CAPTURE                          VAL R6
+       37 NAMECALL                         R9 R8 K7 ["andThen"]
+       39 CALL                             R9 2 0
+       40 FORGLOOP                         R2 2 ; [-37]
+       42 RETURN                           R0 0
 
 PROTO_34:
         0 GETIMPORT                        R1 K2 [table.clone]
@@ -2105,124 +2114,126 @@ MAIN:
       211 CAPTURE                          VAL R10
       212 SETTABLEKS                       R17 R16 K82 ["getScopeRoot"]
       214 DUPCLOSURE                       R17 K83 [PROTO_33]
-      215 SETTABLEKS                       R17 R16 K84 ["requestFolderReadiness"]
-      217 DUPCLOSURE                       R17 K85 [PROTO_34]
-      218 SETTABLEKS                       R17 R16 K86 ["_fetchFolderReadinessForAllInventories"]
-      220 DUPCLOSURE                       R17 K87 [PROTO_35]
-      221 CAPTURE                          VAL R14
-      222 CAPTURE                          VAL R12
-      223 SETTABLEKS                       R17 R16 K88 ["getFolderReadinessStatus"]
-      225 DUPCLOSURE                       R17 K89 [PROTO_36]
-      226 CAPTURE                          VAL R14
-      227 CAPTURE                          VAL R12
-      228 SETTABLEKS                       R17 R16 K90 ["isFolderReadyForScope"]
-      230 DUPCLOSURE                       R17 K91 [PROTO_37]
-      231 SETTABLEKS                       R17 R16 K92 ["isAncestor"]
-      233 DUPCLOSURE                       R17 K93 [PROTO_38]
-      234 SETTABLEKS                       R17 R16 K94 ["_decrementPendingFolderFetchCountAndCleanUp"]
-      236 DUPCLOSURE                       R17 K95 [PROTO_43]
-      237 CAPTURE                          VAL R4
-      238 CAPTURE                          VAL R14
-      239 CAPTURE                          VAL R11
-      240 SETTABLEKS                       R17 R16 K96 ["fetchFolders"]
-      242 DUPCLOSURE                       R17 K97 [PROTO_44]
-      243 SETTABLEKS                       R17 R16 K98 ["getStagedFolder"]
-      245 DUPCLOSURE                       R17 K99 [PROTO_45]
-      246 CAPTURE                          VAL R14
-      247 SETTABLEKS                       R17 R16 K100 ["removeStagedFolder"]
-      249 DUPCLOSURE                       R17 K101 [PROTO_46]
-      250 CAPTURE                          VAL R12
-      251 CAPTURE                          VAL R14
-      252 SETTABLEKS                       R17 R16 K102 ["stageFolder"]
-      254 DUPCLOSURE                       R17 K103 [PROTO_47]
-      255 SETTABLEKS                       R17 R16 K104 ["getRecentlyCreatedFolder"]
-      257 DUPCLOSURE                       R17 K105 [PROTO_48]
-      258 SETTABLEKS                       R17 R16 K106 ["clearRecentlyCreatedFolder"]
-      260 DUPCLOSURE                       R17 K107 [PROTO_50]
-      261 CAPTURE                          VAL R14
-      262 SETTABLEKS                       R17 R16 K108 ["getFolderIndex"]
-      264 DUPCLOSURE                       R17 K109 [PROTO_51]
-      265 SETTABLEKS                       R17 R16 K110 ["handleCreatedFolder"]
-      267 DUPCLOSURE                       R17 K111 [PROTO_52]
-      268 SETTABLEKS                       R17 R16 K112 ["handleRenamedFolder"]
-      270 DUPCLOSURE                       R17 K113 [PROTO_53]
-      271 CAPTURE                          VAL R2
-      272 SETTABLEKS                       R17 R16 K114 ["handleDeletedFolder"]
-      274 DUPCLOSURE                       R17 K115 [PROTO_55]
-      275 CAPTURE                          VAL R1
-      276 CAPTURE                          VAL R11
-      277 SETTABLEKS                       R17 R16 K116 ["_sortChildrenByName"]
-      279 DUPCLOSURE                       R17 K117 [PROTO_56]
-      280 SETTABLEKS                       R17 R16 K118 ["_addScopeToChildren"]
-      282 DUPCLOSURE                       R17 K119 [PROTO_58]
-      283 CAPTURE                          VAL R11
-      284 CAPTURE                          VAL R4
-      285 CAPTURE                          VAL R12
-      286 SETTABLEKS                       R17 R16 K120 ["_removeScope"]
-      288 DUPCLOSURE                       R17 K121 [PROTO_60]
-      289 CAPTURE                          VAL R2
-      290 CAPTURE                          VAL R11
-      291 CAPTURE                          VAL R4
-      292 SETTABLEKS                       R17 R16 K122 ["moveScopes"]
-      294 DUPCLOSURE                       R17 K123 [PROTO_61]
-      295 SETTABLEKS                       R17 R16 K124 ["_resetScopes"]
-      297 DUPCLOSURE                       R17 K125 [PROTO_64]
-      298 CAPTURE                          VAL R4
-      299 CAPTURE                          VAL R11
-      300 CAPTURE                          VAL R15
-      301 CAPTURE                          VAL R1
-      302 SETTABLEKS                       R17 R16 K126 ["refreshScopes"]
-      304 DUPCLOSURE                       R17 K127 [PROTO_65]
-      305 SETTABLEKS                       R17 R16 K128 ["getExplorerItems"]
-      307 DUPCLOSURE                       R17 K129 [PROTO_66]
-      308 SETTABLEKS                       R17 R16 K130 ["getExpansion"]
-      310 DUPCLOSURE                       R17 K131 [PROTO_67]
-      311 SETTABLEKS                       R17 R16 K132 ["toggleVisibleInventory"]
-      313 DUPCLOSURE                       R17 K133 [PROTO_68]
-      314 CAPTURE                          VAL R4
-      315 SETTABLEKS                       R17 R16 K134 ["getHiddenInventories"]
-      317 DUPCLOSURE                       R17 K135 [PROTO_69]
-      318 SETTABLEKS                       R17 R16 K136 ["getShowScopeOptions"]
-      320 DUPCLOSURE                       R17 K137 [PROTO_70]
-      321 SETTABLEKS                       R17 R16 K138 ["enableScopeOptions"]
-      323 DUPCLOSURE                       R17 K139 [PROTO_71]
-      324 CAPTURE                          VAL R4
-      325 SETTABLEKS                       R17 R16 K140 ["_saveGroupOptions"]
-      327 DUPCLOSURE                       R17 K141 [PROTO_72]
-      328 SETTABLEKS                       R17 R16 K142 ["closeScopeOptions"]
-      330 DUPCLOSURE                       R17 K143 [PROTO_73]
-      331 SETTABLEKS                       R17 R16 K144 ["getGroupOptions"]
-      333 DUPCLOSURE                       R17 K145 [PROTO_74]
-      334 SETTABLEKS                       R17 R16 K146 ["toggleScopeOption"]
-      336 DUPCLOSURE                       R17 K147 [PROTO_75]
-      337 SETTABLEKS                       R17 R16 K148 ["updateScopeOptions"]
-      339 DUPCLOSURE                       R17 K149 [PROTO_76]
-      340 SETTABLEKS                       R17 R16 K150 ["isScopeOptionChecked"]
-      342 DUPCLOSURE                       R17 K151 [PROTO_77]
-      343 SETTABLEKS                       R17 R16 K152 ["hasAllOptionsChecked"]
-      345 DUPCLOSURE                       R17 K153 [PROTO_78]
-      346 SETTABLEKS                       R17 R16 K154 ["getToggleSet"]
-      348 DUPCLOSURE                       R17 K155 [PROTO_79]
-      349 SETTABLEKS                       R17 R16 K156 ["toggleSelectAllOptions"]
-      351 DUPCLOSURE                       R17 K157 [PROTO_80]
-      352 SETTABLEKS                       R17 R16 K158 ["_getHistoryRingIndex"]
-      354 DUPCLOSURE                       R17 K159 [PROTO_81]
-      355 SETTABLEKS                       R17 R16 K160 ["addToHistory"]
-      357 DUPCLOSURE                       R17 K161 [PROTO_82]
-      358 SETTABLEKS                       R17 R16 K162 ["updateCurrentHistoryItem"]
-      360 DUPCLOSURE                       R17 K163 [PROTO_83]
-      361 CAPTURE                          VAL R11
-      362 SETTABLEKS                       R17 R16 K164 ["_goToHistory"]
-      364 DUPCLOSURE                       R17 K165 [PROTO_84]
-      365 SETTABLEKS                       R17 R16 K166 ["getHistoryAtStart"]
-      367 DUPCLOSURE                       R17 K167 [PROTO_85]
-      368 SETTABLEKS                       R17 R16 K168 ["getHistoryAtEnd"]
-      370 DUPCLOSURE                       R17 K169 [PROTO_86]
-      371 SETTABLEKS                       R17 R16 K170 ["backHistory"]
-      373 DUPCLOSURE                       R17 K171 [PROTO_87]
-      374 SETTABLEKS                       R17 R16 K172 ["forwardHistory"]
-      376 DUPCLOSURE                       R17 K173 [PROTO_88]
-      377 SETTABLEKS                       R17 R16 K174 ["_clearHistory"]
-      379 DUPCLOSURE                       R17 K175 [PROTO_89]
-      380 SETTABLEKS                       R17 R16 K176 ["getPlugin"]
-      382 RETURN                           R16 1
+      215 CAPTURE                          VAL R15
+      216 CAPTURE                          VAL R1
+      217 SETTABLEKS                       R17 R16 K84 ["requestFolderReadiness"]
+      219 DUPCLOSURE                       R17 K85 [PROTO_34]
+      220 SETTABLEKS                       R17 R16 K86 ["_fetchFolderReadinessForAllInventories"]
+      222 DUPCLOSURE                       R17 K87 [PROTO_35]
+      223 CAPTURE                          VAL R14
+      224 CAPTURE                          VAL R12
+      225 SETTABLEKS                       R17 R16 K88 ["getFolderReadinessStatus"]
+      227 DUPCLOSURE                       R17 K89 [PROTO_36]
+      228 CAPTURE                          VAL R14
+      229 CAPTURE                          VAL R12
+      230 SETTABLEKS                       R17 R16 K90 ["isFolderReadyForScope"]
+      232 DUPCLOSURE                       R17 K91 [PROTO_37]
+      233 SETTABLEKS                       R17 R16 K92 ["isAncestor"]
+      235 DUPCLOSURE                       R17 K93 [PROTO_38]
+      236 SETTABLEKS                       R17 R16 K94 ["_decrementPendingFolderFetchCountAndCleanUp"]
+      238 DUPCLOSURE                       R17 K95 [PROTO_43]
+      239 CAPTURE                          VAL R4
+      240 CAPTURE                          VAL R14
+      241 CAPTURE                          VAL R11
+      242 SETTABLEKS                       R17 R16 K96 ["fetchFolders"]
+      244 DUPCLOSURE                       R17 K97 [PROTO_44]
+      245 SETTABLEKS                       R17 R16 K98 ["getStagedFolder"]
+      247 DUPCLOSURE                       R17 K99 [PROTO_45]
+      248 CAPTURE                          VAL R14
+      249 SETTABLEKS                       R17 R16 K100 ["removeStagedFolder"]
+      251 DUPCLOSURE                       R17 K101 [PROTO_46]
+      252 CAPTURE                          VAL R12
+      253 CAPTURE                          VAL R14
+      254 SETTABLEKS                       R17 R16 K102 ["stageFolder"]
+      256 DUPCLOSURE                       R17 K103 [PROTO_47]
+      257 SETTABLEKS                       R17 R16 K104 ["getRecentlyCreatedFolder"]
+      259 DUPCLOSURE                       R17 K105 [PROTO_48]
+      260 SETTABLEKS                       R17 R16 K106 ["clearRecentlyCreatedFolder"]
+      262 DUPCLOSURE                       R17 K107 [PROTO_50]
+      263 CAPTURE                          VAL R14
+      264 SETTABLEKS                       R17 R16 K108 ["getFolderIndex"]
+      266 DUPCLOSURE                       R17 K109 [PROTO_51]
+      267 SETTABLEKS                       R17 R16 K110 ["handleCreatedFolder"]
+      269 DUPCLOSURE                       R17 K111 [PROTO_52]
+      270 SETTABLEKS                       R17 R16 K112 ["handleRenamedFolder"]
+      272 DUPCLOSURE                       R17 K113 [PROTO_53]
+      273 CAPTURE                          VAL R2
+      274 SETTABLEKS                       R17 R16 K114 ["handleDeletedFolder"]
+      276 DUPCLOSURE                       R17 K115 [PROTO_55]
+      277 CAPTURE                          VAL R1
+      278 CAPTURE                          VAL R11
+      279 SETTABLEKS                       R17 R16 K116 ["_sortChildrenByName"]
+      281 DUPCLOSURE                       R17 K117 [PROTO_56]
+      282 SETTABLEKS                       R17 R16 K118 ["_addScopeToChildren"]
+      284 DUPCLOSURE                       R17 K119 [PROTO_58]
+      285 CAPTURE                          VAL R11
+      286 CAPTURE                          VAL R4
+      287 CAPTURE                          VAL R12
+      288 SETTABLEKS                       R17 R16 K120 ["_removeScope"]
+      290 DUPCLOSURE                       R17 K121 [PROTO_60]
+      291 CAPTURE                          VAL R2
+      292 CAPTURE                          VAL R11
+      293 CAPTURE                          VAL R4
+      294 SETTABLEKS                       R17 R16 K122 ["moveScopes"]
+      296 DUPCLOSURE                       R17 K123 [PROTO_61]
+      297 SETTABLEKS                       R17 R16 K124 ["_resetScopes"]
+      299 DUPCLOSURE                       R17 K125 [PROTO_64]
+      300 CAPTURE                          VAL R4
+      301 CAPTURE                          VAL R11
+      302 CAPTURE                          VAL R15
+      303 CAPTURE                          VAL R1
+      304 SETTABLEKS                       R17 R16 K126 ["refreshScopes"]
+      306 DUPCLOSURE                       R17 K127 [PROTO_65]
+      307 SETTABLEKS                       R17 R16 K128 ["getExplorerItems"]
+      309 DUPCLOSURE                       R17 K129 [PROTO_66]
+      310 SETTABLEKS                       R17 R16 K130 ["getExpansion"]
+      312 DUPCLOSURE                       R17 K131 [PROTO_67]
+      313 SETTABLEKS                       R17 R16 K132 ["toggleVisibleInventory"]
+      315 DUPCLOSURE                       R17 K133 [PROTO_68]
+      316 CAPTURE                          VAL R4
+      317 SETTABLEKS                       R17 R16 K134 ["getHiddenInventories"]
+      319 DUPCLOSURE                       R17 K135 [PROTO_69]
+      320 SETTABLEKS                       R17 R16 K136 ["getShowScopeOptions"]
+      322 DUPCLOSURE                       R17 K137 [PROTO_70]
+      323 SETTABLEKS                       R17 R16 K138 ["enableScopeOptions"]
+      325 DUPCLOSURE                       R17 K139 [PROTO_71]
+      326 CAPTURE                          VAL R4
+      327 SETTABLEKS                       R17 R16 K140 ["_saveGroupOptions"]
+      329 DUPCLOSURE                       R17 K141 [PROTO_72]
+      330 SETTABLEKS                       R17 R16 K142 ["closeScopeOptions"]
+      332 DUPCLOSURE                       R17 K143 [PROTO_73]
+      333 SETTABLEKS                       R17 R16 K144 ["getGroupOptions"]
+      335 DUPCLOSURE                       R17 K145 [PROTO_74]
+      336 SETTABLEKS                       R17 R16 K146 ["toggleScopeOption"]
+      338 DUPCLOSURE                       R17 K147 [PROTO_75]
+      339 SETTABLEKS                       R17 R16 K148 ["updateScopeOptions"]
+      341 DUPCLOSURE                       R17 K149 [PROTO_76]
+      342 SETTABLEKS                       R17 R16 K150 ["isScopeOptionChecked"]
+      344 DUPCLOSURE                       R17 K151 [PROTO_77]
+      345 SETTABLEKS                       R17 R16 K152 ["hasAllOptionsChecked"]
+      347 DUPCLOSURE                       R17 K153 [PROTO_78]
+      348 SETTABLEKS                       R17 R16 K154 ["getToggleSet"]
+      350 DUPCLOSURE                       R17 K155 [PROTO_79]
+      351 SETTABLEKS                       R17 R16 K156 ["toggleSelectAllOptions"]
+      353 DUPCLOSURE                       R17 K157 [PROTO_80]
+      354 SETTABLEKS                       R17 R16 K158 ["_getHistoryRingIndex"]
+      356 DUPCLOSURE                       R17 K159 [PROTO_81]
+      357 SETTABLEKS                       R17 R16 K160 ["addToHistory"]
+      359 DUPCLOSURE                       R17 K161 [PROTO_82]
+      360 SETTABLEKS                       R17 R16 K162 ["updateCurrentHistoryItem"]
+      362 DUPCLOSURE                       R17 K163 [PROTO_83]
+      363 CAPTURE                          VAL R11
+      364 SETTABLEKS                       R17 R16 K164 ["_goToHistory"]
+      366 DUPCLOSURE                       R17 K165 [PROTO_84]
+      367 SETTABLEKS                       R17 R16 K166 ["getHistoryAtStart"]
+      369 DUPCLOSURE                       R17 K167 [PROTO_85]
+      370 SETTABLEKS                       R17 R16 K168 ["getHistoryAtEnd"]
+      372 DUPCLOSURE                       R17 K169 [PROTO_86]
+      373 SETTABLEKS                       R17 R16 K170 ["backHistory"]
+      375 DUPCLOSURE                       R17 K171 [PROTO_87]
+      376 SETTABLEKS                       R17 R16 K172 ["forwardHistory"]
+      378 DUPCLOSURE                       R17 K173 [PROTO_88]
+      379 SETTABLEKS                       R17 R16 K174 ["_clearHistory"]
+      381 DUPCLOSURE                       R17 K175 [PROTO_89]
+      382 SETTABLEKS                       R17 R16 K176 ["getPlugin"]
+      384 RETURN                           R16 1

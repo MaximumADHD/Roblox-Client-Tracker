@@ -2,13 +2,13 @@ PROTO_0:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETTABLEKS                       R1 R1 K0 ["X"]
-        4 JUMPIFNOTEQ                      R0 R1 ; [+48]
+        4 JUMPIFNOTEQ                      R0 R1 ; [+44]
         6 GETUPVAL                         R0 2
         7 LOADK                            R2 K1 ["AnchorPoint"]
         8 NAMECALL                         R0 R0 K2 ["GetStyled"]
        10 CALL                             R0 2 1
        11 GETTABLEKS                       R0 R0 K0 ["X"]
-       13 JUMPIFNOTEQKN                    R0 K3 [0] ; [+20]
+       13 JUMPIFNOTEQKN                    R0 K3 [0] ; [+18]
        15 GETUPVAL                         R0 3
        16 GETIMPORT                        R1 K6 [Vector2.new]
        18 LOADN                            R2 1
@@ -16,69 +16,61 @@ PROTO_0:
        20 CALL                             R1 2 1
        21 SETTABLEKS                       R1 R0 K1 ["AnchorPoint"]
        23 GETUPVAL                         R0 3
-       24 GETIMPORT                        R1 K9 [UDim2.new]
+       24 GETIMPORT                        R1 K10 [UDim2.fromScale]
        26 LOADN                            R2 1
-       27 LOADN                            R3 0
-       28 LOADK                            R4 K7 [0.5]
-       29 LOADN                            R5 0
-       30 CALL                             R1 4 1
-       31 SETTABLEKS                       R1 R0 K10 ["Position"]
-       33 RETURN                           R0 0
-       34 GETUPVAL                         R0 3
-       35 GETIMPORT                        R1 K6 [Vector2.new]
-       37 LOADN                            R2 0
-       38 LOADK                            R3 K7 [0.5]
-       39 CALL                             R1 2 1
-       40 SETTABLEKS                       R1 R0 K1 ["AnchorPoint"]
-       42 GETUPVAL                         R0 3
-       43 GETIMPORT                        R1 K9 [UDim2.new]
-       45 LOADN                            R2 0
-       46 LOADN                            R3 0
-       47 LOADK                            R4 K7 [0.5]
-       48 LOADN                            R5 0
-       49 CALL                             R1 4 1
-       50 SETTABLEKS                       R1 R0 K10 ["Position"]
-       52 RETURN                           R0 0
-       53 GETUPVAL                         R0 0
-       54 GETUPVAL                         R1 1
-       55 GETTABLEKS                       R1 R1 K11 ["Y"]
-       57 JUMPIFNOTEQ                      R0 R1 ; [+47]
-       59 GETUPVAL                         R0 2
-       60 LOADK                            R2 K1 ["AnchorPoint"]
-       61 NAMECALL                         R0 R0 K2 ["GetStyled"]
-       63 CALL                             R0 2 1
-       64 GETTABLEKS                       R0 R0 K11 ["Y"]
-       66 JUMPIFNOTEQKN                    R0 K3 [0] ; [+20]
-       68 GETUPVAL                         R0 3
-       69 GETIMPORT                        R1 K6 [Vector2.new]
-       71 LOADK                            R2 K7 [0.5]
-       72 LOADN                            R3 1
-       73 CALL                             R1 2 1
-       74 SETTABLEKS                       R1 R0 K1 ["AnchorPoint"]
-       76 GETUPVAL                         R0 3
-       77 GETIMPORT                        R1 K9 [UDim2.new]
-       79 LOADK                            R2 K7 [0.5]
-       80 LOADN                            R3 0
-       81 LOADN                            R4 1
-       82 LOADN                            R5 0
-       83 CALL                             R1 4 1
-       84 SETTABLEKS                       R1 R0 K10 ["Position"]
-       86 RETURN                           R0 0
-       87 GETUPVAL                         R0 3
-       88 GETIMPORT                        R1 K6 [Vector2.new]
-       90 LOADK                            R2 K7 [0.5]
-       91 LOADN                            R3 0
-       92 CALL                             R1 2 1
-       93 SETTABLEKS                       R1 R0 K1 ["AnchorPoint"]
-       95 GETUPVAL                         R0 3
-       96 GETIMPORT                        R1 K9 [UDim2.new]
-       98 LOADK                            R2 K7 [0.5]
-       99 LOADN                            R3 0
-      100 LOADN                            R4 0
-      101 LOADN                            R5 0
-      102 CALL                             R1 4 1
-      103 SETTABLEKS                       R1 R0 K10 ["Position"]
-      105 RETURN                           R0 0
+       27 LOADK                            R3 K7 [0.5]
+       28 CALL                             R1 2 1
+       29 SETTABLEKS                       R1 R0 K11 ["Position"]
+       31 RETURN                           R0 0
+       32 GETUPVAL                         R0 3
+       33 GETIMPORT                        R1 K6 [Vector2.new]
+       35 LOADN                            R2 0
+       36 LOADK                            R3 K7 [0.5]
+       37 CALL                             R1 2 1
+       38 SETTABLEKS                       R1 R0 K1 ["AnchorPoint"]
+       40 GETUPVAL                         R0 3
+       41 GETIMPORT                        R1 K10 [UDim2.fromScale]
+       43 LOADN                            R2 0
+       44 LOADK                            R3 K7 [0.5]
+       45 CALL                             R1 2 1
+       46 SETTABLEKS                       R1 R0 K11 ["Position"]
+       48 RETURN                           R0 0
+       49 GETUPVAL                         R0 0
+       50 GETUPVAL                         R1 1
+       51 GETTABLEKS                       R1 R1 K12 ["Y"]
+       53 JUMPIFNOTEQ                      R0 R1 ; [+43]
+       55 GETUPVAL                         R0 2
+       56 LOADK                            R2 K1 ["AnchorPoint"]
+       57 NAMECALL                         R0 R0 K2 ["GetStyled"]
+       59 CALL                             R0 2 1
+       60 GETTABLEKS                       R0 R0 K12 ["Y"]
+       62 JUMPIFNOTEQKN                    R0 K3 [0] ; [+18]
+       64 GETUPVAL                         R0 3
+       65 GETIMPORT                        R1 K6 [Vector2.new]
+       67 LOADK                            R2 K7 [0.5]
+       68 LOADN                            R3 1
+       69 CALL                             R1 2 1
+       70 SETTABLEKS                       R1 R0 K1 ["AnchorPoint"]
+       72 GETUPVAL                         R0 3
+       73 GETIMPORT                        R1 K10 [UDim2.fromScale]
+       75 LOADK                            R2 K7 [0.5]
+       76 LOADN                            R3 1
+       77 CALL                             R1 2 1
+       78 SETTABLEKS                       R1 R0 K11 ["Position"]
+       80 RETURN                           R0 0
+       81 GETUPVAL                         R0 3
+       82 GETIMPORT                        R1 K6 [Vector2.new]
+       84 LOADK                            R2 K7 [0.5]
+       85 LOADN                            R3 0
+       86 CALL                             R1 2 1
+       87 SETTABLEKS                       R1 R0 K1 ["AnchorPoint"]
+       89 GETUPVAL                         R0 3
+       90 GETIMPORT                        R1 K10 [UDim2.fromScale]
+       92 LOADK                            R2 K7 [0.5]
+       93 LOADN                            R3 0
+       94 CALL                             R1 2 1
+       95 SETTABLEKS                       R1 R0 K11 ["Position"]
+       97 RETURN                           R0 0
 
 PROTO_1:
         0 GETIMPORT                        R1 K2 [Instance.new]
@@ -110,73 +102,65 @@ PROTO_1:
        37 SETTABLEKS                       R3 R2 K8 ["Visible"]
        39 SETTABLEKS                       R1 R2 K11 ["Parent"]
        41 NEWTABLE                         R3 0 2
-       43 GETIMPORT                        R4 K14 [UDim2.new]
-       45 LOADN                            R5 0
-       46 LOADN                            R6 2
-       47 LOADN                            R7 0
-       48 LOADN                            R8 10
-       49 CALL                             R4 4 1
-       50 GETIMPORT                        R5 K14 [UDim2.new]
-       52 LOADN                            R6 0
-       53 LOADN                            R7 10
-       54 LOADN                            R8 0
-       55 LOADN                            R9 2
-       56 CALL                             R5 4 -1
-       57 SETLIST                          R3 R4 -1 [1]
-       59 GETTABLE                         R4 R3 R0
-       60 SETTABLEKS                       R4 R2 K15 ["Size"]
-       62 NEWCLOSURE                       R4 P0
-       63 CAPTURE                          VAL R0
-       64 CAPTURE                          UPVAL U2
-       65 CAPTURE                          VAL R1
-       66 CAPTURE                          VAL R2
-       67 LOADK                            R7 K16 ["AnchorPoint"]
-       68 NAMECALL                         R5 R1 K17 ["GetPropertyChangedSignal"]
-       70 CALL                             R5 2 1
-       71 MOVE                             R7 R4
-       72 NAMECALL                         R5 R5 K18 ["Connect"]
-       74 CALL                             R5 2 0
-       75 LOADK                            R7 K16 ["AnchorPoint"]
-       76 NAMECALL                         R5 R1 K19 ["GetStyledPropertyChangedSignal"]
-       78 CALL                             R5 2 1
-       79 MOVE                             R7 R4
-       80 NAMECALL                         R5 R5 K18 ["Connect"]
-       82 CALL                             R5 2 0
-       83 RETURN                           R1 1
+       43 GETIMPORT                        R4 K15 [UDim2.fromOffset]
+       45 LOADN                            R5 2
+       46 LOADN                            R6 10
+       47 CALL                             R4 2 1
+       48 GETIMPORT                        R5 K15 [UDim2.fromOffset]
+       50 LOADN                            R6 10
+       51 LOADN                            R7 2
+       52 CALL                             R5 2 -1
+       53 SETLIST                          R3 R4 -1 [1]
+       55 GETTABLE                         R4 R3 R0
+       56 SETTABLEKS                       R4 R2 K16 ["Size"]
+       58 NEWCLOSURE                       R4 P0
+       59 CAPTURE                          VAL R0
+       60 CAPTURE                          UPVAL U2
+       61 CAPTURE                          VAL R1
+       62 CAPTURE                          VAL R2
+       63 LOADK                            R7 K17 ["AnchorPoint"]
+       64 NAMECALL                         R5 R1 K18 ["GetPropertyChangedSignal"]
+       66 CALL                             R5 2 1
+       67 MOVE                             R7 R4
+       68 NAMECALL                         R5 R5 K19 ["Connect"]
+       70 CALL                             R5 2 0
+       71 LOADK                            R7 K17 ["AnchorPoint"]
+       72 NAMECALL                         R5 R1 K20 ["GetStyledPropertyChangedSignal"]
+       74 CALL                             R5 2 1
+       75 MOVE                             R7 R4
+       76 NAMECALL                         R5 R5 K19 ["Connect"]
+       78 CALL                             R5 2 0
+       79 RETURN                           R1 1
 
 PROTO_2:
         0 NEWTABLE                         R2 0 2
-        2 GETIMPORT                        R3 K2 [UDim2.new]
+        2 GETIMPORT                        R3 K2 [UDim2.fromScale]
         4 LOADK                            R4 K3 [0.5]
         5 LOADN                            R5 0
-        6 LOADN                            R6 0
-        7 LOADN                            R7 0
-        8 CALL                             R3 4 1
-        9 GETIMPORT                        R4 K2 [UDim2.new]
-       11 LOADN                            R5 0
-       12 LOADN                            R6 0
-       13 LOADK                            R7 K3 [0.5]
-       14 LOADN                            R8 0
-       15 CALL                             R4 4 -1
-       16 SETLIST                          R2 R3 -1 [1]
-       18 GETUPVAL                         R3 0
-       19 GETTABLEKS                       R3 R3 K1 ["new"]
-       21 MOVE                             R4 R1
-       22 CALL                             R3 1 1
-       23 LOADK                            R4 K4 ["DistanceBox"]
-       24 SETTABLEKS                       R4 R3 K5 ["Name"]
-       26 GETIMPORT                        R6 K7 [Vector2.new]
-       28 LOADK                            R7 K3 [0.5]
-       29 LOADK                            R8 K3 [0.5]
-       30 CALL                             R6 2 -1
-       31 NAMECALL                         R4 R3 K8 ["setAnchorPoint"]
-       33 CALL                             R4 -1 0
-       34 GETTABLE                         R6 R2 R0
-       35 NAMECALL                         R4 R3 K9 ["setPosition"]
-       37 CALL                             R4 2 0
-       38 JUMPIFEQKNIL                     R1 ; [+3]
-       40 SETTABLEKS                       R1 R3 K10 ["Parent"]
-       42 RETURN                           R3 1
+        6 CALL                             R3 2 1
+        7 GETIMPORT                        R4 K2 [UDim2.fromScale]
+        9 LOADN                            R5 0
+       10 LOADK                            R6 K3 [0.5]
+       11 CALL                             R4 2 -1
+       12 SETLIST                          R2 R3 -1 [1]
+       14 GETUPVAL                         R3 0
+       15 GETTABLEKS                       R3 R3 K4 ["new"]
+       17 MOVE                             R4 R1
+       18 CALL                             R3 1 1
+       19 LOADK                            R4 K5 ["DistanceBox"]
+       20 SETTABLEKS                       R4 R3 K6 ["Name"]
+       22 GETIMPORT                        R6 K8 [Vector2.new]
+       24 LOADK                            R7 K3 [0.5]
+       25 LOADK                            R8 K3 [0.5]
+       26 CALL                             R6 2 -1
+       27 NAMECALL                         R4 R3 K9 ["setAnchorPoint"]
+       29 CALL                             R4 -1 0
+       30 GETTABLE                         R6 R2 R0
+       31 NAMECALL                         R4 R3 K10 ["setPosition"]
+       33 CALL                             R4 2 0
+       34 JUMPIFEQKNIL                     R1 ; [+3]
+       36 SETTABLEKS                       R1 R3 K11 ["Parent"]
+       38 RETURN                           R3 1
 
 PROTO_3:
         0 NEWTABLE                         R1 4 0
@@ -322,8 +306,8 @@ PROTO_10:
        79 LOADK                            R12 K15 [0.5]
        80 CALL                             R10 2 1
        81 LOADNIL                          R11
-       82 JUMPIFNOT                        R7 ; [+76]
-       83 JUMPIFNOT                        R8 ; [+75]
+       82 JUMPIFNOT                        R7 ; [+70]
+       83 JUMPIFNOT                        R8 ; [+69]
        84 GETTABLEKS                       R13 R1 K4 ["AbsolutePosition"]
        86 GETTABLEKS                       R13 R13 K8 ["X"]
        88 GETTABLEKS                       R14 R2 K4 ["AbsolutePosition"]
@@ -346,95 +330,81 @@ PROTO_10:
       116 GETIMPORT                        R14 K17 [math.min]
       118 CALL                             R14 2 1
       119 MOVE                             R11 R14
-      120 GETIMPORT                        R14 K19 [UDim2.new]
-      122 LOADN                            R15 0
-      123 MOVE                             R16 R11
-      124 LOADN                            R17 0
-      125 LOADN                            R18 2
-      126 CALL                             R14 4 1
-      127 SETTABLEKS                       R14 R3 K20 ["Size"]
-      129 JUMPIFNOTLE                      R12 R13 ; [+15]
-      131 SETTABLEKS                       R9 R3 K21 ["AnchorPoint"]
-      133 GETIMPORT                        R14 K19 [UDim2.new]
-      135 LOADN                            R15 0
-      136 GETTABLEKS                       R16 R5 K8 ["X"]
-      138 LOADN                            R17 0
-      139 GETTABLEKS                       R18 R5 K9 ["Y"]
-      141 CALL                             R14 4 1
-      142 SETTABLEKS                       R14 R3 K22 ["Position"]
-      144 JUMP                             ; [+94]
-      145 SETTABLEKS                       R10 R3 K21 ["AnchorPoint"]
-      147 GETIMPORT                        R14 K19 [UDim2.new]
-      149 LOADN                            R15 0
-      150 GETTABLEKS                       R16 R6 K8 ["X"]
-      152 LOADN                            R17 0
-      153 GETTABLEKS                       R18 R6 K9 ["Y"]
-      155 CALL                             R14 4 1
-      156 SETTABLEKS                       R14 R3 K22 ["Position"]
-      158 JUMP                             ; [+80]
-      159 JUMPIFNOT                        R7 ; [+32]
-      160 SETTABLEKS                       R9 R3 K21 ["AnchorPoint"]
-      162 GETIMPORT                        R12 K19 [UDim2.new]
-      164 LOADN                            R13 0
-      165 GETTABLEKS                       R14 R5 K8 ["X"]
-      167 LOADN                            R15 0
-      168 GETTABLEKS                       R16 R5 K9 ["Y"]
-      170 CALL                             R12 4 1
-      171 SETTABLEKS                       R12 R3 K22 ["Position"]
-      173 GETTABLEKS                       R12 R1 K4 ["AbsolutePosition"]
-      175 GETTABLEKS                       R12 R12 K8 ["X"]
-      177 GETTABLEKS                       R13 R2 K4 ["AbsolutePosition"]
-      179 GETTABLEKS                       R13 R13 K8 ["X"]
-      181 SUB                              R11 R12 R13
-      182 GETIMPORT                        R12 K19 [UDim2.new]
-      184 LOADN                            R13 0
-      185 MOVE                             R14 R11
-      186 LOADN                            R15 0
-      187 LOADN                            R16 2
-      188 CALL                             R12 4 1
-      189 SETTABLEKS                       R12 R3 K20 ["Size"]
-      191 JUMP                             ; [+47]
-      192 JUMPIFNOT                        R8 ; [+42]
-      193 SETTABLEKS                       R10 R3 K21 ["AnchorPoint"]
-      195 GETIMPORT                        R12 K19 [UDim2.new]
-      197 LOADN                            R13 0
-      198 GETTABLEKS                       R14 R6 K8 ["X"]
-      200 LOADN                            R15 0
-      201 GETTABLEKS                       R16 R6 K9 ["Y"]
-      203 CALL                             R12 4 1
-      204 SETTABLEKS                       R12 R3 K22 ["Position"]
-      206 GETTABLEKS                       R13 R1 K4 ["AbsolutePosition"]
-      208 GETTABLEKS                       R13 R13 K8 ["X"]
-      210 GETTABLEKS                       R14 R1 K5 ["AbsoluteSize"]
-      212 GETTABLEKS                       R14 R14 K8 ["X"]
-      214 ADD                              R12 R13 R14
-      215 GETTABLEKS                       R14 R2 K4 ["AbsolutePosition"]
-      217 GETTABLEKS                       R14 R14 K8 ["X"]
-      219 GETTABLEKS                       R15 R2 K5 ["AbsoluteSize"]
-      221 GETTABLEKS                       R15 R15 K8 ["X"]
-      223 ADD                              R13 R14 R15
-      224 SUB                              R11 R13 R12
-      225 GETIMPORT                        R12 K19 [UDim2.new]
-      227 LOADN                            R13 0
-      228 MOVE                             R14 R11
-      229 LOADN                            R15 0
-      230 LOADN                            R16 2
-      231 CALL                             R12 4 1
-      232 SETTABLEKS                       R12 R3 K20 ["Size"]
-      234 JUMP                             ; [+4]
-      235 LOADB                            R12 0
-      236 SETTABLEKS                       R12 R0 K23 ["m_canShow"]
+      120 GETIMPORT                        R14 K20 [UDim2.fromOffset]
+      122 MOVE                             R15 R11
+      123 LOADN                            R16 2
+      124 CALL                             R14 2 1
+      125 SETTABLEKS                       R14 R3 K21 ["Size"]
+      127 JUMPIFNOTLE                      R12 R13 ; [+13]
+      129 SETTABLEKS                       R9 R3 K22 ["AnchorPoint"]
+      131 GETIMPORT                        R14 K20 [UDim2.fromOffset]
+      133 GETTABLEKS                       R15 R5 K8 ["X"]
+      135 GETTABLEKS                       R16 R5 K9 ["Y"]
+      137 CALL                             R14 2 1
+      138 SETTABLEKS                       R14 R3 K23 ["Position"]
+      140 JUMP                             ; [+84]
+      141 SETTABLEKS                       R10 R3 K22 ["AnchorPoint"]
+      143 GETIMPORT                        R14 K20 [UDim2.fromOffset]
+      145 GETTABLEKS                       R15 R6 K8 ["X"]
+      147 GETTABLEKS                       R16 R6 K9 ["Y"]
+      149 CALL                             R14 2 1
+      150 SETTABLEKS                       R14 R3 K23 ["Position"]
+      152 JUMP                             ; [+72]
+      153 JUMPIFNOT                        R7 ; [+28]
+      154 SETTABLEKS                       R9 R3 K22 ["AnchorPoint"]
+      156 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      158 GETTABLEKS                       R13 R5 K8 ["X"]
+      160 GETTABLEKS                       R14 R5 K9 ["Y"]
+      162 CALL                             R12 2 1
+      163 SETTABLEKS                       R12 R3 K23 ["Position"]
+      165 GETTABLEKS                       R12 R1 K4 ["AbsolutePosition"]
+      167 GETTABLEKS                       R12 R12 K8 ["X"]
+      169 GETTABLEKS                       R13 R2 K4 ["AbsolutePosition"]
+      171 GETTABLEKS                       R13 R13 K8 ["X"]
+      173 SUB                              R11 R12 R13
+      174 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      176 MOVE                             R13 R11
+      177 LOADN                            R14 2
+      178 CALL                             R12 2 1
+      179 SETTABLEKS                       R12 R3 K21 ["Size"]
+      181 JUMP                             ; [+43]
+      182 JUMPIFNOT                        R8 ; [+38]
+      183 SETTABLEKS                       R10 R3 K22 ["AnchorPoint"]
+      185 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      187 GETTABLEKS                       R13 R6 K8 ["X"]
+      189 GETTABLEKS                       R14 R6 K9 ["Y"]
+      191 CALL                             R12 2 1
+      192 SETTABLEKS                       R12 R3 K23 ["Position"]
+      194 GETTABLEKS                       R13 R1 K4 ["AbsolutePosition"]
+      196 GETTABLEKS                       R13 R13 K8 ["X"]
+      198 GETTABLEKS                       R14 R1 K5 ["AbsoluteSize"]
+      200 GETTABLEKS                       R14 R14 K8 ["X"]
+      202 ADD                              R12 R13 R14
+      203 GETTABLEKS                       R14 R2 K4 ["AbsolutePosition"]
+      205 GETTABLEKS                       R14 R14 K8 ["X"]
+      207 GETTABLEKS                       R15 R2 K5 ["AbsoluteSize"]
+      209 GETTABLEKS                       R15 R15 K8 ["X"]
+      211 ADD                              R13 R14 R15
+      212 SUB                              R11 R13 R12
+      213 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      215 MOVE                             R13 R11
+      216 LOADN                            R14 2
+      217 CALL                             R12 2 1
+      218 SETTABLEKS                       R12 R3 K21 ["Size"]
+      220 JUMP                             ; [+4]
+      221 LOADB                            R12 0
+      222 SETTABLEKS                       R12 R0 K24 ["m_canShow"]
+      224 RETURN                           R0 0
+      225 LOADB                            R12 1
+      226 SETTABLEKS                       R12 R0 K24 ["m_canShow"]
+      228 GETTABLEKS                       R13 R0 K25 ["m_distanceBox"]
+      230 LOADK                            R15 K26 ["%d"]
+      231 MOVE                             R17 R11
+      232 NAMECALL                         R15 R15 K27 ["format"]
+      234 CALL                             R15 2 -1
+      235 NAMECALL                         R13 R13 K28 ["setText"]
+      237 CALL                             R13 -1 0
       238 RETURN                           R0 0
-      239 LOADB                            R12 1
-      240 SETTABLEKS                       R12 R0 K23 ["m_canShow"]
-      242 GETTABLEKS                       R13 R0 K24 ["m_distanceBox"]
-      244 LOADK                            R15 K25 ["%d"]
-      245 MOVE                             R17 R11
-      246 NAMECALL                         R15 R15 K26 ["format"]
-      248 CALL                             R15 2 -1
-      249 NAMECALL                         R13 R13 K27 ["setText"]
-      251 CALL                             R13 -1 0
-      252 RETURN                           R0 0
 
 PROTO_11:
         0 GETTABLEKS                       R3 R0 K0 ["m_distanceFrame"]
@@ -492,8 +462,8 @@ PROTO_11:
        79 LOADN                            R12 0
        80 CALL                             R10 2 1
        81 LOADNIL                          R11
-       82 JUMPIFNOT                        R7 ; [+76]
-       83 JUMPIFNOT                        R8 ; [+75]
+       82 JUMPIFNOT                        R7 ; [+70]
+       83 JUMPIFNOT                        R8 ; [+69]
        84 GETTABLEKS                       R13 R1 K4 ["AbsolutePosition"]
        86 GETTABLEKS                       R13 R13 K13 ["Y"]
        88 GETTABLEKS                       R14 R2 K4 ["AbsolutePosition"]
@@ -516,99 +486,85 @@ PROTO_11:
       116 GETIMPORT                        R14 K17 [math.min]
       118 CALL                             R14 2 1
       119 MOVE                             R11 R14
-      120 GETIMPORT                        R14 K19 [UDim2.new]
-      122 LOADN                            R15 0
-      123 LOADN                            R16 2
-      124 LOADN                            R17 0
-      125 MOVE                             R18 R11
-      126 CALL                             R14 4 1
-      127 SETTABLEKS                       R14 R3 K20 ["Size"]
-      129 JUMPIFNOTLE                      R12 R13 ; [+15]
-      131 SETTABLEKS                       R9 R3 K21 ["AnchorPoint"]
-      133 GETIMPORT                        R14 K19 [UDim2.new]
-      135 LOADN                            R15 0
-      136 GETTABLEKS                       R16 R5 K8 ["X"]
-      138 LOADN                            R17 0
-      139 GETTABLEKS                       R18 R5 K13 ["Y"]
-      141 CALL                             R14 4 1
-      142 SETTABLEKS                       R14 R3 K22 ["Position"]
-      144 JUMP                             ; [+100]
-      145 SETTABLEKS                       R10 R3 K21 ["AnchorPoint"]
-      147 GETIMPORT                        R14 K19 [UDim2.new]
-      149 LOADN                            R15 0
-      150 GETTABLEKS                       R16 R6 K8 ["X"]
-      152 LOADN                            R17 0
-      153 GETTABLEKS                       R18 R6 K13 ["Y"]
-      155 CALL                             R14 4 1
-      156 SETTABLEKS                       R14 R3 K22 ["Position"]
-      158 JUMP                             ; [+86]
-      159 JUMPIFNOT                        R7 ; [+35]
-      160 LOADB                            R12 1
-      161 SETTABLEKS                       R12 R3 K23 ["Visible"]
-      163 SETTABLEKS                       R9 R3 K21 ["AnchorPoint"]
-      165 GETIMPORT                        R12 K19 [UDim2.new]
-      167 LOADN                            R13 0
-      168 GETTABLEKS                       R14 R5 K8 ["X"]
-      170 LOADN                            R15 0
-      171 GETTABLEKS                       R16 R5 K13 ["Y"]
-      173 CALL                             R12 4 1
-      174 SETTABLEKS                       R12 R3 K22 ["Position"]
-      176 GETTABLEKS                       R12 R1 K4 ["AbsolutePosition"]
-      178 GETTABLEKS                       R12 R12 K13 ["Y"]
-      180 GETTABLEKS                       R13 R2 K4 ["AbsolutePosition"]
-      182 GETTABLEKS                       R13 R13 K13 ["Y"]
-      184 SUB                              R11 R12 R13
-      185 GETIMPORT                        R12 K19 [UDim2.new]
-      187 LOADN                            R13 0
-      188 LOADN                            R14 2
-      189 LOADN                            R15 0
-      190 MOVE                             R16 R11
-      191 CALL                             R12 4 1
-      192 SETTABLEKS                       R12 R3 K20 ["Size"]
-      194 JUMP                             ; [+50]
-      195 JUMPIFNOT                        R8 ; [+45]
-      196 LOADB                            R12 1
-      197 SETTABLEKS                       R12 R3 K23 ["Visible"]
-      199 SETTABLEKS                       R10 R3 K21 ["AnchorPoint"]
-      201 GETIMPORT                        R12 K19 [UDim2.new]
-      203 LOADN                            R13 0
-      204 GETTABLEKS                       R14 R6 K8 ["X"]
-      206 LOADN                            R15 0
-      207 GETTABLEKS                       R16 R6 K13 ["Y"]
-      209 CALL                             R12 4 1
-      210 SETTABLEKS                       R12 R3 K22 ["Position"]
-      212 GETTABLEKS                       R13 R1 K4 ["AbsolutePosition"]
-      214 GETTABLEKS                       R13 R13 K13 ["Y"]
-      216 GETTABLEKS                       R14 R1 K5 ["AbsoluteSize"]
-      218 GETTABLEKS                       R14 R14 K13 ["Y"]
-      220 ADD                              R12 R13 R14
-      221 GETTABLEKS                       R14 R2 K4 ["AbsolutePosition"]
-      223 GETTABLEKS                       R14 R14 K13 ["Y"]
-      225 GETTABLEKS                       R15 R2 K5 ["AbsoluteSize"]
-      227 GETTABLEKS                       R15 R15 K13 ["Y"]
-      229 ADD                              R13 R14 R15
-      230 SUB                              R11 R13 R12
-      231 GETIMPORT                        R12 K19 [UDim2.new]
-      233 LOADN                            R13 0
-      234 LOADN                            R14 2
-      235 LOADN                            R15 0
-      236 MOVE                             R16 R11
-      237 CALL                             R12 4 1
-      238 SETTABLEKS                       R12 R3 K20 ["Size"]
-      240 JUMP                             ; [+4]
-      241 LOADB                            R12 0
-      242 SETTABLEKS                       R12 R0 K24 ["m_canShow"]
+      120 GETIMPORT                        R14 K20 [UDim2.fromOffset]
+      122 LOADN                            R15 2
+      123 MOVE                             R16 R11
+      124 CALL                             R14 2 1
+      125 SETTABLEKS                       R14 R3 K21 ["Size"]
+      127 JUMPIFNOTLE                      R12 R13 ; [+13]
+      129 SETTABLEKS                       R9 R3 K22 ["AnchorPoint"]
+      131 GETIMPORT                        R14 K20 [UDim2.fromOffset]
+      133 GETTABLEKS                       R15 R5 K8 ["X"]
+      135 GETTABLEKS                       R16 R5 K13 ["Y"]
+      137 CALL                             R14 2 1
+      138 SETTABLEKS                       R14 R3 K23 ["Position"]
+      140 JUMP                             ; [+90]
+      141 SETTABLEKS                       R10 R3 K22 ["AnchorPoint"]
+      143 GETIMPORT                        R14 K20 [UDim2.fromOffset]
+      145 GETTABLEKS                       R15 R6 K8 ["X"]
+      147 GETTABLEKS                       R16 R6 K13 ["Y"]
+      149 CALL                             R14 2 1
+      150 SETTABLEKS                       R14 R3 K23 ["Position"]
+      152 JUMP                             ; [+78]
+      153 JUMPIFNOT                        R7 ; [+31]
+      154 LOADB                            R12 1
+      155 SETTABLEKS                       R12 R3 K24 ["Visible"]
+      157 SETTABLEKS                       R9 R3 K22 ["AnchorPoint"]
+      159 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      161 GETTABLEKS                       R13 R5 K8 ["X"]
+      163 GETTABLEKS                       R14 R5 K13 ["Y"]
+      165 CALL                             R12 2 1
+      166 SETTABLEKS                       R12 R3 K23 ["Position"]
+      168 GETTABLEKS                       R12 R1 K4 ["AbsolutePosition"]
+      170 GETTABLEKS                       R12 R12 K13 ["Y"]
+      172 GETTABLEKS                       R13 R2 K4 ["AbsolutePosition"]
+      174 GETTABLEKS                       R13 R13 K13 ["Y"]
+      176 SUB                              R11 R12 R13
+      177 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      179 LOADN                            R13 2
+      180 MOVE                             R14 R11
+      181 CALL                             R12 2 1
+      182 SETTABLEKS                       R12 R3 K21 ["Size"]
+      184 JUMP                             ; [+46]
+      185 JUMPIFNOT                        R8 ; [+41]
+      186 LOADB                            R12 1
+      187 SETTABLEKS                       R12 R3 K24 ["Visible"]
+      189 SETTABLEKS                       R10 R3 K22 ["AnchorPoint"]
+      191 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      193 GETTABLEKS                       R13 R6 K8 ["X"]
+      195 GETTABLEKS                       R14 R6 K13 ["Y"]
+      197 CALL                             R12 2 1
+      198 SETTABLEKS                       R12 R3 K23 ["Position"]
+      200 GETTABLEKS                       R13 R1 K4 ["AbsolutePosition"]
+      202 GETTABLEKS                       R13 R13 K13 ["Y"]
+      204 GETTABLEKS                       R14 R1 K5 ["AbsoluteSize"]
+      206 GETTABLEKS                       R14 R14 K13 ["Y"]
+      208 ADD                              R12 R13 R14
+      209 GETTABLEKS                       R14 R2 K4 ["AbsolutePosition"]
+      211 GETTABLEKS                       R14 R14 K13 ["Y"]
+      213 GETTABLEKS                       R15 R2 K5 ["AbsoluteSize"]
+      215 GETTABLEKS                       R15 R15 K13 ["Y"]
+      217 ADD                              R13 R14 R15
+      218 SUB                              R11 R13 R12
+      219 GETIMPORT                        R12 K20 [UDim2.fromOffset]
+      221 LOADN                            R13 2
+      222 MOVE                             R14 R11
+      223 CALL                             R12 2 1
+      224 SETTABLEKS                       R12 R3 K21 ["Size"]
+      226 JUMP                             ; [+4]
+      227 LOADB                            R12 0
+      228 SETTABLEKS                       R12 R0 K25 ["m_canShow"]
+      230 RETURN                           R0 0
+      231 LOADB                            R12 1
+      232 SETTABLEKS                       R12 R0 K25 ["m_canShow"]
+      234 GETTABLEKS                       R13 R0 K26 ["m_distanceBox"]
+      236 LOADK                            R15 K27 ["%d"]
+      237 MOVE                             R17 R11
+      238 NAMECALL                         R15 R15 K28 ["format"]
+      240 CALL                             R15 2 -1
+      241 NAMECALL                         R13 R13 K29 ["setText"]
+      243 CALL                             R13 -1 0
       244 RETURN                           R0 0
-      245 LOADB                            R12 1
-      246 SETTABLEKS                       R12 R0 K24 ["m_canShow"]
-      248 GETTABLEKS                       R13 R0 K25 ["m_distanceBox"]
-      250 LOADK                            R15 K26 ["%d"]
-      251 MOVE                             R17 R11
-      252 NAMECALL                         R15 R15 K27 ["format"]
-      254 CALL                             R15 2 -1
-      255 NAMECALL                         R13 R13 K28 ["setText"]
-      257 CALL                             R13 -1 0
-      258 RETURN                           R0 0
 
 PROTO_12:
         0 LOADK                            R4 K0 ["GuiBase2d"]

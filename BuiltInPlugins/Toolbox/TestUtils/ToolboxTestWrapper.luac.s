@@ -19,18 +19,16 @@ PROTO_1:
        14 GETUPVAL                         R5 3
        15 GETTABLEKS                       R5 R5 K9 ["SUGGESTIONS"]
        17 SETTABLEKS                       R5 R4 K4 ["suggestions"]
-       19 GETIMPORT                        R5 K12 [UDim2.new]
-       21 LOADN                            R6 0
+       19 GETIMPORT                        R5 K12 [UDim2.fromOffset]
+       21 LOADN                            R6 400
        22 LOADN                            R7 400
-       23 LOADN                            R8 0
-       24 LOADN                            R9 400
-       25 CALL                             R5 4 1
-       26 SETTABLEKS                       R5 R4 K5 ["Size"]
-       28 GETTABLEKS                       R5 R0 K13 ["props"]
-       30 GETTABLEKS                       R5 R5 K6 ["plugin"]
-       32 SETTABLEKS                       R5 R4 K6 ["plugin"]
-       34 CALL                             R2 2 -1
-       35 RETURN                           R2 -1
+       23 CALL                             R5 2 1
+       24 SETTABLEKS                       R5 R4 K5 ["Size"]
+       26 GETTABLEKS                       R5 R0 K13 ["props"]
+       28 GETTABLEKS                       R5 R5 K6 ["plugin"]
+       30 SETTABLEKS                       R5 R4 K6 ["plugin"]
+       32 CALL                             R2 2 -1
+       33 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

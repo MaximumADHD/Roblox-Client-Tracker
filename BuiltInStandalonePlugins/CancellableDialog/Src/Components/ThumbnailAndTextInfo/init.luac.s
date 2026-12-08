@@ -64,52 +64,50 @@ PROTO_1:
        71 LOADNIL                          R7
        72 SETTABLEKS                       R7 R6 K17 ["ThumbnailContainer"]
        74 GETTABLEKS                       R8 R0 K21 ["Image"]
-       76 JUMPIFNOTEQKS                    R8 K22 [""] ; [+22]
+       76 JUMPIFNOTEQKS                    R8 K22 [""] ; [+20]
        78 GETUPVAL                         R7 2
        79 GETTABLEKS                       R7 R7 K9 ["createElement"]
        81 GETUPVAL                         R8 4
        82 DUPTABLE                         R9 K26 [{"Size", "LayoutOrder"}]
-       83 GETIMPORT                        R10 K28 [UDim2.new]
-       85 LOADN                            R11 0
+       83 GETIMPORT                        R10 K29 [UDim2.fromOffset]
+       85 LOADN                            R11 50
        86 LOADN                            R12 50
-       87 LOADN                            R13 0
-       88 LOADN                            R14 50
-       89 CALL                             R10 4 1
-       90 SETTABLEKS                       R10 R9 K25 ["Size"]
-       92 NAMECALL                         R10 R1 K11 ["getNextOrder"]
-       94 CALL                             R10 1 1
-       95 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
-       97 CALL                             R7 2 1
-       98 JUMP                             ; [+1]
-       99 LOADNIL                          R7
-      100 SETTABLEKS                       R7 R6 K18 ["Shimmer"]
-      102 GETUPVAL                         R7 2
-      103 GETTABLEKS                       R7 R7 K9 ["createElement"]
-      105 GETUPVAL                         R8 5
-      106 DUPTABLE                         R9 K32 [{"Title", "Subtitle", "Status", "Size", "LayoutOrder", "OnShown"}]
-      107 GETTABLEKS                       R10 R0 K1 ["Title"]
-      109 SETTABLEKS                       R10 R9 K1 ["Title"]
-      111 GETTABLEKS                       R10 R0 K29 ["Subtitle"]
-      113 SETTABLEKS                       R10 R9 K29 ["Subtitle"]
-      115 GETTABLEKS                       R10 R0 K30 ["Status"]
-      117 SETTABLEKS                       R10 R9 K30 ["Status"]
-      119 GETIMPORT                        R10 K28 [UDim2.new]
-      121 LOADN                            R11 1
-      122 GETUPVAL                         R13 3
-      123 MINUS                            R12 R13
-      124 LOADN                            R13 0
-      125 LOADN                            R14 0
-      126 CALL                             R10 4 1
-      127 SETTABLEKS                       R10 R9 K25 ["Size"]
-      129 NAMECALL                         R10 R1 K11 ["getNextOrder"]
-      131 CALL                             R10 1 1
-      132 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
-      134 GETTABLEKS                       R10 R0 K31 ["OnShown"]
-      136 SETTABLEKS                       R10 R9 K31 ["OnShown"]
-      138 CALL                             R7 2 1
-      139 SETTABLEKS                       R7 R6 K19 ["TextInfo"]
-      141 CALL                             R3 3 -1
-      142 RETURN                           R3 -1
+       87 CALL                             R10 2 1
+       88 SETTABLEKS                       R10 R9 K25 ["Size"]
+       90 NAMECALL                         R10 R1 K11 ["getNextOrder"]
+       92 CALL                             R10 1 1
+       93 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
+       95 CALL                             R7 2 1
+       96 JUMP                             ; [+1]
+       97 LOADNIL                          R7
+       98 SETTABLEKS                       R7 R6 K18 ["Shimmer"]
+      100 GETUPVAL                         R7 2
+      101 GETTABLEKS                       R7 R7 K9 ["createElement"]
+      103 GETUPVAL                         R8 5
+      104 DUPTABLE                         R9 K33 [{"Title", "Subtitle", "Status", "Size", "LayoutOrder", "OnShown"}]
+      105 GETTABLEKS                       R10 R0 K1 ["Title"]
+      107 SETTABLEKS                       R10 R9 K1 ["Title"]
+      109 GETTABLEKS                       R10 R0 K30 ["Subtitle"]
+      111 SETTABLEKS                       R10 R9 K30 ["Subtitle"]
+      113 GETTABLEKS                       R10 R0 K31 ["Status"]
+      115 SETTABLEKS                       R10 R9 K31 ["Status"]
+      117 GETIMPORT                        R10 K34 [UDim2.new]
+      119 LOADN                            R11 1
+      120 GETUPVAL                         R13 3
+      121 MINUS                            R12 R13
+      122 LOADN                            R13 0
+      123 LOADN                            R14 0
+      124 CALL                             R10 4 1
+      125 SETTABLEKS                       R10 R9 K25 ["Size"]
+      127 NAMECALL                         R10 R1 K11 ["getNextOrder"]
+      129 CALL                             R10 1 1
+      130 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
+      132 GETTABLEKS                       R10 R0 K32 ["OnShown"]
+      134 SETTABLEKS                       R10 R9 K32 ["OnShown"]
+      136 CALL                             R7 2 1
+      137 SETTABLEKS                       R7 R6 K19 ["TextInfo"]
+      139 CALL                             R3 3 -1
+      140 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0

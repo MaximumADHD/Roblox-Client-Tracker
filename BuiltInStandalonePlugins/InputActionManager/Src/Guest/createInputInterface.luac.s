@@ -758,6 +758,67 @@ PROTO_23:
         6 GETTABLEKS                       R3 R3 K0 ["inputActions"]
         8 GETTABLE                         R2 R3 R0
         9 GETTABLEKS                       R2 R2 K1 ["name"]
+       11 JUMPIF                           R2 ; [+1]
+       12 LOADK                            R2 K2 [""]
+       13 GETUPVAL                         R5 0
+       14 GETTABLEKS                       R5 R5 K0 ["inputActions"]
+       16 GETTABLE                         R4 R5 R1
+       17 JUMPIFNOT                        R4 ; [+7]
+       18 GETUPVAL                         R4 0
+       19 GETTABLEKS                       R4 R4 K0 ["inputActions"]
+       21 GETTABLE                         R3 R4 R1
+       22 GETTABLEKS                       R3 R3 K1 ["name"]
+       24 JUMPIF                           R3 ; [+1]
+       25 LOADK                            R3 K2 [""]
+       26 GETIMPORT                        R4 K5 [string.lower]
+       28 MOVE                             R5 R2
+       29 CALL                             R4 1 1
+       30 LOADK                            R6 K6 ["^(%D+)(%d*)$"]
+       31 NAMECALL                         R4 R4 K7 ["match"]
+       33 CALL                             R4 2 2
+       34 GETIMPORT                        R6 K5 [string.lower]
+       36 MOVE                             R7 R3
+       37 CALL                             R6 1 1
+       38 LOADK                            R8 K6 ["^(%D+)(%d*)$"]
+       39 NAMECALL                         R6 R6 K7 ["match"]
+       41 CALL                             R6 2 2
+       42 JUMPIFNOTEQ                      R4 R6 ; [+22]
+       44 JUMPIFEQKNIL                     R5 ; [+20]
+       46 JUMPIFEQKNIL                     R7 ; [+18]
+       48 FASTCALL1                        TONUMBER R5 ; [+3]
+       49 MOVE                             R11 R5
+       50 GETIMPORT                        R10 K10 [tonumber]
+       52 CALL                             R10 1 1
+       53 ORK                              R9 R10 K8 [0]
+       54 FASTCALL1                        TONUMBER R7 ; [+3]
+       55 MOVE                             R12 R7
+       56 GETIMPORT                        R11 K10 [tonumber]
+       58 CALL                             R11 1 1
+       59 ORK                              R10 R11 K8 [0]
+       60 JUMPIFLT                         R9 R10 ; [+2]
+       62 LOADB                            R8 0 +1
+       63 LOADB                            R8 1
+       64 RETURN                           R8 1
+       65 JUMPIFEQKNIL                     R4 ; [+8]
+       67 JUMPIFEQKNIL                     R6 ; [+6]
+       69 JUMPIFLT                         R4 R6 ; [+2]
+       71 LOADB                            R8 0 +1
+       72 LOADB                            R8 1
+       73 RETURN                           R8 1
+       74 JUMPIFLT                         R2 R3 ; [+2]
+       76 LOADB                            R8 0 +1
+       77 LOADB                            R8 1
+       78 RETURN                           R8 1
+
+PROTO_24:
+        0 GETUPVAL                         R4 0
+        1 GETTABLEKS                       R4 R4 K0 ["inputActions"]
+        3 GETTABLE                         R3 R4 R0
+        4 JUMPIFNOT                        R3 ; [+7]
+        5 GETUPVAL                         R3 0
+        6 GETTABLEKS                       R3 R3 K0 ["inputActions"]
+        8 GETTABLE                         R2 R3 R0
+        9 GETTABLEKS                       R2 R2 K1 ["name"]
        11 JUMP                             ; [+1]
        12 LOADK                            R2 K2 [""]
        13 GETUPVAL                         R5 0
@@ -792,15 +853,24 @@ PROTO_23:
        52 LOADB                            R6 1
        53 RETURN                           R6 1
 
-PROTO_24:
-        0 GETIMPORT                        R1 K2 [table.sort]
-        2 MOVE                             R2 R0
-        3 NEWCLOSURE                       R3 P0
-        4 CAPTURE                          UPVAL U0
-        5 CALL                             R1 2 0
-        6 RETURN                           R0 0
-
 PROTO_25:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+7]
+        3 GETIMPORT                        R1 K2 [table.sort]
+        5 MOVE                             R2 R0
+        6 NEWCLOSURE                       R3 P0
+        7 CAPTURE                          UPVAL U1
+        8 CALL                             R1 2 0
+        9 RETURN                           R0 0
+       10 GETIMPORT                        R1 K2 [table.sort]
+       12 MOVE                             R2 R0
+       13 NEWCLOSURE                       R3 P1
+       14 CAPTURE                          UPVAL U1
+       15 CALL                             R1 2 0
+       16 RETURN                           R0 0
+
+PROTO_26:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 CALL                             R0 1 0
@@ -823,19 +893,19 @@ PROTO_25:
        22 CALL                             R2 5 0
        23 RETURN                           R0 0
 
-PROTO_26:
+PROTO_27:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["inputActions"]
         3 GETUPVAL                         R3 1
         4 GETTABLE                         R1 R2 R3
-        5 JUMPIFNOT                        R1 ; [+59]
+        5 JUMPIFNOT                        R1 ; [+55]
         6 GETUPVAL                         R2 2
         7 GETTABLEKS                       R2 R2 K1 ["serializeActionProperty"]
         9 GETUPVAL                         R3 3
        10 MOVE                             R4 R1
        11 MOVE                             R5 R0
        12 CALL                             R2 3 1
-       13 JUMPIFNOT                        R2 ; [+51]
+       13 JUMPIFNOT                        R2 ; [+47]
        14 GETUPVAL                         R2 1
        15 GETUPVAL                         R3 4
        16 LOADK                            R5 K2 ["ActionUpdated"]
@@ -849,36 +919,33 @@ PROTO_26:
        25 LOADNIL                          R8
        26 NAMECALL                         R3 R3 K6 ["FireGuest"]
        28 CALL                             R3 5 0
-       29 JUMPIFNOTEQKS                    R0 K7 ["Name"] ; [+35]
+       29 JUMPIFNOTEQKS                    R0 K7 ["Name"] ; [+31]
        31 GETUPVAL                         R3 0
        32 GETTABLEKS                       R3 R3 K8 ["inputContexts"]
        34 GETTABLEKS                       R4 R1 K9 ["parentUuid"]
        36 GETTABLE                         R2 R3 R4
-       37 JUMPIFNOT                        R2 ; [+27]
-       38 GETTABLEKS                       R3 R2 K10 ["actions"]
-       40 GETIMPORT                        R4 K12 [table.sort]
-       42 MOVE                             R5 R3
-       43 NEWCLOSURE                       R6 P0
-       44 CAPTURE                          UPVAL U0
-       45 CALL                             R4 2 0
-       46 GETTABLEKS                       R3 R1 K9 ["parentUuid"]
-       48 GETUPVAL                         R4 4
-       49 LOADK                            R6 K13 ["ContextUpdated"]
-       50 LOADNIL                          R7
-       51 MOVE                             R8 R3
-       52 JUMPIFNOT                        R2 ; [+5]
-       53 GETIMPORT                        R9 K5 [table.clone]
-       55 MOVE                             R10 R2
-       56 CALL                             R9 1 1
-       57 JUMP                             ; [+1]
-       58 LOADNIL                          R9
-       59 GETUPVAL                         R10 0
-       60 GETTABLEKS                       R10 R10 K14 ["contextOrder"]
-       62 NAMECALL                         R4 R4 K6 ["FireGuest"]
-       64 CALL                             R4 6 0
-       65 RETURN                           R0 0
+       37 JUMPIFNOT                        R2 ; [+23]
+       38 GETUPVAL                         R3 5
+       39 GETTABLEKS                       R4 R2 K10 ["actions"]
+       41 CALL                             R3 1 0
+       42 GETTABLEKS                       R3 R1 K9 ["parentUuid"]
+       44 GETUPVAL                         R4 4
+       45 LOADK                            R6 K11 ["ContextUpdated"]
+       46 LOADNIL                          R7
+       47 MOVE                             R8 R3
+       48 JUMPIFNOT                        R2 ; [+5]
+       49 GETIMPORT                        R9 K5 [table.clone]
+       51 MOVE                             R10 R2
+       52 CALL                             R9 1 1
+       53 JUMP                             ; [+1]
+       54 LOADNIL                          R9
+       55 GETUPVAL                         R10 0
+       56 GETTABLEKS                       R10 R10 K12 ["contextOrder"]
+       58 NAMECALL                         R4 R4 K6 ["FireGuest"]
+       60 CALL                             R4 6 0
+       61 RETURN                           R0 0
 
-PROTO_27:
+PROTO_28:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["GetOrCreateUniqueId"]
@@ -908,20 +975,21 @@ PROTO_27:
        34 CAPTURE                          UPVAL U4
        35 CAPTURE                          VAL R0
        36 CAPTURE                          UPVAL U3
-       37 NAMECALL                         R2 R2 K2 ["Connect"]
-       39 CALL                             R2 2 1
-       40 GETUPVAL                         R4 2
-       41 GETTABLEKS                       R4 R4 K3 ["connectionsByUuid"]
-       43 GETTABLE                         R3 R4 R1
-       44 JUMPIF                           R3 ; [+6]
-       45 NEWTABLE                         R3 0 0
-       47 GETUPVAL                         R4 2
-       48 GETTABLEKS                       R4 R4 K3 ["connectionsByUuid"]
-       50 SETTABLE                         R3 R4 R1
-       51 SETTABLEKS                       R2 R3 K6 ["ActionPropertyChanged"]
-       53 RETURN                           R0 0
+       37 CAPTURE                          UPVAL U5
+       38 NAMECALL                         R2 R2 K2 ["Connect"]
+       40 CALL                             R2 2 1
+       41 GETUPVAL                         R4 2
+       42 GETTABLEKS                       R4 R4 K3 ["connectionsByUuid"]
+       44 GETTABLE                         R3 R4 R1
+       45 JUMPIF                           R3 ; [+6]
+       46 NEWTABLE                         R3 0 0
+       48 GETUPVAL                         R4 2
+       49 GETTABLEKS                       R4 R4 K3 ["connectionsByUuid"]
+       51 SETTABLE                         R3 R4 R1
+       52 SETTABLEKS                       R2 R3 K6 ["ActionPropertyChanged"]
+       54 RETURN                           R0 0
 
-PROTO_28:
+PROTO_29:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 NAMECALL                         R2 R2 K0 ["GetOrCreateUniqueId"]
@@ -994,7 +1062,7 @@ PROTO_28:
        90 CALL                             R4 1 0
        91 RETURN                           R2 1
 
-PROTO_29:
+PROTO_30:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["inputActions"]
         3 GETTABLE                         R1 R2 R0
@@ -1071,7 +1139,7 @@ PROTO_29:
        91 CALL                             R2 5 0
        92 RETURN                           R0 0
 
-PROTO_30:
+PROTO_31:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["GetOrCreateUniqueId"]
@@ -1158,15 +1226,13 @@ PROTO_30:
       106 MOVE                             R11 R8
       107 CALL                             R10 1 0
       108 FORGLOOP                         R5 1 ; [-18]
-      110 GETIMPORT                        R5 K21 [table.sort]
-      112 MOVE                             R6 R4
-      113 NEWCLOSURE                       R7 P0
-      114 CAPTURE                          UPVAL U1
-      115 CALL                             R5 2 0
-      116 SETTABLEKS                       R4 R2 K2 ["actions"]
-      118 RETURN                           R0 0
+      110 GETUPVAL                         R5 5
+      111 MOVE                             R6 R4
+      112 CALL                             R5 1 0
+      113 SETTABLEKS                       R4 R2 K2 ["actions"]
+      115 RETURN                           R0 0
 
-PROTO_31:
+PROTO_32:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 CALL                             R0 1 0
@@ -1191,7 +1257,7 @@ PROTO_31:
        25 CALL                             R2 6 0
        26 RETURN                           R0 0
 
-PROTO_32:
+PROTO_33:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["inputContexts"]
         3 GETUPVAL                         R3 1
@@ -1221,7 +1287,7 @@ PROTO_32:
        31 CALL                             R3 6 0
        32 RETURN                           R0 0
 
-PROTO_33:
+PROTO_34:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["GetOrCreateUniqueId"]
@@ -1264,7 +1330,7 @@ PROTO_33:
        51 SETTABLEKS                       R2 R3 K6 ["ContextPropertyChanged"]
        53 RETURN                           R0 0
 
-PROTO_34:
+PROTO_35:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["GetOrCreateUniqueId"]
@@ -1330,24 +1396,21 @@ PROTO_34:
        82 NAMECALL                         R10 R10 K23 ["FireGuest"]
        84 CALL                             R10 5 0
        85 FORGLOOP                         R3 2 ; [-41]
-       87 GETTABLEKS                       R3 R2 K15 ["actions"]
-       89 GETIMPORT                        R4 K25 [table.sort]
-       91 MOVE                             R5 R3
-       92 NEWCLOSURE                       R6 P0
-       93 CAPTURE                          UPVAL U3
-       94 CALL                             R4 2 0
-       95 GETUPVAL                         R3 6
-       96 MOVE                             R4 R0
-       97 CALL                             R3 1 0
-       98 GETUPVAL                         R4 3
-       99 GETTABLEKS                       R4 R4 K26 ["contextOrder"]
-      101 FASTCALL2                        TABLE_INSERT R4 R1 ; [+4]
-      103 MOVE                             R5 R1
-      104 GETIMPORT                        R3 K18 [table.insert]
-      106 CALL                             R3 2 0
-      107 RETURN                           R1 1
+       87 GETUPVAL                         R3 6
+       88 GETTABLEKS                       R4 R2 K15 ["actions"]
+       90 CALL                             R3 1 0
+       91 GETUPVAL                         R3 7
+       92 MOVE                             R4 R0
+       93 CALL                             R3 1 0
+       94 GETUPVAL                         R4 3
+       95 GETTABLEKS                       R4 R4 K24 ["contextOrder"]
+       97 FASTCALL2                        TABLE_INSERT R4 R1 ; [+4]
+       99 MOVE                             R5 R1
+      100 GETIMPORT                        R3 K18 [table.insert]
+      102 CALL                             R3 2 0
+      103 RETURN                           R1 1
 
-PROTO_35:
+PROTO_36:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["inputContexts"]
         3 GETTABLE                         R1 R2 R0
@@ -1417,7 +1480,7 @@ PROTO_35:
        86 CALL                             R3 4 0
        87 RETURN                           R0 0
 
-PROTO_36:
+PROTO_37:
         0 NEWTABLE                         R0 0 0
         2 GETUPVAL                         R1 0
         3 GETTABLEKS                       R1 R1 K0 ["contextOrder"]
@@ -1493,12 +1556,12 @@ PROTO_36:
        92 CALL                             R2 4 0
        93 RETURN                           R0 0
 
-PROTO_37:
+PROTO_38:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["contextOrder"]
         3 RETURN                           R1 1
 
-PROTO_38:
+PROTO_39:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["context"]
         3 JUMPIF                           R0 ; [+16]
@@ -1573,7 +1636,7 @@ PROTO_38:
        98 CALL                             R2 2 0
        99 RETURN                           R0 0
 
-PROTO_39:
+PROTO_40:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["Input Action Manager"]
         2 NEWCLOSURE                       R4 P0
@@ -1585,7 +1648,7 @@ PROTO_39:
         9 CALL                             R2 3 0
        10 RETURN                           R0 0
 
-PROTO_40:
+PROTO_41:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["action"]
         3 JUMPIF                           R0 ; [+16]
@@ -1681,7 +1744,7 @@ PROTO_40:
       130 CALL                             R3 2 0
       131 RETURN                           R0 0
 
-PROTO_41:
+PROTO_42:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["Input Action Manager"]
         2 NEWCLOSURE                       R4 P0
@@ -1693,7 +1756,7 @@ PROTO_41:
         9 CALL                             R2 3 0
        10 RETURN                           R0 0
 
-PROTO_42:
+PROTO_43:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["binding"]
         3 JUMPIF                           R0 ; [+16]
@@ -1838,7 +1901,7 @@ PROTO_42:
       201 CALL                             R4 2 0
       202 RETURN                           R0 0
 
-PROTO_43:
+PROTO_44:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["Input Action Manager"]
         2 NEWCLOSURE                       R4 P0
@@ -1851,7 +1914,7 @@ PROTO_43:
        10 CALL                             R2 3 0
        11 RETURN                           R0 0
 
-PROTO_44:
+PROTO_45:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["inputContextInstances"]
         3 GETUPVAL                         R2 1
@@ -1864,7 +1927,7 @@ PROTO_44:
        13 SETTABLEKS                       R2 R1 K3 ["Parent"]
        15 RETURN                           R0 0
 
-PROTO_45:
+PROTO_46:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["Input Action Manager"]
         2 NEWCLOSURE                       R4 P0
@@ -1873,7 +1936,7 @@ PROTO_45:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_46:
+PROTO_47:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["inputActionInstances"]
         3 GETUPVAL                         R2 1
@@ -1888,7 +1951,7 @@ PROTO_46:
        16 SETTABLEKS                       R2 R1 K2 ["Parent"]
        18 RETURN                           R0 0
 
-PROTO_47:
+PROTO_48:
         0 GETUPVAL                         R2 0
         1 LOADK                            R3 K0 ["Input Action Manager"]
         2 NEWCLOSURE                       R4 P0
@@ -1897,7 +1960,7 @@ PROTO_47:
         5 CALL                             R2 2 0
         6 RETURN                           R0 0
 
-PROTO_48:
+PROTO_49:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["connectionsByUuid"]
         3 LOADNIL                          R1
@@ -1925,35 +1988,10 @@ PROTO_48:
        32 CALL                             R0 1 0
        33 RETURN                           R0 0
 
-PROTO_49:
+PROTO_50:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 RETURN                           R0 0
-
-PROTO_50:
-        0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["CreateDefaultPlayerModule"]
-        3 LOADB                            R1 1
-        4 GETUPVAL                         R2 1
-        5 GETTABLEKS                       R2 R2 K1 ["PlayerScriptsUseInputActionSystem"]
-        7 GETIMPORT                        R3 K5 [Enum.RolloutState.Enabled]
-        9 JUMPIFEQ                         R2 R3 ; [+13]
-       11 GETUPVAL                         R1 2
-       12 CALL                             R1 0 1
-       13 JUMPIFNOT                        R1 ; [+9]
-       14 GETUPVAL                         R2 1
-       15 GETTABLEKS                       R2 R2 K1 ["PlayerScriptsUseInputActionSystem"]
-       17 GETIMPORT                        R3 K7 [Enum.RolloutState.Default]
-       19 JUMPIFEQ                         R2 R3 ; [+2]
-       21 LOADB                            R1 0 +1
-       22 LOADB                            R1 1
-       23 GETUPVAL                         R2 3
-       24 LOADK                            R4 K8 ["ShowDefaultPlayerScriptsChanged"]
-       25 LOADNIL                          R5
-       26 AND                              R6 R0 R1
-       27 NAMECALL                         R2 R2 K9 ["FireGuest"]
-       29 CALL                             R2 4 0
-       30 RETURN                           R0 0
 
 PROTO_51:
         0 GETUPVAL                         R0 0
@@ -1981,6 +2019,31 @@ PROTO_51:
        30 RETURN                           R0 0
 
 PROTO_52:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["CreateDefaultPlayerModule"]
+        3 LOADB                            R1 1
+        4 GETUPVAL                         R2 1
+        5 GETTABLEKS                       R2 R2 K1 ["PlayerScriptsUseInputActionSystem"]
+        7 GETIMPORT                        R3 K5 [Enum.RolloutState.Enabled]
+        9 JUMPIFEQ                         R2 R3 ; [+13]
+       11 GETUPVAL                         R1 2
+       12 CALL                             R1 0 1
+       13 JUMPIFNOT                        R1 ; [+9]
+       14 GETUPVAL                         R2 1
+       15 GETTABLEKS                       R2 R2 K1 ["PlayerScriptsUseInputActionSystem"]
+       17 GETIMPORT                        R3 K7 [Enum.RolloutState.Default]
+       19 JUMPIFEQ                         R2 R3 ; [+2]
+       21 LOADB                            R1 0 +1
+       22 LOADB                            R1 1
+       23 GETUPVAL                         R2 3
+       24 LOADK                            R4 K8 ["ShowDefaultPlayerScriptsChanged"]
+       25 LOADNIL                          R5
+       26 AND                              R6 R0 R1
+       27 NAMECALL                         R2 R2 K9 ["FireGuest"]
+       29 CALL                             R2 4 0
+       30 RETURN                           R0 0
+
+PROTO_53:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 GETUPVAL                         R0 1
@@ -2076,7 +2139,7 @@ PROTO_52:
       120 SETTABLEKS                       R1 R2 K16 ["PlayerScriptsUseInputActionSystemChanged"]
       122 RETURN                           R0 0
 
-PROTO_53:
+PROTO_54:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["connectionsByUuid"]
         3 LOADNIL                          R2
@@ -2137,7 +2200,7 @@ PROTO_53:
        81 CALL                             R1 0 0
        82 RETURN                           R0 0
 
-PROTO_54:
+PROTO_55:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["connectionsByUuid"]
         3 LOADNIL                          R1
@@ -2196,7 +2259,7 @@ PROTO_54:
        64 CALL                             R0 1 0
        65 RETURN                           R0 0
 
-PROTO_55:
+PROTO_56:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 0
         2 GETIMPORT                        R0 K2 [table.clear]
@@ -2228,7 +2291,7 @@ PROTO_55:
        41 SETTABLEKS                       R1 R0 K9 ["contextOrder"]
        43 RETURN                           R0 0
 
-PROTO_56:
+PROTO_57:
         0 DUPCLOSURE                       R2 K0 [PROTO_1]
         1 CAPTURE                          UPVAL U0
         2 DUPTABLE                         R3 K13 [{["button"] = , ["inputContexts"], ["inputActions"], ["inputBindings"], ["inputContextInstances"], ["inputActionInstances"], ["inputBindingInstances"], ["contextOrder"], ["connectionsByUuid"], ["initialized"] = False}]
@@ -2310,144 +2373,148 @@ PROTO_56:
        96 CAPTURE                          VAL R18
        97 CAPTURE                          VAL R0
        98 NEWCLOSURE                       R22 P18
-       99 CAPTURE                          VAL R3
-      100 NEWCLOSURE                       R23 P19
-      101 CAPTURE                          UPVAL U4
-      102 CAPTURE                          VAL R21
-      103 CAPTURE                          VAL R3
-      104 CAPTURE                          VAL R0
-      105 CAPTURE                          UPVAL U6
-      106 NEWCLOSURE                       R24 P20
-      107 CAPTURE                          UPVAL U4
-      108 CAPTURE                          UPVAL U6
-      109 CAPTURE                          VAL R3
-      110 CAPTURE                          VAL R18
-      111 CAPTURE                          VAL R0
-      112 CAPTURE                          VAL R23
-      113 CAPTURE                          VAL R15
-      114 NEWCLOSURE                       R25 P21
-      115 CAPTURE                          VAL R3
-      116 CAPTURE                          VAL R0
-      117 NEWCLOSURE                       R26 P22
-      118 CAPTURE                          UPVAL U4
-      119 CAPTURE                          VAL R3
-      120 CAPTURE                          VAL R24
-      121 CAPTURE                          VAL R0
-      122 CAPTURE                          VAL R25
-      123 NEWCLOSURE                       R27 P23
-      124 CAPTURE                          UPVAL U4
-      125 CAPTURE                          VAL R26
-      126 CAPTURE                          VAL R3
-      127 CAPTURE                          VAL R0
-      128 CAPTURE                          UPVAL U6
-      129 NEWCLOSURE                       R28 P24
-      130 CAPTURE                          UPVAL U4
+       99 CAPTURE                          UPVAL U7
+      100 CAPTURE                          VAL R3
+      101 NEWCLOSURE                       R23 P19
+      102 CAPTURE                          UPVAL U4
+      103 CAPTURE                          VAL R21
+      104 CAPTURE                          VAL R3
+      105 CAPTURE                          VAL R0
+      106 CAPTURE                          UPVAL U6
+      107 CAPTURE                          VAL R22
+      108 NEWCLOSURE                       R24 P20
+      109 CAPTURE                          UPVAL U4
+      110 CAPTURE                          UPVAL U6
+      111 CAPTURE                          VAL R3
+      112 CAPTURE                          VAL R18
+      113 CAPTURE                          VAL R0
+      114 CAPTURE                          VAL R23
+      115 CAPTURE                          VAL R15
+      116 NEWCLOSURE                       R25 P21
+      117 CAPTURE                          VAL R3
+      118 CAPTURE                          VAL R0
+      119 NEWCLOSURE                       R26 P22
+      120 CAPTURE                          UPVAL U4
+      121 CAPTURE                          VAL R3
+      122 CAPTURE                          VAL R24
+      123 CAPTURE                          VAL R0
+      124 CAPTURE                          VAL R25
+      125 CAPTURE                          VAL R22
+      126 NEWCLOSURE                       R27 P23
+      127 CAPTURE                          UPVAL U4
+      128 CAPTURE                          VAL R26
+      129 CAPTURE                          VAL R3
+      130 CAPTURE                          VAL R0
       131 CAPTURE                          UPVAL U6
-      132 CAPTURE                          UPVAL U7
-      133 CAPTURE                          VAL R3
-      134 CAPTURE                          VAL R24
-      135 CAPTURE                          VAL R0
-      136 CAPTURE                          VAL R27
-      137 NEWCLOSURE                       R29 P25
-      138 CAPTURE                          VAL R3
-      139 CAPTURE                          VAL R25
-      140 CAPTURE                          VAL R0
-      141 NEWCLOSURE                       R30 P26
+      132 NEWCLOSURE                       R28 P24
+      133 CAPTURE                          UPVAL U4
+      134 CAPTURE                          UPVAL U6
+      135 CAPTURE                          UPVAL U8
+      136 CAPTURE                          VAL R3
+      137 CAPTURE                          VAL R24
+      138 CAPTURE                          VAL R0
+      139 CAPTURE                          VAL R22
+      140 CAPTURE                          VAL R27
+      141 NEWCLOSURE                       R29 P25
       142 CAPTURE                          VAL R3
-      143 CAPTURE                          UPVAL U7
-      144 CAPTURE                          UPVAL U4
-      145 CAPTURE                          VAL R28
-      146 CAPTURE                          VAL R0
-      147 CAPTURE                          VAL R29
-      148 LOADK                            R33 K16 ["GetContexts"]
-      149 NEWCLOSURE                       R34 P27
-      150 CAPTURE                          VAL R3
-      151 NAMECALL                         R31 R0 K17 ["OnHostInvokeAsync"]
-      153 CALL                             R31 3 2
-      154 LOADK                            R35 K18 ["UpdateContext"]
-      155 NEWCLOSURE                       R36 P28
-      156 CAPTURE                          VAL R2
-      157 CAPTURE                          VAL R3
-      158 CAPTURE                          UPVAL U6
-      159 CAPTURE                          UPVAL U8
-      160 NAMECALL                         R33 R0 K19 ["OnHostEvent"]
-      162 CALL                             R33 3 2
-      163 LOADK                            R37 K20 ["UpdateAction"]
-      164 NEWCLOSURE                       R38 P29
-      165 CAPTURE                          VAL R2
-      166 CAPTURE                          VAL R3
-      167 CAPTURE                          UPVAL U6
-      168 CAPTURE                          UPVAL U8
-      169 NAMECALL                         R35 R0 K19 ["OnHostEvent"]
-      171 CALL                             R35 3 2
-      172 LOADK                            R39 K21 ["UpdateBinding"]
-      173 NEWCLOSURE                       R40 P30
-      174 CAPTURE                          VAL R2
-      175 CAPTURE                          VAL R3
-      176 CAPTURE                          UPVAL U6
-      177 CAPTURE                          UPVAL U9
-      178 CAPTURE                          UPVAL U4
-      179 NAMECALL                         R37 R0 K19 ["OnHostEvent"]
-      181 CALL                             R37 3 2
-      182 LOADK                            R41 K22 ["DuplicateContext"]
-      183 NEWCLOSURE                       R42 P31
-      184 CAPTURE                          VAL R2
-      185 CAPTURE                          VAL R3
-      186 NAMECALL                         R39 R0 K19 ["OnHostEvent"]
-      188 CALL                             R39 3 2
-      189 LOADK                            R43 K23 ["DuplicateAction"]
-      190 NEWCLOSURE                       R44 P32
-      191 CAPTURE                          VAL R2
-      192 CAPTURE                          VAL R3
-      193 NAMECALL                         R41 R0 K19 ["OnHostEvent"]
-      195 CALL                             R41 3 2
-      196 NEWCLOSURE                       R43 P33
-      197 CAPTURE                          VAL R3
-      198 NEWCLOSURE                       R44 P34
-      199 CAPTURE                          VAL R30
-      200 CAPTURE                          VAL R7
-      201 CAPTURE                          UPVAL U4
-      202 CAPTURE                          UPVAL U7
-      203 CAPTURE                          VAL R3
-      204 CAPTURE                          UPVAL U1
-      205 CAPTURE                          UPVAL U2
-      206 CAPTURE                          UPVAL U3
-      207 CAPTURE                          VAL R0
-      208 LOADK                            R47 K24 ["RequestAsync"]
-      209 NEWCLOSURE                       R48 P35
-      210 CAPTURE                          VAL R3
-      211 CAPTURE                          VAL R44
-      212 NAMECALL                         R45 R0 K19 ["OnHostEvent"]
-      214 CALL                             R45 3 2
-      215 NEWCLOSURE                       R47 P36
-      216 CAPTURE                          VAL R3
-      217 CAPTURE                          VAL R32
-      218 CAPTURE                          VAL R46
-      219 CAPTURE                          VAL R34
-      220 CAPTURE                          VAL R36
-      221 CAPTURE                          VAL R38
-      222 CAPTURE                          VAL R40
-      223 CAPTURE                          VAL R42
-      224 CAPTURE                          VAL R17
-      225 JUMPIF                           R1 ; [+6]
-      226 NAMECALL                         R48 R0 K25 ["IsHost"]
-      228 CALL                             R48 1 1
-      229 JUMPIFNOT                        R48 ; [+2]
-      230 MOVE                             R48 R44
-      231 CALL                             R48 0 0
-      232 NEWCLOSURE                       R48 P37
-      233 CAPTURE                          VAL R47
-      234 CAPTURE                          VAL R3
-      235 DUPTABLE                         R49 K29 [{"destroy", "Request", "GetContextsAsync", "UpdateContext", "UpdateAction", "UpdateBinding", "DuplicateContext", "DuplicateAction"}]
-      236 SETTABLEKS                       R48 R49 K26 ["destroy"]
-      238 SETTABLEKS                       R45 R49 K27 ["Request"]
-      240 SETTABLEKS                       R31 R49 K28 ["GetContextsAsync"]
-      242 SETTABLEKS                       R33 R49 K18 ["UpdateContext"]
-      244 SETTABLEKS                       R35 R49 K20 ["UpdateAction"]
-      246 SETTABLEKS                       R37 R49 K21 ["UpdateBinding"]
-      248 SETTABLEKS                       R39 R49 K22 ["DuplicateContext"]
-      250 SETTABLEKS                       R41 R49 K23 ["DuplicateAction"]
-      252 RETURN                           R49 1
+      143 CAPTURE                          VAL R25
+      144 CAPTURE                          VAL R0
+      145 NEWCLOSURE                       R30 P26
+      146 CAPTURE                          VAL R3
+      147 CAPTURE                          UPVAL U8
+      148 CAPTURE                          UPVAL U4
+      149 CAPTURE                          VAL R28
+      150 CAPTURE                          VAL R0
+      151 CAPTURE                          VAL R29
+      152 LOADK                            R33 K16 ["GetContexts"]
+      153 NEWCLOSURE                       R34 P27
+      154 CAPTURE                          VAL R3
+      155 NAMECALL                         R31 R0 K17 ["OnHostInvokeAsync"]
+      157 CALL                             R31 3 2
+      158 LOADK                            R35 K18 ["UpdateContext"]
+      159 NEWCLOSURE                       R36 P28
+      160 CAPTURE                          VAL R2
+      161 CAPTURE                          VAL R3
+      162 CAPTURE                          UPVAL U6
+      163 CAPTURE                          UPVAL U9
+      164 NAMECALL                         R33 R0 K19 ["OnHostEvent"]
+      166 CALL                             R33 3 2
+      167 LOADK                            R37 K20 ["UpdateAction"]
+      168 NEWCLOSURE                       R38 P29
+      169 CAPTURE                          VAL R2
+      170 CAPTURE                          VAL R3
+      171 CAPTURE                          UPVAL U6
+      172 CAPTURE                          UPVAL U9
+      173 NAMECALL                         R35 R0 K19 ["OnHostEvent"]
+      175 CALL                             R35 3 2
+      176 LOADK                            R39 K21 ["UpdateBinding"]
+      177 NEWCLOSURE                       R40 P30
+      178 CAPTURE                          VAL R2
+      179 CAPTURE                          VAL R3
+      180 CAPTURE                          UPVAL U6
+      181 CAPTURE                          UPVAL U10
+      182 CAPTURE                          UPVAL U4
+      183 NAMECALL                         R37 R0 K19 ["OnHostEvent"]
+      185 CALL                             R37 3 2
+      186 LOADK                            R41 K22 ["DuplicateContext"]
+      187 NEWCLOSURE                       R42 P31
+      188 CAPTURE                          VAL R2
+      189 CAPTURE                          VAL R3
+      190 NAMECALL                         R39 R0 K19 ["OnHostEvent"]
+      192 CALL                             R39 3 2
+      193 LOADK                            R43 K23 ["DuplicateAction"]
+      194 NEWCLOSURE                       R44 P32
+      195 CAPTURE                          VAL R2
+      196 CAPTURE                          VAL R3
+      197 NAMECALL                         R41 R0 K19 ["OnHostEvent"]
+      199 CALL                             R41 3 2
+      200 NEWCLOSURE                       R43 P33
+      201 CAPTURE                          VAL R3
+      202 NEWCLOSURE                       R44 P34
+      203 CAPTURE                          VAL R30
+      204 CAPTURE                          VAL R7
+      205 CAPTURE                          UPVAL U4
+      206 CAPTURE                          UPVAL U8
+      207 CAPTURE                          VAL R3
+      208 CAPTURE                          UPVAL U1
+      209 CAPTURE                          UPVAL U2
+      210 CAPTURE                          UPVAL U3
+      211 CAPTURE                          VAL R0
+      212 LOADK                            R47 K24 ["RequestAsync"]
+      213 NEWCLOSURE                       R48 P35
+      214 CAPTURE                          VAL R3
+      215 CAPTURE                          VAL R44
+      216 NAMECALL                         R45 R0 K19 ["OnHostEvent"]
+      218 CALL                             R45 3 2
+      219 NEWCLOSURE                       R47 P36
+      220 CAPTURE                          VAL R3
+      221 CAPTURE                          VAL R32
+      222 CAPTURE                          VAL R46
+      223 CAPTURE                          VAL R34
+      224 CAPTURE                          VAL R36
+      225 CAPTURE                          VAL R38
+      226 CAPTURE                          VAL R40
+      227 CAPTURE                          VAL R42
+      228 CAPTURE                          VAL R17
+      229 JUMPIF                           R1 ; [+6]
+      230 NAMECALL                         R48 R0 K25 ["IsHost"]
+      232 CALL                             R48 1 1
+      233 JUMPIFNOT                        R48 ; [+2]
+      234 MOVE                             R48 R44
+      235 CALL                             R48 0 0
+      236 NEWCLOSURE                       R48 P37
+      237 CAPTURE                          VAL R47
+      238 CAPTURE                          VAL R3
+      239 DUPTABLE                         R49 K29 [{"destroy", "Request", "GetContextsAsync", "UpdateContext", "UpdateAction", "UpdateBinding", "DuplicateContext", "DuplicateAction"}]
+      240 SETTABLEKS                       R48 R49 K26 ["destroy"]
+      242 SETTABLEKS                       R45 R49 K27 ["Request"]
+      244 SETTABLEKS                       R31 R49 K28 ["GetContextsAsync"]
+      246 SETTABLEKS                       R33 R49 K18 ["UpdateContext"]
+      248 SETTABLEKS                       R35 R49 K20 ["UpdateAction"]
+      250 SETTABLEKS                       R37 R49 K21 ["UpdateBinding"]
+      252 SETTABLEKS                       R39 R49 K22 ["DuplicateContext"]
+      254 SETTABLEKS                       R41 R49 K23 ["DuplicateAction"]
+      256 RETURN                           R49 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -2501,21 +2568,25 @@ MAIN:
        76 GETIMPORT                        R12 K15 [require]
        78 GETTABLEKS                       R13 R11 K23 ["getFFlagPlayerScriptsUseInputActionSystemDefault"]
        80 CALL                             R12 1 1
-       81 GETTABLEKS                       R13 R7 K18 ["Src"]
-       83 GETTABLEKS                       R13 R13 K20 ["Util"]
-       85 GETIMPORT                        R14 K15 [require]
-       87 GETTABLEKS                       R15 R13 K24 ["Cell"]
-       89 GETTABLEKS                       R15 R15 K25 ["isValidBinding"]
-       91 CALL                             R14 1 1
-       92 DUPCLOSURE                       R15 K26 [PROTO_56]
-       93 CAPTURE                          VAL R1
-       94 CAPTURE                          VAL R4
-       95 CAPTURE                          VAL R6
-       96 CAPTURE                          VAL R12
-       97 CAPTURE                          VAL R5
-       98 CAPTURE                          VAL R3
-       99 CAPTURE                          VAL R10
-      100 CAPTURE                          VAL R0
-      101 CAPTURE                          VAL R2
-      102 CAPTURE                          VAL R14
-      103 RETURN                           R15 1
+       81 GETIMPORT                        R13 K15 [require]
+       83 GETTABLEKS                       R14 R11 K24 ["getFFlagIAMActionsNaturalSort"]
+       85 CALL                             R13 1 1
+       86 GETTABLEKS                       R14 R7 K18 ["Src"]
+       88 GETTABLEKS                       R14 R14 K20 ["Util"]
+       90 GETIMPORT                        R15 K15 [require]
+       92 GETTABLEKS                       R16 R14 K25 ["Cell"]
+       94 GETTABLEKS                       R16 R16 K26 ["isValidBinding"]
+       96 CALL                             R15 1 1
+       97 DUPCLOSURE                       R16 K27 [PROTO_57]
+       98 CAPTURE                          VAL R1
+       99 CAPTURE                          VAL R4
+      100 CAPTURE                          VAL R6
+      101 CAPTURE                          VAL R12
+      102 CAPTURE                          VAL R5
+      103 CAPTURE                          VAL R3
+      104 CAPTURE                          VAL R10
+      105 CAPTURE                          VAL R13
+      106 CAPTURE                          VAL R0
+      107 CAPTURE                          VAL R2
+      108 CAPTURE                          VAL R15
+      109 RETURN                           R16 1

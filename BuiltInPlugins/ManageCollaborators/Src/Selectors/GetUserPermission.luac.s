@@ -1,42 +1,39 @@
 PROTO_0:
-        0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["fflagAddPlayTesterPermission"]
-        3 JUMPIFNOT                        R2 ; [+8]
-        4 GETTABLEKS                       R2 R0 K1 ["PendingPlayTesters"]
-        6 JUMPIFNOT                        R2 ; [+5]
-        7 GETUPVAL                         R2 1
-        8 MOVE                             R3 R0
-        9 MOVE                             R4 R1
-       10 CALL                             R2 2 2
-       11 RETURN                           R3 1
-       12 GETTABLEKS                       R2 R0 K2 ["Permissions"]
-       14 GETTABLEKS                       R2 R2 K3 ["NewPermissions"]
-       16 JUMPIF                           R2 ; [+4]
-       17 GETTABLEKS                       R2 R0 K2 ["Permissions"]
-       19 GETTABLEKS                       R2 R2 K4 ["CurrentPermissions"]
-       21 GETUPVAL                         R3 0
-       22 GETTABLEKS                       R3 R3 K5 ["fflagFixMCSearchWidgetErrors"]
-       24 JUMPIFNOT                        R3 ; [+14]
-       25 GETUPVAL                         R4 2
-       26 GETTABLEKS                       R4 R4 K6 ["UserSubjectKey"]
-       28 GETTABLE                         R3 R2 R4
-       29 MOVE                             R4 R3
-       30 JUMPIFNOT                        R4 ; [+1]
-       31 GETTABLE                         R4 R3 R1
-       32 MOVE                             R5 R4
-       33 JUMPIFNOT                        R5 ; [+4]
-       34 GETUPVAL                         R6 2
-       35 GETTABLEKS                       R6 R6 K7 ["ActionKey"]
-       37 GETTABLE                         R5 R4 R6
-       38 RETURN                           R5 1
-       39 GETUPVAL                         R5 2
-       40 GETTABLEKS                       R5 R5 K6 ["UserSubjectKey"]
-       42 GETTABLE                         R4 R2 R5
-       43 GETTABLE                         R3 R4 R1
-       44 GETUPVAL                         R5 2
-       45 GETTABLEKS                       R5 R5 K7 ["ActionKey"]
-       47 GETTABLE                         R4 R3 R5
-       48 RETURN                           R4 1
+        0 GETTABLEKS                       R2 R0 K0 ["PendingPlayTesters"]
+        2 JUMPIFNOT                        R2 ; [+5]
+        3 GETUPVAL                         R2 0
+        4 MOVE                             R3 R0
+        5 MOVE                             R4 R1
+        6 CALL                             R2 2 2
+        7 RETURN                           R3 1
+        8 GETTABLEKS                       R2 R0 K1 ["Permissions"]
+       10 GETTABLEKS                       R2 R2 K2 ["NewPermissions"]
+       12 JUMPIF                           R2 ; [+4]
+       13 GETTABLEKS                       R2 R0 K1 ["Permissions"]
+       15 GETTABLEKS                       R2 R2 K3 ["CurrentPermissions"]
+       17 GETUPVAL                         R3 1
+       18 GETTABLEKS                       R3 R3 K4 ["fflagFixMCSearchWidgetErrors"]
+       20 JUMPIFNOT                        R3 ; [+14]
+       21 GETUPVAL                         R4 2
+       22 GETTABLEKS                       R4 R4 K5 ["UserSubjectKey"]
+       24 GETTABLE                         R3 R2 R4
+       25 MOVE                             R4 R3
+       26 JUMPIFNOT                        R4 ; [+1]
+       27 GETTABLE                         R4 R3 R1
+       28 MOVE                             R5 R4
+       29 JUMPIFNOT                        R5 ; [+4]
+       30 GETUPVAL                         R6 2
+       31 GETTABLEKS                       R6 R6 K6 ["ActionKey"]
+       33 GETTABLE                         R5 R4 R6
+       34 RETURN                           R5 1
+       35 GETUPVAL                         R5 2
+       36 GETTABLEKS                       R5 R5 K5 ["UserSubjectKey"]
+       38 GETTABLE                         R4 R2 R5
+       39 GETTABLE                         R3 R4 R1
+       40 GETUPVAL                         R5 2
+       41 GETTABLEKS                       R5 R5 K6 ["ActionKey"]
+       43 GETTABLE                         R4 R3 R5
+       44 RETURN                           R4 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -53,17 +50,13 @@ MAIN:
        20 GETTABLEKS                       R3 R0 K8 ["Bin"]
        22 GETTABLEKS                       R3 R3 K9 ["defineLuaFlags"]
        24 CALL                             R2 1 1
-       25 GETTABLEKS                       R4 R2 K10 ["fflagAddPlayTesterPermission"]
-       27 JUMPIFNOT                        R4 ; [+10]
-       28 GETIMPORT                        R3 K4 [require]
-       30 GETTABLEKS                       R4 R0 K5 ["Src"]
-       32 GETTABLEKS                       R4 R4 K11 ["Selectors"]
-       34 GETTABLEKS                       R4 R4 K12 ["GetAudienceRole"]
-       36 CALL                             R3 1 1
-       37 JUMP                             ; [+1]
-       38 LOADNIL                          R3
-       39 DUPCLOSURE                       R4 K13 [PROTO_0]
-       40 CAPTURE                          VAL R2
-       41 CAPTURE                          VAL R3
-       42 CAPTURE                          VAL R1
-       43 RETURN                           R4 1
+       25 GETIMPORT                        R3 K4 [require]
+       27 GETTABLEKS                       R4 R0 K5 ["Src"]
+       29 GETTABLEKS                       R4 R4 K10 ["Selectors"]
+       31 GETTABLEKS                       R4 R4 K11 ["GetAudienceRole"]
+       33 CALL                             R3 1 1
+       34 DUPCLOSURE                       R4 K12 [PROTO_0]
+       35 CAPTURE                          VAL R3
+       36 CAPTURE                          VAL R2
+       37 CAPTURE                          VAL R1
+       38 RETURN                           R4 1

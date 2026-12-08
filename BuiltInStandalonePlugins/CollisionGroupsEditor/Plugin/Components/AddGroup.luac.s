@@ -234,82 +234,80 @@ PROTO_8:
        78 SETTABLEKS                       R10 R9 K27 ["OnFocusLost"]
        80 CALL                             R7 2 1
        81 MOVE                             R6 R7
-       82 JUMP                             ; [+40]
+       82 JUMP                             ; [+38]
        83 GETTABLEKS                       R7 R0 K4 ["state"]
        85 GETTABLEKS                       R7 R7 K5 ["editing"]
-       87 JUMPIFNOT                        R7 ; [+34]
+       87 JUMPIFNOT                        R7 ; [+32]
        88 GETUPVAL                         R7 1
        89 GETTABLEKS                       R7 R7 K19 ["createElement"]
        91 GETUPVAL                         R8 3
        92 DUPTABLE                         R9 K34 [{"Size", "TextXAlignment", "PlaceholderText", "ForwardRef", "OnTextChanged", "OnFocusLost"}]
-       93 GETIMPORT                        R10 K37 [UDim2.new]
+       93 GETIMPORT                        R10 K37 [UDim2.fromScale]
        95 LOADN                            R11 1
-       96 LOADN                            R12 0
-       97 LOADN                            R13 1
-       98 LOADN                            R14 0
-       99 CALL                             R10 4 1
-      100 SETTABLEKS                       R10 R9 K33 ["Size"]
-      102 GETIMPORT                        R10 K31 [Enum.TextXAlignment.Center]
-      104 SETTABLEKS                       R10 R9 K20 ["TextXAlignment"]
-      106 SETTABLEKS                       R5 R9 K21 ["PlaceholderText"]
-      108 GETTABLEKS                       R10 R0 K32 ["textBoxRef"]
-      110 SETTABLEKS                       R10 R9 K22 ["ForwardRef"]
-      112 NEWCLOSURE                       R10 P3
-      113 CAPTURE                          VAL R0
-      114 SETTABLEKS                       R10 R9 K25 ["OnTextChanged"]
-      116 NEWCLOSURE                       R10 P4
-      117 CAPTURE                          VAL R0
-      118 CAPTURE                          VAL R1
-      119 SETTABLEKS                       R10 R9 K27 ["OnFocusLost"]
-      121 CALL                             R7 2 1
-      122 MOVE                             R6 R7
-      123 GETIMPORT                        R7 K39 [UDim2.fromScale]
-      125 LOADN                            R8 1
-      126 LOADN                            R9 1
-      127 CALL                             R7 2 1
-      128 GETUPVAL                         R8 1
-      129 GETTABLEKS                       R8 R8 K19 ["createElement"]
-      131 GETUPVAL                         R9 4
-      132 DUPTABLE                         R10 K43 [{"Size", "LayoutOrder", "Layout", "HorizontalAlignment"}]
-      133 SETTABLEKS                       R7 R10 K33 ["Size"]
-      135 GETTABLEKS                       R11 R1 K40 ["LayoutOrder"]
-      137 SETTABLEKS                       R11 R10 K40 ["LayoutOrder"]
-      139 GETIMPORT                        R11 K46 [Enum.FillDirection.Horizontal]
-      141 SETTABLEKS                       R11 R10 K41 ["Layout"]
-      143 GETIMPORT                        R11 K47 [Enum.HorizontalAlignment.Center]
-      145 SETTABLEKS                       R11 R10 K42 ["HorizontalAlignment"]
-      147 DUPTABLE                         R11 K50 [{"AddButton", "TextInput"}]
-      148 GETTABLEKS                       R13 R0 K4 ["state"]
-      150 GETTABLEKS                       R13 R13 K5 ["editing"]
-      152 NOT                              R12 R13
-      153 JUMPIFNOT                        R12 ; [+30]
-      154 GETUPVAL                         R12 1
-      155 GETTABLEKS                       R12 R12 K19 ["createElement"]
-      157 GETUPVAL                         R13 5
-      158 DUPTABLE                         R14 K57 [{["Style"] = "Round", ["Text"], ["StyleModifier"], ["Size"], ["TextWrapped"] = True, ["OnClick"]}]
-      159 SETTABLEKS                       R4 R14 K53 ["Text"]
-      161 JUMPIFNOT                        R3 ; [+4]
-      162 GETUPVAL                         R15 6
-      163 GETTABLEKS                       R15 R15 K58 ["Disabled"]
-      165 JUMP                             ; [+1]
-      166 LOADNIL                          R15
-      167 SETTABLEKS                       R15 R14 K54 ["StyleModifier"]
-      169 GETIMPORT                        R15 K37 [UDim2.new]
-      171 LOADN                            R16 1
-      172 LOADN                            R17 0
-      173 LOADN                            R18 1
-      174 LOADN                            R19 -1
-      175 CALL                             R15 4 1
-      176 SETTABLEKS                       R15 R14 K33 ["Size"]
-      178 NEWCLOSURE                       R15 P5
-      179 CAPTURE                          VAL R0
-      180 CAPTURE                          VAL R1
-      181 SETTABLEKS                       R15 R14 K56 ["OnClick"]
-      183 CALL                             R12 2 1
-      184 SETTABLEKS                       R12 R11 K48 ["AddButton"]
-      186 SETTABLEKS                       R6 R11 K49 ["TextInput"]
-      188 CALL                             R8 3 -1
-      189 RETURN                           R8 -1
+       96 LOADN                            R12 1
+       97 CALL                             R10 2 1
+       98 SETTABLEKS                       R10 R9 K33 ["Size"]
+      100 GETIMPORT                        R10 K31 [Enum.TextXAlignment.Center]
+      102 SETTABLEKS                       R10 R9 K20 ["TextXAlignment"]
+      104 SETTABLEKS                       R5 R9 K21 ["PlaceholderText"]
+      106 GETTABLEKS                       R10 R0 K32 ["textBoxRef"]
+      108 SETTABLEKS                       R10 R9 K22 ["ForwardRef"]
+      110 NEWCLOSURE                       R10 P3
+      111 CAPTURE                          VAL R0
+      112 SETTABLEKS                       R10 R9 K25 ["OnTextChanged"]
+      114 NEWCLOSURE                       R10 P4
+      115 CAPTURE                          VAL R0
+      116 CAPTURE                          VAL R1
+      117 SETTABLEKS                       R10 R9 K27 ["OnFocusLost"]
+      119 CALL                             R7 2 1
+      120 MOVE                             R6 R7
+      121 GETIMPORT                        R7 K37 [UDim2.fromScale]
+      123 LOADN                            R8 1
+      124 LOADN                            R9 1
+      125 CALL                             R7 2 1
+      126 GETUPVAL                         R8 1
+      127 GETTABLEKS                       R8 R8 K19 ["createElement"]
+      129 GETUPVAL                         R9 4
+      130 DUPTABLE                         R10 K41 [{"Size", "LayoutOrder", "Layout", "HorizontalAlignment"}]
+      131 SETTABLEKS                       R7 R10 K33 ["Size"]
+      133 GETTABLEKS                       R11 R1 K38 ["LayoutOrder"]
+      135 SETTABLEKS                       R11 R10 K38 ["LayoutOrder"]
+      137 GETIMPORT                        R11 K44 [Enum.FillDirection.Horizontal]
+      139 SETTABLEKS                       R11 R10 K39 ["Layout"]
+      141 GETIMPORT                        R11 K45 [Enum.HorizontalAlignment.Center]
+      143 SETTABLEKS                       R11 R10 K40 ["HorizontalAlignment"]
+      145 DUPTABLE                         R11 K48 [{"AddButton", "TextInput"}]
+      146 GETTABLEKS                       R13 R0 K4 ["state"]
+      148 GETTABLEKS                       R13 R13 K5 ["editing"]
+      150 NOT                              R12 R13
+      151 JUMPIFNOT                        R12 ; [+30]
+      152 GETUPVAL                         R12 1
+      153 GETTABLEKS                       R12 R12 K19 ["createElement"]
+      155 GETUPVAL                         R13 5
+      156 DUPTABLE                         R14 K55 [{["Style"] = "Round", ["Text"], ["StyleModifier"], ["Size"], ["TextWrapped"] = True, ["OnClick"]}]
+      157 SETTABLEKS                       R4 R14 K51 ["Text"]
+      159 JUMPIFNOT                        R3 ; [+4]
+      160 GETUPVAL                         R15 6
+      161 GETTABLEKS                       R15 R15 K56 ["Disabled"]
+      163 JUMP                             ; [+1]
+      164 LOADNIL                          R15
+      165 SETTABLEKS                       R15 R14 K52 ["StyleModifier"]
+      167 GETIMPORT                        R15 K58 [UDim2.new]
+      169 LOADN                            R16 1
+      170 LOADN                            R17 0
+      171 LOADN                            R18 1
+      172 LOADN                            R19 -1
+      173 CALL                             R15 4 1
+      174 SETTABLEKS                       R15 R14 K33 ["Size"]
+      176 NEWCLOSURE                       R15 P5
+      177 CAPTURE                          VAL R0
+      178 CAPTURE                          VAL R1
+      179 SETTABLEKS                       R15 R14 K54 ["OnClick"]
+      181 CALL                             R12 2 1
+      182 SETTABLEKS                       R12 R11 K46 ["AddButton"]
+      184 SETTABLEKS                       R6 R11 K47 ["TextInput"]
+      186 CALL                             R8 3 -1
+      187 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

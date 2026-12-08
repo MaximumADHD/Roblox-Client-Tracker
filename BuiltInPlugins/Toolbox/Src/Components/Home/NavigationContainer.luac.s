@@ -455,22 +455,20 @@ PROTO_16:
        60 SETTABLEKS                       R7 R6 K13 ["SubcategoryDict"]
        62 GETTABLEKS                       R7 R0 K14 ["SortName"]
        64 SETTABLEKS                       R7 R6 K14 ["SortName"]
-       66 GETIMPORT                        R7 K22 [UDim2.new]
+       66 GETIMPORT                        R7 K22 [UDim2.fromScale]
        68 LOADN                            R8 1
-       69 LOADN                            R9 0
-       70 LOADN                            R10 1
-       71 LOADN                            R11 0
-       72 CALL                             R7 4 1
-       73 SETTABLEKS                       R7 R6 K15 ["Size"]
-       75 GETTABLEKS                       R7 R0 K16 ["TopKeywords"]
-       77 SETTABLEKS                       R7 R6 K16 ["TopKeywords"]
-       79 GETTABLEKS                       R7 R0 K17 ["MaxWidth"]
-       81 SETTABLEKS                       R7 R6 K17 ["MaxWidth"]
-       83 GETTABLEKS                       R7 R0 K23 ["logPageView"]
-       85 SETTABLEKS                       R7 R6 K18 ["LogPageView"]
-       87 CALL                             R4 2 -1
-       88 CALL                             R2 -1 -1
-       89 RETURN                           R2 -1
+       69 LOADN                            R9 1
+       70 CALL                             R7 2 1
+       71 SETTABLEKS                       R7 R6 K15 ["Size"]
+       73 GETTABLEKS                       R7 R0 K16 ["TopKeywords"]
+       75 SETTABLEKS                       R7 R6 K16 ["TopKeywords"]
+       77 GETTABLEKS                       R7 R0 K17 ["MaxWidth"]
+       79 SETTABLEKS                       R7 R6 K17 ["MaxWidth"]
+       81 GETTABLEKS                       R7 R0 K23 ["logPageView"]
+       83 SETTABLEKS                       R7 R6 K18 ["LogPageView"]
+       85 CALL                             R4 2 -1
+       86 CALL                             R2 -1 -1
+       87 RETURN                           R2 -1
 
 PROTO_17:
         0 GETUPVAL                         R0 0
@@ -570,17 +568,15 @@ PROTO_20:
        42 CAPTURE                          UPVAL U3
        43 SETTABLEKS                       R10 R9 K8 ["OnClickSeeAllAssets"]
        45 SETTABLEKS                       R3 R9 K2 ["SortName"]
-       47 GETIMPORT                        R10 K13 [UDim2.new]
+       47 GETIMPORT                        R10 K13 [UDim2.fromScale]
        49 LOADN                            R11 1
-       50 LOADN                            R12 0
-       51 LOADN                            R13 1
-       52 LOADN                            R14 0
-       53 CALL                             R10 4 1
-       54 SETTABLEKS                       R10 R9 K9 ["Size"]
-       56 SETTABLEKS                       R4 R9 K3 ["SubcategoryDict"]
-       58 CALL                             R7 2 -1
-       59 CALL                             R5 -1 -1
-       60 RETURN                           R5 -1
+       50 LOADN                            R12 1
+       51 CALL                             R10 2 1
+       52 SETTABLEKS                       R10 R9 K9 ["Size"]
+       54 SETTABLEKS                       R4 R9 K3 ["SubcategoryDict"]
+       56 CALL                             R7 2 -1
+       57 CALL                             R5 -1 -1
+       58 RETURN                           R5 -1
 
 PROTO_21:
         0 GETUPVAL                         R0 0
@@ -651,19 +647,17 @@ PROTO_23:
        42 CAPTURE                          UPVAL U2
        43 CAPTURE                          UPVAL U3
        44 SETTABLEKS                       R11 R10 K9 ["OnClickSeeAllAssets"]
-       46 GETIMPORT                        R11 K14 [UDim2.new]
+       46 GETIMPORT                        R11 K14 [UDim2.fromScale]
        48 LOADN                            R12 1
-       49 LOADN                            R13 0
-       50 LOADN                            R14 1
-       51 LOADN                            R15 0
-       52 CALL                             R11 4 1
-       53 SETTABLEKS                       R11 R10 K10 ["Size"]
-       55 SETTABLEKS                       R3 R10 K2 ["SortName"]
-       57 SETTABLEKS                       R4 R10 K3 ["SubcategoryDict"]
-       59 SETTABLEKS                       R5 R10 K4 ["SubcategoryPath"]
-       61 CALL                             R8 2 -1
-       62 CALL                             R6 -1 -1
-       63 RETURN                           R6 -1
+       49 LOADN                            R13 1
+       50 CALL                             R11 2 1
+       51 SETTABLEKS                       R11 R10 K10 ["Size"]
+       53 SETTABLEKS                       R3 R10 K2 ["SortName"]
+       55 SETTABLEKS                       R4 R10 K3 ["SubcategoryDict"]
+       57 SETTABLEKS                       R5 R10 K4 ["SubcategoryPath"]
+       59 CALL                             R8 2 -1
+       60 CALL                             R6 -1 -1
+       61 RETURN                           R6 -1
 
 PROTO_24:
         0 GETUPVAL                         R0 0
@@ -711,20 +705,18 @@ PROTO_25:
        47 SETTABLEKS                       R14 R13 K10 ["OnClickBack"]
        49 SETTABLEKS                       R4 R13 K3 ["SearchTerm"]
        51 SETTABLEKS                       R3 R13 K2 ["SectionName"]
-       53 GETIMPORT                        R14 K15 [UDim2.new]
+       53 GETIMPORT                        R14 K15 [UDim2.fromScale]
        55 LOADN                            R15 1
-       56 LOADN                            R16 0
-       57 LOADN                            R17 1
-       58 LOADN                            R18 0
-       59 CALL                             R14 4 1
-       60 SETTABLEKS                       R14 R13 K11 ["Size"]
-       62 SETTABLEKS                       R5 R13 K4 ["SortName"]
-       64 SETTABLEKS                       R6 R13 K5 ["SearchSource"]
-       66 SETTABLEKS                       R7 R13 K6 ["QueryParams"]
-       68 SETTABLEKS                       R8 R13 K7 ["SwimlaneName"]
-       70 CALL                             R11 2 -1
-       71 CALL                             R9 -1 -1
-       72 RETURN                           R9 -1
+       56 LOADN                            R16 1
+       57 CALL                             R14 2 1
+       58 SETTABLEKS                       R14 R13 K11 ["Size"]
+       60 SETTABLEKS                       R5 R13 K4 ["SortName"]
+       62 SETTABLEKS                       R6 R13 K5 ["SearchSource"]
+       64 SETTABLEKS                       R7 R13 K6 ["QueryParams"]
+       66 SETTABLEKS                       R8 R13 K7 ["SwimlaneName"]
+       68 CALL                             R11 2 -1
+       69 CALL                             R9 -1 -1
+       70 RETURN                           R9 -1
 
 PROTO_26:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

@@ -78,105 +78,97 @@ PROTO_3:
         7 GETTABLEKS                       R4 R4 K3 ["createElement"]
         9 LOADK                            R5 K4 ["Frame"]
        10 DUPTABLE                         R6 K11 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Active"] = True}]
-       11 GETIMPORT                        R7 K14 [UDim2.new]
-       13 LOADN                            R8 0
-       14 GETTABLEKS                       R9 R1 K15 ["width"]
-       16 LOADN                            R10 0
-       17 GETTABLEKS                       R11 R1 K16 ["height"]
-       19 CALL                             R7 4 1
-       20 SETTABLEKS                       R7 R6 K7 ["Size"]
-       22 GETTABLEKS                       R7 R1 K8 ["Position"]
-       24 SETTABLEKS                       R7 R6 K8 ["Position"]
-       26 DUPTABLE                         R7 K20 [{"Title", "Dropdown", "Description"}]
-       27 GETUPVAL                         R8 0
-       28 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       30 LOADK                            R9 K21 ["TextLabel"]
-       31 DUPTABLE                         R10 K29 [{["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["TextColor3"], ["TextSize"] = 16, ["Font"], ["Text"] = "Choose asset type", ["TextXAlignment"]}]
-       32 GETIMPORT                        R11 K14 [UDim2.new]
-       34 LOADN                            R12 0
-       35 LOADN                            R13 0
-       36 LOADN                            R14 0
-       37 LOADN                            R15 -28
-       38 CALL                             R11 4 1
-       39 SETTABLEKS                       R11 R10 K8 ["Position"]
-       41 GETIMPORT                        R11 K14 [UDim2.new]
-       43 LOADN                            R12 1
-       44 LOADN                            R13 0
-       45 LOADN                            R14 0
-       46 LOADN                            R15 24
-       47 CALL                             R11 4 1
-       48 SETTABLEKS                       R11 R10 K7 ["Size"]
-       50 GETTABLEKS                       R11 R3 K30 ["typeSelection"]
-       52 GETTABLEKS                       R11 R11 K31 ["selector"]
-       54 GETTABLEKS                       R11 R11 K32 ["title"]
-       56 SETTABLEKS                       R11 R10 K22 ["TextColor3"]
-       58 GETUPVAL                         R11 1
-       59 GETTABLEKS                       R11 R11 K33 ["FONT"]
-       61 SETTABLEKS                       R11 R10 K25 ["Font"]
-       63 GETIMPORT                        R11 K36 [Enum.TextXAlignment.Left]
-       65 SETTABLEKS                       R11 R10 K28 ["TextXAlignment"]
-       67 CALL                             R8 2 1
-       68 SETTABLEKS                       R8 R7 K17 ["Title"]
-       70 GETUPVAL                         R8 0
-       71 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       73 GETUPVAL                         R9 2
-       74 DUPTABLE                         R10 K46 [{["Position"], ["Size"], ["selectedDropDownIndex"], ["visibleDropDOwnCount"] = 5, ["items"], ["rowHeight"] = 24, ["fontSize"] = 20, ["onItemClicked"]}]
-       75 GETIMPORT                        R11 K14 [UDim2.new]
-       77 LOADK                            R12 K47 [0.5]
-       78 GETTABLEKS                       R15 R1 K15 ["width"]
-       80 MINUS                            R14 R15
-       81 DIVK                             R13 R14 K48 [2]
-       82 LOADN                            R14 0
-       83 LOADN                            R15 0
-       84 CALL                             R11 4 1
-       85 SETTABLEKS                       R11 R10 K8 ["Position"]
-       87 GETIMPORT                        R11 K14 [UDim2.new]
-       89 LOADN                            R12 1
-       90 LOADN                            R13 0
-       91 LOADN                            R14 1
-       92 LOADN                            R15 0
-       93 CALL                             R11 4 1
-       94 SETTABLEKS                       R11 R10 K7 ["Size"]
-       96 GETTABLEKS                       R11 R2 K49 ["dropDownIndex"]
-       98 SETTABLEKS                       R11 R10 K37 ["selectedDropDownIndex"]
-      100 GETTABLEKS                       R11 R0 K0 ["props"]
-      102 GETTABLEKS                       R11 R11 K40 ["items"]
-      104 SETTABLEKS                       R11 R10 K40 ["items"]
-      106 GETTABLEKS                       R11 R0 K45 ["onItemClicked"]
-      108 SETTABLEKS                       R11 R10 K45 ["onItemClicked"]
-      110 CALL                             R8 2 1
-      111 SETTABLEKS                       R8 R7 K18 ["Dropdown"]
-      113 GETUPVAL                         R8 0
-      114 GETTABLEKS                       R8 R8 K3 ["createElement"]
-      116 LOADK                            R9 K21 ["TextLabel"]
-      117 DUPTABLE                         R10 K52 [{["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["TextColor3"], ["TextSize"] = 12, ["Font"], ["Text"] = "Once published, this model can be shared in Marketplace", ["TextXAlignment"]}]
-      118 GETIMPORT                        R11 K14 [UDim2.new]
-      120 LOADN                            R12 0
-      121 LOADN                            R13 0
-      122 LOADN                            R14 1
-      123 LOADN                            R15 0
-      124 CALL                             R11 4 1
-      125 SETTABLEKS                       R11 R10 K8 ["Position"]
-      127 GETIMPORT                        R11 K14 [UDim2.new]
-      129 LOADN                            R12 1
-      130 LOADN                            R13 0
-      131 LOADN                            R14 0
-      132 LOADN                            R15 18
-      133 CALL                             R11 4 1
-      134 SETTABLEKS                       R11 R10 K7 ["Size"]
-      136 GETTABLEKS                       R11 R3 K30 ["typeSelection"]
-      138 GETTABLEKS                       R11 R11 K31 ["selector"]
-      140 GETTABLEKS                       R11 R11 K53 ["description"]
-      142 SETTABLEKS                       R11 R10 K22 ["TextColor3"]
-      144 GETUPVAL                         R11 1
-      145 GETTABLEKS                       R11 R11 K33 ["FONT"]
-      147 SETTABLEKS                       R11 R10 K25 ["Font"]
-      149 GETIMPORT                        R11 K36 [Enum.TextXAlignment.Left]
-      151 SETTABLEKS                       R11 R10 K28 ["TextXAlignment"]
-      153 CALL                             R8 2 1
-      154 SETTABLEKS                       R8 R7 K19 ["Description"]
-      156 CALL                             R4 3 -1
-      157 RETURN                           R4 -1
+       11 GETIMPORT                        R7 K14 [UDim2.fromOffset]
+       13 GETTABLEKS                       R8 R1 K15 ["width"]
+       15 GETTABLEKS                       R9 R1 K16 ["height"]
+       17 CALL                             R7 2 1
+       18 SETTABLEKS                       R7 R6 K7 ["Size"]
+       20 GETTABLEKS                       R7 R1 K8 ["Position"]
+       22 SETTABLEKS                       R7 R6 K8 ["Position"]
+       24 DUPTABLE                         R7 K20 [{"Title", "Dropdown", "Description"}]
+       25 GETUPVAL                         R8 0
+       26 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       28 LOADK                            R9 K21 ["TextLabel"]
+       29 DUPTABLE                         R10 K29 [{["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["TextColor3"], ["TextSize"] = 16, ["Font"], ["Text"] = "Choose asset type", ["TextXAlignment"]}]
+       30 GETIMPORT                        R11 K14 [UDim2.fromOffset]
+       32 LOADN                            R12 0
+       33 LOADN                            R13 -28
+       34 CALL                             R11 2 1
+       35 SETTABLEKS                       R11 R10 K8 ["Position"]
+       37 GETIMPORT                        R11 K31 [UDim2.new]
+       39 LOADN                            R12 1
+       40 LOADN                            R13 0
+       41 LOADN                            R14 0
+       42 LOADN                            R15 24
+       43 CALL                             R11 4 1
+       44 SETTABLEKS                       R11 R10 K7 ["Size"]
+       46 GETTABLEKS                       R11 R3 K32 ["typeSelection"]
+       48 GETTABLEKS                       R11 R11 K33 ["selector"]
+       50 GETTABLEKS                       R11 R11 K34 ["title"]
+       52 SETTABLEKS                       R11 R10 K22 ["TextColor3"]
+       54 GETUPVAL                         R11 1
+       55 GETTABLEKS                       R11 R11 K35 ["FONT"]
+       57 SETTABLEKS                       R11 R10 K25 ["Font"]
+       59 GETIMPORT                        R11 K38 [Enum.TextXAlignment.Left]
+       61 SETTABLEKS                       R11 R10 K28 ["TextXAlignment"]
+       63 CALL                             R8 2 1
+       64 SETTABLEKS                       R8 R7 K17 ["Title"]
+       66 GETUPVAL                         R8 0
+       67 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       69 GETUPVAL                         R9 2
+       70 DUPTABLE                         R10 K48 [{["Position"], ["Size"], ["selectedDropDownIndex"], ["visibleDropDOwnCount"] = 5, ["items"], ["rowHeight"] = 24, ["fontSize"] = 20, ["onItemClicked"]}]
+       71 GETIMPORT                        R11 K31 [UDim2.new]
+       73 LOADK                            R12 K49 [0.5]
+       74 GETTABLEKS                       R15 R1 K15 ["width"]
+       76 MINUS                            R14 R15
+       77 DIVK                             R13 R14 K50 [2]
+       78 LOADN                            R14 0
+       79 LOADN                            R15 0
+       80 CALL                             R11 4 1
+       81 SETTABLEKS                       R11 R10 K8 ["Position"]
+       83 GETIMPORT                        R11 K52 [UDim2.fromScale]
+       85 LOADN                            R12 1
+       86 LOADN                            R13 1
+       87 CALL                             R11 2 1
+       88 SETTABLEKS                       R11 R10 K7 ["Size"]
+       90 GETTABLEKS                       R11 R2 K53 ["dropDownIndex"]
+       92 SETTABLEKS                       R11 R10 K39 ["selectedDropDownIndex"]
+       94 GETTABLEKS                       R11 R0 K0 ["props"]
+       96 GETTABLEKS                       R11 R11 K42 ["items"]
+       98 SETTABLEKS                       R11 R10 K42 ["items"]
+      100 GETTABLEKS                       R11 R0 K47 ["onItemClicked"]
+      102 SETTABLEKS                       R11 R10 K47 ["onItemClicked"]
+      104 CALL                             R8 2 1
+      105 SETTABLEKS                       R8 R7 K18 ["Dropdown"]
+      107 GETUPVAL                         R8 0
+      108 GETTABLEKS                       R8 R8 K3 ["createElement"]
+      110 LOADK                            R9 K21 ["TextLabel"]
+      111 DUPTABLE                         R10 K56 [{["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["TextColor3"], ["TextSize"] = 12, ["Font"], ["Text"] = "Once published, this model can be shared in Marketplace", ["TextXAlignment"]}]
+      112 GETIMPORT                        R11 K52 [UDim2.fromScale]
+      114 LOADN                            R12 0
+      115 LOADN                            R13 1
+      116 CALL                             R11 2 1
+      117 SETTABLEKS                       R11 R10 K8 ["Position"]
+      119 GETIMPORT                        R11 K31 [UDim2.new]
+      121 LOADN                            R12 1
+      122 LOADN                            R13 0
+      123 LOADN                            R14 0
+      124 LOADN                            R15 18
+      125 CALL                             R11 4 1
+      126 SETTABLEKS                       R11 R10 K7 ["Size"]
+      128 GETTABLEKS                       R11 R3 K32 ["typeSelection"]
+      130 GETTABLEKS                       R11 R11 K33 ["selector"]
+      132 GETTABLEKS                       R11 R11 K57 ["description"]
+      134 SETTABLEKS                       R11 R10 K22 ["TextColor3"]
+      136 GETUPVAL                         R11 1
+      137 GETTABLEKS                       R11 R11 K35 ["FONT"]
+      139 SETTABLEKS                       R11 R10 K25 ["Font"]
+      141 GETIMPORT                        R11 K38 [Enum.TextXAlignment.Left]
+      143 SETTABLEKS                       R11 R10 K28 ["TextXAlignment"]
+      145 CALL                             R8 2 1
+      146 SETTABLEKS                       R8 R7 K19 ["Description"]
+      148 CALL                             R4 3 -1
+      149 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

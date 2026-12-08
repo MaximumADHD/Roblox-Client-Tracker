@@ -32,12 +32,17 @@ PROTO_0:
        35 GETTABLEKS                       R0 R0 K2 ["destroy"]
        37 CALL                             R0 0 0
        38 GETUPVAL                         R0 6
-       39 GETTABLEKS                       R0 R0 K2 ["destroy"]
-       41 CALL                             R0 0 0
-       42 GETUPVAL                         R0 7
-       43 GETTABLEKS                       R0 R0 K2 ["destroy"]
-       45 CALL                             R0 0 0
-       46 RETURN                           R0 0
+       39 JUMPIFNOT                        R0 ; [+4]
+       40 GETUPVAL                         R0 6
+       41 GETTABLEKS                       R0 R0 K2 ["destroy"]
+       43 CALL                             R0 0 0
+       44 GETUPVAL                         R0 7
+       45 GETTABLEKS                       R0 R0 K2 ["destroy"]
+       47 CALL                             R0 0 0
+       48 GETUPVAL                         R0 8
+       49 GETTABLEKS                       R0 R0 K2 ["destroy"]
+       51 CALL                             R0 0 0
+       52 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -126,138 +131,184 @@ MAIN:
       133 GETIMPORT                        R11 K7 [require]
       135 GETTABLEKS                       R12 R0 K11 ["Src"]
       137 GETTABLEKS                       R12 R12 K28 ["Host"]
-      139 GETTABLEKS                       R12 R12 K34 ["Services"]
-      141 GETTABLEKS                       R12 R12 K35 ["createMeshGenerationServices"]
-      143 CALL                             R11 1 1
-      144 GETIMPORT                        R12 K7 [require]
-      146 GETTABLEKS                       R13 R0 K11 ["Src"]
-      148 GETTABLEKS                       R13 R13 K28 ["Host"]
-      150 GETTABLEKS                       R13 R13 K34 ["Services"]
-      152 GETTABLEKS                       R13 R13 K36 ["createLayoutGenServices"]
-      154 CALL                             R12 1 1
-      155 GETIMPORT                        R13 K7 [require]
-      157 GETTABLEKS                       R14 R0 K8 ["Packages"]
-      159 GETTABLEKS                       R14 R14 K37 ["LoadingSkeleton3D"]
-      161 CALL                             R13 1 1
-      162 LOADB                            R16 0
-      163 NAMECALL                         R14 R4 K38 ["GenerateGUID"]
-      165 CALL                             R14 2 1
-      166 GETIMPORT                        R15 K7 [require]
-      168 GETTABLEKS                       R16 R0 K8 ["Packages"]
-      170 GETTABLEKS                       R16 R16 K39 ["React"]
-      172 CALL                             R15 1 1
-      173 GETIMPORT                        R16 K7 [require]
-      175 GETTABLEKS                       R17 R0 K8 ["Packages"]
-      177 GETTABLEKS                       R17 R17 K40 ["ReactRoblox"]
-      179 CALL                             R16 1 1
-      180 GETIMPORT                        R17 K7 [require]
-      182 GETTABLEKS                       R18 R0 K11 ["Src"]
-      184 GETTABLEKS                       R18 R18 K41 ["CoreGuiRoot"]
-      186 CALL                             R17 1 1
-      187 GETTABLEKS                       R18 R2 K42 ["getFFlagDebugLogAssistantUI"]
-      189 CALL                             R18 0 1
-      190 JUMPIFNOT                        R18 ; [+8]
-      191 GETIMPORT                        R18 K44 [print]
-      193 LOADK                            R19 K45 ["[Gen3d][asset.legacy] Edit DM entry running editSessionId=%*"]
-      194 MOVE                             R21 R14
-      195 NAMECALL                         R19 R19 K46 ["format"]
-      197 CALL                             R19 2 1
-      198 CALL                             R18 1 0
-      199 GETTABLEKS                       R18 R5 K47 ["create"]
-      201 DUPTABLE                         R19 K53 [{[1], ["isGuest"] = False, ["isHost"] = True, ["useSuspendOverride"] = True}]
-      202 GETIMPORT                        R20 K1 [plugin]
-      204 SETTABLEKS                       R20 R19 K0 ["plugin"]
-      206 CALL                             R18 1 1
-      207 MOVE                             R19 R7
-      208 GETIMPORT                        R20 K1 [plugin]
-      210 CALL                             R19 1 2
-      211 MOVE                             R21 R6
-      212 MOVE                             R22 R18
-      213 GETTABLEKS                       R23 R20 K54 ["registerInstance"]
-      215 MOVE                             R24 R14
-      216 CALL                             R21 3 1
-      217 GETTABLEKS                       R22 R13 K55 ["destroyAll"]
-      219 CALL                             R22 0 0
-      220 MOVE                             R22 R8
-      221 MOVE                             R23 R18
-      222 MOVE                             R24 R19
-      223 MOVE                             R25 R20
-      224 MOVE                             R26 R21
-      225 GETIMPORT                        R27 K1 [plugin]
-      227 CALL                             R22 5 1
-      228 GETTABLEKS                       R24 R2 K56 ["getFFlagGen3dSceneGenSurface"]
-      230 CALL                             R24 0 1
-      231 JUMPIFNOT                        R24 ; [+11]
-      232 MOVE                             R23 R9
-      233 MOVE                             R24 R18
-      234 GETIMPORT                        R25 K1 [plugin]
-      236 MOVE                             R26 R14
-      237 MOVE                             R27 R12
-      238 GETIMPORT                        R28 K1 [plugin]
-      240 CALL                             R27 1 -1
-      241 CALL                             R23 -1 1
-      242 JUMP                             ; [+1]
-      243 LOADNIL                          R23
-      244 GETTABLEKS                       R25 R2 K57 ["getFFlagGen3dMeshGen"]
-      246 CALL                             R25 0 1
-      247 JUMPIFNOT                        R25 ; [+6]
-      248 MOVE                             R24 R10
-      249 MOVE                             R25 R18
-      250 MOVE                             R26 R11
-      251 CALL                             R26 0 -1
-      252 CALL                             R24 -1 1
-      253 JUMP                             ; [+1]
-      254 LOADNIL                          R24
-      255 GETIMPORT                        R25 K60 [Instance.new]
-      257 LOADK                            R26 K61 ["Folder"]
-      258 CALL                             R25 1 1
-      259 LOADK                            R26 K4 ["Gen3d"]
-      260 SETTABLEKS                       R26 R25 K24 ["Name"]
-      262 GETIMPORT                        R26 K18 [game]
-      264 LOADK                            R28 K22 ["CoreGui"]
-      265 NAMECALL                         R26 R26 K20 ["GetService"]
-      267 CALL                             R26 2 1
-      268 SETTABLEKS                       R26 R25 K62 ["Parent"]
-      270 GETIMPORT                        R26 K60 [Instance.new]
-      272 LOADK                            R27 K63 ["ScreenGui"]
-      273 CALL                             R26 1 1
-      274 LOADK                            R27 K64 ["Gen3dGui"]
-      275 SETTABLEKS                       R27 R26 K24 ["Name"]
-      277 GETIMPORT                        R27 K68 [Enum.ZIndexBehavior.Sibling]
-      279 SETTABLEKS                       R27 R26 K66 ["ZIndexBehavior"]
-      281 LOADN                            R27 1000
-      282 SETTABLEKS                       R27 R26 K69 ["DisplayOrder"]
-      284 SETTABLEKS                       R25 R26 K62 ["Parent"]
-      286 GETTABLEKS                       R27 R16 K70 ["createRoot"]
-      288 MOVE                             R28 R26
-      289 CALL                             R27 1 1
-      290 GETTABLEKS                       R30 R15 K71 ["createElement"]
-      292 MOVE                             R31 R17
-      293 DUPTABLE                         R32 K74 [{"Plugin", "EditSessionId"}]
-      294 GETIMPORT                        R33 K1 [plugin]
-      296 SETTABLEKS                       R33 R32 K72 ["Plugin"]
-      298 SETTABLEKS                       R14 R32 K73 ["EditSessionId"]
-      300 CALL                             R30 2 -1
-      301 NAMECALL                         R28 R27 K75 ["render"]
-      303 CALL                             R28 -1 0
-      304 GETTABLEKS                       R28 R2 K42 ["getFFlagDebugLogAssistantUI"]
-      306 CALL                             R28 0 1
-      307 JUMPIFNOT                        R28 ; [+4]
-      308 GETIMPORT                        R28 K44 [print]
-      310 LOADK                            R29 K76 ["[Gen3d][asset.legacy] CoreGuiRoot mounted into CoreGui.Gen3d.Gen3dGui"]
-      311 CALL                             R28 1 0
-      312 GETIMPORT                        R28 K1 [plugin]
-      314 GETTABLEKS                       R28 R28 K77 ["Unloading"]
-      316 NEWCLOSURE                       R30 P0
-      317 CAPTURE                          REF R27
-      318 CAPTURE                          REF R25
-      319 CAPTURE                          VAL R22
-      320 CAPTURE                          VAL R23
-      321 CAPTURE                          VAL R24
-      322 CAPTURE                          VAL R20
-      323 CAPTURE                          VAL R21
-      324 CAPTURE                          VAL R5
-      325 NAMECALL                         R28 R28 K78 ["Connect"]
-      327 CALL                             R28 2 0
-      328 CLOSEUPVALS                      R25
-      329 RETURN                           R0 0
+      139 GETTABLEKS                       R12 R12 K34 ["createBoxSessionsHost"]
+      141 CALL                             R11 1 1
+      142 GETIMPORT                        R12 K7 [require]
+      144 GETTABLEKS                       R13 R0 K11 ["Src"]
+      146 GETTABLEKS                       R13 R13 K35 ["Util"]
+      148 GETTABLEKS                       R13 R13 K36 ["MeshGenViewModel"]
+      150 CALL                             R12 1 1
+      151 GETIMPORT                        R13 K7 [require]
+      153 GETTABLEKS                       R14 R0 K8 ["Packages"]
+      155 GETTABLEKS                       R14 R14 K37 ["Gen3dCore"]
+      157 CALL                             R13 1 1
+      158 GETIMPORT                        R14 K7 [require]
+      160 GETTABLEKS                       R15 R0 K11 ["Src"]
+      162 GETTABLEKS                       R15 R15 K28 ["Host"]
+      164 GETTABLEKS                       R15 R15 K38 ["Services"]
+      166 GETTABLEKS                       R15 R15 K39 ["createMeshGenerationServices"]
+      168 CALL                             R14 1 1
+      169 GETIMPORT                        R15 K7 [require]
+      171 GETTABLEKS                       R16 R0 K11 ["Src"]
+      173 GETTABLEKS                       R16 R16 K28 ["Host"]
+      175 GETTABLEKS                       R16 R16 K38 ["Services"]
+      177 GETTABLEKS                       R16 R16 K40 ["createLayoutGenServices"]
+      179 CALL                             R15 1 1
+      180 GETIMPORT                        R16 K7 [require]
+      182 GETTABLEKS                       R17 R0 K8 ["Packages"]
+      184 GETTABLEKS                       R17 R17 K41 ["LoadingSkeleton3D"]
+      186 CALL                             R16 1 1
+      187 LOADB                            R19 0
+      188 NAMECALL                         R17 R4 K42 ["GenerateGUID"]
+      190 CALL                             R17 2 1
+      191 GETIMPORT                        R18 K7 [require]
+      193 GETTABLEKS                       R19 R0 K8 ["Packages"]
+      195 GETTABLEKS                       R19 R19 K43 ["React"]
+      197 CALL                             R18 1 1
+      198 GETIMPORT                        R19 K7 [require]
+      200 GETTABLEKS                       R20 R0 K8 ["Packages"]
+      202 GETTABLEKS                       R20 R20 K44 ["ReactRoblox"]
+      204 CALL                             R19 1 1
+      205 GETIMPORT                        R20 K7 [require]
+      207 GETTABLEKS                       R21 R0 K11 ["Src"]
+      209 GETTABLEKS                       R21 R21 K45 ["CoreGuiRoot"]
+      211 CALL                             R20 1 1
+      212 GETTABLEKS                       R21 R2 K46 ["getFFlagDebugLogAssistantUI"]
+      214 CALL                             R21 0 1
+      215 JUMPIFNOT                        R21 ; [+8]
+      216 GETIMPORT                        R21 K48 [print]
+      218 LOADK                            R22 K49 ["[Gen3d][asset.legacy] Edit DM entry running editSessionId=%*"]
+      219 MOVE                             R24 R17
+      220 NAMECALL                         R22 R22 K50 ["format"]
+      222 CALL                             R22 2 1
+      223 CALL                             R21 1 0
+      224 GETTABLEKS                       R21 R5 K51 ["create"]
+      226 DUPTABLE                         R22 K57 [{[1], ["isGuest"] = False, ["isHost"] = True, ["useSuspendOverride"] = True}]
+      227 GETIMPORT                        R23 K1 [plugin]
+      229 SETTABLEKS                       R23 R22 K0 ["plugin"]
+      231 CALL                             R21 1 1
+      232 MOVE                             R22 R7
+      233 GETIMPORT                        R23 K1 [plugin]
+      235 CALL                             R22 1 2
+      236 MOVE                             R24 R6
+      237 MOVE                             R25 R21
+      238 GETTABLEKS                       R26 R23 K58 ["registerInstance"]
+      240 MOVE                             R27 R17
+      241 CALL                             R24 3 1
+      242 GETTABLEKS                       R25 R16 K59 ["destroyAll"]
+      244 CALL                             R25 0 0
+      245 MOVE                             R25 R8
+      246 MOVE                             R26 R21
+      247 MOVE                             R27 R22
+      248 MOVE                             R28 R23
+      249 MOVE                             R29 R24
+      250 GETIMPORT                        R30 K1 [plugin]
+      252 CALL                             R25 5 1
+      253 GETTABLEKS                       R27 R2 K60 ["getFFlagGen3dSceneGenSurface"]
+      255 CALL                             R27 0 1
+      256 JUMPIFNOT                        R27 ; [+11]
+      257 MOVE                             R26 R9
+      258 MOVE                             R27 R21
+      259 GETIMPORT                        R28 K1 [plugin]
+      261 MOVE                             R29 R17
+      262 MOVE                             R30 R15
+      263 GETIMPORT                        R31 K1 [plugin]
+      265 CALL                             R30 1 -1
+      266 CALL                             R26 -1 1
+      267 JUMP                             ; [+1]
+      268 LOADNIL                          R26
+      269 GETTABLEKS                       R28 R2 K61 ["getFFlagGen3dMeshGen"]
+      271 CALL                             R28 0 1
+      272 JUMPIFNOT                        R28 ; [+30]
+      273 MOVE                             R27 R11
+      274 DUPTABLE                         R28 K65 [{"channel", "plugin", "editSessionId", "spawn"}]
+      275 GETTABLEKS                       R29 R12 K66 ["BoxSessions"]
+      277 SETTABLEKS                       R29 R28 K62 ["channel"]
+      279 GETIMPORT                        R29 K1 [plugin]
+      281 SETTABLEKS                       R29 R28 K0 ["plugin"]
+      283 SETTABLEKS                       R17 R28 K63 ["editSessionId"]
+      285 DUPTABLE                         R29 K73 [{["name"] = "Gen3dMeshBox", ["size"], ["placement"] = "TerrainAndParts", ["tag"]}]
+      286 GETTABLEKS                       R30 R13 K74 ["MeshGenConstants"]
+      288 GETTABLEKS                       R30 R30 K75 ["VIEWPORT_BOUNDING_BOX_SIZE"]
+      290 SETTABLEKS                       R30 R29 K69 ["size"]
+      292 NEWTABLE                         R30 0 1
+      294 LOADK                            R31 K76 ["RBXGen3dMeshBox"]
+      295 SETLIST                          R30 R31 1 [1]
+      297 SETTABLEKS                       R30 R29 K72 ["tag"]
+      299 SETTABLEKS                       R29 R28 K64 ["spawn"]
+      301 CALL                             R27 1 1
+      302 JUMP                             ; [+1]
+      303 LOADNIL                          R27
+      304 GETTABLEKS                       R29 R2 K61 ["getFFlagGen3dMeshGen"]
+      306 CALL                             R29 0 1
+      307 JUMPIFNOT                        R29 ; [+7]
+      308 MOVE                             R28 R10
+      309 MOVE                             R29 R21
+      310 MOVE                             R30 R14
+      311 CALL                             R30 0 1
+      312 MOVE                             R31 R27
+      313 CALL                             R28 3 1
+      314 JUMP                             ; [+1]
+      315 LOADNIL                          R28
+      316 GETIMPORT                        R29 K79 [Instance.new]
+      318 LOADK                            R30 K80 ["Folder"]
+      319 CALL                             R29 1 1
+      320 LOADK                            R30 K4 ["Gen3d"]
+      321 SETTABLEKS                       R30 R29 K24 ["Name"]
+      323 GETIMPORT                        R30 K18 [game]
+      325 LOADK                            R32 K22 ["CoreGui"]
+      326 NAMECALL                         R30 R30 K20 ["GetService"]
+      328 CALL                             R30 2 1
+      329 SETTABLEKS                       R30 R29 K81 ["Parent"]
+      331 GETIMPORT                        R30 K79 [Instance.new]
+      333 LOADK                            R31 K82 ["ScreenGui"]
+      334 CALL                             R30 1 1
+      335 LOADK                            R31 K83 ["Gen3dGui"]
+      336 SETTABLEKS                       R31 R30 K24 ["Name"]
+      338 GETIMPORT                        R31 K87 [Enum.ZIndexBehavior.Sibling]
+      340 SETTABLEKS                       R31 R30 K85 ["ZIndexBehavior"]
+      342 LOADN                            R31 1000
+      343 SETTABLEKS                       R31 R30 K88 ["DisplayOrder"]
+      345 SETTABLEKS                       R29 R30 K81 ["Parent"]
+      347 GETTABLEKS                       R31 R19 K89 ["createRoot"]
+      349 MOVE                             R32 R30
+      350 CALL                             R31 1 1
+      351 GETTABLEKS                       R34 R18 K90 ["createElement"]
+      353 MOVE                             R35 R20
+      354 DUPTABLE                         R36 K94 [{"Plugin", "EditSessionId", "Boxes"}]
+      355 GETIMPORT                        R37 K1 [plugin]
+      357 SETTABLEKS                       R37 R36 K91 ["Plugin"]
+      359 SETTABLEKS                       R17 R36 K92 ["EditSessionId"]
+      361 GETTABLEKS                       R38 R2 K61 ["getFFlagGen3dMeshGen"]
+      363 CALL                             R38 0 1
+      364 JUMPIFNOT                        R38 ; [+4]
+      365 DUPTABLE                         R37 K96 [{"MeshGen"}]
+      366 SETTABLEKS                       R27 R37 K95 ["MeshGen"]
+      368 JUMP                             ; [+1]
+      369 LOADNIL                          R37
+      370 SETTABLEKS                       R37 R36 K93 ["Boxes"]
+      372 CALL                             R34 2 -1
+      373 NAMECALL                         R32 R31 K97 ["render"]
+      375 CALL                             R32 -1 0
+      376 GETTABLEKS                       R32 R2 K46 ["getFFlagDebugLogAssistantUI"]
+      378 CALL                             R32 0 1
+      379 JUMPIFNOT                        R32 ; [+4]
+      380 GETIMPORT                        R32 K48 [print]
+      382 LOADK                            R33 K98 ["[Gen3d][asset.legacy] CoreGuiRoot mounted into CoreGui.Gen3d.Gen3dGui"]
+      383 CALL                             R32 1 0
+      384 GETIMPORT                        R32 K1 [plugin]
+      386 GETTABLEKS                       R32 R32 K99 ["Unloading"]
+      388 NEWCLOSURE                       R34 P0
+      389 CAPTURE                          REF R31
+      390 CAPTURE                          REF R29
+      391 CAPTURE                          VAL R25
+      392 CAPTURE                          VAL R26
+      393 CAPTURE                          VAL R28
+      394 CAPTURE                          VAL R27
+      395 CAPTURE                          VAL R23
+      396 CAPTURE                          VAL R24
+      397 CAPTURE                          VAL R5
+      398 NAMECALL                         R32 R32 K100 ["Connect"]
+      400 CALL                             R32 2 0
+      401 CLOSEUPVALS                      R29
+      402 RETURN                           R0 0

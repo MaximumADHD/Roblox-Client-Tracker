@@ -610,109 +610,107 @@ PROTO_9:
       382 LOADN                            R39 0
       383 CALL                             R35 4 1
       384 SETTABLEKS                       R35 R34 K61 ["Position"]
-      386 JUMPIFNOT                        R23 ; [+8]
-      387 GETIMPORT                        R35 K72 [UDim2.new]
+      386 JUMPIFNOT                        R23 ; [+6]
+      387 GETIMPORT                        R35 K107 [UDim2.fromScale]
       389 LOADN                            R36 1
-      390 LOADN                            R37 0
-      391 LOADN                            R38 1
-      392 LOADN                            R39 0
-      393 CALL                             R35 4 1
-      394 JUMPIF                           R35 ; [+7]
-      395 GETIMPORT                        R35 K72 [UDim2.new]
-      397 LOADN                            R36 0
-      398 MOVE                             R37 R16
-      399 LOADN                            R38 1
-      400 LOADN                            R39 0
-      401 CALL                             R35 4 1
-      402 SETTABLEKS                       R35 R34 K62 ["Size"]
-      404 SETTABLEKS                       R7 R34 K100 ["selectedDropDownIndex"]
-      406 SETTABLEKS                       R6 R34 K101 ["items"]
-      408 JUMPIF                           R22 ; [+2]
-      409 LOADK                            R35 K10 ["category"]
-      410 JUMP                             ; [+1]
-      411 LOADNIL                          R35
-      412 SETTABLEKS                       R35 R34 K102 ["menuKey"]
-      414 SETTABLEKS                       R8 R34 K103 ["onItemClicked"]
-      416 CALL                             R32 2 1
-      417 SETTABLEKS                       R32 R31 K77 ["CategoryMenu"]
-      419 AND                              R32 R24 R27
-      420 SETTABLEKS                       R32 R31 K78 ["SearchBar"]
-      422 GETUPVAL                         R33 12
-      423 CALL                             R33 0 1
-      424 JUMPIFNOT                        R33 ; [+66]
-      425 JUMPIFNOT                        R14 ; [+65]
-      426 GETUPVAL                         R32 9
-      427 GETTABLEKS                       R32 R32 K59 ["createElement"]
-      429 GETUPVAL                         R33 13
-      430 DUPTABLE                         R34 K115 [{["BackgroundStyle"] = "None", ["Cursor"] = "PointingHand", ["IconColor"], ["IconSize"], ["LayoutOrder"] = 2, ["LeftIcon"], ["OnClick"], ["Padding"] = 2, ["Size"], ["TooltipText"]}]
-      431 GETTABLEKS                       R35 R21 K116 ["iconColor"]
-      433 SETTABLEKS                       R35 R34 K110 ["IconColor"]
-      435 GETUPVAL                         R35 8
-      436 GETTABLEKS                       R35 R35 K33 ["HEADER_OPTIONSBUTTON_WIDTH"]
-      438 SETTABLEKS                       R35 R34 K111 ["IconSize"]
-      440 GETTABLEKS                       R36 R1 K117 ["layoutMode"]
-      442 GETUPVAL                         R37 14
-      443 GETTABLEKS                       R37 R37 K118 ["ListView"]
-      445 JUMPIFNOTEQ                      R36 R37 ; [+5]
-      447 GETUPVAL                         R35 15
-      448 GETTABLEKS                       R35 R35 K119 ["GALLERY_ICON"]
-      450 JUMP                             ; [+3]
-      451 GETUPVAL                         R35 15
-      452 GETTABLEKS                       R35 R35 K120 ["LIST_ICON"]
-      454 SETTABLEKS                       R35 R34 K112 ["LeftIcon"]
-      456 GETTABLEKS                       R35 R0 K121 ["toggleLayoutMode"]
-      458 SETTABLEKS                       R35 R34 K113 ["OnClick"]
-      460 GETIMPORT                        R35 K123 [UDim2.fromOffset]
-      462 MOVE                             R36 R17
-      463 GETUPVAL                         R37 8
-      464 GETTABLEKS                       R37 R37 K124 ["HEADER_OPTIONSBUTTON_HEIGHT"]
-      466 CALL                             R35 2 1
-      467 SETTABLEKS                       R35 R34 K62 ["Size"]
-      469 GETTABLEKS                       R36 R1 K117 ["layoutMode"]
-      471 GETUPVAL                         R37 14
-      472 GETTABLEKS                       R37 R37 K118 ["ListView"]
-      474 JUMPIFNOTEQ                      R36 R37 ; [+7]
-      476 LOADK                            R37 K125 ["General"]
-      477 LOADK                            R38 K126 ["GridView"]
-      478 NAMECALL                         R35 R3 K127 ["getText"]
-      480 CALL                             R35 3 1
-      481 JUMP                             ; [+5]
-      482 LOADK                            R37 K125 ["General"]
-      483 LOADK                            R38 K118 ["ListView"]
-      484 NAMECALL                         R35 R3 K127 ["getText"]
-      486 CALL                             R35 3 1
-      487 SETTABLEKS                       R35 R34 K114 ["TooltipText"]
-      489 CALL                             R32 2 1
-      490 JUMP                             ; [+1]
-      491 LOADNIL                          R32
-      492 SETTABLEKS                       R32 R31 K79 ["ToggleListViewButton"]
-      494 MOVE                             R32 R20
-      495 JUMPIFNOT                        R32 ; [+30]
-      496 GETUPVAL                         R32 9
-      497 GETTABLEKS                       R32 R32 K59 ["createElement"]
-      499 GETUPVAL                         R33 11
-      500 DUPTABLE                         R34 K129 [{["Position"], ["Size"], ["LayoutOrder"] = 1, ["visibleDropDownCount"] = 8, ["selectedDropDownIndex"], ["items"], ["menuKey"] = "id", ["onItemClicked"]}]
-      501 GETIMPORT                        R35 K72 [UDim2.new]
-      503 LOADN                            R36 0
-      504 LOADN                            R37 0
-      505 LOADN                            R38 0
-      506 LOADN                            R39 0
-      507 CALL                             R35 4 1
-      508 SETTABLEKS                       R35 R34 K61 ["Position"]
-      510 GETIMPORT                        R35 K72 [UDim2.new]
-      512 LOADN                            R36 0
-      513 MOVE                             R37 R19
-      514 LOADN                            R38 1
-      515 LOADN                            R39 0
-      516 CALL                             R35 4 1
-      517 SETTABLEKS                       R35 R34 K62 ["Size"]
-      519 SETTABLEKS                       R12 R34 K100 ["selectedDropDownIndex"]
-      521 SETTABLEKS                       R11 R34 K101 ["items"]
-      523 SETTABLEKS                       R13 R34 K103 ["onItemClicked"]
-      525 CALL                             R32 2 1
-      526 SETTABLEKS                       R32 R31 K80 ["GroupMenu"]
-      528 CALL                             R28 3 -1
-      529 RETURN                           R28 -1
+      390 LOADN                            R37 1
+      391 CALL                             R35 2 1
+      392 JUMPIF                           R35 ; [+7]
+      393 GETIMPORT                        R35 K72 [UDim2.new]
+      395 LOADN                            R36 0
+      396 MOVE                             R37 R16
+      397 LOADN                            R38 1
+      398 LOADN                            R39 0
+      399 CALL                             R35 4 1
+      400 SETTABLEKS                       R35 R34 K62 ["Size"]
+      402 SETTABLEKS                       R7 R34 K100 ["selectedDropDownIndex"]
+      404 SETTABLEKS                       R6 R34 K101 ["items"]
+      406 JUMPIF                           R22 ; [+2]
+      407 LOADK                            R35 K10 ["category"]
+      408 JUMP                             ; [+1]
+      409 LOADNIL                          R35
+      410 SETTABLEKS                       R35 R34 K102 ["menuKey"]
+      412 SETTABLEKS                       R8 R34 K103 ["onItemClicked"]
+      414 CALL                             R32 2 1
+      415 SETTABLEKS                       R32 R31 K77 ["CategoryMenu"]
+      417 AND                              R32 R24 R27
+      418 SETTABLEKS                       R32 R31 K78 ["SearchBar"]
+      420 GETUPVAL                         R33 12
+      421 CALL                             R33 0 1
+      422 JUMPIFNOT                        R33 ; [+66]
+      423 JUMPIFNOT                        R14 ; [+65]
+      424 GETUPVAL                         R32 9
+      425 GETTABLEKS                       R32 R32 K59 ["createElement"]
+      427 GETUPVAL                         R33 13
+      428 DUPTABLE                         R34 K117 [{["BackgroundStyle"] = "None", ["Cursor"] = "PointingHand", ["IconColor"], ["IconSize"], ["LayoutOrder"] = 2, ["LeftIcon"], ["OnClick"], ["Padding"] = 2, ["Size"], ["TooltipText"]}]
+      429 GETTABLEKS                       R35 R21 K118 ["iconColor"]
+      431 SETTABLEKS                       R35 R34 K112 ["IconColor"]
+      433 GETUPVAL                         R35 8
+      434 GETTABLEKS                       R35 R35 K33 ["HEADER_OPTIONSBUTTON_WIDTH"]
+      436 SETTABLEKS                       R35 R34 K113 ["IconSize"]
+      438 GETTABLEKS                       R36 R1 K119 ["layoutMode"]
+      440 GETUPVAL                         R37 14
+      441 GETTABLEKS                       R37 R37 K120 ["ListView"]
+      443 JUMPIFNOTEQ                      R36 R37 ; [+5]
+      445 GETUPVAL                         R35 15
+      446 GETTABLEKS                       R35 R35 K121 ["GALLERY_ICON"]
+      448 JUMP                             ; [+3]
+      449 GETUPVAL                         R35 15
+      450 GETTABLEKS                       R35 R35 K122 ["LIST_ICON"]
+      452 SETTABLEKS                       R35 R34 K114 ["LeftIcon"]
+      454 GETTABLEKS                       R35 R0 K123 ["toggleLayoutMode"]
+      456 SETTABLEKS                       R35 R34 K115 ["OnClick"]
+      458 GETIMPORT                        R35 K125 [UDim2.fromOffset]
+      460 MOVE                             R36 R17
+      461 GETUPVAL                         R37 8
+      462 GETTABLEKS                       R37 R37 K126 ["HEADER_OPTIONSBUTTON_HEIGHT"]
+      464 CALL                             R35 2 1
+      465 SETTABLEKS                       R35 R34 K62 ["Size"]
+      467 GETTABLEKS                       R36 R1 K119 ["layoutMode"]
+      469 GETUPVAL                         R37 14
+      470 GETTABLEKS                       R37 R37 K120 ["ListView"]
+      472 JUMPIFNOTEQ                      R36 R37 ; [+7]
+      474 LOADK                            R37 K127 ["General"]
+      475 LOADK                            R38 K128 ["GridView"]
+      476 NAMECALL                         R35 R3 K129 ["getText"]
+      478 CALL                             R35 3 1
+      479 JUMP                             ; [+5]
+      480 LOADK                            R37 K127 ["General"]
+      481 LOADK                            R38 K120 ["ListView"]
+      482 NAMECALL                         R35 R3 K129 ["getText"]
+      484 CALL                             R35 3 1
+      485 SETTABLEKS                       R35 R34 K116 ["TooltipText"]
+      487 CALL                             R32 2 1
+      488 JUMP                             ; [+1]
+      489 LOADNIL                          R32
+      490 SETTABLEKS                       R32 R31 K79 ["ToggleListViewButton"]
+      492 MOVE                             R32 R20
+      493 JUMPIFNOT                        R32 ; [+30]
+      494 GETUPVAL                         R32 9
+      495 GETTABLEKS                       R32 R32 K59 ["createElement"]
+      497 GETUPVAL                         R33 11
+      498 DUPTABLE                         R34 K131 [{["Position"], ["Size"], ["LayoutOrder"] = 1, ["visibleDropDownCount"] = 8, ["selectedDropDownIndex"], ["items"], ["menuKey"] = "id", ["onItemClicked"]}]
+      499 GETIMPORT                        R35 K72 [UDim2.new]
+      501 LOADN                            R36 0
+      502 LOADN                            R37 0
+      503 LOADN                            R38 0
+      504 LOADN                            R39 0
+      505 CALL                             R35 4 1
+      506 SETTABLEKS                       R35 R34 K61 ["Position"]
+      508 GETIMPORT                        R35 K72 [UDim2.new]
+      510 LOADN                            R36 0
+      511 MOVE                             R37 R19
+      512 LOADN                            R38 1
+      513 LOADN                            R39 0
+      514 CALL                             R35 4 1
+      515 SETTABLEKS                       R35 R34 K62 ["Size"]
+      517 SETTABLEKS                       R12 R34 K100 ["selectedDropDownIndex"]
+      519 SETTABLEKS                       R11 R34 K101 ["items"]
+      521 SETTABLEKS                       R13 R34 K103 ["onItemClicked"]
+      523 CALL                             R32 2 1
+      524 SETTABLEKS                       R32 R31 K80 ["GroupMenu"]
+      526 CALL                             R28 3 -1
+      527 RETURN                           R28 -1
 
 PROTO_10:
         0 GETTABLEKS                       R1 R0 K0 ["mostRecentSearchRequestTime"]

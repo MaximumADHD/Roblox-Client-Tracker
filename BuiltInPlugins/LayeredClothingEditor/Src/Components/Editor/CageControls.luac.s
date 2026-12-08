@@ -261,135 +261,133 @@ PROTO_9:
        46 GETTABLEKS                       R18 R18 K19 ["createElement"]
        48 GETUPVAL                         R19 2
        49 DUPTABLE                         R20 K25 [{"Size", "AutomaticSize", "Layout", "LayoutOrder", "HorizontalAlignment", "Spacing", "Padding"}]
-       50 GETIMPORT                        R21 K27 [UDim2.new]
+       50 GETIMPORT                        R21 K28 [UDim2.fromOffset]
        52 LOADN                            R22 0
-       53 LOADN                            R23 0
-       54 LOADN                            R24 0
-       55 MOVE                             R25 R13
-       56 CALL                             R21 4 1
-       57 SETTABLEKS                       R21 R20 K20 ["Size"]
-       59 GETIMPORT                        R21 K30 [Enum.AutomaticSize.X]
-       61 SETTABLEKS                       R21 R20 K21 ["AutomaticSize"]
-       63 GETIMPORT                        R21 K33 [Enum.FillDirection.Horizontal]
-       65 SETTABLEKS                       R21 R20 K22 ["Layout"]
-       67 SETTABLEKS                       R3 R20 K2 ["LayoutOrder"]
-       69 GETIMPORT                        R21 K35 [Enum.HorizontalAlignment.Left]
-       71 SETTABLEKS                       R21 R20 K23 ["HorizontalAlignment"]
-       73 SETTABLEKS                       R11 R20 K24 ["Spacing"]
-       75 SETTABLEKS                       R11 R20 K10 ["Padding"]
-       77 DUPTABLE                         R21 K41 [{"CageEditingButton", "CageTypeToggle", "FalloffSlider", "AutoSkinButton", "OptionsDropdownButton"}]
-       78 JUMPIFNOT                        R14 ; [+4]
-       79 GETUPVAL                         R24 3
-       80 GETTABLEKS                       R24 R24 K42 ["Pressed"]
-       82 JUMP                             ; [+1]
-       83 LOADNIL                          R24
-       84 NAMECALL                         R25 R17 K43 ["getNextOrder"]
-       86 CALL                             R25 1 1
-       87 GETTABLEKS                       R26 R10 K44 ["CageModeIcon"]
-       89 GETTABLEKS                       R27 R0 K45 ["cageEditingButtonClicked"]
-       91 LOADK                            R30 K46 ["EditingMode"]
-       92 LOADK                            R31 K47 ["Text"]
-       93 NAMECALL                         R28 R4 K48 ["getText"]
-       95 CALL                             R28 3 -1
-       96 NAMECALL                         R22 R0 K49 ["renderButton"]
-       98 CALL                             R22 -1 1
-       99 SETTABLEKS                       R22 R21 K36 ["CageEditingButton"]
-      101 MOVE                             R22 R14
-      102 JUMPIFNOT                        R22 ; [+53]
-      103 GETUPVAL                         R22 1
-      104 GETTABLEKS                       R22 R22 K19 ["createElement"]
-      106 GETUPVAL                         R23 4
-      107 DUPTABLE                         R24 K57 [{"ButtonSize", "LayoutOrder", "LeftIcon", "RightIcon", "LeftTooltipText", "RightTooltipText", "OnLeftSideClick", "OnRightSideClick", "IsOn"}]
-      108 GETTABLEKS                       R25 R10 K11 ["ButtonSize"]
-      110 SETTABLEKS                       R25 R24 K11 ["ButtonSize"]
-      112 NAMECALL                         R25 R17 K43 ["getNextOrder"]
-      114 CALL                             R25 1 1
-      115 SETTABLEKS                       R25 R24 K2 ["LayoutOrder"]
-      117 GETTABLEKS                       R25 R10 K58 ["OuterCageIcon"]
-      119 SETTABLEKS                       R25 R24 K50 ["LeftIcon"]
-      121 GETTABLEKS                       R25 R10 K59 ["InnerCageIcon"]
-      123 SETTABLEKS                       R25 R24 K51 ["RightIcon"]
-      125 LOADK                            R27 K46 ["EditingMode"]
-      126 LOADK                            R28 K60 ["OuterCage"]
-      127 NAMECALL                         R25 R4 K48 ["getText"]
-      129 CALL                             R25 3 1
-      130 SETTABLEKS                       R25 R24 K52 ["LeftTooltipText"]
-      132 LOADK                            R27 K46 ["EditingMode"]
-      133 LOADK                            R28 K61 ["InnerCage"]
-      134 NAMECALL                         R25 R4 K48 ["getText"]
-      136 CALL                             R25 3 1
-      137 SETTABLEKS                       R25 R24 K53 ["RightTooltipText"]
-      139 GETTABLEKS                       R25 R0 K62 ["outerCageButtonClicked"]
-      141 SETTABLEKS                       R25 R24 K54 ["OnLeftSideClick"]
-      143 GETTABLEKS                       R25 R0 K63 ["innerCageButtonClicked"]
-      145 SETTABLEKS                       R25 R24 K55 ["OnRightSideClick"]
-      147 GETIMPORT                        R26 K66 [Enum.CageType.Inner]
-      149 JUMPIFEQ                         R5 R26 ; [+2]
-      151 LOADB                            R25 0 +1
-      152 LOADB                            R25 1
-      153 SETTABLEKS                       R25 R24 K56 ["IsOn"]
-      155 CALL                             R22 2 1
-      156 SETTABLEKS                       R22 R21 K37 ["CageTypeToggle"]
-      158 MOVE                             R22 R14
-      159 JUMPIFNOT                        R22 ; [+13]
-      160 GETUPVAL                         R22 1
-      161 GETTABLEKS                       R22 R22 K19 ["createElement"]
-      163 GETUPVAL                         R23 5
-      164 DUPTABLE                         R24 K67 [{"LayoutOrder", "ShowMinimal"}]
-      165 NAMECALL                         R25 R17 K43 ["getNextOrder"]
-      167 CALL                             R25 1 1
-      168 SETTABLEKS                       R25 R24 K2 ["LayoutOrder"]
-      170 SETTABLEKS                       R6 R24 K5 ["ShowMinimal"]
-      172 CALL                             R22 2 1
-      173 SETTABLEKS                       R22 R21 K38 ["FalloffSlider"]
-      175 JUMPIFNOT                        R15 ; [+4]
-      176 GETUPVAL                         R24 3
-      177 GETTABLEKS                       R24 R24 K42 ["Pressed"]
-      179 JUMP                             ; [+1]
-      180 LOADNIL                          R24
-      181 NAMECALL                         R25 R17 K43 ["getNextOrder"]
-      183 CALL                             R25 1 1
-      184 GETTABLEKS                       R26 R10 K68 ["AutoWeightIcon"]
-      186 GETTABLEKS                       R27 R0 K69 ["autoSkinButtonClicked"]
-      188 GETUPVAL                         R29 6
-      189 CALL                             R29 0 1
-      190 JUMPIFNOT                        R29 ; [+6]
-      191 LOADK                            R30 K46 ["EditingMode"]
-      192 MOVE                             R31 R16
-      193 NAMECALL                         R28 R4 K48 ["getText"]
-      195 CALL                             R28 3 1
-      196 JUMP                             ; [+12]
-      197 JUMPIFNOT                        R15 ; [+6]
-      198 LOADK                            R30 K46 ["EditingMode"]
-      199 LOADK                            R31 K14 ["AutoWeightOverride"]
-      200 NAMECALL                         R28 R4 K48 ["getText"]
-      202 CALL                             R28 3 1
-      203 JUMP                             ; [+5]
-      204 LOADK                            R30 K46 ["EditingMode"]
-      205 LOADK                            R31 K17 ["AutoWeightPreserve"]
-      206 NAMECALL                         R28 R4 K48 ["getText"]
-      208 CALL                             R28 3 1
-      209 NAMECALL                         R22 R0 K49 ["renderButton"]
-      211 CALL                             R22 6 1
-      212 SETTABLEKS                       R22 R21 K39 ["AutoSkinButton"]
-      214 MOVE                             R22 R9
-      215 JUMPIFNOT                        R22 ; [+21]
-      216 GETUPVAL                         R22 1
-      217 GETTABLEKS                       R22 R22 K19 ["createElement"]
-      219 GETUPVAL                         R23 7
-      220 DUPTABLE                         R24 K73 [{"ButtonSize", "Icon", "Items", "OnItemActivated", "LayoutOrder"}]
-      221 SETTABLEKS                       R12 R24 K11 ["ButtonSize"]
-      223 GETTABLEKS                       R25 R10 K74 ["OptionsIcon"]
-      225 SETTABLEKS                       R25 R24 K70 ["Icon"]
-      227 SETTABLEKS                       R7 R24 K71 ["Items"]
-      229 SETTABLEKS                       R8 R24 K72 ["OnItemActivated"]
-      231 NAMECALL                         R25 R17 K43 ["getNextOrder"]
-      233 CALL                             R25 1 1
-      234 SETTABLEKS                       R25 R24 K2 ["LayoutOrder"]
-      236 CALL                             R22 2 1
-      237 SETTABLEKS                       R22 R21 K40 ["OptionsDropdownButton"]
-      239 CALL                             R18 3 -1
-      240 RETURN                           R18 -1
+       53 MOVE                             R23 R13
+       54 CALL                             R21 2 1
+       55 SETTABLEKS                       R21 R20 K20 ["Size"]
+       57 GETIMPORT                        R21 K31 [Enum.AutomaticSize.X]
+       59 SETTABLEKS                       R21 R20 K21 ["AutomaticSize"]
+       61 GETIMPORT                        R21 K34 [Enum.FillDirection.Horizontal]
+       63 SETTABLEKS                       R21 R20 K22 ["Layout"]
+       65 SETTABLEKS                       R3 R20 K2 ["LayoutOrder"]
+       67 GETIMPORT                        R21 K36 [Enum.HorizontalAlignment.Left]
+       69 SETTABLEKS                       R21 R20 K23 ["HorizontalAlignment"]
+       71 SETTABLEKS                       R11 R20 K24 ["Spacing"]
+       73 SETTABLEKS                       R11 R20 K10 ["Padding"]
+       75 DUPTABLE                         R21 K42 [{"CageEditingButton", "CageTypeToggle", "FalloffSlider", "AutoSkinButton", "OptionsDropdownButton"}]
+       76 JUMPIFNOT                        R14 ; [+4]
+       77 GETUPVAL                         R24 3
+       78 GETTABLEKS                       R24 R24 K43 ["Pressed"]
+       80 JUMP                             ; [+1]
+       81 LOADNIL                          R24
+       82 NAMECALL                         R25 R17 K44 ["getNextOrder"]
+       84 CALL                             R25 1 1
+       85 GETTABLEKS                       R26 R10 K45 ["CageModeIcon"]
+       87 GETTABLEKS                       R27 R0 K46 ["cageEditingButtonClicked"]
+       89 LOADK                            R30 K47 ["EditingMode"]
+       90 LOADK                            R31 K48 ["Text"]
+       91 NAMECALL                         R28 R4 K49 ["getText"]
+       93 CALL                             R28 3 -1
+       94 NAMECALL                         R22 R0 K50 ["renderButton"]
+       96 CALL                             R22 -1 1
+       97 SETTABLEKS                       R22 R21 K37 ["CageEditingButton"]
+       99 MOVE                             R22 R14
+      100 JUMPIFNOT                        R22 ; [+53]
+      101 GETUPVAL                         R22 1
+      102 GETTABLEKS                       R22 R22 K19 ["createElement"]
+      104 GETUPVAL                         R23 4
+      105 DUPTABLE                         R24 K58 [{"ButtonSize", "LayoutOrder", "LeftIcon", "RightIcon", "LeftTooltipText", "RightTooltipText", "OnLeftSideClick", "OnRightSideClick", "IsOn"}]
+      106 GETTABLEKS                       R25 R10 K11 ["ButtonSize"]
+      108 SETTABLEKS                       R25 R24 K11 ["ButtonSize"]
+      110 NAMECALL                         R25 R17 K44 ["getNextOrder"]
+      112 CALL                             R25 1 1
+      113 SETTABLEKS                       R25 R24 K2 ["LayoutOrder"]
+      115 GETTABLEKS                       R25 R10 K59 ["OuterCageIcon"]
+      117 SETTABLEKS                       R25 R24 K51 ["LeftIcon"]
+      119 GETTABLEKS                       R25 R10 K60 ["InnerCageIcon"]
+      121 SETTABLEKS                       R25 R24 K52 ["RightIcon"]
+      123 LOADK                            R27 K47 ["EditingMode"]
+      124 LOADK                            R28 K61 ["OuterCage"]
+      125 NAMECALL                         R25 R4 K49 ["getText"]
+      127 CALL                             R25 3 1
+      128 SETTABLEKS                       R25 R24 K53 ["LeftTooltipText"]
+      130 LOADK                            R27 K47 ["EditingMode"]
+      131 LOADK                            R28 K62 ["InnerCage"]
+      132 NAMECALL                         R25 R4 K49 ["getText"]
+      134 CALL                             R25 3 1
+      135 SETTABLEKS                       R25 R24 K54 ["RightTooltipText"]
+      137 GETTABLEKS                       R25 R0 K63 ["outerCageButtonClicked"]
+      139 SETTABLEKS                       R25 R24 K55 ["OnLeftSideClick"]
+      141 GETTABLEKS                       R25 R0 K64 ["innerCageButtonClicked"]
+      143 SETTABLEKS                       R25 R24 K56 ["OnRightSideClick"]
+      145 GETIMPORT                        R26 K67 [Enum.CageType.Inner]
+      147 JUMPIFEQ                         R5 R26 ; [+2]
+      149 LOADB                            R25 0 +1
+      150 LOADB                            R25 1
+      151 SETTABLEKS                       R25 R24 K57 ["IsOn"]
+      153 CALL                             R22 2 1
+      154 SETTABLEKS                       R22 R21 K38 ["CageTypeToggle"]
+      156 MOVE                             R22 R14
+      157 JUMPIFNOT                        R22 ; [+13]
+      158 GETUPVAL                         R22 1
+      159 GETTABLEKS                       R22 R22 K19 ["createElement"]
+      161 GETUPVAL                         R23 5
+      162 DUPTABLE                         R24 K68 [{"LayoutOrder", "ShowMinimal"}]
+      163 NAMECALL                         R25 R17 K44 ["getNextOrder"]
+      165 CALL                             R25 1 1
+      166 SETTABLEKS                       R25 R24 K2 ["LayoutOrder"]
+      168 SETTABLEKS                       R6 R24 K5 ["ShowMinimal"]
+      170 CALL                             R22 2 1
+      171 SETTABLEKS                       R22 R21 K39 ["FalloffSlider"]
+      173 JUMPIFNOT                        R15 ; [+4]
+      174 GETUPVAL                         R24 3
+      175 GETTABLEKS                       R24 R24 K43 ["Pressed"]
+      177 JUMP                             ; [+1]
+      178 LOADNIL                          R24
+      179 NAMECALL                         R25 R17 K44 ["getNextOrder"]
+      181 CALL                             R25 1 1
+      182 GETTABLEKS                       R26 R10 K69 ["AutoWeightIcon"]
+      184 GETTABLEKS                       R27 R0 K70 ["autoSkinButtonClicked"]
+      186 GETUPVAL                         R29 6
+      187 CALL                             R29 0 1
+      188 JUMPIFNOT                        R29 ; [+6]
+      189 LOADK                            R30 K47 ["EditingMode"]
+      190 MOVE                             R31 R16
+      191 NAMECALL                         R28 R4 K49 ["getText"]
+      193 CALL                             R28 3 1
+      194 JUMP                             ; [+12]
+      195 JUMPIFNOT                        R15 ; [+6]
+      196 LOADK                            R30 K47 ["EditingMode"]
+      197 LOADK                            R31 K14 ["AutoWeightOverride"]
+      198 NAMECALL                         R28 R4 K49 ["getText"]
+      200 CALL                             R28 3 1
+      201 JUMP                             ; [+5]
+      202 LOADK                            R30 K47 ["EditingMode"]
+      203 LOADK                            R31 K17 ["AutoWeightPreserve"]
+      204 NAMECALL                         R28 R4 K49 ["getText"]
+      206 CALL                             R28 3 1
+      207 NAMECALL                         R22 R0 K50 ["renderButton"]
+      209 CALL                             R22 6 1
+      210 SETTABLEKS                       R22 R21 K40 ["AutoSkinButton"]
+      212 MOVE                             R22 R9
+      213 JUMPIFNOT                        R22 ; [+21]
+      214 GETUPVAL                         R22 1
+      215 GETTABLEKS                       R22 R22 K19 ["createElement"]
+      217 GETUPVAL                         R23 7
+      218 DUPTABLE                         R24 K74 [{"ButtonSize", "Icon", "Items", "OnItemActivated", "LayoutOrder"}]
+      219 SETTABLEKS                       R12 R24 K11 ["ButtonSize"]
+      221 GETTABLEKS                       R25 R10 K75 ["OptionsIcon"]
+      223 SETTABLEKS                       R25 R24 K71 ["Icon"]
+      225 SETTABLEKS                       R7 R24 K72 ["Items"]
+      227 SETTABLEKS                       R8 R24 K73 ["OnItemActivated"]
+      229 NAMECALL                         R25 R17 K44 ["getNextOrder"]
+      231 CALL                             R25 1 1
+      232 SETTABLEKS                       R25 R24 K2 ["LayoutOrder"]
+      234 CALL                             R22 2 1
+      235 SETTABLEKS                       R22 R21 K41 ["OptionsDropdownButton"]
+      237 CALL                             R18 3 -1
+      238 RETURN                           R18 -1
 
 PROTO_10:
         0 GETUPVAL                         R1 0

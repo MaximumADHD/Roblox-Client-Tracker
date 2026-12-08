@@ -50,68 +50,62 @@ PROTO_0:
        74 GETUPVAL                         R11 4
        75 DUPTABLE                         R12 K40 [{["Enabled"] = False, ["ShouldFocus"] = False, ["Text"], ["Size"], ["LayoutOrder"], ["Style"] = "FilledRoundedBorder"}]
        76 SETTABLEKS                       R2 R12 K28 ["Text"]
-       78 GETIMPORT                        R13 K15 [UDim2.new]
-       80 LOADK                            R14 K41 [0.5]
-       81 LOADN                            R15 0
-       82 LOADN                            R16 1
-       83 LOADN                            R17 0
-       84 CALL                             R13 4 1
-       85 SETTABLEKS                       R13 R12 K8 ["Size"]
-       87 ADDK                             R13 R0 K42 [2]
-       88 SETTABLEKS                       R13 R12 K9 ["LayoutOrder"]
-       90 CALL                             R10 2 1
-       91 SETTABLEKS                       R10 R9 K24 ["SelectedPartBox"]
-       93 CALL                             R6 3 1
-       94 GETTABLEKS                       R7 R1 K43 ["RejectionReasonText"]
-       96 GETUPVAL                         R8 5
-       97 CALL                             R8 0 1
-       98 JUMPIFNOT                        R8 ; [+1]
-       99 JUMPIF                           R7 ; [+1]
-      100 RETURN                           R6 1
-      101 GETUPVAL                         R8 1
-      102 GETTABLEKS                       R8 R8 K7 ["createElement"]
-      104 GETUPVAL                         R9 2
-      105 DUPTABLE                         R10 K46 [{"AutomaticSize", "Size", "LayoutOrder", "Layout", "HorizontalAlignment", "Spacing"}]
-      106 GETIMPORT                        R11 K48 [Enum.AutomaticSize.Y]
-      108 SETTABLEKS                       R11 R10 K44 ["AutomaticSize"]
-      110 GETIMPORT                        R11 K15 [UDim2.new]
-      112 LOADN                            R12 1
-      113 LOADN                            R13 0
-      114 LOADN                            R14 0
-      115 LOADN                            R15 0
-      116 CALL                             R11 4 1
-      117 SETTABLEKS                       R11 R10 K8 ["Size"]
-      119 SETTABLEKS                       R0 R10 K9 ["LayoutOrder"]
-      121 GETIMPORT                        R11 K50 [Enum.FillDirection.Vertical]
-      123 SETTABLEKS                       R11 R10 K10 ["Layout"]
-      125 GETIMPORT                        R11 K22 [Enum.HorizontalAlignment.Left]
-      127 SETTABLEKS                       R11 R10 K11 ["HorizontalAlignment"]
-      129 GETTABLEKS                       R11 R3 K51 ["RejectionReasonSpacing"]
-      131 SETTABLEKS                       R11 R10 K45 ["Spacing"]
-      133 DUPTABLE                         R11 K54 [{"Content", "RejectionReason"}]
-      134 SETTABLEKS                       R6 R11 K52 ["Content"]
-      136 GETUPVAL                         R12 1
-      137 GETTABLEKS                       R12 R12 K7 ["createElement"]
-      139 GETUPVAL                         R13 3
-      140 DUPTABLE                         R14 K58 [{["Style"] = "Error", ["AutomaticSize"], ["Size"], ["Text"], ["TextWrapped"] = True, ["TextXAlignment"], ["LayoutOrder"]}]
-      141 GETIMPORT                        R15 K48 [Enum.AutomaticSize.Y]
-      143 SETTABLEKS                       R15 R14 K44 ["AutomaticSize"]
-      145 GETIMPORT                        R15 K15 [UDim2.new]
-      147 LOADN                            R16 1
-      148 LOADN                            R17 0
-      149 LOADN                            R18 0
-      150 LOADN                            R19 0
-      151 CALL                             R15 4 1
-      152 SETTABLEKS                       R15 R14 K8 ["Size"]
-      154 SETTABLEKS                       R7 R14 K28 ["Text"]
-      156 GETIMPORT                        R15 K30 [Enum.TextXAlignment.Left]
-      158 SETTABLEKS                       R15 R14 K26 ["TextXAlignment"]
-      160 ADDK                             R15 R0 K34 [1]
-      161 SETTABLEKS                       R15 R14 K9 ["LayoutOrder"]
-      163 CALL                             R12 2 1
-      164 SETTABLEKS                       R12 R11 K53 ["RejectionReason"]
-      166 CALL                             R8 3 -1
-      167 RETURN                           R8 -1
+       78 GETIMPORT                        R13 K42 [UDim2.fromScale]
+       80 LOADK                            R14 K43 [0.5]
+       81 LOADN                            R15 1
+       82 CALL                             R13 2 1
+       83 SETTABLEKS                       R13 R12 K8 ["Size"]
+       85 ADDK                             R13 R0 K44 [2]
+       86 SETTABLEKS                       R13 R12 K9 ["LayoutOrder"]
+       88 CALL                             R10 2 1
+       89 SETTABLEKS                       R10 R9 K24 ["SelectedPartBox"]
+       91 CALL                             R6 3 1
+       92 GETTABLEKS                       R7 R1 K45 ["RejectionReasonText"]
+       94 GETUPVAL                         R8 5
+       95 CALL                             R8 0 1
+       96 JUMPIFNOT                        R8 ; [+1]
+       97 JUMPIF                           R7 ; [+1]
+       98 RETURN                           R6 1
+       99 GETUPVAL                         R8 1
+      100 GETTABLEKS                       R8 R8 K7 ["createElement"]
+      102 GETUPVAL                         R9 2
+      103 DUPTABLE                         R10 K48 [{"AutomaticSize", "Size", "LayoutOrder", "Layout", "HorizontalAlignment", "Spacing"}]
+      104 GETIMPORT                        R11 K50 [Enum.AutomaticSize.Y]
+      106 SETTABLEKS                       R11 R10 K46 ["AutomaticSize"]
+      108 GETIMPORT                        R11 K42 [UDim2.fromScale]
+      110 LOADN                            R12 1
+      111 LOADN                            R13 0
+      112 CALL                             R11 2 1
+      113 SETTABLEKS                       R11 R10 K8 ["Size"]
+      115 SETTABLEKS                       R0 R10 K9 ["LayoutOrder"]
+      117 GETIMPORT                        R11 K52 [Enum.FillDirection.Vertical]
+      119 SETTABLEKS                       R11 R10 K10 ["Layout"]
+      121 GETIMPORT                        R11 K22 [Enum.HorizontalAlignment.Left]
+      123 SETTABLEKS                       R11 R10 K11 ["HorizontalAlignment"]
+      125 GETTABLEKS                       R11 R3 K53 ["RejectionReasonSpacing"]
+      127 SETTABLEKS                       R11 R10 K47 ["Spacing"]
+      129 DUPTABLE                         R11 K56 [{"Content", "RejectionReason"}]
+      130 SETTABLEKS                       R6 R11 K54 ["Content"]
+      132 GETUPVAL                         R12 1
+      133 GETTABLEKS                       R12 R12 K7 ["createElement"]
+      135 GETUPVAL                         R13 3
+      136 DUPTABLE                         R14 K60 [{["Style"] = "Error", ["AutomaticSize"], ["Size"], ["Text"], ["TextWrapped"] = True, ["TextXAlignment"], ["LayoutOrder"]}]
+      137 GETIMPORT                        R15 K50 [Enum.AutomaticSize.Y]
+      139 SETTABLEKS                       R15 R14 K46 ["AutomaticSize"]
+      141 GETIMPORT                        R15 K42 [UDim2.fromScale]
+      143 LOADN                            R16 1
+      144 LOADN                            R17 0
+      145 CALL                             R15 2 1
+      146 SETTABLEKS                       R15 R14 K8 ["Size"]
+      148 SETTABLEKS                       R7 R14 K28 ["Text"]
+      150 GETIMPORT                        R15 K30 [Enum.TextXAlignment.Left]
+      152 SETTABLEKS                       R15 R14 K26 ["TextXAlignment"]
+      154 ADDK                             R15 R0 K34 [1]
+      155 SETTABLEKS                       R15 R14 K9 ["LayoutOrder"]
+      157 CALL                             R12 2 1
+      158 SETTABLEKS                       R12 R11 K55 ["RejectionReason"]
+      160 CALL                             R8 3 -1
+      161 RETURN                           R8 -1
 
 PROTO_1:
         0 NEWCLOSURE                       R1 P0

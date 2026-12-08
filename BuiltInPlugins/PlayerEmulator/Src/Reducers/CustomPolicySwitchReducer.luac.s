@@ -24,7 +24,7 @@ PROTO_2:
         0 GETTABLEKS                       R2 R1 K0 ["countryRegionCode"]
         2 GETUPVAL                         R3 0
         3 MOVE                             R5 R2
-        4 NAMECALL                         R3 R3 K1 ["regionCodeWillHaveAutomaticNonCustomPolicies"]
+        4 NAMECALL                         R3 R3 K1 ["RegionCodeWillHaveAutomaticNonCustomPolicies"]
         6 CALL                             R3 2 1
         7 GETUPVAL                         R4 1
         8 GETTABLEKS                       R4 R4 K2 ["Dictionary"]

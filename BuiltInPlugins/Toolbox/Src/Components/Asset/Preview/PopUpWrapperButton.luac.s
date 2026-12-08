@@ -103,24 +103,20 @@ MAIN:
        31 LOADK                            R7 K11 ["PopUpWrapperButton"]
        32 NAMECALL                         R5 R5 K12 ["extend"]
        34 CALL                             R5 2 1
-       35 GETIMPORT                        R6 K15 [UDim2.new]
-       37 LOADN                            R7 0
+       35 GETIMPORT                        R6 K15 [UDim2.fromOffset]
+       37 LOADN                            R7 32
        38 LOADN                            R8 32
-       39 LOADN                            R9 0
-       40 LOADN                            R10 32
-       41 CALL                             R6 4 1
-       42 GETIMPORT                        R7 K15 [UDim2.new]
-       44 LOADN                            R8 0
-       45 LOADN                            R9 28
-       46 LOADN                            R10 0
-       47 LOADN                            R11 28
-       48 CALL                             R7 4 1
-       49 DUPCLOSURE                       R8 K16 [PROTO_2]
-       50 SETTABLEKS                       R8 R5 K17 ["init"]
-       52 DUPCLOSURE                       R8 K18 [PROTO_3]
-       53 CAPTURE                          VAL R6
-       54 CAPTURE                          VAL R7
-       55 CAPTURE                          VAL R2
-       56 CAPTURE                          VAL R4
-       57 SETTABLEKS                       R8 R5 K19 ["render"]
-       59 RETURN                           R5 1
+       39 CALL                             R6 2 1
+       40 GETIMPORT                        R7 K15 [UDim2.fromOffset]
+       42 LOADN                            R8 28
+       43 LOADN                            R9 28
+       44 CALL                             R7 2 1
+       45 DUPCLOSURE                       R8 K16 [PROTO_2]
+       46 SETTABLEKS                       R8 R5 K17 ["init"]
+       48 DUPCLOSURE                       R8 K18 [PROTO_3]
+       49 CAPTURE                          VAL R6
+       50 CAPTURE                          VAL R7
+       51 CAPTURE                          VAL R2
+       52 CAPTURE                          VAL R4
+       53 SETTABLEKS                       R8 R5 K19 ["render"]
+       55 RETURN                           R5 1

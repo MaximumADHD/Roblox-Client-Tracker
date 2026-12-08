@@ -59,7 +59,7 @@ PROTO_3:
 PROTO_4:
         0 GETUPVAL                         R2 0
         1 MOVE                             R3 R0
-        2 LOADK                            R4 K0 ["summary-%*"]
+        2 LOADK                            R4 K0 ["summary-text-%*"]
         3 MOVE                             R6 R1
         4 NAMECALL                         R4 R4 K1 ["format"]
         6 CALL                             R4 2 1
@@ -68,24 +68,18 @@ PROTO_4:
         9 NAMECALL                         R5 R5 K1 ["format"]
        11 CALL                             R5 2 1
        12 CALL                             R2 3 1
-       13 LOADK                            R5 K3 ["TextLabel"]
-       14 NAMECALL                         R3 R2 K4 ["IsA"]
-       16 CALL                             R3 2 1
-       17 JUMPIFNOT                        R3 ; [+1]
-       18 RETURN                           R2 1
-       19 LOADK                            R5 K3 ["TextLabel"]
-       20 LOADB                            R6 1
-       21 NAMECALL                         R3 R2 K5 ["FindFirstChildWhichIsA"]
-       23 CALL                             R3 3 1
-       24 LOADK                            R6 K6 ["Summary text for '%*' not found"]
-       25 MOVE                             R8 R1
-       26 NAMECALL                         R6 R6 K1 ["format"]
-       28 CALL                             R6 2 1
-       29 FASTCALL2                        ASSERT R3 R6 ; [+4]
-       31 MOVE                             R5 R3
-       32 GETIMPORT                        R4 K8 [assert]
-       34 CALL                             R4 2 0
-       35 RETURN                           R3 1
+       13 LOADK                            R6 K3 ["TextLabel"]
+       14 NAMECALL                         R4 R2 K4 ["IsA"]
+       16 CALL                             R4 2 1
+       17 LOADK                            R5 K5 ["Summary text for '%*' not found"]
+       18 MOVE                             R7 R1
+       19 NAMECALL                         R5 R5 K1 ["format"]
+       21 CALL                             R5 2 1
+       22 FASTCALL2                        ASSERT R4 R5 ; [+3]
+       24 GETIMPORT                        R3 K7 [assert]
+       26 CALL                             R3 2 0
+       27 GETTABLEKS                       R3 R2 K8 ["Text"]
+       29 RETURN                           R3 1
 
 PROTO_5:
         0 GETUPVAL                         R2 0

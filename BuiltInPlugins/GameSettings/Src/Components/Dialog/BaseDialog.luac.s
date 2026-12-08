@@ -25,60 +25,58 @@ PROTO_1:
         7 GETTABLEKS                       R4 R4 K3 ["createElement"]
         9 GETUPVAL                         R5 1
        10 DUPTABLE                         R6 K9 [{"Size", "Layout", "AutomaticSize", "BackgroundColor3", "Spacing"}]
-       11 GETIMPORT                        R7 K12 [UDim2.new]
+       11 GETIMPORT                        R7 K12 [UDim2.fromScale]
        13 LOADN                            R8 1
-       14 LOADN                            R9 0
-       15 LOADN                            R10 1
-       16 LOADN                            R11 0
-       17 CALL                             R7 4 1
-       18 SETTABLEKS                       R7 R6 K4 ["Size"]
-       20 GETIMPORT                        R7 K16 [Enum.FillDirection.Vertical]
-       22 SETTABLEKS                       R7 R6 K5 ["Layout"]
-       24 GETIMPORT                        R7 K18 [Enum.AutomaticSize.Y]
-       26 SETTABLEKS                       R7 R6 K6 ["AutomaticSize"]
-       28 GETTABLEKS                       R7 R2 K19 ["dialog"]
-       30 GETTABLEKS                       R7 R7 K20 ["background"]
-       32 SETTABLEKS                       R7 R6 K7 ["BackgroundColor3"]
-       34 GETTABLEKS                       R7 R2 K19 ["dialog"]
-       36 GETTABLEKS                       R7 R7 K21 ["spacing"]
-       38 SETTABLEKS                       R7 R6 K8 ["Spacing"]
-       40 GETUPVAL                         R7 2
-       41 GETTABLEKS                       R7 R7 K22 ["Dictionary"]
-       43 GETTABLEKS                       R7 R7 K23 ["join"]
-       45 GETUPVAL                         R9 0
-       46 GETTABLEKS                       R9 R9 K24 ["Children"]
-       48 GETTABLE                         R8 R1 R9
-       49 DUPTABLE                         R9 K25 [{"Buttons"}]
-       50 GETUPVAL                         R10 0
-       51 GETTABLEKS                       R10 R10 K3 ["createElement"]
-       53 GETUPVAL                         R11 3
-       54 DUPTABLE                         R12 K32 [{["Position"], ["AnchorPoint"], ["Buttons"], ["LayoutOrder"] = 100, ["HorizontalAlignment"], ["ButtonClicked"]}]
-       55 GETIMPORT                        R13 K12 [UDim2.new]
-       57 LOADN                            R14 0
-       58 LOADN                            R15 0
-       59 LOADN                            R16 1
-       60 GETTABLEKS                       R17 R2 K33 ["buttonBar"]
-       62 GETTABLEKS                       R17 R17 K34 ["offset"]
-       64 CALL                             R13 4 1
-       65 SETTABLEKS                       R13 R12 K26 ["Position"]
-       67 GETIMPORT                        R13 K36 [Vector2.new]
-       69 LOADN                            R14 0
-       70 LOADN                            R15 1
-       71 CALL                             R13 2 1
-       72 SETTABLEKS                       R13 R12 K27 ["AnchorPoint"]
-       74 GETUPVAL                         R13 4
-       75 MOVE                             R14 R3
-       76 CALL                             R13 1 1
-       77 SETTABLEKS                       R13 R12 K2 ["Buttons"]
-       79 GETIMPORT                        R13 K38 [Enum.HorizontalAlignment.Center]
-       81 SETTABLEKS                       R13 R12 K30 ["HorizontalAlignment"]
-       83 GETTABLEKS                       R13 R1 K39 ["OnResult"]
-       85 SETTABLEKS                       R13 R12 K31 ["ButtonClicked"]
-       87 CALL                             R10 2 1
-       88 SETTABLEKS                       R10 R9 K2 ["Buttons"]
-       90 CALL                             R7 2 -1
-       91 CALL                             R4 -1 -1
-       92 RETURN                           R4 -1
+       14 LOADN                            R9 1
+       15 CALL                             R7 2 1
+       16 SETTABLEKS                       R7 R6 K4 ["Size"]
+       18 GETIMPORT                        R7 K16 [Enum.FillDirection.Vertical]
+       20 SETTABLEKS                       R7 R6 K5 ["Layout"]
+       22 GETIMPORT                        R7 K18 [Enum.AutomaticSize.Y]
+       24 SETTABLEKS                       R7 R6 K6 ["AutomaticSize"]
+       26 GETTABLEKS                       R7 R2 K19 ["dialog"]
+       28 GETTABLEKS                       R7 R7 K20 ["background"]
+       30 SETTABLEKS                       R7 R6 K7 ["BackgroundColor3"]
+       32 GETTABLEKS                       R7 R2 K19 ["dialog"]
+       34 GETTABLEKS                       R7 R7 K21 ["spacing"]
+       36 SETTABLEKS                       R7 R6 K8 ["Spacing"]
+       38 GETUPVAL                         R7 2
+       39 GETTABLEKS                       R7 R7 K22 ["Dictionary"]
+       41 GETTABLEKS                       R7 R7 K23 ["join"]
+       43 GETUPVAL                         R9 0
+       44 GETTABLEKS                       R9 R9 K24 ["Children"]
+       46 GETTABLE                         R8 R1 R9
+       47 DUPTABLE                         R9 K25 [{"Buttons"}]
+       48 GETUPVAL                         R10 0
+       49 GETTABLEKS                       R10 R10 K3 ["createElement"]
+       51 GETUPVAL                         R11 3
+       52 DUPTABLE                         R12 K32 [{["Position"], ["AnchorPoint"], ["Buttons"], ["LayoutOrder"] = 100, ["HorizontalAlignment"], ["ButtonClicked"]}]
+       53 GETIMPORT                        R13 K34 [UDim2.new]
+       55 LOADN                            R14 0
+       56 LOADN                            R15 0
+       57 LOADN                            R16 1
+       58 GETTABLEKS                       R17 R2 K35 ["buttonBar"]
+       60 GETTABLEKS                       R17 R17 K36 ["offset"]
+       62 CALL                             R13 4 1
+       63 SETTABLEKS                       R13 R12 K26 ["Position"]
+       65 GETIMPORT                        R13 K38 [Vector2.new]
+       67 LOADN                            R14 0
+       68 LOADN                            R15 1
+       69 CALL                             R13 2 1
+       70 SETTABLEKS                       R13 R12 K27 ["AnchorPoint"]
+       72 GETUPVAL                         R13 4
+       73 MOVE                             R14 R3
+       74 CALL                             R13 1 1
+       75 SETTABLEKS                       R13 R12 K2 ["Buttons"]
+       77 GETIMPORT                        R13 K40 [Enum.HorizontalAlignment.Center]
+       79 SETTABLEKS                       R13 R12 K30 ["HorizontalAlignment"]
+       81 GETTABLEKS                       R13 R1 K41 ["OnResult"]
+       83 SETTABLEKS                       R13 R12 K31 ["ButtonClicked"]
+       85 CALL                             R10 2 1
+       86 SETTABLEKS                       R10 R9 K2 ["Buttons"]
+       88 CALL                             R7 2 -1
+       89 CALL                             R4 -1 -1
+       90 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

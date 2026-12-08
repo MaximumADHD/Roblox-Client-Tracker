@@ -83,119 +83,117 @@ PROTO_2:
        91 CALL                             R18 2 1
        92 SETTABLEKS                       R18 R17 K42 ["bottom"]
        94 SETTABLEKS                       R17 R16 K36 ["padding"]
-       96 GETIMPORT                        R17 K49 [UDim2.new]
-       98 LOADK                            R18 K50 [0.5]
+       96 GETIMPORT                        R17 K50 [UDim2.fromScale]
+       98 LOADK                            R18 K51 [0.5]
        99 LOADN                            R19 0
-      100 LOADN                            R20 0
-      101 LOADN                            R21 0
-      102 CALL                             R17 4 1
-      103 SETTABLEKS                       R17 R16 K37 ["Size"]
-      105 DUPTABLE                         R17 K53 [{"Text", "Buttons"}]
-      106 GETUPVAL                         R18 4
-      107 GETTABLEKS                       R18 R18 K1 ["createElement"]
-      109 GETUPVAL                         R19 7
-      110 DUPTABLE                         R20 K56 [{["LayoutOrder"], ["tag"] = "col gap-small size-full-0 auto-y"}]
-      111 MOVE                             R21 R3
-      112 CALL                             R21 0 1
-      113 SETTABLEKS                       R21 R20 K54 ["LayoutOrder"]
-      115 DUPTABLE                         R21 K59 [{"Title", "Description"}]
-      116 GETUPVAL                         R22 4
-      117 GETTABLEKS                       R22 R22 K1 ["createElement"]
-      119 GETUPVAL                         R23 10
-      120 DUPTABLE                         R24 K61 [{["Text"], ["LayoutOrder"], ["tag"] = "size-full-0 auto-y text-heading-medium text-align-x-left content-emphasis"}]
-      121 LOADK                            R27 K62 ["Plugin"]
-      122 LOADK                            R28 K63 ["PublishEligibilityBanner.Title"]
-      123 NAMECALL                         R25 R0 K64 ["getText"]
-      125 CALL                             R25 3 1
-      126 SETTABLEKS                       R25 R24 K51 ["Text"]
-      128 MOVE                             R25 R4
-      129 CALL                             R25 0 1
-      130 SETTABLEKS                       R25 R24 K54 ["LayoutOrder"]
-      132 CALL                             R22 2 1
-      133 SETTABLEKS                       R22 R21 K57 ["Title"]
-      135 GETUPVAL                         R22 4
-      136 GETTABLEKS                       R22 R22 K1 ["createElement"]
-      138 GETUPVAL                         R23 10
-      139 DUPTABLE                         R24 K67 [{["Text"], ["TextWrapped"] = True, ["LayoutOrder"], ["tag"] = "size-full-0 auto-y text-body-medium text-align-x-left content-emphasis"}]
-      140 LOADK                            R27 K62 ["Plugin"]
-      141 LOADK                            R28 K68 ["PublishEligibilityBanner.Description"]
-      142 NAMECALL                         R25 R0 K64 ["getText"]
-      144 CALL                             R25 3 1
-      145 SETTABLEKS                       R25 R24 K51 ["Text"]
-      147 MOVE                             R25 R4
-      148 CALL                             R25 0 1
-      149 SETTABLEKS                       R25 R24 K54 ["LayoutOrder"]
-      151 CALL                             R22 2 1
-      152 SETTABLEKS                       R22 R21 K58 ["Description"]
-      154 CALL                             R18 3 1
-      155 SETTABLEKS                       R18 R17 K51 ["Text"]
-      157 GETUPVAL                         R18 4
-      158 GETTABLEKS                       R18 R18 K1 ["createElement"]
-      160 GETUPVAL                         R19 7
-      161 DUPTABLE                         R20 K70 [{["LayoutOrder"], ["tag"] = "row gap-small auto-xy"}]
-      162 MOVE                             R21 R3
-      163 CALL                             R21 0 1
-      164 SETTABLEKS                       R21 R20 K54 ["LayoutOrder"]
-      166 DUPTABLE                         R21 K73 [{"CheckEligibilityButton", "LearnMoreButton"}]
-      167 GETUPVAL                         R22 4
-      168 GETTABLEKS                       R22 R22 K1 ["createElement"]
-      170 GETUPVAL                         R23 11
-      171 DUPTABLE                         R24 K78 [{"size", "variant", "LayoutOrder", "onActivated", "text"}]
-      172 GETUPVAL                         R25 12
-      173 GETTABLEKS                       R25 R25 K79 ["Medium"]
-      175 SETTABLEKS                       R25 R24 K74 ["size"]
-      177 GETUPVAL                         R25 13
-      178 GETTABLEKS                       R25 R25 K80 ["Emphasis"]
-      180 SETTABLEKS                       R25 R24 K75 ["variant"]
-      182 MOVE                             R25 R5
-      183 CALL                             R25 0 1
-      184 SETTABLEKS                       R25 R24 K54 ["LayoutOrder"]
-      186 DUPCLOSURE                       R25 K81 [PROTO_0]
-      187 CAPTURE                          UPVAL U14
-      188 CAPTURE                          UPVAL U15
-      189 SETTABLEKS                       R25 R24 K76 ["onActivated"]
-      191 LOADK                            R27 K62 ["Plugin"]
-      192 LOADK                            R28 K82 ["PublishEligibilityBanner.CheckEligibilityAction"]
-      193 NAMECALL                         R25 R0 K64 ["getText"]
-      195 CALL                             R25 3 1
-      196 SETTABLEKS                       R25 R24 K77 ["text"]
-      198 CALL                             R22 2 1
-      199 SETTABLEKS                       R22 R21 K71 ["CheckEligibilityButton"]
-      201 JUMPIFEQKS                       R2 K83 [""] ; [+34]
-      203 GETUPVAL                         R22 4
-      204 GETTABLEKS                       R22 R22 K1 ["createElement"]
-      206 GETUPVAL                         R23 11
-      207 DUPTABLE                         R24 K78 [{"size", "variant", "LayoutOrder", "onActivated", "text"}]
-      208 GETUPVAL                         R25 12
-      209 GETTABLEKS                       R25 R25 K79 ["Medium"]
-      211 SETTABLEKS                       R25 R24 K74 ["size"]
-      213 GETUPVAL                         R25 13
-      214 GETTABLEKS                       R25 R25 K84 ["Standard"]
-      216 SETTABLEKS                       R25 R24 K75 ["variant"]
-      218 MOVE                             R25 R5
-      219 CALL                             R25 0 1
-      220 SETTABLEKS                       R25 R24 K54 ["LayoutOrder"]
-      222 NEWCLOSURE                       R25 P1
-      223 CAPTURE                          UPVAL U14
-      224 CAPTURE                          VAL R2
-      225 SETTABLEKS                       R25 R24 K76 ["onActivated"]
-      227 LOADK                            R27 K62 ["Plugin"]
-      228 LOADK                            R28 K85 ["PublishEligibilityBanner.LearnMoreAction"]
-      229 NAMECALL                         R25 R0 K64 ["getText"]
-      231 CALL                             R25 3 1
-      232 SETTABLEKS                       R25 R24 K77 ["text"]
-      234 CALL                             R22 2 1
-      235 JUMP                             ; [+1]
-      236 LOADNIL                          R22
-      237 SETTABLEKS                       R22 R21 K72 ["LearnMoreButton"]
-      239 CALL                             R18 3 1
-      240 SETTABLEKS                       R18 R17 K52 ["Buttons"]
-      242 CALL                             R14 3 1
-      243 SETTABLEKS                       R14 R13 K20 ["Container"]
-      245 CALL                             R10 3 1
-      246 SETTABLEKS                       R10 R9 K13 ["CityImage"]
-      248 CALL                             R6 3 -1
-      249 RETURN                           R6 -1
+      100 CALL                             R17 2 1
+      101 SETTABLEKS                       R17 R16 K37 ["Size"]
+      103 DUPTABLE                         R17 K54 [{"Text", "Buttons"}]
+      104 GETUPVAL                         R18 4
+      105 GETTABLEKS                       R18 R18 K1 ["createElement"]
+      107 GETUPVAL                         R19 7
+      108 DUPTABLE                         R20 K57 [{["LayoutOrder"], ["tag"] = "col gap-small size-full-0 auto-y"}]
+      109 MOVE                             R21 R3
+      110 CALL                             R21 0 1
+      111 SETTABLEKS                       R21 R20 K55 ["LayoutOrder"]
+      113 DUPTABLE                         R21 K60 [{"Title", "Description"}]
+      114 GETUPVAL                         R22 4
+      115 GETTABLEKS                       R22 R22 K1 ["createElement"]
+      117 GETUPVAL                         R23 10
+      118 DUPTABLE                         R24 K62 [{["Text"], ["LayoutOrder"], ["tag"] = "size-full-0 auto-y text-heading-medium text-align-x-left content-emphasis"}]
+      119 LOADK                            R27 K63 ["Plugin"]
+      120 LOADK                            R28 K64 ["PublishEligibilityBanner.Title"]
+      121 NAMECALL                         R25 R0 K65 ["getText"]
+      123 CALL                             R25 3 1
+      124 SETTABLEKS                       R25 R24 K52 ["Text"]
+      126 MOVE                             R25 R4
+      127 CALL                             R25 0 1
+      128 SETTABLEKS                       R25 R24 K55 ["LayoutOrder"]
+      130 CALL                             R22 2 1
+      131 SETTABLEKS                       R22 R21 K58 ["Title"]
+      133 GETUPVAL                         R22 4
+      134 GETTABLEKS                       R22 R22 K1 ["createElement"]
+      136 GETUPVAL                         R23 10
+      137 DUPTABLE                         R24 K68 [{["Text"], ["TextWrapped"] = True, ["LayoutOrder"], ["tag"] = "size-full-0 auto-y text-body-medium text-align-x-left content-emphasis"}]
+      138 LOADK                            R27 K63 ["Plugin"]
+      139 LOADK                            R28 K69 ["PublishEligibilityBanner.Description"]
+      140 NAMECALL                         R25 R0 K65 ["getText"]
+      142 CALL                             R25 3 1
+      143 SETTABLEKS                       R25 R24 K52 ["Text"]
+      145 MOVE                             R25 R4
+      146 CALL                             R25 0 1
+      147 SETTABLEKS                       R25 R24 K55 ["LayoutOrder"]
+      149 CALL                             R22 2 1
+      150 SETTABLEKS                       R22 R21 K59 ["Description"]
+      152 CALL                             R18 3 1
+      153 SETTABLEKS                       R18 R17 K52 ["Text"]
+      155 GETUPVAL                         R18 4
+      156 GETTABLEKS                       R18 R18 K1 ["createElement"]
+      158 GETUPVAL                         R19 7
+      159 DUPTABLE                         R20 K71 [{["LayoutOrder"], ["tag"] = "row gap-small auto-xy"}]
+      160 MOVE                             R21 R3
+      161 CALL                             R21 0 1
+      162 SETTABLEKS                       R21 R20 K55 ["LayoutOrder"]
+      164 DUPTABLE                         R21 K74 [{"CheckEligibilityButton", "LearnMoreButton"}]
+      165 GETUPVAL                         R22 4
+      166 GETTABLEKS                       R22 R22 K1 ["createElement"]
+      168 GETUPVAL                         R23 11
+      169 DUPTABLE                         R24 K79 [{"size", "variant", "LayoutOrder", "onActivated", "text"}]
+      170 GETUPVAL                         R25 12
+      171 GETTABLEKS                       R25 R25 K80 ["Medium"]
+      173 SETTABLEKS                       R25 R24 K75 ["size"]
+      175 GETUPVAL                         R25 13
+      176 GETTABLEKS                       R25 R25 K81 ["Emphasis"]
+      178 SETTABLEKS                       R25 R24 K76 ["variant"]
+      180 MOVE                             R25 R5
+      181 CALL                             R25 0 1
+      182 SETTABLEKS                       R25 R24 K55 ["LayoutOrder"]
+      184 DUPCLOSURE                       R25 K82 [PROTO_0]
+      185 CAPTURE                          UPVAL U14
+      186 CAPTURE                          UPVAL U15
+      187 SETTABLEKS                       R25 R24 K77 ["onActivated"]
+      189 LOADK                            R27 K63 ["Plugin"]
+      190 LOADK                            R28 K83 ["PublishEligibilityBanner.CheckEligibilityAction"]
+      191 NAMECALL                         R25 R0 K65 ["getText"]
+      193 CALL                             R25 3 1
+      194 SETTABLEKS                       R25 R24 K78 ["text"]
+      196 CALL                             R22 2 1
+      197 SETTABLEKS                       R22 R21 K72 ["CheckEligibilityButton"]
+      199 JUMPIFEQKS                       R2 K84 [""] ; [+34]
+      201 GETUPVAL                         R22 4
+      202 GETTABLEKS                       R22 R22 K1 ["createElement"]
+      204 GETUPVAL                         R23 11
+      205 DUPTABLE                         R24 K79 [{"size", "variant", "LayoutOrder", "onActivated", "text"}]
+      206 GETUPVAL                         R25 12
+      207 GETTABLEKS                       R25 R25 K80 ["Medium"]
+      209 SETTABLEKS                       R25 R24 K75 ["size"]
+      211 GETUPVAL                         R25 13
+      212 GETTABLEKS                       R25 R25 K85 ["Standard"]
+      214 SETTABLEKS                       R25 R24 K76 ["variant"]
+      216 MOVE                             R25 R5
+      217 CALL                             R25 0 1
+      218 SETTABLEKS                       R25 R24 K55 ["LayoutOrder"]
+      220 NEWCLOSURE                       R25 P1
+      221 CAPTURE                          UPVAL U14
+      222 CAPTURE                          VAL R2
+      223 SETTABLEKS                       R25 R24 K77 ["onActivated"]
+      225 LOADK                            R27 K63 ["Plugin"]
+      226 LOADK                            R28 K86 ["PublishEligibilityBanner.LearnMoreAction"]
+      227 NAMECALL                         R25 R0 K65 ["getText"]
+      229 CALL                             R25 3 1
+      230 SETTABLEKS                       R25 R24 K78 ["text"]
+      232 CALL                             R22 2 1
+      233 JUMP                             ; [+1]
+      234 LOADNIL                          R22
+      235 SETTABLEKS                       R22 R21 K73 ["LearnMoreButton"]
+      237 CALL                             R18 3 1
+      238 SETTABLEKS                       R18 R17 K53 ["Buttons"]
+      240 CALL                             R14 3 1
+      241 SETTABLEKS                       R14 R13 K20 ["Container"]
+      243 CALL                             R10 3 1
+      244 SETTABLEKS                       R10 R9 K13 ["CityImage"]
+      246 CALL                             R6 3 -1
+      247 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

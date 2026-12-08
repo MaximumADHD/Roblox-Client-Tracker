@@ -42,75 +42,71 @@ PROTO_2:
         9 GETUPVAL                         R5 1
        10 GETTABLEKS                       R5 R5 K4 ["Pane"]
        12 DUPTABLE                         R6 K9 [{"Size", "Layout", "HorizontalAlignment", "VerticalAlignment"}]
-       13 GETIMPORT                        R7 K12 [UDim2.new]
+       13 GETIMPORT                        R7 K12 [UDim2.fromScale]
        15 LOADN                            R8 1
-       16 LOADN                            R9 0
-       17 LOADN                            R10 1
-       18 LOADN                            R11 0
-       19 CALL                             R7 4 1
-       20 SETTABLEKS                       R7 R6 K5 ["Size"]
-       22 GETIMPORT                        R7 K16 [Enum.FillDirection.Vertical]
-       24 SETTABLEKS                       R7 R6 K6 ["Layout"]
-       26 GETIMPORT                        R7 K18 [Enum.HorizontalAlignment.Left]
-       28 SETTABLEKS                       R7 R6 K7 ["HorizontalAlignment"]
-       30 GETIMPORT                        R7 K20 [Enum.VerticalAlignment.Top]
-       32 SETTABLEKS                       R7 R6 K8 ["VerticalAlignment"]
-       34 DUPTABLE                         R7 K23 [{"TabBar", "TabContent"}]
-       35 GETUPVAL                         R8 0
-       36 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       38 GETUPVAL                         R9 1
-       39 GETTABLEKS                       R9 R9 K4 ["Pane"]
-       41 DUPTABLE                         R10 K28 [{["Style"] = "Box", ["BackgroundColor"], ["Size"], ["AutomaticSize"]}]
-       42 GETTABLEKS                       R11 R3 K29 ["TabBarBackgroundColor"]
-       44 SETTABLEKS                       R11 R10 K26 ["BackgroundColor"]
-       46 GETIMPORT                        R11 K31 [UDim2.fromScale]
-       48 LOADN                            R12 1
-       49 LOADN                            R13 0
-       50 CALL                             R11 2 1
-       51 SETTABLEKS                       R11 R10 K5 ["Size"]
-       53 GETIMPORT                        R11 K33 [Enum.AutomaticSize.Y]
-       55 SETTABLEKS                       R11 R10 K27 ["AutomaticSize"]
-       57 DUPTABLE                         R11 K35 [{"Tabs"}]
-       58 GETUPVAL                         R12 0
-       59 GETTABLEKS                       R12 R12 K3 ["createElement"]
-       61 GETUPVAL                         R13 2
-       62 DUPTABLE                         R14 K38 [{"Tabs", "SelectedTab", "OnTabSelected"}]
-       63 GETTABLEKS                       R15 R1 K34 ["Tabs"]
-       65 SETTABLEKS                       R15 R14 K34 ["Tabs"]
-       67 GETTABLEKS                       R15 R2 K39 ["selectedTab"]
-       69 GETTABLEKS                       R15 R15 K40 ["Key"]
-       71 SETTABLEKS                       R15 R14 K36 ["SelectedTab"]
-       73 GETTABLEKS                       R15 R0 K41 ["onTabSelected"]
-       75 SETTABLEKS                       R15 R14 K37 ["OnTabSelected"]
-       77 CALL                             R12 2 1
-       78 SETTABLEKS                       R12 R11 K34 ["Tabs"]
-       80 CALL                             R8 3 1
-       81 SETTABLEKS                       R8 R7 K21 ["TabBar"]
-       83 GETUPVAL                         R8 0
-       84 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       86 GETUPVAL                         R9 1
-       87 GETTABLEKS                       R9 R9 K4 ["Pane"]
-       89 DUPTABLE                         R10 K43 [{"Size", "BackgroundColor3"}]
-       90 GETIMPORT                        R11 K12 [UDim2.new]
-       92 LOADN                            R12 1
-       93 LOADN                            R13 0
-       94 LOADN                            R14 1
-       95 LOADN                            R15 0
-       96 CALL                             R11 4 1
-       97 SETTABLEKS                       R11 R10 K5 ["Size"]
-       99 GETTABLEKS                       R11 R3 K44 ["ForegroundTabColor"]
-      101 SETTABLEKS                       R11 R10 K42 ["BackgroundColor3"]
-      103 DUPTABLE                         R11 K46 [{"TabView"}]
-      104 GETUPVAL                         R12 0
-      105 GETTABLEKS                       R12 R12 K3 ["createElement"]
-      107 GETTABLEKS                       R13 R2 K39 ["selectedTab"]
-      109 GETTABLEKS                       R13 R13 K47 ["ContentComponent"]
-      111 CALL                             R12 1 1
-      112 SETTABLEKS                       R12 R11 K45 ["TabView"]
-      114 CALL                             R8 3 1
-      115 SETTABLEKS                       R8 R7 K22 ["TabContent"]
-      117 CALL                             R4 3 -1
-      118 RETURN                           R4 -1
+       16 LOADN                            R9 1
+       17 CALL                             R7 2 1
+       18 SETTABLEKS                       R7 R6 K5 ["Size"]
+       20 GETIMPORT                        R7 K16 [Enum.FillDirection.Vertical]
+       22 SETTABLEKS                       R7 R6 K6 ["Layout"]
+       24 GETIMPORT                        R7 K18 [Enum.HorizontalAlignment.Left]
+       26 SETTABLEKS                       R7 R6 K7 ["HorizontalAlignment"]
+       28 GETIMPORT                        R7 K20 [Enum.VerticalAlignment.Top]
+       30 SETTABLEKS                       R7 R6 K8 ["VerticalAlignment"]
+       32 DUPTABLE                         R7 K23 [{"TabBar", "TabContent"}]
+       33 GETUPVAL                         R8 0
+       34 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       36 GETUPVAL                         R9 1
+       37 GETTABLEKS                       R9 R9 K4 ["Pane"]
+       39 DUPTABLE                         R10 K28 [{["Style"] = "Box", ["BackgroundColor"], ["Size"], ["AutomaticSize"]}]
+       40 GETTABLEKS                       R11 R3 K29 ["TabBarBackgroundColor"]
+       42 SETTABLEKS                       R11 R10 K26 ["BackgroundColor"]
+       44 GETIMPORT                        R11 K12 [UDim2.fromScale]
+       46 LOADN                            R12 1
+       47 LOADN                            R13 0
+       48 CALL                             R11 2 1
+       49 SETTABLEKS                       R11 R10 K5 ["Size"]
+       51 GETIMPORT                        R11 K31 [Enum.AutomaticSize.Y]
+       53 SETTABLEKS                       R11 R10 K27 ["AutomaticSize"]
+       55 DUPTABLE                         R11 K33 [{"Tabs"}]
+       56 GETUPVAL                         R12 0
+       57 GETTABLEKS                       R12 R12 K3 ["createElement"]
+       59 GETUPVAL                         R13 2
+       60 DUPTABLE                         R14 K36 [{"Tabs", "SelectedTab", "OnTabSelected"}]
+       61 GETTABLEKS                       R15 R1 K32 ["Tabs"]
+       63 SETTABLEKS                       R15 R14 K32 ["Tabs"]
+       65 GETTABLEKS                       R15 R2 K37 ["selectedTab"]
+       67 GETTABLEKS                       R15 R15 K38 ["Key"]
+       69 SETTABLEKS                       R15 R14 K34 ["SelectedTab"]
+       71 GETTABLEKS                       R15 R0 K39 ["onTabSelected"]
+       73 SETTABLEKS                       R15 R14 K35 ["OnTabSelected"]
+       75 CALL                             R12 2 1
+       76 SETTABLEKS                       R12 R11 K32 ["Tabs"]
+       78 CALL                             R8 3 1
+       79 SETTABLEKS                       R8 R7 K21 ["TabBar"]
+       81 GETUPVAL                         R8 0
+       82 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       84 GETUPVAL                         R9 1
+       85 GETTABLEKS                       R9 R9 K4 ["Pane"]
+       87 DUPTABLE                         R10 K41 [{"Size", "BackgroundColor3"}]
+       88 GETIMPORT                        R11 K12 [UDim2.fromScale]
+       90 LOADN                            R12 1
+       91 LOADN                            R13 1
+       92 CALL                             R11 2 1
+       93 SETTABLEKS                       R11 R10 K5 ["Size"]
+       95 GETTABLEKS                       R11 R3 K42 ["ForegroundTabColor"]
+       97 SETTABLEKS                       R11 R10 K40 ["BackgroundColor3"]
+       99 DUPTABLE                         R11 K44 [{"TabView"}]
+      100 GETUPVAL                         R12 0
+      101 GETTABLEKS                       R12 R12 K3 ["createElement"]
+      103 GETTABLEKS                       R13 R2 K37 ["selectedTab"]
+      105 GETTABLEKS                       R13 R13 K45 ["ContentComponent"]
+      107 CALL                             R12 1 1
+      108 SETTABLEKS                       R12 R11 K43 ["TabView"]
+      110 CALL                             R8 3 1
+      111 SETTABLEKS                       R8 R7 K22 ["TabContent"]
+      113 CALL                             R4 3 -1
+      114 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

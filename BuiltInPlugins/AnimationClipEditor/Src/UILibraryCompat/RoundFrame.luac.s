@@ -89,29 +89,27 @@ PROTO_1:
       122 GETTABLEKS                       R21 R21 K17 ["createElement"]
       124 LOADK                            R22 K37 ["ImageLabel"]
       125 DUPTABLE                         R23 K39 [{["Size"], ["BackgroundTransparency"] = 1, ["ImageColor3"], ["ImageTransparency"], ["Image"], ["ScaleType"], ["SliceCenter"], ["SliceScale"]}]
-      126 GETIMPORT                        R24 K42 [UDim2.new]
+      126 GETIMPORT                        R24 K42 [UDim2.fromScale]
       128 LOADN                            R25 1
-      129 LOADN                            R26 0
-      130 LOADN                            R27 1
-      131 LOADN                            R28 0
-      132 CALL                             R24 4 1
-      133 SETTABLEKS                       R24 R23 K8 ["Size"]
-      135 SETTABLEKS                       R6 R23 K19 ["ImageColor3"]
-      137 SETTABLEKS                       R16 R23 K20 ["ImageTransparency"]
-      139 GETTABLEKS                       R24 R3 K43 ["borderImage"]
-      141 SETTABLEKS                       R24 R23 K22 ["Image"]
-      143 GETIMPORT                        R24 K26 [Enum.ScaleType.Slice]
-      145 SETTABLEKS                       R24 R23 K24 ["ScaleType"]
-      147 GETUPVAL                         R24 3
-      148 SETTABLEKS                       R24 R23 K27 ["SliceCenter"]
-      150 SETTABLEKS                       R7 R23 K38 ["SliceScale"]
-      152 GETUPVAL                         R25 2
-      153 GETTABLEKS                       R25 R25 K44 ["Children"]
-      155 GETTABLE                         R24 R2 R25
-      156 CALL                             R21 3 1
-      157 SETTABLEKS                       R21 R20 K35 ["Border"]
-      159 CALL                             R17 3 -1
-      160 RETURN                           R17 -1
+      129 LOADN                            R26 1
+      130 CALL                             R24 2 1
+      131 SETTABLEKS                       R24 R23 K8 ["Size"]
+      133 SETTABLEKS                       R6 R23 K19 ["ImageColor3"]
+      135 SETTABLEKS                       R16 R23 K20 ["ImageTransparency"]
+      137 GETTABLEKS                       R24 R3 K43 ["borderImage"]
+      139 SETTABLEKS                       R24 R23 K22 ["Image"]
+      141 GETIMPORT                        R24 K26 [Enum.ScaleType.Slice]
+      143 SETTABLEKS                       R24 R23 K24 ["ScaleType"]
+      145 GETUPVAL                         R24 3
+      146 SETTABLEKS                       R24 R23 K27 ["SliceCenter"]
+      148 SETTABLEKS                       R7 R23 K38 ["SliceScale"]
+      150 GETUPVAL                         R25 2
+      151 GETTABLEKS                       R25 R25 K44 ["Children"]
+      153 GETTABLE                         R24 R2 R25
+      154 CALL                             R21 3 1
+      155 SETTABLEKS                       R21 R20 K35 ["Border"]
+      157 CALL                             R17 3 -1
+      158 RETURN                           R17 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -140,30 +138,28 @@ MAIN:
        35 LOADN                            R8 42
        36 LOADN                            R9 53
        37 CALL                             R6 3 1
-       38 GETIMPORT                        R7 K18 [UDim2.new]
-       40 LOADN                            R8 0
+       38 GETIMPORT                        R7 K19 [UDim2.fromOffset]
+       40 LOADN                            R8 100
        41 LOADN                            R9 100
-       42 LOADN                            R10 0
-       43 LOADN                            R11 100
-       44 CALL                             R7 4 1
-       45 GETTABLEKS                       R8 R2 K19 ["PureComponent"]
-       47 LOADK                            R10 K20 ["RoundFrame"]
-       48 NAMECALL                         R8 R8 K21 ["extend"]
-       50 CALL                             R8 2 1
-       51 DUPCLOSURE                       R9 K22 [PROTO_0]
-       52 SETTABLEKS                       R9 R8 K23 ["init"]
-       54 DUPCLOSURE                       R9 K24 [PROTO_1]
-       55 CAPTURE                          VAL R6
-       56 CAPTURE                          VAL R7
-       57 CAPTURE                          VAL R2
-       58 CAPTURE                          VAL R5
-       59 SETTABLEKS                       R9 R8 K25 ["render"]
-       61 MOVE                             R9 R4
-       62 DUPTABLE                         R10 K27 [{"Stylizer"}]
-       63 GETTABLEKS                       R11 R3 K26 ["Stylizer"]
-       65 SETTABLEKS                       R11 R10 K26 ["Stylizer"]
+       42 CALL                             R7 2 1
+       43 GETTABLEKS                       R8 R2 K20 ["PureComponent"]
+       45 LOADK                            R10 K21 ["RoundFrame"]
+       46 NAMECALL                         R8 R8 K22 ["extend"]
+       48 CALL                             R8 2 1
+       49 DUPCLOSURE                       R9 K23 [PROTO_0]
+       50 SETTABLEKS                       R9 R8 K24 ["init"]
+       52 DUPCLOSURE                       R9 K25 [PROTO_1]
+       53 CAPTURE                          VAL R6
+       54 CAPTURE                          VAL R7
+       55 CAPTURE                          VAL R2
+       56 CAPTURE                          VAL R5
+       57 SETTABLEKS                       R9 R8 K26 ["render"]
+       59 MOVE                             R9 R4
+       60 DUPTABLE                         R10 K28 [{"Stylizer"}]
+       61 GETTABLEKS                       R11 R3 K27 ["Stylizer"]
+       63 SETTABLEKS                       R11 R10 K27 ["Stylizer"]
+       65 CALL                             R9 1 1
+       66 MOVE                             R10 R8
        67 CALL                             R9 1 1
-       68 MOVE                             R10 R8
-       69 CALL                             R9 1 1
-       70 MOVE                             R8 R9
-       71 RETURN                           R8 1
+       68 MOVE                             R8 R9
+       69 RETURN                           R8 1

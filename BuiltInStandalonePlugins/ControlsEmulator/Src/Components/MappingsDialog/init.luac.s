@@ -47,47 +47,45 @@ PROTO_4:
 PROTO_5:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["current"]
-        3 JUMPIFNOT                        R0 ; [+57]
+        3 JUMPIFNOT                        R0 ; [+55]
         4 GETUPVAL                         R0 1
         5 GETTABLEKS                       R0 R0 K0 ["current"]
-        7 JUMPIFEQKNIL                     R0 ; [+53]
+        7 JUMPIFEQKNIL                     R0 ; [+51]
         9 GETUPVAL                         R0 0
        10 GETTABLEKS                       R0 R0 K0 ["current"]
        12 GETTABLEKS                       R0 R0 K1 ["AbsoluteSize"]
        14 GETTABLEKS                       R0 R0 K2 ["Y"]
        16 GETUPVAL                         R1 1
        17 GETTABLEKS                       R1 R1 K0 ["current"]
-       19 JUMPIFNOTLT                      R0 R1 ; [+23]
+       19 JUMPIFNOTLT                      R0 R1 ; [+21]
        21 GETUPVAL                         R1 0
        22 GETTABLEKS                       R1 R1 K0 ["current"]
-       24 GETIMPORT                        R2 K5 [UDim2.new]
+       24 GETIMPORT                        R2 K5 [UDim2.fromScale]
        26 LOADN                            R3 0
-       27 LOADN                            R4 0
-       28 GETUPVAL                         R6 1
-       29 GETTABLEKS                       R6 R6 K0 ["current"]
-       31 DIV                              R5 R6 R0
-       32 LOADN                            R6 0
-       33 CALL                             R2 4 1
-       34 SETTABLEKS                       R2 R1 K6 ["CanvasSize"]
-       36 GETUPVAL                         R1 0
-       37 GETTABLEKS                       R1 R1 K0 ["current"]
-       39 LOADN                            R2 8
-       40 SETTABLEKS                       R2 R1 K7 ["ScrollBarThickness"]
-       42 RETURN                           R0 0
-       43 GETUPVAL                         R1 0
-       44 GETTABLEKS                       R1 R1 K0 ["current"]
-       46 GETIMPORT                        R2 K5 [UDim2.new]
-       48 LOADN                            R3 0
-       49 LOADN                            R4 0
-       50 LOADN                            R5 0
-       51 LOADN                            R6 0
-       52 CALL                             R2 4 1
-       53 SETTABLEKS                       R2 R1 K6 ["CanvasSize"]
-       55 GETUPVAL                         R1 0
-       56 GETTABLEKS                       R1 R1 K0 ["current"]
-       58 LOADN                            R2 0
-       59 SETTABLEKS                       R2 R1 K7 ["ScrollBarThickness"]
-       61 RETURN                           R0 0
+       27 GETUPVAL                         R5 1
+       28 GETTABLEKS                       R5 R5 K0 ["current"]
+       30 DIV                              R4 R5 R0
+       31 CALL                             R2 2 1
+       32 SETTABLEKS                       R2 R1 K6 ["CanvasSize"]
+       34 GETUPVAL                         R1 0
+       35 GETTABLEKS                       R1 R1 K0 ["current"]
+       37 LOADN                            R2 8
+       38 SETTABLEKS                       R2 R1 K7 ["ScrollBarThickness"]
+       40 RETURN                           R0 0
+       41 GETUPVAL                         R1 0
+       42 GETTABLEKS                       R1 R1 K0 ["current"]
+       44 GETIMPORT                        R2 K9 [UDim2.new]
+       46 LOADN                            R3 0
+       47 LOADN                            R4 0
+       48 LOADN                            R5 0
+       49 LOADN                            R6 0
+       50 CALL                             R2 4 1
+       51 SETTABLEKS                       R2 R1 K6 ["CanvasSize"]
+       53 GETUPVAL                         R1 0
+       54 GETTABLEKS                       R1 R1 K0 ["current"]
+       56 LOADN                            R2 0
+       57 SETTABLEKS                       R2 R1 K7 ["ScrollBarThickness"]
+       59 RETURN                           R0 0
 
 PROTO_6:
         0 GETUPVAL                         R1 0

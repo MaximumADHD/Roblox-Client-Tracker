@@ -88,7 +88,7 @@ PROTO_4:
        35 GETUPVAL                         R2 1
        36 MOVE                             R3 R1
        37 GETUPVAL                         R4 2
-       38 NAMECALL                         R4 R4 K11 ["getUserId"]
+       38 NAMECALL                         R4 R4 K11 ["GetUserId"]
        40 CALL                             R4 1 -1
        41 CALL                             R2 -1 1
        42 JUMP                             ; [+6]
