@@ -229,577 +229,585 @@ MAIN:
       300 LOADN                            R17 -80
       301 CALL                             R13 4 1
       302 SETTABLEKS                       R13 R12 K86 ["BodySize"]
-      304 GETIMPORT                        R13 K93 [UDim2.fromScale]
-      306 LOADK                            R14 K94 [0.5]
-      307 LOADN                            R15 1
-      308 CALL                             R13 2 1
-      309 SETTABLEKS                       R13 R12 K88 ["PickerSize"]
-      311 SETTABLEKS                       R12 R11 K95 ["ColorPicker"]
-      313 DUPTABLE                         R12 K98 [{["Size"], ["Spacing"] = 7, ["TextInputSize"]}]
-      314 GETIMPORT                        R13 K91 [UDim2.new]
-      316 LOADK                            R14 K94 [0.5]
-      317 LOADN                            R15 0
-      318 LOADN                            R16 0
-      319 LOADN                            R17 96
-      320 CALL                             R13 4 1
-      321 SETTABLEKS                       R13 R12 K31 ["Size"]
-      323 GETIMPORT                        R13 K91 [UDim2.new]
-      325 LOADN                            R14 1
-      326 LOADN                            R15 0
-      327 LOADN                            R16 0
-      328 LOADN                            R17 24
-      329 CALL                             R13 4 1
-      330 SETTABLEKS                       R13 R12 K97 ["TextInputSize"]
-      332 SETTABLEKS                       R12 R11 K99 ["ColorPropertiesPanel"]
-      334 DUPTABLE                         R12 K112 [{["Size"], ["Spacing"] = 5, ["TitleTextSize"], ["ButtonsPaneSize"], ["ButtonsPaneSpacing"] = 10, ["ButtonsPanePadding"] = 8, ["CancelButtonSize"], ["SubmitButtonSize"], ["ColorPaneSize"], ["ColorPaneSpacing"] = 10, ["ColorPanePadding"] = 2, ["ColorPreviewSize"], ["PreviewTitleSize"]}]
-      335 GETIMPORT                        R13 K91 [UDim2.new]
-      337 LOADN                            R14 1
-      338 LOADN                            R15 0
-      339 LOADN                            R16 0
-      340 LOADN                            R17 72
-      341 CALL                             R13 4 1
-      342 SETTABLEKS                       R13 R12 K31 ["Size"]
-      344 GETIMPORT                        R13 K91 [UDim2.new]
-      346 LOADN                            R14 1
-      347 LOADN                            R15 -48
-      348 LOADN                            R16 0
-      349 LOADN                            R17 24
-      350 CALL                             R13 4 1
-      351 SETTABLEKS                       R13 R12 K100 ["TitleTextSize"]
-      353 GETIMPORT                        R13 K91 [UDim2.new]
-      355 LOADN                            R14 1
-      356 LOADN                            R15 0
-      357 LOADN                            R16 0
-      358 LOADN                            R17 24
-      359 CALL                             R13 4 1
-      360 SETTABLEKS                       R13 R12 K101 ["ButtonsPaneSize"]
-      362 GETIMPORT                        R13 K91 [UDim2.new]
-      364 LOADK                            R14 K94 [0.5]
-      365 LOADN                            R15 0
-      366 LOADN                            R16 0
-      367 LOADN                            R17 24
-      368 CALL                             R13 4 1
-      369 SETTABLEKS                       R13 R12 K104 ["CancelButtonSize"]
-      371 GETIMPORT                        R13 K91 [UDim2.new]
-      373 LOADK                            R14 K94 [0.5]
-      374 LOADN                            R15 0
-      375 LOADN                            R16 0
-      376 LOADN                            R17 24
-      377 CALL                             R13 4 1
-      378 SETTABLEKS                       R13 R12 K105 ["SubmitButtonSize"]
-      380 GETIMPORT                        R13 K91 [UDim2.new]
-      382 LOADN                            R14 1
-      383 LOADN                            R15 0
-      384 LOADN                            R16 0
-      385 LOADN                            R17 26
-      386 CALL                             R13 4 1
-      387 SETTABLEKS                       R13 R12 K106 ["ColorPaneSize"]
-      389 GETIMPORT                        R13 K91 [UDim2.new]
-      391 LOADK                            R14 K94 [0.5]
-      392 LOADN                            R15 0
-      393 LOADN                            R16 0
-      394 LOADN                            R17 24
-      395 CALL                             R13 4 1
-      396 SETTABLEKS                       R13 R12 K110 ["ColorPreviewSize"]
-      398 GETIMPORT                        R13 K91 [UDim2.new]
-      400 LOADK                            R14 K94 [0.5]
-      401 LOADN                            R15 0
-      402 LOADN                            R16 0
-      403 LOADN                            R17 24
-      404 CALL                             R13 4 1
-      405 SETTABLEKS                       R13 R12 K111 ["PreviewTitleSize"]
-      407 SETTABLEKS                       R12 R11 K113 ["ColorPickerTopControls"]
-      409 DUPTABLE                         R12 K122 [{["Size"], ["Black"], ["White"], ["GradientImage"] = "rbxasset://textures/TagEditor/lineargradient.png", ["PositionIndicatorSize"], ["PositionIndicatorAnchor"], ["PositionIndicatorImage"] = "rbxasset://textures/TagEditor/trianglesmall.png"}]
-      410 GETIMPORT                        R13 K91 [UDim2.new]
-      412 LOADN                            R14 1
-      413 LOADN                            R15 -4
-      414 LOADN                            R16 0
-      415 LOADN                            R17 25
-      416 CALL                             R13 4 1
-      417 SETTABLEKS                       R13 R12 K31 ["Size"]
-      419 GETIMPORT                        R13 K125 [Color3.fromRGB]
-      421 LOADN                            R14 0
-      422 LOADN                            R15 0
-      423 LOADN                            R16 0
-      424 CALL                             R13 3 1
-      425 SETTABLEKS                       R13 R12 K114 ["Black"]
-      427 GETIMPORT                        R13 K125 [Color3.fromRGB]
-      429 LOADN                            R14 1
-      430 LOADN                            R15 1
-      431 LOADN                            R16 1
-      432 CALL                             R13 3 1
-      433 SETTABLEKS                       R13 R12 K115 ["White"]
-      435 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      437 LOADN                            R14 8
-      438 LOADN                            R15 5
-      439 CALL                             R13 2 1
-      440 SETTABLEKS                       R13 R12 K118 ["PositionIndicatorSize"]
-      442 GETIMPORT                        R13 K127 [Vector2.new]
-      444 LOADK                            R14 K94 [0.5]
-      445 LOADN                            R15 0
-      446 CALL                             R13 2 1
-      447 SETTABLEKS                       R13 R12 K119 ["PositionIndicatorAnchor"]
-      449 SETTABLEKS                       R12 R11 K128 ["ColorValueSlider"]
-      451 DUPTABLE                         R12 K134 [{["Padding"] = 2, ["SkinToneModifierPaneSize"], ["SkinToneModifierButtonSize"], ["GridSize"], ["GridPosition"], ["GridCellSize"]}]
-      452 GETIMPORT                        R13 K91 [UDim2.new]
-      454 LOADN                            R14 1
-      455 LOADN                            R15 -8
-      456 LOADN                            R16 0
-      457 LOADN                            R17 24
-      458 CALL                             R13 4 1
-      459 SETTABLEKS                       R13 R12 K129 ["SkinToneModifierPaneSize"]
-      461 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      463 LOADN                            R14 24
-      464 LOADN                            R15 24
-      465 CALL                             R13 2 1
-      466 SETTABLEKS                       R13 R12 K130 ["SkinToneModifierButtonSize"]
-      468 GETIMPORT                        R13 K91 [UDim2.new]
-      470 LOADN                            R14 1
-      471 LOADN                            R15 0
-      472 LOADN                            R16 1
-      473 LOADN                            R17 -32
-      474 CALL                             R13 4 1
-      475 SETTABLEKS                       R13 R12 K131 ["GridSize"]
-      477 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      479 LOADN                            R14 0
-      480 LOADN                            R15 32
-      481 CALL                             R13 2 1
-      482 SETTABLEKS                       R13 R12 K132 ["GridPosition"]
-      484 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      486 LOADN                            R14 28
-      487 LOADN                            R15 28
-      488 CALL                             R13 2 1
-      489 SETTABLEKS                       R13 R12 K133 ["GridCellSize"]
-      491 SETTABLEKS                       R12 R11 K135 ["EmojiPage"]
-      493 DUPTABLE                         R12 K137 [{["Size"], ["Black"], ["GradientImage"] = "rbxasset://textures/TagEditor/huesatgradient.png", ["PositionIndicatorSize"], ["PositionIndicatorAnchor"], ["PositionIndicatorImage"] = "rbxasset://textures/TagEditor/trianglesmall.png"}]
-      494 GETIMPORT                        R13 K91 [UDim2.new]
-      496 LOADN                            R14 1
-      497 LOADN                            R15 -4
-      498 LOADN                            R16 1
-      499 LOADN                            R17 -50
-      500 CALL                             R13 4 1
-      501 SETTABLEKS                       R13 R12 K31 ["Size"]
-      503 GETIMPORT                        R13 K125 [Color3.fromRGB]
-      505 LOADN                            R14 1
-      506 LOADN                            R15 1
-      507 LOADN                            R16 1
-      508 CALL                             R13 3 1
-      509 SETTABLEKS                       R13 R12 K114 ["Black"]
-      511 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      513 LOADN                            R14 8
-      514 LOADN                            R15 5
-      515 CALL                             R13 2 1
-      516 SETTABLEKS                       R13 R12 K118 ["PositionIndicatorSize"]
-      518 GETIMPORT                        R13 K127 [Vector2.new]
-      520 LOADK                            R14 K94 [0.5]
-      521 LOADN                            R15 1
-      522 CALL                             R13 2 1
-      523 SETTABLEKS                       R13 R12 K119 ["PositionIndicatorAnchor"]
-      525 SETTABLEKS                       R12 R11 K138 ["HueSaturationPicker"]
-      527 GETTABLEKS                       R12 R10 K17 ["Icon"]
-      529 NEWTABLE                         R13 8 0
-      531 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-      533 LOADN                            R15 16
-      534 LOADN                            R16 16
-      535 CALL                             R14 2 1
-      536 SETTABLEKS                       R14 R13 K31 ["Size"]
-      538 LOADN                            R14 20
-      539 SETTABLEKS                       R14 R13 K139 ["TextSize"]
-      541 GETTABLEKS                       R14 R9 K24 ["TextPrimary"]
-      543 SETTABLEKS                       R14 R13 K25 ["IconColor"]
-      545 DUPTABLE                         R14 K141 [{["IconColor"], ["Size"], ["Padding"] = 2, ["TextSize"] = 30}]
-      546 GETTABLEKS                       R15 R9 K24 ["TextPrimary"]
-      548 SETTABLEKS                       R15 R14 K25 ["IconColor"]
-      550 GETIMPORT                        R15 K30 [UDim2.fromOffset]
-      552 LOADN                            R16 32
-      553 LOADN                            R17 32
-      554 CALL                             R15 2 1
-      555 SETTABLEKS                       R15 R14 K31 ["Size"]
-      557 SETTABLEKS                       R14 R13 K142 ["&WorldView"]
-      559 DUPTABLE                         R14 K144 [{["IconColor"], ["Size"], ["Padding"] = 2, ["TextSize"] = 28}]
-      560 GETTABLEKS                       R15 R9 K24 ["TextPrimary"]
-      562 SETTABLEKS                       R15 R14 K25 ["IconColor"]
-      564 GETIMPORT                        R15 K30 [UDim2.fromOffset]
-      566 LOADN                            R16 28
-      567 LOADN                            R17 28
-      568 CALL                             R15 2 1
-      569 SETTABLEKS                       R15 R14 K31 ["Size"]
-      571 SETTABLEKS                       R14 R13 K145 ["&Preview"]
-      573 SETTABLE                         R13 R11 R12
-      574 DUPTABLE                         R12 K155 [{["TopPaneSize"], ["TopPaneSpacing"] = 2, ["CancelButtonSize"], ["TitleTextSize"], ["MiddlePaneSize"], ["PreviewIconSize"], ["SearchBarPaneSize"], ["SearchBarSize"], ["IconNameTextSize"], ["TabsPaneSize"], ["SelectedPageSize"]}]
-      575 GETIMPORT                        R13 K91 [UDim2.new]
-      577 LOADN                            R14 1
-      578 LOADN                            R15 0
-      579 LOADN                            R16 0
-      580 LOADN                            R17 144
-      581 CALL                             R13 4 1
-      582 SETTABLEKS                       R13 R12 K146 ["TopPaneSize"]
-      584 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      586 LOADN                            R14 65
-      587 LOADN                            R15 24
-      588 CALL                             R13 2 1
-      589 SETTABLEKS                       R13 R12 K104 ["CancelButtonSize"]
-      591 GETIMPORT                        R13 K91 [UDim2.new]
-      593 LOADN                            R14 1
-      594 LOADN                            R15 0
-      595 LOADN                            R16 0
-      596 LOADN                            R17 24
-      597 CALL                             R13 4 1
-      598 SETTABLEKS                       R13 R12 K100 ["TitleTextSize"]
-      600 GETIMPORT                        R13 K91 [UDim2.new]
-      602 LOADN                            R14 1
-      603 LOADN                            R15 0
-      604 LOADN                            R16 0
-      605 LOADN                            R17 48
-      606 CALL                             R13 4 1
-      607 SETTABLEKS                       R13 R12 K148 ["MiddlePaneSize"]
-      609 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      611 LOADN                            R14 40
-      612 LOADN                            R15 40
-      613 CALL                             R13 2 1
-      614 SETTABLEKS                       R13 R12 K149 ["PreviewIconSize"]
-      616 GETIMPORT                        R13 K91 [UDim2.new]
-      618 LOADN                            R14 1
-      619 LOADN                            R15 -44
-      620 LOADN                            R16 0
-      621 LOADN                            R17 48
-      622 CALL                             R13 4 1
-      623 SETTABLEKS                       R13 R12 K150 ["SearchBarPaneSize"]
-      625 GETIMPORT                        R13 K91 [UDim2.new]
-      627 LOADN                            R14 1
-      628 LOADN                            R15 0
-      629 LOADN                            R16 0
-      630 LOADN                            R17 24
-      631 CALL                             R13 4 1
-      632 SETTABLEKS                       R13 R12 K151 ["SearchBarSize"]
-      634 GETIMPORT                        R13 K91 [UDim2.new]
-      636 LOADN                            R14 1
-      637 LOADN                            R15 0
-      638 LOADN                            R16 0
-      639 LOADN                            R17 20
-      640 CALL                             R13 4 1
-      641 SETTABLEKS                       R13 R12 K152 ["IconNameTextSize"]
-      643 GETIMPORT                        R13 K91 [UDim2.new]
-      645 LOADN                            R14 1
-      646 LOADN                            R15 0
-      647 LOADN                            R16 0
-      648 LOADN                            R17 36
-      649 CALL                             R13 4 1
-      650 SETTABLEKS                       R13 R12 K153 ["TabsPaneSize"]
-      652 GETIMPORT                        R13 K91 [UDim2.new]
-      654 LOADN                            R14 1
-      655 LOADN                            R15 0
-      656 LOADN                            R16 1
-      657 LOADN                            R17 -144
-      658 CALL                             R13 4 1
-      659 SETTABLEKS                       R13 R12 K154 ["SelectedPageSize"]
-      661 SETTABLEKS                       R12 R11 K156 ["IconPicker"]
-      663 DUPTABLE                         R12 K158 [{"GridCellSize", "GridCellPadding"}]
-      664 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      666 LOADN                            R14 24
-      667 LOADN                            R15 24
-      668 CALL                             R13 2 1
-      669 SETTABLEKS                       R13 R12 K133 ["GridCellSize"]
-      671 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      673 LOADN                            R14 4
-      674 LOADN                            R15 4
-      675 CALL                             R13 2 1
-      676 SETTABLEKS                       R13 R12 K157 ["GridCellPadding"]
-      678 SETTABLEKS                       R12 R11 K159 ["IconsPage"]
-      680 DUPTABLE                         R12 K163 [{"SplitPaneMinsizes", "SplitPaneInitialSizes", "SoloTopPaneSize"}]
-      681 NEWTABLE                         R13 0 2
-      683 GETIMPORT                        R14 K165 [UDim.new]
-      685 LOADN                            R15 0
-      686 LOADN                            R16 100
-      687 CALL                             R14 2 1
-      688 GETIMPORT                        R15 K165 [UDim.new]
-      690 LOADN                            R16 0
-      691 LOADN                            R17 60
-      692 CALL                             R15 2 -1
-      693 SETLIST                          R13 R14 -1 [1]
-      695 SETTABLEKS                       R13 R12 K160 ["SplitPaneMinsizes"]
-      697 NEWTABLE                         R13 0 2
-      699 GETIMPORT                        R14 K165 [UDim.new]
-      701 LOADK                            R15 K94 [0.5]
-      702 LOADN                            R16 0
-      703 CALL                             R14 2 1
-      704 GETIMPORT                        R15 K165 [UDim.new]
-      706 LOADK                            R16 K94 [0.5]
-      707 LOADN                            R17 0
-      708 CALL                             R15 2 -1
-      709 SETLIST                          R13 R14 -1 [1]
-      711 SETTABLEKS                       R13 R12 K161 ["SplitPaneInitialSizes"]
-      713 GETIMPORT                        R13 K91 [UDim2.new]
-      715 LOADN                            R14 1
-      716 LOADN                            R15 0
-      717 LOADN                            R16 1
-      718 LOADN                            R17 -35
-      719 CALL                             R13 4 1
-      720 SETTABLEKS                       R13 R12 K162 ["SoloTopPaneSize"]
-      722 SETTABLEKS                       R12 R11 K166 ["MainGui"]
-      724 DUPTABLE                         R12 K172 [{["Height"] = 30, ["EditingSize"], ["TextInputSize"], ["Spacing"] = 9, ["IconColorHover"], ["IconColor"], ["IconSize"]}]
-      725 GETIMPORT                        R13 K91 [UDim2.new]
-      727 LOADN                            R14 1
-      728 LOADN                            R15 0
-      729 LOADN                            R16 0
-      730 LOADN                            R17 30
-      731 CALL                             R13 4 1
-      732 SETTABLEKS                       R13 R12 K168 ["EditingSize"]
-      734 GETIMPORT                        R13 K91 [UDim2.new]
-      736 LOADN                            R14 1
-      737 LOADN                            R15 -30
-      738 LOADN                            R16 0
-      739 LOADN                            R17 30
-      740 CALL                             R13 4 1
-      741 SETTABLEKS                       R13 R12 K97 ["TextInputSize"]
-      743 GETTABLEKS                       R13 R9 K173 ["ActionEnabled"]
-      745 SETTABLEKS                       R13 R12 K170 ["IconColorHover"]
-      747 GETTABLEKS                       R13 R9 K173 ["ActionEnabled"]
-      749 SETTABLEKS                       R13 R12 K25 ["IconColor"]
-      751 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      753 LOADN                            R14 16
-      754 LOADN                            R15 16
-      755 CALL                             R13 2 1
-      756 SETTABLEKS                       R13 R12 K171 ["IconSize"]
-      758 SETTABLEKS                       R12 R11 K174 ["NewTagTextInput"]
-      760 DUPTABLE                         R12 K183 [{["SearchBarPaneSize"], ["SearchBarSize"], ["NewTagRowSize"], ["WorldViewButtonSize"], ["ButtonSize"], ["Padding"], ["RowSpacing"] = 9, ["NewGroupIcon"] = "rbxasset://textures/TagEditor/Folder.png", ["DeleteIcon"] = "rbxasset://textures/TagEditor/Trash.png"}]
-      761 GETIMPORT                        R13 K91 [UDim2.new]
-      763 LOADN                            R14 1
-      764 LOADN                            R15 -8
-      765 LOADN                            R16 0
-      766 LOADN                            R17 30
-      767 CALL                             R13 4 1
-      768 SETTABLEKS                       R13 R12 K150 ["SearchBarPaneSize"]
-      770 GETIMPORT                        R13 K91 [UDim2.new]
-      772 LOADN                            R14 1
-      773 LOADN                            R15 -60
-      774 LOADN                            R16 0
-      775 LOADN                            R17 30
-      776 CALL                             R13 4 1
-      777 SETTABLEKS                       R13 R12 K151 ["SearchBarSize"]
-      779 GETIMPORT                        R13 K91 [UDim2.new]
-      781 LOADN                            R14 1
-      782 LOADN                            R15 -8
-      783 LOADN                            R16 0
-      784 LOADN                            R17 30
-      785 CALL                             R13 4 1
-      786 SETTABLEKS                       R13 R12 K175 ["NewTagRowSize"]
-      788 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      790 LOADN                            R14 98
-      791 LOADN                            R15 30
-      792 CALL                             R13 2 1
-      793 SETTABLEKS                       R13 R12 K176 ["WorldViewButtonSize"]
-      795 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      797 LOADN                            R14 24
-      798 LOADN                            R15 24
-      799 CALL                             R13 2 1
-      800 SETTABLEKS                       R13 R12 K177 ["ButtonSize"]
-      802 DUPTABLE                         R13 K184 [{["Top"] = 5, ["Bottom"] = 5, ["Left"] = 0, ["Right"] = 0}]
-      803 SETTABLEKS                       R13 R12 K57 ["Padding"]
-      805 SETTABLEKS                       R12 R11 K185 ["TagTopPane"]
-      807 DUPTABLE                         R12 K188 [{["Size"], ["Spacing"], ["CanvasYPadding"] = 14}]
-      808 GETIMPORT                        R13 K91 [UDim2.new]
-      810 LOADN                            R14 1
-      811 LOADN                            R15 0
-      812 LOADN                            R16 1
-      813 LOADN                            R17 -60
-      814 CALL                             R13 4 1
-      815 SETTABLEKS                       R13 R12 K31 ["Size"]
-      817 GETIMPORT                        R13 K165 [UDim.new]
-      819 LOADN                            R14 0
-      820 LOADN                            R15 1
-      821 CALL                             R13 2 1
-      822 SETTABLEKS                       R13 R12 K20 ["Spacing"]
-      824 SETTABLEKS                       R12 R11 K189 ["TagListView"]
-      826 DUPTABLE                         R12 K209 [{["CheckboxSize"], ["Size"], ["Spacing"] = 9, ["TextSize"], ["GroupTextSize"], ["AssignIcon"] = "rbxasset://textures/TagEditor/Add.png", ["AssignIconColor"], ["UnassignIcon"] = "rbxasset://textures/TagEditor/Remove.png", ["UnassignIconColor"], ["PaddingIndented"], ["PaddingUnindented"] = 0, ["EditAssignmentsIcon"] = "rbxasset://textures/TagEditor/Compose.png", ["StopAssigningIcon"] = "rbxasset://textures/TagEditor/Close.png", ["ArrowColor"], ["ClosedArrowImage"] = "rbxassetid://2606412312", ["OpenArrowImage"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png"}]
-      827 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      829 LOADN                            R14 24
-      830 LOADN                            R15 24
-      831 CALL                             R13 2 1
-      832 SETTABLEKS                       R13 R12 K190 ["CheckboxSize"]
-      834 GETIMPORT                        R13 K91 [UDim2.new]
-      836 LOADN                            R14 1
-      837 LOADN                            R15 0
-      838 LOADN                            R16 0
-      839 LOADN                            R17 24
-      840 CALL                             R13 4 1
-      841 SETTABLEKS                       R13 R12 K31 ["Size"]
-      843 GETIMPORT                        R13 K91 [UDim2.new]
-      845 LOADN                            R14 1
-      846 LOADN                            R15 -100
-      847 LOADN                            R16 0
-      848 LOADN                            R17 24
-      849 CALL                             R13 4 1
-      850 SETTABLEKS                       R13 R12 K139 ["TextSize"]
-      852 GETIMPORT                        R13 K91 [UDim2.new]
-      854 LOADN                            R14 1
-      855 LOADN                            R15 -108
-      856 LOADN                            R16 0
-      857 LOADN                            R17 24
-      858 CALL                             R13 4 1
-      859 SETTABLEKS                       R13 R12 K191 ["GroupTextSize"]
-      861 GETTABLEKS                       R13 R9 K210 ["PrimaryMain"]
-      863 SETTABLEKS                       R13 R12 K194 ["AssignIconColor"]
-      865 GETTABLEKS                       R13 R9 K211 ["ErrorMain"]
-      867 SETTABLEKS                       R13 R12 K197 ["UnassignIconColor"]
-      869 DUPTABLE                         R13 K212 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 14, ["Right"] = 0}]
-      870 SETTABLEKS                       R13 R12 K198 ["PaddingIndented"]
-      872 GETTABLEKS                       R13 R9 K24 ["TextPrimary"]
-      874 SETTABLEKS                       R13 R12 K204 ["ArrowColor"]
-      876 SETTABLEKS                       R12 R11 K213 ["TagListRow"]
-      878 DUPTABLE                         R12 K218 [{["Size"], ["Spacing"] = 9, ["SpacerSize"], ["TextSize"], ["IconColorActive"], ["IconColorInactive"], ["EditAssignmentsIcon"] = "rbxasset://textures/TagEditor/Compose.png", ["StopAssigningIcon"] = "rbxasset://textures/TagEditor/Close.png", ["ArrowColor"], ["ClosedArrowImage"] = "rbxasset://textures/TagEditor/rightarrow.png", ["OpenArrowImage"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png"}]
-      879 GETIMPORT                        R13 K91 [UDim2.new]
-      881 LOADN                            R14 1
-      882 LOADN                            R15 0
-      883 LOADN                            R16 0
-      884 LOADN                            R17 24
-      885 CALL                             R13 4 1
-      886 SETTABLEKS                       R13 R12 K31 ["Size"]
-      888 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      890 LOADN                            R14 24
-      891 LOADN                            R15 24
-      892 CALL                             R13 2 1
-      893 SETTABLEKS                       R13 R12 K214 ["SpacerSize"]
-      895 GETIMPORT                        R13 K91 [UDim2.new]
-      897 LOADN                            R14 1
-      898 LOADN                            R15 -108
-      899 LOADN                            R16 0
-      900 LOADN                            R17 24
-      901 CALL                             R13 4 1
-      902 SETTABLEKS                       R13 R12 K139 ["TextSize"]
-      904 GETTABLEKS                       R13 R9 K219 ["TextContrast"]
-      906 SETTABLEKS                       R13 R12 K215 ["IconColorActive"]
-      908 GETTABLEKS                       R13 R9 K173 ["ActionEnabled"]
-      910 SETTABLEKS                       R13 R12 K216 ["IconColorInactive"]
-      912 GETTABLEKS                       R13 R9 K24 ["TextPrimary"]
-      914 SETTABLEKS                       R13 R12 K204 ["ArrowColor"]
-      916 SETTABLEKS                       R12 R11 K220 ["TagListGroupRow"]
-      918 DUPTABLE                         R12 K221 [{["CheckboxSize"], ["Size"], ["TextSize"], ["AssignIcon"] = "rbxasset://textures/TagEditor/Add.png", ["AssignIconColor"], ["Spacing"] = 9, ["PaddingIndented"]}]
-      919 GETIMPORT                        R13 K30 [UDim2.fromOffset]
-      921 LOADN                            R14 24
-      922 LOADN                            R15 24
-      923 CALL                             R13 2 1
-      924 SETTABLEKS                       R13 R12 K190 ["CheckboxSize"]
-      926 GETIMPORT                        R13 K91 [UDim2.new]
-      928 LOADN                            R14 1
-      929 LOADN                            R15 0
-      930 LOADN                            R16 0
-      931 LOADN                            R17 24
-      932 CALL                             R13 4 1
-      933 SETTABLEKS                       R13 R12 K31 ["Size"]
-      935 GETIMPORT                        R13 K91 [UDim2.new]
-      937 LOADN                            R14 1
-      938 LOADN                            R15 -100
-      939 LOADN                            R16 0
-      940 LOADN                            R17 24
-      941 CALL                             R13 4 1
-      942 SETTABLEKS                       R13 R12 K139 ["TextSize"]
-      944 GETTABLEKS                       R13 R9 K210 ["PrimaryMain"]
-      946 SETTABLEKS                       R13 R12 K194 ["AssignIconColor"]
-      948 DUPTABLE                         R13 K212 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 14, ["Right"] = 0}]
-      949 SETTABLEKS                       R13 R12 K198 ["PaddingIndented"]
-      951 SETTABLEKS                       R12 R11 K222 ["TagListUnknownRow"]
-      953 NEWTABLE                         R12 0 0
-      955 SETTABLEKS                       R12 R11 K223 ["TagSettingsPane"]
-      957 DUPTABLE                         R12 K232 [{["Size"], ["CanvasSize"], ["Padding"] = 4, ["Spacing"], ["GroupRow"], ["VisualizeAsRow"], ["TaggedInstancesRow"], ["ShowTextRow"], ["AlwaysOnTopRow"], ["IconRow"], ["ColorRow"]}]
-      958 GETIMPORT                        R13 K91 [UDim2.new]
-      960 LOADN                            R14 1
-      961 LOADN                            R15 0
-      962 LOADN                            R16 1
-      963 LOADN                            R17 -30
-      964 CALL                             R13 4 1
-      965 SETTABLEKS                       R13 R12 K31 ["Size"]
-      967 GETIMPORT                        R13 K91 [UDim2.new]
-      969 LOADN                            R14 1
-      970 LOADN                            R15 0
-      971 LOADN                            R16 0
-      972 LOADN                            R17 164
-      973 CALL                             R13 4 1
-      974 SETTABLEKS                       R13 R12 K224 ["CanvasSize"]
-      976 GETIMPORT                        R13 K165 [UDim.new]
-      978 LOADN                            R14 0
-      979 LOADN                            R15 2
-      980 CALL                             R13 2 1
-      981 SETTABLEKS                       R13 R12 K20 ["Spacing"]
-      983 DUPTABLE                         R13 K238 [{["Size"], ["Icon"] = "rbxasset://textures/TagEditor/rightarrow.png", ["UnassignIcon"] = "rbxasset://textures/TagEditor/Remove.png", ["NewGroupIcon"] = "rbxasset://textures/TagEditor/Add.png", ["DropDownWidth"] = 170, ["ItemHeight"] = 30, ["MaxHeight"] = 150}]
-      984 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-      986 LOADN                            R15 24
-      987 LOADN                            R16 24
-      988 CALL                             R14 2 1
-      989 SETTABLEKS                       R14 R13 K31 ["Size"]
-      991 SETTABLEKS                       R13 R12 K225 ["GroupRow"]
-      993 DUPTABLE                         R13 K240 [{["Size"], ["Icon"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png", ["DropDownWidth"] = 120, ["ItemHeight"] = 30, ["MaxHeight"] = 150}]
-      994 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-      996 LOADN                            R15 90
-      997 LOADN                            R16 24
-      998 CALL                             R14 2 1
-      999 SETTABLEKS                       R14 R13 K31 ["Size"]
-     1001 SETTABLEKS                       R13 R12 K226 ["VisualizeAsRow"]
-     1003 DUPTABLE                         R13 K241 [{["Icon"] = "rbxasset://textures/TagEditor/rightarrow.png", ["Size"]}]
-     1004 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-     1006 LOADN                            R15 24
-     1007 LOADN                            R16 24
-     1008 CALL                             R14 2 1
-     1009 SETTABLEKS                       R14 R13 K31 ["Size"]
-     1011 SETTABLEKS                       R13 R12 K227 ["TaggedInstancesRow"]
-     1013 DUPTABLE                         R13 K242 [{"Size"}]
-     1014 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-     1016 LOADN                            R15 16
-     1017 LOADN                            R16 16
-     1018 CALL                             R14 2 1
-     1019 SETTABLEKS                       R14 R13 K31 ["Size"]
-     1021 SETTABLEKS                       R13 R12 K228 ["ShowTextRow"]
-     1023 DUPTABLE                         R13 K242 [{"Size"}]
-     1024 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-     1026 LOADN                            R15 16
-     1027 LOADN                            R16 16
-     1028 CALL                             R14 2 1
-     1029 SETTABLEKS                       R14 R13 K31 ["Size"]
-     1031 SETTABLEKS                       R13 R12 K229 ["AlwaysOnTopRow"]
-     1033 DUPTABLE                         R13 K242 [{"Size"}]
-     1034 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-     1036 LOADN                            R15 18
-     1037 LOADN                            R16 16
-     1038 CALL                             R14 2 1
-     1039 SETTABLEKS                       R14 R13 K31 ["Size"]
-     1041 SETTABLEKS                       R13 R12 K230 ["IconRow"]
-     1043 DUPTABLE                         R13 K244 [{["Size"], ["Icon"] = "rbxasset://textures/ui/InGameMenu/WhiteSquare.png"}]
-     1044 GETIMPORT                        R14 K30 [UDim2.fromOffset]
-     1046 LOADN                            R15 24
-     1047 LOADN                            R16 24
-     1048 CALL                             R14 2 1
-     1049 SETTABLEKS                       R14 R13 K31 ["Size"]
-     1051 SETTABLEKS                       R13 R12 K231 ["ColorRow"]
-     1053 SETTABLEKS                       R12 R11 K245 ["TagSettingsListView"]
-     1055 DUPTABLE                         R12 K246 [{["Size"], ["TextSize"], ["Spacing"] = 10}]
-     1056 GETIMPORT                        R13 K91 [UDim2.new]
-     1058 LOADN                            R14 1
-     1059 LOADN                            R15 0
-     1060 LOADN                            R16 0
-     1061 LOADN                            R17 24
-     1062 CALL                             R13 4 1
-     1063 SETTABLEKS                       R13 R12 K31 ["Size"]
-     1065 GETIMPORT                        R13 K91 [UDim2.new]
-     1067 LOADN                            R14 1
-     1068 LOADN                            R15 -40
-     1069 LOADN                            R16 0
-     1070 LOADN                            R17 24
-     1071 CALL                             R13 4 1
-     1072 SETTABLEKS                       R13 R12 K139 ["TextSize"]
-     1074 SETTABLEKS                       R12 R11 K247 ["TagSettingRow"]
-     1076 DUPTABLE                         R12 K248 [{["ClosedArrowImage"] = "rbxasset://textures/TagEditor/rightarrow.png", ["OpenArrowImage"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png", ["Size"], ["Spacing"] = 10}]
-     1077 GETIMPORT                        R13 K91 [UDim2.new]
-     1079 LOADN                            R14 1
-     1080 LOADN                            R15 0
-     1081 LOADN                            R16 0
-     1082 LOADN                            R17 30
-     1083 CALL                             R13 4 1
-     1084 SETTABLEKS                       R13 R12 K31 ["Size"]
-     1086 SETTABLEKS                       R12 R11 K249 ["TagSettingsToggleButton"]
-     1088 DUPCLOSURE                       R12 K250 [PROTO_0]
-     1089 CAPTURE                          VAL R3
-     1090 CAPTURE                          VAL R6
-     1091 CAPTURE                          VAL R7
-     1092 CAPTURE                          VAL R5
-     1093 CAPTURE                          VAL R11
-     1094 RETURN                           R12 1
+      304 GETIMPORT                        R13 K91 [UDim2.new]
+      306 LOADK                            R14 K92 [0.5]
+      307 LOADN                            R15 0
+      308 LOADN                            R16 1
+      309 LOADN                            R17 0
+      310 CALL                             R13 4 1
+      311 SETTABLEKS                       R13 R12 K88 ["PickerSize"]
+      313 SETTABLEKS                       R12 R11 K93 ["ColorPicker"]
+      315 DUPTABLE                         R12 K96 [{["Size"], ["Spacing"] = 7, ["TextInputSize"]}]
+      316 GETIMPORT                        R13 K91 [UDim2.new]
+      318 LOADK                            R14 K92 [0.5]
+      319 LOADN                            R15 0
+      320 LOADN                            R16 0
+      321 LOADN                            R17 96
+      322 CALL                             R13 4 1
+      323 SETTABLEKS                       R13 R12 K31 ["Size"]
+      325 GETIMPORT                        R13 K91 [UDim2.new]
+      327 LOADN                            R14 1
+      328 LOADN                            R15 0
+      329 LOADN                            R16 0
+      330 LOADN                            R17 24
+      331 CALL                             R13 4 1
+      332 SETTABLEKS                       R13 R12 K95 ["TextInputSize"]
+      334 SETTABLEKS                       R12 R11 K97 ["ColorPropertiesPanel"]
+      336 DUPTABLE                         R12 K110 [{["Size"], ["Spacing"] = 5, ["TitleTextSize"], ["ButtonsPaneSize"], ["ButtonsPaneSpacing"] = 10, ["ButtonsPanePadding"] = 8, ["CancelButtonSize"], ["SubmitButtonSize"], ["ColorPaneSize"], ["ColorPaneSpacing"] = 10, ["ColorPanePadding"] = 2, ["ColorPreviewSize"], ["PreviewTitleSize"]}]
+      337 GETIMPORT                        R13 K91 [UDim2.new]
+      339 LOADN                            R14 1
+      340 LOADN                            R15 0
+      341 LOADN                            R16 0
+      342 LOADN                            R17 72
+      343 CALL                             R13 4 1
+      344 SETTABLEKS                       R13 R12 K31 ["Size"]
+      346 GETIMPORT                        R13 K91 [UDim2.new]
+      348 LOADN                            R14 1
+      349 LOADN                            R15 -48
+      350 LOADN                            R16 0
+      351 LOADN                            R17 24
+      352 CALL                             R13 4 1
+      353 SETTABLEKS                       R13 R12 K98 ["TitleTextSize"]
+      355 GETIMPORT                        R13 K91 [UDim2.new]
+      357 LOADN                            R14 1
+      358 LOADN                            R15 0
+      359 LOADN                            R16 0
+      360 LOADN                            R17 24
+      361 CALL                             R13 4 1
+      362 SETTABLEKS                       R13 R12 K99 ["ButtonsPaneSize"]
+      364 GETIMPORT                        R13 K91 [UDim2.new]
+      366 LOADK                            R14 K92 [0.5]
+      367 LOADN                            R15 0
+      368 LOADN                            R16 0
+      369 LOADN                            R17 24
+      370 CALL                             R13 4 1
+      371 SETTABLEKS                       R13 R12 K102 ["CancelButtonSize"]
+      373 GETIMPORT                        R13 K91 [UDim2.new]
+      375 LOADK                            R14 K92 [0.5]
+      376 LOADN                            R15 0
+      377 LOADN                            R16 0
+      378 LOADN                            R17 24
+      379 CALL                             R13 4 1
+      380 SETTABLEKS                       R13 R12 K103 ["SubmitButtonSize"]
+      382 GETIMPORT                        R13 K91 [UDim2.new]
+      384 LOADN                            R14 1
+      385 LOADN                            R15 0
+      386 LOADN                            R16 0
+      387 LOADN                            R17 26
+      388 CALL                             R13 4 1
+      389 SETTABLEKS                       R13 R12 K104 ["ColorPaneSize"]
+      391 GETIMPORT                        R13 K91 [UDim2.new]
+      393 LOADK                            R14 K92 [0.5]
+      394 LOADN                            R15 0
+      395 LOADN                            R16 0
+      396 LOADN                            R17 24
+      397 CALL                             R13 4 1
+      398 SETTABLEKS                       R13 R12 K108 ["ColorPreviewSize"]
+      400 GETIMPORT                        R13 K91 [UDim2.new]
+      402 LOADK                            R14 K92 [0.5]
+      403 LOADN                            R15 0
+      404 LOADN                            R16 0
+      405 LOADN                            R17 24
+      406 CALL                             R13 4 1
+      407 SETTABLEKS                       R13 R12 K109 ["PreviewTitleSize"]
+      409 SETTABLEKS                       R12 R11 K111 ["ColorPickerTopControls"]
+      411 DUPTABLE                         R12 K120 [{["Size"], ["Black"], ["White"], ["GradientImage"] = "rbxasset://textures/TagEditor/lineargradient.png", ["PositionIndicatorSize"], ["PositionIndicatorAnchor"], ["PositionIndicatorImage"] = "rbxasset://textures/TagEditor/trianglesmall.png"}]
+      412 GETIMPORT                        R13 K91 [UDim2.new]
+      414 LOADN                            R14 1
+      415 LOADN                            R15 -4
+      416 LOADN                            R16 0
+      417 LOADN                            R17 25
+      418 CALL                             R13 4 1
+      419 SETTABLEKS                       R13 R12 K31 ["Size"]
+      421 GETIMPORT                        R13 K123 [Color3.fromRGB]
+      423 LOADN                            R14 0
+      424 LOADN                            R15 0
+      425 LOADN                            R16 0
+      426 CALL                             R13 3 1
+      427 SETTABLEKS                       R13 R12 K112 ["Black"]
+      429 GETIMPORT                        R13 K123 [Color3.fromRGB]
+      431 LOADN                            R14 1
+      432 LOADN                            R15 1
+      433 LOADN                            R16 1
+      434 CALL                             R13 3 1
+      435 SETTABLEKS                       R13 R12 K113 ["White"]
+      437 GETIMPORT                        R13 K91 [UDim2.new]
+      439 LOADN                            R14 0
+      440 LOADN                            R15 8
+      441 LOADN                            R16 0
+      442 LOADN                            R17 5
+      443 CALL                             R13 4 1
+      444 SETTABLEKS                       R13 R12 K116 ["PositionIndicatorSize"]
+      446 GETIMPORT                        R13 K125 [Vector2.new]
+      448 LOADK                            R14 K92 [0.5]
+      449 LOADN                            R15 0
+      450 CALL                             R13 2 1
+      451 SETTABLEKS                       R13 R12 K117 ["PositionIndicatorAnchor"]
+      453 SETTABLEKS                       R12 R11 K126 ["ColorValueSlider"]
+      455 DUPTABLE                         R12 K132 [{["Padding"] = 2, ["SkinToneModifierPaneSize"], ["SkinToneModifierButtonSize"], ["GridSize"], ["GridPosition"], ["GridCellSize"]}]
+      456 GETIMPORT                        R13 K91 [UDim2.new]
+      458 LOADN                            R14 1
+      459 LOADN                            R15 -8
+      460 LOADN                            R16 0
+      461 LOADN                            R17 24
+      462 CALL                             R13 4 1
+      463 SETTABLEKS                       R13 R12 K127 ["SkinToneModifierPaneSize"]
+      465 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      467 LOADN                            R14 24
+      468 LOADN                            R15 24
+      469 CALL                             R13 2 1
+      470 SETTABLEKS                       R13 R12 K128 ["SkinToneModifierButtonSize"]
+      472 GETIMPORT                        R13 K91 [UDim2.new]
+      474 LOADN                            R14 1
+      475 LOADN                            R15 0
+      476 LOADN                            R16 1
+      477 LOADN                            R17 -32
+      478 CALL                             R13 4 1
+      479 SETTABLEKS                       R13 R12 K129 ["GridSize"]
+      481 GETIMPORT                        R13 K91 [UDim2.new]
+      483 LOADN                            R14 0
+      484 LOADN                            R15 0
+      485 LOADN                            R16 0
+      486 LOADN                            R17 32
+      487 CALL                             R13 4 1
+      488 SETTABLEKS                       R13 R12 K130 ["GridPosition"]
+      490 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      492 LOADN                            R14 28
+      493 LOADN                            R15 28
+      494 CALL                             R13 2 1
+      495 SETTABLEKS                       R13 R12 K131 ["GridCellSize"]
+      497 SETTABLEKS                       R12 R11 K133 ["EmojiPage"]
+      499 DUPTABLE                         R12 K135 [{["Size"], ["Black"], ["GradientImage"] = "rbxasset://textures/TagEditor/huesatgradient.png", ["PositionIndicatorSize"], ["PositionIndicatorAnchor"], ["PositionIndicatorImage"] = "rbxasset://textures/TagEditor/trianglesmall.png"}]
+      500 GETIMPORT                        R13 K91 [UDim2.new]
+      502 LOADN                            R14 1
+      503 LOADN                            R15 -4
+      504 LOADN                            R16 1
+      505 LOADN                            R17 -50
+      506 CALL                             R13 4 1
+      507 SETTABLEKS                       R13 R12 K31 ["Size"]
+      509 GETIMPORT                        R13 K123 [Color3.fromRGB]
+      511 LOADN                            R14 1
+      512 LOADN                            R15 1
+      513 LOADN                            R16 1
+      514 CALL                             R13 3 1
+      515 SETTABLEKS                       R13 R12 K112 ["Black"]
+      517 GETIMPORT                        R13 K91 [UDim2.new]
+      519 LOADN                            R14 0
+      520 LOADN                            R15 8
+      521 LOADN                            R16 0
+      522 LOADN                            R17 5
+      523 CALL                             R13 4 1
+      524 SETTABLEKS                       R13 R12 K116 ["PositionIndicatorSize"]
+      526 GETIMPORT                        R13 K125 [Vector2.new]
+      528 LOADK                            R14 K92 [0.5]
+      529 LOADN                            R15 1
+      530 CALL                             R13 2 1
+      531 SETTABLEKS                       R13 R12 K117 ["PositionIndicatorAnchor"]
+      533 SETTABLEKS                       R12 R11 K136 ["HueSaturationPicker"]
+      535 GETTABLEKS                       R12 R10 K17 ["Icon"]
+      537 NEWTABLE                         R13 8 0
+      539 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+      541 LOADN                            R15 16
+      542 LOADN                            R16 16
+      543 CALL                             R14 2 1
+      544 SETTABLEKS                       R14 R13 K31 ["Size"]
+      546 LOADN                            R14 20
+      547 SETTABLEKS                       R14 R13 K137 ["TextSize"]
+      549 GETTABLEKS                       R14 R9 K24 ["TextPrimary"]
+      551 SETTABLEKS                       R14 R13 K25 ["IconColor"]
+      553 DUPTABLE                         R14 K139 [{["IconColor"], ["Size"], ["Padding"] = 2, ["TextSize"] = 30}]
+      554 GETTABLEKS                       R15 R9 K24 ["TextPrimary"]
+      556 SETTABLEKS                       R15 R14 K25 ["IconColor"]
+      558 GETIMPORT                        R15 K30 [UDim2.fromOffset]
+      560 LOADN                            R16 32
+      561 LOADN                            R17 32
+      562 CALL                             R15 2 1
+      563 SETTABLEKS                       R15 R14 K31 ["Size"]
+      565 SETTABLEKS                       R14 R13 K140 ["&WorldView"]
+      567 DUPTABLE                         R14 K142 [{["IconColor"], ["Size"], ["Padding"] = 2, ["TextSize"] = 28}]
+      568 GETTABLEKS                       R15 R9 K24 ["TextPrimary"]
+      570 SETTABLEKS                       R15 R14 K25 ["IconColor"]
+      572 GETIMPORT                        R15 K30 [UDim2.fromOffset]
+      574 LOADN                            R16 28
+      575 LOADN                            R17 28
+      576 CALL                             R15 2 1
+      577 SETTABLEKS                       R15 R14 K31 ["Size"]
+      579 SETTABLEKS                       R14 R13 K143 ["&Preview"]
+      581 SETTABLE                         R13 R11 R12
+      582 DUPTABLE                         R12 K153 [{["TopPaneSize"], ["TopPaneSpacing"] = 2, ["CancelButtonSize"], ["TitleTextSize"], ["MiddlePaneSize"], ["PreviewIconSize"], ["SearchBarPaneSize"], ["SearchBarSize"], ["IconNameTextSize"], ["TabsPaneSize"], ["SelectedPageSize"]}]
+      583 GETIMPORT                        R13 K91 [UDim2.new]
+      585 LOADN                            R14 1
+      586 LOADN                            R15 0
+      587 LOADN                            R16 0
+      588 LOADN                            R17 144
+      589 CALL                             R13 4 1
+      590 SETTABLEKS                       R13 R12 K144 ["TopPaneSize"]
+      592 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      594 LOADN                            R14 65
+      595 LOADN                            R15 24
+      596 CALL                             R13 2 1
+      597 SETTABLEKS                       R13 R12 K102 ["CancelButtonSize"]
+      599 GETIMPORT                        R13 K91 [UDim2.new]
+      601 LOADN                            R14 1
+      602 LOADN                            R15 0
+      603 LOADN                            R16 0
+      604 LOADN                            R17 24
+      605 CALL                             R13 4 1
+      606 SETTABLEKS                       R13 R12 K98 ["TitleTextSize"]
+      608 GETIMPORT                        R13 K91 [UDim2.new]
+      610 LOADN                            R14 1
+      611 LOADN                            R15 0
+      612 LOADN                            R16 0
+      613 LOADN                            R17 48
+      614 CALL                             R13 4 1
+      615 SETTABLEKS                       R13 R12 K146 ["MiddlePaneSize"]
+      617 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      619 LOADN                            R14 40
+      620 LOADN                            R15 40
+      621 CALL                             R13 2 1
+      622 SETTABLEKS                       R13 R12 K147 ["PreviewIconSize"]
+      624 GETIMPORT                        R13 K91 [UDim2.new]
+      626 LOADN                            R14 1
+      627 LOADN                            R15 -44
+      628 LOADN                            R16 0
+      629 LOADN                            R17 48
+      630 CALL                             R13 4 1
+      631 SETTABLEKS                       R13 R12 K148 ["SearchBarPaneSize"]
+      633 GETIMPORT                        R13 K91 [UDim2.new]
+      635 LOADN                            R14 1
+      636 LOADN                            R15 0
+      637 LOADN                            R16 0
+      638 LOADN                            R17 24
+      639 CALL                             R13 4 1
+      640 SETTABLEKS                       R13 R12 K149 ["SearchBarSize"]
+      642 GETIMPORT                        R13 K91 [UDim2.new]
+      644 LOADN                            R14 1
+      645 LOADN                            R15 0
+      646 LOADN                            R16 0
+      647 LOADN                            R17 20
+      648 CALL                             R13 4 1
+      649 SETTABLEKS                       R13 R12 K150 ["IconNameTextSize"]
+      651 GETIMPORT                        R13 K91 [UDim2.new]
+      653 LOADN                            R14 1
+      654 LOADN                            R15 0
+      655 LOADN                            R16 0
+      656 LOADN                            R17 36
+      657 CALL                             R13 4 1
+      658 SETTABLEKS                       R13 R12 K151 ["TabsPaneSize"]
+      660 GETIMPORT                        R13 K91 [UDim2.new]
+      662 LOADN                            R14 1
+      663 LOADN                            R15 0
+      664 LOADN                            R16 1
+      665 LOADN                            R17 -144
+      666 CALL                             R13 4 1
+      667 SETTABLEKS                       R13 R12 K152 ["SelectedPageSize"]
+      669 SETTABLEKS                       R12 R11 K154 ["IconPicker"]
+      671 DUPTABLE                         R12 K156 [{"GridCellSize", "GridCellPadding"}]
+      672 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      674 LOADN                            R14 24
+      675 LOADN                            R15 24
+      676 CALL                             R13 2 1
+      677 SETTABLEKS                       R13 R12 K131 ["GridCellSize"]
+      679 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      681 LOADN                            R14 4
+      682 LOADN                            R15 4
+      683 CALL                             R13 2 1
+      684 SETTABLEKS                       R13 R12 K155 ["GridCellPadding"]
+      686 SETTABLEKS                       R12 R11 K157 ["IconsPage"]
+      688 DUPTABLE                         R12 K161 [{"SplitPaneMinsizes", "SplitPaneInitialSizes", "SoloTopPaneSize"}]
+      689 NEWTABLE                         R13 0 2
+      691 GETIMPORT                        R14 K163 [UDim.new]
+      693 LOADN                            R15 0
+      694 LOADN                            R16 100
+      695 CALL                             R14 2 1
+      696 GETIMPORT                        R15 K163 [UDim.new]
+      698 LOADN                            R16 0
+      699 LOADN                            R17 60
+      700 CALL                             R15 2 -1
+      701 SETLIST                          R13 R14 -1 [1]
+      703 SETTABLEKS                       R13 R12 K158 ["SplitPaneMinsizes"]
+      705 NEWTABLE                         R13 0 2
+      707 GETIMPORT                        R14 K163 [UDim.new]
+      709 LOADK                            R15 K92 [0.5]
+      710 LOADN                            R16 0
+      711 CALL                             R14 2 1
+      712 GETIMPORT                        R15 K163 [UDim.new]
+      714 LOADK                            R16 K92 [0.5]
+      715 LOADN                            R17 0
+      716 CALL                             R15 2 -1
+      717 SETLIST                          R13 R14 -1 [1]
+      719 SETTABLEKS                       R13 R12 K159 ["SplitPaneInitialSizes"]
+      721 GETIMPORT                        R13 K91 [UDim2.new]
+      723 LOADN                            R14 1
+      724 LOADN                            R15 0
+      725 LOADN                            R16 1
+      726 LOADN                            R17 -35
+      727 CALL                             R13 4 1
+      728 SETTABLEKS                       R13 R12 K160 ["SoloTopPaneSize"]
+      730 SETTABLEKS                       R12 R11 K164 ["MainGui"]
+      732 DUPTABLE                         R12 K170 [{["Height"] = 30, ["EditingSize"], ["TextInputSize"], ["Spacing"] = 9, ["IconColorHover"], ["IconColor"], ["IconSize"]}]
+      733 GETIMPORT                        R13 K91 [UDim2.new]
+      735 LOADN                            R14 1
+      736 LOADN                            R15 0
+      737 LOADN                            R16 0
+      738 LOADN                            R17 30
+      739 CALL                             R13 4 1
+      740 SETTABLEKS                       R13 R12 K166 ["EditingSize"]
+      742 GETIMPORT                        R13 K91 [UDim2.new]
+      744 LOADN                            R14 1
+      745 LOADN                            R15 -30
+      746 LOADN                            R16 0
+      747 LOADN                            R17 30
+      748 CALL                             R13 4 1
+      749 SETTABLEKS                       R13 R12 K95 ["TextInputSize"]
+      751 GETTABLEKS                       R13 R9 K171 ["ActionEnabled"]
+      753 SETTABLEKS                       R13 R12 K168 ["IconColorHover"]
+      755 GETTABLEKS                       R13 R9 K171 ["ActionEnabled"]
+      757 SETTABLEKS                       R13 R12 K25 ["IconColor"]
+      759 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      761 LOADN                            R14 16
+      762 LOADN                            R15 16
+      763 CALL                             R13 2 1
+      764 SETTABLEKS                       R13 R12 K169 ["IconSize"]
+      766 SETTABLEKS                       R12 R11 K172 ["NewTagTextInput"]
+      768 DUPTABLE                         R12 K181 [{["SearchBarPaneSize"], ["SearchBarSize"], ["NewTagRowSize"], ["WorldViewButtonSize"], ["ButtonSize"], ["Padding"], ["RowSpacing"] = 9, ["NewGroupIcon"] = "rbxasset://textures/TagEditor/Folder.png", ["DeleteIcon"] = "rbxasset://textures/TagEditor/Trash.png"}]
+      769 GETIMPORT                        R13 K91 [UDim2.new]
+      771 LOADN                            R14 1
+      772 LOADN                            R15 -8
+      773 LOADN                            R16 0
+      774 LOADN                            R17 30
+      775 CALL                             R13 4 1
+      776 SETTABLEKS                       R13 R12 K148 ["SearchBarPaneSize"]
+      778 GETIMPORT                        R13 K91 [UDim2.new]
+      780 LOADN                            R14 1
+      781 LOADN                            R15 -60
+      782 LOADN                            R16 0
+      783 LOADN                            R17 30
+      784 CALL                             R13 4 1
+      785 SETTABLEKS                       R13 R12 K149 ["SearchBarSize"]
+      787 GETIMPORT                        R13 K91 [UDim2.new]
+      789 LOADN                            R14 1
+      790 LOADN                            R15 -8
+      791 LOADN                            R16 0
+      792 LOADN                            R17 30
+      793 CALL                             R13 4 1
+      794 SETTABLEKS                       R13 R12 K173 ["NewTagRowSize"]
+      796 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      798 LOADN                            R14 98
+      799 LOADN                            R15 30
+      800 CALL                             R13 2 1
+      801 SETTABLEKS                       R13 R12 K174 ["WorldViewButtonSize"]
+      803 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      805 LOADN                            R14 24
+      806 LOADN                            R15 24
+      807 CALL                             R13 2 1
+      808 SETTABLEKS                       R13 R12 K175 ["ButtonSize"]
+      810 DUPTABLE                         R13 K182 [{["Top"] = 5, ["Bottom"] = 5, ["Left"] = 0, ["Right"] = 0}]
+      811 SETTABLEKS                       R13 R12 K57 ["Padding"]
+      813 SETTABLEKS                       R12 R11 K183 ["TagTopPane"]
+      815 DUPTABLE                         R12 K186 [{["Size"], ["Spacing"], ["CanvasYPadding"] = 14}]
+      816 GETIMPORT                        R13 K91 [UDim2.new]
+      818 LOADN                            R14 1
+      819 LOADN                            R15 0
+      820 LOADN                            R16 1
+      821 LOADN                            R17 -60
+      822 CALL                             R13 4 1
+      823 SETTABLEKS                       R13 R12 K31 ["Size"]
+      825 GETIMPORT                        R13 K163 [UDim.new]
+      827 LOADN                            R14 0
+      828 LOADN                            R15 1
+      829 CALL                             R13 2 1
+      830 SETTABLEKS                       R13 R12 K20 ["Spacing"]
+      832 SETTABLEKS                       R12 R11 K187 ["TagListView"]
+      834 DUPTABLE                         R12 K207 [{["CheckboxSize"], ["Size"], ["Spacing"] = 9, ["TextSize"], ["GroupTextSize"], ["AssignIcon"] = "rbxasset://textures/TagEditor/Add.png", ["AssignIconColor"], ["UnassignIcon"] = "rbxasset://textures/TagEditor/Remove.png", ["UnassignIconColor"], ["PaddingIndented"], ["PaddingUnindented"] = 0, ["EditAssignmentsIcon"] = "rbxasset://textures/TagEditor/Compose.png", ["StopAssigningIcon"] = "rbxasset://textures/TagEditor/Close.png", ["ArrowColor"], ["ClosedArrowImage"] = "rbxassetid://2606412312", ["OpenArrowImage"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png"}]
+      835 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      837 LOADN                            R14 24
+      838 LOADN                            R15 24
+      839 CALL                             R13 2 1
+      840 SETTABLEKS                       R13 R12 K188 ["CheckboxSize"]
+      842 GETIMPORT                        R13 K91 [UDim2.new]
+      844 LOADN                            R14 1
+      845 LOADN                            R15 0
+      846 LOADN                            R16 0
+      847 LOADN                            R17 24
+      848 CALL                             R13 4 1
+      849 SETTABLEKS                       R13 R12 K31 ["Size"]
+      851 GETIMPORT                        R13 K91 [UDim2.new]
+      853 LOADN                            R14 1
+      854 LOADN                            R15 -100
+      855 LOADN                            R16 0
+      856 LOADN                            R17 24
+      857 CALL                             R13 4 1
+      858 SETTABLEKS                       R13 R12 K137 ["TextSize"]
+      860 GETIMPORT                        R13 K91 [UDim2.new]
+      862 LOADN                            R14 1
+      863 LOADN                            R15 -108
+      864 LOADN                            R16 0
+      865 LOADN                            R17 24
+      866 CALL                             R13 4 1
+      867 SETTABLEKS                       R13 R12 K189 ["GroupTextSize"]
+      869 GETTABLEKS                       R13 R9 K208 ["PrimaryMain"]
+      871 SETTABLEKS                       R13 R12 K192 ["AssignIconColor"]
+      873 GETTABLEKS                       R13 R9 K209 ["ErrorMain"]
+      875 SETTABLEKS                       R13 R12 K195 ["UnassignIconColor"]
+      877 DUPTABLE                         R13 K210 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 14, ["Right"] = 0}]
+      878 SETTABLEKS                       R13 R12 K196 ["PaddingIndented"]
+      880 GETTABLEKS                       R13 R9 K24 ["TextPrimary"]
+      882 SETTABLEKS                       R13 R12 K202 ["ArrowColor"]
+      884 SETTABLEKS                       R12 R11 K211 ["TagListRow"]
+      886 DUPTABLE                         R12 K216 [{["Size"], ["Spacing"] = 9, ["SpacerSize"], ["TextSize"], ["IconColorActive"], ["IconColorInactive"], ["EditAssignmentsIcon"] = "rbxasset://textures/TagEditor/Compose.png", ["StopAssigningIcon"] = "rbxasset://textures/TagEditor/Close.png", ["ArrowColor"], ["ClosedArrowImage"] = "rbxasset://textures/TagEditor/rightarrow.png", ["OpenArrowImage"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png"}]
+      887 GETIMPORT                        R13 K91 [UDim2.new]
+      889 LOADN                            R14 1
+      890 LOADN                            R15 0
+      891 LOADN                            R16 0
+      892 LOADN                            R17 24
+      893 CALL                             R13 4 1
+      894 SETTABLEKS                       R13 R12 K31 ["Size"]
+      896 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      898 LOADN                            R14 24
+      899 LOADN                            R15 24
+      900 CALL                             R13 2 1
+      901 SETTABLEKS                       R13 R12 K212 ["SpacerSize"]
+      903 GETIMPORT                        R13 K91 [UDim2.new]
+      905 LOADN                            R14 1
+      906 LOADN                            R15 -108
+      907 LOADN                            R16 0
+      908 LOADN                            R17 24
+      909 CALL                             R13 4 1
+      910 SETTABLEKS                       R13 R12 K137 ["TextSize"]
+      912 GETTABLEKS                       R13 R9 K217 ["TextContrast"]
+      914 SETTABLEKS                       R13 R12 K213 ["IconColorActive"]
+      916 GETTABLEKS                       R13 R9 K171 ["ActionEnabled"]
+      918 SETTABLEKS                       R13 R12 K214 ["IconColorInactive"]
+      920 GETTABLEKS                       R13 R9 K24 ["TextPrimary"]
+      922 SETTABLEKS                       R13 R12 K202 ["ArrowColor"]
+      924 SETTABLEKS                       R12 R11 K218 ["TagListGroupRow"]
+      926 DUPTABLE                         R12 K219 [{["CheckboxSize"], ["Size"], ["TextSize"], ["AssignIcon"] = "rbxasset://textures/TagEditor/Add.png", ["AssignIconColor"], ["Spacing"] = 9, ["PaddingIndented"]}]
+      927 GETIMPORT                        R13 K30 [UDim2.fromOffset]
+      929 LOADN                            R14 24
+      930 LOADN                            R15 24
+      931 CALL                             R13 2 1
+      932 SETTABLEKS                       R13 R12 K188 ["CheckboxSize"]
+      934 GETIMPORT                        R13 K91 [UDim2.new]
+      936 LOADN                            R14 1
+      937 LOADN                            R15 0
+      938 LOADN                            R16 0
+      939 LOADN                            R17 24
+      940 CALL                             R13 4 1
+      941 SETTABLEKS                       R13 R12 K31 ["Size"]
+      943 GETIMPORT                        R13 K91 [UDim2.new]
+      945 LOADN                            R14 1
+      946 LOADN                            R15 -100
+      947 LOADN                            R16 0
+      948 LOADN                            R17 24
+      949 CALL                             R13 4 1
+      950 SETTABLEKS                       R13 R12 K137 ["TextSize"]
+      952 GETTABLEKS                       R13 R9 K208 ["PrimaryMain"]
+      954 SETTABLEKS                       R13 R12 K192 ["AssignIconColor"]
+      956 DUPTABLE                         R13 K210 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 14, ["Right"] = 0}]
+      957 SETTABLEKS                       R13 R12 K196 ["PaddingIndented"]
+      959 SETTABLEKS                       R12 R11 K220 ["TagListUnknownRow"]
+      961 NEWTABLE                         R12 0 0
+      963 SETTABLEKS                       R12 R11 K221 ["TagSettingsPane"]
+      965 DUPTABLE                         R12 K230 [{["Size"], ["CanvasSize"], ["Padding"] = 4, ["Spacing"], ["GroupRow"], ["VisualizeAsRow"], ["TaggedInstancesRow"], ["ShowTextRow"], ["AlwaysOnTopRow"], ["IconRow"], ["ColorRow"]}]
+      966 GETIMPORT                        R13 K91 [UDim2.new]
+      968 LOADN                            R14 1
+      969 LOADN                            R15 0
+      970 LOADN                            R16 1
+      971 LOADN                            R17 -30
+      972 CALL                             R13 4 1
+      973 SETTABLEKS                       R13 R12 K31 ["Size"]
+      975 GETIMPORT                        R13 K91 [UDim2.new]
+      977 LOADN                            R14 1
+      978 LOADN                            R15 0
+      979 LOADN                            R16 0
+      980 LOADN                            R17 164
+      981 CALL                             R13 4 1
+      982 SETTABLEKS                       R13 R12 K222 ["CanvasSize"]
+      984 GETIMPORT                        R13 K163 [UDim.new]
+      986 LOADN                            R14 0
+      987 LOADN                            R15 2
+      988 CALL                             R13 2 1
+      989 SETTABLEKS                       R13 R12 K20 ["Spacing"]
+      991 DUPTABLE                         R13 K236 [{["Size"], ["Icon"] = "rbxasset://textures/TagEditor/rightarrow.png", ["UnassignIcon"] = "rbxasset://textures/TagEditor/Remove.png", ["NewGroupIcon"] = "rbxasset://textures/TagEditor/Add.png", ["DropDownWidth"] = 170, ["ItemHeight"] = 30, ["MaxHeight"] = 150}]
+      992 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+      994 LOADN                            R15 24
+      995 LOADN                            R16 24
+      996 CALL                             R14 2 1
+      997 SETTABLEKS                       R14 R13 K31 ["Size"]
+      999 SETTABLEKS                       R13 R12 K223 ["GroupRow"]
+     1001 DUPTABLE                         R13 K238 [{["Size"], ["Icon"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png", ["DropDownWidth"] = 120, ["ItemHeight"] = 30, ["MaxHeight"] = 150}]
+     1002 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+     1004 LOADN                            R15 90
+     1005 LOADN                            R16 24
+     1006 CALL                             R14 2 1
+     1007 SETTABLEKS                       R14 R13 K31 ["Size"]
+     1009 SETTABLEKS                       R13 R12 K224 ["VisualizeAsRow"]
+     1011 DUPTABLE                         R13 K239 [{["Icon"] = "rbxasset://textures/TagEditor/rightarrow.png", ["Size"]}]
+     1012 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+     1014 LOADN                            R15 24
+     1015 LOADN                            R16 24
+     1016 CALL                             R14 2 1
+     1017 SETTABLEKS                       R14 R13 K31 ["Size"]
+     1019 SETTABLEKS                       R13 R12 K225 ["TaggedInstancesRow"]
+     1021 DUPTABLE                         R13 K240 [{"Size"}]
+     1022 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+     1024 LOADN                            R15 16
+     1025 LOADN                            R16 16
+     1026 CALL                             R14 2 1
+     1027 SETTABLEKS                       R14 R13 K31 ["Size"]
+     1029 SETTABLEKS                       R13 R12 K226 ["ShowTextRow"]
+     1031 DUPTABLE                         R13 K240 [{"Size"}]
+     1032 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+     1034 LOADN                            R15 16
+     1035 LOADN                            R16 16
+     1036 CALL                             R14 2 1
+     1037 SETTABLEKS                       R14 R13 K31 ["Size"]
+     1039 SETTABLEKS                       R13 R12 K227 ["AlwaysOnTopRow"]
+     1041 DUPTABLE                         R13 K240 [{"Size"}]
+     1042 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+     1044 LOADN                            R15 18
+     1045 LOADN                            R16 16
+     1046 CALL                             R14 2 1
+     1047 SETTABLEKS                       R14 R13 K31 ["Size"]
+     1049 SETTABLEKS                       R13 R12 K228 ["IconRow"]
+     1051 DUPTABLE                         R13 K242 [{["Size"], ["Icon"] = "rbxasset://textures/ui/InGameMenu/WhiteSquare.png"}]
+     1052 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+     1054 LOADN                            R15 24
+     1055 LOADN                            R16 24
+     1056 CALL                             R14 2 1
+     1057 SETTABLEKS                       R14 R13 K31 ["Size"]
+     1059 SETTABLEKS                       R13 R12 K229 ["ColorRow"]
+     1061 SETTABLEKS                       R12 R11 K243 ["TagSettingsListView"]
+     1063 DUPTABLE                         R12 K244 [{["Size"], ["TextSize"], ["Spacing"] = 10}]
+     1064 GETIMPORT                        R13 K91 [UDim2.new]
+     1066 LOADN                            R14 1
+     1067 LOADN                            R15 0
+     1068 LOADN                            R16 0
+     1069 LOADN                            R17 24
+     1070 CALL                             R13 4 1
+     1071 SETTABLEKS                       R13 R12 K31 ["Size"]
+     1073 GETIMPORT                        R13 K91 [UDim2.new]
+     1075 LOADN                            R14 1
+     1076 LOADN                            R15 -40
+     1077 LOADN                            R16 0
+     1078 LOADN                            R17 24
+     1079 CALL                             R13 4 1
+     1080 SETTABLEKS                       R13 R12 K137 ["TextSize"]
+     1082 SETTABLEKS                       R12 R11 K245 ["TagSettingRow"]
+     1084 DUPTABLE                         R12 K246 [{["ClosedArrowImage"] = "rbxasset://textures/TagEditor/rightarrow.png", ["OpenArrowImage"] = "rbxasset://textures/StudioToolbox/ArrowDownIconWhite.png", ["Size"], ["Spacing"] = 10}]
+     1085 GETIMPORT                        R13 K91 [UDim2.new]
+     1087 LOADN                            R14 1
+     1088 LOADN                            R15 0
+     1089 LOADN                            R16 0
+     1090 LOADN                            R17 30
+     1091 CALL                             R13 4 1
+     1092 SETTABLEKS                       R13 R12 K31 ["Size"]
+     1094 SETTABLEKS                       R12 R11 K247 ["TagSettingsToggleButton"]
+     1096 DUPCLOSURE                       R12 K248 [PROTO_0]
+     1097 CAPTURE                          VAL R3
+     1098 CAPTURE                          VAL R6
+     1099 CAPTURE                          VAL R7
+     1100 CAPTURE                          VAL R5
+     1101 CAPTURE                          VAL R11
+     1102 RETURN                           R12 1

@@ -286,64 +286,68 @@ PROTO_6:
        19 SETTABLEKS                       R7 R6 K6 ["LayoutOrder"]
        21 DUPTABLE                         R7 K11 [{"PresetMenu", "PresetNamePrompt"}]
        22 GETTABLEKS                       R9 R1 K12 ["Disabled"]
-       24 JUMPIFNOT                        R9 ; [+18]
+       24 JUMPIFNOT                        R9 ; [+20]
        25 GETUPVAL                         R8 0
        26 GETTABLEKS                       R8 R8 K4 ["createElement"]
        28 LOADK                            R9 K13 ["ImageLabel"]
        29 DUPTABLE                         R10 K19 [{["BackgroundTransparency"] = 1, ["Image"], ["ImageTransparency"] = 0.5, ["Size"]}]
        30 GETTABLEKS                       R11 R3 K20 ["MenuImage"]
        32 SETTABLEKS                       R11 R10 K16 ["Image"]
-       34 GETIMPORT                        R11 K23 [UDim2.fromScale]
+       34 GETIMPORT                        R11 K23 [UDim2.new]
        36 LOADN                            R12 1
-       37 LOADN                            R13 1
-       38 CALL                             R11 2 1
-       39 SETTABLEKS                       R11 R10 K5 ["Size"]
-       41 CALL                             R8 2 1
-       42 JUMP                             ; [+37]
-       43 GETUPVAL                         R8 0
-       44 GETTABLEKS                       R8 R8 K4 ["createElement"]
-       46 GETUPVAL                         R9 2
-       47 DUPTABLE                         R10 K35 [{["Items"], ["HideText"] = True, ["OnItemActivated"], ["OnRenderItem"], ["OnMouseEnter"], ["OnMouseLeave"], ["Size"], ["ExpandIcon"], ["ShowSelection"] = False, ["UseAutoWidth"] = True}]
-       48 GETTABLEKS                       R11 R0 K36 ["dropdownItems"]
-       50 SETTABLEKS                       R11 R10 K24 ["Items"]
-       52 GETTABLEKS                       R11 R0 K37 ["onItemActivated"]
-       54 SETTABLEKS                       R11 R10 K27 ["OnItemActivated"]
-       56 GETTABLEKS                       R11 R0 K38 ["onRenderItem"]
-       58 SETTABLEKS                       R11 R10 K28 ["OnRenderItem"]
-       60 GETTABLEKS                       R11 R0 K39 ["focused"]
-       62 SETTABLEKS                       R11 R10 K29 ["OnMouseEnter"]
-       64 GETTABLEKS                       R11 R0 K40 ["unfocused"]
-       66 SETTABLEKS                       R11 R10 K30 ["OnMouseLeave"]
-       68 GETIMPORT                        R11 K23 [UDim2.fromScale]
-       70 LOADN                            R12 1
-       71 LOADN                            R13 1
-       72 CALL                             R11 2 1
-       73 SETTABLEKS                       R11 R10 K5 ["Size"]
-       75 GETTABLEKS                       R11 R3 K20 ["MenuImage"]
-       77 SETTABLEKS                       R11 R10 K31 ["ExpandIcon"]
-       79 CALL                             R8 2 1
-       80 SETTABLEKS                       R8 R7 K9 ["PresetMenu"]
-       82 GETTABLEKS                       R9 R2 K41 ["showNameDialog"]
-       84 JUMPIFNOT                        R9 ; [+25]
-       85 GETUPVAL                         R8 0
-       86 GETTABLEKS                       R8 R8 K4 ["createElement"]
-       88 GETUPVAL                         R9 3
-       89 DUPTABLE                         R10 K47 [{["CurrentPreset"], ["Intent"], ["IsHintError"] = False, ["OnClose"], ["OnButtonPressed"]}]
-       90 GETTABLEKS                       R11 R1 K48 ["ActiveQueueItem"]
-       92 GETTABLEKS                       R11 R11 K49 ["currentPreset"]
-       94 SETTABLEKS                       R11 R10 K42 ["CurrentPreset"]
-       96 GETTABLEKS                       R11 R2 K50 ["promptIntent"]
-       98 SETTABLEKS                       R11 R10 K43 ["Intent"]
-      100 GETTABLEKS                       R11 R0 K51 ["onNameDialogClose"]
-      102 SETTABLEKS                       R11 R10 K45 ["OnClose"]
-      104 GETTABLEKS                       R11 R0 K52 ["onNameDialogButtonPressed"]
-      106 SETTABLEKS                       R11 R10 K46 ["OnButtonPressed"]
-      108 CALL                             R8 2 1
-      109 JUMP                             ; [+1]
-      110 LOADNIL                          R8
-      111 SETTABLEKS                       R8 R7 K10 ["PresetNamePrompt"]
-      113 CALL                             R4 3 -1
-      114 RETURN                           R4 -1
+       37 LOADN                            R13 0
+       38 LOADN                            R14 1
+       39 LOADN                            R15 0
+       40 CALL                             R11 4 1
+       41 SETTABLEKS                       R11 R10 K5 ["Size"]
+       43 CALL                             R8 2 1
+       44 JUMP                             ; [+39]
+       45 GETUPVAL                         R8 0
+       46 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       48 GETUPVAL                         R9 2
+       49 DUPTABLE                         R10 K35 [{["Items"], ["HideText"] = True, ["OnItemActivated"], ["OnRenderItem"], ["OnMouseEnter"], ["OnMouseLeave"], ["Size"], ["ExpandIcon"], ["ShowSelection"] = False, ["UseAutoWidth"] = True}]
+       50 GETTABLEKS                       R11 R0 K36 ["dropdownItems"]
+       52 SETTABLEKS                       R11 R10 K24 ["Items"]
+       54 GETTABLEKS                       R11 R0 K37 ["onItemActivated"]
+       56 SETTABLEKS                       R11 R10 K27 ["OnItemActivated"]
+       58 GETTABLEKS                       R11 R0 K38 ["onRenderItem"]
+       60 SETTABLEKS                       R11 R10 K28 ["OnRenderItem"]
+       62 GETTABLEKS                       R11 R0 K39 ["focused"]
+       64 SETTABLEKS                       R11 R10 K29 ["OnMouseEnter"]
+       66 GETTABLEKS                       R11 R0 K40 ["unfocused"]
+       68 SETTABLEKS                       R11 R10 K30 ["OnMouseLeave"]
+       70 GETIMPORT                        R11 K23 [UDim2.new]
+       72 LOADN                            R12 1
+       73 LOADN                            R13 0
+       74 LOADN                            R14 1
+       75 LOADN                            R15 0
+       76 CALL                             R11 4 1
+       77 SETTABLEKS                       R11 R10 K5 ["Size"]
+       79 GETTABLEKS                       R11 R3 K20 ["MenuImage"]
+       81 SETTABLEKS                       R11 R10 K31 ["ExpandIcon"]
+       83 CALL                             R8 2 1
+       84 SETTABLEKS                       R8 R7 K9 ["PresetMenu"]
+       86 GETTABLEKS                       R9 R2 K41 ["showNameDialog"]
+       88 JUMPIFNOT                        R9 ; [+25]
+       89 GETUPVAL                         R8 0
+       90 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       92 GETUPVAL                         R9 3
+       93 DUPTABLE                         R10 K47 [{["CurrentPreset"], ["Intent"], ["IsHintError"] = False, ["OnClose"], ["OnButtonPressed"]}]
+       94 GETTABLEKS                       R11 R1 K48 ["ActiveQueueItem"]
+       96 GETTABLEKS                       R11 R11 K49 ["currentPreset"]
+       98 SETTABLEKS                       R11 R10 K42 ["CurrentPreset"]
+      100 GETTABLEKS                       R11 R2 K50 ["promptIntent"]
+      102 SETTABLEKS                       R11 R10 K43 ["Intent"]
+      104 GETTABLEKS                       R11 R0 K51 ["onNameDialogClose"]
+      106 SETTABLEKS                       R11 R10 K45 ["OnClose"]
+      108 GETTABLEKS                       R11 R0 K52 ["onNameDialogButtonPressed"]
+      110 SETTABLEKS                       R11 R10 K46 ["OnButtonPressed"]
+      112 CALL                             R8 2 1
+      113 JUMP                             ; [+1]
+      114 LOADNIL                          R8
+      115 SETTABLEKS                       R8 R7 K10 ["PresetNamePrompt"]
+      117 CALL                             R4 3 -1
+      118 RETURN                           R4 -1
 
 PROTO_7:
         0 DUPTABLE                         R1 K1 [{"ActiveQueueItem"}]

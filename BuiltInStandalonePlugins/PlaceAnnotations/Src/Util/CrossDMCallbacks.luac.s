@@ -217,28 +217,26 @@ PROTO_8:
        11 GETTABLEKS                       R1 R1 K2 ["PlacingNew"]
        13 SETTABLEKS                       R1 R0 K3 ["Mode"]
        15 GETIMPORT                        R0 K5 [game]
-       17 LOADK                            R2 K6 ["CoreGui"]
-       18 NAMECALL                         R0 R0 K7 ["GetService"]
-       20 CALL                             R0 2 1
-       21 LOADK                            R2 K8 ["PlaceAnnotations"]
-       22 NAMECALL                         R0 R0 K9 ["FindFirstChild"]
-       24 CALL                             R0 2 1
-       25 JUMPIF                           R0 ; [+1]
-       26 RETURN                           R0 0
-       27 NAMECALL                         R1 R0 K10 ["GetChildren"]
-       29 CALL                             R1 1 3
-       30 FORGPREP                         R1
-       31 LOADK                            R8 K11 ["BillboardGui"]
-       32 NAMECALL                         R6 R5 K12 ["IsA"]
-       34 CALL                             R6 2 1
-       35 JUMPIFNOT                        R6 ; [+7]
-       36 LOADK                            R8 K13 ["ImageButton"]
-       37 NAMECALL                         R6 R5 K14 ["FindFirstChildOfClass"]
-       39 CALL                             R6 2 1
-       40 LOADB                            R7 0
-       41 SETTABLEKS                       R7 R6 K15 ["Interactable"]
-       43 FORGLOOP                         R1 2 ; [-13]
-       45 RETURN                           R0 0
+       17 GETTABLEKS                       R0 R0 K6 ["CoreGui"]
+       19 LOADK                            R2 K7 ["PlaceAnnotations"]
+       20 NAMECALL                         R0 R0 K8 ["FindFirstChild"]
+       22 CALL                             R0 2 1
+       23 JUMPIF                           R0 ; [+1]
+       24 RETURN                           R0 0
+       25 NAMECALL                         R1 R0 K9 ["GetChildren"]
+       27 CALL                             R1 1 3
+       28 FORGPREP                         R1
+       29 LOADK                            R8 K10 ["BillboardGui"]
+       30 NAMECALL                         R6 R5 K11 ["IsA"]
+       32 CALL                             R6 2 1
+       33 JUMPIFNOT                        R6 ; [+7]
+       34 LOADK                            R8 K12 ["ImageButton"]
+       35 NAMECALL                         R6 R5 K13 ["FindFirstChildOfClass"]
+       37 CALL                             R6 2 1
+       38 LOADB                            R7 0
+       39 SETTABLEKS                       R7 R6 K14 ["Interactable"]
+       41 FORGLOOP                         R1 2 ; [-13]
+       43 RETURN                           R0 0
 
 PROTO_9:
         0 GETUPVAL                         R0 0
@@ -251,28 +249,26 @@ PROTO_9:
         9 GETTABLEKS                       R1 R1 K3 ["None"]
        11 SETTABLEKS                       R1 R0 K4 ["Mode"]
        13 GETIMPORT                        R0 K6 [game]
-       15 LOADK                            R2 K7 ["CoreGui"]
-       16 NAMECALL                         R0 R0 K8 ["GetService"]
-       18 CALL                             R0 2 1
-       19 LOADK                            R2 K9 ["PlaceAnnotations"]
-       20 NAMECALL                         R0 R0 K10 ["FindFirstChild"]
-       22 CALL                             R0 2 1
-       23 JUMPIF                           R0 ; [+1]
-       24 RETURN                           R0 0
-       25 NAMECALL                         R1 R0 K11 ["GetChildren"]
-       27 CALL                             R1 1 3
-       28 FORGPREP                         R1
-       29 LOADK                            R8 K12 ["BillboardGui"]
-       30 NAMECALL                         R6 R5 K13 ["IsA"]
-       32 CALL                             R6 2 1
-       33 JUMPIFNOT                        R6 ; [+7]
-       34 LOADK                            R8 K14 ["ImageButton"]
-       35 NAMECALL                         R6 R5 K15 ["FindFirstChildOfClass"]
-       37 CALL                             R6 2 1
-       38 LOADB                            R7 1
-       39 SETTABLEKS                       R7 R6 K16 ["Interactable"]
-       41 FORGLOOP                         R1 2 ; [-13]
-       43 RETURN                           R0 0
+       15 GETTABLEKS                       R0 R0 K7 ["CoreGui"]
+       17 LOADK                            R2 K8 ["PlaceAnnotations"]
+       18 NAMECALL                         R0 R0 K9 ["FindFirstChild"]
+       20 CALL                             R0 2 1
+       21 JUMPIF                           R0 ; [+1]
+       22 RETURN                           R0 0
+       23 NAMECALL                         R1 R0 K10 ["GetChildren"]
+       25 CALL                             R1 1 3
+       26 FORGPREP                         R1
+       27 LOADK                            R8 K11 ["BillboardGui"]
+       28 NAMECALL                         R6 R5 K12 ["IsA"]
+       30 CALL                             R6 2 1
+       31 JUMPIFNOT                        R6 ; [+7]
+       32 LOADK                            R8 K13 ["ImageButton"]
+       33 NAMECALL                         R6 R5 K14 ["FindFirstChildOfClass"]
+       35 CALL                             R6 2 1
+       36 LOADB                            R7 1
+       37 SETTABLEKS                       R7 R6 K15 ["Interactable"]
+       39 FORGLOOP                         R1 2 ; [-13]
+       41 RETURN                           R0 0
 
 PROTO_10:
         0 GETUPVAL                         R3 0
@@ -338,26 +334,24 @@ PROTO_15:
         0 GETUPVAL                         R1 0
         1 SETTABLEKS                       R0 R1 K0 ["AnnotationsVisible"]
         3 GETIMPORT                        R1 K2 [game]
-        5 LOADK                            R3 K3 ["CoreGui"]
-        6 NAMECALL                         R1 R1 K4 ["GetService"]
-        8 CALL                             R1 2 1
-        9 LOADK                            R3 K5 ["PlaceAnnotations"]
-       10 NAMECALL                         R1 R1 K6 ["FindFirstChild"]
-       12 CALL                             R1 2 1
-       13 NAMECALL                         R2 R1 K7 ["GetChildren"]
-       15 CALL                             R2 1 3
-       16 FORGPREP                         R2
-       17 LOADK                            R9 K8 ["BillboardGui"]
-       18 NAMECALL                         R7 R6 K9 ["IsA"]
-       20 CALL                             R7 2 1
-       21 JUMPIFNOT                        R7 ; [+7]
-       22 LOADK                            R9 K10 ["IsDraft"]
-       23 NAMECALL                         R7 R6 K11 ["GetAttribute"]
-       25 CALL                             R7 2 1
-       26 JUMPIF                           R7 ; [+2]
-       27 SETTABLEKS                       R0 R6 K12 ["Enabled"]
-       29 FORGLOOP                         R2 2 ; [-13]
-       31 RETURN                           R0 0
+        5 GETTABLEKS                       R1 R1 K3 ["CoreGui"]
+        7 LOADK                            R3 K4 ["PlaceAnnotations"]
+        8 NAMECALL                         R1 R1 K5 ["FindFirstChild"]
+       10 CALL                             R1 2 1
+       11 NAMECALL                         R2 R1 K6 ["GetChildren"]
+       13 CALL                             R2 1 3
+       14 FORGPREP                         R2
+       15 LOADK                            R9 K7 ["BillboardGui"]
+       16 NAMECALL                         R7 R6 K8 ["IsA"]
+       18 CALL                             R7 2 1
+       19 JUMPIFNOT                        R7 ; [+7]
+       20 LOADK                            R9 K9 ["IsDraft"]
+       21 NAMECALL                         R7 R6 K10 ["GetAttribute"]
+       23 CALL                             R7 2 1
+       24 JUMPIF                           R7 ; [+2]
+       25 SETTABLEKS                       R0 R6 K11 ["Enabled"]
+       27 FORGLOOP                         R2 2 ; [-13]
+       29 RETURN                           R0 0
 
 PROTO_16:
         0 GETUPVAL                         R2 0

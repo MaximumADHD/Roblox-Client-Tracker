@@ -145,24 +145,26 @@ PROTO_2:
       185 NAMECALL                         R20 R12 K22 ["getNextOrder"]
       187 CALL                             R20 1 1
       188 SETTABLEKS                       R20 R19 K8 ["LayoutOrder"]
-      190 GETIMPORT                        R20 K71 [UDim2.fromScale]
+      190 GETIMPORT                        R20 K70 [UDim2.new]
       192 LOADN                            R21 1
       193 LOADN                            R22 0
-      194 CALL                             R20 2 1
-      195 SETTABLEKS                       R20 R19 K20 ["Size"]
-      197 GETUPVAL                         R20 0
-      198 GETTABLEKS                       R20 R20 K72 ["Ref"]
-      200 GETTABLEKS                       R21 R0 K73 ["descriptionRef"]
-      202 SETTABLE                         R21 R19 R20
-      203 GETUPVAL                         R20 0
-      204 GETTABLEKS                       R20 R20 K74 ["Change"]
-      206 GETTABLEKS                       R20 R20 K75 ["AbsoluteSize"]
-      208 GETTABLEKS                       R21 R0 K76 ["onResize"]
-      210 SETTABLE                         R21 R19 R20
-      211 CALL                             R17 2 1
-      212 SETTABLEKS                       R17 R16 K18 ["DescriptionWidth"]
-      214 CALL                             R13 3 -1
-      215 RETURN                           R13 -1
+      194 LOADN                            R23 0
+      195 LOADN                            R24 0
+      196 CALL                             R20 4 1
+      197 SETTABLEKS                       R20 R19 K20 ["Size"]
+      199 GETUPVAL                         R20 0
+      200 GETTABLEKS                       R20 R20 K71 ["Ref"]
+      202 GETTABLEKS                       R21 R0 K72 ["descriptionRef"]
+      204 SETTABLE                         R21 R19 R20
+      205 GETUPVAL                         R20 0
+      206 GETTABLEKS                       R20 R20 K73 ["Change"]
+      208 GETTABLEKS                       R20 R20 K74 ["AbsoluteSize"]
+      210 GETTABLEKS                       R21 R0 K75 ["onResize"]
+      212 SETTABLE                         R21 R19 R20
+      213 CALL                             R17 2 1
+      214 SETTABLEKS                       R17 R16 K18 ["DescriptionWidth"]
+      216 CALL                             R13 3 -1
+      217 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -277,342 +277,344 @@ MAIN:
       418 SETTABLEKS                       R9 R8 K152 ["ASSET_VOTE_BUTTONS_HORIZONTAL_PADDING"]
       420 LOADN                            R9 3
       421 SETTABLEKS                       R9 R8 K153 ["ASSET_VOTE_BUTTONS_SCRIPT_PADDING"]
-      423 GETIMPORT                        R9 K156 [UDim2.fromOffset]
-      425 LOADN                            R10 16
+      423 GETIMPORT                        R9 K155 [UDim2.new]
+      425 LOADN                            R10 0
       426 LOADN                            R11 16
-      427 CALL                             R9 2 1
-      428 SETTABLEKS                       R9 R8 K157 ["PACKAGE_BACKGROUND_SIZE"]
-      430 GETIMPORT                        R9 K156 [UDim2.fromOffset]
-      432 LOADN                            R10 12
-      433 LOADN                            R11 12
-      434 CALL                             R9 2 1
-      435 SETTABLEKS                       R9 R8 K158 ["PACKAGE_DETAIL_SIZE"]
-      437 LOADN                            R9 3
-      438 SETTABLEKS                       R9 R8 K159 ["PACKAGE_BACKGROUND_CORNER_RADIUS"]
-      440 LOADN                            R9 5
-      441 SETTABLEKS                       R9 R8 K160 ["ASSET_CORNER_RADIUS"]
-      443 GETTABLEKS                       R11 R8 K108 ["ASSET_THUMBNAIL_SIZE"]
-      445 GETTABLEKS                       R12 R8 K107 ["ASSET_INNER_PADDING"]
-      447 ADD                              R10 R11 R12
-      448 GETTABLEKS                       R11 R8 K134 ["ASSET_NAME_HEIGHT"]
-      450 ADD                              R9 R10 R11
-      451 SETTABLEKS                       R9 R8 K161 ["ASSET_HEIGHT"]
-      453 LOADN                            R9 8
-      454 SETTABLEKS                       R9 R8 K162 ["ASSET_OUTLINE_PADDING"]
-      456 GETTABLEKS                       R11 R8 K136 ["ASSET_CREATOR_NAME_HEIGHT"]
-      458 GETTABLEKS                       R12 R8 K107 ["ASSET_INNER_PADDING"]
-      460 ADD                              R10 R11 R12
-      461 LOADN                            R12 2
-      462 GETTABLEKS                       R13 R8 K162 ["ASSET_OUTLINE_PADDING"]
-      464 MUL                              R11 R12 R13
-      465 ADD                              R9 R10 R11
-      466 SETTABLEKS                       R9 R8 K163 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
-      468 GETTABLEKS                       R11 R8 K163 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
-      470 GETTABLEKS                       R12 R8 K146 ["ASSET_VOTING_HEIGHT"]
-      472 ADD                              R10 R11 R12
-      473 GETTABLEKS                       R11 R8 K107 ["ASSET_INNER_PADDING"]
-      475 ADD                              R9 R10 R11
-      476 SETTABLEKS                       R9 R8 K164 ["ASSET_OUTLINE_EXTRA_HEIGHT_WITH_VOTING"]
-      478 GETTABLEKS                       R11 R8 K163 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
-      480 GETTABLEKS                       R12 R8 K146 ["ASSET_VOTING_HEIGHT"]
-      482 ADD                              R10 R11 R12
-      483 GETTABLEKS                       R11 R8 K107 ["ASSET_INNER_PADDING"]
-      485 ADD                              R9 R10 R11
-      486 SETTABLEKS                       R9 R8 K165 ["ASSET_OUTLINE_EXTRA_HEIGHT_WITH_VOTING_COUNT"]
-      488 GETTABLEKS                       R11 R8 K163 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
-      490 GETTABLEKS                       R12 R8 K150 ["ASSET_VOTING_BUTTONS_HEIGHT"]
-      492 ADD                              R10 R11 R12
-      493 GETTABLEKS                       R11 R8 K63 ["THUMB_ICON_PADDING"]
-      495 ADD                              R9 R10 R11
-      496 SETTABLEKS                       R9 R8 K166 ["ASSET_OUTLINE_EXTRA_HEIGHT_WITH_VOTE_BUTTONS_HOVERED"]
-      498 LOADN                            R9 8
-      499 SETTABLEKS                       R9 R8 K167 ["BETWEEN_ASSETS_HORIZONTAL_PADDING"]
-      501 LOADN                            R9 16
-      502 SETTABLEKS                       R9 R8 K168 ["BETWEEN_ASSETS_VERTICAL_PADDING"]
-      504 LOADN                            R9 3
-      505 SETTABLEKS                       R9 R8 K169 ["MIN_ASSETS_PER_ROW"]
-      507 GETTABLEKS                       R13 R8 K95 ["MAIN_VIEW_PADDING"]
-      509 MULK                             R12 R13 K87 [2]
-      510 GETTABLEKS                       R13 R8 K167 ["BETWEEN_ASSETS_HORIZONTAL_PADDING"]
-      512 SUB                              R11 R12 R13
-      513 GETTABLEKS                       R12 R8 K59 ["SCROLLBAR_BACKGROUND_THICKNESS"]
-      515 ADD                              R10 R11 R12
-      516 GETTABLEKS                       R11 R8 K58 ["SCROLLBAR_PADDING"]
-      518 ADD                              R9 R10 R11
-      519 GETTABLEKS                       R11 R8 K106 ["ASSET_WIDTH_NO_PADDING"]
-      521 GETTABLEKS                       R12 R8 K167 ["BETWEEN_ASSETS_HORIZONTAL_PADDING"]
-      523 ADD                              R10 R11 R12
-      524 GETTABLEKS                       R13 R8 K169 ["MIN_ASSETS_PER_ROW"]
-      526 MUL                              R12 R10 R13
-      527 ADD                              R11 R9 R12
-      528 FASTCALL2K                       MATH_MAX R11 K170 ; [+5]
-      530 MOVE                             R13 R11
-      531 LOADK                            R14 K170 [270]
-      532 GETIMPORT                        R12 K173 [math.max]
-      534 CALL                             R12 2 1
-      535 SETTABLEKS                       R12 R8 K174 ["TOOLBOX_MIN_WIDTH"]
-      537 GETTABLEKS                       R13 R8 K174 ["TOOLBOX_MIN_WIDTH"]
-      539 GETTABLEKS                       R15 R8 K95 ["MAIN_VIEW_PADDING"]
-      541 MULK                             R14 R15 K87 [2]
-      542 SUB                              R12 R13 R14
-      543 SETTABLEKS                       R12 R8 K175 ["SEARCH_BAR_WIDTH"]
-      545 LOADN                            R12 16
-      546 SETTABLEKS                       R12 R8 K176 ["TAB_ICON_SIZE"]
-      548 LOADN                            R12 3
-      549 SETTABLEKS                       R12 R8 K177 ["TAB_INNER_PADDING"]
-      551 LOADN                            R12 8
-      552 SETTABLEKS                       R12 R8 K178 ["TAB_OUTER_PADDING"]
-      554 LOADN                            R12 380
-      555 SETTABLEKS                       R12 R8 K179 ["TOOLBOX_MIN_HEIGHT"]
-      557 GETTABLEKS                       R13 R8 K161 ["ASSET_HEIGHT"]
-      559 MULK                             R12 R13 K180 [1.2]
-      560 SETTABLEKS                       R12 R8 K181 ["DIST_FROM_BOTTOM_BEFORE_NEXT_PAGE"]
-      562 LOADN                            R12 100
-      563 SETTABLEKS                       R12 R8 K182 ["DEFAULT_TOOLTIP_WIDTH"]
-      565 LOADN                            R12 16
-      566 SETTABLEKS                       R12 R8 K183 ["SCROLLING_FRAME_VIEW_PADDING"]
-      568 LOADN                            R12 30
-      569 SETTABLEKS                       R12 R8 K184 ["GET_ITEMS_PAGE_SIZE"]
-      571 LOADN                            R12 25
-      572 SETTABLEKS                       R12 R8 K185 ["GET_ITEMS_DETAILS_PAGE_SIZE_LIMIT"]
-      574 LOADN                            R12 30
-      575 SETTABLEKS                       R12 R8 K186 ["GET_ITEMS_BY_CREATOR_PAGE_SIZE_LIMIT"]
-      577 LOADN                            R12 50
-      578 SETTABLEKS                       R12 R8 K187 ["GET_ASSET_CREATIONS_DETAILS_LIMIT"]
-      580 GETIMPORT                        R12 K15 [game]
-      582 LOADK                            R14 K188 ["ToolboxCreatorInventoryMaxPageSize"]
-      583 LOADN                            R15 25
-      584 NAMECALL                         R12 R12 K189 ["DefineFastInt"]
-      586 CALL                             R12 3 1
-      587 SETTABLEKS                       R12 R8 K190 ["CREATOR_INVENTORY_MAX_PAGE_SIZE"]
-      589 LOADN                            R12 14
-      590 SETTABLEKS                       R12 R8 K191 ["SEARCH_BAR_BUTTON_ICON_SIZE"]
-      592 LOADN                            R12 28
-      593 SETTABLEKS                       R12 R8 K192 ["SEARCH_BAR_BUTTON_WIDTH"]
-      595 LOADN                            R12 2
-      596 SETTABLEKS                       R12 R8 K193 ["SEARCH_BAR_BUTTON_INSET"]
-      598 LOADN                            R12 12
-      599 SETTABLEKS                       R12 R8 K194 ["INFO_BANNER_PADDING"]
-      601 DUPTABLE                         R12 K201 [{["ASSET_ICON"] = 1, ["ASSET_NAME"] = 2, ["CREATOR_NAME"] = 3, ["HIGH_QUALITY_BADGE"] = 4}]
-      602 SETTABLEKS                       R12 R8 K202 ["TOOLTIP_TYPE"]
-      604 LOADN                            R12 72
-      605 SETTABLEKS                       R12 R8 K203 ["MESSAGE_BOX_BUTTON_WIDTH"]
-      607 LOADN                            R12 16
-      608 SETTABLEKS                       R12 R8 K204 ["TREE_ITEM_HEIGHT"]
-      610 LOADN                            R12 20
-      611 SETTABLEKS                       R12 R8 K205 ["TREE_VIEW_INDENT"]
-      613 LOADN                            R12 20
-      614 SETTABLEKS                       R12 R8 K206 ["SEARCH_TAG_HEIGHT"]
-      616 LOADN                            R12 25
-      617 SETTABLEKS                       R12 R8 K207 ["CAPSULE_SLICE"]
-      619 GETIMPORT                        R12 K55 [Rect.new]
-      621 GETTABLEKS                       R13 R8 K207 ["CAPSULE_SLICE"]
-      623 GETTABLEKS                       R14 R8 K207 ["CAPSULE_SLICE"]
-      625 GETTABLEKS                       R15 R8 K207 ["CAPSULE_SLICE"]
-      627 GETTABLEKS                       R16 R8 K207 ["CAPSULE_SLICE"]
-      629 CALL                             R12 4 1
-      630 SETTABLEKS                       R12 R8 K208 ["CAPSULE_SLICE_CENTER"]
-      632 GETIMPORT                        R12 K76 [Color3.fromRGB]
-      634 LOADN                            R13 216
-      635 LOADN                            R14 216
-      636 LOADN                            R15 216
-      637 CALL                             R12 3 1
-      638 SETTABLEKS                       R12 R8 K209 ["MODEL_PREVIEW_BG_COLOR"]
-      640 LOADN                            R12 16
-      641 SETTABLEKS                       R12 R8 K210 ["HEADER_OPTIONSBUTTON_WIDTH"]
-      643 LOADN                            R12 25
-      644 SETTABLEKS                       R12 R8 K211 ["HEADER_OPTIONSBUTTON_HEIGHT"]
-      646 LOADN                            R12 35
-      647 SETTABLEKS                       R12 R8 K212 ["SEARCH_ENTRY_HEIGHT"]
-      649 LOADN                            R12 50
-      650 SETTABLEKS                       R12 R8 K213 ["SEARCH_TERMS_HEIGHT"]
-      652 LOADN                            R12 24
-      653 SETTABLEKS                       R12 R8 K214 ["FOOTER_BUTTON_HEIGHT"]
-      655 LOADN                            R12 640
-      656 SETTABLEKS                       R12 R8 K215 ["ASSET_PREVIEW_MAX_WIDTH"]
-      658 LOADN                            R12 800
-      659 SETTABLEKS                       R12 R8 K216 ["ASSET_PREVIEW_MAX_Height"]
-      661 LOADN                            R12 12
-      662 SETTABLEKS                       R12 R8 K217 ["ASSET_PREVIEW_PADDING"]
-      664 LOADN                            R12 28
-      665 SETTABLEKS                       R12 R8 K218 ["ASSET_DESCRIPTION_HEIGHT"]
-      667 LOADN                            R12 100
-      668 SETTABLEKS                       R12 R8 K219 ["MINIMAL_PREVIEW_WIDTH"]
-      670 LOADN                            R12 200
-      671 SETTABLEKS                       R12 R8 K220 ["MINIMAL_PREVIEW_HEIGHT"]
-      673 LOADN                            R12 28
-      674 SETTABLEKS                       R12 R8 K221 ["MAINVIEW_BUTTON_WIDTH"]
-      676 LOADN                            R12 28
-      677 SETTABLEKS                       R12 R8 K222 ["MAINVIEW_BUTTON_HEIGHT"]
-      679 LOADN                            R12 36
-      680 SETTABLEKS                       R12 R8 K223 ["TAB_WIDGET_HEIGHT"]
-      682 LOADN                            R12 18
-      683 SETTABLEKS                       R12 R8 K224 ["PERMISSIONS_TAB_LIST_PADDING"]
-      685 LOADN                            R12 24
-      686 SETTABLEKS                       R12 R8 K225 ["PERMISSIONS_UI_EDGE_PADDING"]
-      688 LOADN                            R12 30
-      689 SETTABLEKS                       R12 R8 K226 ["VERSIONS_TITLE_HEIGHT"]
-      691 LOADN                            R12 80
-      692 SETTABLEKS                       R12 R8 K227 ["VERSIONS_ITEM_HEIGHT"]
-      694 LOADN                            R12 60
-      695 SETTABLEKS                       R12 R8 K228 ["VERSIONS_ROW_HEIGHT"]
-      697 LOADN                            R12 95
-      698 SETTABLEKS                       R12 R8 K229 ["VERSIONS_CHARS_PER_LINE"]
-      700 LOADN                            R12 20
-      701 SETTABLEKS                       R12 R8 K230 ["VERSIONS_LINE_HEIGHT"]
-      703 LOADN                            R12 200
-      704 SETTABLEKS                       R12 R8 K231 ["VERSIONS_INPUT_ROW_HEIGHT"]
-      706 LOADN                            R12 10
-      707 SETTABLEKS                       R12 R8 K232 ["VERSIONS_ROWS_PER_PAGE"]
-      709 DUPTABLE                         R12 K247 [{["SIZE"], ["BUTTON_SIZE"], ["BUTTON_PADDING"] = 20, ["IMAGE_SIZE"], ["PROMPT_SIZE"], ["HEADER_SIZE"], ["DETAILS_SIZE"], ["DETAILS_POSITION"], ["BALANCE_SIZE"], ["BALANCE_POSITION"], ["BALANCE_PADDING"], ["ROBUX_SIZE"], ["SCRIPT_SIZE"]}]
-      710 GETIMPORT                        R13 K249 [Vector2.new]
-      712 LOADN                            R14 400
-      713 LOADN                            R15 186
-      714 CALL                             R13 2 1
-      715 SETTABLEKS                       R13 R12 K233 ["SIZE"]
-      717 GETIMPORT                        R13 K249 [Vector2.new]
-      719 LOADN                            R14 120
-      720 LOADN                            R15 32
-      721 CALL                             R13 2 1
-      722 SETTABLEKS                       R13 R12 K234 ["BUTTON_SIZE"]
-      724 GETIMPORT                        R13 K156 [UDim2.fromOffset]
-      726 LOADN                            R14 40
-      727 LOADN                            R15 40
-      728 CALL                             R13 2 1
-      729 SETTABLEKS                       R13 R12 K237 ["IMAGE_SIZE"]
-      731 GETIMPORT                        R13 K156 [UDim2.fromOffset]
-      733 LOADN                            R14 260
-      734 LOADN                            R15 40
-      735 CALL                             R13 2 1
-      736 SETTABLEKS                       R13 R12 K238 ["PROMPT_SIZE"]
-      738 GETIMPORT                        R13 K250 [UDim2.new]
-      740 LOADN                            R14 1
-      741 LOADN                            R15 0
-      742 LOADN                            R16 0
-      743 LOADN                            R17 18
-      744 CALL                             R13 4 1
-      745 SETTABLEKS                       R13 R12 K239 ["HEADER_SIZE"]
-      747 GETIMPORT                        R13 K250 [UDim2.new]
-      749 LOADN                            R14 1
-      750 LOADN                            R15 0
-      751 LOADN                            R16 0
-      752 LOADN                            R17 40
-      753 CALL                             R13 4 1
-      754 SETTABLEKS                       R13 R12 K240 ["DETAILS_SIZE"]
-      756 GETIMPORT                        R13 K156 [UDim2.fromOffset]
-      758 LOADN                            R14 0
-      759 LOADN                            R15 56
-      760 CALL                             R13 2 1
-      761 SETTABLEKS                       R13 R12 K241 ["DETAILS_POSITION"]
-      763 GETIMPORT                        R13 K156 [UDim2.fromOffset]
-      765 LOADN                            R14 260
-      766 LOADN                            R15 18
-      767 CALL                             R13 2 1
-      768 SETTABLEKS                       R13 R12 K242 ["BALANCE_SIZE"]
-      770 GETIMPORT                        R13 K250 [UDim2.new]
-      772 LOADN                            R14 1
-      773 LOADN                            R15 0
-      774 LOADN                            R16 0
-      775 LOADN                            R17 64
-      776 CALL                             R13 4 1
-      777 SETTABLEKS                       R13 R12 K243 ["BALANCE_POSITION"]
-      779 GETIMPORT                        R13 K252 [UDim.new]
-      781 LOADN                            R14 0
-      782 LOADN                            R15 3
-      783 CALL                             R13 2 1
-      784 SETTABLEKS                       R13 R12 K244 ["BALANCE_PADDING"]
-      786 GETIMPORT                        R13 K156 [UDim2.fromOffset]
-      788 LOADN                            R14 16
-      789 LOADN                            R15 16
-      790 CALL                             R13 2 1
-      791 SETTABLEKS                       R13 R12 K245 ["ROBUX_SIZE"]
-      793 GETIMPORT                        R13 K156 [UDim2.fromOffset]
-      795 LOADN                            R14 12
-      796 LOADN                            R15 12
-      797 CALL                             R13 2 1
-      798 SETTABLEKS                       R13 R12 K246 ["SCRIPT_SIZE"]
-      800 SETTABLEKS                       R12 R8 K253 ["Dialog"]
-      802 LOADN                            R12 0
-      803 SETTABLEKS                       R12 R8 K254 ["MIN_AUDIO_SEARCH_DURATION"]
-      805 LOADN                            R12 420
-      806 SETTABLEKS                       R12 R8 K255 ["MAX_AUDIO_SEARCH_DURATION"]
-      808 DUPTABLE                         R12 K260 [{["KEYWORD"] = "keyword", ["CATEGORY"] = "category"}]
-      809 SETTABLEKS                       R12 R8 K261 ["SEARCH_SOURCE"]
-      811 MOVE                             R12 R4
-      812 CALL                             R12 0 1
-      813 JUMPIFNOT                        R12 ; [+4]
-      814 MOVE                             R12 R5
-      815 CALL                             R12 0 1
-      816 SETTABLEKS                       R12 R8 K255 ["MAX_AUDIO_SEARCH_DURATION"]
-      818 LOADN                            R12 30
-      819 SETTABLEKS                       R12 R8 K262 ["TOOLBOX_ITEM_SEARCH_LIMIT"]
-      821 LOADK                            R12 K263 ["https://www.roblox.com/develop/library?CatalogContext=2&SortAggregation=5&LegendExpanded=true&Category=7"]
-      822 SETTABLEKS                       R12 R8 K264 ["PLUGIN_LIBRARY_URL"]
-      824 LOADN                            R12 30
-      825 SETTABLEKS                       R12 R8 K265 ["AUDIO_TABS_HEIGHT"]
-      827 LOADN                            R12 40
-      828 SETTABLEKS                       R12 R8 K266 ["AUDIO_CATEGORY_HEIGHT"]
-      830 LOADN                            R12 11
-      831 SETTABLEKS                       R12 R8 K267 ["LOAD_SCROLL_PADDING"]
-      833 LOADK                            R12 K268 ["OpenToolboxMarketplaceView"]
-      834 SETTABLEKS                       R12 R8 K269 ["OPEN_MARKETPLACE_VIEW_FOR_ASSET_TYPE"]
-      836 DUPTABLE                         R12 K280 [{["COLUMNS"], ["ICON_SIZE"] = 18, ["ROW_HEIGHT"] = 30, ["EXPANDED_ROW_HEIGHT"] = 121, ["LEFT_RIGHT_PADDING"], ["TOP_BUTTON_PADDING"], ["BORDER_SIZE"]}]
-      837 DUPTABLE                         R13 K287 [{["ICON"] = 0, ["TITLE"] = 1, ["CREATOR"] = 2, ["TAGS"] = 3, ["LENGTH"] = 4}]
-      838 SETTABLEKS                       R13 R12 K270 ["COLUMNS"]
-      840 MOVE                             R14 R2
-      841 CALL                             R14 0 1
-      842 JUMPIFNOT                        R14 ; [+2]
-      843 LOADNIL                          R13
-      844 JUMP                             ; [+1]
-      845 LOADN                            R13 10
-      846 SETTABLEKS                       R13 R12 K277 ["LEFT_RIGHT_PADDING"]
-      848 MOVE                             R14 R2
-      849 CALL                             R14 0 1
-      850 JUMPIFNOT                        R14 ; [+2]
-      851 LOADNIL                          R13
-      852 JUMP                             ; [+1]
-      853 LOADN                            R13 6
-      854 SETTABLEKS                       R13 R12 K278 ["TOP_BUTTON_PADDING"]
-      856 MOVE                             R14 R2
-      857 CALL                             R14 0 1
-      858 JUMPIFNOT                        R14 ; [+2]
-      859 LOADNIL                          R13
-      860 JUMP                             ; [+1]
-      861 LOADN                            R13 2
-      862 SETTABLEKS                       R13 R12 K279 ["BORDER_SIZE"]
-      864 SETTABLEKS                       R12 R8 K288 ["AUDIO_ROW"]
-      866 MOVE                             R12 R1
-      867 CALL                             R12 0 1
-      868 JUMPIFNOT                        R12 ; [+6]
-      869 DUPTABLE                         R12 K292 [{["ICON_SIZE"] = 14, ["LEFT_MOST_PADDING"] = 5}]
-      870 SETTABLEKS                       R12 R8 K293 ["ASSET_ROW"]
-      872 DUPTABLE                         R12 K297 [{["ICON"] = "ICON", ["NAME"] = "NAME", ["CREATOR"] = "CREATOR", ["DATE_CREATED"] = "DATE_CREATED", ["DATE_UPDATED"] = "DATE_UPDATED"}]
-      873 SETTABLEKS                       R12 R8 K298 ["ASSET_ROW_COLUMNS"]
-      875 MOVE                             R12 R1
-      876 CALL                             R12 0 1
-      877 JUMPIF                           R12 ; [+3]
-      878 MOVE                             R12 R2
-      879 CALL                             R12 0 1
-      880 JUMPIFNOT                        R12 ; [+3]
-      881 DUPTABLE                         R12 K301 [{["BORDER_SIZE"] = 2, ["LEFT_RIGHT_PADDING"] = 10, ["TOP_BUTTON_PADDING"] = 6}]
-      882 SETTABLEKS                       R12 R8 K302 ["ITEM_ROW"]
-      884 DUPTABLE                         R12 K313 [{["ARTIST"] = "artist", ["CATEGORIES"] = "categories", ["GENRE"] = "genre", ["ALBUM"] = "album", ["AUDIO_TYPE"] = "audioType"}]
-      885 SETTABLEKS                       R12 R8 K314 ["ADDITIONAL_AUDIO_SEARCH_KEYS"]
-      887 DUPTABLE                         R12 K316 [{["RobloxGlobal"] = "RobloxGlobal"}]
-      888 SETTABLEKS                       R12 R8 K317 ["DataSharingLicenseTypes"]
-      890 LOADK                            R12 K318 ["discoverNewAudio"]
-      891 SETTABLEKS                       R12 R8 K319 ["DISCOVER_NEW_AUDIO_SWIMLANE_NAME"]
-      893 NEWTABLE                         R12 0 4
-      895 LOADK                            R13 K320 ["todays-new-music"]
-      896 LOADK                            R14 K321 ["trending-music"]
-      897 LOADK                            R15 K322 ["trending-sfx"]
-      898 LOADK                            R16 K323 ["distrokid-hits"]
-      899 SETLIST                          R12 R13 4 [1]
-      901 SETTABLEKS                       R12 R8 K324 ["DISCOVER_NEW_AUDIO_SWIMLANE_TILES"]
-      903 DUPTABLE                         R12 K329 [{["Studio"] = "studio", ["WebView"] = "webview"}]
-      904 SETTABLEKS                       R12 R8 K330 ["ANALYTICS_TARGET"]
-      906 MOVE                             R12 R3
-      907 MOVE                             R13 R8
-      908 LOADK                            R14 K331 ["Constants"]
-      909 CALL                             R12 2 -1
-      910 RETURN                           R12 -1
+      427 LOADN                            R12 0
+      428 LOADN                            R13 16
+      429 CALL                             R9 4 1
+      430 SETTABLEKS                       R9 R8 K156 ["PACKAGE_BACKGROUND_SIZE"]
+      432 GETIMPORT                        R9 K158 [UDim2.fromOffset]
+      434 LOADN                            R10 12
+      435 LOADN                            R11 12
+      436 CALL                             R9 2 1
+      437 SETTABLEKS                       R9 R8 K159 ["PACKAGE_DETAIL_SIZE"]
+      439 LOADN                            R9 3
+      440 SETTABLEKS                       R9 R8 K160 ["PACKAGE_BACKGROUND_CORNER_RADIUS"]
+      442 LOADN                            R9 5
+      443 SETTABLEKS                       R9 R8 K161 ["ASSET_CORNER_RADIUS"]
+      445 GETTABLEKS                       R11 R8 K108 ["ASSET_THUMBNAIL_SIZE"]
+      447 GETTABLEKS                       R12 R8 K107 ["ASSET_INNER_PADDING"]
+      449 ADD                              R10 R11 R12
+      450 GETTABLEKS                       R11 R8 K134 ["ASSET_NAME_HEIGHT"]
+      452 ADD                              R9 R10 R11
+      453 SETTABLEKS                       R9 R8 K162 ["ASSET_HEIGHT"]
+      455 LOADN                            R9 8
+      456 SETTABLEKS                       R9 R8 K163 ["ASSET_OUTLINE_PADDING"]
+      458 GETTABLEKS                       R11 R8 K136 ["ASSET_CREATOR_NAME_HEIGHT"]
+      460 GETTABLEKS                       R12 R8 K107 ["ASSET_INNER_PADDING"]
+      462 ADD                              R10 R11 R12
+      463 LOADN                            R12 2
+      464 GETTABLEKS                       R13 R8 K163 ["ASSET_OUTLINE_PADDING"]
+      466 MUL                              R11 R12 R13
+      467 ADD                              R9 R10 R11
+      468 SETTABLEKS                       R9 R8 K164 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
+      470 GETTABLEKS                       R11 R8 K164 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
+      472 GETTABLEKS                       R12 R8 K146 ["ASSET_VOTING_HEIGHT"]
+      474 ADD                              R10 R11 R12
+      475 GETTABLEKS                       R11 R8 K107 ["ASSET_INNER_PADDING"]
+      477 ADD                              R9 R10 R11
+      478 SETTABLEKS                       R9 R8 K165 ["ASSET_OUTLINE_EXTRA_HEIGHT_WITH_VOTING"]
+      480 GETTABLEKS                       R11 R8 K164 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
+      482 GETTABLEKS                       R12 R8 K146 ["ASSET_VOTING_HEIGHT"]
+      484 ADD                              R10 R11 R12
+      485 GETTABLEKS                       R11 R8 K107 ["ASSET_INNER_PADDING"]
+      487 ADD                              R9 R10 R11
+      488 SETTABLEKS                       R9 R8 K166 ["ASSET_OUTLINE_EXTRA_HEIGHT_WITH_VOTING_COUNT"]
+      490 GETTABLEKS                       R11 R8 K164 ["ASSET_OUTLINE_EXTRA_HEIGHT"]
+      492 GETTABLEKS                       R12 R8 K150 ["ASSET_VOTING_BUTTONS_HEIGHT"]
+      494 ADD                              R10 R11 R12
+      495 GETTABLEKS                       R11 R8 K63 ["THUMB_ICON_PADDING"]
+      497 ADD                              R9 R10 R11
+      498 SETTABLEKS                       R9 R8 K167 ["ASSET_OUTLINE_EXTRA_HEIGHT_WITH_VOTE_BUTTONS_HOVERED"]
+      500 LOADN                            R9 8
+      501 SETTABLEKS                       R9 R8 K168 ["BETWEEN_ASSETS_HORIZONTAL_PADDING"]
+      503 LOADN                            R9 16
+      504 SETTABLEKS                       R9 R8 K169 ["BETWEEN_ASSETS_VERTICAL_PADDING"]
+      506 LOADN                            R9 3
+      507 SETTABLEKS                       R9 R8 K170 ["MIN_ASSETS_PER_ROW"]
+      509 GETTABLEKS                       R13 R8 K95 ["MAIN_VIEW_PADDING"]
+      511 MULK                             R12 R13 K87 [2]
+      512 GETTABLEKS                       R13 R8 K168 ["BETWEEN_ASSETS_HORIZONTAL_PADDING"]
+      514 SUB                              R11 R12 R13
+      515 GETTABLEKS                       R12 R8 K59 ["SCROLLBAR_BACKGROUND_THICKNESS"]
+      517 ADD                              R10 R11 R12
+      518 GETTABLEKS                       R11 R8 K58 ["SCROLLBAR_PADDING"]
+      520 ADD                              R9 R10 R11
+      521 GETTABLEKS                       R11 R8 K106 ["ASSET_WIDTH_NO_PADDING"]
+      523 GETTABLEKS                       R12 R8 K168 ["BETWEEN_ASSETS_HORIZONTAL_PADDING"]
+      525 ADD                              R10 R11 R12
+      526 GETTABLEKS                       R13 R8 K170 ["MIN_ASSETS_PER_ROW"]
+      528 MUL                              R12 R10 R13
+      529 ADD                              R11 R9 R12
+      530 FASTCALL2K                       MATH_MAX R11 K171 ; [+5]
+      532 MOVE                             R13 R11
+      533 LOADK                            R14 K171 [270]
+      534 GETIMPORT                        R12 K174 [math.max]
+      536 CALL                             R12 2 1
+      537 SETTABLEKS                       R12 R8 K175 ["TOOLBOX_MIN_WIDTH"]
+      539 GETTABLEKS                       R13 R8 K175 ["TOOLBOX_MIN_WIDTH"]
+      541 GETTABLEKS                       R15 R8 K95 ["MAIN_VIEW_PADDING"]
+      543 MULK                             R14 R15 K87 [2]
+      544 SUB                              R12 R13 R14
+      545 SETTABLEKS                       R12 R8 K176 ["SEARCH_BAR_WIDTH"]
+      547 LOADN                            R12 16
+      548 SETTABLEKS                       R12 R8 K177 ["TAB_ICON_SIZE"]
+      550 LOADN                            R12 3
+      551 SETTABLEKS                       R12 R8 K178 ["TAB_INNER_PADDING"]
+      553 LOADN                            R12 8
+      554 SETTABLEKS                       R12 R8 K179 ["TAB_OUTER_PADDING"]
+      556 LOADN                            R12 380
+      557 SETTABLEKS                       R12 R8 K180 ["TOOLBOX_MIN_HEIGHT"]
+      559 GETTABLEKS                       R13 R8 K162 ["ASSET_HEIGHT"]
+      561 MULK                             R12 R13 K181 [1.2]
+      562 SETTABLEKS                       R12 R8 K182 ["DIST_FROM_BOTTOM_BEFORE_NEXT_PAGE"]
+      564 LOADN                            R12 100
+      565 SETTABLEKS                       R12 R8 K183 ["DEFAULT_TOOLTIP_WIDTH"]
+      567 LOADN                            R12 16
+      568 SETTABLEKS                       R12 R8 K184 ["SCROLLING_FRAME_VIEW_PADDING"]
+      570 LOADN                            R12 30
+      571 SETTABLEKS                       R12 R8 K185 ["GET_ITEMS_PAGE_SIZE"]
+      573 LOADN                            R12 25
+      574 SETTABLEKS                       R12 R8 K186 ["GET_ITEMS_DETAILS_PAGE_SIZE_LIMIT"]
+      576 LOADN                            R12 30
+      577 SETTABLEKS                       R12 R8 K187 ["GET_ITEMS_BY_CREATOR_PAGE_SIZE_LIMIT"]
+      579 LOADN                            R12 50
+      580 SETTABLEKS                       R12 R8 K188 ["GET_ASSET_CREATIONS_DETAILS_LIMIT"]
+      582 GETIMPORT                        R12 K15 [game]
+      584 LOADK                            R14 K189 ["ToolboxCreatorInventoryMaxPageSize"]
+      585 LOADN                            R15 25
+      586 NAMECALL                         R12 R12 K190 ["DefineFastInt"]
+      588 CALL                             R12 3 1
+      589 SETTABLEKS                       R12 R8 K191 ["CREATOR_INVENTORY_MAX_PAGE_SIZE"]
+      591 LOADN                            R12 14
+      592 SETTABLEKS                       R12 R8 K192 ["SEARCH_BAR_BUTTON_ICON_SIZE"]
+      594 LOADN                            R12 28
+      595 SETTABLEKS                       R12 R8 K193 ["SEARCH_BAR_BUTTON_WIDTH"]
+      597 LOADN                            R12 2
+      598 SETTABLEKS                       R12 R8 K194 ["SEARCH_BAR_BUTTON_INSET"]
+      600 LOADN                            R12 12
+      601 SETTABLEKS                       R12 R8 K195 ["INFO_BANNER_PADDING"]
+      603 DUPTABLE                         R12 K202 [{["ASSET_ICON"] = 1, ["ASSET_NAME"] = 2, ["CREATOR_NAME"] = 3, ["HIGH_QUALITY_BADGE"] = 4}]
+      604 SETTABLEKS                       R12 R8 K203 ["TOOLTIP_TYPE"]
+      606 LOADN                            R12 72
+      607 SETTABLEKS                       R12 R8 K204 ["MESSAGE_BOX_BUTTON_WIDTH"]
+      609 LOADN                            R12 16
+      610 SETTABLEKS                       R12 R8 K205 ["TREE_ITEM_HEIGHT"]
+      612 LOADN                            R12 20
+      613 SETTABLEKS                       R12 R8 K206 ["TREE_VIEW_INDENT"]
+      615 LOADN                            R12 20
+      616 SETTABLEKS                       R12 R8 K207 ["SEARCH_TAG_HEIGHT"]
+      618 LOADN                            R12 25
+      619 SETTABLEKS                       R12 R8 K208 ["CAPSULE_SLICE"]
+      621 GETIMPORT                        R12 K55 [Rect.new]
+      623 GETTABLEKS                       R13 R8 K208 ["CAPSULE_SLICE"]
+      625 GETTABLEKS                       R14 R8 K208 ["CAPSULE_SLICE"]
+      627 GETTABLEKS                       R15 R8 K208 ["CAPSULE_SLICE"]
+      629 GETTABLEKS                       R16 R8 K208 ["CAPSULE_SLICE"]
+      631 CALL                             R12 4 1
+      632 SETTABLEKS                       R12 R8 K209 ["CAPSULE_SLICE_CENTER"]
+      634 GETIMPORT                        R12 K76 [Color3.fromRGB]
+      636 LOADN                            R13 216
+      637 LOADN                            R14 216
+      638 LOADN                            R15 216
+      639 CALL                             R12 3 1
+      640 SETTABLEKS                       R12 R8 K210 ["MODEL_PREVIEW_BG_COLOR"]
+      642 LOADN                            R12 16
+      643 SETTABLEKS                       R12 R8 K211 ["HEADER_OPTIONSBUTTON_WIDTH"]
+      645 LOADN                            R12 25
+      646 SETTABLEKS                       R12 R8 K212 ["HEADER_OPTIONSBUTTON_HEIGHT"]
+      648 LOADN                            R12 35
+      649 SETTABLEKS                       R12 R8 K213 ["SEARCH_ENTRY_HEIGHT"]
+      651 LOADN                            R12 50
+      652 SETTABLEKS                       R12 R8 K214 ["SEARCH_TERMS_HEIGHT"]
+      654 LOADN                            R12 24
+      655 SETTABLEKS                       R12 R8 K215 ["FOOTER_BUTTON_HEIGHT"]
+      657 LOADN                            R12 640
+      658 SETTABLEKS                       R12 R8 K216 ["ASSET_PREVIEW_MAX_WIDTH"]
+      660 LOADN                            R12 800
+      661 SETTABLEKS                       R12 R8 K217 ["ASSET_PREVIEW_MAX_Height"]
+      663 LOADN                            R12 12
+      664 SETTABLEKS                       R12 R8 K218 ["ASSET_PREVIEW_PADDING"]
+      666 LOADN                            R12 28
+      667 SETTABLEKS                       R12 R8 K219 ["ASSET_DESCRIPTION_HEIGHT"]
+      669 LOADN                            R12 100
+      670 SETTABLEKS                       R12 R8 K220 ["MINIMAL_PREVIEW_WIDTH"]
+      672 LOADN                            R12 200
+      673 SETTABLEKS                       R12 R8 K221 ["MINIMAL_PREVIEW_HEIGHT"]
+      675 LOADN                            R12 28
+      676 SETTABLEKS                       R12 R8 K222 ["MAINVIEW_BUTTON_WIDTH"]
+      678 LOADN                            R12 28
+      679 SETTABLEKS                       R12 R8 K223 ["MAINVIEW_BUTTON_HEIGHT"]
+      681 LOADN                            R12 36
+      682 SETTABLEKS                       R12 R8 K224 ["TAB_WIDGET_HEIGHT"]
+      684 LOADN                            R12 18
+      685 SETTABLEKS                       R12 R8 K225 ["PERMISSIONS_TAB_LIST_PADDING"]
+      687 LOADN                            R12 24
+      688 SETTABLEKS                       R12 R8 K226 ["PERMISSIONS_UI_EDGE_PADDING"]
+      690 LOADN                            R12 30
+      691 SETTABLEKS                       R12 R8 K227 ["VERSIONS_TITLE_HEIGHT"]
+      693 LOADN                            R12 80
+      694 SETTABLEKS                       R12 R8 K228 ["VERSIONS_ITEM_HEIGHT"]
+      696 LOADN                            R12 60
+      697 SETTABLEKS                       R12 R8 K229 ["VERSIONS_ROW_HEIGHT"]
+      699 LOADN                            R12 95
+      700 SETTABLEKS                       R12 R8 K230 ["VERSIONS_CHARS_PER_LINE"]
+      702 LOADN                            R12 20
+      703 SETTABLEKS                       R12 R8 K231 ["VERSIONS_LINE_HEIGHT"]
+      705 LOADN                            R12 200
+      706 SETTABLEKS                       R12 R8 K232 ["VERSIONS_INPUT_ROW_HEIGHT"]
+      708 LOADN                            R12 10
+      709 SETTABLEKS                       R12 R8 K233 ["VERSIONS_ROWS_PER_PAGE"]
+      711 DUPTABLE                         R12 K248 [{["SIZE"], ["BUTTON_SIZE"], ["BUTTON_PADDING"] = 20, ["IMAGE_SIZE"], ["PROMPT_SIZE"], ["HEADER_SIZE"], ["DETAILS_SIZE"], ["DETAILS_POSITION"], ["BALANCE_SIZE"], ["BALANCE_POSITION"], ["BALANCE_PADDING"], ["ROBUX_SIZE"], ["SCRIPT_SIZE"]}]
+      712 GETIMPORT                        R13 K250 [Vector2.new]
+      714 LOADN                            R14 400
+      715 LOADN                            R15 186
+      716 CALL                             R13 2 1
+      717 SETTABLEKS                       R13 R12 K234 ["SIZE"]
+      719 GETIMPORT                        R13 K250 [Vector2.new]
+      721 LOADN                            R14 120
+      722 LOADN                            R15 32
+      723 CALL                             R13 2 1
+      724 SETTABLEKS                       R13 R12 K235 ["BUTTON_SIZE"]
+      726 GETIMPORT                        R13 K158 [UDim2.fromOffset]
+      728 LOADN                            R14 40
+      729 LOADN                            R15 40
+      730 CALL                             R13 2 1
+      731 SETTABLEKS                       R13 R12 K238 ["IMAGE_SIZE"]
+      733 GETIMPORT                        R13 K158 [UDim2.fromOffset]
+      735 LOADN                            R14 260
+      736 LOADN                            R15 40
+      737 CALL                             R13 2 1
+      738 SETTABLEKS                       R13 R12 K239 ["PROMPT_SIZE"]
+      740 GETIMPORT                        R13 K155 [UDim2.new]
+      742 LOADN                            R14 1
+      743 LOADN                            R15 0
+      744 LOADN                            R16 0
+      745 LOADN                            R17 18
+      746 CALL                             R13 4 1
+      747 SETTABLEKS                       R13 R12 K240 ["HEADER_SIZE"]
+      749 GETIMPORT                        R13 K155 [UDim2.new]
+      751 LOADN                            R14 1
+      752 LOADN                            R15 0
+      753 LOADN                            R16 0
+      754 LOADN                            R17 40
+      755 CALL                             R13 4 1
+      756 SETTABLEKS                       R13 R12 K241 ["DETAILS_SIZE"]
+      758 GETIMPORT                        R13 K158 [UDim2.fromOffset]
+      760 LOADN                            R14 0
+      761 LOADN                            R15 56
+      762 CALL                             R13 2 1
+      763 SETTABLEKS                       R13 R12 K242 ["DETAILS_POSITION"]
+      765 GETIMPORT                        R13 K158 [UDim2.fromOffset]
+      767 LOADN                            R14 260
+      768 LOADN                            R15 18
+      769 CALL                             R13 2 1
+      770 SETTABLEKS                       R13 R12 K243 ["BALANCE_SIZE"]
+      772 GETIMPORT                        R13 K155 [UDim2.new]
+      774 LOADN                            R14 1
+      775 LOADN                            R15 0
+      776 LOADN                            R16 0
+      777 LOADN                            R17 64
+      778 CALL                             R13 4 1
+      779 SETTABLEKS                       R13 R12 K244 ["BALANCE_POSITION"]
+      781 GETIMPORT                        R13 K252 [UDim.new]
+      783 LOADN                            R14 0
+      784 LOADN                            R15 3
+      785 CALL                             R13 2 1
+      786 SETTABLEKS                       R13 R12 K245 ["BALANCE_PADDING"]
+      788 GETIMPORT                        R13 K158 [UDim2.fromOffset]
+      790 LOADN                            R14 16
+      791 LOADN                            R15 16
+      792 CALL                             R13 2 1
+      793 SETTABLEKS                       R13 R12 K246 ["ROBUX_SIZE"]
+      795 GETIMPORT                        R13 K158 [UDim2.fromOffset]
+      797 LOADN                            R14 12
+      798 LOADN                            R15 12
+      799 CALL                             R13 2 1
+      800 SETTABLEKS                       R13 R12 K247 ["SCRIPT_SIZE"]
+      802 SETTABLEKS                       R12 R8 K253 ["Dialog"]
+      804 LOADN                            R12 0
+      805 SETTABLEKS                       R12 R8 K254 ["MIN_AUDIO_SEARCH_DURATION"]
+      807 LOADN                            R12 420
+      808 SETTABLEKS                       R12 R8 K255 ["MAX_AUDIO_SEARCH_DURATION"]
+      810 DUPTABLE                         R12 K260 [{["KEYWORD"] = "keyword", ["CATEGORY"] = "category"}]
+      811 SETTABLEKS                       R12 R8 K261 ["SEARCH_SOURCE"]
+      813 MOVE                             R12 R4
+      814 CALL                             R12 0 1
+      815 JUMPIFNOT                        R12 ; [+4]
+      816 MOVE                             R12 R5
+      817 CALL                             R12 0 1
+      818 SETTABLEKS                       R12 R8 K255 ["MAX_AUDIO_SEARCH_DURATION"]
+      820 LOADN                            R12 30
+      821 SETTABLEKS                       R12 R8 K262 ["TOOLBOX_ITEM_SEARCH_LIMIT"]
+      823 LOADK                            R12 K263 ["https://www.roblox.com/develop/library?CatalogContext=2&SortAggregation=5&LegendExpanded=true&Category=7"]
+      824 SETTABLEKS                       R12 R8 K264 ["PLUGIN_LIBRARY_URL"]
+      826 LOADN                            R12 30
+      827 SETTABLEKS                       R12 R8 K265 ["AUDIO_TABS_HEIGHT"]
+      829 LOADN                            R12 40
+      830 SETTABLEKS                       R12 R8 K266 ["AUDIO_CATEGORY_HEIGHT"]
+      832 LOADN                            R12 11
+      833 SETTABLEKS                       R12 R8 K267 ["LOAD_SCROLL_PADDING"]
+      835 LOADK                            R12 K268 ["OpenToolboxMarketplaceView"]
+      836 SETTABLEKS                       R12 R8 K269 ["OPEN_MARKETPLACE_VIEW_FOR_ASSET_TYPE"]
+      838 DUPTABLE                         R12 K280 [{["COLUMNS"], ["ICON_SIZE"] = 18, ["ROW_HEIGHT"] = 30, ["EXPANDED_ROW_HEIGHT"] = 121, ["LEFT_RIGHT_PADDING"], ["TOP_BUTTON_PADDING"], ["BORDER_SIZE"]}]
+      839 DUPTABLE                         R13 K287 [{["ICON"] = 0, ["TITLE"] = 1, ["CREATOR"] = 2, ["TAGS"] = 3, ["LENGTH"] = 4}]
+      840 SETTABLEKS                       R13 R12 K270 ["COLUMNS"]
+      842 MOVE                             R14 R2
+      843 CALL                             R14 0 1
+      844 JUMPIFNOT                        R14 ; [+2]
+      845 LOADNIL                          R13
+      846 JUMP                             ; [+1]
+      847 LOADN                            R13 10
+      848 SETTABLEKS                       R13 R12 K277 ["LEFT_RIGHT_PADDING"]
+      850 MOVE                             R14 R2
+      851 CALL                             R14 0 1
+      852 JUMPIFNOT                        R14 ; [+2]
+      853 LOADNIL                          R13
+      854 JUMP                             ; [+1]
+      855 LOADN                            R13 6
+      856 SETTABLEKS                       R13 R12 K278 ["TOP_BUTTON_PADDING"]
+      858 MOVE                             R14 R2
+      859 CALL                             R14 0 1
+      860 JUMPIFNOT                        R14 ; [+2]
+      861 LOADNIL                          R13
+      862 JUMP                             ; [+1]
+      863 LOADN                            R13 2
+      864 SETTABLEKS                       R13 R12 K279 ["BORDER_SIZE"]
+      866 SETTABLEKS                       R12 R8 K288 ["AUDIO_ROW"]
+      868 MOVE                             R12 R1
+      869 CALL                             R12 0 1
+      870 JUMPIFNOT                        R12 ; [+6]
+      871 DUPTABLE                         R12 K292 [{["ICON_SIZE"] = 14, ["LEFT_MOST_PADDING"] = 5}]
+      872 SETTABLEKS                       R12 R8 K293 ["ASSET_ROW"]
+      874 DUPTABLE                         R12 K297 [{["ICON"] = "ICON", ["NAME"] = "NAME", ["CREATOR"] = "CREATOR", ["DATE_CREATED"] = "DATE_CREATED", ["DATE_UPDATED"] = "DATE_UPDATED"}]
+      875 SETTABLEKS                       R12 R8 K298 ["ASSET_ROW_COLUMNS"]
+      877 MOVE                             R12 R1
+      878 CALL                             R12 0 1
+      879 JUMPIF                           R12 ; [+3]
+      880 MOVE                             R12 R2
+      881 CALL                             R12 0 1
+      882 JUMPIFNOT                        R12 ; [+3]
+      883 DUPTABLE                         R12 K301 [{["BORDER_SIZE"] = 2, ["LEFT_RIGHT_PADDING"] = 10, ["TOP_BUTTON_PADDING"] = 6}]
+      884 SETTABLEKS                       R12 R8 K302 ["ITEM_ROW"]
+      886 DUPTABLE                         R12 K313 [{["ARTIST"] = "artist", ["CATEGORIES"] = "categories", ["GENRE"] = "genre", ["ALBUM"] = "album", ["AUDIO_TYPE"] = "audioType"}]
+      887 SETTABLEKS                       R12 R8 K314 ["ADDITIONAL_AUDIO_SEARCH_KEYS"]
+      889 DUPTABLE                         R12 K316 [{["RobloxGlobal"] = "RobloxGlobal"}]
+      890 SETTABLEKS                       R12 R8 K317 ["DataSharingLicenseTypes"]
+      892 LOADK                            R12 K318 ["discoverNewAudio"]
+      893 SETTABLEKS                       R12 R8 K319 ["DISCOVER_NEW_AUDIO_SWIMLANE_NAME"]
+      895 NEWTABLE                         R12 0 4
+      897 LOADK                            R13 K320 ["todays-new-music"]
+      898 LOADK                            R14 K321 ["trending-music"]
+      899 LOADK                            R15 K322 ["trending-sfx"]
+      900 LOADK                            R16 K323 ["distrokid-hits"]
+      901 SETLIST                          R12 R13 4 [1]
+      903 SETTABLEKS                       R12 R8 K324 ["DISCOVER_NEW_AUDIO_SWIMLANE_TILES"]
+      905 DUPTABLE                         R12 K329 [{["Studio"] = "studio", ["WebView"] = "webview"}]
+      906 SETTABLEKS                       R12 R8 K330 ["ANALYTICS_TARGET"]
+      908 MOVE                             R12 R3
+      909 MOVE                             R13 R8
+      910 LOADK                            R14 K331 ["Constants"]
+      911 CALL                             R12 2 -1
+      912 RETURN                           R12 -1

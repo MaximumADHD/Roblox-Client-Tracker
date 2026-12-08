@@ -77,27 +77,29 @@ PROTO_6:
         4 NEWTABLE                         R3 4 0
         6 LOADN                            R4 1
         7 SETTABLEKS                       R4 R3 K2 ["BackgroundTransparency"]
-        9 GETIMPORT                        R4 K5 [UDim2.fromScale]
+        9 GETIMPORT                        R4 K5 [UDim2.new]
        11 LOADN                            R5 1
-       12 LOADN                            R6 1
-       13 CALL                             R4 2 1
-       14 SETTABLEKS                       R4 R3 K6 ["Size"]
-       16 GETUPVAL                         R4 0
-       17 GETTABLEKS                       R4 R4 K7 ["Event"]
-       19 GETTABLEKS                       R4 R4 K8 ["MouseMoved"]
-       21 GETTABLEKS                       R5 R0 K9 ["mouseMoved"]
-       23 SETTABLE                         R5 R3 R4
-       24 GETUPVAL                         R4 0
-       25 GETTABLEKS                       R4 R4 K7 ["Event"]
-       27 GETTABLEKS                       R4 R4 K10 ["MouseLeave"]
-       29 GETTABLEKS                       R5 R0 K11 ["mouseLeave"]
-       31 SETTABLE                         R5 R3 R4
-       32 GETTABLEKS                       R5 R0 K12 ["props"]
-       34 GETUPVAL                         R6 0
-       35 GETTABLEKS                       R6 R6 K13 ["Children"]
-       37 GETTABLE                         R4 R5 R6
-       38 CALL                             R1 3 -1
-       39 RETURN                           R1 -1
+       12 LOADN                            R6 0
+       13 LOADN                            R7 1
+       14 LOADN                            R8 0
+       15 CALL                             R4 4 1
+       16 SETTABLEKS                       R4 R3 K6 ["Size"]
+       18 GETUPVAL                         R4 0
+       19 GETTABLEKS                       R4 R4 K7 ["Event"]
+       21 GETTABLEKS                       R4 R4 K8 ["MouseMoved"]
+       23 GETTABLEKS                       R5 R0 K9 ["mouseMoved"]
+       25 SETTABLE                         R5 R3 R4
+       26 GETUPVAL                         R4 0
+       27 GETTABLEKS                       R4 R4 K7 ["Event"]
+       29 GETTABLEKS                       R4 R4 K10 ["MouseLeave"]
+       31 GETTABLEKS                       R5 R0 K11 ["mouseLeave"]
+       33 SETTABLE                         R5 R3 R4
+       34 GETTABLEKS                       R5 R0 K12 ["props"]
+       36 GETUPVAL                         R6 0
+       37 GETTABLEKS                       R6 R6 K13 ["Children"]
+       39 GETTABLE                         R4 R5 R6
+       40 CALL                             R1 3 -1
+       41 RETURN                           R1 -1
 
 PROTO_7:
         0 DUPTABLE                         R2 K1 [{"previewVisible"}]

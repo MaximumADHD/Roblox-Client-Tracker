@@ -542,178 +542,186 @@ PROTO_13:
       145 SETTABLEKS                       R24 R23 K55 ["Font"]
       147 LOADN                            R24 1
       148 SETTABLEKS                       R24 R23 K30 ["LayoutOrder"]
-      150 GETIMPORT                        R24 K58 [UDim2.fromScale]
-      152 LOADK                            R25 K59 [0.5]
-      153 LOADN                            R26 1
-      154 CALL                             R24 2 1
-      155 SETTABLEKS                       R24 R23 K32 ["Size"]
-      157 SETTABLEKS                       R10 R23 K60 ["PlaceholderText"]
-      159 JUMPIFNOT                        R5 ; [+3]
-      160 GETTABLEKS                       R24 R11 K61 ["placeholderTextColor"]
-      162 JUMPIF                           R24 ; [+2]
-      163 GETTABLEKS                       R24 R11 K62 ["textColor"]
-      165 SETTABLEKS                       R24 R23 K63 ["PlaceholderColor3"]
-      167 LOADK                            R24 K64 [""]
-      168 SETTABLEKS                       R24 R23 K65 ["Text"]
-      170 GETTABLEKS                       R24 R11 K62 ["textColor"]
-      172 SETTABLEKS                       R24 R23 K66 ["TextColor3"]
-      174 GETUPVAL                         R24 2
-      175 GETTABLEKS                       R24 R24 K67 ["FONT_SIZE_MEDIUM"]
-      177 SETTABLEKS                       R24 R23 K68 ["TextSize"]
-      179 GETIMPORT                        R24 K72 [Enum.TextXAlignment.Left]
-      181 SETTABLEKS                       R24 R23 K70 ["TextXAlignment"]
-      183 LOADN                            R24 2
-      184 SETTABLEKS                       R24 R23 K73 ["ZIndex"]
-      186 GETUPVAL                         R24 0
-      187 GETTABLEKS                       R24 R24 K74 ["Event"]
-      189 GETTABLEKS                       R24 R24 K75 ["Changed"]
-      191 GETTABLEKS                       R25 R0 K76 ["onMinuteChanged"]
-      193 SETTABLE                         R25 R23 R24
-      194 GETUPVAL                         R24 0
-      195 GETTABLEKS                       R24 R24 K74 ["Event"]
-      197 GETTABLEKS                       R24 R24 K77 ["Focused"]
-      199 GETTABLEKS                       R25 R0 K78 ["onFocused"]
-      201 SETTABLE                         R25 R23 R24
-      202 GETUPVAL                         R24 0
-      203 GETTABLEKS                       R24 R24 K74 ["Event"]
-      205 GETTABLEKS                       R24 R24 K79 ["FocusLost"]
-      207 GETTABLEKS                       R25 R0 K80 ["onFocusLost"]
-      209 SETTABLE                         R25 R23 R24
-      210 GETUPVAL                         R24 0
-      211 GETTABLEKS                       R24 R24 K81 ["Ref"]
-      213 GETTABLEKS                       R25 R0 K82 ["minuteRef"]
-      215 SETTABLE                         R25 R23 R24
-      216 CALL                             R21 2 1
-      217 SETTABLEKS                       R21 R20 K38 ["MinuteTextField"]
-      219 GETUPVAL                         R21 0
-      220 GETTABLEKS                       R21 R21 K24 ["createElement"]
-      222 LOADK                            R22 K83 ["TextLabel"]
-      223 DUPTABLE                         R23 K85 [{["BackgroundTransparency"] = 1, ["Font"], ["LayoutOrder"] = 2, ["Position"], ["Size"], ["Text"], ["TextColor3"], ["TextSize"], ["TextXAlignment"]}]
-      224 GETUPVAL                         R24 2
-      225 GETTABLEKS                       R24 R24 K54 ["FONT"]
-      227 SETTABLEKS                       R24 R23 K55 ["Font"]
-      229 GETIMPORT                        R24 K87 [UDim2.fromOffset]
-      231 LOADN                            R25 15
-      232 LOADN                            R26 0
-      233 CALL                             R24 2 1
-      234 SETTABLEKS                       R24 R23 K31 ["Position"]
-      236 GETIMPORT                        R24 K88 [UDim2.new]
-      238 LOADN                            R25 0
-      239 LOADN                            R26 15
-      240 LOADN                            R27 1
-      241 LOADN                            R28 0
-      242 CALL                             R24 4 1
-      243 SETTABLEKS                       R24 R23 K32 ["Size"]
-      245 SETTABLEKS                       R16 R23 K65 ["Text"]
-      247 GETTABLEKS                       R24 R11 K62 ["textColor"]
-      249 SETTABLEKS                       R24 R23 K66 ["TextColor3"]
-      251 GETUPVAL                         R24 2
-      252 GETTABLEKS                       R24 R24 K67 ["FONT_SIZE_MEDIUM"]
-      254 SETTABLEKS                       R24 R23 K68 ["TextSize"]
-      256 GETIMPORT                        R24 K90 [Enum.TextXAlignment.Center]
-      258 SETTABLEKS                       R24 R23 K70 ["TextXAlignment"]
-      260 CALL                             R21 2 1
-      261 SETTABLEKS                       R21 R20 K39 ["MinuteLabel"]
-      263 GETUPVAL                         R21 0
-      264 GETTABLEKS                       R21 R21 K24 ["createElement"]
-      266 LOADK                            R22 K52 ["TextBox"]
-      267 NEWTABLE                         R23 32 0
-      269 LOADN                            R24 1
-      270 SETTABLEKS                       R24 R23 K25 ["BackgroundTransparency"]
-      272 LOADB                            R24 0
-      273 SETTABLEKS                       R24 R23 K53 ["ClearTextOnFocus"]
-      275 GETUPVAL                         R24 2
-      276 GETTABLEKS                       R24 R24 K54 ["FONT"]
-      278 SETTABLEKS                       R24 R23 K55 ["Font"]
-      280 LOADN                            R24 3
-      281 SETTABLEKS                       R24 R23 K30 ["LayoutOrder"]
-      283 JUMPIFNOT                        R4 ; [+2]
-      284 MOVE                             R24 R7
-      285 JUMPIF                           R24 ; [+1]
-      286 LOADK                            R24 K64 [""]
-      287 SETTABLEKS                       R24 R23 K60 ["PlaceholderText"]
-      289 GETTABLEKS                       R24 R11 K61 ["placeholderTextColor"]
-      291 SETTABLEKS                       R24 R23 K63 ["PlaceholderColor3"]
-      293 GETIMPORT                        R24 K58 [UDim2.fromScale]
-      295 LOADK                            R25 K59 [0.5]
-      296 LOADN                            R26 0
-      297 CALL                             R24 2 1
-      298 SETTABLEKS                       R24 R23 K31 ["Position"]
-      300 GETIMPORT                        R24 K58 [UDim2.fromScale]
-      302 LOADK                            R25 K59 [0.5]
-      303 LOADN                            R26 1
-      304 CALL                             R24 2 1
-      305 SETTABLEKS                       R24 R23 K32 ["Size"]
-      307 LOADK                            R24 K64 [""]
-      308 SETTABLEKS                       R24 R23 K65 ["Text"]
-      310 GETTABLEKS                       R24 R11 K62 ["textColor"]
-      312 SETTABLEKS                       R24 R23 K66 ["TextColor3"]
-      314 GETUPVAL                         R24 2
-      315 GETTABLEKS                       R24 R24 K67 ["FONT_SIZE_MEDIUM"]
-      317 SETTABLEKS                       R24 R23 K68 ["TextSize"]
-      319 GETIMPORT                        R24 K72 [Enum.TextXAlignment.Left]
-      321 SETTABLEKS                       R24 R23 K70 ["TextXAlignment"]
-      323 LOADN                            R24 2
-      324 SETTABLEKS                       R24 R23 K73 ["ZIndex"]
-      326 GETUPVAL                         R24 0
-      327 GETTABLEKS                       R24 R24 K74 ["Event"]
-      329 GETTABLEKS                       R24 R24 K75 ["Changed"]
-      331 GETTABLEKS                       R25 R0 K91 ["onSecondChange"]
-      333 SETTABLE                         R25 R23 R24
+      150 GETIMPORT                        R24 K57 [UDim2.new]
+      152 LOADK                            R25 K58 [0.5]
+      153 LOADN                            R26 0
+      154 LOADN                            R27 1
+      155 LOADN                            R28 0
+      156 CALL                             R24 4 1
+      157 SETTABLEKS                       R24 R23 K32 ["Size"]
+      159 SETTABLEKS                       R10 R23 K59 ["PlaceholderText"]
+      161 JUMPIFNOT                        R5 ; [+3]
+      162 GETTABLEKS                       R24 R11 K60 ["placeholderTextColor"]
+      164 JUMPIF                           R24 ; [+2]
+      165 GETTABLEKS                       R24 R11 K61 ["textColor"]
+      167 SETTABLEKS                       R24 R23 K62 ["PlaceholderColor3"]
+      169 LOADK                            R24 K63 [""]
+      170 SETTABLEKS                       R24 R23 K64 ["Text"]
+      172 GETTABLEKS                       R24 R11 K61 ["textColor"]
+      174 SETTABLEKS                       R24 R23 K65 ["TextColor3"]
+      176 GETUPVAL                         R24 2
+      177 GETTABLEKS                       R24 R24 K66 ["FONT_SIZE_MEDIUM"]
+      179 SETTABLEKS                       R24 R23 K67 ["TextSize"]
+      181 GETIMPORT                        R24 K71 [Enum.TextXAlignment.Left]
+      183 SETTABLEKS                       R24 R23 K69 ["TextXAlignment"]
+      185 LOADN                            R24 2
+      186 SETTABLEKS                       R24 R23 K72 ["ZIndex"]
+      188 GETUPVAL                         R24 0
+      189 GETTABLEKS                       R24 R24 K73 ["Event"]
+      191 GETTABLEKS                       R24 R24 K74 ["Changed"]
+      193 GETTABLEKS                       R25 R0 K75 ["onMinuteChanged"]
+      195 SETTABLE                         R25 R23 R24
+      196 GETUPVAL                         R24 0
+      197 GETTABLEKS                       R24 R24 K73 ["Event"]
+      199 GETTABLEKS                       R24 R24 K76 ["Focused"]
+      201 GETTABLEKS                       R25 R0 K77 ["onFocused"]
+      203 SETTABLE                         R25 R23 R24
+      204 GETUPVAL                         R24 0
+      205 GETTABLEKS                       R24 R24 K73 ["Event"]
+      207 GETTABLEKS                       R24 R24 K78 ["FocusLost"]
+      209 GETTABLEKS                       R25 R0 K79 ["onFocusLost"]
+      211 SETTABLE                         R25 R23 R24
+      212 GETUPVAL                         R24 0
+      213 GETTABLEKS                       R24 R24 K80 ["Ref"]
+      215 GETTABLEKS                       R25 R0 K81 ["minuteRef"]
+      217 SETTABLE                         R25 R23 R24
+      218 CALL                             R21 2 1
+      219 SETTABLEKS                       R21 R20 K38 ["MinuteTextField"]
+      221 GETUPVAL                         R21 0
+      222 GETTABLEKS                       R21 R21 K24 ["createElement"]
+      224 LOADK                            R22 K82 ["TextLabel"]
+      225 DUPTABLE                         R23 K84 [{["BackgroundTransparency"] = 1, ["Font"], ["LayoutOrder"] = 2, ["Position"], ["Size"], ["Text"], ["TextColor3"], ["TextSize"], ["TextXAlignment"]}]
+      226 GETUPVAL                         R24 2
+      227 GETTABLEKS                       R24 R24 K54 ["FONT"]
+      229 SETTABLEKS                       R24 R23 K55 ["Font"]
+      231 GETIMPORT                        R24 K57 [UDim2.new]
+      233 LOADN                            R25 0
+      234 LOADN                            R26 15
+      235 LOADN                            R27 0
+      236 LOADN                            R28 0
+      237 CALL                             R24 4 1
+      238 SETTABLEKS                       R24 R23 K31 ["Position"]
+      240 GETIMPORT                        R24 K57 [UDim2.new]
+      242 LOADN                            R25 0
+      243 LOADN                            R26 15
+      244 LOADN                            R27 1
+      245 LOADN                            R28 0
+      246 CALL                             R24 4 1
+      247 SETTABLEKS                       R24 R23 K32 ["Size"]
+      249 SETTABLEKS                       R16 R23 K64 ["Text"]
+      251 GETTABLEKS                       R24 R11 K61 ["textColor"]
+      253 SETTABLEKS                       R24 R23 K65 ["TextColor3"]
+      255 GETUPVAL                         R24 2
+      256 GETTABLEKS                       R24 R24 K66 ["FONT_SIZE_MEDIUM"]
+      258 SETTABLEKS                       R24 R23 K67 ["TextSize"]
+      260 GETIMPORT                        R24 K86 [Enum.TextXAlignment.Center]
+      262 SETTABLEKS                       R24 R23 K69 ["TextXAlignment"]
+      264 CALL                             R21 2 1
+      265 SETTABLEKS                       R21 R20 K39 ["MinuteLabel"]
+      267 GETUPVAL                         R21 0
+      268 GETTABLEKS                       R21 R21 K24 ["createElement"]
+      270 LOADK                            R22 K52 ["TextBox"]
+      271 NEWTABLE                         R23 32 0
+      273 LOADN                            R24 1
+      274 SETTABLEKS                       R24 R23 K25 ["BackgroundTransparency"]
+      276 LOADB                            R24 0
+      277 SETTABLEKS                       R24 R23 K53 ["ClearTextOnFocus"]
+      279 GETUPVAL                         R24 2
+      280 GETTABLEKS                       R24 R24 K54 ["FONT"]
+      282 SETTABLEKS                       R24 R23 K55 ["Font"]
+      284 LOADN                            R24 3
+      285 SETTABLEKS                       R24 R23 K30 ["LayoutOrder"]
+      287 JUMPIFNOT                        R4 ; [+2]
+      288 MOVE                             R24 R7
+      289 JUMPIF                           R24 ; [+1]
+      290 LOADK                            R24 K63 [""]
+      291 SETTABLEKS                       R24 R23 K59 ["PlaceholderText"]
+      293 GETTABLEKS                       R24 R11 K60 ["placeholderTextColor"]
+      295 SETTABLEKS                       R24 R23 K62 ["PlaceholderColor3"]
+      297 GETIMPORT                        R24 K57 [UDim2.new]
+      299 LOADK                            R25 K58 [0.5]
+      300 LOADN                            R26 0
+      301 LOADN                            R27 0
+      302 LOADN                            R28 0
+      303 CALL                             R24 4 1
+      304 SETTABLEKS                       R24 R23 K31 ["Position"]
+      306 GETIMPORT                        R24 K57 [UDim2.new]
+      308 LOADK                            R25 K58 [0.5]
+      309 LOADN                            R26 0
+      310 LOADN                            R27 1
+      311 LOADN                            R28 0
+      312 CALL                             R24 4 1
+      313 SETTABLEKS                       R24 R23 K32 ["Size"]
+      315 LOADK                            R24 K63 [""]
+      316 SETTABLEKS                       R24 R23 K64 ["Text"]
+      318 GETTABLEKS                       R24 R11 K61 ["textColor"]
+      320 SETTABLEKS                       R24 R23 K65 ["TextColor3"]
+      322 GETUPVAL                         R24 2
+      323 GETTABLEKS                       R24 R24 K66 ["FONT_SIZE_MEDIUM"]
+      325 SETTABLEKS                       R24 R23 K67 ["TextSize"]
+      327 GETIMPORT                        R24 K71 [Enum.TextXAlignment.Left]
+      329 SETTABLEKS                       R24 R23 K69 ["TextXAlignment"]
+      331 LOADN                            R24 2
+      332 SETTABLEKS                       R24 R23 K72 ["ZIndex"]
       334 GETUPVAL                         R24 0
-      335 GETTABLEKS                       R24 R24 K74 ["Event"]
-      337 GETTABLEKS                       R24 R24 K77 ["Focused"]
-      339 GETTABLEKS                       R25 R0 K78 ["onFocused"]
+      335 GETTABLEKS                       R24 R24 K73 ["Event"]
+      337 GETTABLEKS                       R24 R24 K74 ["Changed"]
+      339 GETTABLEKS                       R25 R0 K87 ["onSecondChange"]
       341 SETTABLE                         R25 R23 R24
       342 GETUPVAL                         R24 0
-      343 GETTABLEKS                       R24 R24 K74 ["Event"]
-      345 GETTABLEKS                       R24 R24 K79 ["FocusLost"]
-      347 GETTABLEKS                       R25 R0 K80 ["onFocusLost"]
+      343 GETTABLEKS                       R24 R24 K73 ["Event"]
+      345 GETTABLEKS                       R24 R24 K76 ["Focused"]
+      347 GETTABLEKS                       R25 R0 K77 ["onFocused"]
       349 SETTABLE                         R25 R23 R24
       350 GETUPVAL                         R24 0
-      351 GETTABLEKS                       R24 R24 K81 ["Ref"]
-      353 GETTABLEKS                       R25 R0 K92 ["secondRef"]
-      355 SETTABLE                         R25 R23 R24
-      356 CALL                             R21 2 1
-      357 SETTABLEKS                       R21 R20 K40 ["SecondTextField"]
-      359 GETUPVAL                         R21 0
-      360 GETTABLEKS                       R21 R21 K24 ["createElement"]
-      362 LOADK                            R22 K83 ["TextLabel"]
-      363 DUPTABLE                         R23 K95 [{["BackgroundTransparency"] = 1, ["Font"], ["LayoutOrder"] = 4, ["Position"], ["Size"], ["Text"], ["TextColor3"], ["TextSize"], ["TextTransparency"], ["TextXAlignment"]}]
-      364 GETUPVAL                         R24 2
-      365 GETTABLEKS                       R24 R24 K54 ["FONT"]
-      367 SETTABLEKS                       R24 R23 K55 ["Font"]
-      369 GETIMPORT                        R24 K88 [UDim2.new]
-      371 LOADK                            R25 K59 [0.5]
-      372 LOADN                            R26 15
-      373 LOADN                            R27 0
-      374 LOADN                            R28 0
-      375 CALL                             R24 4 1
-      376 SETTABLEKS                       R24 R23 K31 ["Position"]
-      378 GETIMPORT                        R24 K88 [UDim2.new]
-      380 LOADN                            R25 0
-      381 LOADN                            R26 15
-      382 LOADN                            R27 1
-      383 LOADN                            R28 0
-      384 CALL                             R24 4 1
-      385 SETTABLEKS                       R24 R23 K32 ["Size"]
-      387 SETTABLEKS                       R15 R23 K65 ["Text"]
-      389 GETTABLEKS                       R24 R11 K62 ["textColor"]
-      391 SETTABLEKS                       R24 R23 K66 ["TextColor3"]
-      393 GETUPVAL                         R24 2
-      394 GETTABLEKS                       R24 R24 K67 ["FONT_SIZE_MEDIUM"]
-      396 SETTABLEKS                       R24 R23 K68 ["TextSize"]
-      398 JUMPIFNOT                        R4 ; [+2]
-      399 LOADN                            R24 0
-      400 JUMP                             ; [+1]
-      401 LOADN                            R24 1
-      402 SETTABLEKS                       R24 R23 K94 ["TextTransparency"]
-      404 GETIMPORT                        R24 K90 [Enum.TextXAlignment.Center]
-      406 SETTABLEKS                       R24 R23 K70 ["TextXAlignment"]
-      408 CALL                             R21 2 1
-      409 SETTABLEKS                       R21 R20 K41 ["SecondLabel"]
-      411 CALL                             R17 3 -1
-      412 RETURN                           R17 -1
+      351 GETTABLEKS                       R24 R24 K73 ["Event"]
+      353 GETTABLEKS                       R24 R24 K78 ["FocusLost"]
+      355 GETTABLEKS                       R25 R0 K79 ["onFocusLost"]
+      357 SETTABLE                         R25 R23 R24
+      358 GETUPVAL                         R24 0
+      359 GETTABLEKS                       R24 R24 K80 ["Ref"]
+      361 GETTABLEKS                       R25 R0 K88 ["secondRef"]
+      363 SETTABLE                         R25 R23 R24
+      364 CALL                             R21 2 1
+      365 SETTABLEKS                       R21 R20 K40 ["SecondTextField"]
+      367 GETUPVAL                         R21 0
+      368 GETTABLEKS                       R21 R21 K24 ["createElement"]
+      370 LOADK                            R22 K82 ["TextLabel"]
+      371 DUPTABLE                         R23 K91 [{["BackgroundTransparency"] = 1, ["Font"], ["LayoutOrder"] = 4, ["Position"], ["Size"], ["Text"], ["TextColor3"], ["TextSize"], ["TextTransparency"], ["TextXAlignment"]}]
+      372 GETUPVAL                         R24 2
+      373 GETTABLEKS                       R24 R24 K54 ["FONT"]
+      375 SETTABLEKS                       R24 R23 K55 ["Font"]
+      377 GETIMPORT                        R24 K57 [UDim2.new]
+      379 LOADK                            R25 K58 [0.5]
+      380 LOADN                            R26 15
+      381 LOADN                            R27 0
+      382 LOADN                            R28 0
+      383 CALL                             R24 4 1
+      384 SETTABLEKS                       R24 R23 K31 ["Position"]
+      386 GETIMPORT                        R24 K57 [UDim2.new]
+      388 LOADN                            R25 0
+      389 LOADN                            R26 15
+      390 LOADN                            R27 1
+      391 LOADN                            R28 0
+      392 CALL                             R24 4 1
+      393 SETTABLEKS                       R24 R23 K32 ["Size"]
+      395 SETTABLEKS                       R15 R23 K64 ["Text"]
+      397 GETTABLEKS                       R24 R11 K61 ["textColor"]
+      399 SETTABLEKS                       R24 R23 K65 ["TextColor3"]
+      401 GETUPVAL                         R24 2
+      402 GETTABLEKS                       R24 R24 K66 ["FONT_SIZE_MEDIUM"]
+      404 SETTABLEKS                       R24 R23 K67 ["TextSize"]
+      406 JUMPIFNOT                        R4 ; [+2]
+      407 LOADN                            R24 0
+      408 JUMP                             ; [+1]
+      409 LOADN                            R24 1
+      410 SETTABLEKS                       R24 R23 K90 ["TextTransparency"]
+      412 GETIMPORT                        R24 K86 [Enum.TextXAlignment.Center]
+      414 SETTABLEKS                       R24 R23 K69 ["TextXAlignment"]
+      416 CALL                             R21 2 1
+      417 SETTABLEKS                       R21 R20 K41 ["SecondLabel"]
+      419 CALL                             R17 3 -1
+      420 RETURN                           R17 -1
 
 MAIN:
         0 PREPVARARGS                      0

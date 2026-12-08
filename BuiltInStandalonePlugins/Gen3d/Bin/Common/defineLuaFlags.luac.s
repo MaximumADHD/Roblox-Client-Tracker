@@ -239,7 +239,7 @@ PROTO_32:
 
 PROTO_33:
         0 GETIMPORT                        R0 K1 [game]
-        2 LOADK                            R2 K2 ["Gen3dMeshGen_Dev"]
+        2 LOADK                            R2 K2 ["DebugGen3dMeshGen"]
         3 NAMECALL                         R0 R0 K3 ["GetFastFlag"]
         5 CALL                             R0 2 -1
         6 RETURN                           R0 -1
@@ -440,7 +440,7 @@ MAIN:
       194 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
       196 CALL                             R0 3 0
       197 GETIMPORT                        R0 K1 [game]
-      199 LOADK                            R2 K31 ["Gen3dMeshGen_Dev"]
+      199 LOADK                            R2 K31 ["DebugGen3dMeshGen"]
       200 LOADB                            R3 0
       201 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
       203 CALL                             R0 3 0

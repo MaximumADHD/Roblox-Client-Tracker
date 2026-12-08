@@ -12,29 +12,31 @@ PROTO_0:
        16 LOADN                            R8 16
        17 CALL                             R6 2 1
        18 SETTABLEKS                       R6 R5 K7 ["Size"]
-       20 GETIMPORT                        R6 K16 [UDim2.fromScale]
+       20 GETIMPORT                        R6 K16 [UDim2.new]
        22 LOADK                            R7 K17 [0.5]
-       23 LOADK                            R8 K17 [0.5]
-       24 CALL                             R6 2 1
-       25 SETTABLEKS                       R6 R5 K8 ["Position"]
-       27 GETIMPORT                        R6 K20 [Vector2.new]
-       29 LOADK                            R7 K17 [0.5]
-       30 LOADK                            R8 K17 [0.5]
-       31 CALL                             R6 2 1
-       32 SETTABLEKS                       R6 R5 K9 ["AnchorPoint"]
-       34 SETTABLEKS                       R2 R5 K10 ["Image"]
-       36 DUPTABLE                         R6 K21 [{"Tooltip"}]
-       37 MOVE                             R7 R1
-       38 JUMPIFNOT                        R7 ; [+8]
-       39 GETUPVAL                         R7 0
-       40 GETTABLEKS                       R7 R7 K3 ["createElement"]
-       42 GETUPVAL                         R8 1
-       43 DUPTABLE                         R9 K25 [{["Text"], ["Enabled"] = True}]
-       44 SETTABLEKS                       R1 R9 K22 ["Text"]
-       46 CALL                             R7 2 1
-       47 SETTABLEKS                       R7 R6 K1 ["Tooltip"]
-       49 CALL                             R3 3 -1
-       50 RETURN                           R3 -1
+       23 LOADN                            R8 0
+       24 LOADK                            R9 K17 [0.5]
+       25 LOADN                            R10 0
+       26 CALL                             R6 4 1
+       27 SETTABLEKS                       R6 R5 K8 ["Position"]
+       29 GETIMPORT                        R6 K19 [Vector2.new]
+       31 LOADK                            R7 K17 [0.5]
+       32 LOADK                            R8 K17 [0.5]
+       33 CALL                             R6 2 1
+       34 SETTABLEKS                       R6 R5 K9 ["AnchorPoint"]
+       36 SETTABLEKS                       R2 R5 K10 ["Image"]
+       38 DUPTABLE                         R6 K20 [{"Tooltip"}]
+       39 MOVE                             R7 R1
+       40 JUMPIFNOT                        R7 ; [+8]
+       41 GETUPVAL                         R7 0
+       42 GETTABLEKS                       R7 R7 K3 ["createElement"]
+       44 GETUPVAL                         R8 1
+       45 DUPTABLE                         R9 K24 [{["Text"], ["Enabled"] = True}]
+       46 SETTABLEKS                       R1 R9 K21 ["Text"]
+       48 CALL                             R7 2 1
+       49 SETTABLEKS                       R7 R6 K1 ["Tooltip"]
+       51 CALL                             R3 3 -1
+       52 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0

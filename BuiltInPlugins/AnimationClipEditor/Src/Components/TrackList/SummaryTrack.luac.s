@@ -104,123 +104,127 @@ PROTO_3:
        69 GETTABLEKS                       R15 R15 K12 ["createElement"]
        71 LOADK                            R16 K24 ["TextLabel"]
        72 DUPTABLE                         R17 K33 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["Text"], ["Font"], ["TextSize"], ["TextColor3"], ["TextXAlignment"]}]
-       73 GETIMPORT                        R18 K36 [UDim2.fromScale]
+       73 GETIMPORT                        R18 K36 [UDim2.new]
        75 LOADN                            R19 1
-       76 LOADN                            R20 1
-       77 CALL                             R18 2 1
-       78 SETTABLEKS                       R18 R17 K25 ["Size"]
-       80 GETIMPORT                        R18 K38 [UDim2.new]
-       82 LOADN                            R19 0
-       83 LOADN                            R20 0
-       84 LOADN                            R21 0
-       85 LOADN                            R22 0
-       86 CALL                             R18 4 1
-       87 SETTABLEKS                       R18 R17 K26 ["Position"]
-       89 GETUPVAL                         R19 1
-       90 CALL                             R19 0 1
-       91 JUMPIFNOT                        R19 ; [+2]
-       92 MOVE                             R18 R8
-       93 JUMPIF                           R18 ; [+1]
-       94 MOVE                             R18 R3
-       95 SETTABLEKS                       R18 R17 K28 ["Text"]
-       97 GETTABLEKS                       R18 R2 K10 ["font"]
-       99 SETTABLEKS                       R18 R17 K29 ["Font"]
-      101 GETTABLEKS                       R18 R7 K9 ["textSize"]
-      103 SETTABLEKS                       R18 R17 K30 ["TextSize"]
-      105 GETTABLEKS                       R18 R7 K39 ["textColor"]
-      107 SETTABLEKS                       R18 R17 K31 ["TextColor3"]
-      109 GETIMPORT                        R18 K42 [Enum.TextXAlignment.Left]
-      111 SETTABLEKS                       R18 R17 K32 ["TextXAlignment"]
-      113 CALL                             R15 2 1
-      114 SETTABLEKS                       R15 R14 K20 ["NameLabel"]
-      116 GETUPVAL                         R15 3
-      117 GETTABLEKS                       R15 R15 K12 ["createElement"]
-      119 LOADK                            R16 K43 ["Frame"]
-      120 DUPTABLE                         R17 K47 [{["AnchorPoint"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 0, ["Position"]}]
-      121 GETIMPORT                        R18 K49 [Vector2.new]
-      123 LOADN                            R19 0
-      124 LOADK                            R20 K50 [0.5]
-      125 CALL                             R18 2 1
-      126 SETTABLEKS                       R18 R17 K44 ["AnchorPoint"]
-      128 GETIMPORT                        R18 K38 [UDim2.new]
-      130 LOADN                            R19 0
-      131 ADDK                             R20 R9 K51 [12]
-      132 LOADK                            R21 K50 [0.5]
-      133 LOADN                            R22 0
-      134 CALL                             R18 4 1
-      135 SETTABLEKS                       R18 R17 K26 ["Position"]
-      137 DUPTABLE                         R18 K56 [{"LeftButtonsList", "IKController", "FaceControlsEditorController", "RecordingModeButton"}]
-      138 GETUPVAL                         R19 3
-      139 GETTABLEKS                       R19 R19 K12 ["createElement"]
-      141 LOADK                            R20 K57 ["UIListLayout"]
-      142 DUPTABLE                         R21 K62 [{"FillDirection", "VerticalAlignment", "SortOrder", "Padding"}]
-      143 GETIMPORT                        R22 K64 [Enum.FillDirection.Horizontal]
-      145 SETTABLEKS                       R22 R21 K58 ["FillDirection"]
-      147 GETIMPORT                        R22 K66 [Enum.VerticalAlignment.Center]
-      149 SETTABLEKS                       R22 R21 K59 ["VerticalAlignment"]
-      151 GETIMPORT                        R22 K67 [Enum.SortOrder.LayoutOrder]
-      153 SETTABLEKS                       R22 R21 K60 ["SortOrder"]
-      155 GETIMPORT                        R22 K69 [UDim.new]
-      157 LOADN                            R23 0
-      158 LOADN                            R24 12
-      159 CALL                             R22 2 1
-      160 SETTABLEKS                       R22 R21 K61 ["Padding"]
-      162 CALL                             R19 2 1
-      163 SETTABLEKS                       R19 R18 K52 ["LeftButtonsList"]
-      165 GETUPVAL                         R19 3
-      166 GETTABLEKS                       R19 R19 K12 ["createElement"]
-      168 GETUPVAL                         R20 6
-      169 NEWTABLE                         R21 0 0
-      171 CALL                             R19 2 1
-      172 SETTABLEKS                       R19 R18 K53 ["IKController"]
-      174 GETUPVAL                         R19 3
-      175 GETTABLEKS                       R19 R19 K12 ["createElement"]
-      177 GETUPVAL                         R20 7
-      178 NEWTABLE                         R21 0 0
-      180 CALL                             R19 2 1
-      181 SETTABLEKS                       R19 R18 K54 ["FaceControlsEditorController"]
-      183 GETUPVAL                         R19 1
-      184 CALL                             R19 0 1
-      185 JUMPIFNOT                        R19 ; [+7]
-      186 GETUPVAL                         R19 3
-      187 GETTABLEKS                       R19 R19 K12 ["createElement"]
-      189 GETUPVAL                         R20 8
-      190 NEWTABLE                         R21 0 0
-      192 CALL                             R19 2 1
-      193 SETTABLEKS                       R19 R18 K55 ["RecordingModeButton"]
-      195 CALL                             R15 3 1
-      196 SETTABLEKS                       R15 R14 K21 ["LeftButtonsListContainer"]
-      198 JUMPIFNOT                        R10 ; [+38]
-      199 GETUPVAL                         R15 3
-      200 GETTABLEKS                       R15 R15 K12 ["createElement"]
-      202 GETUPVAL                         R16 9
-      203 DUPTABLE                         R17 K73 [{"Size", "Position", "Tracks", "Facs", "OnTrackSelected"}]
-      204 GETIMPORT                        R18 K75 [UDim2.fromOffset]
-      206 GETUPVAL                         R19 5
-      207 GETTABLEKS                       R19 R19 K76 ["TRACKLIST_BUTTON_SIZE"]
+       76 LOADN                            R20 0
+       77 LOADN                            R21 1
+       78 LOADN                            R22 0
+       79 CALL                             R18 4 1
+       80 SETTABLEKS                       R18 R17 K25 ["Size"]
+       82 GETIMPORT                        R18 K36 [UDim2.new]
+       84 LOADN                            R19 0
+       85 LOADN                            R20 0
+       86 LOADN                            R21 0
+       87 LOADN                            R22 0
+       88 CALL                             R18 4 1
+       89 SETTABLEKS                       R18 R17 K26 ["Position"]
+       91 GETUPVAL                         R19 1
+       92 CALL                             R19 0 1
+       93 JUMPIFNOT                        R19 ; [+2]
+       94 MOVE                             R18 R8
+       95 JUMPIF                           R18 ; [+1]
+       96 MOVE                             R18 R3
+       97 SETTABLEKS                       R18 R17 K28 ["Text"]
+       99 GETTABLEKS                       R18 R2 K10 ["font"]
+      101 SETTABLEKS                       R18 R17 K29 ["Font"]
+      103 GETTABLEKS                       R18 R7 K9 ["textSize"]
+      105 SETTABLEKS                       R18 R17 K30 ["TextSize"]
+      107 GETTABLEKS                       R18 R7 K37 ["textColor"]
+      109 SETTABLEKS                       R18 R17 K31 ["TextColor3"]
+      111 GETIMPORT                        R18 K40 [Enum.TextXAlignment.Left]
+      113 SETTABLEKS                       R18 R17 K32 ["TextXAlignment"]
+      115 CALL                             R15 2 1
+      116 SETTABLEKS                       R15 R14 K20 ["NameLabel"]
+      118 GETUPVAL                         R15 3
+      119 GETTABLEKS                       R15 R15 K12 ["createElement"]
+      121 LOADK                            R16 K41 ["Frame"]
+      122 DUPTABLE                         R17 K45 [{["AnchorPoint"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 0, ["Position"]}]
+      123 GETIMPORT                        R18 K47 [Vector2.new]
+      125 LOADN                            R19 0
+      126 LOADK                            R20 K48 [0.5]
+      127 CALL                             R18 2 1
+      128 SETTABLEKS                       R18 R17 K42 ["AnchorPoint"]
+      130 GETIMPORT                        R18 K36 [UDim2.new]
+      132 LOADN                            R19 0
+      133 ADDK                             R20 R9 K49 [12]
+      134 LOADK                            R21 K48 [0.5]
+      135 LOADN                            R22 0
+      136 CALL                             R18 4 1
+      137 SETTABLEKS                       R18 R17 K26 ["Position"]
+      139 DUPTABLE                         R18 K54 [{"LeftButtonsList", "IKController", "FaceControlsEditorController", "RecordingModeButton"}]
+      140 GETUPVAL                         R19 3
+      141 GETTABLEKS                       R19 R19 K12 ["createElement"]
+      143 LOADK                            R20 K55 ["UIListLayout"]
+      144 DUPTABLE                         R21 K60 [{"FillDirection", "VerticalAlignment", "SortOrder", "Padding"}]
+      145 GETIMPORT                        R22 K62 [Enum.FillDirection.Horizontal]
+      147 SETTABLEKS                       R22 R21 K56 ["FillDirection"]
+      149 GETIMPORT                        R22 K64 [Enum.VerticalAlignment.Center]
+      151 SETTABLEKS                       R22 R21 K57 ["VerticalAlignment"]
+      153 GETIMPORT                        R22 K65 [Enum.SortOrder.LayoutOrder]
+      155 SETTABLEKS                       R22 R21 K58 ["SortOrder"]
+      157 GETIMPORT                        R22 K67 [UDim.new]
+      159 LOADN                            R23 0
+      160 LOADN                            R24 12
+      161 CALL                             R22 2 1
+      162 SETTABLEKS                       R22 R21 K59 ["Padding"]
+      164 CALL                             R19 2 1
+      165 SETTABLEKS                       R19 R18 K50 ["LeftButtonsList"]
+      167 GETUPVAL                         R19 3
+      168 GETTABLEKS                       R19 R19 K12 ["createElement"]
+      170 GETUPVAL                         R20 6
+      171 NEWTABLE                         R21 0 0
+      173 CALL                             R19 2 1
+      174 SETTABLEKS                       R19 R18 K51 ["IKController"]
+      176 GETUPVAL                         R19 3
+      177 GETTABLEKS                       R19 R19 K12 ["createElement"]
+      179 GETUPVAL                         R20 7
+      180 NEWTABLE                         R21 0 0
+      182 CALL                             R19 2 1
+      183 SETTABLEKS                       R19 R18 K52 ["FaceControlsEditorController"]
+      185 GETUPVAL                         R19 1
+      186 CALL                             R19 0 1
+      187 JUMPIFNOT                        R19 ; [+7]
+      188 GETUPVAL                         R19 3
+      189 GETTABLEKS                       R19 R19 K12 ["createElement"]
+      191 GETUPVAL                         R20 8
+      192 NEWTABLE                         R21 0 0
+      194 CALL                             R19 2 1
+      195 SETTABLEKS                       R19 R18 K53 ["RecordingModeButton"]
+      197 CALL                             R15 3 1
+      198 SETTABLEKS                       R15 R14 K21 ["LeftButtonsListContainer"]
+      200 JUMPIFNOT                        R10 ; [+40]
+      201 GETUPVAL                         R15 3
+      202 GETTABLEKS                       R15 R15 K12 ["createElement"]
+      204 GETUPVAL                         R16 9
+      205 DUPTABLE                         R17 K71 [{"Size", "Position", "Tracks", "Facs", "OnTrackSelected"}]
+      206 GETIMPORT                        R18 K36 [UDim2.new]
+      208 LOADN                            R19 0
       209 GETUPVAL                         R20 5
-      210 GETTABLEKS                       R20 R20 K76 ["TRACKLIST_BUTTON_SIZE"]
-      212 CALL                             R18 2 1
-      213 SETTABLEKS                       R18 R17 K25 ["Size"]
-      215 GETIMPORT                        R18 K38 [UDim2.new]
-      217 LOADN                            R19 1
-      218 GETUPVAL                         R21 5
-      219 GETTABLEKS                       R21 R21 K77 ["TRACKLIST_RIGHT_PADDING"]
-      221 MINUS                            R20 R21
-      222 LOADK                            R21 K50 [0.5]
-      223 LOADN                            R22 0
-      224 CALL                             R18 4 1
-      225 SETTABLEKS                       R18 R17 K26 ["Position"]
-      227 SETTABLEKS                       R5 R17 K70 ["Tracks"]
-      229 SETTABLEKS                       R6 R17 K71 ["Facs"]
-      231 GETTABLEKS                       R18 R0 K78 ["onTrackAdded"]
-      233 SETTABLEKS                       R18 R17 K72 ["OnTrackSelected"]
-      235 CALL                             R15 2 1
-      236 JUMPIF                           R15 ; [+1]
-      237 LOADNIL                          R15
-      238 SETTABLEKS                       R15 R14 K22 ["AddTrackButton"]
-      240 CALL                             R11 3 -1
-      241 RETURN                           R11 -1
+      210 GETTABLEKS                       R20 R20 K72 ["TRACKLIST_BUTTON_SIZE"]
+      212 LOADN                            R21 0
+      213 GETUPVAL                         R22 5
+      214 GETTABLEKS                       R22 R22 K72 ["TRACKLIST_BUTTON_SIZE"]
+      216 CALL                             R18 4 1
+      217 SETTABLEKS                       R18 R17 K25 ["Size"]
+      219 GETIMPORT                        R18 K36 [UDim2.new]
+      221 LOADN                            R19 1
+      222 GETUPVAL                         R21 5
+      223 GETTABLEKS                       R21 R21 K73 ["TRACKLIST_RIGHT_PADDING"]
+      225 MINUS                            R20 R21
+      226 LOADK                            R21 K48 [0.5]
+      227 LOADN                            R22 0
+      228 CALL                             R18 4 1
+      229 SETTABLEKS                       R18 R17 K26 ["Position"]
+      231 SETTABLEKS                       R5 R17 K68 ["Tracks"]
+      233 SETTABLEKS                       R6 R17 K69 ["Facs"]
+      235 GETTABLEKS                       R18 R0 K74 ["onTrackAdded"]
+      237 SETTABLEKS                       R18 R17 K70 ["OnTrackSelected"]
+      239 CALL                             R15 2 1
+      240 JUMPIF                           R15 ; [+1]
+      241 LOADNIL                          R15
+      242 SETTABLEKS                       R15 R14 K22 ["AddTrackButton"]
+      244 CALL                             R11 3 -1
+      245 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

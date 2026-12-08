@@ -306,150 +306,164 @@ PROTO_5:
       273 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
       275 GETIMPORT                        R33 K89 [Enum.HorizontalAlignment.Center]
       277 SETTABLEKS                       R33 R32 K87 ["HorizontalAlignment"]
-      279 GETIMPORT                        R33 K91 [UDim2.fromOffset]
-      281 LOADN                            R34 26
+      279 GETIMPORT                        R33 K52 [UDim2.new]
+      281 LOADN                            R34 0
       282 LOADN                            R35 26
-      283 CALL                             R33 2 1
-      284 SETTABLEKS                       R33 R32 K27 ["Size"]
-      286 GETIMPORT                        R33 K54 [Enum.VerticalAlignment.Center]
-      288 SETTABLEKS                       R33 R32 K39 ["VerticalAlignment"]
-      290 DUPTABLE                         R33 K93 [{"PopUpWrapperButton"}]
-      291 GETUPVAL                         R34 2
-      292 GETTABLEKS                       R34 R34 K23 ["createElement"]
-      294 GETUPVAL                         R35 8
-      295 DUPTABLE                         R36 K97 [{["HoverSize"], ["onClick"], ["ShowIcon"] = True, ["Size"]}]
-      296 GETIMPORT                        R37 K91 [UDim2.fromOffset]
-      298 LOADN                            R38 26
-      299 LOADN                            R39 26
-      300 CALL                             R37 2 1
-      301 SETTABLEKS                       R37 R36 K94 ["HoverSize"]
-      303 GETTABLEKS                       R37 R1 K98 ["OnAssetPreviewButtonClicked"]
-      305 SETTABLEKS                       R37 R36 K95 ["onClick"]
-      307 GETIMPORT                        R37 K91 [UDim2.fromOffset]
-      309 LOADN                            R38 20
-      310 LOADN                            R39 20
-      311 CALL                             R37 2 1
-      312 SETTABLEKS                       R37 R36 K27 ["Size"]
-      314 CALL                             R34 2 1
-      315 SETTABLEKS                       R34 R33 K92 ["PopUpWrapperButton"]
-      317 CALL                             R30 3 1
-      318 SETTABLEKS                       R30 R29 K69 ["AssetPreview"]
-      320 GETUPVAL                         R30 2
-      321 GETTABLEKS                       R30 R30 K23 ["createElement"]
-      323 GETUPVAL                         R31 9
-      324 DUPTABLE                         R32 K100 [{"LayoutOrder", "OnClick"}]
-      325 NAMECALL                         R33 R17 K43 ["getNextOrder"]
-      327 CALL                             R33 1 1
-      328 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
-      330 GETTABLEKS                       R33 R1 K101 ["OnInsertClicked"]
-      332 SETTABLEKS                       R33 R32 K99 ["OnClick"]
-      334 CALL                             R30 2 1
-      335 SETTABLEKS                       R30 R29 K70 ["Insert"]
-      337 CALL                             R26 3 1
-      338 SETTABLEKS                       R26 R25 K64 ["DescriptionContainer"]
-      340 GETUPVAL                         R26 2
-      341 GETTABLEKS                       R26 R26 K23 ["createElement"]
-      343 GETUPVAL                         R27 3
-      344 DUPTABLE                         R28 K102 [{["AutomaticSize"], ["Layout"], ["LayoutOrder"], ["Spacing"] = 10, ["Padding"], ["Size"]}]
-      345 GETIMPORT                        R29 K31 [Enum.AutomaticSize.Y]
-      347 SETTABLEKS                       R29 R28 K24 ["AutomaticSize"]
-      349 GETIMPORT                        R29 K42 [Enum.FillDirection.Horizontal]
-      351 SETTABLEKS                       R29 R28 K25 ["Layout"]
-      353 NAMECALL                         R29 R17 K43 ["getNextOrder"]
-      355 CALL                             R29 1 1
-      356 SETTABLEKS                       R29 R28 K26 ["LayoutOrder"]
-      358 DUPTABLE                         R29 K104 [{["Left"] = 5, ["Right"] = 5}]
-      359 SETTABLEKS                       R29 R28 K38 ["Padding"]
-      361 GETIMPORT                        R29 K106 [UDim2.fromScale]
-      363 LOADN                            R30 1
-      364 LOADN                            R31 0
-      365 CALL                             R29 2 1
-      366 SETTABLEKS                       R29 R28 K27 ["Size"]
-      368 DUPTABLE                         R29 K110 [{"AlbumArist", "Category", "UploadBy"}]
-      369 JUMPIFNOT                        R13 ; [+35]
-      370 GETUPVAL                         R30 2
-      371 GETTABLEKS                       R30 R30 K23 ["createElement"]
-      373 GETUPVAL                         R31 10
-      374 DUPTABLE                         R32 K112 [{"LayoutOrder", "HeaderText", "Size", "Text", "OnClick"}]
-      375 NAMECALL                         R33 R17 K43 ["getNextOrder"]
-      377 CALL                             R33 1 1
-      378 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
-      380 LOADK                            R35 K113 ["AudioView"]
-      381 LOADK                            R36 K114 ["AlbumArtist"]
-      382 NAMECALL                         R33 R2 K115 ["getText"]
-      384 CALL                             R33 3 1
-      385 NAMECALL                         R33 R33 K116 ["upper"]
-      387 CALL                             R33 1 1
-      388 SETTABLEKS                       R33 R32 K111 ["HeaderText"]
-      390 GETIMPORT                        R33 K106 [UDim2.fromScale]
-      392 LOADK                            R34 K117 [0.5]
-      393 LOADN                            R35 1
-      394 CALL                             R33 2 1
-      395 SETTABLEKS                       R33 R32 K27 ["Size"]
-      397 SETTABLEKS                       R16 R32 K72 ["Text"]
-      399 GETTABLEKS                       R33 R0 K118 ["onSearchByAlbum"]
-      401 SETTABLEKS                       R33 R32 K99 ["OnClick"]
-      403 CALL                             R30 2 1
-      404 JUMP                             ; [+1]
-      405 LOADNIL                          R30
-      406 SETTABLEKS                       R30 R29 K107 ["AlbumArist"]
-      408 JUMPIFNOT                        R12 ; [+35]
-      409 GETUPVAL                         R30 2
-      410 GETTABLEKS                       R30 R30 K23 ["createElement"]
-      412 GETUPVAL                         R31 10
-      413 DUPTABLE                         R32 K112 [{"LayoutOrder", "HeaderText", "Size", "Text", "OnClick"}]
-      414 NAMECALL                         R33 R17 K43 ["getNextOrder"]
-      416 CALL                             R33 1 1
-      417 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
-      419 LOADK                            R35 K113 ["AudioView"]
-      420 LOADK                            R36 K108 ["Category"]
-      421 NAMECALL                         R33 R2 K115 ["getText"]
-      423 CALL                             R33 3 1
-      424 NAMECALL                         R33 R33 K116 ["upper"]
+      283 LOADN                            R36 0
+      284 LOADN                            R37 26
+      285 CALL                             R33 4 1
+      286 SETTABLEKS                       R33 R32 K27 ["Size"]
+      288 GETIMPORT                        R33 K54 [Enum.VerticalAlignment.Center]
+      290 SETTABLEKS                       R33 R32 K39 ["VerticalAlignment"]
+      292 DUPTABLE                         R33 K91 [{"PopUpWrapperButton"}]
+      293 GETUPVAL                         R34 2
+      294 GETTABLEKS                       R34 R34 K23 ["createElement"]
+      296 GETUPVAL                         R35 8
+      297 DUPTABLE                         R36 K95 [{["HoverSize"], ["onClick"], ["ShowIcon"] = True, ["Size"]}]
+      298 GETIMPORT                        R37 K52 [UDim2.new]
+      300 LOADN                            R38 0
+      301 LOADN                            R39 26
+      302 LOADN                            R40 0
+      303 LOADN                            R41 26
+      304 CALL                             R37 4 1
+      305 SETTABLEKS                       R37 R36 K92 ["HoverSize"]
+      307 GETTABLEKS                       R37 R1 K96 ["OnAssetPreviewButtonClicked"]
+      309 SETTABLEKS                       R37 R36 K93 ["onClick"]
+      311 GETIMPORT                        R37 K52 [UDim2.new]
+      313 LOADN                            R38 0
+      314 LOADN                            R39 20
+      315 LOADN                            R40 0
+      316 LOADN                            R41 20
+      317 CALL                             R37 4 1
+      318 SETTABLEKS                       R37 R36 K27 ["Size"]
+      320 CALL                             R34 2 1
+      321 SETTABLEKS                       R34 R33 K90 ["PopUpWrapperButton"]
+      323 CALL                             R30 3 1
+      324 SETTABLEKS                       R30 R29 K69 ["AssetPreview"]
+      326 GETUPVAL                         R30 2
+      327 GETTABLEKS                       R30 R30 K23 ["createElement"]
+      329 GETUPVAL                         R31 9
+      330 DUPTABLE                         R32 K98 [{"LayoutOrder", "OnClick"}]
+      331 NAMECALL                         R33 R17 K43 ["getNextOrder"]
+      333 CALL                             R33 1 1
+      334 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
+      336 GETTABLEKS                       R33 R1 K99 ["OnInsertClicked"]
+      338 SETTABLEKS                       R33 R32 K97 ["OnClick"]
+      340 CALL                             R30 2 1
+      341 SETTABLEKS                       R30 R29 K70 ["Insert"]
+      343 CALL                             R26 3 1
+      344 SETTABLEKS                       R26 R25 K64 ["DescriptionContainer"]
+      346 GETUPVAL                         R26 2
+      347 GETTABLEKS                       R26 R26 K23 ["createElement"]
+      349 GETUPVAL                         R27 3
+      350 DUPTABLE                         R28 K100 [{["AutomaticSize"], ["Layout"], ["LayoutOrder"], ["Spacing"] = 10, ["Padding"], ["Size"]}]
+      351 GETIMPORT                        R29 K31 [Enum.AutomaticSize.Y]
+      353 SETTABLEKS                       R29 R28 K24 ["AutomaticSize"]
+      355 GETIMPORT                        R29 K42 [Enum.FillDirection.Horizontal]
+      357 SETTABLEKS                       R29 R28 K25 ["Layout"]
+      359 NAMECALL                         R29 R17 K43 ["getNextOrder"]
+      361 CALL                             R29 1 1
+      362 SETTABLEKS                       R29 R28 K26 ["LayoutOrder"]
+      364 DUPTABLE                         R29 K102 [{["Left"] = 5, ["Right"] = 5}]
+      365 SETTABLEKS                       R29 R28 K38 ["Padding"]
+      367 GETIMPORT                        R29 K52 [UDim2.new]
+      369 LOADN                            R30 1
+      370 LOADN                            R31 0
+      371 LOADN                            R32 0
+      372 LOADN                            R33 0
+      373 CALL                             R29 4 1
+      374 SETTABLEKS                       R29 R28 K27 ["Size"]
+      376 DUPTABLE                         R29 K106 [{"AlbumArist", "Category", "UploadBy"}]
+      377 JUMPIFNOT                        R13 ; [+37]
+      378 GETUPVAL                         R30 2
+      379 GETTABLEKS                       R30 R30 K23 ["createElement"]
+      381 GETUPVAL                         R31 10
+      382 DUPTABLE                         R32 K108 [{"LayoutOrder", "HeaderText", "Size", "Text", "OnClick"}]
+      383 NAMECALL                         R33 R17 K43 ["getNextOrder"]
+      385 CALL                             R33 1 1
+      386 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
+      388 LOADK                            R35 K109 ["AudioView"]
+      389 LOADK                            R36 K110 ["AlbumArtist"]
+      390 NAMECALL                         R33 R2 K111 ["getText"]
+      392 CALL                             R33 3 1
+      393 NAMECALL                         R33 R33 K112 ["upper"]
+      395 CALL                             R33 1 1
+      396 SETTABLEKS                       R33 R32 K107 ["HeaderText"]
+      398 GETIMPORT                        R33 K52 [UDim2.new]
+      400 LOADK                            R34 K113 [0.5]
+      401 LOADN                            R35 0
+      402 LOADN                            R36 1
+      403 LOADN                            R37 0
+      404 CALL                             R33 4 1
+      405 SETTABLEKS                       R33 R32 K27 ["Size"]
+      407 SETTABLEKS                       R16 R32 K72 ["Text"]
+      409 GETTABLEKS                       R33 R0 K114 ["onSearchByAlbum"]
+      411 SETTABLEKS                       R33 R32 K97 ["OnClick"]
+      413 CALL                             R30 2 1
+      414 JUMP                             ; [+1]
+      415 LOADNIL                          R30
+      416 SETTABLEKS                       R30 R29 K103 ["AlbumArist"]
+      418 JUMPIFNOT                        R12 ; [+37]
+      419 GETUPVAL                         R30 2
+      420 GETTABLEKS                       R30 R30 K23 ["createElement"]
+      422 GETUPVAL                         R31 10
+      423 DUPTABLE                         R32 K108 [{"LayoutOrder", "HeaderText", "Size", "Text", "OnClick"}]
+      424 NAMECALL                         R33 R17 K43 ["getNextOrder"]
       426 CALL                             R33 1 1
-      427 SETTABLEKS                       R33 R32 K111 ["HeaderText"]
-      429 GETIMPORT                        R33 K106 [UDim2.fromScale]
-      431 LOADK                            R34 K117 [0.5]
-      432 LOADN                            R35 1
-      433 CALL                             R33 2 1
-      434 SETTABLEKS                       R33 R32 K27 ["Size"]
-      436 SETTABLEKS                       R10 R32 K72 ["Text"]
-      438 GETTABLEKS                       R33 R0 K119 ["onSearchByCategories"]
-      440 SETTABLEKS                       R33 R32 K99 ["OnClick"]
-      442 CALL                             R30 2 1
-      443 JUMP                             ; [+1]
-      444 LOADNIL                          R30
-      445 SETTABLEKS                       R30 R29 K108 ["Category"]
-      447 GETUPVAL                         R30 2
-      448 GETTABLEKS                       R30 R30 K23 ["createElement"]
-      450 GETUPVAL                         R31 10
-      451 DUPTABLE                         R32 K112 [{"LayoutOrder", "HeaderText", "Size", "Text", "OnClick"}]
-      452 NAMECALL                         R33 R17 K43 ["getNextOrder"]
-      454 CALL                             R33 1 1
-      455 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
-      457 LOADK                            R35 K113 ["AudioView"]
-      458 LOADK                            R36 K120 ["UploadedBy"]
-      459 NAMECALL                         R33 R2 K115 ["getText"]
-      461 CALL                             R33 3 1
-      462 NAMECALL                         R33 R33 K116 ["upper"]
-      464 CALL                             R33 1 1
-      465 SETTABLEKS                       R33 R32 K111 ["HeaderText"]
-      467 GETIMPORT                        R33 K106 [UDim2.fromScale]
-      469 LOADK                            R34 K117 [0.5]
-      470 LOADN                            R35 1
-      471 CALL                             R33 2 1
-      472 SETTABLEKS                       R33 R32 K27 ["Size"]
-      474 SETTABLEKS                       R5 R32 K72 ["Text"]
-      476 GETTABLEKS                       R33 R0 K121 ["onSearchByCreator"]
-      478 SETTABLEKS                       R33 R32 K99 ["OnClick"]
-      480 CALL                             R30 2 1
-      481 SETTABLEKS                       R30 R29 K109 ["UploadBy"]
-      483 CALL                             R26 3 1
-      484 SETTABLEKS                       R26 R25 K65 ["AlbumContainer"]
-      486 CALL                             R22 3 1
-      487 SETTABLEKS                       R22 R21 K36 ["AdditionalMusicDetails"]
-      489 CALL                             R18 3 -1
-      490 RETURN                           R18 -1
+      427 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
+      429 LOADK                            R35 K109 ["AudioView"]
+      430 LOADK                            R36 K104 ["Category"]
+      431 NAMECALL                         R33 R2 K111 ["getText"]
+      433 CALL                             R33 3 1
+      434 NAMECALL                         R33 R33 K112 ["upper"]
+      436 CALL                             R33 1 1
+      437 SETTABLEKS                       R33 R32 K107 ["HeaderText"]
+      439 GETIMPORT                        R33 K52 [UDim2.new]
+      441 LOADK                            R34 K113 [0.5]
+      442 LOADN                            R35 0
+      443 LOADN                            R36 1
+      444 LOADN                            R37 0
+      445 CALL                             R33 4 1
+      446 SETTABLEKS                       R33 R32 K27 ["Size"]
+      448 SETTABLEKS                       R10 R32 K72 ["Text"]
+      450 GETTABLEKS                       R33 R0 K115 ["onSearchByCategories"]
+      452 SETTABLEKS                       R33 R32 K97 ["OnClick"]
+      454 CALL                             R30 2 1
+      455 JUMP                             ; [+1]
+      456 LOADNIL                          R30
+      457 SETTABLEKS                       R30 R29 K104 ["Category"]
+      459 GETUPVAL                         R30 2
+      460 GETTABLEKS                       R30 R30 K23 ["createElement"]
+      462 GETUPVAL                         R31 10
+      463 DUPTABLE                         R32 K108 [{"LayoutOrder", "HeaderText", "Size", "Text", "OnClick"}]
+      464 NAMECALL                         R33 R17 K43 ["getNextOrder"]
+      466 CALL                             R33 1 1
+      467 SETTABLEKS                       R33 R32 K26 ["LayoutOrder"]
+      469 LOADK                            R35 K109 ["AudioView"]
+      470 LOADK                            R36 K116 ["UploadedBy"]
+      471 NAMECALL                         R33 R2 K111 ["getText"]
+      473 CALL                             R33 3 1
+      474 NAMECALL                         R33 R33 K112 ["upper"]
+      476 CALL                             R33 1 1
+      477 SETTABLEKS                       R33 R32 K107 ["HeaderText"]
+      479 GETIMPORT                        R33 K52 [UDim2.new]
+      481 LOADK                            R34 K113 [0.5]
+      482 LOADN                            R35 0
+      483 LOADN                            R36 1
+      484 LOADN                            R37 0
+      485 CALL                             R33 4 1
+      486 SETTABLEKS                       R33 R32 K27 ["Size"]
+      488 SETTABLEKS                       R5 R32 K72 ["Text"]
+      490 GETTABLEKS                       R33 R0 K117 ["onSearchByCreator"]
+      492 SETTABLEKS                       R33 R32 K97 ["OnClick"]
+      494 CALL                             R30 2 1
+      495 SETTABLEKS                       R30 R29 K105 ["UploadBy"]
+      497 CALL                             R26 3 1
+      498 SETTABLEKS                       R26 R25 K65 ["AlbumContainer"]
+      500 CALL                             R22 3 1
+      501 SETTABLEKS                       R22 R21 K36 ["AdditionalMusicDetails"]
+      503 CALL                             R18 3 -1
+      504 RETURN                           R18 -1
 
 PROTO_6:
         0 DUPTABLE                         R2 K3 [{"additionalAudioSearchInfo", "audioSearchInfo", "creator"}]

@@ -241,26 +241,28 @@ MAIN:
        36 CALL                             R7 2 1
        37 GETTABLEKS                       R8 R4 K15 ["withContext"]
        39 DUPTABLE                         R9 K17 [{"Size"}]
-       40 GETIMPORT                        R10 K20 [UDim2.fromOffset]
-       42 LOADN                            R11 200
-       43 LOADN                            R12 25
-       44 CALL                             R10 2 1
-       45 SETTABLEKS                       R10 R9 K16 ["Size"]
-       47 SETTABLEKS                       R9 R7 K21 ["defaultProps"]
-       49 DUPCLOSURE                       R9 K22 [PROTO_0]
-       50 DUPCLOSURE                       R10 K23 [PROTO_1]
-       51 DUPCLOSURE                       R11 K24 [PROTO_2]
-       52 CAPTURE                          VAL R10
-       53 CAPTURE                          VAL R2
-       54 CAPTURE                          VAL R5
-       55 CAPTURE                          VAL R6
-       56 SETTABLEKS                       R11 R7 K25 ["render"]
-       58 MOVE                             R11 R8
-       59 DUPTABLE                         R12 K27 [{"Stylizer"}]
-       60 GETTABLEKS                       R13 R4 K26 ["Stylizer"]
-       62 SETTABLEKS                       R13 R12 K26 ["Stylizer"]
-       64 CALL                             R11 1 1
-       65 MOVE                             R12 R7
+       40 GETIMPORT                        R10 K20 [UDim2.new]
+       42 LOADN                            R11 0
+       43 LOADN                            R12 200
+       44 LOADN                            R13 0
+       45 LOADN                            R14 25
+       46 CALL                             R10 4 1
+       47 SETTABLEKS                       R10 R9 K16 ["Size"]
+       49 SETTABLEKS                       R9 R7 K21 ["defaultProps"]
+       51 DUPCLOSURE                       R9 K22 [PROTO_0]
+       52 DUPCLOSURE                       R10 K23 [PROTO_1]
+       53 DUPCLOSURE                       R11 K24 [PROTO_2]
+       54 CAPTURE                          VAL R10
+       55 CAPTURE                          VAL R2
+       56 CAPTURE                          VAL R5
+       57 CAPTURE                          VAL R6
+       58 SETTABLEKS                       R11 R7 K25 ["render"]
+       60 MOVE                             R11 R8
+       61 DUPTABLE                         R12 K27 [{"Stylizer"}]
+       62 GETTABLEKS                       R13 R4 K26 ["Stylizer"]
+       64 SETTABLEKS                       R13 R12 K26 ["Stylizer"]
        66 CALL                             R11 1 1
-       67 MOVE                             R7 R11
-       68 RETURN                           R7 1
+       67 MOVE                             R12 R7
+       68 CALL                             R11 1 1
+       69 MOVE                             R7 R11
+       70 RETURN                           R7 1

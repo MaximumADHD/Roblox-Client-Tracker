@@ -31,74 +31,76 @@ PROTO_1:
        32 GETTABLEKS                       R13 R13 K14 ["Text"]
        34 DUPTABLE                         R14 K17 [{["tag"] = "text-title-small text-align-x-left text-align-y-top content-emphasis", ["Text"], ["Size"], ["LayoutOrder"]}]
        35 SETTABLEKS                       R2 R14 K14 ["Text"]
-       37 GETIMPORT                        R15 K20 [UDim2.fromOffset]
-       39 GETUPVAL                         R16 3
-       40 GETTABLEKS                       R16 R16 K21 ["TITLE_GUTTER_WIDTH"]
-       42 LOADN                            R17 0
-       43 CALL                             R15 2 1
-       44 SETTABLEKS                       R15 R14 K16 ["Size"]
-       46 NAMECALL                         R15 R6 K22 ["getNextOrder"]
-       48 CALL                             R15 1 1
-       49 SETTABLEKS                       R15 R14 K2 ["LayoutOrder"]
-       51 CALL                             R12 2 1
-       52 SETTABLEKS                       R12 R11 K11 ["TitleLabel"]
-       54 GETUPVAL                         R12 1
-       55 GETTABLEKS                       R12 R12 K6 ["createElement"]
-       57 GETUPVAL                         R13 2
-       58 GETTABLEKS                       R13 R13 K7 ["View"]
-       60 DUPTABLE                         R14 K24 [{["tag"] = "col align-x-left align-y-top gap-small size-full-0 auto-y", ["LayoutOrder"], ["Size"]}]
-       61 NAMECALL                         R15 R6 K22 ["getNextOrder"]
-       63 CALL                             R15 1 1
-       64 SETTABLEKS                       R15 R14 K2 ["LayoutOrder"]
-       66 GETIMPORT                        R15 K25 [UDim2.new]
-       68 LOADN                            R16 1
-       69 GETUPVAL                         R18 3
-       70 GETTABLEKS                       R18 R18 K21 ["TITLE_GUTTER_WIDTH"]
-       72 MINUS                            R17 R18
-       73 LOADN                            R18 0
-       74 LOADN                            R19 0
-       75 CALL                             R15 4 1
-       76 SETTABLEKS                       R15 R14 K16 ["Size"]
-       78 DUPTABLE                         R15 K28 [{"Toggle", "TipsLabel"}]
-       79 GETUPVAL                         R16 1
-       80 GETTABLEKS                       R16 R16 K6 ["createElement"]
-       82 GETUPVAL                         R17 2
-       83 GETTABLEKS                       R17 R17 K26 ["Toggle"]
-       85 DUPTABLE                         R18 K34 [{["label"] = "", ["isChecked"], ["onActivated"], ["LayoutOrder"], ["size"]}]
-       86 SETTABLEKS                       R4 R18 K31 ["isChecked"]
-       88 NEWCLOSURE                       R19 P0
-       89 CAPTURE                          VAL R1
-       90 CAPTURE                          VAL R4
-       91 SETTABLEKS                       R19 R18 K32 ["onActivated"]
-       93 NAMECALL                         R19 R7 K22 ["getNextOrder"]
-       95 CALL                             R19 1 1
-       96 SETTABLEKS                       R19 R18 K2 ["LayoutOrder"]
-       98 GETUPVAL                         R19 2
-       99 GETTABLEKS                       R19 R19 K35 ["Enums"]
-      101 GETTABLEKS                       R19 R19 K36 ["InputSize"]
-      103 GETTABLEKS                       R19 R19 K37 ["Medium"]
-      105 SETTABLEKS                       R19 R18 K33 ["size"]
-      107 CALL                             R16 2 1
-      108 SETTABLEKS                       R16 R15 K26 ["Toggle"]
-      110 GETUPVAL                         R16 1
-      111 GETTABLEKS                       R16 R16 K6 ["createElement"]
-      113 GETUPVAL                         R17 2
-      114 GETTABLEKS                       R17 R17 K14 ["Text"]
-      116 DUPTABLE                         R18 K39 [{["tag"] = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-muted", ["Text"], ["LayoutOrder"]}]
-      117 LOADK                            R21 K40 ["AssetConfigDeleteLocal"]
-      118 LOADK                            R22 K41 ["InformationText"]
-      119 NAMECALL                         R19 R5 K42 ["getText"]
-      121 CALL                             R19 3 1
-      122 SETTABLEKS                       R19 R18 K14 ["Text"]
-      124 NAMECALL                         R19 R7 K22 ["getNextOrder"]
-      126 CALL                             R19 1 1
-      127 SETTABLEKS                       R19 R18 K2 ["LayoutOrder"]
-      129 CALL                             R16 2 1
-      130 SETTABLEKS                       R16 R15 K27 ["TipsLabel"]
-      132 CALL                             R12 3 1
-      133 SETTABLEKS                       R12 R11 K12 ["RightColumn"]
-      135 CALL                             R8 3 -1
-      136 RETURN                           R8 -1
+       37 GETIMPORT                        R15 K19 [UDim2.new]
+       39 LOADN                            R16 0
+       40 GETUPVAL                         R17 3
+       41 GETTABLEKS                       R17 R17 K20 ["TITLE_GUTTER_WIDTH"]
+       43 LOADN                            R18 0
+       44 LOADN                            R19 0
+       45 CALL                             R15 4 1
+       46 SETTABLEKS                       R15 R14 K16 ["Size"]
+       48 NAMECALL                         R15 R6 K21 ["getNextOrder"]
+       50 CALL                             R15 1 1
+       51 SETTABLEKS                       R15 R14 K2 ["LayoutOrder"]
+       53 CALL                             R12 2 1
+       54 SETTABLEKS                       R12 R11 K11 ["TitleLabel"]
+       56 GETUPVAL                         R12 1
+       57 GETTABLEKS                       R12 R12 K6 ["createElement"]
+       59 GETUPVAL                         R13 2
+       60 GETTABLEKS                       R13 R13 K7 ["View"]
+       62 DUPTABLE                         R14 K23 [{["tag"] = "col align-x-left align-y-top gap-small size-full-0 auto-y", ["LayoutOrder"], ["Size"]}]
+       63 NAMECALL                         R15 R6 K21 ["getNextOrder"]
+       65 CALL                             R15 1 1
+       66 SETTABLEKS                       R15 R14 K2 ["LayoutOrder"]
+       68 GETIMPORT                        R15 K19 [UDim2.new]
+       70 LOADN                            R16 1
+       71 GETUPVAL                         R18 3
+       72 GETTABLEKS                       R18 R18 K20 ["TITLE_GUTTER_WIDTH"]
+       74 MINUS                            R17 R18
+       75 LOADN                            R18 0
+       76 LOADN                            R19 0
+       77 CALL                             R15 4 1
+       78 SETTABLEKS                       R15 R14 K16 ["Size"]
+       80 DUPTABLE                         R15 K26 [{"Toggle", "TipsLabel"}]
+       81 GETUPVAL                         R16 1
+       82 GETTABLEKS                       R16 R16 K6 ["createElement"]
+       84 GETUPVAL                         R17 2
+       85 GETTABLEKS                       R17 R17 K24 ["Toggle"]
+       87 DUPTABLE                         R18 K32 [{["label"] = "", ["isChecked"], ["onActivated"], ["LayoutOrder"], ["size"]}]
+       88 SETTABLEKS                       R4 R18 K29 ["isChecked"]
+       90 NEWCLOSURE                       R19 P0
+       91 CAPTURE                          VAL R1
+       92 CAPTURE                          VAL R4
+       93 SETTABLEKS                       R19 R18 K30 ["onActivated"]
+       95 NAMECALL                         R19 R7 K21 ["getNextOrder"]
+       97 CALL                             R19 1 1
+       98 SETTABLEKS                       R19 R18 K2 ["LayoutOrder"]
+      100 GETUPVAL                         R19 2
+      101 GETTABLEKS                       R19 R19 K33 ["Enums"]
+      103 GETTABLEKS                       R19 R19 K34 ["InputSize"]
+      105 GETTABLEKS                       R19 R19 K35 ["Medium"]
+      107 SETTABLEKS                       R19 R18 K31 ["size"]
+      109 CALL                             R16 2 1
+      110 SETTABLEKS                       R16 R15 K24 ["Toggle"]
+      112 GETUPVAL                         R16 1
+      113 GETTABLEKS                       R16 R16 K6 ["createElement"]
+      115 GETUPVAL                         R17 2
+      116 GETTABLEKS                       R17 R17 K14 ["Text"]
+      118 DUPTABLE                         R18 K37 [{["tag"] = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-muted", ["Text"], ["LayoutOrder"]}]
+      119 LOADK                            R21 K38 ["AssetConfigDeleteLocal"]
+      120 LOADK                            R22 K39 ["InformationText"]
+      121 NAMECALL                         R19 R5 K40 ["getText"]
+      123 CALL                             R19 3 1
+      124 SETTABLEKS                       R19 R18 K14 ["Text"]
+      126 NAMECALL                         R19 R7 K21 ["getNextOrder"]
+      128 CALL                             R19 1 1
+      129 SETTABLEKS                       R19 R18 K2 ["LayoutOrder"]
+      131 CALL                             R16 2 1
+      132 SETTABLEKS                       R16 R15 K25 ["TipsLabel"]
+      134 CALL                             R12 3 1
+      135 SETTABLEKS                       R12 R11 K12 ["RightColumn"]
+      137 CALL                             R8 3 -1
+      138 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

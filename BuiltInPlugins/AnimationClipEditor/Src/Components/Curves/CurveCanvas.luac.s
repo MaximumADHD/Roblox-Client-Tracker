@@ -22,19 +22,21 @@ PROTO_1:
        22 LOADN                            R13 1
        23 CALL                             R9 4 1
        24 SETTABLEKS                       R9 R8 K9 ["Size"]
-       26 GETIMPORT                        R9 K18 [UDim2.fromOffset]
+       26 GETIMPORT                        R9 K16 [UDim2.new]
        28 LOADN                            R10 0
-       29 GETTABLEKS                       R11 R3 K19 ["Y"]
-       31 CALL                             R9 2 1
-       32 SETTABLEKS                       R9 R8 K10 ["Position"]
-       34 GETTABLEKS                       R9 R2 K20 ["curveTheme"]
-       36 GETTABLEKS                       R9 R9 K21 ["xAxis"]
-       38 SETTABLEKS                       R9 R8 K11 ["BackgroundColor3"]
-       40 CALL                             R6 2 -1
-       41 FASTCALL                         TABLE_INSERT ; [+2]
-       42 GETIMPORT                        R4 K24 [table.insert]
-       44 CALL                             R4 -1 0
-       45 RETURN                           R0 0
+       29 LOADN                            R11 0
+       30 LOADN                            R12 0
+       31 GETTABLEKS                       R13 R3 K17 ["Y"]
+       33 CALL                             R9 4 1
+       34 SETTABLEKS                       R9 R8 K10 ["Position"]
+       36 GETTABLEKS                       R9 R2 K18 ["curveTheme"]
+       38 GETTABLEKS                       R9 R9 K19 ["xAxis"]
+       40 SETTABLEKS                       R9 R8 K11 ["BackgroundColor3"]
+       42 CALL                             R6 2 -1
+       43 FASTCALL                         TABLE_INSERT ; [+2]
+       44 GETIMPORT                        R4 K22 [table.insert]
+       46 CALL                             R4 -1 0
+       47 RETURN                           R0 0
 
 PROTO_2:
         0 GETTABLEKS                       R2 R0 K0 ["props"]
@@ -391,7 +393,7 @@ PROTO_16:
       181 FORGPREP_INEXT                   R25
       182 GETTABLEKS                       R31 R1 K59 ["Data"]
       184 GETTABLE                         R30 R31 R29
-      185 JUMPIFEQKNIL                     R30 ; [+647]
+      185 JUMPIFEQKNIL                     R30 ; [+653]
       187 MOVE                             R31 R22
       188 JUMPIFNOT                        R31 ; [+6]
       189 GETTABLEKS                       R31 R22 K60 ["Selection"]
@@ -447,10 +449,10 @@ PROTO_16:
       258 MOVE                             R37 R28
       259 CALL                             R34 3 1
       260 GETTABLEKS                       R35 R2 K67 ["StartTick"]
-      262 JUMPIFNOTLE                      R35 R29 ; [+555]
+      262 JUMPIFNOTLE                      R35 R29 ; [+561]
       264 JUMPIFNOT                        R11 ; [+4]
       265 GETTABLEKS                       R35 R2 K68 ["EndTick"]
-      267 JUMPIFNOTLE                      R11 R35 ; [+550]
+      267 JUMPIFNOTLE                      R11 R35 ; [+556]
       269 JUMPIFNOT                        R12 ; [+135]
       270 JUMPIFNOT                        R10 ; [+134]
       271 GETTABLEKS                       R35 R12 K37 ["InterpolationMode"]
@@ -690,9 +692,9 @@ PROTO_16:
       610 SETTABLEKS                       R41 R40 K92 ["OnInputEnded"]
       612 CALL                             R38 2 1
       613 SETTABLE                         R38 R36 R37
-      614 JUMPIFNOT                        R31 ; [+203]
+      614 JUMPIFNOT                        R31 ; [+209]
       615 LOADN                            R36 1
-      616 JUMPIFNOTLT                      R36 R28 ; [+89]
+      616 JUMPIFNOTLT                      R36 R28 ; [+91]
       618 GETUPVAL                         R38 1
       619 GETTABLEKS                       R38 R38 K99 ["getSlope"]
       621 MOVE                             R39 R1
@@ -713,138 +715,144 @@ PROTO_16:
       641 GETTABLEKS                       R39 R39 K33 ["createElement"]
       643 GETUPVAL                         R40 6
       644 DUPTABLE                         R41 K108 [{["Position"], ["Slope"], ["Auto"], ["Length"], ["Side"], ["ZIndex"] = 3, ["OnRightClick"], ["OnInputBegan"], ["OnInputEnded"]}]
-      645 GETIMPORT                        R42 K111 [UDim2.fromOffset]
-      647 GETTABLEKS                       R43 R8 K74 ["X"]
-      649 GETTABLEKS                       R44 R8 K13 ["Y"]
-      651 CALL                             R42 2 1
-      652 SETTABLEKS                       R42 R41 K34 ["Position"]
-      654 SETTABLEKS                       R36 R41 K103 ["Slope"]
-      656 JUMPIFNOT                        R12 ; [+7]
-      657 LOADB                            R42 1
-      658 GETTABLEKS                       R43 R12 K37 ["InterpolationMode"]
-      660 GETIMPORT                        R44 K113 [Enum.KeyInterpolationMode.Cubic]
-      662 JUMPIFNOTEQ                      R43 R44 ; [+7]
-      664 GETTABLEKS                       R43 R30 K38 ["LeftSlope"]
-      666 JUMPIFEQKNIL                     R43 ; [+2]
-      668 LOADB                            R42 0 +1
-      669 LOADB                            R42 1
-      670 SETTABLEKS                       R42 R41 K104 ["Auto"]
-      672 SETTABLEKS                       R14 R41 K105 ["Length"]
-      674 GETUPVAL                         R42 0
-      675 GETTABLEKS                       R42 R42 K100 ["SLOPES"]
-      677 GETTABLEKS                       R42 R42 K101 ["Left"]
-      679 SETTABLEKS                       R42 R41 K106 ["Side"]
-      681 GETTABLEKS                       R43 R2 K114 ["OnTangentRightClick"]
-      683 JUMPIFNOT                        R43 ; [+6]
-      684 NEWCLOSURE                       R42 P6
-      685 CAPTURE                          VAL R2
-      686 CAPTURE                          VAL R1
-      687 CAPTURE                          VAL R29
-      688 CAPTURE                          UPVAL U0
-      689 JUMP                             ; [+1]
-      690 LOADNIL                          R42
-      691 SETTABLEKS                       R42 R41 K90 ["OnRightClick"]
-      693 NEWCLOSURE                       R42 P7
-      694 CAPTURE                          VAL R2
-      695 SETTABLEKS                       R42 R41 K91 ["OnInputBegan"]
-      697 NEWCLOSURE                       R42 P8
-      698 CAPTURE                          VAL R2
-      699 CAPTURE                          VAL R1
-      700 CAPTURE                          VAL R29
-      701 CAPTURE                          UPVAL U0
-      702 SETTABLEKS                       R42 R41 K92 ["OnInputEnded"]
-      704 CALL                             R39 2 1
-      705 SETTABLE                         R39 R38 R37
-      706 GETTABLEKS                       R37 R1 K2 ["Keyframes"]
-      708 LENGTH                           R36 R37
-      709 JUMPIFNOTLT                      R28 R36 ; [+108]
-      711 GETUPVAL                         R38 1
-      712 GETTABLEKS                       R38 R38 K99 ["getSlope"]
-      714 MOVE                             R39 R1
-      715 MOVE                             R40 R29
-      716 GETUPVAL                         R41 0
-      717 GETTABLEKS                       R41 R41 K100 ["SLOPES"]
-      719 GETTABLEKS                       R41 R41 K115 ["Right"]
-      721 CALL                             R38 3 -1
-      722 NAMECALL                         R36 R0 K78 ["scaleSlope"]
-      724 CALL                             R36 -1 1
-      725 LOADNIL                          R37
-      726 GETTABLEKS                       R38 R1 K9 ["Type"]
-      728 GETUPVAL                         R39 0
-      729 GETTABLEKS                       R39 R39 K19 ["TRACK_TYPES"]
-      731 GETTABLEKS                       R39 R39 K61 ["Quaternion"]
-      733 JUMPIFNOTEQ                      R38 R39 ; [+10]
-      735 GETIMPORT                        R38 K111 [UDim2.fromOffset]
-      737 GETTABLEKS                       R39 R9 K74 ["X"]
-      739 GETTABLEKS                       R40 R9 K13 ["Y"]
-      741 CALL                             R38 2 1
-      742 MOVE                             R37 R38
-      743 JUMP                             ; [+8]
-      744 GETIMPORT                        R38 K111 [UDim2.fromOffset]
-      746 GETTABLEKS                       R39 R8 K74 ["X"]
-      748 GETTABLEKS                       R40 R8 K13 ["Y"]
-      750 CALL                             R38 2 1
-      751 MOVE                             R37 R38
-      752 GETIMPORT                        R38 K30 [string.format]
-      754 LOADK                            R39 K116 ["%s_RightTangent_%d"]
-      755 MOVE                             R40 R5
-      756 MOVE                             R41 R28
-      757 CALL                             R38 3 1
-      758 GETTABLEKS                       R39 R0 K32 ["children"]
-      760 GETUPVAL                         R40 2
-      761 GETTABLEKS                       R40 R40 K33 ["createElement"]
-      763 GETUPVAL                         R41 6
-      764 DUPTABLE                         R42 K108 [{["Position"], ["Slope"], ["Auto"], ["Length"], ["Side"], ["ZIndex"] = 3, ["OnRightClick"], ["OnInputBegan"], ["OnInputEnded"]}]
-      765 SETTABLEKS                       R37 R42 K34 ["Position"]
-      767 SETTABLEKS                       R36 R42 K103 ["Slope"]
-      769 LOADB                            R43 1
-      770 GETTABLEKS                       R44 R30 K37 ["InterpolationMode"]
-      772 GETIMPORT                        R45 K113 [Enum.KeyInterpolationMode.Cubic]
-      774 JUMPIFNOTEQ                      R44 R45 ; [+7]
-      776 GETTABLEKS                       R44 R30 K42 ["RightSlope"]
-      778 JUMPIFEQKNIL                     R44 ; [+2]
-      780 LOADB                            R43 0 +1
-      781 LOADB                            R43 1
-      782 SETTABLEKS                       R43 R42 K104 ["Auto"]
-      784 SETTABLEKS                       R14 R42 K105 ["Length"]
-      786 GETUPVAL                         R43 0
-      787 GETTABLEKS                       R43 R43 K100 ["SLOPES"]
-      789 GETTABLEKS                       R43 R43 K115 ["Right"]
-      791 SETTABLEKS                       R43 R42 K106 ["Side"]
-      793 GETTABLEKS                       R44 R2 K114 ["OnTangentRightClick"]
-      795 JUMPIFNOT                        R44 ; [+6]
-      796 NEWCLOSURE                       R43 P9
-      797 CAPTURE                          VAL R2
-      798 CAPTURE                          VAL R1
-      799 CAPTURE                          VAL R29
-      800 CAPTURE                          UPVAL U0
-      801 JUMP                             ; [+1]
-      802 LOADNIL                          R43
-      803 SETTABLEKS                       R43 R42 K90 ["OnRightClick"]
-      805 NEWCLOSURE                       R43 P10
-      806 CAPTURE                          VAL R2
-      807 SETTABLEKS                       R43 R42 K91 ["OnInputBegan"]
-      809 NEWCLOSURE                       R43 P11
-      810 CAPTURE                          VAL R2
-      811 CAPTURE                          VAL R1
-      812 CAPTURE                          VAL R29
-      813 CAPTURE                          UPVAL U0
-      814 SETTABLEKS                       R43 R42 K92 ["OnInputEnded"]
-      816 CALL                             R40 2 1
-      817 SETTABLE                         R40 R39 R38
-      818 GETTABLEKS                       R35 R1 K9 ["Type"]
-      820 GETUPVAL                         R36 0
-      821 GETTABLEKS                       R36 R36 K19 ["TRACK_TYPES"]
-      823 GETTABLEKS                       R36 R36 K61 ["Quaternion"]
-      825 JUMPIFNOTEQ                      R35 R36 ; [+3]
-      827 MOVE                             R10 R9
-      828 JUMP                             ; [+1]
-      829 MOVE                             R10 R8
-      830 MOVE                             R11 R29
-      831 MOVE                             R12 R30
-      832 MOVE                             R13 R31
-      833 FORGLOOP                         R25 2 [inext] ; [-652]
-      835 RETURN                           R0 0
+      645 GETIMPORT                        R42 K110 [UDim2.new]
+      647 LOADN                            R43 0
+      648 GETTABLEKS                       R44 R8 K74 ["X"]
+      650 LOADN                            R45 0
+      651 GETTABLEKS                       R46 R8 K13 ["Y"]
+      653 CALL                             R42 4 1
+      654 SETTABLEKS                       R42 R41 K34 ["Position"]
+      656 SETTABLEKS                       R36 R41 K103 ["Slope"]
+      658 JUMPIFNOT                        R12 ; [+7]
+      659 LOADB                            R42 1
+      660 GETTABLEKS                       R43 R12 K37 ["InterpolationMode"]
+      662 GETIMPORT                        R44 K112 [Enum.KeyInterpolationMode.Cubic]
+      664 JUMPIFNOTEQ                      R43 R44 ; [+7]
+      666 GETTABLEKS                       R43 R30 K38 ["LeftSlope"]
+      668 JUMPIFEQKNIL                     R43 ; [+2]
+      670 LOADB                            R42 0 +1
+      671 LOADB                            R42 1
+      672 SETTABLEKS                       R42 R41 K104 ["Auto"]
+      674 SETTABLEKS                       R14 R41 K105 ["Length"]
+      676 GETUPVAL                         R42 0
+      677 GETTABLEKS                       R42 R42 K100 ["SLOPES"]
+      679 GETTABLEKS                       R42 R42 K101 ["Left"]
+      681 SETTABLEKS                       R42 R41 K106 ["Side"]
+      683 GETTABLEKS                       R43 R2 K113 ["OnTangentRightClick"]
+      685 JUMPIFNOT                        R43 ; [+6]
+      686 NEWCLOSURE                       R42 P6
+      687 CAPTURE                          VAL R2
+      688 CAPTURE                          VAL R1
+      689 CAPTURE                          VAL R29
+      690 CAPTURE                          UPVAL U0
+      691 JUMP                             ; [+1]
+      692 LOADNIL                          R42
+      693 SETTABLEKS                       R42 R41 K90 ["OnRightClick"]
+      695 NEWCLOSURE                       R42 P7
+      696 CAPTURE                          VAL R2
+      697 SETTABLEKS                       R42 R41 K91 ["OnInputBegan"]
+      699 NEWCLOSURE                       R42 P8
+      700 CAPTURE                          VAL R2
+      701 CAPTURE                          VAL R1
+      702 CAPTURE                          VAL R29
+      703 CAPTURE                          UPVAL U0
+      704 SETTABLEKS                       R42 R41 K92 ["OnInputEnded"]
+      706 CALL                             R39 2 1
+      707 SETTABLE                         R39 R38 R37
+      708 GETTABLEKS                       R37 R1 K2 ["Keyframes"]
+      710 LENGTH                           R36 R37
+      711 JUMPIFNOTLT                      R28 R36 ; [+112]
+      713 GETUPVAL                         R38 1
+      714 GETTABLEKS                       R38 R38 K99 ["getSlope"]
+      716 MOVE                             R39 R1
+      717 MOVE                             R40 R29
+      718 GETUPVAL                         R41 0
+      719 GETTABLEKS                       R41 R41 K100 ["SLOPES"]
+      721 GETTABLEKS                       R41 R41 K114 ["Right"]
+      723 CALL                             R38 3 -1
+      724 NAMECALL                         R36 R0 K78 ["scaleSlope"]
+      726 CALL                             R36 -1 1
+      727 LOADNIL                          R37
+      728 GETTABLEKS                       R38 R1 K9 ["Type"]
+      730 GETUPVAL                         R39 0
+      731 GETTABLEKS                       R39 R39 K19 ["TRACK_TYPES"]
+      733 GETTABLEKS                       R39 R39 K61 ["Quaternion"]
+      735 JUMPIFNOTEQ                      R38 R39 ; [+12]
+      737 GETIMPORT                        R38 K110 [UDim2.new]
+      739 LOADN                            R39 0
+      740 GETTABLEKS                       R40 R9 K74 ["X"]
+      742 LOADN                            R41 0
+      743 GETTABLEKS                       R42 R9 K13 ["Y"]
+      745 CALL                             R38 4 1
+      746 MOVE                             R37 R38
+      747 JUMP                             ; [+10]
+      748 GETIMPORT                        R38 K110 [UDim2.new]
+      750 LOADN                            R39 0
+      751 GETTABLEKS                       R40 R8 K74 ["X"]
+      753 LOADN                            R41 0
+      754 GETTABLEKS                       R42 R8 K13 ["Y"]
+      756 CALL                             R38 4 1
+      757 MOVE                             R37 R38
+      758 GETIMPORT                        R38 K30 [string.format]
+      760 LOADK                            R39 K115 ["%s_RightTangent_%d"]
+      761 MOVE                             R40 R5
+      762 MOVE                             R41 R28
+      763 CALL                             R38 3 1
+      764 GETTABLEKS                       R39 R0 K32 ["children"]
+      766 GETUPVAL                         R40 2
+      767 GETTABLEKS                       R40 R40 K33 ["createElement"]
+      769 GETUPVAL                         R41 6
+      770 DUPTABLE                         R42 K108 [{["Position"], ["Slope"], ["Auto"], ["Length"], ["Side"], ["ZIndex"] = 3, ["OnRightClick"], ["OnInputBegan"], ["OnInputEnded"]}]
+      771 SETTABLEKS                       R37 R42 K34 ["Position"]
+      773 SETTABLEKS                       R36 R42 K103 ["Slope"]
+      775 LOADB                            R43 1
+      776 GETTABLEKS                       R44 R30 K37 ["InterpolationMode"]
+      778 GETIMPORT                        R45 K112 [Enum.KeyInterpolationMode.Cubic]
+      780 JUMPIFNOTEQ                      R44 R45 ; [+7]
+      782 GETTABLEKS                       R44 R30 K42 ["RightSlope"]
+      784 JUMPIFEQKNIL                     R44 ; [+2]
+      786 LOADB                            R43 0 +1
+      787 LOADB                            R43 1
+      788 SETTABLEKS                       R43 R42 K104 ["Auto"]
+      790 SETTABLEKS                       R14 R42 K105 ["Length"]
+      792 GETUPVAL                         R43 0
+      793 GETTABLEKS                       R43 R43 K100 ["SLOPES"]
+      795 GETTABLEKS                       R43 R43 K114 ["Right"]
+      797 SETTABLEKS                       R43 R42 K106 ["Side"]
+      799 GETTABLEKS                       R44 R2 K113 ["OnTangentRightClick"]
+      801 JUMPIFNOT                        R44 ; [+6]
+      802 NEWCLOSURE                       R43 P9
+      803 CAPTURE                          VAL R2
+      804 CAPTURE                          VAL R1
+      805 CAPTURE                          VAL R29
+      806 CAPTURE                          UPVAL U0
+      807 JUMP                             ; [+1]
+      808 LOADNIL                          R43
+      809 SETTABLEKS                       R43 R42 K90 ["OnRightClick"]
+      811 NEWCLOSURE                       R43 P10
+      812 CAPTURE                          VAL R2
+      813 SETTABLEKS                       R43 R42 K91 ["OnInputBegan"]
+      815 NEWCLOSURE                       R43 P11
+      816 CAPTURE                          VAL R2
+      817 CAPTURE                          VAL R1
+      818 CAPTURE                          VAL R29
+      819 CAPTURE                          UPVAL U0
+      820 SETTABLEKS                       R43 R42 K92 ["OnInputEnded"]
+      822 CALL                             R40 2 1
+      823 SETTABLE                         R40 R39 R38
+      824 GETTABLEKS                       R35 R1 K9 ["Type"]
+      826 GETUPVAL                         R36 0
+      827 GETTABLEKS                       R36 R36 K19 ["TRACK_TYPES"]
+      829 GETTABLEKS                       R36 R36 K61 ["Quaternion"]
+      831 JUMPIFNOTEQ                      R35 R36 ; [+3]
+      833 MOVE                             R10 R9
+      834 JUMP                             ; [+1]
+      835 MOVE                             R10 R8
+      836 MOVE                             R11 R29
+      837 MOVE                             R12 R30
+      838 MOVE                             R13 R31
+      839 FORGLOOP                         R25 2 [inext] ; [-658]
+      841 RETURN                           R0 0
 
 PROTO_17:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

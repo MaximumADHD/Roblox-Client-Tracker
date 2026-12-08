@@ -64,7 +64,7 @@ PROTO_4:
         9 MOVE                             R4 R1
        10 GETUPVAL                         R5 1
        11 GETUPVAL                         R7 2
-       12 NAMECALL                         R5 R5 K5 ["UrlEncode"]
+       12 NAMECALL                         R5 R5 K5 ["urlEncode"]
        14 CALL                             R5 2 -1
        15 CALL                             R2 -1 1
        16 MOVE                             R0 R2
@@ -91,7 +91,7 @@ PROTO_4:
        44 MOVE                             R4 R1
        45 GETUPVAL                         R5 1
        46 GETUPVAL                         R7 2
-       47 NAMECALL                         R5 R5 K5 ["UrlEncode"]
+       47 NAMECALL                         R5 R5 K5 ["urlEncode"]
        49 CALL                             R5 2 -1
        50 CALL                             R2 -1 1
        51 MOVE                             R0 R2

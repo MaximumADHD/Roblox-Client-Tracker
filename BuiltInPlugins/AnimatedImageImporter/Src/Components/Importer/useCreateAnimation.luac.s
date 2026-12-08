@@ -61,70 +61,61 @@ PROTO_1:
        25 GETUPVAL                         R3 0
        26 LOADB                            R4 0
        27 SETTABLEKS                       R4 R3 K0 ["current"]
-       29 JUMPIF                           R1 ; [+13]
+       29 JUMPIF                           R1 ; [+10]
        30 GETIMPORT                        R3 K4 [warn]
        32 LOADK                            R4 K5 ["Couldn't upload animated image file: %*"]
        33 MOVE                             R6 R2
        34 NAMECALL                         R4 R4 K6 ["format"]
        36 CALL                             R4 2 1
        37 CALL                             R3 1 0
-       38 GETUPVAL                         R3 5
-       39 DUPTABLE                         R4 K9 [{["type"] = "uploadFailed"}]
-       40 CALL                             R3 1 0
-       41 LOADB                            R3 0
-       42 RETURN                           R3 1
-       43 GETTABLEKS                       R3 R2 K7 ["type"]
-       45 JUMPIFNOTEQKS                    R3 K10 ["error"] ; [+19]
-       47 GETIMPORT                        R3 K4 [warn]
-       49 LOADK                            R4 K5 ["Couldn't upload animated image file: %*"]
-       50 GETTABLEKS                       R6 R2 K11 ["problem"]
-       52 NAMECALL                         R4 R4 K6 ["format"]
-       54 CALL                             R4 2 1
-       55 CALL                             R3 1 0
-       56 GETUPVAL                         R3 5
-       57 DUPTABLE                         R4 K12 [{["type"] = "uploadFailed", ["problem"]}]
-       58 GETTABLEKS                       R5 R2 K11 ["problem"]
-       60 SETTABLEKS                       R5 R4 K11 ["problem"]
-       62 CALL                             R3 1 0
-       63 LOADB                            R3 0
-       64 RETURN                           R3 1
-       65 GETUPVAL                         R3 6
-       66 GETTABLEKS                       R4 R2 K13 ["assetId"]
-       68 CALL                             R3 1 0
-       69 GETUPVAL                         R3 7
-       70 CALL                             R3 0 0
-       71 LOADB                            R3 1
-       72 RETURN                           R3 1
+       38 LOADB                            R3 0
+       39 RETURN                           R3 1
+       40 GETTABLEKS                       R3 R2 K7 ["type"]
+       42 JUMPIFNOTEQKS                    R3 K8 ["error"] ; [+12]
+       44 GETIMPORT                        R3 K4 [warn]
+       46 LOADK                            R4 K5 ["Couldn't upload animated image file: %*"]
+       47 GETTABLEKS                       R6 R2 K9 ["problem"]
+       49 NAMECALL                         R4 R4 K6 ["format"]
+       51 CALL                             R4 2 1
+       52 CALL                             R3 1 0
+       53 LOADB                            R3 0
+       54 RETURN                           R3 1
+       55 GETUPVAL                         R3 5
+       56 GETTABLEKS                       R4 R2 K10 ["assetId"]
+       58 CALL                             R3 1 0
+       59 GETUPVAL                         R3 6
+       60 CALL                             R3 0 0
+       61 LOADB                            R3 1
+       62 RETURN                           R3 1
 
 PROTO_2:
-        0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["useContext"]
-        3 GETUPVAL                         R3 1
-        4 GETTABLEKS                       R3 R3 K1 ["Context"]
-        6 CALL                             R2 1 1
-        7 GETUPVAL                         R3 0
-        8 GETTABLEKS                       R3 R3 K2 ["useState"]
-       10 LOADB                            R4 0
-       11 CALL                             R3 1 2
-       12 GETUPVAL                         R5 0
-       13 GETTABLEKS                       R5 R5 K3 ["useRef"]
-       15 LOADB                            R6 0
-       16 CALL                             R5 1 1
-       17 GETUPVAL                         R6 2
-       18 GETTABLEKS                       R6 R6 K4 ["useEventCallback"]
-       20 NEWCLOSURE                       R7 P0
-       21 CAPTURE                          VAL R5
-       22 CAPTURE                          VAL R4
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["useContext"]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K1 ["Context"]
+        6 CALL                             R1 1 1
+        7 GETUPVAL                         R2 0
+        8 GETTABLEKS                       R2 R2 K2 ["useState"]
+       10 LOADB                            R3 0
+       11 CALL                             R2 1 2
+       12 GETUPVAL                         R4 0
+       13 GETTABLEKS                       R4 R4 K3 ["useRef"]
+       15 LOADB                            R5 0
+       16 CALL                             R4 1 1
+       17 GETUPVAL                         R5 2
+       18 GETTABLEKS                       R5 R5 K4 ["useEventCallback"]
+       20 NEWCLOSURE                       R6 P0
+       21 CAPTURE                          VAL R4
+       22 CAPTURE                          VAL R3
        23 CAPTURE                          UPVAL U3
-       24 CAPTURE                          VAL R2
+       24 CAPTURE                          VAL R1
        25 CAPTURE                          UPVAL U4
-       26 CAPTURE                          VAL R1
-       27 CAPTURE                          UPVAL U5
-       28 CAPTURE                          VAL R0
-       29 CALL                             R6 1 1
-       30 MOVE                             R7 R3
-       31 MOVE                             R8 R6
-       32 RETURN                           R7 2
+       26 CAPTURE                          UPVAL U5
+       27 CAPTURE                          VAL R0
+       28 CALL                             R5 1 1
+       29 MOVE                             R6 R2
+       30 MOVE                             R7 R5
+       31 RETURN                           R6 2
 
 MAIN:
         0 PREPVARARGS                      0

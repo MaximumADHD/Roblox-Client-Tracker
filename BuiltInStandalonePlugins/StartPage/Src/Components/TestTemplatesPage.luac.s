@@ -19,18 +19,20 @@ PROTO_1:
         4 GETUPVAL                         R3 2
         5 MOVE                             R4 R0
         6 DUPTABLE                         R5 K9 [{["ImageSize"], ["IsDescriptionVisible"] = True, ["OnClick"], ["IsPrivacyVisible"] = False, ["IsDateModifiedVisible"] = False, ["IsDropdownMenuVisible"] = False}]
-        7 GETIMPORT                        R6 K12 [UDim2.fromOffset]
-        9 LOADN                            R7 125
+        7 GETIMPORT                        R6 K12 [UDim2.new]
+        9 LOADN                            R7 0
        10 LOADN                            R8 125
-       11 CALL                             R6 2 1
-       12 SETTABLEKS                       R6 R5 K1 ["ImageSize"]
-       14 DUPCLOSURE                       R6 K13 [PROTO_0]
-       15 CAPTURE                          UPVAL U3
-       16 CAPTURE                          UPVAL U4
-       17 SETTABLEKS                       R6 R5 K4 ["OnClick"]
-       19 CALL                             R3 2 -1
-       20 CALL                             R1 -1 -1
-       21 RETURN                           R1 -1
+       11 LOADN                            R9 0
+       12 LOADN                            R10 125
+       13 CALL                             R6 4 1
+       14 SETTABLEKS                       R6 R5 K1 ["ImageSize"]
+       16 DUPCLOSURE                       R6 K13 [PROTO_0]
+       17 CAPTURE                          UPVAL U3
+       18 CAPTURE                          UPVAL U4
+       19 SETTABLEKS                       R6 R5 K4 ["OnClick"]
+       21 CALL                             R3 2 -1
+       22 CALL                             R1 -1 -1
+       23 RETURN                           R1 -1
 
 PROTO_2:
         0 GETUPVAL                         R1 0
@@ -149,29 +151,31 @@ MAIN:
       104 CALL                             R14 1 1
       105 CALL                             R14 0 1
       106 DUPTABLE                         R15 K32 [{["searchKey"] = "TestTemplates", ["pageSize"] = 30}]
-      107 GETIMPORT                        R16 K35 [UDim2.fromOffset]
-      109 LOADN                            R17 225
-      110 LOADN                            R18 252
-      111 CALL                             R16 2 1
-      112 DUPCLOSURE                       R17 K36 [PROTO_1]
-      113 CAPTURE                          VAL R1
-      114 CAPTURE                          VAL R7
-      115 CAPTURE                          VAL R3
-      116 CAPTURE                          VAL R11
-      117 CAPTURE                          VAL R12
-      118 DUPCLOSURE                       R18 K37 [PROTO_2]
-      119 CAPTURE                          VAL R1
-      120 CAPTURE                          VAL R6
-      121 CAPTURE                          VAL R3
-      122 CAPTURE                          VAL R15
-      123 CAPTURE                          VAL R17
-      124 CAPTURE                          VAL R16
-      125 CAPTURE                          VAL R9
-      126 DUPCLOSURE                       R19 K38 [PROTO_3]
-      127 CAPTURE                          VAL R14
-      128 CAPTURE                          VAL R13
-      129 CAPTURE                          VAL R5
-      130 CAPTURE                          VAL R1
-      131 CAPTURE                          VAL R8
-      132 CAPTURE                          VAL R18
-      133 RETURN                           R19 1
+      107 GETIMPORT                        R16 K35 [UDim2.new]
+      109 LOADN                            R17 0
+      110 LOADN                            R18 225
+      111 LOADN                            R19 0
+      112 LOADN                            R20 252
+      113 CALL                             R16 4 1
+      114 DUPCLOSURE                       R17 K36 [PROTO_1]
+      115 CAPTURE                          VAL R1
+      116 CAPTURE                          VAL R7
+      117 CAPTURE                          VAL R3
+      118 CAPTURE                          VAL R11
+      119 CAPTURE                          VAL R12
+      120 DUPCLOSURE                       R18 K37 [PROTO_2]
+      121 CAPTURE                          VAL R1
+      122 CAPTURE                          VAL R6
+      123 CAPTURE                          VAL R3
+      124 CAPTURE                          VAL R15
+      125 CAPTURE                          VAL R17
+      126 CAPTURE                          VAL R16
+      127 CAPTURE                          VAL R9
+      128 DUPCLOSURE                       R19 K38 [PROTO_3]
+      129 CAPTURE                          VAL R14
+      130 CAPTURE                          VAL R13
+      131 CAPTURE                          VAL R5
+      132 CAPTURE                          VAL R1
+      133 CAPTURE                          VAL R8
+      134 CAPTURE                          VAL R18
+      135 RETURN                           R19 1

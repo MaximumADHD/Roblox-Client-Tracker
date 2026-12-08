@@ -49,96 +49,98 @@ PROTO_2:
        39 GETTABLEKS                       R10 R10 K16 ["createElement"]
        41 GETUPVAL                         R11 1
        42 DUPTABLE                         R12 K20 [{"Size", "Buttons", "OnButtonClicked", "OnClose"}]
-       43 GETIMPORT                        R13 K23 [UDim2.fromOffset]
-       45 LOADN                            R14 380
-       46 LOADN                            R15 140
-       47 CALL                             R13 2 1
-       48 SETTABLEKS                       R13 R12 K17 ["Size"]
-       50 NEWTABLE                         R13 0 1
-       52 DUPTABLE                         R14 K27 [{["Key"] = False, ["Text"]}]
-       53 LOADK                            R17 K28 ["Dialog"]
-       54 LOADK                            R18 K29 ["Cancel"]
-       55 NAMECALL                         R15 R2 K30 ["getText"]
-       57 CALL                             R15 3 1
-       58 SETTABLEKS                       R15 R14 K26 ["Text"]
-       60 SETLIST                          R13 R14 1 [1]
-       62 SETTABLEKS                       R13 R12 K18 ["Buttons"]
-       64 SETTABLEKS                       R4 R12 K19 ["OnButtonClicked"]
-       66 SETTABLEKS                       R5 R12 K4 ["OnClose"]
-       68 DUPTABLE                         R13 K34 [{"Layout", "PromptText", "ProgressBarContainer"}]
-       69 GETUPVAL                         R14 0
-       70 GETTABLEKS                       R14 R14 K16 ["createElement"]
-       72 LOADK                            R15 K35 ["UIListLayout"]
-       73 DUPTABLE                         R16 K39 [{"SortOrder", "FillDirection", "Padding"}]
-       74 GETIMPORT                        R17 K42 [Enum.SortOrder.LayoutOrder]
-       76 SETTABLEKS                       R17 R16 K36 ["SortOrder"]
-       78 GETIMPORT                        R17 K44 [Enum.FillDirection.Vertical]
-       80 SETTABLEKS                       R17 R16 K37 ["FillDirection"]
-       82 GETIMPORT                        R17 K47 [UDim.new]
-       84 LOADN                            R18 0
-       85 LOADN                            R19 8
-       86 CALL                             R17 2 1
-       87 SETTABLEKS                       R17 R16 K38 ["Padding"]
-       89 CALL                             R14 2 1
-       90 SETTABLEKS                       R14 R13 K31 ["Layout"]
-       92 GETUPVAL                         R14 0
-       93 GETTABLEKS                       R14 R14 K16 ["createElement"]
-       95 LOADK                            R15 K48 ["TextLabel"]
-       96 DUPTABLE                         R16 K55 [{["Size"], ["BackgroundTransparency"] = 1, ["TextSize"], ["TextColor3"], ["Font"], ["Text"], ["TextTruncate"], ["LayoutOrder"] = 1}]
-       97 GETIMPORT                        R17 K56 [UDim2.new]
-       99 LOADN                            R18 1
-      100 LOADN                            R19 0
-      101 LOADN                            R20 0
-      102 GETUPVAL                         R21 2
-      103 GETTABLEKS                       R21 R21 K57 ["TRACK_HEIGHT"]
-      105 CALL                             R17 4 1
-      106 SETTABLEKS                       R17 R16 K17 ["Size"]
-      108 GETTABLEKS                       R17 R6 K58 ["textSize"]
-      110 SETTABLEKS                       R17 R16 K51 ["TextSize"]
-      112 GETTABLEKS                       R17 R6 K59 ["textColor"]
-      114 SETTABLEKS                       R17 R16 K52 ["TextColor3"]
-      116 GETTABLEKS                       R17 R1 K60 ["font"]
-      118 SETTABLEKS                       R17 R16 K53 ["Font"]
-      120 SETTABLEKS                       R9 R16 K26 ["Text"]
-      122 GETIMPORT                        R17 K62 [Enum.TextTruncate.AtEnd]
-      124 SETTABLEKS                       R17 R16 K54 ["TextTruncate"]
-      126 CALL                             R14 2 1
-      127 SETTABLEKS                       R14 R13 K32 ["PromptText"]
-      129 GETUPVAL                         R14 0
-      130 GETTABLEKS                       R14 R14 K16 ["createElement"]
-      132 LOADK                            R15 K63 ["Frame"]
-      133 DUPTABLE                         R16 K68 [{["BackgroundColor3"], ["BackgroundTransparency"] = 0, ["BorderSizePixel"] = 1, ["Size"], ["LayoutOrder"] = 2}]
-      134 GETTABLEKS                       R17 R1 K69 ["BorderColor"]
-      136 SETTABLEKS                       R17 R16 K64 ["BackgroundColor3"]
-      138 GETIMPORT                        R17 K56 [UDim2.new]
-      140 LOADN                            R18 1
-      141 LOADN                            R19 0
-      142 LOADN                            R20 0
-      143 GETUPVAL                         R21 2
-      144 GETTABLEKS                       R21 R21 K57 ["TRACK_HEIGHT"]
-      146 CALL                             R17 4 1
-      147 SETTABLEKS                       R17 R16 K17 ["Size"]
-      149 DUPTABLE                         R17 K71 [{"ProgressBar"}]
-      150 GETUPVAL                         R18 0
-      151 GETTABLEKS                       R18 R18 K16 ["createElement"]
-      153 LOADK                            R19 K63 ["Frame"]
-      154 DUPTABLE                         R20 K72 [{"BackgroundColor3", "Size"}]
-      155 GETTABLEKS                       R21 R7 K73 ["backgroundColor"]
-      157 SETTABLEKS                       R21 R20 K64 ["BackgroundColor3"]
-      159 GETIMPORT                        R21 K56 [UDim2.new]
-      161 MOVE                             R22 R8
-      162 LOADN                            R23 0
-      163 LOADN                            R24 0
-      164 GETUPVAL                         R25 2
-      165 GETTABLEKS                       R25 R25 K57 ["TRACK_HEIGHT"]
-      167 CALL                             R21 4 1
-      168 SETTABLEKS                       R21 R20 K17 ["Size"]
-      170 CALL                             R18 2 1
-      171 SETTABLEKS                       R18 R17 K70 ["ProgressBar"]
-      173 CALL                             R14 3 1
-      174 SETTABLEKS                       R14 R13 K33 ["ProgressBarContainer"]
-      176 CALL                             R10 3 -1
-      177 RETURN                           R10 -1
+       43 GETIMPORT                        R13 K23 [UDim2.new]
+       45 LOADN                            R14 0
+       46 LOADN                            R15 380
+       47 LOADN                            R16 0
+       48 LOADN                            R17 140
+       49 CALL                             R13 4 1
+       50 SETTABLEKS                       R13 R12 K17 ["Size"]
+       52 NEWTABLE                         R13 0 1
+       54 DUPTABLE                         R14 K27 [{["Key"] = False, ["Text"]}]
+       55 LOADK                            R17 K28 ["Dialog"]
+       56 LOADK                            R18 K29 ["Cancel"]
+       57 NAMECALL                         R15 R2 K30 ["getText"]
+       59 CALL                             R15 3 1
+       60 SETTABLEKS                       R15 R14 K26 ["Text"]
+       62 SETLIST                          R13 R14 1 [1]
+       64 SETTABLEKS                       R13 R12 K18 ["Buttons"]
+       66 SETTABLEKS                       R4 R12 K19 ["OnButtonClicked"]
+       68 SETTABLEKS                       R5 R12 K4 ["OnClose"]
+       70 DUPTABLE                         R13 K34 [{"Layout", "PromptText", "ProgressBarContainer"}]
+       71 GETUPVAL                         R14 0
+       72 GETTABLEKS                       R14 R14 K16 ["createElement"]
+       74 LOADK                            R15 K35 ["UIListLayout"]
+       75 DUPTABLE                         R16 K39 [{"SortOrder", "FillDirection", "Padding"}]
+       76 GETIMPORT                        R17 K42 [Enum.SortOrder.LayoutOrder]
+       78 SETTABLEKS                       R17 R16 K36 ["SortOrder"]
+       80 GETIMPORT                        R17 K44 [Enum.FillDirection.Vertical]
+       82 SETTABLEKS                       R17 R16 K37 ["FillDirection"]
+       84 GETIMPORT                        R17 K46 [UDim.new]
+       86 LOADN                            R18 0
+       87 LOADN                            R19 8
+       88 CALL                             R17 2 1
+       89 SETTABLEKS                       R17 R16 K38 ["Padding"]
+       91 CALL                             R14 2 1
+       92 SETTABLEKS                       R14 R13 K31 ["Layout"]
+       94 GETUPVAL                         R14 0
+       95 GETTABLEKS                       R14 R14 K16 ["createElement"]
+       97 LOADK                            R15 K47 ["TextLabel"]
+       98 DUPTABLE                         R16 K54 [{["Size"], ["BackgroundTransparency"] = 1, ["TextSize"], ["TextColor3"], ["Font"], ["Text"], ["TextTruncate"], ["LayoutOrder"] = 1}]
+       99 GETIMPORT                        R17 K23 [UDim2.new]
+      101 LOADN                            R18 1
+      102 LOADN                            R19 0
+      103 LOADN                            R20 0
+      104 GETUPVAL                         R21 2
+      105 GETTABLEKS                       R21 R21 K55 ["TRACK_HEIGHT"]
+      107 CALL                             R17 4 1
+      108 SETTABLEKS                       R17 R16 K17 ["Size"]
+      110 GETTABLEKS                       R17 R6 K56 ["textSize"]
+      112 SETTABLEKS                       R17 R16 K50 ["TextSize"]
+      114 GETTABLEKS                       R17 R6 K57 ["textColor"]
+      116 SETTABLEKS                       R17 R16 K51 ["TextColor3"]
+      118 GETTABLEKS                       R17 R1 K58 ["font"]
+      120 SETTABLEKS                       R17 R16 K52 ["Font"]
+      122 SETTABLEKS                       R9 R16 K26 ["Text"]
+      124 GETIMPORT                        R17 K60 [Enum.TextTruncate.AtEnd]
+      126 SETTABLEKS                       R17 R16 K53 ["TextTruncate"]
+      128 CALL                             R14 2 1
+      129 SETTABLEKS                       R14 R13 K32 ["PromptText"]
+      131 GETUPVAL                         R14 0
+      132 GETTABLEKS                       R14 R14 K16 ["createElement"]
+      134 LOADK                            R15 K61 ["Frame"]
+      135 DUPTABLE                         R16 K66 [{["BackgroundColor3"], ["BackgroundTransparency"] = 0, ["BorderSizePixel"] = 1, ["Size"], ["LayoutOrder"] = 2}]
+      136 GETTABLEKS                       R17 R1 K67 ["BorderColor"]
+      138 SETTABLEKS                       R17 R16 K62 ["BackgroundColor3"]
+      140 GETIMPORT                        R17 K23 [UDim2.new]
+      142 LOADN                            R18 1
+      143 LOADN                            R19 0
+      144 LOADN                            R20 0
+      145 GETUPVAL                         R21 2
+      146 GETTABLEKS                       R21 R21 K55 ["TRACK_HEIGHT"]
+      148 CALL                             R17 4 1
+      149 SETTABLEKS                       R17 R16 K17 ["Size"]
+      151 DUPTABLE                         R17 K69 [{"ProgressBar"}]
+      152 GETUPVAL                         R18 0
+      153 GETTABLEKS                       R18 R18 K16 ["createElement"]
+      155 LOADK                            R19 K61 ["Frame"]
+      156 DUPTABLE                         R20 K70 [{"BackgroundColor3", "Size"}]
+      157 GETTABLEKS                       R21 R7 K71 ["backgroundColor"]
+      159 SETTABLEKS                       R21 R20 K62 ["BackgroundColor3"]
+      161 GETIMPORT                        R21 K23 [UDim2.new]
+      163 MOVE                             R22 R8
+      164 LOADN                            R23 0
+      165 LOADN                            R24 0
+      166 GETUPVAL                         R25 2
+      167 GETTABLEKS                       R25 R25 K55 ["TRACK_HEIGHT"]
+      169 CALL                             R21 4 1
+      170 SETTABLEKS                       R21 R20 K17 ["Size"]
+      172 CALL                             R18 2 1
+      173 SETTABLEKS                       R18 R17 K68 ["ProgressBar"]
+      175 CALL                             R14 3 1
+      176 SETTABLEKS                       R14 R13 K33 ["ProgressBarContainer"]
+      178 CALL                             R10 3 -1
+      179 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

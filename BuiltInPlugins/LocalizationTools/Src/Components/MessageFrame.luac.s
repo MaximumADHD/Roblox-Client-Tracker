@@ -18,38 +18,40 @@ PROTO_0:
        24 LOADN                            R9 1
        25 CALL                             R7 2 1
        26 SETTABLEKS                       R7 R6 K6 ["AnchorPoint"]
-       28 GETIMPORT                        R7 K20 [UDim2.fromScale]
+       28 GETIMPORT                        R7 K15 [UDim2.new]
        30 LOADN                            R8 0
-       31 LOADN                            R9 1
-       32 CALL                             R7 2 1
-       33 SETTABLEKS                       R7 R6 K7 ["Position"]
-       35 GETTABLEKS                       R7 R2 K21 ["BackgroundColor"]
-       37 SETTABLEKS                       R7 R6 K10 ["BackgroundColor3"]
-       39 GETTABLEKS                       R7 R2 K22 ["BorderColor"]
-       41 SETTABLEKS                       R7 R6 K11 ["BorderColor3"]
-       43 DUPTABLE                         R7 K25 [{"Padding", "MessageTextLabel"}]
-       44 GETUPVAL                         R8 0
-       45 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       47 LOADK                            R9 K26 ["UIPadding"]
-       48 DUPTABLE                         R10 K28 [{"PaddingLeft"}]
-       49 GETIMPORT                        R11 K30 [UDim.new]
-       51 LOADN                            R12 0
-       52 GETTABLEKS                       R13 R2 K23 ["Padding"]
-       54 CALL                             R11 2 1
-       55 SETTABLEKS                       R11 R10 K27 ["PaddingLeft"]
-       57 CALL                             R8 2 1
-       58 SETTABLEKS                       R8 R7 K23 ["Padding"]
-       60 GETUPVAL                         R8 0
-       61 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       63 GETUPVAL                         R9 1
-       64 DUPTABLE                         R10 K35 [{["AutomaticSize"], ["Text"], ["TextWrapped"] = True}]
-       65 GETIMPORT                        R11 K38 [Enum.AutomaticSize.XY]
-       67 SETTABLEKS                       R11 R10 K31 ["AutomaticSize"]
-       69 SETTABLEKS                       R3 R10 K32 ["Text"]
-       71 CALL                             R8 2 1
-       72 SETTABLEKS                       R8 R7 K24 ["MessageTextLabel"]
-       74 CALL                             R4 3 -1
-       75 RETURN                           R4 -1
+       31 LOADN                            R9 0
+       32 LOADN                            R10 1
+       33 LOADN                            R11 0
+       34 CALL                             R7 4 1
+       35 SETTABLEKS                       R7 R6 K7 ["Position"]
+       37 GETTABLEKS                       R7 R2 K19 ["BackgroundColor"]
+       39 SETTABLEKS                       R7 R6 K10 ["BackgroundColor3"]
+       41 GETTABLEKS                       R7 R2 K20 ["BorderColor"]
+       43 SETTABLEKS                       R7 R6 K11 ["BorderColor3"]
+       45 DUPTABLE                         R7 K23 [{"Padding", "MessageTextLabel"}]
+       46 GETUPVAL                         R8 0
+       47 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       49 LOADK                            R9 K24 ["UIPadding"]
+       50 DUPTABLE                         R10 K26 [{"PaddingLeft"}]
+       51 GETIMPORT                        R11 K28 [UDim.new]
+       53 LOADN                            R12 0
+       54 GETTABLEKS                       R13 R2 K21 ["Padding"]
+       56 CALL                             R11 2 1
+       57 SETTABLEKS                       R11 R10 K25 ["PaddingLeft"]
+       59 CALL                             R8 2 1
+       60 SETTABLEKS                       R8 R7 K21 ["Padding"]
+       62 GETUPVAL                         R8 0
+       63 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       65 GETUPVAL                         R9 1
+       66 DUPTABLE                         R10 K33 [{["AutomaticSize"], ["Text"], ["TextWrapped"] = True}]
+       67 GETIMPORT                        R11 K36 [Enum.AutomaticSize.XY]
+       69 SETTABLEKS                       R11 R10 K29 ["AutomaticSize"]
+       71 SETTABLEKS                       R3 R10 K30 ["Text"]
+       73 CALL                             R8 2 1
+       74 SETTABLEKS                       R8 R7 K22 ["MessageTextLabel"]
+       76 CALL                             R4 3 -1
+       77 RETURN                           R4 -1
 
 PROTO_1:
         0 DUPTABLE                         R2 K1 [{"Message"}]

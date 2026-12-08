@@ -361,42 +361,46 @@ MAIN:
       106 GETTABLEKS                       R17 R0 K13 ["Src"]
       108 GETTABLEKS                       R17 R17 K27 ["Types"]
       110 CALL                             R16 1 1
-      111 GETIMPORT                        R17 K30 [UDim2.fromOffset]
-      113 LOADN                            R18 75
+      111 GETIMPORT                        R17 K30 [UDim2.new]
+      113 LOADN                            R18 0
       114 LOADN                            R19 75
-      115 CALL                             R17 2 1
-      116 GETIMPORT                        R18 K30 [UDim2.fromOffset]
-      118 LOADN                            R19 45
-      119 LOADN                            R20 45
-      120 CALL                             R18 2 1
-      121 GETIMPORT                        R19 K32 [UDim2.new]
-      123 LOADN                            R20 1
-      124 LOADN                            R21 0
-      125 LOADN                            R22 0
-      126 LOADN                            R23 74
-      127 CALL                             R19 4 1
-      128 DUPCLOSURE                       R20 K33 [PROTO_1]
-      129 CAPTURE                          VAL R3
-      130 CAPTURE                          VAL R4
-      131 CAPTURE                          VAL R10
-      132 CAPTURE                          VAL R15
-      133 CAPTURE                          VAL R12
-      134 CAPTURE                          VAL R1
-      135 CAPTURE                          VAL R9
-      136 CAPTURE                          VAL R17
-      137 CAPTURE                          VAL R11
-      138 CAPTURE                          VAL R18
-      139 CAPTURE                          VAL R5
-      140 CAPTURE                          VAL R7
-      141 CAPTURE                          VAL R8
-      142 CAPTURE                          VAL R14
-      143 CAPTURE                          VAL R13
-      144 DUPCLOSURE                       R21 K34 [PROTO_2]
-      145 CAPTURE                          VAL R1
-      146 CAPTURE                          VAL R11
-      147 CAPTURE                          VAL R5
-      148 CAPTURE                          VAL R19
-      149 DUPCLOSURE                       R22 K35 [PROTO_3]
-      150 CAPTURE                          VAL R21
-      151 CAPTURE                          VAL R20
-      152 RETURN                           R22 1
+      115 LOADN                            R20 0
+      116 LOADN                            R21 75
+      117 CALL                             R17 4 1
+      118 GETIMPORT                        R18 K30 [UDim2.new]
+      120 LOADN                            R19 0
+      121 LOADN                            R20 45
+      122 LOADN                            R21 0
+      123 LOADN                            R22 45
+      124 CALL                             R18 4 1
+      125 GETIMPORT                        R19 K30 [UDim2.new]
+      127 LOADN                            R20 1
+      128 LOADN                            R21 0
+      129 LOADN                            R22 0
+      130 LOADN                            R23 74
+      131 CALL                             R19 4 1
+      132 DUPCLOSURE                       R20 K31 [PROTO_1]
+      133 CAPTURE                          VAL R3
+      134 CAPTURE                          VAL R4
+      135 CAPTURE                          VAL R10
+      136 CAPTURE                          VAL R15
+      137 CAPTURE                          VAL R12
+      138 CAPTURE                          VAL R1
+      139 CAPTURE                          VAL R9
+      140 CAPTURE                          VAL R17
+      141 CAPTURE                          VAL R11
+      142 CAPTURE                          VAL R18
+      143 CAPTURE                          VAL R5
+      144 CAPTURE                          VAL R7
+      145 CAPTURE                          VAL R8
+      146 CAPTURE                          VAL R14
+      147 CAPTURE                          VAL R13
+      148 DUPCLOSURE                       R21 K32 [PROTO_2]
+      149 CAPTURE                          VAL R1
+      150 CAPTURE                          VAL R11
+      151 CAPTURE                          VAL R5
+      152 CAPTURE                          VAL R19
+      153 DUPCLOSURE                       R22 K33 [PROTO_3]
+      154 CAPTURE                          VAL R21
+      155 CAPTURE                          VAL R20
+      156 RETURN                           R22 1

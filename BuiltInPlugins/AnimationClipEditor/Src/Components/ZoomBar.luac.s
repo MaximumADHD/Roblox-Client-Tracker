@@ -518,205 +518,225 @@ PROTO_20:
       139 GETTABLEKS                       R21 R21 K22 ["createElement"]
       141 LOADK                            R22 K44 ["ImageLabel"]
       142 NEWTABLE                         R23 16 0
-      144 JUMPIFNOT                        R15 ; [+6]
-      145 GETIMPORT                        R24 K47 [UDim2.fromOffset]
-      147 MOVE                             R25 R11
-      148 LOADN                            R26 0
-      149 CALL                             R24 2 1
-      150 JUMPIF                           R24 ; [+5]
-      151 GETIMPORT                        R24 K47 [UDim2.fromOffset]
-      153 LOADN                            R25 0
-      154 MOVE                             R26 R11
-      155 CALL                             R24 2 1
-      156 SETTABLEKS                       R24 R23 K4 ["Position"]
-      158 GETIMPORT                        R24 K47 [UDim2.fromOffset]
-      160 GETUPVAL                         R25 0
-      161 GETTABLEKS                       R25 R25 K14 ["SCROLL_BAR_SIZE"]
-      163 GETUPVAL                         R26 0
-      164 GETTABLEKS                       R26 R26 K14 ["SCROLL_BAR_SIZE"]
-      166 CALL                             R24 2 1
-      167 SETTABLEKS                       R24 R23 K5 ["Size"]
-      169 GETTABLEKS                       R24 R4 K21 ["controlColor"]
-      171 SETTABLEKS                       R24 R23 K25 ["BackgroundColor3"]
-      173 GETTABLEKS                       R24 R4 K48 ["borderSize"]
-      175 SETTABLEKS                       R24 R23 K49 ["BorderSizePixel"]
-      177 GETTABLEKS                       R24 R4 K26 ["borderColor"]
-      179 SETTABLEKS                       R24 R23 K27 ["BorderColor3"]
-      181 GETTABLEKS                       R24 R4 K50 ["controlImage"]
-      183 SETTABLEKS                       R24 R23 K51 ["Image"]
-      185 JUMPIFNOT                        R15 ; [+2]
-      186 LOADN                            R24 0
-      187 JUMP                             ; [+1]
-      188 LOADN                            R24 90
-      189 SETTABLEKS                       R24 R23 K52 ["Rotation"]
-      191 GETIMPORT                        R24 K56 [Enum.ScaleType.Fit]
-      193 SETTABLEKS                       R24 R23 K54 ["ScaleType"]
-      195 GETTABLEKS                       R24 R4 K57 ["imageColor"]
-      197 SETTABLEKS                       R24 R23 K58 ["ImageColor3"]
-      199 SETTABLEKS                       R8 R23 K7 ["ZIndex"]
-      201 GETUPVAL                         R24 2
-      202 GETTABLEKS                       R24 R24 K30 ["Event"]
-      204 GETTABLEKS                       R24 R24 K31 ["InputBegan"]
-      206 NEWCLOSURE                       R25 P1
-      207 CAPTURE                          VAL R0
-      208 SETTABLE                         R25 R23 R24
-      209 CALL                             R21 2 1
-      210 SETTABLEKS                       R21 R20 K33 ["MinZoomControl"]
-      212 GETUPVAL                         R21 2
-      213 GETTABLEKS                       R21 R21 K22 ["createElement"]
-      215 LOADK                            R22 K59 ["Frame"]
-      216 NEWTABLE                         R23 16 0
-      218 JUMPIFNOT                        R15 ; [+6]
-      219 GETIMPORT                        R24 K47 [UDim2.fromOffset]
-      221 MOVE                             R25 R13
-      222 LOADN                            R26 0
-      223 CALL                             R24 2 1
-      224 JUMPIF                           R24 ; [+5]
-      225 GETIMPORT                        R24 K47 [UDim2.fromOffset]
+      144 JUMPIFNOT                        R15 ; [+8]
+      145 GETIMPORT                        R24 K47 [UDim2.new]
+      147 LOADN                            R25 0
+      148 MOVE                             R26 R11
+      149 LOADN                            R27 0
+      150 LOADN                            R28 0
+      151 CALL                             R24 4 1
+      152 JUMPIF                           R24 ; [+7]
+      153 GETIMPORT                        R24 K47 [UDim2.new]
+      155 LOADN                            R25 0
+      156 LOADN                            R26 0
+      157 LOADN                            R27 0
+      158 MOVE                             R28 R11
+      159 CALL                             R24 4 1
+      160 SETTABLEKS                       R24 R23 K4 ["Position"]
+      162 GETIMPORT                        R24 K47 [UDim2.new]
+      164 LOADN                            R25 0
+      165 GETUPVAL                         R26 0
+      166 GETTABLEKS                       R26 R26 K14 ["SCROLL_BAR_SIZE"]
+      168 LOADN                            R27 0
+      169 GETUPVAL                         R28 0
+      170 GETTABLEKS                       R28 R28 K14 ["SCROLL_BAR_SIZE"]
+      172 CALL                             R24 4 1
+      173 SETTABLEKS                       R24 R23 K5 ["Size"]
+      175 GETTABLEKS                       R24 R4 K21 ["controlColor"]
+      177 SETTABLEKS                       R24 R23 K25 ["BackgroundColor3"]
+      179 GETTABLEKS                       R24 R4 K48 ["borderSize"]
+      181 SETTABLEKS                       R24 R23 K49 ["BorderSizePixel"]
+      183 GETTABLEKS                       R24 R4 K26 ["borderColor"]
+      185 SETTABLEKS                       R24 R23 K27 ["BorderColor3"]
+      187 GETTABLEKS                       R24 R4 K50 ["controlImage"]
+      189 SETTABLEKS                       R24 R23 K51 ["Image"]
+      191 JUMPIFNOT                        R15 ; [+2]
+      192 LOADN                            R24 0
+      193 JUMP                             ; [+1]
+      194 LOADN                            R24 90
+      195 SETTABLEKS                       R24 R23 K52 ["Rotation"]
+      197 GETIMPORT                        R24 K56 [Enum.ScaleType.Fit]
+      199 SETTABLEKS                       R24 R23 K54 ["ScaleType"]
+      201 GETTABLEKS                       R24 R4 K57 ["imageColor"]
+      203 SETTABLEKS                       R24 R23 K58 ["ImageColor3"]
+      205 SETTABLEKS                       R8 R23 K7 ["ZIndex"]
+      207 GETUPVAL                         R24 2
+      208 GETTABLEKS                       R24 R24 K30 ["Event"]
+      210 GETTABLEKS                       R24 R24 K31 ["InputBegan"]
+      212 NEWCLOSURE                       R25 P1
+      213 CAPTURE                          VAL R0
+      214 SETTABLE                         R25 R23 R24
+      215 CALL                             R21 2 1
+      216 SETTABLEKS                       R21 R20 K33 ["MinZoomControl"]
+      218 GETUPVAL                         R21 2
+      219 GETTABLEKS                       R21 R21 K22 ["createElement"]
+      221 LOADK                            R22 K59 ["Frame"]
+      222 NEWTABLE                         R23 16 0
+      224 JUMPIFNOT                        R15 ; [+8]
+      225 GETIMPORT                        R24 K47 [UDim2.new]
       227 LOADN                            R25 0
       228 MOVE                             R26 R13
-      229 CALL                             R24 2 1
-      230 SETTABLEKS                       R24 R23 K4 ["Position"]
-      232 JUMPIFNOT                        R15 ; [+8]
-      233 GETIMPORT                        R24 K61 [UDim2.new]
+      229 LOADN                            R27 0
+      230 LOADN                            R28 0
+      231 CALL                             R24 4 1
+      232 JUMPIF                           R24 ; [+7]
+      233 GETIMPORT                        R24 K47 [UDim2.new]
       235 LOADN                            R25 0
-      236 MOVE                             R26 R14
-      237 LOADN                            R27 1
-      238 LOADN                            R28 0
+      236 LOADN                            R26 0
+      237 LOADN                            R27 0
+      238 MOVE                             R28 R13
       239 CALL                             R24 4 1
-      240 JUMPIF                           R24 ; [+7]
-      241 GETIMPORT                        R24 K61 [UDim2.new]
-      243 LOADN                            R25 1
-      244 LOADN                            R26 0
-      245 LOADN                            R27 0
-      246 MOVE                             R28 R14
-      247 CALL                             R24 4 1
-      248 SETTABLEKS                       R24 R23 K5 ["Size"]
-      250 SETTABLEKS                       R16 R23 K25 ["BackgroundColor3"]
-      252 GETTABLEKS                       R24 R4 K26 ["borderColor"]
-      254 SETTABLEKS                       R24 R23 K27 ["BorderColor3"]
-      256 GETTABLEKS                       R24 R4 K48 ["borderSize"]
-      258 SETTABLEKS                       R24 R23 K49 ["BorderSizePixel"]
-      260 SETTABLEKS                       R8 R23 K7 ["ZIndex"]
-      262 GETUPVAL                         R24 2
-      263 GETTABLEKS                       R24 R24 K30 ["Event"]
-      265 GETTABLEKS                       R24 R24 K31 ["InputBegan"]
-      267 GETTABLEKS                       R25 R0 K62 ["onScrollBegan"]
-      269 SETTABLE                         R25 R23 R24
-      270 GETUPVAL                         R24 2
-      271 GETTABLEKS                       R24 R24 K30 ["Event"]
-      273 GETTABLEKS                       R24 R24 K63 ["MouseEnter"]
-      275 GETTABLEKS                       R25 R0 K64 ["mouseEnter"]
-      277 SETTABLE                         R25 R23 R24
-      278 GETUPVAL                         R24 2
-      279 GETTABLEKS                       R24 R24 K30 ["Event"]
-      281 GETTABLEKS                       R24 R24 K65 ["MouseLeave"]
-      283 GETTABLEKS                       R25 R0 K66 ["mouseLeave"]
-      285 SETTABLE                         R25 R23 R24
-      286 CALL                             R21 2 1
-      287 SETTABLEKS                       R21 R20 K34 ["ScrollControl"]
-      289 GETUPVAL                         R21 2
-      290 GETTABLEKS                       R21 R21 K22 ["createElement"]
-      292 LOADK                            R22 K44 ["ImageLabel"]
-      293 NEWTABLE                         R23 16 0
-      295 JUMPIFNOT                        R15 ; [+6]
-      296 GETIMPORT                        R24 K47 [UDim2.fromOffset]
-      298 MOVE                             R25 R12
-      299 LOADN                            R26 0
-      300 CALL                             R24 2 1
-      301 JUMPIF                           R24 ; [+5]
-      302 GETIMPORT                        R24 K47 [UDim2.fromOffset]
-      304 LOADN                            R25 0
-      305 MOVE                             R26 R12
-      306 CALL                             R24 2 1
-      307 SETTABLEKS                       R24 R23 K4 ["Position"]
-      309 GETIMPORT                        R24 K47 [UDim2.fromOffset]
-      311 GETUPVAL                         R25 0
-      312 GETTABLEKS                       R25 R25 K14 ["SCROLL_BAR_SIZE"]
-      314 GETUPVAL                         R26 0
-      315 GETTABLEKS                       R26 R26 K14 ["SCROLL_BAR_SIZE"]
-      317 CALL                             R24 2 1
-      318 SETTABLEKS                       R24 R23 K5 ["Size"]
-      320 GETTABLEKS                       R24 R4 K21 ["controlColor"]
-      322 SETTABLEKS                       R24 R23 K25 ["BackgroundColor3"]
-      324 GETTABLEKS                       R24 R4 K48 ["borderSize"]
-      326 SETTABLEKS                       R24 R23 K49 ["BorderSizePixel"]
-      328 GETTABLEKS                       R24 R4 K26 ["borderColor"]
-      330 SETTABLEKS                       R24 R23 K27 ["BorderColor3"]
-      332 GETTABLEKS                       R24 R4 K50 ["controlImage"]
-      334 SETTABLEKS                       R24 R23 K51 ["Image"]
-      336 JUMPIFNOT                        R15 ; [+2]
-      337 LOADN                            R24 0
-      338 JUMP                             ; [+1]
-      339 LOADN                            R24 90
-      340 SETTABLEKS                       R24 R23 K52 ["Rotation"]
-      342 GETIMPORT                        R24 K56 [Enum.ScaleType.Fit]
-      344 SETTABLEKS                       R24 R23 K54 ["ScaleType"]
-      346 GETTABLEKS                       R24 R4 K57 ["imageColor"]
-      348 SETTABLEKS                       R24 R23 K58 ["ImageColor3"]
-      350 SETTABLEKS                       R8 R23 K7 ["ZIndex"]
-      352 GETUPVAL                         R24 2
-      353 GETTABLEKS                       R24 R24 K30 ["Event"]
-      355 GETTABLEKS                       R24 R24 K31 ["InputBegan"]
-      357 NEWCLOSURE                       R25 P2
-      358 CAPTURE                          VAL R0
-      359 SETTABLE                         R25 R23 R24
-      360 CALL                             R21 2 1
-      361 SETTABLEKS                       R21 R20 K35 ["MaxZoomControl"]
-      363 GETUPVAL                         R21 2
-      364 GETTABLEKS                       R21 R21 K22 ["createElement"]
-      366 GETUPVAL                         R22 4
-      367 DUPTABLE                         R23 K68 [{"Rotation", "OnActivated"}]
-      368 JUMPIFNOT                        R15 ; [+2]
-      369 LOADN                            R24 270
-      370 JUMP                             ; [+1]
-      371 LOADN                            R24 0
-      372 SETTABLEKS                       R24 R23 K52 ["Rotation"]
-      374 NEWCLOSURE                       R24 P3
-      375 CAPTURE                          VAL R0
-      376 CAPTURE                          UPVAL U0
-      377 SETTABLEKS                       R24 R23 K67 ["OnActivated"]
-      379 CALL                             R21 2 1
-      380 SETTABLEKS                       R21 R20 K36 ["MinButton"]
-      382 GETUPVAL                         R21 2
-      383 GETTABLEKS                       R21 R21 K22 ["createElement"]
-      385 GETUPVAL                         R22 4
-      386 DUPTABLE                         R23 K70 [{"Rotation", "Position", "AnchorPoint", "OnActivated"}]
-      387 JUMPIFNOT                        R15 ; [+2]
-      388 LOADN                            R24 90
-      389 JUMP                             ; [+1]
-      390 LOADN                            R24 180
-      391 SETTABLEKS                       R24 R23 K52 ["Rotation"]
-      393 JUMPIFNOT                        R15 ; [+6]
-      394 GETIMPORT                        R24 K72 [UDim2.fromScale]
-      396 LOADN                            R25 1
-      397 LOADN                            R26 0
-      398 CALL                             R24 2 1
-      399 JUMPIF                           R24 ; [+5]
-      400 GETIMPORT                        R24 K72 [UDim2.fromScale]
-      402 LOADN                            R25 0
-      403 LOADN                            R26 1
-      404 CALL                             R24 2 1
-      405 SETTABLEKS                       R24 R23 K4 ["Position"]
-      407 JUMPIFNOT                        R15 ; [+6]
-      408 GETIMPORT                        R24 K74 [Vector2.new]
-      410 LOADN                            R25 1
-      411 LOADN                            R26 0
-      412 CALL                             R24 2 1
-      413 JUMPIF                           R24 ; [+5]
-      414 GETIMPORT                        R24 K74 [Vector2.new]
-      416 LOADN                            R25 0
-      417 LOADN                            R26 1
-      418 CALL                             R24 2 1
-      419 SETTABLEKS                       R24 R23 K69 ["AnchorPoint"]
-      421 NEWCLOSURE                       R24 P4
-      422 CAPTURE                          VAL R0
-      423 CAPTURE                          UPVAL U0
-      424 SETTABLEKS                       R24 R23 K67 ["OnActivated"]
-      426 CALL                             R21 2 1
-      427 SETTABLEKS                       R21 R20 K37 ["MaxButton"]
-      429 CALL                             R17 3 -1
-      430 RETURN                           R17 -1
+      240 SETTABLEKS                       R24 R23 K4 ["Position"]
+      242 JUMPIFNOT                        R15 ; [+8]
+      243 GETIMPORT                        R24 K47 [UDim2.new]
+      245 LOADN                            R25 0
+      246 MOVE                             R26 R14
+      247 LOADN                            R27 1
+      248 LOADN                            R28 0
+      249 CALL                             R24 4 1
+      250 JUMPIF                           R24 ; [+7]
+      251 GETIMPORT                        R24 K47 [UDim2.new]
+      253 LOADN                            R25 1
+      254 LOADN                            R26 0
+      255 LOADN                            R27 0
+      256 MOVE                             R28 R14
+      257 CALL                             R24 4 1
+      258 SETTABLEKS                       R24 R23 K5 ["Size"]
+      260 SETTABLEKS                       R16 R23 K25 ["BackgroundColor3"]
+      262 GETTABLEKS                       R24 R4 K26 ["borderColor"]
+      264 SETTABLEKS                       R24 R23 K27 ["BorderColor3"]
+      266 GETTABLEKS                       R24 R4 K48 ["borderSize"]
+      268 SETTABLEKS                       R24 R23 K49 ["BorderSizePixel"]
+      270 SETTABLEKS                       R8 R23 K7 ["ZIndex"]
+      272 GETUPVAL                         R24 2
+      273 GETTABLEKS                       R24 R24 K30 ["Event"]
+      275 GETTABLEKS                       R24 R24 K31 ["InputBegan"]
+      277 GETTABLEKS                       R25 R0 K60 ["onScrollBegan"]
+      279 SETTABLE                         R25 R23 R24
+      280 GETUPVAL                         R24 2
+      281 GETTABLEKS                       R24 R24 K30 ["Event"]
+      283 GETTABLEKS                       R24 R24 K61 ["MouseEnter"]
+      285 GETTABLEKS                       R25 R0 K62 ["mouseEnter"]
+      287 SETTABLE                         R25 R23 R24
+      288 GETUPVAL                         R24 2
+      289 GETTABLEKS                       R24 R24 K30 ["Event"]
+      291 GETTABLEKS                       R24 R24 K63 ["MouseLeave"]
+      293 GETTABLEKS                       R25 R0 K64 ["mouseLeave"]
+      295 SETTABLE                         R25 R23 R24
+      296 CALL                             R21 2 1
+      297 SETTABLEKS                       R21 R20 K34 ["ScrollControl"]
+      299 GETUPVAL                         R21 2
+      300 GETTABLEKS                       R21 R21 K22 ["createElement"]
+      302 LOADK                            R22 K44 ["ImageLabel"]
+      303 NEWTABLE                         R23 16 0
+      305 JUMPIFNOT                        R15 ; [+8]
+      306 GETIMPORT                        R24 K47 [UDim2.new]
+      308 LOADN                            R25 0
+      309 MOVE                             R26 R12
+      310 LOADN                            R27 0
+      311 LOADN                            R28 0
+      312 CALL                             R24 4 1
+      313 JUMPIF                           R24 ; [+7]
+      314 GETIMPORT                        R24 K47 [UDim2.new]
+      316 LOADN                            R25 0
+      317 LOADN                            R26 0
+      318 LOADN                            R27 0
+      319 MOVE                             R28 R12
+      320 CALL                             R24 4 1
+      321 SETTABLEKS                       R24 R23 K4 ["Position"]
+      323 GETIMPORT                        R24 K47 [UDim2.new]
+      325 LOADN                            R25 0
+      326 GETUPVAL                         R26 0
+      327 GETTABLEKS                       R26 R26 K14 ["SCROLL_BAR_SIZE"]
+      329 LOADN                            R27 0
+      330 GETUPVAL                         R28 0
+      331 GETTABLEKS                       R28 R28 K14 ["SCROLL_BAR_SIZE"]
+      333 CALL                             R24 4 1
+      334 SETTABLEKS                       R24 R23 K5 ["Size"]
+      336 GETTABLEKS                       R24 R4 K21 ["controlColor"]
+      338 SETTABLEKS                       R24 R23 K25 ["BackgroundColor3"]
+      340 GETTABLEKS                       R24 R4 K48 ["borderSize"]
+      342 SETTABLEKS                       R24 R23 K49 ["BorderSizePixel"]
+      344 GETTABLEKS                       R24 R4 K26 ["borderColor"]
+      346 SETTABLEKS                       R24 R23 K27 ["BorderColor3"]
+      348 GETTABLEKS                       R24 R4 K50 ["controlImage"]
+      350 SETTABLEKS                       R24 R23 K51 ["Image"]
+      352 JUMPIFNOT                        R15 ; [+2]
+      353 LOADN                            R24 0
+      354 JUMP                             ; [+1]
+      355 LOADN                            R24 90
+      356 SETTABLEKS                       R24 R23 K52 ["Rotation"]
+      358 GETIMPORT                        R24 K56 [Enum.ScaleType.Fit]
+      360 SETTABLEKS                       R24 R23 K54 ["ScaleType"]
+      362 GETTABLEKS                       R24 R4 K57 ["imageColor"]
+      364 SETTABLEKS                       R24 R23 K58 ["ImageColor3"]
+      366 SETTABLEKS                       R8 R23 K7 ["ZIndex"]
+      368 GETUPVAL                         R24 2
+      369 GETTABLEKS                       R24 R24 K30 ["Event"]
+      371 GETTABLEKS                       R24 R24 K31 ["InputBegan"]
+      373 NEWCLOSURE                       R25 P2
+      374 CAPTURE                          VAL R0
+      375 SETTABLE                         R25 R23 R24
+      376 CALL                             R21 2 1
+      377 SETTABLEKS                       R21 R20 K35 ["MaxZoomControl"]
+      379 GETUPVAL                         R21 2
+      380 GETTABLEKS                       R21 R21 K22 ["createElement"]
+      382 GETUPVAL                         R22 4
+      383 DUPTABLE                         R23 K66 [{"Rotation", "OnActivated"}]
+      384 JUMPIFNOT                        R15 ; [+2]
+      385 LOADN                            R24 270
+      386 JUMP                             ; [+1]
+      387 LOADN                            R24 0
+      388 SETTABLEKS                       R24 R23 K52 ["Rotation"]
+      390 NEWCLOSURE                       R24 P3
+      391 CAPTURE                          VAL R0
+      392 CAPTURE                          UPVAL U0
+      393 SETTABLEKS                       R24 R23 K65 ["OnActivated"]
+      395 CALL                             R21 2 1
+      396 SETTABLEKS                       R21 R20 K36 ["MinButton"]
+      398 GETUPVAL                         R21 2
+      399 GETTABLEKS                       R21 R21 K22 ["createElement"]
+      401 GETUPVAL                         R22 4
+      402 DUPTABLE                         R23 K68 [{"Rotation", "Position", "AnchorPoint", "OnActivated"}]
+      403 JUMPIFNOT                        R15 ; [+2]
+      404 LOADN                            R24 90
+      405 JUMP                             ; [+1]
+      406 LOADN                            R24 180
+      407 SETTABLEKS                       R24 R23 K52 ["Rotation"]
+      409 JUMPIFNOT                        R15 ; [+8]
+      410 GETIMPORT                        R24 K47 [UDim2.new]
+      412 LOADN                            R25 1
+      413 LOADN                            R26 0
+      414 LOADN                            R27 0
+      415 LOADN                            R28 0
+      416 CALL                             R24 4 1
+      417 JUMPIF                           R24 ; [+7]
+      418 GETIMPORT                        R24 K47 [UDim2.new]
+      420 LOADN                            R25 0
+      421 LOADN                            R26 0
+      422 LOADN                            R27 1
+      423 LOADN                            R28 0
+      424 CALL                             R24 4 1
+      425 SETTABLEKS                       R24 R23 K4 ["Position"]
+      427 JUMPIFNOT                        R15 ; [+6]
+      428 GETIMPORT                        R24 K70 [Vector2.new]
+      430 LOADN                            R25 1
+      431 LOADN                            R26 0
+      432 CALL                             R24 2 1
+      433 JUMPIF                           R24 ; [+5]
+      434 GETIMPORT                        R24 K70 [Vector2.new]
+      436 LOADN                            R25 0
+      437 LOADN                            R26 1
+      438 CALL                             R24 2 1
+      439 SETTABLEKS                       R24 R23 K67 ["AnchorPoint"]
+      441 NEWCLOSURE                       R24 P4
+      442 CAPTURE                          VAL R0
+      443 CAPTURE                          UPVAL U0
+      444 SETTABLEKS                       R24 R23 K65 ["OnActivated"]
+      446 CALL                             R21 2 1
+      447 SETTABLEKS                       R21 R20 K37 ["MaxButton"]
+      449 CALL                             R17 3 -1
+      450 RETURN                           R17 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -1,28 +1,32 @@
 PROTO_0:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["side"]
-        3 JUMPIFNOTEQKS                    R0 K1 ["Left"] ; [+8]
-        5 GETIMPORT                        R0 K4 [UDim2.fromScale]
+        3 JUMPIFNOTEQKS                    R0 K1 ["Left"] ; [+10]
+        5 GETIMPORT                        R0 K4 [UDim2.new]
         7 GETUPVAL                         R2 1
         8 MINUS                            R1 R2
         9 LOADN                            R2 0
-       10 CALL                             R0 2 -1
-       11 RETURN                           R0 -1
-       12 GETUPVAL                         R0 0
-       13 GETTABLEKS                       R0 R0 K0 ["side"]
-       15 JUMPIFNOTEQKS                    R0 K5 ["Right"] ; [+7]
-       17 GETIMPORT                        R0 K4 [UDim2.fromScale]
-       19 GETUPVAL                         R1 1
-       20 LOADN                            R2 0
-       21 CALL                             R0 2 -1
-       22 RETURN                           R0 -1
-       23 GETIMPORT                        R0 K7 [UDim2.new]
-       25 LOADN                            R1 0
-       26 LOADN                            R2 0
-       27 LOADN                            R3 0
-       28 LOADN                            R4 0
-       29 CALL                             R0 4 -1
-       30 RETURN                           R0 -1
+       10 LOADN                            R3 0
+       11 LOADN                            R4 0
+       12 CALL                             R0 4 -1
+       13 RETURN                           R0 -1
+       14 GETUPVAL                         R0 0
+       15 GETTABLEKS                       R0 R0 K0 ["side"]
+       17 JUMPIFNOTEQKS                    R0 K5 ["Right"] ; [+9]
+       19 GETIMPORT                        R0 K4 [UDim2.new]
+       21 GETUPVAL                         R1 1
+       22 LOADN                            R2 0
+       23 LOADN                            R3 0
+       24 LOADN                            R4 0
+       25 CALL                             R0 4 -1
+       26 RETURN                           R0 -1
+       27 GETIMPORT                        R0 K4 [UDim2.new]
+       29 LOADN                            R1 0
+       30 LOADN                            R2 0
+       31 LOADN                            R3 0
+       32 LOADN                            R4 0
+       33 CALL                             R0 4 -1
+       34 RETURN                           R0 -1
 
 PROTO_1:
         0 GETUPVAL                         R1 0
@@ -44,7 +48,7 @@ PROTO_1:
        23 SETTABLE                         R6 R4 R5
        24 DUPTABLE                         R5 K12 [{"UpLabel", "RightLabel", "LeftLabel", "DownLabel", "CenterLabel", "UpArrow"}]
        25 GETTABLEKS                       R7 R0 K13 ["upKeyName"]
-       27 JUMPIFEQKNIL                     R7 ; [+28]
+       27 JUMPIFEQKNIL                     R7 ; [+30]
        29 GETUPVAL                         R6 0
        30 GETTABLEKS                       R6 R6 K2 ["createElement"]
        32 GETUPVAL                         R7 2
@@ -54,123 +58,131 @@ PROTO_1:
        38 GETTABLEKS                       R9 R0 K1 ["side"]
        40 SETTABLEKS                       R9 R8 K1 ["side"]
        42 GETTABLEKS                       R11 R0 K15 ["Position"]
-       44 GETIMPORT                        R12 K19 [UDim2.fromScale]
+       44 GETIMPORT                        R12 K19 [UDim2.new]
        46 LOADN                            R13 0
-       47 GETUPVAL                         R15 1
-       48 MINUS                            R14 R15
-       49 CALL                             R12 2 1
-       50 ADD                              R10 R11 R12
-       51 ADD                              R9 R10 R1
-       52 SETTABLEKS                       R9 R8 K15 ["Position"]
-       54 CALL                             R6 2 1
-       55 JUMP                             ; [+1]
-       56 LOADNIL                          R6
-       57 SETTABLEKS                       R6 R5 K6 ["UpLabel"]
-       59 GETTABLEKS                       R7 R0 K20 ["rightKeyName"]
-       61 JUMPIFEQKNIL                     R7 ; [+27]
-       63 GETUPVAL                         R6 0
-       64 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       66 GETUPVAL                         R7 2
-       67 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
-       68 GETTABLEKS                       R9 R0 K20 ["rightKeyName"]
-       70 SETTABLEKS                       R9 R8 K14 ["keyName"]
-       72 GETTABLEKS                       R9 R0 K1 ["side"]
-       74 SETTABLEKS                       R9 R8 K1 ["side"]
-       76 GETTABLEKS                       R11 R0 K15 ["Position"]
-       78 GETIMPORT                        R12 K19 [UDim2.fromScale]
-       80 GETUPVAL                         R13 1
-       81 LOADN                            R14 0
-       82 CALL                             R12 2 1
-       83 ADD                              R10 R11 R12
-       84 ADD                              R9 R10 R1
-       85 SETTABLEKS                       R9 R8 K15 ["Position"]
-       87 CALL                             R6 2 1
-       88 JUMP                             ; [+1]
-       89 LOADNIL                          R6
-       90 SETTABLEKS                       R6 R5 K7 ["RightLabel"]
-       92 GETTABLEKS                       R7 R0 K21 ["leftKeyName"]
-       94 JUMPIFEQKNIL                     R7 ; [+28]
-       96 GETUPVAL                         R6 0
-       97 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       99 GETUPVAL                         R7 2
-      100 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
-      101 GETTABLEKS                       R9 R0 K21 ["leftKeyName"]
-      103 SETTABLEKS                       R9 R8 K14 ["keyName"]
-      105 GETTABLEKS                       R9 R0 K1 ["side"]
-      107 SETTABLEKS                       R9 R8 K1 ["side"]
-      109 GETTABLEKS                       R11 R0 K15 ["Position"]
-      111 GETIMPORT                        R12 K19 [UDim2.fromScale]
-      113 GETUPVAL                         R14 1
-      114 MINUS                            R13 R14
-      115 LOADN                            R14 0
-      116 CALL                             R12 2 1
-      117 ADD                              R10 R11 R12
-      118 ADD                              R9 R10 R1
-      119 SETTABLEKS                       R9 R8 K15 ["Position"]
-      121 CALL                             R6 2 1
-      122 JUMP                             ; [+1]
-      123 LOADNIL                          R6
-      124 SETTABLEKS                       R6 R5 K8 ["LeftLabel"]
-      126 GETTABLEKS                       R7 R0 K22 ["downKeyName"]
-      128 JUMPIFEQKNIL                     R7 ; [+27]
-      130 GETUPVAL                         R6 0
-      131 GETTABLEKS                       R6 R6 K2 ["createElement"]
-      133 GETUPVAL                         R7 2
-      134 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
-      135 GETTABLEKS                       R9 R0 K22 ["downKeyName"]
-      137 SETTABLEKS                       R9 R8 K14 ["keyName"]
-      139 GETTABLEKS                       R9 R0 K1 ["side"]
-      141 SETTABLEKS                       R9 R8 K1 ["side"]
-      143 GETTABLEKS                       R11 R0 K15 ["Position"]
-      145 GETIMPORT                        R12 K19 [UDim2.fromScale]
-      147 LOADN                            R13 0
-      148 GETUPVAL                         R14 1
-      149 CALL                             R12 2 1
-      150 ADD                              R10 R11 R12
-      151 ADD                              R9 R10 R1
-      152 SETTABLEKS                       R9 R8 K15 ["Position"]
-      154 CALL                             R6 2 1
-      155 JUMP                             ; [+1]
-      156 LOADNIL                          R6
-      157 SETTABLEKS                       R6 R5 K9 ["DownLabel"]
-      159 GETTABLEKS                       R7 R0 K23 ["centerKeyName"]
-      161 JUMPIFEQKNIL                     R7 ; [+29]
-      163 GETUPVAL                         R6 0
-      164 GETTABLEKS                       R6 R6 K2 ["createElement"]
-      166 GETUPVAL                         R7 2
-      167 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
-      168 GETTABLEKS                       R9 R0 K23 ["centerKeyName"]
-      170 SETTABLEKS                       R9 R8 K14 ["keyName"]
-      172 GETTABLEKS                       R9 R0 K1 ["side"]
-      174 SETTABLEKS                       R9 R8 K1 ["side"]
-      176 GETTABLEKS                       R11 R0 K15 ["Position"]
-      178 GETIMPORT                        R12 K25 [UDim2.new]
-      180 LOADN                            R13 0
-      181 LOADN                            R14 0
-      182 LOADN                            R15 0
-      183 LOADN                            R16 0
-      184 CALL                             R12 4 1
-      185 ADD                              R10 R11 R12
-      186 ADD                              R9 R10 R1
-      187 SETTABLEKS                       R9 R8 K15 ["Position"]
-      189 CALL                             R6 2 1
-      190 JUMP                             ; [+1]
-      191 LOADNIL                          R6
-      192 SETTABLEKS                       R6 R5 K10 ["CenterLabel"]
-      194 GETUPVAL                         R6 0
-      195 GETTABLEKS                       R6 R6 K2 ["createElement"]
-      197 GETUPVAL                         R7 3
-      198 DUPTABLE                         R8 K29 [{"arrowStart", "arrowDestination", "arrowBendPoint"}]
-      199 GETTABLEKS                       R9 R0 K15 ["Position"]
-      201 SETTABLEKS                       R9 R8 K26 ["arrowStart"]
-      203 GETTABLEKS                       R9 R0 K27 ["arrowDestination"]
-      205 SETTABLEKS                       R9 R8 K27 ["arrowDestination"]
-      207 GETTABLEKS                       R9 R0 K28 ["arrowBendPoint"]
-      209 SETTABLEKS                       R9 R8 K28 ["arrowBendPoint"]
-      211 CALL                             R6 2 1
-      212 SETTABLEKS                       R6 R5 K11 ["UpArrow"]
-      214 CALL                             R2 3 -1
-      215 RETURN                           R2 -1
+       47 LOADN                            R14 0
+       48 GETUPVAL                         R16 1
+       49 MINUS                            R15 R16
+       50 LOADN                            R16 0
+       51 CALL                             R12 4 1
+       52 ADD                              R10 R11 R12
+       53 ADD                              R9 R10 R1
+       54 SETTABLEKS                       R9 R8 K15 ["Position"]
+       56 CALL                             R6 2 1
+       57 JUMP                             ; [+1]
+       58 LOADNIL                          R6
+       59 SETTABLEKS                       R6 R5 K6 ["UpLabel"]
+       61 GETTABLEKS                       R7 R0 K20 ["rightKeyName"]
+       63 JUMPIFEQKNIL                     R7 ; [+29]
+       65 GETUPVAL                         R6 0
+       66 GETTABLEKS                       R6 R6 K2 ["createElement"]
+       68 GETUPVAL                         R7 2
+       69 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
+       70 GETTABLEKS                       R9 R0 K20 ["rightKeyName"]
+       72 SETTABLEKS                       R9 R8 K14 ["keyName"]
+       74 GETTABLEKS                       R9 R0 K1 ["side"]
+       76 SETTABLEKS                       R9 R8 K1 ["side"]
+       78 GETTABLEKS                       R11 R0 K15 ["Position"]
+       80 GETIMPORT                        R12 K19 [UDim2.new]
+       82 GETUPVAL                         R13 1
+       83 LOADN                            R14 0
+       84 LOADN                            R15 0
+       85 LOADN                            R16 0
+       86 CALL                             R12 4 1
+       87 ADD                              R10 R11 R12
+       88 ADD                              R9 R10 R1
+       89 SETTABLEKS                       R9 R8 K15 ["Position"]
+       91 CALL                             R6 2 1
+       92 JUMP                             ; [+1]
+       93 LOADNIL                          R6
+       94 SETTABLEKS                       R6 R5 K7 ["RightLabel"]
+       96 GETTABLEKS                       R7 R0 K21 ["leftKeyName"]
+       98 JUMPIFEQKNIL                     R7 ; [+30]
+      100 GETUPVAL                         R6 0
+      101 GETTABLEKS                       R6 R6 K2 ["createElement"]
+      103 GETUPVAL                         R7 2
+      104 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
+      105 GETTABLEKS                       R9 R0 K21 ["leftKeyName"]
+      107 SETTABLEKS                       R9 R8 K14 ["keyName"]
+      109 GETTABLEKS                       R9 R0 K1 ["side"]
+      111 SETTABLEKS                       R9 R8 K1 ["side"]
+      113 GETTABLEKS                       R11 R0 K15 ["Position"]
+      115 GETIMPORT                        R12 K19 [UDim2.new]
+      117 GETUPVAL                         R14 1
+      118 MINUS                            R13 R14
+      119 LOADN                            R14 0
+      120 LOADN                            R15 0
+      121 LOADN                            R16 0
+      122 CALL                             R12 4 1
+      123 ADD                              R10 R11 R12
+      124 ADD                              R9 R10 R1
+      125 SETTABLEKS                       R9 R8 K15 ["Position"]
+      127 CALL                             R6 2 1
+      128 JUMP                             ; [+1]
+      129 LOADNIL                          R6
+      130 SETTABLEKS                       R6 R5 K8 ["LeftLabel"]
+      132 GETTABLEKS                       R7 R0 K22 ["downKeyName"]
+      134 JUMPIFEQKNIL                     R7 ; [+29]
+      136 GETUPVAL                         R6 0
+      137 GETTABLEKS                       R6 R6 K2 ["createElement"]
+      139 GETUPVAL                         R7 2
+      140 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
+      141 GETTABLEKS                       R9 R0 K22 ["downKeyName"]
+      143 SETTABLEKS                       R9 R8 K14 ["keyName"]
+      145 GETTABLEKS                       R9 R0 K1 ["side"]
+      147 SETTABLEKS                       R9 R8 K1 ["side"]
+      149 GETTABLEKS                       R11 R0 K15 ["Position"]
+      151 GETIMPORT                        R12 K19 [UDim2.new]
+      153 LOADN                            R13 0
+      154 LOADN                            R14 0
+      155 GETUPVAL                         R15 1
+      156 LOADN                            R16 0
+      157 CALL                             R12 4 1
+      158 ADD                              R10 R11 R12
+      159 ADD                              R9 R10 R1
+      160 SETTABLEKS                       R9 R8 K15 ["Position"]
+      162 CALL                             R6 2 1
+      163 JUMP                             ; [+1]
+      164 LOADNIL                          R6
+      165 SETTABLEKS                       R6 R5 K9 ["DownLabel"]
+      167 GETTABLEKS                       R7 R0 K23 ["centerKeyName"]
+      169 JUMPIFEQKNIL                     R7 ; [+29]
+      171 GETUPVAL                         R6 0
+      172 GETTABLEKS                       R6 R6 K2 ["createElement"]
+      174 GETUPVAL                         R7 2
+      175 DUPTABLE                         R8 K16 [{"keyName", "side", "Position"}]
+      176 GETTABLEKS                       R9 R0 K23 ["centerKeyName"]
+      178 SETTABLEKS                       R9 R8 K14 ["keyName"]
+      180 GETTABLEKS                       R9 R0 K1 ["side"]
+      182 SETTABLEKS                       R9 R8 K1 ["side"]
+      184 GETTABLEKS                       R11 R0 K15 ["Position"]
+      186 GETIMPORT                        R12 K19 [UDim2.new]
+      188 LOADN                            R13 0
+      189 LOADN                            R14 0
+      190 LOADN                            R15 0
+      191 LOADN                            R16 0
+      192 CALL                             R12 4 1
+      193 ADD                              R10 R11 R12
+      194 ADD                              R9 R10 R1
+      195 SETTABLEKS                       R9 R8 K15 ["Position"]
+      197 CALL                             R6 2 1
+      198 JUMP                             ; [+1]
+      199 LOADNIL                          R6
+      200 SETTABLEKS                       R6 R5 K10 ["CenterLabel"]
+      202 GETUPVAL                         R6 0
+      203 GETTABLEKS                       R6 R6 K2 ["createElement"]
+      205 GETUPVAL                         R7 3
+      206 DUPTABLE                         R8 K27 [{"arrowStart", "arrowDestination", "arrowBendPoint"}]
+      207 GETTABLEKS                       R9 R0 K15 ["Position"]
+      209 SETTABLEKS                       R9 R8 K24 ["arrowStart"]
+      211 GETTABLEKS                       R9 R0 K25 ["arrowDestination"]
+      213 SETTABLEKS                       R9 R8 K25 ["arrowDestination"]
+      215 GETTABLEKS                       R9 R0 K26 ["arrowBendPoint"]
+      217 SETTABLEKS                       R9 R8 K26 ["arrowBendPoint"]
+      219 CALL                             R6 2 1
+      220 SETTABLEKS                       R6 R5 K11 ["UpArrow"]
+      222 CALL                             R2 3 -1
+      223 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

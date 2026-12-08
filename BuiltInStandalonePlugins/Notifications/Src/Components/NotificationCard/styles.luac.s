@@ -135,91 +135,95 @@ MAIN:
       195 MOVE                             R28 R7
       196 LOADK                            R29 K55 [".Component-InnerNotificationCard"]
       197 DUPTABLE                         R30 K62 [{["BackgroundColor3"] = "$BackgroundPaper", ["BorderSizePixel"] = 0, ["Size"], ["AutomaticSize"]}]
-      198 GETIMPORT                        R31 K65 [UDim2.fromOffset]
-      200 MOVE                             R32 R26
-      201 LOADN                            R33 0
-      202 CALL                             R31 2 1
-      203 SETTABLEKS                       R31 R30 K60 ["Size"]
-      205 GETIMPORT                        R31 K68 [Enum.AutomaticSize.Y]
-      207 SETTABLEKS                       R31 R30 K61 ["AutomaticSize"]
-      209 NEWTABLE                         R31 0 1
-      211 MOVE                             R32 R7
-      212 LOADK                            R33 K69 ["> #InnerCard"]
-      213 DUPTABLE                         R34 K72 [{["Size"], ["TextTransparency"] = 1}]
-      214 GETIMPORT                        R35 K74 [UDim2.fromScale]
-      216 LOADN                            R36 1
-      217 LOADN                            R37 1
-      218 CALL                             R35 2 1
-      219 SETTABLEKS                       R35 R34 K60 ["Size"]
-      221 NEWTABLE                         R35 0 7
-      223 MOVE                             R36 R7
-      224 LOADK                            R37 K75 ["::UIPadding"]
-      225 DUPTABLE                         R38 K81 [{["PaddingLeft"] = "$Margin", ["PaddingRight"] = "$Margin", ["PaddingTop"] = "$Margin", ["PaddingBottom"] = "$Margin"}]
-      226 CALL                             R36 2 1
-      227 MOVE                             R37 R7
-      228 LOADK                            R38 K82 ["::UIListLayout"]
-      229 DUPTABLE                         R39 K86 [{["FillDirection"], ["SortOrder"], ["Padding"] = "$Margin"}]
-      230 GETIMPORT                        R40 K88 [Enum.FillDirection.Horizontal]
-      232 SETTABLEKS                       R40 R39 K83 ["FillDirection"]
-      234 GETIMPORT                        R40 K90 [Enum.SortOrder.LayoutOrder]
-      236 SETTABLEKS                       R40 R39 K84 ["SortOrder"]
-      238 CALL                             R37 2 1
-      239 MOVE                             R38 R7
-      240 LOADK                            R39 K91 ["::UICorner"]
-      241 DUPTABLE                         R40 K94 [{["CornerRadius"] = "$CardBorderRadius"}]
-      242 CALL                             R38 2 1
-      243 MOVE                             R39 R7
-      244 LOADK                            R40 K95 ["> .Component-NotificationCard-User"]
-      245 NEWTABLE                         R41 0 0
-      247 NEWTABLE                         R42 0 1
-      249 MOVE                             R43 R7
-      250 LOADK                            R44 K91 ["::UICorner"]
-      251 DUPTABLE                         R45 K96 [{"CornerRadius"}]
-      252 GETIMPORT                        R46 K99 [UDim.new]
-      254 LOADN                            R47 1
-      255 LOADN                            R48 0
-      256 CALL                             R46 2 1
-      257 SETTABLEKS                       R46 R45 K92 ["CornerRadius"]
-      259 CALL                             R43 2 -1
-      260 SETLIST                          R42 R43 -1 [1]
-      262 CALL                             R39 3 1
-      263 MOVE                             R40 R7
-      264 LOADK                            R41 K100 ["> #Icon"]
-      265 DUPTABLE                         R42 K103 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["Size"] = "$CardIconSize"}]
-      266 CALL                             R40 2 1
-      267 MOVE                             R41 R7
-      268 LOADK                            R42 K104 ["> #Content"]
-      269 DUPTABLE                         R43 K105 [{["BackgroundTransparency"] = 1, ["Size"]}]
-      270 GETIMPORT                        R44 K65 [UDim2.fromOffset]
-      272 MOVE                             R45 R27
-      273 LOADN                            R46 0
-      274 CALL                             R44 2 1
-      275 SETTABLEKS                       R44 R43 K60 ["Size"]
-      277 NEWTABLE                         R44 0 1
-      279 MOVE                             R45 R7
-      280 LOADK                            R46 K75 ["::UIPadding"]
-      281 DUPTABLE                         R47 K106 [{"PaddingLeft"}]
-      282 GETIMPORT                        R48 K99 [UDim.new]
-      284 LOADN                            R49 0
-      285 SUB                              R50 R16 R12
-      286 CALL                             R48 2 1
-      287 SETTABLEKS                       R48 R47 K76 ["PaddingLeft"]
-      289 CALL                             R45 2 -1
-      290 SETLIST                          R44 R45 -1 [1]
-      292 CALL                             R41 3 1
-      293 MOVE                             R42 R7
-      294 LOADK                            R43 K107 ["> #Status"]
-      295 DUPTABLE                         R44 K108 [{["Size"], ["BackgroundTransparency"] = 1}]
-      296 GETIMPORT                        R45 K109 [UDim2.new]
-      298 LOADN                            R46 0
-      299 MOVE                             R47 R25
-      300 LOADN                            R48 1
-      301 LOADN                            R49 0
-      302 CALL                             R45 4 1
-      303 SETTABLEKS                       R45 R44 K60 ["Size"]
-      305 CALL                             R42 2 -1
-      306 SETLIST                          R35 R36 -1 [1]
-      308 CALL                             R32 3 -1
-      309 SETLIST                          R31 R32 -1 [1]
-      311 CALL                             R28 3 -1
-      312 RETURN                           R28 -1
+      198 GETIMPORT                        R31 K65 [UDim2.new]
+      200 LOADN                            R32 0
+      201 MOVE                             R33 R26
+      202 LOADN                            R34 0
+      203 LOADN                            R35 0
+      204 CALL                             R31 4 1
+      205 SETTABLEKS                       R31 R30 K60 ["Size"]
+      207 GETIMPORT                        R31 K68 [Enum.AutomaticSize.Y]
+      209 SETTABLEKS                       R31 R30 K61 ["AutomaticSize"]
+      211 NEWTABLE                         R31 0 1
+      213 MOVE                             R32 R7
+      214 LOADK                            R33 K69 ["> #InnerCard"]
+      215 DUPTABLE                         R34 K72 [{["Size"], ["TextTransparency"] = 1}]
+      216 GETIMPORT                        R35 K74 [UDim2.fromScale]
+      218 LOADN                            R36 1
+      219 LOADN                            R37 1
+      220 CALL                             R35 2 1
+      221 SETTABLEKS                       R35 R34 K60 ["Size"]
+      223 NEWTABLE                         R35 0 7
+      225 MOVE                             R36 R7
+      226 LOADK                            R37 K75 ["::UIPadding"]
+      227 DUPTABLE                         R38 K81 [{["PaddingLeft"] = "$Margin", ["PaddingRight"] = "$Margin", ["PaddingTop"] = "$Margin", ["PaddingBottom"] = "$Margin"}]
+      228 CALL                             R36 2 1
+      229 MOVE                             R37 R7
+      230 LOADK                            R38 K82 ["::UIListLayout"]
+      231 DUPTABLE                         R39 K86 [{["FillDirection"], ["SortOrder"], ["Padding"] = "$Margin"}]
+      232 GETIMPORT                        R40 K88 [Enum.FillDirection.Horizontal]
+      234 SETTABLEKS                       R40 R39 K83 ["FillDirection"]
+      236 GETIMPORT                        R40 K90 [Enum.SortOrder.LayoutOrder]
+      238 SETTABLEKS                       R40 R39 K84 ["SortOrder"]
+      240 CALL                             R37 2 1
+      241 MOVE                             R38 R7
+      242 LOADK                            R39 K91 ["::UICorner"]
+      243 DUPTABLE                         R40 K94 [{["CornerRadius"] = "$CardBorderRadius"}]
+      244 CALL                             R38 2 1
+      245 MOVE                             R39 R7
+      246 LOADK                            R40 K95 ["> .Component-NotificationCard-User"]
+      247 NEWTABLE                         R41 0 0
+      249 NEWTABLE                         R42 0 1
+      251 MOVE                             R43 R7
+      252 LOADK                            R44 K91 ["::UICorner"]
+      253 DUPTABLE                         R45 K96 [{"CornerRadius"}]
+      254 GETIMPORT                        R46 K98 [UDim.new]
+      256 LOADN                            R47 1
+      257 LOADN                            R48 0
+      258 CALL                             R46 2 1
+      259 SETTABLEKS                       R46 R45 K92 ["CornerRadius"]
+      261 CALL                             R43 2 -1
+      262 SETLIST                          R42 R43 -1 [1]
+      264 CALL                             R39 3 1
+      265 MOVE                             R40 R7
+      266 LOADK                            R41 K99 ["> #Icon"]
+      267 DUPTABLE                         R42 K102 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["Size"] = "$CardIconSize"}]
+      268 CALL                             R40 2 1
+      269 MOVE                             R41 R7
+      270 LOADK                            R42 K103 ["> #Content"]
+      271 DUPTABLE                         R43 K104 [{["BackgroundTransparency"] = 1, ["Size"]}]
+      272 GETIMPORT                        R44 K65 [UDim2.new]
+      274 LOADN                            R45 0
+      275 MOVE                             R46 R27
+      276 LOADN                            R47 0
+      277 LOADN                            R48 0
+      278 CALL                             R44 4 1
+      279 SETTABLEKS                       R44 R43 K60 ["Size"]
+      281 NEWTABLE                         R44 0 1
+      283 MOVE                             R45 R7
+      284 LOADK                            R46 K75 ["::UIPadding"]
+      285 DUPTABLE                         R47 K105 [{"PaddingLeft"}]
+      286 GETIMPORT                        R48 K98 [UDim.new]
+      288 LOADN                            R49 0
+      289 SUB                              R50 R16 R12
+      290 CALL                             R48 2 1
+      291 SETTABLEKS                       R48 R47 K76 ["PaddingLeft"]
+      293 CALL                             R45 2 -1
+      294 SETLIST                          R44 R45 -1 [1]
+      296 CALL                             R41 3 1
+      297 MOVE                             R42 R7
+      298 LOADK                            R43 K106 ["> #Status"]
+      299 DUPTABLE                         R44 K107 [{["Size"], ["BackgroundTransparency"] = 1}]
+      300 GETIMPORT                        R45 K65 [UDim2.new]
+      302 LOADN                            R46 0
+      303 MOVE                             R47 R25
+      304 LOADN                            R48 1
+      305 LOADN                            R49 0
+      306 CALL                             R45 4 1
+      307 SETTABLEKS                       R45 R44 K60 ["Size"]
+      309 CALL                             R42 2 -1
+      310 SETLIST                          R35 R36 -1 [1]
+      312 CALL                             R32 3 -1
+      313 SETLIST                          R31 R32 -1 [1]
+      315 CALL                             R28 3 -1
+      316 RETURN                           R28 -1

@@ -307,7 +307,7 @@ PROTO_9:
       103 CALL                             R14 2 1
       104 SETTABLEKS                       R14 R13 K36 ["Gradient"]
       106 GETUPVAL                         R15 0
-      107 JUMPIFNOT                        R15 ; [+57]
+      107 JUMPIFNOT                        R15 ; [+59]
       108 GETUPVAL                         R14 1
       109 GETTABLEKS                       R14 R14 K23 ["createElement"]
       111 LOADK                            R15 K24 ["Frame"]
@@ -332,150 +332,152 @@ PROTO_9:
       137 GETUPVAL                         R19 3
       138 DUPTABLE                         R20 K70 [{["Text"], ["TextSize"] = 20, ["Size"], ["Enabled"] = True, ["Mouse"], ["OnClick"]}]
       139 SETTABLEKS                       R7 R20 K63 ["Text"]
-      141 GETIMPORT                        R21 K72 [UDim2.fromOffset]
-      143 GETTABLEKS                       R22 R9 K73 ["X"]
-      145 GETTABLEKS                       R23 R9 K74 ["Y"]
-      147 CALL                             R21 2 1
-      148 SETTABLEKS                       R21 R20 K28 ["Size"]
-      150 GETTABLEKS                       R21 R1 K68 ["Mouse"]
-      152 SETTABLEKS                       R21 R20 K68 ["Mouse"]
-      154 NEWCLOSURE                       R21 P1
-      155 CAPTURE                          UPVAL U4
-      156 CAPTURE                          UPVAL U5
-      157 CAPTURE                          REF R8
-      158 SETTABLEKS                       R21 R20 K69 ["OnClick"]
-      160 CALL                             R18 2 1
-      161 SETTABLEKS                       R18 R17 K61 ["Hyperlink"]
-      163 CALL                             R14 3 1
-      164 JUMP                             ; [+1]
-      165 LOADNIL                          R14
-      166 SETTABLEKS                       R14 R13 K37 ["CreatorDocsLink"]
-      168 GETUPVAL                         R14 1
-      169 GETTABLEKS                       R14 R14 K23 ["createElement"]
-      171 GETUPVAL                         R15 6
-      172 DUPTABLE                         R16 K78 [{["ZIndex"] = 2, ["Buttons"], ["HorizontalAlignment"], ["ButtonClicked"]}]
-      173 NEWTABLE                         R17 0 2
-      175 DUPTABLE                         R18 K83 [{["Name"], ["Active"], ["Value"] = False}]
-      176 LOADK                            R21 K7 ["General"]
-      177 LOADK                            R22 K84 ["ButtonCancel"]
-      178 NAMECALL                         R19 R3 K9 ["getText"]
-      180 CALL                             R19 3 1
-      181 SETTABLEKS                       R19 R18 K79 ["Name"]
-      183 SETTABLEKS                       R5 R18 K80 ["Active"]
-      185 DUPTABLE                         R19 K86 [{["Name"], ["Default"] = True, ["Active"], ["Value"] = True}]
-      186 LOADK                            R22 K7 ["General"]
-      187 LOADK                            R23 K87 ["ButtonSave"]
-      188 NAMECALL                         R20 R3 K9 ["getText"]
-      190 CALL                             R20 3 1
-      191 SETTABLEKS                       R20 R19 K79 ["Name"]
-      193 SETTABLEKS                       R4 R19 K80 ["Active"]
-      195 SETLIST                          R17 R18 2 [1]
-      197 SETTABLEKS                       R17 R16 K75 ["Buttons"]
-      199 GETIMPORT                        R17 K89 [Enum.HorizontalAlignment.Right]
-      201 SETTABLEKS                       R17 R16 K76 ["HorizontalAlignment"]
-      203 NEWCLOSURE                       R17 P2
-      204 CAPTURE                          UPVAL U7
-      205 CAPTURE                          VAL R0
-      206 CAPTURE                          UPVAL U8
-      207 CAPTURE                          UPVAL U9
-      208 CAPTURE                          UPVAL U10
-      209 CAPTURE                          UPVAL U11
-      210 CAPTURE                          UPVAL U12
-      211 CAPTURE                          UPVAL U13
-      212 CAPTURE                          UPVAL U14
-      213 SETTABLEKS                       R17 R16 K77 ["ButtonClicked"]
-      215 DUPTABLE                         R17 K91 [{"EmailDialog"}]
-      216 GETUPVAL                         R18 1
-      217 GETTABLEKS                       R18 R18 K23 ["createElement"]
-      219 GETUPVAL                         R19 15
-      220 DUPTABLE                         R20 K99 [{"Enabled", "Size", "Title", "Header", "Buttons", "Body", "Description", "TextInput", "OnClose", "OnButtonPressed"}]
-      221 GETTABLEKS                       R21 R0 K100 ["state"]
-      223 GETTABLEKS                       R21 R21 K101 ["showEmailDialog"]
-      225 SETTABLEKS                       R21 R20 K66 ["Enabled"]
-      227 GETIMPORT                        R21 K19 [Vector2.new]
-      229 GETTABLEKS                       R22 R2 K102 ["emailDialog"]
-      231 GETTABLEKS                       R22 R22 K28 ["Size"]
-      233 GETTABLEKS                       R22 R22 K73 ["X"]
-      235 GETTABLEKS                       R23 R2 K102 ["emailDialog"]
-      237 GETTABLEKS                       R23 R23 K28 ["Size"]
-      239 GETTABLEKS                       R23 R23 K74 ["Y"]
-      241 CALL                             R21 2 1
-      242 SETTABLEKS                       R21 R20 K28 ["Size"]
-      244 GETUPVAL                         R23 10
-      245 LOADK                            R24 K103 ["EmailDialogHeader"]
-      246 NAMECALL                         R21 R3 K9 ["getText"]
-      248 CALL                             R21 3 1
-      249 SETTABLEKS                       R21 R20 K92 ["Title"]
-      251 GETUPVAL                         R23 10
-      252 LOADK                            R24 K103 ["EmailDialogHeader"]
-      253 NAMECALL                         R21 R3 K9 ["getText"]
-      255 CALL                             R21 3 1
-      256 SETTABLEKS                       R21 R20 K93 ["Header"]
-      258 NEWTABLE                         R21 0 2
-      260 DUPTABLE                         R22 K106 [{["Key"] = "Submit", ["Text"]}]
-      261 LOADK                            R25 K7 ["General"]
-      262 LOADK                            R26 K107 ["ButtonSubmit"]
-      263 NAMECALL                         R23 R3 K9 ["getText"]
-      265 CALL                             R23 3 1
-      266 SETTABLEKS                       R23 R22 K63 ["Text"]
-      268 DUPTABLE                         R23 K109 [{["Key"] = "Cancel", ["Text"]}]
-      269 LOADK                            R26 K7 ["General"]
-      270 LOADK                            R27 K84 ["ButtonCancel"]
-      271 NAMECALL                         R24 R3 K9 ["getText"]
-      273 CALL                             R24 3 1
-      274 SETTABLEKS                       R24 R23 K63 ["Text"]
-      276 SETLIST                          R21 R22 2 [1]
-      278 SETTABLEKS                       R21 R20 K75 ["Buttons"]
-      280 GETUPVAL                         R23 10
-      281 LOADK                            R24 K110 ["EmailDialogBody"]
-      282 NAMECALL                         R21 R3 K9 ["getText"]
-      284 CALL                             R21 3 1
-      285 SETTABLEKS                       R21 R20 K94 ["Body"]
-      287 GETUPVAL                         R23 10
-      288 LOADK                            R24 K111 ["EmailDialogDescription"]
-      289 NAMECALL                         R21 R3 K9 ["getText"]
-      291 CALL                             R21 3 1
-      292 SETTABLEKS                       R21 R20 K95 ["Description"]
-      294 NEWTABLE                         R21 0 2
-      296 DUPTABLE                         R22 K113 [{"PlaceholderText"}]
-      297 GETUPVAL                         R25 10
-      298 LOADK                            R26 K114 ["EmailAddress"]
-      299 NAMECALL                         R23 R3 K9 ["getText"]
-      301 CALL                             R23 3 1
-      302 SETTABLEKS                       R23 R22 K112 ["PlaceholderText"]
-      304 DUPTABLE                         R23 K116 [{"PlaceholderText", "BottomText"}]
-      305 GETUPVAL                         R26 10
-      306 LOADK                            R27 K117 ["ConfirmEmailAddress"]
-      307 NAMECALL                         R24 R3 K9 ["getText"]
-      309 CALL                             R24 3 1
-      310 SETTABLEKS                       R24 R23 K112 ["PlaceholderText"]
-      312 GETTABLEKS                       R24 R0 K100 ["state"]
-      314 GETTABLEKS                       R24 R24 K118 ["bottomText"]
-      316 SETTABLEKS                       R24 R23 K115 ["BottomText"]
-      318 SETLIST                          R21 R22 2 [1]
-      320 SETTABLEKS                       R21 R20 K96 ["TextInput"]
-      322 NEWCLOSURE                       R21 P3
-      323 CAPTURE                          VAL R0
-      324 SETTABLEKS                       R21 R20 K97 ["OnClose"]
-      326 NEWCLOSURE                       R21 P4
-      327 CAPTURE                          UPVAL U10
-      328 CAPTURE                          UPVAL U8
-      329 CAPTURE                          UPVAL U9
-      330 CAPTURE                          UPVAL U11
-      331 CAPTURE                          UPVAL U12
-      332 CAPTURE                          UPVAL U13
-      333 CAPTURE                          UPVAL U14
-      334 CAPTURE                          VAL R6
-      335 CAPTURE                          VAL R0
-      336 CAPTURE                          VAL R3
-      337 SETTABLEKS                       R21 R20 K98 ["OnButtonPressed"]
-      339 CALL                             R18 2 1
-      340 SETTABLEKS                       R18 R17 K90 ["EmailDialog"]
-      342 CALL                             R14 3 1
-      343 SETTABLEKS                       R14 R13 K38 ["SaveSettings"]
-      345 CALL                             R10 3 -1
-      346 CLOSEUPVALS                      R8
-      347 RETURN                           R10 -1
+      141 GETIMPORT                        R21 K50 [UDim2.new]
+      143 LOADN                            R22 0
+      144 GETTABLEKS                       R23 R9 K71 ["X"]
+      146 LOADN                            R24 0
+      147 GETTABLEKS                       R25 R9 K72 ["Y"]
+      149 CALL                             R21 4 1
+      150 SETTABLEKS                       R21 R20 K28 ["Size"]
+      152 GETTABLEKS                       R21 R1 K68 ["Mouse"]
+      154 SETTABLEKS                       R21 R20 K68 ["Mouse"]
+      156 NEWCLOSURE                       R21 P1
+      157 CAPTURE                          UPVAL U4
+      158 CAPTURE                          UPVAL U5
+      159 CAPTURE                          REF R8
+      160 SETTABLEKS                       R21 R20 K69 ["OnClick"]
+      162 CALL                             R18 2 1
+      163 SETTABLEKS                       R18 R17 K61 ["Hyperlink"]
+      165 CALL                             R14 3 1
+      166 JUMP                             ; [+1]
+      167 LOADNIL                          R14
+      168 SETTABLEKS                       R14 R13 K37 ["CreatorDocsLink"]
+      170 GETUPVAL                         R14 1
+      171 GETTABLEKS                       R14 R14 K23 ["createElement"]
+      173 GETUPVAL                         R15 6
+      174 DUPTABLE                         R16 K76 [{["ZIndex"] = 2, ["Buttons"], ["HorizontalAlignment"], ["ButtonClicked"]}]
+      175 NEWTABLE                         R17 0 2
+      177 DUPTABLE                         R18 K81 [{["Name"], ["Active"], ["Value"] = False}]
+      178 LOADK                            R21 K7 ["General"]
+      179 LOADK                            R22 K82 ["ButtonCancel"]
+      180 NAMECALL                         R19 R3 K9 ["getText"]
+      182 CALL                             R19 3 1
+      183 SETTABLEKS                       R19 R18 K77 ["Name"]
+      185 SETTABLEKS                       R5 R18 K78 ["Active"]
+      187 DUPTABLE                         R19 K84 [{["Name"], ["Default"] = True, ["Active"], ["Value"] = True}]
+      188 LOADK                            R22 K7 ["General"]
+      189 LOADK                            R23 K85 ["ButtonSave"]
+      190 NAMECALL                         R20 R3 K9 ["getText"]
+      192 CALL                             R20 3 1
+      193 SETTABLEKS                       R20 R19 K77 ["Name"]
+      195 SETTABLEKS                       R4 R19 K78 ["Active"]
+      197 SETLIST                          R17 R18 2 [1]
+      199 SETTABLEKS                       R17 R16 K73 ["Buttons"]
+      201 GETIMPORT                        R17 K87 [Enum.HorizontalAlignment.Right]
+      203 SETTABLEKS                       R17 R16 K74 ["HorizontalAlignment"]
+      205 NEWCLOSURE                       R17 P2
+      206 CAPTURE                          UPVAL U7
+      207 CAPTURE                          VAL R0
+      208 CAPTURE                          UPVAL U8
+      209 CAPTURE                          UPVAL U9
+      210 CAPTURE                          UPVAL U10
+      211 CAPTURE                          UPVAL U11
+      212 CAPTURE                          UPVAL U12
+      213 CAPTURE                          UPVAL U13
+      214 CAPTURE                          UPVAL U14
+      215 SETTABLEKS                       R17 R16 K75 ["ButtonClicked"]
+      217 DUPTABLE                         R17 K89 [{"EmailDialog"}]
+      218 GETUPVAL                         R18 1
+      219 GETTABLEKS                       R18 R18 K23 ["createElement"]
+      221 GETUPVAL                         R19 15
+      222 DUPTABLE                         R20 K97 [{"Enabled", "Size", "Title", "Header", "Buttons", "Body", "Description", "TextInput", "OnClose", "OnButtonPressed"}]
+      223 GETTABLEKS                       R21 R0 K98 ["state"]
+      225 GETTABLEKS                       R21 R21 K99 ["showEmailDialog"]
+      227 SETTABLEKS                       R21 R20 K66 ["Enabled"]
+      229 GETIMPORT                        R21 K19 [Vector2.new]
+      231 GETTABLEKS                       R22 R2 K100 ["emailDialog"]
+      233 GETTABLEKS                       R22 R22 K28 ["Size"]
+      235 GETTABLEKS                       R22 R22 K71 ["X"]
+      237 GETTABLEKS                       R23 R2 K100 ["emailDialog"]
+      239 GETTABLEKS                       R23 R23 K28 ["Size"]
+      241 GETTABLEKS                       R23 R23 K72 ["Y"]
+      243 CALL                             R21 2 1
+      244 SETTABLEKS                       R21 R20 K28 ["Size"]
+      246 GETUPVAL                         R23 10
+      247 LOADK                            R24 K101 ["EmailDialogHeader"]
+      248 NAMECALL                         R21 R3 K9 ["getText"]
+      250 CALL                             R21 3 1
+      251 SETTABLEKS                       R21 R20 K90 ["Title"]
+      253 GETUPVAL                         R23 10
+      254 LOADK                            R24 K101 ["EmailDialogHeader"]
+      255 NAMECALL                         R21 R3 K9 ["getText"]
+      257 CALL                             R21 3 1
+      258 SETTABLEKS                       R21 R20 K91 ["Header"]
+      260 NEWTABLE                         R21 0 2
+      262 DUPTABLE                         R22 K104 [{["Key"] = "Submit", ["Text"]}]
+      263 LOADK                            R25 K7 ["General"]
+      264 LOADK                            R26 K105 ["ButtonSubmit"]
+      265 NAMECALL                         R23 R3 K9 ["getText"]
+      267 CALL                             R23 3 1
+      268 SETTABLEKS                       R23 R22 K63 ["Text"]
+      270 DUPTABLE                         R23 K107 [{["Key"] = "Cancel", ["Text"]}]
+      271 LOADK                            R26 K7 ["General"]
+      272 LOADK                            R27 K82 ["ButtonCancel"]
+      273 NAMECALL                         R24 R3 K9 ["getText"]
+      275 CALL                             R24 3 1
+      276 SETTABLEKS                       R24 R23 K63 ["Text"]
+      278 SETLIST                          R21 R22 2 [1]
+      280 SETTABLEKS                       R21 R20 K73 ["Buttons"]
+      282 GETUPVAL                         R23 10
+      283 LOADK                            R24 K108 ["EmailDialogBody"]
+      284 NAMECALL                         R21 R3 K9 ["getText"]
+      286 CALL                             R21 3 1
+      287 SETTABLEKS                       R21 R20 K92 ["Body"]
+      289 GETUPVAL                         R23 10
+      290 LOADK                            R24 K109 ["EmailDialogDescription"]
+      291 NAMECALL                         R21 R3 K9 ["getText"]
+      293 CALL                             R21 3 1
+      294 SETTABLEKS                       R21 R20 K93 ["Description"]
+      296 NEWTABLE                         R21 0 2
+      298 DUPTABLE                         R22 K111 [{"PlaceholderText"}]
+      299 GETUPVAL                         R25 10
+      300 LOADK                            R26 K112 ["EmailAddress"]
+      301 NAMECALL                         R23 R3 K9 ["getText"]
+      303 CALL                             R23 3 1
+      304 SETTABLEKS                       R23 R22 K110 ["PlaceholderText"]
+      306 DUPTABLE                         R23 K114 [{"PlaceholderText", "BottomText"}]
+      307 GETUPVAL                         R26 10
+      308 LOADK                            R27 K115 ["ConfirmEmailAddress"]
+      309 NAMECALL                         R24 R3 K9 ["getText"]
+      311 CALL                             R24 3 1
+      312 SETTABLEKS                       R24 R23 K110 ["PlaceholderText"]
+      314 GETTABLEKS                       R24 R0 K98 ["state"]
+      316 GETTABLEKS                       R24 R24 K116 ["bottomText"]
+      318 SETTABLEKS                       R24 R23 K113 ["BottomText"]
+      320 SETLIST                          R21 R22 2 [1]
+      322 SETTABLEKS                       R21 R20 K94 ["TextInput"]
+      324 NEWCLOSURE                       R21 P3
+      325 CAPTURE                          VAL R0
+      326 SETTABLEKS                       R21 R20 K95 ["OnClose"]
+      328 NEWCLOSURE                       R21 P4
+      329 CAPTURE                          UPVAL U10
+      330 CAPTURE                          UPVAL U8
+      331 CAPTURE                          UPVAL U9
+      332 CAPTURE                          UPVAL U11
+      333 CAPTURE                          UPVAL U12
+      334 CAPTURE                          UPVAL U13
+      335 CAPTURE                          UPVAL U14
+      336 CAPTURE                          VAL R6
+      337 CAPTURE                          VAL R0
+      338 CAPTURE                          VAL R3
+      339 SETTABLEKS                       R21 R20 K96 ["OnButtonPressed"]
+      341 CALL                             R18 2 1
+      342 SETTABLEKS                       R18 R17 K88 ["EmailDialog"]
+      344 CALL                             R14 3 1
+      345 SETTABLEKS                       R14 R13 K38 ["SaveSettings"]
+      347 CALL                             R10 3 -1
+      348 CLOSEUPVALS                      R8
+      349 RETURN                           R10 -1
 
 PROTO_10:
         0 JUMPIF                           R0 ; [+1]

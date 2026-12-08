@@ -112,68 +112,6 @@ PROTO_10:
         0 GETUPVAL                         R0 0
         1 RETURN                           R0 1
 
-PROTO_11:
-        0 GETUPVAL                         R0 0
-        1 ADDK                             R0 R0 K0 [1]
-        2 SETUPVAL                         R0 0
-        3 GETUPVAL                         R0 0
-        4 RETURN                           R0 1
-
-PROTO_12:
-        0 SETUPVAL                         R1 0
-        1 SETUPVAL                         R0 1
-        2 NEWTABLE                         R2 0 0
-        4 NEWTABLE                         R3 0 0
-        6 GETUPVAL                         R4 2
-        7 LOADNIL                          R5
-        8 LOADNIL                          R6
-        9 FORGPREP                         R4
-       10 GETTABLEKS                       R9 R8 K0 ["requestId"]
-       12 JUMPIFNOTLE                      R9 R0 ; [+10]
-       14 GETTABLEKS                       R11 R8 K1 ["thread"]
-       16 FASTCALL2                        TABLE_INSERT R2 R11 ; [+4]
-       18 MOVE                             R10 R2
-       19 GETIMPORT                        R9 K4 [table.insert]
-       21 CALL                             R9 2 0
-       22 JUMP                             ; [+7]
-       23 FASTCALL2                        TABLE_INSERT R3 R8 ; [+5]
-       25 MOVE                             R10 R3
-       26 MOVE                             R11 R8
-       27 GETIMPORT                        R9 K4 [table.insert]
-       29 CALL                             R9 2 0
-       30 FORGLOOP                         R4 2 ; [-21]
-       32 SETUPVAL                         R3 2
-       33 MOVE                             R4 R2
-       34 LOADNIL                          R5
-       35 LOADNIL                          R6
-       36 FORGPREP                         R4
-       37 GETIMPORT                        R9 K7 [task.spawn]
-       39 MOVE                             R10 R8
-       40 CALL                             R9 1 0
-       41 FORGLOOP                         R4 2 ; [-5]
-       43 RETURN                           R0 0
-
-PROTO_13:
-        0 GETUPVAL                         R0 0
-        1 RETURN                           R0 1
-
-PROTO_14:
-        0 GETUPVAL                         R1 0
-        1 JUMPIFNOTLE                      R0 R1 ; [+2]
-        3 RETURN                           R0 0
-        4 GETUPVAL                         R2 1
-        5 DUPTABLE                         R3 K2 [{"thread", "requestId"}]
-        6 GETIMPORT                        R4 K5 [coroutine.running]
-        8 CALL                             R4 0 1
-        9 SETTABLEKS                       R4 R3 K0 ["thread"]
-       11 SETTABLEKS                       R0 R3 K1 ["requestId"]
-       13 FASTCALL2                        TABLE_INSERT R2 R3 ; [+3]
-       15 GETIMPORT                        R1 K8 [table.insert]
-       17 CALL                             R1 2 0
-       18 GETIMPORT                        R1 K10 [coroutine.yield]
-       20 CALL                             R1 0 0
-       21 RETURN                           R0 0
-
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [script]
@@ -201,7 +139,7 @@ MAIN:
        39 GETTABLEKS                       R5 R5 K15 ["AssetDmFiles"]
        41 GETTABLEKS                       R5 R5 K16 ["assetDmSettingsSnapshot"]
        43 CALL                             R4 1 1
-       44 NEWTABLE                         R5 16 0
+       44 NEWTABLE                         R5 8 0
        46 LOADB                            R6 0
        47 LOADB                            R7 0
        48 LOADB                            R8 1
@@ -228,23 +166,5 @@ MAIN:
        74 NEWCLOSURE                       R9 P5
        75 CAPTURE                          REF R8
        76 SETTABLEKS                       R9 R5 K23 ["getLatestPublishSuccess"]
-       78 LOADN                            R9 0
-       79 LOADN                            R10 0
-       80 NEWTABLE                         R11 0 0
-       82 NEWCLOSURE                       R12 P6
-       83 CAPTURE                          REF R9
-       84 SETTABLEKS                       R12 R5 K24 ["beginPublishRequest"]
-       86 NEWCLOSURE                       R12 P7
-       87 CAPTURE                          REF R8
-       88 CAPTURE                          REF R10
-       89 CAPTURE                          REF R11
-       90 SETTABLEKS                       R12 R5 K25 ["settlePublishRequest"]
-       92 NEWCLOSURE                       R12 P8
-       93 CAPTURE                          REF R9
-       94 SETTABLEKS                       R12 R5 K26 ["getPublishRequestCount"]
-       96 NEWCLOSURE                       R12 P9
-       97 CAPTURE                          REF R10
-       98 CAPTURE                          REF R11
-       99 SETTABLEKS                       R12 R5 K27 ["waitForPublishSettled"]
-      101 CLOSEUPVALS                      R6
-      102 RETURN                           R5 1
+       78 CLOSEUPVALS                      R6
+       79 RETURN                           R5 1

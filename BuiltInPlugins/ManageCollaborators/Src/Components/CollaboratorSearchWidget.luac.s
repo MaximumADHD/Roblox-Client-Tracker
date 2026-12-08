@@ -564,7 +564,7 @@ PROTO_13:
        77 GETTABLEKS                       R13 R5 K10 ["Users"]
        79 LENGTH                           R12 R13
        80 LOADN                            R13 0
-       81 JUMPIFNOTLT                      R13 R12 ; [+169]
+       81 JUMPIFNOTLT                      R13 R12 ; [+171]
        83 NEWTABLE                         R12 1 0
        85 NEWTABLE                         R13 0 0
        87 GETIMPORT                        R14 K13 [pairs]
@@ -575,7 +575,7 @@ PROTO_13:
        94 LENGTH                           R22 R13
        95 ADD                              R20 R21 R22
        96 ADDK                             R19 R20 K14 [1]
-       97 JUMPIFLT                         R8 R19 ; [+135]
+       97 JUMPIFLT                         R8 R19 ; [+137]
        99 GETUPVAL                         R20 3
       100 GETTABLEKS                       R20 R20 K15 ["SubjectIdKey"]
       102 GETTABLE                         R19 R18 R20
@@ -597,155 +597,159 @@ PROTO_13:
       121 GETUPVAL                         R24 6
       122 DUPTABLE                         R25 K25 [{"Id", "Size"}]
       123 SETTABLEKS                       R19 R25 K23 ["Id"]
-      125 GETIMPORT                        R26 K28 [UDim2.fromScale]
+      125 GETIMPORT                        R26 K28 [UDim2.new]
       127 LOADN                            R27 1
-      128 LOADN                            R28 1
-      129 CALL                             R26 2 1
-      130 SETTABLEKS                       R26 R25 K24 ["Size"]
-      132 CALL                             R23 2 1
-      133 SETTABLEKS                       R23 R22 K18 ["Icon"]
-      135 GETUPVAL                         R24 3
-      136 GETTABLEKS                       R24 R24 K29 ["SubjectNameKey"]
-      138 GETTABLE                         R23 R18 R24
-      139 SETTABLEKS                       R23 R22 K19 ["Name"]
-      141 DUPTABLE                         R23 K37 [{"Type", "Id", "Name", "DisplayName", "IsEligible", "EligibilityText", "ShowRestriction", "ShowCantInvite", "IsPrefetched"}]
-      142 GETUPVAL                         R24 3
-      143 GETTABLEKS                       R24 R24 K38 ["UserSubjectKey"]
-      145 SETTABLEKS                       R24 R23 K30 ["Type"]
-      147 SETTABLEKS                       R19 R23 K23 ["Id"]
-      149 GETUPVAL                         R25 3
-      150 GETTABLEKS                       R25 R25 K29 ["SubjectNameKey"]
-      152 GETTABLE                         R24 R18 R25
-      153 SETTABLEKS                       R24 R23 K19 ["Name"]
-      155 GETUPVAL                         R25 3
-      156 GETTABLEKS                       R25 R25 K39 ["SubjectDisplayNameKey"]
-      158 GETTABLE                         R24 R18 R25
-      159 SETTABLEKS                       R24 R23 K31 ["DisplayName"]
-      161 GETUPVAL                         R25 3
-      162 GETTABLEKS                       R25 R25 K17 ["IsEligibleKey"]
-      164 GETTABLE                         R24 R18 R25
-      165 JUMPIFNOT                        R24 ; [+1]
-      166 NOT                              R24 R20
-      167 SETTABLEKS                       R24 R23 K32 ["IsEligible"]
-      169 JUMPIFNOT                        R21 ; [+8]
-      170 GETTABLEKS                       R24 R1 K40 ["Localization"]
-      172 LOADK                            R26 K41 ["SearchBar"]
-      173 LOADK                            R27 K42 ["CantInviteLabel"]
-      174 NAMECALL                         R24 R24 K43 ["getText"]
-      176 CALL                             R24 3 1
-      177 JUMP                             ; [+4]
-      178 GETUPVAL                         R25 3
-      179 GETTABLEKS                       R25 R25 K44 ["EligibilityTextKey"]
-      181 GETTABLE                         R24 R18 R25
-      182 SETTABLEKS                       R24 R23 K33 ["EligibilityText"]
-      184 JUMPIFNOT                        R20 ; [+2]
-      185 LOADB                            R24 1
-      186 JUMP                             ; [+1]
-      187 LOADNIL                          R24
-      188 SETTABLEKS                       R24 R23 K34 ["ShowRestriction"]
-      190 JUMPIFNOT                        R21 ; [+2]
-      191 LOADB                            R24 1
-      192 JUMP                             ; [+1]
-      193 LOADNIL                          R24
-      194 SETTABLEKS                       R24 R23 K35 ["ShowCantInvite"]
-      196 GETUPVAL                         R25 0
-      197 JUMPIFNOT                        R25 ; [+5]
-      198 GETUPVAL                         R25 3
-      199 GETTABLEKS                       R25 R25 K45 ["IsPrefetchedKey"]
-      201 GETTABLE                         R24 R18 R25
-      202 JUMP                             ; [+1]
-      203 LOADNIL                          R24
-      204 SETTABLEKS                       R24 R23 K36 ["IsPrefetched"]
-      206 SETTABLEKS                       R23 R22 K20 ["Key"]
-      208 MOVE                             R25 R19
-      209 NAMECALL                         R23 R0 K46 ["isFriend"]
-      211 CALL                             R23 2 1
-      212 JUMPIFNOT                        R23 ; [+11]
-      213 LOADB                            R23 1
-      214 SETTABLEKS                       R23 R22 K47 ["IsFriend"]
-      216 FASTCALL2                        TABLE_INSERT R12 R22 ; [+5]
-      218 MOVE                             R24 R12
-      219 MOVE                             R25 R22
-      220 GETIMPORT                        R23 K50 [table.insert]
-      222 CALL                             R23 2 0
-      223 JUMP                             ; [+7]
-      224 FASTCALL2                        TABLE_INSERT R13 R22 ; [+5]
-      226 MOVE                             R24 R13
-      227 MOVE                             R25 R22
-      228 GETIMPORT                        R23 K50 [table.insert]
-      230 CALL                             R23 2 0
-      231 FORGLOOP                         R14 2 ; [-139]
-      233 MOVE                             R14 R13
-      234 LOADNIL                          R15
-      235 LOADNIL                          R16
-      236 FORGPREP                         R14
-      237 FASTCALL2                        TABLE_INSERT R12 R18 ; [+5]
-      239 MOVE                             R20 R12
-      240 MOVE                             R21 R18
-      241 GETIMPORT                        R19 K50 [table.insert]
-      243 CALL                             R19 2 0
-      244 FORGLOOP                         R14 2 ; [-8]
-      246 LOADN                            R14 0
-      247 SETTABLEKS                       R14 R12 K51 ["LayoutOrder"]
-      249 GETUPVAL                         R14 7
-      250 SETTABLE                         R12 R6 R14
-      251 GETTABLEKS                       R13 R5 K11 ["Groups"]
-      253 LENGTH                           R12 R13
-      254 LOADN                            R13 0
-      255 JUMPIFNOTLT                      R13 R12 ; [+76]
-      257 JUMPIF                           R3 ; [+74]
-      258 JUMPIF                           R7 ; [+73]
-      259 NEWTABLE                         R12 1 0
-      261 GETIMPORT                        R13 K13 [pairs]
-      263 GETTABLEKS                       R14 R5 K11 ["Groups"]
-      265 CALL                             R13 1 3
-      266 FORGPREP_NEXT                    R13
-      267 LENGTH                           R19 R12
-      268 ADDK                             R18 R19 K14 [1]
-      269 JUMPIFLT                         R9 R18 ; [+57]
-      271 DUPTABLE                         R20 K21 [{"Icon", "Name", "Key"}]
-      272 GETUPVAL                         R21 5
-      273 GETTABLEKS                       R21 R21 K22 ["createElement"]
-      275 GETUPVAL                         R22 8
-      276 DUPTABLE                         R23 K25 [{"Id", "Size"}]
-      277 GETUPVAL                         R25 3
-      278 GETTABLEKS                       R25 R25 K52 ["GroupIdKey"]
-      280 GETTABLE                         R24 R17 R25
-      281 SETTABLEKS                       R24 R23 K23 ["Id"]
-      283 GETIMPORT                        R24 K28 [UDim2.fromScale]
-      285 LOADN                            R25 1
-      286 LOADN                            R26 1
-      287 CALL                             R24 2 1
-      288 SETTABLEKS                       R24 R23 K24 ["Size"]
-      290 CALL                             R21 2 1
-      291 SETTABLEKS                       R21 R20 K18 ["Icon"]
-      293 GETUPVAL                         R22 3
-      294 GETTABLEKS                       R22 R22 K53 ["GroupNameKey"]
-      296 GETTABLE                         R21 R17 R22
-      297 SETTABLEKS                       R21 R20 K19 ["Name"]
-      299 DUPTABLE                         R21 K55 [{["Type"], ["Id"], ["Name"], ["IsEligible"] = True}]
-      300 GETUPVAL                         R22 3
-      301 GETTABLEKS                       R22 R22 K56 ["GroupSubjectKey"]
-      303 SETTABLEKS                       R22 R21 K30 ["Type"]
-      305 GETUPVAL                         R23 3
-      306 GETTABLEKS                       R23 R23 K52 ["GroupIdKey"]
-      308 GETTABLE                         R22 R17 R23
-      309 SETTABLEKS                       R22 R21 K23 ["Id"]
-      311 GETUPVAL                         R23 3
-      312 GETTABLEKS                       R23 R23 K53 ["GroupNameKey"]
-      314 GETTABLE                         R22 R17 R23
-      315 SETTABLEKS                       R22 R21 K19 ["Name"]
-      317 SETTABLEKS                       R21 R20 K20 ["Key"]
-      319 FASTCALL2                        TABLE_INSERT R12 R20 ; [+4]
-      321 MOVE                             R19 R12
-      322 GETIMPORT                        R18 K50 [table.insert]
-      324 CALL                             R18 2 0
-      325 FORGLOOP                         R13 2 ; [-59]
-      327 LOADN                            R13 0
-      328 SETTABLEKS                       R13 R12 K51 ["LayoutOrder"]
-      330 GETUPVAL                         R13 9
-      331 SETTABLE                         R12 R6 R13
-      332 RETURN                           R6 1
+      128 LOADN                            R28 0
+      129 LOADN                            R29 1
+      130 LOADN                            R30 0
+      131 CALL                             R26 4 1
+      132 SETTABLEKS                       R26 R25 K24 ["Size"]
+      134 CALL                             R23 2 1
+      135 SETTABLEKS                       R23 R22 K18 ["Icon"]
+      137 GETUPVAL                         R24 3
+      138 GETTABLEKS                       R24 R24 K29 ["SubjectNameKey"]
+      140 GETTABLE                         R23 R18 R24
+      141 SETTABLEKS                       R23 R22 K19 ["Name"]
+      143 DUPTABLE                         R23 K37 [{"Type", "Id", "Name", "DisplayName", "IsEligible", "EligibilityText", "ShowRestriction", "ShowCantInvite", "IsPrefetched"}]
+      144 GETUPVAL                         R24 3
+      145 GETTABLEKS                       R24 R24 K38 ["UserSubjectKey"]
+      147 SETTABLEKS                       R24 R23 K30 ["Type"]
+      149 SETTABLEKS                       R19 R23 K23 ["Id"]
+      151 GETUPVAL                         R25 3
+      152 GETTABLEKS                       R25 R25 K29 ["SubjectNameKey"]
+      154 GETTABLE                         R24 R18 R25
+      155 SETTABLEKS                       R24 R23 K19 ["Name"]
+      157 GETUPVAL                         R25 3
+      158 GETTABLEKS                       R25 R25 K39 ["SubjectDisplayNameKey"]
+      160 GETTABLE                         R24 R18 R25
+      161 SETTABLEKS                       R24 R23 K31 ["DisplayName"]
+      163 GETUPVAL                         R25 3
+      164 GETTABLEKS                       R25 R25 K17 ["IsEligibleKey"]
+      166 GETTABLE                         R24 R18 R25
+      167 JUMPIFNOT                        R24 ; [+1]
+      168 NOT                              R24 R20
+      169 SETTABLEKS                       R24 R23 K32 ["IsEligible"]
+      171 JUMPIFNOT                        R21 ; [+8]
+      172 GETTABLEKS                       R24 R1 K40 ["Localization"]
+      174 LOADK                            R26 K41 ["SearchBar"]
+      175 LOADK                            R27 K42 ["CantInviteLabel"]
+      176 NAMECALL                         R24 R24 K43 ["getText"]
+      178 CALL                             R24 3 1
+      179 JUMP                             ; [+4]
+      180 GETUPVAL                         R25 3
+      181 GETTABLEKS                       R25 R25 K44 ["EligibilityTextKey"]
+      183 GETTABLE                         R24 R18 R25
+      184 SETTABLEKS                       R24 R23 K33 ["EligibilityText"]
+      186 JUMPIFNOT                        R20 ; [+2]
+      187 LOADB                            R24 1
+      188 JUMP                             ; [+1]
+      189 LOADNIL                          R24
+      190 SETTABLEKS                       R24 R23 K34 ["ShowRestriction"]
+      192 JUMPIFNOT                        R21 ; [+2]
+      193 LOADB                            R24 1
+      194 JUMP                             ; [+1]
+      195 LOADNIL                          R24
+      196 SETTABLEKS                       R24 R23 K35 ["ShowCantInvite"]
+      198 GETUPVAL                         R25 0
+      199 JUMPIFNOT                        R25 ; [+5]
+      200 GETUPVAL                         R25 3
+      201 GETTABLEKS                       R25 R25 K45 ["IsPrefetchedKey"]
+      203 GETTABLE                         R24 R18 R25
+      204 JUMP                             ; [+1]
+      205 LOADNIL                          R24
+      206 SETTABLEKS                       R24 R23 K36 ["IsPrefetched"]
+      208 SETTABLEKS                       R23 R22 K20 ["Key"]
+      210 MOVE                             R25 R19
+      211 NAMECALL                         R23 R0 K46 ["isFriend"]
+      213 CALL                             R23 2 1
+      214 JUMPIFNOT                        R23 ; [+11]
+      215 LOADB                            R23 1
+      216 SETTABLEKS                       R23 R22 K47 ["IsFriend"]
+      218 FASTCALL2                        TABLE_INSERT R12 R22 ; [+5]
+      220 MOVE                             R24 R12
+      221 MOVE                             R25 R22
+      222 GETIMPORT                        R23 K50 [table.insert]
+      224 CALL                             R23 2 0
+      225 JUMP                             ; [+7]
+      226 FASTCALL2                        TABLE_INSERT R13 R22 ; [+5]
+      228 MOVE                             R24 R13
+      229 MOVE                             R25 R22
+      230 GETIMPORT                        R23 K50 [table.insert]
+      232 CALL                             R23 2 0
+      233 FORGLOOP                         R14 2 ; [-141]
+      235 MOVE                             R14 R13
+      236 LOADNIL                          R15
+      237 LOADNIL                          R16
+      238 FORGPREP                         R14
+      239 FASTCALL2                        TABLE_INSERT R12 R18 ; [+5]
+      241 MOVE                             R20 R12
+      242 MOVE                             R21 R18
+      243 GETIMPORT                        R19 K50 [table.insert]
+      245 CALL                             R19 2 0
+      246 FORGLOOP                         R14 2 ; [-8]
+      248 LOADN                            R14 0
+      249 SETTABLEKS                       R14 R12 K51 ["LayoutOrder"]
+      251 GETUPVAL                         R14 7
+      252 SETTABLE                         R12 R6 R14
+      253 GETTABLEKS                       R13 R5 K11 ["Groups"]
+      255 LENGTH                           R12 R13
+      256 LOADN                            R13 0
+      257 JUMPIFNOTLT                      R13 R12 ; [+78]
+      259 JUMPIF                           R3 ; [+76]
+      260 JUMPIF                           R7 ; [+75]
+      261 NEWTABLE                         R12 1 0
+      263 GETIMPORT                        R13 K13 [pairs]
+      265 GETTABLEKS                       R14 R5 K11 ["Groups"]
+      267 CALL                             R13 1 3
+      268 FORGPREP_NEXT                    R13
+      269 LENGTH                           R19 R12
+      270 ADDK                             R18 R19 K14 [1]
+      271 JUMPIFLT                         R9 R18 ; [+59]
+      273 DUPTABLE                         R20 K21 [{"Icon", "Name", "Key"}]
+      274 GETUPVAL                         R21 5
+      275 GETTABLEKS                       R21 R21 K22 ["createElement"]
+      277 GETUPVAL                         R22 8
+      278 DUPTABLE                         R23 K25 [{"Id", "Size"}]
+      279 GETUPVAL                         R25 3
+      280 GETTABLEKS                       R25 R25 K52 ["GroupIdKey"]
+      282 GETTABLE                         R24 R17 R25
+      283 SETTABLEKS                       R24 R23 K23 ["Id"]
+      285 GETIMPORT                        R24 K28 [UDim2.new]
+      287 LOADN                            R25 1
+      288 LOADN                            R26 0
+      289 LOADN                            R27 1
+      290 LOADN                            R28 0
+      291 CALL                             R24 4 1
+      292 SETTABLEKS                       R24 R23 K24 ["Size"]
+      294 CALL                             R21 2 1
+      295 SETTABLEKS                       R21 R20 K18 ["Icon"]
+      297 GETUPVAL                         R22 3
+      298 GETTABLEKS                       R22 R22 K53 ["GroupNameKey"]
+      300 GETTABLE                         R21 R17 R22
+      301 SETTABLEKS                       R21 R20 K19 ["Name"]
+      303 DUPTABLE                         R21 K55 [{["Type"], ["Id"], ["Name"], ["IsEligible"] = True}]
+      304 GETUPVAL                         R22 3
+      305 GETTABLEKS                       R22 R22 K56 ["GroupSubjectKey"]
+      307 SETTABLEKS                       R22 R21 K30 ["Type"]
+      309 GETUPVAL                         R23 3
+      310 GETTABLEKS                       R23 R23 K52 ["GroupIdKey"]
+      312 GETTABLE                         R22 R17 R23
+      313 SETTABLEKS                       R22 R21 K23 ["Id"]
+      315 GETUPVAL                         R23 3
+      316 GETTABLEKS                       R23 R23 K53 ["GroupNameKey"]
+      318 GETTABLE                         R22 R17 R23
+      319 SETTABLEKS                       R22 R21 K19 ["Name"]
+      321 SETTABLEKS                       R21 R20 K20 ["Key"]
+      323 FASTCALL2                        TABLE_INSERT R12 R20 ; [+4]
+      325 MOVE                             R19 R12
+      326 GETIMPORT                        R18 K50 [table.insert]
+      328 CALL                             R18 2 0
+      329 FORGLOOP                         R13 2 ; [-61]
+      331 LOADN                            R13 0
+      332 SETTABLEKS                       R13 R12 K51 ["LayoutOrder"]
+      334 GETUPVAL                         R13 9
+      335 SETTABLE                         R12 R6 R13
+      336 RETURN                           R6 1
 
 PROTO_14:
         0 GETUPVAL                         R1 0
@@ -1231,54 +1235,68 @@ PROTO_19:
        45 CALL                             R8 2 1
        46 MOVE                             R7 R8
        47 GETUPVAL                         R8 4
-       48 GETUPVAL                         R9 5
-       49 MOVE                             R10 R0
-       50 CALL                             R9 1 -1
-       51 CALL                             R8 -1 1
-       52 JUMPIFNOT                        R8 ; [+11]
-       53 GETTABLEKS                       R8 R1 K3 ["ActiveTab"]
-       55 GETUPVAL                         R9 6
-       56 GETTABLEKS                       R9 R9 K4 ["AUDIENCE_TAB_EARLY_TESTERS"]
-       58 JUMPIFNOTEQ                      R8 R9 ; [+5]
-       60 GETUPVAL                         R8 7
-       61 MOVE                             R9 R0
-       62 CALL                             R8 1 1
-       63 MOVE                             R6 R8
-       64 DUPTABLE                         R8 K15 [{"IsGroupGame", "Is17PlusGame", "UserCollaborators", "GroupCollaborators", "SearchData", "ownerType", "ownerFriends", "PendingPlayTesterCount", "PlayTesterEligibility", "IsPlayTesterEligibilityLoading"}]
-       65 GETUPVAL                         R9 5
-       66 MOVE                             R10 R0
-       67 CALL                             R9 1 1
-       68 SETTABLEKS                       R9 R8 K5 ["IsGroupGame"]
-       70 GETUPVAL                         R9 8
-       71 MOVE                             R10 R0
-       72 CALL                             R9 1 1
-       73 SETTABLEKS                       R9 R8 K6 ["Is17PlusGame"]
-       75 SETTABLEKS                       R6 R8 K7 ["UserCollaborators"]
-       77 SETTABLEKS                       R7 R8 K8 ["GroupCollaborators"]
-       79 GETTABLEKS                       R9 R0 K16 ["CollaboratorSearch"]
-       81 SETTABLEKS                       R9 R8 K9 ["SearchData"]
-       83 GETTABLEKS                       R9 R0 K17 ["GameOwnerMetadata"]
-       85 GETTABLEKS                       R9 R9 K18 ["creatorType"]
-       87 SETTABLEKS                       R9 R8 K10 ["ownerType"]
-       89 GETTABLEKS                       R9 R0 K17 ["GameOwnerMetadata"]
-       91 GETTABLEKS                       R9 R9 K19 ["creatorFriends"]
-       93 SETTABLEKS                       R9 R8 K11 ["ownerFriends"]
-       95 GETUPVAL                         R9 9
-       96 MOVE                             R10 R0
-       97 CALL                             R9 1 1
-       98 SETTABLEKS                       R9 R8 K12 ["PendingPlayTesterCount"]
-      100 GETTABLEKS                       R10 R0 K20 ["PendingPlayTesters"]
-      102 JUMPIFEQKNIL                     R10 ; [+6]
-      104 GETTABLEKS                       R9 R0 K20 ["PendingPlayTesters"]
-      106 GETTABLEKS                       R9 R9 K21 ["Eligibility"]
-      108 JUMP                             ; [+1]
-      109 LOADNIL                          R9
-      110 SETTABLEKS                       R9 R8 K13 ["PlayTesterEligibility"]
-      112 GETUPVAL                         R9 10
-      113 MOVE                             R10 R0
-      114 CALL                             R9 1 1
-      115 SETTABLEKS                       R9 R8 K14 ["IsPlayTesterEligibilityLoading"]
-      117 RETURN                           R8 1
+       48 GETTABLEKS                       R8 R8 K3 ["fflagAddPlayTesterPermission"]
+       50 JUMPIFNOT                        R8 ; [+17]
+       51 GETUPVAL                         R8 5
+       52 GETUPVAL                         R9 6
+       53 MOVE                             R10 R0
+       54 CALL                             R9 1 -1
+       55 CALL                             R8 -1 1
+       56 JUMPIFNOT                        R8 ; [+11]
+       57 GETTABLEKS                       R8 R1 K4 ["ActiveTab"]
+       59 GETUPVAL                         R9 7
+       60 GETTABLEKS                       R9 R9 K5 ["AUDIENCE_TAB_EARLY_TESTERS"]
+       62 JUMPIFNOTEQ                      R8 R9 ; [+5]
+       64 GETUPVAL                         R8 8
+       65 MOVE                             R9 R0
+       66 CALL                             R8 1 1
+       67 MOVE                             R6 R8
+       68 DUPTABLE                         R8 K16 [{"IsGroupGame", "Is17PlusGame", "UserCollaborators", "GroupCollaborators", "SearchData", "ownerType", "ownerFriends", "PendingPlayTesterCount", "PlayTesterEligibility", "IsPlayTesterEligibilityLoading"}]
+       69 GETUPVAL                         R9 6
+       70 MOVE                             R10 R0
+       71 CALL                             R9 1 1
+       72 SETTABLEKS                       R9 R8 K6 ["IsGroupGame"]
+       74 GETUPVAL                         R9 9
+       75 MOVE                             R10 R0
+       76 CALL                             R9 1 1
+       77 SETTABLEKS                       R9 R8 K7 ["Is17PlusGame"]
+       79 SETTABLEKS                       R6 R8 K8 ["UserCollaborators"]
+       81 SETTABLEKS                       R7 R8 K9 ["GroupCollaborators"]
+       83 GETTABLEKS                       R9 R0 K17 ["CollaboratorSearch"]
+       85 SETTABLEKS                       R9 R8 K10 ["SearchData"]
+       87 GETTABLEKS                       R9 R0 K18 ["GameOwnerMetadata"]
+       89 GETTABLEKS                       R9 R9 K19 ["creatorType"]
+       91 SETTABLEKS                       R9 R8 K11 ["ownerType"]
+       93 GETTABLEKS                       R9 R0 K18 ["GameOwnerMetadata"]
+       95 GETTABLEKS                       R9 R9 K20 ["creatorFriends"]
+       97 SETTABLEKS                       R9 R8 K12 ["ownerFriends"]
+       99 GETUPVAL                         R10 4
+      100 GETTABLEKS                       R10 R10 K3 ["fflagAddPlayTesterPermission"]
+      102 JUMPIFNOT                        R10 ; [+4]
+      103 GETUPVAL                         R9 10
+      104 MOVE                             R10 R0
+      105 CALL                             R9 1 1
+      106 JUMP                             ; [+1]
+      107 LOADNIL                          R9
+      108 SETTABLEKS                       R9 R8 K13 ["PendingPlayTesterCount"]
+      110 GETUPVAL                         R10 4
+      111 GETTABLEKS                       R10 R10 K3 ["fflagAddPlayTesterPermission"]
+      113 JUMPIFNOT                        R10 ; [+9]
+      114 GETTABLEKS                       R10 R0 K21 ["PendingPlayTesters"]
+      116 JUMPIFEQKNIL                     R10 ; [+6]
+      118 GETTABLEKS                       R9 R0 K21 ["PendingPlayTesters"]
+      120 GETTABLEKS                       R9 R9 K22 ["Eligibility"]
+      122 JUMP                             ; [+1]
+      123 LOADNIL                          R9
+      124 SETTABLEKS                       R9 R8 K14 ["PlayTesterEligibility"]
+      126 GETUPVAL                         R9 4
+      127 GETTABLEKS                       R9 R9 K3 ["fflagAddPlayTesterPermission"]
+      129 JUMPIFNOT                        R9 ; [+3]
+      130 GETUPVAL                         R9 11
+      131 MOVE                             R10 R0
+      132 CALL                             R9 1 1
+      133 SETTABLEKS                       R9 R8 K15 ["IsPlayTesterEligibilityLoading"]
+      135 RETURN                           R8 1
 
 PROTO_20:
         0 PREPVARARGS                      0
@@ -1755,25 +1773,26 @@ MAIN:
       451 CAPTURE                          VAL R25
       452 CAPTURE                          VAL R49
       453 CAPTURE                          VAL R3
-      454 CAPTURE                          VAL R36
-      455 CAPTURE                          VAL R34
-      456 CAPTURE                          VAL R17
-      457 CAPTURE                          VAL R26
-      458 CAPTURE                          VAL R35
-      459 CAPTURE                          VAL R27
-      460 CAPTURE                          VAL R39
-      461 DUPCLOSURE                       R54 K90 [PROTO_30]
-      462 CAPTURE                          VAL R28
-      463 CAPTURE                          VAL R30
-      464 CAPTURE                          VAL R29
-      465 CAPTURE                          VAL R31
-      466 CAPTURE                          VAL R32
-      467 CAPTURE                          VAL R9
-      468 CAPTURE                          VAL R11
-      469 CAPTURE                          VAL R10
-      470 CAPTURE                          VAL R33
-      471 CALL                             R52 2 1
-      472 MOVE                             R53 R51
-      473 CALL                             R52 1 1
-      474 MOVE                             R51 R52
-      475 RETURN                           R51 1
+      454 CAPTURE                          VAL R9
+      455 CAPTURE                          VAL R36
+      456 CAPTURE                          VAL R34
+      457 CAPTURE                          VAL R17
+      458 CAPTURE                          VAL R26
+      459 CAPTURE                          VAL R35
+      460 CAPTURE                          VAL R27
+      461 CAPTURE                          VAL R39
+      462 DUPCLOSURE                       R54 K90 [PROTO_30]
+      463 CAPTURE                          VAL R28
+      464 CAPTURE                          VAL R30
+      465 CAPTURE                          VAL R29
+      466 CAPTURE                          VAL R31
+      467 CAPTURE                          VAL R32
+      468 CAPTURE                          VAL R9
+      469 CAPTURE                          VAL R11
+      470 CAPTURE                          VAL R10
+      471 CAPTURE                          VAL R33
+      472 CALL                             R52 2 1
+      473 MOVE                             R53 R51
+      474 CALL                             R52 1 1
+      475 MOVE                             R51 R52
+      476 RETURN                           R51 1

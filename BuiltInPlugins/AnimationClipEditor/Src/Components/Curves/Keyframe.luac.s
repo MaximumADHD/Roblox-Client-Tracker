@@ -131,64 +131,68 @@ PROTO_3:
        39 GETTABLEKS                       R10 R10 K14 ["createElement"]
        41 LOADK                            R11 K15 ["ImageButton"]
        42 NEWTABLE                         R12 16 0
-       44 GETIMPORT                        R13 K18 [UDim2.fromOffset]
-       46 MOVE                             R14 R3
+       44 GETIMPORT                        R13 K18 [UDim2.new]
+       46 LOADN                            R14 0
        47 MOVE                             R15 R3
-       48 CALL                             R13 2 1
-       49 SETTABLEKS                       R13 R12 K19 ["Size"]
-       51 GETIMPORT                        R13 K22 [Vector2.new]
-       53 LOADK                            R14 K23 [0.5]
-       54 LOADK                            R15 K23 [0.5]
-       55 CALL                             R13 2 1
-       56 SETTABLEKS                       R13 R12 K24 ["AnchorPoint"]
-       58 GETIMPORT                        R13 K18 [UDim2.fromOffset]
-       60 GETTABLEKS                       R14 R1 K25 ["Position"]
-       62 GETTABLEKS                       R14 R14 K26 ["X"]
-       64 GETTABLEKS                       R15 R1 K25 ["Position"]
-       66 GETTABLEKS                       R15 R15 K27 ["Y"]
-       68 CALL                             R13 2 1
-       69 SETTABLEKS                       R13 R12 K25 ["Position"]
-       71 LOADN                            R13 45
-       72 SETTABLEKS                       R13 R12 K28 ["Rotation"]
-       74 LOADN                            R13 1
-       75 SETTABLEKS                       R13 R12 K29 ["ImageTransparency"]
-       77 LOADN                            R13 0
-       78 SETTABLEKS                       R13 R12 K30 ["BackgroundTransparency"]
-       80 LOADB                            R13 0
-       81 SETTABLEKS                       R13 R12 K31 ["AutoButtonColor"]
-       83 SETTABLEKS                       R8 R12 K32 ["BorderSizePixel"]
-       85 SETTABLEKS                       R9 R12 K33 ["BorderColor3"]
-       87 SETTABLEKS                       R4 R12 K34 ["BackgroundColor3"]
-       89 SETTABLEKS                       R6 R12 K6 ["ZIndex"]
-       91 GETUPVAL                         R13 1
-       92 GETTABLEKS                       R13 R13 K35 ["Event"]
-       94 GETTABLEKS                       R13 R13 K36 ["MouseButton2Click"]
-       96 GETTABLEKS                       R14 R1 K37 ["OnRightClick"]
-       98 SETTABLE                         R14 R12 R13
-       99 GETUPVAL                         R13 1
-      100 GETTABLEKS                       R13 R13 K35 ["Event"]
-      102 GETTABLEKS                       R13 R13 K38 ["InputBegan"]
-      104 GETTABLEKS                       R14 R1 K39 ["OnInputBegan"]
-      106 SETTABLE                         R14 R12 R13
-      107 GETUPVAL                         R13 1
-      108 GETTABLEKS                       R13 R13 K35 ["Event"]
-      110 GETTABLEKS                       R13 R13 K40 ["InputEnded"]
-      112 GETTABLEKS                       R14 R1 K41 ["OnInputEnded"]
-      114 SETTABLE                         R14 R12 R13
-      115 DUPTABLE                         R13 K43 [{"Tooltip"}]
-      116 MOVE                             R14 R7
-      117 JUMPIFNOT                        R14 ; [+12]
-      118 GETUPVAL                         R14 1
-      119 GETTABLEKS                       R14 R14 K14 ["createElement"]
-      121 GETUPVAL                         R15 2
-      122 DUPTABLE                         R16 K48 [{["Text"], ["ShowDelay"] = 0, ["TextXAlignment"]}]
-      123 SETTABLEKS                       R7 R16 K44 ["Text"]
-      125 GETIMPORT                        R17 K51 [Enum.TextXAlignment.Left]
-      127 SETTABLEKS                       R17 R16 K47 ["TextXAlignment"]
-      129 CALL                             R14 2 1
-      130 SETTABLEKS                       R14 R13 K42 ["Tooltip"]
-      132 CALL                             R10 3 -1
-      133 RETURN                           R10 -1
+       48 LOADN                            R16 0
+       49 MOVE                             R17 R3
+       50 CALL                             R13 4 1
+       51 SETTABLEKS                       R13 R12 K19 ["Size"]
+       53 GETIMPORT                        R13 K21 [Vector2.new]
+       55 LOADK                            R14 K22 [0.5]
+       56 LOADK                            R15 K22 [0.5]
+       57 CALL                             R13 2 1
+       58 SETTABLEKS                       R13 R12 K23 ["AnchorPoint"]
+       60 GETIMPORT                        R13 K18 [UDim2.new]
+       62 LOADN                            R14 0
+       63 GETTABLEKS                       R15 R1 K24 ["Position"]
+       65 GETTABLEKS                       R15 R15 K25 ["X"]
+       67 LOADN                            R16 0
+       68 GETTABLEKS                       R17 R1 K24 ["Position"]
+       70 GETTABLEKS                       R17 R17 K26 ["Y"]
+       72 CALL                             R13 4 1
+       73 SETTABLEKS                       R13 R12 K24 ["Position"]
+       75 LOADN                            R13 45
+       76 SETTABLEKS                       R13 R12 K27 ["Rotation"]
+       78 LOADN                            R13 1
+       79 SETTABLEKS                       R13 R12 K28 ["ImageTransparency"]
+       81 LOADN                            R13 0
+       82 SETTABLEKS                       R13 R12 K29 ["BackgroundTransparency"]
+       84 LOADB                            R13 0
+       85 SETTABLEKS                       R13 R12 K30 ["AutoButtonColor"]
+       87 SETTABLEKS                       R8 R12 K31 ["BorderSizePixel"]
+       89 SETTABLEKS                       R9 R12 K32 ["BorderColor3"]
+       91 SETTABLEKS                       R4 R12 K33 ["BackgroundColor3"]
+       93 SETTABLEKS                       R6 R12 K6 ["ZIndex"]
+       95 GETUPVAL                         R13 1
+       96 GETTABLEKS                       R13 R13 K34 ["Event"]
+       98 GETTABLEKS                       R13 R13 K35 ["MouseButton2Click"]
+      100 GETTABLEKS                       R14 R1 K36 ["OnRightClick"]
+      102 SETTABLE                         R14 R12 R13
+      103 GETUPVAL                         R13 1
+      104 GETTABLEKS                       R13 R13 K34 ["Event"]
+      106 GETTABLEKS                       R13 R13 K37 ["InputBegan"]
+      108 GETTABLEKS                       R14 R1 K38 ["OnInputBegan"]
+      110 SETTABLE                         R14 R12 R13
+      111 GETUPVAL                         R13 1
+      112 GETTABLEKS                       R13 R13 K34 ["Event"]
+      114 GETTABLEKS                       R13 R13 K39 ["InputEnded"]
+      116 GETTABLEKS                       R14 R1 K40 ["OnInputEnded"]
+      118 SETTABLE                         R14 R12 R13
+      119 DUPTABLE                         R13 K42 [{"Tooltip"}]
+      120 MOVE                             R14 R7
+      121 JUMPIFNOT                        R14 ; [+12]
+      122 GETUPVAL                         R14 1
+      123 GETTABLEKS                       R14 R14 K14 ["createElement"]
+      125 GETUPVAL                         R15 2
+      126 DUPTABLE                         R16 K47 [{["Text"], ["ShowDelay"] = 0, ["TextXAlignment"]}]
+      127 SETTABLEKS                       R7 R16 K43 ["Text"]
+      129 GETIMPORT                        R17 K50 [Enum.TextXAlignment.Left]
+      131 SETTABLEKS                       R17 R16 K46 ["TextXAlignment"]
+      133 CALL                             R14 2 1
+      134 SETTABLEKS                       R14 R13 K41 ["Tooltip"]
+      136 CALL                             R10 3 -1
+      137 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -165,85 +165,89 @@ PROTO_9:
        35 GETTABLEKS                       R9 R0 K10 ["frameRef"]
        37 GETTABLEKS                       R9 R9 K11 ["current"]
        39 LOADNIL                          R10
-       40 JUMPIFNOT                        R9 ; [+14]
-       41 GETIMPORT                        R11 K14 [UDim2.fromOffset]
-       43 GETTABLEKS                       R12 R9 K15 ["AbsolutePosition"]
-       45 GETTABLEKS                       R12 R12 K16 ["X"]
-       47 GETTABLEKS                       R14 R9 K15 ["AbsolutePosition"]
-       49 GETTABLEKS                       R14 R14 K18 ["Y"]
-       51 ADDK                             R13 R14 K17 [26]
-       52 CALL                             R11 2 1
-       53 MOVE                             R10 R11
-       54 JUMP                             ; [+4]
-       55 GETIMPORT                        R11 K20 [UDim2.new]
-       57 CALL                             R11 0 1
-       58 MOVE                             R10 R11
-       59 MOVE                             R11 R5
-       60 JUMPIFNOT                        R11 ; [+9]
-       61 LOADB                            R11 0
-       62 JUMPIFNOTEQ                      R2 R4 ; [+7]
-       64 LENGTH                           R12 R4
-       65 LOADN                            R13 3
-       66 JUMPIFLE                         R13 R12 ; [+2]
-       68 LOADB                            R11 0 +1
-       69 LOADB                            R11 1
-       70 GETUPVAL                         R12 0
-       71 GETTABLEKS                       R12 R12 K21 ["createElement"]
-       73 LOADK                            R13 K22 ["Frame"]
-       74 NEWTABLE                         R14 4 0
-       76 LOADN                            R15 1
-       77 SETTABLEKS                       R15 R14 K23 ["BackgroundTransparency"]
-       79 SETTABLEKS                       R3 R14 K3 ["LayoutOrder"]
-       81 GETIMPORT                        R15 K20 [UDim2.new]
-       83 LOADN                            R16 1
-       84 LOADN                            R17 0
-       85 LOADN                            R18 0
-       86 LOADN                            R19 25
-       87 CALL                             R15 4 1
-       88 SETTABLEKS                       R15 R14 K24 ["Size"]
-       90 GETUPVAL                         R15 0
-       91 GETTABLEKS                       R15 R15 K25 ["Ref"]
-       93 GETTABLEKS                       R16 R0 K10 ["frameRef"]
-       95 SETTABLE                         R16 R14 R15
-       96 DUPTABLE                         R15 K28 [{"SearchBar", "Dropdown"}]
-       97 GETUPVAL                         R16 0
-       98 GETTABLEKS                       R16 R16 K21 ["createElement"]
-      100 GETUPVAL                         R17 1
-      101 DUPTABLE                         R18 K34 [{["width"], ["onTextChanged"], ["onSearchRequested"], ["defaultTextKey"], ["searchTerm"], ["onDeleteTag"], ["IsLive"] = True}]
-      102 SETTABLEKS                       R1 R18 K1 ["width"]
-      104 GETTABLEKS                       R19 R0 K29 ["onTextChanged"]
-      106 SETTABLEKS                       R19 R18 K29 ["onTextChanged"]
-      108 GETTABLEKS                       R19 R0 K29 ["onTextChanged"]
-      110 SETTABLEKS                       R19 R18 K30 ["onSearchRequested"]
-      112 SETTABLEKS                       R7 R18 K8 ["defaultTextKey"]
-      114 SETTABLEKS                       R4 R18 K2 ["searchTerm"]
-      116 GETTABLEKS                       R19 R0 K31 ["onDeleteTag"]
-      118 SETTABLEKS                       R19 R18 K31 ["onDeleteTag"]
-      120 CALL                             R16 2 1
-      121 SETTABLEKS                       R16 R15 K26 ["SearchBar"]
-      123 MOVE                             R16 R11
-      124 JUMPIFNOT                        R16 ; [+29]
-      125 GETUPVAL                         R16 0
-      126 GETTABLEKS                       R16 R16 K21 ["createElement"]
-      128 GETUPVAL                         R17 2
-      129 DUPTABLE                         R18 K40 [{"Size", "Position", "Items", "GetKey", "SearchTerm", "onItemClicked", "closeDropdown"}]
-      130 GETIMPORT                        R19 K14 [UDim2.fromOffset]
-      132 MOVE                             R20 R1
-      133 LOADN                            R21 0
-      134 CALL                             R19 2 1
-      135 SETTABLEKS                       R19 R18 K24 ["Size"]
-      137 SETTABLEKS                       R10 R18 K35 ["Position"]
-      139 SETTABLEKS                       R6 R18 K36 ["Items"]
-      141 SETTABLEKS                       R8 R18 K9 ["GetKey"]
-      143 SETTABLEKS                       R4 R18 K37 ["SearchTerm"]
-      145 GETTABLEKS                       R19 R0 K41 ["onDropdownClicked"]
-      147 SETTABLEKS                       R19 R18 K38 ["onItemClicked"]
-      149 GETTABLEKS                       R19 R0 K39 ["closeDropdown"]
-      151 SETTABLEKS                       R19 R18 K39 ["closeDropdown"]
-      153 CALL                             R16 2 1
-      154 SETTABLEKS                       R16 R15 K27 ["Dropdown"]
-      156 CALL                             R12 3 -1
-      157 RETURN                           R12 -1
+       40 JUMPIFNOT                        R9 ; [+16]
+       41 GETIMPORT                        R11 K14 [UDim2.new]
+       43 LOADN                            R12 0
+       44 GETTABLEKS                       R13 R9 K15 ["AbsolutePosition"]
+       46 GETTABLEKS                       R13 R13 K16 ["X"]
+       48 LOADN                            R14 0
+       49 GETTABLEKS                       R16 R9 K15 ["AbsolutePosition"]
+       51 GETTABLEKS                       R16 R16 K18 ["Y"]
+       53 ADDK                             R15 R16 K17 [26]
+       54 CALL                             R11 4 1
+       55 MOVE                             R10 R11
+       56 JUMP                             ; [+4]
+       57 GETIMPORT                        R11 K14 [UDim2.new]
+       59 CALL                             R11 0 1
+       60 MOVE                             R10 R11
+       61 MOVE                             R11 R5
+       62 JUMPIFNOT                        R11 ; [+9]
+       63 LOADB                            R11 0
+       64 JUMPIFNOTEQ                      R2 R4 ; [+7]
+       66 LENGTH                           R12 R4
+       67 LOADN                            R13 3
+       68 JUMPIFLE                         R13 R12 ; [+2]
+       70 LOADB                            R11 0 +1
+       71 LOADB                            R11 1
+       72 GETUPVAL                         R12 0
+       73 GETTABLEKS                       R12 R12 K19 ["createElement"]
+       75 LOADK                            R13 K20 ["Frame"]
+       76 NEWTABLE                         R14 4 0
+       78 LOADN                            R15 1
+       79 SETTABLEKS                       R15 R14 K21 ["BackgroundTransparency"]
+       81 SETTABLEKS                       R3 R14 K3 ["LayoutOrder"]
+       83 GETIMPORT                        R15 K14 [UDim2.new]
+       85 LOADN                            R16 1
+       86 LOADN                            R17 0
+       87 LOADN                            R18 0
+       88 LOADN                            R19 25
+       89 CALL                             R15 4 1
+       90 SETTABLEKS                       R15 R14 K22 ["Size"]
+       92 GETUPVAL                         R15 0
+       93 GETTABLEKS                       R15 R15 K23 ["Ref"]
+       95 GETTABLEKS                       R16 R0 K10 ["frameRef"]
+       97 SETTABLE                         R16 R14 R15
+       98 DUPTABLE                         R15 K26 [{"SearchBar", "Dropdown"}]
+       99 GETUPVAL                         R16 0
+      100 GETTABLEKS                       R16 R16 K19 ["createElement"]
+      102 GETUPVAL                         R17 1
+      103 DUPTABLE                         R18 K32 [{["width"], ["onTextChanged"], ["onSearchRequested"], ["defaultTextKey"], ["searchTerm"], ["onDeleteTag"], ["IsLive"] = True}]
+      104 SETTABLEKS                       R1 R18 K1 ["width"]
+      106 GETTABLEKS                       R19 R0 K27 ["onTextChanged"]
+      108 SETTABLEKS                       R19 R18 K27 ["onTextChanged"]
+      110 GETTABLEKS                       R19 R0 K27 ["onTextChanged"]
+      112 SETTABLEKS                       R19 R18 K28 ["onSearchRequested"]
+      114 SETTABLEKS                       R7 R18 K8 ["defaultTextKey"]
+      116 SETTABLEKS                       R4 R18 K2 ["searchTerm"]
+      118 GETTABLEKS                       R19 R0 K29 ["onDeleteTag"]
+      120 SETTABLEKS                       R19 R18 K29 ["onDeleteTag"]
+      122 CALL                             R16 2 1
+      123 SETTABLEKS                       R16 R15 K24 ["SearchBar"]
+      125 MOVE                             R16 R11
+      126 JUMPIFNOT                        R16 ; [+31]
+      127 GETUPVAL                         R16 0
+      128 GETTABLEKS                       R16 R16 K19 ["createElement"]
+      130 GETUPVAL                         R17 2
+      131 DUPTABLE                         R18 K38 [{"Size", "Position", "Items", "GetKey", "SearchTerm", "onItemClicked", "closeDropdown"}]
+      132 GETIMPORT                        R19 K14 [UDim2.new]
+      134 LOADN                            R20 0
+      135 MOVE                             R21 R1
+      136 LOADN                            R22 0
+      137 LOADN                            R23 0
+      138 CALL                             R19 4 1
+      139 SETTABLEKS                       R19 R18 K22 ["Size"]
+      141 SETTABLEKS                       R10 R18 K33 ["Position"]
+      143 SETTABLEKS                       R6 R18 K34 ["Items"]
+      145 SETTABLEKS                       R8 R18 K9 ["GetKey"]
+      147 SETTABLEKS                       R4 R18 K35 ["SearchTerm"]
+      149 GETTABLEKS                       R19 R0 K39 ["onDropdownClicked"]
+      151 SETTABLEKS                       R19 R18 K36 ["onItemClicked"]
+      153 GETTABLEKS                       R19 R0 K37 ["closeDropdown"]
+      155 SETTABLEKS                       R19 R18 K37 ["closeDropdown"]
+      157 CALL                             R16 2 1
+      158 SETTABLEKS                       R16 R15 K25 ["Dropdown"]
+      160 CALL                             R12 3 -1
+      161 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

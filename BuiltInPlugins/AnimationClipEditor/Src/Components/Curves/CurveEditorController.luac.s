@@ -1840,7 +1840,7 @@ PROTO_53:
       359 SETTABLEKS                       R40 R39 K106 ["ScaleType"]
       361 CALL                             R37 2 1
       362 SETTABLEKS                       R37 R36 K70 ["PositionScale"]
-      364 JUMPIFNOT                        R4 ; [+82]
+      364 JUMPIFNOT                        R4 ; [+84]
       365 GETUPVAL                         R37 2
       366 GETTABLEKS                       R37 R37 K31 ["createElement"]
       368 GETUPVAL                         R38 8
@@ -1853,198 +1853,200 @@ PROTO_53:
       377 LOADN                            R44 0
       378 CALL                             R40 4 1
       379 SETTABLEKS                       R40 R39 K33 ["Size"]
-      381 GETIMPORT                        R40 K122 [UDim2.fromOffset]
-      383 GETTABLEKS                       R42 R1 K9 ["TrackPadding"]
-      385 DIVK                             R41 R42 K109 [2]
-      386 LOADN                            R42 0
-      387 CALL                             R40 2 1
-      388 SETTABLEKS                       R40 R39 K34 ["Position"]
-      390 SETTABLEKS                       R6 R39 K4 ["AbsoluteSize"]
-      392 SETTABLEKS                       R8 R39 K7 ["StartTick"]
-      394 SETTABLEKS                       R9 R39 K8 ["EndTick"]
-      396 SETTABLEKS                       R24 R39 K24 ["MinValue"]
-      398 SETTABLEKS                       R25 R39 K25 ["MaxValue"]
-      400 SETTABLEKS                       R23 R39 K23 ["Tracks"]
-      402 GETTABLEKS                       R40 R1 K104 ["VerticalScroll"]
-      404 SETTABLEKS                       R40 R39 K104 ["VerticalScroll"]
-      406 GETTABLEKS                       R40 R1 K105 ["VerticalZoom"]
-      408 SETTABLEKS                       R40 R39 K105 ["VerticalZoom"]
-      410 SETTABLEKS                       R13 R39 K12 ["SelectedKeyframes"]
-      412 SETTABLEKS                       R27 R39 K28 ["NamedKeyframes"]
-      414 GETTABLEKS                       R40 R1 K112 ["Playhead"]
-      416 SETTABLEKS                       R40 R39 K112 ["Playhead"]
-      418 NOT                              R40 R21
-      419 SETTABLEKS                       R40 R39 K113 ["ShowTooltips"]
-      421 GETTABLEKS                       R40 R0 K123 ["handleKeyframeRightClick"]
-      423 SETTABLEKS                       R40 R39 K114 ["OnKeyRightClick"]
-      425 GETTABLEKS                       R40 R0 K124 ["handleKeyframeInputBegan"]
-      427 SETTABLEKS                       R40 R39 K115 ["OnKeyInputBegan"]
-      429 GETTABLEKS                       R40 R0 K125 ["handleKeyframeInputEnded"]
-      431 SETTABLEKS                       R40 R39 K116 ["OnKeyInputEnded"]
-      433 GETTABLEKS                       R40 R0 K126 ["handleTangentRightClick"]
-      435 SETTABLEKS                       R40 R39 K117 ["OnTangentRightClick"]
-      437 GETTABLEKS                       R40 R0 K127 ["handleTangentInputBegan"]
-      439 SETTABLEKS                       R40 R39 K118 ["OnTangentInputBegan"]
-      441 GETTABLEKS                       R40 R0 K128 ["handleTangentInputEnded"]
-      443 SETTABLEKS                       R40 R39 K119 ["OnTangentInputEnded"]
-      445 CALL                             R37 2 1
-      446 JUMPIF                           R37 ; [+1]
-      447 LOADNIL                          R37
-      448 SETTABLEKS                       R37 R36 K71 ["CurveCanvas"]
-      450 GETUPVAL                         R38 2
-      451 GETTABLEKS                       R38 R38 K31 ["createElement"]
-      453 GETUPVAL                         R39 7
-      454 DUPTABLE                         R40 K131 [{["Size"], ["Width"], ["ParentSize"], ["Position"], ["TickWidthScale"] = 0.7, ["SmallTickWidthScale"] = 0.3, ["MinValue"], ["MaxValue"], ["VerticalScroll"], ["VerticalZoom"], ["ScaleType"], ["ZIndex"] = 4}]
-      455 GETIMPORT                        R41 K58 [UDim2.new]
-      457 LOADN                            R42 0
-      458 GETTABLEKS                       R44 R1 K9 ["TrackPadding"]
-      460 DIVK                             R43 R44 K109 [2]
-      461 LOADN                            R44 1
-      462 LOADN                            R45 0
-      463 CALL                             R41 4 1
-      464 SETTABLEKS                       R41 R40 K33 ["Size"]
-      466 GETTABLEKS                       R42 R1 K9 ["TrackPadding"]
-      468 DIVK                             R41 R42 K109 [2]
-      469 SETTABLEKS                       R41 R40 K98 ["Width"]
-      471 SETTABLEKS                       R6 R40 K99 ["ParentSize"]
-      473 GETIMPORT                        R41 K58 [UDim2.new]
-      475 LOADN                            R42 1
-      476 GETTABLEKS                       R45 R1 K9 ["TrackPadding"]
-      478 MINUS                            R44 R45
-      479 DIVK                             R43 R44 K109 [2]
-      480 LOADN                            R44 0
-      481 LOADN                            R45 0
-      482 CALL                             R41 4 1
-      483 SETTABLEKS                       R41 R40 K34 ["Position"]
-      485 FASTCALL1                        MATH_DEG R24 ; [+3]
-      486 MOVE                             R42 R24
-      487 GETIMPORT                        R41 K134 [math.deg]
-      489 CALL                             R41 1 1
-      490 SETTABLEKS                       R41 R40 K24 ["MinValue"]
-      492 FASTCALL1                        MATH_DEG R25 ; [+3]
-      493 MOVE                             R42 R25
-      494 GETIMPORT                        R41 K134 [math.deg]
-      496 CALL                             R41 1 1
-      497 SETTABLEKS                       R41 R40 K25 ["MaxValue"]
-      499 GETTABLEKS                       R41 R1 K104 ["VerticalScroll"]
-      501 SETTABLEKS                       R41 R40 K104 ["VerticalScroll"]
-      503 GETTABLEKS                       R41 R1 K105 ["VerticalZoom"]
-      505 SETTABLEKS                       R41 R40 K105 ["VerticalZoom"]
-      507 GETUPVAL                         R41 1
-      508 GETTABLEKS                       R41 R41 K110 ["SCALE_TYPE"]
-      510 GETTABLEKS                       R41 R41 K135 ["Angle"]
-      512 SETTABLEKS                       R41 R40 K106 ["ScaleType"]
-      514 CALL                             R38 2 1
-      515 ORK                              R37 R38 K129 []
-      516 SETTABLEKS                       R37 R36 K72 ["RotationScale"]
-      518 MOVE                             R37 R17
-      519 JUMPIFNOT                        R37 ; [+39]
-      520 NOT                              R37 R26
-      521 JUMPIFNOT                        R37 ; [+37]
-      522 GETUPVAL                         R37 2
-      523 GETTABLEKS                       R37 R37 K31 ["createElement"]
-      525 GETUPVAL                         R38 9
-      526 DUPTABLE                         R39 K144 [{["SelectedKeyframes"], ["StartTick"], ["EndTick"], ["UseFullHeight"] = True, ["TrackPadding"], ["Dragging"], ["TimelineUnit"], ["FrameRate"], ["DopeSheetWidth"], ["ZIndex"] = 2, ["ShowSelectionArea"] = True, ["IsChannelAnimation"] = True, ["OnScaleHandleDragStart"], ["OnScaleHandleDragEnd"], ["OnScaleHandleDragMoved"]}]
-      527 SETTABLEKS                       R13 R39 K12 ["SelectedKeyframes"]
-      529 SETTABLEKS                       R8 R39 K7 ["StartTick"]
-      531 SETTABLEKS                       R9 R39 K8 ["EndTick"]
-      533 SETTABLEKS                       R10 R39 K9 ["TrackPadding"]
-      535 OR                               R40 R22 R21
-      536 SETTABLEKS                       R40 R39 K21 ["Dragging"]
-      538 SETTABLEKS                       R20 R39 K20 ["TimelineUnit"]
-      540 SETTABLEKS                       R19 R39 K19 ["FrameRate"]
-      542 GETTABLEKS                       R40 R6 K56 ["X"]
-      544 SETTABLEKS                       R40 R39 K138 ["DopeSheetWidth"]
-      546 GETTABLEKS                       R40 R0 K145 ["onScaleHandleDragStarted"]
-      548 SETTABLEKS                       R40 R39 K141 ["OnScaleHandleDragStart"]
-      550 GETTABLEKS                       R40 R0 K146 ["onScaleHandleDragEnded"]
-      552 SETTABLEKS                       R40 R39 K142 ["OnScaleHandleDragEnd"]
-      554 GETTABLEKS                       R40 R0 K147 ["onScaleHandleDragMoved"]
-      556 SETTABLEKS                       R40 R39 K143 ["OnScaleHandleDragMoved"]
-      558 CALL                             R37 2 1
-      559 SETTABLEKS                       R37 R36 K73 ["ScaleControls"]
-      561 MOVE                             R37 R21
-      562 JUMPIFNOT                        R37 ; [+14]
-      563 GETUPVAL                         R37 2
-      564 GETTABLEKS                       R37 R37 K31 ["createElement"]
-      566 GETUPVAL                         R38 10
-      567 DUPTABLE                         R39 K150 [{"OnDragMoved", "OnDragEnded"}]
-      568 GETTABLEKS                       R40 R0 K151 ["onDragMoved"]
-      570 SETTABLEKS                       R40 R39 K148 ["OnDragMoved"]
-      572 GETTABLEKS                       R40 R0 K152 ["onDragEnded"]
-      574 SETTABLEKS                       R40 R39 K149 ["OnDragEnded"]
-      576 CALL                             R37 2 1
-      577 SETTABLEKS                       R37 R36 K74 ["DragTarget"]
-      579 MOVE                             R37 R26
-      580 JUMPIFNOT                        R37 ; [+29]
-      581 GETUPVAL                         R37 2
-      582 GETTABLEKS                       R37 R37 K31 ["createElement"]
-      584 GETUPVAL                         R38 11
-      585 DUPTABLE                         R39 K156 [{"OnDragMoved", "OnDragEnded", "SelectionStart", "SelectionEnd", "SourceExtents"}]
-      586 GETTABLEKS                       R40 R0 K157 ["onSelectDragMoved"]
-      588 SETTABLEKS                       R40 R39 K148 ["OnDragMoved"]
-      590 GETTABLEKS                       R40 R0 K158 ["onSelectDragEnded"]
-      592 SETTABLEKS                       R40 R39 K149 ["OnDragEnded"]
-      594 GETTABLEKS                       R40 R0 K159 ["selectDragStart"]
-      596 SETTABLEKS                       R40 R39 K153 ["SelectionStart"]
-      598 GETTABLEKS                       R40 R0 K160 ["selectDragEnd"]
-      600 SETTABLEKS                       R40 R39 K154 ["SelectionEnd"]
-      602 GETIMPORT                        R40 K162 [Rect.new]
-      604 MOVE                             R41 R7
-      605 ADD                              R42 R7 R5
-      606 CALL                             R40 2 1
-      607 SETTABLEKS                       R40 R39 K155 ["SourceExtents"]
-      609 CALL                             R37 2 1
-      610 SETTABLEKS                       R37 R36 K75 ["MultiSelectBox"]
-      612 MOVE                             R37 R28
-      613 JUMPIFNOT                        R37 ; [+62]
-      614 GETUPVAL                         R37 2
-      615 GETTABLEKS                       R37 R37 K31 ["createElement"]
-      617 GETUPVAL                         R38 12
-      618 DUPTABLE                         R39 K170 [{"PromptText", "InputText", "NoticeText", "Text", "Buttons", "OnTextSubmitted", "OnClose"}]
-      619 LOADK                            R42 K171 ["Title"]
-      620 LOADK                            R43 K172 ["ChangeDuration"]
-      621 NAMECALL                         R40 R18 K173 ["getText"]
-      623 CALL                             R40 3 1
-      624 SETTABLEKS                       R40 R39 K163 ["PromptText"]
-      626 LOADK                            R42 K171 ["Title"]
-      627 LOADK                            R43 K174 ["NewDuration"]
-      628 NAMECALL                         R40 R18 K173 ["getText"]
-      630 CALL                             R40 3 1
-      631 SETTABLEKS                       R40 R39 K164 ["InputText"]
-      633 LOADK                            R42 K171 ["Title"]
-      634 LOADK                            R43 K175 ["CurrentDuration_Migrated"]
-      635 DUPTABLE                         R44 K177 [{"currentDuration"}]
-      636 SETTABLEKS                       R28 R44 K176 ["currentDuration"]
-      638 NAMECALL                         R40 R18 K173 ["getText"]
-      640 CALL                             R40 4 1
-      641 SETTABLEKS                       R40 R39 K165 ["NoticeText"]
-      643 SETTABLEKS                       R28 R39 K166 ["Text"]
-      645 NEWTABLE                         R40 0 2
-      647 DUPTABLE                         R41 K182 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      648 LOADK                            R44 K183 ["Dialog"]
-      649 LOADK                            R45 K184 ["Cancel"]
-      650 NAMECALL                         R42 R18 K173 ["getText"]
-      652 CALL                             R42 3 1
-      653 SETTABLEKS                       R42 R41 K166 ["Text"]
-      655 DUPTABLE                         R42 K186 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-      656 LOADK                            R45 K183 ["Dialog"]
-      657 LOADK                            R46 K187 ["Save"]
-      658 NAMECALL                         R43 R18 K173 ["getText"]
-      660 CALL                             R43 3 1
-      661 SETTABLEKS                       R43 R42 K166 ["Text"]
-      663 SETLIST                          R40 R41 2 [1]
-      665 SETTABLEKS                       R40 R39 K167 ["Buttons"]
-      667 GETTABLEKS                       R40 R0 K188 ["setSelectedKeyframeDuration"]
-      669 SETTABLEKS                       R40 R39 K168 ["OnTextSubmitted"]
-      671 GETTABLEKS                       R40 R0 K189 ["setChangingDuration"]
-      673 SETTABLEKS                       R40 R39 K169 ["OnClose"]
-      675 CALL                             R37 2 1
-      676 SETTABLEKS                       R37 R36 K76 ["ChangeDurationPrompt"]
-      678 CALL                             R33 3 1
-      679 SETTABLEKS                       R33 R32 K40 ["CanvasContainer"]
-      681 CALL                             R29 3 -1
-      682 RETURN                           R29 -1
+      381 GETIMPORT                        R40 K58 [UDim2.new]
+      383 LOADN                            R41 0
+      384 GETTABLEKS                       R43 R1 K9 ["TrackPadding"]
+      386 DIVK                             R42 R43 K109 [2]
+      387 LOADN                            R43 0
+      388 LOADN                            R44 0
+      389 CALL                             R40 4 1
+      390 SETTABLEKS                       R40 R39 K34 ["Position"]
+      392 SETTABLEKS                       R6 R39 K4 ["AbsoluteSize"]
+      394 SETTABLEKS                       R8 R39 K7 ["StartTick"]
+      396 SETTABLEKS                       R9 R39 K8 ["EndTick"]
+      398 SETTABLEKS                       R24 R39 K24 ["MinValue"]
+      400 SETTABLEKS                       R25 R39 K25 ["MaxValue"]
+      402 SETTABLEKS                       R23 R39 K23 ["Tracks"]
+      404 GETTABLEKS                       R40 R1 K104 ["VerticalScroll"]
+      406 SETTABLEKS                       R40 R39 K104 ["VerticalScroll"]
+      408 GETTABLEKS                       R40 R1 K105 ["VerticalZoom"]
+      410 SETTABLEKS                       R40 R39 K105 ["VerticalZoom"]
+      412 SETTABLEKS                       R13 R39 K12 ["SelectedKeyframes"]
+      414 SETTABLEKS                       R27 R39 K28 ["NamedKeyframes"]
+      416 GETTABLEKS                       R40 R1 K112 ["Playhead"]
+      418 SETTABLEKS                       R40 R39 K112 ["Playhead"]
+      420 NOT                              R40 R21
+      421 SETTABLEKS                       R40 R39 K113 ["ShowTooltips"]
+      423 GETTABLEKS                       R40 R0 K121 ["handleKeyframeRightClick"]
+      425 SETTABLEKS                       R40 R39 K114 ["OnKeyRightClick"]
+      427 GETTABLEKS                       R40 R0 K122 ["handleKeyframeInputBegan"]
+      429 SETTABLEKS                       R40 R39 K115 ["OnKeyInputBegan"]
+      431 GETTABLEKS                       R40 R0 K123 ["handleKeyframeInputEnded"]
+      433 SETTABLEKS                       R40 R39 K116 ["OnKeyInputEnded"]
+      435 GETTABLEKS                       R40 R0 K124 ["handleTangentRightClick"]
+      437 SETTABLEKS                       R40 R39 K117 ["OnTangentRightClick"]
+      439 GETTABLEKS                       R40 R0 K125 ["handleTangentInputBegan"]
+      441 SETTABLEKS                       R40 R39 K118 ["OnTangentInputBegan"]
+      443 GETTABLEKS                       R40 R0 K126 ["handleTangentInputEnded"]
+      445 SETTABLEKS                       R40 R39 K119 ["OnTangentInputEnded"]
+      447 CALL                             R37 2 1
+      448 JUMPIF                           R37 ; [+1]
+      449 LOADNIL                          R37
+      450 SETTABLEKS                       R37 R36 K71 ["CurveCanvas"]
+      452 GETUPVAL                         R38 2
+      453 GETTABLEKS                       R38 R38 K31 ["createElement"]
+      455 GETUPVAL                         R39 7
+      456 DUPTABLE                         R40 K129 [{["Size"], ["Width"], ["ParentSize"], ["Position"], ["TickWidthScale"] = 0.7, ["SmallTickWidthScale"] = 0.3, ["MinValue"], ["MaxValue"], ["VerticalScroll"], ["VerticalZoom"], ["ScaleType"], ["ZIndex"] = 4}]
+      457 GETIMPORT                        R41 K58 [UDim2.new]
+      459 LOADN                            R42 0
+      460 GETTABLEKS                       R44 R1 K9 ["TrackPadding"]
+      462 DIVK                             R43 R44 K109 [2]
+      463 LOADN                            R44 1
+      464 LOADN                            R45 0
+      465 CALL                             R41 4 1
+      466 SETTABLEKS                       R41 R40 K33 ["Size"]
+      468 GETTABLEKS                       R42 R1 K9 ["TrackPadding"]
+      470 DIVK                             R41 R42 K109 [2]
+      471 SETTABLEKS                       R41 R40 K98 ["Width"]
+      473 SETTABLEKS                       R6 R40 K99 ["ParentSize"]
+      475 GETIMPORT                        R41 K58 [UDim2.new]
+      477 LOADN                            R42 1
+      478 GETTABLEKS                       R45 R1 K9 ["TrackPadding"]
+      480 MINUS                            R44 R45
+      481 DIVK                             R43 R44 K109 [2]
+      482 LOADN                            R44 0
+      483 LOADN                            R45 0
+      484 CALL                             R41 4 1
+      485 SETTABLEKS                       R41 R40 K34 ["Position"]
+      487 FASTCALL1                        MATH_DEG R24 ; [+3]
+      488 MOVE                             R42 R24
+      489 GETIMPORT                        R41 K132 [math.deg]
+      491 CALL                             R41 1 1
+      492 SETTABLEKS                       R41 R40 K24 ["MinValue"]
+      494 FASTCALL1                        MATH_DEG R25 ; [+3]
+      495 MOVE                             R42 R25
+      496 GETIMPORT                        R41 K132 [math.deg]
+      498 CALL                             R41 1 1
+      499 SETTABLEKS                       R41 R40 K25 ["MaxValue"]
+      501 GETTABLEKS                       R41 R1 K104 ["VerticalScroll"]
+      503 SETTABLEKS                       R41 R40 K104 ["VerticalScroll"]
+      505 GETTABLEKS                       R41 R1 K105 ["VerticalZoom"]
+      507 SETTABLEKS                       R41 R40 K105 ["VerticalZoom"]
+      509 GETUPVAL                         R41 1
+      510 GETTABLEKS                       R41 R41 K110 ["SCALE_TYPE"]
+      512 GETTABLEKS                       R41 R41 K133 ["Angle"]
+      514 SETTABLEKS                       R41 R40 K106 ["ScaleType"]
+      516 CALL                             R38 2 1
+      517 ORK                              R37 R38 K127 []
+      518 SETTABLEKS                       R37 R36 K72 ["RotationScale"]
+      520 MOVE                             R37 R17
+      521 JUMPIFNOT                        R37 ; [+39]
+      522 NOT                              R37 R26
+      523 JUMPIFNOT                        R37 ; [+37]
+      524 GETUPVAL                         R37 2
+      525 GETTABLEKS                       R37 R37 K31 ["createElement"]
+      527 GETUPVAL                         R38 9
+      528 DUPTABLE                         R39 K142 [{["SelectedKeyframes"], ["StartTick"], ["EndTick"], ["UseFullHeight"] = True, ["TrackPadding"], ["Dragging"], ["TimelineUnit"], ["FrameRate"], ["DopeSheetWidth"], ["ZIndex"] = 2, ["ShowSelectionArea"] = True, ["IsChannelAnimation"] = True, ["OnScaleHandleDragStart"], ["OnScaleHandleDragEnd"], ["OnScaleHandleDragMoved"]}]
+      529 SETTABLEKS                       R13 R39 K12 ["SelectedKeyframes"]
+      531 SETTABLEKS                       R8 R39 K7 ["StartTick"]
+      533 SETTABLEKS                       R9 R39 K8 ["EndTick"]
+      535 SETTABLEKS                       R10 R39 K9 ["TrackPadding"]
+      537 OR                               R40 R22 R21
+      538 SETTABLEKS                       R40 R39 K21 ["Dragging"]
+      540 SETTABLEKS                       R20 R39 K20 ["TimelineUnit"]
+      542 SETTABLEKS                       R19 R39 K19 ["FrameRate"]
+      544 GETTABLEKS                       R40 R6 K56 ["X"]
+      546 SETTABLEKS                       R40 R39 K136 ["DopeSheetWidth"]
+      548 GETTABLEKS                       R40 R0 K143 ["onScaleHandleDragStarted"]
+      550 SETTABLEKS                       R40 R39 K139 ["OnScaleHandleDragStart"]
+      552 GETTABLEKS                       R40 R0 K144 ["onScaleHandleDragEnded"]
+      554 SETTABLEKS                       R40 R39 K140 ["OnScaleHandleDragEnd"]
+      556 GETTABLEKS                       R40 R0 K145 ["onScaleHandleDragMoved"]
+      558 SETTABLEKS                       R40 R39 K141 ["OnScaleHandleDragMoved"]
+      560 CALL                             R37 2 1
+      561 SETTABLEKS                       R37 R36 K73 ["ScaleControls"]
+      563 MOVE                             R37 R21
+      564 JUMPIFNOT                        R37 ; [+14]
+      565 GETUPVAL                         R37 2
+      566 GETTABLEKS                       R37 R37 K31 ["createElement"]
+      568 GETUPVAL                         R38 10
+      569 DUPTABLE                         R39 K148 [{"OnDragMoved", "OnDragEnded"}]
+      570 GETTABLEKS                       R40 R0 K149 ["onDragMoved"]
+      572 SETTABLEKS                       R40 R39 K146 ["OnDragMoved"]
+      574 GETTABLEKS                       R40 R0 K150 ["onDragEnded"]
+      576 SETTABLEKS                       R40 R39 K147 ["OnDragEnded"]
+      578 CALL                             R37 2 1
+      579 SETTABLEKS                       R37 R36 K74 ["DragTarget"]
+      581 MOVE                             R37 R26
+      582 JUMPIFNOT                        R37 ; [+29]
+      583 GETUPVAL                         R37 2
+      584 GETTABLEKS                       R37 R37 K31 ["createElement"]
+      586 GETUPVAL                         R38 11
+      587 DUPTABLE                         R39 K154 [{"OnDragMoved", "OnDragEnded", "SelectionStart", "SelectionEnd", "SourceExtents"}]
+      588 GETTABLEKS                       R40 R0 K155 ["onSelectDragMoved"]
+      590 SETTABLEKS                       R40 R39 K146 ["OnDragMoved"]
+      592 GETTABLEKS                       R40 R0 K156 ["onSelectDragEnded"]
+      594 SETTABLEKS                       R40 R39 K147 ["OnDragEnded"]
+      596 GETTABLEKS                       R40 R0 K157 ["selectDragStart"]
+      598 SETTABLEKS                       R40 R39 K151 ["SelectionStart"]
+      600 GETTABLEKS                       R40 R0 K158 ["selectDragEnd"]
+      602 SETTABLEKS                       R40 R39 K152 ["SelectionEnd"]
+      604 GETIMPORT                        R40 K160 [Rect.new]
+      606 MOVE                             R41 R7
+      607 ADD                              R42 R7 R5
+      608 CALL                             R40 2 1
+      609 SETTABLEKS                       R40 R39 K153 ["SourceExtents"]
+      611 CALL                             R37 2 1
+      612 SETTABLEKS                       R37 R36 K75 ["MultiSelectBox"]
+      614 MOVE                             R37 R28
+      615 JUMPIFNOT                        R37 ; [+62]
+      616 GETUPVAL                         R37 2
+      617 GETTABLEKS                       R37 R37 K31 ["createElement"]
+      619 GETUPVAL                         R38 12
+      620 DUPTABLE                         R39 K168 [{"PromptText", "InputText", "NoticeText", "Text", "Buttons", "OnTextSubmitted", "OnClose"}]
+      621 LOADK                            R42 K169 ["Title"]
+      622 LOADK                            R43 K170 ["ChangeDuration"]
+      623 NAMECALL                         R40 R18 K171 ["getText"]
+      625 CALL                             R40 3 1
+      626 SETTABLEKS                       R40 R39 K161 ["PromptText"]
+      628 LOADK                            R42 K169 ["Title"]
+      629 LOADK                            R43 K172 ["NewDuration"]
+      630 NAMECALL                         R40 R18 K171 ["getText"]
+      632 CALL                             R40 3 1
+      633 SETTABLEKS                       R40 R39 K162 ["InputText"]
+      635 LOADK                            R42 K169 ["Title"]
+      636 LOADK                            R43 K173 ["CurrentDuration_Migrated"]
+      637 DUPTABLE                         R44 K175 [{"currentDuration"}]
+      638 SETTABLEKS                       R28 R44 K174 ["currentDuration"]
+      640 NAMECALL                         R40 R18 K171 ["getText"]
+      642 CALL                             R40 4 1
+      643 SETTABLEKS                       R40 R39 K163 ["NoticeText"]
+      645 SETTABLEKS                       R28 R39 K164 ["Text"]
+      647 NEWTABLE                         R40 0 2
+      649 DUPTABLE                         R41 K180 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      650 LOADK                            R44 K181 ["Dialog"]
+      651 LOADK                            R45 K182 ["Cancel"]
+      652 NAMECALL                         R42 R18 K171 ["getText"]
+      654 CALL                             R42 3 1
+      655 SETTABLEKS                       R42 R41 K164 ["Text"]
+      657 DUPTABLE                         R42 K184 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+      658 LOADK                            R45 K181 ["Dialog"]
+      659 LOADK                            R46 K185 ["Save"]
+      660 NAMECALL                         R43 R18 K171 ["getText"]
+      662 CALL                             R43 3 1
+      663 SETTABLEKS                       R43 R42 K164 ["Text"]
+      665 SETLIST                          R40 R41 2 [1]
+      667 SETTABLEKS                       R40 R39 K165 ["Buttons"]
+      669 GETTABLEKS                       R40 R0 K186 ["setSelectedKeyframeDuration"]
+      671 SETTABLEKS                       R40 R39 K166 ["OnTextSubmitted"]
+      673 GETTABLEKS                       R40 R0 K187 ["setChangingDuration"]
+      675 SETTABLEKS                       R40 R39 K167 ["OnClose"]
+      677 CALL                             R37 2 1
+      678 SETTABLEKS                       R37 R36 K76 ["ChangeDurationPrompt"]
+      680 CALL                             R33 3 1
+      681 SETTABLEKS                       R33 R32 K40 ["CanvasContainer"]
+      683 CALL                             R29 3 -1
+      684 RETURN                           R29 -1
 
 PROTO_54:
         0 GETTABLEKS                       R1 R0 K0 ["Status"]

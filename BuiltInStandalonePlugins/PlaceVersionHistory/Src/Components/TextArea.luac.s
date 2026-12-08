@@ -312,37 +312,43 @@ MAIN:
        28 GETTABLEKS                       R4 R3 K10 ["Utility"]
        30 GETTABLEKS                       R4 R4 K11 ["normalizeFontFace"]
        32 GETTABLEKS                       R5 R2 K12 ["createNextOrder"]
-       34 GETIMPORT                        R6 K15 [UDim2.fromScale]
+       34 GETIMPORT                        R6 K15 [UDim2.new]
        36 LOADN                            R7 1
        37 LOADN                            R8 0
-       38 CALL                             R6 2 1
-       39 GETIMPORT                        R7 K15 [UDim2.fromScale]
-       41 LOADN                            R8 1
-       42 LOADN                            R9 1
-       43 CALL                             R7 2 1
-       44 GETIMPORT                        R8 K17 [UDim2.new]
-       46 LOADN                            R9 1
-       47 LOADN                            R10 0
-       48 LOADN                            R11 0
-       49 LOADN                            R12 17
-       50 CALL                             R8 4 1
-       51 GETIMPORT                        R9 K15 [UDim2.fromScale]
-       53 LOADN                            R10 1
-       54 LOADN                            R11 0
-       55 CALL                             R9 2 1
-       56 DUPCLOSURE                       R10 K18 [PROTO_0]
-       57 DUPCLOSURE                       R11 K19 [PROTO_1]
-       58 DUPCLOSURE                       R12 K20 [PROTO_5]
-       59 CAPTURE                          VAL R3
-       60 CAPTURE                          VAL R1
-       61 CAPTURE                          VAL R6
-       62 CAPTURE                          VAL R9
-       63 CAPTURE                          VAL R8
-       64 CAPTURE                          VAL R7
-       65 CAPTURE                          VAL R4
-       66 DUPCLOSURE                       R13 K21 [PROTO_6]
-       67 CAPTURE                          VAL R5
-       68 CAPTURE                          VAL R1
-       69 CAPTURE                          VAL R3
-       70 CAPTURE                          VAL R12
-       71 RETURN                           R13 1
+       38 LOADN                            R9 0
+       39 LOADN                            R10 0
+       40 CALL                             R6 4 1
+       41 GETIMPORT                        R7 K15 [UDim2.new]
+       43 LOADN                            R8 1
+       44 LOADN                            R9 0
+       45 LOADN                            R10 1
+       46 LOADN                            R11 0
+       47 CALL                             R7 4 1
+       48 GETIMPORT                        R8 K15 [UDim2.new]
+       50 LOADN                            R9 1
+       51 LOADN                            R10 0
+       52 LOADN                            R11 0
+       53 LOADN                            R12 17
+       54 CALL                             R8 4 1
+       55 GETIMPORT                        R9 K15 [UDim2.new]
+       57 LOADN                            R10 1
+       58 LOADN                            R11 0
+       59 LOADN                            R12 0
+       60 LOADN                            R13 0
+       61 CALL                             R9 4 1
+       62 DUPCLOSURE                       R10 K16 [PROTO_0]
+       63 DUPCLOSURE                       R11 K17 [PROTO_1]
+       64 DUPCLOSURE                       R12 K18 [PROTO_5]
+       65 CAPTURE                          VAL R3
+       66 CAPTURE                          VAL R1
+       67 CAPTURE                          VAL R6
+       68 CAPTURE                          VAL R9
+       69 CAPTURE                          VAL R8
+       70 CAPTURE                          VAL R7
+       71 CAPTURE                          VAL R4
+       72 DUPCLOSURE                       R13 K19 [PROTO_6]
+       73 CAPTURE                          VAL R5
+       74 CAPTURE                          VAL R1
+       75 CAPTURE                          VAL R3
+       76 CAPTURE                          VAL R12
+       77 RETURN                           R13 1

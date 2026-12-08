@@ -212,147 +212,149 @@ PROTO_7:
        94 NEWTABLE                         R13 8 0
        96 GETTABLEKS                       R14 R0 K8 ["ZIndex"]
        98 SETTABLEKS                       R14 R13 K8 ["ZIndex"]
-      100 GETIMPORT                        R14 K11 [UDim2.fromOffset]
+      100 GETIMPORT                        R14 K11 [UDim2.new]
       102 LOADN                            R15 0
-      103 GETUPVAL                         R16 7
-      104 GETTABLEKS                       R16 R16 K12 ["searchBarHeight"]
-      106 CALL                             R14 2 1
-      107 SETTABLEKS                       R14 R13 K13 ["Size"]
-      109 GETTABLEKS                       R14 R0 K14 ["Visible"]
-      111 SETTABLEKS                       R14 R13 K14 ["Visible"]
-      113 GETUPVAL                         R14 2
-      114 GETTABLEKS                       R14 R14 K15 ["Change"]
-      116 GETTABLEKS                       R14 R14 K16 ["AbsoluteSize"]
-      118 GETTABLEKS                       R15 R0 K17 ["onSizeChanged"]
-      120 SETTABLE                         R15 R13 R14
-      121 GETUPVAL                         R14 2
-      122 GETTABLEKS                       R14 R14 K18 ["Tag"]
-      124 LOADK                            R15 K19 ["X-FitX X-Row X-Middle X-Left FindReplaceAll-NavigationControls data-testid=NavigationControlsFrame"]
-      125 SETTABLE                         R15 R13 R14
-      126 DUPTABLE                         R14 K23 [{"ResultsLabel", "FindPreviousButton", "FindNextButton"}]
-      127 GETUPVAL                         R15 6
-      128 LOADK                            R16 K24 ["TextLabel"]
-      129 NEWTABLE                         R17 4 0
-      131 MOVE                             R18 R2
-      132 CALL                             R18 0 1
-      133 SETTABLEKS                       R18 R17 K25 ["LayoutOrder"]
-      135 GETUPVAL                         R18 8
-      136 NEWCLOSURE                       R19 P2
-      137 CAPTURE                          VAL R1
-      138 GETTABLEKS                       R20 R0 K5 ["numAllResults"]
-      140 GETTABLEKS                       R20 R20 K26 ["getBinding"]
-      142 CALL                             R20 0 1
-      143 GETTABLEKS                       R21 R0 K27 ["numAllScripts"]
-      145 GETTABLEKS                       R21 R21 K26 ["getBinding"]
-      147 CALL                             R21 0 -1
-      148 CALL                             R18 -1 1
-      149 SETTABLEKS                       R18 R17 K28 ["Text"]
-      151 GETUPVAL                         R18 2
-      152 GETTABLEKS                       R18 R18 K18 ["Tag"]
-      154 LOADK                            R19 K29 ["X-FitX"]
-      155 SETTABLE                         R19 R17 R18
-      156 CALL                             R15 2 1
-      157 SETTABLEKS                       R15 R14 K20 ["ResultsLabel"]
-      159 GETUPVAL                         R15 6
-      160 LOADK                            R16 K30 ["ImageButton"]
-      161 NEWTABLE                         R17 8 0
-      163 MOVE                             R18 R2
-      164 CALL                             R18 0 1
-      165 SETTABLEKS                       R18 R17 K25 ["LayoutOrder"]
-      167 GETUPVAL                         R18 2
-      168 GETTABLEKS                       R18 R18 K31 ["Event"]
-      170 GETTABLEKS                       R18 R18 K32 ["MouseEnter"]
-      172 GETTABLEKS                       R19 R8 K33 ["enable"]
-      174 SETTABLE                         R19 R17 R18
-      175 GETUPVAL                         R18 2
-      176 GETTABLEKS                       R18 R18 K31 ["Event"]
-      178 GETTABLEKS                       R18 R18 K34 ["MouseLeave"]
-      180 GETTABLEKS                       R19 R8 K35 ["disable"]
-      182 SETTABLE                         R19 R17 R18
-      183 GETUPVAL                         R18 2
-      184 GETTABLEKS                       R18 R18 K31 ["Event"]
-      186 GETTABLEKS                       R18 R18 K36 ["MouseButton1Click"]
-      188 GETTABLEKS                       R19 R0 K37 ["onFindPreviousClicked"]
-      190 SETTABLE                         R19 R17 R18
-      191 GETUPVAL                         R18 2
-      192 GETTABLEKS                       R18 R18 K18 ["Tag"]
-      194 LOADK                            R19 K38 ["data-testid=FindPreviousButton"]
-      195 SETTABLE                         R19 R17 R18
-      196 SETTABLEKS                       R4 R17 K39 ["ref"]
-      198 DUPTABLE                         R18 K41 [{"Icon"}]
-      199 GETUPVAL                         R19 6
-      200 LOADK                            R20 K42 ["ImageLabel"]
-      201 NEWTABLE                         R21 2 0
-      203 GETUPVAL                         R22 8
-      204 DUPCLOSURE                       R23 K43 [PROTO_5]
-      205 CAPTURE                          UPVAL U7
-      206 GETTABLEKS                       R24 R0 K4 ["selection"]
-      208 GETTABLEKS                       R24 R24 K26 ["getBinding"]
-      210 CALL                             R24 0 1
-      211 GETTABLEKS                       R25 R0 K5 ["numAllResults"]
-      213 GETTABLEKS                       R25 R25 K26 ["getBinding"]
-      215 CALL                             R25 0 -1
-      216 CALL                             R22 -1 1
-      217 SETTABLEKS                       R22 R21 K44 ["ImageTransparency"]
-      219 GETUPVAL                         R22 2
-      220 GETTABLEKS                       R22 R22 K18 ["Tag"]
-      222 LOADK                            R23 K45 ["X-AnchorCenter FindReplaceAll-Icon FindReplaceAll-Content-Standard FindReplaceAll-BG-Input FindPreviousIcon"]
-      223 SETTABLE                         R23 R21 R22
-      224 CALL                             R19 2 1
-      225 SETTABLEKS                       R19 R18 K40 ["Icon"]
-      227 CALL                             R15 3 1
-      228 SETTABLEKS                       R15 R14 K21 ["FindPreviousButton"]
-      230 GETUPVAL                         R15 6
-      231 LOADK                            R16 K30 ["ImageButton"]
-      232 NEWTABLE                         R17 8 0
-      234 MOVE                             R18 R2
-      235 CALL                             R18 0 1
-      236 SETTABLEKS                       R18 R17 K25 ["LayoutOrder"]
-      238 GETUPVAL                         R18 2
-      239 GETTABLEKS                       R18 R18 K31 ["Event"]
-      241 GETTABLEKS                       R18 R18 K32 ["MouseEnter"]
-      243 GETTABLEKS                       R19 R7 K33 ["enable"]
-      245 SETTABLE                         R19 R17 R18
-      246 GETUPVAL                         R18 2
-      247 GETTABLEKS                       R18 R18 K31 ["Event"]
-      249 GETTABLEKS                       R18 R18 K34 ["MouseLeave"]
-      251 GETTABLEKS                       R19 R7 K35 ["disable"]
-      253 SETTABLE                         R19 R17 R18
-      254 GETUPVAL                         R18 2
-      255 GETTABLEKS                       R18 R18 K31 ["Event"]
-      257 GETTABLEKS                       R18 R18 K36 ["MouseButton1Click"]
-      259 GETTABLEKS                       R19 R0 K46 ["onFindNextClicked"]
-      261 SETTABLE                         R19 R17 R18
-      262 GETUPVAL                         R18 2
-      263 GETTABLEKS                       R18 R18 K18 ["Tag"]
-      265 LOADK                            R19 K47 ["data-testid=FindNextButton"]
-      266 SETTABLE                         R19 R17 R18
-      267 SETTABLEKS                       R3 R17 K39 ["ref"]
-      269 DUPTABLE                         R18 K41 [{"Icon"}]
-      270 GETUPVAL                         R19 6
-      271 LOADK                            R20 K42 ["ImageLabel"]
-      272 NEWTABLE                         R21 2 0
-      274 GETUPVAL                         R22 8
-      275 DUPCLOSURE                       R23 K48 [PROTO_6]
-      276 CAPTURE                          UPVAL U7
-      277 GETTABLEKS                       R24 R0 K4 ["selection"]
-      279 GETTABLEKS                       R24 R24 K26 ["getBinding"]
-      281 CALL                             R24 0 1
-      282 GETTABLEKS                       R25 R0 K5 ["numAllResults"]
-      284 GETTABLEKS                       R25 R25 K26 ["getBinding"]
-      286 CALL                             R25 0 -1
-      287 CALL                             R22 -1 1
-      288 SETTABLEKS                       R22 R21 K44 ["ImageTransparency"]
-      290 GETUPVAL                         R22 2
-      291 GETTABLEKS                       R22 R22 K18 ["Tag"]
-      293 LOADK                            R23 K49 ["X-AnchorCenter FindReplaceAll-Icon FindReplaceAll-Content-Standard FindReplaceAll-BG-Input FindNextIcon"]
-      294 SETTABLE                         R23 R21 R22
-      295 CALL                             R19 2 1
-      296 SETTABLEKS                       R19 R18 K40 ["Icon"]
-      298 CALL                             R15 3 1
-      299 SETTABLEKS                       R15 R14 K22 ["FindNextButton"]
-      301 CALL                             R11 3 -1
-      302 RETURN                           R11 -1
+      103 LOADN                            R16 0
+      104 LOADN                            R17 0
+      105 GETUPVAL                         R18 7
+      106 GETTABLEKS                       R18 R18 K12 ["searchBarHeight"]
+      108 CALL                             R14 4 1
+      109 SETTABLEKS                       R14 R13 K13 ["Size"]
+      111 GETTABLEKS                       R14 R0 K14 ["Visible"]
+      113 SETTABLEKS                       R14 R13 K14 ["Visible"]
+      115 GETUPVAL                         R14 2
+      116 GETTABLEKS                       R14 R14 K15 ["Change"]
+      118 GETTABLEKS                       R14 R14 K16 ["AbsoluteSize"]
+      120 GETTABLEKS                       R15 R0 K17 ["onSizeChanged"]
+      122 SETTABLE                         R15 R13 R14
+      123 GETUPVAL                         R14 2
+      124 GETTABLEKS                       R14 R14 K18 ["Tag"]
+      126 LOADK                            R15 K19 ["X-FitX X-Row X-Middle X-Left FindReplaceAll-NavigationControls data-testid=NavigationControlsFrame"]
+      127 SETTABLE                         R15 R13 R14
+      128 DUPTABLE                         R14 K23 [{"ResultsLabel", "FindPreviousButton", "FindNextButton"}]
+      129 GETUPVAL                         R15 6
+      130 LOADK                            R16 K24 ["TextLabel"]
+      131 NEWTABLE                         R17 4 0
+      133 MOVE                             R18 R2
+      134 CALL                             R18 0 1
+      135 SETTABLEKS                       R18 R17 K25 ["LayoutOrder"]
+      137 GETUPVAL                         R18 8
+      138 NEWCLOSURE                       R19 P2
+      139 CAPTURE                          VAL R1
+      140 GETTABLEKS                       R20 R0 K5 ["numAllResults"]
+      142 GETTABLEKS                       R20 R20 K26 ["getBinding"]
+      144 CALL                             R20 0 1
+      145 GETTABLEKS                       R21 R0 K27 ["numAllScripts"]
+      147 GETTABLEKS                       R21 R21 K26 ["getBinding"]
+      149 CALL                             R21 0 -1
+      150 CALL                             R18 -1 1
+      151 SETTABLEKS                       R18 R17 K28 ["Text"]
+      153 GETUPVAL                         R18 2
+      154 GETTABLEKS                       R18 R18 K18 ["Tag"]
+      156 LOADK                            R19 K29 ["X-FitX"]
+      157 SETTABLE                         R19 R17 R18
+      158 CALL                             R15 2 1
+      159 SETTABLEKS                       R15 R14 K20 ["ResultsLabel"]
+      161 GETUPVAL                         R15 6
+      162 LOADK                            R16 K30 ["ImageButton"]
+      163 NEWTABLE                         R17 8 0
+      165 MOVE                             R18 R2
+      166 CALL                             R18 0 1
+      167 SETTABLEKS                       R18 R17 K25 ["LayoutOrder"]
+      169 GETUPVAL                         R18 2
+      170 GETTABLEKS                       R18 R18 K31 ["Event"]
+      172 GETTABLEKS                       R18 R18 K32 ["MouseEnter"]
+      174 GETTABLEKS                       R19 R8 K33 ["enable"]
+      176 SETTABLE                         R19 R17 R18
+      177 GETUPVAL                         R18 2
+      178 GETTABLEKS                       R18 R18 K31 ["Event"]
+      180 GETTABLEKS                       R18 R18 K34 ["MouseLeave"]
+      182 GETTABLEKS                       R19 R8 K35 ["disable"]
+      184 SETTABLE                         R19 R17 R18
+      185 GETUPVAL                         R18 2
+      186 GETTABLEKS                       R18 R18 K31 ["Event"]
+      188 GETTABLEKS                       R18 R18 K36 ["MouseButton1Click"]
+      190 GETTABLEKS                       R19 R0 K37 ["onFindPreviousClicked"]
+      192 SETTABLE                         R19 R17 R18
+      193 GETUPVAL                         R18 2
+      194 GETTABLEKS                       R18 R18 K18 ["Tag"]
+      196 LOADK                            R19 K38 ["data-testid=FindPreviousButton"]
+      197 SETTABLE                         R19 R17 R18
+      198 SETTABLEKS                       R4 R17 K39 ["ref"]
+      200 DUPTABLE                         R18 K41 [{"Icon"}]
+      201 GETUPVAL                         R19 6
+      202 LOADK                            R20 K42 ["ImageLabel"]
+      203 NEWTABLE                         R21 2 0
+      205 GETUPVAL                         R22 8
+      206 DUPCLOSURE                       R23 K43 [PROTO_5]
+      207 CAPTURE                          UPVAL U7
+      208 GETTABLEKS                       R24 R0 K4 ["selection"]
+      210 GETTABLEKS                       R24 R24 K26 ["getBinding"]
+      212 CALL                             R24 0 1
+      213 GETTABLEKS                       R25 R0 K5 ["numAllResults"]
+      215 GETTABLEKS                       R25 R25 K26 ["getBinding"]
+      217 CALL                             R25 0 -1
+      218 CALL                             R22 -1 1
+      219 SETTABLEKS                       R22 R21 K44 ["ImageTransparency"]
+      221 GETUPVAL                         R22 2
+      222 GETTABLEKS                       R22 R22 K18 ["Tag"]
+      224 LOADK                            R23 K45 ["X-AnchorCenter FindReplaceAll-Icon FindReplaceAll-Content-Standard FindReplaceAll-BG-Input FindPreviousIcon"]
+      225 SETTABLE                         R23 R21 R22
+      226 CALL                             R19 2 1
+      227 SETTABLEKS                       R19 R18 K40 ["Icon"]
+      229 CALL                             R15 3 1
+      230 SETTABLEKS                       R15 R14 K21 ["FindPreviousButton"]
+      232 GETUPVAL                         R15 6
+      233 LOADK                            R16 K30 ["ImageButton"]
+      234 NEWTABLE                         R17 8 0
+      236 MOVE                             R18 R2
+      237 CALL                             R18 0 1
+      238 SETTABLEKS                       R18 R17 K25 ["LayoutOrder"]
+      240 GETUPVAL                         R18 2
+      241 GETTABLEKS                       R18 R18 K31 ["Event"]
+      243 GETTABLEKS                       R18 R18 K32 ["MouseEnter"]
+      245 GETTABLEKS                       R19 R7 K33 ["enable"]
+      247 SETTABLE                         R19 R17 R18
+      248 GETUPVAL                         R18 2
+      249 GETTABLEKS                       R18 R18 K31 ["Event"]
+      251 GETTABLEKS                       R18 R18 K34 ["MouseLeave"]
+      253 GETTABLEKS                       R19 R7 K35 ["disable"]
+      255 SETTABLE                         R19 R17 R18
+      256 GETUPVAL                         R18 2
+      257 GETTABLEKS                       R18 R18 K31 ["Event"]
+      259 GETTABLEKS                       R18 R18 K36 ["MouseButton1Click"]
+      261 GETTABLEKS                       R19 R0 K46 ["onFindNextClicked"]
+      263 SETTABLE                         R19 R17 R18
+      264 GETUPVAL                         R18 2
+      265 GETTABLEKS                       R18 R18 K18 ["Tag"]
+      267 LOADK                            R19 K47 ["data-testid=FindNextButton"]
+      268 SETTABLE                         R19 R17 R18
+      269 SETTABLEKS                       R3 R17 K39 ["ref"]
+      271 DUPTABLE                         R18 K41 [{"Icon"}]
+      272 GETUPVAL                         R19 6
+      273 LOADK                            R20 K42 ["ImageLabel"]
+      274 NEWTABLE                         R21 2 0
+      276 GETUPVAL                         R22 8
+      277 DUPCLOSURE                       R23 K48 [PROTO_6]
+      278 CAPTURE                          UPVAL U7
+      279 GETTABLEKS                       R24 R0 K4 ["selection"]
+      281 GETTABLEKS                       R24 R24 K26 ["getBinding"]
+      283 CALL                             R24 0 1
+      284 GETTABLEKS                       R25 R0 K5 ["numAllResults"]
+      286 GETTABLEKS                       R25 R25 K26 ["getBinding"]
+      288 CALL                             R25 0 -1
+      289 CALL                             R22 -1 1
+      290 SETTABLEKS                       R22 R21 K44 ["ImageTransparency"]
+      292 GETUPVAL                         R22 2
+      293 GETTABLEKS                       R22 R22 K18 ["Tag"]
+      295 LOADK                            R23 K49 ["X-AnchorCenter FindReplaceAll-Icon FindReplaceAll-Content-Standard FindReplaceAll-BG-Input FindNextIcon"]
+      296 SETTABLE                         R23 R21 R22
+      297 CALL                             R19 2 1
+      298 SETTABLEKS                       R19 R18 K40 ["Icon"]
+      300 CALL                             R15 3 1
+      301 SETTABLEKS                       R15 R14 K22 ["FindNextButton"]
+      303 CALL                             R11 3 -1
+      304 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -274,46 +274,6 @@ PROTO_6:
        45 RETURN                           R0 0
 
 PROTO_7:
-        0 GETUPVAL                         R2 0
-        1 MUL                              R1 R0 R2
-        2 GETUPVAL                         R2 1
-        3 JUMPIF                           R2 ; [+1]
-        4 RETURN                           R0 0
-        5 LOADN                            R3 0
-        6 GETUPVAL                         R5 2
-        7 GETTABLEKS                       R5 R5 K0 ["AbsoluteCanvasSize"]
-        9 GETTABLEKS                       R5 R5 K1 ["Y"]
-       11 GETUPVAL                         R6 2
-       12 GETTABLEKS                       R6 R6 K2 ["AbsoluteWindowSize"]
-       14 GETTABLEKS                       R6 R6 K1 ["Y"]
-       16 SUB                              R4 R5 R6
-       17 FASTCALL2                        MATH_MAX R3 R4 ; [+3]
-       19 GETIMPORT                        R2 K5 [math.max]
-       21 CALL                             R2 2 1
-       22 GETUPVAL                         R5 2
-       23 GETTABLEKS                       R5 R5 K6 ["CanvasPosition"]
-       25 GETTABLEKS                       R5 R5 K1 ["Y"]
-       27 ADD                              R4 R5 R1
-       28 LOADN                            R5 0
-       29 FASTCALL3                        MATH_CLAMP R4 R5 R2
-       31 MOVE                             R6 R2
-       32 GETIMPORT                        R3 K8 [math.clamp]
-       34 CALL                             R3 3 1
-       35 GETUPVAL                         R4 2
-       36 GETIMPORT                        R5 K11 [Vector2.new]
-       38 GETUPVAL                         R6 2
-       39 GETTABLEKS                       R6 R6 K6 ["CanvasPosition"]
-       41 GETTABLEKS                       R6 R6 K12 ["X"]
-       43 MOVE                             R7 R3
-       44 CALL                             R5 2 1
-       45 SETTABLEKS                       R5 R4 K6 ["CanvasPosition"]
-       47 RETURN                           R0 0
-
-PROTO_8:
-        0 GETUPVAL                         R0 0
-        1 RETURN                           R0 1
-
-PROTO_9:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["Disconnect"]
         3 CALL                             R0 1 0
@@ -340,7 +300,7 @@ PROTO_9:
        30 CALL                             R0 1 0
        31 RETURN                           R0 0
 
-PROTO_10:
+PROTO_8:
         0 GETIMPORT                        R3 K2 [Instance.new]
         2 LOADK                            R4 K3 ["Frame"]
         3 CALL                             R3 1 1
@@ -385,152 +345,148 @@ PROTO_10:
        59 GETIMPORT                        R7 K19 [UDim2.new]
        61 CALL                             R7 0 1
        62 SETTABLEKS                       R7 R6 K20 ["CanvasSize"]
-       64 GETIMPORT                        R7 K22 [UDim2.fromScale]
+       64 GETIMPORT                        R7 K19 [UDim2.new]
        66 LOADN                            R8 1
        67 LOADN                            R9 0
-       68 CALL                             R7 2 1
-       69 SETTABLEKS                       R7 R6 K23 ["Position"]
-       71 GETIMPORT                        R7 K25 [Vector2.new]
-       73 LOADN                            R8 1
-       74 LOADN                            R9 0
-       75 CALL                             R7 2 1
-       76 SETTABLEKS                       R7 R6 K26 ["AnchorPoint"]
-       78 GETIMPORT                        R7 K30 [Enum.AutomaticSize.XY]
-       80 SETTABLEKS                       R7 R6 K31 ["AutomaticCanvasSize"]
-       82 GETIMPORT                        R7 K34 [Enum.ScrollingDirection.Y]
-       84 SETTABLEKS                       R7 R6 K32 ["ScrollingDirection"]
-       86 LOADB                            R7 1
-       87 SETTABLEKS                       R7 R6 K7 ["ClipsDescendants"]
-       89 LOADB                            R7 1
-       90 SETTABLEKS                       R7 R6 K35 ["Active"]
-       92 LOADN                            R7 1
-       93 SETTABLEKS                       R7 R6 K5 ["BackgroundTransparency"]
-       95 LOADN                            R7 0
-       96 SETTABLEKS                       R7 R6 K6 ["BorderSizePixel"]
-       98 SETTABLEKS                       R3 R6 K9 ["Parent"]
-      100 GETIMPORT                        R7 K2 [Instance.new]
-      102 LOADK                            R8 K3 ["Frame"]
-      103 CALL                             R7 1 1
-      104 GETIMPORT                        R8 K30 [Enum.AutomaticSize.XY]
-      106 SETTABLEKS                       R8 R7 K28 ["AutomaticSize"]
-      108 GETIMPORT                        R8 K37 [UDim2.fromOffset]
-      110 LOADN                            R9 0
-      111 LOADN                            R10 0
-      112 CALL                             R8 2 1
-      113 SETTABLEKS                       R8 R7 K38 ["Size"]
-      115 GETIMPORT                        R8 K22 [UDim2.fromScale]
-      117 LOADN                            R9 1
-      118 LOADN                            R10 0
-      119 CALL                             R8 2 1
-      120 SETTABLEKS                       R8 R7 K23 ["Position"]
-      122 GETIMPORT                        R8 K25 [Vector2.new]
-      124 LOADN                            R9 1
-      125 LOADN                            R10 0
-      126 CALL                             R8 2 1
-      127 SETTABLEKS                       R8 R7 K26 ["AnchorPoint"]
-      129 LOADN                            R8 1
-      130 SETTABLEKS                       R8 R7 K5 ["BackgroundTransparency"]
-      132 LOADN                            R8 0
-      133 SETTABLEKS                       R8 R7 K6 ["BorderSizePixel"]
-      135 SETTABLEKS                       R6 R7 K9 ["Parent"]
-      137 GETIMPORT                        R8 K2 [Instance.new]
-      139 LOADK                            R9 K39 ["UIListLayout"]
-      140 CALL                             R8 1 1
-      141 GETIMPORT                        R9 K42 [Enum.SortOrder.LayoutOrder]
-      143 SETTABLEKS                       R9 R8 K40 ["SortOrder"]
-      145 GETIMPORT                        R9 K45 [Enum.HorizontalAlignment.Left]
-      147 SETTABLEKS                       R9 R8 K43 ["HorizontalAlignment"]
-      149 GETIMPORT                        R9 K48 [Enum.VerticalAlignment.Top]
-      151 SETTABLEKS                       R9 R8 K46 ["VerticalAlignment"]
-      153 GETIMPORT                        R9 K51 [Enum.ItemLineAlignment.Stretch]
-      155 SETTABLEKS                       R9 R8 K49 ["ItemLineAlignment"]
-      157 SETTABLEKS                       R7 R8 K9 ["Parent"]
-      159 GETIMPORT                        R9 K2 [Instance.new]
-      161 LOADK                            R10 K10 ["UIPadding"]
-      162 CALL                             R9 1 1
-      163 SETTABLEKS                       R7 R9 K9 ["Parent"]
-      165 GETIMPORT                        R10 K2 [Instance.new]
-      167 LOADK                            R11 K52 ["UISizeConstraint"]
-      168 CALL                             R10 1 1
-      169 GETIMPORT                        R11 K25 [Vector2.new]
-      171 GETUPVAL                         R12 1
-      172 LOADK                            R13 K53 [Infinity]
-      173 CALL                             R11 2 1
-      174 SETTABLEKS                       R11 R10 K54 ["MaxSize"]
-      176 SETTABLEKS                       R7 R10 K9 ["Parent"]
-      178 NEWTABLE                         R11 0 0
-      180 LOADNIL                          R12
-      181 GETIMPORT                        R13 K56 [Vector2.zero]
-      183 LOADB                            R14 0
-      184 NEWCLOSURE                       R15 P0
-      185 CAPTURE                          UPVAL U1
-      186 CAPTURE                          REF R14
-      187 CAPTURE                          UPVAL U2
-      188 NEWCLOSURE                       R16 P1
-      189 CAPTURE                          VAL R11
-      190 CAPTURE                          VAL R2
-      191 NEWCLOSURE                       R17 P2
-      192 CAPTURE                          REF R12
-      193 CAPTURE                          UPVAL U1
-      194 CAPTURE                          REF R14
-      195 CAPTURE                          UPVAL U2
-      196 CAPTURE                          VAL R11
-      197 NEWCLOSURE                       R18 P3
-      198 CAPTURE                          VAL R0
-      199 CAPTURE                          UPVAL U0
-      200 CAPTURE                          REF R13
-      201 CAPTURE                          REF R14
-      202 CAPTURE                          VAL R9
-      203 CAPTURE                          UPVAL U2
-      204 CAPTURE                          VAL R17
-      205 CAPTURE                          VAL R3
-      206 CAPTURE                          VAL R6
-      207 CAPTURE                          UPVAL U1
-      208 CAPTURE                          UPVAL U3
-      209 LOADK                            R21 K57 ["AbsoluteSize"]
-      210 NAMECALL                         R19 R7 K58 ["GetPropertyChangedSignal"]
-      212 CALL                             R19 2 1
-      213 NEWCLOSURE                       R21 P4
-      214 CAPTURE                          VAL R7
-      215 CAPTURE                          REF R13
-      216 CAPTURE                          VAL R18
-      217 NAMECALL                         R19 R19 K59 ["Connect"]
-      219 CALL                             R19 2 1
-      220 NEWCLOSURE                       R20 P5
-      221 CAPTURE                          REF R12
-      222 CAPTURE                          VAL R3
-      223 CAPTURE                          VAL R4
-      224 CAPTURE                          VAL R11
-      225 CAPTURE                          VAL R2
-      226 CAPTURE                          UPVAL U1
-      227 CAPTURE                          REF R14
-      228 CAPTURE                          UPVAL U2
-      229 CAPTURE                          UPVAL U4
-      230 CAPTURE                          VAL R7
-      231 CAPTURE                          VAL R18
-      232 NEWCLOSURE                       R21 P6
-      233 CAPTURE                          REF R14
-      234 CAPTURE                          VAL R6
-      235 NEWCLOSURE                       R22 P7
-      236 CAPTURE                          UPVAL U5
+       68 LOADN                            R10 0
+       69 LOADN                            R11 0
+       70 CALL                             R7 4 1
+       71 SETTABLEKS                       R7 R6 K21 ["Position"]
+       73 GETIMPORT                        R7 K23 [Vector2.new]
+       75 LOADN                            R8 1
+       76 LOADN                            R9 0
+       77 CALL                             R7 2 1
+       78 SETTABLEKS                       R7 R6 K24 ["AnchorPoint"]
+       80 GETIMPORT                        R7 K28 [Enum.AutomaticSize.XY]
+       82 SETTABLEKS                       R7 R6 K29 ["AutomaticCanvasSize"]
+       84 GETIMPORT                        R7 K32 [Enum.ScrollingDirection.Y]
+       86 SETTABLEKS                       R7 R6 K30 ["ScrollingDirection"]
+       88 LOADB                            R7 1
+       89 SETTABLEKS                       R7 R6 K7 ["ClipsDescendants"]
+       91 LOADB                            R7 1
+       92 SETTABLEKS                       R7 R6 K33 ["Active"]
+       94 LOADN                            R7 1
+       95 SETTABLEKS                       R7 R6 K5 ["BackgroundTransparency"]
+       97 LOADN                            R7 0
+       98 SETTABLEKS                       R7 R6 K6 ["BorderSizePixel"]
+      100 SETTABLEKS                       R3 R6 K9 ["Parent"]
+      102 GETIMPORT                        R7 K2 [Instance.new]
+      104 LOADK                            R8 K3 ["Frame"]
+      105 CALL                             R7 1 1
+      106 GETIMPORT                        R8 K28 [Enum.AutomaticSize.XY]
+      108 SETTABLEKS                       R8 R7 K26 ["AutomaticSize"]
+      110 GETIMPORT                        R8 K35 [UDim2.fromOffset]
+      112 LOADN                            R9 0
+      113 LOADN                            R10 0
+      114 CALL                             R8 2 1
+      115 SETTABLEKS                       R8 R7 K36 ["Size"]
+      117 GETIMPORT                        R8 K19 [UDim2.new]
+      119 LOADN                            R9 1
+      120 LOADN                            R10 0
+      121 LOADN                            R11 0
+      122 LOADN                            R12 0
+      123 CALL                             R8 4 1
+      124 SETTABLEKS                       R8 R7 K21 ["Position"]
+      126 GETIMPORT                        R8 K23 [Vector2.new]
+      128 LOADN                            R9 1
+      129 LOADN                            R10 0
+      130 CALL                             R8 2 1
+      131 SETTABLEKS                       R8 R7 K24 ["AnchorPoint"]
+      133 LOADN                            R8 1
+      134 SETTABLEKS                       R8 R7 K5 ["BackgroundTransparency"]
+      136 LOADN                            R8 0
+      137 SETTABLEKS                       R8 R7 K6 ["BorderSizePixel"]
+      139 SETTABLEKS                       R6 R7 K9 ["Parent"]
+      141 GETIMPORT                        R8 K2 [Instance.new]
+      143 LOADK                            R9 K37 ["UIListLayout"]
+      144 CALL                             R8 1 1
+      145 GETIMPORT                        R9 K40 [Enum.SortOrder.LayoutOrder]
+      147 SETTABLEKS                       R9 R8 K38 ["SortOrder"]
+      149 GETIMPORT                        R9 K43 [Enum.HorizontalAlignment.Left]
+      151 SETTABLEKS                       R9 R8 K41 ["HorizontalAlignment"]
+      153 GETIMPORT                        R9 K46 [Enum.VerticalAlignment.Top]
+      155 SETTABLEKS                       R9 R8 K44 ["VerticalAlignment"]
+      157 GETIMPORT                        R9 K49 [Enum.ItemLineAlignment.Stretch]
+      159 SETTABLEKS                       R9 R8 K47 ["ItemLineAlignment"]
+      161 SETTABLEKS                       R7 R8 K9 ["Parent"]
+      163 GETIMPORT                        R9 K2 [Instance.new]
+      165 LOADK                            R10 K10 ["UIPadding"]
+      166 CALL                             R9 1 1
+      167 SETTABLEKS                       R7 R9 K9 ["Parent"]
+      169 GETIMPORT                        R10 K2 [Instance.new]
+      171 LOADK                            R11 K50 ["UISizeConstraint"]
+      172 CALL                             R10 1 1
+      173 GETIMPORT                        R11 K23 [Vector2.new]
+      175 GETUPVAL                         R12 1
+      176 LOADK                            R13 K51 [Infinity]
+      177 CALL                             R11 2 1
+      178 SETTABLEKS                       R11 R10 K52 ["MaxSize"]
+      180 SETTABLEKS                       R7 R10 K9 ["Parent"]
+      182 NEWTABLE                         R11 0 0
+      184 LOADNIL                          R12
+      185 GETIMPORT                        R13 K54 [Vector2.zero]
+      187 LOADB                            R14 0
+      188 NEWCLOSURE                       R15 P0
+      189 CAPTURE                          UPVAL U1
+      190 CAPTURE                          REF R14
+      191 CAPTURE                          UPVAL U2
+      192 NEWCLOSURE                       R16 P1
+      193 CAPTURE                          VAL R11
+      194 CAPTURE                          VAL R2
+      195 NEWCLOSURE                       R17 P2
+      196 CAPTURE                          REF R12
+      197 CAPTURE                          UPVAL U1
+      198 CAPTURE                          REF R14
+      199 CAPTURE                          UPVAL U2
+      200 CAPTURE                          VAL R11
+      201 NEWCLOSURE                       R18 P3
+      202 CAPTURE                          VAL R0
+      203 CAPTURE                          UPVAL U0
+      204 CAPTURE                          REF R13
+      205 CAPTURE                          REF R14
+      206 CAPTURE                          VAL R9
+      207 CAPTURE                          UPVAL U2
+      208 CAPTURE                          VAL R17
+      209 CAPTURE                          VAL R3
+      210 CAPTURE                          VAL R6
+      211 CAPTURE                          UPVAL U1
+      212 CAPTURE                          UPVAL U3
+      213 LOADK                            R21 K55 ["AbsoluteSize"]
+      214 NAMECALL                         R19 R7 K56 ["GetPropertyChangedSignal"]
+      216 CALL                             R19 2 1
+      217 NEWCLOSURE                       R21 P4
+      218 CAPTURE                          VAL R7
+      219 CAPTURE                          REF R13
+      220 CAPTURE                          VAL R18
+      221 NAMECALL                         R19 R19 K57 ["Connect"]
+      223 CALL                             R19 2 1
+      224 NEWCLOSURE                       R20 P5
+      225 CAPTURE                          REF R12
+      226 CAPTURE                          VAL R3
+      227 CAPTURE                          VAL R4
+      228 CAPTURE                          VAL R11
+      229 CAPTURE                          VAL R2
+      230 CAPTURE                          UPVAL U1
+      231 CAPTURE                          REF R14
+      232 CAPTURE                          UPVAL U2
+      233 CAPTURE                          UPVAL U4
+      234 CAPTURE                          VAL R7
+      235 CAPTURE                          VAL R18
+      236 NEWCLOSURE                       R21 P6
       237 CAPTURE                          REF R14
       238 CAPTURE                          VAL R6
-      239 NEWCLOSURE                       R23 P8
-      240 CAPTURE                          REF R14
-      241 NEWCLOSURE                       R24 P9
-      242 CAPTURE                          VAL R19
-      243 CAPTURE                          VAL R11
-      244 CAPTURE                          VAL R2
-      245 CAPTURE                          VAL R3
-      246 DUPTABLE                         R25 K66 [{"instance", "update", "scrollBy", "scrollByRows", "canScroll", "destroy"}]
-      247 SETTABLEKS                       R3 R25 K60 ["instance"]
-      249 SETTABLEKS                       R20 R25 K61 ["update"]
-      251 SETTABLEKS                       R21 R25 K62 ["scrollBy"]
-      253 SETTABLEKS                       R22 R25 K63 ["scrollByRows"]
-      255 SETTABLEKS                       R23 R25 K64 ["canScroll"]
-      257 SETTABLEKS                       R24 R25 K65 ["destroy"]
-      259 CLOSEUPVALS                      R12
-      260 RETURN                           R25 1
+      239 NEWCLOSURE                       R22 P7
+      240 CAPTURE                          VAL R19
+      241 CAPTURE                          VAL R11
+      242 CAPTURE                          VAL R2
+      243 CAPTURE                          VAL R3
+      244 DUPTABLE                         R23 K62 [{"instance", "update", "scrollBy", "destroy"}]
+      245 SETTABLEKS                       R3 R23 K58 ["instance"]
+      247 SETTABLEKS                       R20 R23 K59 ["update"]
+      249 SETTABLEKS                       R21 R23 K60 ["scrollBy"]
+      251 SETTABLEKS                       R22 R23 K61 ["destroy"]
+      253 CLOSEUPVALS                      R12
+      254 RETURN                           R23 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -574,15 +530,12 @@ MAIN:
        67 LOADN                            R11 2
        68 MUL                              R10 R11 R6
        69 SUB                              R9 R5 R10
-       70 GETTABLEKS                       R10 R4 K22 ["Size"]
-       72 GETTABLEKS                       R10 R10 K25 ["Size_400"]
-       74 DUPCLOSURE                       R11 K26 [PROTO_10]
-       75 CAPTURE                          VAL R6
-       76 CAPTURE                          VAL R9
-       77 CAPTURE                          VAL R8
-       78 CAPTURE                          VAL R7
-       79 CAPTURE                          VAL R3
-       80 CAPTURE                          VAL R10
-       81 DUPTABLE                         R12 K28 [{"create"}]
-       82 SETTABLEKS                       R11 R12 K27 ["create"]
-       84 RETURN                           R12 1
+       70 DUPCLOSURE                       R10 K25 [PROTO_8]
+       71 CAPTURE                          VAL R6
+       72 CAPTURE                          VAL R9
+       73 CAPTURE                          VAL R8
+       74 CAPTURE                          VAL R7
+       75 CAPTURE                          VAL R3
+       76 DUPTABLE                         R11 K27 [{"create"}]
+       77 SETTABLEKS                       R10 R11 K26 ["create"]
+       79 RETURN                           R11 1

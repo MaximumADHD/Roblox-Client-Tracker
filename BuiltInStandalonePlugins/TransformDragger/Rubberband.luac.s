@@ -267,94 +267,110 @@ PROTO_5:
        14 SUB                              R2 R3 R4
        15 GETUPVAL                         R4 2
        16 GETTABLEN                        R3 R4 1
-       17 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       19 LOADN                            R5 2
-       20 ADDK                             R6 R2 K5 [2]
-       21 CALL                             R4 2 1
-       22 SETTABLEKS                       R4 R3 K6 ["Size"]
-       24 GETUPVAL                         R4 2
-       25 GETTABLEN                        R3 R4 2
-       26 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       28 LOADN                            R5 2
-       29 ADDK                             R6 R2 K5 [2]
-       30 CALL                             R4 2 1
-       31 SETTABLEKS                       R4 R3 K6 ["Size"]
-       33 GETUPVAL                         R4 2
-       34 GETTABLEN                        R3 R4 3
-       35 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       37 ADDK                             R5 R1 K5 [2]
-       38 LOADN                            R6 2
-       39 CALL                             R4 2 1
-       40 SETTABLEKS                       R4 R3 K6 ["Size"]
-       42 GETUPVAL                         R4 2
-       43 GETTABLEN                        R3 R4 4
-       44 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       46 ADDK                             R5 R1 K5 [2]
-       47 LOADN                            R6 2
-       48 CALL                             R4 2 1
-       49 SETTABLEKS                       R4 R3 K6 ["Size"]
-       51 GETUPVAL                         R4 2
-       52 GETTABLEN                        R3 R4 1
-       53 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       55 GETUPVAL                         R5 1
-       56 GETTABLEKS                       R5 R5 K0 ["X"]
-       58 GETUPVAL                         R6 1
-       59 GETTABLEKS                       R6 R6 K1 ["Y"]
-       61 CALL                             R4 2 1
-       62 SETTABLEKS                       R4 R3 K7 ["Position"]
-       64 GETUPVAL                         R4 2
-       65 GETTABLEN                        R3 R4 2
-       66 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       68 GETUPVAL                         R6 1
-       69 GETTABLEKS                       R6 R6 K0 ["X"]
-       71 ADD                              R5 R6 R1
-       72 GETUPVAL                         R6 1
-       73 GETTABLEKS                       R6 R6 K1 ["Y"]
-       75 CALL                             R4 2 1
-       76 SETTABLEKS                       R4 R3 K7 ["Position"]
-       78 GETUPVAL                         R4 2
-       79 GETTABLEN                        R3 R4 3
-       80 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       82 GETUPVAL                         R5 1
-       83 GETTABLEKS                       R5 R5 K0 ["X"]
-       85 GETUPVAL                         R6 1
-       86 GETTABLEKS                       R6 R6 K1 ["Y"]
-       88 CALL                             R4 2 1
-       89 SETTABLEKS                       R4 R3 K7 ["Position"]
-       91 GETUPVAL                         R4 2
-       92 GETTABLEN                        R3 R4 4
-       93 GETIMPORT                        R4 K4 [UDim2.fromOffset]
-       95 GETUPVAL                         R5 1
-       96 GETTABLEKS                       R5 R5 K0 ["X"]
-       98 GETUPVAL                         R7 1
-       99 GETTABLEKS                       R7 R7 K1 ["Y"]
-      101 ADD                              R6 R7 R2
-      102 CALL                             R4 2 1
+       17 GETIMPORT                        R4 K4 [UDim2.new]
+       19 LOADN                            R5 0
+       20 LOADN                            R6 2
+       21 LOADN                            R7 0
+       22 ADDK                             R8 R2 K5 [2]
+       23 CALL                             R4 4 1
+       24 SETTABLEKS                       R4 R3 K6 ["Size"]
+       26 GETUPVAL                         R4 2
+       27 GETTABLEN                        R3 R4 2
+       28 GETIMPORT                        R4 K4 [UDim2.new]
+       30 LOADN                            R5 0
+       31 LOADN                            R6 2
+       32 LOADN                            R7 0
+       33 ADDK                             R8 R2 K5 [2]
+       34 CALL                             R4 4 1
+       35 SETTABLEKS                       R4 R3 K6 ["Size"]
+       37 GETUPVAL                         R4 2
+       38 GETTABLEN                        R3 R4 3
+       39 GETIMPORT                        R4 K4 [UDim2.new]
+       41 LOADN                            R5 0
+       42 ADDK                             R6 R1 K5 [2]
+       43 LOADN                            R7 0
+       44 LOADN                            R8 2
+       45 CALL                             R4 4 1
+       46 SETTABLEKS                       R4 R3 K6 ["Size"]
+       48 GETUPVAL                         R4 2
+       49 GETTABLEN                        R3 R4 4
+       50 GETIMPORT                        R4 K4 [UDim2.new]
+       52 LOADN                            R5 0
+       53 ADDK                             R6 R1 K5 [2]
+       54 LOADN                            R7 0
+       55 LOADN                            R8 2
+       56 CALL                             R4 4 1
+       57 SETTABLEKS                       R4 R3 K6 ["Size"]
+       59 GETUPVAL                         R4 2
+       60 GETTABLEN                        R3 R4 1
+       61 GETIMPORT                        R4 K4 [UDim2.new]
+       63 LOADN                            R5 0
+       64 GETUPVAL                         R6 1
+       65 GETTABLEKS                       R6 R6 K0 ["X"]
+       67 LOADN                            R7 0
+       68 GETUPVAL                         R8 1
+       69 GETTABLEKS                       R8 R8 K1 ["Y"]
+       71 CALL                             R4 4 1
+       72 SETTABLEKS                       R4 R3 K7 ["Position"]
+       74 GETUPVAL                         R4 2
+       75 GETTABLEN                        R3 R4 2
+       76 GETIMPORT                        R4 K4 [UDim2.new]
+       78 LOADN                            R5 0
+       79 GETUPVAL                         R7 1
+       80 GETTABLEKS                       R7 R7 K0 ["X"]
+       82 ADD                              R6 R7 R1
+       83 LOADN                            R7 0
+       84 GETUPVAL                         R8 1
+       85 GETTABLEKS                       R8 R8 K1 ["Y"]
+       87 CALL                             R4 4 1
+       88 SETTABLEKS                       R4 R3 K7 ["Position"]
+       90 GETUPVAL                         R4 2
+       91 GETTABLEN                        R3 R4 3
+       92 GETIMPORT                        R4 K4 [UDim2.new]
+       94 LOADN                            R5 0
+       95 GETUPVAL                         R6 1
+       96 GETTABLEKS                       R6 R6 K0 ["X"]
+       98 LOADN                            R7 0
+       99 GETUPVAL                         R8 1
+      100 GETTABLEKS                       R8 R8 K1 ["Y"]
+      102 CALL                             R4 4 1
       103 SETTABLEKS                       R4 R3 K7 ["Position"]
-      105 GETUPVAL                         R3 4
-      106 GETIMPORT                        R4 K9 [workspace]
-      108 GETUPVAL                         R5 1
-      109 MOVE                             R6 R0
-      110 CALL                             R3 3 1
-      111 SETUPVAL                         R3 3
-      112 GETIMPORT                        R4 K11 [game]
-      114 LOADK                            R6 K12 ["Selection"]
-      115 NAMECALL                         R4 R4 K13 ["GetService"]
-      117 CALL                             R4 2 1
-      118 NAMECALL                         R4 R4 K14 ["Get"]
-      120 CALL                             R4 1 1
-      121 LENGTH                           R3 R4
-      122 GETUPVAL                         R5 3
-      123 LENGTH                           R4 R5
-      124 JUMPIFEQ                         R3 R4 ; [+11]
-      126 GETIMPORT                        R3 K11 [game]
-      128 LOADK                            R5 K12 ["Selection"]
-      129 NAMECALL                         R3 R3 K13 ["GetService"]
-      131 CALL                             R3 2 1
-      132 GETUPVAL                         R5 3
-      133 NAMECALL                         R3 R3 K15 ["Set"]
-      135 CALL                             R3 2 0
-      136 RETURN                           R0 0
+      105 GETUPVAL                         R4 2
+      106 GETTABLEN                        R3 R4 4
+      107 GETIMPORT                        R4 K4 [UDim2.new]
+      109 LOADN                            R5 0
+      110 GETUPVAL                         R6 1
+      111 GETTABLEKS                       R6 R6 K0 ["X"]
+      113 LOADN                            R7 0
+      114 GETUPVAL                         R9 1
+      115 GETTABLEKS                       R9 R9 K1 ["Y"]
+      117 ADD                              R8 R9 R2
+      118 CALL                             R4 4 1
+      119 SETTABLEKS                       R4 R3 K7 ["Position"]
+      121 GETUPVAL                         R3 4
+      122 GETIMPORT                        R4 K9 [workspace]
+      124 GETUPVAL                         R5 1
+      125 MOVE                             R6 R0
+      126 CALL                             R3 3 1
+      127 SETUPVAL                         R3 3
+      128 GETIMPORT                        R4 K11 [game]
+      130 LOADK                            R6 K12 ["Selection"]
+      131 NAMECALL                         R4 R4 K13 ["GetService"]
+      133 CALL                             R4 2 1
+      134 NAMECALL                         R4 R4 K14 ["Get"]
+      136 CALL                             R4 1 1
+      137 LENGTH                           R3 R4
+      138 GETUPVAL                         R5 3
+      139 LENGTH                           R4 R5
+      140 JUMPIFEQ                         R3 R4 ; [+11]
+      142 GETIMPORT                        R3 K11 [game]
+      144 LOADK                            R5 K12 ["Selection"]
+      145 NAMECALL                         R3 R3 K13 ["GetService"]
+      147 CALL                             R3 2 1
+      148 GETUPVAL                         R5 3
+      149 NAMECALL                         R3 R3 K15 ["Set"]
+      151 CALL                             R3 2 0
+      152 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

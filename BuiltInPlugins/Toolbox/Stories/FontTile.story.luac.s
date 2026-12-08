@@ -10,54 +10,54 @@ PROTO_0:
        11 DUPTABLE                         R6 K6 [{"AutomaticSize", "BackgroundColor3", "Size"}]
        12 GETIMPORT                        R7 K9 [Enum.AutomaticSize.Y]
        14 SETTABLEKS                       R7 R6 K3 ["AutomaticSize"]
-       16 GETIMPORT                        R7 K12 [Color3.fromRGB]
+       16 GETIMPORT                        R7 K12 [Color3.new]
        18 LOADN                            R8 255
        19 LOADN                            R9 255
        20 LOADN                            R10 255
        21 CALL                             R7 3 1
        22 SETTABLEKS                       R7 R6 K4 ["BackgroundColor3"]
-       24 GETIMPORT                        R7 K15 [UDim2.new]
+       24 GETIMPORT                        R7 K14 [UDim2.new]
        26 LOADN                            R8 1
        27 LOADN                            R9 0
        28 LOADN                            R10 0
        29 LOADN                            R11 0
        30 CALL                             R7 4 1
        31 SETTABLEKS                       R7 R6 K5 ["Size"]
-       33 DUPTABLE                         R7 K18 [{"List", "Padding"}]
+       33 DUPTABLE                         R7 K17 [{"List", "Padding"}]
        34 GETUPVAL                         R8 0
        35 GETTABLEKS                       R8 R8 K0 ["createElement"]
        37 GETUPVAL                         R9 2
-       38 DUPTABLE                         R10 K20 [{"AssetInfo"}]
+       38 DUPTABLE                         R10 K19 [{"AssetInfo"}]
        39 GETUPVAL                         R11 3
-       40 SETTABLEKS                       R11 R10 K19 ["AssetInfo"]
+       40 SETTABLEKS                       R11 R10 K18 ["AssetInfo"]
        42 CALL                             R8 2 1
-       43 SETTABLEKS                       R8 R7 K16 ["List"]
+       43 SETTABLEKS                       R8 R7 K15 ["List"]
        45 GETUPVAL                         R8 0
        46 GETTABLEKS                       R8 R8 K0 ["createElement"]
-       48 LOADK                            R9 K21 ["UIPadding"]
-       49 DUPTABLE                         R10 K26 [{"PaddingTop", "PaddingBottom", "PaddingLeft", "PaddingRight"}]
-       50 GETIMPORT                        R11 K28 [UDim.new]
+       48 LOADK                            R9 K20 ["UIPadding"]
+       49 DUPTABLE                         R10 K25 [{"PaddingTop", "PaddingBottom", "PaddingLeft", "PaddingRight"}]
+       50 GETIMPORT                        R11 K27 [UDim.new]
        52 LOADN                            R12 0
        53 LOADN                            R13 10
        54 CALL                             R11 2 1
-       55 SETTABLEKS                       R11 R10 K22 ["PaddingTop"]
-       57 GETIMPORT                        R11 K28 [UDim.new]
+       55 SETTABLEKS                       R11 R10 K21 ["PaddingTop"]
+       57 GETIMPORT                        R11 K27 [UDim.new]
        59 LOADN                            R12 0
        60 LOADN                            R13 10
        61 CALL                             R11 2 1
-       62 SETTABLEKS                       R11 R10 K23 ["PaddingBottom"]
-       64 GETIMPORT                        R11 K28 [UDim.new]
+       62 SETTABLEKS                       R11 R10 K22 ["PaddingBottom"]
+       64 GETIMPORT                        R11 K27 [UDim.new]
        66 LOADN                            R12 0
        67 LOADN                            R13 10
        68 CALL                             R11 2 1
-       69 SETTABLEKS                       R11 R10 K24 ["PaddingLeft"]
-       71 GETIMPORT                        R11 K28 [UDim.new]
+       69 SETTABLEKS                       R11 R10 K23 ["PaddingLeft"]
+       71 GETIMPORT                        R11 K27 [UDim.new]
        73 LOADN                            R12 0
        74 LOADN                            R13 10
        75 CALL                             R11 2 1
-       76 SETTABLEKS                       R11 R10 K25 ["PaddingRight"]
+       76 SETTABLEKS                       R11 R10 K24 ["PaddingRight"]
        78 CALL                             R8 2 1
-       79 SETTABLEKS                       R8 R7 K17 ["Padding"]
+       79 SETTABLEKS                       R8 R7 K16 ["Padding"]
        81 CALL                             R4 3 1
        82 SETTABLEKS                       R4 R3 K1 ["Frame"]
        84 CALL                             R0 3 -1

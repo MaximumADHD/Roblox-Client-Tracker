@@ -549,7 +549,7 @@ MAIN:
       718 LOADK                            R20 K237 [".DeriveRenderer"]
       719 NEWTABLE                         R21 0 0
       721 NEWTABLE                         R22 0 3
-      723 JUMPIFNOT                        R6 ; [+61]
+      723 JUMPIFNOT                        R6 ; [+65]
       724 MOVE                             R23 R2
       725 LOADK                            R24 K238 [">> .RowButtons"]
       726 DUPTABLE                         R25 K239 [{"AnchorPoint", "Position", "Size", "AutomaticSize"}]
@@ -558,120 +558,124 @@ MAIN:
       730 LOADN                            R28 0
       731 CALL                             R26 2 1
       732 SETTABLEKS                       R26 R25 K64 ["AnchorPoint"]
-      734 GETIMPORT                        R26 K71 [UDim2.fromScale]
+      734 GETIMPORT                        R26 K45 [UDim2.new]
       736 LOADN                            R27 1
       737 LOADN                            R28 0
-      738 CALL                             R26 2 1
-      739 SETTABLEKS                       R26 R25 K65 ["Position"]
-      741 GETIMPORT                        R26 K71 [UDim2.fromScale]
-      743 LOADN                            R27 0
-      744 LOADN                            R28 1
-      745 CALL                             R26 2 1
-      746 SETTABLEKS                       R26 R25 K53 ["Size"]
-      748 GETIMPORT                        R26 K223 [Enum.AutomaticSize.X]
-      750 SETTABLEKS                       R26 R25 K81 ["AutomaticSize"]
-      752 NEWTABLE                         R26 0 1
-      754 MOVE                             R27 R2
-      755 LOADK                            R28 K240 ["::UIListLayout"]
-      756 DUPTABLE                         R29 K245 [{"FillDirection", "Padding", "SortOrder", "HorizontalAlignment", "VerticalAlignment"}]
-      757 GETIMPORT                        R30 K247 [Enum.FillDirection.Horizontal]
-      759 SETTABLEKS                       R30 R29 K241 ["FillDirection"]
-      761 GETIMPORT                        R30 K106 [UDim.new]
-      763 LOADN                            R31 0
-      764 LOADN                            R32 5
-      765 CALL                             R30 2 1
-      766 SETTABLEKS                       R30 R29 K25 ["Padding"]
-      768 GETIMPORT                        R30 K249 [Enum.SortOrder.LayoutOrder]
-      770 SETTABLEKS                       R30 R29 K242 ["SortOrder"]
-      772 GETIMPORT                        R30 K251 [Enum.HorizontalAlignment.Right]
-      774 SETTABLEKS                       R30 R29 K243 ["HorizontalAlignment"]
-      776 GETIMPORT                        R30 K253 [Enum.VerticalAlignment.Center]
-      778 SETTABLEKS                       R30 R29 K244 ["VerticalAlignment"]
-      780 CALL                             R27 2 -1
-      781 SETLIST                          R26 R27 -1 [1]
-      783 CALL                             R23 3 1
-      784 JUMP                             ; [+1]
-      785 LOADNIL                          R23
-      786 JUMPIF                           R6 ; [+5]
-      787 MOVE                             R24 R2
-      788 LOADK                            R25 K254 [">> ImageLabel"]
-      789 DUPTABLE                         R26 K256 [{["ImageTransparency"] = 1}]
-      790 CALL                             R24 2 1
-      791 JUMP                             ; [+1]
-      792 LOADNIL                          R24
-      793 JUMPIF                           R6 ; [+5]
-      794 MOVE                             R25 R2
-      795 LOADK                            R26 K257 [":hover >> ImageLabel"]
-      796 DUPTABLE                         R27 K258 [{["ImageTransparency"] = 0}]
-      797 CALL                             R25 2 1
-      798 JUMP                             ; [+1]
-      799 LOADNIL                          R25
-      800 SETLIST                          R22 R23 3 [1]
-      802 CALL                             R19 3 1
-      803 MOVE                             R20 R2
-      804 LOADK                            R21 K259 [".BreadcrumbRadioSize"]
-      805 DUPTABLE                         R22 K117 [{"Size"}]
-      806 GETIMPORT                        R23 K45 [UDim2.new]
-      808 LOADN                            R24 1
-      809 LOADN                            R25 -80
-      810 LOADN                            R26 1
-      811 LOADN                            R27 0
-      812 CALL                             R23 4 1
-      813 SETTABLEKS                       R23 R22 K53 ["Size"]
-      815 CALL                             R20 2 1
-      816 MOVE                             R21 R2
-      817 LOADK                            R22 K260 [".PropertyCellDisabled >> TextBox"]
-      818 DUPTABLE                         R23 K262 [{["TextTransparency"] = 0.5}]
-      819 CALL                             R21 2 1
-      820 MOVE                             R22 R2
-      821 LOADK                            R23 K263 [".FlexFill"]
-      822 NEWTABLE                         R24 0 0
-      824 NEWTABLE                         R25 0 1
-      826 MOVE                             R26 R2
-      827 LOADK                            R27 K225 ["::UIFlexItem"]
-      828 DUPTABLE                         R28 K265 [{"FlexMode"}]
-      829 GETIMPORT                        R29 K268 [Enum.UIFlexMode.Fill]
-      831 SETTABLEKS                       R29 R28 K264 ["FlexMode"]
-      833 CALL                             R26 2 -1
-      834 SETLIST                          R25 R26 -1 [1]
-      836 CALL                             R22 3 1
-      837 MOVE                             R23 R2
-      838 LOADK                            R24 K269 [".Stroke-Border ::UIStroke"]
-      839 DUPTABLE                         R25 K271 [{["ApplyStrokeMode"], ["Color"] = "$Divider", ["Thickness"] = 1}]
-      840 GETIMPORT                        R26 K192 [Enum.ApplyStrokeMode.Border]
-      842 SETTABLEKS                       R26 R25 K185 ["ApplyStrokeMode"]
-      844 CALL                             R23 2 1
-      845 MOVE                             R24 R2
-      846 LOADK                            R25 K272 [".compact >> .Input"]
-      847 NEWTABLE                         R26 0 0
-      849 NEWTABLE                         R27 0 1
-      851 MOVE                             R28 R2
-      852 LOADK                            R29 K113 ["::UIPadding"]
-      853 DUPTABLE                         R30 K274 [{"PaddingTop", "PaddingBottom", "PaddingRight", "PaddingLeft"}]
-      854 GETIMPORT                        R31 K106 [UDim.new]
-      856 LOADN                            R32 0
-      857 LOADN                            R33 2
-      858 CALL                             R31 2 1
-      859 SETTABLEKS                       R31 R30 K144 ["PaddingTop"]
-      861 GETIMPORT                        R31 K106 [UDim.new]
-      863 LOADN                            R32 0
-      864 LOADN                            R33 2
-      865 CALL                             R31 2 1
-      866 SETTABLEKS                       R31 R30 K273 ["PaddingBottom"]
-      868 GETIMPORT                        R31 K106 [UDim.new]
-      870 LOADN                            R32 0
-      871 LOADN                            R33 5
-      872 CALL                             R31 2 1
-      873 SETTABLEKS                       R31 R30 K217 ["PaddingRight"]
-      875 GETIMPORT                        R31 K106 [UDim.new]
-      877 LOADN                            R32 0
-      878 LOADN                            R33 5
-      879 CALL                             R31 2 1
-      880 SETTABLEKS                       R31 R30 K114 ["PaddingLeft"]
-      882 CALL                             R28 2 -1
-      883 SETLIST                          R27 R28 -1 [1]
-      885 CALL                             R24 3 -1
-      886 SETLIST                          R10 R11 -1 [17]
-      888 MOVE                             R11 R7
-      889 CALL                             R8 3 1
-      890 RETURN                           R8 1
+      738 LOADN                            R29 0
+      739 LOADN                            R30 0
+      740 CALL                             R26 4 1
+      741 SETTABLEKS                       R26 R25 K65 ["Position"]
+      743 GETIMPORT                        R26 K45 [UDim2.new]
+      745 LOADN                            R27 0
+      746 LOADN                            R28 0
+      747 LOADN                            R29 1
+      748 LOADN                            R30 0
+      749 CALL                             R26 4 1
+      750 SETTABLEKS                       R26 R25 K53 ["Size"]
+      752 GETIMPORT                        R26 K223 [Enum.AutomaticSize.X]
+      754 SETTABLEKS                       R26 R25 K81 ["AutomaticSize"]
+      756 NEWTABLE                         R26 0 1
+      758 MOVE                             R27 R2
+      759 LOADK                            R28 K240 ["::UIListLayout"]
+      760 DUPTABLE                         R29 K245 [{"FillDirection", "Padding", "SortOrder", "HorizontalAlignment", "VerticalAlignment"}]
+      761 GETIMPORT                        R30 K247 [Enum.FillDirection.Horizontal]
+      763 SETTABLEKS                       R30 R29 K241 ["FillDirection"]
+      765 GETIMPORT                        R30 K106 [UDim.new]
+      767 LOADN                            R31 0
+      768 LOADN                            R32 5
+      769 CALL                             R30 2 1
+      770 SETTABLEKS                       R30 R29 K25 ["Padding"]
+      772 GETIMPORT                        R30 K249 [Enum.SortOrder.LayoutOrder]
+      774 SETTABLEKS                       R30 R29 K242 ["SortOrder"]
+      776 GETIMPORT                        R30 K251 [Enum.HorizontalAlignment.Right]
+      778 SETTABLEKS                       R30 R29 K243 ["HorizontalAlignment"]
+      780 GETIMPORT                        R30 K253 [Enum.VerticalAlignment.Center]
+      782 SETTABLEKS                       R30 R29 K244 ["VerticalAlignment"]
+      784 CALL                             R27 2 -1
+      785 SETLIST                          R26 R27 -1 [1]
+      787 CALL                             R23 3 1
+      788 JUMP                             ; [+1]
+      789 LOADNIL                          R23
+      790 JUMPIF                           R6 ; [+5]
+      791 MOVE                             R24 R2
+      792 LOADK                            R25 K254 [">> ImageLabel"]
+      793 DUPTABLE                         R26 K256 [{["ImageTransparency"] = 1}]
+      794 CALL                             R24 2 1
+      795 JUMP                             ; [+1]
+      796 LOADNIL                          R24
+      797 JUMPIF                           R6 ; [+5]
+      798 MOVE                             R25 R2
+      799 LOADK                            R26 K257 [":hover >> ImageLabel"]
+      800 DUPTABLE                         R27 K258 [{["ImageTransparency"] = 0}]
+      801 CALL                             R25 2 1
+      802 JUMP                             ; [+1]
+      803 LOADNIL                          R25
+      804 SETLIST                          R22 R23 3 [1]
+      806 CALL                             R19 3 1
+      807 MOVE                             R20 R2
+      808 LOADK                            R21 K259 [".BreadcrumbRadioSize"]
+      809 DUPTABLE                         R22 K117 [{"Size"}]
+      810 GETIMPORT                        R23 K45 [UDim2.new]
+      812 LOADN                            R24 1
+      813 LOADN                            R25 -80
+      814 LOADN                            R26 1
+      815 LOADN                            R27 0
+      816 CALL                             R23 4 1
+      817 SETTABLEKS                       R23 R22 K53 ["Size"]
+      819 CALL                             R20 2 1
+      820 MOVE                             R21 R2
+      821 LOADK                            R22 K260 [".PropertyCellDisabled >> TextBox"]
+      822 DUPTABLE                         R23 K262 [{["TextTransparency"] = 0.5}]
+      823 CALL                             R21 2 1
+      824 MOVE                             R22 R2
+      825 LOADK                            R23 K263 [".FlexFill"]
+      826 NEWTABLE                         R24 0 0
+      828 NEWTABLE                         R25 0 1
+      830 MOVE                             R26 R2
+      831 LOADK                            R27 K225 ["::UIFlexItem"]
+      832 DUPTABLE                         R28 K265 [{"FlexMode"}]
+      833 GETIMPORT                        R29 K268 [Enum.UIFlexMode.Fill]
+      835 SETTABLEKS                       R29 R28 K264 ["FlexMode"]
+      837 CALL                             R26 2 -1
+      838 SETLIST                          R25 R26 -1 [1]
+      840 CALL                             R22 3 1
+      841 MOVE                             R23 R2
+      842 LOADK                            R24 K269 [".Stroke-Border ::UIStroke"]
+      843 DUPTABLE                         R25 K271 [{["ApplyStrokeMode"], ["Color"] = "$Divider", ["Thickness"] = 1}]
+      844 GETIMPORT                        R26 K192 [Enum.ApplyStrokeMode.Border]
+      846 SETTABLEKS                       R26 R25 K185 ["ApplyStrokeMode"]
+      848 CALL                             R23 2 1
+      849 MOVE                             R24 R2
+      850 LOADK                            R25 K272 [".compact >> .Input"]
+      851 NEWTABLE                         R26 0 0
+      853 NEWTABLE                         R27 0 1
+      855 MOVE                             R28 R2
+      856 LOADK                            R29 K113 ["::UIPadding"]
+      857 DUPTABLE                         R30 K274 [{"PaddingTop", "PaddingBottom", "PaddingRight", "PaddingLeft"}]
+      858 GETIMPORT                        R31 K106 [UDim.new]
+      860 LOADN                            R32 0
+      861 LOADN                            R33 2
+      862 CALL                             R31 2 1
+      863 SETTABLEKS                       R31 R30 K144 ["PaddingTop"]
+      865 GETIMPORT                        R31 K106 [UDim.new]
+      867 LOADN                            R32 0
+      868 LOADN                            R33 2
+      869 CALL                             R31 2 1
+      870 SETTABLEKS                       R31 R30 K273 ["PaddingBottom"]
+      872 GETIMPORT                        R31 K106 [UDim.new]
+      874 LOADN                            R32 0
+      875 LOADN                            R33 5
+      876 CALL                             R31 2 1
+      877 SETTABLEKS                       R31 R30 K217 ["PaddingRight"]
+      879 GETIMPORT                        R31 K106 [UDim.new]
+      881 LOADN                            R32 0
+      882 LOADN                            R33 5
+      883 CALL                             R31 2 1
+      884 SETTABLEKS                       R31 R30 K114 ["PaddingLeft"]
+      886 CALL                             R28 2 -1
+      887 SETLIST                          R27 R28 -1 [1]
+      889 CALL                             R24 3 -1
+      890 SETLIST                          R10 R11 -1 [17]
+      892 MOVE                             R11 R7
+      893 CALL                             R8 3 1
+      894 RETURN                           R8 1

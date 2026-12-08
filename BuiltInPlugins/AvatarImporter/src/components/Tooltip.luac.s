@@ -104,91 +104,95 @@ PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["detectorRef"]
         2 NAMECALL                         R1 R1 K1 ["getValue"]
         4 CALL                             R1 1 1
-        5 JUMPIFNOT                        R1 ; [+18]
+        5 JUMPIFNOT                        R1 ; [+20]
         6 GETTABLEKS                       R2 R1 K2 ["AbsolutePosition"]
-        8 GETIMPORT                        R3 K5 [UDim2.fromOffset]
-       10 GETTABLEKS                       R6 R0 K7 ["mouseX"]
-       12 GETTABLEKS                       R7 R2 K8 ["X"]
-       14 SUB                              R5 R6 R7
-       15 ADDK                             R4 R5 K6 [13]
-       16 GETTABLEKS                       R7 R0 K10 ["mouseY"]
-       18 GETTABLEKS                       R8 R2 K11 ["Y"]
-       20 SUB                              R6 R7 R8
-       21 ADDK                             R5 R6 K9 [23]
-       22 CALL                             R3 2 -1
-       23 RETURN                           R3 -1
-       24 RETURN                           R0 0
+        8 GETIMPORT                        R3 K5 [UDim2.new]
+       10 LOADN                            R4 0
+       11 GETTABLEKS                       R7 R0 K7 ["mouseX"]
+       13 GETTABLEKS                       R8 R2 K8 ["X"]
+       15 SUB                              R6 R7 R8
+       16 ADDK                             R5 R6 K6 [13]
+       17 LOADN                            R6 0
+       18 GETTABLEKS                       R9 R0 K10 ["mouseY"]
+       20 GETTABLEKS                       R10 R2 K11 ["Y"]
+       22 SUB                              R8 R9 R10
+       23 ADDK                             R7 R8 K9 [23]
+       24 CALL                             R3 4 -1
+       25 RETURN                           R3 -1
+       26 RETURN                           R0 0
 
 PROTO_8:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["createElement"]
         3 LOADK                            R2 K1 ["Frame"]
         4 NEWTABLE                         R3 8 0
-        6 GETIMPORT                        R4 K4 [UDim2.fromScale]
+        6 GETIMPORT                        R4 K4 [UDim2.new]
         8 LOADN                            R5 1
-        9 LOADN                            R6 1
-       10 CALL                             R4 2 1
-       11 SETTABLEKS                       R4 R3 K5 ["Size"]
-       13 LOADN                            R4 1
-       14 SETTABLEKS                       R4 R3 K6 ["BackgroundTransparency"]
-       16 GETUPVAL                         R4 0
-       17 GETTABLEKS                       R4 R4 K7 ["Ref"]
-       19 GETTABLEKS                       R5 R0 K8 ["detectorRef"]
-       21 SETTABLE                         R5 R3 R4
-       22 GETUPVAL                         R4 0
-       23 GETTABLEKS                       R4 R4 K9 ["Event"]
-       25 GETTABLEKS                       R4 R4 K10 ["MouseEnter"]
-       27 GETTABLEKS                       R5 R0 K11 ["mouseEnter"]
-       29 SETTABLE                         R5 R3 R4
-       30 GETUPVAL                         R4 0
-       31 GETTABLEKS                       R4 R4 K9 ["Event"]
-       33 GETTABLEKS                       R4 R4 K12 ["MouseMoved"]
-       35 GETTABLEKS                       R5 R0 K13 ["mouseMoved"]
-       37 SETTABLE                         R5 R3 R4
-       38 GETUPVAL                         R4 0
-       39 GETTABLEKS                       R4 R4 K9 ["Event"]
-       41 GETTABLEKS                       R4 R4 K14 ["MouseLeave"]
-       43 GETTABLEKS                       R5 R0 K15 ["mouseLeave"]
-       45 SETTABLE                         R5 R3 R4
-       46 DUPTABLE                         R4 K17 [{"Tooltip"}]
-       47 GETTABLEKS                       R5 R0 K18 ["state"]
-       49 GETTABLEKS                       R5 R5 K19 ["show"]
-       51 JUMPIFNOT                        R5 ; [+54]
-       52 GETUPVAL                         R5 0
-       53 GETTABLEKS                       R5 R5 K0 ["createElement"]
-       55 LOADK                            R6 K1 ["Frame"]
-       56 DUPTABLE                         R7 K26 [{["ZIndex"] = 10, ["Position"], ["Size"], ["Visible"], ["BackgroundColor3"], ["BorderColor3"]}]
-       57 GETTABLEKS                       R8 R0 K18 ["state"]
-       59 GETTABLEKS                       R8 R8 K27 ["tooltipPosition"]
-       61 SETTABLEKS                       R8 R7 K22 ["Position"]
-       63 GETTABLEKS                       R8 R0 K28 ["props"]
-       65 GETTABLEKS                       R8 R8 K5 ["Size"]
-       67 SETTABLEKS                       R8 R7 K5 ["Size"]
-       69 GETTABLEKS                       R8 R0 K28 ["props"]
-       71 GETTABLEKS                       R8 R8 K29 ["enabled"]
-       73 SETTABLEKS                       R8 R7 K23 ["Visible"]
-       75 GETUPVAL                         R8 1
-       76 GETTABLEKS                       R8 R8 K30 ["Theme"]
-       78 GETIMPORT                        R10 K34 [Enum.StudioStyleGuideColor.MainBackground]
-       80 GETIMPORT                        R11 K37 [Enum.StudioStyleGuideModifier.Default]
-       82 NAMECALL                         R8 R8 K38 ["GetColor"]
-       84 CALL                             R8 3 1
-       85 SETTABLEKS                       R8 R7 K24 ["BackgroundColor3"]
-       87 GETUPVAL                         R8 1
-       88 GETTABLEKS                       R8 R8 K30 ["Theme"]
-       90 GETIMPORT                        R10 K40 [Enum.StudioStyleGuideColor.Border]
-       92 GETIMPORT                        R11 K37 [Enum.StudioStyleGuideModifier.Default]
-       94 NAMECALL                         R8 R8 K38 ["GetColor"]
-       96 CALL                             R8 3 1
-       97 SETTABLEKS                       R8 R7 K25 ["BorderColor3"]
-       99 GETTABLEKS                       R9 R0 K28 ["props"]
-      101 GETUPVAL                         R10 0
-      102 GETTABLEKS                       R10 R10 K41 ["Children"]
-      104 GETTABLE                         R8 R9 R10
-      105 CALL                             R5 3 1
-      106 SETTABLEKS                       R5 R4 K16 ["Tooltip"]
-      108 CALL                             R1 3 -1
-      109 RETURN                           R1 -1
+        9 LOADN                            R6 0
+       10 LOADN                            R7 1
+       11 LOADN                            R8 0
+       12 CALL                             R4 4 1
+       13 SETTABLEKS                       R4 R3 K5 ["Size"]
+       15 LOADN                            R4 1
+       16 SETTABLEKS                       R4 R3 K6 ["BackgroundTransparency"]
+       18 GETUPVAL                         R4 0
+       19 GETTABLEKS                       R4 R4 K7 ["Ref"]
+       21 GETTABLEKS                       R5 R0 K8 ["detectorRef"]
+       23 SETTABLE                         R5 R3 R4
+       24 GETUPVAL                         R4 0
+       25 GETTABLEKS                       R4 R4 K9 ["Event"]
+       27 GETTABLEKS                       R4 R4 K10 ["MouseEnter"]
+       29 GETTABLEKS                       R5 R0 K11 ["mouseEnter"]
+       31 SETTABLE                         R5 R3 R4
+       32 GETUPVAL                         R4 0
+       33 GETTABLEKS                       R4 R4 K9 ["Event"]
+       35 GETTABLEKS                       R4 R4 K12 ["MouseMoved"]
+       37 GETTABLEKS                       R5 R0 K13 ["mouseMoved"]
+       39 SETTABLE                         R5 R3 R4
+       40 GETUPVAL                         R4 0
+       41 GETTABLEKS                       R4 R4 K9 ["Event"]
+       43 GETTABLEKS                       R4 R4 K14 ["MouseLeave"]
+       45 GETTABLEKS                       R5 R0 K15 ["mouseLeave"]
+       47 SETTABLE                         R5 R3 R4
+       48 DUPTABLE                         R4 K17 [{"Tooltip"}]
+       49 GETTABLEKS                       R5 R0 K18 ["state"]
+       51 GETTABLEKS                       R5 R5 K19 ["show"]
+       53 JUMPIFNOT                        R5 ; [+54]
+       54 GETUPVAL                         R5 0
+       55 GETTABLEKS                       R5 R5 K0 ["createElement"]
+       57 LOADK                            R6 K1 ["Frame"]
+       58 DUPTABLE                         R7 K26 [{["ZIndex"] = 10, ["Position"], ["Size"], ["Visible"], ["BackgroundColor3"], ["BorderColor3"]}]
+       59 GETTABLEKS                       R8 R0 K18 ["state"]
+       61 GETTABLEKS                       R8 R8 K27 ["tooltipPosition"]
+       63 SETTABLEKS                       R8 R7 K22 ["Position"]
+       65 GETTABLEKS                       R8 R0 K28 ["props"]
+       67 GETTABLEKS                       R8 R8 K5 ["Size"]
+       69 SETTABLEKS                       R8 R7 K5 ["Size"]
+       71 GETTABLEKS                       R8 R0 K28 ["props"]
+       73 GETTABLEKS                       R8 R8 K29 ["enabled"]
+       75 SETTABLEKS                       R8 R7 K23 ["Visible"]
+       77 GETUPVAL                         R8 1
+       78 GETTABLEKS                       R8 R8 K30 ["Theme"]
+       80 GETIMPORT                        R10 K34 [Enum.StudioStyleGuideColor.MainBackground]
+       82 GETIMPORT                        R11 K37 [Enum.StudioStyleGuideModifier.Default]
+       84 NAMECALL                         R8 R8 K38 ["GetColor"]
+       86 CALL                             R8 3 1
+       87 SETTABLEKS                       R8 R7 K24 ["BackgroundColor3"]
+       89 GETUPVAL                         R8 1
+       90 GETTABLEKS                       R8 R8 K30 ["Theme"]
+       92 GETIMPORT                        R10 K40 [Enum.StudioStyleGuideColor.Border]
+       94 GETIMPORT                        R11 K37 [Enum.StudioStyleGuideModifier.Default]
+       96 NAMECALL                         R8 R8 K38 ["GetColor"]
+       98 CALL                             R8 3 1
+       99 SETTABLEKS                       R8 R7 K25 ["BorderColor3"]
+      101 GETTABLEKS                       R9 R0 K28 ["props"]
+      103 GETUPVAL                         R10 0
+      104 GETTABLEKS                       R10 R10 K41 ["Children"]
+      106 GETTABLE                         R8 R9 R10
+      107 CALL                             R5 3 1
+      108 SETTABLEKS                       R5 R4 K16 ["Tooltip"]
+      110 CALL                             R1 3 -1
+      111 RETURN                           R1 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -100,13 +100,8 @@ PROTO_4:
        15 FASTPCALL                        pcall 1 ; [+2]
        16 GETIMPORT                        R1 K3 [pcall]
        18 CALL                             R1 1 2
-       19 JUMPIF                           R1 ; [+2]
-       20 LOADNIL                          R3
-       21 RETURN                           R3 1
-       22 JUMPIFEQKB                       R2 TRUE ; [+2]
-       24 LOADB                            R3 0 +1
-       25 LOADB                            R3 1
-       26 RETURN                           R3 1
+       19 AND                              R3 R1 R2
+       20 RETURN                           R3 1
 
 PROTO_5:
         0 GETUPVAL                         R0 0
@@ -121,133 +116,62 @@ PROTO_6:
         2 FASTPCALL                        pcall 1 ; [+2]
         3 GETIMPORT                        R1 K1 [pcall]
         5 CALL                             R1 1 2
-        6 JUMPIFNOT                        R1 ; [+2]
-        7 MOVE                             R3 R2
+        6 JUMPIF                           R1 ; [+2]
+        7 LOADB                            R3 0
         8 RETURN                           R3 1
-        9 NEWTABLE                         R3 0 0
-       11 RETURN                           R3 1
+        9 MOVE                             R3 R2
+       10 LOADNIL                          R4
+       11 LOADNIL                          R5
+       12 FORGPREP                         R3
+       13 GETTABLEKS                       R8 R7 K2 ["SourceInstance"]
+       15 JUMPIFNOT                        R8 ; [+18]
+       16 GETUPVAL                         R10 0
+       17 GETTABLE                         R9 R10 R8
+       18 JUMPIF                           R9 ; [+15]
+       19 GETUPVAL                         R9 0
+       20 LOADB                            R10 1
+       21 SETTABLE                         R10 R9 R8
+       22 GETUPVAL                         R9 1
+       23 MOVE                             R10 R8
+       24 CALL                             R9 1 1
+       25 JUMPIFNOT                        R9 ; [+2]
+       26 LOADB                            R9 1
+       27 RETURN                           R9 1
+       28 GETUPVAL                         R9 2
+       29 MOVE                             R10 R8
+       30 CALL                             R9 1 1
+       31 JUMPIFNOT                        R9 ; [+2]
+       32 LOADB                            R9 1
+       33 RETURN                           R9 1
+       34 FORGLOOP                         R3 2 ; [-22]
+       36 LOADB                            R3 0
+       37 RETURN                           R3 1
 
 PROTO_7:
-        0 MOVE                             R1 R0
-        1 LOADNIL                          R2
-        2 LOADNIL                          R3
-        3 FORGPREP                         R1
-        4 GETTABLEKS                       R6 R5 K0 ["SourceInstance"]
-        6 JUMPIFNOT                        R6 ; [+2]
-        7 LOADB                            R6 1
-        8 RETURN                           R6 1
-        9 FORGLOOP                         R1 2 ; [-6]
-       11 LOADB                            R1 0
-       12 RETURN                           R1 1
-
-PROTO_8:
-        0 MOVE                             R1 R0
-        1 LOADNIL                          R2
-        2 LOADNIL                          R3
-        3 FORGPREP                         R1
-        4 GETTABLEKS                       R6 R5 K0 ["SourceInstance"]
-        6 JUMPIFNOT                        R6 ; [+46]
-        7 GETUPVAL                         R8 0
-        8 GETTABLE                         R7 R8 R6
-        9 JUMPIF                           R7 ; [+43]
-       10 GETUPVAL                         R7 0
-       11 LOADB                            R8 1
-       12 SETTABLE                         R8 R7 R6
-       13 GETUPVAL                         R7 1
-       14 MOVE                             R8 R6
-       15 CALL                             R7 1 1
-       16 JUMPIFNOT                        R7 ; [+2]
-       17 LOADB                            R8 1
-       18 RETURN                           R8 1
-       19 NEWCLOSURE                       R10 P0
-       20 CAPTURE                          VAL R6
-       21 FASTPCALL                        pcall 1 ; [+2]
-       22 GETIMPORT                        R9 K2 [pcall]
-       24 CALL                             R9 1 2
-       25 JUMPIFNOT                        R9 ; [+2]
-       26 MOVE                             R8 R10
-       27 JUMP                             ; [+2]
-       28 NEWTABLE                         R8 0 0
-       30 GETUPVAL                         R9 2
-       31 MOVE                             R10 R8
-       32 CALL                             R9 1 1
-       33 JUMPIFNOT                        R9 ; [+2]
-       34 LOADB                            R9 1
-       35 RETURN                           R9 1
-       36 JUMPIFNOTEQKNIL                  R7 ; [+16]
-       38 MOVE                             R10 R8
-       39 LOADNIL                          R11
-       40 LOADNIL                          R12
-       41 FORGPREP                         R10
-       42 GETTABLEKS                       R15 R14 K0 ["SourceInstance"]
-       44 JUMPIFNOT                        R15 ; [+2]
-       45 LOADB                            R9 1
-       46 JUMP                             ; [+3]
-       47 FORGLOOP                         R10 2 ; [-6]
-       49 LOADB                            R9 0
-       50 JUMPIF                           R9 ; [+2]
-       51 LOADB                            R9 1
-       52 SETUPVAL                         R9 3
-       53 FORGLOOP                         R1 2 ; [-50]
-       55 LOADB                            R1 0
-       56 RETURN                           R1 1
-
-PROTO_9:
         0 LOADK                            R3 K0 ["Sound"]
         1 NAMECALL                         R1 R0 K1 ["IsA"]
         3 CALL                             R1 2 1
-        4 JUMPIFNOT                        R1 ; [+11]
-        5 GETTABLEKS                       R2 R0 K2 ["IsPlaying"]
-        7 JUMPIFNOT                        R2 ; [+4]
-        8 GETUPVAL                         R1 0
-        9 GETTABLEKS                       R1 R1 K3 ["Playing"]
-       11 RETURN                           R1 1
-       12 GETUPVAL                         R1 0
-       13 GETTABLEKS                       R1 R1 K4 ["Stopped"]
-       15 RETURN                           R1 1
-       16 LOADK                            R3 K5 ["AudioEmitter"]
-       17 NAMECALL                         R1 R0 K1 ["IsA"]
-       19 CALL                             R1 2 1
-       20 JUMPIF                           R1 ; [+4]
-       21 GETUPVAL                         R1 0
-       22 GETTABLEKS                       R1 R1 K4 ["Stopped"]
-       24 RETURN                           R1 1
-       25 NEWTABLE                         R1 0 0
-       27 LOADB                            R2 0
-       28 DUPCLOSURE                       R3 K6 [PROTO_4]
-       29 DUPCLOSURE                       R4 K7 [PROTO_6]
-       30 DUPCLOSURE                       R5 K8 [PROTO_7]
-       31 NEWCLOSURE                       R6 P3
-       32 CAPTURE                          VAL R1
-       33 CAPTURE                          VAL R3
-       34 CAPTURE                          VAL R6
-       35 CAPTURE                          REF R2
-       36 MOVE                             R7 R6
-       37 NEWCLOSURE                       R10 P4
-       38 CAPTURE                          VAL R0
-       39 FASTPCALL                        pcall 1 ; [+2]
-       40 GETIMPORT                        R9 K10 [pcall]
-       42 CALL                             R9 1 2
-       43 JUMPIFNOT                        R9 ; [+2]
-       44 MOVE                             R8 R10
-       45 JUMP                             ; [+2]
-       46 NEWTABLE                         R8 0 0
-       48 CALL                             R7 1 1
-       49 JUMPIFNOT                        R7 ; [+5]
-       50 GETUPVAL                         R7 0
-       51 GETTABLEKS                       R7 R7 K3 ["Playing"]
-       53 CLOSEUPVALS                      R2
-       54 RETURN                           R7 1
-       55 JUMPIFNOT                        R2 ; [+4]
-       56 GETUPVAL                         R7 0
-       57 GETTABLEKS                       R7 R7 K11 ["Unknown"]
-       59 JUMP                             ; [+3]
-       60 GETUPVAL                         R7 0
-       61 GETTABLEKS                       R7 R7 K4 ["Stopped"]
-       63 CLOSEUPVALS                      R2
-       64 RETURN                           R7 1
+        4 JUMPIFNOT                        R1 ; [+3]
+        5 GETTABLEKS                       R1 R0 K2 ["IsPlaying"]
+        7 RETURN                           R1 1
+        8 LOADK                            R3 K3 ["AudioEmitter"]
+        9 NAMECALL                         R1 R0 K1 ["IsA"]
+       11 CALL                             R1 2 1
+       12 JUMPIF                           R1 ; [+2]
+       13 LOADB                            R1 0
+       14 RETURN                           R1 1
+       15 NEWTABLE                         R1 0 0
+       17 DUPCLOSURE                       R2 K4 [PROTO_4]
+       18 NEWCLOSURE                       R3 P1
+       19 CAPTURE                          VAL R1
+       20 CAPTURE                          VAL R2
+       21 CAPTURE                          VAL R3
+       22 MOVE                             R4 R3
+       23 MOVE                             R5 R0
+       24 CALL                             R4 1 1
+       25 RETURN                           R4 1
 
-PROTO_10:
+PROTO_8:
         0 GETUPVAL                         R1 0
         1 JUMPIFNOT                        R1 ; [+17]
         2 LOADK                            R3 K0 ["AudioEmitter"]
@@ -299,7 +223,7 @@ PROTO_10:
        62 LOADNIL                          R2
        63 RETURN                           R2 1
 
-PROTO_11:
+PROTO_9:
         0 LOADNIL                          R1
         1 LOADK                            R4 K0 ["AudioEmitter"]
         2 NAMECALL                         R2 R0 K1 ["IsA"]
@@ -324,30 +248,20 @@ PROTO_11:
 
 MAIN:
         0 PREPVARARGS                      0
-        1 GETIMPORT                        R0 K1 [script]
-        3 LOADK                            R2 K2 ["AudioViewportVisualizations"]
-        4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
-        6 CALL                             R0 2 1
-        7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Src"]
-       11 GETTABLEKS                       R2 R2 K7 ["Types"]
-       13 CALL                             R1 1 1
-       14 GETTABLEKS                       R2 R1 K8 ["PlayingState"]
-       16 NEWTABLE                         R3 8 0
-       18 GETIMPORT                        R4 K10 [game]
-       20 LOADK                            R6 K11 ["EmitterListenerPositionTypeEnabled"]
-       21 NAMECALL                         R4 R4 K12 ["GetFastFlag"]
-       23 CALL                             R4 2 1
-       24 DUPCLOSURE                       R5 K13 [PROTO_0]
-       25 SETTABLEKS                       R5 R3 K14 ["getDistanceAttenuationRange"]
-       27 DUPCLOSURE                       R5 K15 [PROTO_1]
-       28 SETTABLEKS                       R5 R3 K16 ["getInputs"]
-       30 DUPCLOSURE                       R5 K17 [PROTO_9]
-       31 CAPTURE                          VAL R2
-       32 SETTABLEKS                       R5 R3 K18 ["getPlayingState"]
-       34 DUPCLOSURE                       R5 K19 [PROTO_10]
-       35 CAPTURE                          VAL R4
-       36 SETTABLEKS                       R5 R3 K20 ["getEmissionSource"]
-       38 DUPCLOSURE                       R5 K21 [PROTO_11]
-       39 SETTABLEKS                       R5 R3 K22 ["getEmissionPosition"]
-       41 RETURN                           R3 1
+        1 NEWTABLE                         R0 8 0
+        3 GETIMPORT                        R1 K1 [game]
+        5 LOADK                            R3 K2 ["EmitterListenerPositionTypeEnabled"]
+        6 NAMECALL                         R1 R1 K3 ["GetFastFlag"]
+        8 CALL                             R1 2 1
+        9 DUPCLOSURE                       R2 K4 [PROTO_0]
+       10 SETTABLEKS                       R2 R0 K5 ["getDistanceAttenuationRange"]
+       12 DUPCLOSURE                       R2 K6 [PROTO_1]
+       13 SETTABLEKS                       R2 R0 K7 ["getInputs"]
+       15 DUPCLOSURE                       R2 K8 [PROTO_7]
+       16 SETTABLEKS                       R2 R0 K9 ["isPlaying"]
+       18 DUPCLOSURE                       R2 K10 [PROTO_8]
+       19 CAPTURE                          VAL R1
+       20 SETTABLEKS                       R2 R0 K11 ["getEmissionSource"]
+       22 DUPCLOSURE                       R2 K12 [PROTO_9]
+       23 SETTABLEKS                       R2 R0 K13 ["getEmissionPosition"]
+       25 RETURN                           R0 1

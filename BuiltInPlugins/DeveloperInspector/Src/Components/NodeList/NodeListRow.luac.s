@@ -94,7 +94,7 @@ PROTO_6:
        33 GETTABLEKS                       R9 R9 K15 ["Style"]
        35 GETTABLEKS                       R9 R9 K16 ["BackgroundColor"]
        37 SETTABLEKS                       R9 R8 K13 ["BackgroundColor3"]
-       39 NAMECALL                         R4 R4 K17 ["Create"]
+       39 NAMECALL                         R4 R4 K17 ["create"]
        41 CALL                             R4 4 1
        42 SETTABLEKS                       R4 R0 K2 ["flashTween"]
        44 LOADN                            R5 0

@@ -54,38 +54,40 @@ PROTO_0:
        76 GETTABLEKS                       R18 R18 K11 ["createElement"]
        78 LOADK                            R19 K17 ["Frame"]
        79 DUPTABLE                         R20 K30 [{["Size"], ["BackgroundColor3"], ["BackgroundTransparency"], ["BorderSizePixel"] = 0, ["ZIndex"] = 2}]
-       80 GETIMPORT                        R21 K32 [UDim2.fromScale]
+       80 GETIMPORT                        R21 K23 [UDim2.new]
        82 LOADN                            R22 1
-       83 LOADN                            R23 1
-       84 CALL                             R21 2 1
-       85 SETTABLEKS                       R21 R20 K4 ["Size"]
-       87 GETTABLEKS                       R21 R2 K33 ["backgroundColor"]
-       89 SETTABLEKS                       R21 R20 K26 ["BackgroundColor3"]
-       91 SETTABLEKS                       R6 R20 K19 ["BackgroundTransparency"]
-       93 DUPTABLE                         R21 K35 [{"Shadow"}]
-       94 GETUPVAL                         R22 0
-       95 GETTABLEKS                       R22 R22 K11 ["createElement"]
-       97 GETUPVAL                         R23 2
-       98 DUPTABLE                         R24 K39 [{"Transparency", "Color", "Radius", "Offset"}]
-       99 SETTABLEKS                       R9 R24 K6 ["Transparency"]
-      101 GETTABLEKS                       R25 R3 K40 ["shadowColor"]
-      103 SETTABLEKS                       R25 R24 K36 ["Color"]
-      105 GETTABLEKS                       R25 R3 K41 ["shadowSize"]
-      107 SETTABLEKS                       R25 R24 K37 ["Radius"]
-      109 GETIMPORT                        R25 K43 [Vector2.new]
-      111 CALL                             R25 0 1
-      112 SETTABLEKS                       R25 R24 K38 ["Offset"]
-      114 GETUPVAL                         R26 0
-      115 GETTABLEKS                       R26 R26 K44 ["Children"]
-      117 GETTABLE                         R25 R1 R26
-      118 CALL                             R22 3 1
-      119 SETTABLEKS                       R22 R21 K34 ["Shadow"]
-      121 CALL                             R18 3 1
-      122 SETTABLEKS                       R18 R17 K24 ["Background"]
-      124 CALL                             R14 3 1
-      125 SETTABLEKS                       R14 R13 K15 ["Container"]
-      127 CALL                             R10 3 -1
-      128 RETURN                           R10 -1
+       83 LOADN                            R23 0
+       84 LOADN                            R24 1
+       85 LOADN                            R25 0
+       86 CALL                             R21 4 1
+       87 SETTABLEKS                       R21 R20 K4 ["Size"]
+       89 GETTABLEKS                       R21 R2 K31 ["backgroundColor"]
+       91 SETTABLEKS                       R21 R20 K26 ["BackgroundColor3"]
+       93 SETTABLEKS                       R6 R20 K19 ["BackgroundTransparency"]
+       95 DUPTABLE                         R21 K33 [{"Shadow"}]
+       96 GETUPVAL                         R22 0
+       97 GETTABLEKS                       R22 R22 K11 ["createElement"]
+       99 GETUPVAL                         R23 2
+      100 DUPTABLE                         R24 K37 [{"Transparency", "Color", "Radius", "Offset"}]
+      101 SETTABLEKS                       R9 R24 K6 ["Transparency"]
+      103 GETTABLEKS                       R25 R3 K38 ["shadowColor"]
+      105 SETTABLEKS                       R25 R24 K34 ["Color"]
+      107 GETTABLEKS                       R25 R3 K39 ["shadowSize"]
+      109 SETTABLEKS                       R25 R24 K35 ["Radius"]
+      111 GETIMPORT                        R25 K41 [Vector2.new]
+      113 CALL                             R25 0 1
+      114 SETTABLEKS                       R25 R24 K36 ["Offset"]
+      116 GETUPVAL                         R26 0
+      117 GETTABLEKS                       R26 R26 K42 ["Children"]
+      119 GETTABLE                         R25 R1 R26
+      120 CALL                             R22 3 1
+      121 SETTABLEKS                       R22 R21 K32 ["Shadow"]
+      123 CALL                             R18 3 1
+      124 SETTABLEKS                       R18 R17 K24 ["Background"]
+      126 CALL                             R14 3 1
+      127 SETTABLEKS                       R14 R13 K15 ["Container"]
+      129 CALL                             R10 3 -1
+      130 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

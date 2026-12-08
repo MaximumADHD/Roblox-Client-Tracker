@@ -81,22 +81,6 @@ PROTO_1:
        54 RETURN                           R2 1
 
 PROTO_2:
-        0 FASTCALL1                        TYPE R0 ; [+3]
-        1 MOVE                             R2 R0
-        2 GETIMPORT                        R1 K1 [type]
-        4 CALL                             R1 1 1
-        5 JUMPIFNOTEQKS                    R1 K2 ["table"] ; [+9]
-        7 GETTABLEKS                       R2 R0 K3 ["doNotShowPublishingModalAgain"]
-        9 FASTCALL1                        TYPE R2 ; [+2]
-       10 GETIMPORT                        R1 K1 [type]
-       12 CALL                             R1 1 1
-       13 JUMPIFEQKS                       R1 K4 ["boolean"] ; [+3]
-       15 LOADNIL                          R1
-       16 RETURN                           R1 1
-       17 GETTABLEKS                       R1 R0 K3 ["doNotShowPublishingModalAgain"]
-       19 RETURN                           R1 1
-
-PROTO_3:
         0 GETUPVAL                         R1 0
         1 MOVE                             R2 R0
         2 CALL                             R1 1 1
@@ -107,13 +91,13 @@ PROTO_3:
         8 CALL                             R2 1 0
         9 RETURN                           R0 0
 
-PROTO_4:
+PROTO_3:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["onCloseRequested"]
         3 CALL                             R1 0 0
         4 RETURN                           R0 0
 
-PROTO_5:
+PROTO_4:
         0 FASTCALL1                        TYPE R0 ; [+3]
         1 MOVE                             R4 R0
         2 GETIMPORT                        R3 K1 [type]
@@ -158,27 +142,7 @@ PROTO_5:
        52 CALL                             R3 2 0
        53 RETURN                           R0 0
 
-PROTO_6:
-        0 FASTCALL1                        TYPE R0 ; [+3]
-        1 MOVE                             R3 R0
-        2 GETIMPORT                        R2 K1 [type]
-        4 CALL                             R2 1 1
-        5 JUMPIFNOTEQKS                    R2 K2 ["table"] ; [+9]
-        7 GETTABLEKS                       R3 R0 K3 ["doNotShowPublishingModalAgain"]
-        9 FASTCALL1                        TYPE R3 ; [+2]
-       10 GETIMPORT                        R2 K1 [type]
-       12 CALL                             R2 1 1
-       13 JUMPIFEQKS                       R2 K4 ["boolean"] ; [+3]
-       15 LOADNIL                          R1
-       16 JUMP                             ; [+2]
-       17 GETTABLEKS                       R1 R0 K3 ["doNotShowPublishingModalAgain"]
-       19 JUMPIFEQKNIL                     R1 ; [+4]
-       21 GETUPVAL                         R2 0
-       22 MOVE                             R3 R1
-       23 CALL                             R2 1 0
-       24 RETURN                           R0 0
-
-PROTO_7:
+PROTO_5:
         0 NEWTABLE                         R1 4 0
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K0 ["WebEvents"]
@@ -199,19 +163,7 @@ PROTO_7:
        24 NEWCLOSURE                       R3 P2
        25 CAPTURE                          VAL R0
        26 SETTABLE                         R3 R1 R2
-       27 GETUPVAL                         R2 2
-       28 CALL                             R2 0 1
-       29 JUMPIFNOT                        R2 ; [+13]
-       30 GETTABLEKS                       R2 R0 K4 ["onDoNotShowPublishingModalAgainChanged"]
-       32 JUMPIFNOT                        R2 ; [+10]
-       33 GETTABLEKS                       R2 R0 K4 ["onDoNotShowPublishingModalAgainChanged"]
-       35 GETUPVAL                         R3 0
-       36 GETTABLEKS                       R3 R3 K0 ["WebEvents"]
-       38 GETTABLEKS                       R3 R3 K5 ["DoNotShowPublishingModalAgain"]
-       40 NEWCLOSURE                       R4 P3
-       41 CAPTURE                          VAL R2
-       42 SETTABLE                         R4 R1 R3
-       43 RETURN                           R1 1
+       27 RETURN                           R1 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -221,24 +173,17 @@ MAIN:
         7 GETTABLEKS                       R0 R0 K2 ["Parent"]
         9 GETIMPORT                        R1 K4 [require]
        11 GETTABLEKS                       R2 R0 K5 ["Src"]
-       13 GETTABLEKS                       R2 R2 K6 ["Flags"]
-       15 GETTABLEKS                       R2 R2 K7 ["getFFlagSTUDIOPLAT45880PublishStatusDontShowAgain"]
+       13 GETTABLEKS                       R2 R2 K6 ["Util"]
+       15 GETTABLEKS                       R2 R2 K7 ["PublishStatusInfo"]
        17 CALL                             R1 1 1
-       18 GETIMPORT                        R2 K4 [require]
-       20 GETTABLEKS                       R3 R0 K5 ["Src"]
-       22 GETTABLEKS                       R3 R3 K8 ["Util"]
-       24 GETTABLEKS                       R3 R3 K9 ["PublishStatusInfo"]
-       26 CALL                             R2 1 1
-       27 DUPTABLE                         R3 K16 [{["Category"] = True, ["DataModel"] = True, ["ItemId"] = True, ["PluginId"] = True, ["PluginType"] = True}]
-       28 DUPCLOSURE                       R4 K17 [PROTO_0]
-       29 DUPCLOSURE                       R5 K18 [PROTO_1]
-       30 CAPTURE                          VAL R3
-       31 CAPTURE                          VAL R2
-       32 DUPCLOSURE                       R6 K19 [PROTO_2]
-       33 NEWTABLE                         R7 1 0
-       35 DUPCLOSURE                       R8 K20 [PROTO_7]
-       36 CAPTURE                          VAL R2
-       37 CAPTURE                          VAL R5
-       38 CAPTURE                          VAL R1
-       39 SETTABLEKS                       R8 R7 K21 ["create"]
-       41 RETURN                           R7 1
+       18 DUPTABLE                         R2 K14 [{["Category"] = True, ["DataModel"] = True, ["ItemId"] = True, ["PluginId"] = True, ["PluginType"] = True}]
+       19 DUPCLOSURE                       R3 K15 [PROTO_0]
+       20 DUPCLOSURE                       R4 K16 [PROTO_1]
+       21 CAPTURE                          VAL R2
+       22 CAPTURE                          VAL R1
+       23 NEWTABLE                         R5 1 0
+       25 DUPCLOSURE                       R6 K17 [PROTO_5]
+       26 CAPTURE                          VAL R1
+       27 CAPTURE                          VAL R4
+       28 SETTABLEKS                       R6 R5 K18 ["create"]
+       30 RETURN                           R5 1

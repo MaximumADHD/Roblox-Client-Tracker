@@ -10,48 +10,52 @@ PROTO_0:
        10 CALL                             R8 2 1
        11 SETTABLEKS                       R8 R7 K1 ["AnchorPoint"]
        13 MOVE                             R8 R4
-       14 JUMPIF                           R8 ; [+5]
-       15 GETIMPORT                        R8 K14 [UDim2.fromScale]
+       14 JUMPIF                           R8 ; [+7]
+       15 GETIMPORT                        R8 K13 [UDim2.new]
        17 LOADK                            R9 K11 [0.5]
-       18 LOADK                            R10 K11 [0.5]
-       19 CALL                             R8 2 1
-       20 SETTABLEKS                       R8 R7 K2 ["Position"]
-       22 MOVE                             R8 R2
-       23 JUMPIF                           R8 ; [+6]
-       24 GETIMPORT                        R8 K17 [Color3.fromRGB]
-       26 LOADN                            R9 184
-       27 LOADN                            R10 184
-       28 LOADN                            R11 184
-       29 CALL                             R8 3 1
-       30 SETTABLEKS                       R8 R7 K3 ["Color"]
-       32 SETTABLEKS                       R0 R7 K4 ["Image"]
-       34 MOVE                             R8 R3
-       35 JUMPIF                           R8 ; [+5]
-       36 GETIMPORT                        R8 K14 [UDim2.fromScale]
-       38 LOADK                            R9 K18 [0.6]
-       39 LOADK                            R10 K18 [0.6]
-       40 CALL                             R8 2 1
-       41 SETTABLEKS                       R8 R7 K5 ["Size"]
-       43 GETIMPORT                        R8 K21 [Enum.ScaleType.Fit]
-       45 SETTABLEKS                       R8 R7 K6 ["ScaleType"]
-       47 NEWTABLE                         R8 4 0
-       49 GETUPVAL                         R9 1
-       50 SETTABLEKS                       R9 R8 K22 ["Foreground"]
-       52 SETTABLEKS                       R7 R8 K23 ["ForegroundStyle"]
-       54 GETUPVAL                         R9 2
-       55 GETTABLEKS                       R9 R9 K24 ["Hover"]
-       57 DUPTABLE                         R10 K25 [{"ForegroundStyle"}]
-       58 GETUPVAL                         R11 3
-       59 GETTABLEKS                       R11 R11 K26 ["Dictionary"]
-       61 GETTABLEKS                       R11 R11 K27 ["join"]
-       63 MOVE                             R12 R7
-       64 DUPTABLE                         R13 K28 [{"Image", "Color"}]
-       65 SETTABLEKS                       R1 R13 K4 ["Image"]
-       67 SETTABLEKS                       R6 R13 K3 ["Color"]
-       69 CALL                             R11 2 1
-       70 SETTABLEKS                       R11 R10 K23 ["ForegroundStyle"]
-       72 SETTABLE                         R10 R8 R9
-       73 RETURN                           R8 1
+       18 LOADN                            R10 0
+       19 LOADK                            R11 K11 [0.5]
+       20 LOADN                            R12 0
+       21 CALL                             R8 4 1
+       22 SETTABLEKS                       R8 R7 K2 ["Position"]
+       24 MOVE                             R8 R2
+       25 JUMPIF                           R8 ; [+6]
+       26 GETIMPORT                        R8 K16 [Color3.fromRGB]
+       28 LOADN                            R9 184
+       29 LOADN                            R10 184
+       30 LOADN                            R11 184
+       31 CALL                             R8 3 1
+       32 SETTABLEKS                       R8 R7 K3 ["Color"]
+       34 SETTABLEKS                       R0 R7 K4 ["Image"]
+       36 MOVE                             R8 R3
+       37 JUMPIF                           R8 ; [+7]
+       38 GETIMPORT                        R8 K13 [UDim2.new]
+       40 LOADK                            R9 K17 [0.6]
+       41 LOADN                            R10 0
+       42 LOADK                            R11 K17 [0.6]
+       43 LOADN                            R12 0
+       44 CALL                             R8 4 1
+       45 SETTABLEKS                       R8 R7 K5 ["Size"]
+       47 GETIMPORT                        R8 K20 [Enum.ScaleType.Fit]
+       49 SETTABLEKS                       R8 R7 K6 ["ScaleType"]
+       51 NEWTABLE                         R8 4 0
+       53 GETUPVAL                         R9 1
+       54 SETTABLEKS                       R9 R8 K21 ["Foreground"]
+       56 SETTABLEKS                       R7 R8 K22 ["ForegroundStyle"]
+       58 GETUPVAL                         R9 2
+       59 GETTABLEKS                       R9 R9 K23 ["Hover"]
+       61 DUPTABLE                         R10 K24 [{"ForegroundStyle"}]
+       62 GETUPVAL                         R11 3
+       63 GETTABLEKS                       R11 R11 K25 ["Dictionary"]
+       65 GETTABLEKS                       R11 R11 K26 ["join"]
+       67 MOVE                             R12 R7
+       68 DUPTABLE                         R13 K27 [{"Image", "Color"}]
+       69 SETTABLEKS                       R1 R13 K4 ["Image"]
+       71 SETTABLEKS                       R6 R13 K3 ["Color"]
+       73 CALL                             R11 2 1
+       74 SETTABLEKS                       R11 R10 K22 ["ForegroundStyle"]
+       76 SETTABLE                         R10 R8 R9
+       77 RETURN                           R8 1
 
 PROTO_1:
         0 MOVE                             R2 R1
@@ -1367,420 +1371,422 @@ PROTO_1:
      1842 LOADK                            R11 K305 ["#FFAA21"]
      1843 CALL                             R10 1 1
      1844 SETTABLEKS                       R10 R9 K302 ["warningIconColor"]
-     1846 GETIMPORT                        R10 K308 [UDim2.fromOffset]
-     1848 LOADN                            R11 185
-     1849 LOADN                            R12 104
-     1850 CALL                             R10 2 1
-     1851 SETTABLEKS                       R10 R9 K303 ["additionalImagesThumbnailSize"]
-     1853 SETTABLEKS                       R9 R8 K309 ["publishAsset"]
-     1855 DUPTABLE                         R9 K316 [{"backgroundColor", "liveBackgroundColor", "borderColor", "borderHoveredColor", "borderSelectedColor", "textColor", "placeholderTextColor", "divideLineColor", "searchButton", "clearButton"}]
-     1856 GETUPVAL                         R10 3
-     1857 GETTABLEKS                       R10 R10 K238 ["Dropdown"]
-     1859 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
-     1861 GETUPVAL                         R10 3
-     1862 GETTABLEKS                       R10 R10 K134 ["InputFieldBackground"]
-     1864 SETTABLEKS                       R10 R9 K310 ["liveBackgroundColor"]
-     1866 GETUPVAL                         R10 3
-     1867 GETTABLEKS                       R10 R10 K240 ["Border"]
-     1869 SETTABLEKS                       R10 R9 K171 ["borderColor"]
-     1871 GETUPVAL                         R10 3
-     1872 GETTABLEKS                       R10 R10 K239 ["CurrentMarker"]
-     1874 SETTABLEKS                       R10 R9 K311 ["borderHoveredColor"]
-     1876 GETUPVAL                         R10 8
-     1877 GETTABLEKS                       R10 R10 K136 ["BLUE_PRIMARY"]
-     1879 SETTABLEKS                       R10 R9 K235 ["borderSelectedColor"]
-     1881 GETUPVAL                         R10 3
-     1882 GETTABLEKS                       R10 R10 K179 ["MainText"]
-     1884 SETTABLEKS                       R10 R9 K159 ["textColor"]
-     1886 GETUPVAL                         R10 3
-     1887 GETTABLEKS                       R10 R10 K198 ["DimmedText"]
-     1889 SETTABLEKS                       R10 R9 K312 ["placeholderTextColor"]
-     1891 GETUPVAL                         R10 3
-     1892 GETTABLEKS                       R10 R10 K240 ["Border"]
-     1894 SETTABLEKS                       R10 R9 K313 ["divideLineColor"]
-     1896 DUPTABLE                         R10 K319 [{"imageColor", "imageSelectedColor"}]
-     1897 GETIMPORT                        R11 K14 [Color3.fromRGB]
-     1899 LOADN                            R12 184
-     1900 LOADN                            R13 184
-     1901 LOADN                            R14 184
-     1902 CALL                             R11 3 1
-     1903 SETTABLEKS                       R11 R10 K317 ["imageColor"]
-     1905 GETIMPORT                        R11 K14 [Color3.fromRGB]
-     1907 LOADN                            R12 0
-     1908 LOADN                            R13 162
-     1909 LOADN                            R14 255
-     1910 CALL                             R11 3 1
-     1911 SETTABLEKS                       R11 R10 K318 ["imageSelectedColor"]
-     1913 SETTABLEKS                       R10 R9 K314 ["searchButton"]
-     1915 DUPTABLE                         R10 K319 [{"imageColor", "imageSelectedColor"}]
-     1916 GETIMPORT                        R11 K14 [Color3.fromRGB]
-     1918 LOADN                            R12 184
-     1919 LOADN                            R13 184
-     1920 LOADN                            R14 184
-     1921 CALL                             R11 3 1
-     1922 SETTABLEKS                       R11 R10 K317 ["imageColor"]
-     1924 GETIMPORT                        R11 K14 [Color3.fromRGB]
-     1926 LOADN                            R12 0
-     1927 LOADN                            R13 162
-     1928 LOADN                            R14 255
-     1929 CALL                             R11 3 1
-     1930 SETTABLEKS                       R11 R10 K318 ["imageSelectedColor"]
-     1932 SETTABLEKS                       R10 R9 K315 ["clearButton"]
-     1934 SETTABLEKS                       R9 R8 K320 ["searchBar"]
-     1936 DUPTABLE                         R9 K323 [{"scrollbarBackgroundColor", "scrollbarImageColor"}]
-     1937 GETUPVAL                         R10 3
-     1938 GETTABLEKS                       R10 R10 K72 ["ScrollingFrameBackgroundColor"]
-     1940 SETTABLEKS                       R10 R9 K321 ["scrollbarBackgroundColor"]
-     1942 GETUPVAL                         R10 3
-     1943 GETTABLEKS                       R10 R10 K73 ["ScrollingFrameImageColor"]
-     1945 SETTABLEKS                       R10 R9 K322 ["scrollbarImageColor"]
-     1947 SETTABLEKS                       R9 R8 K324 ["scrollingFrame"]
-     1949 DUPTABLE                         R9 K327 [{"labelTextColor", "textColor", "textHoveredColor", "underlineColor"}]
-     1950 GETUPVAL                         R10 3
-     1951 GETTABLEKS                       R10 R10 K179 ["MainText"]
-     1953 SETTABLEKS                       R10 R9 K196 ["labelTextColor"]
-     1955 GETUPVAL                         R10 3
-     1956 GETTABLEKS                       R10 R10 K191 ["SubText"]
-     1958 SETTABLEKS                       R10 R9 K159 ["textColor"]
-     1960 GETUPVAL                         R10 3
-     1961 GETTABLEKS                       R10 R10 K139 ["LinkText"]
-     1963 SETTABLEKS                       R10 R9 K325 ["textHoveredColor"]
-     1965 GETUPVAL                         R10 3
-     1966 GETTABLEKS                       R10 R10 K139 ["LinkText"]
-     1968 SETTABLEKS                       R10 R9 K326 ["underlineColor"]
-     1970 SETTABLEKS                       R9 R8 K328 ["suggestionsComponent"]
-     1972 DUPTABLE                         R9 K335 [{"background", "border", "headerTextColor", "imageColor", "imageHoveredColor", "imageSelectedColor", "warningIconColor", "audioSearch", "timeTextBox", "applyButton", "cancelButton"}]
-     1973 GETUPVAL                         R10 3
-     1974 GETTABLEKS                       R10 R10 K150 ["MainBackground"]
-     1976 SETTABLEKS                       R10 R9 K155 ["background"]
-     1978 GETUPVAL                         R10 3
-     1979 GETTABLEKS                       R10 R10 K240 ["Border"]
-     1981 SETTABLEKS                       R10 R9 K329 ["border"]
-     1983 GETUPVAL                         R10 3
-     1984 GETTABLEKS                       R10 R10 K179 ["MainText"]
-     1986 SETTABLEKS                       R10 R9 K145 ["headerTextColor"]
-     1988 GETUPVAL                         R10 8
-     1989 GETTABLEKS                       R10 R10 K258 ["GRAY_2"]
-     1991 SETTABLEKS                       R10 R9 K317 ["imageColor"]
-     1993 GETUPVAL                         R10 3
-     1994 GETTABLEKS                       R10 R10 K84 ["Toolbox_SearchOptionButtonHover"]
-     1996 SETTABLEKS                       R10 R9 K330 ["imageHoveredColor"]
-     1998 GETUPVAL                         R10 8
-     1999 GETTABLEKS                       R10 R10 K136 ["BLUE_PRIMARY"]
-     2001 SETTABLEKS                       R10 R9 K318 ["imageSelectedColor"]
-     2003 SETTABLEKS                       R5 R9 K302 ["warningIconColor"]
-     2005 DUPTABLE                         R10 K166 [{"textColor"}]
-     2006 GETUPVAL                         R11 3
-     2007 GETTABLEKS                       R11 R11 K179 ["MainText"]
-     2009 SETTABLEKS                       R11 R10 K159 ["textColor"]
-     2011 SETTABLEKS                       R10 R9 K331 ["audioSearch"]
-     2013 DUPTABLE                         R10 K337 [{"borderColor", "backgroundColor", "selectedBorderColor", "textColor", "placeholderTextColor"}]
-     2014 GETUPVAL                         R11 3
-     2015 GETTABLEKS                       R11 R11 K240 ["Border"]
-     2017 SETTABLEKS                       R11 R10 K171 ["borderColor"]
-     2019 GETUPVAL                         R11 3
-     2020 GETTABLEKS                       R11 R11 K134 ["InputFieldBackground"]
-     2022 SETTABLEKS                       R11 R10 K135 ["backgroundColor"]
-     2024 GETUPVAL                         R11 8
-     2025 GETTABLEKS                       R11 R11 K136 ["BLUE_PRIMARY"]
-     2027 SETTABLEKS                       R11 R10 K336 ["selectedBorderColor"]
-     2029 GETUPVAL                         R11 3
-     2030 GETTABLEKS                       R11 R11 K179 ["MainText"]
-     2032 SETTABLEKS                       R11 R10 K159 ["textColor"]
-     2034 GETUPVAL                         R11 3
-     2035 GETTABLEKS                       R11 R11 K198 ["DimmedText"]
-     2037 SETTABLEKS                       R11 R10 K312 ["placeholderTextColor"]
-     2039 SETTABLEKS                       R10 R9 K332 ["timeTextBox"]
-     2041 GETUPVAL                         R11 11
-     2042 CALL                             R11 0 1
-     2043 JUMPIF                           R11 ; [+17]
-     2044 DUPTABLE                         R10 K338 [{"textColor", "backgroundColor", "borderColor"}]
-     2045 GETUPVAL                         R11 8
-     2046 GETTABLEKS                       R11 R11 K288 ["WHITE"]
-     2048 SETTABLEKS                       R11 R10 K159 ["textColor"]
-     2050 GETUPVAL                         R11 8
-     2051 GETTABLEKS                       R11 R11 K136 ["BLUE_PRIMARY"]
-     2053 SETTABLEKS                       R11 R10 K135 ["backgroundColor"]
-     2055 GETUPVAL                         R11 3
-     2056 GETTABLEKS                       R11 R11 K150 ["MainBackground"]
-     2058 SETTABLEKS                       R11 R10 K171 ["borderColor"]
-     2060 JUMP                             ; [+1]
-     2061 LOADNIL                          R10
-     2062 SETTABLEKS                       R10 R9 K333 ["applyButton"]
-     2064 GETUPVAL                         R11 11
-     2065 CALL                             R11 0 1
-     2066 JUMPIF                           R11 ; [+17]
-     2067 DUPTABLE                         R10 K338 [{"textColor", "backgroundColor", "borderColor"}]
-     2068 GETUPVAL                         R11 3
-     2069 GETTABLEKS                       R11 R11 K179 ["MainText"]
-     2071 SETTABLEKS                       R11 R10 K159 ["textColor"]
-     2073 GETUPVAL                         R11 3
-     2074 GETTABLEKS                       R11 R11 K339 ["Button"]
-     2076 SETTABLEKS                       R11 R10 K135 ["backgroundColor"]
-     2078 GETUPVAL                         R11 3
-     2079 GETTABLEKS                       R11 R11 K240 ["Border"]
-     2081 SETTABLEKS                       R11 R10 K171 ["borderColor"]
-     2083 JUMP                             ; [+1]
-     2084 LOADNIL                          R10
-     2085 SETTABLEKS                       R10 R9 K334 ["cancelButton"]
-     2087 SETTABLEKS                       R9 R8 K340 ["searchOptions"]
-     2089 DUPTABLE                         R9 K342 [{["buttonSpacing"] = 3}]
-     2090 SETTABLEKS                       R9 R8 K343 ["searchList"]
-     2092 DUPTABLE                         R9 K345 [{["backgroundColor"], ["backgroundColorHovered"], ["font"], ["padding"], ["textSize"] = 18, ["textColor"]}]
-     2093 GETUPVAL                         R10 3
-     2094 GETTABLEKS                       R10 R10 K76 ["Toolbox_SearchPillBackgroundColor"]
-     2096 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
-     2098 GETUPVAL                         R10 3
-     2099 GETTABLEKS                       R10 R10 K77 ["Toolbox_SearchPillBackgroundColorHovered"]
-     2101 SETTABLEKS                       R10 R9 K344 ["backgroundColorHovered"]
-     2103 GETIMPORT                        R10 K219 [Enum.Font.SourceSans]
-     2105 SETTABLEKS                       R10 R9 K213 ["font"]
-     2107 DUPTABLE                         R10 K352 [{["top"] = 4, ["bottom"] = 6, ["left"] = 10, ["right"] = 10}]
-     2108 SETTABLEKS                       R10 R9 K264 ["padding"]
-     2110 GETUPVAL                         R10 3
-     2111 GETTABLEKS                       R10 R10 K75 ["Toolbox_SearchPillTextColor"]
-     2113 SETTABLEKS                       R10 R9 K159 ["textColor"]
-     2115 SETTABLEKS                       R9 R8 K353 ["searchPill"]
-     2117 DUPTABLE                         R9 K355 [{"backgroundColor", "borderColor", "textColor", "clearAllText"}]
-     2118 GETUPVAL                         R10 3
-     2119 GETTABLEKS                       R10 R10 K74 ["Toolbox_SearchTagBackgroundColor"]
-     2121 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
-     2123 GETUPVAL                         R10 3
-     2124 GETTABLEKS                       R10 R10 K240 ["Border"]
-     2126 SETTABLEKS                       R10 R9 K171 ["borderColor"]
-     2128 GETUPVAL                         R10 3
-     2129 GETTABLEKS                       R10 R10 K152 ["BrightText"]
-     2131 SETTABLEKS                       R10 R9 K159 ["textColor"]
-     2133 GETUPVAL                         R10 3
-     2134 GETTABLEKS                       R10 R10 K139 ["LinkText"]
-     2136 SETTABLEKS                       R10 R9 K354 ["clearAllText"]
-     2138 SETTABLEKS                       R9 R8 K356 ["searchTag"]
-     2140 DUPTABLE                         R9 K357 [{["textColor"], ["font"], ["textSize"] = 18}]
-     2141 GETUPVAL                         R10 3
-     2142 GETTABLEKS                       R10 R10 K63 ["Toolbox_NavigationLinkTextColor"]
-     2144 SETTABLEKS                       R10 R9 K159 ["textColor"]
-     2146 GETIMPORT                        R10 K272 [Enum.Font.SourceSansBold]
-     2148 SETTABLEKS                       R10 R9 K213 ["font"]
-     2150 SETTABLEKS                       R9 R8 K358 ["sectionHeader"]
-     2152 DUPTABLE                         R9 K360 [{["textColor"], ["hoverTextColor"], ["font"], ["textSize"] = 16}]
-     2153 GETUPVAL                         R10 3
-     2154 GETTABLEKS                       R10 R10 K63 ["Toolbox_NavigationLinkTextColor"]
-     2156 SETTABLEKS                       R10 R9 K159 ["textColor"]
-     2158 GETUPVAL                         R10 3
-     2159 GETTABLEKS                       R10 R10 K64 ["Toolbox_NavigationLinkTextColorHover"]
-     2161 SETTABLEKS                       R10 R9 K359 ["hoverTextColor"]
-     2163 GETIMPORT                        R10 K219 [Enum.Font.SourceSans]
-     2165 SETTABLEKS                       R10 R9 K213 ["font"]
-     2167 SETTABLEKS                       R9 R8 K361 ["sectionHeaderNavLink"]
-     2169 DUPTABLE                         R9 K367 [{"backgroundColor", "borderColor", "topBorderColor", "tabBackground", "disabledColor", "contentColor", "selectedColor"}]
-     2170 GETUPVAL                         R10 3
-     2171 GETTABLEKS                       R10 R10 K150 ["MainBackground"]
-     2173 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
-     2175 GETUPVAL                         R10 3
-     2176 GETTABLEKS                       R10 R10 K240 ["Border"]
-     2178 SETTABLEKS                       R10 R9 K171 ["borderColor"]
-     2180 GETUPVAL                         R10 3
-     2181 GETTABLEKS                       R10 R10 K79 ["Toolbox_TabTopBorderColor"]
-     2183 SETTABLEKS                       R10 R9 K362 ["topBorderColor"]
-     2185 GETUPVAL                         R10 3
-     2186 GETTABLEKS                       R10 R10 K253 ["Titlebar"]
-     2188 SETTABLEKS                       R10 R9 K363 ["tabBackground"]
-     2190 GETUPVAL                         R10 3
-     2191 GETTABLEKS                       R10 R10 K240 ["Border"]
-     2193 SETTABLEKS                       R10 R9 K364 ["disabledColor"]
-     2195 GETUPVAL                         R10 3
-     2196 GETTABLEKS                       R10 R10 K368 ["TitlebarText"]
-     2198 SETTABLEKS                       R10 R9 K365 ["contentColor"]
-     2200 GETUPVAL                         R10 3
-     2201 GETTABLEKS                       R10 R10 K81 ["Toolbox_TabSelectedColor"]
-     2203 SETTABLEKS                       R10 R9 K366 ["selectedColor"]
-     2205 SETTABLEKS                       R9 R8 K369 ["tabSet"]
-     2207 DUPTABLE                         R9 K376 [{["buttonHeight"] = 24, ["buttonWidth"] = 40, ["verticalTextSpacing"] = 4, ["verticalListPadding"] = 16}]
-     2208 SETTABLEKS                       R9 R8 K377 ["toggle"]
-     2210 GETUPVAL                         R9 12
-     2211 GETTABLEKS                       R9 R9 K139 ["LinkText"]
-     2213 GETUPVAL                         R10 13
-     2214 GETTABLEKS                       R10 R10 K1 ["join"]
-     2216 GETUPVAL                         R11 14
-     2217 LOADK                            R12 K139 ["LinkText"]
-     2218 CALL                             R11 1 1
-     2219 NEWTABLE                         R12 4 0
-     2221 DUPTABLE                         R13 K382 [{["TextSize"] = 16, ["TextColor"], ["ShowUnderline"] = True}]
-     2222 GETUPVAL                         R14 3
-     2223 GETTABLEKS                       R14 R14 K191 ["SubText"]
-     2225 SETTABLEKS                       R14 R13 K379 ["TextColor"]
-     2227 SETTABLEKS                       R13 R12 K383 ["&ToolboxItemRowLink"]
-     2229 DUPTABLE                         R13 K384 [{["TextColor"], ["ShowUnderline"] = True}]
-     2230 GETUPVAL                         R14 3
-     2231 GETTABLEKS                       R14 R14 K43 ["Toolbox_ItemRowTextColor"]
-     2233 SETTABLEKS                       R14 R13 K379 ["TextColor"]
-     2235 SETTABLEKS                       R13 R12 K385 ["&ToolboxItemRowInnerLink"]
-     2237 DUPTABLE                         R13 K382 [{["TextSize"] = 16, ["TextColor"], ["ShowUnderline"] = True}]
-     2238 GETUPVAL                         R14 3
-     2239 GETTABLEKS                       R14 R14 K41 ["Toolbox_ItemRowTitleTextColor"]
-     2241 SETTABLEKS                       R14 R13 K379 ["TextColor"]
-     2243 SETTABLEKS                       R13 R12 K386 ["&ToolboxItemRowTitle"]
-     2245 CALL                             R10 2 1
-     2246 SETTABLE                         R10 R8 R9
-     2247 GETUPVAL                         R9 12
-     2248 GETTABLEKS                       R9 R9 K387 ["SearchBar"]
-     2250 GETUPVAL                         R10 1
-     2251 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
-     2253 GETTABLEKS                       R10 R10 K1 ["join"]
-     2255 GETUPVAL                         R11 14
-     2256 LOADK                            R12 K387 ["SearchBar"]
-     2257 CALL                             R11 1 1
-     2258 NEWTABLE                         R12 1 0
-     2260 DUPTABLE                         R13 K395 [{["Padding"], ["SearchIcon"] = "rbxasset://textures/StudioSharedUI/search-v2.png", ["IconColor"], ["IconWidth"] = 16, ["IconOffset"] = 8, ["Buttons"]}]
-     2261 DUPTABLE                         R14 K402 [{["Top"] = -1, ["Left"] = 0, ["Bottom"] = 0, ["Right"] = 0}]
-     2262 SETTABLEKS                       R14 R13 K388 ["Padding"]
-     2264 GETUPVAL                         R14 3
-     2265 GETTABLEKS                       R14 R14 K93 ["Toolbox_SearchIconColor"]
-     2267 SETTABLEKS                       R14 R13 K391 ["IconColor"]
-     2269 DUPTABLE                         R14 K406 [{"Clear", "Filter", "FilterHighlighted"}]
-     2270 GETUPVAL                         R15 15
-     2271 LOADK                            R16 K407 ["rbxasset://textures/StudioSharedUI/clear.png"]
-     2272 LOADK                            R17 K408 ["rbxasset://textures/StudioSharedUI/clear-hover.png"]
-     2273 GETUPVAL                         R18 3
-     2274 GETTABLEKS                       R18 R18 K95 ["SecondaryMain"]
-     2276 GETIMPORT                        R19 K308 [UDim2.fromOffset]
-     2278 LOADN                            R20 11
-     2279 LOADN                            R21 11
-     2280 CALL                             R19 2 1
-     2281 LOADNIL                          R20
-     2282 GETUPVAL                         R21 3
-     2283 GETTABLEKS                       R21 R21 K409 ["SecondaryContrast"]
-     2285 CALL                             R15 6 1
-     2286 SETTABLEKS                       R15 R14 K403 ["Clear"]
-     2288 GETUPVAL                         R15 15
-     2289 LOADK                            R16 K410 ["rbxasset://textures/StudioSharedUI/Filter.png"]
-     2290 LOADNIL                          R17
-     2291 GETUPVAL                         R18 3
-     2292 GETTABLEKS                       R18 R18 K93 ["Toolbox_SearchIconColor"]
-     2294 GETIMPORT                        R19 K308 [UDim2.fromOffset]
-     2296 LOADN                            R20 16
-     2297 LOADN                            R21 16
-     2298 CALL                             R19 2 -1
-     2299 CALL                             R15 -1 1
-     2300 SETTABLEKS                       R15 R14 K404 ["Filter"]
-     2302 GETUPVAL                         R15 15
-     2303 LOADK                            R16 K410 ["rbxasset://textures/StudioSharedUI/Filter.png"]
-     2304 LOADNIL                          R17
-     2305 GETIMPORT                        R18 K14 [Color3.fromRGB]
-     2307 LOADN                            R19 0
-     2308 LOADN                            R20 162
-     2309 LOADN                            R21 255
-     2310 CALL                             R18 3 1
-     2311 GETIMPORT                        R19 K308 [UDim2.fromOffset]
-     2313 LOADN                            R20 16
-     2314 LOADN                            R21 16
-     2315 CALL                             R19 2 -1
-     2316 CALL                             R15 -1 1
-     2317 SETTABLEKS                       R15 R14 K405 ["FilterHighlighted"]
-     2319 SETTABLEKS                       R14 R13 K394 ["Buttons"]
-     2321 SETTABLEKS                       R13 R12 K411 ["&ToolboxSearchBar"]
-     2323 CALL                             R10 2 1
-     2324 SETTABLE                         R10 R8 R9
-     2325 DUPTABLE                         R9 K413 [{"backgroundColor", "hoverColor"}]
-     2326 GETUPVAL                         R10 3
-     2327 GETTABLEKS                       R10 R10 K95 ["SecondaryMain"]
-     2329 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
-     2331 GETUPVAL                         R10 3
-     2332 GETTABLEKS                       R10 R10 K409 ["SecondaryContrast"]
-     2334 SETTABLEKS                       R10 R9 K412 ["hoverColor"]
-     2336 SETTABLEKS                       R9 R8 K414 ["recentSearchesCloseButton"]
-     2338 DUPTABLE                         R9 K415 [{["Top"] = 8, ["Bottom"] = 0, ["Right"] = 8, ["Left"] = 8}]
-     2339 SETTABLEKS                       R9 R8 K416 ["wideIconButtonPadding"]
-     2341 GETUPVAL                         R9 12
-     2342 GETTABLEKS                       R9 R9 K339 ["Button"]
-     2344 GETUPVAL                         R10 1
-     2345 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
-     2347 GETTABLEKS                       R10 R10 K1 ["join"]
-     2349 GETUPVAL                         R11 14
-     2350 LOADK                            R12 K339 ["Button"]
-     2351 CALL                             R11 1 1
-     2352 NEWTABLE                         R12 1 0
-     2354 NEWTABLE                         R13 2 0
-     2356 DUPTABLE                         R14 K418 [{"Color"}]
-     2357 GETUPVAL                         R15 3
-     2358 GETTABLEKS                       R15 R15 K419 ["ForegroundMain"]
-     2360 SETTABLEKS                       R15 R14 K417 ["Color"]
-     2362 SETTABLEKS                       R14 R13 K420 ["BackgroundStyle"]
-     2364 GETUPVAL                         R14 16
-     2365 GETTABLEKS                       R14 R14 K421 ["Hover"]
-     2367 DUPTABLE                         R15 K422 [{"BackgroundStyle"}]
-     2368 DUPTABLE                         R16 K418 [{"Color"}]
-     2369 GETUPVAL                         R17 3
-     2370 GETTABLEKS                       R17 R17 K423 ["ActionHover"]
-     2372 SETTABLEKS                       R17 R16 K417 ["Color"]
-     2374 SETTABLEKS                       R16 R15 K420 ["BackgroundStyle"]
-     2376 SETTABLE                         R15 R13 R14
-     2377 SETTABLEKS                       R13 R12 K424 ["&ToolboxRecentSearchesButton"]
-     2379 CALL                             R10 2 1
-     2380 SETTABLE                         R10 R8 R9
-     2381 GETUPVAL                         R9 12
-     2382 GETTABLEKS                       R9 R9 K425 ["TextLabel"]
-     2384 GETUPVAL                         R10 13
-     2385 GETTABLEKS                       R10 R10 K1 ["join"]
-     2387 GETUPVAL                         R11 14
-     2388 LOADK                            R12 K425 ["TextLabel"]
-     2389 CALL                             R11 1 1
-     2390 NEWTABLE                         R12 2 0
-     2392 DUPTABLE                         R13 K426 [{["TextColor"], ["TextSize"] = 16}]
-     2393 GETUPVAL                         R14 3
-     2394 GETTABLEKS                       R14 R14 K191 ["SubText"]
-     2396 SETTABLEKS                       R14 R13 K379 ["TextColor"]
-     2398 SETTABLEKS                       R13 R12 K427 ["&ToolboxItemRowText"]
-     2400 DUPTABLE                         R13 K429 [{["TextColor"], ["TextSize"] = 14}]
-     2401 GETUPVAL                         R14 3
-     2402 GETTABLEKS                       R14 R14 K39 ["Toolbox_ItemRowHeaderTextColor"]
-     2404 SETTABLEKS                       R14 R13 K379 ["TextColor"]
-     2406 SETTABLEKS                       R13 R12 K430 ["&ToolboxItemRowHeader"]
-     2408 CALL                             R10 2 1
-     2409 SETTABLE                         R10 R8 R9
-     2410 GETUPVAL                         R9 12
-     2411 GETTABLEKS                       R9 R9 K431 ["TextLabelWithRobloxLinks"]
-     2413 GETUPVAL                         R10 13
-     2414 GETTABLEKS                       R10 R10 K1 ["join"]
-     2416 GETUPVAL                         R11 14
-     2417 LOADK                            R12 K431 ["TextLabelWithRobloxLinks"]
-     2418 CALL                             R11 1 1
-     2419 NEWTABLE                         R12 1 0
-     2421 DUPTABLE                         R13 K432 [{"TextColor"}]
-     2422 GETUPVAL                         R14 3
-     2423 GETTABLEKS                       R14 R14 K43 ["Toolbox_ItemRowTextColor"]
-     2425 SETTABLEKS                       R14 R13 K379 ["TextColor"]
-     2427 SETTABLEKS                       R13 R12 K433 ["&ToolboxItemRowInnerText"]
-     2429 CALL                             R10 2 1
-     2430 SETTABLE                         R10 R8 R9
-     2431 NAMECALL                         R6 R2 K434 ["extend"]
-     2433 CALL                             R6 2 0
-     2434 JUMPIFNOT                        R0 ; [+4]
-     2435 MOVE                             R8 R0
-     2436 NAMECALL                         R6 R2 K434 ["extend"]
-     2438 CALL                             R6 2 0
-     2439 NEWTABLE                         R8 1 0
-     2441 GETUPVAL                         R9 12
-     2442 GETTABLEKS                       R9 R9 K435 ["DropdownMenu"]
-     2444 GETUPVAL                         R10 1
-     2445 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
-     2447 GETTABLEKS                       R10 R10 K1 ["join"]
-     2449 GETUPVAL                         R11 14
-     2450 LOADK                            R12 K435 ["DropdownMenu"]
-     2451 CALL                             R11 1 1
-     2452 NEWTABLE                         R12 1 0
-     2454 DUPTABLE                         R13 K437 [{"Offset"}]
-     2455 GETIMPORT                        R14 K439 [Vector2.new]
-     2457 LOADN                            R15 0
-     2458 LOADN                            R16 4
-     2459 CALL                             R14 2 1
-     2460 SETTABLEKS                       R14 R13 K436 ["Offset"]
-     2462 SETTABLEKS                       R13 R12 K440 ["&ToolboxSearchBarDropdown"]
-     2464 CALL                             R10 2 1
-     2465 SETTABLE                         R10 R8 R9
-     2466 NAMECALL                         R6 R2 K434 ["extend"]
-     2468 CALL                             R6 2 0
-     2469 RETURN                           R2 1
+     1846 GETIMPORT                        R10 K307 [UDim2.new]
+     1848 LOADN                            R11 0
+     1849 LOADN                            R12 185
+     1850 LOADN                            R13 0
+     1851 LOADN                            R14 104
+     1852 CALL                             R10 4 1
+     1853 SETTABLEKS                       R10 R9 K303 ["additionalImagesThumbnailSize"]
+     1855 SETTABLEKS                       R9 R8 K308 ["publishAsset"]
+     1857 DUPTABLE                         R9 K315 [{"backgroundColor", "liveBackgroundColor", "borderColor", "borderHoveredColor", "borderSelectedColor", "textColor", "placeholderTextColor", "divideLineColor", "searchButton", "clearButton"}]
+     1858 GETUPVAL                         R10 3
+     1859 GETTABLEKS                       R10 R10 K238 ["Dropdown"]
+     1861 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
+     1863 GETUPVAL                         R10 3
+     1864 GETTABLEKS                       R10 R10 K134 ["InputFieldBackground"]
+     1866 SETTABLEKS                       R10 R9 K309 ["liveBackgroundColor"]
+     1868 GETUPVAL                         R10 3
+     1869 GETTABLEKS                       R10 R10 K240 ["Border"]
+     1871 SETTABLEKS                       R10 R9 K171 ["borderColor"]
+     1873 GETUPVAL                         R10 3
+     1874 GETTABLEKS                       R10 R10 K239 ["CurrentMarker"]
+     1876 SETTABLEKS                       R10 R9 K310 ["borderHoveredColor"]
+     1878 GETUPVAL                         R10 8
+     1879 GETTABLEKS                       R10 R10 K136 ["BLUE_PRIMARY"]
+     1881 SETTABLEKS                       R10 R9 K235 ["borderSelectedColor"]
+     1883 GETUPVAL                         R10 3
+     1884 GETTABLEKS                       R10 R10 K179 ["MainText"]
+     1886 SETTABLEKS                       R10 R9 K159 ["textColor"]
+     1888 GETUPVAL                         R10 3
+     1889 GETTABLEKS                       R10 R10 K198 ["DimmedText"]
+     1891 SETTABLEKS                       R10 R9 K311 ["placeholderTextColor"]
+     1893 GETUPVAL                         R10 3
+     1894 GETTABLEKS                       R10 R10 K240 ["Border"]
+     1896 SETTABLEKS                       R10 R9 K312 ["divideLineColor"]
+     1898 DUPTABLE                         R10 K318 [{"imageColor", "imageSelectedColor"}]
+     1899 GETIMPORT                        R11 K14 [Color3.fromRGB]
+     1901 LOADN                            R12 184
+     1902 LOADN                            R13 184
+     1903 LOADN                            R14 184
+     1904 CALL                             R11 3 1
+     1905 SETTABLEKS                       R11 R10 K316 ["imageColor"]
+     1907 GETIMPORT                        R11 K14 [Color3.fromRGB]
+     1909 LOADN                            R12 0
+     1910 LOADN                            R13 162
+     1911 LOADN                            R14 255
+     1912 CALL                             R11 3 1
+     1913 SETTABLEKS                       R11 R10 K317 ["imageSelectedColor"]
+     1915 SETTABLEKS                       R10 R9 K313 ["searchButton"]
+     1917 DUPTABLE                         R10 K318 [{"imageColor", "imageSelectedColor"}]
+     1918 GETIMPORT                        R11 K14 [Color3.fromRGB]
+     1920 LOADN                            R12 184
+     1921 LOADN                            R13 184
+     1922 LOADN                            R14 184
+     1923 CALL                             R11 3 1
+     1924 SETTABLEKS                       R11 R10 K316 ["imageColor"]
+     1926 GETIMPORT                        R11 K14 [Color3.fromRGB]
+     1928 LOADN                            R12 0
+     1929 LOADN                            R13 162
+     1930 LOADN                            R14 255
+     1931 CALL                             R11 3 1
+     1932 SETTABLEKS                       R11 R10 K317 ["imageSelectedColor"]
+     1934 SETTABLEKS                       R10 R9 K314 ["clearButton"]
+     1936 SETTABLEKS                       R9 R8 K319 ["searchBar"]
+     1938 DUPTABLE                         R9 K322 [{"scrollbarBackgroundColor", "scrollbarImageColor"}]
+     1939 GETUPVAL                         R10 3
+     1940 GETTABLEKS                       R10 R10 K72 ["ScrollingFrameBackgroundColor"]
+     1942 SETTABLEKS                       R10 R9 K320 ["scrollbarBackgroundColor"]
+     1944 GETUPVAL                         R10 3
+     1945 GETTABLEKS                       R10 R10 K73 ["ScrollingFrameImageColor"]
+     1947 SETTABLEKS                       R10 R9 K321 ["scrollbarImageColor"]
+     1949 SETTABLEKS                       R9 R8 K323 ["scrollingFrame"]
+     1951 DUPTABLE                         R9 K326 [{"labelTextColor", "textColor", "textHoveredColor", "underlineColor"}]
+     1952 GETUPVAL                         R10 3
+     1953 GETTABLEKS                       R10 R10 K179 ["MainText"]
+     1955 SETTABLEKS                       R10 R9 K196 ["labelTextColor"]
+     1957 GETUPVAL                         R10 3
+     1958 GETTABLEKS                       R10 R10 K191 ["SubText"]
+     1960 SETTABLEKS                       R10 R9 K159 ["textColor"]
+     1962 GETUPVAL                         R10 3
+     1963 GETTABLEKS                       R10 R10 K139 ["LinkText"]
+     1965 SETTABLEKS                       R10 R9 K324 ["textHoveredColor"]
+     1967 GETUPVAL                         R10 3
+     1968 GETTABLEKS                       R10 R10 K139 ["LinkText"]
+     1970 SETTABLEKS                       R10 R9 K325 ["underlineColor"]
+     1972 SETTABLEKS                       R9 R8 K327 ["suggestionsComponent"]
+     1974 DUPTABLE                         R9 K334 [{"background", "border", "headerTextColor", "imageColor", "imageHoveredColor", "imageSelectedColor", "warningIconColor", "audioSearch", "timeTextBox", "applyButton", "cancelButton"}]
+     1975 GETUPVAL                         R10 3
+     1976 GETTABLEKS                       R10 R10 K150 ["MainBackground"]
+     1978 SETTABLEKS                       R10 R9 K155 ["background"]
+     1980 GETUPVAL                         R10 3
+     1981 GETTABLEKS                       R10 R10 K240 ["Border"]
+     1983 SETTABLEKS                       R10 R9 K328 ["border"]
+     1985 GETUPVAL                         R10 3
+     1986 GETTABLEKS                       R10 R10 K179 ["MainText"]
+     1988 SETTABLEKS                       R10 R9 K145 ["headerTextColor"]
+     1990 GETUPVAL                         R10 8
+     1991 GETTABLEKS                       R10 R10 K258 ["GRAY_2"]
+     1993 SETTABLEKS                       R10 R9 K316 ["imageColor"]
+     1995 GETUPVAL                         R10 3
+     1996 GETTABLEKS                       R10 R10 K84 ["Toolbox_SearchOptionButtonHover"]
+     1998 SETTABLEKS                       R10 R9 K329 ["imageHoveredColor"]
+     2000 GETUPVAL                         R10 8
+     2001 GETTABLEKS                       R10 R10 K136 ["BLUE_PRIMARY"]
+     2003 SETTABLEKS                       R10 R9 K317 ["imageSelectedColor"]
+     2005 SETTABLEKS                       R5 R9 K302 ["warningIconColor"]
+     2007 DUPTABLE                         R10 K166 [{"textColor"}]
+     2008 GETUPVAL                         R11 3
+     2009 GETTABLEKS                       R11 R11 K179 ["MainText"]
+     2011 SETTABLEKS                       R11 R10 K159 ["textColor"]
+     2013 SETTABLEKS                       R10 R9 K330 ["audioSearch"]
+     2015 DUPTABLE                         R10 K336 [{"borderColor", "backgroundColor", "selectedBorderColor", "textColor", "placeholderTextColor"}]
+     2016 GETUPVAL                         R11 3
+     2017 GETTABLEKS                       R11 R11 K240 ["Border"]
+     2019 SETTABLEKS                       R11 R10 K171 ["borderColor"]
+     2021 GETUPVAL                         R11 3
+     2022 GETTABLEKS                       R11 R11 K134 ["InputFieldBackground"]
+     2024 SETTABLEKS                       R11 R10 K135 ["backgroundColor"]
+     2026 GETUPVAL                         R11 8
+     2027 GETTABLEKS                       R11 R11 K136 ["BLUE_PRIMARY"]
+     2029 SETTABLEKS                       R11 R10 K335 ["selectedBorderColor"]
+     2031 GETUPVAL                         R11 3
+     2032 GETTABLEKS                       R11 R11 K179 ["MainText"]
+     2034 SETTABLEKS                       R11 R10 K159 ["textColor"]
+     2036 GETUPVAL                         R11 3
+     2037 GETTABLEKS                       R11 R11 K198 ["DimmedText"]
+     2039 SETTABLEKS                       R11 R10 K311 ["placeholderTextColor"]
+     2041 SETTABLEKS                       R10 R9 K331 ["timeTextBox"]
+     2043 GETUPVAL                         R11 11
+     2044 CALL                             R11 0 1
+     2045 JUMPIF                           R11 ; [+17]
+     2046 DUPTABLE                         R10 K337 [{"textColor", "backgroundColor", "borderColor"}]
+     2047 GETUPVAL                         R11 8
+     2048 GETTABLEKS                       R11 R11 K288 ["WHITE"]
+     2050 SETTABLEKS                       R11 R10 K159 ["textColor"]
+     2052 GETUPVAL                         R11 8
+     2053 GETTABLEKS                       R11 R11 K136 ["BLUE_PRIMARY"]
+     2055 SETTABLEKS                       R11 R10 K135 ["backgroundColor"]
+     2057 GETUPVAL                         R11 3
+     2058 GETTABLEKS                       R11 R11 K150 ["MainBackground"]
+     2060 SETTABLEKS                       R11 R10 K171 ["borderColor"]
+     2062 JUMP                             ; [+1]
+     2063 LOADNIL                          R10
+     2064 SETTABLEKS                       R10 R9 K332 ["applyButton"]
+     2066 GETUPVAL                         R11 11
+     2067 CALL                             R11 0 1
+     2068 JUMPIF                           R11 ; [+17]
+     2069 DUPTABLE                         R10 K337 [{"textColor", "backgroundColor", "borderColor"}]
+     2070 GETUPVAL                         R11 3
+     2071 GETTABLEKS                       R11 R11 K179 ["MainText"]
+     2073 SETTABLEKS                       R11 R10 K159 ["textColor"]
+     2075 GETUPVAL                         R11 3
+     2076 GETTABLEKS                       R11 R11 K338 ["Button"]
+     2078 SETTABLEKS                       R11 R10 K135 ["backgroundColor"]
+     2080 GETUPVAL                         R11 3
+     2081 GETTABLEKS                       R11 R11 K240 ["Border"]
+     2083 SETTABLEKS                       R11 R10 K171 ["borderColor"]
+     2085 JUMP                             ; [+1]
+     2086 LOADNIL                          R10
+     2087 SETTABLEKS                       R10 R9 K333 ["cancelButton"]
+     2089 SETTABLEKS                       R9 R8 K339 ["searchOptions"]
+     2091 DUPTABLE                         R9 K341 [{["buttonSpacing"] = 3}]
+     2092 SETTABLEKS                       R9 R8 K342 ["searchList"]
+     2094 DUPTABLE                         R9 K344 [{["backgroundColor"], ["backgroundColorHovered"], ["font"], ["padding"], ["textSize"] = 18, ["textColor"]}]
+     2095 GETUPVAL                         R10 3
+     2096 GETTABLEKS                       R10 R10 K76 ["Toolbox_SearchPillBackgroundColor"]
+     2098 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
+     2100 GETUPVAL                         R10 3
+     2101 GETTABLEKS                       R10 R10 K77 ["Toolbox_SearchPillBackgroundColorHovered"]
+     2103 SETTABLEKS                       R10 R9 K343 ["backgroundColorHovered"]
+     2105 GETIMPORT                        R10 K219 [Enum.Font.SourceSans]
+     2107 SETTABLEKS                       R10 R9 K213 ["font"]
+     2109 DUPTABLE                         R10 K351 [{["top"] = 4, ["bottom"] = 6, ["left"] = 10, ["right"] = 10}]
+     2110 SETTABLEKS                       R10 R9 K264 ["padding"]
+     2112 GETUPVAL                         R10 3
+     2113 GETTABLEKS                       R10 R10 K75 ["Toolbox_SearchPillTextColor"]
+     2115 SETTABLEKS                       R10 R9 K159 ["textColor"]
+     2117 SETTABLEKS                       R9 R8 K352 ["searchPill"]
+     2119 DUPTABLE                         R9 K354 [{"backgroundColor", "borderColor", "textColor", "clearAllText"}]
+     2120 GETUPVAL                         R10 3
+     2121 GETTABLEKS                       R10 R10 K74 ["Toolbox_SearchTagBackgroundColor"]
+     2123 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
+     2125 GETUPVAL                         R10 3
+     2126 GETTABLEKS                       R10 R10 K240 ["Border"]
+     2128 SETTABLEKS                       R10 R9 K171 ["borderColor"]
+     2130 GETUPVAL                         R10 3
+     2131 GETTABLEKS                       R10 R10 K152 ["BrightText"]
+     2133 SETTABLEKS                       R10 R9 K159 ["textColor"]
+     2135 GETUPVAL                         R10 3
+     2136 GETTABLEKS                       R10 R10 K139 ["LinkText"]
+     2138 SETTABLEKS                       R10 R9 K353 ["clearAllText"]
+     2140 SETTABLEKS                       R9 R8 K355 ["searchTag"]
+     2142 DUPTABLE                         R9 K356 [{["textColor"], ["font"], ["textSize"] = 18}]
+     2143 GETUPVAL                         R10 3
+     2144 GETTABLEKS                       R10 R10 K63 ["Toolbox_NavigationLinkTextColor"]
+     2146 SETTABLEKS                       R10 R9 K159 ["textColor"]
+     2148 GETIMPORT                        R10 K272 [Enum.Font.SourceSansBold]
+     2150 SETTABLEKS                       R10 R9 K213 ["font"]
+     2152 SETTABLEKS                       R9 R8 K357 ["sectionHeader"]
+     2154 DUPTABLE                         R9 K359 [{["textColor"], ["hoverTextColor"], ["font"], ["textSize"] = 16}]
+     2155 GETUPVAL                         R10 3
+     2156 GETTABLEKS                       R10 R10 K63 ["Toolbox_NavigationLinkTextColor"]
+     2158 SETTABLEKS                       R10 R9 K159 ["textColor"]
+     2160 GETUPVAL                         R10 3
+     2161 GETTABLEKS                       R10 R10 K64 ["Toolbox_NavigationLinkTextColorHover"]
+     2163 SETTABLEKS                       R10 R9 K358 ["hoverTextColor"]
+     2165 GETIMPORT                        R10 K219 [Enum.Font.SourceSans]
+     2167 SETTABLEKS                       R10 R9 K213 ["font"]
+     2169 SETTABLEKS                       R9 R8 K360 ["sectionHeaderNavLink"]
+     2171 DUPTABLE                         R9 K366 [{"backgroundColor", "borderColor", "topBorderColor", "tabBackground", "disabledColor", "contentColor", "selectedColor"}]
+     2172 GETUPVAL                         R10 3
+     2173 GETTABLEKS                       R10 R10 K150 ["MainBackground"]
+     2175 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
+     2177 GETUPVAL                         R10 3
+     2178 GETTABLEKS                       R10 R10 K240 ["Border"]
+     2180 SETTABLEKS                       R10 R9 K171 ["borderColor"]
+     2182 GETUPVAL                         R10 3
+     2183 GETTABLEKS                       R10 R10 K79 ["Toolbox_TabTopBorderColor"]
+     2185 SETTABLEKS                       R10 R9 K361 ["topBorderColor"]
+     2187 GETUPVAL                         R10 3
+     2188 GETTABLEKS                       R10 R10 K253 ["Titlebar"]
+     2190 SETTABLEKS                       R10 R9 K362 ["tabBackground"]
+     2192 GETUPVAL                         R10 3
+     2193 GETTABLEKS                       R10 R10 K240 ["Border"]
+     2195 SETTABLEKS                       R10 R9 K363 ["disabledColor"]
+     2197 GETUPVAL                         R10 3
+     2198 GETTABLEKS                       R10 R10 K367 ["TitlebarText"]
+     2200 SETTABLEKS                       R10 R9 K364 ["contentColor"]
+     2202 GETUPVAL                         R10 3
+     2203 GETTABLEKS                       R10 R10 K81 ["Toolbox_TabSelectedColor"]
+     2205 SETTABLEKS                       R10 R9 K365 ["selectedColor"]
+     2207 SETTABLEKS                       R9 R8 K368 ["tabSet"]
+     2209 DUPTABLE                         R9 K375 [{["buttonHeight"] = 24, ["buttonWidth"] = 40, ["verticalTextSpacing"] = 4, ["verticalListPadding"] = 16}]
+     2210 SETTABLEKS                       R9 R8 K376 ["toggle"]
+     2212 GETUPVAL                         R9 12
+     2213 GETTABLEKS                       R9 R9 K139 ["LinkText"]
+     2215 GETUPVAL                         R10 13
+     2216 GETTABLEKS                       R10 R10 K1 ["join"]
+     2218 GETUPVAL                         R11 14
+     2219 LOADK                            R12 K139 ["LinkText"]
+     2220 CALL                             R11 1 1
+     2221 NEWTABLE                         R12 4 0
+     2223 DUPTABLE                         R13 K381 [{["TextSize"] = 16, ["TextColor"], ["ShowUnderline"] = True}]
+     2224 GETUPVAL                         R14 3
+     2225 GETTABLEKS                       R14 R14 K191 ["SubText"]
+     2227 SETTABLEKS                       R14 R13 K378 ["TextColor"]
+     2229 SETTABLEKS                       R13 R12 K382 ["&ToolboxItemRowLink"]
+     2231 DUPTABLE                         R13 K383 [{["TextColor"], ["ShowUnderline"] = True}]
+     2232 GETUPVAL                         R14 3
+     2233 GETTABLEKS                       R14 R14 K43 ["Toolbox_ItemRowTextColor"]
+     2235 SETTABLEKS                       R14 R13 K378 ["TextColor"]
+     2237 SETTABLEKS                       R13 R12 K384 ["&ToolboxItemRowInnerLink"]
+     2239 DUPTABLE                         R13 K381 [{["TextSize"] = 16, ["TextColor"], ["ShowUnderline"] = True}]
+     2240 GETUPVAL                         R14 3
+     2241 GETTABLEKS                       R14 R14 K41 ["Toolbox_ItemRowTitleTextColor"]
+     2243 SETTABLEKS                       R14 R13 K378 ["TextColor"]
+     2245 SETTABLEKS                       R13 R12 K385 ["&ToolboxItemRowTitle"]
+     2247 CALL                             R10 2 1
+     2248 SETTABLE                         R10 R8 R9
+     2249 GETUPVAL                         R9 12
+     2250 GETTABLEKS                       R9 R9 K386 ["SearchBar"]
+     2252 GETUPVAL                         R10 1
+     2253 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
+     2255 GETTABLEKS                       R10 R10 K1 ["join"]
+     2257 GETUPVAL                         R11 14
+     2258 LOADK                            R12 K386 ["SearchBar"]
+     2259 CALL                             R11 1 1
+     2260 NEWTABLE                         R12 1 0
+     2262 DUPTABLE                         R13 K394 [{["Padding"], ["SearchIcon"] = "rbxasset://textures/StudioSharedUI/search-v2.png", ["IconColor"], ["IconWidth"] = 16, ["IconOffset"] = 8, ["Buttons"]}]
+     2263 DUPTABLE                         R14 K401 [{["Top"] = -1, ["Left"] = 0, ["Bottom"] = 0, ["Right"] = 0}]
+     2264 SETTABLEKS                       R14 R13 K387 ["Padding"]
+     2266 GETUPVAL                         R14 3
+     2267 GETTABLEKS                       R14 R14 K93 ["Toolbox_SearchIconColor"]
+     2269 SETTABLEKS                       R14 R13 K390 ["IconColor"]
+     2271 DUPTABLE                         R14 K405 [{"Clear", "Filter", "FilterHighlighted"}]
+     2272 GETUPVAL                         R15 15
+     2273 LOADK                            R16 K406 ["rbxasset://textures/StudioSharedUI/clear.png"]
+     2274 LOADK                            R17 K407 ["rbxasset://textures/StudioSharedUI/clear-hover.png"]
+     2275 GETUPVAL                         R18 3
+     2276 GETTABLEKS                       R18 R18 K95 ["SecondaryMain"]
+     2278 GETIMPORT                        R19 K409 [UDim2.fromOffset]
+     2280 LOADN                            R20 11
+     2281 LOADN                            R21 11
+     2282 CALL                             R19 2 1
+     2283 LOADNIL                          R20
+     2284 GETUPVAL                         R21 3
+     2285 GETTABLEKS                       R21 R21 K410 ["SecondaryContrast"]
+     2287 CALL                             R15 6 1
+     2288 SETTABLEKS                       R15 R14 K402 ["Clear"]
+     2290 GETUPVAL                         R15 15
+     2291 LOADK                            R16 K411 ["rbxasset://textures/StudioSharedUI/Filter.png"]
+     2292 LOADNIL                          R17
+     2293 GETUPVAL                         R18 3
+     2294 GETTABLEKS                       R18 R18 K93 ["Toolbox_SearchIconColor"]
+     2296 GETIMPORT                        R19 K409 [UDim2.fromOffset]
+     2298 LOADN                            R20 16
+     2299 LOADN                            R21 16
+     2300 CALL                             R19 2 -1
+     2301 CALL                             R15 -1 1
+     2302 SETTABLEKS                       R15 R14 K403 ["Filter"]
+     2304 GETUPVAL                         R15 15
+     2305 LOADK                            R16 K411 ["rbxasset://textures/StudioSharedUI/Filter.png"]
+     2306 LOADNIL                          R17
+     2307 GETIMPORT                        R18 K14 [Color3.fromRGB]
+     2309 LOADN                            R19 0
+     2310 LOADN                            R20 162
+     2311 LOADN                            R21 255
+     2312 CALL                             R18 3 1
+     2313 GETIMPORT                        R19 K409 [UDim2.fromOffset]
+     2315 LOADN                            R20 16
+     2316 LOADN                            R21 16
+     2317 CALL                             R19 2 -1
+     2318 CALL                             R15 -1 1
+     2319 SETTABLEKS                       R15 R14 K404 ["FilterHighlighted"]
+     2321 SETTABLEKS                       R14 R13 K393 ["Buttons"]
+     2323 SETTABLEKS                       R13 R12 K412 ["&ToolboxSearchBar"]
+     2325 CALL                             R10 2 1
+     2326 SETTABLE                         R10 R8 R9
+     2327 DUPTABLE                         R9 K414 [{"backgroundColor", "hoverColor"}]
+     2328 GETUPVAL                         R10 3
+     2329 GETTABLEKS                       R10 R10 K95 ["SecondaryMain"]
+     2331 SETTABLEKS                       R10 R9 K135 ["backgroundColor"]
+     2333 GETUPVAL                         R10 3
+     2334 GETTABLEKS                       R10 R10 K410 ["SecondaryContrast"]
+     2336 SETTABLEKS                       R10 R9 K413 ["hoverColor"]
+     2338 SETTABLEKS                       R9 R8 K415 ["recentSearchesCloseButton"]
+     2340 DUPTABLE                         R9 K416 [{["Top"] = 8, ["Bottom"] = 0, ["Right"] = 8, ["Left"] = 8}]
+     2341 SETTABLEKS                       R9 R8 K417 ["wideIconButtonPadding"]
+     2343 GETUPVAL                         R9 12
+     2344 GETTABLEKS                       R9 R9 K338 ["Button"]
+     2346 GETUPVAL                         R10 1
+     2347 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
+     2349 GETTABLEKS                       R10 R10 K1 ["join"]
+     2351 GETUPVAL                         R11 14
+     2352 LOADK                            R12 K338 ["Button"]
+     2353 CALL                             R11 1 1
+     2354 NEWTABLE                         R12 1 0
+     2356 NEWTABLE                         R13 2 0
+     2358 DUPTABLE                         R14 K419 [{"Color"}]
+     2359 GETUPVAL                         R15 3
+     2360 GETTABLEKS                       R15 R15 K420 ["ForegroundMain"]
+     2362 SETTABLEKS                       R15 R14 K418 ["Color"]
+     2364 SETTABLEKS                       R14 R13 K421 ["BackgroundStyle"]
+     2366 GETUPVAL                         R14 16
+     2367 GETTABLEKS                       R14 R14 K422 ["Hover"]
+     2369 DUPTABLE                         R15 K423 [{"BackgroundStyle"}]
+     2370 DUPTABLE                         R16 K419 [{"Color"}]
+     2371 GETUPVAL                         R17 3
+     2372 GETTABLEKS                       R17 R17 K424 ["ActionHover"]
+     2374 SETTABLEKS                       R17 R16 K418 ["Color"]
+     2376 SETTABLEKS                       R16 R15 K421 ["BackgroundStyle"]
+     2378 SETTABLE                         R15 R13 R14
+     2379 SETTABLEKS                       R13 R12 K425 ["&ToolboxRecentSearchesButton"]
+     2381 CALL                             R10 2 1
+     2382 SETTABLE                         R10 R8 R9
+     2383 GETUPVAL                         R9 12
+     2384 GETTABLEKS                       R9 R9 K426 ["TextLabel"]
+     2386 GETUPVAL                         R10 13
+     2387 GETTABLEKS                       R10 R10 K1 ["join"]
+     2389 GETUPVAL                         R11 14
+     2390 LOADK                            R12 K426 ["TextLabel"]
+     2391 CALL                             R11 1 1
+     2392 NEWTABLE                         R12 2 0
+     2394 DUPTABLE                         R13 K427 [{["TextColor"], ["TextSize"] = 16}]
+     2395 GETUPVAL                         R14 3
+     2396 GETTABLEKS                       R14 R14 K191 ["SubText"]
+     2398 SETTABLEKS                       R14 R13 K378 ["TextColor"]
+     2400 SETTABLEKS                       R13 R12 K428 ["&ToolboxItemRowText"]
+     2402 DUPTABLE                         R13 K430 [{["TextColor"], ["TextSize"] = 14}]
+     2403 GETUPVAL                         R14 3
+     2404 GETTABLEKS                       R14 R14 K39 ["Toolbox_ItemRowHeaderTextColor"]
+     2406 SETTABLEKS                       R14 R13 K378 ["TextColor"]
+     2408 SETTABLEKS                       R13 R12 K431 ["&ToolboxItemRowHeader"]
+     2410 CALL                             R10 2 1
+     2411 SETTABLE                         R10 R8 R9
+     2412 GETUPVAL                         R9 12
+     2413 GETTABLEKS                       R9 R9 K432 ["TextLabelWithRobloxLinks"]
+     2415 GETUPVAL                         R10 13
+     2416 GETTABLEKS                       R10 R10 K1 ["join"]
+     2418 GETUPVAL                         R11 14
+     2419 LOADK                            R12 K432 ["TextLabelWithRobloxLinks"]
+     2420 CALL                             R11 1 1
+     2421 NEWTABLE                         R12 1 0
+     2423 DUPTABLE                         R13 K433 [{"TextColor"}]
+     2424 GETUPVAL                         R14 3
+     2425 GETTABLEKS                       R14 R14 K43 ["Toolbox_ItemRowTextColor"]
+     2427 SETTABLEKS                       R14 R13 K378 ["TextColor"]
+     2429 SETTABLEKS                       R13 R12 K434 ["&ToolboxItemRowInnerText"]
+     2431 CALL                             R10 2 1
+     2432 SETTABLE                         R10 R8 R9
+     2433 NAMECALL                         R6 R2 K435 ["extend"]
+     2435 CALL                             R6 2 0
+     2436 JUMPIFNOT                        R0 ; [+4]
+     2437 MOVE                             R8 R0
+     2438 NAMECALL                         R6 R2 K435 ["extend"]
+     2440 CALL                             R6 2 0
+     2441 NEWTABLE                         R8 1 0
+     2443 GETUPVAL                         R9 12
+     2444 GETTABLEKS                       R9 R9 K436 ["DropdownMenu"]
+     2446 GETUPVAL                         R10 1
+     2447 GETTABLEKS                       R10 R10 K0 ["Dictionary"]
+     2449 GETTABLEKS                       R10 R10 K1 ["join"]
+     2451 GETUPVAL                         R11 14
+     2452 LOADK                            R12 K436 ["DropdownMenu"]
+     2453 CALL                             R11 1 1
+     2454 NEWTABLE                         R12 1 0
+     2456 DUPTABLE                         R13 K438 [{"Offset"}]
+     2457 GETIMPORT                        R14 K440 [Vector2.new]
+     2459 LOADN                            R15 0
+     2460 LOADN                            R16 4
+     2461 CALL                             R14 2 1
+     2462 SETTABLEKS                       R14 R13 K437 ["Offset"]
+     2464 SETTABLEKS                       R13 R12 K441 ["&ToolboxSearchBarDropdown"]
+     2466 CALL                             R10 2 1
+     2467 SETTABLE                         R10 R8 R9
+     2468 NAMECALL                         R6 R2 K435 ["extend"]
+     2470 CALL                             R6 2 0
+     2471 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0

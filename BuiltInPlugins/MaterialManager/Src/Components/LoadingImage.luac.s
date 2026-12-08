@@ -88,80 +88,84 @@ PROTO_6:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R0 K1 ["state"]
         4 GETTABLEKS                       R2 R2 K2 ["currentImageLoaded"]
-        6 JUMPIFNOT                        R2 ; [+34]
+        6 JUMPIFNOT                        R2 ; [+36]
         7 GETUPVAL                         R3 0
         8 GETTABLEKS                       R3 R3 K3 ["join"]
        10 MOVE                             R4 R1
        11 DUPTABLE                         R5 K13 [{["Size"], ["LayoutOrder"] = 2, ["AnchorPoint"], ["Position"], ["ZIndex"], ["ImageTransparency"] = 0.5, ["ImageLoader"]}]
-       12 GETIMPORT                        R6 K16 [UDim2.fromScale]
+       12 GETIMPORT                        R6 K16 [UDim2.new]
        14 LOADN                            R7 1
-       15 LOADN                            R8 1
-       16 CALL                             R6 2 1
-       17 SETTABLEKS                       R6 R5 K4 ["Size"]
-       19 GETUPVAL                         R6 0
-       20 GETTABLEKS                       R6 R6 K17 ["None"]
-       22 SETTABLEKS                       R6 R5 K7 ["AnchorPoint"]
-       24 GETUPVAL                         R6 0
-       25 GETTABLEKS                       R6 R6 K17 ["None"]
-       27 SETTABLEKS                       R6 R5 K8 ["Position"]
-       29 GETUPVAL                         R6 0
-       30 GETTABLEKS                       R6 R6 K17 ["None"]
-       32 SETTABLEKS                       R6 R5 K9 ["ZIndex"]
-       34 GETUPVAL                         R6 0
-       35 GETTABLEKS                       R6 R6 K17 ["None"]
-       37 SETTABLEKS                       R6 R5 K12 ["ImageLoader"]
-       39 CALL                             R3 2 1
-       40 JUMPIF                           R3 ; [+2]
-       41 NEWTABLE                         R3 0 0
-       43 GETUPVAL                         R4 1
-       44 GETTABLEKS                       R4 R4 K18 ["createElement"]
-       46 LOADK                            R5 K19 ["Frame"]
-       47 DUPTABLE                         R6 K22 [{["LayoutOrder"], ["AnchorPoint"], ["Position"], ["Size"], ["ZIndex"], ["BackgroundTransparency"] = 1}]
-       48 GETTABLEKS                       R7 R1 K5 ["LayoutOrder"]
-       50 SETTABLEKS                       R7 R6 K5 ["LayoutOrder"]
-       52 GETTABLEKS                       R7 R1 K7 ["AnchorPoint"]
-       54 SETTABLEKS                       R7 R6 K7 ["AnchorPoint"]
-       56 GETTABLEKS                       R7 R1 K8 ["Position"]
-       58 SETTABLEKS                       R7 R6 K8 ["Position"]
-       60 GETTABLEKS                       R7 R1 K4 ["Size"]
-       62 SETTABLEKS                       R7 R6 K4 ["Size"]
-       64 GETTABLEKS                       R7 R1 K9 ["ZIndex"]
-       66 SETTABLEKS                       R7 R6 K9 ["ZIndex"]
-       68 DUPTABLE                         R7 K25 [{"Image", "LoadingSpinner"}]
-       69 MOVE                             R8 R2
-       70 JUMPIFNOT                        R8 ; [+6]
-       71 GETUPVAL                         R8 1
-       72 GETTABLEKS                       R8 R8 K18 ["createElement"]
-       74 LOADK                            R9 K26 ["ImageLabel"]
-       75 MOVE                             R10 R3
-       76 CALL                             R8 2 1
-       77 SETTABLEKS                       R8 R7 K23 ["Image"]
-       79 JUMPIF                           R2 ; [+28]
-       80 GETUPVAL                         R8 1
-       81 GETTABLEKS                       R8 R8 K18 ["createElement"]
-       83 GETUPVAL                         R9 2
-       84 DUPTABLE                         R10 K27 [{["LayoutOrder"] = 1, ["AnchorPoint"], ["Position"], ["Size"]}]
-       85 GETIMPORT                        R11 K30 [Vector2.new]
-       87 LOADK                            R12 K11 [0.5]
-       88 LOADK                            R13 K11 [0.5]
-       89 CALL                             R11 2 1
-       90 SETTABLEKS                       R11 R10 K7 ["AnchorPoint"]
-       92 GETIMPORT                        R11 K16 [UDim2.fromScale]
-       94 LOADK                            R12 K11 [0.5]
-       95 LOADK                            R13 K11 [0.5]
-       96 CALL                             R11 2 1
-       97 SETTABLEKS                       R11 R10 K8 ["Position"]
-       99 GETIMPORT                        R11 K16 [UDim2.fromScale]
-      101 LOADK                            R12 K11 [0.5]
-      102 LOADK                            R13 K11 [0.5]
-      103 CALL                             R11 2 1
-      104 SETTABLEKS                       R11 R10 K4 ["Size"]
-      106 CALL                             R8 2 1
-      107 JUMP                             ; [+1]
-      108 LOADNIL                          R8
-      109 SETTABLEKS                       R8 R7 K24 ["LoadingSpinner"]
-      111 CALL                             R4 3 -1
-      112 RETURN                           R4 -1
+       15 LOADN                            R8 0
+       16 LOADN                            R9 1
+       17 LOADN                            R10 0
+       18 CALL                             R6 4 1
+       19 SETTABLEKS                       R6 R5 K4 ["Size"]
+       21 GETUPVAL                         R6 0
+       22 GETTABLEKS                       R6 R6 K17 ["None"]
+       24 SETTABLEKS                       R6 R5 K7 ["AnchorPoint"]
+       26 GETUPVAL                         R6 0
+       27 GETTABLEKS                       R6 R6 K17 ["None"]
+       29 SETTABLEKS                       R6 R5 K8 ["Position"]
+       31 GETUPVAL                         R6 0
+       32 GETTABLEKS                       R6 R6 K17 ["None"]
+       34 SETTABLEKS                       R6 R5 K9 ["ZIndex"]
+       36 GETUPVAL                         R6 0
+       37 GETTABLEKS                       R6 R6 K17 ["None"]
+       39 SETTABLEKS                       R6 R5 K12 ["ImageLoader"]
+       41 CALL                             R3 2 1
+       42 JUMPIF                           R3 ; [+2]
+       43 NEWTABLE                         R3 0 0
+       45 GETUPVAL                         R4 1
+       46 GETTABLEKS                       R4 R4 K18 ["createElement"]
+       48 LOADK                            R5 K19 ["Frame"]
+       49 DUPTABLE                         R6 K22 [{["LayoutOrder"], ["AnchorPoint"], ["Position"], ["Size"], ["ZIndex"], ["BackgroundTransparency"] = 1}]
+       50 GETTABLEKS                       R7 R1 K5 ["LayoutOrder"]
+       52 SETTABLEKS                       R7 R6 K5 ["LayoutOrder"]
+       54 GETTABLEKS                       R7 R1 K7 ["AnchorPoint"]
+       56 SETTABLEKS                       R7 R6 K7 ["AnchorPoint"]
+       58 GETTABLEKS                       R7 R1 K8 ["Position"]
+       60 SETTABLEKS                       R7 R6 K8 ["Position"]
+       62 GETTABLEKS                       R7 R1 K4 ["Size"]
+       64 SETTABLEKS                       R7 R6 K4 ["Size"]
+       66 GETTABLEKS                       R7 R1 K9 ["ZIndex"]
+       68 SETTABLEKS                       R7 R6 K9 ["ZIndex"]
+       70 DUPTABLE                         R7 K25 [{"Image", "LoadingSpinner"}]
+       71 MOVE                             R8 R2
+       72 JUMPIFNOT                        R8 ; [+6]
+       73 GETUPVAL                         R8 1
+       74 GETTABLEKS                       R8 R8 K18 ["createElement"]
+       76 LOADK                            R9 K26 ["ImageLabel"]
+       77 MOVE                             R10 R3
+       78 CALL                             R8 2 1
+       79 SETTABLEKS                       R8 R7 K23 ["Image"]
+       81 JUMPIF                           R2 ; [+30]
+       82 GETUPVAL                         R8 1
+       83 GETTABLEKS                       R8 R8 K18 ["createElement"]
+       85 GETUPVAL                         R9 2
+       86 DUPTABLE                         R10 K27 [{["LayoutOrder"] = 1, ["AnchorPoint"], ["Position"], ["Size"]}]
+       87 GETIMPORT                        R11 K29 [Vector2.new]
+       89 LOADK                            R12 K11 [0.5]
+       90 LOADK                            R13 K11 [0.5]
+       91 CALL                             R11 2 1
+       92 SETTABLEKS                       R11 R10 K7 ["AnchorPoint"]
+       94 GETIMPORT                        R11 K16 [UDim2.new]
+       96 LOADK                            R12 K11 [0.5]
+       97 LOADN                            R13 0
+       98 LOADK                            R14 K11 [0.5]
+       99 LOADN                            R15 0
+      100 CALL                             R11 4 1
+      101 SETTABLEKS                       R11 R10 K8 ["Position"]
+      103 GETIMPORT                        R11 K31 [UDim2.fromScale]
+      105 LOADK                            R12 K11 [0.5]
+      106 LOADK                            R13 K11 [0.5]
+      107 CALL                             R11 2 1
+      108 SETTABLEKS                       R11 R10 K4 ["Size"]
+      110 CALL                             R8 2 1
+      111 JUMP                             ; [+1]
+      112 LOADNIL                          R8
+      113 SETTABLEKS                       R8 R7 K24 ["LoadingSpinner"]
+      115 CALL                             R4 3 -1
+      116 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

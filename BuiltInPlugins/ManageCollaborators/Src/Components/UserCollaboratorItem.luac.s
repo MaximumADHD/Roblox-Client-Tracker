@@ -81,214 +81,231 @@ PROTO_2:
 
 PROTO_3:
         0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["OwnerType"]
-        3 GETIMPORT                        R1 K4 [Enum.CreatorType.User]
-        5 JUMPIFNOTEQ                      R0 R1 ; [+7]
-        7 GETUPVAL                         R0 0
-        8 GETTABLEKS                       R0 R0 K5 ["RemoveAudienceCollaborator"]
-       10 GETUPVAL                         R1 1
-       11 CALL                             R0 1 0
-       12 JUMP                             ; [+3]
-       13 GETUPVAL                         R0 2
-       14 GETUPVAL                         R1 1
+        1 GETTABLEKS                       R0 R0 K0 ["fflagAddPlayTesterPermission"]
+        3 JUMPIFNOT                        R0 ; [+13]
+        4 GETUPVAL                         R0 1
+        5 GETTABLEKS                       R0 R0 K1 ["OwnerType"]
+        7 GETIMPORT                        R1 K5 [Enum.CreatorType.User]
+        9 JUMPIFNOTEQ                      R0 R1 ; [+7]
+       11 GETUPVAL                         R0 1
+       12 GETTABLEKS                       R0 R0 K6 ["RemoveAudienceCollaborator"]
+       14 GETUPVAL                         R1 2
        15 CALL                             R0 1 0
-       16 GETUPVAL                         R0 3
-       17 GETUPVAL                         R1 4
-       18 GETUPVAL                         R2 1
-       19 DUPTABLE                         R3 K11 [{["isAdded"] = False, ["isRemoved"] = True, ["isCanceled"] = False}]
-       20 CALL                             R0 3 0
-       21 RETURN                           R0 0
+       16 JUMP                             ; [+3]
+       17 GETUPVAL                         R0 3
+       18 GETUPVAL                         R1 2
+       19 CALL                             R0 1 0
+       20 GETUPVAL                         R0 4
+       21 GETUPVAL                         R1 5
+       22 GETUPVAL                         R2 2
+       23 DUPTABLE                         R3 K12 [{["isAdded"] = False, ["isRemoved"] = True, ["isCanceled"] = False}]
+       24 CALL                             R0 3 0
+       25 RETURN                           R0 0
 
 PROTO_4:
         0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["OwnerType"]
-        3 GETIMPORT                        R2 K4 [Enum.CreatorType.User]
-        5 JUMPIFNOTEQ                      R1 R2 ; [+8]
-        7 GETUPVAL                         R1 0
-        8 GETTABLEKS                       R1 R1 K5 ["SetCollaboratorAudienceRole"]
-       10 GETUPVAL                         R2 1
-       11 MOVE                             R3 R0
-       12 CALL                             R1 2 0
-       13 RETURN                           R0 0
-       14 GETUPVAL                         R1 2
-       15 GETUPVAL                         R2 1
-       16 MOVE                             R3 R0
-       17 CALL                             R1 2 0
-       18 RETURN                           R0 0
+        1 GETTABLEKS                       R1 R1 K0 ["fflagAddPlayTesterPermission"]
+        3 JUMPIFNOT                        R1 ; [+14]
+        4 GETUPVAL                         R1 1
+        5 GETTABLEKS                       R1 R1 K1 ["OwnerType"]
+        7 GETIMPORT                        R2 K5 [Enum.CreatorType.User]
+        9 JUMPIFNOTEQ                      R1 R2 ; [+8]
+       11 GETUPVAL                         R1 1
+       12 GETTABLEKS                       R1 R1 K6 ["SetCollaboratorAudienceRole"]
+       14 GETUPVAL                         R2 2
+       15 MOVE                             R3 R0
+       16 CALL                             R1 2 0
+       17 RETURN                           R0 0
+       18 GETUPVAL                         R1 3
+       19 GETUPVAL                         R2 2
+       20 MOVE                             R3 R0
+       21 CALL                             R1 2 0
+       22 RETURN                           R0 0
 
 PROTO_5:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
-        2 NAMECALL                         R2 R0 K1 ["getCurrentPermission"]
-        4 CALL                             R2 1 1
-        5 JUMPIFNOTEQKNIL                  R2 ; [+3]
-        7 LOADNIL                          R2
-        8 RETURN                           R2 1
-        9 GETTABLEKS                       R2 R1 K2 ["LayoutOrder"]
-       11 GETUPVAL                         R4 0
-       12 JUMPIFNOT                        R4 ; [+3]
-       13 GETTABLEKS                       R3 R1 K3 ["Localization"]
-       15 JUMP                             ; [+1]
-       16 LOADNIL                          R3
-       17 GETTABLEKS                       R4 R1 K4 ["Id"]
-       19 GETTABLEKS                       R5 R1 K5 ["Writable"]
-       21 GETTABLEKS                       R6 R1 K6 ["UserName"]
-       23 GETTABLEKS                       R7 R1 K7 ["IsOwner"]
-       25 GETTABLEKS                       R8 R1 K8 ["HideSeparator"]
-       27 GETTABLEKS                       R9 R1 K9 ["SetUserPermission"]
-       29 GETTABLEKS                       R10 R1 K10 ["RemoveUserCollaborator"]
-       31 GETTABLEKS                       R11 R1 K11 ["SendSearchItemLog"]
-       33 GETUPVAL                         R13 0
-       34 JUMPIFNOT                        R13 ; [+3]
-       35 GETTABLEKS                       R12 R1 K12 ["IsGroupGame"]
-       37 JUMP                             ; [+1]
-       38 LOADNIL                          R12
-       39 NAMECALL                         R13 R0 K13 ["getAvailablePermissions"]
-       41 CALL                             R13 1 1
-       42 LOADNIL                          R14
-       43 GETUPVAL                         R15 0
-       44 JUMPIFNOT                        R15 ; [+44]
-       45 JUMPIF                           R7 ; [+43]
-       46 JUMPIFNOT                        R12 ; [+15]
-       47 JUMPIF                           R5 ; [+7]
-       48 LOADK                            R17 K14 ["PermissionDescriptions"]
-       49 LOADK                            R18 K15 ["GroupOwnerToEdit"]
-       50 NAMECALL                         R15 R3 K16 ["getText"]
-       52 CALL                             R15 3 1
-       53 MOVE                             R14 R15
-       54 JUMP                             ; [+34]
-       55 LOADK                            R17 K14 ["PermissionDescriptions"]
-       56 LOADK                            R18 K17 ["UsersOnlyPlayLevel"]
-       57 NAMECALL                         R15 R3 K16 ["getText"]
-       59 CALL                             R15 3 1
-       60 MOVE                             R14 R15
-       61 JUMP                             ; [+27]
-       62 JUMPIF                           R5 ; [+7]
-       63 LOADK                            R17 K14 ["PermissionDescriptions"]
-       64 LOADK                            R18 K18 ["GameOwnerToEdit"]
-       65 NAMECALL                         R15 R3 K16 ["getText"]
+        2 GETUPVAL                         R2 0
+        3 GETTABLEKS                       R2 R2 K1 ["fflagFixMCSearchWidgetErrors"]
+        5 JUMPIF                           R2 ; [+4]
+        6 GETUPVAL                         R2 0
+        7 GETTABLEKS                       R2 R2 K2 ["fflagAddPlayTesterPermission"]
+        9 JUMPIFNOT                        R2 ; [+7]
+       10 NAMECALL                         R2 R0 K3 ["getCurrentPermission"]
+       12 CALL                             R2 1 1
+       13 JUMPIFNOTEQKNIL                  R2 ; [+3]
+       15 LOADNIL                          R2
+       16 RETURN                           R2 1
+       17 GETTABLEKS                       R2 R1 K4 ["LayoutOrder"]
+       19 GETUPVAL                         R4 1
+       20 JUMPIFNOT                        R4 ; [+3]
+       21 GETTABLEKS                       R3 R1 K5 ["Localization"]
+       23 JUMP                             ; [+1]
+       24 LOADNIL                          R3
+       25 GETTABLEKS                       R4 R1 K6 ["Id"]
+       27 GETTABLEKS                       R5 R1 K7 ["Writable"]
+       29 GETTABLEKS                       R6 R1 K8 ["UserName"]
+       31 GETTABLEKS                       R7 R1 K9 ["IsOwner"]
+       33 GETTABLEKS                       R8 R1 K10 ["HideSeparator"]
+       35 GETTABLEKS                       R9 R1 K11 ["SetUserPermission"]
+       37 GETTABLEKS                       R10 R1 K12 ["RemoveUserCollaborator"]
+       39 GETTABLEKS                       R11 R1 K13 ["SendSearchItemLog"]
+       41 GETUPVAL                         R13 1
+       42 JUMPIFNOT                        R13 ; [+3]
+       43 GETTABLEKS                       R12 R1 K14 ["IsGroupGame"]
+       45 JUMP                             ; [+1]
+       46 LOADNIL                          R12
+       47 NAMECALL                         R13 R0 K15 ["getAvailablePermissions"]
+       49 CALL                             R13 1 1
+       50 LOADNIL                          R14
+       51 GETUPVAL                         R15 1
+       52 JUMPIFNOT                        R15 ; [+44]
+       53 JUMPIF                           R7 ; [+43]
+       54 JUMPIFNOT                        R12 ; [+15]
+       55 JUMPIF                           R5 ; [+7]
+       56 LOADK                            R17 K16 ["PermissionDescriptions"]
+       57 LOADK                            R18 K17 ["GroupOwnerToEdit"]
+       58 NAMECALL                         R15 R3 K18 ["getText"]
+       60 CALL                             R15 3 1
+       61 MOVE                             R14 R15
+       62 JUMP                             ; [+34]
+       63 LOADK                            R17 K16 ["PermissionDescriptions"]
+       64 LOADK                            R18 K19 ["UsersOnlyPlayLevel"]
+       65 NAMECALL                         R15 R3 K18 ["getText"]
        67 CALL                             R15 3 1
        68 MOVE                             R14 R15
-       69 JUMP                             ; [+19]
-       70 LENGTH                           R15 R13
-       71 LOADN                            R16 1
-       72 JUMPIFNOTLE                      R15 R16 ; [+16]
-       74 GETUPVAL                         R15 1
-       75 JUMPIFNOT                        R15 ; [+7]
-       76 LOADK                            R17 K14 ["PermissionDescriptions"]
-       77 LOADK                            R18 K19 ["ConnectionToEdit"]
-       78 NAMECALL                         R15 R3 K16 ["getText"]
-       80 CALL                             R15 3 1
-       81 MOVE                             R14 R15
-       82 JUMP                             ; [+6]
-       83 LOADK                            R17 K14 ["PermissionDescriptions"]
-       84 LOADK                            R18 K20 ["FriendToEdit"]
-       85 NAMECALL                         R15 R3 K16 ["getText"]
-       87 CALL                             R15 3 1
-       88 MOVE                             R14 R15
-       89 GETUPVAL                         R16 2
-       90 NAMECALL                         R16 R16 K21 ["GetUserId"]
-       92 CALL                             R16 1 1
-       93 JUMPIFEQ                         R16 R4 ; [+2]
-       95 LOADB                            R15 0 +1
-       96 LOADB                            R15 1
-       97 GETUPVAL                         R17 0
-       98 JUMPIFNOT                        R17 ; [+13]
-       99 MOVE                             R16 R5
-      100 JUMPIFNOT                        R16 ; [+16]
-      101 NOT                              R16 R7
-      102 JUMPIFNOT                        R16 ; [+14]
-      103 NOT                              R16 R15
-      104 JUMPIFNOT                        R16 ; [+12]
-      105 LENGTH                           R17 R13
-      106 LOADN                            R18 1
-      107 JUMPIFLT                         R18 R17 ; [+2]
-      109 LOADB                            R16 0 +1
-      110 LOADB                            R16 1
-      111 JUMP                             ; [+5]
-      112 MOVE                             R16 R5
-      113 JUMPIFNOT                        R16 ; [+3]
-      114 NOT                              R16 R7
-      115 JUMPIFNOT                        R16 ; [+1]
-      116 NOT                              R16 R15
-      117 GETUPVAL                         R18 0
-      118 JUMPIFNOT                        R18 ; [+6]
-      119 MOVE                             R17 R5
-      120 JUMPIFNOT                        R17 ; [+5]
-      121 NOT                              R17 R7
-      122 JUMPIFNOT                        R17 ; [+3]
-      123 NOT                              R17 R15
-      124 JUMP                             ; [+1]
-      125 NOT                              R17 R7
-      126 GETUPVAL                         R18 3
-      127 GETTABLEKS                       R18 R18 K22 ["createElement"]
-      129 GETUPVAL                         R19 4
-      130 DUPTABLE                         R20 K36 [{["LayoutOrder"], ["Name"], ["Icon"], ["Writable"], ["Loading"] = False, ["IsOwner"], ["CanCollaborateResponse"], ["CanCollaborateErrorEnum"], ["DisableEditPermission"], ["HideSeparator"], ["Removable"], ["OnRemoved"], ["TooltipText"], ["CurrentPermission"], ["AvailablePermissions"], ["OnPermissionChanged"]}]
-      131 SETTABLEKS                       R2 R20 K2 ["LayoutOrder"]
-      133 SETTABLEKS                       R6 R20 K23 ["Name"]
-      135 GETUPVAL                         R21 3
-      136 GETTABLEKS                       R21 R21 K22 ["createElement"]
-      138 GETUPVAL                         R22 5
-      139 DUPTABLE                         R23 K38 [{"Id", "Size"}]
-      140 SETTABLEKS                       R4 R23 K4 ["Id"]
-      142 GETIMPORT                        R24 K41 [UDim2.fromScale]
-      144 LOADN                            R25 1
-      145 LOADN                            R26 1
-      146 CALL                             R24 2 1
-      147 SETTABLEKS                       R24 R23 K37 ["Size"]
-      149 CALL                             R21 2 1
-      150 SETTABLEKS                       R21 R20 K24 ["Icon"]
-      152 SETTABLEKS                       R16 R20 K5 ["Writable"]
-      154 GETUPVAL                         R22 0
-      155 JUMPIFNOT                        R22 ; [+2]
-      156 MOVE                             R21 R7
-      157 JUMP                             ; [+1]
-      158 LOADNIL                          R21
-      159 SETTABLEKS                       R21 R20 K7 ["IsOwner"]
-      161 GETUPVAL                         R22 6
-      162 GETTABLEKS                       R22 R22 K42 ["fflagManageCollaboratorsActionNeededLabel"]
-      164 JUMPIFNOT                        R22 ; [+3]
-      165 GETTABLEKS                       R21 R1 K27 ["CanCollaborateResponse"]
-      167 JUMP                             ; [+1]
-      168 LOADNIL                          R21
-      169 SETTABLEKS                       R21 R20 K27 ["CanCollaborateResponse"]
-      171 GETUPVAL                         R22 6
-      172 GETTABLEKS                       R22 R22 K43 ["fflagManageCollaboratorsOwnerCountryBlocked"]
-      174 JUMPIFNOT                        R22 ; [+3]
-      175 GETTABLEKS                       R21 R1 K28 ["CanCollaborateErrorEnum"]
-      177 JUMP                             ; [+1]
-      178 LOADNIL                          R21
-      179 SETTABLEKS                       R21 R20 K28 ["CanCollaborateErrorEnum"]
-      181 GETUPVAL                         R22 6
-      182 GETTABLEKS                       R22 R22 K43 ["fflagManageCollaboratorsOwnerCountryBlocked"]
-      184 JUMPIF                           R22 ; [+4]
-      185 GETUPVAL                         R22 6
-      186 GETTABLEKS                       R22 R22 K44 ["fflagManageCollaboratorsOwnerAgeVerificationBanner"]
-      188 JUMPIFNOT                        R22 ; [+3]
-      189 GETTABLEKS                       R21 R1 K29 ["DisableEditPermission"]
-      191 JUMP                             ; [+1]
-      192 LOADNIL                          R21
-      193 SETTABLEKS                       R21 R20 K29 ["DisableEditPermission"]
-      195 SETTABLEKS                       R8 R20 K8 ["HideSeparator"]
-      197 SETTABLEKS                       R17 R20 K30 ["Removable"]
-      199 NEWCLOSURE                       R21 P0
-      200 CAPTURE                          VAL R1
-      201 CAPTURE                          VAL R4
-      202 CAPTURE                          VAL R10
-      203 CAPTURE                          VAL R11
-      204 CAPTURE                          UPVAL U7
-      205 SETTABLEKS                       R21 R20 K31 ["OnRemoved"]
-      207 SETTABLEKS                       R14 R20 K32 ["TooltipText"]
-      209 NAMECALL                         R21 R0 K1 ["getCurrentPermission"]
-      211 CALL                             R21 1 1
-      212 SETTABLEKS                       R21 R20 K33 ["CurrentPermission"]
-      214 SETTABLEKS                       R13 R20 K34 ["AvailablePermissions"]
-      216 NEWCLOSURE                       R21 P1
-      217 CAPTURE                          VAL R1
-      218 CAPTURE                          VAL R4
-      219 CAPTURE                          VAL R9
-      220 SETTABLEKS                       R21 R20 K35 ["OnPermissionChanged"]
-      222 CALL                             R18 2 -1
-      223 RETURN                           R18 -1
+       69 JUMP                             ; [+27]
+       70 JUMPIF                           R5 ; [+7]
+       71 LOADK                            R17 K16 ["PermissionDescriptions"]
+       72 LOADK                            R18 K20 ["GameOwnerToEdit"]
+       73 NAMECALL                         R15 R3 K18 ["getText"]
+       75 CALL                             R15 3 1
+       76 MOVE                             R14 R15
+       77 JUMP                             ; [+19]
+       78 LENGTH                           R15 R13
+       79 LOADN                            R16 1
+       80 JUMPIFNOTLE                      R15 R16 ; [+16]
+       82 GETUPVAL                         R15 2
+       83 JUMPIFNOT                        R15 ; [+7]
+       84 LOADK                            R17 K16 ["PermissionDescriptions"]
+       85 LOADK                            R18 K21 ["ConnectionToEdit"]
+       86 NAMECALL                         R15 R3 K18 ["getText"]
+       88 CALL                             R15 3 1
+       89 MOVE                             R14 R15
+       90 JUMP                             ; [+6]
+       91 LOADK                            R17 K16 ["PermissionDescriptions"]
+       92 LOADK                            R18 K22 ["FriendToEdit"]
+       93 NAMECALL                         R15 R3 K18 ["getText"]
+       95 CALL                             R15 3 1
+       96 MOVE                             R14 R15
+       97 GETUPVAL                         R15 0
+       98 GETTABLEKS                       R15 R15 K23 ["fflagCollabPreventSelfRemoval"]
+      100 JUMPIFNOT                        R15 ; [+8]
+      101 GETUPVAL                         R16 3
+      102 NAMECALL                         R16 R16 K24 ["GetUserId"]
+      104 CALL                             R16 1 1
+      105 JUMPIFEQ                         R16 R4 ; [+2]
+      107 LOADB                            R15 0 +1
+      108 LOADB                            R15 1
+      109 GETUPVAL                         R17 1
+      110 JUMPIFNOT                        R17 ; [+13]
+      111 MOVE                             R16 R5
+      112 JUMPIFNOT                        R16 ; [+16]
+      113 NOT                              R16 R7
+      114 JUMPIFNOT                        R16 ; [+14]
+      115 NOT                              R16 R15
+      116 JUMPIFNOT                        R16 ; [+12]
+      117 LENGTH                           R17 R13
+      118 LOADN                            R18 1
+      119 JUMPIFLT                         R18 R17 ; [+2]
+      121 LOADB                            R16 0 +1
+      122 LOADB                            R16 1
+      123 JUMP                             ; [+5]
+      124 MOVE                             R16 R5
+      125 JUMPIFNOT                        R16 ; [+3]
+      126 NOT                              R16 R7
+      127 JUMPIFNOT                        R16 ; [+1]
+      128 NOT                              R16 R15
+      129 GETUPVAL                         R18 1
+      130 JUMPIFNOT                        R18 ; [+6]
+      131 MOVE                             R17 R5
+      132 JUMPIFNOT                        R17 ; [+5]
+      133 NOT                              R17 R7
+      134 JUMPIFNOT                        R17 ; [+3]
+      135 NOT                              R17 R15
+      136 JUMP                             ; [+1]
+      137 NOT                              R17 R7
+      138 GETUPVAL                         R18 4
+      139 GETTABLEKS                       R18 R18 K25 ["createElement"]
+      141 GETUPVAL                         R19 5
+      142 DUPTABLE                         R20 K39 [{["LayoutOrder"], ["Name"], ["Icon"], ["Writable"], ["Loading"] = False, ["IsOwner"], ["CanCollaborateResponse"], ["CanCollaborateErrorEnum"], ["DisableEditPermission"], ["HideSeparator"], ["Removable"], ["OnRemoved"], ["TooltipText"], ["CurrentPermission"], ["AvailablePermissions"], ["OnPermissionChanged"]}]
+      143 SETTABLEKS                       R2 R20 K4 ["LayoutOrder"]
+      145 SETTABLEKS                       R6 R20 K26 ["Name"]
+      147 GETUPVAL                         R21 4
+      148 GETTABLEKS                       R21 R21 K25 ["createElement"]
+      150 GETUPVAL                         R22 6
+      151 DUPTABLE                         R23 K41 [{"Id", "Size"}]
+      152 SETTABLEKS                       R4 R23 K6 ["Id"]
+      154 GETIMPORT                        R24 K44 [UDim2.fromScale]
+      156 LOADN                            R25 1
+      157 LOADN                            R26 1
+      158 CALL                             R24 2 1
+      159 SETTABLEKS                       R24 R23 K40 ["Size"]
+      161 CALL                             R21 2 1
+      162 SETTABLEKS                       R21 R20 K27 ["Icon"]
+      164 SETTABLEKS                       R16 R20 K7 ["Writable"]
+      166 GETUPVAL                         R22 1
+      167 JUMPIFNOT                        R22 ; [+2]
+      168 MOVE                             R21 R7
+      169 JUMP                             ; [+1]
+      170 LOADNIL                          R21
+      171 SETTABLEKS                       R21 R20 K9 ["IsOwner"]
+      173 GETUPVAL                         R22 0
+      174 GETTABLEKS                       R22 R22 K45 ["fflagManageCollaboratorsActionNeededLabel"]
+      176 JUMPIFNOT                        R22 ; [+3]
+      177 GETTABLEKS                       R21 R1 K30 ["CanCollaborateResponse"]
+      179 JUMP                             ; [+1]
+      180 LOADNIL                          R21
+      181 SETTABLEKS                       R21 R20 K30 ["CanCollaborateResponse"]
+      183 GETUPVAL                         R22 0
+      184 GETTABLEKS                       R22 R22 K46 ["fflagManageCollaboratorsOwnerCountryBlocked"]
+      186 JUMPIFNOT                        R22 ; [+3]
+      187 GETTABLEKS                       R21 R1 K31 ["CanCollaborateErrorEnum"]
+      189 JUMP                             ; [+1]
+      190 LOADNIL                          R21
+      191 SETTABLEKS                       R21 R20 K31 ["CanCollaborateErrorEnum"]
+      193 GETUPVAL                         R22 0
+      194 GETTABLEKS                       R22 R22 K46 ["fflagManageCollaboratorsOwnerCountryBlocked"]
+      196 JUMPIF                           R22 ; [+4]
+      197 GETUPVAL                         R22 0
+      198 GETTABLEKS                       R22 R22 K47 ["fflagManageCollaboratorsOwnerAgeVerificationBanner"]
+      200 JUMPIFNOT                        R22 ; [+3]
+      201 GETTABLEKS                       R21 R1 K32 ["DisableEditPermission"]
+      203 JUMP                             ; [+1]
+      204 LOADNIL                          R21
+      205 SETTABLEKS                       R21 R20 K32 ["DisableEditPermission"]
+      207 SETTABLEKS                       R8 R20 K10 ["HideSeparator"]
+      209 SETTABLEKS                       R17 R20 K33 ["Removable"]
+      211 NEWCLOSURE                       R21 P0
+      212 CAPTURE                          UPVAL U0
+      213 CAPTURE                          VAL R1
+      214 CAPTURE                          VAL R4
+      215 CAPTURE                          VAL R10
+      216 CAPTURE                          VAL R11
+      217 CAPTURE                          UPVAL U7
+      218 SETTABLEKS                       R21 R20 K34 ["OnRemoved"]
+      220 SETTABLEKS                       R14 R20 K35 ["TooltipText"]
+      222 NAMECALL                         R21 R0 K3 ["getCurrentPermission"]
+      224 CALL                             R21 1 1
+      225 SETTABLEKS                       R21 R20 K36 ["CurrentPermission"]
+      227 SETTABLEKS                       R13 R20 K37 ["AvailablePermissions"]
+      229 NEWCLOSURE                       R21 P1
+      230 CAPTURE                          UPVAL U0
+      231 CAPTURE                          VAL R1
+      232 CAPTURE                          VAL R4
+      233 CAPTURE                          VAL R9
+      234 SETTABLEKS                       R21 R20 K38 ["OnPermissionChanged"]
+      236 CALL                             R18 2 -1
+      237 RETURN                           R18 -1
 
 PROTO_6:
         0 DUPTABLE                         R2 K5 [{"OwnerType", "IsOwner", "IsOwnerFriend", "UserName", "CurrentPermission"}]
@@ -522,13 +539,13 @@ MAIN:
       221 CAPTURE                          VAL R7
       222 SETTABLEKS                       R25 R18 K60 ["getCurrentPermission"]
       224 DUPCLOSURE                       R25 K61 [PROTO_5]
-      225 CAPTURE                          VAL R0
-      226 CAPTURE                          VAL R22
-      227 CAPTURE                          VAL R23
-      228 CAPTURE                          VAL R2
-      229 CAPTURE                          VAL R9
-      230 CAPTURE                          VAL R8
-      231 CAPTURE                          VAL R4
+      225 CAPTURE                          VAL R4
+      226 CAPTURE                          VAL R0
+      227 CAPTURE                          VAL R22
+      228 CAPTURE                          VAL R23
+      229 CAPTURE                          VAL R2
+      230 CAPTURE                          VAL R9
+      231 CAPTURE                          VAL R8
       232 CAPTURE                          VAL R21
       233 SETTABLEKS                       R25 R18 K62 ["render"]
       235 MOVE                             R25 R6

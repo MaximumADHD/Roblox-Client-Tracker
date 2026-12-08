@@ -596,53 +596,56 @@ PROTO_14:
         7 GETTABLEKS                       R6 R1 K4 ["gamePermissionsController"]
         9 GETTABLEKS                       R7 R1 K5 ["granularPermissionsController"]
        11 GETTABLEKS                       R8 R1 K6 ["playTestersController"]
-       13 JUMPIF                           R2 ; [+13]
-       14 NEWTABLE                         R9 0 1
-       16 NEWCLOSURE                       R10 P0
-       17 CAPTURE                          VAL R4
-       18 CAPTURE                          UPVAL U0
-       19 CAPTURE                          VAL R5
-       20 CAPTURE                          VAL R6
-       21 CAPTURE                          VAL R8
+       13 GETUPVAL                         R9 0
+       14 GETTABLEKS                       R9 R9 K7 ["fflagAddPlayTesterPermission"]
+       16 JUMPIFNOT                        R9 ; [+14]
+       17 JUMPIF                           R2 ; [+13]
+       18 NEWTABLE                         R9 0 1
+       20 NEWCLOSURE                       R10 P0
+       21 CAPTURE                          VAL R4
        22 CAPTURE                          UPVAL U1
-       23 CAPTURE                          VAL R2
-       24 SETLIST                          R9 R10 1 [1]
-       26 RETURN                           R9 1
-       27 NEWTABLE                         R9 0 0
-       29 NEWCLOSURE                       R12 P1
-       30 CAPTURE                          VAL R4
-       31 CAPTURE                          VAL R6
-       32 CAPTURE                          VAL R5
-       33 CAPTURE                          UPVAL U1
-       34 CAPTURE                          VAL R2
-       35 FASTCALL2                        TABLE_INSERT R9 R12 ; [+4]
-       37 MOVE                             R11 R9
-       38 GETIMPORT                        R10 K9 [table.insert]
-       40 CALL                             R10 2 0
-       41 JUMPIFNOT                        R2 ; [+12]
-       42 NEWCLOSURE                       R12 P2
-       43 CAPTURE                          VAL R4
-       44 CAPTURE                          UPVAL U2
-       45 CAPTURE                          VAL R7
-       46 CAPTURE                          VAL R5
-       47 CAPTURE                          VAL R3
-       48 FASTCALL2                        TABLE_INSERT R9 R12 ; [+4]
-       50 MOVE                             R11 R9
-       51 GETIMPORT                        R10 K9 [table.insert]
-       53 CALL                             R10 2 0
-       54 GETUPVAL                         R10 3
-       55 MOVE                             R11 R0
-       56 MOVE                             R12 R1
-       57 MOVE                             R13 R2
-       58 MOVE                             R14 R3
-       59 CALL                             R10 4 1
-       60 JUMPIFEQKNIL                     R10 ; [+8]
-       62 FASTCALL2                        TABLE_INSERT R9 R10 ; [+5]
-       64 MOVE                             R12 R9
-       65 MOVE                             R13 R10
-       66 GETIMPORT                        R11 K9 [table.insert]
-       68 CALL                             R11 2 0
-       69 RETURN                           R9 1
+       23 CAPTURE                          VAL R5
+       24 CAPTURE                          VAL R6
+       25 CAPTURE                          VAL R8
+       26 CAPTURE                          UPVAL U2
+       27 CAPTURE                          VAL R2
+       28 SETLIST                          R9 R10 1 [1]
+       30 RETURN                           R9 1
+       31 NEWTABLE                         R9 0 0
+       33 NEWCLOSURE                       R12 P1
+       34 CAPTURE                          VAL R4
+       35 CAPTURE                          VAL R6
+       36 CAPTURE                          VAL R5
+       37 CAPTURE                          UPVAL U2
+       38 CAPTURE                          VAL R2
+       39 FASTCALL2                        TABLE_INSERT R9 R12 ; [+4]
+       41 MOVE                             R11 R9
+       42 GETIMPORT                        R10 K10 [table.insert]
+       44 CALL                             R10 2 0
+       45 JUMPIFNOT                        R2 ; [+12]
+       46 NEWCLOSURE                       R12 P2
+       47 CAPTURE                          VAL R4
+       48 CAPTURE                          UPVAL U3
+       49 CAPTURE                          VAL R7
+       50 CAPTURE                          VAL R5
+       51 CAPTURE                          VAL R3
+       52 FASTCALL2                        TABLE_INSERT R9 R12 ; [+4]
+       54 MOVE                             R11 R9
+       55 GETIMPORT                        R10 K10 [table.insert]
+       57 CALL                             R10 2 0
+       58 GETUPVAL                         R10 4
+       59 MOVE                             R11 R0
+       60 MOVE                             R12 R1
+       61 MOVE                             R13 R2
+       62 MOVE                             R14 R3
+       63 CALL                             R10 4 1
+       64 JUMPIFEQKNIL                     R10 ; [+8]
+       66 FASTCALL2                        TABLE_INSERT R9 R10 ; [+5]
+       68 MOVE                             R12 R9
+       69 MOVE                             R13 R10
+       70 GETIMPORT                        R11 K10 [table.insert]
+       72 CALL                             R11 2 0
+       73 RETURN                           R9 1
 
 PROTO_15:
         0 GETUPVAL                         R1 0
@@ -801,12 +804,13 @@ MAIN:
       105 CAPTURE                          VAL R2
       106 CAPTURE                          VAL R3
       107 DUPCLOSURE                       R13 K21 [PROTO_14]
-      108 CAPTURE                          VAL R6
-      109 CAPTURE                          VAL R5
-      110 CAPTURE                          VAL R4
-      111 CAPTURE                          VAL R12
-      112 DUPCLOSURE                       R14 K22 [PROTO_17]
-      113 CAPTURE                          VAL R13
-      114 CAPTURE                          VAL R2
-      115 CAPTURE                          VAL R3
-      116 RETURN                           R14 1
+      108 CAPTURE                          VAL R1
+      109 CAPTURE                          VAL R6
+      110 CAPTURE                          VAL R5
+      111 CAPTURE                          VAL R4
+      112 CAPTURE                          VAL R12
+      113 DUPCLOSURE                       R14 K22 [PROTO_17]
+      114 CAPTURE                          VAL R13
+      115 CAPTURE                          VAL R2
+      116 CAPTURE                          VAL R3
+      117 RETURN                           R14 1

@@ -2608,9 +2608,9 @@ PROTO_66:
       119 FORGLOOP                         R6 2 [inext] ; [-36]
       121 LOADNIL                          R6
       122 GETTABLEKS                       R7 R0 K39 ["Keyframes"]
-      124 JUMPIFNOT                        R7 ; [+131]
+      124 JUMPIFNOT                        R7 ; [+119]
       125 GETTABLEKS                       R7 R0 K40 ["Data"]
-      127 JUMPIFNOT                        R7 ; [+128]
+      127 JUMPIFNOT                        R7 ; [+116]
       128 GETIMPORT                        R7 K35 [ipairs]
       130 GETTABLEKS                       R8 R0 K39 ["Keyframes"]
       132 CALL                             R7 1 3
@@ -2661,54 +2661,44 @@ PROTO_66:
       195 GETTABLEKS                       R22 R12 K40 ["Data"]
       197 GETTABLE                         R21 R22 R17
       198 GETTABLEKS                       R22 R20 K46 ["LeftSlope"]
-      200 JUMPIFEQKNIL                     R22 ; [+21]
-      202 JUMPIFNOT                        R18 ; [+19]
+      200 JUMPIFEQKNIL                     R22 ; [+15]
+      202 JUMPIFNOT                        R18 ; [+13]
       203 GETTABLEKS                       R23 R12 K40 ["Data"]
       205 GETTABLE                         R22 R23 R18
       206 GETTABLEKS                       R22 R22 K42 ["Value"]
-      208 GETUPVAL                         R24 3
-      209 CALL                             R24 0 1
-      210 JUMPIFNOT                        R24 ; [+3]
-      211 GETTABLEKS                       R23 R21 K42 ["Value"]
-      213 JUMP                             ; [+1]
-      214 GETTABLE                         R23 R6 R11
-      215 SUB                              R24 R23 R22
-      216 GETTABLEKS                       R26 R20 K46 ["LeftSlope"]
-      218 MUL                              R25 R26 R24
-      219 SETTABLEKS                       R25 R21 K46 ["LeftSlope"]
-      221 JUMP                             ; [+3]
-      222 LOADNIL                          R22
-      223 SETTABLEKS                       R22 R21 K46 ["LeftSlope"]
-      225 GETTABLEKS                       R22 R20 K47 ["RightSlope"]
-      227 JUMPIFEQKNIL                     R22 ; [+21]
-      229 JUMPIFNOT                        R19 ; [+19]
-      230 GETTABLEKS                       R23 R12 K40 ["Data"]
-      232 GETTABLE                         R22 R23 R19
-      233 GETTABLEKS                       R22 R22 K42 ["Value"]
-      235 GETUPVAL                         R24 3
-      236 CALL                             R24 0 1
-      237 JUMPIFNOT                        R24 ; [+3]
-      238 GETTABLEKS                       R23 R21 K42 ["Value"]
-      240 JUMP                             ; [+1]
-      241 GETTABLE                         R23 R6 R11
-      242 SUB                              R24 R22 R23
-      243 GETTABLEKS                       R26 R20 K47 ["RightSlope"]
-      245 MUL                              R25 R26 R24
-      246 SETTABLEKS                       R25 R21 K47 ["RightSlope"]
-      248 JUMP                             ; [+3]
-      249 LOADNIL                          R22
-      250 SETTABLEKS                       R22 R21 K47 ["RightSlope"]
-      252 FORGLOOP                         R13 2 [inext] ; [-69]
-      254 FORGLOOP                         R7 2 [inext] ; [-80]
-      256 LOADNIL                          R7
-      257 SETTABLEKS                       R7 R0 K39 ["Keyframes"]
-      259 LOADNIL                          R7
-      260 SETTABLEKS                       R7 R0 K40 ["Data"]
-      262 GETUPVAL                         R7 0
-      263 GETTABLEKS                       R7 R7 K27 ["TRACK_TYPES"]
-      265 GETTABLEKS                       R7 R7 K28 ["EulerAngles"]
-      267 SETTABLEKS                       R7 R0 K48 ["Type"]
-      269 RETURN                           R0 0
+      208 GETTABLE                         R24 R6 R11
+      209 SUB                              R23 R24 R22
+      210 GETTABLEKS                       R25 R20 K46 ["LeftSlope"]
+      212 MUL                              R24 R25 R23
+      213 SETTABLEKS                       R24 R21 K46 ["LeftSlope"]
+      215 JUMP                             ; [+3]
+      216 LOADNIL                          R22
+      217 SETTABLEKS                       R22 R21 K46 ["LeftSlope"]
+      219 GETTABLEKS                       R22 R20 K47 ["RightSlope"]
+      221 JUMPIFEQKNIL                     R22 ; [+15]
+      223 JUMPIFNOT                        R19 ; [+13]
+      224 GETTABLEKS                       R23 R12 K40 ["Data"]
+      226 GETTABLE                         R22 R23 R19
+      227 GETTABLEKS                       R22 R22 K42 ["Value"]
+      229 GETTABLE                         R24 R6 R11
+      230 SUB                              R23 R22 R24
+      231 GETTABLEKS                       R25 R20 K47 ["RightSlope"]
+      233 MUL                              R24 R25 R23
+      234 SETTABLEKS                       R24 R21 K47 ["RightSlope"]
+      236 JUMP                             ; [+3]
+      237 LOADNIL                          R22
+      238 SETTABLEKS                       R22 R21 K47 ["RightSlope"]
+      240 FORGLOOP                         R13 2 [inext] ; [-57]
+      242 FORGLOOP                         R7 2 [inext] ; [-68]
+      244 LOADNIL                          R7
+      245 SETTABLEKS                       R7 R0 K39 ["Keyframes"]
+      247 LOADNIL                          R7
+      248 SETTABLEKS                       R7 R0 K40 ["Data"]
+      250 GETUPVAL                         R7 0
+      251 GETTABLEKS                       R7 R7 K27 ["TRACK_TYPES"]
+      253 GETTABLEKS                       R7 R7 K28 ["EulerAngles"]
+      255 SETTABLEKS                       R7 R0 K48 ["Type"]
+      257 RETURN                           R0 0
 
 PROTO_67:
         0 GETTABLEKS                       R1 R0 K0 ["Keyframes"]
@@ -2780,169 +2770,163 @@ MAIN:
        75 GETIMPORT                        R9 K5 [require]
        77 GETTABLEKS                       R10 R0 K8 ["Src"]
        79 GETTABLEKS                       R10 R10 K17 ["Flags"]
-       81 GETTABLEKS                       R10 R10 K18 ["getFFlagACEFixEulerTangents"]
+       81 GETTABLEKS                       R10 R10 K18 ["getFFlagFixDynamicTrackSelection"]
        83 CALL                             R9 1 1
        84 GETIMPORT                        R10 K5 [require]
        86 GETTABLEKS                       R11 R0 K8 ["Src"]
        88 GETTABLEKS                       R11 R11 K17 ["Flags"]
-       90 GETTABLEKS                       R11 R11 K19 ["getFFlagFixDynamicTrackSelection"]
+       90 GETTABLEKS                       R11 R11 K19 ["getFFlagControlRig"]
        92 CALL                             R10 1 1
-       93 GETIMPORT                        R11 K5 [require]
-       95 GETTABLEKS                       R12 R0 K8 ["Src"]
-       97 GETTABLEKS                       R12 R12 K17 ["Flags"]
-       99 GETTABLEKS                       R12 R12 K20 ["getFFlagControlRig"]
-      101 CALL                             R11 1 1
-      102 NEWTABLE                         R12 64 0
-      104 DUPCLOSURE                       R13 K21 [PROTO_0]
-      105 DUPCLOSURE                       R14 K22 [PROTO_2]
-      106 CAPTURE                          VAL R1
-      107 CAPTURE                          VAL R6
-      108 SETTABLEKS                       R14 R12 K23 ["traverseTracks"]
-      110 DUPCLOSURE                       R14 K24 [PROTO_3]
-      111 CAPTURE                          VAL R4
-      112 CAPTURE                          VAL R1
-      113 SETTABLEKS                       R14 R12 K25 ["getSortedComponents"]
-      115 DUPCLOSURE                       R14 K26 [PROTO_4]
-      116 CAPTURE                          VAL R11
-      117 CAPTURE                          VAL R2
-      118 SETTABLEKS                       R14 R12 K27 ["traverseKeyframeRange"]
-      120 DUPCLOSURE                       R14 K28 [PROTO_6]
-      121 CAPTURE                          VAL R12
-      122 CAPTURE                          VAL R2
-      123 SETTABLEKS                       R14 R12 K29 ["getNextKeyframe"]
-      125 DUPCLOSURE                       R14 K30 [PROTO_8]
-      126 CAPTURE                          VAL R12
-      127 CAPTURE                          VAL R2
-      128 SETTABLEKS                       R14 R12 K31 ["getPreviousKeyframe"]
-      130 DUPCLOSURE                       R14 K32 [PROTO_11]
-      131 CAPTURE                          VAL R12
-      132 CAPTURE                          VAL R6
-      133 CAPTURE                          VAL R1
-      134 SETTABLEKS                       R14 R12 K33 ["getSummaryKeyframes"]
-      136 DUPCLOSURE                       R14 K34 [PROTO_12]
-      137 SETTABLEKS                       R14 R12 K35 ["getScaledKeyframePosition"]
-      139 DUPCLOSURE                       R14 K36 [PROTO_13]
+       93 NEWTABLE                         R11 64 0
+       95 DUPCLOSURE                       R12 K20 [PROTO_0]
+       96 DUPCLOSURE                       R13 K21 [PROTO_2]
+       97 CAPTURE                          VAL R1
+       98 CAPTURE                          VAL R6
+       99 SETTABLEKS                       R13 R11 K22 ["traverseTracks"]
+      101 DUPCLOSURE                       R13 K23 [PROTO_3]
+      102 CAPTURE                          VAL R4
+      103 CAPTURE                          VAL R1
+      104 SETTABLEKS                       R13 R11 K24 ["getSortedComponents"]
+      106 DUPCLOSURE                       R13 K25 [PROTO_4]
+      107 CAPTURE                          VAL R10
+      108 CAPTURE                          VAL R2
+      109 SETTABLEKS                       R13 R11 K26 ["traverseKeyframeRange"]
+      111 DUPCLOSURE                       R13 K27 [PROTO_6]
+      112 CAPTURE                          VAL R11
+      113 CAPTURE                          VAL R2
+      114 SETTABLEKS                       R13 R11 K28 ["getNextKeyframe"]
+      116 DUPCLOSURE                       R13 K29 [PROTO_8]
+      117 CAPTURE                          VAL R11
+      118 CAPTURE                          VAL R2
+      119 SETTABLEKS                       R13 R11 K30 ["getPreviousKeyframe"]
+      121 DUPCLOSURE                       R13 K31 [PROTO_11]
+      122 CAPTURE                          VAL R11
+      123 CAPTURE                          VAL R6
+      124 CAPTURE                          VAL R1
+      125 SETTABLEKS                       R13 R11 K32 ["getSummaryKeyframes"]
+      127 DUPCLOSURE                       R13 K33 [PROTO_12]
+      128 SETTABLEKS                       R13 R11 K34 ["getScaledKeyframePosition"]
+      130 DUPCLOSURE                       R13 K35 [PROTO_13]
+      131 CAPTURE                          VAL R2
+      132 SETTABLEKS                       R13 R11 K36 ["getKeyframeFromPosition"]
+      134 DUPCLOSURE                       R13 K37 [PROTO_14]
+      135 CAPTURE                          VAL R11
+      136 CAPTURE                          VAL R2
+      137 SETTABLEKS                       R13 R11 K38 ["countVisibleKeyframes"]
+      139 DUPCLOSURE                       R13 K39 [PROTO_15]
       140 CAPTURE                          VAL R2
-      141 SETTABLEKS                       R14 R12 K37 ["getKeyframeFromPosition"]
-      143 DUPCLOSURE                       R14 K38 [PROTO_14]
-      144 CAPTURE                          VAL R12
-      145 CAPTURE                          VAL R2
-      146 SETTABLEKS                       R14 R12 K39 ["countVisibleKeyframes"]
-      148 DUPCLOSURE                       R14 K40 [PROTO_15]
-      149 CAPTURE                          VAL R2
-      150 SETTABLEKS                       R14 R12 K41 ["getKeyframesExtents"]
-      152 DUPCLOSURE                       R14 K42 [PROTO_17]
-      153 CAPTURE                          VAL R4
-      154 SETTABLEKS                       R14 R12 K43 ["getExpandedSize"]
-      156 DUPCLOSURE                       R14 K44 [PROTO_18]
-      157 CAPTURE                          VAL R2
-      158 SETTABLEKS                       R14 R12 K45 ["getDefaultValue"]
-      160 DUPCLOSURE                       R14 K46 [PROTO_19]
-      161 SETTABLEKS                       R14 R12 K47 ["getTrackTypeFromName"]
-      163 DUPCLOSURE                       R14 K48 [PROTO_20]
-      164 CAPTURE                          VAL R11
-      165 CAPTURE                          VAL R12
-      166 CAPTURE                          VAL R3
-      167 SETTABLEKS                       R14 R12 K49 ["getComponentTypeFromPath"]
-      169 DUPCLOSURE                       R14 K50 [PROTO_21]
-      170 CAPTURE                          VAL R3
-      171 SETTABLEKS                       R14 R12 K51 ["getComponentFromPath"]
-      173 DUPCLOSURE                       R14 K52 [PROTO_22]
-      174 CAPTURE                          VAL R4
-      175 CAPTURE                          VAL R12
-      176 SETTABLEKS                       R14 R12 K53 ["getEulerAnglesOrder"]
-      178 DUPCLOSURE                       R14 K54 [PROTO_23]
-      179 CAPTURE                          VAL R4
-      180 SETTABLEKS                       R14 R12 K55 ["getRotationType"]
-      182 DUPCLOSURE                       R14 K56 [PROTO_24]
-      183 CAPTURE                          VAL R12
-      184 SETTABLEKS                       R14 R12 K57 ["getRotationTypeFromName"]
-      186 MOVE                             R14 R10
-      187 CALL                             R14 0 1
-      188 JUMPIF                           R14 ; [+12]
-      189 DUPCLOSURE                       R14 K58 [PROTO_25]
-      190 CAPTURE                          VAL R4
-      191 CAPTURE                          VAL R12
-      192 SETTABLEKS                       R14 R12 K59 ["getTrackFromPosition"]
-      194 DUPCLOSURE                       R14 K60 [PROTO_27]
-      195 CAPTURE                          VAL R4
-      196 CAPTURE                          VAL R12
-      197 CAPTURE                          VAL R11
-      198 CAPTURE                          VAL R1
-      199 SETTABLEKS                       R14 R12 K61 ["getTrackInfoFromPosition"]
-      201 MOVE                             R14 R10
-      202 CALL                             R14 0 1
-      203 JUMPIFNOT                        R14 ; [+7]
-      204 DUPCLOSURE                       R14 K62 [PROTO_29]
-      205 CAPTURE                          VAL R4
-      206 CAPTURE                          VAL R11
-      207 CAPTURE                          VAL R12
-      208 CAPTURE                          VAL R1
-      209 SETTABLEKS                       R14 R12 K61 ["getTrackInfoFromPosition"]
-      211 DUPCLOSURE                       R14 K63 [PROTO_30]
-      212 SETTABLEKS                       R14 R12 K64 ["getTrackIndex"]
-      214 DUPCLOSURE                       R14 K65 [PROTO_31]
-      215 CAPTURE                          VAL R4
-      216 CAPTURE                          VAL R12
-      217 SETTABLEKS                       R14 R12 K66 ["getTrackYPosition"]
-      219 DUPCLOSURE                       R14 K67 [PROTO_32]
-      220 CAPTURE                          VAL R12
-      221 CAPTURE                          VAL R2
-      222 SETTABLEKS                       R14 R12 K68 ["getCurrentValue"]
-      224 DUPCLOSURE                       R14 K69 [PROTO_33]
-      225 CAPTURE                          VAL R2
-      226 SETTABLEKS                       R14 R12 K70 ["getCurrentValueForPath"]
-      228 DUPCLOSURE                       R14 K71 [PROTO_35]
+      141 SETTABLEKS                       R13 R11 K40 ["getKeyframesExtents"]
+      143 DUPCLOSURE                       R13 K41 [PROTO_17]
+      144 CAPTURE                          VAL R4
+      145 SETTABLEKS                       R13 R11 K42 ["getExpandedSize"]
+      147 DUPCLOSURE                       R13 K43 [PROTO_18]
+      148 CAPTURE                          VAL R2
+      149 SETTABLEKS                       R13 R11 K44 ["getDefaultValue"]
+      151 DUPCLOSURE                       R13 K45 [PROTO_19]
+      152 SETTABLEKS                       R13 R11 K46 ["getTrackTypeFromName"]
+      154 DUPCLOSURE                       R13 K47 [PROTO_20]
+      155 CAPTURE                          VAL R10
+      156 CAPTURE                          VAL R11
+      157 CAPTURE                          VAL R3
+      158 SETTABLEKS                       R13 R11 K48 ["getComponentTypeFromPath"]
+      160 DUPCLOSURE                       R13 K49 [PROTO_21]
+      161 CAPTURE                          VAL R3
+      162 SETTABLEKS                       R13 R11 K50 ["getComponentFromPath"]
+      164 DUPCLOSURE                       R13 K51 [PROTO_22]
+      165 CAPTURE                          VAL R4
+      166 CAPTURE                          VAL R11
+      167 SETTABLEKS                       R13 R11 K52 ["getEulerAnglesOrder"]
+      169 DUPCLOSURE                       R13 K53 [PROTO_23]
+      170 CAPTURE                          VAL R4
+      171 SETTABLEKS                       R13 R11 K54 ["getRotationType"]
+      173 DUPCLOSURE                       R13 K55 [PROTO_24]
+      174 CAPTURE                          VAL R11
+      175 SETTABLEKS                       R13 R11 K56 ["getRotationTypeFromName"]
+      177 MOVE                             R13 R9
+      178 CALL                             R13 0 1
+      179 JUMPIF                           R13 ; [+12]
+      180 DUPCLOSURE                       R13 K57 [PROTO_25]
+      181 CAPTURE                          VAL R4
+      182 CAPTURE                          VAL R11
+      183 SETTABLEKS                       R13 R11 K58 ["getTrackFromPosition"]
+      185 DUPCLOSURE                       R13 K59 [PROTO_27]
+      186 CAPTURE                          VAL R4
+      187 CAPTURE                          VAL R11
+      188 CAPTURE                          VAL R10
+      189 CAPTURE                          VAL R1
+      190 SETTABLEKS                       R13 R11 K60 ["getTrackInfoFromPosition"]
+      192 MOVE                             R13 R9
+      193 CALL                             R13 0 1
+      194 JUMPIFNOT                        R13 ; [+7]
+      195 DUPCLOSURE                       R13 K61 [PROTO_29]
+      196 CAPTURE                          VAL R4
+      197 CAPTURE                          VAL R10
+      198 CAPTURE                          VAL R11
+      199 CAPTURE                          VAL R1
+      200 SETTABLEKS                       R13 R11 K60 ["getTrackInfoFromPosition"]
+      202 DUPCLOSURE                       R13 K62 [PROTO_30]
+      203 SETTABLEKS                       R13 R11 K63 ["getTrackIndex"]
+      205 DUPCLOSURE                       R13 K64 [PROTO_31]
+      206 CAPTURE                          VAL R4
+      207 CAPTURE                          VAL R11
+      208 SETTABLEKS                       R13 R11 K65 ["getTrackYPosition"]
+      210 DUPCLOSURE                       R13 K66 [PROTO_32]
+      211 CAPTURE                          VAL R11
+      212 CAPTURE                          VAL R2
+      213 SETTABLEKS                       R13 R11 K67 ["getCurrentValue"]
+      215 DUPCLOSURE                       R13 K68 [PROTO_33]
+      216 CAPTURE                          VAL R2
+      217 SETTABLEKS                       R13 R11 K69 ["getCurrentValueForPath"]
+      219 DUPCLOSURE                       R13 K70 [PROTO_35]
+      220 CAPTURE                          VAL R4
+      221 CAPTURE                          VAL R10
+      222 SETTABLEKS                       R13 R11 K71 ["getItemsForProperty"]
+      224 DUPCLOSURE                       R13 K72 [PROTO_36]
+      225 CAPTURE                          VAL R4
+      226 SETTABLEKS                       R13 R11 K73 ["getPropertyForItems"]
+      228 DUPCLOSURE                       R13 K74 [PROTO_37]
       229 CAPTURE                          VAL R4
-      230 CAPTURE                          VAL R11
-      231 SETTABLEKS                       R14 R12 K72 ["getItemsForProperty"]
-      233 DUPCLOSURE                       R14 K73 [PROTO_36]
-      234 CAPTURE                          VAL R4
-      235 SETTABLEKS                       R14 R12 K74 ["getPropertyForItems"]
-      237 DUPCLOSURE                       R14 K75 [PROTO_37]
-      238 CAPTURE                          VAL R4
-      239 SETTABLEKS                       R14 R12 K76 ["getZoomRange"]
-      241 DUPCLOSURE                       R14 K77 [PROTO_38]
-      242 CAPTURE                          VAL R1
-      243 CAPTURE                          VAL R5
-      244 CAPTURE                          VAL R6
-      245 CAPTURE                          VAL R4
-      246 SETTABLEKS                       R14 R12 K78 ["adjustCurves"]
-      248 DUPCLOSURE                       R14 K79 [PROTO_41]
-      249 CAPTURE                          VAL R4
+      230 SETTABLEKS                       R13 R11 K75 ["getZoomRange"]
+      232 DUPCLOSURE                       R13 K76 [PROTO_38]
+      233 CAPTURE                          VAL R1
+      234 CAPTURE                          VAL R5
+      235 CAPTURE                          VAL R6
+      236 CAPTURE                          VAL R4
+      237 SETTABLEKS                       R13 R11 K77 ["adjustCurves"]
+      239 DUPCLOSURE                       R13 K78 [PROTO_41]
+      240 CAPTURE                          VAL R4
+      241 CAPTURE                          VAL R10
+      242 CAPTURE                          VAL R7
+      243 CAPTURE                          VAL R1
+      244 CAPTURE                          VAL R11
+      245 SETTABLEKS                       R13 R11 K79 ["splitTrackComponents"]
+      247 DUPCLOSURE                       R13 K80 [PROTO_42]
+      248 CAPTURE                          VAL R4
+      249 CAPTURE                          VAL R7
       250 CAPTURE                          VAL R11
-      251 CAPTURE                          VAL R7
-      252 CAPTURE                          VAL R1
-      253 CAPTURE                          VAL R12
-      254 SETTABLEKS                       R14 R12 K80 ["splitTrackComponents"]
-      256 DUPCLOSURE                       R14 K81 [PROTO_42]
-      257 CAPTURE                          VAL R4
-      258 CAPTURE                          VAL R7
-      259 CAPTURE                          VAL R12
-      260 SETTABLEKS                       R14 R12 K82 ["createTrackListEntryComponents"]
-      262 DUPCLOSURE                       R14 K83 [PROTO_45]
-      263 CAPTURE                          VAL R12
-      264 SETTABLEKS                       R14 R12 K84 ["getComponentsInfo"]
-      266 DUPCLOSURE                       R14 K85 [PROTO_46]
-      267 SETTABLEKS                       R14 R12 K86 ["findTrackEntry"]
-      269 DUPCLOSURE                       R14 K87 [PROTO_48]
-      270 CAPTURE                          VAL R4
-      271 CAPTURE                          VAL R1
-      272 SETTABLEKS                       R14 R12 K88 ["traverseComponents"]
-      274 DUPCLOSURE                       R14 K89 [PROTO_50]
+      251 SETTABLEKS                       R13 R11 K81 ["createTrackListEntryComponents"]
+      253 DUPCLOSURE                       R13 K82 [PROTO_45]
+      254 CAPTURE                          VAL R11
+      255 SETTABLEKS                       R13 R11 K83 ["getComponentsInfo"]
+      257 DUPCLOSURE                       R13 K84 [PROTO_46]
+      258 SETTABLEKS                       R13 R11 K85 ["findTrackEntry"]
+      260 DUPCLOSURE                       R13 K86 [PROTO_48]
+      261 CAPTURE                          VAL R4
+      262 CAPTURE                          VAL R1
+      263 SETTABLEKS                       R13 R11 K87 ["traverseComponents"]
+      265 DUPCLOSURE                       R13 K88 [PROTO_50]
+      266 CAPTURE                          VAL R4
+      267 CAPTURE                          VAL R1
+      268 SETTABLEKS                       R13 R11 K89 ["traverseValue"]
+      270 DUPCLOSURE                       R13 K90 [PROTO_51]
+      271 CAPTURE                          VAL R2
+      272 SETTABLEKS                       R13 R11 K91 ["findPreviousKeyframe"]
+      274 DUPCLOSURE                       R13 K92 [PROTO_66]
       275 CAPTURE                          VAL R4
-      276 CAPTURE                          VAL R1
-      277 SETTABLEKS                       R14 R12 K90 ["traverseValue"]
-      279 DUPCLOSURE                       R14 K91 [PROTO_51]
-      280 CAPTURE                          VAL R2
-      281 SETTABLEKS                       R14 R12 K92 ["findPreviousKeyframe"]
-      283 DUPCLOSURE                       R14 K93 [PROTO_66]
-      284 CAPTURE                          VAL R4
-      285 CAPTURE                          VAL R7
-      286 CAPTURE                          VAL R1
-      287 CAPTURE                          VAL R9
-      288 SETTABLEKS                       R14 R12 K94 ["convertTrackToEulerAngles"]
-      290 DUPCLOSURE                       R14 K95 [PROTO_68]
-      291 CAPTURE                          VAL R12
-      292 SETTABLEKS                       R14 R12 K96 ["countKeyframes"]
-      294 RETURN                           R12 1
+      276 CAPTURE                          VAL R7
+      277 CAPTURE                          VAL R1
+      278 SETTABLEKS                       R13 R11 K93 ["convertTrackToEulerAngles"]
+      280 DUPCLOSURE                       R13 K94 [PROTO_68]
+      281 CAPTURE                          VAL R11
+      282 SETTABLEKS                       R13 R11 K95 ["countKeyframes"]
+      284 RETURN                           R11 1

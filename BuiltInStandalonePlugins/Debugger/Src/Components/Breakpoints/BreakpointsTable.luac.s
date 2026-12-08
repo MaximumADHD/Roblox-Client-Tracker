@@ -988,167 +988,173 @@ PROTO_31:
       277 GETTABLEKS                       R22 R22 K37 ["createElement"]
       279 GETUPVAL                         R23 7
       280 DUPTABLE                         R24 K86 [{["Size"], ["LayoutOrder"] = 1, ["LeftIcon"] = "rbxasset://textures/Debugger/Breakpoints/disable_all@2x.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
-      281 GETIMPORT                        R25 K88 [UDim2.fromOffset]
-      283 GETUPVAL                         R26 4
-      284 GETTABLEKS                       R26 R26 K89 ["BUTTON_SIZE"]
-      286 GETUPVAL                         R27 4
-      287 GETTABLEKS                       R27 R27 K89 ["BUTTON_SIZE"]
-      289 CALL                             R25 2 1
-      290 SETTABLEKS                       R25 R24 K38 ["Size"]
-      292 SETTABLEKS                       R8 R24 K83 ["TooltipText"]
-      294 GETTABLEKS                       R25 R0 K90 ["toggleEnabledAll"]
-      296 SETTABLEKS                       R25 R24 K84 ["OnClick"]
-      298 GETTABLEKS                       R27 R1 K29 ["Breakpoints"]
-      300 LENGTH                           R26 R27
-      301 JUMPIFEQKN                       R26 K91 [0] ; [+2]
-      303 LOADB                            R25 0 +1
-      304 LOADB                            R25 1
-      305 SETTABLEKS                       R25 R24 K85 ["Disabled"]
-      307 CALL                             R22 2 1
-      308 SETTABLEKS                       R22 R21 K78 ["DisableAllBreakpointButton"]
-      310 GETUPVAL                         R22 5
-      311 GETTABLEKS                       R22 R22 K37 ["createElement"]
-      313 GETUPVAL                         R23 7
-      314 DUPTABLE                         R24 K93 [{["Size"], ["LayoutOrder"] = 2, ["LeftIcon"] = "rbxasset://textures/Debugger/Breakpoints/delete_all@2x.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
-      315 GETIMPORT                        R25 K88 [UDim2.fromOffset]
-      317 GETUPVAL                         R26 4
-      318 GETTABLEKS                       R26 R26 K89 ["BUTTON_SIZE"]
+      281 GETIMPORT                        R25 K66 [UDim2.new]
+      283 LOADN                            R26 0
+      284 GETUPVAL                         R27 4
+      285 GETTABLEKS                       R27 R27 K87 ["BUTTON_SIZE"]
+      287 LOADN                            R28 0
+      288 GETUPVAL                         R29 4
+      289 GETTABLEKS                       R29 R29 K87 ["BUTTON_SIZE"]
+      291 CALL                             R25 4 1
+      292 SETTABLEKS                       R25 R24 K38 ["Size"]
+      294 SETTABLEKS                       R8 R24 K83 ["TooltipText"]
+      296 GETTABLEKS                       R25 R0 K88 ["toggleEnabledAll"]
+      298 SETTABLEKS                       R25 R24 K84 ["OnClick"]
+      300 GETTABLEKS                       R27 R1 K29 ["Breakpoints"]
+      302 LENGTH                           R26 R27
+      303 JUMPIFEQKN                       R26 K89 [0] ; [+2]
+      305 LOADB                            R25 0 +1
+      306 LOADB                            R25 1
+      307 SETTABLEKS                       R25 R24 K85 ["Disabled"]
+      309 CALL                             R22 2 1
+      310 SETTABLEKS                       R22 R21 K78 ["DisableAllBreakpointButton"]
+      312 GETUPVAL                         R22 5
+      313 GETTABLEKS                       R22 R22 K37 ["createElement"]
+      315 GETUPVAL                         R23 7
+      316 DUPTABLE                         R24 K91 [{["Size"], ["LayoutOrder"] = 2, ["LeftIcon"] = "rbxasset://textures/Debugger/Breakpoints/delete_all@2x.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
+      317 GETIMPORT                        R25 K66 [UDim2.new]
+      319 LOADN                            R26 0
       320 GETUPVAL                         R27 4
-      321 GETTABLEKS                       R27 R27 K89 ["BUTTON_SIZE"]
-      323 CALL                             R25 2 1
-      324 SETTABLEKS                       R25 R24 K38 ["Size"]
-      326 LOADK                            R27 K14 ["BreakpointsWindow"]
-      327 LOADK                            R28 K94 ["DeleteAll"]
-      328 NAMECALL                         R25 R2 K16 ["getText"]
-      330 CALL                             R25 3 1
-      331 SETTABLEKS                       R25 R24 K83 ["TooltipText"]
-      333 GETTABLEKS                       R25 R0 K95 ["displayDeleteAllBreakpointsPopup"]
-      335 SETTABLEKS                       R25 R24 K84 ["OnClick"]
-      337 GETTABLEKS                       R27 R1 K29 ["Breakpoints"]
-      339 LENGTH                           R26 R27
-      340 JUMPIFEQKN                       R26 K91 [0] ; [+2]
-      342 LOADB                            R25 0 +1
-      343 LOADB                            R25 1
-      344 SETTABLEKS                       R25 R24 K85 ["Disabled"]
-      346 CALL                             R22 2 1
-      347 SETTABLEKS                       R22 R21 K79 ["DeleteAllBreakpointButton"]
-      349 CALL                             R18 3 1
-      350 SETTABLEKS                       R18 R17 K73 ["ButtonsContainer"]
-      352 GETUPVAL                         R18 5
-      353 GETTABLEKS                       R18 R18 K37 ["createElement"]
-      355 GETUPVAL                         R19 6
-      356 DUPTABLE                         R20 K96 [{["Size"], ["LayoutOrder"] = 2, ["Style"] = "Box", ["Layout"], ["VerticalAlignment"], ["HorizontalAlignment"]}]
-      357 GETIMPORT                        R21 K66 [UDim2.new]
-      359 LOADK                            R22 K77 [0.5]
-      360 LOADN                            R23 0
-      361 LOADN                            R24 0
-      362 GETUPVAL                         R25 4
-      363 GETTABLEKS                       R25 R25 K34 ["HEADER_HEIGHT"]
-      365 CALL                             R21 4 1
-      366 SETTABLEKS                       R21 R20 K38 ["Size"]
-      368 GETIMPORT                        R21 K68 [Enum.FillDirection.Horizontal]
-      370 SETTABLEKS                       R21 R20 K41 ["Layout"]
-      372 GETIMPORT                        R21 K70 [Enum.VerticalAlignment.Center]
-      374 SETTABLEKS                       R21 R20 K42 ["VerticalAlignment"]
-      376 GETIMPORT                        R21 K98 [Enum.HorizontalAlignment.Right]
-      378 SETTABLEKS                       R21 R20 K63 ["HorizontalAlignment"]
-      380 DUPTABLE                         R21 K100 [{"ColumnDropdown"}]
-      381 GETUPVAL                         R22 5
-      382 GETTABLEKS                       R22 R22 K37 ["createElement"]
-      384 GETUPVAL                         R23 8
-      385 DUPTABLE                         R24 K102 [{["LayoutOrder"] = 1, ["AutomaticSize"]}]
-      386 GETIMPORT                        R25 K104 [Enum.AutomaticSize.X]
-      388 SETTABLEKS                       R25 R24 K101 ["AutomaticSize"]
-      390 CALL                             R22 2 1
-      391 SETTABLEKS                       R22 R21 K99 ["ColumnDropdown"]
-      393 CALL                             R18 3 1
-      394 SETTABLEKS                       R18 R17 K74 ["DropdownContainer"]
-      396 CALL                             R14 3 1
-      397 SETTABLEKS                       R14 R13 K55 ["HeaderPane"]
-      399 GETUPVAL                         R14 5
-      400 GETTABLEKS                       R14 R14 K37 ["createElement"]
-      402 GETUPVAL                         R15 6
-      403 DUPTABLE                         R16 K105 [{["Size"], ["Style"] = "Box", ["LayoutOrder"] = 2}]
-      404 GETIMPORT                        R17 K66 [UDim2.new]
-      406 LOADN                            R18 1
-      407 LOADN                            R19 0
-      408 LOADN                            R20 1
-      409 MINUS                            R21 R9
-      410 CALL                             R17 4 1
-      411 SETTABLEKS                       R17 R16 K38 ["Size"]
-      413 DUPTABLE                         R17 K107 [{"BreakpointsTable"}]
-      414 GETUPVAL                         R18 5
-      415 GETTABLEKS                       R18 R18 K37 ["createElement"]
-      417 GETUPVAL                         R19 9
-      418 DUPTABLE                         R20 K134 [{["Size"], ["Columns"], ["RootItems"], ["OnExpansionChange"], ["RightClick"], ["CellComponent"], ["LayoutOrder"] = 2, ["OnSelectionChange"], ["HighlightedRows"], ["Scroll"] = True, ["ScrollFocusIndex"], ["Expansion"], ["GetChildren"], ["TextInputCols"], ["OnFocusLost"], ["OnDoubleClick"], ["SortIndex"], ["SortOrder"], ["OnSortChange"], ["OnColumnSizesChange"], ["UseDeficit"] = False, ["UseScale"] = True, ["ClampSize"] = True, ["ColumnHeaderHeight"], ["RowHeight"], ["ExpandOnDoubleClick"] = True}]
-      419 GETIMPORT                        R21 K47 [UDim2.fromScale]
-      421 LOADN                            R22 1
-      422 LOADN                            R23 1
-      423 CALL                             R21 2 1
-      424 SETTABLEKS                       R21 R20 K38 ["Size"]
-      426 SETTABLEKS                       R6 R20 K108 ["Columns"]
-      428 GETTABLEKS                       R21 R1 K29 ["Breakpoints"]
-      430 JUMPIF                           R21 ; [+2]
-      431 NEWTABLE                         R21 0 0
-      433 SETTABLEKS                       R21 R20 K109 ["RootItems"]
-      435 GETTABLEKS                       R21 R0 K135 ["onExpansionChange"]
-      437 SETTABLEKS                       R21 R20 K110 ["OnExpansionChange"]
-      439 GETTABLEKS                       R21 R0 K136 ["onRightClick"]
-      441 SETTABLEKS                       R21 R20 K111 ["RightClick"]
-      443 GETUPVAL                         R21 10
-      444 SETTABLEKS                       R21 R20 K112 ["CellComponent"]
-      446 GETTABLEKS                       R21 R0 K137 ["onSelectionChange"]
-      448 SETTABLEKS                       R21 R20 K113 ["OnSelectionChange"]
-      450 GETTABLEKS                       R21 R0 K5 ["state"]
-      452 GETTABLEKS                       R21 R21 K6 ["selectedBreakpoints"]
-      454 SETTABLEKS                       R21 R20 K114 ["HighlightedRows"]
-      456 MOVE                             R21 R4
-      457 JUMPIFNOT                        R21 ; [+4]
-      458 GETTABLEKS                       R21 R0 K0 ["props"]
-      460 GETTABLEKS                       R21 R21 K138 ["CurrentBreakpointIndex"]
-      462 SETTABLEKS                       R21 R20 K117 ["ScrollFocusIndex"]
-      464 SETTABLEKS                       R7 R20 K118 ["Expansion"]
-      466 GETTABLEKS                       R21 R0 K139 ["getTreeChildren"]
-      468 SETTABLEKS                       R21 R20 K119 ["GetChildren"]
-      470 GETTABLEKS                       R21 R1 K120 ["TextInputCols"]
-      472 SETTABLEKS                       R21 R20 K120 ["TextInputCols"]
-      474 GETTABLEKS                       R21 R0 K121 ["OnFocusLost"]
-      476 SETTABLEKS                       R21 R20 K121 ["OnFocusLost"]
-      478 GETTABLEKS                       R21 R0 K122 ["OnDoubleClick"]
-      480 SETTABLEKS                       R21 R20 K122 ["OnDoubleClick"]
-      482 GETTABLEKS                       R21 R1 K123 ["SortIndex"]
-      484 SETTABLEKS                       R21 R20 K123 ["SortIndex"]
-      486 GETTABLEKS                       R21 R1 K124 ["SortOrder"]
-      488 SETTABLEKS                       R21 R20 K124 ["SortOrder"]
-      490 GETTABLEKS                       R21 R0 K125 ["OnSortChange"]
-      492 SETTABLEKS                       R21 R20 K125 ["OnSortChange"]
-      494 GETTABLEKS                       R21 R0 K126 ["OnColumnSizesChange"]
-      496 SETTABLEKS                       R21 R20 K126 ["OnColumnSizesChange"]
-      498 GETUPVAL                         R21 4
-      499 GETTABLEKS                       R21 R21 K140 ["COLUMN_HEADER_HEIGHT"]
-      501 SETTABLEKS                       R21 R20 K131 ["ColumnHeaderHeight"]
-      503 GETUPVAL                         R21 4
-      504 GETTABLEKS                       R21 R21 K141 ["ROW_HEIGHT"]
-      506 SETTABLEKS                       R21 R20 K132 ["RowHeight"]
-      508 CALL                             R18 2 1
-      509 SETTABLEKS                       R18 R17 K106 ["BreakpointsTable"]
-      511 CALL                             R14 3 1
-      512 SETTABLEKS                       R14 R13 K56 ["TablePane"]
-      514 GETUPVAL                         R14 5
-      515 GETTABLEKS                       R14 R14 K37 ["createElement"]
-      517 GETUPVAL                         R15 11
-      518 DUPTABLE                         R16 K145 [{"Enabled", "CloseDialog", "DeleteAllBreakpoints"}]
-      519 GETTABLEKS                       R17 R0 K5 ["state"]
-      521 GETTABLEKS                       R17 R17 K146 ["deleteAllPopup"]
-      523 SETTABLEKS                       R17 R16 K142 ["Enabled"]
-      525 GETTABLEKS                       R17 R0 K147 ["closeDeleteAllBreakpointsPopup"]
-      527 SETTABLEKS                       R17 R16 K143 ["CloseDialog"]
-      529 GETTABLEKS                       R17 R0 K148 ["deleteAllBreakpoints"]
-      531 SETTABLEKS                       R17 R16 K144 ["DeleteAllBreakpoints"]
-      533 CALL                             R14 2 1
-      534 SETTABLEKS                       R14 R13 K57 ["DeleteAllDialog"]
-      536 CALL                             R10 3 -1
-      537 RETURN                           R10 -1
+      321 GETTABLEKS                       R27 R27 K87 ["BUTTON_SIZE"]
+      323 LOADN                            R28 0
+      324 GETUPVAL                         R29 4
+      325 GETTABLEKS                       R29 R29 K87 ["BUTTON_SIZE"]
+      327 CALL                             R25 4 1
+      328 SETTABLEKS                       R25 R24 K38 ["Size"]
+      330 LOADK                            R27 K14 ["BreakpointsWindow"]
+      331 LOADK                            R28 K92 ["DeleteAll"]
+      332 NAMECALL                         R25 R2 K16 ["getText"]
+      334 CALL                             R25 3 1
+      335 SETTABLEKS                       R25 R24 K83 ["TooltipText"]
+      337 GETTABLEKS                       R25 R0 K93 ["displayDeleteAllBreakpointsPopup"]
+      339 SETTABLEKS                       R25 R24 K84 ["OnClick"]
+      341 GETTABLEKS                       R27 R1 K29 ["Breakpoints"]
+      343 LENGTH                           R26 R27
+      344 JUMPIFEQKN                       R26 K89 [0] ; [+2]
+      346 LOADB                            R25 0 +1
+      347 LOADB                            R25 1
+      348 SETTABLEKS                       R25 R24 K85 ["Disabled"]
+      350 CALL                             R22 2 1
+      351 SETTABLEKS                       R22 R21 K79 ["DeleteAllBreakpointButton"]
+      353 CALL                             R18 3 1
+      354 SETTABLEKS                       R18 R17 K73 ["ButtonsContainer"]
+      356 GETUPVAL                         R18 5
+      357 GETTABLEKS                       R18 R18 K37 ["createElement"]
+      359 GETUPVAL                         R19 6
+      360 DUPTABLE                         R20 K94 [{["Size"], ["LayoutOrder"] = 2, ["Style"] = "Box", ["Layout"], ["VerticalAlignment"], ["HorizontalAlignment"]}]
+      361 GETIMPORT                        R21 K66 [UDim2.new]
+      363 LOADK                            R22 K77 [0.5]
+      364 LOADN                            R23 0
+      365 LOADN                            R24 0
+      366 GETUPVAL                         R25 4
+      367 GETTABLEKS                       R25 R25 K34 ["HEADER_HEIGHT"]
+      369 CALL                             R21 4 1
+      370 SETTABLEKS                       R21 R20 K38 ["Size"]
+      372 GETIMPORT                        R21 K68 [Enum.FillDirection.Horizontal]
+      374 SETTABLEKS                       R21 R20 K41 ["Layout"]
+      376 GETIMPORT                        R21 K70 [Enum.VerticalAlignment.Center]
+      378 SETTABLEKS                       R21 R20 K42 ["VerticalAlignment"]
+      380 GETIMPORT                        R21 K96 [Enum.HorizontalAlignment.Right]
+      382 SETTABLEKS                       R21 R20 K63 ["HorizontalAlignment"]
+      384 DUPTABLE                         R21 K98 [{"ColumnDropdown"}]
+      385 GETUPVAL                         R22 5
+      386 GETTABLEKS                       R22 R22 K37 ["createElement"]
+      388 GETUPVAL                         R23 8
+      389 DUPTABLE                         R24 K100 [{["LayoutOrder"] = 1, ["AutomaticSize"]}]
+      390 GETIMPORT                        R25 K102 [Enum.AutomaticSize.X]
+      392 SETTABLEKS                       R25 R24 K99 ["AutomaticSize"]
+      394 CALL                             R22 2 1
+      395 SETTABLEKS                       R22 R21 K97 ["ColumnDropdown"]
+      397 CALL                             R18 3 1
+      398 SETTABLEKS                       R18 R17 K74 ["DropdownContainer"]
+      400 CALL                             R14 3 1
+      401 SETTABLEKS                       R14 R13 K55 ["HeaderPane"]
+      403 GETUPVAL                         R14 5
+      404 GETTABLEKS                       R14 R14 K37 ["createElement"]
+      406 GETUPVAL                         R15 6
+      407 DUPTABLE                         R16 K103 [{["Size"], ["Style"] = "Box", ["LayoutOrder"] = 2}]
+      408 GETIMPORT                        R17 K66 [UDim2.new]
+      410 LOADN                            R18 1
+      411 LOADN                            R19 0
+      412 LOADN                            R20 1
+      413 MINUS                            R21 R9
+      414 CALL                             R17 4 1
+      415 SETTABLEKS                       R17 R16 K38 ["Size"]
+      417 DUPTABLE                         R17 K105 [{"BreakpointsTable"}]
+      418 GETUPVAL                         R18 5
+      419 GETTABLEKS                       R18 R18 K37 ["createElement"]
+      421 GETUPVAL                         R19 9
+      422 DUPTABLE                         R20 K132 [{["Size"], ["Columns"], ["RootItems"], ["OnExpansionChange"], ["RightClick"], ["CellComponent"], ["LayoutOrder"] = 2, ["OnSelectionChange"], ["HighlightedRows"], ["Scroll"] = True, ["ScrollFocusIndex"], ["Expansion"], ["GetChildren"], ["TextInputCols"], ["OnFocusLost"], ["OnDoubleClick"], ["SortIndex"], ["SortOrder"], ["OnSortChange"], ["OnColumnSizesChange"], ["UseDeficit"] = False, ["UseScale"] = True, ["ClampSize"] = True, ["ColumnHeaderHeight"], ["RowHeight"], ["ExpandOnDoubleClick"] = True}]
+      423 GETIMPORT                        R21 K66 [UDim2.new]
+      425 LOADN                            R22 1
+      426 LOADN                            R23 0
+      427 LOADN                            R24 1
+      428 LOADN                            R25 0
+      429 CALL                             R21 4 1
+      430 SETTABLEKS                       R21 R20 K38 ["Size"]
+      432 SETTABLEKS                       R6 R20 K106 ["Columns"]
+      434 GETTABLEKS                       R21 R1 K29 ["Breakpoints"]
+      436 JUMPIF                           R21 ; [+2]
+      437 NEWTABLE                         R21 0 0
+      439 SETTABLEKS                       R21 R20 K107 ["RootItems"]
+      441 GETTABLEKS                       R21 R0 K133 ["onExpansionChange"]
+      443 SETTABLEKS                       R21 R20 K108 ["OnExpansionChange"]
+      445 GETTABLEKS                       R21 R0 K134 ["onRightClick"]
+      447 SETTABLEKS                       R21 R20 K109 ["RightClick"]
+      449 GETUPVAL                         R21 10
+      450 SETTABLEKS                       R21 R20 K110 ["CellComponent"]
+      452 GETTABLEKS                       R21 R0 K135 ["onSelectionChange"]
+      454 SETTABLEKS                       R21 R20 K111 ["OnSelectionChange"]
+      456 GETTABLEKS                       R21 R0 K5 ["state"]
+      458 GETTABLEKS                       R21 R21 K6 ["selectedBreakpoints"]
+      460 SETTABLEKS                       R21 R20 K112 ["HighlightedRows"]
+      462 MOVE                             R21 R4
+      463 JUMPIFNOT                        R21 ; [+4]
+      464 GETTABLEKS                       R21 R0 K0 ["props"]
+      466 GETTABLEKS                       R21 R21 K136 ["CurrentBreakpointIndex"]
+      468 SETTABLEKS                       R21 R20 K115 ["ScrollFocusIndex"]
+      470 SETTABLEKS                       R7 R20 K116 ["Expansion"]
+      472 GETTABLEKS                       R21 R0 K137 ["getTreeChildren"]
+      474 SETTABLEKS                       R21 R20 K117 ["GetChildren"]
+      476 GETTABLEKS                       R21 R1 K118 ["TextInputCols"]
+      478 SETTABLEKS                       R21 R20 K118 ["TextInputCols"]
+      480 GETTABLEKS                       R21 R0 K119 ["OnFocusLost"]
+      482 SETTABLEKS                       R21 R20 K119 ["OnFocusLost"]
+      484 GETTABLEKS                       R21 R0 K120 ["OnDoubleClick"]
+      486 SETTABLEKS                       R21 R20 K120 ["OnDoubleClick"]
+      488 GETTABLEKS                       R21 R1 K121 ["SortIndex"]
+      490 SETTABLEKS                       R21 R20 K121 ["SortIndex"]
+      492 GETTABLEKS                       R21 R1 K122 ["SortOrder"]
+      494 SETTABLEKS                       R21 R20 K122 ["SortOrder"]
+      496 GETTABLEKS                       R21 R0 K123 ["OnSortChange"]
+      498 SETTABLEKS                       R21 R20 K123 ["OnSortChange"]
+      500 GETTABLEKS                       R21 R0 K124 ["OnColumnSizesChange"]
+      502 SETTABLEKS                       R21 R20 K124 ["OnColumnSizesChange"]
+      504 GETUPVAL                         R21 4
+      505 GETTABLEKS                       R21 R21 K138 ["COLUMN_HEADER_HEIGHT"]
+      507 SETTABLEKS                       R21 R20 K129 ["ColumnHeaderHeight"]
+      509 GETUPVAL                         R21 4
+      510 GETTABLEKS                       R21 R21 K139 ["ROW_HEIGHT"]
+      512 SETTABLEKS                       R21 R20 K130 ["RowHeight"]
+      514 CALL                             R18 2 1
+      515 SETTABLEKS                       R18 R17 K104 ["BreakpointsTable"]
+      517 CALL                             R14 3 1
+      518 SETTABLEKS                       R14 R13 K56 ["TablePane"]
+      520 GETUPVAL                         R14 5
+      521 GETTABLEKS                       R14 R14 K37 ["createElement"]
+      523 GETUPVAL                         R15 11
+      524 DUPTABLE                         R16 K143 [{"Enabled", "CloseDialog", "DeleteAllBreakpoints"}]
+      525 GETTABLEKS                       R17 R0 K5 ["state"]
+      527 GETTABLEKS                       R17 R17 K144 ["deleteAllPopup"]
+      529 SETTABLEKS                       R17 R16 K140 ["Enabled"]
+      531 GETTABLEKS                       R17 R0 K145 ["closeDeleteAllBreakpointsPopup"]
+      533 SETTABLEKS                       R17 R16 K141 ["CloseDialog"]
+      535 GETTABLEKS                       R17 R0 K146 ["deleteAllBreakpoints"]
+      537 SETTABLEKS                       R17 R16 K142 ["DeleteAllBreakpoints"]
+      539 CALL                             R14 2 1
+      540 SETTABLEKS                       R14 R13 K57 ["DeleteAllDialog"]
+      542 CALL                             R10 3 -1
+      543 RETURN                           R10 -1
 
 PROTO_32:
         0 NEWTABLE                         R2 0 0
@@ -1254,91 +1260,93 @@ PROTO_32:
       159 JUMP                             ; [+1]
       160 LOADNIL                          R25
       161 SETTABLEKS                       R25 R24 K35 ["Image"]
-      163 GETIMPORT                        R25 K46 [UDim2.fromOffset]
-      165 GETUPVAL                         R26 2
-      166 GETTABLEKS                       R26 R26 K47 ["ICON_SIZE"]
-      168 GETUPVAL                         R27 2
-      169 GETTABLEKS                       R27 R27 K47 ["ICON_SIZE"]
-      171 CALL                             R25 2 1
-      172 SETTABLEKS                       R25 R24 K36 ["Size"]
-      174 SETTABLEKS                       R24 R23 K33 ["LeftIcon"]
-      176 SETTABLEKS                       R23 R22 K4 ["scriptName"]
-      178 GETTABLEKS                       R24 R11 K20 ["children"]
-      180 FASTCALL2                        TABLE_INSERT R24 R22 ; [+4]
-      182 MOVE                             R25 R22
-      183 GETIMPORT                        R23 K12 [table.insert]
-      185 CALL                             R23 2 0
-      186 FORGLOOP                         R17 2 [inext] ; [-91]
-      188 FORGLOOP                         R12 2 ; [-99]
-      190 FORGLOOP                         R7 2 [inext] ; [-122]
-      192 NEWTABLE                         R7 0 0
-      194 NEWTABLE                         R8 0 0
-      196 GETIMPORT                        R9 K15 [ipairs]
-      198 GETUPVAL                         R10 3
-      199 CALL                             R9 1 3
-      200 FORGPREP_INEXT                   R9
-      201 FASTCALL2                        TABLE_INSERT R7 R13 ; [+5]
-      203 MOVE                             R15 R7
-      204 MOVE                             R16 R13
-      205 GETIMPORT                        R14 K12 [table.insert]
-      207 CALL                             R14 2 0
-      208 FORGLOOP                         R9 2 [inext] ; [-8]
-      210 GETIMPORT                        R9 K15 [ipairs]
-      212 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
-      214 GETTABLEKS                       R10 R10 K48 ["listOfEnabledColumns"]
-      216 CALL                             R9 1 3
-      217 FORGPREP_INEXT                   R9
-      218 GETUPVAL                         R17 4
-      219 GETTABLE                         R16 R17 R13
-      220 FASTCALL2                        TABLE_INSERT R7 R16 ; [+4]
-      222 MOVE                             R15 R7
-      223 GETIMPORT                        R14 K12 [table.insert]
-      225 CALL                             R14 2 0
-      226 JUMPIFEQKS                       R13 K49 ["ConditionColumn"] ; [+3]
-      228 JUMPIFNOTEQKS                    R13 K50 ["LogMessageColumn"] ; [+6]
-      230 GETUPVAL                         R16 3
-      231 LENGTH                           R15 R16
-      232 ADD                              R14 R12 R15
-      233 LOADB                            R15 1
-      234 SETTABLE                         R15 R8 R14
-      235 FORGLOOP                         R9 2 [inext] ; [-18]
-      237 GETUPVAL                         R9 5
-      238 GETTABLEKS                       R9 R9 K51 ["sortTableByColumnAndOrder"]
-      240 MOVE                             R10 R2
-      241 GETTABLEKS                       R11 R0 K2 ["Breakpoint"]
-      243 GETTABLEKS                       R11 R11 K52 ["ColumnIndex"]
-      245 GETTABLEKS                       R12 R0 K2 ["Breakpoint"]
-      247 GETTABLEKS                       R12 R12 K53 ["SortDirection"]
-      249 MOVE                             R13 R7
-      250 LOADB                            R14 0
-      251 NEWTABLE                         R15 0 2
-      253 LOADK                            R16 K5 ["scriptGUID"]
-      254 LOADK                            R17 K8 ["lineNumber"]
-      255 SETLIST                          R15 R16 2 [1]
-      257 CALL                             R9 6 0
-      258 DUPTABLE                         R9 K65 [{"Breakpoints", "IsPaused", "CurrentBreakpoint", "CurrentBreakpointIndex", "CurrentDebuggerConnectionId", "SortIndex", "SortOrder", "hasDisabledBreakpoints", "ColumnFilter", "TextInputCols", "CurrentKeys"}]
-      259 SETTABLEKS                       R2 R9 K54 ["Breakpoints"]
-      261 GETTABLEKS                       R10 R0 K17 ["Common"]
-      263 GETTABLEKS                       R10 R10 K66 ["isPaused"]
-      265 SETTABLEKS                       R10 R9 K55 ["IsPaused"]
-      267 SETTABLEKS                       R3 R9 K56 ["CurrentBreakpoint"]
-      269 SETTABLEKS                       R4 R9 K57 ["CurrentBreakpointIndex"]
-      271 GETTABLEKS                       R10 R0 K17 ["Common"]
-      273 GETTABLEKS                       R10 R10 K67 ["currentDebuggerConnectionId"]
-      275 SETTABLEKS                       R10 R9 K58 ["CurrentDebuggerConnectionId"]
-      277 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
-      279 GETTABLEKS                       R10 R10 K52 ["ColumnIndex"]
-      281 SETTABLEKS                       R10 R9 K59 ["SortIndex"]
-      283 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
-      285 GETTABLEKS                       R10 R10 K53 ["SortDirection"]
-      287 SETTABLEKS                       R10 R9 K60 ["SortOrder"]
-      289 SETTABLEKS                       R5 R9 K61 ["hasDisabledBreakpoints"]
-      291 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
-      293 GETTABLEKS                       R10 R10 K48 ["listOfEnabledColumns"]
-      295 SETTABLEKS                       R10 R9 K62 ["ColumnFilter"]
-      297 SETTABLEKS                       R8 R9 K63 ["TextInputCols"]
-      299 SETTABLEKS                       R7 R9 K64 ["CurrentKeys"]
-      301 RETURN                           R9 1
+      163 GETIMPORT                        R25 K46 [UDim2.new]
+      165 LOADN                            R26 0
+      166 GETUPVAL                         R27 2
+      167 GETTABLEKS                       R27 R27 K47 ["ICON_SIZE"]
+      169 LOADN                            R28 0
+      170 GETUPVAL                         R29 2
+      171 GETTABLEKS                       R29 R29 K47 ["ICON_SIZE"]
+      173 CALL                             R25 4 1
+      174 SETTABLEKS                       R25 R24 K36 ["Size"]
+      176 SETTABLEKS                       R24 R23 K33 ["LeftIcon"]
+      178 SETTABLEKS                       R23 R22 K4 ["scriptName"]
+      180 GETTABLEKS                       R24 R11 K20 ["children"]
+      182 FASTCALL2                        TABLE_INSERT R24 R22 ; [+4]
+      184 MOVE                             R25 R22
+      185 GETIMPORT                        R23 K12 [table.insert]
+      187 CALL                             R23 2 0
+      188 FORGLOOP                         R17 2 [inext] ; [-93]
+      190 FORGLOOP                         R12 2 ; [-101]
+      192 FORGLOOP                         R7 2 [inext] ; [-124]
+      194 NEWTABLE                         R7 0 0
+      196 NEWTABLE                         R8 0 0
+      198 GETIMPORT                        R9 K15 [ipairs]
+      200 GETUPVAL                         R10 3
+      201 CALL                             R9 1 3
+      202 FORGPREP_INEXT                   R9
+      203 FASTCALL2                        TABLE_INSERT R7 R13 ; [+5]
+      205 MOVE                             R15 R7
+      206 MOVE                             R16 R13
+      207 GETIMPORT                        R14 K12 [table.insert]
+      209 CALL                             R14 2 0
+      210 FORGLOOP                         R9 2 [inext] ; [-8]
+      212 GETIMPORT                        R9 K15 [ipairs]
+      214 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
+      216 GETTABLEKS                       R10 R10 K48 ["listOfEnabledColumns"]
+      218 CALL                             R9 1 3
+      219 FORGPREP_INEXT                   R9
+      220 GETUPVAL                         R17 4
+      221 GETTABLE                         R16 R17 R13
+      222 FASTCALL2                        TABLE_INSERT R7 R16 ; [+4]
+      224 MOVE                             R15 R7
+      225 GETIMPORT                        R14 K12 [table.insert]
+      227 CALL                             R14 2 0
+      228 JUMPIFEQKS                       R13 K49 ["ConditionColumn"] ; [+3]
+      230 JUMPIFNOTEQKS                    R13 K50 ["LogMessageColumn"] ; [+6]
+      232 GETUPVAL                         R16 3
+      233 LENGTH                           R15 R16
+      234 ADD                              R14 R12 R15
+      235 LOADB                            R15 1
+      236 SETTABLE                         R15 R8 R14
+      237 FORGLOOP                         R9 2 [inext] ; [-18]
+      239 GETUPVAL                         R9 5
+      240 GETTABLEKS                       R9 R9 K51 ["sortTableByColumnAndOrder"]
+      242 MOVE                             R10 R2
+      243 GETTABLEKS                       R11 R0 K2 ["Breakpoint"]
+      245 GETTABLEKS                       R11 R11 K52 ["ColumnIndex"]
+      247 GETTABLEKS                       R12 R0 K2 ["Breakpoint"]
+      249 GETTABLEKS                       R12 R12 K53 ["SortDirection"]
+      251 MOVE                             R13 R7
+      252 LOADB                            R14 0
+      253 NEWTABLE                         R15 0 2
+      255 LOADK                            R16 K5 ["scriptGUID"]
+      256 LOADK                            R17 K8 ["lineNumber"]
+      257 SETLIST                          R15 R16 2 [1]
+      259 CALL                             R9 6 0
+      260 DUPTABLE                         R9 K65 [{"Breakpoints", "IsPaused", "CurrentBreakpoint", "CurrentBreakpointIndex", "CurrentDebuggerConnectionId", "SortIndex", "SortOrder", "hasDisabledBreakpoints", "ColumnFilter", "TextInputCols", "CurrentKeys"}]
+      261 SETTABLEKS                       R2 R9 K54 ["Breakpoints"]
+      263 GETTABLEKS                       R10 R0 K17 ["Common"]
+      265 GETTABLEKS                       R10 R10 K66 ["isPaused"]
+      267 SETTABLEKS                       R10 R9 K55 ["IsPaused"]
+      269 SETTABLEKS                       R3 R9 K56 ["CurrentBreakpoint"]
+      271 SETTABLEKS                       R4 R9 K57 ["CurrentBreakpointIndex"]
+      273 GETTABLEKS                       R10 R0 K17 ["Common"]
+      275 GETTABLEKS                       R10 R10 K67 ["currentDebuggerConnectionId"]
+      277 SETTABLEKS                       R10 R9 K58 ["CurrentDebuggerConnectionId"]
+      279 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
+      281 GETTABLEKS                       R10 R10 K52 ["ColumnIndex"]
+      283 SETTABLEKS                       R10 R9 K59 ["SortIndex"]
+      285 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
+      287 GETTABLEKS                       R10 R10 K53 ["SortDirection"]
+      289 SETTABLEKS                       R10 R9 K60 ["SortOrder"]
+      291 SETTABLEKS                       R5 R9 K61 ["hasDisabledBreakpoints"]
+      293 GETTABLEKS                       R10 R0 K2 ["Breakpoint"]
+      295 GETTABLEKS                       R10 R10 K48 ["listOfEnabledColumns"]
+      297 SETTABLEKS                       R10 R9 K62 ["ColumnFilter"]
+      299 SETTABLEKS                       R8 R9 K63 ["TextInputCols"]
+      301 SETTABLEKS                       R7 R9 K64 ["CurrentKeys"]
+      303 RETURN                           R9 1
 
 PROTO_33:
         0 GETUPVAL                         R2 0

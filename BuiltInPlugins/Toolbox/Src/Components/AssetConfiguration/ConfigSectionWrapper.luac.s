@@ -25,38 +25,40 @@ PROTO_0:
        37 NAMECALL                         R10 R2 K19 ["getNextOrder"]
        39 CALL                             R10 1 1
        40 SETTABLEKS                       R10 R9 K6 ["LayoutOrder"]
-       42 GETIMPORT                        R10 K22 [UDim2.fromOffset]
-       44 GETUPVAL                         R11 3
-       45 GETTABLEKS                       R11 R11 K23 ["TITLE_GUTTER_WIDTH"]
-       47 LOADN                            R12 0
-       48 CALL                             R10 2 1
-       49 SETTABLEKS                       R10 R9 K7 ["Size"]
-       51 CALL                             R7 2 1
-       52 SETTABLEKS                       R7 R6 K11 ["Title"]
-       54 GETUPVAL                         R7 1
-       55 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       57 GETUPVAL                         R8 2
-       58 GETTABLEKS                       R8 R8 K3 ["View"]
-       60 DUPTABLE                         R9 K25 [{["tag"] = "auto-y", ["LayoutOrder"], ["Size"]}]
-       61 NAMECALL                         R10 R2 K19 ["getNextOrder"]
-       63 CALL                             R10 1 1
-       64 SETTABLEKS                       R10 R9 K6 ["LayoutOrder"]
-       66 GETIMPORT                        R10 K26 [UDim2.new]
-       68 LOADN                            R11 1
-       69 GETUPVAL                         R13 3
-       70 GETTABLEKS                       R13 R13 K23 ["TITLE_GUTTER_WIDTH"]
-       72 MINUS                            R12 R13
-       73 LOADN                            R13 0
-       74 LOADN                            R14 0
-       75 CALL                             R10 4 1
-       76 SETTABLEKS                       R10 R9 K7 ["Size"]
-       78 GETUPVAL                         R11 4
-       79 GETTABLEKS                       R11 R11 K27 ["Children"]
-       81 GETTABLE                         R10 R1 R11
-       82 CALL                             R7 3 1
-       83 SETTABLEKS                       R7 R6 K12 ["Contents"]
-       85 CALL                             R3 3 -1
-       86 RETURN                           R3 -1
+       42 GETIMPORT                        R10 K21 [UDim2.new]
+       44 LOADN                            R11 0
+       45 GETUPVAL                         R12 3
+       46 GETTABLEKS                       R12 R12 K22 ["TITLE_GUTTER_WIDTH"]
+       48 LOADN                            R13 0
+       49 LOADN                            R14 0
+       50 CALL                             R10 4 1
+       51 SETTABLEKS                       R10 R9 K7 ["Size"]
+       53 CALL                             R7 2 1
+       54 SETTABLEKS                       R7 R6 K11 ["Title"]
+       56 GETUPVAL                         R7 1
+       57 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       59 GETUPVAL                         R8 2
+       60 GETTABLEKS                       R8 R8 K3 ["View"]
+       62 DUPTABLE                         R9 K24 [{["tag"] = "auto-y", ["LayoutOrder"], ["Size"]}]
+       63 NAMECALL                         R10 R2 K19 ["getNextOrder"]
+       65 CALL                             R10 1 1
+       66 SETTABLEKS                       R10 R9 K6 ["LayoutOrder"]
+       68 GETIMPORT                        R10 K21 [UDim2.new]
+       70 LOADN                            R11 1
+       71 GETUPVAL                         R13 3
+       72 GETTABLEKS                       R13 R13 K22 ["TITLE_GUTTER_WIDTH"]
+       74 MINUS                            R12 R13
+       75 LOADN                            R13 0
+       76 LOADN                            R14 0
+       77 CALL                             R10 4 1
+       78 SETTABLEKS                       R10 R9 K7 ["Size"]
+       80 GETUPVAL                         R11 4
+       81 GETTABLEKS                       R11 R11 K25 ["Children"]
+       83 GETTABLE                         R10 R1 R11
+       84 CALL                             R7 3 1
+       85 SETTABLEKS                       R7 R6 K12 ["Contents"]
+       87 CALL                             R3 3 -1
+       88 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -94,29 +96,31 @@ MAIN:
        57 NAMECALL                         R12 R12 K20 ["extend"]
        59 CALL                             R12 2 1
        60 DUPTABLE                         R13 K22 [{"Size"}]
-       61 GETIMPORT                        R14 K25 [UDim2.fromScale]
+       61 GETIMPORT                        R14 K25 [UDim2.new]
        63 LOADN                            R15 1
        64 LOADN                            R16 0
-       65 CALL                             R14 2 1
-       66 SETTABLEKS                       R14 R13 K21 ["Size"]
-       68 SETTABLEKS                       R13 R12 K26 ["defaultProps"]
-       70 DUPCLOSURE                       R13 K27 [PROTO_0]
-       71 CAPTURE                          VAL R8
-       72 CAPTURE                          VAL R2
-       73 CAPTURE                          VAL R5
-       74 CAPTURE                          VAL R7
-       75 CAPTURE                          VAL R3
-       76 SETTABLEKS                       R13 R12 K28 ["render"]
-       78 MOVE                             R13 R10
-       79 DUPTABLE                         R14 K30 [{"Stylizer"}]
-       80 GETTABLEKS                       R15 R9 K29 ["Stylizer"]
-       82 SETTABLEKS                       R15 R14 K29 ["Stylizer"]
-       84 CALL                             R13 1 1
-       85 MOVE                             R14 R12
+       65 LOADN                            R17 0
+       66 LOADN                            R18 0
+       67 CALL                             R14 4 1
+       68 SETTABLEKS                       R14 R13 K21 ["Size"]
+       70 SETTABLEKS                       R13 R12 K26 ["defaultProps"]
+       72 DUPCLOSURE                       R13 K27 [PROTO_0]
+       73 CAPTURE                          VAL R8
+       74 CAPTURE                          VAL R2
+       75 CAPTURE                          VAL R5
+       76 CAPTURE                          VAL R7
+       77 CAPTURE                          VAL R3
+       78 SETTABLEKS                       R13 R12 K28 ["render"]
+       80 MOVE                             R13 R10
+       81 DUPTABLE                         R14 K30 [{"Stylizer"}]
+       82 GETTABLEKS                       R15 R9 K29 ["Stylizer"]
+       84 SETTABLEKS                       R15 R14 K29 ["Stylizer"]
        86 CALL                             R13 1 1
-       87 MOVE                             R12 R13
-       88 MOVE                             R13 R11
-       89 MOVE                             R14 R12
-       90 CALL                             R13 1 1
-       91 MOVE                             R12 R13
-       92 RETURN                           R12 1
+       87 MOVE                             R14 R12
+       88 CALL                             R13 1 1
+       89 MOVE                             R12 R13
+       90 MOVE                             R13 R11
+       91 MOVE                             R14 R12
+       92 CALL                             R13 1 1
+       93 MOVE                             R12 R13
+       94 RETURN                           R12 1

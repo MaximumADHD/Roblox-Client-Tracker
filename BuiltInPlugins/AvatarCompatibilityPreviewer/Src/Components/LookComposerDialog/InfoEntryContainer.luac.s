@@ -42,95 +42,97 @@ PROTO_1:
        22 GETTABLEKS                       R3 R3 K3 ["createElement"]
        24 GETUPVAL                         R4 3
        25 DUPTABLE                         R5 K9 [{["tag"] = "row align-y-top gap-large", ["Size"], ["AutomaticSize"], ["LayoutOrder"]}]
-       26 GETIMPORT                        R6 K12 [UDim2.fromScale]
-       28 LOADK                            R7 K13 [0.5]
+       26 GETIMPORT                        R6 K11 [UDim2.new]
+       28 LOADK                            R7 K12 [0.5]
        29 LOADN                            R8 0
-       30 CALL                             R6 2 1
-       31 SETTABLEKS                       R6 R5 K6 ["Size"]
-       33 GETIMPORT                        R6 K16 [Enum.AutomaticSize.Y]
-       35 SETTABLEKS                       R6 R5 K7 ["AutomaticSize"]
-       37 GETTABLEKS                       R6 R0 K8 ["LayoutOrder"]
-       39 SETTABLEKS                       R6 R5 K8 ["LayoutOrder"]
-       41 DUPTABLE                         R6 K19 [{"Preview", "InfoColumn"}]
-       42 GETUPVAL                         R7 1
-       43 GETTABLEKS                       R7 R7 K3 ["createElement"]
-       45 GETUPVAL                         R8 3
-       46 DUPTABLE                         R9 K20 [{"LayoutOrder", "AutomaticSize"}]
-       47 NAMECALL                         R10 R2 K21 ["getNextOrder"]
-       49 CALL                             R10 1 1
-       50 SETTABLEKS                       R10 R9 K8 ["LayoutOrder"]
-       52 GETIMPORT                        R10 K23 [Enum.AutomaticSize.XY]
-       54 SETTABLEKS                       R10 R9 K7 ["AutomaticSize"]
-       56 DUPTABLE                         R10 K25 [{"Thumbnail"}]
-       57 GETTABLEKS                       R11 R0 K26 ["lookPreview"]
-       59 SETTABLEKS                       R11 R10 K24 ["Thumbnail"]
-       61 CALL                             R7 3 1
-       62 SETTABLEKS                       R7 R6 K17 ["Preview"]
-       64 GETUPVAL                         R7 1
-       65 GETTABLEKS                       R7 R7 K3 ["createElement"]
-       67 GETUPVAL                         R8 3
-       68 DUPTABLE                         R9 K28 [{["tag"] = "col grow gap-large auto-y", ["LayoutOrder"]}]
-       69 NAMECALL                         R10 R2 K21 ["getNextOrder"]
-       71 CALL                             R10 1 1
-       72 SETTABLEKS                       R10 R9 K8 ["LayoutOrder"]
-       74 DUPTABLE                         R10 K32 [{"CreatorDropdown", "SkinColor", "TotalPrice"}]
-       75 GETUPVAL                         R11 1
-       76 GETTABLEKS                       R11 R11 K3 ["createElement"]
-       78 GETUPVAL                         R12 4
-       79 DUPTABLE                         R13 K37 [{"LayoutOrder", "selectedCreatorId", "creators", "onCreatorChanged", "disabled"}]
-       80 NAMECALL                         R14 R2 K21 ["getNextOrder"]
-       82 CALL                             R14 1 1
-       83 SETTABLEKS                       R14 R13 K8 ["LayoutOrder"]
-       85 GETTABLEKS                       R14 R0 K33 ["selectedCreatorId"]
-       87 SETTABLEKS                       R14 R13 K33 ["selectedCreatorId"]
-       89 GETTABLEKS                       R14 R0 K34 ["creators"]
-       91 SETTABLEKS                       R14 R13 K34 ["creators"]
-       93 GETTABLEKS                       R14 R0 K35 ["onCreatorChanged"]
-       95 SETTABLEKS                       R14 R13 K35 ["onCreatorChanged"]
-       97 GETUPVAL                         R15 5
-       98 CALL                             R15 0 1
-       99 JUMPIFNOT                        R15 ; [+2]
-      100 LOADB                            R14 0
-      101 JUMP                             ; [+2]
-      102 GETTABLEKS                       R14 R0 K38 ["isAvatarLook"]
-      104 SETTABLEKS                       R14 R13 K36 ["disabled"]
-      106 CALL                             R11 2 1
-      107 SETTABLEKS                       R11 R10 K29 ["CreatorDropdown"]
-      109 GETTABLEKS                       R12 R0 K38 ["isAvatarLook"]
-      111 JUMPIF                           R12 ; [+26]
-      112 GETTABLEKS                       R12 R0 K39 ["skinColor"]
-      114 JUMPIFNOT                        R12 ; [+23]
-      115 GETTABLEKS                       R12 R0 K40 ["onSkinColorChanged"]
-      117 JUMPIFNOT                        R12 ; [+20]
-      118 GETUPVAL                         R11 1
-      119 GETTABLEKS                       R11 R11 K3 ["createElement"]
-      121 GETUPVAL                         R12 6
-      122 DUPTABLE                         R13 K43 [{"LayoutOrder", "selectedColor", "onColorChanged"}]
-      123 NAMECALL                         R14 R2 K21 ["getNextOrder"]
-      125 CALL                             R14 1 1
-      126 SETTABLEKS                       R14 R13 K8 ["LayoutOrder"]
-      128 GETTABLEKS                       R14 R0 K39 ["skinColor"]
-      130 SETTABLEKS                       R14 R13 K41 ["selectedColor"]
-      132 GETTABLEKS                       R14 R0 K40 ["onSkinColorChanged"]
-      134 SETTABLEKS                       R14 R13 K42 ["onColorChanged"]
-      136 CALL                             R11 2 1
-      137 JUMP                             ; [+1]
-      138 LOADNIL                          R11
-      139 SETTABLEKS                       R11 R10 K30 ["SkinColor"]
-      141 GETUPVAL                         R11 1
-      142 GETTABLEKS                       R11 R11 K3 ["createElement"]
-      144 GETUPVAL                         R12 7
-      145 DUPTABLE                         R13 K45 [{"LayoutOrder", "price"}]
-      146 NAMECALL                         R14 R2 K21 ["getNextOrder"]
-      148 CALL                             R14 1 1
-      149 SETTABLEKS                       R14 R13 K8 ["LayoutOrder"]
-      151 SETTABLEKS                       R1 R13 K44 ["price"]
-      153 CALL                             R11 2 1
-      154 SETTABLEKS                       R11 R10 K31 ["TotalPrice"]
-      156 CALL                             R7 3 1
-      157 SETTABLEKS                       R7 R6 K18 ["InfoColumn"]
-      159 CALL                             R3 3 -1
-      160 RETURN                           R3 -1
+       30 LOADN                            R9 0
+       31 LOADN                            R10 0
+       32 CALL                             R6 4 1
+       33 SETTABLEKS                       R6 R5 K6 ["Size"]
+       35 GETIMPORT                        R6 K15 [Enum.AutomaticSize.Y]
+       37 SETTABLEKS                       R6 R5 K7 ["AutomaticSize"]
+       39 GETTABLEKS                       R6 R0 K8 ["LayoutOrder"]
+       41 SETTABLEKS                       R6 R5 K8 ["LayoutOrder"]
+       43 DUPTABLE                         R6 K18 [{"Preview", "InfoColumn"}]
+       44 GETUPVAL                         R7 1
+       45 GETTABLEKS                       R7 R7 K3 ["createElement"]
+       47 GETUPVAL                         R8 3
+       48 DUPTABLE                         R9 K19 [{"LayoutOrder", "AutomaticSize"}]
+       49 NAMECALL                         R10 R2 K20 ["getNextOrder"]
+       51 CALL                             R10 1 1
+       52 SETTABLEKS                       R10 R9 K8 ["LayoutOrder"]
+       54 GETIMPORT                        R10 K22 [Enum.AutomaticSize.XY]
+       56 SETTABLEKS                       R10 R9 K7 ["AutomaticSize"]
+       58 DUPTABLE                         R10 K24 [{"Thumbnail"}]
+       59 GETTABLEKS                       R11 R0 K25 ["lookPreview"]
+       61 SETTABLEKS                       R11 R10 K23 ["Thumbnail"]
+       63 CALL                             R7 3 1
+       64 SETTABLEKS                       R7 R6 K16 ["Preview"]
+       66 GETUPVAL                         R7 1
+       67 GETTABLEKS                       R7 R7 K3 ["createElement"]
+       69 GETUPVAL                         R8 3
+       70 DUPTABLE                         R9 K27 [{["tag"] = "col grow gap-large auto-y", ["LayoutOrder"]}]
+       71 NAMECALL                         R10 R2 K20 ["getNextOrder"]
+       73 CALL                             R10 1 1
+       74 SETTABLEKS                       R10 R9 K8 ["LayoutOrder"]
+       76 DUPTABLE                         R10 K31 [{"CreatorDropdown", "SkinColor", "TotalPrice"}]
+       77 GETUPVAL                         R11 1
+       78 GETTABLEKS                       R11 R11 K3 ["createElement"]
+       80 GETUPVAL                         R12 4
+       81 DUPTABLE                         R13 K36 [{"LayoutOrder", "selectedCreatorId", "creators", "onCreatorChanged", "disabled"}]
+       82 NAMECALL                         R14 R2 K20 ["getNextOrder"]
+       84 CALL                             R14 1 1
+       85 SETTABLEKS                       R14 R13 K8 ["LayoutOrder"]
+       87 GETTABLEKS                       R14 R0 K32 ["selectedCreatorId"]
+       89 SETTABLEKS                       R14 R13 K32 ["selectedCreatorId"]
+       91 GETTABLEKS                       R14 R0 K33 ["creators"]
+       93 SETTABLEKS                       R14 R13 K33 ["creators"]
+       95 GETTABLEKS                       R14 R0 K34 ["onCreatorChanged"]
+       97 SETTABLEKS                       R14 R13 K34 ["onCreatorChanged"]
+       99 GETUPVAL                         R15 5
+      100 CALL                             R15 0 1
+      101 JUMPIFNOT                        R15 ; [+2]
+      102 LOADB                            R14 0
+      103 JUMP                             ; [+2]
+      104 GETTABLEKS                       R14 R0 K37 ["isAvatarLook"]
+      106 SETTABLEKS                       R14 R13 K35 ["disabled"]
+      108 CALL                             R11 2 1
+      109 SETTABLEKS                       R11 R10 K28 ["CreatorDropdown"]
+      111 GETTABLEKS                       R12 R0 K37 ["isAvatarLook"]
+      113 JUMPIF                           R12 ; [+26]
+      114 GETTABLEKS                       R12 R0 K38 ["skinColor"]
+      116 JUMPIFNOT                        R12 ; [+23]
+      117 GETTABLEKS                       R12 R0 K39 ["onSkinColorChanged"]
+      119 JUMPIFNOT                        R12 ; [+20]
+      120 GETUPVAL                         R11 1
+      121 GETTABLEKS                       R11 R11 K3 ["createElement"]
+      123 GETUPVAL                         R12 6
+      124 DUPTABLE                         R13 K42 [{"LayoutOrder", "selectedColor", "onColorChanged"}]
+      125 NAMECALL                         R14 R2 K20 ["getNextOrder"]
+      127 CALL                             R14 1 1
+      128 SETTABLEKS                       R14 R13 K8 ["LayoutOrder"]
+      130 GETTABLEKS                       R14 R0 K38 ["skinColor"]
+      132 SETTABLEKS                       R14 R13 K40 ["selectedColor"]
+      134 GETTABLEKS                       R14 R0 K39 ["onSkinColorChanged"]
+      136 SETTABLEKS                       R14 R13 K41 ["onColorChanged"]
+      138 CALL                             R11 2 1
+      139 JUMP                             ; [+1]
+      140 LOADNIL                          R11
+      141 SETTABLEKS                       R11 R10 K29 ["SkinColor"]
+      143 GETUPVAL                         R11 1
+      144 GETTABLEKS                       R11 R11 K3 ["createElement"]
+      146 GETUPVAL                         R12 7
+      147 DUPTABLE                         R13 K44 [{"LayoutOrder", "price"}]
+      148 NAMECALL                         R14 R2 K20 ["getNextOrder"]
+      150 CALL                             R14 1 1
+      151 SETTABLEKS                       R14 R13 K8 ["LayoutOrder"]
+      153 SETTABLEKS                       R1 R13 K43 ["price"]
+      155 CALL                             R11 2 1
+      156 SETTABLEKS                       R11 R10 K30 ["TotalPrice"]
+      158 CALL                             R7 3 1
+      159 SETTABLEKS                       R7 R6 K17 ["InfoColumn"]
+      161 CALL                             R3 3 -1
+      162 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0

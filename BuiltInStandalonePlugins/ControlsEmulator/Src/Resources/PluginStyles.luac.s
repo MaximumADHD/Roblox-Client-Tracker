@@ -37,245 +37,255 @@ MAIN:
        53 MOVE                             R9 R2
        54 LOADK                            R10 K30 [".HeaderButton"]
        55 DUPTABLE                         R11 K38 [{["Size"], ["TextSize"], ["AutomaticSize"], ["BackgroundTransparency"] = 0, ["Wraps"] = True, ["AutoButtonColor"] = False}]
-       56 GETIMPORT                        R12 K41 [UDim2.fromOffset]
+       56 GETIMPORT                        R12 K41 [UDim2.new]
        58 LOADN                            R13 0
-       59 GETTABLEKS                       R15 R4 K42 ["headerFontSize"]
-       61 ADDK                             R14 R15 K22 [8]
-       62 CALL                             R12 2 1
-       63 SETTABLEKS                       R12 R11 K31 ["Size"]
-       65 GETTABLEKS                       R12 R4 K42 ["headerFontSize"]
-       67 SETTABLEKS                       R12 R11 K16 ["TextSize"]
-       69 GETIMPORT                        R12 K45 [Enum.AutomaticSize.X]
-       71 SETTABLEKS                       R12 R11 K32 ["AutomaticSize"]
-       73 NEWTABLE                         R12 0 5
-       75 MOVE                             R13 R2
-       76 LOADK                            R14 K46 ["::UIPadding"]
-       77 DUPTABLE                         R15 K51 [{"PaddingLeft", "PaddingRight", "PaddingTop", "PaddingBottom"}]
-       78 GETIMPORT                        R16 K54 [UDim.new]
-       80 LOADN                            R17 0
-       81 GETTABLEKS                       R18 R4 K55 ["buttonPaddingHorizontal"]
-       83 CALL                             R16 2 1
-       84 SETTABLEKS                       R16 R15 K47 ["PaddingLeft"]
-       86 GETIMPORT                        R16 K54 [UDim.new]
-       88 LOADN                            R17 0
-       89 GETTABLEKS                       R18 R4 K55 ["buttonPaddingHorizontal"]
-       91 CALL                             R16 2 1
-       92 SETTABLEKS                       R16 R15 K48 ["PaddingRight"]
-       94 GETIMPORT                        R16 K54 [UDim.new]
-       96 LOADN                            R17 0
-       97 GETTABLEKS                       R18 R4 K56 ["buttonPaddingVertical"]
-       99 CALL                             R16 2 1
-      100 SETTABLEKS                       R16 R15 K49 ["PaddingTop"]
-      102 GETIMPORT                        R16 K54 [UDim.new]
-      104 LOADN                            R17 0
-      105 GETTABLEKS                       R18 R4 K56 ["buttonPaddingVertical"]
-      107 CALL                             R16 2 1
-      108 SETTABLEKS                       R16 R15 K50 ["PaddingBottom"]
-      110 CALL                             R13 2 1
-      111 MOVE                             R14 R2
-      112 LOADK                            R15 K57 ["::UICorner"]
-      113 DUPTABLE                         R16 K59 [{"CornerRadius"}]
-      114 GETIMPORT                        R17 K54 [UDim.new]
-      116 LOADN                            R18 0
-      117 GETTABLEKS                       R19 R4 K60 ["buttonCornerRadius"]
-      119 CALL                             R17 2 1
-      120 SETTABLEKS                       R17 R16 K58 ["CornerRadius"]
-      122 CALL                             R14 2 1
-      123 MOVE                             R15 R2
-      124 LOADK                            R16 K61 [".Primary"]
-      125 DUPTABLE                         R17 K66 [{["TextColor3"] = "$ButtonTextColor", ["BackgroundColor3"] = "$PrimaryButtonBackgroundColor"}]
-      126 NEWTABLE                         R18 0 1
-      128 MOVE                             R19 R2
-      129 LOADK                            R20 K67 [":hover"]
-      130 DUPTABLE                         R21 K69 [{["BackgroundColor3"] = "$PrimaryButtonHoverBackgroundColor"}]
-      131 CALL                             R19 2 -1
-      132 SETLIST                          R18 R19 -1 [1]
-      134 CALL                             R15 3 1
-      135 MOVE                             R16 R2
-      136 LOADK                            R17 K70 [".Secondary"]
-      137 DUPTABLE                         R18 K71 [{["TextColor3"] = "$ButtonTextColor", ["BackgroundColor3"] = "$SecondaryButtonBackgroundColor"}]
-      138 NEWTABLE                         R19 0 1
-      140 MOVE                             R20 R2
-      141 LOADK                            R21 K67 [":hover"]
-      142 DUPTABLE                         R22 K73 [{["BackgroundColor3"] = "$SecondaryButtonHoverBackgroundColor"}]
-      143 CALL                             R20 2 -1
-      144 SETLIST                          R19 R20 -1 [1]
-      146 CALL                             R16 3 1
-      147 MOVE                             R17 R2
-      148 LOADK                            R18 K74 [".Inactive"]
-      149 DUPTABLE                         R19 K77 [{["TextColor3"] = "$ButtonTextColor", ["BackgroundTransparency"] = 0.4, ["TextTransparency"] = 0.4, ["BackgroundColor3"] = "$PrimaryButtonBackgroundColor"}]
-      150 NEWTABLE                         R20 0 1
-      152 MOVE                             R21 R2
-      153 LOADK                            R22 K67 [":hover"]
-      154 DUPTABLE                         R23 K78 [{["BackgroundColor3"] = "$PrimaryButtonBackgroundColor"}]
-      155 CALL                             R21 2 -1
-      156 SETLIST                          R20 R21 -1 [1]
-      158 CALL                             R17 3 -1
-      159 SETLIST                          R12 R13 -1 [1]
-      161 CALL                             R9 3 1
-      162 MOVE                             R10 R2
-      163 LOADK                            R11 K79 [".CX-Invisible"]
-      164 DUPTABLE                         R12 K81 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-      165 CALL                             R10 2 1
-      166 MOVE                             R11 R2
-      167 LOADK                            R12 K82 [".CX-Divider"]
-      168 DUPTABLE                         R13 K84 [{["Size"], ["BackgroundColor3"] = "$DividerColor", ["BorderSizePixel"] = 0}]
-      169 GETIMPORT                        R14 K85 [UDim2.new]
-      171 LOADN                            R15 1
-      172 LOADN                            R16 0
-      173 LOADN                            R17 0
-      174 LOADN                            R18 1
-      175 CALL                             R14 4 1
-      176 SETTABLEKS                       R14 R13 K31 ["Size"]
-      178 CALL                             R11 2 1
-      179 MOVE                             R12 R2
-      180 LOADK                            R13 K86 [".Width-Scaling"]
-      181 DUPTABLE                         R14 K88 [{["BorderSizePixel"] = 0, ["Size"], ["SizeConstraint"]}]
-      182 GETIMPORT                        R15 K90 [UDim2.fromScale]
-      184 LOADN                            R16 1
-      185 LOADN                            R17 1
-      186 CALL                             R15 2 1
-      187 SETTABLEKS                       R15 R14 K31 ["Size"]
-      189 GETIMPORT                        R15 K92 [Enum.SizeConstraint.RelativeXX]
-      191 SETTABLEKS                       R15 R14 K87 ["SizeConstraint"]
-      193 CALL                             R12 2 1
-      194 MOVE                             R13 R2
-      195 LOADK                            R14 K93 [">> .Widget-Button"]
-      196 DUPTABLE                         R15 K94 [{["BackgroundTransparency"] = 1}]
-      197 CALL                             R13 2 1
-      198 MOVE                             R14 R2
-      199 LOADK                            R15 K95 [".Active"]
-      200 DUPTABLE                         R16 K98 [{["BackgroundColor3"] = "$ControlActiveColor", ["BackgroundTransparency"] = 0.3}]
-      201 CALL                             R14 2 1
-      202 MOVE                             R15 R2
-      203 LOADK                            R16 K99 [".Hovered"]
-      204 DUPTABLE                         R17 K101 [{["BackgroundColor3"] = "$ControlActiveColor", ["BackgroundTransparency"] = 0.6}]
-      205 CALL                             R15 2 1
-      206 MOVE                             R16 R2
-      207 LOADK                            R17 K102 [".Hovered.Active"]
-      208 DUPTABLE                         R18 K98 [{["BackgroundColor3"] = "$ControlActiveColor", ["BackgroundTransparency"] = 0.3}]
-      209 CALL                             R16 2 1
-      210 MOVE                             R17 R2
-      211 LOADK                            R18 K103 ["#ScrollableBlueprintContainer"]
-      212 DUPTABLE                         R19 K108 [{["Size"], ["BackgroundColor3"] = "$BlueprintBackgroundColor", ["ScrollBarThickness"] = 8, ["ScrollingDirection"], ["AutomaticCanvasSize"], ["CanvasSize"], ["BorderSizePixel"] = 0, ["ScrollBarImageColor3"] = "$SecondaryButtonBackgroundColor"}]
-      213 GETIMPORT                        R20 K85 [UDim2.new]
-      215 LOADN                            R21 1
-      216 LOADN                            R22 0
-      217 LOADN                            R23 1
-      218 GETTABLEKS                       R25 R4 K109 ["deviceHeaderHeight"]
-      220 MINUS                            R24 R25
-      221 CALL                             R20 4 1
-      222 SETTABLEKS                       R20 R19 K31 ["Size"]
-      224 GETIMPORT                        R20 K111 [Enum.ScrollingDirection.XY]
-      226 SETTABLEKS                       R20 R19 K105 ["ScrollingDirection"]
-      228 GETIMPORT                        R20 K112 [Enum.AutomaticSize.XY]
-      230 SETTABLEKS                       R20 R19 K106 ["AutomaticCanvasSize"]
-      232 GETIMPORT                        R20 K85 [UDim2.new]
-      234 LOADN                            R21 0
-      235 LOADN                            R22 0
-      236 LOADN                            R23 0
-      237 LOADN                            R24 0
-      238 CALL                             R20 4 1
-      239 SETTABLEKS                       R20 R19 K107 ["CanvasSize"]
-      241 NEWTABLE                         R20 0 1
-      243 MOVE                             R21 R2
-      244 LOADK                            R22 K113 [">> #GamepadAndVRLayoutContainer"]
-      245 NEWTABLE                         R23 0 0
-      247 NEWTABLE                         R24 0 1
-      249 MOVE                             R25 R2
-      250 LOADK                            R26 K114 ["::UIListLayout"]
-      251 DUPTABLE                         R27 K118 [{"SortOrder", "HorizontalAlignment", "FillDirection"}]
-      252 GETIMPORT                        R28 K120 [Enum.SortOrder.LayoutOrder]
-      254 SETTABLEKS                       R28 R27 K115 ["SortOrder"]
-      256 GETIMPORT                        R28 K122 [Enum.HorizontalAlignment.Center]
-      258 SETTABLEKS                       R28 R27 K116 ["HorizontalAlignment"]
-      260 GETIMPORT                        R28 K124 [Enum.FillDirection.Vertical]
-      262 SETTABLEKS                       R28 R27 K117 ["FillDirection"]
-      264 CALL                             R25 2 -1
-      265 SETLIST                          R24 R25 -1 [1]
-      267 CALL                             R21 3 -1
-      268 SETLIST                          R20 R21 -1 [1]
-      270 CALL                             R17 3 1
-      271 MOVE                             R18 R2
-      272 LOADK                            R19 K125 [">> .Mapping-Widget"]
-      273 DUPTABLE                         R20 K126 [{["BackgroundTransparency"] = 1, ["Size"]}]
-      274 GETIMPORT                        R21 K90 [UDim2.fromScale]
-      276 LOADN                            R22 1
-      277 LOADN                            R23 1
-      278 CALL                             R21 2 1
-      279 SETTABLEKS                       R21 R20 K31 ["Size"]
-      281 NEWTABLE                         R21 0 3
-      283 MOVE                             R22 R2
-      284 LOADK                            R23 K127 [">> .Mapping-Label"]
-      285 DUPTABLE                         R24 K128 [{["Size"], ["BackgroundTransparency"] = 1}]
-      286 GETIMPORT                        R25 K90 [UDim2.fromScale]
-      288 LOADK                            R26 K129 [0.04]
-      289 LOADK                            R27 K129 [0.04]
-      290 CALL                             R25 2 1
-      291 SETTABLEKS                       R25 R24 K31 ["Size"]
-      293 NEWTABLE                         R25 0 1
-      295 MOVE                             R26 R2
-      296 LOADK                            R27 K130 [">> TextLabel"]
-      297 DUPTABLE                         R28 K133 [{["Font"], ["BackgroundTransparency"] = 1, ["TextColor3"] = "$BlueprintLabelsColor", ["TextSize"], ["TextScaled"] = True, ["HorizontalAlignment"]}]
-      298 GETTABLEKS                       R29 R4 K134 ["defaultFontBold"]
-      300 SETTABLEKS                       R29 R28 K15 ["Font"]
-      302 GETTABLEKS                       R29 R4 K135 ["blueprintLabelFontSize"]
-      304 SETTABLEKS                       R29 R28 K16 ["TextSize"]
-      306 GETIMPORT                        R29 K122 [Enum.HorizontalAlignment.Center]
-      308 SETTABLEKS                       R29 R28 K116 ["HorizontalAlignment"]
-      310 CALL                             R26 2 -1
-      311 SETLIST                          R25 R26 -1 [1]
-      313 CALL                             R22 3 1
-      314 MOVE                             R23 R2
-      315 LOADK                            R24 K136 [">> .Component-Arrow"]
-      316 DUPTABLE                         R25 K139 [{["Color3"] = "$BlueprintArrowColor"}]
-      317 CALL                             R23 2 1
-      318 MOVE                             R24 R2
-      319 LOADK                            R25 K140 [">> .Component-Arrow-Circle"]
-      320 DUPTABLE                         R26 K142 [{["Size"], ["Color3"] = "$BlueprintArrowColor", ["AnchorPoint"]}]
-      321 GETIMPORT                        R27 K90 [UDim2.fromScale]
-      323 LOADK                            R28 K143 [0.02]
-      324 LOADK                            R29 K143 [0.02]
-      325 CALL                             R27 2 1
-      326 SETTABLEKS                       R27 R26 K31 ["Size"]
-      328 GETIMPORT                        R27 K145 [Vector2.new]
-      330 LOADK                            R28 K146 [0.5]
-      331 LOADK                            R29 K146 [0.5]
-      332 CALL                             R27 2 1
-      333 SETTABLEKS                       R27 R26 K141 ["AnchorPoint"]
-      335 CALL                             R24 2 -1
-      336 SETLIST                          R21 R22 -1 [1]
-      338 CALL                             R18 3 1
-      339 MOVE                             R19 R2
-      340 LOADK                            R20 K147 [">> .X-Circle"]
-      341 NEWTABLE                         R21 0 0
-      343 NEWTABLE                         R22 0 1
-      345 MOVE                             R23 R2
-      346 LOADK                            R24 K57 ["::UICorner"]
-      347 DUPTABLE                         R25 K59 [{"CornerRadius"}]
-      348 GETIMPORT                        R26 K54 [UDim.new]
-      350 LOADN                            R27 1
-      351 LOADN                            R28 0
-      352 CALL                             R26 2 1
-      353 SETTABLEKS                       R26 R25 K58 ["CornerRadius"]
-      355 CALL                             R23 2 -1
-      356 SETLIST                          R22 R23 -1 [1]
-      358 CALL                             R19 3 -1
-      359 SETLIST                          R5 R6 -1 [1]
-      361 DUPTABLE                         R6 K150 [{"BlueprintWithMappingsPadding", "TooltipPadding"}]
-      362 GETIMPORT                        R7 K54 [UDim.new]
-      364 LOADK                            R8 K151 [0.2]
-      365 LOADN                            R9 0
-      366 CALL                             R7 2 1
-      367 SETTABLEKS                       R7 R6 K148 ["BlueprintWithMappingsPadding"]
-      369 GETIMPORT                        R7 K54 [UDim.new]
-      371 LOADN                            R8 0
-      372 LOADN                            R9 10
-      373 CALL                             R7 2 1
-      374 SETTABLEKS                       R7 R6 K149 ["TooltipPadding"]
-      376 MOVE                             R7 R3
-      377 LOADK                            R8 K2 ["ControlsEmulator"]
-      378 MOVE                             R9 R5
-      379 MOVE                             R10 R6
-      380 CALL                             R7 3 -1
-      381 RETURN                           R7 -1
+       59 LOADN                            R14 0
+       60 LOADN                            R15 0
+       61 GETTABLEKS                       R17 R4 K42 ["headerFontSize"]
+       63 ADDK                             R16 R17 K22 [8]
+       64 CALL                             R12 4 1
+       65 SETTABLEKS                       R12 R11 K31 ["Size"]
+       67 GETTABLEKS                       R12 R4 K42 ["headerFontSize"]
+       69 SETTABLEKS                       R12 R11 K16 ["TextSize"]
+       71 GETIMPORT                        R12 K45 [Enum.AutomaticSize.X]
+       73 SETTABLEKS                       R12 R11 K32 ["AutomaticSize"]
+       75 NEWTABLE                         R12 0 5
+       77 MOVE                             R13 R2
+       78 LOADK                            R14 K46 ["::UIPadding"]
+       79 DUPTABLE                         R15 K51 [{"PaddingLeft", "PaddingRight", "PaddingTop", "PaddingBottom"}]
+       80 GETIMPORT                        R16 K53 [UDim.new]
+       82 LOADN                            R17 0
+       83 GETTABLEKS                       R18 R4 K54 ["buttonPaddingHorizontal"]
+       85 CALL                             R16 2 1
+       86 SETTABLEKS                       R16 R15 K47 ["PaddingLeft"]
+       88 GETIMPORT                        R16 K53 [UDim.new]
+       90 LOADN                            R17 0
+       91 GETTABLEKS                       R18 R4 K54 ["buttonPaddingHorizontal"]
+       93 CALL                             R16 2 1
+       94 SETTABLEKS                       R16 R15 K48 ["PaddingRight"]
+       96 GETIMPORT                        R16 K53 [UDim.new]
+       98 LOADN                            R17 0
+       99 GETTABLEKS                       R18 R4 K55 ["buttonPaddingVertical"]
+      101 CALL                             R16 2 1
+      102 SETTABLEKS                       R16 R15 K49 ["PaddingTop"]
+      104 GETIMPORT                        R16 K53 [UDim.new]
+      106 LOADN                            R17 0
+      107 GETTABLEKS                       R18 R4 K55 ["buttonPaddingVertical"]
+      109 CALL                             R16 2 1
+      110 SETTABLEKS                       R16 R15 K50 ["PaddingBottom"]
+      112 CALL                             R13 2 1
+      113 MOVE                             R14 R2
+      114 LOADK                            R15 K56 ["::UICorner"]
+      115 DUPTABLE                         R16 K58 [{"CornerRadius"}]
+      116 GETIMPORT                        R17 K53 [UDim.new]
+      118 LOADN                            R18 0
+      119 GETTABLEKS                       R19 R4 K59 ["buttonCornerRadius"]
+      121 CALL                             R17 2 1
+      122 SETTABLEKS                       R17 R16 K57 ["CornerRadius"]
+      124 CALL                             R14 2 1
+      125 MOVE                             R15 R2
+      126 LOADK                            R16 K60 [".Primary"]
+      127 DUPTABLE                         R17 K65 [{["TextColor3"] = "$ButtonTextColor", ["BackgroundColor3"] = "$PrimaryButtonBackgroundColor"}]
+      128 NEWTABLE                         R18 0 1
+      130 MOVE                             R19 R2
+      131 LOADK                            R20 K66 [":hover"]
+      132 DUPTABLE                         R21 K68 [{["BackgroundColor3"] = "$PrimaryButtonHoverBackgroundColor"}]
+      133 CALL                             R19 2 -1
+      134 SETLIST                          R18 R19 -1 [1]
+      136 CALL                             R15 3 1
+      137 MOVE                             R16 R2
+      138 LOADK                            R17 K69 [".Secondary"]
+      139 DUPTABLE                         R18 K70 [{["TextColor3"] = "$ButtonTextColor", ["BackgroundColor3"] = "$SecondaryButtonBackgroundColor"}]
+      140 NEWTABLE                         R19 0 1
+      142 MOVE                             R20 R2
+      143 LOADK                            R21 K66 [":hover"]
+      144 DUPTABLE                         R22 K72 [{["BackgroundColor3"] = "$SecondaryButtonHoverBackgroundColor"}]
+      145 CALL                             R20 2 -1
+      146 SETLIST                          R19 R20 -1 [1]
+      148 CALL                             R16 3 1
+      149 MOVE                             R17 R2
+      150 LOADK                            R18 K73 [".Inactive"]
+      151 DUPTABLE                         R19 K76 [{["TextColor3"] = "$ButtonTextColor", ["BackgroundTransparency"] = 0.4, ["TextTransparency"] = 0.4, ["BackgroundColor3"] = "$PrimaryButtonBackgroundColor"}]
+      152 NEWTABLE                         R20 0 1
+      154 MOVE                             R21 R2
+      155 LOADK                            R22 K66 [":hover"]
+      156 DUPTABLE                         R23 K77 [{["BackgroundColor3"] = "$PrimaryButtonBackgroundColor"}]
+      157 CALL                             R21 2 -1
+      158 SETLIST                          R20 R21 -1 [1]
+      160 CALL                             R17 3 -1
+      161 SETLIST                          R12 R13 -1 [1]
+      163 CALL                             R9 3 1
+      164 MOVE                             R10 R2
+      165 LOADK                            R11 K78 [".CX-Invisible"]
+      166 DUPTABLE                         R12 K80 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+      167 CALL                             R10 2 1
+      168 MOVE                             R11 R2
+      169 LOADK                            R12 K81 [".CX-Divider"]
+      170 DUPTABLE                         R13 K83 [{["Size"], ["BackgroundColor3"] = "$DividerColor", ["BorderSizePixel"] = 0}]
+      171 GETIMPORT                        R14 K41 [UDim2.new]
+      173 LOADN                            R15 1
+      174 LOADN                            R16 0
+      175 LOADN                            R17 0
+      176 LOADN                            R18 1
+      177 CALL                             R14 4 1
+      178 SETTABLEKS                       R14 R13 K31 ["Size"]
+      180 CALL                             R11 2 1
+      181 MOVE                             R12 R2
+      182 LOADK                            R13 K84 [".Width-Scaling"]
+      183 DUPTABLE                         R14 K86 [{["BorderSizePixel"] = 0, ["Size"], ["SizeConstraint"]}]
+      184 GETIMPORT                        R15 K41 [UDim2.new]
+      186 LOADN                            R16 1
+      187 LOADN                            R17 0
+      188 LOADN                            R18 1
+      189 LOADN                            R19 0
+      190 CALL                             R15 4 1
+      191 SETTABLEKS                       R15 R14 K31 ["Size"]
+      193 GETIMPORT                        R15 K88 [Enum.SizeConstraint.RelativeXX]
+      195 SETTABLEKS                       R15 R14 K85 ["SizeConstraint"]
+      197 CALL                             R12 2 1
+      198 MOVE                             R13 R2
+      199 LOADK                            R14 K89 [">> .Widget-Button"]
+      200 DUPTABLE                         R15 K90 [{["BackgroundTransparency"] = 1}]
+      201 CALL                             R13 2 1
+      202 MOVE                             R14 R2
+      203 LOADK                            R15 K91 [".Active"]
+      204 DUPTABLE                         R16 K94 [{["BackgroundColor3"] = "$ControlActiveColor", ["BackgroundTransparency"] = 0.3}]
+      205 CALL                             R14 2 1
+      206 MOVE                             R15 R2
+      207 LOADK                            R16 K95 [".Hovered"]
+      208 DUPTABLE                         R17 K97 [{["BackgroundColor3"] = "$ControlActiveColor", ["BackgroundTransparency"] = 0.6}]
+      209 CALL                             R15 2 1
+      210 MOVE                             R16 R2
+      211 LOADK                            R17 K98 [".Hovered.Active"]
+      212 DUPTABLE                         R18 K94 [{["BackgroundColor3"] = "$ControlActiveColor", ["BackgroundTransparency"] = 0.3}]
+      213 CALL                             R16 2 1
+      214 MOVE                             R17 R2
+      215 LOADK                            R18 K99 ["#ScrollableBlueprintContainer"]
+      216 DUPTABLE                         R19 K104 [{["Size"], ["BackgroundColor3"] = "$BlueprintBackgroundColor", ["ScrollBarThickness"] = 8, ["ScrollingDirection"], ["AutomaticCanvasSize"], ["CanvasSize"], ["BorderSizePixel"] = 0, ["ScrollBarImageColor3"] = "$SecondaryButtonBackgroundColor"}]
+      217 GETIMPORT                        R20 K41 [UDim2.new]
+      219 LOADN                            R21 1
+      220 LOADN                            R22 0
+      221 LOADN                            R23 1
+      222 GETTABLEKS                       R25 R4 K105 ["deviceHeaderHeight"]
+      224 MINUS                            R24 R25
+      225 CALL                             R20 4 1
+      226 SETTABLEKS                       R20 R19 K31 ["Size"]
+      228 GETIMPORT                        R20 K107 [Enum.ScrollingDirection.XY]
+      230 SETTABLEKS                       R20 R19 K101 ["ScrollingDirection"]
+      232 GETIMPORT                        R20 K108 [Enum.AutomaticSize.XY]
+      234 SETTABLEKS                       R20 R19 K102 ["AutomaticCanvasSize"]
+      236 GETIMPORT                        R20 K41 [UDim2.new]
+      238 LOADN                            R21 0
+      239 LOADN                            R22 0
+      240 LOADN                            R23 0
+      241 LOADN                            R24 0
+      242 CALL                             R20 4 1
+      243 SETTABLEKS                       R20 R19 K103 ["CanvasSize"]
+      245 NEWTABLE                         R20 0 1
+      247 MOVE                             R21 R2
+      248 LOADK                            R22 K109 [">> #GamepadAndVRLayoutContainer"]
+      249 NEWTABLE                         R23 0 0
+      251 NEWTABLE                         R24 0 1
+      253 MOVE                             R25 R2
+      254 LOADK                            R26 K110 ["::UIListLayout"]
+      255 DUPTABLE                         R27 K114 [{"SortOrder", "HorizontalAlignment", "FillDirection"}]
+      256 GETIMPORT                        R28 K116 [Enum.SortOrder.LayoutOrder]
+      258 SETTABLEKS                       R28 R27 K111 ["SortOrder"]
+      260 GETIMPORT                        R28 K118 [Enum.HorizontalAlignment.Center]
+      262 SETTABLEKS                       R28 R27 K112 ["HorizontalAlignment"]
+      264 GETIMPORT                        R28 K120 [Enum.FillDirection.Vertical]
+      266 SETTABLEKS                       R28 R27 K113 ["FillDirection"]
+      268 CALL                             R25 2 -1
+      269 SETLIST                          R24 R25 -1 [1]
+      271 CALL                             R21 3 -1
+      272 SETLIST                          R20 R21 -1 [1]
+      274 CALL                             R17 3 1
+      275 MOVE                             R18 R2
+      276 LOADK                            R19 K121 [">> .Mapping-Widget"]
+      277 DUPTABLE                         R20 K122 [{["BackgroundTransparency"] = 1, ["Size"]}]
+      278 GETIMPORT                        R21 K41 [UDim2.new]
+      280 LOADN                            R22 1
+      281 LOADN                            R23 0
+      282 LOADN                            R24 1
+      283 LOADN                            R25 0
+      284 CALL                             R21 4 1
+      285 SETTABLEKS                       R21 R20 K31 ["Size"]
+      287 NEWTABLE                         R21 0 3
+      289 MOVE                             R22 R2
+      290 LOADK                            R23 K123 [">> .Mapping-Label"]
+      291 DUPTABLE                         R24 K124 [{["Size"], ["BackgroundTransparency"] = 1}]
+      292 GETIMPORT                        R25 K41 [UDim2.new]
+      294 LOADK                            R26 K125 [0.04]
+      295 LOADN                            R27 0
+      296 LOADK                            R28 K125 [0.04]
+      297 LOADN                            R29 0
+      298 CALL                             R25 4 1
+      299 SETTABLEKS                       R25 R24 K31 ["Size"]
+      301 NEWTABLE                         R25 0 1
+      303 MOVE                             R26 R2
+      304 LOADK                            R27 K126 [">> TextLabel"]
+      305 DUPTABLE                         R28 K129 [{["Font"], ["BackgroundTransparency"] = 1, ["TextColor3"] = "$BlueprintLabelsColor", ["TextSize"], ["TextScaled"] = True, ["HorizontalAlignment"]}]
+      306 GETTABLEKS                       R29 R4 K130 ["defaultFontBold"]
+      308 SETTABLEKS                       R29 R28 K15 ["Font"]
+      310 GETTABLEKS                       R29 R4 K131 ["blueprintLabelFontSize"]
+      312 SETTABLEKS                       R29 R28 K16 ["TextSize"]
+      314 GETIMPORT                        R29 K118 [Enum.HorizontalAlignment.Center]
+      316 SETTABLEKS                       R29 R28 K112 ["HorizontalAlignment"]
+      318 CALL                             R26 2 -1
+      319 SETLIST                          R25 R26 -1 [1]
+      321 CALL                             R22 3 1
+      322 MOVE                             R23 R2
+      323 LOADK                            R24 K132 [">> .Component-Arrow"]
+      324 DUPTABLE                         R25 K135 [{["Color3"] = "$BlueprintArrowColor"}]
+      325 CALL                             R23 2 1
+      326 MOVE                             R24 R2
+      327 LOADK                            R25 K136 [">> .Component-Arrow-Circle"]
+      328 DUPTABLE                         R26 K138 [{["Size"], ["Color3"] = "$BlueprintArrowColor", ["AnchorPoint"]}]
+      329 GETIMPORT                        R27 K41 [UDim2.new]
+      331 LOADK                            R28 K139 [0.02]
+      332 LOADN                            R29 0
+      333 LOADK                            R30 K139 [0.02]
+      334 LOADN                            R31 0
+      335 CALL                             R27 4 1
+      336 SETTABLEKS                       R27 R26 K31 ["Size"]
+      338 GETIMPORT                        R27 K141 [Vector2.new]
+      340 LOADK                            R28 K142 [0.5]
+      341 LOADK                            R29 K142 [0.5]
+      342 CALL                             R27 2 1
+      343 SETTABLEKS                       R27 R26 K137 ["AnchorPoint"]
+      345 CALL                             R24 2 -1
+      346 SETLIST                          R21 R22 -1 [1]
+      348 CALL                             R18 3 1
+      349 MOVE                             R19 R2
+      350 LOADK                            R20 K143 [">> .X-Circle"]
+      351 NEWTABLE                         R21 0 0
+      353 NEWTABLE                         R22 0 1
+      355 MOVE                             R23 R2
+      356 LOADK                            R24 K56 ["::UICorner"]
+      357 DUPTABLE                         R25 K58 [{"CornerRadius"}]
+      358 GETIMPORT                        R26 K53 [UDim.new]
+      360 LOADN                            R27 1
+      361 LOADN                            R28 0
+      362 CALL                             R26 2 1
+      363 SETTABLEKS                       R26 R25 K57 ["CornerRadius"]
+      365 CALL                             R23 2 -1
+      366 SETLIST                          R22 R23 -1 [1]
+      368 CALL                             R19 3 -1
+      369 SETLIST                          R5 R6 -1 [1]
+      371 DUPTABLE                         R6 K146 [{"BlueprintWithMappingsPadding", "TooltipPadding"}]
+      372 GETIMPORT                        R7 K53 [UDim.new]
+      374 LOADK                            R8 K147 [0.2]
+      375 LOADN                            R9 0
+      376 CALL                             R7 2 1
+      377 SETTABLEKS                       R7 R6 K144 ["BlueprintWithMappingsPadding"]
+      379 GETIMPORT                        R7 K53 [UDim.new]
+      381 LOADN                            R8 0
+      382 LOADN                            R9 10
+      383 CALL                             R7 2 1
+      384 SETTABLEKS                       R7 R6 K145 ["TooltipPadding"]
+      386 MOVE                             R7 R3
+      387 LOADK                            R8 K2 ["ControlsEmulator"]
+      388 MOVE                             R9 R5
+      389 MOVE                             R10 R6
+      390 CALL                             R7 3 -1
+      391 RETURN                           R7 -1

@@ -107,71 +107,84 @@ PROTO_2:
       123 RETURN                           R1 1
 
 PROTO_3:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["useMemo"]
-        3 NEWCLOSURE                       R2 P0
-        4 CAPTURE                          UPVAL U1
-        5 CAPTURE                          VAL R0
-        6 CAPTURE                          UPVAL U0
-        7 CAPTURE                          UPVAL U2
-        8 CAPTURE                          UPVAL U3
-        9 CAPTURE                          UPVAL U4
-       10 NEWTABLE                         R3 0 7
-       12 GETTABLEKS                       R4 R0 K1 ["ambiguousAssets"]
-       14 GETTABLEKS                       R5 R0 K2 ["loneMeshParts"]
-       16 GETTABLEKS                       R6 R0 K3 ["selections"]
-       18 GETTABLEKS                       R7 R0 K4 ["loneMeshPartAssignments"]
-       20 GETTABLEKS                       R8 R0 K5 ["addLoneMeshPartAssignment"]
-       22 GETTABLEKS                       R9 R0 K6 ["getAssetTypeLabel"]
-       24 GETTABLEKS                       R10 R0 K7 ["uniqueKey"]
-       26 SETLIST                          R3 R4 7 [1]
-       28 CALL                             R1 2 1
-       29 GETUPVAL                         R2 0
-       30 GETTABLEKS                       R2 R2 K8 ["createElement"]
-       32 GETUPVAL                         R3 5
-       33 DUPTABLE                         R4 K15 [{["tag"] = "size-full", ["Size"], ["scroll"], ["sizeConstraint"], ["LayoutOrder"]}]
-       34 GETIMPORT                        R5 K18 [UDim2.new]
-       36 LOADN                            R6 1
-       37 LOADN                            R7 0
-       38 LOADN                            R8 0
-       39 GETTABLEKS                       R9 R0 K19 ["scrollHeight"]
-       41 CALL                             R5 4 1
-       42 SETTABLEKS                       R5 R4 K11 ["Size"]
-       44 DUPTABLE                         R5 K25 [{"ScrollingDirection", "AutomaticCanvasSize", "CanvasSize", "scrollBarVisibility", "VerticalScrollBarInset"}]
-       45 GETIMPORT                        R6 K28 [Enum.ScrollingDirection.Y]
-       47 SETTABLEKS                       R6 R5 K20 ["ScrollingDirection"]
-       49 GETIMPORT                        R6 K30 [Enum.AutomaticSize.Y]
-       51 SETTABLEKS                       R6 R5 K21 ["AutomaticCanvasSize"]
-       53 GETIMPORT                        R6 K32 [UDim2.fromScale]
-       55 LOADN                            R7 0
-       56 LOADN                            R8 1
-       57 CALL                             R6 2 1
-       58 SETTABLEKS                       R6 R5 K22 ["CanvasSize"]
-       60 GETUPVAL                         R6 6
-       61 GETTABLEKS                       R6 R6 K33 ["Auto"]
-       63 SETTABLEKS                       R6 R5 K23 ["scrollBarVisibility"]
-       65 GETIMPORT                        R6 K36 [Enum.ScrollBarInset.Always]
-       67 SETTABLEKS                       R6 R5 K24 ["VerticalScrollBarInset"]
-       69 SETTABLEKS                       R5 R4 K12 ["scroll"]
-       71 DUPTABLE                         R5 K38 [{"MaxSize"}]
-       72 GETIMPORT                        R6 K40 [Vector2.new]
-       74 GETTABLEKS                       R7 R0 K41 ["dialogWidth"]
-       76 GETTABLEKS                       R8 R0 K19 ["scrollHeight"]
-       78 CALL                             R6 2 1
-       79 SETTABLEKS                       R6 R5 K37 ["MaxSize"]
-       81 SETTABLEKS                       R5 R4 K13 ["sizeConstraint"]
-       83 GETTABLEKS                       R5 R0 K42 ["layoutOrder"]
-       85 SETTABLEKS                       R5 R4 K14 ["LayoutOrder"]
-       87 DUPTABLE                         R5 K44 [{"Content"}]
-       88 GETUPVAL                         R6 0
-       89 GETTABLEKS                       R6 R6 K8 ["createElement"]
-       91 GETUPVAL                         R7 7
-       92 DUPTABLE                         R8 K46 [{["tag"] = "col size-full-0 auto-y padding-right-large"}]
-       93 MOVE                             R9 R1
-       94 CALL                             R6 3 1
-       95 SETTABLEKS                       R6 R5 K43 ["Content"]
-       97 CALL                             R2 3 -1
-       98 RETURN                           R2 -1
+        0 GETUPVAL                         R2 0
+        1 CALL                             R2 0 1
+        2 FASTCALL2K                       ASSERT R2 K0 ; [+4]
+        4 LOADK                            R3 K0 ["DisambiguationMenuScrollContent should only be used when FFlagAvatarPreviewerUpdateDialogUI is enabled"]
+        5 GETIMPORT                        R1 K2 [assert]
+        7 CALL                             R1 2 0
+        8 GETUPVAL                         R1 1
+        9 GETTABLEKS                       R1 R1 K3 ["useMemo"]
+       11 NEWCLOSURE                       R2 P0
+       12 CAPTURE                          UPVAL U2
+       13 CAPTURE                          VAL R0
+       14 CAPTURE                          UPVAL U1
+       15 CAPTURE                          UPVAL U3
+       16 CAPTURE                          UPVAL U4
+       17 CAPTURE                          UPVAL U5
+       18 NEWTABLE                         R3 0 7
+       20 GETTABLEKS                       R4 R0 K4 ["ambiguousAssets"]
+       22 GETTABLEKS                       R5 R0 K5 ["loneMeshParts"]
+       24 GETTABLEKS                       R6 R0 K6 ["selections"]
+       26 GETTABLEKS                       R7 R0 K7 ["loneMeshPartAssignments"]
+       28 GETTABLEKS                       R8 R0 K8 ["addLoneMeshPartAssignment"]
+       30 GETTABLEKS                       R9 R0 K9 ["getAssetTypeLabel"]
+       32 GETTABLEKS                       R10 R0 K10 ["uniqueKey"]
+       34 SETLIST                          R3 R4 7 [1]
+       36 CALL                             R1 2 1
+       37 GETUPVAL                         R2 1
+       38 GETTABLEKS                       R2 R2 K11 ["createElement"]
+       40 GETUPVAL                         R3 6
+       41 DUPTABLE                         R4 K18 [{["tag"] = "size-full", ["Size"], ["scroll"], ["sizeConstraint"], ["LayoutOrder"]}]
+       42 GETIMPORT                        R5 K21 [UDim2.new]
+       44 LOADN                            R6 1
+       45 LOADN                            R7 0
+       46 LOADN                            R8 0
+       47 GETTABLEKS                       R9 R0 K22 ["scrollHeight"]
+       49 CALL                             R5 4 1
+       50 SETTABLEKS                       R5 R4 K14 ["Size"]
+       52 DUPTABLE                         R5 K28 [{"ScrollingDirection", "AutomaticCanvasSize", "CanvasSize", "scrollBarVisibility", "VerticalScrollBarInset"}]
+       53 GETIMPORT                        R6 K31 [Enum.ScrollingDirection.Y]
+       55 SETTABLEKS                       R6 R5 K23 ["ScrollingDirection"]
+       57 GETIMPORT                        R6 K33 [Enum.AutomaticSize.Y]
+       59 SETTABLEKS                       R6 R5 K24 ["AutomaticCanvasSize"]
+       61 GETIMPORT                        R6 K35 [UDim2.fromScale]
+       63 LOADN                            R7 0
+       64 LOADN                            R8 1
+       65 CALL                             R6 2 1
+       66 SETTABLEKS                       R6 R5 K25 ["CanvasSize"]
+       68 GETUPVAL                         R6 7
+       69 GETTABLEKS                       R6 R6 K36 ["Auto"]
+       71 SETTABLEKS                       R6 R5 K26 ["scrollBarVisibility"]
+       73 GETIMPORT                        R6 K39 [Enum.ScrollBarInset.Always]
+       75 SETTABLEKS                       R6 R5 K27 ["VerticalScrollBarInset"]
+       77 SETTABLEKS                       R5 R4 K15 ["scroll"]
+       79 DUPTABLE                         R5 K41 [{"MaxSize"}]
+       80 GETIMPORT                        R6 K43 [Vector2.new]
+       82 GETTABLEKS                       R7 R0 K44 ["dialogWidth"]
+       84 GETTABLEKS                       R8 R0 K22 ["scrollHeight"]
+       86 CALL                             R6 2 1
+       87 SETTABLEKS                       R6 R5 K40 ["MaxSize"]
+       89 SETTABLEKS                       R5 R4 K16 ["sizeConstraint"]
+       91 GETTABLEKS                       R5 R0 K45 ["layoutOrder"]
+       93 SETTABLEKS                       R5 R4 K17 ["LayoutOrder"]
+       95 DUPTABLE                         R5 K47 [{"Content"}]
+       96 GETUPVAL                         R6 1
+       97 GETTABLEKS                       R6 R6 K11 ["createElement"]
+       99 GETUPVAL                         R7 8
+      100 DUPTABLE                         R8 K48 [{"tag"}]
+      101 GETUPVAL                         R10 9
+      102 CALL                             R10 0 1
+      103 JUMPIFNOT                        R10 ; [+2]
+      104 LOADK                            R9 K49 ["col size-full-0 auto-y padding-right-large"]
+      105 JUMP                             ; [+1]
+      106 LOADK                            R9 K50 ["col size-full-0 auto-y"]
+      107 SETTABLEKS                       R9 R8 K12 ["tag"]
+      109 MOVE                             R9 R1
+      110 CALL                             R6 3 1
+      111 SETTABLEKS                       R6 R5 K46 ["Content"]
+      113 CALL                             R2 3 -1
+      114 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -213,13 +226,25 @@ MAIN:
        63 GETTABLEKS                       R9 R9 K20 ["ScrollBarVisibility"]
        65 GETTABLEKS                       R10 R8 K21 ["View"]
        67 GETTABLEKS                       R11 R8 K22 ["ScrollView"]
-       69 DUPCLOSURE                       R12 K23 [PROTO_3]
-       70 CAPTURE                          VAL R4
-       71 CAPTURE                          VAL R6
-       72 CAPTURE                          VAL R1
-       73 CAPTURE                          VAL R7
-       74 CAPTURE                          VAL R3
-       75 CAPTURE                          VAL R11
-       76 CAPTURE                          VAL R9
-       77 CAPTURE                          VAL R10
-       78 RETURN                           R12 1
+       69 GETIMPORT                        R12 K5 [require]
+       71 GETTABLEKS                       R13 R0 K12 ["Src"]
+       73 GETTABLEKS                       R13 R13 K23 ["Flags"]
+       75 GETTABLEKS                       R13 R13 K24 ["getFFlagAvatarPreviewerUpdateDialogUI"]
+       77 CALL                             R12 1 1
+       78 GETIMPORT                        R13 K5 [require]
+       80 GETTABLEKS                       R14 R0 K12 ["Src"]
+       82 GETTABLEKS                       R14 R14 K23 ["Flags"]
+       84 GETTABLEKS                       R14 R14 K25 ["getFFlagAvatarPreviewerFixDisambiguationDropdownClipping"]
+       86 CALL                             R13 1 1
+       87 DUPCLOSURE                       R14 K26 [PROTO_3]
+       88 CAPTURE                          VAL R12
+       89 CAPTURE                          VAL R4
+       90 CAPTURE                          VAL R6
+       91 CAPTURE                          VAL R1
+       92 CAPTURE                          VAL R7
+       93 CAPTURE                          VAL R3
+       94 CAPTURE                          VAL R11
+       95 CAPTURE                          VAL R9
+       96 CAPTURE                          VAL R10
+       97 CAPTURE                          VAL R13
+       98 RETURN                           R14 1

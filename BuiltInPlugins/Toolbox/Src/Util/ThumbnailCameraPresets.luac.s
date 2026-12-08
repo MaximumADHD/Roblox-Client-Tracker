@@ -18,46 +18,23 @@ PROTO_2:
 
 PROTO_3:
         0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 GETIMPORT                        R2 K2 [string.gmatch]
-        4 MOVE                             R3 R1
-        5 LOADK                            R4 K3 ["[^,]+"]
-        6 CALL                             R2 2 3
-        7 FORGPREP                         R2
-        8 GETIMPORT                        R7 K5 [string.match]
-       10 MOVE                             R8 R5
-       11 LOADK                            R9 K6 ["^%s*(.-)%s*$"]
-       12 CALL                             R7 2 1
-       13 GETTABLEKS                       R8 R0 K7 ["Name"]
-       15 JUMPIFNOTEQ                      R7 R8 ; [+3]
-       17 LOADB                            R7 1
-       18 RETURN                           R7 1
-       19 FORGLOOP                         R2 1 ; [-12]
-       21 LOADB                            R2 0
-       22 RETURN                           R2 1
-
-PROTO_4:
-        0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["isCatalogAsset"]
         3 MOVE                             R2 R0
         4 CALL                             R1 1 1
-        5 JUMPIFNOT                        R1 ; [+16]
+        5 JUMPIFNOT                        R1 ; [+13]
         6 GETUPVAL                         R2 0
         7 GETTABLEKS                       R2 R2 K1 ["isMakeupAsset"]
         9 MOVE                             R3 R0
        10 CALL                             R2 1 1
        11 NOT                              R1 R2
-       12 JUMPIFNOT                        R1 ; [+9]
-       13 LOADB                            R1 0
-       14 GETIMPORT                        R2 K5 [Enum.AssetType.EmoteAnimation]
-       16 JUMPIFEQ                         R0 R2 ; [+5]
-       18 GETUPVAL                         R2 1
-       19 MOVE                             R3 R0
-       20 CALL                             R2 1 1
-       21 NOT                              R1 R2
-       22 RETURN                           R1 1
+       12 JUMPIFNOT                        R1 ; [+6]
+       13 GETIMPORT                        R2 K5 [Enum.AssetType.EmoteAnimation]
+       15 JUMPIFNOTEQ                      R0 R2 ; [+2]
+       17 LOADB                            R1 0 +1
+       18 LOADB                            R1 1
+       19 RETURN                           R1 1
 
-PROTO_5:
+PROTO_4:
         0 LOADK                            R3 K0 ["Handle"]
         1 NAMECALL                         R1 R0 K1 ["FindFirstChild"]
         3 CALL                             R1 2 1
@@ -70,7 +47,7 @@ PROTO_5:
        11 LOADNIL                          R2
        12 RETURN                           R2 1
 
-PROTO_6:
+PROTO_5:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["supportsAssetType"]
         3 MOVE                             R3 R0
@@ -108,7 +85,7 @@ PROTO_6:
        43 LOADB                            R2 1
        44 RETURN                           R2 1
 
-PROTO_7:
+PROTO_6:
         0 GETUPVAL                         R2 0
         1 GETTABLE                         R1 R2 R0
         2 LOADB                            R2 0
@@ -119,7 +96,7 @@ PROTO_7:
        10 LOADB                            R2 1
        11 RETURN                           R2 1
 
-PROTO_8:
+PROTO_7:
         0 GETUPVAL                         R4 0
         1 GETTABLE                         R3 R4 R1
         2 JUMPIF                           R3 ; [+2]
@@ -163,7 +140,7 @@ PROTO_8:
        57 CALL                             R9 2 -1
        58 RETURN                           R9 -1
 
-PROTO_9:
+PROTO_8:
         0 MOVE                             R5 R2
         1 NAMECALL                         R3 R0 K0 ["FindFirstChild"]
         3 CALL                             R3 2 1
@@ -188,7 +165,7 @@ PROTO_9:
        27 SETTABLEKS                       R0 R3 K7 ["Parent"]
        29 RETURN                           R3 1
 
-PROTO_10:
+PROTO_9:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["resolveDefaultCameraCFrame"]
         3 MOVE                             R3 R0
@@ -206,7 +183,7 @@ PROTO_10:
        17 CALL                             R4 2 -1
        18 RETURN                           R4 -1
 
-PROTO_11:
+PROTO_10:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["Clone"]
         3 CALL                             R0 1 1
@@ -231,7 +208,7 @@ PROTO_11:
        28 SETTABLEKS                       R1 R0 K7 ["Parent"]
        30 RETURN                           R0 0
 
-PROTO_12:
+PROTO_11:
         0 GETIMPORT                        R1 K2 [Instance.new]
         2 LOADK                            R2 K3 ["Model"]
         3 CALL                             R1 1 1
@@ -252,7 +229,7 @@ PROTO_12:
        20 FORGLOOP                         R2 2 ; [-13]
        22 RETURN                           R1 1
 
-PROTO_13:
+PROTO_12:
         0 FASTCALL1                        TYPEOF R0 ; [+3]
         1 MOVE                             R3 R0
         2 GETIMPORT                        R2 K1 [typeof]
@@ -289,7 +266,7 @@ PROTO_13:
        44 SETLIST                          R3 R4 1 [1]
        46 RETURN                           R3 1
 
-PROTO_14:
+PROTO_13:
         0 FASTCALL1                        TYPEOF R0 ; [+3]
         1 MOVE                             R3 R0
         2 GETIMPORT                        R2 K1 [typeof]
@@ -392,69 +369,57 @@ MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [script]
         3 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        5 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        7 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        9 GETIMPORT                        R1 K1 [script]
-       11 GETTABLEKS                       R1 R1 K2 ["Parent"]
-       13 GETIMPORT                        R2 K4 [require]
-       15 GETTABLEKS                       R3 R1 K5 ["AssetConfigUtil"]
-       17 CALL                             R2 1 1
-       18 GETIMPORT                        R3 K4 [require]
-       20 GETTABLEKS                       R4 R1 K6 ["ThumbnailCamera"]
-       22 CALL                             R3 1 1
-       23 GETIMPORT                        R4 K4 [require]
-       25 GETTABLEKS                       R5 R0 K7 ["Src"]
-       27 GETTABLEKS                       R5 R5 K8 ["Flags"]
-       29 GETTABLEKS                       R5 R5 K9 ["getFStringToolboxThumbnailCameraPresetsDisabledAssetTypes"]
-       31 CALL                             R4 1 1
-       32 NEWTABLE                         R5 16 0
-       34 NEWTABLE                         R6 0 7
-       36 NEWTABLE                         R7 0 0
-       38 DUPTABLE                         R8 K14 [{["labelKey"] = "FrontLabel", ["yaw"] = 0}]
-       39 DUPTABLE                         R9 K17 [{["labelKey"] = "FrontRightLabel", ["yaw"] = -0.7853981633974483}]
-       40 DUPTABLE                         R10 K20 [{["labelKey"] = "FrontLeftLabel", ["yaw"] = 0.7853981633974483}]
-       41 DUPTABLE                         R11 K23 [{["labelKey"] = "BackLabel", ["yaw"] = 3.141592653589793}]
-       42 DUPTABLE                         R12 K26 [{["labelKey"] = "BackRightLabel", ["yaw"] = -2.356194490192345}]
-       43 DUPTABLE                         R13 K29 [{["labelKey"] = "BackLeftLabel", ["yaw"] = 2.356194490192345}]
-       44 SETLIST                          R6 R7 7 [1]
-       46 DUPCLOSURE                       R7 K30 [PROTO_0]
-       47 CAPTURE                          VAL R6
-       48 SETTABLEKS                       R7 R5 K31 ["getCount"]
-       50 DUPCLOSURE                       R7 K32 [PROTO_1]
-       51 SETTABLEKS                       R7 R5 K33 ["getDefaultIndex"]
-       53 DUPCLOSURE                       R7 K34 [PROTO_2]
-       54 CAPTURE                          VAL R6
-       55 SETTABLEKS                       R7 R5 K35 ["getLabelKey"]
-       57 DUPCLOSURE                       R7 K36 [PROTO_3]
-       58 CAPTURE                          VAL R4
-       59 DUPCLOSURE                       R8 K37 [PROTO_4]
-       60 CAPTURE                          VAL R2
-       61 CAPTURE                          VAL R7
-       62 SETTABLEKS                       R8 R5 K38 ["supportsAssetType"]
-       64 DUPCLOSURE                       R8 K39 [PROTO_5]
-       65 DUPCLOSURE                       R9 K40 [PROTO_6]
-       66 CAPTURE                          VAL R5
-       67 SETTABLEKS                       R9 R5 K41 ["canApply"]
-       69 DUPCLOSURE                       R9 K42 [PROTO_7]
-       70 CAPTURE                          VAL R6
-       71 SETTABLEKS                       R9 R5 K43 ["isIdentityPreset"]
-       73 DUPCLOSURE                       R9 K44 [PROTO_8]
+        5 GETIMPORT                        R1 K4 [require]
+        7 GETTABLEKS                       R2 R0 K5 ["AssetConfigUtil"]
+        9 CALL                             R1 1 1
+       10 GETIMPORT                        R2 K4 [require]
+       12 GETTABLEKS                       R3 R0 K6 ["ThumbnailCamera"]
+       14 CALL                             R2 1 1
+       15 NEWTABLE                         R3 16 0
+       17 NEWTABLE                         R4 0 7
+       19 NEWTABLE                         R5 0 0
+       21 DUPTABLE                         R6 K11 [{["labelKey"] = "FrontLabel", ["yaw"] = 0}]
+       22 DUPTABLE                         R7 K14 [{["labelKey"] = "FrontRightLabel", ["yaw"] = -0.7853981633974483}]
+       23 DUPTABLE                         R8 K17 [{["labelKey"] = "FrontLeftLabel", ["yaw"] = 0.7853981633974483}]
+       24 DUPTABLE                         R9 K20 [{["labelKey"] = "BackLabel", ["yaw"] = 3.141592653589793}]
+       25 DUPTABLE                         R10 K23 [{["labelKey"] = "BackRightLabel", ["yaw"] = -2.356194490192345}]
+       26 DUPTABLE                         R11 K26 [{["labelKey"] = "BackLeftLabel", ["yaw"] = 2.356194490192345}]
+       27 SETLIST                          R4 R5 7 [1]
+       29 DUPCLOSURE                       R5 K27 [PROTO_0]
+       30 CAPTURE                          VAL R4
+       31 SETTABLEKS                       R5 R3 K28 ["getCount"]
+       33 DUPCLOSURE                       R5 K29 [PROTO_1]
+       34 SETTABLEKS                       R5 R3 K30 ["getDefaultIndex"]
+       36 DUPCLOSURE                       R5 K31 [PROTO_2]
+       37 CAPTURE                          VAL R4
+       38 SETTABLEKS                       R5 R3 K32 ["getLabelKey"]
+       40 DUPCLOSURE                       R5 K33 [PROTO_3]
+       41 CAPTURE                          VAL R1
+       42 SETTABLEKS                       R5 R3 K34 ["supportsAssetType"]
+       44 DUPCLOSURE                       R5 K35 [PROTO_4]
+       45 DUPCLOSURE                       R6 K36 [PROTO_5]
+       46 CAPTURE                          VAL R3
+       47 SETTABLEKS                       R6 R3 K37 ["canApply"]
+       49 DUPCLOSURE                       R6 K38 [PROTO_6]
+       50 CAPTURE                          VAL R4
+       51 SETTABLEKS                       R6 R3 K39 ["isIdentityPreset"]
+       53 DUPCLOSURE                       R6 K40 [PROTO_7]
+       54 CAPTURE                          VAL R4
+       55 SETTABLEKS                       R6 R3 K41 ["computeCameraCFrame"]
+       57 DUPCLOSURE                       R6 K42 [PROTO_8]
+       58 DUPCLOSURE                       R7 K43 [PROTO_9]
+       59 CAPTURE                          VAL R2
+       60 CAPTURE                          VAL R3
+       61 SETTABLEKS                       R7 R3 K44 ["computePresetCameraCFrame"]
+       63 DUPCLOSURE                       R7 K45 [PROTO_11]
+       64 SETTABLEKS                       R7 R3 K46 ["createPreviewModel"]
+       66 DUPCLOSURE                       R7 K47 [PROTO_12]
+       67 CAPTURE                          VAL R3
+       68 CAPTURE                          VAL R4
+       69 SETTABLEKS                       R7 R3 K48 ["prepareInstancesForUpload"]
+       71 DUPCLOSURE                       R7 K49 [PROTO_13]
+       72 CAPTURE                          VAL R3
+       73 CAPTURE                          VAL R4
        74 CAPTURE                          VAL R6
-       75 SETTABLEKS                       R9 R5 K45 ["computeCameraCFrame"]
-       77 DUPCLOSURE                       R9 K46 [PROTO_9]
-       78 DUPCLOSURE                       R10 K47 [PROTO_10]
-       79 CAPTURE                          VAL R3
-       80 CAPTURE                          VAL R5
-       81 SETTABLEKS                       R10 R5 K48 ["computePresetCameraCFrame"]
-       83 DUPCLOSURE                       R10 K49 [PROTO_12]
-       84 SETTABLEKS                       R10 R5 K50 ["createPreviewModel"]
-       86 DUPCLOSURE                       R10 K51 [PROTO_13]
-       87 CAPTURE                          VAL R5
-       88 CAPTURE                          VAL R6
-       89 SETTABLEKS                       R10 R5 K52 ["prepareInstancesForUpload"]
-       91 DUPCLOSURE                       R10 K53 [PROTO_14]
-       92 CAPTURE                          VAL R5
-       93 CAPTURE                          VAL R6
-       94 CAPTURE                          VAL R9
-       95 SETTABLEKS                       R10 R5 K54 ["applyToInstances"]
-       97 RETURN                           R5 1
+       75 SETTABLEKS                       R7 R3 K50 ["applyToInstances"]
+       77 RETURN                           R3 1

@@ -56,7 +56,7 @@ PROTO_3:
        32 CALL                             R11 3 1
        33 GETTABLEKS                       R12 R2 K15 ["asset"]
        35 GETTABLEKS                       R12 R12 K16 ["packages"]
-       37 JUMPIFNOT                        R5 ; [+108]
+       37 JUMPIFNOT                        R5 ; [+112]
        38 GETUPVAL                         R13 1
        39 GETTABLEKS                       R13 R13 K17 ["createElement"]
        41 LOADK                            R14 K18 ["Frame"]
@@ -69,129 +69,137 @@ PROTO_3:
        49 LOADN                            R18 1
        50 CALL                             R16 2 1
        51 SETTABLEKS                       R16 R15 K19 ["AnchorPoint"]
-       53 GETIMPORT                        R16 K30 [UDim2.fromScale]
+       53 GETIMPORT                        R16 K29 [UDim2.new]
        55 JUMPIFNOT                        R6 ; [+2]
-       56 LOADK                            R17 K31 [0.06]
+       56 LOADK                            R17 K30 [0.06]
        57 JUMP                             ; [+1]
-       58 LOADK                            R17 K32 [0.94]
-       59 LOADK                            R18 K32 [0.94]
-       60 CALL                             R16 2 1
-       61 SETTABLEKS                       R16 R15 K20 ["Position"]
-       63 GETUPVAL                         R16 0
-       64 GETTABLEKS                       R16 R16 K33 ["PACKAGE_BACKGROUND_SIZE"]
-       66 SETTABLEKS                       R16 R15 K21 ["Size"]
-       68 GETTABLEKS                       R16 R12 K34 ["backgroundColor"]
-       70 SETTABLEKS                       R16 R15 K22 ["BackgroundColor3"]
-       72 GETTABLEKS                       R16 R12 K35 ["backgroundTransparency"]
-       74 SETTABLEKS                       R16 R15 K23 ["BackgroundTransparency"]
-       76 DUPTABLE                         R16 K38 [{"UICorner", "Image"}]
-       77 GETUPVAL                         R17 1
-       78 GETTABLEKS                       R17 R17 K17 ["createElement"]
-       80 LOADK                            R18 K36 ["UICorner"]
-       81 DUPTABLE                         R19 K40 [{"CornerRadius"}]
-       82 GETIMPORT                        R20 K42 [UDim.new]
-       84 LOADN                            R21 0
-       85 GETUPVAL                         R22 0
-       86 GETTABLEKS                       R22 R22 K43 ["PACKAGE_BACKGROUND_CORNER_RADIUS"]
-       88 CALL                             R20 2 1
-       89 SETTABLEKS                       R20 R19 K39 ["CornerRadius"]
-       91 CALL                             R17 2 1
-       92 SETTABLEKS                       R17 R16 K36 ["UICorner"]
-       94 GETUPVAL                         R17 1
-       95 GETTABLEKS                       R17 R17 K17 ["createElement"]
-       97 LOADK                            R18 K44 ["ImageLabel"]
-       98 NEWTABLE                         R19 8 0
-      100 GETIMPORT                        R20 K27 [Vector2.new]
-      102 LOADK                            R21 K45 [0.5]
-      103 LOADK                            R22 K45 [0.5]
-      104 CALL                             R20 2 1
-      105 SETTABLEKS                       R20 R19 K19 ["AnchorPoint"]
-      107 GETIMPORT                        R20 K30 [UDim2.fromScale]
-      109 LOADK                            R21 K45 [0.5]
-      110 LOADK                            R22 K45 [0.5]
-      111 CALL                             R20 2 1
-      112 SETTABLEKS                       R20 R19 K20 ["Position"]
-      114 GETUPVAL                         R20 0
-      115 GETTABLEKS                       R20 R20 K46 ["PACKAGE_DETAIL_SIZE"]
-      117 SETTABLEKS                       R20 R19 K21 ["Size"]
-      119 GETTABLEKS                       R20 R12 K47 ["packageImage"]
-      121 SETTABLEKS                       R20 R19 K37 ["Image"]
-      123 LOADN                            R20 2
-      124 SETTABLEKS                       R20 R19 K48 ["ZIndex"]
-      126 LOADN                            R20 1
-      127 SETTABLEKS                       R20 R19 K23 ["BackgroundTransparency"]
-      129 GETUPVAL                         R20 1
-      130 GETTABLEKS                       R20 R20 K49 ["Event"]
-      132 GETTABLEKS                       R20 R20 K50 ["MouseEnter"]
-      134 SETTABLE                         R7 R19 R20
-      135 GETUPVAL                         R20 1
-      136 GETTABLEKS                       R20 R20 K49 ["Event"]
-      138 GETTABLEKS                       R20 R20 K51 ["MouseLeave"]
-      140 SETTABLE                         R8 R19 R20
-      141 CALL                             R17 2 1
-      142 SETTABLEKS                       R17 R16 K37 ["Image"]
-      144 CALL                             R13 3 -1
-      145 RETURN                           R13 -1
-      146 GETUPVAL                         R13 1
-      147 GETTABLEKS                       R13 R13 K17 ["createElement"]
-      149 LOADK                            R14 K44 ["ImageLabel"]
-      150 NEWTABLE                         R15 8 0
-      152 GETIMPORT                        R16 K27 [Vector2.new]
-      154 JUMPIFNOT                        R6 ; [+2]
-      155 LOADN                            R17 0
-      156 JUMP                             ; [+1]
-      157 LOADN                            R17 1
-      158 LOADN                            R18 1
-      159 CALL                             R16 2 1
-      160 SETTABLEKS                       R16 R15 K19 ["AnchorPoint"]
-      162 LOADN                            R16 1
-      163 SETTABLEKS                       R16 R15 K23 ["BackgroundTransparency"]
-      165 GETIMPORT                        R16 K30 [UDim2.fromScale]
-      167 JUMPIFNOT                        R6 ; [+2]
-      168 LOADK                            R17 K31 [0.06]
-      169 JUMP                             ; [+1]
-      170 LOADK                            R17 K32 [0.94]
-      171 LOADK                            R18 K52 [1.06]
-      172 CALL                             R16 2 1
-      173 SETTABLEKS                       R16 R15 K20 ["Position"]
-      175 GETIMPORT                        R16 K54 [UDim2.fromOffset]
-      177 GETUPVAL                         R17 0
-      178 GETTABLEKS                       R17 R17 K55 ["ASSET_ENDORSED_BADGE_ICON_SIZE"]
-      180 GETUPVAL                         R18 0
-      181 GETTABLEKS                       R18 R18 K55 ["ASSET_ENDORSED_BADGE_ICON_SIZE"]
-      183 CALL                             R16 2 1
-      184 SETTABLEKS                       R16 R15 K21 ["Size"]
-      186 GETUPVAL                         R16 2
-      187 GETTABLEKS                       R16 R16 K56 ["ENDORSED_BADGE_ICON"]
-      189 SETTABLEKS                       R16 R15 K37 ["Image"]
-      191 LOADN                            R16 2
-      192 SETTABLEKS                       R16 R15 K48 ["ZIndex"]
-      194 GETUPVAL                         R16 1
-      195 GETTABLEKS                       R16 R16 K49 ["Event"]
-      197 GETTABLEKS                       R16 R16 K50 ["MouseEnter"]
-      199 SETTABLE                         R7 R15 R16
-      200 GETUPVAL                         R16 1
-      201 GETTABLEKS                       R16 R16 K49 ["Event"]
-      203 GETTABLEKS                       R16 R16 K51 ["MouseLeave"]
-      205 SETTABLE                         R8 R15 R16
-      206 DUPTABLE                         R16 K58 [{"TooltipWrapper"}]
-      207 MOVE                             R17 R9
-      208 JUMPIFNOT                        R17 ; [+17]
-      209 GETUPVAL                         R17 1
-      210 GETTABLEKS                       R17 R17 K17 ["createElement"]
-      212 GETUPVAL                         R18 3
-      213 DUPTABLE                         R19 K60 [{"Text", "canShowCurrentTooltip", "isHovered"}]
-      214 LOADK                            R22 K61 ["General"]
-      215 LOADK                            R23 K62 ["EndorseBadgeTooltipText"]
-      216 NAMECALL                         R20 R3 K63 ["getText"]
-      218 CALL                             R20 3 1
-      219 SETTABLEKS                       R20 R19 K59 ["Text"]
-      221 SETTABLEKS                       R11 R19 K14 ["canShowCurrentTooltip"]
-      223 SETTABLEKS                       R9 R19 K9 ["isHovered"]
-      225 CALL                             R17 2 1
-      226 SETTABLEKS                       R17 R16 K57 ["TooltipWrapper"]
-      228 CALL                             R13 3 -1
-      229 RETURN                           R13 -1
+       58 LOADK                            R17 K31 [0.94]
+       59 LOADN                            R18 0
+       60 LOADK                            R19 K31 [0.94]
+       61 LOADN                            R20 0
+       62 CALL                             R16 4 1
+       63 SETTABLEKS                       R16 R15 K20 ["Position"]
+       65 GETUPVAL                         R16 0
+       66 GETTABLEKS                       R16 R16 K32 ["PACKAGE_BACKGROUND_SIZE"]
+       68 SETTABLEKS                       R16 R15 K21 ["Size"]
+       70 GETTABLEKS                       R16 R12 K33 ["backgroundColor"]
+       72 SETTABLEKS                       R16 R15 K22 ["BackgroundColor3"]
+       74 GETTABLEKS                       R16 R12 K34 ["backgroundTransparency"]
+       76 SETTABLEKS                       R16 R15 K23 ["BackgroundTransparency"]
+       78 DUPTABLE                         R16 K37 [{"UICorner", "Image"}]
+       79 GETUPVAL                         R17 1
+       80 GETTABLEKS                       R17 R17 K17 ["createElement"]
+       82 LOADK                            R18 K35 ["UICorner"]
+       83 DUPTABLE                         R19 K39 [{"CornerRadius"}]
+       84 GETIMPORT                        R20 K41 [UDim.new]
+       86 LOADN                            R21 0
+       87 GETUPVAL                         R22 0
+       88 GETTABLEKS                       R22 R22 K42 ["PACKAGE_BACKGROUND_CORNER_RADIUS"]
+       90 CALL                             R20 2 1
+       91 SETTABLEKS                       R20 R19 K38 ["CornerRadius"]
+       93 CALL                             R17 2 1
+       94 SETTABLEKS                       R17 R16 K35 ["UICorner"]
+       96 GETUPVAL                         R17 1
+       97 GETTABLEKS                       R17 R17 K17 ["createElement"]
+       99 LOADK                            R18 K43 ["ImageLabel"]
+      100 NEWTABLE                         R19 8 0
+      102 GETIMPORT                        R20 K27 [Vector2.new]
+      104 LOADK                            R21 K44 [0.5]
+      105 LOADK                            R22 K44 [0.5]
+      106 CALL                             R20 2 1
+      107 SETTABLEKS                       R20 R19 K19 ["AnchorPoint"]
+      109 GETIMPORT                        R20 K29 [UDim2.new]
+      111 LOADK                            R21 K44 [0.5]
+      112 LOADN                            R22 0
+      113 LOADK                            R23 K44 [0.5]
+      114 LOADN                            R24 0
+      115 CALL                             R20 4 1
+      116 SETTABLEKS                       R20 R19 K20 ["Position"]
+      118 GETUPVAL                         R20 0
+      119 GETTABLEKS                       R20 R20 K45 ["PACKAGE_DETAIL_SIZE"]
+      121 SETTABLEKS                       R20 R19 K21 ["Size"]
+      123 GETTABLEKS                       R20 R12 K46 ["packageImage"]
+      125 SETTABLEKS                       R20 R19 K36 ["Image"]
+      127 LOADN                            R20 2
+      128 SETTABLEKS                       R20 R19 K47 ["ZIndex"]
+      130 LOADN                            R20 1
+      131 SETTABLEKS                       R20 R19 K23 ["BackgroundTransparency"]
+      133 GETUPVAL                         R20 1
+      134 GETTABLEKS                       R20 R20 K48 ["Event"]
+      136 GETTABLEKS                       R20 R20 K49 ["MouseEnter"]
+      138 SETTABLE                         R7 R19 R20
+      139 GETUPVAL                         R20 1
+      140 GETTABLEKS                       R20 R20 K48 ["Event"]
+      142 GETTABLEKS                       R20 R20 K50 ["MouseLeave"]
+      144 SETTABLE                         R8 R19 R20
+      145 CALL                             R17 2 1
+      146 SETTABLEKS                       R17 R16 K36 ["Image"]
+      148 CALL                             R13 3 -1
+      149 RETURN                           R13 -1
+      150 GETUPVAL                         R13 1
+      151 GETTABLEKS                       R13 R13 K17 ["createElement"]
+      153 LOADK                            R14 K43 ["ImageLabel"]
+      154 NEWTABLE                         R15 8 0
+      156 GETIMPORT                        R16 K27 [Vector2.new]
+      158 JUMPIFNOT                        R6 ; [+2]
+      159 LOADN                            R17 0
+      160 JUMP                             ; [+1]
+      161 LOADN                            R17 1
+      162 LOADN                            R18 1
+      163 CALL                             R16 2 1
+      164 SETTABLEKS                       R16 R15 K19 ["AnchorPoint"]
+      166 LOADN                            R16 1
+      167 SETTABLEKS                       R16 R15 K23 ["BackgroundTransparency"]
+      169 GETIMPORT                        R16 K29 [UDim2.new]
+      171 JUMPIFNOT                        R6 ; [+2]
+      172 LOADK                            R17 K30 [0.06]
+      173 JUMP                             ; [+1]
+      174 LOADK                            R17 K31 [0.94]
+      175 LOADN                            R18 0
+      176 LOADK                            R19 K51 [1.06]
+      177 LOADN                            R20 0
+      178 CALL                             R16 4 1
+      179 SETTABLEKS                       R16 R15 K20 ["Position"]
+      181 GETIMPORT                        R16 K29 [UDim2.new]
+      183 LOADN                            R17 0
+      184 GETUPVAL                         R18 0
+      185 GETTABLEKS                       R18 R18 K52 ["ASSET_ENDORSED_BADGE_ICON_SIZE"]
+      187 LOADN                            R19 0
+      188 GETUPVAL                         R20 0
+      189 GETTABLEKS                       R20 R20 K52 ["ASSET_ENDORSED_BADGE_ICON_SIZE"]
+      191 CALL                             R16 4 1
+      192 SETTABLEKS                       R16 R15 K21 ["Size"]
+      194 GETUPVAL                         R16 2
+      195 GETTABLEKS                       R16 R16 K53 ["ENDORSED_BADGE_ICON"]
+      197 SETTABLEKS                       R16 R15 K36 ["Image"]
+      199 LOADN                            R16 2
+      200 SETTABLEKS                       R16 R15 K47 ["ZIndex"]
+      202 GETUPVAL                         R16 1
+      203 GETTABLEKS                       R16 R16 K48 ["Event"]
+      205 GETTABLEKS                       R16 R16 K49 ["MouseEnter"]
+      207 SETTABLE                         R7 R15 R16
+      208 GETUPVAL                         R16 1
+      209 GETTABLEKS                       R16 R16 K48 ["Event"]
+      211 GETTABLEKS                       R16 R16 K50 ["MouseLeave"]
+      213 SETTABLE                         R8 R15 R16
+      214 DUPTABLE                         R16 K55 [{"TooltipWrapper"}]
+      215 MOVE                             R17 R9
+      216 JUMPIFNOT                        R17 ; [+17]
+      217 GETUPVAL                         R17 1
+      218 GETTABLEKS                       R17 R17 K17 ["createElement"]
+      220 GETUPVAL                         R18 3
+      221 DUPTABLE                         R19 K57 [{"Text", "canShowCurrentTooltip", "isHovered"}]
+      222 LOADK                            R22 K58 ["General"]
+      223 LOADK                            R23 K59 ["EndorseBadgeTooltipText"]
+      224 NAMECALL                         R20 R3 K60 ["getText"]
+      226 CALL                             R20 3 1
+      227 SETTABLEKS                       R20 R19 K56 ["Text"]
+      229 SETTABLEKS                       R11 R19 K14 ["canShowCurrentTooltip"]
+      231 SETTABLEKS                       R9 R19 K9 ["isHovered"]
+      233 CALL                             R17 2 1
+      234 SETTABLEKS                       R17 R16 K54 ["TooltipWrapper"]
+      236 CALL                             R13 3 -1
+      237 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0

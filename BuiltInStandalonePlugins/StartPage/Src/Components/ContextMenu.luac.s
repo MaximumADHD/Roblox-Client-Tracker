@@ -394,81 +394,83 @@ PROTO_14:
        14 MOVE                             R5 R1
        15 CALL                             R3 2 1
        16 GETTABLEKS                       R4 R0 K2 ["KebabMenu"]
-       18 JUMPIFNOT                        R4 ; [+60]
+       18 JUMPIFNOT                        R4 ; [+62]
        19 GETTABLEKS                       R5 R0 K2 ["KebabMenu"]
        21 LENGTH                           R4 R5
        22 LOADN                            R5 0
-       23 JUMPIFNOTLT                      R5 R4 ; [+55]
+       23 JUMPIFNOTLT                      R5 R4 ; [+57]
        25 GETTABLEKS                       R4 R0 K2 ["KebabMenu"]
        27 LOADNIL                          R5
        28 LOADNIL                          R6
        29 FORGPREP                         R4
-       30 JUMPIFEQKS                       R8 K3 [""] ; [+46]
+       30 JUMPIFEQKS                       R8 K3 [""] ; [+48]
        32 GETTABLE                         R9 R3 R8
-       33 JUMPIFNOT                        R9 ; [+43]
+       33 JUMPIFNOT                        R9 ; [+45]
        34 MOVE                             R10 R2
        35 GETUPVAL                         R11 1
        36 GETTABLEKS                       R11 R11 K4 ["createElement"]
        38 LOADK                            R12 K5 ["TextButton"]
        39 NEWTABLE                         R13 8 0
-       41 GETIMPORT                        R14 K8 [UDim2.fromOffset]
-       43 LOADN                            R15 153
-       44 LOADN                            R16 28
-       45 CALL                             R14 2 1
-       46 SETTABLEKS                       R14 R13 K9 ["Size"]
-       48 GETTABLE                         R14 R3 R8
-       49 GETTABLEKS                       R14 R14 K10 ["Label"]
-       51 SETTABLEKS                       R14 R13 K11 ["Text"]
-       53 GETIMPORT                        R14 K15 [Enum.TextXAlignment.Left]
-       55 SETTABLEKS                       R14 R13 K13 ["TextXAlignment"]
-       57 GETUPVAL                         R14 1
-       58 GETTABLEKS                       R14 R14 K16 ["Event"]
-       60 GETTABLEKS                       R14 R14 K17 ["Activated"]
-       62 NEWCLOSURE                       R15 P0
-       63 CAPTURE                          VAL R3
-       64 CAPTURE                          VAL R8
-       65 CAPTURE                          VAL R0
-       66 SETTABLE                         R15 R13 R14
-       67 GETUPVAL                         R14 1
-       68 GETTABLEKS                       R14 R14 K18 ["Tag"]
-       70 LOADK                            R15 K19 ["X-Fit StartPage-TextColor StartPage-ContextMenuBackground StartPage-RoundedCorner8 StartPage-ContextMenuRowPadding StartPage-Font StartPage-TextSize"]
-       71 SETTABLE                         R15 R13 R14
-       72 CALL                             R11 2 -1
-       73 FASTCALL                         TABLE_INSERT ; [+2]
-       74 GETIMPORT                        R9 K22 [table.insert]
-       76 CALL                             R9 -1 0
-       77 FORGLOOP                         R4 2 ; [-48]
-       79 GETUPVAL                         R4 1
-       80 GETTABLEKS                       R4 R4 K4 ["createElement"]
-       82 LOADK                            R5 K23 ["Frame"]
-       83 NEWTABLE                         R6 4 0
-       85 GETTABLEKS                       R7 R0 K24 ["Position"]
-       87 SETTABLEKS                       R7 R6 K24 ["Position"]
-       89 GETTABLEKS                       R8 R0 K25 ["Hide"]
-       91 NOT                              R7 R8
-       92 SETTABLEKS                       R7 R6 K26 ["Visible"]
-       94 GETUPVAL                         R7 1
-       95 GETTABLEKS                       R7 R7 K27 ["Change"]
-       97 GETTABLEKS                       R7 R7 K28 ["AbsoluteSize"]
-       99 NEWCLOSURE                       R8 P1
-      100 CAPTURE                          VAL R0
-      101 SETTABLE                         R8 R6 R7
-      102 GETUPVAL                         R7 1
-      103 GETTABLEKS                       R7 R7 K18 ["Tag"]
-      105 GETUPVAL                         R9 4
-      106 JUMPIFNOT                        R9 ; [+8]
-      107 GETUPVAL                         R8 5
-      108 LOADK                            R9 K29 ["X-Column X-Fit StartPage-ContextMenuBackground StartPage-RoundedCorner8 StartPage-ContextMenuPadding"]
-      109 GETUPVAL                         R11 1
-      110 GETTABLEKS                       R11 R11 K18 ["Tag"]
-      112 GETTABLE                         R10 R0 R11
-      113 CALL                             R8 2 1
-      114 JUMP                             ; [+1]
-      115 LOADK                            R8 K29 ["X-Column X-Fit StartPage-ContextMenuBackground StartPage-RoundedCorner8 StartPage-ContextMenuPadding"]
-      116 SETTABLE                         R8 R6 R7
-      117 MOVE                             R7 R2
-      118 CALL                             R4 3 -1
-      119 RETURN                           R4 -1
+       41 GETIMPORT                        R14 K8 [UDim2.new]
+       43 LOADN                            R15 0
+       44 LOADN                            R16 153
+       45 LOADN                            R17 0
+       46 LOADN                            R18 28
+       47 CALL                             R14 4 1
+       48 SETTABLEKS                       R14 R13 K9 ["Size"]
+       50 GETTABLE                         R14 R3 R8
+       51 GETTABLEKS                       R14 R14 K10 ["Label"]
+       53 SETTABLEKS                       R14 R13 K11 ["Text"]
+       55 GETIMPORT                        R14 K15 [Enum.TextXAlignment.Left]
+       57 SETTABLEKS                       R14 R13 K13 ["TextXAlignment"]
+       59 GETUPVAL                         R14 1
+       60 GETTABLEKS                       R14 R14 K16 ["Event"]
+       62 GETTABLEKS                       R14 R14 K17 ["Activated"]
+       64 NEWCLOSURE                       R15 P0
+       65 CAPTURE                          VAL R3
+       66 CAPTURE                          VAL R8
+       67 CAPTURE                          VAL R0
+       68 SETTABLE                         R15 R13 R14
+       69 GETUPVAL                         R14 1
+       70 GETTABLEKS                       R14 R14 K18 ["Tag"]
+       72 LOADK                            R15 K19 ["X-Fit StartPage-TextColor StartPage-ContextMenuBackground StartPage-RoundedCorner8 StartPage-ContextMenuRowPadding StartPage-Font StartPage-TextSize"]
+       73 SETTABLE                         R15 R13 R14
+       74 CALL                             R11 2 -1
+       75 FASTCALL                         TABLE_INSERT ; [+2]
+       76 GETIMPORT                        R9 K22 [table.insert]
+       78 CALL                             R9 -1 0
+       79 FORGLOOP                         R4 2 ; [-50]
+       81 GETUPVAL                         R4 1
+       82 GETTABLEKS                       R4 R4 K4 ["createElement"]
+       84 LOADK                            R5 K23 ["Frame"]
+       85 NEWTABLE                         R6 4 0
+       87 GETTABLEKS                       R7 R0 K24 ["Position"]
+       89 SETTABLEKS                       R7 R6 K24 ["Position"]
+       91 GETTABLEKS                       R8 R0 K25 ["Hide"]
+       93 NOT                              R7 R8
+       94 SETTABLEKS                       R7 R6 K26 ["Visible"]
+       96 GETUPVAL                         R7 1
+       97 GETTABLEKS                       R7 R7 K27 ["Change"]
+       99 GETTABLEKS                       R7 R7 K28 ["AbsoluteSize"]
+      101 NEWCLOSURE                       R8 P1
+      102 CAPTURE                          VAL R0
+      103 SETTABLE                         R8 R6 R7
+      104 GETUPVAL                         R7 1
+      105 GETTABLEKS                       R7 R7 K18 ["Tag"]
+      107 GETUPVAL                         R9 4
+      108 JUMPIFNOT                        R9 ; [+8]
+      109 GETUPVAL                         R8 5
+      110 LOADK                            R9 K29 ["X-Column X-Fit StartPage-ContextMenuBackground StartPage-RoundedCorner8 StartPage-ContextMenuPadding"]
+      111 GETUPVAL                         R11 1
+      112 GETTABLEKS                       R11 R11 K18 ["Tag"]
+      114 GETTABLE                         R10 R0 R11
+      115 CALL                             R8 2 1
+      116 JUMP                             ; [+1]
+      117 LOADK                            R8 K29 ["X-Column X-Fit StartPage-ContextMenuBackground StartPage-RoundedCorner8 StartPage-ContextMenuPadding"]
+      118 SETTABLE                         R8 R6 R7
+      119 MOVE                             R7 R2
+      120 CALL                             R4 3 -1
+      121 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

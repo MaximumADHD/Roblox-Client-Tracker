@@ -29,85 +29,76 @@ PROTO_1:
 
 MAIN:
         0 PREPVARARGS                      0
-        1 GETIMPORT                        R0 K1 [require]
-        3 GETIMPORT                        R1 K3 [script]
-        5 GETTABLEKS                       R1 R1 K4 ["Parent"]
-        7 GETTABLEKS                       R1 R1 K5 ["defineLuaFlags"]
-        9 CALL                             R0 1 0
-       10 GETIMPORT                        R0 K3 [script]
-       12 GETTABLEKS                       R0 R0 K4 ["Parent"]
-       14 GETTABLEKS                       R0 R0 K4 ["Parent"]
-       16 GETIMPORT                        R1 K1 [require]
-       18 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       20 GETTABLEKS                       R2 R2 K7 ["TestLoader"]
-       22 CALL                             R1 1 1
-       23 GETTABLEKS                       R2 R1 K8 ["launch"]
-       25 LOADK                            R3 K9 ["DeveloperInspector"]
-       26 GETTABLEKS                       R4 R0 K10 ["Src"]
-       28 CALL                             R2 2 0
-       29 GETTABLEKS                       R2 R1 K11 ["isCli"]
-       31 CALL                             R2 0 1
-       32 JUMPIFNOT                        R2 ; [+1]
-       33 RETURN                           R0 0
-       34 GETIMPORT                        R2 K13 [plugin]
-       36 JUMPIF                           R2 ; [+1]
-       37 RETURN                           R0 0
-       38 GETIMPORT                        R2 K15 [game]
-       40 LOADK                            R4 K16 ["StudioService"]
-       41 NAMECALL                         R2 R2 K17 ["GetService"]
-       43 CALL                             R2 2 1
-       44 NAMECALL                         R2 R2 K18 ["HasInternalPermission"]
-       46 CALL                             R2 1 1
-       47 JUMPIF                           R2 ; [+1]
-       48 RETURN                           R0 0
-       49 GETIMPORT                        R2 K1 [require]
-       51 GETTABLEKS                       R3 R0 K10 ["Src"]
-       53 GETTABLEKS                       R3 R3 K19 ["Util"]
-       55 GETTABLEKS                       R3 R3 K20 ["DebugFlags"]
-       57 CALL                             R2 1 1
-       58 GETTABLEKS                       R3 R2 K21 ["RunningUnderCLI"]
-       60 CALL                             R3 0 1
-       61 JUMPIFNOT                        R3 ; [+1]
-       62 RETURN                           R0 0
-       63 GETIMPORT                        R3 K1 [require]
-       65 GETTABLEKS                       R4 R0 K10 ["Src"]
-       67 GETTABLEKS                       R4 R4 K19 ["Util"]
-       69 GETTABLEKS                       R4 R4 K22 ["commonInit"]
-       71 CALL                             R3 1 1
-       72 MOVE                             R4 R3
-       73 CALL                             R4 0 0
-       74 GETIMPORT                        R4 K1 [require]
-       76 GETTABLEKS                       R5 R0 K10 ["Src"]
-       78 GETTABLEKS                       R5 R5 K23 ["MainPlugin"]
-       80 CALL                             R4 1 1
-       81 LOADNIL                          R5
-       82 GETIMPORT                        R6 K1 [require]
-       84 GETTABLEKS                       R7 R0 K6 ["Packages"]
-       86 GETTABLEKS                       R7 R7 K24 ["Roact"]
-       88 CALL                             R6 1 1
-       89 NEWCLOSURE                       R7 P0
-       90 CAPTURE                          VAL R6
-       91 CAPTURE                          VAL R4
-       92 CAPTURE                          REF R5
-       93 GETIMPORT                        R8 K13 [plugin]
-       95 GETTABLEKS                       R8 R8 K25 ["Unloading"]
-       97 NEWCLOSURE                       R10 P1
-       98 CAPTURE                          REF R5
-       99 CAPTURE                          VAL R6
-      100 NAMECALL                         R8 R8 K26 ["Connect"]
-      102 CALL                             R8 2 0
-      103 GETIMPORT                        R8 K13 [plugin]
-      105 LOADK                            R9 K9 ["DeveloperInspector"]
-      106 SETTABLEKS                       R9 R8 K27 ["Name"]
-      108 GETTABLEKS                       R8 R6 K28 ["createElement"]
-      110 MOVE                             R9 R4
-      111 DUPTABLE                         R10 K30 [{"Plugin"}]
-      112 GETIMPORT                        R11 K13 [plugin]
-      114 SETTABLEKS                       R11 R10 K29 ["Plugin"]
-      116 CALL                             R8 2 1
-      117 GETTABLEKS                       R9 R6 K31 ["mount"]
-      119 MOVE                             R10 R8
-      120 CALL                             R9 1 1
-      121 MOVE                             R5 R9
-      122 CLOSEUPVALS                      R5
-      123 RETURN                           R0 0
+        1 GETIMPORT                        R0 K1 [plugin]
+        3 JUMPIF                           R0 ; [+1]
+        4 RETURN                           R0 0
+        5 GETIMPORT                        R0 K3 [require]
+        7 GETIMPORT                        R1 K5 [script]
+        9 GETTABLEKS                       R1 R1 K6 ["Parent"]
+       11 GETTABLEKS                       R1 R1 K7 ["defineLuaFlags"]
+       13 CALL                             R0 1 0
+       14 GETIMPORT                        R0 K9 [game]
+       16 LOADK                            R2 K10 ["StudioService"]
+       17 NAMECALL                         R0 R0 K11 ["GetService"]
+       19 CALL                             R0 2 1
+       20 NAMECALL                         R0 R0 K12 ["HasInternalPermission"]
+       22 CALL                             R0 1 1
+       23 JUMPIF                           R0 ; [+1]
+       24 RETURN                           R0 0
+       25 GETIMPORT                        R0 K5 [script]
+       27 GETTABLEKS                       R0 R0 K6 ["Parent"]
+       29 GETTABLEKS                       R0 R0 K6 ["Parent"]
+       31 GETIMPORT                        R1 K3 [require]
+       33 GETTABLEKS                       R2 R0 K13 ["Src"]
+       35 GETTABLEKS                       R2 R2 K14 ["Util"]
+       37 GETTABLEKS                       R2 R2 K15 ["DebugFlags"]
+       39 CALL                             R1 1 1
+       40 GETTABLEKS                       R2 R1 K16 ["RunningUnderCLI"]
+       42 CALL                             R2 0 1
+       43 JUMPIFNOT                        R2 ; [+1]
+       44 RETURN                           R0 0
+       45 GETIMPORT                        R2 K3 [require]
+       47 GETTABLEKS                       R3 R0 K13 ["Src"]
+       49 GETTABLEKS                       R3 R3 K14 ["Util"]
+       51 GETTABLEKS                       R3 R3 K17 ["commonInit"]
+       53 CALL                             R2 1 1
+       54 MOVE                             R3 R2
+       55 CALL                             R3 0 0
+       56 GETIMPORT                        R3 K3 [require]
+       58 GETTABLEKS                       R4 R0 K13 ["Src"]
+       60 GETTABLEKS                       R4 R4 K18 ["MainPlugin"]
+       62 CALL                             R3 1 1
+       63 LOADNIL                          R4
+       64 GETIMPORT                        R5 K3 [require]
+       66 GETTABLEKS                       R6 R0 K19 ["Packages"]
+       68 GETTABLEKS                       R6 R6 K20 ["Roact"]
+       70 CALL                             R5 1 1
+       71 GETTABLEKS                       R6 R5 K21 ["setGlobalConfig"]
+       73 DUPTABLE                         R7 K26 [{["typeChecks"] = True, ["propValidation"] = True, ["elementTracing"] = True}]
+       74 CALL                             R6 1 0
+       75 NEWCLOSURE                       R6 P0
+       76 CAPTURE                          VAL R5
+       77 CAPTURE                          VAL R3
+       78 CAPTURE                          REF R4
+       79 GETIMPORT                        R7 K1 [plugin]
+       81 GETTABLEKS                       R7 R7 K27 ["Unloading"]
+       83 NEWCLOSURE                       R9 P1
+       84 CAPTURE                          REF R4
+       85 CAPTURE                          VAL R5
+       86 NAMECALL                         R7 R7 K28 ["Connect"]
+       88 CALL                             R7 2 0
+       89 GETIMPORT                        R7 K1 [plugin]
+       91 LOADK                            R8 K29 ["DeveloperInspector"]
+       92 SETTABLEKS                       R8 R7 K30 ["Name"]
+       94 GETTABLEKS                       R7 R5 K31 ["createElement"]
+       96 MOVE                             R8 R3
+       97 DUPTABLE                         R9 K33 [{"Plugin"}]
+       98 GETIMPORT                        R10 K1 [plugin]
+      100 SETTABLEKS                       R10 R9 K32 ["Plugin"]
+      102 CALL                             R7 2 1
+      103 GETTABLEKS                       R8 R5 K34 ["mount"]
+      105 MOVE                             R9 R7
+      106 CALL                             R8 1 1
+      107 MOVE                             R4 R8
+      108 CLOSEUPVALS                      R4
+      109 RETURN                           R0 0

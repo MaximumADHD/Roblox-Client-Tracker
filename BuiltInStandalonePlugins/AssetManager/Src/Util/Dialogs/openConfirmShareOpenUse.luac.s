@@ -174,20 +174,6 @@ PROTO_4:
         8 RETURN                           R0 0
 
 PROTO_5:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R1 1
-        2 GETUPVAL                         R2 2
-        3 GETUPVAL                         R3 3
-        4 NEWTABLE                         R4 0 1
-        6 GETUPVAL                         R5 4
-        7 SETLIST                          R4 R5 1 [1]
-        9 NEWCLOSURE                       R5 P0
-       10 CAPTURE                          UPVAL U5
-       11 CAPTURE                          UPVAL U4
-       12 CALL                             R0 5 0
-       13 RETURN                           R0 0
-
-PROTO_6:
         0 DUPTABLE                         R0 K5 [{[1] = "", ["Name"] = "", ["Subject"], ["Action"]}]
         1 GETUPVAL                         R1 0
         2 GETTABLEKS                       R1 R1 K6 ["Enums"]
@@ -203,18 +189,17 @@ PROTO_6:
        20 GETUPVAL                         R2 2
        21 GETUPVAL                         R3 3
        22 GETUPVAL                         R4 4
-       23 NEWCLOSURE                       R5 P0
-       24 CAPTURE                          UPVAL U5
-       25 CAPTURE                          UPVAL U6
-       26 CAPTURE                          UPVAL U2
-       27 CAPTURE                          UPVAL U3
-       28 CAPTURE                          VAL R0
-       29 CAPTURE                          UPVAL U7
-       30 CALL                             R1 4 0
-       31 LOADB                            R1 1
-       32 RETURN                           R1 1
+       23 NEWTABLE                         R5 0 1
+       25 MOVE                             R6 R0
+       26 SETLIST                          R5 R6 1 [1]
+       28 NEWCLOSURE                       R6 P0
+       29 CAPTURE                          UPVAL U5
+       30 CAPTURE                          VAL R0
+       31 CALL                             R1 5 0
+       32 LOADB                            R1 1
+       33 RETURN                           R1 1
 
-PROTO_7:
+PROTO_6:
         0 NEWTABLE                         R8 0 0
         2 NAMECALL                         R9 R0 K0 ["getItemsCache"]
         4 CALL                             R9 1 1
@@ -278,18 +263,16 @@ PROTO_7:
        79 NEWCLOSURE                       R15 P1
        80 CAPTURE                          UPVAL U7
        81 CAPTURE                          UPVAL U8
-       82 CAPTURE                          VAL R0
-       83 CAPTURE                          VAL R11
-       84 CAPTURE                          VAL R8
-       85 CAPTURE                          UPVAL U9
-       86 CAPTURE                          VAL R2
-       87 CAPTURE                          VAL R12
-       88 SETTABLEKS                       R15 R14 K19 ["ConfirmCallback"]
-       90 MOVE                             R17 R13
-       91 MOVE                             R18 R14
-       92 NAMECALL                         R15 R1 K23 ["setDialog"]
-       94 CALL                             R15 3 0
-       95 RETURN                           R0 0
+       82 CAPTURE                          VAL R2
+       83 CAPTURE                          VAL R0
+       84 CAPTURE                          VAL R11
+       85 CAPTURE                          VAL R12
+       86 SETTABLEKS                       R15 R14 K19 ["ConfirmCallback"]
+       88 MOVE                             R17 R13
+       89 MOVE                             R18 R14
+       90 NAMECALL                         R15 R1 K23 ["setDialog"]
+       92 CALL                             R15 3 0
+       93 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -326,39 +309,33 @@ MAIN:
        53 GETIMPORT                        R7 K5 [require]
        55 GETTABLEKS                       R8 R0 K8 ["Src"]
        57 GETTABLEKS                       R8 R8 K14 ["Util"]
-       59 GETTABLEKS                       R8 R8 K16 ["publishDraftsBeforeShare"]
+       59 GETTABLEKS                       R8 R8 K16 ["Notifications"]
        61 CALL                             R7 1 1
        62 GETIMPORT                        R8 K5 [require]
        64 GETTABLEKS                       R9 R0 K8 ["Src"]
-       66 GETTABLEKS                       R9 R9 K14 ["Util"]
-       68 GETTABLEKS                       R9 R9 K17 ["Notifications"]
+       66 GETTABLEKS                       R9 R9 K17 ["Flags"]
+       68 GETTABLEKS                       R9 R9 K18 ["getFStringAmrOpenUsePage"]
        70 CALL                             R8 1 1
        71 GETIMPORT                        R9 K5 [require]
        73 GETTABLEKS                       R10 R0 K8 ["Src"]
-       75 GETTABLEKS                       R10 R10 K18 ["Flags"]
-       77 GETTABLEKS                       R10 R10 K19 ["getFStringAmrOpenUsePage"]
+       75 GETTABLEKS                       R10 R10 K17 ["Flags"]
+       77 GETTABLEKS                       R10 R10 K19 ["getFFlagAmrStudioToastsIntegration"]
        79 CALL                             R9 1 1
-       80 GETIMPORT                        R10 K5 [require]
-       82 GETTABLEKS                       R11 R0 K8 ["Src"]
-       84 GETTABLEKS                       R11 R11 K18 ["Flags"]
-       86 GETTABLEKS                       R11 R11 K20 ["getFFlagAmrStudioToastsIntegration"]
-       88 CALL                             R10 1 1
-       89 DUPCLOSURE                       R11 K21 [PROTO_0]
-       90 CAPTURE                          VAL R10
-       91 CAPTURE                          VAL R8
-       92 DUPCLOSURE                       R12 K22 [PROTO_2]
+       80 DUPCLOSURE                       R10 K20 [PROTO_0]
+       81 CAPTURE                          VAL R9
+       82 CAPTURE                          VAL R7
+       83 DUPCLOSURE                       R11 K21 [PROTO_2]
+       84 CAPTURE                          VAL R5
+       85 CAPTURE                          VAL R2
+       86 CAPTURE                          VAL R8
+       87 DUPCLOSURE                       R12 K22 [PROTO_6]
+       88 CAPTURE                          VAL R2
+       89 CAPTURE                          VAL R4
+       90 CAPTURE                          VAL R11
+       91 CAPTURE                          VAL R10
+       92 CAPTURE                          VAL R3
        93 CAPTURE                          VAL R5
-       94 CAPTURE                          VAL R2
-       95 CAPTURE                          VAL R9
-       96 DUPCLOSURE                       R13 K23 [PROTO_7]
-       97 CAPTURE                          VAL R2
-       98 CAPTURE                          VAL R4
-       99 CAPTURE                          VAL R12
-      100 CAPTURE                          VAL R11
-      101 CAPTURE                          VAL R3
-      102 CAPTURE                          VAL R5
-      103 CAPTURE                          VAL R9
-      104 CAPTURE                          VAL R1
-      105 CAPTURE                          VAL R7
-      106 CAPTURE                          VAL R6
-      107 RETURN                           R13 1
+       94 CAPTURE                          VAL R8
+       95 CAPTURE                          VAL R1
+       96 CAPTURE                          VAL R6
+       97 RETURN                           R12 1

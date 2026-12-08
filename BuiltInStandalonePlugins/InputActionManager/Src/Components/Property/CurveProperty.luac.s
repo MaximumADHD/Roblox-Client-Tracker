@@ -76,91 +76,93 @@ PROTO_1:
        40 MOVE                             R12 R1
        41 CALL                             R12 0 1
        42 SETTABLEKS                       R12 R11 K5 ["LayoutOrder"]
-       44 GETIMPORT                        R12 K20 [UDim2.fromOffset]
-       46 LOADN                            R13 32
+       44 GETIMPORT                        R12 K20 [UDim2.new]
+       46 LOADN                            R13 0
        47 LOADN                            R14 32
-       48 CALL                             R12 2 1
-       49 SETTABLEKS                       R12 R11 K16 ["Size"]
-       51 DUPTABLE                         R12 K22 [{"Path"}]
-       52 GETUPVAL                         R13 2
-       53 GETTABLEKS                       R13 R13 K4 ["createElement"]
-       55 LOADK                            R14 K23 ["Path2D"]
-       56 DUPTABLE                         R15 K26 [{"Color3", "ref"}]
-       57 GETIMPORT                        R16 K28 [Color3.fromRGB]
-       59 LOADN                            R17 255
-       60 LOADN                            R18 255
-       61 LOADN                            R19 255
-       62 CALL                             R16 3 1
-       63 SETTABLEKS                       R16 R15 K24 ["Color3"]
-       65 SETTABLEKS                       R4 R15 K25 ["ref"]
-       67 CALL                             R13 2 1
-       68 SETTABLEKS                       R13 R12 K21 ["Path"]
-       70 CALL                             R9 3 1
-       71 SETTABLEKS                       R9 R8 K9 ["Curve"]
-       73 GETUPVAL                         R9 2
-       74 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       76 GETUPVAL                         R10 4
-       77 DUPTABLE                         R11 K41 [{["label"] = "", ["LayoutOrder"], ["onChanged"], ["onReturnPressed"], ["precision"] = 0, ["range"], ["size"], ["step"] = 1, ["testId"], ["textBoxRef"], ["value"], ["width"]}]
-       78 MOVE                             R12 R1
-       79 CALL                             R12 0 1
-       80 SETTABLEKS                       R12 R11 K5 ["LayoutOrder"]
-       82 GETTABLEKS                       R12 R0 K31 ["onChanged"]
-       84 SETTABLEKS                       R12 R11 K31 ["onChanged"]
-       86 GETTABLEKS                       R12 R0 K42 ["onCommit"]
-       88 SETTABLEKS                       R12 R11 K32 ["onReturnPressed"]
-       90 GETIMPORT                        R12 K45 [NumberRange.new]
-       92 LOADN                            R13 1
-       93 LOADN                            R14 10
-       94 CALL                             R12 2 1
-       95 SETTABLEKS                       R12 R11 K35 ["range"]
-       97 GETUPVAL                         R12 5
-       98 GETTABLEKS                       R12 R12 K46 ["Small"]
-      100 SETTABLEKS                       R12 R11 K36 ["size"]
-      102 LOADK                            R12 K47 ["%*-number"]
-      103 GETTABLEKS                       R14 R0 K48 ["menuOption"]
-      105 NAMECALL                         R12 R12 K49 ["format"]
-      107 CALL                             R12 2 1
-      108 SETTABLEKS                       R12 R11 K38 ["testId"]
-      110 SETTABLEKS                       R2 R11 K39 ["textBoxRef"]
-      112 GETTABLEKS                       R12 R0 K3 ["value"]
-      114 SETTABLEKS                       R12 R11 K3 ["value"]
-      116 GETIMPORT                        R12 K51 [UDim.new]
-      118 LOADN                            R13 0
-      119 LOADN                            R14 80
-      120 CALL                             R12 2 1
-      121 SETTABLEKS                       R12 R11 K40 ["width"]
-      123 CALL                             R9 2 1
-      124 SETTABLEKS                       R9 R8 K10 ["Number"]
-      126 GETUPVAL                         R9 2
-      127 GETTABLEKS                       R9 R9 K4 ["createElement"]
-      129 GETUPVAL                         R10 6
-      130 DUPTABLE                         R11 K53 [{["LayoutOrder"], ["onValueChanged"], ["range"], ["step"] = 1, ["testId"], ["value"], ["width"]}]
-      131 MOVE                             R12 R1
-      132 CALL                             R12 0 1
-      133 SETTABLEKS                       R12 R11 K5 ["LayoutOrder"]
-      135 GETTABLEKS                       R12 R0 K31 ["onChanged"]
-      137 SETTABLEKS                       R12 R11 K52 ["onValueChanged"]
-      139 GETIMPORT                        R12 K45 [NumberRange.new]
-      141 LOADN                            R13 1
-      142 LOADN                            R14 10
-      143 CALL                             R12 2 1
-      144 SETTABLEKS                       R12 R11 K35 ["range"]
-      146 LOADK                            R12 K54 ["%*-slider"]
-      147 GETTABLEKS                       R14 R0 K48 ["menuOption"]
-      149 NAMECALL                         R12 R12 K49 ["format"]
-      151 CALL                             R12 2 1
-      152 SETTABLEKS                       R12 R11 K38 ["testId"]
-      154 GETTABLEKS                       R12 R0 K3 ["value"]
-      156 SETTABLEKS                       R12 R11 K3 ["value"]
-      158 GETIMPORT                        R12 K51 [UDim.new]
-      160 LOADN                            R13 0
-      161 LOADN                            R14 200
-      162 CALL                             R12 2 1
-      163 SETTABLEKS                       R12 R11 K40 ["width"]
-      165 CALL                             R9 2 1
-      166 SETTABLEKS                       R9 R8 K11 ["Slider"]
-      168 CALL                             R5 3 -1
-      169 RETURN                           R5 -1
+       48 LOADN                            R15 0
+       49 LOADN                            R16 32
+       50 CALL                             R12 4 1
+       51 SETTABLEKS                       R12 R11 K16 ["Size"]
+       53 DUPTABLE                         R12 K22 [{"Path"}]
+       54 GETUPVAL                         R13 2
+       55 GETTABLEKS                       R13 R13 K4 ["createElement"]
+       57 LOADK                            R14 K23 ["Path2D"]
+       58 DUPTABLE                         R15 K26 [{"Color3", "ref"}]
+       59 GETIMPORT                        R16 K28 [Color3.fromRGB]
+       61 LOADN                            R17 255
+       62 LOADN                            R18 255
+       63 LOADN                            R19 255
+       64 CALL                             R16 3 1
+       65 SETTABLEKS                       R16 R15 K24 ["Color3"]
+       67 SETTABLEKS                       R4 R15 K25 ["ref"]
+       69 CALL                             R13 2 1
+       70 SETTABLEKS                       R13 R12 K21 ["Path"]
+       72 CALL                             R9 3 1
+       73 SETTABLEKS                       R9 R8 K9 ["Curve"]
+       75 GETUPVAL                         R9 2
+       76 GETTABLEKS                       R9 R9 K4 ["createElement"]
+       78 GETUPVAL                         R10 4
+       79 DUPTABLE                         R11 K41 [{["label"] = "", ["LayoutOrder"], ["onChanged"], ["onReturnPressed"], ["precision"] = 0, ["range"], ["size"], ["step"] = 1, ["testId"], ["textBoxRef"], ["value"], ["width"]}]
+       80 MOVE                             R12 R1
+       81 CALL                             R12 0 1
+       82 SETTABLEKS                       R12 R11 K5 ["LayoutOrder"]
+       84 GETTABLEKS                       R12 R0 K31 ["onChanged"]
+       86 SETTABLEKS                       R12 R11 K31 ["onChanged"]
+       88 GETTABLEKS                       R12 R0 K42 ["onCommit"]
+       90 SETTABLEKS                       R12 R11 K32 ["onReturnPressed"]
+       92 GETIMPORT                        R12 K44 [NumberRange.new]
+       94 LOADN                            R13 1
+       95 LOADN                            R14 10
+       96 CALL                             R12 2 1
+       97 SETTABLEKS                       R12 R11 K35 ["range"]
+       99 GETUPVAL                         R12 5
+      100 GETTABLEKS                       R12 R12 K45 ["Small"]
+      102 SETTABLEKS                       R12 R11 K36 ["size"]
+      104 LOADK                            R12 K46 ["%*-number"]
+      105 GETTABLEKS                       R14 R0 K47 ["menuOption"]
+      107 NAMECALL                         R12 R12 K48 ["format"]
+      109 CALL                             R12 2 1
+      110 SETTABLEKS                       R12 R11 K38 ["testId"]
+      112 SETTABLEKS                       R2 R11 K39 ["textBoxRef"]
+      114 GETTABLEKS                       R12 R0 K3 ["value"]
+      116 SETTABLEKS                       R12 R11 K3 ["value"]
+      118 GETIMPORT                        R12 K50 [UDim.new]
+      120 LOADN                            R13 0
+      121 LOADN                            R14 80
+      122 CALL                             R12 2 1
+      123 SETTABLEKS                       R12 R11 K40 ["width"]
+      125 CALL                             R9 2 1
+      126 SETTABLEKS                       R9 R8 K10 ["Number"]
+      128 GETUPVAL                         R9 2
+      129 GETTABLEKS                       R9 R9 K4 ["createElement"]
+      131 GETUPVAL                         R10 6
+      132 DUPTABLE                         R11 K52 [{["LayoutOrder"], ["onValueChanged"], ["range"], ["step"] = 1, ["testId"], ["value"], ["width"]}]
+      133 MOVE                             R12 R1
+      134 CALL                             R12 0 1
+      135 SETTABLEKS                       R12 R11 K5 ["LayoutOrder"]
+      137 GETTABLEKS                       R12 R0 K31 ["onChanged"]
+      139 SETTABLEKS                       R12 R11 K51 ["onValueChanged"]
+      141 GETIMPORT                        R12 K44 [NumberRange.new]
+      143 LOADN                            R13 1
+      144 LOADN                            R14 10
+      145 CALL                             R12 2 1
+      146 SETTABLEKS                       R12 R11 K35 ["range"]
+      148 LOADK                            R12 K53 ["%*-slider"]
+      149 GETTABLEKS                       R14 R0 K47 ["menuOption"]
+      151 NAMECALL                         R12 R12 K48 ["format"]
+      153 CALL                             R12 2 1
+      154 SETTABLEKS                       R12 R11 K38 ["testId"]
+      156 GETTABLEKS                       R12 R0 K3 ["value"]
+      158 SETTABLEKS                       R12 R11 K3 ["value"]
+      160 GETIMPORT                        R12 K50 [UDim.new]
+      162 LOADN                            R13 0
+      163 LOADN                            R14 200
+      164 CALL                             R12 2 1
+      165 SETTABLEKS                       R12 R11 K40 ["width"]
+      167 CALL                             R9 2 1
+      168 SETTABLEKS                       R9 R8 K11 ["Slider"]
+      170 CALL                             R5 3 -1
+      171 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

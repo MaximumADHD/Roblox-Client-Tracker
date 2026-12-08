@@ -24,35 +24,37 @@ PROTO_0:
 PROTO_1:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["useState"]
-        3 GETIMPORT                        R2 K3 [UDim2.fromScale]
+        3 GETIMPORT                        R2 K3 [UDim2.new]
         5 LOADN                            R3 0
-        6 LOADN                            R4 1
-        7 CALL                             R2 2 -1
-        8 CALL                             R1 -1 2
-        9 GETUPVAL                         R4 1
-       10 FASTCALL2                        TABLE_INSERT R4 R2 ; [+4]
-       12 MOVE                             R5 R2
-       13 GETIMPORT                        R3 K6 [table.insert]
-       15 CALL                             R3 2 0
-       16 GETUPVAL                         R3 2
-       17 GETUPVAL                         R4 3
-       18 GETTABLEKS                       R4 R4 K7 ["View"]
-       20 DUPTABLE                         R5 K10 [{["tag"] = "auto-xy"}]
-       21 NEWTABLE                         R6 0 1
-       23 GETUPVAL                         R7 2
-       24 GETUPVAL                         R8 3
-       25 GETTABLEKS                       R8 R8 K11 ["Text"]
-       27 DUPTABLE                         R9 K15 [{["Size"], ["Text"], ["tag"] = "auto-x text-label-medium text-align-x-left", ["onAbsoluteSizeChanged"]}]
-       28 SETTABLEKS                       R1 R9 K12 ["Size"]
-       30 SETTABLEKS                       R0 R9 K11 ["Text"]
-       32 NEWCLOSURE                       R10 P0
-       33 CAPTURE                          UPVAL U4
-       34 CAPTURE                          UPVAL U1
-       35 SETTABLEKS                       R10 R9 K14 ["onAbsoluteSizeChanged"]
-       37 CALL                             R7 2 -1
-       38 SETLIST                          R6 R7 -1 [1]
-       40 CALL                             R3 3 -1
-       41 RETURN                           R3 -1
+        6 LOADN                            R4 0
+        7 LOADN                            R5 1
+        8 LOADN                            R6 0
+        9 CALL                             R2 4 -1
+       10 CALL                             R1 -1 2
+       11 GETUPVAL                         R4 1
+       12 FASTCALL2                        TABLE_INSERT R4 R2 ; [+4]
+       14 MOVE                             R5 R2
+       15 GETIMPORT                        R3 K6 [table.insert]
+       17 CALL                             R3 2 0
+       18 GETUPVAL                         R3 2
+       19 GETUPVAL                         R4 3
+       20 GETTABLEKS                       R4 R4 K7 ["View"]
+       22 DUPTABLE                         R5 K10 [{["tag"] = "auto-xy"}]
+       23 NEWTABLE                         R6 0 1
+       25 GETUPVAL                         R7 2
+       26 GETUPVAL                         R8 3
+       27 GETTABLEKS                       R8 R8 K11 ["Text"]
+       29 DUPTABLE                         R9 K15 [{["Size"], ["Text"], ["tag"] = "auto-x text-label-medium text-align-x-left", ["onAbsoluteSizeChanged"]}]
+       30 SETTABLEKS                       R1 R9 K12 ["Size"]
+       32 SETTABLEKS                       R0 R9 K11 ["Text"]
+       34 NEWCLOSURE                       R10 P0
+       35 CAPTURE                          UPVAL U4
+       36 CAPTURE                          UPVAL U1
+       37 SETTABLEKS                       R10 R9 K14 ["onAbsoluteSizeChanged"]
+       39 CALL                             R7 2 -1
+       40 SETLIST                          R6 R7 -1 [1]
+       42 CALL                             R3 3 -1
+       43 RETURN                           R3 -1
 
 PROTO_2:
         0 GETUPVAL                         R2 0

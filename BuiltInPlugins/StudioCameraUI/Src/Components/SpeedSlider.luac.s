@@ -18,16 +18,18 @@ PROTO_0:
        21 SETTABLEKS                       R3 R7 K7 ["SetValue"]
        23 SETTABLEKS                       R4 R7 K14 ["Transparency"]
        25 GETTABLEKS                       R8 R0 K15 ["Size"]
-       27 JUMPIF                           R8 ; [+5]
-       28 GETIMPORT                        R8 K21 [UDim2.fromOffset]
-       30 LOADN                            R9 83
-       31 LOADN                            R10 22
-       32 CALL                             R8 2 1
-       33 SETTABLEKS                       R8 R7 K15 ["Size"]
-       35 GETTABLEKS                       R8 R0 K16 ["LayoutOrder"]
-       37 SETTABLEKS                       R8 R7 K16 ["LayoutOrder"]
-       39 CALL                             R5 2 -1
-       40 RETURN                           R5 -1
+       27 JUMPIF                           R8 ; [+7]
+       28 GETIMPORT                        R8 K21 [UDim2.new]
+       30 LOADN                            R9 0
+       31 LOADN                            R10 83
+       32 LOADN                            R11 0
+       33 LOADN                            R12 22
+       34 CALL                             R8 4 1
+       35 SETTABLEKS                       R8 R7 K15 ["Size"]
+       37 GETTABLEKS                       R8 R0 K16 ["LayoutOrder"]
+       39 SETTABLEKS                       R8 R7 K16 ["LayoutOrder"]
+       41 CALL                             R5 2 -1
+       42 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

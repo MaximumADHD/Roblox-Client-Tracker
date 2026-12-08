@@ -93,19 +93,21 @@ MAIN:
       129 SETTABLEKS                       R1 R0 K49 ["MAX_THUMBNAILS"]
       131 LOADK                            R1 K50 ["rbxasset://textures/GameSettings/placeholder.png"]
       132 SETTABLEKS                       R1 R0 K51 ["VIDEO_PLACEHOLDER"]
-      134 GETIMPORT                        R1 K54 [UDim2.fromOffset]
-      136 LOADN                            R2 267
-      137 LOADN                            R3 150
-      138 CALL                             R1 2 1
-      139 SETTABLEKS                       R1 R0 K55 ["THUMBNAIL_SIZE"]
-      141 LOADN                            R1 400
-      142 SETTABLEKS                       R1 R0 K56 ["BAD_REQUEST"]
-      144 NEWTABLE                         R1 0 3
-      146 LOADK                            R2 K57 ["jpg"]
-      147 LOADK                            R3 K58 ["jpeg"]
-      148 LOADK                            R4 K59 ["png"]
-      149 SETLIST                          R1 R2 3 [1]
-      151 SETTABLEKS                       R1 R0 K60 ["IMAGE_TYPES"]
-      153 LOADN                            R1 22
-      154 SETTABLEKS                       R1 R0 K61 ["TEXT_SIZE"]
-      156 RETURN                           R0 1
+      134 GETIMPORT                        R1 K53 [UDim2.new]
+      136 LOADN                            R2 0
+      137 LOADN                            R3 267
+      138 LOADN                            R4 0
+      139 LOADN                            R5 150
+      140 CALL                             R1 4 1
+      141 SETTABLEKS                       R1 R0 K54 ["THUMBNAIL_SIZE"]
+      143 LOADN                            R1 400
+      144 SETTABLEKS                       R1 R0 K55 ["BAD_REQUEST"]
+      146 NEWTABLE                         R1 0 3
+      148 LOADK                            R2 K56 ["jpg"]
+      149 LOADK                            R3 K57 ["jpeg"]
+      150 LOADK                            R4 K58 ["png"]
+      151 SETLIST                          R1 R2 3 [1]
+      153 SETTABLEKS                       R1 R0 K59 ["IMAGE_TYPES"]
+      155 LOADN                            R1 22
+      156 SETTABLEKS                       R1 R0 K60 ["TEXT_SIZE"]
+      158 RETURN                           R0 1

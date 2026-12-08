@@ -181,7 +181,7 @@ PROTO_5:
       186 SUBK                             R18 R19 K32 [10]
       187 CALL                             R14 4 1
       188 GETTABLEKS                       R15 R0 K33 ["Enabled"]
-      190 JUMPIFNOT                        R15 ; [+190]
+      190 JUMPIFNOT                        R15 ; [+192]
       191 GETUPVAL                         R15 8
       192 GETTABLEKS                       R15 R15 K13 ["createElement"]
       194 GETUPVAL                         R16 14
@@ -275,45 +275,47 @@ PROTO_5:
       320 GETTABLEKS                       R23 R23 K13 ["createElement"]
       322 GETUPVAL                         R24 14
       323 NEWTABLE                         R25 8 0
-      325 GETIMPORT                        R26 K27 [UDim2.fromOffset]
-      327 LOADN                            R27 50
+      325 GETIMPORT                        R26 K29 [UDim2.new]
+      327 LOADN                            R27 0
       328 LOADN                            R28 50
-      329 CALL                             R26 2 1
-      330 SETTABLEKS                       R26 R25 K22 ["Position"]
-      332 GETIMPORT                        R26 K29 [UDim2.new]
-      334 LOADN                            R27 1
-      335 LOADN                            R28 -100
-      336 LOADN                            R29 1
-      337 LOADN                            R30 -100
-      338 CALL                             R26 4 1
-      339 SETTABLEKS                       R26 R25 K23 ["Size"]
-      341 LOADN                            R26 1
-      342 SETTABLEKS                       R26 R25 K65 ["BackgroundTransparency"]
-      344 SETTABLEKS                       R5 R25 K66 ["ForwardRef"]
-      346 LOADN                            R26 1
-      347 SETTABLEKS                       R26 R25 K67 ["ZIndex"]
-      349 GETUPVAL                         R26 8
-      350 GETTABLEKS                       R26 R26 K68 ["Change"]
-      352 GETTABLEKS                       R26 R26 K69 ["AbsoluteSize"]
-      354 SETTABLE                         R8 R25 R26
-      355 DUPTABLE                         R26 K73 [{"Analyzer", "Curve", "Handles"}]
-      356 GETUPVAL                         R27 8
-      357 GETTABLEKS                       R27 R27 K13 ["createElement"]
-      359 GETUPVAL                         R28 19
-      360 DUPTABLE                         R29 K74 [{"Enabled", "PlotAbsoluteSize"}]
-      361 GETTABLEKS                       R30 R0 K9 ["AnalysisEnabled"]
-      363 SETTABLEKS                       R30 R29 K33 ["Enabled"]
-      365 SETTABLEKS                       R3 R29 K15 ["PlotAbsoluteSize"]
-      367 CALL                             R27 2 1
-      368 SETTABLEKS                       R27 R26 K70 ["Analyzer"]
-      370 SETTABLEKS                       R12 R26 K71 ["Curve"]
-      372 SETTABLEKS                       R13 R26 K72 ["Handles"]
-      374 CALL                             R23 3 1
-      375 SETTABLEKS                       R23 R22 K62 ["PlotCanvas"]
-      377 CALL                             R19 3 1
-      378 SETTABLEKS                       R19 R18 K41 ["Canvas"]
-      380 CALL                             R15 3 1
-      381 RETURN                           R15 1
+      329 LOADN                            R29 0
+      330 LOADN                            R30 50
+      331 CALL                             R26 4 1
+      332 SETTABLEKS                       R26 R25 K22 ["Position"]
+      334 GETIMPORT                        R26 K29 [UDim2.new]
+      336 LOADN                            R27 1
+      337 LOADN                            R28 -100
+      338 LOADN                            R29 1
+      339 LOADN                            R30 -100
+      340 CALL                             R26 4 1
+      341 SETTABLEKS                       R26 R25 K23 ["Size"]
+      343 LOADN                            R26 1
+      344 SETTABLEKS                       R26 R25 K65 ["BackgroundTransparency"]
+      346 SETTABLEKS                       R5 R25 K66 ["ForwardRef"]
+      348 LOADN                            R26 1
+      349 SETTABLEKS                       R26 R25 K67 ["ZIndex"]
+      351 GETUPVAL                         R26 8
+      352 GETTABLEKS                       R26 R26 K68 ["Change"]
+      354 GETTABLEKS                       R26 R26 K69 ["AbsoluteSize"]
+      356 SETTABLE                         R8 R25 R26
+      357 DUPTABLE                         R26 K73 [{"Analyzer", "Curve", "Handles"}]
+      358 GETUPVAL                         R27 8
+      359 GETTABLEKS                       R27 R27 K13 ["createElement"]
+      361 GETUPVAL                         R28 19
+      362 DUPTABLE                         R29 K74 [{"Enabled", "PlotAbsoluteSize"}]
+      363 GETTABLEKS                       R30 R0 K9 ["AnalysisEnabled"]
+      365 SETTABLEKS                       R30 R29 K33 ["Enabled"]
+      367 SETTABLEKS                       R3 R29 K15 ["PlotAbsoluteSize"]
+      369 CALL                             R27 2 1
+      370 SETTABLEKS                       R27 R26 K70 ["Analyzer"]
+      372 SETTABLEKS                       R12 R26 K71 ["Curve"]
+      374 SETTABLEKS                       R13 R26 K72 ["Handles"]
+      376 CALL                             R23 3 1
+      377 SETTABLEKS                       R23 R22 K62 ["PlotCanvas"]
+      379 CALL                             R19 3 1
+      380 SETTABLEKS                       R19 R18 K41 ["Canvas"]
+      382 CALL                             R15 3 1
+      383 RETURN                           R15 1
 
 MAIN:
         0 PREPVARARGS                      0

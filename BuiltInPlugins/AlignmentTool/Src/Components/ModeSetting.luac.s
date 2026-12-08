@@ -74,33 +74,35 @@ PROTO_3:
        49 CALL                             R11 2 1
        50 SETTABLEKS                       R11 R10 K18 ["AnchorPoint"]
        52 SETTABLEKS                       R1 R10 K14 ["Image"]
-       54 GETIMPORT                        R11 K26 [UDim2.fromScale]
+       54 GETIMPORT                        R11 K25 [UDim2.new]
        56 LOADK                            R12 K24 [0.5]
-       57 LOADK                            R13 K24 [0.5]
-       58 CALL                             R11 2 1
-       59 SETTABLEKS                       R11 R10 K19 ["Position"]
-       61 GETIMPORT                        R11 K12 [UDim2.fromOffset]
-       63 LOADN                            R12 24
-       64 LOADN                            R13 24
-       65 CALL                             R11 2 1
-       66 SETTABLEKS                       R11 R10 K3 ["Size"]
-       68 SETTABLEKS                       R10 R9 K5 ["Style"]
-       70 CALL                             R7 2 1
-       71 SETTABLEKS                       R7 R6 K14 ["Image"]
-       73 GETUPVAL                         R7 1
-       74 GETTABLEKS                       R7 R7 K1 ["createElement"]
-       76 GETUPVAL                         R8 6
-       77 DUPTABLE                         R9 K28 [{"Text"}]
-       78 GETUPVAL                         R10 7
-       79 LOADK                            R12 K29 ["ModeSection"]
-       80 MOVE                             R13 R0
-       81 NAMECALL                         R10 R10 K30 ["getText"]
-       83 CALL                             R10 3 1
-       84 SETTABLEKS                       R10 R9 K27 ["Text"]
-       86 CALL                             R7 2 1
-       87 SETTABLEKS                       R7 R6 K15 ["Tooltip"]
-       89 CALL                             R3 3 -1
-       90 RETURN                           R3 -1
+       57 LOADN                            R13 0
+       58 LOADK                            R14 K24 [0.5]
+       59 LOADN                            R15 0
+       60 CALL                             R11 4 1
+       61 SETTABLEKS                       R11 R10 K19 ["Position"]
+       63 GETIMPORT                        R11 K12 [UDim2.fromOffset]
+       65 LOADN                            R12 24
+       66 LOADN                            R13 24
+       67 CALL                             R11 2 1
+       68 SETTABLEKS                       R11 R10 K3 ["Size"]
+       70 SETTABLEKS                       R10 R9 K5 ["Style"]
+       72 CALL                             R7 2 1
+       73 SETTABLEKS                       R7 R6 K14 ["Image"]
+       75 GETUPVAL                         R7 1
+       76 GETTABLEKS                       R7 R7 K1 ["createElement"]
+       78 GETUPVAL                         R8 6
+       79 DUPTABLE                         R9 K27 [{"Text"}]
+       80 GETUPVAL                         R10 7
+       81 LOADK                            R12 K28 ["ModeSection"]
+       82 MOVE                             R13 R0
+       83 NAMECALL                         R10 R10 K29 ["getText"]
+       85 CALL                             R10 3 1
+       86 SETTABLEKS                       R10 R9 K26 ["Text"]
+       88 CALL                             R7 2 1
+       89 SETTABLEKS                       R7 R6 K15 ["Tooltip"]
+       91 CALL                             R3 3 -1
+       92 RETURN                           R3 -1
 
 PROTO_4:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

@@ -11,28 +11,32 @@ PROTO_0:
        12 GETIMPORT                        R1 K5 [assert]
        14 CALL                             R1 2 0
        15 GETUPVAL                         R1 0
-       16 GETTABLEKS                       R1 R1 K6 ["createElement"]
+       16 GETTABLEKS                       R1 R1 K6 ["provideMockContext"]
        18 GETUPVAL                         R2 1
-       19 DUPTABLE                         R3 K8 [{"providers"}]
-       20 NEWTABLE                         R4 0 2
-       22 GETUPVAL                         R5 0
-       23 GETTABLEKS                       R5 R5 K6 ["createElement"]
-       25 GETUPVAL                         R6 2
-       26 DUPTABLE                         R7 K12 [{["colorMode"] = "Dark", ["device"]}]
-       27 GETUPVAL                         R8 3
-       28 GETTABLEKS                       R8 R8 K13 ["Desktop"]
-       30 SETTABLEKS                       R8 R7 K11 ["device"]
-       32 CALL                             R5 2 1
-       33 GETUPVAL                         R6 0
-       34 GETTABLEKS                       R6 R6 K6 ["createElement"]
-       36 GETUPVAL                         R7 4
-       37 GETTABLEKS                       R7 R7 K14 ["MockProvider"]
-       39 CALL                             R6 1 -1
-       40 SETLIST                          R4 R5 -1 [1]
-       42 SETTABLEKS                       R4 R3 K7 ["providers"]
-       44 MOVE                             R4 R0
-       45 CALL                             R1 3 -1
-       46 RETURN                           R1 -1
+       19 DUPTABLE                         R3 K8 [{"ContextStack"}]
+       20 GETUPVAL                         R4 2
+       21 GETTABLEKS                       R4 R4 K9 ["createElement"]
+       23 GETUPVAL                         R5 3
+       24 GETTABLEKS                       R5 R5 K7 ["ContextStack"]
+       26 DUPTABLE                         R6 K11 [{"providers"}]
+       27 NEWTABLE                         R7 0 2
+       29 GETUPVAL                         R8 2
+       30 GETTABLEKS                       R8 R8 K9 ["createElement"]
+       32 GETUPVAL                         R9 4
+       33 DUPTABLE                         R10 K16 [{["theme"] = "Dark", ["device"] = "Desktop"}]
+       34 CALL                             R8 2 1
+       35 GETUPVAL                         R9 2
+       36 GETTABLEKS                       R9 R9 K9 ["createElement"]
+       38 GETUPVAL                         R10 5
+       39 GETTABLEKS                       R10 R10 K17 ["MockProvider"]
+       41 CALL                             R9 1 -1
+       42 SETLIST                          R7 R8 -1 [1]
+       44 SETTABLEKS                       R7 R6 K10 ["providers"]
+       46 MOVE                             R7 R0
+       47 CALL                             R4 3 1
+       48 SETTABLEKS                       R4 R3 K7 ["ContextStack"]
+       50 CALL                             R1 2 -1
+       51 RETURN                           R1 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -50,22 +54,37 @@ MAIN:
        20 CALL                             R2 1 1
        21 GETIMPORT                        R3 K5 [require]
        23 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K9 ["Foundation"]
+       25 GETTABLEKS                       R4 R4 K9 ["Framework"]
        27 CALL                             R3 1 1
-       28 GETIMPORT                        R4 K5 [require]
-       30 GETTABLEKS                       R5 R0 K6 ["Packages"]
-       32 GETTABLEKS                       R5 R5 K10 ["StudioFoundation"]
-       34 CALL                             R4 1 1
-       35 GETTABLEKS                       R5 R2 K11 ["ContextStack"]
-       37 GETTABLEKS                       R6 R3 K12 ["FoundationProvider"]
-       39 GETTABLEKS                       R7 R3 K13 ["Enums"]
-       41 GETTABLEKS                       R7 R7 K14 ["Device"]
-       43 GETTABLEKS                       R8 R4 K15 ["Contexts"]
-       45 GETTABLEKS                       R8 R8 K16 ["Localization"]
-       47 DUPCLOSURE                       R9 K17 [PROTO_0]
-       48 CAPTURE                          VAL R1
-       49 CAPTURE                          VAL R5
-       50 CAPTURE                          VAL R6
-       51 CAPTURE                          VAL R7
-       52 CAPTURE                          VAL R8
-       53 RETURN                           R9 1
+       28 GETTABLEKS                       R4 R3 K10 ["TestHelpers"]
+       30 GETTABLEKS                       R5 R3 K11 ["ContextServices"]
+       32 GETIMPORT                        R6 K5 [require]
+       34 GETTABLEKS                       R7 R0 K6 ["Packages"]
+       36 GETTABLEKS                       R7 R7 K12 ["Foundation"]
+       38 CALL                             R6 1 1
+       39 GETTABLEKS                       R7 R6 K13 ["FoundationProvider"]
+       41 GETIMPORT                        R8 K5 [require]
+       43 GETTABLEKS                       R9 R0 K6 ["Packages"]
+       45 GETTABLEKS                       R9 R9 K14 ["StudioFoundation"]
+       47 CALL                             R8 1 1
+       48 GETTABLEKS                       R9 R8 K15 ["Contexts"]
+       50 GETTABLEKS                       R9 R9 K16 ["Localization"]
+       52 NEWTABLE                         R10 0 2
+       54 GETTABLEKS                       R11 R5 K17 ["Analytics"]
+       56 GETTABLEKS                       R11 R11 K18 ["mock"]
+       58 CALL                             R11 0 1
+       59 GETTABLEKS                       R12 R5 K19 ["Design"]
+       61 GETTABLEKS                       R12 R12 K18 ["mock"]
+       63 GETIMPORT                        R13 K22 [Instance.new]
+       65 LOADK                            R14 K23 ["StyleSheet"]
+       66 CALL                             R13 1 -1
+       67 CALL                             R12 -1 -1
+       68 SETLIST                          R10 R11 -1 [1]
+       70 DUPCLOSURE                       R11 K24 [PROTO_0]
+       71 CAPTURE                          VAL R4
+       72 CAPTURE                          VAL R10
+       73 CAPTURE                          VAL R1
+       74 CAPTURE                          VAL R2
+       75 CAPTURE                          VAL R7
+       76 CAPTURE                          VAL R9
+       77 RETURN                           R11 1

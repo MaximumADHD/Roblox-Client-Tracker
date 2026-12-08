@@ -36,55 +36,59 @@ PROTO_0:
        59 GETTABLEKS                       R13 R13 K10 ["createElement"]
        61 LOADK                            R14 K28 ["Frame"]
        62 DUPTABLE                         R15 K31 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 0, ["Size"]}]
-       63 GETIMPORT                        R16 K34 [UDim2.fromOffset]
-       65 MOVE                             R17 R3
+       63 GETIMPORT                        R16 K33 [UDim2.new]
+       65 LOADN                            R17 0
        66 MOVE                             R18 R3
-       67 CALL                             R16 2 1
-       68 SETTABLEKS                       R16 R15 K30 ["Size"]
-       70 DUPTABLE                         R16 K37 [{"Padding", "Icon"}]
-       71 GETUPVAL                         R17 0
-       72 GETTABLEKS                       R17 R17 K10 ["createElement"]
-       74 LOADK                            R18 K38 ["UIPadding"]
-       75 DUPTABLE                         R19 K40 [{"PaddingTop"}]
-       76 GETIMPORT                        R20 K22 [UDim.new]
-       78 LOADN                            R21 0
-       79 MOVE                             R22 R4
-       80 CALL                             R20 2 1
-       81 SETTABLEKS                       R20 R19 K39 ["PaddingTop"]
-       83 CALL                             R17 2 1
-       84 SETTABLEKS                       R17 R16 K35 ["Padding"]
-       86 GETUPVAL                         R17 0
-       87 GETTABLEKS                       R17 R17 K10 ["createElement"]
-       89 LOADK                            R18 K41 ["ImageLabel"]
-       90 DUPTABLE                         R19 K43 [{["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["LayoutOrder"] = 0, ["Size"]}]
-       91 SETTABLEKS                       R2 R19 K2 ["Image"]
-       93 SETTABLEKS                       R7 R19 K42 ["ImageColor3"]
-       95 GETIMPORT                        R20 K34 [UDim2.fromOffset]
-       97 MOVE                             R21 R3
-       98 MOVE                             R22 R3
-       99 CALL                             R20 2 1
-      100 SETTABLEKS                       R20 R19 K30 ["Size"]
-      102 CALL                             R17 2 1
-      103 SETTABLEKS                       R17 R16 K36 ["Icon"]
-      105 CALL                             R13 3 1
-      106 SETTABLEKS                       R13 R12 K25 ["IconContainer"]
-      108 GETUPVAL                         R13 0
-      109 GETTABLEKS                       R13 R13 K10 ["createElement"]
-      111 GETUPVAL                         R14 2
-      112 DUPTABLE                         R15 K46 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 1, ["Font"], ["Text"], ["TextColor3"], ["TextSize"], ["width"]}]
-      113 GETTABLEKS                       R16 R1 K44 ["Font"]
-      115 SETTABLEKS                       R16 R15 K44 ["Font"]
-      117 SETTABLEKS                       R6 R15 K6 ["Text"]
-      119 SETTABLEKS                       R7 R15 K7 ["TextColor3"]
-      121 SETTABLEKS                       R8 R15 K9 ["TextSize"]
-      123 GETUPVAL                         R16 2
-      124 GETTABLEKS                       R16 R16 K47 ["Width"]
-      126 GETTABLEKS                       R16 R16 K48 ["FitToText"]
-      128 SETTABLEKS                       R16 R15 K45 ["width"]
-      130 CALL                             R13 2 1
-      131 SETTABLEKS                       R13 R12 K26 ["CountText"]
-      133 CALL                             R9 3 -1
-      134 RETURN                           R9 -1
+       67 LOADN                            R19 0
+       68 MOVE                             R20 R3
+       69 CALL                             R16 4 1
+       70 SETTABLEKS                       R16 R15 K30 ["Size"]
+       72 DUPTABLE                         R16 K36 [{"Padding", "Icon"}]
+       73 GETUPVAL                         R17 0
+       74 GETTABLEKS                       R17 R17 K10 ["createElement"]
+       76 LOADK                            R18 K37 ["UIPadding"]
+       77 DUPTABLE                         R19 K39 [{"PaddingTop"}]
+       78 GETIMPORT                        R20 K22 [UDim.new]
+       80 LOADN                            R21 0
+       81 MOVE                             R22 R4
+       82 CALL                             R20 2 1
+       83 SETTABLEKS                       R20 R19 K38 ["PaddingTop"]
+       85 CALL                             R17 2 1
+       86 SETTABLEKS                       R17 R16 K34 ["Padding"]
+       88 GETUPVAL                         R17 0
+       89 GETTABLEKS                       R17 R17 K10 ["createElement"]
+       91 LOADK                            R18 K40 ["ImageLabel"]
+       92 DUPTABLE                         R19 K42 [{["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["LayoutOrder"] = 0, ["Size"]}]
+       93 SETTABLEKS                       R2 R19 K2 ["Image"]
+       95 SETTABLEKS                       R7 R19 K41 ["ImageColor3"]
+       97 GETIMPORT                        R20 K33 [UDim2.new]
+       99 LOADN                            R21 0
+      100 MOVE                             R22 R3
+      101 LOADN                            R23 0
+      102 MOVE                             R24 R3
+      103 CALL                             R20 4 1
+      104 SETTABLEKS                       R20 R19 K30 ["Size"]
+      106 CALL                             R17 2 1
+      107 SETTABLEKS                       R17 R16 K35 ["Icon"]
+      109 CALL                             R13 3 1
+      110 SETTABLEKS                       R13 R12 K25 ["IconContainer"]
+      112 GETUPVAL                         R13 0
+      113 GETTABLEKS                       R13 R13 K10 ["createElement"]
+      115 GETUPVAL                         R14 2
+      116 DUPTABLE                         R15 K45 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 1, ["Font"], ["Text"], ["TextColor3"], ["TextSize"], ["width"]}]
+      117 GETTABLEKS                       R16 R1 K43 ["Font"]
+      119 SETTABLEKS                       R16 R15 K43 ["Font"]
+      121 SETTABLEKS                       R6 R15 K6 ["Text"]
+      123 SETTABLEKS                       R7 R15 K7 ["TextColor3"]
+      125 SETTABLEKS                       R8 R15 K9 ["TextSize"]
+      127 GETUPVAL                         R16 2
+      128 GETTABLEKS                       R16 R16 K46 ["Width"]
+      130 GETTABLEKS                       R16 R16 K47 ["FitToText"]
+      132 SETTABLEKS                       R16 R15 K44 ["width"]
+      134 CALL                             R13 2 1
+      135 SETTABLEKS                       R13 R12 K26 ["CountText"]
+      137 CALL                             R9 3 -1
+      138 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0

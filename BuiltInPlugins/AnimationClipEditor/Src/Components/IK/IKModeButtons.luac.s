@@ -35,95 +35,101 @@ PROTO_0:
        53 LOADK                            R17 K38 [0.5]
        54 CALL                             R15 2 1
        55 SETTABLEKS                       R15 R14 K25 ["AnchorPoint"]
-       57 GETIMPORT                        R15 K40 [UDim2.fromScale]
+       57 GETIMPORT                        R15 K17 [UDim2.new]
        59 LOADN                            R16 0
-       60 LOADK                            R17 K38 [0.5]
-       61 CALL                             R15 2 1
-       62 SETTABLEKS                       R15 R14 K26 ["Position"]
-       64 GETIMPORT                        R15 K42 [UDim2.fromOffset]
-       66 LOADN                            R16 64
-       67 GETUPVAL                         R17 1
-       68 GETTABLEKS                       R17 R17 K43 ["TRACK_HEIGHT"]
-       70 CALL                             R15 2 1
-       71 SETTABLEKS                       R15 R14 K9 ["Size"]
-       73 GETTABLEKS                       R15 R3 K18 ["ikTheme"]
-       75 GETTABLEKS                       R15 R15 K44 ["textSize"]
-       77 SETTABLEKS                       R15 R14 K28 ["TextSize"]
-       79 GETTABLEKS                       R15 R3 K45 ["font"]
-       81 SETTABLEKS                       R15 R14 K29 ["Font"]
-       83 GETTABLEKS                       R15 R3 K18 ["ikTheme"]
-       85 GETTABLEKS                       R15 R15 K46 ["textColor"]
-       87 SETTABLEKS                       R15 R14 K30 ["TextColor3"]
-       89 GETIMPORT                        R15 K49 [Enum.TextXAlignment.Center]
-       91 SETTABLEKS                       R15 R14 K31 ["TextXAlignment"]
-       93 GETIMPORT                        R15 K50 [Enum.TextYAlignment.Center]
-       95 SETTABLEKS                       R15 R14 K32 ["TextYAlignment"]
-       97 LOADK                            R17 K51 ["IKMenu"]
-       98 LOADK                            R18 K3 ["IKMode"]
-       99 NAMECALL                         R15 R1 K52 ["getText"]
-      101 CALL                             R15 3 1
-      102 SETTABLEKS                       R15 R14 K33 ["Text"]
-      104 CALL                             R12 2 1
-      105 SETTABLEKS                       R12 R11 K21 ["IKModeLabel"]
-      107 GETUPVAL                         R12 0
-      108 GETTABLEKS                       R12 R12 K7 ["createElement"]
-      110 LOADK                            R13 K8 ["Frame"]
-      111 DUPTABLE                         R14 K53 [{["BackgroundTransparency"] = 1, ["AnchorPoint"], ["Position"], ["Size"], ["LayoutOrder"] = 1}]
-      112 GETIMPORT                        R15 K37 [Vector2.new]
-      114 LOADN                            R16 1
-      115 LOADK                            R17 K38 [0.5]
-      116 CALL                             R15 2 1
-      117 SETTABLEKS                       R15 R14 K25 ["AnchorPoint"]
-      119 GETIMPORT                        R15 K40 [UDim2.fromScale]
-      121 LOADN                            R16 1
-      122 LOADK                            R17 K38 [0.5]
-      123 CALL                             R15 2 1
-      124 SETTABLEKS                       R15 R14 K26 ["Position"]
-      126 GETIMPORT                        R15 K17 [UDim2.new]
-      128 LOADN                            R16 0
-      129 LOADN                            R17 186
-      130 LOADK                            R18 K38 [0.5]
-      131 LOADN                            R19 0
-      132 CALL                             R15 4 1
-      133 SETTABLEKS                       R15 R14 K9 ["Size"]
-      135 DUPTABLE                         R15 K55 [{"RadioButtons"}]
-      136 GETUPVAL                         R16 0
-      137 GETTABLEKS                       R16 R16 K7 ["createElement"]
-      139 GETUPVAL                         R17 2
-      140 DUPTABLE                         R18 K60 [{["Buttons"], ["SelectedKey"], ["FillDirection"], ["LayoutOrder"] = 1, ["OnClick"]}]
-      141 NEWTABLE                         R19 0 2
-      143 DUPTABLE                         R20 K62 [{"Key", "Text"}]
-      144 GETUPVAL                         R21 1
-      145 GETTABLEKS                       R21 R21 K63 ["IK_MODE"]
-      147 GETTABLEKS                       R21 R21 K64 ["BodyPart"]
-      149 SETTABLEKS                       R21 R20 K61 ["Key"]
-      151 LOADK                            R23 K51 ["IKMenu"]
-      152 LOADK                            R24 K64 ["BodyPart"]
-      153 NAMECALL                         R21 R1 K52 ["getText"]
-      155 CALL                             R21 3 1
-      156 SETTABLEKS                       R21 R20 K33 ["Text"]
-      158 DUPTABLE                         R21 K62 [{"Key", "Text"}]
-      159 GETUPVAL                         R22 1
-      160 GETTABLEKS                       R22 R22 K63 ["IK_MODE"]
-      162 GETTABLEKS                       R22 R22 K65 ["FullBody"]
-      164 SETTABLEKS                       R22 R21 K61 ["Key"]
-      166 LOADK                            R24 K51 ["IKMenu"]
-      167 LOADK                            R25 K65 ["FullBody"]
-      168 NAMECALL                         R22 R1 K52 ["getText"]
-      170 CALL                             R22 3 1
-      171 SETTABLEKS                       R22 R21 K33 ["Text"]
-      173 SETLIST                          R19 R20 2 [1]
-      175 SETTABLEKS                       R19 R18 K56 ["Buttons"]
-      177 SETTABLEKS                       R4 R18 K57 ["SelectedKey"]
-      179 GETIMPORT                        R19 K67 [Enum.FillDirection.Horizontal]
-      181 SETTABLEKS                       R19 R18 K58 ["FillDirection"]
-      183 SETTABLEKS                       R7 R18 K59 ["OnClick"]
-      185 CALL                             R16 2 1
-      186 SETTABLEKS                       R16 R15 K54 ["RadioButtons"]
-      188 CALL                             R12 3 1
-      189 SETTABLEKS                       R12 R11 K22 ["RadioButtonsFrame"]
-      191 CALL                             R8 3 -1
-      192 RETURN                           R8 -1
+       60 LOADN                            R17 0
+       61 LOADK                            R18 K38 [0.5]
+       62 LOADN                            R19 0
+       63 CALL                             R15 4 1
+       64 SETTABLEKS                       R15 R14 K26 ["Position"]
+       66 GETIMPORT                        R15 K17 [UDim2.new]
+       68 LOADN                            R16 0
+       69 LOADN                            R17 64
+       70 LOADN                            R18 0
+       71 GETUPVAL                         R19 1
+       72 GETTABLEKS                       R19 R19 K39 ["TRACK_HEIGHT"]
+       74 CALL                             R15 4 1
+       75 SETTABLEKS                       R15 R14 K9 ["Size"]
+       77 GETTABLEKS                       R15 R3 K18 ["ikTheme"]
+       79 GETTABLEKS                       R15 R15 K40 ["textSize"]
+       81 SETTABLEKS                       R15 R14 K28 ["TextSize"]
+       83 GETTABLEKS                       R15 R3 K41 ["font"]
+       85 SETTABLEKS                       R15 R14 K29 ["Font"]
+       87 GETTABLEKS                       R15 R3 K18 ["ikTheme"]
+       89 GETTABLEKS                       R15 R15 K42 ["textColor"]
+       91 SETTABLEKS                       R15 R14 K30 ["TextColor3"]
+       93 GETIMPORT                        R15 K45 [Enum.TextXAlignment.Center]
+       95 SETTABLEKS                       R15 R14 K31 ["TextXAlignment"]
+       97 GETIMPORT                        R15 K46 [Enum.TextYAlignment.Center]
+       99 SETTABLEKS                       R15 R14 K32 ["TextYAlignment"]
+      101 LOADK                            R17 K47 ["IKMenu"]
+      102 LOADK                            R18 K3 ["IKMode"]
+      103 NAMECALL                         R15 R1 K48 ["getText"]
+      105 CALL                             R15 3 1
+      106 SETTABLEKS                       R15 R14 K33 ["Text"]
+      108 CALL                             R12 2 1
+      109 SETTABLEKS                       R12 R11 K21 ["IKModeLabel"]
+      111 GETUPVAL                         R12 0
+      112 GETTABLEKS                       R12 R12 K7 ["createElement"]
+      114 LOADK                            R13 K8 ["Frame"]
+      115 DUPTABLE                         R14 K49 [{["BackgroundTransparency"] = 1, ["AnchorPoint"], ["Position"], ["Size"], ["LayoutOrder"] = 1}]
+      116 GETIMPORT                        R15 K37 [Vector2.new]
+      118 LOADN                            R16 1
+      119 LOADK                            R17 K38 [0.5]
+      120 CALL                             R15 2 1
+      121 SETTABLEKS                       R15 R14 K25 ["AnchorPoint"]
+      123 GETIMPORT                        R15 K17 [UDim2.new]
+      125 LOADN                            R16 1
+      126 LOADN                            R17 0
+      127 LOADK                            R18 K38 [0.5]
+      128 LOADN                            R19 0
+      129 CALL                             R15 4 1
+      130 SETTABLEKS                       R15 R14 K26 ["Position"]
+      132 GETIMPORT                        R15 K17 [UDim2.new]
+      134 LOADN                            R16 0
+      135 LOADN                            R17 186
+      136 LOADK                            R18 K38 [0.5]
+      137 LOADN                            R19 0
+      138 CALL                             R15 4 1
+      139 SETTABLEKS                       R15 R14 K9 ["Size"]
+      141 DUPTABLE                         R15 K51 [{"RadioButtons"}]
+      142 GETUPVAL                         R16 0
+      143 GETTABLEKS                       R16 R16 K7 ["createElement"]
+      145 GETUPVAL                         R17 2
+      146 DUPTABLE                         R18 K56 [{["Buttons"], ["SelectedKey"], ["FillDirection"], ["LayoutOrder"] = 1, ["OnClick"]}]
+      147 NEWTABLE                         R19 0 2
+      149 DUPTABLE                         R20 K58 [{"Key", "Text"}]
+      150 GETUPVAL                         R21 1
+      151 GETTABLEKS                       R21 R21 K59 ["IK_MODE"]
+      153 GETTABLEKS                       R21 R21 K60 ["BodyPart"]
+      155 SETTABLEKS                       R21 R20 K57 ["Key"]
+      157 LOADK                            R23 K47 ["IKMenu"]
+      158 LOADK                            R24 K60 ["BodyPart"]
+      159 NAMECALL                         R21 R1 K48 ["getText"]
+      161 CALL                             R21 3 1
+      162 SETTABLEKS                       R21 R20 K33 ["Text"]
+      164 DUPTABLE                         R21 K58 [{"Key", "Text"}]
+      165 GETUPVAL                         R22 1
+      166 GETTABLEKS                       R22 R22 K59 ["IK_MODE"]
+      168 GETTABLEKS                       R22 R22 K61 ["FullBody"]
+      170 SETTABLEKS                       R22 R21 K57 ["Key"]
+      172 LOADK                            R24 K47 ["IKMenu"]
+      173 LOADK                            R25 K61 ["FullBody"]
+      174 NAMECALL                         R22 R1 K48 ["getText"]
+      176 CALL                             R22 3 1
+      177 SETTABLEKS                       R22 R21 K33 ["Text"]
+      179 SETLIST                          R19 R20 2 [1]
+      181 SETTABLEKS                       R19 R18 K52 ["Buttons"]
+      183 SETTABLEKS                       R4 R18 K53 ["SelectedKey"]
+      185 GETIMPORT                        R19 K63 [Enum.FillDirection.Horizontal]
+      187 SETTABLEKS                       R19 R18 K54 ["FillDirection"]
+      189 SETTABLEKS                       R7 R18 K55 ["OnClick"]
+      191 CALL                             R16 2 1
+      192 SETTABLEKS                       R16 R15 K50 ["RadioButtons"]
+      194 CALL                             R12 3 1
+      195 SETTABLEKS                       R12 R11 K22 ["RadioButtonsFrame"]
+      197 CALL                             R8 3 -1
+      198 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

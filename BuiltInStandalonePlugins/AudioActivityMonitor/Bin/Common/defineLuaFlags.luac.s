@@ -30,36 +30,31 @@ MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [game]
         3 LOADK                            R2 K2 ["EnableAudioActivityMonitor"]
-        4 LOADN                            R3 2
-        5 NAMECALL                         R0 R0 K3 ["SetFlagVersion"]
+        4 LOADB                            R3 0
+        5 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
         7 CALL                             R0 3 0
         8 GETIMPORT                        R0 K1 [game]
-       10 LOADK                            R2 K2 ["EnableAudioActivityMonitor"]
+       10 LOADK                            R2 K4 ["EnableAudioActivityMonitorCpp"]
        11 LOADB                            R3 0
-       12 NAMECALL                         R0 R0 K4 ["DefineFastFlag"]
+       12 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
        14 CALL                             R0 3 0
        15 GETIMPORT                        R0 K1 [game]
-       17 LOADK                            R2 K5 ["EnableAudioActivityMonitorCpp"]
+       17 LOADK                            R2 K5 ["DebugLoadAudioActivityMonitorInAssetDM"]
        18 LOADB                            R3 0
-       19 NAMECALL                         R0 R0 K4 ["DefineFastFlag"]
+       19 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
        21 CALL                             R0 3 0
        22 GETIMPORT                        R0 K1 [game]
-       24 LOADK                            R2 K6 ["DebugLoadAudioActivityMonitorInAssetDM"]
-       25 LOADB                            R3 0
-       26 NAMECALL                         R0 R0 K4 ["DefineFastFlag"]
+       24 LOADK                            R2 K6 ["AudioActivityMonitorTelemetryThrottleHundredthsPercent"]
+       25 LOADN                            R3 0
+       26 NAMECALL                         R0 R0 K7 ["DefineFastInt"]
        28 CALL                             R0 3 0
-       29 GETIMPORT                        R0 K1 [game]
-       31 LOADK                            R2 K7 ["AudioActivityMonitorTelemetryThrottleHundredthsPercent"]
-       32 LOADN                            R3 0
-       33 NAMECALL                         R0 R0 K8 ["DefineFastInt"]
-       35 CALL                             R0 3 0
-       36 DUPTABLE                         R0 K13 [{"getFFlagEnableAudioActivityMonitor", "getFFlagEnableAudioActivityMonitorCpp", "getFFlagDebugLoadAudioActivityMonitorInAssetDM", "getFIntAudioActivityMonitorTelemetryThrottleHundredthsPercent"}]
-       37 DUPCLOSURE                       R1 K14 [PROTO_0]
-       38 SETTABLEKS                       R1 R0 K9 ["getFFlagEnableAudioActivityMonitor"]
-       40 DUPCLOSURE                       R1 K15 [PROTO_1]
-       41 SETTABLEKS                       R1 R0 K10 ["getFFlagEnableAudioActivityMonitorCpp"]
-       43 DUPCLOSURE                       R1 K16 [PROTO_2]
-       44 SETTABLEKS                       R1 R0 K11 ["getFFlagDebugLoadAudioActivityMonitorInAssetDM"]
-       46 DUPCLOSURE                       R1 K17 [PROTO_3]
-       47 SETTABLEKS                       R1 R0 K12 ["getFIntAudioActivityMonitorTelemetryThrottleHundredthsPercent"]
-       49 RETURN                           R0 1
+       29 DUPTABLE                         R0 K12 [{"getFFlagEnableAudioActivityMonitor", "getFFlagEnableAudioActivityMonitorCpp", "getFFlagDebugLoadAudioActivityMonitorInAssetDM", "getFIntAudioActivityMonitorTelemetryThrottleHundredthsPercent"}]
+       30 DUPCLOSURE                       R1 K13 [PROTO_0]
+       31 SETTABLEKS                       R1 R0 K8 ["getFFlagEnableAudioActivityMonitor"]
+       33 DUPCLOSURE                       R1 K14 [PROTO_1]
+       34 SETTABLEKS                       R1 R0 K9 ["getFFlagEnableAudioActivityMonitorCpp"]
+       36 DUPCLOSURE                       R1 K15 [PROTO_2]
+       37 SETTABLEKS                       R1 R0 K10 ["getFFlagDebugLoadAudioActivityMonitorInAssetDM"]
+       39 DUPCLOSURE                       R1 K16 [PROTO_3]
+       40 SETTABLEKS                       R1 R0 K11 ["getFIntAudioActivityMonitorTelemetryThrottleHundredthsPercent"]
+       42 RETURN                           R0 1

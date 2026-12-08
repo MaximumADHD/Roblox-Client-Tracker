@@ -130,29 +130,31 @@ PROTO_4:
        41 GETTABLEKS                       R11 R11 K11 ["createElement"]
        43 GETUPVAL                         R12 1
        44 DUPTABLE                         R13 K14 [{"Size", "GetCurrentSelection", "OnDoubleClicked", "OnSelectionChanged", "MakeMenuActions", "ButtonStyle", "Items", "RenderItem", "RenderContents"}]
-       45 GETIMPORT                        R14 K17 [UDim2.fromScale]
+       45 GETIMPORT                        R14 K17 [UDim2.new]
        47 LOADN                            R15 1
-       48 LOADN                            R16 1
-       49 CALL                             R14 2 1
-       50 SETTABLEKS                       R14 R13 K12 ["Size"]
-       52 SETTABLEKS                       R8 R13 K8 ["GetCurrentSelection"]
-       54 SETTABLEKS                       R5 R13 K5 ["OnDoubleClicked"]
-       56 SETTABLEKS                       R6 R13 K6 ["OnSelectionChanged"]
-       58 SETTABLEKS                       R4 R13 K4 ["MakeMenuActions"]
-       60 SETTABLEKS                       R7 R13 K7 ["ButtonStyle"]
-       62 SETTABLEKS                       R2 R13 K2 ["Items"]
-       64 SETTABLEKS                       R3 R13 K3 ["RenderItem"]
-       66 NEWCLOSURE                       R14 P0
-       67 CAPTURE                          UPVAL U0
-       68 CAPTURE                          VAL R1
-       69 CAPTURE                          UPVAL U2
-       70 CAPTURE                          VAL R0
-       71 CAPTURE                          VAL R9
-       72 CAPTURE                          VAL R10
-       73 CAPTURE                          UPVAL U3
-       74 SETTABLEKS                       R14 R13 K13 ["RenderContents"]
-       76 CALL                             R11 2 -1
-       77 RETURN                           R11 -1
+       48 LOADN                            R16 0
+       49 LOADN                            R17 1
+       50 LOADN                            R18 0
+       51 CALL                             R14 4 1
+       52 SETTABLEKS                       R14 R13 K12 ["Size"]
+       54 SETTABLEKS                       R8 R13 K8 ["GetCurrentSelection"]
+       56 SETTABLEKS                       R5 R13 K5 ["OnDoubleClicked"]
+       58 SETTABLEKS                       R6 R13 K6 ["OnSelectionChanged"]
+       60 SETTABLEKS                       R4 R13 K4 ["MakeMenuActions"]
+       62 SETTABLEKS                       R7 R13 K7 ["ButtonStyle"]
+       64 SETTABLEKS                       R2 R13 K2 ["Items"]
+       66 SETTABLEKS                       R3 R13 K3 ["RenderItem"]
+       68 NEWCLOSURE                       R14 P0
+       69 CAPTURE                          UPVAL U0
+       70 CAPTURE                          VAL R1
+       71 CAPTURE                          UPVAL U2
+       72 CAPTURE                          VAL R0
+       73 CAPTURE                          VAL R9
+       74 CAPTURE                          VAL R10
+       75 CAPTURE                          UPVAL U3
+       76 SETTABLEKS                       R14 R13 K13 ["RenderContents"]
+       78 CALL                             R11 2 -1
+       79 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

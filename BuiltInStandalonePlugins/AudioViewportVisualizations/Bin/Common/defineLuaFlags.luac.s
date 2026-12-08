@@ -21,20 +21,6 @@ PROTO_2:
 
 PROTO_3:
         0 GETIMPORT                        R0 K1 [game]
-        2 LOADK                            R2 K2 ["AudioViewportVisualizationsMeterUnknownSources"]
-        3 NAMECALL                         R0 R0 K3 ["GetFastFlag"]
-        5 CALL                             R0 2 -1
-        6 RETURN                           R0 -1
-
-PROTO_4:
-        0 GETIMPORT                        R0 K1 [game]
-        2 LOADK                            R2 K2 ["AudioViewportVisualizationsFixScrolling"]
-        3 NAMECALL                         R0 R0 K3 ["GetFastFlag"]
-        5 CALL                             R0 2 -1
-        6 RETURN                           R0 -1
-
-PROTO_5:
-        0 GETIMPORT                        R0 K1 [game]
         2 LOADK                            R2 K2 ["AudioViewportVisualizationsUsageThrottleHundredthsPercent"]
         3 NAMECALL                         R0 R0 K3 ["GetFastInt"]
         5 CALL                             R0 2 -1
@@ -58,31 +44,17 @@ MAIN:
        19 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
        21 CALL                             R0 3 0
        22 GETIMPORT                        R0 K1 [game]
-       24 LOADK                            R2 K6 ["AudioViewportVisualizationsMeterUnknownSources"]
-       25 LOADB                            R3 0
-       26 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
+       24 LOADK                            R2 K6 ["AudioViewportVisualizationsUsageThrottleHundredthsPercent"]
+       25 LOADN                            R3 10000
+       26 NAMECALL                         R0 R0 K7 ["DefineFastInt"]
        28 CALL                             R0 3 0
-       29 GETIMPORT                        R0 K1 [game]
-       31 LOADK                            R2 K7 ["AudioViewportVisualizationsFixScrolling"]
-       32 LOADB                            R3 0
-       33 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
-       35 CALL                             R0 3 0
-       36 GETIMPORT                        R0 K1 [game]
-       38 LOADK                            R2 K8 ["AudioViewportVisualizationsUsageThrottleHundredthsPercent"]
-       39 LOADN                            R3 10000
-       40 NAMECALL                         R0 R0 K9 ["DefineFastInt"]
-       42 CALL                             R0 3 0
-       43 DUPTABLE                         R0 K16 [{"getFFlagEnableAudioViewportVisualizations", "getFFlagRenderGroundRings", "getFFlagEnableAudioViewportVisualizationsTelemetry", "getFFlagAudioViewportVisualizationsMeterUnknownSources", "getFFlagAudioViewportVisualizationsFixScrolling", "getFIntAudioViewportVisualizationsUsageThrottleHundredthsPercent"}]
-       44 DUPCLOSURE                       R1 K17 [PROTO_0]
-       45 SETTABLEKS                       R1 R0 K10 ["getFFlagEnableAudioViewportVisualizations"]
-       47 DUPCLOSURE                       R1 K18 [PROTO_1]
-       48 SETTABLEKS                       R1 R0 K11 ["getFFlagRenderGroundRings"]
-       50 DUPCLOSURE                       R1 K19 [PROTO_2]
-       51 SETTABLEKS                       R1 R0 K12 ["getFFlagEnableAudioViewportVisualizationsTelemetry"]
-       53 DUPCLOSURE                       R1 K20 [PROTO_3]
-       54 SETTABLEKS                       R1 R0 K13 ["getFFlagAudioViewportVisualizationsMeterUnknownSources"]
-       56 DUPCLOSURE                       R1 K21 [PROTO_4]
-       57 SETTABLEKS                       R1 R0 K14 ["getFFlagAudioViewportVisualizationsFixScrolling"]
-       59 DUPCLOSURE                       R1 K22 [PROTO_5]
-       60 SETTABLEKS                       R1 R0 K15 ["getFIntAudioViewportVisualizationsUsageThrottleHundredthsPercent"]
-       62 RETURN                           R0 1
+       29 DUPTABLE                         R0 K12 [{"getFFlagEnableAudioViewportVisualizations", "getFFlagRenderGroundRings", "getFFlagEnableAudioViewportVisualizationsTelemetry", "getFIntAudioViewportVisualizationsUsageThrottleHundredthsPercent"}]
+       30 DUPCLOSURE                       R1 K13 [PROTO_0]
+       31 SETTABLEKS                       R1 R0 K8 ["getFFlagEnableAudioViewportVisualizations"]
+       33 DUPCLOSURE                       R1 K14 [PROTO_1]
+       34 SETTABLEKS                       R1 R0 K9 ["getFFlagRenderGroundRings"]
+       36 DUPCLOSURE                       R1 K15 [PROTO_2]
+       37 SETTABLEKS                       R1 R0 K10 ["getFFlagEnableAudioViewportVisualizationsTelemetry"]
+       39 DUPCLOSURE                       R1 K16 [PROTO_3]
+       40 SETTABLEKS                       R1 R0 K11 ["getFIntAudioViewportVisualizationsUsageThrottleHundredthsPercent"]
+       42 RETURN                           R0 1

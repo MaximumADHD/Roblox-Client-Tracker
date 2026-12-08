@@ -39,92 +39,96 @@ PROTO_1:
        36 GETTABLEKS                       R7 R7 K16 ["createElement"]
        38 LOADK                            R8 K17 ["Frame"]
        39 DUPTABLE                         R9 K20 [{"Size", "BackgroundColor3"}]
-       40 GETIMPORT                        R10 K23 [UDim2.fromScale]
+       40 GETIMPORT                        R10 K22 [UDim2.new]
        42 LOADN                            R11 1
-       43 LOADN                            R12 1
-       44 CALL                             R10 2 1
-       45 SETTABLEKS                       R10 R9 K18 ["Size"]
-       47 GETTABLEKS                       R10 R4 K24 ["backgroundColor"]
-       49 SETTABLEKS                       R10 R9 K19 ["BackgroundColor3"]
-       51 DUPTABLE                         R10 K27 [{"SaveText", "SaveButton"}]
-       52 GETUPVAL                         R11 1
-       53 GETTABLEKS                       R11 R11 K16 ["createElement"]
-       55 LOADK                            R12 K28 ["TextLabel"]
-       56 DUPTABLE                         R13 K32 [{"Text", "TextColor3", "TextSize", "Font", "Position", "AnchorPoint"}]
-       57 LOADK                            R16 K33 ["Description"]
-       58 LOADK                            R17 K5 ["SaveToRoblox"]
-       59 NAMECALL                         R14 R3 K6 ["getText"]
-       61 CALL                             R14 3 1
-       62 SETTABLEKS                       R14 R13 K8 ["Text"]
-       64 GETTABLEKS                       R14 R4 K7 ["saveToRobloxView"]
-       66 GETTABLEKS                       R14 R14 K8 ["Text"]
-       68 GETTABLEKS                       R14 R14 K29 ["TextColor3"]
-       70 SETTABLEKS                       R14 R13 K29 ["TextColor3"]
-       72 GETTABLEKS                       R14 R4 K7 ["saveToRobloxView"]
-       74 GETTABLEKS                       R14 R14 K8 ["Text"]
-       76 GETTABLEKS                       R14 R14 K9 ["TextSize"]
-       78 SETTABLEKS                       R14 R13 K9 ["TextSize"]
-       80 GETTABLEKS                       R14 R4 K7 ["saveToRobloxView"]
-       82 GETTABLEKS                       R14 R14 K8 ["Text"]
-       84 GETTABLEKS                       R14 R14 K10 ["Font"]
-       86 SETTABLEKS                       R14 R13 K10 ["Font"]
-       88 GETIMPORT                        R14 K34 [UDim2.new]
-       90 LOADK                            R15 K35 [0.5]
-       91 LOADN                            R16 0
-       92 LOADN                            R17 0
-       93 GETTABLEKS                       R18 R4 K7 ["saveToRobloxView"]
-       95 GETTABLEKS                       R18 R18 K8 ["Text"]
-       97 GETTABLEKS                       R18 R18 K36 ["YOffset"]
-       99 CALL                             R14 4 1
-      100 SETTABLEKS                       R14 R13 K30 ["Position"]
-      102 GETIMPORT                        R14 K13 [Vector2.new]
-      104 LOADK                            R15 K35 [0.5]
-      105 LOADK                            R16 K35 [0.5]
-      106 CALL                             R14 2 1
-      107 SETTABLEKS                       R14 R13 K31 ["AnchorPoint"]
-      109 CALL                             R11 2 1
-      110 SETTABLEKS                       R11 R10 K25 ["SaveText"]
-      112 GETUPVAL                         R11 1
-      113 GETTABLEKS                       R11 R11 K16 ["createElement"]
-      115 GETUPVAL                         R12 2
-      116 DUPTABLE                         R13 K40 [{["Style"] = "Active", ["Text"], ["Size"], ["Position"], ["AnchorPoint"], ["OnClick"]}]
-      117 SETTABLEKS                       R5 R13 K8 ["Text"]
-      119 GETIMPORT                        R14 K42 [UDim2.fromOffset]
-      121 GETTABLEKS                       R16 R6 K43 ["X"]
-      123 GETTABLEKS                       R17 R4 K7 ["saveToRobloxView"]
-      125 GETTABLEKS                       R17 R17 K44 ["publishButton"]
-      127 GETTABLEKS                       R17 R17 K45 ["paddingX"]
-      129 ADD                              R15 R16 R17
-      130 GETTABLEKS                       R17 R6 K46 ["Y"]
-      132 GETTABLEKS                       R18 R4 K7 ["saveToRobloxView"]
-      134 GETTABLEKS                       R18 R18 K44 ["publishButton"]
-      136 GETTABLEKS                       R18 R18 K47 ["paddingY"]
-      138 ADD                              R16 R17 R18
-      139 CALL                             R14 2 1
-      140 SETTABLEKS                       R14 R13 K18 ["Size"]
-      142 GETIMPORT                        R14 K34 [UDim2.new]
-      144 LOADK                            R15 K35 [0.5]
-      145 LOADN                            R16 0
-      146 LOADN                            R17 0
-      147 GETTABLEKS                       R18 R4 K7 ["saveToRobloxView"]
-      149 GETTABLEKS                       R18 R18 K44 ["publishButton"]
-      151 GETTABLEKS                       R18 R18 K48 ["offset"]
-      153 CALL                             R14 4 1
-      154 SETTABLEKS                       R14 R13 K30 ["Position"]
-      156 GETIMPORT                        R14 K13 [Vector2.new]
-      158 LOADK                            R15 K35 [0.5]
-      159 LOADK                            R16 K35 [0.5]
-      160 CALL                             R14 2 1
-      161 SETTABLEKS                       R14 R13 K31 ["AnchorPoint"]
-      163 NEWCLOSURE                       R14 P0
-      164 CAPTURE                          UPVAL U3
-      165 CAPTURE                          UPVAL U4
-      166 CAPTURE                          VAL R2
-      167 SETTABLEKS                       R14 R13 K39 ["OnClick"]
-      169 CALL                             R11 2 1
-      170 SETTABLEKS                       R11 R10 K26 ["SaveButton"]
-      172 CALL                             R7 3 -1
-      173 RETURN                           R7 -1
+       43 LOADN                            R12 0
+       44 LOADN                            R13 1
+       45 LOADN                            R14 0
+       46 CALL                             R10 4 1
+       47 SETTABLEKS                       R10 R9 K18 ["Size"]
+       49 GETTABLEKS                       R10 R4 K23 ["backgroundColor"]
+       51 SETTABLEKS                       R10 R9 K19 ["BackgroundColor3"]
+       53 DUPTABLE                         R10 K26 [{"SaveText", "SaveButton"}]
+       54 GETUPVAL                         R11 1
+       55 GETTABLEKS                       R11 R11 K16 ["createElement"]
+       57 LOADK                            R12 K27 ["TextLabel"]
+       58 DUPTABLE                         R13 K31 [{"Text", "TextColor3", "TextSize", "Font", "Position", "AnchorPoint"}]
+       59 LOADK                            R16 K32 ["Description"]
+       60 LOADK                            R17 K5 ["SaveToRoblox"]
+       61 NAMECALL                         R14 R3 K6 ["getText"]
+       63 CALL                             R14 3 1
+       64 SETTABLEKS                       R14 R13 K8 ["Text"]
+       66 GETTABLEKS                       R14 R4 K7 ["saveToRobloxView"]
+       68 GETTABLEKS                       R14 R14 K8 ["Text"]
+       70 GETTABLEKS                       R14 R14 K28 ["TextColor3"]
+       72 SETTABLEKS                       R14 R13 K28 ["TextColor3"]
+       74 GETTABLEKS                       R14 R4 K7 ["saveToRobloxView"]
+       76 GETTABLEKS                       R14 R14 K8 ["Text"]
+       78 GETTABLEKS                       R14 R14 K9 ["TextSize"]
+       80 SETTABLEKS                       R14 R13 K9 ["TextSize"]
+       82 GETTABLEKS                       R14 R4 K7 ["saveToRobloxView"]
+       84 GETTABLEKS                       R14 R14 K8 ["Text"]
+       86 GETTABLEKS                       R14 R14 K10 ["Font"]
+       88 SETTABLEKS                       R14 R13 K10 ["Font"]
+       90 GETIMPORT                        R14 K22 [UDim2.new]
+       92 LOADK                            R15 K33 [0.5]
+       93 LOADN                            R16 0
+       94 LOADN                            R17 0
+       95 GETTABLEKS                       R18 R4 K7 ["saveToRobloxView"]
+       97 GETTABLEKS                       R18 R18 K8 ["Text"]
+       99 GETTABLEKS                       R18 R18 K34 ["YOffset"]
+      101 CALL                             R14 4 1
+      102 SETTABLEKS                       R14 R13 K29 ["Position"]
+      104 GETIMPORT                        R14 K13 [Vector2.new]
+      106 LOADK                            R15 K33 [0.5]
+      107 LOADK                            R16 K33 [0.5]
+      108 CALL                             R14 2 1
+      109 SETTABLEKS                       R14 R13 K30 ["AnchorPoint"]
+      111 CALL                             R11 2 1
+      112 SETTABLEKS                       R11 R10 K24 ["SaveText"]
+      114 GETUPVAL                         R11 1
+      115 GETTABLEKS                       R11 R11 K16 ["createElement"]
+      117 GETUPVAL                         R12 2
+      118 DUPTABLE                         R13 K38 [{["Style"] = "Active", ["Text"], ["Size"], ["Position"], ["AnchorPoint"], ["OnClick"]}]
+      119 SETTABLEKS                       R5 R13 K8 ["Text"]
+      121 GETIMPORT                        R14 K22 [UDim2.new]
+      123 LOADN                            R15 0
+      124 GETTABLEKS                       R17 R6 K39 ["X"]
+      126 GETTABLEKS                       R18 R4 K7 ["saveToRobloxView"]
+      128 GETTABLEKS                       R18 R18 K40 ["publishButton"]
+      130 GETTABLEKS                       R18 R18 K41 ["paddingX"]
+      132 ADD                              R16 R17 R18
+      133 LOADN                            R17 0
+      134 GETTABLEKS                       R19 R6 K42 ["Y"]
+      136 GETTABLEKS                       R20 R4 K7 ["saveToRobloxView"]
+      138 GETTABLEKS                       R20 R20 K40 ["publishButton"]
+      140 GETTABLEKS                       R20 R20 K43 ["paddingY"]
+      142 ADD                              R18 R19 R20
+      143 CALL                             R14 4 1
+      144 SETTABLEKS                       R14 R13 K18 ["Size"]
+      146 GETIMPORT                        R14 K22 [UDim2.new]
+      148 LOADK                            R15 K33 [0.5]
+      149 LOADN                            R16 0
+      150 LOADN                            R17 0
+      151 GETTABLEKS                       R18 R4 K7 ["saveToRobloxView"]
+      153 GETTABLEKS                       R18 R18 K40 ["publishButton"]
+      155 GETTABLEKS                       R18 R18 K44 ["offset"]
+      157 CALL                             R14 4 1
+      158 SETTABLEKS                       R14 R13 K29 ["Position"]
+      160 GETIMPORT                        R14 K13 [Vector2.new]
+      162 LOADK                            R15 K33 [0.5]
+      163 LOADK                            R16 K33 [0.5]
+      164 CALL                             R14 2 1
+      165 SETTABLEKS                       R14 R13 K30 ["AnchorPoint"]
+      167 NEWCLOSURE                       R14 P0
+      168 CAPTURE                          UPVAL U3
+      169 CAPTURE                          UPVAL U4
+      170 CAPTURE                          VAL R2
+      171 SETTABLEKS                       R14 R13 K37 ["OnClick"]
+      173 CALL                             R11 2 1
+      174 SETTABLEKS                       R11 R10 K25 ["SaveButton"]
+      176 CALL                             R7 3 -1
+      177 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -216,34 +216,36 @@ MAIN:
        60 SETTABLEKS                       R13 R12 K26 ["AutomaticSize"]
        62 GETIMPORT                        R13 K36 [Enum.FillDirection.Vertical]
        64 SETTABLEKS                       R13 R12 K27 ["Layout"]
-       66 GETIMPORT                        R13 K39 [UDim2.fromScale]
+       66 GETIMPORT                        R13 K39 [UDim2.new]
        68 LOADN                            R14 1
        69 LOADN                            R15 0
-       70 CALL                             R13 2 1
-       71 SETTABLEKS                       R13 R12 K28 ["Size"]
-       73 GETIMPORT                        R13 K42 [Vector2.new]
-       75 LOADN                            R14 0
-       76 LOADN                            R15 0
-       77 CALL                             R13 2 1
-       78 SETTABLEKS                       R13 R12 K29 ["TeaserSize"]
-       80 SETTABLEKS                       R12 R11 K43 ["defaultProps"]
-       82 DUPCLOSURE                       R12 K44 [PROTO_4]
-       83 CAPTURE                          VAL R3
-       84 SETTABLEKS                       R12 R11 K45 ["init"]
-       86 DUPCLOSURE                       R12 K46 [PROTO_5]
-       87 CAPTURE                          VAL R6
-       88 CAPTURE                          VAL R3
-       89 CAPTURE                          VAL R7
-       90 CAPTURE                          VAL R4
-       91 SETTABLEKS                       R12 R11 K47 ["render"]
-       93 MOVE                             R12 R10
-       94 DUPTABLE                         R13 K50 [{"Localization", "Stylizer"}]
-       95 GETTABLEKS                       R14 R8 K48 ["Localization"]
-       97 SETTABLEKS                       R14 R13 K48 ["Localization"]
-       99 GETTABLEKS                       R14 R8 K49 ["Stylizer"]
-      101 SETTABLEKS                       R14 R13 K49 ["Stylizer"]
-      103 CALL                             R12 1 1
-      104 MOVE                             R13 R11
+       70 LOADN                            R16 0
+       71 LOADN                            R17 0
+       72 CALL                             R13 4 1
+       73 SETTABLEKS                       R13 R12 K28 ["Size"]
+       75 GETIMPORT                        R13 K41 [Vector2.new]
+       77 LOADN                            R14 0
+       78 LOADN                            R15 0
+       79 CALL                             R13 2 1
+       80 SETTABLEKS                       R13 R12 K29 ["TeaserSize"]
+       82 SETTABLEKS                       R12 R11 K42 ["defaultProps"]
+       84 DUPCLOSURE                       R12 K43 [PROTO_4]
+       85 CAPTURE                          VAL R3
+       86 SETTABLEKS                       R12 R11 K44 ["init"]
+       88 DUPCLOSURE                       R12 K45 [PROTO_5]
+       89 CAPTURE                          VAL R6
+       90 CAPTURE                          VAL R3
+       91 CAPTURE                          VAL R7
+       92 CAPTURE                          VAL R4
+       93 SETTABLEKS                       R12 R11 K46 ["render"]
+       95 MOVE                             R12 R10
+       96 DUPTABLE                         R13 K49 [{"Localization", "Stylizer"}]
+       97 GETTABLEKS                       R14 R8 K47 ["Localization"]
+       99 SETTABLEKS                       R14 R13 K47 ["Localization"]
+      101 GETTABLEKS                       R14 R8 K48 ["Stylizer"]
+      103 SETTABLEKS                       R14 R13 K48 ["Stylizer"]
       105 CALL                             R12 1 1
-      106 MOVE                             R11 R12
-      107 RETURN                           R11 1
+      106 MOVE                             R13 R11
+      107 CALL                             R12 1 1
+      108 MOVE                             R11 R12
+      109 RETURN                           R11 1

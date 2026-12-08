@@ -3,59 +3,65 @@ PROTO_0:
         1 GETTABLEKS                       R1 R1 K0 ["createElement"]
         3 LOADK                            R2 K1 ["ImageLabel"]
         4 DUPTABLE                         R3 K6 [{["Name"] = "LoadingPrompt", ["Size"], ["BackgroundColor3"]}]
-        5 GETIMPORT                        R4 K9 [UDim2.fromScale]
+        5 GETIMPORT                        R4 K9 [UDim2.new]
         7 LOADN                            R5 1
-        8 LOADN                            R6 1
-        9 CALL                             R4 2 1
-       10 SETTABLEKS                       R4 R3 K4 ["Size"]
-       12 GETUPVAL                         R4 1
-       13 GETTABLEKS                       R4 R4 K10 ["Theme"]
-       15 GETIMPORT                        R6 K14 [Enum.StudioStyleGuideColor.MainBackground]
-       17 GETIMPORT                        R7 K17 [Enum.StudioStyleGuideModifier.Default]
-       19 NAMECALL                         R4 R4 K18 ["GetColor"]
-       21 CALL                             R4 3 1
-       22 SETTABLEKS                       R4 R3 K5 ["BackgroundColor3"]
-       24 DUPTABLE                         R4 K20 [{"description"}]
-       25 GETUPVAL                         R5 0
-       26 GETTABLEKS                       R5 R5 K0 ["createElement"]
-       28 LOADK                            R6 K21 ["TextLabel"]
-       29 DUPTABLE                         R7 K34 [{["AnchorPoint"], ["BackgroundTransparency"] = 1, ["Font"], ["Name"] = "Description", ["Position"], ["Size"], ["Text"] = "Importing Avatar, please wait...", ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["TextColor3"]}]
-       30 GETIMPORT                        R8 K37 [Vector2.new]
-       32 LOADK                            R9 K38 [0.5]
-       33 LOADK                            R10 K38 [0.5]
-       34 CALL                             R8 2 1
-       35 SETTABLEKS                       R8 R7 K22 ["AnchorPoint"]
-       37 GETUPVAL                         R8 2
-       38 GETTABLEKS                       R8 R8 K39 ["FONT"]
-       40 SETTABLEKS                       R8 R7 K25 ["Font"]
-       42 GETIMPORT                        R8 K9 [UDim2.fromScale]
-       44 LOADK                            R9 K38 [0.5]
-       45 LOADK                            R10 K38 [0.5]
-       46 CALL                             R8 2 1
-       47 SETTABLEKS                       R8 R7 K27 ["Position"]
-       49 GETIMPORT                        R8 K9 [UDim2.fromScale]
-       51 LOADN                            R9 1
-       52 LOADN                            R10 1
-       53 CALL                             R8 2 1
-       54 SETTABLEKS                       R8 R7 K4 ["Size"]
-       56 GETUPVAL                         R8 2
-       57 GETTABLEKS                       R8 R8 K40 ["FONT_SIZE_MEDIUM"]
-       59 SETTABLEKS                       R8 R7 K30 ["TextSize"]
-       61 GETIMPORT                        R8 K42 [Enum.TextXAlignment.Center]
-       63 SETTABLEKS                       R8 R7 K31 ["TextXAlignment"]
-       65 GETIMPORT                        R8 K43 [Enum.TextYAlignment.Center]
-       67 SETTABLEKS                       R8 R7 K32 ["TextYAlignment"]
-       69 GETUPVAL                         R8 1
-       70 GETTABLEKS                       R8 R8 K10 ["Theme"]
-       72 GETIMPORT                        R10 K45 [Enum.StudioStyleGuideColor.MainText]
-       74 GETIMPORT                        R11 K17 [Enum.StudioStyleGuideModifier.Default]
-       76 NAMECALL                         R8 R8 K18 ["GetColor"]
-       78 CALL                             R8 3 1
-       79 SETTABLEKS                       R8 R7 K33 ["TextColor3"]
-       81 CALL                             R5 2 1
-       82 SETTABLEKS                       R5 R4 K19 ["description"]
-       84 CALL                             R1 3 -1
-       85 RETURN                           R1 -1
+        8 LOADN                            R6 0
+        9 LOADN                            R7 1
+       10 LOADN                            R8 0
+       11 CALL                             R4 4 1
+       12 SETTABLEKS                       R4 R3 K4 ["Size"]
+       14 GETUPVAL                         R4 1
+       15 GETTABLEKS                       R4 R4 K10 ["Theme"]
+       17 GETIMPORT                        R6 K14 [Enum.StudioStyleGuideColor.MainBackground]
+       19 GETIMPORT                        R7 K17 [Enum.StudioStyleGuideModifier.Default]
+       21 NAMECALL                         R4 R4 K18 ["GetColor"]
+       23 CALL                             R4 3 1
+       24 SETTABLEKS                       R4 R3 K5 ["BackgroundColor3"]
+       26 DUPTABLE                         R4 K20 [{"description"}]
+       27 GETUPVAL                         R5 0
+       28 GETTABLEKS                       R5 R5 K0 ["createElement"]
+       30 LOADK                            R6 K21 ["TextLabel"]
+       31 DUPTABLE                         R7 K34 [{["AnchorPoint"], ["BackgroundTransparency"] = 1, ["Font"], ["Name"] = "Description", ["Position"], ["Size"], ["Text"] = "Importing Avatar, please wait...", ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["TextColor3"]}]
+       32 GETIMPORT                        R8 K36 [Vector2.new]
+       34 LOADK                            R9 K37 [0.5]
+       35 LOADK                            R10 K37 [0.5]
+       36 CALL                             R8 2 1
+       37 SETTABLEKS                       R8 R7 K22 ["AnchorPoint"]
+       39 GETUPVAL                         R8 2
+       40 GETTABLEKS                       R8 R8 K38 ["FONT"]
+       42 SETTABLEKS                       R8 R7 K25 ["Font"]
+       44 GETIMPORT                        R8 K9 [UDim2.new]
+       46 LOADK                            R9 K37 [0.5]
+       47 LOADN                            R10 0
+       48 LOADK                            R11 K37 [0.5]
+       49 LOADN                            R12 0
+       50 CALL                             R8 4 1
+       51 SETTABLEKS                       R8 R7 K27 ["Position"]
+       53 GETIMPORT                        R8 K9 [UDim2.new]
+       55 LOADN                            R9 1
+       56 LOADN                            R10 0
+       57 LOADN                            R11 1
+       58 LOADN                            R12 0
+       59 CALL                             R8 4 1
+       60 SETTABLEKS                       R8 R7 K4 ["Size"]
+       62 GETUPVAL                         R8 2
+       63 GETTABLEKS                       R8 R8 K39 ["FONT_SIZE_MEDIUM"]
+       65 SETTABLEKS                       R8 R7 K30 ["TextSize"]
+       67 GETIMPORT                        R8 K41 [Enum.TextXAlignment.Center]
+       69 SETTABLEKS                       R8 R7 K31 ["TextXAlignment"]
+       71 GETIMPORT                        R8 K42 [Enum.TextYAlignment.Center]
+       73 SETTABLEKS                       R8 R7 K32 ["TextYAlignment"]
+       75 GETUPVAL                         R8 1
+       76 GETTABLEKS                       R8 R8 K10 ["Theme"]
+       78 GETIMPORT                        R10 K44 [Enum.StudioStyleGuideColor.MainText]
+       80 GETIMPORT                        R11 K17 [Enum.StudioStyleGuideModifier.Default]
+       82 NAMECALL                         R8 R8 K18 ["GetColor"]
+       84 CALL                             R8 3 1
+       85 SETTABLEKS                       R8 R7 K33 ["TextColor3"]
+       87 CALL                             R5 2 1
+       88 SETTABLEKS                       R5 R4 K19 ["description"]
+       90 CALL                             R1 3 -1
+       91 RETURN                           R1 -1
 
 MAIN:
         0 PREPVARARGS                      0

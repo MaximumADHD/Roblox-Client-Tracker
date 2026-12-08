@@ -216,24 +216,28 @@ PROTO_10:
        14 RETURN                           R0 0
 
 PROTO_11:
-        0 GETIMPORT                        R1 K2 [UDim2.fromScale]
+        0 GETIMPORT                        R1 K2 [UDim2.new]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K3 ["getCurrentTimeProgress"]
         5 MOVE                             R3 R0
         6 CALL                             R2 1 1
-        7 LOADN                            R3 1
-        8 CALL                             R1 2 -1
-        9 RETURN                           R1 -1
+        7 LOADN                            R3 0
+        8 LOADN                            R4 1
+        9 LOADN                            R5 0
+       10 CALL                             R1 4 -1
+       11 RETURN                           R1 -1
 
 PROTO_12:
-        0 GETIMPORT                        R1 K2 [UDim2.fromScale]
+        0 GETIMPORT                        R1 K2 [UDim2.new]
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K3 ["getCurrentTimeProgress"]
         5 MOVE                             R3 R0
         6 CALL                             R2 1 1
-        7 LOADK                            R3 K4 [0.5]
-        8 CALL                             R1 2 -1
-        9 RETURN                           R1 -1
+        7 LOADN                            R3 0
+        8 LOADK                            R4 K4 [0.5]
+        9 LOADN                            R5 0
+       10 CALL                             R1 4 -1
+       11 RETURN                           R1 -1
 
 PROTO_13:
         0 GETTABLEKS                       R2 R1 K0 ["UserInputType"]
@@ -339,162 +343,168 @@ PROTO_16:
        75 LOADK                            R18 K30 [0.5]
        76 CALL                             R16 2 1
        77 SETTABLEKS                       R16 R15 K31 ["AnchorPoint"]
-       79 GETIMPORT                        R16 K33 [UDim2.fromScale]
+       79 GETIMPORT                        R16 K13 [UDim2.new]
        81 LOADN                            R17 0
-       82 LOADK                            R18 K30 [0.5]
-       83 CALL                             R16 2 1
-       84 SETTABLEKS                       R16 R15 K34 ["Position"]
-       86 GETUPVAL                         R16 0
-       87 GETTABLEKS                       R16 R16 K35 ["Event"]
-       89 GETTABLEKS                       R16 R16 K36 ["InputChanged"]
-       91 NEWCLOSURE                       R17 P2
-       92 CAPTURE                          VAL R0
-       93 SETTABLE                         R17 R15 R16
-       94 GETUPVAL                         R16 0
-       95 GETTABLEKS                       R16 R16 K35 ["Event"]
-       97 GETTABLEKS                       R16 R16 K37 ["InputEnded"]
-       99 NEWCLOSURE                       R17 P3
-      100 CAPTURE                          VAL R0
-      101 CAPTURE                          UPVAL U0
-      102 SETTABLE                         R17 R15 R16
-      103 CALL                             R13 2 1
-      104 SETTABLEKS                       R13 R12 K19 ["Button"]
-      106 GETUPVAL                         R13 0
-      107 GETTABLEKS                       R13 R13 K9 ["createElement"]
-      109 LOADK                            R14 K10 ["Frame"]
-      110 DUPTABLE                         R15 K40 [{["BackgroundColor3"], ["Size"], ["ZIndex"] = 1}]
-      111 GETTABLEKS                       R16 R6 K41 ["progressBarColor"]
-      113 SETTABLEKS                       R16 R15 K16 ["BackgroundColor3"]
-      115 SETTABLEKS                       R7 R15 K14 ["Size"]
-      117 GETUPVAL                         R16 0
-      118 GETTABLEKS                       R16 R16 K9 ["createElement"]
-      120 LOADK                            R17 K23 ["UICorner"]
-      121 DUPTABLE                         R18 K43 [{"CornerRadius"}]
-      122 GETIMPORT                        R19 K45 [UDim.new]
-      124 LOADN                            R20 0
-      125 LOADN                            R21 4
-      126 CALL                             R19 2 1
-      127 SETTABLEKS                       R19 R18 K42 ["CornerRadius"]
-      129 CALL                             R16 2 -1
-      130 CALL                             R13 -1 1
-      131 SETTABLEKS                       R13 R12 K20 ["ProgressBar"]
-      133 GETUPVAL                         R13 0
-      134 GETTABLEKS                       R13 R13 K9 ["createElement"]
-      136 LOADK                            R14 K10 ["Frame"]
-      137 NEWTABLE                         R15 8 0
-      139 GETTABLEKS                       R16 R6 K46 ["indicatorColor"]
-      141 SETTABLEKS                       R16 R15 K16 ["BackgroundColor3"]
-      143 GETIMPORT                        R16 K48 [UDim2.fromOffset]
-      145 LOADN                            R17 12
-      146 LOADN                            R18 12
-      147 CALL                             R16 2 1
-      148 SETTABLEKS                       R16 R15 K14 ["Size"]
-      150 GETIMPORT                        R16 K29 [Vector2.new]
-      152 LOADK                            R17 K30 [0.5]
-      153 LOADK                            R18 K30 [0.5]
-      154 CALL                             R16 2 1
-      155 SETTABLEKS                       R16 R15 K31 ["AnchorPoint"]
-      157 SETTABLEKS                       R8 R15 K34 ["Position"]
-      159 LOADN                            R16 3
-      160 SETTABLEKS                       R16 R15 K38 ["ZIndex"]
-      162 GETUPVAL                         R16 0
-      163 GETTABLEKS                       R16 R16 K35 ["Event"]
-      165 GETTABLEKS                       R16 R16 K49 ["InputBegan"]
-      167 NEWCLOSURE                       R17 P4
-      168 CAPTURE                          VAL R0
-      169 SETTABLE                         R17 R15 R16
-      170 DUPTABLE                         R16 K43 [{"CornerRadius"}]
-      171 GETUPVAL                         R17 0
-      172 GETTABLEKS                       R17 R17 K9 ["createElement"]
-      174 LOADK                            R18 K23 ["UICorner"]
-      175 DUPTABLE                         R19 K43 [{"CornerRadius"}]
-      176 GETIMPORT                        R20 K45 [UDim.new]
-      178 LOADN                            R21 0
-      179 LOADN                            R22 12
-      180 CALL                             R20 2 1
-      181 SETTABLEKS                       R20 R19 K42 ["CornerRadius"]
-      183 CALL                             R17 2 1
-      184 SETTABLEKS                       R17 R16 K42 ["CornerRadius"]
-      186 CALL                             R13 3 1
-      187 SETTABLEKS                       R13 R12 K21 ["ProgressIndicator"]
-      189 GETUPVAL                         R13 0
-      190 GETTABLEKS                       R13 R13 K9 ["createElement"]
-      192 LOADK                            R14 K10 ["Frame"]
-      193 DUPTABLE                         R15 K51 [{["BackgroundColor3"], ["Size"], ["AnchorPoint"], ["Position"], ["ZIndex"] = 2}]
-      194 GETTABLEKS                       R16 R6 K52 ["indicatorBorderColor"]
-      196 SETTABLEKS                       R16 R15 K16 ["BackgroundColor3"]
-      198 GETIMPORT                        R16 K48 [UDim2.fromOffset]
-      200 LOADN                            R17 14
-      201 LOADN                            R18 14
-      202 CALL                             R16 2 1
-      203 SETTABLEKS                       R16 R15 K14 ["Size"]
-      205 GETIMPORT                        R16 K29 [Vector2.new]
-      207 LOADK                            R17 K30 [0.5]
-      208 LOADK                            R18 K30 [0.5]
-      209 CALL                             R16 2 1
-      210 SETTABLEKS                       R16 R15 K31 ["AnchorPoint"]
-      212 SETTABLEKS                       R8 R15 K34 ["Position"]
-      214 DUPTABLE                         R16 K53 [{"UICorner"}]
-      215 GETUPVAL                         R17 0
-      216 GETTABLEKS                       R17 R17 K9 ["createElement"]
-      218 LOADK                            R18 K23 ["UICorner"]
-      219 DUPTABLE                         R19 K43 [{"CornerRadius"}]
-      220 GETIMPORT                        R20 K45 [UDim.new]
-      222 LOADN                            R21 0
-      223 LOADN                            R22 14
-      224 CALL                             R20 2 1
-      225 SETTABLEKS                       R20 R19 K42 ["CornerRadius"]
-      227 CALL                             R17 2 1
-      228 SETTABLEKS                       R17 R16 K23 ["UICorner"]
-      230 CALL                             R13 3 1
-      231 SETTABLEKS                       R13 R12 K22 ["ProgressIndicatorBorder"]
-      233 GETUPVAL                         R13 0
-      234 GETTABLEKS                       R13 R13 K9 ["createElement"]
-      236 LOADK                            R14 K23 ["UICorner"]
-      237 DUPTABLE                         R15 K43 [{"CornerRadius"}]
-      238 GETIMPORT                        R16 K45 [UDim.new]
-      240 LOADN                            R17 4
-      241 LOADN                            R18 4
-      242 CALL                             R16 2 1
-      243 SETTABLEKS                       R16 R15 K42 ["CornerRadius"]
-      245 CALL                             R13 2 1
-      246 SETTABLEKS                       R13 R12 K23 ["UICorner"]
-      248 GETUPVAL                         R13 0
-      249 GETTABLEKS                       R13 R13 K9 ["createElement"]
-      251 LOADK                            R14 K24 ["Sound"]
-      252 NEWTABLE                         R15 8 0
-      254 GETUPVAL                         R16 0
-      255 GETTABLEKS                       R16 R16 K17 ["Ref"]
-      257 GETTABLEKS                       R17 R0 K54 ["audioRef"]
-      259 SETTABLE                         R17 R15 R16
+       82 LOADN                            R18 0
+       83 LOADK                            R19 K30 [0.5]
+       84 LOADN                            R20 0
+       85 CALL                             R16 4 1
+       86 SETTABLEKS                       R16 R15 K32 ["Position"]
+       88 GETUPVAL                         R16 0
+       89 GETTABLEKS                       R16 R16 K33 ["Event"]
+       91 GETTABLEKS                       R16 R16 K34 ["InputChanged"]
+       93 NEWCLOSURE                       R17 P2
+       94 CAPTURE                          VAL R0
+       95 SETTABLE                         R17 R15 R16
+       96 GETUPVAL                         R16 0
+       97 GETTABLEKS                       R16 R16 K33 ["Event"]
+       99 GETTABLEKS                       R16 R16 K35 ["InputEnded"]
+      101 NEWCLOSURE                       R17 P3
+      102 CAPTURE                          VAL R0
+      103 CAPTURE                          UPVAL U0
+      104 SETTABLE                         R17 R15 R16
+      105 CALL                             R13 2 1
+      106 SETTABLEKS                       R13 R12 K19 ["Button"]
+      108 GETUPVAL                         R13 0
+      109 GETTABLEKS                       R13 R13 K9 ["createElement"]
+      111 LOADK                            R14 K10 ["Frame"]
+      112 DUPTABLE                         R15 K38 [{["BackgroundColor3"], ["Size"], ["ZIndex"] = 1}]
+      113 GETTABLEKS                       R16 R6 K39 ["progressBarColor"]
+      115 SETTABLEKS                       R16 R15 K16 ["BackgroundColor3"]
+      117 SETTABLEKS                       R7 R15 K14 ["Size"]
+      119 GETUPVAL                         R16 0
+      120 GETTABLEKS                       R16 R16 K9 ["createElement"]
+      122 LOADK                            R17 K23 ["UICorner"]
+      123 DUPTABLE                         R18 K41 [{"CornerRadius"}]
+      124 GETIMPORT                        R19 K43 [UDim.new]
+      126 LOADN                            R20 0
+      127 LOADN                            R21 4
+      128 CALL                             R19 2 1
+      129 SETTABLEKS                       R19 R18 K40 ["CornerRadius"]
+      131 CALL                             R16 2 -1
+      132 CALL                             R13 -1 1
+      133 SETTABLEKS                       R13 R12 K20 ["ProgressBar"]
+      135 GETUPVAL                         R13 0
+      136 GETTABLEKS                       R13 R13 K9 ["createElement"]
+      138 LOADK                            R14 K10 ["Frame"]
+      139 NEWTABLE                         R15 8 0
+      141 GETTABLEKS                       R16 R6 K44 ["indicatorColor"]
+      143 SETTABLEKS                       R16 R15 K16 ["BackgroundColor3"]
+      145 GETIMPORT                        R16 K13 [UDim2.new]
+      147 LOADN                            R17 0
+      148 LOADN                            R18 12
+      149 LOADN                            R19 0
+      150 LOADN                            R20 12
+      151 CALL                             R16 4 1
+      152 SETTABLEKS                       R16 R15 K14 ["Size"]
+      154 GETIMPORT                        R16 K29 [Vector2.new]
+      156 LOADK                            R17 K30 [0.5]
+      157 LOADK                            R18 K30 [0.5]
+      158 CALL                             R16 2 1
+      159 SETTABLEKS                       R16 R15 K31 ["AnchorPoint"]
+      161 SETTABLEKS                       R8 R15 K32 ["Position"]
+      163 LOADN                            R16 3
+      164 SETTABLEKS                       R16 R15 K36 ["ZIndex"]
+      166 GETUPVAL                         R16 0
+      167 GETTABLEKS                       R16 R16 K33 ["Event"]
+      169 GETTABLEKS                       R16 R16 K45 ["InputBegan"]
+      171 NEWCLOSURE                       R17 P4
+      172 CAPTURE                          VAL R0
+      173 SETTABLE                         R17 R15 R16
+      174 DUPTABLE                         R16 K41 [{"CornerRadius"}]
+      175 GETUPVAL                         R17 0
+      176 GETTABLEKS                       R17 R17 K9 ["createElement"]
+      178 LOADK                            R18 K23 ["UICorner"]
+      179 DUPTABLE                         R19 K41 [{"CornerRadius"}]
+      180 GETIMPORT                        R20 K43 [UDim.new]
+      182 LOADN                            R21 0
+      183 LOADN                            R22 12
+      184 CALL                             R20 2 1
+      185 SETTABLEKS                       R20 R19 K40 ["CornerRadius"]
+      187 CALL                             R17 2 1
+      188 SETTABLEKS                       R17 R16 K40 ["CornerRadius"]
+      190 CALL                             R13 3 1
+      191 SETTABLEKS                       R13 R12 K21 ["ProgressIndicator"]
+      193 GETUPVAL                         R13 0
+      194 GETTABLEKS                       R13 R13 K9 ["createElement"]
+      196 LOADK                            R14 K10 ["Frame"]
+      197 DUPTABLE                         R15 K47 [{["BackgroundColor3"], ["Size"], ["AnchorPoint"], ["Position"], ["ZIndex"] = 2}]
+      198 GETTABLEKS                       R16 R6 K48 ["indicatorBorderColor"]
+      200 SETTABLEKS                       R16 R15 K16 ["BackgroundColor3"]
+      202 GETIMPORT                        R16 K13 [UDim2.new]
+      204 LOADN                            R17 0
+      205 LOADN                            R18 14
+      206 LOADN                            R19 0
+      207 LOADN                            R20 14
+      208 CALL                             R16 4 1
+      209 SETTABLEKS                       R16 R15 K14 ["Size"]
+      211 GETIMPORT                        R16 K29 [Vector2.new]
+      213 LOADK                            R17 K30 [0.5]
+      214 LOADK                            R18 K30 [0.5]
+      215 CALL                             R16 2 1
+      216 SETTABLEKS                       R16 R15 K31 ["AnchorPoint"]
+      218 SETTABLEKS                       R8 R15 K32 ["Position"]
+      220 DUPTABLE                         R16 K49 [{"UICorner"}]
+      221 GETUPVAL                         R17 0
+      222 GETTABLEKS                       R17 R17 K9 ["createElement"]
+      224 LOADK                            R18 K23 ["UICorner"]
+      225 DUPTABLE                         R19 K41 [{"CornerRadius"}]
+      226 GETIMPORT                        R20 K43 [UDim.new]
+      228 LOADN                            R21 0
+      229 LOADN                            R22 14
+      230 CALL                             R20 2 1
+      231 SETTABLEKS                       R20 R19 K40 ["CornerRadius"]
+      233 CALL                             R17 2 1
+      234 SETTABLEKS                       R17 R16 K23 ["UICorner"]
+      236 CALL                             R13 3 1
+      237 SETTABLEKS                       R13 R12 K22 ["ProgressIndicatorBorder"]
+      239 GETUPVAL                         R13 0
+      240 GETTABLEKS                       R13 R13 K9 ["createElement"]
+      242 LOADK                            R14 K23 ["UICorner"]
+      243 DUPTABLE                         R15 K41 [{"CornerRadius"}]
+      244 GETIMPORT                        R16 K43 [UDim.new]
+      246 LOADN                            R17 4
+      247 LOADN                            R18 4
+      248 CALL                             R16 2 1
+      249 SETTABLEKS                       R16 R15 K40 ["CornerRadius"]
+      251 CALL                             R13 2 1
+      252 SETTABLEKS                       R13 R12 K23 ["UICorner"]
+      254 GETUPVAL                         R13 0
+      255 GETTABLEKS                       R13 R13 K9 ["createElement"]
+      257 LOADK                            R14 K24 ["Sound"]
+      258 NEWTABLE                         R15 8 0
       260 GETUPVAL                         R16 0
-      261 GETTABLEKS                       R16 R16 K35 ["Event"]
-      263 GETTABLEKS                       R16 R16 K55 ["Changed"]
-      265 GETTABLEKS                       R17 R0 K56 ["onSoundChange"]
-      267 SETTABLE                         R17 R15 R16
-      268 GETUPVAL                         R16 0
-      269 GETTABLEKS                       R16 R16 K35 ["Event"]
-      271 GETTABLEKS                       R16 R16 K57 ["Ended"]
-      273 GETTABLEKS                       R17 R0 K58 ["onSoundEnded"]
-      275 SETTABLE                         R17 R15 R16
-      276 GETUPVAL                         R16 1
-      277 GETTABLEKS                       R16 R16 K59 ["constructAssetIdString"]
-      279 MOVE                             R17 R5
-      280 CALL                             R16 1 1
-      281 SETTABLEKS                       R16 R15 K4 ["SoundId"]
-      283 GETTABLEKS                       R17 R2 K60 ["indicatorPosition"]
-      285 NOT                              R16 R17
-      286 JUMPIFNOT                        R16 ; [+3]
-      287 MOVE                             R16 R3
-      288 JUMPIFNOT                        R16 ; [+1]
-      289 MOVE                             R16 R4
-      290 SETTABLEKS                       R16 R15 K61 ["Playing"]
-      292 GETIMPORT                        R16 K65 [Enum.UsageContext.Preview]
-      294 SETTABLEKS                       R16 R15 K66 ["UsageContextPermission"]
-      296 CALL                             R13 2 1
-      297 SETTABLEKS                       R13 R12 K24 ["Sound"]
-      299 CALL                             R9 3 -1
-      300 RETURN                           R9 -1
+      261 GETTABLEKS                       R16 R16 K17 ["Ref"]
+      263 GETTABLEKS                       R17 R0 K50 ["audioRef"]
+      265 SETTABLE                         R17 R15 R16
+      266 GETUPVAL                         R16 0
+      267 GETTABLEKS                       R16 R16 K33 ["Event"]
+      269 GETTABLEKS                       R16 R16 K51 ["Changed"]
+      271 GETTABLEKS                       R17 R0 K52 ["onSoundChange"]
+      273 SETTABLE                         R17 R15 R16
+      274 GETUPVAL                         R16 0
+      275 GETTABLEKS                       R16 R16 K33 ["Event"]
+      277 GETTABLEKS                       R16 R16 K53 ["Ended"]
+      279 GETTABLEKS                       R17 R0 K54 ["onSoundEnded"]
+      281 SETTABLE                         R17 R15 R16
+      282 GETUPVAL                         R16 1
+      283 GETTABLEKS                       R16 R16 K55 ["constructAssetIdString"]
+      285 MOVE                             R17 R5
+      286 CALL                             R16 1 1
+      287 SETTABLEKS                       R16 R15 K4 ["SoundId"]
+      289 GETTABLEKS                       R17 R2 K56 ["indicatorPosition"]
+      291 NOT                              R16 R17
+      292 JUMPIFNOT                        R16 ; [+3]
+      293 MOVE                             R16 R3
+      294 JUMPIFNOT                        R16 ; [+1]
+      295 MOVE                             R16 R4
+      296 SETTABLEKS                       R16 R15 K57 ["Playing"]
+      298 GETIMPORT                        R16 K61 [Enum.UsageContext.Preview]
+      300 SETTABLEKS                       R16 R15 K62 ["UsageContextPermission"]
+      302 CALL                             R13 2 1
+      303 SETTABLEKS                       R13 R12 K24 ["Sound"]
+      305 CALL                             R9 3 -1
+      306 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0

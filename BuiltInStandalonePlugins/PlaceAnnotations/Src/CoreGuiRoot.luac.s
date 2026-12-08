@@ -47,134 +47,132 @@ PROTO_4:
         2 NAMECALL                         R2 R1 K1 ["GetMouse"]
         4 CALL                             R2 1 1
         5 GETIMPORT                        R3 K3 [game]
-        7 LOADK                            R5 K4 ["CoreGui"]
-        8 NAMECALL                         R3 R3 K5 ["GetService"]
-       10 CALL                             R3 2 1
-       11 LOADK                            R5 K6 ["PlaceAnnotations"]
-       12 NAMECALL                         R3 R3 K7 ["FindFirstChild"]
-       14 CALL                             R3 2 1
-       15 JUMPIFNOT                        R3 ; [+5]
-       16 LOADK                            R6 K8 ["PlaceAnnotationsGui"]
-       17 NAMECALL                         R4 R3 K7 ["FindFirstChild"]
-       19 CALL                             R4 2 1
-       20 JUMP                             ; [+1]
-       21 LOADNIL                          R4
-       22 GETUPVAL                         R5 0
-       23 GETTABLEKS                       R5 R5 K9 ["new"]
-       25 CALL                             R5 0 1
-       26 GETUPVAL                         R6 1
-       27 GETTABLEKS                       R6 R6 K10 ["useEffect"]
-       29 NEWCLOSURE                       R7 P0
-       30 CAPTURE                          UPVAL U2
-       31 CAPTURE                          VAL R1
-       32 CAPTURE                          UPVAL U3
-       33 NEWTABLE                         R8 0 0
-       35 CALL                             R6 2 0
-       36 JUMPIF                           R4 ; [+2]
-       37 LOADNIL                          R6
-       38 RETURN                           R6 1
-       39 GETUPVAL                         R6 1
-       40 GETTABLEKS                       R6 R6 K11 ["useMemo"]
-       42 NEWCLOSURE                       R7 P1
-       43 CAPTURE                          UPVAL U4
-       44 CAPTURE                          UPVAL U5
-       45 CAPTURE                          VAL R1
-       46 NEWTABLE                         R8 0 1
-       48 MOVE                             R9 R1
-       49 SETLIST                          R8 R9 1 [1]
-       51 CALL                             R6 2 2
-       52 NEWTABLE                         R8 0 3
-       54 GETUPVAL                         R9 1
-       55 GETTABLEKS                       R9 R9 K12 ["createElement"]
-       57 GETUPVAL                         R10 6
-       58 GETTABLEKS                       R10 R10 K13 ["Provider"]
-       60 CALL                             R9 1 1
-       61 GETUPVAL                         R10 1
-       62 GETTABLEKS                       R10 R10 K12 ["createElement"]
-       64 GETUPVAL                         R11 7
-       65 CALL                             R10 1 1
-       66 GETUPVAL                         R11 1
-       67 GETTABLEKS                       R11 R11 K12 ["createElement"]
-       69 GETUPVAL                         R12 8
-       70 DUPTABLE                         R13 K15 [{"onStyleSheetChange"}]
-       71 SETTABLEKS                       R7 R13 K14 ["onStyleSheetChange"]
-       73 CALL                             R11 2 -1
-       74 SETLIST                          R8 R9 -1 [1]
-       76 GETUPVAL                         R9 9
-       77 GETTABLEKS                       R9 R9 K16 ["fflagStudioUserReportingComments"]
-       79 JUMPIFNOT                        R9 ; [+13]
-       80 MOVE                             R10 R8
-       81 GETUPVAL                         R11 1
-       82 GETTABLEKS                       R11 R11 K12 ["createElement"]
-       84 GETUPVAL                         R12 10
-       85 DUPTABLE                         R13 K17 [{"Plugin"}]
-       86 SETTABLEKS                       R1 R13 K0 ["Plugin"]
-       88 CALL                             R11 2 -1
-       89 FASTCALL                         TABLE_INSERT ; [+2]
-       90 GETIMPORT                        R9 K20 [table.insert]
-       92 CALL                             R9 -1 0
-       93 GETUPVAL                         R9 11
-       94 GETTABLEKS                       R9 R9 K21 ["provide"]
-       96 NEWTABLE                         R10 0 9
-       98 GETUPVAL                         R11 12
-       99 GETTABLEKS                       R11 R11 K9 ["new"]
-      101 MOVE                             R12 R1
-      102 CALL                             R11 1 1
-      103 GETUPVAL                         R12 13
-      104 GETTABLEKS                       R12 R12 K9 ["new"]
-      106 MOVE                             R13 R2
-      107 CALL                             R12 1 1
-      108 GETUPVAL                         R13 14
-      109 GETUPVAL                         R14 15
-      110 GETTABLEKS                       R14 R14 K9 ["new"]
-      112 CALL                             R14 0 1
-      113 GETUPVAL                         R15 16
-      114 GETTABLEKS                       R15 R15 K9 ["new"]
-      116 MOVE                             R16 R4
-      117 CALL                             R15 1 1
-      118 GETUPVAL                         R16 17
-      119 GETTABLEKS                       R16 R16 K9 ["new"]
-      121 MOVE                             R17 R4
-      122 CALL                             R16 1 1
-      123 GETUPVAL                         R17 18
-      124 GETTABLEKS                       R17 R17 K9 ["new"]
-      126 CALL                             R17 0 1
-      127 GETUPVAL                         R18 19
-      128 GETTABLEKS                       R18 R18 K9 ["new"]
-      130 MOVE                             R19 R6
-      131 CALL                             R18 1 1
-      132 GETUPVAL                         R19 20
-      133 GETTABLEKS                       R19 R19 K9 ["new"]
-      135 MOVE                             R20 R5
-      136 CALL                             R19 1 -1
-      137 SETLIST                          R10 R11 -1 [1]
-      139 DUPTABLE                         R11 K23 [{"ContextStack"}]
-      140 GETUPVAL                         R12 1
-      141 GETTABLEKS                       R12 R12 K12 ["createElement"]
-      143 GETUPVAL                         R13 21
-      144 GETTABLEKS                       R13 R13 K22 ["ContextStack"]
-      146 DUPTABLE                         R14 K25 [{"providers"}]
-      147 SETTABLEKS                       R8 R14 K24 ["providers"]
-      149 DUPTABLE                         R15 K28 [{"AnnotationManager", "ReportDialog"}]
-      150 GETUPVAL                         R16 1
-      151 GETTABLEKS                       R16 R16 K12 ["createElement"]
-      153 GETUPVAL                         R17 22
-      154 CALL                             R16 1 1
-      155 SETTABLEKS                       R16 R15 K26 ["AnnotationManager"]
-      157 GETUPVAL                         R17 9
-      158 GETTABLEKS                       R17 R17 K16 ["fflagStudioUserReportingComments"]
-      160 JUMPIFNOT                        R17 ; [+6]
-      161 GETUPVAL                         R16 1
-      162 GETTABLEKS                       R16 R16 K12 ["createElement"]
-      164 GETUPVAL                         R17 23
-      165 CALL                             R16 1 1
-      166 JUMP                             ; [+1]
-      167 LOADNIL                          R16
-      168 SETTABLEKS                       R16 R15 K27 ["ReportDialog"]
-      170 CALL                             R12 3 1
-      171 SETTABLEKS                       R12 R11 K22 ["ContextStack"]
-      173 CALL                             R9 2 -1
-      174 RETURN                           R9 -1
+        7 GETTABLEKS                       R3 R3 K4 ["CoreGui"]
+        9 LOADK                            R5 K5 ["PlaceAnnotations"]
+       10 NAMECALL                         R3 R3 K6 ["FindFirstChild"]
+       12 CALL                             R3 2 1
+       13 JUMPIFNOT                        R3 ; [+5]
+       14 LOADK                            R6 K7 ["PlaceAnnotationsGui"]
+       15 NAMECALL                         R4 R3 K6 ["FindFirstChild"]
+       17 CALL                             R4 2 1
+       18 JUMP                             ; [+1]
+       19 LOADNIL                          R4
+       20 GETUPVAL                         R5 0
+       21 GETTABLEKS                       R5 R5 K8 ["new"]
+       23 CALL                             R5 0 1
+       24 GETUPVAL                         R6 1
+       25 GETTABLEKS                       R6 R6 K9 ["useEffect"]
+       27 NEWCLOSURE                       R7 P0
+       28 CAPTURE                          UPVAL U2
+       29 CAPTURE                          VAL R1
+       30 CAPTURE                          UPVAL U3
+       31 NEWTABLE                         R8 0 0
+       33 CALL                             R6 2 0
+       34 JUMPIF                           R4 ; [+2]
+       35 LOADNIL                          R6
+       36 RETURN                           R6 1
+       37 GETUPVAL                         R6 1
+       38 GETTABLEKS                       R6 R6 K10 ["useMemo"]
+       40 NEWCLOSURE                       R7 P1
+       41 CAPTURE                          UPVAL U4
+       42 CAPTURE                          UPVAL U5
+       43 CAPTURE                          VAL R1
+       44 NEWTABLE                         R8 0 1
+       46 MOVE                             R9 R1
+       47 SETLIST                          R8 R9 1 [1]
+       49 CALL                             R6 2 2
+       50 NEWTABLE                         R8 0 3
+       52 GETUPVAL                         R9 1
+       53 GETTABLEKS                       R9 R9 K11 ["createElement"]
+       55 GETUPVAL                         R10 6
+       56 GETTABLEKS                       R10 R10 K12 ["Provider"]
+       58 CALL                             R9 1 1
+       59 GETUPVAL                         R10 1
+       60 GETTABLEKS                       R10 R10 K11 ["createElement"]
+       62 GETUPVAL                         R11 7
+       63 CALL                             R10 1 1
+       64 GETUPVAL                         R11 1
+       65 GETTABLEKS                       R11 R11 K11 ["createElement"]
+       67 GETUPVAL                         R12 8
+       68 DUPTABLE                         R13 K14 [{"onStyleSheetChange"}]
+       69 SETTABLEKS                       R7 R13 K13 ["onStyleSheetChange"]
+       71 CALL                             R11 2 -1
+       72 SETLIST                          R8 R9 -1 [1]
+       74 GETUPVAL                         R9 9
+       75 GETTABLEKS                       R9 R9 K15 ["fflagStudioUserReportingComments"]
+       77 JUMPIFNOT                        R9 ; [+13]
+       78 MOVE                             R10 R8
+       79 GETUPVAL                         R11 1
+       80 GETTABLEKS                       R11 R11 K11 ["createElement"]
+       82 GETUPVAL                         R12 10
+       83 DUPTABLE                         R13 K16 [{"Plugin"}]
+       84 SETTABLEKS                       R1 R13 K0 ["Plugin"]
+       86 CALL                             R11 2 -1
+       87 FASTCALL                         TABLE_INSERT ; [+2]
+       88 GETIMPORT                        R9 K19 [table.insert]
+       90 CALL                             R9 -1 0
+       91 GETUPVAL                         R9 11
+       92 GETTABLEKS                       R9 R9 K20 ["provide"]
+       94 NEWTABLE                         R10 0 9
+       96 GETUPVAL                         R11 12
+       97 GETTABLEKS                       R11 R11 K8 ["new"]
+       99 MOVE                             R12 R1
+      100 CALL                             R11 1 1
+      101 GETUPVAL                         R12 13
+      102 GETTABLEKS                       R12 R12 K8 ["new"]
+      104 MOVE                             R13 R2
+      105 CALL                             R12 1 1
+      106 GETUPVAL                         R13 14
+      107 GETUPVAL                         R14 15
+      108 GETTABLEKS                       R14 R14 K8 ["new"]
+      110 CALL                             R14 0 1
+      111 GETUPVAL                         R15 16
+      112 GETTABLEKS                       R15 R15 K8 ["new"]
+      114 MOVE                             R16 R4
+      115 CALL                             R15 1 1
+      116 GETUPVAL                         R16 17
+      117 GETTABLEKS                       R16 R16 K8 ["new"]
+      119 MOVE                             R17 R4
+      120 CALL                             R16 1 1
+      121 GETUPVAL                         R17 18
+      122 GETTABLEKS                       R17 R17 K8 ["new"]
+      124 CALL                             R17 0 1
+      125 GETUPVAL                         R18 19
+      126 GETTABLEKS                       R18 R18 K8 ["new"]
+      128 MOVE                             R19 R6
+      129 CALL                             R18 1 1
+      130 GETUPVAL                         R19 20
+      131 GETTABLEKS                       R19 R19 K8 ["new"]
+      133 MOVE                             R20 R5
+      134 CALL                             R19 1 -1
+      135 SETLIST                          R10 R11 -1 [1]
+      137 DUPTABLE                         R11 K22 [{"ContextStack"}]
+      138 GETUPVAL                         R12 1
+      139 GETTABLEKS                       R12 R12 K11 ["createElement"]
+      141 GETUPVAL                         R13 21
+      142 GETTABLEKS                       R13 R13 K21 ["ContextStack"]
+      144 DUPTABLE                         R14 K24 [{"providers"}]
+      145 SETTABLEKS                       R8 R14 K23 ["providers"]
+      147 DUPTABLE                         R15 K27 [{"AnnotationManager", "ReportDialog"}]
+      148 GETUPVAL                         R16 1
+      149 GETTABLEKS                       R16 R16 K11 ["createElement"]
+      151 GETUPVAL                         R17 22
+      152 CALL                             R16 1 1
+      153 SETTABLEKS                       R16 R15 K25 ["AnnotationManager"]
+      155 GETUPVAL                         R17 9
+      156 GETTABLEKS                       R17 R17 K15 ["fflagStudioUserReportingComments"]
+      158 JUMPIFNOT                        R17 ; [+6]
+      159 GETUPVAL                         R16 1
+      160 GETTABLEKS                       R16 R16 K11 ["createElement"]
+      162 GETUPVAL                         R17 23
+      163 CALL                             R16 1 1
+      164 JUMP                             ; [+1]
+      165 LOADNIL                          R16
+      166 SETTABLEKS                       R16 R15 K26 ["ReportDialog"]
+      168 CALL                             R12 3 1
+      169 SETTABLEKS                       R12 R11 K21 ["ContextStack"]
+      171 CALL                             R9 2 -1
+      172 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0

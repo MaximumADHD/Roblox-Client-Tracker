@@ -1150,7 +1150,7 @@ PROTO_43:
       134 SETTABLEKS                       R8 R7 K45 ["PluginDesign"]
       136 DUPTABLE                         R8 K48 [{"LayoutContainer", "StyleLink"}]
       137 GETUPVAL                         R10 9
-      138 JUMPIFNOT                        R10 ; [+250]
+      138 JUMPIFNOT                        R10 ; [+252]
       139 GETUPVAL                         R9 7
       140 GETTABLEKS                       R9 R9 K16 ["createElement"]
       142 LOADK                            R10 K49 ["Frame"]
@@ -1184,228 +1184,230 @@ PROTO_43:
       180 NAMECALL                         R19 R19 K57 ["getNextOrder"]
       182 CALL                             R19 1 1
       183 SETTABLEKS                       R19 R18 K58 ["LayoutOrder"]
-      185 GETIMPORT                        R19 K62 [UDim2.fromOffset]
-      187 LOADN                            R20 250
-      188 LOADN                            R21 40
-      189 CALL                             R19 2 1
-      190 SETTABLEKS                       R19 R18 K34 ["Size"]
-      192 GETUPVAL                         R19 1
-      193 GETTABLEKS                       R19 R19 K63 ["connectGamepadId"]
-      195 SETTABLEKS                       R19 R18 K64 ["onChanged"]
-      197 GETTABLEKS                       R19 R0 K65 ["availableDeviceIds"]
-      199 SETTABLEKS                       R19 R18 K66 ["deviceIds"]
-      201 GETTABLEKS                       R19 R0 K2 ["gamepadId"]
-      203 SETTABLEKS                       R19 R18 K67 ["selectedGamepadId"]
-      205 CALL                             R16 2 1
-      206 SETTABLEKS                       R16 R15 K68 ["leftContents"]
-      208 GETUPVAL                         R16 7
-      209 GETTABLEKS                       R16 R16 K16 ["createElement"]
-      211 LOADK                            R17 K69 ["TextButton"]
-      212 NEWTABLE                         R18 4 0
-      214 GETUPVAL                         R19 7
-      215 GETTABLEKS                       R19 R19 K50 ["Tag"]
-      217 LOADK                            R20 K70 ["EditMappingsButton HeaderButton Secondary"]
-      218 SETTABLE                         R20 R18 R19
-      219 GETUPVAL                         R19 14
-      220 NAMECALL                         R19 R19 K57 ["getNextOrder"]
-      222 CALL                             R19 1 1
-      223 SETTABLEKS                       R19 R18 K58 ["LayoutOrder"]
-      225 GETUPVAL                         R19 10
-      226 LOADK                            R21 K13 ["MainWidget"]
-      227 LOADK                            R22 K71 ["EditMappingsButtonLabel"]
-      228 NAMECALL                         R19 R19 K21 ["getText"]
-      230 CALL                             R19 3 1
-      231 SETTABLEKS                       R19 R18 K72 ["Text"]
-      233 GETUPVAL                         R19 7
-      234 GETTABLEKS                       R19 R19 K73 ["Event"]
-      236 GETTABLEKS                       R19 R19 K74 ["Activated"]
-      238 NEWCLOSURE                       R20 P1
-      239 CAPTURE                          UPVAL U1
-      240 CAPTURE                          VAL R0
-      241 SETTABLE                         R20 R18 R19
-      242 CALL                             R16 2 1
-      243 SETTABLEKS                       R16 R15 K75 ["rightContents"]
-      245 CALL                             R13 2 1
-      246 SETTABLEKS                       R13 R12 K52 ["WidgetHeader"]
-      248 GETUPVAL                         R13 7
-      249 GETTABLEKS                       R13 R13 K16 ["createElement"]
-      251 LOADK                            R14 K49 ["Frame"]
-      252 NEWTABLE                         R15 2 0
-      254 GETUPVAL                         R16 7
-      255 GETTABLEKS                       R16 R16 K50 ["Tag"]
-      257 LOADK                            R17 K76 ["CX-Divider"]
-      258 SETTABLE                         R17 R15 R16
-      259 GETUPVAL                         R16 14
-      260 NAMECALL                         R16 R16 K57 ["getNextOrder"]
-      262 CALL                             R16 1 1
-      263 SETTABLEKS                       R16 R15 K58 ["LayoutOrder"]
-      265 CALL                             R13 2 1
-      266 SETTABLEKS                       R13 R12 K53 ["Divider"]
-      268 GETUPVAL                         R13 7
-      269 GETTABLEKS                       R13 R13 K16 ["createElement"]
-      271 LOADK                            R14 K77 ["ScrollingFrame"]
-      272 NEWTABLE                         R15 2 0
-      274 GETUPVAL                         R16 7
-      275 GETTABLEKS                       R16 R16 K50 ["Tag"]
-      277 GETTABLEKS                       R18 R0 K3 ["isVRConnected"]
-      279 JUMPIFNOT                        R18 ; [+2]
-      280 LOADK                            R17 K78 ["Includes-VR-Footer"]
-      281 JUMP                             ; [+1]
-      282 LOADNIL                          R17
-      283 SETTABLE                         R17 R15 R16
-      284 GETUPVAL                         R16 14
-      285 NAMECALL                         R16 R16 K57 ["getNextOrder"]
-      287 CALL                             R16 1 1
-      288 SETTABLEKS                       R16 R15 K58 ["LayoutOrder"]
-      290 DUPTABLE                         R16 K80 [{"InputTrackingWrapper"}]
-      291 GETUPVAL                         R17 7
-      292 GETTABLEKS                       R17 R17 K16 ["createElement"]
-      294 GETUPVAL                         R18 16
-      295 NEWTABLE                         R19 0 0
-      297 DUPTABLE                         R20 K83 [{"KeyboardInputsForwarder", "GamepadAndVRLayoutContainer"}]
-      298 GETUPVAL                         R21 7
-      299 GETTABLEKS                       R21 R21 K16 ["createElement"]
-      301 GETUPVAL                         R22 17
-      302 CALL                             R21 1 1
-      303 SETTABLEKS                       R21 R20 K81 ["KeyboardInputsForwarder"]
-      305 GETUPVAL                         R21 7
-      306 GETTABLEKS                       R21 R21 K16 ["createElement"]
-      308 LOADK                            R22 K49 ["Frame"]
-      309 NEWTABLE                         R23 1 0
-      311 GETUPVAL                         R24 7
-      312 GETTABLEKS                       R24 R24 K50 ["Tag"]
-      314 LOADK                            R25 K84 ["CX-Invisible X-Fill"]
-      315 SETTABLE                         R25 R23 R24
-      316 DUPTABLE                         R24 K87 [{"DeviceBlueprint", "VRControls"}]
-      317 GETTABLEKS                       R26 R0 K2 ["gamepadId"]
-      319 GETUPVAL                         R27 18
-      320 GETTABLEKS                       R27 R27 K88 ["NO_CONNECTED_GAMEPAD_ID"]
-      322 JUMPIFEQ                         R26 R27 ; [+23]
-      324 GETUPVAL                         R25 7
-      325 GETTABLEKS                       R25 R25 K16 ["createElement"]
-      327 GETUPVAL                         R26 19
-      328 DUPTABLE                         R27 K92 [{["LayoutOrder"], ["selectedGamepadId"], ["activeInputs"], ["displayMappings"] = True}]
-      329 GETUPVAL                         R28 14
-      330 NAMECALL                         R28 R28 K57 ["getNextOrder"]
-      332 CALL                             R28 1 1
-      333 SETTABLEKS                       R28 R27 K58 ["LayoutOrder"]
-      335 GETTABLEKS                       R28 R0 K2 ["gamepadId"]
-      337 SETTABLEKS                       R28 R27 K67 ["selectedGamepadId"]
-      339 GETUPVAL                         R28 20
-      340 GETTABLEKS                       R28 R28 K89 ["activeInputs"]
-      342 SETTABLEKS                       R28 R27 K89 ["activeInputs"]
-      344 CALL                             R25 2 1
-      345 JUMP                             ; [+1]
-      346 LOADNIL                          R25
-      347 SETTABLEKS                       R25 R24 K85 ["DeviceBlueprint"]
-      349 GETTABLEKS                       R26 R0 K3 ["isVRConnected"]
-      351 JUMPIFNOT                        R26 ; [+23]
-      352 GETUPVAL                         R25 7
-      353 GETTABLEKS                       R25 R25 K16 ["createElement"]
-      355 GETUPVAL                         R26 21
-      356 DUPTABLE                         R27 K95 [{"LayoutOrder", "shouldShowTooltip", "inPlayClient"}]
-      357 GETUPVAL                         R28 14
-      358 NAMECALL                         R28 R28 K57 ["getNextOrder"]
-      360 CALL                             R28 1 1
-      361 SETTABLEKS                       R28 R27 K58 ["LayoutOrder"]
-      363 GETUPVAL                         R28 20
-      364 GETTABLEKS                       R28 R28 K93 ["shouldShowTooltip"]
-      366 SETTABLEKS                       R28 R27 K93 ["shouldShowTooltip"]
-      368 GETUPVAL                         R28 20
-      369 GETTABLEKS                       R28 R28 K94 ["inPlayClient"]
-      371 SETTABLEKS                       R28 R27 K94 ["inPlayClient"]
-      373 CALL                             R25 2 1
-      374 JUMP                             ; [+1]
-      375 LOADNIL                          R25
-      376 SETTABLEKS                       R25 R24 K86 ["VRControls"]
-      378 CALL                             R21 3 1
-      379 SETTABLEKS                       R21 R20 K82 ["GamepadAndVRLayoutContainer"]
-      381 CALL                             R17 3 1
-      382 SETTABLEKS                       R17 R16 K79 ["InputTrackingWrapper"]
-      384 CALL                             R13 3 1
-      385 SETTABLEKS                       R13 R12 K54 ["ScrollableBlueprintContainer"]
-      387 CALL                             R9 3 1
-      388 JUMP                             ; [+1]
-      389 LOADNIL                          R9
-      390 SETTABLEKS                       R9 R8 K46 ["LayoutContainer"]
-      392 GETUPVAL                         R10 12
-      393 JUMPIF                           R10 ; [+12]
-      394 GETUPVAL                         R9 7
-      395 GETTABLEKS                       R9 R9 K16 ["createElement"]
-      397 LOADK                            R10 K47 ["StyleLink"]
-      398 DUPTABLE                         R11 K97 [{"StyleSheet"}]
-      399 GETUPVAL                         R12 0
-      400 GETTABLEKS                       R12 R12 K44 ["design"]
-      402 SETTABLEKS                       R12 R11 K96 ["StyleSheet"]
-      404 CALL                             R9 2 1
-      405 JUMP                             ; [+1]
-      406 LOADNIL                          R9
-      407 SETTABLEKS                       R9 R8 K47 ["StyleLink"]
-      409 CALL                             R5 3 1
-      410 SETTABLEKS                       R5 R4 K13 ["MainWidget"]
-      412 GETTABLEKS                       R6 R0 K98 ["isMappingsDialogOpen"]
-      414 JUMPIFNOT                        R6 ; [+78]
-      415 GETUPVAL                         R5 7
-      416 GETTABLEKS                       R5 R5 K16 ["createElement"]
-      418 GETUPVAL                         R6 22
-      419 DUPTABLE                         R7 K106 [{["Id"] = "ControlsEmulatorMappings", ["Enabled"] = True, ["Title"] = "Edit Mappings", ["ZIndexBehavior"], ["Resizable"] = True, ["ZIndex"] = 10, ["Modal"] = True, ["Size"], ["MinSize"], ["OnClose"], ["PluginDesign"]}]
-      420 GETIMPORT                        R8 K28 [Enum.ZIndexBehavior.Sibling]
-      422 SETTABLEKS                       R8 R7 K26 ["ZIndexBehavior"]
-      424 GETIMPORT                        R8 K33 [Vector2.new]
-      426 LOADN                            R9 600
-      427 LOADN                            R10 620
-      428 CALL                             R8 2 1
-      429 SETTABLEKS                       R8 R7 K34 ["Size"]
-      431 GETIMPORT                        R8 K33 [Vector2.new]
-      433 LOADN                            R9 400
-      434 LOADN                            R10 400
-      435 CALL                             R8 2 1
-      436 SETTABLEKS                       R8 R7 K105 ["MinSize"]
-      438 SETTABLEKS                       R1 R7 K36 ["OnClose"]
-      440 GETUPVAL                         R9 12
-      441 JUMPIFNOT                        R9 ; [+4]
-      442 GETUPVAL                         R8 0
-      443 GETTABLEKS                       R8 R8 K44 ["design"]
-      445 JUMP                             ; [+1]
-      446 LOADNIL                          R8
-      447 SETTABLEKS                       R8 R7 K45 ["PluginDesign"]
-      449 DUPTABLE                         R8 K107 [{"InputTrackingWrapper", "StyleLink"}]
-      450 GETUPVAL                         R9 7
-      451 GETTABLEKS                       R9 R9 K16 ["createElement"]
-      453 GETUPVAL                         R10 16
-      454 NEWTABLE                         R11 0 0
-      456 DUPTABLE                         R12 K108 [{"KeyboardInputsForwarder", "MappingsDialog"}]
-      457 GETUPVAL                         R13 7
-      458 GETTABLEKS                       R13 R13 K16 ["createElement"]
-      460 GETUPVAL                         R14 17
-      461 CALL                             R13 1 1
-      462 SETTABLEKS                       R13 R12 K81 ["KeyboardInputsForwarder"]
-      464 GETUPVAL                         R13 7
-      465 GETTABLEKS                       R13 R13 K16 ["createElement"]
-      467 GETUPVAL                         R14 23
-      468 CALL                             R13 1 1
-      469 SETTABLEKS                       R13 R12 K14 ["MappingsDialog"]
-      471 CALL                             R9 3 1
-      472 SETTABLEKS                       R9 R8 K79 ["InputTrackingWrapper"]
-      474 GETUPVAL                         R10 12
-      475 JUMPIF                           R10 ; [+12]
-      476 GETUPVAL                         R9 7
-      477 GETTABLEKS                       R9 R9 K16 ["createElement"]
-      479 LOADK                            R10 K47 ["StyleLink"]
-      480 DUPTABLE                         R11 K97 [{"StyleSheet"}]
-      481 GETUPVAL                         R12 0
-      482 GETTABLEKS                       R12 R12 K44 ["design"]
-      484 SETTABLEKS                       R12 R11 K96 ["StyleSheet"]
-      486 CALL                             R9 2 1
-      487 JUMP                             ; [+1]
-      488 LOADNIL                          R9
-      489 SETTABLEKS                       R9 R8 K47 ["StyleLink"]
-      491 CALL                             R5 3 1
-      492 JUMP                             ; [+1]
-      493 LOADNIL                          R5
-      494 SETTABLEKS                       R5 R4 K14 ["MappingsDialog"]
-      496 CALL                             R2 2 -1
-      497 RETURN                           R2 -1
+      185 GETIMPORT                        R19 K61 [UDim2.new]
+      187 LOADN                            R20 0
+      188 LOADN                            R21 250
+      189 LOADN                            R22 0
+      190 LOADN                            R23 40
+      191 CALL                             R19 4 1
+      192 SETTABLEKS                       R19 R18 K34 ["Size"]
+      194 GETUPVAL                         R19 1
+      195 GETTABLEKS                       R19 R19 K62 ["connectGamepadId"]
+      197 SETTABLEKS                       R19 R18 K63 ["onChanged"]
+      199 GETTABLEKS                       R19 R0 K64 ["availableDeviceIds"]
+      201 SETTABLEKS                       R19 R18 K65 ["deviceIds"]
+      203 GETTABLEKS                       R19 R0 K2 ["gamepadId"]
+      205 SETTABLEKS                       R19 R18 K66 ["selectedGamepadId"]
+      207 CALL                             R16 2 1
+      208 SETTABLEKS                       R16 R15 K67 ["leftContents"]
+      210 GETUPVAL                         R16 7
+      211 GETTABLEKS                       R16 R16 K16 ["createElement"]
+      213 LOADK                            R17 K68 ["TextButton"]
+      214 NEWTABLE                         R18 4 0
+      216 GETUPVAL                         R19 7
+      217 GETTABLEKS                       R19 R19 K50 ["Tag"]
+      219 LOADK                            R20 K69 ["EditMappingsButton HeaderButton Secondary"]
+      220 SETTABLE                         R20 R18 R19
+      221 GETUPVAL                         R19 14
+      222 NAMECALL                         R19 R19 K57 ["getNextOrder"]
+      224 CALL                             R19 1 1
+      225 SETTABLEKS                       R19 R18 K58 ["LayoutOrder"]
+      227 GETUPVAL                         R19 10
+      228 LOADK                            R21 K13 ["MainWidget"]
+      229 LOADK                            R22 K70 ["EditMappingsButtonLabel"]
+      230 NAMECALL                         R19 R19 K21 ["getText"]
+      232 CALL                             R19 3 1
+      233 SETTABLEKS                       R19 R18 K71 ["Text"]
+      235 GETUPVAL                         R19 7
+      236 GETTABLEKS                       R19 R19 K72 ["Event"]
+      238 GETTABLEKS                       R19 R19 K73 ["Activated"]
+      240 NEWCLOSURE                       R20 P1
+      241 CAPTURE                          UPVAL U1
+      242 CAPTURE                          VAL R0
+      243 SETTABLE                         R20 R18 R19
+      244 CALL                             R16 2 1
+      245 SETTABLEKS                       R16 R15 K74 ["rightContents"]
+      247 CALL                             R13 2 1
+      248 SETTABLEKS                       R13 R12 K52 ["WidgetHeader"]
+      250 GETUPVAL                         R13 7
+      251 GETTABLEKS                       R13 R13 K16 ["createElement"]
+      253 LOADK                            R14 K49 ["Frame"]
+      254 NEWTABLE                         R15 2 0
+      256 GETUPVAL                         R16 7
+      257 GETTABLEKS                       R16 R16 K50 ["Tag"]
+      259 LOADK                            R17 K75 ["CX-Divider"]
+      260 SETTABLE                         R17 R15 R16
+      261 GETUPVAL                         R16 14
+      262 NAMECALL                         R16 R16 K57 ["getNextOrder"]
+      264 CALL                             R16 1 1
+      265 SETTABLEKS                       R16 R15 K58 ["LayoutOrder"]
+      267 CALL                             R13 2 1
+      268 SETTABLEKS                       R13 R12 K53 ["Divider"]
+      270 GETUPVAL                         R13 7
+      271 GETTABLEKS                       R13 R13 K16 ["createElement"]
+      273 LOADK                            R14 K76 ["ScrollingFrame"]
+      274 NEWTABLE                         R15 2 0
+      276 GETUPVAL                         R16 7
+      277 GETTABLEKS                       R16 R16 K50 ["Tag"]
+      279 GETTABLEKS                       R18 R0 K3 ["isVRConnected"]
+      281 JUMPIFNOT                        R18 ; [+2]
+      282 LOADK                            R17 K77 ["Includes-VR-Footer"]
+      283 JUMP                             ; [+1]
+      284 LOADNIL                          R17
+      285 SETTABLE                         R17 R15 R16
+      286 GETUPVAL                         R16 14
+      287 NAMECALL                         R16 R16 K57 ["getNextOrder"]
+      289 CALL                             R16 1 1
+      290 SETTABLEKS                       R16 R15 K58 ["LayoutOrder"]
+      292 DUPTABLE                         R16 K79 [{"InputTrackingWrapper"}]
+      293 GETUPVAL                         R17 7
+      294 GETTABLEKS                       R17 R17 K16 ["createElement"]
+      296 GETUPVAL                         R18 16
+      297 NEWTABLE                         R19 0 0
+      299 DUPTABLE                         R20 K82 [{"KeyboardInputsForwarder", "GamepadAndVRLayoutContainer"}]
+      300 GETUPVAL                         R21 7
+      301 GETTABLEKS                       R21 R21 K16 ["createElement"]
+      303 GETUPVAL                         R22 17
+      304 CALL                             R21 1 1
+      305 SETTABLEKS                       R21 R20 K80 ["KeyboardInputsForwarder"]
+      307 GETUPVAL                         R21 7
+      308 GETTABLEKS                       R21 R21 K16 ["createElement"]
+      310 LOADK                            R22 K49 ["Frame"]
+      311 NEWTABLE                         R23 1 0
+      313 GETUPVAL                         R24 7
+      314 GETTABLEKS                       R24 R24 K50 ["Tag"]
+      316 LOADK                            R25 K83 ["CX-Invisible X-Fill"]
+      317 SETTABLE                         R25 R23 R24
+      318 DUPTABLE                         R24 K86 [{"DeviceBlueprint", "VRControls"}]
+      319 GETTABLEKS                       R26 R0 K2 ["gamepadId"]
+      321 GETUPVAL                         R27 18
+      322 GETTABLEKS                       R27 R27 K87 ["NO_CONNECTED_GAMEPAD_ID"]
+      324 JUMPIFEQ                         R26 R27 ; [+23]
+      326 GETUPVAL                         R25 7
+      327 GETTABLEKS                       R25 R25 K16 ["createElement"]
+      329 GETUPVAL                         R26 19
+      330 DUPTABLE                         R27 K91 [{["LayoutOrder"], ["selectedGamepadId"], ["activeInputs"], ["displayMappings"] = True}]
+      331 GETUPVAL                         R28 14
+      332 NAMECALL                         R28 R28 K57 ["getNextOrder"]
+      334 CALL                             R28 1 1
+      335 SETTABLEKS                       R28 R27 K58 ["LayoutOrder"]
+      337 GETTABLEKS                       R28 R0 K2 ["gamepadId"]
+      339 SETTABLEKS                       R28 R27 K66 ["selectedGamepadId"]
+      341 GETUPVAL                         R28 20
+      342 GETTABLEKS                       R28 R28 K88 ["activeInputs"]
+      344 SETTABLEKS                       R28 R27 K88 ["activeInputs"]
+      346 CALL                             R25 2 1
+      347 JUMP                             ; [+1]
+      348 LOADNIL                          R25
+      349 SETTABLEKS                       R25 R24 K84 ["DeviceBlueprint"]
+      351 GETTABLEKS                       R26 R0 K3 ["isVRConnected"]
+      353 JUMPIFNOT                        R26 ; [+23]
+      354 GETUPVAL                         R25 7
+      355 GETTABLEKS                       R25 R25 K16 ["createElement"]
+      357 GETUPVAL                         R26 21
+      358 DUPTABLE                         R27 K94 [{"LayoutOrder", "shouldShowTooltip", "inPlayClient"}]
+      359 GETUPVAL                         R28 14
+      360 NAMECALL                         R28 R28 K57 ["getNextOrder"]
+      362 CALL                             R28 1 1
+      363 SETTABLEKS                       R28 R27 K58 ["LayoutOrder"]
+      365 GETUPVAL                         R28 20
+      366 GETTABLEKS                       R28 R28 K92 ["shouldShowTooltip"]
+      368 SETTABLEKS                       R28 R27 K92 ["shouldShowTooltip"]
+      370 GETUPVAL                         R28 20
+      371 GETTABLEKS                       R28 R28 K93 ["inPlayClient"]
+      373 SETTABLEKS                       R28 R27 K93 ["inPlayClient"]
+      375 CALL                             R25 2 1
+      376 JUMP                             ; [+1]
+      377 LOADNIL                          R25
+      378 SETTABLEKS                       R25 R24 K85 ["VRControls"]
+      380 CALL                             R21 3 1
+      381 SETTABLEKS                       R21 R20 K81 ["GamepadAndVRLayoutContainer"]
+      383 CALL                             R17 3 1
+      384 SETTABLEKS                       R17 R16 K78 ["InputTrackingWrapper"]
+      386 CALL                             R13 3 1
+      387 SETTABLEKS                       R13 R12 K54 ["ScrollableBlueprintContainer"]
+      389 CALL                             R9 3 1
+      390 JUMP                             ; [+1]
+      391 LOADNIL                          R9
+      392 SETTABLEKS                       R9 R8 K46 ["LayoutContainer"]
+      394 GETUPVAL                         R10 12
+      395 JUMPIF                           R10 ; [+12]
+      396 GETUPVAL                         R9 7
+      397 GETTABLEKS                       R9 R9 K16 ["createElement"]
+      399 LOADK                            R10 K47 ["StyleLink"]
+      400 DUPTABLE                         R11 K96 [{"StyleSheet"}]
+      401 GETUPVAL                         R12 0
+      402 GETTABLEKS                       R12 R12 K44 ["design"]
+      404 SETTABLEKS                       R12 R11 K95 ["StyleSheet"]
+      406 CALL                             R9 2 1
+      407 JUMP                             ; [+1]
+      408 LOADNIL                          R9
+      409 SETTABLEKS                       R9 R8 K47 ["StyleLink"]
+      411 CALL                             R5 3 1
+      412 SETTABLEKS                       R5 R4 K13 ["MainWidget"]
+      414 GETTABLEKS                       R6 R0 K97 ["isMappingsDialogOpen"]
+      416 JUMPIFNOT                        R6 ; [+78]
+      417 GETUPVAL                         R5 7
+      418 GETTABLEKS                       R5 R5 K16 ["createElement"]
+      420 GETUPVAL                         R6 22
+      421 DUPTABLE                         R7 K105 [{["Id"] = "ControlsEmulatorMappings", ["Enabled"] = True, ["Title"] = "Edit Mappings", ["ZIndexBehavior"], ["Resizable"] = True, ["ZIndex"] = 10, ["Modal"] = True, ["Size"], ["MinSize"], ["OnClose"], ["PluginDesign"]}]
+      422 GETIMPORT                        R8 K28 [Enum.ZIndexBehavior.Sibling]
+      424 SETTABLEKS                       R8 R7 K26 ["ZIndexBehavior"]
+      426 GETIMPORT                        R8 K33 [Vector2.new]
+      428 LOADN                            R9 600
+      429 LOADN                            R10 620
+      430 CALL                             R8 2 1
+      431 SETTABLEKS                       R8 R7 K34 ["Size"]
+      433 GETIMPORT                        R8 K33 [Vector2.new]
+      435 LOADN                            R9 400
+      436 LOADN                            R10 400
+      437 CALL                             R8 2 1
+      438 SETTABLEKS                       R8 R7 K104 ["MinSize"]
+      440 SETTABLEKS                       R1 R7 K36 ["OnClose"]
+      442 GETUPVAL                         R9 12
+      443 JUMPIFNOT                        R9 ; [+4]
+      444 GETUPVAL                         R8 0
+      445 GETTABLEKS                       R8 R8 K44 ["design"]
+      447 JUMP                             ; [+1]
+      448 LOADNIL                          R8
+      449 SETTABLEKS                       R8 R7 K45 ["PluginDesign"]
+      451 DUPTABLE                         R8 K106 [{"InputTrackingWrapper", "StyleLink"}]
+      452 GETUPVAL                         R9 7
+      453 GETTABLEKS                       R9 R9 K16 ["createElement"]
+      455 GETUPVAL                         R10 16
+      456 NEWTABLE                         R11 0 0
+      458 DUPTABLE                         R12 K107 [{"KeyboardInputsForwarder", "MappingsDialog"}]
+      459 GETUPVAL                         R13 7
+      460 GETTABLEKS                       R13 R13 K16 ["createElement"]
+      462 GETUPVAL                         R14 17
+      463 CALL                             R13 1 1
+      464 SETTABLEKS                       R13 R12 K80 ["KeyboardInputsForwarder"]
+      466 GETUPVAL                         R13 7
+      467 GETTABLEKS                       R13 R13 K16 ["createElement"]
+      469 GETUPVAL                         R14 23
+      470 CALL                             R13 1 1
+      471 SETTABLEKS                       R13 R12 K14 ["MappingsDialog"]
+      473 CALL                             R9 3 1
+      474 SETTABLEKS                       R9 R8 K78 ["InputTrackingWrapper"]
+      476 GETUPVAL                         R10 12
+      477 JUMPIF                           R10 ; [+12]
+      478 GETUPVAL                         R9 7
+      479 GETTABLEKS                       R9 R9 K16 ["createElement"]
+      481 LOADK                            R10 K47 ["StyleLink"]
+      482 DUPTABLE                         R11 K96 [{"StyleSheet"}]
+      483 GETUPVAL                         R12 0
+      484 GETTABLEKS                       R12 R12 K44 ["design"]
+      486 SETTABLEKS                       R12 R11 K95 ["StyleSheet"]
+      488 CALL                             R9 2 1
+      489 JUMP                             ; [+1]
+      490 LOADNIL                          R9
+      491 SETTABLEKS                       R9 R8 K47 ["StyleLink"]
+      493 CALL                             R5 3 1
+      494 JUMP                             ; [+1]
+      495 LOADNIL                          R5
+      496 SETTABLEKS                       R5 R4 K14 ["MappingsDialog"]
+      498 CALL                             R2 2 -1
+      499 RETURN                           R2 -1
 
 PROTO_44:
         0 GETUPVAL                         R1 0

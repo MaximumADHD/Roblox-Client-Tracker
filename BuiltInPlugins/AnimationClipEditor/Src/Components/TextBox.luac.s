@@ -155,83 +155,85 @@ PROTO_9:
        72 GETTABLEKS                       R19 R19 K15 ["createElement"]
        74 LOADK                            R20 K28 ["TextBox"]
        75 NEWTABLE                         R21 32 0
-       77 GETIMPORT                        R22 K31 [UDim2.fromScale]
+       77 GETIMPORT                        R22 K31 [UDim2.new]
        79 LOADN                            R23 1
-       80 LOADN                            R24 1
-       81 CALL                             R22 2 1
-       82 SETTABLEKS                       R22 R21 K3 ["Size"]
-       84 LOADN                            R22 1
-       85 SETTABLEKS                       R22 R21 K32 ["BackgroundTransparency"]
-       87 LOADN                            R22 0
-       88 SETTABLEKS                       R22 R21 K33 ["BorderSizePixel"]
-       90 LOADB                            R22 1
-       91 SETTABLEKS                       R22 R21 K34 ["ClipsDescendants"]
-       93 SETTABLEKS                       R14 R21 K14 ["ClearTextOnFocus"]
-       95 GETTABLEKS                       R22 R2 K35 ["font"]
-       97 SETTABLEKS                       R22 R21 K36 ["Font"]
-       99 GETTABLEKS                       R22 R9 K37 ["textSize"]
-      101 SETTABLEKS                       R22 R21 K38 ["TextSize"]
-      103 GETTABLEKS                       R22 R9 K39 ["textColor"]
-      105 SETTABLEKS                       R22 R21 K40 ["TextColor3"]
-      107 SETTABLEKS                       R5 R21 K4 ["Text"]
-      109 SETTABLEKS                       R6 R21 K5 ["TextXAlignment"]
-      111 SETTABLEKS                       R12 R21 K41 ["TextEditable"]
-      113 GETUPVAL                         R22 0
-      114 GETTABLEKS                       R22 R22 K42 ["Ref"]
-      116 GETTABLEKS                       R23 R0 K43 ["textBoxRef"]
-      118 SETTABLE                         R23 R21 R22
-      119 GETUPVAL                         R22 0
-      120 GETTABLEKS                       R22 R22 K44 ["Change"]
-      122 GETTABLEKS                       R22 R22 K4 ["Text"]
-      124 JUMPIFNOT                        R12 ; [+3]
-      125 NEWCLOSURE                       R23 P0
-      126 CAPTURE                          VAL R10
-      127 JUMPIF                           R23 ; [+1]
-      128 LOADNIL                          R23
-      129 SETTABLE                         R23 R21 R22
-      130 GETUPVAL                         R22 0
-      131 GETTABLEKS                       R22 R22 K45 ["Event"]
-      133 GETTABLEKS                       R22 R22 K7 ["Focused"]
-      135 JUMPIFNOT                        R12 ; [+4]
-      136 NEWCLOSURE                       R23 P1
-      137 CAPTURE                          VAL R0
-      138 CAPTURE                          VAL R11
-      139 JUMPIF                           R23 ; [+1]
-      140 LOADNIL                          R23
-      141 SETTABLE                         R23 R21 R22
-      142 GETUPVAL                         R22 0
-      143 GETTABLEKS                       R22 R22 K45 ["Event"]
-      145 GETTABLEKS                       R22 R22 K46 ["FocusLost"]
-      147 JUMPIFNOT                        R12 ; [+4]
-      148 NEWCLOSURE                       R23 P2
-      149 CAPTURE                          VAL R0
-      150 CAPTURE                          VAL R11
-      151 JUMPIF                           R23 ; [+1]
-      152 LOADNIL                          R23
-      153 SETTABLE                         R23 R21 R22
-      154 GETUPVAL                         R22 0
-      155 GETTABLEKS                       R22 R22 K45 ["Event"]
-      157 GETTABLEKS                       R22 R22 K47 ["MouseEnter"]
-      159 JUMPIFNOT                        R12 ; [+3]
-      160 GETTABLEKS                       R23 R0 K48 ["mouseEnter"]
-      162 JUMPIF                           R23 ; [+1]
-      163 LOADNIL                          R23
-      164 SETTABLE                         R23 R21 R22
-      165 GETUPVAL                         R22 0
-      166 GETTABLEKS                       R22 R22 K45 ["Event"]
-      168 GETTABLEKS                       R22 R22 K49 ["MouseLeave"]
-      170 JUMPIFNOT                        R12 ; [+3]
-      171 GETTABLEKS                       R23 R0 K50 ["mouseLeave"]
-      173 JUMPIF                           R23 ; [+1]
-      174 LOADNIL                          R23
-      175 SETTABLE                         R23 R21 R22
-      176 GETUPVAL                         R23 0
-      177 GETTABLEKS                       R23 R23 K51 ["Children"]
-      179 GETTABLE                         R22 R1 R23
-      180 CALL                             R19 3 1
-      181 SETTABLEKS                       R19 R18 K4 ["Text"]
-      183 CALL                             R15 3 -1
-      184 RETURN                           R15 -1
+       80 LOADN                            R24 0
+       81 LOADN                            R25 1
+       82 LOADN                            R26 0
+       83 CALL                             R22 4 1
+       84 SETTABLEKS                       R22 R21 K3 ["Size"]
+       86 LOADN                            R22 1
+       87 SETTABLEKS                       R22 R21 K32 ["BackgroundTransparency"]
+       89 LOADN                            R22 0
+       90 SETTABLEKS                       R22 R21 K33 ["BorderSizePixel"]
+       92 LOADB                            R22 1
+       93 SETTABLEKS                       R22 R21 K34 ["ClipsDescendants"]
+       95 SETTABLEKS                       R14 R21 K14 ["ClearTextOnFocus"]
+       97 GETTABLEKS                       R22 R2 K35 ["font"]
+       99 SETTABLEKS                       R22 R21 K36 ["Font"]
+      101 GETTABLEKS                       R22 R9 K37 ["textSize"]
+      103 SETTABLEKS                       R22 R21 K38 ["TextSize"]
+      105 GETTABLEKS                       R22 R9 K39 ["textColor"]
+      107 SETTABLEKS                       R22 R21 K40 ["TextColor3"]
+      109 SETTABLEKS                       R5 R21 K4 ["Text"]
+      111 SETTABLEKS                       R6 R21 K5 ["TextXAlignment"]
+      113 SETTABLEKS                       R12 R21 K41 ["TextEditable"]
+      115 GETUPVAL                         R22 0
+      116 GETTABLEKS                       R22 R22 K42 ["Ref"]
+      118 GETTABLEKS                       R23 R0 K43 ["textBoxRef"]
+      120 SETTABLE                         R23 R21 R22
+      121 GETUPVAL                         R22 0
+      122 GETTABLEKS                       R22 R22 K44 ["Change"]
+      124 GETTABLEKS                       R22 R22 K4 ["Text"]
+      126 JUMPIFNOT                        R12 ; [+3]
+      127 NEWCLOSURE                       R23 P0
+      128 CAPTURE                          VAL R10
+      129 JUMPIF                           R23 ; [+1]
+      130 LOADNIL                          R23
+      131 SETTABLE                         R23 R21 R22
+      132 GETUPVAL                         R22 0
+      133 GETTABLEKS                       R22 R22 K45 ["Event"]
+      135 GETTABLEKS                       R22 R22 K7 ["Focused"]
+      137 JUMPIFNOT                        R12 ; [+4]
+      138 NEWCLOSURE                       R23 P1
+      139 CAPTURE                          VAL R0
+      140 CAPTURE                          VAL R11
+      141 JUMPIF                           R23 ; [+1]
+      142 LOADNIL                          R23
+      143 SETTABLE                         R23 R21 R22
+      144 GETUPVAL                         R22 0
+      145 GETTABLEKS                       R22 R22 K45 ["Event"]
+      147 GETTABLEKS                       R22 R22 K46 ["FocusLost"]
+      149 JUMPIFNOT                        R12 ; [+4]
+      150 NEWCLOSURE                       R23 P2
+      151 CAPTURE                          VAL R0
+      152 CAPTURE                          VAL R11
+      153 JUMPIF                           R23 ; [+1]
+      154 LOADNIL                          R23
+      155 SETTABLE                         R23 R21 R22
+      156 GETUPVAL                         R22 0
+      157 GETTABLEKS                       R22 R22 K45 ["Event"]
+      159 GETTABLEKS                       R22 R22 K47 ["MouseEnter"]
+      161 JUMPIFNOT                        R12 ; [+3]
+      162 GETTABLEKS                       R23 R0 K48 ["mouseEnter"]
+      164 JUMPIF                           R23 ; [+1]
+      165 LOADNIL                          R23
+      166 SETTABLE                         R23 R21 R22
+      167 GETUPVAL                         R22 0
+      168 GETTABLEKS                       R22 R22 K45 ["Event"]
+      170 GETTABLEKS                       R22 R22 K49 ["MouseLeave"]
+      172 JUMPIFNOT                        R12 ; [+3]
+      173 GETTABLEKS                       R23 R0 K50 ["mouseLeave"]
+      175 JUMPIF                           R23 ; [+1]
+      176 LOADNIL                          R23
+      177 SETTABLE                         R23 R21 R22
+      178 GETUPVAL                         R23 0
+      179 GETTABLEKS                       R23 R23 K51 ["Children"]
+      181 GETTABLE                         R22 R1 R23
+      182 CALL                             R19 3 1
+      183 SETTABLEKS                       R19 R18 K4 ["Text"]
+      185 CALL                             R15 3 -1
+      186 RETURN                           R15 -1
 
 MAIN:
         0 PREPVARARGS                      0

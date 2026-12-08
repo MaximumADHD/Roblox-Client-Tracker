@@ -267,22 +267,6 @@ PROTO_18:
         4 CALL                             R2 3 0
         5 RETURN                           R0 0
 
-PROTO_19:
-        0 GETUPVAL                         R2 0
-        1 LOADK                            R3 K0 ["FilterApplied"]
-        2 MOVE                             R4 R0
-        3 MOVE                             R5 R1
-        4 CALL                             R2 3 0
-        5 RETURN                           R0 0
-
-PROTO_20:
-        0 GETUPVAL                         R2 0
-        1 LOADK                            R3 K0 ["ViolationLearnMoreClicked"]
-        2 MOVE                             R4 R0
-        3 MOVE                             R5 R1
-        4 CALL                             R2 3 0
-        5 RETURN                           R0 0
-
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [script]
@@ -413,10 +397,4 @@ MAIN:
       184 DUPCLOSURE                       R17 K61 [PROTO_18]
       185 CAPTURE                          VAL R16
       186 SETTABLEKS                       R17 R14 K62 ["sendNavigationButtonClickedEvent"]
-      188 DUPCLOSURE                       R17 K63 [PROTO_19]
-      189 CAPTURE                          VAL R16
-      190 SETTABLEKS                       R17 R14 K64 ["sendFilterAppliedEvent"]
-      192 DUPCLOSURE                       R17 K65 [PROTO_20]
-      193 CAPTURE                          VAL R16
-      194 SETTABLEKS                       R17 R14 K66 ["sendViolationLearnMoreClickedEvent"]
-      196 RETURN                           R14 1
+      188 RETURN                           R14 1

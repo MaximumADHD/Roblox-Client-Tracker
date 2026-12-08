@@ -32,46 +32,59 @@ PROTO_2:
        19 RETURN                           R3 1
 
 PROTO_3:
-        0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["getSubWindow"]
-        3 CALL                             R2 0 1
-        4 LOADK                            R5 K1 ["MainContainer"]
-        5 LOADB                            R6 1
-        6 NAMECALL                         R3 R2 K2 ["FindFirstChild"]
-        8 CALL                             R3 3 1
-        9 MOVE                             R4 R3
-       10 JUMPIFNOT                        R4 ; [+5]
-       11 LOADK                            R6 K3 ["ScrollArea"]
-       12 LOADB                            R7 1
-       13 NAMECALL                         R4 R3 K2 ["FindFirstChild"]
-       15 CALL                             R4 3 1
-       16 MOVE                             R1 R4
-       17 JUMPIFNOT                        R1 ; [+6]
-       18 LOADK                            R7 K4 ["Content"]
-       19 LOADB                            R8 1
-       20 NAMECALL                         R5 R4 K2 ["FindFirstChild"]
-       22 CALL                             R5 3 1
-       23 MOVE                             R1 R5
-       24 JUMPIF                           R1 ; [+2]
-       25 LOADNIL                          R2
-       26 RETURN                           R2 1
-       27 GETUPVAL                         R2 1
-       28 GETTABLEKS                       R2 R2 K5 ["within"]
-       30 MOVE                             R3 R1
-       31 CALL                             R2 1 1
-       32 GETTABLEKS                       R2 R2 K6 ["queryByText"]
-       34 MOVE                             R3 R0
-       35 CALL                             R2 1 1
-       36 JUMPIF                           R2 ; [+2]
-       37 LOADNIL                          R3
-       38 RETURN                           R3 1
-       39 MOVE                             R3 R2
-       40 JUMPIFNOT                        R3 ; [+7]
-       41 GETTABLEKS                       R4 R3 K7 ["Parent"]
-       43 JUMPIFEQ                         R4 R1 ; [+4]
-       45 GETTABLEKS                       R3 R3 K7 ["Parent"]
-       47 JUMPBACK                         ; [-8]
-       48 RETURN                           R3 1
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+49]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K0 ["getSubWindow"]
+        6 CALL                             R2 0 1
+        7 LOADK                            R5 K1 ["MainContainer"]
+        8 LOADB                            R6 1
+        9 NAMECALL                         R3 R2 K2 ["FindFirstChild"]
+       11 CALL                             R3 3 1
+       12 MOVE                             R4 R3
+       13 JUMPIFNOT                        R4 ; [+5]
+       14 LOADK                            R6 K3 ["ScrollArea"]
+       15 LOADB                            R7 1
+       16 NAMECALL                         R4 R3 K2 ["FindFirstChild"]
+       18 CALL                             R4 3 1
+       19 MOVE                             R1 R4
+       20 JUMPIFNOT                        R1 ; [+6]
+       21 LOADK                            R7 K4 ["Content"]
+       22 LOADB                            R8 1
+       23 NAMECALL                         R5 R4 K2 ["FindFirstChild"]
+       25 CALL                             R5 3 1
+       26 MOVE                             R1 R5
+       27 JUMPIF                           R1 ; [+2]
+       28 LOADNIL                          R2
+       29 RETURN                           R2 1
+       30 GETUPVAL                         R2 2
+       31 GETTABLEKS                       R2 R2 K5 ["within"]
+       33 MOVE                             R3 R1
+       34 CALL                             R2 1 1
+       35 GETTABLEKS                       R2 R2 K6 ["queryByText"]
+       37 MOVE                             R3 R0
+       38 CALL                             R2 1 1
+       39 JUMPIF                           R2 ; [+2]
+       40 LOADNIL                          R3
+       41 RETURN                           R3 1
+       42 MOVE                             R3 R2
+       43 JUMPIFNOT                        R3 ; [+7]
+       44 GETTABLEKS                       R4 R3 K7 ["Parent"]
+       46 JUMPIFEQ                         R4 R1 ; [+4]
+       48 GETTABLEKS                       R3 R3 K7 ["Parent"]
+       50 JUMPBACK                         ; [-8]
+       51 RETURN                           R3 1
+       52 GETUPVAL                         R2 1
+       53 GETTABLEKS                       R2 R2 K0 ["getSubWindow"]
+       55 CALL                             R2 0 1
+       56 GETTABLEKS                       R2 R2 K8 ["SolidBackground"]
+       58 GETTABLEKS                       R2 R2 K9 ["Contents"]
+       60 GETTABLEKS                       R2 R2 K9 ["Contents"]
+       62 GETTABLEKS                       R2 R2 K9 ["Contents"]
+       64 GETTABLEKS                       R2 R2 K10 ["Scroller"]
+       66 GETTABLE                         R1 R2 R0
+       67 RETURN                           R1 1
 
 PROTO_4:
         0 GETUPVAL                         R1 0
@@ -81,14 +94,30 @@ PROTO_4:
         5 JUMPIF                           R1 ; [+2]
         6 LOADNIL                          R2
         7 RETURN                           R2 1
-        8 LOADK                            R4 K1 ["TextLabel"]
-        9 NAMECALL                         R2 R1 K2 ["FindFirstChildWhichIsA"]
-       11 CALL                             R2 2 1
-       12 JUMPIFNOT                        R2 ; [+3]
-       13 GETTABLEKS                       R3 R2 K3 ["Text"]
-       15 JUMPIF                           R3 ; [+1]
-       16 LOADNIL                          R3
-       17 RETURN                           R3 1
+        8 GETUPVAL                         R2 1
+        9 CALL                             R2 0 1
+       10 JUMPIFNOT                        R2 ; [+10]
+       11 LOADK                            R4 K1 ["TextLabel"]
+       12 NAMECALL                         R2 R1 K2 ["FindFirstChildWhichIsA"]
+       14 CALL                             R2 2 1
+       15 JUMPIFNOT                        R2 ; [+3]
+       16 GETTABLEKS                       R3 R2 K3 ["Text"]
+       18 JUMPIF                           R3 ; [+1]
+       19 LOADNIL                          R3
+       20 RETURN                           R3 1
+       21 LOADK                            R4 K4 ["ItemNames"]
+       22 NAMECALL                         R2 R1 K5 ["FindFirstChild"]
+       24 CALL                             R2 2 1
+       25 JUMPIF                           R2 ; [+2]
+       26 LOADNIL                          R3
+       27 RETURN                           R3 1
+       28 LOADK                            R5 K6 ["Warning"]
+       29 NAMECALL                         R3 R2 K5 ["FindFirstChild"]
+       31 CALL                             R3 2 1
+       32 MOVE                             R4 R3
+       33 JUMPIFNOT                        R4 ; [+2]
+       34 GETTABLEKS                       R4 R3 K3 ["Text"]
+       36 RETURN                           R4 1
 
 PROTO_5:
         0 GETUPVAL                         R2 0
@@ -98,36 +127,57 @@ PROTO_5:
         5 JUMPIF                           R2 ; [+2]
         6 LOADNIL                          R3
         7 RETURN                           R3 1
-        8 LOADNIL                          R3
-        9 JUMPIFNOT                        R1 ; [+12]
-       10 LOADK                            R6 K1 ["Row"]
-       11 NAMECALL                         R4 R2 K2 ["FindFirstChild"]
-       13 CALL                             R4 2 1
-       14 MOVE                             R5 R4
-       15 JUMPIFNOT                        R5 ; [+4]
-       16 LOADK                            R7 K3 ["AssetInfo"]
-       17 NAMECALL                         R5 R4 K2 ["FindFirstChild"]
-       19 CALL                             R5 2 1
-       20 MOVE                             R3 R5
-       21 JUMP                             ; [+5]
-       22 LOADK                            R6 K3 ["AssetInfo"]
-       23 NAMECALL                         R4 R2 K2 ["FindFirstChild"]
-       25 CALL                             R4 2 1
-       26 MOVE                             R3 R4
-       27 MOVE                             R4 R3
-       28 JUMPIFNOT                        R4 ; [+4]
-       29 LOADK                            R6 K4 ["AssetTypeSubtitle"]
-       30 NAMECALL                         R4 R3 K2 ["FindFirstChild"]
-       32 CALL                             R4 2 1
-       33 JUMPIFNOT                        R4 ; [+8]
-       34 LOADK                            R8 K5 ["TextLabel"]
-       35 NAMECALL                         R6 R4 K6 ["IsA"]
-       37 CALL                             R6 2 1
-       38 JUMPIFNOT                        R6 ; [+3]
-       39 GETTABLEKS                       R5 R4 K7 ["Text"]
-       41 JUMPIF                           R5 ; [+1]
-       42 LOADNIL                          R5
-       43 RETURN                           R5 1
+        8 GETUPVAL                         R3 1
+        9 CALL                             R3 0 1
+       10 JUMPIFNOT                        R3 ; [+36]
+       11 LOADNIL                          R3
+       12 JUMPIFNOT                        R1 ; [+12]
+       13 LOADK                            R6 K1 ["Row"]
+       14 NAMECALL                         R4 R2 K2 ["FindFirstChild"]
+       16 CALL                             R4 2 1
+       17 MOVE                             R5 R4
+       18 JUMPIFNOT                        R5 ; [+4]
+       19 LOADK                            R7 K3 ["AssetInfo"]
+       20 NAMECALL                         R5 R4 K2 ["FindFirstChild"]
+       22 CALL                             R5 2 1
+       23 MOVE                             R3 R5
+       24 JUMP                             ; [+5]
+       25 LOADK                            R6 K3 ["AssetInfo"]
+       26 NAMECALL                         R4 R2 K2 ["FindFirstChild"]
+       28 CALL                             R4 2 1
+       29 MOVE                             R3 R4
+       30 MOVE                             R4 R3
+       31 JUMPIFNOT                        R4 ; [+4]
+       32 LOADK                            R6 K4 ["AssetTypeSubtitle"]
+       33 NAMECALL                         R4 R3 K2 ["FindFirstChild"]
+       35 CALL                             R4 2 1
+       36 JUMPIFNOT                        R4 ; [+8]
+       37 LOADK                            R8 K5 ["TextLabel"]
+       38 NAMECALL                         R6 R4 K6 ["IsA"]
+       40 CALL                             R6 2 1
+       41 JUMPIFNOT                        R6 ; [+3]
+       42 GETTABLEKS                       R5 R4 K7 ["Text"]
+       44 JUMPIF                           R5 ; [+1]
+       45 LOADNIL                          R5
+       46 RETURN                           R5 1
+       47 LOADK                            R5 K8 ["ItemNames"]
+       48 NAMECALL                         R3 R2 K2 ["FindFirstChild"]
+       50 CALL                             R3 2 1
+       51 JUMPIF                           R3 ; [+2]
+       52 LOADNIL                          R4
+       53 RETURN                           R4 1
+       54 LOADK                            R6 K9 ["Subtitle"]
+       55 NAMECALL                         R4 R3 K2 ["FindFirstChild"]
+       57 CALL                             R4 2 1
+       58 JUMPIFNOT                        R4 ; [+8]
+       59 LOADK                            R8 K5 ["TextLabel"]
+       60 NAMECALL                         R6 R4 K6 ["IsA"]
+       62 CALL                             R6 2 1
+       63 JUMPIFNOT                        R6 ; [+3]
+       64 GETTABLEKS                       R5 R4 K7 ["Text"]
+       66 JUMPIF                           R5 ; [+1]
+       67 LOADNIL                          R5
+       68 RETURN                           R5 1
 
 PROTO_6:
         0 LOADK                            R3 K0 ["TextButton"]
@@ -309,6 +359,87 @@ PROTO_9:
        49 RETURN                           R6 1
 
 PROTO_10:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
+        3 GETUPVAL                         R1 1
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
+
+PROTO_11:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["clickInstance"]
+        3 GETUPVAL                         R1 1
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
+
+PROTO_12:
+        0 GETUPVAL                         R0 0
+        1 NAMECALL                         R0 R0 K0 ["GetChildren"]
+        3 CALL                             R0 1 3
+        4 FORGPREP                         R0
+        5 GETUPVAL                         R5 1
+        6 JUMPIFEQ                         R4 R5 ; [+9]
+        8 LOADK                            R7 K1 ["Frame"]
+        9 NAMECALL                         R5 R4 K2 ["IsA"]
+       11 CALL                             R5 2 1
+       12 JUMPIFNOT                        R5 ; [+3]
+       13 LOADB                            R5 0
+       14 SETTABLEKS                       R5 R4 K3 ["Visible"]
+       16 FORGLOOP                         R0 2 ; [-12]
+       18 GETUPVAL                         R0 2
+       19 GETTABLEKS                       R0 R0 K4 ["act"]
+       21 NEWCLOSURE                       R1 P0
+       22 CAPTURE                          UPVAL U3
+       23 CAPTURE                          UPVAL U4
+       24 CALL                             R0 1 0
+       25 RETURN                           R0 0
+
+PROTO_13:
+        0 GETTABLEKS                       R1 R0 K0 ["SelectInput"]
+        2 GETUPVAL                         R2 0
+        3 GETTABLEKS                       R2 R2 K1 ["act"]
+        5 NEWCLOSURE                       R3 P0
+        6 CAPTURE                          UPVAL U1
+        7 CAPTURE                          VAL R1
+        8 CALL                             R2 1 0
+        9 GETUPVAL                         R2 2
+       10 GETTABLEKS                       R2 R2 K2 ["getSubWindow"]
+       12 CALL                             R2 0 1
+       13 GETTABLEKS                       R2 R2 K3 ["TopLevelDetector"]
+       15 GETTABLEKS                       R2 R2 K4 ["ScrollBlocker"]
+       17 GETTABLEKS                       R2 R2 K5 ["Menu"]
+       19 GETTABLEKS                       R2 R2 K6 ["Contents"]
+       21 GETTABLEKS                       R2 R2 K7 ["Container"]
+       23 NEWTABLE                         R3 0 0
+       25 NAMECALL                         R4 R2 K8 ["GetChildren"]
+       27 CALL                             R4 1 3
+       28 FORGPREP                         R4
+       29 LOADK                            R11 K9 ["Frame"]
+       30 NAMECALL                         R9 R8 K10 ["IsA"]
+       32 CALL                             R9 2 1
+       33 JUMPIFNOT                        R9 ; [+26]
+       34 GETTABLEKS                       R9 R8 K6 ["Contents"]
+       36 GETTABLEKS                       R9 R9 K11 ["TextButton"]
+       38 GETTABLEKS                       R11 R8 K12 ["Name"]
+       40 FASTCALL1                        TONUMBER R11 ; [+2]
+       41 GETIMPORT                        R10 K14 [tonumber]
+       43 CALL                             R10 1 1
+       44 DUPTABLE                         R11 K17 [{"label", "click"}]
+       45 GETTABLEKS                       R12 R9 K18 ["Label"]
+       47 GETTABLEKS                       R12 R12 K19 ["Text"]
+       49 SETTABLEKS                       R12 R11 K15 ["label"]
+       51 NEWCLOSURE                       R12 P1
+       52 CAPTURE                          VAL R2
+       53 CAPTURE                          VAL R8
+       54 CAPTURE                          UPVAL U0
+       55 CAPTURE                          UPVAL U1
+       56 CAPTURE                          VAL R9
+       57 SETTABLEKS                       R12 R11 K16 ["click"]
+       59 SETTABLE                         R11 R3 R10
+       60 FORGLOOP                         R4 2 ; [-32]
+       62 RETURN                           R3 1
+
+PROTO_14:
         0 MOVE                             R2 R0
         1 LOADNIL                          R3
         2 LOADNIL                          R4
@@ -350,51 +481,113 @@ PROTO_10:
        52 CALL                             R3 -1 0
        53 RETURN                           R0 0
 
-PROTO_11:
-        0 GETUPVAL                         R1 0
-        1 MOVE                             R2 R0
-        2 LOADK                            R3 K0 ["ambiguous-asset-type"]
-        3 CALL                             R1 2 1
-        4 RETURN                           R1 1
-
-PROTO_12:
-        0 GETUPVAL                         R1 0
-        1 MOVE                             R2 R0
-        2 LOADK                            R3 K0 ["lone-mesh-part-asset-type"]
-        3 CALL                             R1 2 1
-        4 RETURN                           R1 1
-
-PROTO_13:
-        0 GETUPVAL                         R2 0
-        1 GETTABLEKS                       R2 R2 K0 ["within"]
-        3 MOVE                             R3 R0
-        4 CALL                             R2 1 1
-        5 GETTABLEKS                       R2 R2 K1 ["queryByTestId"]
-        7 LOADK                            R3 K2 ["lone-mesh-part-attachment--control"]
-        8 CALL                             R2 1 1
-        9 JUMPIFNOTEQKNIL                  R2 ; [+2]
-       11 LOADB                            R1 0 +1
-       12 LOADB                            R1 1
-       13 RETURN                           R1 1
-
-PROTO_14:
-        0 GETUPVAL                         R1 0
-        1 MOVE                             R2 R0
-        2 LOADK                            R3 K0 ["lone-mesh-part-attachment"]
-        3 CALL                             R1 2 1
-        4 RETURN                           R1 1
-
 PROTO_15:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+5]
+        3 GETUPVAL                         R1 1
+        4 MOVE                             R2 R0
+        5 LOADK                            R3 K0 ["ambiguous-asset-type"]
+        6 CALL                             R1 2 1
+        7 RETURN                           R1 1
+        8 GETUPVAL                         R1 2
+        9 GETTABLEKS                       R1 R1 K1 ["openDropdown"]
+       11 GETTABLEKS                       R2 R0 K2 ["Children"]
+       13 GETTABLEKS                       R2 R2 K3 ["Dropdown"]
+       15 GETTABLEKS                       R2 R2 K4 ["DropdownMenu"]
+       17 CALL                             R1 1 -1
+       18 RETURN                           R1 -1
+
+PROTO_16:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+5]
+        3 GETUPVAL                         R1 1
+        4 MOVE                             R2 R0
+        5 LOADK                            R3 K0 ["lone-mesh-part-asset-type"]
+        6 CALL                             R1 2 1
+        7 RETURN                           R1 1
+        8 GETUPVAL                         R1 2
+        9 GETTABLEKS                       R1 R1 K1 ["openDropdown"]
+       11 GETTABLEKS                       R2 R0 K2 ["Children"]
+       13 GETTABLEKS                       R2 R2 K2 ["Children"]
+       15 GETTABLEKS                       R2 R2 K3 ["AssetTypeDropdown"]
+       17 CALL                             R1 1 -1
+       18 RETURN                           R1 -1
+
+PROTO_17:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+14]
+        3 GETUPVAL                         R2 1
+        4 GETTABLEKS                       R2 R2 K0 ["within"]
+        6 MOVE                             R3 R0
+        7 CALL                             R2 1 1
+        8 GETTABLEKS                       R2 R2 K1 ["queryByTestId"]
+       10 LOADK                            R3 K2 ["lone-mesh-part-attachment--control"]
+       11 CALL                             R2 1 1
+       12 JUMPIFNOTEQKNIL                  R2 ; [+2]
+       14 LOADB                            R1 0 +1
+       15 LOADB                            R1 1
+       16 RETURN                           R1 1
+       17 GETTABLEKS                       R2 R0 K3 ["Children"]
+       19 GETTABLEKS                       R2 R2 K3 ["Children"]
+       21 LOADK                            R4 K4 ["AttachmentDropdown"]
+       22 NAMECALL                         R2 R2 K5 ["FindFirstChild"]
+       24 CALL                             R2 2 1
+       25 JUMPIFNOTEQKNIL                  R2 ; [+2]
+       27 LOADB                            R1 0 +1
+       28 LOADB                            R1 1
+       29 RETURN                           R1 1
+
+PROTO_18:
+        0 GETUPVAL                         R1 0
+        1 CALL                             R1 0 1
+        2 JUMPIFNOT                        R1 ; [+5]
+        3 GETUPVAL                         R1 1
+        4 MOVE                             R2 R0
+        5 LOADK                            R3 K0 ["lone-mesh-part-attachment"]
+        6 CALL                             R1 2 1
+        7 RETURN                           R1 1
+        8 GETUPVAL                         R1 2
+        9 GETTABLEKS                       R1 R1 K1 ["openDropdown"]
+       11 GETTABLEKS                       R2 R0 K2 ["Children"]
+       13 GETTABLEKS                       R2 R2 K2 ["Children"]
+       15 GETTABLEKS                       R2 R2 K3 ["AttachmentDropdown"]
+       17 CALL                             R1 1 -1
+       18 RETURN                           R1 -1
+
+PROTO_19:
         0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["clickButtonInDialog"]
+        1 GETTABLEKS                       R0 R0 K0 ["clickStyledDialogButton"]
         3 GETUPVAL                         R1 1
         4 GETTABLEKS                       R1 R1 K1 ["getSubWindow"]
         6 CALL                             R1 0 1
-        7 LOADK                            R2 K2 ["Save"]
+        7 LOADN                            R2 2
         8 CALL                             R0 2 0
         9 RETURN                           R0 0
 
-PROTO_16:
+PROTO_20:
+        0 GETUPVAL                         R0 0
+        1 CALL                             R0 0 1
+        2 JUMPIFNOT                        R0 ; [+10]
+        3 GETUPVAL                         R0 1
+        4 GETTABLEKS                       R0 R0 K0 ["clickButtonInDialog"]
+        6 GETUPVAL                         R1 2
+        7 GETTABLEKS                       R1 R1 K1 ["getSubWindow"]
+        9 CALL                             R1 0 1
+       10 LOADK                            R2 K2 ["Save"]
+       11 CALL                             R0 2 0
+       12 RETURN                           R0 0
+       13 GETUPVAL                         R0 3
+       14 GETTABLEKS                       R0 R0 K3 ["act"]
+       16 NEWCLOSURE                       R1 P0
+       17 CAPTURE                          UPVAL U1
+       18 CAPTURE                          UPVAL U2
+       19 CALL                             R0 1 0
+       20 RETURN                           R0 0
+
+PROTO_21:
         0 NEWTABLE                         R1 16 0
         2 NEWCLOSURE                       R2 P0
         3 CAPTURE                          VAL R0
@@ -404,44 +597,61 @@ PROTO_16:
         8 SETTABLEKS                       R2 R1 K1 ["getSubWindow"]
        10 DUPCLOSURE                       R2 K2 [PROTO_2]
        11 NEWCLOSURE                       R3 P3
-       12 CAPTURE                          VAL R1
-       13 CAPTURE                          UPVAL U0
-       14 SETTABLEKS                       R3 R1 K3 ["getEntry"]
-       16 NEWCLOSURE                       R3 P4
-       17 CAPTURE                          VAL R1
-       18 SETTABLEKS                       R3 R1 K4 ["getWarningText"]
-       20 NEWCLOSURE                       R3 P5
-       21 CAPTURE                          VAL R1
-       22 SETTABLEKS                       R3 R1 K5 ["getEntrySubtitleText"]
-       24 DUPCLOSURE                       R3 K6 [PROTO_6]
-       25 DUPCLOSURE                       R4 K7 [PROTO_8]
-       26 CAPTURE                          UPVAL U0
-       27 CAPTURE                          VAL R3
-       28 CAPTURE                          UPVAL U1
-       29 NEWCLOSURE                       R5 P8
-       30 CAPTURE                          UPVAL U0
-       31 CAPTURE                          UPVAL U1
-       32 CAPTURE                          VAL R1
-       33 CAPTURE                          VAL R4
-       34 DUPCLOSURE                       R6 K8 [PROTO_10]
-       35 SETTABLEKS                       R6 R1 K9 ["clickMatchingDropdownEntry"]
-       37 NEWCLOSURE                       R6 P10
-       38 CAPTURE                          VAL R5
-       39 SETTABLEKS                       R6 R1 K10 ["openAmbiguousAssetTypeDropdown"]
-       41 NEWCLOSURE                       R6 P11
-       42 CAPTURE                          VAL R5
-       43 SETTABLEKS                       R6 R1 K11 ["openLoneMeshPartAssetTypeDropdown"]
-       45 DUPCLOSURE                       R6 K12 [PROTO_13]
-       46 CAPTURE                          UPVAL U0
-       47 SETTABLEKS                       R6 R1 K13 ["attachmentDropdownExists"]
-       49 NEWCLOSURE                       R6 P13
-       50 CAPTURE                          VAL R5
-       51 SETTABLEKS                       R6 R1 K14 ["openAttachmentDropdown"]
-       53 NEWCLOSURE                       R6 P14
-       54 CAPTURE                          VAL R0
+       12 CAPTURE                          UPVAL U0
+       13 CAPTURE                          VAL R1
+       14 CAPTURE                          UPVAL U1
+       15 SETTABLEKS                       R3 R1 K3 ["getEntry"]
+       17 NEWCLOSURE                       R3 P4
+       18 CAPTURE                          VAL R1
+       19 CAPTURE                          UPVAL U0
+       20 SETTABLEKS                       R3 R1 K4 ["getWarningText"]
+       22 NEWCLOSURE                       R3 P5
+       23 CAPTURE                          VAL R1
+       24 CAPTURE                          UPVAL U0
+       25 SETTABLEKS                       R3 R1 K5 ["getEntrySubtitleText"]
+       27 DUPCLOSURE                       R3 K6 [PROTO_6]
+       28 DUPCLOSURE                       R4 K7 [PROTO_8]
+       29 CAPTURE                          UPVAL U1
+       30 CAPTURE                          VAL R3
+       31 CAPTURE                          UPVAL U2
+       32 NEWCLOSURE                       R5 P8
+       33 CAPTURE                          UPVAL U1
+       34 CAPTURE                          UPVAL U2
+       35 CAPTURE                          VAL R1
+       36 CAPTURE                          VAL R4
+       37 NEWCLOSURE                       R6 P9
+       38 CAPTURE                          UPVAL U3
+       39 CAPTURE                          UPVAL U4
+       40 CAPTURE                          VAL R1
+       41 SETTABLEKS                       R6 R1 K8 ["openDropdown"]
+       43 DUPCLOSURE                       R6 K9 [PROTO_14]
+       44 SETTABLEKS                       R6 R1 K10 ["clickMatchingDropdownEntry"]
+       46 NEWCLOSURE                       R6 P11
+       47 CAPTURE                          UPVAL U0
+       48 CAPTURE                          VAL R5
+       49 CAPTURE                          VAL R1
+       50 SETTABLEKS                       R6 R1 K11 ["openAmbiguousAssetTypeDropdown"]
+       52 NEWCLOSURE                       R6 P12
+       53 CAPTURE                          UPVAL U0
+       54 CAPTURE                          VAL R5
        55 CAPTURE                          VAL R1
-       56 SETTABLEKS                       R6 R1 K15 ["clickOk"]
-       58 RETURN                           R1 1
+       56 SETTABLEKS                       R6 R1 K12 ["openLoneMeshPartAssetTypeDropdown"]
+       58 DUPCLOSURE                       R6 K13 [PROTO_17]
+       59 CAPTURE                          UPVAL U0
+       60 CAPTURE                          UPVAL U1
+       61 SETTABLEKS                       R6 R1 K14 ["attachmentDropdownExists"]
+       63 NEWCLOSURE                       R6 P14
+       64 CAPTURE                          UPVAL U0
+       65 CAPTURE                          VAL R5
+       66 CAPTURE                          VAL R1
+       67 SETTABLEKS                       R6 R1 K15 ["openAttachmentDropdown"]
+       69 NEWCLOSURE                       R6 P15
+       70 CAPTURE                          UPVAL U0
+       71 CAPTURE                          VAL R0
+       72 CAPTURE                          VAL R1
+       73 CAPTURE                          UPVAL U3
+       74 SETTABLEKS                       R6 R1 K16 ["clickOk"]
+       76 RETURN                           R1 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -451,16 +661,34 @@ MAIN:
         6 CALL                             R0 2 1
         7 GETIMPORT                        R1 K5 [require]
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["Dev"]
-       13 GETTABLEKS                       R2 R2 K8 ["ReactTestingLibrary"]
-       15 CALL                             R1 1 1
-       16 GETIMPORT                        R2 K5 [require]
-       18 GETTABLEKS                       R3 R0 K9 ["Src"]
-       20 GETTABLEKS                       R3 R3 K10 ["Testing"]
-       22 GETTABLEKS                       R3 R3 K11 ["PreviewerTestHelpers"]
-       24 GETTABLEKS                       R3 R3 K12 ["clickFoundationButton"]
-       26 CALL                             R2 1 1
-       27 DUPCLOSURE                       R3 K13 [PROTO_16]
-       28 CAPTURE                          VAL R1
-       29 CAPTURE                          VAL R2
-       30 RETURN                           R3 1
+       11 GETTABLEKS                       R2 R2 K7 ["ReactRoblox"]
+       13 CALL                             R1 1 1
+       14 GETIMPORT                        R2 K5 [require]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["Dev"]
+       20 GETTABLEKS                       R3 R3 K9 ["ReactTestingLibrary"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K10 ["Src"]
+       27 GETTABLEKS                       R4 R4 K11 ["Testing"]
+       29 GETTABLEKS                       R4 R4 K12 ["PreviewerTestHelpers"]
+       31 GETTABLEKS                       R4 R4 K13 ["testInput"]
+       33 CALL                             R3 1 1
+       34 GETIMPORT                        R4 K5 [require]
+       36 GETTABLEKS                       R5 R0 K10 ["Src"]
+       38 GETTABLEKS                       R5 R5 K11 ["Testing"]
+       40 GETTABLEKS                       R5 R5 K12 ["PreviewerTestHelpers"]
+       42 GETTABLEKS                       R5 R5 K14 ["clickFoundationButton"]
+       44 CALL                             R4 1 1
+       45 GETIMPORT                        R5 K5 [require]
+       47 GETTABLEKS                       R6 R0 K10 ["Src"]
+       49 GETTABLEKS                       R6 R6 K15 ["Flags"]
+       51 GETTABLEKS                       R6 R6 K16 ["getFFlagAvatarPreviewerUpdateDialogUI"]
+       53 CALL                             R5 1 1
+       54 DUPCLOSURE                       R6 K17 [PROTO_21]
+       55 CAPTURE                          VAL R5
+       56 CAPTURE                          VAL R2
+       57 CAPTURE                          VAL R4
+       58 CAPTURE                          VAL R1
+       59 CAPTURE                          VAL R3
+       60 RETURN                           R6 1

@@ -121,7 +121,7 @@ PROTO_3:
       104 CALL                             R9 2 1
       105 SETTABLEKS                       R9 R8 K12 ["OffensiveItem"]
       107 GETUPVAL                         R9 1
-      108 JUMPIFNOT                        R9 ; [+34]
+      108 JUMPIFNOT                        R9 ; [+36]
       109 GETUPVAL                         R9 0
       110 GETTABLEKS                       R9 R9 K6 ["createElement"]
       112 GETUPVAL                         R10 5
@@ -133,22 +133,24 @@ PROTO_3:
       120 MOVE                             R13 R1
       121 SETTABLEKS                       R13 R12 K13 ["Image"]
       123 SETTABLEKS                       R12 R11 K28 ["Style"]
-      125 GETIMPORT                        R12 K31 [UDim2.fromOffset]
-      127 LOADN                            R13 200
+      125 GETIMPORT                        R12 K30 [UDim2.new]
+      127 LOADN                            R13 0
       128 LOADN                            R14 200
-      129 CALL                             R12 2 1
-      130 SETTABLEKS                       R12 R11 K32 ["Size"]
-      132 NAMECALL                         R12 R4 K21 ["getNextOrder"]
-      134 CALL                             R12 1 1
-      135 SETTABLEKS                       R12 R11 K8 ["LayoutOrder"]
-      137 GETUPVAL                         R12 0
-      138 GETTABLEKS                       R12 R12 K9 ["Tag"]
-      140 LOADK                            R13 K22 ["X-FitY"]
-      141 SETTABLE                         R13 R11 R12
-      142 CALL                             R9 2 1
-      143 SETTABLEKS                       R9 R8 K13 ["Image"]
-      145 CALL                             R5 3 -1
-      146 RETURN                           R5 -1
+      129 LOADN                            R15 0
+      130 LOADN                            R16 200
+      131 CALL                             R12 4 1
+      132 SETTABLEKS                       R12 R11 K31 ["Size"]
+      134 NAMECALL                         R12 R4 K21 ["getNextOrder"]
+      136 CALL                             R12 1 1
+      137 SETTABLEKS                       R12 R11 K8 ["LayoutOrder"]
+      139 GETUPVAL                         R12 0
+      140 GETTABLEKS                       R12 R12 K9 ["Tag"]
+      142 LOADK                            R13 K22 ["X-FitY"]
+      143 SETTABLE                         R13 R11 R12
+      144 CALL                             R9 2 1
+      145 SETTABLEKS                       R9 R8 K13 ["Image"]
+      147 CALL                             R5 3 -1
+      148 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

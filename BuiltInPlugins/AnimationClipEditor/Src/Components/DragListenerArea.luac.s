@@ -112,55 +112,57 @@ PROTO_8:
         2 GETTABLEKS                       R2 R0 K1 ["props"]
         4 GETTABLEKS                       R3 R1 K2 ["Dragging"]
         6 GETTABLEKS                       R4 R2 K3 ["Size"]
-        8 JUMPIF                           R4 ; [+5]
-        9 GETIMPORT                        R4 K6 [UDim2.fromScale]
+        8 JUMPIF                           R4 ; [+7]
+        9 GETIMPORT                        R4 K6 [UDim2.new]
        11 LOADN                            R5 1
-       12 LOADN                            R6 1
-       13 CALL                             R4 2 1
-       14 GETTABLEKS                       R5 R2 K7 ["AnchorPoint"]
-       16 JUMPIF                           R5 ; [+3]
-       17 GETIMPORT                        R5 K10 [Vector2.new]
-       19 CALL                             R5 0 1
-       20 GETUPVAL                         R6 0
-       21 GETTABLEKS                       R6 R6 K11 ["createElement"]
-       23 LOADK                            R7 K12 ["ImageButton"]
-       24 NEWTABLE                         R8 8 0
-       26 SETTABLEKS                       R4 R8 K3 ["Size"]
-       28 SETTABLEKS                       R5 R8 K7 ["AnchorPoint"]
-       30 LOADN                            R9 1
-       31 SETTABLEKS                       R9 R8 K13 ["ImageTransparency"]
-       33 LOADN                            R9 1
-       34 SETTABLEKS                       R9 R8 K14 ["BackgroundTransparency"]
-       36 GETUPVAL                         R9 0
-       37 GETTABLEKS                       R9 R9 K15 ["Event"]
-       39 GETTABLEKS                       R9 R9 K16 ["MouseEnter"]
-       41 GETTABLEKS                       R10 R0 K17 ["onMouseEnter"]
-       43 SETTABLE                         R10 R8 R9
-       44 GETUPVAL                         R9 0
-       45 GETTABLEKS                       R9 R9 K15 ["Event"]
-       47 GETTABLEKS                       R9 R9 K18 ["MouseLeave"]
-       49 GETTABLEKS                       R10 R0 K19 ["onMouseLeave"]
-       51 SETTABLE                         R10 R8 R9
-       52 GETUPVAL                         R9 0
-       53 GETTABLEKS                       R9 R9 K15 ["Event"]
-       55 GETTABLEKS                       R9 R9 K20 ["MouseButton1Down"]
-       57 GETTABLEKS                       R10 R0 K21 ["startDragging"]
-       59 SETTABLE                         R10 R8 R9
-       60 DUPTABLE                         R9 K23 [{"Target"}]
-       61 MOVE                             R10 R3
-       62 JUMPIFNOT                        R10 ; [+14]
-       63 GETUPVAL                         R10 0
-       64 GETTABLEKS                       R10 R10 K11 ["createElement"]
-       66 GETUPVAL                         R11 1
-       67 DUPTABLE                         R12 K26 [{"OnDragMoved", "OnDragEnded"}]
-       68 GETTABLEKS                       R13 R0 K27 ["onDragMoved"]
-       70 SETTABLEKS                       R13 R12 K24 ["OnDragMoved"]
-       72 GETTABLEKS                       R13 R0 K28 ["stopDragging"]
-       74 SETTABLEKS                       R13 R12 K25 ["OnDragEnded"]
-       76 CALL                             R10 2 1
-       77 SETTABLEKS                       R10 R9 K22 ["Target"]
-       79 CALL                             R6 3 -1
-       80 RETURN                           R6 -1
+       12 LOADN                            R6 0
+       13 LOADN                            R7 1
+       14 LOADN                            R8 0
+       15 CALL                             R4 4 1
+       16 GETTABLEKS                       R5 R2 K7 ["AnchorPoint"]
+       18 JUMPIF                           R5 ; [+3]
+       19 GETIMPORT                        R5 K9 [Vector2.new]
+       21 CALL                             R5 0 1
+       22 GETUPVAL                         R6 0
+       23 GETTABLEKS                       R6 R6 K10 ["createElement"]
+       25 LOADK                            R7 K11 ["ImageButton"]
+       26 NEWTABLE                         R8 8 0
+       28 SETTABLEKS                       R4 R8 K3 ["Size"]
+       30 SETTABLEKS                       R5 R8 K7 ["AnchorPoint"]
+       32 LOADN                            R9 1
+       33 SETTABLEKS                       R9 R8 K12 ["ImageTransparency"]
+       35 LOADN                            R9 1
+       36 SETTABLEKS                       R9 R8 K13 ["BackgroundTransparency"]
+       38 GETUPVAL                         R9 0
+       39 GETTABLEKS                       R9 R9 K14 ["Event"]
+       41 GETTABLEKS                       R9 R9 K15 ["MouseEnter"]
+       43 GETTABLEKS                       R10 R0 K16 ["onMouseEnter"]
+       45 SETTABLE                         R10 R8 R9
+       46 GETUPVAL                         R9 0
+       47 GETTABLEKS                       R9 R9 K14 ["Event"]
+       49 GETTABLEKS                       R9 R9 K17 ["MouseLeave"]
+       51 GETTABLEKS                       R10 R0 K18 ["onMouseLeave"]
+       53 SETTABLE                         R10 R8 R9
+       54 GETUPVAL                         R9 0
+       55 GETTABLEKS                       R9 R9 K14 ["Event"]
+       57 GETTABLEKS                       R9 R9 K19 ["MouseButton1Down"]
+       59 GETTABLEKS                       R10 R0 K20 ["startDragging"]
+       61 SETTABLE                         R10 R8 R9
+       62 DUPTABLE                         R9 K22 [{"Target"}]
+       63 MOVE                             R10 R3
+       64 JUMPIFNOT                        R10 ; [+14]
+       65 GETUPVAL                         R10 0
+       66 GETTABLEKS                       R10 R10 K10 ["createElement"]
+       68 GETUPVAL                         R11 1
+       69 DUPTABLE                         R12 K25 [{"OnDragMoved", "OnDragEnded"}]
+       70 GETTABLEKS                       R13 R0 K26 ["onDragMoved"]
+       72 SETTABLEKS                       R13 R12 K23 ["OnDragMoved"]
+       74 GETTABLEKS                       R13 R0 K27 ["stopDragging"]
+       76 SETTABLEKS                       R13 R12 K24 ["OnDragEnded"]
+       78 CALL                             R10 2 1
+       79 SETTABLEKS                       R10 R9 K21 ["Target"]
+       81 CALL                             R6 3 -1
+       82 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

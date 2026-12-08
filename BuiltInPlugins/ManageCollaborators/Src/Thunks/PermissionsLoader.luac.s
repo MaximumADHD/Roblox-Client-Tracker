@@ -324,7 +324,7 @@ PROTO_8:
        33 GETUPVAL                         R3 6
        34 NAMECALL                         R3 R3 K8 ["GetUserId"]
        36 CALL                             R3 1 1
-       37 JUMPIFNOTEQ                      R2 R3 ; [+31]
+       37 JUMPIFNOTEQ                      R2 R3 ; [+39]
        39 GETUPVAL                         R3 7
        40 NAMECALL                         R3 R3 K9 ["clearCache"]
        42 CALL                             R3 1 0
@@ -340,16 +340,22 @@ PROTO_8:
        54 CALL                             R4 -1 0
        55 RETURN                           R0 0
        56 GETIMPORT                        R1 K12 [Enum.CreatorType.User]
-       58 JUMPIFNOTEQ                      R0 R1 ; [+10]
+       58 JUMPIFNOTEQ                      R0 R1 ; [+18]
        60 GETUPVAL                         R1 9
        61 CALL                             R1 0 0
-       62 GETUPVAL                         R1 2
-       63 GETUPVAL                         R3 10
-       64 GETUPVAL                         R4 1
-       65 CALL                             R3 1 -1
-       66 NAMECALL                         R1 R1 K1 ["dispatch"]
-       68 CALL                             R1 -1 0
-       69 RETURN                           R0 0
+       62 GETUPVAL                         R1 10
+       63 GETTABLEKS                       R1 R1 K13 ["fflagAddPlayTesterPermission"]
+       65 JUMPIFNOT                        R1 ; [+11]
+       66 GETUPVAL                         R1 10
+       67 GETTABLEKS                       R1 R1 K14 ["fflagEarlyTesterEligibilityFilter"]
+       69 JUMPIFNOT                        R1 ; [+7]
+       70 GETUPVAL                         R1 2
+       71 GETUPVAL                         R3 11
+       72 GETUPVAL                         R4 1
+       73 CALL                             R3 1 -1
+       74 NAMECALL                         R1 R1 K1 ["dispatch"]
+       76 CALL                             R1 -1 0
+       77 RETURN                           R0 0
 
 PROTO_9:
         0 GETUPVAL                         R0 0
@@ -379,22 +385,25 @@ PROTO_10:
 
 PROTO_11:
         0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["getCreatorType"]
-        4 CALL                             R0 2 1
-        5 GETIMPORT                        R1 K4 [Enum.CreatorType.User]
-        7 JUMPIFNOTEQ                      R0 R1 ; [+13]
-        9 GETUPVAL                         R0 2
-       10 GETUPVAL                         R2 1
-       11 NAMECALL                         R0 R0 K5 ["getPlayTesters"]
-       13 CALL                             R0 2 1
-       14 GETUPVAL                         R1 3
-       15 GETUPVAL                         R3 4
-       16 MOVE                             R4 R0
-       17 CALL                             R3 1 -1
-       18 NAMECALL                         R1 R1 K6 ["dispatch"]
-       20 CALL                             R1 -1 0
-       21 RETURN                           R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["fflagAddPlayTesterPermission"]
+        3 JUMPIFNOT                        R0 ; [+21]
+        4 GETUPVAL                         R0 1
+        5 GETUPVAL                         R2 2
+        6 NAMECALL                         R0 R0 K1 ["getCreatorType"]
+        8 CALL                             R0 2 1
+        9 GETIMPORT                        R1 K5 [Enum.CreatorType.User]
+       11 JUMPIFNOTEQ                      R0 R1 ; [+13]
+       13 GETUPVAL                         R0 3
+       14 GETUPVAL                         R2 2
+       15 NAMECALL                         R0 R0 K6 ["getPlayTesters"]
+       17 CALL                             R0 2 1
+       18 GETUPVAL                         R1 4
+       19 GETUPVAL                         R3 5
+       20 MOVE                             R4 R0
+       21 CALL                             R3 1 -1
+       22 NAMECALL                         R1 R1 K7 ["dispatch"]
+       24 CALL                             R1 -1 0
+       25 RETURN                           R0 0
 
 PROTO_12:
         0 GETUPVAL                         R0 0
@@ -490,7 +499,7 @@ PROTO_16:
        63 CALL                             R5 -1 0
        64 RETURN                           R0 0
        65 NEWTABLE                         R5 0 0
-       67 JUMPIFEQKNIL                     R4 ; [+61]
+       67 JUMPIFEQKNIL                     R4 ; [+65]
        69 NEWCLOSURE                       R7 P1
        70 CAPTURE                          VAL R1
        71 CAPTURE                          VAL R2
@@ -511,50 +520,53 @@ PROTO_16:
        89 CALL                             R8 -1 0
        90 RETURN                           R0 0
        91 MOVE                             R5 R7
-       92 GETUPVAL                         R8 6
-       93 MOVE                             R10 R2
-       94 NAMECALL                         R8 R8 K21 ["getOwnerId"]
-       96 CALL                             R8 2 1
-       97 GETUPVAL                         R9 7
-       98 NAMECALL                         R9 R9 K22 ["GetUserId"]
-      100 CALL                             R9 1 1
-      101 JUMPIFEQ                         R8 R9 ; [+27]
-      103 NEWCLOSURE                       R9 P2
-      104 CAPTURE                          VAL R1
-      105 CAPTURE                          VAL R2
-      106 CAPTURE                          VAL R4
-      107 FASTPCALL                        pcall 1 ; [+2]
-      108 GETIMPORT                        R8 K9 [pcall]
-      110 CALL                             R8 1 2
-      111 JUMPIF                           R8 ; [+5]
-      112 GETIMPORT                        R10 K17 [warn]
-      114 LOADK                            R11 K23 ["getCanAssignRole failed"]
-      115 MOVE                             R12 R9
-      116 CALL                             R10 2 0
-      117 GETUPVAL                         R10 4
-      118 GETUPVAL                         R12 8
-      119 MOVE                             R13 R8
-      120 JUMPIFNOT                        R13 ; [+4]
-      121 JUMPIFEQKB                       R9 TRUE ; [+2]
-      123 LOADB                            R13 0 +1
-      124 LOADB                            R13 1
-      125 CALL                             R12 1 -1
-      126 NAMECALL                         R10 R10 K19 ["dispatch"]
-      128 CALL                             R10 -1 0
-      129 GETUPVAL                         R6 4
-      130 GETUPVAL                         R8 9
-      131 MOVE                             R9 R4
-      132 MOVE                             R10 R5
-      133 CALL                             R8 2 -1
-      134 NAMECALL                         R6 R6 K19 ["dispatch"]
-      136 CALL                             R6 -1 0
-      137 GETUPVAL                         R6 4
-      138 GETUPVAL                         R8 10
-      139 MOVE                             R9 R5
-      140 CALL                             R8 1 -1
-      141 NAMECALL                         R6 R6 K19 ["dispatch"]
-      143 CALL                             R6 -1 0
-      144 RETURN                           R0 0
+       92 GETUPVAL                         R8 2
+       93 GETTABLEKS                       R8 R8 K21 ["fflagEarlyTestersRoleAssigners"]
+       95 JUMPIFNOT                        R8 ; [+37]
+       96 GETUPVAL                         R8 6
+       97 MOVE                             R10 R2
+       98 NAMECALL                         R8 R8 K22 ["getOwnerId"]
+      100 CALL                             R8 2 1
+      101 GETUPVAL                         R9 7
+      102 NAMECALL                         R9 R9 K23 ["GetUserId"]
+      104 CALL                             R9 1 1
+      105 JUMPIFEQ                         R8 R9 ; [+27]
+      107 NEWCLOSURE                       R9 P2
+      108 CAPTURE                          VAL R1
+      109 CAPTURE                          VAL R2
+      110 CAPTURE                          VAL R4
+      111 FASTPCALL                        pcall 1 ; [+2]
+      112 GETIMPORT                        R8 K9 [pcall]
+      114 CALL                             R8 1 2
+      115 JUMPIF                           R8 ; [+5]
+      116 GETIMPORT                        R10 K17 [warn]
+      118 LOADK                            R11 K24 ["getCanAssignRole failed"]
+      119 MOVE                             R12 R9
+      120 CALL                             R10 2 0
+      121 GETUPVAL                         R10 4
+      122 GETUPVAL                         R12 8
+      123 MOVE                             R13 R8
+      124 JUMPIFNOT                        R13 ; [+4]
+      125 JUMPIFEQKB                       R9 TRUE ; [+2]
+      127 LOADB                            R13 0 +1
+      128 LOADB                            R13 1
+      129 CALL                             R12 1 -1
+      130 NAMECALL                         R10 R10 K19 ["dispatch"]
+      132 CALL                             R10 -1 0
+      133 GETUPVAL                         R6 4
+      134 GETUPVAL                         R8 9
+      135 MOVE                             R9 R4
+      136 MOVE                             R10 R5
+      137 CALL                             R8 2 -1
+      138 NAMECALL                         R6 R6 K19 ["dispatch"]
+      140 CALL                             R6 -1 0
+      141 GETUPVAL                         R6 4
+      142 GETUPVAL                         R8 10
+      143 MOVE                             R9 R5
+      144 CALL                             R8 1 -1
+      145 NAMECALL                         R6 R6 K19 ["dispatch"]
+      147 CALL                             R6 -1 0
+      148 RETURN                           R0 0
 
 PROTO_17:
         0 GETTABLEKS                       R2 R1 K0 ["gameMetadataController"]
@@ -600,42 +612,44 @@ PROTO_17:
        50 CAPTURE                          VAL R4
        51 CAPTURE                          UPVAL U10
        52 CAPTURE                          VAL R9
-       53 CAPTURE                          UPVAL U11
-       54 NEWCLOSURE                       R14 P3
-       55 CAPTURE                          VAL R2
-       56 CAPTURE                          VAL R8
-       57 CAPTURE                          VAL R0
-       58 CAPTURE                          UPVAL U12
-       59 NEWCLOSURE                       R15 P4
-       60 CAPTURE                          VAL R2
-       61 CAPTURE                          VAL R8
-       62 CAPTURE                          VAL R0
-       63 CAPTURE                          UPVAL U13
-       64 NEWCLOSURE                       R16 P5
-       65 CAPTURE                          VAL R2
-       66 CAPTURE                          VAL R8
-       67 CAPTURE                          VAL R7
-       68 CAPTURE                          VAL R0
-       69 CAPTURE                          UPVAL U14
-       70 NEWCLOSURE                       R17 P6
-       71 CAPTURE                          VAL R5
-       72 CAPTURE                          VAL R8
-       73 CAPTURE                          VAL R0
-       74 CAPTURE                          UPVAL U15
-       75 NEWCLOSURE                       R18 P7
-       76 CAPTURE                          VAL R2
-       77 CAPTURE                          VAL R8
-       78 CAPTURE                          UPVAL U4
-       79 CAPTURE                          VAL R1
-       80 CAPTURE                          VAL R0
-       81 CAPTURE                          UPVAL U16
-       82 CAPTURE                          VAL R3
-       83 CAPTURE                          UPVAL U6
-       84 CAPTURE                          UPVAL U17
-       85 CAPTURE                          UPVAL U18
-       86 CAPTURE                          UPVAL U19
-       87 SETLIST                          R10 R11 8 [1]
-       89 RETURN                           R10 1
+       53 CAPTURE                          UPVAL U4
+       54 CAPTURE                          UPVAL U11
+       55 NEWCLOSURE                       R14 P3
+       56 CAPTURE                          VAL R2
+       57 CAPTURE                          VAL R8
+       58 CAPTURE                          VAL R0
+       59 CAPTURE                          UPVAL U12
+       60 NEWCLOSURE                       R15 P4
+       61 CAPTURE                          VAL R2
+       62 CAPTURE                          VAL R8
+       63 CAPTURE                          VAL R0
+       64 CAPTURE                          UPVAL U13
+       65 NEWCLOSURE                       R16 P5
+       66 CAPTURE                          UPVAL U4
+       67 CAPTURE                          VAL R2
+       68 CAPTURE                          VAL R8
+       69 CAPTURE                          VAL R7
+       70 CAPTURE                          VAL R0
+       71 CAPTURE                          UPVAL U14
+       72 NEWCLOSURE                       R17 P6
+       73 CAPTURE                          VAL R5
+       74 CAPTURE                          VAL R8
+       75 CAPTURE                          VAL R0
+       76 CAPTURE                          UPVAL U15
+       77 NEWCLOSURE                       R18 P7
+       78 CAPTURE                          VAL R2
+       79 CAPTURE                          VAL R8
+       80 CAPTURE                          UPVAL U4
+       81 CAPTURE                          VAL R1
+       82 CAPTURE                          VAL R0
+       83 CAPTURE                          UPVAL U16
+       84 CAPTURE                          VAL R3
+       85 CAPTURE                          UPVAL U6
+       86 CAPTURE                          UPVAL U17
+       87 CAPTURE                          UPVAL U18
+       88 CAPTURE                          UPVAL U19
+       89 SETLIST                          R10 R11 8 [1]
+       91 RETURN                           R10 1
 
 PROTO_18:
         0 GETUPVAL                         R1 0

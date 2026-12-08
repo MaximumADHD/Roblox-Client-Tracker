@@ -83,57 +83,59 @@ PROTO_5:
        22 DUPTABLE                         R8 K11 [{["AutomaticSize"], ["BackgroundTransparency"] = 1, ["Size"], ["LayoutOrder"]}]
        23 GETIMPORT                        R9 K14 [Enum.AutomaticSize.Y]
        25 SETTABLEKS                       R9 R8 K7 ["AutomaticSize"]
-       27 GETIMPORT                        R9 K17 [UDim2.fromScale]
+       27 GETIMPORT                        R9 K17 [UDim2.new]
        29 LOADN                            R10 1
-       30 LOADN                            R11 1
-       31 CALL                             R9 2 1
-       32 SETTABLEKS                       R9 R8 K10 ["Size"]
-       34 SETTABLEKS                       R3 R8 K2 ["LayoutOrder"]
-       36 GETUPVAL                         R9 1
-       37 GETTABLEKS                       R9 R9 K18 ["Dictionary"]
-       39 GETTABLEKS                       R9 R9 K19 ["join"]
-       41 MOVE                             R10 R2
-       42 DUPTABLE                         R11 K22 [{"Padding", "Layout"}]
-       43 GETUPVAL                         R12 0
-       44 GETTABLEKS                       R12 R12 K5 ["createElement"]
-       46 LOADK                            R13 K23 ["UIPadding"]
-       47 DUPTABLE                         R14 K26 [{"PaddingLeft", "PaddingRight"}]
-       48 GETIMPORT                        R15 K29 [UDim.new]
-       50 LOADN                            R16 0
-       51 LOADN                            R17 20
-       52 CALL                             R15 2 1
-       53 SETTABLEKS                       R15 R14 K24 ["PaddingLeft"]
-       55 GETIMPORT                        R15 K29 [UDim.new]
-       57 LOADN                            R16 0
-       58 LOADN                            R17 20
-       59 CALL                             R15 2 1
-       60 SETTABLEKS                       R15 R14 K25 ["PaddingRight"]
-       62 CALL                             R12 2 1
-       63 SETTABLEKS                       R12 R11 K20 ["Padding"]
-       65 MOVE                             R12 R4
-       66 JUMPIFNOT                        R12 ; [+26]
-       67 GETUPVAL                         R12 0
-       68 GETTABLEKS                       R12 R12 K5 ["createElement"]
-       70 LOADK                            R13 K30 ["UIListLayout"]
-       71 NEWTABLE                         R14 4 0
-       73 GETIMPORT                        R15 K29 [UDim.new]
-       75 LOADN                            R16 0
-       76 LOADN                            R17 15
-       77 CALL                             R15 2 1
-       78 SETTABLEKS                       R15 R14 K20 ["Padding"]
-       80 GETIMPORT                        R15 K32 [Enum.SortOrder.LayoutOrder]
-       82 SETTABLEKS                       R15 R14 K31 ["SortOrder"]
-       84 GETUPVAL                         R15 0
-       85 GETTABLEKS                       R15 R15 K33 ["Change"]
-       87 GETTABLEKS                       R15 R15 K34 ["AbsoluteContentSize"]
-       89 NEWCLOSURE                       R16 P0
-       90 CAPTURE                          VAL R5
-       91 SETTABLE                         R16 R14 R15
-       92 CALL                             R12 2 1
-       93 SETTABLEKS                       R12 R11 K21 ["Layout"]
-       95 CALL                             R9 2 -1
-       96 CALL                             R6 -1 -1
-       97 RETURN                           R6 -1
+       30 LOADN                            R11 0
+       31 LOADN                            R12 1
+       32 LOADN                            R13 0
+       33 CALL                             R9 4 1
+       34 SETTABLEKS                       R9 R8 K10 ["Size"]
+       36 SETTABLEKS                       R3 R8 K2 ["LayoutOrder"]
+       38 GETUPVAL                         R9 1
+       39 GETTABLEKS                       R9 R9 K18 ["Dictionary"]
+       41 GETTABLEKS                       R9 R9 K19 ["join"]
+       43 MOVE                             R10 R2
+       44 DUPTABLE                         R11 K22 [{"Padding", "Layout"}]
+       45 GETUPVAL                         R12 0
+       46 GETTABLEKS                       R12 R12 K5 ["createElement"]
+       48 LOADK                            R13 K23 ["UIPadding"]
+       49 DUPTABLE                         R14 K26 [{"PaddingLeft", "PaddingRight"}]
+       50 GETIMPORT                        R15 K28 [UDim.new]
+       52 LOADN                            R16 0
+       53 LOADN                            R17 20
+       54 CALL                             R15 2 1
+       55 SETTABLEKS                       R15 R14 K24 ["PaddingLeft"]
+       57 GETIMPORT                        R15 K28 [UDim.new]
+       59 LOADN                            R16 0
+       60 LOADN                            R17 20
+       61 CALL                             R15 2 1
+       62 SETTABLEKS                       R15 R14 K25 ["PaddingRight"]
+       64 CALL                             R12 2 1
+       65 SETTABLEKS                       R12 R11 K20 ["Padding"]
+       67 MOVE                             R12 R4
+       68 JUMPIFNOT                        R12 ; [+26]
+       69 GETUPVAL                         R12 0
+       70 GETTABLEKS                       R12 R12 K5 ["createElement"]
+       72 LOADK                            R13 K29 ["UIListLayout"]
+       73 NEWTABLE                         R14 4 0
+       75 GETIMPORT                        R15 K28 [UDim.new]
+       77 LOADN                            R16 0
+       78 LOADN                            R17 15
+       79 CALL                             R15 2 1
+       80 SETTABLEKS                       R15 R14 K20 ["Padding"]
+       82 GETIMPORT                        R15 K31 [Enum.SortOrder.LayoutOrder]
+       84 SETTABLEKS                       R15 R14 K30 ["SortOrder"]
+       86 GETUPVAL                         R15 0
+       87 GETTABLEKS                       R15 R15 K32 ["Change"]
+       89 GETTABLEKS                       R15 R15 K33 ["AbsoluteContentSize"]
+       91 NEWCLOSURE                       R16 P0
+       92 CAPTURE                          VAL R5
+       93 SETTABLE                         R16 R14 R15
+       94 CALL                             R12 2 1
+       95 SETTABLEKS                       R12 R11 K21 ["Layout"]
+       97 CALL                             R9 2 -1
+       98 CALL                             R6 -1 -1
+       99 RETURN                           R6 -1
 
 PROTO_6:
         0 GETUPVAL                         R2 0

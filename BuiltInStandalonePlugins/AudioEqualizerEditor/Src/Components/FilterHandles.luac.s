@@ -164,7 +164,7 @@ PROTO_6:
       119 GETTABLEKS                       R15 R0 K4 ["FilterHook"]
       121 GETTABLEKS                       R14 R15 K16 ["gain"]
       123 MOVE                             R15 R3
-      124 JUMPIFNOT                        R15 ; [+53]
+      124 JUMPIFNOT                        R15 ; [+55]
       125 GETUPVAL                         R15 8
       126 GETTABLEKS                       R15 R15 K17 ["createElement"]
       128 GETUPVAL                         R16 9
@@ -176,32 +176,34 @@ PROTO_6:
       135 LOADN                            R22 0
       136 CALL                             R18 4 1
       137 SETTABLEKS                       R18 R17 K22 ["Position"]
-      139 GETIMPORT                        R18 K30 [UDim2.fromScale]
+      139 GETIMPORT                        R18 K28 [UDim2.new]
       141 LOADN                            R19 1
-      142 LOADN                            R20 1
-      143 CALL                             R18 2 1
-      144 SETTABLEKS                       R18 R17 K23 ["Size"]
-      146 DUPTABLE                         R18 K32 [{"Control"}]
-      147 GETUPVAL                         R19 8
-      148 GETTABLEKS                       R19 R19 K17 ["createElement"]
-      150 GETUPVAL                         R20 10
-      151 DUPTABLE                         R21 K41 [{["Position"], ["Label"] = "F", ["DragTarget"], ["OnDragStart"], ["OnMoved"], ["OnDragEnd"], ["OnRightClick"], ["OnScroll"]}]
-      152 GETIMPORT                        R22 K43 [Vector2.new]
-      154 GETTABLEKS                       R23 R0 K4 ["FilterHook"]
-      156 GETTABLEKS                       R23 R23 K44 ["frequency"]
-      158 MOVE                             R24 R14
-      159 CALL                             R22 2 1
-      160 SETTABLEKS                       R22 R21 K22 ["Position"]
-      162 SETTABLEKS                       R4 R21 K35 ["DragTarget"]
-      164 SETTABLEKS                       R8 R21 K36 ["OnDragStart"]
-      166 SETTABLEKS                       R10 R21 K37 ["OnMoved"]
-      168 SETTABLEKS                       R9 R21 K38 ["OnDragEnd"]
-      170 SETTABLEKS                       R12 R21 K39 ["OnRightClick"]
-      172 SETTABLEKS                       R13 R21 K40 ["OnScroll"]
-      174 CALL                             R19 2 1
-      175 SETTABLEKS                       R19 R18 K31 ["Control"]
-      177 CALL                             R15 3 1
-      178 RETURN                           R15 1
+      142 LOADN                            R20 0
+      143 LOADN                            R21 1
+      144 LOADN                            R22 0
+      145 CALL                             R18 4 1
+      146 SETTABLEKS                       R18 R17 K23 ["Size"]
+      148 DUPTABLE                         R18 K30 [{"Control"}]
+      149 GETUPVAL                         R19 8
+      150 GETTABLEKS                       R19 R19 K17 ["createElement"]
+      152 GETUPVAL                         R20 10
+      153 DUPTABLE                         R21 K39 [{["Position"], ["Label"] = "F", ["DragTarget"], ["OnDragStart"], ["OnMoved"], ["OnDragEnd"], ["OnRightClick"], ["OnScroll"]}]
+      154 GETIMPORT                        R22 K41 [Vector2.new]
+      156 GETTABLEKS                       R23 R0 K4 ["FilterHook"]
+      158 GETTABLEKS                       R23 R23 K42 ["frequency"]
+      160 MOVE                             R24 R14
+      161 CALL                             R22 2 1
+      162 SETTABLEKS                       R22 R21 K22 ["Position"]
+      164 SETTABLEKS                       R4 R21 K33 ["DragTarget"]
+      166 SETTABLEKS                       R8 R21 K34 ["OnDragStart"]
+      168 SETTABLEKS                       R10 R21 K35 ["OnMoved"]
+      170 SETTABLEKS                       R9 R21 K36 ["OnDragEnd"]
+      172 SETTABLEKS                       R12 R21 K37 ["OnRightClick"]
+      174 SETTABLEKS                       R13 R21 K38 ["OnScroll"]
+      176 CALL                             R19 2 1
+      177 SETTABLEKS                       R19 R18 K29 ["Control"]
+      179 CALL                             R15 3 1
+      180 RETURN                           R15 1
 
 MAIN:
         0 PREPVARARGS                      0

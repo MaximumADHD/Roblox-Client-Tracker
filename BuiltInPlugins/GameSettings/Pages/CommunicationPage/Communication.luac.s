@@ -489,93 +489,108 @@ MAIN:
        97 LOADK                            R16 K26 ["GuiService"]
        98 NAMECALL                         R14 R14 K27 ["GetService"]
       100 CALL                             R14 2 1
-      101 GETIMPORT                        R15 K4 [require]
-      103 GETIMPORT                        R16 K1 [script]
-      105 GETTABLEKS                       R16 R16 K2 ["Parent"]
-      107 GETTABLEKS                       R16 R16 K28 ["links"]
-      109 CALL                             R15 1 1
-      110 GETTABLEKS                       R16 R15 K29 ["audio"]
-      112 GETTABLEKS                       R17 R15 K30 ["video"]
-      114 GETTABLEKS                       R18 R15 K31 ["link1"]
-      116 GETTABLEKS                       R19 R15 K32 ["link2"]
-      118 GETTABLEKS                       R20 R15 K33 ["link3"]
-      120 GETTABLEKS                       R21 R13 K34 ["getAvatarChatAudioEnabledKeyName"]
-      122 MOVE                             R22 R21
-      123 CALL                             R22 0 1
-      124 GETTABLEKS                       R23 R13 K35 ["getAvatarChatVideoEnabledKeyName"]
-      126 MOVE                             R24 R23
-      127 CALL                             R24 0 1
-      128 GETTABLEKS                       R25 R13 K36 ["getChatGroupApiEnabledKeyName"]
-      130 MOVE                             R26 R25
-      131 CALL                             R26 0 1
-      132 GETIMPORT                        R27 K1 [script]
-      134 GETTABLEKS                       R27 R27 K37 ["Name"]
-      136 DUPCLOSURE                       R28 K38 [PROTO_1]
-      137 CAPTURE                          VAL R22
-      138 CAPTURE                          VAL R24
-      139 CAPTURE                          VAL R26
-      140 DUPCLOSURE                       R29 K39 [PROTO_3]
-      141 DUPCLOSURE                       R30 K40 [PROTO_4]
-      142 CAPTURE                          VAL R22
-      143 CAPTURE                          VAL R24
-      144 CAPTURE                          VAL R26
-      145 DUPCLOSURE                       R31 K41 [PROTO_5]
-      146 CAPTURE                          VAL R22
-      147 CAPTURE                          VAL R24
-      148 CAPTURE                          VAL R26
-      149 GETTABLEKS                       R32 R1 K42 ["PureComponent"]
-      151 GETIMPORT                        R34 K1 [script]
-      153 GETTABLEKS                       R34 R34 K37 ["Name"]
-      155 NAMECALL                         R32 R32 K43 ["extend"]
-      157 CALL                             R32 2 1
-      158 DUPCLOSURE                       R33 K44 [PROTO_15]
-      159 CAPTURE                          VAL R10
-      160 CAPTURE                          VAL R14
-      161 CAPTURE                          VAL R16
-      162 CAPTURE                          VAL R17
-      163 CAPTURE                          VAL R18
-      164 CAPTURE                          VAL R19
-      165 CAPTURE                          VAL R20
-      166 CAPTURE                          VAL R1
-      167 CAPTURE                          VAL R7
-      168 CAPTURE                          VAL R11
-      169 CAPTURE                          VAL R28
-      170 CAPTURE                          VAL R29
-      171 CAPTURE                          VAL R27
-      172 SETTABLEKS                       R33 R32 K45 ["render"]
-      174 MOVE                             R33 R6
-      175 DUPTABLE                         R34 K48 [{"Stylizer", "Localization", "Dialog"}]
-      176 JUMPIFNOT                        R4 ; [+2]
-      177 LOADNIL                          R35
-      178 JUMP                             ; [+2]
-      179 GETTABLEKS                       R35 R5 K46 ["Stylizer"]
-      181 SETTABLEKS                       R35 R34 K46 ["Stylizer"]
-      183 GETTABLEKS                       R35 R5 K47 ["Localization"]
-      185 SETTABLEKS                       R35 R34 K47 ["Localization"]
-      187 SETTABLEKS                       R8 R34 K16 ["Dialog"]
-      189 CALL                             R33 1 1
-      190 MOVE                             R34 R32
-      191 CALL                             R33 1 1
-      192 MOVE                             R32 R33
-      193 GETIMPORT                        R33 K4 [require]
-      195 GETTABLEKS                       R34 R0 K9 ["Src"]
-      197 GETTABLEKS                       R34 R34 K49 ["Networking"]
-      199 GETTABLEKS                       R34 R34 K50 ["settingFromState"]
-      201 CALL                             R33 1 1
-      202 GETTABLEKS                       R34 R2 K51 ["connect"]
-      204 DUPCLOSURE                       R35 K52 [PROTO_17]
-      205 CAPTURE                          VAL R33
-      206 CAPTURE                          VAL R22
-      207 CAPTURE                          VAL R24
-      208 CAPTURE                          VAL R26
-      209 DUPCLOSURE                       R36 K53 [PROTO_20]
-      210 CAPTURE                          VAL R12
-      211 CAPTURE                          VAL R22
-      212 CAPTURE                          VAL R24
-      213 CAPTURE                          VAL R26
-      214 CALL                             R34 2 1
-      215 MOVE                             R35 R32
-      216 CALL                             R34 1 1
-      217 MOVE                             R32 R34
-      218 SETTABLEKS                       R27 R32 K54 ["LocalizationId"]
-      220 RETURN                           R32 1
+      101 GETIMPORT                        R15 K25 [game]
+      103 LOADK                            R17 K28 ["AvatarChatSettingsAudioLink"]
+      104 LOADK                            R18 K29 ["https://developer.roblox.com/articles/chat-with-avatars-audio"]
+      105 NAMECALL                         R15 R15 K30 ["DefineFastString"]
+      107 CALL                             R15 3 1
+      108 GETIMPORT                        R16 K25 [game]
+      110 LOADK                            R18 K31 ["AvatarChatSettingsVideoLink"]
+      111 LOADK                            R19 K32 ["https://developer.roblox.com/articles/chat-with-avatars-video"]
+      112 NAMECALL                         R16 R16 K30 ["DefineFastString"]
+      114 CALL                             R16 3 1
+      115 GETIMPORT                        R17 K25 [game]
+      117 LOADK                            R19 K33 ["ChatGroupApiLink1"]
+      118 LOADK                            R20 K34 ["https://help.roblox.com/hc/articles/115004647846-Roblox-Terms-of-Use"]
+      119 NAMECALL                         R17 R17 K30 ["DefineFastString"]
+      121 CALL                             R17 3 1
+      122 GETIMPORT                        R18 K25 [game]
+      124 LOADK                            R20 K35 ["ChatGroupApiLink2"]
+      125 LOADK                            R21 K36 ["https://help.roblox.com/hc/articles/203313410-Roblox-Community-Standards"]
+      126 NAMECALL                         R18 R18 K30 ["DefineFastString"]
+      128 CALL                             R18 3 1
+      129 GETIMPORT                        R19 K25 [game]
+      131 LOADK                            R21 K37 ["ChatGroupApiLink3"]
+      132 LOADK                            R22 K38 [""]
+      133 NAMECALL                         R19 R19 K30 ["DefineFastString"]
+      135 CALL                             R19 3 1
+      136 GETTABLEKS                       R20 R13 K39 ["getAvatarChatAudioEnabledKeyName"]
+      138 MOVE                             R21 R20
+      139 CALL                             R21 0 1
+      140 GETTABLEKS                       R22 R13 K40 ["getAvatarChatVideoEnabledKeyName"]
+      142 MOVE                             R23 R22
+      143 CALL                             R23 0 1
+      144 GETTABLEKS                       R24 R13 K41 ["getChatGroupApiEnabledKeyName"]
+      146 MOVE                             R25 R24
+      147 CALL                             R25 0 1
+      148 GETIMPORT                        R26 K1 [script]
+      150 GETTABLEKS                       R26 R26 K42 ["Name"]
+      152 DUPCLOSURE                       R27 K43 [PROTO_1]
+      153 CAPTURE                          VAL R21
+      154 CAPTURE                          VAL R23
+      155 CAPTURE                          VAL R25
+      156 DUPCLOSURE                       R28 K44 [PROTO_3]
+      157 DUPCLOSURE                       R29 K45 [PROTO_4]
+      158 CAPTURE                          VAL R21
+      159 CAPTURE                          VAL R23
+      160 CAPTURE                          VAL R25
+      161 DUPCLOSURE                       R30 K46 [PROTO_5]
+      162 CAPTURE                          VAL R21
+      163 CAPTURE                          VAL R23
+      164 CAPTURE                          VAL R25
+      165 GETTABLEKS                       R31 R1 K47 ["PureComponent"]
+      167 GETIMPORT                        R33 K1 [script]
+      169 GETTABLEKS                       R33 R33 K42 ["Name"]
+      171 NAMECALL                         R31 R31 K48 ["extend"]
+      173 CALL                             R31 2 1
+      174 DUPCLOSURE                       R32 K49 [PROTO_15]
+      175 CAPTURE                          VAL R10
+      176 CAPTURE                          VAL R14
+      177 CAPTURE                          VAL R15
+      178 CAPTURE                          VAL R16
+      179 CAPTURE                          VAL R17
+      180 CAPTURE                          VAL R18
+      181 CAPTURE                          VAL R19
+      182 CAPTURE                          VAL R1
+      183 CAPTURE                          VAL R7
+      184 CAPTURE                          VAL R11
+      185 CAPTURE                          VAL R27
+      186 CAPTURE                          VAL R28
+      187 CAPTURE                          VAL R26
+      188 SETTABLEKS                       R32 R31 K50 ["render"]
+      190 MOVE                             R32 R6
+      191 DUPTABLE                         R33 K53 [{"Stylizer", "Localization", "Dialog"}]
+      192 JUMPIFNOT                        R4 ; [+2]
+      193 LOADNIL                          R34
+      194 JUMP                             ; [+2]
+      195 GETTABLEKS                       R34 R5 K51 ["Stylizer"]
+      197 SETTABLEKS                       R34 R33 K51 ["Stylizer"]
+      199 GETTABLEKS                       R34 R5 K52 ["Localization"]
+      201 SETTABLEKS                       R34 R33 K52 ["Localization"]
+      203 SETTABLEKS                       R8 R33 K16 ["Dialog"]
+      205 CALL                             R32 1 1
+      206 MOVE                             R33 R31
+      207 CALL                             R32 1 1
+      208 MOVE                             R31 R32
+      209 GETIMPORT                        R32 K4 [require]
+      211 GETTABLEKS                       R33 R0 K9 ["Src"]
+      213 GETTABLEKS                       R33 R33 K54 ["Networking"]
+      215 GETTABLEKS                       R33 R33 K55 ["settingFromState"]
+      217 CALL                             R32 1 1
+      218 GETTABLEKS                       R33 R2 K56 ["connect"]
+      220 DUPCLOSURE                       R34 K57 [PROTO_17]
+      221 CAPTURE                          VAL R32
+      222 CAPTURE                          VAL R21
+      223 CAPTURE                          VAL R23
+      224 CAPTURE                          VAL R25
+      225 DUPCLOSURE                       R35 K58 [PROTO_20]
+      226 CAPTURE                          VAL R12
+      227 CAPTURE                          VAL R21
+      228 CAPTURE                          VAL R23
+      229 CAPTURE                          VAL R25
+      230 CALL                             R33 2 1
+      231 MOVE                             R34 R31
+      232 CALL                             R33 1 1
+      233 MOVE                             R31 R33
+      234 SETTABLEKS                       R26 R31 K59 ["LocalizationId"]
+      236 RETURN                           R31 1

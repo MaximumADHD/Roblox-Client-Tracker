@@ -1,21 +1,15 @@
 PROTO_0:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["shouldFocusExplorer"]
-        3 JUMPIFNOT                        R0 ; [+14]
+        3 JUMPIFNOT                        R0 ; [+6]
         4 GETUPVAL                         R0 1
-        5 JUMPIFNOT                        R0 ; [+6]
-        6 GETUPVAL                         R0 2
-        7 GETTABLEKS                       R0 R0 K1 ["dockWidget"]
-        9 GETTABLEKS                       R0 R0 K2 ["Enabled"]
-       11 JUMPIFNOT                        R0 ; [+6]
-       12 GETUPVAL                         R0 2
-       13 GETTABLEKS                       R0 R0 K1 ["dockWidget"]
-       15 NAMECALL                         R0 R0 K3 ["RequestRaise"]
-       17 CALL                             R0 1 0
-       18 GETUPVAL                         R0 0
-       19 GETTABLEKS                       R0 R0 K4 ["onActionActivated"]
-       21 CALL                             R0 0 0
-       22 RETURN                           R0 0
+        5 GETTABLEKS                       R0 R0 K1 ["dockWidget"]
+        7 NAMECALL                         R0 R0 K2 ["RequestRaise"]
+        9 CALL                             R0 1 0
+       10 GETUPVAL                         R0 0
+       11 GETTABLEKS                       R0 R0 K3 ["onActionActivated"]
+       13 CALL                             R0 0 0
+       14 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R0 1
@@ -26,11 +20,10 @@ PROTO_1:
         7 NEWCLOSURE                       R2 P0
         8 CAPTURE                          UPVAL U2
         9 CAPTURE                          UPVAL U3
-       10 CAPTURE                          UPVAL U4
-       11 NAMECALL                         R0 R0 K2 ["Connect"]
-       13 CALL                             R0 2 1
-       14 SETUPVAL                         R0 0
-       15 RETURN                           R0 0
+       10 NAMECALL                         R0 R0 K2 ["Connect"]
+       12 CALL                             R0 2 1
+       13 SETUPVAL                         R0 0
+       14 RETURN                           R0 0
 
 PROTO_2:
         0 GETIMPORT                        R0 K2 [task.cancel]
@@ -51,13 +44,12 @@ PROTO_3:
         5 CAPTURE                          UPVAL U0
         6 CAPTURE                          VAL R0
         7 CAPTURE                          UPVAL U1
-        8 CAPTURE                          UPVAL U2
-        9 CALL                             R2 1 1
-       10 NEWCLOSURE                       R3 P1
-       11 CAPTURE                          VAL R2
-       12 CAPTURE                          REF R1
-       13 CLOSEUPVALS                      R1
-       14 RETURN                           R3 1
+        8 CALL                             R2 1 1
+        9 NEWCLOSURE                       R3 P1
+       10 CAPTURE                          VAL R2
+       11 CAPTURE                          REF R1
+       12 CLOSEUPVALS                      R1
+       13 RETURN                           R3 1
 
 PROTO_4:
         0 GETUPVAL                         R1 0
@@ -74,22 +66,21 @@ PROTO_4:
        16 GETTABLEKS                       R3 R3 K6 ["useCallback"]
        18 NEWCLOSURE                       R4 P0
        19 CAPTURE                          VAL R2
-       20 CAPTURE                          UPVAL U2
-       21 CAPTURE                          VAL R0
-       22 NEWTABLE                         R5 0 1
-       24 GETTABLEKS                       R6 R0 K7 ["dockWidget"]
-       26 SETLIST                          R5 R6 1 [1]
-       28 CALL                             R3 2 1
-       29 GETUPVAL                         R4 3
-       30 GETUPVAL                         R5 4
-       31 GETTABLEKS                       R5 R5 K8 ["Components"]
-       33 GETTABLEKS                       R5 R5 K9 ["Contexts"]
-       35 GETTABLEKS                       R5 R5 K10 ["ActionContextProvider"]
-       37 DUPTABLE                         R6 K12 [{"bindToAction"}]
-       38 SETTABLEKS                       R3 R6 K11 ["bindToAction"]
-       40 GETTABLEKS                       R7 R0 K13 ["children"]
-       42 CALL                             R4 3 -1
-       43 RETURN                           R4 -1
+       20 CAPTURE                          VAL R0
+       21 NEWTABLE                         R5 0 1
+       23 GETTABLEKS                       R6 R0 K7 ["dockWidget"]
+       25 SETLIST                          R5 R6 1 [1]
+       27 CALL                             R3 2 1
+       28 GETUPVAL                         R4 2
+       29 GETUPVAL                         R5 3
+       30 GETTABLEKS                       R5 R5 K8 ["Components"]
+       32 GETTABLEKS                       R5 R5 K9 ["Contexts"]
+       34 GETTABLEKS                       R5 R5 K10 ["ActionContextProvider"]
+       36 DUPTABLE                         R6 K12 [{"bindToAction"}]
+       37 SETTABLEKS                       R3 R6 K11 ["bindToAction"]
+       39 GETTABLEKS                       R7 R0 K13 ["children"]
+       41 CALL                             R4 3 -1
+       42 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -110,15 +101,9 @@ MAIN:
        25 GETTABLEKS                       R4 R4 K9 ["React"]
        27 CALL                             R3 1 1
        28 GETTABLEKS                       R4 R3 K10 ["createElement"]
-       30 GETIMPORT                        R5 K12 [game]
-       32 LOADK                            R7 K13 ["ExplorerRaiseOnlyWhenOpen"]
-       33 LOADB                            R8 0
-       34 NAMECALL                         R5 R5 K14 ["DefineFastFlag"]
-       36 CALL                             R5 3 1
-       37 DUPCLOSURE                       R6 K15 [PROTO_4]
-       38 CAPTURE                          VAL R2
-       39 CAPTURE                          VAL R3
-       40 CAPTURE                          VAL R5
-       41 CAPTURE                          VAL R4
-       42 CAPTURE                          VAL R1
-       43 RETURN                           R6 1
+       30 DUPCLOSURE                       R5 K11 [PROTO_4]
+       31 CAPTURE                          VAL R2
+       32 CAPTURE                          VAL R3
+       33 CAPTURE                          VAL R4
+       34 CAPTURE                          VAL R1
+       35 RETURN                           R5 1

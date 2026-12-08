@@ -37,27 +37,29 @@ PROTO_0:
        54 LOADN                            R20 0
        55 CALL                             R18 2 1
        56 SETTABLEKS                       R18 R17 K21 ["AnchorPoint"]
-       58 GETIMPORT                        R18 K30 [UDim2.fromScale]
+       58 GETIMPORT                        R18 K29 [UDim2.new]
        60 LOADK                            R19 K27 [0.5]
        61 LOADN                            R20 0
-       62 CALL                             R18 2 1
-       63 SETTABLEKS                       R18 R17 K22 ["Position"]
-       65 GETIMPORT                        R18 K31 [UDim2.new]
-       67 LOADN                            R19 0
-       68 MOVE                             R20 R5
-       69 LOADN                            R21 1
-       70 LOADN                            R22 0
-       71 CALL                             R18 4 1
-       72 SETTABLEKS                       R18 R17 K3 ["Size"]
-       74 SETTABLEKS                       R7 R17 K6 ["ZIndex"]
-       76 GETTABLEKS                       R19 R0 K0 ["props"]
-       78 GETUPVAL                         R20 0
-       79 GETTABLEKS                       R20 R20 K32 ["Children"]
-       81 GETTABLE                         R18 R19 R20
-       82 CALL                             R15 3 1
-       83 SETTABLEKS                       R15 R14 K18 ["KeyframeDisplayArea"]
-       85 CALL                             R11 3 -1
-       86 RETURN                           R11 -1
+       62 LOADN                            R21 0
+       63 LOADN                            R22 0
+       64 CALL                             R18 4 1
+       65 SETTABLEKS                       R18 R17 K22 ["Position"]
+       67 GETIMPORT                        R18 K29 [UDim2.new]
+       69 LOADN                            R19 0
+       70 MOVE                             R20 R5
+       71 LOADN                            R21 1
+       72 LOADN                            R22 0
+       73 CALL                             R18 4 1
+       74 SETTABLEKS                       R18 R17 K3 ["Size"]
+       76 SETTABLEKS                       R7 R17 K6 ["ZIndex"]
+       78 GETTABLEKS                       R19 R0 K0 ["props"]
+       80 GETUPVAL                         R20 0
+       81 GETTABLEKS                       R20 R20 K30 ["Children"]
+       83 GETTABLE                         R18 R19 R20
+       84 CALL                             R15 3 1
+       85 SETTABLEKS                       R15 R14 K18 ["KeyframeDisplayArea"]
+       87 CALL                             R11 3 -1
+       88 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

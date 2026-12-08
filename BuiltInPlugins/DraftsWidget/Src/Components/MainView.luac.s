@@ -9,58 +9,62 @@ PROTO_0:
        14 LOADB                            R4 0 +1
        15 LOADB                            R4 1
        16 LOADNIL                          R5
-       17 JUMPIFNOT                        R4 ; [+25]
+       17 JUMPIFNOT                        R4 ; [+27]
        18 DUPTABLE                         R6 K5 [{"LoadingIndicator"}]
        19 GETUPVAL                         R7 0
        20 GETTABLEKS                       R7 R7 K6 ["createElement"]
        22 GETUPVAL                         R8 1
        23 DUPTABLE                         R9 K9 [{"Position", "AnchorPoint"}]
-       24 GETIMPORT                        R10 K12 [UDim2.fromScale]
+       24 GETIMPORT                        R10 K12 [UDim2.new]
        26 LOADK                            R11 K13 [0.5]
-       27 LOADK                            R12 K13 [0.5]
-       28 CALL                             R10 2 1
-       29 SETTABLEKS                       R10 R9 K7 ["Position"]
-       31 GETIMPORT                        R10 K16 [Vector2.new]
-       33 LOADK                            R11 K13 [0.5]
-       34 LOADK                            R12 K13 [0.5]
-       35 CALL                             R10 2 1
-       36 SETTABLEKS                       R10 R9 K8 ["AnchorPoint"]
-       38 CALL                             R7 2 1
-       39 SETTABLEKS                       R7 R6 K4 ["LoadingIndicator"]
-       41 MOVE                             R5 R6
-       42 JUMP                             ; [+23]
-       43 JUMPIF                           R2 ; [+13]
-       44 DUPTABLE                         R6 K18 [{"FeatureDisabledPage"}]
-       45 GETUPVAL                         R7 0
-       46 GETTABLEKS                       R7 R7 K6 ["createElement"]
-       48 GETUPVAL                         R8 2
-       49 DUPTABLE                         R9 K20 [{"Text"}]
-       50 SETTABLEKS                       R3 R9 K19 ["Text"]
-       52 CALL                             R7 2 1
-       53 SETTABLEKS                       R7 R6 K17 ["FeatureDisabledPage"]
-       55 MOVE                             R5 R6
-       56 JUMP                             ; [+9]
-       57 DUPTABLE                         R6 K22 [{"ScriptList"}]
-       58 GETUPVAL                         R7 0
-       59 GETTABLEKS                       R7 R7 K6 ["createElement"]
-       61 GETUPVAL                         R8 3
-       62 CALL                             R7 1 1
-       63 SETTABLEKS                       R7 R6 K21 ["ScriptList"]
-       65 MOVE                             R5 R6
-       66 GETUPVAL                         R6 0
-       67 GETTABLEKS                       R6 R6 K6 ["createElement"]
-       69 LOADK                            R7 K23 ["Frame"]
-       70 DUPTABLE                         R8 K26 [{"BackgroundColor3", "Size"}]
-       71 GETTABLEKS                       R9 R1 K27 ["backgroundColor"]
-       73 SETTABLEKS                       R9 R8 K24 ["BackgroundColor3"]
-       75 GETIMPORT                        R9 K12 [UDim2.fromScale]
-       77 LOADN                            R10 1
-       78 LOADN                            R11 1
-       79 CALL                             R9 2 1
-       80 SETTABLEKS                       R9 R8 K25 ["Size"]
-       82 MOVE                             R9 R5
-       83 CALL                             R6 3 -1
-       84 RETURN                           R6 -1
+       27 LOADN                            R12 0
+       28 LOADK                            R13 K13 [0.5]
+       29 LOADN                            R14 0
+       30 CALL                             R10 4 1
+       31 SETTABLEKS                       R10 R9 K7 ["Position"]
+       33 GETIMPORT                        R10 K15 [Vector2.new]
+       35 LOADK                            R11 K13 [0.5]
+       36 LOADK                            R12 K13 [0.5]
+       37 CALL                             R10 2 1
+       38 SETTABLEKS                       R10 R9 K8 ["AnchorPoint"]
+       40 CALL                             R7 2 1
+       41 SETTABLEKS                       R7 R6 K4 ["LoadingIndicator"]
+       43 MOVE                             R5 R6
+       44 JUMP                             ; [+23]
+       45 JUMPIF                           R2 ; [+13]
+       46 DUPTABLE                         R6 K17 [{"FeatureDisabledPage"}]
+       47 GETUPVAL                         R7 0
+       48 GETTABLEKS                       R7 R7 K6 ["createElement"]
+       50 GETUPVAL                         R8 2
+       51 DUPTABLE                         R9 K19 [{"Text"}]
+       52 SETTABLEKS                       R3 R9 K18 ["Text"]
+       54 CALL                             R7 2 1
+       55 SETTABLEKS                       R7 R6 K16 ["FeatureDisabledPage"]
+       57 MOVE                             R5 R6
+       58 JUMP                             ; [+9]
+       59 DUPTABLE                         R6 K21 [{"ScriptList"}]
+       60 GETUPVAL                         R7 0
+       61 GETTABLEKS                       R7 R7 K6 ["createElement"]
+       63 GETUPVAL                         R8 3
+       64 CALL                             R7 1 1
+       65 SETTABLEKS                       R7 R6 K20 ["ScriptList"]
+       67 MOVE                             R5 R6
+       68 GETUPVAL                         R6 0
+       69 GETTABLEKS                       R6 R6 K6 ["createElement"]
+       71 LOADK                            R7 K22 ["Frame"]
+       72 DUPTABLE                         R8 K25 [{"BackgroundColor3", "Size"}]
+       73 GETTABLEKS                       R9 R1 K26 ["backgroundColor"]
+       75 SETTABLEKS                       R9 R8 K23 ["BackgroundColor3"]
+       77 GETIMPORT                        R9 K12 [UDim2.new]
+       79 LOADN                            R10 1
+       80 LOADN                            R11 0
+       81 LOADN                            R12 1
+       82 LOADN                            R13 0
+       83 CALL                             R9 4 1
+       84 SETTABLEKS                       R9 R8 K24 ["Size"]
+       86 MOVE                             R9 R5
+       87 CALL                             R6 3 -1
+       88 RETURN                           R6 -1
 
 PROTO_1:
         0 GETTABLEKS                       R2 R0 K0 ["DraftsServiceStatus"]

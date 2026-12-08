@@ -26,11 +26,13 @@ PROTO_0:
        38 GETUPVAL                         R7 1
        39 GETTABLEKS                       R7 R7 K8 ["Y"]
        41 ADD                              R5 R6 R7
-       42 GETIMPORT                        R6 K11 [UDim2.fromOffset]
-       44 MOVE                             R7 R4
-       45 MOVE                             R8 R5
-       46 CALL                             R6 2 -1
-       47 RETURN                           R6 -1
+       42 GETIMPORT                        R6 K11 [UDim2.new]
+       44 LOADN                            R7 0
+       45 MOVE                             R8 R4
+       46 LOADN                            R9 0
+       47 MOVE                             R10 R5
+       48 CALL                             R6 4 -1
+       49 RETURN                           R6 -1
 
 PROTO_1:
         0 GETUPVAL                         R1 0

@@ -179,121 +179,125 @@ PROTO_7:
        58 LOADN                            R26 0
        59 CALL                             R22 4 1
        60 SETTABLEKS                       R22 R21 K19 ["Position"]
-       62 GETIMPORT                        R22 K29 [UDim2.fromOffset]
+       62 GETIMPORT                        R22 K27 [UDim2.new]
        64 LOADN                            R23 0
-       65 MOVE                             R24 R16
-       66 CALL                             R22 2 1
-       67 SETTABLEKS                       R22 R21 K20 ["Size"]
-       69 GETIMPORT                        R22 K32 [Enum.AutomaticSize.X]
-       71 SETTABLEKS                       R22 R21 K21 ["AutomaticSize"]
-       73 GETIMPORT                        R22 K35 [Enum.FillDirection.Horizontal]
-       75 SETTABLEKS                       R22 R21 K22 ["Layout"]
-       77 SETTABLEKS                       R5 R21 K4 ["LayoutOrder"]
-       79 GETIMPORT                        R22 K37 [Enum.HorizontalAlignment.Right]
-       81 SETTABLEKS                       R22 R21 K23 ["HorizontalAlignment"]
-       83 SETTABLEKS                       R12 R21 K24 ["Spacing"]
-       85 SETTABLEKS                       R12 R21 K11 ["Padding"]
-       87 DUPTABLE                         R22 K41 [{"OptionsDropdownButton", "TransparencySettingsContainer", "FocusMannequinButton"}]
-       88 MOVE                             R23 R11
-       89 JUMPIFNOT                        R23 ; [+21]
-       90 GETUPVAL                         R23 2
-       91 GETTABLEKS                       R23 R23 K18 ["createElement"]
-       93 GETUPVAL                         R24 4
-       94 DUPTABLE                         R25 K45 [{"ButtonSize", "Icon", "Items", "OnItemActivated", "LayoutOrder"}]
-       95 SETTABLEKS                       R14 R25 K13 ["ButtonSize"]
-       97 GETTABLEKS                       R26 R8 K46 ["OptionsIcon"]
-       99 SETTABLEKS                       R26 R25 K42 ["Icon"]
-      101 SETTABLEKS                       R9 R25 K43 ["Items"]
-      103 SETTABLEKS                       R10 R25 K44 ["OnItemActivated"]
-      105 NAMECALL                         R26 R18 K47 ["getNextOrder"]
-      107 CALL                             R26 1 1
-      108 SETTABLEKS                       R26 R25 K4 ["LayoutOrder"]
-      110 CALL                             R23 2 1
-      111 SETTABLEKS                       R23 R22 K38 ["OptionsDropdownButton"]
-      113 MOVE                             R23 R17
-      114 JUMPIFNOT                        R23 ; [+77]
-      115 GETUPVAL                         R23 2
-      116 GETTABLEKS                       R23 R23 K18 ["createElement"]
-      118 GETUPVAL                         R24 3
-      119 DUPTABLE                         R25 K50 [{["Layout"], ["Spacing"], ["HorizontalAlignment"], ["Size"], ["AutomaticSize"], ["Style"] = "RoundBox", ["LayoutOrder"]}]
-      120 GETIMPORT                        R26 K35 [Enum.FillDirection.Horizontal]
-      122 SETTABLEKS                       R26 R25 K22 ["Layout"]
-      124 SETTABLEKS                       R13 R25 K24 ["Spacing"]
-      126 GETIMPORT                        R26 K52 [Enum.HorizontalAlignment.Center]
-      128 SETTABLEKS                       R26 R25 K23 ["HorizontalAlignment"]
-      130 GETIMPORT                        R26 K54 [UDim2.fromScale]
-      132 LOADN                            R27 0
-      133 LOADN                            R28 1
-      134 CALL                             R26 2 1
-      135 SETTABLEKS                       R26 R25 K20 ["Size"]
-      137 GETIMPORT                        R26 K32 [Enum.AutomaticSize.X]
-      139 SETTABLEKS                       R26 R25 K21 ["AutomaticSize"]
-      141 NAMECALL                         R26 R18 K47 ["getNextOrder"]
-      143 CALL                             R26 1 1
-      144 SETTABLEKS                       R26 R25 K4 ["LayoutOrder"]
-      146 DUPTABLE                         R26 K57 [{"TransparencyDropdownButton", "EditTransparencyView"}]
-      147 GETUPVAL                         R27 2
-      148 GETTABLEKS                       R27 R27 K18 ["createElement"]
-      150 GETUPVAL                         R28 4
-      151 DUPTABLE                         R29 K60 [{["ButtonSize"], ["Items"], ["IsIconList"] = True, ["OnItemActivated"], ["LayoutOrder"]}]
-      152 SETTABLEKS                       R14 R29 K13 ["ButtonSize"]
-      154 SETTABLEKS                       R15 R29 K43 ["Items"]
-      156 GETTABLEKS                       R30 R0 K61 ["onMenuOptionClicked"]
-      158 SETTABLEKS                       R30 R29 K44 ["OnItemActivated"]
-      160 NAMECALL                         R30 R18 K47 ["getNextOrder"]
-      162 CALL                             R30 1 1
-      163 SETTABLEKS                       R30 R29 K4 ["LayoutOrder"]
-      165 CALL                             R27 2 1
-      166 SETTABLEKS                       R27 R26 K55 ["TransparencyDropdownButton"]
-      168 GETUPVAL                         R27 2
-      169 GETTABLEKS                       R27 R27 K18 ["createElement"]
-      171 GETUPVAL                         R28 5
-      172 DUPTABLE                         R29 K63 [{"IsCageSlider", "LayoutOrder"}]
-      173 GETTABLEKS                       R30 R0 K64 ["isCageEditingActive"]
-      175 CALL                             R30 0 1
-      176 JUMPIFNOT                        R30 ; [+4]
-      177 GETTABLEKS                       R30 R0 K1 ["state"]
-      179 GETTABLEKS                       R30 R30 K65 ["isCageSlider"]
-      181 SETTABLEKS                       R30 R29 K62 ["IsCageSlider"]
-      183 NAMECALL                         R30 R18 K47 ["getNextOrder"]
-      185 CALL                             R30 1 1
-      186 SETTABLEKS                       R30 R29 K4 ["LayoutOrder"]
-      188 CALL                             R27 2 1
-      189 SETTABLEKS                       R27 R26 K56 ["EditTransparencyView"]
-      191 CALL                             R23 3 1
-      192 SETTABLEKS                       R23 R22 K39 ["TransparencySettingsContainer"]
-      194 GETUPVAL                         R23 2
-      195 GETTABLEKS                       R23 R23 K18 ["createElement"]
-      197 GETUPVAL                         R24 6
-      198 DUPTABLE                         R25 K69 [{["Style"] = "Round", ["Size"], ["LayoutOrder"], ["OnClick"], ["Tooltip"]}]
-      199 GETIMPORT                        R26 K29 [UDim2.fromOffset]
-      201 MOVE                             R27 R14
-      202 MOVE                             R28 R14
-      203 CALL                             R26 2 1
-      204 SETTABLEKS                       R26 R25 K20 ["Size"]
-      206 NAMECALL                         R26 R18 K47 ["getNextOrder"]
-      208 CALL                             R26 1 1
-      209 SETTABLEKS                       R26 R25 K4 ["LayoutOrder"]
-      211 GETTABLEKS                       R26 R0 K70 ["onFocusMannequinClicked"]
-      213 SETTABLEKS                       R26 R25 K67 ["OnClick"]
-      215 LOADK                            R28 K71 ["Preview"]
-      216 LOADK                            R29 K72 ["FocusCamera"]
-      217 NAMECALL                         R26 R6 K73 ["getText"]
-      219 CALL                             R26 3 1
-      220 SETTABLEKS                       R26 R25 K68 ["Tooltip"]
-      222 DUPTABLE                         R26 K75 [{"Settings"}]
-      223 GETUPVAL                         R27 2
-      224 GETTABLEKS                       R27 R27 K18 ["createElement"]
-      226 GETUPVAL                         R28 7
-      227 DUPTABLE                         R29 K77 [{"Image"}]
-      228 GETTABLEKS                       R30 R8 K78 ["FocusMannequinIcon"]
-      230 SETTABLEKS                       R30 R29 K76 ["Image"]
-      232 CALL                             R27 2 1
-      233 SETTABLEKS                       R27 R26 K74 ["Settings"]
-      235 CALL                             R23 3 1
-      236 SETTABLEKS                       R23 R22 K40 ["FocusMannequinButton"]
-      238 CALL                             R19 3 -1
-      239 RETURN                           R19 -1
+       65 LOADN                            R24 0
+       66 LOADN                            R25 0
+       67 MOVE                             R26 R16
+       68 CALL                             R22 4 1
+       69 SETTABLEKS                       R22 R21 K20 ["Size"]
+       71 GETIMPORT                        R22 K30 [Enum.AutomaticSize.X]
+       73 SETTABLEKS                       R22 R21 K21 ["AutomaticSize"]
+       75 GETIMPORT                        R22 K33 [Enum.FillDirection.Horizontal]
+       77 SETTABLEKS                       R22 R21 K22 ["Layout"]
+       79 SETTABLEKS                       R5 R21 K4 ["LayoutOrder"]
+       81 GETIMPORT                        R22 K35 [Enum.HorizontalAlignment.Right]
+       83 SETTABLEKS                       R22 R21 K23 ["HorizontalAlignment"]
+       85 SETTABLEKS                       R12 R21 K24 ["Spacing"]
+       87 SETTABLEKS                       R12 R21 K11 ["Padding"]
+       89 DUPTABLE                         R22 K39 [{"OptionsDropdownButton", "TransparencySettingsContainer", "FocusMannequinButton"}]
+       90 MOVE                             R23 R11
+       91 JUMPIFNOT                        R23 ; [+21]
+       92 GETUPVAL                         R23 2
+       93 GETTABLEKS                       R23 R23 K18 ["createElement"]
+       95 GETUPVAL                         R24 4
+       96 DUPTABLE                         R25 K43 [{"ButtonSize", "Icon", "Items", "OnItemActivated", "LayoutOrder"}]
+       97 SETTABLEKS                       R14 R25 K13 ["ButtonSize"]
+       99 GETTABLEKS                       R26 R8 K44 ["OptionsIcon"]
+      101 SETTABLEKS                       R26 R25 K40 ["Icon"]
+      103 SETTABLEKS                       R9 R25 K41 ["Items"]
+      105 SETTABLEKS                       R10 R25 K42 ["OnItemActivated"]
+      107 NAMECALL                         R26 R18 K45 ["getNextOrder"]
+      109 CALL                             R26 1 1
+      110 SETTABLEKS                       R26 R25 K4 ["LayoutOrder"]
+      112 CALL                             R23 2 1
+      113 SETTABLEKS                       R23 R22 K36 ["OptionsDropdownButton"]
+      115 MOVE                             R23 R17
+      116 JUMPIFNOT                        R23 ; [+79]
+      117 GETUPVAL                         R23 2
+      118 GETTABLEKS                       R23 R23 K18 ["createElement"]
+      120 GETUPVAL                         R24 3
+      121 DUPTABLE                         R25 K48 [{["Layout"], ["Spacing"], ["HorizontalAlignment"], ["Size"], ["AutomaticSize"], ["Style"] = "RoundBox", ["LayoutOrder"]}]
+      122 GETIMPORT                        R26 K33 [Enum.FillDirection.Horizontal]
+      124 SETTABLEKS                       R26 R25 K22 ["Layout"]
+      126 SETTABLEKS                       R13 R25 K24 ["Spacing"]
+      128 GETIMPORT                        R26 K50 [Enum.HorizontalAlignment.Center]
+      130 SETTABLEKS                       R26 R25 K23 ["HorizontalAlignment"]
+      132 GETIMPORT                        R26 K27 [UDim2.new]
+      134 LOADN                            R27 0
+      135 LOADN                            R28 0
+      136 LOADN                            R29 1
+      137 LOADN                            R30 0
+      138 CALL                             R26 4 1
+      139 SETTABLEKS                       R26 R25 K20 ["Size"]
+      141 GETIMPORT                        R26 K30 [Enum.AutomaticSize.X]
+      143 SETTABLEKS                       R26 R25 K21 ["AutomaticSize"]
+      145 NAMECALL                         R26 R18 K45 ["getNextOrder"]
+      147 CALL                             R26 1 1
+      148 SETTABLEKS                       R26 R25 K4 ["LayoutOrder"]
+      150 DUPTABLE                         R26 K53 [{"TransparencyDropdownButton", "EditTransparencyView"}]
+      151 GETUPVAL                         R27 2
+      152 GETTABLEKS                       R27 R27 K18 ["createElement"]
+      154 GETUPVAL                         R28 4
+      155 DUPTABLE                         R29 K56 [{["ButtonSize"], ["Items"], ["IsIconList"] = True, ["OnItemActivated"], ["LayoutOrder"]}]
+      156 SETTABLEKS                       R14 R29 K13 ["ButtonSize"]
+      158 SETTABLEKS                       R15 R29 K41 ["Items"]
+      160 GETTABLEKS                       R30 R0 K57 ["onMenuOptionClicked"]
+      162 SETTABLEKS                       R30 R29 K42 ["OnItemActivated"]
+      164 NAMECALL                         R30 R18 K45 ["getNextOrder"]
+      166 CALL                             R30 1 1
+      167 SETTABLEKS                       R30 R29 K4 ["LayoutOrder"]
+      169 CALL                             R27 2 1
+      170 SETTABLEKS                       R27 R26 K51 ["TransparencyDropdownButton"]
+      172 GETUPVAL                         R27 2
+      173 GETTABLEKS                       R27 R27 K18 ["createElement"]
+      175 GETUPVAL                         R28 5
+      176 DUPTABLE                         R29 K59 [{"IsCageSlider", "LayoutOrder"}]
+      177 GETTABLEKS                       R30 R0 K60 ["isCageEditingActive"]
+      179 CALL                             R30 0 1
+      180 JUMPIFNOT                        R30 ; [+4]
+      181 GETTABLEKS                       R30 R0 K1 ["state"]
+      183 GETTABLEKS                       R30 R30 K61 ["isCageSlider"]
+      185 SETTABLEKS                       R30 R29 K58 ["IsCageSlider"]
+      187 NAMECALL                         R30 R18 K45 ["getNextOrder"]
+      189 CALL                             R30 1 1
+      190 SETTABLEKS                       R30 R29 K4 ["LayoutOrder"]
+      192 CALL                             R27 2 1
+      193 SETTABLEKS                       R27 R26 K52 ["EditTransparencyView"]
+      195 CALL                             R23 3 1
+      196 SETTABLEKS                       R23 R22 K37 ["TransparencySettingsContainer"]
+      198 GETUPVAL                         R23 2
+      199 GETTABLEKS                       R23 R23 K18 ["createElement"]
+      201 GETUPVAL                         R24 6
+      202 DUPTABLE                         R25 K65 [{["Style"] = "Round", ["Size"], ["LayoutOrder"], ["OnClick"], ["Tooltip"]}]
+      203 GETIMPORT                        R26 K67 [UDim2.fromOffset]
+      205 MOVE                             R27 R14
+      206 MOVE                             R28 R14
+      207 CALL                             R26 2 1
+      208 SETTABLEKS                       R26 R25 K20 ["Size"]
+      210 NAMECALL                         R26 R18 K45 ["getNextOrder"]
+      212 CALL                             R26 1 1
+      213 SETTABLEKS                       R26 R25 K4 ["LayoutOrder"]
+      215 GETTABLEKS                       R26 R0 K68 ["onFocusMannequinClicked"]
+      217 SETTABLEKS                       R26 R25 K63 ["OnClick"]
+      219 LOADK                            R28 K69 ["Preview"]
+      220 LOADK                            R29 K70 ["FocusCamera"]
+      221 NAMECALL                         R26 R6 K71 ["getText"]
+      223 CALL                             R26 3 1
+      224 SETTABLEKS                       R26 R25 K64 ["Tooltip"]
+      226 DUPTABLE                         R26 K73 [{"Settings"}]
+      227 GETUPVAL                         R27 2
+      228 GETTABLEKS                       R27 R27 K18 ["createElement"]
+      230 GETUPVAL                         R28 7
+      231 DUPTABLE                         R29 K75 [{"Image"}]
+      232 GETTABLEKS                       R30 R8 K76 ["FocusMannequinIcon"]
+      234 SETTABLEKS                       R30 R29 K74 ["Image"]
+      236 CALL                             R27 2 1
+      237 SETTABLEKS                       R27 R26 K72 ["Settings"]
+      239 CALL                             R23 3 1
+      240 SETTABLEKS                       R23 R22 K38 ["FocusMannequinButton"]
+      242 CALL                             R19 3 -1
+      243 RETURN                           R19 -1
 
 MAIN:
         0 PREPVARARGS                      0

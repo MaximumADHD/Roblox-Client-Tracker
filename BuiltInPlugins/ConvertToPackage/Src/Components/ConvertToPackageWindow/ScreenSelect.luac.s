@@ -28,72 +28,74 @@ PROTO_2:
 PROTO_3:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R1 K1 ["currentScreen"]
-        4 GETIMPORT                        R3 K4 [UDim2.fromScale]
+        4 GETIMPORT                        R3 K4 [UDim2.new]
         6 LOADN                            R4 1
-        7 LOADN                            R5 1
-        8 CALL                             R3 2 1
-        9 GETTABLEKS                       R4 R1 K5 ["onClose"]
-       11 GETTABLEKS                       R5 R1 K6 ["instances"]
-       13 GETTABLEKS                       R6 R1 K7 ["assetName"]
-       15 GETTABLEKS                       R7 R1 K8 ["pluginGui"]
-       17 GETUPVAL                         R8 0
-       18 GETTABLEKS                       R8 R8 K9 ["createElement"]
-       20 LOADK                            R9 K10 ["Frame"]
-       21 DUPTABLE                         R10 K14 [{["Size"], ["BackgroundTransparency"] = 1}]
-       22 SETTABLEKS                       R3 R10 K11 ["Size"]
-       24 DUPTABLE                         R11 K18 [{"AssetConfig", "AssetUpload", "AssetUploadResult"}]
-       25 GETUPVAL                         R13 1
-       26 GETTABLEKS                       R13 R13 K19 ["SCREENS"]
-       28 GETTABLEKS                       R13 R13 K20 ["CONFIGURE_ASSET"]
-       30 JUMPIFEQ                         R2 R13 ; [+2]
-       32 LOADB                            R12 0 +1
-       33 LOADB                            R12 1
-       34 JUMPIFNOT                        R12 ; [+16]
-       35 GETUPVAL                         R12 0
-       36 GETTABLEKS                       R12 R12 K9 ["createElement"]
-       38 GETUPVAL                         R13 2
-       39 DUPTABLE                         R14 K21 [{"Size", "assetName", "onClose", "pluginGui", "instances"}]
-       40 SETTABLEKS                       R3 R14 K11 ["Size"]
-       42 SETTABLEKS                       R6 R14 K7 ["assetName"]
-       44 SETTABLEKS                       R4 R14 K5 ["onClose"]
-       46 SETTABLEKS                       R7 R14 K8 ["pluginGui"]
-       48 SETTABLEKS                       R5 R14 K6 ["instances"]
-       50 CALL                             R12 2 1
-       51 SETTABLEKS                       R12 R11 K15 ["AssetConfig"]
-       53 GETUPVAL                         R13 1
-       54 GETTABLEKS                       R13 R13 K19 ["SCREENS"]
-       56 GETTABLEKS                       R13 R13 K22 ["UPLOADING_ASSET"]
-       58 JUMPIFEQ                         R2 R13 ; [+2]
-       60 LOADB                            R12 0 +1
-       61 LOADB                            R12 1
-       62 JUMPIFNOT                        R12 ; [+12]
-       63 GETUPVAL                         R12 0
-       64 GETTABLEKS                       R12 R12 K9 ["createElement"]
-       66 GETUPVAL                         R13 3
-       67 DUPTABLE                         R14 K23 [{"Size", "onClose", "instances"}]
-       68 SETTABLEKS                       R3 R14 K11 ["Size"]
-       70 SETTABLEKS                       R4 R14 K5 ["onClose"]
-       72 SETTABLEKS                       R5 R14 K6 ["instances"]
-       74 CALL                             R12 2 1
-       75 SETTABLEKS                       R12 R11 K16 ["AssetUpload"]
-       77 GETUPVAL                         R13 1
-       78 GETTABLEKS                       R13 R13 K19 ["SCREENS"]
-       80 GETTABLEKS                       R13 R13 K24 ["UPLOAD_ASSET_RESULT"]
-       82 JUMPIFEQ                         R2 R13 ; [+2]
-       84 LOADB                            R12 0 +1
-       85 LOADB                            R12 1
-       86 JUMPIFNOT                        R12 ; [+12]
-       87 GETUPVAL                         R12 0
-       88 GETTABLEKS                       R12 R12 K9 ["createElement"]
-       90 GETUPVAL                         R13 4
-       91 DUPTABLE                         R14 K23 [{"Size", "onClose", "instances"}]
-       92 SETTABLEKS                       R3 R14 K11 ["Size"]
-       94 SETTABLEKS                       R4 R14 K5 ["onClose"]
-       96 SETTABLEKS                       R5 R14 K6 ["instances"]
-       98 CALL                             R12 2 1
-       99 SETTABLEKS                       R12 R11 K17 ["AssetUploadResult"]
-      101 CALL                             R8 3 -1
-      102 RETURN                           R8 -1
+        7 LOADN                            R5 0
+        8 LOADN                            R6 1
+        9 LOADN                            R7 0
+       10 CALL                             R3 4 1
+       11 GETTABLEKS                       R4 R1 K5 ["onClose"]
+       13 GETTABLEKS                       R5 R1 K6 ["instances"]
+       15 GETTABLEKS                       R6 R1 K7 ["assetName"]
+       17 GETTABLEKS                       R7 R1 K8 ["pluginGui"]
+       19 GETUPVAL                         R8 0
+       20 GETTABLEKS                       R8 R8 K9 ["createElement"]
+       22 LOADK                            R9 K10 ["Frame"]
+       23 DUPTABLE                         R10 K14 [{["Size"], ["BackgroundTransparency"] = 1}]
+       24 SETTABLEKS                       R3 R10 K11 ["Size"]
+       26 DUPTABLE                         R11 K18 [{"AssetConfig", "AssetUpload", "AssetUploadResult"}]
+       27 GETUPVAL                         R13 1
+       28 GETTABLEKS                       R13 R13 K19 ["SCREENS"]
+       30 GETTABLEKS                       R13 R13 K20 ["CONFIGURE_ASSET"]
+       32 JUMPIFEQ                         R2 R13 ; [+2]
+       34 LOADB                            R12 0 +1
+       35 LOADB                            R12 1
+       36 JUMPIFNOT                        R12 ; [+16]
+       37 GETUPVAL                         R12 0
+       38 GETTABLEKS                       R12 R12 K9 ["createElement"]
+       40 GETUPVAL                         R13 2
+       41 DUPTABLE                         R14 K21 [{"Size", "assetName", "onClose", "pluginGui", "instances"}]
+       42 SETTABLEKS                       R3 R14 K11 ["Size"]
+       44 SETTABLEKS                       R6 R14 K7 ["assetName"]
+       46 SETTABLEKS                       R4 R14 K5 ["onClose"]
+       48 SETTABLEKS                       R7 R14 K8 ["pluginGui"]
+       50 SETTABLEKS                       R5 R14 K6 ["instances"]
+       52 CALL                             R12 2 1
+       53 SETTABLEKS                       R12 R11 K15 ["AssetConfig"]
+       55 GETUPVAL                         R13 1
+       56 GETTABLEKS                       R13 R13 K19 ["SCREENS"]
+       58 GETTABLEKS                       R13 R13 K22 ["UPLOADING_ASSET"]
+       60 JUMPIFEQ                         R2 R13 ; [+2]
+       62 LOADB                            R12 0 +1
+       63 LOADB                            R12 1
+       64 JUMPIFNOT                        R12 ; [+12]
+       65 GETUPVAL                         R12 0
+       66 GETTABLEKS                       R12 R12 K9 ["createElement"]
+       68 GETUPVAL                         R13 3
+       69 DUPTABLE                         R14 K23 [{"Size", "onClose", "instances"}]
+       70 SETTABLEKS                       R3 R14 K11 ["Size"]
+       72 SETTABLEKS                       R4 R14 K5 ["onClose"]
+       74 SETTABLEKS                       R5 R14 K6 ["instances"]
+       76 CALL                             R12 2 1
+       77 SETTABLEKS                       R12 R11 K16 ["AssetUpload"]
+       79 GETUPVAL                         R13 1
+       80 GETTABLEKS                       R13 R13 K19 ["SCREENS"]
+       82 GETTABLEKS                       R13 R13 K24 ["UPLOAD_ASSET_RESULT"]
+       84 JUMPIFEQ                         R2 R13 ; [+2]
+       86 LOADB                            R12 0 +1
+       87 LOADB                            R12 1
+       88 JUMPIFNOT                        R12 ; [+12]
+       89 GETUPVAL                         R12 0
+       90 GETTABLEKS                       R12 R12 K9 ["createElement"]
+       92 GETUPVAL                         R13 4
+       93 DUPTABLE                         R14 K23 [{"Size", "onClose", "instances"}]
+       94 SETTABLEKS                       R3 R14 K11 ["Size"]
+       96 SETTABLEKS                       R4 R14 K5 ["onClose"]
+       98 SETTABLEKS                       R5 R14 K6 ["instances"]
+      100 CALL                             R12 2 1
+      101 SETTABLEKS                       R12 R11 K17 ["AssetUploadResult"]
+      103 CALL                             R8 3 -1
+      104 RETURN                           R8 -1
 
 PROTO_4:
         0 MOVE                             R2 R0

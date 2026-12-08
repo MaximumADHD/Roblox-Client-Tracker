@@ -158,36 +158,38 @@ PROTO_5:
        71 SETTABLEKS                       R15 R14 K37 ["Max"]
        73 GETTABLEKS                       R15 R0 K49 ["setGraphicsQuality"]
        75 SETTABLEKS                       R15 R14 K38 ["OnValueChanged"]
-       77 GETIMPORT                        R15 K52 [UDim2.fromOffset]
-       79 LOADN                            R16 200
-       80 LOADN                            R17 20
-       81 CALL                             R15 2 1
-       82 SETTABLEKS                       R15 R14 K39 ["Size"]
-       84 GETIMPORT                        R15 K54 [UDim.new]
-       86 LOADN                            R16 10
-       87 LOADN                            R17 10
-       88 CALL                             R15 2 1
-       89 SETTABLEKS                       R15 R14 K7 ["Padding"]
-       91 CALL                             R12 2 1
-       92 GETUPVAL                         R13 0
-       93 GETTABLEKS                       R13 R13 K3 ["createElement"]
-       95 GETUPVAL                         R14 5
-       96 DUPTABLE                         R15 K58 [{["Checked"], ["Key"] = "graphicsQualityAutoMode", ["OnClick"], ["Text"]}]
-       97 GETTABLEKS                       R16 R2 K47 ["graphicsQualityAutoMode"]
-       99 SETTABLEKS                       R16 R15 K55 ["Checked"]
-      101 GETTABLEKS                       R16 R0 K59 ["toggleGraphicsQualityAutomatic"]
-      103 SETTABLEKS                       R16 R15 K57 ["OnClick"]
-      105 LOADK                            R18 K29 ["GraphicsQuality"]
-      106 LOADK                            R19 K60 ["AutoGraphicsQualityLabel"]
-      107 NAMECALL                         R16 R3 K31 ["getText"]
-      109 CALL                             R16 3 1
-      110 SETTABLEKS                       R16 R15 K27 ["Text"]
-      112 CALL                             R13 2 -1
-      113 SETLIST                          R11 R12 -1 [1]
-      115 CALL                             R8 3 1
-      116 SETTABLEKS                       R8 R7 K19 ["GraphicsQualityPane"]
-      118 CALL                             R4 3 -1
-      119 RETURN                           R4 -1
+       77 GETIMPORT                        R15 K51 [UDim2.new]
+       79 LOADN                            R16 0
+       80 LOADN                            R17 200
+       81 LOADN                            R18 0
+       82 LOADN                            R19 20
+       83 CALL                             R15 4 1
+       84 SETTABLEKS                       R15 R14 K39 ["Size"]
+       86 GETIMPORT                        R15 K53 [UDim.new]
+       88 LOADN                            R16 10
+       89 LOADN                            R17 10
+       90 CALL                             R15 2 1
+       91 SETTABLEKS                       R15 R14 K7 ["Padding"]
+       93 CALL                             R12 2 1
+       94 GETUPVAL                         R13 0
+       95 GETTABLEKS                       R13 R13 K3 ["createElement"]
+       97 GETUPVAL                         R14 5
+       98 DUPTABLE                         R15 K57 [{["Checked"], ["Key"] = "graphicsQualityAutoMode", ["OnClick"], ["Text"]}]
+       99 GETTABLEKS                       R16 R2 K47 ["graphicsQualityAutoMode"]
+      101 SETTABLEKS                       R16 R15 K54 ["Checked"]
+      103 GETTABLEKS                       R16 R0 K58 ["toggleGraphicsQualityAutomatic"]
+      105 SETTABLEKS                       R16 R15 K56 ["OnClick"]
+      107 LOADK                            R18 K29 ["GraphicsQuality"]
+      108 LOADK                            R19 K59 ["AutoGraphicsQualityLabel"]
+      109 NAMECALL                         R16 R3 K31 ["getText"]
+      111 CALL                             R16 3 1
+      112 SETTABLEKS                       R16 R15 K27 ["Text"]
+      114 CALL                             R13 2 -1
+      115 SETLIST                          R11 R12 -1 [1]
+      117 CALL                             R8 3 1
+      118 SETTABLEKS                       R8 R7 K19 ["GraphicsQualityPane"]
+      120 CALL                             R4 3 -1
+      121 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -129,11 +129,13 @@ PROTO_8:
        21 RETURN                           R3 -1
 
 PROTO_9:
-        0 GETIMPORT                        R2 K2 [UDim2.fromOffset]
-        2 GETTABLEKS                       R3 R1 K3 ["X"]
-        4 GETTABLEKS                       R4 R1 K4 ["Y"]
-        6 CALL                             R2 2 -1
-        7 RETURN                           R2 -1
+        0 GETIMPORT                        R2 K2 [UDim2.new]
+        2 LOADN                            R3 0
+        3 GETTABLEKS                       R4 R1 K3 ["X"]
+        5 LOADN                            R5 0
+        6 GETTABLEKS                       R6 R1 K4 ["Y"]
+        8 CALL                             R2 4 -1
+        9 RETURN                           R2 -1
 
 PROTO_10:
         0 JUMPIF                           R1 ; [+1]

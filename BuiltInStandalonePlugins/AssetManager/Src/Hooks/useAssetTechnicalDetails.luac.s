@@ -25,7 +25,7 @@ PROTO_2:
        11 NEWCLOSURE                       R3 P0
        12 CAPTURE                          REF R0
        13 CAPTURE                          UPVAL U3
-       14 CAPTURE                          UPVAL U4
+       14 CAPTURE                          UPVAL U0
        15 NAMECALL                         R1 R1 K1 ["andThen"]
        17 CALL                             R1 2 0
        18 NEWCLOSURE                       R1 P1
@@ -37,66 +37,46 @@ PROTO_3:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["use"]
         3 CALL                             R1 0 1
-        4 MOVE                             R2 R0
-        5 JUMPIFNOT                        R0 ; [+19]
-        6 GETUPVAL                         R3 1
-        7 CALL                             R3 0 1
-        8 JUMPIFNOT                        R3 ; [+16]
-        9 MOVE                             R5 R0
-       10 NAMECALL                         R3 R1 K1 ["getItemInfo"]
-       12 CALL                             R3 2 1
-       13 JUMPIFNOT                        R3 ; [+3]
-       14 GETTABLEKS                       R4 R3 K2 ["VersionNumber"]
-       16 JUMP                             ; [+1]
-       17 LOADNIL                          R4
-       18 LOADK                            R5 K3 ["%*@%*"]
-       19 MOVE                             R7 R0
-       20 MOVE                             R8 R4
-       21 NAMECALL                         R5 R5 K4 ["format"]
-       23 CALL                             R5 3 1
-       24 MOVE                             R2 R5
-       25 GETUPVAL                         R3 2
-       26 LOADNIL                          R4
-       27 CALL                             R3 1 2
-       28 GETUPVAL                         R5 2
-       29 MOVE                             R6 R2
-       30 CALL                             R5 1 2
-       31 JUMPIFEQ                         R2 R5 ; [+7]
-       33 MOVE                             R7 R6
-       34 MOVE                             R8 R2
-       35 CALL                             R7 1 0
-       36 MOVE                             R7 R4
-       37 LOADNIL                          R8
-       38 CALL                             R7 1 0
-       39 JUMPIFNOT                        R0 ; [+5]
-       40 MOVE                             R9 R0
-       41 NAMECALL                         R7 R1 K5 ["getAssetTechnicalDetails"]
-       43 CALL                             R7 2 1
-       44 JUMP                             ; [+1]
-       45 LOADNIL                          R7
-       46 LOADB                            R8 0
-       47 JUMPIFEQKNIL                     R0 ; [+11]
-       49 LOADB                            R8 0
-       50 JUMPIFNOTEQKNIL                  R7 ; [+8]
-       52 LOADB                            R8 0
-       53 JUMPIFEQ                         R3 R2 ; [+5]
-       55 MOVE                             R10 R0
-       56 NAMECALL                         R8 R1 K6 ["canFetchAssetTechnicalDetails"]
-       58 CALL                             R8 2 1
-       59 GETUPVAL                         R9 3
-       60 NEWCLOSURE                       R10 P0
-       61 CAPTURE                          VAL R0
-       62 CAPTURE                          VAL R8
-       63 CAPTURE                          VAL R1
-       64 CAPTURE                          VAL R4
-       65 CAPTURE                          REF R2
-       66 NEWTABLE                         R11 0 2
-       68 MOVE                             R12 R2
-       69 MOVE                             R13 R8
-       70 SETLIST                          R11 R12 2 [1]
-       72 CALL                             R9 2 0
-       73 CLOSEUPVALS                      R2
-       74 RETURN                           R7 2
+        4 GETUPVAL                         R2 1
+        5 LOADNIL                          R3
+        6 CALL                             R2 1 2
+        7 GETUPVAL                         R4 1
+        8 MOVE                             R5 R0
+        9 CALL                             R4 1 2
+       10 JUMPIFEQ                         R0 R4 ; [+7]
+       12 MOVE                             R6 R5
+       13 MOVE                             R7 R0
+       14 CALL                             R6 1 0
+       15 MOVE                             R6 R3
+       16 LOADNIL                          R7
+       17 CALL                             R6 1 0
+       18 JUMPIFNOT                        R0 ; [+5]
+       19 MOVE                             R8 R0
+       20 NAMECALL                         R6 R1 K1 ["getAssetTechnicalDetails"]
+       22 CALL                             R6 2 1
+       23 JUMP                             ; [+1]
+       24 LOADNIL                          R6
+       25 LOADB                            R7 0
+       26 JUMPIFEQKNIL                     R0 ; [+11]
+       28 LOADB                            R7 0
+       29 JUMPIFNOTEQKNIL                  R6 ; [+8]
+       31 LOADB                            R7 0
+       32 JUMPIFEQ                         R2 R0 ; [+5]
+       34 MOVE                             R9 R0
+       35 NAMECALL                         R7 R1 K2 ["canFetchAssetTechnicalDetails"]
+       37 CALL                             R7 2 1
+       38 GETUPVAL                         R8 2
+       39 NEWCLOSURE                       R9 P0
+       40 CAPTURE                          VAL R0
+       41 CAPTURE                          VAL R7
+       42 CAPTURE                          VAL R1
+       43 CAPTURE                          VAL R3
+       44 NEWTABLE                         R10 0 2
+       46 MOVE                             R11 R0
+       47 MOVE                             R12 R7
+       48 SETLIST                          R10 R11 2 [1]
+       50 CALL                             R8 2 0
+       51 RETURN                           R6 2
 
 MAIN:
         0 PREPVARARGS                      0
@@ -119,14 +99,8 @@ MAIN:
        29 GETTABLEKS                       R6 R6 K12 ["Controllers"]
        31 GETTABLEKS                       R6 R6 K13 ["ItemsController"]
        33 CALL                             R5 1 1
-       34 GETIMPORT                        R6 K5 [require]
-       36 GETTABLEKS                       R7 R0 K11 ["Src"]
-       38 GETTABLEKS                       R7 R7 K14 ["Flags"]
-       40 GETTABLEKS                       R7 R7 K15 ["getFFlagAmrAssetVersionChanged"]
-       42 CALL                             R6 1 1
-       43 DUPCLOSURE                       R7 K16 [PROTO_3]
-       44 CAPTURE                          VAL R5
-       45 CAPTURE                          VAL R6
-       46 CAPTURE                          VAL R3
-       47 CAPTURE                          VAL R4
-       48 RETURN                           R7 1
+       34 DUPCLOSURE                       R6 K14 [PROTO_3]
+       35 CAPTURE                          VAL R5
+       36 CAPTURE                          VAL R3
+       37 CAPTURE                          VAL R4
+       38 RETURN                           R6 1

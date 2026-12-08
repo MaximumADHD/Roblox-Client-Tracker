@@ -211,29 +211,29 @@ PROTO_3:
        17 JUMPIFNOT                        R7 ; [+37]
        18 LOADK                            R8 K6 [""]
        19 SETTABLEKS                       R8 R7 K7 ["TextureID"]
-       21 GETIMPORT                        R8 K10 [Color3.fromRGB]
+       21 GETIMPORT                        R8 K9 [Color3.new]
        23 LOADN                            R9 163
        24 LOADN                            R10 162
        25 LOADN                            R11 165
        26 CALL                             R8 3 1
-       27 SETTABLEKS                       R8 R7 K11 ["Color"]
-       29 GETIMPORT                        R8 K13 [BrickColor.new]
-       31 LOADK                            R9 K14 ["Medium stone grey"]
+       27 SETTABLEKS                       R8 R7 K10 ["Color"]
+       29 GETIMPORT                        R8 K12 [BrickColor.new]
+       31 LOADK                            R9 K13 ["Medium stone grey"]
        32 CALL                             R8 1 1
-       33 SETTABLEKS                       R8 R7 K12 ["BrickColor"]
-       35 GETIMPORT                        R8 K18 [Enum.Material.Plastic]
-       37 SETTABLEKS                       R8 R7 K16 ["Material"]
-       39 NAMECALL                         R8 R7 K19 ["GetChildren"]
+       33 SETTABLEKS                       R8 R7 K11 ["BrickColor"]
+       35 GETIMPORT                        R8 K17 [Enum.Material.Plastic]
+       37 SETTABLEKS                       R8 R7 K15 ["Material"]
+       39 NAMECALL                         R8 R7 K18 ["GetChildren"]
        41 CALL                             R8 1 3
        42 FORGPREP                         R8
-       43 LOADK                            R15 K20 ["SurfaceAppearance"]
-       44 NAMECALL                         R13 R12 K21 ["IsA"]
+       43 LOADK                            R15 K19 ["SurfaceAppearance"]
+       44 NAMECALL                         R13 R12 K20 ["IsA"]
        46 CALL                             R13 2 1
        47 JUMPIFNOT                        R13 ; [+3]
-       48 NAMECALL                         R13 R12 K22 ["Destroy"]
+       48 NAMECALL                         R13 R12 K21 ["Destroy"]
        50 CALL                             R13 1 0
        51 FORGLOOP                         R8 2 ; [-9]
-       53 SETTABLEKS                       R1 R7 K23 ["Parent"]
+       53 SETTABLEKS                       R1 R7 K22 ["Parent"]
        55 FORGLOOP                         R2 2 ; [-42]
        57 RETURN                           R1 1
        58 LOADNIL                          R1
@@ -1329,120 +1329,122 @@ PROTO_26:
       685 CALL                             R52 3 1
       686 SETTABLEKS                       R52 R51 K80 ["ImageContainer"]
       688 MOVE                             R52 R33
-      689 JUMPIFNOT                        R52 ; [+85]
+      689 JUMPIFNOT                        R52 ; [+87]
       690 GETUPVAL                         R52 3
       691 GETTABLEKS                       R52 R52 K46 ["createElement"]
       693 GETUPVAL                         R53 19
       694 DUPTABLE                         R54 K117 [{"Size", "AnchorPoint", "Layout", "Position", "ZIndex"}]
-      695 GETIMPORT                        R55 K119 [UDim2.fromOffset]
-      697 LOADN                            R56 50
-      698 LOADN                            R57 32
-      699 CALL                             R55 2 1
-      700 SETTABLEKS                       R55 R54 K53 ["Size"]
-      702 GETIMPORT                        R55 K74 [Vector2.new]
-      704 LOADK                            R56 K75 [0.5]
-      705 LOADN                            R57 1
-      706 CALL                             R55 2 1
-      707 SETTABLEKS                       R55 R54 K69 ["AnchorPoint"]
-      709 GETIMPORT                        R55 K121 [Enum.FillDirection.Horizontal]
-      711 SETTABLEKS                       R55 R54 K49 ["Layout"]
-      713 GETIMPORT                        R55 K78 [UDim2.fromScale]
-      715 LOADK                            R56 K75 [0.5]
-      716 LOADN                            R57 1
-      717 CALL                             R55 2 1
-      718 SETTABLEKS                       R55 R54 K71 ["Position"]
-      720 NAMECALL                         R55 R41 K93 ["getNextOrder"]
-      722 CALL                             R55 1 1
-      723 SETTABLEKS                       R55 R54 K89 ["ZIndex"]
-      725 DUPTABLE                         R55 K124 [{"PreviousButton", "NextButton"}]
-      726 GETUPVAL                         R56 3
-      727 GETTABLEKS                       R56 R56 K46 ["createElement"]
-      729 GETUPVAL                         R57 23
-      730 DUPTABLE                         R58 K129 [{["AnchorPoint"], ["LayoutOrder"] = 1, ["LeftIcon"], ["Style"] = "PreviewAreaImageRotateButton", ["OnClick"]}]
-      731 GETIMPORT                        R59 K74 [Vector2.new]
-      733 LOADN                            R60 0
-      734 LOADK                            R61 K75 [0.5]
-      735 CALL                             R59 2 1
-      736 SETTABLEKS                       R59 R58 K69 ["AnchorPoint"]
-      738 GETTABLEKS                       R59 R42 K126 ["LeftIcon"]
-      740 SETTABLEKS                       R59 R58 K126 ["LeftIcon"]
-      742 NEWCLOSURE                       R59 P17
-      743 CAPTURE                          VAL R32
-      744 CAPTURE                          VAL R30
-      745 SETTABLEKS                       R59 R58 K128 ["OnClick"]
-      747 CALL                             R56 2 1
-      748 SETTABLEKS                       R56 R55 K122 ["PreviousButton"]
-      750 GETUPVAL                         R56 3
-      751 GETTABLEKS                       R56 R56 K46 ["createElement"]
-      753 GETUPVAL                         R57 23
-      754 DUPTABLE                         R58 K130 [{["AnchorPoint"], ["LayoutOrder"] = 2, ["LeftIcon"], ["Style"] = "PreviewAreaImageRotateButton", ["OnClick"]}]
-      755 GETIMPORT                        R59 K74 [Vector2.new]
-      757 LOADN                            R60 1
-      758 LOADK                            R61 K75 [0.5]
-      759 CALL                             R59 2 1
-      760 SETTABLEKS                       R59 R58 K69 ["AnchorPoint"]
-      762 GETTABLEKS                       R59 R42 K131 ["RightIcon"]
-      764 SETTABLEKS                       R59 R58 K126 ["LeftIcon"]
-      766 NEWCLOSURE                       R59 P18
-      767 CAPTURE                          VAL R31
-      768 CAPTURE                          VAL R30
-      769 SETTABLEKS                       R59 R58 K128 ["OnClick"]
-      771 CALL                             R56 2 1
-      772 SETTABLEKS                       R56 R55 K123 ["NextButton"]
-      774 CALL                             R52 3 1
-      775 SETTABLEKS                       R52 R51 K81 ["Controls"]
-      777 CALL                             R48 3 1
-      778 SETTABLEKS                       R48 R47 K66 ["Display"]
-      780 GETUPVAL                         R48 3
-      781 GETTABLEKS                       R48 R48 K46 ["createElement"]
-      783 GETUPVAL                         R49 19
-      784 DUPTABLE                         R50 K134 [{["LayoutOrder"] = 4, ["Padding"] = 10, ["Size"]}]
-      785 GETIMPORT                        R51 K101 [UDim2.new]
-      787 LOADN                            R52 1
-      788 LOADN                            R53 0
-      789 LOADN                            R54 0
-      790 LOADN                            R55 140
-      791 CALL                             R51 4 1
-      792 SETTABLEKS                       R51 R50 K53 ["Size"]
-      794 DUPTABLE                         R51 K136 [{"TextInput"}]
-      795 GETUPVAL                         R52 3
-      796 GETTABLEKS                       R52 R52 K46 ["createElement"]
-      798 GETUPVAL                         R53 24
-      799 DUPTABLE                         R54 K142 [{["BottomComponent"], ["BottomComponentProps"], ["Disabled"] = True, ["MultiLine"] = True, ["Text"], ["Size"]}]
-      800 GETUPVAL                         R55 25
-      801 SETTABLEKS                       R55 R54 K137 ["BottomComponent"]
-      803 DUPTABLE                         R55 K149 [{"Enabled", "OnBackButtonClick", "GenerateButtonText", "OnGenerateButtonClick", "OnRerollButtonClick", "RerollTooltipText", "QuotaTooltipText", "Size", "Style"}]
-      804 SETTABLEKS                       R36 R55 K36 ["Enabled"]
-      806 SETTABLEKS                       R38 R55 K143 ["OnBackButtonClick"]
-      808 SETTABLEKS                       R11 R55 K144 ["GenerateButtonText"]
-      810 SETTABLEKS                       R40 R55 K145 ["OnGenerateButtonClick"]
-      812 SETTABLEKS                       R39 R55 K146 ["OnRerollButtonClick"]
-      814 SETTABLEKS                       R13 R55 K147 ["RerollTooltipText"]
-      816 SETTABLEKS                       R12 R55 K148 ["QuotaTooltipText"]
-      818 GETIMPORT                        R56 K101 [UDim2.new]
-      820 LOADN                            R57 1
-      821 LOADN                            R58 0
-      822 LOADN                            R59 0
-      823 LOADN                            R60 32
-      824 CALL                             R56 4 1
-      825 SETTABLEKS                       R56 R55 K53 ["Size"]
-      827 SETTABLEKS                       R42 R55 K54 ["Style"]
-      829 SETTABLEKS                       R55 R54 K138 ["BottomComponentProps"]
-      831 SETTABLEKS                       R14 R54 K141 ["Text"]
-      833 GETIMPORT                        R55 K101 [UDim2.new]
-      835 LOADN                            R56 1
-      836 LOADN                            R57 0
-      837 LOADN                            R58 0
-      838 LOADN                            R59 120
-      839 CALL                             R55 4 1
-      840 SETTABLEKS                       R55 R54 K53 ["Size"]
-      842 CALL                             R52 2 1
-      843 SETTABLEKS                       R52 R51 K135 ["TextInput"]
-      845 CALL                             R48 3 1
-      846 SETTABLEKS                       R48 R47 K67 ["PreviewActionArea"]
-      848 CALL                             R44 3 -1
-      849 CLOSEUPVALS                      R8
-      850 RETURN                           R44 -1
+      695 GETIMPORT                        R55 K101 [UDim2.new]
+      697 LOADN                            R56 0
+      698 LOADN                            R57 50
+      699 LOADN                            R58 0
+      700 LOADN                            R59 32
+      701 CALL                             R55 4 1
+      702 SETTABLEKS                       R55 R54 K53 ["Size"]
+      704 GETIMPORT                        R55 K74 [Vector2.new]
+      706 LOADK                            R56 K75 [0.5]
+      707 LOADN                            R57 1
+      708 CALL                             R55 2 1
+      709 SETTABLEKS                       R55 R54 K69 ["AnchorPoint"]
+      711 GETIMPORT                        R55 K119 [Enum.FillDirection.Horizontal]
+      713 SETTABLEKS                       R55 R54 K49 ["Layout"]
+      715 GETIMPORT                        R55 K78 [UDim2.fromScale]
+      717 LOADK                            R56 K75 [0.5]
+      718 LOADN                            R57 1
+      719 CALL                             R55 2 1
+      720 SETTABLEKS                       R55 R54 K71 ["Position"]
+      722 NAMECALL                         R55 R41 K93 ["getNextOrder"]
+      724 CALL                             R55 1 1
+      725 SETTABLEKS                       R55 R54 K89 ["ZIndex"]
+      727 DUPTABLE                         R55 K122 [{"PreviousButton", "NextButton"}]
+      728 GETUPVAL                         R56 3
+      729 GETTABLEKS                       R56 R56 K46 ["createElement"]
+      731 GETUPVAL                         R57 23
+      732 DUPTABLE                         R58 K127 [{["AnchorPoint"], ["LayoutOrder"] = 1, ["LeftIcon"], ["Style"] = "PreviewAreaImageRotateButton", ["OnClick"]}]
+      733 GETIMPORT                        R59 K74 [Vector2.new]
+      735 LOADN                            R60 0
+      736 LOADK                            R61 K75 [0.5]
+      737 CALL                             R59 2 1
+      738 SETTABLEKS                       R59 R58 K69 ["AnchorPoint"]
+      740 GETTABLEKS                       R59 R42 K124 ["LeftIcon"]
+      742 SETTABLEKS                       R59 R58 K124 ["LeftIcon"]
+      744 NEWCLOSURE                       R59 P17
+      745 CAPTURE                          VAL R32
+      746 CAPTURE                          VAL R30
+      747 SETTABLEKS                       R59 R58 K126 ["OnClick"]
+      749 CALL                             R56 2 1
+      750 SETTABLEKS                       R56 R55 K120 ["PreviousButton"]
+      752 GETUPVAL                         R56 3
+      753 GETTABLEKS                       R56 R56 K46 ["createElement"]
+      755 GETUPVAL                         R57 23
+      756 DUPTABLE                         R58 K128 [{["AnchorPoint"], ["LayoutOrder"] = 2, ["LeftIcon"], ["Style"] = "PreviewAreaImageRotateButton", ["OnClick"]}]
+      757 GETIMPORT                        R59 K74 [Vector2.new]
+      759 LOADN                            R60 1
+      760 LOADK                            R61 K75 [0.5]
+      761 CALL                             R59 2 1
+      762 SETTABLEKS                       R59 R58 K69 ["AnchorPoint"]
+      764 GETTABLEKS                       R59 R42 K129 ["RightIcon"]
+      766 SETTABLEKS                       R59 R58 K124 ["LeftIcon"]
+      768 NEWCLOSURE                       R59 P18
+      769 CAPTURE                          VAL R31
+      770 CAPTURE                          VAL R30
+      771 SETTABLEKS                       R59 R58 K126 ["OnClick"]
+      773 CALL                             R56 2 1
+      774 SETTABLEKS                       R56 R55 K121 ["NextButton"]
+      776 CALL                             R52 3 1
+      777 SETTABLEKS                       R52 R51 K81 ["Controls"]
+      779 CALL                             R48 3 1
+      780 SETTABLEKS                       R48 R47 K66 ["Display"]
+      782 GETUPVAL                         R48 3
+      783 GETTABLEKS                       R48 R48 K46 ["createElement"]
+      785 GETUPVAL                         R49 19
+      786 DUPTABLE                         R50 K132 [{["LayoutOrder"] = 4, ["Padding"] = 10, ["Size"]}]
+      787 GETIMPORT                        R51 K101 [UDim2.new]
+      789 LOADN                            R52 1
+      790 LOADN                            R53 0
+      791 LOADN                            R54 0
+      792 LOADN                            R55 140
+      793 CALL                             R51 4 1
+      794 SETTABLEKS                       R51 R50 K53 ["Size"]
+      796 DUPTABLE                         R51 K134 [{"TextInput"}]
+      797 GETUPVAL                         R52 3
+      798 GETTABLEKS                       R52 R52 K46 ["createElement"]
+      800 GETUPVAL                         R53 24
+      801 DUPTABLE                         R54 K140 [{["BottomComponent"], ["BottomComponentProps"], ["Disabled"] = True, ["MultiLine"] = True, ["Text"], ["Size"]}]
+      802 GETUPVAL                         R55 25
+      803 SETTABLEKS                       R55 R54 K135 ["BottomComponent"]
+      805 DUPTABLE                         R55 K147 [{"Enabled", "OnBackButtonClick", "GenerateButtonText", "OnGenerateButtonClick", "OnRerollButtonClick", "RerollTooltipText", "QuotaTooltipText", "Size", "Style"}]
+      806 SETTABLEKS                       R36 R55 K36 ["Enabled"]
+      808 SETTABLEKS                       R38 R55 K141 ["OnBackButtonClick"]
+      810 SETTABLEKS                       R11 R55 K142 ["GenerateButtonText"]
+      812 SETTABLEKS                       R40 R55 K143 ["OnGenerateButtonClick"]
+      814 SETTABLEKS                       R39 R55 K144 ["OnRerollButtonClick"]
+      816 SETTABLEKS                       R13 R55 K145 ["RerollTooltipText"]
+      818 SETTABLEKS                       R12 R55 K146 ["QuotaTooltipText"]
+      820 GETIMPORT                        R56 K101 [UDim2.new]
+      822 LOADN                            R57 1
+      823 LOADN                            R58 0
+      824 LOADN                            R59 0
+      825 LOADN                            R60 32
+      826 CALL                             R56 4 1
+      827 SETTABLEKS                       R56 R55 K53 ["Size"]
+      829 SETTABLEKS                       R42 R55 K54 ["Style"]
+      831 SETTABLEKS                       R55 R54 K136 ["BottomComponentProps"]
+      833 SETTABLEKS                       R14 R54 K139 ["Text"]
+      835 GETIMPORT                        R55 K101 [UDim2.new]
+      837 LOADN                            R56 1
+      838 LOADN                            R57 0
+      839 LOADN                            R58 0
+      840 LOADN                            R59 120
+      841 CALL                             R55 4 1
+      842 SETTABLEKS                       R55 R54 K53 ["Size"]
+      844 CALL                             R52 2 1
+      845 SETTABLEKS                       R52 R51 K133 ["TextInput"]
+      847 CALL                             R48 3 1
+      848 SETTABLEKS                       R48 R47 K67 ["PreviewActionArea"]
+      850 CALL                             R44 3 -1
+      851 CLOSEUPVALS                      R8
+      852 RETURN                           R44 -1
 
 MAIN:
         0 PREPVARARGS                      0

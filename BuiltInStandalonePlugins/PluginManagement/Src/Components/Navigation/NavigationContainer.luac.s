@@ -34,22 +34,14 @@ PROTO_3:
         0 GETTABLEKS                       R1 R0 K0 ["getParam"]
         2 LOADK                            R2 K1 ["assetId"]
         3 CALL                             R1 1 1
-        4 DUPTABLE                         R2 K3 [{"assetId", "navigation"}]
-        5 SETTABLEKS                       R1 R2 K1 ["assetId"]
-        7 SETTABLEKS                       R0 R2 K2 ["navigation"]
-        9 GETUPVAL                         R3 0
-       10 CALL                             R3 0 1
-       11 JUMPIFNOT                        R3 ; [+6]
-       12 GETTABLEKS                       R3 R0 K0 ["getParam"]
-       14 LOADK                            R4 K4 ["pluginId"]
-       15 CALL                             R3 1 1
-       16 SETTABLEKS                       R3 R2 K4 ["pluginId"]
-       18 GETUPVAL                         R3 1
-       19 GETTABLEKS                       R3 R3 K5 ["createElement"]
-       21 GETUPVAL                         R4 2
-       22 MOVE                             R5 R2
-       23 CALL                             R3 2 -1
-       24 RETURN                           R3 -1
+        4 GETUPVAL                         R2 0
+        5 GETTABLEKS                       R2 R2 K2 ["createElement"]
+        7 GETUPVAL                         R3 1
+        8 DUPTABLE                         R4 K4 [{"assetId", "navigation"}]
+        9 SETTABLEKS                       R1 R4 K1 ["assetId"]
+       11 SETTABLEKS                       R0 R4 K3 ["navigation"]
+       13 CALL                             R2 2 -1
+       14 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -88,59 +80,53 @@ MAIN:
        60 GETTABLEKS                       R7 R7 K15 ["Util"]
        62 GETTABLEKS                       R7 R7 K16 ["Constants"]
        64 CALL                             R6 1 1
-       65 GETIMPORT                        R7 K4 [require]
-       67 GETTABLEKS                       R8 R0 K8 ["Src"]
-       69 GETTABLEKS                       R8 R8 K17 ["Flags"]
-       71 GETTABLEKS                       R8 R8 K18 ["getFFlagVirtualFileSystem"]
-       73 CALL                             R7 1 1
-       74 DUPCLOSURE                       R8 K19 [PROTO_1]
-       75 CAPTURE                          VAL R2
-       76 CAPTURE                          VAL R1
-       77 CAPTURE                          VAL R3
-       78 NEWTABLE                         R9 0 2
-       80 NEWTABLE                         R10 1 0
-       82 GETTABLEKS                       R11 R6 K20 ["APP_PAGE"]
-       84 GETTABLEKS                       R11 R11 K21 ["Main"]
-       86 DUPCLOSURE                       R13 K22 [PROTO_2]
-       87 CAPTURE                          VAL R1
-       88 CAPTURE                          VAL R4
-       89 GETTABLEKS                       R14 R2 K23 ["withNavigation"]
-       91 DUPCLOSURE                       R15 K24 [PROTO_0]
-       92 CAPTURE                          VAL R1
-       93 CAPTURE                          VAL R3
-       94 CAPTURE                          VAL R13
-       95 CALL                             R14 1 1
-       96 MOVE                             R12 R14
-       97 SETTABLE                         R12 R10 R11
-       98 NEWTABLE                         R11 1 0
-      100 GETTABLEKS                       R12 R6 K20 ["APP_PAGE"]
-      102 GETTABLEKS                       R12 R12 K25 ["Detail"]
-      104 DUPCLOSURE                       R14 K26 [PROTO_3]
-      105 CAPTURE                          VAL R7
-      106 CAPTURE                          VAL R1
-      107 CAPTURE                          VAL R5
-      108 GETTABLEKS                       R15 R2 K23 ["withNavigation"]
-      110 DUPCLOSURE                       R16 K24 [PROTO_0]
-      111 CAPTURE                          VAL R1
-      112 CAPTURE                          VAL R3
-      113 CAPTURE                          VAL R14
-      114 CALL                             R15 1 1
-      115 MOVE                             R13 R15
-      116 SETTABLE                         R13 R11 R12
-      117 SETLIST                          R9 R10 2 [1]
-      119 DUPTABLE                         R10 K28 [{"order"}]
-      120 NEWTABLE                         R11 0 2
-      122 GETTABLEKS                       R12 R6 K20 ["APP_PAGE"]
-      124 GETTABLEKS                       R12 R12 K21 ["Main"]
-      126 GETTABLEKS                       R13 R6 K20 ["APP_PAGE"]
-      128 GETTABLEKS                       R13 R13 K25 ["Detail"]
-      130 SETLIST                          R11 R12 2 [1]
-      132 SETTABLEKS                       R11 R10 K27 ["order"]
-      134 GETTABLEKS                       R11 R2 K29 ["createRobloxStackNavigator"]
-      136 MOVE                             R12 R9
-      137 MOVE                             R13 R10
-      138 CALL                             R11 2 1
-      139 GETTABLEKS                       R12 R2 K30 ["createAppContainer"]
-      141 MOVE                             R13 R11
-      142 CALL                             R12 1 -1
-      143 RETURN                           R12 -1
+       65 DUPCLOSURE                       R7 K17 [PROTO_1]
+       66 CAPTURE                          VAL R2
+       67 CAPTURE                          VAL R1
+       68 CAPTURE                          VAL R3
+       69 NEWTABLE                         R8 0 2
+       71 NEWTABLE                         R9 1 0
+       73 GETTABLEKS                       R10 R6 K18 ["APP_PAGE"]
+       75 GETTABLEKS                       R10 R10 K19 ["Main"]
+       77 DUPCLOSURE                       R12 K20 [PROTO_2]
+       78 CAPTURE                          VAL R1
+       79 CAPTURE                          VAL R4
+       80 GETTABLEKS                       R13 R2 K21 ["withNavigation"]
+       82 DUPCLOSURE                       R14 K22 [PROTO_0]
+       83 CAPTURE                          VAL R1
+       84 CAPTURE                          VAL R3
+       85 CAPTURE                          VAL R12
+       86 CALL                             R13 1 1
+       87 MOVE                             R11 R13
+       88 SETTABLE                         R11 R9 R10
+       89 NEWTABLE                         R10 1 0
+       91 GETTABLEKS                       R11 R6 K18 ["APP_PAGE"]
+       93 GETTABLEKS                       R11 R11 K23 ["Detail"]
+       95 DUPCLOSURE                       R13 K24 [PROTO_3]
+       96 CAPTURE                          VAL R1
+       97 CAPTURE                          VAL R5
+       98 GETTABLEKS                       R14 R2 K21 ["withNavigation"]
+      100 DUPCLOSURE                       R15 K22 [PROTO_0]
+      101 CAPTURE                          VAL R1
+      102 CAPTURE                          VAL R3
+      103 CAPTURE                          VAL R13
+      104 CALL                             R14 1 1
+      105 MOVE                             R12 R14
+      106 SETTABLE                         R12 R10 R11
+      107 SETLIST                          R8 R9 2 [1]
+      109 DUPTABLE                         R9 K26 [{"order"}]
+      110 NEWTABLE                         R10 0 2
+      112 GETTABLEKS                       R11 R6 K18 ["APP_PAGE"]
+      114 GETTABLEKS                       R11 R11 K19 ["Main"]
+      116 GETTABLEKS                       R12 R6 K18 ["APP_PAGE"]
+      118 GETTABLEKS                       R12 R12 K23 ["Detail"]
+      120 SETLIST                          R10 R11 2 [1]
+      122 SETTABLEKS                       R10 R9 K25 ["order"]
+      124 GETTABLEKS                       R10 R2 K27 ["createRobloxStackNavigator"]
+      126 MOVE                             R11 R8
+      127 MOVE                             R12 R9
+      128 CALL                             R10 2 1
+      129 GETTABLEKS                       R11 R2 K28 ["createAppContainer"]
+      131 MOVE                             R12 R10
+      132 CALL                             R11 1 -1
+      133 RETURN                           R11 -1

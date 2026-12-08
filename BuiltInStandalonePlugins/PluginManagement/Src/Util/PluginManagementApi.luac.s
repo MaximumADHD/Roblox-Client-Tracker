@@ -19,34 +19,28 @@ PROTO_1:
        21 GETTABLEKS                       R6 R6 K10 ["OnPluginInstalledFromToolbox"]
        23 SETTABLEKS                       R6 R5 K10 ["OnPluginInstalledFromToolbox"]
        25 GETUPVAL                         R6 0
-       26 CALL                             R6 0 1
-       27 JUMPIFNOT                        R6 ; [+6]
-       28 GETTABLEKS                       R6 R5 K2 ["_permissionsService"]
-       30 GETTABLEKS                       R6 R6 K11 ["PermissionsChanged"]
-       32 SETTABLEKS                       R6 R5 K11 ["PermissionsChanged"]
-       34 GETUPVAL                         R6 1
-       35 GETTABLEKS                       R6 R6 K12 ["new"]
-       37 CALL                             R6 0 1
-       38 SETTABLEKS                       R6 R5 K13 ["InstalledPluginsChanged"]
-       40 GETUPVAL                         R8 2
-       41 FASTCALL2                        SETMETATABLE R5 R8 ; [+4]
-       43 MOVE                             R7 R5
-       44 GETIMPORT                        R6 K15 [setmetatable]
-       46 CALL                             R6 2 1
-       47 MOVE                             R5 R6
-       48 GETTABLEKS                       R6 R5 K0 ["_studioService"]
-       50 LOADK                            R8 K16 ["InstalledPluginData"]
-       51 NAMECALL                         R6 R6 K17 ["GetPropertyChangedSignal"]
-       53 CALL                             R6 2 1
-       54 NEWCLOSURE                       R8 P0
-       55 CAPTURE                          REF R5
-       56 NAMECALL                         R6 R6 K18 ["Connect"]
-       58 CALL                             R6 2 1
-       59 SETTABLEKS                       R6 R5 K19 ["_installedPluginDataChangedConnection"]
-       61 NAMECALL                         R6 R5 K20 ["_onInstalledPluginsChanged"]
-       63 CALL                             R6 1 0
-       64 CLOSEUPVALS                      R5
-       65 RETURN                           R5 1
+       26 GETTABLEKS                       R6 R6 K11 ["new"]
+       28 CALL                             R6 0 1
+       29 SETTABLEKS                       R6 R5 K12 ["InstalledPluginsChanged"]
+       31 GETUPVAL                         R8 1
+       32 FASTCALL2                        SETMETATABLE R5 R8 ; [+4]
+       34 MOVE                             R7 R5
+       35 GETIMPORT                        R6 K14 [setmetatable]
+       37 CALL                             R6 2 1
+       38 MOVE                             R5 R6
+       39 GETTABLEKS                       R6 R5 K0 ["_studioService"]
+       41 LOADK                            R8 K15 ["InstalledPluginData"]
+       42 NAMECALL                         R6 R6 K16 ["GetPropertyChangedSignal"]
+       44 CALL                             R6 2 1
+       45 NEWCLOSURE                       R8 P0
+       46 CAPTURE                          REF R5
+       47 NAMECALL                         R6 R6 K17 ["Connect"]
+       49 CALL                             R6 2 1
+       50 SETTABLEKS                       R6 R5 K18 ["_installedPluginDataChangedConnection"]
+       52 NAMECALL                         R6 R5 K19 ["_onInstalledPluginsChanged"]
+       54 CALL                             R6 1 0
+       55 CLOSEUPVALS                      R5
+       56 RETURN                           R5 1
 
 PROTO_2:
         0 GETTABLEKS                       R1 R0 K0 ["_installedPluginDataChangedConnection"]
@@ -182,37 +176,13 @@ PROTO_13:
         7 RETURN                           R3 -1
 
 PROTO_14:
-        0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+3]
-        3 NEWTABLE                         R1 0 0
-        5 RETURN                           R1 1
-        6 GETTABLEKS                       R1 R0 K0 ["_permissionsService"]
-        8 NAMECALL                         R1 R1 K1 ["GetFileAccessGrantsAsync"]
-       10 CALL                             R1 1 -1
-       11 RETURN                           R1 -1
-
-PROTO_15:
-        0 GETUPVAL                         R3 0
-        1 CALL                             R3 0 1
-        2 JUMPIF                           R3 ; [+2]
-        3 LOADB                            R3 0
-        4 RETURN                           R3 1
-        5 GETTABLEKS                       R3 R0 K0 ["_permissionsService"]
-        7 MOVE                             R5 R1
-        8 MOVE                             R6 R2
-        9 NAMECALL                         R3 R3 K1 ["RemoveFileAccessGrantAsync"]
-       11 CALL                             R3 3 -1
-       12 RETURN                           R3 -1
-
-PROTO_16:
         0 GETTABLEKS                       R2 R0 K0 ["_marketplaceService"]
         2 MOVE                             R4 R1
         3 NAMECALL                         R2 R2 K1 ["GetProductInfoAsync"]
         5 CALL                             R2 2 -1
         6 RETURN                           R2 -1
 
-PROTO_17:
+PROTO_15:
         0 GETTABLEKS                       R2 R0 K0 ["_pluginPolicyService"]
         2 MOVE                             R4 R1
         3 NAMECALL                         R2 R2 K1 ["GetPluginPolicy"]
@@ -225,75 +195,59 @@ MAIN:
         3 GETTABLEKS                       R0 R0 K2 ["Parent"]
         5 GETTABLEKS                       R0 R0 K2 ["Parent"]
         7 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        9 GETIMPORT                        R1 K1 [script]
-       11 LOADK                            R3 K3 ["PluginManagement"]
-       12 NAMECALL                         R1 R1 K4 ["FindFirstAncestor"]
-       14 CALL                             R1 2 1
-       15 GETIMPORT                        R2 K6 [require]
-       17 GETTABLEKS                       R3 R0 K7 ["Packages"]
-       19 GETTABLEKS                       R3 R3 K8 ["Signal"]
-       21 CALL                             R2 1 1
-       22 GETIMPORT                        R3 K6 [require]
-       24 GETTABLEKS                       R4 R0 K7 ["Packages"]
-       26 GETTABLEKS                       R4 R4 K9 ["Framework"]
-       28 CALL                             R3 1 1
-       29 GETTABLEKS                       R4 R3 K10 ["ContextServices"]
-       31 GETTABLEKS                       R4 R4 K11 ["ContextItem"]
-       33 GETIMPORT                        R5 K6 [require]
-       35 GETTABLEKS                       R6 R0 K12 ["Src"]
-       37 GETTABLEKS                       R6 R6 K13 ["Util"]
-       39 GETTABLEKS                       R6 R6 K14 ["Types"]
-       41 CALL                             R5 1 1
-       42 GETIMPORT                        R6 K6 [require]
-       44 GETTABLEKS                       R7 R1 K12 ["Src"]
-       46 GETTABLEKS                       R7 R7 K15 ["Flags"]
-       48 GETTABLEKS                       R7 R7 K16 ["getFFlagVirtualFileSystem"]
-       50 CALL                             R6 1 1
-       51 GETIMPORT                        R7 K18 [game]
-       53 LOADK                            R9 K19 ["HttpService"]
-       54 NAMECALL                         R7 R7 K20 ["GetService"]
-       56 CALL                             R7 2 1
-       57 LOADK                            R10 K21 ["PluginManagementApi"]
-       58 NAMECALL                         R8 R4 K22 ["extend"]
-       60 CALL                             R8 2 1
-       61 DUPCLOSURE                       R9 K23 [PROTO_1]
-       62 CAPTURE                          VAL R6
-       63 CAPTURE                          VAL R2
-       64 CAPTURE                          VAL R8
-       65 SETTABLEKS                       R9 R8 K24 ["new"]
-       67 DUPCLOSURE                       R9 K25 [PROTO_2]
-       68 SETTABLEKS                       R9 R8 K26 ["Destroy"]
-       70 DUPCLOSURE                       R9 K27 [PROTO_3]
-       71 SETTABLEKS                       R9 R8 K28 ["GetInstalledPlugins"]
-       73 DUPCLOSURE                       R9 K29 [PROTO_4]
-       74 SETTABLEKS                       R9 R8 K30 ["GetInstalledPluginIds"]
-       76 DUPCLOSURE                       R9 K31 [PROTO_5]
-       77 CAPTURE                          VAL R7
-       78 SETTABLEKS                       R9 R8 K32 ["_onInstalledPluginsChanged"]
-       80 DUPCLOSURE                       R9 K33 [PROTO_6]
-       81 SETTABLEKS                       R9 R8 K34 ["TryInstallPlugin"]
-       83 DUPCLOSURE                       R9 K35 [PROTO_7]
-       84 SETTABLEKS                       R9 R8 K36 ["UninstallPlugin"]
-       86 DUPCLOSURE                       R9 K37 [PROTO_8]
-       87 SETTABLEKS                       R9 R8 K38 ["IsPluginUpToDate"]
-       89 DUPCLOSURE                       R9 K39 [PROTO_9]
-       90 SETTABLEKS                       R9 R8 K40 ["SetPluginEnabled"]
-       92 DUPCLOSURE                       R9 K41 [PROTO_10]
-       93 SETTABLEKS                       R9 R8 K42 ["SetAutoUpdate"]
-       95 DUPCLOSURE                       R9 K43 [PROTO_11]
-       96 SETTABLEKS                       R9 R8 K44 ["OpenInBrowser_DONOTUSE"]
-       98 DUPCLOSURE                       R9 K45 [PROTO_12]
-       99 SETTABLEKS                       R9 R8 K46 ["GetPermissions"]
-      101 DUPCLOSURE                       R9 K47 [PROTO_13]
-      102 SETTABLEKS                       R9 R8 K48 ["SetPermissions"]
-      104 DUPCLOSURE                       R9 K49 [PROTO_14]
-      105 CAPTURE                          VAL R6
-      106 SETTABLEKS                       R9 R8 K50 ["GetFileAccessGrantsAsync"]
-      108 DUPCLOSURE                       R9 K51 [PROTO_15]
-      109 CAPTURE                          VAL R6
-      110 SETTABLEKS                       R9 R8 K52 ["RemoveFileAccessGrantAsync"]
-      112 DUPCLOSURE                       R9 K53 [PROTO_16]
-      113 SETTABLEKS                       R9 R8 K54 ["GetProductInfoAsync"]
-      115 DUPCLOSURE                       R9 K55 [PROTO_17]
-      116 SETTABLEKS                       R9 R8 K56 ["GetPluginPolicy"]
-      118 RETURN                           R8 1
+        9 GETIMPORT                        R1 K4 [require]
+       11 GETTABLEKS                       R2 R0 K5 ["Packages"]
+       13 GETTABLEKS                       R2 R2 K6 ["Signal"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K4 [require]
+       18 GETTABLEKS                       R3 R0 K5 ["Packages"]
+       20 GETTABLEKS                       R3 R3 K7 ["Framework"]
+       22 CALL                             R2 1 1
+       23 GETTABLEKS                       R3 R2 K8 ["ContextServices"]
+       25 GETTABLEKS                       R3 R3 K9 ["ContextItem"]
+       27 GETIMPORT                        R4 K4 [require]
+       29 GETTABLEKS                       R5 R0 K10 ["Src"]
+       31 GETTABLEKS                       R5 R5 K11 ["Util"]
+       33 GETTABLEKS                       R5 R5 K12 ["Types"]
+       35 CALL                             R4 1 1
+       36 GETIMPORT                        R5 K14 [game]
+       38 LOADK                            R7 K15 ["HttpService"]
+       39 NAMECALL                         R5 R5 K16 ["GetService"]
+       41 CALL                             R5 2 1
+       42 LOADK                            R8 K17 ["PluginManagementApi"]
+       43 NAMECALL                         R6 R3 K18 ["extend"]
+       45 CALL                             R6 2 1
+       46 DUPCLOSURE                       R7 K19 [PROTO_1]
+       47 CAPTURE                          VAL R1
+       48 CAPTURE                          VAL R6
+       49 SETTABLEKS                       R7 R6 K20 ["new"]
+       51 DUPCLOSURE                       R7 K21 [PROTO_2]
+       52 SETTABLEKS                       R7 R6 K22 ["Destroy"]
+       54 DUPCLOSURE                       R7 K23 [PROTO_3]
+       55 SETTABLEKS                       R7 R6 K24 ["GetInstalledPlugins"]
+       57 DUPCLOSURE                       R7 K25 [PROTO_4]
+       58 SETTABLEKS                       R7 R6 K26 ["GetInstalledPluginIds"]
+       60 DUPCLOSURE                       R7 K27 [PROTO_5]
+       61 CAPTURE                          VAL R5
+       62 SETTABLEKS                       R7 R6 K28 ["_onInstalledPluginsChanged"]
+       64 DUPCLOSURE                       R7 K29 [PROTO_6]
+       65 SETTABLEKS                       R7 R6 K30 ["TryInstallPlugin"]
+       67 DUPCLOSURE                       R7 K31 [PROTO_7]
+       68 SETTABLEKS                       R7 R6 K32 ["UninstallPlugin"]
+       70 DUPCLOSURE                       R7 K33 [PROTO_8]
+       71 SETTABLEKS                       R7 R6 K34 ["IsPluginUpToDate"]
+       73 DUPCLOSURE                       R7 K35 [PROTO_9]
+       74 SETTABLEKS                       R7 R6 K36 ["SetPluginEnabled"]
+       76 DUPCLOSURE                       R7 K37 [PROTO_10]
+       77 SETTABLEKS                       R7 R6 K38 ["SetAutoUpdate"]
+       79 DUPCLOSURE                       R7 K39 [PROTO_11]
+       80 SETTABLEKS                       R7 R6 K40 ["OpenInBrowser_DONOTUSE"]
+       82 DUPCLOSURE                       R7 K41 [PROTO_12]
+       83 SETTABLEKS                       R7 R6 K42 ["GetPermissions"]
+       85 DUPCLOSURE                       R7 K43 [PROTO_13]
+       86 SETTABLEKS                       R7 R6 K44 ["SetPermissions"]
+       88 DUPCLOSURE                       R7 K45 [PROTO_14]
+       89 SETTABLEKS                       R7 R6 K46 ["GetProductInfoAsync"]
+       91 DUPCLOSURE                       R7 K47 [PROTO_15]
+       92 SETTABLEKS                       R7 R6 K48 ["GetPluginPolicy"]
+       94 RETURN                           R6 1

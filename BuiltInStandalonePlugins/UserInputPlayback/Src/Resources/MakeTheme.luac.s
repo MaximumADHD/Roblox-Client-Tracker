@@ -18,298 +18,304 @@ PROTO_0:
 
 PROTO_1:
         0 NEWTABLE                         R0 32 0
-        2 GETIMPORT                        R1 K2 [UDim2.fromOffset]
-        4 LOADN                            R2 160
-        5 LOADN                            R3 32
-        6 CALL                             R1 2 1
-        7 SETTABLEKS                       R1 R0 K3 ["PrimaryButtonSize"]
-        9 LOADN                            R1 340
-       10 SETTABLEKS                       R1 R0 K4 ["UIGroupWidthPx"]
-       12 LOADN                            R1 10
-       13 SETTABLEKS                       R1 R0 K5 ["PaddingPx"]
-       15 GETUPVAL                         R1 0
-       16 GETTABLEKS                       R1 R1 K6 ["Button"]
-       18 GETUPVAL                         R2 1
-       19 GETTABLEKS                       R2 R2 K7 ["Dictionary"]
-       21 GETTABLEKS                       R2 R2 K8 ["join"]
-       23 GETUPVAL                         R3 2
-       24 NEWTABLE                         R4 2 0
-       26 GETUPVAL                         R5 1
-       27 GETTABLEKS                       R5 R5 K7 ["Dictionary"]
-       29 GETTABLEKS                       R5 R5 K8 ["join"]
-       31 GETUPVAL                         R6 3
-       32 NEWTABLE                         R7 2 0
-       34 GETUPVAL                         R8 4
-       35 GETTABLEKS                       R8 R8 K9 ["Selected"]
-       37 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
-       38 GETUPVAL                         R10 1
-       39 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
-       41 GETTABLEKS                       R10 R10 K8 ["join"]
-       43 GETUPVAL                         R11 5
-       44 DUPTABLE                         R12 K14 [{"Color"}]
-       45 GETIMPORT                        R13 K17 [Color3.fromRGB]
-       47 LOADN                            R14 255
-       48 LOADN                            R15 211
-       49 LOADN                            R16 16
-       50 CALL                             R13 3 1
-       51 SETTABLEKS                       R13 R12 K13 ["Color"]
-       53 CALL                             R10 2 1
-       54 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
-       56 GETIMPORT                        R10 K17 [Color3.fromRGB]
-       58 LOADN                            R11 0
-       59 LOADN                            R12 0
-       60 LOADN                            R13 0
-       61 CALL                             R10 3 1
-       62 SETTABLEKS                       R10 R9 K11 ["TextColor"]
-       64 SETTABLE                         R9 R7 R8
-       65 GETUPVAL                         R8 4
-       66 GETTABLEKS                       R8 R8 K18 ["Pressed"]
-       68 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
-       69 GETUPVAL                         R10 1
-       70 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
-       72 GETTABLEKS                       R10 R10 K8 ["join"]
-       74 GETUPVAL                         R11 5
-       75 DUPTABLE                         R12 K14 [{"Color"}]
-       76 GETIMPORT                        R13 K17 [Color3.fromRGB]
-       78 LOADN                            R14 255
-       79 LOADN                            R15 25
-       80 LOADN                            R16 25
-       81 CALL                             R13 3 1
-       82 SETTABLEKS                       R13 R12 K13 ["Color"]
-       84 CALL                             R10 2 1
-       85 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
-       87 GETIMPORT                        R10 K17 [Color3.fromRGB]
-       89 LOADN                            R11 255
-       90 LOADN                            R12 255
-       91 LOADN                            R13 255
-       92 CALL                             R10 3 1
-       93 SETTABLEKS                       R10 R9 K11 ["TextColor"]
-       95 SETTABLE                         R9 R7 R8
-       96 CALL                             R5 2 1
-       97 SETTABLEKS                       R5 R4 K19 ["&RoundPrimaryRecordButton"]
-       99 GETUPVAL                         R5 1
-      100 GETTABLEKS                       R5 R5 K7 ["Dictionary"]
-      102 GETTABLEKS                       R5 R5 K8 ["join"]
-      104 GETUPVAL                         R6 3
-      105 NEWTABLE                         R7 2 0
-      107 GETUPVAL                         R8 4
-      108 GETTABLEKS                       R8 R8 K9 ["Selected"]
-      110 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
-      111 GETUPVAL                         R10 1
-      112 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
-      114 GETTABLEKS                       R10 R10 K8 ["join"]
-      116 GETUPVAL                         R11 5
-      117 DUPTABLE                         R12 K14 [{"Color"}]
-      118 GETIMPORT                        R13 K17 [Color3.fromRGB]
-      120 LOADN                            R14 255
-      121 LOADN                            R15 211
-      122 LOADN                            R16 16
-      123 CALL                             R13 3 1
-      124 SETTABLEKS                       R13 R12 K13 ["Color"]
-      126 CALL                             R10 2 1
-      127 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
-      129 GETIMPORT                        R10 K17 [Color3.fromRGB]
-      131 LOADN                            R11 0
-      132 LOADN                            R12 0
-      133 LOADN                            R13 0
-      134 CALL                             R10 3 1
-      135 SETTABLEKS                       R10 R9 K11 ["TextColor"]
-      137 SETTABLE                         R9 R7 R8
-      138 GETUPVAL                         R8 4
-      139 GETTABLEKS                       R8 R8 K18 ["Pressed"]
-      141 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
-      142 GETUPVAL                         R10 1
-      143 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
-      145 GETTABLEKS                       R10 R10 K8 ["join"]
-      147 GETUPVAL                         R11 5
-      148 DUPTABLE                         R12 K14 [{"Color"}]
-      149 GETIMPORT                        R13 K17 [Color3.fromRGB]
-      151 LOADN                            R14 0
-      152 LOADN                            R15 219
-      153 LOADN                            R16 26
-      154 CALL                             R13 3 1
-      155 SETTABLEKS                       R13 R12 K13 ["Color"]
-      157 CALL                             R10 2 1
-      158 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
-      160 GETIMPORT                        R10 K17 [Color3.fromRGB]
-      162 LOADN                            R11 255
-      163 LOADN                            R12 255
-      164 LOADN                            R13 255
-      165 CALL                             R10 3 1
-      166 SETTABLEKS                       R10 R9 K11 ["TextColor"]
-      168 SETTABLE                         R9 R7 R8
-      169 CALL                             R5 2 1
-      170 SETTABLEKS                       R5 R4 K20 ["&RoundPrimaryPlayButton"]
-      172 CALL                             R2 2 1
-      173 SETTABLE                         R2 R0 R1
-      174 GETUPVAL                         R1 0
-      175 GETTABLEKS                       R1 R1 K21 ["Pane"]
-      177 GETUPVAL                         R2 1
-      178 GETTABLEKS                       R2 R2 K7 ["Dictionary"]
-      180 GETTABLEKS                       R2 R2 K8 ["join"]
-      182 GETUPVAL                         R3 6
-      183 NEWTABLE                         R4 2 0
-      185 DUPTABLE                         R5 K24 [{"CornerRadius", "Background"}]
-      186 GETIMPORT                        R6 K27 [UDim.new]
-      188 LOADN                            R7 0
-      189 LOADN                            R8 8
-      190 CALL                             R6 2 1
-      191 SETTABLEKS                       R6 R5 K22 ["CornerRadius"]
-      193 GETUPVAL                         R6 7
-      194 GETTABLEKS                       R6 R6 K28 ["UIGroupColor"]
-      196 SETTABLEKS                       R6 R5 K23 ["Background"]
-      198 SETTABLEKS                       R5 R4 K29 ["&CornerBox"]
-      200 DUPTABLE                         R5 K24 [{"CornerRadius", "Background"}]
-      201 GETIMPORT                        R6 K27 [UDim.new]
-      203 LOADN                            R7 0
-      204 LOADN                            R8 8
-      205 CALL                             R6 2 1
-      206 SETTABLEKS                       R6 R5 K22 ["CornerRadius"]
-      208 GETIMPORT                        R6 K30 [Color3.new]
-      210 LOADN                            R7 0
-      211 LOADN                            R8 0
-      212 LOADN                            R9 0
-      213 CALL                             R6 3 1
-      214 SETTABLEKS                       R6 R5 K23 ["Background"]
-      216 SETTABLEKS                       R5 R4 K31 ["&KeyTileBox"]
-      218 CALL                             R2 2 1
-      219 SETTABLE                         R2 R0 R1
-      220 GETUPVAL                         R1 0
-      221 GETTABLEKS                       R1 R1 K32 ["TabbedView"]
-      223 DUPTABLE                         R2 K37 [{["TabBarHeightPx"] = 30, ["ForegroundTabColor"], ["TabBarBackgroundColor"]}]
-      224 GETUPVAL                         R3 7
-      225 GETTABLEKS                       R3 R3 K38 ["SelectedTabColor"]
-      227 SETTABLEKS                       R3 R2 K35 ["ForegroundTabColor"]
-      229 GETUPVAL                         R3 7
-      230 GETTABLEKS                       R3 R3 K39 ["SubBackground"]
-      232 SETTABLEKS                       R3 R2 K36 ["TabBarBackgroundColor"]
-      234 SETTABLE                         R2 R0 R1
-      235 GETUPVAL                         R1 0
-      236 GETTABLEKS                       R1 R1 K40 ["PlaybackTabView"]
-      238 DUPTABLE                         R2 K42 [{["PaddingPx"] = 10}]
-      239 SETTABLE                         R2 R0 R1
-      240 GETUPVAL                         R1 0
-      241 GETTABLEKS                       R1 R1 K43 ["FileSelectorUIGroup"]
-      243 DUPTABLE                         R2 K42 [{["PaddingPx"] = 10}]
-      244 SETTABLE                         R2 R0 R1
-      245 GETUPVAL                         R1 0
-      246 GETTABLEKS                       R1 R1 K44 ["TextLabel"]
-      248 GETUPVAL                         R2 1
-      249 GETTABLEKS                       R2 R2 K7 ["Dictionary"]
-      251 GETTABLEKS                       R2 R2 K8 ["join"]
-      253 GETUPVAL                         R3 8
-      254 NEWTABLE                         R4 1 0
-      256 DUPTABLE                         R5 K49 [{["TextSize"] = 16, ["TextColor"], ["TextWrapped"] = True}]
-      257 GETUPVAL                         R6 7
-      258 GETTABLEKS                       R6 R6 K50 ["MainText"]
-      260 SETTABLEKS                       R6 R5 K11 ["TextColor"]
-      262 SETTABLEKS                       R5 R4 K51 ["&StatusTextLabel"]
-      264 CALL                             R2 2 1
-      265 SETTABLE                         R2 R0 R1
-      266 GETUPVAL                         R1 0
-      267 GETTABLEKS                       R1 R1 K52 ["LabeledToggleButton"]
-      269 DUPTABLE                         R2 K57 [{["ComponentSize"], ["ToggleSize"], ["LeftInsetPx"] = 12, ["PaddingPx"] = 10}]
-      270 GETIMPORT                        R3 K2 [UDim2.fromOffset]
-      272 LOADN                            R4 150
-      273 LOADN                            R5 30
-      274 CALL                             R3 2 1
-      275 SETTABLEKS                       R3 R2 K53 ["ComponentSize"]
-      277 GETIMPORT                        R3 K2 [UDim2.fromOffset]
-      279 LOADN                            R4 40
-      280 LOADN                            R5 24
-      281 CALL                             R3 2 1
-      282 SETTABLEKS                       R3 R2 K54 ["ToggleSize"]
-      284 SETTABLE                         R2 R0 R1
-      285 GETUPVAL                         R1 0
-      286 GETTABLEKS                       R1 R1 K58 ["UIKeyValueTextLabel"]
-      288 DUPTABLE                         R2 K63 [{["PaddingPx"] = 10, ["HeightPx"] = 25, ["KeyWidthPx"] = 150}]
-      289 SETTABLE                         R2 R0 R1
-      290 GETUPVAL                         R1 0
-      291 GETTABLEKS                       R1 R1 K43 ["FileSelectorUIGroup"]
-      293 DUPTABLE                         R2 K66 [{["PaddingPx"] = 10, ["ProgressBarWidth"] = 250}]
-      294 SETTABLE                         R2 R0 R1
-      295 GETUPVAL                         R1 0
-      296 GETTABLEKS                       R1 R1 K67 ["FilterSettingsUIGroup"]
-      298 DUPTABLE                         R2 K73 [{["GridAreaHeightPx"] = 100, ["PaddingPx"] = 10, ["GridLayoutCellSize"], ["GridCellPaddingYPx"] = 2}]
-      299 GETIMPORT                        R3 K2 [UDim2.fromOffset]
-      301 LOADN                            R4 150
-      302 LOADN                            R5 30
-      303 CALL                             R3 2 1
-      304 SETTABLEKS                       R3 R2 K70 ["GridLayoutCellSize"]
-      306 SETTABLE                         R2 R0 R1
-      307 GETUPVAL                         R1 0
-      308 GETTABLEKS                       R1 R1 K74 ["PlaybackInfoUIGroup"]
-      310 DUPTABLE                         R2 K42 [{["PaddingPx"] = 10}]
-      311 SETTABLE                         R2 R0 R1
-      312 GETUPVAL                         R1 1
-      313 GETTABLEKS                       R1 R1 K7 ["Dictionary"]
-      315 GETTABLEKS                       R1 R1 K8 ["join"]
-      317 GETUPVAL                         R2 9
-      318 DUPTABLE                         R3 K76 [{"Size"}]
-      319 GETIMPORT                        R4 K2 [UDim2.fromOffset]
-      321 LOADN                            R5 240
-      322 LOADN                            R6 32
-      323 CALL                             R4 2 1
-      324 SETTABLEKS                       R4 R3 K75 ["Size"]
-      326 CALL                             R1 2 1
-      327 SETTABLEKS                       R1 R0 K77 ["PlaybackSelectInput"]
-      329 GETUPVAL                         R1 0
-      330 GETTABLEKS                       R1 R1 K78 ["ChooseRecordingNamePopUp"]
-      332 DUPTABLE                         R2 K85 [{["ContentSize"], ["PanelSize"], ["PanelPosition"], ["DialogMessageSize"], ["TextInputSize"], ["PaddingPx"] = 1}]
-      333 GETIMPORT                        R3 K87 [Vector2.new]
-      335 LOADN                            R4 300
-      336 LOADN                            R5 60
-      337 CALL                             R3 2 1
-      338 SETTABLEKS                       R3 R2 K79 ["ContentSize"]
-      340 GETIMPORT                        R3 K2 [UDim2.fromOffset]
-      342 LOADN                            R4 250
-      343 LOADN                            R5 60
-      344 CALL                             R3 2 1
-      345 SETTABLEKS                       R3 R2 K80 ["PanelSize"]
-      347 GETIMPORT                        R3 K2 [UDim2.fromOffset]
-      349 LOADN                            R4 20
-      350 LOADN                            R5 -10
-      351 CALL                             R3 2 1
-      352 SETTABLEKS                       R3 R2 K81 ["PanelPosition"]
-      354 GETIMPORT                        R3 K88 [UDim2.new]
-      356 LOADN                            R4 1
-      357 LOADN                            R5 0
-      358 LOADN                            R6 0
-      359 LOADN                            R7 40
-      360 CALL                             R3 4 1
-      361 SETTABLEKS                       R3 R2 K82 ["DialogMessageSize"]
-      363 GETIMPORT                        R3 K2 [UDim2.fromOffset]
-      365 LOADN                            R4 250
-      366 LOADN                            R5 30
-      367 CALL                             R3 2 1
-      368 SETTABLEKS                       R3 R2 K83 ["TextInputSize"]
-      370 SETTABLE                         R2 R0 R1
-      371 GETUPVAL                         R1 0
-      372 GETTABLEKS                       R1 R1 K89 ["InputVisualizer"]
-      374 DUPTABLE                         R2 K92 [{["KeyBarRowSpacingPx"] = 2, ["KeyBarSize"]}]
-      375 GETIMPORT                        R3 K2 [UDim2.fromOffset]
-      377 LOADN                            R4 200
-      378 LOADN                            R5 100
-      379 CALL                             R3 2 1
-      380 SETTABLEKS                       R3 R2 K91 ["KeyBarSize"]
-      382 SETTABLE                         R2 R0 R1
-      383 GETUPVAL                         R1 0
-      384 GETTABLEKS                       R1 R1 K93 ["KeyBarTile"]
-      386 DUPTABLE                         R2 K95 [{"TextColor", "BackgroundColor"}]
-      387 GETIMPORT                        R3 K30 [Color3.new]
-      389 LOADN                            R4 1
-      390 LOADN                            R5 1
-      391 LOADN                            R6 1
-      392 CALL                             R3 3 1
-      393 SETTABLEKS                       R3 R2 K11 ["TextColor"]
-      395 GETIMPORT                        R3 K30 [Color3.new]
-      397 LOADN                            R4 0
-      398 LOADN                            R5 0
-      399 LOADN                            R6 0
-      400 CALL                             R3 3 1
-      401 SETTABLEKS                       R3 R2 K94 ["BackgroundColor"]
-      403 SETTABLE                         R2 R0 R1
-      404 RETURN                           R0 1
+        2 GETIMPORT                        R1 K2 [UDim2.new]
+        4 LOADN                            R2 0
+        5 LOADN                            R3 160
+        6 LOADN                            R4 0
+        7 LOADN                            R5 32
+        8 CALL                             R1 4 1
+        9 SETTABLEKS                       R1 R0 K3 ["PrimaryButtonSize"]
+       11 LOADN                            R1 340
+       12 SETTABLEKS                       R1 R0 K4 ["UIGroupWidthPx"]
+       14 LOADN                            R1 10
+       15 SETTABLEKS                       R1 R0 K5 ["PaddingPx"]
+       17 GETUPVAL                         R1 0
+       18 GETTABLEKS                       R1 R1 K6 ["Button"]
+       20 GETUPVAL                         R2 1
+       21 GETTABLEKS                       R2 R2 K7 ["Dictionary"]
+       23 GETTABLEKS                       R2 R2 K8 ["join"]
+       25 GETUPVAL                         R3 2
+       26 NEWTABLE                         R4 2 0
+       28 GETUPVAL                         R5 1
+       29 GETTABLEKS                       R5 R5 K7 ["Dictionary"]
+       31 GETTABLEKS                       R5 R5 K8 ["join"]
+       33 GETUPVAL                         R6 3
+       34 NEWTABLE                         R7 2 0
+       36 GETUPVAL                         R8 4
+       37 GETTABLEKS                       R8 R8 K9 ["Selected"]
+       39 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
+       40 GETUPVAL                         R10 1
+       41 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
+       43 GETTABLEKS                       R10 R10 K8 ["join"]
+       45 GETUPVAL                         R11 5
+       46 DUPTABLE                         R12 K14 [{"Color"}]
+       47 GETIMPORT                        R13 K17 [Color3.fromRGB]
+       49 LOADN                            R14 255
+       50 LOADN                            R15 211
+       51 LOADN                            R16 16
+       52 CALL                             R13 3 1
+       53 SETTABLEKS                       R13 R12 K13 ["Color"]
+       55 CALL                             R10 2 1
+       56 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
+       58 GETIMPORT                        R10 K17 [Color3.fromRGB]
+       60 LOADN                            R11 0
+       61 LOADN                            R12 0
+       62 LOADN                            R13 0
+       63 CALL                             R10 3 1
+       64 SETTABLEKS                       R10 R9 K11 ["TextColor"]
+       66 SETTABLE                         R9 R7 R8
+       67 GETUPVAL                         R8 4
+       68 GETTABLEKS                       R8 R8 K18 ["Pressed"]
+       70 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
+       71 GETUPVAL                         R10 1
+       72 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
+       74 GETTABLEKS                       R10 R10 K8 ["join"]
+       76 GETUPVAL                         R11 5
+       77 DUPTABLE                         R12 K14 [{"Color"}]
+       78 GETIMPORT                        R13 K17 [Color3.fromRGB]
+       80 LOADN                            R14 255
+       81 LOADN                            R15 25
+       82 LOADN                            R16 25
+       83 CALL                             R13 3 1
+       84 SETTABLEKS                       R13 R12 K13 ["Color"]
+       86 CALL                             R10 2 1
+       87 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
+       89 GETIMPORT                        R10 K17 [Color3.fromRGB]
+       91 LOADN                            R11 255
+       92 LOADN                            R12 255
+       93 LOADN                            R13 255
+       94 CALL                             R10 3 1
+       95 SETTABLEKS                       R10 R9 K11 ["TextColor"]
+       97 SETTABLE                         R9 R7 R8
+       98 CALL                             R5 2 1
+       99 SETTABLEKS                       R5 R4 K19 ["&RoundPrimaryRecordButton"]
+      101 GETUPVAL                         R5 1
+      102 GETTABLEKS                       R5 R5 K7 ["Dictionary"]
+      104 GETTABLEKS                       R5 R5 K8 ["join"]
+      106 GETUPVAL                         R6 3
+      107 NEWTABLE                         R7 2 0
+      109 GETUPVAL                         R8 4
+      110 GETTABLEKS                       R8 R8 K9 ["Selected"]
+      112 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
+      113 GETUPVAL                         R10 1
+      114 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
+      116 GETTABLEKS                       R10 R10 K8 ["join"]
+      118 GETUPVAL                         R11 5
+      119 DUPTABLE                         R12 K14 [{"Color"}]
+      120 GETIMPORT                        R13 K17 [Color3.fromRGB]
+      122 LOADN                            R14 255
+      123 LOADN                            R15 211
+      124 LOADN                            R16 16
+      125 CALL                             R13 3 1
+      126 SETTABLEKS                       R13 R12 K13 ["Color"]
+      128 CALL                             R10 2 1
+      129 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
+      131 GETIMPORT                        R10 K17 [Color3.fromRGB]
+      133 LOADN                            R11 0
+      134 LOADN                            R12 0
+      135 LOADN                            R13 0
+      136 CALL                             R10 3 1
+      137 SETTABLEKS                       R10 R9 K11 ["TextColor"]
+      139 SETTABLE                         R9 R7 R8
+      140 GETUPVAL                         R8 4
+      141 GETTABLEKS                       R8 R8 K18 ["Pressed"]
+      143 DUPTABLE                         R9 K12 [{"BackgroundStyle", "TextColor"}]
+      144 GETUPVAL                         R10 1
+      145 GETTABLEKS                       R10 R10 K7 ["Dictionary"]
+      147 GETTABLEKS                       R10 R10 K8 ["join"]
+      149 GETUPVAL                         R11 5
+      150 DUPTABLE                         R12 K14 [{"Color"}]
+      151 GETIMPORT                        R13 K17 [Color3.fromRGB]
+      153 LOADN                            R14 0
+      154 LOADN                            R15 219
+      155 LOADN                            R16 26
+      156 CALL                             R13 3 1
+      157 SETTABLEKS                       R13 R12 K13 ["Color"]
+      159 CALL                             R10 2 1
+      160 SETTABLEKS                       R10 R9 K10 ["BackgroundStyle"]
+      162 GETIMPORT                        R10 K17 [Color3.fromRGB]
+      164 LOADN                            R11 255
+      165 LOADN                            R12 255
+      166 LOADN                            R13 255
+      167 CALL                             R10 3 1
+      168 SETTABLEKS                       R10 R9 K11 ["TextColor"]
+      170 SETTABLE                         R9 R7 R8
+      171 CALL                             R5 2 1
+      172 SETTABLEKS                       R5 R4 K20 ["&RoundPrimaryPlayButton"]
+      174 CALL                             R2 2 1
+      175 SETTABLE                         R2 R0 R1
+      176 GETUPVAL                         R1 0
+      177 GETTABLEKS                       R1 R1 K21 ["Pane"]
+      179 GETUPVAL                         R2 1
+      180 GETTABLEKS                       R2 R2 K7 ["Dictionary"]
+      182 GETTABLEKS                       R2 R2 K8 ["join"]
+      184 GETUPVAL                         R3 6
+      185 NEWTABLE                         R4 2 0
+      187 DUPTABLE                         R5 K24 [{"CornerRadius", "Background"}]
+      188 GETIMPORT                        R6 K26 [UDim.new]
+      190 LOADN                            R7 0
+      191 LOADN                            R8 8
+      192 CALL                             R6 2 1
+      193 SETTABLEKS                       R6 R5 K22 ["CornerRadius"]
+      195 GETUPVAL                         R6 7
+      196 GETTABLEKS                       R6 R6 K27 ["UIGroupColor"]
+      198 SETTABLEKS                       R6 R5 K23 ["Background"]
+      200 SETTABLEKS                       R5 R4 K28 ["&CornerBox"]
+      202 DUPTABLE                         R5 K24 [{"CornerRadius", "Background"}]
+      203 GETIMPORT                        R6 K26 [UDim.new]
+      205 LOADN                            R7 0
+      206 LOADN                            R8 8
+      207 CALL                             R6 2 1
+      208 SETTABLEKS                       R6 R5 K22 ["CornerRadius"]
+      210 GETIMPORT                        R6 K29 [Color3.new]
+      212 LOADN                            R7 0
+      213 LOADN                            R8 0
+      214 LOADN                            R9 0
+      215 CALL                             R6 3 1
+      216 SETTABLEKS                       R6 R5 K23 ["Background"]
+      218 SETTABLEKS                       R5 R4 K30 ["&KeyTileBox"]
+      220 CALL                             R2 2 1
+      221 SETTABLE                         R2 R0 R1
+      222 GETUPVAL                         R1 0
+      223 GETTABLEKS                       R1 R1 K31 ["TabbedView"]
+      225 DUPTABLE                         R2 K36 [{["TabBarHeightPx"] = 30, ["ForegroundTabColor"], ["TabBarBackgroundColor"]}]
+      226 GETUPVAL                         R3 7
+      227 GETTABLEKS                       R3 R3 K37 ["SelectedTabColor"]
+      229 SETTABLEKS                       R3 R2 K34 ["ForegroundTabColor"]
+      231 GETUPVAL                         R3 7
+      232 GETTABLEKS                       R3 R3 K38 ["SubBackground"]
+      234 SETTABLEKS                       R3 R2 K35 ["TabBarBackgroundColor"]
+      236 SETTABLE                         R2 R0 R1
+      237 GETUPVAL                         R1 0
+      238 GETTABLEKS                       R1 R1 K39 ["PlaybackTabView"]
+      240 DUPTABLE                         R2 K41 [{["PaddingPx"] = 10}]
+      241 SETTABLE                         R2 R0 R1
+      242 GETUPVAL                         R1 0
+      243 GETTABLEKS                       R1 R1 K42 ["FileSelectorUIGroup"]
+      245 DUPTABLE                         R2 K41 [{["PaddingPx"] = 10}]
+      246 SETTABLE                         R2 R0 R1
+      247 GETUPVAL                         R1 0
+      248 GETTABLEKS                       R1 R1 K43 ["TextLabel"]
+      250 GETUPVAL                         R2 1
+      251 GETTABLEKS                       R2 R2 K7 ["Dictionary"]
+      253 GETTABLEKS                       R2 R2 K8 ["join"]
+      255 GETUPVAL                         R3 8
+      256 NEWTABLE                         R4 1 0
+      258 DUPTABLE                         R5 K48 [{["TextSize"] = 16, ["TextColor"], ["TextWrapped"] = True}]
+      259 GETUPVAL                         R6 7
+      260 GETTABLEKS                       R6 R6 K49 ["MainText"]
+      262 SETTABLEKS                       R6 R5 K11 ["TextColor"]
+      264 SETTABLEKS                       R5 R4 K50 ["&StatusTextLabel"]
+      266 CALL                             R2 2 1
+      267 SETTABLE                         R2 R0 R1
+      268 GETUPVAL                         R1 0
+      269 GETTABLEKS                       R1 R1 K51 ["LabeledToggleButton"]
+      271 DUPTABLE                         R2 K56 [{["ComponentSize"], ["ToggleSize"], ["LeftInsetPx"] = 12, ["PaddingPx"] = 10}]
+      272 GETIMPORT                        R3 K2 [UDim2.new]
+      274 LOADN                            R4 0
+      275 LOADN                            R5 150
+      276 LOADN                            R6 0
+      277 LOADN                            R7 30
+      278 CALL                             R3 4 1
+      279 SETTABLEKS                       R3 R2 K52 ["ComponentSize"]
+      281 GETIMPORT                        R3 K58 [UDim2.fromOffset]
+      283 LOADN                            R4 40
+      284 LOADN                            R5 24
+      285 CALL                             R3 2 1
+      286 SETTABLEKS                       R3 R2 K53 ["ToggleSize"]
+      288 SETTABLE                         R2 R0 R1
+      289 GETUPVAL                         R1 0
+      290 GETTABLEKS                       R1 R1 K59 ["UIKeyValueTextLabel"]
+      292 DUPTABLE                         R2 K64 [{["PaddingPx"] = 10, ["HeightPx"] = 25, ["KeyWidthPx"] = 150}]
+      293 SETTABLE                         R2 R0 R1
+      294 GETUPVAL                         R1 0
+      295 GETTABLEKS                       R1 R1 K42 ["FileSelectorUIGroup"]
+      297 DUPTABLE                         R2 K67 [{["PaddingPx"] = 10, ["ProgressBarWidth"] = 250}]
+      298 SETTABLE                         R2 R0 R1
+      299 GETUPVAL                         R1 0
+      300 GETTABLEKS                       R1 R1 K68 ["FilterSettingsUIGroup"]
+      302 DUPTABLE                         R2 K74 [{["GridAreaHeightPx"] = 100, ["PaddingPx"] = 10, ["GridLayoutCellSize"], ["GridCellPaddingYPx"] = 2}]
+      303 GETIMPORT                        R3 K58 [UDim2.fromOffset]
+      305 LOADN                            R4 150
+      306 LOADN                            R5 30
+      307 CALL                             R3 2 1
+      308 SETTABLEKS                       R3 R2 K71 ["GridLayoutCellSize"]
+      310 SETTABLE                         R2 R0 R1
+      311 GETUPVAL                         R1 0
+      312 GETTABLEKS                       R1 R1 K75 ["PlaybackInfoUIGroup"]
+      314 DUPTABLE                         R2 K41 [{["PaddingPx"] = 10}]
+      315 SETTABLE                         R2 R0 R1
+      316 GETUPVAL                         R1 1
+      317 GETTABLEKS                       R1 R1 K7 ["Dictionary"]
+      319 GETTABLEKS                       R1 R1 K8 ["join"]
+      321 GETUPVAL                         R2 9
+      322 DUPTABLE                         R3 K77 [{"Size"}]
+      323 GETIMPORT                        R4 K2 [UDim2.new]
+      325 LOADN                            R5 0
+      326 LOADN                            R6 240
+      327 LOADN                            R7 0
+      328 LOADN                            R8 32
+      329 CALL                             R4 4 1
+      330 SETTABLEKS                       R4 R3 K76 ["Size"]
+      332 CALL                             R1 2 1
+      333 SETTABLEKS                       R1 R0 K78 ["PlaybackSelectInput"]
+      335 GETUPVAL                         R1 0
+      336 GETTABLEKS                       R1 R1 K79 ["ChooseRecordingNamePopUp"]
+      338 DUPTABLE                         R2 K86 [{["ContentSize"], ["PanelSize"], ["PanelPosition"], ["DialogMessageSize"], ["TextInputSize"], ["PaddingPx"] = 1}]
+      339 GETIMPORT                        R3 K88 [Vector2.new]
+      341 LOADN                            R4 300
+      342 LOADN                            R5 60
+      343 CALL                             R3 2 1
+      344 SETTABLEKS                       R3 R2 K80 ["ContentSize"]
+      346 GETIMPORT                        R3 K58 [UDim2.fromOffset]
+      348 LOADN                            R4 250
+      349 LOADN                            R5 60
+      350 CALL                             R3 2 1
+      351 SETTABLEKS                       R3 R2 K81 ["PanelSize"]
+      353 GETIMPORT                        R3 K58 [UDim2.fromOffset]
+      355 LOADN                            R4 20
+      356 LOADN                            R5 -10
+      357 CALL                             R3 2 1
+      358 SETTABLEKS                       R3 R2 K82 ["PanelPosition"]
+      360 GETIMPORT                        R3 K2 [UDim2.new]
+      362 LOADN                            R4 1
+      363 LOADN                            R5 0
+      364 LOADN                            R6 0
+      365 LOADN                            R7 40
+      366 CALL                             R3 4 1
+      367 SETTABLEKS                       R3 R2 K83 ["DialogMessageSize"]
+      369 GETIMPORT                        R3 K58 [UDim2.fromOffset]
+      371 LOADN                            R4 250
+      372 LOADN                            R5 30
+      373 CALL                             R3 2 1
+      374 SETTABLEKS                       R3 R2 K84 ["TextInputSize"]
+      376 SETTABLE                         R2 R0 R1
+      377 GETUPVAL                         R1 0
+      378 GETTABLEKS                       R1 R1 K89 ["InputVisualizer"]
+      380 DUPTABLE                         R2 K92 [{["KeyBarRowSpacingPx"] = 2, ["KeyBarSize"]}]
+      381 GETIMPORT                        R3 K58 [UDim2.fromOffset]
+      383 LOADN                            R4 200
+      384 LOADN                            R5 100
+      385 CALL                             R3 2 1
+      386 SETTABLEKS                       R3 R2 K91 ["KeyBarSize"]
+      388 SETTABLE                         R2 R0 R1
+      389 GETUPVAL                         R1 0
+      390 GETTABLEKS                       R1 R1 K93 ["KeyBarTile"]
+      392 DUPTABLE                         R2 K95 [{"TextColor", "BackgroundColor"}]
+      393 GETIMPORT                        R3 K29 [Color3.new]
+      395 LOADN                            R4 1
+      396 LOADN                            R5 1
+      397 LOADN                            R6 1
+      398 CALL                             R3 3 1
+      399 SETTABLEKS                       R3 R2 K11 ["TextColor"]
+      401 GETIMPORT                        R3 K29 [Color3.new]
+      403 LOADN                            R4 0
+      404 LOADN                            R5 0
+      405 LOADN                            R6 0
+      406 CALL                             R3 3 1
+      407 SETTABLEKS                       R3 R2 K94 ["BackgroundColor"]
+      409 SETTABLE                         R2 R0 R1
+      410 RETURN                           R0 1
 
 PROTO_2:
         0 LOADNIL                          R1

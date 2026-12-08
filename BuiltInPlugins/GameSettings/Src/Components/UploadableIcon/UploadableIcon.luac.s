@@ -56,190 +56,200 @@ PROTO_4:
        32 GETTABLEKS                       R10 R0 K0 ["props"]
        34 GETTABLEKS                       R10 R10 K11 ["Visible"]
        36 SETTABLEKS                       R10 R9 K11 ["Visible"]
-       38 GETIMPORT                        R10 K14 [UDim2.fromOffset]
-       40 LOADN                            R11 150
+       38 GETIMPORT                        R10 K14 [UDim2.new]
+       40 LOADN                            R11 0
        41 LOADN                            R12 150
-       42 CALL                             R10 2 1
-       43 SETTABLEKS                       R10 R9 K15 ["Size"]
-       45 LOADN                            R10 1
-       46 SETTABLEKS                       R10 R9 K16 ["BackgroundTransparency"]
-       48 LOADB                            R10 1
-       49 SETTABLEKS                       R10 R9 K17 ["ClipsDescendants"]
-       51 LOADK                            R10 K18 ["rbxasset://textures/GameSettings/ModeratedAsset.jpg"]
-       52 SETTABLEKS                       R10 R9 K1 ["Image"]
-       54 GETUPVAL                         R10 0
-       55 GETTABLEKS                       R10 R10 K19 ["Ref"]
-       57 GETTABLEKS                       R11 R0 K20 ["buttonRef"]
-       59 SETTABLE                         R11 R9 R10
-       60 GETUPVAL                         R10 0
-       61 GETTABLEKS                       R10 R10 K21 ["Event"]
-       63 GETTABLEKS                       R10 R10 K22 ["MouseEnter"]
-       65 NEWCLOSURE                       R11 P0
-       66 CAPTURE                          VAL R0
-       67 SETTABLE                         R11 R9 R10
-       68 GETUPVAL                         R10 0
-       69 GETTABLEKS                       R10 R10 K21 ["Event"]
-       71 GETTABLEKS                       R10 R10 K23 ["MouseLeave"]
-       73 NEWCLOSURE                       R11 P1
-       74 CAPTURE                          VAL R0
-       75 SETTABLE                         R11 R9 R10
-       76 DUPTABLE                         R10 K27 [{"Icon", "InfoText", "Change"}]
-       77 GETUPVAL                         R11 0
-       78 GETTABLEKS                       R11 R11 K9 ["createElement"]
-       80 LOADK                            R12 K10 ["ImageLabel"]
-       81 DUPTABLE                         R13 K30 [{["Visible"], ["BackgroundTransparency"] = 1, ["Image"], ["ScaleType"], ["Size"]}]
-       82 GETTABLEKS                       R14 R0 K0 ["props"]
-       84 GETTABLEKS                       R14 R14 K11 ["Visible"]
-       86 SETTABLEKS                       R14 R13 K11 ["Visible"]
-       88 SETTABLEKS                       R1 R13 K1 ["Image"]
-       90 GETIMPORT                        R14 K33 [Enum.ScaleType.Crop]
-       92 SETTABLEKS                       R14 R13 K29 ["ScaleType"]
-       94 GETIMPORT                        R14 K35 [UDim2.fromScale]
-       96 LOADN                            R15 1
-       97 LOADN                            R16 1
-       98 CALL                             R14 2 1
-       99 SETTABLEKS                       R14 R13 K15 ["Size"]
-      101 CALL                             R11 2 1
-      102 SETTABLEKS                       R11 R10 K24 ["Icon"]
-      104 GETUPVAL                         R11 0
-      105 GETTABLEKS                       R11 R11 K9 ["createElement"]
-      107 LOADK                            R12 K36 ["TextLabel"]
-      108 GETUPVAL                         R13 1
-      109 GETTABLEKS                       R13 R13 K37 ["Dictionary"]
-      111 GETTABLEKS                       R13 R13 K38 ["join"]
-      113 GETTABLEKS                       R14 R5 K39 ["fontStyle"]
-      115 GETTABLEKS                       R14 R14 K40 ["Normal"]
-      117 DUPTABLE                         R15 K51 [{["Visible"], ["BackgroundTransparency"] = 0.3, ["BorderSizePixel"] = 0, ["BackgroundColor3"], ["TextColor3"], ["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 3, ["Text"]}]
-      118 OR                               R16 R2 R3
-      119 SETTABLEKS                       R16 R15 K11 ["Visible"]
-      121 GETUPVAL                         R16 2
-      122 GETTABLEKS                       R16 R16 K52 ["BLACK"]
-      124 SETTABLEKS                       R16 R15 K44 ["BackgroundColor3"]
-      126 GETUPVAL                         R16 2
-      127 GETTABLEKS                       R16 R16 K53 ["WHITE"]
-      129 SETTABLEKS                       R16 R15 K45 ["TextColor3"]
-      131 GETIMPORT                        R16 K55 [UDim2.new]
-      133 LOADN                            R17 1
-      134 LOADN                            R18 0
-      135 LOADN                            R19 0
-      136 LOADN                            R20 30
-      137 CALL                             R16 4 1
-      138 SETTABLEKS                       R16 R15 K15 ["Size"]
-      140 GETIMPORT                        R16 K35 [UDim2.fromScale]
-      142 LOADN                            R17 0
-      143 LOADN                            R18 1
-      144 CALL                             R16 2 1
-      145 SETTABLEKS                       R16 R15 K46 ["Position"]
-      147 GETIMPORT                        R16 K57 [Vector2.new]
-      149 LOADN                            R17 0
-      150 LOADN                            R18 1
-      151 CALL                             R16 2 1
-      152 SETTABLEKS                       R16 R15 K47 ["AnchorPoint"]
-      154 JUMPIFNOT                        R3 ; [+6]
-      155 LOADK                            R18 K58 ["General"]
-      156 LOADK                            R19 K59 ["ImagePreview"]
-      157 NAMECALL                         R16 R6 K60 ["getText"]
-      159 CALL                             R16 3 1
-      160 JUMPIF                           R16 ; [+5]
-      161 LOADK                            R18 K58 ["General"]
-      162 LOADK                            R19 K61 ["ImageReview"]
-      163 NAMECALL                         R16 R6 K60 ["getText"]
+       42 LOADN                            R13 0
+       43 LOADN                            R14 150
+       44 CALL                             R10 4 1
+       45 SETTABLEKS                       R10 R9 K15 ["Size"]
+       47 LOADN                            R10 1
+       48 SETTABLEKS                       R10 R9 K16 ["BackgroundTransparency"]
+       50 LOADB                            R10 1
+       51 SETTABLEKS                       R10 R9 K17 ["ClipsDescendants"]
+       53 LOADK                            R10 K18 ["rbxasset://textures/GameSettings/ModeratedAsset.jpg"]
+       54 SETTABLEKS                       R10 R9 K1 ["Image"]
+       56 GETUPVAL                         R10 0
+       57 GETTABLEKS                       R10 R10 K19 ["Ref"]
+       59 GETTABLEKS                       R11 R0 K20 ["buttonRef"]
+       61 SETTABLE                         R11 R9 R10
+       62 GETUPVAL                         R10 0
+       63 GETTABLEKS                       R10 R10 K21 ["Event"]
+       65 GETTABLEKS                       R10 R10 K22 ["MouseEnter"]
+       67 NEWCLOSURE                       R11 P0
+       68 CAPTURE                          VAL R0
+       69 SETTABLE                         R11 R9 R10
+       70 GETUPVAL                         R10 0
+       71 GETTABLEKS                       R10 R10 K21 ["Event"]
+       73 GETTABLEKS                       R10 R10 K23 ["MouseLeave"]
+       75 NEWCLOSURE                       R11 P1
+       76 CAPTURE                          VAL R0
+       77 SETTABLE                         R11 R9 R10
+       78 DUPTABLE                         R10 K27 [{"Icon", "InfoText", "Change"}]
+       79 GETUPVAL                         R11 0
+       80 GETTABLEKS                       R11 R11 K9 ["createElement"]
+       82 LOADK                            R12 K10 ["ImageLabel"]
+       83 DUPTABLE                         R13 K30 [{["Visible"], ["BackgroundTransparency"] = 1, ["Image"], ["ScaleType"], ["Size"]}]
+       84 GETTABLEKS                       R14 R0 K0 ["props"]
+       86 GETTABLEKS                       R14 R14 K11 ["Visible"]
+       88 SETTABLEKS                       R14 R13 K11 ["Visible"]
+       90 SETTABLEKS                       R1 R13 K1 ["Image"]
+       92 GETIMPORT                        R14 K33 [Enum.ScaleType.Crop]
+       94 SETTABLEKS                       R14 R13 K29 ["ScaleType"]
+       96 GETIMPORT                        R14 K14 [UDim2.new]
+       98 LOADN                            R15 1
+       99 LOADN                            R16 0
+      100 LOADN                            R17 1
+      101 LOADN                            R18 0
+      102 CALL                             R14 4 1
+      103 SETTABLEKS                       R14 R13 K15 ["Size"]
+      105 CALL                             R11 2 1
+      106 SETTABLEKS                       R11 R10 K24 ["Icon"]
+      108 GETUPVAL                         R11 0
+      109 GETTABLEKS                       R11 R11 K9 ["createElement"]
+      111 LOADK                            R12 K34 ["TextLabel"]
+      112 GETUPVAL                         R13 1
+      113 GETTABLEKS                       R13 R13 K35 ["Dictionary"]
+      115 GETTABLEKS                       R13 R13 K36 ["join"]
+      117 GETTABLEKS                       R14 R5 K37 ["fontStyle"]
+      119 GETTABLEKS                       R14 R14 K38 ["Normal"]
+      121 DUPTABLE                         R15 K49 [{["Visible"], ["BackgroundTransparency"] = 0.3, ["BorderSizePixel"] = 0, ["BackgroundColor3"], ["TextColor3"], ["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 3, ["Text"]}]
+      122 OR                               R16 R2 R3
+      123 SETTABLEKS                       R16 R15 K11 ["Visible"]
+      125 GETUPVAL                         R16 2
+      126 GETTABLEKS                       R16 R16 K50 ["BLACK"]
+      128 SETTABLEKS                       R16 R15 K42 ["BackgroundColor3"]
+      130 GETUPVAL                         R16 2
+      131 GETTABLEKS                       R16 R16 K51 ["WHITE"]
+      133 SETTABLEKS                       R16 R15 K43 ["TextColor3"]
+      135 GETIMPORT                        R16 K14 [UDim2.new]
+      137 LOADN                            R17 1
+      138 LOADN                            R18 0
+      139 LOADN                            R19 0
+      140 LOADN                            R20 30
+      141 CALL                             R16 4 1
+      142 SETTABLEKS                       R16 R15 K15 ["Size"]
+      144 GETIMPORT                        R16 K14 [UDim2.new]
+      146 LOADN                            R17 0
+      147 LOADN                            R18 0
+      148 LOADN                            R19 1
+      149 LOADN                            R20 0
+      150 CALL                             R16 4 1
+      151 SETTABLEKS                       R16 R15 K44 ["Position"]
+      153 GETIMPORT                        R16 K53 [Vector2.new]
+      155 LOADN                            R17 0
+      156 LOADN                            R18 1
+      157 CALL                             R16 2 1
+      158 SETTABLEKS                       R16 R15 K45 ["AnchorPoint"]
+      160 JUMPIFNOT                        R3 ; [+6]
+      161 LOADK                            R18 K54 ["General"]
+      162 LOADK                            R19 K55 ["ImagePreview"]
+      163 NAMECALL                         R16 R6 K56 ["getText"]
       165 CALL                             R16 3 1
-      166 SETTABLEKS                       R16 R15 K50 ["Text"]
-      168 CALL                             R13 2 -1
-      169 CALL                             R11 -1 1
-      170 SETTABLEKS                       R11 R10 K25 ["InfoText"]
-      172 GETUPVAL                         R11 0
-      173 GETTABLEKS                       R11 R11 K9 ["createElement"]
-      175 LOADK                            R12 K62 ["ImageButton"]
-      176 NEWTABLE                         R13 16 0
-      178 MOVE                             R14 R4
-      179 JUMPIFNOT                        R14 ; [+1]
-      180 NOT                              R14 R2
-      181 SETTABLEKS                       R14 R13 K11 ["Visible"]
-      183 LOADN                            R14 1
-      184 SETTABLEKS                       R14 R13 K16 ["BackgroundTransparency"]
-      186 GETIMPORT                        R14 K35 [UDim2.fromScale]
-      188 LOADN                            R15 1
-      189 LOADK                            R16 K63 [1.5]
-      190 CALL                             R14 2 1
-      191 SETTABLEKS                       R14 R13 K15 ["Size"]
-      193 GETIMPORT                        R14 K57 [Vector2.new]
-      195 LOADN                            R15 0
-      196 LOADN                            R16 1
-      197 CALL                             R14 2 1
-      198 SETTABLEKS                       R14 R13 K47 ["AnchorPoint"]
-      200 GETIMPORT                        R14 K35 [UDim2.fromScale]
-      202 LOADN                            R15 0
-      203 LOADN                            R16 1
-      204 CALL                             R14 2 1
-      205 SETTABLEKS                       R14 R13 K46 ["Position"]
-      207 GETUPVAL                         R14 2
-      208 GETTABLEKS                       R14 R14 K64 ["GRADIENT_IMAGE"]
-      210 SETTABLEKS                       R14 R13 K1 ["Image"]
-      212 GETUPVAL                         R14 2
-      213 GETTABLEKS                       R14 R14 K65 ["GRADIENT_RECT_SIZE"]
-      215 SETTABLEKS                       R14 R13 K66 ["ImageRectSize"]
+      166 JUMPIF                           R16 ; [+5]
+      167 LOADK                            R18 K54 ["General"]
+      168 LOADK                            R19 K57 ["ImageReview"]
+      169 NAMECALL                         R16 R6 K56 ["getText"]
+      171 CALL                             R16 3 1
+      172 SETTABLEKS                       R16 R15 K48 ["Text"]
+      174 CALL                             R13 2 -1
+      175 CALL                             R11 -1 1
+      176 SETTABLEKS                       R11 R10 K25 ["InfoText"]
+      178 GETUPVAL                         R11 0
+      179 GETTABLEKS                       R11 R11 K9 ["createElement"]
+      181 LOADK                            R12 K58 ["ImageButton"]
+      182 NEWTABLE                         R13 16 0
+      184 MOVE                             R14 R4
+      185 JUMPIFNOT                        R14 ; [+1]
+      186 NOT                              R14 R2
+      187 SETTABLEKS                       R14 R13 K11 ["Visible"]
+      189 LOADN                            R14 1
+      190 SETTABLEKS                       R14 R13 K16 ["BackgroundTransparency"]
+      192 GETIMPORT                        R14 K14 [UDim2.new]
+      194 LOADN                            R15 1
+      195 LOADN                            R16 0
+      196 LOADK                            R17 K59 [1.5]
+      197 LOADN                            R18 0
+      198 CALL                             R14 4 1
+      199 SETTABLEKS                       R14 R13 K15 ["Size"]
+      201 GETIMPORT                        R14 K53 [Vector2.new]
+      203 LOADN                            R15 0
+      204 LOADN                            R16 1
+      205 CALL                             R14 2 1
+      206 SETTABLEKS                       R14 R13 K45 ["AnchorPoint"]
+      208 GETIMPORT                        R14 K14 [UDim2.new]
+      210 LOADN                            R15 0
+      211 LOADN                            R16 0
+      212 LOADN                            R17 1
+      213 LOADN                            R18 0
+      214 CALL                             R14 4 1
+      215 SETTABLEKS                       R14 R13 K44 ["Position"]
       217 GETUPVAL                         R14 2
-      218 GETTABLEKS                       R14 R14 K52 ["BLACK"]
-      220 SETTABLEKS                       R14 R13 K67 ["ImageColor3"]
-      222 LOADN                            R14 4
-      223 SETTABLEKS                       R14 R13 K48 ["ZIndex"]
-      225 GETUPVAL                         R14 0
-      226 GETTABLEKS                       R14 R14 K21 ["Event"]
-      228 GETTABLEKS                       R14 R14 K68 ["Activated"]
-      230 GETTABLEKS                       R15 R0 K0 ["props"]
-      232 GETTABLEKS                       R15 R15 K69 ["OnClick"]
-      234 SETTABLE                         R15 R13 R14
-      235 DUPTABLE                         R14 K70 [{"Text"}]
-      236 GETUPVAL                         R15 0
-      237 GETTABLEKS                       R15 R15 K9 ["createElement"]
-      239 LOADK                            R16 K36 ["TextLabel"]
-      240 GETUPVAL                         R17 1
-      241 GETTABLEKS                       R17 R17 K37 ["Dictionary"]
-      243 GETTABLEKS                       R17 R17 K38 ["join"]
-      245 GETTABLEKS                       R18 R5 K39 ["fontStyle"]
-      247 GETTABLEKS                       R18 R18 K40 ["Normal"]
-      249 DUPTABLE                         R19 K72 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["AnchorPoint"], ["Text"], ["TextColor3"], ["ZIndex"] = 5}]
-      250 GETIMPORT                        R20 K55 [UDim2.new]
-      252 LOADN                            R21 1
-      253 LOADN                            R22 0
-      254 LOADN                            R23 0
-      255 LOADN                            R24 30
-      256 CALL                             R20 4 1
-      257 SETTABLEKS                       R20 R19 K15 ["Size"]
-      259 GETIMPORT                        R20 K55 [UDim2.new]
-      261 LOADN                            R21 0
-      262 LOADN                            R22 0
-      263 LOADN                            R23 1
-      264 LOADN                            R24 -15
-      265 CALL                             R20 4 1
-      266 SETTABLEKS                       R20 R19 K46 ["Position"]
-      268 GETIMPORT                        R20 K57 [Vector2.new]
-      270 LOADN                            R21 0
-      271 LOADN                            R22 1
-      272 CALL                             R20 2 1
-      273 SETTABLEKS                       R20 R19 K47 ["AnchorPoint"]
-      275 LOADK                            R22 K58 ["General"]
-      276 LOADK                            R23 K73 ["GameIconChange"]
-      277 NAMECALL                         R20 R6 K60 ["getText"]
-      279 CALL                             R20 3 1
-      280 SETTABLEKS                       R20 R19 K50 ["Text"]
-      282 GETUPVAL                         R21 3
-      283 CALL                             R21 0 1
-      284 JUMPIFNOT                        R21 ; [+4]
-      285 GETUPVAL                         R20 2
-      286 GETTABLEKS                       R20 R20 K53 ["WHITE"]
-      288 JUMP                             ; [+1]
-      289 LOADNIL                          R20
-      290 SETTABLEKS                       R20 R19 K45 ["TextColor3"]
-      292 CALL                             R17 2 -1
-      293 CALL                             R15 -1 1
-      294 SETTABLEKS                       R15 R14 K50 ["Text"]
-      296 CALL                             R11 3 1
-      297 SETTABLEKS                       R11 R10 K26 ["Change"]
-      299 CALL                             R7 3 -1
-      300 RETURN                           R7 -1
+      218 GETTABLEKS                       R14 R14 K60 ["GRADIENT_IMAGE"]
+      220 SETTABLEKS                       R14 R13 K1 ["Image"]
+      222 GETUPVAL                         R14 2
+      223 GETTABLEKS                       R14 R14 K61 ["GRADIENT_RECT_SIZE"]
+      225 SETTABLEKS                       R14 R13 K62 ["ImageRectSize"]
+      227 GETUPVAL                         R14 2
+      228 GETTABLEKS                       R14 R14 K50 ["BLACK"]
+      230 SETTABLEKS                       R14 R13 K63 ["ImageColor3"]
+      232 LOADN                            R14 4
+      233 SETTABLEKS                       R14 R13 K46 ["ZIndex"]
+      235 GETUPVAL                         R14 0
+      236 GETTABLEKS                       R14 R14 K21 ["Event"]
+      238 GETTABLEKS                       R14 R14 K64 ["Activated"]
+      240 GETTABLEKS                       R15 R0 K0 ["props"]
+      242 GETTABLEKS                       R15 R15 K65 ["OnClick"]
+      244 SETTABLE                         R15 R13 R14
+      245 DUPTABLE                         R14 K66 [{"Text"}]
+      246 GETUPVAL                         R15 0
+      247 GETTABLEKS                       R15 R15 K9 ["createElement"]
+      249 LOADK                            R16 K34 ["TextLabel"]
+      250 GETUPVAL                         R17 1
+      251 GETTABLEKS                       R17 R17 K35 ["Dictionary"]
+      253 GETTABLEKS                       R17 R17 K36 ["join"]
+      255 GETTABLEKS                       R18 R5 K37 ["fontStyle"]
+      257 GETTABLEKS                       R18 R18 K38 ["Normal"]
+      259 DUPTABLE                         R19 K68 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["AnchorPoint"], ["Text"], ["TextColor3"], ["ZIndex"] = 5}]
+      260 GETIMPORT                        R20 K14 [UDim2.new]
+      262 LOADN                            R21 1
+      263 LOADN                            R22 0
+      264 LOADN                            R23 0
+      265 LOADN                            R24 30
+      266 CALL                             R20 4 1
+      267 SETTABLEKS                       R20 R19 K15 ["Size"]
+      269 GETIMPORT                        R20 K14 [UDim2.new]
+      271 LOADN                            R21 0
+      272 LOADN                            R22 0
+      273 LOADN                            R23 1
+      274 LOADN                            R24 -15
+      275 CALL                             R20 4 1
+      276 SETTABLEKS                       R20 R19 K44 ["Position"]
+      278 GETIMPORT                        R20 K53 [Vector2.new]
+      280 LOADN                            R21 0
+      281 LOADN                            R22 1
+      282 CALL                             R20 2 1
+      283 SETTABLEKS                       R20 R19 K45 ["AnchorPoint"]
+      285 LOADK                            R22 K54 ["General"]
+      286 LOADK                            R23 K69 ["GameIconChange"]
+      287 NAMECALL                         R20 R6 K56 ["getText"]
+      289 CALL                             R20 3 1
+      290 SETTABLEKS                       R20 R19 K48 ["Text"]
+      292 GETUPVAL                         R21 3
+      293 CALL                             R21 0 1
+      294 JUMPIFNOT                        R21 ; [+4]
+      295 GETUPVAL                         R20 2
+      296 GETTABLEKS                       R20 R20 K51 ["WHITE"]
+      298 JUMP                             ; [+1]
+      299 LOADNIL                          R20
+      300 SETTABLEKS                       R20 R19 K43 ["TextColor3"]
+      302 CALL                             R17 2 -1
+      303 CALL                             R15 -1 1
+      304 SETTABLEKS                       R15 R14 K48 ["Text"]
+      306 CALL                             R11 3 1
+      307 SETTABLEKS                       R11 R10 K26 ["Change"]
+      309 CALL                             R7 3 -1
+      310 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

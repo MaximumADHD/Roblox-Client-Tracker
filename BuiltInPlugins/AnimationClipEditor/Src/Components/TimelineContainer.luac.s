@@ -323,130 +323,136 @@ PROTO_9:
       148 SETTABLEKS                       R5 R20 K4 ["LastTick"]
       150 SETTABLEKS                       R12 R20 K46 ["MajorInterval"]
       152 SETTABLEKS                       R13 R20 K47 ["MinorInterval"]
-      154 GETIMPORT                        R21 K60 [UDim2.fromOffset]
-      156 GETTABLEKS                       R23 R0 K0 ["props"]
-      158 GETTABLEKS                       R23 R23 K15 ["TrackPadding"]
-      160 DIVK                             R22 R23 K57 [2]
-      161 LOADN                            R23 0
-      162 CALL                             R21 2 1
-      163 SETTABLEKS                       R21 R20 K48 ["Position"]
-      165 GETUPVAL                         R21 0
-      166 GETTABLEKS                       R21 R21 K38 ["TIMELINE_HEIGHT"]
-      168 SETTABLEKS                       R21 R20 K49 ["Height"]
-      170 GETTABLEKS                       R22 R9 K14 ["X"]
-      172 GETTABLEKS                       R23 R0 K0 ["props"]
-      174 GETTABLEKS                       R23 R23 K15 ["TrackPadding"]
-      176 SUB                              R21 R22 R23
-      177 SETTABLEKS                       R21 R20 K50 ["Width"]
-      179 SETTABLEKS                       R7 R20 K6 ["TimelineUnit"]
-      181 GETTABLEKS                       R21 R0 K61 ["onTimelineClicked"]
-      183 SETTABLEKS                       R21 R20 K55 ["OnInputBegan"]
-      185 GETTABLEKS                       R21 R0 K62 ["onScrubberMoved"]
-      187 SETTABLEKS                       R21 R20 K56 ["OnDragMoved"]
-      189 SETTABLEKS                       R10 R20 K9 ["AnimationData"]
-      191 SETTABLEKS                       R6 R20 K5 ["FrameRate"]
-      193 CALL                             R18 2 1
-      194 SETTABLEKS                       R18 R17 K42 ["Timeline"]
-      196 GETUPVAL                         R18 1
-      197 GETTABLEKS                       R18 R18 K26 ["createElement"]
-      199 GETUPVAL                         R19 3
-      200 DUPTABLE                         R20 K66 [{["ZIndex"] = 1, ["AnchorPoint"], ["Size"], ["Position"], ["Style"], ["OnClick"]}]
-      201 GETIMPORT                        R21 K68 [Vector2.new]
-      203 LOADK                            R22 K69 [0.5]
-      204 LOADK                            R23 K69 [0.5]
-      205 CALL                             R21 2 1
-      206 SETTABLEKS                       R21 R20 K63 ["AnchorPoint"]
-      208 GETIMPORT                        R21 K60 [UDim2.fromOffset]
-      210 GETUPVAL                         R22 0
-      211 GETTABLEKS                       R22 R22 K70 ["TOGGLE_EDITOR_BUTTON_WIDTH"]
-      213 GETUPVAL                         R23 0
-      214 GETTABLEKS                       R23 R23 K71 ["TOGGLE_EDITOR_BUTTON_HEIGHT"]
-      216 CALL                             R21 2 1
-      217 SETTABLEKS                       R21 R20 K28 ["Size"]
-      219 GETIMPORT                        R21 K60 [UDim2.fromOffset]
-      221 GETTABLEKS                       R23 R0 K0 ["props"]
-      223 GETTABLEKS                       R23 R23 K15 ["TrackPadding"]
-      225 DIVK                             R22 R23 K72 [4]
-      226 GETUPVAL                         R24 0
-      227 GETTABLEKS                       R24 R24 K38 ["TIMELINE_HEIGHT"]
-      229 DIVK                             R23 R24 K57 [2]
-      230 CALL                             R21 2 1
-      231 SETTABLEKS                       R21 R20 K48 ["Position"]
-      233 GETTABLEKS                       R21 R2 K73 ["button"]
-      235 GETTABLEKS                       R21 R21 K74 ["MediaControl"]
-      237 SETTABLEKS                       R21 R20 K64 ["Style"]
-      239 GETTABLEKS                       R21 R1 K75 ["OnToggleEditorClicked"]
-      241 SETTABLEKS                       R21 R20 K65 ["OnClick"]
-      243 DUPTABLE                         R21 K79 [{"Image", "Tooltip", "TeachingCallout"}]
-      244 GETUPVAL                         R22 1
-      245 GETTABLEKS                       R22 R22 K26 ["createElement"]
-      247 LOADK                            R23 K80 ["ImageLabel"]
-      248 DUPTABLE                         R24 K83 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["AnchorPoint"], ["Image"], ["ImageColor3"]}]
-      249 GETIMPORT                        R25 K60 [UDim2.fromOffset]
-      251 GETUPVAL                         R26 0
-      252 GETTABLEKS                       R26 R26 K70 ["TOGGLE_EDITOR_BUTTON_WIDTH"]
+      154 GETIMPORT                        R21 K37 [UDim2.new]
+      156 LOADN                            R22 0
+      157 GETTABLEKS                       R24 R0 K0 ["props"]
+      159 GETTABLEKS                       R24 R24 K15 ["TrackPadding"]
+      161 DIVK                             R23 R24 K57 [2]
+      162 LOADN                            R24 0
+      163 LOADN                            R25 0
+      164 CALL                             R21 4 1
+      165 SETTABLEKS                       R21 R20 K48 ["Position"]
+      167 GETUPVAL                         R21 0
+      168 GETTABLEKS                       R21 R21 K38 ["TIMELINE_HEIGHT"]
+      170 SETTABLEKS                       R21 R20 K49 ["Height"]
+      172 GETTABLEKS                       R22 R9 K14 ["X"]
+      174 GETTABLEKS                       R23 R0 K0 ["props"]
+      176 GETTABLEKS                       R23 R23 K15 ["TrackPadding"]
+      178 SUB                              R21 R22 R23
+      179 SETTABLEKS                       R21 R20 K50 ["Width"]
+      181 SETTABLEKS                       R7 R20 K6 ["TimelineUnit"]
+      183 GETTABLEKS                       R21 R0 K59 ["onTimelineClicked"]
+      185 SETTABLEKS                       R21 R20 K55 ["OnInputBegan"]
+      187 GETTABLEKS                       R21 R0 K60 ["onScrubberMoved"]
+      189 SETTABLEKS                       R21 R20 K56 ["OnDragMoved"]
+      191 SETTABLEKS                       R10 R20 K9 ["AnimationData"]
+      193 SETTABLEKS                       R6 R20 K5 ["FrameRate"]
+      195 CALL                             R18 2 1
+      196 SETTABLEKS                       R18 R17 K42 ["Timeline"]
+      198 GETUPVAL                         R18 1
+      199 GETTABLEKS                       R18 R18 K26 ["createElement"]
+      201 GETUPVAL                         R19 3
+      202 DUPTABLE                         R20 K64 [{["ZIndex"] = 1, ["AnchorPoint"], ["Size"], ["Position"], ["Style"], ["OnClick"]}]
+      203 GETIMPORT                        R21 K66 [Vector2.new]
+      205 LOADK                            R22 K67 [0.5]
+      206 LOADK                            R23 K67 [0.5]
+      207 CALL                             R21 2 1
+      208 SETTABLEKS                       R21 R20 K61 ["AnchorPoint"]
+      210 GETIMPORT                        R21 K69 [UDim2.fromOffset]
+      212 GETUPVAL                         R22 0
+      213 GETTABLEKS                       R22 R22 K70 ["TOGGLE_EDITOR_BUTTON_WIDTH"]
+      215 GETUPVAL                         R23 0
+      216 GETTABLEKS                       R23 R23 K71 ["TOGGLE_EDITOR_BUTTON_HEIGHT"]
+      218 CALL                             R21 2 1
+      219 SETTABLEKS                       R21 R20 K28 ["Size"]
+      221 GETIMPORT                        R21 K69 [UDim2.fromOffset]
+      223 GETTABLEKS                       R23 R0 K0 ["props"]
+      225 GETTABLEKS                       R23 R23 K15 ["TrackPadding"]
+      227 DIVK                             R22 R23 K72 [4]
+      228 GETUPVAL                         R24 0
+      229 GETTABLEKS                       R24 R24 K38 ["TIMELINE_HEIGHT"]
+      231 DIVK                             R23 R24 K57 [2]
+      232 CALL                             R21 2 1
+      233 SETTABLEKS                       R21 R20 K48 ["Position"]
+      235 GETTABLEKS                       R21 R2 K73 ["button"]
+      237 GETTABLEKS                       R21 R21 K74 ["MediaControl"]
+      239 SETTABLEKS                       R21 R20 K62 ["Style"]
+      241 GETTABLEKS                       R21 R1 K75 ["OnToggleEditorClicked"]
+      243 SETTABLEKS                       R21 R20 K63 ["OnClick"]
+      245 DUPTABLE                         R21 K79 [{"Image", "Tooltip", "TeachingCallout"}]
+      246 GETUPVAL                         R22 1
+      247 GETTABLEKS                       R22 R22 K26 ["createElement"]
+      249 LOADK                            R23 K80 ["ImageLabel"]
+      250 DUPTABLE                         R24 K83 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["AnchorPoint"], ["Image"], ["ImageColor3"]}]
+      251 GETIMPORT                        R25 K37 [UDim2.new]
+      253 LOADN                            R26 0
       254 GETUPVAL                         R27 0
-      255 GETTABLEKS                       R27 R27 K71 ["TOGGLE_EDITOR_BUTTON_HEIGHT"]
-      257 CALL                             R25 2 1
-      258 SETTABLEKS                       R25 R24 K28 ["Size"]
-      260 GETIMPORT                        R25 K85 [UDim2.fromScale]
-      262 LOADK                            R26 K69 [0.5]
-      263 LOADK                            R27 K69 [0.5]
-      264 CALL                             R25 2 1
-      265 SETTABLEKS                       R25 R24 K48 ["Position"]
-      267 GETIMPORT                        R25 K68 [Vector2.new]
-      269 LOADK                            R26 K69 [0.5]
-      270 LOADK                            R27 K69 [0.5]
-      271 CALL                             R25 2 1
-      272 SETTABLEKS                       R25 R24 K63 ["AnchorPoint"]
-      274 JUMPIFNOT                        R11 ; [+5]
-      275 GETTABLEKS                       R25 R2 K86 ["curveTheme"]
-      277 GETTABLEKS                       R25 R25 K87 ["dopesheetButton"]
-      279 JUMP                             ; [+4]
-      280 GETTABLEKS                       R25 R2 K86 ["curveTheme"]
-      282 GETTABLEKS                       R25 R25 K88 ["curveEditorButton"]
-      284 SETTABLEKS                       R25 R24 K76 ["Image"]
-      286 GETTABLEKS                       R25 R2 K89 ["playbackTheme"]
-      288 GETTABLEKS                       R25 R25 K90 ["iconColor"]
-      290 SETTABLEKS                       R25 R24 K82 ["ImageColor3"]
-      292 CALL                             R22 2 1
-      293 SETTABLEKS                       R22 R21 K76 ["Image"]
-      295 GETUPVAL                         R22 1
-      296 GETTABLEKS                       R22 R22 K26 ["createElement"]
-      298 GETUPVAL                         R23 4
-      299 DUPTABLE                         R24 K92 [{"TextKey"}]
-      300 JUMPIFNOT                        R11 ; [+2]
-      301 LOADK                            R25 K93 ["GoToDopesheetEditor"]
-      302 JUMP                             ; [+1]
-      303 LOADK                            R25 K94 ["GoToCurveEditor"]
-      304 SETTABLEKS                       R25 R24 K91 ["TextKey"]
-      306 CALL                             R22 2 1
-      307 SETTABLEKS                       R22 R21 K77 ["Tooltip"]
-      309 GETUPVAL                         R22 1
-      310 GETTABLEKS                       R22 R22 K26 ["createElement"]
-      312 GETUPVAL                         R23 5
-      313 DUPTABLE                         R24 K99 [{["Offset"], ["DefinitionId"] = "CurveEditorCallout", ["LocationId"] = "ToggleEditorButton"}]
-      314 GETIMPORT                        R25 K68 [Vector2.new]
-      316 LOADN                            R26 0
-      317 LOADN                            R27 6
-      318 CALL                             R25 2 1
-      319 SETTABLEKS                       R25 R24 K95 ["Offset"]
-      321 CALL                             R22 2 1
-      322 SETTABLEKS                       R22 R21 K78 ["TeachingCallout"]
-      324 CALL                             R18 3 1
-      325 SETTABLEKS                       R18 R17 K43 ["ToggleEditorButton"]
-      327 GETUPVAL                         R18 1
-      328 GETTABLEKS                       R18 R18 K26 ["createElement"]
-      330 GETUPVAL                         R19 6
-      331 DUPTABLE                         R20 K101 [{"OnKeyPressed"}]
-      332 NEWCLOSURE                       R21 P0
-      333 CAPTURE                          UPVAL U7
-      334 CAPTURE                          VAL R0
-      335 SETTABLEKS                       R21 R20 K100 ["OnKeyPressed"]
-      337 CALL                             R18 2 1
-      338 SETTABLEKS                       R18 R17 K44 ["KeyboardListener"]
-      340 CALL                             R14 3 -1
-      341 RETURN                           R14 -1
+      255 GETTABLEKS                       R27 R27 K70 ["TOGGLE_EDITOR_BUTTON_WIDTH"]
+      257 LOADN                            R28 0
+      258 GETUPVAL                         R29 0
+      259 GETTABLEKS                       R29 R29 K71 ["TOGGLE_EDITOR_BUTTON_HEIGHT"]
+      261 CALL                             R25 4 1
+      262 SETTABLEKS                       R25 R24 K28 ["Size"]
+      264 GETIMPORT                        R25 K37 [UDim2.new]
+      266 LOADK                            R26 K67 [0.5]
+      267 LOADN                            R27 0
+      268 LOADK                            R28 K67 [0.5]
+      269 LOADN                            R29 0
+      270 CALL                             R25 4 1
+      271 SETTABLEKS                       R25 R24 K48 ["Position"]
+      273 GETIMPORT                        R25 K66 [Vector2.new]
+      275 LOADK                            R26 K67 [0.5]
+      276 LOADK                            R27 K67 [0.5]
+      277 CALL                             R25 2 1
+      278 SETTABLEKS                       R25 R24 K61 ["AnchorPoint"]
+      280 JUMPIFNOT                        R11 ; [+5]
+      281 GETTABLEKS                       R25 R2 K84 ["curveTheme"]
+      283 GETTABLEKS                       R25 R25 K85 ["dopesheetButton"]
+      285 JUMP                             ; [+4]
+      286 GETTABLEKS                       R25 R2 K84 ["curveTheme"]
+      288 GETTABLEKS                       R25 R25 K86 ["curveEditorButton"]
+      290 SETTABLEKS                       R25 R24 K76 ["Image"]
+      292 GETTABLEKS                       R25 R2 K87 ["playbackTheme"]
+      294 GETTABLEKS                       R25 R25 K88 ["iconColor"]
+      296 SETTABLEKS                       R25 R24 K82 ["ImageColor3"]
+      298 CALL                             R22 2 1
+      299 SETTABLEKS                       R22 R21 K76 ["Image"]
+      301 GETUPVAL                         R22 1
+      302 GETTABLEKS                       R22 R22 K26 ["createElement"]
+      304 GETUPVAL                         R23 4
+      305 DUPTABLE                         R24 K90 [{"TextKey"}]
+      306 JUMPIFNOT                        R11 ; [+2]
+      307 LOADK                            R25 K91 ["GoToDopesheetEditor"]
+      308 JUMP                             ; [+1]
+      309 LOADK                            R25 K92 ["GoToCurveEditor"]
+      310 SETTABLEKS                       R25 R24 K89 ["TextKey"]
+      312 CALL                             R22 2 1
+      313 SETTABLEKS                       R22 R21 K77 ["Tooltip"]
+      315 GETUPVAL                         R22 1
+      316 GETTABLEKS                       R22 R22 K26 ["createElement"]
+      318 GETUPVAL                         R23 5
+      319 DUPTABLE                         R24 K97 [{["Offset"], ["DefinitionId"] = "CurveEditorCallout", ["LocationId"] = "ToggleEditorButton"}]
+      320 GETIMPORT                        R25 K66 [Vector2.new]
+      322 LOADN                            R26 0
+      323 LOADN                            R27 6
+      324 CALL                             R25 2 1
+      325 SETTABLEKS                       R25 R24 K93 ["Offset"]
+      327 CALL                             R22 2 1
+      328 SETTABLEKS                       R22 R21 K78 ["TeachingCallout"]
+      330 CALL                             R18 3 1
+      331 SETTABLEKS                       R18 R17 K43 ["ToggleEditorButton"]
+      333 GETUPVAL                         R18 1
+      334 GETTABLEKS                       R18 R18 K26 ["createElement"]
+      336 GETUPVAL                         R19 6
+      337 DUPTABLE                         R20 K99 [{"OnKeyPressed"}]
+      338 NEWCLOSURE                       R21 P0
+      339 CAPTURE                          UPVAL U7
+      340 CAPTURE                          VAL R0
+      341 SETTABLEKS                       R21 R20 K98 ["OnKeyPressed"]
+      343 CALL                             R18 2 1
+      344 SETTABLEKS                       R18 R17 K44 ["KeyboardListener"]
+      346 CALL                             R14 3 -1
+      347 RETURN                           R14 -1
 
 MAIN:
         0 PREPVARARGS                      0

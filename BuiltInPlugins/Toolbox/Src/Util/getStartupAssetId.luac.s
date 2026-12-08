@@ -5,7 +5,7 @@ PROTO_0:
         3 LOADK                            R0 K0 [""]
         4 RETURN                           R0 1
         5 GETUPVAL                         R0 1
-        6 NAMECALL                         R0 R0 K1 ["GetStartupAssetId"]
+        6 NAMECALL                         R0 R0 K1 ["getStartupAssetId"]
         8 CALL                             R0 1 -1
         9 RETURN                           R0 -1
 

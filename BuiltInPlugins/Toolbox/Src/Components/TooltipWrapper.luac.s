@@ -14,24 +14,26 @@ PROTO_0:
        19 GETTABLEKS                       R6 R6 K11 ["createElement"]
        21 LOADK                            R7 K12 ["Frame"]
        22 DUPTABLE                         R8 K16 [{["Size"], ["BackgroundTransparency"] = 1, ["SizeConstraint"]}]
-       23 GETIMPORT                        R9 K19 [UDim2.fromScale]
+       23 GETIMPORT                        R9 K19 [UDim2.new]
        25 LOADN                            R10 1
-       26 LOADN                            R11 1
-       27 CALL                             R9 2 1
-       28 SETTABLEKS                       R9 R8 K13 ["Size"]
-       30 SETTABLEKS                       R3 R8 K5 ["SizeConstraint"]
-       32 DUPTABLE                         R9 K21 [{"Tooltip"}]
-       33 GETUPVAL                         R10 0
-       34 GETTABLEKS                       R10 R10 K11 ["createElement"]
-       36 GETUPVAL                         R11 1
-       37 DUPTABLE                         R12 K25 [{["Enabled"], ["Text"], ["Priority"] = 2}]
-       38 AND                              R13 R4 R5
-       39 SETTABLEKS                       R13 R12 K22 ["Enabled"]
-       41 SETTABLEKS                       R2 R12 K2 ["Text"]
-       43 CALL                             R10 2 1
-       44 SETTABLEKS                       R10 R9 K20 ["Tooltip"]
-       46 CALL                             R6 3 -1
-       47 RETURN                           R6 -1
+       26 LOADN                            R11 0
+       27 LOADN                            R12 1
+       28 LOADN                            R13 0
+       29 CALL                             R9 4 1
+       30 SETTABLEKS                       R9 R8 K13 ["Size"]
+       32 SETTABLEKS                       R3 R8 K5 ["SizeConstraint"]
+       34 DUPTABLE                         R9 K21 [{"Tooltip"}]
+       35 GETUPVAL                         R10 0
+       36 GETTABLEKS                       R10 R10 K11 ["createElement"]
+       38 GETUPVAL                         R11 1
+       39 DUPTABLE                         R12 K25 [{["Enabled"], ["Text"], ["Priority"] = 2}]
+       40 AND                              R13 R4 R5
+       41 SETTABLEKS                       R13 R12 K22 ["Enabled"]
+       43 SETTABLEKS                       R2 R12 K2 ["Text"]
+       45 CALL                             R10 2 1
+       46 SETTABLEKS                       R10 R9 K20 ["Tooltip"]
+       48 CALL                             R6 3 -1
+       49 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

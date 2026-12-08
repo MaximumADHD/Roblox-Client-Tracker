@@ -54,40 +54,42 @@ PROTO_3:
        45 LOADK                            R10 K29 [0.5]
        46 CALL                             R8 2 1
        47 SETTABLEKS                       R8 R7 K18 ["AnchorPoint"]
-       49 GETIMPORT                        R8 K32 [UDim2.fromScale]
+       49 GETIMPORT                        R8 K31 [UDim2.new]
        51 LOADK                            R9 K29 [0.5]
-       52 LOADK                            R10 K29 [0.5]
-       53 CALL                             R8 2 1
-       54 SETTABLEKS                       R8 R7 K19 ["Position"]
-       56 GETIMPORT                        R8 K35 [Enum.ScaleType.Stretch]
-       58 SETTABLEKS                       R8 R7 K20 ["ScaleType"]
-       60 SETTABLEKS                       R7 R6 K12 ["ForegroundStyle"]
-       62 GETUPVAL                         R7 3
-       63 SETTABLEKS                       R7 R6 K13 ["Background"]
-       65 SETTABLEKS                       R6 R5 K6 ["Style"]
-       67 GETTABLEKS                       R6 R1 K7 ["OnClick"]
-       69 SETTABLEKS                       R6 R5 K7 ["OnClick"]
-       71 GETTABLEKS                       R6 R0 K36 ["mouseEnter"]
-       73 SETTABLEKS                       R6 R5 K8 ["OnMouseEnter"]
-       75 GETTABLEKS                       R6 R0 K37 ["mouseLeave"]
-       77 SETTABLEKS                       R6 R5 K9 ["OnMouseLeave"]
-       79 DUPTABLE                         R6 K40 [{"HoverArea", "Tooltip"}]
-       80 GETUPVAL                         R7 0
-       81 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       83 GETUPVAL                         R8 4
-       84 DUPTABLE                         R9 K43 [{["Cursor"] = "PointingHand"}]
-       85 CALL                             R7 2 1
-       86 SETTABLEKS                       R7 R6 K38 ["HoverArea"]
-       88 GETUPVAL                         R7 0
-       89 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       91 GETUPVAL                         R8 5
-       92 DUPTABLE                         R9 K45 [{"Text"}]
-       93 GETTABLEKS                       R10 R1 K46 ["TooltipMessage"]
-       95 SETTABLEKS                       R10 R9 K44 ["Text"]
-       97 CALL                             R7 2 1
-       98 SETTABLEKS                       R7 R6 K39 ["Tooltip"]
-      100 CALL                             R3 3 -1
-      101 RETURN                           R3 -1
+       52 LOADN                            R10 0
+       53 LOADK                            R11 K29 [0.5]
+       54 LOADN                            R12 0
+       55 CALL                             R8 4 1
+       56 SETTABLEKS                       R8 R7 K19 ["Position"]
+       58 GETIMPORT                        R8 K34 [Enum.ScaleType.Stretch]
+       60 SETTABLEKS                       R8 R7 K20 ["ScaleType"]
+       62 SETTABLEKS                       R7 R6 K12 ["ForegroundStyle"]
+       64 GETUPVAL                         R7 3
+       65 SETTABLEKS                       R7 R6 K13 ["Background"]
+       67 SETTABLEKS                       R6 R5 K6 ["Style"]
+       69 GETTABLEKS                       R6 R1 K7 ["OnClick"]
+       71 SETTABLEKS                       R6 R5 K7 ["OnClick"]
+       73 GETTABLEKS                       R6 R0 K35 ["mouseEnter"]
+       75 SETTABLEKS                       R6 R5 K8 ["OnMouseEnter"]
+       77 GETTABLEKS                       R6 R0 K36 ["mouseLeave"]
+       79 SETTABLEKS                       R6 R5 K9 ["OnMouseLeave"]
+       81 DUPTABLE                         R6 K39 [{"HoverArea", "Tooltip"}]
+       82 GETUPVAL                         R7 0
+       83 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       85 GETUPVAL                         R8 4
+       86 DUPTABLE                         R9 K42 [{["Cursor"] = "PointingHand"}]
+       87 CALL                             R7 2 1
+       88 SETTABLEKS                       R7 R6 K37 ["HoverArea"]
+       90 GETUPVAL                         R7 0
+       91 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       93 GETUPVAL                         R8 5
+       94 DUPTABLE                         R9 K44 [{"Text"}]
+       95 GETTABLEKS                       R10 R1 K45 ["TooltipMessage"]
+       97 SETTABLEKS                       R10 R9 K43 ["Text"]
+       99 CALL                             R7 2 1
+      100 SETTABLEKS                       R7 R6 K38 ["Tooltip"]
+      102 CALL                             R3 3 -1
+      103 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -523,11 +523,13 @@ PROTO_14:
        27 RETURN                           R8 3
 
 PROTO_15:
-        0 GETIMPORT                        R1 K2 [UDim2.fromOffset]
-        2 MOVE                             R2 R0
-        3 LOADN                            R3 0
-        4 CALL                             R1 2 -1
-        5 RETURN                           R1 -1
+        0 GETIMPORT                        R1 K2 [UDim2.new]
+        2 LOADN                            R2 0
+        3 MOVE                             R3 R0
+        4 LOADN                            R4 0
+        5 LOADN                            R5 0
+        6 CALL                             R1 4 -1
+        7 RETURN                           R1 -1
 
 PROTO_16:
         0 GETUPVAL                         R1 0
@@ -615,135 +617,141 @@ PROTO_23:
        18 DUPTABLE                         R13 K5 [{"LayoutOrder", "Size", "Position"}]
        19 GETTABLEKS                       R14 R0 K2 ["LayoutOrder"]
        21 SETTABLEKS                       R14 R13 K2 ["LayoutOrder"]
-       23 GETIMPORT                        R14 K8 [UDim2.fromOffset]
-       25 LOADN                            R15 335
-       26 GETTABLEKS                       R16 R1 K3 ["Size"]
-       28 GETTABLEKS                       R16 R16 K9 ["Size_900"]
-       30 CALL                             R14 2 1
-       31 SETTABLEKS                       R14 R13 K3 ["Size"]
-       33 GETTABLEKS                       R14 R0 K4 ["Position"]
-       35 SETTABLEKS                       R14 R13 K4 ["Position"]
-       37 DUPTABLE                         R14 K12 [{"UnfocusedSearchBar", "FocusedContent"}]
-       38 JUMPIF                           R9 ; [+42]
-       39 GETUPVAL                         R15 3
-       40 GETTABLEKS                       R15 R15 K1 ["createElement"]
-       42 GETUPVAL                         R16 4
-       43 DUPTABLE                         R17 K17 [{["tag"] = "size-full stroke-default radius-large", ["onAbsoluteSizeChanged"], ["onAbsolutePositionChanged"]}]
-       44 NEWCLOSURE                       R18 P0
-       45 CAPTURE                          VAL R5
-       46 SETTABLEKS                       R18 R17 K15 ["onAbsoluteSizeChanged"]
-       48 NEWCLOSURE                       R18 P1
-       49 CAPTURE                          VAL R7
-       50 SETTABLEKS                       R18 R17 K16 ["onAbsolutePositionChanged"]
-       52 GETUPVAL                         R18 3
-       53 GETTABLEKS                       R18 R18 K1 ["createElement"]
-       55 GETUPVAL                         R19 5
-       56 DUPTABLE                         R20 K23 [{["Size"], ["OnFocused"], ["OnCleared"], ["IsFocused"] = False, ["Text"]}]
-       57 GETIMPORT                        R21 K25 [UDim2.fromScale]
-       59 LOADN                            R22 1
-       60 LOADN                            R23 1
-       61 CALL                             R21 2 1
-       62 SETTABLEKS                       R21 R20 K3 ["Size"]
-       64 NEWCLOSURE                       R21 P2
-       65 CAPTURE                          VAL R3
-       66 CAPTURE                          VAL R10
-       67 SETTABLEKS                       R21 R20 K18 ["OnFocused"]
-       69 NEWCLOSURE                       R21 P3
+       23 GETIMPORT                        R14 K8 [UDim2.new]
+       25 LOADN                            R15 0
+       26 LOADN                            R16 335
+       27 LOADN                            R17 0
+       28 GETTABLEKS                       R18 R1 K3 ["Size"]
+       30 GETTABLEKS                       R18 R18 K9 ["Size_900"]
+       32 CALL                             R14 4 1
+       33 SETTABLEKS                       R14 R13 K3 ["Size"]
+       35 GETTABLEKS                       R14 R0 K4 ["Position"]
+       37 SETTABLEKS                       R14 R13 K4 ["Position"]
+       39 DUPTABLE                         R14 K12 [{"UnfocusedSearchBar", "FocusedContent"}]
+       40 JUMPIF                           R9 ; [+44]
+       41 GETUPVAL                         R15 3
+       42 GETTABLEKS                       R15 R15 K1 ["createElement"]
+       44 GETUPVAL                         R16 4
+       45 DUPTABLE                         R17 K17 [{["tag"] = "size-full stroke-default radius-large", ["onAbsoluteSizeChanged"], ["onAbsolutePositionChanged"]}]
+       46 NEWCLOSURE                       R18 P0
+       47 CAPTURE                          VAL R5
+       48 SETTABLEKS                       R18 R17 K15 ["onAbsoluteSizeChanged"]
+       50 NEWCLOSURE                       R18 P1
+       51 CAPTURE                          VAL R7
+       52 SETTABLEKS                       R18 R17 K16 ["onAbsolutePositionChanged"]
+       54 GETUPVAL                         R18 3
+       55 GETTABLEKS                       R18 R18 K1 ["createElement"]
+       57 GETUPVAL                         R19 5
+       58 DUPTABLE                         R20 K23 [{["Size"], ["OnFocused"], ["OnCleared"], ["IsFocused"] = False, ["Text"]}]
+       59 GETIMPORT                        R21 K8 [UDim2.new]
+       61 LOADN                            R22 1
+       62 LOADN                            R23 0
+       63 LOADN                            R24 1
+       64 LOADN                            R25 0
+       65 CALL                             R21 4 1
+       66 SETTABLEKS                       R21 R20 K3 ["Size"]
+       68 NEWCLOSURE                       R21 P2
+       69 CAPTURE                          VAL R3
        70 CAPTURE                          VAL R10
-       71 CAPTURE                          VAL R2
-       72 CAPTURE                          VAL R3
-       73 CAPTURE                          VAL R0
-       74 SETTABLEKS                       R21 R20 K19 ["OnCleared"]
-       76 SETTABLEKS                       R2 R20 K22 ["Text"]
-       78 CALL                             R18 2 -1
-       79 CALL                             R15 -1 1
-       80 JUMP                             ; [+1]
-       81 LOADNIL                          R15
-       82 SETTABLEKS                       R15 R14 K10 ["UnfocusedSearchBar"]
-       84 JUMPIFNOT                        R9 ; [+112]
-       85 JUMPIFNOT                        R4 ; [+111]
-       86 GETUPVAL                         R15 3
-       87 GETTABLEKS                       R15 R15 K1 ["createElement"]
-       89 GETUPVAL                         R16 6
-       90 LOADNIL                          R17
-       91 GETUPVAL                         R18 3
-       92 GETTABLEKS                       R18 R18 K1 ["createElement"]
-       94 GETUPVAL                         R19 7
-       95 NEWTABLE                         R20 4 0
-       97 DUPCLOSURE                       R21 K26 [PROTO_20]
-       98 SETTABLEKS                       R21 R20 K27 ["OnFocusLost"]
-      100 LOADK                            R21 K28 [999999]
-      101 SETTABLEKS                       R21 R20 K29 ["Priority"]
-      103 GETUPVAL                         R21 3
-      104 GETTABLEKS                       R21 R21 K30 ["Tag"]
-      106 LOADK                            R22 K31 ["size-full"]
-      107 SETTABLE                         R22 R20 R21
-      108 DUPTABLE                         R21 K34 [{"DarkShadow", "Dropdown"}]
-      109 GETUPVAL                         R22 3
-      110 GETTABLEKS                       R22 R22 K1 ["createElement"]
-      112 GETUPVAL                         R23 4
-      113 DUPTABLE                         R24 K38 [{["onActivated"], ["stateLayer"], ["tag"] = "size-full bg-over-media-0"}]
-      114 NEWCLOSURE                       R25 P5
-      115 CAPTURE                          VAL R10
-      116 CAPTURE                          VAL R3
-      117 CAPTURE                          VAL R0
-      118 SETTABLEKS                       R25 R24 K35 ["onActivated"]
-      120 DUPTABLE                         R25 K40 [{"affordance"}]
-      121 GETUPVAL                         R26 8
-      122 GETTABLEKS                       R26 R26 K41 ["None"]
-      124 SETTABLEKS                       R26 R25 K39 ["affordance"]
-      126 SETTABLEKS                       R25 R24 K36 ["stateLayer"]
-      128 CALL                             R22 2 1
-      129 SETTABLEKS                       R22 R21 K32 ["DarkShadow"]
-      131 GETUPVAL                         R22 3
-      132 GETTABLEKS                       R22 R22 K1 ["createElement"]
-      134 GETUPVAL                         R23 9
-      135 DUPTABLE                         R24 K47 [{"Size", "Position", "BaseQuery", "ResultComponent", "SetIsSearchBarFocused", "MoreExperiencesRequested", "SearchInput"}]
-      136 GETUPVAL                         R27 10
-      137 NAMECALL                         R25 R8 K48 ["map"]
-      139 CALL                             R25 2 1
-      140 SETTABLEKS                       R25 R24 K3 ["Size"]
-      142 JUMPIFNOT                        R6 ; [+17]
-      143 GETIMPORT                        R25 K8 [UDim2.fromOffset]
-      145 GETTABLEKS                       R27 R6 K49 ["X"]
-      147 GETTABLEKS                       R29 R4 K49 ["X"]
-      149 DIVK                             R28 R29 K50 [2]
-      150 ADD                              R26 R27 R28
-      151 GETTABLEKS                       R28 R6 K51 ["Y"]
-      153 GETTABLEKS                       R29 R1 K52 ["Padding"]
-      155 GETTABLEKS                       R29 R29 K53 ["Small"]
-      157 SUB                              R27 R28 R29
-      158 CALL                             R25 2 1
-      159 JUMP                             ; [+5]
-      160 GETIMPORT                        R25 K25 [UDim2.fromScale]
-      162 LOADN                            R26 0
-      163 LOADN                            R27 0
-      164 CALL                             R25 2 1
-      165 SETTABLEKS                       R25 R24 K4 ["Position"]
-      167 GETTABLEKS                       R25 R0 K42 ["BaseQuery"]
-      169 SETTABLEKS                       R25 R24 K42 ["BaseQuery"]
-      171 GETTABLEKS                       R25 R0 K43 ["ResultComponent"]
-      173 SETTABLEKS                       R25 R24 K43 ["ResultComponent"]
-      175 SETTABLEKS                       R10 R24 K44 ["SetIsSearchBarFocused"]
-      177 NEWCLOSURE                       R25 P6
-      178 CAPTURE                          VAL R0
-      179 CAPTURE                          VAL R2
-      180 CAPTURE                          VAL R3
-      181 CAPTURE                          VAL R10
-      182 SETTABLEKS                       R25 R24 K45 ["MoreExperiencesRequested"]
-      184 DUPTABLE                         R25 K56 [{"query", "setCurrentQuery"}]
-      185 SETTABLEKS                       R2 R25 K54 ["query"]
-      187 SETTABLEKS                       R3 R25 K55 ["setCurrentQuery"]
-      189 SETTABLEKS                       R25 R24 K46 ["SearchInput"]
-      191 CALL                             R22 2 1
-      192 SETTABLEKS                       R22 R21 K33 ["Dropdown"]
-      194 CALL                             R18 3 -1
-      195 CALL                             R15 -1 1
-      196 JUMP                             ; [+1]
-      197 LOADNIL                          R15
-      198 SETTABLEKS                       R15 R14 K11 ["FocusedContent"]
-      200 CALL                             R11 3 -1
-      201 RETURN                           R11 -1
+       71 SETTABLEKS                       R21 R20 K18 ["OnFocused"]
+       73 NEWCLOSURE                       R21 P3
+       74 CAPTURE                          VAL R10
+       75 CAPTURE                          VAL R2
+       76 CAPTURE                          VAL R3
+       77 CAPTURE                          VAL R0
+       78 SETTABLEKS                       R21 R20 K19 ["OnCleared"]
+       80 SETTABLEKS                       R2 R20 K22 ["Text"]
+       82 CALL                             R18 2 -1
+       83 CALL                             R15 -1 1
+       84 JUMP                             ; [+1]
+       85 LOADNIL                          R15
+       86 SETTABLEKS                       R15 R14 K10 ["UnfocusedSearchBar"]
+       88 JUMPIFNOT                        R9 ; [+114]
+       89 JUMPIFNOT                        R4 ; [+113]
+       90 GETUPVAL                         R15 3
+       91 GETTABLEKS                       R15 R15 K1 ["createElement"]
+       93 GETUPVAL                         R16 6
+       94 LOADNIL                          R17
+       95 GETUPVAL                         R18 3
+       96 GETTABLEKS                       R18 R18 K1 ["createElement"]
+       98 GETUPVAL                         R19 7
+       99 NEWTABLE                         R20 4 0
+      101 DUPCLOSURE                       R21 K24 [PROTO_20]
+      102 SETTABLEKS                       R21 R20 K25 ["OnFocusLost"]
+      104 LOADK                            R21 K26 [999999]
+      105 SETTABLEKS                       R21 R20 K27 ["Priority"]
+      107 GETUPVAL                         R21 3
+      108 GETTABLEKS                       R21 R21 K28 ["Tag"]
+      110 LOADK                            R22 K29 ["size-full"]
+      111 SETTABLE                         R22 R20 R21
+      112 DUPTABLE                         R21 K32 [{"DarkShadow", "Dropdown"}]
+      113 GETUPVAL                         R22 3
+      114 GETTABLEKS                       R22 R22 K1 ["createElement"]
+      116 GETUPVAL                         R23 4
+      117 DUPTABLE                         R24 K36 [{["onActivated"], ["stateLayer"], ["tag"] = "size-full bg-over-media-0"}]
+      118 NEWCLOSURE                       R25 P5
+      119 CAPTURE                          VAL R10
+      120 CAPTURE                          VAL R3
+      121 CAPTURE                          VAL R0
+      122 SETTABLEKS                       R25 R24 K33 ["onActivated"]
+      124 DUPTABLE                         R25 K38 [{"affordance"}]
+      125 GETUPVAL                         R26 8
+      126 GETTABLEKS                       R26 R26 K39 ["None"]
+      128 SETTABLEKS                       R26 R25 K37 ["affordance"]
+      130 SETTABLEKS                       R25 R24 K34 ["stateLayer"]
+      132 CALL                             R22 2 1
+      133 SETTABLEKS                       R22 R21 K30 ["DarkShadow"]
+      135 GETUPVAL                         R22 3
+      136 GETTABLEKS                       R22 R22 K1 ["createElement"]
+      138 GETUPVAL                         R23 9
+      139 DUPTABLE                         R24 K45 [{"Size", "Position", "BaseQuery", "ResultComponent", "SetIsSearchBarFocused", "MoreExperiencesRequested", "SearchInput"}]
+      140 GETUPVAL                         R27 10
+      141 NAMECALL                         R25 R8 K46 ["map"]
+      143 CALL                             R25 2 1
+      144 SETTABLEKS                       R25 R24 K3 ["Size"]
+      146 JUMPIFNOT                        R6 ; [+19]
+      147 GETIMPORT                        R25 K8 [UDim2.new]
+      149 LOADN                            R26 0
+      150 GETTABLEKS                       R28 R6 K47 ["X"]
+      152 GETTABLEKS                       R30 R4 K47 ["X"]
+      154 DIVK                             R29 R30 K48 [2]
+      155 ADD                              R27 R28 R29
+      156 LOADN                            R28 0
+      157 GETTABLEKS                       R30 R6 K49 ["Y"]
+      159 GETTABLEKS                       R31 R1 K50 ["Padding"]
+      161 GETTABLEKS                       R31 R31 K51 ["Small"]
+      163 SUB                              R29 R30 R31
+      164 CALL                             R25 4 1
+      165 JUMP                             ; [+5]
+      166 GETIMPORT                        R25 K53 [UDim2.fromScale]
+      168 LOADN                            R26 0
+      169 LOADN                            R27 0
+      170 CALL                             R25 2 1
+      171 SETTABLEKS                       R25 R24 K4 ["Position"]
+      173 GETTABLEKS                       R25 R0 K40 ["BaseQuery"]
+      175 SETTABLEKS                       R25 R24 K40 ["BaseQuery"]
+      177 GETTABLEKS                       R25 R0 K41 ["ResultComponent"]
+      179 SETTABLEKS                       R25 R24 K41 ["ResultComponent"]
+      181 SETTABLEKS                       R10 R24 K42 ["SetIsSearchBarFocused"]
+      183 NEWCLOSURE                       R25 P6
+      184 CAPTURE                          VAL R0
+      185 CAPTURE                          VAL R2
+      186 CAPTURE                          VAL R3
+      187 CAPTURE                          VAL R10
+      188 SETTABLEKS                       R25 R24 K43 ["MoreExperiencesRequested"]
+      190 DUPTABLE                         R25 K56 [{"query", "setCurrentQuery"}]
+      191 SETTABLEKS                       R2 R25 K54 ["query"]
+      193 SETTABLEKS                       R3 R25 K55 ["setCurrentQuery"]
+      195 SETTABLEKS                       R25 R24 K44 ["SearchInput"]
+      197 CALL                             R22 2 1
+      198 SETTABLEKS                       R22 R21 K31 ["Dropdown"]
+      200 CALL                             R18 3 -1
+      201 CALL                             R15 -1 1
+      202 JUMP                             ; [+1]
+      203 LOADNIL                          R15
+      204 SETTABLEKS                       R15 R14 K11 ["FocusedContent"]
+      206 CALL                             R11 3 -1
+      207 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -426,10 +426,9 @@ PROTO_19:
         2 GETTABLEKS                       R2 R2 K0 ["PrepareGeneration"]
         4 LOADNIL                          R3
         5 GETUPVAL                         R4 2
-        6 GETUPVAL                         R5 3
-        7 NAMECALL                         R0 R0 K1 ["InvokeHostAsync"]
-        9 CALL                             R0 5 -1
-       10 RETURN                           R0 -1
+        6 NAMECALL                         R0 R0 K1 ["InvokeHostAsync"]
+        8 CALL                             R0 4 -1
+        9 RETURN                           R0 -1
 
 PROTO_20:
         0 DUPTABLE                         R1 K11 [{[1] = "Failed", ["requestId"], ["prompt"], ["model"], ["autoSelectView"], ["keepExistingUv"], ["slots"], ["pickedSlotIndex"], ["errorMessage"], ["failureReason"]}]
@@ -602,227 +601,226 @@ PROTO_25:
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          UPVAL U1
         3 CAPTURE                          UPVAL U2
-        4 CAPTURE                          UPVAL U3
-        5 FASTPCALL                        pcall 1 ; [+2]
-        6 GETIMPORT                        R0 K1 [pcall]
-        8 CALL                             R0 1 2
-        9 JUMPIFNOT                        R0 ; [+10]
-       10 FASTCALL1                        TYPEOF R1 ; [+3]
-       11 MOVE                             R3 R1
-       12 GETIMPORT                        R2 K3 [typeof]
-       14 CALL                             R2 1 1
-       15 JUMPIFNOTEQKS                    R2 K4 ["table"] ; [+4]
-       17 GETTABLEKS                       R2 R1 K5 ["ok"]
-       19 JUMPIF                           R2 ; [+33]
-       20 FASTCALL1                        TYPEOF R1 ; [+3]
-       21 MOVE                             R4 R1
-       22 GETIMPORT                        R3 K3 [typeof]
-       24 CALL                             R3 1 1
-       25 JUMPIFNOTEQKS                    R3 K4 ["table"] ; [+5]
-       27 GETTABLEKS                       R3 R1 K7 ["errorMessage"]
-       29 ORK                              R2 R3 K6 ["Host seed capture failed"]
-       30 JUMP                             ; [+5]
-       31 FASTCALL1                        TOSTRING R1 ; [+3]
-       32 MOVE                             R3 R1
-       33 GETIMPORT                        R2 K9 [tostring]
-       35 CALL                             R2 1 1
-       36 GETUPVAL                         R3 4
-       37 NEWCLOSURE                       R4 P1
-       38 CAPTURE                          VAL R2
-       39 CAPTURE                          UPVAL U5
-       40 GETUPVAL                         R6 6
-       41 GETTABLEKS                       R6 R6 K10 ["current"]
-       43 GETTABLE                         R5 R6 R3
-       44 JUMPIF                           R5 ; [+1]
-       45 RETURN                           R0 0
-       46 GETUPVAL                         R6 7
-       47 MOVE                             R7 R5
-       48 NEWCLOSURE                       R8 P2
-       49 CAPTURE                          VAL R3
-       50 CAPTURE                          VAL R4
-       51 CALL                             R6 2 0
-       52 RETURN                           R0 0
-       53 GETTABLEKS                       R2 R1 K11 ["seedImageBase64"]
-       55 GETTABLEKS                       R3 R1 K12 ["selectedUniqueId"]
-       57 FASTCALL1                        TYPEOF R2 ; [+3]
-       58 MOVE                             R5 R2
-       59 GETIMPORT                        R4 K3 [typeof]
-       61 CALL                             R4 1 1
-       62 JUMPIFNOTEQKS                    R4 K13 ["string"] ; [+8]
-       64 FASTCALL1                        TYPEOF R3 ; [+3]
-       65 MOVE                             R5 R3
-       66 GETIMPORT                        R4 K3 [typeof]
-       68 CALL                             R4 1 1
-       69 JUMPIFEQKS                       R4 K13 ["string"] ; [+17]
-       71 GETUPVAL                         R4 4
-       72 DUPCLOSURE                       R5 K14 [PROTO_21]
-       73 CAPTURE                          UPVAL U5
-       74 GETUPVAL                         R7 6
-       75 GETTABLEKS                       R7 R7 K10 ["current"]
-       77 GETTABLE                         R6 R7 R4
-       78 JUMPIF                           R6 ; [+1]
-       79 RETURN                           R0 0
-       80 GETUPVAL                         R7 7
-       81 MOVE                             R8 R6
-       82 NEWCLOSURE                       R9 P2
-       83 CAPTURE                          VAL R4
-       84 CAPTURE                          VAL R5
-       85 CALL                             R7 2 0
-       86 RETURN                           R0 0
-       87 GETUPVAL                         R4 8
-       88 JUMPIFEQ                         R3 R4 ; [+28]
-       90 GETUPVAL                         R4 9
-       91 NEWCLOSURE                       R5 P4
-       92 CAPTURE                          UPVAL U8
-       93 CAPTURE                          UPVAL U4
-       94 CAPTURE                          VAL R3
-       95 CALL                             R4 1 0
-       96 GETUPVAL                         R5 10
-       97 GETTABLEKS                       R5 R5 K10 ["current"]
-       99 GETUPVAL                         R6 8
-      100 GETTABLE                         R4 R5 R6
-      101 JUMPIFNOT                        R4 ; [+10]
-      102 GETUPVAL                         R5 10
-      103 GETTABLEKS                       R5 R5 K10 ["current"]
-      105 GETUPVAL                         R6 8
-      106 LOADNIL                          R7
-      107 SETTABLE                         R7 R5 R6
-      108 GETUPVAL                         R5 10
-      109 GETTABLEKS                       R5 R5 K10 ["current"]
-      111 SETTABLE                         R4 R5 R3
-      112 GETUPVAL                         R5 6
-      113 GETTABLEKS                       R5 R5 K10 ["current"]
-      115 GETUPVAL                         R6 4
-      116 SETTABLE                         R3 R5 R6
-      117 GETUPVAL                         R4 11
-      118 GETIMPORT                        R6 K17 [buffer.fromstring]
-      120 MOVE                             R7 R2
-      121 CALL                             R6 1 -1
-      122 NAMECALL                         R4 R4 K18 ["Base64Decode"]
-      124 CALL                             R4 -1 1
-      125 GETTABLEKS                       R5 R1 K19 ["glbBase64"]
-      127 LOADNIL                          R6
-      128 FASTCALL1                        TYPEOF R5 ; [+3]
-      129 MOVE                             R8 R5
-      130 GETIMPORT                        R7 K3 [typeof]
-      132 CALL                             R7 1 1
-      133 JUMPIFNOTEQKS                    R7 K13 ["string"] ; [+15]
-      135 JUMPIFEQKS                       R5 K20 [""] ; [+13]
-      137 GETIMPORT                        R7 K21 [buffer.tostring]
-      139 GETUPVAL                         R8 11
-      140 GETIMPORT                        R10 K17 [buffer.fromstring]
-      142 MOVE                             R11 R5
-      143 CALL                             R10 1 -1
-      144 NAMECALL                         R8 R8 K18 ["Base64Decode"]
-      146 CALL                             R8 -1 -1
-      147 CALL                             R7 -1 1
-      148 MOVE                             R6 R7
-      149 GETTABLEKS                       R9 R1 K22 ["assetId"]
-      151 FASTCALL1                        TYPEOF R9 ; [+2]
-      152 GETIMPORT                        R8 K3 [typeof]
-      154 CALL                             R8 1 1
-      155 JUMPIFNOTEQKS                    R8 K23 ["number"] ; [+4]
-      157 GETTABLEKS                       R7 R1 K22 ["assetId"]
-      159 JUMP                             ; [+1]
-      160 LOADNIL                          R7
-      161 GETUPVAL                         R8 12
-      162 GETTABLEKS                       R8 R8 K24 ["getFFlagDebugLogAssistantUI"]
-      164 CALL                             R8 0 1
-      165 JUMPIFNOT                        R8 ; [+23]
-      166 GETIMPORT                        R8 K26 [print]
-      168 LOADK                            R9 K27 ["[useGeneration] model=%* sourceUpload=%*"]
-      169 GETUPVAL                         R11 13
-      170 JUMPIFNOT                        R7 ; [+6]
-      171 LOADK                            R12 K28 ["assetId=%*"]
-      172 MOVE                             R14 R7
-      173 NAMECALL                         R12 R12 K29 ["format"]
-      175 CALL                             R12 2 1
-      176 JUMP                             ; [+8]
-      177 LOADK                            R12 K30 ["glb=%*"]
-      178 JUMPIFNOT                        R6 ; [+2]
-      179 LOADK                            R14 K31 ["set"]
-      180 JUMP                             ; [+1]
-      181 LOADK                            R14 K32 ["nil"]
-      182 NAMECALL                         R12 R12 K29 ["format"]
-      184 CALL                             R12 2 1
-      185 NAMECALL                         R9 R9 K29 ["format"]
-      187 CALL                             R9 3 1
-      188 CALL                             R8 1 0
-      189 GETUPVAL                         R9 12
-      190 GETTABLEKS                       R9 R9 K33 ["getFFlagTextureGenImageGenPromptTemplateEnabled"]
-      192 CALL                             R9 0 1
-      193 JUMPIFNOT                        R9 ; [+12]
-      194 GETUPVAL                         R8 5
-      195 GETTABLEKS                       R8 R8 K34 ["PromptTemplate"]
-      197 GETTABLEKS                       R8 R8 K35 ["apply"]
-      199 GETUPVAL                         R9 12
-      200 GETTABLEKS                       R9 R9 K36 ["getFStringTextureGenImageGenPromptTemplate"]
-      202 CALL                             R9 0 1
-      203 GETUPVAL                         R10 2
-      204 CALL                             R8 2 1
-      205 JUMP                             ; [+1]
-      206 GETUPVAL                         R8 2
-      207 GETUPVAL                         R10 12
-      208 GETTABLEKS                       R10 R10 K37 ["getFFlagTextureGenComposerRevamp"]
-      210 CALL                             R10 0 1
-      211 JUMPIFNOT                        R10 ; [+2]
-      212 LOADN                            R9 3
-      213 JUMP                             ; [+1]
-      214 LOADN                            R9 4
-      215 NEWTABLE                         R10 0 0
-      217 LOADN                            R13 1
-      218 MOVE                             R11 R9
-      219 LOADN                            R12 1
-      220 FORNPREP                         R11
-      221 LOADK                            R14 K38 ["Pending"]
-      222 SETTABLE                         R14 R10 R13
-      223 FORNLOOP                         R11
-      224 LOADB                            R11 0
-      225 LOADNIL                          R12
-      226 GETUPVAL                         R13 14
-      227 GETTABLEKS                       R13 R13 K39 ["createOrchestrator"]
-      229 GETUPVAL                         R14 15
-      230 CALL                             R14 0 1
-      231 DUPTABLE                         R15 K52 [{["slotCount"], ["textPrompt"], ["model"], ["seedImage"], ["extraImages"], ["timeoutSeconds"] = 180, ["glb"], ["assetId"], ["autoSelectView"], ["cameraExtrinsic"], ["cameraIntrinsic"], ["onSlotChanged"]}]
-      232 SETTABLEKS                       R9 R15 K40 ["slotCount"]
-      234 SETTABLEKS                       R8 R15 K41 ["textPrompt"]
-      236 GETUPVAL                         R16 12
-      237 GETTABLEKS                       R16 R16 K53 ["getFStringAssistantTextureGenImageGenModelOverride"]
-      239 CALL                             R16 0 1
-      240 SETTABLEKS                       R16 R15 K42 ["model"]
-      242 SETTABLEKS                       R4 R15 K43 ["seedImage"]
-      244 GETUPVAL                         R16 16
-      245 SETTABLEKS                       R16 R15 K44 ["extraImages"]
-      247 SETTABLEKS                       R6 R15 K47 ["glb"]
-      249 SETTABLEKS                       R7 R15 K22 ["assetId"]
-      251 GETUPVAL                         R16 3
-      252 SETTABLEKS                       R16 R15 K48 ["autoSelectView"]
-      254 GETTABLEKS                       R16 R1 K49 ["cameraExtrinsic"]
-      256 SETTABLEKS                       R16 R15 K49 ["cameraExtrinsic"]
-      258 GETTABLEKS                       R16 R1 K50 ["cameraIntrinsic"]
-      260 SETTABLEKS                       R16 R15 K50 ["cameraIntrinsic"]
-      262 NEWCLOSURE                       R16 P5
-      263 CAPTURE                          UPVAL U17
-      264 CAPTURE                          VAL R10
-      265 CAPTURE                          UPVAL U4
+        4 FASTPCALL                        pcall 1 ; [+2]
+        5 GETIMPORT                        R0 K1 [pcall]
+        7 CALL                             R0 1 2
+        8 JUMPIFNOT                        R0 ; [+10]
+        9 FASTCALL1                        TYPEOF R1 ; [+3]
+       10 MOVE                             R3 R1
+       11 GETIMPORT                        R2 K3 [typeof]
+       13 CALL                             R2 1 1
+       14 JUMPIFNOTEQKS                    R2 K4 ["table"] ; [+4]
+       16 GETTABLEKS                       R2 R1 K5 ["ok"]
+       18 JUMPIF                           R2 ; [+33]
+       19 FASTCALL1                        TYPEOF R1 ; [+3]
+       20 MOVE                             R4 R1
+       21 GETIMPORT                        R3 K3 [typeof]
+       23 CALL                             R3 1 1
+       24 JUMPIFNOTEQKS                    R3 K4 ["table"] ; [+5]
+       26 GETTABLEKS                       R3 R1 K7 ["errorMessage"]
+       28 ORK                              R2 R3 K6 ["Host seed capture failed"]
+       29 JUMP                             ; [+5]
+       30 FASTCALL1                        TOSTRING R1 ; [+3]
+       31 MOVE                             R3 R1
+       32 GETIMPORT                        R2 K9 [tostring]
+       34 CALL                             R2 1 1
+       35 GETUPVAL                         R3 3
+       36 NEWCLOSURE                       R4 P1
+       37 CAPTURE                          VAL R2
+       38 CAPTURE                          UPVAL U4
+       39 GETUPVAL                         R6 5
+       40 GETTABLEKS                       R6 R6 K10 ["current"]
+       42 GETTABLE                         R5 R6 R3
+       43 JUMPIF                           R5 ; [+1]
+       44 RETURN                           R0 0
+       45 GETUPVAL                         R6 6
+       46 MOVE                             R7 R5
+       47 NEWCLOSURE                       R8 P2
+       48 CAPTURE                          VAL R3
+       49 CAPTURE                          VAL R4
+       50 CALL                             R6 2 0
+       51 RETURN                           R0 0
+       52 GETTABLEKS                       R2 R1 K11 ["seedImageBase64"]
+       54 GETTABLEKS                       R3 R1 K12 ["selectedUniqueId"]
+       56 FASTCALL1                        TYPEOF R2 ; [+3]
+       57 MOVE                             R5 R2
+       58 GETIMPORT                        R4 K3 [typeof]
+       60 CALL                             R4 1 1
+       61 JUMPIFNOTEQKS                    R4 K13 ["string"] ; [+8]
+       63 FASTCALL1                        TYPEOF R3 ; [+3]
+       64 MOVE                             R5 R3
+       65 GETIMPORT                        R4 K3 [typeof]
+       67 CALL                             R4 1 1
+       68 JUMPIFEQKS                       R4 K13 ["string"] ; [+17]
+       70 GETUPVAL                         R4 3
+       71 DUPCLOSURE                       R5 K14 [PROTO_21]
+       72 CAPTURE                          UPVAL U4
+       73 GETUPVAL                         R7 5
+       74 GETTABLEKS                       R7 R7 K10 ["current"]
+       76 GETTABLE                         R6 R7 R4
+       77 JUMPIF                           R6 ; [+1]
+       78 RETURN                           R0 0
+       79 GETUPVAL                         R7 6
+       80 MOVE                             R8 R6
+       81 NEWCLOSURE                       R9 P2
+       82 CAPTURE                          VAL R4
+       83 CAPTURE                          VAL R5
+       84 CALL                             R7 2 0
+       85 RETURN                           R0 0
+       86 GETUPVAL                         R4 7
+       87 JUMPIFEQ                         R3 R4 ; [+28]
+       89 GETUPVAL                         R4 8
+       90 NEWCLOSURE                       R5 P4
+       91 CAPTURE                          UPVAL U7
+       92 CAPTURE                          UPVAL U3
+       93 CAPTURE                          VAL R3
+       94 CALL                             R4 1 0
+       95 GETUPVAL                         R5 9
+       96 GETTABLEKS                       R5 R5 K10 ["current"]
+       98 GETUPVAL                         R6 7
+       99 GETTABLE                         R4 R5 R6
+      100 JUMPIFNOT                        R4 ; [+10]
+      101 GETUPVAL                         R5 9
+      102 GETTABLEKS                       R5 R5 K10 ["current"]
+      104 GETUPVAL                         R6 7
+      105 LOADNIL                          R7
+      106 SETTABLE                         R7 R5 R6
+      107 GETUPVAL                         R5 9
+      108 GETTABLEKS                       R5 R5 K10 ["current"]
+      110 SETTABLE                         R4 R5 R3
+      111 GETUPVAL                         R5 5
+      112 GETTABLEKS                       R5 R5 K10 ["current"]
+      114 GETUPVAL                         R6 3
+      115 SETTABLE                         R3 R5 R6
+      116 GETUPVAL                         R4 10
+      117 GETIMPORT                        R6 K17 [buffer.fromstring]
+      119 MOVE                             R7 R2
+      120 CALL                             R6 1 -1
+      121 NAMECALL                         R4 R4 K18 ["Base64Decode"]
+      123 CALL                             R4 -1 1
+      124 GETTABLEKS                       R5 R1 K19 ["glbBase64"]
+      126 LOADNIL                          R6
+      127 FASTCALL1                        TYPEOF R5 ; [+3]
+      128 MOVE                             R8 R5
+      129 GETIMPORT                        R7 K3 [typeof]
+      131 CALL                             R7 1 1
+      132 JUMPIFNOTEQKS                    R7 K13 ["string"] ; [+15]
+      134 JUMPIFEQKS                       R5 K20 [""] ; [+13]
+      136 GETIMPORT                        R7 K21 [buffer.tostring]
+      138 GETUPVAL                         R8 10
+      139 GETIMPORT                        R10 K17 [buffer.fromstring]
+      141 MOVE                             R11 R5
+      142 CALL                             R10 1 -1
+      143 NAMECALL                         R8 R8 K18 ["Base64Decode"]
+      145 CALL                             R8 -1 -1
+      146 CALL                             R7 -1 1
+      147 MOVE                             R6 R7
+      148 GETTABLEKS                       R9 R1 K22 ["assetId"]
+      150 FASTCALL1                        TYPEOF R9 ; [+2]
+      151 GETIMPORT                        R8 K3 [typeof]
+      153 CALL                             R8 1 1
+      154 JUMPIFNOTEQKS                    R8 K23 ["number"] ; [+4]
+      156 GETTABLEKS                       R7 R1 K22 ["assetId"]
+      158 JUMP                             ; [+1]
+      159 LOADNIL                          R7
+      160 GETUPVAL                         R8 11
+      161 GETTABLEKS                       R8 R8 K24 ["getFFlagDebugLogAssistantUI"]
+      163 CALL                             R8 0 1
+      164 JUMPIFNOT                        R8 ; [+23]
+      165 GETIMPORT                        R8 K26 [print]
+      167 LOADK                            R9 K27 ["[useGeneration] model=%* sourceUpload=%*"]
+      168 GETUPVAL                         R11 12
+      169 JUMPIFNOT                        R7 ; [+6]
+      170 LOADK                            R12 K28 ["assetId=%*"]
+      171 MOVE                             R14 R7
+      172 NAMECALL                         R12 R12 K29 ["format"]
+      174 CALL                             R12 2 1
+      175 JUMP                             ; [+8]
+      176 LOADK                            R12 K30 ["glb=%*"]
+      177 JUMPIFNOT                        R6 ; [+2]
+      178 LOADK                            R14 K31 ["set"]
+      179 JUMP                             ; [+1]
+      180 LOADK                            R14 K32 ["nil"]
+      181 NAMECALL                         R12 R12 K29 ["format"]
+      183 CALL                             R12 2 1
+      184 NAMECALL                         R9 R9 K29 ["format"]
+      186 CALL                             R9 3 1
+      187 CALL                             R8 1 0
+      188 GETUPVAL                         R9 11
+      189 GETTABLEKS                       R9 R9 K33 ["getFFlagTextureGenImageGenPromptTemplateEnabled"]
+      191 CALL                             R9 0 1
+      192 JUMPIFNOT                        R9 ; [+12]
+      193 GETUPVAL                         R8 4
+      194 GETTABLEKS                       R8 R8 K34 ["PromptTemplate"]
+      196 GETTABLEKS                       R8 R8 K35 ["apply"]
+      198 GETUPVAL                         R9 11
+      199 GETTABLEKS                       R9 R9 K36 ["getFStringTextureGenImageGenPromptTemplate"]
+      201 CALL                             R9 0 1
+      202 GETUPVAL                         R10 2
+      203 CALL                             R8 2 1
+      204 JUMP                             ; [+1]
+      205 GETUPVAL                         R8 2
+      206 GETUPVAL                         R10 11
+      207 GETTABLEKS                       R10 R10 K37 ["getFFlagTextureGenComposerRevamp"]
+      209 CALL                             R10 0 1
+      210 JUMPIFNOT                        R10 ; [+2]
+      211 LOADN                            R9 3
+      212 JUMP                             ; [+1]
+      213 LOADN                            R9 4
+      214 NEWTABLE                         R10 0 0
+      216 LOADN                            R13 1
+      217 MOVE                             R11 R9
+      218 LOADN                            R12 1
+      219 FORNPREP                         R11
+      220 LOADK                            R14 K38 ["Pending"]
+      221 SETTABLE                         R14 R10 R13
+      222 FORNLOOP                         R11
+      223 LOADB                            R11 0
+      224 LOADNIL                          R12
+      225 GETUPVAL                         R13 13
+      226 GETTABLEKS                       R13 R13 K39 ["createOrchestrator"]
+      228 GETUPVAL                         R14 14
+      229 CALL                             R14 0 1
+      230 DUPTABLE                         R15 K52 [{["slotCount"], ["textPrompt"], ["model"], ["seedImage"], ["extraImages"], ["timeoutSeconds"] = 180, ["glb"], ["assetId"], ["autoSelectView"], ["cameraExtrinsic"], ["cameraIntrinsic"], ["onSlotChanged"]}]
+      231 SETTABLEKS                       R9 R15 K40 ["slotCount"]
+      233 SETTABLEKS                       R8 R15 K41 ["textPrompt"]
+      235 GETUPVAL                         R16 11
+      236 GETTABLEKS                       R16 R16 K53 ["getFStringAssistantTextureGenImageGenModelOverride"]
+      238 CALL                             R16 0 1
+      239 SETTABLEKS                       R16 R15 K42 ["model"]
+      241 SETTABLEKS                       R4 R15 K43 ["seedImage"]
+      243 GETUPVAL                         R16 15
+      244 SETTABLEKS                       R16 R15 K44 ["extraImages"]
+      246 SETTABLEKS                       R6 R15 K47 ["glb"]
+      248 SETTABLEKS                       R7 R15 K22 ["assetId"]
+      250 GETUPVAL                         R16 16
+      251 SETTABLEKS                       R16 R15 K48 ["autoSelectView"]
+      253 GETTABLEKS                       R16 R1 K49 ["cameraExtrinsic"]
+      255 SETTABLEKS                       R16 R15 K49 ["cameraExtrinsic"]
+      257 GETTABLEKS                       R16 R1 K50 ["cameraIntrinsic"]
+      259 SETTABLEKS                       R16 R15 K50 ["cameraIntrinsic"]
+      261 NEWCLOSURE                       R16 P5
+      262 CAPTURE                          UPVAL U17
+      263 CAPTURE                          VAL R10
+      264 CAPTURE                          UPVAL U3
+      265 CAPTURE                          UPVAL U5
       266 CAPTURE                          UPVAL U6
-      267 CAPTURE                          UPVAL U7
-      268 CAPTURE                          REF R11
-      269 CAPTURE                          UPVAL U10
-      270 CAPTURE                          VAL R3
-      271 CAPTURE                          REF R12
-      272 CAPTURE                          UPVAL U0
-      273 CAPTURE                          UPVAL U1
-      274 SETTABLEKS                       R16 R15 K51 ["onSlotChanged"]
-      276 CALL                             R13 2 1
-      277 MOVE                             R12 R13
-      278 GETUPVAL                         R13 10
-      279 GETTABLEKS                       R13 R13 K10 ["current"]
-      281 SETTABLE                         R12 R13 R3
-      282 GETTABLEKS                       R13 R12 K54 ["start"]
-      284 CALL                             R13 0 0
-      285 CLOSEUPVALS                      R11
-      286 RETURN                           R0 0
+      267 CAPTURE                          REF R11
+      268 CAPTURE                          UPVAL U9
+      269 CAPTURE                          VAL R3
+      270 CAPTURE                          REF R12
+      271 CAPTURE                          UPVAL U0
+      272 CAPTURE                          UPVAL U1
+      273 SETTABLEKS                       R16 R15 K51 ["onSlotChanged"]
+      275 CALL                             R13 2 1
+      276 MOVE                             R12 R13
+      277 GETUPVAL                         R13 9
+      278 GETTABLEKS                       R13 R13 K10 ["current"]
+      280 SETTABLE                         R12 R13 R3
+      281 GETTABLEKS                       R13 R12 K54 ["start"]
+      283 CALL                             R13 0 0
+      284 CLOSEUPVALS                      R11
+      285 RETURN                           R0 0
 
 PROTO_26:
         0 MOVE                             R5 R1
@@ -883,20 +881,20 @@ PROTO_26:
        69 CAPTURE                          UPVAL U2
        70 CAPTURE                          UPVAL U9
        71 CAPTURE                          VAL R9
-       72 CAPTURE                          VAL R6
-       73 CAPTURE                          VAL R8
-       74 CAPTURE                          UPVAL U10
-       75 CAPTURE                          UPVAL U5
-       76 CAPTURE                          UPVAL U7
-       77 CAPTURE                          VAL R10
-       78 CAPTURE                          UPVAL U11
-       79 CAPTURE                          UPVAL U6
-       80 CAPTURE                          UPVAL U12
-       81 CAPTURE                          UPVAL U13
-       82 CAPTURE                          VAL R5
-       83 CAPTURE                          UPVAL U14
-       84 CAPTURE                          UPVAL U15
-       85 CAPTURE                          VAL R7
+       72 CAPTURE                          VAL R8
+       73 CAPTURE                          UPVAL U10
+       74 CAPTURE                          UPVAL U5
+       75 CAPTURE                          UPVAL U7
+       76 CAPTURE                          VAL R10
+       77 CAPTURE                          UPVAL U11
+       78 CAPTURE                          UPVAL U6
+       79 CAPTURE                          UPVAL U12
+       80 CAPTURE                          UPVAL U13
+       81 CAPTURE                          VAL R5
+       82 CAPTURE                          UPVAL U14
+       83 CAPTURE                          UPVAL U15
+       84 CAPTURE                          VAL R7
+       85 CAPTURE                          VAL R6
        86 CAPTURE                          UPVAL U16
        87 CALL                             R12 1 0
        88 RETURN                           R0 0

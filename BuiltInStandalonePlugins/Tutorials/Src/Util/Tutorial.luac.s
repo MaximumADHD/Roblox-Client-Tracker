@@ -474,7 +474,7 @@ PROTO_18:
         0 GETTABLEKS                       R1 R0 K0 ["currentStep"]
         2 GETTABLEKS                       R3 R0 K1 ["steps"]
         4 LENGTH                           R2 R3
-        5 JUMPIFNOTEQ                      R1 R2 ; [+19]
+        5 JUMPIFNOTEQ                      R1 R2 ; [+34]
         7 LOADB                            R1 1
         8 SETTABLEKS                       R1 R0 K2 ["completed"]
        10 GETTABLEKS                       R1 R0 K3 ["data"]
@@ -484,16 +484,26 @@ PROTO_18:
        17 GETTABLEKS                       R1 R1 K4 ["onComplete"]
        19 MOVE                             R2 R0
        20 CALL                             R1 1 0
-       21 GETTABLEKS                       R1 R0 K5 ["onCompleted"]
-       23 CALL                             R1 0 0
-       24 JUMP                             ; [+6]
-       25 GETTABLEKS                       R4 R0 K0 ["currentStep"]
-       27 ADDK                             R3 R4 K6 [1]
-       28 NAMECALL                         R1 R0 K7 ["setStep"]
-       30 CALL                             R1 2 0
-       31 LOADB                            R1 0
-       32 SETTABLEKS                       R1 R0 K8 ["incrementing"]
-       34 RETURN                           R0 0
+       21 GETUPVAL                         R1 0
+       22 JUMPIFNOT                        R1 ; [+13]
+       23 GETTABLEKS                       R1 R0 K5 ["Spotlight"]
+       25 NAMECALL                         R1 R1 K6 ["HideSpotlightAsync"]
+       27 CALL                             R1 1 0
+       28 GETTABLEKS                       R1 R0 K7 ["onCompleted"]
+       30 GETTABLEKS                       R2 R0 K3 ["data"]
+       32 GETTABLEKS                       R2 R2 K8 ["shouldShowCompletedDialog"]
+       34 CALL                             R1 1 0
+       35 JUMP                             ; [+10]
+       36 GETTABLEKS                       R1 R0 K7 ["onCompleted"]
+       38 CALL                             R1 0 0
+       39 JUMP                             ; [+6]
+       40 GETTABLEKS                       R4 R0 K0 ["currentStep"]
+       42 ADDK                             R3 R4 K9 [1]
+       43 NAMECALL                         R1 R0 K10 ["setStep"]
+       45 CALL                             R1 2 0
+       46 LOADB                            R1 0
+       47 SETTABLEKS                       R1 R0 K11 ["incrementing"]
+       49 RETURN                           R0 0
 
 PROTO_19:
         0 MOVE                             R4 R1
@@ -724,58 +734,65 @@ MAIN:
        64 MOVE                             R12 R11
        65 JUMP                             ; [+1]
        66 LOADNIL                          R12
-       67 DUPTABLE                         R13 K28 [{["DataModel"] = "Edit", ["PluginType"] = "Standalone", ["PluginId"] = "Tutorials", ["Category"] = "Panels", ["ItemId"] = "TourWidget"}]
-       68 DUPTABLE                         R14 K32 [{["PluginId"] = "MainWindow", ["Category"] = "Widgets", ["ItemId"] = "Main"}]
-       69 GETIMPORT                        R15 K35 [table.insert]
-       71 GETIMPORT                        R16 K37 [table.find]
-       73 NEWTABLE                         R17 16 0
-       75 DUPTABLE                         R18 K39 [{"__index"}]
-       76 SETTABLEKS                       R17 R18 K38 ["__index"]
-       78 DUPCLOSURE                       R19 K40 [PROTO_2]
-       79 DUPCLOSURE                       R20 K41 [PROTO_3]
-       80 CAPTURE                          VAL R19
-       81 CAPTURE                          VAL R5
-       82 CAPTURE                          VAL R15
-       83 CAPTURE                          VAL R6
-       84 CAPTURE                          VAL R18
-       85 SETTABLEKS                       R20 R17 K42 ["new"]
-       87 DUPCLOSURE                       R20 K43 [PROTO_4]
-       88 SETTABLEKS                       R20 R17 K44 ["start"]
-       90 DUPCLOSURE                       R20 K45 [PROTO_5]
-       91 SETTABLEKS                       R20 R17 K46 ["setWidget"]
-       93 DUPCLOSURE                       R20 K47 [PROTO_6]
-       94 CAPTURE                          VAL R14
-       95 SETTABLEKS                       R20 R17 K48 ["resetAttachment"]
-       97 DUPCLOSURE                       R20 K49 [PROTO_7]
-       98 CAPTURE                          VAL R14
-       99 CAPTURE                          VAL R13
-      100 SETTABLEKS                       R20 R17 K50 ["attachTo"]
-      102 DUPCLOSURE                       R20 K51 [PROTO_10]
-      103 CAPTURE                          VAL R9
-      104 CAPTURE                          VAL R12
-      105 CAPTURE                          VAL R2
-      106 SETTABLEKS                       R20 R17 K52 ["setStep"]
-      108 DUPCLOSURE                       R20 K53 [PROTO_11]
-      109 SETTABLEKS                       R20 R17 K54 ["getCurrentStep"]
-      111 DUPCLOSURE                       R20 K55 [PROTO_12]
-      112 CAPTURE                          VAL R16
-      113 SETTABLEKS                       R20 R17 K56 ["getCurrentStepData"]
-      115 DUPCLOSURE                       R20 K57 [PROTO_16]
-      116 SETTABLEKS                       R20 R17 K58 ["increment"]
-      118 DUPCLOSURE                       R20 K59 [PROTO_17]
-      119 SETTABLEKS                       R20 R17 K60 ["back"]
-      121 DUPCLOSURE                       R20 K61 [PROTO_18]
-      122 SETTABLEKS                       R20 R17 K62 ["finishIncrement"]
-      124 DUPCLOSURE                       R20 K63 [PROTO_19]
-      125 SETTABLEKS                       R20 R17 K64 ["selectTopic"]
-      127 DUPCLOSURE                       R20 K65 [PROTO_21]
-      128 CAPTURE                          VAL R3
-      129 SETTABLEKS                       R20 R17 K66 ["getTopicStep"]
-      131 DUPCLOSURE                       R20 K67 [PROTO_22]
-      132 CAPTURE                          VAL R12
-      133 SETTABLEKS                       R20 R17 K68 ["showSpotlight"]
-      135 DUPCLOSURE                       R20 K69 [PROTO_23]
-      136 SETTABLEKS                       R20 R17 K70 ["setToolboxLimits"]
-      138 DUPCLOSURE                       R20 K71 [PROTO_25]
-      139 SETTABLEKS                       R20 R17 K72 ["syncChildren"]
-      141 RETURN                           R17 1
+       67 GETIMPORT                        R13 K4 [require]
+       69 GETTABLEKS                       R14 R0 K9 ["Src"]
+       71 GETTABLEKS                       R14 R14 K18 ["Flags"]
+       73 GETTABLEKS                       R14 R14 K19 ["getFFlagEnableRibbonTour"]
+       75 CALL                             R13 1 1
+       76 CALL                             R13 0 1
+       77 DUPTABLE                         R14 K30 [{["DataModel"] = "Edit", ["PluginType"] = "Standalone", ["PluginId"] = "Tutorials", ["Category"] = "Panels", ["ItemId"] = "TourWidget"}]
+       78 DUPTABLE                         R15 K34 [{["PluginId"] = "MainWindow", ["Category"] = "Widgets", ["ItemId"] = "Main"}]
+       79 GETIMPORT                        R16 K37 [table.insert]
+       81 GETIMPORT                        R17 K39 [table.find]
+       83 NEWTABLE                         R18 16 0
+       85 DUPTABLE                         R19 K41 [{"__index"}]
+       86 SETTABLEKS                       R18 R19 K40 ["__index"]
+       88 DUPCLOSURE                       R20 K42 [PROTO_2]
+       89 DUPCLOSURE                       R21 K43 [PROTO_3]
+       90 CAPTURE                          VAL R20
+       91 CAPTURE                          VAL R5
+       92 CAPTURE                          VAL R16
+       93 CAPTURE                          VAL R6
+       94 CAPTURE                          VAL R19
+       95 SETTABLEKS                       R21 R18 K44 ["new"]
+       97 DUPCLOSURE                       R21 K45 [PROTO_4]
+       98 SETTABLEKS                       R21 R18 K46 ["start"]
+      100 DUPCLOSURE                       R21 K47 [PROTO_5]
+      101 SETTABLEKS                       R21 R18 K48 ["setWidget"]
+      103 DUPCLOSURE                       R21 K49 [PROTO_6]
+      104 CAPTURE                          VAL R15
+      105 SETTABLEKS                       R21 R18 K50 ["resetAttachment"]
+      107 DUPCLOSURE                       R21 K51 [PROTO_7]
+      108 CAPTURE                          VAL R15
+      109 CAPTURE                          VAL R14
+      110 SETTABLEKS                       R21 R18 K52 ["attachTo"]
+      112 DUPCLOSURE                       R21 K53 [PROTO_10]
+      113 CAPTURE                          VAL R9
+      114 CAPTURE                          VAL R12
+      115 CAPTURE                          VAL R2
+      116 SETTABLEKS                       R21 R18 K54 ["setStep"]
+      118 DUPCLOSURE                       R21 K55 [PROTO_11]
+      119 SETTABLEKS                       R21 R18 K56 ["getCurrentStep"]
+      121 DUPCLOSURE                       R21 K57 [PROTO_12]
+      122 CAPTURE                          VAL R17
+      123 SETTABLEKS                       R21 R18 K58 ["getCurrentStepData"]
+      125 DUPCLOSURE                       R21 K59 [PROTO_16]
+      126 SETTABLEKS                       R21 R18 K60 ["increment"]
+      128 DUPCLOSURE                       R21 K61 [PROTO_17]
+      129 SETTABLEKS                       R21 R18 K62 ["back"]
+      131 DUPCLOSURE                       R21 K63 [PROTO_18]
+      132 CAPTURE                          VAL R13
+      133 SETTABLEKS                       R21 R18 K64 ["finishIncrement"]
+      135 DUPCLOSURE                       R21 K65 [PROTO_19]
+      136 SETTABLEKS                       R21 R18 K66 ["selectTopic"]
+      138 DUPCLOSURE                       R21 K67 [PROTO_21]
+      139 CAPTURE                          VAL R3
+      140 SETTABLEKS                       R21 R18 K68 ["getTopicStep"]
+      142 DUPCLOSURE                       R21 K69 [PROTO_22]
+      143 CAPTURE                          VAL R12
+      144 SETTABLEKS                       R21 R18 K70 ["showSpotlight"]
+      146 DUPCLOSURE                       R21 K71 [PROTO_23]
+      147 SETTABLEKS                       R21 R18 K72 ["setToolboxLimits"]
+      149 DUPCLOSURE                       R21 K73 [PROTO_25]
+      150 SETTABLEKS                       R21 R18 K74 ["syncChildren"]
+      152 RETURN                           R18 1

@@ -52,71 +52,90 @@ PROTO_1:
        30 LOADNIL                          R11
        31 GETUPVAL                         R12 1
        32 CALL                             R10 2 2
-       33 GETUPVAL                         R12 0
-       34 GETTABLEKS                       R12 R12 K0 ["createSignal"]
-       36 LOADNIL                          R13
-       37 CALL                             R12 1 2
+       33 LOADNIL                          R12
+       34 LOADNIL                          R13
+       35 GETUPVAL                         R14 2
+       36 CALL                             R14 0 1
+       37 JUMPIFNOT                        R14 ; [+7]
        38 GETUPVAL                         R14 0
        39 GETTABLEKS                       R14 R14 K0 ["createSignal"]
        41 LOADNIL                          R15
        42 CALL                             R14 1 2
-       43 GETUPVAL                         R16 0
-       44 GETTABLEKS                       R16 R16 K0 ["createSignal"]
-       46 LOADNIL                          R17
-       47 CALL                             R16 1 2
-       48 GETUPVAL                         R18 0
-       49 GETTABLEKS                       R18 R18 K0 ["createSignal"]
-       51 LOADB                            R19 0
-       52 CALL                             R18 1 2
-       53 LOADNIL                          R20
-       54 LOADNIL                          R21
-       55 GETUPVAL                         R22 2
-       56 CALL                             R22 0 1
-       57 JUMPIFNOT                        R22 ; [+7]
-       58 GETUPVAL                         R22 0
-       59 GETTABLEKS                       R22 R22 K0 ["createSignal"]
-       61 LOADB                            R23 0
-       62 CALL                             R22 1 2
-       63 MOVE                             R20 R22
-       64 MOVE                             R21 R23
-       65 GETIMPORT                        R22 K4 [table.freeze]
-       67 DUPTABLE                         R23 K27 [{"getType", "setType", "getTitle", "setTitle", "getDescription", "setDescription", "getPrimaryButton", "setPrimaryButton", "getSecondaryButton", "setSecondaryButton", "getTertiaryButton", "setTertiaryButton", "getTertiaryButtonVariant", "setTertiaryButtonVariant", "getImageUri", "setImageUri", "getEscapeButtonUri", "setEscapeButtonUri", "getShowIndeterminateProgressIndicator", "setShowIndeterminateProgressIndicator", "getSuppressible", "setSuppressible"}]
-       68 SETTABLEKS                       R0 R23 K5 ["getType"]
-       70 SETTABLEKS                       R1 R23 K6 ["setType"]
-       72 SETTABLEKS                       R2 R23 K7 ["getTitle"]
-       74 SETTABLEKS                       R3 R23 K8 ["setTitle"]
-       76 SETTABLEKS                       R4 R23 K9 ["getDescription"]
-       78 SETTABLEKS                       R5 R23 K10 ["setDescription"]
-       80 SETTABLEKS                       R6 R23 K11 ["getPrimaryButton"]
-       82 SETTABLEKS                       R7 R23 K12 ["setPrimaryButton"]
-       84 SETTABLEKS                       R8 R23 K13 ["getSecondaryButton"]
-       86 SETTABLEKS                       R9 R23 K14 ["setSecondaryButton"]
-       88 SETTABLEKS                       R10 R23 K15 ["getTertiaryButton"]
-       90 SETTABLEKS                       R11 R23 K16 ["setTertiaryButton"]
-       92 SETTABLEKS                       R12 R23 K17 ["getTertiaryButtonVariant"]
-       94 SETTABLEKS                       R13 R23 K18 ["setTertiaryButtonVariant"]
-       96 SETTABLEKS                       R16 R23 K19 ["getImageUri"]
-       98 SETTABLEKS                       R17 R23 K20 ["setImageUri"]
-      100 SETTABLEKS                       R14 R23 K21 ["getEscapeButtonUri"]
-      102 SETTABLEKS                       R15 R23 K22 ["setEscapeButtonUri"]
-      104 SETTABLEKS                       R18 R23 K23 ["getShowIndeterminateProgressIndicator"]
-      106 SETTABLEKS                       R19 R23 K24 ["setShowIndeterminateProgressIndicator"]
-      108 GETUPVAL                         R25 2
-      109 CALL                             R25 0 1
-      110 JUMPIFNOT                        R25 ; [+2]
-      111 MOVE                             R24 R20
-      112 JUMP                             ; [+1]
-      113 LOADNIL                          R24
-      114 SETTABLEKS                       R24 R23 K25 ["getSuppressible"]
-      116 GETUPVAL                         R25 2
-      117 CALL                             R25 0 1
-      118 JUMPIFNOT                        R25 ; [+2]
-      119 MOVE                             R24 R21
-      120 JUMP                             ; [+1]
-      121 LOADNIL                          R24
-      122 SETTABLEKS                       R24 R23 K26 ["setSuppressible"]
-      124 CALL                             R22 1 -1
-      125 RETURN                           R22 -1
+       43 MOVE                             R12 R14
+       44 MOVE                             R13 R15
+       45 GETUPVAL                         R14 0
+       46 GETTABLEKS                       R14 R14 K0 ["createSignal"]
+       48 LOADNIL                          R15
+       49 CALL                             R14 1 2
+       50 GETUPVAL                         R16 0
+       51 GETTABLEKS                       R16 R16 K0 ["createSignal"]
+       53 LOADNIL                          R17
+       54 CALL                             R16 1 2
+       55 GETUPVAL                         R18 0
+       56 GETTABLEKS                       R18 R18 K0 ["createSignal"]
+       58 LOADB                            R19 0
+       59 CALL                             R18 1 2
+       60 LOADNIL                          R20
+       61 LOADNIL                          R21
+       62 GETUPVAL                         R22 3
+       63 CALL                             R22 0 1
+       64 JUMPIFNOT                        R22 ; [+7]
+       65 GETUPVAL                         R22 0
+       66 GETTABLEKS                       R22 R22 K0 ["createSignal"]
+       68 LOADB                            R23 0
+       69 CALL                             R22 1 2
+       70 MOVE                             R20 R22
+       71 MOVE                             R21 R23
+       72 GETIMPORT                        R22 K4 [table.freeze]
+       74 DUPTABLE                         R23 K27 [{"getType", "setType", "getTitle", "setTitle", "getDescription", "setDescription", "getPrimaryButton", "setPrimaryButton", "getSecondaryButton", "setSecondaryButton", "getTertiaryButton", "setTertiaryButton", "getTertiaryButtonVariant", "setTertiaryButtonVariant", "getImageUri", "setImageUri", "getEscapeButtonUri", "setEscapeButtonUri", "getShowIndeterminateProgressIndicator", "setShowIndeterminateProgressIndicator", "getSuppressible", "setSuppressible"}]
+       75 SETTABLEKS                       R0 R23 K5 ["getType"]
+       77 SETTABLEKS                       R1 R23 K6 ["setType"]
+       79 SETTABLEKS                       R2 R23 K7 ["getTitle"]
+       81 SETTABLEKS                       R3 R23 K8 ["setTitle"]
+       83 SETTABLEKS                       R4 R23 K9 ["getDescription"]
+       85 SETTABLEKS                       R5 R23 K10 ["setDescription"]
+       87 SETTABLEKS                       R6 R23 K11 ["getPrimaryButton"]
+       89 SETTABLEKS                       R7 R23 K12 ["setPrimaryButton"]
+       91 SETTABLEKS                       R8 R23 K13 ["getSecondaryButton"]
+       93 SETTABLEKS                       R9 R23 K14 ["setSecondaryButton"]
+       95 SETTABLEKS                       R10 R23 K15 ["getTertiaryButton"]
+       97 SETTABLEKS                       R11 R23 K16 ["setTertiaryButton"]
+       99 GETUPVAL                         R25 2
+      100 CALL                             R25 0 1
+      101 JUMPIFNOT                        R25 ; [+2]
+      102 MOVE                             R24 R12
+      103 JUMP                             ; [+1]
+      104 LOADNIL                          R24
+      105 SETTABLEKS                       R24 R23 K17 ["getTertiaryButtonVariant"]
+      107 GETUPVAL                         R25 2
+      108 CALL                             R25 0 1
+      109 JUMPIFNOT                        R25 ; [+2]
+      110 MOVE                             R24 R13
+      111 JUMP                             ; [+1]
+      112 LOADNIL                          R24
+      113 SETTABLEKS                       R24 R23 K18 ["setTertiaryButtonVariant"]
+      115 SETTABLEKS                       R16 R23 K19 ["getImageUri"]
+      117 SETTABLEKS                       R17 R23 K20 ["setImageUri"]
+      119 SETTABLEKS                       R14 R23 K21 ["getEscapeButtonUri"]
+      121 SETTABLEKS                       R15 R23 K22 ["setEscapeButtonUri"]
+      123 SETTABLEKS                       R18 R23 K23 ["getShowIndeterminateProgressIndicator"]
+      125 SETTABLEKS                       R19 R23 K24 ["setShowIndeterminateProgressIndicator"]
+      127 GETUPVAL                         R25 3
+      128 CALL                             R25 0 1
+      129 JUMPIFNOT                        R25 ; [+2]
+      130 MOVE                             R24 R20
+      131 JUMP                             ; [+1]
+      132 LOADNIL                          R24
+      133 SETTABLEKS                       R24 R23 K25 ["getSuppressible"]
+      135 GETUPVAL                         R25 3
+      136 CALL                             R25 0 1
+      137 JUMPIFNOT                        R25 ; [+2]
+      138 MOVE                             R24 R21
+      139 JUMP                             ; [+1]
+      140 LOADNIL                          R24
+      141 SETTABLEKS                       R24 R23 K26 ["setSuppressible"]
+      143 CALL                             R22 1 -1
+      144 RETURN                           R22 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -141,12 +160,18 @@ MAIN:
        32 GETTABLEKS                       R5 R5 K11 ["Flags"]
        34 GETTABLEKS                       R5 R5 K12 ["getFFlagStudioDialogManagerSuppression"]
        36 CALL                             R4 1 1
-       37 GETTABLEKS                       R5 R2 K13 ["Util"]
-       39 GETTABLEKS                       R5 R5 K14 ["StudioUri"]
-       41 DUPCLOSURE                       R6 K15 [PROTO_0]
-       42 CAPTURE                          VAL R5
-       43 DUPCLOSURE                       R7 K16 [PROTO_1]
-       44 CAPTURE                          VAL R1
-       45 CAPTURE                          VAL R6
-       46 CAPTURE                          VAL R4
-       47 RETURN                           R7 1
+       37 GETIMPORT                        R5 K5 [require]
+       39 GETTABLEKS                       R6 R0 K9 ["Src"]
+       41 GETTABLEKS                       R6 R6 K11 ["Flags"]
+       43 GETTABLEKS                       R6 R6 K13 ["getFFlagStudioDialogManagerTertiaryButtonVariant"]
+       45 CALL                             R5 1 1
+       46 GETTABLEKS                       R6 R2 K14 ["Util"]
+       48 GETTABLEKS                       R6 R6 K15 ["StudioUri"]
+       50 DUPCLOSURE                       R7 K16 [PROTO_0]
+       51 CAPTURE                          VAL R6
+       52 DUPCLOSURE                       R8 K17 [PROTO_1]
+       53 CAPTURE                          VAL R1
+       54 CAPTURE                          VAL R7
+       55 CAPTURE                          VAL R5
+       56 CAPTURE                          VAL R4
+       57 RETURN                           R8 1

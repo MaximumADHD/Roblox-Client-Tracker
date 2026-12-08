@@ -12,98 +12,101 @@ PROTO_0:
 PROTO_1:
         0 NAMECALL                         R2 R0 K0 ["getState"]
         2 CALL                             R2 1 1
-        3 GETTABLEKS                       R3 R2 K1 ["PendingPlayTesters"]
-        5 JUMPIFNOT                        R3 ; [+34]
-        6 GETUPVAL                         R3 0
-        7 MOVE                             R4 R2
-        8 GETUPVAL                         R5 1
-        9 CALL                             R3 2 1
-       10 GETUPVAL                         R6 2
-       11 GETUPVAL                         R7 1
-       12 MOVE                             R8 R3
-       13 JUMPIF                           R8 ; [+1]
-       14 GETUPVAL                         R8 3
-       15 CALL                             R6 2 -1
-       16 NAMECALL                         R4 R0 K2 ["dispatch"]
-       18 CALL                             R4 -1 0
-       19 GETTABLEKS                       R4 R2 K1 ["PendingPlayTesters"]
-       21 GETTABLEKS                       R4 R4 K3 ["NewPlayTesters"]
-       23 JUMPIF                           R4 ; [+7]
-       24 GETTABLEKS                       R4 R2 K1 ["PendingPlayTesters"]
-       26 GETTABLEKS                       R4 R4 K4 ["CurrentPlayTesters"]
-       28 JUMPIF                           R4 ; [+2]
-       29 NEWTABLE                         R4 0 0
-       31 GETUPVAL                         R6 1
-       32 GETTABLE                         R5 R4 R6
-       33 JUMPIFNOT                        R5 ; [+6]
-       34 GETUPVAL                         R7 4
-       35 GETUPVAL                         R8 1
-       36 CALL                             R7 1 -1
-       37 NAMECALL                         R5 R0 K2 ["dispatch"]
-       39 CALL                             R5 -1 0
-       40 GETTABLEKS                       R3 R2 K5 ["Permissions"]
-       42 GETTABLEKS                       R3 R3 K6 ["NewPermissions"]
-       44 JUMPIF                           R3 ; [+4]
-       45 GETTABLEKS                       R3 R2 K5 ["Permissions"]
-       47 GETTABLEKS                       R3 R3 K7 ["CurrentPermissions"]
-       49 GETUPVAL                         R4 5
-       50 MOVE                             R5 R3
-       51 NEWTABLE                         R6 1 0
-       53 GETUPVAL                         R7 6
-       54 GETTABLEKS                       R7 R7 K8 ["UserSubjectKey"]
-       56 NEWTABLE                         R8 1 0
-       58 GETUPVAL                         R9 1
-       59 NEWTABLE                         R10 4 0
-       61 GETUPVAL                         R11 6
-       62 GETTABLEKS                       R11 R11 K9 ["SubjectNameKey"]
-       64 GETUPVAL                         R12 7
-       65 SETTABLE                         R12 R10 R11
-       66 GETUPVAL                         R11 6
-       67 GETTABLEKS                       R11 R11 K10 ["SubjectIdKey"]
-       69 GETUPVAL                         R12 1
-       70 SETTABLE                         R12 R10 R11
-       71 GETUPVAL                         R11 6
-       72 GETTABLEKS                       R11 R11 K11 ["ActionKey"]
-       74 GETUPVAL                         R12 3
-       75 SETTABLE                         R12 R10 R11
-       76 SETTABLE                         R10 R8 R9
-       77 SETTABLE                         R8 R6 R7
-       78 CALL                             R4 2 1
-       79 GETUPVAL                         R7 8
-       80 MOVE                             R8 R4
-       81 CALL                             R7 1 -1
-       82 NAMECALL                         R5 R0 K2 ["dispatch"]
-       84 CALL                             R5 -1 0
-       85 GETUPVAL                         R5 9
-       86 GETTABLEKS                       R5 R5 K12 ["fflagManageCollaboratorsOutsideAgeBucketAlert"]
-       88 JUMPIF                           R5 ; [+4]
-       89 GETUPVAL                         R5 9
-       90 GETTABLEKS                       R5 R5 K13 ["fflagManageCollaboratorsEditorBlockingBanner"]
-       92 JUMPIFNOT                        R5 ; [+13]
-       93 GETUPVAL                         R5 9
-       94 GETTABLEKS                       R5 R5 K14 ["fflagManageCollaboratorsOwnerCountryBlocked"]
-       96 JUMPIF                           R5 ; [+9]
-       97 GETIMPORT                        R5 K17 [coroutine.wrap]
-       99 NEWCLOSURE                       R6 P0
-      100 CAPTURE                          VAL R0
-      101 CAPTURE                          UPVAL U10
-      102 CAPTURE                          UPVAL U1
-      103 CALL                             R5 1 1
-      104 MOVE                             R6 R5
-      105 CALL                             R6 0 0
-      106 RETURN                           R0 0
+        3 GETUPVAL                         R3 0
+        4 GETTABLEKS                       R3 R3 K1 ["fflagAddPlayTesterPermission"]
+        6 JUMPIFNOT                        R3 ; [+37]
+        7 GETTABLEKS                       R3 R2 K2 ["PendingPlayTesters"]
+        9 JUMPIFNOT                        R3 ; [+34]
+       10 GETUPVAL                         R3 1
+       11 MOVE                             R4 R2
+       12 GETUPVAL                         R5 2
+       13 CALL                             R3 2 1
+       14 GETUPVAL                         R6 3
+       15 GETUPVAL                         R7 2
+       16 MOVE                             R8 R3
+       17 JUMPIF                           R8 ; [+1]
+       18 GETUPVAL                         R8 4
+       19 CALL                             R6 2 -1
+       20 NAMECALL                         R4 R0 K3 ["dispatch"]
+       22 CALL                             R4 -1 0
+       23 GETTABLEKS                       R4 R2 K2 ["PendingPlayTesters"]
+       25 GETTABLEKS                       R4 R4 K4 ["NewPlayTesters"]
+       27 JUMPIF                           R4 ; [+7]
+       28 GETTABLEKS                       R4 R2 K2 ["PendingPlayTesters"]
+       30 GETTABLEKS                       R4 R4 K5 ["CurrentPlayTesters"]
+       32 JUMPIF                           R4 ; [+2]
+       33 NEWTABLE                         R4 0 0
+       35 GETUPVAL                         R6 2
+       36 GETTABLE                         R5 R4 R6
+       37 JUMPIFNOT                        R5 ; [+6]
+       38 GETUPVAL                         R7 5
+       39 GETUPVAL                         R8 2
+       40 CALL                             R7 1 -1
+       41 NAMECALL                         R5 R0 K3 ["dispatch"]
+       43 CALL                             R5 -1 0
+       44 GETTABLEKS                       R3 R2 K6 ["Permissions"]
+       46 GETTABLEKS                       R3 R3 K7 ["NewPermissions"]
+       48 JUMPIF                           R3 ; [+4]
+       49 GETTABLEKS                       R3 R2 K6 ["Permissions"]
+       51 GETTABLEKS                       R3 R3 K8 ["CurrentPermissions"]
+       53 GETUPVAL                         R4 6
+       54 MOVE                             R5 R3
+       55 NEWTABLE                         R6 1 0
+       57 GETUPVAL                         R7 7
+       58 GETTABLEKS                       R7 R7 K9 ["UserSubjectKey"]
+       60 NEWTABLE                         R8 1 0
+       62 GETUPVAL                         R9 2
+       63 NEWTABLE                         R10 4 0
+       65 GETUPVAL                         R11 7
+       66 GETTABLEKS                       R11 R11 K10 ["SubjectNameKey"]
+       68 GETUPVAL                         R12 8
+       69 SETTABLE                         R12 R10 R11
+       70 GETUPVAL                         R11 7
+       71 GETTABLEKS                       R11 R11 K11 ["SubjectIdKey"]
+       73 GETUPVAL                         R12 2
+       74 SETTABLE                         R12 R10 R11
+       75 GETUPVAL                         R11 7
+       76 GETTABLEKS                       R11 R11 K12 ["ActionKey"]
+       78 GETUPVAL                         R12 4
+       79 SETTABLE                         R12 R10 R11
+       80 SETTABLE                         R10 R8 R9
+       81 SETTABLE                         R8 R6 R7
+       82 CALL                             R4 2 1
+       83 GETUPVAL                         R7 9
+       84 MOVE                             R8 R4
+       85 CALL                             R7 1 -1
+       86 NAMECALL                         R5 R0 K3 ["dispatch"]
+       88 CALL                             R5 -1 0
+       89 GETUPVAL                         R5 0
+       90 GETTABLEKS                       R5 R5 K13 ["fflagManageCollaboratorsOutsideAgeBucketAlert"]
+       92 JUMPIF                           R5 ; [+4]
+       93 GETUPVAL                         R5 0
+       94 GETTABLEKS                       R5 R5 K14 ["fflagManageCollaboratorsEditorBlockingBanner"]
+       96 JUMPIFNOT                        R5 ; [+13]
+       97 GETUPVAL                         R5 0
+       98 GETTABLEKS                       R5 R5 K15 ["fflagManageCollaboratorsOwnerCountryBlocked"]
+      100 JUMPIF                           R5 ; [+9]
+      101 GETIMPORT                        R5 K18 [coroutine.wrap]
+      103 NEWCLOSURE                       R6 P0
+      104 CAPTURE                          VAL R0
+      105 CAPTURE                          UPVAL U10
+      106 CAPTURE                          UPVAL U2
+      107 CALL                             R5 1 1
+      108 MOVE                             R6 R5
+      109 CALL                             R6 0 0
+      110 RETURN                           R0 0
 
 PROTO_2:
         0 NEWCLOSURE                       R3 P0
         1 CAPTURE                          UPVAL U0
-        2 CAPTURE                          VAL R0
-        3 CAPTURE                          UPVAL U1
-        4 CAPTURE                          VAL R2
-        5 CAPTURE                          UPVAL U2
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          VAL R0
+        4 CAPTURE                          UPVAL U2
+        5 CAPTURE                          VAL R2
         6 CAPTURE                          UPVAL U3
         7 CAPTURE                          UPVAL U4
-        8 CAPTURE                          VAL R1
-        9 CAPTURE                          UPVAL U5
+        8 CAPTURE                          UPVAL U5
+        9 CAPTURE                          VAL R1
        10 CAPTURE                          UPVAL U6
        11 CAPTURE                          UPVAL U7
        12 RETURN                           R3 1
@@ -155,12 +158,12 @@ MAIN:
        78 GETTABLEKS                       R10 R10 K20 ["GetAudienceRole"]
        80 CALL                             R9 1 1
        81 DUPCLOSURE                       R10 K21 [PROTO_2]
-       82 CAPTURE                          VAL R9
-       83 CAPTURE                          VAL R8
-       84 CAPTURE                          VAL R7
-       85 CAPTURE                          VAL R3
-       86 CAPTURE                          VAL R5
-       87 CAPTURE                          VAL R4
-       88 CAPTURE                          VAL R2
+       82 CAPTURE                          VAL R2
+       83 CAPTURE                          VAL R9
+       84 CAPTURE                          VAL R8
+       85 CAPTURE                          VAL R7
+       86 CAPTURE                          VAL R3
+       87 CAPTURE                          VAL R5
+       88 CAPTURE                          VAL R4
        89 CAPTURE                          VAL R6
        90 RETURN                           R10 1

@@ -5,11 +5,13 @@ PROTO_0:
         4 MOVE                             R5 R1
         5 MOVE                             R6 R2
         6 CALL                             R3 3 1
-        7 GETIMPORT                        R4 K3 [UDim2.fromOffset]
-        9 GETTABLEKS                       R5 R3 K4 ["X"]
-       11 GETTABLEKS                       R6 R3 K5 ["Y"]
-       13 CALL                             R4 2 -1
-       14 RETURN                           R4 -1
+        7 GETIMPORT                        R4 K3 [UDim2.new]
+        9 LOADN                            R5 0
+       10 GETTABLEKS                       R6 R3 K4 ["X"]
+       12 LOADN                            R7 0
+       13 GETTABLEKS                       R8 R3 K5 ["Y"]
+       15 CALL                             R4 4 -1
+       16 RETURN                           R4 -1
 
 PROTO_1:
         0 GETUPVAL                         R0 0
@@ -80,7 +82,7 @@ PROTO_4:
        37 GETUPVAL                         R6 1
        38 GETTABLEKS                       R6 R6 K2 ["props"]
        40 GETTABLEKS                       R6 R6 K14 ["Size"]
-       42 JUMPIF                           R6 ; [+22]
+       42 JUMPIF                           R6 ; [+24]
        43 GETUPVAL                         R7 1
        44 GETTABLEKS                       R7 R7 K2 ["props"]
        46 GETTABLEKS                       R7 R7 K7 ["Text"]
@@ -91,43 +93,45 @@ PROTO_4:
        54 MOVE                             R11 R1
        55 MOVE                             R12 R8
        56 CALL                             R9 3 1
-       57 GETIMPORT                        R10 K18 [UDim2.fromOffset]
-       59 GETTABLEKS                       R11 R9 K19 ["X"]
-       61 GETTABLEKS                       R12 R9 K20 ["Y"]
-       63 CALL                             R10 2 1
-       64 MOVE                             R6 R10
-       65 SETTABLEKS                       R6 R5 K14 ["Size"]
-       67 GETUPVAL                         R6 1
-       68 GETTABLEKS                       R6 R6 K21 ["Position"]
-       70 SETTABLEKS                       R6 R5 K21 ["Position"]
-       72 GETIMPORT                        R6 K24 [Enum.TextXAlignment.Left]
-       74 SETTABLEKS                       R6 R5 K22 ["TextXAlignment"]
-       76 GETUPVAL                         R6 1
-       77 GETTABLEKS                       R6 R6 K2 ["props"]
-       79 GETTABLEKS                       R6 R6 K25 ["LayoutOrder"]
-       81 SETTABLEKS                       R6 R5 K25 ["LayoutOrder"]
-       83 GETUPVAL                         R6 3
-       84 GETTABLEKS                       R6 R6 K26 ["Event"]
-       86 GETTABLEKS                       R6 R6 K27 ["MouseEnter"]
-       88 NEWCLOSURE                       R7 P1
-       89 CAPTURE                          UPVAL U1
-       90 CAPTURE                          UPVAL U4
-       91 SETTABLE                         R7 R5 R6
-       92 GETUPVAL                         R6 3
-       93 GETTABLEKS                       R6 R6 K26 ["Event"]
-       95 GETTABLEKS                       R6 R6 K28 ["MouseLeave"]
-       97 NEWCLOSURE                       R7 P2
-       98 CAPTURE                          UPVAL U1
-       99 CAPTURE                          UPVAL U4
-      100 SETTABLE                         R7 R5 R6
-      101 GETUPVAL                         R6 3
-      102 GETTABLEKS                       R6 R6 K26 ["Event"]
-      104 GETTABLEKS                       R6 R6 K29 ["Activated"]
-      106 NEWCLOSURE                       R7 P3
-      107 CAPTURE                          UPVAL U1
-      108 SETTABLE                         R7 R5 R6
-      109 CALL                             R3 2 -1
-      110 RETURN                           R3 -1
+       57 GETIMPORT                        R10 K18 [UDim2.new]
+       59 LOADN                            R11 0
+       60 GETTABLEKS                       R12 R9 K19 ["X"]
+       62 LOADN                            R13 0
+       63 GETTABLEKS                       R14 R9 K20 ["Y"]
+       65 CALL                             R10 4 1
+       66 MOVE                             R6 R10
+       67 SETTABLEKS                       R6 R5 K14 ["Size"]
+       69 GETUPVAL                         R6 1
+       70 GETTABLEKS                       R6 R6 K21 ["Position"]
+       72 SETTABLEKS                       R6 R5 K21 ["Position"]
+       74 GETIMPORT                        R6 K24 [Enum.TextXAlignment.Left]
+       76 SETTABLEKS                       R6 R5 K22 ["TextXAlignment"]
+       78 GETUPVAL                         R6 1
+       79 GETTABLEKS                       R6 R6 K2 ["props"]
+       81 GETTABLEKS                       R6 R6 K25 ["LayoutOrder"]
+       83 SETTABLEKS                       R6 R5 K25 ["LayoutOrder"]
+       85 GETUPVAL                         R6 3
+       86 GETTABLEKS                       R6 R6 K26 ["Event"]
+       88 GETTABLEKS                       R6 R6 K27 ["MouseEnter"]
+       90 NEWCLOSURE                       R7 P1
+       91 CAPTURE                          UPVAL U1
+       92 CAPTURE                          UPVAL U4
+       93 SETTABLE                         R7 R5 R6
+       94 GETUPVAL                         R6 3
+       95 GETTABLEKS                       R6 R6 K26 ["Event"]
+       97 GETTABLEKS                       R6 R6 K28 ["MouseLeave"]
+       99 NEWCLOSURE                       R7 P2
+      100 CAPTURE                          UPVAL U1
+      101 CAPTURE                          UPVAL U4
+      102 SETTABLE                         R7 R5 R6
+      103 GETUPVAL                         R6 3
+      104 GETTABLEKS                       R6 R6 K26 ["Event"]
+      106 GETTABLEKS                       R6 R6 K29 ["Activated"]
+      108 NEWCLOSURE                       R7 P3
+      109 CAPTURE                          UPVAL U1
+      110 SETTABLE                         R7 R5 R6
+      111 CALL                             R3 2 -1
+      112 RETURN                           R3 -1
 
 PROTO_5:
         0 NEWCLOSURE                       R1 P0

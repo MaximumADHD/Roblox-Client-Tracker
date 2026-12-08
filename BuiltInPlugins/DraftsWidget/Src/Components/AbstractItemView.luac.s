@@ -443,18 +443,20 @@ PROTO_15:
        85 GETTABLEKS                       R7 R7 K18 ["createElement"]
        87 LOADK                            R8 K19 ["Frame"]
        88 DUPTABLE                         R9 K23 [{["Size"], ["BackgroundTransparency"] = 1}]
-       89 GETIMPORT                        R10 K26 [UDim2.fromScale]
+       89 GETIMPORT                        R10 K26 [UDim2.new]
        91 LOADN                            R11 1
-       92 LOADN                            R12 1
-       93 CALL                             R10 2 1
-       94 SETTABLEKS                       R10 R9 K20 ["Size"]
-       96 DUPTABLE                         R10 K28 [{"Contents"}]
-       97 MOVE                             R11 R3
-       98 MOVE                             R12 R5
-       99 CALL                             R11 1 1
-      100 SETTABLEKS                       R11 R10 K27 ["Contents"]
-      102 CALL                             R7 3 -1
-      103 RETURN                           R7 -1
+       92 LOADN                            R12 0
+       93 LOADN                            R13 1
+       94 LOADN                            R14 0
+       95 CALL                             R10 4 1
+       96 SETTABLEKS                       R10 R9 K20 ["Size"]
+       98 DUPTABLE                         R10 K28 [{"Contents"}]
+       99 MOVE                             R11 R3
+      100 MOVE                             R12 R5
+      101 CALL                             R11 1 1
+      102 SETTABLEKS                       R11 R10 K27 ["Contents"]
+      104 CALL                             R7 3 -1
+      105 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -611,751 +611,759 @@ MAIN:
       860 SETTABLEKS                       R30 R31 K200 ["Color"]
       862 GETTABLEKS                       R32 R7 K201 ["SliderKnobImage"]
       864 SETTABLEKS                       R32 R31 K19 ["Image"]
-      866 GETIMPORT                        R32 K204 [UDim2.fromOffset]
-      868 LOADK                            R33 K205 [6.5]
-      869 LOADK                            R34 K205 [6.5]
-      870 CALL                             R32 2 1
-      871 SETTABLEKS                       R32 R31 K206 ["Size"]
-      873 GETTABLEKS                       R32 R4 K207 ["Disabled"]
-      875 DUPTABLE                         R33 K208 [{"Color"}]
-      876 GETTABLEKS                       R34 R7 K209 ["Button"]
-      878 SETTABLEKS                       R34 R33 K200 ["Color"]
-      880 SETTABLE                         R33 R31 R32
-      881 NEWTABLE                         R32 8 0
-      883 GETIMPORT                        R33 K197 [Vector2.new]
-      885 LOADK                            R34 K198 [0.5]
-      886 LOADK                            R35 K198 [0.5]
-      887 CALL                             R33 2 1
-      888 SETTABLEKS                       R33 R32 K199 ["AnchorPoint"]
-      890 SETTABLEKS                       R30 R32 K200 ["Color"]
-      892 GETTABLEKS                       R33 R7 K201 ["SliderKnobImage"]
-      894 SETTABLEKS                       R33 R32 K19 ["Image"]
-      896 GETIMPORT                        R33 K204 [UDim2.fromOffset]
-      898 LOADN                            R34 9
-      899 LOADN                            R35 9
-      900 CALL                             R33 2 1
-      901 SETTABLEKS                       R33 R32 K206 ["Size"]
-      903 GETTABLEKS                       R33 R4 K207 ["Disabled"]
-      905 DUPTABLE                         R34 K208 [{"Color"}]
-      906 GETTABLEKS                       R35 R7 K209 ["Button"]
-      908 SETTABLEKS                       R35 R34 K200 ["Color"]
-      910 SETTABLE                         R34 R32 R33
-      911 DUPTABLE                         R33 K221 [{"KnobSize", "Background", "BackgroundStyle", "Foreground", "ForegroundStyle", "LowerKnobBackground", "LowerKnobBackgroundStyle", "UpperKnobBackground", "UpperKnobBackgroundStyle", "BackgroundStyleHorizontal", "BackgroundStyleVertical"}]
-      912 GETIMPORT                        R34 K197 [Vector2.new]
-      914 LOADN                            R35 18
-      915 LOADN                            R36 18
-      916 CALL                             R34 2 1
-      917 SETTABLEKS                       R34 R33 K210 ["KnobSize"]
-      919 SETTABLEKS                       R12 R33 K211 ["Background"]
-      921 DUPTABLE                         R34 K222 [{"Background", "Size"}]
-      922 GETIMPORT                        R35 K30 [Color3.fromRGB]
-      924 LOADN                            R36 87
-      925 LOADN                            R37 87
-      926 LOADN                            R38 87
-      927 CALL                             R35 3 1
-      928 SETTABLEKS                       R35 R34 K211 ["Background"]
-      930 GETIMPORT                        R35 K223 [UDim2.new]
-      932 LOADN                            R36 1
-      933 LOADN                            R37 0
-      934 LOADN                            R38 0
-      935 LOADN                            R39 1
-      936 CALL                             R35 4 1
-      937 SETTABLEKS                       R35 R34 K206 ["Size"]
-      939 SETTABLEKS                       R34 R33 K212 ["BackgroundStyle"]
-      941 SETTABLEKS                       R12 R33 K213 ["Foreground"]
-      943 NEWTABLE                         R34 4 0
-      945 GETTABLEKS                       R35 R7 K167 ["DialogMainButton"]
-      947 SETTABLEKS                       R35 R34 K211 ["Background"]
-      949 GETIMPORT                        R35 K223 [UDim2.new]
-      951 LOADN                            R36 1
-      952 LOADN                            R37 0
-      953 LOADN                            R38 0
-      954 LOADN                            R39 1
-      955 CALL                             R35 4 1
-      956 SETTABLEKS                       R35 R34 K206 ["Size"]
-      958 GETTABLEKS                       R35 R4 K207 ["Disabled"]
-      960 DUPTABLE                         R36 K224 [{"Background"}]
-      961 GETTABLEKS                       R37 R7 K209 ["Button"]
-      963 SETTABLEKS                       R37 R36 K211 ["Background"]
-      965 SETTABLE                         R36 R34 R35
-      966 SETTABLEKS                       R34 R33 K214 ["ForegroundStyle"]
-      968 SETTABLEKS                       R12 R33 K215 ["LowerKnobBackground"]
-      970 SETTABLEKS                       R31 R33 K216 ["LowerKnobBackgroundStyle"]
-      972 SETTABLEKS                       R12 R33 K217 ["UpperKnobBackground"]
-      974 SETTABLEKS                       R31 R33 K218 ["UpperKnobBackgroundStyle"]
-      976 DUPTABLE                         R34 K222 [{"Background", "Size"}]
-      977 GETIMPORT                        R35 K30 [Color3.fromRGB]
-      979 LOADN                            R36 87
-      980 LOADN                            R37 87
-      981 LOADN                            R38 87
-      982 CALL                             R35 3 1
-      983 SETTABLEKS                       R35 R34 K211 ["Background"]
-      985 GETIMPORT                        R35 K223 [UDim2.new]
-      987 LOADN                            R36 1
-      988 LOADN                            R37 0
-      989 LOADN                            R38 0
-      990 LOADN                            R39 1
-      991 CALL                             R35 4 1
-      992 SETTABLEKS                       R35 R34 K206 ["Size"]
-      994 SETTABLEKS                       R34 R33 K219 ["BackgroundStyleHorizontal"]
-      996 DUPTABLE                         R34 K222 [{"Background", "Size"}]
-      997 GETIMPORT                        R35 K30 [Color3.fromRGB]
-      999 LOADN                            R36 87
-     1000 LOADN                            R37 87
-     1001 LOADN                            R38 87
-     1002 CALL                             R35 3 1
-     1003 SETTABLEKS                       R35 R34 K211 ["Background"]
-     1005 GETIMPORT                        R35 K223 [UDim2.new]
-     1007 LOADN                            R36 1
-     1008 LOADN                            R37 0
-     1009 LOADN                            R38 0
-     1010 LOADN                            R39 1
-     1011 CALL                             R35 4 1
-     1012 SETTABLEKS                       R35 R34 K206 ["Size"]
-     1014 SETTABLEKS                       R34 R33 K220 ["BackgroundStyleVertical"]
-     1016 DUPTABLE                         R34 K221 [{"KnobSize", "Background", "BackgroundStyle", "Foreground", "ForegroundStyle", "LowerKnobBackground", "LowerKnobBackgroundStyle", "UpperKnobBackground", "UpperKnobBackgroundStyle", "BackgroundStyleHorizontal", "BackgroundStyleVertical"}]
-     1017 GETIMPORT                        R35 K197 [Vector2.new]
-     1019 LOADN                            R36 18
-     1020 LOADN                            R37 18
-     1021 CALL                             R35 2 1
-     1022 SETTABLEKS                       R35 R34 K210 ["KnobSize"]
-     1024 SETTABLEKS                       R12 R34 K211 ["Background"]
-     1026 DUPTABLE                         R35 K222 [{"Background", "Size"}]
-     1027 GETIMPORT                        R36 K30 [Color3.fromRGB]
-     1029 LOADN                            R37 87
-     1030 LOADN                            R38 87
-     1031 LOADN                            R39 87
-     1032 CALL                             R36 3 1
-     1033 SETTABLEKS                       R36 R35 K211 ["Background"]
-     1035 GETIMPORT                        R36 K223 [UDim2.new]
-     1037 LOADN                            R37 1
-     1038 LOADN                            R38 0
-     1039 LOADN                            R39 0
-     1040 LOADN                            R40 1
-     1041 CALL                             R36 4 1
-     1042 SETTABLEKS                       R36 R35 K206 ["Size"]
-     1044 SETTABLEKS                       R35 R34 K212 ["BackgroundStyle"]
-     1046 SETTABLEKS                       R12 R34 K213 ["Foreground"]
-     1048 NEWTABLE                         R35 4 0
-     1050 GETTABLEKS                       R36 R7 K167 ["DialogMainButton"]
-     1052 SETTABLEKS                       R36 R35 K211 ["Background"]
-     1054 GETIMPORT                        R36 K223 [UDim2.new]
-     1056 LOADN                            R37 1
-     1057 LOADN                            R38 0
-     1058 LOADN                            R39 0
-     1059 LOADN                            R40 1
-     1060 CALL                             R36 4 1
-     1061 SETTABLEKS                       R36 R35 K206 ["Size"]
-     1063 GETTABLEKS                       R36 R4 K207 ["Disabled"]
-     1065 DUPTABLE                         R37 K224 [{"Background"}]
-     1066 GETTABLEKS                       R38 R7 K209 ["Button"]
-     1068 SETTABLEKS                       R38 R37 K211 ["Background"]
-     1070 SETTABLE                         R37 R35 R36
-     1071 SETTABLEKS                       R35 R34 K214 ["ForegroundStyle"]
-     1073 SETTABLEKS                       R12 R34 K215 ["LowerKnobBackground"]
-     1075 SETTABLEKS                       R32 R34 K216 ["LowerKnobBackgroundStyle"]
-     1077 SETTABLEKS                       R12 R34 K217 ["UpperKnobBackground"]
-     1079 SETTABLEKS                       R32 R34 K218 ["UpperKnobBackgroundStyle"]
-     1081 DUPTABLE                         R35 K222 [{"Background", "Size"}]
-     1082 GETIMPORT                        R36 K30 [Color3.fromRGB]
-     1084 LOADN                            R37 87
-     1085 LOADN                            R38 87
-     1086 LOADN                            R39 87
-     1087 CALL                             R36 3 1
-     1088 SETTABLEKS                       R36 R35 K211 ["Background"]
-     1090 GETIMPORT                        R36 K223 [UDim2.new]
-     1092 LOADN                            R37 1
-     1093 LOADN                            R38 0
-     1094 LOADN                            R39 0
-     1095 LOADN                            R40 1
-     1096 CALL                             R36 4 1
-     1097 SETTABLEKS                       R36 R35 K206 ["Size"]
-     1099 SETTABLEKS                       R35 R34 K219 ["BackgroundStyleHorizontal"]
-     1101 DUPTABLE                         R35 K222 [{"Background", "Size"}]
-     1102 GETIMPORT                        R36 K30 [Color3.fromRGB]
-     1104 LOADN                            R37 87
-     1105 LOADN                            R38 87
-     1106 LOADN                            R39 87
-     1107 CALL                             R36 3 1
-     1108 SETTABLEKS                       R36 R35 K211 ["Background"]
-     1110 GETIMPORT                        R36 K223 [UDim2.new]
-     1112 LOADN                            R37 1
-     1113 LOADN                            R38 0
-     1114 LOADN                            R39 0
-     1115 LOADN                            R40 1
-     1116 CALL                             R36 4 1
-     1117 SETTABLEKS                       R36 R35 K206 ["Size"]
-     1119 SETTABLEKS                       R35 R34 K220 ["BackgroundStyleVertical"]
-     1121 DUPTABLE                         R35 K228 [{"KnobSize", "Background", "BackgroundStyle", "ForegroundStyle", "OutlineStyle", "KnobBackground", "KnobBackgroundStyle"}]
-     1122 GETIMPORT                        R36 K197 [Vector2.new]
-     1124 LOADN                            R37 18
-     1125 LOADN                            R38 18
-     1126 CALL                             R36 2 1
-     1127 SETTABLEKS                       R36 R35 K210 ["KnobSize"]
-     1129 SETTABLEKS                       R12 R35 K211 ["Background"]
-     1131 DUPTABLE                         R36 K235 [{["AnchorPoint"], ["Color"], ["Position"], ["ScaleType"], ["Size"], ["SliceCenter"], ["BackgroundTransparency"] = 1, ["ImageTransparency"] = 1}]
-     1132 GETIMPORT                        R37 K197 [Vector2.new]
-     1134 LOADN                            R38 0
-     1135 LOADK                            R39 K198 [0.5]
-     1136 CALL                             R37 2 1
-     1137 SETTABLEKS                       R37 R36 K199 ["AnchorPoint"]
-     1139 GETIMPORT                        R37 K30 [Color3.fromRGB]
-     1141 LOADN                            R38 87
-     1142 LOADN                            R39 87
-     1143 LOADN                            R40 87
-     1144 CALL                             R37 3 1
-     1145 SETTABLEKS                       R37 R36 K200 ["Color"]
-     1147 GETIMPORT                        R37 K237 [UDim2.fromScale]
-     1149 LOADN                            R38 0
-     1150 LOADK                            R39 K198 [0.5]
-     1151 CALL                             R37 2 1
-     1152 SETTABLEKS                       R37 R36 K229 ["Position"]
-     1154 GETIMPORT                        R37 K239 [Enum.ScaleType.Slice]
-     1156 SETTABLEKS                       R37 R36 K230 ["ScaleType"]
-     1158 GETIMPORT                        R37 K223 [UDim2.new]
-     1160 GETIMPORT                        R38 K241 [UDim.new]
-     1162 LOADN                            R39 1
-     1163 LOADN                            R40 0
-     1164 CALL                             R38 2 1
-     1165 GETIMPORT                        R39 K241 [UDim.new]
-     1167 LOADN                            R40 1
-     1168 LOADN                            R41 0
-     1169 CALL                             R39 2 -1
-     1170 CALL                             R37 -1 1
-     1171 SETTABLEKS                       R37 R36 K206 ["Size"]
-     1173 SETTABLEKS                       R29 R36 K231 ["SliceCenter"]
-     1175 SETTABLEKS                       R36 R35 K212 ["BackgroundStyle"]
-     1177 NEWTABLE                         R36 8 0
-     1179 GETIMPORT                        R37 K197 [Vector2.new]
-     1181 LOADN                            R38 0
-     1182 LOADK                            R39 K198 [0.5]
-     1183 CALL                             R37 2 1
-     1184 SETTABLEKS                       R37 R36 K199 ["AnchorPoint"]
-     1186 LOADK                            R37 K242 ["rbxasset://textures/DeveloperFramework/slider_bg.png"]
-     1187 SETTABLEKS                       R37 R36 K19 ["Image"]
-     1189 GETTABLEKS                       R37 R7 K167 ["DialogMainButton"]
-     1191 SETTABLEKS                       R37 R36 K200 ["Color"]
-     1193 GETIMPORT                        R37 K239 [Enum.ScaleType.Slice]
-     1195 SETTABLEKS                       R37 R36 K230 ["ScaleType"]
-     1197 GETIMPORT                        R37 K223 [UDim2.new]
-     1199 GETIMPORT                        R38 K241 [UDim.new]
-     1201 LOADN                            R39 1
-     1202 LOADN                            R40 0
-     1203 CALL                             R38 2 1
-     1204 GETIMPORT                        R39 K241 [UDim.new]
-     1206 LOADN                            R40 0
-     1207 LOADN                            R41 1
-     1208 CALL                             R39 2 -1
-     1209 CALL                             R37 -1 1
-     1210 SETTABLEKS                       R37 R36 K206 ["Size"]
-     1212 SETTABLEKS                       R29 R36 K231 ["SliceCenter"]
-     1214 GETTABLEKS                       R37 R4 K207 ["Disabled"]
-     1216 DUPTABLE                         R38 K208 [{"Color"}]
-     1217 GETTABLEKS                       R39 R7 K209 ["Button"]
-     1219 SETTABLEKS                       R39 R38 K200 ["Color"]
-     1221 SETTABLE                         R38 R36 R37
-     1222 SETTABLEKS                       R36 R35 K214 ["ForegroundStyle"]
-     1224 DUPTABLE                         R36 K208 [{"Color"}]
-     1225 GETIMPORT                        R37 K30 [Color3.fromRGB]
-     1227 LOADN                            R38 87
-     1228 LOADN                            R39 87
-     1229 LOADN                            R40 87
-     1230 CALL                             R37 3 1
-     1231 SETTABLEKS                       R37 R36 K200 ["Color"]
-     1233 SETTABLEKS                       R36 R35 K225 ["OutlineStyle"]
-     1235 SETTABLEKS                       R12 R35 K226 ["KnobBackground"]
-     1237 SETTABLEKS                       R31 R35 K227 ["KnobBackgroundStyle"]
-     1239 DUPTABLE                         R36 K228 [{"KnobSize", "Background", "BackgroundStyle", "ForegroundStyle", "OutlineStyle", "KnobBackground", "KnobBackgroundStyle"}]
-     1240 GETIMPORT                        R37 K197 [Vector2.new]
-     1242 LOADN                            R38 18
-     1243 LOADN                            R39 18
-     1244 CALL                             R37 2 1
-     1245 SETTABLEKS                       R37 R36 K210 ["KnobSize"]
-     1247 SETTABLEKS                       R12 R36 K211 ["Background"]
-     1249 DUPTABLE                         R37 K235 [{["AnchorPoint"], ["Color"], ["Position"], ["ScaleType"], ["Size"], ["SliceCenter"], ["BackgroundTransparency"] = 1, ["ImageTransparency"] = 1}]
-     1250 GETIMPORT                        R38 K197 [Vector2.new]
-     1252 LOADN                            R39 0
-     1253 LOADK                            R40 K198 [0.5]
-     1254 CALL                             R38 2 1
-     1255 SETTABLEKS                       R38 R37 K199 ["AnchorPoint"]
-     1257 GETIMPORT                        R38 K30 [Color3.fromRGB]
-     1259 LOADN                            R39 87
-     1260 LOADN                            R40 87
-     1261 LOADN                            R41 87
-     1262 CALL                             R38 3 1
-     1263 SETTABLEKS                       R38 R37 K200 ["Color"]
-     1265 GETIMPORT                        R38 K237 [UDim2.fromScale]
-     1267 LOADN                            R39 0
-     1268 LOADK                            R40 K198 [0.5]
-     1269 CALL                             R38 2 1
-     1270 SETTABLEKS                       R38 R37 K229 ["Position"]
-     1272 GETIMPORT                        R38 K239 [Enum.ScaleType.Slice]
-     1274 SETTABLEKS                       R38 R37 K230 ["ScaleType"]
-     1276 GETIMPORT                        R38 K223 [UDim2.new]
-     1278 GETIMPORT                        R39 K241 [UDim.new]
-     1280 LOADN                            R40 1
-     1281 LOADN                            R41 0
-     1282 CALL                             R39 2 1
-     1283 GETIMPORT                        R40 K241 [UDim.new]
-     1285 LOADN                            R41 1
-     1286 LOADN                            R42 0
-     1287 CALL                             R40 2 -1
-     1288 CALL                             R38 -1 1
-     1289 SETTABLEKS                       R38 R37 K206 ["Size"]
-     1291 SETTABLEKS                       R29 R37 K231 ["SliceCenter"]
-     1293 SETTABLEKS                       R37 R36 K212 ["BackgroundStyle"]
-     1295 NEWTABLE                         R37 8 0
-     1297 GETIMPORT                        R38 K197 [Vector2.new]
-     1299 LOADN                            R39 0
-     1300 LOADK                            R40 K198 [0.5]
-     1301 CALL                             R38 2 1
-     1302 SETTABLEKS                       R38 R37 K199 ["AnchorPoint"]
-     1304 LOADK                            R38 K242 ["rbxasset://textures/DeveloperFramework/slider_bg.png"]
-     1305 SETTABLEKS                       R38 R37 K19 ["Image"]
-     1307 GETTABLEKS                       R38 R7 K167 ["DialogMainButton"]
-     1309 SETTABLEKS                       R38 R37 K200 ["Color"]
-     1311 GETIMPORT                        R38 K239 [Enum.ScaleType.Slice]
-     1313 SETTABLEKS                       R38 R37 K230 ["ScaleType"]
-     1315 GETIMPORT                        R38 K223 [UDim2.new]
-     1317 GETIMPORT                        R39 K241 [UDim.new]
-     1319 LOADN                            R40 1
-     1320 LOADN                            R41 0
-     1321 CALL                             R39 2 1
-     1322 GETIMPORT                        R40 K241 [UDim.new]
-     1324 LOADN                            R41 0
-     1325 LOADN                            R42 1
-     1326 CALL                             R40 2 -1
-     1327 CALL                             R38 -1 1
-     1328 SETTABLEKS                       R38 R37 K206 ["Size"]
-     1330 SETTABLEKS                       R29 R37 K231 ["SliceCenter"]
-     1332 GETTABLEKS                       R38 R4 K207 ["Disabled"]
-     1334 DUPTABLE                         R39 K208 [{"Color"}]
-     1335 GETTABLEKS                       R40 R7 K209 ["Button"]
-     1337 SETTABLEKS                       R40 R39 K200 ["Color"]
-     1339 SETTABLE                         R39 R37 R38
-     1340 SETTABLEKS                       R37 R36 K214 ["ForegroundStyle"]
-     1342 DUPTABLE                         R37 K208 [{"Color"}]
-     1343 GETIMPORT                        R38 K30 [Color3.fromRGB]
-     1345 LOADN                            R39 87
-     1346 LOADN                            R40 87
-     1347 LOADN                            R41 87
-     1348 CALL                             R38 3 1
-     1349 SETTABLEKS                       R38 R37 K200 ["Color"]
-     1351 SETTABLEKS                       R37 R36 K225 ["OutlineStyle"]
-     1353 SETTABLEKS                       R12 R36 K226 ["KnobBackground"]
-     1355 SETTABLEKS                       R32 R36 K227 ["KnobBackgroundStyle"]
-     1357 DUPTABLE                         R37 K247 [{["slice"], ["backgroundImage"] = "rbxasset://textures/StudioToolbox/RoundedBackground.png", ["borderImage"] = "rbxasset://textures/StudioToolbox/RoundedBorder.png"}]
-     1358 GETIMPORT                        R38 K195 [Rect.new]
-     1360 LOADN                            R39 3
-     1361 LOADN                            R40 3
-     1362 LOADN                            R41 13
-     1363 LOADN                            R42 13
-     1364 CALL                             R38 4 1
-     1365 SETTABLEKS                       R38 R37 K243 ["slice"]
-     1367 DUPTABLE                         R38 K255 [{"MediaControl", "EventFilter", "ActiveControl", "IKDefault", "IKActive", "FaceControlsEditorActive", "FaceControlsEditorDefault"}]
-     1368 NEWTABLE                         R39 4 0
-     1370 SETTABLEKS                       R10 R39 K211 ["Background"]
-     1372 DUPTABLE                         R40 K258 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
-     1373 GETTABLEKS                       R41 R7 K156 ["MainBackground"]
-     1375 SETTABLEKS                       R41 R40 K200 ["Color"]
-     1377 GETTABLEKS                       R41 R7 K117 ["Border"]
-     1379 SETTABLEKS                       R41 R40 K256 ["BorderColor"]
-     1381 SETTABLEKS                       R40 R39 K212 ["BackgroundStyle"]
-     1383 GETTABLEKS                       R40 R4 K259 ["Hover"]
-     1385 DUPTABLE                         R41 K260 [{"BackgroundStyle"}]
-     1386 DUPTABLE                         R42 K258 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
-     1387 GETTABLEKS                       R43 R7 K261 ["ButtonHover"]
-     1389 SETTABLEKS                       R43 R42 K200 ["Color"]
-     1391 GETTABLEKS                       R43 R7 K117 ["Border"]
-     1393 SETTABLEKS                       R43 R42 K256 ["BorderColor"]
-     1395 SETTABLEKS                       R42 R41 K212 ["BackgroundStyle"]
-     1397 SETTABLE                         R41 R39 R40
-     1398 SETTABLEKS                       R39 R38 K248 ["MediaControl"]
-     1400 NEWTABLE                         R39 4 0
-     1402 SETTABLEKS                       R10 R39 K211 ["Background"]
-     1404 DUPTABLE                         R40 K208 [{"Color"}]
-     1405 GETTABLEKS                       R41 R7 K32 ["TrackTitleBackgroundColor"]
-     1407 SETTABLEKS                       R41 R40 K200 ["Color"]
-     1409 SETTABLEKS                       R40 R39 K212 ["BackgroundStyle"]
-     1411 GETTABLEKS                       R40 R4 K259 ["Hover"]
-     1413 DUPTABLE                         R41 K260 [{"BackgroundStyle"}]
-     1414 DUPTABLE                         R42 K208 [{"Color"}]
-     1415 GETTABLEKS                       R43 R7 K261 ["ButtonHover"]
-     1417 SETTABLEKS                       R43 R42 K200 ["Color"]
-     1419 SETTABLEKS                       R42 R41 K212 ["BackgroundStyle"]
-     1421 SETTABLE                         R41 R39 R40
-     1422 SETTABLEKS                       R39 R38 K249 ["EventFilter"]
-     1424 NEWTABLE                         R39 4 0
-     1426 SETTABLEKS                       R10 R39 K211 ["Background"]
-     1428 DUPTABLE                         R40 K258 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
-     1429 GETTABLEKS                       R41 R7 K167 ["DialogMainButton"]
-     1431 SETTABLEKS                       R41 R40 K200 ["Color"]
-     1433 GETTABLEKS                       R41 R7 K167 ["DialogMainButton"]
-     1435 SETTABLEKS                       R41 R40 K256 ["BorderColor"]
-     1437 SETTABLEKS                       R40 R39 K212 ["BackgroundStyle"]
-     1439 GETTABLEKS                       R40 R4 K259 ["Hover"]
-     1441 DUPTABLE                         R41 K260 [{"BackgroundStyle"}]
-     1442 DUPTABLE                         R42 K258 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
-     1443 GETTABLEKS                       R43 R7 K262 ["DialogMainButtonHover"]
-     1445 SETTABLEKS                       R43 R42 K200 ["Color"]
-     1447 GETTABLEKS                       R43 R7 K262 ["DialogMainButtonHover"]
-     1449 SETTABLEKS                       R43 R42 K256 ["BorderColor"]
-     1451 SETTABLEKS                       R42 R41 K212 ["BackgroundStyle"]
-     1453 SETTABLE                         R41 R39 R40
-     1454 SETTABLEKS                       R39 R38 K250 ["ActiveControl"]
-     1456 DUPTABLE                         R39 K224 [{"Background"}]
-     1457 SETTABLEKS                       R11 R39 K211 ["Background"]
-     1459 SETTABLEKS                       R39 R38 K251 ["IKDefault"]
-     1461 DUPTABLE                         R39 K224 [{"Background"}]
-     1462 SETTABLEKS                       R11 R39 K211 ["Background"]
-     1464 SETTABLEKS                       R39 R38 K252 ["IKActive"]
-     1466 DUPTABLE                         R39 K224 [{"Background"}]
-     1467 SETTABLEKS                       R11 R39 K211 ["Background"]
-     1469 SETTABLEKS                       R39 R38 K253 ["FaceControlsEditorActive"]
-     1471 DUPTABLE                         R39 K224 [{"Background"}]
-     1472 SETTABLEKS                       R11 R39 K211 ["Background"]
-     1474 SETTABLEKS                       R39 R38 K254 ["FaceControlsEditorDefault"]
-     1476 MOVE                             R39 R15
-     1477 LOADK                            R40 K209 ["Button"]
-     1478 CALL                             R39 1 1
-     1479 MOVE                             R40 R18
-     1480 MOVE                             R41 R39
-     1481 NEWTABLE                         R42 2 0
-     1483 MOVE                             R43 R18
-     1484 GETTABLEKS                       R44 R39 K263 ["&Round"]
-     1486 DUPTABLE                         R45 K224 [{"Background"}]
-     1487 SETTABLEKS                       R11 R45 K211 ["Background"]
-     1489 CALL                             R43 2 1
-     1490 SETTABLEKS                       R43 R42 K264 ["&ACEHeaderButtonDefault"]
-     1492 MOVE                             R43 R18
-     1493 GETTABLEKS                       R44 R39 K265 ["&RoundPrimary"]
-     1495 NEWTABLE                         R45 0 0
+      866 GETIMPORT                        R32 K203 [UDim2.new]
+      868 LOADN                            R33 0
+      869 LOADK                            R34 K204 [6.5]
+      870 LOADN                            R35 0
+      871 LOADK                            R36 K204 [6.5]
+      872 CALL                             R32 4 1
+      873 SETTABLEKS                       R32 R31 K205 ["Size"]
+      875 GETTABLEKS                       R32 R4 K206 ["Disabled"]
+      877 DUPTABLE                         R33 K207 [{"Color"}]
+      878 GETTABLEKS                       R34 R7 K208 ["Button"]
+      880 SETTABLEKS                       R34 R33 K200 ["Color"]
+      882 SETTABLE                         R33 R31 R32
+      883 NEWTABLE                         R32 8 0
+      885 GETIMPORT                        R33 K197 [Vector2.new]
+      887 LOADK                            R34 K198 [0.5]
+      888 LOADK                            R35 K198 [0.5]
+      889 CALL                             R33 2 1
+      890 SETTABLEKS                       R33 R32 K199 ["AnchorPoint"]
+      892 SETTABLEKS                       R30 R32 K200 ["Color"]
+      894 GETTABLEKS                       R33 R7 K201 ["SliderKnobImage"]
+      896 SETTABLEKS                       R33 R32 K19 ["Image"]
+      898 GETIMPORT                        R33 K203 [UDim2.new]
+      900 LOADN                            R34 0
+      901 LOADN                            R35 9
+      902 LOADN                            R36 0
+      903 LOADN                            R37 9
+      904 CALL                             R33 4 1
+      905 SETTABLEKS                       R33 R32 K205 ["Size"]
+      907 GETTABLEKS                       R33 R4 K206 ["Disabled"]
+      909 DUPTABLE                         R34 K207 [{"Color"}]
+      910 GETTABLEKS                       R35 R7 K208 ["Button"]
+      912 SETTABLEKS                       R35 R34 K200 ["Color"]
+      914 SETTABLE                         R34 R32 R33
+      915 DUPTABLE                         R33 K220 [{"KnobSize", "Background", "BackgroundStyle", "Foreground", "ForegroundStyle", "LowerKnobBackground", "LowerKnobBackgroundStyle", "UpperKnobBackground", "UpperKnobBackgroundStyle", "BackgroundStyleHorizontal", "BackgroundStyleVertical"}]
+      916 GETIMPORT                        R34 K197 [Vector2.new]
+      918 LOADN                            R35 18
+      919 LOADN                            R36 18
+      920 CALL                             R34 2 1
+      921 SETTABLEKS                       R34 R33 K209 ["KnobSize"]
+      923 SETTABLEKS                       R12 R33 K210 ["Background"]
+      925 DUPTABLE                         R34 K221 [{"Background", "Size"}]
+      926 GETIMPORT                        R35 K30 [Color3.fromRGB]
+      928 LOADN                            R36 87
+      929 LOADN                            R37 87
+      930 LOADN                            R38 87
+      931 CALL                             R35 3 1
+      932 SETTABLEKS                       R35 R34 K210 ["Background"]
+      934 GETIMPORT                        R35 K203 [UDim2.new]
+      936 LOADN                            R36 1
+      937 LOADN                            R37 0
+      938 LOADN                            R38 0
+      939 LOADN                            R39 1
+      940 CALL                             R35 4 1
+      941 SETTABLEKS                       R35 R34 K205 ["Size"]
+      943 SETTABLEKS                       R34 R33 K211 ["BackgroundStyle"]
+      945 SETTABLEKS                       R12 R33 K212 ["Foreground"]
+      947 NEWTABLE                         R34 4 0
+      949 GETTABLEKS                       R35 R7 K167 ["DialogMainButton"]
+      951 SETTABLEKS                       R35 R34 K210 ["Background"]
+      953 GETIMPORT                        R35 K203 [UDim2.new]
+      955 LOADN                            R36 1
+      956 LOADN                            R37 0
+      957 LOADN                            R38 0
+      958 LOADN                            R39 1
+      959 CALL                             R35 4 1
+      960 SETTABLEKS                       R35 R34 K205 ["Size"]
+      962 GETTABLEKS                       R35 R4 K206 ["Disabled"]
+      964 DUPTABLE                         R36 K222 [{"Background"}]
+      965 GETTABLEKS                       R37 R7 K208 ["Button"]
+      967 SETTABLEKS                       R37 R36 K210 ["Background"]
+      969 SETTABLE                         R36 R34 R35
+      970 SETTABLEKS                       R34 R33 K213 ["ForegroundStyle"]
+      972 SETTABLEKS                       R12 R33 K214 ["LowerKnobBackground"]
+      974 SETTABLEKS                       R31 R33 K215 ["LowerKnobBackgroundStyle"]
+      976 SETTABLEKS                       R12 R33 K216 ["UpperKnobBackground"]
+      978 SETTABLEKS                       R31 R33 K217 ["UpperKnobBackgroundStyle"]
+      980 DUPTABLE                         R34 K221 [{"Background", "Size"}]
+      981 GETIMPORT                        R35 K30 [Color3.fromRGB]
+      983 LOADN                            R36 87
+      984 LOADN                            R37 87
+      985 LOADN                            R38 87
+      986 CALL                             R35 3 1
+      987 SETTABLEKS                       R35 R34 K210 ["Background"]
+      989 GETIMPORT                        R35 K203 [UDim2.new]
+      991 LOADN                            R36 1
+      992 LOADN                            R37 0
+      993 LOADN                            R38 0
+      994 LOADN                            R39 1
+      995 CALL                             R35 4 1
+      996 SETTABLEKS                       R35 R34 K205 ["Size"]
+      998 SETTABLEKS                       R34 R33 K218 ["BackgroundStyleHorizontal"]
+     1000 DUPTABLE                         R34 K221 [{"Background", "Size"}]
+     1001 GETIMPORT                        R35 K30 [Color3.fromRGB]
+     1003 LOADN                            R36 87
+     1004 LOADN                            R37 87
+     1005 LOADN                            R38 87
+     1006 CALL                             R35 3 1
+     1007 SETTABLEKS                       R35 R34 K210 ["Background"]
+     1009 GETIMPORT                        R35 K203 [UDim2.new]
+     1011 LOADN                            R36 1
+     1012 LOADN                            R37 0
+     1013 LOADN                            R38 0
+     1014 LOADN                            R39 1
+     1015 CALL                             R35 4 1
+     1016 SETTABLEKS                       R35 R34 K205 ["Size"]
+     1018 SETTABLEKS                       R34 R33 K219 ["BackgroundStyleVertical"]
+     1020 DUPTABLE                         R34 K220 [{"KnobSize", "Background", "BackgroundStyle", "Foreground", "ForegroundStyle", "LowerKnobBackground", "LowerKnobBackgroundStyle", "UpperKnobBackground", "UpperKnobBackgroundStyle", "BackgroundStyleHorizontal", "BackgroundStyleVertical"}]
+     1021 GETIMPORT                        R35 K197 [Vector2.new]
+     1023 LOADN                            R36 18
+     1024 LOADN                            R37 18
+     1025 CALL                             R35 2 1
+     1026 SETTABLEKS                       R35 R34 K209 ["KnobSize"]
+     1028 SETTABLEKS                       R12 R34 K210 ["Background"]
+     1030 DUPTABLE                         R35 K221 [{"Background", "Size"}]
+     1031 GETIMPORT                        R36 K30 [Color3.fromRGB]
+     1033 LOADN                            R37 87
+     1034 LOADN                            R38 87
+     1035 LOADN                            R39 87
+     1036 CALL                             R36 3 1
+     1037 SETTABLEKS                       R36 R35 K210 ["Background"]
+     1039 GETIMPORT                        R36 K203 [UDim2.new]
+     1041 LOADN                            R37 1
+     1042 LOADN                            R38 0
+     1043 LOADN                            R39 0
+     1044 LOADN                            R40 1
+     1045 CALL                             R36 4 1
+     1046 SETTABLEKS                       R36 R35 K205 ["Size"]
+     1048 SETTABLEKS                       R35 R34 K211 ["BackgroundStyle"]
+     1050 SETTABLEKS                       R12 R34 K212 ["Foreground"]
+     1052 NEWTABLE                         R35 4 0
+     1054 GETTABLEKS                       R36 R7 K167 ["DialogMainButton"]
+     1056 SETTABLEKS                       R36 R35 K210 ["Background"]
+     1058 GETIMPORT                        R36 K203 [UDim2.new]
+     1060 LOADN                            R37 1
+     1061 LOADN                            R38 0
+     1062 LOADN                            R39 0
+     1063 LOADN                            R40 1
+     1064 CALL                             R36 4 1
+     1065 SETTABLEKS                       R36 R35 K205 ["Size"]
+     1067 GETTABLEKS                       R36 R4 K206 ["Disabled"]
+     1069 DUPTABLE                         R37 K222 [{"Background"}]
+     1070 GETTABLEKS                       R38 R7 K208 ["Button"]
+     1072 SETTABLEKS                       R38 R37 K210 ["Background"]
+     1074 SETTABLE                         R37 R35 R36
+     1075 SETTABLEKS                       R35 R34 K213 ["ForegroundStyle"]
+     1077 SETTABLEKS                       R12 R34 K214 ["LowerKnobBackground"]
+     1079 SETTABLEKS                       R32 R34 K215 ["LowerKnobBackgroundStyle"]
+     1081 SETTABLEKS                       R12 R34 K216 ["UpperKnobBackground"]
+     1083 SETTABLEKS                       R32 R34 K217 ["UpperKnobBackgroundStyle"]
+     1085 DUPTABLE                         R35 K221 [{"Background", "Size"}]
+     1086 GETIMPORT                        R36 K30 [Color3.fromRGB]
+     1088 LOADN                            R37 87
+     1089 LOADN                            R38 87
+     1090 LOADN                            R39 87
+     1091 CALL                             R36 3 1
+     1092 SETTABLEKS                       R36 R35 K210 ["Background"]
+     1094 GETIMPORT                        R36 K203 [UDim2.new]
+     1096 LOADN                            R37 1
+     1097 LOADN                            R38 0
+     1098 LOADN                            R39 0
+     1099 LOADN                            R40 1
+     1100 CALL                             R36 4 1
+     1101 SETTABLEKS                       R36 R35 K205 ["Size"]
+     1103 SETTABLEKS                       R35 R34 K218 ["BackgroundStyleHorizontal"]
+     1105 DUPTABLE                         R35 K221 [{"Background", "Size"}]
+     1106 GETIMPORT                        R36 K30 [Color3.fromRGB]
+     1108 LOADN                            R37 87
+     1109 LOADN                            R38 87
+     1110 LOADN                            R39 87
+     1111 CALL                             R36 3 1
+     1112 SETTABLEKS                       R36 R35 K210 ["Background"]
+     1114 GETIMPORT                        R36 K203 [UDim2.new]
+     1116 LOADN                            R37 1
+     1117 LOADN                            R38 0
+     1118 LOADN                            R39 0
+     1119 LOADN                            R40 1
+     1120 CALL                             R36 4 1
+     1121 SETTABLEKS                       R36 R35 K205 ["Size"]
+     1123 SETTABLEKS                       R35 R34 K219 ["BackgroundStyleVertical"]
+     1125 DUPTABLE                         R35 K226 [{"KnobSize", "Background", "BackgroundStyle", "ForegroundStyle", "OutlineStyle", "KnobBackground", "KnobBackgroundStyle"}]
+     1126 GETIMPORT                        R36 K197 [Vector2.new]
+     1128 LOADN                            R37 18
+     1129 LOADN                            R38 18
+     1130 CALL                             R36 2 1
+     1131 SETTABLEKS                       R36 R35 K209 ["KnobSize"]
+     1133 SETTABLEKS                       R12 R35 K210 ["Background"]
+     1135 DUPTABLE                         R36 K233 [{["AnchorPoint"], ["Color"], ["Position"], ["ScaleType"], ["Size"], ["SliceCenter"], ["BackgroundTransparency"] = 1, ["ImageTransparency"] = 1}]
+     1136 GETIMPORT                        R37 K197 [Vector2.new]
+     1138 LOADN                            R38 0
+     1139 LOADK                            R39 K198 [0.5]
+     1140 CALL                             R37 2 1
+     1141 SETTABLEKS                       R37 R36 K199 ["AnchorPoint"]
+     1143 GETIMPORT                        R37 K30 [Color3.fromRGB]
+     1145 LOADN                            R38 87
+     1146 LOADN                            R39 87
+     1147 LOADN                            R40 87
+     1148 CALL                             R37 3 1
+     1149 SETTABLEKS                       R37 R36 K200 ["Color"]
+     1151 GETIMPORT                        R37 K203 [UDim2.new]
+     1153 LOADN                            R38 0
+     1154 LOADN                            R39 0
+     1155 LOADK                            R40 K198 [0.5]
+     1156 LOADN                            R41 0
+     1157 CALL                             R37 4 1
+     1158 SETTABLEKS                       R37 R36 K227 ["Position"]
+     1160 GETIMPORT                        R37 K235 [Enum.ScaleType.Slice]
+     1162 SETTABLEKS                       R37 R36 K228 ["ScaleType"]
+     1164 GETIMPORT                        R37 K203 [UDim2.new]
+     1166 GETIMPORT                        R38 K237 [UDim.new]
+     1168 LOADN                            R39 1
+     1169 LOADN                            R40 0
+     1170 CALL                             R38 2 1
+     1171 GETIMPORT                        R39 K237 [UDim.new]
+     1173 LOADN                            R40 1
+     1174 LOADN                            R41 0
+     1175 CALL                             R39 2 -1
+     1176 CALL                             R37 -1 1
+     1177 SETTABLEKS                       R37 R36 K205 ["Size"]
+     1179 SETTABLEKS                       R29 R36 K229 ["SliceCenter"]
+     1181 SETTABLEKS                       R36 R35 K211 ["BackgroundStyle"]
+     1183 NEWTABLE                         R36 8 0
+     1185 GETIMPORT                        R37 K197 [Vector2.new]
+     1187 LOADN                            R38 0
+     1188 LOADK                            R39 K198 [0.5]
+     1189 CALL                             R37 2 1
+     1190 SETTABLEKS                       R37 R36 K199 ["AnchorPoint"]
+     1192 LOADK                            R37 K238 ["rbxasset://textures/DeveloperFramework/slider_bg.png"]
+     1193 SETTABLEKS                       R37 R36 K19 ["Image"]
+     1195 GETTABLEKS                       R37 R7 K167 ["DialogMainButton"]
+     1197 SETTABLEKS                       R37 R36 K200 ["Color"]
+     1199 GETIMPORT                        R37 K235 [Enum.ScaleType.Slice]
+     1201 SETTABLEKS                       R37 R36 K228 ["ScaleType"]
+     1203 GETIMPORT                        R37 K203 [UDim2.new]
+     1205 GETIMPORT                        R38 K237 [UDim.new]
+     1207 LOADN                            R39 1
+     1208 LOADN                            R40 0
+     1209 CALL                             R38 2 1
+     1210 GETIMPORT                        R39 K237 [UDim.new]
+     1212 LOADN                            R40 0
+     1213 LOADN                            R41 1
+     1214 CALL                             R39 2 -1
+     1215 CALL                             R37 -1 1
+     1216 SETTABLEKS                       R37 R36 K205 ["Size"]
+     1218 SETTABLEKS                       R29 R36 K229 ["SliceCenter"]
+     1220 GETTABLEKS                       R37 R4 K206 ["Disabled"]
+     1222 DUPTABLE                         R38 K207 [{"Color"}]
+     1223 GETTABLEKS                       R39 R7 K208 ["Button"]
+     1225 SETTABLEKS                       R39 R38 K200 ["Color"]
+     1227 SETTABLE                         R38 R36 R37
+     1228 SETTABLEKS                       R36 R35 K213 ["ForegroundStyle"]
+     1230 DUPTABLE                         R36 K207 [{"Color"}]
+     1231 GETIMPORT                        R37 K30 [Color3.fromRGB]
+     1233 LOADN                            R38 87
+     1234 LOADN                            R39 87
+     1235 LOADN                            R40 87
+     1236 CALL                             R37 3 1
+     1237 SETTABLEKS                       R37 R36 K200 ["Color"]
+     1239 SETTABLEKS                       R36 R35 K223 ["OutlineStyle"]
+     1241 SETTABLEKS                       R12 R35 K224 ["KnobBackground"]
+     1243 SETTABLEKS                       R31 R35 K225 ["KnobBackgroundStyle"]
+     1245 DUPTABLE                         R36 K226 [{"KnobSize", "Background", "BackgroundStyle", "ForegroundStyle", "OutlineStyle", "KnobBackground", "KnobBackgroundStyle"}]
+     1246 GETIMPORT                        R37 K197 [Vector2.new]
+     1248 LOADN                            R38 18
+     1249 LOADN                            R39 18
+     1250 CALL                             R37 2 1
+     1251 SETTABLEKS                       R37 R36 K209 ["KnobSize"]
+     1253 SETTABLEKS                       R12 R36 K210 ["Background"]
+     1255 DUPTABLE                         R37 K233 [{["AnchorPoint"], ["Color"], ["Position"], ["ScaleType"], ["Size"], ["SliceCenter"], ["BackgroundTransparency"] = 1, ["ImageTransparency"] = 1}]
+     1256 GETIMPORT                        R38 K197 [Vector2.new]
+     1258 LOADN                            R39 0
+     1259 LOADK                            R40 K198 [0.5]
+     1260 CALL                             R38 2 1
+     1261 SETTABLEKS                       R38 R37 K199 ["AnchorPoint"]
+     1263 GETIMPORT                        R38 K30 [Color3.fromRGB]
+     1265 LOADN                            R39 87
+     1266 LOADN                            R40 87
+     1267 LOADN                            R41 87
+     1268 CALL                             R38 3 1
+     1269 SETTABLEKS                       R38 R37 K200 ["Color"]
+     1271 GETIMPORT                        R38 K203 [UDim2.new]
+     1273 LOADN                            R39 0
+     1274 LOADN                            R40 0
+     1275 LOADK                            R41 K198 [0.5]
+     1276 LOADN                            R42 0
+     1277 CALL                             R38 4 1
+     1278 SETTABLEKS                       R38 R37 K227 ["Position"]
+     1280 GETIMPORT                        R38 K235 [Enum.ScaleType.Slice]
+     1282 SETTABLEKS                       R38 R37 K228 ["ScaleType"]
+     1284 GETIMPORT                        R38 K203 [UDim2.new]
+     1286 GETIMPORT                        R39 K237 [UDim.new]
+     1288 LOADN                            R40 1
+     1289 LOADN                            R41 0
+     1290 CALL                             R39 2 1
+     1291 GETIMPORT                        R40 K237 [UDim.new]
+     1293 LOADN                            R41 1
+     1294 LOADN                            R42 0
+     1295 CALL                             R40 2 -1
+     1296 CALL                             R38 -1 1
+     1297 SETTABLEKS                       R38 R37 K205 ["Size"]
+     1299 SETTABLEKS                       R29 R37 K229 ["SliceCenter"]
+     1301 SETTABLEKS                       R37 R36 K211 ["BackgroundStyle"]
+     1303 NEWTABLE                         R37 8 0
+     1305 GETIMPORT                        R38 K197 [Vector2.new]
+     1307 LOADN                            R39 0
+     1308 LOADK                            R40 K198 [0.5]
+     1309 CALL                             R38 2 1
+     1310 SETTABLEKS                       R38 R37 K199 ["AnchorPoint"]
+     1312 LOADK                            R38 K238 ["rbxasset://textures/DeveloperFramework/slider_bg.png"]
+     1313 SETTABLEKS                       R38 R37 K19 ["Image"]
+     1315 GETTABLEKS                       R38 R7 K167 ["DialogMainButton"]
+     1317 SETTABLEKS                       R38 R37 K200 ["Color"]
+     1319 GETIMPORT                        R38 K235 [Enum.ScaleType.Slice]
+     1321 SETTABLEKS                       R38 R37 K228 ["ScaleType"]
+     1323 GETIMPORT                        R38 K203 [UDim2.new]
+     1325 GETIMPORT                        R39 K237 [UDim.new]
+     1327 LOADN                            R40 1
+     1328 LOADN                            R41 0
+     1329 CALL                             R39 2 1
+     1330 GETIMPORT                        R40 K237 [UDim.new]
+     1332 LOADN                            R41 0
+     1333 LOADN                            R42 1
+     1334 CALL                             R40 2 -1
+     1335 CALL                             R38 -1 1
+     1336 SETTABLEKS                       R38 R37 K205 ["Size"]
+     1338 SETTABLEKS                       R29 R37 K229 ["SliceCenter"]
+     1340 GETTABLEKS                       R38 R4 K206 ["Disabled"]
+     1342 DUPTABLE                         R39 K207 [{"Color"}]
+     1343 GETTABLEKS                       R40 R7 K208 ["Button"]
+     1345 SETTABLEKS                       R40 R39 K200 ["Color"]
+     1347 SETTABLE                         R39 R37 R38
+     1348 SETTABLEKS                       R37 R36 K213 ["ForegroundStyle"]
+     1350 DUPTABLE                         R37 K207 [{"Color"}]
+     1351 GETIMPORT                        R38 K30 [Color3.fromRGB]
+     1353 LOADN                            R39 87
+     1354 LOADN                            R40 87
+     1355 LOADN                            R41 87
+     1356 CALL                             R38 3 1
+     1357 SETTABLEKS                       R38 R37 K200 ["Color"]
+     1359 SETTABLEKS                       R37 R36 K223 ["OutlineStyle"]
+     1361 SETTABLEKS                       R12 R36 K224 ["KnobBackground"]
+     1363 SETTABLEKS                       R32 R36 K225 ["KnobBackgroundStyle"]
+     1365 DUPTABLE                         R37 K243 [{["slice"], ["backgroundImage"] = "rbxasset://textures/StudioToolbox/RoundedBackground.png", ["borderImage"] = "rbxasset://textures/StudioToolbox/RoundedBorder.png"}]
+     1366 GETIMPORT                        R38 K195 [Rect.new]
+     1368 LOADN                            R39 3
+     1369 LOADN                            R40 3
+     1370 LOADN                            R41 13
+     1371 LOADN                            R42 13
+     1372 CALL                             R38 4 1
+     1373 SETTABLEKS                       R38 R37 K239 ["slice"]
+     1375 DUPTABLE                         R38 K251 [{"MediaControl", "EventFilter", "ActiveControl", "IKDefault", "IKActive", "FaceControlsEditorActive", "FaceControlsEditorDefault"}]
+     1376 NEWTABLE                         R39 4 0
+     1378 SETTABLEKS                       R10 R39 K210 ["Background"]
+     1380 DUPTABLE                         R40 K254 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
+     1381 GETTABLEKS                       R41 R7 K156 ["MainBackground"]
+     1383 SETTABLEKS                       R41 R40 K200 ["Color"]
+     1385 GETTABLEKS                       R41 R7 K117 ["Border"]
+     1387 SETTABLEKS                       R41 R40 K252 ["BorderColor"]
+     1389 SETTABLEKS                       R40 R39 K211 ["BackgroundStyle"]
+     1391 GETTABLEKS                       R40 R4 K255 ["Hover"]
+     1393 DUPTABLE                         R41 K256 [{"BackgroundStyle"}]
+     1394 DUPTABLE                         R42 K254 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
+     1395 GETTABLEKS                       R43 R7 K257 ["ButtonHover"]
+     1397 SETTABLEKS                       R43 R42 K200 ["Color"]
+     1399 GETTABLEKS                       R43 R7 K117 ["Border"]
+     1401 SETTABLEKS                       R43 R42 K252 ["BorderColor"]
+     1403 SETTABLEKS                       R42 R41 K211 ["BackgroundStyle"]
+     1405 SETTABLE                         R41 R39 R40
+     1406 SETTABLEKS                       R39 R38 K244 ["MediaControl"]
+     1408 NEWTABLE                         R39 4 0
+     1410 SETTABLEKS                       R10 R39 K210 ["Background"]
+     1412 DUPTABLE                         R40 K207 [{"Color"}]
+     1413 GETTABLEKS                       R41 R7 K32 ["TrackTitleBackgroundColor"]
+     1415 SETTABLEKS                       R41 R40 K200 ["Color"]
+     1417 SETTABLEKS                       R40 R39 K211 ["BackgroundStyle"]
+     1419 GETTABLEKS                       R40 R4 K255 ["Hover"]
+     1421 DUPTABLE                         R41 K256 [{"BackgroundStyle"}]
+     1422 DUPTABLE                         R42 K207 [{"Color"}]
+     1423 GETTABLEKS                       R43 R7 K257 ["ButtonHover"]
+     1425 SETTABLEKS                       R43 R42 K200 ["Color"]
+     1427 SETTABLEKS                       R42 R41 K211 ["BackgroundStyle"]
+     1429 SETTABLE                         R41 R39 R40
+     1430 SETTABLEKS                       R39 R38 K245 ["EventFilter"]
+     1432 NEWTABLE                         R39 4 0
+     1434 SETTABLEKS                       R10 R39 K210 ["Background"]
+     1436 DUPTABLE                         R40 K254 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
+     1437 GETTABLEKS                       R41 R7 K167 ["DialogMainButton"]
+     1439 SETTABLEKS                       R41 R40 K200 ["Color"]
+     1441 GETTABLEKS                       R41 R7 K167 ["DialogMainButton"]
+     1443 SETTABLEKS                       R41 R40 K252 ["BorderColor"]
+     1445 SETTABLEKS                       R40 R39 K211 ["BackgroundStyle"]
+     1447 GETTABLEKS                       R40 R4 K255 ["Hover"]
+     1449 DUPTABLE                         R41 K256 [{"BackgroundStyle"}]
+     1450 DUPTABLE                         R42 K254 [{["Color"], ["BorderColor"], ["BorderSize"] = 1}]
+     1451 GETTABLEKS                       R43 R7 K258 ["DialogMainButtonHover"]
+     1453 SETTABLEKS                       R43 R42 K200 ["Color"]
+     1455 GETTABLEKS                       R43 R7 K258 ["DialogMainButtonHover"]
+     1457 SETTABLEKS                       R43 R42 K252 ["BorderColor"]
+     1459 SETTABLEKS                       R42 R41 K211 ["BackgroundStyle"]
+     1461 SETTABLE                         R41 R39 R40
+     1462 SETTABLEKS                       R39 R38 K246 ["ActiveControl"]
+     1464 DUPTABLE                         R39 K222 [{"Background"}]
+     1465 SETTABLEKS                       R11 R39 K210 ["Background"]
+     1467 SETTABLEKS                       R39 R38 K247 ["IKDefault"]
+     1469 DUPTABLE                         R39 K222 [{"Background"}]
+     1470 SETTABLEKS                       R11 R39 K210 ["Background"]
+     1472 SETTABLEKS                       R39 R38 K248 ["IKActive"]
+     1474 DUPTABLE                         R39 K222 [{"Background"}]
+     1475 SETTABLEKS                       R11 R39 K210 ["Background"]
+     1477 SETTABLEKS                       R39 R38 K249 ["FaceControlsEditorActive"]
+     1479 DUPTABLE                         R39 K222 [{"Background"}]
+     1480 SETTABLEKS                       R11 R39 K210 ["Background"]
+     1482 SETTABLEKS                       R39 R38 K250 ["FaceControlsEditorDefault"]
+     1484 MOVE                             R39 R15
+     1485 LOADK                            R40 K208 ["Button"]
+     1486 CALL                             R39 1 1
+     1487 MOVE                             R40 R18
+     1488 MOVE                             R41 R39
+     1489 NEWTABLE                         R42 2 0
+     1491 MOVE                             R43 R18
+     1492 GETTABLEKS                       R44 R39 K259 ["&Round"]
+     1494 DUPTABLE                         R45 K222 [{"Background"}]
+     1495 SETTABLEKS                       R11 R45 K210 ["Background"]
      1497 CALL                             R43 2 1
-     1498 SETTABLEKS                       R43 R42 K266 ["&ACEHeaderButtonActive"]
-     1500 CALL                             R40 2 1
-     1501 DUPTABLE                         R41 K273 [{["imageColor"], ["borderColor"], ["selectionBorderColor"], ["mainImage"] = "rbxasset://textures/AnimationEditor/eventMarker_inner.png", ["borderImage"] = "rbxasset://textures/AnimationEditor/eventMarker_border.png", ["selectionBorderImage"] = "rbxasset://textures/AnimationEditor/eventMarker_border_selected.png", ["textSize"] = 15}]
-     1502 GETTABLEKS                       R42 R7 K44 ["EventMarkerImageColor"]
-     1504 SETTABLEKS                       R42 R41 K176 ["imageColor"]
-     1506 GETTABLEKS                       R42 R7 K45 ["EventMarkerBorderColor"]
-     1508 SETTABLEKS                       R42 R41 K111 ["borderColor"]
-     1510 GETTABLEKS                       R42 R7 K167 ["DialogMainButton"]
-     1512 SETTABLEKS                       R42 R41 K267 ["selectionBorderColor"]
-     1514 DUPTABLE                         R42 K282 [{["controlImage"] = "rbxasset://textures/AnimationEditor/button_zoom.png", ["arrowImage"] = "rbxasset://textures/AnimationEditor/img_triangle.png", ["imageColor"], ["controlColor"], ["hoverColor"], ["pressedColor"], ["backgroundColor"], ["borderColor"], ["borderSize"] = 1}]
-     1515 GETTABLEKS                       R43 R7 K114 ["MainText"]
-     1517 SETTABLEKS                       R43 R42 K176 ["imageColor"]
-     1519 GETTABLEKS                       R43 R7 K46 ["ScrollBarControl"]
-     1521 SETTABLEKS                       R43 R42 K278 ["controlColor"]
-     1523 GETTABLEKS                       R43 R7 K48 ["ScrollBarHover"]
-     1525 SETTABLEKS                       R43 R42 K279 ["hoverColor"]
-     1527 GETTABLEKS                       R43 R7 K49 ["ScrollBarPressed"]
-     1529 SETTABLEKS                       R43 R42 K280 ["pressedColor"]
-     1531 GETTABLEKS                       R43 R7 K283 ["ScrollBarBackground"]
-     1533 SETTABLEKS                       R43 R42 K129 ["backgroundColor"]
-     1535 GETTABLEKS                       R43 R7 K118 ["InputFieldBorder"]
-     1537 SETTABLEKS                       R43 R42 K111 ["borderColor"]
-     1539 DUPTABLE                         R43 K291 [{["lineColor"], ["textColor"], ["dimmedColor"], ["barColor"], ["backgroundColor"], ["lowerTransparency"] = 0.85, ["lowerBrightTransparency"] = 0.7, ["textSize"] = 15}]
-     1540 GETTABLEKS                       R44 R7 K292 ["DimmedText"]
-     1542 SETTABLEKS                       R44 R43 K284 ["lineColor"]
-     1544 GETTABLEKS                       R44 R7 K292 ["DimmedText"]
-     1546 SETTABLEKS                       R44 R43 K121 ["textColor"]
-     1548 GETTABLEKS                       R44 R7 K41 ["TimelineDimmedColor"]
-     1550 SETTABLEKS                       R44 R43 K285 ["dimmedColor"]
-     1552 GETTABLEKS                       R44 R7 K156 ["MainBackground"]
-     1554 SETTABLEKS                       R44 R43 K286 ["barColor"]
-     1556 GETTABLEKS                       R44 R7 K42 ["TimelineBackgroundColor"]
-     1558 SETTABLEKS                       R44 R43 K129 ["backgroundColor"]
-     1560 DUPTABLE                         R44 K304 [{["textSize"] = 16, ["subTextSize"] = 15, ["headerFont"], ["textColor"], ["subTextColor"], ["errorTextColor"], ["deleteImage"] = "rbxasset://textures/AnimationEditor/icon_close.png", ["addImage"] = "rbxasset://textures/AnimationEditor/icon_add.png", ["errorImage"] = "rbxasset://textures/AnimationEditor/icon_error.png", ["warningImage"] = "rbxasset://textures/AnimationEditor/icon_warning.png", ["headerTextSize"] = 18}]
-     1561 GETIMPORT                        R45 K306 [Enum.Font.SourceSansSemibold]
-     1563 SETTABLEKS                       R45 R44 K294 ["headerFont"]
-     1565 GETTABLEKS                       R45 R7 K114 ["MainText"]
-     1567 SETTABLEKS                       R45 R44 K121 ["textColor"]
-     1569 GETTABLEKS                       R45 R7 K292 ["DimmedText"]
-     1571 SETTABLEKS                       R45 R44 K295 ["subTextColor"]
-     1573 GETTABLEKS                       R45 R7 K173 ["ErrorText"]
-     1575 SETTABLEKS                       R45 R44 K296 ["errorTextColor"]
-     1577 DUPTABLE                         R45 K312 [{["textSize"] = 16, ["textColor"], ["shadowTransparency"] = 0.75, ["shadowColor"], ["shadowSize"] = 35}]
-     1578 GETTABLEKS                       R46 R7 K114 ["MainText"]
-     1580 SETTABLEKS                       R46 R45 K121 ["textColor"]
-     1582 GETIMPORT                        R46 K313 [Color3.new]
-     1584 CALL                             R46 0 1
-     1585 SETTABLEKS                       R46 R45 K309 ["shadowColor"]
-     1587 DUPTABLE                         R46 K315 [{["textSize"] = 16, ["textColor"], ["darkTextColor"]}]
-     1588 GETTABLEKS                       R47 R7 K114 ["MainText"]
-     1590 SETTABLEKS                       R47 R46 K121 ["textColor"]
-     1592 GETTABLEKS                       R47 R7 K50 ["StartScreenDarkTextColor"]
-     1594 SETTABLEKS                       R47 R46 K314 ["darkTextColor"]
-     1596 DUPTABLE                         R47 K316 [{"lineColor"}]
-     1597 GETIMPORT                        R48 K318 [BrickColor.new]
-     1599 GETIMPORT                        R49 K313 [Color3.new]
-     1601 LOADN                            R50 1
-     1602 LOADN                            R51 1
-     1603 LOADN                            R52 1
-     1604 CALL                             R49 3 -1
-     1605 CALL                             R48 -1 1
-     1606 SETTABLEKS                       R48 R47 K284 ["lineColor"]
-     1608 DUPTABLE                         R48 K334 [{["textColor"], ["primaryTextColor"], ["textSize"] = 15, ["lineColor"], ["ikLineColor"], ["transparency"] = 0.6, ["leafNodeImage"] = "rbxasset://textures/AnimationEditor/icon_hierarchy_end_white.png", ["expandImage"] = "rbxasset://textures/AnimationEditor/button_expand.png", ["collapseImage"] = "rbxasset://textures/AnimationEditor/button_collapse.png", ["pinImage"] = "rbxasset://textures/AnimationEditor/Pin.png", ["iconColor"], ["iconHighlightColor"], ["selected"], ["headerColor"], ["headerBorder"], ["pinHover"]}]
-     1609 GETTABLEKS                       R49 R7 K114 ["MainText"]
-     1611 SETTABLEKS                       R49 R48 K121 ["textColor"]
-     1613 GETTABLEKS                       R49 R7 K159 ["MainTextSelected"]
-     1615 SETTABLEKS                       R49 R48 K134 ["primaryTextColor"]
-     1617 GETTABLEKS                       R49 R7 K292 ["DimmedText"]
-     1619 SETTABLEKS                       R49 R48 K284 ["lineColor"]
-     1621 GETIMPORT                        R49 K30 [Color3.fromRGB]
-     1623 LOADN                            R50 182
-     1624 LOADN                            R51 80
-     1625 LOADN                            R52 203
-     1626 CALL                             R49 3 1
-     1627 SETTABLEKS                       R49 R48 K319 ["ikLineColor"]
-     1629 GETTABLEKS                       R49 R7 K292 ["DimmedText"]
-     1631 SETTABLEKS                       R49 R48 K108 ["iconColor"]
-     1633 GETTABLEKS                       R49 R7 K158 ["BrightText"]
-     1635 SETTABLEKS                       R49 R48 K109 ["iconHighlightColor"]
-     1637 GETTABLEKS                       R49 R7 K157 ["ItemSelected"]
-     1639 SETTABLEKS                       R49 R48 K330 ["selected"]
-     1641 GETTABLEKS                       R49 R7 K51 ["IKHeaderColor"]
-     1643 SETTABLEKS                       R49 R48 K331 ["headerColor"]
-     1645 GETTABLEKS                       R49 R7 K52 ["IKHeaderBorder"]
-     1647 SETTABLEKS                       R49 R48 K332 ["headerBorder"]
-     1649 GETTABLEKS                       R49 R7 K262 ["DialogMainButtonHover"]
-     1651 SETTABLEKS                       R49 R48 K333 ["pinHover"]
-     1653 DUPTABLE                         R49 K343 [{"Default", "Primary", "Error", "PrimaryError", "Bounce", "Constant", "Cubic", "Elastic"}]
-     1654 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1655 GETTABLEKS                       R51 R7 K27 ["DialogButtonTextDisabled"]
-     1657 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
-     1659 GETTABLEKS                       R51 R7 K292 ["DimmedText"]
-     1661 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1663 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1664 GETTABLEKS                       R52 R7 K27 ["DialogButtonTextDisabled"]
-     1666 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1668 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
-     1670 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1672 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1674 SETTABLEKS                       R50 R49 K335 ["Default"]
-     1676 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1677 GETTABLEKS                       R51 R7 K53 ["KeyframePrimaryBackgroundColor"]
-     1679 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
-     1681 GETTABLEKS                       R51 R7 K117 ["Border"]
-     1683 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1685 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1686 GETTABLEKS                       R52 R7 K54 ["KeyframePrimaryBackgroundColorSelected"]
-     1688 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1690 GETTABLEKS                       R52 R8 K36 ["Blue"]
-     1692 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1694 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1696 SETTABLEKS                       R50 R49 K336 ["Primary"]
-     1698 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1699 GETTABLEKS                       R51 R7 K55 ["KeyframeErrorBackgroundColor"]
-     1701 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
-     1703 GETTABLEKS                       R51 R7 K56 ["KeyframeErrorBorderColor"]
-     1705 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1707 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1708 GETTABLEKS                       R52 R7 K57 ["KeyframeErrorBackgroundColorSelected"]
-     1710 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1712 GETTABLEKS                       R52 R7 K58 ["KeyframeErrorBorderColorSelected"]
-     1714 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1716 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1718 SETTABLEKS                       R50 R49 K337 ["Error"]
-     1720 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1721 GETTABLEKS                       R51 R7 K60 ["KeyframePrimaryErrorBackgroundColor"]
-     1723 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
-     1725 GETTABLEKS                       R51 R7 K61 ["KeyframePrimaryErrorBorderColor"]
-     1727 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1729 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1730 GETTABLEKS                       R52 R7 K62 ["KeyframePrimaryErrorBackgroundColorSelected"]
-     1732 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1734 GETTABLEKS                       R52 R7 K63 ["KeyframePrimaryErrorBorderColorSelected"]
-     1736 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1738 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1740 SETTABLEKS                       R50 R49 K338 ["PrimaryError"]
-     1742 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1743 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1745 LOADN                            R52 155
-     1746 LOADN                            R53 198
-     1747 LOADN                            R54 204
-     1748 CALL                             R51 3 1
-     1749 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1498 SETTABLEKS                       R43 R42 K260 ["&ACEHeaderButtonDefault"]
+     1500 MOVE                             R43 R18
+     1501 GETTABLEKS                       R44 R39 K261 ["&RoundPrimary"]
+     1503 NEWTABLE                         R45 0 0
+     1505 CALL                             R43 2 1
+     1506 SETTABLEKS                       R43 R42 K262 ["&ACEHeaderButtonActive"]
+     1508 CALL                             R40 2 1
+     1509 DUPTABLE                         R41 K269 [{["imageColor"], ["borderColor"], ["selectionBorderColor"], ["mainImage"] = "rbxasset://textures/AnimationEditor/eventMarker_inner.png", ["borderImage"] = "rbxasset://textures/AnimationEditor/eventMarker_border.png", ["selectionBorderImage"] = "rbxasset://textures/AnimationEditor/eventMarker_border_selected.png", ["textSize"] = 15}]
+     1510 GETTABLEKS                       R42 R7 K44 ["EventMarkerImageColor"]
+     1512 SETTABLEKS                       R42 R41 K176 ["imageColor"]
+     1514 GETTABLEKS                       R42 R7 K45 ["EventMarkerBorderColor"]
+     1516 SETTABLEKS                       R42 R41 K111 ["borderColor"]
+     1518 GETTABLEKS                       R42 R7 K167 ["DialogMainButton"]
+     1520 SETTABLEKS                       R42 R41 K263 ["selectionBorderColor"]
+     1522 DUPTABLE                         R42 K278 [{["controlImage"] = "rbxasset://textures/AnimationEditor/button_zoom.png", ["arrowImage"] = "rbxasset://textures/AnimationEditor/img_triangle.png", ["imageColor"], ["controlColor"], ["hoverColor"], ["pressedColor"], ["backgroundColor"], ["borderColor"], ["borderSize"] = 1}]
+     1523 GETTABLEKS                       R43 R7 K114 ["MainText"]
+     1525 SETTABLEKS                       R43 R42 K176 ["imageColor"]
+     1527 GETTABLEKS                       R43 R7 K46 ["ScrollBarControl"]
+     1529 SETTABLEKS                       R43 R42 K274 ["controlColor"]
+     1531 GETTABLEKS                       R43 R7 K48 ["ScrollBarHover"]
+     1533 SETTABLEKS                       R43 R42 K275 ["hoverColor"]
+     1535 GETTABLEKS                       R43 R7 K49 ["ScrollBarPressed"]
+     1537 SETTABLEKS                       R43 R42 K276 ["pressedColor"]
+     1539 GETTABLEKS                       R43 R7 K279 ["ScrollBarBackground"]
+     1541 SETTABLEKS                       R43 R42 K129 ["backgroundColor"]
+     1543 GETTABLEKS                       R43 R7 K118 ["InputFieldBorder"]
+     1545 SETTABLEKS                       R43 R42 K111 ["borderColor"]
+     1547 DUPTABLE                         R43 K287 [{["lineColor"], ["textColor"], ["dimmedColor"], ["barColor"], ["backgroundColor"], ["lowerTransparency"] = 0.85, ["lowerBrightTransparency"] = 0.7, ["textSize"] = 15}]
+     1548 GETTABLEKS                       R44 R7 K288 ["DimmedText"]
+     1550 SETTABLEKS                       R44 R43 K280 ["lineColor"]
+     1552 GETTABLEKS                       R44 R7 K288 ["DimmedText"]
+     1554 SETTABLEKS                       R44 R43 K121 ["textColor"]
+     1556 GETTABLEKS                       R44 R7 K41 ["TimelineDimmedColor"]
+     1558 SETTABLEKS                       R44 R43 K281 ["dimmedColor"]
+     1560 GETTABLEKS                       R44 R7 K156 ["MainBackground"]
+     1562 SETTABLEKS                       R44 R43 K282 ["barColor"]
+     1564 GETTABLEKS                       R44 R7 K42 ["TimelineBackgroundColor"]
+     1566 SETTABLEKS                       R44 R43 K129 ["backgroundColor"]
+     1568 DUPTABLE                         R44 K300 [{["textSize"] = 16, ["subTextSize"] = 15, ["headerFont"], ["textColor"], ["subTextColor"], ["errorTextColor"], ["deleteImage"] = "rbxasset://textures/AnimationEditor/icon_close.png", ["addImage"] = "rbxasset://textures/AnimationEditor/icon_add.png", ["errorImage"] = "rbxasset://textures/AnimationEditor/icon_error.png", ["warningImage"] = "rbxasset://textures/AnimationEditor/icon_warning.png", ["headerTextSize"] = 18}]
+     1569 GETIMPORT                        R45 K302 [Enum.Font.SourceSansSemibold]
+     1571 SETTABLEKS                       R45 R44 K290 ["headerFont"]
+     1573 GETTABLEKS                       R45 R7 K114 ["MainText"]
+     1575 SETTABLEKS                       R45 R44 K121 ["textColor"]
+     1577 GETTABLEKS                       R45 R7 K288 ["DimmedText"]
+     1579 SETTABLEKS                       R45 R44 K291 ["subTextColor"]
+     1581 GETTABLEKS                       R45 R7 K173 ["ErrorText"]
+     1583 SETTABLEKS                       R45 R44 K292 ["errorTextColor"]
+     1585 DUPTABLE                         R45 K308 [{["textSize"] = 16, ["textColor"], ["shadowTransparency"] = 0.75, ["shadowColor"], ["shadowSize"] = 35}]
+     1586 GETTABLEKS                       R46 R7 K114 ["MainText"]
+     1588 SETTABLEKS                       R46 R45 K121 ["textColor"]
+     1590 GETIMPORT                        R46 K309 [Color3.new]
+     1592 CALL                             R46 0 1
+     1593 SETTABLEKS                       R46 R45 K305 ["shadowColor"]
+     1595 DUPTABLE                         R46 K311 [{["textSize"] = 16, ["textColor"], ["darkTextColor"]}]
+     1596 GETTABLEKS                       R47 R7 K114 ["MainText"]
+     1598 SETTABLEKS                       R47 R46 K121 ["textColor"]
+     1600 GETTABLEKS                       R47 R7 K50 ["StartScreenDarkTextColor"]
+     1602 SETTABLEKS                       R47 R46 K310 ["darkTextColor"]
+     1604 DUPTABLE                         R47 K312 [{"lineColor"}]
+     1605 GETIMPORT                        R48 K314 [BrickColor.new]
+     1607 GETIMPORT                        R49 K309 [Color3.new]
+     1609 LOADN                            R50 1
+     1610 LOADN                            R51 1
+     1611 LOADN                            R52 1
+     1612 CALL                             R49 3 -1
+     1613 CALL                             R48 -1 1
+     1614 SETTABLEKS                       R48 R47 K280 ["lineColor"]
+     1616 DUPTABLE                         R48 K330 [{["textColor"], ["primaryTextColor"], ["textSize"] = 15, ["lineColor"], ["ikLineColor"], ["transparency"] = 0.6, ["leafNodeImage"] = "rbxasset://textures/AnimationEditor/icon_hierarchy_end_white.png", ["expandImage"] = "rbxasset://textures/AnimationEditor/button_expand.png", ["collapseImage"] = "rbxasset://textures/AnimationEditor/button_collapse.png", ["pinImage"] = "rbxasset://textures/AnimationEditor/Pin.png", ["iconColor"], ["iconHighlightColor"], ["selected"], ["headerColor"], ["headerBorder"], ["pinHover"]}]
+     1617 GETTABLEKS                       R49 R7 K114 ["MainText"]
+     1619 SETTABLEKS                       R49 R48 K121 ["textColor"]
+     1621 GETTABLEKS                       R49 R7 K159 ["MainTextSelected"]
+     1623 SETTABLEKS                       R49 R48 K134 ["primaryTextColor"]
+     1625 GETTABLEKS                       R49 R7 K288 ["DimmedText"]
+     1627 SETTABLEKS                       R49 R48 K280 ["lineColor"]
+     1629 GETIMPORT                        R49 K30 [Color3.fromRGB]
+     1631 LOADN                            R50 182
+     1632 LOADN                            R51 80
+     1633 LOADN                            R52 203
+     1634 CALL                             R49 3 1
+     1635 SETTABLEKS                       R49 R48 K315 ["ikLineColor"]
+     1637 GETTABLEKS                       R49 R7 K288 ["DimmedText"]
+     1639 SETTABLEKS                       R49 R48 K108 ["iconColor"]
+     1641 GETTABLEKS                       R49 R7 K158 ["BrightText"]
+     1643 SETTABLEKS                       R49 R48 K109 ["iconHighlightColor"]
+     1645 GETTABLEKS                       R49 R7 K157 ["ItemSelected"]
+     1647 SETTABLEKS                       R49 R48 K326 ["selected"]
+     1649 GETTABLEKS                       R49 R7 K51 ["IKHeaderColor"]
+     1651 SETTABLEKS                       R49 R48 K327 ["headerColor"]
+     1653 GETTABLEKS                       R49 R7 K52 ["IKHeaderBorder"]
+     1655 SETTABLEKS                       R49 R48 K328 ["headerBorder"]
+     1657 GETTABLEKS                       R49 R7 K258 ["DialogMainButtonHover"]
+     1659 SETTABLEKS                       R49 R48 K329 ["pinHover"]
+     1661 DUPTABLE                         R49 K339 [{"Default", "Primary", "Error", "PrimaryError", "Bounce", "Constant", "Cubic", "Elastic"}]
+     1662 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
+     1663 GETTABLEKS                       R51 R7 K27 ["DialogButtonTextDisabled"]
+     1665 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1667 GETTABLEKS                       R51 R7 K288 ["DimmedText"]
+     1669 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1671 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1672 GETTABLEKS                       R52 R7 K27 ["DialogButtonTextDisabled"]
+     1674 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1676 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
+     1678 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1680 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1682 SETTABLEKS                       R50 R49 K331 ["Default"]
+     1684 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
+     1685 GETTABLEKS                       R51 R7 K53 ["KeyframePrimaryBackgroundColor"]
+     1687 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1689 GETTABLEKS                       R51 R7 K117 ["Border"]
+     1691 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1693 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1694 GETTABLEKS                       R52 R7 K54 ["KeyframePrimaryBackgroundColorSelected"]
+     1696 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1698 GETTABLEKS                       R52 R8 K36 ["Blue"]
+     1700 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1702 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1704 SETTABLEKS                       R50 R49 K332 ["Primary"]
+     1706 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
+     1707 GETTABLEKS                       R51 R7 K55 ["KeyframeErrorBackgroundColor"]
+     1709 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1711 GETTABLEKS                       R51 R7 K56 ["KeyframeErrorBorderColor"]
+     1713 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1715 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1716 GETTABLEKS                       R52 R7 K57 ["KeyframeErrorBackgroundColorSelected"]
+     1718 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1720 GETTABLEKS                       R52 R7 K58 ["KeyframeErrorBorderColorSelected"]
+     1722 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1724 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1726 SETTABLEKS                       R50 R49 K333 ["Error"]
+     1728 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
+     1729 GETTABLEKS                       R51 R7 K60 ["KeyframePrimaryErrorBackgroundColor"]
+     1731 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1733 GETTABLEKS                       R51 R7 K61 ["KeyframePrimaryErrorBorderColor"]
+     1735 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1737 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1738 GETTABLEKS                       R52 R7 K62 ["KeyframePrimaryErrorBackgroundColorSelected"]
+     1740 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1742 GETTABLEKS                       R52 R7 K63 ["KeyframePrimaryErrorBorderColorSelected"]
+     1744 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1746 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1748 SETTABLEKS                       R50 R49 K334 ["PrimaryError"]
+     1750 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
      1751 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1753 LOADN                            R52 56
-     1754 LOADN                            R53 56
-     1755 LOADN                            R54 56
+     1753 LOADN                            R52 155
+     1754 LOADN                            R53 198
+     1755 LOADN                            R54 204
      1756 CALL                             R51 3 1
-     1757 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1759 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1760 GETIMPORT                        R52 K30 [Color3.fromRGB]
-     1762 LOADN                            R53 155
-     1763 LOADN                            R54 198
-     1764 LOADN                            R55 204
-     1765 CALL                             R52 3 1
-     1766 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1768 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
-     1770 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1772 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1774 SETTABLEKS                       R50 R49 K339 ["Bounce"]
-     1776 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1777 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1779 LOADN                            R52 156
-     1780 LOADN                            R53 147
-     1781 LOADN                            R54 226
-     1782 CALL                             R51 3 1
-     1783 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1757 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1759 GETIMPORT                        R51 K30 [Color3.fromRGB]
+     1761 LOADN                            R52 56
+     1762 LOADN                            R53 56
+     1763 LOADN                            R54 56
+     1764 CALL                             R51 3 1
+     1765 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1767 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1768 GETIMPORT                        R52 K30 [Color3.fromRGB]
+     1770 LOADN                            R53 155
+     1771 LOADN                            R54 198
+     1772 LOADN                            R55 204
+     1773 CALL                             R52 3 1
+     1774 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1776 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
+     1778 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1780 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1782 SETTABLEKS                       R50 R49 K335 ["Bounce"]
+     1784 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
      1785 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1787 LOADN                            R52 56
-     1788 LOADN                            R53 56
-     1789 LOADN                            R54 56
+     1787 LOADN                            R52 156
+     1788 LOADN                            R53 147
+     1789 LOADN                            R54 226
      1790 CALL                             R51 3 1
-     1791 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1793 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1794 GETIMPORT                        R52 K30 [Color3.fromRGB]
-     1796 LOADN                            R53 156
-     1797 LOADN                            R54 147
-     1798 LOADN                            R55 226
-     1799 CALL                             R52 3 1
-     1800 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1802 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
-     1804 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1806 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1808 SETTABLEKS                       R50 R49 K340 ["Constant"]
-     1810 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1811 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1813 LOADN                            R52 254
-     1814 LOADN                            R53 189
-     1815 LOADN                            R54 81
-     1816 CALL                             R51 3 1
-     1817 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1791 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1793 GETIMPORT                        R51 K30 [Color3.fromRGB]
+     1795 LOADN                            R52 56
+     1796 LOADN                            R53 56
+     1797 LOADN                            R54 56
+     1798 CALL                             R51 3 1
+     1799 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1801 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1802 GETIMPORT                        R52 K30 [Color3.fromRGB]
+     1804 LOADN                            R53 156
+     1805 LOADN                            R54 147
+     1806 LOADN                            R55 226
+     1807 CALL                             R52 3 1
+     1808 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1810 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
+     1812 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1814 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1816 SETTABLEKS                       R50 R49 K336 ["Constant"]
+     1818 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
      1819 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1821 LOADN                            R52 56
-     1822 LOADN                            R53 56
-     1823 LOADN                            R54 56
+     1821 LOADN                            R52 254
+     1822 LOADN                            R53 189
+     1823 LOADN                            R54 81
      1824 CALL                             R51 3 1
-     1825 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1827 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1828 GETIMPORT                        R52 K30 [Color3.fromRGB]
-     1830 LOADN                            R53 254
-     1831 LOADN                            R54 189
-     1832 LOADN                            R55 81
-     1833 CALL                             R52 3 1
-     1834 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1836 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
-     1838 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1840 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1842 SETTABLEKS                       R50 R49 K341 ["Cubic"]
-     1844 DUPTABLE                         R50 K344 [{"backgroundColor", "borderColor", "selected"}]
-     1845 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1847 LOADN                            R52 137
-     1848 LOADN                            R53 187
-     1849 LOADN                            R54 77
-     1850 CALL                             R51 3 1
-     1851 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1825 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1827 GETIMPORT                        R51 K30 [Color3.fromRGB]
+     1829 LOADN                            R52 56
+     1830 LOADN                            R53 56
+     1831 LOADN                            R54 56
+     1832 CALL                             R51 3 1
+     1833 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1835 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1836 GETIMPORT                        R52 K30 [Color3.fromRGB]
+     1838 LOADN                            R53 254
+     1839 LOADN                            R54 189
+     1840 LOADN                            R55 81
+     1841 CALL                             R52 3 1
+     1842 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1844 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
+     1846 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1848 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1850 SETTABLEKS                       R50 R49 K337 ["Cubic"]
+     1852 DUPTABLE                         R50 K340 [{"backgroundColor", "borderColor", "selected"}]
      1853 GETIMPORT                        R51 K30 [Color3.fromRGB]
-     1855 LOADN                            R52 56
-     1856 LOADN                            R53 56
-     1857 LOADN                            R54 56
+     1855 LOADN                            R52 137
+     1856 LOADN                            R53 187
+     1857 LOADN                            R54 77
      1858 CALL                             R51 3 1
-     1859 SETTABLEKS                       R51 R50 K111 ["borderColor"]
-     1861 DUPTABLE                         R51 K345 [{"backgroundColor", "borderColor"}]
-     1862 GETIMPORT                        R52 K30 [Color3.fromRGB]
-     1864 LOADN                            R53 137
-     1865 LOADN                            R54 187
-     1866 LOADN                            R55 77
-     1867 CALL                             R52 3 1
-     1868 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
-     1870 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
-     1872 SETTABLEKS                       R52 R51 K111 ["borderColor"]
-     1874 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1876 SETTABLEKS                       R50 R49 K342 ["Elastic"]
-     1878 DUPTABLE                         R50 K361 [{["default"], ["positionX"], ["positionY"], ["positionZ"], ["rotationX"], ["rotationY"], ["rotationZ"], ["selected"], ["xAxis"], ["curveEditorButton"], ["dopesheetButton"], ["tangentControlColor"], ["tangentAutoButton"] = "rbxasset://textures/AnimationEditor/TangentHandle_Automatic_9x9.png", ["tangentDefinedButton"] = "rbxasset://textures/AnimationEditor/TangentHandle_SelfDefined_9x9.png"}]
-     1879 GETTABLEKS                       R51 R7 K114 ["MainText"]
-     1881 SETTABLEKS                       R51 R50 K346 ["default"]
-     1883 GETTABLEKS                       R51 R7 K64 ["CurvePositionX"]
-     1885 SETTABLEKS                       R51 R50 K347 ["positionX"]
-     1887 GETTABLEKS                       R51 R7 K65 ["CurvePositionY"]
-     1889 SETTABLEKS                       R51 R50 K348 ["positionY"]
-     1891 GETTABLEKS                       R51 R7 K66 ["CurvePositionZ"]
-     1893 SETTABLEKS                       R51 R50 K349 ["positionZ"]
-     1895 GETTABLEKS                       R51 R7 K67 ["CurveRotationX"]
-     1897 SETTABLEKS                       R51 R50 K350 ["rotationX"]
-     1899 GETTABLEKS                       R51 R7 K68 ["CurveRotationY"]
-     1901 SETTABLEKS                       R51 R50 K351 ["rotationY"]
-     1903 GETTABLEKS                       R51 R7 K69 ["CurveRotationZ"]
-     1905 SETTABLEKS                       R51 R50 K352 ["rotationZ"]
-     1907 GETTABLEKS                       R51 R7 K167 ["DialogMainButton"]
-     1909 SETTABLEKS                       R51 R50 K330 ["selected"]
-     1911 GETTABLEKS                       R51 R7 K158 ["BrightText"]
-     1913 SETTABLEKS                       R51 R50 K353 ["xAxis"]
-     1915 GETTABLEKS                       R51 R7 K70 ["CurveEditorButton"]
-     1917 SETTABLEKS                       R51 R50 K354 ["curveEditorButton"]
-     1919 GETTABLEKS                       R51 R7 K72 ["DopeSheetButton"]
-     1921 SETTABLEKS                       R51 R50 K355 ["dopesheetButton"]
-     1923 GETTABLEKS                       R51 R7 K158 ["BrightText"]
-     1925 SETTABLEKS                       R51 R50 K356 ["tangentControlColor"]
-     1927 DUPTABLE                         R51 K366 [{["faceCaptureDefaultButtonIconColor"], ["stopRecordingButtonImage"], ["errorIcon"] = "rbxasset://textures/AnimationEditor/icon_error.png", ["warningIcon"] = "rbxasset://textures/AnimationEditor/icon_warning.png"}]
-     1928 GETTABLEKS                       R52 R7 K76 ["FaceCaptureDefaultButtonIconColor"]
-     1930 SETTABLEKS                       R52 R51 K362 ["faceCaptureDefaultButtonIconColor"]
-     1932 GETTABLEKS                       R52 R7 K74 ["StopRecordingButtonImage"]
-     1934 SETTABLEKS                       R52 R51 K363 ["stopRecordingButtonImage"]
-     1936 DUPTABLE                         R52 K368 [{["backgroundColor"], ["image"] = "rbxasset://textures/AnimationEditor/img_scrubberhead.png"}]
-     1937 GETTABLEKS                       R53 R7 K167 ["DialogMainButton"]
-     1939 SETTABLEKS                       R53 R52 K129 ["backgroundColor"]
-     1941 DUPTABLE                         R53 K369 [{"backgroundColor"}]
-     1942 GETTABLEKS                       R54 R8 K36 ["Blue"]
-     1944 SETTABLEKS                       R54 R53 K129 ["backgroundColor"]
-     1946 DUPTABLE                         R54 K371 [{"filterButton"}]
-     1947 DUPTABLE                         R55 K374 [{["image"] = "rbxasset://textures/StudioSharedUI/filter.png", ["size"]}]
-     1948 GETIMPORT                        R56 K204 [UDim2.fromOffset]
-     1950 LOADN                            R57 16
-     1951 LOADN                            R58 16
-     1952 CALL                             R56 2 1
-     1953 SETTABLEKS                       R56 R55 K373 ["size"]
-     1955 SETTABLEKS                       R55 R54 K370 ["filterButton"]
-     1957 DUPTABLE                         R55 K384 [{["font"], ["textColor"], ["textSize"] = 15, ["buttonHeight"] = 20, ["radioButtonBackground"] = "rbxasset://textures/GameSettings/RadioButton.png", ["radioButtonSelected"] = "rbxasset://textures/ui/LuaApp/icons/ic-blue-dot.png", ["contentPadding"] = 16, ["buttonPadding"] = 6}]
-     1958 GETIMPORT                        R56 K386 [Enum.Font.SourceSans]
-     1960 SETTABLEKS                       R56 R55 K182 ["font"]
-     1962 GETTABLEKS                       R56 R7 K114 ["MainText"]
-     1964 SETTABLEKS                       R56 R55 K121 ["textColor"]
-     1966 NEWTABLE                         R56 64 0
-     1968 GETIMPORT                        R57 K386 [Enum.Font.SourceSans]
-     1970 SETTABLEKS                       R57 R56 K182 ["font"]
-     1972 GETTABLEKS                       R57 R7 K156 ["MainBackground"]
-     1974 SETTABLEKS                       R57 R56 K129 ["backgroundColor"]
-     1976 GETTABLEKS                       R57 R7 K117 ["Border"]
-     1978 SETTABLEKS                       R57 R56 K111 ["borderColor"]
-     1980 SETTABLEKS                       R21 R56 K387 ["playbackTheme"]
-     1982 SETTABLEKS                       R22 R56 K388 ["dropdownTheme"]
-     1984 SETTABLEKS                       R23 R56 K389 ["trackTheme"]
-     1986 SETTABLEKS                       R54 R56 K390 ["eventTheme"]
-     1988 SETTABLEKS                       R27 R56 K391 ["keyframeTheme"]
-     1990 SETTABLEKS                       R41 R56 K392 ["eventMarker"]
-     1992 GETTABLEKS                       R57 R7 K167 ["DialogMainButton"]
-     1994 SETTABLEKS                       R57 R56 K393 ["selectionBox"]
-     1996 SETTABLEKS                       R42 R56 K394 ["zoomBarTheme"]
-     1998 SETTABLEKS                       R42 R56 K395 ["scrollBarTheme"]
-     2000 SETTABLEKS                       R43 R56 K396 ["timelineTheme"]
-     2002 SETTABLEKS                       R24 R56 K397 ["scaleControlsTheme"]
-     2004 SETTABLEKS                       R25 R56 K398 ["textBox"]
-     2006 SETTABLEKS                       R26 R56 K399 ["settingsButtonTheme"]
-     2008 SETTABLEKS                       R44 R56 K400 ["dialogTheme"]
-     2010 SETTABLEKS                       R45 R56 K401 ["toastTheme"]
-     2012 SETTABLEKS                       R46 R56 K402 ["startScreenTheme"]
-     2014 SETTABLEKS                       R47 R56 K403 ["gridTheme"]
-     2016 SETTABLEKS                       R48 R56 K404 ["ikTheme"]
-     2018 SETTABLEKS                       R28 R56 K405 ["checkBox"]
-     2020 SETTABLEKS                       R33 R56 K406 ["faceSliderTheme"]
-     2022 SETTABLEKS                       R34 R56 K407 ["faceSliderMaxValueTheme"]
-     2024 SETTABLEKS                       R35 R56 K408 ["faceDragBoxTheme"]
-     2026 SETTABLEKS                       R36 R56 K409 ["faceDragBoxMaxValueTheme"]
-     2028 SETTABLEKS                       R37 R56 K410 ["roundFrame"]
-     2030 SETTABLEKS                       R38 R56 K411 ["button"]
-     2032 SETTABLEKS                       R49 R56 K412 ["keyframe"]
-     2034 SETTABLEKS                       R52 R56 K413 ["scrubberTheme"]
-     2036 SETTABLEKS                       R51 R56 K414 ["faceCaptureTheme"]
-     2038 SETTABLEKS                       R50 R56 K415 ["curveTheme"]
-     2040 SETTABLEKS                       R53 R56 K416 ["progressBarTheme"]
-     2042 GETTABLEKS                       R57 R16 K209 ["Button"]
-     2044 SETTABLE                         R40 R56 R57
-     2045 SETTABLEKS                       R55 R56 K417 ["radioButton"]
-     2047 DUPCLOSURE                       R57 K418 [PROTO_0]
-     2048 CAPTURE                          VAL R6
-     2049 CAPTURE                          VAL R20
-     2050 CAPTURE                          VAL R19
-     2051 CAPTURE                          VAL R56
-     2052 RETURN                           R57 1
+     1859 SETTABLEKS                       R51 R50 K129 ["backgroundColor"]
+     1861 GETIMPORT                        R51 K30 [Color3.fromRGB]
+     1863 LOADN                            R52 56
+     1864 LOADN                            R53 56
+     1865 LOADN                            R54 56
+     1866 CALL                             R51 3 1
+     1867 SETTABLEKS                       R51 R50 K111 ["borderColor"]
+     1869 DUPTABLE                         R51 K341 [{"backgroundColor", "borderColor"}]
+     1870 GETIMPORT                        R52 K30 [Color3.fromRGB]
+     1872 LOADN                            R53 137
+     1873 LOADN                            R54 187
+     1874 LOADN                            R55 77
+     1875 CALL                             R52 3 1
+     1876 SETTABLEKS                       R52 R51 K129 ["backgroundColor"]
+     1878 GETTABLEKS                       R52 R7 K167 ["DialogMainButton"]
+     1880 SETTABLEKS                       R52 R51 K111 ["borderColor"]
+     1882 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1884 SETTABLEKS                       R50 R49 K338 ["Elastic"]
+     1886 DUPTABLE                         R50 K357 [{["default"], ["positionX"], ["positionY"], ["positionZ"], ["rotationX"], ["rotationY"], ["rotationZ"], ["selected"], ["xAxis"], ["curveEditorButton"], ["dopesheetButton"], ["tangentControlColor"], ["tangentAutoButton"] = "rbxasset://textures/AnimationEditor/TangentHandle_Automatic_9x9.png", ["tangentDefinedButton"] = "rbxasset://textures/AnimationEditor/TangentHandle_SelfDefined_9x9.png"}]
+     1887 GETTABLEKS                       R51 R7 K114 ["MainText"]
+     1889 SETTABLEKS                       R51 R50 K342 ["default"]
+     1891 GETTABLEKS                       R51 R7 K64 ["CurvePositionX"]
+     1893 SETTABLEKS                       R51 R50 K343 ["positionX"]
+     1895 GETTABLEKS                       R51 R7 K65 ["CurvePositionY"]
+     1897 SETTABLEKS                       R51 R50 K344 ["positionY"]
+     1899 GETTABLEKS                       R51 R7 K66 ["CurvePositionZ"]
+     1901 SETTABLEKS                       R51 R50 K345 ["positionZ"]
+     1903 GETTABLEKS                       R51 R7 K67 ["CurveRotationX"]
+     1905 SETTABLEKS                       R51 R50 K346 ["rotationX"]
+     1907 GETTABLEKS                       R51 R7 K68 ["CurveRotationY"]
+     1909 SETTABLEKS                       R51 R50 K347 ["rotationY"]
+     1911 GETTABLEKS                       R51 R7 K69 ["CurveRotationZ"]
+     1913 SETTABLEKS                       R51 R50 K348 ["rotationZ"]
+     1915 GETTABLEKS                       R51 R7 K167 ["DialogMainButton"]
+     1917 SETTABLEKS                       R51 R50 K326 ["selected"]
+     1919 GETTABLEKS                       R51 R7 K158 ["BrightText"]
+     1921 SETTABLEKS                       R51 R50 K349 ["xAxis"]
+     1923 GETTABLEKS                       R51 R7 K70 ["CurveEditorButton"]
+     1925 SETTABLEKS                       R51 R50 K350 ["curveEditorButton"]
+     1927 GETTABLEKS                       R51 R7 K72 ["DopeSheetButton"]
+     1929 SETTABLEKS                       R51 R50 K351 ["dopesheetButton"]
+     1931 GETTABLEKS                       R51 R7 K158 ["BrightText"]
+     1933 SETTABLEKS                       R51 R50 K352 ["tangentControlColor"]
+     1935 DUPTABLE                         R51 K362 [{["faceCaptureDefaultButtonIconColor"], ["stopRecordingButtonImage"], ["errorIcon"] = "rbxasset://textures/AnimationEditor/icon_error.png", ["warningIcon"] = "rbxasset://textures/AnimationEditor/icon_warning.png"}]
+     1936 GETTABLEKS                       R52 R7 K76 ["FaceCaptureDefaultButtonIconColor"]
+     1938 SETTABLEKS                       R52 R51 K358 ["faceCaptureDefaultButtonIconColor"]
+     1940 GETTABLEKS                       R52 R7 K74 ["StopRecordingButtonImage"]
+     1942 SETTABLEKS                       R52 R51 K359 ["stopRecordingButtonImage"]
+     1944 DUPTABLE                         R52 K364 [{["backgroundColor"], ["image"] = "rbxasset://textures/AnimationEditor/img_scrubberhead.png"}]
+     1945 GETTABLEKS                       R53 R7 K167 ["DialogMainButton"]
+     1947 SETTABLEKS                       R53 R52 K129 ["backgroundColor"]
+     1949 DUPTABLE                         R53 K365 [{"backgroundColor"}]
+     1950 GETTABLEKS                       R54 R8 K36 ["Blue"]
+     1952 SETTABLEKS                       R54 R53 K129 ["backgroundColor"]
+     1954 DUPTABLE                         R54 K367 [{"filterButton"}]
+     1955 DUPTABLE                         R55 K370 [{["image"] = "rbxasset://textures/StudioSharedUI/filter.png", ["size"]}]
+     1956 GETIMPORT                        R56 K372 [UDim2.fromOffset]
+     1958 LOADN                            R57 16
+     1959 LOADN                            R58 16
+     1960 CALL                             R56 2 1
+     1961 SETTABLEKS                       R56 R55 K369 ["size"]
+     1963 SETTABLEKS                       R55 R54 K366 ["filterButton"]
+     1965 DUPTABLE                         R55 K382 [{["font"], ["textColor"], ["textSize"] = 15, ["buttonHeight"] = 20, ["radioButtonBackground"] = "rbxasset://textures/GameSettings/RadioButton.png", ["radioButtonSelected"] = "rbxasset://textures/ui/LuaApp/icons/ic-blue-dot.png", ["contentPadding"] = 16, ["buttonPadding"] = 6}]
+     1966 GETIMPORT                        R56 K384 [Enum.Font.SourceSans]
+     1968 SETTABLEKS                       R56 R55 K182 ["font"]
+     1970 GETTABLEKS                       R56 R7 K114 ["MainText"]
+     1972 SETTABLEKS                       R56 R55 K121 ["textColor"]
+     1974 NEWTABLE                         R56 64 0
+     1976 GETIMPORT                        R57 K384 [Enum.Font.SourceSans]
+     1978 SETTABLEKS                       R57 R56 K182 ["font"]
+     1980 GETTABLEKS                       R57 R7 K156 ["MainBackground"]
+     1982 SETTABLEKS                       R57 R56 K129 ["backgroundColor"]
+     1984 GETTABLEKS                       R57 R7 K117 ["Border"]
+     1986 SETTABLEKS                       R57 R56 K111 ["borderColor"]
+     1988 SETTABLEKS                       R21 R56 K385 ["playbackTheme"]
+     1990 SETTABLEKS                       R22 R56 K386 ["dropdownTheme"]
+     1992 SETTABLEKS                       R23 R56 K387 ["trackTheme"]
+     1994 SETTABLEKS                       R54 R56 K388 ["eventTheme"]
+     1996 SETTABLEKS                       R27 R56 K389 ["keyframeTheme"]
+     1998 SETTABLEKS                       R41 R56 K390 ["eventMarker"]
+     2000 GETTABLEKS                       R57 R7 K167 ["DialogMainButton"]
+     2002 SETTABLEKS                       R57 R56 K391 ["selectionBox"]
+     2004 SETTABLEKS                       R42 R56 K392 ["zoomBarTheme"]
+     2006 SETTABLEKS                       R42 R56 K393 ["scrollBarTheme"]
+     2008 SETTABLEKS                       R43 R56 K394 ["timelineTheme"]
+     2010 SETTABLEKS                       R24 R56 K395 ["scaleControlsTheme"]
+     2012 SETTABLEKS                       R25 R56 K396 ["textBox"]
+     2014 SETTABLEKS                       R26 R56 K397 ["settingsButtonTheme"]
+     2016 SETTABLEKS                       R44 R56 K398 ["dialogTheme"]
+     2018 SETTABLEKS                       R45 R56 K399 ["toastTheme"]
+     2020 SETTABLEKS                       R46 R56 K400 ["startScreenTheme"]
+     2022 SETTABLEKS                       R47 R56 K401 ["gridTheme"]
+     2024 SETTABLEKS                       R48 R56 K402 ["ikTheme"]
+     2026 SETTABLEKS                       R28 R56 K403 ["checkBox"]
+     2028 SETTABLEKS                       R33 R56 K404 ["faceSliderTheme"]
+     2030 SETTABLEKS                       R34 R56 K405 ["faceSliderMaxValueTheme"]
+     2032 SETTABLEKS                       R35 R56 K406 ["faceDragBoxTheme"]
+     2034 SETTABLEKS                       R36 R56 K407 ["faceDragBoxMaxValueTheme"]
+     2036 SETTABLEKS                       R37 R56 K408 ["roundFrame"]
+     2038 SETTABLEKS                       R38 R56 K409 ["button"]
+     2040 SETTABLEKS                       R49 R56 K410 ["keyframe"]
+     2042 SETTABLEKS                       R52 R56 K411 ["scrubberTheme"]
+     2044 SETTABLEKS                       R51 R56 K412 ["faceCaptureTheme"]
+     2046 SETTABLEKS                       R50 R56 K413 ["curveTheme"]
+     2048 SETTABLEKS                       R53 R56 K414 ["progressBarTheme"]
+     2050 GETTABLEKS                       R57 R16 K208 ["Button"]
+     2052 SETTABLE                         R40 R56 R57
+     2053 SETTABLEKS                       R55 R56 K415 ["radioButton"]
+     2055 DUPCLOSURE                       R57 K416 [PROTO_0]
+     2056 CAPTURE                          VAL R6
+     2057 CAPTURE                          VAL R20
+     2058 CAPTURE                          VAL R19
+     2059 CAPTURE                          VAL R56
+     2060 RETURN                           R57 1

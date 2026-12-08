@@ -74,103 +74,111 @@ PROTO_6:
        17 CALL                             R6 0 1
        18 GETTABLEKS                       R7 R6 K1 ["GridSize"]
        20 GETUPVAL                         R9 6
-       21 GETTABLEKS                       R9 R9 K2 ["CellDataHeightWithTwoLineName"]
-       23 ADD                              R8 R7 R9
-       24 GETUPVAL                         R9 7
-       25 CALL                             R9 0 2
-       26 LOADB                            R11 0
-       27 LOADN                            R12 0
-       28 JUMPIFNOTLT                      R12 R10 ; [+6]
-       30 LENGTH                           R12 R5
-       31 JUMPIFLT                         R10 R12 ; [+2]
-       33 LOADB                            R11 0 +1
-       34 LOADB                            R11 1
-       35 GETUPVAL                         R12 8
-       36 GETUPVAL                         R13 9
-       37 GETTABLEKS                       R13 R13 K3 ["MenuContext"]
-       39 GETTABLEKS                       R13 R13 K4 ["Asset"]
-       41 CALL                             R12 1 1
-       42 GETUPVAL                         R13 10
-       43 LOADNIL                          R14
-       44 CALL                             R13 1 1
+       21 CALL                             R9 0 1
+       22 JUMPIFNOT                        R9 ; [+4]
+       23 GETUPVAL                         R8 7
+       24 GETTABLEKS                       R8 R8 K2 ["CellDataHeightWithTwoLineName"]
+       26 JUMP                             ; [+5]
+       27 GETUPVAL                         R8 8
+       28 LOADK                            R10 K3 ["CellHeightDiff"]
+       29 NAMECALL                         R8 R8 K4 ["GetAttribute"]
+       31 CALL                             R8 2 1
+       32 ADD                              R9 R7 R8
+       33 GETUPVAL                         R10 9
+       34 CALL                             R10 0 2
+       35 LOADB                            R12 0
+       36 LOADN                            R13 0
+       37 JUMPIFNOTLT                      R13 R11 ; [+6]
+       39 LENGTH                           R13 R5
+       40 JUMPIFLT                         R11 R13 ; [+2]
+       42 LOADB                            R12 0 +1
+       43 LOADB                            R12 1
+       44 GETUPVAL                         R13 10
        45 GETUPVAL                         R14 11
-       46 NEWCLOSURE                       R15 P0
-       47 CAPTURE                          VAL R13
-       48 CAPTURE                          VAL R3
-       49 NEWTABLE                         R16 0 1
-       51 GETTABLEKS                       R17 R13 K5 ["current"]
-       53 SETLIST                          R16 R17 1 [1]
-       55 CALL                             R14 2 0
-       56 GETUPVAL                         R14 12
-       57 CALL                             R14 0 1
-       58 GETTABLEKS                       R14 R14 K6 ["Groups"]
-       60 DUPTABLE                         R15 K8 [{"View"}]
-       61 GETUPVAL                         R16 13
-       62 GETTABLEKS                       R16 R16 K9 ["createElement"]
-       64 GETUPVAL                         R17 14
-       65 DUPTABLE                         R18 K19 [{"Cells", "CellGroups", "CellGroupHeader", "CellSize", "CellPadding", "GetCellProps", "CellComponent", "OnLoadRange", "ref"}]
-       66 SETTABLEKS                       R5 R18 K10 ["Cells"]
-       68 SETTABLEKS                       R14 R18 K11 ["CellGroups"]
-       70 DUPTABLE                         R19 K24 [{["HeaderComponent"], ["Size"], ["Collapsible"] = False}]
-       71 GETUPVAL                         R20 15
-       72 SETTABLEKS                       R20 R19 K20 ["HeaderComponent"]
-       74 GETIMPORT                        R20 K27 [UDim2.new]
-       76 LOADN                            R21 1
-       77 LOADN                            R22 0
-       78 LOADN                            R23 0
-       79 GETUPVAL                         R24 6
-       80 GETTABLEKS                       R24 R24 K28 ["SectionHeaderHeight"]
-       82 CALL                             R20 4 1
-       83 SETTABLEKS                       R20 R19 K21 ["Size"]
-       85 SETTABLEKS                       R19 R18 K12 ["CellGroupHeader"]
-       87 GETIMPORT                        R19 K30 [UDim2.fromOffset]
-       89 MOVE                             R20 R7
-       90 MOVE                             R21 R8
-       91 CALL                             R19 2 1
-       92 SETTABLEKS                       R19 R18 K13 ["CellSize"]
-       94 JUMPIFNOT                        R11 ; [+2]
-       95 MOVE                             R19 R9
-       96 JUMP                             ; [+3]
-       97 GETUPVAL                         R19 6
-       98 GETTABLEKS                       R19 R19 K31 ["GridCellPadding"]
-      100 SETTABLEKS                       R19 R18 K14 ["CellPadding"]
-      102 NEWCLOSURE                       R19 P1
-      103 CAPTURE                          VAL R4
-      104 SETTABLEKS                       R19 R18 K15 ["GetCellProps"]
-      106 GETUPVAL                         R19 16
-      107 SETTABLEKS                       R19 R18 K16 ["CellComponent"]
-      109 NEWCLOSURE                       R19 P2
-      110 CAPTURE                          VAL R2
-      111 SETTABLEKS                       R19 R18 K17 ["OnLoadRange"]
-      113 SETTABLEKS                       R13 R18 K18 ["ref"]
-      115 CALL                             R16 2 1
-      116 SETTABLEKS                       R16 R15 K7 ["View"]
-      118 GETUPVAL                         R16 13
-      119 GETTABLEKS                       R16 R16 K9 ["createElement"]
-      121 GETUPVAL                         R17 17
-      122 GETTABLEKS                       R17 R17 K7 ["View"]
-      124 DUPTABLE                         R18 K40 [{["LayoutOrder"], ["onActivated"], ["onSecondaryActivated"], ["stateLayer"], ["tag"] = "col align-x-center fill size-full", ["testId"] = "content-grid"}]
-      125 GETTABLEKS                       R19 R0 K32 ["LayoutOrder"]
-      127 SETTABLEKS                       R19 R18 K32 ["LayoutOrder"]
-      129 NEWCLOSURE                       R19 P3
-      130 CAPTURE                          VAL R1
-      131 CAPTURE                          UPVAL U9
-      132 SETTABLEKS                       R19 R18 K33 ["onActivated"]
-      134 NEWCLOSURE                       R19 P4
-      135 CAPTURE                          VAL R1
-      136 CAPTURE                          UPVAL U9
-      137 CAPTURE                          VAL R12
-      138 SETTABLEKS                       R19 R18 K34 ["onSecondaryActivated"]
-      140 DUPTABLE                         R19 K42 [{"affordance"}]
-      141 GETUPVAL                         R20 17
-      142 GETTABLEKS                       R20 R20 K43 ["Enums"]
-      144 GETTABLEKS                       R20 R20 K44 ["StateLayerAffordance"]
-      146 GETTABLEKS                       R20 R20 K45 ["None"]
-      148 SETTABLEKS                       R20 R19 K41 ["affordance"]
-      150 SETTABLEKS                       R19 R18 K35 ["stateLayer"]
-      152 MOVE                             R19 R15
-      153 CALL                             R16 3 -1
-      154 RETURN                           R16 -1
+       46 GETTABLEKS                       R14 R14 K5 ["MenuContext"]
+       48 GETTABLEKS                       R14 R14 K6 ["Asset"]
+       50 CALL                             R13 1 1
+       51 GETUPVAL                         R14 12
+       52 LOADNIL                          R15
+       53 CALL                             R14 1 1
+       54 GETUPVAL                         R15 13
+       55 NEWCLOSURE                       R16 P0
+       56 CAPTURE                          VAL R14
+       57 CAPTURE                          VAL R3
+       58 NEWTABLE                         R17 0 1
+       60 GETTABLEKS                       R18 R14 K7 ["current"]
+       62 SETLIST                          R17 R18 1 [1]
+       64 CALL                             R15 2 0
+       65 GETUPVAL                         R15 14
+       66 CALL                             R15 0 1
+       67 GETTABLEKS                       R15 R15 K8 ["Groups"]
+       69 DUPTABLE                         R16 K10 [{"View"}]
+       70 GETUPVAL                         R17 15
+       71 GETTABLEKS                       R17 R17 K11 ["createElement"]
+       73 GETUPVAL                         R18 16
+       74 DUPTABLE                         R19 K21 [{"Cells", "CellGroups", "CellGroupHeader", "CellSize", "CellPadding", "GetCellProps", "CellComponent", "OnLoadRange", "ref"}]
+       75 SETTABLEKS                       R5 R19 K12 ["Cells"]
+       77 SETTABLEKS                       R15 R19 K13 ["CellGroups"]
+       79 DUPTABLE                         R20 K26 [{["HeaderComponent"], ["Size"], ["Collapsible"] = False}]
+       80 GETUPVAL                         R21 17
+       81 SETTABLEKS                       R21 R20 K22 ["HeaderComponent"]
+       83 GETIMPORT                        R21 K29 [UDim2.new]
+       85 LOADN                            R22 1
+       86 LOADN                            R23 0
+       87 LOADN                            R24 0
+       88 GETUPVAL                         R25 7
+       89 GETTABLEKS                       R25 R25 K30 ["SectionHeaderHeight"]
+       91 CALL                             R21 4 1
+       92 SETTABLEKS                       R21 R20 K23 ["Size"]
+       94 SETTABLEKS                       R20 R19 K14 ["CellGroupHeader"]
+       96 GETIMPORT                        R20 K32 [UDim2.fromOffset]
+       98 MOVE                             R21 R7
+       99 MOVE                             R22 R9
+      100 CALL                             R20 2 1
+      101 SETTABLEKS                       R20 R19 K15 ["CellSize"]
+      103 JUMPIFNOT                        R12 ; [+2]
+      104 MOVE                             R20 R10
+      105 JUMP                             ; [+3]
+      106 GETUPVAL                         R20 7
+      107 GETTABLEKS                       R20 R20 K33 ["GridCellPadding"]
+      109 SETTABLEKS                       R20 R19 K16 ["CellPadding"]
+      111 NEWCLOSURE                       R20 P1
+      112 CAPTURE                          VAL R4
+      113 SETTABLEKS                       R20 R19 K17 ["GetCellProps"]
+      115 GETUPVAL                         R20 18
+      116 SETTABLEKS                       R20 R19 K18 ["CellComponent"]
+      118 NEWCLOSURE                       R20 P2
+      119 CAPTURE                          VAL R2
+      120 SETTABLEKS                       R20 R19 K19 ["OnLoadRange"]
+      122 SETTABLEKS                       R14 R19 K20 ["ref"]
+      124 CALL                             R17 2 1
+      125 SETTABLEKS                       R17 R16 K9 ["View"]
+      127 GETUPVAL                         R17 15
+      128 GETTABLEKS                       R17 R17 K11 ["createElement"]
+      130 GETUPVAL                         R18 19
+      131 GETTABLEKS                       R18 R18 K9 ["View"]
+      133 DUPTABLE                         R19 K42 [{["LayoutOrder"], ["onActivated"], ["onSecondaryActivated"], ["stateLayer"], ["tag"] = "col align-x-center fill size-full", ["testId"] = "content-grid"}]
+      134 GETTABLEKS                       R20 R0 K34 ["LayoutOrder"]
+      136 SETTABLEKS                       R20 R19 K34 ["LayoutOrder"]
+      138 NEWCLOSURE                       R20 P3
+      139 CAPTURE                          VAL R1
+      140 CAPTURE                          UPVAL U11
+      141 SETTABLEKS                       R20 R19 K35 ["onActivated"]
+      143 NEWCLOSURE                       R20 P4
+      144 CAPTURE                          VAL R1
+      145 CAPTURE                          UPVAL U11
+      146 CAPTURE                          VAL R13
+      147 SETTABLEKS                       R20 R19 K36 ["onSecondaryActivated"]
+      149 DUPTABLE                         R20 K44 [{"affordance"}]
+      150 GETUPVAL                         R21 19
+      151 GETTABLEKS                       R21 R21 K45 ["Enums"]
+      153 GETTABLEKS                       R21 R21 K46 ["StateLayerAffordance"]
+      155 GETTABLEKS                       R21 R21 K47 ["None"]
+      157 SETTABLEKS                       R21 R20 K43 ["affordance"]
+      159 SETTABLEKS                       R20 R19 K37 ["stateLayer"]
+      161 MOVE                             R20 R16
+      162 CALL                             R17 3 -1
+      163 RETURN                           R17 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -258,23 +266,35 @@ MAIN:
       146 GETTABLEKS                       R21 R21 K26 ["Hooks"]
       148 GETTABLEKS                       R21 R21 K32 ["useSearchSections"]
       150 CALL                             R20 1 1
-      151 DUPCLOSURE                       R21 K33 [PROTO_6]
-      152 CAPTURE                          VAL R10
-      153 CAPTURE                          VAL R11
-      154 CAPTURE                          VAL R12
-      155 CAPTURE                          VAL R16
-      156 CAPTURE                          VAL R18
-      157 CAPTURE                          VAL R19
-      158 CAPTURE                          VAL R4
-      159 CAPTURE                          VAL R17
-      160 CAPTURE                          VAL R15
-      161 CAPTURE                          VAL R5
-      162 CAPTURE                          VAL R14
-      163 CAPTURE                          VAL R13
-      164 CAPTURE                          VAL R20
-      165 CAPTURE                          VAL R3
-      166 CAPTURE                          VAL R7
-      167 CAPTURE                          VAL R9
-      168 CAPTURE                          VAL R8
-      169 CAPTURE                          VAL R1
-      170 RETURN                           R21 1
+      151 GETIMPORT                        R21 K5 [require]
+      153 GETTABLEKS                       R22 R0 K10 ["Src"]
+      155 GETTABLEKS                       R22 R22 K33 ["Flags"]
+      157 GETTABLEKS                       R22 R22 K34 ["getFFlagAmrGridAssetNameTwoLine"]
+      159 CALL                             R21 1 1
+      160 GETIMPORT                        R22 K5 [require]
+      162 GETTABLEKS                       R23 R0 K10 ["Src"]
+      164 GETTABLEKS                       R23 R23 K11 ["Resources"]
+      166 GETTABLEKS                       R23 R23 K35 ["PluginStyles"]
+      168 CALL                             R22 1 1
+      169 DUPCLOSURE                       R23 K36 [PROTO_6]
+      170 CAPTURE                          VAL R10
+      171 CAPTURE                          VAL R11
+      172 CAPTURE                          VAL R12
+      173 CAPTURE                          VAL R16
+      174 CAPTURE                          VAL R18
+      175 CAPTURE                          VAL R19
+      176 CAPTURE                          VAL R21
+      177 CAPTURE                          VAL R4
+      178 CAPTURE                          VAL R22
+      179 CAPTURE                          VAL R17
+      180 CAPTURE                          VAL R15
+      181 CAPTURE                          VAL R5
+      182 CAPTURE                          VAL R14
+      183 CAPTURE                          VAL R13
+      184 CAPTURE                          VAL R20
+      185 CAPTURE                          VAL R3
+      186 CAPTURE                          VAL R7
+      187 CAPTURE                          VAL R9
+      188 CAPTURE                          VAL R8
+      189 CAPTURE                          VAL R1
+      190 RETURN                           R23 1

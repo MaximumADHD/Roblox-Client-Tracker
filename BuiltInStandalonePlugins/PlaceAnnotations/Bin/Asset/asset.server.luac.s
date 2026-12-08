@@ -90,82 +90,80 @@ MAIN:
       103 LOADK                            R9 K4 ["PlaceAnnotations"]
       104 SETTABLEKS                       R9 R8 K32 ["Name"]
       106 GETIMPORT                        R9 K14 [game]
-      108 LOADK                            R11 K33 ["CoreGui"]
-      109 NAMECALL                         R9 R9 K16 ["GetService"]
-      111 CALL                             R9 2 1
-      112 SETTABLEKS                       R9 R8 K34 ["Parent"]
-      114 GETIMPORT                        R9 K30 [Instance.new]
-      116 LOADK                            R10 K35 ["ScreenGui"]
-      117 CALL                             R9 1 1
-      118 LOADK                            R10 K36 ["PlaceAnnotationsGui"]
-      119 SETTABLEKS                       R10 R9 K32 ["Name"]
-      121 SETTABLEKS                       R8 R9 K34 ["Parent"]
-      123 GETIMPORT                        R10 K40 [Enum.ZIndexBehavior.Sibling]
-      125 SETTABLEKS                       R10 R9 K38 ["ZIndexBehavior"]
-      127 GETTABLEKS                       R10 R5 K41 ["createRoot"]
-      129 MOVE                             R11 R9
-      130 CALL                             R10 1 1
-      131 GETTABLEKS                       R13 R6 K42 ["createElement"]
-      133 MOVE                             R14 R7
-      134 DUPTABLE                         R15 K44 [{"Plugin"}]
-      135 GETIMPORT                        R16 K1 [plugin]
-      137 SETTABLEKS                       R16 R15 K43 ["Plugin"]
-      139 CALL                             R13 2 -1
-      140 NAMECALL                         R11 R10 K45 ["render"]
-      142 CALL                             R11 -1 0
-      143 GETIMPORT                        R11 K1 [plugin]
-      145 GETTABLEKS                       R11 R11 K46 ["Unloading"]
-      147 NEWCLOSURE                       R13 P0
-      148 CAPTURE                          REF R10
-      149 CAPTURE                          REF R8
-      150 NAMECALL                         R11 R11 K47 ["Connect"]
-      152 CALL                             R11 2 0
-      153 GETIMPORT                        R11 K1 [plugin]
-      155 GETTABLEKS                       R13 R3 K48 ["PlaceIdKey"]
-      157 GETIMPORT                        R14 K14 [game]
-      159 GETTABLEKS                       R14 R14 K49 ["PlaceId"]
-      161 NAMECALL                         R11 R11 K22 ["SetItem"]
-      163 CALL                             R11 3 0
-      164 GETIMPORT                        R11 K1 [plugin]
-      166 GETTABLEKS                       R13 R3 K50 ["UniverseIdKey"]
-      168 GETIMPORT                        R14 K14 [game]
-      170 GETTABLEKS                       R14 R14 K51 ["GameId"]
-      172 NAMECALL                         R11 R11 K22 ["SetItem"]
-      174 CALL                             R11 3 0
-      175 GETIMPORT                        R11 K14 [game]
-      177 LOADK                            R13 K52 ["StudioService"]
-      178 NAMECALL                         R11 R11 K16 ["GetService"]
-      180 CALL                             R11 2 1
-      181 GETIMPORT                        R12 K1 [plugin]
-      183 GETTABLEKS                       R14 R3 K53 ["UserIdKey"]
-      185 NAMECALL                         R15 R11 K54 ["GetUserId"]
-      187 CALL                             R15 1 -1
-      188 NAMECALL                         R12 R12 K22 ["SetItem"]
-      190 CALL                             R12 -1 0
-      191 GETIMPORT                        R12 K7 [require]
-      193 GETTABLEKS                       R13 R0 K55 ["Bin"]
-      195 GETTABLEKS                       R13 R13 K56 ["Common"]
-      197 GETTABLEKS                       R13 R13 K57 ["pluginType"]
-      199 CALL                             R12 1 1
-      200 GETTABLEKS                       R13 R12 K58 ["get"]
-      202 CALL                             R13 0 1
-      203 GETTABLEKS                       R14 R12 K59 ["Asset"]
-      205 JUMPIFEQ                         R13 R14 ; [+3]
-      207 CLOSEUPVALS                      R8
-      208 RETURN                           R0 0
-      209 GETIMPORT                        R13 K7 [require]
-      211 GETTABLEKS                       R14 R0 K55 ["Bin"]
-      213 GETTABLEKS                       R14 R14 K56 ["Common"]
-      215 GETTABLEKS                       R14 R14 K60 ["setup"]
-      217 CALL                             R13 1 1
-      218 GETIMPORT                        R14 K7 [require]
-      220 GETTABLEKS                       R15 R0 K55 ["Bin"]
-      222 GETTABLEKS                       R15 R15 K56 ["Common"]
-      224 GETTABLEKS                       R15 R15 K61 ["setupMain"]
-      226 CALL                             R14 1 1
-      227 MOVE                             R15 R13
-      228 GETIMPORT                        R16 K1 [plugin]
-      230 MOVE                             R17 R14
-      231 CALL                             R15 2 0
-      232 CLOSEUPVALS                      R8
-      233 RETURN                           R0 0
+      108 GETTABLEKS                       R9 R9 K33 ["CoreGui"]
+      110 SETTABLEKS                       R9 R8 K34 ["Parent"]
+      112 GETIMPORT                        R9 K30 [Instance.new]
+      114 LOADK                            R10 K35 ["ScreenGui"]
+      115 CALL                             R9 1 1
+      116 LOADK                            R10 K36 ["PlaceAnnotationsGui"]
+      117 SETTABLEKS                       R10 R9 K32 ["Name"]
+      119 SETTABLEKS                       R8 R9 K34 ["Parent"]
+      121 GETIMPORT                        R10 K40 [Enum.ZIndexBehavior.Sibling]
+      123 SETTABLEKS                       R10 R9 K38 ["ZIndexBehavior"]
+      125 GETTABLEKS                       R10 R5 K41 ["createRoot"]
+      127 MOVE                             R11 R9
+      128 CALL                             R10 1 1
+      129 GETTABLEKS                       R13 R6 K42 ["createElement"]
+      131 MOVE                             R14 R7
+      132 DUPTABLE                         R15 K44 [{"Plugin"}]
+      133 GETIMPORT                        R16 K1 [plugin]
+      135 SETTABLEKS                       R16 R15 K43 ["Plugin"]
+      137 CALL                             R13 2 -1
+      138 NAMECALL                         R11 R10 K45 ["render"]
+      140 CALL                             R11 -1 0
+      141 GETIMPORT                        R11 K1 [plugin]
+      143 GETTABLEKS                       R11 R11 K46 ["Unloading"]
+      145 NEWCLOSURE                       R13 P0
+      146 CAPTURE                          REF R10
+      147 CAPTURE                          REF R8
+      148 NAMECALL                         R11 R11 K47 ["Connect"]
+      150 CALL                             R11 2 0
+      151 GETIMPORT                        R11 K1 [plugin]
+      153 GETTABLEKS                       R13 R3 K48 ["PlaceIdKey"]
+      155 GETIMPORT                        R14 K14 [game]
+      157 GETTABLEKS                       R14 R14 K49 ["PlaceId"]
+      159 NAMECALL                         R11 R11 K22 ["SetItem"]
+      161 CALL                             R11 3 0
+      162 GETIMPORT                        R11 K1 [plugin]
+      164 GETTABLEKS                       R13 R3 K50 ["UniverseIdKey"]
+      166 GETIMPORT                        R14 K14 [game]
+      168 GETTABLEKS                       R14 R14 K51 ["GameId"]
+      170 NAMECALL                         R11 R11 K22 ["SetItem"]
+      172 CALL                             R11 3 0
+      173 GETIMPORT                        R11 K14 [game]
+      175 LOADK                            R13 K52 ["StudioService"]
+      176 NAMECALL                         R11 R11 K16 ["GetService"]
+      178 CALL                             R11 2 1
+      179 GETIMPORT                        R12 K1 [plugin]
+      181 GETTABLEKS                       R14 R3 K53 ["UserIdKey"]
+      183 NAMECALL                         R15 R11 K54 ["GetUserId"]
+      185 CALL                             R15 1 -1
+      186 NAMECALL                         R12 R12 K22 ["SetItem"]
+      188 CALL                             R12 -1 0
+      189 GETIMPORT                        R12 K7 [require]
+      191 GETTABLEKS                       R13 R0 K55 ["Bin"]
+      193 GETTABLEKS                       R13 R13 K56 ["Common"]
+      195 GETTABLEKS                       R13 R13 K57 ["pluginType"]
+      197 CALL                             R12 1 1
+      198 GETTABLEKS                       R13 R12 K58 ["get"]
+      200 CALL                             R13 0 1
+      201 GETTABLEKS                       R14 R12 K59 ["Asset"]
+      203 JUMPIFEQ                         R13 R14 ; [+3]
+      205 CLOSEUPVALS                      R8
+      206 RETURN                           R0 0
+      207 GETIMPORT                        R13 K7 [require]
+      209 GETTABLEKS                       R14 R0 K55 ["Bin"]
+      211 GETTABLEKS                       R14 R14 K56 ["Common"]
+      213 GETTABLEKS                       R14 R14 K60 ["setup"]
+      215 CALL                             R13 1 1
+      216 GETIMPORT                        R14 K7 [require]
+      218 GETTABLEKS                       R15 R0 K55 ["Bin"]
+      220 GETTABLEKS                       R15 R15 K56 ["Common"]
+      222 GETTABLEKS                       R15 R15 K61 ["setupMain"]
+      224 CALL                             R14 1 1
+      225 MOVE                             R15 R13
+      226 GETIMPORT                        R16 K1 [plugin]
+      228 MOVE                             R17 R14
+      229 CALL                             R15 2 0
+      230 CLOSEUPVALS                      R8
+      231 RETURN                           R0 0

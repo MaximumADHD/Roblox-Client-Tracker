@@ -119,91 +119,95 @@ PROTO_3:
        48 SETTABLEKS                       R11 R10 K19 ["VerticalAlignment"]
        50 GETIMPORT                        R11 K31 [Enum.HorizontalAlignment.Center]
        52 SETTABLEKS                       R11 R10 K20 ["HorizontalAlignment"]
-       54 GETIMPORT                        R11 K34 [UDim2.fromScale]
+       54 GETIMPORT                        R11 K34 [UDim2.new]
        56 LOADN                            R12 1
-       57 LOADN                            R13 1
-       58 CALL                             R11 2 1
-       59 SETTABLEKS                       R11 R10 K21 ["Size"]
-       61 GETTABLEKS                       R11 R4 K35 ["FailureWidget"]
-       63 GETTABLEKS                       R11 R11 K22 ["Padding"]
-       65 SETTABLEKS                       R11 R10 K22 ["Padding"]
-       67 DUPTABLE                         R11 K38 [{"Title", "Messages"}]
-       68 GETUPVAL                         R12 0
-       69 GETTABLEKS                       R12 R12 K15 ["createElement"]
-       71 GETUPVAL                         R13 1
-       72 DUPTABLE                         R14 K40 [{["Layout"], ["VerticalAlignment"], ["HorizontalAlignment"], ["AutomaticSize"], ["LayoutOrder"] = 1}]
-       73 GETIMPORT                        R15 K27 [Enum.FillDirection.Vertical]
-       75 SETTABLEKS                       R15 R14 K18 ["Layout"]
-       77 GETIMPORT                        R15 K29 [Enum.VerticalAlignment.Top]
-       79 SETTABLEKS                       R15 R14 K19 ["VerticalAlignment"]
-       81 GETIMPORT                        R15 K31 [Enum.HorizontalAlignment.Center]
-       83 SETTABLEKS                       R15 R14 K20 ["HorizontalAlignment"]
-       85 GETIMPORT                        R15 K42 [Enum.AutomaticSize.Y]
-       87 SETTABLEKS                       R15 R14 K39 ["AutomaticSize"]
-       89 DUPTABLE                         R15 K45 [{"Text", "Description"}]
-       90 GETUPVAL                         R16 0
-       91 GETTABLEKS                       R16 R16 K15 ["createElement"]
-       93 GETUPVAL                         R17 2
-       94 DUPTABLE                         R18 K48 [{["LayoutOrder"] = 1, ["Size"], ["Text"], ["TextSize"], ["TextXAlignment"], ["TextColor"]}]
-       95 GETTABLEKS                       R19 R4 K49 ["TextLabelSize"]
-       97 SETTABLEKS                       R19 R18 K21 ["Size"]
-       99 LOADK                            R21 K10 ["Upload"]
-      100 LOADK                            R22 K50 ["Failure"]
-      101 NAMECALL                         R19 R2 K12 ["getText"]
-      103 CALL                             R19 3 1
-      104 SETTABLEKS                       R19 R18 K43 ["Text"]
-      106 GETTABLEKS                       R19 R4 K5 ["TextSize"]
-      108 SETTABLEKS                       R19 R18 K5 ["TextSize"]
-      110 GETTABLEKS                       R19 R4 K51 ["TextAlignment"]
-      112 SETTABLEKS                       R19 R18 K46 ["TextXAlignment"]
-      114 GETTABLEKS                       R19 R4 K52 ["FailureColor"]
-      116 SETTABLEKS                       R19 R18 K47 ["TextColor"]
-      118 CALL                             R16 2 1
-      119 SETTABLEKS                       R16 R15 K43 ["Text"]
-      121 GETUPVAL                         R16 0
-      122 GETTABLEKS                       R16 R16 K15 ["createElement"]
-      124 GETUPVAL                         R17 2
-      125 DUPTABLE                         R18 K55 [{["LayoutOrder"] = 2, ["Size"], ["Text"], ["TextSize"], ["TextXAlignment"], ["Font"]}]
-      126 GETTABLEKS                       R19 R4 K49 ["TextLabelSize"]
-      128 SETTABLEKS                       R19 R18 K21 ["Size"]
-      130 SETTABLEKS                       R6 R18 K43 ["Text"]
-      132 GETTABLEKS                       R19 R4 K6 ["SubtextSize"]
-      134 SETTABLEKS                       R19 R18 K5 ["TextSize"]
-      136 GETTABLEKS                       R19 R4 K51 ["TextAlignment"]
-      138 SETTABLEKS                       R19 R18 K46 ["TextXAlignment"]
-      140 GETTABLEKS                       R19 R4 K56 ["BoldFont"]
-      142 SETTABLEKS                       R19 R18 K54 ["Font"]
-      144 CALL                             R16 2 1
-      145 SETTABLEKS                       R16 R15 K44 ["Description"]
-      147 CALL                             R12 3 1
-      148 SETTABLEKS                       R12 R11 K36 ["Title"]
-      150 GETUPVAL                         R12 0
-      151 GETTABLEKS                       R12 R12 K15 ["createElement"]
-      153 GETUPVAL                         R13 3
-      154 DUPTABLE                         R14 K60 [{["LayoutOrder"] = 2, ["Size"], ["CanvasSize"], ["ScrollingDirection"], ["AutomaticCanvasSize"], ["Layout"]}]
-      155 GETIMPORT                        R15 K62 [UDim2.new]
-      157 LOADN                            R16 1
-      158 LOADN                            R17 0
-      159 LOADN                            R18 1
-      160 MINUS                            R19 R5
-      161 CALL                             R15 4 1
-      162 SETTABLEKS                       R15 R14 K21 ["Size"]
-      164 GETIMPORT                        R15 K34 [UDim2.fromScale]
-      166 LOADN                            R16 1
-      167 LOADN                            R17 1
-      168 CALL                             R15 2 1
-      169 SETTABLEKS                       R15 R14 K57 ["CanvasSize"]
-      171 GETIMPORT                        R15 K63 [Enum.ScrollingDirection.Y]
-      173 SETTABLEKS                       R15 R14 K58 ["ScrollingDirection"]
-      175 GETIMPORT                        R15 K42 [Enum.AutomaticSize.Y]
-      177 SETTABLEKS                       R15 R14 K59 ["AutomaticCanvasSize"]
-      179 GETIMPORT                        R15 K27 [Enum.FillDirection.Vertical]
-      181 SETTABLEKS                       R15 R14 K18 ["Layout"]
-      183 MOVE                             R15 R7
-      184 CALL                             R12 3 1
-      185 SETTABLEKS                       R12 R11 K37 ["Messages"]
-      187 CALL                             R8 3 -1
-      188 RETURN                           R8 -1
+       57 LOADN                            R13 0
+       58 LOADN                            R14 1
+       59 LOADN                            R15 0
+       60 CALL                             R11 4 1
+       61 SETTABLEKS                       R11 R10 K21 ["Size"]
+       63 GETTABLEKS                       R11 R4 K35 ["FailureWidget"]
+       65 GETTABLEKS                       R11 R11 K22 ["Padding"]
+       67 SETTABLEKS                       R11 R10 K22 ["Padding"]
+       69 DUPTABLE                         R11 K38 [{"Title", "Messages"}]
+       70 GETUPVAL                         R12 0
+       71 GETTABLEKS                       R12 R12 K15 ["createElement"]
+       73 GETUPVAL                         R13 1
+       74 DUPTABLE                         R14 K40 [{["Layout"], ["VerticalAlignment"], ["HorizontalAlignment"], ["AutomaticSize"], ["LayoutOrder"] = 1}]
+       75 GETIMPORT                        R15 K27 [Enum.FillDirection.Vertical]
+       77 SETTABLEKS                       R15 R14 K18 ["Layout"]
+       79 GETIMPORT                        R15 K29 [Enum.VerticalAlignment.Top]
+       81 SETTABLEKS                       R15 R14 K19 ["VerticalAlignment"]
+       83 GETIMPORT                        R15 K31 [Enum.HorizontalAlignment.Center]
+       85 SETTABLEKS                       R15 R14 K20 ["HorizontalAlignment"]
+       87 GETIMPORT                        R15 K42 [Enum.AutomaticSize.Y]
+       89 SETTABLEKS                       R15 R14 K39 ["AutomaticSize"]
+       91 DUPTABLE                         R15 K45 [{"Text", "Description"}]
+       92 GETUPVAL                         R16 0
+       93 GETTABLEKS                       R16 R16 K15 ["createElement"]
+       95 GETUPVAL                         R17 2
+       96 DUPTABLE                         R18 K48 [{["LayoutOrder"] = 1, ["Size"], ["Text"], ["TextSize"], ["TextXAlignment"], ["TextColor"]}]
+       97 GETTABLEKS                       R19 R4 K49 ["TextLabelSize"]
+       99 SETTABLEKS                       R19 R18 K21 ["Size"]
+      101 LOADK                            R21 K10 ["Upload"]
+      102 LOADK                            R22 K50 ["Failure"]
+      103 NAMECALL                         R19 R2 K12 ["getText"]
+      105 CALL                             R19 3 1
+      106 SETTABLEKS                       R19 R18 K43 ["Text"]
+      108 GETTABLEKS                       R19 R4 K5 ["TextSize"]
+      110 SETTABLEKS                       R19 R18 K5 ["TextSize"]
+      112 GETTABLEKS                       R19 R4 K51 ["TextAlignment"]
+      114 SETTABLEKS                       R19 R18 K46 ["TextXAlignment"]
+      116 GETTABLEKS                       R19 R4 K52 ["FailureColor"]
+      118 SETTABLEKS                       R19 R18 K47 ["TextColor"]
+      120 CALL                             R16 2 1
+      121 SETTABLEKS                       R16 R15 K43 ["Text"]
+      123 GETUPVAL                         R16 0
+      124 GETTABLEKS                       R16 R16 K15 ["createElement"]
+      126 GETUPVAL                         R17 2
+      127 DUPTABLE                         R18 K55 [{["LayoutOrder"] = 2, ["Size"], ["Text"], ["TextSize"], ["TextXAlignment"], ["Font"]}]
+      128 GETTABLEKS                       R19 R4 K49 ["TextLabelSize"]
+      130 SETTABLEKS                       R19 R18 K21 ["Size"]
+      132 SETTABLEKS                       R6 R18 K43 ["Text"]
+      134 GETTABLEKS                       R19 R4 K6 ["SubtextSize"]
+      136 SETTABLEKS                       R19 R18 K5 ["TextSize"]
+      138 GETTABLEKS                       R19 R4 K51 ["TextAlignment"]
+      140 SETTABLEKS                       R19 R18 K46 ["TextXAlignment"]
+      142 GETTABLEKS                       R19 R4 K56 ["BoldFont"]
+      144 SETTABLEKS                       R19 R18 K54 ["Font"]
+      146 CALL                             R16 2 1
+      147 SETTABLEKS                       R16 R15 K44 ["Description"]
+      149 CALL                             R12 3 1
+      150 SETTABLEKS                       R12 R11 K36 ["Title"]
+      152 GETUPVAL                         R12 0
+      153 GETTABLEKS                       R12 R12 K15 ["createElement"]
+      155 GETUPVAL                         R13 3
+      156 DUPTABLE                         R14 K60 [{["LayoutOrder"] = 2, ["Size"], ["CanvasSize"], ["ScrollingDirection"], ["AutomaticCanvasSize"], ["Layout"]}]
+      157 GETIMPORT                        R15 K34 [UDim2.new]
+      159 LOADN                            R16 1
+      160 LOADN                            R17 0
+      161 LOADN                            R18 1
+      162 MINUS                            R19 R5
+      163 CALL                             R15 4 1
+      164 SETTABLEKS                       R15 R14 K21 ["Size"]
+      166 GETIMPORT                        R15 K34 [UDim2.new]
+      168 LOADN                            R16 1
+      169 LOADN                            R17 0
+      170 LOADN                            R18 1
+      171 LOADN                            R19 0
+      172 CALL                             R15 4 1
+      173 SETTABLEKS                       R15 R14 K57 ["CanvasSize"]
+      175 GETIMPORT                        R15 K61 [Enum.ScrollingDirection.Y]
+      177 SETTABLEKS                       R15 R14 K58 ["ScrollingDirection"]
+      179 GETIMPORT                        R15 K42 [Enum.AutomaticSize.Y]
+      181 SETTABLEKS                       R15 R14 K59 ["AutomaticCanvasSize"]
+      183 GETIMPORT                        R15 K27 [Enum.FillDirection.Vertical]
+      185 SETTABLEKS                       R15 R14 K18 ["Layout"]
+      187 MOVE                             R15 R7
+      188 CALL                             R12 3 1
+      189 SETTABLEKS                       R12 R11 K37 ["Messages"]
+      191 CALL                             R8 3 -1
+      192 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

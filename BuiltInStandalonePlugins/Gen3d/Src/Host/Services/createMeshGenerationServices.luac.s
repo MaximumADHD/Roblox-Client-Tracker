@@ -441,36 +441,25 @@ PROTO_16:
        21 GETTABLEKS                       R5 R5 K7 ["GenerationType"]
        23 GETTABLEKS                       R5 R5 K8 ["GenerateMesh"]
        25 CALL                             R2 3 0
-       26 GETTABLEKS                       R2 R0 K9 ["cframe"]
-       28 JUMPIFNOT                        R2 ; [+13]
-       29 GETUPVAL                         R4 3
-       30 GETTABLEKS                       R4 R4 K10 ["PlacementOps"]
-       32 GETTABLEKS                       R4 R4 K11 ["computeCenteredPivot"]
-       34 MOVE                             R5 R1
-       35 GETTABLEKS                       R6 R0 K9 ["cframe"]
-       37 CALL                             R4 2 -1
-       38 NAMECALL                         R2 R1 K12 ["PivotTo"]
-       40 CALL                             R2 -1 0
-       41 JUMP                             ; [+3]
-       42 GETUPVAL                         R2 4
-       43 MOVE                             R3 R1
-       44 CALL                             R2 1 0
-       45 LOADK                            R2 K13 ["MeshGen-%*"]
-       46 GETTABLEKS                       R4 R0 K4 ["generationId"]
-       48 NAMECALL                         R2 R2 K14 ["format"]
-       50 CALL                             R2 2 1
-       51 GETUPVAL                         R3 5
-       52 GETTABLEKS                       R3 R3 K15 ["startRecording"]
-       54 MOVE                             R4 R2
-       55 LOADK                            R5 K16 ["Insert AI Generated Mesh"]
-       56 CALL                             R3 2 0
-       57 GETUPVAL                         R3 6
-       58 SETTABLEKS                       R3 R1 K17 ["Parent"]
-       60 GETUPVAL                         R3 5
-       61 GETTABLEKS                       R3 R3 K18 ["endRecording"]
-       63 MOVE                             R4 R2
-       64 CALL                             R3 1 0
-       65 RETURN                           R1 1
+       26 GETUPVAL                         R2 4
+       27 MOVE                             R3 R1
+       28 CALL                             R2 1 0
+       29 LOADK                            R2 K9 ["MeshGen-%*"]
+       30 GETTABLEKS                       R4 R0 K4 ["generationId"]
+       32 NAMECALL                         R2 R2 K10 ["format"]
+       34 CALL                             R2 2 1
+       35 GETUPVAL                         R3 5
+       36 GETTABLEKS                       R3 R3 K11 ["startRecording"]
+       38 MOVE                             R4 R2
+       39 LOADK                            R5 K12 ["Insert AI Generated Mesh"]
+       40 CALL                             R3 2 0
+       41 GETUPVAL                         R3 6
+       42 SETTABLEKS                       R3 R1 K13 ["Parent"]
+       44 GETUPVAL                         R3 5
+       45 GETTABLEKS                       R3 R3 K14 ["endRecording"]
+       47 MOVE                             R4 R2
+       48 CALL                             R3 1 0
+       49 RETURN                           R1 1
 
 PROTO_17:
         0 MOVE                             R1 R0

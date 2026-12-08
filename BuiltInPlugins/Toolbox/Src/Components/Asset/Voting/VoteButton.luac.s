@@ -70,56 +70,60 @@ PROTO_3:
        65 JUMP                             ; [+1]
        66 LOADN                            R18 2
        67 SETTABLEKS                       R18 R17 K22 ["LayoutOrder"]
-       69 GETIMPORT                        R18 K24 [UDim2.fromOffset]
-       71 GETUPVAL                         R19 2
-       72 GETTABLEKS                       R19 R19 K25 ["THUMB_ICON_WIDTH"]
-       74 GETUPVAL                         R20 2
-       75 GETTABLEKS                       R20 R20 K26 ["THUMB_ICON_HEIGHT"]
-       77 CALL                             R18 2 1
-       78 SETTABLEKS                       R18 R17 K27 ["Size"]
-       80 LOADB                            R18 0
-       81 SETTABLEKS                       R18 R17 K28 ["AutoButtonColor"]
-       83 GETUPVAL                         R18 1
-       84 GETTABLEKS                       R18 R18 K29 ["Event"]
-       86 GETTABLEKS                       R18 R18 K30 ["MouseEnter"]
-       88 GETTABLEKS                       R19 R0 K31 ["onMouseEntered"]
-       90 SETTABLE                         R19 R17 R18
-       91 GETUPVAL                         R18 1
-       92 GETTABLEKS                       R18 R18 K29 ["Event"]
-       94 GETTABLEKS                       R18 R18 K32 ["MouseLeave"]
-       96 GETTABLEKS                       R19 R0 K33 ["onMouseLeft"]
-       98 SETTABLE                         R19 R17 R18
-       99 GETUPVAL                         R18 1
-      100 GETTABLEKS                       R18 R18 K29 ["Event"]
-      102 GETTABLEKS                       R18 R18 K34 ["MouseButton1Click"]
-      104 SETTABLE                         R9 R17 R18
-      105 DUPTABLE                         R18 K36 [{"Thumb"}]
-      106 GETUPVAL                         R19 1
-      107 GETTABLEKS                       R19 R19 K19 ["createElement"]
-      109 LOADK                            R20 K37 ["ImageLabel"]
-      110 DUPTABLE                         R21 K44 [{["AnchorPoint"], ["Position"], ["Size"], ["Rotation"], ["BackgroundTransparency"] = 1, ["Image"], ["ImageTransparency"]}]
-      111 GETIMPORT                        R22 K46 [Vector2.new]
-      113 LOADK                            R23 K47 [0.5]
-      114 LOADK                            R24 K47 [0.5]
-      115 CALL                             R22 2 1
-      116 SETTABLEKS                       R22 R21 K38 ["AnchorPoint"]
-      118 GETIMPORT                        R22 K49 [UDim2.fromScale]
-      120 LOADK                            R23 K47 [0.5]
-      121 LOADK                            R24 K47 [0.5]
-      122 CALL                             R22 2 1
-      123 SETTABLEKS                       R22 R21 K39 ["Position"]
-      125 SETTABLEKS                       R14 R21 K27 ["Size"]
-      127 SETTABLEKS                       R13 R21 K40 ["Rotation"]
-      129 SETTABLEKS                       R11 R21 K42 ["Image"]
-      131 JUMPIFNOT                        R8 ; [+2]
-      132 LOADN                            R22 0
-      133 JUMP                             ; [+1]
-      134 LOADK                            R22 K50 [0.2]
-      135 SETTABLEKS                       R22 R21 K43 ["ImageTransparency"]
-      137 CALL                             R19 2 1
-      138 SETTABLEKS                       R19 R18 K35 ["Thumb"]
-      140 CALL                             R15 3 -1
-      141 RETURN                           R15 -1
+       69 GETIMPORT                        R18 K14 [UDim2.new]
+       71 LOADN                            R19 0
+       72 GETUPVAL                         R20 2
+       73 GETTABLEKS                       R20 R20 K23 ["THUMB_ICON_WIDTH"]
+       75 LOADN                            R21 0
+       76 GETUPVAL                         R22 2
+       77 GETTABLEKS                       R22 R22 K24 ["THUMB_ICON_HEIGHT"]
+       79 CALL                             R18 4 1
+       80 SETTABLEKS                       R18 R17 K25 ["Size"]
+       82 LOADB                            R18 0
+       83 SETTABLEKS                       R18 R17 K26 ["AutoButtonColor"]
+       85 GETUPVAL                         R18 1
+       86 GETTABLEKS                       R18 R18 K27 ["Event"]
+       88 GETTABLEKS                       R18 R18 K28 ["MouseEnter"]
+       90 GETTABLEKS                       R19 R0 K29 ["onMouseEntered"]
+       92 SETTABLE                         R19 R17 R18
+       93 GETUPVAL                         R18 1
+       94 GETTABLEKS                       R18 R18 K27 ["Event"]
+       96 GETTABLEKS                       R18 R18 K30 ["MouseLeave"]
+       98 GETTABLEKS                       R19 R0 K31 ["onMouseLeft"]
+      100 SETTABLE                         R19 R17 R18
+      101 GETUPVAL                         R18 1
+      102 GETTABLEKS                       R18 R18 K27 ["Event"]
+      104 GETTABLEKS                       R18 R18 K32 ["MouseButton1Click"]
+      106 SETTABLE                         R9 R17 R18
+      107 DUPTABLE                         R18 K34 [{"Thumb"}]
+      108 GETUPVAL                         R19 1
+      109 GETTABLEKS                       R19 R19 K19 ["createElement"]
+      111 LOADK                            R20 K35 ["ImageLabel"]
+      112 DUPTABLE                         R21 K42 [{["AnchorPoint"], ["Position"], ["Size"], ["Rotation"], ["BackgroundTransparency"] = 1, ["Image"], ["ImageTransparency"]}]
+      113 GETIMPORT                        R22 K44 [Vector2.new]
+      115 LOADK                            R23 K45 [0.5]
+      116 LOADK                            R24 K45 [0.5]
+      117 CALL                             R22 2 1
+      118 SETTABLEKS                       R22 R21 K36 ["AnchorPoint"]
+      120 GETIMPORT                        R22 K14 [UDim2.new]
+      122 LOADK                            R23 K45 [0.5]
+      123 LOADN                            R24 0
+      124 LOADK                            R25 K45 [0.5]
+      125 LOADN                            R26 0
+      126 CALL                             R22 4 1
+      127 SETTABLEKS                       R22 R21 K37 ["Position"]
+      129 SETTABLEKS                       R14 R21 K25 ["Size"]
+      131 SETTABLEKS                       R13 R21 K38 ["Rotation"]
+      133 SETTABLEKS                       R11 R21 K40 ["Image"]
+      135 JUMPIFNOT                        R8 ; [+2]
+      136 LOADN                            R22 0
+      137 JUMP                             ; [+1]
+      138 LOADK                            R22 K46 [0.2]
+      139 SETTABLEKS                       R22 R21 K41 ["ImageTransparency"]
+      141 CALL                             R19 2 1
+      142 SETTABLEKS                       R19 R18 K33 ["Thumb"]
+      144 CALL                             R15 3 -1
+      145 RETURN                           R15 -1
 
 MAIN:
         0 PREPVARARGS                      0

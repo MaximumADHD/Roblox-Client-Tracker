@@ -171,9 +171,9 @@ PROTO_7:
       158 SETTABLEKS                       R17 R16 K20 ["TextContainer"]
       160 LOADB                            R17 0
       161 GETTABLEKS                       R18 R8 K36 ["status"]
-      163 JUMPIFNOTEQKS                    R18 K37 ["ok"] ; [+52]
+      163 JUMPIFNOTEQKS                    R18 K37 ["ok"] ; [+54]
       165 MOVE                             R17 R9
-      166 JUMPIFNOT                        R17 ; [+49]
+      166 JUMPIFNOT                        R17 ; [+51]
       167 GETUPVAL                         R17 3
       168 GETTABLEKS                       R17 R17 K12 ["createElement"]
       170 GETUPVAL                         R18 10
@@ -198,18 +198,20 @@ PROTO_7:
       199 MOVE                             R22 R9
       200 CALL                             R20 2 1
       201 SETTABLEKS                       R20 R19 K43 ["SelectedIndex"]
-      203 GETIMPORT                        R20 K53 [UDim2.fromOffset]
-      205 LOADN                            R21 150
-      206 LOADN                            R22 26
-      207 CALL                             R20 2 1
-      208 SETTABLEKS                       R20 R19 K18 ["Size"]
-      210 NAMECALL                         R20 R3 K24 ["getNextOrder"]
-      212 CALL                             R20 1 1
-      213 SETTABLEKS                       R20 R19 K15 ["LayoutOrder"]
-      215 CALL                             R17 2 1
-      216 SETTABLEKS                       R17 R16 K21 ["DropdownMenu"]
-      218 CALL                             R13 3 -1
-      219 RETURN                           R13 -1
+      203 GETIMPORT                        R20 K17 [UDim2.new]
+      205 LOADN                            R21 0
+      206 LOADN                            R22 150
+      207 LOADN                            R23 0
+      208 LOADN                            R24 26
+      209 CALL                             R20 4 1
+      210 SETTABLEKS                       R20 R19 K18 ["Size"]
+      212 NAMECALL                         R20 R3 K24 ["getNextOrder"]
+      214 CALL                             R20 1 1
+      215 SETTABLEKS                       R20 R19 K15 ["LayoutOrder"]
+      217 CALL                             R17 2 1
+      218 SETTABLEKS                       R17 R16 K21 ["DropdownMenu"]
+      220 CALL                             R13 3 -1
+      221 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0

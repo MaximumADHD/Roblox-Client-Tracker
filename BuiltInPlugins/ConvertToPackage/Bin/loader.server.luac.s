@@ -14,76 +14,56 @@ MAIN:
        12 GETTABLEKS                       R0 R0 K4 ["Parent"]
        14 GETTABLEKS                       R0 R0 K4 ["Parent"]
        16 GETIMPORT                        R1 K1 [require]
-       18 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       20 GETTABLEKS                       R2 R2 K7 ["TestLoader"]
-       22 CALL                             R1 1 1
-       23 GETTABLEKS                       R2 R1 K8 ["getDebugFlags"]
-       25 LOADK                            R3 K9 ["ConvertToPackage"]
-       26 CALL                             R2 1 1
-       27 GETTABLEKS                       R2 R2 K10 ["RunUnitTests"]
-       29 JUMPIFNOT                        R2 ; [+5]
-       30 GETIMPORT                        R2 K12 [_G]
-       32 LOADB                            R3 1
-       33 SETTABLEKS                       R3 R2 K13 ["__ROACT_17_COMPAT_LEGACY_ROOT__"]
-       35 GETTABLEKS                       R2 R1 K14 ["launch"]
-       37 LOADK                            R3 K9 ["ConvertToPackage"]
-       38 GETTABLEKS                       R4 R0 K15 ["Src"]
-       40 CALL                             R2 2 0
-       41 GETTABLEKS                       R2 R1 K16 ["isCli"]
-       43 CALL                             R2 0 1
-       44 JUMPIFNOT                        R2 ; [+1]
-       45 RETURN                           R0 0
-       46 GETIMPORT                        R2 K1 [require]
-       48 GETTABLEKS                       R3 R0 K15 ["Src"]
-       50 GETTABLEKS                       R3 R3 K17 ["Util"]
-       52 GETTABLEKS                       R3 R3 K18 ["DebugFlags"]
-       54 CALL                             R2 1 1
-       55 GETTABLEKS                       R3 R2 K19 ["runningUnderCli"]
-       57 CALL                             R3 0 1
-       58 JUMPIFNOT                        R3 ; [+1]
-       59 RETURN                           R0 0
-       60 GETIMPORT                        R3 K1 [require]
-       62 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       64 GETTABLEKS                       R4 R4 K20 ["PluginLoader"]
-       66 CALL                             R3 1 1
-       67 GETTABLEKS                       R4 R3 K21 ["PluginLoaderBuilder"]
-       69 GETTABLEKS                       R5 R0 K15 ["Src"]
-       71 GETTABLEKS                       R5 R5 K22 ["Resources"]
-       73 GETTABLEKS                       R5 R5 K23 ["SourceStrings"]
-       75 GETTABLEKS                       R6 R0 K15 ["Src"]
-       77 GETTABLEKS                       R6 R6 K22 ["Resources"]
-       79 GETTABLEKS                       R6 R6 K24 ["LocalizedStrings"]
-       81 GETIMPORT                        R8 K27 [game]
-       83 LOADK                            R10 K28 ["PackageUIService"]
-       84 NAMECALL                         R8 R8 K29 ["GetService"]
-       86 CALL                             R8 2 1
-       87 ORK                              R7 R8 K25 []
-       88 DUPTABLE                         R8 K39 [{["plugin"], ["pluginName"] = "ConvertToPackage", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["noToolbar"] = True, ["extraTriggers"]}]
-       89 GETIMPORT                        R9 K40 [plugin]
-       91 SETTABLEKS                       R9 R8 K30 ["plugin"]
-       93 SETTABLEKS                       R6 R8 K32 ["translationResourceTable"]
-       95 SETTABLEKS                       R5 R8 K33 ["fallbackResourceTable"]
-       97 NEWTABLE                         R9 1 0
-       99 DUPCLOSURE                       R11 K41 [PROTO_0]
-      100 CAPTURE                          VAL R7
-      101 ORK                              R10 R11 K25 []
-      102 SETTABLEKS                       R10 R9 K42 ["PackageUIService.OnOpenConvertToPackagePlugin"]
-      104 SETTABLEKS                       R9 R8 K38 ["extraTriggers"]
-      106 GETTABLEKS                       R9 R4 K43 ["build"]
-      108 MOVE                             R10 R8
-      109 CALL                             R9 1 1
-      110 GETTABLEKS                       R10 R9 K44 ["pluginLoader"]
-      112 NAMECALL                         R10 R10 K45 ["waitForUserInteraction"]
-      114 CALL                             R10 1 1
-      115 JUMPIF                           R10 ; [+1]
-      116 RETURN                           R0 0
-      117 GETIMPORT                        R11 K1 [require]
-      119 GETIMPORT                        R12 K3 [script]
-      121 GETTABLEKS                       R12 R12 K4 ["Parent"]
-      123 GETTABLEKS                       R12 R12 K46 ["main"]
-      125 CALL                             R11 1 1
-      126 MOVE                             R12 R11
-      127 GETIMPORT                        R13 K40 [plugin]
-      129 MOVE                             R14 R9
-      130 CALL                             R12 2 0
-      131 RETURN                           R0 0
+       18 GETTABLEKS                       R2 R0 K6 ["Src"]
+       20 GETTABLEKS                       R2 R2 K7 ["Util"]
+       22 GETTABLEKS                       R2 R2 K8 ["DebugFlags"]
+       24 CALL                             R1 1 1
+       25 GETTABLEKS                       R2 R1 K9 ["runningUnderCli"]
+       27 CALL                             R2 0 1
+       28 JUMPIFNOT                        R2 ; [+1]
+       29 RETURN                           R0 0
+       30 GETIMPORT                        R2 K1 [require]
+       32 GETTABLEKS                       R3 R0 K10 ["Packages"]
+       34 GETTABLEKS                       R3 R3 K11 ["PluginLoader"]
+       36 CALL                             R2 1 1
+       37 GETTABLEKS                       R3 R2 K12 ["PluginLoaderBuilder"]
+       39 GETTABLEKS                       R4 R0 K6 ["Src"]
+       41 GETTABLEKS                       R4 R4 K13 ["Resources"]
+       43 GETTABLEKS                       R4 R4 K14 ["SourceStrings"]
+       45 GETTABLEKS                       R5 R0 K6 ["Src"]
+       47 GETTABLEKS                       R5 R5 K13 ["Resources"]
+       49 GETTABLEKS                       R5 R5 K15 ["LocalizedStrings"]
+       51 GETIMPORT                        R7 K18 [game]
+       53 LOADK                            R9 K19 ["PackageUIService"]
+       54 NAMECALL                         R7 R7 K20 ["GetService"]
+       56 CALL                             R7 2 1
+       57 ORK                              R6 R7 K16 []
+       58 DUPTABLE                         R7 K31 [{["plugin"], ["pluginName"] = "ConvertToPackage", ["translationResourceTable"], ["fallbackResourceTable"], ["overrideLocaleId"] = , ["localizationNamespace"] = , ["noToolbar"] = True, ["extraTriggers"]}]
+       59 GETIMPORT                        R8 K32 [plugin]
+       61 SETTABLEKS                       R8 R7 K21 ["plugin"]
+       63 SETTABLEKS                       R5 R7 K24 ["translationResourceTable"]
+       65 SETTABLEKS                       R4 R7 K25 ["fallbackResourceTable"]
+       67 NEWTABLE                         R8 1 0
+       69 DUPCLOSURE                       R10 K33 [PROTO_0]
+       70 CAPTURE                          VAL R6
+       71 ORK                              R9 R10 K16 []
+       72 SETTABLEKS                       R9 R8 K34 ["PackageUIService.OnOpenConvertToPackagePlugin"]
+       74 SETTABLEKS                       R8 R7 K30 ["extraTriggers"]
+       76 GETTABLEKS                       R8 R3 K35 ["build"]
+       78 MOVE                             R9 R7
+       79 CALL                             R8 1 1
+       80 GETTABLEKS                       R9 R8 K36 ["pluginLoader"]
+       82 NAMECALL                         R9 R9 K37 ["waitForUserInteraction"]
+       84 CALL                             R9 1 1
+       85 JUMPIF                           R9 ; [+1]
+       86 RETURN                           R0 0
+       87 GETIMPORT                        R10 K1 [require]
+       89 GETIMPORT                        R11 K3 [script]
+       91 GETTABLEKS                       R11 R11 K4 ["Parent"]
+       93 GETTABLEKS                       R11 R11 K38 ["main"]
+       95 CALL                             R10 1 1
+       96 MOVE                             R11 R10
+       97 GETIMPORT                        R12 K32 [plugin]
+       99 MOVE                             R13 R8
+      100 CALL                             R11 2 0
+      101 RETURN                           R0 0

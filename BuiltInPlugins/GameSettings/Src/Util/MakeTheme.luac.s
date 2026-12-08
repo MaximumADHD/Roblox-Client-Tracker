@@ -642,94 +642,96 @@ MAIN:
      1021 SETTABLEKS                       R20 R19 K421 ["chosenGuidelineText"]
      1023 DUPTABLE                         R20 K423 [{["Style"] = "GameSettingsButton", ["PaddingX"] = 40, ["PaddingY"] = 15}]
      1024 SETTABLEKS                       R20 R19 K424 ["openQuestionnaireButton"]
-     1026 JUMPIFNOT                        R11 ; [+15]
+     1026 JUMPIFNOT                        R11 ; [+17]
      1027 DUPTABLE                         R20 K425 [{"Position", "TextSize"}]
-     1028 GETIMPORT                        R21 K427 [UDim2.fromScale]
+     1028 GETIMPORT                        R21 K405 [UDim2.new]
      1030 LOADN                            R22 0
-     1031 LOADK                            R23 K428 [0.2]
-     1032 CALL                             R21 2 1
-     1033 SETTABLEKS                       R21 R20 K417 ["Position"]
-     1035 GETTABLEKS                       R21 R13 K32 ["HeaderLink"]
-     1037 GETTABLEKS                       R21 R21 K38 ["TextSize"]
-     1039 SETTABLEKS                       R21 R20 K38 ["TextSize"]
-     1041 JUMP                             ; [+1]
-     1042 LOADNIL                          R20
-     1043 SETTABLEKS                       R20 R19 K429 ["titleLink"]
-     1045 JUMPIFNOT                        R11 ; [+21]
-     1046 DUPTABLE                         R20 K434 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment"}]
-     1047 GETIMPORT                        R21 K435 [Enum.SortOrder.LayoutOrder]
-     1049 SETTABLEKS                       R21 R20 K430 ["SortOrder"]
-     1051 GETIMPORT                        R21 K437 [Enum.FillDirection.Vertical]
-     1053 SETTABLEKS                       R21 R20 K431 ["FillDirection"]
-     1055 GETIMPORT                        R21 K439 [UDim.new]
-     1057 LOADN                            R22 0
-     1058 LOADN                            R23 16
-     1059 CALL                             R21 2 1
-     1060 SETTABLEKS                       R21 R20 K432 ["Padding"]
-     1062 GETIMPORT                        R21 K440 [Enum.HorizontalAlignment.Left]
-     1064 SETTABLEKS                       R21 R20 K433 ["HorizontalAlignment"]
-     1066 JUMP                             ; [+1]
-     1067 LOADNIL                          R20
-     1068 SETTABLEKS                       R20 R19 K441 ["guidelinesDescriptionListLayout"]
-     1070 JUMPIFNOT                        R11 ; [+28]
-     1071 DUPTABLE                         R20 K447 [{["TextColor3"], ["BackgroundTransparency"] = 1, ["Font"], ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["TextWrapped"] = True, ["TextTransparency"] = 0.25, ["ClipsDescendants"] = True}]
-     1072 GETTABLEKS                       R21 R13 K33 ["Small"]
-     1074 GETTABLEKS                       R21 R21 K40 ["TextColor3"]
-     1076 SETTABLEKS                       R21 R20 K40 ["TextColor3"]
-     1078 GETTABLEKS                       R21 R13 K33 ["Small"]
-     1080 GETTABLEKS                       R21 R21 K37 ["Font"]
-     1082 SETTABLEKS                       R21 R20 K37 ["Font"]
-     1084 GETTABLEKS                       R21 R13 K33 ["Small"]
-     1086 GETTABLEKS                       R21 R21 K38 ["TextSize"]
-     1088 SETTABLEKS                       R21 R20 K38 ["TextSize"]
-     1090 GETIMPORT                        R21 K411 [Enum.TextXAlignment.Left]
-     1092 SETTABLEKS                       R21 R20 K407 ["TextXAlignment"]
-     1094 GETIMPORT                        R21 K413 [Enum.TextYAlignment.Top]
-     1096 SETTABLEKS                       R21 R20 K408 ["TextYAlignment"]
-     1098 JUMP                             ; [+1]
-     1099 LOADNIL                          R20
-     1100 SETTABLEKS                       R20 R19 K448 ["guidelinesDescriptionText"]
-     1102 DUPTABLE                         R20 K450 [{"backgroundColor", "textColor", "padding"}]
-     1103 GETTABLEKS                       R21 R5 K125 ["InputFieldBackground"]
-     1105 SETTABLEKS                       R21 R20 K118 ["backgroundColor"]
-     1107 GETTABLEKS                       R21 R5 K46 ["BrightText"]
-     1109 SETTABLEKS                       R21 R20 K449 ["textColor"]
-     1111 DUPTABLE                         R21 K453 [{["Top"] = 12, ["Bottom"] = 12, ["Left"] = 16, ["Right"] = 16}]
-     1112 SETTABLEKS                       R21 R20 K185 ["padding"]
-     1114 SETTABLEKS                       R20 R19 K454 ["permissionsBanner"]
-     1116 GETTABLEKS                       R20 R7 K62 ["Button"]
-     1118 SETTABLE                         R15 R19 R20
-     1119 GETTABLEKS                       R20 R7 K68 ["Image"]
-     1121 SETTABLE                         R16 R19 R20
-     1122 NEWTABLE                         R20 4 0
-     1124 GETTABLEKS                       R21 R5 K195 ["RadioButtonImage"]
-     1126 LOADK                            R22 K455 ["rbxasset://textures/StudioSharedUI/radio_selected_enabled_dark.png"]
-     1127 SETTABLE                         R22 R20 R21
-     1128 GETTABLEKS                       R21 R5 K196 ["RadioButtonDisabledImage"]
-     1130 LOADK                            R22 K456 ["rbxasset://textures/StudioSharedUI/radio_selected_disabled_dot_dark.png"]
-     1131 SETTABLE                         R22 R20 R21
-     1132 GETTABLEKS                       R21 R5 K235 ["RefreshImage"]
-     1134 LOADK                            R22 K457 ["rbxasset://textures/GameSettings/refresh_dark_theme.png"]
-     1135 SETTABLE                         R22 R20 R21
-     1136 GETTABLEKS                       R21 R5 K210 ["InformationImage"]
-     1138 LOADK                            R22 K458 ["rbxasset://studio_svg_textures/Shared/Alerts/Dark/Large/Information.png"]
-     1139 SETTABLE                         R22 R20 R21
-     1140 NEWTABLE                         R21 4 0
-     1142 GETTABLEKS                       R22 R5 K195 ["RadioButtonImage"]
-     1144 LOADK                            R23 K459 ["rbxasset://textures/ui/LuaApp/icons/ic-blue-dot.png"]
-     1145 SETTABLE                         R23 R21 R22
-     1146 GETTABLEKS                       R22 R5 K196 ["RadioButtonDisabledImage"]
-     1148 LOADK                            R23 K460 ["rbxasset://textures/StudioSharedUI/radio_selected_disabled_dot.png"]
-     1149 SETTABLE                         R23 R21 R22
-     1150 GETTABLEKS                       R22 R5 K235 ["RefreshImage"]
-     1152 LOADK                            R23 K461 ["rbxasset://textures/GameSettings/refresh_light_theme.png"]
-     1153 SETTABLE                         R23 R21 R22
-     1154 GETTABLEKS                       R22 R5 K210 ["InformationImage"]
-     1156 LOADK                            R23 K462 ["rbxasset://studio_svg_textures/Shared/Alerts/Light/Large/Information.png"]
-     1157 SETTABLE                         R23 R21 R22
-     1158 DUPCLOSURE                       R22 K463 [PROTO_0]
-     1159 CAPTURE                          VAL R8
-     1160 CAPTURE                          VAL R20
-     1161 CAPTURE                          VAL R21
-     1162 CAPTURE                          VAL R19
-     1163 RETURN                           R22 1
+     1031 LOADN                            R23 0
+     1032 LOADK                            R24 K426 [0.2]
+     1033 LOADN                            R25 0
+     1034 CALL                             R21 4 1
+     1035 SETTABLEKS                       R21 R20 K417 ["Position"]
+     1037 GETTABLEKS                       R21 R13 K32 ["HeaderLink"]
+     1039 GETTABLEKS                       R21 R21 K38 ["TextSize"]
+     1041 SETTABLEKS                       R21 R20 K38 ["TextSize"]
+     1043 JUMP                             ; [+1]
+     1044 LOADNIL                          R20
+     1045 SETTABLEKS                       R20 R19 K427 ["titleLink"]
+     1047 JUMPIFNOT                        R11 ; [+21]
+     1048 DUPTABLE                         R20 K432 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment"}]
+     1049 GETIMPORT                        R21 K433 [Enum.SortOrder.LayoutOrder]
+     1051 SETTABLEKS                       R21 R20 K428 ["SortOrder"]
+     1053 GETIMPORT                        R21 K435 [Enum.FillDirection.Vertical]
+     1055 SETTABLEKS                       R21 R20 K429 ["FillDirection"]
+     1057 GETIMPORT                        R21 K437 [UDim.new]
+     1059 LOADN                            R22 0
+     1060 LOADN                            R23 16
+     1061 CALL                             R21 2 1
+     1062 SETTABLEKS                       R21 R20 K430 ["Padding"]
+     1064 GETIMPORT                        R21 K438 [Enum.HorizontalAlignment.Left]
+     1066 SETTABLEKS                       R21 R20 K431 ["HorizontalAlignment"]
+     1068 JUMP                             ; [+1]
+     1069 LOADNIL                          R20
+     1070 SETTABLEKS                       R20 R19 K439 ["guidelinesDescriptionListLayout"]
+     1072 JUMPIFNOT                        R11 ; [+28]
+     1073 DUPTABLE                         R20 K445 [{["TextColor3"], ["BackgroundTransparency"] = 1, ["Font"], ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["TextWrapped"] = True, ["TextTransparency"] = 0.25, ["ClipsDescendants"] = True}]
+     1074 GETTABLEKS                       R21 R13 K33 ["Small"]
+     1076 GETTABLEKS                       R21 R21 K40 ["TextColor3"]
+     1078 SETTABLEKS                       R21 R20 K40 ["TextColor3"]
+     1080 GETTABLEKS                       R21 R13 K33 ["Small"]
+     1082 GETTABLEKS                       R21 R21 K37 ["Font"]
+     1084 SETTABLEKS                       R21 R20 K37 ["Font"]
+     1086 GETTABLEKS                       R21 R13 K33 ["Small"]
+     1088 GETTABLEKS                       R21 R21 K38 ["TextSize"]
+     1090 SETTABLEKS                       R21 R20 K38 ["TextSize"]
+     1092 GETIMPORT                        R21 K411 [Enum.TextXAlignment.Left]
+     1094 SETTABLEKS                       R21 R20 K407 ["TextXAlignment"]
+     1096 GETIMPORT                        R21 K413 [Enum.TextYAlignment.Top]
+     1098 SETTABLEKS                       R21 R20 K408 ["TextYAlignment"]
+     1100 JUMP                             ; [+1]
+     1101 LOADNIL                          R20
+     1102 SETTABLEKS                       R20 R19 K446 ["guidelinesDescriptionText"]
+     1104 DUPTABLE                         R20 K448 [{"backgroundColor", "textColor", "padding"}]
+     1105 GETTABLEKS                       R21 R5 K125 ["InputFieldBackground"]
+     1107 SETTABLEKS                       R21 R20 K118 ["backgroundColor"]
+     1109 GETTABLEKS                       R21 R5 K46 ["BrightText"]
+     1111 SETTABLEKS                       R21 R20 K447 ["textColor"]
+     1113 DUPTABLE                         R21 K451 [{["Top"] = 12, ["Bottom"] = 12, ["Left"] = 16, ["Right"] = 16}]
+     1114 SETTABLEKS                       R21 R20 K185 ["padding"]
+     1116 SETTABLEKS                       R20 R19 K452 ["permissionsBanner"]
+     1118 GETTABLEKS                       R20 R7 K62 ["Button"]
+     1120 SETTABLE                         R15 R19 R20
+     1121 GETTABLEKS                       R20 R7 K68 ["Image"]
+     1123 SETTABLE                         R16 R19 R20
+     1124 NEWTABLE                         R20 4 0
+     1126 GETTABLEKS                       R21 R5 K195 ["RadioButtonImage"]
+     1128 LOADK                            R22 K453 ["rbxasset://textures/StudioSharedUI/radio_selected_enabled_dark.png"]
+     1129 SETTABLE                         R22 R20 R21
+     1130 GETTABLEKS                       R21 R5 K196 ["RadioButtonDisabledImage"]
+     1132 LOADK                            R22 K454 ["rbxasset://textures/StudioSharedUI/radio_selected_disabled_dot_dark.png"]
+     1133 SETTABLE                         R22 R20 R21
+     1134 GETTABLEKS                       R21 R5 K235 ["RefreshImage"]
+     1136 LOADK                            R22 K455 ["rbxasset://textures/GameSettings/refresh_dark_theme.png"]
+     1137 SETTABLE                         R22 R20 R21
+     1138 GETTABLEKS                       R21 R5 K210 ["InformationImage"]
+     1140 LOADK                            R22 K456 ["rbxasset://studio_svg_textures/Shared/Alerts/Dark/Large/Information.png"]
+     1141 SETTABLE                         R22 R20 R21
+     1142 NEWTABLE                         R21 4 0
+     1144 GETTABLEKS                       R22 R5 K195 ["RadioButtonImage"]
+     1146 LOADK                            R23 K457 ["rbxasset://textures/ui/LuaApp/icons/ic-blue-dot.png"]
+     1147 SETTABLE                         R23 R21 R22
+     1148 GETTABLEKS                       R22 R5 K196 ["RadioButtonDisabledImage"]
+     1150 LOADK                            R23 K458 ["rbxasset://textures/StudioSharedUI/radio_selected_disabled_dot.png"]
+     1151 SETTABLE                         R23 R21 R22
+     1152 GETTABLEKS                       R22 R5 K235 ["RefreshImage"]
+     1154 LOADK                            R23 K459 ["rbxasset://textures/GameSettings/refresh_light_theme.png"]
+     1155 SETTABLE                         R23 R21 R22
+     1156 GETTABLEKS                       R22 R5 K210 ["InformationImage"]
+     1158 LOADK                            R23 K460 ["rbxasset://studio_svg_textures/Shared/Alerts/Light/Large/Information.png"]
+     1159 SETTABLE                         R23 R21 R22
+     1160 DUPCLOSURE                       R22 K461 [PROTO_0]
+     1161 CAPTURE                          VAL R8
+     1162 CAPTURE                          VAL R20
+     1163 CAPTURE                          VAL R21
+     1164 CAPTURE                          VAL R19
+     1165 RETURN                           R22 1

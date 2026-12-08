@@ -9,65 +9,67 @@ PROTO_0:
        12 GETTABLEKS                       R4 R0 K2 ["voting"]
        14 GETTABLEKS                       R4 R4 K6 ["VoteLoading"]
        16 NEWTABLE                         R5 4 0
-       18 JUMPIFNOT                        R2 ; [+51]
-       19 JUMPIFNOT                        R4 ; [+32]
+       18 JUMPIFNOT                        R2 ; [+53]
+       19 JUMPIFNOT                        R4 ; [+34]
        20 GETUPVAL                         R6 0
        21 GETTABLEKS                       R6 R6 K7 ["createElement"]
        23 GETUPVAL                         R7 1
        24 DUPTABLE                         R8 K9 [{"Size"}]
-       25 GETIMPORT                        R9 K12 [UDim2.fromScale]
+       25 GETIMPORT                        R9 K12 [UDim2.new]
        27 LOADK                            R10 K13 [0.333]
-       28 LOADK                            R11 K13 [0.333]
-       29 CALL                             R9 2 1
-       30 SETTABLEKS                       R9 R8 K8 ["Size"]
-       32 CALL                             R6 2 1
-       33 SETTABLEKS                       R6 R5 K6 ["VoteLoading"]
-       35 GETUPVAL                         R6 0
-       36 GETTABLEKS                       R6 R6 K7 ["createElement"]
-       38 LOADK                            R7 K14 ["UIListLayout"]
-       39 DUPTABLE                         R8 K17 [{"HorizontalAlignment", "VerticalAlignment"}]
-       40 GETIMPORT                        R9 K20 [Enum.HorizontalAlignment.Center]
-       42 SETTABLEKS                       R9 R8 K15 ["HorizontalAlignment"]
-       44 GETIMPORT                        R9 K21 [Enum.VerticalAlignment.Center]
-       46 SETTABLEKS                       R9 R8 K16 ["VerticalAlignment"]
-       48 CALL                             R6 2 1
-       49 SETTABLEKS                       R6 R5 K14 ["UIListLayout"]
-       51 JUMP                             ; [+18]
-       52 JUMPIFNOT                        R3 ; [+9]
-       53 GETUPVAL                         R6 0
-       54 GETTABLEKS                       R6 R6 K7 ["createElement"]
-       56 GETUPVAL                         R7 2
-       57 MOVE                             R8 R0
-       58 CALL                             R6 2 1
-       59 SETTABLEKS                       R6 R5 K22 ["VoteButtons"]
-       61 JUMP                             ; [+8]
-       62 GETUPVAL                         R6 0
-       63 GETTABLEKS                       R6 R6 K7 ["createElement"]
-       65 GETUPVAL                         R7 3
-       66 MOVE                             R8 R0
-       67 CALL                             R6 2 1
-       68 SETTABLEKS                       R6 R5 K23 ["VoteBar"]
-       70 JUMPIFNOT                        R3 ; [+4]
-       71 GETUPVAL                         R6 4
-       72 GETTABLEKS                       R6 R6 K24 ["ASSET_VOTING_BUTTONS_HEIGHT"]
-       74 JUMP                             ; [+3]
-       75 GETUPVAL                         R6 4
-       76 GETTABLEKS                       R6 R6 K25 ["ASSET_VOTE_COUNT_HEIGHT"]
-       78 GETUPVAL                         R7 0
-       79 GETTABLEKS                       R7 R7 K7 ["createElement"]
-       81 LOADK                            R8 K26 ["Frame"]
-       82 DUPTABLE                         R9 K29 [{["BackgroundTransparency"] = 1, ["LayoutOrder"], ["Size"]}]
-       83 SETTABLEKS                       R1 R9 K1 ["LayoutOrder"]
-       85 GETIMPORT                        R10 K31 [UDim2.new]
-       87 LOADN                            R11 1
-       88 LOADN                            R12 0
-       89 LOADN                            R13 0
-       90 MOVE                             R14 R6
-       91 CALL                             R10 4 1
-       92 SETTABLEKS                       R10 R9 K8 ["Size"]
-       94 MOVE                             R10 R5
-       95 CALL                             R7 3 -1
-       96 RETURN                           R7 -1
+       28 LOADN                            R11 0
+       29 LOADK                            R12 K13 [0.333]
+       30 LOADN                            R13 0
+       31 CALL                             R9 4 1
+       32 SETTABLEKS                       R9 R8 K8 ["Size"]
+       34 CALL                             R6 2 1
+       35 SETTABLEKS                       R6 R5 K6 ["VoteLoading"]
+       37 GETUPVAL                         R6 0
+       38 GETTABLEKS                       R6 R6 K7 ["createElement"]
+       40 LOADK                            R7 K14 ["UIListLayout"]
+       41 DUPTABLE                         R8 K17 [{"HorizontalAlignment", "VerticalAlignment"}]
+       42 GETIMPORT                        R9 K20 [Enum.HorizontalAlignment.Center]
+       44 SETTABLEKS                       R9 R8 K15 ["HorizontalAlignment"]
+       46 GETIMPORT                        R9 K21 [Enum.VerticalAlignment.Center]
+       48 SETTABLEKS                       R9 R8 K16 ["VerticalAlignment"]
+       50 CALL                             R6 2 1
+       51 SETTABLEKS                       R6 R5 K14 ["UIListLayout"]
+       53 JUMP                             ; [+18]
+       54 JUMPIFNOT                        R3 ; [+9]
+       55 GETUPVAL                         R6 0
+       56 GETTABLEKS                       R6 R6 K7 ["createElement"]
+       58 GETUPVAL                         R7 2
+       59 MOVE                             R8 R0
+       60 CALL                             R6 2 1
+       61 SETTABLEKS                       R6 R5 K22 ["VoteButtons"]
+       63 JUMP                             ; [+8]
+       64 GETUPVAL                         R6 0
+       65 GETTABLEKS                       R6 R6 K7 ["createElement"]
+       67 GETUPVAL                         R7 3
+       68 MOVE                             R8 R0
+       69 CALL                             R6 2 1
+       70 SETTABLEKS                       R6 R5 K23 ["VoteBar"]
+       72 JUMPIFNOT                        R3 ; [+4]
+       73 GETUPVAL                         R6 4
+       74 GETTABLEKS                       R6 R6 K24 ["ASSET_VOTING_BUTTONS_HEIGHT"]
+       76 JUMP                             ; [+3]
+       77 GETUPVAL                         R6 4
+       78 GETTABLEKS                       R6 R6 K25 ["ASSET_VOTE_COUNT_HEIGHT"]
+       80 GETUPVAL                         R7 0
+       81 GETTABLEKS                       R7 R7 K7 ["createElement"]
+       83 LOADK                            R8 K26 ["Frame"]
+       84 DUPTABLE                         R9 K29 [{["BackgroundTransparency"] = 1, ["LayoutOrder"], ["Size"]}]
+       85 SETTABLEKS                       R1 R9 K1 ["LayoutOrder"]
+       87 GETIMPORT                        R10 K12 [UDim2.new]
+       89 LOADN                            R11 1
+       90 LOADN                            R12 0
+       91 LOADN                            R13 0
+       92 MOVE                             R14 R6
+       93 CALL                             R10 4 1
+       94 SETTABLEKS                       R10 R9 K8 ["Size"]
+       96 MOVE                             R10 R5
+       97 CALL                             R7 3 -1
+       98 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

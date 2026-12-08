@@ -72,42 +72,46 @@ PROTO_2:
        85 NAMECALL                         R21 R9 K51 ["getNextOrder"]
        87 CALL                             R21 1 1
        88 SETTABLEKS                       R21 R20 K44 ["LayoutOrder"]
-       90 GETIMPORT                        R21 K41 [UDim2.fromScale]
+       90 GETIMPORT                        R21 K52 [UDim2.new]
        92 LOADN                            R22 1
        93 LOADN                            R23 0
-       94 CALL                             R21 2 1
-       95 SETTABLEKS                       R21 R20 K31 ["Size"]
-       97 GETUPVAL                         R21 6
-       98 GETTABLEKS                       R21 R21 K52 ["FONT_BOLD"]
-      100 SETTABLEKS                       R21 R20 K45 ["Font"]
-      102 SETTABLEKS                       R6 R20 K21 ["Text"]
-      104 GETIMPORT                        R21 K53 [Enum.TextXAlignment.Center]
-      106 SETTABLEKS                       R21 R20 K47 ["TextXAlignment"]
-      108 CALL                             R18 2 1
-      109 SETTABLEKS                       R18 R17 K5 ["Heading"]
-      111 GETUPVAL                         R18 1
-      112 GETTABLEKS                       R18 R18 K9 ["createElement"]
-      114 GETUPVAL                         R19 5
-      115 DUPTABLE                         R20 K54 [{["AutomaticSize"], ["LayoutOrder"], ["Size"], ["Text"], ["TextWrapped"] = True, ["TextXAlignment"]}]
-      116 GETIMPORT                        R21 K50 [Enum.AutomaticSize.Y]
-      118 SETTABLEKS                       R21 R20 K43 ["AutomaticSize"]
-      120 NAMECALL                         R21 R9 K51 ["getNextOrder"]
-      122 CALL                             R21 1 1
-      123 SETTABLEKS                       R21 R20 K44 ["LayoutOrder"]
-      125 GETIMPORT                        R21 K41 [UDim2.fromScale]
-      127 LOADN                            R22 1
-      128 LOADN                            R23 0
-      129 CALL                             R21 2 1
-      130 SETTABLEKS                       R21 R20 K31 ["Size"]
-      132 SETTABLEKS                       R4 R20 K21 ["Text"]
-      134 GETIMPORT                        R21 K53 [Enum.TextXAlignment.Center]
-      136 SETTABLEKS                       R21 R20 K47 ["TextXAlignment"]
-      138 CALL                             R18 2 1
-      139 SETTABLEKS                       R18 R17 K3 ["Description"]
-      141 CALL                             R14 3 1
-      142 SETTABLEKS                       R14 R13 K25 ["Contents"]
-      144 CALL                             R10 3 -1
-      145 RETURN                           R10 -1
+       94 LOADN                            R24 0
+       95 LOADN                            R25 0
+       96 CALL                             R21 4 1
+       97 SETTABLEKS                       R21 R20 K31 ["Size"]
+       99 GETUPVAL                         R21 6
+      100 GETTABLEKS                       R21 R21 K53 ["FONT_BOLD"]
+      102 SETTABLEKS                       R21 R20 K45 ["Font"]
+      104 SETTABLEKS                       R6 R20 K21 ["Text"]
+      106 GETIMPORT                        R21 K54 [Enum.TextXAlignment.Center]
+      108 SETTABLEKS                       R21 R20 K47 ["TextXAlignment"]
+      110 CALL                             R18 2 1
+      111 SETTABLEKS                       R18 R17 K5 ["Heading"]
+      113 GETUPVAL                         R18 1
+      114 GETTABLEKS                       R18 R18 K9 ["createElement"]
+      116 GETUPVAL                         R19 5
+      117 DUPTABLE                         R20 K55 [{["AutomaticSize"], ["LayoutOrder"], ["Size"], ["Text"], ["TextWrapped"] = True, ["TextXAlignment"]}]
+      118 GETIMPORT                        R21 K50 [Enum.AutomaticSize.Y]
+      120 SETTABLEKS                       R21 R20 K43 ["AutomaticSize"]
+      122 NAMECALL                         R21 R9 K51 ["getNextOrder"]
+      124 CALL                             R21 1 1
+      125 SETTABLEKS                       R21 R20 K44 ["LayoutOrder"]
+      127 GETIMPORT                        R21 K52 [UDim2.new]
+      129 LOADN                            R22 1
+      130 LOADN                            R23 0
+      131 LOADN                            R24 0
+      132 LOADN                            R25 0
+      133 CALL                             R21 4 1
+      134 SETTABLEKS                       R21 R20 K31 ["Size"]
+      136 SETTABLEKS                       R4 R20 K21 ["Text"]
+      138 GETIMPORT                        R21 K54 [Enum.TextXAlignment.Center]
+      140 SETTABLEKS                       R21 R20 K47 ["TextXAlignment"]
+      142 CALL                             R18 2 1
+      143 SETTABLEKS                       R18 R17 K3 ["Description"]
+      145 CALL                             R14 3 1
+      146 SETTABLEKS                       R14 R13 K25 ["Contents"]
+      148 CALL                             R10 3 -1
+      149 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

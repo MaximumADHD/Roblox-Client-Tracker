@@ -50,17 +50,19 @@ MAIN:
        67 LOADN                            R10 16
        68 CALL                             R8 2 1
        69 SETTABLEKS                       R8 R7 K27 ["ThumbnailToContentPadding"]
-       71 GETIMPORT                        R8 K39 [UDim2.fromScale]
+       71 GETIMPORT                        R8 K38 [UDim2.new]
        73 LOADN                            R9 2
-       74 LOADN                            R10 1
-       75 CALL                             R8 2 1
-       76 SETTABLEKS                       R8 R7 K28 ["ShimmerSize"]
-       78 GETIMPORT                        R8 K40 [UDim2.new]
-       80 LOADN                            R9 0
-       81 LOADN                            R10 0
-       82 LOADN                            R11 0
-       83 LOADN                            R12 0
-       84 CALL                             R8 4 1
-       85 SETTABLEKS                       R8 R7 K29 ["ShimmerInitialPosition"]
-       87 CALL                             R3 4 -1
-       88 RETURN                           R3 -1
+       74 LOADN                            R10 0
+       75 LOADN                            R11 1
+       76 LOADN                            R12 0
+       77 CALL                             R8 4 1
+       78 SETTABLEKS                       R8 R7 K28 ["ShimmerSize"]
+       80 GETIMPORT                        R8 K38 [UDim2.new]
+       82 LOADN                            R9 0
+       83 LOADN                            R10 0
+       84 LOADN                            R11 0
+       85 LOADN                            R12 0
+       86 CALL                             R8 4 1
+       87 SETTABLEKS                       R8 R7 K29 ["ShimmerInitialPosition"]
+       89 CALL                             R3 4 -1
+       90 RETURN                           R3 -1

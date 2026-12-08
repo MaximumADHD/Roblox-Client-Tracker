@@ -91,31 +91,33 @@ PROTO_7:
         6 SETTABLEKS                       R1 R4 K2 ["LayoutOrder"]
         8 LOADB                            R5 0
         9 SETTABLEKS                       R5 R4 K3 ["AutoButtonColor"]
-       11 GETIMPORT                        R5 K6 [UDim2.fromOffset]
-       13 GETUPVAL                         R6 1
-       14 GETUPVAL                         R7 2
-       15 GETTABLEKS                       R7 R7 K7 ["BUTTON_HEIGHT"]
-       17 CALL                             R5 2 1
-       18 SETTABLEKS                       R5 R4 K8 ["Size"]
-       20 GETUPVAL                         R5 3
-       21 LOADK                            R7 K9 ["Header"]
-       22 MOVE                             R8 R0
-       23 NAMECALL                         R5 R5 K10 ["getText"]
-       25 CALL                             R5 3 1
-       26 SETTABLEKS                       R5 R4 K11 ["Text"]
-       28 GETUPVAL                         R5 0
-       29 GETTABLEKS                       R5 R5 K12 ["Event"]
-       31 GETTABLEKS                       R5 R5 K13 ["MouseButton1Click"]
-       33 GETUPVAL                         R6 4
-       34 MOVE                             R7 R0
-       35 CALL                             R6 1 1
-       36 SETTABLE                         R6 R4 R5
-       37 GETUPVAL                         R5 0
-       38 GETTABLEKS                       R5 R5 K14 ["Tag"]
-       40 LOADK                            R6 K15 ["Component-NotificationMenuOptionButton"]
-       41 SETTABLE                         R6 R4 R5
-       42 CALL                             R2 2 -1
-       43 RETURN                           R2 -1
+       11 GETIMPORT                        R5 K6 [UDim2.new]
+       13 LOADN                            R6 0
+       14 GETUPVAL                         R7 1
+       15 LOADN                            R8 0
+       16 GETUPVAL                         R9 2
+       17 GETTABLEKS                       R9 R9 K7 ["BUTTON_HEIGHT"]
+       19 CALL                             R5 4 1
+       20 SETTABLEKS                       R5 R4 K8 ["Size"]
+       22 GETUPVAL                         R5 3
+       23 LOADK                            R7 K9 ["Header"]
+       24 MOVE                             R8 R0
+       25 NAMECALL                         R5 R5 K10 ["getText"]
+       27 CALL                             R5 3 1
+       28 SETTABLEKS                       R5 R4 K11 ["Text"]
+       30 GETUPVAL                         R5 0
+       31 GETTABLEKS                       R5 R5 K12 ["Event"]
+       33 GETTABLEKS                       R5 R5 K13 ["MouseButton1Click"]
+       35 GETUPVAL                         R6 4
+       36 MOVE                             R7 R0
+       37 CALL                             R6 1 1
+       38 SETTABLE                         R6 R4 R5
+       39 GETUPVAL                         R5 0
+       40 GETTABLEKS                       R5 R5 K14 ["Tag"]
+       42 LOADK                            R6 K15 ["Component-NotificationMenuOptionButton"]
+       43 SETTABLE                         R6 R4 R5
+       44 CALL                             R2 2 -1
+       45 RETURN                           R2 -1
 
 PROTO_8:
         0 GETUPVAL                         R1 0
@@ -181,59 +183,65 @@ PROTO_8:
        82 LOADN                            R17 38
        83 CALL                             R13 4 1
        84 SETTABLEKS                       R13 R12 K16 ["Position"]
-       86 GETIMPORT                        R13 K18 [UDim2.fromOffset]
-       88 MOVE                             R14 R3
-       89 GETUPVAL                         R15 3
-       90 GETTABLEKS                       R15 R15 K19 ["TOTAL_MENU_HEIGHT"]
-       92 CALL                             R13 2 1
-       93 SETTABLEKS                       R13 R12 K20 ["Size"]
-       95 GETUPVAL                         R13 1
-       96 GETTABLEKS                       R13 R13 K21 ["Tag"]
-       98 LOADK                            R14 K22 ["Component-NotificationMenu"]
-       99 SETTABLE                         R14 R12 R13
-      100 NEWTABLE                         R13 0 1
-      102 GETUPVAL                         R14 1
-      103 GETTABLEKS                       R14 R14 K5 ["createElement"]
-      105 LOADK                            R15 K9 ["Frame"]
-      106 NEWTABLE                         R16 4 0
-      108 GETIMPORT                        R17 K12 [Vector2.new]
-      110 LOADN                            R18 0
-      111 LOADN                            R19 0
-      112 CALL                             R17 2 1
-      113 SETTABLEKS                       R17 R16 K13 ["AnchorPoint"]
-      115 GETIMPORT                        R17 K18 [UDim2.fromOffset]
-      117 GETUPVAL                         R18 3
-      118 GETTABLEKS                       R18 R18 K23 ["BORDER_SIZE"]
+       86 GETIMPORT                        R13 K15 [UDim2.new]
+       88 LOADN                            R14 0
+       89 MOVE                             R15 R3
+       90 LOADN                            R16 0
+       91 GETUPVAL                         R17 3
+       92 GETTABLEKS                       R17 R17 K17 ["TOTAL_MENU_HEIGHT"]
+       94 CALL                             R13 4 1
+       95 SETTABLEKS                       R13 R12 K18 ["Size"]
+       97 GETUPVAL                         R13 1
+       98 GETTABLEKS                       R13 R13 K19 ["Tag"]
+      100 LOADK                            R14 K20 ["Component-NotificationMenu"]
+      101 SETTABLE                         R14 R12 R13
+      102 NEWTABLE                         R13 0 1
+      104 GETUPVAL                         R14 1
+      105 GETTABLEKS                       R14 R14 K5 ["createElement"]
+      107 LOADK                            R15 K9 ["Frame"]
+      108 NEWTABLE                         R16 4 0
+      110 GETIMPORT                        R17 K12 [Vector2.new]
+      112 LOADN                            R18 0
+      113 LOADN                            R19 0
+      114 CALL                             R17 2 1
+      115 SETTABLEKS                       R17 R16 K13 ["AnchorPoint"]
+      117 GETIMPORT                        R17 K15 [UDim2.new]
+      119 LOADN                            R18 0
       120 GETUPVAL                         R19 3
-      121 GETTABLEKS                       R19 R19 K23 ["BORDER_SIZE"]
-      123 CALL                             R17 2 1
-      124 SETTABLEKS                       R17 R16 K16 ["Position"]
-      126 GETIMPORT                        R17 K18 [UDim2.fromOffset]
-      128 MOVE                             R18 R4
-      129 GETUPVAL                         R19 3
-      130 GETTABLEKS                       R19 R19 K24 ["INNER_MENU_HEIGHT"]
-      132 CALL                             R17 2 1
-      133 SETTABLEKS                       R17 R16 K20 ["Size"]
-      135 GETUPVAL                         R17 1
-      136 GETTABLEKS                       R17 R17 K21 ["Tag"]
-      138 LOADK                            R18 K25 ["Component-NotificationMenuInner"]
-      139 SETTABLE                         R18 R16 R17
-      140 GETUPVAL                         R17 2
-      141 GETUPVAL                         R18 3
-      142 GETTABLEKS                       R18 R18 K26 ["MENU_OPTIONS"]
-      144 NEWCLOSURE                       R19 P4
-      145 CAPTURE                          UPVAL U1
-      146 CAPTURE                          VAL R4
-      147 CAPTURE                          UPVAL U3
-      148 CAPTURE                          VAL R1
-      149 CAPTURE                          VAL R5
-      150 CALL                             R17 2 -1
-      151 CALL                             R14 -1 -1
-      152 SETLIST                          R13 R14 -1 [1]
-      154 CALL                             R10 3 -1
-      155 SETLIST                          R9 R10 -1 [1]
-      157 CALL                             R6 3 -1
-      158 RETURN                           R6 -1
+      121 GETTABLEKS                       R19 R19 K21 ["BORDER_SIZE"]
+      123 LOADN                            R20 0
+      124 GETUPVAL                         R21 3
+      125 GETTABLEKS                       R21 R21 K21 ["BORDER_SIZE"]
+      127 CALL                             R17 4 1
+      128 SETTABLEKS                       R17 R16 K16 ["Position"]
+      130 GETIMPORT                        R17 K15 [UDim2.new]
+      132 LOADN                            R18 0
+      133 MOVE                             R19 R4
+      134 LOADN                            R20 0
+      135 GETUPVAL                         R21 3
+      136 GETTABLEKS                       R21 R21 K22 ["INNER_MENU_HEIGHT"]
+      138 CALL                             R17 4 1
+      139 SETTABLEKS                       R17 R16 K18 ["Size"]
+      141 GETUPVAL                         R17 1
+      142 GETTABLEKS                       R17 R17 K19 ["Tag"]
+      144 LOADK                            R18 K23 ["Component-NotificationMenuInner"]
+      145 SETTABLE                         R18 R16 R17
+      146 GETUPVAL                         R17 2
+      147 GETUPVAL                         R18 3
+      148 GETTABLEKS                       R18 R18 K24 ["MENU_OPTIONS"]
+      150 NEWCLOSURE                       R19 P4
+      151 CAPTURE                          UPVAL U1
+      152 CAPTURE                          VAL R4
+      153 CAPTURE                          UPVAL U3
+      154 CAPTURE                          VAL R1
+      155 CAPTURE                          VAL R5
+      156 CALL                             R17 2 -1
+      157 CALL                             R14 -1 -1
+      158 SETLIST                          R13 R14 -1 [1]
+      160 CALL                             R10 3 -1
+      161 SETLIST                          R9 R10 -1 [1]
+      163 CALL                             R6 3 -1
+      164 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -239,30 +239,32 @@ MAIN:
        66 CALL                             R16 2 1
        67 DUPCLOSURE                       R17 K28 [PROTO_0]
        68 DUPTABLE                         R18 K32 [{["Enabled"] = True, ["Size"]}]
-       69 GETIMPORT                        R19 K35 [UDim2.fromScale]
+       69 GETIMPORT                        R19 K35 [UDim2.new]
        71 LOADN                            R20 1
-       72 LOADN                            R21 1
-       73 CALL                             R19 2 1
-       74 SETTABLEKS                       R19 R18 K31 ["Size"]
-       76 SETTABLEKS                       R18 R16 K36 ["defaultProps"]
-       78 DUPCLOSURE                       R18 K37 [PROTO_3]
-       79 CAPTURE                          VAL R13
-       80 CAPTURE                          VAL R1
-       81 CAPTURE                          VAL R9
-       82 CAPTURE                          VAL R11
-       83 SETTABLEKS                       R18 R16 K38 ["init"]
-       85 DUPCLOSURE                       R18 K39 [PROTO_5]
-       86 CAPTURE                          VAL R14
-       87 CAPTURE                          VAL R1
-       88 CAPTURE                          VAL R10
-       89 SETTABLEKS                       R18 R16 K40 ["render"]
-       91 MOVE                             R18 R5
-       92 DUPTABLE                         R19 K41 [{"Localization", "Stylizer", "PresetController"}]
-       93 SETTABLEKS                       R6 R19 K12 ["Localization"]
-       95 SETTABLEKS                       R7 R19 K14 ["Stylizer"]
-       97 SETTABLEKS                       R15 R19 K24 ["PresetController"]
-       99 CALL                             R18 1 1
-      100 MOVE                             R19 R16
+       72 LOADN                            R21 0
+       73 LOADN                            R22 1
+       74 LOADN                            R23 0
+       75 CALL                             R19 4 1
+       76 SETTABLEKS                       R19 R18 K31 ["Size"]
+       78 SETTABLEKS                       R18 R16 K36 ["defaultProps"]
+       80 DUPCLOSURE                       R18 K37 [PROTO_3]
+       81 CAPTURE                          VAL R13
+       82 CAPTURE                          VAL R1
+       83 CAPTURE                          VAL R9
+       84 CAPTURE                          VAL R11
+       85 SETTABLEKS                       R18 R16 K38 ["init"]
+       87 DUPCLOSURE                       R18 K39 [PROTO_5]
+       88 CAPTURE                          VAL R14
+       89 CAPTURE                          VAL R1
+       90 CAPTURE                          VAL R10
+       91 SETTABLEKS                       R18 R16 K40 ["render"]
+       93 MOVE                             R18 R5
+       94 DUPTABLE                         R19 K41 [{"Localization", "Stylizer", "PresetController"}]
+       95 SETTABLEKS                       R6 R19 K12 ["Localization"]
+       97 SETTABLEKS                       R7 R19 K14 ["Stylizer"]
+       99 SETTABLEKS                       R15 R19 K24 ["PresetController"]
       101 CALL                             R18 1 1
-      102 MOVE                             R16 R18
-      103 RETURN                           R16 1
+      102 MOVE                             R19 R16
+      103 CALL                             R18 1 1
+      104 MOVE                             R16 R18
+      105 RETURN                           R16 1

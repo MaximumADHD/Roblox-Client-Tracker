@@ -117,399 +117,413 @@ PROTO_0:
       150 SETTABLEKS                       R12 R11 K59 ["LightColor"]
       152 SETTABLEKS                       R11 R10 K12 ["MaterialPreview"]
       154 DUPTABLE                         R11 K76 [{["DialogColumnSize"], ["LabelColumnWidth"], ["ItemSpacing"] = 3, ["ContentPadding"] = 5}]
-      155 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      157 LOADN                            R13 145
-      158 LOADN                            R14 25
-      159 CALL                             R12 2 1
-      160 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
-      162 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      164 SETTABLEKS                       R11 R10 K13 ["GeneralSettings"]
-      166 DUPTABLE                         R11 K80 [{["ColumnWidth"] = 145, ["ContentPadding"] = 5, ["ItemSpacing"] = 3, ["LabelColumnWidth"], ["LabelWidth"]}]
-      167 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      169 SETTABLEKS                       R6 R11 K79 ["LabelWidth"]
-      171 SETTABLEKS                       R11 R10 K14 ["TextureSettings"]
-      173 DUPTABLE                         R11 K84 [{["ButtonPadding"] = 18, ["ButtonSize"], ["DialogColumnSize"], ["LabelColumnWidth"], ["ItemSpacing"] = 3, ["ContentPadding"] = 5}]
-      174 GETIMPORT                        R12 K10 [UDim2.new]
-      176 LOADN                            R13 1
-      177 LOADN                            R14 -6
-      178 LOADN                            R15 0
-      179 LOADN                            R16 25
-      180 CALL                             R12 4 1
-      181 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
-      183 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      185 LOADN                            R13 145
-      186 LOADN                            R14 25
-      187 CALL                             R12 2 1
-      188 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
-      190 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      192 SETTABLEKS                       R11 R10 K15 ["PhysicalSettings"]
-      194 DUPTABLE                         R11 K89 [{"FillDirection", "ImageSize", "LabelYSize", "TextXAlignment"}]
-      195 GETIMPORT                        R12 K91 [Enum.FillDirection.Horizontal]
-      197 SETTABLEKS                       R12 R11 K85 ["FillDirection"]
-      199 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
-      201 GETIMPORT                        R12 K9 [UDim.new]
-      203 LOADN                            R13 0
-      204 LOADN                            R14 24
-      205 CALL                             R12 2 1
-      206 SETTABLEKS                       R12 R11 K87 ["LabelYSize"]
-      208 GETIMPORT                        R12 K93 [Enum.TextXAlignment.Left]
-      210 SETTABLEKS                       R12 R11 K88 ["TextXAlignment"]
-      212 SETTABLEKS                       R11 R10 K16 ["LabeledElement"]
-      214 GETUPVAL                         R11 2
-      215 GETUPVAL                         R12 3
-      216 DUPTABLE                         R13 K96 [{"PlaceholderTextColor", "BackgroundStyle"}]
-      217 GETUPVAL                         R14 0
-      218 GETTABLEKS                       R14 R14 K56 ["ButtonText"]
-      220 SETTABLEKS                       R14 R13 K94 ["PlaceholderTextColor"]
-      222 GETUPVAL                         R14 2
-      223 GETUPVAL                         R15 4
-      224 DUPTABLE                         R16 K98 [{"Color"}]
-      225 GETUPVAL                         R17 0
-      226 GETTABLEKS                       R17 R17 K99 ["SelectInputBackgroundColor"]
-      228 SETTABLEKS                       R17 R16 K97 ["Color"]
-      230 CALL                             R14 2 1
-      231 SETTABLEKS                       R14 R13 K95 ["BackgroundStyle"]
-      233 CALL                             R11 2 1
-      234 SETTABLEKS                       R11 R10 K17 ["CustomSelectInput"]
-      236 GETUPVAL                         R11 5
-      237 GETTABLEKS                       R11 R11 K100 ["joinDeep"]
-      239 GETUPVAL                         R12 6
-      240 DUPTABLE                         R13 K102 [{"Header"}]
-      241 DUPTABLE                         R14 K105 [{"Background", "Text"}]
-      242 GETUPVAL                         R15 0
-      243 GETTABLEKS                       R15 R15 K106 ["Titlebar"]
-      245 SETTABLEKS                       R15 R14 K103 ["Background"]
-      247 DUPTABLE                         R15 K108 [{["Font"], ["TextSize"] = 18}]
-      248 SETTABLEKS                       R0 R15 K1 ["Font"]
-      250 SETTABLEKS                       R15 R14 K104 ["Text"]
-      252 SETTABLEKS                       R14 R13 K101 ["Header"]
-      254 CALL                             R11 2 1
-      255 SETTABLEKS                       R11 R10 K18 ["CustomExpandablePane"]
-      257 DUPTABLE                         R11 K118 [{["BackgroundColor"], ["ChevronRight"] = "rbxasset://textures/MaterialManager/chevrons-right.png", ["GridPadding"] = 4, ["IconColor"], ["IconSize"], ["ListHeight"] = 40, ["ListPadding"] = 2, ["Padding"] = 5, ["ShowIcon"] = "rbxasset://textures/MaterialManager/chevrons-right.png"}]
-      258 GETUPVAL                         R12 0
-      259 GETTABLEKS                       R12 R12 K55 ["ScrollingFrameBackgroundColor"]
-      261 SETTABLEKS                       R12 R11 K35 ["BackgroundColor"]
-      263 GETUPVAL                         R12 0
-      264 GETTABLEKS                       R12 R12 K56 ["ButtonText"]
-      266 SETTABLEKS                       R12 R11 K39 ["IconColor"]
-      268 SETTABLEKS                       R2 R11 K40 ["IconSize"]
-      270 SETTABLEKS                       R11 R10 K19 ["MaterialGrid"]
-      272 DUPTABLE                         R11 K125 [{["ApplyIcon"], ["ApplyIconPosition"], ["ButtonSize"], ["Height"] = 40, ["IconSize"], ["MaterialVariantIcon"], ["Spacing"] = 4, ["TextSize"] = 20}]
-      273 DUPTABLE                         R12 K128 [{["Image"] = "rbxasset://textures/MaterialManager/Apply_To_Selection.png", ["Color"]}]
-      274 GETUPVAL                         R13 0
-      275 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      277 SETTABLEKS                       R13 R12 K97 ["Color"]
-      279 SETTABLEKS                       R12 R11 K119 ["ApplyIcon"]
-      281 GETIMPORT                        R12 K10 [UDim2.new]
-      283 LOADN                            R13 1
-      284 LOADN                            R14 -4
-      285 LOADN                            R15 0
-      286 LOADN                            R16 4
-      287 CALL                             R12 4 1
-      288 SETTABLEKS                       R12 R11 K120 ["ApplyIconPosition"]
-      290 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      292 LOADN                            R13 28
-      293 LOADN                            R14 28
-      294 CALL                             R12 2 1
-      295 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
-      297 SETTABLEKS                       R2 R11 K40 ["IconSize"]
-      299 DUPTABLE                         R12 K131 [{["Image"] = "rbxasset://textures/MaterialManager/Material_Variant.png"}]
-      300 SETTABLEKS                       R12 R11 K122 ["MaterialVariantIcon"]
-      302 SETTABLEKS                       R11 R10 K20 ["MaterialListItem"]
-      304 DUPTABLE                         R11 K141 [{["ApplyIcon"], ["ApplyIconPosition"], ["ApplyIconAnchorPoint"], ["ButtonSize"], ["Gradient"], ["GradientHover"], ["GradientPosition"], ["GradientSize"], ["IconSize"], ["MaterialVariantIcon"], ["MaterialVariantIconAnchorPoint"], ["MaterialVariantIconPosition"], ["Padding"] = 6, ["StatusIconPosition"], ["TextSize"] = 20}]
-      305 DUPTABLE                         R12 K128 [{["Image"] = "rbxasset://textures/MaterialManager/Apply_To_Selection.png", ["Color"]}]
-      306 GETUPVAL                         R13 0
-      307 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      309 SETTABLEKS                       R13 R12 K97 ["Color"]
-      311 SETTABLEKS                       R12 R11 K119 ["ApplyIcon"]
-      313 GETIMPORT                        R12 K10 [UDim2.new]
-      315 LOADN                            R13 1
-      316 LOADN                            R14 -4
-      317 LOADN                            R15 0
-      318 LOADN                            R16 4
-      319 CALL                             R12 4 1
-      320 SETTABLEKS                       R12 R11 K120 ["ApplyIconPosition"]
-      322 GETIMPORT                        R12 K143 [Vector2.new]
-      324 LOADN                            R13 1
-      325 LOADN                            R14 0
-      326 CALL                             R12 2 1
-      327 SETTABLEKS                       R12 R11 K132 ["ApplyIconAnchorPoint"]
-      329 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      331 LOADN                            R13 28
-      332 LOADN                            R14 28
-      333 CALL                             R12 2 1
-      334 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
-      336 GETUPVAL                         R12 0
-      337 GETTABLEKS                       R12 R12 K133 ["Gradient"]
-      339 SETTABLEKS                       R12 R11 K133 ["Gradient"]
-      341 GETUPVAL                         R12 0
-      342 GETTABLEKS                       R12 R12 K134 ["GradientHover"]
-      344 SETTABLEKS                       R12 R11 K134 ["GradientHover"]
-      346 GETIMPORT                        R12 K10 [UDim2.new]
-      348 LOADK                            R13 K144 [0.5]
-      349 LOADN                            R14 0
-      350 LOADN                            R15 1
-      351 LOADN                            R16 -2
-      352 CALL                             R12 4 1
-      353 SETTABLEKS                       R12 R11 K135 ["GradientPosition"]
-      355 GETIMPORT                        R12 K10 [UDim2.new]
-      357 LOADN                            R13 1
-      358 LOADN                            R14 -8
-      359 LOADN                            R15 0
-      360 LOADN                            R16 24
-      361 CALL                             R12 4 1
-      362 SETTABLEKS                       R12 R11 K136 ["GradientSize"]
-      364 SETTABLEKS                       R2 R11 K40 ["IconSize"]
-      366 DUPTABLE                         R12 K131 [{["Image"] = "rbxasset://textures/MaterialManager/Material_Variant.png"}]
-      367 SETTABLEKS                       R12 R11 K122 ["MaterialVariantIcon"]
-      369 GETIMPORT                        R12 K143 [Vector2.new]
-      371 LOADN                            R13 1
-      372 LOADN                            R14 1
-      373 CALL                             R12 2 1
-      374 SETTABLEKS                       R12 R11 K137 ["MaterialVariantIconAnchorPoint"]
-      376 GETIMPORT                        R12 K10 [UDim2.new]
-      378 LOADN                            R13 1
-      379 LOADN                            R14 -4
-      380 LOADN                            R15 1
-      381 LOADN                            R16 -4
-      382 CALL                             R12 4 1
-      383 SETTABLEKS                       R12 R11 K138 ["MaterialVariantIconPosition"]
-      385 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      387 LOADN                            R13 10
-      388 LOADN                            R14 10
-      389 CALL                             R12 2 1
-      390 SETTABLEKS                       R12 R11 K140 ["StatusIconPosition"]
-      392 SETTABLEKS                       R11 R10 K21 ["MaterialTileItem"]
-      394 DUPTABLE                         R11 K152 [{["ButtonPosition"], ["ButtonSize"], ["ButtonStyle"] = "RoundSubtle", ["Close"], ["HeaderBackground"], ["HeaderSize"], ["ImagePosition"], ["ImageSize"]}]
-      395 SETTABLEKS                       R7 R11 K145 ["ButtonPosition"]
-      397 SETTABLEKS                       R8 R11 K83 ["ButtonSize"]
-      399 DUPTABLE                         R12 K154 [{["Image"] = "rbxasset://textures/ui/TopBar/close.png", ["Color"]}]
-      400 GETUPVAL                         R13 0
-      401 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      403 SETTABLEKS                       R13 R12 K97 ["Color"]
-      405 SETTABLEKS                       R12 R11 K148 ["Close"]
-      407 GETUPVAL                         R12 0
-      408 GETTABLEKS                       R12 R12 K55 ["ScrollingFrameBackgroundColor"]
-      410 SETTABLEKS                       R12 R11 K149 ["HeaderBackground"]
-      412 GETIMPORT                        R12 K10 [UDim2.new]
-      414 LOADN                            R13 1
-      415 LOADN                            R14 0
-      416 LOADN                            R15 0
-      417 LOADN                            R16 300
-      418 CALL                             R12 4 1
-      419 SETTABLEKS                       R12 R11 K150 ["HeaderSize"]
-      421 SETTABLEKS                       R3 R11 K151 ["ImagePosition"]
-      423 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
-      425 SETTABLEKS                       R11 R10 K22 ["MaterialHeader"]
-      427 DUPTABLE                         R11 K162 [{["ApplyToSelection"], ["ButtonPosition"], ["ButtonSize"], ["ButtonStyle"] = "RoundSubtle", ["CreateVariant"], ["Delete"], ["HeaderFont"], ["ImagePosition"], ["ImageSize"], ["LabelRowSize"], ["Padding"] = 10, ["TitleTextSize"] = 22}]
-      428 DUPTABLE                         R12 K128 [{["Image"] = "rbxasset://textures/MaterialManager/Apply_To_Selection.png", ["Color"]}]
-      429 GETUPVAL                         R13 0
-      430 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      432 SETTABLEKS                       R13 R12 K97 ["Color"]
-      434 SETTABLEKS                       R12 R11 K155 ["ApplyToSelection"]
-      436 SETTABLEKS                       R7 R11 K145 ["ButtonPosition"]
-      438 SETTABLEKS                       R8 R11 K83 ["ButtonSize"]
-      440 DUPTABLE                         R12 K164 [{["Image"] = "rbxasset://textures/MaterialManager/Create_New_Variant.png", ["Color"]}]
-      441 GETUPVAL                         R13 0
-      442 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      444 SETTABLEKS                       R13 R12 K97 ["Color"]
-      446 SETTABLEKS                       R12 R11 K156 ["CreateVariant"]
-      448 DUPTABLE                         R12 K166 [{["Image"] = "rbxasset://textures/MaterialManager/Delete.png", ["Color"]}]
-      449 GETUPVAL                         R13 0
-      450 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      452 SETTABLEKS                       R13 R12 K97 ["Color"]
-      454 SETTABLEKS                       R12 R11 K157 ["Delete"]
-      456 SETTABLEKS                       R1 R11 K158 ["HeaderFont"]
-      458 SETTABLEKS                       R3 R11 K151 ["ImagePosition"]
-      460 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
-      462 SETTABLEKS                       R9 R11 K159 ["LabelRowSize"]
-      464 SETTABLEKS                       R11 R10 K23 ["MaterialInformation"]
-      466 DUPTABLE                         R11 K169 [{["HeaderFont"], ["ImageSize"], ["LabelRowSize"], ["OverrideSize"], ["Padding"] = 10, ["SectionHeaderTextSize"] = 18, ["Spacing"] = 20}]
-      467 SETTABLEKS                       R1 R11 K158 ["HeaderFont"]
-      469 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
-      471 SETTABLEKS                       R9 R11 K159 ["LabelRowSize"]
-      473 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      475 LOADN                            R13 140
-      476 LOADN                            R14 20
-      477 CALL                             R12 2 1
-      478 SETTABLEKS                       R12 R11 K167 ["OverrideSize"]
-      480 SETTABLEKS                       R11 R10 K24 ["MaterialOverrides"]
-      482 DUPTABLE                         R11 K170 [{["ContentPadding"] = 5, ["ItemSpacing"] = 3, ["LabelColumnWidth"]}]
-      483 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      485 SETTABLEKS                       R11 R10 K25 ["OverrideSettings"]
-      487 DUPTABLE                         R11 K172 [{["ButtonSize"], ["ButtonStyle"] = "RoundSubtle", ["Delete"], ["DialogColumnSize"], ["ImagePosition"], ["ImageSize"], ["LabelColumnWidth"], ["NameLabelSize"]}]
-      488 SETTABLEKS                       R8 R11 K83 ["ButtonSize"]
-      490 DUPTABLE                         R12 K166 [{["Image"] = "rbxasset://textures/MaterialManager/Delete.png", ["Color"]}]
-      491 GETUPVAL                         R13 0
-      492 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      494 SETTABLEKS                       R13 R12 K97 ["Color"]
-      496 SETTABLEKS                       R12 R11 K157 ["Delete"]
-      498 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      500 LOADN                            R13 145
-      501 LOADN                            R14 25
-      502 CALL                             R12 2 1
-      503 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
-      505 SETTABLEKS                       R3 R11 K151 ["ImagePosition"]
-      507 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
-      509 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      511 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      513 LOADN                            R13 110
-      514 LOADN                            R14 20
-      515 CALL                             R12 2 1
-      516 SETTABLEKS                       R12 R11 K171 ["NameLabelSize"]
-      518 SETTABLEKS                       R11 R10 K26 ["TerrainDetailsEditor"]
-      520 DUPTABLE                         R11 K173 [{["ContentPadding"] = 5, ["DialogColumnSize"], ["ItemSpacing"] = 3, ["LabelColumnWidth"]}]
-      521 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      523 LOADN                            R13 145
-      524 LOADN                            R14 25
-      525 CALL                             R12 2 1
-      526 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
-      528 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      530 SETTABLEKS                       R11 R10 K27 ["TerrainDetailsSettings"]
-      532 DUPTABLE                         R11 K173 [{["ContentPadding"] = 5, ["DialogColumnSize"], ["ItemSpacing"] = 3, ["LabelColumnWidth"]}]
-      533 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      535 LOADN                            R13 145
-      536 LOADN                            R14 25
-      537 CALL                             R12 2 1
+      155 GETIMPORT                        R12 K10 [UDim2.new]
+      157 LOADN                            R13 0
+      158 LOADN                            R14 145
+      159 LOADN                            R15 0
+      160 LOADN                            R16 25
+      161 CALL                             R12 4 1
+      162 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
+      164 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
+      166 SETTABLEKS                       R11 R10 K13 ["GeneralSettings"]
+      168 DUPTABLE                         R11 K80 [{["ColumnWidth"] = 145, ["ContentPadding"] = 5, ["ItemSpacing"] = 3, ["LabelColumnWidth"], ["LabelWidth"]}]
+      169 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
+      171 SETTABLEKS                       R6 R11 K79 ["LabelWidth"]
+      173 SETTABLEKS                       R11 R10 K14 ["TextureSettings"]
+      175 DUPTABLE                         R11 K84 [{["ButtonPadding"] = 18, ["ButtonSize"], ["DialogColumnSize"], ["LabelColumnWidth"], ["ItemSpacing"] = 3, ["ContentPadding"] = 5}]
+      176 GETIMPORT                        R12 K10 [UDim2.new]
+      178 LOADN                            R13 1
+      179 LOADN                            R14 -6
+      180 LOADN                            R15 0
+      181 LOADN                            R16 25
+      182 CALL                             R12 4 1
+      183 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
+      185 GETIMPORT                        R12 K10 [UDim2.new]
+      187 LOADN                            R13 0
+      188 LOADN                            R14 145
+      189 LOADN                            R15 0
+      190 LOADN                            R16 25
+      191 CALL                             R12 4 1
+      192 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
+      194 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
+      196 SETTABLEKS                       R11 R10 K15 ["PhysicalSettings"]
+      198 DUPTABLE                         R11 K89 [{"FillDirection", "ImageSize", "LabelYSize", "TextXAlignment"}]
+      199 GETIMPORT                        R12 K91 [Enum.FillDirection.Horizontal]
+      201 SETTABLEKS                       R12 R11 K85 ["FillDirection"]
+      203 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
+      205 GETIMPORT                        R12 K9 [UDim.new]
+      207 LOADN                            R13 0
+      208 LOADN                            R14 24
+      209 CALL                             R12 2 1
+      210 SETTABLEKS                       R12 R11 K87 ["LabelYSize"]
+      212 GETIMPORT                        R12 K93 [Enum.TextXAlignment.Left]
+      214 SETTABLEKS                       R12 R11 K88 ["TextXAlignment"]
+      216 SETTABLEKS                       R11 R10 K16 ["LabeledElement"]
+      218 GETUPVAL                         R11 2
+      219 GETUPVAL                         R12 3
+      220 DUPTABLE                         R13 K96 [{"PlaceholderTextColor", "BackgroundStyle"}]
+      221 GETUPVAL                         R14 0
+      222 GETTABLEKS                       R14 R14 K56 ["ButtonText"]
+      224 SETTABLEKS                       R14 R13 K94 ["PlaceholderTextColor"]
+      226 GETUPVAL                         R14 2
+      227 GETUPVAL                         R15 4
+      228 DUPTABLE                         R16 K98 [{"Color"}]
+      229 GETUPVAL                         R17 0
+      230 GETTABLEKS                       R17 R17 K99 ["SelectInputBackgroundColor"]
+      232 SETTABLEKS                       R17 R16 K97 ["Color"]
+      234 CALL                             R14 2 1
+      235 SETTABLEKS                       R14 R13 K95 ["BackgroundStyle"]
+      237 CALL                             R11 2 1
+      238 SETTABLEKS                       R11 R10 K17 ["CustomSelectInput"]
+      240 GETUPVAL                         R11 5
+      241 GETTABLEKS                       R11 R11 K100 ["joinDeep"]
+      243 GETUPVAL                         R12 6
+      244 DUPTABLE                         R13 K102 [{"Header"}]
+      245 DUPTABLE                         R14 K105 [{"Background", "Text"}]
+      246 GETUPVAL                         R15 0
+      247 GETTABLEKS                       R15 R15 K106 ["Titlebar"]
+      249 SETTABLEKS                       R15 R14 K103 ["Background"]
+      251 DUPTABLE                         R15 K108 [{["Font"], ["TextSize"] = 18}]
+      252 SETTABLEKS                       R0 R15 K1 ["Font"]
+      254 SETTABLEKS                       R15 R14 K104 ["Text"]
+      256 SETTABLEKS                       R14 R13 K101 ["Header"]
+      258 CALL                             R11 2 1
+      259 SETTABLEKS                       R11 R10 K18 ["CustomExpandablePane"]
+      261 DUPTABLE                         R11 K118 [{["BackgroundColor"], ["ChevronRight"] = "rbxasset://textures/MaterialManager/chevrons-right.png", ["GridPadding"] = 4, ["IconColor"], ["IconSize"], ["ListHeight"] = 40, ["ListPadding"] = 2, ["Padding"] = 5, ["ShowIcon"] = "rbxasset://textures/MaterialManager/chevrons-right.png"}]
+      262 GETUPVAL                         R12 0
+      263 GETTABLEKS                       R12 R12 K55 ["ScrollingFrameBackgroundColor"]
+      265 SETTABLEKS                       R12 R11 K35 ["BackgroundColor"]
+      267 GETUPVAL                         R12 0
+      268 GETTABLEKS                       R12 R12 K56 ["ButtonText"]
+      270 SETTABLEKS                       R12 R11 K39 ["IconColor"]
+      272 SETTABLEKS                       R2 R11 K40 ["IconSize"]
+      274 SETTABLEKS                       R11 R10 K19 ["MaterialGrid"]
+      276 DUPTABLE                         R11 K125 [{["ApplyIcon"], ["ApplyIconPosition"], ["ButtonSize"], ["Height"] = 40, ["IconSize"], ["MaterialVariantIcon"], ["Spacing"] = 4, ["TextSize"] = 20}]
+      277 DUPTABLE                         R12 K128 [{["Image"] = "rbxasset://textures/MaterialManager/Apply_To_Selection.png", ["Color"]}]
+      278 GETUPVAL                         R13 0
+      279 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      281 SETTABLEKS                       R13 R12 K97 ["Color"]
+      283 SETTABLEKS                       R12 R11 K119 ["ApplyIcon"]
+      285 GETIMPORT                        R12 K10 [UDim2.new]
+      287 LOADN                            R13 1
+      288 LOADN                            R14 -4
+      289 LOADN                            R15 0
+      290 LOADN                            R16 4
+      291 CALL                             R12 4 1
+      292 SETTABLEKS                       R12 R11 K120 ["ApplyIconPosition"]
+      294 GETIMPORT                        R12 K6 [UDim2.fromOffset]
+      296 LOADN                            R13 28
+      297 LOADN                            R14 28
+      298 CALL                             R12 2 1
+      299 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
+      301 SETTABLEKS                       R2 R11 K40 ["IconSize"]
+      303 DUPTABLE                         R12 K131 [{["Image"] = "rbxasset://textures/MaterialManager/Material_Variant.png"}]
+      304 SETTABLEKS                       R12 R11 K122 ["MaterialVariantIcon"]
+      306 SETTABLEKS                       R11 R10 K20 ["MaterialListItem"]
+      308 DUPTABLE                         R11 K141 [{["ApplyIcon"], ["ApplyIconPosition"], ["ApplyIconAnchorPoint"], ["ButtonSize"], ["Gradient"], ["GradientHover"], ["GradientPosition"], ["GradientSize"], ["IconSize"], ["MaterialVariantIcon"], ["MaterialVariantIconAnchorPoint"], ["MaterialVariantIconPosition"], ["Padding"] = 6, ["StatusIconPosition"], ["TextSize"] = 20}]
+      309 DUPTABLE                         R12 K128 [{["Image"] = "rbxasset://textures/MaterialManager/Apply_To_Selection.png", ["Color"]}]
+      310 GETUPVAL                         R13 0
+      311 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      313 SETTABLEKS                       R13 R12 K97 ["Color"]
+      315 SETTABLEKS                       R12 R11 K119 ["ApplyIcon"]
+      317 GETIMPORT                        R12 K10 [UDim2.new]
+      319 LOADN                            R13 1
+      320 LOADN                            R14 -4
+      321 LOADN                            R15 0
+      322 LOADN                            R16 4
+      323 CALL                             R12 4 1
+      324 SETTABLEKS                       R12 R11 K120 ["ApplyIconPosition"]
+      326 GETIMPORT                        R12 K143 [Vector2.new]
+      328 LOADN                            R13 1
+      329 LOADN                            R14 0
+      330 CALL                             R12 2 1
+      331 SETTABLEKS                       R12 R11 K132 ["ApplyIconAnchorPoint"]
+      333 GETIMPORT                        R12 K6 [UDim2.fromOffset]
+      335 LOADN                            R13 28
+      336 LOADN                            R14 28
+      337 CALL                             R12 2 1
+      338 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
+      340 GETUPVAL                         R12 0
+      341 GETTABLEKS                       R12 R12 K133 ["Gradient"]
+      343 SETTABLEKS                       R12 R11 K133 ["Gradient"]
+      345 GETUPVAL                         R12 0
+      346 GETTABLEKS                       R12 R12 K134 ["GradientHover"]
+      348 SETTABLEKS                       R12 R11 K134 ["GradientHover"]
+      350 GETIMPORT                        R12 K10 [UDim2.new]
+      352 LOADK                            R13 K144 [0.5]
+      353 LOADN                            R14 0
+      354 LOADN                            R15 1
+      355 LOADN                            R16 -2
+      356 CALL                             R12 4 1
+      357 SETTABLEKS                       R12 R11 K135 ["GradientPosition"]
+      359 GETIMPORT                        R12 K10 [UDim2.new]
+      361 LOADN                            R13 1
+      362 LOADN                            R14 -8
+      363 LOADN                            R15 0
+      364 LOADN                            R16 24
+      365 CALL                             R12 4 1
+      366 SETTABLEKS                       R12 R11 K136 ["GradientSize"]
+      368 SETTABLEKS                       R2 R11 K40 ["IconSize"]
+      370 DUPTABLE                         R12 K131 [{["Image"] = "rbxasset://textures/MaterialManager/Material_Variant.png"}]
+      371 SETTABLEKS                       R12 R11 K122 ["MaterialVariantIcon"]
+      373 GETIMPORT                        R12 K143 [Vector2.new]
+      375 LOADN                            R13 1
+      376 LOADN                            R14 1
+      377 CALL                             R12 2 1
+      378 SETTABLEKS                       R12 R11 K137 ["MaterialVariantIconAnchorPoint"]
+      380 GETIMPORT                        R12 K10 [UDim2.new]
+      382 LOADN                            R13 1
+      383 LOADN                            R14 -4
+      384 LOADN                            R15 1
+      385 LOADN                            R16 -4
+      386 CALL                             R12 4 1
+      387 SETTABLEKS                       R12 R11 K138 ["MaterialVariantIconPosition"]
+      389 GETIMPORT                        R12 K10 [UDim2.new]
+      391 LOADN                            R13 0
+      392 LOADN                            R14 10
+      393 LOADN                            R15 0
+      394 LOADN                            R16 10
+      395 CALL                             R12 4 1
+      396 SETTABLEKS                       R12 R11 K140 ["StatusIconPosition"]
+      398 SETTABLEKS                       R11 R10 K21 ["MaterialTileItem"]
+      400 DUPTABLE                         R11 K152 [{["ButtonPosition"], ["ButtonSize"], ["ButtonStyle"] = "RoundSubtle", ["Close"], ["HeaderBackground"], ["HeaderSize"], ["ImagePosition"], ["ImageSize"]}]
+      401 SETTABLEKS                       R7 R11 K145 ["ButtonPosition"]
+      403 SETTABLEKS                       R8 R11 K83 ["ButtonSize"]
+      405 DUPTABLE                         R12 K154 [{["Image"] = "rbxasset://textures/ui/TopBar/close.png", ["Color"]}]
+      406 GETUPVAL                         R13 0
+      407 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      409 SETTABLEKS                       R13 R12 K97 ["Color"]
+      411 SETTABLEKS                       R12 R11 K148 ["Close"]
+      413 GETUPVAL                         R12 0
+      414 GETTABLEKS                       R12 R12 K55 ["ScrollingFrameBackgroundColor"]
+      416 SETTABLEKS                       R12 R11 K149 ["HeaderBackground"]
+      418 GETIMPORT                        R12 K10 [UDim2.new]
+      420 LOADN                            R13 1
+      421 LOADN                            R14 0
+      422 LOADN                            R15 0
+      423 LOADN                            R16 300
+      424 CALL                             R12 4 1
+      425 SETTABLEKS                       R12 R11 K150 ["HeaderSize"]
+      427 SETTABLEKS                       R3 R11 K151 ["ImagePosition"]
+      429 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
+      431 SETTABLEKS                       R11 R10 K22 ["MaterialHeader"]
+      433 DUPTABLE                         R11 K162 [{["ApplyToSelection"], ["ButtonPosition"], ["ButtonSize"], ["ButtonStyle"] = "RoundSubtle", ["CreateVariant"], ["Delete"], ["HeaderFont"], ["ImagePosition"], ["ImageSize"], ["LabelRowSize"], ["Padding"] = 10, ["TitleTextSize"] = 22}]
+      434 DUPTABLE                         R12 K128 [{["Image"] = "rbxasset://textures/MaterialManager/Apply_To_Selection.png", ["Color"]}]
+      435 GETUPVAL                         R13 0
+      436 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      438 SETTABLEKS                       R13 R12 K97 ["Color"]
+      440 SETTABLEKS                       R12 R11 K155 ["ApplyToSelection"]
+      442 SETTABLEKS                       R7 R11 K145 ["ButtonPosition"]
+      444 SETTABLEKS                       R8 R11 K83 ["ButtonSize"]
+      446 DUPTABLE                         R12 K164 [{["Image"] = "rbxasset://textures/MaterialManager/Create_New_Variant.png", ["Color"]}]
+      447 GETUPVAL                         R13 0
+      448 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      450 SETTABLEKS                       R13 R12 K97 ["Color"]
+      452 SETTABLEKS                       R12 R11 K156 ["CreateVariant"]
+      454 DUPTABLE                         R12 K166 [{["Image"] = "rbxasset://textures/MaterialManager/Delete.png", ["Color"]}]
+      455 GETUPVAL                         R13 0
+      456 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      458 SETTABLEKS                       R13 R12 K97 ["Color"]
+      460 SETTABLEKS                       R12 R11 K157 ["Delete"]
+      462 SETTABLEKS                       R1 R11 K158 ["HeaderFont"]
+      464 SETTABLEKS                       R3 R11 K151 ["ImagePosition"]
+      466 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
+      468 SETTABLEKS                       R9 R11 K159 ["LabelRowSize"]
+      470 SETTABLEKS                       R11 R10 K23 ["MaterialInformation"]
+      472 DUPTABLE                         R11 K169 [{["HeaderFont"], ["ImageSize"], ["LabelRowSize"], ["OverrideSize"], ["Padding"] = 10, ["SectionHeaderTextSize"] = 18, ["Spacing"] = 20}]
+      473 SETTABLEKS                       R1 R11 K158 ["HeaderFont"]
+      475 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
+      477 SETTABLEKS                       R9 R11 K159 ["LabelRowSize"]
+      479 GETIMPORT                        R12 K6 [UDim2.fromOffset]
+      481 LOADN                            R13 140
+      482 LOADN                            R14 20
+      483 CALL                             R12 2 1
+      484 SETTABLEKS                       R12 R11 K167 ["OverrideSize"]
+      486 SETTABLEKS                       R11 R10 K24 ["MaterialOverrides"]
+      488 DUPTABLE                         R11 K170 [{["ContentPadding"] = 5, ["ItemSpacing"] = 3, ["LabelColumnWidth"]}]
+      489 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
+      491 SETTABLEKS                       R11 R10 K25 ["OverrideSettings"]
+      493 DUPTABLE                         R11 K172 [{["ButtonSize"], ["ButtonStyle"] = "RoundSubtle", ["Delete"], ["DialogColumnSize"], ["ImagePosition"], ["ImageSize"], ["LabelColumnWidth"], ["NameLabelSize"]}]
+      494 SETTABLEKS                       R8 R11 K83 ["ButtonSize"]
+      496 DUPTABLE                         R12 K166 [{["Image"] = "rbxasset://textures/MaterialManager/Delete.png", ["Color"]}]
+      497 GETUPVAL                         R13 0
+      498 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      500 SETTABLEKS                       R13 R12 K97 ["Color"]
+      502 SETTABLEKS                       R12 R11 K157 ["Delete"]
+      504 GETIMPORT                        R12 K10 [UDim2.new]
+      506 LOADN                            R13 0
+      507 LOADN                            R14 145
+      508 LOADN                            R15 0
+      509 LOADN                            R16 25
+      510 CALL                             R12 4 1
+      511 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
+      513 SETTABLEKS                       R3 R11 K151 ["ImagePosition"]
+      515 SETTABLEKS                       R4 R11 K86 ["ImageSize"]
+      517 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
+      519 GETIMPORT                        R12 K10 [UDim2.new]
+      521 LOADN                            R13 0
+      522 LOADN                            R14 110
+      523 LOADN                            R15 0
+      524 LOADN                            R16 20
+      525 CALL                             R12 4 1
+      526 SETTABLEKS                       R12 R11 K171 ["NameLabelSize"]
+      528 SETTABLEKS                       R11 R10 K26 ["TerrainDetailsEditor"]
+      530 DUPTABLE                         R11 K173 [{["ContentPadding"] = 5, ["DialogColumnSize"], ["ItemSpacing"] = 3, ["LabelColumnWidth"]}]
+      531 GETIMPORT                        R12 K10 [UDim2.new]
+      533 LOADN                            R13 0
+      534 LOADN                            R14 145
+      535 LOADN                            R15 0
+      536 LOADN                            R16 25
+      537 CALL                             R12 4 1
       538 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
       540 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      542 SETTABLEKS                       R11 R10 K28 ["TilingSettings"]
-      544 DUPTABLE                         R11 K176 [{"Error", "Warning"}]
-      545 DUPTABLE                         R12 K178 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_error@2x.png"}]
-      546 SETTABLEKS                       R12 R11 K174 ["Error"]
-      548 DUPTABLE                         R12 K180 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_warning@2x.png"}]
-      549 SETTABLEKS                       R12 R11 K175 ["Warning"]
-      551 SETTABLEKS                       R11 R10 K29 ["StatusIcon"]
-      553 DUPTABLE                         R11 K191 [{["CreateNewVariant"], ["ShowInExplorer"], ["TopBarButtonWidth"] = 28, ["BackgroundColor"], ["ViewTypeBackground"], ["ButtonSize"], ["Padding"] = 4, ["SearchBarMaxWidth"] = 600, ["SpacerWidth"] = 12, ["ViewTypeSize"]}]
-      554 DUPTABLE                         R12 K194 [{["Image"] = "rbxasset://textures/MaterialManager/Create_New_Variant.png", ["Color"], ["Position"], ["Size"]}]
-      555 GETUPVAL                         R13 0
-      556 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      558 SETTABLEKS                       R13 R12 K97 ["Color"]
-      560 GETIMPORT                        R13 K6 [UDim2.fromOffset]
-      562 LOADN                            R14 6
-      563 LOADN                            R15 6
-      564 CALL                             R13 2 1
-      565 SETTABLEKS                       R13 R12 K192 ["Position"]
-      567 GETIMPORT                        R13 K6 [UDim2.fromOffset]
-      569 LOADN                            R14 16
-      570 LOADN                            R15 16
-      571 CALL                             R13 2 1
-      572 SETTABLEKS                       R13 R12 K193 ["Size"]
-      574 SETTABLEKS                       R12 R11 K181 ["CreateNewVariant"]
-      576 NEWTABLE                         R12 8 0
-      578 LOADK                            R13 K195 ["rbxasset://textures/MaterialManager/Show_In_Explorer.png"]
-      579 SETTABLEKS                       R13 R12 K126 ["Image"]
-      581 GETUPVAL                         R13 0
-      582 GETTABLEKS                       R13 R13 K129 ["BrightText"]
-      584 SETTABLEKS                       R13 R12 K97 ["Color"]
-      586 GETIMPORT                        R13 K6 [UDim2.fromOffset]
-      588 LOADN                            R14 6
-      589 LOADN                            R15 6
-      590 CALL                             R13 2 1
-      591 SETTABLEKS                       R13 R12 K192 ["Position"]
-      593 GETIMPORT                        R13 K6 [UDim2.fromOffset]
-      595 LOADN                            R14 16
-      596 LOADN                            R15 16
-      597 CALL                             R13 2 1
-      598 SETTABLEKS                       R13 R12 K193 ["Size"]
-      600 GETUPVAL                         R13 7
-      601 GETTABLEKS                       R13 R13 K196 ["Disabled"]
-      603 DUPTABLE                         R14 K198 [{["Transparency"] = 0.5}]
-      604 SETTABLE                         R14 R12 R13
-      605 SETTABLEKS                       R12 R11 K182 ["ShowInExplorer"]
-      607 GETUPVAL                         R12 0
-      608 GETTABLEKS                       R12 R12 K106 ["Titlebar"]
-      610 SETTABLEKS                       R12 R11 K35 ["BackgroundColor"]
-      612 GETUPVAL                         R12 0
-      613 GETTABLEKS                       R12 R12 K68 ["Button"]
-      615 SETTABLEKS                       R12 R11 K185 ["ViewTypeBackground"]
-      617 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      619 LOADN                            R13 28
-      620 LOADN                            R14 28
-      621 CALL                             R12 2 1
-      622 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
-      624 GETIMPORT                        R12 K10 [UDim2.new]
-      626 LOADN                            R13 0
-      627 LOADN                            R14 50
-      628 LOADN                            R15 1
-      629 LOADN                            R16 0
-      630 CALL                             R12 4 1
-      631 SETTABLEKS                       R12 R11 K190 ["ViewTypeSize"]
-      633 SETTABLEKS                       R11 R10 K30 ["TopBar"]
-      635 DUPTABLE                         R11 K230 [{["ExpandIcon"] = "rbxasset://textures/StudioSharedUI/preview_expand.png", ["ClearIcon"] = "rbxasset://textures/StudioSharedUI/preview_clear.png", ["ImportIcon"] = "rbxasset://textures/StudioSharedUI/import@2x.png", ["PreviewBackgroundColor"], ["PreviewBorderColor"], ["ImportIconColor"], ["ImportImageBackground"], ["ButtonColor"], ["ButtonHeight"] = 24, ["ButtonIconColor"], ["ButtonIconHoveredColor"], ["ToolbarTransparency"] = 0.4, ["ToolbarBackgroundColor"], ["ToolbarButtonBackgroundColor"], ["ToolbarHeight"] = 32, ["ColumnWidth"] = 145, ["LabelColumnWidth"], ["PreviewSize"] = 74, ["PaddingVertical"] = 4, ["PaddingHorizontal"] = 21, ["TextHeight"] = 16, ["ExpandedPreviewDefaultSize"], ["ExpandedPreviewMinSize"], ["ExpandedPreviewPadding"]}]
-      636 GETUPVAL                         R12 0
-      637 GETTABLEKS                       R12 R12 K55 ["ScrollingFrameBackgroundColor"]
-      639 SETTABLEKS                       R12 R11 K205 ["PreviewBackgroundColor"]
-      641 GETUPVAL                         R12 0
-      642 GETTABLEKS                       R12 R12 K231 ["Border"]
-      644 SETTABLEKS                       R12 R11 K206 ["PreviewBorderColor"]
-      646 GETUPVAL                         R12 0
-      647 GETTABLEKS                       R12 R12 K56 ["ButtonText"]
-      649 SETTABLEKS                       R12 R11 K207 ["ImportIconColor"]
-      651 GETUPVAL                         R12 0
-      652 GETTABLEKS                       R12 R12 K208 ["ImportImageBackground"]
-      654 SETTABLEKS                       R12 R11 K208 ["ImportImageBackground"]
-      656 GETUPVAL                         R12 0
-      657 GETTABLEKS                       R12 R12 K68 ["Button"]
-      659 SETTABLEKS                       R12 R11 K209 ["ButtonColor"]
-      661 GETUPVAL                         R12 0
-      662 GETTABLEKS                       R12 R12 K232 ["Icon"]
-      664 SETTABLEKS                       R12 R11 K212 ["ButtonIconColor"]
-      666 GETIMPORT                        R12 K65 [Color3.fromRGB]
-      668 LOADN                            R13 255
-      669 LOADN                            R14 255
-      670 LOADN                            R15 255
-      671 CALL                             R12 3 1
-      672 SETTABLEKS                       R12 R11 K213 ["ButtonIconHoveredColor"]
-      674 GETUPVAL                         R12 0
-      675 GETTABLEKS                       R12 R12 K216 ["ToolbarBackgroundColor"]
-      677 SETTABLEKS                       R12 R11 K216 ["ToolbarBackgroundColor"]
-      679 GETUPVAL                         R12 0
-      680 GETTABLEKS                       R12 R12 K217 ["ToolbarButtonBackgroundColor"]
-      682 SETTABLEKS                       R12 R11 K217 ["ToolbarButtonBackgroundColor"]
-      684 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
-      686 GETIMPORT                        R12 K143 [Vector2.new]
-      688 LOADN                            R13 400
-      689 LOADN                            R14 400
-      690 CALL                             R12 2 1
-      691 SETTABLEKS                       R12 R11 K227 ["ExpandedPreviewDefaultSize"]
-      693 GETIMPORT                        R12 K143 [Vector2.new]
-      695 LOADN                            R13 100
-      696 LOADN                            R14 100
-      697 CALL                             R12 2 1
-      698 SETTABLEKS                       R12 R11 K228 ["ExpandedPreviewMinSize"]
-      700 GETIMPORT                        R12 K9 [UDim.new]
-      702 LOADN                            R13 0
-      703 LOADN                            R14 16
+      542 SETTABLEKS                       R11 R10 K27 ["TerrainDetailsSettings"]
+      544 DUPTABLE                         R11 K173 [{["ContentPadding"] = 5, ["DialogColumnSize"], ["ItemSpacing"] = 3, ["LabelColumnWidth"]}]
+      545 GETIMPORT                        R12 K10 [UDim2.new]
+      547 LOADN                            R13 0
+      548 LOADN                            R14 145
+      549 LOADN                            R15 0
+      550 LOADN                            R16 25
+      551 CALL                             R12 4 1
+      552 SETTABLEKS                       R12 R11 K70 ["DialogColumnSize"]
+      554 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
+      556 SETTABLEKS                       R11 R10 K28 ["TilingSettings"]
+      558 DUPTABLE                         R11 K176 [{"Error", "Warning"}]
+      559 DUPTABLE                         R12 K178 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_error@2x.png"}]
+      560 SETTABLEKS                       R12 R11 K174 ["Error"]
+      562 DUPTABLE                         R12 K180 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_warning@2x.png"}]
+      563 SETTABLEKS                       R12 R11 K175 ["Warning"]
+      565 SETTABLEKS                       R11 R10 K29 ["StatusIcon"]
+      567 DUPTABLE                         R11 K191 [{["CreateNewVariant"], ["ShowInExplorer"], ["TopBarButtonWidth"] = 28, ["BackgroundColor"], ["ViewTypeBackground"], ["ButtonSize"], ["Padding"] = 4, ["SearchBarMaxWidth"] = 600, ["SpacerWidth"] = 12, ["ViewTypeSize"]}]
+      568 DUPTABLE                         R12 K194 [{["Image"] = "rbxasset://textures/MaterialManager/Create_New_Variant.png", ["Color"], ["Position"], ["Size"]}]
+      569 GETUPVAL                         R13 0
+      570 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      572 SETTABLEKS                       R13 R12 K97 ["Color"]
+      574 GETIMPORT                        R13 K6 [UDim2.fromOffset]
+      576 LOADN                            R14 6
+      577 LOADN                            R15 6
+      578 CALL                             R13 2 1
+      579 SETTABLEKS                       R13 R12 K192 ["Position"]
+      581 GETIMPORT                        R13 K6 [UDim2.fromOffset]
+      583 LOADN                            R14 16
+      584 LOADN                            R15 16
+      585 CALL                             R13 2 1
+      586 SETTABLEKS                       R13 R12 K193 ["Size"]
+      588 SETTABLEKS                       R12 R11 K181 ["CreateNewVariant"]
+      590 NEWTABLE                         R12 8 0
+      592 LOADK                            R13 K195 ["rbxasset://textures/MaterialManager/Show_In_Explorer.png"]
+      593 SETTABLEKS                       R13 R12 K126 ["Image"]
+      595 GETUPVAL                         R13 0
+      596 GETTABLEKS                       R13 R13 K129 ["BrightText"]
+      598 SETTABLEKS                       R13 R12 K97 ["Color"]
+      600 GETIMPORT                        R13 K6 [UDim2.fromOffset]
+      602 LOADN                            R14 6
+      603 LOADN                            R15 6
+      604 CALL                             R13 2 1
+      605 SETTABLEKS                       R13 R12 K192 ["Position"]
+      607 GETIMPORT                        R13 K6 [UDim2.fromOffset]
+      609 LOADN                            R14 16
+      610 LOADN                            R15 16
+      611 CALL                             R13 2 1
+      612 SETTABLEKS                       R13 R12 K193 ["Size"]
+      614 GETUPVAL                         R13 7
+      615 GETTABLEKS                       R13 R13 K196 ["Disabled"]
+      617 DUPTABLE                         R14 K198 [{["Transparency"] = 0.5}]
+      618 SETTABLE                         R14 R12 R13
+      619 SETTABLEKS                       R12 R11 K182 ["ShowInExplorer"]
+      621 GETUPVAL                         R12 0
+      622 GETTABLEKS                       R12 R12 K106 ["Titlebar"]
+      624 SETTABLEKS                       R12 R11 K35 ["BackgroundColor"]
+      626 GETUPVAL                         R12 0
+      627 GETTABLEKS                       R12 R12 K68 ["Button"]
+      629 SETTABLEKS                       R12 R11 K185 ["ViewTypeBackground"]
+      631 GETIMPORT                        R12 K6 [UDim2.fromOffset]
+      633 LOADN                            R13 28
+      634 LOADN                            R14 28
+      635 CALL                             R12 2 1
+      636 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
+      638 GETIMPORT                        R12 K10 [UDim2.new]
+      640 LOADN                            R13 0
+      641 LOADN                            R14 50
+      642 LOADN                            R15 1
+      643 LOADN                            R16 0
+      644 CALL                             R12 4 1
+      645 SETTABLEKS                       R12 R11 K190 ["ViewTypeSize"]
+      647 SETTABLEKS                       R11 R10 K30 ["TopBar"]
+      649 DUPTABLE                         R11 K230 [{["ExpandIcon"] = "rbxasset://textures/StudioSharedUI/preview_expand.png", ["ClearIcon"] = "rbxasset://textures/StudioSharedUI/preview_clear.png", ["ImportIcon"] = "rbxasset://textures/StudioSharedUI/import@2x.png", ["PreviewBackgroundColor"], ["PreviewBorderColor"], ["ImportIconColor"], ["ImportImageBackground"], ["ButtonColor"], ["ButtonHeight"] = 24, ["ButtonIconColor"], ["ButtonIconHoveredColor"], ["ToolbarTransparency"] = 0.4, ["ToolbarBackgroundColor"], ["ToolbarButtonBackgroundColor"], ["ToolbarHeight"] = 32, ["ColumnWidth"] = 145, ["LabelColumnWidth"], ["PreviewSize"] = 74, ["PaddingVertical"] = 4, ["PaddingHorizontal"] = 21, ["TextHeight"] = 16, ["ExpandedPreviewDefaultSize"], ["ExpandedPreviewMinSize"], ["ExpandedPreviewPadding"]}]
+      650 GETUPVAL                         R12 0
+      651 GETTABLEKS                       R12 R12 K55 ["ScrollingFrameBackgroundColor"]
+      653 SETTABLEKS                       R12 R11 K205 ["PreviewBackgroundColor"]
+      655 GETUPVAL                         R12 0
+      656 GETTABLEKS                       R12 R12 K231 ["Border"]
+      658 SETTABLEKS                       R12 R11 K206 ["PreviewBorderColor"]
+      660 GETUPVAL                         R12 0
+      661 GETTABLEKS                       R12 R12 K56 ["ButtonText"]
+      663 SETTABLEKS                       R12 R11 K207 ["ImportIconColor"]
+      665 GETUPVAL                         R12 0
+      666 GETTABLEKS                       R12 R12 K208 ["ImportImageBackground"]
+      668 SETTABLEKS                       R12 R11 K208 ["ImportImageBackground"]
+      670 GETUPVAL                         R12 0
+      671 GETTABLEKS                       R12 R12 K68 ["Button"]
+      673 SETTABLEKS                       R12 R11 K209 ["ButtonColor"]
+      675 GETUPVAL                         R12 0
+      676 GETTABLEKS                       R12 R12 K232 ["Icon"]
+      678 SETTABLEKS                       R12 R11 K212 ["ButtonIconColor"]
+      680 GETIMPORT                        R12 K65 [Color3.fromRGB]
+      682 LOADN                            R13 255
+      683 LOADN                            R14 255
+      684 LOADN                            R15 255
+      685 CALL                             R12 3 1
+      686 SETTABLEKS                       R12 R11 K213 ["ButtonIconHoveredColor"]
+      688 GETUPVAL                         R12 0
+      689 GETTABLEKS                       R12 R12 K216 ["ToolbarBackgroundColor"]
+      691 SETTABLEKS                       R12 R11 K216 ["ToolbarBackgroundColor"]
+      693 GETUPVAL                         R12 0
+      694 GETTABLEKS                       R12 R12 K217 ["ToolbarButtonBackgroundColor"]
+      696 SETTABLEKS                       R12 R11 K217 ["ToolbarButtonBackgroundColor"]
+      698 SETTABLEKS                       R5 R11 K71 ["LabelColumnWidth"]
+      700 GETIMPORT                        R12 K143 [Vector2.new]
+      702 LOADN                            R13 400
+      703 LOADN                            R14 400
       704 CALL                             R12 2 1
-      705 SETTABLEKS                       R12 R11 K229 ["ExpandedPreviewPadding"]
-      707 SETTABLEKS                       R11 R10 K31 ["PromptSelectorWithPreview"]
-      709 DUPTABLE                         R11 K235 [{"Grid", "List", "ViewTypeBackground", "ViewTypeSize"}]
-      710 GETUPVAL                         R12 0
-      711 GETTABLEKS                       R12 R12 K236 ["GridIcon"]
-      713 SETTABLEKS                       R12 R11 K233 ["Grid"]
-      715 GETUPVAL                         R12 0
-      716 GETTABLEKS                       R12 R12 K237 ["ListIcon"]
-      718 SETTABLEKS                       R12 R11 K234 ["List"]
-      720 GETUPVAL                         R12 0
-      721 GETTABLEKS                       R12 R12 K68 ["Button"]
-      723 SETTABLEKS                       R12 R11 K185 ["ViewTypeBackground"]
-      725 GETIMPORT                        R12 K10 [UDim2.new]
-      727 LOADN                            R13 0
-      728 LOADN                            R14 50
-      729 LOADN                            R15 1
-      730 LOADN                            R16 0
-      731 CALL                             R12 4 1
-      732 SETTABLEKS                       R12 R11 K190 ["ViewTypeSize"]
-      734 SETTABLEKS                       R11 R10 K32 ["ViewTypeButton"]
-      736 DUPTABLE                         R11 K238 [{"ButtonSize"}]
-      737 GETIMPORT                        R12 K6 [UDim2.fromOffset]
-      739 LOADN                            R13 28
-      740 LOADN                            R14 28
-      741 CALL                             R12 2 1
-      742 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
-      744 SETTABLEKS                       R11 R10 K33 ["ActionButton"]
-      746 RETURN                           R10 1
+      705 SETTABLEKS                       R12 R11 K227 ["ExpandedPreviewDefaultSize"]
+      707 GETIMPORT                        R12 K143 [Vector2.new]
+      709 LOADN                            R13 100
+      710 LOADN                            R14 100
+      711 CALL                             R12 2 1
+      712 SETTABLEKS                       R12 R11 K228 ["ExpandedPreviewMinSize"]
+      714 GETIMPORT                        R12 K9 [UDim.new]
+      716 LOADN                            R13 0
+      717 LOADN                            R14 16
+      718 CALL                             R12 2 1
+      719 SETTABLEKS                       R12 R11 K229 ["ExpandedPreviewPadding"]
+      721 SETTABLEKS                       R11 R10 K31 ["PromptSelectorWithPreview"]
+      723 DUPTABLE                         R11 K235 [{"Grid", "List", "ViewTypeBackground", "ViewTypeSize"}]
+      724 GETUPVAL                         R12 0
+      725 GETTABLEKS                       R12 R12 K236 ["GridIcon"]
+      727 SETTABLEKS                       R12 R11 K233 ["Grid"]
+      729 GETUPVAL                         R12 0
+      730 GETTABLEKS                       R12 R12 K237 ["ListIcon"]
+      732 SETTABLEKS                       R12 R11 K234 ["List"]
+      734 GETUPVAL                         R12 0
+      735 GETTABLEKS                       R12 R12 K68 ["Button"]
+      737 SETTABLEKS                       R12 R11 K185 ["ViewTypeBackground"]
+      739 GETIMPORT                        R12 K10 [UDim2.new]
+      741 LOADN                            R13 0
+      742 LOADN                            R14 50
+      743 LOADN                            R15 1
+      744 LOADN                            R16 0
+      745 CALL                             R12 4 1
+      746 SETTABLEKS                       R12 R11 K190 ["ViewTypeSize"]
+      748 SETTABLEKS                       R11 R10 K32 ["ViewTypeButton"]
+      750 DUPTABLE                         R11 K238 [{"ButtonSize"}]
+      751 GETIMPORT                        R12 K6 [UDim2.fromOffset]
+      753 LOADN                            R13 28
+      754 LOADN                            R14 28
+      755 CALL                             R12 2 1
+      756 SETTABLEKS                       R12 R11 K83 ["ButtonSize"]
+      758 SETTABLEKS                       R11 R10 K33 ["ActionButton"]
+      760 RETURN                           R10 1
 
 PROTO_1:
         0 LOADNIL                          R1

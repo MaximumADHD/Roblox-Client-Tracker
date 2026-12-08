@@ -232,43 +232,47 @@ PROTO_4:
       180 GETTABLEKS                       R27 R27 K25 ["createElement"]
       182 GETUPVAL                         R28 5
       183 DUPTABLE                         R29 K66 [{["Position"], ["AnchorPoint"], ["OnSearchRequested"], ["PlaceholderText"], ["ShowSearchButton"] = False, ["ShowSearchIcon"] = True, ["Size"]}]
-      184 GETIMPORT                        R30 K68 [UDim2.fromScale]
-      186 LOADK                            R31 K69 [0.5]
+      184 GETIMPORT                        R30 K56 [UDim2.new]
+      186 LOADK                            R31 K67 [0.5]
       187 LOADN                            R32 0
-      188 CALL                             R30 2 1
-      189 SETTABLEKS                       R30 R29 K59 ["Position"]
-      191 GETIMPORT                        R30 K71 [Vector2.new]
-      193 LOADK                            R31 K69 [0.5]
-      194 LOADN                            R32 0
-      195 CALL                             R30 2 1
-      196 SETTABLEKS                       R30 R29 K60 ["AnchorPoint"]
-      198 GETTABLEKS                       R30 R0 K72 ["setSearch"]
-      200 SETTABLEKS                       R30 R29 K61 ["OnSearchRequested"]
-      202 LOADK                            R32 K2 ["TopBar"]
-      203 LOADK                            R33 K73 ["Search"]
-      204 NAMECALL                         R30 R5 K50 ["getText"]
-      206 CALL                             R30 3 1
-      207 SETTABLEKS                       R30 R29 K62 ["PlaceholderText"]
-      209 GETIMPORT                        R30 K75 [UDim2.fromOffset]
-      211 MUL                              R31 R13 R17
-      212 MOVE                             R32 R14
-      213 CALL                             R30 2 1
-      214 SETTABLEKS                       R30 R29 K4 ["Size"]
-      216 CALL                             R27 2 1
-      217 SETTABLEKS                       R27 R26 K57 ["SearchBar"]
-      219 CALL                             R23 3 1
-      220 SETTABLEKS                       R23 R22 K38 ["RestPane"]
-      222 GETUPVAL                         R23 1
-      223 GETTABLEKS                       R23 R23 K25 ["createElement"]
-      225 GETUPVAL                         R24 6
-      226 DUPTABLE                         R25 K76 [{"LayoutOrder"}]
-      227 NAMECALL                         R26 R6 K47 ["getNextOrder"]
-      229 CALL                             R26 1 1
-      230 SETTABLEKS                       R26 R25 K3 ["LayoutOrder"]
-      232 CALL                             R23 2 1
-      233 SETTABLEKS                       R23 R22 K39 ["ViewType"]
-      235 CALL                             R19 3 -1
-      236 RETURN                           R19 -1
+      188 LOADN                            R33 0
+      189 LOADN                            R34 0
+      190 CALL                             R30 4 1
+      191 SETTABLEKS                       R30 R29 K59 ["Position"]
+      193 GETIMPORT                        R30 K69 [Vector2.new]
+      195 LOADK                            R31 K67 [0.5]
+      196 LOADN                            R32 0
+      197 CALL                             R30 2 1
+      198 SETTABLEKS                       R30 R29 K60 ["AnchorPoint"]
+      200 GETTABLEKS                       R30 R0 K70 ["setSearch"]
+      202 SETTABLEKS                       R30 R29 K61 ["OnSearchRequested"]
+      204 LOADK                            R32 K2 ["TopBar"]
+      205 LOADK                            R33 K71 ["Search"]
+      206 NAMECALL                         R30 R5 K50 ["getText"]
+      208 CALL                             R30 3 1
+      209 SETTABLEKS                       R30 R29 K62 ["PlaceholderText"]
+      211 GETIMPORT                        R30 K56 [UDim2.new]
+      213 LOADN                            R31 0
+      214 MUL                              R32 R13 R17
+      215 LOADN                            R33 0
+      216 MOVE                             R34 R14
+      217 CALL                             R30 4 1
+      218 SETTABLEKS                       R30 R29 K4 ["Size"]
+      220 CALL                             R27 2 1
+      221 SETTABLEKS                       R27 R26 K57 ["SearchBar"]
+      223 CALL                             R23 3 1
+      224 SETTABLEKS                       R23 R22 K38 ["RestPane"]
+      226 GETUPVAL                         R23 1
+      227 GETTABLEKS                       R23 R23 K25 ["createElement"]
+      229 GETUPVAL                         R24 6
+      230 DUPTABLE                         R25 K72 [{"LayoutOrder"}]
+      231 NAMECALL                         R26 R6 K47 ["getNextOrder"]
+      233 CALL                             R26 1 1
+      234 SETTABLEKS                       R26 R25 K3 ["LayoutOrder"]
+      236 CALL                             R23 2 1
+      237 SETTABLEKS                       R23 R22 K39 ["ViewType"]
+      239 CALL                             R19 3 -1
+      240 RETURN                           R19 -1
 
 PROTO_5:
         0 DUPTABLE                         R1 K3 [{"Material", "Path", "Search"}]

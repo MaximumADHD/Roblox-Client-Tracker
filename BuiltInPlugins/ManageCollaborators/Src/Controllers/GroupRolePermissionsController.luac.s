@@ -35,7 +35,7 @@ PROTO_2:
        15 GETUPVAL                         R3 0
        16 LOADK                            R5 K5 ["ManageCollaboratorsPlugin.FetchRolePermsFailed"]
        17 LOADN                            R6 1
-       18 NAMECALL                         R3 R3 K6 ["ReportCounter"]
+       18 NAMECALL                         R3 R3 K6 ["reportCounter"]
        20 CALL                             R3 3 0
        21 NEWTABLE                         R3 0 0
        23 RETURN                           R3 1

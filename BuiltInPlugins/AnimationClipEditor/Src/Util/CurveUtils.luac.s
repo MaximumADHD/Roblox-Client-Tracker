@@ -1,29 +1,4 @@
 PROTO_0:
-        0 LOADB                            R2 0
-        1 GETUPVAL                         R3 0
-        2 JUMPIFNOTLT                      R3 R1 ; [+6]
-        4 GETUPVAL                         R3 1
-        5 JUMPIFLT                         R1 R3 ; [+2]
-        7 LOADB                            R2 0 +1
-        8 LOADB                            R2 1
-        9 RETURN                           R2 1
-
-PROTO_1:
-        0 GETUPVAL                         R3 0
-        1 CALL                             R3 0 1
-        2 JUMPIF                           R3 ; [+1]
-        3 RETURN                           R0 1
-        4 GETUPVAL                         R3 1
-        5 GETTABLEKS                       R3 R3 K0 ["Dictionary"]
-        7 GETTABLEKS                       R3 R3 K1 ["filter"]
-        9 MOVE                             R4 R0
-       10 NEWCLOSURE                       R5 P0
-       11 CAPTURE                          VAL R1
-       12 CAPTURE                          VAL R2
-       13 CALL                             R3 2 -1
-       14 RETURN                           R3 -1
-
-PROTO_2:
         0 SUB                              R6 R3 R1
         1 JUMPIFNOT                        R5 ; [+2]
         2 LOADN                            R7 1
@@ -49,7 +24,7 @@ PROTO_2:
        30 NEWTABLE                         R8 0 0
        32 RETURN                           R8 1
 
-PROTO_3:
+PROTO_1:
         0 NEWTABLE                         R8 0 0
         2 SUB                              R9 R3 R1
         3 JUMPIFNOT                        R5 ; [+2]
@@ -198,7 +173,7 @@ PROTO_3:
       189 SETTABLEKS                       R17 R4 K20 ["LeftSlope"]
       191 RETURN                           R8 1
 
-PROTO_4:
+PROTO_2:
         0 NEWTABLE                         R8 0 0
         2 SUB                              R9 R3 R1
         3 JUMPIFNOT                        R5 ; [+2]
@@ -291,7 +266,7 @@ PROTO_4:
       117 SETTABLEKS                       R13 R4 K23 ["LeftSlope"]
       119 RETURN                           R8 1
 
-PROTO_5:
+PROTO_3:
         0 NEWTABLE                         R7 4 0
         2 GETIMPORT                        R8 K3 [Enum.PoseEasingStyle.Cubic]
         4 GETUPVAL                         R9 0
@@ -324,11 +299,11 @@ PROTO_5:
        44 LOADNIL                          R9
        45 SETTABLEKS                       R9 R4 K18 ["EasingDirection"]
        47 GETIMPORT                        R9 K21 [Enum.PoseEasingDirection.InOut]
-       49 JUMPIFNOTEQ                      R2 R9 ; [+82]
+       49 JUMPIFNOTEQ                      R2 R9 ; [+77]
        51 GETIMPORT                        R9 K23 [Enum.PoseEasingStyle.Constant]
-       53 JUMPIFEQ                         R1 R9 ; [+78]
+       53 JUMPIFEQ                         R1 R9 ; [+73]
        55 GETIMPORT                        R9 K25 [Enum.PoseEasingStyle.Linear]
-       57 JUMPIFEQ                         R1 R9 ; [+74]
+       57 JUMPIFEQ                         R1 R9 ; [+69]
        59 GETUPVAL                         R9 2
        60 GETTABLEKS                       R9 R9 K26 ["getNearestTick"]
        62 ADD                              R11 R3 R5
@@ -379,31 +354,22 @@ PROTO_5:
       121 GETIMPORT                        R14 K9 [Enum.PoseEasingStyle.Elastic]
       123 JUMPIFEQ                         R1 R14 ; [+2]
       125 SETTABLE                         R10 R13 R9
-      126 GETUPVAL                         R14 5
-      127 MOVE                             R15 R13
-      128 MOVE                             R16 R3
-      129 MOVE                             R17 R5
-      130 CALL                             R14 3 -1
-      131 RETURN                           R14 -1
-      132 GETTABLE                         R9 R7 R1
-      133 JUMPIFNOT                        R9 ; [+13]
-      134 GETUPVAL                         R9 5
-      135 GETTABLE                         R10 R7 R1
-      136 MOVE                             R11 R2
-      137 MOVE                             R12 R3
-      138 MOVE                             R13 R4
-      139 MOVE                             R14 R5
-      140 MOVE                             R15 R6
-      141 MOVE                             R16 R8
-      142 CALL                             R10 6 1
-      143 MOVE                             R11 R3
-      144 MOVE                             R12 R5
-      145 CALL                             R9 3 -1
-      146 RETURN                           R9 -1
-      147 NEWTABLE                         R9 0 0
-      149 RETURN                           R9 1
+      126 RETURN                           R13 1
+      127 GETTABLE                         R9 R7 R1
+      128 JUMPIFNOT                        R9 ; [+9]
+      129 GETTABLE                         R9 R7 R1
+      130 MOVE                             R10 R2
+      131 MOVE                             R11 R3
+      132 MOVE                             R12 R4
+      133 MOVE                             R13 R5
+      134 MOVE                             R14 R6
+      135 MOVE                             R15 R8
+      136 CALL                             R9 6 -1
+      137 RETURN                           R9 -1
+      138 NEWTABLE                         R9 0 0
+      140 RETURN                           R9 1
 
-PROTO_6:
+PROTO_4:
         0 MULK                             R7 R0 K1 [2]
         1 SUBRK                            R6 K0 [3] R7
         2 SUBK                             R8 R0 K1 [2]
@@ -420,7 +386,7 @@ PROTO_6:
        13 MUL                              R1 R0 R2
        14 RETURN                           R1 1
 
-PROTO_7:
+PROTO_5:
         0 MOVE                             R6 R0
         1 MOVE                             R7 R1
         2 MOVE                             R8 R3
@@ -553,33 +519,24 @@ MAIN:
        36 GETTABLEKS                       R5 R5 K9 ["Util"]
        38 GETTABLEKS                       R5 R5 K12 ["Constants"]
        40 CALL                             R4 1 1
-       41 GETIMPORT                        R5 K5 [require]
-       43 GETTABLEKS                       R6 R0 K8 ["Src"]
-       45 GETTABLEKS                       R6 R6 K13 ["Flags"]
-       47 GETTABLEKS                       R6 R6 K14 ["getFFlagACEKeepBakedSegmentEndpoints"]
-       49 CALL                             R5 1 1
-       50 NEWTABLE                         R6 8 0
-       52 DUPCLOSURE                       R7 K15 [PROTO_1]
-       53 CAPTURE                          VAL R5
-       54 CAPTURE                          VAL R1
-       55 DUPCLOSURE                       R8 K16 [PROTO_2]
-       56 SETTABLEKS                       R8 R6 K17 ["makeCubic"]
-       58 DUPCLOSURE                       R8 K18 [PROTO_3]
+       41 NEWTABLE                         R5 8 0
+       43 DUPCLOSURE                       R6 K13 [PROTO_0]
+       44 SETTABLEKS                       R6 R5 K14 ["makeCubic"]
+       46 DUPCLOSURE                       R6 K15 [PROTO_1]
+       47 CAPTURE                          VAL R2
+       48 CAPTURE                          VAL R3
+       49 SETTABLEKS                       R6 R5 K16 ["makeBounce"]
+       51 DUPCLOSURE                       R6 K17 [PROTO_2]
+       52 CAPTURE                          VAL R2
+       53 CAPTURE                          VAL R3
+       54 SETTABLEKS                       R6 R5 K18 ["makeElastic"]
+       56 DUPCLOSURE                       R6 K19 [PROTO_3]
+       57 CAPTURE                          VAL R5
+       58 CAPTURE                          VAL R4
        59 CAPTURE                          VAL R2
        60 CAPTURE                          VAL R3
-       61 SETTABLEKS                       R8 R6 K19 ["makeBounce"]
-       63 DUPCLOSURE                       R8 K20 [PROTO_4]
-       64 CAPTURE                          VAL R2
-       65 CAPTURE                          VAL R3
-       66 SETTABLEKS                       R8 R6 K21 ["makeElastic"]
-       68 DUPCLOSURE                       R8 K22 [PROTO_5]
-       69 CAPTURE                          VAL R6
-       70 CAPTURE                          VAL R4
-       71 CAPTURE                          VAL R2
-       72 CAPTURE                          VAL R3
-       73 CAPTURE                          VAL R1
-       74 CAPTURE                          VAL R7
-       75 SETTABLEKS                       R8 R6 K23 ["generateCurve"]
-       77 DUPCLOSURE                       R8 K24 [PROTO_7]
-       78 SETTABLEKS                       R8 R6 K25 ["getYExtents"]
-       80 RETURN                           R6 1
+       61 CAPTURE                          VAL R1
+       62 SETTABLEKS                       R6 R5 K20 ["generateCurve"]
+       64 DUPCLOSURE                       R6 K21 [PROTO_5]
+       65 SETTABLEKS                       R6 R5 K22 ["getYExtents"]
+       67 RETURN                           R5 1

@@ -1528,7 +1528,7 @@ PROTO_44:
       330 LOADNIL                          R29
       331 SETTABLEKS                       R29 R28 K67 ["AssetCategoryDropDown"]
       333 GETIMPORT                        R30 K129 [Enum.AssetType.EmoteAnimation]
-      335 JUMPIFNOTEQ                      R9 R30 ; [+105]
+      335 JUMPIFNOTEQ                      R9 R30 ; [+103]
       337 GETUPVAL                         R29 5
       338 GETTABLEKS                       R29 R29 K38 ["createElement"]
       340 GETUPVAL                         R30 6
@@ -1579,26 +1579,24 @@ PROTO_44:
       411 GETIMPORT                        R36 K160 [UDim2.new]
       413 LOADN                            R37 1
       414 LOADN                            R38 -32
-      415 LOADN                            R39 0
-      416 LOADN                            R40 0
-      417 CALL                             R36 4 1
-      418 SETTABLEKS                       R36 R35 K130 ["Size"]
-      420 SETTABLEKS                       R23 R35 K75 ["Text"]
-      422 GETTABLEKS                       R36 R4 K147 ["assetConfig"]
-      424 GETTABLEKS                       R36 R36 K148 ["warningColor"]
-      426 SETTABLEKS                       R36 R35 K153 ["TextColor3"]
-      428 GETIMPORT                        R36 K161 [Enum.TextXAlignment.Left]
-      430 SETTABLEKS                       R36 R35 K156 ["TextXAlignment"]
-      432 GETIMPORT                        R36 K163 [Enum.TextYAlignment.Center]
-      434 SETTABLEKS                       R36 R35 K157 ["TextYAlignment"]
-      436 CALL                             R33 2 1
-      437 SETTABLEKS                       R33 R32 K140 ["UGCWarningText"]
-      439 CALL                             R29 3 1
-      440 JUMP                             ; [+1]
-      441 LOADNIL                          R29
-      442 SETTABLEKS                       R29 R28 K35 ["EmoteAnimationWarning"]
-      444 CALL                             R25 3 -1
-      445 RETURN                           R25 -1
+      415 CALL                             R36 2 1
+      416 SETTABLEKS                       R36 R35 K130 ["Size"]
+      418 SETTABLEKS                       R23 R35 K75 ["Text"]
+      420 GETTABLEKS                       R36 R4 K147 ["assetConfig"]
+      422 GETTABLEKS                       R36 R36 K148 ["warningColor"]
+      424 SETTABLEKS                       R36 R35 K153 ["TextColor3"]
+      426 GETIMPORT                        R36 K161 [Enum.TextXAlignment.Left]
+      428 SETTABLEKS                       R36 R35 K156 ["TextXAlignment"]
+      430 GETIMPORT                        R36 K163 [Enum.TextYAlignment.Center]
+      432 SETTABLEKS                       R36 R35 K157 ["TextYAlignment"]
+      434 CALL                             R33 2 1
+      435 SETTABLEKS                       R33 R32 K140 ["UGCWarningText"]
+      437 CALL                             R29 3 1
+      438 JUMP                             ; [+1]
+      439 LOADNIL                          R29
+      440 SETTABLEKS                       R29 R28 K35 ["EmoteAnimationWarning"]
+      442 CALL                             R25 3 -1
+      443 RETURN                           R25 -1
 
 PROTO_45:
         0 MOVE                             R1 R0

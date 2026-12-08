@@ -27,142 +27,157 @@ PROTO_1:
         3 RETURN                           R0 0
         4 GETUPVAL                         R4 0
         5 CALL                             R4 0 1
-        6 JUMPIFNOT                        R4 ; [+15]
+        6 JUMPIFNOT                        R4 ; [+11]
         7 GETTABLEKS                       R4 R0 K1 ["Instance"]
         9 JUMPIFNOTEQKNIL                  R4 ; [+2]
        11 RETURN                           R0 0
        12 GETUPVAL                         R4 1
-       13 GETTABLEKS                       R4 R4 K2 ["Utils"]
-       15 GETTABLEKS                       R4 R4 K3 ["publishUploadResultsForInsert"]
-       17 MOVE                             R5 R3
-       18 MOVE                             R6 R0
-       19 CALL                             R4 2 1
-       20 JUMPIF                           R4 ; [+1]
-       21 RETURN                           R0 0
-       22 GETTABLEKS                       R4 R0 K1 ["Instance"]
-       24 LOADNIL                          R5
-       25 GETTABLEKS                       R6 R1 K4 ["AddModelToInventory"]
-       27 JUMPIFNOT                        R6 ; [+14]
-       28 GETTABLEKS                       R6 R1 K5 ["ShouldImport"]
-       30 JUMPIFNOT                        R6 ; [+11]
-       31 GETTABLEKS                       R6 R0 K6 ["AssetIds"]
-       33 GETTABLEKS                       R8 R1 K7 ["Id"]
-       35 FASTCALL1                        TOSTRING R8 ; [+2]
-       36 GETIMPORT                        R7 K9 [tostring]
-       38 CALL                             R7 1 1
-       39 GETTABLE                         R5 R6 R7
-       40 SETTABLEKS                       R5 R4 K10 ["SourceAssetId"]
-       42 GETTABLEKS                       R6 R1 K4 ["AddModelToInventory"]
-       44 JUMPIFNOT                        R6 ; [+36]
-       45 GETTABLEKS                       R6 R1 K5 ["ShouldImport"]
-       47 JUMPIFNOT                        R6 ; [+33]
-       48 GETTABLEKS                       R6 R1 K11 ["ImportAsPackage"]
-       50 JUMPIFNOT                        R6 ; [+30]
-       51 LOADK                            R6 K12 ["rbxassetid://%d"]
-       52 GETTABLEKS                       R10 R0 K6 ["AssetIds"]
-       54 GETTABLEKS                       R12 R1 K7 ["Id"]
-       56 FASTCALL1                        TOSTRING R12 ; [+2]
-       57 GETIMPORT                        R11 K9 [tostring]
-       59 CALL                             R11 1 1
-       60 GETTABLE                         R9 R10 R11
-       61 NAMECALL                         R7 R6 K13 ["format"]
-       63 CALL                             R7 2 1
-       64 MOVE                             R6 R7
-       65 GETUPVAL                         R8 2
-       66 GETTABLEKS                       R8 R8 K14 ["LoadPackageAssetAsync"]
-       68 GETUPVAL                         R9 2
-       69 MOVE                             R10 R6
-       70 FASTPCALL                        pcall 3 ; [+2]
-       71 GETIMPORT                        R7 K16 [pcall]
-       73 CALL                             R7 3 2
-       74 JUMPIF                           R7 ; [+5]
-       75 GETIMPORT                        R9 K18 [error]
-       77 LOADK                            R10 K19 ["Error trying to insert asset from import"]
-       78 CALL                             R9 1 0
-       79 RETURN                           R0 0
-       80 GETTABLEN                        R4 R8 1
-       81 JUMPIFNOTEQKNIL                  R4 ; [+2]
-       83 RETURN                           R0 0
-       84 GETUPVAL                         R6 3
-       85 CALL                             R6 0 1
-       86 JUMPIFNOT                        R6 ; [+49]
-       87 GETUPVAL                         R6 4
-       88 CALL                             R6 0 1
-       89 JUMPIFNOT                        R6 ; [+46]
-       90 GETUPVAL                         R6 5
-       91 GETTABLEKS                       R6 R6 K20 ["IsAvatarModel"]
-       93 MOVE                             R7 R4
-       94 CALL                             R6 1 1
-       95 JUMPIFNOT                        R6 ; [+40]
-       96 GETUPVAL                         R6 5
-       97 GETTABLEKS                       R6 R6 K21 ["CreateImportedFbxModel"]
-       99 MOVE                             R7 R4
-      100 CALL                             R6 1 1
-      101 GETUPVAL                         R7 5
-      102 GETTABLEKS                       R7 R7 K22 ["MakeExportVersion"]
-      104 MOVE                             R8 R6
-      105 CALL                             R7 1 0
-      106 GETUPVAL                         R7 5
-      107 GETTABLEKS                       R7 R7 K23 ["WatchForChanges"]
-      109 MOVE                             R8 R6
-      110 CALL                             R7 1 0
-      111 GETUPVAL                         R7 6
-      112 LOADK                            R9 K24 ["Insert imported avatar"]
-      113 NAMECALL                         R7 R7 K25 ["SetWaypoint"]
-      115 CALL                             R7 2 0
-      116 JUMPIFNOT                        R2 ; [+18]
-      117 GETUPVAL                         R7 7
-      118 NEWTABLE                         R9 0 1
-      120 MOVE                             R10 R6
-      121 SETLIST                          R9 R10 1 [1]
-      123 NAMECALL                         R7 R7 K26 ["Set"]
-      125 CALL                             R7 2 0
-      126 GETUPVAL                         R7 8
-      127 GETIMPORT                        R8 K28 [game]
-      129 GETTABLEKS                       R8 R8 K29 ["Workspace"]
-      131 GETTABLEKS                       R8 R8 K30 ["CurrentCamera"]
-      133 MOVE                             R9 R6
-      134 CALL                             R7 2 0
-      135 RETURN                           R0 0
-      136 GETUPVAL                         R6 2
-      137 MOVE                             R8 R4
-      138 NAMECALL                         R6 R6 K31 ["Insert"]
-      140 CALL                             R6 2 0
-      141 GETTABLEKS                       R6 R1 K32 ["InsertWithScenePosition"]
-      143 JUMPIF                           R6 ; [+19]
-      144 GETUPVAL                         R6 9
-      145 CALL                             R6 0 1
-      146 LOADK                            R9 K33 ["Model"]
-      147 NAMECALL                         R7 R4 K34 ["IsA"]
-      149 CALL                             R7 2 1
-      150 JUMPIFNOT                        R7 ; [+5]
+       13 MOVE                             R5 R3
+       14 MOVE                             R6 R0
+       15 CALL                             R4 2 1
+       16 JUMPIF                           R4 ; [+1]
+       17 RETURN                           R0 0
+       18 GETTABLEKS                       R4 R0 K1 ["Instance"]
+       20 LOADNIL                          R5
+       21 GETTABLEKS                       R6 R1 K2 ["AddModelToInventory"]
+       23 JUMPIFNOT                        R6 ; [+23]
+       24 GETTABLEKS                       R6 R1 K3 ["ShouldImport"]
+       26 JUMPIFNOT                        R6 ; [+20]
+       27 GETUPVAL                         R6 2
+       28 CALL                             R6 0 1
+       29 JUMPIFNOT                        R6 ; [+10]
+       30 GETTABLEKS                       R6 R0 K4 ["AssetIds"]
+       32 GETTABLEKS                       R8 R1 K5 ["Id"]
+       34 FASTCALL1                        TOSTRING R8 ; [+2]
+       35 GETIMPORT                        R7 K7 [tostring]
+       37 CALL                             R7 1 1
+       38 GETTABLE                         R5 R6 R7
+       39 JUMP                             ; [+5]
+       40 GETTABLEKS                       R6 R0 K4 ["AssetIds"]
+       42 GETTABLEKS                       R7 R1 K5 ["Id"]
+       44 GETTABLE                         R5 R6 R7
+       45 SETTABLEKS                       R5 R4 K8 ["SourceAssetId"]
+       47 GETTABLEKS                       R6 R1 K2 ["AddModelToInventory"]
+       49 JUMPIFNOT                        R6 ; [+49]
+       50 GETTABLEKS                       R6 R1 K3 ["ShouldImport"]
+       52 JUMPIFNOT                        R6 ; [+46]
+       53 GETTABLEKS                       R6 R1 K9 ["ImportAsPackage"]
+       55 JUMPIFNOT                        R6 ; [+43]
+       56 LOADK                            R6 K10 ["rbxassetid://%d"]
+       57 GETUPVAL                         R7 2
+       58 CALL                             R7 0 1
+       59 JUMPIFNOT                        R7 ; [+14]
+       60 GETTABLEKS                       R10 R0 K4 ["AssetIds"]
+       62 GETTABLEKS                       R12 R1 K5 ["Id"]
+       64 FASTCALL1                        TOSTRING R12 ; [+2]
+       65 GETIMPORT                        R11 K7 [tostring]
+       67 CALL                             R11 1 1
+       68 GETTABLE                         R9 R10 R11
+       69 NAMECALL                         R7 R6 K11 ["format"]
+       71 CALL                             R7 2 1
+       72 MOVE                             R6 R7
+       73 JUMP                             ; [+9]
+       74 GETTABLEKS                       R10 R0 K4 ["AssetIds"]
+       76 GETTABLEKS                       R11 R1 K5 ["Id"]
+       78 GETTABLE                         R9 R10 R11
+       79 NAMECALL                         R7 R6 K11 ["format"]
+       81 CALL                             R7 2 1
+       82 MOVE                             R6 R7
+       83 GETUPVAL                         R8 3
+       84 GETTABLEKS                       R8 R8 K12 ["LoadPackageAssetAsync"]
+       86 GETUPVAL                         R9 3
+       87 MOVE                             R10 R6
+       88 FASTPCALL                        pcall 3 ; [+2]
+       89 GETIMPORT                        R7 K14 [pcall]
+       91 CALL                             R7 3 2
+       92 JUMPIF                           R7 ; [+5]
+       93 GETIMPORT                        R9 K16 [error]
+       95 LOADK                            R10 K17 ["Error trying to insert asset from import"]
+       96 CALL                             R9 1 0
+       97 RETURN                           R0 0
+       98 GETTABLEN                        R4 R8 1
+       99 JUMPIFNOTEQKNIL                  R4 ; [+2]
+      101 RETURN                           R0 0
+      102 GETUPVAL                         R6 4
+      103 CALL                             R6 0 1
+      104 JUMPIFNOT                        R6 ; [+49]
+      105 GETUPVAL                         R6 5
+      106 CALL                             R6 0 1
+      107 JUMPIFNOT                        R6 ; [+46]
+      108 GETUPVAL                         R6 6
+      109 GETTABLEKS                       R6 R6 K18 ["IsAvatarModel"]
+      111 MOVE                             R7 R4
+      112 CALL                             R6 1 1
+      113 JUMPIFNOT                        R6 ; [+40]
+      114 GETUPVAL                         R6 6
+      115 GETTABLEKS                       R6 R6 K19 ["CreateImportedFbxModel"]
+      117 MOVE                             R7 R4
+      118 CALL                             R6 1 1
+      119 GETUPVAL                         R7 6
+      120 GETTABLEKS                       R7 R7 K20 ["MakeExportVersion"]
+      122 MOVE                             R8 R6
+      123 CALL                             R7 1 0
+      124 GETUPVAL                         R7 6
+      125 GETTABLEKS                       R7 R7 K21 ["WatchForChanges"]
+      127 MOVE                             R8 R6
+      128 CALL                             R7 1 0
+      129 GETUPVAL                         R7 7
+      130 LOADK                            R9 K22 ["Insert imported avatar"]
+      131 NAMECALL                         R7 R7 K23 ["SetWaypoint"]
+      133 CALL                             R7 2 0
+      134 JUMPIFNOT                        R2 ; [+18]
+      135 GETUPVAL                         R7 8
+      136 NEWTABLE                         R9 0 1
+      138 MOVE                             R10 R6
+      139 SETLIST                          R9 R10 1 [1]
+      141 NAMECALL                         R7 R7 K24 ["Set"]
+      143 CALL                             R7 2 0
+      144 GETUPVAL                         R7 9
+      145 GETIMPORT                        R8 K26 [game]
+      147 GETTABLEKS                       R8 R8 K27 ["Workspace"]
+      149 GETTABLEKS                       R8 R8 K28 ["CurrentCamera"]
       151 MOVE                             R9 R6
-      152 NAMECALL                         R7 R4 K35 ["MoveTo"]
-      154 CALL                             R7 2 0
-      155 JUMP                             ; [+7]
-      156 LOADK                            R9 K36 ["MeshPart"]
-      157 NAMECALL                         R7 R4 K34 ["IsA"]
-      159 CALL                             R7 2 1
-      160 JUMPIFNOT                        R7 ; [+2]
-      161 SETTABLEKS                       R6 R4 K37 ["Position"]
-      163 GETUPVAL                         R6 6
-      164 LOADK                            R8 K38 ["Insert imported asset"]
-      165 NAMECALL                         R6 R6 K25 ["SetWaypoint"]
-      167 CALL                             R6 2 0
-      168 JUMPIFNOT                        R2 ; [+18]
-      169 GETUPVAL                         R6 7
-      170 NEWTABLE                         R8 0 1
-      172 MOVE                             R9 R4
-      173 SETLIST                          R8 R9 1 [1]
-      175 NAMECALL                         R6 R6 K26 ["Set"]
-      177 CALL                             R6 2 0
-      178 GETUPVAL                         R6 8
-      179 GETIMPORT                        R7 K28 [game]
-      181 GETTABLEKS                       R7 R7 K29 ["Workspace"]
-      183 GETTABLEKS                       R7 R7 K30 ["CurrentCamera"]
-      185 MOVE                             R8 R4
-      186 CALL                             R6 2 0
-      187 RETURN                           R0 0
+      152 CALL                             R7 2 0
+      153 RETURN                           R0 0
+      154 GETUPVAL                         R6 3
+      155 MOVE                             R8 R4
+      156 NAMECALL                         R6 R6 K29 ["Insert"]
+      158 CALL                             R6 2 0
+      159 GETTABLEKS                       R6 R1 K30 ["InsertWithScenePosition"]
+      161 JUMPIF                           R6 ; [+19]
+      162 GETUPVAL                         R6 10
+      163 CALL                             R6 0 1
+      164 LOADK                            R9 K31 ["Model"]
+      165 NAMECALL                         R7 R4 K32 ["IsA"]
+      167 CALL                             R7 2 1
+      168 JUMPIFNOT                        R7 ; [+5]
+      169 MOVE                             R9 R6
+      170 NAMECALL                         R7 R4 K33 ["MoveTo"]
+      172 CALL                             R7 2 0
+      173 JUMP                             ; [+7]
+      174 LOADK                            R9 K34 ["MeshPart"]
+      175 NAMECALL                         R7 R4 K32 ["IsA"]
+      177 CALL                             R7 2 1
+      178 JUMPIFNOT                        R7 ; [+2]
+      179 SETTABLEKS                       R6 R4 K35 ["Position"]
+      181 GETUPVAL                         R6 7
+      182 LOADK                            R8 K36 ["Insert imported asset"]
+      183 NAMECALL                         R6 R6 K23 ["SetWaypoint"]
+      185 CALL                             R6 2 0
+      186 JUMPIFNOT                        R2 ; [+18]
+      187 GETUPVAL                         R6 8
+      188 NEWTABLE                         R8 0 1
+      190 MOVE                             R9 R4
+      191 SETLIST                          R8 R9 1 [1]
+      193 NAMECALL                         R6 R6 K24 ["Set"]
+      195 CALL                             R6 2 0
+      196 GETUPVAL                         R6 9
+      197 GETIMPORT                        R7 K26 [game]
+      199 GETTABLEKS                       R7 R7 K27 ["Workspace"]
+      201 GETTABLEKS                       R7 R7 K28 ["CurrentCamera"]
+      203 MOVE                             R8 R4
+      204 CALL                             R6 2 0
+      205 RETURN                           R0 0
 
 PROTO_2:
         0 GETUPVAL                         R0 0
@@ -208,42 +223,49 @@ MAIN:
        34 GETTABLEKS                       R6 R6 K13 ["getWorkspaceInsertPosition"]
        36 CALL                             R5 1 1
        37 GETIMPORT                        R6 K5 [require]
-       39 GETTABLEKS                       R7 R0 K14 ["Packages"]
-       41 GETTABLEKS                       R7 R7 K15 ["AssetInsertFramework"]
-       43 CALL                             R6 1 1
-       44 GETIMPORT                        R7 K5 [require]
-       46 GETTABLEKS                       R8 R0 K6 ["Src"]
-       48 GETTABLEKS                       R8 R8 K16 ["Flags"]
-       50 GETTABLEKS                       R8 R8 K17 ["getFFlagInternalAvatarImportTools"]
-       52 CALL                             R7 1 1
-       53 GETIMPORT                        R8 K5 [require]
-       55 GETTABLEKS                       R9 R0 K6 ["Src"]
-       57 GETTABLEKS                       R9 R9 K16 ["Flags"]
-       59 GETTABLEKS                       R9 R9 K18 ["getFFlagImporterPublishDraftAssetsOnInsert"]
-       61 CALL                             R8 1 1
-       62 GETIMPORT                        R9 K5 [require]
-       64 GETTABLEKS                       R10 R0 K6 ["Src"]
-       66 GETTABLEKS                       R10 R10 K7 ["Utility"]
-       68 GETTABLEKS                       R10 R10 K19 ["hasInternalPermission"]
-       70 CALL                             R9 1 1
-       71 GETIMPORT                        R10 K5 [require]
-       73 GETTABLEKS                       R11 R0 K6 ["Src"]
-       75 GETTABLEKS                       R11 R11 K7 ["Utility"]
-       77 GETTABLEKS                       R11 R11 K20 ["RigSetup"]
-       79 GETTABLEKS                       R11 R11 K20 ["RigSetup"]
+       39 GETTABLEKS                       R7 R0 K6 ["Src"]
+       41 GETTABLEKS                       R7 R7 K7 ["Utility"]
+       43 GETTABLEKS                       R7 R7 K14 ["publishDraftAssetsForInsert"]
+       45 CALL                             R6 1 1
+       46 GETIMPORT                        R7 K5 [require]
+       48 GETTABLEKS                       R8 R0 K6 ["Src"]
+       50 GETTABLEKS                       R8 R8 K15 ["Flags"]
+       52 GETTABLEKS                       R8 R8 K16 ["getFFlagCinFixUploadResults"]
+       54 CALL                             R7 1 1
+       55 GETIMPORT                        R8 K5 [require]
+       57 GETTABLEKS                       R9 R0 K6 ["Src"]
+       59 GETTABLEKS                       R9 R9 K15 ["Flags"]
+       61 GETTABLEKS                       R9 R9 K17 ["getFFlagInternalAvatarImportTools"]
+       63 CALL                             R8 1 1
+       64 GETIMPORT                        R9 K5 [require]
+       66 GETTABLEKS                       R10 R0 K6 ["Src"]
+       68 GETTABLEKS                       R10 R10 K15 ["Flags"]
+       70 GETTABLEKS                       R10 R10 K18 ["getFFlagImporterPublishDraftAssetsOnInsert"]
+       72 CALL                             R9 1 1
+       73 GETIMPORT                        R10 K5 [require]
+       75 GETTABLEKS                       R11 R0 K6 ["Src"]
+       77 GETTABLEKS                       R11 R11 K7 ["Utility"]
+       79 GETTABLEKS                       R11 R11 K19 ["hasInternalPermission"]
        81 CALL                             R10 1 1
-       82 DUPCLOSURE                       R11 K21 [PROTO_0]
-       83 DUPCLOSURE                       R12 K22 [PROTO_1]
-       84 CAPTURE                          VAL R8
-       85 CAPTURE                          VAL R6
-       86 CAPTURE                          VAL R2
-       87 CAPTURE                          VAL R7
-       88 CAPTURE                          VAL R9
-       89 CAPTURE                          VAL R10
-       90 CAPTURE                          VAL R4
-       91 CAPTURE                          VAL R3
-       92 CAPTURE                          VAL R11
-       93 CAPTURE                          VAL R5
-       94 DUPCLOSURE                       R13 K23 [PROTO_3]
-       95 CAPTURE                          VAL R12
-       96 RETURN                           R13 1
+       82 GETIMPORT                        R11 K5 [require]
+       84 GETTABLEKS                       R12 R0 K6 ["Src"]
+       86 GETTABLEKS                       R12 R12 K7 ["Utility"]
+       88 GETTABLEKS                       R12 R12 K20 ["RigSetup"]
+       90 GETTABLEKS                       R12 R12 K20 ["RigSetup"]
+       92 CALL                             R11 1 1
+       93 DUPCLOSURE                       R12 K21 [PROTO_0]
+       94 DUPCLOSURE                       R13 K22 [PROTO_1]
+       95 CAPTURE                          VAL R9
+       96 CAPTURE                          VAL R6
+       97 CAPTURE                          VAL R7
+       98 CAPTURE                          VAL R2
+       99 CAPTURE                          VAL R8
+      100 CAPTURE                          VAL R10
+      101 CAPTURE                          VAL R11
+      102 CAPTURE                          VAL R4
+      103 CAPTURE                          VAL R3
+      104 CAPTURE                          VAL R12
+      105 CAPTURE                          VAL R5
+      106 DUPCLOSURE                       R14 K23 [PROTO_3]
+      107 CAPTURE                          VAL R13
+      108 RETURN                           R14 1

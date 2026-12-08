@@ -92,61 +92,63 @@ PROTO_2:
       115 LOADK                            R11 K49 ["Frame"]
       116 NEWTABLE                         R12 8 0
       118 SETTABLEKS                       R5 R12 K15 ["Position"]
-      120 GETIMPORT                        R13 K51 [UDim2.fromScale]
+      120 GETIMPORT                        R13 K18 [UDim2.new]
       122 LOADN                            R14 1
-      123 LOADN                            R15 1
-      124 CALL                             R13 2 1
-      125 SETTABLEKS                       R13 R12 K52 ["Size"]
-      127 LOADN                            R13 1
-      128 SETTABLEKS                       R13 R12 K30 ["BackgroundTransparency"]
-      130 SETTABLEKS                       R6 R12 K20 ["ZIndex"]
-      132 SETTABLEKS                       R7 R12 K21 ["Visible"]
-      134 GETUPVAL                         R13 2
-      135 GETTABLEKS                       R13 R13 K53 ["Change"]
-      137 GETTABLEKS                       R13 R13 K54 ["AbsoluteSize"]
-      139 GETTABLEKS                       R14 R0 K55 ["updateSize"]
-      141 SETTABLE                         R14 R12 R13
-      142 DUPTABLE                         R13 K57 [{"Layout", "TextLine1", "TextLine2"}]
-      143 GETUPVAL                         R14 2
-      144 GETTABLEKS                       R14 R14 K48 ["createElement"]
-      146 LOADK                            R15 K58 ["UIListLayout"]
-      147 DUPTABLE                         R16 K62 [{"SortOrder", "FillDirection", "HorizontalAlignment"}]
-      148 GETIMPORT                        R17 K64 [Enum.SortOrder.LayoutOrder]
-      150 SETTABLEKS                       R17 R16 K59 ["SortOrder"]
-      152 GETIMPORT                        R17 K66 [Enum.FillDirection.Vertical]
-      154 SETTABLEKS                       R17 R16 K60 ["FillDirection"]
-      156 GETIMPORT                        R17 K67 [Enum.HorizontalAlignment.Center]
-      158 SETTABLEKS                       R17 R16 K61 ["HorizontalAlignment"]
-      160 CALL                             R14 2 1
-      161 SETTABLEKS                       R14 R13 K56 ["Layout"]
-      163 GETUPVAL                         R14 2
-      164 GETTABLEKS                       R14 R14 K48 ["createElement"]
-      166 GETUPVAL                         R15 3
-      167 GETUPVAL                         R16 4
-      168 GETTABLEKS                       R16 R16 K68 ["Dictionary"]
-      170 GETTABLEKS                       R16 R16 K69 ["join"]
-      172 DUPTABLE                         R17 K71 [{["Text"], ["LayoutOrder"] = 1}]
-      173 GETTABLEKS                       R18 R4 K5 ["TextLine1"]
-      175 SETTABLEKS                       R18 R17 K70 ["Text"]
-      177 MOVE                             R18 R9
-      178 CALL                             R16 2 -1
-      179 CALL                             R14 -1 1
-      180 SETTABLEKS                       R14 R13 K5 ["TextLine1"]
-      182 GETUPVAL                         R14 2
-      183 GETTABLEKS                       R14 R14 K48 ["createElement"]
-      185 GETUPVAL                         R15 3
-      186 GETUPVAL                         R16 4
-      187 GETTABLEKS                       R16 R16 K68 ["Dictionary"]
-      189 GETTABLEKS                       R16 R16 K69 ["join"]
-      191 DUPTABLE                         R17 K73 [{["Text"], ["LayoutOrder"] = 2}]
-      192 GETTABLEKS                       R18 R4 K6 ["TextLine2"]
-      194 SETTABLEKS                       R18 R17 K70 ["Text"]
-      196 MOVE                             R18 R9
-      197 CALL                             R16 2 -1
-      198 CALL                             R14 -1 1
-      199 SETTABLEKS                       R14 R13 K6 ["TextLine2"]
-      201 CALL                             R10 3 -1
-      202 RETURN                           R10 -1
+      123 LOADN                            R15 0
+      124 LOADN                            R16 1
+      125 LOADN                            R17 0
+      126 CALL                             R13 4 1
+      127 SETTABLEKS                       R13 R12 K50 ["Size"]
+      129 LOADN                            R13 1
+      130 SETTABLEKS                       R13 R12 K30 ["BackgroundTransparency"]
+      132 SETTABLEKS                       R6 R12 K20 ["ZIndex"]
+      134 SETTABLEKS                       R7 R12 K21 ["Visible"]
+      136 GETUPVAL                         R13 2
+      137 GETTABLEKS                       R13 R13 K51 ["Change"]
+      139 GETTABLEKS                       R13 R13 K52 ["AbsoluteSize"]
+      141 GETTABLEKS                       R14 R0 K53 ["updateSize"]
+      143 SETTABLE                         R14 R12 R13
+      144 DUPTABLE                         R13 K55 [{"Layout", "TextLine1", "TextLine2"}]
+      145 GETUPVAL                         R14 2
+      146 GETTABLEKS                       R14 R14 K48 ["createElement"]
+      148 LOADK                            R15 K56 ["UIListLayout"]
+      149 DUPTABLE                         R16 K60 [{"SortOrder", "FillDirection", "HorizontalAlignment"}]
+      150 GETIMPORT                        R17 K62 [Enum.SortOrder.LayoutOrder]
+      152 SETTABLEKS                       R17 R16 K57 ["SortOrder"]
+      154 GETIMPORT                        R17 K64 [Enum.FillDirection.Vertical]
+      156 SETTABLEKS                       R17 R16 K58 ["FillDirection"]
+      158 GETIMPORT                        R17 K65 [Enum.HorizontalAlignment.Center]
+      160 SETTABLEKS                       R17 R16 K59 ["HorizontalAlignment"]
+      162 CALL                             R14 2 1
+      163 SETTABLEKS                       R14 R13 K54 ["Layout"]
+      165 GETUPVAL                         R14 2
+      166 GETTABLEKS                       R14 R14 K48 ["createElement"]
+      168 GETUPVAL                         R15 3
+      169 GETUPVAL                         R16 4
+      170 GETTABLEKS                       R16 R16 K66 ["Dictionary"]
+      172 GETTABLEKS                       R16 R16 K67 ["join"]
+      174 DUPTABLE                         R17 K69 [{["Text"], ["LayoutOrder"] = 1}]
+      175 GETTABLEKS                       R18 R4 K5 ["TextLine1"]
+      177 SETTABLEKS                       R18 R17 K68 ["Text"]
+      179 MOVE                             R18 R9
+      180 CALL                             R16 2 -1
+      181 CALL                             R14 -1 1
+      182 SETTABLEKS                       R14 R13 K5 ["TextLine1"]
+      184 GETUPVAL                         R14 2
+      185 GETTABLEKS                       R14 R14 K48 ["createElement"]
+      187 GETUPVAL                         R15 3
+      188 GETUPVAL                         R16 4
+      189 GETTABLEKS                       R16 R16 K66 ["Dictionary"]
+      191 GETTABLEKS                       R16 R16 K67 ["join"]
+      193 DUPTABLE                         R17 K71 [{["Text"], ["LayoutOrder"] = 2}]
+      194 GETTABLEKS                       R18 R4 K6 ["TextLine2"]
+      196 SETTABLEKS                       R18 R17 K68 ["Text"]
+      198 MOVE                             R18 R9
+      199 CALL                             R16 2 -1
+      200 CALL                             R14 -1 1
+      201 SETTABLEKS                       R14 R13 K6 ["TextLine2"]
+      203 CALL                             R10 3 -1
+      204 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

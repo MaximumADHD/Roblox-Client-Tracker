@@ -30,44 +30,48 @@ PROTO_1:
        36 LOADN                            R16 48
        37 CALL                             R12 4 1
        38 SETTABLEKS                       R12 R11 K22 ["Position"]
-       40 GETIMPORT                        R12 K29 [UDim2.fromOffset]
-       42 LOADN                            R13 150
-       43 LOADN                            R14 186
-       44 CALL                             R12 2 1
-       45 SETTABLEKS                       R12 R11 K10 ["Size"]
-       47 CALL                             R9 2 1
-       48 SETTABLEKS                       R9 R8 K14 ["ModelPreview"]
-       50 GETUPVAL                         R9 0
-       51 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       53 GETUPVAL                         R10 2
-       54 DUPTABLE                         R11 K35 [{["loadingText"], ["loadingTime"] = 0.5, ["holdPercent"] = 0.92, ["Size"], ["Position"], ["onFinish"]}]
-       55 LOADK                            R14 K36 ["Action"]
-       56 LOADK                            R15 K37 ["Converting"]
-       57 NAMECALL                         R12 R2 K38 ["getText"]
-       59 CALL                             R12 3 1
-       60 SETTABLEKS                       R12 R11 K30 ["loadingText"]
-       62 GETIMPORT                        R12 K29 [UDim2.fromOffset]
-       64 LOADN                            R13 400
-       65 LOADN                            R14 6
-       66 CALL                             R12 2 1
-       67 SETTABLEKS                       R12 R11 K10 ["Size"]
-       69 GETIMPORT                        R12 K26 [UDim2.new]
-       71 LOADK                            R13 K27 [0.5]
-       72 LOADN                            R14 -200
-       73 LOADN                            R15 0
-       74 LOADN                            R16 314
-       75 CALL                             R12 4 1
-       76 SETTABLEKS                       R12 R11 K22 ["Position"]
-       78 GETTABLEKS                       R13 R1 K39 ["uploadSucceeded"]
-       80 JUMPIFEQKNIL                     R13 ; [+4]
-       82 GETTABLEKS                       R12 R1 K40 ["onNext"]
-       84 JUMPIF                           R12 ; [+1]
-       85 LOADNIL                          R12
-       86 SETTABLEKS                       R12 R11 K34 ["onFinish"]
-       88 CALL                             R9 2 1
-       89 SETTABLEKS                       R9 R8 K15 ["LoadingBar"]
-       91 CALL                             R5 3 -1
-       92 RETURN                           R5 -1
+       40 GETIMPORT                        R12 K26 [UDim2.new]
+       42 LOADN                            R13 0
+       43 LOADN                            R14 150
+       44 LOADN                            R15 0
+       45 LOADN                            R16 186
+       46 CALL                             R12 4 1
+       47 SETTABLEKS                       R12 R11 K10 ["Size"]
+       49 CALL                             R9 2 1
+       50 SETTABLEKS                       R9 R8 K14 ["ModelPreview"]
+       52 GETUPVAL                         R9 0
+       53 GETTABLEKS                       R9 R9 K4 ["createElement"]
+       55 GETUPVAL                         R10 2
+       56 DUPTABLE                         R11 K33 [{["loadingText"], ["loadingTime"] = 0.5, ["holdPercent"] = 0.92, ["Size"], ["Position"], ["onFinish"]}]
+       57 LOADK                            R14 K34 ["Action"]
+       58 LOADK                            R15 K35 ["Converting"]
+       59 NAMECALL                         R12 R2 K36 ["getText"]
+       61 CALL                             R12 3 1
+       62 SETTABLEKS                       R12 R11 K28 ["loadingText"]
+       64 GETIMPORT                        R12 K26 [UDim2.new]
+       66 LOADN                            R13 0
+       67 LOADN                            R14 400
+       68 LOADN                            R15 0
+       69 LOADN                            R16 6
+       70 CALL                             R12 4 1
+       71 SETTABLEKS                       R12 R11 K10 ["Size"]
+       73 GETIMPORT                        R12 K26 [UDim2.new]
+       75 LOADK                            R13 K27 [0.5]
+       76 LOADN                            R14 -200
+       77 LOADN                            R15 0
+       78 LOADN                            R16 314
+       79 CALL                             R12 4 1
+       80 SETTABLEKS                       R12 R11 K22 ["Position"]
+       82 GETTABLEKS                       R13 R1 K37 ["uploadSucceeded"]
+       84 JUMPIFEQKNIL                     R13 ; [+4]
+       86 GETTABLEKS                       R12 R1 K38 ["onNext"]
+       88 JUMPIF                           R12 ; [+1]
+       89 LOADNIL                          R12
+       90 SETTABLEKS                       R12 R11 K32 ["onFinish"]
+       92 CALL                             R9 2 1
+       93 SETTABLEKS                       R9 R8 K15 ["LoadingBar"]
+       95 CALL                             R5 3 -1
+       96 RETURN                           R5 -1
 
 PROTO_2:
         0 MOVE                             R2 R0

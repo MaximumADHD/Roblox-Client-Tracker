@@ -686,87 +686,93 @@ MAIN:
       251 GETTABLEKS                       R31 R31 K43 ["Telemetry"]
       253 GETTABLEKS                       R31 R31 K45 ["StartPageTelemetryEvent"]
       255 CALL                             R30 1 1
-      256 GETIMPORT                        R31 K48 [UDim2.fromOffset]
-      258 LOADN                            R32 200
+      256 GETIMPORT                        R31 K48 [UDim2.new]
+      258 LOADN                            R32 0
       259 LOADN                            R33 200
-      260 CALL                             R31 2 1
-      261 GETIMPORT                        R32 K48 [UDim2.fromOffset]
-      263 LOADN                            R33 225
-      264 LOADN                            R34 325
-      265 CALL                             R32 2 1
-      266 GETIMPORT                        R33 K48 [UDim2.fromOffset]
-      268 LOADN                            R34 225
-      269 LOADN                            R35 348
-      270 CALL                             R33 2 1
-      271 DUPCLOSURE                       R34 K49 [PROTO_0]
-      272 CAPTURE                          VAL R6
-      273 CAPTURE                          VAL R25
-      274 DUPTABLE                         R35 K57 [{["searchKey"] = "Experiences", ["isArchived"] = False, ["isTemplates"] = False, ["pageSize"] = 30}]
-      275 DUPCLOSURE                       R36 K58 [PROTO_4]
-      276 CAPTURE                          VAL R8
-      277 CAPTURE                          VAL R35
-      278 CAPTURE                          VAL R1
-      279 CAPTURE                          VAL R11
-      280 CAPTURE                          VAL R10
-      281 CAPTURE                          VAL R31
-      282 CAPTURE                          VAL R16
-      283 CAPTURE                          VAL R17
-      284 CAPTURE                          VAL R18
-      285 CAPTURE                          VAL R21
-      286 DUPCLOSURE                       R37 K59 [PROTO_6]
-      287 CAPTURE                          VAL R29
-      288 CAPTURE                          VAL R2
-      289 CAPTURE                          VAL R24
-      290 CAPTURE                          VAL R22
-      291 CAPTURE                          VAL R26
-      292 CAPTURE                          VAL R6
-      293 CAPTURE                          VAL R1
-      294 CAPTURE                          VAL R36
-      295 CAPTURE                          VAL R20
-      296 CAPTURE                          VAL R19
-      297 CAPTURE                          VAL R32
-      298 CAPTURE                          VAL R13
-      299 CAPTURE                          VAL R23
-      300 CAPTURE                          VAL R28
-      301 CAPTURE                          VAL R15
-      302 CAPTURE                          VAL R3
-      303 CAPTURE                          VAL R30
-      304 CAPTURE                          VAL R4
-      305 DUPCLOSURE                       R38 K60 [PROTO_8]
-      306 CAPTURE                          VAL R29
-      307 CAPTURE                          VAL R2
-      308 CAPTURE                          VAL R24
-      309 CAPTURE                          VAL R26
-      310 CAPTURE                          VAL R6
-      311 CAPTURE                          VAL R1
-      312 CAPTURE                          VAL R36
-      313 CAPTURE                          VAL R20
-      314 CAPTURE                          VAL R19
-      315 CAPTURE                          VAL R33
-      316 CAPTURE                          VAL R13
-      317 CAPTURE                          VAL R28
-      318 CAPTURE                          VAL R15
-      319 CAPTURE                          VAL R3
-      320 CAPTURE                          VAL R30
-      321 CAPTURE                          VAL R4
-      322 DUPCLOSURE                       R39 K61 [PROTO_10]
-      323 CAPTURE                          VAL R29
-      324 CAPTURE                          VAL R1
-      325 CAPTURE                          VAL R36
-      326 CAPTURE                          VAL R17
-      327 CAPTURE                          VAL R32
-      328 CAPTURE                          VAL R14
-      329 CAPTURE                          VAL R27
-      330 CAPTURE                          VAL R3
-      331 CAPTURE                          VAL R30
-      332 DUPCLOSURE                       R40 K62 [PROTO_11]
-      333 CAPTURE                          VAL R6
-      334 CAPTURE                          VAL R2
-      335 CAPTURE                          VAL R22
-      336 CAPTURE                          VAL R34
-      337 CAPTURE                          VAL R37
-      338 CAPTURE                          VAL R38
-      339 CAPTURE                          VAL R39
-      340 CAPTURE                          VAL R1
-      341 CAPTURE                          VAL R12
-      342 RETURN                           R40 1
+      260 LOADN                            R34 0
+      261 LOADN                            R35 200
+      262 CALL                             R31 4 1
+      263 GETIMPORT                        R32 K48 [UDim2.new]
+      265 LOADN                            R33 0
+      266 LOADN                            R34 225
+      267 LOADN                            R35 0
+      268 LOADN                            R36 325
+      269 CALL                             R32 4 1
+      270 GETIMPORT                        R33 K48 [UDim2.new]
+      272 LOADN                            R34 0
+      273 LOADN                            R35 225
+      274 LOADN                            R36 0
+      275 LOADN                            R37 348
+      276 CALL                             R33 4 1
+      277 DUPCLOSURE                       R34 K49 [PROTO_0]
+      278 CAPTURE                          VAL R6
+      279 CAPTURE                          VAL R25
+      280 DUPTABLE                         R35 K57 [{["searchKey"] = "Experiences", ["isArchived"] = False, ["isTemplates"] = False, ["pageSize"] = 30}]
+      281 DUPCLOSURE                       R36 K58 [PROTO_4]
+      282 CAPTURE                          VAL R8
+      283 CAPTURE                          VAL R35
+      284 CAPTURE                          VAL R1
+      285 CAPTURE                          VAL R11
+      286 CAPTURE                          VAL R10
+      287 CAPTURE                          VAL R31
+      288 CAPTURE                          VAL R16
+      289 CAPTURE                          VAL R17
+      290 CAPTURE                          VAL R18
+      291 CAPTURE                          VAL R21
+      292 DUPCLOSURE                       R37 K59 [PROTO_6]
+      293 CAPTURE                          VAL R29
+      294 CAPTURE                          VAL R2
+      295 CAPTURE                          VAL R24
+      296 CAPTURE                          VAL R22
+      297 CAPTURE                          VAL R26
+      298 CAPTURE                          VAL R6
+      299 CAPTURE                          VAL R1
+      300 CAPTURE                          VAL R36
+      301 CAPTURE                          VAL R20
+      302 CAPTURE                          VAL R19
+      303 CAPTURE                          VAL R32
+      304 CAPTURE                          VAL R13
+      305 CAPTURE                          VAL R23
+      306 CAPTURE                          VAL R28
+      307 CAPTURE                          VAL R15
+      308 CAPTURE                          VAL R3
+      309 CAPTURE                          VAL R30
+      310 CAPTURE                          VAL R4
+      311 DUPCLOSURE                       R38 K60 [PROTO_8]
+      312 CAPTURE                          VAL R29
+      313 CAPTURE                          VAL R2
+      314 CAPTURE                          VAL R24
+      315 CAPTURE                          VAL R26
+      316 CAPTURE                          VAL R6
+      317 CAPTURE                          VAL R1
+      318 CAPTURE                          VAL R36
+      319 CAPTURE                          VAL R20
+      320 CAPTURE                          VAL R19
+      321 CAPTURE                          VAL R33
+      322 CAPTURE                          VAL R13
+      323 CAPTURE                          VAL R28
+      324 CAPTURE                          VAL R15
+      325 CAPTURE                          VAL R3
+      326 CAPTURE                          VAL R30
+      327 CAPTURE                          VAL R4
+      328 DUPCLOSURE                       R39 K61 [PROTO_10]
+      329 CAPTURE                          VAL R29
+      330 CAPTURE                          VAL R1
+      331 CAPTURE                          VAL R36
+      332 CAPTURE                          VAL R17
+      333 CAPTURE                          VAL R32
+      334 CAPTURE                          VAL R14
+      335 CAPTURE                          VAL R27
+      336 CAPTURE                          VAL R3
+      337 CAPTURE                          VAL R30
+      338 DUPCLOSURE                       R40 K62 [PROTO_11]
+      339 CAPTURE                          VAL R6
+      340 CAPTURE                          VAL R2
+      341 CAPTURE                          VAL R22
+      342 CAPTURE                          VAL R34
+      343 CAPTURE                          VAL R37
+      344 CAPTURE                          VAL R38
+      345 CAPTURE                          VAL R39
+      346 CAPTURE                          VAL R1
+      347 CAPTURE                          VAL R12
+      348 RETURN                           R40 1

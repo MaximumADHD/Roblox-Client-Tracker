@@ -1,8 +1,4 @@
 PROTO_0:
-        0 GETTABLEKS                       R1 R0 K0 ["PeakLevel"]
-        2 RETURN                           R1 1
-
-PROTO_1:
         0 NEWTABLE                         R2 0 0
         2 GETUPVAL                         R3 0
         3 GETTABLEKS                       R3 R3 K0 ["getInputs"]
@@ -42,7 +38,7 @@ PROTO_1:
        47 FORGLOOP                         R4 1 ; [-12]
        49 RETURN                           R0 0
 
-PROTO_2:
+PROTO_1:
         0 GETUPVAL                         R1 0
         1 JUMPIFNOTEQKNIL                  R1 ; [+3]
         3 LOADNIL                          R1
@@ -57,14 +53,14 @@ PROTO_2:
        14 SETTABLE                         R1 R2 R0
        15 RETURN                           R1 1
 
-PROTO_3:
+PROTO_2:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R1 1
         2 GETUPVAL                         R2 2
         3 CALL                             R0 2 0
         4 RETURN                           R0 0
 
-PROTO_4:
+PROTO_3:
         0 LOADK                            R3 K0 ["AudioEmitter"]
         1 NAMECALL                         R1 R0 K1 ["IsA"]
         3 CALL                             R1 2 1
@@ -107,7 +103,7 @@ PROTO_4:
        46 SETTABLE                         R3 R2 R0
        47 RETURN                           R0 0
 
-PROTO_5:
+PROTO_4:
         0 JUMPIF                           R0 ; [+4]
         1 GETUPVAL                         R1 0
         2 GETTABLEKS                       R1 R1 K0 ["Standard"]
@@ -126,7 +122,7 @@ PROTO_5:
        20 GETTABLEKS                       R1 R1 K4 ["Alert"]
        22 RETURN                           R1 1
 
-PROTO_6:
+PROTO_5:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["Alert"]
         3 JUMPIFNOTEQ                      R0 R2 ; [+3]
@@ -145,13 +141,13 @@ PROTO_6:
        21 LOADN                            R1 3
        22 RETURN                           R1 1
 
-PROTO_7:
+PROTO_6:
         0 LOADK                            R3 K0 ["Sound"]
         1 NAMECALL                         R1 R0 K1 ["IsA"]
         3 CALL                             R1 2 1
-        4 JUMPIFNOT                        R1 ; [+16]
+        4 JUMPIFNOT                        R1 ; [+13]
         5 GETTABLEKS                       R1 R0 K2 ["IsPlaying"]
-        7 JUMPIFNOT                        R1 ; [+13]
+        7 JUMPIFNOT                        R1 ; [+10]
         8 GETTABLEKS                       R3 R0 K4 ["PlaybackLoudness"]
        10 DIVK                             R2 R3 K3 [1000]
        11 LOADN                            R3 0
@@ -159,114 +155,34 @@ PROTO_7:
        13 FASTCALL                         MATH_CLAMP ; [+2]
        14 GETIMPORT                        R1 K8 [math.clamp]
        16 CALL                             R1 3 1
-       17 GETUPVAL                         R2 0
-       18 GETTABLEKS                       R2 R2 K9 ["Playing"]
-       20 RETURN                           R1 2
-       21 GETUPVAL                         R2 1
-       22 GETTABLE                         R1 R2 R0
-       23 JUMPIFNOTEQKNIL                  R1 ; [+4]
-       25 GETUPVAL                         R1 2
-       26 MOVE                             R2 R0
-       27 CALL                             R1 1 0
-       28 GETUPVAL                         R2 1
-       29 GETTABLE                         R1 R2 R0
-       30 JUMPIFNOTEQKNIL                  R1 ; [+6]
-       32 LOADNIL                          R2
-       33 GETUPVAL                         R3 0
-       34 GETTABLEKS                       R3 R3 K10 ["Stopped"]
-       36 RETURN                           R2 2
-       37 GETUPVAL                         R2 3
-       38 GETTABLEKS                       R2 R2 K11 ["getPlayingState"]
-       40 MOVE                             R3 R0
-       41 CALL                             R2 1 1
-       42 LOADB                            R3 0
-       43 GETUPVAL                         R4 0
-       44 GETTABLEKS                       R4 R4 K12 ["Unknown"]
-       46 JUMPIFNOTEQ                      R2 R4 ; [+3]
-       48 GETUPVAL                         R3 4
-       49 CALL                             R3 0 1
-       50 GETUPVAL                         R4 0
-       51 GETTABLEKS                       R4 R4 K9 ["Playing"]
-       53 JUMPIFEQ                         R2 R4 ; [+5]
-       55 JUMPIF                           R3 ; [+3]
-       56 LOADNIL                          R4
-       57 MOVE                             R5 R2
-       58 RETURN                           R4 2
-       59 GETUPVAL                         R5 5
-       60 MOVE                             R6 R1
-       61 CALL                             R5 1 1
-       62 LOADN                            R6 0
-       63 LOADK                            R7 K5 [1.5]
-       64 FASTCALL                         MATH_CLAMP ; [+2]
-       65 GETIMPORT                        R4 K8 [math.clamp]
-       67 CALL                             R4 3 1
-       68 MOVE                             R5 R2
-       69 RETURN                           R4 2
+       17 RETURN                           R1 1
+       18 GETUPVAL                         R2 0
+       19 GETTABLE                         R1 R2 R0
+       20 JUMPIFNOTEQKNIL                  R1 ; [+4]
+       22 GETUPVAL                         R1 1
+       23 MOVE                             R2 R0
+       24 CALL                             R1 1 0
+       25 GETUPVAL                         R2 0
+       26 GETTABLE                         R1 R2 R0
+       27 JUMPIFEQKNIL                     R1 ; [+18]
+       29 GETUPVAL                         R1 2
+       30 GETTABLEKS                       R1 R1 K9 ["isPlaying"]
+       32 MOVE                             R2 R0
+       33 CALL                             R1 1 1
+       34 JUMPIFNOT                        R1 ; [+11]
+       35 GETUPVAL                         R3 0
+       36 GETTABLE                         R2 R3 R0
+       37 GETTABLEKS                       R2 R2 K10 ["PeakLevel"]
+       39 LOADN                            R3 0
+       40 LOADK                            R4 K5 [1.5]
+       41 FASTCALL                         MATH_CLAMP ; [+2]
+       42 GETIMPORT                        R1 K8 [math.clamp]
+       44 CALL                             R1 3 1
+       45 RETURN                           R1 1
+       46 LOADNIL                          R1
+       47 RETURN                           R1 1
 
-PROTO_8:
-        0 GETUPVAL                         R1 0
-        1 MOVE                             R2 R0
-        2 CALL                             R1 1 2
-        3 GETUPVAL                         R3 1
-        4 GETTABLEKS                       R3 R3 K0 ["set"]
-        6 MOVE                             R4 R0
-        7 MOVE                             R5 R1
-        8 CALL                             R3 2 0
-        9 GETUPVAL                         R3 1
-       10 GETTABLEKS                       R3 R3 K1 ["heldVolume"]
-       12 MOVE                             R4 R0
-       13 CALL                             R3 1 1
-       14 GETUPVAL                         R4 2
-       15 GETTABLEKS                       R4 R4 K2 ["Unknown"]
-       17 JUMPIFNOTEQ                      R2 R4 ; [+9]
-       19 GETUPVAL                         R4 1
-       20 GETTABLEKS                       R4 R4 K3 ["wasRecentlyAudible"]
-       22 MOVE                             R5 R0
-       23 CALL                             R4 1 1
-       24 JUMPIF                           R4 ; [+2]
-       25 LOADNIL                          R4
-       26 RETURN                           R4 1
-       27 RETURN                           R3 1
-
-PROTO_9:
-        0 GETUPVAL                         R1 0
-        1 CALL                             R1 0 1
-        2 JUMPIF                           R1 ; [+13]
-        3 GETUPVAL                         R2 1
-        4 GETTABLEKS                       R2 R2 K0 ["getPlayingState"]
-        6 MOVE                             R3 R0
-        7 CALL                             R2 1 1
-        8 GETUPVAL                         R3 2
-        9 GETTABLEKS                       R3 R3 K1 ["Playing"]
-       11 JUMPIFEQ                         R2 R3 ; [+2]
-       13 LOADB                            R1 0 +1
-       14 LOADB                            R1 1
-       15 RETURN                           R1 1
-       16 GETUPVAL                         R2 3
-       17 GETTABLEKS                       R2 R2 K2 ["getMetering"]
-       19 MOVE                             R3 R0
-       20 CALL                             R2 1 1
-       21 JUMPIFNOTEQKNIL                  R2 ; [+2]
-       23 LOADB                            R1 0 +1
-       24 LOADB                            R1 1
-       25 RETURN                           R1 1
-
-PROTO_10:
-        0 MOVE                             R1 R0
-        1 JUMPIF                           R1 ; [+1]
-        2 GETUPVAL                         R1 1
-        3 SETUPVAL                         R1 0
-        4 RETURN                           R0 0
-
-PROTO_11:
-        0 GETUPVAL                         R1 1
-        1 GETTABLEKS                       R1 R1 K0 ["create"]
-        3 MOVE                             R2 R0
-        4 CALL                             R1 1 1
-        5 SETUPVAL                         R1 0
-        6 RETURN                           R0 0
-
-PROTO_12:
+PROTO_7:
         0 GETUPVAL                         R2 0
         1 GETTABLE                         R1 R2 R0
         2 JUMPIFNOT                        R1 ; [+8]
@@ -287,20 +203,9 @@ PROTO_12:
        19 GETUPVAL                         R1 1
        20 LOADNIL                          R2
        21 SETTABLE                         R2 R1 R0
-       22 GETUPVAL                         R1 2
-       23 GETTABLEKS                       R1 R1 K2 ["clear"]
-       25 MOVE                             R2 R0
-       26 CALL                             R1 1 0
-       27 RETURN                           R0 0
+       22 RETURN                           R0 0
 
-PROTO_13:
-        0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["clear"]
-        3 MOVE                             R2 R0
-        4 CALL                             R1 1 0
-        5 RETURN                           R0 0
-
-PROTO_14:
+PROTO_8:
         0 GETUPVAL                         R0 1
         1 GETTABLEKS                       R0 R0 K0 ["create"]
         3 LOADK                            R1 K1 ["Metering"]
@@ -308,7 +213,7 @@ PROTO_14:
         5 SETUPVAL                         R0 0
         6 RETURN                           R0 0
 
-PROTO_15:
+PROTO_9:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 LOADNIL                          R2
@@ -321,17 +226,14 @@ PROTO_15:
        12 NEWTABLE                         R0 0 0
        14 SETUPVAL                         R0 1
        15 GETUPVAL                         R0 2
-       16 GETTABLEKS                       R0 R0 K1 ["reset"]
-       18 CALL                             R0 0 0
-       19 GETUPVAL                         R0 3
-       20 JUMPIFNOT                        R0 ; [+7]
-       21 GETUPVAL                         R0 4
-       22 GETTABLEKS                       R0 R0 K2 ["destroy"]
-       24 GETUPVAL                         R1 3
-       25 CALL                             R0 1 0
-       26 LOADNIL                          R0
-       27 SETUPVAL                         R0 3
-       28 RETURN                           R0 0
+       16 JUMPIFNOT                        R0 ; [+7]
+       17 GETUPVAL                         R0 3
+       18 GETTABLEKS                       R0 R0 K1 ["destroy"]
+       20 GETUPVAL                         R1 2
+       21 CALL                             R0 1 0
+       22 LOADNIL                          R0
+       23 SETUPVAL                         R0 2
+       24 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -350,95 +252,49 @@ MAIN:
        22 GETTABLEKS                       R3 R3 K9 ["ContainersUtil"]
        24 CALL                             R2 1 1
        25 GETIMPORT                        R3 K5 [require]
-       27 GETTABLEKS                       R4 R0 K6 ["Src"]
-       29 GETTABLEKS                       R4 R4 K7 ["Util"]
-       31 GETTABLEKS                       R4 R4 K10 ["MeterHold"]
-       33 CALL                             R3 1 1
-       34 GETIMPORT                        R4 K5 [require]
-       36 GETTABLEKS                       R5 R0 K6 ["Src"]
-       38 GETTABLEKS                       R5 R5 K11 ["Types"]
-       40 CALL                             R4 1 1
-       41 GETIMPORT                        R5 K5 [require]
-       43 GETTABLEKS                       R6 R0 K12 ["Packages"]
-       45 GETTABLEKS                       R6 R6 K13 ["Foundation"]
-       47 CALL                             R5 1 1
-       48 GETIMPORT                        R6 K5 [require]
-       50 GETTABLEKS                       R7 R0 K14 ["Bin"]
-       52 GETTABLEKS                       R7 R7 K15 ["Common"]
-       54 GETTABLEKS                       R7 R7 K16 ["defineLuaFlags"]
-       56 CALL                             R6 1 1
-       57 GETTABLEKS                       R6 R6 K17 ["getFFlagAudioViewportVisualizationsMeterUnknownSources"]
-       59 GETTABLEKS                       R7 R4 K18 ["PlayingState"]
-       61 GETTABLEKS                       R8 R5 K19 ["Enums"]
-       63 GETTABLEKS                       R8 R8 K20 ["StatusBadgeVariant"]
-       65 NEWTABLE                         R9 16 0
-       67 NEWTABLE                         R10 0 0
-       69 NEWTABLE                         R11 0 0
-       71 LOADNIL                          R12
-       72 GETTABLEKS                       R13 R3 K21 ["create"]
-       74 CALL                             R13 0 1
-       75 DUPCLOSURE                       R14 K22 [PROTO_0]
-       76 MOVE                             R15 R14
-       77 DUPCLOSURE                       R16 K23 [PROTO_1]
-       78 CAPTURE                          VAL R1
-       79 NEWCLOSURE                       R17 P2
-       80 CAPTURE                          REF R12
-       81 CAPTURE                          REF R10
-       82 NEWCLOSURE                       R18 P3
-       83 CAPTURE                          REF R12
-       84 CAPTURE                          REF R10
-       85 CAPTURE                          VAL R16
-       86 CAPTURE                          REF R11
-       87 DUPCLOSURE                       R19 K24 [PROTO_5]
-       88 CAPTURE                          VAL R8
-       89 SETTABLEKS                       R19 R9 K25 ["meterVariant"]
-       91 DUPCLOSURE                       R19 K26 [PROTO_6]
-       92 CAPTURE                          VAL R8
-       93 SETTABLEKS                       R19 R9 K27 ["variantRank"]
-       95 NEWCLOSURE                       R19 P6
-       96 CAPTURE                          VAL R7
-       97 CAPTURE                          REF R10
-       98 CAPTURE                          VAL R18
-       99 CAPTURE                          VAL R1
-      100 CAPTURE                          VAL R6
-      101 CAPTURE                          REF R15
-      102 NEWCLOSURE                       R20 P7
-      103 CAPTURE                          VAL R19
-      104 CAPTURE                          REF R13
-      105 CAPTURE                          VAL R7
-      106 SETTABLEKS                       R20 R9 K28 ["getMetering"]
-      108 DUPCLOSURE                       R20 K29 [PROTO_9]
-      109 CAPTURE                          VAL R6
-      110 CAPTURE                          VAL R1
-      111 CAPTURE                          VAL R7
-      112 CAPTURE                          VAL R9
-      113 SETTABLEKS                       R20 R9 K30 ["isPlaying"]
-      115 NEWCLOSURE                       R20 P9
-      116 CAPTURE                          REF R15
-      117 CAPTURE                          VAL R14
-      118 SETTABLEKS                       R20 R9 K31 ["_setPeakLevelReaderForTesting"]
-      120 NEWCLOSURE                       R20 P10
-      121 CAPTURE                          REF R13
-      122 CAPTURE                          VAL R3
-      123 SETTABLEKS                       R20 R9 K32 ["_setClockForTesting"]
-      125 NEWCLOSURE                       R20 P11
-      126 CAPTURE                          REF R11
-      127 CAPTURE                          REF R10
-      128 CAPTURE                          REF R13
-      129 SETTABLEKS                       R20 R9 K33 ["remove"]
-      131 NEWCLOSURE                       R20 P12
-      132 CAPTURE                          REF R13
-      133 SETTABLEKS                       R20 R9 K34 ["clearHeldLevel"]
-      135 NEWCLOSURE                       R20 P13
-      136 CAPTURE                          REF R12
-      137 CAPTURE                          VAL R2
-      138 SETTABLEKS                       R20 R9 K35 ["onOpenView"]
-      140 NEWCLOSURE                       R20 P14
-      141 CAPTURE                          REF R11
-      142 CAPTURE                          REF R10
-      143 CAPTURE                          REF R13
-      144 CAPTURE                          REF R12
-      145 CAPTURE                          VAL R2
-      146 SETTABLEKS                       R20 R9 K36 ["onCloseView"]
-      148 CLOSEUPVALS                      R10
-      149 RETURN                           R9 1
+       27 GETTABLEKS                       R4 R0 K10 ["Packages"]
+       29 GETTABLEKS                       R4 R4 K11 ["Foundation"]
+       31 CALL                             R3 1 1
+       32 GETTABLEKS                       R4 R3 K12 ["Enums"]
+       34 GETTABLEKS                       R4 R4 K13 ["StatusBadgeVariant"]
+       36 NEWTABLE                         R5 8 0
+       38 NEWTABLE                         R6 0 0
+       40 NEWTABLE                         R7 0 0
+       42 LOADNIL                          R8
+       43 DUPCLOSURE                       R9 K14 [PROTO_0]
+       44 CAPTURE                          VAL R1
+       45 NEWCLOSURE                       R10 P1
+       46 CAPTURE                          REF R8
+       47 CAPTURE                          REF R6
+       48 NEWCLOSURE                       R11 P2
+       49 CAPTURE                          REF R8
+       50 CAPTURE                          REF R6
+       51 CAPTURE                          VAL R9
+       52 CAPTURE                          REF R7
+       53 DUPCLOSURE                       R12 K15 [PROTO_4]
+       54 CAPTURE                          VAL R4
+       55 SETTABLEKS                       R12 R5 K16 ["meterVariant"]
+       57 DUPCLOSURE                       R12 K17 [PROTO_5]
+       58 CAPTURE                          VAL R4
+       59 SETTABLEKS                       R12 R5 K18 ["variantRank"]
+       61 NEWCLOSURE                       R12 P5
+       62 CAPTURE                          REF R6
+       63 CAPTURE                          VAL R11
+       64 CAPTURE                          VAL R1
+       65 SETTABLEKS                       R12 R5 K19 ["getMetering"]
+       67 NEWCLOSURE                       R12 P6
+       68 CAPTURE                          REF R7
+       69 CAPTURE                          REF R6
+       70 SETTABLEKS                       R12 R5 K20 ["remove"]
+       72 NEWCLOSURE                       R12 P7
+       73 CAPTURE                          REF R8
+       74 CAPTURE                          VAL R2
+       75 SETTABLEKS                       R12 R5 K21 ["onOpenView"]
+       77 NEWCLOSURE                       R12 P8
+       78 CAPTURE                          REF R7
+       79 CAPTURE                          REF R6
+       80 CAPTURE                          REF R8
+       81 CAPTURE                          VAL R2
+       82 SETTABLEKS                       R12 R5 K22 ["onCloseView"]
+       84 CLOSEUPVALS                      R6
+       85 RETURN                           R5 1

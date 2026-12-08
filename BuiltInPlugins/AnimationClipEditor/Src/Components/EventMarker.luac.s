@@ -85,47 +85,51 @@ PROTO_1:
       104 LOADN                            R20 0
       105 CALL                             R18 2 1
       106 SETTABLEKS                       R18 R17 K18 ["AnchorPoint"]
-      108 GETIMPORT                        R18 K43 [UDim2.fromScale]
+      108 GETIMPORT                        R18 K42 [UDim2.new]
       110 LOADK                            R19 K17 [0.5]
       111 LOADN                            R20 0
-      112 CALL                             R18 2 1
-      113 SETTABLEKS                       R18 R17 K5 ["Position"]
-      115 JUMPIFNOT                        R3 ; [+3]
-      116 GETTABLEKS                       R18 R5 K44 ["selectionBorderColor"]
-      118 JUMPIF                           R18 ; [+2]
-      119 GETTABLEKS                       R18 R5 K45 ["borderColor"]
-      121 SETTABLEKS                       R18 R17 K22 ["ImageColor3"]
-      123 GETTABLEKS                       R18 R5 K46 ["borderImage"]
-      125 SETTABLEKS                       R18 R17 K24 ["Image"]
-      127 CALL                             R15 2 1
-      128 SETTABLEKS                       R15 R14 K30 ["Border"]
-      130 MOVE                             R15 R3
-      131 JUMPIFNOT                        R15 ; [+33]
-      132 GETUPVAL                         R15 0
-      133 GETTABLEKS                       R15 R15 K10 ["createElement"]
-      135 LOADK                            R16 K38 ["ImageLabel"]
-      136 DUPTABLE                         R17 K40 [{["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1, ["ImageColor3"], ["Image"]}]
-      137 GETUPVAL                         R18 1
-      138 GETTABLEKS                       R18 R18 K47 ["EVENT_MARKER_BORDER_SIZE"]
-      140 SETTABLEKS                       R18 R17 K13 ["Size"]
-      142 GETIMPORT                        R18 K16 [Vector2.new]
-      144 LOADK                            R19 K17 [0.5]
-      145 LOADN                            R20 0
-      146 CALL                             R18 2 1
-      147 SETTABLEKS                       R18 R17 K18 ["AnchorPoint"]
-      149 GETIMPORT                        R18 K43 [UDim2.fromScale]
-      151 LOADK                            R19 K17 [0.5]
-      152 LOADN                            R20 0
-      153 CALL                             R18 2 1
-      154 SETTABLEKS                       R18 R17 K5 ["Position"]
-      156 GETTABLEKS                       R18 R5 K44 ["selectionBorderColor"]
-      158 SETTABLEKS                       R18 R17 K22 ["ImageColor3"]
-      160 GETTABLEKS                       R18 R5 K48 ["selectionBorderImage"]
-      162 SETTABLEKS                       R18 R17 K24 ["Image"]
-      164 CALL                             R15 2 1
-      165 SETTABLEKS                       R15 R14 K31 ["SelectionBorder"]
-      167 CALL                             R11 3 -1
-      168 RETURN                           R11 -1
+      112 LOADN                            R21 0
+      113 LOADN                            R22 0
+      114 CALL                             R18 4 1
+      115 SETTABLEKS                       R18 R17 K5 ["Position"]
+      117 JUMPIFNOT                        R3 ; [+3]
+      118 GETTABLEKS                       R18 R5 K43 ["selectionBorderColor"]
+      120 JUMPIF                           R18 ; [+2]
+      121 GETTABLEKS                       R18 R5 K44 ["borderColor"]
+      123 SETTABLEKS                       R18 R17 K22 ["ImageColor3"]
+      125 GETTABLEKS                       R18 R5 K45 ["borderImage"]
+      127 SETTABLEKS                       R18 R17 K24 ["Image"]
+      129 CALL                             R15 2 1
+      130 SETTABLEKS                       R15 R14 K30 ["Border"]
+      132 MOVE                             R15 R3
+      133 JUMPIFNOT                        R15 ; [+35]
+      134 GETUPVAL                         R15 0
+      135 GETTABLEKS                       R15 R15 K10 ["createElement"]
+      137 LOADK                            R16 K38 ["ImageLabel"]
+      138 DUPTABLE                         R17 K40 [{["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1, ["ImageColor3"], ["Image"]}]
+      139 GETUPVAL                         R18 1
+      140 GETTABLEKS                       R18 R18 K46 ["EVENT_MARKER_BORDER_SIZE"]
+      142 SETTABLEKS                       R18 R17 K13 ["Size"]
+      144 GETIMPORT                        R18 K16 [Vector2.new]
+      146 LOADK                            R19 K17 [0.5]
+      147 LOADN                            R20 0
+      148 CALL                             R18 2 1
+      149 SETTABLEKS                       R18 R17 K18 ["AnchorPoint"]
+      151 GETIMPORT                        R18 K42 [UDim2.new]
+      153 LOADK                            R19 K17 [0.5]
+      154 LOADN                            R20 0
+      155 LOADN                            R21 0
+      156 LOADN                            R22 0
+      157 CALL                             R18 4 1
+      158 SETTABLEKS                       R18 R17 K5 ["Position"]
+      160 GETTABLEKS                       R18 R5 K43 ["selectionBorderColor"]
+      162 SETTABLEKS                       R18 R17 K22 ["ImageColor3"]
+      164 GETTABLEKS                       R18 R5 K47 ["selectionBorderImage"]
+      166 SETTABLEKS                       R18 R17 K24 ["Image"]
+      168 CALL                             R15 2 1
+      169 SETTABLEKS                       R15 R14 K31 ["SelectionBorder"]
+      171 CALL                             R11 3 -1
+      172 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

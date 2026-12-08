@@ -164,89 +164,93 @@ PROTO_8:
        94 JUMPIFNOTEQ                      R6 R16 ; [+2]
        96 LOADB                            R15 0 +1
        97 LOADB                            R15 1
-       98 JUMPIFNOT                        R15 ; [+32]
+       98 JUMPIFNOT                        R15 ; [+34]
        99 GETUPVAL                         R14 3
       100 GETTABLEKS                       R14 R14 K4 ["createElement"]
       102 GETUPVAL                         R15 5
       103 DUPTABLE                         R16 K24 [{["Size"], ["Position"], ["IsArrowRight"] = False, ["OnClick"]}]
-      104 GETIMPORT                        R17 K27 [UDim2.fromOffset]
-      106 LOADN                            R18 100
-      107 GETTABLEKS                       R19 R0 K10 ["CellSize"]
-      109 GETTABLEKS                       R19 R19 K28 ["Height"]
-      111 GETTABLEKS                       R19 R19 K29 ["Offset"]
-      113 CALL                             R17 2 1
-      114 SETTABLEKS                       R17 R16 K7 ["Size"]
-      116 GETIMPORT                        R17 K30 [UDim2.new]
-      118 LOADN                            R18 0
-      119 LOADN                            R19 0
-      120 LOADN                            R20 0
-      121 LOADN                            R21 0
-      122 CALL                             R17 4 1
-      123 SETTABLEKS                       R17 R16 K15 ["Position"]
-      125 NEWCLOSURE                       R17 P3
-      126 CAPTURE                          VAL R9
-      127 SETTABLEKS                       R17 R16 K23 ["OnClick"]
-      129 CALL                             R14 2 1
-      130 JUMP                             ; [+1]
-      131 LOADNIL                          R14
-      132 GETUPVAL                         R15 3
-      133 GETTABLEKS                       R15 R15 K4 ["createElement"]
-      135 GETUPVAL                         R16 6
-      136 NEWTABLE                         R17 8 0
-      138 LOADN                            R18 0
-      139 SETTABLEKS                       R18 R17 K31 ["ScrollBarThickness"]
-      141 GETIMPORT                        R18 K35 [Enum.FillDirection.Horizontal]
-      143 SETTABLEKS                       R18 R17 K36 ["Layout"]
-      145 GETIMPORT                        R18 K39 [Enum.ScrollingDirection.X]
-      147 SETTABLEKS                       R18 R17 K37 ["ScrollingDirection"]
-      149 SETTABLEKS                       R5 R17 K40 ["ForwardRef"]
-      151 LOADB                            R18 1
-      152 SETTABLEKS                       R18 R17 K41 ["ScrollingEnabled"]
-      154 SETTABLEKS                       R7 R17 K42 ["OnScrollUpdate"]
-      156 GETUPVAL                         R18 3
-      157 GETTABLEKS                       R18 R18 K18 ["Tag"]
-      159 LOADK                            R19 K43 ["X-Fill X-RowM X-Middle StartPage-PadScrollingCarouselLeft X-Transparent"]
-      160 SETTABLE                         R19 R17 R18
-      161 MOVE                             R18 R8
-      162 CALL                             R15 3 1
-      163 GETTABLEKS                       R17 R5 K44 ["current"]
-      165 JUMPIFNOT                        R17 ; [+46]
-      166 GETTABLEKS                       R18 R5 K44 ["current"]
-      168 GETTABLEKS                       R18 R18 K45 ["AbsoluteCanvasSize"]
-      170 GETTABLEKS                       R20 R6 K38 ["X"]
-      172 ADD                              R19 R3 R20
-      173 GETTABLEKS                       R20 R18 K38 ["X"]
-      175 JUMPIFLT                         R19 R20 ; [+2]
-      177 LOADB                            R17 0 +1
-      178 LOADB                            R17 1
-      179 JUMPIFNOT                        R17 ; [+32]
-      180 GETUPVAL                         R16 3
-      181 GETTABLEKS                       R16 R16 K4 ["createElement"]
-      183 GETUPVAL                         R17 5
-      184 DUPTABLE                         R18 K47 [{["Size"], ["Position"], ["OnClick"], ["IsArrowRight"] = True}]
-      185 GETIMPORT                        R19 K27 [UDim2.fromOffset]
-      187 LOADN                            R20 100
-      188 GETTABLEKS                       R21 R0 K10 ["CellSize"]
-      190 GETTABLEKS                       R21 R21 K28 ["Height"]
-      192 GETTABLEKS                       R21 R21 K29 ["Offset"]
-      194 CALL                             R19 2 1
-      195 SETTABLEKS                       R19 R18 K7 ["Size"]
-      197 GETIMPORT                        R19 K30 [UDim2.new]
-      199 LOADN                            R20 1
-      200 LOADN                            R21 -100
-      201 LOADN                            R22 0
-      202 LOADN                            R23 0
-      203 CALL                             R19 4 1
-      204 SETTABLEKS                       R19 R18 K15 ["Position"]
-      206 NEWCLOSURE                       R19 P4
-      207 CAPTURE                          VAL R9
-      208 SETTABLEKS                       R19 R18 K23 ["OnClick"]
-      210 CALL                             R16 2 1
-      211 JUMP                             ; [+1]
-      212 LOADNIL                          R16
-      213 SETLIST                          R13 R14 3 [1]
-      215 CALL                             R10 3 -1
-      216 RETURN                           R10 -1
+      104 GETIMPORT                        R17 K26 [UDim2.new]
+      106 LOADN                            R18 0
+      107 LOADN                            R19 100
+      108 LOADN                            R20 0
+      109 GETTABLEKS                       R21 R0 K10 ["CellSize"]
+      111 GETTABLEKS                       R21 R21 K27 ["Height"]
+      113 GETTABLEKS                       R21 R21 K28 ["Offset"]
+      115 CALL                             R17 4 1
+      116 SETTABLEKS                       R17 R16 K7 ["Size"]
+      118 GETIMPORT                        R17 K26 [UDim2.new]
+      120 LOADN                            R18 0
+      121 LOADN                            R19 0
+      122 LOADN                            R20 0
+      123 LOADN                            R21 0
+      124 CALL                             R17 4 1
+      125 SETTABLEKS                       R17 R16 K15 ["Position"]
+      127 NEWCLOSURE                       R17 P3
+      128 CAPTURE                          VAL R9
+      129 SETTABLEKS                       R17 R16 K23 ["OnClick"]
+      131 CALL                             R14 2 1
+      132 JUMP                             ; [+1]
+      133 LOADNIL                          R14
+      134 GETUPVAL                         R15 3
+      135 GETTABLEKS                       R15 R15 K4 ["createElement"]
+      137 GETUPVAL                         R16 6
+      138 NEWTABLE                         R17 8 0
+      140 LOADN                            R18 0
+      141 SETTABLEKS                       R18 R17 K29 ["ScrollBarThickness"]
+      143 GETIMPORT                        R18 K33 [Enum.FillDirection.Horizontal]
+      145 SETTABLEKS                       R18 R17 K34 ["Layout"]
+      147 GETIMPORT                        R18 K37 [Enum.ScrollingDirection.X]
+      149 SETTABLEKS                       R18 R17 K35 ["ScrollingDirection"]
+      151 SETTABLEKS                       R5 R17 K38 ["ForwardRef"]
+      153 LOADB                            R18 1
+      154 SETTABLEKS                       R18 R17 K39 ["ScrollingEnabled"]
+      156 SETTABLEKS                       R7 R17 K40 ["OnScrollUpdate"]
+      158 GETUPVAL                         R18 3
+      159 GETTABLEKS                       R18 R18 K18 ["Tag"]
+      161 LOADK                            R19 K41 ["X-Fill X-RowM X-Middle StartPage-PadScrollingCarouselLeft X-Transparent"]
+      162 SETTABLE                         R19 R17 R18
+      163 MOVE                             R18 R8
+      164 CALL                             R15 3 1
+      165 GETTABLEKS                       R17 R5 K42 ["current"]
+      167 JUMPIFNOT                        R17 ; [+48]
+      168 GETTABLEKS                       R18 R5 K42 ["current"]
+      170 GETTABLEKS                       R18 R18 K43 ["AbsoluteCanvasSize"]
+      172 GETTABLEKS                       R20 R6 K36 ["X"]
+      174 ADD                              R19 R3 R20
+      175 GETTABLEKS                       R20 R18 K36 ["X"]
+      177 JUMPIFLT                         R19 R20 ; [+2]
+      179 LOADB                            R17 0 +1
+      180 LOADB                            R17 1
+      181 JUMPIFNOT                        R17 ; [+34]
+      182 GETUPVAL                         R16 3
+      183 GETTABLEKS                       R16 R16 K4 ["createElement"]
+      185 GETUPVAL                         R17 5
+      186 DUPTABLE                         R18 K45 [{["Size"], ["Position"], ["OnClick"], ["IsArrowRight"] = True}]
+      187 GETIMPORT                        R19 K26 [UDim2.new]
+      189 LOADN                            R20 0
+      190 LOADN                            R21 100
+      191 LOADN                            R22 0
+      192 GETTABLEKS                       R23 R0 K10 ["CellSize"]
+      194 GETTABLEKS                       R23 R23 K27 ["Height"]
+      196 GETTABLEKS                       R23 R23 K28 ["Offset"]
+      198 CALL                             R19 4 1
+      199 SETTABLEKS                       R19 R18 K7 ["Size"]
+      201 GETIMPORT                        R19 K26 [UDim2.new]
+      203 LOADN                            R20 1
+      204 LOADN                            R21 -100
+      205 LOADN                            R22 0
+      206 LOADN                            R23 0
+      207 CALL                             R19 4 1
+      208 SETTABLEKS                       R19 R18 K15 ["Position"]
+      210 NEWCLOSURE                       R19 P4
+      211 CAPTURE                          VAL R9
+      212 SETTABLEKS                       R19 R18 K23 ["OnClick"]
+      214 CALL                             R16 2 1
+      215 JUMP                             ; [+1]
+      216 LOADNIL                          R16
+      217 SETLIST                          R13 R14 3 [1]
+      219 CALL                             R10 3 -1
+      220 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

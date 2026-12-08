@@ -10,56 +10,56 @@ PROTO_0:
        11 DUPTABLE                         R6 K6 [{"AutomaticSize", "BackgroundColor3", "Size"}]
        12 GETIMPORT                        R7 K9 [Enum.AutomaticSize.Y]
        14 SETTABLEKS                       R7 R6 K3 ["AutomaticSize"]
-       16 GETIMPORT                        R7 K12 [Color3.fromRGB]
+       16 GETIMPORT                        R7 K12 [Color3.new]
        18 LOADN                            R8 255
        19 LOADN                            R9 255
        20 LOADN                            R10 255
        21 CALL                             R7 3 1
        22 SETTABLEKS                       R7 R6 K4 ["BackgroundColor3"]
-       24 GETIMPORT                        R7 K15 [UDim2.new]
+       24 GETIMPORT                        R7 K14 [UDim2.new]
        26 LOADN                            R8 1
        27 LOADN                            R9 0
        28 LOADN                            R10 1
        29 LOADN                            R11 0
        30 CALL                             R7 4 1
        31 SETTABLEKS                       R7 R6 K5 ["Size"]
-       33 DUPTABLE                         R7 K18 [{"Autocorrect", "Padding"}]
+       33 DUPTABLE                         R7 K17 [{"Autocorrect", "Padding"}]
        34 GETUPVAL                         R8 0
        35 GETTABLEKS                       R8 R8 K0 ["createElement"]
        37 GETUPVAL                         R9 2
-       38 DUPTABLE                         R10 K26 [{["CorrectionState"], ["CurrentQuery"] = "foo", ["CorrectedQuery"] = "bar", ["UserQuery"] = }]
+       38 DUPTABLE                         R10 K25 [{["CorrectionState"], ["CurrentQuery"] = "foo", ["CorrectedQuery"] = "bar", ["UserQuery"] = }]
        39 GETUPVAL                         R11 3
-       40 GETTABLEKS                       R11 R11 K27 ["AutocorrectResponseState"]
-       42 GETTABLEKS                       R11 R11 K28 ["CorrectionAvailable"]
-       44 SETTABLEKS                       R11 R10 K19 ["CorrectionState"]
+       40 GETTABLEKS                       R11 R11 K26 ["AutocorrectResponseState"]
+       42 GETTABLEKS                       R11 R11 K27 ["CorrectionAvailable"]
+       44 SETTABLEKS                       R11 R10 K18 ["CorrectionState"]
        46 CALL                             R8 2 1
-       47 SETTABLEKS                       R8 R7 K16 ["Autocorrect"]
+       47 SETTABLEKS                       R8 R7 K15 ["Autocorrect"]
        49 GETUPVAL                         R8 0
        50 GETTABLEKS                       R8 R8 K0 ["createElement"]
-       52 LOADK                            R9 K29 ["UIPadding"]
-       53 DUPTABLE                         R10 K34 [{"PaddingTop", "PaddingBottom", "PaddingLeft", "PaddingRight"}]
-       54 GETIMPORT                        R11 K36 [UDim.new]
+       52 LOADK                            R9 K28 ["UIPadding"]
+       53 DUPTABLE                         R10 K33 [{"PaddingTop", "PaddingBottom", "PaddingLeft", "PaddingRight"}]
+       54 GETIMPORT                        R11 K35 [UDim.new]
        56 LOADN                            R12 0
        57 LOADN                            R13 10
        58 CALL                             R11 2 1
-       59 SETTABLEKS                       R11 R10 K30 ["PaddingTop"]
-       61 GETIMPORT                        R11 K36 [UDim.new]
+       59 SETTABLEKS                       R11 R10 K29 ["PaddingTop"]
+       61 GETIMPORT                        R11 K35 [UDim.new]
        63 LOADN                            R12 0
        64 LOADN                            R13 10
        65 CALL                             R11 2 1
-       66 SETTABLEKS                       R11 R10 K31 ["PaddingBottom"]
-       68 GETIMPORT                        R11 K36 [UDim.new]
+       66 SETTABLEKS                       R11 R10 K30 ["PaddingBottom"]
+       68 GETIMPORT                        R11 K35 [UDim.new]
        70 LOADN                            R12 0
        71 LOADN                            R13 10
        72 CALL                             R11 2 1
-       73 SETTABLEKS                       R11 R10 K32 ["PaddingLeft"]
-       75 GETIMPORT                        R11 K36 [UDim.new]
+       73 SETTABLEKS                       R11 R10 K31 ["PaddingLeft"]
+       75 GETIMPORT                        R11 K35 [UDim.new]
        77 LOADN                            R12 0
        78 LOADN                            R13 10
        79 CALL                             R11 2 1
-       80 SETTABLEKS                       R11 R10 K33 ["PaddingRight"]
+       80 SETTABLEKS                       R11 R10 K32 ["PaddingRight"]
        82 CALL                             R8 2 1
-       83 SETTABLEKS                       R8 R7 K17 ["Padding"]
+       83 SETTABLEKS                       R8 R7 K16 ["Padding"]
        85 CALL                             R4 3 1
        86 SETTABLEKS                       R4 R3 K1 ["Frame"]
        88 CALL                             R0 3 -1

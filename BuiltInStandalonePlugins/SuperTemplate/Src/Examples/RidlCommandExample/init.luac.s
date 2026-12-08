@@ -80,18 +80,18 @@ PROTO_4:
        37 GETUPVAL                         R10 0
        38 GETTABLEKS                       R10 R10 K6 ["createElement"]
        40 GETUPVAL                         R11 3
-       41 DUPTABLE                         R12 K17 [{["Text"], ["tag"] = "auto-xy padding-small text-body-medium radius-small bg-surface-0 content-emphasis", ["testId"] = "--ridl-command-example-noise"}]
+       41 DUPTABLE                         R12 K15 [{["Text"], ["tag"] = "auto-xy padding-small text-body-medium radius-small bg-surface-0 content-emphasis"}]
        42 SETTABLEKS                       R2 R12 K13 ["Text"]
        44 CALL                             R10 2 1
        45 SETTABLEKS                       R10 R9 K10 ["NoiseDisplay"]
        47 GETUPVAL                         R10 0
        48 GETTABLEKS                       R10 R10 K6 ["createElement"]
        50 GETUPVAL                         R11 4
-       51 DUPTABLE                         R12 K23 [{["text"] = "Say Hello to Animals", ["onActivated"], ["variant"], ["testId"] = "--ridl-command-example-button"}]
-       52 SETTABLEKS                       R5 R12 K20 ["onActivated"]
+       51 DUPTABLE                         R12 K20 [{["text"] = "Say Hello to Animals", ["onActivated"], ["variant"]}]
+       52 SETTABLEKS                       R5 R12 K18 ["onActivated"]
        54 GETUPVAL                         R13 5
-       55 GETTABLEKS                       R13 R13 K24 ["Emphasis"]
-       57 SETTABLEKS                       R13 R12 K21 ["variant"]
+       55 GETTABLEKS                       R13 R13 K21 ["Emphasis"]
+       57 SETTABLEKS                       R13 R12 K19 ["variant"]
        59 CALL                             R10 2 1
        60 SETTABLEKS                       R10 R9 K11 ["TriggerButton"]
        62 CALL                             R6 3 -1

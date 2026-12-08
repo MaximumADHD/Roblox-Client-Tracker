@@ -18,95 +18,99 @@ PROTO_0:
        25 LOADN                            R6 0
        26 CALL                             R2 4 1
        27 SETTABLEKS                       R2 R1 K8 ["Position"]
-       29 GETIMPORT                        R2 K21 [UDim2.fromScale]
+       29 GETIMPORT                        R2 K19 [UDim2.new]
        31 LOADN                            R3 1
-       32 LOADN                            R4 1
-       33 CALL                             R2 2 1
-       34 SETTABLEKS                       R2 R1 K9 ["Size"]
-       36 GETUPVAL                         R2 3
-       37 GETTABLEKS                       R2 R2 K22 ["Dictionary"]
-       39 GETTABLEKS                       R2 R2 K23 ["join"]
-       41 MOVE                             R3 R0
-       42 NEWTABLE                         R4 8 0
-       44 GETUPVAL                         R5 3
-       45 GETTABLEKS                       R5 R5 K24 ["None"]
-       47 SETTABLEKS                       R5 R4 K25 ["ForwardRef"]
-       49 GETUPVAL                         R5 4
-       50 GETTABLEKS                       R5 R5 K26 ["Children"]
-       52 GETUPVAL                         R6 3
-       53 GETTABLEKS                       R6 R6 K24 ["None"]
-       55 SETTABLE                         R6 R4 R5
-       56 GETUPVAL                         R5 3
-       57 GETTABLEKS                       R5 R5 K24 ["None"]
-       59 SETTABLEKS                       R5 R4 K27 ["BackgroundColor3"]
-       61 GETUPVAL                         R5 3
-       62 GETTABLEKS                       R5 R5 K24 ["None"]
-       64 SETTABLEKS                       R5 R4 K0 ["BackgroundTransparency"]
-       66 GETUPVAL                         R5 3
-       67 GETTABLEKS                       R5 R5 K24 ["None"]
-       69 SETTABLEKS                       R5 R4 K28 ["BorderColor3"]
-       71 CALL                             R2 2 1
-       72 GETUPVAL                         R3 3
-       73 GETTABLEKS                       R3 R3 K22 ["Dictionary"]
-       75 GETTABLEKS                       R3 R3 K23 ["join"]
-       77 MOVE                             R4 R1
-       78 MOVE                             R5 R2
-       79 NEWTABLE                         R6 1 0
-       81 GETUPVAL                         R7 4
-       82 GETTABLEKS                       R7 R7 K29 ["Ref"]
-       84 GETTABLEKS                       R8 R0 K25 ["ForwardRef"]
-       86 SETTABLE                         R8 R6 R7
-       87 CALL                             R3 3 1
-       88 MOVE                             R1 R3
-       89 GETTABLEKS                       R3 R0 K27 ["BackgroundColor3"]
-       91 JUMPIFNOT                        R3 ; [+4]
-       92 GETTABLEKS                       R3 R0 K27 ["BackgroundColor3"]
-       94 SETTABLEKS                       R3 R1 K5 ["ImageColor3"]
-       96 GETTABLEKS                       R3 R0 K0 ["BackgroundTransparency"]
-       98 JUMPIFNOT                        R3 ; [+4]
-       99 GETTABLEKS                       R3 R0 K0 ["BackgroundTransparency"]
-      101 SETTABLEKS                       R3 R1 K3 ["ImageTransparency"]
-      103 GETTABLEKS                       R3 R0 K28 ["BorderColor3"]
-      105 JUMPIF                           R3 ; [+3]
-      106 GETUPVAL                         R3 1
-      107 GETTABLEKS                       R3 R3 K30 ["GRAY_3"]
-      109 LOADNIL                          R4
-      110 GETTABLEKS                       R5 R0 K31 ["BorderSizePixel"]
-      112 JUMPIFNOTEQKN                    R5 K4 [0] ; [+3]
-      114 LOADN                            R4 1
-      115 JUMP                             ; [+1]
-      116 LOADN                            R4 0
-      117 GETUPVAL                         R5 4
-      118 GETTABLEKS                       R5 R5 K32 ["createElement"]
-      120 GETUPVAL                         R6 5
-      121 MOVE                             R7 R1
-      122 DUPTABLE                         R8 K34 [{"Border"}]
-      123 GETUPVAL                         R9 4
-      124 GETTABLEKS                       R9 R9 K32 ["createElement"]
-      126 LOADK                            R10 K35 ["ImageLabel"]
-      127 DUPTABLE                         R11 K36 [{["Size"], [2] = 1, ["Image"], ["ImageColor3"], ["ImageTransparency"], ["ScaleType"], ["SliceCenter"]}]
-      128 GETIMPORT                        R12 K21 [UDim2.fromScale]
-      130 LOADN                            R13 1
-      131 LOADN                            R14 1
-      132 CALL                             R12 2 1
-      133 SETTABLEKS                       R12 R11 K9 ["Size"]
-      135 GETUPVAL                         R12 0
-      136 GETTABLEKS                       R12 R12 K37 ["ROUNDED_BORDER_IMAGE"]
-      138 SETTABLEKS                       R12 R11 K2 ["Image"]
-      140 SETTABLEKS                       R3 R11 K5 ["ImageColor3"]
-      142 SETTABLEKS                       R4 R11 K3 ["ImageTransparency"]
-      144 GETIMPORT                        R12 K15 [Enum.ScaleType.Slice]
-      146 SETTABLEKS                       R12 R11 K6 ["ScaleType"]
-      148 GETUPVAL                         R12 2
-      149 GETTABLEKS                       R12 R12 K16 ["ROUNDED_FRAME_SLICE"]
-      151 SETTABLEKS                       R12 R11 K7 ["SliceCenter"]
-      153 GETUPVAL                         R13 4
-      154 GETTABLEKS                       R13 R13 K26 ["Children"]
-      156 GETTABLE                         R12 R0 R13
-      157 CALL                             R9 3 1
-      158 SETTABLEKS                       R9 R8 K33 ["Border"]
-      160 CALL                             R5 3 -1
-      161 RETURN                           R5 -1
+       32 LOADN                            R4 0
+       33 LOADN                            R5 1
+       34 LOADN                            R6 0
+       35 CALL                             R2 4 1
+       36 SETTABLEKS                       R2 R1 K9 ["Size"]
+       38 GETUPVAL                         R2 3
+       39 GETTABLEKS                       R2 R2 K20 ["Dictionary"]
+       41 GETTABLEKS                       R2 R2 K21 ["join"]
+       43 MOVE                             R3 R0
+       44 NEWTABLE                         R4 8 0
+       46 GETUPVAL                         R5 3
+       47 GETTABLEKS                       R5 R5 K22 ["None"]
+       49 SETTABLEKS                       R5 R4 K23 ["ForwardRef"]
+       51 GETUPVAL                         R5 4
+       52 GETTABLEKS                       R5 R5 K24 ["Children"]
+       54 GETUPVAL                         R6 3
+       55 GETTABLEKS                       R6 R6 K22 ["None"]
+       57 SETTABLE                         R6 R4 R5
+       58 GETUPVAL                         R5 3
+       59 GETTABLEKS                       R5 R5 K22 ["None"]
+       61 SETTABLEKS                       R5 R4 K25 ["BackgroundColor3"]
+       63 GETUPVAL                         R5 3
+       64 GETTABLEKS                       R5 R5 K22 ["None"]
+       66 SETTABLEKS                       R5 R4 K0 ["BackgroundTransparency"]
+       68 GETUPVAL                         R5 3
+       69 GETTABLEKS                       R5 R5 K22 ["None"]
+       71 SETTABLEKS                       R5 R4 K26 ["BorderColor3"]
+       73 CALL                             R2 2 1
+       74 GETUPVAL                         R3 3
+       75 GETTABLEKS                       R3 R3 K20 ["Dictionary"]
+       77 GETTABLEKS                       R3 R3 K21 ["join"]
+       79 MOVE                             R4 R1
+       80 MOVE                             R5 R2
+       81 NEWTABLE                         R6 1 0
+       83 GETUPVAL                         R7 4
+       84 GETTABLEKS                       R7 R7 K27 ["Ref"]
+       86 GETTABLEKS                       R8 R0 K23 ["ForwardRef"]
+       88 SETTABLE                         R8 R6 R7
+       89 CALL                             R3 3 1
+       90 MOVE                             R1 R3
+       91 GETTABLEKS                       R3 R0 K25 ["BackgroundColor3"]
+       93 JUMPIFNOT                        R3 ; [+4]
+       94 GETTABLEKS                       R3 R0 K25 ["BackgroundColor3"]
+       96 SETTABLEKS                       R3 R1 K5 ["ImageColor3"]
+       98 GETTABLEKS                       R3 R0 K0 ["BackgroundTransparency"]
+      100 JUMPIFNOT                        R3 ; [+4]
+      101 GETTABLEKS                       R3 R0 K0 ["BackgroundTransparency"]
+      103 SETTABLEKS                       R3 R1 K3 ["ImageTransparency"]
+      105 GETTABLEKS                       R3 R0 K26 ["BorderColor3"]
+      107 JUMPIF                           R3 ; [+3]
+      108 GETUPVAL                         R3 1
+      109 GETTABLEKS                       R3 R3 K28 ["GRAY_3"]
+      111 LOADNIL                          R4
+      112 GETTABLEKS                       R5 R0 K29 ["BorderSizePixel"]
+      114 JUMPIFNOTEQKN                    R5 K4 [0] ; [+3]
+      116 LOADN                            R4 1
+      117 JUMP                             ; [+1]
+      118 LOADN                            R4 0
+      119 GETUPVAL                         R5 4
+      120 GETTABLEKS                       R5 R5 K30 ["createElement"]
+      122 GETUPVAL                         R6 5
+      123 MOVE                             R7 R1
+      124 DUPTABLE                         R8 K32 [{"Border"}]
+      125 GETUPVAL                         R9 4
+      126 GETTABLEKS                       R9 R9 K30 ["createElement"]
+      128 LOADK                            R10 K33 ["ImageLabel"]
+      129 DUPTABLE                         R11 K34 [{["Size"], [2] = 1, ["Image"], ["ImageColor3"], ["ImageTransparency"], ["ScaleType"], ["SliceCenter"]}]
+      130 GETIMPORT                        R12 K19 [UDim2.new]
+      132 LOADN                            R13 1
+      133 LOADN                            R14 0
+      134 LOADN                            R15 1
+      135 LOADN                            R16 0
+      136 CALL                             R12 4 1
+      137 SETTABLEKS                       R12 R11 K9 ["Size"]
+      139 GETUPVAL                         R12 0
+      140 GETTABLEKS                       R12 R12 K35 ["ROUNDED_BORDER_IMAGE"]
+      142 SETTABLEKS                       R12 R11 K2 ["Image"]
+      144 SETTABLEKS                       R3 R11 K5 ["ImageColor3"]
+      146 SETTABLEKS                       R4 R11 K3 ["ImageTransparency"]
+      148 GETIMPORT                        R12 K15 [Enum.ScaleType.Slice]
+      150 SETTABLEKS                       R12 R11 K6 ["ScaleType"]
+      152 GETUPVAL                         R12 2
+      153 GETTABLEKS                       R12 R12 K16 ["ROUNDED_FRAME_SLICE"]
+      155 SETTABLEKS                       R12 R11 K7 ["SliceCenter"]
+      157 GETUPVAL                         R13 4
+      158 GETTABLEKS                       R13 R13 K24 ["Children"]
+      160 GETTABLE                         R12 R0 R13
+      161 CALL                             R9 3 1
+      162 SETTABLEKS                       R9 R8 K31 ["Border"]
+      164 CALL                             R5 3 -1
+      165 RETURN                           R5 -1
 
 PROTO_1:
         0 JUMPIFNOT                        R0 ; [+2]

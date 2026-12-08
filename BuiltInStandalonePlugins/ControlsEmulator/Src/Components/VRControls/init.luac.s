@@ -528,429 +528,431 @@ PROTO_17:
       269 NAMECALL                         R45 R1 K46 ["getText"]
       271 CALL                             R45 3 1
       272 SETTABLEKS                       R45 R44 K47 ["Text"]
-      274 GETIMPORT                        R45 K54 [UDim2.fromOffset]
-      276 LOADN                            R46 20
+      274 GETIMPORT                        R45 K54 [UDim2.new]
+      276 LOADN                            R46 0
       277 LOADN                            R47 20
-      278 CALL                             R45 2 1
-      279 SETTABLEKS                       R45 R44 K55 ["Size"]
-      281 GETUPVAL                         R45 6
-      282 NAMECALL                         R45 R45 K28 ["getNextOrder"]
-      284 CALL                             R45 1 1
-      285 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
-      287 GETUPVAL                         R45 1
-      288 GETTABLEKS                       R45 R45 K56 ["Event"]
-      290 GETTABLEKS                       R45 R45 K57 ["MouseEnter"]
-      292 NEWCLOSURE                       R46 P7
-      293 CAPTURE                          VAL R15
-      294 SETTABLE                         R46 R44 R45
-      295 GETUPVAL                         R45 1
-      296 GETTABLEKS                       R45 R45 K56 ["Event"]
-      298 GETTABLEKS                       R45 R45 K58 ["MouseLeave"]
-      300 NEWCLOSURE                       R46 P8
-      301 CAPTURE                          VAL R15
-      302 SETTABLE                         R46 R44 R45
-      303 GETUPVAL                         R45 1
-      304 GETTABLEKS                       R45 R45 K56 ["Event"]
-      306 GETTABLEKS                       R45 R45 K59 ["MouseButton1Click"]
-      308 NEWCLOSURE                       R46 P9
-      309 CAPTURE                          VAL R9
-      310 CAPTURE                          VAL R8
-      311 SETTABLE                         R46 R44 R45
-      312 CALL                             R42 2 1
-      313 SETTABLEKS                       R42 R41 K41 ["TooltipButton"]
-      315 CALL                             R38 3 1
-      316 SETTABLEKS                       R38 R37 K36 ["LabelAndTooltipFrame"]
-      318 GETUPVAL                         R38 1
-      319 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      321 LOADK                            R39 K21 ["Frame"]
-      322 DUPTABLE                         R40 K34 [{"LayoutOrder"}]
-      323 GETUPVAL                         R41 6
-      324 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      326 CALL                             R41 1 1
-      327 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      329 DUPTABLE                         R41 K62 [{"CheckboxFrame", "ResetPositionsFrame"}]
-      330 GETUPVAL                         R42 1
-      331 GETTABLEKS                       R42 R42 K20 ["createElement"]
-      333 LOADK                            R43 K21 ["Frame"]
-      334 DUPTABLE                         R44 K34 [{"LayoutOrder"}]
-      335 GETUPVAL                         R45 6
-      336 NAMECALL                         R45 R45 K28 ["getNextOrder"]
-      338 CALL                             R45 1 1
-      339 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
-      341 DUPTABLE                         R45 K66 [{"HeadsetBox", "LeftHandBox", "RightHandBox"}]
-      342 GETUPVAL                         R46 1
-      343 GETTABLEKS                       R46 R46 K20 ["createElement"]
-      345 GETUPVAL                         R47 7
-      346 DUPTABLE                         R48 K72 [{["Checked"], ["Key"], ["OnClick"], ["Text"], ["Disabled"] = False, ["LayoutOrder"]}]
-      347 SETTABLEKS                       R18 R48 K67 ["Checked"]
-      349 GETIMPORT                        R49 K13 [Enum.UserCFrame.Head]
-      351 GETTABLEKS                       R49 R49 K73 ["Name"]
-      353 SETTABLEKS                       R49 R48 K68 ["Key"]
-      355 NEWCLOSURE                       R49 P10
-      356 CAPTURE                          VAL R18
-      357 CAPTURE                          VAL R19
-      358 CAPTURE                          VAL R20
-      359 CAPTURE                          VAL R22
-      360 CAPTURE                          VAL R3
-      361 SETTABLEKS                       R49 R48 K69 ["OnClick"]
-      363 LOADK                            R51 K44 ["VRControls"]
-      364 LOADK                            R52 K74 ["HeadsetLabel"]
-      365 NAMECALL                         R49 R1 K46 ["getText"]
-      367 CALL                             R49 3 1
-      368 SETTABLEKS                       R49 R48 K47 ["Text"]
-      370 GETUPVAL                         R49 6
-      371 NAMECALL                         R49 R49 K28 ["getNextOrder"]
-      373 CALL                             R49 1 1
-      374 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
-      376 CALL                             R46 2 1
-      377 SETTABLEKS                       R46 R45 K63 ["HeadsetBox"]
-      379 GETUPVAL                         R46 1
-      380 GETTABLEKS                       R46 R46 K20 ["createElement"]
-      382 GETUPVAL                         R47 7
-      383 DUPTABLE                         R48 K75 [{"Checked", "Key", "OnClick", "Text", "Disabled", "LayoutOrder"}]
-      384 SETTABLEKS                       R20 R48 K67 ["Checked"]
-      386 GETIMPORT                        R49 K15 [Enum.UserCFrame.LeftHand]
-      388 GETTABLEKS                       R49 R49 K73 ["Name"]
-      390 SETTABLEKS                       R49 R48 K68 ["Key"]
-      392 NEWCLOSURE                       R49 P11
-      393 CAPTURE                          VAL R20
-      394 CAPTURE                          VAL R21
-      395 CAPTURE                          VAL R18
-      396 CAPTURE                          VAL R22
-      397 CAPTURE                          VAL R3
-      398 SETTABLEKS                       R49 R48 K69 ["OnClick"]
-      400 LOADK                            R51 K44 ["VRControls"]
-      401 LOADK                            R52 K76 ["LeftControllerLabel"]
-      402 NAMECALL                         R49 R1 K46 ["getText"]
-      404 CALL                             R49 3 1
-      405 SETTABLEKS                       R49 R48 K47 ["Text"]
-      407 NOT                              R49 R17
-      408 SETTABLEKS                       R49 R48 K70 ["Disabled"]
-      410 GETUPVAL                         R49 6
-      411 NAMECALL                         R49 R49 K28 ["getNextOrder"]
-      413 CALL                             R49 1 1
-      414 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
-      416 CALL                             R46 2 1
-      417 SETTABLEKS                       R46 R45 K64 ["LeftHandBox"]
-      419 GETUPVAL                         R46 1
-      420 GETTABLEKS                       R46 R46 K20 ["createElement"]
-      422 GETUPVAL                         R47 7
-      423 DUPTABLE                         R48 K75 [{"Checked", "Key", "OnClick", "Text", "Disabled", "LayoutOrder"}]
-      424 SETTABLEKS                       R22 R48 K67 ["Checked"]
-      426 GETIMPORT                        R49 K17 [Enum.UserCFrame.RightHand]
-      428 GETTABLEKS                       R49 R49 K73 ["Name"]
-      430 SETTABLEKS                       R49 R48 K68 ["Key"]
-      432 NEWCLOSURE                       R49 P12
-      433 CAPTURE                          VAL R22
-      434 CAPTURE                          VAL R23
-      435 CAPTURE                          VAL R18
-      436 CAPTURE                          VAL R20
-      437 CAPTURE                          VAL R3
-      438 SETTABLEKS                       R49 R48 K69 ["OnClick"]
-      440 LOADK                            R51 K44 ["VRControls"]
-      441 LOADK                            R52 K77 ["RightControllerLabel"]
-      442 NAMECALL                         R49 R1 K46 ["getText"]
-      444 CALL                             R49 3 1
-      445 SETTABLEKS                       R49 R48 K47 ["Text"]
-      447 NOT                              R49 R17
-      448 SETTABLEKS                       R49 R48 K70 ["Disabled"]
-      450 GETUPVAL                         R49 6
-      451 NAMECALL                         R49 R49 K28 ["getNextOrder"]
-      453 CALL                             R49 1 1
-      454 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
-      456 CALL                             R46 2 1
-      457 SETTABLEKS                       R46 R45 K65 ["RightHandBox"]
-      459 CALL                             R42 3 1
-      460 SETTABLEKS                       R42 R41 K60 ["CheckboxFrame"]
-      462 GETTABLEKS                       R42 R0 K78 ["inPlayClient"]
-      464 JUMPIFNOT                        R42 ; [+68]
-      465 GETUPVAL                         R42 1
-      466 GETTABLEKS                       R42 R42 K20 ["createElement"]
-      468 LOADK                            R43 K21 ["Frame"]
-      469 DUPTABLE                         R44 K34 [{"LayoutOrder"}]
-      470 GETUPVAL                         R45 6
-      471 NAMECALL                         R45 R45 K28 ["getNextOrder"]
-      473 CALL                             R45 1 1
-      474 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
-      476 DUPTABLE                         R45 K80 [{"ResetPositionsButton"}]
-      477 GETUPVAL                         R46 1
-      478 GETTABLEKS                       R46 R46 K20 ["createElement"]
-      480 LOADK                            R47 K81 ["ImageButton"]
-      481 NEWTABLE                         R48 8 0
-      483 GETUPVAL                         R49 1
-      484 GETTABLEKS                       R49 R49 K22 ["Tag"]
-      486 LOADK                            R50 K82 ["data-testid=ResetPositionsButton"]
-      487 SETTABLE                         R50 R48 R49
-      488 GETUPVAL                         R49 1
-      489 GETTABLEKS                       R49 R49 K56 ["Event"]
-      491 GETTABLEKS                       R49 R49 K57 ["MouseEnter"]
-      493 SETTABLE                         R12 R48 R49
-      494 GETUPVAL                         R49 1
-      495 GETTABLEKS                       R49 R49 K56 ["Event"]
-      497 GETTABLEKS                       R49 R49 K58 ["MouseLeave"]
-      499 SETTABLE                         R13 R48 R49
-      500 GETUPVAL                         R49 1
-      501 GETTABLEKS                       R49 R49 K56 ["Event"]
-      503 GETTABLEKS                       R49 R49 K59 ["MouseButton1Click"]
-      505 DUPCLOSURE                       R50 K83 [PROTO_15]
-      506 CAPTURE                          UPVAL U8
-      507 SETTABLE                         R50 R48 R49
-      508 GETUPVAL                         R49 6
-      509 NAMECALL                         R49 R49 K28 ["getNextOrder"]
-      511 CALL                             R49 1 1
-      512 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
-      514 DUPTABLE                         R49 K85 [{"ResetIconImage"}]
-      515 GETUPVAL                         R50 1
-      516 GETTABLEKS                       R50 R50 K20 ["createElement"]
-      518 LOADK                            R51 K86 ["ImageLabel"]
-      519 DUPTABLE                         R52 K34 [{"LayoutOrder"}]
-      520 GETUPVAL                         R53 6
-      521 NAMECALL                         R53 R53 K28 ["getNextOrder"]
-      523 CALL                             R53 1 1
-      524 SETTABLEKS                       R53 R52 K24 ["LayoutOrder"]
-      526 CALL                             R50 2 1
-      527 SETTABLEKS                       R50 R49 K84 ["ResetIconImage"]
-      529 CALL                             R46 3 1
-      530 SETTABLEKS                       R46 R45 K79 ["ResetPositionsButton"]
-      532 CALL                             R42 3 1
-      533 SETTABLEKS                       R42 R41 K61 ["ResetPositionsFrame"]
-      535 CALL                             R38 3 1
-      536 SETTABLEKS                       R38 R37 K37 ["ContainerFrame"]
-      538 GETUPVAL                         R38 1
-      539 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      541 LOADK                            R39 K21 ["Frame"]
-      542 NEWTABLE                         R40 2 0
-      544 GETUPVAL                         R41 1
-      545 GETTABLEKS                       R41 R41 K22 ["Tag"]
-      547 LOADK                            R42 K87 ["data-testid=TranslationSlider"]
-      548 SETTABLE                         R42 R40 R41
-      549 GETUPVAL                         R41 6
-      550 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      552 CALL                             R41 1 1
-      553 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      555 DUPTABLE                         R41 K90 [{"SliderLabel", "TranslationSlider"}]
-      556 GETUPVAL                         R42 1
-      557 GETTABLEKS                       R42 R42 K20 ["createElement"]
-      559 LOADK                            R43 K43 ["TextLabel"]
-      560 NEWTABLE                         R44 4 0
-      562 GETUPVAL                         R45 1
-      563 GETTABLEKS                       R45 R45 K22 ["Tag"]
-      565 LOADK                            R46 K27 ["CX-Invisible"]
-      566 SETTABLE                         R46 R44 R45
-      567 LOADK                            R47 K44 ["VRControls"]
-      568 LOADK                            R48 K91 ["TranslationSensitivityLabel"]
-      569 NAMECALL                         R45 R1 K46 ["getText"]
-      571 CALL                             R45 3 1
-      572 SETTABLEKS                       R45 R44 K47 ["Text"]
-      574 GETUPVAL                         R45 6
-      575 NAMECALL                         R45 R45 K28 ["getNextOrder"]
-      577 CALL                             R45 1 1
-      578 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
-      580 CALL                             R42 2 1
-      581 SETTABLEKS                       R42 R41 K88 ["SliderLabel"]
-      583 GETUPVAL                         R42 1
-      584 GETTABLEKS                       R42 R42 K20 ["createElement"]
-      586 GETUPVAL                         R43 9
-      587 DUPTABLE                         R44 K104 [{["LayoutOrder"], ["AnchorPoint"], ["Disabled"] = False, ["Value"], ["Min"] = 1, ["Max"] = 10, ["OnValueChanged"], ["SnapIncrement"] = 1, ["VerticalDragTolerance"] = 0, ["ShowInput"] = True}]
-      588 GETUPVAL                         R45 6
-      589 NAMECALL                         R45 R45 K28 ["getNextOrder"]
-      591 CALL                             R45 1 1
-      592 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
-      594 GETIMPORT                        R45 K107 [Vector2.new]
-      596 LOADN                            R46 0
-      597 LOADN                            R47 0
-      598 CALL                             R45 2 1
-      599 SETTABLEKS                       R45 R44 K92 ["AnchorPoint"]
-      601 SETTABLEKS                       R6 R44 K93 ["Value"]
-      603 NEWCLOSURE                       R45 P14
-      604 CAPTURE                          VAL R7
-      605 CAPTURE                          VAL R5
-      606 SETTABLEKS                       R45 R44 K98 ["OnValueChanged"]
-      608 CALL                             R42 2 1
-      609 SETTABLEKS                       R42 R41 K89 ["TranslationSlider"]
-      611 CALL                             R38 3 1
-      612 SETTABLEKS                       R38 R37 K38 ["SliderFrame"]
-      614 CALL                             R34 3 1
-      615 SETTABLEKS                       R34 R33 K30 ["Controls"]
-      617 GETTABLEKS                       R34 R0 K78 ["inPlayClient"]
-      619 JUMPIFNOT                        R34 ; [+27]
-      620 MOVE                             R34 R10
-      621 JUMPIFNOT                        R34 ; [+25]
-      622 GETUPVAL                         R34 1
-      623 GETTABLEKS                       R34 R34 K20 ["createElement"]
-      625 LOADK                            R35 K43 ["TextLabel"]
-      626 NEWTABLE                         R36 4 0
-      628 GETUPVAL                         R37 1
-      629 GETTABLEKS                       R37 R37 K22 ["Tag"]
-      631 LOADK                            R38 K108 ["ResetPositionsTooltip data-testid=ResetPositionsTooltip"]
-      632 SETTABLE                         R38 R36 R37
-      633 LOADK                            R39 K44 ["VRControls"]
-      634 LOADK                            R40 K109 ["ResetAllLabel"]
-      635 NAMECALL                         R37 R1 K46 ["getText"]
-      637 CALL                             R37 3 1
-      638 SETTABLEKS                       R37 R36 K47 ["Text"]
-      640 GETUPVAL                         R37 6
-      641 NAMECALL                         R37 R37 K28 ["getNextOrder"]
-      643 CALL                             R37 1 1
-      644 SETTABLEKS                       R37 R36 K24 ["LayoutOrder"]
-      646 CALL                             R34 2 1
-      647 SETTABLEKS                       R34 R33 K31 ["ResetPositionsTooltip"]
-      649 MOVE                             R34 R8
-      650 JUMPIFNOT                        R34 ; [+208]
-      651 GETUPVAL                         R34 1
-      652 GETTABLEKS                       R34 R34 K20 ["createElement"]
-      654 LOADK                            R35 K21 ["Frame"]
-      655 NEWTABLE                         R36 1 0
-      657 GETUPVAL                         R37 1
-      658 GETTABLEKS                       R37 R37 K22 ["Tag"]
-      660 LOADK                            R38 K110 ["data-testid=Tooltip"]
-      661 SETTABLE                         R38 R36 R37
-      662 DUPTABLE                         R37 K118 [{"MoveMapping", "FlyMapping", "RotateMapping", "TiltMapping", "ToggleCursorLock", "SwitchControllers", "MouseMapping1"}]
-      663 GETUPVAL                         R38 1
-      664 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      666 GETUPVAL                         R39 10
-      667 DUPTABLE                         R40 K121 [{"leftText", "rightText", "LayoutOrder"}]
-      668 LOADK                            R43 K44 ["VRControls"]
-      669 LOADK                            R44 K122 ["MoveHelpLabel"]
-      670 NAMECALL                         R41 R1 K46 ["getText"]
-      672 CALL                             R41 3 1
-      673 SETTABLEKS                       R41 R40 K119 ["leftText"]
-      675 LOADK                            R43 K44 ["VRControls"]
-      676 LOADK                            R44 K123 ["ShiftWASDLabel"]
-      677 NAMECALL                         R41 R1 K46 ["getText"]
-      679 CALL                             R41 3 1
-      680 SETTABLEKS                       R41 R40 K120 ["rightText"]
-      682 GETUPVAL                         R41 6
-      683 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      685 CALL                             R41 1 1
-      686 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      688 CALL                             R38 2 1
-      689 SETTABLEKS                       R38 R37 K111 ["MoveMapping"]
-      691 GETUPVAL                         R38 1
-      692 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      694 GETUPVAL                         R39 10
-      695 DUPTABLE                         R40 K121 [{"leftText", "rightText", "LayoutOrder"}]
-      696 LOADK                            R43 K44 ["VRControls"]
-      697 LOADK                            R44 K124 ["FlyUpDownHelpLabel"]
-      698 NAMECALL                         R41 R1 K46 ["getText"]
-      700 CALL                             R41 3 1
-      701 SETTABLEKS                       R41 R40 K119 ["leftText"]
-      703 LOADK                            R43 K44 ["VRControls"]
-      704 LOADK                            R44 K125 ["ShiftEQLabel"]
-      705 NAMECALL                         R41 R1 K46 ["getText"]
-      707 CALL                             R41 3 1
-      708 SETTABLEKS                       R41 R40 K120 ["rightText"]
-      710 GETUPVAL                         R41 6
-      711 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      713 CALL                             R41 1 1
-      714 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      716 CALL                             R38 2 1
-      717 SETTABLEKS                       R38 R37 K112 ["FlyMapping"]
-      719 GETUPVAL                         R38 1
-      720 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      722 GETUPVAL                         R39 10
-      723 DUPTABLE                         R40 K121 [{"leftText", "rightText", "LayoutOrder"}]
-      724 LOADK                            R43 K44 ["VRControls"]
-      725 LOADK                            R44 K126 ["RotateHelpLabel"]
-      726 NAMECALL                         R41 R1 K46 ["getText"]
-      728 CALL                             R41 3 1
-      729 SETTABLEKS                       R41 R40 K119 ["leftText"]
-      731 LOADK                            R43 K44 ["VRControls"]
-      732 LOADK                            R44 K127 ["MouseMoveHelpLabel"]
-      733 NAMECALL                         R41 R1 K46 ["getText"]
-      735 CALL                             R41 3 1
-      736 SETTABLEKS                       R41 R40 K120 ["rightText"]
-      738 GETUPVAL                         R41 6
-      739 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      741 CALL                             R41 1 1
-      742 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      744 CALL                             R38 2 1
-      745 SETTABLEKS                       R38 R37 K113 ["RotateMapping"]
-      747 GETUPVAL                         R38 1
-      748 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      750 GETUPVAL                         R39 10
-      751 DUPTABLE                         R40 K121 [{"leftText", "rightText", "LayoutOrder"}]
-      752 LOADK                            R43 K44 ["VRControls"]
-      753 LOADK                            R44 K128 ["TiltHelpLabel"]
-      754 NAMECALL                         R41 R1 K46 ["getText"]
-      756 CALL                             R41 3 1
-      757 SETTABLEKS                       R41 R40 K119 ["leftText"]
-      759 LOADK                            R43 K44 ["VRControls"]
-      760 LOADK                            R44 K129 ["RightClickAndMouseMoveHelpLabel"]
-      761 NAMECALL                         R41 R1 K46 ["getText"]
-      763 CALL                             R41 3 1
-      764 SETTABLEKS                       R41 R40 K120 ["rightText"]
-      766 GETUPVAL                         R41 6
-      767 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      769 CALL                             R41 1 1
-      770 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      772 CALL                             R38 2 1
-      773 SETTABLEKS                       R38 R37 K114 ["TiltMapping"]
-      775 GETUPVAL                         R38 1
-      776 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      778 GETUPVAL                         R39 10
-      779 DUPTABLE                         R40 K121 [{"leftText", "rightText", "LayoutOrder"}]
-      780 LOADK                            R43 K44 ["VRControls"]
-      781 LOADK                            R44 K130 ["ToggleCursorLockLabel"]
-      782 NAMECALL                         R41 R1 K46 ["getText"]
-      784 CALL                             R41 3 1
-      785 SETTABLEKS                       R41 R40 K119 ["leftText"]
-      787 LOADK                            R43 K44 ["VRControls"]
-      788 LOADK                            R44 K131 ["ToggleCursorShortcutLabel"]
-      789 NAMECALL                         R41 R1 K46 ["getText"]
-      791 CALL                             R41 3 1
-      792 SETTABLEKS                       R41 R40 K120 ["rightText"]
-      794 GETUPVAL                         R41 6
-      795 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      797 CALL                             R41 1 1
-      798 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      800 CALL                             R38 2 1
-      801 SETTABLEKS                       R38 R37 K115 ["ToggleCursorLock"]
-      803 GETUPVAL                         R38 1
-      804 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      806 GETUPVAL                         R39 10
-      807 DUPTABLE                         R40 K121 [{"leftText", "rightText", "LayoutOrder"}]
-      808 LOADK                            R43 K44 ["VRControls"]
-      809 LOADK                            R44 K132 ["SwitchControllersLabel"]
-      810 NAMECALL                         R41 R1 K46 ["getText"]
-      812 CALL                             R41 3 1
-      813 SETTABLEKS                       R41 R40 K119 ["leftText"]
-      815 LOADK                            R43 K44 ["VRControls"]
-      816 LOADK                            R44 K133 ["ShiftLeftRightLabel"]
-      817 NAMECALL                         R41 R1 K46 ["getText"]
-      819 CALL                             R41 3 1
-      820 SETTABLEKS                       R41 R40 K120 ["rightText"]
-      822 GETUPVAL                         R41 6
-      823 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      825 CALL                             R41 1 1
-      826 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      828 CALL                             R38 2 1
-      829 SETTABLEKS                       R38 R37 K116 ["SwitchControllers"]
-      831 GETUPVAL                         R38 1
-      832 GETTABLEKS                       R38 R38 K20 ["createElement"]
-      834 LOADK                            R39 K43 ["TextLabel"]
-      835 NEWTABLE                         R40 4 0
-      837 GETUPVAL                         R41 1
-      838 GETTABLEKS                       R41 R41 K22 ["Tag"]
-      840 LOADK                            R42 K27 ["CX-Invisible"]
-      841 SETTABLE                         R42 R40 R41
-      842 LOADK                            R43 K44 ["VRControls"]
-      843 LOADK                            R44 K134 ["MouseInteractionHelpLabel1"]
-      844 NAMECALL                         R41 R1 K46 ["getText"]
-      846 CALL                             R41 3 1
-      847 SETTABLEKS                       R41 R40 K47 ["Text"]
-      849 GETUPVAL                         R41 6
-      850 NAMECALL                         R41 R41 K28 ["getNextOrder"]
-      852 CALL                             R41 1 1
-      853 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
-      855 CALL                             R38 2 1
-      856 SETTABLEKS                       R38 R37 K117 ["MouseMapping1"]
-      858 CALL                             R34 3 1
-      859 SETTABLEKS                       R34 R33 K32 ["Tooltip"]
-      861 CALL                             R30 3 1
-      862 SETTABLEKS                       R30 R29 K25 ["InnerContainer"]
-      864 CALL                             R26 3 -1
-      865 RETURN                           R26 -1
+      278 LOADN                            R48 0
+      279 LOADN                            R49 20
+      280 CALL                             R45 4 1
+      281 SETTABLEKS                       R45 R44 K55 ["Size"]
+      283 GETUPVAL                         R45 6
+      284 NAMECALL                         R45 R45 K28 ["getNextOrder"]
+      286 CALL                             R45 1 1
+      287 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
+      289 GETUPVAL                         R45 1
+      290 GETTABLEKS                       R45 R45 K56 ["Event"]
+      292 GETTABLEKS                       R45 R45 K57 ["MouseEnter"]
+      294 NEWCLOSURE                       R46 P7
+      295 CAPTURE                          VAL R15
+      296 SETTABLE                         R46 R44 R45
+      297 GETUPVAL                         R45 1
+      298 GETTABLEKS                       R45 R45 K56 ["Event"]
+      300 GETTABLEKS                       R45 R45 K58 ["MouseLeave"]
+      302 NEWCLOSURE                       R46 P8
+      303 CAPTURE                          VAL R15
+      304 SETTABLE                         R46 R44 R45
+      305 GETUPVAL                         R45 1
+      306 GETTABLEKS                       R45 R45 K56 ["Event"]
+      308 GETTABLEKS                       R45 R45 K59 ["MouseButton1Click"]
+      310 NEWCLOSURE                       R46 P9
+      311 CAPTURE                          VAL R9
+      312 CAPTURE                          VAL R8
+      313 SETTABLE                         R46 R44 R45
+      314 CALL                             R42 2 1
+      315 SETTABLEKS                       R42 R41 K41 ["TooltipButton"]
+      317 CALL                             R38 3 1
+      318 SETTABLEKS                       R38 R37 K36 ["LabelAndTooltipFrame"]
+      320 GETUPVAL                         R38 1
+      321 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      323 LOADK                            R39 K21 ["Frame"]
+      324 DUPTABLE                         R40 K34 [{"LayoutOrder"}]
+      325 GETUPVAL                         R41 6
+      326 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      328 CALL                             R41 1 1
+      329 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      331 DUPTABLE                         R41 K62 [{"CheckboxFrame", "ResetPositionsFrame"}]
+      332 GETUPVAL                         R42 1
+      333 GETTABLEKS                       R42 R42 K20 ["createElement"]
+      335 LOADK                            R43 K21 ["Frame"]
+      336 DUPTABLE                         R44 K34 [{"LayoutOrder"}]
+      337 GETUPVAL                         R45 6
+      338 NAMECALL                         R45 R45 K28 ["getNextOrder"]
+      340 CALL                             R45 1 1
+      341 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
+      343 DUPTABLE                         R45 K66 [{"HeadsetBox", "LeftHandBox", "RightHandBox"}]
+      344 GETUPVAL                         R46 1
+      345 GETTABLEKS                       R46 R46 K20 ["createElement"]
+      347 GETUPVAL                         R47 7
+      348 DUPTABLE                         R48 K72 [{["Checked"], ["Key"], ["OnClick"], ["Text"], ["Disabled"] = False, ["LayoutOrder"]}]
+      349 SETTABLEKS                       R18 R48 K67 ["Checked"]
+      351 GETIMPORT                        R49 K13 [Enum.UserCFrame.Head]
+      353 GETTABLEKS                       R49 R49 K73 ["Name"]
+      355 SETTABLEKS                       R49 R48 K68 ["Key"]
+      357 NEWCLOSURE                       R49 P10
+      358 CAPTURE                          VAL R18
+      359 CAPTURE                          VAL R19
+      360 CAPTURE                          VAL R20
+      361 CAPTURE                          VAL R22
+      362 CAPTURE                          VAL R3
+      363 SETTABLEKS                       R49 R48 K69 ["OnClick"]
+      365 LOADK                            R51 K44 ["VRControls"]
+      366 LOADK                            R52 K74 ["HeadsetLabel"]
+      367 NAMECALL                         R49 R1 K46 ["getText"]
+      369 CALL                             R49 3 1
+      370 SETTABLEKS                       R49 R48 K47 ["Text"]
+      372 GETUPVAL                         R49 6
+      373 NAMECALL                         R49 R49 K28 ["getNextOrder"]
+      375 CALL                             R49 1 1
+      376 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
+      378 CALL                             R46 2 1
+      379 SETTABLEKS                       R46 R45 K63 ["HeadsetBox"]
+      381 GETUPVAL                         R46 1
+      382 GETTABLEKS                       R46 R46 K20 ["createElement"]
+      384 GETUPVAL                         R47 7
+      385 DUPTABLE                         R48 K75 [{"Checked", "Key", "OnClick", "Text", "Disabled", "LayoutOrder"}]
+      386 SETTABLEKS                       R20 R48 K67 ["Checked"]
+      388 GETIMPORT                        R49 K15 [Enum.UserCFrame.LeftHand]
+      390 GETTABLEKS                       R49 R49 K73 ["Name"]
+      392 SETTABLEKS                       R49 R48 K68 ["Key"]
+      394 NEWCLOSURE                       R49 P11
+      395 CAPTURE                          VAL R20
+      396 CAPTURE                          VAL R21
+      397 CAPTURE                          VAL R18
+      398 CAPTURE                          VAL R22
+      399 CAPTURE                          VAL R3
+      400 SETTABLEKS                       R49 R48 K69 ["OnClick"]
+      402 LOADK                            R51 K44 ["VRControls"]
+      403 LOADK                            R52 K76 ["LeftControllerLabel"]
+      404 NAMECALL                         R49 R1 K46 ["getText"]
+      406 CALL                             R49 3 1
+      407 SETTABLEKS                       R49 R48 K47 ["Text"]
+      409 NOT                              R49 R17
+      410 SETTABLEKS                       R49 R48 K70 ["Disabled"]
+      412 GETUPVAL                         R49 6
+      413 NAMECALL                         R49 R49 K28 ["getNextOrder"]
+      415 CALL                             R49 1 1
+      416 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
+      418 CALL                             R46 2 1
+      419 SETTABLEKS                       R46 R45 K64 ["LeftHandBox"]
+      421 GETUPVAL                         R46 1
+      422 GETTABLEKS                       R46 R46 K20 ["createElement"]
+      424 GETUPVAL                         R47 7
+      425 DUPTABLE                         R48 K75 [{"Checked", "Key", "OnClick", "Text", "Disabled", "LayoutOrder"}]
+      426 SETTABLEKS                       R22 R48 K67 ["Checked"]
+      428 GETIMPORT                        R49 K17 [Enum.UserCFrame.RightHand]
+      430 GETTABLEKS                       R49 R49 K73 ["Name"]
+      432 SETTABLEKS                       R49 R48 K68 ["Key"]
+      434 NEWCLOSURE                       R49 P12
+      435 CAPTURE                          VAL R22
+      436 CAPTURE                          VAL R23
+      437 CAPTURE                          VAL R18
+      438 CAPTURE                          VAL R20
+      439 CAPTURE                          VAL R3
+      440 SETTABLEKS                       R49 R48 K69 ["OnClick"]
+      442 LOADK                            R51 K44 ["VRControls"]
+      443 LOADK                            R52 K77 ["RightControllerLabel"]
+      444 NAMECALL                         R49 R1 K46 ["getText"]
+      446 CALL                             R49 3 1
+      447 SETTABLEKS                       R49 R48 K47 ["Text"]
+      449 NOT                              R49 R17
+      450 SETTABLEKS                       R49 R48 K70 ["Disabled"]
+      452 GETUPVAL                         R49 6
+      453 NAMECALL                         R49 R49 K28 ["getNextOrder"]
+      455 CALL                             R49 1 1
+      456 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
+      458 CALL                             R46 2 1
+      459 SETTABLEKS                       R46 R45 K65 ["RightHandBox"]
+      461 CALL                             R42 3 1
+      462 SETTABLEKS                       R42 R41 K60 ["CheckboxFrame"]
+      464 GETTABLEKS                       R42 R0 K78 ["inPlayClient"]
+      466 JUMPIFNOT                        R42 ; [+68]
+      467 GETUPVAL                         R42 1
+      468 GETTABLEKS                       R42 R42 K20 ["createElement"]
+      470 LOADK                            R43 K21 ["Frame"]
+      471 DUPTABLE                         R44 K34 [{"LayoutOrder"}]
+      472 GETUPVAL                         R45 6
+      473 NAMECALL                         R45 R45 K28 ["getNextOrder"]
+      475 CALL                             R45 1 1
+      476 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
+      478 DUPTABLE                         R45 K80 [{"ResetPositionsButton"}]
+      479 GETUPVAL                         R46 1
+      480 GETTABLEKS                       R46 R46 K20 ["createElement"]
+      482 LOADK                            R47 K81 ["ImageButton"]
+      483 NEWTABLE                         R48 8 0
+      485 GETUPVAL                         R49 1
+      486 GETTABLEKS                       R49 R49 K22 ["Tag"]
+      488 LOADK                            R50 K82 ["data-testid=ResetPositionsButton"]
+      489 SETTABLE                         R50 R48 R49
+      490 GETUPVAL                         R49 1
+      491 GETTABLEKS                       R49 R49 K56 ["Event"]
+      493 GETTABLEKS                       R49 R49 K57 ["MouseEnter"]
+      495 SETTABLE                         R12 R48 R49
+      496 GETUPVAL                         R49 1
+      497 GETTABLEKS                       R49 R49 K56 ["Event"]
+      499 GETTABLEKS                       R49 R49 K58 ["MouseLeave"]
+      501 SETTABLE                         R13 R48 R49
+      502 GETUPVAL                         R49 1
+      503 GETTABLEKS                       R49 R49 K56 ["Event"]
+      505 GETTABLEKS                       R49 R49 K59 ["MouseButton1Click"]
+      507 DUPCLOSURE                       R50 K83 [PROTO_15]
+      508 CAPTURE                          UPVAL U8
+      509 SETTABLE                         R50 R48 R49
+      510 GETUPVAL                         R49 6
+      511 NAMECALL                         R49 R49 K28 ["getNextOrder"]
+      513 CALL                             R49 1 1
+      514 SETTABLEKS                       R49 R48 K24 ["LayoutOrder"]
+      516 DUPTABLE                         R49 K85 [{"ResetIconImage"}]
+      517 GETUPVAL                         R50 1
+      518 GETTABLEKS                       R50 R50 K20 ["createElement"]
+      520 LOADK                            R51 K86 ["ImageLabel"]
+      521 DUPTABLE                         R52 K34 [{"LayoutOrder"}]
+      522 GETUPVAL                         R53 6
+      523 NAMECALL                         R53 R53 K28 ["getNextOrder"]
+      525 CALL                             R53 1 1
+      526 SETTABLEKS                       R53 R52 K24 ["LayoutOrder"]
+      528 CALL                             R50 2 1
+      529 SETTABLEKS                       R50 R49 K84 ["ResetIconImage"]
+      531 CALL                             R46 3 1
+      532 SETTABLEKS                       R46 R45 K79 ["ResetPositionsButton"]
+      534 CALL                             R42 3 1
+      535 SETTABLEKS                       R42 R41 K61 ["ResetPositionsFrame"]
+      537 CALL                             R38 3 1
+      538 SETTABLEKS                       R38 R37 K37 ["ContainerFrame"]
+      540 GETUPVAL                         R38 1
+      541 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      543 LOADK                            R39 K21 ["Frame"]
+      544 NEWTABLE                         R40 2 0
+      546 GETUPVAL                         R41 1
+      547 GETTABLEKS                       R41 R41 K22 ["Tag"]
+      549 LOADK                            R42 K87 ["data-testid=TranslationSlider"]
+      550 SETTABLE                         R42 R40 R41
+      551 GETUPVAL                         R41 6
+      552 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      554 CALL                             R41 1 1
+      555 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      557 DUPTABLE                         R41 K90 [{"SliderLabel", "TranslationSlider"}]
+      558 GETUPVAL                         R42 1
+      559 GETTABLEKS                       R42 R42 K20 ["createElement"]
+      561 LOADK                            R43 K43 ["TextLabel"]
+      562 NEWTABLE                         R44 4 0
+      564 GETUPVAL                         R45 1
+      565 GETTABLEKS                       R45 R45 K22 ["Tag"]
+      567 LOADK                            R46 K27 ["CX-Invisible"]
+      568 SETTABLE                         R46 R44 R45
+      569 LOADK                            R47 K44 ["VRControls"]
+      570 LOADK                            R48 K91 ["TranslationSensitivityLabel"]
+      571 NAMECALL                         R45 R1 K46 ["getText"]
+      573 CALL                             R45 3 1
+      574 SETTABLEKS                       R45 R44 K47 ["Text"]
+      576 GETUPVAL                         R45 6
+      577 NAMECALL                         R45 R45 K28 ["getNextOrder"]
+      579 CALL                             R45 1 1
+      580 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
+      582 CALL                             R42 2 1
+      583 SETTABLEKS                       R42 R41 K88 ["SliderLabel"]
+      585 GETUPVAL                         R42 1
+      586 GETTABLEKS                       R42 R42 K20 ["createElement"]
+      588 GETUPVAL                         R43 9
+      589 DUPTABLE                         R44 K104 [{["LayoutOrder"], ["AnchorPoint"], ["Disabled"] = False, ["Value"], ["Min"] = 1, ["Max"] = 10, ["OnValueChanged"], ["SnapIncrement"] = 1, ["VerticalDragTolerance"] = 0, ["ShowInput"] = True}]
+      590 GETUPVAL                         R45 6
+      591 NAMECALL                         R45 R45 K28 ["getNextOrder"]
+      593 CALL                             R45 1 1
+      594 SETTABLEKS                       R45 R44 K24 ["LayoutOrder"]
+      596 GETIMPORT                        R45 K106 [Vector2.new]
+      598 LOADN                            R46 0
+      599 LOADN                            R47 0
+      600 CALL                             R45 2 1
+      601 SETTABLEKS                       R45 R44 K92 ["AnchorPoint"]
+      603 SETTABLEKS                       R6 R44 K93 ["Value"]
+      605 NEWCLOSURE                       R45 P14
+      606 CAPTURE                          VAL R7
+      607 CAPTURE                          VAL R5
+      608 SETTABLEKS                       R45 R44 K98 ["OnValueChanged"]
+      610 CALL                             R42 2 1
+      611 SETTABLEKS                       R42 R41 K89 ["TranslationSlider"]
+      613 CALL                             R38 3 1
+      614 SETTABLEKS                       R38 R37 K38 ["SliderFrame"]
+      616 CALL                             R34 3 1
+      617 SETTABLEKS                       R34 R33 K30 ["Controls"]
+      619 GETTABLEKS                       R34 R0 K78 ["inPlayClient"]
+      621 JUMPIFNOT                        R34 ; [+27]
+      622 MOVE                             R34 R10
+      623 JUMPIFNOT                        R34 ; [+25]
+      624 GETUPVAL                         R34 1
+      625 GETTABLEKS                       R34 R34 K20 ["createElement"]
+      627 LOADK                            R35 K43 ["TextLabel"]
+      628 NEWTABLE                         R36 4 0
+      630 GETUPVAL                         R37 1
+      631 GETTABLEKS                       R37 R37 K22 ["Tag"]
+      633 LOADK                            R38 K107 ["ResetPositionsTooltip data-testid=ResetPositionsTooltip"]
+      634 SETTABLE                         R38 R36 R37
+      635 LOADK                            R39 K44 ["VRControls"]
+      636 LOADK                            R40 K108 ["ResetAllLabel"]
+      637 NAMECALL                         R37 R1 K46 ["getText"]
+      639 CALL                             R37 3 1
+      640 SETTABLEKS                       R37 R36 K47 ["Text"]
+      642 GETUPVAL                         R37 6
+      643 NAMECALL                         R37 R37 K28 ["getNextOrder"]
+      645 CALL                             R37 1 1
+      646 SETTABLEKS                       R37 R36 K24 ["LayoutOrder"]
+      648 CALL                             R34 2 1
+      649 SETTABLEKS                       R34 R33 K31 ["ResetPositionsTooltip"]
+      651 MOVE                             R34 R8
+      652 JUMPIFNOT                        R34 ; [+208]
+      653 GETUPVAL                         R34 1
+      654 GETTABLEKS                       R34 R34 K20 ["createElement"]
+      656 LOADK                            R35 K21 ["Frame"]
+      657 NEWTABLE                         R36 1 0
+      659 GETUPVAL                         R37 1
+      660 GETTABLEKS                       R37 R37 K22 ["Tag"]
+      662 LOADK                            R38 K109 ["data-testid=Tooltip"]
+      663 SETTABLE                         R38 R36 R37
+      664 DUPTABLE                         R37 K117 [{"MoveMapping", "FlyMapping", "RotateMapping", "TiltMapping", "ToggleCursorLock", "SwitchControllers", "MouseMapping1"}]
+      665 GETUPVAL                         R38 1
+      666 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      668 GETUPVAL                         R39 10
+      669 DUPTABLE                         R40 K120 [{"leftText", "rightText", "LayoutOrder"}]
+      670 LOADK                            R43 K44 ["VRControls"]
+      671 LOADK                            R44 K121 ["MoveHelpLabel"]
+      672 NAMECALL                         R41 R1 K46 ["getText"]
+      674 CALL                             R41 3 1
+      675 SETTABLEKS                       R41 R40 K118 ["leftText"]
+      677 LOADK                            R43 K44 ["VRControls"]
+      678 LOADK                            R44 K122 ["ShiftWASDLabel"]
+      679 NAMECALL                         R41 R1 K46 ["getText"]
+      681 CALL                             R41 3 1
+      682 SETTABLEKS                       R41 R40 K119 ["rightText"]
+      684 GETUPVAL                         R41 6
+      685 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      687 CALL                             R41 1 1
+      688 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      690 CALL                             R38 2 1
+      691 SETTABLEKS                       R38 R37 K110 ["MoveMapping"]
+      693 GETUPVAL                         R38 1
+      694 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      696 GETUPVAL                         R39 10
+      697 DUPTABLE                         R40 K120 [{"leftText", "rightText", "LayoutOrder"}]
+      698 LOADK                            R43 K44 ["VRControls"]
+      699 LOADK                            R44 K123 ["FlyUpDownHelpLabel"]
+      700 NAMECALL                         R41 R1 K46 ["getText"]
+      702 CALL                             R41 3 1
+      703 SETTABLEKS                       R41 R40 K118 ["leftText"]
+      705 LOADK                            R43 K44 ["VRControls"]
+      706 LOADK                            R44 K124 ["ShiftEQLabel"]
+      707 NAMECALL                         R41 R1 K46 ["getText"]
+      709 CALL                             R41 3 1
+      710 SETTABLEKS                       R41 R40 K119 ["rightText"]
+      712 GETUPVAL                         R41 6
+      713 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      715 CALL                             R41 1 1
+      716 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      718 CALL                             R38 2 1
+      719 SETTABLEKS                       R38 R37 K111 ["FlyMapping"]
+      721 GETUPVAL                         R38 1
+      722 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      724 GETUPVAL                         R39 10
+      725 DUPTABLE                         R40 K120 [{"leftText", "rightText", "LayoutOrder"}]
+      726 LOADK                            R43 K44 ["VRControls"]
+      727 LOADK                            R44 K125 ["RotateHelpLabel"]
+      728 NAMECALL                         R41 R1 K46 ["getText"]
+      730 CALL                             R41 3 1
+      731 SETTABLEKS                       R41 R40 K118 ["leftText"]
+      733 LOADK                            R43 K44 ["VRControls"]
+      734 LOADK                            R44 K126 ["MouseMoveHelpLabel"]
+      735 NAMECALL                         R41 R1 K46 ["getText"]
+      737 CALL                             R41 3 1
+      738 SETTABLEKS                       R41 R40 K119 ["rightText"]
+      740 GETUPVAL                         R41 6
+      741 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      743 CALL                             R41 1 1
+      744 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      746 CALL                             R38 2 1
+      747 SETTABLEKS                       R38 R37 K112 ["RotateMapping"]
+      749 GETUPVAL                         R38 1
+      750 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      752 GETUPVAL                         R39 10
+      753 DUPTABLE                         R40 K120 [{"leftText", "rightText", "LayoutOrder"}]
+      754 LOADK                            R43 K44 ["VRControls"]
+      755 LOADK                            R44 K127 ["TiltHelpLabel"]
+      756 NAMECALL                         R41 R1 K46 ["getText"]
+      758 CALL                             R41 3 1
+      759 SETTABLEKS                       R41 R40 K118 ["leftText"]
+      761 LOADK                            R43 K44 ["VRControls"]
+      762 LOADK                            R44 K128 ["RightClickAndMouseMoveHelpLabel"]
+      763 NAMECALL                         R41 R1 K46 ["getText"]
+      765 CALL                             R41 3 1
+      766 SETTABLEKS                       R41 R40 K119 ["rightText"]
+      768 GETUPVAL                         R41 6
+      769 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      771 CALL                             R41 1 1
+      772 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      774 CALL                             R38 2 1
+      775 SETTABLEKS                       R38 R37 K113 ["TiltMapping"]
+      777 GETUPVAL                         R38 1
+      778 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      780 GETUPVAL                         R39 10
+      781 DUPTABLE                         R40 K120 [{"leftText", "rightText", "LayoutOrder"}]
+      782 LOADK                            R43 K44 ["VRControls"]
+      783 LOADK                            R44 K129 ["ToggleCursorLockLabel"]
+      784 NAMECALL                         R41 R1 K46 ["getText"]
+      786 CALL                             R41 3 1
+      787 SETTABLEKS                       R41 R40 K118 ["leftText"]
+      789 LOADK                            R43 K44 ["VRControls"]
+      790 LOADK                            R44 K130 ["ToggleCursorShortcutLabel"]
+      791 NAMECALL                         R41 R1 K46 ["getText"]
+      793 CALL                             R41 3 1
+      794 SETTABLEKS                       R41 R40 K119 ["rightText"]
+      796 GETUPVAL                         R41 6
+      797 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      799 CALL                             R41 1 1
+      800 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      802 CALL                             R38 2 1
+      803 SETTABLEKS                       R38 R37 K114 ["ToggleCursorLock"]
+      805 GETUPVAL                         R38 1
+      806 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      808 GETUPVAL                         R39 10
+      809 DUPTABLE                         R40 K120 [{"leftText", "rightText", "LayoutOrder"}]
+      810 LOADK                            R43 K44 ["VRControls"]
+      811 LOADK                            R44 K131 ["SwitchControllersLabel"]
+      812 NAMECALL                         R41 R1 K46 ["getText"]
+      814 CALL                             R41 3 1
+      815 SETTABLEKS                       R41 R40 K118 ["leftText"]
+      817 LOADK                            R43 K44 ["VRControls"]
+      818 LOADK                            R44 K132 ["ShiftLeftRightLabel"]
+      819 NAMECALL                         R41 R1 K46 ["getText"]
+      821 CALL                             R41 3 1
+      822 SETTABLEKS                       R41 R40 K119 ["rightText"]
+      824 GETUPVAL                         R41 6
+      825 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      827 CALL                             R41 1 1
+      828 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      830 CALL                             R38 2 1
+      831 SETTABLEKS                       R38 R37 K115 ["SwitchControllers"]
+      833 GETUPVAL                         R38 1
+      834 GETTABLEKS                       R38 R38 K20 ["createElement"]
+      836 LOADK                            R39 K43 ["TextLabel"]
+      837 NEWTABLE                         R40 4 0
+      839 GETUPVAL                         R41 1
+      840 GETTABLEKS                       R41 R41 K22 ["Tag"]
+      842 LOADK                            R42 K27 ["CX-Invisible"]
+      843 SETTABLE                         R42 R40 R41
+      844 LOADK                            R43 K44 ["VRControls"]
+      845 LOADK                            R44 K133 ["MouseInteractionHelpLabel1"]
+      846 NAMECALL                         R41 R1 K46 ["getText"]
+      848 CALL                             R41 3 1
+      849 SETTABLEKS                       R41 R40 K47 ["Text"]
+      851 GETUPVAL                         R41 6
+      852 NAMECALL                         R41 R41 K28 ["getNextOrder"]
+      854 CALL                             R41 1 1
+      855 SETTABLEKS                       R41 R40 K24 ["LayoutOrder"]
+      857 CALL                             R38 2 1
+      858 SETTABLEKS                       R38 R37 K116 ["MouseMapping1"]
+      860 CALL                             R34 3 1
+      861 SETTABLEKS                       R34 R33 K32 ["Tooltip"]
+      863 CALL                             R30 3 1
+      864 SETTABLEKS                       R30 R29 K25 ["InnerContainer"]
+      866 CALL                             R26 3 -1
+      867 RETURN                           R26 -1
 
 MAIN:
         0 PREPVARARGS                      0

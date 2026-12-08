@@ -161,335 +161,341 @@ MAIN:
       220 LOADN                            R20 100
       221 CALL                             R18 2 1
       222 SETTABLEKS                       R18 R17 K112 ["RenameMinContentSize"]
-      224 GETIMPORT                        R18 K54 [UDim2.fromOffset]
-      226 LOADN                            R19 75
-      227 LOADN                            R20 32
-      228 CALL                             R18 2 1
-      229 SETTABLEKS                       R18 R17 K113 ["LabelSize"]
-      231 GETIMPORT                        R18 K54 [UDim2.fromOffset]
-      233 LOADN                            R19 200
-      234 LOADN                            R20 32
-      235 CALL                             R18 2 1
-      236 SETTABLEKS                       R18 R17 K114 ["TextboxSize"]
-      238 SETTABLEKS                       R17 R16 K116 ["PresetNamePrompt"]
-      240 DUPTABLE                         R17 K123 [{"ResetCameraImage", "ShowWorkspaceImage", "ShowRigVisualizationImage", "OptionIconSize", "PreviewButtonBar", "Lighting"}]
-      241 GETTABLEKS                       R18 R4 K117 ["ResetCameraImage"]
-      243 SETTABLEKS                       R18 R17 K117 ["ResetCameraImage"]
-      245 GETTABLEKS                       R18 R4 K118 ["ShowWorkspaceImage"]
-      247 SETTABLEKS                       R18 R17 K118 ["ShowWorkspaceImage"]
-      249 GETTABLEKS                       R18 R4 K119 ["ShowRigVisualizationImage"]
-      251 SETTABLEKS                       R18 R17 K119 ["ShowRigVisualizationImage"]
-      253 GETIMPORT                        R18 K54 [UDim2.fromOffset]
-      255 LOADN                            R19 28
-      256 LOADN                            R20 28
-      257 CALL                             R18 2 1
-      258 SETTABLEKS                       R18 R17 K120 ["OptionIconSize"]
-      260 DUPTABLE                         R18 K126 [{["Size"], ["Position"], ["Spacing"] = 2}]
-      261 GETIMPORT                        R19 K64 [UDim2.new]
-      263 LOADN                            R20 0
-      264 LOADN                            R21 28
-      265 LOADN                            R22 1
-      266 LOADN                            R23 0
-      267 CALL                             R19 4 1
-      268 SETTABLEKS                       R19 R18 K37 ["Size"]
-      270 GETIMPORT                        R19 K64 [UDim2.new]
-      272 LOADN                            R20 1
-      273 LOADN                            R21 -38
-      274 LOADN                            R22 0
-      275 LOADN                            R23 10
-      276 CALL                             R19 4 1
-      277 SETTABLEKS                       R19 R18 K124 ["Position"]
-      279 SETTABLEKS                       R18 R17 K121 ["PreviewButtonBar"]
-      281 DUPTABLE                         R18 K130 [{["Ambient"], ["Color"], ["Direction"] = {0.5, -1, 0.1}}]
-      282 GETIMPORT                        R19 K133 [Color3.fromRGB]
-      284 LOADN                            R20 170
-      285 LOADN                            R21 185
-      286 LOADN                            R22 200
-      287 CALL                             R19 3 1
-      288 SETTABLEKS                       R19 R18 K127 ["Ambient"]
-      290 GETIMPORT                        R19 K133 [Color3.fromRGB]
-      292 LOADN                            R20 242
-      293 LOADN                            R21 236
-      294 LOADN                            R22 227
-      295 CALL                             R19 3 1
-      296 SETTABLEKS                       R19 R18 K44 ["Color"]
-      298 SETTABLEKS                       R18 R17 K122 ["Lighting"]
-      300 SETTABLEKS                       R17 R16 K134 ["PreviewWindow"]
-      302 DUPTABLE                         R17 K135 [{["Padding"], ["Spacing"] = 6}]
-      303 DUPTABLE                         R18 K136 [{["Left"] = 6, ["Top"] = 4, ["Right"] = 6, ["Bottom"] = 3}]
-      304 SETTABLEKS                       R18 R17 K36 ["Padding"]
-      306 SETTABLEKS                       R17 R16 K137 ["TreeViewToolbar"]
-      308 DUPTABLE                         R17 K148 [{["IndicatorOffset"] = 20, ["IndicatorSize"] = 100, ["PreviewRatio"] = 0.5, ["StatusMessagePadding"] = 24, ["ToolbarHeight"] = 30, ["TopBarHeight"] = 40}]
-      309 SETTABLEKS                       R17 R16 K149 ["Sizes"]
-      311 DUPTABLE                         R17 K166 [{["Width"] = 500, ["Height"] = 100, ["ExpandedWidth"] = 500, ["ExpandedHeight"] = 180, ["TextLabelSize"], ["BoldFont"], ["TextSize"] = 24, ["SubtextSize"] = 16, ["TextAlignment"], ["LoadingBarHeight"] = 12, ["LoadingBarContainerSize"], ["SuccessColor"], ["FailureColor"], ["TopPadding"], ["SuccessWidget"], ["FailureWidget"]}]
-      312 GETIMPORT                        R18 K64 [UDim2.new]
-      314 LOADN                            R19 1
-      315 LOADN                            R20 -10
-      316 LOADN                            R21 0
-      317 LOADN                            R22 22
-      318 CALL                             R18 4 1
-      319 SETTABLEKS                       R18 R17 K155 ["TextLabelSize"]
-      321 GETIMPORT                        R18 K71 [Enum.Font.SourceSansBold]
-      323 SETTABLEKS                       R18 R17 K156 ["BoldFont"]
-      325 GETIMPORT                        R18 K168 [Enum.TextXAlignment.Center]
-      327 SETTABLEKS                       R18 R17 K157 ["TextAlignment"]
-      329 GETIMPORT                        R18 K64 [UDim2.new]
-      331 LOADK                            R19 K169 [0.8]
-      332 LOADN                            R20 0
-      333 LOADN                            R21 0
-      334 LOADN                            R22 10
-      335 CALL                             R18 4 1
-      336 SETTABLEKS                       R18 R17 K160 ["LoadingBarContainerSize"]
-      338 GETIMPORT                        R18 K133 [Color3.fromRGB]
-      340 LOADN                            R19 2
-      341 LOADN                            R20 183
-      342 LOADN                            R21 87
-      343 CALL                             R18 3 1
-      344 SETTABLEKS                       R18 R17 K161 ["SuccessColor"]
-      346 GETIMPORT                        R18 K133 [Color3.fromRGB]
-      348 LOADN                            R19 255
-      349 LOADN                            R20 85
-      350 LOADN                            R21 85
-      351 CALL                             R18 3 1
-      352 SETTABLEKS                       R18 R17 K162 ["FailureColor"]
-      354 DUPTABLE                         R18 K170 [{["Left"] = 10, ["Top"] = 20, ["Right"] = 10, ["Bottom"] = 10}]
-      355 SETTABLEKS                       R18 R17 K163 ["TopPadding"]
-      357 DUPTABLE                         R18 K172 [{"TextProps"}]
-      358 DUPTABLE                         R19 K173 [{["Font"], ["TextSize"] = 16, ["TextXAlignment"]}]
-      359 GETIMPORT                        R20 K175 [Enum.Font.SourceSans]
-      361 SETTABLEKS                       R20 R19 K65 ["Font"]
-      363 GETIMPORT                        R20 K168 [Enum.TextXAlignment.Center]
-      365 SETTABLEKS                       R20 R19 K167 ["TextXAlignment"]
-      367 SETTABLEKS                       R19 R18 K171 ["TextProps"]
-      369 SETTABLEKS                       R18 R17 K164 ["SuccessWidget"]
-      371 DUPTABLE                         R18 K176 [{"Padding"}]
-      372 DUPTABLE                         R19 K177 [{["Left"] = 24, ["Top"] = 12, ["Right"] = 24, ["Bottom"] = 6}]
-      373 SETTABLEKS                       R19 R18 K36 ["Padding"]
-      375 SETTABLEKS                       R18 R17 K165 ["FailureWidget"]
-      377 SETTABLEKS                       R17 R16 K178 ["UploadWidget"]
-      379 DUPTABLE                         R17 K181 [{["Height"] = 100, ["IconSize"] = 48, ["IconSpacing"] = 16, ["SubtextSize"] = 18, ["TextSize"] = 24, ["Width"] = 500, ["Dropdown"]}]
-      380 DUPTABLE                         R18 K183 [{"Header", "Content"}]
-      381 DUPTABLE                         R19 K184 [{["Arrow"], ["Text"], ["Spacing"] = 6, ["Size"]}]
-      382 NEWTABLE                         R20 8 0
-      384 GETTABLEKS                       R21 R4 K43 ["MainText"]
-      386 SETTABLEKS                       R21 R20 K44 ["Color"]
-      388 LOADK                            R21 K45 ["rbxasset://textures/StudioSharedUI/arrowSpritesheet.png"]
-      389 SETTABLEKS                       R21 R20 K46 ["Image"]
-      391 GETIMPORT                        R21 K49 [Vector2.new]
-      393 LOADN                            R22 12
-      394 LOADN                            R23 0
-      395 CALL                             R21 2 1
-      396 SETTABLEKS                       R21 R20 K50 ["ImageRectOffset"]
-      398 GETIMPORT                        R21 K49 [Vector2.new]
-      400 LOADN                            R22 12
-      401 LOADN                            R23 12
-      402 CALL                             R21 2 1
-      403 SETTABLEKS                       R21 R20 K51 ["ImageRectSize"]
-      405 GETIMPORT                        R21 K54 [UDim2.fromOffset]
-      407 LOADN                            R22 12
-      408 LOADN                            R23 12
-      409 CALL                             R21 2 1
-      410 SETTABLEKS                       R21 R20 K37 ["Size"]
-      412 GETTABLEKS                       R21 R5 K55 ["Selected"]
-      414 DUPTABLE                         R22 K56 [{"ImageRectOffset"}]
-      415 GETIMPORT                        R23 K49 [Vector2.new]
-      417 LOADN                            R24 24
-      418 LOADN                            R25 0
-      419 CALL                             R23 2 1
-      420 SETTABLEKS                       R23 R22 K50 ["ImageRectOffset"]
-      422 SETTABLE                         R22 R20 R21
-      423 SETTABLEKS                       R20 R19 K33 ["Arrow"]
-      425 DUPTABLE                         R20 K185 [{["Font"], ["TextColor"], ["TextSize"] = 16, ["TextXAlignment"]}]
-      426 GETIMPORT                        R21 K175 [Enum.Font.SourceSans]
-      428 SETTABLEKS                       R21 R20 K65 ["Font"]
-      430 GETTABLEKS                       R21 R4 K72 ["TitlebarText"]
-      432 SETTABLEKS                       R21 R20 K66 ["TextColor"]
-      434 GETIMPORT                        R21 K168 [Enum.TextXAlignment.Center]
-      436 SETTABLEKS                       R21 R20 K167 ["TextXAlignment"]
-      438 SETTABLEKS                       R20 R19 K40 ["Text"]
-      440 GETIMPORT                        R20 K64 [UDim2.new]
-      442 LOADN                            R21 1
-      443 LOADN                            R22 0
-      444 LOADN                            R23 0
-      445 LOADN                            R24 16
-      446 CALL                             R20 4 1
-      447 SETTABLEKS                       R20 R19 K37 ["Size"]
-      449 SETTABLEKS                       R19 R18 K182 ["Header"]
-      451 DUPTABLE                         R19 K176 [{"Padding"}]
-      452 DUPTABLE                         R20 K186 [{["Top"] = 6, ["Bottom"] = 6}]
-      453 SETTABLEKS                       R20 R19 K36 ["Padding"]
-      455 SETTABLEKS                       R19 R18 K23 ["Content"]
-      457 SETTABLEKS                       R18 R17 K180 ["Dropdown"]
-      459 SETTABLEKS                       R17 R16 K187 ["ErrorWidget"]
-      461 DUPTABLE                         R17 K189 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_error@2x.png", ["Size"]}]
-      462 GETIMPORT                        R18 K54 [UDim2.fromOffset]
-      464 LOADN                            R19 20
-      465 LOADN                            R20 20
-      466 CALL                             R18 2 1
-      467 SETTABLEKS                       R18 R17 K37 ["Size"]
-      469 SETTABLEKS                       R17 R16 K190 ["ErrorIcon"]
-      471 DUPTABLE                         R17 K192 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_warning@2x.png", ["Size"]}]
-      472 GETIMPORT                        R18 K54 [UDim2.fromOffset]
-      474 LOADN                            R19 20
-      475 LOADN                            R20 20
-      476 CALL                             R18 2 1
-      477 SETTABLEKS                       R18 R17 K37 ["Size"]
-      479 SETTABLEKS                       R17 R16 K193 ["WarningIcon"]
-      481 DUPTABLE                         R17 K194 [{["TextColor"], ["TextXAlignment"], ["TextSize"] = 10}]
-      482 GETIMPORT                        R18 K133 [Color3.fromRGB]
-      484 LOADN                            R19 255
-      485 LOADN                            R20 85
-      486 LOADN                            R21 85
-      487 CALL                             R18 3 1
-      488 SETTABLEKS                       R18 R17 K66 ["TextColor"]
-      490 GETIMPORT                        R18 K195 [Enum.TextXAlignment.Left]
-      492 SETTABLEKS                       R18 R17 K167 ["TextXAlignment"]
-      494 SETTABLEKS                       R17 R16 K196 ["ErrorStatus"]
-      496 DUPTABLE                         R17 K194 [{["TextColor"], ["TextXAlignment"], ["TextSize"] = 10}]
-      497 GETIMPORT                        R18 K133 [Color3.fromRGB]
-      499 LOADN                            R19 255
-      500 LOADN                            R20 170
-      501 LOADN                            R21 33
-      502 CALL                             R18 3 1
-      503 SETTABLEKS                       R18 R17 K66 ["TextColor"]
-      505 GETIMPORT                        R18 K195 [Enum.TextXAlignment.Left]
-      507 SETTABLEKS                       R18 R17 K167 ["TextXAlignment"]
-      509 SETTABLEKS                       R17 R16 K197 ["WarningStatus"]
-      511 GETTABLEKS                       R17 R8 K20 ["ExpandablePane"]
-      513 MOVE                             R18 R15
-      514 GETTABLEKS                       R20 R8 K20 ["ExpandablePane"]
-      516 GETTABLE                         R19 R6 R20
-      517 NEWTABLE                         R20 1 0
-      519 MOVE                             R21 R15
-      520 MOVE                             R22 R13
-      521 DUPTABLE                         R23 K198 [{"Content"}]
-      522 MOVE                             R24 R15
-      523 MOVE                             R25 R14
-      524 DUPTABLE                         R26 K176 [{"Padding"}]
-      525 DUPTABLE                         R27 K199 [{["Left"] = 4, ["Top"] = 10, ["Right"] = 4, ["Bottom"] = 10}]
-      526 SETTABLEKS                       R27 R26 K36 ["Padding"]
-      528 CALL                             R24 2 1
-      529 SETTABLEKS                       R24 R23 K23 ["Content"]
-      531 CALL                             R21 2 1
-      532 SETTABLEKS                       R21 R20 K200 ["&ImportTree"]
-      534 CALL                             R18 2 1
-      535 SETTABLE                         R18 R16 R17
-      536 GETTABLEKS                       R17 R8 K201 ["LinkText"]
-      538 MOVE                             R18 R15
-      539 GETTABLEKS                       R20 R8 K201 ["LinkText"]
-      541 GETTABLE                         R19 R6 R20
-      542 NEWTABLE                         R20 1 0
-      544 DUPTABLE                         R21 K202 [{"TextColor"}]
-      545 GETTABLEKS                       R22 R4 K203 ["ButtonTextDisabled"]
-      547 SETTABLEKS                       R22 R21 K66 ["TextColor"]
-      549 SETTABLEKS                       R21 R20 K204 ["&Disabled"]
-      551 CALL                             R18 2 1
-      552 SETTABLE                         R18 R16 R17
-      553 GETTABLEKS                       R17 R8 K18 ["Button"]
-      555 MOVE                             R18 R15
-      556 GETTABLEKS                       R20 R8 K18 ["Button"]
-      558 GETTABLE                         R19 R6 R20
-      559 NEWTABLE                         R20 1 0
-      561 MOVE                             R21 R15
-      562 MOVE                             R22 R12
-      563 DUPTABLE                         R23 K205 [{"Size"}]
-      564 GETIMPORT                        R24 K54 [UDim2.fromOffset]
-      566 LOADN                            R25 180
-      567 LOADN                            R26 32
-      568 CALL                             R24 2 1
-      569 SETTABLEKS                       R24 R23 K37 ["Size"]
-      571 CALL                             R21 2 1
-      572 SETTABLEKS                       R21 R20 K206 ["&CopyMeshID"]
-      574 CALL                             R18 2 1
-      575 SETTABLE                         R18 R16 R17
-      576 GETTABLEKS                       R17 R8 K207 ["StyledDialog"]
-      578 MOVE                             R18 R15
-      579 GETTABLEKS                       R20 R8 K207 ["StyledDialog"]
-      581 GETTABLE                         R19 R6 R20
-      582 NEWTABLE                         R20 1 0
-      584 DUPTABLE                         R21 K211 [{["ButtonPadding"] = 12, ["ContentPadding"] = 0}]
-      585 SETTABLEKS                       R21 R20 K212 ["&ImportDialog"]
-      587 CALL                             R18 2 1
-      588 SETTABLE                         R18 R16 R17
-      589 NEWTABLE                         R17 16 0
-      591 GETTABLEKS                       R18 R4 K213 ["RefreshImage"]
-      593 LOADK                            R19 K214 ["rbxasset://textures/GameSettings/refresh_dark_theme.png"]
-      594 SETTABLE                         R19 R17 R18
-      595 GETTABLEKS                       R18 R4 K117 ["ResetCameraImage"]
-      597 LOADK                            R19 K215 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/CameraReset.png"]
-      598 SETTABLE                         R19 R17 R18
-      599 GETTABLEKS                       R18 R4 K119 ["ShowRigVisualizationImage"]
-      601 LOADK                            R19 K216 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/RigVisualization.png"]
-      602 SETTABLE                         R19 R17 R18
-      603 GETTABLEKS                       R18 R4 K118 ["ShowWorkspaceImage"]
-      605 LOADK                            R19 K217 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/WorkspacePreview.png"]
-      606 SETTABLE                         R19 R17 R18
-      607 GETTABLEKS                       R18 R4 K102 ["MenuImage"]
-      609 LOADK                            R19 K218 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/OptionsDots.png"]
-      610 SETTABLE                         R19 R17 R18
-      611 GETTABLEKS                       R18 R4 K219 ["OpenImage"]
-      613 LOADK                            R19 K220 ["rbxasset://studio_svg_textures/Lua/FileSync/Dark/Standard/Open.png"]
-      614 SETTABLE                         R19 R17 R18
-      615 GETTABLEKS                       R18 R4 K221 ["CleanupImage"]
-      617 LOADK                            R19 K222 ["rbxasset://studio_svg_textures/Shared/InsertableObjects/Dark/Standard/Cleanup.png"]
-      618 SETTABLE                         R19 R17 R18
-      619 GETTABLEKS                       R18 R4 K29 ["ErrorIconSolid"]
-      621 LOADK                            R19 K223 ["rbxasset://studio_svg_textures/Shared/Alerts/Dark/Standard/Error.png"]
-      622 SETTABLE                         R19 R17 R18
-      623 GETTABLEKS                       R18 R4 K30 ["SuccessIconSolid"]
-      625 LOADK                            R19 K224 ["rbxasset://studio_svg_textures/Shared/Alerts/Dark/Standard/Success.png"]
-      626 SETTABLE                         R19 R17 R18
-      627 GETTABLEKS                       R18 R4 K225 ["DefaultBackgroundOverride"]
-      629 GETIMPORT                        R19 K227 [Color3.fromHex]
-      631 LOADK                            R20 K228 ["#2C2C2C"]
-      632 CALL                             R19 1 1
-      633 SETTABLE                         R19 R17 R18
-      634 GETTABLEKS                       R18 R4 K229 ["OnHoverBackgroundOverride"]
-      636 GETIMPORT                        R19 K227 [Color3.fromHex]
-      638 LOADK                            R20 K230 ["#565656"]
-      639 CALL                             R19 1 1
-      640 SETTABLE                         R19 R17 R18
-      641 NEWTABLE                         R18 16 0
-      643 GETTABLEKS                       R19 R4 K213 ["RefreshImage"]
-      645 LOADK                            R20 K231 ["rbxasset://textures/GameSettings/refresh_light_theme.png"]
-      646 SETTABLE                         R20 R18 R19
-      647 GETTABLEKS                       R19 R4 K117 ["ResetCameraImage"]
-      649 LOADK                            R20 K232 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/CameraReset.png"]
-      650 SETTABLE                         R20 R18 R19
-      651 GETTABLEKS                       R19 R4 K119 ["ShowRigVisualizationImage"]
-      653 LOADK                            R20 K233 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/RigVisualization.png"]
-      654 SETTABLE                         R20 R18 R19
-      655 GETTABLEKS                       R19 R4 K118 ["ShowWorkspaceImage"]
-      657 LOADK                            R20 K234 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/WorkspacePreview.png"]
-      658 SETTABLE                         R20 R18 R19
-      659 GETTABLEKS                       R19 R4 K102 ["MenuImage"]
-      661 LOADK                            R20 K235 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/OptionsDots.png"]
-      662 SETTABLE                         R20 R18 R19
-      663 GETTABLEKS                       R19 R4 K219 ["OpenImage"]
-      665 LOADK                            R20 K236 ["rbxasset://studio_svg_textures/Lua/FileSync/Light/Standard/Open.png"]
-      666 SETTABLE                         R20 R18 R19
-      667 GETTABLEKS                       R19 R4 K221 ["CleanupImage"]
-      669 LOADK                            R20 K237 ["rbxasset://studio_svg_textures/Shared/InsertableObjects/Light/Standard/Cleanup.png"]
-      670 SETTABLE                         R20 R18 R19
-      671 GETTABLEKS                       R19 R4 K29 ["ErrorIconSolid"]
-      673 LOADK                            R20 K238 ["rbxasset://studio_svg_textures/Shared/Alerts/Light/Standard/Error.png"]
-      674 SETTABLE                         R20 R18 R19
-      675 GETTABLEKS                       R19 R4 K30 ["SuccessIconSolid"]
-      677 LOADK                            R20 K239 ["rbxasset://studio_svg_textures/Shared/Alerts/Light/Standard/Success.png"]
-      678 SETTABLE                         R20 R18 R19
-      679 GETTABLEKS                       R19 R4 K225 ["DefaultBackgroundOverride"]
-      681 GETIMPORT                        R20 K227 [Color3.fromHex]
-      683 LOADK                            R21 K240 ["#F6F6F6"]
-      684 CALL                             R20 1 1
-      685 SETTABLE                         R20 R18 R19
-      686 GETTABLEKS                       R19 R4 K229 ["OnHoverBackgroundOverride"]
-      688 GETIMPORT                        R20 K227 [Color3.fromHex]
-      690 LOADK                            R21 K241 ["#E1E1E1"]
-      691 CALL                             R20 1 1
-      692 SETTABLE                         R20 R18 R19
-      693 DUPCLOSURE                       R19 K242 [PROTO_0]
-      694 CAPTURE                          VAL R7
-      695 CAPTURE                          VAL R17
-      696 CAPTURE                          VAL R18
-      697 CAPTURE                          VAL R16
-      698 RETURN                           R19 1
+      224 GETIMPORT                        R18 K64 [UDim2.new]
+      226 LOADN                            R19 0
+      227 LOADN                            R20 75
+      228 LOADN                            R21 0
+      229 LOADN                            R22 32
+      230 CALL                             R18 4 1
+      231 SETTABLEKS                       R18 R17 K113 ["LabelSize"]
+      233 GETIMPORT                        R18 K54 [UDim2.fromOffset]
+      235 LOADN                            R19 200
+      236 LOADN                            R20 32
+      237 CALL                             R18 2 1
+      238 SETTABLEKS                       R18 R17 K114 ["TextboxSize"]
+      240 SETTABLEKS                       R17 R16 K116 ["PresetNamePrompt"]
+      242 DUPTABLE                         R17 K123 [{"ResetCameraImage", "ShowWorkspaceImage", "ShowRigVisualizationImage", "OptionIconSize", "PreviewButtonBar", "Lighting"}]
+      243 GETTABLEKS                       R18 R4 K117 ["ResetCameraImage"]
+      245 SETTABLEKS                       R18 R17 K117 ["ResetCameraImage"]
+      247 GETTABLEKS                       R18 R4 K118 ["ShowWorkspaceImage"]
+      249 SETTABLEKS                       R18 R17 K118 ["ShowWorkspaceImage"]
+      251 GETTABLEKS                       R18 R4 K119 ["ShowRigVisualizationImage"]
+      253 SETTABLEKS                       R18 R17 K119 ["ShowRigVisualizationImage"]
+      255 GETIMPORT                        R18 K64 [UDim2.new]
+      257 LOADN                            R19 0
+      258 LOADN                            R20 28
+      259 LOADN                            R21 0
+      260 LOADN                            R22 28
+      261 CALL                             R18 4 1
+      262 SETTABLEKS                       R18 R17 K120 ["OptionIconSize"]
+      264 DUPTABLE                         R18 K126 [{["Size"], ["Position"], ["Spacing"] = 2}]
+      265 GETIMPORT                        R19 K64 [UDim2.new]
+      267 LOADN                            R20 0
+      268 LOADN                            R21 28
+      269 LOADN                            R22 1
+      270 LOADN                            R23 0
+      271 CALL                             R19 4 1
+      272 SETTABLEKS                       R19 R18 K37 ["Size"]
+      274 GETIMPORT                        R19 K64 [UDim2.new]
+      276 LOADN                            R20 1
+      277 LOADN                            R21 -38
+      278 LOADN                            R22 0
+      279 LOADN                            R23 10
+      280 CALL                             R19 4 1
+      281 SETTABLEKS                       R19 R18 K124 ["Position"]
+      283 SETTABLEKS                       R18 R17 K121 ["PreviewButtonBar"]
+      285 DUPTABLE                         R18 K130 [{["Ambient"], ["Color"], ["Direction"] = {0.5, -1, 0.1}}]
+      286 GETIMPORT                        R19 K133 [Color3.fromRGB]
+      288 LOADN                            R20 170
+      289 LOADN                            R21 185
+      290 LOADN                            R22 200
+      291 CALL                             R19 3 1
+      292 SETTABLEKS                       R19 R18 K127 ["Ambient"]
+      294 GETIMPORT                        R19 K133 [Color3.fromRGB]
+      296 LOADN                            R20 242
+      297 LOADN                            R21 236
+      298 LOADN                            R22 227
+      299 CALL                             R19 3 1
+      300 SETTABLEKS                       R19 R18 K44 ["Color"]
+      302 SETTABLEKS                       R18 R17 K122 ["Lighting"]
+      304 SETTABLEKS                       R17 R16 K134 ["PreviewWindow"]
+      306 DUPTABLE                         R17 K135 [{["Padding"], ["Spacing"] = 6}]
+      307 DUPTABLE                         R18 K136 [{["Left"] = 6, ["Top"] = 4, ["Right"] = 6, ["Bottom"] = 3}]
+      308 SETTABLEKS                       R18 R17 K36 ["Padding"]
+      310 SETTABLEKS                       R17 R16 K137 ["TreeViewToolbar"]
+      312 DUPTABLE                         R17 K148 [{["IndicatorOffset"] = 20, ["IndicatorSize"] = 100, ["PreviewRatio"] = 0.5, ["StatusMessagePadding"] = 24, ["ToolbarHeight"] = 30, ["TopBarHeight"] = 40}]
+      313 SETTABLEKS                       R17 R16 K149 ["Sizes"]
+      315 DUPTABLE                         R17 K166 [{["Width"] = 500, ["Height"] = 100, ["ExpandedWidth"] = 500, ["ExpandedHeight"] = 180, ["TextLabelSize"], ["BoldFont"], ["TextSize"] = 24, ["SubtextSize"] = 16, ["TextAlignment"], ["LoadingBarHeight"] = 12, ["LoadingBarContainerSize"], ["SuccessColor"], ["FailureColor"], ["TopPadding"], ["SuccessWidget"], ["FailureWidget"]}]
+      316 GETIMPORT                        R18 K64 [UDim2.new]
+      318 LOADN                            R19 1
+      319 LOADN                            R20 -10
+      320 LOADN                            R21 0
+      321 LOADN                            R22 22
+      322 CALL                             R18 4 1
+      323 SETTABLEKS                       R18 R17 K155 ["TextLabelSize"]
+      325 GETIMPORT                        R18 K71 [Enum.Font.SourceSansBold]
+      327 SETTABLEKS                       R18 R17 K156 ["BoldFont"]
+      329 GETIMPORT                        R18 K168 [Enum.TextXAlignment.Center]
+      331 SETTABLEKS                       R18 R17 K157 ["TextAlignment"]
+      333 GETIMPORT                        R18 K64 [UDim2.new]
+      335 LOADK                            R19 K169 [0.8]
+      336 LOADN                            R20 0
+      337 LOADN                            R21 0
+      338 LOADN                            R22 10
+      339 CALL                             R18 4 1
+      340 SETTABLEKS                       R18 R17 K160 ["LoadingBarContainerSize"]
+      342 GETIMPORT                        R18 K133 [Color3.fromRGB]
+      344 LOADN                            R19 2
+      345 LOADN                            R20 183
+      346 LOADN                            R21 87
+      347 CALL                             R18 3 1
+      348 SETTABLEKS                       R18 R17 K161 ["SuccessColor"]
+      350 GETIMPORT                        R18 K133 [Color3.fromRGB]
+      352 LOADN                            R19 255
+      353 LOADN                            R20 85
+      354 LOADN                            R21 85
+      355 CALL                             R18 3 1
+      356 SETTABLEKS                       R18 R17 K162 ["FailureColor"]
+      358 DUPTABLE                         R18 K170 [{["Left"] = 10, ["Top"] = 20, ["Right"] = 10, ["Bottom"] = 10}]
+      359 SETTABLEKS                       R18 R17 K163 ["TopPadding"]
+      361 DUPTABLE                         R18 K172 [{"TextProps"}]
+      362 DUPTABLE                         R19 K173 [{["Font"], ["TextSize"] = 16, ["TextXAlignment"]}]
+      363 GETIMPORT                        R20 K175 [Enum.Font.SourceSans]
+      365 SETTABLEKS                       R20 R19 K65 ["Font"]
+      367 GETIMPORT                        R20 K168 [Enum.TextXAlignment.Center]
+      369 SETTABLEKS                       R20 R19 K167 ["TextXAlignment"]
+      371 SETTABLEKS                       R19 R18 K171 ["TextProps"]
+      373 SETTABLEKS                       R18 R17 K164 ["SuccessWidget"]
+      375 DUPTABLE                         R18 K176 [{"Padding"}]
+      376 DUPTABLE                         R19 K177 [{["Left"] = 24, ["Top"] = 12, ["Right"] = 24, ["Bottom"] = 6}]
+      377 SETTABLEKS                       R19 R18 K36 ["Padding"]
+      379 SETTABLEKS                       R18 R17 K165 ["FailureWidget"]
+      381 SETTABLEKS                       R17 R16 K178 ["UploadWidget"]
+      383 DUPTABLE                         R17 K181 [{["Height"] = 100, ["IconSize"] = 48, ["IconSpacing"] = 16, ["SubtextSize"] = 18, ["TextSize"] = 24, ["Width"] = 500, ["Dropdown"]}]
+      384 DUPTABLE                         R18 K183 [{"Header", "Content"}]
+      385 DUPTABLE                         R19 K184 [{["Arrow"], ["Text"], ["Spacing"] = 6, ["Size"]}]
+      386 NEWTABLE                         R20 8 0
+      388 GETTABLEKS                       R21 R4 K43 ["MainText"]
+      390 SETTABLEKS                       R21 R20 K44 ["Color"]
+      392 LOADK                            R21 K45 ["rbxasset://textures/StudioSharedUI/arrowSpritesheet.png"]
+      393 SETTABLEKS                       R21 R20 K46 ["Image"]
+      395 GETIMPORT                        R21 K49 [Vector2.new]
+      397 LOADN                            R22 12
+      398 LOADN                            R23 0
+      399 CALL                             R21 2 1
+      400 SETTABLEKS                       R21 R20 K50 ["ImageRectOffset"]
+      402 GETIMPORT                        R21 K49 [Vector2.new]
+      404 LOADN                            R22 12
+      405 LOADN                            R23 12
+      406 CALL                             R21 2 1
+      407 SETTABLEKS                       R21 R20 K51 ["ImageRectSize"]
+      409 GETIMPORT                        R21 K54 [UDim2.fromOffset]
+      411 LOADN                            R22 12
+      412 LOADN                            R23 12
+      413 CALL                             R21 2 1
+      414 SETTABLEKS                       R21 R20 K37 ["Size"]
+      416 GETTABLEKS                       R21 R5 K55 ["Selected"]
+      418 DUPTABLE                         R22 K56 [{"ImageRectOffset"}]
+      419 GETIMPORT                        R23 K49 [Vector2.new]
+      421 LOADN                            R24 24
+      422 LOADN                            R25 0
+      423 CALL                             R23 2 1
+      424 SETTABLEKS                       R23 R22 K50 ["ImageRectOffset"]
+      426 SETTABLE                         R22 R20 R21
+      427 SETTABLEKS                       R20 R19 K33 ["Arrow"]
+      429 DUPTABLE                         R20 K185 [{["Font"], ["TextColor"], ["TextSize"] = 16, ["TextXAlignment"]}]
+      430 GETIMPORT                        R21 K175 [Enum.Font.SourceSans]
+      432 SETTABLEKS                       R21 R20 K65 ["Font"]
+      434 GETTABLEKS                       R21 R4 K72 ["TitlebarText"]
+      436 SETTABLEKS                       R21 R20 K66 ["TextColor"]
+      438 GETIMPORT                        R21 K168 [Enum.TextXAlignment.Center]
+      440 SETTABLEKS                       R21 R20 K167 ["TextXAlignment"]
+      442 SETTABLEKS                       R20 R19 K40 ["Text"]
+      444 GETIMPORT                        R20 K64 [UDim2.new]
+      446 LOADN                            R21 1
+      447 LOADN                            R22 0
+      448 LOADN                            R23 0
+      449 LOADN                            R24 16
+      450 CALL                             R20 4 1
+      451 SETTABLEKS                       R20 R19 K37 ["Size"]
+      453 SETTABLEKS                       R19 R18 K182 ["Header"]
+      455 DUPTABLE                         R19 K176 [{"Padding"}]
+      456 DUPTABLE                         R20 K186 [{["Top"] = 6, ["Bottom"] = 6}]
+      457 SETTABLEKS                       R20 R19 K36 ["Padding"]
+      459 SETTABLEKS                       R19 R18 K23 ["Content"]
+      461 SETTABLEKS                       R18 R17 K180 ["Dropdown"]
+      463 SETTABLEKS                       R17 R16 K187 ["ErrorWidget"]
+      465 DUPTABLE                         R17 K189 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_error@2x.png", ["Size"]}]
+      466 GETIMPORT                        R18 K54 [UDim2.fromOffset]
+      468 LOADN                            R19 20
+      469 LOADN                            R20 20
+      470 CALL                             R18 2 1
+      471 SETTABLEKS                       R18 R17 K37 ["Size"]
+      473 SETTABLEKS                       R17 R16 K190 ["ErrorIcon"]
+      475 DUPTABLE                         R17 K192 [{["Image"] = "rbxasset://textures/StudioSharedUI/alert_warning@2x.png", ["Size"]}]
+      476 GETIMPORT                        R18 K54 [UDim2.fromOffset]
+      478 LOADN                            R19 20
+      479 LOADN                            R20 20
+      480 CALL                             R18 2 1
+      481 SETTABLEKS                       R18 R17 K37 ["Size"]
+      483 SETTABLEKS                       R17 R16 K193 ["WarningIcon"]
+      485 DUPTABLE                         R17 K194 [{["TextColor"], ["TextXAlignment"], ["TextSize"] = 10}]
+      486 GETIMPORT                        R18 K133 [Color3.fromRGB]
+      488 LOADN                            R19 255
+      489 LOADN                            R20 85
+      490 LOADN                            R21 85
+      491 CALL                             R18 3 1
+      492 SETTABLEKS                       R18 R17 K66 ["TextColor"]
+      494 GETIMPORT                        R18 K195 [Enum.TextXAlignment.Left]
+      496 SETTABLEKS                       R18 R17 K167 ["TextXAlignment"]
+      498 SETTABLEKS                       R17 R16 K196 ["ErrorStatus"]
+      500 DUPTABLE                         R17 K194 [{["TextColor"], ["TextXAlignment"], ["TextSize"] = 10}]
+      501 GETIMPORT                        R18 K133 [Color3.fromRGB]
+      503 LOADN                            R19 255
+      504 LOADN                            R20 170
+      505 LOADN                            R21 33
+      506 CALL                             R18 3 1
+      507 SETTABLEKS                       R18 R17 K66 ["TextColor"]
+      509 GETIMPORT                        R18 K195 [Enum.TextXAlignment.Left]
+      511 SETTABLEKS                       R18 R17 K167 ["TextXAlignment"]
+      513 SETTABLEKS                       R17 R16 K197 ["WarningStatus"]
+      515 GETTABLEKS                       R17 R8 K20 ["ExpandablePane"]
+      517 MOVE                             R18 R15
+      518 GETTABLEKS                       R20 R8 K20 ["ExpandablePane"]
+      520 GETTABLE                         R19 R6 R20
+      521 NEWTABLE                         R20 1 0
+      523 MOVE                             R21 R15
+      524 MOVE                             R22 R13
+      525 DUPTABLE                         R23 K198 [{"Content"}]
+      526 MOVE                             R24 R15
+      527 MOVE                             R25 R14
+      528 DUPTABLE                         R26 K176 [{"Padding"}]
+      529 DUPTABLE                         R27 K199 [{["Left"] = 4, ["Top"] = 10, ["Right"] = 4, ["Bottom"] = 10}]
+      530 SETTABLEKS                       R27 R26 K36 ["Padding"]
+      532 CALL                             R24 2 1
+      533 SETTABLEKS                       R24 R23 K23 ["Content"]
+      535 CALL                             R21 2 1
+      536 SETTABLEKS                       R21 R20 K200 ["&ImportTree"]
+      538 CALL                             R18 2 1
+      539 SETTABLE                         R18 R16 R17
+      540 GETTABLEKS                       R17 R8 K201 ["LinkText"]
+      542 MOVE                             R18 R15
+      543 GETTABLEKS                       R20 R8 K201 ["LinkText"]
+      545 GETTABLE                         R19 R6 R20
+      546 NEWTABLE                         R20 1 0
+      548 DUPTABLE                         R21 K202 [{"TextColor"}]
+      549 GETTABLEKS                       R22 R4 K203 ["ButtonTextDisabled"]
+      551 SETTABLEKS                       R22 R21 K66 ["TextColor"]
+      553 SETTABLEKS                       R21 R20 K204 ["&Disabled"]
+      555 CALL                             R18 2 1
+      556 SETTABLE                         R18 R16 R17
+      557 GETTABLEKS                       R17 R8 K18 ["Button"]
+      559 MOVE                             R18 R15
+      560 GETTABLEKS                       R20 R8 K18 ["Button"]
+      562 GETTABLE                         R19 R6 R20
+      563 NEWTABLE                         R20 1 0
+      565 MOVE                             R21 R15
+      566 MOVE                             R22 R12
+      567 DUPTABLE                         R23 K205 [{"Size"}]
+      568 GETIMPORT                        R24 K64 [UDim2.new]
+      570 LOADN                            R25 0
+      571 LOADN                            R26 180
+      572 LOADN                            R27 0
+      573 LOADN                            R28 32
+      574 CALL                             R24 4 1
+      575 SETTABLEKS                       R24 R23 K37 ["Size"]
+      577 CALL                             R21 2 1
+      578 SETTABLEKS                       R21 R20 K206 ["&CopyMeshID"]
+      580 CALL                             R18 2 1
+      581 SETTABLE                         R18 R16 R17
+      582 GETTABLEKS                       R17 R8 K207 ["StyledDialog"]
+      584 MOVE                             R18 R15
+      585 GETTABLEKS                       R20 R8 K207 ["StyledDialog"]
+      587 GETTABLE                         R19 R6 R20
+      588 NEWTABLE                         R20 1 0
+      590 DUPTABLE                         R21 K211 [{["ButtonPadding"] = 12, ["ContentPadding"] = 0}]
+      591 SETTABLEKS                       R21 R20 K212 ["&ImportDialog"]
+      593 CALL                             R18 2 1
+      594 SETTABLE                         R18 R16 R17
+      595 NEWTABLE                         R17 16 0
+      597 GETTABLEKS                       R18 R4 K213 ["RefreshImage"]
+      599 LOADK                            R19 K214 ["rbxasset://textures/GameSettings/refresh_dark_theme.png"]
+      600 SETTABLE                         R19 R17 R18
+      601 GETTABLEKS                       R18 R4 K117 ["ResetCameraImage"]
+      603 LOADK                            R19 K215 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/CameraReset.png"]
+      604 SETTABLE                         R19 R17 R18
+      605 GETTABLEKS                       R18 R4 K119 ["ShowRigVisualizationImage"]
+      607 LOADK                            R19 K216 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/RigVisualization.png"]
+      608 SETTABLE                         R19 R17 R18
+      609 GETTABLEKS                       R18 R4 K118 ["ShowWorkspaceImage"]
+      611 LOADK                            R19 K217 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/WorkspacePreview.png"]
+      612 SETTABLE                         R19 R17 R18
+      613 GETTABLEKS                       R18 R4 K102 ["MenuImage"]
+      615 LOADK                            R19 K218 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Dark/Large/OptionsDots.png"]
+      616 SETTABLE                         R19 R17 R18
+      617 GETTABLEKS                       R18 R4 K219 ["OpenImage"]
+      619 LOADK                            R19 K220 ["rbxasset://studio_svg_textures/Lua/FileSync/Dark/Standard/Open.png"]
+      620 SETTABLE                         R19 R17 R18
+      621 GETTABLEKS                       R18 R4 K221 ["CleanupImage"]
+      623 LOADK                            R19 K222 ["rbxasset://studio_svg_textures/Shared/InsertableObjects/Dark/Standard/Cleanup.png"]
+      624 SETTABLE                         R19 R17 R18
+      625 GETTABLEKS                       R18 R4 K29 ["ErrorIconSolid"]
+      627 LOADK                            R19 K223 ["rbxasset://studio_svg_textures/Shared/Alerts/Dark/Standard/Error.png"]
+      628 SETTABLE                         R19 R17 R18
+      629 GETTABLEKS                       R18 R4 K30 ["SuccessIconSolid"]
+      631 LOADK                            R19 K224 ["rbxasset://studio_svg_textures/Shared/Alerts/Dark/Standard/Success.png"]
+      632 SETTABLE                         R19 R17 R18
+      633 GETTABLEKS                       R18 R4 K225 ["DefaultBackgroundOverride"]
+      635 GETIMPORT                        R19 K227 [Color3.fromHex]
+      637 LOADK                            R20 K228 ["#2C2C2C"]
+      638 CALL                             R19 1 1
+      639 SETTABLE                         R19 R17 R18
+      640 GETTABLEKS                       R18 R4 K229 ["OnHoverBackgroundOverride"]
+      642 GETIMPORT                        R19 K227 [Color3.fromHex]
+      644 LOADK                            R20 K230 ["#565656"]
+      645 CALL                             R19 1 1
+      646 SETTABLE                         R19 R17 R18
+      647 NEWTABLE                         R18 16 0
+      649 GETTABLEKS                       R19 R4 K213 ["RefreshImage"]
+      651 LOADK                            R20 K231 ["rbxasset://textures/GameSettings/refresh_light_theme.png"]
+      652 SETTABLE                         R20 R18 R19
+      653 GETTABLEKS                       R19 R4 K117 ["ResetCameraImage"]
+      655 LOADK                            R20 K232 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/CameraReset.png"]
+      656 SETTABLE                         R20 R18 R19
+      657 GETTABLEKS                       R19 R4 K119 ["ShowRigVisualizationImage"]
+      659 LOADK                            R20 K233 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/RigVisualization.png"]
+      660 SETTABLE                         R20 R18 R19
+      661 GETTABLEKS                       R19 R4 K118 ["ShowWorkspaceImage"]
+      663 LOADK                            R20 K234 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/WorkspacePreview.png"]
+      664 SETTABLE                         R20 R18 R19
+      665 GETTABLEKS                       R19 R4 K102 ["MenuImage"]
+      667 LOADK                            R20 K235 ["rbxasset://studio_svg_textures/Lua/ImportPreview/Light/Large/OptionsDots.png"]
+      668 SETTABLE                         R20 R18 R19
+      669 GETTABLEKS                       R19 R4 K219 ["OpenImage"]
+      671 LOADK                            R20 K236 ["rbxasset://studio_svg_textures/Lua/FileSync/Light/Standard/Open.png"]
+      672 SETTABLE                         R20 R18 R19
+      673 GETTABLEKS                       R19 R4 K221 ["CleanupImage"]
+      675 LOADK                            R20 K237 ["rbxasset://studio_svg_textures/Shared/InsertableObjects/Light/Standard/Cleanup.png"]
+      676 SETTABLE                         R20 R18 R19
+      677 GETTABLEKS                       R19 R4 K29 ["ErrorIconSolid"]
+      679 LOADK                            R20 K238 ["rbxasset://studio_svg_textures/Shared/Alerts/Light/Standard/Error.png"]
+      680 SETTABLE                         R20 R18 R19
+      681 GETTABLEKS                       R19 R4 K30 ["SuccessIconSolid"]
+      683 LOADK                            R20 K239 ["rbxasset://studio_svg_textures/Shared/Alerts/Light/Standard/Success.png"]
+      684 SETTABLE                         R20 R18 R19
+      685 GETTABLEKS                       R19 R4 K225 ["DefaultBackgroundOverride"]
+      687 GETIMPORT                        R20 K227 [Color3.fromHex]
+      689 LOADK                            R21 K240 ["#F6F6F6"]
+      690 CALL                             R20 1 1
+      691 SETTABLE                         R20 R18 R19
+      692 GETTABLEKS                       R19 R4 K229 ["OnHoverBackgroundOverride"]
+      694 GETIMPORT                        R20 K227 [Color3.fromHex]
+      696 LOADK                            R21 K241 ["#E1E1E1"]
+      697 CALL                             R20 1 1
+      698 SETTABLE                         R20 R18 R19
+      699 DUPCLOSURE                       R19 K242 [PROTO_0]
+      700 CAPTURE                          VAL R7
+      701 CAPTURE                          VAL R17
+      702 CAPTURE                          VAL R18
+      703 CAPTURE                          VAL R16
+      704 RETURN                           R19 1

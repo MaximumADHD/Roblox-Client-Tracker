@@ -219,127 +219,129 @@ PROTO_7:
       116 GETTABLEKS                       R9 R9 K20 ["createElement"]
       118 GETUPVAL                         R10 3
       119 DUPTABLE                         R11 K28 [{"Size", "AutomaticSize", "Padding", "Layout", "Spacing", "HorizontalAlignment", "VerticalAlignment"}]
-      120 GETIMPORT                        R12 K31 [UDim2.fromScale]
+      120 GETIMPORT                        R12 K31 [UDim2.new]
       122 LOADN                            R13 1
       123 LOADN                            R14 0
-      124 CALL                             R12 2 1
-      125 SETTABLEKS                       R12 R11 K21 ["Size"]
-      127 GETIMPORT                        R12 K34 [Enum.AutomaticSize.Y]
-      129 SETTABLEKS                       R12 R11 K22 ["AutomaticSize"]
-      131 GETTABLEKS                       R12 R2 K35 ["PaddingPx"]
-      133 SETTABLEKS                       R12 R11 K23 ["Padding"]
-      135 GETIMPORT                        R12 K38 [Enum.FillDirection.Vertical]
-      137 SETTABLEKS                       R12 R11 K24 ["Layout"]
-      139 GETIMPORT                        R12 K41 [UDim.new]
-      141 LOADN                            R13 0
-      142 GETTABLEKS                       R14 R2 K35 ["PaddingPx"]
-      144 CALL                             R12 2 1
-      145 SETTABLEKS                       R12 R11 K25 ["Spacing"]
-      147 GETIMPORT                        R12 K43 [Enum.HorizontalAlignment.Left]
-      149 SETTABLEKS                       R12 R11 K26 ["HorizontalAlignment"]
-      151 GETIMPORT                        R12 K45 [Enum.VerticalAlignment.Top]
-      153 SETTABLEKS                       R12 R11 K27 ["VerticalAlignment"]
-      155 DUPTABLE                         R12 K50 [{"FilterSettings", "DeviceEmulationInfoGroup", "RecordingButtonContainer", "ChooseRecordingNamePopUp"}]
-      156 GETUPVAL                         R13 2
-      157 GETTABLEKS                       R13 R13 K20 ["createElement"]
-      159 GETUPVAL                         R14 4
-      160 DUPTABLE                         R15 K55 [{["LayoutOrder"] = 1, ["Disabled"], ["RoduxStoreContext"] = "recordTabFilter"}]
-      161 SETTABLEKS                       R8 R15 K18 ["Disabled"]
-      163 CALL                             R13 2 1
-      164 SETTABLEKS                       R13 R12 K46 ["FilterSettings"]
-      166 GETUPVAL                         R13 2
-      167 GETTABLEKS                       R13 R13 K20 ["createElement"]
-      169 GETUPVAL                         R14 5
-      170 DUPTABLE                         R15 K57 [{["LayoutOrder"] = 2}]
-      171 CALL                             R13 2 1
-      172 SETTABLEKS                       R13 R12 K47 ["DeviceEmulationInfoGroup"]
-      174 GETUPVAL                         R13 2
-      175 GETTABLEKS                       R13 R13 K20 ["createElement"]
-      177 GETUPVAL                         R14 3
-      178 DUPTABLE                         R15 K61 [{["LayoutOrder"] = 3, ["Style"] = "CornerBox", ["Size"], ["AutomaticSize"], ["Layout"], ["Spacing"], ["Padding"], ["HorizontalAlignment"], ["VerticalAlignment"]}]
-      179 GETIMPORT                        R16 K63 [UDim2.fromOffset]
-      181 GETTABLEKS                       R17 R2 K64 ["UIGroupWidthPx"]
-      183 LOADN                            R18 0
-      184 CALL                             R16 2 1
-      185 SETTABLEKS                       R16 R15 K21 ["Size"]
-      187 GETIMPORT                        R16 K34 [Enum.AutomaticSize.Y]
-      189 SETTABLEKS                       R16 R15 K22 ["AutomaticSize"]
-      191 GETIMPORT                        R16 K38 [Enum.FillDirection.Vertical]
-      193 SETTABLEKS                       R16 R15 K24 ["Layout"]
-      195 GETIMPORT                        R16 K41 [UDim.new]
-      197 LOADN                            R17 0
-      198 GETTABLEKS                       R18 R2 K35 ["PaddingPx"]
-      200 CALL                             R16 2 1
-      201 SETTABLEKS                       R16 R15 K25 ["Spacing"]
-      203 GETTABLEKS                       R16 R2 K35 ["PaddingPx"]
-      205 SETTABLEKS                       R16 R15 K23 ["Padding"]
-      207 GETIMPORT                        R16 K66 [Enum.HorizontalAlignment.Center]
-      209 SETTABLEKS                       R16 R15 K26 ["HorizontalAlignment"]
-      211 GETIMPORT                        R16 K45 [Enum.VerticalAlignment.Top]
-      213 SETTABLEKS                       R16 R15 K27 ["VerticalAlignment"]
-      215 DUPTABLE                         R16 K69 [{"Button", "StatusTextLabel"}]
-      216 GETUPVAL                         R17 2
-      217 GETTABLEKS                       R17 R17 K20 ["createElement"]
-      219 GETUPVAL                         R18 6
-      220 DUPTABLE                         R19 K74 [{["Size"], ["LayoutOrder"] = 1, ["Style"] = "RoundPrimaryRecordButton", ["StyleModifier"], ["Text"], ["OnClick"]}]
-      221 GETTABLEKS                       R20 R2 K75 ["PrimaryButtonSize"]
-      223 SETTABLEKS                       R20 R19 K21 ["Size"]
-      225 SETTABLEKS                       R7 R19 K71 ["StyleModifier"]
-      227 SETTABLEKS                       R6 R19 K72 ["Text"]
-      229 GETTABLEKS                       R20 R0 K76 ["onRecordingButtonClicked"]
-      231 SETTABLEKS                       R20 R19 K73 ["OnClick"]
-      233 NEWTABLE                         R20 0 1
-      235 GETUPVAL                         R21 2
-      236 GETTABLEKS                       R21 R21 K20 ["createElement"]
-      238 GETUPVAL                         R22 7
-      239 DUPTABLE                         R23 K79 [{["Cursor"] = "PointingHand"}]
-      240 CALL                             R21 2 -1
-      241 SETLIST                          R20 R21 -1 [1]
-      243 CALL                             R17 3 1
-      244 SETTABLEKS                       R17 R16 K67 ["Button"]
-      246 GETUPVAL                         R17 2
-      247 GETTABLEKS                       R17 R17 K20 ["createElement"]
-      249 GETUPVAL                         R18 8
-      250 DUPTABLE                         R19 K82 [{["Text"], ["Size"], ["AutomaticSize"], ["LayoutOrder"] = 2, ["Style"] = "StatusTextLabel", ["TextXAlignment"], ["TextYAlignment"]}]
-      251 SETTABLEKS                       R5 R19 K72 ["Text"]
-      253 GETIMPORT                        R20 K31 [UDim2.fromScale]
-      255 LOADN                            R21 1
-      256 LOADN                            R22 0
-      257 CALL                             R20 2 1
-      258 SETTABLEKS                       R20 R19 K21 ["Size"]
-      260 GETIMPORT                        R20 K34 [Enum.AutomaticSize.Y]
-      262 SETTABLEKS                       R20 R19 K22 ["AutomaticSize"]
-      264 GETIMPORT                        R20 K83 [Enum.TextXAlignment.Left]
-      266 SETTABLEKS                       R20 R19 K80 ["TextXAlignment"]
-      268 GETIMPORT                        R20 K84 [Enum.TextYAlignment.Top]
-      270 SETTABLEKS                       R20 R19 K81 ["TextYAlignment"]
-      272 CALL                             R17 2 1
-      273 SETTABLEKS                       R17 R16 K68 ["StatusTextLabel"]
-      275 CALL                             R13 3 1
-      276 SETTABLEKS                       R13 R12 K48 ["RecordingButtonContainer"]
-      278 GETTABLEKS                       R13 R4 K85 ["SaveRecordingDialogVisible"]
-      280 JUMPIFNOT                        R13 ; [+29]
-      281 GETUPVAL                         R13 2
-      282 GETTABLEKS                       R13 R13 K20 ["createElement"]
-      284 GETUPVAL                         R14 9
-      285 DUPTABLE                         R15 K91 [{"DefaultInputValue", "OnSaveButtonPressed", "OnCancelButtonPressed", "MessageLocalizationKey", "MessageLocalizationArgs"}]
-      286 LOADK                            R18 K6 ["RecordTabView"]
-      287 LOADK                            R19 K92 ["DefaultRecordingName"]
-      288 NAMECALL                         R16 R3 K8 ["getText"]
-      290 CALL                             R16 3 1
-      291 SETTABLEKS                       R16 R15 K86 ["DefaultInputValue"]
-      293 GETTABLEKS                       R16 R0 K93 ["onSaveRecordingDialogSave"]
-      295 SETTABLEKS                       R16 R15 K87 ["OnSaveButtonPressed"]
-      297 GETTABLEKS                       R16 R0 K94 ["onSaveRecordingDialogCancel"]
-      299 SETTABLEKS                       R16 R15 K88 ["OnCancelButtonPressed"]
-      301 GETTABLEKS                       R16 R4 K95 ["SaveRecordingDialogMessageLocalizationKey"]
-      303 SETTABLEKS                       R16 R15 K89 ["MessageLocalizationKey"]
-      305 GETTABLEKS                       R16 R4 K96 ["SaveRecordingDialogMessageLocalizationArgs"]
-      307 SETTABLEKS                       R16 R15 K90 ["MessageLocalizationArgs"]
-      309 CALL                             R13 2 1
-      310 SETTABLEKS                       R13 R12 K49 ["ChooseRecordingNamePopUp"]
-      312 CALL                             R9 3 -1
-      313 RETURN                           R9 -1
+      124 LOADN                            R15 0
+      125 LOADN                            R16 0
+      126 CALL                             R12 4 1
+      127 SETTABLEKS                       R12 R11 K21 ["Size"]
+      129 GETIMPORT                        R12 K34 [Enum.AutomaticSize.Y]
+      131 SETTABLEKS                       R12 R11 K22 ["AutomaticSize"]
+      133 GETTABLEKS                       R12 R2 K35 ["PaddingPx"]
+      135 SETTABLEKS                       R12 R11 K23 ["Padding"]
+      137 GETIMPORT                        R12 K38 [Enum.FillDirection.Vertical]
+      139 SETTABLEKS                       R12 R11 K24 ["Layout"]
+      141 GETIMPORT                        R12 K40 [UDim.new]
+      143 LOADN                            R13 0
+      144 GETTABLEKS                       R14 R2 K35 ["PaddingPx"]
+      146 CALL                             R12 2 1
+      147 SETTABLEKS                       R12 R11 K25 ["Spacing"]
+      149 GETIMPORT                        R12 K42 [Enum.HorizontalAlignment.Left]
+      151 SETTABLEKS                       R12 R11 K26 ["HorizontalAlignment"]
+      153 GETIMPORT                        R12 K44 [Enum.VerticalAlignment.Top]
+      155 SETTABLEKS                       R12 R11 K27 ["VerticalAlignment"]
+      157 DUPTABLE                         R12 K49 [{"FilterSettings", "DeviceEmulationInfoGroup", "RecordingButtonContainer", "ChooseRecordingNamePopUp"}]
+      158 GETUPVAL                         R13 2
+      159 GETTABLEKS                       R13 R13 K20 ["createElement"]
+      161 GETUPVAL                         R14 4
+      162 DUPTABLE                         R15 K54 [{["LayoutOrder"] = 1, ["Disabled"], ["RoduxStoreContext"] = "recordTabFilter"}]
+      163 SETTABLEKS                       R8 R15 K18 ["Disabled"]
+      165 CALL                             R13 2 1
+      166 SETTABLEKS                       R13 R12 K45 ["FilterSettings"]
+      168 GETUPVAL                         R13 2
+      169 GETTABLEKS                       R13 R13 K20 ["createElement"]
+      171 GETUPVAL                         R14 5
+      172 DUPTABLE                         R15 K56 [{["LayoutOrder"] = 2}]
+      173 CALL                             R13 2 1
+      174 SETTABLEKS                       R13 R12 K46 ["DeviceEmulationInfoGroup"]
+      176 GETUPVAL                         R13 2
+      177 GETTABLEKS                       R13 R13 K20 ["createElement"]
+      179 GETUPVAL                         R14 3
+      180 DUPTABLE                         R15 K60 [{["LayoutOrder"] = 3, ["Style"] = "CornerBox", ["Size"], ["AutomaticSize"], ["Layout"], ["Spacing"], ["Padding"], ["HorizontalAlignment"], ["VerticalAlignment"]}]
+      181 GETIMPORT                        R16 K62 [UDim2.fromOffset]
+      183 GETTABLEKS                       R17 R2 K63 ["UIGroupWidthPx"]
+      185 LOADN                            R18 0
+      186 CALL                             R16 2 1
+      187 SETTABLEKS                       R16 R15 K21 ["Size"]
+      189 GETIMPORT                        R16 K34 [Enum.AutomaticSize.Y]
+      191 SETTABLEKS                       R16 R15 K22 ["AutomaticSize"]
+      193 GETIMPORT                        R16 K38 [Enum.FillDirection.Vertical]
+      195 SETTABLEKS                       R16 R15 K24 ["Layout"]
+      197 GETIMPORT                        R16 K40 [UDim.new]
+      199 LOADN                            R17 0
+      200 GETTABLEKS                       R18 R2 K35 ["PaddingPx"]
+      202 CALL                             R16 2 1
+      203 SETTABLEKS                       R16 R15 K25 ["Spacing"]
+      205 GETTABLEKS                       R16 R2 K35 ["PaddingPx"]
+      207 SETTABLEKS                       R16 R15 K23 ["Padding"]
+      209 GETIMPORT                        R16 K65 [Enum.HorizontalAlignment.Center]
+      211 SETTABLEKS                       R16 R15 K26 ["HorizontalAlignment"]
+      213 GETIMPORT                        R16 K44 [Enum.VerticalAlignment.Top]
+      215 SETTABLEKS                       R16 R15 K27 ["VerticalAlignment"]
+      217 DUPTABLE                         R16 K68 [{"Button", "StatusTextLabel"}]
+      218 GETUPVAL                         R17 2
+      219 GETTABLEKS                       R17 R17 K20 ["createElement"]
+      221 GETUPVAL                         R18 6
+      222 DUPTABLE                         R19 K73 [{["Size"], ["LayoutOrder"] = 1, ["Style"] = "RoundPrimaryRecordButton", ["StyleModifier"], ["Text"], ["OnClick"]}]
+      223 GETTABLEKS                       R20 R2 K74 ["PrimaryButtonSize"]
+      225 SETTABLEKS                       R20 R19 K21 ["Size"]
+      227 SETTABLEKS                       R7 R19 K70 ["StyleModifier"]
+      229 SETTABLEKS                       R6 R19 K71 ["Text"]
+      231 GETTABLEKS                       R20 R0 K75 ["onRecordingButtonClicked"]
+      233 SETTABLEKS                       R20 R19 K72 ["OnClick"]
+      235 NEWTABLE                         R20 0 1
+      237 GETUPVAL                         R21 2
+      238 GETTABLEKS                       R21 R21 K20 ["createElement"]
+      240 GETUPVAL                         R22 7
+      241 DUPTABLE                         R23 K78 [{["Cursor"] = "PointingHand"}]
+      242 CALL                             R21 2 -1
+      243 SETLIST                          R20 R21 -1 [1]
+      245 CALL                             R17 3 1
+      246 SETTABLEKS                       R17 R16 K66 ["Button"]
+      248 GETUPVAL                         R17 2
+      249 GETTABLEKS                       R17 R17 K20 ["createElement"]
+      251 GETUPVAL                         R18 8
+      252 DUPTABLE                         R19 K81 [{["Text"], ["Size"], ["AutomaticSize"], ["LayoutOrder"] = 2, ["Style"] = "StatusTextLabel", ["TextXAlignment"], ["TextYAlignment"]}]
+      253 SETTABLEKS                       R5 R19 K71 ["Text"]
+      255 GETIMPORT                        R20 K83 [UDim2.fromScale]
+      257 LOADN                            R21 1
+      258 LOADN                            R22 0
+      259 CALL                             R20 2 1
+      260 SETTABLEKS                       R20 R19 K21 ["Size"]
+      262 GETIMPORT                        R20 K34 [Enum.AutomaticSize.Y]
+      264 SETTABLEKS                       R20 R19 K22 ["AutomaticSize"]
+      266 GETIMPORT                        R20 K84 [Enum.TextXAlignment.Left]
+      268 SETTABLEKS                       R20 R19 K79 ["TextXAlignment"]
+      270 GETIMPORT                        R20 K85 [Enum.TextYAlignment.Top]
+      272 SETTABLEKS                       R20 R19 K80 ["TextYAlignment"]
+      274 CALL                             R17 2 1
+      275 SETTABLEKS                       R17 R16 K67 ["StatusTextLabel"]
+      277 CALL                             R13 3 1
+      278 SETTABLEKS                       R13 R12 K47 ["RecordingButtonContainer"]
+      280 GETTABLEKS                       R13 R4 K86 ["SaveRecordingDialogVisible"]
+      282 JUMPIFNOT                        R13 ; [+29]
+      283 GETUPVAL                         R13 2
+      284 GETTABLEKS                       R13 R13 K20 ["createElement"]
+      286 GETUPVAL                         R14 9
+      287 DUPTABLE                         R15 K92 [{"DefaultInputValue", "OnSaveButtonPressed", "OnCancelButtonPressed", "MessageLocalizationKey", "MessageLocalizationArgs"}]
+      288 LOADK                            R18 K6 ["RecordTabView"]
+      289 LOADK                            R19 K93 ["DefaultRecordingName"]
+      290 NAMECALL                         R16 R3 K8 ["getText"]
+      292 CALL                             R16 3 1
+      293 SETTABLEKS                       R16 R15 K87 ["DefaultInputValue"]
+      295 GETTABLEKS                       R16 R0 K94 ["onSaveRecordingDialogSave"]
+      297 SETTABLEKS                       R16 R15 K88 ["OnSaveButtonPressed"]
+      299 GETTABLEKS                       R16 R0 K95 ["onSaveRecordingDialogCancel"]
+      301 SETTABLEKS                       R16 R15 K89 ["OnCancelButtonPressed"]
+      303 GETTABLEKS                       R16 R4 K96 ["SaveRecordingDialogMessageLocalizationKey"]
+      305 SETTABLEKS                       R16 R15 K90 ["MessageLocalizationKey"]
+      307 GETTABLEKS                       R16 R4 K97 ["SaveRecordingDialogMessageLocalizationArgs"]
+      309 SETTABLEKS                       R16 R15 K91 ["MessageLocalizationArgs"]
+      311 CALL                             R13 2 1
+      312 SETTABLEKS                       R13 R12 K48 ["ChooseRecordingNamePopUp"]
+      314 CALL                             R9 3 -1
+      315 RETURN                           R9 -1
 
 PROTO_8:
         0 DUPTABLE                         R2 K1 [{"PluginState"}]

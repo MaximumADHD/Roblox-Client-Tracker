@@ -131,17 +131,19 @@ PROTO_3:
        84 SETTABLEKS                       R6 R17 K28 ["items"]
        86 SETTABLEKS                       R5 R17 K29 ["onItemClicked"]
        88 SETTABLEKS                       R3 R17 K32 ["selectedDropDownIndex"]
-       90 GETIMPORT                        R18 K37 [UDim2.fromOffset]
-       92 LOADN                            R19 225
-       93 LOADN                            R20 40
-       94 CALL                             R18 2 1
-       95 SETTABLEKS                       R18 R17 K9 ["Size"]
-       97 CALL                             R15 2 1
-       98 SETTABLEKS                       R15 R14 K24 ["FiatPriceDropdown"]
-      100 CALL                             R11 3 1
-      101 SETTABLEKS                       R11 R10 K15 ["TitledFrame"]
-      103 CALL                             R7 3 -1
-      104 RETURN                           R7 -1
+       90 GETIMPORT                        R18 K13 [UDim2.new]
+       92 LOADN                            R19 0
+       93 LOADN                            R20 225
+       94 LOADN                            R21 0
+       95 LOADN                            R22 40
+       96 CALL                             R18 4 1
+       97 SETTABLEKS                       R18 R17 K9 ["Size"]
+       99 CALL                             R15 2 1
+      100 SETTABLEKS                       R15 R14 K24 ["FiatPriceDropdown"]
+      102 CALL                             R11 3 1
+      103 SETTABLEKS                       R11 R10 K15 ["TitledFrame"]
+      105 CALL                             R7 3 -1
+      106 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

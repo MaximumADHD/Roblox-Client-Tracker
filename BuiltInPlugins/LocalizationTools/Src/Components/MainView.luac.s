@@ -89,74 +89,76 @@ PROTO_0:
       129 GETTABLEKS                       R5 R5 K10 ["createElement"]
       131 LOADK                            R6 K22 ["Frame"]
       132 DUPTABLE                         R7 K35 [{["Size"], ["BackgroundTransparency"] = 1, ["Position"]}]
-      133 GETIMPORT                        R8 K37 [UDim2.fromScale]
+      133 GETIMPORT                        R8 K30 [UDim2.new]
       135 LOADN                            R9 1
-      136 LOADN                            R10 1
-      137 CALL                             R8 2 1
-      138 SETTABLEKS                       R8 R7 K26 ["Size"]
-      140 GETIMPORT                        R8 K30 [UDim2.new]
-      142 LOADN                            R9 0
-      143 LOADN                            R10 0
-      144 LOADN                            R11 0
-      145 LOADN                            R12 0
-      146 CALL                             R8 4 1
-      147 SETTABLEKS                       R8 R7 K34 ["Position"]
-      149 DUPTABLE                         R8 K41 [{"MessageFrame", "ScrollingFrame", "ProgressSpinner"}]
-      150 GETUPVAL                         R9 1
-      151 GETTABLEKS                       R9 R9 K10 ["createElement"]
-      153 GETUPVAL                         R10 6
-      154 CALL                             R9 1 1
-      155 SETTABLEKS                       R9 R8 K38 ["MessageFrame"]
-      157 GETUPVAL                         R9 1
-      158 GETTABLEKS                       R9 R9 K10 ["createElement"]
-      160 LOADK                            R10 K39 ["ScrollingFrame"]
-      161 DUPTABLE                         R11 K49 [{["BackgroundColor3"], ["BackgroundTransparency"] = 0, ["BorderColor3"], ["BorderSizePixel"] = 1, ["CanvasSize"], ["ClipsDescendants"] = True, ["ScrollBarImageTransparency"] = 0, ["ScrollBarImageColor3"], ["ScrollingDirection"], ["Size"]}]
-      162 GETTABLEKS                       R12 R2 K50 ["ScrollingFrameackground"]
-      164 SETTABLEKS                       R12 R11 K23 ["BackgroundColor3"]
-      166 GETTABLEKS                       R12 R2 K51 ["ScrollBarBorderColor"]
-      168 SETTABLEKS                       R12 R11 K42 ["BorderColor3"]
-      170 GETIMPORT                        R12 K30 [UDim2.new]
-      172 LOADN                            R13 1
-      173 LOADN                            R14 0
-      174 LOADN                            R15 0
-      175 GETTABLEKS                       R16 R2 K52 ["ScrollingFrameCanvasHeight"]
-      177 CALL                             R12 4 1
-      178 SETTABLEKS                       R12 R11 K43 ["CanvasSize"]
-      180 GETTABLEKS                       R12 R2 K53 ["ScrollBarColor"]
-      182 SETTABLEKS                       R12 R11 K47 ["ScrollBarImageColor3"]
-      184 GETIMPORT                        R12 K56 [Enum.ScrollingDirection.XY]
-      186 SETTABLEKS                       R12 R11 K48 ["ScrollingDirection"]
-      188 GETIMPORT                        R12 K30 [UDim2.new]
-      190 LOADN                            R13 1
-      191 LOADN                            R14 0
-      192 LOADN                            R15 1
-      193 GETTABLEKS                       R17 R2 K57 ["ScrollingFrameHeight"]
-      195 SUBK                             R16 R17 K33 [1]
-      196 CALL                             R12 4 1
-      197 SETTABLEKS                       R12 R11 K26 ["Size"]
-      199 DUPTABLE                         R12 K59 [{"Container"}]
-      200 GETUPVAL                         R13 1
-      201 GETTABLEKS                       R13 R13 K10 ["createElement"]
-      203 GETUPVAL                         R14 7
-      204 DUPTABLE                         R15 K65 [{["Style"] = "Box", ["AutomaticSize"], ["HorizontalAlignment"], ["Layout"]}]
-      205 GETIMPORT                        R16 K67 [Enum.AutomaticSize.Y]
-      207 SETTABLEKS                       R16 R15 K62 ["AutomaticSize"]
-      209 GETIMPORT                        R16 K69 [Enum.HorizontalAlignment.Left]
-      211 SETTABLEKS                       R16 R15 K63 ["HorizontalAlignment"]
-      213 GETIMPORT                        R16 K72 [Enum.FillDirection.Vertical]
-      215 SETTABLEKS                       R16 R15 K64 ["Layout"]
-      217 MOVE                             R16 R4
-      218 CALL                             R13 3 1
-      219 SETTABLEKS                       R13 R12 K58 ["Container"]
-      221 CALL                             R9 3 1
-      222 SETTABLEKS                       R9 R8 K39 ["ScrollingFrame"]
-      224 GETUPVAL                         R9 1
-      225 GETTABLEKS                       R9 R9 K10 ["createElement"]
-      227 GETUPVAL                         R10 8
-      228 CALL                             R9 1 1
-      229 SETTABLEKS                       R9 R8 K40 ["ProgressSpinner"]
-      231 CALL                             R5 3 -1
-      232 RETURN                           R5 -1
+      136 LOADN                            R10 0
+      137 LOADN                            R11 1
+      138 LOADN                            R12 0
+      139 CALL                             R8 4 1
+      140 SETTABLEKS                       R8 R7 K26 ["Size"]
+      142 GETIMPORT                        R8 K30 [UDim2.new]
+      144 LOADN                            R9 0
+      145 LOADN                            R10 0
+      146 LOADN                            R11 0
+      147 LOADN                            R12 0
+      148 CALL                             R8 4 1
+      149 SETTABLEKS                       R8 R7 K34 ["Position"]
+      151 DUPTABLE                         R8 K39 [{"MessageFrame", "ScrollingFrame", "ProgressSpinner"}]
+      152 GETUPVAL                         R9 1
+      153 GETTABLEKS                       R9 R9 K10 ["createElement"]
+      155 GETUPVAL                         R10 6
+      156 CALL                             R9 1 1
+      157 SETTABLEKS                       R9 R8 K36 ["MessageFrame"]
+      159 GETUPVAL                         R9 1
+      160 GETTABLEKS                       R9 R9 K10 ["createElement"]
+      162 LOADK                            R10 K37 ["ScrollingFrame"]
+      163 DUPTABLE                         R11 K47 [{["BackgroundColor3"], ["BackgroundTransparency"] = 0, ["BorderColor3"], ["BorderSizePixel"] = 1, ["CanvasSize"], ["ClipsDescendants"] = True, ["ScrollBarImageTransparency"] = 0, ["ScrollBarImageColor3"], ["ScrollingDirection"], ["Size"]}]
+      164 GETTABLEKS                       R12 R2 K48 ["ScrollingFrameackground"]
+      166 SETTABLEKS                       R12 R11 K23 ["BackgroundColor3"]
+      168 GETTABLEKS                       R12 R2 K49 ["ScrollBarBorderColor"]
+      170 SETTABLEKS                       R12 R11 K40 ["BorderColor3"]
+      172 GETIMPORT                        R12 K30 [UDim2.new]
+      174 LOADN                            R13 1
+      175 LOADN                            R14 0
+      176 LOADN                            R15 0
+      177 GETTABLEKS                       R16 R2 K50 ["ScrollingFrameCanvasHeight"]
+      179 CALL                             R12 4 1
+      180 SETTABLEKS                       R12 R11 K41 ["CanvasSize"]
+      182 GETTABLEKS                       R12 R2 K51 ["ScrollBarColor"]
+      184 SETTABLEKS                       R12 R11 K45 ["ScrollBarImageColor3"]
+      186 GETIMPORT                        R12 K54 [Enum.ScrollingDirection.XY]
+      188 SETTABLEKS                       R12 R11 K46 ["ScrollingDirection"]
+      190 GETIMPORT                        R12 K30 [UDim2.new]
+      192 LOADN                            R13 1
+      193 LOADN                            R14 0
+      194 LOADN                            R15 1
+      195 GETTABLEKS                       R17 R2 K55 ["ScrollingFrameHeight"]
+      197 SUBK                             R16 R17 K33 [1]
+      198 CALL                             R12 4 1
+      199 SETTABLEKS                       R12 R11 K26 ["Size"]
+      201 DUPTABLE                         R12 K57 [{"Container"}]
+      202 GETUPVAL                         R13 1
+      203 GETTABLEKS                       R13 R13 K10 ["createElement"]
+      205 GETUPVAL                         R14 7
+      206 DUPTABLE                         R15 K63 [{["Style"] = "Box", ["AutomaticSize"], ["HorizontalAlignment"], ["Layout"]}]
+      207 GETIMPORT                        R16 K65 [Enum.AutomaticSize.Y]
+      209 SETTABLEKS                       R16 R15 K60 ["AutomaticSize"]
+      211 GETIMPORT                        R16 K67 [Enum.HorizontalAlignment.Left]
+      213 SETTABLEKS                       R16 R15 K61 ["HorizontalAlignment"]
+      215 GETIMPORT                        R16 K70 [Enum.FillDirection.Vertical]
+      217 SETTABLEKS                       R16 R15 K62 ["Layout"]
+      219 MOVE                             R16 R4
+      220 CALL                             R13 3 1
+      221 SETTABLEKS                       R13 R12 K56 ["Container"]
+      223 CALL                             R9 3 1
+      224 SETTABLEKS                       R9 R8 K37 ["ScrollingFrame"]
+      226 GETUPVAL                         R9 1
+      227 GETTABLEKS                       R9 R9 K10 ["createElement"]
+      229 GETUPVAL                         R10 8
+      230 CALL                             R9 1 1
+      231 SETTABLEKS                       R9 R8 K38 ["ProgressSpinner"]
+      233 CALL                             R5 3 -1
+      234 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -136,76 +136,68 @@ PROTO_4:
        10 CALL                             R1 2 0
        11 GETUPVAL                         R1 1
        12 CALL                             R1 0 1
-       13 JUMPIF                           R1 ; [+9]
+       13 JUMPIF                           R1 ; [+6]
        14 GETUPVAL                         R1 2
        15 CALL                             R1 0 1
-       16 JUMPIF                           R1 ; [+6]
+       16 JUMPIF                           R1 ; [+3]
        17 GETUPVAL                         R1 3
        18 CALL                             R1 0 1
-       19 JUMPIF                           R1 ; [+3]
-       20 GETUPVAL                         R1 4
-       21 CALL                             R1 0 1
-       22 JUMPIFNOT                        R1 ; [+70]
-       23 DUPTABLE                         R1 K12 [{"CharacterControllerMode", "EnableClimbing", "EnableFallingDown", "EnableGettingUp", "EnableJumping", "EnableRunning", "EnableSitting", "EnableSwimming"}]
-       24 GETTABLEKS                       R2 R0 K4 ["CharacterControllerMode"]
-       26 SETTABLEKS                       R2 R1 K4 ["CharacterControllerMode"]
-       28 GETTABLEKS                       R2 R0 K5 ["EnableClimbing"]
-       30 SETTABLEKS                       R2 R1 K5 ["EnableClimbing"]
-       32 GETTABLEKS                       R2 R0 K6 ["EnableFallingDown"]
-       34 SETTABLEKS                       R2 R1 K6 ["EnableFallingDown"]
-       36 GETTABLEKS                       R2 R0 K7 ["EnableGettingUp"]
-       38 SETTABLEKS                       R2 R1 K7 ["EnableGettingUp"]
-       40 GETTABLEKS                       R2 R0 K8 ["EnableJumping"]
-       42 SETTABLEKS                       R2 R1 K8 ["EnableJumping"]
-       44 GETTABLEKS                       R2 R0 K9 ["EnableRunning"]
-       46 SETTABLEKS                       R2 R1 K9 ["EnableRunning"]
-       48 GETTABLEKS                       R2 R0 K10 ["EnableSitting"]
-       50 SETTABLEKS                       R2 R1 K10 ["EnableSitting"]
-       52 GETTABLEKS                       R2 R0 K11 ["EnableSwimming"]
-       54 SETTABLEKS                       R2 R1 K11 ["EnableSwimming"]
-       56 GETUPVAL                         R2 1
-       57 CALL                             R2 0 1
-       58 JUMPIFNOT                        R2 ; [+8]
-       59 GETTABLEKS                       R2 R0 K13 ["EnableCrouching"]
-       61 SETTABLEKS                       R2 R1 K13 ["EnableCrouching"]
-       63 GETTABLEKS                       R2 R0 K14 ["EnableSprinting"]
-       65 SETTABLEKS                       R2 R1 K14 ["EnableSprinting"]
-       67 GETUPVAL                         R2 3
-       68 CALL                             R2 0 1
-       69 JUMPIFNOT                        R2 ; [+4]
-       70 GETTABLEKS                       R2 R0 K15 ["EnableTurning"]
-       72 SETTABLEKS                       R2 R1 K15 ["EnableTurning"]
-       74 GETUPVAL                         R2 4
-       75 CALL                             R2 0 1
-       76 JUMPIFNOT                        R2 ; [+4]
-       77 GETTABLEKS                       R2 R0 K16 ["HighFidelityMotionEnabled"]
-       79 SETTABLEKS                       R2 R1 K16 ["HighFidelityMotionEnabled"]
-       81 GETUPVAL                         R2 2
-       82 CALL                             R2 0 1
-       83 JUMPIFNOT                        R2 ; [+8]
-       84 GETTABLEKS                       R2 R0 K17 ["EnableHolding"]
-       86 SETTABLEKS                       R2 R1 K17 ["EnableHolding"]
-       88 GETTABLEKS                       R2 R0 K18 ["EnableReaching"]
-       90 SETTABLEKS                       R2 R1 K18 ["EnableReaching"]
-       92 RETURN                           R1 1
-       93 DUPTABLE                         R1 K19 [{"CharacterControllerMode", "EnableRunning", "EnableJumping", "EnableSitting", "EnableFallingDown", "EnableGettingUp", "EnableClimbing", "EnableSwimming"}]
-       94 GETTABLEKS                       R2 R0 K4 ["CharacterControllerMode"]
-       96 SETTABLEKS                       R2 R1 K4 ["CharacterControllerMode"]
-       98 GETTABLEKS                       R2 R0 K9 ["EnableRunning"]
-      100 SETTABLEKS                       R2 R1 K9 ["EnableRunning"]
-      102 GETTABLEKS                       R2 R0 K8 ["EnableJumping"]
-      104 SETTABLEKS                       R2 R1 K8 ["EnableJumping"]
-      106 GETTABLEKS                       R2 R0 K10 ["EnableSitting"]
-      108 SETTABLEKS                       R2 R1 K10 ["EnableSitting"]
-      110 GETTABLEKS                       R2 R0 K6 ["EnableFallingDown"]
-      112 SETTABLEKS                       R2 R1 K6 ["EnableFallingDown"]
-      114 GETTABLEKS                       R2 R0 K7 ["EnableGettingUp"]
-      116 SETTABLEKS                       R2 R1 K7 ["EnableGettingUp"]
-      118 GETTABLEKS                       R2 R0 K5 ["EnableClimbing"]
-      120 SETTABLEKS                       R2 R1 K5 ["EnableClimbing"]
-      122 GETTABLEKS                       R2 R0 K11 ["EnableSwimming"]
-      124 SETTABLEKS                       R2 R1 K11 ["EnableSwimming"]
-      126 RETURN                           R1 1
+       19 JUMPIFNOT                        R1 ; [+63]
+       20 DUPTABLE                         R1 K12 [{"CharacterControllerMode", "EnableClimbing", "EnableFallingDown", "EnableGettingUp", "EnableJumping", "EnableRunning", "EnableSitting", "EnableSwimming"}]
+       21 GETTABLEKS                       R2 R0 K4 ["CharacterControllerMode"]
+       23 SETTABLEKS                       R2 R1 K4 ["CharacterControllerMode"]
+       25 GETTABLEKS                       R2 R0 K5 ["EnableClimbing"]
+       27 SETTABLEKS                       R2 R1 K5 ["EnableClimbing"]
+       29 GETTABLEKS                       R2 R0 K6 ["EnableFallingDown"]
+       31 SETTABLEKS                       R2 R1 K6 ["EnableFallingDown"]
+       33 GETTABLEKS                       R2 R0 K7 ["EnableGettingUp"]
+       35 SETTABLEKS                       R2 R1 K7 ["EnableGettingUp"]
+       37 GETTABLEKS                       R2 R0 K8 ["EnableJumping"]
+       39 SETTABLEKS                       R2 R1 K8 ["EnableJumping"]
+       41 GETTABLEKS                       R2 R0 K9 ["EnableRunning"]
+       43 SETTABLEKS                       R2 R1 K9 ["EnableRunning"]
+       45 GETTABLEKS                       R2 R0 K10 ["EnableSitting"]
+       47 SETTABLEKS                       R2 R1 K10 ["EnableSitting"]
+       49 GETTABLEKS                       R2 R0 K11 ["EnableSwimming"]
+       51 SETTABLEKS                       R2 R1 K11 ["EnableSwimming"]
+       53 GETUPVAL                         R2 1
+       54 CALL                             R2 0 1
+       55 JUMPIFNOT                        R2 ; [+8]
+       56 GETTABLEKS                       R2 R0 K13 ["EnableCrouching"]
+       58 SETTABLEKS                       R2 R1 K13 ["EnableCrouching"]
+       60 GETTABLEKS                       R2 R0 K14 ["EnableSprinting"]
+       62 SETTABLEKS                       R2 R1 K14 ["EnableSprinting"]
+       64 GETUPVAL                         R2 3
+       65 CALL                             R2 0 1
+       66 JUMPIFNOT                        R2 ; [+4]
+       67 GETTABLEKS                       R2 R0 K15 ["EnableTurning"]
+       69 SETTABLEKS                       R2 R1 K15 ["EnableTurning"]
+       71 GETUPVAL                         R2 2
+       72 CALL                             R2 0 1
+       73 JUMPIFNOT                        R2 ; [+8]
+       74 GETTABLEKS                       R2 R0 K16 ["EnableHolding"]
+       76 SETTABLEKS                       R2 R1 K16 ["EnableHolding"]
+       78 GETTABLEKS                       R2 R0 K17 ["EnableReaching"]
+       80 SETTABLEKS                       R2 R1 K17 ["EnableReaching"]
+       82 RETURN                           R1 1
+       83 DUPTABLE                         R1 K18 [{"CharacterControllerMode", "EnableRunning", "EnableJumping", "EnableSitting", "EnableFallingDown", "EnableGettingUp", "EnableClimbing", "EnableSwimming"}]
+       84 GETTABLEKS                       R2 R0 K4 ["CharacterControllerMode"]
+       86 SETTABLEKS                       R2 R1 K4 ["CharacterControllerMode"]
+       88 GETTABLEKS                       R2 R0 K9 ["EnableRunning"]
+       90 SETTABLEKS                       R2 R1 K9 ["EnableRunning"]
+       92 GETTABLEKS                       R2 R0 K8 ["EnableJumping"]
+       94 SETTABLEKS                       R2 R1 K8 ["EnableJumping"]
+       96 GETTABLEKS                       R2 R0 K10 ["EnableSitting"]
+       98 SETTABLEKS                       R2 R1 K10 ["EnableSitting"]
+      100 GETTABLEKS                       R2 R0 K6 ["EnableFallingDown"]
+      102 SETTABLEKS                       R2 R1 K6 ["EnableFallingDown"]
+      104 GETTABLEKS                       R2 R0 K7 ["EnableGettingUp"]
+      106 SETTABLEKS                       R2 R1 K7 ["EnableGettingUp"]
+      108 GETTABLEKS                       R2 R0 K5 ["EnableClimbing"]
+      110 SETTABLEKS                       R2 R1 K5 ["EnableClimbing"]
+      112 GETTABLEKS                       R2 R0 K11 ["EnableSwimming"]
+      114 SETTABLEKS                       R2 R1 K11 ["EnableSwimming"]
+      116 RETURN                           R1 1
 
 PROTO_5:
         0 GETUPVAL                         R0 0
@@ -473,64 +465,58 @@ MAIN:
        57 GETIMPORT                        R6 K9 [require]
        59 GETTABLEKS                       R7 R0 K10 ["Src"]
        61 GETTABLEKS                       R7 R7 K17 ["Flags"]
-       63 GETTABLEKS                       R7 R7 K19 ["getEngineFeatureAvatarSettingsHighFidelityMotion"]
+       63 GETTABLEKS                       R7 R7 K19 ["getEngineFeatureAvatarSettingsHitbox"]
        65 CALL                             R6 1 1
        66 GETIMPORT                        R7 K9 [require]
        68 GETTABLEKS                       R8 R0 K10 ["Src"]
        70 GETTABLEKS                       R8 R8 K17 ["Flags"]
-       72 GETTABLEKS                       R8 R8 K20 ["getEngineFeatureAvatarSettingsHitbox"]
+       72 GETTABLEKS                       R8 R8 K20 ["getEngineFeatureAvatarSettingsSpawnEffects"]
        74 CALL                             R7 1 1
        75 GETIMPORT                        R8 K9 [require]
        77 GETTABLEKS                       R9 R0 K10 ["Src"]
        79 GETTABLEKS                       R9 R9 K17 ["Flags"]
-       81 GETTABLEKS                       R9 R9 K21 ["getEngineFeatureAvatarSettingsSpawnEffects"]
+       81 GETTABLEKS                       R9 R9 K21 ["getFFlagAvatarSettingsCrouchSprintStrafe"]
        83 CALL                             R8 1 1
        84 GETIMPORT                        R9 K9 [require]
        86 GETTABLEKS                       R10 R0 K10 ["Src"]
        88 GETTABLEKS                       R10 R10 K17 ["Flags"]
-       90 GETTABLEKS                       R10 R10 K22 ["getFFlagAvatarSettingsCrouchSprintStrafe"]
+       90 GETTABLEKS                       R10 R10 K22 ["getFFlagAvatarSettingsReachHold"]
        92 CALL                             R9 1 1
        93 GETIMPORT                        R10 K9 [require]
        95 GETTABLEKS                       R11 R0 K10 ["Src"]
        97 GETTABLEKS                       R11 R11 K17 ["Flags"]
-       99 GETTABLEKS                       R11 R11 K23 ["getFFlagAvatarSettingsReachHold"]
+       99 GETTABLEKS                       R11 R11 K23 ["getFFlagAvatarSettingsTurning"]
       101 CALL                             R10 1 1
-      102 GETIMPORT                        R11 K9 [require]
-      104 GETTABLEKS                       R12 R0 K10 ["Src"]
-      106 GETTABLEKS                       R12 R12 K17 ["Flags"]
-      108 GETTABLEKS                       R12 R12 K24 ["getFFlagAvatarSettingsTurning"]
-      110 CALL                             R11 1 1
-      111 DUPCLOSURE                       R12 K25 [PROTO_0]
-      112 DUPCLOSURE                       R13 K26 [PROTO_1]
-      113 CAPTURE                          VAL R4
-      114 DUPCLOSURE                       R14 K27 [PROTO_2]
-      115 CAPTURE                          VAL R4
-      116 DUPCLOSURE                       R15 K28 [PROTO_3]
+      102 DUPCLOSURE                       R11 K24 [PROTO_0]
+      103 DUPCLOSURE                       R12 K25 [PROTO_1]
+      104 CAPTURE                          VAL R4
+      105 DUPCLOSURE                       R13 K26 [PROTO_2]
+      106 CAPTURE                          VAL R4
+      107 DUPCLOSURE                       R14 K27 [PROTO_3]
+      108 CAPTURE                          VAL R4
+      109 CAPTURE                          VAL R5
+      110 CAPTURE                          VAL R6
+      111 DUPCLOSURE                       R15 K28 [PROTO_4]
+      112 CAPTURE                          VAL R4
+      113 CAPTURE                          VAL R8
+      114 CAPTURE                          VAL R9
+      115 CAPTURE                          VAL R10
+      116 DUPCLOSURE                       R16 K29 [PROTO_5]
       117 CAPTURE                          VAL R4
-      118 CAPTURE                          VAL R5
-      119 CAPTURE                          VAL R7
-      120 DUPCLOSURE                       R16 K29 [PROTO_4]
-      121 CAPTURE                          VAL R4
-      122 CAPTURE                          VAL R9
-      123 CAPTURE                          VAL R10
-      124 CAPTURE                          VAL R11
-      125 CAPTURE                          VAL R6
-      126 DUPCLOSURE                       R17 K30 [PROTO_5]
-      127 CAPTURE                          VAL R4
-      128 DUPCLOSURE                       R18 K31 [PROTO_6]
-      129 CAPTURE                          VAL R4
-      130 CAPTURE                          VAL R8
-      131 DUPCLOSURE                       R19 K32 [PROTO_7]
-      132 CAPTURE                          VAL R4
-      133 DUPCLOSURE                       R20 K33 [PROTO_8]
-      134 CAPTURE                          VAL R1
-      135 DUPCLOSURE                       R21 K34 [PROTO_9]
-      136 CAPTURE                          VAL R4
-      137 CAPTURE                          VAL R14
-      138 CAPTURE                          VAL R15
-      139 CAPTURE                          VAL R16
-      140 CAPTURE                          VAL R17
-      141 CAPTURE                          VAL R18
-      142 CAPTURE                          VAL R19
-      143 CAPTURE                          VAL R1
-      144 RETURN                           R21 1
+      118 DUPCLOSURE                       R17 K30 [PROTO_6]
+      119 CAPTURE                          VAL R4
+      120 CAPTURE                          VAL R7
+      121 DUPCLOSURE                       R18 K31 [PROTO_7]
+      122 CAPTURE                          VAL R4
+      123 DUPCLOSURE                       R19 K32 [PROTO_8]
+      124 CAPTURE                          VAL R1
+      125 DUPCLOSURE                       R20 K33 [PROTO_9]
+      126 CAPTURE                          VAL R4
+      127 CAPTURE                          VAL R13
+      128 CAPTURE                          VAL R14
+      129 CAPTURE                          VAL R15
+      130 CAPTURE                          VAL R16
+      131 CAPTURE                          VAL R17
+      132 CAPTURE                          VAL R18
+      133 CAPTURE                          VAL R1
+      134 RETURN                           R20 1

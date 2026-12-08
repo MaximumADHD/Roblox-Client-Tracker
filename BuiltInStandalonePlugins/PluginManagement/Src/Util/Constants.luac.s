@@ -1,6 +1,6 @@
 MAIN:
         0 PREPVARARGS                      0
-        1 NEWTABLE                         R0 64 0
+        1 NEWTABLE                         R0 32 0
         3 LOADN                            R1 250
         4 SETTABLEKS                       R1 R0 K0 ["HEADER_TITLE_WIDTH"]
         6 LOADN                            R1 100
@@ -63,34 +63,22 @@ MAIN:
        91 GETTABLEKS                       R3 R0 K16 ["PLUGIN_UPDATE_HEIGHT"]
        93 ADD                              R1 R2 R3
        94 SETTABLEKS                       R1 R0 K21 ["PLUGIN_ENTRY_HEIGHT"]
-       96 LOADN                            R5 2
-       97 GETTABLEKS                       R6 R0 K8 ["PLUGIN_ENTRY_PADDING"]
-       99 MUL                              R4 R5 R6
-      100 GETTABLEKS                       R5 R0 K20 ["PLUGIN_ENTRY_INNER_VERTICAL_PADDING"]
-      102 ADD                              R3 R4 R5
-      103 GETTABLEKS                       R4 R0 K12 ["PLUGIN_NAME_HEIGHT"]
-      105 ADD                              R2 R3 R4
-      106 GETTABLEKS                       R3 R0 K15 ["PLUGIN_HTTP_REQUEST_OVERVIEW_HEIGHT"]
-      108 ADD                              R1 R2 R3
-      109 SETTABLEKS                       R1 R0 K22 ["LOCAL_PLUGIN_ENTRY_HEIGHT"]
-      111 LOADN                            R1 40
-      112 SETTABLEKS                       R1 R0 K23 ["TOGGLE_BUTTON_WIDTH"]
-      114 LOADN                            R1 24
-      115 SETTABLEKS                       R1 R0 K24 ["TOGGLE_BUTTON_HEIGHT"]
-      117 LOADN                            R1 18
-      118 SETTABLEKS                       R1 R0 K25 ["HTTP_OVERVIEW_ICON_SIZE"]
-      120 LOADN                            R1 32
-      121 SETTABLEKS                       R1 R0 K26 ["DETAILS_THUMBNAIL_SIZE"]
-      123 LOADN                            R1 170
-      124 SETTABLEKS                       R1 R0 K27 ["LIST_ITEM_TITLE_WIDTH"]
-      126 DUPTABLE                         R1 K30 [{["HttpService"] = "HttpService", ["ScriptInjection"] = "ScriptInjection"}]
-      127 SETTABLEKS                       R1 R0 K31 ["PERMISSION_TYPES"]
-      129 LOADN                            R1 -2
-      130 SETTABLEKS                       R1 R0 K32 ["LOCAL_PLUGIN_ASSET_ID"]
-      132 LOADN                            R1 12
-      133 SETTABLEKS                       R1 R0 K33 ["SCROLLBAR_WIDTH_ADJUSTMENT"]
-      135 DUPTABLE                         R1 K36 [{["Main"] = "Main", ["Detail"] = "Detail"}]
-      136 SETTABLEKS                       R1 R0 K37 ["APP_PAGE"]
-      138 LOADN                            R1 30
-      139 SETTABLEKS                       R1 R0 K38 ["SUBTITLE_PADDING"]
-      141 RETURN                           R0 1
+       96 LOADN                            R1 40
+       97 SETTABLEKS                       R1 R0 K22 ["TOGGLE_BUTTON_WIDTH"]
+       99 LOADN                            R1 24
+      100 SETTABLEKS                       R1 R0 K23 ["TOGGLE_BUTTON_HEIGHT"]
+      102 LOADN                            R1 18
+      103 SETTABLEKS                       R1 R0 K24 ["HTTP_OVERVIEW_ICON_SIZE"]
+      105 LOADN                            R1 32
+      106 SETTABLEKS                       R1 R0 K25 ["DETAILS_THUMBNAIL_SIZE"]
+      108 LOADN                            R1 170
+      109 SETTABLEKS                       R1 R0 K26 ["LIST_ITEM_TITLE_WIDTH"]
+      111 DUPTABLE                         R1 K29 [{["HttpService"] = "HttpService", ["ScriptInjection"] = "ScriptInjection"}]
+      112 SETTABLEKS                       R1 R0 K30 ["PERMISSION_TYPES"]
+      114 LOADN                            R1 12
+      115 SETTABLEKS                       R1 R0 K31 ["SCROLLBAR_WIDTH_ADJUSTMENT"]
+      117 DUPTABLE                         R1 K34 [{["Main"] = "Main", ["Detail"] = "Detail"}]
+      118 SETTABLEKS                       R1 R0 K35 ["APP_PAGE"]
+      120 LOADN                            R1 30
+      121 SETTABLEKS                       R1 R0 K36 ["SUBTITLE_PADDING"]
+      123 RETURN                           R0 1

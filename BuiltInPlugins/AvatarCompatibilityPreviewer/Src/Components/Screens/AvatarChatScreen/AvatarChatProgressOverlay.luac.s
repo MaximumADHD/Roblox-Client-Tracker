@@ -443,9 +443,9 @@ PROTO_11:
       316 LOADNIL                          R19
       317 SETTABLEKS                       R19 R18 K51 ["ProgressCard"]
       319 GETTABLEKS                       R20 R0 K3 ["phase"]
-      321 JUMPIFNOTEQKS                    R20 K4 ["generating3D"] ; [+124]
+      321 JUMPIFNOTEQKS                    R20 K4 ["generating3D"] ; [+134]
       323 GETTABLEKS                       R20 R4 K79 ["enabled"]
-      325 JUMPIFNOT                        R20 ; [+120]
+      325 JUMPIFNOT                        R20 ; [+130]
       326 GETUPVAL                         R19 6
       327 GETTABLEKS                       R19 R19 K10 ["createElement"]
       329 GETUPVAL                         R20 15
@@ -474,84 +474,94 @@ PROTO_11:
       363 GETUPVAL                         R24 15
       364 GETTABLEKS                       R24 R24 K32 ["Content"]
       366 DUPTABLE                         R25 K96 [{"LayoutOrder"}]
-      367 MOVE                             R26 R2
-      368 CALL                             R26 0 1
-      369 SETTABLEKS                       R26 R25 K56 ["LayoutOrder"]
-      371 DUPTABLE                         R26 K97 [{"Text"}]
-      372 GETUPVAL                         R27 6
-      373 GETTABLEKS                       R27 R27 K10 ["createElement"]
-      375 GETUPVAL                         R28 12
-      376 DUPTABLE                         R29 K99 [{["Text"], ["tag"] = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default"}]
-      377 LOADK                            R32 K59 ["AvatarChatScreen"]
-      378 LOADK                            R33 K100 ["CancelPromptConfirmText"]
-      379 NAMECALL                         R30 R1 K61 ["getText"]
-      381 CALL                             R30 3 1
-      382 SETTABLEKS                       R30 R29 K57 ["Text"]
-      384 CALL                             R27 2 1
-      385 SETTABLEKS                       R27 R26 K57 ["Text"]
-      387 CALL                             R23 3 1
-      388 SETTABLEKS                       R23 R22 K32 ["Content"]
-      390 GETUPVAL                         R23 6
-      391 GETTABLEKS                       R23 R23 K10 ["createElement"]
-      393 GETUPVAL                         R24 15
-      394 GETTABLEKS                       R24 R24 K91 ["Actions"]
-      396 DUPTABLE                         R25 K102 [{"LayoutOrder", "actions"}]
-      397 MOVE                             R26 R2
-      398 CALL                             R26 0 1
-      399 SETTABLEKS                       R26 R25 K56 ["LayoutOrder"]
-      401 NEWTABLE                         R26 0 2
-      403 LOADK                            R30 K103 ["AvatarScreen"]
-      404 LOADK                            R31 K104 ["CancelPromptYes"]
-      405 NAMECALL                         R28 R1 K61 ["getText"]
-      407 CALL                             R28 3 1
-      408 GETUPVAL                         R29 17
-      409 GETTABLEKS                       R29 R29 K105 ["Alert"]
-      411 GETTABLEKS                       R30 R0 K76 ["onCancel"]
-      413 DUPTABLE                         R27 K112 [{["icon"] = , ["inputDelay"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
-      414 SETTABLEKS                       R28 R27 K93 ["text"]
-      416 SETTABLEKS                       R29 R27 K110 ["variant"]
-      418 SETTABLEKS                       R30 R27 K111 ["onActivated"]
-      420 LOADK                            R31 K103 ["AvatarScreen"]
-      421 LOADK                            R32 K113 ["CancelPromptNo"]
-      422 NAMECALL                         R29 R1 K61 ["getText"]
-      424 CALL                             R29 3 1
-      425 GETUPVAL                         R30 17
-      426 GETTABLEKS                       R30 R30 K114 ["Standard"]
-      428 GETTABLEKS                       R31 R4 K90 ["disable"]
-      430 DUPTABLE                         R28 K112 [{["icon"] = , ["inputDelay"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
-      431 SETTABLEKS                       R29 R28 K93 ["text"]
-      433 SETTABLEKS                       R30 R28 K110 ["variant"]
-      435 SETTABLEKS                       R31 R28 K111 ["onActivated"]
-      437 SETLIST                          R26 R27 2 [1]
-      439 SETTABLEKS                       R26 R25 K101 ["actions"]
-      441 CALL                             R23 2 1
-      442 SETTABLEKS                       R23 R22 K91 ["Actions"]
-      444 CALL                             R19 3 1
-      445 JUMP                             ; [+1]
-      446 LOADNIL                          R19
-      447 SETTABLEKS                       R19 R18 K52 ["CancelDialog"]
-      449 GETTABLEKS                       R20 R0 K3 ["phase"]
-      451 JUMPIFNOTEQKS                    R20 K55 ["failed"] ; [+23]
-      453 GETUPVAL                         R19 6
-      454 GETTABLEKS                       R19 R19 K10 ["createElement"]
-      456 GETUPVAL                         R20 18
-      457 DUPTABLE                         R21 K115 [{"LayoutOrder", "text", "onActivated"}]
-      458 MOVE                             R22 R2
-      459 CALL                             R22 0 1
-      460 SETTABLEKS                       R22 R21 K56 ["LayoutOrder"]
-      462 LOADK                            R24 K59 ["AvatarChatScreen"]
-      463 LOADK                            R25 K116 ["ButtonBackToChat"]
-      464 NAMECALL                         R22 R1 K61 ["getText"]
-      466 CALL                             R22 3 1
-      467 SETTABLEKS                       R22 R21 K93 ["text"]
-      469 GETTABLEKS                       R22 R0 K76 ["onCancel"]
-      471 SETTABLEKS                       R22 R21 K111 ["onActivated"]
-      473 CALL                             R19 2 1
-      474 JUMP                             ; [+1]
-      475 LOADNIL                          R19
-      476 SETTABLEKS                       R19 R18 K53 ["BackToChatButton"]
-      478 CALL                             R15 3 -1
-      479 RETURN                           R15 -1
+      367 GETUPVAL                         R27 17
+      368 CALL                             R27 0 1
+      369 JUMPIFNOT                        R27 ; [+3]
+      370 MOVE                             R26 R2
+      371 CALL                             R26 0 1
+      372 JUMP                             ; [+1]
+      373 LOADNIL                          R26
+      374 SETTABLEKS                       R26 R25 K56 ["LayoutOrder"]
+      376 DUPTABLE                         R26 K97 [{"Text"}]
+      377 GETUPVAL                         R27 6
+      378 GETTABLEKS                       R27 R27 K10 ["createElement"]
+      380 GETUPVAL                         R28 12
+      381 DUPTABLE                         R29 K99 [{["Text"], ["tag"] = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default"}]
+      382 LOADK                            R32 K59 ["AvatarChatScreen"]
+      383 LOADK                            R33 K100 ["CancelPromptConfirmText"]
+      384 NAMECALL                         R30 R1 K61 ["getText"]
+      386 CALL                             R30 3 1
+      387 SETTABLEKS                       R30 R29 K57 ["Text"]
+      389 CALL                             R27 2 1
+      390 SETTABLEKS                       R27 R26 K57 ["Text"]
+      392 CALL                             R23 3 1
+      393 SETTABLEKS                       R23 R22 K32 ["Content"]
+      395 GETUPVAL                         R23 6
+      396 GETTABLEKS                       R23 R23 K10 ["createElement"]
+      398 GETUPVAL                         R24 15
+      399 GETTABLEKS                       R24 R24 K91 ["Actions"]
+      401 DUPTABLE                         R25 K102 [{"LayoutOrder", "actions"}]
+      402 GETUPVAL                         R27 17
+      403 CALL                             R27 0 1
+      404 JUMPIFNOT                        R27 ; [+3]
+      405 MOVE                             R26 R2
+      406 CALL                             R26 0 1
+      407 JUMP                             ; [+1]
+      408 LOADNIL                          R26
+      409 SETTABLEKS                       R26 R25 K56 ["LayoutOrder"]
+      411 NEWTABLE                         R26 0 2
+      413 LOADK                            R30 K103 ["AvatarScreen"]
+      414 LOADK                            R31 K104 ["CancelPromptYes"]
+      415 NAMECALL                         R28 R1 K61 ["getText"]
+      417 CALL                             R28 3 1
+      418 GETUPVAL                         R29 18
+      419 GETTABLEKS                       R29 R29 K105 ["Alert"]
+      421 GETTABLEKS                       R30 R0 K76 ["onCancel"]
+      423 DUPTABLE                         R27 K112 [{["icon"] = , ["inputDelay"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
+      424 SETTABLEKS                       R28 R27 K93 ["text"]
+      426 SETTABLEKS                       R29 R27 K110 ["variant"]
+      428 SETTABLEKS                       R30 R27 K111 ["onActivated"]
+      430 LOADK                            R31 K103 ["AvatarScreen"]
+      431 LOADK                            R32 K113 ["CancelPromptNo"]
+      432 NAMECALL                         R29 R1 K61 ["getText"]
+      434 CALL                             R29 3 1
+      435 GETUPVAL                         R30 18
+      436 GETTABLEKS                       R30 R30 K114 ["Standard"]
+      438 GETTABLEKS                       R31 R4 K90 ["disable"]
+      440 DUPTABLE                         R28 K112 [{["icon"] = , ["inputDelay"] = , ["ref"] = , ["text"], ["variant"], ["onActivated"]}]
+      441 SETTABLEKS                       R29 R28 K93 ["text"]
+      443 SETTABLEKS                       R30 R28 K110 ["variant"]
+      445 SETTABLEKS                       R31 R28 K111 ["onActivated"]
+      447 SETLIST                          R26 R27 2 [1]
+      449 SETTABLEKS                       R26 R25 K101 ["actions"]
+      451 CALL                             R23 2 1
+      452 SETTABLEKS                       R23 R22 K91 ["Actions"]
+      454 CALL                             R19 3 1
+      455 JUMP                             ; [+1]
+      456 LOADNIL                          R19
+      457 SETTABLEKS                       R19 R18 K52 ["CancelDialog"]
+      459 GETTABLEKS                       R20 R0 K3 ["phase"]
+      461 JUMPIFNOTEQKS                    R20 K55 ["failed"] ; [+23]
+      463 GETUPVAL                         R19 6
+      464 GETTABLEKS                       R19 R19 K10 ["createElement"]
+      466 GETUPVAL                         R20 19
+      467 DUPTABLE                         R21 K115 [{"LayoutOrder", "text", "onActivated"}]
+      468 MOVE                             R22 R2
+      469 CALL                             R22 0 1
+      470 SETTABLEKS                       R22 R21 K56 ["LayoutOrder"]
+      472 LOADK                            R24 K59 ["AvatarChatScreen"]
+      473 LOADK                            R25 K116 ["ButtonBackToChat"]
+      474 NAMECALL                         R22 R1 K61 ["getText"]
+      476 CALL                             R22 3 1
+      477 SETTABLEKS                       R22 R21 K93 ["text"]
+      479 GETTABLEKS                       R22 R0 K76 ["onCancel"]
+      481 SETTABLEKS                       R22 R21 K111 ["onActivated"]
+      483 CALL                             R19 2 1
+      484 JUMP                             ; [+1]
+      485 LOADNIL                          R19
+      486 SETTABLEKS                       R19 R18 K53 ["BackToChatButton"]
+      488 CALL                             R15 3 -1
+      489 RETURN                           R15 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -630,39 +640,45 @@ MAIN:
       131 CALL                             R18 1 1
       132 GETIMPORT                        R19 K9 [require]
       134 GETTABLEKS                       R20 R1 K22 ["Src"]
-      136 GETTABLEKS                       R20 R20 K37 ["Hooks"]
-      138 GETTABLEKS                       R20 R20 K38 ["useProgressiveMeshPreview"]
+      136 GETTABLEKS                       R20 R20 K37 ["Flags"]
+      138 GETTABLEKS                       R20 R20 K38 ["getFFlagAvatarPreviewerAvatarCreationCancelDialogOrder"]
       140 CALL                             R19 1 1
       141 GETIMPORT                        R20 K9 [require]
       143 GETTABLEKS                       R21 R1 K22 ["Src"]
-      145 GETTABLEKS                       R21 R21 K37 ["Hooks"]
-      147 GETTABLEKS                       R21 R21 K39 ["useToggleState"]
+      145 GETTABLEKS                       R21 R21 K39 ["Hooks"]
+      147 GETTABLEKS                       R21 R21 K40 ["useProgressiveMeshPreview"]
       149 CALL                             R20 1 1
-      150 GETTABLEKS                       R21 R2 K40 ["ContextServices"]
-      152 GETTABLEKS                       R21 R21 K41 ["Localization"]
-      154 GETTABLEKS                       R22 R2 K40 ["ContextServices"]
-      156 GETTABLEKS                       R22 R22 K42 ["Stylizer"]
-      158 DUPCLOSURE                       R23 K43 [PROTO_0]
-      159 DUPCLOSURE                       R24 K44 [PROTO_1]
-      160 DUPCLOSURE                       R25 K45 [PROTO_2]
-      161 DUPCLOSURE                       R26 K46 [PROTO_11]
-      162 CAPTURE                          VAL R21
-      163 CAPTURE                          VAL R4
-      164 CAPTURE                          VAL R22
-      165 CAPTURE                          VAL R20
-      166 CAPTURE                          VAL R19
-      167 CAPTURE                          VAL R24
-      168 CAPTURE                          VAL R3
-      169 CAPTURE                          VAL R0
-      170 CAPTURE                          VAL R14
-      171 CAPTURE                          VAL R23
-      172 CAPTURE                          VAL R17
-      173 CAPTURE                          VAL R11
-      174 CAPTURE                          VAL R10
-      175 CAPTURE                          VAL R13
-      176 CAPTURE                          VAL R12
-      177 CAPTURE                          VAL R9
-      178 CAPTURE                          VAL R8
-      179 CAPTURE                          VAL R7
-      180 CAPTURE                          VAL R6
-      181 RETURN                           R26 1
+      150 GETIMPORT                        R21 K9 [require]
+      152 GETTABLEKS                       R22 R1 K22 ["Src"]
+      154 GETTABLEKS                       R22 R22 K39 ["Hooks"]
+      156 GETTABLEKS                       R22 R22 K41 ["useToggleState"]
+      158 CALL                             R21 1 1
+      159 GETTABLEKS                       R22 R2 K42 ["ContextServices"]
+      161 GETTABLEKS                       R22 R22 K43 ["Localization"]
+      163 GETTABLEKS                       R23 R2 K42 ["ContextServices"]
+      165 GETTABLEKS                       R23 R23 K44 ["Stylizer"]
+      167 DUPCLOSURE                       R24 K45 [PROTO_0]
+      168 DUPCLOSURE                       R25 K46 [PROTO_1]
+      169 DUPCLOSURE                       R26 K47 [PROTO_2]
+      170 DUPCLOSURE                       R27 K48 [PROTO_11]
+      171 CAPTURE                          VAL R22
+      172 CAPTURE                          VAL R4
+      173 CAPTURE                          VAL R23
+      174 CAPTURE                          VAL R21
+      175 CAPTURE                          VAL R20
+      176 CAPTURE                          VAL R25
+      177 CAPTURE                          VAL R3
+      178 CAPTURE                          VAL R0
+      179 CAPTURE                          VAL R14
+      180 CAPTURE                          VAL R24
+      181 CAPTURE                          VAL R17
+      182 CAPTURE                          VAL R11
+      183 CAPTURE                          VAL R10
+      184 CAPTURE                          VAL R13
+      185 CAPTURE                          VAL R12
+      186 CAPTURE                          VAL R9
+      187 CAPTURE                          VAL R8
+      188 CAPTURE                          VAL R19
+      189 CAPTURE                          VAL R7
+      190 CAPTURE                          VAL R6
+      191 RETURN                           R27 1

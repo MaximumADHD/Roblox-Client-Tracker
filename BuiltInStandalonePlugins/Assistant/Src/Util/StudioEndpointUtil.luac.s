@@ -251,50 +251,6 @@ PROTO_8:
        26 RETURN                           R0 0
        27 RETURN                           R2 1
 
-PROTO_9:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 GETTABLEKS                       R2 R2 K0 ["body"]
-        4 NAMECALL                         R0 R0 K1 ["JSONDecode"]
-        6 CALL                             R0 2 -1
-        7 RETURN                           R0 -1
-
-PROTO_10:
-        0 GETTABLEKS                       R1 R0 K0 ["success"]
-        2 JUMPIFNOT                        R1 ; [+2]
-        3 LOADNIL                          R1
-        4 RETURN                           R1 1
-        5 GETTABLEKS                       R1 R0 K1 ["errorDetails"]
-        7 FASTCALL1                        TYPEOF R1 ; [+3]
-        8 MOVE                             R3 R1
-        9 GETIMPORT                        R2 K3 [typeof]
-       11 CALL                             R2 1 1
-       12 JUMPIFNOTEQKS                    R2 K4 ["table"] ; [+13]
-       14 GETTABLEKS                       R2 R1 K5 ["kind"]
-       16 JUMPIFNOTEQKS                    R2 K6 ["Validation"] ; [+9]
-       18 GETTABLEKS                       R3 R1 K7 ["body"]
-       20 FASTCALL1                        TYPEOF R3 ; [+2]
-       21 GETIMPORT                        R2 K3 [typeof]
-       23 CALL                             R2 1 1
-       24 JUMPIFEQKS                       R2 K8 ["string"] ; [+3]
-       26 LOADNIL                          R2
-       27 RETURN                           R2 1
-       28 NEWCLOSURE                       R3 P0
-       29 CAPTURE                          UPVAL U0
-       30 CAPTURE                          VAL R1
-       31 FASTPCALL                        pcall 1 ; [+2]
-       32 GETIMPORT                        R2 K10 [pcall]
-       34 CALL                             R2 1 2
-       35 JUMPIFNOT                        R2 ; [+7]
-       36 FASTCALL1                        TYPEOF R3 ; [+3]
-       37 MOVE                             R5 R3
-       38 GETIMPORT                        R4 K3 [typeof]
-       40 CALL                             R4 1 1
-       41 JUMPIFEQKS                       R4 K4 ["table"] ; [+3]
-       43 LOADNIL                          R4
-       44 RETURN                           R4 1
-       45 RETURN                           R3 1
-
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [script]
@@ -320,11 +276,8 @@ MAIN:
        31 CAPTURE                          VAL R1
        32 DUPCLOSURE                       R7 K16 [PROTO_8]
        33 CAPTURE                          VAL R1
-       34 DUPCLOSURE                       R8 K17 [PROTO_10]
-       35 CAPTURE                          VAL R1
-       36 DUPTABLE                         R9 K22 [{"throwError", "callWithOptions", "parseResponseModel", "decodeValidationFailureBody"}]
-       37 SETTABLEKS                       R4 R9 K18 ["throwError"]
-       39 SETTABLEKS                       R5 R9 K19 ["callWithOptions"]
-       41 SETTABLEKS                       R7 R9 K20 ["parseResponseModel"]
-       43 SETTABLEKS                       R8 R9 K21 ["decodeValidationFailureBody"]
-       45 RETURN                           R9 1
+       34 DUPTABLE                         R8 K20 [{"throwError", "callWithOptions", "parseResponseModel"}]
+       35 SETTABLEKS                       R4 R8 K17 ["throwError"]
+       37 SETTABLEKS                       R5 R8 K18 ["callWithOptions"]
+       39 SETTABLEKS                       R7 R8 K19 ["parseResponseModel"]
+       41 RETURN                           R8 1

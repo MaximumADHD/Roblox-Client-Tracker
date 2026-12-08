@@ -471,113 +471,119 @@ PROTO_8:
       209 GETTABLEKS                       R21 R21 K14 ["createElement"]
       211 GETUPVAL                         R22 9
       212 DUPTABLE                         R23 K39 [{["Position"], ["Size"], ["Text"] = ">>", ["ControlId"] = "SR", ["DragTarget"], ["OnDragBegan"], ["OnDragEnded"]}]
-      213 GETIMPORT                        R24 K10 [UDim2.fromScale]
+      213 GETIMPORT                        R24 K17 [UDim2.new]
       215 LOADN                            R25 1
       216 LOADN                            R26 0
-      217 CALL                             R24 2 1
-      218 SETTABLEKS                       R24 R23 K18 ["Position"]
-      220 GETIMPORT                        R24 K17 [UDim2.new]
-      222 LOADN                            R25 0
-      223 LOADN                            R26 20
-      224 LOADN                            R27 1
-      225 LOADN                            R28 0
-      226 CALL                             R24 4 1
-      227 SETTABLEKS                       R24 R23 K19 ["Size"]
-      229 SETTABLEKS                       R5 R23 K31 ["DragTarget"]
-      231 SETTABLEKS                       R9 R23 K32 ["OnDragBegan"]
-      233 SETTABLEKS                       R10 R23 K33 ["OnDragEnded"]
-      235 CALL                             R21 2 1
-      236 SETTABLEKS                       R21 R20 K23 ["RightButton"]
-      238 GETUPVAL                         R21 7
-      239 GETTABLEKS                       R21 R21 K14 ["createElement"]
-      241 GETUPVAL                         R22 8
-      242 DUPTABLE                         R23 K41 [{"Position", "Size", "ForwardRef"}]
-      243 GETIMPORT                        R24 K43 [UDim2.fromOffset]
-      245 LOADN                            R25 15
-      246 LOADN                            R26 0
-      247 CALL                             R24 2 1
-      248 SETTABLEKS                       R24 R23 K18 ["Position"]
-      250 GETIMPORT                        R24 K17 [UDim2.new]
-      252 LOADN                            R25 1
-      253 LOADN                            R26 -30
-      254 LOADN                            R27 1
-      255 LOADN                            R28 0
-      256 CALL                             R24 4 1
-      257 SETTABLEKS                       R24 R23 K19 ["Size"]
-      259 SETTABLEKS                       R4 R23 K40 ["ForwardRef"]
-      261 DUPTABLE                         R24 K45 [{"Body"}]
-      262 GETUPVAL                         R25 7
-      263 GETTABLEKS                       R25 R25 K14 ["createElement"]
-      265 GETUPVAL                         R26 8
-      266 DUPTABLE                         R27 K46 [{"Position", "Size"}]
-      267 SETTABLEKS                       R2 R27 K18 ["Position"]
-      269 SETTABLEKS                       R3 R27 K19 ["Size"]
-      271 DUPTABLE                         R28 K48 [{"MainButton", "LeftButton", "RightButton"}]
-      272 GETUPVAL                         R29 7
-      273 GETTABLEKS                       R29 R29 K14 ["createElement"]
-      275 GETUPVAL                         R30 9
-      276 DUPTABLE                         R31 K51 [{["Size"], ["ControlId"] = "M", ["DragTarget"], ["OnDragBegan"], ["OnDragMoved"], ["OnDragEnded"]}]
-      277 GETIMPORT                        R32 K10 [UDim2.fromScale]
-      279 LOADN                            R33 1
-      280 LOADN                            R34 1
-      281 CALL                             R32 2 1
-      282 SETTABLEKS                       R32 R31 K19 ["Size"]
-      284 SETTABLEKS                       R5 R31 K31 ["DragTarget"]
-      286 SETTABLEKS                       R9 R31 K32 ["OnDragBegan"]
-      288 SETTABLEKS                       R12 R31 K50 ["OnDragMoved"]
-      290 SETTABLEKS                       R10 R31 K33 ["OnDragEnded"]
-      292 CALL                             R29 2 1
-      293 SETTABLEKS                       R29 R28 K47 ["MainButton"]
-      295 GETUPVAL                         R29 7
-      296 GETTABLEKS                       R29 R29 K14 ["createElement"]
-      298 GETUPVAL                         R30 9
-      299 DUPTABLE                         R31 K54 [{["AnchorPoint"], ["Size"], ["Text"] = "::", ["ControlId"] = "L", ["DragTarget"], ["OnDragBegan"], ["OnDragMoved"], ["OnDragEnded"]}]
-      300 GETIMPORT                        R32 K36 [Vector2.new]
-      302 LOADN                            R33 1
-      303 LOADN                            R34 0
-      304 CALL                             R32 2 1
-      305 SETTABLEKS                       R32 R31 K26 ["AnchorPoint"]
-      307 GETIMPORT                        R32 K17 [UDim2.new]
-      309 LOADN                            R33 0
-      310 LOADN                            R34 15
-      311 LOADN                            R35 1
-      312 LOADN                            R36 0
-      313 CALL                             R32 4 1
-      314 SETTABLEKS                       R32 R31 K19 ["Size"]
-      316 SETTABLEKS                       R5 R31 K31 ["DragTarget"]
-      318 SETTABLEKS                       R9 R31 K32 ["OnDragBegan"]
-      320 SETTABLEKS                       R13 R31 K50 ["OnDragMoved"]
-      322 SETTABLEKS                       R10 R31 K33 ["OnDragEnded"]
-      324 CALL                             R29 2 1
-      325 SETTABLEKS                       R29 R28 K22 ["LeftButton"]
-      327 GETUPVAL                         R29 7
-      328 GETTABLEKS                       R29 R29 K14 ["createElement"]
-      330 GETUPVAL                         R30 9
-      331 DUPTABLE                         R31 K56 [{["Position"], ["Size"], ["Text"] = "::", ["ControlId"] = "R'", ["DragTarget"], ["OnDragBegan"], ["OnDragMoved"], ["OnDragEnded"]}]
-      332 GETIMPORT                        R32 K10 [UDim2.fromScale]
-      334 LOADN                            R33 1
-      335 LOADN                            R34 0
-      336 CALL                             R32 2 1
-      337 SETTABLEKS                       R32 R31 K18 ["Position"]
-      339 GETIMPORT                        R32 K17 [UDim2.new]
-      341 LOADN                            R33 0
-      342 LOADN                            R34 15
-      343 LOADN                            R35 1
-      344 LOADN                            R36 0
-      345 CALL                             R32 4 1
-      346 SETTABLEKS                       R32 R31 K19 ["Size"]
-      348 SETTABLEKS                       R5 R31 K31 ["DragTarget"]
-      350 SETTABLEKS                       R9 R31 K32 ["OnDragBegan"]
-      352 SETTABLEKS                       R14 R31 K50 ["OnDragMoved"]
-      354 SETTABLEKS                       R10 R31 K33 ["OnDragEnded"]
-      356 CALL                             R29 2 1
-      357 SETTABLEKS                       R29 R28 K23 ["RightButton"]
-      359 CALL                             R25 3 1
-      360 SETTABLEKS                       R25 R24 K44 ["Body"]
-      362 CALL                             R21 3 1
-      363 SETTABLEKS                       R21 R20 K24 ["Inner"]
-      365 CALL                             R17 3 -1
-      366 RETURN                           R17 -1
+      217 LOADN                            R27 0
+      218 LOADN                            R28 0
+      219 CALL                             R24 4 1
+      220 SETTABLEKS                       R24 R23 K18 ["Position"]
+      222 GETIMPORT                        R24 K17 [UDim2.new]
+      224 LOADN                            R25 0
+      225 LOADN                            R26 20
+      226 LOADN                            R27 1
+      227 LOADN                            R28 0
+      228 CALL                             R24 4 1
+      229 SETTABLEKS                       R24 R23 K19 ["Size"]
+      231 SETTABLEKS                       R5 R23 K31 ["DragTarget"]
+      233 SETTABLEKS                       R9 R23 K32 ["OnDragBegan"]
+      235 SETTABLEKS                       R10 R23 K33 ["OnDragEnded"]
+      237 CALL                             R21 2 1
+      238 SETTABLEKS                       R21 R20 K23 ["RightButton"]
+      240 GETUPVAL                         R21 7
+      241 GETTABLEKS                       R21 R21 K14 ["createElement"]
+      243 GETUPVAL                         R22 8
+      244 DUPTABLE                         R23 K41 [{"Position", "Size", "ForwardRef"}]
+      245 GETIMPORT                        R24 K17 [UDim2.new]
+      247 LOADN                            R25 0
+      248 LOADN                            R26 15
+      249 LOADN                            R27 0
+      250 LOADN                            R28 0
+      251 CALL                             R24 4 1
+      252 SETTABLEKS                       R24 R23 K18 ["Position"]
+      254 GETIMPORT                        R24 K17 [UDim2.new]
+      256 LOADN                            R25 1
+      257 LOADN                            R26 -30
+      258 LOADN                            R27 1
+      259 LOADN                            R28 0
+      260 CALL                             R24 4 1
+      261 SETTABLEKS                       R24 R23 K19 ["Size"]
+      263 SETTABLEKS                       R4 R23 K40 ["ForwardRef"]
+      265 DUPTABLE                         R24 K43 [{"Body"}]
+      266 GETUPVAL                         R25 7
+      267 GETTABLEKS                       R25 R25 K14 ["createElement"]
+      269 GETUPVAL                         R26 8
+      270 DUPTABLE                         R27 K44 [{"Position", "Size"}]
+      271 SETTABLEKS                       R2 R27 K18 ["Position"]
+      273 SETTABLEKS                       R3 R27 K19 ["Size"]
+      275 DUPTABLE                         R28 K46 [{"MainButton", "LeftButton", "RightButton"}]
+      276 GETUPVAL                         R29 7
+      277 GETTABLEKS                       R29 R29 K14 ["createElement"]
+      279 GETUPVAL                         R30 9
+      280 DUPTABLE                         R31 K49 [{["Size"], ["ControlId"] = "M", ["DragTarget"], ["OnDragBegan"], ["OnDragMoved"], ["OnDragEnded"]}]
+      281 GETIMPORT                        R32 K10 [UDim2.fromScale]
+      283 LOADN                            R33 1
+      284 LOADN                            R34 1
+      285 CALL                             R32 2 1
+      286 SETTABLEKS                       R32 R31 K19 ["Size"]
+      288 SETTABLEKS                       R5 R31 K31 ["DragTarget"]
+      290 SETTABLEKS                       R9 R31 K32 ["OnDragBegan"]
+      292 SETTABLEKS                       R12 R31 K48 ["OnDragMoved"]
+      294 SETTABLEKS                       R10 R31 K33 ["OnDragEnded"]
+      296 CALL                             R29 2 1
+      297 SETTABLEKS                       R29 R28 K45 ["MainButton"]
+      299 GETUPVAL                         R29 7
+      300 GETTABLEKS                       R29 R29 K14 ["createElement"]
+      302 GETUPVAL                         R30 9
+      303 DUPTABLE                         R31 K52 [{["AnchorPoint"], ["Size"], ["Text"] = "::", ["ControlId"] = "L", ["DragTarget"], ["OnDragBegan"], ["OnDragMoved"], ["OnDragEnded"]}]
+      304 GETIMPORT                        R32 K36 [Vector2.new]
+      306 LOADN                            R33 1
+      307 LOADN                            R34 0
+      308 CALL                             R32 2 1
+      309 SETTABLEKS                       R32 R31 K26 ["AnchorPoint"]
+      311 GETIMPORT                        R32 K17 [UDim2.new]
+      313 LOADN                            R33 0
+      314 LOADN                            R34 15
+      315 LOADN                            R35 1
+      316 LOADN                            R36 0
+      317 CALL                             R32 4 1
+      318 SETTABLEKS                       R32 R31 K19 ["Size"]
+      320 SETTABLEKS                       R5 R31 K31 ["DragTarget"]
+      322 SETTABLEKS                       R9 R31 K32 ["OnDragBegan"]
+      324 SETTABLEKS                       R13 R31 K48 ["OnDragMoved"]
+      326 SETTABLEKS                       R10 R31 K33 ["OnDragEnded"]
+      328 CALL                             R29 2 1
+      329 SETTABLEKS                       R29 R28 K22 ["LeftButton"]
+      331 GETUPVAL                         R29 7
+      332 GETTABLEKS                       R29 R29 K14 ["createElement"]
+      334 GETUPVAL                         R30 9
+      335 DUPTABLE                         R31 K54 [{["Position"], ["Size"], ["Text"] = "::", ["ControlId"] = "R'", ["DragTarget"], ["OnDragBegan"], ["OnDragMoved"], ["OnDragEnded"]}]
+      336 GETIMPORT                        R32 K17 [UDim2.new]
+      338 LOADN                            R33 1
+      339 LOADN                            R34 0
+      340 LOADN                            R35 0
+      341 LOADN                            R36 0
+      342 CALL                             R32 4 1
+      343 SETTABLEKS                       R32 R31 K18 ["Position"]
+      345 GETIMPORT                        R32 K17 [UDim2.new]
+      347 LOADN                            R33 0
+      348 LOADN                            R34 15
+      349 LOADN                            R35 1
+      350 LOADN                            R36 0
+      351 CALL                             R32 4 1
+      352 SETTABLEKS                       R32 R31 K19 ["Size"]
+      354 SETTABLEKS                       R5 R31 K31 ["DragTarget"]
+      356 SETTABLEKS                       R9 R31 K32 ["OnDragBegan"]
+      358 SETTABLEKS                       R14 R31 K48 ["OnDragMoved"]
+      360 SETTABLEKS                       R10 R31 K33 ["OnDragEnded"]
+      362 CALL                             R29 2 1
+      363 SETTABLEKS                       R29 R28 K23 ["RightButton"]
+      365 CALL                             R25 3 1
+      366 SETTABLEKS                       R25 R24 K42 ["Body"]
+      368 CALL                             R21 3 1
+      369 SETTABLEKS                       R21 R20 K24 ["Inner"]
+      371 CALL                             R17 3 -1
+      372 RETURN                           R17 -1
 
 MAIN:
         0 PREPVARARGS                      0

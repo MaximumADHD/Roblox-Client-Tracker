@@ -38,212 +38,230 @@ PROTO_1:
        42 GETTABLEKS                       R16 R16 K14 ["createElement"]
        44 LOADK                            R17 K15 ["Frame"]
        45 DUPTABLE                         R18 K18 [{["BackgroundTransparency"] = 1, ["Size"], ["LayoutOrder"]}]
-       46 GETIMPORT                        R19 K21 [UDim2.fromOffset]
-       48 ADD                              R20 R15 R13
-       49 LOADN                            R21 0
-       50 CALL                             R19 2 1
-       51 SETTABLEKS                       R19 R18 K17 ["Size"]
-       53 SETTABLEKS                       R10 R18 K9 ["LayoutOrder"]
-       55 DUPTABLE                         R19 K27 [{"Indent", "VerticalLine", "IKVerticalLine", "HorizontalLine", "LeafNode", "Toggle"}]
-       56 GETUPVAL                         R20 0
-       57 GETTABLEKS                       R20 R20 K14 ["createElement"]
-       59 LOADK                            R21 K15 ["Frame"]
-       60 DUPTABLE                         R22 K29 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 0, ["Size"]}]
-       61 GETIMPORT                        R23 K31 [UDim2.new]
-       63 LOADN                            R24 0
-       64 MOVE                             R25 R15
-       65 LOADN                            R26 1
-       66 LOADN                            R27 0
-       67 CALL                             R23 4 1
-       68 SETTABLEKS                       R23 R22 K17 ["Size"]
-       70 CALL                             R20 2 1
-       71 SETTABLEKS                       R20 R19 K6 ["Indent"]
-       73 NOT                              R20 R3
-       74 JUMPIFNOT                        R20 ; [+41]
-       75 MOVE                             R20 R6
-       76 JUMPIFNOT                        R20 ; [+39]
-       77 GETUPVAL                         R20 0
-       78 GETTABLEKS                       R20 R20 K14 ["createElement"]
-       80 LOADK                            R21 K15 ["Frame"]
-       81 DUPTABLE                         R22 K37 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"], ["Position"], ["BackgroundColor3"], ["ZIndex"] = 2}]
-       82 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-       84 LOADN                            R24 1
-       85 SUBK                             R25 R8 K38 [6]
-       86 CALL                             R23 2 1
-       87 SETTABLEKS                       R23 R22 K17 ["Size"]
-       89 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-       91 GETTABLEKS                       R23 R23 K40 ["transparency"]
-       93 SETTABLEKS                       R23 R22 K16 ["BackgroundTransparency"]
-       95 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-       97 ADD                              R25 R15 R13
-       98 ADDK                             R24 R25 K38 [6]
-       99 LOADN                            R25 6
-      100 CALL                             R23 2 1
-      101 SETTABLEKS                       R23 R22 K33 ["Position"]
-      103 JUMPIFNOT                        R11 ; [+5]
-      104 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      106 GETTABLEKS                       R23 R23 K41 ["ikLineColor"]
-      108 JUMPIF                           R23 ; [+4]
-      109 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      111 GETTABLEKS                       R23 R23 K42 ["lineColor"]
-      113 SETTABLEKS                       R23 R22 K34 ["BackgroundColor3"]
-      115 CALL                             R20 2 1
-      116 SETTABLEKS                       R20 R19 K22 ["VerticalLine"]
-      118 NOT                              R20 R3
-      119 JUMPIFNOT                        R20 ; [+43]
-      120 MOVE                             R20 R6
-      121 JUMPIFNOT                        R20 ; [+41]
-      122 MOVE                             R20 R4
-      123 JUMPIFNOT                        R20 ; [+39]
-      124 GETUPVAL                         R20 0
-      125 GETTABLEKS                       R20 R20 K14 ["createElement"]
-      127 LOADK                            R21 K15 ["Frame"]
-      128 DUPTABLE                         R22 K45 [{["Size"], ["BorderSizePixel"] = 0, ["Position"], ["BackgroundColor3"], ["BorderColor3"], ["ZIndex"] = 3}]
-      129 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-      131 LOADN                            R24 1
-      132 SUBK                             R26 R9 K38 [6]
-      133 FASTCALL2K                       MATH_MAX R26 K28 ; [+4]
-      135 LOADK                            R27 K28 [0]
-      136 GETIMPORT                        R25 K48 [math.max]
-      138 CALL                             R25 2 1
-      139 CALL                             R23 2 1
-      140 SETTABLEKS                       R23 R22 K17 ["Size"]
-      142 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-      144 ADD                              R25 R15 R13
-      145 ADDK                             R24 R25 K38 [6]
-      146 LOADN                            R25 6
-      147 CALL                             R23 2 1
-      148 SETTABLEKS                       R23 R22 K33 ["Position"]
-      150 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      152 GETTABLEKS                       R23 R23 K41 ["ikLineColor"]
-      154 SETTABLEKS                       R23 R22 K34 ["BackgroundColor3"]
-      156 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      158 GETTABLEKS                       R23 R23 K41 ["ikLineColor"]
-      160 SETTABLEKS                       R23 R22 K43 ["BorderColor3"]
-      162 CALL                             R20 2 1
-      163 SETTABLEKS                       R20 R19 K23 ["IKVerticalLine"]
-      165 MOVE                             R20 R5
-      166 JUMPIFNOT                        R20 ; [+42]
-      167 GETUPVAL                         R20 0
-      168 GETTABLEKS                       R20 R20 K14 ["createElement"]
-      170 LOADK                            R21 K15 ["Frame"]
-      171 DUPTABLE                         R22 K49 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"], ["BackgroundColor3"], ["Position"], ["ZIndex"] = 2}]
-      172 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-      174 SUB                              R24 R13 R14
-      175 LOADN                            R25 1
-      176 CALL                             R23 2 1
-      177 SETTABLEKS                       R23 R22 K17 ["Size"]
-      179 JUMPIFNOT                        R11 ; [+1]
-      180 JUMPIF                           R4 ; [+5]
-      181 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      183 GETTABLEKS                       R23 R23 K40 ["transparency"]
-      185 JUMPIF                           R23 ; [+1]
-      186 LOADN                            R23 0
-      187 SETTABLEKS                       R23 R22 K16 ["BackgroundTransparency"]
-      189 JUMPIFNOT                        R11 ; [+5]
-      190 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      192 GETTABLEKS                       R23 R23 K41 ["ikLineColor"]
-      194 JUMPIF                           R23 ; [+4]
-      195 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      197 GETTABLEKS                       R23 R23 K42 ["lineColor"]
-      199 SETTABLEKS                       R23 R22 K34 ["BackgroundColor3"]
-      201 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-      203 ADDK                             R24 R15 K38 [6]
-      204 LOADN                            R25 0
-      205 CALL                             R23 2 1
-      206 SETTABLEKS                       R23 R22 K33 ["Position"]
-      208 CALL                             R20 2 1
-      209 SETTABLEKS                       R20 R19 K24 ["HorizontalLine"]
-      211 MOVE                             R20 R3
-      212 JUMPIFNOT                        R20 ; [+47]
-      213 GETUPVAL                         R20 0
-      214 GETTABLEKS                       R20 R20 K14 ["createElement"]
-      216 LOADK                            R21 K50 ["ImageLabel"]
-      217 DUPTABLE                         R22 K55 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 4}]
-      218 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-      220 LOADN                            R24 6
-      221 LOADN                            R25 6
-      222 CALL                             R23 2 1
-      223 SETTABLEKS                       R23 R22 K17 ["Size"]
-      225 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      227 GETTABLEKS                       R23 R23 K56 ["leafNodeImage"]
-      229 SETTABLEKS                       R23 R22 K51 ["Image"]
-      231 JUMPIFNOT                        R12 ; [+5]
-      232 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      234 GETTABLEKS                       R23 R23 K57 ["primaryTextColor"]
-      236 JUMPIF                           R23 ; [+4]
-      237 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      239 GETTABLEKS                       R23 R23 K42 ["lineColor"]
-      241 SETTABLEKS                       R23 R22 K52 ["ImageColor3"]
-      243 GETIMPORT                        R23 K31 [UDim2.new]
-      245 LOADN                            R24 0
-      246 ADD                              R25 R15 R13
-      247 LOADK                            R26 K58 [0.5]
-      248 LOADN                            R27 0
-      249 CALL                             R23 4 1
-      250 SETTABLEKS                       R23 R22 K33 ["Position"]
-      252 GETIMPORT                        R23 K60 [Vector2.new]
-      254 LOADN                            R24 0
-      255 LOADK                            R25 K58 [0.5]
-      256 CALL                             R23 2 1
-      257 SETTABLEKS                       R23 R22 K53 ["AnchorPoint"]
-      259 CALL                             R20 2 1
-      260 SETTABLEKS                       R20 R19 K25 ["LeafNode"]
-      262 NOT                              R20 R3
-      263 JUMPIFNOT                        R20 ; [+74]
-      264 GETUPVAL                         R20 0
-      265 GETTABLEKS                       R20 R20 K14 ["createElement"]
-      267 LOADK                            R21 K61 ["ImageButton"]
-      268 NEWTABLE                         R22 16 0
-      270 GETIMPORT                        R23 K21 [UDim2.fromOffset]
-      272 LOADN                            R24 12
-      273 LOADN                            R25 12
-      274 CALL                             R23 2 1
-      275 SETTABLEKS                       R23 R22 K17 ["Size"]
-      277 LOADN                            R23 0
-      278 SETTABLEKS                       R23 R22 K32 ["BorderSizePixel"]
-      280 LOADN                            R23 1
-      281 SETTABLEKS                       R23 R22 K16 ["BackgroundTransparency"]
-      283 JUMPIFNOT                        R6 ; [+5]
-      284 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      286 GETTABLEKS                       R23 R23 K62 ["collapseImage"]
-      288 JUMPIF                           R23 ; [+4]
-      289 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      291 GETTABLEKS                       R23 R23 K63 ["expandImage"]
-      293 SETTABLEKS                       R23 R22 K51 ["Image"]
-      295 JUMPIFNOT                        R12 ; [+5]
-      296 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      298 GETTABLEKS                       R23 R23 K57 ["primaryTextColor"]
-      300 JUMPIF                           R23 ; [+4]
-      301 GETTABLEKS                       R23 R2 K39 ["ikTheme"]
-      303 GETTABLEKS                       R23 R23 K42 ["lineColor"]
-      305 SETTABLEKS                       R23 R22 K52 ["ImageColor3"]
-      307 GETIMPORT                        R23 K31 [UDim2.new]
-      309 LOADN                            R24 0
-      310 ADD                              R25 R15 R13
-      311 LOADK                            R26 K58 [0.5]
-      312 LOADN                            R27 0
-      313 CALL                             R23 4 1
-      314 SETTABLEKS                       R23 R22 K33 ["Position"]
-      316 GETIMPORT                        R23 K60 [Vector2.new]
-      318 LOADN                            R24 0
-      319 LOADK                            R25 K58 [0.5]
-      320 CALL                             R23 2 1
-      321 SETTABLEKS                       R23 R22 K53 ["AnchorPoint"]
-      323 LOADB                            R23 0
-      324 SETTABLEKS                       R23 R22 K64 ["AutoButtonColor"]
-      326 LOADN                            R23 4
-      327 SETTABLEKS                       R23 R22 K35 ["ZIndex"]
-      329 GETUPVAL                         R23 0
-      330 GETTABLEKS                       R23 R23 K65 ["Event"]
-      332 GETTABLEKS                       R23 R23 K66 ["MouseButton1Click"]
-      334 NEWCLOSURE                       R24 P0
-      335 CAPTURE                          VAL R1
-      336 SETTABLE                         R24 R22 R23
-      337 CALL                             R20 2 1
-      338 SETTABLEKS                       R20 R19 K26 ["Toggle"]
-      340 CALL                             R16 3 -1
-      341 RETURN                           R16 -1
+       46 GETIMPORT                        R19 K21 [UDim2.new]
+       48 LOADN                            R20 0
+       49 ADD                              R21 R15 R13
+       50 LOADN                            R22 0
+       51 LOADN                            R23 0
+       52 CALL                             R19 4 1
+       53 SETTABLEKS                       R19 R18 K17 ["Size"]
+       55 SETTABLEKS                       R10 R18 K9 ["LayoutOrder"]
+       57 DUPTABLE                         R19 K27 [{"Indent", "VerticalLine", "IKVerticalLine", "HorizontalLine", "LeafNode", "Toggle"}]
+       58 GETUPVAL                         R20 0
+       59 GETTABLEKS                       R20 R20 K14 ["createElement"]
+       61 LOADK                            R21 K15 ["Frame"]
+       62 DUPTABLE                         R22 K29 [{["BackgroundTransparency"] = 1, ["LayoutOrder"] = 0, ["Size"]}]
+       63 GETIMPORT                        R23 K21 [UDim2.new]
+       65 LOADN                            R24 0
+       66 MOVE                             R25 R15
+       67 LOADN                            R26 1
+       68 LOADN                            R27 0
+       69 CALL                             R23 4 1
+       70 SETTABLEKS                       R23 R22 K17 ["Size"]
+       72 CALL                             R20 2 1
+       73 SETTABLEKS                       R20 R19 K6 ["Indent"]
+       75 NOT                              R20 R3
+       76 JUMPIFNOT                        R20 ; [+45]
+       77 MOVE                             R20 R6
+       78 JUMPIFNOT                        R20 ; [+43]
+       79 GETUPVAL                         R20 0
+       80 GETTABLEKS                       R20 R20 K14 ["createElement"]
+       82 LOADK                            R21 K15 ["Frame"]
+       83 DUPTABLE                         R22 K35 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"], ["Position"], ["BackgroundColor3"], ["ZIndex"] = 2}]
+       84 GETIMPORT                        R23 K21 [UDim2.new]
+       86 LOADN                            R24 0
+       87 LOADN                            R25 1
+       88 LOADN                            R26 0
+       89 SUBK                             R27 R8 K36 [6]
+       90 CALL                             R23 4 1
+       91 SETTABLEKS                       R23 R22 K17 ["Size"]
+       93 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+       95 GETTABLEKS                       R23 R23 K38 ["transparency"]
+       97 SETTABLEKS                       R23 R22 K16 ["BackgroundTransparency"]
+       99 GETIMPORT                        R23 K21 [UDim2.new]
+      101 LOADN                            R24 0
+      102 ADD                              R26 R15 R13
+      103 ADDK                             R25 R26 K36 [6]
+      104 LOADN                            R26 0
+      105 LOADN                            R27 6
+      106 CALL                             R23 4 1
+      107 SETTABLEKS                       R23 R22 K31 ["Position"]
+      109 JUMPIFNOT                        R11 ; [+5]
+      110 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      112 GETTABLEKS                       R23 R23 K39 ["ikLineColor"]
+      114 JUMPIF                           R23 ; [+4]
+      115 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      117 GETTABLEKS                       R23 R23 K40 ["lineColor"]
+      119 SETTABLEKS                       R23 R22 K32 ["BackgroundColor3"]
+      121 CALL                             R20 2 1
+      122 SETTABLEKS                       R20 R19 K22 ["VerticalLine"]
+      124 NOT                              R20 R3
+      125 JUMPIFNOT                        R20 ; [+47]
+      126 MOVE                             R20 R6
+      127 JUMPIFNOT                        R20 ; [+45]
+      128 MOVE                             R20 R4
+      129 JUMPIFNOT                        R20 ; [+43]
+      130 GETUPVAL                         R20 0
+      131 GETTABLEKS                       R20 R20 K14 ["createElement"]
+      133 LOADK                            R21 K15 ["Frame"]
+      134 DUPTABLE                         R22 K43 [{["Size"], ["BorderSizePixel"] = 0, ["Position"], ["BackgroundColor3"], ["BorderColor3"], ["ZIndex"] = 3}]
+      135 GETIMPORT                        R23 K21 [UDim2.new]
+      137 LOADN                            R24 0
+      138 LOADN                            R25 1
+      139 LOADN                            R26 0
+      140 SUBK                             R28 R9 K36 [6]
+      141 FASTCALL2K                       MATH_MAX R28 K28 ; [+4]
+      143 LOADK                            R29 K28 [0]
+      144 GETIMPORT                        R27 K46 [math.max]
+      146 CALL                             R27 2 1
+      147 CALL                             R23 4 1
+      148 SETTABLEKS                       R23 R22 K17 ["Size"]
+      150 GETIMPORT                        R23 K21 [UDim2.new]
+      152 LOADN                            R24 0
+      153 ADD                              R26 R15 R13
+      154 ADDK                             R25 R26 K36 [6]
+      155 LOADN                            R26 0
+      156 LOADN                            R27 6
+      157 CALL                             R23 4 1
+      158 SETTABLEKS                       R23 R22 K31 ["Position"]
+      160 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      162 GETTABLEKS                       R23 R23 K39 ["ikLineColor"]
+      164 SETTABLEKS                       R23 R22 K32 ["BackgroundColor3"]
+      166 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      168 GETTABLEKS                       R23 R23 K39 ["ikLineColor"]
+      170 SETTABLEKS                       R23 R22 K41 ["BorderColor3"]
+      172 CALL                             R20 2 1
+      173 SETTABLEKS                       R20 R19 K23 ["IKVerticalLine"]
+      175 MOVE                             R20 R5
+      176 JUMPIFNOT                        R20 ; [+46]
+      177 GETUPVAL                         R20 0
+      178 GETTABLEKS                       R20 R20 K14 ["createElement"]
+      180 LOADK                            R21 K15 ["Frame"]
+      181 DUPTABLE                         R22 K47 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"], ["BackgroundColor3"], ["Position"], ["ZIndex"] = 2}]
+      182 GETIMPORT                        R23 K21 [UDim2.new]
+      184 LOADN                            R24 0
+      185 SUB                              R25 R13 R14
+      186 LOADN                            R26 0
+      187 LOADN                            R27 1
+      188 CALL                             R23 4 1
+      189 SETTABLEKS                       R23 R22 K17 ["Size"]
+      191 JUMPIFNOT                        R11 ; [+1]
+      192 JUMPIF                           R4 ; [+5]
+      193 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      195 GETTABLEKS                       R23 R23 K38 ["transparency"]
+      197 JUMPIF                           R23 ; [+1]
+      198 LOADN                            R23 0
+      199 SETTABLEKS                       R23 R22 K16 ["BackgroundTransparency"]
+      201 JUMPIFNOT                        R11 ; [+5]
+      202 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      204 GETTABLEKS                       R23 R23 K39 ["ikLineColor"]
+      206 JUMPIF                           R23 ; [+4]
+      207 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      209 GETTABLEKS                       R23 R23 K40 ["lineColor"]
+      211 SETTABLEKS                       R23 R22 K32 ["BackgroundColor3"]
+      213 GETIMPORT                        R23 K21 [UDim2.new]
+      215 LOADN                            R24 0
+      216 ADDK                             R25 R15 K36 [6]
+      217 LOADN                            R26 0
+      218 LOADN                            R27 0
+      219 CALL                             R23 4 1
+      220 SETTABLEKS                       R23 R22 K31 ["Position"]
+      222 CALL                             R20 2 1
+      223 SETTABLEKS                       R20 R19 K24 ["HorizontalLine"]
+      225 MOVE                             R20 R3
+      226 JUMPIFNOT                        R20 ; [+49]
+      227 GETUPVAL                         R20 0
+      228 GETTABLEKS                       R20 R20 K14 ["createElement"]
+      230 LOADK                            R21 K48 ["ImageLabel"]
+      231 DUPTABLE                         R22 K53 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 4}]
+      232 GETIMPORT                        R23 K21 [UDim2.new]
+      234 LOADN                            R24 0
+      235 LOADN                            R25 6
+      236 LOADN                            R26 0
+      237 LOADN                            R27 6
+      238 CALL                             R23 4 1
+      239 SETTABLEKS                       R23 R22 K17 ["Size"]
+      241 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      243 GETTABLEKS                       R23 R23 K54 ["leafNodeImage"]
+      245 SETTABLEKS                       R23 R22 K49 ["Image"]
+      247 JUMPIFNOT                        R12 ; [+5]
+      248 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      250 GETTABLEKS                       R23 R23 K55 ["primaryTextColor"]
+      252 JUMPIF                           R23 ; [+4]
+      253 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      255 GETTABLEKS                       R23 R23 K40 ["lineColor"]
+      257 SETTABLEKS                       R23 R22 K50 ["ImageColor3"]
+      259 GETIMPORT                        R23 K21 [UDim2.new]
+      261 LOADN                            R24 0
+      262 ADD                              R25 R15 R13
+      263 LOADK                            R26 K56 [0.5]
+      264 LOADN                            R27 0
+      265 CALL                             R23 4 1
+      266 SETTABLEKS                       R23 R22 K31 ["Position"]
+      268 GETIMPORT                        R23 K58 [Vector2.new]
+      270 LOADN                            R24 0
+      271 LOADK                            R25 K56 [0.5]
+      272 CALL                             R23 2 1
+      273 SETTABLEKS                       R23 R22 K51 ["AnchorPoint"]
+      275 CALL                             R20 2 1
+      276 SETTABLEKS                       R20 R19 K25 ["LeafNode"]
+      278 NOT                              R20 R3
+      279 JUMPIFNOT                        R20 ; [+76]
+      280 GETUPVAL                         R20 0
+      281 GETTABLEKS                       R20 R20 K14 ["createElement"]
+      283 LOADK                            R21 K59 ["ImageButton"]
+      284 NEWTABLE                         R22 16 0
+      286 GETIMPORT                        R23 K21 [UDim2.new]
+      288 LOADN                            R24 0
+      289 LOADN                            R25 12
+      290 LOADN                            R26 0
+      291 LOADN                            R27 12
+      292 CALL                             R23 4 1
+      293 SETTABLEKS                       R23 R22 K17 ["Size"]
+      295 LOADN                            R23 0
+      296 SETTABLEKS                       R23 R22 K30 ["BorderSizePixel"]
+      298 LOADN                            R23 1
+      299 SETTABLEKS                       R23 R22 K16 ["BackgroundTransparency"]
+      301 JUMPIFNOT                        R6 ; [+5]
+      302 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      304 GETTABLEKS                       R23 R23 K60 ["collapseImage"]
+      306 JUMPIF                           R23 ; [+4]
+      307 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      309 GETTABLEKS                       R23 R23 K61 ["expandImage"]
+      311 SETTABLEKS                       R23 R22 K49 ["Image"]
+      313 JUMPIFNOT                        R12 ; [+5]
+      314 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      316 GETTABLEKS                       R23 R23 K55 ["primaryTextColor"]
+      318 JUMPIF                           R23 ; [+4]
+      319 GETTABLEKS                       R23 R2 K37 ["ikTheme"]
+      321 GETTABLEKS                       R23 R23 K40 ["lineColor"]
+      323 SETTABLEKS                       R23 R22 K50 ["ImageColor3"]
+      325 GETIMPORT                        R23 K21 [UDim2.new]
+      327 LOADN                            R24 0
+      328 ADD                              R25 R15 R13
+      329 LOADK                            R26 K56 [0.5]
+      330 LOADN                            R27 0
+      331 CALL                             R23 4 1
+      332 SETTABLEKS                       R23 R22 K31 ["Position"]
+      334 GETIMPORT                        R23 K58 [Vector2.new]
+      336 LOADN                            R24 0
+      337 LOADK                            R25 K56 [0.5]
+      338 CALL                             R23 2 1
+      339 SETTABLEKS                       R23 R22 K51 ["AnchorPoint"]
+      341 LOADB                            R23 0
+      342 SETTABLEKS                       R23 R22 K62 ["AutoButtonColor"]
+      344 LOADN                            R23 4
+      345 SETTABLEKS                       R23 R22 K33 ["ZIndex"]
+      347 GETUPVAL                         R23 0
+      348 GETTABLEKS                       R23 R23 K63 ["Event"]
+      350 GETTABLEKS                       R23 R23 K64 ["MouseButton1Click"]
+      352 NEWCLOSURE                       R24 P0
+      353 CAPTURE                          VAL R1
+      354 SETTABLE                         R24 R22 R23
+      355 CALL                             R20 2 1
+      356 SETTABLEKS                       R20 R19 K26 ["Toggle"]
+      358 CALL                             R16 3 -1
+      359 RETURN                           R16 -1
 
 MAIN:
         0 PREPVARARGS                      0

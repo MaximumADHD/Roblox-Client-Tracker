@@ -52,51 +52,43 @@ PROTO_5:
 PROTO_6:
         0 GETIMPORT                        R2 K1 [ipairs]
         2 GETIMPORT                        R3 K3 [game]
-        4 LOADK                            R5 K4 ["CoreGui"]
-        5 NAMECALL                         R3 R3 K5 ["GetService"]
-        7 CALL                             R3 2 1
-        8 NAMECALL                         R3 R3 K6 ["GetChildren"]
-       10 CALL                             R3 1 -1
-       11 CALL                             R2 -1 3
-       12 FORGPREP_INEXT                   R2
-       13 GETTABLEKS                       R7 R6 K7 ["Name"]
-       15 JUMPIFNOTEQKS                    R7 K8 ["CategoryVerification"] ; [+4]
-       17 NAMECALL                         R7 R6 K9 ["Destroy"]
-       19 CALL                             R7 1 0
-       20 FORGLOOP                         R2 2 [inext] ; [-8]
-       22 GETIMPORT                        R2 K12 [Instance.new]
-       24 LOADK                            R3 K13 ["StringValue"]
-       25 GETIMPORT                        R4 K3 [game]
-       27 LOADK                            R6 K4 ["CoreGui"]
-       28 NAMECALL                         R4 R4 K5 ["GetService"]
-       30 CALL                             R4 2 -1
-       31 CALL                             R2 -1 1
-       32 LOADK                            R3 K8 ["CategoryVerification"]
-       33 SETTABLEKS                       R3 R2 K7 ["Name"]
-       35 GETIMPORT                        R3 K12 [Instance.new]
-       37 LOADK                            R4 K13 ["StringValue"]
-       38 GETIMPORT                        R5 K3 [game]
-       40 LOADK                            R7 K4 ["CoreGui"]
-       41 NAMECALL                         R5 R5 K5 ["GetService"]
-       43 CALL                             R5 2 1
-       44 GETTABLEKS                       R5 R5 K8 ["CategoryVerification"]
-       46 CALL                             R3 2 1
-       47 SETTABLEKS                       R0 R3 K14 ["Value"]
-       49 LOADK                            R4 K15 ["Category"]
-       50 SETTABLEKS                       R4 R3 K7 ["Name"]
-       52 JUMPIFNOT                        R1 ; [+17]
-       53 GETIMPORT                        R4 K12 [Instance.new]
-       55 LOADK                            R5 K13 ["StringValue"]
-       56 GETIMPORT                        R6 K3 [game]
-       58 LOADK                            R8 K4 ["CoreGui"]
-       59 NAMECALL                         R6 R6 K5 ["GetService"]
-       61 CALL                             R6 2 1
-       62 GETTABLEKS                       R6 R6 K8 ["CategoryVerification"]
-       64 CALL                             R4 2 1
-       65 SETTABLEKS                       R1 R4 K14 ["Value"]
-       67 LOADK                            R5 K16 ["Sort"]
-       68 SETTABLEKS                       R5 R4 K7 ["Name"]
-       70 RETURN                           R2 1
+        4 GETTABLEKS                       R3 R3 K4 ["CoreGui"]
+        6 NAMECALL                         R3 R3 K5 ["GetChildren"]
+        8 CALL                             R3 1 -1
+        9 CALL                             R2 -1 3
+       10 FORGPREP_INEXT                   R2
+       11 GETTABLEKS                       R7 R6 K6 ["Name"]
+       13 JUMPIFNOTEQKS                    R7 K7 ["CategoryVerification"] ; [+4]
+       15 NAMECALL                         R7 R6 K8 ["Destroy"]
+       17 CALL                             R7 1 0
+       18 FORGLOOP                         R2 2 [inext] ; [-8]
+       20 GETIMPORT                        R2 K11 [Instance.new]
+       22 LOADK                            R3 K12 ["StringValue"]
+       23 GETIMPORT                        R4 K3 [game]
+       25 GETTABLEKS                       R4 R4 K4 ["CoreGui"]
+       27 CALL                             R2 2 1
+       28 LOADK                            R3 K7 ["CategoryVerification"]
+       29 SETTABLEKS                       R3 R2 K6 ["Name"]
+       31 GETIMPORT                        R3 K11 [Instance.new]
+       33 LOADK                            R4 K12 ["StringValue"]
+       34 GETIMPORT                        R5 K3 [game]
+       36 GETTABLEKS                       R5 R5 K4 ["CoreGui"]
+       38 GETTABLEKS                       R5 R5 K7 ["CategoryVerification"]
+       40 CALL                             R3 2 1
+       41 SETTABLEKS                       R0 R3 K13 ["Value"]
+       43 LOADK                            R4 K14 ["Category"]
+       44 SETTABLEKS                       R4 R3 K6 ["Name"]
+       46 JUMPIFNOT                        R1 ; [+15]
+       47 GETIMPORT                        R4 K11 [Instance.new]
+       49 LOADK                            R5 K12 ["StringValue"]
+       50 GETIMPORT                        R6 K3 [game]
+       52 GETTABLEKS                       R6 R6 K4 ["CoreGui"]
+       54 GETTABLEKS                       R6 R6 K7 ["CategoryVerification"]
+       56 CALL                             R4 2 1
+       57 SETTABLEKS                       R1 R4 K13 ["Value"]
+       59 LOADK                            R5 K15 ["Sort"]
+       60 SETTABLEKS                       R5 R4 K6 ["Name"]
+       62 RETURN                           R2 1
 
 PROTO_7:
         0 DUPTABLE                         R2 K1 [{"responseBody"}]

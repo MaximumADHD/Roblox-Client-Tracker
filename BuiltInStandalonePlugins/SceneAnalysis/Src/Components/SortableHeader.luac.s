@@ -527,117 +527,119 @@ PROTO_12:
       417 LOADN                            R40 0
       418 CALL                             R36 4 1
       419 SETTABLEKS                       R36 R35 K38 ["Size"]
-      421 GETIMPORT                        R36 K79 [UDim2.fromScale]
+      421 GETIMPORT                        R36 K5 [UDim2.new]
       423 LOADN                            R37 1
       424 LOADN                            R38 0
-      425 CALL                             R36 2 1
-      426 SETTABLEKS                       R36 R35 K74 ["Position"]
-      428 GETIMPORT                        R36 K81 [Vector2.new]
-      430 LOADN                            R37 1
-      431 LOADN                            R38 0
-      432 CALL                             R36 2 1
-      433 SETTABLEKS                       R36 R35 K75 ["AnchorPoint"]
-      435 GETTABLEKS                       R36 R0 K26 ["sortStateObservable"]
-      437 GETTABLEKS                       R36 R36 K82 ["getBinding"]
-      439 CALL                             R36 0 1
-      440 NEWCLOSURE                       R38 P10
-      441 CAPTURE                          VAL R1
-      442 NAMECALL                         R36 R36 K83 ["map"]
-      444 CALL                             R36 2 1
-      445 SETTABLEKS                       R36 R35 K76 ["Visible"]
-      447 DUPTABLE                         R36 K85 [{"Icon"}]
-      448 GETUPVAL                         R37 0
-      449 GETTABLEKS                       R37 R37 K36 ["createElement"]
-      451 GETUPVAL                         R38 7
-      452 DUPTABLE                         R39 K88 [{["name"] = "two-arrows-down-and-up", ["size"]}]
-      453 GETUPVAL                         R40 8
-      454 GETTABLEKS                       R40 R40 K89 ["Enums"]
-      456 GETTABLEKS                       R40 R40 K90 ["IconSize"]
-      458 GETTABLEKS                       R40 R40 K91 ["Small"]
-      460 SETTABLEKS                       R40 R39 K2 ["size"]
-      462 CALL                             R37 2 1
-      463 SETTABLEKS                       R37 R36 K84 ["Icon"]
-      465 CALL                             R33 3 1
-      466 SETTABLEKS                       R33 R32 K53 ["SortIcon"]
-      468 GETTABLEKS                       R34 R0 K92 ["hideResizer"]
-      470 JUMPIF                           R34 ; [+101]
-      471 GETUPVAL                         R33 0
-      472 GETTABLEKS                       R33 R33 K36 ["createElement"]
-      474 LOADK                            R34 K37 ["TextButton"]
-      475 NEWTABLE                         R35 16 0
-      477 GETIMPORT                        R36 K5 [UDim2.new]
-      479 LOADN                            R37 0
-      480 LOADN                            R38 8
-      481 LOADN                            R39 1
-      482 LOADN                            R40 0
-      483 CALL                             R36 4 1
-      484 SETTABLEKS                       R36 R35 K38 ["Size"]
-      486 GETIMPORT                        R36 K5 [UDim2.new]
-      488 LOADN                            R37 1
-      489 LOADN                            R38 10
-      490 LOADN                            R39 0
-      491 LOADN                            R40 0
-      492 CALL                             R36 4 1
-      493 SETTABLEKS                       R36 R35 K74 ["Position"]
-      495 GETIMPORT                        R36 K81 [Vector2.new]
-      497 LOADN                            R37 1
-      498 LOADN                            R38 0
-      499 CALL                             R36 2 1
-      500 SETTABLEKS                       R36 R35 K75 ["AnchorPoint"]
-      502 LOADN                            R36 1
-      503 SETTABLEKS                       R36 R35 K65 ["BackgroundTransparency"]
-      505 LOADN                            R36 10
-      506 SETTABLEKS                       R36 R35 K93 ["ZIndex"]
-      508 LOADK                            R36 K24 [""]
-      509 SETTABLEKS                       R36 R35 K42 ["Text"]
-      511 GETUPVAL                         R36 0
-      512 GETTABLEKS                       R36 R36 K45 ["Event"]
-      514 GETTABLEKS                       R36 R36 K94 ["InputBegan"]
-      516 SETTABLE                         R24 R35 R36
-      517 GETUPVAL                         R36 0
-      518 GETTABLEKS                       R36 R36 K45 ["Event"]
-      520 GETTABLEKS                       R36 R36 K47 ["MouseEnter"]
-      522 SETTABLE                         R27 R35 R36
-      523 GETUPVAL                         R36 0
-      524 GETTABLEKS                       R36 R36 K45 ["Event"]
-      526 GETTABLEKS                       R36 R36 K48 ["MouseLeave"]
-      528 SETTABLE                         R28 R35 R36
-      529 DUPTABLE                         R36 K96 [{"Line"}]
-      530 GETUPVAL                         R37 0
-      531 GETTABLEKS                       R37 R37 K36 ["createElement"]
-      533 LOADK                            R38 K73 ["Frame"]
-      534 NEWTABLE                         R39 8 0
-      536 GETIMPORT                        R40 K5 [UDim2.new]
-      538 LOADN                            R41 0
-      539 LOADN                            R42 1
-      540 LOADK                            R43 K97 [0.4]
-      541 LOADN                            R44 0
-      542 CALL                             R40 4 1
-      543 SETTABLEKS                       R40 R39 K38 ["Size"]
-      545 GETIMPORT                        R40 K79 [UDim2.fromScale]
-      547 LOADK                            R41 K98 [0.5]
-      548 LOADK                            R42 K98 [0.5]
-      549 CALL                             R40 2 1
-      550 SETTABLEKS                       R40 R39 K74 ["Position"]
-      552 GETIMPORT                        R40 K81 [Vector2.new]
-      554 LOADK                            R41 K98 [0.5]
-      555 LOADK                            R42 K98 [0.5]
-      556 CALL                             R40 2 1
-      557 SETTABLEKS                       R40 R39 K75 ["AnchorPoint"]
-      559 LOADN                            R40 0
-      560 SETTABLEKS                       R40 R39 K39 ["BorderSizePixel"]
-      562 GETUPVAL                         R40 0
-      563 GETTABLEKS                       R40 R40 K49 ["Tag"]
-      565 LOADK                            R41 K99 ["SceneAnalysis-StrokeDefault"]
-      566 SETTABLE                         R41 R39 R40
-      567 CALL                             R37 2 1
-      568 SETTABLEKS                       R37 R36 K95 ["Line"]
-      570 CALL                             R33 3 1
-      571 JUMP                             ; [+1]
-      572 LOADNIL                          R33
-      573 SETTABLEKS                       R33 R32 K54 ["Resizer"]
-      575 CALL                             R29 3 -1
-      576 RETURN                           R29 -1
+      425 LOADN                            R39 0
+      426 LOADN                            R40 0
+      427 CALL                             R36 4 1
+      428 SETTABLEKS                       R36 R35 K74 ["Position"]
+      430 GETIMPORT                        R36 K79 [Vector2.new]
+      432 LOADN                            R37 1
+      433 LOADN                            R38 0
+      434 CALL                             R36 2 1
+      435 SETTABLEKS                       R36 R35 K75 ["AnchorPoint"]
+      437 GETTABLEKS                       R36 R0 K26 ["sortStateObservable"]
+      439 GETTABLEKS                       R36 R36 K80 ["getBinding"]
+      441 CALL                             R36 0 1
+      442 NEWCLOSURE                       R38 P10
+      443 CAPTURE                          VAL R1
+      444 NAMECALL                         R36 R36 K81 ["map"]
+      446 CALL                             R36 2 1
+      447 SETTABLEKS                       R36 R35 K76 ["Visible"]
+      449 DUPTABLE                         R36 K83 [{"Icon"}]
+      450 GETUPVAL                         R37 0
+      451 GETTABLEKS                       R37 R37 K36 ["createElement"]
+      453 GETUPVAL                         R38 7
+      454 DUPTABLE                         R39 K86 [{["name"] = "two-arrows-down-and-up", ["size"]}]
+      455 GETUPVAL                         R40 8
+      456 GETTABLEKS                       R40 R40 K87 ["Enums"]
+      458 GETTABLEKS                       R40 R40 K88 ["IconSize"]
+      460 GETTABLEKS                       R40 R40 K89 ["Small"]
+      462 SETTABLEKS                       R40 R39 K2 ["size"]
+      464 CALL                             R37 2 1
+      465 SETTABLEKS                       R37 R36 K82 ["Icon"]
+      467 CALL                             R33 3 1
+      468 SETTABLEKS                       R33 R32 K53 ["SortIcon"]
+      470 GETTABLEKS                       R34 R0 K90 ["hideResizer"]
+      472 JUMPIF                           R34 ; [+101]
+      473 GETUPVAL                         R33 0
+      474 GETTABLEKS                       R33 R33 K36 ["createElement"]
+      476 LOADK                            R34 K37 ["TextButton"]
+      477 NEWTABLE                         R35 16 0
+      479 GETIMPORT                        R36 K5 [UDim2.new]
+      481 LOADN                            R37 0
+      482 LOADN                            R38 8
+      483 LOADN                            R39 1
+      484 LOADN                            R40 0
+      485 CALL                             R36 4 1
+      486 SETTABLEKS                       R36 R35 K38 ["Size"]
+      488 GETIMPORT                        R36 K5 [UDim2.new]
+      490 LOADN                            R37 1
+      491 LOADN                            R38 10
+      492 LOADN                            R39 0
+      493 LOADN                            R40 0
+      494 CALL                             R36 4 1
+      495 SETTABLEKS                       R36 R35 K74 ["Position"]
+      497 GETIMPORT                        R36 K79 [Vector2.new]
+      499 LOADN                            R37 1
+      500 LOADN                            R38 0
+      501 CALL                             R36 2 1
+      502 SETTABLEKS                       R36 R35 K75 ["AnchorPoint"]
+      504 LOADN                            R36 1
+      505 SETTABLEKS                       R36 R35 K65 ["BackgroundTransparency"]
+      507 LOADN                            R36 10
+      508 SETTABLEKS                       R36 R35 K91 ["ZIndex"]
+      510 LOADK                            R36 K24 [""]
+      511 SETTABLEKS                       R36 R35 K42 ["Text"]
+      513 GETUPVAL                         R36 0
+      514 GETTABLEKS                       R36 R36 K45 ["Event"]
+      516 GETTABLEKS                       R36 R36 K92 ["InputBegan"]
+      518 SETTABLE                         R24 R35 R36
+      519 GETUPVAL                         R36 0
+      520 GETTABLEKS                       R36 R36 K45 ["Event"]
+      522 GETTABLEKS                       R36 R36 K47 ["MouseEnter"]
+      524 SETTABLE                         R27 R35 R36
+      525 GETUPVAL                         R36 0
+      526 GETTABLEKS                       R36 R36 K45 ["Event"]
+      528 GETTABLEKS                       R36 R36 K48 ["MouseLeave"]
+      530 SETTABLE                         R28 R35 R36
+      531 DUPTABLE                         R36 K94 [{"Line"}]
+      532 GETUPVAL                         R37 0
+      533 GETTABLEKS                       R37 R37 K36 ["createElement"]
+      535 LOADK                            R38 K73 ["Frame"]
+      536 NEWTABLE                         R39 8 0
+      538 GETIMPORT                        R40 K5 [UDim2.new]
+      540 LOADN                            R41 0
+      541 LOADN                            R42 1
+      542 LOADK                            R43 K95 [0.4]
+      543 LOADN                            R44 0
+      544 CALL                             R40 4 1
+      545 SETTABLEKS                       R40 R39 K38 ["Size"]
+      547 GETIMPORT                        R40 K97 [UDim2.fromScale]
+      549 LOADK                            R41 K98 [0.5]
+      550 LOADK                            R42 K98 [0.5]
+      551 CALL                             R40 2 1
+      552 SETTABLEKS                       R40 R39 K74 ["Position"]
+      554 GETIMPORT                        R40 K79 [Vector2.new]
+      556 LOADK                            R41 K98 [0.5]
+      557 LOADK                            R42 K98 [0.5]
+      558 CALL                             R40 2 1
+      559 SETTABLEKS                       R40 R39 K75 ["AnchorPoint"]
+      561 LOADN                            R40 0
+      562 SETTABLEKS                       R40 R39 K39 ["BorderSizePixel"]
+      564 GETUPVAL                         R40 0
+      565 GETTABLEKS                       R40 R40 K49 ["Tag"]
+      567 LOADK                            R41 K99 ["SceneAnalysis-StrokeDefault"]
+      568 SETTABLE                         R41 R39 R40
+      569 CALL                             R37 2 1
+      570 SETTABLEKS                       R37 R36 K93 ["Line"]
+      572 CALL                             R33 3 1
+      573 JUMP                             ; [+1]
+      574 LOADNIL                          R33
+      575 SETTABLEKS                       R33 R32 K54 ["Resizer"]
+      577 CALL                             R29 3 -1
+      578 RETURN                           R29 -1
 
 MAIN:
         0 PREPVARARGS                      0

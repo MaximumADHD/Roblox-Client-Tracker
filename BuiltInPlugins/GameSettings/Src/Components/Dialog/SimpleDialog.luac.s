@@ -23,18 +23,20 @@ PROTO_0:
        35 DUPTABLE                         R14 K21 [{["AutomaticSize"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextWrapped"] = True}]
        36 GETIMPORT                        R15 K24 [Enum.AutomaticSize.Y]
        38 SETTABLEKS                       R15 R14 K14 ["AutomaticSize"]
-       40 GETIMPORT                        R15 K27 [UDim2.fromScale]
+       40 GETIMPORT                        R15 K27 [UDim2.new]
        42 LOADN                            R16 1
        43 LOADN                            R17 0
-       44 CALL                             R15 2 1
-       45 SETTABLEKS                       R15 R14 K15 ["Size"]
-       47 SETTABLEKS                       R3 R14 K18 ["Text"]
-       49 CALL                             R12 2 -1
-       50 CALL                             R10 -1 1
-       51 SETTABLEKS                       R10 R9 K2 ["Header"]
-       53 SETTABLEKS                       R4 R9 K3 ["Body"]
-       55 CALL                             R6 3 -1
-       56 RETURN                           R6 -1
+       44 LOADN                            R18 0
+       45 LOADN                            R19 0
+       46 CALL                             R15 4 1
+       47 SETTABLEKS                       R15 R14 K15 ["Size"]
+       49 SETTABLEKS                       R3 R14 K18 ["Text"]
+       51 CALL                             R12 2 -1
+       52 CALL                             R10 -1 1
+       53 SETTABLEKS                       R10 R9 K2 ["Header"]
+       55 SETTABLEKS                       R4 R9 K3 ["Body"]
+       57 CALL                             R6 3 -1
+       58 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

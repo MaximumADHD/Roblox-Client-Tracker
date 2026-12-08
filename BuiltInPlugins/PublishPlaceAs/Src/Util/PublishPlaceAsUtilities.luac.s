@@ -59,7 +59,7 @@ PROTO_5:
        17 MOVE                             R7 R0
        18 MOVE                             R8 R4
        19 MOVE                             R9 R1
-       20 NAMECALL                         R5 R5 K2 ["ReportInfluxSeries"]
+       20 NAMECALL                         R5 R5 K2 ["reportInfluxSeries"]
        22 CALL                             R5 4 0
        23 RETURN                           R0 0
 
@@ -114,7 +114,7 @@ MAIN:
        48 NAMECALL                         R5 R5 K5 ["GetService"]
        50 CALL                             R5 2 1
        51 LOADK                            R7 K20 ["PublishPlaceAs"]
-       52 NAMECALL                         R5 R5 K21 ["GetPluginPolicy"]
+       52 NAMECALL                         R5 R5 K21 ["getPluginPolicy"]
        54 CALL                             R5 2 1
        55 GETIMPORT                        R6 K10 [require]
        57 GETTABLEKS                       R7 R2 K22 ["Src"]

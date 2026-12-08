@@ -93,41 +93,43 @@ PROTO_2:
        86 MOVE                             R23 R4
        87 CALL                             R22 1 1
        88 SETTABLEKS                       R22 R21 K29 ["Selected"]
-       90 GETIMPORT                        R22 K37 [UDim2.fromOffset]
-       92 LOADN                            R23 40
-       93 LOADN                            R24 24
-       94 CALL                             R22 2 1
-       95 SETTABLEKS                       R22 R21 K30 ["Size"]
-       97 CALL                             R19 2 1
-       98 SETTABLEKS                       R19 R18 K24 ["ToggleButton"]
-      100 GETUPVAL                         R19 2
-      101 GETTABLEKS                       R19 R19 K22 ["createElement"]
-      103 LOADK                            R20 K38 ["TextLabel"]
-      104 DUPTABLE                         R21 K48 [{["Size"], ["BackgroundTransparency"] = 1, ["TextColor3"], ["BorderSizePixel"] = 0, ["Font"], ["TextSize"], ["Text"], ["TextXAlignment"], ["LayoutOrder"]}]
-      105 GETIMPORT                        R22 K49 [UDim2.new]
-      107 LOADN                            R23 1
-      108 LOADN                            R24 0
-      109 LOADN                            R25 0
-      110 LOADN                            R26 24
-      111 CALL                             R22 4 1
-      112 SETTABLEKS                       R22 R21 K30 ["Size"]
-      114 SETTABLEKS                       R12 R21 K41 ["TextColor3"]
-      116 GETUPVAL                         R22 5
-      117 GETTABLEKS                       R22 R22 K50 ["FONT"]
-      119 SETTABLEKS                       R22 R21 K44 ["Font"]
-      121 GETUPVAL                         R22 5
-      122 GETTABLEKS                       R22 R22 K51 ["FONT_SIZE_SMALL"]
-      124 SETTABLEKS                       R22 R21 K45 ["TextSize"]
-      126 SETTABLEKS                       R10 R21 K46 ["Text"]
-      128 GETIMPORT                        R22 K54 [Enum.TextXAlignment.Left]
-      130 SETTABLEKS                       R22 R21 K47 ["TextXAlignment"]
-      132 NAMECALL                         R22 R14 K32 ["getNextOrder"]
-      134 CALL                             R22 1 1
-      135 SETTABLEKS                       R22 R21 K20 ["LayoutOrder"]
-      137 CALL                             R19 2 1
-      138 SETTABLEKS                       R19 R18 K25 ["Label"]
-      140 CALL                             R15 3 -1
-      141 RETURN                           R15 -1
+       90 GETIMPORT                        R22 K36 [UDim2.new]
+       92 LOADN                            R23 0
+       93 LOADN                            R24 40
+       94 LOADN                            R25 0
+       95 LOADN                            R26 24
+       96 CALL                             R22 4 1
+       97 SETTABLEKS                       R22 R21 K30 ["Size"]
+       99 CALL                             R19 2 1
+      100 SETTABLEKS                       R19 R18 K24 ["ToggleButton"]
+      102 GETUPVAL                         R19 2
+      103 GETTABLEKS                       R19 R19 K22 ["createElement"]
+      105 LOADK                            R20 K37 ["TextLabel"]
+      106 DUPTABLE                         R21 K47 [{["Size"], ["BackgroundTransparency"] = 1, ["TextColor3"], ["BorderSizePixel"] = 0, ["Font"], ["TextSize"], ["Text"], ["TextXAlignment"], ["LayoutOrder"]}]
+      107 GETIMPORT                        R22 K36 [UDim2.new]
+      109 LOADN                            R23 1
+      110 LOADN                            R24 0
+      111 LOADN                            R25 0
+      112 LOADN                            R26 24
+      113 CALL                             R22 4 1
+      114 SETTABLEKS                       R22 R21 K30 ["Size"]
+      116 SETTABLEKS                       R12 R21 K40 ["TextColor3"]
+      118 GETUPVAL                         R22 5
+      119 GETTABLEKS                       R22 R22 K48 ["FONT"]
+      121 SETTABLEKS                       R22 R21 K43 ["Font"]
+      123 GETUPVAL                         R22 5
+      124 GETTABLEKS                       R22 R22 K49 ["FONT_SIZE_SMALL"]
+      126 SETTABLEKS                       R22 R21 K44 ["TextSize"]
+      128 SETTABLEKS                       R10 R21 K45 ["Text"]
+      130 GETIMPORT                        R22 K52 [Enum.TextXAlignment.Left]
+      132 SETTABLEKS                       R22 R21 K46 ["TextXAlignment"]
+      134 NAMECALL                         R22 R14 K32 ["getNextOrder"]
+      136 CALL                             R22 1 1
+      137 SETTABLEKS                       R22 R21 K20 ["LayoutOrder"]
+      139 CALL                             R19 2 1
+      140 SETTABLEKS                       R19 R18 K25 ["Label"]
+      142 CALL                             R15 3 -1
+      143 RETURN                           R15 -1
 
 MAIN:
         0 PREPVARARGS                      0

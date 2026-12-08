@@ -54,150 +54,147 @@ PROTO_1:
        72 SETTABLEKS                       R11 R10 K20 ["Size"]
        74 DUPTABLE                         R11 K26 [{"ModelPreview", "ThumbnailPreview", "LoadingBar"}]
        75 MOVE                             R12 R5
-       76 JUMPIFNOT                        R12 ; [+61]
+       76 JUMPIFNOT                        R12 ; [+54]
        77 GETUPVAL                         R12 3
        78 GETTABLEKS                       R12 R12 K14 ["createElement"]
        80 GETUPVAL                         R13 4
-       81 DUPTABLE                         R14 K36 [{["title"], ["titleHeight"] = 24, ["titlePadding"] = 12, ["Position"], ["Size"], ["AssetType"], ["AllowedBundleTypeSettings"], ["CameraPreset"], ["SkinColor"]}]
-       82 GETTABLEKS                       R15 R1 K37 ["assetName"]
+       81 DUPTABLE                         R14 K35 [{["title"], ["titleHeight"] = 24, ["titlePadding"] = 12, ["Position"], ["Size"], ["AssetType"], ["AllowedBundleTypeSettings"], ["CameraPreset"]}]
+       82 GETTABLEKS                       R15 R1 K36 ["assetName"]
        84 SETTABLEKS                       R15 R14 K27 ["title"]
-       86 GETIMPORT                        R15 K40 [UDim2.new]
-       88 LOADK                            R16 K41 [0.5]
+       86 GETIMPORT                        R15 K39 [UDim2.new]
+       88 LOADK                            R16 K40 [0.5]
        89 LOADN                            R17 -75
        90 LOADN                            R18 0
        91 LOADN                            R19 48
        92 CALL                             R15 4 1
        93 SETTABLEKS                       R15 R14 K32 ["Position"]
-       95 GETIMPORT                        R15 K43 [UDim2.fromOffset]
-       97 LOADN                            R16 150
-       98 MOVE                             R17 R7
-       99 CALL                             R15 2 1
-      100 SETTABLEKS                       R15 R14 K20 ["Size"]
-      102 GETTABLEKS                       R15 R1 K3 ["assetTypeEnum"]
-      104 SETTABLEKS                       R15 R14 K11 ["AssetType"]
-      106 GETUPVAL                         R16 0
-      107 GETTABLEKS                       R16 R16 K44 ["isUGCBundleType"]
-      109 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
-      111 CALL                             R16 1 1
-      112 JUMPIFNOT                        R16 ; [+3]
-      113 GETTABLEKS                       R15 R1 K45 ["allowedBundleTypeSettings"]
-      115 JUMP                             ; [+1]
-      116 LOADNIL                          R15
-      117 SETTABLEKS                       R15 R14 K33 ["AllowedBundleTypeSettings"]
-      119 GETUPVAL                         R16 5
-      120 CALL                             R16 0 1
-      121 JUMPIFNOT                        R16 ; [+3]
-      122 GETTABLEKS                       R15 R1 K46 ["thumbnailCameraPreset"]
-      124 JUMP                             ; [+1]
-      125 LOADNIL                          R15
-      126 SETTABLEKS                       R15 R14 K34 ["CameraPreset"]
-      128 GETUPVAL                         R16 6
-      129 CALL                             R16 0 1
-      130 JUMPIFNOT                        R16 ; [+3]
-      131 GETTABLEKS                       R15 R1 K47 ["thumbnailSkinColor"]
-      133 JUMP                             ; [+1]
-      134 LOADNIL                          R15
-      135 SETTABLEKS                       R15 R14 K35 ["SkinColor"]
-      137 CALL                             R12 2 1
-      138 SETTABLEKS                       R12 R11 K7 ["ModelPreview"]
-      140 MOVE                             R12 R6
-      141 JUMPIFNOT                        R12 ; [+42]
-      142 GETUPVAL                         R12 3
-      143 GETTABLEKS                       R12 R12 K14 ["createElement"]
-      145 LOADK                            R13 K48 ["ImageLabel"]
-      146 DUPTABLE                         R14 K52 [{["Position"], ["Size"], ["Image"], ["ScaleType"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-      147 GETIMPORT                        R15 K40 [UDim2.new]
-      149 LOADK                            R16 K41 [0.5]
-      150 LOADN                            R17 -75
-      151 LOADN                            R18 0
-      152 LOADN                            R19 48
-      153 CALL                             R15 4 1
-      154 SETTABLEKS                       R15 R14 K32 ["Position"]
-      156 GETIMPORT                        R15 K43 [UDim2.fromOffset]
-      158 LOADN                            R16 150
-      159 LOADN                            R17 150
-      160 CALL                             R15 2 1
-      161 SETTABLEKS                       R15 R14 K20 ["Size"]
-      163 MOVE                             R15 R4
-      164 JUMPIF                           R15 ; [+8]
-      165 GETUPVAL                         R15 0
-      166 GETTABLEKS                       R15 R15 K53 ["getResultThumbnail"]
-      168 GETTABLEKS                       R16 R1 K54 ["assetId"]
-      170 GETTABLEKS                       R17 R1 K55 ["iconFile"]
-      172 CALL                             R15 2 1
-      173 SETTABLEKS                       R15 R14 K49 ["Image"]
-      175 JUMPIFEQKNIL                     R4 ; [+4]
-      177 GETIMPORT                        R15 K57 [Enum.ScaleType.Fit]
-      179 JUMP                             ; [+1]
-      180 LOADNIL                          R15
-      181 SETTABLEKS                       R15 R14 K50 ["ScaleType"]
-      183 CALL                             R12 2 1
-      184 SETTABLEKS                       R12 R11 K24 ["ThumbnailPreview"]
-      186 GETUPVAL                         R12 3
-      187 GETTABLEKS                       R12 R12 K14 ["createElement"]
-      189 GETUPVAL                         R13 7
-      190 DUPTABLE                         R14 K62 [{"loadingText", "loadingTime", "holdPercent", "onFinish"}]
-      191 GETUPVAL                         R16 0
-      192 GETTABLEKS                       R16 R16 K44 ["isUGCBundleType"]
-      194 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
-      196 CALL                             R16 1 1
-      197 JUMPIF                           R16 ; [+2]
-      198 LOADK                            R15 K63 ["Uploading"]
-      199 JUMP                             ; [+1]
-      200 LOADNIL                          R15
-      201 SETTABLEKS                       R15 R14 K58 ["loadingText"]
-      203 GETUPVAL                         R16 0
-      204 GETTABLEKS                       R16 R16 K44 ["isUGCBundleType"]
-      206 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
-      208 CALL                             R16 1 1
-      209 JUMPIF                           R16 ; [+2]
-      210 LOADK                            R15 K41 [0.5]
-      211 JUMP                             ; [+1]
-      212 LOADNIL                          R15
-      213 SETTABLEKS                       R15 R14 K59 ["loadingTime"]
-      215 GETUPVAL                         R16 0
-      216 GETTABLEKS                       R16 R16 K44 ["isUGCBundleType"]
-      218 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
-      220 CALL                             R16 1 1
-      221 JUMPIF                           R16 ; [+2]
-      222 LOADK                            R15 K64 [0.92]
-      223 JUMP                             ; [+1]
-      224 LOADNIL                          R15
-      225 SETTABLEKS                       R15 R14 K60 ["holdPercent"]
-      227 GETUPVAL                         R16 0
-      228 GETTABLEKS                       R16 R16 K44 ["isUGCBundleType"]
-      230 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
-      232 CALL                             R16 1 1
-      233 JUMPIFNOT                        R16 ; [+3]
-      234 GETTABLEKS                       R15 R1 K65 ["onNext"]
-      236 JUMP                             ; [+8]
-      237 GETTABLEKS                       R16 R1 K66 ["uploadSucceeded"]
-      239 JUMPIFEQKNIL                     R16 ; [+4]
-      241 GETTABLEKS                       R15 R1 K65 ["onNext"]
-      243 JUMPIF                           R15 ; [+1]
-      244 LOADNIL                          R15
-      245 SETTABLEKS                       R15 R14 K61 ["onFinish"]
-      247 CALL                             R12 2 1
-      248 SETTABLEKS                       R12 R11 K25 ["LoadingBar"]
-      250 CALL                             R8 3 -1
-      251 RETURN                           R8 -1
+       95 GETIMPORT                        R15 K39 [UDim2.new]
+       97 LOADN                            R16 0
+       98 LOADN                            R17 150
+       99 LOADN                            R18 0
+      100 MOVE                             R19 R7
+      101 CALL                             R15 4 1
+      102 SETTABLEKS                       R15 R14 K20 ["Size"]
+      104 GETTABLEKS                       R15 R1 K3 ["assetTypeEnum"]
+      106 SETTABLEKS                       R15 R14 K11 ["AssetType"]
+      108 GETUPVAL                         R16 0
+      109 GETTABLEKS                       R16 R16 K41 ["isUGCBundleType"]
+      111 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
+      113 CALL                             R16 1 1
+      114 JUMPIFNOT                        R16 ; [+3]
+      115 GETTABLEKS                       R15 R1 K42 ["allowedBundleTypeSettings"]
+      117 JUMP                             ; [+1]
+      118 LOADNIL                          R15
+      119 SETTABLEKS                       R15 R14 K33 ["AllowedBundleTypeSettings"]
+      121 GETUPVAL                         R16 5
+      122 CALL                             R16 0 1
+      123 JUMPIFNOT                        R16 ; [+3]
+      124 GETTABLEKS                       R15 R1 K43 ["thumbnailCameraPreset"]
+      126 JUMP                             ; [+1]
+      127 LOADNIL                          R15
+      128 SETTABLEKS                       R15 R14 K34 ["CameraPreset"]
+      130 CALL                             R12 2 1
+      131 SETTABLEKS                       R12 R11 K7 ["ModelPreview"]
+      133 MOVE                             R12 R6
+      134 JUMPIFNOT                        R12 ; [+44]
+      135 GETUPVAL                         R12 3
+      136 GETTABLEKS                       R12 R12 K14 ["createElement"]
+      138 LOADK                            R13 K44 ["ImageLabel"]
+      139 DUPTABLE                         R14 K48 [{["Position"], ["Size"], ["Image"], ["ScaleType"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+      140 GETIMPORT                        R15 K39 [UDim2.new]
+      142 LOADK                            R16 K40 [0.5]
+      143 LOADN                            R17 -75
+      144 LOADN                            R18 0
+      145 LOADN                            R19 48
+      146 CALL                             R15 4 1
+      147 SETTABLEKS                       R15 R14 K32 ["Position"]
+      149 GETIMPORT                        R15 K39 [UDim2.new]
+      151 LOADN                            R16 0
+      152 LOADN                            R17 150
+      153 LOADN                            R18 0
+      154 LOADN                            R19 150
+      155 CALL                             R15 4 1
+      156 SETTABLEKS                       R15 R14 K20 ["Size"]
+      158 MOVE                             R15 R4
+      159 JUMPIF                           R15 ; [+8]
+      160 GETUPVAL                         R15 0
+      161 GETTABLEKS                       R15 R15 K49 ["getResultThumbnail"]
+      163 GETTABLEKS                       R16 R1 K50 ["assetId"]
+      165 GETTABLEKS                       R17 R1 K51 ["iconFile"]
+      167 CALL                             R15 2 1
+      168 SETTABLEKS                       R15 R14 K45 ["Image"]
+      170 JUMPIFEQKNIL                     R4 ; [+4]
+      172 GETIMPORT                        R15 K53 [Enum.ScaleType.Fit]
+      174 JUMP                             ; [+1]
+      175 LOADNIL                          R15
+      176 SETTABLEKS                       R15 R14 K46 ["ScaleType"]
+      178 CALL                             R12 2 1
+      179 SETTABLEKS                       R12 R11 K24 ["ThumbnailPreview"]
+      181 GETUPVAL                         R12 3
+      182 GETTABLEKS                       R12 R12 K14 ["createElement"]
+      184 GETUPVAL                         R13 6
+      185 DUPTABLE                         R14 K58 [{"loadingText", "loadingTime", "holdPercent", "onFinish"}]
+      186 GETUPVAL                         R16 0
+      187 GETTABLEKS                       R16 R16 K41 ["isUGCBundleType"]
+      189 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
+      191 CALL                             R16 1 1
+      192 JUMPIF                           R16 ; [+2]
+      193 LOADK                            R15 K59 ["Uploading"]
+      194 JUMP                             ; [+1]
+      195 LOADNIL                          R15
+      196 SETTABLEKS                       R15 R14 K54 ["loadingText"]
+      198 GETUPVAL                         R16 0
+      199 GETTABLEKS                       R16 R16 K41 ["isUGCBundleType"]
+      201 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
+      203 CALL                             R16 1 1
+      204 JUMPIF                           R16 ; [+2]
+      205 LOADK                            R15 K40 [0.5]
+      206 JUMP                             ; [+1]
+      207 LOADNIL                          R15
+      208 SETTABLEKS                       R15 R14 K55 ["loadingTime"]
+      210 GETUPVAL                         R16 0
+      211 GETTABLEKS                       R16 R16 K41 ["isUGCBundleType"]
+      213 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
+      215 CALL                             R16 1 1
+      216 JUMPIF                           R16 ; [+2]
+      217 LOADK                            R15 K60 [0.92]
+      218 JUMP                             ; [+1]
+      219 LOADNIL                          R15
+      220 SETTABLEKS                       R15 R14 K56 ["holdPercent"]
+      222 GETUPVAL                         R16 0
+      223 GETTABLEKS                       R16 R16 K41 ["isUGCBundleType"]
+      225 GETTABLEKS                       R17 R1 K3 ["assetTypeEnum"]
+      227 CALL                             R16 1 1
+      228 JUMPIFNOT                        R16 ; [+3]
+      229 GETTABLEKS                       R15 R1 K61 ["onNext"]
+      231 JUMP                             ; [+8]
+      232 GETTABLEKS                       R16 R1 K62 ["uploadSucceeded"]
+      234 JUMPIFEQKNIL                     R16 ; [+4]
+      236 GETTABLEKS                       R15 R1 K61 ["onNext"]
+      238 JUMPIF                           R15 ; [+1]
+      239 LOADNIL                          R15
+      240 SETTABLEKS                       R15 R14 K57 ["onFinish"]
+      242 CALL                             R12 2 1
+      243 SETTABLEKS                       R12 R11 K25 ["LoadingBar"]
+      245 CALL                             R8 3 -1
+      246 RETURN                           R8 -1
 
 PROTO_2:
         0 MOVE                             R2 R0
         1 JUMPIF                           R2 ; [+2]
         2 NEWTABLE                         R2 0 0
         4 MOVE                             R0 R2
-        5 DUPTABLE                         R2 K12 [{"uploadSucceeded", "instances", "assetId", "assetName", "screenFlowType", "animationPackType", "assetTypeEnum", "thumbnailStatus", "iconFile", "allowedBundleTypeSettings", "thumbnailCameraPreset", "thumbnailSkinColor"}]
+        5 DUPTABLE                         R2 K11 [{"uploadSucceeded", "instances", "assetId", "assetName", "screenFlowType", "animationPackType", "assetTypeEnum", "thumbnailStatus", "iconFile", "allowedBundleTypeSettings", "thumbnailCameraPreset"}]
         6 GETTABLEKS                       R3 R0 K0 ["uploadSucceeded"]
         8 SETTABLEKS                       R3 R2 K0 ["uploadSucceeded"]
        10 GETTABLEKS                       R3 R0 K1 ["instances"]
        12 SETTABLEKS                       R3 R2 K1 ["instances"]
        14 GETTABLEKS                       R3 R0 K2 ["assetId"]
        16 SETTABLEKS                       R3 R2 K2 ["assetId"]
-       18 GETTABLEKS                       R4 R0 K13 ["changed"]
+       18 GETTABLEKS                       R4 R0 K12 ["changed"]
        20 JUMPIFNOT                        R4 ; [+5]
-       21 GETTABLEKS                       R3 R0 K13 ["changed"]
-       23 GETTABLEKS                       R3 R3 K14 ["AssetConfigName"]
+       21 GETTABLEKS                       R3 R0 K12 ["changed"]
+       23 GETTABLEKS                       R3 R3 K13 ["AssetConfigName"]
        25 JUMPIF                           R3 ; [+2]
        26 GETTABLEKS                       R3 R0 K3 ["assetName"]
        28 SETTABLEKS                       R3 R2 K3 ["assetName"]
@@ -220,14 +217,7 @@ PROTO_2:
        59 JUMP                             ; [+1]
        60 LOADNIL                          R3
        61 SETTABLEKS                       R3 R2 K10 ["thumbnailCameraPreset"]
-       63 GETUPVAL                         R4 1
-       64 CALL                             R4 0 1
-       65 JUMPIFNOT                        R4 ; [+3]
-       66 GETTABLEKS                       R3 R0 K11 ["thumbnailSkinColor"]
-       68 JUMP                             ; [+1]
-       69 LOADNIL                          R3
-       70 SETTABLEKS                       R3 R2 K11 ["thumbnailSkinColor"]
-       72 RETURN                           R2 1
+       63 RETURN                           R2 1
 
 PROTO_3:
         0 GETUPVAL                         R0 0
@@ -298,45 +288,38 @@ MAIN:
        82 GETTABLEKS                       R18 R18 K23 ["Flags"]
        84 GETTABLEKS                       R18 R18 K24 ["getFFlagToolboxThumbnailCameraPresets"]
        86 CALL                             R17 1 1
-       87 GETIMPORT                        R18 K5 [require]
-       89 GETTABLEKS                       R19 R0 K9 ["Src"]
-       91 GETTABLEKS                       R19 R19 K23 ["Flags"]
-       93 GETTABLEKS                       R19 R19 K25 ["getFFlagToolboxThumbnailSkinColor"]
-       95 CALL                             R18 1 1
-       96 GETTABLEKS                       R19 R2 K26 ["PureComponent"]
-       98 LOADK                            R21 K27 ["AssetUpload"]
-       99 NAMECALL                         R19 R19 K28 ["extend"]
-      101 CALL                             R19 2 1
-      102 DUPCLOSURE                       R20 K29 [PROTO_0]
-      103 SETTABLEKS                       R20 R19 K30 ["init"]
-      105 DUPCLOSURE                       R20 K31 [PROTO_1]
-      106 CAPTURE                          VAL R8
-      107 CAPTURE                          VAL R13
-      108 CAPTURE                          VAL R7
-      109 CAPTURE                          VAL R2
-      110 CAPTURE                          VAL R16
-      111 CAPTURE                          VAL R17
-      112 CAPTURE                          VAL R18
-      113 CAPTURE                          VAL R15
-      114 SETTABLEKS                       R20 R19 K32 ["render"]
-      116 DUPCLOSURE                       R20 K33 [PROTO_2]
-      117 CAPTURE                          VAL R17
-      118 CAPTURE                          VAL R18
-      119 DUPCLOSURE                       R21 K34 [PROTO_4]
-      120 CAPTURE                          VAL R10
-      121 CAPTURE                          VAL R6
-      122 MOVE                             R22 R12
-      123 DUPTABLE                         R23 K36 [{"Stylizer"}]
-      124 GETTABLEKS                       R24 R11 K35 ["Stylizer"]
-      126 SETTABLEKS                       R24 R23 K35 ["Stylizer"]
-      128 CALL                             R22 1 1
-      129 MOVE                             R23 R19
-      130 CALL                             R22 1 1
-      131 MOVE                             R19 R22
-      132 GETTABLEKS                       R22 R3 K37 ["connect"]
-      134 MOVE                             R23 R20
-      135 MOVE                             R24 R21
-      136 CALL                             R22 2 1
-      137 MOVE                             R23 R19
-      138 CALL                             R22 1 -1
-      139 RETURN                           R22 -1
+       87 GETTABLEKS                       R18 R2 K25 ["PureComponent"]
+       89 LOADK                            R20 K26 ["AssetUpload"]
+       90 NAMECALL                         R18 R18 K27 ["extend"]
+       92 CALL                             R18 2 1
+       93 DUPCLOSURE                       R19 K28 [PROTO_0]
+       94 SETTABLEKS                       R19 R18 K29 ["init"]
+       96 DUPCLOSURE                       R19 K30 [PROTO_1]
+       97 CAPTURE                          VAL R8
+       98 CAPTURE                          VAL R13
+       99 CAPTURE                          VAL R7
+      100 CAPTURE                          VAL R2
+      101 CAPTURE                          VAL R16
+      102 CAPTURE                          VAL R17
+      103 CAPTURE                          VAL R15
+      104 SETTABLEKS                       R19 R18 K31 ["render"]
+      106 DUPCLOSURE                       R19 K32 [PROTO_2]
+      107 CAPTURE                          VAL R17
+      108 DUPCLOSURE                       R20 K33 [PROTO_4]
+      109 CAPTURE                          VAL R10
+      110 CAPTURE                          VAL R6
+      111 MOVE                             R21 R12
+      112 DUPTABLE                         R22 K35 [{"Stylizer"}]
+      113 GETTABLEKS                       R23 R11 K34 ["Stylizer"]
+      115 SETTABLEKS                       R23 R22 K34 ["Stylizer"]
+      117 CALL                             R21 1 1
+      118 MOVE                             R22 R18
+      119 CALL                             R21 1 1
+      120 MOVE                             R18 R21
+      121 GETTABLEKS                       R21 R3 K36 ["connect"]
+      123 MOVE                             R22 R19
+      124 MOVE                             R23 R20
+      125 CALL                             R21 2 1
+      126 MOVE                             R22 R18
+      127 CALL                             R21 1 -1
+      128 RETURN                           R21 -1

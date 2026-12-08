@@ -46,43 +46,47 @@ PROTO_0:
        67 GETTABLEKS                       R12 R1 K31 ["fontStyle"]
        69 GETTABLEKS                       R12 R12 K32 ["Normal"]
        71 DUPTABLE                         R13 K41 [{["Size"], ["LayoutOrder"], ["Text"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["TextXAlignment"], ["TextTruncate"]}]
-       72 GETIMPORT                        R14 K44 [UDim2.fromScale]
+       72 GETIMPORT                        R14 K43 [UDim2.new]
        74 DIVRK                            R15 K36 [1] R5
-       75 LOADN                            R16 1
-       76 CALL                             R14 2 1
-       77 SETTABLEKS                       R14 R13 K33 ["Size"]
-       79 SETTABLEKS                       R8 R13 K17 ["LayoutOrder"]
-       81 GETTABLE                         R14 R2 R8
-       82 SETTABLEKS                       R14 R13 K34 ["Text"]
-       84 GETIMPORT                        R14 K45 [Enum.TextXAlignment.Left]
-       86 SETTABLEKS                       R14 R13 K39 ["TextXAlignment"]
-       88 GETIMPORT                        R14 K47 [Enum.TextTruncate.AtEnd]
-       90 SETTABLEKS                       R14 R13 K40 ["TextTruncate"]
-       92 CALL                             R11 2 -1
-       93 CALL                             R9 -1 1
-       94 SETTABLE                         R9 R4 R8
-       95 FORNLOOP                         R6
-       96 JUMPIFNOT                        R3 ; [+25]
-       97 GETUPVAL                         R6 0
-       98 GETTABLEKS                       R6 R6 K3 ["createElement"]
-      100 LOADK                            R7 K48 ["Frame"]
-      101 DUPTABLE                         R8 K49 [{["BackgroundTransparency"] = 1, ["LayoutOrder"], ["Size"]}]
-      102 LENGTH                           R10 R2
-      103 ADDK                             R9 R10 K36 [1]
-      104 SETTABLEKS                       R9 R8 K17 ["LayoutOrder"]
-      106 GETIMPORT                        R9 K44 [UDim2.fromScale]
-      108 LOADN                            R10 0
-      109 LOADN                            R11 1
-      110 CALL                             R9 2 1
-      111 SETTABLEKS                       R9 R8 K33 ["Size"]
-      113 NEWTABLE                         R9 0 1
-      115 MOVE                             R10 R3
-      116 SETLIST                          R9 R10 1 [1]
-      118 CALL                             R6 3 1
-      119 LENGTH                           R8 R2
-      120 ADDK                             R7 R8 K36 [1]
-      121 SETTABLE                         R6 R4 R7
-      122 RETURN                           R4 1
+       75 LOADN                            R16 0
+       76 LOADN                            R17 1
+       77 LOADN                            R18 0
+       78 CALL                             R14 4 1
+       79 SETTABLEKS                       R14 R13 K33 ["Size"]
+       81 SETTABLEKS                       R8 R13 K17 ["LayoutOrder"]
+       83 GETTABLE                         R14 R2 R8
+       84 SETTABLEKS                       R14 R13 K34 ["Text"]
+       86 GETIMPORT                        R14 K44 [Enum.TextXAlignment.Left]
+       88 SETTABLEKS                       R14 R13 K39 ["TextXAlignment"]
+       90 GETIMPORT                        R14 K46 [Enum.TextTruncate.AtEnd]
+       92 SETTABLEKS                       R14 R13 K40 ["TextTruncate"]
+       94 CALL                             R11 2 -1
+       95 CALL                             R9 -1 1
+       96 SETTABLE                         R9 R4 R8
+       97 FORNLOOP                         R6
+       98 JUMPIFNOT                        R3 ; [+27]
+       99 GETUPVAL                         R6 0
+      100 GETTABLEKS                       R6 R6 K3 ["createElement"]
+      102 LOADK                            R7 K47 ["Frame"]
+      103 DUPTABLE                         R8 K48 [{["BackgroundTransparency"] = 1, ["LayoutOrder"], ["Size"]}]
+      104 LENGTH                           R10 R2
+      105 ADDK                             R9 R10 K36 [1]
+      106 SETTABLEKS                       R9 R8 K17 ["LayoutOrder"]
+      108 GETIMPORT                        R9 K43 [UDim2.new]
+      110 LOADN                            R10 0
+      111 LOADN                            R11 0
+      112 LOADN                            R12 1
+      113 LOADN                            R13 0
+      114 CALL                             R9 4 1
+      115 SETTABLEKS                       R9 R8 K33 ["Size"]
+      117 NEWTABLE                         R9 0 1
+      119 MOVE                             R10 R3
+      120 SETLIST                          R9 R10 1 [1]
+      122 CALL                             R6 3 1
+      123 LENGTH                           R8 R2
+      124 ADDK                             R7 R8 K36 [1]
+      125 SETTABLE                         R6 R4 R7
+      126 RETURN                           R4 1
 
 PROTO_1:
         0 GETUPVAL                         R1 0

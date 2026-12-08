@@ -4,26 +4,30 @@ PROTO_0:
         2 GETTABLEKS                       R2 R2 K0 ["shouldShowPrices"]
         4 MOVE                             R3 R0
         5 CALL                             R2 1 1
-        6 JUMPIFNOT                        R2 ; [+15]
-        7 GETIMPORT                        R3 K3 [UDim2.fromOffset]
-        9 GETUPVAL                         R4 1
-       10 GETTABLEKS                       R4 R4 K4 ["ASSET_WIDTH_NO_PADDING"]
-       12 GETUPVAL                         R6 1
-       13 GETTABLEKS                       R6 R6 K5 ["ASSET_HEIGHT"]
-       15 GETUPVAL                         R7 1
-       16 GETTABLEKS                       R7 R7 K6 ["PRICE_HEIGHT"]
-       18 ADD                              R5 R6 R7
-       19 CALL                             R3 2 1
-       20 MOVE                             R1 R3
-       21 RETURN                           R1 1
-       22 GETIMPORT                        R3 K3 [UDim2.fromOffset]
-       24 GETUPVAL                         R4 1
-       25 GETTABLEKS                       R4 R4 K4 ["ASSET_WIDTH_NO_PADDING"]
+        6 JUMPIFNOT                        R2 ; [+17]
+        7 GETIMPORT                        R3 K3 [UDim2.new]
+        9 LOADN                            R4 0
+       10 GETUPVAL                         R5 1
+       11 GETTABLEKS                       R5 R5 K4 ["ASSET_WIDTH_NO_PADDING"]
+       13 LOADN                            R6 0
+       14 GETUPVAL                         R8 1
+       15 GETTABLEKS                       R8 R8 K5 ["ASSET_HEIGHT"]
+       17 GETUPVAL                         R9 1
+       18 GETTABLEKS                       R9 R9 K6 ["PRICE_HEIGHT"]
+       20 ADD                              R7 R8 R9
+       21 CALL                             R3 4 1
+       22 MOVE                             R1 R3
+       23 RETURN                           R1 1
+       24 GETIMPORT                        R3 K3 [UDim2.new]
+       26 LOADN                            R4 0
        27 GETUPVAL                         R5 1
-       28 GETTABLEKS                       R5 R5 K5 ["ASSET_HEIGHT"]
-       30 CALL                             R3 2 1
-       31 MOVE                             R1 R3
-       32 RETURN                           R1 1
+       28 GETTABLEKS                       R5 R5 K4 ["ASSET_WIDTH_NO_PADDING"]
+       30 LOADN                            R6 0
+       31 GETUPVAL                         R7 1
+       32 GETTABLEKS                       R7 R7 K5 ["ASSET_HEIGHT"]
+       34 CALL                             R3 4 1
+       35 MOVE                             R1 R3
+       36 RETURN                           R1 1
 
 PROTO_1:
         0 JUMPIFNOTEQKS                    R0 K0 [""] ; [+3]

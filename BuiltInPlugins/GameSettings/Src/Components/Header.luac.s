@@ -11,33 +11,35 @@ PROTO_0:
        16 GETTABLEKS                       R7 R7 K4 ["Header"]
        18 GETTABLEKS                       R7 R7 K6 ["Font"]
        20 CALL                             R4 3 1
-       21 GETIMPORT                        R5 K9 [UDim2.fromOffset]
-       23 GETTABLEKS                       R6 R4 K10 ["X"]
-       25 GETTABLEKS                       R7 R4 K11 ["Y"]
-       27 CALL                             R5 2 1
-       28 MOVE                             R3 R5
-       29 GETUPVAL                         R5 1
-       30 GETTABLEKS                       R5 R5 K12 ["createElement"]
-       32 LOADK                            R6 K13 ["TextLabel"]
-       33 GETUPVAL                         R7 2
-       34 GETTABLEKS                       R7 R7 K14 ["Dictionary"]
-       36 GETTABLEKS                       R7 R7 K15 ["join"]
-       38 GETTABLEKS                       R8 R2 K3 ["fontStyle"]
-       40 GETTABLEKS                       R8 R8 K4 ["Header"]
-       42 DUPTABLE                         R9 K25 [{["Size"], ["Text"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["TextXAlignment"], ["TextYAlignment"], ["LayoutOrder"]}]
-       43 SETTABLEKS                       R3 R9 K16 ["Size"]
-       45 GETTABLEKS                       R10 R1 K2 ["Title"]
-       47 SETTABLEKS                       R10 R9 K17 ["Text"]
-       49 GETIMPORT                        R10 K28 [Enum.TextXAlignment.Left]
-       51 SETTABLEKS                       R10 R9 K22 ["TextXAlignment"]
-       53 GETIMPORT                        R10 K30 [Enum.TextYAlignment.Bottom]
-       55 SETTABLEKS                       R10 R9 K23 ["TextYAlignment"]
-       57 GETTABLEKS                       R11 R1 K24 ["LayoutOrder"]
-       59 ORK                              R10 R11 K19 [1]
-       60 SETTABLEKS                       R10 R9 K24 ["LayoutOrder"]
-       62 CALL                             R7 2 -1
-       63 CALL                             R5 -1 -1
-       64 RETURN                           R5 -1
+       21 GETIMPORT                        R5 K9 [UDim2.new]
+       23 LOADN                            R6 0
+       24 GETTABLEKS                       R7 R4 K10 ["X"]
+       26 LOADN                            R8 0
+       27 GETTABLEKS                       R9 R4 K11 ["Y"]
+       29 CALL                             R5 4 1
+       30 MOVE                             R3 R5
+       31 GETUPVAL                         R5 1
+       32 GETTABLEKS                       R5 R5 K12 ["createElement"]
+       34 LOADK                            R6 K13 ["TextLabel"]
+       35 GETUPVAL                         R7 2
+       36 GETTABLEKS                       R7 R7 K14 ["Dictionary"]
+       38 GETTABLEKS                       R7 R7 K15 ["join"]
+       40 GETTABLEKS                       R8 R2 K3 ["fontStyle"]
+       42 GETTABLEKS                       R8 R8 K4 ["Header"]
+       44 DUPTABLE                         R9 K25 [{["Size"], ["Text"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["TextXAlignment"], ["TextYAlignment"], ["LayoutOrder"]}]
+       45 SETTABLEKS                       R3 R9 K16 ["Size"]
+       47 GETTABLEKS                       R10 R1 K2 ["Title"]
+       49 SETTABLEKS                       R10 R9 K17 ["Text"]
+       51 GETIMPORT                        R10 K28 [Enum.TextXAlignment.Left]
+       53 SETTABLEKS                       R10 R9 K22 ["TextXAlignment"]
+       55 GETIMPORT                        R10 K30 [Enum.TextYAlignment.Bottom]
+       57 SETTABLEKS                       R10 R9 K23 ["TextYAlignment"]
+       59 GETTABLEKS                       R11 R1 K24 ["LayoutOrder"]
+       61 ORK                              R10 R11 K19 [1]
+       62 SETTABLEKS                       R10 R9 K24 ["LayoutOrder"]
+       64 CALL                             R7 2 -1
+       65 CALL                             R5 -1 -1
+       66 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -54,7 +54,7 @@ PROTO_7:
        17 MOVE                             R7 R0
        18 MOVE                             R8 R4
        19 MOVE                             R9 R1
-       20 NAMECALL                         R5 R5 K2 ["ReportInfluxSeries"]
+       20 NAMECALL                         R5 R5 K2 ["reportInfluxSeries"]
        22 CALL                             R5 4 0
        23 RETURN                           R0 0
 

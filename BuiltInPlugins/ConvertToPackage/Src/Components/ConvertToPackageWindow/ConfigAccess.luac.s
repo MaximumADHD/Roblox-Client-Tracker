@@ -158,15 +158,17 @@ PROTO_3:
       192 GETTABLE                         R19 R20 R9
       193 GETTABLEKS                       R19 R19 K78 ["Key"]
       195 SETTABLEKS                       R19 R18 K73 ["SelectedIndex"]
-      197 GETIMPORT                        R19 K80 [UDim2.fromOffset]
-      199 LOADN                            R20 220
-      200 LOADN                            R21 38
-      201 CALL                             R19 2 1
-      202 SETTABLEKS                       R19 R18 K26 ["Size"]
-      204 CALL                             R16 2 1
-      205 SETTABLEKS                       R16 R15 K39 ["DropdownMenu"]
-      207 CALL                             R12 3 -1
-      208 RETURN                           R12 -1
+      197 GETIMPORT                        R19 K34 [UDim2.new]
+      199 LOADN                            R20 0
+      200 LOADN                            R21 220
+      201 LOADN                            R22 0
+      202 LOADN                            R23 38
+      203 CALL                             R19 4 1
+      204 SETTABLEKS                       R19 R18 K26 ["Size"]
+      206 CALL                             R16 2 1
+      207 SETTABLEKS                       R16 R15 K39 ["DropdownMenu"]
+      209 CALL                             R12 3 -1
+      210 RETURN                           R12 -1
 
 PROTO_4:
         0 MOVE                             R2 R0

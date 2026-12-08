@@ -361,48 +361,46 @@ PROTO_8:
       105 GETUPVAL                         R3 3
       106 CALL                             R3 0 0
       107 GETIMPORT                        R3 K29 [game]
-      109 LOADK                            R5 K30 ["Players"]
-      110 NAMECALL                         R3 R3 K31 ["GetService"]
-      112 CALL                             R3 2 1
-      113 GETTABLEKS                       R3 R3 K32 ["LocalPlayer"]
-      115 JUMPIFNOTEQKNIL                  R3 ; [+5]
-      117 GETIMPORT                        R3 K34 [wait]
-      119 CALL                             R3 0 0
-      120 JUMPBACK                         ; [-14]
-      121 GETIMPORT                        R3 K29 [game]
-      123 NAMECALL                         R3 R3 K35 ["IsLoaded"]
-      125 CALL                             R3 1 1
-      126 JUMPIF                           R3 ; [+7]
-      127 GETIMPORT                        R3 K29 [game]
-      129 GETTABLEKS                       R3 R3 K36 ["Loaded"]
-      131 NAMECALL                         R3 R3 K37 ["Wait"]
-      133 CALL                             R3 1 0
-      134 GETUPVAL                         R3 0
-      135 GETTABLEKS                       R3 R3 K18 ["setPluginState"]
-      137 GETUPVAL                         R4 1
-      138 GETTABLEKS                       R4 R4 K1 ["PluginState"]
-      140 GETTABLEKS                       R4 R4 K38 ["Playing"]
-      142 CALL                             R3 1 0
-      143 GETUPVAL                         R3 4
-      144 CALL                             R3 0 0
+      109 GETTABLEKS                       R3 R3 K30 ["Players"]
+      111 GETTABLEKS                       R3 R3 K31 ["LocalPlayer"]
+      113 JUMPIFNOTEQKNIL                  R3 ; [+5]
+      115 GETIMPORT                        R3 K33 [wait]
+      117 CALL                             R3 0 0
+      118 JUMPBACK                         ; [-12]
+      119 GETIMPORT                        R3 K29 [game]
+      121 NAMECALL                         R3 R3 K34 ["IsLoaded"]
+      123 CALL                             R3 1 1
+      124 JUMPIF                           R3 ; [+7]
+      125 GETIMPORT                        R3 K29 [game]
+      127 GETTABLEKS                       R3 R3 K35 ["Loaded"]
+      129 NAMECALL                         R3 R3 K36 ["Wait"]
+      131 CALL                             R3 1 0
+      132 GETUPVAL                         R3 0
+      133 GETTABLEKS                       R3 R3 K18 ["setPluginState"]
+      135 GETUPVAL                         R4 1
+      136 GETTABLEKS                       R4 R4 K1 ["PluginState"]
+      138 GETTABLEKS                       R4 R4 K37 ["Playing"]
+      140 CALL                             R3 1 0
+      141 GETUPVAL                         R3 4
+      142 CALL                             R3 0 0
+      143 GETUPVAL                         R3 5
+      144 JUMPIFNOT                        R3 ; [+6]
       145 GETUPVAL                         R3 5
-      146 JUMPIFNOT                        R3 ; [+6]
-      147 GETUPVAL                         R3 5
-      148 NAMECALL                         R3 R3 K39 ["Disconnect"]
-      150 CALL                             R3 1 0
-      151 LOADNIL                          R3
-      152 SETUPVAL                         R3 5
-      153 GETUPVAL                         R3 6
-      154 GETTABLEKS                       R3 R3 K40 ["PlaybackCompleted"]
-      156 GETUPVAL                         R5 7
-      157 NAMECALL                         R3 R3 K41 ["Connect"]
-      159 CALL                             R3 2 1
-      160 SETUPVAL                         R3 5
-      161 GETUPVAL                         R3 6
-      162 MOVE                             R5 R2
-      163 NAMECALL                         R3 R3 K42 ["StartPlayingJSON"]
-      165 CALL                             R3 2 0
-      166 RETURN                           R0 0
+      146 NAMECALL                         R3 R3 K38 ["Disconnect"]
+      148 CALL                             R3 1 0
+      149 LOADNIL                          R3
+      150 SETUPVAL                         R3 5
+      151 GETUPVAL                         R3 6
+      152 GETTABLEKS                       R3 R3 K39 ["PlaybackCompleted"]
+      154 GETUPVAL                         R5 7
+      155 NAMECALL                         R3 R3 K40 ["Connect"]
+      157 CALL                             R3 2 1
+      158 SETUPVAL                         R3 5
+      159 GETUPVAL                         R3 6
+      160 MOVE                             R5 R2
+      161 NAMECALL                         R3 R3 K41 ["StartPlayingJSON"]
+      163 CALL                             R3 2 0
+      164 RETURN                           R0 0
 
 PROTO_9:
         0 GETUPVAL                         R0 0
@@ -458,86 +456,82 @@ PROTO_9:
        75 NAMECALL                         R2 R2 K23 ["Wait"]
        77 CALL                             R2 1 0
        78 GETIMPORT                        R2 K20 [game]
-       80 LOADK                            R4 K24 ["Players"]
-       81 NAMECALL                         R2 R2 K25 ["GetService"]
-       83 CALL                             R2 2 1
-       84 GETTABLEKS                       R2 R2 K26 ["LocalPlayer"]
-       86 JUMPIFNOTEQKNIL                  R2 ; [+13]
-       88 GETIMPORT                        R2 K20 [game]
-       90 LOADK                            R4 K24 ["Players"]
-       91 NAMECALL                         R2 R2 K25 ["GetService"]
-       93 CALL                             R2 2 1
-       94 GETTABLEKS                       R2 R2 K27 ["PlayerAdded"]
-       96 NAMECALL                         R2 R2 K23 ["Wait"]
-       98 CALL                             R2 1 0
-       99 JUMPBACK                         ; [-22]
-      100 GETUPVAL                         R2 0
-      101 GETTABLEKS                       R2 R2 K17 ["setPluginState"]
-      103 GETUPVAL                         R3 1
-      104 GETTABLEKS                       R3 R3 K1 ["PluginState"]
-      106 GETTABLEKS                       R3 R3 K28 ["Recording"]
-      108 CALL                             R2 1 0
-      109 GETIMPORT                        R2 K20 [game]
-      111 GETTABLEKS                       R2 R2 K29 ["Workspace"]
-      113 GETTABLEKS                       R2 R2 K30 ["CurrentCamera"]
-      115 GETTABLEKS                       R2 R2 K31 ["ViewportSize"]
-      117 FASTCALL2K                       ASSERT R2 K32 ; [+5]
-      119 MOVE                             R4 R2
-      120 LOADK                            R5 K32 ["Get viewport resolution"]
-      121 GETIMPORT                        R3 K5 [assert]
-      123 CALL                             R3 2 0
-      124 GETUPVAL                         R3 3
-      125 NAMECALL                         R3 R3 K33 ["GetCurrentDeviceId"]
-      127 CALL                             R3 1 1
-      128 FASTCALL1                        ASSERT R3 ; [+3]
-      129 MOVE                             R5 R3
-      130 GETIMPORT                        R4 K5 [assert]
-      132 CALL                             R4 1 0
-      133 GETUPVAL                         R4 3
-      134 NAMECALL                         R4 R4 K34 ["GetCurrentOrientation"]
-      136 CALL                             R4 1 1
-      137 GETTABLEKS                       R4 R4 K35 ["Name"]
-      139 FASTCALL1                        ASSERT R4 ; [+3]
-      140 MOVE                             R6 R4
-      141 GETIMPORT                        R5 K5 [assert]
-      143 CALL                             R5 1 0
-      144 DUPTABLE                         R5 K39 [{"resolution", "deviceId", "orientation"}]
-      145 NEWTABLE                         R6 0 2
-      147 GETTABLEKS                       R8 R2 K40 ["x"]
-      149 FASTCALL1                        MATH_FLOOR R8 ; [+2]
-      150 GETIMPORT                        R7 K43 [math.floor]
-      152 CALL                             R7 1 1
-      153 GETTABLEKS                       R9 R2 K44 ["y"]
-      155 FASTCALL1                        MATH_FLOOR R9 ; [+2]
-      156 GETIMPORT                        R8 K43 [math.floor]
-      158 CALL                             R8 1 1
-      159 SETLIST                          R6 R7 2 [1]
-      161 SETTABLEKS                       R6 R5 K36 ["resolution"]
-      163 SETTABLEKS                       R3 R5 K37 ["deviceId"]
-      165 SETTABLEKS                       R4 R5 K38 ["orientation"]
-      167 SETUPVAL                         R5 4
-      168 GETUPVAL                         R5 5
-      169 DUPTABLE                         R6 K50 [{"mouseMove", "mouseButton", "keyboard", "gamepad", "touch"}]
-      170 GETTABLEKS                       R7 R1 K51 ["recordTabFilter"]
-      172 GETTABLEKS                       R7 R7 K45 ["mouseMove"]
-      174 SETTABLEKS                       R7 R6 K45 ["mouseMove"]
-      176 GETTABLEKS                       R7 R1 K51 ["recordTabFilter"]
-      178 GETTABLEKS                       R7 R7 K52 ["mouseClick"]
-      180 SETTABLEKS                       R7 R6 K46 ["mouseButton"]
-      182 GETTABLEKS                       R7 R1 K51 ["recordTabFilter"]
-      184 GETTABLEKS                       R7 R7 K47 ["keyboard"]
-      186 SETTABLEKS                       R7 R6 K47 ["keyboard"]
-      188 GETTABLEKS                       R7 R1 K51 ["recordTabFilter"]
-      190 GETTABLEKS                       R7 R7 K48 ["gamepad"]
-      192 SETTABLEKS                       R7 R6 K48 ["gamepad"]
-      194 GETTABLEKS                       R7 R1 K51 ["recordTabFilter"]
-      196 GETTABLEKS                       R7 R7 K49 ["touch"]
-      198 SETTABLEKS                       R7 R6 K49 ["touch"]
+       80 GETTABLEKS                       R2 R2 K24 ["Players"]
+       82 GETTABLEKS                       R2 R2 K25 ["LocalPlayer"]
+       84 JUMPIFNOTEQKNIL                  R2 ; [+11]
+       86 GETIMPORT                        R2 K20 [game]
+       88 GETTABLEKS                       R2 R2 K24 ["Players"]
+       90 GETTABLEKS                       R2 R2 K26 ["PlayerAdded"]
+       92 NAMECALL                         R2 R2 K23 ["Wait"]
+       94 CALL                             R2 1 0
+       95 JUMPBACK                         ; [-18]
+       96 GETUPVAL                         R2 0
+       97 GETTABLEKS                       R2 R2 K17 ["setPluginState"]
+       99 GETUPVAL                         R3 1
+      100 GETTABLEKS                       R3 R3 K1 ["PluginState"]
+      102 GETTABLEKS                       R3 R3 K27 ["Recording"]
+      104 CALL                             R2 1 0
+      105 GETIMPORT                        R2 K20 [game]
+      107 GETTABLEKS                       R2 R2 K28 ["Workspace"]
+      109 GETTABLEKS                       R2 R2 K29 ["CurrentCamera"]
+      111 GETTABLEKS                       R2 R2 K30 ["ViewportSize"]
+      113 FASTCALL2K                       ASSERT R2 K31 ; [+5]
+      115 MOVE                             R4 R2
+      116 LOADK                            R5 K31 ["Get viewport resolution"]
+      117 GETIMPORT                        R3 K5 [assert]
+      119 CALL                             R3 2 0
+      120 GETUPVAL                         R3 3
+      121 NAMECALL                         R3 R3 K32 ["GetCurrentDeviceId"]
+      123 CALL                             R3 1 1
+      124 FASTCALL1                        ASSERT R3 ; [+3]
+      125 MOVE                             R5 R3
+      126 GETIMPORT                        R4 K5 [assert]
+      128 CALL                             R4 1 0
+      129 GETUPVAL                         R4 3
+      130 NAMECALL                         R4 R4 K33 ["GetCurrentOrientation"]
+      132 CALL                             R4 1 1
+      133 GETTABLEKS                       R4 R4 K34 ["Name"]
+      135 FASTCALL1                        ASSERT R4 ; [+3]
+      136 MOVE                             R6 R4
+      137 GETIMPORT                        R5 K5 [assert]
+      139 CALL                             R5 1 0
+      140 DUPTABLE                         R5 K38 [{"resolution", "deviceId", "orientation"}]
+      141 NEWTABLE                         R6 0 2
+      143 GETTABLEKS                       R8 R2 K39 ["x"]
+      145 FASTCALL1                        MATH_FLOOR R8 ; [+2]
+      146 GETIMPORT                        R7 K42 [math.floor]
+      148 CALL                             R7 1 1
+      149 GETTABLEKS                       R9 R2 K43 ["y"]
+      151 FASTCALL1                        MATH_FLOOR R9 ; [+2]
+      152 GETIMPORT                        R8 K42 [math.floor]
+      154 CALL                             R8 1 1
+      155 SETLIST                          R6 R7 2 [1]
+      157 SETTABLEKS                       R6 R5 K35 ["resolution"]
+      159 SETTABLEKS                       R3 R5 K36 ["deviceId"]
+      161 SETTABLEKS                       R4 R5 K37 ["orientation"]
+      163 SETUPVAL                         R5 4
+      164 GETUPVAL                         R5 5
+      165 DUPTABLE                         R6 K49 [{"mouseMove", "mouseButton", "keyboard", "gamepad", "touch"}]
+      166 GETTABLEKS                       R7 R1 K50 ["recordTabFilter"]
+      168 GETTABLEKS                       R7 R7 K44 ["mouseMove"]
+      170 SETTABLEKS                       R7 R6 K44 ["mouseMove"]
+      172 GETTABLEKS                       R7 R1 K50 ["recordTabFilter"]
+      174 GETTABLEKS                       R7 R7 K51 ["mouseClick"]
+      176 SETTABLEKS                       R7 R6 K45 ["mouseButton"]
+      178 GETTABLEKS                       R7 R1 K50 ["recordTabFilter"]
+      180 GETTABLEKS                       R7 R7 K46 ["keyboard"]
+      182 SETTABLEKS                       R7 R6 K46 ["keyboard"]
+      184 GETTABLEKS                       R7 R1 K50 ["recordTabFilter"]
+      186 GETTABLEKS                       R7 R7 K47 ["gamepad"]
+      188 SETTABLEKS                       R7 R6 K47 ["gamepad"]
+      190 GETTABLEKS                       R7 R1 K50 ["recordTabFilter"]
+      192 GETTABLEKS                       R7 R7 K48 ["touch"]
+      194 SETTABLEKS                       R7 R6 K48 ["touch"]
+      196 CALL                             R5 1 0
+      197 GETUPVAL                         R5 2
+      198 NAMECALL                         R5 R5 K52 ["StartRecording"]
       200 CALL                             R5 1 0
-      201 GETUPVAL                         R5 2
-      202 NAMECALL                         R5 R5 K53 ["StartRecording"]
-      204 CALL                             R5 1 0
-      205 RETURN                           R0 0
+      201 RETURN                           R0 0
 
 PROTO_10:
         0 GETUPVAL                         R1 0

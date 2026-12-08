@@ -355,60 +355,62 @@ PROTO_11:
       112 GETTABLEKS                       R19 R19 K47 ["filterButton"]
       114 GETTABLEKS                       R19 R19 K48 ["size"]
       116 SETTABLEKS                       R19 R18 K17 ["Size"]
-      118 GETIMPORT                        R19 K50 [UDim2.fromScale]
+      118 GETIMPORT                        R19 K49 [UDim2.new]
       120 LOADK                            R20 K25 [0.5]
-      121 LOADK                            R21 K25 [0.5]
-      122 CALL                             R19 2 1
-      123 SETTABLEKS                       R19 R18 K18 ["Position"]
-      125 GETIMPORT                        R19 K24 [Vector2.new]
-      127 LOADK                            R20 K25 [0.5]
-      128 LOADK                            R21 K25 [0.5]
-      129 CALL                             R19 2 1
-      130 SETTABLEKS                       R19 R18 K16 ["AnchorPoint"]
-      132 GETTABLEKS                       R19 R2 K46 ["eventTheme"]
-      134 GETTABLEKS                       R19 R19 K47 ["filterButton"]
-      136 GETTABLEKS                       R19 R19 K51 ["image"]
-      138 SETTABLEKS                       R19 R18 K37 ["Image"]
-      140 GETTABLEKS                       R19 R2 K52 ["playbackTheme"]
-      142 GETTABLEKS                       R19 R19 K53 ["iconColor"]
-      144 SETTABLEKS                       R19 R18 K44 ["ImageColor3"]
-      146 CALL                             R16 2 1
-      147 SETTABLEKS                       R16 R15 K37 ["Image"]
-      149 GETUPVAL                         R16 0
-      150 GETTABLEKS                       R16 R16 K12 ["createElement"]
-      152 GETUPVAL                         R17 5
-      153 DUPTABLE                         R18 K55 [{"Text"}]
-      154 LOADK                            R21 K38 ["Tooltip"]
-      155 LOADK                            R22 K56 ["FilterEvents"]
-      156 NAMECALL                         R19 R3 K57 ["getText"]
-      158 CALL                             R19 3 1
-      159 SETTABLEKS                       R19 R18 K54 ["Text"]
-      161 CALL                             R16 2 1
-      162 SETTABLEKS                       R16 R15 K38 ["Tooltip"]
-      164 MOVE                             R16 R5
-      165 JUMPIFNOT                        R16 ; [+15]
-      166 GETUPVAL                         R16 0
-      167 GETTABLEKS                       R16 R16 K12 ["createElement"]
-      169 GETUPVAL                         R17 6
-      170 DUPTABLE                         R18 K60 [{"Actions", "OnMenuOpened"}]
-      171 NAMECALL                         R19 R0 K61 ["makeFilterActions"]
-      173 CALL                             R19 1 1
-      174 SETTABLEKS                       R19 R18 K58 ["Actions"]
-      176 GETTABLEKS                       R19 R0 K62 ["hideFilterMenu"]
-      178 SETTABLEKS                       R19 R18 K59 ["OnMenuOpened"]
-      180 CALL                             R16 2 1
-      181 SETTABLEKS                       R16 R15 K39 ["FilterMenu"]
-      183 CALL                             R12 3 1
-      184 SETTABLEKS                       R12 R11 K13 ["FilterButton"]
-      186 GETUPVAL                         R12 0
-      187 GETTABLEKS                       R12 R12 K12 ["createElement"]
-      189 GETUPVAL                         R13 7
-      190 MOVE                             R14 R1
-      191 MOVE                             R15 R6
-      192 CALL                             R12 3 1
-      193 SETTABLEKS                       R12 R11 K14 ["Markers"]
-      195 CALL                             R8 3 -1
-      196 RETURN                           R8 -1
+      121 LOADN                            R21 0
+      122 LOADK                            R22 K25 [0.5]
+      123 LOADN                            R23 0
+      124 CALL                             R19 4 1
+      125 SETTABLEKS                       R19 R18 K18 ["Position"]
+      127 GETIMPORT                        R19 K24 [Vector2.new]
+      129 LOADK                            R20 K25 [0.5]
+      130 LOADK                            R21 K25 [0.5]
+      131 CALL                             R19 2 1
+      132 SETTABLEKS                       R19 R18 K16 ["AnchorPoint"]
+      134 GETTABLEKS                       R19 R2 K46 ["eventTheme"]
+      136 GETTABLEKS                       R19 R19 K47 ["filterButton"]
+      138 GETTABLEKS                       R19 R19 K50 ["image"]
+      140 SETTABLEKS                       R19 R18 K37 ["Image"]
+      142 GETTABLEKS                       R19 R2 K51 ["playbackTheme"]
+      144 GETTABLEKS                       R19 R19 K52 ["iconColor"]
+      146 SETTABLEKS                       R19 R18 K44 ["ImageColor3"]
+      148 CALL                             R16 2 1
+      149 SETTABLEKS                       R16 R15 K37 ["Image"]
+      151 GETUPVAL                         R16 0
+      152 GETTABLEKS                       R16 R16 K12 ["createElement"]
+      154 GETUPVAL                         R17 5
+      155 DUPTABLE                         R18 K54 [{"Text"}]
+      156 LOADK                            R21 K38 ["Tooltip"]
+      157 LOADK                            R22 K55 ["FilterEvents"]
+      158 NAMECALL                         R19 R3 K56 ["getText"]
+      160 CALL                             R19 3 1
+      161 SETTABLEKS                       R19 R18 K53 ["Text"]
+      163 CALL                             R16 2 1
+      164 SETTABLEKS                       R16 R15 K38 ["Tooltip"]
+      166 MOVE                             R16 R5
+      167 JUMPIFNOT                        R16 ; [+15]
+      168 GETUPVAL                         R16 0
+      169 GETTABLEKS                       R16 R16 K12 ["createElement"]
+      171 GETUPVAL                         R17 6
+      172 DUPTABLE                         R18 K59 [{"Actions", "OnMenuOpened"}]
+      173 NAMECALL                         R19 R0 K60 ["makeFilterActions"]
+      175 CALL                             R19 1 1
+      176 SETTABLEKS                       R19 R18 K57 ["Actions"]
+      178 GETTABLEKS                       R19 R0 K61 ["hideFilterMenu"]
+      180 SETTABLEKS                       R19 R18 K58 ["OnMenuOpened"]
+      182 CALL                             R16 2 1
+      183 SETTABLEKS                       R16 R15 K39 ["FilterMenu"]
+      185 CALL                             R12 3 1
+      186 SETTABLEKS                       R12 R11 K13 ["FilterButton"]
+      188 GETUPVAL                         R12 0
+      189 GETTABLEKS                       R12 R12 K12 ["createElement"]
+      191 GETUPVAL                         R13 7
+      192 MOVE                             R14 R1
+      193 MOVE                             R15 R6
+      194 CALL                             R12 3 1
+      195 SETTABLEKS                       R12 R11 K14 ["Markers"]
+      197 CALL                             R8 3 -1
+      198 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

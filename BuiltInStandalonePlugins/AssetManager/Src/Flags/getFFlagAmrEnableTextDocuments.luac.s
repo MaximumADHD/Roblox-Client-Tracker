@@ -1,20 +1,25 @@
 PROTO_0:
         0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["Flags"]
-        3 GETTABLEKS                       R0 R0 K1 ["getFFlagAmrEnableTextDocuments"]
-        5 CALL                             R0 0 -1
-        6 RETURN                           R0 -1
+        1 LOADK                            R1 K0 ["AmrEnableTextDocuments"]
+        2 CALL                             R0 1 -1
+        3 RETURN                           R0 -1
 
 MAIN:
         0 PREPVARARGS                      0
-        1 GETIMPORT                        R0 K1 [script]
-        3 LOADK                            R2 K2 ["AssetManager"]
-        4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
-        6 CALL                             R0 2 1
-        7 GETIMPORT                        R1 K5 [require]
-        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
-       11 GETTABLEKS                       R2 R2 K7 ["AssetInsertFramework"]
-       13 CALL                             R1 1 1
-       14 DUPCLOSURE                       R2 K8 [PROTO_0]
-       15 CAPTURE                          VAL R1
-       16 RETURN                           R2 1
+        1 GETIMPORT                        R0 K1 [game]
+        3 LOADK                            R2 K2 ["AmrEnableTextDocuments"]
+        4 LOADB                            R3 0
+        5 NAMECALL                         R0 R0 K3 ["DefineFastFlag"]
+        7 CALL                             R0 3 0
+        8 GETIMPORT                        R0 K5 [script]
+       10 LOADK                            R2 K6 ["AssetManager"]
+       11 NAMECALL                         R0 R0 K7 ["FindFirstAncestor"]
+       13 CALL                             R0 2 1
+       14 GETIMPORT                        R1 K9 [require]
+       16 GETTABLEKS                       R2 R0 K10 ["Bin"]
+       18 GETTABLEKS                       R2 R2 K11 ["Common"]
+       20 GETTABLEKS                       R2 R2 K12 ["safeGetFastFlag"]
+       22 CALL                             R1 1 1
+       23 DUPCLOSURE                       R2 K13 [PROTO_0]
+       24 CAPTURE                          VAL R1
+       25 RETURN                           R2 1

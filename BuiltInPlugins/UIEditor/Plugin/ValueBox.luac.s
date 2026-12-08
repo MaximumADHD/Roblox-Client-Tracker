@@ -80,26 +80,30 @@ PROTO_4:
        54 GETTABLEKS                       R8 R8 K6 ["Y"]
        56 MUL                              R6 R7 R8
        57 GETTABLEKS                       R7 R0 K2 ["m_textLabel"]
-       59 GETIMPORT                        R8 K15 [UDim2.fromOffset]
-       61 GETTABLEKS                       R9 R4 K12 ["X"]
-       63 GETTABLEKS                       R10 R4 K6 ["Y"]
-       65 CALL                             R8 2 1
-       66 SETTABLEKS                       R8 R7 K16 ["Size"]
-       68 GETTABLEKS                       R8 R4 K12 ["X"]
-       70 LOADN                            R10 2
-       71 MUL                              R9 R10 R5
-       72 ADD                              R7 R8 R9
-       73 GETTABLEKS                       R9 R4 K6 ["Y"]
-       75 LOADN                            R11 2
-       76 MUL                              R10 R11 R6
-       77 ADD                              R8 R9 R10
-       78 GETTABLEKS                       R9 R0 K17 ["m_imageLabel"]
-       80 GETIMPORT                        R10 K15 [UDim2.fromOffset]
-       82 MOVE                             R11 R7
-       83 MOVE                             R12 R8
-       84 CALL                             R10 2 1
-       85 SETTABLEKS                       R10 R9 K16 ["Size"]
-       87 RETURN                           R0 0
+       59 GETIMPORT                        R8 K15 [UDim2.new]
+       61 LOADN                            R9 0
+       62 GETTABLEKS                       R10 R4 K12 ["X"]
+       64 LOADN                            R11 0
+       65 GETTABLEKS                       R12 R4 K6 ["Y"]
+       67 CALL                             R8 4 1
+       68 SETTABLEKS                       R8 R7 K16 ["Size"]
+       70 GETTABLEKS                       R8 R4 K12 ["X"]
+       72 LOADN                            R10 2
+       73 MUL                              R9 R10 R5
+       74 ADD                              R7 R8 R9
+       75 GETTABLEKS                       R9 R4 K6 ["Y"]
+       77 LOADN                            R11 2
+       78 MUL                              R10 R11 R6
+       79 ADD                              R8 R9 R10
+       80 GETTABLEKS                       R9 R0 K17 ["m_imageLabel"]
+       82 GETIMPORT                        R10 K15 [UDim2.new]
+       84 LOADN                            R11 0
+       85 MOVE                             R12 R7
+       86 LOADN                            R13 0
+       87 MOVE                             R14 R8
+       88 CALL                             R10 4 1
+       89 SETTABLEKS                       R10 R9 K16 ["Size"]
+       91 RETURN                           R0 0
 
 PROTO_5:
         0 GETTABLEKS                       R2 R0 K0 ["m_imageLabel"]

@@ -13,75 +13,77 @@ PROTO_0:
        21 GETTABLEKS                       R7 R7 K7 ["createElement"]
        23 LOADK                            R8 K8 ["Frame"]
        24 DUPTABLE                         R9 K12 [{["BackgroundTransparency"] = 1, ["Size"]}]
-       25 GETIMPORT                        R10 K15 [UDim2.fromScale]
+       25 GETIMPORT                        R10 K15 [UDim2.new]
        27 LOADN                            R11 1
-       28 LOADN                            R12 1
-       29 CALL                             R10 2 1
-       30 JUMPIF                           R10 ; [+9]
-       31 GETIMPORT                        R10 K17 [UDim2.new]
-       33 LOADN                            R11 1
-       34 LOADN                            R12 0
-       35 LOADN                            R13 0
-       36 GETUPVAL                         R14 1
-       37 GETTABLEKS                       R14 R14 K18 ["ASSET_VOTING_HEIGHT"]
-       39 CALL                             R10 4 1
-       40 SETTABLEKS                       R10 R9 K11 ["Size"]
-       42 DUPTABLE                         R10 K21 [{"UIListLayout", "Votes"}]
-       43 GETUPVAL                         R11 0
-       44 GETTABLEKS                       R11 R11 K7 ["createElement"]
-       46 LOADK                            R12 K19 ["UIListLayout"]
-       47 DUPTABLE                         R13 K26 [{"SortOrder", "HorizontalAlignment", "FillDirection", "Padding"}]
-       48 GETIMPORT                        R14 K29 [Enum.SortOrder.LayoutOrder]
-       50 SETTABLEKS                       R14 R13 K22 ["SortOrder"]
-       52 GETIMPORT                        R14 K31 [Enum.HorizontalAlignment.Left]
-       54 SETTABLEKS                       R14 R13 K23 ["HorizontalAlignment"]
-       56 GETIMPORT                        R14 K33 [Enum.FillDirection.Horizontal]
-       58 SETTABLEKS                       R14 R13 K24 ["FillDirection"]
-       60 GETIMPORT                        R14 K35 [UDim.new]
-       62 LOADN                            R15 0
-       63 GETUPVAL                         R16 1
-       64 GETTABLEKS                       R16 R16 K36 ["ASSET_INNER_PADDING"]
-       66 CALL                             R14 2 1
-       67 SETTABLEKS                       R14 R13 K25 ["Padding"]
-       69 CALL                             R11 2 1
-       70 SETTABLEKS                       R11 R10 K19 ["UIListLayout"]
-       72 GETUPVAL                         R11 0
-       73 GETTABLEKS                       R11 R11 K7 ["createElement"]
-       75 GETUPVAL                         R12 2
-       76 DUPTABLE                         R13 K45 [{["Voting"], ["TextSize"], ["AutomaticSize"], ["Font"], ["Size"], ["VerticalAlignment"], ["Padding"], ["IncludeVoteCount"] = True, ["VoteCountHeight"]}]
-       77 DUPTABLE                         R14 K46 [{"UpVotes", "DownVotes", "VoteCount", "UpVotePercent"}]
-       78 SETTABLEKS                       R3 R14 K3 ["UpVotes"]
-       80 SETTABLEKS                       R4 R14 K4 ["DownVotes"]
-       82 SETTABLEKS                       R5 R14 K5 ["VoteCount"]
-       84 SETTABLEKS                       R6 R14 K6 ["UpVotePercent"]
-       86 SETTABLEKS                       R14 R13 K37 ["Voting"]
-       88 GETUPVAL                         R14 1
-       89 GETTABLEKS                       R14 R14 K47 ["ASSET_VOTE_COUNT_FONT_SIZE"]
-       91 SETTABLEKS                       R14 R13 K38 ["TextSize"]
-       93 GETIMPORT                        R14 K49 [Enum.AutomaticSize.X]
-       95 SETTABLEKS                       R14 R13 K39 ["AutomaticSize"]
-       97 GETUPVAL                         R14 1
-       98 GETTABLEKS                       R14 R14 K50 ["FONT"]
-      100 SETTABLEKS                       R14 R13 K40 ["Font"]
-      102 GETIMPORT                        R14 K17 [UDim2.new]
-      104 LOADN                            R15 0
-      105 LOADN                            R16 0
-      106 LOADN                            R17 0
-      107 LOADN                            R18 0
-      108 CALL                             R14 4 1
-      109 SETTABLEKS                       R14 R13 K11 ["Size"]
-      111 GETIMPORT                        R14 K52 [Enum.VerticalAlignment.Center]
-      113 SETTABLEKS                       R14 R13 K41 ["VerticalAlignment"]
-      115 GETUPVAL                         R14 1
-      116 GETTABLEKS                       R14 R14 K53 ["ASSET_VOTE_COUNT_HORIZONTAL_PADDING"]
-      118 SETTABLEKS                       R14 R13 K25 ["Padding"]
-      120 GETUPVAL                         R14 1
-      121 GETTABLEKS                       R14 R14 K54 ["ASSET_VOTE_COUNT_HEIGHT"]
-      123 SETTABLEKS                       R14 R13 K44 ["VoteCountHeight"]
-      125 CALL                             R11 2 1
-      126 SETTABLEKS                       R11 R10 K20 ["Votes"]
-      128 CALL                             R7 3 -1
-      129 RETURN                           R7 -1
+       28 LOADN                            R12 0
+       29 LOADN                            R13 1
+       30 LOADN                            R14 0
+       31 CALL                             R10 4 1
+       32 JUMPIF                           R10 ; [+9]
+       33 GETIMPORT                        R10 K15 [UDim2.new]
+       35 LOADN                            R11 1
+       36 LOADN                            R12 0
+       37 LOADN                            R13 0
+       38 GETUPVAL                         R14 1
+       39 GETTABLEKS                       R14 R14 K16 ["ASSET_VOTING_HEIGHT"]
+       41 CALL                             R10 4 1
+       42 SETTABLEKS                       R10 R9 K11 ["Size"]
+       44 DUPTABLE                         R10 K19 [{"UIListLayout", "Votes"}]
+       45 GETUPVAL                         R11 0
+       46 GETTABLEKS                       R11 R11 K7 ["createElement"]
+       48 LOADK                            R12 K17 ["UIListLayout"]
+       49 DUPTABLE                         R13 K24 [{"SortOrder", "HorizontalAlignment", "FillDirection", "Padding"}]
+       50 GETIMPORT                        R14 K27 [Enum.SortOrder.LayoutOrder]
+       52 SETTABLEKS                       R14 R13 K20 ["SortOrder"]
+       54 GETIMPORT                        R14 K29 [Enum.HorizontalAlignment.Left]
+       56 SETTABLEKS                       R14 R13 K21 ["HorizontalAlignment"]
+       58 GETIMPORT                        R14 K31 [Enum.FillDirection.Horizontal]
+       60 SETTABLEKS                       R14 R13 K22 ["FillDirection"]
+       62 GETIMPORT                        R14 K33 [UDim.new]
+       64 LOADN                            R15 0
+       65 GETUPVAL                         R16 1
+       66 GETTABLEKS                       R16 R16 K34 ["ASSET_INNER_PADDING"]
+       68 CALL                             R14 2 1
+       69 SETTABLEKS                       R14 R13 K23 ["Padding"]
+       71 CALL                             R11 2 1
+       72 SETTABLEKS                       R11 R10 K17 ["UIListLayout"]
+       74 GETUPVAL                         R11 0
+       75 GETTABLEKS                       R11 R11 K7 ["createElement"]
+       77 GETUPVAL                         R12 2
+       78 DUPTABLE                         R13 K43 [{["Voting"], ["TextSize"], ["AutomaticSize"], ["Font"], ["Size"], ["VerticalAlignment"], ["Padding"], ["IncludeVoteCount"] = True, ["VoteCountHeight"]}]
+       79 DUPTABLE                         R14 K44 [{"UpVotes", "DownVotes", "VoteCount", "UpVotePercent"}]
+       80 SETTABLEKS                       R3 R14 K3 ["UpVotes"]
+       82 SETTABLEKS                       R4 R14 K4 ["DownVotes"]
+       84 SETTABLEKS                       R5 R14 K5 ["VoteCount"]
+       86 SETTABLEKS                       R6 R14 K6 ["UpVotePercent"]
+       88 SETTABLEKS                       R14 R13 K35 ["Voting"]
+       90 GETUPVAL                         R14 1
+       91 GETTABLEKS                       R14 R14 K45 ["ASSET_VOTE_COUNT_FONT_SIZE"]
+       93 SETTABLEKS                       R14 R13 K36 ["TextSize"]
+       95 GETIMPORT                        R14 K47 [Enum.AutomaticSize.X]
+       97 SETTABLEKS                       R14 R13 K37 ["AutomaticSize"]
+       99 GETUPVAL                         R14 1
+      100 GETTABLEKS                       R14 R14 K48 ["FONT"]
+      102 SETTABLEKS                       R14 R13 K38 ["Font"]
+      104 GETIMPORT                        R14 K15 [UDim2.new]
+      106 LOADN                            R15 0
+      107 LOADN                            R16 0
+      108 LOADN                            R17 0
+      109 LOADN                            R18 0
+      110 CALL                             R14 4 1
+      111 SETTABLEKS                       R14 R13 K11 ["Size"]
+      113 GETIMPORT                        R14 K50 [Enum.VerticalAlignment.Center]
+      115 SETTABLEKS                       R14 R13 K39 ["VerticalAlignment"]
+      117 GETUPVAL                         R14 1
+      118 GETTABLEKS                       R14 R14 K51 ["ASSET_VOTE_COUNT_HORIZONTAL_PADDING"]
+      120 SETTABLEKS                       R14 R13 K23 ["Padding"]
+      122 GETUPVAL                         R14 1
+      123 GETTABLEKS                       R14 R14 K52 ["ASSET_VOTE_COUNT_HEIGHT"]
+      125 SETTABLEKS                       R14 R13 K42 ["VoteCountHeight"]
+      127 CALL                             R11 2 1
+      128 SETTABLEKS                       R11 R10 K18 ["Votes"]
+      130 CALL                             R7 3 -1
+      131 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

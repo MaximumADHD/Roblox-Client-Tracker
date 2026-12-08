@@ -1,17 +1,4 @@
 PROTO_0:
-        0 GETIMPORT                        R1 K2 [table.find]
-        2 MOVE                             R2 R0
-        3 GETUPVAL                         R3 0
-        4 GETTABLEKS                       R3 R3 K3 ["AssetInfoField"]
-        6 GETTABLEKS                       R3 R3 K4 ["DisplayName"]
-        8 CALL                             R1 2 1
-        9 JUMPIFNOT                        R1 ; [+2]
-       10 ADDK                             R2 R1 K5 [1]
-       11 RETURN                           R2 1
-       12 LOADN                            R2 1
-       13 RETURN                           R2 1
-
-PROTO_1:
         0 GETTABLEKS                       R4 R0 K0 ["Size"]
         2 GETTABLEKS                       R4 R4 K1 ["X"]
         4 GETTABLEKS                       R4 R4 K2 ["Scale"]
@@ -28,19 +15,19 @@ PROTO_1:
        23 CALL                             R3 3 1
        24 RETURN                           R3 1
 
-PROTO_2:
+PROTO_1:
         0 GETUPVAL                         R0 0
         1 LOADB                            R1 1
         2 SETTABLEKS                       R1 R0 K0 ["_pluginGuiFocused"]
         4 RETURN                           R0 0
 
-PROTO_3:
+PROTO_2:
         0 GETUPVAL                         R0 0
         1 LOADB                            R1 0
         2 SETTABLEKS                       R1 R0 K0 ["_pluginGuiFocused"]
         4 RETURN                           R0 0
 
-PROTO_4:
+PROTO_3:
         0 NEWTABLE                         R4 64 0
         2 SETTABLEKS                       R3 R4 K0 ["_isMock"]
         4 GETTABLEKS                       R5 R2 K1 ["PluginController"]
@@ -215,13 +202,12 @@ PROTO_4:
       265 CALL                             R5 0 1
       266 JUMPIFNOT                        R5 ; [+12]
       267 GETTABLEKS                       R6 R4 K38 ["_columns"]
-      269 LOADN                            R7 2
-      270 GETUPVAL                         R8 1
-      271 GETTABLEKS                       R8 R8 K32 ["AssetInfoField"]
-      273 GETTABLEKS                       R8 R8 K69 ["VersionNumber"]
-      275 FASTCALL                         TABLE_INSERT ; [+2]
+      269 GETUPVAL                         R7 1
+      270 GETTABLEKS                       R7 R7 K32 ["AssetInfoField"]
+      272 GETTABLEKS                       R7 R7 K69 ["VersionNumber"]
+      274 FASTCALL2                        TABLE_INSERT R6 R7 ; [+3]
       276 GETIMPORT                        R5 K72 [table.insert]
-      278 CALL                             R5 3 0
+      278 CALL                             R5 2 0
       279 GETTABLEKS                       R5 R4 K38 ["_columns"]
       281 LOADNIL                          R6
       282 LOADNIL                          R7
@@ -246,7 +232,7 @@ PROTO_4:
       310 SETTABLEKS                       R6 R5 K77 ["GuiWindowFocusReleased"]
       312 RETURN                           R4 1
 
-PROTO_5:
+PROTO_4:
         0 DUPTABLE                         R2 K5 [{"WindowFocused", "WindowFocusReleased", "PluginDragEntered", "PluginDragLeft", "PluginDragDropped"}]
         1 GETUPVAL                         R3 0
         2 GETTABLEKS                       R3 R3 K6 ["new"]
@@ -277,7 +263,7 @@ PROTO_5:
        38 CALL                             R3 4 -1
        39 RETURN                           R3 -1
 
-PROTO_6:
+PROTO_5:
         0 LOADB                            R1 1
         1 SETTABLEKS                       R1 R0 K0 ["_destroyed"]
         3 NAMECALL                         R1 R0 K1 ["_cancelPendingScroll"]
@@ -289,15 +275,15 @@ PROTO_6:
        12 CALL                             R1 1 0
        13 RETURN                           R0 0
 
-PROTO_7:
+PROTO_6:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginGui"]
         2 RETURN                           R1 1
 
-PROTO_8:
+PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginGuiFocused"]
         2 RETURN                           R1 1
 
-PROTO_9:
+PROTO_8:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 0
         2 GETTABLEKS                       R2 R2 K0 ["_pluginFrame"]
@@ -314,7 +300,7 @@ PROTO_9:
        21 CALL                             R0 2 0
        22 RETURN                           R0 0
 
-PROTO_10:
+PROTO_9:
         0 JUMPIF                           R1 ; [+1]
         1 RETURN                           R0 0
         2 SETTABLEKS                       R1 R0 K0 ["_pluginFrame"]
@@ -334,15 +320,15 @@ PROTO_10:
        24 CALL                             R2 2 0
        25 RETURN                           R0 0
 
-PROTO_11:
+PROTO_10:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginFrame"]
         2 RETURN                           R1 1
 
-PROTO_12:
+PROTO_11:
         0 GETTABLEKS                       R1 R0 K0 ["_folderLimit"]
         2 RETURN                           R1 1
 
-PROTO_13:
+PROTO_12:
         0 GETTABLEKS                       R1 R0 K0 ["_folderLimit"]
         2 GETTABLEKS                       R2 R0 K1 ["_browserLayout"]
         4 GETTABLEKS                       R2 R2 K2 ["ViewType"]
@@ -375,7 +361,7 @@ PROTO_13:
        46 CALL                             R2 1 0
        47 RETURN                           R0 0
 
-PROTO_14:
+PROTO_13:
         0 GETTABLEKS                       R2 R0 K0 ["_columns"]
         2 LENGTH                           R1 R2
         3 GETTABLEKS                       R3 R0 K1 ["_columnWidths"]
@@ -407,7 +393,7 @@ PROTO_14:
        43 JUMPBACK                         ; [-12]
        44 RETURN                           R0 0
 
-PROTO_15:
+PROTO_14:
         0 JUMPIF                           R1 ; [+1]
         1 RETURN                           R0 0
         2 GETTABLEKS                       R2 R1 K0 ["ShowSidebar"]
@@ -468,120 +454,66 @@ PROTO_15:
        89 CALL                             R3 4 0
        90 GETTABLEKS                       R2 R1 K20 ["Columns"]
        92 GETTABLEKS                       R3 R1 K21 ["ColumnWidths"]
-       94 JUMPIFNOT                        R2 ; [+69]
-       95 LENGTH                           R4 R2
-       96 LOADN                            R5 0
-       97 JUMPIFNOTLT                      R5 R4 ; [+66]
-       99 GETUPVAL                         R4 2
-      100 CALL                             R4 0 1
-      101 JUMPIFNOT                        R4 ; [+62]
-      102 GETUPVAL                         R4 3
-      103 CALL                             R4 0 1
-      104 JUMPIFNOT                        R4 ; [+96]
-      105 GETIMPORT                        R4 K24 [table.find]
-      107 MOVE                             R5 R2
-      108 GETUPVAL                         R6 1
-      109 GETTABLEKS                       R6 R6 K25 ["AssetInfoField"]
-      111 GETTABLEKS                       R6 R6 K26 ["VersionNumber"]
-      113 CALL                             R4 2 1
-      114 JUMPIF                           R4 ; [+86]
-      115 GETIMPORT                        R6 K24 [table.find]
-      117 MOVE                             R7 R2
-      118 GETUPVAL                         R8 1
-      119 GETTABLEKS                       R8 R8 K25 ["AssetInfoField"]
-      121 GETTABLEKS                       R8 R8 K27 ["DisplayName"]
-      123 CALL                             R6 2 1
-      124 JUMPIFNOT                        R6 ; [+2]
-      125 ADDK                             R4 R6 K28 [1]
-      126 JUMP                             ; [+1]
-      127 LOADN                            R4 1
-      128 GETIMPORT                        R5 K30 [table.clone]
-      130 MOVE                             R6 R2
-      131 CALL                             R5 1 1
-      132 MOVE                             R2 R5
-      133 GETUPVAL                         R8 1
-      134 GETTABLEKS                       R8 R8 K25 ["AssetInfoField"]
-      136 GETTABLEKS                       R8 R8 K26 ["VersionNumber"]
-      138 FASTCALL3                        TABLE_INSERT R2 R4 R8
-      140 MOVE                             R6 R2
-      141 MOVE                             R7 R4
-      142 GETIMPORT                        R5 K32 [table.insert]
-      144 CALL                             R5 3 0
-      145 JUMPIFNOT                        R3 ; [+55]
-      146 LENGTH                           R5 R3
-      147 SUBK                             R6 R4 K28 [1]
-      148 JUMPIFNOTLE                      R6 R5 ; [+52]
-      150 GETIMPORT                        R5 K30 [table.clone]
-      152 MOVE                             R6 R3
-      153 CALL                             R5 1 1
-      154 MOVE                             R3 R5
-      155 GETUPVAL                         R8 4
-      156 FASTCALL3                        TABLE_INSERT R3 R4 R8
-      158 MOVE                             R6 R3
-      159 MOVE                             R7 R4
-      160 GETIMPORT                        R5 K32 [table.insert]
-      162 CALL                             R5 3 0
-      163 JUMP                             ; [+37]
-      164 JUMPIFNOT                        R2 ; [+36]
-      165 GETUPVAL                         R4 2
-      166 CALL                             R4 0 1
-      167 JUMPIF                           R4 ; [+33]
-      168 GETIMPORT                        R4 K24 [table.find]
-      170 MOVE                             R5 R2
-      171 GETUPVAL                         R6 1
-      172 GETTABLEKS                       R6 R6 K25 ["AssetInfoField"]
-      174 GETTABLEKS                       R6 R6 K26 ["VersionNumber"]
-      176 CALL                             R4 2 1
-      177 JUMPIFNOT                        R4 ; [+23]
-      178 GETIMPORT                        R5 K30 [table.clone]
-      180 MOVE                             R6 R2
-      181 CALL                             R5 1 1
-      182 MOVE                             R2 R5
-      183 GETIMPORT                        R5 K34 [table.remove]
-      185 MOVE                             R6 R2
-      186 MOVE                             R7 R4
-      187 CALL                             R5 2 0
-      188 JUMPIFNOT                        R3 ; [+12]
-      189 GETTABLE                         R5 R3 R4
-      190 JUMPIFNOT                        R5 ; [+10]
-      191 GETIMPORT                        R5 K30 [table.clone]
-      193 MOVE                             R6 R3
-      194 CALL                             R5 1 1
-      195 MOVE                             R3 R5
-      196 GETIMPORT                        R5 K34 [table.remove]
-      198 MOVE                             R6 R3
-      199 MOVE                             R7 R4
-      200 CALL                             R5 2 0
-      201 JUMPIFNOT                        R2 ; [+8]
-      202 LENGTH                           R4 R2
-      203 LOADN                            R5 0
-      204 JUMPIFNOTLT                      R5 R4 ; [+5]
-      206 MOVE                             R6 R2
-      207 NAMECALL                         R4 R0 K35 ["setColumns"]
-      209 CALL                             R4 2 0
-      210 JUMPIFNOT                        R3 ; [+8]
-      211 LENGTH                           R4 R3
-      212 LOADN                            R5 0
-      213 JUMPIFNOTLT                      R5 R4 ; [+5]
-      215 MOVE                             R6 R3
-      216 NAMECALL                         R4 R0 K36 ["setColumnWidths"]
-      218 CALL                             R4 2 0
-      219 NAMECALL                         R4 R0 K37 ["_normalizeColumnWidths"]
-      221 CALL                             R4 1 0
-      222 RETURN                           R0 0
+       94 JUMPIFNOT                        R2 ; [+36]
+       95 GETUPVAL                         R4 2
+       96 CALL                             R4 0 1
+       97 JUMPIF                           R4 ; [+33]
+       98 GETIMPORT                        R4 K24 [table.find]
+      100 MOVE                             R5 R2
+      101 GETUPVAL                         R6 1
+      102 GETTABLEKS                       R6 R6 K25 ["AssetInfoField"]
+      104 GETTABLEKS                       R6 R6 K26 ["VersionNumber"]
+      106 CALL                             R4 2 1
+      107 JUMPIFNOT                        R4 ; [+23]
+      108 GETIMPORT                        R5 K28 [table.clone]
+      110 MOVE                             R6 R2
+      111 CALL                             R5 1 1
+      112 MOVE                             R2 R5
+      113 GETIMPORT                        R5 K30 [table.remove]
+      115 MOVE                             R6 R2
+      116 MOVE                             R7 R4
+      117 CALL                             R5 2 0
+      118 JUMPIFNOT                        R3 ; [+12]
+      119 GETTABLE                         R5 R3 R4
+      120 JUMPIFNOT                        R5 ; [+10]
+      121 GETIMPORT                        R5 K28 [table.clone]
+      123 MOVE                             R6 R3
+      124 CALL                             R5 1 1
+      125 MOVE                             R3 R5
+      126 GETIMPORT                        R5 K30 [table.remove]
+      128 MOVE                             R6 R3
+      129 MOVE                             R7 R4
+      130 CALL                             R5 2 0
+      131 JUMPIFNOT                        R2 ; [+8]
+      132 LENGTH                           R4 R2
+      133 LOADN                            R5 0
+      134 JUMPIFNOTLT                      R5 R4 ; [+5]
+      136 MOVE                             R6 R2
+      137 NAMECALL                         R4 R0 K31 ["setColumns"]
+      139 CALL                             R4 2 0
+      140 JUMPIFNOT                        R3 ; [+8]
+      141 LENGTH                           R4 R3
+      142 LOADN                            R5 0
+      143 JUMPIFNOTLT                      R5 R4 ; [+5]
+      145 MOVE                             R6 R3
+      146 NAMECALL                         R4 R0 K32 ["setColumnWidths"]
+      148 CALL                             R4 2 0
+      149 NAMECALL                         R4 R0 K33 ["_normalizeColumnWidths"]
+      151 CALL                             R4 1 0
+      152 RETURN                           R0 0
 
-PROTO_16:
+PROTO_15:
         0 GETTABLEKS                       R1 R0 K0 ["_showSidebar"]
         2 RETURN                           R1 1
 
-PROTO_17:
+PROTO_16:
         0 GETTABLEKS                       R4 R0 K0 ["_showSidebar"]
         2 NOT                              R3 R4
         3 NAMECALL                         R1 R0 K1 ["_setShowSidebar"]
         5 CALL                             R1 2 0
         6 RETURN                           R0 0
 
-PROTO_18:
+PROTO_17:
         0 SETTABLEKS                       R1 R0 K0 ["_showSidebar"]
         2 GETTABLEKS                       R2 R0 K1 ["OnSidebarToggled"]
         4 GETTABLEKS                       R4 R0 K0 ["_showSidebar"]
@@ -597,7 +529,7 @@ PROTO_18:
        19 CALL                             R2 1 0
        20 RETURN                           R0 0
 
-PROTO_19:
+PROTO_18:
         0 LOADB                            R1 0
         1 GETTABLEKS                       R2 R0 K0 ["_pluginWidth"]
         3 LOADN                            R3 0
@@ -609,15 +541,15 @@ PROTO_19:
        12 LOADB                            R1 1
        13 RETURN                           R1 1
 
-PROTO_20:
+PROTO_19:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginWidth"]
         2 RETURN                           R1 1
 
-PROTO_21:
+PROTO_20:
         0 GETTABLEKS                       R1 R0 K0 ["_pluginHeight"]
         2 RETURN                           R1 1
 
-PROTO_22:
+PROTO_21:
         0 GETUPVAL                         R2 0
         1 CALL                             R2 0 1
         2 JUMPIFNOT                        R2 ; [+6]
@@ -692,7 +624,7 @@ PROTO_22:
       101 CALL                             R4 2 0
       102 RETURN                           R0 0
 
-PROTO_23:
+PROTO_22:
         0 GETUPVAL                         R2 0
         1 CALL                             R2 0 1
         2 JUMPIFNOT                        R2 ; [+6]
@@ -717,7 +649,7 @@ PROTO_23:
        30 CALL                             R3 2 0
        31 RETURN                           R0 0
 
-PROTO_24:
+PROTO_23:
         0 LENGTH                           R2 R1
         1 JUMPIFEQKN                       R2 K0 [2] ; [+2]
         3 RETURN                           R0 0
@@ -740,7 +672,7 @@ PROTO_24:
        31 CALL                             R4 -1 0
        32 RETURN                           R0 0
 
-PROTO_25:
+PROTO_24:
         0 NEWTABLE                         R1 0 2
         2 GETIMPORT                        R2 K2 [UDim.new]
         4 LOADN                            R3 0
@@ -750,7 +682,7 @@ PROTO_25:
        10 SETLIST                          R1 R2 2 [1]
        12 RETURN                           R1 1
 
-PROTO_26:
+PROTO_25:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 1
         2 JUMPIFNOT                        R1 ; [+5]
@@ -779,11 +711,11 @@ PROTO_26:
        40 MOVE                             R1 R5
        41 RETURN                           R1 1
 
-PROTO_27:
+PROTO_26:
         0 GETTABLEKS                       R1 R0 K0 ["_sidebarWidth"]
         2 RETURN                           R1 1
 
-PROTO_28:
+PROTO_27:
         0 GETUPVAL                         R2 0
         1 CALL                             R2 0 1
         2 JUMPIF                           R2 ; [+1]
@@ -801,7 +733,7 @@ PROTO_28:
        19 CALL                             R3 2 0
        20 RETURN                           R0 0
 
-PROTO_29:
+PROTO_28:
         0 GETUPVAL                         R2 0
         1 CALL                             R2 0 1
         2 JUMPIF                           R2 ; [+1]
@@ -825,7 +757,7 @@ PROTO_29:
        29 CALL                             R3 1 0
        30 RETURN                           R0 0
 
-PROTO_30:
+PROTO_29:
         0 DUPTABLE                         R1 K4 [{[1], ["MinWidth"] = 150, ["MaxWidth"]}]
         1 GETIMPORT                        R2 K7 [UDim2.new]
         3 LOADN                            R3 1
@@ -840,7 +772,7 @@ PROTO_30:
        15 SETTABLEKS                       R2 R1 K3 ["MaxWidth"]
        17 RETURN                           R1 1
 
-PROTO_31:
+PROTO_30:
         0 NAMECALL                         R1 R0 K0 ["getIsCompact"]
         2 CALL                             R1 1 1
         3 JUMPIFNOT                        R1 ; [+2]
@@ -856,7 +788,7 @@ PROTO_31:
        14 LOADN                            R1 250
        15 RETURN                           R1 1
 
-PROTO_32:
+PROTO_31:
         0 NAMECALL                         R1 R0 K0 ["getIsCompact"]
         2 CALL                             R1 1 1
         3 JUMPIF                           R1 ; [+3]
@@ -874,7 +806,7 @@ PROTO_32:
        21 CALL                             R1 2 1
        22 RETURN                           R1 1
 
-PROTO_33:
+PROTO_32:
         0 NAMECALL                         R1 R0 K0 ["_getBrowserWidth"]
         2 CALL                             R1 1 1
         3 GETUPVAL                         R2 0
@@ -905,7 +837,7 @@ PROTO_33:
        41 MOVE                             R2 R5
        42 RETURN                           R2 1
 
-PROTO_34:
+PROTO_33:
         0 GETUPVAL                         R1 0
         1 CALL                             R1 0 1
         2 JUMPIFNOT                        R1 ; [+7]
@@ -927,11 +859,11 @@ PROTO_34:
        24 CALL                             R1 2 1
        25 RETURN                           R1 1
 
-PROTO_35:
+PROTO_34:
         0 GETTABLEKS                       R1 R0 K0 ["_drawerDesiredWidth"]
         2 RETURN                           R1 1
 
-PROTO_36:
+PROTO_35:
         0 GETUPVAL                         R2 0
         1 CALL                             R2 0 1
         2 JUMPIF                           R2 ; [+1]
@@ -949,7 +881,7 @@ PROTO_36:
        19 CALL                             R3 2 0
        20 RETURN                           R0 0
 
-PROTO_37:
+PROTO_36:
         0 GETUPVAL                         R2 0
         1 CALL                             R2 0 1
         2 JUMPIF                           R2 ; [+1]
@@ -967,14 +899,14 @@ PROTO_37:
        18 CALL                             R3 2 0
        19 RETURN                           R0 0
 
-PROTO_38:
+PROTO_37:
         0 NEWTABLE                         R1 0 2
         2 GETTABLEKS                       R2 R0 K0 ["_sidebarMinSize"]
         4 GETTABLEKS                       R3 R0 K1 ["_browserMinSize"]
         6 SETLIST                          R1 R2 2 [1]
         8 RETURN                           R1 1
 
-PROTO_39:
+PROTO_38:
         0 JUMPIF                           R1 ; [+4]
         1 GETTABLEKS                       R4 R0 K0 ["_browserLayout"]
         3 GETTABLEKS                       R1 R4 K1 ["GridSize"]
@@ -997,11 +929,11 @@ PROTO_39:
        33 CALL                             R4 2 0
        34 RETURN                           R0 0
 
-PROTO_40:
+PROTO_39:
         0 GETTABLEKS                       R1 R0 K0 ["_browserLayout"]
         2 RETURN                           R1 1
 
-PROTO_41:
+PROTO_40:
         0 GETTABLEKS                       R1 R0 K0 ["_browserLayout"]
         2 GETTABLEKS                       R1 R1 K1 ["ViewType"]
         4 GETUPVAL                         R2 0
@@ -1027,7 +959,7 @@ PROTO_41:
        35 SUB                              R1 R2 R3
        36 RETURN                           R1 1
 
-PROTO_42:
+PROTO_41:
         0 GETTABLEKS                       R1 R0 K0 ["_browserLayout"]
         2 GETTABLEKS                       R1 R1 K1 ["ViewType"]
         4 GETUPVAL                         R2 0
@@ -1039,7 +971,7 @@ PROTO_42:
        14 GETTABLEKS                       R1 R0 K4 ["_contentList"]
        16 RETURN                           R1 1
 
-PROTO_43:
+PROTO_42:
         0 SETTABLEKS                       R1 R0 K0 ["_columnWidths"]
         2 GETTABLEKS                       R2 R0 K1 ["OnColumnWidthsChanged"]
         4 GETTABLEKS                       R4 R0 K0 ["_columnWidths"]
@@ -1047,11 +979,11 @@ PROTO_43:
         8 CALL                             R2 2 0
         9 RETURN                           R0 0
 
-PROTO_44:
+PROTO_43:
         0 GETTABLEKS                       R1 R0 K0 ["_columnWidths"]
         2 RETURN                           R1 1
 
-PROTO_45:
+PROTO_44:
         0 GETIMPORT                        R2 K2 [table.clone]
         2 GETTABLEKS                       R3 R0 K3 ["_columnWidths"]
         4 CALL                             R2 1 1
@@ -1066,34 +998,23 @@ PROTO_45:
        17 CALL                             R3 2 0
        18 RETURN                           R0 0
 
-PROTO_46:
-        0 GETIMPORT                        R2 K2 [table.clone]
-        2 GETTABLEKS                       R3 R0 K3 ["_columnWidths"]
-        4 CALL                             R2 1 1
-        5 JUMPIFNOT                        R1 ; [+13]
-        6 LENGTH                           R4 R2
-        7 ADDK                             R3 R4 K4 [1]
-        8 JUMPIFNOTLE                      R1 R3 ; [+10]
-       10 GETUPVAL                         R6 0
-       11 FASTCALL3                        TABLE_INSERT R2 R1 R6
-       13 MOVE                             R4 R2
-       14 MOVE                             R5 R1
-       15 GETIMPORT                        R3 K6 [table.insert]
-       17 CALL                             R3 3 0
-       18 JUMP                             ; [+7]
-       19 GETUPVAL                         R5 0
-       20 FASTCALL2                        TABLE_INSERT R2 R5 ; [+4]
-       22 MOVE                             R4 R2
-       23 GETIMPORT                        R3 K6 [table.insert]
-       25 CALL                             R3 2 0
-       26 SETTABLEKS                       R2 R0 K3 ["_columnWidths"]
-       28 GETTABLEKS                       R3 R0 K7 ["OnColumnWidthsChanged"]
-       30 MOVE                             R5 R2
-       31 NAMECALL                         R3 R3 K8 ["Fire"]
-       33 CALL                             R3 2 0
-       34 RETURN                           R0 0
+PROTO_45:
+        0 GETIMPORT                        R1 K2 [table.clone]
+        2 GETTABLEKS                       R2 R0 K3 ["_columnWidths"]
+        4 CALL                             R1 1 1
+        5 GETUPVAL                         R4 0
+        6 FASTCALL2                        TABLE_INSERT R1 R4 ; [+4]
+        8 MOVE                             R3 R1
+        9 GETIMPORT                        R2 K5 [table.insert]
+       11 CALL                             R2 2 0
+       12 SETTABLEKS                       R1 R0 K3 ["_columnWidths"]
+       14 GETTABLEKS                       R2 R0 K6 ["OnColumnWidthsChanged"]
+       16 MOVE                             R4 R1
+       17 NAMECALL                         R2 R2 K7 ["Fire"]
+       19 CALL                             R2 2 0
+       20 RETURN                           R0 0
 
-PROTO_47:
+PROTO_46:
         0 SETTABLEKS                       R1 R0 K0 ["_columns"]
         2 GETTABLEKS                       R2 R0 K1 ["OnColumnsChanged"]
         4 GETTABLEKS                       R4 R0 K0 ["_columns"]
@@ -1101,18 +1022,18 @@ PROTO_47:
         8 CALL                             R2 2 0
         9 RETURN                           R0 0
 
-PROTO_48:
+PROTO_47:
         0 GETTABLEKS                       R1 R0 K0 ["_columns"]
         2 RETURN                           R1 1
 
-PROTO_49:
+PROTO_48:
         0 GETUPVAL                         R2 0
         1 JUMPIFEQ                         R2 R0 ; [+2]
         3 LOADB                            R1 0 +1
         4 LOADB                            R1 1
         5 RETURN                           R1 1
 
-PROTO_50:
+PROTO_49:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["findIndex"]
         3 GETTABLEKS                       R3 R0 K1 ["_columns"]
@@ -1121,7 +1042,7 @@ PROTO_50:
         7 CALL                             R2 2 -1
         8 RETURN                           R2 -1
 
-PROTO_51:
+PROTO_50:
         0 MOVE                             R4 R1
         1 NAMECALL                         R2 R0 K0 ["getColumnIndex"]
         3 CALL                             R2 2 1
@@ -1133,51 +1054,23 @@ PROTO_51:
        11 MOVE                             R5 R2
        12 NAMECALL                         R3 R0 K5 ["_removeColumnWidth"]
        14 CALL                             R3 2 0
-       15 JUMP                             ; [+50]
-       16 GETUPVAL                         R3 0
-       17 CALL                             R3 0 1
-       18 JUMPIFNOT                        R3 ; [+36]
-       19 GETUPVAL                         R3 1
-       20 GETTABLEKS                       R3 R3 K6 ["AssetInfoField"]
-       22 GETTABLEKS                       R3 R3 K7 ["VersionNumber"]
-       24 JUMPIFNOTEQ                      R1 R3 ; [+30]
-       26 GETTABLEKS                       R4 R0 K4 ["_columns"]
-       28 GETIMPORT                        R5 K9 [table.find]
-       30 MOVE                             R6 R4
-       31 GETUPVAL                         R7 1
-       32 GETTABLEKS                       R7 R7 K6 ["AssetInfoField"]
-       34 GETTABLEKS                       R7 R7 K10 ["DisplayName"]
-       36 CALL                             R5 2 1
-       37 JUMPIFNOT                        R5 ; [+2]
-       38 ADDK                             R3 R5 K11 [1]
-       39 JUMP                             ; [+1]
-       40 LOADN                            R3 1
-       41 GETTABLEKS                       R5 R0 K4 ["_columns"]
-       43 FASTCALL3                        TABLE_INSERT R5 R3 R1
-       45 MOVE                             R6 R3
-       46 MOVE                             R7 R1
-       47 GETIMPORT                        R4 K13 [table.insert]
-       49 CALL                             R4 3 0
-       50 MOVE                             R6 R3
-       51 NAMECALL                         R4 R0 K14 ["_addColumnWidth"]
-       53 CALL                             R4 2 0
-       54 JUMP                             ; [+11]
-       55 GETTABLEKS                       R4 R0 K4 ["_columns"]
-       57 FASTCALL2                        TABLE_INSERT R4 R1 ; [+4]
-       59 MOVE                             R5 R1
-       60 GETIMPORT                        R3 K13 [table.insert]
-       62 CALL                             R3 2 0
-       63 NAMECALL                         R3 R0 K14 ["_addColumnWidth"]
-       65 CALL                             R3 1 0
-       66 GETIMPORT                        R3 K16 [table.clone]
-       68 GETTABLEKS                       R4 R0 K4 ["_columns"]
-       70 CALL                             R3 1 1
-       71 MOVE                             R6 R3
-       72 NAMECALL                         R4 R0 K17 ["setColumns"]
-       74 CALL                             R4 2 0
-       75 RETURN                           R0 0
+       15 JUMP                             ; [+11]
+       16 GETTABLEKS                       R4 R0 K4 ["_columns"]
+       18 FASTCALL2                        TABLE_INSERT R4 R1 ; [+4]
+       20 MOVE                             R5 R1
+       21 GETIMPORT                        R3 K7 [table.insert]
+       23 CALL                             R3 2 0
+       24 NAMECALL                         R3 R0 K8 ["_addColumnWidth"]
+       26 CALL                             R3 1 0
+       27 GETIMPORT                        R3 K10 [table.clone]
+       29 GETTABLEKS                       R4 R0 K4 ["_columns"]
+       31 CALL                             R3 1 1
+       32 MOVE                             R6 R3
+       33 NAMECALL                         R4 R0 K11 ["setColumns"]
+       35 CALL                             R4 2 0
+       36 RETURN                           R0 0
 
-PROTO_52:
+PROTO_51:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["_headerRow"]
         3 GETIMPORT                        R1 K3 [Vector2.new]
@@ -1194,7 +1087,7 @@ PROTO_52:
        21 CALL                             R0 1 0
        22 RETURN                           R0 0
 
-PROTO_53:
+PROTO_52:
         0 NAMECALL                         R1 R0 K0 ["_unbindScroll"]
         2 CALL                             R1 1 0
         3 GETTABLEKS                       R1 R0 K1 ["_contentList"]
@@ -1208,7 +1101,7 @@ PROTO_53:
        14 SETTABLEKS                       R1 R0 K5 ["_scrollerConnection"]
        16 RETURN                           R0 0
 
-PROTO_54:
+PROTO_53:
         0 GETTABLEKS                       R1 R0 K0 ["_scrollerConnection"]
         2 JUMPIFNOT                        R1 ; [+8]
         3 GETTABLEKS                       R1 R0 K0 ["_scrollerConnection"]
@@ -1218,7 +1111,7 @@ PROTO_54:
         9 SETTABLEKS                       R1 R0 K0 ["_scrollerConnection"]
        11 RETURN                           R0 0
 
-PROTO_55:
+PROTO_54:
         0 GETTABLEKS                       R3 R0 K0 ["_browserLayout"]
         2 GETTABLEKS                       R3 R3 K1 ["ViewType"]
         4 GETUPVAL                         R4 0
@@ -1229,49 +1122,55 @@ PROTO_55:
        12 LOADB                            R2 1
        13 GETTABLEKS                       R3 R0 K0 ["_browserLayout"]
        15 GETTABLEKS                       R3 R3 K3 ["GridSize"]
-       17 JUMPIFNOT                        R2 ; [+13]
-       18 GETUPVAL                         R6 1
-       19 GETTABLEKS                       R6 R6 K4 ["CellDataHeightWithTwoLineName"]
-       21 ADD                              R5 R6 R3
-       22 GETUPVAL                         R6 1
-       23 GETTABLEKS                       R6 R6 K5 ["GridCellPadding"]
-       25 GETTABLEKS                       R6 R6 K6 ["Y"]
-       27 GETTABLEKS                       R6 R6 K7 ["Offset"]
-       29 ADD                              R4 R5 R6
-       30 JUMP                             ; [+4]
-       31 GETTABLEKS                       R4 R0 K0 ["_browserLayout"]
-       33 GETTABLEKS                       R4 R4 K8 ["ListRowHeight"]
-       35 JUMPIFNOT                        R2 ; [+8]
-       36 GETUPVAL                         R5 1
-       37 GETTABLEKS                       R5 R5 K5 ["GridCellPadding"]
-       39 GETTABLEKS                       R5 R5 K6 ["Y"]
-       41 GETTABLEKS                       R5 R5 K7 ["Offset"]
-       43 JUMP                             ; [+1]
-       44 LOADN                            R5 0
-       45 JUMPIFNOT                        R2 ; [+11]
-       46 SUBK                             R9 R1 K9 [1]
-       47 NAMECALL                         R10 R0 K10 ["getGridCellsPerRow"]
-       49 CALL                             R10 1 1
-       50 DIV                              R8 R9 R10
-       51 FASTCALL1                        MATH_FLOOR R8 ; [+2]
-       52 GETIMPORT                        R7 K13 [math.floor]
-       54 CALL                             R7 1 1
-       55 ADDK                             R6 R7 K9 [1]
-       56 JUMP                             ; [+1]
-       57 MOVE                             R6 R1
-       58 SUBK                             R9 R6 K9 [1]
-       59 MUL                              R8 R9 R4
-       60 ADD                              R7 R5 R8
-       61 DUPTABLE                         R8 K19 [{"rowHeight", "padding", "rowIndex", "rowTop", "rowBottom"}]
-       62 SETTABLEKS                       R4 R8 K14 ["rowHeight"]
-       64 SETTABLEKS                       R5 R8 K15 ["padding"]
-       66 SETTABLEKS                       R6 R8 K16 ["rowIndex"]
-       68 SETTABLEKS                       R7 R8 K17 ["rowTop"]
-       70 ADD                              R9 R7 R4
-       71 SETTABLEKS                       R9 R8 K18 ["rowBottom"]
-       73 RETURN                           R8 1
+       17 GETUPVAL                         R5 1
+       18 CALL                             R5 0 1
+       19 JUMPIFNOT                        R5 ; [+4]
+       20 GETUPVAL                         R4 2
+       21 GETTABLEKS                       R4 R4 K4 ["CellDataHeightWithTwoLineName"]
+       23 JUMP                             ; [+3]
+       24 GETUPVAL                         R4 2
+       25 GETTABLEKS                       R4 R4 K5 ["CellDataHeight"]
+       27 JUMPIFNOT                        R2 ; [+10]
+       28 ADD                              R6 R4 R3
+       29 GETUPVAL                         R7 2
+       30 GETTABLEKS                       R7 R7 K6 ["GridCellPadding"]
+       32 GETTABLEKS                       R7 R7 K7 ["Y"]
+       34 GETTABLEKS                       R7 R7 K8 ["Offset"]
+       36 ADD                              R5 R6 R7
+       37 JUMP                             ; [+4]
+       38 GETTABLEKS                       R5 R0 K0 ["_browserLayout"]
+       40 GETTABLEKS                       R5 R5 K9 ["ListRowHeight"]
+       42 JUMPIFNOT                        R2 ; [+8]
+       43 GETUPVAL                         R6 2
+       44 GETTABLEKS                       R6 R6 K6 ["GridCellPadding"]
+       46 GETTABLEKS                       R6 R6 K7 ["Y"]
+       48 GETTABLEKS                       R6 R6 K8 ["Offset"]
+       50 JUMP                             ; [+1]
+       51 LOADN                            R6 0
+       52 JUMPIFNOT                        R2 ; [+11]
+       53 SUBK                             R10 R1 K10 [1]
+       54 NAMECALL                         R11 R0 K11 ["getGridCellsPerRow"]
+       56 CALL                             R11 1 1
+       57 DIV                              R9 R10 R11
+       58 FASTCALL1                        MATH_FLOOR R9 ; [+2]
+       59 GETIMPORT                        R8 K14 [math.floor]
+       61 CALL                             R8 1 1
+       62 ADDK                             R7 R8 K10 [1]
+       63 JUMP                             ; [+1]
+       64 MOVE                             R7 R1
+       65 SUBK                             R10 R7 K10 [1]
+       66 MUL                              R9 R10 R5
+       67 ADD                              R8 R6 R9
+       68 DUPTABLE                         R9 K20 [{"rowHeight", "padding", "rowIndex", "rowTop", "rowBottom"}]
+       69 SETTABLEKS                       R5 R9 K15 ["rowHeight"]
+       71 SETTABLEKS                       R6 R9 K16 ["padding"]
+       73 SETTABLEKS                       R7 R9 K17 ["rowIndex"]
+       75 SETTABLEKS                       R8 R9 K18 ["rowTop"]
+       77 ADD                              R10 R8 R5
+       78 SETTABLEKS                       R10 R9 K19 ["rowBottom"]
+       80 RETURN                           R9 1
 
-PROTO_56:
+PROTO_55:
         0 GETTABLEKS                       R3 R0 K0 ["_browserLayout"]
         2 GETTABLEKS                       R3 R3 K1 ["GridSize"]
         4 FASTCALL1                        MATH_FLOOR R3 ; [+3]
@@ -1362,7 +1261,7 @@ PROTO_56:
       131 SETTABLEKS                       R13 R5 K13 ["CanvasPosition"]
       133 RETURN                           R0 0
 
-PROTO_57:
+PROTO_56:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 SETTABLEKS                       R1 R0 K0 ["_scrollTimeoutThread"]
@@ -1371,7 +1270,7 @@ PROTO_57:
         7 CALL                             R0 1 0
         8 RETURN                           R0 0
 
-PROTO_58:
+PROTO_57:
         0 NAMECALL                         R2 R0 K0 ["_cancelPendingScroll"]
         2 CALL                             R2 1 0
         3 SETTABLEKS                       R1 R0 K1 ["_pendingScrollIndex"]
@@ -1385,14 +1284,14 @@ PROTO_58:
        15 CALL                             R2 1 0
        16 RETURN                           R0 0
 
-PROTO_59:
+PROTO_58:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 NAMECALL                         R0 R0 K0 ["_evaluateScrollReady"]
         4 CALL                             R0 2 0
         5 RETURN                           R0 0
 
-PROTO_60:
+PROTO_59:
         0 GETTABLEKS                       R1 R0 K0 ["_connections"]
         2 GETTABLEKS                       R1 R1 K1 ["ScrollReady"]
         4 JUMPIFNOT                        R1 ; [+12]
@@ -1444,7 +1343,7 @@ PROTO_60:
        74 CALL                             R3 2 0
        75 RETURN                           R0 0
 
-PROTO_61:
+PROTO_60:
         0 GETUPVAL                         R0 0
         1 LOADNIL                          R1
         2 SETTABLEKS                       R1 R0 K0 ["_scrollSettleThread"]
@@ -1458,7 +1357,7 @@ PROTO_61:
        13 CALL                             R0 1 0
        14 RETURN                           R0 0
 
-PROTO_62:
+PROTO_61:
         0 GETTABLEKS                       R2 R0 K0 ["_pendingScrollIndex"]
         2 JUMPIFNOTEQKNIL                  R2 ; [+2]
         4 RETURN                           R0 0
@@ -1491,7 +1390,7 @@ PROTO_62:
        44 SETTABLEKS                       R3 R0 K5 ["_scrollSettleThread"]
        46 RETURN                           R0 0
 
-PROTO_63:
+PROTO_62:
         0 LOADNIL                          R1
         1 SETTABLEKS                       R1 R0 K0 ["_pendingScrollIndex"]
         3 GETTABLEKS                       R1 R0 K1 ["_connections"]
@@ -1520,7 +1419,7 @@ PROTO_63:
        40 SETTABLEKS                       R1 R0 K8 ["_scrollTimeoutThread"]
        42 RETURN                           R0 0
 
-PROTO_64:
+PROTO_63:
         0 GETTABLEKS                       R2 R0 K0 ["_mainSidebarScrollFrame"]
         2 JUMPIF                           R2 ; [+1]
         3 RETURN                           R0 0
@@ -1546,7 +1445,7 @@ PROTO_64:
        31 SETTABLEKS                       R6 R2 K9 ["CanvasPosition"]
        33 RETURN                           R0 0
 
-PROTO_65:
+PROTO_64:
         0 SETTABLEKS                       R1 R0 K0 ["_contentList"]
         2 GETTABLEKS                       R2 R0 K0 ["_contentList"]
         4 JUMPIFNOT                        R2 ; [+7]
@@ -1563,7 +1462,7 @@ PROTO_65:
        21 CALL                             R2 1 0
        22 RETURN                           R0 0
 
-PROTO_66:
+PROTO_65:
         0 SETTABLEKS                       R1 R0 K0 ["_headerRow"]
         2 GETTABLEKS                       R2 R0 K1 ["_contentList"]
         4 JUMPIFNOT                        R2 ; [+7]
@@ -1576,7 +1475,7 @@ PROTO_66:
        14 CALL                             R2 1 0
        15 RETURN                           R0 0
 
-PROTO_67:
+PROTO_66:
         0 GETTABLEKS                       R1 R0 K0 ["_browserLayout"]
         2 GETTABLEKS                       R3 R0 K0 ["_browserLayout"]
         4 GETTABLEKS                       R3 R3 K1 ["GridSize"]
@@ -1610,7 +1509,7 @@ PROTO_67:
        48 CALL                             R4 1 0
        49 RETURN                           R0 0
 
-PROTO_68:
+PROTO_67:
         0 GETTABLEKS                       R2 R0 K0 ["_contentGrid"]
         2 JUMPIFNOT                        R2 ; [+7]
         3 GETTABLEKS                       R1 R0 K0 ["_contentGrid"]
@@ -1620,20 +1519,20 @@ PROTO_68:
        10 LOADN                            R1 0
        11 RETURN                           R1 1
 
-PROTO_69:
+PROTO_68:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["_updateGridState"]
         3 CALL                             R0 1 0
         4 RETURN                           R0 0
 
-PROTO_70:
+PROTO_69:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["OnContentScrollChanged"]
         3 NAMECALL                         R0 R0 K1 ["Fire"]
         5 CALL                             R0 1 0
         6 RETURN                           R0 0
 
-PROTO_71:
+PROTO_70:
         0 SETTABLEKS                       R1 R0 K0 ["_contentGrid"]
         2 GETTABLEKS                       R2 R0 K1 ["_destroyed"]
         4 JUMPIFNOT                        R2 ; [+1]
@@ -1675,7 +1574,7 @@ PROTO_71:
        59 CALL                             R2 1 0
        60 RETURN                           R0 0
 
-PROTO_72:
+PROTO_71:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["CanvasPosition"]
         3 GETTABLEKS                       R0 R0 K1 ["Y"]
@@ -1705,7 +1604,7 @@ PROTO_72:
        38 CALL                             R1 1 0
        39 RETURN                           R0 0
 
-PROTO_73:
+PROTO_72:
         0 GETTABLEKS                       R4 R0 K0 ["_destroyed"]
         2 JUMPIFNOT                        R4 ; [+1]
         3 RETURN                           R0 0
@@ -1737,7 +1636,7 @@ PROTO_73:
        39 SETTABLEKS                       R5 R4 K2 ["SidebarScrollSync"]
        41 RETURN                           R0 0
 
-PROTO_74:
+PROTO_73:
         0 GETTABLEKS                       R1 R0 K0 ["_mainSidebarScrollFrame"]
         2 JUMPIF                           R1 ; [+2]
         3 LOADB                            R2 0
@@ -1752,14 +1651,14 @@ PROTO_74:
        18 LOADB                            R2 1
        19 RETURN                           R2 1
 
-PROTO_75:
+PROTO_74:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["OnSidebarScrollableChanged"]
         3 NAMECALL                         R0 R0 K1 ["Fire"]
         5 CALL                             R0 1 0
         6 RETURN                           R0 0
 
-PROTO_76:
+PROTO_75:
         0 GETTABLEKS                       R4 R0 K0 ["_destroyed"]
         2 JUMPIFNOT                        R4 ; [+1]
         3 RETURN                           R0 0
@@ -1815,7 +1714,7 @@ PROTO_76:
        81 CALL                             R4 4 0
        82 RETURN                           R0 0
 
-PROTO_77:
+PROTO_76:
         0 GETTABLEKS                       R2 R0 K0 ["_mainSidebarScrollFrame"]
         2 JUMPIF                           R2 ; [+2]
         3 LOADNIL                          R3
@@ -1837,11 +1736,11 @@ PROTO_77:
        24 ADD                              R4 R5 R6
        25 RETURN                           R4 1
 
-PROTO_78:
+PROTO_77:
         0 GETTABLEKS                       R1 R0 K0 ["_gridCellsPerRow"]
         2 RETURN                           R1 1
 
-PROTO_79:
+PROTO_78:
         0 NAMECALL                         R1 R0 K0 ["getGridWidth"]
         2 CALL                             R1 1 1
         3 NAMECALL                         R2 R0 K1 ["getGridCellsPerRow"]
@@ -1882,7 +1781,7 @@ PROTO_79:
        53 CALL                             R9 2 -1
        54 RETURN                           R9 -1
 
-PROTO_80:
+PROTO_79:
         0 GETTABLEKS                       R1 R0 K0 ["_showDetailsDrawer"]
         2 JUMPIFNOT                        R1 ; [+1]
         3 RETURN                           R0 0
@@ -1897,7 +1796,7 @@ PROTO_80:
        17 CALL                             R1 1 0
        18 RETURN                           R0 0
 
-PROTO_81:
+PROTO_80:
         0 GETTABLEKS                       R1 R0 K0 ["_showDetailsDrawer"]
         2 JUMPIF                           R1 ; [+1]
         3 RETURN                           R0 0
@@ -1912,11 +1811,11 @@ PROTO_81:
        17 CALL                             R1 1 0
        18 RETURN                           R0 0
 
-PROTO_82:
+PROTO_81:
         0 GETTABLEKS                       R1 R0 K0 ["_showDetailsDrawer"]
         2 RETURN                           R1 1
 
-PROTO_83:
+PROTO_82:
         0 DUPTABLE                         R1 K5 [{[1], ["MinWidth"] = 250, ["MaxWidth"] = Infinity}]
         1 GETIMPORT                        R2 K8 [UDim2.new]
         3 LOADN                            R3 1
@@ -1928,7 +1827,7 @@ PROTO_83:
        10 SETTABLEKS                       R2 R1 K0 ["Size"]
        12 RETURN                           R1 1
 
-PROTO_84:
+PROTO_83:
         0 LOADN                            R3 150
         1 FASTCALL1                        MATH_ROUND R1 ; [+3]
         2 MOVE                             R5 R1
@@ -1946,11 +1845,11 @@ PROTO_84:
        22 CALL                             R3 1 0
        23 RETURN                           R0 0
 
-PROTO_85:
+PROTO_84:
         0 GETTABLEKS                       R1 R0 K0 ["_compactDrawerHeightScale"]
         2 RETURN                           R1 1
 
-PROTO_86:
+PROTO_85:
         0 LOADK                            R4 K0 [0.25]
         1 LOADK                            R5 K1 [0.9]
         2 FASTCALL3                        MATH_CLAMP R1 R4 R5
@@ -1977,256 +1876,251 @@ MAIN:
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
        11 GETTABLEKS                       R2 R2 K7 ["Framework"]
        13 CALL                             R1 1 1
-       14 GETTABLEKS                       R2 R1 K8 ["ContextServices"]
-       16 GETTABLEKS                       R3 R2 K9 ["ContextItem"]
-       18 GETIMPORT                        R4 K5 [require]
-       20 GETTABLEKS                       R5 R0 K10 ["Src"]
-       22 GETTABLEKS                       R5 R5 K11 ["Resources"]
-       24 GETTABLEKS                       R5 R5 K12 ["Constants"]
-       26 CALL                             R4 1 1
+       14 GETIMPORT                        R2 K5 [require]
+       16 GETTABLEKS                       R3 R0 K8 ["Src"]
+       18 GETTABLEKS                       R3 R3 K9 ["Flags"]
+       20 GETTABLEKS                       R3 R3 K10 ["getFFlagAmrGridAssetNameTwoLine"]
+       22 CALL                             R2 1 1
+       23 GETTABLEKS                       R3 R1 K11 ["ContextServices"]
+       25 GETTABLEKS                       R4 R3 K12 ["ContextItem"]
        27 GETIMPORT                        R5 K5 [require]
-       29 GETTABLEKS                       R6 R0 K6 ["Packages"]
-       31 GETTABLEKS                       R6 R6 K13 ["Dash"]
-       33 CALL                             R5 1 1
-       34 GETIMPORT                        R6 K5 [require]
-       36 GETTABLEKS                       R7 R0 K10 ["Src"]
-       38 GETTABLEKS                       R7 R7 K11 ["Resources"]
-       40 GETTABLEKS                       R7 R7 K14 ["StyleConstants"]
+       29 GETTABLEKS                       R6 R0 K8 ["Src"]
+       31 GETTABLEKS                       R6 R6 K13 ["Resources"]
+       33 GETTABLEKS                       R6 R6 K14 ["Constants"]
+       35 CALL                             R5 1 1
+       36 GETIMPORT                        R6 K5 [require]
+       38 GETTABLEKS                       R7 R0 K6 ["Packages"]
+       40 GETTABLEKS                       R7 R7 K15 ["Dash"]
        42 CALL                             R6 1 1
        43 GETIMPORT                        R7 K5 [require]
-       45 GETTABLEKS                       R8 R0 K10 ["Src"]
-       47 GETTABLEKS                       R8 R8 K15 ["Types"]
-       49 CALL                             R7 1 1
-       50 GETTABLEKS                       R8 R1 K16 ["Util"]
-       52 GETTABLEKS                       R8 R8 K17 ["Signal"]
-       54 GETIMPORT                        R9 K5 [require]
-       56 GETTABLEKS                       R10 R0 K10 ["Src"]
-       58 GETTABLEKS                       R10 R10 K16 ["Util"]
-       60 GETTABLEKS                       R10 R10 K18 ["cleanConnections"]
-       62 CALL                             R9 1 1
+       45 GETTABLEKS                       R8 R0 K8 ["Src"]
+       47 GETTABLEKS                       R8 R8 K13 ["Resources"]
+       49 GETTABLEKS                       R8 R8 K16 ["StyleConstants"]
+       51 CALL                             R7 1 1
+       52 GETIMPORT                        R8 K5 [require]
+       54 GETTABLEKS                       R9 R0 K8 ["Src"]
+       56 GETTABLEKS                       R9 R9 K17 ["Types"]
+       58 CALL                             R8 1 1
+       59 GETTABLEKS                       R9 R1 K18 ["Util"]
+       61 GETTABLEKS                       R9 R9 K19 ["Signal"]
        63 GETIMPORT                        R10 K5 [require]
-       65 GETTABLEKS                       R11 R0 K10 ["Src"]
-       67 GETTABLEKS                       R11 R11 K19 ["Flags"]
-       69 GETTABLEKS                       R11 R11 K20 ["getFFlagAmrAssetDetailView"]
+       65 GETTABLEKS                       R11 R0 K8 ["Src"]
+       67 GETTABLEKS                       R11 R11 K18 ["Util"]
+       69 GETTABLEKS                       R11 R11 K20 ["cleanConnections"]
        71 CALL                             R10 1 1
        72 GETIMPORT                        R11 K5 [require]
-       74 GETTABLEKS                       R12 R0 K10 ["Src"]
-       76 GETTABLEKS                       R12 R12 K19 ["Flags"]
-       78 GETTABLEKS                       R12 R12 K21 ["getFFlagAmrFlexPaneSizing"]
+       74 GETTABLEKS                       R12 R0 K8 ["Src"]
+       76 GETTABLEKS                       R12 R12 K9 ["Flags"]
+       78 GETTABLEKS                       R12 R12 K21 ["getFFlagAmrAssetDetailView"]
        80 CALL                             R11 1 1
        81 GETIMPORT                        R12 K5 [require]
-       83 GETTABLEKS                       R13 R0 K10 ["Src"]
-       85 GETTABLEKS                       R13 R13 K16 ["Util"]
-       87 GETTABLEKS                       R13 R13 K22 ["isPositionInFrame"]
+       83 GETTABLEKS                       R13 R0 K8 ["Src"]
+       85 GETTABLEKS                       R13 R13 K9 ["Flags"]
+       87 GETTABLEKS                       R13 R13 K22 ["getFFlagAmrFlexPaneSizing"]
        89 CALL                             R12 1 1
        90 GETIMPORT                        R13 K5 [require]
-       92 GETTABLEKS                       R14 R0 K10 ["Src"]
-       94 GETTABLEKS                       R14 R14 K19 ["Flags"]
-       96 GETTABLEKS                       R14 R14 K23 ["getFFlagAmrEnableVersioning"]
+       92 GETTABLEKS                       R14 R0 K8 ["Src"]
+       94 GETTABLEKS                       R14 R14 K18 ["Util"]
+       96 GETTABLEKS                       R14 R14 K23 ["isPositionInFrame"]
        98 CALL                             R13 1 1
        99 GETIMPORT                        R14 K5 [require]
-      101 GETTABLEKS                       R15 R0 K10 ["Src"]
-      103 GETTABLEKS                       R15 R15 K19 ["Flags"]
-      105 GETTABLEKS                       R15 R15 K24 ["getFFlagAmrForceVersionColumn"]
+      101 GETTABLEKS                       R15 R0 K8 ["Src"]
+      103 GETTABLEKS                       R15 R15 K9 ["Flags"]
+      105 GETTABLEKS                       R15 R15 K24 ["getFFlagAmrEnableVersioning"]
       107 CALL                             R14 1 1
       108 LOADK                            R17 K25 ["LayoutController"]
-      109 NAMECALL                         R15 R3 K26 ["extend"]
+      109 NAMECALL                         R15 R4 K26 ["extend"]
       111 CALL                             R15 2 1
       112 GETIMPORT                        R16 K29 [UDim.new]
       114 LOADN                            R17 0
       115 LOADN                            R18 150
       116 CALL                             R16 2 1
       117 DUPCLOSURE                       R17 K30 [PROTO_0]
-      118 CAPTURE                          VAL R7
-      119 DUPCLOSURE                       R18 K31 [PROTO_1]
-      120 DUPCLOSURE                       R19 K32 [PROTO_4]
-      121 CAPTURE                          VAL R6
-      122 CAPTURE                          VAL R7
-      123 CAPTURE                          VAL R4
-      124 CAPTURE                          VAL R16
-      125 CAPTURE                          VAL R8
-      126 CAPTURE                          VAL R15
-      127 CAPTURE                          VAL R13
-      128 SETTABLEKS                       R19 R15 K28 ["new"]
-      130 DUPCLOSURE                       R19 K33 [PROTO_5]
-      131 CAPTURE                          VAL R8
-      132 CAPTURE                          VAL R15
-      133 SETTABLEKS                       R19 R15 K34 ["mock"]
-      135 DUPCLOSURE                       R19 K35 [PROTO_6]
-      136 CAPTURE                          VAL R9
-      137 SETTABLEKS                       R19 R15 K36 ["destroy"]
-      139 DUPCLOSURE                       R19 K37 [PROTO_7]
-      140 SETTABLEKS                       R19 R15 K38 ["getPluginGui"]
-      142 DUPCLOSURE                       R19 K39 [PROTO_8]
-      143 SETTABLEKS                       R19 R15 K40 ["isPluginGuiFocused"]
-      145 DUPCLOSURE                       R19 K41 [PROTO_10]
-      146 SETTABLEKS                       R19 R15 K42 ["setPluginFrame"]
-      148 DUPCLOSURE                       R19 K43 [PROTO_11]
-      149 SETTABLEKS                       R19 R15 K44 ["getPluginFrame"]
-      151 DUPCLOSURE                       R19 K45 [PROTO_12]
-      152 SETTABLEKS                       R19 R15 K46 ["getFolderLimit"]
-      154 DUPCLOSURE                       R19 K47 [PROTO_13]
-      155 CAPTURE                          VAL R7
-      156 CAPTURE                          VAL R4
-      157 CAPTURE                          VAL R11
-      158 SETTABLEKS                       R19 R15 K48 ["_updateFolderLimit"]
-      160 DUPCLOSURE                       R19 K49 [PROTO_14]
-      161 SETTABLEKS                       R19 R15 K50 ["_normalizeColumnWidths"]
-      163 DUPCLOSURE                       R19 K51 [PROTO_15]
-      164 CAPTURE                          VAL R11
-      165 CAPTURE                          VAL R7
-      166 CAPTURE                          VAL R13
-      167 CAPTURE                          VAL R14
-      168 CAPTURE                          VAL R16
-      169 SETTABLEKS                       R19 R15 K52 ["populateSavedSettings"]
-      171 DUPCLOSURE                       R19 K53 [PROTO_16]
-      172 SETTABLEKS                       R19 R15 K54 ["getShowSidebar"]
-      174 DUPCLOSURE                       R19 K55 [PROTO_17]
-      175 SETTABLEKS                       R19 R15 K56 ["toggleSidebar"]
-      177 DUPCLOSURE                       R19 K57 [PROTO_18]
-      178 CAPTURE                          VAL R11
-      179 SETTABLEKS                       R19 R15 K58 ["_setShowSidebar"]
-      181 DUPCLOSURE                       R19 K59 [PROTO_19]
-      182 SETTABLEKS                       R19 R15 K60 ["getIsCompact"]
-      184 DUPCLOSURE                       R19 K61 [PROTO_20]
-      185 SETTABLEKS                       R19 R15 K62 ["getPluginWidth"]
-      187 DUPCLOSURE                       R19 K63 [PROTO_21]
-      188 SETTABLEKS                       R19 R15 K64 ["getPluginHeight"]
-      190 DUPCLOSURE                       R19 K65 [PROTO_22]
-      191 CAPTURE                          VAL R11
-      192 SETTABLEKS                       R19 R15 K66 ["_setPluginWidth"]
-      194 DUPCLOSURE                       R19 K67 [PROTO_23]
-      195 CAPTURE                          VAL R11
-      196 SETTABLEKS                       R19 R15 K68 ["_setPluginHeight"]
-      198 DUPCLOSURE                       R19 K69 [PROTO_24]
-      199 SETTABLEKS                       R19 R15 K70 ["setAppSizes"]
-      201 DUPCLOSURE                       R19 K71 [PROTO_25]
-      202 SETTABLEKS                       R19 R15 K72 ["getAppSizes"]
-      204 DUPCLOSURE                       R19 K73 [PROTO_26]
-      205 CAPTURE                          VAL R11
-      206 SETTABLEKS                       R19 R15 K74 ["getSidebarWidth"]
-      208 DUPCLOSURE                       R19 K75 [PROTO_27]
-      209 SETTABLEKS                       R19 R15 K76 ["getSidebarDesiredWidth"]
-      211 DUPCLOSURE                       R19 K77 [PROTO_28]
-      212 CAPTURE                          VAL R11
-      213 SETTABLEKS                       R19 R15 K78 ["adjustSidebarWidth"]
-      215 DUPCLOSURE                       R19 K79 [PROTO_29]
-      216 CAPTURE                          VAL R11
-      217 SETTABLEKS                       R19 R15 K80 ["setSidebarWidth"]
-      219 DUPCLOSURE                       R19 K81 [PROTO_30]
-      220 SETTABLEKS                       R19 R15 K82 ["getSidebarSizing"]
-      222 DUPCLOSURE                       R19 K83 [PROTO_31]
-      223 CAPTURE                          VAL R10
-      224 SETTABLEKS                       R19 R15 K84 ["_getBrowserMinWidth"]
-      226 DUPCLOSURE                       R19 K85 [PROTO_32]
-      227 SETTABLEKS                       R19 R15 K86 ["_getBrowserWidth"]
-      229 DUPCLOSURE                       R19 K87 [PROTO_33]
-      230 CAPTURE                          VAL R10
-      231 SETTABLEKS                       R19 R15 K88 ["getMainViewWidth"]
-      233 DUPCLOSURE                       R19 K89 [PROTO_34]
-      234 CAPTURE                          VAL R10
-      235 SETTABLEKS                       R19 R15 K90 ["getDrawerWidth"]
-      237 DUPCLOSURE                       R19 K91 [PROTO_35]
-      238 SETTABLEKS                       R19 R15 K92 ["getDrawerDesiredWidth"]
-      240 DUPCLOSURE                       R19 K93 [PROTO_36]
-      241 CAPTURE                          VAL R10
-      242 SETTABLEKS                       R19 R15 K94 ["adjustDrawerWidth"]
-      244 DUPCLOSURE                       R19 K95 [PROTO_37]
-      245 CAPTURE                          VAL R10
-      246 SETTABLEKS                       R19 R15 K96 ["adjustCompactDrawerHeight"]
-      248 DUPCLOSURE                       R19 K97 [PROTO_38]
-      249 SETTABLEKS                       R19 R15 K98 ["getAppMinSizes"]
-      251 DUPCLOSURE                       R19 K99 [PROTO_39]
-      252 SETTABLEKS                       R19 R15 K100 ["setBrowserLayout"]
-      254 DUPCLOSURE                       R19 K101 [PROTO_40]
-      255 SETTABLEKS                       R19 R15 K102 ["getBrowserLayout"]
-      257 DUPCLOSURE                       R19 K103 [PROTO_41]
-      258 CAPTURE                          VAL R7
-      259 CAPTURE                          VAL R6
-      260 SETTABLEKS                       R19 R15 K104 ["getBrowserLayoutThumbnailSize"]
-      262 DUPCLOSURE                       R19 K105 [PROTO_42]
-      263 CAPTURE                          VAL R7
-      264 SETTABLEKS                       R19 R15 K106 ["getContentFrame"]
-      266 DUPCLOSURE                       R19 K107 [PROTO_43]
-      267 SETTABLEKS                       R19 R15 K108 ["setColumnWidths"]
-      269 DUPCLOSURE                       R19 K109 [PROTO_44]
-      270 SETTABLEKS                       R19 R15 K110 ["getColumnWidths"]
-      272 DUPCLOSURE                       R19 K111 [PROTO_45]
-      273 SETTABLEKS                       R19 R15 K112 ["_removeColumnWidth"]
-      275 DUPCLOSURE                       R19 K113 [PROTO_46]
-      276 CAPTURE                          VAL R16
-      277 SETTABLEKS                       R19 R15 K114 ["_addColumnWidth"]
-      279 DUPCLOSURE                       R19 K115 [PROTO_47]
-      280 SETTABLEKS                       R19 R15 K116 ["setColumns"]
-      282 DUPCLOSURE                       R19 K117 [PROTO_48]
-      283 SETTABLEKS                       R19 R15 K118 ["getColumns"]
-      285 DUPCLOSURE                       R19 K119 [PROTO_50]
-      286 CAPTURE                          VAL R5
-      287 SETTABLEKS                       R19 R15 K120 ["getColumnIndex"]
-      289 DUPCLOSURE                       R19 K121 [PROTO_51]
-      290 CAPTURE                          VAL R13
-      291 CAPTURE                          VAL R7
-      292 SETTABLEKS                       R19 R15 K122 ["toggleColumn"]
-      294 DUPCLOSURE                       R19 K123 [PROTO_53]
-      295 SETTABLEKS                       R19 R15 K124 ["_bindScroll"]
-      297 DUPCLOSURE                       R19 K125 [PROTO_54]
-      298 SETTABLEKS                       R19 R15 K126 ["_unbindScroll"]
-      300 DUPCLOSURE                       R19 K127 [PROTO_55]
-      301 CAPTURE                          VAL R7
-      302 CAPTURE                          VAL R6
-      303 SETTABLEKS                       R19 R15 K128 ["_getRowGeometry"]
-      305 DUPCLOSURE                       R19 K129 [PROTO_56]
-      306 CAPTURE                          VAL R7
-      307 SETTABLEKS                       R19 R15 K130 ["scrollToItem"]
-      309 DUPCLOSURE                       R19 K131 [PROTO_58]
-      310 SETTABLEKS                       R19 R15 K132 ["scrollToItemWhenReady"]
-      312 DUPCLOSURE                       R19 K133 [PROTO_60]
-      313 CAPTURE                          VAL R7
-      314 SETTABLEKS                       R19 R15 K134 ["_bindScrollReady"]
-      316 DUPCLOSURE                       R19 K135 [PROTO_62]
-      317 SETTABLEKS                       R19 R15 K136 ["_evaluateScrollReady"]
-      319 DUPCLOSURE                       R19 K137 [PROTO_63]
-      320 SETTABLEKS                       R19 R15 K138 ["_cancelPendingScroll"]
-      322 DUPCLOSURE                       R19 K139 [PROTO_64]
-      323 CAPTURE                          VAL R6
-      324 SETTABLEKS                       R19 R15 K140 ["scrollToSidebarItem"]
-      326 DUPCLOSURE                       R19 K141 [PROTO_65]
-      327 SETTABLEKS                       R19 R15 K142 ["setContentList"]
-      329 DUPCLOSURE                       R19 K143 [PROTO_66]
-      330 SETTABLEKS                       R19 R15 K144 ["setListHeaderRow"]
-      332 DUPCLOSURE                       R19 K145 [PROTO_67]
-      333 CAPTURE                          VAL R6
-      334 SETTABLEKS                       R19 R15 K146 ["_updateGridState"]
-      336 DUPCLOSURE                       R19 K147 [PROTO_68]
-      337 SETTABLEKS                       R19 R15 K148 ["getGridWidth"]
-      339 DUPCLOSURE                       R19 K149 [PROTO_71]
-      340 SETTABLEKS                       R19 R15 K150 ["setContentGrid"]
-      342 DUPCLOSURE                       R19 K151 [PROTO_73]
-      343 SETTABLEKS                       R19 R15 K152 ["_syncSidebarScroll"]
-      345 DUPCLOSURE                       R19 K153 [PROTO_74]
-      346 SETTABLEKS                       R19 R15 K154 ["isSidebarScrollable"]
-      348 DUPCLOSURE                       R19 K155 [PROTO_76]
-      349 SETTABLEKS                       R19 R15 K156 ["setSidebarScrollFrame"]
-      351 DUPCLOSURE                       R19 K157 [PROTO_77]
-      352 CAPTURE                          VAL R12
-      353 SETTABLEKS                       R19 R15 K158 ["getSidebarHoveredCanvasY"]
-      355 DUPCLOSURE                       R19 K159 [PROTO_78]
-      356 SETTABLEKS                       R19 R15 K160 ["getGridCellsPerRow"]
-      358 DUPCLOSURE                       R19 K161 [PROTO_79]
-      359 CAPTURE                          VAL R6
-      360 SETTABLEKS                       R19 R15 K162 ["getGridCellPadding"]
-      362 DUPCLOSURE                       R19 K163 [PROTO_80]
-      363 SETTABLEKS                       R19 R15 K164 ["openDetailsDrawer"]
-      365 DUPCLOSURE                       R19 K165 [PROTO_81]
-      366 SETTABLEKS                       R19 R15 K166 ["closeDetailsDrawer"]
-      368 DUPCLOSURE                       R19 K167 [PROTO_82]
-      369 SETTABLEKS                       R19 R15 K168 ["getShowDetailsDrawer"]
-      371 DUPCLOSURE                       R19 K169 [PROTO_83]
-      372 SETTABLEKS                       R19 R15 K170 ["getMainViewSizing"]
-      374 DUPCLOSURE                       R19 K171 [PROTO_84]
-      375 SETTABLEKS                       R19 R15 K172 ["setDrawerDesiredWidth"]
-      377 DUPCLOSURE                       R19 K173 [PROTO_85]
-      378 SETTABLEKS                       R19 R15 K174 ["getCompactDrawerHeightScale"]
-      380 DUPCLOSURE                       R19 K175 [PROTO_86]
-      381 SETTABLEKS                       R19 R15 K176 ["setCompactDrawerHeightScale"]
-      383 RETURN                           R15 1
+      118 DUPCLOSURE                       R18 K31 [PROTO_3]
+      119 CAPTURE                          VAL R7
+      120 CAPTURE                          VAL R8
+      121 CAPTURE                          VAL R5
+      122 CAPTURE                          VAL R16
+      123 CAPTURE                          VAL R9
+      124 CAPTURE                          VAL R15
+      125 CAPTURE                          VAL R14
+      126 SETTABLEKS                       R18 R15 K28 ["new"]
+      128 DUPCLOSURE                       R18 K32 [PROTO_4]
+      129 CAPTURE                          VAL R9
+      130 CAPTURE                          VAL R15
+      131 SETTABLEKS                       R18 R15 K33 ["mock"]
+      133 DUPCLOSURE                       R18 K34 [PROTO_5]
+      134 CAPTURE                          VAL R10
+      135 SETTABLEKS                       R18 R15 K35 ["destroy"]
+      137 DUPCLOSURE                       R18 K36 [PROTO_6]
+      138 SETTABLEKS                       R18 R15 K37 ["getPluginGui"]
+      140 DUPCLOSURE                       R18 K38 [PROTO_7]
+      141 SETTABLEKS                       R18 R15 K39 ["isPluginGuiFocused"]
+      143 DUPCLOSURE                       R18 K40 [PROTO_9]
+      144 SETTABLEKS                       R18 R15 K41 ["setPluginFrame"]
+      146 DUPCLOSURE                       R18 K42 [PROTO_10]
+      147 SETTABLEKS                       R18 R15 K43 ["getPluginFrame"]
+      149 DUPCLOSURE                       R18 K44 [PROTO_11]
+      150 SETTABLEKS                       R18 R15 K45 ["getFolderLimit"]
+      152 DUPCLOSURE                       R18 K46 [PROTO_12]
+      153 CAPTURE                          VAL R8
+      154 CAPTURE                          VAL R5
+      155 CAPTURE                          VAL R12
+      156 SETTABLEKS                       R18 R15 K47 ["_updateFolderLimit"]
+      158 DUPCLOSURE                       R18 K48 [PROTO_13]
+      159 SETTABLEKS                       R18 R15 K49 ["_normalizeColumnWidths"]
+      161 DUPCLOSURE                       R18 K50 [PROTO_14]
+      162 CAPTURE                          VAL R12
+      163 CAPTURE                          VAL R8
+      164 CAPTURE                          VAL R14
+      165 SETTABLEKS                       R18 R15 K51 ["populateSavedSettings"]
+      167 DUPCLOSURE                       R18 K52 [PROTO_15]
+      168 SETTABLEKS                       R18 R15 K53 ["getShowSidebar"]
+      170 DUPCLOSURE                       R18 K54 [PROTO_16]
+      171 SETTABLEKS                       R18 R15 K55 ["toggleSidebar"]
+      173 DUPCLOSURE                       R18 K56 [PROTO_17]
+      174 CAPTURE                          VAL R12
+      175 SETTABLEKS                       R18 R15 K57 ["_setShowSidebar"]
+      177 DUPCLOSURE                       R18 K58 [PROTO_18]
+      178 SETTABLEKS                       R18 R15 K59 ["getIsCompact"]
+      180 DUPCLOSURE                       R18 K60 [PROTO_19]
+      181 SETTABLEKS                       R18 R15 K61 ["getPluginWidth"]
+      183 DUPCLOSURE                       R18 K62 [PROTO_20]
+      184 SETTABLEKS                       R18 R15 K63 ["getPluginHeight"]
+      186 DUPCLOSURE                       R18 K64 [PROTO_21]
+      187 CAPTURE                          VAL R12
+      188 SETTABLEKS                       R18 R15 K65 ["_setPluginWidth"]
+      190 DUPCLOSURE                       R18 K66 [PROTO_22]
+      191 CAPTURE                          VAL R12
+      192 SETTABLEKS                       R18 R15 K67 ["_setPluginHeight"]
+      194 DUPCLOSURE                       R18 K68 [PROTO_23]
+      195 SETTABLEKS                       R18 R15 K69 ["setAppSizes"]
+      197 DUPCLOSURE                       R18 K70 [PROTO_24]
+      198 SETTABLEKS                       R18 R15 K71 ["getAppSizes"]
+      200 DUPCLOSURE                       R18 K72 [PROTO_25]
+      201 CAPTURE                          VAL R12
+      202 SETTABLEKS                       R18 R15 K73 ["getSidebarWidth"]
+      204 DUPCLOSURE                       R18 K74 [PROTO_26]
+      205 SETTABLEKS                       R18 R15 K75 ["getSidebarDesiredWidth"]
+      207 DUPCLOSURE                       R18 K76 [PROTO_27]
+      208 CAPTURE                          VAL R12
+      209 SETTABLEKS                       R18 R15 K77 ["adjustSidebarWidth"]
+      211 DUPCLOSURE                       R18 K78 [PROTO_28]
+      212 CAPTURE                          VAL R12
+      213 SETTABLEKS                       R18 R15 K79 ["setSidebarWidth"]
+      215 DUPCLOSURE                       R18 K80 [PROTO_29]
+      216 SETTABLEKS                       R18 R15 K81 ["getSidebarSizing"]
+      218 DUPCLOSURE                       R18 K82 [PROTO_30]
+      219 CAPTURE                          VAL R11
+      220 SETTABLEKS                       R18 R15 K83 ["_getBrowserMinWidth"]
+      222 DUPCLOSURE                       R18 K84 [PROTO_31]
+      223 SETTABLEKS                       R18 R15 K85 ["_getBrowserWidth"]
+      225 DUPCLOSURE                       R18 K86 [PROTO_32]
+      226 CAPTURE                          VAL R11
+      227 SETTABLEKS                       R18 R15 K87 ["getMainViewWidth"]
+      229 DUPCLOSURE                       R18 K88 [PROTO_33]
+      230 CAPTURE                          VAL R11
+      231 SETTABLEKS                       R18 R15 K89 ["getDrawerWidth"]
+      233 DUPCLOSURE                       R18 K90 [PROTO_34]
+      234 SETTABLEKS                       R18 R15 K91 ["getDrawerDesiredWidth"]
+      236 DUPCLOSURE                       R18 K92 [PROTO_35]
+      237 CAPTURE                          VAL R11
+      238 SETTABLEKS                       R18 R15 K93 ["adjustDrawerWidth"]
+      240 DUPCLOSURE                       R18 K94 [PROTO_36]
+      241 CAPTURE                          VAL R11
+      242 SETTABLEKS                       R18 R15 K95 ["adjustCompactDrawerHeight"]
+      244 DUPCLOSURE                       R18 K96 [PROTO_37]
+      245 SETTABLEKS                       R18 R15 K97 ["getAppMinSizes"]
+      247 DUPCLOSURE                       R18 K98 [PROTO_38]
+      248 SETTABLEKS                       R18 R15 K99 ["setBrowserLayout"]
+      250 DUPCLOSURE                       R18 K100 [PROTO_39]
+      251 SETTABLEKS                       R18 R15 K101 ["getBrowserLayout"]
+      253 DUPCLOSURE                       R18 K102 [PROTO_40]
+      254 CAPTURE                          VAL R8
+      255 CAPTURE                          VAL R7
+      256 SETTABLEKS                       R18 R15 K103 ["getBrowserLayoutThumbnailSize"]
+      258 DUPCLOSURE                       R18 K104 [PROTO_41]
+      259 CAPTURE                          VAL R8
+      260 SETTABLEKS                       R18 R15 K105 ["getContentFrame"]
+      262 DUPCLOSURE                       R18 K106 [PROTO_42]
+      263 SETTABLEKS                       R18 R15 K107 ["setColumnWidths"]
+      265 DUPCLOSURE                       R18 K108 [PROTO_43]
+      266 SETTABLEKS                       R18 R15 K109 ["getColumnWidths"]
+      268 DUPCLOSURE                       R18 K110 [PROTO_44]
+      269 SETTABLEKS                       R18 R15 K111 ["_removeColumnWidth"]
+      271 DUPCLOSURE                       R18 K112 [PROTO_45]
+      272 CAPTURE                          VAL R16
+      273 SETTABLEKS                       R18 R15 K113 ["_addColumnWidth"]
+      275 DUPCLOSURE                       R18 K114 [PROTO_46]
+      276 SETTABLEKS                       R18 R15 K115 ["setColumns"]
+      278 DUPCLOSURE                       R18 K116 [PROTO_47]
+      279 SETTABLEKS                       R18 R15 K117 ["getColumns"]
+      281 DUPCLOSURE                       R18 K118 [PROTO_49]
+      282 CAPTURE                          VAL R6
+      283 SETTABLEKS                       R18 R15 K119 ["getColumnIndex"]
+      285 DUPCLOSURE                       R18 K120 [PROTO_50]
+      286 SETTABLEKS                       R18 R15 K121 ["toggleColumn"]
+      288 DUPCLOSURE                       R18 K122 [PROTO_52]
+      289 SETTABLEKS                       R18 R15 K123 ["_bindScroll"]
+      291 DUPCLOSURE                       R18 K124 [PROTO_53]
+      292 SETTABLEKS                       R18 R15 K125 ["_unbindScroll"]
+      294 DUPCLOSURE                       R18 K126 [PROTO_54]
+      295 CAPTURE                          VAL R8
+      296 CAPTURE                          VAL R2
+      297 CAPTURE                          VAL R7
+      298 SETTABLEKS                       R18 R15 K127 ["_getRowGeometry"]
+      300 DUPCLOSURE                       R18 K128 [PROTO_55]
+      301 CAPTURE                          VAL R8
+      302 SETTABLEKS                       R18 R15 K129 ["scrollToItem"]
+      304 DUPCLOSURE                       R18 K130 [PROTO_57]
+      305 SETTABLEKS                       R18 R15 K131 ["scrollToItemWhenReady"]
+      307 DUPCLOSURE                       R18 K132 [PROTO_59]
+      308 CAPTURE                          VAL R8
+      309 SETTABLEKS                       R18 R15 K133 ["_bindScrollReady"]
+      311 DUPCLOSURE                       R18 K134 [PROTO_61]
+      312 SETTABLEKS                       R18 R15 K135 ["_evaluateScrollReady"]
+      314 DUPCLOSURE                       R18 K136 [PROTO_62]
+      315 SETTABLEKS                       R18 R15 K137 ["_cancelPendingScroll"]
+      317 DUPCLOSURE                       R18 K138 [PROTO_63]
+      318 CAPTURE                          VAL R7
+      319 SETTABLEKS                       R18 R15 K139 ["scrollToSidebarItem"]
+      321 DUPCLOSURE                       R18 K140 [PROTO_64]
+      322 SETTABLEKS                       R18 R15 K141 ["setContentList"]
+      324 DUPCLOSURE                       R18 K142 [PROTO_65]
+      325 SETTABLEKS                       R18 R15 K143 ["setListHeaderRow"]
+      327 DUPCLOSURE                       R18 K144 [PROTO_66]
+      328 CAPTURE                          VAL R7
+      329 SETTABLEKS                       R18 R15 K145 ["_updateGridState"]
+      331 DUPCLOSURE                       R18 K146 [PROTO_67]
+      332 SETTABLEKS                       R18 R15 K147 ["getGridWidth"]
+      334 DUPCLOSURE                       R18 K148 [PROTO_70]
+      335 SETTABLEKS                       R18 R15 K149 ["setContentGrid"]
+      337 DUPCLOSURE                       R18 K150 [PROTO_72]
+      338 SETTABLEKS                       R18 R15 K151 ["_syncSidebarScroll"]
+      340 DUPCLOSURE                       R18 K152 [PROTO_73]
+      341 SETTABLEKS                       R18 R15 K153 ["isSidebarScrollable"]
+      343 DUPCLOSURE                       R18 K154 [PROTO_75]
+      344 SETTABLEKS                       R18 R15 K155 ["setSidebarScrollFrame"]
+      346 DUPCLOSURE                       R18 K156 [PROTO_76]
+      347 CAPTURE                          VAL R13
+      348 SETTABLEKS                       R18 R15 K157 ["getSidebarHoveredCanvasY"]
+      350 DUPCLOSURE                       R18 K158 [PROTO_77]
+      351 SETTABLEKS                       R18 R15 K159 ["getGridCellsPerRow"]
+      353 DUPCLOSURE                       R18 K160 [PROTO_78]
+      354 CAPTURE                          VAL R7
+      355 SETTABLEKS                       R18 R15 K161 ["getGridCellPadding"]
+      357 DUPCLOSURE                       R18 K162 [PROTO_79]
+      358 SETTABLEKS                       R18 R15 K163 ["openDetailsDrawer"]
+      360 DUPCLOSURE                       R18 K164 [PROTO_80]
+      361 SETTABLEKS                       R18 R15 K165 ["closeDetailsDrawer"]
+      363 DUPCLOSURE                       R18 K166 [PROTO_81]
+      364 SETTABLEKS                       R18 R15 K167 ["getShowDetailsDrawer"]
+      366 DUPCLOSURE                       R18 K168 [PROTO_82]
+      367 SETTABLEKS                       R18 R15 K169 ["getMainViewSizing"]
+      369 DUPCLOSURE                       R18 K170 [PROTO_83]
+      370 SETTABLEKS                       R18 R15 K171 ["setDrawerDesiredWidth"]
+      372 DUPCLOSURE                       R18 K172 [PROTO_84]
+      373 SETTABLEKS                       R18 R15 K173 ["getCompactDrawerHeightScale"]
+      375 DUPCLOSURE                       R18 K174 [PROTO_85]
+      376 SETTABLEKS                       R18 R15 K175 ["setCompactDrawerHeightScale"]
+      378 RETURN                           R15 1

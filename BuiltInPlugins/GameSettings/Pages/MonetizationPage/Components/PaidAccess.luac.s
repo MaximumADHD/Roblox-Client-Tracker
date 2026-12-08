@@ -52,59 +52,61 @@ PROTO_1:
        39 SETTABLEKS                       R6 R9 K7 ["LayoutOrder"]
        41 GETTABLEKS                       R10 R4 K19 ["titleSpacing"]
        43 SETTABLEKS                       R10 R9 K11 ["Spacing"]
-       45 JUMP                             ; [+17]
+       45 JUMP                             ; [+19]
        46 DUPTABLE                         R9 K24 [{["axis"], ["minimumSize"], ["BackgroundTransparency"] = 1, ["LayoutOrder"]}]
        47 GETUPVAL                         R10 4
        48 GETTABLEKS                       R10 R10 K25 ["Axis"]
        50 GETTABLEKS                       R10 R10 K17 ["Vertical"]
        52 SETTABLEKS                       R10 R9 K20 ["axis"]
-       54 GETIMPORT                        R10 K28 [UDim2.fromScale]
+       54 GETIMPORT                        R10 K28 [UDim2.new]
        56 LOADN                            R11 1
        57 LOADN                            R12 0
-       58 CALL                             R10 2 1
-       59 SETTABLEKS                       R10 R9 K21 ["minimumSize"]
-       61 SETTABLEKS                       R6 R9 K7 ["LayoutOrder"]
-       63 DUPTABLE                         R10 K30 [{"PaidAccessTitle"}]
-       64 GETUPVAL                         R11 1
-       65 GETTABLEKS                       R11 R11 K8 ["createElement"]
-       67 GETUPVAL                         R12 5
-       68 DUPTABLE                         R13 K32 [{["LayoutOrder"] = 1, ["Title"]}]
-       69 SETTABLEKS                       R5 R13 K31 ["Title"]
-       71 DUPTABLE                         R14 K35 [{"Padding", "LinkText"}]
-       72 GETUPVAL                         R15 1
-       73 GETTABLEKS                       R15 R15 K8 ["createElement"]
-       75 LOADK                            R16 K36 ["UIPadding"]
-       76 DUPTABLE                         R17 K38 [{"PaddingTop"}]
-       77 GETIMPORT                        R18 K41 [UDim.new]
-       79 LOADN                            R19 0
-       80 LOADN                            R20 4
-       81 CALL                             R18 2 1
-       82 SETTABLEKS                       R18 R17 K37 ["PaddingTop"]
-       84 CALL                             R15 2 1
-       85 SETTABLEKS                       R15 R14 K33 ["Padding"]
-       87 GETUPVAL                         R15 1
-       88 GETTABLEKS                       R15 R15 K8 ["createElement"]
-       90 GETUPVAL                         R16 6
-       91 DUPTABLE                         R17 K46 [{"OnClick", "Text", "TextXAlignment", "TextYAlignment"}]
-       92 NEWCLOSURE                       R18 P0
-       93 CAPTURE                          VAL R2
-       94 CAPTURE                          UPVAL U7
-       95 SETTABLEKS                       R18 R17 K42 ["OnClick"]
-       97 LOADK                            R20 K4 ["Monetization"]
-       98 LOADK                            R21 K47 ["PaidAccessDeepLink"]
-       99 NAMECALL                         R18 R3 K6 ["getText"]
-      101 CALL                             R18 3 1
-      102 SETTABLEKS                       R18 R17 K43 ["Text"]
-      104 GETIMPORT                        R18 K49 [Enum.TextXAlignment.Left]
-      106 SETTABLEKS                       R18 R17 K44 ["TextXAlignment"]
-      108 GETIMPORT                        R18 K51 [Enum.TextYAlignment.Top]
-      110 SETTABLEKS                       R18 R17 K45 ["TextYAlignment"]
-      112 CALL                             R15 2 1
-      113 SETTABLEKS                       R15 R14 K34 ["LinkText"]
-      115 CALL                             R11 3 1
-      116 SETTABLEKS                       R11 R10 K29 ["PaidAccessTitle"]
-      118 CALL                             R7 3 -1
-      119 RETURN                           R7 -1
+       58 LOADN                            R13 0
+       59 LOADN                            R14 0
+       60 CALL                             R10 4 1
+       61 SETTABLEKS                       R10 R9 K21 ["minimumSize"]
+       63 SETTABLEKS                       R6 R9 K7 ["LayoutOrder"]
+       65 DUPTABLE                         R10 K30 [{"PaidAccessTitle"}]
+       66 GETUPVAL                         R11 1
+       67 GETTABLEKS                       R11 R11 K8 ["createElement"]
+       69 GETUPVAL                         R12 5
+       70 DUPTABLE                         R13 K32 [{["LayoutOrder"] = 1, ["Title"]}]
+       71 SETTABLEKS                       R5 R13 K31 ["Title"]
+       73 DUPTABLE                         R14 K35 [{"Padding", "LinkText"}]
+       74 GETUPVAL                         R15 1
+       75 GETTABLEKS                       R15 R15 K8 ["createElement"]
+       77 LOADK                            R16 K36 ["UIPadding"]
+       78 DUPTABLE                         R17 K38 [{"PaddingTop"}]
+       79 GETIMPORT                        R18 K40 [UDim.new]
+       81 LOADN                            R19 0
+       82 LOADN                            R20 4
+       83 CALL                             R18 2 1
+       84 SETTABLEKS                       R18 R17 K37 ["PaddingTop"]
+       86 CALL                             R15 2 1
+       87 SETTABLEKS                       R15 R14 K33 ["Padding"]
+       89 GETUPVAL                         R15 1
+       90 GETTABLEKS                       R15 R15 K8 ["createElement"]
+       92 GETUPVAL                         R16 6
+       93 DUPTABLE                         R17 K45 [{"OnClick", "Text", "TextXAlignment", "TextYAlignment"}]
+       94 NEWCLOSURE                       R18 P0
+       95 CAPTURE                          VAL R2
+       96 CAPTURE                          UPVAL U7
+       97 SETTABLEKS                       R18 R17 K41 ["OnClick"]
+       99 LOADK                            R20 K4 ["Monetization"]
+      100 LOADK                            R21 K46 ["PaidAccessDeepLink"]
+      101 NAMECALL                         R18 R3 K6 ["getText"]
+      103 CALL                             R18 3 1
+      104 SETTABLEKS                       R18 R17 K42 ["Text"]
+      106 GETIMPORT                        R18 K48 [Enum.TextXAlignment.Left]
+      108 SETTABLEKS                       R18 R17 K43 ["TextXAlignment"]
+      110 GETIMPORT                        R18 K50 [Enum.TextYAlignment.Top]
+      112 SETTABLEKS                       R18 R17 K44 ["TextYAlignment"]
+      114 CALL                             R15 2 1
+      115 SETTABLEKS                       R15 R14 K34 ["LinkText"]
+      117 CALL                             R11 3 1
+      118 SETTABLEKS                       R11 R10 K29 ["PaidAccessTitle"]
+      120 CALL                             R7 3 -1
+      121 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

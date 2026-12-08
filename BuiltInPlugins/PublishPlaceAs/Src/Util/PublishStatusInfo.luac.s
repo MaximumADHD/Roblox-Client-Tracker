@@ -12,27 +12,13 @@ PROTO_0:
        15 RETURN                           R2 -1
 
 PROTO_1:
-        0 LOADK                            R1 K0 ["DoNotShowPublishStatusModalAgain_%*"]
-        1 MOVE                             R3 R0
-        2 NAMECALL                         R1 R1 K1 ["format"]
-        4 CALL                             R1 2 1
-        5 RETURN                           R1 1
-
-PROTO_2:
-        0 LOADK                            R1 K0 ["PublishStatusModalLastAutoOpenedAt_%*"]
-        1 MOVE                             R3 R0
-        2 NAMECALL                         R1 R1 K1 ["format"]
-        4 CALL                             R1 2 1
-        5 RETURN                           R1 1
-
-PROTO_3:
         0 GETUPVAL                         R0 0
         1 LOADK                            R1 K0 ["PublishStatusDefaultContentWidth"]
         2 LOADK                            R2 K1 ["PublishStatusDefaultContentHeight"]
         3 CALL                             R0 2 -1
         4 RETURN                           R0 -1
 
-PROTO_4:
+PROTO_2:
         0 GETUPVAL                         R0 0
         1 LOADK                            R1 K0 ["PublishStatusMinContentWidth"]
         2 LOADK                            R2 K1 ["PublishStatusMinContentHeight"]
@@ -62,37 +48,17 @@ MAIN:
        26 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
        28 CALL                             R0 3 0
        29 DUPCLOSURE                       R0 K7 [PROTO_0]
-       30 DUPTABLE                         R1 K25 [{["WidgetId"] = "PublishStatus", ["MessageBusNamespace"] = "publishStatus", ["LocalizationNamespace"] = "PublishStatus", ["WebEvents"], ["DontShowCapability"] = "publish-status-dont-show:v1", ["EntryPoint"], ["DontShowAgainVariant"], ["AutoOpenDecision"], ["PublishAction"], ["getDontShowAgainSettingKey"], ["getLastAutoOpenedAtSettingKey"], ["AllowedStudioActionUris"], ["getDefaultContentSize"], ["getMinContentSize"]}]
-       31 DUPTABLE                         R2 K34 [{["ActivateAction"] = "activateAction", ["Close"] = "close", ["DoNotShowPublishingModalAgain"] = "doNotShowPublishingModalAgain", ["Resize"] = "resize"}]
+       30 DUPTABLE                         R1 K17 [{["WidgetId"] = "PublishStatus", ["MessageBusNamespace"] = "publishStatus", ["LocalizationNamespace"] = "PublishStatus", ["WebEvents"], ["AllowedStudioActionUris"], ["getDefaultContentSize"], ["getMinContentSize"]}]
+       31 DUPTABLE                         R2 K24 [{["ActivateAction"] = "activateAction", ["Close"] = "close", ["Resize"] = "resize"}]
        32 SETTABLEKS                       R2 R1 K13 ["WebEvents"]
-       34 GETIMPORT                        R2 K37 [table.freeze]
-       36 DUPTABLE                         R3 K44 [{["FirstPublish"] = "firstPublish", ["FollowupPublish"] = "followupPublish", ["ManageAudience"] = "manageAudience"}]
-       37 CALL                             R2 1 1
-       38 SETTABLEKS                       R2 R1 K16 ["EntryPoint"]
-       40 GETIMPORT                        R2 K37 [table.freeze]
-       42 DUPTABLE                         R3 K49 [{["Control"] = "control", ["Treatment"] = "treatment"}]
-       43 CALL                             R2 1 1
-       44 SETTABLEKS                       R2 R1 K17 ["DontShowAgainVariant"]
-       46 GETIMPORT                        R2 K37 [table.freeze]
-       48 DUPTABLE                         R3 K64 [{["ShownFirstPublish"] = "shownFirstPublish", ["ShownFollowupPublish"] = "shownFollowupPublish", ["SkippedDontShow"] = "skippedDontShow", ["SkippedCooldown"] = "skippedCooldown", ["SkippedPublic"] = "skippedPublic", ["ControlNoPopup"] = "controlNoPopup", ["Error"] = "error"}]
-       49 CALL                             R2 1 1
-       50 SETTABLEKS                       R2 R1 K18 ["AutoOpenDecision"]
-       52 GETIMPORT                        R2 K37 [table.freeze]
-       54 DUPTABLE                         R3 K69 [{["Publish"] = "publish", ["PublishAs"] = "publishAs"}]
-       55 CALL                             R2 1 1
-       56 SETTABLEKS                       R2 R1 K19 ["PublishAction"]
-       58 DUPCLOSURE                       R2 K70 [PROTO_1]
-       59 SETTABLEKS                       R2 R1 K20 ["getDontShowAgainSettingKey"]
-       61 DUPCLOSURE                       R2 K71 [PROTO_2]
-       62 SETTABLEKS                       R2 R1 K21 ["getLastAutoOpenedAtSettingKey"]
-       64 DUPTABLE                         R2 K73 [{"ManageCollaborators"}]
-       65 DUPTABLE                         R3 K81 [{["DataModel"] = "Standalone", ["PluginId"] = "ManageCollaborators", ["Category"] = "Actions", ["ItemId"] = "Open"}]
-       66 SETTABLEKS                       R3 R2 K72 ["ManageCollaborators"]
-       68 SETTABLEKS                       R2 R1 K22 ["AllowedStudioActionUris"]
-       70 DUPCLOSURE                       R2 K82 [PROTO_3]
-       71 CAPTURE                          VAL R0
-       72 SETTABLEKS                       R2 R1 K23 ["getDefaultContentSize"]
-       74 DUPCLOSURE                       R2 K83 [PROTO_4]
-       75 CAPTURE                          VAL R0
-       76 SETTABLEKS                       R2 R1 K24 ["getMinContentSize"]
-       78 RETURN                           R1 1
+       34 DUPTABLE                         R2 K26 [{"ManageCollaborators"}]
+       35 DUPTABLE                         R3 K34 [{["DataModel"] = "Standalone", ["PluginId"] = "ManageCollaborators", ["Category"] = "Actions", ["ItemId"] = "Open"}]
+       36 SETTABLEKS                       R3 R2 K25 ["ManageCollaborators"]
+       38 SETTABLEKS                       R2 R1 K14 ["AllowedStudioActionUris"]
+       40 DUPCLOSURE                       R2 K35 [PROTO_1]
+       41 CAPTURE                          VAL R0
+       42 SETTABLEKS                       R2 R1 K15 ["getDefaultContentSize"]
+       44 DUPCLOSURE                       R2 K36 [PROTO_2]
+       45 CAPTURE                          VAL R0
+       46 SETTABLEKS                       R2 R1 K16 ["getMinContentSize"]
+       48 RETURN                           R1 1

@@ -117,34 +117,38 @@ PROTO_5:
        89 GETTABLEKS                       R15 R15 K10 ["createElement"]
        91 LOADK                            R16 K31 ["TextLabel"]
        92 DUPTABLE                         R17 K40 [{["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["TextColor3"], ["Text"], ["Font"], ["TextSize"], ["TextXAlignment"]}]
-       93 GETIMPORT                        R18 K42 [UDim2.fromOffset]
+       93 GETIMPORT                        R18 K13 [UDim2.new]
        95 LOADN                            R19 0
-       96 LOADN                            R20 -1
-       97 CALL                             R18 2 1
-       98 SETTABLEKS                       R18 R17 K35 ["Position"]
-      100 GETIMPORT                        R18 K44 [UDim2.fromScale]
-      102 LOADN                            R19 1
-      103 LOADN                            R20 1
-      104 CALL                             R18 2 1
-      105 SETTABLEKS                       R18 R17 K14 ["Size"]
-      107 JUMPIFNOT                        R7 ; [+3]
-      108 GETTABLEKS                       R18 R9 K45 ["textSelectedColor"]
-      110 JUMPIF                           R18 ; [+2]
-      111 GETTABLEKS                       R18 R9 K46 ["textColor"]
-      113 SETTABLEKS                       R18 R17 K36 ["TextColor3"]
-      115 SETTABLEKS                       R5 R17 K4 ["Text"]
-      117 GETUPVAL                         R18 0
-      118 GETTABLEKS                       R18 R18 K47 ["FONT"]
-      120 SETTABLEKS                       R18 R17 K37 ["Font"]
-      122 GETUPVAL                         R18 0
-      123 GETTABLEKS                       R18 R18 K48 ["FONT_SIZE_SMALL"]
-      125 SETTABLEKS                       R18 R17 K38 ["TextSize"]
-      127 GETIMPORT                        R18 K51 [Enum.TextXAlignment.Center]
-      129 SETTABLEKS                       R18 R17 K39 ["TextXAlignment"]
-      131 CALL                             R15 2 1
-      132 SETTABLEKS                       R15 R14 K31 ["TextLabel"]
-      134 CALL                             R11 3 -1
-      135 RETURN                           R11 -1
+       96 LOADN                            R20 0
+       97 LOADN                            R21 0
+       98 LOADN                            R22 -1
+       99 CALL                             R18 4 1
+      100 SETTABLEKS                       R18 R17 K35 ["Position"]
+      102 GETIMPORT                        R18 K13 [UDim2.new]
+      104 LOADN                            R19 1
+      105 LOADN                            R20 0
+      106 LOADN                            R21 1
+      107 LOADN                            R22 0
+      108 CALL                             R18 4 1
+      109 SETTABLEKS                       R18 R17 K14 ["Size"]
+      111 JUMPIFNOT                        R7 ; [+3]
+      112 GETTABLEKS                       R18 R9 K41 ["textSelectedColor"]
+      114 JUMPIF                           R18 ; [+2]
+      115 GETTABLEKS                       R18 R9 K42 ["textColor"]
+      117 SETTABLEKS                       R18 R17 K36 ["TextColor3"]
+      119 SETTABLEKS                       R5 R17 K4 ["Text"]
+      121 GETUPVAL                         R18 0
+      122 GETTABLEKS                       R18 R18 K43 ["FONT"]
+      124 SETTABLEKS                       R18 R17 K37 ["Font"]
+      126 GETUPVAL                         R18 0
+      127 GETTABLEKS                       R18 R18 K44 ["FONT_SIZE_SMALL"]
+      129 SETTABLEKS                       R18 R17 K38 ["TextSize"]
+      131 GETIMPORT                        R18 K47 [Enum.TextXAlignment.Center]
+      133 SETTABLEKS                       R18 R17 K39 ["TextXAlignment"]
+      135 CALL                             R15 2 1
+      136 SETTABLEKS                       R15 R14 K31 ["TextLabel"]
+      138 CALL                             R11 3 -1
+      139 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

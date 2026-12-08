@@ -16,50 +16,54 @@ MAIN:
        24 DUPTABLE                         R5 K14 [{"AutomaticSize", "Size", "AnchorPoint", "Position"}]
        25 GETIMPORT                        R6 K17 [Enum.AutomaticSize.Y]
        27 SETTABLEKS                       R6 R5 K10 ["AutomaticSize"]
-       29 GETIMPORT                        R6 K20 [UDim2.fromOffset]
-       31 LOADN                            R7 280
-       32 LOADN                            R8 0
-       33 CALL                             R6 2 1
-       34 SETTABLEKS                       R6 R5 K11 ["Size"]
-       36 GETIMPORT                        R6 K23 [Vector2.new]
-       38 LOADN                            R7 1
-       39 LOADN                            R8 0
-       40 CALL                             R6 2 1
-       41 SETTABLEKS                       R6 R5 K12 ["AnchorPoint"]
-       43 GETIMPORT                        R6 K25 [UDim2.fromScale]
-       45 LOADN                            R7 1
-       46 LOADN                            R8 0
-       47 CALL                             R6 2 1
-       48 SETTABLEKS                       R6 R5 K13 ["Position"]
-       50 NEWTABLE                         R6 0 2
-       52 MOVE                             R7 R2
-       53 LOADK                            R8 K26 ["::UIPadding"]
-       54 DUPTABLE                         R9 K30 [{"PaddingTop", "PaddingBottom", "PaddingRight"}]
-       55 GETIMPORT                        R10 K32 [UDim.new]
-       57 LOADN                            R11 0
-       58 LOADN                            R12 20
-       59 CALL                             R10 2 1
-       60 SETTABLEKS                       R10 R9 K27 ["PaddingTop"]
-       62 GETIMPORT                        R10 K32 [UDim.new]
-       64 LOADN                            R11 0
-       65 LOADN                            R12 20
-       66 CALL                             R10 2 1
-       67 SETTABLEKS                       R10 R9 K28 ["PaddingBottom"]
-       69 GETIMPORT                        R10 K32 [UDim.new]
-       71 LOADN                            R11 0
-       72 LOADN                            R12 20
-       73 CALL                             R10 2 1
-       74 SETTABLEKS                       R10 R9 K29 ["PaddingRight"]
-       76 CALL                             R7 2 1
-       77 MOVE                             R8 R2
-       78 LOADK                            R9 K33 ["::UIListLayout"]
-       79 DUPTABLE                         R10 K35 [{"Padding"}]
-       80 GETIMPORT                        R11 K32 [UDim.new]
-       82 LOADN                            R12 0
-       83 LOADN                            R13 2
-       84 CALL                             R11 2 1
-       85 SETTABLEKS                       R11 R10 K34 ["Padding"]
-       87 CALL                             R8 2 -1
-       88 SETLIST                          R6 R7 -1 [1]
-       90 CALL                             R3 3 -1
-       91 RETURN                           R3 -1
+       29 GETIMPORT                        R6 K20 [UDim2.new]
+       31 LOADN                            R7 0
+       32 LOADN                            R8 280
+       33 LOADN                            R9 0
+       34 LOADN                            R10 0
+       35 CALL                             R6 4 1
+       36 SETTABLEKS                       R6 R5 K11 ["Size"]
+       38 GETIMPORT                        R6 K22 [Vector2.new]
+       40 LOADN                            R7 1
+       41 LOADN                            R8 0
+       42 CALL                             R6 2 1
+       43 SETTABLEKS                       R6 R5 K12 ["AnchorPoint"]
+       45 GETIMPORT                        R6 K20 [UDim2.new]
+       47 LOADN                            R7 1
+       48 LOADN                            R8 0
+       49 LOADN                            R9 0
+       50 LOADN                            R10 0
+       51 CALL                             R6 4 1
+       52 SETTABLEKS                       R6 R5 K13 ["Position"]
+       54 NEWTABLE                         R6 0 2
+       56 MOVE                             R7 R2
+       57 LOADK                            R8 K23 ["::UIPadding"]
+       58 DUPTABLE                         R9 K27 [{"PaddingTop", "PaddingBottom", "PaddingRight"}]
+       59 GETIMPORT                        R10 K29 [UDim.new]
+       61 LOADN                            R11 0
+       62 LOADN                            R12 20
+       63 CALL                             R10 2 1
+       64 SETTABLEKS                       R10 R9 K24 ["PaddingTop"]
+       66 GETIMPORT                        R10 K29 [UDim.new]
+       68 LOADN                            R11 0
+       69 LOADN                            R12 20
+       70 CALL                             R10 2 1
+       71 SETTABLEKS                       R10 R9 K25 ["PaddingBottom"]
+       73 GETIMPORT                        R10 K29 [UDim.new]
+       75 LOADN                            R11 0
+       76 LOADN                            R12 20
+       77 CALL                             R10 2 1
+       78 SETTABLEKS                       R10 R9 K26 ["PaddingRight"]
+       80 CALL                             R7 2 1
+       81 MOVE                             R8 R2
+       82 LOADK                            R9 K30 ["::UIListLayout"]
+       83 DUPTABLE                         R10 K32 [{"Padding"}]
+       84 GETIMPORT                        R11 K29 [UDim.new]
+       86 LOADN                            R12 0
+       87 LOADN                            R13 2
+       88 CALL                             R11 2 1
+       89 SETTABLEKS                       R11 R10 K31 ["Padding"]
+       91 CALL                             R8 2 -1
+       92 SETLIST                          R6 R7 -1 [1]
+       94 CALL                             R3 3 -1
+       95 RETURN                           R3 -1

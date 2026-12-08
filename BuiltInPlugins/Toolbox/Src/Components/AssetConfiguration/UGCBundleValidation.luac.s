@@ -608,43 +608,34 @@ PROTO_15:
        47 GETUPVAL                         R3 9
        48 GETTABLEKS                       R3 R3 K7 ["UGCBundleTypes"]
        50 GETTABLEKS                       R3 R3 K8 ["Body"]
-       52 JUMPIFNOTEQ                      R2 R3 ; [+35]
-       54 GETUPVAL                         R3 7
-       55 GETTABLEKS                       R3 R3 K9 ["instances"]
-       57 GETTABLEN                        R2 R3 1
-       58 GETUPVAL                         R3 10
-       59 CALL                             R3 0 1
-       60 JUMPIFNOT                        R3 ; [+6]
-       61 GETUPVAL                         R3 11
-       62 GETTABLEKS                       R3 R3 K10 ["withDefaultBodyColors"]
-       64 MOVE                             R4 R2
-       65 CALL                             R3 1 1
-       66 MOVE                             R2 R3
-       67 GETUPVAL                         R3 12
-       68 GETTABLEKS                       R3 R3 K11 ["ValidateBody"]
-       70 MOVE                             R4 R2
-       71 GETUPVAL                         R5 7
-       72 GETTABLEKS                       R5 R5 K12 ["Localization"]
-       74 CALL                             R3 2 1
-       75 MOVE                             R4 R3
-       76 LOADNIL                          R5
-       77 LOADNIL                          R6
-       78 FORGPREP                         R4
-       79 FASTCALL2                        TABLE_INSERT R1 R8 ; [+5]
-       81 MOVE                             R10 R1
-       82 MOVE                             R11 R8
-       83 GETIMPORT                        R9 K5 [table.insert]
-       85 CALL                             R9 2 0
-       86 FORGLOOP                         R4 2 ; [-8]
-       88 GETUPVAL                         R2 3
-       89 GETTABLEKS                       R2 R2 K0 ["validationCallback"]
-       91 LENGTH                           R4 R1
-       92 JUMPIFEQKN                       R4 K13 [0] ; [+2]
-       94 LOADB                            R3 0 +1
-       95 LOADB                            R3 1
-       96 MOVE                             R4 R1
-       97 CALL                             R2 2 0
-       98 RETURN                           R0 0
+       52 JUMPIFNOTEQ                      R2 R3 ; [+25]
+       54 GETUPVAL                         R2 10
+       55 GETTABLEKS                       R2 R2 K9 ["ValidateBody"]
+       57 GETUPVAL                         R4 7
+       58 GETTABLEKS                       R4 R4 K10 ["instances"]
+       60 GETTABLEN                        R3 R4 1
+       61 GETUPVAL                         R4 7
+       62 GETTABLEKS                       R4 R4 K11 ["Localization"]
+       64 CALL                             R2 2 1
+       65 MOVE                             R3 R2
+       66 LOADNIL                          R4
+       67 LOADNIL                          R5
+       68 FORGPREP                         R3
+       69 FASTCALL2                        TABLE_INSERT R1 R7 ; [+5]
+       71 MOVE                             R9 R1
+       72 MOVE                             R10 R7
+       73 GETIMPORT                        R8 K5 [table.insert]
+       75 CALL                             R8 2 0
+       76 FORGLOOP                         R3 2 ; [-8]
+       78 GETUPVAL                         R2 3
+       79 GETTABLEKS                       R2 R2 K0 ["validationCallback"]
+       81 LENGTH                           R4 R1
+       82 JUMPIFEQKN                       R4 K12 [0] ; [+2]
+       84 LOADB                            R3 0 +1
+       85 LOADB                            R3 1
+       86 MOVE                             R4 R1
+       87 CALL                             R2 2 0
+       88 RETURN                           R0 0
 
 PROTO_16:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -778,7 +769,7 @@ PROTO_16:
       174 GETTABLEKS                       R8 R9 K28 ["validateBundleReadyForUpload"]
       176 GETTABLEKS                       R9 R1 K2 ["assetTypeEnum"]
       178 GETTABLEKS                       R10 R1 K6 ["instances"]
-      180 JUMPIFEQKNIL                     R10 ; [+133]
+      180 JUMPIFEQKNIL                     R10 ; [+131]
       182 DUPTABLE                         R10 K32 [{["studioPluginName"] = "Toolbox", ["localizationCallback"]}]
       183 NEWCLOSURE                       R11 P2
       184 CAPTURE                          UPVAL U1
@@ -876,15 +867,13 @@ PROTO_16:
       302 CAPTURE                          VAL R1
       303 CAPTURE                          VAL R6
       304 CAPTURE                          UPVAL U3
-      305 CAPTURE                          UPVAL U18
-      306 CAPTURE                          UPVAL U19
-      307 CAPTURE                          UPVAL U1
-      308 MOVE                             R17 R13
-      309 NAMECALL                         R14 R12 K44 ["andThen"]
-      311 CALL                             R14 3 1
-      312 SETTABLEKS                       R14 R0 K45 ["validationPromise"]
-      314 CLOSEUPVALS                      R4
-      315 RETURN                           R0 0
+      305 CAPTURE                          UPVAL U1
+      306 MOVE                             R17 R13
+      307 NAMECALL                         R14 R12 K44 ["andThen"]
+      309 CALL                             R14 3 1
+      310 SETTABLEKS                       R14 R0 K45 ["validationPromise"]
+      312 CLOSEUPVALS                      R4
+      313 RETURN                           R0 0
 
 PROTO_17:
         0 GETTABLEKS                       R3 R0 K0 ["props"]
@@ -1244,168 +1233,158 @@ MAIN:
        65 GETTABLEKS                       R11 R5 K18 ["fixUpPreValidation"]
        67 CALL                             R10 1 1
        68 GETIMPORT                        R11 K5 [require]
-       70 GETTABLEKS                       R12 R5 K19 ["ThumbnailSkinColor"]
+       70 GETTABLEKS                       R12 R5 K19 ["DebugFlags"]
        72 CALL                             R11 1 1
-       73 GETIMPORT                        R12 K5 [require]
-       75 GETTABLEKS                       R13 R5 K20 ["DebugFlags"]
-       77 CALL                             R12 1 1
-       78 GETTABLEKS                       R13 R0 K6 ["Packages"]
+       73 GETTABLEKS                       R12 R0 K6 ["Packages"]
+       75 GETIMPORT                        R13 K5 [require]
+       77 GETTABLEKS                       R14 R12 K20 ["Cryo"]
+       79 CALL                             R13 1 1
        80 GETIMPORT                        R14 K5 [require]
-       82 GETTABLEKS                       R15 R13 K21 ["Cryo"]
+       82 GETTABLEKS                       R15 R12 K21 ["Foundation"]
        84 CALL                             R14 1 1
        85 GETIMPORT                        R15 K5 [require]
-       87 GETTABLEKS                       R16 R13 K22 ["Foundation"]
+       87 GETTABLEKS                       R16 R12 K22 ["UGCValidation"]
        89 CALL                             R15 1 1
-       90 GETIMPORT                        R16 K5 [require]
-       92 GETTABLEKS                       R17 R13 K23 ["UGCValidation"]
-       94 CALL                             R16 1 1
-       95 GETIMPORT                        R17 K25 [game]
-       97 LOADK                            R19 K26 ["ToolboxFixUGCBundleValidationCryoThingy1"]
-       98 LOADB                            R20 0
-       99 NAMECALL                         R17 R17 K27 ["DefineFastFlag"]
-      101 CALL                             R17 3 1
-      102 GETIMPORT                        R18 K25 [game]
-      104 LOADK                            R20 K28 ["DisableSubmitButtonForValidationInInit"]
-      105 LOADB                            R21 0
-      106 NAMECALL                         R18 R18 K27 ["DefineFastFlag"]
-      108 CALL                             R18 3 1
-      109 GETIMPORT                        R19 K5 [require]
-      111 GETTABLEKS                       R20 R5 K29 ["SharedFlags"]
-      113 GETTABLEKS                       R20 R20 K30 ["getFFlagEnableUGCBundleUploadBodyScale"]
+       90 GETIMPORT                        R16 K24 [game]
+       92 LOADK                            R18 K25 ["ToolboxFixUGCBundleValidationCryoThingy1"]
+       93 LOADB                            R19 0
+       94 NAMECALL                         R16 R16 K26 ["DefineFastFlag"]
+       96 CALL                             R16 3 1
+       97 GETIMPORT                        R17 K24 [game]
+       99 LOADK                            R19 K27 ["DisableSubmitButtonForValidationInInit"]
+      100 LOADB                            R20 0
+      101 NAMECALL                         R17 R17 K26 ["DefineFastFlag"]
+      103 CALL                             R17 3 1
+      104 GETIMPORT                        R18 K5 [require]
+      106 GETTABLEKS                       R19 R5 K28 ["SharedFlags"]
+      108 GETTABLEKS                       R19 R19 K29 ["getFFlagEnableUGCBundleUploadBodyScale"]
+      110 CALL                             R18 1 1
+      111 GETIMPORT                        R19 K5 [require]
+      113 GETTABLEKS                       R20 R5 K30 ["AvatarAnimationStudioToolboxTextures"]
       115 CALL                             R19 1 1
       116 GETIMPORT                        R20 K5 [require]
-      118 GETTABLEKS                       R21 R5 K31 ["AvatarAnimationStudioToolboxTextures"]
-      120 CALL                             R20 1 1
-      121 GETIMPORT                        R21 K5 [require]
-      123 GETTABLEKS                       R22 R0 K10 ["Src"]
-      125 GETTABLEKS                       R22 R22 K32 ["Flags"]
-      127 GETTABLEKS                       R22 R22 K33 ["getFFlagBundleBypassValidation"]
-      129 CALL                             R21 1 1
-      130 GETIMPORT                        R22 K5 [require]
-      132 GETTABLEKS                       R23 R0 K10 ["Src"]
-      134 GETTABLEKS                       R23 R23 K32 ["Flags"]
-      136 GETTABLEKS                       R23 R23 K34 ["getFFlagAQMBypassBundleValidation"]
-      138 CALL                             R22 1 1
-      139 GETIMPORT                        R23 K5 [require]
-      141 GETTABLEKS                       R24 R0 K10 ["Src"]
-      143 GETTABLEKS                       R24 R24 K32 ["Flags"]
-      145 GETTABLEKS                       R24 R24 K35 ["getFStringBundlesToBypassValidation"]
-      147 CALL                             R23 1 1
-      148 GETIMPORT                        R24 K5 [require]
-      150 GETTABLEKS                       R25 R0 K10 ["Src"]
-      152 GETTABLEKS                       R25 R25 K32 ["Flags"]
-      154 GETTABLEKS                       R25 R25 K36 ["getToolboxUGCValidationViaAQSEnabled"]
-      156 CALL                             R24 1 1
-      157 GETIMPORT                        R25 K5 [require]
-      159 GETTABLEKS                       R26 R0 K10 ["Src"]
-      161 GETTABLEKS                       R26 R26 K32 ["Flags"]
-      163 GETTABLEKS                       R26 R26 K37 ["getFFlagToolboxThumbnailSkinColor"]
-      165 CALL                             R25 1 1
-      166 GETIMPORT                        R26 K5 [require]
-      168 GETTABLEKS                       R27 R0 K10 ["Src"]
-      170 GETTABLEKS                       R27 R27 K32 ["Flags"]
-      172 GETTABLEKS                       R27 R27 K38 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
+      118 GETTABLEKS                       R21 R0 K10 ["Src"]
+      120 GETTABLEKS                       R21 R21 K31 ["Flags"]
+      122 GETTABLEKS                       R21 R21 K32 ["getFFlagBundleBypassValidation"]
+      124 CALL                             R20 1 1
+      125 GETIMPORT                        R21 K5 [require]
+      127 GETTABLEKS                       R22 R0 K10 ["Src"]
+      129 GETTABLEKS                       R22 R22 K31 ["Flags"]
+      131 GETTABLEKS                       R22 R22 K33 ["getFFlagAQMBypassBundleValidation"]
+      133 CALL                             R21 1 1
+      134 GETIMPORT                        R22 K5 [require]
+      136 GETTABLEKS                       R23 R0 K10 ["Src"]
+      138 GETTABLEKS                       R23 R23 K31 ["Flags"]
+      140 GETTABLEKS                       R23 R23 K34 ["getFStringBundlesToBypassValidation"]
+      142 CALL                             R22 1 1
+      143 GETIMPORT                        R23 K5 [require]
+      145 GETTABLEKS                       R24 R0 K10 ["Src"]
+      147 GETTABLEKS                       R24 R24 K31 ["Flags"]
+      149 GETTABLEKS                       R24 R24 K35 ["getToolboxUGCValidationViaAQSEnabled"]
+      151 CALL                             R23 1 1
+      152 GETIMPORT                        R24 K5 [require]
+      154 GETTABLEKS                       R25 R0 K10 ["Src"]
+      156 GETTABLEKS                       R25 R25 K31 ["Flags"]
+      158 GETTABLEKS                       R25 R25 K36 ["getEngineFeatureUGCValidationConsumerEntrypoint"]
+      160 CALL                             R24 1 1
+      161 GETIMPORT                        R25 K5 [require]
+      163 GETTABLEKS                       R26 R0 K10 ["Src"]
+      165 GETTABLEKS                       R26 R26 K31 ["Flags"]
+      167 GETTABLEKS                       R26 R26 K37 ["getFFlagToolboxShowUGCValidationServiceError"]
+      169 CALL                             R25 1 1
+      170 GETIMPORT                        R26 K5 [require]
+      172 GETTABLEKS                       R27 R5 K38 ["Services"]
       174 CALL                             R26 1 1
-      175 GETIMPORT                        R27 K5 [require]
-      177 GETTABLEKS                       R28 R0 K10 ["Src"]
-      179 GETTABLEKS                       R28 R28 K32 ["Flags"]
-      181 GETTABLEKS                       R28 R28 K39 ["getFFlagToolboxShowUGCValidationServiceError"]
+      175 GETTABLEKS                       R26 R26 K39 ["GetService"]
+      177 LOADK                            R27 K40 ["AssetQualityService"]
+      178 CALL                             R26 1 1
+      179 GETIMPORT                        R27 K5 [require]
+      181 GETTABLEKS                       R28 R5 K41 ["fetchUGCValidationFromService"]
       183 CALL                             R27 1 1
       184 GETIMPORT                        R28 K5 [require]
-      186 GETTABLEKS                       R29 R5 K40 ["Services"]
+      186 GETTABLEKS                       R29 R5 K42 ["AvatarAnimationBundleUtil"]
       188 CALL                             R28 1 1
-      189 GETTABLEKS                       R28 R28 K41 ["GetService"]
-      191 LOADK                            R29 K42 ["AssetQualityService"]
-      192 CALL                             R28 1 1
-      193 GETIMPORT                        R29 K5 [require]
-      195 GETTABLEKS                       R30 R5 K43 ["fetchUGCValidationFromService"]
-      197 CALL                             R29 1 1
-      198 GETIMPORT                        R30 K5 [require]
-      200 GETTABLEKS                       R31 R5 K44 ["AvatarAnimationBundleUtil"]
-      202 CALL                             R30 1 1
-      203 GETTABLEKS                       R31 R1 K45 ["ContextServices"]
-      205 GETTABLEKS                       R32 R31 K46 ["withContext"]
-      207 GETTABLEKS                       R33 R0 K10 ["Src"]
-      209 GETTABLEKS                       R33 R33 K47 ["Components"]
-      211 GETTABLEKS                       R33 R33 K48 ["AssetConfiguration"]
-      213 GETIMPORT                        R34 K5 [require]
-      215 GETTABLEKS                       R35 R33 K49 ["BundleValidationRow"]
-      217 CALL                             R34 1 1
-      218 GETIMPORT                        R35 K5 [require]
-      220 GETTABLEKS                       R36 R33 K50 ["ValidationStatus"]
-      222 CALL                             R35 1 1
-      223 GETIMPORT                        R36 K5 [require]
-      225 GETTABLEKS                       R37 R5 K29 ["SharedFlags"]
-      227 GETTABLEKS                       R37 R37 K51 ["getFFlagEnableUGCUploadFlowAnalytics"]
-      229 CALL                             R36 1 1
-      230 DUPCLOSURE                       R37 K52 [PROTO_0]
-      231 DUPCLOSURE                       R38 K53 [PROTO_1]
-      232 GETTABLEKS                       R39 R2 K54 ["PureComponent"]
-      234 LOADK                            R41 K55 ["UGCBundleValidation"]
-      235 NAMECALL                         R39 R39 K56 ["extend"]
-      237 CALL                             R39 2 1
-      238 DUPCLOSURE                       R40 K57 [PROTO_2]
-      239 CAPTURE                          VAL R21
-      240 CAPTURE                          VAL R23
-      241 DUPCLOSURE                       R41 K58 [PROTO_5]
-      242 CAPTURE                          VAL R36
-      243 CAPTURE                          VAL R7
-      244 CAPTURE                          VAL R12
-      245 CAPTURE                          VAL R9
-      246 CAPTURE                          VAL R8
-      247 CAPTURE                          VAL R18
-      248 SETTABLEKS                       R41 R39 K59 ["init"]
-      250 DUPCLOSURE                       R41 K60 [PROTO_6]
-      251 CAPTURE                          VAL R24
-      252 SETTABLEKS                       R41 R39 K61 ["cancelValidationTasks"]
-      254 DUPCLOSURE                       R41 K62 [PROTO_16]
-      255 CAPTURE                          VAL R36
-      256 CAPTURE                          VAL R7
-      257 CAPTURE                          VAL R8
-      258 CAPTURE                          VAL R9
-      259 CAPTURE                          VAL R21
-      260 CAPTURE                          VAL R40
-      261 CAPTURE                          VAL R22
-      262 CAPTURE                          VAL R26
-      263 CAPTURE                          VAL R28
-      264 CAPTURE                          VAL R4
-      265 CAPTURE                          VAL R35
-      266 CAPTURE                          VAL R16
-      267 CAPTURE                          VAL R30
-      268 CAPTURE                          VAL R24
-      269 CAPTURE                          VAL R29
-      270 CAPTURE                          VAL R27
-      271 CAPTURE                          VAL R14
-      272 CAPTURE                          VAL R17
-      273 CAPTURE                          VAL R25
-      274 CAPTURE                          VAL R11
-      275 SETTABLEKS                       R41 R39 K63 ["startUGCBundleValidation"]
-      277 DUPCLOSURE                       R41 K64 [PROTO_17]
-      278 CAPTURE                          VAL R7
-      279 CAPTURE                          VAL R9
-      280 SETTABLEKS                       R41 R39 K65 ["didUpdate"]
-      282 DUPCLOSURE                       R41 K66 [PROTO_18]
-      283 SETTABLEKS                       R41 R39 K67 ["willUnmount"]
-      285 DUPCLOSURE                       R41 K68 [PROTO_19]
-      286 CAPTURE                          VAL R14
-      287 CAPTURE                          VAL R3
-      288 CAPTURE                          VAL R15
-      289 CAPTURE                          VAL R6
-      290 CAPTURE                          VAL R7
-      291 CAPTURE                          VAL R37
-      292 CAPTURE                          VAL R4
-      293 CAPTURE                          VAL R35
-      294 CAPTURE                          VAL R20
-      295 CAPTURE                          VAL R34
-      296 SETTABLEKS                       R41 R39 K69 ["render"]
-      298 MOVE                             R41 R32
-      299 DUPTABLE                         R42 K71 [{"Localization", "Stylizer"}]
-      300 GETTABLEKS                       R43 R31 K11 ["Localization"]
-      302 SETTABLEKS                       R43 R42 K11 ["Localization"]
-      304 GETTABLEKS                       R43 R31 K70 ["Stylizer"]
-      306 SETTABLEKS                       R43 R42 K70 ["Stylizer"]
-      308 CALL                             R41 1 1
-      309 MOVE                             R42 R39
-      310 CALL                             R41 1 1
-      311 MOVE                             R39 R41
-      312 RETURN                           R39 1
+      189 GETTABLEKS                       R29 R1 K43 ["ContextServices"]
+      191 GETTABLEKS                       R30 R29 K44 ["withContext"]
+      193 GETTABLEKS                       R31 R0 K10 ["Src"]
+      195 GETTABLEKS                       R31 R31 K45 ["Components"]
+      197 GETTABLEKS                       R31 R31 K46 ["AssetConfiguration"]
+      199 GETIMPORT                        R32 K5 [require]
+      201 GETTABLEKS                       R33 R31 K47 ["BundleValidationRow"]
+      203 CALL                             R32 1 1
+      204 GETIMPORT                        R33 K5 [require]
+      206 GETTABLEKS                       R34 R31 K48 ["ValidationStatus"]
+      208 CALL                             R33 1 1
+      209 GETIMPORT                        R34 K5 [require]
+      211 GETTABLEKS                       R35 R5 K28 ["SharedFlags"]
+      213 GETTABLEKS                       R35 R35 K49 ["getFFlagEnableUGCUploadFlowAnalytics"]
+      215 CALL                             R34 1 1
+      216 DUPCLOSURE                       R35 K50 [PROTO_0]
+      217 DUPCLOSURE                       R36 K51 [PROTO_1]
+      218 GETTABLEKS                       R37 R2 K52 ["PureComponent"]
+      220 LOADK                            R39 K53 ["UGCBundleValidation"]
+      221 NAMECALL                         R37 R37 K54 ["extend"]
+      223 CALL                             R37 2 1
+      224 DUPCLOSURE                       R38 K55 [PROTO_2]
+      225 CAPTURE                          VAL R20
+      226 CAPTURE                          VAL R22
+      227 DUPCLOSURE                       R39 K56 [PROTO_5]
+      228 CAPTURE                          VAL R34
+      229 CAPTURE                          VAL R7
+      230 CAPTURE                          VAL R11
+      231 CAPTURE                          VAL R9
+      232 CAPTURE                          VAL R8
+      233 CAPTURE                          VAL R17
+      234 SETTABLEKS                       R39 R37 K57 ["init"]
+      236 DUPCLOSURE                       R39 K58 [PROTO_6]
+      237 CAPTURE                          VAL R23
+      238 SETTABLEKS                       R39 R37 K59 ["cancelValidationTasks"]
+      240 DUPCLOSURE                       R39 K60 [PROTO_16]
+      241 CAPTURE                          VAL R34
+      242 CAPTURE                          VAL R7
+      243 CAPTURE                          VAL R8
+      244 CAPTURE                          VAL R9
+      245 CAPTURE                          VAL R20
+      246 CAPTURE                          VAL R38
+      247 CAPTURE                          VAL R21
+      248 CAPTURE                          VAL R24
+      249 CAPTURE                          VAL R26
+      250 CAPTURE                          VAL R4
+      251 CAPTURE                          VAL R33
+      252 CAPTURE                          VAL R15
+      253 CAPTURE                          VAL R28
+      254 CAPTURE                          VAL R23
+      255 CAPTURE                          VAL R27
+      256 CAPTURE                          VAL R25
+      257 CAPTURE                          VAL R13
+      258 CAPTURE                          VAL R16
+      259 SETTABLEKS                       R39 R37 K61 ["startUGCBundleValidation"]
+      261 DUPCLOSURE                       R39 K62 [PROTO_17]
+      262 CAPTURE                          VAL R7
+      263 CAPTURE                          VAL R9
+      264 SETTABLEKS                       R39 R37 K63 ["didUpdate"]
+      266 DUPCLOSURE                       R39 K64 [PROTO_18]
+      267 SETTABLEKS                       R39 R37 K65 ["willUnmount"]
+      269 DUPCLOSURE                       R39 K66 [PROTO_19]
+      270 CAPTURE                          VAL R13
+      271 CAPTURE                          VAL R3
+      272 CAPTURE                          VAL R14
+      273 CAPTURE                          VAL R6
+      274 CAPTURE                          VAL R7
+      275 CAPTURE                          VAL R35
+      276 CAPTURE                          VAL R4
+      277 CAPTURE                          VAL R33
+      278 CAPTURE                          VAL R19
+      279 CAPTURE                          VAL R32
+      280 SETTABLEKS                       R39 R37 K67 ["render"]
+      282 MOVE                             R39 R30
+      283 DUPTABLE                         R40 K69 [{"Localization", "Stylizer"}]
+      284 GETTABLEKS                       R41 R29 K11 ["Localization"]
+      286 SETTABLEKS                       R41 R40 K11 ["Localization"]
+      288 GETTABLEKS                       R41 R29 K68 ["Stylizer"]
+      290 SETTABLEKS                       R41 R40 K68 ["Stylizer"]
+      292 CALL                             R39 1 1
+      293 MOVE                             R40 R37
+      294 CALL                             R39 1 1
+      295 MOVE                             R37 R39
+      296 RETURN                           R37 1

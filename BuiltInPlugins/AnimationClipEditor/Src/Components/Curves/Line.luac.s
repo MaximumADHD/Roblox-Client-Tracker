@@ -8,74 +8,78 @@ PROTO_0:
        12 MOVE                             R4 R3
        13 MOVE                             R3 R2
        14 MOVE                             R2 R4
-       15 GETIMPORT                        R4 K6 [UDim2.fromOffset]
-       17 GETTABLEKS                       R7 R2 K3 ["X"]
-       19 GETTABLEKS                       R8 R3 K3 ["X"]
-       21 ADD                              R6 R7 R8
-       22 DIVK                             R5 R6 K7 [2]
-       23 GETTABLEKS                       R8 R2 K8 ["Y"]
-       25 GETTABLEKS                       R9 R3 K8 ["Y"]
-       27 ADD                              R7 R8 R9
-       28 DIVK                             R6 R7 K7 [2]
-       29 CALL                             R4 2 1
-       30 GETTABLEKS                       R9 R3 K3 ["X"]
-       32 GETTABLEKS                       R10 R2 K3 ["X"]
-       34 SUB                              R8 R9 R10
-       35 GETTABLEKS                       R10 R3 K3 ["X"]
-       37 GETTABLEKS                       R11 R2 K3 ["X"]
-       39 SUB                              R9 R10 R11
-       40 MUL                              R7 R8 R9
-       41 GETTABLEKS                       R10 R3 K8 ["Y"]
-       43 GETTABLEKS                       R11 R2 K8 ["Y"]
-       45 SUB                              R9 R10 R11
-       46 GETTABLEKS                       R11 R3 K8 ["Y"]
-       48 GETTABLEKS                       R12 R2 K8 ["Y"]
-       50 SUB                              R10 R11 R12
-       51 MUL                              R8 R9 R10
-       52 ADD                              R6 R7 R8
-       53 FASTCALL1                        MATH_SQRT R6 ; [+2]
-       54 GETIMPORT                        R5 K11 [math.sqrt]
-       56 CALL                             R5 1 1
-       57 GETIMPORT                        R6 K6 [UDim2.fromOffset]
-       59 ADDK                             R7 R5 K12 [1]
-       60 GETTABLEKS                       R9 R1 K13 ["Width"]
-       62 ORK                              R8 R9 K12 [1]
-       63 CALL                             R6 2 1
-       64 GETTABLEKS                       R9 R3 K8 ["Y"]
-       66 GETTABLEKS                       R10 R2 K8 ["Y"]
-       68 SUB                              R8 R9 R10
-       69 GETTABLEKS                       R10 R3 K3 ["X"]
-       71 GETTABLEKS                       R11 R2 K3 ["X"]
-       73 SUB                              R9 R10 R11
-       74 FASTCALL2                        MATH_ATAN2 R8 R9 ; [+3]
-       76 GETIMPORT                        R7 K15 [math.atan2]
-       78 CALL                             R7 2 1
-       79 GETUPVAL                         R8 0
-       80 GETTABLEKS                       R8 R8 K16 ["createElement"]
-       82 LOADK                            R9 K17 ["Frame"]
-       83 DUPTABLE                         R10 K28 [{["Position"], ["Size"], ["AnchorPoint"], ["BackgroundTransparency"], ["BackgroundColor3"], ["BorderSizePixel"] = 0, ["BorderColor3"], ["Rotation"], ["ZIndex"]}]
-       84 SETTABLEKS                       R4 R10 K18 ["Position"]
-       86 SETTABLEKS                       R6 R10 K19 ["Size"]
-       88 GETIMPORT                        R11 K31 [Vector2.new]
-       90 LOADK                            R12 K32 [0.5]
-       91 LOADK                            R13 K32 [0.5]
-       92 CALL                             R11 2 1
-       93 SETTABLEKS                       R11 R10 K20 ["AnchorPoint"]
-       95 GETTABLEKS                       R11 R1 K33 ["Transparency"]
-       97 SETTABLEKS                       R11 R10 K21 ["BackgroundTransparency"]
-       99 GETTABLEKS                       R11 R1 K34 ["Color"]
-      101 SETTABLEKS                       R11 R10 K22 ["BackgroundColor3"]
-      103 GETTABLEKS                       R11 R1 K34 ["Color"]
-      105 SETTABLEKS                       R11 R10 K25 ["BorderColor3"]
-      107 FASTCALL1                        MATH_DEG R7 ; [+3]
-      108 MOVE                             R12 R7
-      109 GETIMPORT                        R11 K36 [math.deg]
-      111 CALL                             R11 1 1
-      112 SETTABLEKS                       R11 R10 K26 ["Rotation"]
-      114 GETTABLEKS                       R11 R1 K27 ["ZIndex"]
-      116 SETTABLEKS                       R11 R10 K27 ["ZIndex"]
-      118 CALL                             R8 2 -1
-      119 RETURN                           R8 -1
+       15 GETIMPORT                        R4 K6 [UDim2.new]
+       17 LOADN                            R5 0
+       18 GETTABLEKS                       R8 R2 K3 ["X"]
+       20 GETTABLEKS                       R9 R3 K3 ["X"]
+       22 ADD                              R7 R8 R9
+       23 DIVK                             R6 R7 K7 [2]
+       24 LOADN                            R7 0
+       25 GETTABLEKS                       R10 R2 K8 ["Y"]
+       27 GETTABLEKS                       R11 R3 K8 ["Y"]
+       29 ADD                              R9 R10 R11
+       30 DIVK                             R8 R9 K7 [2]
+       31 CALL                             R4 4 1
+       32 GETTABLEKS                       R9 R3 K3 ["X"]
+       34 GETTABLEKS                       R10 R2 K3 ["X"]
+       36 SUB                              R8 R9 R10
+       37 GETTABLEKS                       R10 R3 K3 ["X"]
+       39 GETTABLEKS                       R11 R2 K3 ["X"]
+       41 SUB                              R9 R10 R11
+       42 MUL                              R7 R8 R9
+       43 GETTABLEKS                       R10 R3 K8 ["Y"]
+       45 GETTABLEKS                       R11 R2 K8 ["Y"]
+       47 SUB                              R9 R10 R11
+       48 GETTABLEKS                       R11 R3 K8 ["Y"]
+       50 GETTABLEKS                       R12 R2 K8 ["Y"]
+       52 SUB                              R10 R11 R12
+       53 MUL                              R8 R9 R10
+       54 ADD                              R6 R7 R8
+       55 FASTCALL1                        MATH_SQRT R6 ; [+2]
+       56 GETIMPORT                        R5 K11 [math.sqrt]
+       58 CALL                             R5 1 1
+       59 GETIMPORT                        R6 K6 [UDim2.new]
+       61 LOADN                            R7 0
+       62 ADDK                             R8 R5 K12 [1]
+       63 LOADN                            R9 0
+       64 GETTABLEKS                       R11 R1 K13 ["Width"]
+       66 ORK                              R10 R11 K12 [1]
+       67 CALL                             R6 4 1
+       68 GETTABLEKS                       R9 R3 K8 ["Y"]
+       70 GETTABLEKS                       R10 R2 K8 ["Y"]
+       72 SUB                              R8 R9 R10
+       73 GETTABLEKS                       R10 R3 K3 ["X"]
+       75 GETTABLEKS                       R11 R2 K3 ["X"]
+       77 SUB                              R9 R10 R11
+       78 FASTCALL2                        MATH_ATAN2 R8 R9 ; [+3]
+       80 GETIMPORT                        R7 K15 [math.atan2]
+       82 CALL                             R7 2 1
+       83 GETUPVAL                         R8 0
+       84 GETTABLEKS                       R8 R8 K16 ["createElement"]
+       86 LOADK                            R9 K17 ["Frame"]
+       87 DUPTABLE                         R10 K28 [{["Position"], ["Size"], ["AnchorPoint"], ["BackgroundTransparency"], ["BackgroundColor3"], ["BorderSizePixel"] = 0, ["BorderColor3"], ["Rotation"], ["ZIndex"]}]
+       88 SETTABLEKS                       R4 R10 K18 ["Position"]
+       90 SETTABLEKS                       R6 R10 K19 ["Size"]
+       92 GETIMPORT                        R11 K30 [Vector2.new]
+       94 LOADK                            R12 K31 [0.5]
+       95 LOADK                            R13 K31 [0.5]
+       96 CALL                             R11 2 1
+       97 SETTABLEKS                       R11 R10 K20 ["AnchorPoint"]
+       99 GETTABLEKS                       R11 R1 K32 ["Transparency"]
+      101 SETTABLEKS                       R11 R10 K21 ["BackgroundTransparency"]
+      103 GETTABLEKS                       R11 R1 K33 ["Color"]
+      105 SETTABLEKS                       R11 R10 K22 ["BackgroundColor3"]
+      107 GETTABLEKS                       R11 R1 K33 ["Color"]
+      109 SETTABLEKS                       R11 R10 K25 ["BorderColor3"]
+      111 FASTCALL1                        MATH_DEG R7 ; [+3]
+      112 MOVE                             R12 R7
+      113 GETIMPORT                        R11 K35 [math.deg]
+      115 CALL                             R11 1 1
+      116 SETTABLEKS                       R11 R10 K26 ["Rotation"]
+      118 GETTABLEKS                       R11 R1 K27 ["ZIndex"]
+      120 SETTABLEKS                       R11 R10 K27 ["ZIndex"]
+      122 CALL                             R8 2 -1
+      123 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

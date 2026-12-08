@@ -149,20 +149,22 @@ PROTO_6:
       152 CALL                             R16 2 1
       153 SETTABLEKS                       R16 R15 K34 ["UIPadding"]
       155 MOVE                             R16 R5
-      156 JUMPIFNOT                        R16 ; [+13]
+      156 JUMPIFNOT                        R16 ; [+15]
       157 GETUPVAL                         R16 0
       158 GETTABLEKS                       R16 R16 K15 ["createElement"]
       160 GETUPVAL                         R17 1
       161 DUPTABLE                         R18 K51 [{["Cursor"] = "PointingHand", ["Size"]}]
-      162 GETIMPORT                        R19 K54 [UDim2.fromScale]
+      162 GETIMPORT                        R19 K53 [UDim2.new]
       164 LOADN                            R20 1
-      165 LOADN                            R21 1
-      166 CALL                             R19 2 1
-      167 SETTABLEKS                       R19 R18 K5 ["Size"]
-      169 CALL                             R16 2 1
-      170 SETTABLEKS                       R16 R15 K35 ["HoverArea"]
-      172 CALL                             R12 3 -1
-      173 RETURN                           R12 -1
+      165 LOADN                            R21 0
+      166 LOADN                            R22 1
+      167 LOADN                            R23 0
+      168 CALL                             R19 4 1
+      169 SETTABLEKS                       R19 R18 K5 ["Size"]
+      171 CALL                             R16 2 1
+      172 SETTABLEKS                       R16 R15 K35 ["HoverArea"]
+      174 CALL                             R12 3 -1
+      175 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

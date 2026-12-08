@@ -259,202 +259,194 @@ PROTO_11:
       144 SETTABLEKS                       R20 R25 K19 ["showVerifyAge"]
       146 SETTABLEKS                       R22 R25 K20 ["showAgeRestricted"]
       148 SETTABLEKS                       R24 R25 K21 ["showPlaces"]
-      150 NEWCLOSURE                       R26 P5
-      151 CAPTURE                          VAL R0
-      152 CAPTURE                          UPVAL U21
-      153 CAPTURE                          VAL R6
-      154 CAPTURE                          UPVAL U8
-      155 CAPTURE                          VAL R7
-      156 GETUPVAL                         R27 22
-      157 CALL                             R27 0 1
-      158 NEWTABLE                         R28 0 2
-      160 GETUPVAL                         R29 7
-      161 GETTABLEKS                       R29 R29 K23 ["createElement"]
-      163 GETUPVAL                         R30 23
-      164 GETTABLEKS                       R30 R30 K24 ["Provider"]
-      166 DUPTABLE                         R31 K26 [{"value"}]
-      167 SETTABLEKS                       R25 R31 K25 ["value"]
-      169 CALL                             R29 2 1
-      170 GETUPVAL                         R30 7
-      171 GETTABLEKS                       R30 R30 K23 ["createElement"]
-      173 GETUPVAL                         R31 24
-      174 GETTABLEKS                       R31 R31 K24 ["Provider"]
-      176 DUPTABLE                         R32 K26 [{"value"}]
-      177 DUPTABLE                         R33 K29 [{"selectedCreator", "setSelectedCreator"}]
-      178 SETTABLEKS                       R10 R33 K27 ["selectedCreator"]
-      180 SETTABLEKS                       R12 R33 K28 ["setSelectedCreator"]
-      182 SETTABLEKS                       R33 R32 K25 ["value"]
-      184 CALL                             R30 2 -1
-      185 SETLIST                          R28 R29 -1 [1]
-      187 GETUPVAL                         R29 7
-      188 GETTABLEKS                       R29 R29 K23 ["createElement"]
-      190 GETUPVAL                         R30 25
-      191 DUPTABLE                         R31 K31 [{"providers"}]
-      192 SETTABLEKS                       R28 R31 K30 ["providers"]
-      194 DUPTABLE                         R32 K40 [{"Wrapper", "PlacesDialog", "TutorialPopup", "TrustedConnectionRequestSnackbar", "TrustedConnectionLinkCopiedSnackbar", "SaveAsCopySuccessSnackbar", "SaveAsCopyFailureSnackbar", "SaveAsCopyPartialFailureSnackbar"}]
-      195 GETUPVAL                         R33 7
-      196 GETTABLEKS                       R33 R33 K23 ["createElement"]
-      198 GETUPVAL                         R34 26
-      199 DUPTABLE                         R35 K44 [{["LayoutOrder"], ["tag"] = "row size-full bg-surface-0"}]
-      200 MOVE                             R36 R27
-      201 CALL                             R36 0 1
-      202 SETTABLEKS                       R36 R35 K41 ["LayoutOrder"]
-      204 DUPTABLE                         R36 K48 [{"Menu", "Separator", "Page"}]
-      205 GETUPVAL                         R37 7
-      206 GETTABLEKS                       R37 R37 K23 ["createElement"]
+      150 GETUPVAL                         R26 21
+      151 CALL                             R26 0 1
+      152 NEWTABLE                         R27 0 2
+      154 GETUPVAL                         R28 7
+      155 GETTABLEKS                       R28 R28 K23 ["createElement"]
+      157 GETUPVAL                         R29 22
+      158 GETTABLEKS                       R29 R29 K24 ["Provider"]
+      160 DUPTABLE                         R30 K26 [{"value"}]
+      161 SETTABLEKS                       R25 R30 K25 ["value"]
+      163 CALL                             R28 2 1
+      164 GETUPVAL                         R29 7
+      165 GETTABLEKS                       R29 R29 K23 ["createElement"]
+      167 GETUPVAL                         R30 23
+      168 GETTABLEKS                       R30 R30 K24 ["Provider"]
+      170 DUPTABLE                         R31 K26 [{"value"}]
+      171 DUPTABLE                         R32 K29 [{"selectedCreator", "setSelectedCreator"}]
+      172 SETTABLEKS                       R10 R32 K27 ["selectedCreator"]
+      174 SETTABLEKS                       R12 R32 K28 ["setSelectedCreator"]
+      176 SETTABLEKS                       R32 R31 K25 ["value"]
+      178 CALL                             R29 2 -1
+      179 SETLIST                          R27 R28 -1 [1]
+      181 GETUPVAL                         R28 7
+      182 GETTABLEKS                       R28 R28 K23 ["createElement"]
+      184 GETUPVAL                         R29 24
+      185 DUPTABLE                         R30 K31 [{"providers"}]
+      186 SETTABLEKS                       R27 R30 K30 ["providers"]
+      188 DUPTABLE                         R31 K40 [{"Wrapper", "PlacesDialog", "TutorialPopup", "TrustedConnectionRequestSnackbar", "TrustedConnectionLinkCopiedSnackbar", "SaveAsCopySuccessSnackbar", "SaveAsCopyFailureSnackbar", "SaveAsCopyPartialFailureSnackbar"}]
+      189 GETUPVAL                         R32 7
+      190 GETTABLEKS                       R32 R32 K23 ["createElement"]
+      192 GETUPVAL                         R33 25
+      193 DUPTABLE                         R34 K44 [{["LayoutOrder"], ["tag"] = "row size-full bg-surface-0"}]
+      194 MOVE                             R35 R26
+      195 CALL                             R35 0 1
+      196 SETTABLEKS                       R35 R34 K41 ["LayoutOrder"]
+      198 DUPTABLE                         R35 K48 [{"Menu", "Separator", "Page"}]
+      199 GETUPVAL                         R36 7
+      200 GETTABLEKS                       R36 R36 K23 ["createElement"]
+      202 GETUPVAL                         R37 26
+      203 DUPTABLE                         R38 K54 [{"LayoutOrder", "pages", "selectedPage", "onPageSwap", "isCollapsed", "toggleIsCollapsed"}]
+      204 MOVE                             R39 R26
+      205 CALL                             R39 0 1
+      206 SETTABLEKS                       R39 R38 K41 ["LayoutOrder"]
       208 GETUPVAL                         R39 27
-      209 JUMPIFNOT                        R39 ; [+2]
-      210 GETUPVAL                         R38 28
-      211 JUMP                             ; [+1]
-      212 GETUPVAL                         R38 29
-      213 DUPTABLE                         R39 K54 [{"LayoutOrder", "pages", "selectedPage", "onPageSwap", "isCollapsed", "toggleIsCollapsed"}]
-      214 MOVE                             R40 R27
-      215 CALL                             R40 0 1
-      216 SETTABLEKS                       R40 R39 K41 ["LayoutOrder"]
-      218 GETUPVAL                         R40 30
-      219 SETTABLEKS                       R40 R39 K49 ["pages"]
-      221 SETTABLEKS                       R6 R39 K50 ["selectedPage"]
-      223 SETTABLEKS                       R26 R39 K51 ["onPageSwap"]
-      225 SETTABLEKS                       R14 R39 K52 ["isCollapsed"]
-      227 SETTABLEKS                       R16 R39 K53 ["toggleIsCollapsed"]
-      229 CALL                             R37 2 1
-      230 SETTABLEKS                       R37 R36 K45 ["Menu"]
-      232 GETUPVAL                         R38 27
-      233 JUMPIFNOT                        R38 ; [+2]
-      234 LOADNIL                          R37
-      235 JUMP                             ; [+10]
-      236 GETUPVAL                         R37 7
-      237 GETTABLEKS                       R37 R37 K23 ["createElement"]
-      239 GETUPVAL                         R38 31
-      240 DUPTABLE                         R39 K57 [{["isVertical"] = True, ["LayoutOrder"]}]
-      241 MOVE                             R40 R27
-      242 CALL                             R40 0 1
-      243 SETTABLEKS                       R40 R39 K41 ["LayoutOrder"]
-      245 CALL                             R37 2 1
-      246 SETTABLEKS                       R37 R36 K46 ["Separator"]
-      248 GETUPVAL                         R37 7
-      249 GETTABLEKS                       R37 R37 K23 ["createElement"]
-      251 GETUPVAL                         R38 26
-      252 DUPTABLE                         R39 K59 [{["LayoutOrder"], ["tag"] = "align-x-center align-y-center fill size-full"}]
-      253 MOVE                             R40 R27
-      254 CALL                             R40 0 1
-      255 SETTABLEKS                       R40 R39 K41 ["LayoutOrder"]
-      257 GETUPVAL                         R40 7
-      258 GETTABLEKS                       R40 R40 K23 ["createElement"]
-      260 GETTABLEKS                       R41 R6 K60 ["PageComponent"]
-      262 DUPTABLE                         R42 K61 [{"onPageSwap"}]
-      263 NEWCLOSURE                       R43 P6
-      264 CAPTURE                          UPVAL U8
-      265 CAPTURE                          VAL R7
-      266 CAPTURE                          UPVAL U32
-      267 CAPTURE                          UPVAL U33
-      268 CAPTURE                          UPVAL U12
-      269 SETTABLEKS                       R43 R42 K51 ["onPageSwap"]
-      271 CALL                             R40 2 -1
-      272 CALL                             R37 -1 1
-      273 SETTABLEKS                       R37 R36 K47 ["Page"]
-      275 CALL                             R33 3 1
-      276 SETTABLEKS                       R33 R32 K32 ["Wrapper"]
-      278 GETUPVAL                         R34 20
-      279 JUMPIFNOT                        R34 ; [+15]
-      280 JUMPIFEQKNIL                     R23 ; [+14]
-      282 GETUPVAL                         R33 7
-      283 GETTABLEKS                       R33 R33 K23 ["createElement"]
-      285 GETUPVAL                         R34 34
-      286 DUPTABLE                         R35 K64 [{"cell", "onClose"}]
-      287 SETTABLEKS                       R23 R35 K62 ["cell"]
-      289 NEWCLOSURE                       R36 P7
-      290 CAPTURE                          REF R24
-      291 SETTABLEKS                       R36 R35 K63 ["onClose"]
-      293 CALL                             R33 2 1
-      294 JUMP                             ; [+1]
-      295 LOADNIL                          R33
-      296 SETTABLEKS                       R33 R32 K33 ["PlacesDialog"]
-      298 JUMPIFNOT                        R4 ; [+24]
-      299 GETUPVAL                         R34 35
-      300 NAMECALL                         R34 R34 K65 ["getDaysSinceFirstUserLogin"]
-      302 CALL                             R34 1 1
-      303 LOADN                            R35 1
-      304 JUMPIFNOTLE                      R34 R35 ; [+18]
-      306 GETUPVAL                         R34 35
-      307 NAMECALL                         R34 R34 K66 ["isTutorialPopupClosed"]
-      309 CALL                             R34 1 1
-      310 JUMPIF                           R34 ; [+12]
-      311 GETUPVAL                         R33 7
-      312 GETTABLEKS                       R33 R33 K23 ["createElement"]
-      314 GETUPVAL                         R34 36
-      315 DUPTABLE                         R35 K67 [{"onClose"}]
-      316 NEWCLOSURE                       R36 P8
-      317 CAPTURE                          VAL R5
-      318 CAPTURE                          UPVAL U35
-      319 SETTABLEKS                       R36 R35 K63 ["onClose"]
-      321 CALL                             R33 2 1
-      322 JUMP                             ; [+1]
-      323 LOADNIL                          R33
-      324 SETTABLEKS                       R33 R32 K34 ["TutorialPopup"]
-      326 LOADK                            R36 K35 ["TrustedConnectionRequestSnackbar"]
-      327 LOADK                            R37 K68 ["Message"]
-      328 NAMECALL                         R34 R1 K69 ["getText"]
-      330 CALL                             R34 3 1
-      331 GETUPVAL                         R35 7
-      332 GETTABLEKS                       R35 R35 K23 ["createElement"]
-      334 GETUPVAL                         R36 37
-      335 DUPTABLE                         R37 K77 [{["cpcChannel"] = "StartPageTeamCreateCollaborators", ["cpcEvent"] = "TrustedConnectionRequestSent", ["message"], ["dismissAfterSeconds"] = 1}]
-      336 SETTABLEKS                       R34 R37 K74 ["message"]
-      338 CALL                             R35 2 1
-      339 MOVE                             R33 R35
-      340 SETTABLEKS                       R33 R32 K35 ["TrustedConnectionRequestSnackbar"]
-      342 LOADK                            R36 K36 ["TrustedConnectionLinkCopiedSnackbar"]
-      343 LOADK                            R37 K68 ["Message"]
-      344 NAMECALL                         R34 R1 K69 ["getText"]
-      346 CALL                             R34 3 1
-      347 GETUPVAL                         R35 7
-      348 GETTABLEKS                       R35 R35 K23 ["createElement"]
-      350 GETUPVAL                         R36 37
-      351 DUPTABLE                         R37 K79 [{["cpcChannel"] = "StartPageTeamCreateCollaborators", ["cpcEvent"] = "TrustedConnectionLinkCopied", ["message"], ["dismissAfterSeconds"] = 1}]
-      352 SETTABLEKS                       R34 R37 K74 ["message"]
-      354 CALL                             R35 2 1
-      355 MOVE                             R33 R35
-      356 SETTABLEKS                       R33 R32 K36 ["TrustedConnectionLinkCopiedSnackbar"]
-      358 LOADK                            R36 K37 ["SaveAsCopySuccessSnackbar"]
-      359 LOADK                            R37 K68 ["Message"]
-      360 NAMECALL                         R34 R1 K69 ["getText"]
-      362 CALL                             R34 3 1
-      363 GETUPVAL                         R35 7
-      364 GETTABLEKS                       R35 R35 K23 ["createElement"]
-      366 GETUPVAL                         R36 37
-      367 DUPTABLE                         R37 K83 [{["cpcChannel"] = "StartPageSaveAsCopy", ["cpcEvent"] = "SaveAsCopySuccess", ["message"], ["dismissAfterSeconds"] = 3}]
-      368 SETTABLEKS                       R34 R37 K74 ["message"]
-      370 CALL                             R35 2 1
-      371 MOVE                             R33 R35
-      372 SETTABLEKS                       R33 R32 K37 ["SaveAsCopySuccessSnackbar"]
-      374 LOADK                            R36 K38 ["SaveAsCopyFailureSnackbar"]
-      375 LOADK                            R37 K68 ["Message"]
-      376 NAMECALL                         R34 R1 K69 ["getText"]
-      378 CALL                             R34 3 1
-      379 GETUPVAL                         R35 7
-      380 GETTABLEKS                       R35 R35 K23 ["createElement"]
-      382 GETUPVAL                         R36 37
-      383 DUPTABLE                         R37 K85 [{["cpcChannel"] = "StartPageSaveAsCopy", ["cpcEvent"] = "SaveAsCopyFailure", ["message"], ["dismissAfterSeconds"] = 3}]
-      384 SETTABLEKS                       R34 R37 K74 ["message"]
-      386 CALL                             R35 2 1
-      387 MOVE                             R33 R35
-      388 SETTABLEKS                       R33 R32 K38 ["SaveAsCopyFailureSnackbar"]
-      390 LOADK                            R36 K39 ["SaveAsCopyPartialFailureSnackbar"]
-      391 LOADK                            R37 K68 ["Message"]
-      392 NAMECALL                         R34 R1 K69 ["getText"]
-      394 CALL                             R34 3 1
-      395 GETUPVAL                         R35 7
-      396 GETTABLEKS                       R35 R35 K23 ["createElement"]
-      398 GETUPVAL                         R36 37
-      399 DUPTABLE                         R37 K87 [{["cpcChannel"] = "StartPageSaveAsCopy", ["cpcEvent"] = "SaveAsCopyPartialFailure", ["message"], ["dismissAfterSeconds"] = 3}]
-      400 SETTABLEKS                       R34 R37 K74 ["message"]
-      402 CALL                             R35 2 1
-      403 MOVE                             R33 R35
-      404 SETTABLEKS                       R33 R32 K39 ["SaveAsCopyPartialFailureSnackbar"]
-      406 CALL                             R29 3 -1
-      407 CLOSEUPVALS                      R24
-      408 RETURN                           R29 -1
+      209 SETTABLEKS                       R39 R38 K49 ["pages"]
+      211 SETTABLEKS                       R6 R38 K50 ["selectedPage"]
+      213 NEWCLOSURE                       R39 P5
+      214 CAPTURE                          VAL R0
+      215 CAPTURE                          UPVAL U28
+      216 CAPTURE                          VAL R6
+      217 CAPTURE                          UPVAL U8
+      218 CAPTURE                          VAL R7
+      219 SETTABLEKS                       R39 R38 K51 ["onPageSwap"]
+      221 SETTABLEKS                       R14 R38 K52 ["isCollapsed"]
+      223 SETTABLEKS                       R16 R38 K53 ["toggleIsCollapsed"]
+      225 CALL                             R36 2 1
+      226 SETTABLEKS                       R36 R35 K45 ["Menu"]
+      228 GETUPVAL                         R36 7
+      229 GETTABLEKS                       R36 R36 K23 ["createElement"]
+      231 GETUPVAL                         R37 29
+      232 DUPTABLE                         R38 K57 [{["isVertical"] = True, ["LayoutOrder"]}]
+      233 MOVE                             R39 R26
+      234 CALL                             R39 0 1
+      235 SETTABLEKS                       R39 R38 K41 ["LayoutOrder"]
+      237 CALL                             R36 2 1
+      238 SETTABLEKS                       R36 R35 K46 ["Separator"]
+      240 GETUPVAL                         R36 7
+      241 GETTABLEKS                       R36 R36 K23 ["createElement"]
+      243 GETUPVAL                         R37 25
+      244 DUPTABLE                         R38 K59 [{["LayoutOrder"], ["tag"] = "align-x-center align-y-center fill size-full"}]
+      245 MOVE                             R39 R26
+      246 CALL                             R39 0 1
+      247 SETTABLEKS                       R39 R38 K41 ["LayoutOrder"]
+      249 GETUPVAL                         R39 7
+      250 GETTABLEKS                       R39 R39 K23 ["createElement"]
+      252 GETTABLEKS                       R40 R6 K60 ["PageComponent"]
+      254 DUPTABLE                         R41 K61 [{"onPageSwap"}]
+      255 NEWCLOSURE                       R42 P6
+      256 CAPTURE                          UPVAL U8
+      257 CAPTURE                          VAL R7
+      258 CAPTURE                          UPVAL U30
+      259 CAPTURE                          UPVAL U31
+      260 CAPTURE                          UPVAL U12
+      261 SETTABLEKS                       R42 R41 K51 ["onPageSwap"]
+      263 CALL                             R39 2 -1
+      264 CALL                             R36 -1 1
+      265 SETTABLEKS                       R36 R35 K47 ["Page"]
+      267 CALL                             R32 3 1
+      268 SETTABLEKS                       R32 R31 K32 ["Wrapper"]
+      270 GETUPVAL                         R33 20
+      271 JUMPIFNOT                        R33 ; [+15]
+      272 JUMPIFEQKNIL                     R23 ; [+14]
+      274 GETUPVAL                         R32 7
+      275 GETTABLEKS                       R32 R32 K23 ["createElement"]
+      277 GETUPVAL                         R33 32
+      278 DUPTABLE                         R34 K64 [{"cell", "onClose"}]
+      279 SETTABLEKS                       R23 R34 K62 ["cell"]
+      281 NEWCLOSURE                       R35 P7
+      282 CAPTURE                          REF R24
+      283 SETTABLEKS                       R35 R34 K63 ["onClose"]
+      285 CALL                             R32 2 1
+      286 JUMP                             ; [+1]
+      287 LOADNIL                          R32
+      288 SETTABLEKS                       R32 R31 K33 ["PlacesDialog"]
+      290 JUMPIFNOT                        R4 ; [+24]
+      291 GETUPVAL                         R33 33
+      292 NAMECALL                         R33 R33 K65 ["getDaysSinceFirstUserLogin"]
+      294 CALL                             R33 1 1
+      295 LOADN                            R34 1
+      296 JUMPIFNOTLE                      R33 R34 ; [+18]
+      298 GETUPVAL                         R33 33
+      299 NAMECALL                         R33 R33 K66 ["isTutorialPopupClosed"]
+      301 CALL                             R33 1 1
+      302 JUMPIF                           R33 ; [+12]
+      303 GETUPVAL                         R32 7
+      304 GETTABLEKS                       R32 R32 K23 ["createElement"]
+      306 GETUPVAL                         R33 34
+      307 DUPTABLE                         R34 K67 [{"onClose"}]
+      308 NEWCLOSURE                       R35 P8
+      309 CAPTURE                          VAL R5
+      310 CAPTURE                          UPVAL U33
+      311 SETTABLEKS                       R35 R34 K63 ["onClose"]
+      313 CALL                             R32 2 1
+      314 JUMP                             ; [+1]
+      315 LOADNIL                          R32
+      316 SETTABLEKS                       R32 R31 K34 ["TutorialPopup"]
+      318 LOADK                            R35 K35 ["TrustedConnectionRequestSnackbar"]
+      319 LOADK                            R36 K68 ["Message"]
+      320 NAMECALL                         R33 R1 K69 ["getText"]
+      322 CALL                             R33 3 1
+      323 GETUPVAL                         R34 7
+      324 GETTABLEKS                       R34 R34 K23 ["createElement"]
+      326 GETUPVAL                         R35 35
+      327 DUPTABLE                         R36 K77 [{["cpcChannel"] = "StartPageTeamCreateCollaborators", ["cpcEvent"] = "TrustedConnectionRequestSent", ["message"], ["dismissAfterSeconds"] = 1}]
+      328 SETTABLEKS                       R33 R36 K74 ["message"]
+      330 CALL                             R34 2 1
+      331 MOVE                             R32 R34
+      332 SETTABLEKS                       R32 R31 K35 ["TrustedConnectionRequestSnackbar"]
+      334 LOADK                            R35 K36 ["TrustedConnectionLinkCopiedSnackbar"]
+      335 LOADK                            R36 K68 ["Message"]
+      336 NAMECALL                         R33 R1 K69 ["getText"]
+      338 CALL                             R33 3 1
+      339 GETUPVAL                         R34 7
+      340 GETTABLEKS                       R34 R34 K23 ["createElement"]
+      342 GETUPVAL                         R35 35
+      343 DUPTABLE                         R36 K79 [{["cpcChannel"] = "StartPageTeamCreateCollaborators", ["cpcEvent"] = "TrustedConnectionLinkCopied", ["message"], ["dismissAfterSeconds"] = 1}]
+      344 SETTABLEKS                       R33 R36 K74 ["message"]
+      346 CALL                             R34 2 1
+      347 MOVE                             R32 R34
+      348 SETTABLEKS                       R32 R31 K36 ["TrustedConnectionLinkCopiedSnackbar"]
+      350 LOADK                            R35 K37 ["SaveAsCopySuccessSnackbar"]
+      351 LOADK                            R36 K68 ["Message"]
+      352 NAMECALL                         R33 R1 K69 ["getText"]
+      354 CALL                             R33 3 1
+      355 GETUPVAL                         R34 7
+      356 GETTABLEKS                       R34 R34 K23 ["createElement"]
+      358 GETUPVAL                         R35 35
+      359 DUPTABLE                         R36 K83 [{["cpcChannel"] = "StartPageSaveAsCopy", ["cpcEvent"] = "SaveAsCopySuccess", ["message"], ["dismissAfterSeconds"] = 3}]
+      360 SETTABLEKS                       R33 R36 K74 ["message"]
+      362 CALL                             R34 2 1
+      363 MOVE                             R32 R34
+      364 SETTABLEKS                       R32 R31 K37 ["SaveAsCopySuccessSnackbar"]
+      366 LOADK                            R35 K38 ["SaveAsCopyFailureSnackbar"]
+      367 LOADK                            R36 K68 ["Message"]
+      368 NAMECALL                         R33 R1 K69 ["getText"]
+      370 CALL                             R33 3 1
+      371 GETUPVAL                         R34 7
+      372 GETTABLEKS                       R34 R34 K23 ["createElement"]
+      374 GETUPVAL                         R35 35
+      375 DUPTABLE                         R36 K85 [{["cpcChannel"] = "StartPageSaveAsCopy", ["cpcEvent"] = "SaveAsCopyFailure", ["message"], ["dismissAfterSeconds"] = 3}]
+      376 SETTABLEKS                       R33 R36 K74 ["message"]
+      378 CALL                             R34 2 1
+      379 MOVE                             R32 R34
+      380 SETTABLEKS                       R32 R31 K38 ["SaveAsCopyFailureSnackbar"]
+      382 LOADK                            R35 K39 ["SaveAsCopyPartialFailureSnackbar"]
+      383 LOADK                            R36 K68 ["Message"]
+      384 NAMECALL                         R33 R1 K69 ["getText"]
+      386 CALL                             R33 3 1
+      387 GETUPVAL                         R34 7
+      388 GETTABLEKS                       R34 R34 K23 ["createElement"]
+      390 GETUPVAL                         R35 35
+      391 DUPTABLE                         R36 K87 [{["cpcChannel"] = "StartPageSaveAsCopy", ["cpcEvent"] = "SaveAsCopyPartialFailure", ["message"], ["dismissAfterSeconds"] = 3}]
+      392 SETTABLEKS                       R33 R36 K74 ["message"]
+      394 CALL                             R34 2 1
+      395 MOVE                             R32 R34
+      396 SETTABLEKS                       R32 R31 K39 ["SaveAsCopyPartialFailureSnackbar"]
+      398 CALL                             R28 3 -1
+      399 CLOSEUPVALS                      R24
+      400 RETURN                           R28 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -535,136 +527,121 @@ MAIN:
       137 GETTABLEKS                       R25 R0 K22 ["Src"]
       139 GETTABLEKS                       R25 R25 K23 ["Foundation"]
       141 GETTABLEKS                       R25 R25 K30 ["Components"]
-      143 GETTABLEKS                       R25 R25 K35 ["PageMenu"]
-      145 GETTABLEKS                       R25 R25 K36 ["PageNavigationRail"]
-      147 CALL                             R24 1 1
-      148 GETIMPORT                        R25 K5 [require]
-      150 GETTABLEKS                       R26 R0 K22 ["Src"]
-      152 GETTABLEKS                       R26 R26 K23 ["Foundation"]
-      154 GETTABLEKS                       R26 R26 K30 ["Components"]
-      156 GETTABLEKS                       R26 R26 K37 ["Pages"]
-      158 CALL                             R25 1 1
-      159 GETIMPORT                        R26 K5 [require]
-      161 GETTABLEKS                       R27 R0 K22 ["Src"]
-      163 GETTABLEKS                       R27 R27 K23 ["Foundation"]
-      165 GETTABLEKS                       R27 R27 K30 ["Components"]
-      167 GETTABLEKS                       R27 R27 K38 ["Separator"]
-      169 CALL                             R26 1 1
-      170 GETIMPORT                        R27 K5 [require]
-      172 GETTABLEKS                       R28 R0 K22 ["Src"]
-      174 GETTABLEKS                       R28 R28 K23 ["Foundation"]
-      176 GETTABLEKS                       R28 R28 K30 ["Components"]
-      178 GETTABLEKS                       R28 R28 K39 ["TutorialPopup"]
-      180 CALL                             R27 1 1
-      181 GETIMPORT                        R28 K5 [require]
-      183 GETTABLEKS                       R29 R0 K22 ["Src"]
-      185 GETTABLEKS                       R29 R29 K23 ["Foundation"]
-      187 GETTABLEKS                       R29 R29 K30 ["Components"]
-      189 GETTABLEKS                       R29 R29 K40 ["PlacesDialog"]
-      191 CALL                             R28 1 1
-      192 GETIMPORT                        R29 K5 [require]
-      194 GETTABLEKS                       R30 R0 K22 ["Src"]
-      196 GETTABLEKS                       R30 R30 K30 ["Components"]
-      198 GETTABLEKS                       R30 R30 K41 ["Shimmer"]
-      200 CALL                             R29 1 1
-      201 GETIMPORT                        R30 K5 [require]
-      203 GETTABLEKS                       R31 R0 K22 ["Src"]
-      205 GETTABLEKS                       R31 R31 K30 ["Components"]
-      207 GETTABLEKS                       R31 R31 K42 ["EphemeralSnackbar"]
-      209 CALL                             R30 1 1
-      210 GETIMPORT                        R31 K5 [require]
-      212 GETTABLEKS                       R32 R0 K22 ["Src"]
-      214 GETTABLEKS                       R32 R32 K43 ["Types"]
-      216 CALL                             R31 1 1
-      217 GETIMPORT                        R32 K5 [require]
-      219 GETTABLEKS                       R33 R0 K22 ["Src"]
-      221 GETTABLEKS                       R33 R33 K44 ["Contexts"]
-      223 GETTABLEKS                       R33 R33 K45 ["SelectedCreator"]
-      225 CALL                             R32 1 1
-      226 GETIMPORT                        R33 K5 [require]
-      228 GETTABLEKS                       R34 R0 K22 ["Src"]
-      230 GETTABLEKS                       R34 R34 K17 ["Hooks"]
-      232 GETTABLEKS                       R34 R34 K46 ["useUsername"]
-      234 CALL                             R33 1 1
-      235 GETIMPORT                        R34 K5 [require]
-      237 GETTABLEKS                       R35 R0 K22 ["Src"]
-      239 GETTABLEKS                       R35 R35 K47 ["SharedFlags"]
-      241 GETTABLEKS                       R35 R35 K48 ["getFFlagLuaStartPageViewPlacesDialog"]
-      243 CALL                             R34 1 1
-      244 CALL                             R34 0 1
-      245 GETIMPORT                        R35 K5 [require]
-      247 GETTABLEKS                       R36 R0 K22 ["Src"]
-      249 GETTABLEKS                       R36 R36 K47 ["SharedFlags"]
-      251 GETTABLEKS                       R36 R36 K49 ["getFFlagLuaStartPageRefreshRecentsOnRegistryUpdate"]
-      253 CALL                             R35 1 1
-      254 CALL                             R35 0 1
-      255 GETIMPORT                        R36 K5 [require]
-      257 GETTABLEKS                       R37 R0 K22 ["Src"]
-      259 GETTABLEKS                       R37 R37 K47 ["SharedFlags"]
-      261 GETTABLEKS                       R37 R37 K50 ["getFFlagLuaStartPageNavigationRail"]
-      263 CALL                             R36 1 1
-      264 CALL                             R36 0 1
-      265 GETTABLEN                        R37 R25 1
-      266 GETTABLEN                        R38 R25 2
-      267 GETTABLEN                        R39 R25 3
-      268 GETTABLEN                        R40 R25 4
-      269 GETIMPORT                        R41 K5 [require]
-      271 GETTABLEKS                       R42 R0 K22 ["Src"]
-      273 GETTABLEKS                       R42 R42 K51 ["Network"]
-      275 GETTABLEKS                       R42 R42 K52 ["GameCache"]
-      277 CALL                             R41 1 1
-      278 GETIMPORT                        R42 K5 [require]
-      280 GETTABLEKS                       R43 R0 K22 ["Src"]
-      282 GETTABLEKS                       R43 R43 K14 ["Util"]
-      284 GETTABLEKS                       R43 R43 K53 ["Dialogs"]
-      286 CALL                             R42 1 1
-      287 GETIMPORT                        R43 K5 [require]
-      289 GETTABLEKS                       R44 R0 K22 ["Src"]
-      291 GETTABLEKS                       R44 R44 K14 ["Util"]
-      293 GETTABLEKS                       R44 R44 K54 ["Services"]
-      295 CALL                             R43 1 1
-      296 GETTABLEKS                       R44 R43 K55 ["StartPageManager"]
-      298 GETTABLEKS                       R45 R43 K56 ["StudioService"]
-      300 DUPCLOSURE                       R46 K57 [PROTO_0]
-      301 CAPTURE                          VAL R1
-      302 CAPTURE                          VAL R30
-      303 DUPCLOSURE                       R47 K58 [PROTO_11]
-      304 CAPTURE                          VAL R15
-      305 CAPTURE                          VAL R11
-      306 CAPTURE                          VAL R12
-      307 CAPTURE                          VAL R33
-      308 CAPTURE                          VAL R2
-      309 CAPTURE                          VAL R38
-      310 CAPTURE                          VAL R45
-      311 CAPTURE                          VAL R1
-      312 CAPTURE                          VAL R29
-      313 CAPTURE                          VAL R4
-      314 CAPTURE                          VAL R3
-      315 CAPTURE                          VAL R35
-      316 CAPTURE                          VAL R37
-      317 CAPTURE                          VAL R41
-      318 CAPTURE                          VAL R18
-      319 CAPTURE                          VAL R19
-      320 CAPTURE                          VAL R20
-      321 CAPTURE                          VAL R22
-      322 CAPTURE                          VAL R10
-      323 CAPTURE                          VAL R21
-      324 CAPTURE                          VAL R34
-      325 CAPTURE                          VAL R16
-      326 CAPTURE                          VAL R8
-      327 CAPTURE                          VAL R42
-      328 CAPTURE                          VAL R32
-      329 CAPTURE                          VAL R6
-      330 CAPTURE                          VAL R14
-      331 CAPTURE                          VAL R36
-      332 CAPTURE                          VAL R24
-      333 CAPTURE                          VAL R23
-      334 CAPTURE                          VAL R25
-      335 CAPTURE                          VAL R26
-      336 CAPTURE                          VAL R39
-      337 CAPTURE                          VAL R40
-      338 CAPTURE                          VAL R28
-      339 CAPTURE                          VAL R44
-      340 CAPTURE                          VAL R27
-      341 CAPTURE                          VAL R30
-      342 RETURN                           R47 1
+      143 GETTABLEKS                       R25 R25 K36 ["Pages"]
+      145 CALL                             R24 1 1
+      146 GETIMPORT                        R25 K5 [require]
+      148 GETTABLEKS                       R26 R0 K22 ["Src"]
+      150 GETTABLEKS                       R26 R26 K23 ["Foundation"]
+      152 GETTABLEKS                       R26 R26 K30 ["Components"]
+      154 GETTABLEKS                       R26 R26 K37 ["Separator"]
+      156 CALL                             R25 1 1
+      157 GETIMPORT                        R26 K5 [require]
+      159 GETTABLEKS                       R27 R0 K22 ["Src"]
+      161 GETTABLEKS                       R27 R27 K23 ["Foundation"]
+      163 GETTABLEKS                       R27 R27 K30 ["Components"]
+      165 GETTABLEKS                       R27 R27 K38 ["TutorialPopup"]
+      167 CALL                             R26 1 1
+      168 GETIMPORT                        R27 K5 [require]
+      170 GETTABLEKS                       R28 R0 K22 ["Src"]
+      172 GETTABLEKS                       R28 R28 K23 ["Foundation"]
+      174 GETTABLEKS                       R28 R28 K30 ["Components"]
+      176 GETTABLEKS                       R28 R28 K39 ["PlacesDialog"]
+      178 CALL                             R27 1 1
+      179 GETIMPORT                        R28 K5 [require]
+      181 GETTABLEKS                       R29 R0 K22 ["Src"]
+      183 GETTABLEKS                       R29 R29 K30 ["Components"]
+      185 GETTABLEKS                       R29 R29 K40 ["Shimmer"]
+      187 CALL                             R28 1 1
+      188 GETIMPORT                        R29 K5 [require]
+      190 GETTABLEKS                       R30 R0 K22 ["Src"]
+      192 GETTABLEKS                       R30 R30 K30 ["Components"]
+      194 GETTABLEKS                       R30 R30 K41 ["EphemeralSnackbar"]
+      196 CALL                             R29 1 1
+      197 GETIMPORT                        R30 K5 [require]
+      199 GETTABLEKS                       R31 R0 K22 ["Src"]
+      201 GETTABLEKS                       R31 R31 K42 ["Types"]
+      203 CALL                             R30 1 1
+      204 GETIMPORT                        R31 K5 [require]
+      206 GETTABLEKS                       R32 R0 K22 ["Src"]
+      208 GETTABLEKS                       R32 R32 K43 ["Contexts"]
+      210 GETTABLEKS                       R32 R32 K44 ["SelectedCreator"]
+      212 CALL                             R31 1 1
+      213 GETIMPORT                        R32 K5 [require]
+      215 GETTABLEKS                       R33 R0 K22 ["Src"]
+      217 GETTABLEKS                       R33 R33 K17 ["Hooks"]
+      219 GETTABLEKS                       R33 R33 K45 ["useUsername"]
+      221 CALL                             R32 1 1
+      222 GETIMPORT                        R33 K5 [require]
+      224 GETTABLEKS                       R34 R0 K22 ["Src"]
+      226 GETTABLEKS                       R34 R34 K46 ["SharedFlags"]
+      228 GETTABLEKS                       R34 R34 K47 ["getFFlagLuaStartPageViewPlacesDialog"]
+      230 CALL                             R33 1 1
+      231 CALL                             R33 0 1
+      232 GETIMPORT                        R34 K5 [require]
+      234 GETTABLEKS                       R35 R0 K22 ["Src"]
+      236 GETTABLEKS                       R35 R35 K46 ["SharedFlags"]
+      238 GETTABLEKS                       R35 R35 K48 ["getFFlagLuaStartPageRefreshRecentsOnRegistryUpdate"]
+      240 CALL                             R34 1 1
+      241 CALL                             R34 0 1
+      242 GETTABLEN                        R35 R24 1
+      243 GETTABLEN                        R36 R24 2
+      244 GETTABLEN                        R37 R24 3
+      245 GETTABLEN                        R38 R24 4
+      246 GETIMPORT                        R39 K5 [require]
+      248 GETTABLEKS                       R40 R0 K22 ["Src"]
+      250 GETTABLEKS                       R40 R40 K49 ["Network"]
+      252 GETTABLEKS                       R40 R40 K50 ["GameCache"]
+      254 CALL                             R39 1 1
+      255 GETIMPORT                        R40 K5 [require]
+      257 GETTABLEKS                       R41 R0 K22 ["Src"]
+      259 GETTABLEKS                       R41 R41 K14 ["Util"]
+      261 GETTABLEKS                       R41 R41 K51 ["Dialogs"]
+      263 CALL                             R40 1 1
+      264 GETIMPORT                        R41 K5 [require]
+      266 GETTABLEKS                       R42 R0 K22 ["Src"]
+      268 GETTABLEKS                       R42 R42 K14 ["Util"]
+      270 GETTABLEKS                       R42 R42 K52 ["Services"]
+      272 CALL                             R41 1 1
+      273 GETTABLEKS                       R42 R41 K53 ["StartPageManager"]
+      275 GETTABLEKS                       R43 R41 K54 ["StudioService"]
+      277 DUPCLOSURE                       R44 K55 [PROTO_0]
+      278 CAPTURE                          VAL R1
+      279 CAPTURE                          VAL R29
+      280 DUPCLOSURE                       R45 K56 [PROTO_11]
+      281 CAPTURE                          VAL R15
+      282 CAPTURE                          VAL R11
+      283 CAPTURE                          VAL R12
+      284 CAPTURE                          VAL R32
+      285 CAPTURE                          VAL R2
+      286 CAPTURE                          VAL R36
+      287 CAPTURE                          VAL R43
+      288 CAPTURE                          VAL R1
+      289 CAPTURE                          VAL R28
+      290 CAPTURE                          VAL R4
+      291 CAPTURE                          VAL R3
+      292 CAPTURE                          VAL R34
+      293 CAPTURE                          VAL R35
+      294 CAPTURE                          VAL R39
+      295 CAPTURE                          VAL R18
+      296 CAPTURE                          VAL R19
+      297 CAPTURE                          VAL R20
+      298 CAPTURE                          VAL R22
+      299 CAPTURE                          VAL R10
+      300 CAPTURE                          VAL R21
+      301 CAPTURE                          VAL R33
+      302 CAPTURE                          VAL R8
+      303 CAPTURE                          VAL R40
+      304 CAPTURE                          VAL R31
+      305 CAPTURE                          VAL R6
+      306 CAPTURE                          VAL R14
+      307 CAPTURE                          VAL R23
+      308 CAPTURE                          VAL R24
+      309 CAPTURE                          VAL R16
+      310 CAPTURE                          VAL R25
+      311 CAPTURE                          VAL R37
+      312 CAPTURE                          VAL R38
+      313 CAPTURE                          VAL R27
+      314 CAPTURE                          VAL R42
+      315 CAPTURE                          VAL R26
+      316 CAPTURE                          VAL R29
+      317 RETURN                           R45 1

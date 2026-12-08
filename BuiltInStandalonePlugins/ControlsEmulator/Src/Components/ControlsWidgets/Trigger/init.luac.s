@@ -175,7 +175,7 @@ PROTO_6:
        26 MOVE                             R13 R1
        27 CALL                             R10 3 1
        28 SETTABLE                         R10 R8 R9
-       29 GETIMPORT                        R9 K9 [UDim2.fromScale]
+       29 GETIMPORT                        R9 K9 [UDim2.new]
        31 GETUPVAL                         R11 1
        32 DIVK                             R13 R11 K11 [2]
        33 DIVRK                            R12 K10 [0.8472978603872034] R13
@@ -194,18 +194,20 @@ PROTO_6:
        48 SUBK                             R15 R16 K14 [1]
        49 DIV                              R13 R14 R15
        50 ADDK                             R10 R13 K12 [0.37]
-       51 GETUPVAL                         R11 4
-       52 CALL                             R9 2 1
-       53 SETTABLEKS                       R9 R8 K18 ["Size"]
-       55 NEWCLOSURE                       R9 P0
-       56 CAPTURE                          UPVAL U5
-       57 CAPTURE                          VAL R4
-       58 SETTABLEKS                       R9 R8 K19 ["ref"]
-       60 SETTABLEKS                       R4 R8 K20 ["LayoutOrder"]
-       62 CALL                             R6 2 1
-       63 SETTABLE                         R6 R0 R5
-       64 FORNLOOP                         R2
-       65 RETURN                           R0 1
+       51 LOADN                            R11 0
+       52 GETUPVAL                         R12 4
+       53 LOADN                            R13 0
+       54 CALL                             R9 4 1
+       55 SETTABLEKS                       R9 R8 K18 ["Size"]
+       57 NEWCLOSURE                       R9 P0
+       58 CAPTURE                          UPVAL U5
+       59 CAPTURE                          VAL R4
+       60 SETTABLEKS                       R9 R8 K19 ["ref"]
+       62 SETTABLEKS                       R4 R8 K20 ["LayoutOrder"]
+       64 CALL                             R6 2 1
+       65 SETTABLE                         R6 R0 R5
+       66 FORNLOOP                         R2
+       67 RETURN                           R0 1
 
 PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["UserInputType"]

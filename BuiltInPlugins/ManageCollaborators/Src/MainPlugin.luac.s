@@ -314,171 +314,177 @@ PROTO_15:
        36 GETTABLEKS                       R3 R3 K0 ["new"]
        38 CALL                             R3 0 1
        39 GETUPVAL                         R4 4
-       40 GETTABLEKS                       R4 R4 K0 ["new"]
-       42 NAMECALL                         R5 R3 K13 ["get"]
-       44 CALL                             R5 1 -1
-       45 CALL                             R4 -1 1
-       46 LOADNIL                          R5
-       47 SETTABLEKS                       R5 R0 K14 ["gameLink"]
-       49 LOADNIL                          R5
-       50 SETTABLEKS                       R5 R0 K15 ["pendingGameLinkFetch"]
-       52 LOADB                            R5 0
-       53 SETTABLEKS                       R5 R0 K16 ["hasPrefetchedGameLink"]
-       55 NEWCLOSURE                       R5 P5
-       56 CAPTURE                          VAL R0
-       57 CAPTURE                          UPVAL U5
-       58 CAPTURE                          VAL R4
-       59 SETTABLEKS                       R5 R0 K17 ["fetchGameLink"]
-       61 GETUPVAL                         R5 6
-       62 GETTABLEKS                       R5 R5 K0 ["new"]
-       64 NAMECALL                         R6 R3 K13 ["get"]
-       66 CALL                             R6 1 -1
-       67 CALL                             R5 -1 1
-       68 GETUPVAL                         R6 7
-       69 GETTABLEKS                       R6 R6 K0 ["new"]
-       71 NAMECALL                         R7 R3 K13 ["get"]
-       73 CALL                             R7 1 -1
-       74 CALL                             R6 -1 1
-       75 GETUPVAL                         R7 8
-       76 GETTABLEKS                       R7 R7 K0 ["new"]
-       78 NAMECALL                         R8 R3 K13 ["get"]
-       80 CALL                             R8 1 -1
-       81 CALL                             R7 -1 1
-       82 GETUPVAL                         R8 9
-       83 GETTABLEKS                       R8 R8 K0 ["new"]
-       85 NAMECALL                         R9 R3 K13 ["get"]
-       87 CALL                             R9 1 -1
-       88 CALL                             R8 -1 1
-       89 GETUPVAL                         R9 10
-       90 GETTABLEKS                       R9 R9 K0 ["new"]
-       92 NAMECALL                         R10 R3 K13 ["get"]
-       94 CALL                             R10 1 -1
-       95 CALL                             R9 -1 1
-       96 GETUPVAL                         R10 11
-       97 GETTABLEKS                       R10 R10 K0 ["new"]
-       99 NAMECALL                         R11 R3 K13 ["get"]
-      101 CALL                             R11 1 -1
-      102 CALL                             R10 -1 1
-      103 GETUPVAL                         R11 12
-      104 GETTABLEKS                       R11 R11 K0 ["new"]
-      106 NAMECALL                         R12 R3 K13 ["get"]
-      108 CALL                             R12 1 -1
-      109 CALL                             R11 -1 1
-      110 LOADNIL                          R12
-      111 GETUPVAL                         R13 13
-      112 JUMPIFNOT                        R13 ; [+8]
-      113 GETUPVAL                         R13 14
-      114 GETTABLEKS                       R13 R13 K0 ["new"]
-      116 NAMECALL                         R14 R3 K13 ["get"]
-      118 CALL                             R14 1 -1
-      119 CALL                             R13 -1 1
-      120 MOVE                             R12 R13
-      121 NAMECALL                         R13 R3 K13 ["get"]
-      123 CALL                             R13 1 1
-      124 SETTABLEKS                       R13 R2 K18 ["networking"]
-      126 SETTABLEKS                       R5 R2 K19 ["groupMetadataController"]
-      128 SETTABLEKS                       R6 R2 K20 ["groupRolePermisionsController"]
-      130 SETTABLEKS                       R7 R2 K21 ["gamePermissionsController"]
-      132 GETUPVAL                         R13 15
-      133 GETTABLEKS                       R13 R13 K0 ["new"]
-      135 NAMECALL                         R14 R3 K13 ["get"]
-      137 CALL                             R14 1 -1
-      138 CALL                             R13 -1 1
-      139 SETTABLEKS                       R13 R2 K22 ["playTestersController"]
-      141 SETTABLEKS                       R8 R2 K23 ["granularPermissionsController"]
-      143 SETTABLEKS                       R9 R2 K24 ["earlyTesterController"]
-      145 SETTABLEKS                       R10 R2 K25 ["gameMetadataController"]
-      147 SETTABLEKS                       R11 R2 K26 ["socialController"]
-      149 GETIMPORT                        R13 K28 [game]
-      151 LOADK                            R15 K29 ["TelemetryService"]
-      152 NAMECALL                         R13 R13 K30 ["GetService"]
-      154 CALL                             R13 2 1
-      155 SETTABLEKS                       R13 R2 K31 ["telemetryService"]
-      157 GETUPVAL                         R13 13
-      158 JUMPIFNOT                        R13 ; [+2]
-      159 SETTABLEKS                       R12 R2 K32 ["likelyCollaboratorsController"]
-      161 GETUPVAL                         R13 16
-      162 GETTABLEKS                       R13 R13 K33 ["ThunkWithArgsMiddleware"]
-      164 MOVE                             R14 R2
-      165 CALL                             R13 1 1
-      166 NEWTABLE                         R14 0 1
-      168 MOVE                             R15 R13
-      169 SETLIST                          R14 R15 1 [1]
-      171 GETUPVAL                         R15 17
-      172 GETTABLEKS                       R15 R15 K34 ["Store"]
-      174 GETTABLEKS                       R15 R15 K0 ["new"]
-      176 GETUPVAL                         R16 18
-      177 LOADNIL                          R17
-      178 MOVE                             R18 R14
-      179 CALL                             R15 3 1
-      180 SETTABLEKS                       R15 R0 K35 ["store"]
-      182 GETUPVAL                         R15 19
-      183 GETTABLEKS                       R15 R15 K36 ["Localization"]
-      185 GETTABLEKS                       R15 R15 K0 ["new"]
-      187 DUPTABLE                         R16 K41 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "ManageCollaborators"}]
-      188 GETUPVAL                         R17 20
-      189 SETTABLEKS                       R17 R16 K37 ["stringResourceTable"]
-      191 GETUPVAL                         R17 21
-      192 SETTABLEKS                       R17 R16 K38 ["translationResourceTable"]
-      194 CALL                             R15 1 1
-      195 SETTABLEKS                       R15 R0 K42 ["localization"]
-      197 GETTABLEKS                       R15 R0 K42 ["localization"]
-      199 SETTABLEKS                       R15 R2 K42 ["localization"]
-      201 GETUPVAL                         R15 19
-      202 GETTABLEKS                       R15 R15 K43 ["Analytics"]
-      204 GETTABLEKS                       R15 R15 K0 ["new"]
-      206 DUPCLOSURE                       R16 K44 [PROTO_9]
-      207 NEWTABLE                         R17 0 0
-      209 CALL                             R15 2 1
-      210 SETTABLEKS                       R15 R0 K45 ["analytics"]
-      212 GETTABLEKS                       R15 R1 K1 ["Plugin"]
-      214 LOADK                            R17 K46 ["Actions"]
-      215 NAMECALL                         R15 R15 K47 ["GetPluginComponent"]
-      217 CALL                             R15 2 1
-      218 DUPTABLE                         R18 K56 [{["DataModel"] = "Standalone", ["PluginId"] = "ManageCollaborators", ["PluginType"] = "Unknown", ["Category"] = "Actions", ["ItemId"] = "Open"}]
-      219 NAMECALL                         R16 R15 K57 ["BindToActivatedAsync"]
-      221 CALL                             R16 2 1
-      222 NEWCLOSURE                       R18 P7
-      223 CAPTURE                          VAL R0
-      224 NAMECALL                         R16 R16 K58 ["Connect"]
-      226 CALL                             R16 2 1
-      227 SETTABLEKS                       R16 R0 K59 ["onActionActivated"]
-      229 GETUPVAL                         R16 22
-      230 GETTABLEKS                       R16 R16 K60 ["Util"]
-      232 GETTABLEKS                       R16 R16 K61 ["createFoundationDesignBinding"]
-      234 CALL                             R16 0 2
-      235 SETTABLEKS                       R17 R0 K62 ["onFoundationStyleSheetChange"]
-      237 GETUPVAL                         R18 23
-      238 GETTABLEKS                       R18 R18 K0 ["new"]
-      240 GETUPVAL                         R19 24
-      241 GETTABLEKS                       R20 R1 K1 ["Plugin"]
-      243 LOADNIL                          R21
-      244 LOADNIL                          R22
-      245 NEWTABLE                         R23 0 1
-      247 MOVE                             R24 R16
-      248 SETLIST                          R23 R24 1 [1]
-      250 CALL                             R19 4 -1
-      251 CALL                             R18 -1 1
-      252 SETTABLEKS                       R18 R0 K63 ["design"]
-      254 GETUPVAL                         R19 25
-      255 NOT                              R18 R19
-      256 JUMPIFNOT                        R18 ; [+14]
-      257 NEWCLOSURE                       R18 P8
-      258 CAPTURE                          UPVAL U26
-      259 CAPTURE                          UPVAL U5
-      260 CAPTURE                          UPVAL U27
-      261 CAPTURE                          UPVAL U28
-      262 CAPTURE                          UPVAL U29
-      263 CAPTURE                          UPVAL U30
-      264 CAPTURE                          UPVAL U31
-      265 CAPTURE                          UPVAL U32
-      266 CAPTURE                          UPVAL U33
-      267 CAPTURE                          UPVAL U34
-      268 CAPTURE                          VAL R1
-      269 CAPTURE                          UPVAL U35
-      270 CAPTURE                          UPVAL U36
-      271 SETTABLEKS                       R18 R0 K64 ["getCollabAuthStatus"]
-      273 RETURN                           R0 0
+       40 GETTABLEKS                       R4 R4 K13 ["fflagAddPlayTesterPermission"]
+       42 JUMPIFNOT                        R4 ; [+22]
+       43 GETUPVAL                         R4 5
+       44 GETTABLEKS                       R4 R4 K0 ["new"]
+       46 NAMECALL                         R5 R3 K14 ["get"]
+       48 CALL                             R5 1 -1
+       49 CALL                             R4 -1 1
+       50 LOADNIL                          R5
+       51 SETTABLEKS                       R5 R0 K15 ["gameLink"]
+       53 LOADNIL                          R5
+       54 SETTABLEKS                       R5 R0 K16 ["pendingGameLinkFetch"]
+       56 LOADB                            R5 0
+       57 SETTABLEKS                       R5 R0 K17 ["hasPrefetchedGameLink"]
+       59 NEWCLOSURE                       R5 P5
+       60 CAPTURE                          VAL R0
+       61 CAPTURE                          UPVAL U6
+       62 CAPTURE                          VAL R4
+       63 SETTABLEKS                       R5 R0 K18 ["fetchGameLink"]
+       65 GETUPVAL                         R4 7
+       66 GETTABLEKS                       R4 R4 K0 ["new"]
+       68 NAMECALL                         R5 R3 K14 ["get"]
+       70 CALL                             R5 1 -1
+       71 CALL                             R4 -1 1
+       72 GETUPVAL                         R5 8
+       73 GETTABLEKS                       R5 R5 K0 ["new"]
+       75 NAMECALL                         R6 R3 K14 ["get"]
+       77 CALL                             R6 1 -1
+       78 CALL                             R5 -1 1
+       79 GETUPVAL                         R6 9
+       80 GETTABLEKS                       R6 R6 K0 ["new"]
+       82 NAMECALL                         R7 R3 K14 ["get"]
+       84 CALL                             R7 1 -1
+       85 CALL                             R6 -1 1
+       86 GETUPVAL                         R7 10
+       87 GETTABLEKS                       R7 R7 K0 ["new"]
+       89 NAMECALL                         R8 R3 K14 ["get"]
+       91 CALL                             R8 1 -1
+       92 CALL                             R7 -1 1
+       93 GETUPVAL                         R8 11
+       94 GETTABLEKS                       R8 R8 K0 ["new"]
+       96 NAMECALL                         R9 R3 K14 ["get"]
+       98 CALL                             R9 1 -1
+       99 CALL                             R8 -1 1
+      100 GETUPVAL                         R9 12
+      101 GETTABLEKS                       R9 R9 K0 ["new"]
+      103 NAMECALL                         R10 R3 K14 ["get"]
+      105 CALL                             R10 1 -1
+      106 CALL                             R9 -1 1
+      107 GETUPVAL                         R10 13
+      108 GETTABLEKS                       R10 R10 K0 ["new"]
+      110 NAMECALL                         R11 R3 K14 ["get"]
+      112 CALL                             R11 1 -1
+      113 CALL                             R10 -1 1
+      114 LOADNIL                          R11
+      115 GETUPVAL                         R12 14
+      116 JUMPIFNOT                        R12 ; [+8]
+      117 GETUPVAL                         R12 15
+      118 GETTABLEKS                       R12 R12 K0 ["new"]
+      120 NAMECALL                         R13 R3 K14 ["get"]
+      122 CALL                             R13 1 -1
+      123 CALL                             R12 -1 1
+      124 MOVE                             R11 R12
+      125 NAMECALL                         R12 R3 K14 ["get"]
+      127 CALL                             R12 1 1
+      128 SETTABLEKS                       R12 R2 K19 ["networking"]
+      130 SETTABLEKS                       R4 R2 K20 ["groupMetadataController"]
+      132 SETTABLEKS                       R5 R2 K21 ["groupRolePermisionsController"]
+      134 SETTABLEKS                       R6 R2 K22 ["gamePermissionsController"]
+      136 GETUPVAL                         R12 4
+      137 GETTABLEKS                       R12 R12 K13 ["fflagAddPlayTesterPermission"]
+      139 JUMPIFNOT                        R12 ; [+9]
+      140 GETUPVAL                         R12 16
+      141 GETTABLEKS                       R12 R12 K0 ["new"]
+      143 NAMECALL                         R13 R3 K14 ["get"]
+      145 CALL                             R13 1 -1
+      146 CALL                             R12 -1 1
+      147 SETTABLEKS                       R12 R2 K23 ["playTestersController"]
+      149 SETTABLEKS                       R7 R2 K24 ["granularPermissionsController"]
+      151 SETTABLEKS                       R8 R2 K25 ["earlyTesterController"]
+      153 SETTABLEKS                       R9 R2 K26 ["gameMetadataController"]
+      155 SETTABLEKS                       R10 R2 K27 ["socialController"]
+      157 GETIMPORT                        R12 K29 [game]
+      159 LOADK                            R14 K30 ["TelemetryService"]
+      160 NAMECALL                         R12 R12 K31 ["GetService"]
+      162 CALL                             R12 2 1
+      163 SETTABLEKS                       R12 R2 K32 ["telemetryService"]
+      165 GETUPVAL                         R12 14
+      166 JUMPIFNOT                        R12 ; [+2]
+      167 SETTABLEKS                       R11 R2 K33 ["likelyCollaboratorsController"]
+      169 GETUPVAL                         R12 17
+      170 GETTABLEKS                       R12 R12 K34 ["ThunkWithArgsMiddleware"]
+      172 MOVE                             R13 R2
+      173 CALL                             R12 1 1
+      174 NEWTABLE                         R13 0 1
+      176 MOVE                             R14 R12
+      177 SETLIST                          R13 R14 1 [1]
+      179 GETUPVAL                         R14 18
+      180 GETTABLEKS                       R14 R14 K35 ["Store"]
+      182 GETTABLEKS                       R14 R14 K0 ["new"]
+      184 GETUPVAL                         R15 19
+      185 LOADNIL                          R16
+      186 MOVE                             R17 R13
+      187 CALL                             R14 3 1
+      188 SETTABLEKS                       R14 R0 K36 ["store"]
+      190 GETUPVAL                         R14 20
+      191 GETTABLEKS                       R14 R14 K37 ["Localization"]
+      193 GETTABLEKS                       R14 R14 K0 ["new"]
+      195 DUPTABLE                         R15 K42 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "ManageCollaborators"}]
+      196 GETUPVAL                         R16 21
+      197 SETTABLEKS                       R16 R15 K38 ["stringResourceTable"]
+      199 GETUPVAL                         R16 22
+      200 SETTABLEKS                       R16 R15 K39 ["translationResourceTable"]
+      202 CALL                             R14 1 1
+      203 SETTABLEKS                       R14 R0 K43 ["localization"]
+      205 GETTABLEKS                       R14 R0 K43 ["localization"]
+      207 SETTABLEKS                       R14 R2 K43 ["localization"]
+      209 GETUPVAL                         R14 20
+      210 GETTABLEKS                       R14 R14 K44 ["Analytics"]
+      212 GETTABLEKS                       R14 R14 K0 ["new"]
+      214 DUPCLOSURE                       R15 K45 [PROTO_9]
+      215 NEWTABLE                         R16 0 0
+      217 CALL                             R14 2 1
+      218 SETTABLEKS                       R14 R0 K46 ["analytics"]
+      220 GETTABLEKS                       R14 R1 K1 ["Plugin"]
+      222 LOADK                            R16 K47 ["Actions"]
+      223 NAMECALL                         R14 R14 K48 ["GetPluginComponent"]
+      225 CALL                             R14 2 1
+      226 DUPTABLE                         R17 K57 [{["DataModel"] = "Standalone", ["PluginId"] = "ManageCollaborators", ["PluginType"] = "Unknown", ["Category"] = "Actions", ["ItemId"] = "Open"}]
+      227 NAMECALL                         R15 R14 K58 ["BindToActivatedAsync"]
+      229 CALL                             R15 2 1
+      230 NEWCLOSURE                       R17 P7
+      231 CAPTURE                          VAL R0
+      232 NAMECALL                         R15 R15 K59 ["Connect"]
+      234 CALL                             R15 2 1
+      235 SETTABLEKS                       R15 R0 K60 ["onActionActivated"]
+      237 GETUPVAL                         R15 23
+      238 GETTABLEKS                       R15 R15 K61 ["Util"]
+      240 GETTABLEKS                       R15 R15 K62 ["createFoundationDesignBinding"]
+      242 CALL                             R15 0 2
+      243 SETTABLEKS                       R16 R0 K63 ["onFoundationStyleSheetChange"]
+      245 GETUPVAL                         R17 24
+      246 GETTABLEKS                       R17 R17 K0 ["new"]
+      248 GETUPVAL                         R18 25
+      249 GETTABLEKS                       R19 R1 K1 ["Plugin"]
+      251 LOADNIL                          R20
+      252 LOADNIL                          R21
+      253 NEWTABLE                         R22 0 1
+      255 MOVE                             R23 R15
+      256 SETLIST                          R22 R23 1 [1]
+      258 CALL                             R18 4 -1
+      259 CALL                             R17 -1 1
+      260 SETTABLEKS                       R17 R0 K64 ["design"]
+      262 GETUPVAL                         R18 26
+      263 NOT                              R17 R18
+      264 JUMPIFNOT                        R17 ; [+14]
+      265 NEWCLOSURE                       R17 P8
+      266 CAPTURE                          UPVAL U27
+      267 CAPTURE                          UPVAL U6
+      268 CAPTURE                          UPVAL U28
+      269 CAPTURE                          UPVAL U29
+      270 CAPTURE                          UPVAL U30
+      271 CAPTURE                          UPVAL U31
+      272 CAPTURE                          UPVAL U32
+      273 CAPTURE                          UPVAL U33
+      274 CAPTURE                          UPVAL U34
+      275 CAPTURE                          UPVAL U35
+      276 CAPTURE                          VAL R1
+      277 CAPTURE                          UPVAL U36
+      278 CAPTURE                          UPVAL U37
+      279 SETTABLEKS                       R17 R0 K65 ["getCollabAuthStatus"]
+      281 RETURN                           R0 0
 
 PROTO_16:
         0 GETIMPORT                        R1 K1 [warn]
@@ -517,48 +523,51 @@ PROTO_20:
         5 RETURN                           R0 0
 
 PROTO_21:
-        0 GETTABLEKS                       R3 R0 K0 ["hasPrefetchedGameLink"]
-        2 JUMPIF                           R3 ; [+27]
-        3 GETTABLEKS                       R3 R2 K1 ["enabled"]
-        5 JUMPIF                           R3 ; [+24]
-        6 GETTABLEKS                       R3 R0 K2 ["state"]
-        8 GETTABLEKS                       R3 R3 K1 ["enabled"]
-       10 JUMPIFNOT                        R3 ; [+19]
-       11 GETIMPORT                        R3 K4 [game]
-       13 GETTABLEKS                       R3 R3 K5 ["PlaceId"]
-       15 JUMPIFEQKN                       R3 K6 [0] ; [+14]
-       17 GETUPVAL                         R3 0
-       18 CALL                             R3 0 1
-       19 JUMPIFNOT                        R3 ; [+10]
-       20 LOADB                            R3 1
-       21 SETTABLEKS                       R3 R0 K0 ["hasPrefetchedGameLink"]
-       23 GETTABLEKS                       R3 R0 K7 ["fetchGameLink"]
-       25 CALL                             R3 0 1
-       26 DUPCLOSURE                       R5 K8 [PROTO_16]
-       27 NAMECALL                         R3 R3 K9 ["catch"]
-       29 CALL                             R3 2 0
-       30 GETUPVAL                         R3 1
-       31 JUMPIFNOT                        R3 ; [+28]
-       32 GETUPVAL                         R3 2
-       33 JUMPIF                           R3 ; [+26]
-       34 GETTABLEKS                       R3 R2 K1 ["enabled"]
-       36 GETTABLEKS                       R4 R0 K2 ["state"]
-       38 GETTABLEKS                       R4 R4 K1 ["enabled"]
-       40 JUMPIFEQ                         R3 R4 ; [+19]
-       42 GETTABLEKS                       R3 R0 K2 ["state"]
-       44 GETTABLEKS                       R3 R3 K1 ["enabled"]
-       46 JUMPIFNOT                        R3 ; [+13]
-       47 NAMECALL                         R3 R0 K10 ["getCollabAuthStatus"]
-       49 CALL                             R3 1 1
-       50 NEWCLOSURE                       R5 P1
-       51 CAPTURE                          VAL R0
-       52 NAMECALL                         R3 R3 K11 ["andThen"]
-       54 CALL                             R3 2 1
-       55 NEWCLOSURE                       R5 P2
-       56 CAPTURE                          VAL R0
-       57 NAMECALL                         R3 R3 K9 ["catch"]
-       59 CALL                             R3 2 0
-       60 RETURN                           R0 0
+        0 GETUPVAL                         R3 0
+        1 GETTABLEKS                       R3 R3 K0 ["fflagAddPlayTesterPermission"]
+        3 JUMPIFNOT                        R3 ; [+30]
+        4 GETTABLEKS                       R3 R0 K1 ["hasPrefetchedGameLink"]
+        6 JUMPIF                           R3 ; [+27]
+        7 GETTABLEKS                       R3 R2 K2 ["enabled"]
+        9 JUMPIF                           R3 ; [+24]
+       10 GETTABLEKS                       R3 R0 K3 ["state"]
+       12 GETTABLEKS                       R3 R3 K2 ["enabled"]
+       14 JUMPIFNOT                        R3 ; [+19]
+       15 GETIMPORT                        R3 K5 [game]
+       17 GETTABLEKS                       R3 R3 K6 ["PlaceId"]
+       19 JUMPIFEQKN                       R3 K7 [0] ; [+14]
+       21 GETUPVAL                         R3 1
+       22 CALL                             R3 0 1
+       23 JUMPIFNOT                        R3 ; [+10]
+       24 LOADB                            R3 1
+       25 SETTABLEKS                       R3 R0 K1 ["hasPrefetchedGameLink"]
+       27 GETTABLEKS                       R3 R0 K8 ["fetchGameLink"]
+       29 CALL                             R3 0 1
+       30 DUPCLOSURE                       R5 K9 [PROTO_16]
+       31 NAMECALL                         R3 R3 K10 ["catch"]
+       33 CALL                             R3 2 0
+       34 GETUPVAL                         R3 2
+       35 JUMPIFNOT                        R3 ; [+28]
+       36 GETUPVAL                         R3 3
+       37 JUMPIF                           R3 ; [+26]
+       38 GETTABLEKS                       R3 R2 K2 ["enabled"]
+       40 GETTABLEKS                       R4 R0 K3 ["state"]
+       42 GETTABLEKS                       R4 R4 K2 ["enabled"]
+       44 JUMPIFEQ                         R3 R4 ; [+19]
+       46 GETTABLEKS                       R3 R0 K3 ["state"]
+       48 GETTABLEKS                       R3 R3 K2 ["enabled"]
+       50 JUMPIFNOT                        R3 ; [+13]
+       51 NAMECALL                         R3 R0 K11 ["getCollabAuthStatus"]
+       53 CALL                             R3 1 1
+       54 NEWCLOSURE                       R5 P1
+       55 CAPTURE                          VAL R0
+       56 NAMECALL                         R3 R3 K12 ["andThen"]
+       58 CALL                             R3 2 1
+       59 NEWCLOSURE                       R5 P2
+       60 CAPTURE                          VAL R0
+       61 NAMECALL                         R3 R3 K10 ["catch"]
+       63 CALL                             R3 2 0
+       64 RETURN                           R0 0
 
 PROTO_22:
         0 GETTABLEKS                       R1 R0 K0 ["onActionActivated"]
@@ -583,111 +592,121 @@ PROTO_23:
        20 DUPTABLE                         R8 K10 [{"onStyleSheetChange", "overlayGui"}]
        21 GETTABLEKS                       R9 R0 K11 ["onFoundationStyleSheetChange"]
        23 SETTABLEKS                       R9 R8 K8 ["onStyleSheetChange"]
-       25 GETTABLEKS                       R9 R2 K12 ["foundationOverlay"]
-       27 SETTABLEKS                       R9 R8 K9 ["overlayGui"]
-       29 DUPTABLE                         R9 K15 [{"PermissionsView", "SaveToRobloxView"}]
-       30 JUMPIFNOT                        R4 ; [+32]
-       31 GETUPVAL                         R10 3
-       32 GETTABLEKS                       R10 R10 K7 ["createElement"]
-       34 GETUPVAL                         R11 4
-       35 DUPTABLE                         R12 K21 [{"CloseWidget", "Plugin", "Enabled", "FetchGameLink", "ShowSafetyBanner"}]
-       36 GETTABLEKS                       R13 R0 K22 ["onClose"]
-       38 SETTABLEKS                       R13 R12 K16 ["CloseWidget"]
-       40 GETTABLEKS                       R13 R0 K23 ["plugin"]
-       42 SETTABLEKS                       R13 R12 K17 ["Plugin"]
-       44 SETTABLEKS                       R3 R12 K18 ["Enabled"]
-       46 GETTABLEKS                       R13 R0 K24 ["fetchGameLink"]
-       48 SETTABLEKS                       R13 R12 K19 ["FetchGameLink"]
-       50 GETUPVAL                         R13 5
-       51 JUMPIFNOT                        R13 ; [+7]
-       52 GETUPVAL                         R14 6
-       53 NOT                              R13 R14
-       54 JUMPIFNOT                        R13 ; [+4]
-       55 GETTABLEKS                       R13 R0 K1 ["state"]
-       57 GETTABLEKS                       R13 R13 K25 ["shouldPromptCollabAuth"]
-       59 SETTABLEKS                       R13 R12 K20 ["ShowSafetyBanner"]
-       61 CALL                             R10 2 1
-       62 JUMPIF                           R10 ; [+1]
-       63 LOADNIL                          R10
-       64 SETTABLEKS                       R10 R9 K13 ["PermissionsView"]
-       66 NOT                              R10 R4
-       67 JUMPIFNOT                        R10 ; [+10]
-       68 GETUPVAL                         R10 3
-       69 GETTABLEKS                       R10 R10 K7 ["createElement"]
-       71 GETUPVAL                         R11 7
-       72 DUPTABLE                         R12 K26 [{"CloseWidget"}]
-       73 GETTABLEKS                       R13 R0 K22 ["onClose"]
-       75 SETTABLEKS                       R13 R12 K16 ["CloseWidget"]
-       77 CALL                             R10 2 1
-       78 SETTABLEKS                       R10 R9 K14 ["SaveToRobloxView"]
-       80 CALL                             R6 3 1
-       81 GETUPVAL                         R7 8
-       82 GETTABLEKS                       R7 R7 K27 ["provide"]
-       84 NEWTABLE                         R8 0 7
-       86 GETTABLEKS                       R9 R0 K23 ["plugin"]
-       88 GETUPVAL                         R10 9
-       89 GETTABLEKS                       R10 R10 K28 ["new"]
-       91 GETTABLEKS                       R11 R0 K29 ["store"]
-       93 CALL                             R10 1 1
-       94 GETUPVAL                         R11 10
-       95 GETTABLEKS                       R11 R11 K28 ["new"]
-       97 GETTABLEKS                       R12 R1 K17 ["Plugin"]
-       99 NAMECALL                         R12 R12 K30 ["getMouse"]
-      101 CALL                             R12 1 -1
-      102 CALL                             R11 -1 1
-      103 MOVE                             R12 R5
-      104 GETTABLEKS                       R13 R0 K31 ["localization"]
-      106 GETTABLEKS                       R14 R0 K32 ["analytics"]
-      108 GETTABLEKS                       R15 R0 K33 ["design"]
-      110 SETLIST                          R8 R9 7 [1]
-      112 DUPTABLE                         R9 K35 [{"Dialog"}]
-      113 GETUPVAL                         R10 3
-      114 GETTABLEKS                       R10 R10 K7 ["createElement"]
-      116 GETUPVAL                         R11 11
-      117 DUPTABLE                         R12 K42 [{["CreateWidgetImmediately"] = True, ["Enabled"], ["Modal"], ["Title"], ["Size"], ["OnClose"]}]
-      118 SETTABLEKS                       R3 R12 K18 ["Enabled"]
-      120 GETUPVAL                         R14 12
-      121 NOT                              R13 R14
-      122 SETTABLEKS                       R13 R12 K38 ["Modal"]
-      124 GETTABLEKS                       R13 R0 K31 ["localization"]
-      126 LOADK                            R15 K17 ["Plugin"]
-      127 LOADK                            R16 K39 ["Title"]
-      128 NAMECALL                         R13 R13 K43 ["getText"]
-      130 CALL                             R13 3 1
-      131 SETTABLEKS                       R13 R12 K39 ["Title"]
-      133 GETIMPORT                        R13 K45 [Vector2.new]
-      135 LOADN                            R14 800
-      136 LOADN                            R15 571
-      137 CALL                             R13 2 1
-      138 SETTABLEKS                       R13 R12 K40 ["Size"]
-      140 GETTABLEKS                       R13 R0 K22 ["onClose"]
-      142 SETTABLEKS                       R13 R12 K41 ["OnClose"]
-      144 DUPTABLE                         R13 K48 [{"Content", "FoundationOverlay"}]
-      145 SETTABLEKS                       R6 R13 K46 ["Content"]
-      147 GETUPVAL                         R14 3
-      148 GETTABLEKS                       R14 R14 K7 ["createElement"]
-      150 GETUPVAL                         R15 13
-      151 DUPTABLE                         R16 K51 [{["Priority"] = 1}]
-      152 DUPTABLE                         R17 K53 [{"Overlay"}]
-      153 GETUPVAL                         R18 1
-      154 GETTABLEKS                       R18 R18 K7 ["createElement"]
-      156 LOADK                            R19 K54 ["Frame"]
-      157 DUPTABLE                         R20 K57 [{["Size"], ["BackgroundTransparency"] = 1, ["ref"]}]
-      158 GETIMPORT                        R21 K60 [UDim2.fromScale]
-      160 LOADN                            R22 1
-      161 LOADN                            R23 1
-      162 CALL                             R21 2 1
-      163 SETTABLEKS                       R21 R20 K40 ["Size"]
-      165 GETTABLEKS                       R21 R0 K61 ["setFoundationOverlay"]
-      167 SETTABLEKS                       R21 R20 K56 ["ref"]
-      169 CALL                             R18 2 1
-      170 SETTABLEKS                       R18 R17 K52 ["Overlay"]
-      172 CALL                             R14 3 1
-      173 SETTABLEKS                       R14 R13 K47 ["FoundationOverlay"]
-      175 CALL                             R10 3 1
-      176 SETTABLEKS                       R10 R9 K34 ["Dialog"]
-      178 CALL                             R7 2 -1
-      179 RETURN                           R7 -1
+       25 GETUPVAL                         R10 3
+       26 GETTABLEKS                       R10 R10 K12 ["fflagEarlyTestersPolish"]
+       28 JUMPIFNOT                        R10 ; [+3]
+       29 GETTABLEKS                       R9 R2 K13 ["foundationOverlay"]
+       31 JUMP                             ; [+1]
+       32 LOADNIL                          R9
+       33 SETTABLEKS                       R9 R8 K9 ["overlayGui"]
+       35 DUPTABLE                         R9 K16 [{"PermissionsView", "SaveToRobloxView"}]
+       36 JUMPIFNOT                        R4 ; [+32]
+       37 GETUPVAL                         R10 4
+       38 GETTABLEKS                       R10 R10 K7 ["createElement"]
+       40 GETUPVAL                         R11 5
+       41 DUPTABLE                         R12 K22 [{"CloseWidget", "Plugin", "Enabled", "FetchGameLink", "ShowSafetyBanner"}]
+       42 GETTABLEKS                       R13 R0 K23 ["onClose"]
+       44 SETTABLEKS                       R13 R12 K17 ["CloseWidget"]
+       46 GETTABLEKS                       R13 R0 K24 ["plugin"]
+       48 SETTABLEKS                       R13 R12 K18 ["Plugin"]
+       50 SETTABLEKS                       R3 R12 K19 ["Enabled"]
+       52 GETTABLEKS                       R13 R0 K25 ["fetchGameLink"]
+       54 SETTABLEKS                       R13 R12 K20 ["FetchGameLink"]
+       56 GETUPVAL                         R13 6
+       57 JUMPIFNOT                        R13 ; [+7]
+       58 GETUPVAL                         R14 7
+       59 NOT                              R13 R14
+       60 JUMPIFNOT                        R13 ; [+4]
+       61 GETTABLEKS                       R13 R0 K1 ["state"]
+       63 GETTABLEKS                       R13 R13 K26 ["shouldPromptCollabAuth"]
+       65 SETTABLEKS                       R13 R12 K21 ["ShowSafetyBanner"]
+       67 CALL                             R10 2 1
+       68 JUMPIF                           R10 ; [+1]
+       69 LOADNIL                          R10
+       70 SETTABLEKS                       R10 R9 K14 ["PermissionsView"]
+       72 NOT                              R10 R4
+       73 JUMPIFNOT                        R10 ; [+10]
+       74 GETUPVAL                         R10 4
+       75 GETTABLEKS                       R10 R10 K7 ["createElement"]
+       77 GETUPVAL                         R11 8
+       78 DUPTABLE                         R12 K27 [{"CloseWidget"}]
+       79 GETTABLEKS                       R13 R0 K23 ["onClose"]
+       81 SETTABLEKS                       R13 R12 K17 ["CloseWidget"]
+       83 CALL                             R10 2 1
+       84 SETTABLEKS                       R10 R9 K15 ["SaveToRobloxView"]
+       86 CALL                             R6 3 1
+       87 GETUPVAL                         R7 9
+       88 GETTABLEKS                       R7 R7 K28 ["provide"]
+       90 NEWTABLE                         R8 0 7
+       92 GETTABLEKS                       R9 R0 K24 ["plugin"]
+       94 GETUPVAL                         R10 10
+       95 GETTABLEKS                       R10 R10 K29 ["new"]
+       97 GETTABLEKS                       R11 R0 K30 ["store"]
+       99 CALL                             R10 1 1
+      100 GETUPVAL                         R11 11
+      101 GETTABLEKS                       R11 R11 K29 ["new"]
+      103 GETTABLEKS                       R12 R1 K18 ["Plugin"]
+      105 NAMECALL                         R12 R12 K31 ["getMouse"]
+      107 CALL                             R12 1 -1
+      108 CALL                             R11 -1 1
+      109 MOVE                             R12 R5
+      110 GETTABLEKS                       R13 R0 K32 ["localization"]
+      112 GETTABLEKS                       R14 R0 K33 ["analytics"]
+      114 GETTABLEKS                       R15 R0 K34 ["design"]
+      116 SETLIST                          R8 R9 7 [1]
+      118 DUPTABLE                         R9 K36 [{"Dialog"}]
+      119 GETUPVAL                         R10 4
+      120 GETTABLEKS                       R10 R10 K7 ["createElement"]
+      122 GETUPVAL                         R11 12
+      123 DUPTABLE                         R12 K43 [{["CreateWidgetImmediately"] = True, ["Enabled"], ["Modal"], ["Title"], ["Size"], ["OnClose"]}]
+      124 SETTABLEKS                       R3 R12 K19 ["Enabled"]
+      126 GETUPVAL                         R14 13
+      127 NOT                              R13 R14
+      128 SETTABLEKS                       R13 R12 K39 ["Modal"]
+      130 GETTABLEKS                       R13 R0 K32 ["localization"]
+      132 LOADK                            R15 K18 ["Plugin"]
+      133 LOADK                            R16 K40 ["Title"]
+      134 NAMECALL                         R13 R13 K44 ["getText"]
+      136 CALL                             R13 3 1
+      137 SETTABLEKS                       R13 R12 K40 ["Title"]
+      139 GETIMPORT                        R13 K46 [Vector2.new]
+      141 LOADN                            R14 800
+      142 LOADN                            R15 571
+      143 CALL                             R13 2 1
+      144 SETTABLEKS                       R13 R12 K41 ["Size"]
+      146 GETTABLEKS                       R13 R0 K23 ["onClose"]
+      148 SETTABLEKS                       R13 R12 K42 ["OnClose"]
+      150 GETUPVAL                         R14 3
+      151 GETTABLEKS                       R14 R14 K12 ["fflagEarlyTestersPolish"]
+      153 JUMPIFNOT                        R14 ; [+32]
+      154 DUPTABLE                         R13 K49 [{"Content", "FoundationOverlay"}]
+      155 SETTABLEKS                       R6 R13 K47 ["Content"]
+      157 GETUPVAL                         R14 4
+      158 GETTABLEKS                       R14 R14 K7 ["createElement"]
+      160 GETUPVAL                         R15 14
+      161 DUPTABLE                         R16 K52 [{["Priority"] = 1}]
+      162 DUPTABLE                         R17 K54 [{"Overlay"}]
+      163 GETUPVAL                         R18 1
+      164 GETTABLEKS                       R18 R18 K7 ["createElement"]
+      166 LOADK                            R19 K55 ["Frame"]
+      167 DUPTABLE                         R20 K58 [{["Size"], ["BackgroundTransparency"] = 1, ["ref"]}]
+      168 GETIMPORT                        R21 K61 [UDim2.fromScale]
+      170 LOADN                            R22 1
+      171 LOADN                            R23 1
+      172 CALL                             R21 2 1
+      173 SETTABLEKS                       R21 R20 K41 ["Size"]
+      175 GETTABLEKS                       R21 R0 K62 ["setFoundationOverlay"]
+      177 SETTABLEKS                       R21 R20 K57 ["ref"]
+      179 CALL                             R18 2 1
+      180 SETTABLEKS                       R18 R17 K53 ["Overlay"]
+      182 CALL                             R14 3 1
+      183 SETTABLEKS                       R14 R13 K48 ["FoundationOverlay"]
+      185 JUMP                             ; [+1]
+      186 MOVE                             R13 R6
+      187 CALL                             R10 3 1
+      188 SETTABLEKS                       R10 R9 K35 ["Dialog"]
+      190 CALL                             R7 2 -1
+      191 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -699,260 +718,275 @@ MAIN:
        10 NAMECALL                         R1 R1 K6 ["GetFastFlag"]
        12 CALL                             R1 2 1
        13 GETIMPORT                        R2 K8 [require]
-       15 GETTABLEKS                       R3 R0 K9 ["Packages"]
-       17 GETTABLEKS                       R3 R3 K10 ["Roact"]
+       15 GETTABLEKS                       R3 R0 K9 ["Bin"]
+       17 GETTABLEKS                       R3 R3 K10 ["defineLuaFlags"]
        19 CALL                             R2 1 1
        20 GETIMPORT                        R3 K8 [require]
-       22 GETTABLEKS                       R4 R0 K9 ["Packages"]
-       24 GETTABLEKS                       R4 R4 K11 ["Rodux"]
+       22 GETTABLEKS                       R4 R0 K11 ["Packages"]
+       24 GETTABLEKS                       R4 R4 K12 ["Roact"]
        26 CALL                             R3 1 1
        27 GETIMPORT                        R4 K8 [require]
-       29 GETTABLEKS                       R5 R0 K9 ["Packages"]
-       31 GETTABLEKS                       R5 R5 K12 ["Framework"]
+       29 GETTABLEKS                       R5 R0 K11 ["Packages"]
+       31 GETTABLEKS                       R5 R5 K13 ["Rodux"]
        33 CALL                             R4 1 1
-       34 GETTABLEKS                       R5 R4 K13 ["Util"]
-       36 GETTABLEKS                       R6 R5 K14 ["Promise"]
-       38 GETIMPORT                        R7 K8 [require]
-       40 GETTABLEKS                       R8 R0 K9 ["Packages"]
-       42 GETTABLEKS                       R8 R8 K15 ["React"]
-       44 CALL                             R7 1 1
+       34 GETIMPORT                        R5 K8 [require]
+       36 GETTABLEKS                       R6 R0 K11 ["Packages"]
+       38 GETTABLEKS                       R6 R6 K14 ["Framework"]
+       40 CALL                             R5 1 1
+       41 GETTABLEKS                       R6 R5 K15 ["Util"]
+       43 GETTABLEKS                       R7 R6 K16 ["Promise"]
        45 GETIMPORT                        R8 K8 [require]
-       47 GETTABLEKS                       R9 R0 K9 ["Packages"]
-       49 GETTABLEKS                       R9 R9 K16 ["StudioFoundation"]
+       47 GETTABLEKS                       R9 R0 K11 ["Packages"]
+       49 GETTABLEKS                       R9 R9 K17 ["React"]
        51 CALL                             R8 1 1
-       52 GETTABLEKS                       R9 R8 K17 ["Components"]
-       54 GETTABLEKS                       R9 R9 K18 ["FoundationProviderAdapter"]
-       56 GETTABLEKS                       R10 R4 K19 ["Styling"]
-       58 GETTABLEKS                       R10 R10 K20 ["registerPluginStyles"]
-       60 GETTABLEKS                       R11 R4 K21 ["ContextServices"]
-       62 GETTABLEKS                       R11 R11 K22 ["Design"]
-       64 GETTABLEKS                       R12 R4 K23 ["UI"]
-       66 GETTABLEKS                       R13 R12 K24 ["Dialog"]
-       68 GETTABLEKS                       R14 R12 K25 ["ShowOnTop"]
-       70 GETTABLEKS                       R15 R4 K21 ["ContextServices"]
-       72 GETTABLEKS                       R16 R15 K26 ["Plugin"]
-       74 GETTABLEKS                       R17 R15 K27 ["Mouse"]
-       76 GETTABLEKS                       R18 R15 K28 ["Store"]
-       78 GETIMPORT                        R19 K8 [require]
-       80 GETTABLEKS                       R20 R0 K29 ["Src"]
-       82 GETTABLEKS                       R20 R20 K30 ["Reducers"]
-       84 GETTABLEKS                       R20 R20 K31 ["MainReducer"]
-       86 CALL                             R19 1 1
-       87 GETIMPORT                        R20 K8 [require]
-       89 GETTABLEKS                       R21 R0 K29 ["Src"]
-       91 GETTABLEKS                       R21 R21 K32 ["Resources"]
-       93 GETTABLEKS                       R21 R21 K33 ["MakeTheme"]
-       95 CALL                             R20 1 1
-       96 GETTABLEKS                       R21 R0 K29 ["Src"]
-       98 GETTABLEKS                       R21 R21 K32 ["Resources"]
-      100 GETTABLEKS                       R21 R21 K34 ["Localization"]
-      102 GETTABLEKS                       R21 R21 K35 ["SourceStrings"]
-      104 GETTABLEKS                       R22 R0 K29 ["Src"]
-      106 GETTABLEKS                       R22 R22 K32 ["Resources"]
-      108 GETTABLEKS                       R22 R22 K34 ["Localization"]
-      110 GETTABLEKS                       R22 R22 K36 ["LocalizedStrings"]
-      112 GETTABLEKS                       R23 R0 K29 ["Src"]
-      114 GETTABLEKS                       R23 R23 K17 ["Components"]
-      116 GETIMPORT                        R24 K8 [require]
-      118 GETTABLEKS                       R25 R23 K37 ["PermissionsView"]
-      120 CALL                             R24 1 1
-      121 GETIMPORT                        R25 K8 [require]
-      123 GETTABLEKS                       R26 R23 K38 ["SaveToRobloxView"]
-      125 CALL                             R25 1 1
-      126 GETTABLEKS                       R26 R2 K39 ["PureComponent"]
-      128 LOADK                            R28 K40 ["MainPlugin"]
-      129 NAMECALL                         R26 R26 K41 ["extend"]
-      131 CALL                             R26 2 1
-      132 GETIMPORT                        R27 K8 [require]
-      134 GETTABLEKS                       R28 R0 K29 ["Src"]
-      136 GETTABLEKS                       R28 R28 K42 ["Networking"]
-      138 GETTABLEKS                       R28 R28 K42 ["Networking"]
-      140 CALL                             R27 1 1
-      141 GETIMPORT                        R28 K8 [require]
-      143 GETTABLEKS                       R29 R0 K29 ["Src"]
-      145 GETTABLEKS                       R29 R29 K43 ["Controllers"]
-      147 GETTABLEKS                       R29 R29 K44 ["GroupMetadataController"]
-      149 CALL                             R28 1 1
-      150 GETIMPORT                        R29 K8 [require]
-      152 GETTABLEKS                       R30 R0 K29 ["Src"]
-      154 GETTABLEKS                       R30 R30 K43 ["Controllers"]
-      156 GETTABLEKS                       R30 R30 K45 ["GroupRolePermissionsController"]
-      158 CALL                             R29 1 1
-      159 GETIMPORT                        R30 K8 [require]
-      161 GETTABLEKS                       R31 R0 K29 ["Src"]
-      163 GETTABLEKS                       R31 R31 K43 ["Controllers"]
-      165 GETTABLEKS                       R31 R31 K46 ["GamePermissionsController"]
-      167 CALL                             R30 1 1
-      168 GETIMPORT                        R31 K8 [require]
-      170 GETTABLEKS                       R32 R0 K29 ["Src"]
-      172 GETTABLEKS                       R32 R32 K43 ["Controllers"]
-      174 GETTABLEKS                       R32 R32 K47 ["PlayTestersController"]
-      176 CALL                             R31 1 1
-      177 GETIMPORT                        R32 K8 [require]
-      179 GETTABLEKS                       R33 R0 K29 ["Src"]
-      181 GETTABLEKS                       R33 R33 K43 ["Controllers"]
-      183 GETTABLEKS                       R33 R33 K48 ["ShareLinksController"]
-      185 CALL                             R32 1 1
-      186 GETIMPORT                        R33 K8 [require]
-      188 GETTABLEKS                       R34 R0 K29 ["Src"]
-      190 GETTABLEKS                       R34 R34 K43 ["Controllers"]
-      192 GETTABLEKS                       R34 R34 K49 ["GranularPermissionsController"]
-      194 CALL                             R33 1 1
-      195 GETIMPORT                        R34 K8 [require]
-      197 GETTABLEKS                       R35 R0 K29 ["Src"]
-      199 GETTABLEKS                       R35 R35 K43 ["Controllers"]
-      201 GETTABLEKS                       R35 R35 K50 ["EarlyTesterController"]
-      203 CALL                             R34 1 1
-      204 GETIMPORT                        R35 K8 [require]
-      206 GETTABLEKS                       R36 R0 K29 ["Src"]
-      208 GETTABLEKS                       R36 R36 K43 ["Controllers"]
-      210 GETTABLEKS                       R36 R36 K51 ["GameMetadataController"]
-      212 CALL                             R35 1 1
-      213 GETIMPORT                        R36 K8 [require]
-      215 GETTABLEKS                       R37 R0 K29 ["Src"]
-      217 GETTABLEKS                       R37 R37 K43 ["Controllers"]
-      219 GETTABLEKS                       R37 R37 K52 ["SocialController"]
-      221 CALL                             R36 1 1
-      222 GETIMPORT                        R37 K8 [require]
-      224 GETTABLEKS                       R38 R0 K29 ["Src"]
-      226 GETTABLEKS                       R38 R38 K13 ["Util"]
-      228 GETTABLEKS                       R38 R38 K53 ["IsLikelyCollaboratorPrefetchEnabled"]
-      230 CALL                             R37 1 1
-      231 MOVE                             R38 R37
-      232 CALL                             R38 0 1
-      233 LOADNIL                          R39
-      234 JUMPIFNOT                        R38 ; [+10]
-      235 GETIMPORT                        R40 K8 [require]
-      237 GETTABLEKS                       R41 R0 K29 ["Src"]
-      239 GETTABLEKS                       R41 R41 K43 ["Controllers"]
-      241 GETTABLEKS                       R41 R41 K54 ["LikelyCollaboratorsController"]
-      243 CALL                             R40 1 1
-      244 MOVE                             R39 R40
-      245 GETIMPORT                        R40 K8 [require]
-      247 GETTABLEKS                       R41 R0 K29 ["Src"]
-      249 GETTABLEKS                       R41 R41 K55 ["Actions"]
-      251 GETTABLEKS                       R41 R41 K56 ["ResetStore"]
-      253 CALL                             R40 1 1
-      254 GETIMPORT                        R41 K4 [game]
-      256 LOADK                            R43 K57 ["StudioService"]
-      257 NAMECALL                         R41 R41 K58 ["GetService"]
-      259 CALL                             R41 2 1
-      260 GETIMPORT                        R42 K8 [require]
-      262 GETTABLEKS                       R43 R0 K29 ["Src"]
-      264 GETTABLEKS                       R43 R43 K42 ["Networking"]
-      266 GETTABLEKS                       R43 R43 K59 ["Http"]
-      268 CALL                             R42 1 1
-      269 GETIMPORT                        R43 K4 [game]
-      271 LOADK                            R45 K60 ["HttpService"]
-      272 NAMECALL                         R43 R43 K58 ["GetService"]
-      274 CALL                             R43 2 1
-      275 GETIMPORT                        R44 K8 [require]
-      277 GETTABLEKS                       R45 R0 K29 ["Src"]
-      279 GETTABLEKS                       R45 R45 K13 ["Util"]
-      281 GETTABLEKS                       R45 R45 K61 ["IsTeamCreateEnabled"]
-      283 CALL                             R44 1 1
-      284 GETIMPORT                        R45 K8 [require]
-      286 GETTABLEKS                       R46 R0 K9 ["Packages"]
-      288 GETTABLEKS                       R46 R46 K62 ["TelemetryProtocol"]
-      290 CALL                             R45 1 1
-      291 GETTABLEKS                       R46 R45 K63 ["new"]
-      293 CALL                             R46 0 1
-      294 GETIMPORT                        R47 K4 [game]
-      296 LOADK                            R49 K64 ["AddVerifyAgeActionToLogoutMenu"]
-      297 NAMECALL                         R47 R47 K6 ["GetFastFlag"]
-      299 CALL                             R47 2 1
-      300 GETIMPORT                        R48 K4 [game]
-      302 LOADK                            R50 K65 ["UpsellCollabSafety2"]
-      303 NAMECALL                         R48 R48 K6 ["GetFastFlag"]
-      305 CALL                             R48 2 1
-      306 GETIMPORT                        R49 K8 [require]
-      308 GETTABLEKS                       R50 R0 K29 ["Src"]
-      310 GETTABLEKS                       R50 R50 K13 ["Util"]
-      312 GETTABLEKS                       R50 R50 K66 ["Telemetry"]
-      314 GETTABLEKS                       R50 R50 K67 ["FetchAMPStatusFailureEvent"]
-      316 CALL                             R49 1 1
-      317 GETIMPORT                        R50 K8 [require]
-      319 GETTABLEKS                       R51 R0 K29 ["Src"]
-      321 GETTABLEKS                       R51 R51 K13 ["Util"]
-      323 GETTABLEKS                       R51 R51 K66 ["Telemetry"]
-      325 GETTABLEKS                       R51 R51 K68 ["SafetyUpsellBannerShownEvent"]
-      327 CALL                             R50 1 1
-      328 DUPTABLE                         R51 K74 [{["Uri"], ["Text"] = "placeholder", ["Enabled"] = True}]
-      329 DUPTABLE                         R52 K83 [{["DataModel"] = "Standalone", ["PluginId"] = "LogoutMenu", ["Category"] = "Settings", ["ItemId"] = "UserIsAMPAgeVerified"}]
-      330 SETTABLEKS                       R52 R51 K69 ["Uri"]
-      332 GETIMPORT                        R52 K4 [game]
-      334 LOADK                            R54 K84 ["UpsellTreatAMPErrorAsShowBanner"]
-      335 NAMECALL                         R52 R52 K6 ["GetFastFlag"]
-      337 CALL                             R52 2 1
-      338 GETIMPORT                        R53 K4 [game]
-      340 LOADK                            R55 K85 ["UpsellTreatAMPActionableAsShowBanner"]
-      341 NAMECALL                         R53 R53 K6 ["GetFastFlag"]
-      343 CALL                             R53 2 1
-      344 GETIMPORT                        R54 K4 [game]
-      346 LOADK                            R56 K86 ["UpsellCollabTrustedConnection2"]
-      347 NAMECALL                         R54 R54 K6 ["GetFastFlag"]
-      349 CALL                             R54 2 1
-      350 NEWCLOSURE                       R55 P0
-      351 CAPTURE                          VAL R16
-      352 CAPTURE                          VAL R40
-      353 CAPTURE                          VAL R2
-      354 CAPTURE                          VAL R27
-      355 CAPTURE                          VAL R32
-      356 CAPTURE                          VAL R6
-      357 CAPTURE                          VAL R28
-      358 CAPTURE                          VAL R29
-      359 CAPTURE                          VAL R30
-      360 CAPTURE                          VAL R33
-      361 CAPTURE                          VAL R34
-      362 CAPTURE                          VAL R35
-      363 CAPTURE                          VAL R36
-      364 CAPTURE                          VAL R38
-      365 CAPTURE                          REF R39
-      366 CAPTURE                          VAL R31
-      367 CAPTURE                          VAL R5
-      368 CAPTURE                          VAL R3
-      369 CAPTURE                          VAL R19
-      370 CAPTURE                          VAL R15
-      371 CAPTURE                          VAL R21
-      372 CAPTURE                          VAL R22
-      373 CAPTURE                          VAL R8
-      374 CAPTURE                          VAL R11
-      375 CAPTURE                          VAL R10
-      376 CAPTURE                          VAL R54
-      377 CAPTURE                          VAL R44
-      378 CAPTURE                          VAL R42
-      379 CAPTURE                          VAL R43
-      380 CAPTURE                          VAL R46
-      381 CAPTURE                          VAL R49
-      382 CAPTURE                          VAL R41
-      383 CAPTURE                          VAL R52
-      384 CAPTURE                          VAL R53
-      385 CAPTURE                          VAL R47
-      386 CAPTURE                          VAL R51
-      387 CAPTURE                          VAL R50
-      388 SETTABLEKS                       R55 R26 K87 ["init"]
-      390 DUPCLOSURE                       R55 K88 [PROTO_21]
-      391 CAPTURE                          VAL R44
-      392 CAPTURE                          VAL R48
-      393 CAPTURE                          VAL R54
-      394 SETTABLEKS                       R55 R26 K89 ["didUpdate"]
-      396 DUPCLOSURE                       R55 K90 [PROTO_22]
-      397 SETTABLEKS                       R55 R26 K91 ["componentWillUnmount"]
-      399 DUPCLOSURE                       R55 K92 [PROTO_23]
-      400 CAPTURE                          VAL R20
-      401 CAPTURE                          VAL R7
-      402 CAPTURE                          VAL R9
-      403 CAPTURE                          VAL R2
-      404 CAPTURE                          VAL R24
-      405 CAPTURE                          VAL R48
-      406 CAPTURE                          VAL R54
-      407 CAPTURE                          VAL R25
-      408 CAPTURE                          VAL R15
-      409 CAPTURE                          VAL R18
-      410 CAPTURE                          VAL R17
-      411 CAPTURE                          VAL R13
-      412 CAPTURE                          VAL R1
-      413 CAPTURE                          VAL R14
-      414 SETTABLEKS                       R55 R26 K93 ["render"]
-      416 CLOSEUPVALS                      R39
-      417 RETURN                           R26 1
+       52 GETIMPORT                        R9 K8 [require]
+       54 GETTABLEKS                       R10 R0 K11 ["Packages"]
+       56 GETTABLEKS                       R10 R10 K18 ["StudioFoundation"]
+       58 CALL                             R9 1 1
+       59 GETTABLEKS                       R10 R9 K19 ["Components"]
+       61 GETTABLEKS                       R10 R10 K20 ["FoundationProviderAdapter"]
+       63 GETTABLEKS                       R11 R5 K21 ["Styling"]
+       65 GETTABLEKS                       R11 R11 K22 ["registerPluginStyles"]
+       67 GETTABLEKS                       R12 R5 K23 ["ContextServices"]
+       69 GETTABLEKS                       R12 R12 K24 ["Design"]
+       71 GETTABLEKS                       R13 R5 K25 ["UI"]
+       73 GETTABLEKS                       R14 R13 K26 ["Dialog"]
+       75 GETTABLEKS                       R15 R13 K27 ["ShowOnTop"]
+       77 GETTABLEKS                       R16 R5 K23 ["ContextServices"]
+       79 GETTABLEKS                       R17 R16 K28 ["Plugin"]
+       81 GETTABLEKS                       R18 R16 K29 ["Mouse"]
+       83 GETTABLEKS                       R19 R16 K30 ["Store"]
+       85 GETIMPORT                        R20 K8 [require]
+       87 GETTABLEKS                       R21 R0 K31 ["Src"]
+       89 GETTABLEKS                       R21 R21 K32 ["Reducers"]
+       91 GETTABLEKS                       R21 R21 K33 ["MainReducer"]
+       93 CALL                             R20 1 1
+       94 GETIMPORT                        R21 K8 [require]
+       96 GETTABLEKS                       R22 R0 K31 ["Src"]
+       98 GETTABLEKS                       R22 R22 K34 ["Resources"]
+      100 GETTABLEKS                       R22 R22 K35 ["MakeTheme"]
+      102 CALL                             R21 1 1
+      103 GETTABLEKS                       R22 R0 K31 ["Src"]
+      105 GETTABLEKS                       R22 R22 K34 ["Resources"]
+      107 GETTABLEKS                       R22 R22 K36 ["Localization"]
+      109 GETTABLEKS                       R22 R22 K37 ["SourceStrings"]
+      111 GETTABLEKS                       R23 R0 K31 ["Src"]
+      113 GETTABLEKS                       R23 R23 K34 ["Resources"]
+      115 GETTABLEKS                       R23 R23 K36 ["Localization"]
+      117 GETTABLEKS                       R23 R23 K38 ["LocalizedStrings"]
+      119 GETTABLEKS                       R24 R0 K31 ["Src"]
+      121 GETTABLEKS                       R24 R24 K19 ["Components"]
+      123 GETIMPORT                        R25 K8 [require]
+      125 GETTABLEKS                       R26 R24 K39 ["PermissionsView"]
+      127 CALL                             R25 1 1
+      128 GETIMPORT                        R26 K8 [require]
+      130 GETTABLEKS                       R27 R24 K40 ["SaveToRobloxView"]
+      132 CALL                             R26 1 1
+      133 GETTABLEKS                       R27 R3 K41 ["PureComponent"]
+      135 LOADK                            R29 K42 ["MainPlugin"]
+      136 NAMECALL                         R27 R27 K43 ["extend"]
+      138 CALL                             R27 2 1
+      139 GETIMPORT                        R28 K8 [require]
+      141 GETTABLEKS                       R29 R0 K31 ["Src"]
+      143 GETTABLEKS                       R29 R29 K44 ["Networking"]
+      145 GETTABLEKS                       R29 R29 K44 ["Networking"]
+      147 CALL                             R28 1 1
+      148 GETIMPORT                        R29 K8 [require]
+      150 GETTABLEKS                       R30 R0 K31 ["Src"]
+      152 GETTABLEKS                       R30 R30 K45 ["Controllers"]
+      154 GETTABLEKS                       R30 R30 K46 ["GroupMetadataController"]
+      156 CALL                             R29 1 1
+      157 GETIMPORT                        R30 K8 [require]
+      159 GETTABLEKS                       R31 R0 K31 ["Src"]
+      161 GETTABLEKS                       R31 R31 K45 ["Controllers"]
+      163 GETTABLEKS                       R31 R31 K47 ["GroupRolePermissionsController"]
+      165 CALL                             R30 1 1
+      166 GETIMPORT                        R31 K8 [require]
+      168 GETTABLEKS                       R32 R0 K31 ["Src"]
+      170 GETTABLEKS                       R32 R32 K45 ["Controllers"]
+      172 GETTABLEKS                       R32 R32 K48 ["GamePermissionsController"]
+      174 CALL                             R31 1 1
+      175 GETTABLEKS                       R33 R2 K49 ["fflagAddPlayTesterPermission"]
+      177 JUMPIFNOT                        R33 ; [+10]
+      178 GETIMPORT                        R32 K8 [require]
+      180 GETTABLEKS                       R33 R0 K31 ["Src"]
+      182 GETTABLEKS                       R33 R33 K45 ["Controllers"]
+      184 GETTABLEKS                       R33 R33 K50 ["PlayTestersController"]
+      186 CALL                             R32 1 1
+      187 JUMP                             ; [+1]
+      188 LOADNIL                          R32
+      189 GETTABLEKS                       R34 R2 K49 ["fflagAddPlayTesterPermission"]
+      191 JUMPIFNOT                        R34 ; [+10]
+      192 GETIMPORT                        R33 K8 [require]
+      194 GETTABLEKS                       R34 R0 K31 ["Src"]
+      196 GETTABLEKS                       R34 R34 K45 ["Controllers"]
+      198 GETTABLEKS                       R34 R34 K51 ["ShareLinksController"]
+      200 CALL                             R33 1 1
+      201 JUMP                             ; [+1]
+      202 LOADNIL                          R33
+      203 GETIMPORT                        R34 K8 [require]
+      205 GETTABLEKS                       R35 R0 K31 ["Src"]
+      207 GETTABLEKS                       R35 R35 K45 ["Controllers"]
+      209 GETTABLEKS                       R35 R35 K52 ["GranularPermissionsController"]
+      211 CALL                             R34 1 1
+      212 GETIMPORT                        R35 K8 [require]
+      214 GETTABLEKS                       R36 R0 K31 ["Src"]
+      216 GETTABLEKS                       R36 R36 K45 ["Controllers"]
+      218 GETTABLEKS                       R36 R36 K53 ["EarlyTesterController"]
+      220 CALL                             R35 1 1
+      221 GETIMPORT                        R36 K8 [require]
+      223 GETTABLEKS                       R37 R0 K31 ["Src"]
+      225 GETTABLEKS                       R37 R37 K45 ["Controllers"]
+      227 GETTABLEKS                       R37 R37 K54 ["GameMetadataController"]
+      229 CALL                             R36 1 1
+      230 GETIMPORT                        R37 K8 [require]
+      232 GETTABLEKS                       R38 R0 K31 ["Src"]
+      234 GETTABLEKS                       R38 R38 K45 ["Controllers"]
+      236 GETTABLEKS                       R38 R38 K55 ["SocialController"]
+      238 CALL                             R37 1 1
+      239 GETIMPORT                        R38 K8 [require]
+      241 GETTABLEKS                       R39 R0 K31 ["Src"]
+      243 GETTABLEKS                       R39 R39 K15 ["Util"]
+      245 GETTABLEKS                       R39 R39 K56 ["IsLikelyCollaboratorPrefetchEnabled"]
+      247 CALL                             R38 1 1
+      248 MOVE                             R39 R38
+      249 CALL                             R39 0 1
+      250 LOADNIL                          R40
+      251 JUMPIFNOT                        R39 ; [+10]
+      252 GETIMPORT                        R41 K8 [require]
+      254 GETTABLEKS                       R42 R0 K31 ["Src"]
+      256 GETTABLEKS                       R42 R42 K45 ["Controllers"]
+      258 GETTABLEKS                       R42 R42 K57 ["LikelyCollaboratorsController"]
+      260 CALL                             R41 1 1
+      261 MOVE                             R40 R41
+      262 GETIMPORT                        R41 K8 [require]
+      264 GETTABLEKS                       R42 R0 K31 ["Src"]
+      266 GETTABLEKS                       R42 R42 K58 ["Actions"]
+      268 GETTABLEKS                       R42 R42 K59 ["ResetStore"]
+      270 CALL                             R41 1 1
+      271 GETIMPORT                        R42 K4 [game]
+      273 LOADK                            R44 K60 ["StudioService"]
+      274 NAMECALL                         R42 R42 K61 ["GetService"]
+      276 CALL                             R42 2 1
+      277 GETIMPORT                        R43 K8 [require]
+      279 GETTABLEKS                       R44 R0 K31 ["Src"]
+      281 GETTABLEKS                       R44 R44 K44 ["Networking"]
+      283 GETTABLEKS                       R44 R44 K62 ["Http"]
+      285 CALL                             R43 1 1
+      286 GETIMPORT                        R44 K4 [game]
+      288 LOADK                            R46 K63 ["HttpService"]
+      289 NAMECALL                         R44 R44 K61 ["GetService"]
+      291 CALL                             R44 2 1
+      292 GETIMPORT                        R45 K8 [require]
+      294 GETTABLEKS                       R46 R0 K31 ["Src"]
+      296 GETTABLEKS                       R46 R46 K15 ["Util"]
+      298 GETTABLEKS                       R46 R46 K64 ["IsTeamCreateEnabled"]
+      300 CALL                             R45 1 1
+      301 GETIMPORT                        R46 K8 [require]
+      303 GETTABLEKS                       R47 R0 K11 ["Packages"]
+      305 GETTABLEKS                       R47 R47 K65 ["TelemetryProtocol"]
+      307 CALL                             R46 1 1
+      308 GETTABLEKS                       R47 R46 K66 ["new"]
+      310 CALL                             R47 0 1
+      311 GETIMPORT                        R48 K4 [game]
+      313 LOADK                            R50 K67 ["AddVerifyAgeActionToLogoutMenu"]
+      314 NAMECALL                         R48 R48 K6 ["GetFastFlag"]
+      316 CALL                             R48 2 1
+      317 GETIMPORT                        R49 K4 [game]
+      319 LOADK                            R51 K68 ["UpsellCollabSafety2"]
+      320 NAMECALL                         R49 R49 K6 ["GetFastFlag"]
+      322 CALL                             R49 2 1
+      323 GETIMPORT                        R50 K8 [require]
+      325 GETTABLEKS                       R51 R0 K31 ["Src"]
+      327 GETTABLEKS                       R51 R51 K15 ["Util"]
+      329 GETTABLEKS                       R51 R51 K69 ["Telemetry"]
+      331 GETTABLEKS                       R51 R51 K70 ["FetchAMPStatusFailureEvent"]
+      333 CALL                             R50 1 1
+      334 GETIMPORT                        R51 K8 [require]
+      336 GETTABLEKS                       R52 R0 K31 ["Src"]
+      338 GETTABLEKS                       R52 R52 K15 ["Util"]
+      340 GETTABLEKS                       R52 R52 K69 ["Telemetry"]
+      342 GETTABLEKS                       R52 R52 K71 ["SafetyUpsellBannerShownEvent"]
+      344 CALL                             R51 1 1
+      345 DUPTABLE                         R52 K77 [{["Uri"], ["Text"] = "placeholder", ["Enabled"] = True}]
+      346 DUPTABLE                         R53 K86 [{["DataModel"] = "Standalone", ["PluginId"] = "LogoutMenu", ["Category"] = "Settings", ["ItemId"] = "UserIsAMPAgeVerified"}]
+      347 SETTABLEKS                       R53 R52 K72 ["Uri"]
+      349 GETIMPORT                        R53 K4 [game]
+      351 LOADK                            R55 K87 ["UpsellTreatAMPErrorAsShowBanner"]
+      352 NAMECALL                         R53 R53 K6 ["GetFastFlag"]
+      354 CALL                             R53 2 1
+      355 GETIMPORT                        R54 K4 [game]
+      357 LOADK                            R56 K88 ["UpsellTreatAMPActionableAsShowBanner"]
+      358 NAMECALL                         R54 R54 K6 ["GetFastFlag"]
+      360 CALL                             R54 2 1
+      361 GETIMPORT                        R55 K4 [game]
+      363 LOADK                            R57 K89 ["UpsellCollabTrustedConnection2"]
+      364 NAMECALL                         R55 R55 K6 ["GetFastFlag"]
+      366 CALL                             R55 2 1
+      367 NEWCLOSURE                       R56 P0
+      368 CAPTURE                          VAL R17
+      369 CAPTURE                          VAL R41
+      370 CAPTURE                          VAL R3
+      371 CAPTURE                          VAL R28
+      372 CAPTURE                          VAL R2
+      373 CAPTURE                          VAL R33
+      374 CAPTURE                          VAL R7
+      375 CAPTURE                          VAL R29
+      376 CAPTURE                          VAL R30
+      377 CAPTURE                          VAL R31
+      378 CAPTURE                          VAL R34
+      379 CAPTURE                          VAL R35
+      380 CAPTURE                          VAL R36
+      381 CAPTURE                          VAL R37
+      382 CAPTURE                          VAL R39
+      383 CAPTURE                          REF R40
+      384 CAPTURE                          VAL R32
+      385 CAPTURE                          VAL R6
+      386 CAPTURE                          VAL R4
+      387 CAPTURE                          VAL R20
+      388 CAPTURE                          VAL R16
+      389 CAPTURE                          VAL R22
+      390 CAPTURE                          VAL R23
+      391 CAPTURE                          VAL R9
+      392 CAPTURE                          VAL R12
+      393 CAPTURE                          VAL R11
+      394 CAPTURE                          VAL R55
+      395 CAPTURE                          VAL R45
+      396 CAPTURE                          VAL R43
+      397 CAPTURE                          VAL R44
+      398 CAPTURE                          VAL R47
+      399 CAPTURE                          VAL R50
+      400 CAPTURE                          VAL R42
+      401 CAPTURE                          VAL R53
+      402 CAPTURE                          VAL R54
+      403 CAPTURE                          VAL R48
+      404 CAPTURE                          VAL R52
+      405 CAPTURE                          VAL R51
+      406 SETTABLEKS                       R56 R27 K90 ["init"]
+      408 DUPCLOSURE                       R56 K91 [PROTO_21]
+      409 CAPTURE                          VAL R2
+      410 CAPTURE                          VAL R45
+      411 CAPTURE                          VAL R49
+      412 CAPTURE                          VAL R55
+      413 SETTABLEKS                       R56 R27 K92 ["didUpdate"]
+      415 DUPCLOSURE                       R56 K93 [PROTO_22]
+      416 SETTABLEKS                       R56 R27 K94 ["componentWillUnmount"]
+      418 DUPCLOSURE                       R56 K95 [PROTO_23]
+      419 CAPTURE                          VAL R21
+      420 CAPTURE                          VAL R8
+      421 CAPTURE                          VAL R10
+      422 CAPTURE                          VAL R2
+      423 CAPTURE                          VAL R3
+      424 CAPTURE                          VAL R25
+      425 CAPTURE                          VAL R49
+      426 CAPTURE                          VAL R55
+      427 CAPTURE                          VAL R26
+      428 CAPTURE                          VAL R16
+      429 CAPTURE                          VAL R19
+      430 CAPTURE                          VAL R18
+      431 CAPTURE                          VAL R14
+      432 CAPTURE                          VAL R1
+      433 CAPTURE                          VAL R15
+      434 SETTABLEKS                       R56 R27 K96 ["render"]
+      436 CLOSEUPVALS                      R40
+      437 RETURN                           R27 1

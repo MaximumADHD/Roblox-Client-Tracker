@@ -1,29 +1,35 @@
 PROTO_0:
         0 GETTABLEKS                       R1 R0 K0 ["EarlyTesters"]
-        2 JUMPIFNOTEQKNIL                  R1 ; [+3]
-        4 LOADB                            R2 0
-        5 RETURN                           R2 1
-        6 GETTABLEKS                       R2 R1 K1 ["PendingMembers"]
-        8 LOADNIL                          R3
-        9 LOADNIL                          R4
-       10 FORGPREP                         R2
-       11 LOADB                            R7 1
-       12 GETTABLEKS                       R8 R1 K2 ["Mode"]
-       14 GETUPVAL                         R9 0
-       15 GETTABLEKS                       R9 R9 K3 ["CreatingNew"]
-       17 JUMPIFEQ                         R8 R9 ; [+5]
-       19 GETTABLEKS                       R9 R1 K4 ["ExistingMemberIds"]
-       21 GETTABLE                         R8 R9 R5
-       22 NOT                              R7 R8
-       23 JUMPIFNOT                        R7 ; [+7]
-       24 GETTABLEKS                       R9 R1 K5 ["MemberEligibility"]
-       26 GETTABLE                         R8 R9 R5
-       27 JUMPIFNOTEQKNIL                  R8 ; [+3]
-       29 LOADB                            R8 1
-       30 RETURN                           R8 1
-       31 FORGLOOP                         R2 1 ; [-21]
-       33 LOADB                            R2 0
-       34 RETURN                           R2 1
+        2 GETUPVAL                         R2 0
+        3 GETTABLEKS                       R2 R2 K1 ["fflagEarlyTesterEligibilityFilter"]
+        5 JUMPIFNOT                        R2 ; [+6]
+        6 GETUPVAL                         R2 0
+        7 GETTABLEKS                       R2 R2 K2 ["fflagAddPlayTesterPermission"]
+        9 JUMPIFNOT                        R2 ; [+2]
+       10 JUMPIFNOTEQKNIL                  R1 ; [+3]
+       12 LOADB                            R2 0
+       13 RETURN                           R2 1
+       14 GETTABLEKS                       R2 R1 K3 ["PendingMembers"]
+       16 LOADNIL                          R3
+       17 LOADNIL                          R4
+       18 FORGPREP                         R2
+       19 LOADB                            R7 1
+       20 GETTABLEKS                       R8 R1 K4 ["Mode"]
+       22 GETUPVAL                         R9 1
+       23 GETTABLEKS                       R9 R9 K5 ["CreatingNew"]
+       25 JUMPIFEQ                         R8 R9 ; [+5]
+       27 GETTABLEKS                       R9 R1 K6 ["ExistingMemberIds"]
+       29 GETTABLE                         R8 R9 R5
+       30 NOT                              R7 R8
+       31 JUMPIFNOT                        R7 ; [+7]
+       32 GETTABLEKS                       R9 R1 K7 ["MemberEligibility"]
+       34 GETTABLE                         R8 R9 R5
+       35 JUMPIFNOTEQKNIL                  R8 ; [+3]
+       37 LOADB                            R8 1
+       38 RETURN                           R8 1
+       39 FORGLOOP                         R2 1 ; [-21]
+       41 LOADB                            R2 0
+       42 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -32,10 +38,15 @@ MAIN:
         5 GETTABLEKS                       R0 R0 K2 ["Parent"]
         7 GETTABLEKS                       R0 R0 K2 ["Parent"]
         9 GETIMPORT                        R1 K4 [require]
-       11 GETTABLEKS                       R2 R0 K5 ["Src"]
-       13 GETTABLEKS                       R2 R2 K6 ["Util"]
-       15 GETTABLEKS                       R2 R2 K7 ["EarlyTesterMode"]
-       17 CALL                             R1 1 1
-       18 DUPCLOSURE                       R2 K8 [PROTO_0]
-       19 CAPTURE                          VAL R1
-       20 RETURN                           R2 1
+       11 GETTABLEKS                       R2 R0 K5 ["Bin"]
+       13 GETTABLEKS                       R2 R2 K6 ["defineLuaFlags"]
+       15 CALL                             R1 1 1
+       16 GETIMPORT                        R2 K4 [require]
+       18 GETTABLEKS                       R3 R0 K7 ["Src"]
+       20 GETTABLEKS                       R3 R3 K8 ["Util"]
+       22 GETTABLEKS                       R3 R3 K9 ["EarlyTesterMode"]
+       24 CALL                             R2 1 1
+       25 DUPCLOSURE                       R3 K10 [PROTO_0]
+       26 CAPTURE                          VAL R1
+       27 CAPTURE                          VAL R2
+       28 RETURN                           R3 1

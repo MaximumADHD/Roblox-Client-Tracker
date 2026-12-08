@@ -571,145 +571,153 @@ PROTO_14:
       355 CALL                             R39 2 1
       356 SETTABLEKS                       R39 R38 K96 ["TimelineBorder"]
       358 MOVE                             R39 R27
-      359 JUMPIFNOT                        R39 ; [+33]
+      359 JUMPIFNOT                        R39 ; [+37]
       360 GETUPVAL                         R39 1
       361 GETTABLEKS                       R39 R39 K34 ["createElement"]
       363 GETUPVAL                         R40 7
       364 DUPTABLE                         R41 K117 [{["Position"], ["AnchorPoint"], ["Height"], ["ShowHead"] = True, ["HeadSize"], ["ZIndex"] = 3, ["Thickness"] = 1}]
-      365 GETIMPORT                        R42 K119 [UDim2.fromOffset]
-      367 GETTABLEKS                       R43 R0 K120 ["getPlayheadPositionX"]
-      369 CALL                             R43 0 1
-      370 LOADN                            R44 0
-      371 CALL                             R42 2 1
-      372 SETTABLEKS                       R42 R41 K102 ["Position"]
-      374 GETIMPORT                        R42 K26 [Vector2.new]
-      376 LOADK                            R43 K107 [0.5]
-      377 LOADN                            R44 0
-      378 CALL                             R42 2 1
-      379 SETTABLEKS                       R42 R41 K110 ["AnchorPoint"]
-      381 GETTABLEKS                       R42 R24 K121 ["Y"]
-      383 SETTABLEKS                       R42 R41 K111 ["Height"]
-      385 GETIMPORT                        R42 K119 [UDim2.fromOffset]
-      387 LOADN                            R43 5
-      388 LOADN                            R44 5
-      389 CALL                             R42 2 1
-      390 SETTABLEKS                       R42 R41 K114 ["HeadSize"]
-      392 CALL                             R39 2 1
-      393 SETTABLEKS                       R39 R38 K97 ["Scrubber"]
-      395 GETUPVAL                         R39 1
-      396 GETTABLEKS                       R39 R39 K34 ["createElement"]
-      398 GETUPVAL                         R40 8
-      399 DUPTABLE                         R41 K129 [{["Size"], ["Position"], ["Direction"], ["ZIndex"] = 4, ["LayoutOrder"] = 2, ["ContainerSize"], ["AdjustScrollZoom"], ["Scroll"], ["Zoom"], ["Min"]}]
-      400 GETIMPORT                        R42 K119 [UDim2.fromOffset]
-      402 GETTABLEKS                       R45 R24 K130 ["X"]
-      404 GETUPVAL                         R46 0
-      405 GETTABLEKS                       R46 R46 K131 ["SCROLL_BAR_PADDING"]
-      407 SUB                              R44 R45 R46
-      408 ADDK                             R43 R44 K78 [1]
-      409 GETUPVAL                         R44 0
-      410 GETTABLEKS                       R44 R44 K84 ["SCROLL_BAR_SIZE"]
-      412 CALL                             R42 2 1
-      413 SETTABLEKS                       R42 R41 K14 ["Size"]
-      415 GETIMPORT                        R42 K82 [UDim2.new]
-      417 LOADN                            R43 0
-      418 LOADN                            R44 0
-      419 LOADN                            R45 1
-      420 GETUPVAL                         R47 0
-      421 GETTABLEKS                       R47 R47 K84 ["SCROLL_BAR_SIZE"]
-      423 MINUS                            R46 R47
-      424 CALL                             R42 4 1
-      425 SETTABLEKS                       R42 R41 K102 ["Position"]
-      427 GETUPVAL                         R42 8
-      428 GETTABLEKS                       R42 R42 K132 ["HORIZONTAL"]
-      430 SETTABLEKS                       R42 R41 K122 ["Direction"]
-      432 GETIMPORT                        R42 K26 [Vector2.new]
-      434 GETTABLEKS                       R43 R24 K130 ["X"]
-      436 GETTABLEKS                       R44 R24 K121 ["Y"]
-      438 CALL                             R42 2 1
-      439 SETTABLEKS                       R42 R41 K124 ["ContainerSize"]
-      441 GETTABLEKS                       R42 R1 K133 ["SetHorizontalScrollZoom"]
-      443 SETTABLEKS                       R42 R41 K125 ["AdjustScrollZoom"]
-      445 SETTABLEKS                       R9 R41 K126 ["Scroll"]
-      447 SETTABLEKS                       R10 R41 K127 ["Zoom"]
-      449 GETTABLEKS                       R43 R25 K130 ["X"]
-      451 ADDK                             R42 R43 K78 [1]
-      452 SETTABLEKS                       R42 R41 K128 ["Min"]
-      454 CALL                             R39 2 1
-      455 SETTABLEKS                       R39 R38 K98 ["HorizontalZoomBar"]
-      457 MOVE                             R39 R29
-      458 JUMPIFNOT                        R39 ; [+79]
-      459 GETUPVAL                         R39 1
-      460 GETTABLEKS                       R39 R39 K34 ["createElement"]
-      462 GETUPVAL                         R40 8
-      463 DUPTABLE                         R41 K129 [{["Size"], ["Position"], ["Direction"], ["ZIndex"] = 4, ["LayoutOrder"] = 2, ["ContainerSize"], ["AdjustScrollZoom"], ["Scroll"], ["Zoom"], ["Min"]}]
-      464 GETIMPORT                        R42 K119 [UDim2.fromOffset]
-      466 GETUPVAL                         R43 0
-      467 GETTABLEKS                       R43 R43 K84 ["SCROLL_BAR_SIZE"]
-      469 GETTABLEKS                       R48 R24 K121 ["Y"]
-      471 GETUPVAL                         R49 0
-      472 GETTABLEKS                       R49 R49 K84 ["SCROLL_BAR_SIZE"]
-      474 SUB                              R47 R48 R49
-      475 GETUPVAL                         R48 0
-      476 GETTABLEKS                       R48 R48 K131 ["SCROLL_BAR_PADDING"]
-      478 SUB                              R46 R47 R48
-      479 GETUPVAL                         R47 0
-      480 GETTABLEKS                       R47 R47 K83 ["TIMELINE_HEIGHT"]
-      482 SUB                              R45 R46 R47
-      483 ADDK                             R44 R45 K78 [1]
-      484 CALL                             R42 2 1
-      485 SETTABLEKS                       R42 R41 K14 ["Size"]
-      487 GETIMPORT                        R42 K82 [UDim2.new]
-      489 LOADN                            R43 1
-      490 LOADN                            R44 0
-      491 LOADN                            R45 0
-      492 GETUPVAL                         R46 0
-      493 GETTABLEKS                       R46 R46 K83 ["TIMELINE_HEIGHT"]
-      495 CALL                             R42 4 1
-      496 SETTABLEKS                       R42 R41 K102 ["Position"]
-      498 GETUPVAL                         R42 8
-      499 GETTABLEKS                       R42 R42 K134 ["VERTICAL"]
-      501 SETTABLEKS                       R42 R41 K122 ["Direction"]
-      503 GETIMPORT                        R42 K26 [Vector2.new]
-      505 GETTABLEKS                       R43 R24 K130 ["X"]
-      507 GETTABLEKS                       R46 R24 K121 ["Y"]
-      509 GETUPVAL                         R47 0
-      510 GETTABLEKS                       R47 R47 K84 ["SCROLL_BAR_SIZE"]
-      512 SUB                              R45 R46 R47
-      513 GETUPVAL                         R46 0
-      514 GETTABLEKS                       R46 R46 K83 ["TIMELINE_HEIGHT"]
-      516 SUB                              R44 R45 R46
-      517 CALL                             R42 2 1
-      518 SETTABLEKS                       R42 R41 K124 ["ContainerSize"]
-      520 GETTABLEKS                       R42 R1 K135 ["SetVerticalScrollZoom"]
-      522 SETTABLEKS                       R42 R41 K125 ["AdjustScrollZoom"]
-      524 SETTABLEKS                       R11 R41 K126 ["Scroll"]
-      526 SETTABLEKS                       R12 R41 K127 ["Zoom"]
-      528 GETTABLEKS                       R44 R25 K121 ["Y"]
-      530 GETUPVAL                         R45 0
-      531 GETTABLEKS                       R45 R45 K83 ["TIMELINE_HEIGHT"]
-      533 ADD                              R43 R44 R45
-      534 ADDK                             R42 R43 K78 [1]
-      535 SETTABLEKS                       R42 R41 K128 ["Min"]
-      537 CALL                             R39 2 1
-      538 SETTABLEKS                       R39 R38 K99 ["VerticalZoomBar"]
-      540 GETUPVAL                         R39 1
-      541 GETTABLEKS                       R39 R39 K34 ["createElement"]
-      543 GETUPVAL                         R40 9
-      544 DUPTABLE                         R41 K138 [{"OnKeyPressed", "OnKeyReleased"}]
-      545 NEWCLOSURE                       R42 P0
-      546 CAPTURE                          UPVAL U10
-      547 CAPTURE                          VAL R0
-      548 SETTABLEKS                       R42 R41 K136 ["OnKeyPressed"]
-      550 NEWCLOSURE                       R42 P1
-      551 CAPTURE                          UPVAL U10
-      552 CAPTURE                          VAL R0
-      553 SETTABLEKS                       R42 R41 K137 ["OnKeyReleased"]
-      555 CALL                             R39 2 1
-      556 SETTABLEKS                       R39 R38 K100 ["KeyboardListener"]
-      558 CALL                             R35 3 1
-      559 SETTABLEKS                       R35 R34 K51 ["IgnoreLayout"]
-      561 CALL                             R31 3 -1
-      562 RETURN                           R31 -1
+      365 GETIMPORT                        R42 K82 [UDim2.new]
+      367 LOADN                            R43 0
+      368 GETTABLEKS                       R44 R0 K118 ["getPlayheadPositionX"]
+      370 CALL                             R44 0 1
+      371 LOADN                            R45 0
+      372 LOADN                            R46 0
+      373 CALL                             R42 4 1
+      374 SETTABLEKS                       R42 R41 K102 ["Position"]
+      376 GETIMPORT                        R42 K26 [Vector2.new]
+      378 LOADK                            R43 K107 [0.5]
+      379 LOADN                            R44 0
+      380 CALL                             R42 2 1
+      381 SETTABLEKS                       R42 R41 K110 ["AnchorPoint"]
+      383 GETTABLEKS                       R42 R24 K119 ["Y"]
+      385 SETTABLEKS                       R42 R41 K111 ["Height"]
+      387 GETIMPORT                        R42 K82 [UDim2.new]
+      389 LOADN                            R43 0
+      390 LOADN                            R44 5
+      391 LOADN                            R45 0
+      392 LOADN                            R46 5
+      393 CALL                             R42 4 1
+      394 SETTABLEKS                       R42 R41 K114 ["HeadSize"]
+      396 CALL                             R39 2 1
+      397 SETTABLEKS                       R39 R38 K97 ["Scrubber"]
+      399 GETUPVAL                         R39 1
+      400 GETTABLEKS                       R39 R39 K34 ["createElement"]
+      402 GETUPVAL                         R40 8
+      403 DUPTABLE                         R41 K127 [{["Size"], ["Position"], ["Direction"], ["ZIndex"] = 4, ["LayoutOrder"] = 2, ["ContainerSize"], ["AdjustScrollZoom"], ["Scroll"], ["Zoom"], ["Min"]}]
+      404 GETIMPORT                        R42 K82 [UDim2.new]
+      406 LOADN                            R43 0
+      407 GETTABLEKS                       R46 R24 K128 ["X"]
+      409 GETUPVAL                         R47 0
+      410 GETTABLEKS                       R47 R47 K129 ["SCROLL_BAR_PADDING"]
+      412 SUB                              R45 R46 R47
+      413 ADDK                             R44 R45 K78 [1]
+      414 LOADN                            R45 0
+      415 GETUPVAL                         R46 0
+      416 GETTABLEKS                       R46 R46 K84 ["SCROLL_BAR_SIZE"]
+      418 CALL                             R42 4 1
+      419 SETTABLEKS                       R42 R41 K14 ["Size"]
+      421 GETIMPORT                        R42 K82 [UDim2.new]
+      423 LOADN                            R43 0
+      424 LOADN                            R44 0
+      425 LOADN                            R45 1
+      426 GETUPVAL                         R47 0
+      427 GETTABLEKS                       R47 R47 K84 ["SCROLL_BAR_SIZE"]
+      429 MINUS                            R46 R47
+      430 CALL                             R42 4 1
+      431 SETTABLEKS                       R42 R41 K102 ["Position"]
+      433 GETUPVAL                         R42 8
+      434 GETTABLEKS                       R42 R42 K130 ["HORIZONTAL"]
+      436 SETTABLEKS                       R42 R41 K120 ["Direction"]
+      438 GETIMPORT                        R42 K26 [Vector2.new]
+      440 GETTABLEKS                       R43 R24 K128 ["X"]
+      442 GETTABLEKS                       R44 R24 K119 ["Y"]
+      444 CALL                             R42 2 1
+      445 SETTABLEKS                       R42 R41 K122 ["ContainerSize"]
+      447 GETTABLEKS                       R42 R1 K131 ["SetHorizontalScrollZoom"]
+      449 SETTABLEKS                       R42 R41 K123 ["AdjustScrollZoom"]
+      451 SETTABLEKS                       R9 R41 K124 ["Scroll"]
+      453 SETTABLEKS                       R10 R41 K125 ["Zoom"]
+      455 GETTABLEKS                       R43 R25 K128 ["X"]
+      457 ADDK                             R42 R43 K78 [1]
+      458 SETTABLEKS                       R42 R41 K126 ["Min"]
+      460 CALL                             R39 2 1
+      461 SETTABLEKS                       R39 R38 K98 ["HorizontalZoomBar"]
+      463 MOVE                             R39 R29
+      464 JUMPIFNOT                        R39 ; [+81]
+      465 GETUPVAL                         R39 1
+      466 GETTABLEKS                       R39 R39 K34 ["createElement"]
+      468 GETUPVAL                         R40 8
+      469 DUPTABLE                         R41 K127 [{["Size"], ["Position"], ["Direction"], ["ZIndex"] = 4, ["LayoutOrder"] = 2, ["ContainerSize"], ["AdjustScrollZoom"], ["Scroll"], ["Zoom"], ["Min"]}]
+      470 GETIMPORT                        R42 K82 [UDim2.new]
+      472 LOADN                            R43 0
+      473 GETUPVAL                         R44 0
+      474 GETTABLEKS                       R44 R44 K84 ["SCROLL_BAR_SIZE"]
+      476 LOADN                            R45 0
+      477 GETTABLEKS                       R50 R24 K119 ["Y"]
+      479 GETUPVAL                         R51 0
+      480 GETTABLEKS                       R51 R51 K84 ["SCROLL_BAR_SIZE"]
+      482 SUB                              R49 R50 R51
+      483 GETUPVAL                         R50 0
+      484 GETTABLEKS                       R50 R50 K129 ["SCROLL_BAR_PADDING"]
+      486 SUB                              R48 R49 R50
+      487 GETUPVAL                         R49 0
+      488 GETTABLEKS                       R49 R49 K83 ["TIMELINE_HEIGHT"]
+      490 SUB                              R47 R48 R49
+      491 ADDK                             R46 R47 K78 [1]
+      492 CALL                             R42 4 1
+      493 SETTABLEKS                       R42 R41 K14 ["Size"]
+      495 GETIMPORT                        R42 K82 [UDim2.new]
+      497 LOADN                            R43 1
+      498 LOADN                            R44 0
+      499 LOADN                            R45 0
+      500 GETUPVAL                         R46 0
+      501 GETTABLEKS                       R46 R46 K83 ["TIMELINE_HEIGHT"]
+      503 CALL                             R42 4 1
+      504 SETTABLEKS                       R42 R41 K102 ["Position"]
+      506 GETUPVAL                         R42 8
+      507 GETTABLEKS                       R42 R42 K132 ["VERTICAL"]
+      509 SETTABLEKS                       R42 R41 K120 ["Direction"]
+      511 GETIMPORT                        R42 K26 [Vector2.new]
+      513 GETTABLEKS                       R43 R24 K128 ["X"]
+      515 GETTABLEKS                       R46 R24 K119 ["Y"]
+      517 GETUPVAL                         R47 0
+      518 GETTABLEKS                       R47 R47 K84 ["SCROLL_BAR_SIZE"]
+      520 SUB                              R45 R46 R47
+      521 GETUPVAL                         R46 0
+      522 GETTABLEKS                       R46 R46 K83 ["TIMELINE_HEIGHT"]
+      524 SUB                              R44 R45 R46
+      525 CALL                             R42 2 1
+      526 SETTABLEKS                       R42 R41 K122 ["ContainerSize"]
+      528 GETTABLEKS                       R42 R1 K133 ["SetVerticalScrollZoom"]
+      530 SETTABLEKS                       R42 R41 K123 ["AdjustScrollZoom"]
+      532 SETTABLEKS                       R11 R41 K124 ["Scroll"]
+      534 SETTABLEKS                       R12 R41 K125 ["Zoom"]
+      536 GETTABLEKS                       R44 R25 K119 ["Y"]
+      538 GETUPVAL                         R45 0
+      539 GETTABLEKS                       R45 R45 K83 ["TIMELINE_HEIGHT"]
+      541 ADD                              R43 R44 R45
+      542 ADDK                             R42 R43 K78 [1]
+      543 SETTABLEKS                       R42 R41 K126 ["Min"]
+      545 CALL                             R39 2 1
+      546 SETTABLEKS                       R39 R38 K99 ["VerticalZoomBar"]
+      548 GETUPVAL                         R39 1
+      549 GETTABLEKS                       R39 R39 K34 ["createElement"]
+      551 GETUPVAL                         R40 9
+      552 DUPTABLE                         R41 K136 [{"OnKeyPressed", "OnKeyReleased"}]
+      553 NEWCLOSURE                       R42 P0
+      554 CAPTURE                          UPVAL U10
+      555 CAPTURE                          VAL R0
+      556 SETTABLEKS                       R42 R41 K134 ["OnKeyPressed"]
+      558 NEWCLOSURE                       R42 P1
+      559 CAPTURE                          UPVAL U10
+      560 CAPTURE                          VAL R0
+      561 SETTABLEKS                       R42 R41 K135 ["OnKeyReleased"]
+      563 CALL                             R39 2 1
+      564 SETTABLEKS                       R39 R38 K100 ["KeyboardListener"]
+      566 CALL                             R35 3 1
+      567 SETTABLEKS                       R35 R34 K51 ["IgnoreLayout"]
+      569 CALL                             R31 3 -1
+      570 RETURN                           R31 -1
 
 PROTO_15:
         0 DUPTABLE                         R1 K7 [{"AnimationData", "CannotPasteError", "EditorMode", "IsPlaying", "PlayState", "SnapMode", "ReadOnly"}]

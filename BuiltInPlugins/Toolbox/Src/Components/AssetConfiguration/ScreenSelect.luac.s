@@ -41,111 +41,121 @@ PROTO_4:
         5 GETTABLEKS                       R3 R3 K2 ["createElement"]
         7 LOADK                            R4 K3 ["Frame"]
         8 DUPTABLE                         R5 K7 [{["Size"], ["BackgroundTransparency"] = 1}]
-        9 GETIMPORT                        R6 K10 [UDim2.fromScale]
+        9 GETIMPORT                        R6 K10 [UDim2.new]
        11 LOADN                            R7 1
-       12 LOADN                            R8 1
-       13 CALL                             R6 2 1
-       14 SETTABLEKS                       R6 R5 K4 ["Size"]
-       16 DUPTABLE                         R6 K15 [{"AssetConfig", "AssetTypeSelection", "AssetUpload", "AssetUploadResult"}]
-       17 GETUPVAL                         R8 1
-       18 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
-       20 GETTABLEKS                       R8 R8 K17 ["CONFIGURE_ASSET"]
-       22 JUMPIFEQ                         R2 R8 ; [+2]
-       24 LOADB                            R7 0 +1
-       25 LOADB                            R7 1
-       26 JUMPIFNOT                        R7 ; [+46]
-       27 GETUPVAL                         R7 0
-       28 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       30 GETUPVAL                         R8 2
-       31 DUPTABLE                         R9 K25 [{"Size", "assetId", "assetTypeEnum", "onClose", "pluginGui", "owner", "groupId", "setOwner"}]
-       32 GETIMPORT                        R10 K10 [UDim2.fromScale]
-       34 LOADN                            R11 1
-       35 LOADN                            R12 1
-       36 CALL                             R10 2 1
-       37 SETTABLEKS                       R10 R9 K4 ["Size"]
-       39 GETTABLEKS                       R10 R1 K18 ["assetId"]
-       41 SETTABLEKS                       R10 R9 K18 ["assetId"]
-       43 GETUPVAL                         R11 3
-       44 CALL                             R11 0 1
-       45 JUMPIFNOT                        R11 ; [+2]
-       46 LOADNIL                          R10
-       47 JUMP                             ; [+2]
-       48 GETTABLEKS                       R10 R1 K19 ["assetTypeEnum"]
-       50 SETTABLEKS                       R10 R9 K19 ["assetTypeEnum"]
-       52 GETTABLEKS                       R10 R1 K20 ["onClose"]
-       54 SETTABLEKS                       R10 R9 K20 ["onClose"]
-       56 GETTABLEKS                       R10 R1 K21 ["pluginGui"]
-       58 SETTABLEKS                       R10 R9 K21 ["pluginGui"]
-       60 GETTABLEKS                       R10 R1 K22 ["owner"]
-       62 SETTABLEKS                       R10 R9 K22 ["owner"]
-       64 GETTABLEKS                       R10 R1 K23 ["groupId"]
-       66 SETTABLEKS                       R10 R9 K23 ["groupId"]
-       68 GETTABLEKS                       R10 R1 K24 ["setOwner"]
-       70 SETTABLEKS                       R10 R9 K24 ["setOwner"]
-       72 CALL                             R7 2 1
-       73 SETTABLEKS                       R7 R6 K11 ["AssetConfig"]
-       75 GETUPVAL                         R8 1
-       76 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
-       78 GETTABLEKS                       R8 R8 K26 ["ASSET_TYPE_SELECTION"]
-       80 JUMPIFEQ                         R2 R8 ; [+2]
-       82 LOADB                            R7 0 +1
-       83 LOADB                            R7 1
-       84 JUMPIFNOT                        R7 ; [+17]
-       85 GETUPVAL                         R7 0
-       86 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       88 GETUPVAL                         R8 4
-       89 DUPTABLE                         R9 K27 [{"Size", "onClose"}]
-       90 GETIMPORT                        R10 K10 [UDim2.fromScale]
-       92 LOADN                            R11 1
-       93 LOADN                            R12 1
-       94 CALL                             R10 2 1
-       95 SETTABLEKS                       R10 R9 K4 ["Size"]
-       97 GETTABLEKS                       R10 R1 K20 ["onClose"]
-       99 SETTABLEKS                       R10 R9 K20 ["onClose"]
-      101 CALL                             R7 2 1
-      102 SETTABLEKS                       R7 R6 K12 ["AssetTypeSelection"]
-      104 GETUPVAL                         R8 1
-      105 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
-      107 GETTABLEKS                       R8 R8 K28 ["UPLOADING_ASSET"]
-      109 JUMPIFEQ                         R2 R8 ; [+2]
-      111 LOADB                            R7 0 +1
-      112 LOADB                            R7 1
-      113 JUMPIFNOT                        R7 ; [+17]
-      114 GETUPVAL                         R7 0
-      115 GETTABLEKS                       R7 R7 K2 ["createElement"]
-      117 GETUPVAL                         R8 5
-      118 DUPTABLE                         R9 K27 [{"Size", "onClose"}]
-      119 GETIMPORT                        R10 K10 [UDim2.fromScale]
-      121 LOADN                            R11 1
-      122 LOADN                            R12 1
-      123 CALL                             R10 2 1
-      124 SETTABLEKS                       R10 R9 K4 ["Size"]
-      126 GETTABLEKS                       R10 R1 K20 ["onClose"]
-      128 SETTABLEKS                       R10 R9 K20 ["onClose"]
-      130 CALL                             R7 2 1
-      131 SETTABLEKS                       R7 R6 K13 ["AssetUpload"]
-      133 GETUPVAL                         R8 1
-      134 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
-      136 GETTABLEKS                       R8 R8 K29 ["UPLOAD_ASSET_RESULT"]
-      138 JUMPIFEQ                         R2 R8 ; [+2]
-      140 LOADB                            R7 0 +1
-      141 LOADB                            R7 1
-      142 JUMPIFNOT                        R7 ; [+17]
-      143 GETUPVAL                         R7 0
-      144 GETTABLEKS                       R7 R7 K2 ["createElement"]
-      146 GETUPVAL                         R8 6
-      147 DUPTABLE                         R9 K27 [{"Size", "onClose"}]
-      148 GETIMPORT                        R10 K10 [UDim2.fromScale]
-      150 LOADN                            R11 1
-      151 LOADN                            R12 1
-      152 CALL                             R10 2 1
-      153 SETTABLEKS                       R10 R9 K4 ["Size"]
-      155 GETTABLEKS                       R10 R1 K20 ["onClose"]
-      157 SETTABLEKS                       R10 R9 K20 ["onClose"]
-      159 CALL                             R7 2 1
-      160 SETTABLEKS                       R7 R6 K14 ["AssetUploadResult"]
-      162 CALL                             R3 3 -1
-      163 RETURN                           R3 -1
+       12 LOADN                            R8 0
+       13 LOADN                            R9 1
+       14 LOADN                            R10 0
+       15 CALL                             R6 4 1
+       16 SETTABLEKS                       R6 R5 K4 ["Size"]
+       18 DUPTABLE                         R6 K15 [{"AssetConfig", "AssetTypeSelection", "AssetUpload", "AssetUploadResult"}]
+       19 GETUPVAL                         R8 1
+       20 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
+       22 GETTABLEKS                       R8 R8 K17 ["CONFIGURE_ASSET"]
+       24 JUMPIFEQ                         R2 R8 ; [+2]
+       26 LOADB                            R7 0 +1
+       27 LOADB                            R7 1
+       28 JUMPIFNOT                        R7 ; [+48]
+       29 GETUPVAL                         R7 0
+       30 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       32 GETUPVAL                         R8 2
+       33 DUPTABLE                         R9 K25 [{"Size", "assetId", "assetTypeEnum", "onClose", "pluginGui", "owner", "groupId", "setOwner"}]
+       34 GETIMPORT                        R10 K10 [UDim2.new]
+       36 LOADN                            R11 1
+       37 LOADN                            R12 0
+       38 LOADN                            R13 1
+       39 LOADN                            R14 0
+       40 CALL                             R10 4 1
+       41 SETTABLEKS                       R10 R9 K4 ["Size"]
+       43 GETTABLEKS                       R10 R1 K18 ["assetId"]
+       45 SETTABLEKS                       R10 R9 K18 ["assetId"]
+       47 GETUPVAL                         R11 3
+       48 CALL                             R11 0 1
+       49 JUMPIFNOT                        R11 ; [+2]
+       50 LOADNIL                          R10
+       51 JUMP                             ; [+2]
+       52 GETTABLEKS                       R10 R1 K19 ["assetTypeEnum"]
+       54 SETTABLEKS                       R10 R9 K19 ["assetTypeEnum"]
+       56 GETTABLEKS                       R10 R1 K20 ["onClose"]
+       58 SETTABLEKS                       R10 R9 K20 ["onClose"]
+       60 GETTABLEKS                       R10 R1 K21 ["pluginGui"]
+       62 SETTABLEKS                       R10 R9 K21 ["pluginGui"]
+       64 GETTABLEKS                       R10 R1 K22 ["owner"]
+       66 SETTABLEKS                       R10 R9 K22 ["owner"]
+       68 GETTABLEKS                       R10 R1 K23 ["groupId"]
+       70 SETTABLEKS                       R10 R9 K23 ["groupId"]
+       72 GETTABLEKS                       R10 R1 K24 ["setOwner"]
+       74 SETTABLEKS                       R10 R9 K24 ["setOwner"]
+       76 CALL                             R7 2 1
+       77 SETTABLEKS                       R7 R6 K11 ["AssetConfig"]
+       79 GETUPVAL                         R8 1
+       80 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
+       82 GETTABLEKS                       R8 R8 K26 ["ASSET_TYPE_SELECTION"]
+       84 JUMPIFEQ                         R2 R8 ; [+2]
+       86 LOADB                            R7 0 +1
+       87 LOADB                            R7 1
+       88 JUMPIFNOT                        R7 ; [+19]
+       89 GETUPVAL                         R7 0
+       90 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       92 GETUPVAL                         R8 4
+       93 DUPTABLE                         R9 K27 [{"Size", "onClose"}]
+       94 GETIMPORT                        R10 K10 [UDim2.new]
+       96 LOADN                            R11 1
+       97 LOADN                            R12 0
+       98 LOADN                            R13 1
+       99 LOADN                            R14 0
+      100 CALL                             R10 4 1
+      101 SETTABLEKS                       R10 R9 K4 ["Size"]
+      103 GETTABLEKS                       R10 R1 K20 ["onClose"]
+      105 SETTABLEKS                       R10 R9 K20 ["onClose"]
+      107 CALL                             R7 2 1
+      108 SETTABLEKS                       R7 R6 K12 ["AssetTypeSelection"]
+      110 GETUPVAL                         R8 1
+      111 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
+      113 GETTABLEKS                       R8 R8 K28 ["UPLOADING_ASSET"]
+      115 JUMPIFEQ                         R2 R8 ; [+2]
+      117 LOADB                            R7 0 +1
+      118 LOADB                            R7 1
+      119 JUMPIFNOT                        R7 ; [+19]
+      120 GETUPVAL                         R7 0
+      121 GETTABLEKS                       R7 R7 K2 ["createElement"]
+      123 GETUPVAL                         R8 5
+      124 DUPTABLE                         R9 K27 [{"Size", "onClose"}]
+      125 GETIMPORT                        R10 K10 [UDim2.new]
+      127 LOADN                            R11 1
+      128 LOADN                            R12 0
+      129 LOADN                            R13 1
+      130 LOADN                            R14 0
+      131 CALL                             R10 4 1
+      132 SETTABLEKS                       R10 R9 K4 ["Size"]
+      134 GETTABLEKS                       R10 R1 K20 ["onClose"]
+      136 SETTABLEKS                       R10 R9 K20 ["onClose"]
+      138 CALL                             R7 2 1
+      139 SETTABLEKS                       R7 R6 K13 ["AssetUpload"]
+      141 GETUPVAL                         R8 1
+      142 GETTABLEKS                       R8 R8 K16 ["SCREENS"]
+      144 GETTABLEKS                       R8 R8 K29 ["UPLOAD_ASSET_RESULT"]
+      146 JUMPIFEQ                         R2 R8 ; [+2]
+      148 LOADB                            R7 0 +1
+      149 LOADB                            R7 1
+      150 JUMPIFNOT                        R7 ; [+19]
+      151 GETUPVAL                         R7 0
+      152 GETTABLEKS                       R7 R7 K2 ["createElement"]
+      154 GETUPVAL                         R8 6
+      155 DUPTABLE                         R9 K27 [{"Size", "onClose"}]
+      156 GETIMPORT                        R10 K10 [UDim2.new]
+      158 LOADN                            R11 1
+      159 LOADN                            R12 0
+      160 LOADN                            R13 1
+      161 LOADN                            R14 0
+      162 CALL                             R10 4 1
+      163 SETTABLEKS                       R10 R9 K4 ["Size"]
+      165 GETTABLEKS                       R10 R1 K20 ["onClose"]
+      167 SETTABLEKS                       R10 R9 K20 ["onClose"]
+      169 CALL                             R7 2 1
+      170 SETTABLEKS                       R7 R6 K14 ["AssetUploadResult"]
+      172 CALL                             R3 3 -1
+      173 RETURN                           R3 -1
 
 PROTO_5:
         0 MOVE                             R2 R0

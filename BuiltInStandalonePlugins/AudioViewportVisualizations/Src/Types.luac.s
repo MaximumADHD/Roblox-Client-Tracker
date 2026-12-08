@@ -8,12 +8,10 @@ MAIN:
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
        11 GETTABLEKS                       R2 R2 K7 ["Foundation"]
        13 CALL                             R1 1 1
-       14 DUPTABLE                         R2 K11 [{["Playing"] = "Playing", ["Stopped"] = "Stopped", ["Unknown"] = "Unknown"}]
-       15 NEWTABLE                         R3 0 2
-       17 LOADK                            R4 K12 ["AudioEmitter"]
-       18 LOADK                            R5 K13 ["Sound"]
-       19 SETLIST                          R3 R4 2 [1]
-       21 DUPTABLE                         R4 K16 [{"SupportedTypes", "PlayingState"}]
-       22 SETTABLEKS                       R3 R4 K14 ["SupportedTypes"]
-       24 SETTABLEKS                       R2 R4 K15 ["PlayingState"]
-       26 RETURN                           R4 1
+       14 NEWTABLE                         R2 0 2
+       16 LOADK                            R3 K8 ["AudioEmitter"]
+       17 LOADK                            R4 K9 ["Sound"]
+       18 SETLIST                          R2 R3 2 [1]
+       20 DUPTABLE                         R3 K11 [{"SupportedTypes"}]
+       21 SETTABLEKS                       R2 R3 K10 ["SupportedTypes"]
+       23 RETURN                           R3 1

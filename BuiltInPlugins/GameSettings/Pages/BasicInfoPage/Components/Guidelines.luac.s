@@ -203,128 +203,130 @@ PROTO_5:
       204 GETTABLEKS                       R21 R21 K26 ["Dictionary"]
       206 GETTABLEKS                       R21 R21 K27 ["join"]
       208 DUPTABLE                         R22 K60 [{"Size", "Text", "OnClick", "LayoutOrder"}]
-      209 GETIMPORT                        R23 K63 [UDim2.fromOffset]
-      211 GETTABLEKS                       R25 R10 K64 ["X"]
-      213 GETTABLEKS                       R26 R2 K65 ["openQuestionnaireButton"]
-      215 GETTABLEKS                       R26 R26 K66 ["PaddingX"]
-      217 ADD                              R24 R25 R26
-      218 GETTABLEKS                       R26 R10 K67 ["Y"]
-      220 GETTABLEKS                       R27 R2 K65 ["openQuestionnaireButton"]
-      222 GETTABLEKS                       R27 R27 K68 ["PaddingY"]
-      224 ADD                              R25 R26 R27
-      225 CALL                             R23 2 1
-      226 SETTABLEKS                       R23 R22 K58 ["Size"]
-      228 SETTABLEKS                       R9 R22 K33 ["Text"]
-      230 NEWCLOSURE                       R23 P0
-      231 CAPTURE                          VAL R0
-      232 CAPTURE                          UPVAL U7
-      233 CAPTURE                          VAL R4
-      234 SETTABLEKS                       R23 R22 K59 ["OnClick"]
-      236 NAMECALL                         R23 R6 K55 ["getNextOrder"]
-      238 CALL                             R23 1 1
-      239 SETTABLEKS                       R23 R22 K6 ["LayoutOrder"]
-      241 GETTABLEKS                       R23 R2 K65 ["openQuestionnaireButton"]
-      243 CALL                             R21 2 -1
-      244 CALL                             R19 -1 1
-      245 SETTABLEKS                       R19 R18 K44 ["OpenQuestionnaireButton"]
-      247 GETUPVAL                         R19 3
-      248 GETTABLEKS                       R19 R19 K24 ["createElement"]
-      250 GETUPVAL                         R20 8
-      251 DUPTABLE                         R21 K72 [{["Layout"], ["AutomaticSize"], ["Spacing"] = 6, ["LayoutOrder"]}]
-      252 GETIMPORT                        R22 K76 [Enum.FillDirection.Horizontal]
-      254 SETTABLEKS                       R22 R21 K42 ["Layout"]
-      256 GETIMPORT                        R22 K77 [Enum.AutomaticSize.Y]
-      258 SETTABLEKS                       R22 R21 K69 ["AutomaticSize"]
-      260 NAMECALL                         R22 R6 K55 ["getNextOrder"]
-      262 CALL                             R22 1 1
-      263 SETTABLEKS                       R22 R21 K6 ["LayoutOrder"]
-      265 DUPTABLE                         R22 K79 [{"Icon", "Text"}]
-      266 GETTABLEKS                       R24 R1 K11 ["GameGuideline"]
-      268 JUMPIF                           R24 ; [+22]
-      269 GETUPVAL                         R23 3
-      270 GETTABLEKS                       R23 R23 K24 ["createElement"]
-      272 LOADK                            R24 K80 ["ImageLabel"]
-      273 DUPTABLE                         R25 K86 [{["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["Size"], ["LayoutOrder"] = 0}]
-      274 GETTABLEKS                       R26 R2 K87 ["warningIcon"]
-      276 SETTABLEKS                       R26 R25 K83 ["Image"]
-      278 GETTABLEKS                       R26 R2 K88 ["warningColor"]
-      280 SETTABLEKS                       R26 R25 K84 ["ImageColor3"]
-      282 GETIMPORT                        R26 K63 [UDim2.fromOffset]
-      284 LOADN                            R27 16
-      285 LOADN                            R28 16
-      286 CALL                             R26 2 1
-      287 SETTABLEKS                       R26 R25 K58 ["Size"]
-      289 CALL                             R23 2 1
-      290 JUMP                             ; [+1]
-      291 LOADNIL                          R23
-      292 SETTABLEKS                       R23 R22 K78 ["Icon"]
-      294 GETUPVAL                         R23 3
-      295 GETTABLEKS                       R23 R23 K24 ["createElement"]
-      297 GETUPVAL                         R24 9
-      298 GETUPVAL                         R25 4
-      299 GETTABLEKS                       R25 R25 K26 ["Dictionary"]
-      301 GETTABLEKS                       R25 R25 K27 ["join"]
-      303 DUPTABLE                         R26 K99 [{["Text"], ["OnLinkClicked"], ["LinkText"], ["LinkPlaceholder"], ["MaxWidth"], ["TextProps"], ["HorizontalAlignment"], ["TextXAlignment"], ["TextYAlignment"], ["LayoutOrder"] = 1, ["TextWrapped"] = True}]
-      304 GETTABLEKS                       R28 R1 K11 ["GameGuideline"]
-      306 JUMPIFNOT                        R28 ; [+6]
-      307 LOADK                            R29 K8 ["Guidelines"]
-      308 LOADK                            R30 K100 ["RetakeQuestionnaireMaturity"]
-      309 NAMECALL                         R27 R3 K10 ["getText"]
-      311 CALL                             R27 3 1
-      312 JUMP                             ; [+13]
-      313 LOADK                            R29 K8 ["Guidelines"]
-      314 LOADK                            R30 K101 ["UnratedExpPlayabilityWaring"]
-      315 DUPTABLE                         R31 K103 [{"link"}]
-      316 LOADK                            R34 K8 ["Guidelines"]
-      317 LOADK                            R35 K104 ["UnratedExpPlayabilityWaringLink"]
-      318 NAMECALL                         R32 R3 K10 ["getText"]
-      320 CALL                             R32 3 1
-      321 SETTABLEKS                       R32 R31 K102 ["link"]
-      323 NAMECALL                         R27 R3 K10 ["getText"]
-      325 CALL                             R27 4 1
-      326 SETTABLEKS                       R27 R26 K33 ["Text"]
-      328 DUPCLOSURE                       R27 K105 [PROTO_4]
-      329 SETTABLEKS                       R27 R26 K89 ["OnLinkClicked"]
-      331 LOADK                            R29 K8 ["Guidelines"]
-      332 LOADK                            R30 K104 ["UnratedExpPlayabilityWaringLink"]
-      333 NAMECALL                         R27 R3 K10 ["getText"]
-      335 CALL                             R27 3 1
-      336 SETTABLEKS                       R27 R26 K90 ["LinkText"]
-      338 LOADK                            R29 K8 ["Guidelines"]
-      339 LOADK                            R30 K104 ["UnratedExpPlayabilityWaringLink"]
-      340 NAMECALL                         R27 R3 K10 ["getText"]
-      342 CALL                             R27 3 1
-      343 SETTABLEKS                       R27 R26 K91 ["LinkPlaceholder"]
-      345 GETTABLEKS                       R28 R0 K51 ["state"]
-      347 GETTABLEKS                       R28 R28 K107 ["maxChildWidth"]
-      349 SUBK                             R27 R28 K106 [22]
-      350 SETTABLEKS                       R27 R26 K92 ["MaxWidth"]
-      352 GETUPVAL                         R27 4
-      353 GETTABLEKS                       R27 R27 K26 ["Dictionary"]
-      355 GETTABLEKS                       R27 R27 K27 ["join"]
-      357 GETTABLEKS                       R28 R2 K14 ["fontStyle"]
-      359 GETTABLEKS                       R28 R28 K108 ["Warning"]
-      361 DUPTABLE                         R29 K109 [{["BackgroundTransparency"] = 1, ["TextXAlignment"]}]
-      362 GETIMPORT                        R30 K111 [Enum.TextXAlignment.Left]
-      364 SETTABLEKS                       R30 R29 K95 ["TextXAlignment"]
-      366 CALL                             R27 2 1
-      367 SETTABLEKS                       R27 R26 K93 ["TextProps"]
-      369 GETIMPORT                        R27 K112 [Enum.HorizontalAlignment.Left]
-      371 SETTABLEKS                       R27 R26 K94 ["HorizontalAlignment"]
-      373 GETIMPORT                        R27 K111 [Enum.TextXAlignment.Left]
-      375 SETTABLEKS                       R27 R26 K95 ["TextXAlignment"]
-      377 GETIMPORT                        R27 K114 [Enum.TextYAlignment.Top]
-      379 SETTABLEKS                       R27 R26 K96 ["TextYAlignment"]
-      381 GETTABLEKS                       R27 R2 K115 ["guidelinesDescriptionText"]
-      383 CALL                             R25 2 -1
-      384 CALL                             R23 -1 1
-      385 SETTABLEKS                       R23 R22 K33 ["Text"]
-      387 CALL                             R19 3 1
-      388 SETTABLEKS                       R19 R18 K45 ["GuidelinesQuestionnaireInfo"]
-      390 CALL                             R15 3 1
-      391 SETTABLEKS                       R15 R14 K31 ["DescriptionFrame"]
-      393 CALL                             R11 3 -1
-      394 RETURN                           R11 -1
+      209 GETIMPORT                        R23 K62 [UDim2.new]
+      211 LOADN                            R24 0
+      212 GETTABLEKS                       R26 R10 K63 ["X"]
+      214 GETTABLEKS                       R27 R2 K64 ["openQuestionnaireButton"]
+      216 GETTABLEKS                       R27 R27 K65 ["PaddingX"]
+      218 ADD                              R25 R26 R27
+      219 LOADN                            R26 0
+      220 GETTABLEKS                       R28 R10 K66 ["Y"]
+      222 GETTABLEKS                       R29 R2 K64 ["openQuestionnaireButton"]
+      224 GETTABLEKS                       R29 R29 K67 ["PaddingY"]
+      226 ADD                              R27 R28 R29
+      227 CALL                             R23 4 1
+      228 SETTABLEKS                       R23 R22 K58 ["Size"]
+      230 SETTABLEKS                       R9 R22 K33 ["Text"]
+      232 NEWCLOSURE                       R23 P0
+      233 CAPTURE                          VAL R0
+      234 CAPTURE                          UPVAL U7
+      235 CAPTURE                          VAL R4
+      236 SETTABLEKS                       R23 R22 K59 ["OnClick"]
+      238 NAMECALL                         R23 R6 K55 ["getNextOrder"]
+      240 CALL                             R23 1 1
+      241 SETTABLEKS                       R23 R22 K6 ["LayoutOrder"]
+      243 GETTABLEKS                       R23 R2 K64 ["openQuestionnaireButton"]
+      245 CALL                             R21 2 -1
+      246 CALL                             R19 -1 1
+      247 SETTABLEKS                       R19 R18 K44 ["OpenQuestionnaireButton"]
+      249 GETUPVAL                         R19 3
+      250 GETTABLEKS                       R19 R19 K24 ["createElement"]
+      252 GETUPVAL                         R20 8
+      253 DUPTABLE                         R21 K71 [{["Layout"], ["AutomaticSize"], ["Spacing"] = 6, ["LayoutOrder"]}]
+      254 GETIMPORT                        R22 K75 [Enum.FillDirection.Horizontal]
+      256 SETTABLEKS                       R22 R21 K42 ["Layout"]
+      258 GETIMPORT                        R22 K76 [Enum.AutomaticSize.Y]
+      260 SETTABLEKS                       R22 R21 K68 ["AutomaticSize"]
+      262 NAMECALL                         R22 R6 K55 ["getNextOrder"]
+      264 CALL                             R22 1 1
+      265 SETTABLEKS                       R22 R21 K6 ["LayoutOrder"]
+      267 DUPTABLE                         R22 K78 [{"Icon", "Text"}]
+      268 GETTABLEKS                       R24 R1 K11 ["GameGuideline"]
+      270 JUMPIF                           R24 ; [+22]
+      271 GETUPVAL                         R23 3
+      272 GETTABLEKS                       R23 R23 K24 ["createElement"]
+      274 LOADK                            R24 K79 ["ImageLabel"]
+      275 DUPTABLE                         R25 K85 [{["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["Size"], ["LayoutOrder"] = 0}]
+      276 GETTABLEKS                       R26 R2 K86 ["warningIcon"]
+      278 SETTABLEKS                       R26 R25 K82 ["Image"]
+      280 GETTABLEKS                       R26 R2 K87 ["warningColor"]
+      282 SETTABLEKS                       R26 R25 K83 ["ImageColor3"]
+      284 GETIMPORT                        R26 K89 [UDim2.fromOffset]
+      286 LOADN                            R27 16
+      287 LOADN                            R28 16
+      288 CALL                             R26 2 1
+      289 SETTABLEKS                       R26 R25 K58 ["Size"]
+      291 CALL                             R23 2 1
+      292 JUMP                             ; [+1]
+      293 LOADNIL                          R23
+      294 SETTABLEKS                       R23 R22 K77 ["Icon"]
+      296 GETUPVAL                         R23 3
+      297 GETTABLEKS                       R23 R23 K24 ["createElement"]
+      299 GETUPVAL                         R24 9
+      300 GETUPVAL                         R25 4
+      301 GETTABLEKS                       R25 R25 K26 ["Dictionary"]
+      303 GETTABLEKS                       R25 R25 K27 ["join"]
+      305 DUPTABLE                         R26 K100 [{["Text"], ["OnLinkClicked"], ["LinkText"], ["LinkPlaceholder"], ["MaxWidth"], ["TextProps"], ["HorizontalAlignment"], ["TextXAlignment"], ["TextYAlignment"], ["LayoutOrder"] = 1, ["TextWrapped"] = True}]
+      306 GETTABLEKS                       R28 R1 K11 ["GameGuideline"]
+      308 JUMPIFNOT                        R28 ; [+6]
+      309 LOADK                            R29 K8 ["Guidelines"]
+      310 LOADK                            R30 K101 ["RetakeQuestionnaireMaturity"]
+      311 NAMECALL                         R27 R3 K10 ["getText"]
+      313 CALL                             R27 3 1
+      314 JUMP                             ; [+13]
+      315 LOADK                            R29 K8 ["Guidelines"]
+      316 LOADK                            R30 K102 ["UnratedExpPlayabilityWaring"]
+      317 DUPTABLE                         R31 K104 [{"link"}]
+      318 LOADK                            R34 K8 ["Guidelines"]
+      319 LOADK                            R35 K105 ["UnratedExpPlayabilityWaringLink"]
+      320 NAMECALL                         R32 R3 K10 ["getText"]
+      322 CALL                             R32 3 1
+      323 SETTABLEKS                       R32 R31 K103 ["link"]
+      325 NAMECALL                         R27 R3 K10 ["getText"]
+      327 CALL                             R27 4 1
+      328 SETTABLEKS                       R27 R26 K33 ["Text"]
+      330 DUPCLOSURE                       R27 K106 [PROTO_4]
+      331 SETTABLEKS                       R27 R26 K90 ["OnLinkClicked"]
+      333 LOADK                            R29 K8 ["Guidelines"]
+      334 LOADK                            R30 K105 ["UnratedExpPlayabilityWaringLink"]
+      335 NAMECALL                         R27 R3 K10 ["getText"]
+      337 CALL                             R27 3 1
+      338 SETTABLEKS                       R27 R26 K91 ["LinkText"]
+      340 LOADK                            R29 K8 ["Guidelines"]
+      341 LOADK                            R30 K105 ["UnratedExpPlayabilityWaringLink"]
+      342 NAMECALL                         R27 R3 K10 ["getText"]
+      344 CALL                             R27 3 1
+      345 SETTABLEKS                       R27 R26 K92 ["LinkPlaceholder"]
+      347 GETTABLEKS                       R28 R0 K51 ["state"]
+      349 GETTABLEKS                       R28 R28 K108 ["maxChildWidth"]
+      351 SUBK                             R27 R28 K107 [22]
+      352 SETTABLEKS                       R27 R26 K93 ["MaxWidth"]
+      354 GETUPVAL                         R27 4
+      355 GETTABLEKS                       R27 R27 K26 ["Dictionary"]
+      357 GETTABLEKS                       R27 R27 K27 ["join"]
+      359 GETTABLEKS                       R28 R2 K14 ["fontStyle"]
+      361 GETTABLEKS                       R28 R28 K109 ["Warning"]
+      363 DUPTABLE                         R29 K110 [{["BackgroundTransparency"] = 1, ["TextXAlignment"]}]
+      364 GETIMPORT                        R30 K112 [Enum.TextXAlignment.Left]
+      366 SETTABLEKS                       R30 R29 K96 ["TextXAlignment"]
+      368 CALL                             R27 2 1
+      369 SETTABLEKS                       R27 R26 K94 ["TextProps"]
+      371 GETIMPORT                        R27 K113 [Enum.HorizontalAlignment.Left]
+      373 SETTABLEKS                       R27 R26 K95 ["HorizontalAlignment"]
+      375 GETIMPORT                        R27 K112 [Enum.TextXAlignment.Left]
+      377 SETTABLEKS                       R27 R26 K96 ["TextXAlignment"]
+      379 GETIMPORT                        R27 K115 [Enum.TextYAlignment.Top]
+      381 SETTABLEKS                       R27 R26 K97 ["TextYAlignment"]
+      383 GETTABLEKS                       R27 R2 K116 ["guidelinesDescriptionText"]
+      385 CALL                             R25 2 -1
+      386 CALL                             R23 -1 1
+      387 SETTABLEKS                       R23 R22 K33 ["Text"]
+      389 CALL                             R19 3 1
+      390 SETTABLEKS                       R19 R18 K45 ["GuidelinesQuestionnaireInfo"]
+      392 CALL                             R15 3 1
+      393 SETTABLEKS                       R15 R14 K31 ["DescriptionFrame"]
+      395 CALL                             R11 3 -1
+      396 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

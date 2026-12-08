@@ -420,394 +420,404 @@ MAIN:
       496 SETTABLEKS                       R32 R31 K166 ["placeholderText"]
       498 GETTABLEKS                       R32 R18 K197 ["SubBackground2"]
       500 SETTABLEKS                       R32 R31 K97 ["backgroundColor"]
-      502 GETIMPORT                        R32 K57 [UDim2.fromOffset]
-      504 LOADN                            R33 26
-      505 LOADN                            R34 14
-      506 CALL                             R32 2 1
-      507 SETTABLEKS                       R32 R31 K167 ["collabTypeTextPosition"]
-      509 GETIMPORT                        R32 K125 [UDim2.new]
-      511 LOADN                            R33 1
-      512 LOADN                            R34 -28
-      513 LOADN                            R35 0
-      514 LOADN                            R36 14
-      515 CALL                             R32 4 1
-      516 SETTABLEKS                       R32 R31 K168 ["friendsAccessTextPosition"]
-      518 GETTABLEKS                       R32 R18 K104 ["SubText"]
-      520 SETTABLEKS                       R32 R31 K169 ["searchIcon"]
-      522 DUPTABLE                         R32 K206 [{["Image"], ["LabelWidth"] = 20, ["LabelHeight"] = 13, ["FrameWidth"] = 37, ["Width"] = 17, ["Height"] = 10}]
-      523 GETTABLEKS                       R33 R18 K207 ["FriendIcon"]
-      525 SETTABLEKS                       R33 R32 K198 ["Image"]
-      527 SETTABLEKS                       R32 R31 K170 ["friendIcon"]
-      529 DUPTABLE                         R32 K210 [{"imageSelected", "image"}]
-      530 GETTABLEKS                       R33 R18 K104 ["SubText"]
-      532 SETTABLEKS                       R33 R32 K208 ["imageSelected"]
-      534 GETTABLEKS                       R33 R18 K104 ["SubText"]
-      536 SETTABLEKS                       R33 R32 K209 ["image"]
-      538 SETTABLEKS                       R32 R31 K171 ["clearButton"]
-      540 DUPTABLE                         R32 K221 [{["collaboratorTypeText"], ["backgroundColor"], ["itemText"], ["headerText"], ["hovered"], ["item"], ["selected"], ["maxHeight"] = 425, ["eligibilityLabelWidth"] = 100}]
-      541 DUPTABLE                         R33 K108 [{["Font"], ["TextSize"] = 16, ["TextColor3"]}]
-      542 SETTABLEKS                       R28 R33 K38 ["Font"]
-      544 GETTABLEKS                       R34 R18 K133 ["MainText"]
-      546 SETTABLEKS                       R34 R33 K102 ["TextColor3"]
-      548 SETTABLEKS                       R33 R32 K211 ["collaboratorTypeText"]
-      550 GETTABLEKS                       R33 R18 K222 ["InputFieldBackground"]
-      552 SETTABLEKS                       R33 R32 K97 ["backgroundColor"]
-      554 GETTABLEKS                       R33 R18 K133 ["MainText"]
-      556 SETTABLEKS                       R33 R32 K212 ["itemText"]
-      558 GETTABLEKS                       R33 R18 K104 ["SubText"]
-      560 SETTABLEKS                       R33 R32 K213 ["headerText"]
-      562 DUPTABLE                         R33 K223 [{"backgroundColor", "itemText"}]
-      563 GETTABLEKS                       R34 R18 K224 ["Dropdown"]
-      565 SETTABLEKS                       R34 R33 K97 ["backgroundColor"]
-      567 GETTABLEKS                       R34 R18 K133 ["MainText"]
-      569 SETTABLEKS                       R34 R33 K212 ["itemText"]
-      571 SETTABLEKS                       R33 R32 K214 ["hovered"]
-      573 DUPTABLE                         R33 K226 [{["offset"] = 2}]
-      574 SETTABLEKS                       R33 R32 K215 ["item"]
-      576 DUPTABLE                         R33 K227 [{"backgroundColor"}]
-      577 GETTABLEKS                       R34 R18 K228 ["ButtonHover"]
-      579 SETTABLEKS                       R34 R33 K97 ["backgroundColor"]
-      581 SETTABLEKS                       R33 R32 K216 ["selected"]
-      583 SETTABLEKS                       R32 R31 K191 ["dropDown"]
-      585 SETTABLEKS                       R31 R30 K229 ["searchBar"]
-      587 DUPTABLE                         R31 K234 [{["loadingImage"] = "rbxasset://textures/StudioSharedUI/default_group.png", ["loadFailureImage"] = "rbxasset://textures/GameSettings/ModeratedAsset.jpg"}]
-      588 SETTABLEKS                       R31 R30 K235 ["groupThumbnail"]
-      590 DUPTABLE                         R31 K240 [{["background"], ["maskImage"] = "rbxasset://textures/StudioSharedUI/avatarMask.png", ["loadingImage"] = "rbxasset://textures/StudioSharedUI/default_user.png", ["loadFailureImage"] = "rbxasset://textures/GameSettings/ModeratedAsset.jpg"}]
-      591 GETTABLEKS                       R32 R18 K241 ["TableItem"]
-      593 SETTABLEKS                       R32 R31 K236 ["background"]
-      595 SETTABLEKS                       R31 R30 K242 ["subjectThumbnail"]
-      597 DUPTABLE                         R31 K244 [{["Image"] = "rbxasset://textures/ManageCollaborators/OrgRoleIcon_mask.png"}]
-      598 SETTABLEKS                       R31 R30 K245 ["orgRoleThumbnail"]
-      600 DUPTABLE                         R31 K248 [{["button"], ["padding"] = 10, ["width"]}]
-      601 DUPTABLE                         R32 K251 [{["height"] = 50}]
-      602 SETTABLEKS                       R32 R31 K246 ["button"]
-      604 JUMPIFNOT                        R23 ; [+2]
-      605 LOADN                            R32 210
-      606 JUMP                             ; [+1]
-      607 LOADN                            R32 264
-      608 SETTABLEKS                       R32 R31 K247 ["width"]
-      610 SETTABLEKS                       R31 R30 K252 ["selectInput"]
-      612 DUPTABLE                         R31 K257 [{["yPadding"], ["xPadding"] = 25, ["yPaddingNonOwner"] = 35}]
-      613 JUMPIFNOT                        R23 ; [+2]
-      614 LOADN                            R32 20
-      615 JUMP                             ; [+1]
-      616 LOADN                            R32 47
-      617 SETTABLEKS                       R32 R31 K253 ["yPadding"]
-      619 SETTABLEKS                       R31 R30 K258 ["scrollingFrame"]
-      621 DUPTABLE                         R31 K263 [{["boxHeight"] = 45, ["textStyle"], ["InnerTextPosition"]}]
-      622 DUPTABLE                         R32 K108 [{["Font"], ["TextSize"] = 16, ["TextColor3"]}]
-      623 SETTABLEKS                       R28 R32 K38 ["Font"]
-      625 GETTABLEKS                       R33 R18 K64 ["TitlebarText"]
-      627 SETTABLEKS                       R33 R32 K102 ["TextColor3"]
-      629 SETTABLEKS                       R32 R31 K261 ["textStyle"]
-      631 GETIMPORT                        R32 K125 [UDim2.new]
-      633 LOADN                            R33 0
-      634 LOADN                            R34 67
-      635 LOADK                            R35 K126 [0.5]
-      636 LOADN                            R36 0
-      637 CALL                             R32 4 1
-      638 SETTABLEKS                       R32 R31 K262 ["InnerTextPosition"]
-      640 SETTABLEKS                       R31 R30 K264 ["saveMessage"]
-      642 DUPTABLE                         R31 K267 [{"height", "paddingTop", "paddingLeft", "paddingRight"}]
-      643 JUMPIFNOT                        R23 ; [+2]
-      644 LOADN                            R32 50
-      645 JUMP                             ; [+1]
-      646 LOADN                            R32 98
-      647 SETTABLEKS                       R32 R31 K249 ["height"]
-      649 JUMPIFNOT                        R23 ; [+6]
-      650 GETIMPORT                        R32 K150 [UDim.new]
-      652 LOADN                            R33 0
-      653 LOADN                            R34 20
-      654 CALL                             R32 2 1
-      655 JUMP                             ; [+5]
-      656 GETIMPORT                        R32 K150 [UDim.new]
-      658 LOADN                            R33 0
-      659 LOADN                            R34 26
-      660 CALL                             R32 2 1
-      661 SETTABLEKS                       R32 R31 K156 ["paddingTop"]
-      663 GETIMPORT                        R32 K150 [UDim.new]
-      665 LOADN                            R33 0
-      666 LOADN                            R34 67
-      667 CALL                             R32 2 1
-      668 SETTABLEKS                       R32 R31 K265 ["paddingLeft"]
-      670 JUMPIFNOT                        R23 ; [+6]
-      671 GETIMPORT                        R32 K150 [UDim.new]
-      673 LOADN                            R33 0
-      674 LOADN                            R34 22
-      675 CALL                             R32 2 1
-      676 JUMP                             ; [+5]
-      677 GETIMPORT                        R32 K150 [UDim.new]
-      679 LOADN                            R33 0
-      680 LOADN                            R34 75
-      681 CALL                             R32 2 1
-      682 SETTABLEKS                       R32 R31 K266 ["paddingRight"]
-      684 SETTABLEKS                       R31 R30 K268 ["header"]
-      686 DUPTABLE                         R31 K272 [{["font"], ["textSize"] = 40, ["textColor3"]}]
-      687 SETTABLEKS                       R28 R31 K269 ["font"]
-      689 GETTABLEKS                       R32 R18 K64 ["TitlebarText"]
-      691 SETTABLEKS                       R32 R31 K271 ["textColor3"]
-      693 SETTABLEKS                       R31 R30 K273 ["title"]
-      695 DUPTABLE                         R31 K278 [{["height"], ["gradientSize"] = 3, ["gradientTransparency"] = 0.9, ["border"]}]
-      696 JUMPIFNOT                        R23 ; [+2]
-      697 LOADN                            R32 60
-      698 JUMP                             ; [+1]
-      699 LOADN                            R32 65
-      700 SETTABLEKS                       R32 R31 K249 ["height"]
-      702 JUMPIFNOT                        R23 ; [+3]
-      703 GETTABLEKS                       R32 R18 K77 ["Border"]
-      705 JUMP                             ; [+2]
-      706 GETTABLEKS                       R32 R18 K279 ["FooterBorder"]
-      708 SETTABLEKS                       R32 R31 K75 ["border"]
-      710 SETTABLEKS                       R31 R30 K280 ["footer"]
-      712 DUPTABLE                         R31 K283 [{"paddingHorizontal", "paddingTop", "size", "pills"}]
-      713 JUMPIFNOT                        R23 ; [+13]
-      714 JUMPIFNOT                        R26 ; [+6]
-      715 GETIMPORT                        R32 K150 [UDim.new]
-      717 LOADN                            R33 0
-      718 LOADN                            R34 15
-      719 CALL                             R32 2 1
-      720 JUMP                             ; [+11]
-      721 GETIMPORT                        R32 K150 [UDim.new]
-      723 LOADN                            R33 0
-      724 LOADN                            R34 20
-      725 CALL                             R32 2 1
-      726 JUMP                             ; [+5]
-      727 GETIMPORT                        R32 K150 [UDim.new]
-      729 LOADN                            R33 0
-      730 LOADN                            R34 67
-      731 CALL                             R32 2 1
-      732 SETTABLEKS                       R32 R31 K157 ["paddingHorizontal"]
-      734 JUMPIFNOT                        R27 ; [+6]
-      735 GETIMPORT                        R32 K150 [UDim.new]
-      737 LOADN                            R33 0
-      738 LOADN                            R34 20
-      739 CALL                             R32 2 1
-      740 JUMP                             ; [+9]
-      741 JUMPIFNOT                        R24 ; [+7]
-      742 JUMPIFNOT                        R25 ; [+6]
-      743 GETIMPORT                        R32 K150 [UDim.new]
-      745 LOADN                            R33 0
-      746 LOADN                            R34 12
-      747 CALL                             R32 2 1
-      748 JUMP                             ; [+1]
-      749 LOADNIL                          R32
-      750 SETTABLEKS                       R32 R31 K156 ["paddingTop"]
-      752 GETIMPORT                        R32 K125 [UDim2.new]
-      754 LOADN                            R33 1
-      755 LOADN                            R34 0
-      756 LOADN                            R35 0
-      757 JUMPIFNOT                        R27 ; [+2]
-      758 LOADN                            R36 50
-      759 JUMP                             ; [+5]
-      760 JUMPIFNOT                        R24 ; [+3]
-      761 JUMPIFNOT                        R25 ; [+2]
-      762 LOADN                            R36 42
-      763 JUMP                             ; [+1]
-      764 LOADN                            R36 30
-      765 CALL                             R32 4 1
-      766 SETTABLEKS                       R32 R31 K281 ["size"]
-      768 DUPTABLE                         R32 K284 [{"paddingHorizontal", "size"}]
-      769 GETIMPORT                        R33 K150 [UDim.new]
-      771 LOADN                            R34 0
-      772 LOADN                            R35 8
-      773 CALL                             R33 2 1
-      774 SETTABLEKS                       R33 R32 K157 ["paddingHorizontal"]
-      776 GETIMPORT                        R33 K125 [UDim2.new]
-      778 LOADN                            R34 0
-      779 LOADN                            R35 100
-      780 LOADN                            R36 1
-      781 LOADN                            R37 0
-      782 CALL                             R33 4 1
-      783 SETTABLEKS                       R33 R32 K281 ["size"]
-      785 SETTABLEKS                       R32 R31 K282 ["pills"]
-      787 SETTABLEKS                       R31 R30 K285 ["collaboratorFilter"]
-      789 DUPTABLE                         R31 K297 [{["FadeTransparency"] = 0.75, ["groupCollaboratorItem"], ["deleteButton"], ["permissionEditor"], ["collaboratorName"], ["collaboratorSubText"], ["ownerLabel"], ["iconContainerSize"] = 40, ["nonRolesetFrame"], ["rolesetFrame"]}]
-      790 DUPTABLE                         R32 K303 [{["ExpandTextSize"] = 14, ["size"], ["collaboratorItemOffset"] = 16, ["expandablePaneSize"], ["headerComponent"]}]
-      791 JUMPIFNOT                        R23 ; [+6]
-      792 GETIMPORT                        R33 K57 [UDim2.fromOffset]
-      794 LOADN                            R34 750
-      795 LOADN                            R35 60
-      796 CALL                             R33 2 1
-      797 JUMP                             ; [+5]
-      798 GETIMPORT                        R33 K57 [UDim2.fromOffset]
-      800 LOADN                            R34 665
-      801 LOADN                            R35 74
-      802 CALL                             R33 2 1
-      803 SETTABLEKS                       R33 R32 K281 ["size"]
-      805 GETIMPORT                        R33 K125 [UDim2.new]
-      807 LOADN                            R34 1
-      808 LOADN                            R35 0
-      809 LOADN                            R36 0
-      810 LOADN                            R37 34
-      811 CALL                             R33 4 1
-      812 SETTABLEKS                       R33 R32 K301 ["expandablePaneSize"]
-      814 DUPTABLE                         R33 K306 [{"size", "arrowLabel", "textLabel"}]
-      815 GETIMPORT                        R34 K57 [UDim2.fromOffset]
-      817 LOADN                            R35 608
-      818 LOADN                            R36 34
-      819 CALL                             R34 2 1
-      820 SETTABLEKS                       R34 R33 K281 ["size"]
-      822 DUPTABLE                         R34 K308 [{"position", "size"}]
-      823 GETIMPORT                        R35 K125 [UDim2.new]
-      825 LOADN                            R36 0
-      826 LOADN                            R37 42
-      827 LOADK                            R38 K126 [0.5]
-      828 LOADN                            R39 0
-      829 CALL                             R35 4 1
-      830 SETTABLEKS                       R35 R34 K307 ["position"]
-      832 GETIMPORT                        R35 K57 [UDim2.fromOffset]
-      834 LOADN                            R36 17
-      835 LOADN                            R37 17
-      836 CALL                             R35 2 1
-      837 SETTABLEKS                       R35 R34 K281 ["size"]
-      839 SETTABLEKS                       R34 R33 K304 ["arrowLabel"]
-      841 DUPTABLE                         R34 K309 [{"position"}]
-      842 GETIMPORT                        R35 K125 [UDim2.new]
-      844 LOADN                            R36 0
-      845 LOADN                            R37 60
-      846 LOADK                            R38 K126 [0.5]
-      847 LOADN                            R39 0
-      848 CALL                             R35 4 1
-      849 SETTABLEKS                       R35 R34 K307 ["position"]
-      851 SETTABLEKS                       R34 R33 K305 ["textLabel"]
-      853 SETTABLEKS                       R33 R32 K302 ["headerComponent"]
-      855 SETTABLEKS                       R32 R31 K288 ["groupCollaboratorItem"]
-      857 DUPTABLE                         R32 K312 [{["size"] = 16, ["xOffset"] = 6, ["hovered"]}]
-      858 GETTABLEKS                       R33 R18 K224 ["Dropdown"]
-      860 SETTABLEKS                       R33 R32 K214 ["hovered"]
-      862 SETTABLEKS                       R32 R31 K289 ["deleteButton"]
-      864 DUPTABLE                         R32 K317 [{["heightOffset"] = 54, ["yOffset"] = 11}]
-      865 SETTABLEKS                       R32 R31 K290 ["permissionEditor"]
-      867 DUPTABLE                         R32 K322 [{"withIcon", "withoutIcon", "withSubtext", "withoutSubtext"}]
-      868 DUPTABLE                         R33 K324 [{["withSubText"], ["size"], ["xOffset"] = 50}]
-      869 DUPTABLE                         R34 K325 [{"size"}]
-      870 GETIMPORT                        R35 K125 [UDim2.new]
-      872 LOADN                            R36 1
-      873 LOADN                            R37 -264
-      874 LOADN                            R38 0
-      875 LOADN                            R39 30
-      876 CALL                             R35 4 1
-      877 SETTABLEKS                       R35 R34 K281 ["size"]
-      879 SETTABLEKS                       R34 R33 K323 ["withSubText"]
-      881 GETIMPORT                        R34 K125 [UDim2.new]
-      883 LOADN                            R35 1
-      884 LOADN                            R36 -264
-      885 LOADN                            R37 0
-      886 LOADN                            R38 54
-      887 CALL                             R34 4 1
-      888 SETTABLEKS                       R34 R33 K281 ["size"]
-      890 SETTABLEKS                       R33 R32 K318 ["withIcon"]
-      892 NEWTABLE                         R33 2 1
-      894 DUPTABLE                         R35 K325 [{"size"}]
-      895 GETIMPORT                        R36 K125 [UDim2.new]
-      897 LOADN                            R37 1
-      898 LOADN                            R38 -264
-      899 LOADN                            R39 0
-      900 LOADN                            R40 30
-      901 CALL                             R36 4 1
-      902 SETTABLEKS                       R36 R35 K281 ["size"]
-      904 SETTABLEKS                       R35 R33 K323 ["withSubText"]
-      906 GETIMPORT                        R34 K125 [UDim2.new]
-      908 LOADN                            R35 1
-      909 LOADN                            R36 -126
-      910 LOADN                            R37 0
-      911 LOADN                            R38 54
-      912 CALL                             R34 4 1
-      913 SETLIST                          R33 R34 1 [1]
-      915 LOADN                            R35 28
-      916 SETTABLEKS                       R35 R33 K310 ["xOffset"]
-      918 SETTABLEKS                       R33 R32 K319 ["withoutIcon"]
-      920 DUPTABLE                         R33 K327 [{["yOffset"] = -10}]
-      921 SETTABLEKS                       R33 R32 K320 ["withSubtext"]
-      923 DUPTABLE                         R33 K328 [{["yOffset"] = 0}]
-      924 SETTABLEKS                       R33 R32 K321 ["withoutSubtext"]
-      926 SETTABLEKS                       R32 R31 K291 ["collaboratorName"]
-      928 DUPTABLE                         R32 K329 [{["withIcon"], ["withoutIcon"], ["yOffset"] = 10}]
-      929 DUPTABLE                         R33 K330 [{["size"], ["xOffset"] = 50}]
-      930 GETIMPORT                        R34 K125 [UDim2.new]
-      932 LOADN                            R35 1
-      933 LOADN                            R36 -264
-      934 LOADN                            R37 0
-      935 LOADN                            R38 24
-      936 CALL                             R34 4 1
-      937 SETTABLEKS                       R34 R33 K281 ["size"]
-      939 SETTABLEKS                       R33 R32 K318 ["withIcon"]
-      941 NEWTABLE                         R33 1 1
-      943 GETIMPORT                        R34 K125 [UDim2.new]
-      945 LOADN                            R35 1
-      946 LOADN                            R36 -126
-      947 LOADN                            R37 0
-      948 LOADN                            R38 24
-      949 CALL                             R34 4 1
-      950 SETLIST                          R33 R34 1 [1]
-      952 LOADN                            R35 28
-      953 SETTABLEKS                       R35 R33 K310 ["xOffset"]
-      955 SETTABLEKS                       R33 R32 K319 ["withoutIcon"]
-      957 SETTABLEKS                       R32 R31 K292 ["collaboratorSubText"]
-      959 DUPTABLE                         R32 K333 [{"withIconSize", "withoutIconSize", "position"}]
-      960 GETIMPORT                        R33 K125 [UDim2.new]
-      962 LOADN                            R34 1
-      963 LOADN                            R35 -264
-      964 LOADN                            R36 0
-      965 LOADN                            R37 54
-      966 CALL                             R33 4 1
-      967 SETTABLEKS                       R33 R32 K331 ["withIconSize"]
-      969 GETIMPORT                        R33 K125 [UDim2.new]
-      971 LOADN                            R34 1
-      972 LOADN                            R35 -126
-      973 LOADN                            R36 0
-      974 LOADN                            R37 54
-      975 CALL                             R33 4 1
-      976 SETTABLEKS                       R33 R32 K332 ["withoutIconSize"]
-      978 GETIMPORT                        R33 K125 [UDim2.new]
-      980 LOADN                            R34 1
-      981 LOADN                            R35 -7
-      982 LOADK                            R36 K126 [0.5]
-      983 LOADN                            R37 0
-      984 CALL                             R33 4 1
-      985 SETTABLEKS                       R33 R32 K307 ["position"]
-      987 SETTABLEKS                       R32 R31 K293 ["ownerLabel"]
-      989 DUPTABLE                         R32 K337 [{["width"], ["height"] = 74, ["position"] = , ["anchorPoint"] = }]
-      990 JUMPIFNOT                        R23 ; [+2]
-      991 LOADN                            R33 750
-      992 JUMP                             ; [+1]
-      993 LOADN                            R33 665
-      994 SETTABLEKS                       R33 R32 K247 ["width"]
-      996 SETTABLEKS                       R32 R31 K295 ["nonRolesetFrame"]
-      998 DUPTABLE                         R32 K339 [{["width"], ["height"] = 54, ["position"], ["anchorPont"]}]
-      999 JUMPIFNOT                        R23 ; [+2]
-     1000 LOADN                            R33 750
-     1001 JUMP                             ; [+1]
-     1002 LOADN                            R33 608
-     1003 SETTABLEKS                       R33 R32 K247 ["width"]
-     1005 GETIMPORT                        R33 K125 [UDim2.new]
-     1007 LOADK                            R34 K340 [1.5]
-     1008 LOADN                            R35 200
-     1009 LOADN                            R36 0
-     1010 LOADN                            R37 20
-     1011 CALL                             R33 4 1
-     1012 SETTABLEKS                       R33 R32 K307 ["position"]
-     1014 GETIMPORT                        R33 K94 [Vector2.new]
-     1016 LOADN                            R34 1
-     1017 LOADN                            R35 0
-     1018 CALL                             R33 2 1
-     1019 SETTABLEKS                       R33 R32 K338 ["anchorPont"]
-     1021 SETTABLEKS                       R32 R31 K296 ["rolesetFrame"]
-     1023 SETTABLEKS                       R31 R30 K341 ["collaboratorItem"]
-     1025 GETTABLEKS                       R31 R18 K342 ["CloseWidget"]
-     1027 SETTABLEKS                       R31 R30 K343 ["deleteIcon"]
-     1029 DUPTABLE                         R31 K346 [{"right", "down"}]
-     1030 GETTABLEKS                       R32 R18 K347 ["RightArrow"]
-     1032 SETTABLEKS                       R32 R31 K344 ["right"]
-     1034 GETTABLEKS                       R32 R18 K348 ["DownArrow"]
-     1036 SETTABLEKS                       R32 R31 K345 ["down"]
-     1038 SETTABLEKS                       R31 R30 K349 ["arrows"]
-     1040 DUPCLOSURE                       R31 K350 [PROTO_0]
-     1041 CAPTURE                          VAL R21
-     1042 CAPTURE                          VAL R16
-     1043 CAPTURE                          VAL R18
-     1044 CAPTURE                          VAL R19
-     1045 CAPTURE                          VAL R17
-     1046 CAPTURE                          VAL R15
-     1047 CAPTURE                          VAL R30
-     1048 RETURN                           R31 1
+      502 GETIMPORT                        R32 K125 [UDim2.new]
+      504 LOADN                            R33 0
+      505 LOADN                            R34 26
+      506 LOADN                            R35 0
+      507 LOADN                            R36 14
+      508 CALL                             R32 4 1
+      509 SETTABLEKS                       R32 R31 K167 ["collabTypeTextPosition"]
+      511 GETIMPORT                        R32 K125 [UDim2.new]
+      513 LOADN                            R33 1
+      514 LOADN                            R34 -28
+      515 LOADN                            R35 0
+      516 LOADN                            R36 14
+      517 CALL                             R32 4 1
+      518 SETTABLEKS                       R32 R31 K168 ["friendsAccessTextPosition"]
+      520 GETTABLEKS                       R32 R18 K104 ["SubText"]
+      522 SETTABLEKS                       R32 R31 K169 ["searchIcon"]
+      524 DUPTABLE                         R32 K206 [{["Image"], ["LabelWidth"] = 20, ["LabelHeight"] = 13, ["FrameWidth"] = 37, ["Width"] = 17, ["Height"] = 10}]
+      525 GETTABLEKS                       R33 R18 K207 ["FriendIcon"]
+      527 SETTABLEKS                       R33 R32 K198 ["Image"]
+      529 SETTABLEKS                       R32 R31 K170 ["friendIcon"]
+      531 DUPTABLE                         R32 K210 [{"imageSelected", "image"}]
+      532 GETTABLEKS                       R33 R18 K104 ["SubText"]
+      534 SETTABLEKS                       R33 R32 K208 ["imageSelected"]
+      536 GETTABLEKS                       R33 R18 K104 ["SubText"]
+      538 SETTABLEKS                       R33 R32 K209 ["image"]
+      540 SETTABLEKS                       R32 R31 K171 ["clearButton"]
+      542 DUPTABLE                         R32 K221 [{["collaboratorTypeText"], ["backgroundColor"], ["itemText"], ["headerText"], ["hovered"], ["item"], ["selected"], ["maxHeight"] = 425, ["eligibilityLabelWidth"] = 100}]
+      543 DUPTABLE                         R33 K108 [{["Font"], ["TextSize"] = 16, ["TextColor3"]}]
+      544 SETTABLEKS                       R28 R33 K38 ["Font"]
+      546 GETTABLEKS                       R34 R18 K133 ["MainText"]
+      548 SETTABLEKS                       R34 R33 K102 ["TextColor3"]
+      550 SETTABLEKS                       R33 R32 K211 ["collaboratorTypeText"]
+      552 GETTABLEKS                       R33 R18 K222 ["InputFieldBackground"]
+      554 SETTABLEKS                       R33 R32 K97 ["backgroundColor"]
+      556 GETTABLEKS                       R33 R18 K133 ["MainText"]
+      558 SETTABLEKS                       R33 R32 K212 ["itemText"]
+      560 GETTABLEKS                       R33 R18 K104 ["SubText"]
+      562 SETTABLEKS                       R33 R32 K213 ["headerText"]
+      564 DUPTABLE                         R33 K223 [{"backgroundColor", "itemText"}]
+      565 GETTABLEKS                       R34 R18 K224 ["Dropdown"]
+      567 SETTABLEKS                       R34 R33 K97 ["backgroundColor"]
+      569 GETTABLEKS                       R34 R18 K133 ["MainText"]
+      571 SETTABLEKS                       R34 R33 K212 ["itemText"]
+      573 SETTABLEKS                       R33 R32 K214 ["hovered"]
+      575 DUPTABLE                         R33 K226 [{["offset"] = 2}]
+      576 SETTABLEKS                       R33 R32 K215 ["item"]
+      578 DUPTABLE                         R33 K227 [{"backgroundColor"}]
+      579 GETTABLEKS                       R34 R18 K228 ["ButtonHover"]
+      581 SETTABLEKS                       R34 R33 K97 ["backgroundColor"]
+      583 SETTABLEKS                       R33 R32 K216 ["selected"]
+      585 SETTABLEKS                       R32 R31 K191 ["dropDown"]
+      587 SETTABLEKS                       R31 R30 K229 ["searchBar"]
+      589 DUPTABLE                         R31 K234 [{["loadingImage"] = "rbxasset://textures/StudioSharedUI/default_group.png", ["loadFailureImage"] = "rbxasset://textures/GameSettings/ModeratedAsset.jpg"}]
+      590 SETTABLEKS                       R31 R30 K235 ["groupThumbnail"]
+      592 DUPTABLE                         R31 K240 [{["background"], ["maskImage"] = "rbxasset://textures/StudioSharedUI/avatarMask.png", ["loadingImage"] = "rbxasset://textures/StudioSharedUI/default_user.png", ["loadFailureImage"] = "rbxasset://textures/GameSettings/ModeratedAsset.jpg"}]
+      593 GETTABLEKS                       R32 R18 K241 ["TableItem"]
+      595 SETTABLEKS                       R32 R31 K236 ["background"]
+      597 SETTABLEKS                       R31 R30 K242 ["subjectThumbnail"]
+      599 DUPTABLE                         R31 K244 [{["Image"] = "rbxasset://textures/ManageCollaborators/OrgRoleIcon_mask.png"}]
+      600 SETTABLEKS                       R31 R30 K245 ["orgRoleThumbnail"]
+      602 DUPTABLE                         R31 K248 [{["button"], ["padding"] = 10, ["width"]}]
+      603 DUPTABLE                         R32 K251 [{["height"] = 50}]
+      604 SETTABLEKS                       R32 R31 K246 ["button"]
+      606 JUMPIFNOT                        R23 ; [+2]
+      607 LOADN                            R32 210
+      608 JUMP                             ; [+1]
+      609 LOADN                            R32 264
+      610 SETTABLEKS                       R32 R31 K247 ["width"]
+      612 SETTABLEKS                       R31 R30 K252 ["selectInput"]
+      614 DUPTABLE                         R31 K257 [{["yPadding"], ["xPadding"] = 25, ["yPaddingNonOwner"] = 35}]
+      615 JUMPIFNOT                        R23 ; [+2]
+      616 LOADN                            R32 20
+      617 JUMP                             ; [+1]
+      618 LOADN                            R32 47
+      619 SETTABLEKS                       R32 R31 K253 ["yPadding"]
+      621 SETTABLEKS                       R31 R30 K258 ["scrollingFrame"]
+      623 DUPTABLE                         R31 K263 [{["boxHeight"] = 45, ["textStyle"], ["InnerTextPosition"]}]
+      624 DUPTABLE                         R32 K108 [{["Font"], ["TextSize"] = 16, ["TextColor3"]}]
+      625 SETTABLEKS                       R28 R32 K38 ["Font"]
+      627 GETTABLEKS                       R33 R18 K64 ["TitlebarText"]
+      629 SETTABLEKS                       R33 R32 K102 ["TextColor3"]
+      631 SETTABLEKS                       R32 R31 K261 ["textStyle"]
+      633 GETIMPORT                        R32 K125 [UDim2.new]
+      635 LOADN                            R33 0
+      636 LOADN                            R34 67
+      637 LOADK                            R35 K126 [0.5]
+      638 LOADN                            R36 0
+      639 CALL                             R32 4 1
+      640 SETTABLEKS                       R32 R31 K262 ["InnerTextPosition"]
+      642 SETTABLEKS                       R31 R30 K264 ["saveMessage"]
+      644 DUPTABLE                         R31 K267 [{"height", "paddingTop", "paddingLeft", "paddingRight"}]
+      645 JUMPIFNOT                        R23 ; [+2]
+      646 LOADN                            R32 50
+      647 JUMP                             ; [+1]
+      648 LOADN                            R32 98
+      649 SETTABLEKS                       R32 R31 K249 ["height"]
+      651 JUMPIFNOT                        R23 ; [+6]
+      652 GETIMPORT                        R32 K150 [UDim.new]
+      654 LOADN                            R33 0
+      655 LOADN                            R34 20
+      656 CALL                             R32 2 1
+      657 JUMP                             ; [+5]
+      658 GETIMPORT                        R32 K150 [UDim.new]
+      660 LOADN                            R33 0
+      661 LOADN                            R34 26
+      662 CALL                             R32 2 1
+      663 SETTABLEKS                       R32 R31 K156 ["paddingTop"]
+      665 GETIMPORT                        R32 K150 [UDim.new]
+      667 LOADN                            R33 0
+      668 LOADN                            R34 67
+      669 CALL                             R32 2 1
+      670 SETTABLEKS                       R32 R31 K265 ["paddingLeft"]
+      672 JUMPIFNOT                        R23 ; [+6]
+      673 GETIMPORT                        R32 K150 [UDim.new]
+      675 LOADN                            R33 0
+      676 LOADN                            R34 22
+      677 CALL                             R32 2 1
+      678 JUMP                             ; [+5]
+      679 GETIMPORT                        R32 K150 [UDim.new]
+      681 LOADN                            R33 0
+      682 LOADN                            R34 75
+      683 CALL                             R32 2 1
+      684 SETTABLEKS                       R32 R31 K266 ["paddingRight"]
+      686 SETTABLEKS                       R31 R30 K268 ["header"]
+      688 DUPTABLE                         R31 K272 [{["font"], ["textSize"] = 40, ["textColor3"]}]
+      689 SETTABLEKS                       R28 R31 K269 ["font"]
+      691 GETTABLEKS                       R32 R18 K64 ["TitlebarText"]
+      693 SETTABLEKS                       R32 R31 K271 ["textColor3"]
+      695 SETTABLEKS                       R31 R30 K273 ["title"]
+      697 DUPTABLE                         R31 K278 [{["height"], ["gradientSize"] = 3, ["gradientTransparency"] = 0.9, ["border"]}]
+      698 JUMPIFNOT                        R23 ; [+2]
+      699 LOADN                            R32 60
+      700 JUMP                             ; [+1]
+      701 LOADN                            R32 65
+      702 SETTABLEKS                       R32 R31 K249 ["height"]
+      704 JUMPIFNOT                        R23 ; [+3]
+      705 GETTABLEKS                       R32 R18 K77 ["Border"]
+      707 JUMP                             ; [+2]
+      708 GETTABLEKS                       R32 R18 K279 ["FooterBorder"]
+      710 SETTABLEKS                       R32 R31 K75 ["border"]
+      712 SETTABLEKS                       R31 R30 K280 ["footer"]
+      714 DUPTABLE                         R31 K283 [{"paddingHorizontal", "paddingTop", "size", "pills"}]
+      715 JUMPIFNOT                        R23 ; [+13]
+      716 JUMPIFNOT                        R26 ; [+6]
+      717 GETIMPORT                        R32 K150 [UDim.new]
+      719 LOADN                            R33 0
+      720 LOADN                            R34 15
+      721 CALL                             R32 2 1
+      722 JUMP                             ; [+11]
+      723 GETIMPORT                        R32 K150 [UDim.new]
+      725 LOADN                            R33 0
+      726 LOADN                            R34 20
+      727 CALL                             R32 2 1
+      728 JUMP                             ; [+5]
+      729 GETIMPORT                        R32 K150 [UDim.new]
+      731 LOADN                            R33 0
+      732 LOADN                            R34 67
+      733 CALL                             R32 2 1
+      734 SETTABLEKS                       R32 R31 K157 ["paddingHorizontal"]
+      736 JUMPIFNOT                        R27 ; [+6]
+      737 GETIMPORT                        R32 K150 [UDim.new]
+      739 LOADN                            R33 0
+      740 LOADN                            R34 20
+      741 CALL                             R32 2 1
+      742 JUMP                             ; [+9]
+      743 JUMPIFNOT                        R24 ; [+7]
+      744 JUMPIFNOT                        R25 ; [+6]
+      745 GETIMPORT                        R32 K150 [UDim.new]
+      747 LOADN                            R33 0
+      748 LOADN                            R34 12
+      749 CALL                             R32 2 1
+      750 JUMP                             ; [+1]
+      751 LOADNIL                          R32
+      752 SETTABLEKS                       R32 R31 K156 ["paddingTop"]
+      754 GETIMPORT                        R32 K125 [UDim2.new]
+      756 LOADN                            R33 1
+      757 LOADN                            R34 0
+      758 LOADN                            R35 0
+      759 JUMPIFNOT                        R27 ; [+2]
+      760 LOADN                            R36 50
+      761 JUMP                             ; [+5]
+      762 JUMPIFNOT                        R24 ; [+3]
+      763 JUMPIFNOT                        R25 ; [+2]
+      764 LOADN                            R36 42
+      765 JUMP                             ; [+1]
+      766 LOADN                            R36 30
+      767 CALL                             R32 4 1
+      768 SETTABLEKS                       R32 R31 K281 ["size"]
+      770 DUPTABLE                         R32 K284 [{"paddingHorizontal", "size"}]
+      771 GETIMPORT                        R33 K150 [UDim.new]
+      773 LOADN                            R34 0
+      774 LOADN                            R35 8
+      775 CALL                             R33 2 1
+      776 SETTABLEKS                       R33 R32 K157 ["paddingHorizontal"]
+      778 GETIMPORT                        R33 K125 [UDim2.new]
+      780 LOADN                            R34 0
+      781 LOADN                            R35 100
+      782 LOADN                            R36 1
+      783 LOADN                            R37 0
+      784 CALL                             R33 4 1
+      785 SETTABLEKS                       R33 R32 K281 ["size"]
+      787 SETTABLEKS                       R32 R31 K282 ["pills"]
+      789 SETTABLEKS                       R31 R30 K285 ["collaboratorFilter"]
+      791 DUPTABLE                         R31 K297 [{["FadeTransparency"] = 0.75, ["groupCollaboratorItem"], ["deleteButton"], ["permissionEditor"], ["collaboratorName"], ["collaboratorSubText"], ["ownerLabel"], ["iconContainerSize"] = 40, ["nonRolesetFrame"], ["rolesetFrame"]}]
+      792 DUPTABLE                         R32 K303 [{["ExpandTextSize"] = 14, ["size"], ["collaboratorItemOffset"] = 16, ["expandablePaneSize"], ["headerComponent"]}]
+      793 JUMPIFNOT                        R23 ; [+8]
+      794 GETIMPORT                        R33 K125 [UDim2.new]
+      796 LOADN                            R34 0
+      797 LOADN                            R35 750
+      798 LOADN                            R36 0
+      799 LOADN                            R37 60
+      800 CALL                             R33 4 1
+      801 JUMP                             ; [+7]
+      802 GETIMPORT                        R33 K125 [UDim2.new]
+      804 LOADN                            R34 0
+      805 LOADN                            R35 665
+      806 LOADN                            R36 0
+      807 LOADN                            R37 74
+      808 CALL                             R33 4 1
+      809 SETTABLEKS                       R33 R32 K281 ["size"]
+      811 GETIMPORT                        R33 K125 [UDim2.new]
+      813 LOADN                            R34 1
+      814 LOADN                            R35 0
+      815 LOADN                            R36 0
+      816 LOADN                            R37 34
+      817 CALL                             R33 4 1
+      818 SETTABLEKS                       R33 R32 K301 ["expandablePaneSize"]
+      820 DUPTABLE                         R33 K306 [{"size", "arrowLabel", "textLabel"}]
+      821 GETIMPORT                        R34 K125 [UDim2.new]
+      823 LOADN                            R35 0
+      824 LOADN                            R36 608
+      825 LOADN                            R37 0
+      826 LOADN                            R38 34
+      827 CALL                             R34 4 1
+      828 SETTABLEKS                       R34 R33 K281 ["size"]
+      830 DUPTABLE                         R34 K308 [{"position", "size"}]
+      831 GETIMPORT                        R35 K125 [UDim2.new]
+      833 LOADN                            R36 0
+      834 LOADN                            R37 42
+      835 LOADK                            R38 K126 [0.5]
+      836 LOADN                            R39 0
+      837 CALL                             R35 4 1
+      838 SETTABLEKS                       R35 R34 K307 ["position"]
+      840 GETIMPORT                        R35 K125 [UDim2.new]
+      842 LOADN                            R36 0
+      843 LOADN                            R37 17
+      844 LOADN                            R38 0
+      845 LOADN                            R39 17
+      846 CALL                             R35 4 1
+      847 SETTABLEKS                       R35 R34 K281 ["size"]
+      849 SETTABLEKS                       R34 R33 K304 ["arrowLabel"]
+      851 DUPTABLE                         R34 K309 [{"position"}]
+      852 GETIMPORT                        R35 K125 [UDim2.new]
+      854 LOADN                            R36 0
+      855 LOADN                            R37 60
+      856 LOADK                            R38 K126 [0.5]
+      857 LOADN                            R39 0
+      858 CALL                             R35 4 1
+      859 SETTABLEKS                       R35 R34 K307 ["position"]
+      861 SETTABLEKS                       R34 R33 K305 ["textLabel"]
+      863 SETTABLEKS                       R33 R32 K302 ["headerComponent"]
+      865 SETTABLEKS                       R32 R31 K288 ["groupCollaboratorItem"]
+      867 DUPTABLE                         R32 K312 [{["size"] = 16, ["xOffset"] = 6, ["hovered"]}]
+      868 GETTABLEKS                       R33 R18 K224 ["Dropdown"]
+      870 SETTABLEKS                       R33 R32 K214 ["hovered"]
+      872 SETTABLEKS                       R32 R31 K289 ["deleteButton"]
+      874 DUPTABLE                         R32 K317 [{["heightOffset"] = 54, ["yOffset"] = 11}]
+      875 SETTABLEKS                       R32 R31 K290 ["permissionEditor"]
+      877 DUPTABLE                         R32 K322 [{"withIcon", "withoutIcon", "withSubtext", "withoutSubtext"}]
+      878 DUPTABLE                         R33 K324 [{["withSubText"], ["size"], ["xOffset"] = 50}]
+      879 DUPTABLE                         R34 K325 [{"size"}]
+      880 GETIMPORT                        R35 K125 [UDim2.new]
+      882 LOADN                            R36 1
+      883 LOADN                            R37 -264
+      884 LOADN                            R38 0
+      885 LOADN                            R39 30
+      886 CALL                             R35 4 1
+      887 SETTABLEKS                       R35 R34 K281 ["size"]
+      889 SETTABLEKS                       R34 R33 K323 ["withSubText"]
+      891 GETIMPORT                        R34 K125 [UDim2.new]
+      893 LOADN                            R35 1
+      894 LOADN                            R36 -264
+      895 LOADN                            R37 0
+      896 LOADN                            R38 54
+      897 CALL                             R34 4 1
+      898 SETTABLEKS                       R34 R33 K281 ["size"]
+      900 SETTABLEKS                       R33 R32 K318 ["withIcon"]
+      902 NEWTABLE                         R33 2 1
+      904 DUPTABLE                         R35 K325 [{"size"}]
+      905 GETIMPORT                        R36 K125 [UDim2.new]
+      907 LOADN                            R37 1
+      908 LOADN                            R38 -264
+      909 LOADN                            R39 0
+      910 LOADN                            R40 30
+      911 CALL                             R36 4 1
+      912 SETTABLEKS                       R36 R35 K281 ["size"]
+      914 SETTABLEKS                       R35 R33 K323 ["withSubText"]
+      916 GETIMPORT                        R34 K125 [UDim2.new]
+      918 LOADN                            R35 1
+      919 LOADN                            R36 -126
+      920 LOADN                            R37 0
+      921 LOADN                            R38 54
+      922 CALL                             R34 4 1
+      923 SETLIST                          R33 R34 1 [1]
+      925 LOADN                            R35 28
+      926 SETTABLEKS                       R35 R33 K310 ["xOffset"]
+      928 SETTABLEKS                       R33 R32 K319 ["withoutIcon"]
+      930 DUPTABLE                         R33 K327 [{["yOffset"] = -10}]
+      931 SETTABLEKS                       R33 R32 K320 ["withSubtext"]
+      933 DUPTABLE                         R33 K328 [{["yOffset"] = 0}]
+      934 SETTABLEKS                       R33 R32 K321 ["withoutSubtext"]
+      936 SETTABLEKS                       R32 R31 K291 ["collaboratorName"]
+      938 DUPTABLE                         R32 K329 [{["withIcon"], ["withoutIcon"], ["yOffset"] = 10}]
+      939 DUPTABLE                         R33 K330 [{["size"], ["xOffset"] = 50}]
+      940 GETIMPORT                        R34 K125 [UDim2.new]
+      942 LOADN                            R35 1
+      943 LOADN                            R36 -264
+      944 LOADN                            R37 0
+      945 LOADN                            R38 24
+      946 CALL                             R34 4 1
+      947 SETTABLEKS                       R34 R33 K281 ["size"]
+      949 SETTABLEKS                       R33 R32 K318 ["withIcon"]
+      951 NEWTABLE                         R33 1 1
+      953 GETIMPORT                        R34 K125 [UDim2.new]
+      955 LOADN                            R35 1
+      956 LOADN                            R36 -126
+      957 LOADN                            R37 0
+      958 LOADN                            R38 24
+      959 CALL                             R34 4 1
+      960 SETLIST                          R33 R34 1 [1]
+      962 LOADN                            R35 28
+      963 SETTABLEKS                       R35 R33 K310 ["xOffset"]
+      965 SETTABLEKS                       R33 R32 K319 ["withoutIcon"]
+      967 SETTABLEKS                       R32 R31 K292 ["collaboratorSubText"]
+      969 DUPTABLE                         R32 K333 [{"withIconSize", "withoutIconSize", "position"}]
+      970 GETIMPORT                        R33 K125 [UDim2.new]
+      972 LOADN                            R34 1
+      973 LOADN                            R35 -264
+      974 LOADN                            R36 0
+      975 LOADN                            R37 54
+      976 CALL                             R33 4 1
+      977 SETTABLEKS                       R33 R32 K331 ["withIconSize"]
+      979 GETIMPORT                        R33 K125 [UDim2.new]
+      981 LOADN                            R34 1
+      982 LOADN                            R35 -126
+      983 LOADN                            R36 0
+      984 LOADN                            R37 54
+      985 CALL                             R33 4 1
+      986 SETTABLEKS                       R33 R32 K332 ["withoutIconSize"]
+      988 GETIMPORT                        R33 K125 [UDim2.new]
+      990 LOADN                            R34 1
+      991 LOADN                            R35 -7
+      992 LOADK                            R36 K126 [0.5]
+      993 LOADN                            R37 0
+      994 CALL                             R33 4 1
+      995 SETTABLEKS                       R33 R32 K307 ["position"]
+      997 SETTABLEKS                       R32 R31 K293 ["ownerLabel"]
+      999 DUPTABLE                         R32 K337 [{["width"], ["height"] = 74, ["position"] = , ["anchorPoint"] = }]
+     1000 JUMPIFNOT                        R23 ; [+2]
+     1001 LOADN                            R33 750
+     1002 JUMP                             ; [+1]
+     1003 LOADN                            R33 665
+     1004 SETTABLEKS                       R33 R32 K247 ["width"]
+     1006 SETTABLEKS                       R32 R31 K295 ["nonRolesetFrame"]
+     1008 DUPTABLE                         R32 K339 [{["width"], ["height"] = 54, ["position"], ["anchorPont"]}]
+     1009 JUMPIFNOT                        R23 ; [+2]
+     1010 LOADN                            R33 750
+     1011 JUMP                             ; [+1]
+     1012 LOADN                            R33 608
+     1013 SETTABLEKS                       R33 R32 K247 ["width"]
+     1015 GETIMPORT                        R33 K125 [UDim2.new]
+     1017 LOADK                            R34 K340 [1.5]
+     1018 LOADN                            R35 200
+     1019 LOADN                            R36 0
+     1020 LOADN                            R37 20
+     1021 CALL                             R33 4 1
+     1022 SETTABLEKS                       R33 R32 K307 ["position"]
+     1024 GETIMPORT                        R33 K94 [Vector2.new]
+     1026 LOADN                            R34 1
+     1027 LOADN                            R35 0
+     1028 CALL                             R33 2 1
+     1029 SETTABLEKS                       R33 R32 K338 ["anchorPont"]
+     1031 SETTABLEKS                       R32 R31 K296 ["rolesetFrame"]
+     1033 SETTABLEKS                       R31 R30 K341 ["collaboratorItem"]
+     1035 GETTABLEKS                       R31 R18 K342 ["CloseWidget"]
+     1037 SETTABLEKS                       R31 R30 K343 ["deleteIcon"]
+     1039 DUPTABLE                         R31 K346 [{"right", "down"}]
+     1040 GETTABLEKS                       R32 R18 K347 ["RightArrow"]
+     1042 SETTABLEKS                       R32 R31 K344 ["right"]
+     1044 GETTABLEKS                       R32 R18 K348 ["DownArrow"]
+     1046 SETTABLEKS                       R32 R31 K345 ["down"]
+     1048 SETTABLEKS                       R31 R30 K349 ["arrows"]
+     1050 DUPCLOSURE                       R31 K350 [PROTO_0]
+     1051 CAPTURE                          VAL R21
+     1052 CAPTURE                          VAL R16
+     1053 CAPTURE                          VAL R18
+     1054 CAPTURE                          VAL R19
+     1055 CAPTURE                          VAL R17
+     1056 CAPTURE                          VAL R15
+     1057 CAPTURE                          VAL R30
+     1058 RETURN                           R31 1

@@ -18,48 +18,50 @@ PROTO_0:
        26 GETTABLEKS                       R4 R4 K5 ["createElement"]
        28 GETUPVAL                         R5 2
        29 DUPTABLE                         R6 K13 [{"Size", "AutomaticSize", "Padding", "Layout", "Spacing", "HorizontalAlignment", "VerticalAlignment"}]
-       30 GETIMPORT                        R7 K16 [UDim2.fromScale]
+       30 GETIMPORT                        R7 K16 [UDim2.new]
        32 LOADN                            R8 1
        33 LOADN                            R9 0
-       34 CALL                             R7 2 1
-       35 SETTABLEKS                       R7 R6 K6 ["Size"]
-       37 GETIMPORT                        R7 K19 [Enum.AutomaticSize.Y]
-       39 SETTABLEKS                       R7 R6 K7 ["AutomaticSize"]
-       41 GETTABLEKS                       R7 R2 K20 ["PaddingPx"]
-       43 SETTABLEKS                       R7 R6 K8 ["Padding"]
-       45 GETIMPORT                        R7 K23 [Enum.FillDirection.Vertical]
-       47 SETTABLEKS                       R7 R6 K9 ["Layout"]
-       49 GETIMPORT                        R7 K26 [UDim.new]
-       51 LOADN                            R8 0
-       52 GETTABLEKS                       R9 R2 K20 ["PaddingPx"]
-       54 CALL                             R7 2 1
-       55 SETTABLEKS                       R7 R6 K10 ["Spacing"]
-       57 GETIMPORT                        R7 K28 [Enum.HorizontalAlignment.Left]
-       59 SETTABLEKS                       R7 R6 K11 ["HorizontalAlignment"]
-       61 GETIMPORT                        R7 K30 [Enum.VerticalAlignment.Top]
-       63 SETTABLEKS                       R7 R6 K12 ["VerticalAlignment"]
-       65 DUPTABLE                         R7 K34 [{"FileSelector", "PlaybackInfoGroup", "FilterSettings"}]
-       66 GETUPVAL                         R8 1
-       67 GETTABLEKS                       R8 R8 K5 ["createElement"]
-       69 GETUPVAL                         R9 3
-       70 DUPTABLE                         R10 K39 [{["LayoutOrder"] = 1, ["RoduxStoreContext"] = "playbackTabFilter"}]
-       71 CALL                             R8 2 1
-       72 SETTABLEKS                       R8 R7 K31 ["FileSelector"]
-       74 GETUPVAL                         R8 1
-       75 GETTABLEKS                       R8 R8 K5 ["createElement"]
-       77 GETUPVAL                         R9 4
-       78 DUPTABLE                         R10 K41 [{["LayoutOrder"] = 2}]
-       79 CALL                             R8 2 1
-       80 SETTABLEKS                       R8 R7 K32 ["PlaybackInfoGroup"]
-       82 GETUPVAL                         R8 1
-       83 GETTABLEKS                       R8 R8 K5 ["createElement"]
-       85 GETUPVAL                         R9 5
-       86 DUPTABLE                         R10 K43 [{["LayoutOrder"] = 3, ["RoduxStoreContext"] = "playbackTabFilter", ["Disabled"]}]
-       87 SETTABLEKS                       R3 R10 K4 ["Disabled"]
-       89 CALL                             R8 2 1
-       90 SETTABLEKS                       R8 R7 K33 ["FilterSettings"]
-       92 CALL                             R4 3 -1
-       93 RETURN                           R4 -1
+       34 LOADN                            R10 0
+       35 LOADN                            R11 0
+       36 CALL                             R7 4 1
+       37 SETTABLEKS                       R7 R6 K6 ["Size"]
+       39 GETIMPORT                        R7 K19 [Enum.AutomaticSize.Y]
+       41 SETTABLEKS                       R7 R6 K7 ["AutomaticSize"]
+       43 GETTABLEKS                       R7 R2 K20 ["PaddingPx"]
+       45 SETTABLEKS                       R7 R6 K8 ["Padding"]
+       47 GETIMPORT                        R7 K23 [Enum.FillDirection.Vertical]
+       49 SETTABLEKS                       R7 R6 K9 ["Layout"]
+       51 GETIMPORT                        R7 K25 [UDim.new]
+       53 LOADN                            R8 0
+       54 GETTABLEKS                       R9 R2 K20 ["PaddingPx"]
+       56 CALL                             R7 2 1
+       57 SETTABLEKS                       R7 R6 K10 ["Spacing"]
+       59 GETIMPORT                        R7 K27 [Enum.HorizontalAlignment.Left]
+       61 SETTABLEKS                       R7 R6 K11 ["HorizontalAlignment"]
+       63 GETIMPORT                        R7 K29 [Enum.VerticalAlignment.Top]
+       65 SETTABLEKS                       R7 R6 K12 ["VerticalAlignment"]
+       67 DUPTABLE                         R7 K33 [{"FileSelector", "PlaybackInfoGroup", "FilterSettings"}]
+       68 GETUPVAL                         R8 1
+       69 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       71 GETUPVAL                         R9 3
+       72 DUPTABLE                         R10 K38 [{["LayoutOrder"] = 1, ["RoduxStoreContext"] = "playbackTabFilter"}]
+       73 CALL                             R8 2 1
+       74 SETTABLEKS                       R8 R7 K30 ["FileSelector"]
+       76 GETUPVAL                         R8 1
+       77 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       79 GETUPVAL                         R9 4
+       80 DUPTABLE                         R10 K40 [{["LayoutOrder"] = 2}]
+       81 CALL                             R8 2 1
+       82 SETTABLEKS                       R8 R7 K31 ["PlaybackInfoGroup"]
+       84 GETUPVAL                         R8 1
+       85 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       87 GETUPVAL                         R9 5
+       88 DUPTABLE                         R10 K42 [{["LayoutOrder"] = 3, ["RoduxStoreContext"] = "playbackTabFilter", ["Disabled"]}]
+       89 SETTABLEKS                       R3 R10 K4 ["Disabled"]
+       91 CALL                             R8 2 1
+       92 SETTABLEKS                       R8 R7 K32 ["FilterSettings"]
+       94 CALL                             R4 3 -1
+       95 RETURN                           R4 -1
 
 PROTO_1:
         0 DUPTABLE                         R2 K1 [{"PluginState"}]

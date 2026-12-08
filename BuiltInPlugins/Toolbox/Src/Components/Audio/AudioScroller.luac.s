@@ -171,37 +171,39 @@ MAIN:
        95 NAMECALL                         R15 R15 K28 ["extend"]
        97 CALL                             R15 2 1
        98 DUPTABLE                         R16 K32 [{["Size"], ["PageSize"] = 20}]
-       99 GETIMPORT                        R17 K35 [UDim2.fromScale]
+       99 GETIMPORT                        R17 K35 [UDim2.new]
       101 LOADN                            R18 1
-      102 LOADN                            R19 1
-      103 CALL                             R17 2 1
-      104 SETTABLEKS                       R17 R16 K29 ["Size"]
-      106 SETTABLEKS                       R16 R15 K36 ["defaultProps"]
-      108 DUPCLOSURE                       R16 K37 [PROTO_1]
-      109 CAPTURE                          VAL R5
-      110 SETTABLEKS                       R16 R15 K38 ["init"]
-      112 DUPCLOSURE                       R16 K39 [PROTO_3]
-      113 CAPTURE                          VAL R12
-      114 CAPTURE                          VAL R2
-      115 CAPTURE                          VAL R14
-      116 SETTABLEKS                       R16 R15 K40 ["render"]
-      118 MOVE                             R16 R9
-      119 DUPTABLE                         R17 K43 [{"Localization", "Stylizer"}]
-      120 GETTABLEKS                       R18 R8 K41 ["Localization"]
-      122 SETTABLEKS                       R18 R17 K41 ["Localization"]
-      124 GETTABLEKS                       R18 R8 K42 ["Stylizer"]
-      126 SETTABLEKS                       R18 R17 K42 ["Stylizer"]
-      128 CALL                             R16 1 1
-      129 MOVE                             R17 R15
+      102 LOADN                            R19 0
+      103 LOADN                            R20 1
+      104 LOADN                            R21 0
+      105 CALL                             R17 4 1
+      106 SETTABLEKS                       R17 R16 K29 ["Size"]
+      108 SETTABLEKS                       R16 R15 K36 ["defaultProps"]
+      110 DUPCLOSURE                       R16 K37 [PROTO_1]
+      111 CAPTURE                          VAL R5
+      112 SETTABLEKS                       R16 R15 K38 ["init"]
+      114 DUPCLOSURE                       R16 K39 [PROTO_3]
+      115 CAPTURE                          VAL R12
+      116 CAPTURE                          VAL R2
+      117 CAPTURE                          VAL R14
+      118 SETTABLEKS                       R16 R15 K40 ["render"]
+      120 MOVE                             R16 R9
+      121 DUPTABLE                         R17 K43 [{"Localization", "Stylizer"}]
+      122 GETTABLEKS                       R18 R8 K41 ["Localization"]
+      124 SETTABLEKS                       R18 R17 K41 ["Localization"]
+      126 GETTABLEKS                       R18 R8 K42 ["Stylizer"]
+      128 SETTABLEKS                       R18 R17 K42 ["Stylizer"]
       130 CALL                             R16 1 1
-      131 MOVE                             R15 R16
-      132 NEWCLOSURE                       R16 P2
-      133 CAPTURE                          VAL R2
-      134 CAPTURE                          REF R15
-      135 SETGLOBAL                        R16 K44 ["TypedAudioScroller"]
-      137 DUPTABLE                         R16 K47 [{"Component", "Generator"}]
-      138 SETTABLEKS                       R15 R16 K45 ["Component"]
-      140 GETGLOBAL                        R17 K44 ["TypedAudioScroller"]
-      142 SETTABLEKS                       R17 R16 K46 ["Generator"]
-      144 CLOSEUPVALS                      R15
-      145 RETURN                           R16 1
+      131 MOVE                             R17 R15
+      132 CALL                             R16 1 1
+      133 MOVE                             R15 R16
+      134 NEWCLOSURE                       R16 P2
+      135 CAPTURE                          VAL R2
+      136 CAPTURE                          REF R15
+      137 SETGLOBAL                        R16 K44 ["TypedAudioScroller"]
+      139 DUPTABLE                         R16 K47 [{"Component", "Generator"}]
+      140 SETTABLEKS                       R15 R16 K45 ["Component"]
+      142 GETGLOBAL                        R17 K44 ["TypedAudioScroller"]
+      144 SETTABLEKS                       R17 R16 K46 ["Generator"]
+      146 CLOSEUPVALS                      R15
+      147 RETURN                           R16 1

@@ -517,81 +517,85 @@ PROTO_18:
        48 GETTABLEKS                       R7 R7 K8 ["createElement"]
        50 LOADK                            R8 K9 ["Frame"]
        51 NEWTABLE                         R9 4 0
-       53 GETIMPORT                        R10 K20 [UDim2.fromScale]
+       53 GETIMPORT                        R10 K20 [UDim2.new]
        55 LOADN                            R11 1
-       56 LOADN                            R12 1
-       57 CALL                             R10 2 1
-       58 SETTABLEKS                       R10 R9 K1 ["Size"]
-       60 LOADN                            R10 0
-       61 SETTABLEKS                       R10 R9 K11 ["BorderSizePixel"]
-       63 GETUPVAL                         R10 0
-       64 GETTABLEKS                       R10 R10 K12 ["Tag"]
-       66 LOADK                            R11 K13 ["SceneAnalysis-TreemapSurface"]
-       67 SETTABLE                         R11 R9 R10
-       68 GETTABLEKS                       R10 R0 K21 ["renderRef"]
-       70 SETTABLEKS                       R10 R9 K22 ["ref"]
-       72 CALL                             R7 2 1
-       73 SETTABLEKS                       R7 R6 K14 ["InnerFrame"]
-       75 GETTABLEKS                       R8 R0 K23 ["state"]
-       77 GETTABLEKS                       R8 R8 K24 ["hasData"]
-       79 NOT                              R7 R8
-       80 JUMPIFNOT                        R7 ; [+39]
-       81 GETUPVAL                         R7 0
-       82 GETTABLEKS                       R7 R7 K8 ["createElement"]
-       84 LOADK                            R8 K25 ["TextLabel"]
-       85 NEWTABLE                         R9 8 0
-       87 GETIMPORT                        R10 K20 [UDim2.fromScale]
-       89 LOADN                            R11 1
-       90 LOADN                            R12 1
-       91 CALL                             R10 2 1
-       92 SETTABLEKS                       R10 R9 K1 ["Size"]
-       94 GETTABLEKS                       R11 R1 K26 ["localization"]
-       96 JUMPIFNOT                        R11 ; [+8]
-       97 GETTABLEKS                       R10 R1 K26 ["localization"]
-       99 LOADK                            R12 K27 ["Messages"]
-      100 LOADK                            R13 K28 ["NoResults"]
-      101 NAMECALL                         R10 R10 K29 ["getText"]
-      103 CALL                             R10 3 1
-      104 JUMPIF                           R10 ; [+1]
-      105 LOADK                            R10 K30 [""]
-      106 SETTABLEKS                       R10 R9 K31 ["Text"]
-      108 LOADN                            R10 1
-      109 SETTABLEKS                       R10 R9 K32 ["BackgroundTransparency"]
-      111 LOADN                            R10 10
-      112 SETTABLEKS                       R10 R9 K5 ["ZIndex"]
-      114 GETUPVAL                         R10 0
-      115 GETTABLEKS                       R10 R10 K12 ["Tag"]
-      117 LOADK                            R11 K33 ["SceneAnalysis-TreemapPlaceholderText"]
-      118 SETTABLE                         R11 R9 R10
-      119 CALL                             R7 2 1
-      120 SETTABLEKS                       R7 R6 K15 ["PlaceholderText"]
-      122 GETUPVAL                         R7 0
-      123 GETTABLEKS                       R7 R7 K8 ["createElement"]
-      125 GETUPVAL                         R8 2
-      126 DUPTABLE                         R9 K40 [{"visible", "node", "position", "valueFormat", "localization", "tooltipLabels", "onSizeChange"}]
-      127 GETTABLEKS                       R10 R0 K23 ["state"]
-      129 GETTABLEKS                       R10 R10 K41 ["tooltipVisible"]
-      131 SETTABLEKS                       R10 R9 K34 ["visible"]
-      133 GETTABLEKS                       R10 R0 K23 ["state"]
-      135 GETTABLEKS                       R10 R10 K42 ["tooltipNode"]
-      137 SETTABLEKS                       R10 R9 K35 ["node"]
-      139 GETTABLEKS                       R10 R0 K23 ["state"]
-      141 GETTABLEKS                       R10 R10 K43 ["tooltipPosition"]
-      143 SETTABLEKS                       R10 R9 K36 ["position"]
-      145 GETTABLEKS                       R11 R1 K37 ["valueFormat"]
-      147 ORK                              R10 R11 K44 ["memory"]
-      148 SETTABLEKS                       R10 R9 K37 ["valueFormat"]
-      150 GETTABLEKS                       R10 R1 K26 ["localization"]
-      152 SETTABLEKS                       R10 R9 K26 ["localization"]
-      154 GETTABLEKS                       R10 R1 K38 ["tooltipLabels"]
-      156 SETTABLEKS                       R10 R9 K38 ["tooltipLabels"]
-      158 NEWCLOSURE                       R10 P0
-      159 CAPTURE                          VAL R0
-      160 SETTABLEKS                       R10 R9 K39 ["onSizeChange"]
-      162 CALL                             R7 2 1
-      163 SETTABLEKS                       R7 R6 K16 ["TreemapTooltip"]
-      165 CALL                             R3 3 -1
-      166 RETURN                           R3 -1
+       56 LOADN                            R12 0
+       57 LOADN                            R13 1
+       58 LOADN                            R14 0
+       59 CALL                             R10 4 1
+       60 SETTABLEKS                       R10 R9 K1 ["Size"]
+       62 LOADN                            R10 0
+       63 SETTABLEKS                       R10 R9 K11 ["BorderSizePixel"]
+       65 GETUPVAL                         R10 0
+       66 GETTABLEKS                       R10 R10 K12 ["Tag"]
+       68 LOADK                            R11 K13 ["SceneAnalysis-TreemapSurface"]
+       69 SETTABLE                         R11 R9 R10
+       70 GETTABLEKS                       R10 R0 K21 ["renderRef"]
+       72 SETTABLEKS                       R10 R9 K22 ["ref"]
+       74 CALL                             R7 2 1
+       75 SETTABLEKS                       R7 R6 K14 ["InnerFrame"]
+       77 GETTABLEKS                       R8 R0 K23 ["state"]
+       79 GETTABLEKS                       R8 R8 K24 ["hasData"]
+       81 NOT                              R7 R8
+       82 JUMPIFNOT                        R7 ; [+41]
+       83 GETUPVAL                         R7 0
+       84 GETTABLEKS                       R7 R7 K8 ["createElement"]
+       86 LOADK                            R8 K25 ["TextLabel"]
+       87 NEWTABLE                         R9 8 0
+       89 GETIMPORT                        R10 K20 [UDim2.new]
+       91 LOADN                            R11 1
+       92 LOADN                            R12 0
+       93 LOADN                            R13 1
+       94 LOADN                            R14 0
+       95 CALL                             R10 4 1
+       96 SETTABLEKS                       R10 R9 K1 ["Size"]
+       98 GETTABLEKS                       R11 R1 K26 ["localization"]
+      100 JUMPIFNOT                        R11 ; [+8]
+      101 GETTABLEKS                       R10 R1 K26 ["localization"]
+      103 LOADK                            R12 K27 ["Messages"]
+      104 LOADK                            R13 K28 ["NoResults"]
+      105 NAMECALL                         R10 R10 K29 ["getText"]
+      107 CALL                             R10 3 1
+      108 JUMPIF                           R10 ; [+1]
+      109 LOADK                            R10 K30 [""]
+      110 SETTABLEKS                       R10 R9 K31 ["Text"]
+      112 LOADN                            R10 1
+      113 SETTABLEKS                       R10 R9 K32 ["BackgroundTransparency"]
+      115 LOADN                            R10 10
+      116 SETTABLEKS                       R10 R9 K5 ["ZIndex"]
+      118 GETUPVAL                         R10 0
+      119 GETTABLEKS                       R10 R10 K12 ["Tag"]
+      121 LOADK                            R11 K33 ["SceneAnalysis-TreemapPlaceholderText"]
+      122 SETTABLE                         R11 R9 R10
+      123 CALL                             R7 2 1
+      124 SETTABLEKS                       R7 R6 K15 ["PlaceholderText"]
+      126 GETUPVAL                         R7 0
+      127 GETTABLEKS                       R7 R7 K8 ["createElement"]
+      129 GETUPVAL                         R8 2
+      130 DUPTABLE                         R9 K40 [{"visible", "node", "position", "valueFormat", "localization", "tooltipLabels", "onSizeChange"}]
+      131 GETTABLEKS                       R10 R0 K23 ["state"]
+      133 GETTABLEKS                       R10 R10 K41 ["tooltipVisible"]
+      135 SETTABLEKS                       R10 R9 K34 ["visible"]
+      137 GETTABLEKS                       R10 R0 K23 ["state"]
+      139 GETTABLEKS                       R10 R10 K42 ["tooltipNode"]
+      141 SETTABLEKS                       R10 R9 K35 ["node"]
+      143 GETTABLEKS                       R10 R0 K23 ["state"]
+      145 GETTABLEKS                       R10 R10 K43 ["tooltipPosition"]
+      147 SETTABLEKS                       R10 R9 K36 ["position"]
+      149 GETTABLEKS                       R11 R1 K37 ["valueFormat"]
+      151 ORK                              R10 R11 K44 ["memory"]
+      152 SETTABLEKS                       R10 R9 K37 ["valueFormat"]
+      154 GETTABLEKS                       R10 R1 K26 ["localization"]
+      156 SETTABLEKS                       R10 R9 K26 ["localization"]
+      158 GETTABLEKS                       R10 R1 K38 ["tooltipLabels"]
+      160 SETTABLEKS                       R10 R9 K38 ["tooltipLabels"]
+      162 NEWCLOSURE                       R10 P0
+      163 CAPTURE                          VAL R0
+      164 SETTABLEKS                       R10 R9 K39 ["onSizeChange"]
+      166 CALL                             R7 2 1
+      167 SETTABLEKS                       R7 R6 K16 ["TreemapTooltip"]
+      169 CALL                             R3 3 -1
+      170 RETURN                           R3 -1
 
 PROTO_19:
         0 JUMPIFNOTEQKNIL                  R2 ; [+3]

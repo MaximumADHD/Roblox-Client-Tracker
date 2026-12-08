@@ -329,7 +329,7 @@ PROTO_9:
       172 SETLIST                          R29 R30 4 [1]
       174 CALL                             R27 2 1
       175 GETTABLEKS                       R28 R0 K29 ["Enabled"]
-      177 JUMPIFNOT                        R28 ; [+142]
+      177 JUMPIFNOT                        R28 ; [+144]
       178 GETUPVAL                         R28 8
       179 GETTABLEKS                       R28 R28 K19 ["createElement"]
       181 GETUPVAL                         R29 18
@@ -399,39 +399,41 @@ PROTO_9:
       270 GETTABLEKS                       R36 R36 K19 ["createElement"]
       272 GETUPVAL                         R37 18
       273 NEWTABLE                         R38 8 0
-      275 GETIMPORT                        R39 K63 [UDim2.fromOffset]
-      277 MOVE                             R40 R21
+      275 GETIMPORT                        R39 K59 [UDim2.new]
+      277 LOADN                            R40 0
       278 MOVE                             R41 R21
-      279 CALL                             R39 2 1
-      280 SETTABLEKS                       R39 R38 K64 ["Position"]
-      282 GETIMPORT                        R39 K59 [UDim2.new]
-      284 LOADN                            R40 1
-      285 MINUS                            R42 R21
-      286 MULK                             R41 R42 K55 [2]
-      287 LOADN                            R42 1
-      288 MINUS                            R44 R21
-      289 MULK                             R43 R44 K55 [2]
-      290 CALL                             R39 4 1
-      291 SETTABLEKS                       R39 R38 K53 ["Size"]
-      293 LOADN                            R39 1
-      294 SETTABLEKS                       R39 R38 K65 ["BackgroundTransparency"]
-      296 SETTABLEKS                       R1 R38 K66 ["ForwardRef"]
-      298 GETUPVAL                         R39 8
-      299 GETTABLEKS                       R39 R39 K67 ["Change"]
-      301 GETTABLEKS                       R39 R39 K68 ["AbsoluteSize"]
-      303 SETTABLE                         R15 R38 R39
-      304 DUPTABLE                         R39 K72 [{"Handles", "Curve", "Grid"}]
-      305 SETTABLEKS                       R24 R39 K69 ["Handles"]
-      307 SETTABLEKS                       R23 R39 K70 ["Curve"]
-      309 SETTABLEKS                       R22 R39 K71 ["Grid"]
-      311 CALL                             R36 3 1
-      312 SETTABLEKS                       R36 R35 K60 ["PlotCanvas"]
-      314 CALL                             R32 3 1
-      315 SETTABLEKS                       R32 R31 K34 ["Canvas"]
-      317 SETTABLEKS                       R25 R31 K35 ["Controls"]
-      319 CALL                             R28 3 1
-      320 CLOSEUPVALS                      R14
-      321 RETURN                           R28 1
+      279 LOADN                            R42 0
+      280 MOVE                             R43 R21
+      281 CALL                             R39 4 1
+      282 SETTABLEKS                       R39 R38 K62 ["Position"]
+      284 GETIMPORT                        R39 K59 [UDim2.new]
+      286 LOADN                            R40 1
+      287 MINUS                            R42 R21
+      288 MULK                             R41 R42 K55 [2]
+      289 LOADN                            R42 1
+      290 MINUS                            R44 R21
+      291 MULK                             R43 R44 K55 [2]
+      292 CALL                             R39 4 1
+      293 SETTABLEKS                       R39 R38 K53 ["Size"]
+      295 LOADN                            R39 1
+      296 SETTABLEKS                       R39 R38 K63 ["BackgroundTransparency"]
+      298 SETTABLEKS                       R1 R38 K64 ["ForwardRef"]
+      300 GETUPVAL                         R39 8
+      301 GETTABLEKS                       R39 R39 K65 ["Change"]
+      303 GETTABLEKS                       R39 R39 K66 ["AbsoluteSize"]
+      305 SETTABLE                         R15 R38 R39
+      306 DUPTABLE                         R39 K70 [{"Handles", "Curve", "Grid"}]
+      307 SETTABLEKS                       R24 R39 K67 ["Handles"]
+      309 SETTABLEKS                       R23 R39 K68 ["Curve"]
+      311 SETTABLEKS                       R22 R39 K69 ["Grid"]
+      313 CALL                             R36 3 1
+      314 SETTABLEKS                       R36 R35 K60 ["PlotCanvas"]
+      316 CALL                             R32 3 1
+      317 SETTABLEKS                       R32 R31 K34 ["Canvas"]
+      319 SETTABLEKS                       R25 R31 K35 ["Controls"]
+      321 CALL                             R28 3 1
+      322 CLOSEUPVALS                      R14
+      323 RETURN                           R28 1
 
 MAIN:
         0 PREPVARARGS                      0

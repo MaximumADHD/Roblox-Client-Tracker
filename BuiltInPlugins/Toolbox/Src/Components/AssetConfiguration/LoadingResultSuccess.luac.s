@@ -31,213 +31,217 @@ PROTO_2:
        19 GETUPVAL                         R7 2
        20 GETTABLEKS                       R7 R7 K9 ["View"]
        22 DUPTABLE                         R8 K14 [{["tag"] = "col align-x-center align-y-top gap-small", ["Position"], ["Size"]}]
-       23 GETIMPORT                        R9 K17 [UDim2.fromOffset]
+       23 GETIMPORT                        R9 K16 [UDim2.new]
        25 LOADN                            R10 0
-       26 MOVE                             R11 R5
-       27 CALL                             R9 2 1
-       28 SETTABLEKS                       R9 R8 K12 ["Position"]
-       30 GETIMPORT                        R9 K18 [UDim2.new]
-       32 LOADN                            R10 1
-       33 LOADN                            R11 0
-       34 LOADN                            R12 1
-       35 MINUS                            R13 R5
-       36 CALL                             R9 4 1
-       37 SETTABLEKS                       R9 R8 K13 ["Size"]
-       39 DUPTABLE                         R9 K21 [{"Title", "Rows"}]
-       40 GETUPVAL                         R10 1
-       41 GETTABLEKS                       R10 R10 K8 ["createElement"]
-       43 GETUPVAL                         R11 2
-       44 GETTABLEKS                       R11 R11 K22 ["Text"]
-       46 DUPTABLE                         R12 K26 [{["tag"] = "auto-xy text-title-medium text-align-x-center", ["Text"], ["textStyle"], ["LayoutOrder"]}]
-       47 SETTABLEKS                       R4 R12 K22 ["Text"]
-       49 DUPTABLE                         R13 K28 [{"Color3"}]
-       50 GETTABLEKS                       R14 R2 K29 ["uploadResult"]
-       52 GETTABLEKS                       R14 R14 K30 ["greenText"]
-       54 SETTABLEKS                       R14 R13 K27 ["Color3"]
-       56 SETTABLEKS                       R13 R12 K24 ["textStyle"]
-       58 NAMECALL                         R13 R3 K31 ["getNextOrder"]
-       60 CALL                             R13 1 1
-       61 SETTABLEKS                       R13 R12 K25 ["LayoutOrder"]
-       63 CALL                             R10 2 1
-       64 SETTABLEKS                       R10 R9 K19 ["Title"]
-       66 GETUPVAL                         R10 1
-       67 GETTABLEKS                       R10 R10 K8 ["createElement"]
-       69 GETUPVAL                         R11 2
-       70 GETTABLEKS                       R11 R11 K9 ["View"]
-       72 DUPTABLE                         R12 K34 [{["tag"] = "col align-x-center gap-small", ["Size"], ["AutomaticSize"], ["LayoutOrder"]}]
-       73 GETIMPORT                        R13 K36 [UDim2.fromScale]
-       75 LOADN                            R14 1
-       76 LOADN                            R15 0
-       77 CALL                             R13 2 1
-       78 SETTABLEKS                       R13 R12 K13 ["Size"]
-       80 GETIMPORT                        R13 K39 [Enum.AutomaticSize.Y]
-       82 SETTABLEKS                       R13 R12 K33 ["AutomaticSize"]
-       84 NAMECALL                         R13 R3 K31 ["getNextOrder"]
-       86 CALL                             R13 1 1
-       87 SETTABLEKS                       R13 R12 K25 ["LayoutOrder"]
-       89 DUPTABLE                         R13 K46 [{"ModerationMessage", "CreatorStoreConfigurationText", "CreatorStoreConfigurationLink", "ToolboxText", "ToolboxLink", "CreatorDashboardMsg"}]
-       90 GETTABLEKS                       R15 R0 K47 ["showModeration"]
-       92 JUMPIFNOT                        R15 ; [+39]
-       93 GETUPVAL                         R14 1
-       94 GETTABLEKS                       R14 R14 K8 ["createElement"]
-       96 GETUPVAL                         R15 2
-       97 GETTABLEKS                       R15 R15 K22 ["Text"]
-       99 DUPTABLE                         R16 K49 [{["tag"], ["Size"], ["Text"], ["LayoutOrder"] = 0}]
-      100 GETTABLEKS                       R18 R0 K50 ["moderationMessageOverride"]
-      102 JUMPIFNOT                        R18 ; [+2]
-      103 LOADK                            R17 K51 ["auto-y text-wrap text-body-large text-align-x-center"]
-      104 JUMP                             ; [+1]
-      105 LOADK                            R17 K52 ["auto-y text-body-medium text-align-x-center"]
-      106 SETTABLEKS                       R17 R16 K10 ["tag"]
-      108 GETTABLEKS                       R18 R0 K50 ["moderationMessageOverride"]
-      110 JUMPIFNOT                        R18 ; [+6]
-      111 GETIMPORT                        R17 K17 [UDim2.fromOffset]
-      113 LOADN                            R18 400
-      114 LOADN                            R19 0
-      115 CALL                             R17 2 1
-      116 JUMP                             ; [+1]
-      117 LOADNIL                          R17
-      118 SETTABLEKS                       R17 R16 K13 ["Size"]
-      120 GETTABLEKS                       R17 R0 K50 ["moderationMessageOverride"]
-      122 JUMPIF                           R17 ; [+5]
-      123 LOADK                            R19 K3 ["AssetUploadResult"]
-      124 LOADK                            R20 K53 ["AddedToModerationQueueMessage"]
-      125 NAMECALL                         R17 R1 K5 ["getText"]
-      127 CALL                             R17 3 1
-      128 SETTABLEKS                       R17 R16 K22 ["Text"]
-      130 CALL                             R14 2 1
-      131 JUMPIF                           R14 ; [+1]
-      132 LOADNIL                          R14
-      133 SETTABLEKS                       R14 R13 K40 ["ModerationMessage"]
-      135 GETTABLEKS                       R15 R0 K54 ["showCreatorStoreConfigurationLink"]
-      137 JUMPIFNOT                        R15 ; [+16]
-      138 GETUPVAL                         R14 1
-      139 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      141 GETUPVAL                         R15 2
-      142 GETTABLEKS                       R15 R15 K22 ["Text"]
-      144 DUPTABLE                         R16 K56 [{["tag"] = "auto-y text-body-medium text-align-x-center", ["Text"], ["LayoutOrder"] = 1}]
-      145 LOADK                            R19 K3 ["AssetUploadResult"]
-      146 LOADK                            R20 K57 ["CreatorStoreConfigurationMessage"]
-      147 NAMECALL                         R17 R1 K5 ["getText"]
-      149 CALL                             R17 3 1
-      150 SETTABLEKS                       R17 R16 K22 ["Text"]
-      152 CALL                             R14 2 1
-      153 JUMPIF                           R14 ; [+1]
-      154 LOADNIL                          R14
-      155 SETTABLEKS                       R14 R13 K41 ["CreatorStoreConfigurationText"]
-      157 GETTABLEKS                       R15 R0 K54 ["showCreatorStoreConfigurationLink"]
-      159 JUMPIFNOT                        R15 ; [+32]
-      160 GETUPVAL                         R14 1
-      161 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      163 GETUPVAL                         R15 2
-      164 GETTABLEKS                       R15 R15 K58 ["Button"]
-      166 DUPTABLE                         R16 K64 [{["text"], ["variant"], ["onActivated"], ["size"], ["LayoutOrder"] = 2}]
-      167 GETTABLEKS                       R17 R0 K65 ["creatorStoreConfigurationUrl"]
-      169 SETTABLEKS                       R17 R16 K59 ["text"]
-      171 GETUPVAL                         R17 3
-      172 GETTABLEKS                       R17 R17 K66 ["ButtonVariant"]
-      174 GETTABLEKS                       R17 R17 K67 ["Link"]
-      176 SETTABLEKS                       R17 R16 K60 ["variant"]
-      178 NEWCLOSURE                       R17 P0
-      179 CAPTURE                          UPVAL U4
-      180 CAPTURE                          VAL R0
-      181 SETTABLEKS                       R17 R16 K61 ["onActivated"]
-      183 GETUPVAL                         R17 3
-      184 GETTABLEKS                       R17 R17 K68 ["InputSize"]
-      186 GETTABLEKS                       R17 R17 K69 ["Small"]
-      188 SETTABLEKS                       R17 R16 K62 ["size"]
-      190 CALL                             R14 2 1
-      191 JUMPIF                           R14 ; [+1]
-      192 LOADNIL                          R14
-      193 SETTABLEKS                       R14 R13 K42 ["CreatorStoreConfigurationLink"]
-      195 GETTABLEKS                       R15 R0 K70 ["displayCreatorDashboardMessage"]
-      197 JUMPIF                           R15 ; [+16]
-      198 GETUPVAL                         R14 1
-      199 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      201 GETUPVAL                         R15 2
-      202 GETTABLEKS                       R15 R15 K22 ["Text"]
-      204 DUPTABLE                         R16 K72 [{["tag"] = "auto-y text-body-medium text-align-x-center", ["Text"], ["LayoutOrder"] = 3}]
-      205 LOADK                            R19 K3 ["AssetUploadResult"]
-      206 LOADK                            R20 K73 ["WebsiteUrlNoticeMessage"]
-      207 NAMECALL                         R17 R1 K5 ["getText"]
-      209 CALL                             R17 3 1
-      210 SETTABLEKS                       R17 R16 K22 ["Text"]
-      212 CALL                             R14 2 1
-      213 JUMPIF                           R14 ; [+1]
-      214 LOADNIL                          R14
-      215 SETTABLEKS                       R14 R13 K43 ["ToolboxText"]
-      217 GETTABLEKS                       R15 R0 K70 ["displayCreatorDashboardMessage"]
-      219 JUMPIF                           R15 ; [+32]
-      220 GETUPVAL                         R14 1
-      221 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      223 GETUPVAL                         R15 2
-      224 GETTABLEKS                       R15 R15 K58 ["Button"]
-      226 DUPTABLE                         R16 K75 [{["text"], ["variant"], ["onActivated"], ["size"], ["LayoutOrder"] = 4}]
-      227 GETTABLEKS                       R17 R0 K76 ["url"]
-      229 SETTABLEKS                       R17 R16 K59 ["text"]
-      231 GETUPVAL                         R17 3
-      232 GETTABLEKS                       R17 R17 K66 ["ButtonVariant"]
-      234 GETTABLEKS                       R17 R17 K67 ["Link"]
-      236 SETTABLEKS                       R17 R16 K60 ["variant"]
-      238 NEWCLOSURE                       R17 P1
-      239 CAPTURE                          UPVAL U4
-      240 CAPTURE                          VAL R0
-      241 SETTABLEKS                       R17 R16 K61 ["onActivated"]
-      243 GETUPVAL                         R17 3
-      244 GETTABLEKS                       R17 R17 K68 ["InputSize"]
-      246 GETTABLEKS                       R17 R17 K69 ["Small"]
-      248 SETTABLEKS                       R17 R16 K62 ["size"]
-      250 CALL                             R14 2 1
-      251 JUMPIF                           R14 ; [+1]
-      252 LOADNIL                          R14
-      253 SETTABLEKS                       R14 R13 K44 ["ToolboxLink"]
-      255 GETTABLEKS                       R15 R0 K70 ["displayCreatorDashboardMessage"]
-      257 JUMPIFNOT                        R15 ; [+61]
-      258 GETUPVAL                         R14 1
-      259 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      261 GETUPVAL                         R15 5
-      262 DUPTABLE                         R16 K86 [{["OnLinkClicked"], ["Text"], ["LinkText"], ["LinkPlaceholder"], ["AutomaticSize"], ["TextXAlignment"], ["HorizontalAlignment"], ["MaxWidth"] = 400, ["TextProps"], ["LayoutOrder"] = 5}]
-      263 GETTABLEKS                       R17 R0 K87 ["onDashboardLinkClicked"]
-      265 SETTABLEKS                       R17 R16 K77 ["OnLinkClicked"]
-      267 LOADK                            R19 K3 ["AssetUploadResult"]
-      268 LOADK                            R20 K88 ["CreatorDashboardMessage"]
-      269 DUPTABLE                         R21 K90 [{"creatorDashboardLink"}]
-      270 GETUPVAL                         R22 6
-      271 GETTABLEKS                       R22 R22 K91 ["CREATOR_DASHBOARD_LINK_PLACEHOLDER"]
-      273 SETTABLEKS                       R22 R21 K89 ["creatorDashboardLink"]
-      275 NAMECALL                         R17 R1 K5 ["getText"]
-      277 CALL                             R17 4 1
-      278 SETTABLEKS                       R17 R16 K22 ["Text"]
-      280 LOADK                            R19 K92 ["General"]
-      281 LOADK                            R20 K93 ["CreatorDashboard"]
-      282 NAMECALL                         R17 R1 K5 ["getText"]
-      284 CALL                             R17 3 1
-      285 SETTABLEKS                       R17 R16 K78 ["LinkText"]
-      287 GETUPVAL                         R17 6
-      288 GETTABLEKS                       R17 R17 K91 ["CREATOR_DASHBOARD_LINK_PLACEHOLDER"]
-      290 SETTABLEKS                       R17 R16 K79 ["LinkPlaceholder"]
-      292 GETIMPORT                        R17 K39 [Enum.AutomaticSize.Y]
-      294 SETTABLEKS                       R17 R16 K33 ["AutomaticSize"]
-      296 GETIMPORT                        R17 K95 [Enum.TextXAlignment.Center]
-      298 SETTABLEKS                       R17 R16 K80 ["TextXAlignment"]
-      300 GETIMPORT                        R17 K96 [Enum.HorizontalAlignment.Center]
-      302 SETTABLEKS                       R17 R16 K81 ["HorizontalAlignment"]
-      304 DUPTABLE                         R17 K99 [{"Font", "TextSize"}]
-      305 GETUPVAL                         R18 6
-      306 GETTABLEKS                       R18 R18 K100 ["FONT"]
-      308 SETTABLEKS                       R18 R17 K97 ["Font"]
-      310 GETUPVAL                         R18 6
-      311 GETTABLEKS                       R18 R18 K101 ["FONT_SIZE_TITLE"]
-      313 SETTABLEKS                       R18 R17 K98 ["TextSize"]
-      315 SETTABLEKS                       R17 R16 K84 ["TextProps"]
-      317 CALL                             R14 2 1
-      318 JUMPIF                           R14 ; [+1]
-      319 LOADNIL                          R14
-      320 SETTABLEKS                       R14 R13 K45 ["CreatorDashboardMsg"]
-      322 CALL                             R10 3 1
-      323 SETTABLEKS                       R10 R9 K20 ["Rows"]
-      325 CALL                             R6 3 -1
-      326 RETURN                           R6 -1
+       26 LOADN                            R11 0
+       27 LOADN                            R12 0
+       28 MOVE                             R13 R5
+       29 CALL                             R9 4 1
+       30 SETTABLEKS                       R9 R8 K12 ["Position"]
+       32 GETIMPORT                        R9 K16 [UDim2.new]
+       34 LOADN                            R10 1
+       35 LOADN                            R11 0
+       36 LOADN                            R12 1
+       37 MINUS                            R13 R5
+       38 CALL                             R9 4 1
+       39 SETTABLEKS                       R9 R8 K13 ["Size"]
+       41 DUPTABLE                         R9 K19 [{"Title", "Rows"}]
+       42 GETUPVAL                         R10 1
+       43 GETTABLEKS                       R10 R10 K8 ["createElement"]
+       45 GETUPVAL                         R11 2
+       46 GETTABLEKS                       R11 R11 K20 ["Text"]
+       48 DUPTABLE                         R12 K24 [{["tag"] = "auto-xy text-title-medium text-align-x-center", ["Text"], ["textStyle"], ["LayoutOrder"]}]
+       49 SETTABLEKS                       R4 R12 K20 ["Text"]
+       51 DUPTABLE                         R13 K26 [{"Color3"}]
+       52 GETTABLEKS                       R14 R2 K27 ["uploadResult"]
+       54 GETTABLEKS                       R14 R14 K28 ["greenText"]
+       56 SETTABLEKS                       R14 R13 K25 ["Color3"]
+       58 SETTABLEKS                       R13 R12 K22 ["textStyle"]
+       60 NAMECALL                         R13 R3 K29 ["getNextOrder"]
+       62 CALL                             R13 1 1
+       63 SETTABLEKS                       R13 R12 K23 ["LayoutOrder"]
+       65 CALL                             R10 2 1
+       66 SETTABLEKS                       R10 R9 K17 ["Title"]
+       68 GETUPVAL                         R10 1
+       69 GETTABLEKS                       R10 R10 K8 ["createElement"]
+       71 GETUPVAL                         R11 2
+       72 GETTABLEKS                       R11 R11 K9 ["View"]
+       74 DUPTABLE                         R12 K32 [{["tag"] = "col align-x-center gap-small", ["Size"], ["AutomaticSize"], ["LayoutOrder"]}]
+       75 GETIMPORT                        R13 K16 [UDim2.new]
+       77 LOADN                            R14 1
+       78 LOADN                            R15 0
+       79 LOADN                            R16 0
+       80 LOADN                            R17 0
+       81 CALL                             R13 4 1
+       82 SETTABLEKS                       R13 R12 K13 ["Size"]
+       84 GETIMPORT                        R13 K35 [Enum.AutomaticSize.Y]
+       86 SETTABLEKS                       R13 R12 K31 ["AutomaticSize"]
+       88 NAMECALL                         R13 R3 K29 ["getNextOrder"]
+       90 CALL                             R13 1 1
+       91 SETTABLEKS                       R13 R12 K23 ["LayoutOrder"]
+       93 DUPTABLE                         R13 K42 [{"ModerationMessage", "CreatorStoreConfigurationText", "CreatorStoreConfigurationLink", "ToolboxText", "ToolboxLink", "CreatorDashboardMsg"}]
+       94 GETTABLEKS                       R15 R0 K43 ["showModeration"]
+       96 JUMPIFNOT                        R15 ; [+39]
+       97 GETUPVAL                         R14 1
+       98 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      100 GETUPVAL                         R15 2
+      101 GETTABLEKS                       R15 R15 K20 ["Text"]
+      103 DUPTABLE                         R16 K45 [{["tag"], ["Size"], ["Text"], ["LayoutOrder"] = 0}]
+      104 GETTABLEKS                       R18 R0 K46 ["moderationMessageOverride"]
+      106 JUMPIFNOT                        R18 ; [+2]
+      107 LOADK                            R17 K47 ["auto-y text-wrap text-body-large text-align-x-center"]
+      108 JUMP                             ; [+1]
+      109 LOADK                            R17 K48 ["auto-y text-body-medium text-align-x-center"]
+      110 SETTABLEKS                       R17 R16 K10 ["tag"]
+      112 GETTABLEKS                       R18 R0 K46 ["moderationMessageOverride"]
+      114 JUMPIFNOT                        R18 ; [+6]
+      115 GETIMPORT                        R17 K50 [UDim2.fromOffset]
+      117 LOADN                            R18 400
+      118 LOADN                            R19 0
+      119 CALL                             R17 2 1
+      120 JUMP                             ; [+1]
+      121 LOADNIL                          R17
+      122 SETTABLEKS                       R17 R16 K13 ["Size"]
+      124 GETTABLEKS                       R17 R0 K46 ["moderationMessageOverride"]
+      126 JUMPIF                           R17 ; [+5]
+      127 LOADK                            R19 K3 ["AssetUploadResult"]
+      128 LOADK                            R20 K51 ["AddedToModerationQueueMessage"]
+      129 NAMECALL                         R17 R1 K5 ["getText"]
+      131 CALL                             R17 3 1
+      132 SETTABLEKS                       R17 R16 K20 ["Text"]
+      134 CALL                             R14 2 1
+      135 JUMPIF                           R14 ; [+1]
+      136 LOADNIL                          R14
+      137 SETTABLEKS                       R14 R13 K36 ["ModerationMessage"]
+      139 GETTABLEKS                       R15 R0 K52 ["showCreatorStoreConfigurationLink"]
+      141 JUMPIFNOT                        R15 ; [+16]
+      142 GETUPVAL                         R14 1
+      143 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      145 GETUPVAL                         R15 2
+      146 GETTABLEKS                       R15 R15 K20 ["Text"]
+      148 DUPTABLE                         R16 K54 [{["tag"] = "auto-y text-body-medium text-align-x-center", ["Text"], ["LayoutOrder"] = 1}]
+      149 LOADK                            R19 K3 ["AssetUploadResult"]
+      150 LOADK                            R20 K55 ["CreatorStoreConfigurationMessage"]
+      151 NAMECALL                         R17 R1 K5 ["getText"]
+      153 CALL                             R17 3 1
+      154 SETTABLEKS                       R17 R16 K20 ["Text"]
+      156 CALL                             R14 2 1
+      157 JUMPIF                           R14 ; [+1]
+      158 LOADNIL                          R14
+      159 SETTABLEKS                       R14 R13 K37 ["CreatorStoreConfigurationText"]
+      161 GETTABLEKS                       R15 R0 K52 ["showCreatorStoreConfigurationLink"]
+      163 JUMPIFNOT                        R15 ; [+32]
+      164 GETUPVAL                         R14 1
+      165 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      167 GETUPVAL                         R15 2
+      168 GETTABLEKS                       R15 R15 K56 ["Button"]
+      170 DUPTABLE                         R16 K62 [{["text"], ["variant"], ["onActivated"], ["size"], ["LayoutOrder"] = 2}]
+      171 GETTABLEKS                       R17 R0 K63 ["creatorStoreConfigurationUrl"]
+      173 SETTABLEKS                       R17 R16 K57 ["text"]
+      175 GETUPVAL                         R17 3
+      176 GETTABLEKS                       R17 R17 K64 ["ButtonVariant"]
+      178 GETTABLEKS                       R17 R17 K65 ["Link"]
+      180 SETTABLEKS                       R17 R16 K58 ["variant"]
+      182 NEWCLOSURE                       R17 P0
+      183 CAPTURE                          UPVAL U4
+      184 CAPTURE                          VAL R0
+      185 SETTABLEKS                       R17 R16 K59 ["onActivated"]
+      187 GETUPVAL                         R17 3
+      188 GETTABLEKS                       R17 R17 K66 ["InputSize"]
+      190 GETTABLEKS                       R17 R17 K67 ["Small"]
+      192 SETTABLEKS                       R17 R16 K60 ["size"]
+      194 CALL                             R14 2 1
+      195 JUMPIF                           R14 ; [+1]
+      196 LOADNIL                          R14
+      197 SETTABLEKS                       R14 R13 K38 ["CreatorStoreConfigurationLink"]
+      199 GETTABLEKS                       R15 R0 K68 ["displayCreatorDashboardMessage"]
+      201 JUMPIF                           R15 ; [+16]
+      202 GETUPVAL                         R14 1
+      203 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      205 GETUPVAL                         R15 2
+      206 GETTABLEKS                       R15 R15 K20 ["Text"]
+      208 DUPTABLE                         R16 K70 [{["tag"] = "auto-y text-body-medium text-align-x-center", ["Text"], ["LayoutOrder"] = 3}]
+      209 LOADK                            R19 K3 ["AssetUploadResult"]
+      210 LOADK                            R20 K71 ["WebsiteUrlNoticeMessage"]
+      211 NAMECALL                         R17 R1 K5 ["getText"]
+      213 CALL                             R17 3 1
+      214 SETTABLEKS                       R17 R16 K20 ["Text"]
+      216 CALL                             R14 2 1
+      217 JUMPIF                           R14 ; [+1]
+      218 LOADNIL                          R14
+      219 SETTABLEKS                       R14 R13 K39 ["ToolboxText"]
+      221 GETTABLEKS                       R15 R0 K68 ["displayCreatorDashboardMessage"]
+      223 JUMPIF                           R15 ; [+32]
+      224 GETUPVAL                         R14 1
+      225 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      227 GETUPVAL                         R15 2
+      228 GETTABLEKS                       R15 R15 K56 ["Button"]
+      230 DUPTABLE                         R16 K73 [{["text"], ["variant"], ["onActivated"], ["size"], ["LayoutOrder"] = 4}]
+      231 GETTABLEKS                       R17 R0 K74 ["url"]
+      233 SETTABLEKS                       R17 R16 K57 ["text"]
+      235 GETUPVAL                         R17 3
+      236 GETTABLEKS                       R17 R17 K64 ["ButtonVariant"]
+      238 GETTABLEKS                       R17 R17 K65 ["Link"]
+      240 SETTABLEKS                       R17 R16 K58 ["variant"]
+      242 NEWCLOSURE                       R17 P1
+      243 CAPTURE                          UPVAL U4
+      244 CAPTURE                          VAL R0
+      245 SETTABLEKS                       R17 R16 K59 ["onActivated"]
+      247 GETUPVAL                         R17 3
+      248 GETTABLEKS                       R17 R17 K66 ["InputSize"]
+      250 GETTABLEKS                       R17 R17 K67 ["Small"]
+      252 SETTABLEKS                       R17 R16 K60 ["size"]
+      254 CALL                             R14 2 1
+      255 JUMPIF                           R14 ; [+1]
+      256 LOADNIL                          R14
+      257 SETTABLEKS                       R14 R13 K40 ["ToolboxLink"]
+      259 GETTABLEKS                       R15 R0 K68 ["displayCreatorDashboardMessage"]
+      261 JUMPIFNOT                        R15 ; [+61]
+      262 GETUPVAL                         R14 1
+      263 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      265 GETUPVAL                         R15 5
+      266 DUPTABLE                         R16 K84 [{["OnLinkClicked"], ["Text"], ["LinkText"], ["LinkPlaceholder"], ["AutomaticSize"], ["TextXAlignment"], ["HorizontalAlignment"], ["MaxWidth"] = 400, ["TextProps"], ["LayoutOrder"] = 5}]
+      267 GETTABLEKS                       R17 R0 K85 ["onDashboardLinkClicked"]
+      269 SETTABLEKS                       R17 R16 K75 ["OnLinkClicked"]
+      271 LOADK                            R19 K3 ["AssetUploadResult"]
+      272 LOADK                            R20 K86 ["CreatorDashboardMessage"]
+      273 DUPTABLE                         R21 K88 [{"creatorDashboardLink"}]
+      274 GETUPVAL                         R22 6
+      275 GETTABLEKS                       R22 R22 K89 ["CREATOR_DASHBOARD_LINK_PLACEHOLDER"]
+      277 SETTABLEKS                       R22 R21 K87 ["creatorDashboardLink"]
+      279 NAMECALL                         R17 R1 K5 ["getText"]
+      281 CALL                             R17 4 1
+      282 SETTABLEKS                       R17 R16 K20 ["Text"]
+      284 LOADK                            R19 K90 ["General"]
+      285 LOADK                            R20 K91 ["CreatorDashboard"]
+      286 NAMECALL                         R17 R1 K5 ["getText"]
+      288 CALL                             R17 3 1
+      289 SETTABLEKS                       R17 R16 K76 ["LinkText"]
+      291 GETUPVAL                         R17 6
+      292 GETTABLEKS                       R17 R17 K89 ["CREATOR_DASHBOARD_LINK_PLACEHOLDER"]
+      294 SETTABLEKS                       R17 R16 K77 ["LinkPlaceholder"]
+      296 GETIMPORT                        R17 K35 [Enum.AutomaticSize.Y]
+      298 SETTABLEKS                       R17 R16 K31 ["AutomaticSize"]
+      300 GETIMPORT                        R17 K93 [Enum.TextXAlignment.Center]
+      302 SETTABLEKS                       R17 R16 K78 ["TextXAlignment"]
+      304 GETIMPORT                        R17 K94 [Enum.HorizontalAlignment.Center]
+      306 SETTABLEKS                       R17 R16 K79 ["HorizontalAlignment"]
+      308 DUPTABLE                         R17 K97 [{"Font", "TextSize"}]
+      309 GETUPVAL                         R18 6
+      310 GETTABLEKS                       R18 R18 K98 ["FONT"]
+      312 SETTABLEKS                       R18 R17 K95 ["Font"]
+      314 GETUPVAL                         R18 6
+      315 GETTABLEKS                       R18 R18 K99 ["FONT_SIZE_TITLE"]
+      317 SETTABLEKS                       R18 R17 K96 ["TextSize"]
+      319 SETTABLEKS                       R17 R16 K82 ["TextProps"]
+      321 CALL                             R14 2 1
+      322 JUMPIF                           R14 ; [+1]
+      323 LOADNIL                          R14
+      324 SETTABLEKS                       R14 R13 K41 ["CreatorDashboardMsg"]
+      326 CALL                             R10 3 1
+      327 SETTABLEKS                       R10 R9 K18 ["Rows"]
+      329 CALL                             R6 3 -1
+      330 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

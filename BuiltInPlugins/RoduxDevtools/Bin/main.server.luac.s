@@ -36,65 +36,69 @@ PROTO_1:
 
 MAIN:
         0 PREPVARARGS                      0
-        1 GETIMPORT                        R0 K1 [require]
-        3 GETIMPORT                        R1 K3 [script]
-        5 GETTABLEKS                       R1 R1 K4 ["Parent"]
-        7 GETTABLEKS                       R1 R1 K5 ["defineLuaFlags"]
-        9 CALL                             R0 1 0
-       10 GETIMPORT                        R0 K7 [plugin]
-       12 JUMPIF                           R0 ; [+1]
-       13 RETURN                           R0 0
-       14 GETIMPORT                        R0 K3 [script]
-       16 GETTABLEKS                       R0 R0 K4 ["Parent"]
-       18 GETTABLEKS                       R0 R0 K4 ["Parent"]
-       20 GETIMPORT                        R1 K1 [require]
-       22 GETTABLEKS                       R2 R0 K8 ["Packages"]
-       24 GETTABLEKS                       R2 R2 K9 ["TestLoader"]
-       26 CALL                             R1 1 1
-       27 GETTABLEKS                       R2 R1 K10 ["launch"]
-       29 LOADK                            R3 K11 ["RoduxDevtools"]
-       30 GETTABLEKS                       R4 R0 K12 ["Src"]
-       32 CALL                             R2 2 0
-       33 GETTABLEKS                       R2 R1 K13 ["isCli"]
-       35 CALL                             R2 0 1
-       36 JUMPIFNOT                        R2 ; [+1]
-       37 RETURN                           R0 0
-       38 GETTABLEKS                       R2 R1 K14 ["hasInternalPermission"]
-       40 CALL                             R2 0 1
-       41 JUMPIF                           R2 ; [+1]
-       42 RETURN                           R0 0
-       43 GETIMPORT                        R2 K16 [game]
-       45 LOADK                            R4 K17 ["DebugEnableRoduxDevtools"]
-       46 NAMECALL                         R2 R2 K18 ["GetFastFlag"]
-       48 CALL                             R2 2 1
-       49 JUMPIF                           R2 ; [+1]
-       50 RETURN                           R0 0
-       51 GETIMPORT                        R2 K1 [require]
-       53 GETTABLEKS                       R3 R0 K8 ["Packages"]
-       55 GETTABLEKS                       R3 R3 K19 ["React"]
-       57 CALL                             R2 1 1
-       58 GETIMPORT                        R3 K1 [require]
-       60 GETTABLEKS                       R4 R0 K8 ["Packages"]
-       62 GETTABLEKS                       R4 R4 K20 ["ReactRoblox"]
-       64 CALL                             R3 1 1
-       65 GETIMPORT                        R4 K1 [require]
-       67 GETTABLEKS                       R5 R0 K12 ["Src"]
-       69 GETTABLEKS                       R5 R5 K21 ["MainPlugin"]
-       71 CALL                             R4 1 1
-       72 LOADNIL                          R5
-       73 NEWCLOSURE                       R6 P0
-       74 CAPTURE                          VAL R0
-       75 CAPTURE                          VAL R2
-       76 CAPTURE                          VAL R4
-       77 CAPTURE                          REF R5
-       78 CAPTURE                          VAL R3
-       79 GETIMPORT                        R7 K7 [plugin]
-       81 GETTABLEKS                       R7 R7 K22 ["Unloading"]
-       83 NEWCLOSURE                       R9 P1
-       84 CAPTURE                          REF R5
-       85 NAMECALL                         R7 R7 K23 ["Connect"]
-       87 CALL                             R7 2 0
-       88 MOVE                             R7 R6
-       89 CALL                             R7 0 0
-       90 CLOSEUPVALS                      R5
-       91 RETURN                           R0 0
+        1 GETIMPORT                        R0 K1 [game]
+        3 LOADK                            R2 K2 ["StudioService"]
+        4 NAMECALL                         R0 R0 K3 ["GetService"]
+        6 CALL                             R0 2 1
+        7 NAMECALL                         R0 R0 K4 ["HasInternalPermission"]
+        9 CALL                             R0 1 1
+       10 JUMPIF                           R0 ; [+1]
+       11 RETURN                           R0 0
+       12 GETIMPORT                        R0 K6 [require]
+       14 GETIMPORT                        R1 K8 [script]
+       16 GETTABLEKS                       R1 R1 K9 ["Parent"]
+       18 GETTABLEKS                       R1 R1 K10 ["defineLuaFlags"]
+       20 CALL                             R0 1 0
+       21 GETIMPORT                        R0 K12 [plugin]
+       23 JUMPIF                           R0 ; [+1]
+       24 RETURN                           R0 0
+       25 GETIMPORT                        R0 K8 [script]
+       27 GETTABLEKS                       R0 R0 K9 ["Parent"]
+       29 GETTABLEKS                       R0 R0 K9 ["Parent"]
+       31 GETIMPORT                        R1 K6 [require]
+       33 GETTABLEKS                       R2 R0 K13 ["Packages"]
+       35 GETTABLEKS                       R2 R2 K14 ["TestLoader"]
+       37 CALL                             R1 1 1
+       38 GETTABLEKS                       R2 R1 K15 ["launch"]
+       40 LOADK                            R3 K16 ["RoduxDevtools"]
+       41 GETTABLEKS                       R4 R0 K17 ["Src"]
+       43 CALL                             R2 2 0
+       44 GETTABLEKS                       R2 R1 K18 ["isCli"]
+       46 CALL                             R2 0 1
+       47 JUMPIFNOT                        R2 ; [+1]
+       48 RETURN                           R0 0
+       49 GETIMPORT                        R2 K1 [game]
+       51 LOADK                            R4 K19 ["DebugEnableRoduxDevtools"]
+       52 NAMECALL                         R2 R2 K20 ["GetFastFlag"]
+       54 CALL                             R2 2 1
+       55 JUMPIF                           R2 ; [+1]
+       56 RETURN                           R0 0
+       57 GETIMPORT                        R2 K6 [require]
+       59 GETTABLEKS                       R3 R0 K13 ["Packages"]
+       61 GETTABLEKS                       R3 R3 K21 ["React"]
+       63 CALL                             R2 1 1
+       64 GETIMPORT                        R3 K6 [require]
+       66 GETTABLEKS                       R4 R0 K13 ["Packages"]
+       68 GETTABLEKS                       R4 R4 K22 ["ReactRoblox"]
+       70 CALL                             R3 1 1
+       71 GETIMPORT                        R4 K6 [require]
+       73 GETTABLEKS                       R5 R0 K17 ["Src"]
+       75 GETTABLEKS                       R5 R5 K23 ["MainPlugin"]
+       77 CALL                             R4 1 1
+       78 LOADNIL                          R5
+       79 NEWCLOSURE                       R6 P0
+       80 CAPTURE                          VAL R0
+       81 CAPTURE                          VAL R2
+       82 CAPTURE                          VAL R4
+       83 CAPTURE                          REF R5
+       84 CAPTURE                          VAL R3
+       85 GETIMPORT                        R7 K12 [plugin]
+       87 GETTABLEKS                       R7 R7 K24 ["Unloading"]
+       89 NEWCLOSURE                       R9 P1
+       90 CAPTURE                          REF R5
+       91 NAMECALL                         R7 R7 K25 ["Connect"]
+       93 CALL                             R7 2 0
+       94 MOVE                             R7 R6
+       95 CALL                             R7 0 0
+       96 CLOSEUPVALS                      R5
+       97 RETURN                           R0 0

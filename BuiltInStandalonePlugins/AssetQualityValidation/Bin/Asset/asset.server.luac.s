@@ -146,98 +146,97 @@ PROTO_5:
 
 PROTO_6:
         0 GETUPVAL                         R3 0
-        1 GETTABLEKS                       R3 R3 K0 ["MEASURE_VIS_FILTER"]
-        3 GETTABLE                         R2 R3 R0
-        4 GETUPVAL                         R4 0
-        5 GETTABLEKS                       R4 R4 K1 ["MEASURE_VIS_EXCLUSIONS"]
-        7 GETTABLE                         R3 R4 R0
-        8 JUMPIFNOT                        R1 ; [+6]
-        9 NEWTABLE                         R4 0 1
-       11 MOVE                             R5 R1
-       12 SETLIST                          R4 R5 1 [1]
-       14 JUMP                             ; [+5]
-       15 GETUPVAL                         R5 1
-       16 GETTABLE                         R4 R5 R0
-       17 JUMPIF                           R4 ; [+2]
-       18 NEWTABLE                         R4 0 0
-       20 NEWTABLE                         R5 0 0
-       22 MOVE                             R6 R4
-       23 LOADNIL                          R7
-       24 LOADNIL                          R8
-       25 FORGPREP                         R6
-       26 GETUPVAL                         R11 2
-       27 LOADNIL                          R12
-       28 LOADNIL                          R13
-       29 FORGPREP                         R11
-       30 JUMPIFNOTEQ                      R14 R10 ; [+10]
-       32 JUMPIF                           R2 ; [+8]
-       33 FASTCALL2                        TABLE_INSERT R5 R15 ; [+5]
-       35 MOVE                             R17 R5
-       36 MOVE                             R18 R15
-       37 GETIMPORT                        R16 K4 [table.insert]
-       39 CALL                             R16 2 0
-       40 JUMP                             ; [+72]
-       41 LOADN                            R18 1
-       42 LENGTH                           R20 R10
-       43 ADDK                             R19 R20 K5 [1]
-       44 FASTCALL3                        STRING_SUB R14 R18 R19
-       46 MOVE                             R17 R14
-       47 GETIMPORT                        R16 K8 [string.sub]
-       49 CALL                             R16 3 1
-       50 MOVE                             R18 R10
-       51 LOADK                            R19 K9 ["_"]
-       52 CONCAT                           R17 R18 R19
-       53 JUMPIFNOTEQ                      R16 R17 ; [+59]
-       55 LENGTH                           R19 R10
-       56 ADDK                             R18 R19 K10 [2]
-       57 FASTCALL2                        STRING_SUB R14 R18 ; [+4]
-       59 MOVE                             R17 R14
-       60 GETIMPORT                        R16 K8 [string.sub]
-       62 CALL                             R16 2 1
-       63 NOT                              R17 R2
-       64 JUMPIF                           R17 ; [+12]
-       65 LOADN                            R20 1
-       66 LENGTH                           R21 R2
-       67 FASTCALL3                        STRING_SUB R16 R20 R21
-       69 MOVE                             R19 R16
-       70 GETIMPORT                        R18 K8 [string.sub]
-       72 CALL                             R18 3 1
-       73 JUMPIFEQ                         R18 R2 ; [+2]
-       75 LOADB                            R17 0 +1
-       76 LOADB                            R17 1
-       77 JUMPIFNOT                        R17 ; [+35]
-       78 GETUPVAL                         R18 3
-       79 GETTABLEKS                       R18 R18 K11 ["getEngineFeatureAssetQualityVisualizationShapes"]
-       81 CALL                             R18 0 1
-       82 JUMPIFNOT                        R18 ; [+6]
-       83 GETUPVAL                         R18 0
-       84 GETTABLEKS                       R18 R18 K12 ["isShapeVolumesPartForOtherMeasure"]
-       86 MOVE                             R19 R16
-       87 MOVE                             R20 R0
-       88 CALL                             R18 2 1
-       89 JUMPIF                           R18 ; [+15]
-       90 JUMPIFNOT                        R3 ; [+14]
-       91 MOVE                             R19 R3
-       92 LOADNIL                          R20
-       93 LOADNIL                          R21
-       94 FORGPREP                         R19
-       95 GETIMPORT                        R24 K14 [string.find]
-       97 MOVE                             R25 R16
-       98 MOVE                             R26 R22
-       99 CALL                             R24 2 1
-      100 JUMPIFNOT                        R24 ; [+2]
-      101 LOADB                            R18 1
-      102 JUMP                             ; [+2]
-      103 FORGLOOP                         R19 1 ; [-9]
-      105 JUMPIF                           R18 ; [+7]
-      106 FASTCALL2                        TABLE_INSERT R5 R15 ; [+5]
-      108 MOVE                             R20 R5
-      109 MOVE                             R21 R15
-      110 GETIMPORT                        R19 K4 [table.insert]
-      112 CALL                             R19 2 0
-      113 FORGLOOP                         R11 2 ; [-84]
-      115 FORGLOOP                         R6 2 ; [-90]
-      117 RETURN                           R5 1
+        1 GETTABLE                         R2 R3 R0
+        2 GETUPVAL                         R4 1
+        3 GETTABLEKS                       R4 R4 K0 ["MEASURE_VIS_EXCLUSIONS"]
+        5 GETTABLE                         R3 R4 R0
+        6 JUMPIFNOT                        R1 ; [+6]
+        7 NEWTABLE                         R4 0 1
+        9 MOVE                             R5 R1
+       10 SETLIST                          R4 R5 1 [1]
+       12 JUMP                             ; [+5]
+       13 GETUPVAL                         R5 2
+       14 GETTABLE                         R4 R5 R0
+       15 JUMPIF                           R4 ; [+2]
+       16 NEWTABLE                         R4 0 0
+       18 NEWTABLE                         R5 0 0
+       20 MOVE                             R6 R4
+       21 LOADNIL                          R7
+       22 LOADNIL                          R8
+       23 FORGPREP                         R6
+       24 GETUPVAL                         R11 3
+       25 LOADNIL                          R12
+       26 LOADNIL                          R13
+       27 FORGPREP                         R11
+       28 JUMPIFNOTEQ                      R14 R10 ; [+10]
+       30 JUMPIF                           R2 ; [+8]
+       31 FASTCALL2                        TABLE_INSERT R5 R15 ; [+5]
+       33 MOVE                             R17 R5
+       34 MOVE                             R18 R15
+       35 GETIMPORT                        R16 K3 [table.insert]
+       37 CALL                             R16 2 0
+       38 JUMP                             ; [+72]
+       39 LOADN                            R18 1
+       40 LENGTH                           R20 R10
+       41 ADDK                             R19 R20 K4 [1]
+       42 FASTCALL3                        STRING_SUB R14 R18 R19
+       44 MOVE                             R17 R14
+       45 GETIMPORT                        R16 K7 [string.sub]
+       47 CALL                             R16 3 1
+       48 MOVE                             R18 R10
+       49 LOADK                            R19 K8 ["_"]
+       50 CONCAT                           R17 R18 R19
+       51 JUMPIFNOTEQ                      R16 R17 ; [+59]
+       53 LENGTH                           R19 R10
+       54 ADDK                             R18 R19 K9 [2]
+       55 FASTCALL2                        STRING_SUB R14 R18 ; [+4]
+       57 MOVE                             R17 R14
+       58 GETIMPORT                        R16 K7 [string.sub]
+       60 CALL                             R16 2 1
+       61 NOT                              R17 R2
+       62 JUMPIF                           R17 ; [+12]
+       63 LOADN                            R20 1
+       64 LENGTH                           R21 R2
+       65 FASTCALL3                        STRING_SUB R16 R20 R21
+       67 MOVE                             R19 R16
+       68 GETIMPORT                        R18 K7 [string.sub]
+       70 CALL                             R18 3 1
+       71 JUMPIFEQ                         R18 R2 ; [+2]
+       73 LOADB                            R17 0 +1
+       74 LOADB                            R17 1
+       75 JUMPIFNOT                        R17 ; [+35]
+       76 GETUPVAL                         R18 4
+       77 GETTABLEKS                       R18 R18 K10 ["getEngineFeatureAssetQualityVisualizationShapes"]
+       79 CALL                             R18 0 1
+       80 JUMPIFNOT                        R18 ; [+6]
+       81 GETUPVAL                         R18 1
+       82 GETTABLEKS                       R18 R18 K11 ["isShapeVolumesPartForOtherMeasure"]
+       84 MOVE                             R19 R16
+       85 MOVE                             R20 R0
+       86 CALL                             R18 2 1
+       87 JUMPIF                           R18 ; [+15]
+       88 JUMPIFNOT                        R3 ; [+14]
+       89 MOVE                             R19 R3
+       90 LOADNIL                          R20
+       91 LOADNIL                          R21
+       92 FORGPREP                         R19
+       93 GETIMPORT                        R24 K13 [string.find]
+       95 MOVE                             R25 R16
+       96 MOVE                             R26 R22
+       97 CALL                             R24 2 1
+       98 JUMPIFNOT                        R24 ; [+2]
+       99 LOADB                            R18 1
+      100 JUMP                             ; [+2]
+      101 FORGLOOP                         R19 1 ; [-9]
+      103 JUMPIF                           R18 ; [+7]
+      104 FASTCALL2                        TABLE_INSERT R5 R15 ; [+5]
+      106 MOVE                             R20 R5
+      107 MOVE                             R21 R15
+      108 GETIMPORT                        R19 K3 [table.insert]
+      110 CALL                             R19 2 0
+      111 FORGLOOP                         R11 2 ; [-84]
+      113 FORGLOOP                         R6 2 ; [-90]
+      115 RETURN                           R5 1
 
 PROTO_7:
         0 JUMPIF                           R0 ; [+5]
@@ -940,51 +939,48 @@ PROTO_14:
       502 LOADNIL                          R18
       503 LOADNIL                          R19
       504 FORGPREP                         R17
-      505 GETTABLE                         R22 R15 R20
-      506 JUMPIFNOT                        R22 ; [+35]
-      507 GETUPVAL                         R24 8
-      508 GETTABLEKS                       R25 R21 K71 ["measureName"]
-      510 GETTABLE                         R23 R24 R25
-      511 JUMPIF                           R23 ; [+2]
-      512 NEWTABLE                         R23 0 0
-      514 MOVE                             R24 R23
-      515 LOADNIL                          R25
-      516 LOADNIL                          R26
-      517 FORGPREP                         R24
-      518 GETUPVAL                         R29 4
-      519 GETTABLEKS                       R29 R29 K72 ["getDynamicHeadLandmarkPartName"]
-      521 MOVE                             R30 R28
-      522 GETTABLEKS                       R31 R21 K71 ["measureName"]
-      524 GETTABLEKS                       R33 R22 K40 ["severity"]
-      526 JUMPIFEQKS                       R33 K38 ["Error"] ; [+2]
-      528 LOADB                            R32 0 +1
-      529 LOADB                            R32 1
-      530 CALL                             R29 3 1
-      531 JUMPIFNOT                        R29 ; [+3]
-      532 GETUPVAL                         R31 13
-      533 GETTABLE                         R30 R31 R29
-      534 JUMP                             ; [+1]
-      535 LOADNIL                          R30
-      536 JUMPIFNOT                        R30 ; [+3]
-      537 GETUPVAL                         R31 10
-      538 SETTABLE                         R30 R31 R20
-      539 JUMP                             ; [+2]
-      540 FORGLOOP                         R24 2 ; [-23]
-      542 FORGLOOP                         R17 2 ; [-38]
-      544 LOADB                            R17 0
-      545 SETUPVAL                         R17 0
-      546 GETIMPORT                        R17 K2 [plugin]
-      548 LOADK                            R19 K3 ["SetStateAndRefresh"]
-      549 NEWTABLE                         R20 4 0
-      551 LOADB                            R21 0
-      552 SETTABLEKS                       R21 R20 K4 ["isValidationRunning"]
-      554 LOADB                            R21 1
-      555 SETTABLEKS                       R21 R20 K5 ["validationCompleted"]
-      557 SETTABLEKS                       R15 R20 K44 ["validationEntries"]
-      559 NAMECALL                         R17 R17 K6 ["Invoke"]
-      561 CALL                             R17 3 0
-      562 CLOSEUPVALS                      R8
-      563 RETURN                           R0 0
+      505 GETTABLEKS                       R22 R21 K71 ["measureName"]
+      507 JUMPIFNOTEQKS                    R22 K72 ["Measure_Dynamic_Head"] ; [+31]
+      509 GETTABLE                         R22 R15 R20
+      510 JUMPIFNOT                        R22 ; [+28]
+      511 GETUPVAL                         R24 8
+      512 GETTABLEKS                       R23 R24 K72 ["Measure_Dynamic_Head"]
+      514 JUMPIF                           R23 ; [+2]
+      515 NEWTABLE                         R23 0 0
+      517 GETTABLEKS                       R25 R22 K40 ["severity"]
+      519 JUMPIFNOTEQKS                    R25 K38 ["Error"] ; [+3]
+      521 LOADK                            R24 K73 ["_DynHead_Colored"]
+      522 JUMP                             ; [+1]
+      523 LOADK                            R24 K74 ["_DynHead_Gray"]
+      524 MOVE                             R25 R23
+      525 LOADNIL                          R26
+      526 LOADNIL                          R27
+      527 FORGPREP                         R25
+      528 GETUPVAL                         R31 13
+      529 MOVE                             R33 R29
+      530 MOVE                             R34 R24
+      531 CONCAT                           R32 R33 R34
+      532 GETTABLE                         R30 R31 R32
+      533 JUMPIFNOT                        R30 ; [+3]
+      534 GETUPVAL                         R31 10
+      535 SETTABLE                         R30 R31 R20
+      536 JUMP                             ; [+2]
+      537 FORGLOOP                         R25 2 ; [-10]
+      539 FORGLOOP                         R17 2 ; [-35]
+      541 LOADB                            R17 0
+      542 SETUPVAL                         R17 0
+      543 GETIMPORT                        R17 K2 [plugin]
+      545 LOADK                            R19 K3 ["SetStateAndRefresh"]
+      546 NEWTABLE                         R20 4 0
+      548 LOADB                            R21 0
+      549 SETTABLEKS                       R21 R20 K4 ["isValidationRunning"]
+      551 LOADB                            R21 1
+      552 SETTABLEKS                       R21 R20 K5 ["validationCompleted"]
+      554 SETTABLEKS                       R15 R20 K44 ["validationEntries"]
+      556 NAMECALL                         R17 R17 K6 ["Invoke"]
+      558 CALL                             R17 3 0
+      559 CLOSEUPVALS                      R8
+      560 RETURN                           R0 0
 
 PROTO_15:
         0 GETUPVAL                         R1 0
@@ -1346,85 +1342,103 @@ MAIN:
       139 CAPTURE                          REF R17
       140 CAPTURE                          REF R18
       141 CAPTURE                          VAL R19
-      142 DUPCLOSURE                       R25 K34 [PROTO_6]
-      143 CAPTURE                          VAL R3
-      144 CAPTURE                          VAL R14
-      145 CAPTURE                          VAL R13
-      146 CAPTURE                          VAL R8
-      147 DUPCLOSURE                       R26 K35 [PROTO_7]
-      148 CAPTURE                          VAL R24
-      149 CAPTURE                          VAL R25
-      150 DUPCLOSURE                       R27 K36 [PROTO_8]
-      151 CAPTURE                          VAL R13
-      152 NEWCLOSURE                       R28 P7
-      153 CAPTURE                          VAL R13
-      154 CAPTURE                          VAL R16
-      155 CAPTURE                          VAL R19
-      156 CAPTURE                          VAL R14
-      157 CAPTURE                          VAL R15
-      158 CAPTURE                          REF R17
-      159 CAPTURE                          REF R18
-      160 DUPCLOSURE                       R29 K37 [PROTO_10]
-      161 CAPTURE                          VAL R4
-      162 CAPTURE                          VAL R5
-      163 CAPTURE                          VAL R6
-      164 NEWCLOSURE                       R30 P9
-      165 CAPTURE                          REF R9
-      166 CAPTURE                          REF R11
-      167 CAPTURE                          VAL R1
-      168 CAPTURE                          VAL R12
-      169 CAPTURE                          VAL R8
-      170 CAPTURE                          VAL R10
-      171 CAPTURE                          REF R20
-      172 CAPTURE                          REF R21
-      173 CAPTURE                          VAL R3
-      174 CAPTURE                          VAL R28
-      175 CAPTURE                          REF R18
-      176 CAPTURE                          VAL R2
-      177 CAPTURE                          VAL R14
-      178 CAPTURE                          VAL R15
-      179 CAPTURE                          VAL R16
-      180 CAPTURE                          VAL R29
-      181 CAPTURE                          VAL R27
-      182 CAPTURE                          VAL R13
-      183 CAPTURE                          VAL R24
-      184 CAPTURE                          VAL R25
-      185 NEWCLOSURE                       R31 P10
-      186 CAPTURE                          REF R9
-      187 CAPTURE                          VAL R10
-      188 NEWCLOSURE                       R32 P11
-      189 CAPTURE                          REF R9
-      190 CAPTURE                          VAL R10
-      191 CAPTURE                          VAL R30
-      192 GETIMPORT                        R33 K1 [plugin]
-      194 GETTABLEKS                       R33 R33 K38 ["MultipleDocumentInterfaceInstance"]
-      196 MOVE                             R34 R32
-      197 GETTABLEKS                       R35 R33 K39 ["FocusedDataModelSession"]
-      199 CALL                             R34 1 0
-      200 GETIMPORT                        R34 K12 [require]
-      202 GETTABLEKS                       R35 R0 K24 ["Bin"]
-      204 GETTABLEKS                       R35 R35 K25 ["Common"]
-      206 GETTABLEKS                       R35 R35 K40 ["pluginType"]
-      208 CALL                             R34 1 1
-      209 GETTABLEKS                       R35 R34 K41 ["get"]
-      211 CALL                             R35 0 1
-      212 GETTABLEKS                       R36 R34 K42 ["Asset"]
-      214 JUMPIFEQ                         R35 R36 ; [+3]
-      216 CLOSEUPVALS                      R9
-      217 RETURN                           R0 0
-      218 GETIMPORT                        R35 K12 [require]
-      220 GETTABLEKS                       R36 R0 K24 ["Bin"]
-      222 GETTABLEKS                       R36 R36 K25 ["Common"]
-      224 GETTABLEKS                       R36 R36 K43 ["setup"]
-      226 CALL                             R35 1 1
-      227 GETIMPORT                        R36 K12 [require]
-      229 GETTABLEKS                       R37 R0 K24 ["Bin"]
-      231 GETTABLEKS                       R37 R37 K25 ["Common"]
-      233 GETTABLEKS                       R37 R37 K44 ["setupMain"]
-      235 CALL                             R36 1 1
-      236 MOVE                             R37 R35
-      237 GETIMPORT                        R38 K1 [plugin]
-      239 MOVE                             R39 R36
-      240 CALL                             R37 2 0
-      241 CLOSEUPVALS                      R9
-      242 RETURN                           R0 0
+      142 NEWTABLE                         R25 8 0
+      144 LOADK                            R26 K34 ["CageDist"]
+      145 SETTABLEKS                       R26 R25 K35 ["Measure_Cage_Mesh_Distance"]
+      147 LOADK                            R26 K36 ["CageRelevancy"]
+      148 SETTABLEKS                       R26 R25 K37 ["Measure_Cage_Relevancy"]
+      150 LOADK                            R26 K38 ["DegenTriangles"]
+      151 SETTABLEKS                       R26 R25 K39 ["Measure_Degen_Triangles"]
+      153 LOADK                            R26 K40 ["TriIntersection"]
+      154 SETTABLEKS                       R26 R25 K41 ["Measure_Triangle_Intersection"]
+      156 LOADK                            R26 K42 ["DynHead"]
+      157 SETTABLEKS                       R26 R25 K43 ["Measure_Dynamic_Head"]
+      159 LOADK                            R26 K44 ["OutsideCage"]
+      160 SETTABLEKS                       R26 R25 K45 ["Measure_Mesh_Outside_OuterCage"]
+      162 LOADK                            R26 K46 ["VertexSim"]
+      163 SETTABLEKS                       R26 R25 K47 ["Measure_Vertex_Similarity"]
+      165 LOADK                            R26 K48 ["Manifold"]
+      166 SETTABLEKS                       R26 R25 K49 ["Measure_Mesh_Manifold"]
+      168 DUPCLOSURE                       R26 K50 [PROTO_6]
+      169 CAPTURE                          VAL R25
+      170 CAPTURE                          VAL R3
+      171 CAPTURE                          VAL R14
+      172 CAPTURE                          VAL R13
+      173 CAPTURE                          VAL R8
+      174 DUPCLOSURE                       R27 K51 [PROTO_7]
+      175 CAPTURE                          VAL R24
+      176 CAPTURE                          VAL R26
+      177 DUPCLOSURE                       R28 K52 [PROTO_8]
+      178 CAPTURE                          VAL R13
+      179 NEWCLOSURE                       R29 P7
+      180 CAPTURE                          VAL R13
+      181 CAPTURE                          VAL R16
+      182 CAPTURE                          VAL R19
+      183 CAPTURE                          VAL R14
+      184 CAPTURE                          VAL R15
+      185 CAPTURE                          REF R17
+      186 CAPTURE                          REF R18
+      187 DUPCLOSURE                       R30 K53 [PROTO_10]
+      188 CAPTURE                          VAL R4
+      189 CAPTURE                          VAL R5
+      190 CAPTURE                          VAL R6
+      191 NEWCLOSURE                       R31 P9
+      192 CAPTURE                          REF R9
+      193 CAPTURE                          REF R11
+      194 CAPTURE                          VAL R1
+      195 CAPTURE                          VAL R12
+      196 CAPTURE                          VAL R8
+      197 CAPTURE                          VAL R10
+      198 CAPTURE                          REF R20
+      199 CAPTURE                          REF R21
+      200 CAPTURE                          VAL R3
+      201 CAPTURE                          VAL R29
+      202 CAPTURE                          REF R18
+      203 CAPTURE                          VAL R2
+      204 CAPTURE                          VAL R14
+      205 CAPTURE                          VAL R15
+      206 CAPTURE                          VAL R16
+      207 CAPTURE                          VAL R30
+      208 CAPTURE                          VAL R28
+      209 CAPTURE                          VAL R13
+      210 CAPTURE                          VAL R24
+      211 CAPTURE                          VAL R26
+      212 NEWCLOSURE                       R32 P10
+      213 CAPTURE                          REF R9
+      214 CAPTURE                          VAL R10
+      215 NEWCLOSURE                       R33 P11
+      216 CAPTURE                          REF R9
+      217 CAPTURE                          VAL R10
+      218 CAPTURE                          VAL R31
+      219 GETIMPORT                        R34 K1 [plugin]
+      221 GETTABLEKS                       R34 R34 K54 ["MultipleDocumentInterfaceInstance"]
+      223 MOVE                             R35 R33
+      224 GETTABLEKS                       R36 R34 K55 ["FocusedDataModelSession"]
+      226 CALL                             R35 1 0
+      227 GETIMPORT                        R35 K12 [require]
+      229 GETTABLEKS                       R36 R0 K24 ["Bin"]
+      231 GETTABLEKS                       R36 R36 K25 ["Common"]
+      233 GETTABLEKS                       R36 R36 K56 ["pluginType"]
+      235 CALL                             R35 1 1
+      236 GETTABLEKS                       R36 R35 K57 ["get"]
+      238 CALL                             R36 0 1
+      239 GETTABLEKS                       R37 R35 K58 ["Asset"]
+      241 JUMPIFEQ                         R36 R37 ; [+3]
+      243 CLOSEUPVALS                      R9
+      244 RETURN                           R0 0
+      245 GETIMPORT                        R36 K12 [require]
+      247 GETTABLEKS                       R37 R0 K24 ["Bin"]
+      249 GETTABLEKS                       R37 R37 K25 ["Common"]
+      251 GETTABLEKS                       R37 R37 K59 ["setup"]
+      253 CALL                             R36 1 1
+      254 GETIMPORT                        R37 K12 [require]
+      256 GETTABLEKS                       R38 R0 K24 ["Bin"]
+      258 GETTABLEKS                       R38 R38 K25 ["Common"]
+      260 GETTABLEKS                       R38 R38 K60 ["setupMain"]
+      262 CALL                             R37 1 1
+      263 MOVE                             R38 R36
+      264 GETIMPORT                        R39 K1 [plugin]
+      266 MOVE                             R40 R37
+      267 CALL                             R38 2 0
+      268 CLOSEUPVALS                      R9
+      269 RETURN                           R0 0

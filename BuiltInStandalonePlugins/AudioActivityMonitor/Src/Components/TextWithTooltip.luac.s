@@ -120,41 +120,33 @@ PROTO_6:
        68 MOVE                             R11 R6
        69 DUPTABLE                         R12 K21 [{"Tooltip"}]
        70 MOVE                             R13 R8
-       71 JUMPIFNOT                        R13 ; [+47]
+       71 JUMPIFNOT                        R13 ; [+34]
        72 GETUPVAL                         R13 0
        73 GETTABLEKS                       R13 R13 K19 ["createElement"]
        75 GETUPVAL                         R14 2
        76 DUPTABLE                         R15 K27 [{["title"], ["text"], ["side"], ["hasArrow"] = False}]
-       77 GETTABLEKS                       R17 R0 K12 ["Description"]
-       79 JUMPIFEQKNIL                     R17 ; [+4]
-       81 GETTABLEKS                       R16 R0 K8 ["Text"]
-       83 JUMP                             ; [+1]
-       84 LOADK                            R16 K28 [""]
-       85 SETTABLEKS                       R16 R15 K22 ["title"]
-       87 GETTABLEKS                       R17 R0 K12 ["Description"]
-       89 JUMPIFEQKNIL                     R17 ; [+4]
-       91 GETTABLEKS                       R16 R0 K12 ["Description"]
-       93 JUMP                             ; [+2]
-       94 GETTABLEKS                       R16 R0 K8 ["Text"]
-       96 SETTABLEKS                       R16 R15 K23 ["text"]
-       98 GETUPVAL                         R16 3
-       99 GETTABLEKS                       R16 R16 K29 ["Bottom"]
-      101 SETTABLEKS                       R16 R15 K24 ["side"]
-      103 DUPTABLE                         R16 K31 [{"HoverArea"}]
-      104 GETUPVAL                         R17 0
-      105 GETTABLEKS                       R17 R17 K19 ["createElement"]
-      107 GETUPVAL                         R18 4
-      108 DUPTABLE                         R19 K33 [{"Size"}]
-      109 DUPCLOSURE                       R22 K34 [PROTO_5]
-      110 NAMECALL                         R20 R4 K35 ["map"]
-      112 CALL                             R20 2 1
-      113 SETTABLEKS                       R20 R19 K32 ["Size"]
-      115 CALL                             R17 2 1
-      116 SETTABLEKS                       R17 R16 K30 ["HoverArea"]
-      118 CALL                             R13 3 1
-      119 SETTABLEKS                       R13 R12 K20 ["Tooltip"]
-      121 CALL                             R9 3 -1
-      122 RETURN                           R9 -1
+       77 GETTABLEKS                       R16 R0 K8 ["Text"]
+       79 SETTABLEKS                       R16 R15 K22 ["title"]
+       81 GETTABLEKS                       R16 R0 K12 ["Description"]
+       83 SETTABLEKS                       R16 R15 K23 ["text"]
+       85 GETUPVAL                         R16 3
+       86 GETTABLEKS                       R16 R16 K28 ["Bottom"]
+       88 SETTABLEKS                       R16 R15 K24 ["side"]
+       90 DUPTABLE                         R16 K30 [{"HoverArea"}]
+       91 GETUPVAL                         R17 0
+       92 GETTABLEKS                       R17 R17 K19 ["createElement"]
+       94 GETUPVAL                         R18 4
+       95 DUPTABLE                         R19 K32 [{"Size"}]
+       96 DUPCLOSURE                       R22 K33 [PROTO_5]
+       97 NAMECALL                         R20 R4 K34 ["map"]
+       99 CALL                             R20 2 1
+      100 SETTABLEKS                       R20 R19 K31 ["Size"]
+      102 CALL                             R17 2 1
+      103 SETTABLEKS                       R17 R16 K29 ["HoverArea"]
+      105 CALL                             R13 3 1
+      106 SETTABLEKS                       R13 R12 K20 ["Tooltip"]
+      108 CALL                             R9 3 -1
+      109 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0

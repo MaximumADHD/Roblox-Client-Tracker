@@ -222,8 +222,13 @@ PROTO_9:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["generate2DPreviewAsync"]
         3 GETUPVAL                         R1 1
-        4 CALL                             R0 1 -1
-        5 RETURN                           R0 -1
+        4 GETTABLEKS                       R1 R1 K1 ["appendTags"]
+        6 GETUPVAL                         R2 2
+        7 GETTABLEKS                       R2 R2 K2 ["textPrompt"]
+        9 GETUPVAL                         R3 3
+       10 CALL                             R1 2 -1
+       11 CALL                             R0 -1 -1
+       12 RETURN                           R0 -1
 
 PROTO_10:
         0 GETUPVAL                         R0 0
@@ -255,226 +260,205 @@ PROTO_11:
        27 NAMECALL                         R5 R5 K6 ["format"]
        29 CALL                             R5 2 1
        30 CALL                             R4 1 0
-       31 GETUPVAL                         R3 1
-       32 GETTABLEKS                       R3 R3 K11 ["appendTags"]
-       34 GETTABLEKS                       R4 R0 K12 ["textPrompt"]
-       36 MOVE                             R5 R2
-       37 CALL                             R3 2 1
-       38 GETTABLEKS                       R4 R0 K13 ["referenceImageAssetId"]
-       40 JUMPIFEQKNIL                     R4 ; [+9]
-       42 MOVE                             R4 R3
-       43 LOADK                            R5 K14 [" [UserReferenceImage:rbxassetid://%*]"]
-       44 GETTABLEKS                       R7 R0 K13 ["referenceImageAssetId"]
-       46 NAMECALL                         R5 R5 K6 ["format"]
-       48 CALL                             R5 2 1
-       49 CONCAT                           R3 R4 R5
-       50 GETUPVAL                         R4 3
-       51 LOADK                            R5 K15 ["2D preview"]
-       52 NEWCLOSURE                       R6 P0
-       53 CAPTURE                          UPVAL U4
-       54 CAPTURE                          REF R3
-       55 CALL                             R4 2 1
-       56 MOVE                             R5 R1
-       57 CALL                             R5 0 1
-       58 JUMPIFNOT                        R5 ; [+5]
-       59 GETIMPORT                        R5 K17 [error]
-       61 LOADK                            R6 K18 ["AvatarGen: generation canceled"]
-       62 LOADN                            R7 0
-       63 CALL                             R5 2 0
-       64 GETUPVAL                         R5 3
-       65 LOADK                            R6 K19 ["3D generation (previewId=%*)"]
-       66 MOVE                             R8 R4
-       67 NAMECALL                         R6 R6 K6 ["format"]
-       69 CALL                             R6 2 1
-       70 NEWCLOSURE                       R7 P1
-       71 CAPTURE                          UPVAL U4
-       72 CAPTURE                          VAL R4
-       73 CALL                             R5 2 1
-       74 LOADK                            R6 K20 ["3D result: generationId=%* jobId=%*"]
-       75 GETTABLEKS                       R8 R5 K21 ["generationId"]
-       77 GETTABLEKS                       R10 R5 K23 ["jobId"]
-       79 ORK                              R9 R10 K22 ["none"]
-       80 NAMECALL                         R6 R6 K6 ["format"]
-       82 CALL                             R6 3 1
-       83 GETUPVAL                         R7 2
-       84 GETTABLEKS                       R7 R7 K7 ["FFlagDebugLogAssistantUI"]
-       86 JUMPIFNOT                        R7 ; [+8]
-       87 GETIMPORT                        R7 K9 [print]
-       89 LOADK                            R8 K10 ["[AvatarGen] %*"]
-       90 MOVE                             R10 R6
-       91 NAMECALL                         R8 R8 K6 ["format"]
-       93 CALL                             R8 2 1
-       94 CALL                             R7 1 0
-       95 MOVE                             R6 R1
-       96 CALL                             R6 0 1
-       97 JUMPIFNOT                        R6 ; [+5]
-       98 GETIMPORT                        R6 K17 [error]
-      100 LOADK                            R7 K18 ["AvatarGen: generation canceled"]
-      101 LOADN                            R8 0
-      102 CALL                             R6 2 0
-      103 GETUPVAL                         R6 5
-      104 MOVE                             R7 R5
-      105 CALL                             R6 1 1
-      106 GETUPVAL                         R8 6
-      107 MOVE                             R9 R6
-      108 FASTPCALL                        pcall 2 ; [+2]
-      109 GETIMPORT                        R7 K25 [pcall]
-      111 CALL                             R7 2 2
-      112 JUMPIF                           R7 ; [+8]
-      113 NAMECALL                         R9 R6 K26 ["Destroy"]
-      115 CALL                             R9 1 0
-      116 GETIMPORT                        R9 K17 [error]
-      118 MOVE                             R10 R8
-      119 LOADN                            R11 0
-      120 CALL                             R9 2 0
-      121 MOVE                             R9 R1
-      122 CALL                             R9 0 1
-      123 JUMPIFNOT                        R9 ; [+8]
-      124 NAMECALL                         R9 R8 K26 ["Destroy"]
-      126 CALL                             R9 1 0
-      127 GETIMPORT                        R9 K17 [error]
-      129 LOADK                            R10 K18 ["AvatarGen: generation canceled"]
-      130 LOADN                            R11 0
-      131 CALL                             R9 2 0
-      132 GETUPVAL                         R9 7
-      133 LOADK                            R11 K27 ["AvatarGen"]
-      134 LOADK                            R12 K28 ["Generate Avatar"]
-      135 NAMECALL                         R9 R9 K29 ["TryBeginRecording"]
-      137 CALL                             R9 3 1
-      138 GETUPVAL                         R11 2
-      139 GETTABLEKS                       R11 R11 K30 ["FFlagAssistantAvatarGenCompactName"]
-      141 JUMPIFNOT                        R11 ; [+12]
-      142 GETTABLEKS                       R11 R0 K31 ["avatarName"]
-      144 JUMPIFEQKNIL                     R11 ; [+6]
-      146 GETUPVAL                         R10 8
-      147 GETTABLEKS                       R11 R0 K31 ["avatarName"]
-      149 CALL                             R10 1 1
-      150 JUMP                             ; [+8]
-      151 GETUPVAL                         R10 9
-      152 CALL                             R10 0 1
-      153 JUMP                             ; [+5]
-      154 GETUPVAL                         R10 10
-      155 GETTABLEKS                       R11 R0 K12 ["textPrompt"]
-      157 LOADN                            R12 100
-      158 CALL                             R10 2 1
-      159 SETTABLEKS                       R10 R8 K32 ["Name"]
-      161 GETUPVAL                         R10 2
-      162 GETTABLEKS                       R10 R10 K33 ["FFlagAssistantAvatarGenAccessoriesFromMeshParts"]
-      164 JUMPIFNOT                        R10 ; [+7]
-      165 GETUPVAL                         R10 2
-      166 GETTABLEKS                       R10 R10 K34 ["FFlagAssistantAvatarGenAccessoriesAfterParent"]
-      168 JUMPIF                           R10 ; [+3]
-      169 GETUPVAL                         R10 11
-      170 MOVE                             R11 R8
-      171 CALL                             R10 1 0
-      172 GETUPVAL                         R10 12
-      173 GETTABLEKS                       R10 R10 K35 ["setPivotOffset"]
-      175 MOVE                             R11 R8
-      176 CALL                             R10 1 0
-      177 GETUPVAL                         R10 13
-      178 GETTABLEKS                       R10 R10 K36 ["setPositionOnGround"]
-      180 MOVE                             R11 R8
-      181 LOADB                            R12 1
-      182 LOADNIL                          R13
-      183 GETUPVAL                         R15 2
-      184 GETTABLEKS                       R15 R15 K37 ["FFlagAssistantAvatarGenPlaceWithoutRotation"]
-      186 JUMPIFNOT                        R15 ; [+2]
-      187 LOADK                            R14 K38 [{-0, -0, -1}]
-      188 JUMP                             ; [+1]
-      189 LOADNIL                          R14
-      190 CALL                             R10 4 0
-      191 GETUPVAL                         R10 14
-      192 SETTABLEKS                       R10 R8 K39 ["Parent"]
-      194 GETTABLEKS                       R10 R2 K5 ["r15Plus"]
-      196 JUMPIFNOT                        R10 ; [+9]
-      197 GETUPVAL                         R10 2
-      198 GETTABLEKS                       R10 R10 K40 ["FFlagAssistantAvatarGenHumanoidRigDescription"]
-      200 JUMPIFNOT                        R10 ; [+5]
-      201 GETUPVAL                         R10 4
-      202 GETTABLEKS                       R10 R10 K41 ["addHumanoidRigDescription"]
-      204 MOVE                             R11 R8
-      205 CALL                             R10 1 0
-      206 GETUPVAL                         R10 2
-      207 GETTABLEKS                       R10 R10 K34 ["FFlagAssistantAvatarGenAccessoriesAfterParent"]
-      209 JUMPIFNOT                        R10 ; [+7]
-      210 GETUPVAL                         R10 2
-      211 GETTABLEKS                       R10 R10 K33 ["FFlagAssistantAvatarGenAccessoriesFromMeshParts"]
-      213 JUMPIFNOT                        R10 ; [+3]
-      214 GETUPVAL                         R10 11
-      215 MOVE                             R11 R8
-      216 CALL                             R10 1 0
-      217 JUMPIFEQKNIL                     R9 ; [+8]
-      219 GETUPVAL                         R10 7
-      220 MOVE                             R12 R9
-      221 GETIMPORT                        R13 K45 [Enum.FinishRecordingOperation.Commit]
-      223 NAMECALL                         R10 R10 K46 ["FinishRecording"]
-      225 CALL                             R10 3 0
-      226 GETUPVAL                         R10 2
-      227 GETTABLEKS                       R10 R10 K47 ["FFlagAssistantAvatarGenUsageTelemetry"]
-      229 JUMPIFNOT                        R10 ; [+93]
-      230 GETUPVAL                         R10 4
-      231 GETTABLEKS                       R10 R10 K48 ["isUploadAndInsertEnabled"]
-      233 CALL                             R10 0 1
-      234 JUMPIFNOT                        R10 ; [+88]
-      235 GETUPVAL                         R10 15
-      236 LOADK                            R12 K49 ["studio"]
-      237 LOADK                            R13 K50 ["Assistant"]
-      238 LOADK                            R14 K51 ["AvatarCreationUsage"]
-      239 DUPTABLE                         R15 K60 [{"user_id", "job_id", "place_id", "universe_id", "output_asset_ids", "reference_image_asset_ids", "job_config", "request_source"}]
-      240 GETUPVAL                         R17 16
-      241 NAMECALL                         R17 R17 K61 ["GetUserId"]
-      243 CALL                             R17 1 -1
-      244 FASTCALL                         TOSTRING ; [+2]
-      245 GETIMPORT                        R16 K63 [tostring]
-      247 CALL                             R16 -1 1
-      248 SETTABLEKS                       R16 R15 K52 ["user_id"]
-      250 GETTABLEKS                       R16 R5 K23 ["jobId"]
-      252 SETTABLEKS                       R16 R15 K53 ["job_id"]
-      254 GETIMPORT                        R17 K65 [game]
-      256 GETTABLEKS                       R17 R17 K66 ["PlaceId"]
-      258 FASTCALL1                        TOSTRING R17 ; [+2]
-      259 GETIMPORT                        R16 K63 [tostring]
+       31 GETUPVAL                         R3 3
+       32 LOADK                            R4 K11 ["2D preview"]
+       33 NEWCLOSURE                       R5 P0
+       34 CAPTURE                          UPVAL U4
+       35 CAPTURE                          UPVAL U1
+       36 CAPTURE                          VAL R0
+       37 CAPTURE                          VAL R2
+       38 CALL                             R3 2 1
+       39 MOVE                             R4 R1
+       40 CALL                             R4 0 1
+       41 JUMPIFNOT                        R4 ; [+5]
+       42 GETIMPORT                        R4 K13 [error]
+       44 LOADK                            R5 K14 ["AvatarGen: generation canceled"]
+       45 LOADN                            R6 0
+       46 CALL                             R4 2 0
+       47 GETUPVAL                         R4 3
+       48 LOADK                            R5 K15 ["3D generation (previewId=%*)"]
+       49 MOVE                             R7 R3
+       50 NAMECALL                         R5 R5 K6 ["format"]
+       52 CALL                             R5 2 1
+       53 NEWCLOSURE                       R6 P1
+       54 CAPTURE                          UPVAL U4
+       55 CAPTURE                          VAL R3
+       56 CALL                             R4 2 1
+       57 LOADK                            R5 K16 ["3D result: generationId=%* jobId=%*"]
+       58 GETTABLEKS                       R7 R4 K17 ["generationId"]
+       60 GETTABLEKS                       R9 R4 K19 ["jobId"]
+       62 ORK                              R8 R9 K18 ["none"]
+       63 NAMECALL                         R5 R5 K6 ["format"]
+       65 CALL                             R5 3 1
+       66 GETUPVAL                         R6 2
+       67 GETTABLEKS                       R6 R6 K7 ["FFlagDebugLogAssistantUI"]
+       69 JUMPIFNOT                        R6 ; [+8]
+       70 GETIMPORT                        R6 K9 [print]
+       72 LOADK                            R7 K10 ["[AvatarGen] %*"]
+       73 MOVE                             R9 R5
+       74 NAMECALL                         R7 R7 K6 ["format"]
+       76 CALL                             R7 2 1
+       77 CALL                             R6 1 0
+       78 MOVE                             R5 R1
+       79 CALL                             R5 0 1
+       80 JUMPIFNOT                        R5 ; [+5]
+       81 GETIMPORT                        R5 K13 [error]
+       83 LOADK                            R6 K14 ["AvatarGen: generation canceled"]
+       84 LOADN                            R7 0
+       85 CALL                             R5 2 0
+       86 GETUPVAL                         R5 5
+       87 MOVE                             R6 R4
+       88 CALL                             R5 1 1
+       89 GETUPVAL                         R7 6
+       90 MOVE                             R8 R5
+       91 FASTPCALL                        pcall 2 ; [+2]
+       92 GETIMPORT                        R6 K21 [pcall]
+       94 CALL                             R6 2 2
+       95 JUMPIF                           R6 ; [+8]
+       96 NAMECALL                         R8 R5 K22 ["Destroy"]
+       98 CALL                             R8 1 0
+       99 GETIMPORT                        R8 K13 [error]
+      101 MOVE                             R9 R7
+      102 LOADN                            R10 0
+      103 CALL                             R8 2 0
+      104 MOVE                             R8 R1
+      105 CALL                             R8 0 1
+      106 JUMPIFNOT                        R8 ; [+8]
+      107 NAMECALL                         R8 R7 K22 ["Destroy"]
+      109 CALL                             R8 1 0
+      110 GETIMPORT                        R8 K13 [error]
+      112 LOADK                            R9 K14 ["AvatarGen: generation canceled"]
+      113 LOADN                            R10 0
+      114 CALL                             R8 2 0
+      115 GETUPVAL                         R8 7
+      116 LOADK                            R10 K23 ["AvatarGen"]
+      117 LOADK                            R11 K24 ["Generate Avatar"]
+      118 NAMECALL                         R8 R8 K25 ["TryBeginRecording"]
+      120 CALL                             R8 3 1
+      121 GETUPVAL                         R10 2
+      122 GETTABLEKS                       R10 R10 K26 ["FFlagAssistantAvatarGenCompactName"]
+      124 JUMPIFNOT                        R10 ; [+12]
+      125 GETTABLEKS                       R10 R0 K27 ["avatarName"]
+      127 JUMPIFEQKNIL                     R10 ; [+6]
+      129 GETUPVAL                         R9 8
+      130 GETTABLEKS                       R10 R0 K27 ["avatarName"]
+      132 CALL                             R9 1 1
+      133 JUMP                             ; [+8]
+      134 GETUPVAL                         R9 9
+      135 CALL                             R9 0 1
+      136 JUMP                             ; [+5]
+      137 GETUPVAL                         R9 10
+      138 GETTABLEKS                       R10 R0 K28 ["textPrompt"]
+      140 LOADN                            R11 100
+      141 CALL                             R9 2 1
+      142 SETTABLEKS                       R9 R7 K29 ["Name"]
+      144 GETUPVAL                         R9 2
+      145 GETTABLEKS                       R9 R9 K30 ["FFlagAssistantAvatarGenAccessoriesFromMeshParts"]
+      147 JUMPIFNOT                        R9 ; [+7]
+      148 GETUPVAL                         R9 2
+      149 GETTABLEKS                       R9 R9 K31 ["FFlagAssistantAvatarGenAccessoriesAfterParent"]
+      151 JUMPIF                           R9 ; [+3]
+      152 GETUPVAL                         R9 11
+      153 MOVE                             R10 R7
+      154 CALL                             R9 1 0
+      155 GETUPVAL                         R9 12
+      156 GETTABLEKS                       R9 R9 K32 ["setPivotOffset"]
+      158 MOVE                             R10 R7
+      159 CALL                             R9 1 0
+      160 GETUPVAL                         R9 13
+      161 GETTABLEKS                       R9 R9 K33 ["setPositionOnGround"]
+      163 MOVE                             R10 R7
+      164 LOADB                            R11 1
+      165 LOADNIL                          R12
+      166 GETUPVAL                         R14 2
+      167 GETTABLEKS                       R14 R14 K34 ["FFlagAssistantAvatarGenPlaceWithoutRotation"]
+      169 JUMPIFNOT                        R14 ; [+2]
+      170 LOADK                            R13 K35 [{-0, -0, -1}]
+      171 JUMP                             ; [+1]
+      172 LOADNIL                          R13
+      173 CALL                             R9 4 0
+      174 GETUPVAL                         R9 14
+      175 SETTABLEKS                       R9 R7 K36 ["Parent"]
+      177 GETTABLEKS                       R9 R2 K5 ["r15Plus"]
+      179 JUMPIFNOT                        R9 ; [+9]
+      180 GETUPVAL                         R9 2
+      181 GETTABLEKS                       R9 R9 K37 ["FFlagAssistantAvatarGenHumanoidRigDescription"]
+      183 JUMPIFNOT                        R9 ; [+5]
+      184 GETUPVAL                         R9 4
+      185 GETTABLEKS                       R9 R9 K38 ["addHumanoidRigDescription"]
+      187 MOVE                             R10 R7
+      188 CALL                             R9 1 0
+      189 GETUPVAL                         R9 2
+      190 GETTABLEKS                       R9 R9 K31 ["FFlagAssistantAvatarGenAccessoriesAfterParent"]
+      192 JUMPIFNOT                        R9 ; [+7]
+      193 GETUPVAL                         R9 2
+      194 GETTABLEKS                       R9 R9 K30 ["FFlagAssistantAvatarGenAccessoriesFromMeshParts"]
+      196 JUMPIFNOT                        R9 ; [+3]
+      197 GETUPVAL                         R9 11
+      198 MOVE                             R10 R7
+      199 CALL                             R9 1 0
+      200 JUMPIFEQKNIL                     R8 ; [+8]
+      202 GETUPVAL                         R9 7
+      203 MOVE                             R11 R8
+      204 GETIMPORT                        R12 K42 [Enum.FinishRecordingOperation.Commit]
+      206 NAMECALL                         R9 R9 K43 ["FinishRecording"]
+      208 CALL                             R9 3 0
+      209 GETUPVAL                         R9 2
+      210 GETTABLEKS                       R9 R9 K44 ["FFlagAssistantAvatarGenUsageTelemetry"]
+      212 JUMPIFNOT                        R9 ; [+79]
+      213 GETUPVAL                         R9 4
+      214 GETTABLEKS                       R9 R9 K45 ["isUploadAndInsertEnabled"]
+      216 CALL                             R9 0 1
+      217 JUMPIFNOT                        R9 ; [+74]
+      218 GETUPVAL                         R9 15
+      219 LOADK                            R11 K46 ["studio"]
+      220 LOADK                            R12 K47 ["Assistant"]
+      221 LOADK                            R13 K48 ["AvatarCreationUsage"]
+      222 DUPTABLE                         R14 K56 [{"user_id", "job_id", "place_id", "universe_id", "output_asset_ids", "job_config", "request_source"}]
+      223 GETUPVAL                         R16 16
+      224 NAMECALL                         R16 R16 K57 ["GetUserId"]
+      226 CALL                             R16 1 -1
+      227 FASTCALL                         TOSTRING ; [+2]
+      228 GETIMPORT                        R15 K59 [tostring]
+      230 CALL                             R15 -1 1
+      231 SETTABLEKS                       R15 R14 K49 ["user_id"]
+      233 GETTABLEKS                       R15 R4 K19 ["jobId"]
+      235 SETTABLEKS                       R15 R14 K50 ["job_id"]
+      237 GETIMPORT                        R16 K61 [game]
+      239 GETTABLEKS                       R16 R16 K62 ["PlaceId"]
+      241 FASTCALL1                        TOSTRING R16 ; [+2]
+      242 GETIMPORT                        R15 K59 [tostring]
+      244 CALL                             R15 1 1
+      245 SETTABLEKS                       R15 R14 K51 ["place_id"]
+      247 GETIMPORT                        R16 K61 [game]
+      249 GETTABLEKS                       R16 R16 K63 ["GameId"]
+      251 FASTCALL1                        TOSTRING R16 ; [+2]
+      252 GETIMPORT                        R15 K59 [tostring]
+      254 CALL                             R15 1 1
+      255 SETTABLEKS                       R15 R14 K52 ["universe_id"]
+      257 GETIMPORT                        R15 K66 [table.concat]
+      259 GETUPVAL                         R16 17
+      260 MOVE                             R17 R7
       261 CALL                             R16 1 1
-      262 SETTABLEKS                       R16 R15 K54 ["place_id"]
-      264 GETIMPORT                        R17 K65 [game]
-      266 GETTABLEKS                       R17 R17 K67 ["GameId"]
-      268 FASTCALL1                        TOSTRING R17 ; [+2]
-      269 GETIMPORT                        R16 K63 [tostring]
-      271 CALL                             R16 1 1
-      272 SETTABLEKS                       R16 R15 K55 ["universe_id"]
-      274 GETIMPORT                        R16 K70 [table.concat]
-      276 GETUPVAL                         R17 17
-      277 MOVE                             R18 R8
-      278 CALL                             R17 1 1
-      279 LOADK                            R18 K71 [","]
-      280 CALL                             R16 2 1
-      281 SETTABLEKS                       R16 R15 K56 ["output_asset_ids"]
-      283 GETTABLEKS                       R17 R0 K13 ["referenceImageAssetId"]
-      285 JUMPIFEQKNIL                     R17 ; [+8]
-      287 GETTABLEKS                       R17 R0 K13 ["referenceImageAssetId"]
-      289 FASTCALL1                        TOSTRING R17 ; [+2]
-      290 GETIMPORT                        R16 K63 [tostring]
-      292 CALL                             R16 1 1
-      293 JUMP                             ; [+1]
-      294 LOADK                            R16 K72 [""]
-      295 SETTABLEKS                       R16 R15 K57 ["reference_image_asset_ids"]
-      297 GETUPVAL                         R16 18
-      298 DUPTABLE                         R18 K74 [{"pipeline", "dynamicHead", "r15Plus"}]
-      299 GETTABLEKS                       R19 R2 K3 ["pipelineName"]
-      301 SETTABLEKS                       R19 R18 K73 ["pipeline"]
-      303 GETTABLEKS                       R19 R2 K4 ["dynamicHead"]
-      305 SETTABLEKS                       R19 R18 K4 ["dynamicHead"]
-      307 GETTABLEKS                       R19 R2 K5 ["r15Plus"]
-      309 SETTABLEKS                       R19 R18 K5 ["r15Plus"]
-      311 NAMECALL                         R16 R16 K75 ["JSONEncode"]
-      313 CALL                             R16 2 1
-      314 SETTABLEKS                       R16 R15 K58 ["job_config"]
-      316 GETTABLEKS                       R16 R0 K76 ["requestSource"]
-      318 SETTABLEKS                       R16 R15 K59 ["request_source"]
-      320 NAMECALL                         R10 R10 K77 ["SendEventDeferred"]
-      322 CALL                             R10 5 0
-      323 CLOSEUPVALS                      R3
-      324 RETURN                           R8 1
+      262 LOADK                            R17 K67 [","]
+      263 CALL                             R15 2 1
+      264 SETTABLEKS                       R15 R14 K53 ["output_asset_ids"]
+      266 GETUPVAL                         R15 18
+      267 DUPTABLE                         R17 K69 [{"pipeline", "dynamicHead", "r15Plus"}]
+      268 GETTABLEKS                       R18 R2 K3 ["pipelineName"]
+      270 SETTABLEKS                       R18 R17 K68 ["pipeline"]
+      272 GETTABLEKS                       R18 R2 K4 ["dynamicHead"]
+      274 SETTABLEKS                       R18 R17 K4 ["dynamicHead"]
+      276 GETTABLEKS                       R18 R2 K5 ["r15Plus"]
+      278 SETTABLEKS                       R18 R17 K5 ["r15Plus"]
+      280 NAMECALL                         R15 R15 K70 ["JSONEncode"]
+      282 CALL                             R15 2 1
+      283 SETTABLEKS                       R15 R14 K54 ["job_config"]
+      285 GETTABLEKS                       R15 R0 K71 ["requestSource"]
+      287 SETTABLEKS                       R15 R14 K55 ["request_source"]
+      289 NAMECALL                         R9 R9 K72 ["SendEventDeferred"]
+      291 CALL                             R9 5 0
+      292 RETURN                           R7 1
 
 MAIN:
         0 PREPVARARGS                      0

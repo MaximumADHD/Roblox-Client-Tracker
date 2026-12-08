@@ -5,27 +5,31 @@ PROTO_0:
         5 GETTABLEKS                       R2 R2 K2 ["createElement"]
         7 LOADK                            R3 K3 ["Frame"]
         8 DUPTABLE                         R4 K6 [{"Size", "BackgroundColor3"}]
-        9 GETIMPORT                        R5 K9 [UDim2.fromScale]
+        9 GETIMPORT                        R5 K9 [UDim2.new]
        11 LOADN                            R6 1
-       12 LOADN                            R7 1
-       13 CALL                             R5 2 1
-       14 SETTABLEKS                       R5 R4 K4 ["Size"]
-       16 GETTABLEKS                       R5 R1 K10 ["backgroundColor"]
-       18 SETTABLEKS                       R5 R4 K5 ["BackgroundColor3"]
-       20 DUPTABLE                         R5 K12 [{"EditorController"}]
-       21 GETUPVAL                         R6 0
-       22 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       24 GETUPVAL                         R7 1
-       25 DUPTABLE                         R8 K13 [{"Size"}]
-       26 GETIMPORT                        R9 K9 [UDim2.fromScale]
-       28 LOADN                            R10 1
-       29 LOADN                            R11 1
-       30 CALL                             R9 2 1
-       31 SETTABLEKS                       R9 R8 K4 ["Size"]
-       33 CALL                             R6 2 1
-       34 SETTABLEKS                       R6 R5 K11 ["EditorController"]
-       36 CALL                             R2 3 -1
-       37 RETURN                           R2 -1
+       12 LOADN                            R7 0
+       13 LOADN                            R8 1
+       14 LOADN                            R9 0
+       15 CALL                             R5 4 1
+       16 SETTABLEKS                       R5 R4 K4 ["Size"]
+       18 GETTABLEKS                       R5 R1 K10 ["backgroundColor"]
+       20 SETTABLEKS                       R5 R4 K5 ["BackgroundColor3"]
+       22 DUPTABLE                         R5 K12 [{"EditorController"}]
+       23 GETUPVAL                         R6 0
+       24 GETTABLEKS                       R6 R6 K2 ["createElement"]
+       26 GETUPVAL                         R7 1
+       27 DUPTABLE                         R8 K13 [{"Size"}]
+       28 GETIMPORT                        R9 K9 [UDim2.new]
+       30 LOADN                            R10 1
+       31 LOADN                            R11 0
+       32 LOADN                            R12 1
+       33 LOADN                            R13 0
+       34 CALL                             R9 4 1
+       35 SETTABLEKS                       R9 R8 K4 ["Size"]
+       37 CALL                             R6 2 1
+       38 SETTABLEKS                       R6 R5 K11 ["EditorController"]
+       40 CALL                             R2 3 -1
+       41 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

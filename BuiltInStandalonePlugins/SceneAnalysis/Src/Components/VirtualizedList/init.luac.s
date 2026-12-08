@@ -508,13 +508,15 @@ PROTO_27:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["id"]
         3 GETTABLE                         R1 R0 R2
-        4 JUMPIF                           R1 ; [+7]
-        5 GETIMPORT                        R1 K3 [UDim2.fromScale]
+        4 JUMPIF                           R1 ; [+9]
+        5 GETIMPORT                        R1 K3 [UDim2.new]
         7 GETUPVAL                         R2 0
         8 GETTABLEKS                       R2 R2 K4 ["width"]
-       10 LOADN                            R3 1
-       11 CALL                             R1 2 1
-       12 RETURN                           R1 1
+       10 LOADN                            R3 0
+       11 LOADN                            R4 1
+       12 LOADN                            R5 0
+       13 CALL                             R1 4 1
+       14 RETURN                           R1 1
 
 PROTO_28:
         0 DUPTABLE                         R0 K2 [{"HeaderPadding", "HeaderLayout"}]
@@ -642,17 +644,19 @@ PROTO_29:
         7 LOADN                            R5 0
         8 CALL                             R1 4 -1
         9 RETURN                           R1 -1
-       10 GETIMPORT                        R1 K4 [UDim2.fromOffset]
+       10 GETIMPORT                        R1 K2 [UDim2.new]
        12 LOADN                            R2 0
-       13 LOADN                            R4 0
-       14 GETUPVAL                         R6 0
-       15 GETTABLEKS                       R6 R6 K5 ["rowHeight"]
-       17 MUL                              R5 R0 R6
-       18 FASTCALL2                        MATH_MAX R4 R5 ; [+3]
-       20 GETIMPORT                        R3 K8 [math.max]
-       22 CALL                             R3 2 1
-       23 CALL                             R1 2 -1
-       24 RETURN                           R1 -1
+       13 LOADN                            R3 0
+       14 LOADN                            R4 0
+       15 LOADN                            R6 0
+       16 GETUPVAL                         R8 0
+       17 GETTABLEKS                       R8 R8 K3 ["rowHeight"]
+       19 MUL                              R7 R0 R8
+       20 FASTCALL2                        MATH_MAX R6 R7 ; [+3]
+       22 GETIMPORT                        R5 K6 [math.max]
+       24 CALL                             R5 2 1
+       25 CALL                             R1 4 -1
+       26 RETURN                           R1 -1
 
 PROTO_30:
         0 GETIMPORT                        R1 K2 [UDim2.fromOffset]
@@ -1052,351 +1056,355 @@ PROTO_32:
       422 GETTABLEKS                       R45 R45 K24 ["createElement"]
       424 LOADK                            R46 K25 ["Frame"]
       425 NEWTABLE                         R47 4 0
-      427 GETIMPORT                        R48 K28 [UDim2.fromScale]
+      427 GETIMPORT                        R48 K28 [UDim2.new]
       429 LOADN                            R49 1
-      430 LOADN                            R50 1
-      431 CALL                             R48 2 1
-      432 SETTABLEKS                       R48 R47 K29 ["Size"]
-      434 LOADN                            R48 1
-      435 SETTABLEKS                       R48 R47 K30 ["BackgroundTransparency"]
-      437 GETUPVAL                         R48 1
-      438 GETTABLEKS                       R48 R48 K31 ["Change"]
-      440 GETTABLEKS                       R48 R48 K32 ["AbsoluteSize"]
-      442 SETTABLE                         R22 R47 R48
-      443 DUPTABLE                         R48 K39 [{"BorderFrame", "Content", "CornerFillLeft", "HeaderDivider", "CornerFill", "ScrollingFrame"}]
-      444 GETUPVAL                         R49 1
-      445 GETTABLEKS                       R49 R49 K24 ["createElement"]
-      447 LOADK                            R50 K25 ["Frame"]
-      448 DUPTABLE                         R51 K43 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["ZIndex"] = 2}]
-      449 GETIMPORT                        R52 K45 [UDim2.new]
-      451 LOADN                            R53 1
-      452 LOADN                            R56 2
-      453 ADD                              R55 R56 R44
-      454 MINUS                            R54 R55
-      455 LOADN                            R55 1
-      456 LOADN                            R56 -4
-      457 CALL                             R52 4 1
-      458 SETTABLEKS                       R52 R51 K29 ["Size"]
-      460 GETIMPORT                        R52 K47 [UDim2.fromOffset]
-      462 LOADN                            R53 2
-      463 LOADN                            R54 2
-      464 CALL                             R52 2 1
-      465 SETTABLEKS                       R52 R51 K40 ["Position"]
-      467 DUPTABLE                         R52 K50 [{"Corner", "Stroke"}]
-      468 GETUPVAL                         R53 1
-      469 GETTABLEKS                       R53 R53 K24 ["createElement"]
-      471 LOADK                            R54 K51 ["UICorner"]
-      472 DUPTABLE                         R55 K53 [{"CornerRadius"}]
-      473 GETIMPORT                        R56 K55 [UDim.new]
-      475 LOADN                            R57 0
-      476 LOADN                            R58 8
-      477 CALL                             R56 2 1
-      478 SETTABLEKS                       R56 R55 K52 ["CornerRadius"]
-      480 CALL                             R53 2 1
-      481 SETTABLEKS                       R53 R52 K48 ["Corner"]
-      483 GETUPVAL                         R53 1
-      484 GETTABLEKS                       R53 R53 K24 ["createElement"]
-      486 LOADK                            R54 K56 ["UIStroke"]
-      487 DUPTABLE                         R55 K61 [{["Color"], ["Transparency"] = 0.88, ["Thickness"] = 1}]
-      488 SETTABLEKS                       R6 R55 K57 ["Color"]
-      490 CALL                             R53 2 1
-      491 SETTABLEKS                       R53 R52 K49 ["Stroke"]
-      493 CALL                             R49 3 1
-      494 SETTABLEKS                       R49 R48 K33 ["BorderFrame"]
-      496 GETUPVAL                         R49 1
-      497 GETTABLEKS                       R49 R49 K24 ["createElement"]
-      499 LOADK                            R50 K25 ["Frame"]
-      500 DUPTABLE                         R51 K64 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["ZIndex"] = 1}]
-      501 GETIMPORT                        R52 K45 [UDim2.new]
-      503 LOADN                            R53 1
-      504 LOADN                            R56 2
-      505 ADD                              R55 R56 R44
-      506 MINUS                            R54 R55
-      507 LOADN                            R55 0
-      508 GETUPVAL                         R57 8
-      509 GETTABLEKS                       R57 R57 K65 ["headerHeight"]
-      511 ADDK                             R56 R57 K41 [1]
-      512 CALL                             R52 4 1
-      513 SETTABLEKS                       R52 R51 K29 ["Size"]
-      515 GETIMPORT                        R52 K47 [UDim2.fromOffset]
-      517 LOADN                            R53 2
-      518 LOADN                            R54 0
-      519 CALL                             R52 2 1
-      520 SETTABLEKS                       R52 R51 K40 ["Position"]
-      522 DUPTABLE                         R52 K67 [{"Corner", "Headers"}]
-      523 GETUPVAL                         R53 1
-      524 GETTABLEKS                       R53 R53 K24 ["createElement"]
-      526 LOADK                            R54 K51 ["UICorner"]
-      527 DUPTABLE                         R55 K53 [{"CornerRadius"}]
-      528 GETIMPORT                        R56 K55 [UDim.new]
-      530 LOADN                            R57 0
-      531 LOADN                            R58 8
-      532 CALL                             R56 2 1
-      533 SETTABLEKS                       R56 R55 K52 ["CornerRadius"]
-      535 CALL                             R53 2 1
-      536 SETTABLEKS                       R53 R52 K48 ["Corner"]
-      538 GETUPVAL                         R53 1
-      539 GETTABLEKS                       R53 R53 K24 ["createElement"]
-      541 LOADK                            R54 K25 ["Frame"]
-      542 DUPTABLE                         R55 K70 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1}]
-      543 GETIMPORT                        R56 K45 [UDim2.new]
-      545 LOADN                            R57 1
-      546 LOADN                            R58 0
-      547 LOADN                            R59 0
-      548 GETUPVAL                         R61 8
-      549 GETTABLEKS                       R61 R61 K65 ["headerHeight"]
-      551 ADDK                             R60 R61 K41 [1]
-      552 CALL                             R56 4 1
-      553 SETTABLEKS                       R56 R55 K29 ["Size"]
-      555 MOVE                             R56 R42
-      556 CALL                             R53 3 1
-      557 SETTABLEKS                       R53 R52 K66 ["Headers"]
-      559 CALL                             R49 3 1
-      560 SETTABLEKS                       R49 R48 K34 ["Content"]
-      562 GETUPVAL                         R49 1
-      563 GETTABLEKS                       R49 R49 K24 ["createElement"]
-      565 LOADK                            R50 K25 ["Frame"]
-      566 DUPTABLE                         R51 K71 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["ZIndex"] = 2}]
-      567 GETIMPORT                        R52 K47 [UDim2.fromOffset]
-      569 LOADN                            R53 8
-      570 GETUPVAL                         R56 8
-      571 GETTABLEKS                       R56 R56 K65 ["headerHeight"]
-      573 SUBK                             R55 R56 K41 [1]
-      574 SUBK                             R54 R55 K17 [2]
-      575 CALL                             R52 2 1
-      576 SETTABLEKS                       R52 R51 K29 ["Size"]
-      578 GETIMPORT                        R52 K47 [UDim2.fromOffset]
-      580 LOADN                            R53 2
-      581 LOADN                            R54 2
-      582 CALL                             R52 2 1
-      583 SETTABLEKS                       R52 R51 K40 ["Position"]
-      585 DUPTABLE                         R52 K73 [{"Fill"}]
-      586 GETUPVAL                         R53 1
-      587 GETTABLEKS                       R53 R53 K24 ["createElement"]
-      589 LOADK                            R54 K25 ["Frame"]
-      590 NEWTABLE                         R55 8 0
-      592 GETIMPORT                        R56 K45 [UDim2.new]
-      594 LOADN                            R57 0
-      595 LOADN                            R58 16
-      596 LOADN                            R59 1
-      597 LOADN                            R60 8
-      598 CALL                             R56 4 1
-      599 SETTABLEKS                       R56 R55 K29 ["Size"]
-      601 GETIMPORT                        R56 K47 [UDim2.fromOffset]
-      603 LOADN                            R57 0
-      604 LOADN                            R58 0
-      605 CALL                             R56 2 1
-      606 SETTABLEKS                       R56 R55 K40 ["Position"]
-      608 LOADN                            R56 0
-      609 SETTABLEKS                       R56 R55 K68 ["BorderSizePixel"]
-      611 SETTABLEKS                       R37 R55 K74 ["ref"]
-      613 GETUPVAL                         R56 1
-      614 GETTABLEKS                       R56 R56 K75 ["Tag"]
-      616 LOADK                            R57 K76 ["SceneAnalysis-BackgroundColor"]
-      617 SETTABLE                         R57 R55 R56
-      618 DUPTABLE                         R56 K77 [{"Corner"}]
-      619 GETUPVAL                         R57 1
-      620 GETTABLEKS                       R57 R57 K24 ["createElement"]
-      622 LOADK                            R58 K51 ["UICorner"]
-      623 DUPTABLE                         R59 K53 [{"CornerRadius"}]
-      624 GETIMPORT                        R60 K55 [UDim.new]
-      626 LOADN                            R61 0
-      627 LOADN                            R62 8
-      628 CALL                             R60 2 1
-      629 SETTABLEKS                       R60 R59 K52 ["CornerRadius"]
-      631 CALL                             R57 2 1
-      632 SETTABLEKS                       R57 R56 K48 ["Corner"]
-      634 CALL                             R53 3 1
-      635 SETTABLEKS                       R53 R52 K72 ["Fill"]
-      637 CALL                             R49 3 1
-      638 SETTABLEKS                       R49 R48 K35 ["CornerFillLeft"]
-      640 GETUPVAL                         R49 1
-      641 GETTABLEKS                       R49 R49 K24 ["createElement"]
-      643 LOADK                            R50 K25 ["Frame"]
-      644 NEWTABLE                         R51 8 0
-      646 GETIMPORT                        R52 K45 [UDim2.new]
-      648 LOADN                            R53 1
-      649 LOADN                            R56 2
-      650 ADD                              R55 R56 R44
-      651 MINUS                            R54 R55
-      652 LOADN                            R55 0
-      653 LOADN                            R56 1
-      654 CALL                             R52 4 1
-      655 SETTABLEKS                       R52 R51 K29 ["Size"]
-      657 GETIMPORT                        R52 K47 [UDim2.fromOffset]
-      659 LOADN                            R53 2
-      660 GETUPVAL                         R55 8
-      661 GETTABLEKS                       R55 R55 K65 ["headerHeight"]
-      663 SUBK                             R54 R55 K41 [1]
-      664 CALL                             R52 2 1
-      665 SETTABLEKS                       R52 R51 K40 ["Position"]
-      667 LOADN                            R52 0
-      668 SETTABLEKS                       R52 R51 K68 ["BorderSizePixel"]
-      670 LOADN                            R52 1
-      671 SETTABLEKS                       R52 R51 K42 ["ZIndex"]
-      673 GETUPVAL                         R52 1
-      674 GETTABLEKS                       R52 R52 K75 ["Tag"]
-      676 LOADK                            R53 K78 ["SceneAnalysis-StrokeDefault"]
-      677 SETTABLE                         R53 R51 R52
-      678 CALL                             R49 2 1
-      679 SETTABLEKS                       R49 R48 K36 ["HeaderDivider"]
-      681 GETUPVAL                         R49 1
-      682 GETTABLEKS                       R49 R49 K24 ["createElement"]
-      684 LOADK                            R50 K25 ["Frame"]
-      685 DUPTABLE                         R51 K80 [{["Size"], ["Position"], ["AnchorPoint"], ["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["ZIndex"] = 1}]
-      686 GETIMPORT                        R52 K47 [UDim2.fromOffset]
-      688 LOADN                            R53 13
-      689 GETUPVAL                         R56 8
-      690 GETTABLEKS                       R56 R56 K65 ["headerHeight"]
-      692 SUBK                             R55 R56 K41 [1]
-      693 SUBK                             R54 R55 K17 [2]
-      694 CALL                             R52 2 1
-      695 SETTABLEKS                       R52 R51 K29 ["Size"]
-      697 GETIMPORT                        R52 K45 [UDim2.new]
-      699 LOADN                            R53 1
-      700 SUBK                             R55 R44 K41 [1]
-      701 MINUS                            R54 R55
-      702 LOADN                            R55 0
-      703 LOADN                            R56 2
-      704 CALL                             R52 4 1
-      705 SETTABLEKS                       R52 R51 K40 ["Position"]
-      707 GETIMPORT                        R52 K82 [Vector2.new]
-      709 LOADN                            R53 1
-      710 LOADN                            R54 0
-      711 CALL                             R52 2 1
-      712 SETTABLEKS                       R52 R51 K79 ["AnchorPoint"]
-      714 DUPTABLE                         R52 K73 [{"Fill"}]
-      715 GETUPVAL                         R53 1
-      716 GETTABLEKS                       R53 R53 K24 ["createElement"]
-      718 LOADK                            R54 K25 ["Frame"]
-      719 NEWTABLE                         R55 8 0
-      721 GETIMPORT                        R56 K45 [UDim2.new]
-      723 LOADN                            R57 0
-      724 LOADN                            R58 16
-      725 LOADN                            R59 1
-      726 LOADN                            R60 8
-      727 CALL                             R56 4 1
-      728 SETTABLEKS                       R56 R55 K29 ["Size"]
-      730 GETIMPORT                        R56 K28 [UDim2.fromScale]
-      732 LOADN                            R57 1
-      733 LOADN                            R58 0
-      734 CALL                             R56 2 1
-      735 SETTABLEKS                       R56 R55 K40 ["Position"]
-      737 GETIMPORT                        R56 K82 [Vector2.new]
-      739 LOADN                            R57 1
-      740 LOADN                            R58 0
-      741 CALL                             R56 2 1
-      742 SETTABLEKS                       R56 R55 K79 ["AnchorPoint"]
-      744 LOADN                            R56 0
-      745 SETTABLEKS                       R56 R55 K68 ["BorderSizePixel"]
-      747 SETTABLEKS                       R32 R55 K74 ["ref"]
-      749 GETUPVAL                         R56 1
-      750 GETTABLEKS                       R56 R56 K75 ["Tag"]
-      752 LOADK                            R57 K76 ["SceneAnalysis-BackgroundColor"]
-      753 SETTABLE                         R57 R55 R56
-      754 DUPTABLE                         R56 K77 [{"Corner"}]
-      755 GETUPVAL                         R57 1
-      756 GETTABLEKS                       R57 R57 K24 ["createElement"]
-      758 LOADK                            R58 K51 ["UICorner"]
-      759 DUPTABLE                         R59 K53 [{"CornerRadius"}]
-      760 GETIMPORT                        R60 K55 [UDim.new]
-      762 LOADN                            R61 0
-      763 LOADN                            R62 8
-      764 CALL                             R60 2 1
-      765 SETTABLEKS                       R60 R59 K52 ["CornerRadius"]
-      767 CALL                             R57 2 1
-      768 SETTABLEKS                       R57 R56 K48 ["Corner"]
-      770 CALL                             R53 3 1
-      771 SETTABLEKS                       R53 R52 K72 ["Fill"]
-      773 CALL                             R49 3 1
-      774 SETTABLEKS                       R49 R48 K37 ["CornerFill"]
-      776 GETUPVAL                         R49 1
-      777 GETTABLEKS                       R49 R49 K24 ["createElement"]
-      779 LOADK                            R50 K38 ["ScrollingFrame"]
-      780 NEWTABLE                         R51 16 0
-      782 GETIMPORT                        R52 K45 [UDim2.new]
-      784 LOADN                            R53 1
-      785 LOADN                            R54 -3
-      786 LOADN                            R55 1
-      787 GETUPVAL                         R60 8
-      788 GETTABLEKS                       R60 R60 K65 ["headerHeight"]
-      790 MINUS                            R59 R60
-      791 SUBK                             R58 R59 K41 [1]
-      792 SUBK                             R57 R58 K17 [2]
-      793 SUBK                             R56 R57 K17 [2]
-      794 CALL                             R52 4 1
-      795 SETTABLEKS                       R52 R51 K29 ["Size"]
-      797 GETIMPORT                        R52 K47 [UDim2.fromOffset]
-      799 LOADN                            R53 1
-      800 GETUPVAL                         R54 8
-      801 GETTABLEKS                       R54 R54 K65 ["headerHeight"]
-      803 CALL                             R52 2 1
-      804 SETTABLEKS                       R52 R51 K40 ["Position"]
-      806 LOADB                            R52 0
-      807 SETTABLEKS                       R52 R51 K83 ["SmoothScroll"]
-      809 GETUPVAL                         R54 8
-      810 GETTABLEKS                       R54 R54 K85 ["rowHeight"]
-      812 GETUPVAL                         R55 13
-      813 GETTABLEKS                       R55 R55 K86 ["SCROLL_RATE"]
-      815 MUL                              R53 R54 R55
-      816 DIVK                             R52 R53 K84 [140]
-      817 SETTABLEKS                       R52 R51 K87 ["ScrollRate"]
-      819 LOADN                            R52 1
-      820 SETTABLEKS                       R52 R51 K30 ["BackgroundTransparency"]
-      822 LOADN                            R52 0
-      823 SETTABLEKS                       R52 R51 K68 ["BorderSizePixel"]
-      825 GETTABLEKS                       R52 R2 K88 ["getTotalCountObservable"]
-      827 CALL                             R52 0 1
-      828 GETTABLEKS                       R52 R52 K89 ["getBinding"]
-      830 CALL                             R52 0 1
-      831 DUPCLOSURE                       R54 K90 [PROTO_29]
-      832 CAPTURE                          UPVAL U8
-      833 NAMECALL                         R52 R52 K91 ["map"]
-      835 CALL                             R52 2 1
-      836 SETTABLEKS                       R52 R51 K92 ["CanvasSize"]
-      838 SUBK                             R52 R43 K93 [4]
-      839 SETTABLEKS                       R52 R51 K94 ["ScrollBarThickness"]
-      841 GETIMPORT                        R52 K98 [Enum.ScrollBarInset.Always]
-      843 SETTABLEKS                       R52 R51 K99 ["VerticalScrollBarInset"]
-      845 GETIMPORT                        R52 K101 [Enum.ScrollBarInset.None]
-      847 SETTABLEKS                       R52 R51 K102 ["HorizontalScrollBarInset"]
-      849 LOADB                            R52 1
-      850 SETTABLEKS                       R52 R51 K62 ["ClipsDescendants"]
-      852 LOADN                            R52 1
-      853 SETTABLEKS                       R52 R51 K42 ["ZIndex"]
-      855 GETTABLEKS                       R52 R0 K22 ["scrollRef"]
-      857 SETTABLEKS                       R52 R51 K74 ["ref"]
-      859 GETUPVAL                         R52 1
-      860 GETTABLEKS                       R52 R52 K31 ["Change"]
-      862 GETTABLEKS                       R52 R52 K32 ["AbsoluteSize"]
-      864 GETTABLEKS                       R53 R0 K103 ["onAbsoluteSizeChange"]
-      866 SETTABLE                         R53 R51 R52
-      867 GETUPVAL                         R52 1
-      868 GETTABLEKS                       R52 R52 K31 ["Change"]
-      870 GETTABLEKS                       R52 R52 K104 ["CanvasPosition"]
-      872 GETTABLEKS                       R53 R0 K105 ["onCanvasPositionChange"]
-      874 SETTABLE                         R53 R51 R52
-      875 GETUPVAL                         R52 1
-      876 GETTABLEKS                       R52 R52 K75 ["Tag"]
-      878 LOADK                            R53 K106 ["SceneAnalysis-ScrollingFrame"]
-      879 SETTABLE                         R53 R51 R52
-      880 GETUPVAL                         R52 14
-      881 MOVE                             R53 R24
-      882 NEWCLOSURE                       R54 P17
-      883 CAPTURE                          UPVAL U1
-      884 CAPTURE                          UPVAL U4
-      885 CAPTURE                          UPVAL U8
-      886 CAPTURE                          VAL R0
-      887 CAPTURE                          UPVAL U15
-      888 CAPTURE                          VAL R25
-      889 CAPTURE                          VAL R27
-      890 CAPTURE                          VAL R29
-      891 CAPTURE                          VAL R15
-      892 CALL                             R52 2 1
-      893 CALL                             R49 3 1
-      894 SETTABLEKS                       R49 R48 K38 ["ScrollingFrame"]
-      896 CALL                             R45 3 -1
-      897 RETURN                           R45 -1
+      430 LOADN                            R50 0
+      431 LOADN                            R51 1
+      432 LOADN                            R52 0
+      433 CALL                             R48 4 1
+      434 SETTABLEKS                       R48 R47 K29 ["Size"]
+      436 LOADN                            R48 1
+      437 SETTABLEKS                       R48 R47 K30 ["BackgroundTransparency"]
+      439 GETUPVAL                         R48 1
+      440 GETTABLEKS                       R48 R48 K31 ["Change"]
+      442 GETTABLEKS                       R48 R48 K32 ["AbsoluteSize"]
+      444 SETTABLE                         R22 R47 R48
+      445 DUPTABLE                         R48 K39 [{"BorderFrame", "Content", "CornerFillLeft", "HeaderDivider", "CornerFill", "ScrollingFrame"}]
+      446 GETUPVAL                         R49 1
+      447 GETTABLEKS                       R49 R49 K24 ["createElement"]
+      449 LOADK                            R50 K25 ["Frame"]
+      450 DUPTABLE                         R51 K43 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["ZIndex"] = 2}]
+      451 GETIMPORT                        R52 K28 [UDim2.new]
+      453 LOADN                            R53 1
+      454 LOADN                            R56 2
+      455 ADD                              R55 R56 R44
+      456 MINUS                            R54 R55
+      457 LOADN                            R55 1
+      458 LOADN                            R56 -4
+      459 CALL                             R52 4 1
+      460 SETTABLEKS                       R52 R51 K29 ["Size"]
+      462 GETIMPORT                        R52 K45 [UDim2.fromOffset]
+      464 LOADN                            R53 2
+      465 LOADN                            R54 2
+      466 CALL                             R52 2 1
+      467 SETTABLEKS                       R52 R51 K40 ["Position"]
+      469 DUPTABLE                         R52 K48 [{"Corner", "Stroke"}]
+      470 GETUPVAL                         R53 1
+      471 GETTABLEKS                       R53 R53 K24 ["createElement"]
+      473 LOADK                            R54 K49 ["UICorner"]
+      474 DUPTABLE                         R55 K51 [{"CornerRadius"}]
+      475 GETIMPORT                        R56 K53 [UDim.new]
+      477 LOADN                            R57 0
+      478 LOADN                            R58 8
+      479 CALL                             R56 2 1
+      480 SETTABLEKS                       R56 R55 K50 ["CornerRadius"]
+      482 CALL                             R53 2 1
+      483 SETTABLEKS                       R53 R52 K46 ["Corner"]
+      485 GETUPVAL                         R53 1
+      486 GETTABLEKS                       R53 R53 K24 ["createElement"]
+      488 LOADK                            R54 K54 ["UIStroke"]
+      489 DUPTABLE                         R55 K59 [{["Color"], ["Transparency"] = 0.88, ["Thickness"] = 1}]
+      490 SETTABLEKS                       R6 R55 K55 ["Color"]
+      492 CALL                             R53 2 1
+      493 SETTABLEKS                       R53 R52 K47 ["Stroke"]
+      495 CALL                             R49 3 1
+      496 SETTABLEKS                       R49 R48 K33 ["BorderFrame"]
+      498 GETUPVAL                         R49 1
+      499 GETTABLEKS                       R49 R49 K24 ["createElement"]
+      501 LOADK                            R50 K25 ["Frame"]
+      502 DUPTABLE                         R51 K62 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["ZIndex"] = 1}]
+      503 GETIMPORT                        R52 K28 [UDim2.new]
+      505 LOADN                            R53 1
+      506 LOADN                            R56 2
+      507 ADD                              R55 R56 R44
+      508 MINUS                            R54 R55
+      509 LOADN                            R55 0
+      510 GETUPVAL                         R57 8
+      511 GETTABLEKS                       R57 R57 K63 ["headerHeight"]
+      513 ADDK                             R56 R57 K41 [1]
+      514 CALL                             R52 4 1
+      515 SETTABLEKS                       R52 R51 K29 ["Size"]
+      517 GETIMPORT                        R52 K45 [UDim2.fromOffset]
+      519 LOADN                            R53 2
+      520 LOADN                            R54 0
+      521 CALL                             R52 2 1
+      522 SETTABLEKS                       R52 R51 K40 ["Position"]
+      524 DUPTABLE                         R52 K65 [{"Corner", "Headers"}]
+      525 GETUPVAL                         R53 1
+      526 GETTABLEKS                       R53 R53 K24 ["createElement"]
+      528 LOADK                            R54 K49 ["UICorner"]
+      529 DUPTABLE                         R55 K51 [{"CornerRadius"}]
+      530 GETIMPORT                        R56 K53 [UDim.new]
+      532 LOADN                            R57 0
+      533 LOADN                            R58 8
+      534 CALL                             R56 2 1
+      535 SETTABLEKS                       R56 R55 K50 ["CornerRadius"]
+      537 CALL                             R53 2 1
+      538 SETTABLEKS                       R53 R52 K46 ["Corner"]
+      540 GETUPVAL                         R53 1
+      541 GETTABLEKS                       R53 R53 K24 ["createElement"]
+      543 LOADK                            R54 K25 ["Frame"]
+      544 DUPTABLE                         R55 K68 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1}]
+      545 GETIMPORT                        R56 K28 [UDim2.new]
+      547 LOADN                            R57 1
+      548 LOADN                            R58 0
+      549 LOADN                            R59 0
+      550 GETUPVAL                         R61 8
+      551 GETTABLEKS                       R61 R61 K63 ["headerHeight"]
+      553 ADDK                             R60 R61 K41 [1]
+      554 CALL                             R56 4 1
+      555 SETTABLEKS                       R56 R55 K29 ["Size"]
+      557 MOVE                             R56 R42
+      558 CALL                             R53 3 1
+      559 SETTABLEKS                       R53 R52 K64 ["Headers"]
+      561 CALL                             R49 3 1
+      562 SETTABLEKS                       R49 R48 K34 ["Content"]
+      564 GETUPVAL                         R49 1
+      565 GETTABLEKS                       R49 R49 K24 ["createElement"]
+      567 LOADK                            R50 K25 ["Frame"]
+      568 DUPTABLE                         R51 K69 [{["Size"], ["Position"], ["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["ZIndex"] = 2}]
+      569 GETIMPORT                        R52 K45 [UDim2.fromOffset]
+      571 LOADN                            R53 8
+      572 GETUPVAL                         R56 8
+      573 GETTABLEKS                       R56 R56 K63 ["headerHeight"]
+      575 SUBK                             R55 R56 K41 [1]
+      576 SUBK                             R54 R55 K17 [2]
+      577 CALL                             R52 2 1
+      578 SETTABLEKS                       R52 R51 K29 ["Size"]
+      580 GETIMPORT                        R52 K45 [UDim2.fromOffset]
+      582 LOADN                            R53 2
+      583 LOADN                            R54 2
+      584 CALL                             R52 2 1
+      585 SETTABLEKS                       R52 R51 K40 ["Position"]
+      587 DUPTABLE                         R52 K71 [{"Fill"}]
+      588 GETUPVAL                         R53 1
+      589 GETTABLEKS                       R53 R53 K24 ["createElement"]
+      591 LOADK                            R54 K25 ["Frame"]
+      592 NEWTABLE                         R55 8 0
+      594 GETIMPORT                        R56 K28 [UDim2.new]
+      596 LOADN                            R57 0
+      597 LOADN                            R58 16
+      598 LOADN                            R59 1
+      599 LOADN                            R60 8
+      600 CALL                             R56 4 1
+      601 SETTABLEKS                       R56 R55 K29 ["Size"]
+      603 GETIMPORT                        R56 K45 [UDim2.fromOffset]
+      605 LOADN                            R57 0
+      606 LOADN                            R58 0
+      607 CALL                             R56 2 1
+      608 SETTABLEKS                       R56 R55 K40 ["Position"]
+      610 LOADN                            R56 0
+      611 SETTABLEKS                       R56 R55 K66 ["BorderSizePixel"]
+      613 SETTABLEKS                       R37 R55 K72 ["ref"]
+      615 GETUPVAL                         R56 1
+      616 GETTABLEKS                       R56 R56 K73 ["Tag"]
+      618 LOADK                            R57 K74 ["SceneAnalysis-BackgroundColor"]
+      619 SETTABLE                         R57 R55 R56
+      620 DUPTABLE                         R56 K75 [{"Corner"}]
+      621 GETUPVAL                         R57 1
+      622 GETTABLEKS                       R57 R57 K24 ["createElement"]
+      624 LOADK                            R58 K49 ["UICorner"]
+      625 DUPTABLE                         R59 K51 [{"CornerRadius"}]
+      626 GETIMPORT                        R60 K53 [UDim.new]
+      628 LOADN                            R61 0
+      629 LOADN                            R62 8
+      630 CALL                             R60 2 1
+      631 SETTABLEKS                       R60 R59 K50 ["CornerRadius"]
+      633 CALL                             R57 2 1
+      634 SETTABLEKS                       R57 R56 K46 ["Corner"]
+      636 CALL                             R53 3 1
+      637 SETTABLEKS                       R53 R52 K70 ["Fill"]
+      639 CALL                             R49 3 1
+      640 SETTABLEKS                       R49 R48 K35 ["CornerFillLeft"]
+      642 GETUPVAL                         R49 1
+      643 GETTABLEKS                       R49 R49 K24 ["createElement"]
+      645 LOADK                            R50 K25 ["Frame"]
+      646 NEWTABLE                         R51 8 0
+      648 GETIMPORT                        R52 K28 [UDim2.new]
+      650 LOADN                            R53 1
+      651 LOADN                            R56 2
+      652 ADD                              R55 R56 R44
+      653 MINUS                            R54 R55
+      654 LOADN                            R55 0
+      655 LOADN                            R56 1
+      656 CALL                             R52 4 1
+      657 SETTABLEKS                       R52 R51 K29 ["Size"]
+      659 GETIMPORT                        R52 K45 [UDim2.fromOffset]
+      661 LOADN                            R53 2
+      662 GETUPVAL                         R55 8
+      663 GETTABLEKS                       R55 R55 K63 ["headerHeight"]
+      665 SUBK                             R54 R55 K41 [1]
+      666 CALL                             R52 2 1
+      667 SETTABLEKS                       R52 R51 K40 ["Position"]
+      669 LOADN                            R52 0
+      670 SETTABLEKS                       R52 R51 K66 ["BorderSizePixel"]
+      672 LOADN                            R52 1
+      673 SETTABLEKS                       R52 R51 K42 ["ZIndex"]
+      675 GETUPVAL                         R52 1
+      676 GETTABLEKS                       R52 R52 K73 ["Tag"]
+      678 LOADK                            R53 K76 ["SceneAnalysis-StrokeDefault"]
+      679 SETTABLE                         R53 R51 R52
+      680 CALL                             R49 2 1
+      681 SETTABLEKS                       R49 R48 K36 ["HeaderDivider"]
+      683 GETUPVAL                         R49 1
+      684 GETTABLEKS                       R49 R49 K24 ["createElement"]
+      686 LOADK                            R50 K25 ["Frame"]
+      687 DUPTABLE                         R51 K78 [{["Size"], ["Position"], ["AnchorPoint"], ["BackgroundTransparency"] = 1, ["ClipsDescendants"] = True, ["ZIndex"] = 1}]
+      688 GETIMPORT                        R52 K45 [UDim2.fromOffset]
+      690 LOADN                            R53 13
+      691 GETUPVAL                         R56 8
+      692 GETTABLEKS                       R56 R56 K63 ["headerHeight"]
+      694 SUBK                             R55 R56 K41 [1]
+      695 SUBK                             R54 R55 K17 [2]
+      696 CALL                             R52 2 1
+      697 SETTABLEKS                       R52 R51 K29 ["Size"]
+      699 GETIMPORT                        R52 K28 [UDim2.new]
+      701 LOADN                            R53 1
+      702 SUBK                             R55 R44 K41 [1]
+      703 MINUS                            R54 R55
+      704 LOADN                            R55 0
+      705 LOADN                            R56 2
+      706 CALL                             R52 4 1
+      707 SETTABLEKS                       R52 R51 K40 ["Position"]
+      709 GETIMPORT                        R52 K80 [Vector2.new]
+      711 LOADN                            R53 1
+      712 LOADN                            R54 0
+      713 CALL                             R52 2 1
+      714 SETTABLEKS                       R52 R51 K77 ["AnchorPoint"]
+      716 DUPTABLE                         R52 K71 [{"Fill"}]
+      717 GETUPVAL                         R53 1
+      718 GETTABLEKS                       R53 R53 K24 ["createElement"]
+      720 LOADK                            R54 K25 ["Frame"]
+      721 NEWTABLE                         R55 8 0
+      723 GETIMPORT                        R56 K28 [UDim2.new]
+      725 LOADN                            R57 0
+      726 LOADN                            R58 16
+      727 LOADN                            R59 1
+      728 LOADN                            R60 8
+      729 CALL                             R56 4 1
+      730 SETTABLEKS                       R56 R55 K29 ["Size"]
+      732 GETIMPORT                        R56 K28 [UDim2.new]
+      734 LOADN                            R57 1
+      735 LOADN                            R58 0
+      736 LOADN                            R59 0
+      737 LOADN                            R60 0
+      738 CALL                             R56 4 1
+      739 SETTABLEKS                       R56 R55 K40 ["Position"]
+      741 GETIMPORT                        R56 K80 [Vector2.new]
+      743 LOADN                            R57 1
+      744 LOADN                            R58 0
+      745 CALL                             R56 2 1
+      746 SETTABLEKS                       R56 R55 K77 ["AnchorPoint"]
+      748 LOADN                            R56 0
+      749 SETTABLEKS                       R56 R55 K66 ["BorderSizePixel"]
+      751 SETTABLEKS                       R32 R55 K72 ["ref"]
+      753 GETUPVAL                         R56 1
+      754 GETTABLEKS                       R56 R56 K73 ["Tag"]
+      756 LOADK                            R57 K74 ["SceneAnalysis-BackgroundColor"]
+      757 SETTABLE                         R57 R55 R56
+      758 DUPTABLE                         R56 K75 [{"Corner"}]
+      759 GETUPVAL                         R57 1
+      760 GETTABLEKS                       R57 R57 K24 ["createElement"]
+      762 LOADK                            R58 K49 ["UICorner"]
+      763 DUPTABLE                         R59 K51 [{"CornerRadius"}]
+      764 GETIMPORT                        R60 K53 [UDim.new]
+      766 LOADN                            R61 0
+      767 LOADN                            R62 8
+      768 CALL                             R60 2 1
+      769 SETTABLEKS                       R60 R59 K50 ["CornerRadius"]
+      771 CALL                             R57 2 1
+      772 SETTABLEKS                       R57 R56 K46 ["Corner"]
+      774 CALL                             R53 3 1
+      775 SETTABLEKS                       R53 R52 K70 ["Fill"]
+      777 CALL                             R49 3 1
+      778 SETTABLEKS                       R49 R48 K37 ["CornerFill"]
+      780 GETUPVAL                         R49 1
+      781 GETTABLEKS                       R49 R49 K24 ["createElement"]
+      783 LOADK                            R50 K38 ["ScrollingFrame"]
+      784 NEWTABLE                         R51 16 0
+      786 GETIMPORT                        R52 K28 [UDim2.new]
+      788 LOADN                            R53 1
+      789 LOADN                            R54 -3
+      790 LOADN                            R55 1
+      791 GETUPVAL                         R60 8
+      792 GETTABLEKS                       R60 R60 K63 ["headerHeight"]
+      794 MINUS                            R59 R60
+      795 SUBK                             R58 R59 K41 [1]
+      796 SUBK                             R57 R58 K17 [2]
+      797 SUBK                             R56 R57 K17 [2]
+      798 CALL                             R52 4 1
+      799 SETTABLEKS                       R52 R51 K29 ["Size"]
+      801 GETIMPORT                        R52 K45 [UDim2.fromOffset]
+      803 LOADN                            R53 1
+      804 GETUPVAL                         R54 8
+      805 GETTABLEKS                       R54 R54 K63 ["headerHeight"]
+      807 CALL                             R52 2 1
+      808 SETTABLEKS                       R52 R51 K40 ["Position"]
+      810 LOADB                            R52 0
+      811 SETTABLEKS                       R52 R51 K81 ["SmoothScroll"]
+      813 GETUPVAL                         R54 8
+      814 GETTABLEKS                       R54 R54 K83 ["rowHeight"]
+      816 GETUPVAL                         R55 13
+      817 GETTABLEKS                       R55 R55 K84 ["SCROLL_RATE"]
+      819 MUL                              R53 R54 R55
+      820 DIVK                             R52 R53 K82 [140]
+      821 SETTABLEKS                       R52 R51 K85 ["ScrollRate"]
+      823 LOADN                            R52 1
+      824 SETTABLEKS                       R52 R51 K30 ["BackgroundTransparency"]
+      826 LOADN                            R52 0
+      827 SETTABLEKS                       R52 R51 K66 ["BorderSizePixel"]
+      829 GETTABLEKS                       R52 R2 K86 ["getTotalCountObservable"]
+      831 CALL                             R52 0 1
+      832 GETTABLEKS                       R52 R52 K87 ["getBinding"]
+      834 CALL                             R52 0 1
+      835 DUPCLOSURE                       R54 K88 [PROTO_29]
+      836 CAPTURE                          UPVAL U8
+      837 NAMECALL                         R52 R52 K89 ["map"]
+      839 CALL                             R52 2 1
+      840 SETTABLEKS                       R52 R51 K90 ["CanvasSize"]
+      842 SUBK                             R52 R43 K91 [4]
+      843 SETTABLEKS                       R52 R51 K92 ["ScrollBarThickness"]
+      845 GETIMPORT                        R52 K96 [Enum.ScrollBarInset.Always]
+      847 SETTABLEKS                       R52 R51 K97 ["VerticalScrollBarInset"]
+      849 GETIMPORT                        R52 K99 [Enum.ScrollBarInset.None]
+      851 SETTABLEKS                       R52 R51 K100 ["HorizontalScrollBarInset"]
+      853 LOADB                            R52 1
+      854 SETTABLEKS                       R52 R51 K60 ["ClipsDescendants"]
+      856 LOADN                            R52 1
+      857 SETTABLEKS                       R52 R51 K42 ["ZIndex"]
+      859 GETTABLEKS                       R52 R0 K22 ["scrollRef"]
+      861 SETTABLEKS                       R52 R51 K72 ["ref"]
+      863 GETUPVAL                         R52 1
+      864 GETTABLEKS                       R52 R52 K31 ["Change"]
+      866 GETTABLEKS                       R52 R52 K32 ["AbsoluteSize"]
+      868 GETTABLEKS                       R53 R0 K101 ["onAbsoluteSizeChange"]
+      870 SETTABLE                         R53 R51 R52
+      871 GETUPVAL                         R52 1
+      872 GETTABLEKS                       R52 R52 K31 ["Change"]
+      874 GETTABLEKS                       R52 R52 K102 ["CanvasPosition"]
+      876 GETTABLEKS                       R53 R0 K103 ["onCanvasPositionChange"]
+      878 SETTABLE                         R53 R51 R52
+      879 GETUPVAL                         R52 1
+      880 GETTABLEKS                       R52 R52 K73 ["Tag"]
+      882 LOADK                            R53 K104 ["SceneAnalysis-ScrollingFrame"]
+      883 SETTABLE                         R53 R51 R52
+      884 GETUPVAL                         R52 14
+      885 MOVE                             R53 R24
+      886 NEWCLOSURE                       R54 P17
+      887 CAPTURE                          UPVAL U1
+      888 CAPTURE                          UPVAL U4
+      889 CAPTURE                          UPVAL U8
+      890 CAPTURE                          VAL R0
+      891 CAPTURE                          UPVAL U15
+      892 CAPTURE                          VAL R25
+      893 CAPTURE                          VAL R27
+      894 CAPTURE                          VAL R29
+      895 CAPTURE                          VAL R15
+      896 CALL                             R52 2 1
+      897 CALL                             R49 3 1
+      898 SETTABLEKS                       R49 R48 K38 ["ScrollingFrame"]
+      900 CALL                             R45 3 -1
+      901 RETURN                           R45 -1
 
 MAIN:
         0 PREPVARARGS                      0

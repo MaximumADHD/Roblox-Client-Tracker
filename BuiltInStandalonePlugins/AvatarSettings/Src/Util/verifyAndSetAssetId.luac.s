@@ -38,7 +38,7 @@ PROTO_1:
        42 GETIMPORT                        R8 K12 [Enum.AssetType.DynamicHead]
        44 JUMPIFNOTEQ                      R0 R8 ; [+2]
        46 LOADB                            R7 1
-       47 JUMPIFNOT                        R7 ; [+159]
+       47 JUMPIFNOT                        R7 ; [+162]
        48 NEWCLOSURE                       R9 P0
        49 CAPTURE                          VAL R2
        50 CAPTURE                          VAL R1
@@ -46,16 +46,16 @@ PROTO_1:
        52 GETIMPORT                        R8 K14 [pcall]
        54 CALL                             R8 1 2
        55 LOADNIL                          R10
-       56 JUMPIFNOT                        R8 ; [+147]
+       56 JUMPIFNOT                        R8 ; [+150]
        57 GETTABLEKS                       R11 R9 K15 ["Items"]
        59 GETTABLEKS                       R12 R9 K16 ["BundleType"]
-       61 JUMPIFNOTEQKS                    R12 K11 ["DynamicHead"] ; [+142]
+       61 JUMPIFNOTEQKS                    R12 K11 ["DynamicHead"] ; [+145]
        63 MOVE                             R12 R11
        64 LOADNIL                          R13
        65 LOADNIL                          R14
        66 FORGPREP                         R12
        67 GETTABLEKS                       R17 R16 K17 ["Type"]
-       69 JUMPIFNOTEQKS                    R17 K18 ["UserOutfit"] ; [+132]
+       69 JUMPIFNOTEQKS                    R17 K18 ["UserOutfit"] ; [+135]
        71 GETIMPORT                        R18 K20 [game]
        73 LOADK                            R20 K21 ["AsyncRenamesUsedInLuaApps"]
        74 NAMECALL                         R18 R18 K22 ["GetEngineFeature"]
@@ -65,84 +65,85 @@ PROTO_1:
        79 GETTABLEKS                       R19 R16 K23 ["Id"]
        81 NAMECALL                         R17 R17 K24 ["GetHumanoidDescriptionFromOutfitIdAsync"]
        83 CALL                             R17 2 1
-       84 JUMP                             ; [+6]
-       85 GETUPVAL                         R17 0
-       86 GETTABLEKS                       R19 R16 K23 ["Id"]
-       88 NAMECALL                         R17 R17 K25 ["GetHumanoidDescriptionFromOutfitId"]
-       90 CALL                             R17 2 1
-       91 JUMPIFNOT                        R17 ; [+110]
-       92 GETTABLEKS                       R18 R17 K9 ["Head"]
-       94 JUMPIFEQKN                       R18 K26 [0] ; [+107]
-       96 GETTABLEKS                       R18 R17 K9 ["Head"]
-       98 JUMPIFEQKNIL                     R18 ; [+103]
-      100 GETTABLEKS                       R10 R17 K9 ["Head"]
-      102 JUMPIFNOT                        R10 ; [+99]
-      103 GETTABLEKS                       R18 R5 K27 ["bodySettings"]
-      105 JUMPIFNOTEQKNIL                  R18 ; [+2]
-      107 LOADB                            R20 0 +1
-      108 LOADB                            R20 1
-      109 FASTCALL2K                       ASSERT R20 K28 ; [+4]
-      111 LOADK                            R21 K28 ["bodySettings must not be nil"]
-      112 GETIMPORT                        R19 K3 [assert]
-      114 CALL                             R19 2 0
-      115 GETTABLEKS                       R19 R18 K29 ["bodyAppearanceCustomPartsHead"]
-      117 GETTABLEKS                       R20 R19 K30 ["enabled"]
-      119 GETTABLEKS                       R20 R20 K31 ["set"]
-      121 LOADB                            R21 1
-      122 CALL                             R20 1 0
-      123 GETTABLEKS                       R20 R4 K32 ["getAnimationIdFrom"]
-      125 GETTABLEKS                       R21 R17 K33 ["MoodAnimation"]
-      127 GETIMPORT                        R22 K34 [Enum.AssetType.MoodAnimation]
-      129 GETTABLEKS                       R22 R22 K35 ["Value"]
-      131 LOADNIL                          R23
-      132 CALL                             R20 3 1
-      133 JUMPIFNOT                        R20 ; [+14]
-      134 GETTABLEKS                       R21 R18 K36 ["bodyAppearanceCustomPartsMood"]
-      136 GETTABLEKS                       R22 R21 K37 ["assetId"]
-      138 GETTABLEKS                       R22 R22 K31 ["set"]
-      140 MOVE                             R23 R20
-      141 CALL                             R22 1 0
-      142 GETTABLEKS                       R22 R21 K30 ["enabled"]
-      144 GETTABLEKS                       R22 R22 K31 ["set"]
-      146 LOADB                            R23 1
-      147 CALL                             R22 1 0
-      148 LOADB                            R23 1
-      149 NAMECALL                         R21 R17 K38 ["GetAccessories"]
-      151 CALL                             R21 2 1
-      152 GETIMPORT                        R22 K40 [ipairs]
-      154 MOVE                             R23 R21
-      155 CALL                             R22 1 3
-      156 FORGPREP_INEXT                   R22
-      157 GETTABLEKS                       R27 R26 K41 ["AccessoryType"]
-      159 GETIMPORT                        R28 K43 [Enum.AccessoryType.Eyebrow]
-      161 JUMPIFNOTEQ                      R27 R28 ; [+17]
-      163 GETTABLEKS                       R27 R18 K44 ["bodyAppearanceCustomPartsEyebrow"]
-      165 GETTABLEKS                       R28 R27 K37 ["assetId"]
-      167 GETTABLEKS                       R28 R28 K31 ["set"]
-      169 GETTABLEKS                       R29 R26 K45 ["AssetId"]
-      171 CALL                             R28 1 0
-      172 GETTABLEKS                       R28 R27 K30 ["enabled"]
-      174 GETTABLEKS                       R28 R28 K31 ["set"]
-      176 LOADB                            R29 1
-      177 CALL                             R28 1 0
-      178 JUMP                             ; [+21]
-      179 GETTABLEKS                       R27 R26 K41 ["AccessoryType"]
-      181 GETIMPORT                        R28 K47 [Enum.AccessoryType.Eyelash]
-      183 JUMPIFNOTEQ                      R27 R28 ; [+16]
-      185 GETTABLEKS                       R27 R18 K48 ["bodyAppearanceCustomPartsEyelash"]
-      187 GETTABLEKS                       R28 R27 K37 ["assetId"]
-      189 GETTABLEKS                       R28 R28 K31 ["set"]
-      191 GETTABLEKS                       R29 R26 K45 ["AssetId"]
-      193 CALL                             R28 1 0
-      194 GETTABLEKS                       R28 R27 K30 ["enabled"]
-      196 GETTABLEKS                       R28 R28 K31 ["set"]
-      198 LOADB                            R29 1
-      199 CALL                             R28 1 0
-      200 FORGLOOP                         R22 2 [inext] ; [-44]
-      202 FORGLOOP                         R12 2 ; [-136]
-      204 JUMPIFEQKNIL                     R10 ; [+2]
-      206 MOVE                             R6 R10
-      207 RETURN                           R6 1
+       84 JUMP                             ; [+9]
+       85 GETIMPORT                        R17 K20 [game]
+       87 GETTABLEKS                       R17 R17 K25 ["Players"]
+       89 GETTABLEKS                       R19 R16 K23 ["Id"]
+       91 NAMECALL                         R17 R17 K26 ["GetHumanoidDescriptionFromOutfitId"]
+       93 CALL                             R17 2 1
+       94 JUMPIFNOT                        R17 ; [+110]
+       95 GETTABLEKS                       R18 R17 K9 ["Head"]
+       97 JUMPIFEQKN                       R18 K27 [0] ; [+107]
+       99 GETTABLEKS                       R18 R17 K9 ["Head"]
+      101 JUMPIFEQKNIL                     R18 ; [+103]
+      103 GETTABLEKS                       R10 R17 K9 ["Head"]
+      105 JUMPIFNOT                        R10 ; [+99]
+      106 GETTABLEKS                       R18 R5 K28 ["bodySettings"]
+      108 JUMPIFNOTEQKNIL                  R18 ; [+2]
+      110 LOADB                            R20 0 +1
+      111 LOADB                            R20 1
+      112 FASTCALL2K                       ASSERT R20 K29 ; [+4]
+      114 LOADK                            R21 K29 ["bodySettings must not be nil"]
+      115 GETIMPORT                        R19 K3 [assert]
+      117 CALL                             R19 2 0
+      118 GETTABLEKS                       R19 R18 K30 ["bodyAppearanceCustomPartsHead"]
+      120 GETTABLEKS                       R20 R19 K31 ["enabled"]
+      122 GETTABLEKS                       R20 R20 K32 ["set"]
+      124 LOADB                            R21 1
+      125 CALL                             R20 1 0
+      126 GETTABLEKS                       R20 R4 K33 ["getAnimationIdFrom"]
+      128 GETTABLEKS                       R21 R17 K34 ["MoodAnimation"]
+      130 GETIMPORT                        R22 K35 [Enum.AssetType.MoodAnimation]
+      132 GETTABLEKS                       R22 R22 K36 ["Value"]
+      134 LOADNIL                          R23
+      135 CALL                             R20 3 1
+      136 JUMPIFNOT                        R20 ; [+14]
+      137 GETTABLEKS                       R21 R18 K37 ["bodyAppearanceCustomPartsMood"]
+      139 GETTABLEKS                       R22 R21 K38 ["assetId"]
+      141 GETTABLEKS                       R22 R22 K32 ["set"]
+      143 MOVE                             R23 R20
+      144 CALL                             R22 1 0
+      145 GETTABLEKS                       R22 R21 K31 ["enabled"]
+      147 GETTABLEKS                       R22 R22 K32 ["set"]
+      149 LOADB                            R23 1
+      150 CALL                             R22 1 0
+      151 LOADB                            R23 1
+      152 NAMECALL                         R21 R17 K39 ["GetAccessories"]
+      154 CALL                             R21 2 1
+      155 GETIMPORT                        R22 K41 [ipairs]
+      157 MOVE                             R23 R21
+      158 CALL                             R22 1 3
+      159 FORGPREP_INEXT                   R22
+      160 GETTABLEKS                       R27 R26 K42 ["AccessoryType"]
+      162 GETIMPORT                        R28 K44 [Enum.AccessoryType.Eyebrow]
+      164 JUMPIFNOTEQ                      R27 R28 ; [+17]
+      166 GETTABLEKS                       R27 R18 K45 ["bodyAppearanceCustomPartsEyebrow"]
+      168 GETTABLEKS                       R28 R27 K38 ["assetId"]
+      170 GETTABLEKS                       R28 R28 K32 ["set"]
+      172 GETTABLEKS                       R29 R26 K46 ["AssetId"]
+      174 CALL                             R28 1 0
+      175 GETTABLEKS                       R28 R27 K31 ["enabled"]
+      177 GETTABLEKS                       R28 R28 K32 ["set"]
+      179 LOADB                            R29 1
+      180 CALL                             R28 1 0
+      181 JUMP                             ; [+21]
+      182 GETTABLEKS                       R27 R26 K42 ["AccessoryType"]
+      184 GETIMPORT                        R28 K48 [Enum.AccessoryType.Eyelash]
+      186 JUMPIFNOTEQ                      R27 R28 ; [+16]
+      188 GETTABLEKS                       R27 R18 K49 ["bodyAppearanceCustomPartsEyelash"]
+      190 GETTABLEKS                       R28 R27 K38 ["assetId"]
+      192 GETTABLEKS                       R28 R28 K32 ["set"]
+      194 GETTABLEKS                       R29 R26 K46 ["AssetId"]
+      196 CALL                             R28 1 0
+      197 GETTABLEKS                       R28 R27 K31 ["enabled"]
+      199 GETTABLEKS                       R28 R28 K32 ["set"]
+      201 LOADB                            R29 1
+      202 CALL                             R28 1 0
+      203 FORGLOOP                         R22 2 [inext] ; [-44]
+      205 FORGLOOP                         R12 2 ; [-139]
+      207 JUMPIFEQKNIL                     R10 ; [+2]
+      209 MOVE                             R6 R10
+      210 RETURN                           R6 1
 
 PROTO_2:
         0 GETUPVAL                         R0 0

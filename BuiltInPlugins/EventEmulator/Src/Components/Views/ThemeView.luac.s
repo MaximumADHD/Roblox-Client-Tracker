@@ -50,47 +50,49 @@ PROTO_4:
        11 GETTABLEKS                       R6 R6 K5 ["createElement"]
        13 LOADK                            R7 K6 ["Frame"]
        14 DUPTABLE                         R8 K13 [{["Size"], ["LayoutOrder"], ["BackgroundTransparency"] = 1, ["ZIndex"] = -5}]
-       15 GETIMPORT                        R9 K16 [UDim2.fromScale]
+       15 GETIMPORT                        R9 K16 [UDim2.new]
        17 LOADN                            R10 1
-       18 LOADN                            R11 1
-       19 CALL                             R9 2 1
-       20 SETTABLEKS                       R9 R8 K7 ["Size"]
-       22 GETUPVAL                         R9 1
-       23 GETTABLEKS                       R9 R9 K17 ["View"]
-       25 SETTABLEKS                       R9 R8 K8 ["LayoutOrder"]
-       27 DUPTABLE                         R9 K20 [{"Layout", "TextInput", "Switch"}]
-       28 GETUPVAL                         R10 0
-       29 GETTABLEKS                       R10 R10 K5 ["createElement"]
-       31 LOADK                            R11 K21 ["UIListLayout"]
-       32 GETTABLEKS                       R12 R5 K22 ["Vertical"]
-       34 CALL                             R10 2 1
-       35 SETTABLEKS                       R10 R9 K4 ["Layout"]
-       37 GETUPVAL                         R10 0
-       38 GETTABLEKS                       R10 R10 K5 ["createElement"]
-       40 GETUPVAL                         R11 2
-       41 DUPTABLE                         R12 K27 [{["Label"] = "Theme Name", ["Text"], ["OnChange"], ["LayoutOrder"] = 1}]
-       42 GETUPVAL                         R13 3
-       43 GETTABLEKS                       R13 R13 K28 ["ThemeName"]
-       45 SETTABLEKS                       R13 R12 K25 ["Text"]
-       47 GETUPVAL                         R13 3
-       48 GETTABLEKS                       R13 R13 K29 ["FocusLost"]
-       50 SETTABLEKS                       R13 R12 K26 ["OnChange"]
-       52 CALL                             R10 2 1
-       53 SETTABLEKS                       R10 R9 K18 ["TextInput"]
-       55 GETUPVAL                         R10 0
-       56 GETTABLEKS                       R10 R10 K5 ["createElement"]
-       58 GETUPVAL                         R11 4
-       59 DUPTABLE                         R12 K33 [{["Buttons"], ["OnClick"], ["SelectedKey"], ["LayoutOrder"] = 2}]
-       60 GETTABLEKS                       R13 R0 K34 ["createRoutes"]
-       62 CALL                             R13 0 1
-       63 SETTABLEKS                       R13 R12 K30 ["Buttons"]
-       65 GETTABLEKS                       R13 R0 K31 ["OnClick"]
-       67 SETTABLEKS                       R13 R12 K31 ["OnClick"]
-       69 SETTABLEKS                       R3 R12 K2 ["SelectedKey"]
-       71 CALL                             R10 2 1
-       72 SETTABLEKS                       R10 R9 K19 ["Switch"]
-       74 CALL                             R6 3 -1
-       75 RETURN                           R6 -1
+       18 LOADN                            R11 0
+       19 LOADN                            R12 1
+       20 LOADN                            R13 0
+       21 CALL                             R9 4 1
+       22 SETTABLEKS                       R9 R8 K7 ["Size"]
+       24 GETUPVAL                         R9 1
+       25 GETTABLEKS                       R9 R9 K17 ["View"]
+       27 SETTABLEKS                       R9 R8 K8 ["LayoutOrder"]
+       29 DUPTABLE                         R9 K20 [{"Layout", "TextInput", "Switch"}]
+       30 GETUPVAL                         R10 0
+       31 GETTABLEKS                       R10 R10 K5 ["createElement"]
+       33 LOADK                            R11 K21 ["UIListLayout"]
+       34 GETTABLEKS                       R12 R5 K22 ["Vertical"]
+       36 CALL                             R10 2 1
+       37 SETTABLEKS                       R10 R9 K4 ["Layout"]
+       39 GETUPVAL                         R10 0
+       40 GETTABLEKS                       R10 R10 K5 ["createElement"]
+       42 GETUPVAL                         R11 2
+       43 DUPTABLE                         R12 K27 [{["Label"] = "Theme Name", ["Text"], ["OnChange"], ["LayoutOrder"] = 1}]
+       44 GETUPVAL                         R13 3
+       45 GETTABLEKS                       R13 R13 K28 ["ThemeName"]
+       47 SETTABLEKS                       R13 R12 K25 ["Text"]
+       49 GETUPVAL                         R13 3
+       50 GETTABLEKS                       R13 R13 K29 ["FocusLost"]
+       52 SETTABLEKS                       R13 R12 K26 ["OnChange"]
+       54 CALL                             R10 2 1
+       55 SETTABLEKS                       R10 R9 K18 ["TextInput"]
+       57 GETUPVAL                         R10 0
+       58 GETTABLEKS                       R10 R10 K5 ["createElement"]
+       60 GETUPVAL                         R11 4
+       61 DUPTABLE                         R12 K33 [{["Buttons"], ["OnClick"], ["SelectedKey"], ["LayoutOrder"] = 2}]
+       62 GETTABLEKS                       R13 R0 K34 ["createRoutes"]
+       64 CALL                             R13 0 1
+       65 SETTABLEKS                       R13 R12 K30 ["Buttons"]
+       67 GETTABLEKS                       R13 R0 K31 ["OnClick"]
+       69 SETTABLEKS                       R13 R12 K31 ["OnClick"]
+       71 SETTABLEKS                       R3 R12 K2 ["SelectedKey"]
+       73 CALL                             R10 2 1
+       74 SETTABLEKS                       R10 R9 K19 ["Switch"]
+       76 CALL                             R6 3 -1
+       77 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

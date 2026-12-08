@@ -240,161 +240,165 @@ PROTO_10:
        10 DUPTABLE                         R6 K6 [{"LayoutOrder", "Size"}]
        11 GETTABLEKS                       R7 R1 K4 ["LayoutOrder"]
        13 SETTABLEKS                       R7 R6 K4 ["LayoutOrder"]
-       15 GETIMPORT                        R7 K9 [UDim2.fromScale]
+       15 GETIMPORT                        R7 K9 [UDim2.new]
        17 LOADN                            R8 1
-       18 GETTABLEKS                       R9 R3 K10 ["PreviewRatio"]
-       20 CALL                             R7 2 1
-       21 SETTABLEKS                       R7 R6 K5 ["Size"]
-       23 DUPTABLE                         R7 K16 [{"WorkspacePreviewContainer", "PreviewControls", "PreviewRenderContainer", "RigVisualization", "AxisIndicatorContainer"}]
-       24 GETUPVAL                         R8 0
-       25 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       27 GETUPVAL                         R9 1
-       28 DUPTABLE                         R10 K19 [{["ZIndex"] = 1}]
-       29 DUPTABLE                         R11 K21 [{"WorkspacePreview"}]
-       30 GETUPVAL                         R12 0
-       31 GETTABLEKS                       R12 R12 K3 ["createElement"]
-       33 GETUPVAL                         R13 2
-       34 DUPTABLE                         R14 K25 [{"Model", "ReferenceCamera", "Offset"}]
-       35 GETTABLEKS                       R15 R0 K26 ["previewProps"]
-       37 GETTABLEKS                       R15 R15 K27 ["workspacePreview"]
-       39 SETTABLEKS                       R15 R14 K22 ["Model"]
-       41 GETTABLEKS                       R15 R0 K28 ["camera"]
-       43 SETTABLEKS                       R15 R14 K23 ["ReferenceCamera"]
-       45 GETTABLEKS                       R15 R0 K26 ["previewProps"]
-       47 GETTABLEKS                       R15 R15 K29 ["insertContextOffset"]
-       49 SETTABLEKS                       R15 R14 K24 ["Offset"]
-       51 CALL                             R12 2 1
-       52 SETTABLEKS                       R12 R11 K20 ["WorkspacePreview"]
-       54 CALL                             R8 3 1
-       55 SETTABLEKS                       R8 R7 K11 ["WorkspacePreviewContainer"]
-       57 GETUPVAL                         R8 0
-       58 GETTABLEKS                       R8 R8 K3 ["createElement"]
-       60 GETUPVAL                         R9 3
-       61 DUPTABLE                         R10 K35 [{"InsertContextCallback", "ResetCameraCallback", "ShouldShowWorkspaceToggle", "ShouldShowRigVisualizationToggle", "VisualizeRigCallback"}]
-       62 GETTABLEKS                       R11 R0 K36 ["onClickToggleContext"]
-       64 SETTABLEKS                       R11 R10 K30 ["InsertContextCallback"]
-       66 GETTABLEKS                       R11 R0 K37 ["onClickCenterCamera"]
-       68 SETTABLEKS                       R11 R10 K31 ["ResetCameraCallback"]
-       70 GETTABLEKS                       R11 R1 K38 ["SelectedImportItem"]
-       72 LOADK                            R13 K39 ["RootImportData"]
-       73 NAMECALL                         R11 R11 K40 ["IsA"]
-       75 CALL                             R11 2 1
-       76 JUMPIFNOT                        R11 ; [+4]
-       77 GETTABLEKS                       R11 R1 K38 ["SelectedImportItem"]
-       79 GETTABLEKS                       R11 R11 K41 ["InsertInWorkspace"]
-       81 SETTABLEKS                       R11 R10 K32 ["ShouldShowWorkspaceToggle"]
-       83 GETTABLEKS                       R11 R1 K38 ["SelectedImportItem"]
-       85 LOADK                            R13 K39 ["RootImportData"]
-       86 NAMECALL                         R11 R11 K40 ["IsA"]
-       88 CALL                             R11 2 1
-       89 JUMPIFNOT                        R11 ; [+5]
-       90 GETTABLEKS                       R11 R1 K42 ["AssetImportSession"]
-       92 NAMECALL                         R11 R11 K43 ["isAvatar"]
-       94 CALL                             R11 1 1
-       95 SETTABLEKS                       R11 R10 K33 ["ShouldShowRigVisualizationToggle"]
-       97 GETTABLEKS                       R11 R0 K44 ["onClickRigVisualization"]
-       99 SETTABLEKS                       R11 R10 K34 ["VisualizeRigCallback"]
-      101 CALL                             R8 2 1
-      102 SETTABLEKS                       R8 R7 K12 ["PreviewControls"]
-      104 GETUPVAL                         R8 0
-      105 GETTABLEKS                       R8 R8 K3 ["createElement"]
-      107 GETUPVAL                         R9 1
-      108 DUPTABLE                         R10 K46 [{["ZIndex"] = 2}]
-      109 DUPTABLE                         R11 K48 [{"PreviewRender"}]
-      110 GETUPVAL                         R12 0
-      111 GETTABLEKS                       R12 R12 K3 ["createElement"]
-      113 GETUPVAL                         R13 4
-      114 DUPTABLE                         R14 K59 [{["Model"], ["InitialDistance"], ["Camera"], ["FocusDirection"] = {-1, 1, -1}, ["RecenterCameraOnUpdate"], ["RecenterModelOnUpdate"], ["OnViewModelLoaded"], ["Ambient"], ["LightColor"], ["LightDirection"]}]
-      115 GETTABLEKS                       R15 R0 K26 ["previewProps"]
-      117 GETTABLEKS                       R15 R15 K60 ["model"]
-      119 SETTABLEKS                       R15 R14 K22 ["Model"]
-      121 GETTABLEKS                       R15 R0 K26 ["previewProps"]
-      123 GETTABLEKS                       R15 R15 K61 ["initDist"]
-      125 SETTABLEKS                       R15 R14 K49 ["InitialDistance"]
-      127 GETTABLEKS                       R15 R0 K28 ["camera"]
-      129 SETTABLEKS                       R15 R14 K50 ["Camera"]
-      131 GETTABLEKS                       R15 R0 K62 ["recenterCamera"]
-      133 SETTABLEKS                       R15 R14 K53 ["RecenterCameraOnUpdate"]
-      135 GETTABLEKS                       R15 R0 K63 ["recenterModel"]
-      137 SETTABLEKS                       R15 R14 K54 ["RecenterModelOnUpdate"]
-      139 GETTABLEKS                       R15 R0 K64 ["loadAnimationIntoViewport"]
-      141 SETTABLEKS                       R15 R14 K55 ["OnViewModelLoaded"]
-      143 GETTABLEKS                       R15 R2 K65 ["PreviewWindow"]
-      145 GETTABLEKS                       R15 R15 K66 ["Lighting"]
-      147 GETTABLEKS                       R15 R15 K56 ["Ambient"]
-      149 SETTABLEKS                       R15 R14 K56 ["Ambient"]
-      151 GETTABLEKS                       R15 R2 K65 ["PreviewWindow"]
-      153 GETTABLEKS                       R15 R15 K66 ["Lighting"]
-      155 GETTABLEKS                       R15 R15 K67 ["Color"]
-      157 SETTABLEKS                       R15 R14 K57 ["LightColor"]
-      159 GETTABLEKS                       R15 R2 K65 ["PreviewWindow"]
-      161 GETTABLEKS                       R15 R15 K66 ["Lighting"]
-      163 GETTABLEKS                       R15 R15 K68 ["Direction"]
-      165 SETTABLEKS                       R15 R14 K58 ["LightDirection"]
-      167 CALL                             R12 2 1
-      168 SETTABLEKS                       R12 R11 K47 ["PreviewRender"]
-      170 CALL                             R8 3 1
-      171 SETTABLEKS                       R8 R7 K13 ["PreviewRenderContainer"]
-      173 GETTABLEKS                       R9 R0 K69 ["isRigVisualized"]
-      175 CALL                             R9 0 1
-      176 JUMPIFNOT                        R9 ; [+33]
-      177 GETUPVAL                         R8 0
-      178 GETTABLEKS                       R8 R8 K3 ["createElement"]
-      180 GETUPVAL                         R9 1
-      181 DUPTABLE                         R10 K71 [{["ZIndex"] = 3}]
-      182 NEWTABLE                         R11 0 1
-      184 GETUPVAL                         R12 0
-      185 GETTABLEKS                       R12 R12 K3 ["createElement"]
-      187 GETUPVAL                         R13 5
-      188 DUPTABLE                         R14 K73 [{"PreviewInstance", "Camera", "AssetImportSession", "SelectedImportItem"}]
-      189 GETTABLEKS                       R15 R1 K72 ["PreviewInstance"]
-      191 SETTABLEKS                       R15 R14 K72 ["PreviewInstance"]
-      193 GETTABLEKS                       R15 R0 K28 ["camera"]
-      195 SETTABLEKS                       R15 R14 K50 ["Camera"]
-      197 GETTABLEKS                       R15 R1 K42 ["AssetImportSession"]
-      199 SETTABLEKS                       R15 R14 K42 ["AssetImportSession"]
-      201 GETTABLEKS                       R15 R1 K38 ["SelectedImportItem"]
-      203 SETTABLEKS                       R15 R14 K38 ["SelectedImportItem"]
-      205 CALL                             R12 2 -1
-      206 SETLIST                          R11 R12 -1 [1]
-      208 CALL                             R8 3 1
-      209 JUMP                             ; [+1]
-      210 LOADNIL                          R8
-      211 SETTABLEKS                       R8 R7 K14 ["RigVisualization"]
-      213 GETUPVAL                         R8 0
-      214 GETTABLEKS                       R8 R8 K3 ["createElement"]
-      216 GETUPVAL                         R9 1
-      217 DUPTABLE                         R10 K77 [{["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 4}]
-      218 GETIMPORT                        R11 K79 [UDim2.fromOffset]
-      220 GETTABLEKS                       R12 R3 K80 ["IndicatorSize"]
-      222 GETTABLEKS                       R13 R3 K80 ["IndicatorSize"]
-      224 CALL                             R11 2 1
-      225 SETTABLEKS                       R11 R10 K5 ["Size"]
-      227 GETIMPORT                        R11 K82 [UDim2.new]
-      229 LOADN                            R12 1
-      230 GETTABLEKS                       R13 R3 K83 ["IndicatorOffset"]
-      232 LOADN                            R14 1
-      233 GETTABLEKS                       R15 R3 K83 ["IndicatorOffset"]
-      235 CALL                             R11 4 1
-      236 SETTABLEKS                       R11 R10 K74 ["Position"]
-      238 GETIMPORT                        R11 K85 [Vector2.new]
-      240 LOADN                            R12 1
-      241 LOADN                            R13 1
-      242 CALL                             R11 2 1
-      243 SETTABLEKS                       R11 R10 K75 ["AnchorPoint"]
-      245 DUPTABLE                         R11 K87 [{"AxisIndicator"}]
-      246 GETUPVAL                         R12 0
-      247 GETTABLEKS                       R12 R12 K3 ["createElement"]
-      249 GETUPVAL                         R13 6
-      250 DUPTABLE                         R14 K88 [{"ReferenceCamera"}]
-      251 GETTABLEKS                       R15 R0 K28 ["camera"]
-      253 SETTABLEKS                       R15 R14 K23 ["ReferenceCamera"]
-      255 CALL                             R12 2 1
-      256 SETTABLEKS                       R12 R11 K86 ["AxisIndicator"]
-      258 CALL                             R8 3 1
-      259 SETTABLEKS                       R8 R7 K15 ["AxisIndicatorContainer"]
-      261 CALL                             R4 3 -1
-      262 RETURN                           R4 -1
+       18 LOADN                            R9 0
+       19 GETTABLEKS                       R10 R3 K10 ["PreviewRatio"]
+       21 LOADN                            R11 0
+       22 CALL                             R7 4 1
+       23 SETTABLEKS                       R7 R6 K5 ["Size"]
+       25 DUPTABLE                         R7 K16 [{"WorkspacePreviewContainer", "PreviewControls", "PreviewRenderContainer", "RigVisualization", "AxisIndicatorContainer"}]
+       26 GETUPVAL                         R8 0
+       27 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       29 GETUPVAL                         R9 1
+       30 DUPTABLE                         R10 K19 [{["ZIndex"] = 1}]
+       31 DUPTABLE                         R11 K21 [{"WorkspacePreview"}]
+       32 GETUPVAL                         R12 0
+       33 GETTABLEKS                       R12 R12 K3 ["createElement"]
+       35 GETUPVAL                         R13 2
+       36 DUPTABLE                         R14 K25 [{"Model", "ReferenceCamera", "Offset"}]
+       37 GETTABLEKS                       R15 R0 K26 ["previewProps"]
+       39 GETTABLEKS                       R15 R15 K27 ["workspacePreview"]
+       41 SETTABLEKS                       R15 R14 K22 ["Model"]
+       43 GETTABLEKS                       R15 R0 K28 ["camera"]
+       45 SETTABLEKS                       R15 R14 K23 ["ReferenceCamera"]
+       47 GETTABLEKS                       R15 R0 K26 ["previewProps"]
+       49 GETTABLEKS                       R15 R15 K29 ["insertContextOffset"]
+       51 SETTABLEKS                       R15 R14 K24 ["Offset"]
+       53 CALL                             R12 2 1
+       54 SETTABLEKS                       R12 R11 K20 ["WorkspacePreview"]
+       56 CALL                             R8 3 1
+       57 SETTABLEKS                       R8 R7 K11 ["WorkspacePreviewContainer"]
+       59 GETUPVAL                         R8 0
+       60 GETTABLEKS                       R8 R8 K3 ["createElement"]
+       62 GETUPVAL                         R9 3
+       63 DUPTABLE                         R10 K35 [{"InsertContextCallback", "ResetCameraCallback", "ShouldShowWorkspaceToggle", "ShouldShowRigVisualizationToggle", "VisualizeRigCallback"}]
+       64 GETTABLEKS                       R11 R0 K36 ["onClickToggleContext"]
+       66 SETTABLEKS                       R11 R10 K30 ["InsertContextCallback"]
+       68 GETTABLEKS                       R11 R0 K37 ["onClickCenterCamera"]
+       70 SETTABLEKS                       R11 R10 K31 ["ResetCameraCallback"]
+       72 GETTABLEKS                       R11 R1 K38 ["SelectedImportItem"]
+       74 LOADK                            R13 K39 ["RootImportData"]
+       75 NAMECALL                         R11 R11 K40 ["IsA"]
+       77 CALL                             R11 2 1
+       78 JUMPIFNOT                        R11 ; [+4]
+       79 GETTABLEKS                       R11 R1 K38 ["SelectedImportItem"]
+       81 GETTABLEKS                       R11 R11 K41 ["InsertInWorkspace"]
+       83 SETTABLEKS                       R11 R10 K32 ["ShouldShowWorkspaceToggle"]
+       85 GETTABLEKS                       R11 R1 K38 ["SelectedImportItem"]
+       87 LOADK                            R13 K39 ["RootImportData"]
+       88 NAMECALL                         R11 R11 K40 ["IsA"]
+       90 CALL                             R11 2 1
+       91 JUMPIFNOT                        R11 ; [+5]
+       92 GETTABLEKS                       R11 R1 K42 ["AssetImportSession"]
+       94 NAMECALL                         R11 R11 K43 ["isAvatar"]
+       96 CALL                             R11 1 1
+       97 SETTABLEKS                       R11 R10 K33 ["ShouldShowRigVisualizationToggle"]
+       99 GETTABLEKS                       R11 R0 K44 ["onClickRigVisualization"]
+      101 SETTABLEKS                       R11 R10 K34 ["VisualizeRigCallback"]
+      103 CALL                             R8 2 1
+      104 SETTABLEKS                       R8 R7 K12 ["PreviewControls"]
+      106 GETUPVAL                         R8 0
+      107 GETTABLEKS                       R8 R8 K3 ["createElement"]
+      109 GETUPVAL                         R9 1
+      110 DUPTABLE                         R10 K46 [{["ZIndex"] = 2}]
+      111 DUPTABLE                         R11 K48 [{"PreviewRender"}]
+      112 GETUPVAL                         R12 0
+      113 GETTABLEKS                       R12 R12 K3 ["createElement"]
+      115 GETUPVAL                         R13 4
+      116 DUPTABLE                         R14 K59 [{["Model"], ["InitialDistance"], ["Camera"], ["FocusDirection"] = {-1, 1, -1}, ["RecenterCameraOnUpdate"], ["RecenterModelOnUpdate"], ["OnViewModelLoaded"], ["Ambient"], ["LightColor"], ["LightDirection"]}]
+      117 GETTABLEKS                       R15 R0 K26 ["previewProps"]
+      119 GETTABLEKS                       R15 R15 K60 ["model"]
+      121 SETTABLEKS                       R15 R14 K22 ["Model"]
+      123 GETTABLEKS                       R15 R0 K26 ["previewProps"]
+      125 GETTABLEKS                       R15 R15 K61 ["initDist"]
+      127 SETTABLEKS                       R15 R14 K49 ["InitialDistance"]
+      129 GETTABLEKS                       R15 R0 K28 ["camera"]
+      131 SETTABLEKS                       R15 R14 K50 ["Camera"]
+      133 GETTABLEKS                       R15 R0 K62 ["recenterCamera"]
+      135 SETTABLEKS                       R15 R14 K53 ["RecenterCameraOnUpdate"]
+      137 GETTABLEKS                       R15 R0 K63 ["recenterModel"]
+      139 SETTABLEKS                       R15 R14 K54 ["RecenterModelOnUpdate"]
+      141 GETTABLEKS                       R15 R0 K64 ["loadAnimationIntoViewport"]
+      143 SETTABLEKS                       R15 R14 K55 ["OnViewModelLoaded"]
+      145 GETTABLEKS                       R15 R2 K65 ["PreviewWindow"]
+      147 GETTABLEKS                       R15 R15 K66 ["Lighting"]
+      149 GETTABLEKS                       R15 R15 K56 ["Ambient"]
+      151 SETTABLEKS                       R15 R14 K56 ["Ambient"]
+      153 GETTABLEKS                       R15 R2 K65 ["PreviewWindow"]
+      155 GETTABLEKS                       R15 R15 K66 ["Lighting"]
+      157 GETTABLEKS                       R15 R15 K67 ["Color"]
+      159 SETTABLEKS                       R15 R14 K57 ["LightColor"]
+      161 GETTABLEKS                       R15 R2 K65 ["PreviewWindow"]
+      163 GETTABLEKS                       R15 R15 K66 ["Lighting"]
+      165 GETTABLEKS                       R15 R15 K68 ["Direction"]
+      167 SETTABLEKS                       R15 R14 K58 ["LightDirection"]
+      169 CALL                             R12 2 1
+      170 SETTABLEKS                       R12 R11 K47 ["PreviewRender"]
+      172 CALL                             R8 3 1
+      173 SETTABLEKS                       R8 R7 K13 ["PreviewRenderContainer"]
+      175 GETTABLEKS                       R9 R0 K69 ["isRigVisualized"]
+      177 CALL                             R9 0 1
+      178 JUMPIFNOT                        R9 ; [+33]
+      179 GETUPVAL                         R8 0
+      180 GETTABLEKS                       R8 R8 K3 ["createElement"]
+      182 GETUPVAL                         R9 1
+      183 DUPTABLE                         R10 K71 [{["ZIndex"] = 3}]
+      184 NEWTABLE                         R11 0 1
+      186 GETUPVAL                         R12 0
+      187 GETTABLEKS                       R12 R12 K3 ["createElement"]
+      189 GETUPVAL                         R13 5
+      190 DUPTABLE                         R14 K73 [{"PreviewInstance", "Camera", "AssetImportSession", "SelectedImportItem"}]
+      191 GETTABLEKS                       R15 R1 K72 ["PreviewInstance"]
+      193 SETTABLEKS                       R15 R14 K72 ["PreviewInstance"]
+      195 GETTABLEKS                       R15 R0 K28 ["camera"]
+      197 SETTABLEKS                       R15 R14 K50 ["Camera"]
+      199 GETTABLEKS                       R15 R1 K42 ["AssetImportSession"]
+      201 SETTABLEKS                       R15 R14 K42 ["AssetImportSession"]
+      203 GETTABLEKS                       R15 R1 K38 ["SelectedImportItem"]
+      205 SETTABLEKS                       R15 R14 K38 ["SelectedImportItem"]
+      207 CALL                             R12 2 -1
+      208 SETLIST                          R11 R12 -1 [1]
+      210 CALL                             R8 3 1
+      211 JUMP                             ; [+1]
+      212 LOADNIL                          R8
+      213 SETTABLEKS                       R8 R7 K14 ["RigVisualization"]
+      215 GETUPVAL                         R8 0
+      216 GETTABLEKS                       R8 R8 K3 ["createElement"]
+      218 GETUPVAL                         R9 1
+      219 DUPTABLE                         R10 K77 [{["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 4}]
+      220 GETIMPORT                        R11 K9 [UDim2.new]
+      222 LOADN                            R12 0
+      223 GETTABLEKS                       R13 R3 K78 ["IndicatorSize"]
+      225 LOADN                            R14 0
+      226 GETTABLEKS                       R15 R3 K78 ["IndicatorSize"]
+      228 CALL                             R11 4 1
+      229 SETTABLEKS                       R11 R10 K5 ["Size"]
+      231 GETIMPORT                        R11 K9 [UDim2.new]
+      233 LOADN                            R12 1
+      234 GETTABLEKS                       R13 R3 K79 ["IndicatorOffset"]
+      236 LOADN                            R14 1
+      237 GETTABLEKS                       R15 R3 K79 ["IndicatorOffset"]
+      239 CALL                             R11 4 1
+      240 SETTABLEKS                       R11 R10 K74 ["Position"]
+      242 GETIMPORT                        R11 K81 [Vector2.new]
+      244 LOADN                            R12 1
+      245 LOADN                            R13 1
+      246 CALL                             R11 2 1
+      247 SETTABLEKS                       R11 R10 K75 ["AnchorPoint"]
+      249 DUPTABLE                         R11 K83 [{"AxisIndicator"}]
+      250 GETUPVAL                         R12 0
+      251 GETTABLEKS                       R12 R12 K3 ["createElement"]
+      253 GETUPVAL                         R13 6
+      254 DUPTABLE                         R14 K84 [{"ReferenceCamera"}]
+      255 GETTABLEKS                       R15 R0 K28 ["camera"]
+      257 SETTABLEKS                       R15 R14 K23 ["ReferenceCamera"]
+      259 CALL                             R12 2 1
+      260 SETTABLEKS                       R12 R11 K82 ["AxisIndicator"]
+      262 CALL                             R8 3 1
+      263 SETTABLEKS                       R8 R7 K15 ["AxisIndicatorContainer"]
+      265 CALL                             R4 3 -1
+      266 RETURN                           R4 -1
 
 PROTO_11:
         0 GETUPVAL                         R1 0

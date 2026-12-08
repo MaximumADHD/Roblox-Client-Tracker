@@ -38,43 +38,49 @@ PROTO_0:
        46 LOADN                            R14 -16
        47 CALL                             R10 4 1
        48 SETTABLEKS                       R10 R9 K13 ["Position"]
-       50 GETIMPORT                        R10 K25 [UDim2.fromOffset]
-       52 MOVE                             R11 R5
-       53 MOVE                             R12 R6
-       54 CALL                             R10 2 1
-       55 SETTABLEKS                       R10 R9 K14 ["Size"]
-       57 GETUPVAL                         R10 4
-       58 GETTABLEKS                       R10 R10 K26 ["GRAY_2"]
-       60 SETTABLEKS                       R10 R9 K17 ["BackgroundColor3"]
-       62 DUPTABLE                         R10 K28 [{"TextLabel"}]
-       63 GETUPVAL                         R11 2
-       64 GETTABLEKS                       R11 R11 K11 ["createElement"]
-       66 LOADK                            R12 K27 ["TextLabel"]
-       67 DUPTABLE                         R13 K33 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["Font"], ["TextSize"], ["TextColor3"]}]
-       68 GETIMPORT                        R14 K25 [UDim2.fromOffset]
-       70 LOADN                            R15 0
-       71 LOADN                            R16 -1
-       72 CALL                             R14 2 1
-       73 SETTABLEKS                       R14 R13 K13 ["Position"]
-       75 GETIMPORT                        R14 K35 [UDim2.fromScale]
-       77 LOADN                            R15 1
-       78 LOADN                            R16 1
-       79 CALL                             R14 2 1
-       80 SETTABLEKS                       R14 R13 K14 ["Size"]
-       82 SETTABLEKS                       R1 R13 K1 ["Text"]
-       84 GETUPVAL                         R14 0
-       85 GETTABLEKS                       R14 R14 K3 ["FONT"]
-       87 SETTABLEKS                       R14 R13 K30 ["Font"]
-       89 GETUPVAL                         R14 0
-       90 GETTABLEKS                       R14 R14 K2 ["FONT_SIZE_SMALL"]
-       92 SETTABLEKS                       R14 R13 K31 ["TextSize"]
-       94 GETUPVAL                         R14 4
-       95 GETTABLEKS                       R14 R14 K36 ["GRAY_6"]
-       97 SETTABLEKS                       R14 R13 K32 ["TextColor3"]
-       99 CALL                             R11 2 1
-      100 SETTABLEKS                       R11 R10 K27 ["TextLabel"]
-      102 CALL                             R7 3 -1
-      103 RETURN                           R7 -1
+       50 GETIMPORT                        R10 K23 [UDim2.new]
+       52 LOADN                            R11 0
+       53 MOVE                             R12 R5
+       54 LOADN                            R13 0
+       55 MOVE                             R14 R6
+       56 CALL                             R10 4 1
+       57 SETTABLEKS                       R10 R9 K14 ["Size"]
+       59 GETUPVAL                         R10 4
+       60 GETTABLEKS                       R10 R10 K24 ["GRAY_2"]
+       62 SETTABLEKS                       R10 R9 K17 ["BackgroundColor3"]
+       64 DUPTABLE                         R10 K26 [{"TextLabel"}]
+       65 GETUPVAL                         R11 2
+       66 GETTABLEKS                       R11 R11 K11 ["createElement"]
+       68 LOADK                            R12 K25 ["TextLabel"]
+       69 DUPTABLE                         R13 K31 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["Font"], ["TextSize"], ["TextColor3"]}]
+       70 GETIMPORT                        R14 K23 [UDim2.new]
+       72 LOADN                            R15 0
+       73 LOADN                            R16 0
+       74 LOADN                            R17 0
+       75 LOADN                            R18 -1
+       76 CALL                             R14 4 1
+       77 SETTABLEKS                       R14 R13 K13 ["Position"]
+       79 GETIMPORT                        R14 K23 [UDim2.new]
+       81 LOADN                            R15 1
+       82 LOADN                            R16 0
+       83 LOADN                            R17 1
+       84 LOADN                            R18 0
+       85 CALL                             R14 4 1
+       86 SETTABLEKS                       R14 R13 K14 ["Size"]
+       88 SETTABLEKS                       R1 R13 K1 ["Text"]
+       90 GETUPVAL                         R14 0
+       91 GETTABLEKS                       R14 R14 K3 ["FONT"]
+       93 SETTABLEKS                       R14 R13 K28 ["Font"]
+       95 GETUPVAL                         R14 0
+       96 GETTABLEKS                       R14 R14 K2 ["FONT_SIZE_SMALL"]
+       98 SETTABLEKS                       R14 R13 K29 ["TextSize"]
+      100 GETUPVAL                         R14 4
+      101 GETTABLEKS                       R14 R14 K32 ["GRAY_6"]
+      103 SETTABLEKS                       R14 R13 K30 ["TextColor3"]
+      105 CALL                             R11 2 1
+      106 SETTABLEKS                       R11 R10 K25 ["TextLabel"]
+      108 CALL                             R7 3 -1
+      109 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

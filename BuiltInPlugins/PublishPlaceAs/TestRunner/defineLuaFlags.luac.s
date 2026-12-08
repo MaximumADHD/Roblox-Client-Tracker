@@ -16,24 +16,29 @@ MAIN:
        19 NAMECALL                         R0 R0 K4 ["DefineFastString"]
        21 CALL                             R0 3 0
        22 GETIMPORT                        R0 K1 [game]
-       24 LOADK                            R2 K9 ["COLLAB9041NewTeamCreateDisabled"]
+       24 LOADK                            R2 K9 ["COLLAB6850FixTextInputCrash"]
        25 LOADB                            R3 0
        26 NAMECALL                         R0 R0 K6 ["DefineFastFlag"]
        28 CALL                             R0 3 0
        29 GETIMPORT                        R0 K1 [game]
-       31 LOADK                            R2 K10 ["StudioUnifiedPublishActionIxpEnabled"]
+       31 LOADK                            R2 K10 ["COLLAB9041NewTeamCreateDisabled"]
        32 LOADB                            R3 0
        33 NAMECALL                         R0 R0 K6 ["DefineFastFlag"]
        35 CALL                             R0 3 0
        36 GETIMPORT                        R0 K1 [game]
-       38 LOADK                            R2 K11 ["StudioUnifiedPublishActionIxpLayer"]
-       39 LOADK                            R3 K12 [""]
-       40 NAMECALL                         R0 R0 K4 ["DefineFastString"]
+       38 LOADK                            R2 K11 ["StudioUnifiedPublishActionIxpEnabled"]
+       39 LOADB                            R3 0
+       40 NAMECALL                         R0 R0 K6 ["DefineFastFlag"]
        42 CALL                             R0 3 0
        43 GETIMPORT                        R0 K1 [game]
-       45 LOADK                            R2 K13 ["StudioPublishEligibilityBannerLink"]
-       46 LOADK                            R3 K14 ["https://create.roblox.com/settings/eligibility/public-publish"]
+       45 LOADK                            R2 K12 ["StudioUnifiedPublishActionIxpLayer"]
+       46 LOADK                            R3 K13 [""]
        47 NAMECALL                         R0 R0 K4 ["DefineFastString"]
        49 CALL                             R0 3 0
-       50 LOADNIL                          R0
-       51 RETURN                           R0 1
+       50 GETIMPORT                        R0 K1 [game]
+       52 LOADK                            R2 K14 ["StudioPublishEligibilityBannerLink"]
+       53 LOADK                            R3 K15 ["https://create.roblox.com/settings/eligibility/public-publish"]
+       54 NAMECALL                         R0 R0 K4 ["DefineFastString"]
+       56 CALL                             R0 3 0
+       57 LOADNIL                          R0
+       58 RETURN                           R0 1

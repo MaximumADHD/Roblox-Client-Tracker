@@ -47,22 +47,26 @@ MAIN:
        60 LOADK                            R4 K64 [0.266]
        61 CALL                             R1 3 1
        62 SETTABLEKS                       R1 R0 K41 ["ERROR_COLOR"]
-       64 GETIMPORT                        R1 K67 [UDim2.fromOffset]
-       66 GETGLOBAL                        R3 K0 ["THUMBNAIL_WIDTH"]
-       68 MULK                             R2 R3 K68 [2]
-       69 GETGLOBAL                        R4 K1 ["THUMBNAIL_HEIGHT"]
-       71 MULK                             R3 R4 K68 [2]
-       72 CALL                             R1 2 1
-       73 SETTABLEKS                       R1 R0 K47 ["THUMBNAIL_PREVIEW_SIZE"]
-       75 GETIMPORT                        R1 K67 [UDim2.fromOffset]
-       77 GETGLOBAL                        R2 K0 ["THUMBNAIL_WIDTH"]
-       79 GETGLOBAL                        R3 K1 ["THUMBNAIL_HEIGHT"]
-       81 CALL                             R1 2 1
-       82 SETTABLEKS                       R1 R0 K48 ["THUMBNAIL_SIZE"]
-       84 NEWTABLE                         R1 0 3
-       86 LOADK                            R2 K69 ["jpg"]
-       87 LOADK                            R3 K70 ["jpeg"]
-       88 LOADK                            R4 K71 ["png"]
-       89 SETLIST                          R1 R2 3 [1]
-       91 SETTABLEKS                       R1 R0 K51 ["IMAGE_TYPES"]
-       93 RETURN                           R0 1
+       64 GETIMPORT                        R1 K66 [UDim2.new]
+       66 LOADN                            R2 0
+       67 GETGLOBAL                        R4 K0 ["THUMBNAIL_WIDTH"]
+       69 MULK                             R3 R4 K67 [2]
+       70 LOADN                            R4 0
+       71 GETGLOBAL                        R6 K1 ["THUMBNAIL_HEIGHT"]
+       73 MULK                             R5 R6 K67 [2]
+       74 CALL                             R1 4 1
+       75 SETTABLEKS                       R1 R0 K47 ["THUMBNAIL_PREVIEW_SIZE"]
+       77 GETIMPORT                        R1 K66 [UDim2.new]
+       79 LOADN                            R2 0
+       80 GETGLOBAL                        R3 K0 ["THUMBNAIL_WIDTH"]
+       82 LOADN                            R4 0
+       83 GETGLOBAL                        R5 K1 ["THUMBNAIL_HEIGHT"]
+       85 CALL                             R1 4 1
+       86 SETTABLEKS                       R1 R0 K48 ["THUMBNAIL_SIZE"]
+       88 NEWTABLE                         R1 0 3
+       90 LOADK                            R2 K68 ["jpg"]
+       91 LOADK                            R3 K69 ["jpeg"]
+       92 LOADK                            R4 K70 ["png"]
+       93 SETLIST                          R1 R2 3 [1]
+       95 SETTABLEKS                       R1 R0 K51 ["IMAGE_TYPES"]
+       97 RETURN                           R0 1

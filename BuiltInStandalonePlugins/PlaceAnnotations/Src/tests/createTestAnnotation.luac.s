@@ -1,50 +1,46 @@
 PROTO_0:
         0 GETIMPORT                        R1 K1 [game]
-        2 LOADK                            R3 K2 ["CoreGui"]
-        3 NAMECALL                         R1 R1 K3 ["GetService"]
-        5 CALL                             R1 2 1
-        6 LOADK                            R3 K4 ["PlaceAnnotations"]
-        7 NAMECALL                         R1 R1 K5 ["FindFirstChild"]
-        9 CALL                             R1 2 1
-       10 JUMPIF                           R1 ; [+15]
-       11 GETIMPORT                        R1 K8 [Instance.new]
-       13 LOADK                            R2 K9 ["Folder"]
-       14 CALL                             R1 1 1
-       15 LOADK                            R2 K4 ["PlaceAnnotations"]
-       16 SETTABLEKS                       R2 R1 K10 ["Name"]
-       18 GETIMPORT                        R2 K1 [game]
-       20 LOADK                            R4 K2 ["CoreGui"]
-       21 NAMECALL                         R2 R2 K3 ["GetService"]
-       23 CALL                             R2 2 1
-       24 SETTABLEKS                       R2 R1 K11 ["Parent"]
-       26 GETIMPORT                        R1 K8 [Instance.new]
-       28 LOADK                            R2 K12 ["Part"]
-       29 CALL                             R1 1 1
-       30 GETIMPORT                        R2 K1 [game]
-       32 GETTABLEKS                       R2 R2 K13 ["Workspace"]
-       34 SETTABLEKS                       R2 R1 K11 ["Parent"]
-       36 GETIMPORT                        R2 K8 [Instance.new]
-       38 LOADK                            R3 K14 ["WorkspaceAnnotation"]
-       39 CALL                             R2 1 1
-       40 NAMECALL                         R3 R2 K15 ["GetStringUniqueId"]
-       42 CALL                             R3 1 1
-       43 SETTABLEKS                       R3 R2 K10 ["Name"]
-       45 LOADK                            R3 K16 [123456789]
-       46 SETTABLEKS                       R3 R2 K17 ["AuthorId"]
-       48 GETIMPORT                        R3 K20 [DateTime.now]
-       50 CALL                             R3 0 1
-       51 GETTABLEKS                       R3 R3 K21 ["UnixTimestamp"]
-       53 SETTABLEKS                       R3 R2 K22 ["CreationTimeUnix"]
-       55 GETTABLEKS                       R3 R2 K22 ["CreationTimeUnix"]
-       57 SETTABLEKS                       R3 R2 K23 ["LastModifiedTimeUnix"]
-       59 SETTABLEKS                       R1 R2 K24 ["Adornee"]
-       61 LOADK                            R3 K25 [""]
-       62 SETTABLEKS                       R3 R2 K26 ["TaggedUsers"]
-       64 LOADK                            R3 K27 ["TestChannel"]
-       65 SETTABLEKS                       R3 R2 K28 ["ChannelId"]
-       67 JUMPIFNOT                        R0 ; [+2]
-       68 SETTABLEKS                       R0 R2 K29 ["Contents"]
-       70 RETURN                           R2 1
+        2 GETTABLEKS                       R1 R1 K2 ["CoreGui"]
+        4 LOADK                            R3 K3 ["PlaceAnnotations"]
+        5 NAMECALL                         R1 R1 K4 ["FindFirstChild"]
+        7 CALL                             R1 2 1
+        8 JUMPIF                           R1 ; [+13]
+        9 GETIMPORT                        R1 K7 [Instance.new]
+       11 LOADK                            R2 K8 ["Folder"]
+       12 CALL                             R1 1 1
+       13 LOADK                            R2 K3 ["PlaceAnnotations"]
+       14 SETTABLEKS                       R2 R1 K9 ["Name"]
+       16 GETIMPORT                        R2 K1 [game]
+       18 GETTABLEKS                       R2 R2 K2 ["CoreGui"]
+       20 SETTABLEKS                       R2 R1 K10 ["Parent"]
+       22 GETIMPORT                        R1 K7 [Instance.new]
+       24 LOADK                            R2 K11 ["Part"]
+       25 CALL                             R1 1 1
+       26 GETIMPORT                        R2 K1 [game]
+       28 GETTABLEKS                       R2 R2 K12 ["Workspace"]
+       30 SETTABLEKS                       R2 R1 K10 ["Parent"]
+       32 GETIMPORT                        R2 K7 [Instance.new]
+       34 LOADK                            R3 K13 ["WorkspaceAnnotation"]
+       35 CALL                             R2 1 1
+       36 NAMECALL                         R3 R2 K14 ["GetStringUniqueId"]
+       38 CALL                             R3 1 1
+       39 SETTABLEKS                       R3 R2 K9 ["Name"]
+       41 LOADK                            R3 K15 [123456789]
+       42 SETTABLEKS                       R3 R2 K16 ["AuthorId"]
+       44 GETIMPORT                        R3 K19 [DateTime.now]
+       46 CALL                             R3 0 1
+       47 GETTABLEKS                       R3 R3 K20 ["UnixTimestamp"]
+       49 SETTABLEKS                       R3 R2 K21 ["CreationTimeUnix"]
+       51 GETTABLEKS                       R3 R2 K21 ["CreationTimeUnix"]
+       53 SETTABLEKS                       R3 R2 K22 ["LastModifiedTimeUnix"]
+       55 SETTABLEKS                       R1 R2 K23 ["Adornee"]
+       57 LOADK                            R3 K24 [""]
+       58 SETTABLEKS                       R3 R2 K25 ["TaggedUsers"]
+       60 LOADK                            R3 K26 ["TestChannel"]
+       61 SETTABLEKS                       R3 R2 K27 ["ChannelId"]
+       63 JUMPIFNOT                        R0 ; [+2]
+       64 SETTABLEKS                       R0 R2 K28 ["Contents"]
+       66 RETURN                           R2 1
 
 MAIN:
         0 PREPVARARGS                      0

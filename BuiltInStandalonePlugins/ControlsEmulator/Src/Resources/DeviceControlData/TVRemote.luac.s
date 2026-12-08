@@ -21,156 +21,192 @@ MAIN:
        28 JUMP                             ; [+2]
        29 GETIMPORT                        R5 K38 [Enum.KeyCode.DPadUp]
        31 SETTABLEKS                       R5 R4 K28 ["keyCode"]
-       33 GETIMPORT                        R5 K41 [UDim2.fromScale]
+       33 GETIMPORT                        R5 K41 [UDim2.new]
        35 LOADK                            R6 K42 [0.5]
-       36 LOADK                            R7 K43 [0.18]
-       37 CALL                             R5 2 1
-       38 SETTABLEKS                       R5 R4 K30 ["Position"]
-       40 GETIMPORT                        R5 K41 [UDim2.fromScale]
-       42 LOADK                            R6 K44 [0.049]
-       43 LOADK                            R7 K45 [0.062]
-       44 CALL                             R5 2 1
-       45 SETTABLEKS                       R5 R4 K31 ["Size"]
-       47 SETTABLEKS                       R4 R3 K11 ["ArrowUp"]
-       49 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
-       50 JUMPIFNOT                        R2 ; [+3]
-       51 GETIMPORT                        R5 K47 [Enum.KeyCode.ButtonDown]
-       53 JUMP                             ; [+2]
-       54 GETIMPORT                        R5 K49 [Enum.KeyCode.DPadDown]
-       56 SETTABLEKS                       R5 R4 K28 ["keyCode"]
-       58 GETIMPORT                        R5 K41 [UDim2.fromScale]
-       60 LOADK                            R6 K42 [0.5]
-       61 LOADK                            R7 K50 [0.36]
-       62 CALL                             R5 2 1
-       63 SETTABLEKS                       R5 R4 K30 ["Position"]
-       65 GETIMPORT                        R5 K41 [UDim2.fromScale]
-       67 LOADK                            R6 K44 [0.049]
-       68 LOADK                            R7 K45 [0.062]
-       69 CALL                             R5 2 1
-       70 SETTABLEKS                       R5 R4 K31 ["Size"]
-       72 SETTABLEKS                       R4 R3 K12 ["ArrowDown"]
-       74 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
-       75 JUMPIFNOT                        R2 ; [+3]
-       76 GETIMPORT                        R5 K52 [Enum.KeyCode.ButtonLeft]
-       78 JUMP                             ; [+2]
-       79 GETIMPORT                        R5 K54 [Enum.KeyCode.DPadLeft]
-       81 SETTABLEKS                       R5 R4 K28 ["keyCode"]
-       83 GETIMPORT                        R5 K41 [UDim2.fromScale]
-       85 LOADK                            R6 K55 [0.4]
-       86 LOADK                            R7 K56 [0.29]
-       87 CALL                             R5 2 1
-       88 SETTABLEKS                       R5 R4 K30 ["Position"]
-       90 GETIMPORT                        R5 K41 [UDim2.fromScale]
-       92 LOADK                            R6 K44 [0.049]
-       93 LOADK                            R7 K45 [0.062]
-       94 CALL                             R5 2 1
-       95 SETTABLEKS                       R5 R4 K31 ["Size"]
-       97 SETTABLEKS                       R4 R3 K13 ["ArrowLeft"]
-       99 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
-      100 JUMPIFNOT                        R2 ; [+3]
-      101 GETIMPORT                        R5 K58 [Enum.KeyCode.ButtonRight]
-      103 JUMP                             ; [+2]
-      104 GETIMPORT                        R5 K60 [Enum.KeyCode.DPadRight]
-      106 SETTABLEKS                       R5 R4 K28 ["keyCode"]
-      108 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      110 LOADK                            R6 K61 [0.6]
-      111 LOADK                            R7 K56 [0.29]
-      112 CALL                             R5 2 1
-      113 SETTABLEKS                       R5 R4 K30 ["Position"]
-      115 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      117 LOADK                            R6 K44 [0.049]
-      118 LOADK                            R7 K45 [0.062]
-      119 CALL                             R5 2 1
-      120 SETTABLEKS                       R5 R4 K31 ["Size"]
-      122 SETTABLEKS                       R4 R3 K14 ["ArrowRight"]
-      124 DUPTABLE                         R4 K71 [{["upKeyName"], ["downKeyName"], ["leftKeyName"], ["rightKeyName"], ["type"] = "CrossLayoutMappings", ["side"] = "Left", ["Position"], ["arrowDestination"], ["arrowBendPoint"] = 0.6}]
-      125 JUMPIFNOT                        R2 ; [+2]
-      126 LOADK                            R5 K72 ["TV Up"]
-      127 JUMP                             ; [+1]
-      128 LOADK                            R5 K73 ["DPad Up"]
-      129 SETTABLEKS                       R5 R4 K62 ["upKeyName"]
-      131 JUMPIFNOT                        R2 ; [+2]
-      132 LOADK                            R5 K74 ["TV Down"]
-      133 JUMP                             ; [+1]
-      134 LOADK                            R5 K75 ["DPad Down"]
-      135 SETTABLEKS                       R5 R4 K63 ["downKeyName"]
-      137 JUMPIFNOT                        R2 ; [+2]
-      138 LOADK                            R5 K76 ["TV Left"]
-      139 JUMP                             ; [+1]
-      140 LOADK                            R5 K77 ["DPad Left"]
-      141 SETTABLEKS                       R5 R4 K64 ["leftKeyName"]
-      143 JUMPIFNOT                        R2 ; [+2]
-      144 LOADK                            R5 K78 ["TV Right"]
-      145 JUMP                             ; [+1]
-      146 LOADK                            R5 K79 ["DPad Right"]
-      147 SETTABLEKS                       R5 R4 K65 ["rightKeyName"]
-      149 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      151 LOADK                            R6 K80 [0.1]
-      152 LOADK                            R7 K81 [0.346]
-      153 CALL                             R5 2 1
-      154 SETTABLEKS                       R5 R4 K30 ["Position"]
-      156 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      158 LOADK                            R6 K55 [0.4]
-      159 LOADK                            R7 K56 [0.29]
-      160 CALL                             R5 2 1
-      161 SETTABLEKS                       R5 R4 K69 ["arrowDestination"]
-      163 SETTABLEKS                       R4 R3 K15 ["ArrowsMappings"]
-      165 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
-      166 JUMPIFNOT                        R2 ; [+3]
-      167 GETIMPORT                        R5 K82 [Enum.KeyCode.ButtonCenter]
-      169 JUMP                             ; [+2]
-      170 GETIMPORT                        R5 K84 [Enum.KeyCode.Return]
-      172 SETTABLEKS                       R5 R4 K28 ["keyCode"]
-      174 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      176 LOADK                            R6 K42 [0.5]
-      177 LOADK                            R7 K85 [0.28]
-      178 CALL                             R5 2 1
-      179 SETTABLEKS                       R5 R4 K30 ["Position"]
-      181 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      183 LOADK                            R6 K44 [0.049]
-      184 LOADK                            R7 K45 [0.062]
-      185 CALL                             R5 2 1
-      186 SETTABLEKS                       R5 R4 K31 ["Size"]
-      188 SETTABLEKS                       R4 R3 K16 ["ButtonCenter"]
-      190 DUPTABLE                         R4 K91 [{["keyName"] = "TV Center", ["type"] = "ButtonMapping", ["side"] = "Right", ["Position"], ["arrowDestination"], ["arrowBendPoint"] = 0.55}]
-      191 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      193 LOADK                            R6 K92 [0.92]
-      194 LOADK                            R7 K81 [0.346]
-      195 CALL                             R5 2 1
-      196 SETTABLEKS                       R5 R4 K30 ["Position"]
-      198 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      200 LOADK                            R6 K42 [0.5]
-      201 LOADK                            R7 K85 [0.28]
-      202 CALL                             R5 2 1
-      203 SETTABLEKS                       R5 R4 K69 ["arrowDestination"]
-      205 SETTABLEKS                       R4 R3 K17 ["ButtonCenterLabel"]
-      207 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
-      208 JUMPIFNOT                        R2 ; [+3]
-      209 GETIMPORT                        R5 K93 [Enum.KeyCode.ButtonBack]
-      211 JUMP                             ; [+2]
-      212 GETIMPORT                        R5 K95 [Enum.KeyCode.Escape]
-      214 SETTABLEKS                       R5 R4 K28 ["keyCode"]
-      216 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      218 LOADK                            R6 K96 [0.42]
-      219 LOADK                            R7 K97 [0.49]
-      220 CALL                             R5 2 1
-      221 SETTABLEKS                       R5 R4 K30 ["Position"]
-      223 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      225 LOADK                            R6 K44 [0.049]
-      226 LOADK                            R7 K45 [0.062]
-      227 CALL                             R5 2 1
-      228 SETTABLEKS                       R5 R4 K31 ["Size"]
-      230 SETTABLEKS                       R4 R3 K18 ["ButtonBack"]
-      232 DUPTABLE                         R4 K99 [{["keyName"] = "TV Back", ["type"] = "ButtonMapping", ["side"] = "Left", ["Position"], ["arrowDestination"], ["arrowBendPoint"] = 0.6}]
-      233 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      235 LOADK                            R6 K80 [0.1]
-      236 LOADK                            R7 K100 [0.595]
-      237 CALL                             R5 2 1
-      238 SETTABLEKS                       R5 R4 K30 ["Position"]
-      240 GETIMPORT                        R5 K41 [UDim2.fromScale]
-      242 LOADK                            R6 K96 [0.42]
-      243 LOADK                            R7 K97 [0.49]
-      244 CALL                             R5 2 1
-      245 SETTABLEKS                       R5 R4 K69 ["arrowDestination"]
-      247 SETTABLEKS                       R4 R3 K19 ["ButtonBackLabel"]
-      249 RETURN                           R3 1
+       36 LOADN                            R7 0
+       37 LOADK                            R8 K43 [0.18]
+       38 LOADN                            R9 0
+       39 CALL                             R5 4 1
+       40 SETTABLEKS                       R5 R4 K30 ["Position"]
+       42 GETIMPORT                        R5 K41 [UDim2.new]
+       44 LOADK                            R6 K44 [0.049]
+       45 LOADN                            R7 0
+       46 LOADK                            R8 K45 [0.062]
+       47 LOADN                            R9 0
+       48 CALL                             R5 4 1
+       49 SETTABLEKS                       R5 R4 K31 ["Size"]
+       51 SETTABLEKS                       R4 R3 K11 ["ArrowUp"]
+       53 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
+       54 JUMPIFNOT                        R2 ; [+3]
+       55 GETIMPORT                        R5 K47 [Enum.KeyCode.ButtonDown]
+       57 JUMP                             ; [+2]
+       58 GETIMPORT                        R5 K49 [Enum.KeyCode.DPadDown]
+       60 SETTABLEKS                       R5 R4 K28 ["keyCode"]
+       62 GETIMPORT                        R5 K41 [UDim2.new]
+       64 LOADK                            R6 K42 [0.5]
+       65 LOADN                            R7 0
+       66 LOADK                            R8 K50 [0.36]
+       67 LOADN                            R9 0
+       68 CALL                             R5 4 1
+       69 SETTABLEKS                       R5 R4 K30 ["Position"]
+       71 GETIMPORT                        R5 K41 [UDim2.new]
+       73 LOADK                            R6 K44 [0.049]
+       74 LOADN                            R7 0
+       75 LOADK                            R8 K45 [0.062]
+       76 LOADN                            R9 0
+       77 CALL                             R5 4 1
+       78 SETTABLEKS                       R5 R4 K31 ["Size"]
+       80 SETTABLEKS                       R4 R3 K12 ["ArrowDown"]
+       82 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
+       83 JUMPIFNOT                        R2 ; [+3]
+       84 GETIMPORT                        R5 K52 [Enum.KeyCode.ButtonLeft]
+       86 JUMP                             ; [+2]
+       87 GETIMPORT                        R5 K54 [Enum.KeyCode.DPadLeft]
+       89 SETTABLEKS                       R5 R4 K28 ["keyCode"]
+       91 GETIMPORT                        R5 K41 [UDim2.new]
+       93 LOADK                            R6 K55 [0.4]
+       94 LOADN                            R7 0
+       95 LOADK                            R8 K56 [0.29]
+       96 LOADN                            R9 0
+       97 CALL                             R5 4 1
+       98 SETTABLEKS                       R5 R4 K30 ["Position"]
+      100 GETIMPORT                        R5 K41 [UDim2.new]
+      102 LOADK                            R6 K44 [0.049]
+      103 LOADN                            R7 0
+      104 LOADK                            R8 K45 [0.062]
+      105 LOADN                            R9 0
+      106 CALL                             R5 4 1
+      107 SETTABLEKS                       R5 R4 K31 ["Size"]
+      109 SETTABLEKS                       R4 R3 K13 ["ArrowLeft"]
+      111 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
+      112 JUMPIFNOT                        R2 ; [+3]
+      113 GETIMPORT                        R5 K58 [Enum.KeyCode.ButtonRight]
+      115 JUMP                             ; [+2]
+      116 GETIMPORT                        R5 K60 [Enum.KeyCode.DPadRight]
+      118 SETTABLEKS                       R5 R4 K28 ["keyCode"]
+      120 GETIMPORT                        R5 K41 [UDim2.new]
+      122 LOADK                            R6 K61 [0.6]
+      123 LOADN                            R7 0
+      124 LOADK                            R8 K56 [0.29]
+      125 LOADN                            R9 0
+      126 CALL                             R5 4 1
+      127 SETTABLEKS                       R5 R4 K30 ["Position"]
+      129 GETIMPORT                        R5 K41 [UDim2.new]
+      131 LOADK                            R6 K44 [0.049]
+      132 LOADN                            R7 0
+      133 LOADK                            R8 K45 [0.062]
+      134 LOADN                            R9 0
+      135 CALL                             R5 4 1
+      136 SETTABLEKS                       R5 R4 K31 ["Size"]
+      138 SETTABLEKS                       R4 R3 K14 ["ArrowRight"]
+      140 DUPTABLE                         R4 K71 [{["upKeyName"], ["downKeyName"], ["leftKeyName"], ["rightKeyName"], ["type"] = "CrossLayoutMappings", ["side"] = "Left", ["Position"], ["arrowDestination"], ["arrowBendPoint"] = 0.6}]
+      141 JUMPIFNOT                        R2 ; [+2]
+      142 LOADK                            R5 K72 ["TV Up"]
+      143 JUMP                             ; [+1]
+      144 LOADK                            R5 K73 ["DPad Up"]
+      145 SETTABLEKS                       R5 R4 K62 ["upKeyName"]
+      147 JUMPIFNOT                        R2 ; [+2]
+      148 LOADK                            R5 K74 ["TV Down"]
+      149 JUMP                             ; [+1]
+      150 LOADK                            R5 K75 ["DPad Down"]
+      151 SETTABLEKS                       R5 R4 K63 ["downKeyName"]
+      153 JUMPIFNOT                        R2 ; [+2]
+      154 LOADK                            R5 K76 ["TV Left"]
+      155 JUMP                             ; [+1]
+      156 LOADK                            R5 K77 ["DPad Left"]
+      157 SETTABLEKS                       R5 R4 K64 ["leftKeyName"]
+      159 JUMPIFNOT                        R2 ; [+2]
+      160 LOADK                            R5 K78 ["TV Right"]
+      161 JUMP                             ; [+1]
+      162 LOADK                            R5 K79 ["DPad Right"]
+      163 SETTABLEKS                       R5 R4 K65 ["rightKeyName"]
+      165 GETIMPORT                        R5 K41 [UDim2.new]
+      167 LOADK                            R6 K80 [0.1]
+      168 LOADN                            R7 0
+      169 LOADK                            R8 K81 [0.346]
+      170 LOADN                            R9 0
+      171 CALL                             R5 4 1
+      172 SETTABLEKS                       R5 R4 K30 ["Position"]
+      174 GETIMPORT                        R5 K41 [UDim2.new]
+      176 LOADK                            R6 K55 [0.4]
+      177 LOADN                            R7 0
+      178 LOADK                            R8 K56 [0.29]
+      179 LOADN                            R9 0
+      180 CALL                             R5 4 1
+      181 SETTABLEKS                       R5 R4 K69 ["arrowDestination"]
+      183 SETTABLEKS                       R4 R3 K15 ["ArrowsMappings"]
+      185 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
+      186 JUMPIFNOT                        R2 ; [+3]
+      187 GETIMPORT                        R5 K82 [Enum.KeyCode.ButtonCenter]
+      189 JUMP                             ; [+2]
+      190 GETIMPORT                        R5 K84 [Enum.KeyCode.Return]
+      192 SETTABLEKS                       R5 R4 K28 ["keyCode"]
+      194 GETIMPORT                        R5 K41 [UDim2.new]
+      196 LOADK                            R6 K42 [0.5]
+      197 LOADN                            R7 0
+      198 LOADK                            R8 K85 [0.28]
+      199 LOADN                            R9 0
+      200 CALL                             R5 4 1
+      201 SETTABLEKS                       R5 R4 K30 ["Position"]
+      203 GETIMPORT                        R5 K41 [UDim2.new]
+      205 LOADK                            R6 K44 [0.049]
+      206 LOADN                            R7 0
+      207 LOADK                            R8 K45 [0.062]
+      208 LOADN                            R9 0
+      209 CALL                             R5 4 1
+      210 SETTABLEKS                       R5 R4 K31 ["Size"]
+      212 SETTABLEKS                       R4 R3 K16 ["ButtonCenter"]
+      214 DUPTABLE                         R4 K91 [{["keyName"] = "TV Center", ["type"] = "ButtonMapping", ["side"] = "Right", ["Position"], ["arrowDestination"], ["arrowBendPoint"] = 0.55}]
+      215 GETIMPORT                        R5 K41 [UDim2.new]
+      217 LOADK                            R6 K92 [0.92]
+      218 LOADN                            R7 0
+      219 LOADK                            R8 K81 [0.346]
+      220 LOADN                            R9 0
+      221 CALL                             R5 4 1
+      222 SETTABLEKS                       R5 R4 K30 ["Position"]
+      224 GETIMPORT                        R5 K41 [UDim2.new]
+      226 LOADK                            R6 K42 [0.5]
+      227 LOADN                            R7 0
+      228 LOADK                            R8 K85 [0.28]
+      229 LOADN                            R9 0
+      230 CALL                             R5 4 1
+      231 SETTABLEKS                       R5 R4 K69 ["arrowDestination"]
+      233 SETTABLEKS                       R4 R3 K17 ["ButtonCenterLabel"]
+      235 DUPTABLE                         R4 K32 [{["keyCode"], ["type"] = "Button", ["Position"], ["Size"]}]
+      236 JUMPIFNOT                        R2 ; [+3]
+      237 GETIMPORT                        R5 K93 [Enum.KeyCode.ButtonBack]
+      239 JUMP                             ; [+2]
+      240 GETIMPORT                        R5 K95 [Enum.KeyCode.Escape]
+      242 SETTABLEKS                       R5 R4 K28 ["keyCode"]
+      244 GETIMPORT                        R5 K41 [UDim2.new]
+      246 LOADK                            R6 K96 [0.42]
+      247 LOADN                            R7 0
+      248 LOADK                            R8 K97 [0.49]
+      249 LOADN                            R9 0
+      250 CALL                             R5 4 1
+      251 SETTABLEKS                       R5 R4 K30 ["Position"]
+      253 GETIMPORT                        R5 K41 [UDim2.new]
+      255 LOADK                            R6 K44 [0.049]
+      256 LOADN                            R7 0
+      257 LOADK                            R8 K45 [0.062]
+      258 LOADN                            R9 0
+      259 CALL                             R5 4 1
+      260 SETTABLEKS                       R5 R4 K31 ["Size"]
+      262 SETTABLEKS                       R4 R3 K18 ["ButtonBack"]
+      264 DUPTABLE                         R4 K99 [{["keyName"] = "TV Back", ["type"] = "ButtonMapping", ["side"] = "Left", ["Position"], ["arrowDestination"], ["arrowBendPoint"] = 0.6}]
+      265 GETIMPORT                        R5 K41 [UDim2.new]
+      267 LOADK                            R6 K80 [0.1]
+      268 LOADN                            R7 0
+      269 LOADK                            R8 K100 [0.595]
+      270 LOADN                            R9 0
+      271 CALL                             R5 4 1
+      272 SETTABLEKS                       R5 R4 K30 ["Position"]
+      274 GETIMPORT                        R5 K41 [UDim2.new]
+      276 LOADK                            R6 K96 [0.42]
+      277 LOADN                            R7 0
+      278 LOADK                            R8 K97 [0.49]
+      279 LOADN                            R9 0
+      280 CALL                             R5 4 1
+      281 SETTABLEKS                       R5 R4 K69 ["arrowDestination"]
+      283 SETTABLEKS                       R4 R3 K19 ["ButtonBackLabel"]
+      285 RETURN                           R3 1

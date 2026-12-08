@@ -152,139 +152,149 @@ PROTO_6:
        69 LOADN                            R17 314
        70 CALL                             R13 4 1
        71 SETTABLEKS                       R13 R12 K25 ["Position"]
-       73 GETIMPORT                        R13 K32 [UDim2.fromOffset]
-       75 LOADN                            R14 400
-       76 LOADN                            R15 6
-       77 CALL                             R13 2 1
-       78 SETTABLEKS                       R13 R12 K26 ["Size"]
-       80 DUPTABLE                         R13 K38 [{"Title", "Message", "Bar", "ProgressPercentText", "TimeWarning"}]
-       81 JUMPIFNOT                        R5 ; [+28]
-       82 GETUPVAL                         R14 0
-       83 GETTABLEKS                       R14 R14 K21 ["createElement"]
-       85 GETUPVAL                         R15 1
-       86 GETTABLEKS                       R15 R15 K39 ["Text"]
-       88 DUPTABLE                         R16 K41 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-body-large text-align-x-center text-align-y-center content-default"}]
-       89 GETIMPORT                        R17 K32 [UDim2.fromOffset]
-       91 LOADN                            R18 0
-       92 ADD                              R20 R7 R8
-       93 MINUS                            R19 R20
-       94 CALL                             R17 2 1
-       95 SETTABLEKS                       R17 R16 K25 ["Position"]
-       97 GETIMPORT                        R17 K30 [UDim2.new]
-       99 LOADN                            R18 1
-      100 LOADN                            R19 0
-      101 LOADN                            R20 0
-      102 MOVE                             R21 R7
-      103 CALL                             R17 4 1
-      104 SETTABLEKS                       R17 R16 K26 ["Size"]
-      106 SETTABLEKS                       R5 R16 K39 ["Text"]
-      108 CALL                             R14 2 1
-      109 JUMP                             ; [+1]
-      110 LOADNIL                          R14
-      111 SETTABLEKS                       R14 R13 K33 ["Title"]
-      113 JUMPIFNOT                        R6 ; [+27]
-      114 GETUPVAL                         R14 0
-      115 GETTABLEKS                       R14 R14 K21 ["createElement"]
-      117 GETUPVAL                         R15 1
-      118 GETTABLEKS                       R15 R15 K39 ["Text"]
-      120 DUPTABLE                         R16 K41 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-body-large text-align-x-center text-align-y-center content-default"}]
-      121 GETIMPORT                        R17 K32 [UDim2.fromOffset]
-      123 LOADN                            R18 0
-      124 LOADN                            R19 -32
-      125 CALL                             R17 2 1
-      126 SETTABLEKS                       R17 R16 K25 ["Position"]
-      128 GETIMPORT                        R17 K30 [UDim2.new]
-      130 LOADN                            R18 1
-      131 LOADN                            R19 0
-      132 LOADN                            R20 0
-      133 LOADN                            R21 30
-      134 CALL                             R17 4 1
-      135 SETTABLEKS                       R17 R16 K26 ["Size"]
-      137 SETTABLEKS                       R6 R16 K39 ["Text"]
-      139 CALL                             R14 2 1
-      140 JUMP                             ; [+1]
-      141 LOADNIL                          R14
-      142 SETTABLEKS                       R14 R13 K34 ["Message"]
-      144 GETUPVAL                         R14 0
-      145 GETTABLEKS                       R14 R14 K21 ["createElement"]
-      147 GETUPVAL                         R15 1
-      148 GETTABLEKS                       R15 R15 K42 ["Progress"]
-      150 DUPTABLE                         R16 K46 [{"shape", "value", "width"}]
-      151 GETUPVAL                         R17 2
-      152 GETTABLEKS                       R17 R17 K47 ["ProgressShape"]
-      154 GETTABLEKS                       R17 R17 K35 ["Bar"]
-      156 SETTABLEKS                       R17 R16 K43 ["shape"]
-      158 MULK                             R17 R4 K13 [100]
-      159 SETTABLEKS                       R17 R16 K44 ["value"]
-      161 GETIMPORT                        R17 K49 [UDim.new]
-      163 LOADN                            R18 1
-      164 LOADN                            R19 0
-      165 CALL                             R17 2 1
-      166 SETTABLEKS                       R17 R16 K45 ["width"]
-      168 CALL                             R14 2 1
-      169 SETTABLEKS                       R14 R13 K35 ["Bar"]
-      171 JUMPIF                           R3 ; [+40]
-      172 GETUPVAL                         R14 0
-      173 GETTABLEKS                       R14 R14 K21 ["createElement"]
-      175 GETUPVAL                         R15 1
-      176 GETTABLEKS                       R15 R15 K39 ["Text"]
-      178 DUPTABLE                         R16 K51 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-caption-medium text-align-x-left text-align-y-center content-muted"}]
-      179 GETIMPORT                        R17 K32 [UDim2.fromOffset]
-      181 LOADN                            R18 0
-      182 LOADN                            R19 15
-      183 CALL                             R17 2 1
-      184 SETTABLEKS                       R17 R16 K25 ["Position"]
-      186 GETIMPORT                        R17 K30 [UDim2.new]
-      188 LOADN                            R18 1
-      189 LOADN                            R19 0
-      190 LOADN                            R20 0
-      191 LOADN                            R21 10
-      192 CALL                             R17 4 1
-      193 SETTABLEKS                       R17 R16 K26 ["Size"]
-      195 LOADK                            R19 K52 ["AssetConfig"]
-      196 LOADK                            R20 K53 ["ProgressBarProgressText"]
-      197 DUPTABLE                         R21 K55 [{"percent"}]
-      198 MULK                             R23 R4 K13 [100]
-      199 FASTCALL1                        MATH_FLOOR R23 ; [+2]
-      200 GETIMPORT                        R22 K15 [math.floor]
-      202 CALL                             R22 1 1
-      203 SETTABLEKS                       R22 R21 K54 ["percent"]
-      205 NAMECALL                         R17 R9 K56 ["getText"]
-      207 CALL                             R17 4 1
-      208 SETTABLEKS                       R17 R16 K39 ["Text"]
-      210 CALL                             R14 2 1
-      211 JUMP                             ; [+1]
-      212 LOADNIL                          R14
-      213 SETTABLEKS                       R14 R13 K36 ["ProgressPercentText"]
-      215 JUMPIF                           R3 ; [+32]
-      216 GETUPVAL                         R14 0
-      217 GETTABLEKS                       R14 R14 K21 ["createElement"]
-      219 GETUPVAL                         R15 1
-      220 GETTABLEKS                       R15 R15 K39 ["Text"]
-      222 DUPTABLE                         R16 K58 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-caption-medium text-align-x-right text-align-y-center content-inverse-muted"}]
-      223 GETIMPORT                        R17 K32 [UDim2.fromOffset]
-      225 LOADN                            R18 0
-      226 LOADN                            R19 15
-      227 CALL                             R17 2 1
-      228 SETTABLEKS                       R17 R16 K25 ["Position"]
-      230 GETIMPORT                        R17 K30 [UDim2.new]
-      232 LOADN                            R18 1
-      233 LOADN                            R19 0
-      234 LOADN                            R20 0
-      235 LOADN                            R21 10
-      236 CALL                             R17 4 1
-      237 SETTABLEKS                       R17 R16 K26 ["Size"]
-      239 LOADK                            R19 K52 ["AssetConfig"]
-      240 LOADK                            R20 K59 ["ProgressUploadWaitTimeWarning"]
-      241 NAMECALL                         R17 R9 K56 ["getText"]
-      243 CALL                             R17 3 1
-      244 SETTABLEKS                       R17 R16 K39 ["Text"]
-      246 CALL                             R14 2 1
-      247 JUMP                             ; [+1]
-      248 LOADNIL                          R14
-      249 SETTABLEKS                       R14 R13 K37 ["TimeWarning"]
-      251 CALL                             R10 3 -1
-      252 RETURN                           R10 -1
+       73 GETIMPORT                        R13 K30 [UDim2.new]
+       75 LOADN                            R14 0
+       76 LOADN                            R15 400
+       77 LOADN                            R16 0
+       78 LOADN                            R17 6
+       79 CALL                             R13 4 1
+       80 SETTABLEKS                       R13 R12 K26 ["Size"]
+       82 DUPTABLE                         R13 K36 [{"Title", "Message", "Bar", "ProgressPercentText", "TimeWarning"}]
+       83 JUMPIFNOT                        R5 ; [+30]
+       84 GETUPVAL                         R14 0
+       85 GETTABLEKS                       R14 R14 K21 ["createElement"]
+       87 GETUPVAL                         R15 1
+       88 GETTABLEKS                       R15 R15 K37 ["Text"]
+       90 DUPTABLE                         R16 K39 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-body-large text-align-x-center text-align-y-center content-default"}]
+       91 GETIMPORT                        R17 K30 [UDim2.new]
+       93 LOADN                            R18 0
+       94 LOADN                            R19 0
+       95 LOADN                            R20 0
+       96 ADD                              R22 R7 R8
+       97 MINUS                            R21 R22
+       98 CALL                             R17 4 1
+       99 SETTABLEKS                       R17 R16 K25 ["Position"]
+      101 GETIMPORT                        R17 K30 [UDim2.new]
+      103 LOADN                            R18 1
+      104 LOADN                            R19 0
+      105 LOADN                            R20 0
+      106 MOVE                             R21 R7
+      107 CALL                             R17 4 1
+      108 SETTABLEKS                       R17 R16 K26 ["Size"]
+      110 SETTABLEKS                       R5 R16 K37 ["Text"]
+      112 CALL                             R14 2 1
+      113 JUMP                             ; [+1]
+      114 LOADNIL                          R14
+      115 SETTABLEKS                       R14 R13 K31 ["Title"]
+      117 JUMPIFNOT                        R6 ; [+29]
+      118 GETUPVAL                         R14 0
+      119 GETTABLEKS                       R14 R14 K21 ["createElement"]
+      121 GETUPVAL                         R15 1
+      122 GETTABLEKS                       R15 R15 K37 ["Text"]
+      124 DUPTABLE                         R16 K39 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-body-large text-align-x-center text-align-y-center content-default"}]
+      125 GETIMPORT                        R17 K30 [UDim2.new]
+      127 LOADN                            R18 0
+      128 LOADN                            R19 0
+      129 LOADN                            R20 0
+      130 LOADN                            R21 -32
+      131 CALL                             R17 4 1
+      132 SETTABLEKS                       R17 R16 K25 ["Position"]
+      134 GETIMPORT                        R17 K30 [UDim2.new]
+      136 LOADN                            R18 1
+      137 LOADN                            R19 0
+      138 LOADN                            R20 0
+      139 LOADN                            R21 30
+      140 CALL                             R17 4 1
+      141 SETTABLEKS                       R17 R16 K26 ["Size"]
+      143 SETTABLEKS                       R6 R16 K37 ["Text"]
+      145 CALL                             R14 2 1
+      146 JUMP                             ; [+1]
+      147 LOADNIL                          R14
+      148 SETTABLEKS                       R14 R13 K32 ["Message"]
+      150 GETUPVAL                         R14 0
+      151 GETTABLEKS                       R14 R14 K21 ["createElement"]
+      153 GETUPVAL                         R15 1
+      154 GETTABLEKS                       R15 R15 K40 ["Progress"]
+      156 DUPTABLE                         R16 K44 [{"shape", "value", "width"}]
+      157 GETUPVAL                         R17 2
+      158 GETTABLEKS                       R17 R17 K45 ["ProgressShape"]
+      160 GETTABLEKS                       R17 R17 K33 ["Bar"]
+      162 SETTABLEKS                       R17 R16 K41 ["shape"]
+      164 MULK                             R17 R4 K13 [100]
+      165 SETTABLEKS                       R17 R16 K42 ["value"]
+      167 GETIMPORT                        R17 K47 [UDim.new]
+      169 LOADN                            R18 1
+      170 LOADN                            R19 0
+      171 CALL                             R17 2 1
+      172 SETTABLEKS                       R17 R16 K43 ["width"]
+      174 CALL                             R14 2 1
+      175 SETTABLEKS                       R14 R13 K33 ["Bar"]
+      177 JUMPIF                           R3 ; [+42]
+      178 GETUPVAL                         R14 0
+      179 GETTABLEKS                       R14 R14 K21 ["createElement"]
+      181 GETUPVAL                         R15 1
+      182 GETTABLEKS                       R15 R15 K37 ["Text"]
+      184 DUPTABLE                         R16 K49 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-caption-medium text-align-x-left text-align-y-center content-muted"}]
+      185 GETIMPORT                        R17 K30 [UDim2.new]
+      187 LOADN                            R18 0
+      188 LOADN                            R19 0
+      189 LOADN                            R20 0
+      190 LOADN                            R21 15
+      191 CALL                             R17 4 1
+      192 SETTABLEKS                       R17 R16 K25 ["Position"]
+      194 GETIMPORT                        R17 K30 [UDim2.new]
+      196 LOADN                            R18 1
+      197 LOADN                            R19 0
+      198 LOADN                            R20 0
+      199 LOADN                            R21 10
+      200 CALL                             R17 4 1
+      201 SETTABLEKS                       R17 R16 K26 ["Size"]
+      203 LOADK                            R19 K50 ["AssetConfig"]
+      204 LOADK                            R20 K51 ["ProgressBarProgressText"]
+      205 DUPTABLE                         R21 K53 [{"percent"}]
+      206 MULK                             R23 R4 K13 [100]
+      207 FASTCALL1                        MATH_FLOOR R23 ; [+2]
+      208 GETIMPORT                        R22 K15 [math.floor]
+      210 CALL                             R22 1 1
+      211 SETTABLEKS                       R22 R21 K52 ["percent"]
+      213 NAMECALL                         R17 R9 K54 ["getText"]
+      215 CALL                             R17 4 1
+      216 SETTABLEKS                       R17 R16 K37 ["Text"]
+      218 CALL                             R14 2 1
+      219 JUMP                             ; [+1]
+      220 LOADNIL                          R14
+      221 SETTABLEKS                       R14 R13 K34 ["ProgressPercentText"]
+      223 JUMPIF                           R3 ; [+34]
+      224 GETUPVAL                         R14 0
+      225 GETTABLEKS                       R14 R14 K21 ["createElement"]
+      227 GETUPVAL                         R15 1
+      228 GETTABLEKS                       R15 R15 K37 ["Text"]
+      230 DUPTABLE                         R16 K56 [{["Position"], ["Size"], ["Text"], ["tag"] = "text-caption-medium text-align-x-right text-align-y-center content-inverse-muted"}]
+      231 GETIMPORT                        R17 K30 [UDim2.new]
+      233 LOADN                            R18 0
+      234 LOADN                            R19 0
+      235 LOADN                            R20 0
+      236 LOADN                            R21 15
+      237 CALL                             R17 4 1
+      238 SETTABLEKS                       R17 R16 K25 ["Position"]
+      240 GETIMPORT                        R17 K30 [UDim2.new]
+      242 LOADN                            R18 1
+      243 LOADN                            R19 0
+      244 LOADN                            R20 0
+      245 LOADN                            R21 10
+      246 CALL                             R17 4 1
+      247 SETTABLEKS                       R17 R16 K26 ["Size"]
+      249 LOADK                            R19 K50 ["AssetConfig"]
+      250 LOADK                            R20 K57 ["ProgressUploadWaitTimeWarning"]
+      251 NAMECALL                         R17 R9 K54 ["getText"]
+      253 CALL                             R17 3 1
+      254 SETTABLEKS                       R17 R16 K37 ["Text"]
+      256 CALL                             R14 2 1
+      257 JUMP                             ; [+1]
+      258 LOADNIL                          R14
+      259 SETTABLEKS                       R14 R13 K35 ["TimeWarning"]
+      261 CALL                             R10 3 -1
+      262 RETURN                           R10 -1
 
 PROTO_7:
         0 MOVE                             R1 R0

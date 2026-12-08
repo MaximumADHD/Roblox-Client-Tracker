@@ -177,23 +177,25 @@ PROTO_3:
        26 NEWTABLE                         R11 8 0
        28 SETTABLEKS                       R4 R11 K3 ["Position"]
        30 SETTABLEKS                       R3 R11 K2 ["Size"]
-       32 GETIMPORT                        R12 K12 [UDim2.fromOffset]
+       32 GETIMPORT                        R12 K12 [UDim2.new]
        34 LOADN                            R13 0
-       35 LOADN                            R14 40
-       36 CALL                             R12 2 1
-       37 SETTABLEKS                       R12 R11 K13 ["CanvasSize"]
-       39 LOADN                            R12 1
-       40 SETTABLEKS                       R12 R11 K14 ["ZIndex"]
-       42 GETUPVAL                         R12 0
-       43 GETTABLEKS                       R12 R12 K15 ["Ref"]
-       45 GETTABLEKS                       R13 R0 K16 ["scrollingFrameRef"]
-       47 SETTABLE                         R13 R11 R12
-       48 GETTABLEKS                       R12 R0 K17 ["onScroll"]
-       50 SETTABLEKS                       R12 R11 K17 ["onScroll"]
-       52 SETTABLEKS                       R6 R11 K5 ["LayoutOrder"]
-       54 MOVE                             R12 R8
-       55 CALL                             R9 3 -1
-       56 RETURN                           R9 -1
+       35 LOADN                            R14 0
+       36 LOADN                            R15 0
+       37 LOADN                            R16 40
+       38 CALL                             R12 4 1
+       39 SETTABLEKS                       R12 R11 K13 ["CanvasSize"]
+       41 LOADN                            R12 1
+       42 SETTABLEKS                       R12 R11 K14 ["ZIndex"]
+       44 GETUPVAL                         R12 0
+       45 GETTABLEKS                       R12 R12 K15 ["Ref"]
+       47 GETTABLEKS                       R13 R0 K16 ["scrollingFrameRef"]
+       49 SETTABLE                         R13 R11 R12
+       50 GETTABLEKS                       R12 R0 K17 ["onScroll"]
+       52 SETTABLEKS                       R12 R11 K17 ["onScroll"]
+       54 SETTABLEKS                       R6 R11 K5 ["LayoutOrder"]
+       56 MOVE                             R12 R8
+       57 CALL                             R9 3 -1
+       58 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0

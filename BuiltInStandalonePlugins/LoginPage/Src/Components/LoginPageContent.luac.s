@@ -698,7 +698,7 @@ PROTO_22:
       184 CALL                             R28 2 1
       185 SETTABLEKS                       R28 R27 K24 ["Position"]
       187 DUPTABLE                         R28 K39 [{"ContentArea", "LoadingPanel"}]
-      188 JUMPIFNOT                        R20 ; [+89]
+      188 JUMPIFNOT                        R20 ; [+93]
       189 GETUPVAL                         R29 1
       190 GETTABLEKS                       R29 R29 K21 ["createElement"]
       192 GETUPVAL                         R30 7
@@ -723,194 +723,204 @@ PROTO_22:
       216 GETUPVAL                         R38 8
       217 DUPTABLE                         R39 K54 [{["isNarrow"] = True, ["onMinHeightChanged"], ["Size"], ["LoginPluginBridge"]}]
       218 SETTABLEKS                       R15 R39 K53 ["onMinHeightChanged"]
-      220 GETIMPORT                        R40 K36 [UDim2.fromScale]
+      220 GETIMPORT                        R40 K34 [UDim2.new]
       222 LOADN                            R41 1
-      223 LOADN                            R42 1
-      224 CALL                             R40 2 1
-      225 SETTABLEKS                       R40 R39 K22 ["Size"]
-      227 GETTABLEKS                       R40 R0 K2 ["LoginPluginBridge"]
-      229 SETTABLEKS                       R40 R39 K2 ["LoginPluginBridge"]
-      231 CALL                             R37 2 1
-      232 SETTABLEKS                       R37 R36 K49 ["Panel"]
-      234 CALL                             R33 3 1
-      235 SETTABLEKS                       R33 R32 K43 ["TopPanelWrapper"]
-      237 GETUPVAL                         R33 1
-      238 GETTABLEKS                       R33 R33 K21 ["createElement"]
-      240 GETUPVAL                         R34 7
-      241 DUPTABLE                         R35 K56 [{["Size"], ["LayoutOrder"] = 2}]
-      242 GETIMPORT                        R36 K34 [UDim2.new]
-      244 LOADN                            R37 1
-      245 LOADN                            R38 0
-      246 LOADN                            R39 0
-      247 MOVE                             R40 R16
-      248 CALL                             R36 4 1
-      249 SETTABLEKS                       R36 R35 K22 ["Size"]
-      251 DUPTABLE                         R36 K50 [{"Panel"}]
-      252 GETUPVAL                         R37 1
-      253 GETTABLEKS                       R37 R37 K21 ["createElement"]
-      255 GETUPVAL                         R38 9
-      256 DUPTABLE                         R39 K59 [{["code"], ["resolvedQrImage"], ["isNarrow"] = True, ["onMinHeightChanged"], ["Size"]}]
-      257 SETTABLEKS                       R23 R39 K57 ["code"]
-      259 SETTABLEKS                       R18 R39 K58 ["resolvedQrImage"]
-      261 SETTABLEKS                       R17 R39 K53 ["onMinHeightChanged"]
-      263 GETIMPORT                        R40 K36 [UDim2.fromScale]
-      265 LOADN                            R41 1
-      266 LOADN                            R42 1
-      267 CALL                             R40 2 1
-      268 SETTABLEKS                       R40 R39 K22 ["Size"]
-      270 CALL                             R37 2 1
-      271 SETTABLEKS                       R37 R36 K49 ["Panel"]
-      273 CALL                             R33 3 1
-      274 SETTABLEKS                       R33 R32 K44 ["BottomPanelWrapper"]
-      276 CALL                             R29 3 1
-      277 JUMP                             ; [+80]
-      278 GETUPVAL                         R29 1
-      279 GETTABLEKS                       R29 R29 K21 ["createElement"]
-      281 GETUPVAL                         R30 7
-      282 DUPTABLE                         R31 K60 [{"Position", "Size", "Visible"}]
-      283 GETIMPORT                        R32 K30 [UDim2.fromOffset]
-      285 LOADN                            R33 0
-      286 LOADN                            R34 0
-      287 CALL                             R32 2 1
-      288 SETTABLEKS                       R32 R31 K24 ["Position"]
-      290 GETIMPORT                        R32 K34 [UDim2.new]
-      292 LOADN                            R33 1
-      293 LOADN                            R34 -48
-      294 LOADN                            R35 1
-      295 LOADN                            R36 0
-      296 CALL                             R32 4 1
-      297 SETTABLEKS                       R32 R31 K22 ["Size"]
-      299 NOT                              R32 R4
-      300 SETTABLEKS                       R32 R31 K41 ["Visible"]
-      302 DUPTABLE                         R32 K63 [{"LeftPanel", "RightPanel"}]
-      303 GETUPVAL                         R33 1
-      304 GETTABLEKS                       R33 R33 K21 ["createElement"]
-      306 GETUPVAL                         R34 8
-      307 DUPTABLE                         R35 K64 [{"Position", "Size", "LoginPluginBridge"}]
-      308 GETIMPORT                        R36 K36 [UDim2.fromScale]
-      310 LOADN                            R37 0
-      311 LOADN                            R38 0
-      312 CALL                             R36 2 1
-      313 SETTABLEKS                       R36 R35 K24 ["Position"]
-      315 GETIMPORT                        R36 K36 [UDim2.fromScale]
-      317 LOADK                            R37 K33 [0.5]
-      318 LOADN                            R38 1
-      319 CALL                             R36 2 1
-      320 SETTABLEKS                       R36 R35 K22 ["Size"]
-      322 GETTABLEKS                       R36 R0 K2 ["LoginPluginBridge"]
-      324 SETTABLEKS                       R36 R35 K2 ["LoginPluginBridge"]
-      326 CALL                             R33 2 1
-      327 SETTABLEKS                       R33 R32 K61 ["LeftPanel"]
-      329 GETUPVAL                         R33 1
-      330 GETTABLEKS                       R33 R33 K21 ["createElement"]
-      332 GETUPVAL                         R34 9
-      333 DUPTABLE                         R35 K65 [{"code", "resolvedQrImage", "Position", "Size", "onMinHeightChanged"}]
-      334 SETTABLEKS                       R23 R35 K57 ["code"]
-      336 SETTABLEKS                       R18 R35 K58 ["resolvedQrImage"]
-      338 GETIMPORT                        R36 K36 [UDim2.fromScale]
-      340 LOADK                            R37 K33 [0.5]
-      341 LOADN                            R38 0
-      342 CALL                             R36 2 1
-      343 SETTABLEKS                       R36 R35 K24 ["Position"]
-      345 GETIMPORT                        R36 K36 [UDim2.fromScale]
-      347 LOADK                            R37 K33 [0.5]
-      348 LOADN                            R38 1
-      349 CALL                             R36 2 1
-      350 SETTABLEKS                       R36 R35 K22 ["Size"]
-      352 SETTABLEKS                       R17 R35 K53 ["onMinHeightChanged"]
-      354 CALL                             R33 2 1
-      355 SETTABLEKS                       R33 R32 K62 ["RightPanel"]
-      357 CALL                             R29 3 1
-      358 SETTABLEKS                       R29 R28 K37 ["ContentArea"]
-      360 JUMPIFNOT                        R4 ; [+6]
-      361 GETUPVAL                         R29 1
-      362 GETTABLEKS                       R29 R29 K21 ["createElement"]
-      364 GETUPVAL                         R30 10
-      365 CALL                             R29 1 1
-      366 JUMP                             ; [+1]
-      367 LOADNIL                          R29
-      368 SETTABLEKS                       R29 R28 K38 ["LoadingPanel"]
-      370 CALL                             R25 3 1
-      371 GETUPVAL                         R26 1
-      372 GETTABLEKS                       R26 R26 K21 ["createElement"]
-      374 GETUPVAL                         R27 7
-      375 DUPTABLE                         R28 K67 [{"Size", "onAbsoluteSizeChanged"}]
-      376 GETIMPORT                        R29 K36 [UDim2.fromScale]
-      378 LOADN                            R30 1
-      379 LOADN                            R31 1
-      380 CALL                             R29 2 1
-      381 SETTABLEKS                       R29 R28 K22 ["Size"]
-      383 NEWCLOSURE                       R29 P3
-      384 CAPTURE                          VAL R11
-      385 CAPTURE                          VAL R13
-      386 SETTABLEKS                       R29 R28 K66 ["onAbsoluteSizeChanged"]
-      388 DUPTABLE                         R29 K71 [{"Background", "ScrollContainer", "Card"}]
-      389 GETUPVAL                         R31 2
-      390 GETTABLEKS                       R31 R31 K72 ["getFFlagLoginPageEnableBlankImageFallback"]
-      392 CALL                             R31 0 1
-      393 JUMPIFNOT                        R31 ; [+19]
-      394 GETUPVAL                         R30 1
-      395 GETTABLEKS                       R30 R30 K21 ["createElement"]
-      397 GETUPVAL                         R31 11
-      398 DUPTABLE                         R32 K78 [{["tag"] = "size-full-full", ["Image"], ["ImageContent"], ["ScaleType"], ["ZIndex"] = 0}]
-      399 GETTABLEKS                       R33 R5 K74 ["Image"]
-      401 SETTABLEKS                       R33 R32 K74 ["Image"]
-      403 GETTABLEKS                       R33 R5 K75 ["ImageContent"]
-      405 SETTABLEKS                       R33 R32 K75 ["ImageContent"]
-      407 GETTABLEKS                       R33 R5 K6 ["ScaleType"]
-      409 SETTABLEKS                       R33 R32 K6 ["ScaleType"]
-      411 CALL                             R30 2 1
-      412 JUMP                             ; [+15]
-      413 GETUPVAL                         R30 1
-      414 GETTABLEKS                       R30 R30 K21 ["createElement"]
-      416 GETUPVAL                         R31 11
-      417 DUPTABLE                         R32 K79 [{["tag"] = "size-full-full", ["Image"], ["ScaleType"], ["ZIndex"] = 0}]
-      418 GETUPVAL                         R33 4
-      419 GETTABLEKS                       R33 R33 K4 ["BACKGROUND_IMAGE"]
-      421 SETTABLEKS                       R33 R32 K74 ["Image"]
-      423 GETIMPORT                        R33 K8 [Enum.ScaleType.Crop]
-      425 SETTABLEKS                       R33 R32 K6 ["ScaleType"]
-      427 CALL                             R30 2 1
-      428 SETTABLEKS                       R30 R29 K68 ["Background"]
-      430 JUMPIFNOT                        R20 ; [+41]
-      431 GETUPVAL                         R30 1
-      432 GETTABLEKS                       R30 R30 K21 ["createElement"]
-      434 GETUPVAL                         R31 12
-      435 DUPTABLE                         R32 K81 [{"Size", "scroll"}]
-      436 GETIMPORT                        R33 K36 [UDim2.fromScale]
-      438 LOADN                            R34 1
-      439 LOADN                            R35 1
-      440 CALL                             R33 2 1
-      441 SETTABLEKS                       R33 R32 K22 ["Size"]
-      443 DUPTABLE                         R33 K85 [{"CanvasSize", "ScrollingDirection", "scrollBarVisibility"}]
-      444 GETIMPORT                        R34 K30 [UDim2.fromOffset]
-      446 LOADN                            R35 0
-      447 ADDK                             R37 R22 K86 [60]
-      448 ADDK                             R36 R37 K86 [60]
-      449 CALL                             R34 2 1
-      450 SETTABLEKS                       R34 R33 K82 ["CanvasSize"]
-      452 GETIMPORT                        R34 K88 [Enum.ScrollingDirection.Y]
-      454 SETTABLEKS                       R34 R33 K83 ["ScrollingDirection"]
-      456 GETUPVAL                         R34 13
-      457 GETTABLEKS                       R34 R34 K89 ["Enums"]
-      459 GETTABLEKS                       R34 R34 K90 ["Visibility"]
-      461 GETTABLEKS                       R34 R34 K91 ["None"]
-      463 SETTABLEKS                       R34 R33 K84 ["scrollBarVisibility"]
-      465 SETTABLEKS                       R33 R32 K80 ["scroll"]
-      467 DUPTABLE                         R33 K92 [{"Card"}]
-      468 SETTABLEKS                       R25 R33 K70 ["Card"]
-      470 CALL                             R30 3 1
-      471 JUMP                             ; [+1]
-      472 LOADNIL                          R30
-      473 SETTABLEKS                       R30 R29 K69 ["ScrollContainer"]
-      475 JUMPIFNOT                        R20 ; [+2]
-      476 LOADNIL                          R30
-      477 JUMP                             ; [+1]
-      478 MOVE                             R30 R25
-      479 SETTABLEKS                       R30 R29 K70 ["Card"]
-      481 CALL                             R26 3 -1
-      482 CLOSEUPVALS                      R24
-      483 RETURN                           R26 -1
+      223 LOADN                            R42 0
+      224 LOADN                            R43 1
+      225 LOADN                            R44 0
+      226 CALL                             R40 4 1
+      227 SETTABLEKS                       R40 R39 K22 ["Size"]
+      229 GETTABLEKS                       R40 R0 K2 ["LoginPluginBridge"]
+      231 SETTABLEKS                       R40 R39 K2 ["LoginPluginBridge"]
+      233 CALL                             R37 2 1
+      234 SETTABLEKS                       R37 R36 K49 ["Panel"]
+      236 CALL                             R33 3 1
+      237 SETTABLEKS                       R33 R32 K43 ["TopPanelWrapper"]
+      239 GETUPVAL                         R33 1
+      240 GETTABLEKS                       R33 R33 K21 ["createElement"]
+      242 GETUPVAL                         R34 7
+      243 DUPTABLE                         R35 K56 [{["Size"], ["LayoutOrder"] = 2}]
+      244 GETIMPORT                        R36 K34 [UDim2.new]
+      246 LOADN                            R37 1
+      247 LOADN                            R38 0
+      248 LOADN                            R39 0
+      249 MOVE                             R40 R16
+      250 CALL                             R36 4 1
+      251 SETTABLEKS                       R36 R35 K22 ["Size"]
+      253 DUPTABLE                         R36 K50 [{"Panel"}]
+      254 GETUPVAL                         R37 1
+      255 GETTABLEKS                       R37 R37 K21 ["createElement"]
+      257 GETUPVAL                         R38 9
+      258 DUPTABLE                         R39 K59 [{["code"], ["resolvedQrImage"], ["isNarrow"] = True, ["onMinHeightChanged"], ["Size"]}]
+      259 SETTABLEKS                       R23 R39 K57 ["code"]
+      261 SETTABLEKS                       R18 R39 K58 ["resolvedQrImage"]
+      263 SETTABLEKS                       R17 R39 K53 ["onMinHeightChanged"]
+      265 GETIMPORT                        R40 K34 [UDim2.new]
+      267 LOADN                            R41 1
+      268 LOADN                            R42 0
+      269 LOADN                            R43 1
+      270 LOADN                            R44 0
+      271 CALL                             R40 4 1
+      272 SETTABLEKS                       R40 R39 K22 ["Size"]
+      274 CALL                             R37 2 1
+      275 SETTABLEKS                       R37 R36 K49 ["Panel"]
+      277 CALL                             R33 3 1
+      278 SETTABLEKS                       R33 R32 K44 ["BottomPanelWrapper"]
+      280 CALL                             R29 3 1
+      281 JUMP                             ; [+86]
+      282 GETUPVAL                         R29 1
+      283 GETTABLEKS                       R29 R29 K21 ["createElement"]
+      285 GETUPVAL                         R30 7
+      286 DUPTABLE                         R31 K60 [{"Position", "Size", "Visible"}]
+      287 GETIMPORT                        R32 K30 [UDim2.fromOffset]
+      289 LOADN                            R33 0
+      290 LOADN                            R34 0
+      291 CALL                             R32 2 1
+      292 SETTABLEKS                       R32 R31 K24 ["Position"]
+      294 GETIMPORT                        R32 K34 [UDim2.new]
+      296 LOADN                            R33 1
+      297 LOADN                            R34 -48
+      298 LOADN                            R35 1
+      299 LOADN                            R36 0
+      300 CALL                             R32 4 1
+      301 SETTABLEKS                       R32 R31 K22 ["Size"]
+      303 NOT                              R32 R4
+      304 SETTABLEKS                       R32 R31 K41 ["Visible"]
+      306 DUPTABLE                         R32 K63 [{"LeftPanel", "RightPanel"}]
+      307 GETUPVAL                         R33 1
+      308 GETTABLEKS                       R33 R33 K21 ["createElement"]
+      310 GETUPVAL                         R34 8
+      311 DUPTABLE                         R35 K64 [{"Position", "Size", "LoginPluginBridge"}]
+      312 GETIMPORT                        R36 K36 [UDim2.fromScale]
+      314 LOADN                            R37 0
+      315 LOADN                            R38 0
+      316 CALL                             R36 2 1
+      317 SETTABLEKS                       R36 R35 K24 ["Position"]
+      319 GETIMPORT                        R36 K34 [UDim2.new]
+      321 LOADK                            R37 K33 [0.5]
+      322 LOADN                            R38 0
+      323 LOADN                            R39 1
+      324 LOADN                            R40 0
+      325 CALL                             R36 4 1
+      326 SETTABLEKS                       R36 R35 K22 ["Size"]
+      328 GETTABLEKS                       R36 R0 K2 ["LoginPluginBridge"]
+      330 SETTABLEKS                       R36 R35 K2 ["LoginPluginBridge"]
+      332 CALL                             R33 2 1
+      333 SETTABLEKS                       R33 R32 K61 ["LeftPanel"]
+      335 GETUPVAL                         R33 1
+      336 GETTABLEKS                       R33 R33 K21 ["createElement"]
+      338 GETUPVAL                         R34 9
+      339 DUPTABLE                         R35 K65 [{"code", "resolvedQrImage", "Position", "Size", "onMinHeightChanged"}]
+      340 SETTABLEKS                       R23 R35 K57 ["code"]
+      342 SETTABLEKS                       R18 R35 K58 ["resolvedQrImage"]
+      344 GETIMPORT                        R36 K34 [UDim2.new]
+      346 LOADK                            R37 K33 [0.5]
+      347 LOADN                            R38 0
+      348 LOADN                            R39 0
+      349 LOADN                            R40 0
+      350 CALL                             R36 4 1
+      351 SETTABLEKS                       R36 R35 K24 ["Position"]
+      353 GETIMPORT                        R36 K34 [UDim2.new]
+      355 LOADK                            R37 K33 [0.5]
+      356 LOADN                            R38 0
+      357 LOADN                            R39 1
+      358 LOADN                            R40 0
+      359 CALL                             R36 4 1
+      360 SETTABLEKS                       R36 R35 K22 ["Size"]
+      362 SETTABLEKS                       R17 R35 K53 ["onMinHeightChanged"]
+      364 CALL                             R33 2 1
+      365 SETTABLEKS                       R33 R32 K62 ["RightPanel"]
+      367 CALL                             R29 3 1
+      368 SETTABLEKS                       R29 R28 K37 ["ContentArea"]
+      370 JUMPIFNOT                        R4 ; [+6]
+      371 GETUPVAL                         R29 1
+      372 GETTABLEKS                       R29 R29 K21 ["createElement"]
+      374 GETUPVAL                         R30 10
+      375 CALL                             R29 1 1
+      376 JUMP                             ; [+1]
+      377 LOADNIL                          R29
+      378 SETTABLEKS                       R29 R28 K38 ["LoadingPanel"]
+      380 CALL                             R25 3 1
+      381 GETUPVAL                         R26 1
+      382 GETTABLEKS                       R26 R26 K21 ["createElement"]
+      384 GETUPVAL                         R27 7
+      385 DUPTABLE                         R28 K67 [{"Size", "onAbsoluteSizeChanged"}]
+      386 GETIMPORT                        R29 K36 [UDim2.fromScale]
+      388 LOADN                            R30 1
+      389 LOADN                            R31 1
+      390 CALL                             R29 2 1
+      391 SETTABLEKS                       R29 R28 K22 ["Size"]
+      393 NEWCLOSURE                       R29 P3
+      394 CAPTURE                          VAL R11
+      395 CAPTURE                          VAL R13
+      396 SETTABLEKS                       R29 R28 K66 ["onAbsoluteSizeChanged"]
+      398 DUPTABLE                         R29 K71 [{"Background", "ScrollContainer", "Card"}]
+      399 GETUPVAL                         R31 2
+      400 GETTABLEKS                       R31 R31 K72 ["getFFlagLoginPageEnableBlankImageFallback"]
+      402 CALL                             R31 0 1
+      403 JUMPIFNOT                        R31 ; [+19]
+      404 GETUPVAL                         R30 1
+      405 GETTABLEKS                       R30 R30 K21 ["createElement"]
+      407 GETUPVAL                         R31 11
+      408 DUPTABLE                         R32 K78 [{["tag"] = "size-full-full", ["Image"], ["ImageContent"], ["ScaleType"], ["ZIndex"] = 0}]
+      409 GETTABLEKS                       R33 R5 K74 ["Image"]
+      411 SETTABLEKS                       R33 R32 K74 ["Image"]
+      413 GETTABLEKS                       R33 R5 K75 ["ImageContent"]
+      415 SETTABLEKS                       R33 R32 K75 ["ImageContent"]
+      417 GETTABLEKS                       R33 R5 K6 ["ScaleType"]
+      419 SETTABLEKS                       R33 R32 K6 ["ScaleType"]
+      421 CALL                             R30 2 1
+      422 JUMP                             ; [+15]
+      423 GETUPVAL                         R30 1
+      424 GETTABLEKS                       R30 R30 K21 ["createElement"]
+      426 GETUPVAL                         R31 11
+      427 DUPTABLE                         R32 K79 [{["tag"] = "size-full-full", ["Image"], ["ScaleType"], ["ZIndex"] = 0}]
+      428 GETUPVAL                         R33 4
+      429 GETTABLEKS                       R33 R33 K4 ["BACKGROUND_IMAGE"]
+      431 SETTABLEKS                       R33 R32 K74 ["Image"]
+      433 GETIMPORT                        R33 K8 [Enum.ScaleType.Crop]
+      435 SETTABLEKS                       R33 R32 K6 ["ScaleType"]
+      437 CALL                             R30 2 1
+      438 SETTABLEKS                       R30 R29 K68 ["Background"]
+      440 JUMPIFNOT                        R20 ; [+41]
+      441 GETUPVAL                         R30 1
+      442 GETTABLEKS                       R30 R30 K21 ["createElement"]
+      444 GETUPVAL                         R31 12
+      445 DUPTABLE                         R32 K81 [{"Size", "scroll"}]
+      446 GETIMPORT                        R33 K36 [UDim2.fromScale]
+      448 LOADN                            R34 1
+      449 LOADN                            R35 1
+      450 CALL                             R33 2 1
+      451 SETTABLEKS                       R33 R32 K22 ["Size"]
+      453 DUPTABLE                         R33 K85 [{"CanvasSize", "ScrollingDirection", "scrollBarVisibility"}]
+      454 GETIMPORT                        R34 K30 [UDim2.fromOffset]
+      456 LOADN                            R35 0
+      457 ADDK                             R37 R22 K86 [60]
+      458 ADDK                             R36 R37 K86 [60]
+      459 CALL                             R34 2 1
+      460 SETTABLEKS                       R34 R33 K82 ["CanvasSize"]
+      462 GETIMPORT                        R34 K88 [Enum.ScrollingDirection.Y]
+      464 SETTABLEKS                       R34 R33 K83 ["ScrollingDirection"]
+      466 GETUPVAL                         R34 13
+      467 GETTABLEKS                       R34 R34 K89 ["Enums"]
+      469 GETTABLEKS                       R34 R34 K90 ["Visibility"]
+      471 GETTABLEKS                       R34 R34 K91 ["None"]
+      473 SETTABLEKS                       R34 R33 K84 ["scrollBarVisibility"]
+      475 SETTABLEKS                       R33 R32 K80 ["scroll"]
+      477 DUPTABLE                         R33 K92 [{"Card"}]
+      478 SETTABLEKS                       R25 R33 K70 ["Card"]
+      480 CALL                             R30 3 1
+      481 JUMP                             ; [+1]
+      482 LOADNIL                          R30
+      483 SETTABLEKS                       R30 R29 K69 ["ScrollContainer"]
+      485 JUMPIFNOT                        R20 ; [+2]
+      486 LOADNIL                          R30
+      487 JUMP                             ; [+1]
+      488 MOVE                             R30 R25
+      489 SETTABLEKS                       R30 R29 K70 ["Card"]
+      491 CALL                             R26 3 -1
+      492 CLOSEUPVALS                      R24
+      493 RETURN                           R26 -1
 
 MAIN:
         0 PREPVARARGS                      0

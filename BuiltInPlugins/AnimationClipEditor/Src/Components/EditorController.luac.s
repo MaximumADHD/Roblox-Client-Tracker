@@ -1362,7 +1362,7 @@ PROTO_38:
       553 SETTABLEKS                       R63 R62 K166 ["OnKeyReleased"]
       555 CALL                             R60 2 1
       556 SETTABLEKS                       R60 R59 K131 ["KeyboardListener"]
-      558 JUMPIFNOT                        R31 ; [+33]
+      558 JUMPIFNOT                        R31 ; [+35]
       559 GETUPVAL                         R60 3
       560 GETTABLEKS                       R60 R60 K62 ["createElement"]
       562 LOADK                            R61 K168 ["Folder"]
@@ -1374,368 +1374,372 @@ PROTO_38:
       570 DUPTABLE                         R66 K172 [{"Tracks", "TopTrackIndex", "Position", "MaxHeight"}]
       571 SETTABLEKS                       R13 R66 K9 ["Tracks"]
       573 SETTABLEKS                       R11 R66 K7 ["TopTrackIndex"]
-      575 GETIMPORT                        R67 K174 [UDim2.fromOffset]
+      575 GETIMPORT                        R67 K113 [UDim2.new]
       577 LOADN                            R68 0
-      578 MOVE                             R69 R43
-      579 CALL                             R67 2 1
-      580 SETTABLEKS                       R67 R66 K45 ["Position"]
-      582 GETTABLEKS                       R68 R24 K175 ["Y"]
-      584 SUB                              R67 R68 R43
-      585 SETTABLEKS                       R67 R66 K171 ["MaxHeight"]
-      587 CALL                             R64 2 1
-      588 SETTABLEKS                       R64 R63 K169 ["TrackColors"]
-      590 CALL                             R60 3 1
-      591 JUMPIF                           R60 ; [+1]
-      592 LOADNIL                          R60
-      593 SETTABLEKS                       R60 R59 K132 ["IgnoreLayout"]
-      595 CALL                             R56 3 1
-      596 SETTABLEKS                       R56 R55 K115 ["EventsAndTracks"]
-      598 CALL                             R52 3 1
-      599 SETTABLEKS                       R52 R51 K68 ["TrackListAndControlContainer"]
-      601 GETUPVAL                         R52 3
-      602 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      604 GETUPVAL                         R53 11
-      605 DUPTABLE                         R54 K178 [{["OnDragMoved"], ["ZIndex"] = 3}]
-      606 GETTABLEKS                       R55 R0 K179 ["updateTrackListWidth"]
-      608 SETTABLEKS                       R55 R54 K176 ["OnDragMoved"]
-      610 CALL                             R52 2 1
-      611 SETTABLEKS                       R52 R51 K69 ["TrackListBorder"]
-      613 MOVE                             R52 R31
-      614 JUMPIFNOT                        R52 ; [+63]
-      615 GETUPVAL                         R52 3
-      616 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      618 GETUPVAL                         R53 12
-      619 DUPTABLE                         R54 K184 [{["ZIndex"], ["TopTrackIndex"], ["LayoutOrder"] = 2, ["Size"], ["StartTick"], ["EndTick"], ["LastTick"], ["Playhead"], ["FrameRate"], ["TimelineUnit"], ["ShowEvents"], ["HorizontalScroll"], ["HorizontalZoom"], ["VerticalScroll"], ["VerticalZoom"], ["OnWheelTick"], ["IsChannelAnimation"], ["ColorsPosition"], ["OnPromoteRequested"]}]
-      620 SETTABLEKS                       R40 R54 K44 ["ZIndex"]
-      622 SETTABLEKS                       R11 R54 K7 ["TopTrackIndex"]
-      624 GETIMPORT                        R55 K113 [UDim2.new]
-      626 LOADN                            R56 1
-      627 MINUS                            R59 R12
-      628 GETUPVAL                         R60 0
-      629 GETTABLEKS                       R60 R60 K150 ["SCROLL_BAR_SIZE"]
-      631 SUB                              R58 R59 R60
-      632 GETUPVAL                         R59 0
-      633 GETTABLEKS                       R59 R59 K185 ["SCROLL_BAR_PADDING"]
-      635 SUB                              R57 R58 R59
-      636 LOADN                            R58 1
-      637 LOADN                            R59 0
-      638 CALL                             R55 4 1
-      639 SETTABLEKS                       R55 R54 K46 ["Size"]
-      641 SETTABLEKS                       R4 R54 K120 ["StartTick"]
-      643 SETTABLEKS                       R5 R54 K40 ["EndTick"]
-      645 SETTABLEKS                       R6 R54 K180 ["LastTick"]
-      647 SETTABLEKS                       R8 R54 K4 ["Playhead"]
-      649 GETTABLEKS                       R55 R1 K181 ["FrameRate"]
-      651 SETTABLEKS                       R55 R54 K181 ["FrameRate"]
-      653 SETTABLEKS                       R9 R54 K5 ["TimelineUnit"]
-      655 SETTABLEKS                       R21 R54 K17 ["ShowEvents"]
-      657 SETTABLEKS                       R16 R54 K12 ["HorizontalScroll"]
-      659 SETTABLEKS                       R17 R54 K13 ["HorizontalZoom"]
-      661 SETTABLEKS                       R18 R54 K14 ["VerticalScroll"]
-      663 SETTABLEKS                       R19 R54 K15 ["VerticalZoom"]
-      665 GETTABLEKS                       R55 R0 K151 ["onWheelTick"]
-      667 SETTABLEKS                       R55 R54 K142 ["OnWheelTick"]
-      669 SETTABLEKS                       R35 R54 K122 ["IsChannelAnimation"]
-      671 SETTABLEKS                       R43 R54 K182 ["ColorsPosition"]
-      673 GETTABLEKS                       R55 R0 K30 ["showPromotePrompt"]
-      675 SETTABLEKS                       R55 R54 K183 ["OnPromoteRequested"]
-      677 CALL                             R52 2 1
-      678 SETTABLEKS                       R52 R51 K70 ["TrackEditor"]
-      680 MOVE                             R52 R31
-      681 JUMPIFNOT                        R52 ; [+93]
-      682 GETUPVAL                         R52 3
-      683 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      685 LOADK                            R53 K63 ["Frame"]
-      686 DUPTABLE                         R54 K186 [{["BackgroundTransparency"] = 1, ["Size"], ["LayoutOrder"] = 3}]
-      687 GETIMPORT                        R55 K113 [UDim2.new]
-      689 LOADN                            R56 0
-      690 GETUPVAL                         R57 0
-      691 GETTABLEKS                       R57 R57 K150 ["SCROLL_BAR_SIZE"]
-      693 LOADN                            R58 1
-      694 LOADN                            R59 0
-      695 CALL                             R55 4 1
-      696 SETTABLEKS                       R55 R54 K46 ["Size"]
-      698 DUPTABLE                         R55 K188 [{"SettingsButton", "TrackScrollbar"}]
-      699 GETUPVAL                         R56 3
-      700 GETTABLEKS                       R56 R56 K62 ["createElement"]
-      702 GETUPVAL                         R57 13
-      703 DUPTABLE                         R58 K192 [{"OnChangeFPS", "OnChangeGridSpeed", "OnChangePlaybackSpeed"}]
-      704 GETTABLEKS                       R59 R0 K26 ["showChangeFPSPrompt"]
-      706 SETTABLEKS                       R59 R58 K189 ["OnChangeFPS"]
-      708 GETTABLEKS                       R59 R0 K27 ["showChangeGridSpeedPrompt"]
-      710 SETTABLEKS                       R59 R58 K190 ["OnChangeGridSpeed"]
-      712 GETTABLEKS                       R59 R0 K28 ["showChangePlaybackSpeedPrompt"]
-      714 SETTABLEKS                       R59 R58 K191 ["OnChangePlaybackSpeed"]
-      716 CALL                             R56 2 1
-      717 SETTABLEKS                       R56 R55 K187 ["SettingsButton"]
-      719 JUMPIFNOT                        R44 ; [+51]
-      720 GETUPVAL                         R56 3
-      721 GETTABLEKS                       R56 R56 K62 ["createElement"]
-      723 GETUPVAL                         R57 7
-      724 DUPTABLE                         R58 K193 [{"Size", "Position", "TopTrackIndex", "NumTracks", "SetTopTrackIndex", "OnWheelTick"}]
-      725 GETIMPORT                        R59 K113 [UDim2.new]
-      727 LOADN                            R60 1
-      728 LOADN                            R61 0
-      729 LOADN                            R62 1
-      730 GETUPVAL                         R66 0
-      731 GETTABLEKS                       R66 R66 K150 ["SCROLL_BAR_SIZE"]
-      733 MINUS                            R65 R66
-      734 GETUPVAL                         R66 0
-      735 GETTABLEKS                       R66 R66 K125 ["TIMELINE_HEIGHT"]
-      737 SUB                              R64 R65 R66
-      738 SUBK                             R63 R64 K43 [1]
-      739 CALL                             R59 4 1
-      740 SETTABLEKS                       R59 R58 K46 ["Size"]
-      742 GETIMPORT                        R59 K174 [UDim2.fromOffset]
-      744 LOADN                            R60 0
-      745 GETUPVAL                         R61 0
-      746 GETTABLEKS                       R61 R61 K125 ["TIMELINE_HEIGHT"]
-      748 CALL                             R59 2 1
-      749 SETTABLEKS                       R59 R58 K45 ["Position"]
-      751 SETTABLEKS                       R11 R58 K7 ["TopTrackIndex"]
-      753 JUMPIFNOT                        R13 ; [+2]
-      754 LENGTH                           R59 R13
-      755 JUMPIF                           R59 ; [+1]
-      756 LOADN                            R59 0
-      757 SETTABLEKS                       R59 R58 K162 ["NumTracks"]
-      759 GETTABLEKS                       R59 R0 K0 ["props"]
-      761 GETTABLEKS                       R59 R59 K163 ["SetTopTrackIndex"]
-      763 SETTABLEKS                       R59 R58 K163 ["SetTopTrackIndex"]
-      765 GETTABLEKS                       R59 R0 K151 ["onWheelTick"]
-      767 SETTABLEKS                       R59 R58 K142 ["OnWheelTick"]
-      769 CALL                             R56 2 1
-      770 JUMPIF                           R56 ; [+1]
-      771 LOADNIL                          R56
-      772 SETTABLEKS                       R56 R55 K160 ["TrackScrollbar"]
-      774 CALL                             R52 3 1
-      775 SETTABLEKS                       R52 R51 K71 ["SettingsAndVerticalScrollBar"]
-      777 NOT                              R52 R31
-      778 JUMPIFNOT                        R52 ; [+27]
-      779 NOT                              R52 R46
-      780 JUMPIFNOT                        R52 ; [+25]
-      781 GETUPVAL                         R52 3
-      782 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      784 GETUPVAL                         R53 14
-      785 DUPTABLE                         R54 K194 [{["RootInstance"], ["Size"], ["LayoutOrder"] = 2, ["PlayState"], ["inReviewState"]}]
-      786 SETTABLEKS                       R23 R54 K19 ["RootInstance"]
-      788 GETIMPORT                        R55 K113 [UDim2.new]
-      790 LOADN                            R56 1
-      791 MINUS                            R57 R12
-      792 LOADN                            R58 1
-      793 LOADN                            R59 0
-      794 CALL                             R55 4 1
-      795 SETTABLEKS                       R55 R54 K46 ["Size"]
-      797 GETTABLEKS                       R55 R1 K21 ["PlayState"]
-      799 SETTABLEKS                       R55 R54 K21 ["PlayState"]
-      801 GETTABLEKS                       R55 R1 K24 ["inReviewState"]
-      803 SETTABLEKS                       R55 R54 K24 ["inReviewState"]
-      805 CALL                             R52 2 1
-      806 SETTABLEKS                       R52 R51 K72 ["StartScreen"]
-      808 MOVE                             R52 R7
-      809 JUMPIFNOT                        R52 ; [+7]
-      810 MOVE                             R52 R31
-      811 JUMPIFNOT                        R52 ; [+5]
-      812 GETUPVAL                         R52 3
-      813 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      815 GETUPVAL                         R53 15
-      816 CALL                             R52 1 1
-      817 SETTABLEKS                       R52 R51 K73 ["Playback"]
-      819 MOVE                             R52 R7
-      820 JUMPIFNOT                        R52 ; [+11]
-      821 GETUPVAL                         R52 16
-      822 CALL                             R52 0 1
-      823 JUMPIFNOT                        R52 ; [+8]
-      824 JUMPIF                           R25 ; [+2]
-      825 MOVE                             R52 R26
-      826 JUMPIFNOT                        R52 ; [+5]
-      827 GETUPVAL                         R52 3
-      828 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      830 GETUPVAL                         R53 17
-      831 CALL                             R52 1 1
-      832 SETTABLEKS                       R52 R51 K74 ["FacialAnimationRecorder"]
-      834 MOVE                             R52 R7
-      835 JUMPIFNOT                        R52 ; [+10]
-      836 GETUPVAL                         R52 16
-      837 CALL                             R52 0 1
-      838 JUMPIFNOT                        R52 ; [+7]
-      839 MOVE                             R52 R25
-      840 JUMPIFNOT                        R52 ; [+5]
-      841 GETUPVAL                         R52 3
-      842 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      844 GETUPVAL                         R53 18
-      845 CALL                             R52 1 1
-      846 SETTABLEKS                       R52 R51 K75 ["RecordingModeCover"]
-      848 MOVE                             R52 R7
-      849 JUMPIFNOT                        R52 ; [+5]
-      850 GETUPVAL                         R52 3
-      851 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      853 GETUPVAL                         R53 19
-      854 CALL                             R52 1 1
-      855 SETTABLEKS                       R52 R51 K76 ["InstanceSelector"]
-      857 MOVE                             R52 R7
-      858 JUMPIFNOT                        R52 ; [+20]
-      859 MOVE                             R52 R31
-      860 JUMPIFNOT                        R52 ; [+18]
-      861 MOVE                             R52 R32
-      862 JUMPIFNOT                        R52 ; [+16]
-      863 GETUPVAL                         R52 3
-      864 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      866 GETUPVAL                         R53 20
-      867 DUPTABLE                         R54 K196 [{"Playhead", "RootInstance", "Speed"}]
-      868 GETTABLEKS                       R55 R1 K4 ["Playhead"]
-      870 SETTABLEKS                       R55 R54 K4 ["Playhead"]
-      872 GETTABLEKS                       R55 R1 K19 ["RootInstance"]
-      874 SETTABLEKS                       R55 R54 K19 ["RootInstance"]
-      876 SETTABLEKS                       R47 R54 K195 ["Speed"]
-      878 CALL                             R52 2 1
-      879 SETTABLEKS                       R52 R51 K77 ["FloorGrid"]
-      881 MOVE                             R52 R7
-      882 JUMPIFNOT                        R52 ; [+26]
-      883 MOVE                             R52 R31
-      884 JUMPIFNOT                        R52 ; [+24]
-      885 GETUPVAL                         R52 3
-      886 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      888 GETUPVAL                         R53 21
-      889 DUPTABLE                         R54 K201 [{"ShowMenu", "OnMenuOpened", "IsChannelAnimation", "ShowAddIkTargetPrompt", "ShowSelectIkTargetPrompt"}]
-      890 GETTABLEKS                       R55 R2 K202 ["showContextMenu"]
-      892 SETTABLEKS                       R55 R54 K197 ["ShowMenu"]
-      894 GETTABLEKS                       R55 R0 K203 ["hideMenu"]
-      896 SETTABLEKS                       R55 R54 K198 ["OnMenuOpened"]
-      898 SETTABLEKS                       R35 R54 K122 ["IsChannelAnimation"]
-      900 GETTABLEKS                       R55 R0 K25 ["showAddIkTargetPrompt"]
-      902 SETTABLEKS                       R55 R54 K199 ["ShowAddIkTargetPrompt"]
-      904 GETTABLEKS                       R55 R0 K31 ["showSelectIkTargetPrompt"]
-      906 SETTABLEKS                       R55 R54 K200 ["ShowSelectIkTargetPrompt"]
-      908 CALL                             R52 2 1
-      909 SETTABLEKS                       R52 R51 K78 ["TrackActions"]
-      911 NOT                              R52 R7
-      912 JUMPIFNOT                        R52 ; [+10]
-      913 GETUPVAL                         R52 3
-      914 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      916 GETUPVAL                         R53 22
-      917 DUPTABLE                         R54 K205 [{"OnFocused"}]
-      918 GETTABLEKS                       R55 R0 K206 ["attachEditorWrapper"]
-      920 SETTABLEKS                       R55 R54 K204 ["OnFocused"]
-      922 CALL                             R52 2 1
-      923 SETTABLEKS                       R52 R51 K79 ["InactiveCover"]
-      925 MOVE                             R52 R36
-      926 JUMPIFNOT                        R52 ; [+14]
-      927 GETUPVAL                         R52 3
-      928 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      930 GETUPVAL                         R53 23
-      931 DUPTABLE                         R54 K210 [{"OnCancelled", "Progress", "Status"}]
-      932 GETTABLEKS                       R55 R0 K211 ["cancelCreateFromVideo"]
-      934 SETTABLEKS                       R55 R54 K207 ["OnCancelled"]
-      936 SETTABLEKS                       R37 R54 K208 ["Progress"]
-      938 SETTABLEKS                       R38 R54 K209 ["Status"]
-      940 CALL                             R52 2 1
-      941 SETTABLEKS                       R52 R51 K80 ["ProgressScreen"]
-      943 MOVE                             R52 R28
-      944 JUMPIFNOT                        R52 ; [+18]
-      945 GETUPVAL                         R52 3
-      946 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      948 GETUPVAL                         R53 24
-      949 DUPTABLE                         R54 K214 [{"FrameRate", "SetFrameRate", "OnClose"}]
-      950 GETTABLEKS                       R55 R1 K181 ["FrameRate"]
-      952 SETTABLEKS                       R55 R54 K181 ["FrameRate"]
-      954 GETTABLEKS                       R55 R1 K212 ["SetFrameRate"]
-      956 SETTABLEKS                       R55 R54 K212 ["SetFrameRate"]
-      958 GETTABLEKS                       R55 R0 K215 ["hideChangeFPSPrompt"]
-      960 SETTABLEKS                       R55 R54 K213 ["OnClose"]
-      962 CALL                             R52 2 1
-      963 SETTABLEKS                       R52 R51 K81 ["ChangeFPSPrompt"]
-      965 JUMPIFNOT                        R29 ; [+17]
-      966 GETUPVAL                         R52 3
-      967 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      969 GETUPVAL                         R53 25
-      970 DUPTABLE                         R54 K217 [{"GridSpeed", "SetGridSpeed", "OnClose"}]
-      971 SETTABLEKS                       R47 R54 K56 ["GridSpeed"]
-      973 GETTABLEKS                       R55 R1 K216 ["SetGridSpeed"]
-      975 SETTABLEKS                       R55 R54 K216 ["SetGridSpeed"]
-      977 GETTABLEKS                       R55 R0 K218 ["hideChangeGridSpeedPrompt"]
-      979 SETTABLEKS                       R55 R54 K213 ["OnClose"]
-      981 CALL                             R52 2 1
-      982 JUMP                             ; [+1]
-      983 LOADNIL                          R52
-      984 SETTABLEKS                       R52 R51 K82 ["ChangeGridSpeedPrompt"]
-      986 MOVE                             R52 R30
-      987 JUMPIFNOT                        R52 ; [+18]
-      988 GETUPVAL                         R52 3
-      989 GETTABLEKS                       R52 R52 K62 ["createElement"]
-      991 GETUPVAL                         R53 26
-      992 DUPTABLE                         R54 K221 [{"PlaybackSpeed", "SetPlaybackSpeed", "OnClose"}]
-      993 GETTABLEKS                       R55 R1 K219 ["PlaybackSpeed"]
-      995 SETTABLEKS                       R55 R54 K219 ["PlaybackSpeed"]
-      997 GETTABLEKS                       R55 R1 K220 ["SetPlaybackSpeed"]
-      999 SETTABLEKS                       R55 R54 K220 ["SetPlaybackSpeed"]
-     1001 GETTABLEKS                       R55 R0 K222 ["hideChangePlaybackSpeedPrompt"]
-     1003 SETTABLEKS                       R55 R54 K213 ["OnClose"]
-     1005 CALL                             R52 2 1
-     1006 SETTABLEKS                       R52 R51 K83 ["ChangePlaybackSpeedPrompt"]
-     1008 JUMPIFNOT                        R33 ; [+15]
-     1009 GETUPVAL                         R52 3
-     1010 GETTABLEKS                       R52 R52 K62 ["createElement"]
-     1012 GETUPVAL                         R53 27
-     1013 DUPTABLE                         R54 K224 [{"OnPromote", "OnClose"}]
-     1014 GETTABLEKS                       R55 R0 K225 ["promoteKeyframeSequence"]
-     1016 SETTABLEKS                       R55 R54 K223 ["OnPromote"]
-     1018 GETTABLEKS                       R55 R0 K226 ["hidePromotePrompt"]
-     1020 SETTABLEKS                       R55 R54 K213 ["OnClose"]
-     1022 CALL                             R52 2 1
-     1023 JUMP                             ; [+1]
-     1024 LOADNIL                          R52
-     1025 SETTABLEKS                       R52 R51 K84 ["PromotePrompt"]
-     1027 JUMPIFNOT                        R45 ; [+11]
-     1028 GETUPVAL                         R52 3
-     1029 GETTABLEKS                       R52 R52 K62 ["createElement"]
-     1031 GETUPVAL                         R53 28
-     1032 DUPTABLE                         R54 K227 [{"OnClose"}]
-     1033 GETTABLEKS                       R55 R0 K228 ["hideReduceKeyframesDialog"]
-     1035 SETTABLEKS                       R55 R54 K213 ["OnClose"]
-     1037 CALL                             R52 2 1
-     1038 JUMP                             ; [+1]
-     1039 LOADNIL                          R52
-     1040 SETTABLEKS                       R52 R51 K85 ["ReduceKeyframesDialog"]
-     1042 JUMPIFNOT                        R46 ; [+6]
-     1043 GETUPVAL                         R52 3
-     1044 GETTABLEKS                       R52 R52 K62 ["createElement"]
-     1046 GETUPVAL                         R53 29
-     1047 CALL                             R52 1 1
-     1048 JUMP                             ; [+1]
-     1049 LOADNIL                          R52
-     1050 SETTABLEKS                       R52 R51 K86 ["MigrationDialog"]
-     1052 GETUPVAL                         R53 30
-     1053 CALL                             R53 0 1
-     1054 JUMPIFNOT                        R53 ; [+12]
-     1055 JUMPIFNOT                        R27 ; [+11]
-     1056 GETUPVAL                         R52 3
-     1057 GETTABLEKS                       R52 R52 K62 ["createElement"]
-     1059 GETUPVAL                         R53 31
-     1060 DUPTABLE                         R54 K227 [{"OnClose"}]
-     1061 NEWCLOSURE                       R55 P4
-     1062 CAPTURE                          VAL R0
-     1063 SETTABLEKS                       R55 R54 K213 ["OnClose"]
-     1065 CALL                             R52 2 1
-     1066 JUMP                             ; [+1]
-     1067 LOADNIL                          R52
-     1068 SETTABLEKS                       R52 R51 K87 ["AddIkTargetPrompt"]
-     1070 GETUPVAL                         R53 30
-     1071 CALL                             R53 0 1
-     1072 JUMPIFNOT                        R53 ; [+12]
-     1073 JUMPIFNOT                        R34 ; [+11]
-     1074 GETUPVAL                         R52 3
-     1075 GETTABLEKS                       R52 R52 K62 ["createElement"]
-     1077 GETUPVAL                         R53 31
-     1078 DUPTABLE                         R54 K227 [{"OnClose"}]
-     1079 NEWCLOSURE                       R55 P5
-     1080 CAPTURE                          VAL R0
-     1081 SETTABLEKS                       R55 R54 K213 ["OnClose"]
-     1083 CALL                             R52 2 1
-     1084 JUMP                             ; [+1]
-     1085 LOADNIL                          R52
-     1086 SETTABLEKS                       R52 R51 K88 ["SelectIkTargetPrompt"]
-     1088 CALL                             R48 3 -1
-     1089 RETURN                           R48 -1
+      578 LOADN                            R69 0
+      579 LOADN                            R70 0
+      580 MOVE                             R71 R43
+      581 CALL                             R67 4 1
+      582 SETTABLEKS                       R67 R66 K45 ["Position"]
+      584 GETTABLEKS                       R68 R24 K173 ["Y"]
+      586 SUB                              R67 R68 R43
+      587 SETTABLEKS                       R67 R66 K171 ["MaxHeight"]
+      589 CALL                             R64 2 1
+      590 SETTABLEKS                       R64 R63 K169 ["TrackColors"]
+      592 CALL                             R60 3 1
+      593 JUMPIF                           R60 ; [+1]
+      594 LOADNIL                          R60
+      595 SETTABLEKS                       R60 R59 K132 ["IgnoreLayout"]
+      597 CALL                             R56 3 1
+      598 SETTABLEKS                       R56 R55 K115 ["EventsAndTracks"]
+      600 CALL                             R52 3 1
+      601 SETTABLEKS                       R52 R51 K68 ["TrackListAndControlContainer"]
+      603 GETUPVAL                         R52 3
+      604 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      606 GETUPVAL                         R53 11
+      607 DUPTABLE                         R54 K176 [{["OnDragMoved"], ["ZIndex"] = 3}]
+      608 GETTABLEKS                       R55 R0 K177 ["updateTrackListWidth"]
+      610 SETTABLEKS                       R55 R54 K174 ["OnDragMoved"]
+      612 CALL                             R52 2 1
+      613 SETTABLEKS                       R52 R51 K69 ["TrackListBorder"]
+      615 MOVE                             R52 R31
+      616 JUMPIFNOT                        R52 ; [+63]
+      617 GETUPVAL                         R52 3
+      618 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      620 GETUPVAL                         R53 12
+      621 DUPTABLE                         R54 K182 [{["ZIndex"], ["TopTrackIndex"], ["LayoutOrder"] = 2, ["Size"], ["StartTick"], ["EndTick"], ["LastTick"], ["Playhead"], ["FrameRate"], ["TimelineUnit"], ["ShowEvents"], ["HorizontalScroll"], ["HorizontalZoom"], ["VerticalScroll"], ["VerticalZoom"], ["OnWheelTick"], ["IsChannelAnimation"], ["ColorsPosition"], ["OnPromoteRequested"]}]
+      622 SETTABLEKS                       R40 R54 K44 ["ZIndex"]
+      624 SETTABLEKS                       R11 R54 K7 ["TopTrackIndex"]
+      626 GETIMPORT                        R55 K113 [UDim2.new]
+      628 LOADN                            R56 1
+      629 MINUS                            R59 R12
+      630 GETUPVAL                         R60 0
+      631 GETTABLEKS                       R60 R60 K150 ["SCROLL_BAR_SIZE"]
+      633 SUB                              R58 R59 R60
+      634 GETUPVAL                         R59 0
+      635 GETTABLEKS                       R59 R59 K183 ["SCROLL_BAR_PADDING"]
+      637 SUB                              R57 R58 R59
+      638 LOADN                            R58 1
+      639 LOADN                            R59 0
+      640 CALL                             R55 4 1
+      641 SETTABLEKS                       R55 R54 K46 ["Size"]
+      643 SETTABLEKS                       R4 R54 K120 ["StartTick"]
+      645 SETTABLEKS                       R5 R54 K40 ["EndTick"]
+      647 SETTABLEKS                       R6 R54 K178 ["LastTick"]
+      649 SETTABLEKS                       R8 R54 K4 ["Playhead"]
+      651 GETTABLEKS                       R55 R1 K179 ["FrameRate"]
+      653 SETTABLEKS                       R55 R54 K179 ["FrameRate"]
+      655 SETTABLEKS                       R9 R54 K5 ["TimelineUnit"]
+      657 SETTABLEKS                       R21 R54 K17 ["ShowEvents"]
+      659 SETTABLEKS                       R16 R54 K12 ["HorizontalScroll"]
+      661 SETTABLEKS                       R17 R54 K13 ["HorizontalZoom"]
+      663 SETTABLEKS                       R18 R54 K14 ["VerticalScroll"]
+      665 SETTABLEKS                       R19 R54 K15 ["VerticalZoom"]
+      667 GETTABLEKS                       R55 R0 K151 ["onWheelTick"]
+      669 SETTABLEKS                       R55 R54 K142 ["OnWheelTick"]
+      671 SETTABLEKS                       R35 R54 K122 ["IsChannelAnimation"]
+      673 SETTABLEKS                       R43 R54 K180 ["ColorsPosition"]
+      675 GETTABLEKS                       R55 R0 K30 ["showPromotePrompt"]
+      677 SETTABLEKS                       R55 R54 K181 ["OnPromoteRequested"]
+      679 CALL                             R52 2 1
+      680 SETTABLEKS                       R52 R51 K70 ["TrackEditor"]
+      682 MOVE                             R52 R31
+      683 JUMPIFNOT                        R52 ; [+95]
+      684 GETUPVAL                         R52 3
+      685 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      687 LOADK                            R53 K63 ["Frame"]
+      688 DUPTABLE                         R54 K184 [{["BackgroundTransparency"] = 1, ["Size"], ["LayoutOrder"] = 3}]
+      689 GETIMPORT                        R55 K113 [UDim2.new]
+      691 LOADN                            R56 0
+      692 GETUPVAL                         R57 0
+      693 GETTABLEKS                       R57 R57 K150 ["SCROLL_BAR_SIZE"]
+      695 LOADN                            R58 1
+      696 LOADN                            R59 0
+      697 CALL                             R55 4 1
+      698 SETTABLEKS                       R55 R54 K46 ["Size"]
+      700 DUPTABLE                         R55 K186 [{"SettingsButton", "TrackScrollbar"}]
+      701 GETUPVAL                         R56 3
+      702 GETTABLEKS                       R56 R56 K62 ["createElement"]
+      704 GETUPVAL                         R57 13
+      705 DUPTABLE                         R58 K190 [{"OnChangeFPS", "OnChangeGridSpeed", "OnChangePlaybackSpeed"}]
+      706 GETTABLEKS                       R59 R0 K26 ["showChangeFPSPrompt"]
+      708 SETTABLEKS                       R59 R58 K187 ["OnChangeFPS"]
+      710 GETTABLEKS                       R59 R0 K27 ["showChangeGridSpeedPrompt"]
+      712 SETTABLEKS                       R59 R58 K188 ["OnChangeGridSpeed"]
+      714 GETTABLEKS                       R59 R0 K28 ["showChangePlaybackSpeedPrompt"]
+      716 SETTABLEKS                       R59 R58 K189 ["OnChangePlaybackSpeed"]
+      718 CALL                             R56 2 1
+      719 SETTABLEKS                       R56 R55 K185 ["SettingsButton"]
+      721 JUMPIFNOT                        R44 ; [+53]
+      722 GETUPVAL                         R56 3
+      723 GETTABLEKS                       R56 R56 K62 ["createElement"]
+      725 GETUPVAL                         R57 7
+      726 DUPTABLE                         R58 K191 [{"Size", "Position", "TopTrackIndex", "NumTracks", "SetTopTrackIndex", "OnWheelTick"}]
+      727 GETIMPORT                        R59 K113 [UDim2.new]
+      729 LOADN                            R60 1
+      730 LOADN                            R61 0
+      731 LOADN                            R62 1
+      732 GETUPVAL                         R66 0
+      733 GETTABLEKS                       R66 R66 K150 ["SCROLL_BAR_SIZE"]
+      735 MINUS                            R65 R66
+      736 GETUPVAL                         R66 0
+      737 GETTABLEKS                       R66 R66 K125 ["TIMELINE_HEIGHT"]
+      739 SUB                              R64 R65 R66
+      740 SUBK                             R63 R64 K43 [1]
+      741 CALL                             R59 4 1
+      742 SETTABLEKS                       R59 R58 K46 ["Size"]
+      744 GETIMPORT                        R59 K113 [UDim2.new]
+      746 LOADN                            R60 0
+      747 LOADN                            R61 0
+      748 LOADN                            R62 0
+      749 GETUPVAL                         R63 0
+      750 GETTABLEKS                       R63 R63 K125 ["TIMELINE_HEIGHT"]
+      752 CALL                             R59 4 1
+      753 SETTABLEKS                       R59 R58 K45 ["Position"]
+      755 SETTABLEKS                       R11 R58 K7 ["TopTrackIndex"]
+      757 JUMPIFNOT                        R13 ; [+2]
+      758 LENGTH                           R59 R13
+      759 JUMPIF                           R59 ; [+1]
+      760 LOADN                            R59 0
+      761 SETTABLEKS                       R59 R58 K162 ["NumTracks"]
+      763 GETTABLEKS                       R59 R0 K0 ["props"]
+      765 GETTABLEKS                       R59 R59 K163 ["SetTopTrackIndex"]
+      767 SETTABLEKS                       R59 R58 K163 ["SetTopTrackIndex"]
+      769 GETTABLEKS                       R59 R0 K151 ["onWheelTick"]
+      771 SETTABLEKS                       R59 R58 K142 ["OnWheelTick"]
+      773 CALL                             R56 2 1
+      774 JUMPIF                           R56 ; [+1]
+      775 LOADNIL                          R56
+      776 SETTABLEKS                       R56 R55 K160 ["TrackScrollbar"]
+      778 CALL                             R52 3 1
+      779 SETTABLEKS                       R52 R51 K71 ["SettingsAndVerticalScrollBar"]
+      781 NOT                              R52 R31
+      782 JUMPIFNOT                        R52 ; [+27]
+      783 NOT                              R52 R46
+      784 JUMPIFNOT                        R52 ; [+25]
+      785 GETUPVAL                         R52 3
+      786 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      788 GETUPVAL                         R53 14
+      789 DUPTABLE                         R54 K192 [{["RootInstance"], ["Size"], ["LayoutOrder"] = 2, ["PlayState"], ["inReviewState"]}]
+      790 SETTABLEKS                       R23 R54 K19 ["RootInstance"]
+      792 GETIMPORT                        R55 K113 [UDim2.new]
+      794 LOADN                            R56 1
+      795 MINUS                            R57 R12
+      796 LOADN                            R58 1
+      797 LOADN                            R59 0
+      798 CALL                             R55 4 1
+      799 SETTABLEKS                       R55 R54 K46 ["Size"]
+      801 GETTABLEKS                       R55 R1 K21 ["PlayState"]
+      803 SETTABLEKS                       R55 R54 K21 ["PlayState"]
+      805 GETTABLEKS                       R55 R1 K24 ["inReviewState"]
+      807 SETTABLEKS                       R55 R54 K24 ["inReviewState"]
+      809 CALL                             R52 2 1
+      810 SETTABLEKS                       R52 R51 K72 ["StartScreen"]
+      812 MOVE                             R52 R7
+      813 JUMPIFNOT                        R52 ; [+7]
+      814 MOVE                             R52 R31
+      815 JUMPIFNOT                        R52 ; [+5]
+      816 GETUPVAL                         R52 3
+      817 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      819 GETUPVAL                         R53 15
+      820 CALL                             R52 1 1
+      821 SETTABLEKS                       R52 R51 K73 ["Playback"]
+      823 MOVE                             R52 R7
+      824 JUMPIFNOT                        R52 ; [+11]
+      825 GETUPVAL                         R52 16
+      826 CALL                             R52 0 1
+      827 JUMPIFNOT                        R52 ; [+8]
+      828 JUMPIF                           R25 ; [+2]
+      829 MOVE                             R52 R26
+      830 JUMPIFNOT                        R52 ; [+5]
+      831 GETUPVAL                         R52 3
+      832 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      834 GETUPVAL                         R53 17
+      835 CALL                             R52 1 1
+      836 SETTABLEKS                       R52 R51 K74 ["FacialAnimationRecorder"]
+      838 MOVE                             R52 R7
+      839 JUMPIFNOT                        R52 ; [+10]
+      840 GETUPVAL                         R52 16
+      841 CALL                             R52 0 1
+      842 JUMPIFNOT                        R52 ; [+7]
+      843 MOVE                             R52 R25
+      844 JUMPIFNOT                        R52 ; [+5]
+      845 GETUPVAL                         R52 3
+      846 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      848 GETUPVAL                         R53 18
+      849 CALL                             R52 1 1
+      850 SETTABLEKS                       R52 R51 K75 ["RecordingModeCover"]
+      852 MOVE                             R52 R7
+      853 JUMPIFNOT                        R52 ; [+5]
+      854 GETUPVAL                         R52 3
+      855 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      857 GETUPVAL                         R53 19
+      858 CALL                             R52 1 1
+      859 SETTABLEKS                       R52 R51 K76 ["InstanceSelector"]
+      861 MOVE                             R52 R7
+      862 JUMPIFNOT                        R52 ; [+20]
+      863 MOVE                             R52 R31
+      864 JUMPIFNOT                        R52 ; [+18]
+      865 MOVE                             R52 R32
+      866 JUMPIFNOT                        R52 ; [+16]
+      867 GETUPVAL                         R52 3
+      868 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      870 GETUPVAL                         R53 20
+      871 DUPTABLE                         R54 K194 [{"Playhead", "RootInstance", "Speed"}]
+      872 GETTABLEKS                       R55 R1 K4 ["Playhead"]
+      874 SETTABLEKS                       R55 R54 K4 ["Playhead"]
+      876 GETTABLEKS                       R55 R1 K19 ["RootInstance"]
+      878 SETTABLEKS                       R55 R54 K19 ["RootInstance"]
+      880 SETTABLEKS                       R47 R54 K193 ["Speed"]
+      882 CALL                             R52 2 1
+      883 SETTABLEKS                       R52 R51 K77 ["FloorGrid"]
+      885 MOVE                             R52 R7
+      886 JUMPIFNOT                        R52 ; [+26]
+      887 MOVE                             R52 R31
+      888 JUMPIFNOT                        R52 ; [+24]
+      889 GETUPVAL                         R52 3
+      890 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      892 GETUPVAL                         R53 21
+      893 DUPTABLE                         R54 K199 [{"ShowMenu", "OnMenuOpened", "IsChannelAnimation", "ShowAddIkTargetPrompt", "ShowSelectIkTargetPrompt"}]
+      894 GETTABLEKS                       R55 R2 K200 ["showContextMenu"]
+      896 SETTABLEKS                       R55 R54 K195 ["ShowMenu"]
+      898 GETTABLEKS                       R55 R0 K201 ["hideMenu"]
+      900 SETTABLEKS                       R55 R54 K196 ["OnMenuOpened"]
+      902 SETTABLEKS                       R35 R54 K122 ["IsChannelAnimation"]
+      904 GETTABLEKS                       R55 R0 K25 ["showAddIkTargetPrompt"]
+      906 SETTABLEKS                       R55 R54 K197 ["ShowAddIkTargetPrompt"]
+      908 GETTABLEKS                       R55 R0 K31 ["showSelectIkTargetPrompt"]
+      910 SETTABLEKS                       R55 R54 K198 ["ShowSelectIkTargetPrompt"]
+      912 CALL                             R52 2 1
+      913 SETTABLEKS                       R52 R51 K78 ["TrackActions"]
+      915 NOT                              R52 R7
+      916 JUMPIFNOT                        R52 ; [+10]
+      917 GETUPVAL                         R52 3
+      918 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      920 GETUPVAL                         R53 22
+      921 DUPTABLE                         R54 K203 [{"OnFocused"}]
+      922 GETTABLEKS                       R55 R0 K204 ["attachEditorWrapper"]
+      924 SETTABLEKS                       R55 R54 K202 ["OnFocused"]
+      926 CALL                             R52 2 1
+      927 SETTABLEKS                       R52 R51 K79 ["InactiveCover"]
+      929 MOVE                             R52 R36
+      930 JUMPIFNOT                        R52 ; [+14]
+      931 GETUPVAL                         R52 3
+      932 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      934 GETUPVAL                         R53 23
+      935 DUPTABLE                         R54 K208 [{"OnCancelled", "Progress", "Status"}]
+      936 GETTABLEKS                       R55 R0 K209 ["cancelCreateFromVideo"]
+      938 SETTABLEKS                       R55 R54 K205 ["OnCancelled"]
+      940 SETTABLEKS                       R37 R54 K206 ["Progress"]
+      942 SETTABLEKS                       R38 R54 K207 ["Status"]
+      944 CALL                             R52 2 1
+      945 SETTABLEKS                       R52 R51 K80 ["ProgressScreen"]
+      947 MOVE                             R52 R28
+      948 JUMPIFNOT                        R52 ; [+18]
+      949 GETUPVAL                         R52 3
+      950 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      952 GETUPVAL                         R53 24
+      953 DUPTABLE                         R54 K212 [{"FrameRate", "SetFrameRate", "OnClose"}]
+      954 GETTABLEKS                       R55 R1 K179 ["FrameRate"]
+      956 SETTABLEKS                       R55 R54 K179 ["FrameRate"]
+      958 GETTABLEKS                       R55 R1 K210 ["SetFrameRate"]
+      960 SETTABLEKS                       R55 R54 K210 ["SetFrameRate"]
+      962 GETTABLEKS                       R55 R0 K213 ["hideChangeFPSPrompt"]
+      964 SETTABLEKS                       R55 R54 K211 ["OnClose"]
+      966 CALL                             R52 2 1
+      967 SETTABLEKS                       R52 R51 K81 ["ChangeFPSPrompt"]
+      969 JUMPIFNOT                        R29 ; [+17]
+      970 GETUPVAL                         R52 3
+      971 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      973 GETUPVAL                         R53 25
+      974 DUPTABLE                         R54 K215 [{"GridSpeed", "SetGridSpeed", "OnClose"}]
+      975 SETTABLEKS                       R47 R54 K56 ["GridSpeed"]
+      977 GETTABLEKS                       R55 R1 K214 ["SetGridSpeed"]
+      979 SETTABLEKS                       R55 R54 K214 ["SetGridSpeed"]
+      981 GETTABLEKS                       R55 R0 K216 ["hideChangeGridSpeedPrompt"]
+      983 SETTABLEKS                       R55 R54 K211 ["OnClose"]
+      985 CALL                             R52 2 1
+      986 JUMP                             ; [+1]
+      987 LOADNIL                          R52
+      988 SETTABLEKS                       R52 R51 K82 ["ChangeGridSpeedPrompt"]
+      990 MOVE                             R52 R30
+      991 JUMPIFNOT                        R52 ; [+18]
+      992 GETUPVAL                         R52 3
+      993 GETTABLEKS                       R52 R52 K62 ["createElement"]
+      995 GETUPVAL                         R53 26
+      996 DUPTABLE                         R54 K219 [{"PlaybackSpeed", "SetPlaybackSpeed", "OnClose"}]
+      997 GETTABLEKS                       R55 R1 K217 ["PlaybackSpeed"]
+      999 SETTABLEKS                       R55 R54 K217 ["PlaybackSpeed"]
+     1001 GETTABLEKS                       R55 R1 K218 ["SetPlaybackSpeed"]
+     1003 SETTABLEKS                       R55 R54 K218 ["SetPlaybackSpeed"]
+     1005 GETTABLEKS                       R55 R0 K220 ["hideChangePlaybackSpeedPrompt"]
+     1007 SETTABLEKS                       R55 R54 K211 ["OnClose"]
+     1009 CALL                             R52 2 1
+     1010 SETTABLEKS                       R52 R51 K83 ["ChangePlaybackSpeedPrompt"]
+     1012 JUMPIFNOT                        R33 ; [+15]
+     1013 GETUPVAL                         R52 3
+     1014 GETTABLEKS                       R52 R52 K62 ["createElement"]
+     1016 GETUPVAL                         R53 27
+     1017 DUPTABLE                         R54 K222 [{"OnPromote", "OnClose"}]
+     1018 GETTABLEKS                       R55 R0 K223 ["promoteKeyframeSequence"]
+     1020 SETTABLEKS                       R55 R54 K221 ["OnPromote"]
+     1022 GETTABLEKS                       R55 R0 K224 ["hidePromotePrompt"]
+     1024 SETTABLEKS                       R55 R54 K211 ["OnClose"]
+     1026 CALL                             R52 2 1
+     1027 JUMP                             ; [+1]
+     1028 LOADNIL                          R52
+     1029 SETTABLEKS                       R52 R51 K84 ["PromotePrompt"]
+     1031 JUMPIFNOT                        R45 ; [+11]
+     1032 GETUPVAL                         R52 3
+     1033 GETTABLEKS                       R52 R52 K62 ["createElement"]
+     1035 GETUPVAL                         R53 28
+     1036 DUPTABLE                         R54 K225 [{"OnClose"}]
+     1037 GETTABLEKS                       R55 R0 K226 ["hideReduceKeyframesDialog"]
+     1039 SETTABLEKS                       R55 R54 K211 ["OnClose"]
+     1041 CALL                             R52 2 1
+     1042 JUMP                             ; [+1]
+     1043 LOADNIL                          R52
+     1044 SETTABLEKS                       R52 R51 K85 ["ReduceKeyframesDialog"]
+     1046 JUMPIFNOT                        R46 ; [+6]
+     1047 GETUPVAL                         R52 3
+     1048 GETTABLEKS                       R52 R52 K62 ["createElement"]
+     1050 GETUPVAL                         R53 29
+     1051 CALL                             R52 1 1
+     1052 JUMP                             ; [+1]
+     1053 LOADNIL                          R52
+     1054 SETTABLEKS                       R52 R51 K86 ["MigrationDialog"]
+     1056 GETUPVAL                         R53 30
+     1057 CALL                             R53 0 1
+     1058 JUMPIFNOT                        R53 ; [+12]
+     1059 JUMPIFNOT                        R27 ; [+11]
+     1060 GETUPVAL                         R52 3
+     1061 GETTABLEKS                       R52 R52 K62 ["createElement"]
+     1063 GETUPVAL                         R53 31
+     1064 DUPTABLE                         R54 K225 [{"OnClose"}]
+     1065 NEWCLOSURE                       R55 P4
+     1066 CAPTURE                          VAL R0
+     1067 SETTABLEKS                       R55 R54 K211 ["OnClose"]
+     1069 CALL                             R52 2 1
+     1070 JUMP                             ; [+1]
+     1071 LOADNIL                          R52
+     1072 SETTABLEKS                       R52 R51 K87 ["AddIkTargetPrompt"]
+     1074 GETUPVAL                         R53 30
+     1075 CALL                             R53 0 1
+     1076 JUMPIFNOT                        R53 ; [+12]
+     1077 JUMPIFNOT                        R34 ; [+11]
+     1078 GETUPVAL                         R52 3
+     1079 GETTABLEKS                       R52 R52 K62 ["createElement"]
+     1081 GETUPVAL                         R53 31
+     1082 DUPTABLE                         R54 K225 [{"OnClose"}]
+     1083 NEWCLOSURE                       R55 P5
+     1084 CAPTURE                          VAL R0
+     1085 SETTABLEKS                       R55 R54 K211 ["OnClose"]
+     1087 CALL                             R52 2 1
+     1088 JUMP                             ; [+1]
+     1089 LOADNIL                          R52
+     1090 SETTABLEKS                       R52 R51 K88 ["SelectIkTargetPrompt"]
+     1092 CALL                             R48 3 -1
+     1093 RETURN                           R48 -1
 
 PROTO_39:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

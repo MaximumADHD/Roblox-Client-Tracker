@@ -43,105 +43,111 @@ MAIN:
        64 MOVE                             R9 R3
        65 LOADK                            R10 K24 [".Component-NotificationTray"]
        66 DUPTABLE                         R11 K30 [{["Size"], ["BackgroundColor3"] = "$BackgroundPaper", ["BorderSizePixel"] = 0}]
-       67 GETIMPORT                        R12 K33 [UDim2.fromScale]
+       67 GETIMPORT                        R12 K33 [UDim2.new]
        69 LOADN                            R13 1
-       70 LOADN                            R14 1
-       71 CALL                             R12 2 1
-       72 SETTABLEKS                       R12 R11 K25 ["Size"]
-       74 NEWTABLE                         R12 0 2
-       76 MOVE                             R13 R3
-       77 LOADK                            R14 K34 [">> .Component-NotificationTrayScrollingFrame"]
-       78 DUPTABLE                         R15 K43 [{["Size"], ["Position"], ["CanvasSize"], ["AutomaticCanvasSize"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["ScrollBarThickness"], ["ScrollBarImageColor3"] = "$NotificationScrollBarColor", ["ScrollingDirection"]}]
-       79 GETIMPORT                        R16 K45 [UDim2.new]
-       81 LOADN                            R17 1
-       82 MINUS                            R18 R8
-       83 LOADN                            R19 1
-       84 MINUS                            R20 R4
-       85 CALL                             R16 4 1
-       86 SETTABLEKS                       R16 R15 K25 ["Size"]
-       88 GETIMPORT                        R16 K47 [UDim2.fromOffset]
-       90 LOADN                            R17 0
-       91 MOVE                             R18 R4
-       92 CALL                             R16 2 1
-       93 SETTABLEKS                       R16 R15 K35 ["Position"]
-       95 GETIMPORT                        R16 K45 [UDim2.new]
-       97 LOADN                            R17 1
-       98 LOADN                            R18 0
-       99 LOADN                            R19 1
-      100 MOVE                             R20 R4
-      101 CALL                             R16 4 1
-      102 SETTABLEKS                       R16 R15 K36 ["CanvasSize"]
-      104 GETIMPORT                        R16 K51 [Enum.AutomaticSize.Y]
-      106 SETTABLEKS                       R16 R15 K37 ["AutomaticCanvasSize"]
-      108 SETTABLEKS                       R6 R15 K39 ["ScrollBarThickness"]
-      110 GETIMPORT                        R16 K52 [Enum.ScrollingDirection.Y]
-      112 SETTABLEKS                       R16 R15 K42 ["ScrollingDirection"]
-      114 NEWTABLE                         R16 0 2
-      116 MOVE                             R17 R3
-      117 LOADK                            R18 K53 ["::UIListLayout"]
-      118 DUPTABLE                         R19 K60 [{["FillDirection"], ["HorizontalAlignment"], ["SortOrder"], ["VerticalAlignment"], ["Padding"] = "$Margin"}]
-      119 GETIMPORT                        R20 K62 [Enum.FillDirection.Vertical]
-      121 SETTABLEKS                       R20 R19 K54 ["FillDirection"]
-      123 GETIMPORT                        R20 K64 [Enum.HorizontalAlignment.Left]
-      125 SETTABLEKS                       R20 R19 K55 ["HorizontalAlignment"]
-      127 GETIMPORT                        R20 K66 [Enum.SortOrder.LayoutOrder]
-      129 SETTABLEKS                       R20 R19 K56 ["SortOrder"]
-      131 GETIMPORT                        R20 K68 [Enum.VerticalAlignment.Top]
-      133 SETTABLEKS                       R20 R19 K57 ["VerticalAlignment"]
-      135 CALL                             R17 2 1
-      136 MOVE                             R18 R3
-      137 LOADK                            R19 K69 ["::UIPadding"]
-      138 DUPTABLE                         R20 K74 [{"PaddingTop", "PaddingLeft", "PaddingBottom", "PaddingRight"}]
-      139 GETIMPORT                        R21 K76 [UDim.new]
-      141 LOADN                            R22 0
-      142 LOADN                            R23 4
-      143 CALL                             R21 2 1
-      144 SETTABLEKS                       R21 R20 K70 ["PaddingTop"]
-      146 GETIMPORT                        R21 K76 [UDim.new]
-      148 LOADN                            R22 0
-      149 SUBK                             R23 R5 K19 [2]
-      150 CALL                             R21 2 1
-      151 SETTABLEKS                       R21 R20 K71 ["PaddingLeft"]
-      153 GETIMPORT                        R21 K76 [UDim.new]
-      155 LOADN                            R22 0
-      156 SUBK                             R23 R5 K19 [2]
-      157 CALL                             R21 2 1
-      158 SETTABLEKS                       R21 R20 K72 ["PaddingBottom"]
-      160 GETIMPORT                        R21 K76 [UDim.new]
-      162 LOADN                            R22 0
-      163 SUBK                             R23 R7 K19 [2]
-      164 CALL                             R21 2 1
-      165 SETTABLEKS                       R21 R20 K73 ["PaddingRight"]
-      167 CALL                             R18 2 -1
-      168 SETLIST                          R16 R17 -1 [1]
-      170 CALL                             R13 3 1
-      171 MOVE                             R14 R3
-      172 LOADK                            R15 K77 [">> .Component-NotificationTrayLoading"]
-      173 DUPTABLE                         R16 K78 [{["Size"], ["AutomaticSize"], ["BackgroundTransparency"] = 1}]
-      174 GETIMPORT                        R17 K33 [UDim2.fromScale]
-      176 LOADN                            R18 1
-      177 LOADN                            R19 0
-      178 CALL                             R17 2 1
-      179 SETTABLEKS                       R17 R16 K25 ["Size"]
-      181 GETIMPORT                        R17 K51 [Enum.AutomaticSize.Y]
-      183 SETTABLEKS                       R17 R16 K49 ["AutomaticSize"]
-      185 NEWTABLE                         R17 0 1
-      187 MOVE                             R18 R3
-      188 LOADK                            R19 K69 ["::UIPadding"]
-      189 DUPTABLE                         R20 K79 [{"PaddingTop", "PaddingBottom"}]
-      190 GETIMPORT                        R21 K76 [UDim.new]
-      192 LOADN                            R22 0
-      193 LOADN                            R23 12
-      194 CALL                             R21 2 1
-      195 SETTABLEKS                       R21 R20 K70 ["PaddingTop"]
-      197 GETIMPORT                        R21 K76 [UDim.new]
-      199 LOADN                            R22 0
-      200 LOADN                            R23 12
-      201 CALL                             R21 2 1
-      202 SETTABLEKS                       R21 R20 K72 ["PaddingBottom"]
-      204 CALL                             R18 2 -1
-      205 SETLIST                          R17 R18 -1 [1]
-      207 CALL                             R14 3 -1
-      208 SETLIST                          R12 R13 -1 [1]
-      210 CALL                             R9 3 -1
-      211 RETURN                           R9 -1
+       70 LOADN                            R14 0
+       71 LOADN                            R15 1
+       72 LOADN                            R16 0
+       73 CALL                             R12 4 1
+       74 SETTABLEKS                       R12 R11 K25 ["Size"]
+       76 NEWTABLE                         R12 0 2
+       78 MOVE                             R13 R3
+       79 LOADK                            R14 K34 [">> .Component-NotificationTrayScrollingFrame"]
+       80 DUPTABLE                         R15 K43 [{["Size"], ["Position"], ["CanvasSize"], ["AutomaticCanvasSize"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["ScrollBarThickness"], ["ScrollBarImageColor3"] = "$NotificationScrollBarColor", ["ScrollingDirection"]}]
+       81 GETIMPORT                        R16 K33 [UDim2.new]
+       83 LOADN                            R17 1
+       84 MINUS                            R18 R8
+       85 LOADN                            R19 1
+       86 MINUS                            R20 R4
+       87 CALL                             R16 4 1
+       88 SETTABLEKS                       R16 R15 K25 ["Size"]
+       90 GETIMPORT                        R16 K33 [UDim2.new]
+       92 LOADN                            R17 0
+       93 LOADN                            R18 0
+       94 LOADN                            R19 0
+       95 MOVE                             R20 R4
+       96 CALL                             R16 4 1
+       97 SETTABLEKS                       R16 R15 K35 ["Position"]
+       99 GETIMPORT                        R16 K33 [UDim2.new]
+      101 LOADN                            R17 1
+      102 LOADN                            R18 0
+      103 LOADN                            R19 1
+      104 MOVE                             R20 R4
+      105 CALL                             R16 4 1
+      106 SETTABLEKS                       R16 R15 K36 ["CanvasSize"]
+      108 GETIMPORT                        R16 K47 [Enum.AutomaticSize.Y]
+      110 SETTABLEKS                       R16 R15 K37 ["AutomaticCanvasSize"]
+      112 SETTABLEKS                       R6 R15 K39 ["ScrollBarThickness"]
+      114 GETIMPORT                        R16 K48 [Enum.ScrollingDirection.Y]
+      116 SETTABLEKS                       R16 R15 K42 ["ScrollingDirection"]
+      118 NEWTABLE                         R16 0 2
+      120 MOVE                             R17 R3
+      121 LOADK                            R18 K49 ["::UIListLayout"]
+      122 DUPTABLE                         R19 K56 [{["FillDirection"], ["HorizontalAlignment"], ["SortOrder"], ["VerticalAlignment"], ["Padding"] = "$Margin"}]
+      123 GETIMPORT                        R20 K58 [Enum.FillDirection.Vertical]
+      125 SETTABLEKS                       R20 R19 K50 ["FillDirection"]
+      127 GETIMPORT                        R20 K60 [Enum.HorizontalAlignment.Left]
+      129 SETTABLEKS                       R20 R19 K51 ["HorizontalAlignment"]
+      131 GETIMPORT                        R20 K62 [Enum.SortOrder.LayoutOrder]
+      133 SETTABLEKS                       R20 R19 K52 ["SortOrder"]
+      135 GETIMPORT                        R20 K64 [Enum.VerticalAlignment.Top]
+      137 SETTABLEKS                       R20 R19 K53 ["VerticalAlignment"]
+      139 CALL                             R17 2 1
+      140 MOVE                             R18 R3
+      141 LOADK                            R19 K65 ["::UIPadding"]
+      142 DUPTABLE                         R20 K70 [{"PaddingTop", "PaddingLeft", "PaddingBottom", "PaddingRight"}]
+      143 GETIMPORT                        R21 K72 [UDim.new]
+      145 LOADN                            R22 0
+      146 LOADN                            R23 4
+      147 CALL                             R21 2 1
+      148 SETTABLEKS                       R21 R20 K66 ["PaddingTop"]
+      150 GETIMPORT                        R21 K72 [UDim.new]
+      152 LOADN                            R22 0
+      153 SUBK                             R23 R5 K19 [2]
+      154 CALL                             R21 2 1
+      155 SETTABLEKS                       R21 R20 K67 ["PaddingLeft"]
+      157 GETIMPORT                        R21 K72 [UDim.new]
+      159 LOADN                            R22 0
+      160 SUBK                             R23 R5 K19 [2]
+      161 CALL                             R21 2 1
+      162 SETTABLEKS                       R21 R20 K68 ["PaddingBottom"]
+      164 GETIMPORT                        R21 K72 [UDim.new]
+      166 LOADN                            R22 0
+      167 SUBK                             R23 R7 K19 [2]
+      168 CALL                             R21 2 1
+      169 SETTABLEKS                       R21 R20 K69 ["PaddingRight"]
+      171 CALL                             R18 2 -1
+      172 SETLIST                          R16 R17 -1 [1]
+      174 CALL                             R13 3 1
+      175 MOVE                             R14 R3
+      176 LOADK                            R15 K73 [">> .Component-NotificationTrayLoading"]
+      177 DUPTABLE                         R16 K74 [{["Size"], ["AutomaticSize"], ["BackgroundTransparency"] = 1}]
+      178 GETIMPORT                        R17 K33 [UDim2.new]
+      180 LOADN                            R18 1
+      181 LOADN                            R19 0
+      182 LOADN                            R20 0
+      183 LOADN                            R21 0
+      184 CALL                             R17 4 1
+      185 SETTABLEKS                       R17 R16 K25 ["Size"]
+      187 GETIMPORT                        R17 K47 [Enum.AutomaticSize.Y]
+      189 SETTABLEKS                       R17 R16 K45 ["AutomaticSize"]
+      191 NEWTABLE                         R17 0 1
+      193 MOVE                             R18 R3
+      194 LOADK                            R19 K65 ["::UIPadding"]
+      195 DUPTABLE                         R20 K75 [{"PaddingTop", "PaddingBottom"}]
+      196 GETIMPORT                        R21 K72 [UDim.new]
+      198 LOADN                            R22 0
+      199 LOADN                            R23 12
+      200 CALL                             R21 2 1
+      201 SETTABLEKS                       R21 R20 K66 ["PaddingTop"]
+      203 GETIMPORT                        R21 K72 [UDim.new]
+      205 LOADN                            R22 0
+      206 LOADN                            R23 12
+      207 CALL                             R21 2 1
+      208 SETTABLEKS                       R21 R20 K68 ["PaddingBottom"]
+      210 CALL                             R18 2 -1
+      211 SETLIST                          R17 R18 -1 [1]
+      213 CALL                             R14 3 -1
+      214 SETLIST                          R12 R13 -1 [1]
+      216 CALL                             R9 3 -1
+      217 RETURN                           R9 -1

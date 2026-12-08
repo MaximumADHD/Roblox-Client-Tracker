@@ -367,34 +367,32 @@ PROTO_17:
         3 CALL                             R0 0 1
         4 LENGTH                           R1 R0
         5 LOADN                            R2 0
-        6 JUMPIFNOTLT                      R2 R1 ; [+37]
+        6 JUMPIFNOTLT                      R2 R1 ; [+35]
         8 GETUPVAL                         R1 1
-        9 JUMPIF                           R1 ; [+15]
+        9 JUMPIF                           R1 ; [+13]
        10 GETIMPORT                        R1 K3 [Instance.new]
        12 LOADK                            R2 K4 ["Part"]
        13 GETIMPORT                        R3 K6 [game]
-       15 LOADK                            R5 K7 ["CoreGui"]
-       16 NAMECALL                         R3 R3 K8 ["GetService"]
-       18 CALL                             R3 2 -1
-       19 CALL                             R1 -1 1
-       20 SETUPVAL                         R1 1
-       21 GETUPVAL                         R1 1
-       22 LOADK                            R2 K9 ["RotateAdornPart"]
-       23 SETTABLEKS                       R2 R1 K10 ["Name"]
-       25 GETUPVAL                         R1 0
-       26 GETTABLEKS                       R1 R1 K11 ["getFilteredSelectionMetapart"]
-       28 CALL                             R1 0 1
-       29 GETUPVAL                         R2 1
-       30 GETTABLEKS                       R3 R1 K12 ["CFrame"]
-       32 SETTABLEKS                       R3 R2 K12 ["CFrame"]
-       34 GETUPVAL                         R2 1
-       35 GETTABLEKS                       R3 R1 K13 ["Size"]
-       37 SETTABLEKS                       R3 R2 K13 ["Size"]
-       39 GETUPVAL                         R2 2
-       40 GETTABLEKS                       R2 R2 K14 ["adornInstanceWithRotate"]
-       42 GETUPVAL                         R3 1
-       43 CALL                             R2 1 0
-       44 RETURN                           R0 0
+       15 GETTABLEKS                       R3 R3 K7 ["CoreGui"]
+       17 CALL                             R1 2 1
+       18 SETUPVAL                         R1 1
+       19 GETUPVAL                         R1 1
+       20 LOADK                            R2 K8 ["RotateAdornPart"]
+       21 SETTABLEKS                       R2 R1 K9 ["Name"]
+       23 GETUPVAL                         R1 0
+       24 GETTABLEKS                       R1 R1 K10 ["getFilteredSelectionMetapart"]
+       26 CALL                             R1 0 1
+       27 GETUPVAL                         R2 1
+       28 GETTABLEKS                       R3 R1 K11 ["CFrame"]
+       30 SETTABLEKS                       R3 R2 K11 ["CFrame"]
+       32 GETUPVAL                         R2 1
+       33 GETTABLEKS                       R3 R1 K12 ["Size"]
+       35 SETTABLEKS                       R3 R2 K12 ["Size"]
+       37 GETUPVAL                         R2 2
+       38 GETTABLEKS                       R2 R2 K13 ["adornInstanceWithRotate"]
+       40 GETUPVAL                         R3 1
+       41 CALL                             R2 1 0
+       42 RETURN                           R0 0
 
 PROTO_18:
         0 GETUPVAL                         R0 0
@@ -4905,9 +4903,9 @@ PROTO_74:
       346 MOVE                             R18 R6
       347 CALL                             R17 1 1
       348 MOVE                             R6 R17
-      349 JUMPIFNOT                        R1 ; [+935]
+      349 JUMPIFNOT                        R1 ; [+933]
       350 GETUPVAL                         R17 11
-      351 JUMPIF                           R17 ; [+933]
+      351 JUMPIF                           R17 ; [+931]
       352 GETUPVAL                         R18 12
       353 GETTABLEKS                       R18 R18 K10 ["CFrame"]
       355 LOADK                            R20 K45 [{0, 1, 0}]
@@ -4957,7 +4955,7 @@ PROTO_74:
       417 CALL                             R20 1 1
       418 MOVE                             R21 R2
       419 CALL                             R19 2 1
-      420 JUMPIFNOT                        R19 ; [+810]
+      420 JUMPIFNOT                        R19 ; [+808]
       421 GETUPVAL                         R20 2
       422 GETTABLEKS                       R20 R20 K10 ["CFrame"]
       424 GETTABLEKS                       R20 R20 K17 ["p"]
@@ -5338,308 +5336,304 @@ PROTO_74:
       941 GETUPVAL                         R44 2
       942 SETTABLEKS                       R21 R44 K10 ["CFrame"]
       944 GETIMPORT                        R44 K76 [game]
-      946 LOADK                            R46 K79 ["Selection"]
-      947 NAMECALL                         R44 R44 K80 ["GetService"]
-      949 CALL                             R44 2 1
-      950 NAMECALL                         R44 R44 K81 ["Get"]
-      952 CALL                             R44 1 1
-      953 GETTABLEN                        R47 R34 1
-      954 FASTCALL2                        TABLE_INSERT R44 R47 ; [+4]
-      956 MOVE                             R46 R44
-      957 GETIMPORT                        R45 K50 [table.insert]
-      959 CALL                             R45 2 0
-      960 GETUPVAL                         R46 2
-      961 MOVE                             R47 R44
-      962 JUMPIF                           R47 ; [+2]
-      963 NEWTABLE                         R47 0 0
-      965 GETUPVAL                         R50 16
-      966 GETTABLEKS                       R50 R50 K82 ["moveUntilCollide"]
-      968 MOVE                             R51 R46
-      969 MOVE                             R52 R47
-      970 MOVE                             R53 R41
-      971 LOADK                            R54 K83 [0.0002]
-      972 MOVE                             R55 R42
-      973 CALL                             R50 5 1
-      974 MOVE                             R45 R50
-      975 JUMPIF                           R45 ; [+26]
-      976 GETUPVAL                         R45 2
-      977 GETTABLEKS                       R45 R45 K10 ["CFrame"]
-      979 GETTABLEKS                       R45 R45 K17 ["p"]
-      981 GETUPVAL                         R46 2
-      982 SETTABLEKS                       R18 R46 K10 ["CFrame"]
-      984 GETUPVAL                         R47 2
-      985 GETTABLEKS                       R47 R47 K10 ["CFrame"]
-      987 GETTABLEKS                       R47 R47 K17 ["p"]
-      989 SUB                              R46 R47 R45
-      990 GETTABLEKS                       R46 R46 K54 ["Unit"]
-      992 GETUPVAL                         R47 2
-      993 GETTABLEN                        R48 R34 2
-      994 GETUPVAL                         R49 16
-      995 GETTABLEKS                       R49 R49 K57 ["SafeMove"]
-      997 MOVE                             R50 R47
-      998 MOVE                             R51 R2
-      999 MOVE                             R52 R48
-     1000 CALL                             R49 3 0
-     1001 JUMP                             ; [+11]
-     1002 GETUPVAL                         R45 17
-     1003 GETTABLEKS                       R45 R45 K58 ["distanceVector3"]
-     1005 GETUPVAL                         R46 2
-     1006 GETTABLEKS                       R46 R46 K10 ["CFrame"]
-     1008 GETTABLEKS                       R46 R46 K17 ["p"]
-     1010 GETTABLEKS                       R47 R21 K17 ["p"]
-     1012 CALL                             R45 2 1
-     1013 LOADNIL                          R45
-     1014 GETTABLEN                        R46 R34 1
-     1015 GETTABLEKS                       R46 R46 K10 ["CFrame"]
-     1017 GETUPVAL                         R48 2
-     1018 GETTABLEKS                       R48 R48 K10 ["CFrame"]
-     1020 GETTABLEKS                       R48 R48 K17 ["p"]
-     1022 NAMECALL                         R46 R46 K12 ["pointToObjectSpace"]
-     1024 CALL                             R46 2 1
-     1025 GETGLOBAL                        R47 K84 ["vector3LessThanOrEqualTo"]
-     1027 MOVE                             R48 R46
-     1028 MOVE                             R49 R36
-     1029 CALL                             R47 2 1
-     1030 GETGLOBAL                        R48 K85 ["vector3GreaterThanOrEqualTo"]
-     1032 MOVE                             R49 R46
-     1033 MOVE                             R50 R35
-     1034 CALL                             R48 2 1
-     1035 JUMPIFNOT                        R47 ; [+28]
-     1036 JUMPIFNOT                        R48 ; [+27]
-     1037 GETUPVAL                         R49 15
-     1038 GETTABLEKS                       R49 R49 K52 ["itemsHasItemNotInList"]
-     1040 GETUPVAL                         R50 2
-     1041 NAMECALL                         R50 R50 K53 ["GetTouchingParts"]
-     1043 CALL                             R50 1 1
-     1044 MOVE                             R51 R2
-     1045 CALL                             R49 2 1
-     1046 JUMPIF                           R49 ; [+12]
-     1047 GETUPVAL                         R51 2
-     1048 GETTABLEKS                       R51 R51 K10 ["CFrame"]
-     1050 GETTABLEKS                       R51 R51 K17 ["p"]
-     1052 FASTCALL2                        TABLE_INSERT R28 R51 ; [+4]
-     1054 MOVE                             R50 R28
-     1055 GETIMPORT                        R49 K50 [table.insert]
-     1057 CALL                             R49 2 0
-     1058 JUMP                             ; [+5]
-     1059 GETUPVAL                         R49 2
-     1060 GETTABLEKS                       R49 R49 K10 ["CFrame"]
-     1062 GETTABLEKS                       R45 R49 K17 ["p"]
-     1064 GETUPVAL                         R49 2
-     1065 SETTABLEKS                       R18 R49 K10 ["CFrame"]
-     1067 GETUPVAL                         R49 2
-     1068 GETTABLEN                        R50 R34 2
-     1069 GETUPVAL                         R51 16
-     1070 GETTABLEKS                       R51 R51 K57 ["SafeMove"]
-     1072 MOVE                             R52 R49
-     1073 MOVE                             R53 R2
-     1074 MOVE                             R54 R50
-     1075 CALL                             R51 3 0
-     1076 GETTABLEN                        R49 R34 1
-     1077 GETTABLEKS                       R49 R49 K10 ["CFrame"]
-     1079 GETUPVAL                         R51 2
-     1080 GETTABLEKS                       R51 R51 K10 ["CFrame"]
-     1082 GETTABLEKS                       R51 R51 K17 ["p"]
-     1084 NAMECALL                         R49 R49 K12 ["pointToObjectSpace"]
-     1086 CALL                             R49 2 1
-     1087 MOVE                             R46 R49
-     1088 GETGLOBAL                        R49 K84 ["vector3LessThanOrEqualTo"]
-     1090 MOVE                             R50 R46
-     1091 MOVE                             R51 R36
-     1092 CALL                             R49 2 1
-     1093 JUMPIFNOT                        R49 ; [+27]
-     1094 GETGLOBAL                        R49 K85 ["vector3GreaterThanOrEqualTo"]
-     1096 MOVE                             R50 R46
-     1097 MOVE                             R51 R35
-     1098 CALL                             R49 2 1
-     1099 JUMPIFNOT                        R49 ; [+21]
-     1100 GETUPVAL                         R49 15
-     1101 GETTABLEKS                       R49 R49 K52 ["itemsHasItemNotInList"]
-     1103 GETUPVAL                         R50 2
-     1104 NAMECALL                         R50 R50 K53 ["GetTouchingParts"]
-     1106 CALL                             R50 1 1
-     1107 MOVE                             R51 R2
-     1108 CALL                             R49 2 1
-     1109 JUMPIF                           R49 ; [+11]
-     1110 GETUPVAL                         R51 2
-     1111 GETTABLEKS                       R51 R51 K10 ["CFrame"]
-     1113 GETTABLEKS                       R51 R51 K17 ["p"]
-     1115 FASTCALL2                        TABLE_INSERT R28 R51 ; [+4]
-     1117 MOVE                             R50 R28
-     1118 GETIMPORT                        R49 K50 [table.insert]
-     1120 CALL                             R49 2 0
-     1121 GETGLOBAL                        R49 K86 ["getDirectedNormalsFromPart"]
-     1123 GETUPVAL                         R50 2
-     1124 GETTABLEN                        R51 R34 2
-     1125 CALL                             R49 2 1
-     1126 JUMPIFNOT                        R45 ; [+67]
-     1127 GETIMPORT                        R50 K65 [pairs]
-     1129 MOVE                             R51 R49
-     1130 CALL                             R50 1 3
-     1131 FORGPREP_NEXT                    R50
-     1132 GETUPVAL                         R55 15
-     1133 GETTABLEKS                       R55 R55 K87 ["itemExistsInList"]
-     1135 MOVE                             R56 R54
-     1136 MOVE                             R57 R29
-     1137 CALL                             R55 2 1
-     1138 JUMPIF                           R55 ; [+53]
-     1139 FASTCALL2                        TABLE_INSERT R29 R54 ; [+5]
-     1141 MOVE                             R56 R29
-     1142 MOVE                             R57 R54
-     1143 GETIMPORT                        R55 K50 [table.insert]
-     1145 CALL                             R55 2 0
-     1146 GETGLOBAL                        R55 K16 ["setPartPosition"]
-     1148 GETUPVAL                         R56 2
-     1149 MOVE                             R57 R45
-     1150 CALL                             R55 2 0
-     1151 GETUPVAL                         R55 2
-     1152 GETUPVAL                         R56 16
-     1153 GETTABLEKS                       R56 R56 K57 ["SafeMove"]
-     1155 MOVE                             R57 R55
-     1156 MOVE                             R58 R2
-     1157 MOVE                             R59 R54
-     1158 CALL                             R56 3 0
-     1159 GETTABLEN                        R55 R34 1
-     1160 GETTABLEKS                       R55 R55 K10 ["CFrame"]
-     1162 GETUPVAL                         R57 2
-     1163 GETTABLEKS                       R57 R57 K10 ["CFrame"]
-     1165 GETTABLEKS                       R57 R57 K17 ["p"]
-     1167 NAMECALL                         R55 R55 K12 ["pointToObjectSpace"]
-     1169 CALL                             R55 2 1
-     1170 MOVE                             R46 R55
-     1171 GETUPVAL                         R55 15
-     1172 GETTABLEKS                       R55 R55 K52 ["itemsHasItemNotInList"]
-     1174 GETUPVAL                         R56 2
-     1175 NAMECALL                         R56 R56 K53 ["GetTouchingParts"]
-     1177 CALL                             R56 1 1
-     1178 MOVE                             R57 R2
-     1179 CALL                             R55 2 1
-     1180 JUMPIF                           R55 ; [+11]
-     1181 GETUPVAL                         R57 2
-     1182 GETTABLEKS                       R57 R57 K10 ["CFrame"]
-     1184 GETTABLEKS                       R57 R57 K17 ["p"]
-     1186 FASTCALL2                        TABLE_INSERT R28 R57 ; [+4]
-     1188 MOVE                             R56 R28
-     1189 GETIMPORT                        R55 K50 [table.insert]
-     1191 CALL                             R55 2 0
-     1192 FORGLOOP                         R50 2 ; [-61]
-     1194 FORGLOOP                         R30 2 ; [-542]
-     1196 GETIMPORT                        R30 K63 [tick]
-     1198 CALL                             R30 0 1
-     1199 GETTABLEKS                       R31 R4 K17 ["p"]
-     1201 GETUPVAL                         R32 17
-     1202 GETTABLEKS                       R32 R32 K58 ["distanceVector3"]
-     1204 MOVE                             R33 R31
-     1205 GETTABLEKS                       R34 R18 K17 ["p"]
-     1207 CALL                             R32 2 1
-     1208 GETIMPORT                        R33 K65 [pairs]
-     1210 MOVE                             R34 R28
-     1211 CALL                             R33 1 3
-     1212 FORGPREP_NEXT                    R33
-     1213 GETUPVAL                         R38 17
-     1214 GETTABLEKS                       R38 R38 K58 ["distanceVector3"]
-     1216 MOVE                             R39 R37
-     1217 GETTABLEKS                       R40 R18 K17 ["p"]
-     1219 CALL                             R38 2 1
-     1220 JUMPIFNOTLT                      R38 R32 ; [+3]
-     1222 MOVE                             R32 R38
-     1223 MOVE                             R31 R37
-     1224 FORGLOOP                         R33 2 ; [-12]
-     1226 GETGLOBAL                        R33 K16 ["setPartPosition"]
-     1228 GETUPVAL                         R34 2
-     1229 MOVE                             R35 R31
-     1230 CALL                             R33 2 0
-     1231 GETUPVAL                         R19 17
-     1232 GETTABLEKS                       R19 R19 K58 ["distanceVector3"]
-     1234 GETUPVAL                         R20 2
-     1235 GETTABLEKS                       R20 R20 K10 ["CFrame"]
-     1237 GETTABLEKS                       R20 R20 K17 ["p"]
-     1239 GETTABLEKS                       R21 R18 K17 ["p"]
-     1241 CALL                             R19 2 1
-     1242 GETUPVAL                         R20 17
-     1243 GETTABLEKS                       R20 R20 K58 ["distanceVector3"]
-     1245 GETTABLEKS                       R21 R4 K17 ["p"]
-     1247 GETTABLEKS                       R22 R18 K17 ["p"]
-     1249 CALL                             R20 2 1
-     1250 JUMPIFNOTLT                      R20 R19 ; [+7]
-     1252 GETGLOBAL                        R19 K16 ["setPartPosition"]
-     1254 GETUPVAL                         R20 2
-     1255 GETTABLEKS                       R21 R4 K17 ["p"]
-     1257 CALL                             R19 2 0
-     1258 GETUPVAL                         R19 15
-     1259 GETTABLEKS                       R19 R19 K52 ["itemsHasItemNotInList"]
-     1261 GETUPVAL                         R20 2
-     1262 NAMECALL                         R20 R20 K53 ["GetTouchingParts"]
-     1264 CALL                             R20 1 1
-     1265 MOVE                             R21 R2
-     1266 CALL                             R19 2 1
-     1267 JUMPIFNOT                        R19 ; [+12]
-     1268 GETUPVAL                         R19 15
-     1269 GETTABLEKS                       R19 R19 K61 ["filterOutItems"]
-     1271 MOVE                             R20 R2
-     1272 GETUPVAL                         R21 2
-     1273 NAMECALL                         R21 R21 K53 ["GetTouchingParts"]
-     1275 CALL                             R21 1 -1
-     1276 CALL                             R19 -1 1
-     1277 GETUPVAL                         R20 2
-     1278 SETTABLEKS                       R4 R20 K10 ["CFrame"]
-     1280 GETUPVAL                         R19 2
-     1281 LOADNIL                          R20
-     1282 SETTABLEKS                       R20 R19 K51 ["Parent"]
-     1284 JUMP                             ; [+66]
-     1285 GETUPVAL                         R17 8
-     1286 GETTABLEKS                       R19 R6 K17 ["p"]
-     1288 NAMECALL                         R17 R17 K14 ["pointToWorldSpace"]
-     1290 CALL                             R17 2 1
-     1291 GETGLOBAL                        R18 K43 ["sanitizeVector3"]
-     1293 MOVE                             R19 R17
-     1294 CALL                             R18 1 1
-     1295 MOVE                             R17 R18
-     1296 GETUPVAL                         R18 2
-     1297 GETUPVAL                         R21 2
-     1298 GETTABLEKS                       R21 R21 K10 ["CFrame"]
-     1300 GETUPVAL                         R22 2
-     1301 GETTABLEKS                       R22 R22 K10 ["CFrame"]
-     1303 GETTABLEKS                       R22 R22 K17 ["p"]
-     1305 SUB                              R20 R21 R22
-     1306 ADD                              R19 R20 R17
-     1307 SETTABLEKS                       R19 R18 K10 ["CFrame"]
-     1309 GETUPVAL                         R18 11
-     1310 JUMPIFNOT                        R18 ; [+40]
-     1311 GETUPVAL                         R18 2
-     1312 GETTABLEKS                       R18 R18 K10 ["CFrame"]
-     1314 GETTABLEKS                       R18 R18 K17 ["p"]
-     1316 GETUPVAL                         R19 2
-     1317 GETIMPORT                        R20 K76 [game]
-     1319 GETTABLEKS                       R20 R20 K77 ["Workspace"]
-     1321 SETTABLEKS                       R20 R19 K51 ["Parent"]
-     1323 GETUPVAL                         R19 2
-     1324 GETIMPORT                        R20 K76 [game]
-     1326 LOADK                            R22 K79 ["Selection"]
-     1327 NAMECALL                         R20 R20 K80 ["GetService"]
-     1329 CALL                             R20 2 1
-     1330 NAMECALL                         R20 R20 K81 ["Get"]
-     1332 CALL                             R20 1 1
-     1333 GETUPVAL                         R21 16
-     1334 GETTABLEKS                       R21 R21 K57 ["SafeMove"]
-     1336 MOVE                             R22 R19
-     1337 MOVE                             R23 R20
-     1338 LOADK                            R24 K45 [{0, 1, 0}]
-     1339 CALL                             R21 3 0
+      946 GETTABLEKS                       R44 R44 K79 ["Selection"]
+      948 NAMECALL                         R44 R44 K80 ["Get"]
+      950 CALL                             R44 1 1
+      951 GETTABLEN                        R47 R34 1
+      952 FASTCALL2                        TABLE_INSERT R44 R47 ; [+4]
+      954 MOVE                             R46 R44
+      955 GETIMPORT                        R45 K50 [table.insert]
+      957 CALL                             R45 2 0
+      958 GETUPVAL                         R46 2
+      959 MOVE                             R47 R44
+      960 JUMPIF                           R47 ; [+2]
+      961 NEWTABLE                         R47 0 0
+      963 GETUPVAL                         R50 16
+      964 GETTABLEKS                       R50 R50 K81 ["moveUntilCollide"]
+      966 MOVE                             R51 R46
+      967 MOVE                             R52 R47
+      968 MOVE                             R53 R41
+      969 LOADK                            R54 K82 [0.0002]
+      970 MOVE                             R55 R42
+      971 CALL                             R50 5 1
+      972 MOVE                             R45 R50
+      973 JUMPIF                           R45 ; [+26]
+      974 GETUPVAL                         R45 2
+      975 GETTABLEKS                       R45 R45 K10 ["CFrame"]
+      977 GETTABLEKS                       R45 R45 K17 ["p"]
+      979 GETUPVAL                         R46 2
+      980 SETTABLEKS                       R18 R46 K10 ["CFrame"]
+      982 GETUPVAL                         R47 2
+      983 GETTABLEKS                       R47 R47 K10 ["CFrame"]
+      985 GETTABLEKS                       R47 R47 K17 ["p"]
+      987 SUB                              R46 R47 R45
+      988 GETTABLEKS                       R46 R46 K54 ["Unit"]
+      990 GETUPVAL                         R47 2
+      991 GETTABLEN                        R48 R34 2
+      992 GETUPVAL                         R49 16
+      993 GETTABLEKS                       R49 R49 K57 ["SafeMove"]
+      995 MOVE                             R50 R47
+      996 MOVE                             R51 R2
+      997 MOVE                             R52 R48
+      998 CALL                             R49 3 0
+      999 JUMP                             ; [+11]
+     1000 GETUPVAL                         R45 17
+     1001 GETTABLEKS                       R45 R45 K58 ["distanceVector3"]
+     1003 GETUPVAL                         R46 2
+     1004 GETTABLEKS                       R46 R46 K10 ["CFrame"]
+     1006 GETTABLEKS                       R46 R46 K17 ["p"]
+     1008 GETTABLEKS                       R47 R21 K17 ["p"]
+     1010 CALL                             R45 2 1
+     1011 LOADNIL                          R45
+     1012 GETTABLEN                        R46 R34 1
+     1013 GETTABLEKS                       R46 R46 K10 ["CFrame"]
+     1015 GETUPVAL                         R48 2
+     1016 GETTABLEKS                       R48 R48 K10 ["CFrame"]
+     1018 GETTABLEKS                       R48 R48 K17 ["p"]
+     1020 NAMECALL                         R46 R46 K12 ["pointToObjectSpace"]
+     1022 CALL                             R46 2 1
+     1023 GETGLOBAL                        R47 K83 ["vector3LessThanOrEqualTo"]
+     1025 MOVE                             R48 R46
+     1026 MOVE                             R49 R36
+     1027 CALL                             R47 2 1
+     1028 GETGLOBAL                        R48 K84 ["vector3GreaterThanOrEqualTo"]
+     1030 MOVE                             R49 R46
+     1031 MOVE                             R50 R35
+     1032 CALL                             R48 2 1
+     1033 JUMPIFNOT                        R47 ; [+28]
+     1034 JUMPIFNOT                        R48 ; [+27]
+     1035 GETUPVAL                         R49 15
+     1036 GETTABLEKS                       R49 R49 K52 ["itemsHasItemNotInList"]
+     1038 GETUPVAL                         R50 2
+     1039 NAMECALL                         R50 R50 K53 ["GetTouchingParts"]
+     1041 CALL                             R50 1 1
+     1042 MOVE                             R51 R2
+     1043 CALL                             R49 2 1
+     1044 JUMPIF                           R49 ; [+12]
+     1045 GETUPVAL                         R51 2
+     1046 GETTABLEKS                       R51 R51 K10 ["CFrame"]
+     1048 GETTABLEKS                       R51 R51 K17 ["p"]
+     1050 FASTCALL2                        TABLE_INSERT R28 R51 ; [+4]
+     1052 MOVE                             R50 R28
+     1053 GETIMPORT                        R49 K50 [table.insert]
+     1055 CALL                             R49 2 0
+     1056 JUMP                             ; [+5]
+     1057 GETUPVAL                         R49 2
+     1058 GETTABLEKS                       R49 R49 K10 ["CFrame"]
+     1060 GETTABLEKS                       R45 R49 K17 ["p"]
+     1062 GETUPVAL                         R49 2
+     1063 SETTABLEKS                       R18 R49 K10 ["CFrame"]
+     1065 GETUPVAL                         R49 2
+     1066 GETTABLEN                        R50 R34 2
+     1067 GETUPVAL                         R51 16
+     1068 GETTABLEKS                       R51 R51 K57 ["SafeMove"]
+     1070 MOVE                             R52 R49
+     1071 MOVE                             R53 R2
+     1072 MOVE                             R54 R50
+     1073 CALL                             R51 3 0
+     1074 GETTABLEN                        R49 R34 1
+     1075 GETTABLEKS                       R49 R49 K10 ["CFrame"]
+     1077 GETUPVAL                         R51 2
+     1078 GETTABLEKS                       R51 R51 K10 ["CFrame"]
+     1080 GETTABLEKS                       R51 R51 K17 ["p"]
+     1082 NAMECALL                         R49 R49 K12 ["pointToObjectSpace"]
+     1084 CALL                             R49 2 1
+     1085 MOVE                             R46 R49
+     1086 GETGLOBAL                        R49 K83 ["vector3LessThanOrEqualTo"]
+     1088 MOVE                             R50 R46
+     1089 MOVE                             R51 R36
+     1090 CALL                             R49 2 1
+     1091 JUMPIFNOT                        R49 ; [+27]
+     1092 GETGLOBAL                        R49 K84 ["vector3GreaterThanOrEqualTo"]
+     1094 MOVE                             R50 R46
+     1095 MOVE                             R51 R35
+     1096 CALL                             R49 2 1
+     1097 JUMPIFNOT                        R49 ; [+21]
+     1098 GETUPVAL                         R49 15
+     1099 GETTABLEKS                       R49 R49 K52 ["itemsHasItemNotInList"]
+     1101 GETUPVAL                         R50 2
+     1102 NAMECALL                         R50 R50 K53 ["GetTouchingParts"]
+     1104 CALL                             R50 1 1
+     1105 MOVE                             R51 R2
+     1106 CALL                             R49 2 1
+     1107 JUMPIF                           R49 ; [+11]
+     1108 GETUPVAL                         R51 2
+     1109 GETTABLEKS                       R51 R51 K10 ["CFrame"]
+     1111 GETTABLEKS                       R51 R51 K17 ["p"]
+     1113 FASTCALL2                        TABLE_INSERT R28 R51 ; [+4]
+     1115 MOVE                             R50 R28
+     1116 GETIMPORT                        R49 K50 [table.insert]
+     1118 CALL                             R49 2 0
+     1119 GETGLOBAL                        R49 K85 ["getDirectedNormalsFromPart"]
+     1121 GETUPVAL                         R50 2
+     1122 GETTABLEN                        R51 R34 2
+     1123 CALL                             R49 2 1
+     1124 JUMPIFNOT                        R45 ; [+67]
+     1125 GETIMPORT                        R50 K65 [pairs]
+     1127 MOVE                             R51 R49
+     1128 CALL                             R50 1 3
+     1129 FORGPREP_NEXT                    R50
+     1130 GETUPVAL                         R55 15
+     1131 GETTABLEKS                       R55 R55 K86 ["itemExistsInList"]
+     1133 MOVE                             R56 R54
+     1134 MOVE                             R57 R29
+     1135 CALL                             R55 2 1
+     1136 JUMPIF                           R55 ; [+53]
+     1137 FASTCALL2                        TABLE_INSERT R29 R54 ; [+5]
+     1139 MOVE                             R56 R29
+     1140 MOVE                             R57 R54
+     1141 GETIMPORT                        R55 K50 [table.insert]
+     1143 CALL                             R55 2 0
+     1144 GETGLOBAL                        R55 K16 ["setPartPosition"]
+     1146 GETUPVAL                         R56 2
+     1147 MOVE                             R57 R45
+     1148 CALL                             R55 2 0
+     1149 GETUPVAL                         R55 2
+     1150 GETUPVAL                         R56 16
+     1151 GETTABLEKS                       R56 R56 K57 ["SafeMove"]
+     1153 MOVE                             R57 R55
+     1154 MOVE                             R58 R2
+     1155 MOVE                             R59 R54
+     1156 CALL                             R56 3 0
+     1157 GETTABLEN                        R55 R34 1
+     1158 GETTABLEKS                       R55 R55 K10 ["CFrame"]
+     1160 GETUPVAL                         R57 2
+     1161 GETTABLEKS                       R57 R57 K10 ["CFrame"]
+     1163 GETTABLEKS                       R57 R57 K17 ["p"]
+     1165 NAMECALL                         R55 R55 K12 ["pointToObjectSpace"]
+     1167 CALL                             R55 2 1
+     1168 MOVE                             R46 R55
+     1169 GETUPVAL                         R55 15
+     1170 GETTABLEKS                       R55 R55 K52 ["itemsHasItemNotInList"]
+     1172 GETUPVAL                         R56 2
+     1173 NAMECALL                         R56 R56 K53 ["GetTouchingParts"]
+     1175 CALL                             R56 1 1
+     1176 MOVE                             R57 R2
+     1177 CALL                             R55 2 1
+     1178 JUMPIF                           R55 ; [+11]
+     1179 GETUPVAL                         R57 2
+     1180 GETTABLEKS                       R57 R57 K10 ["CFrame"]
+     1182 GETTABLEKS                       R57 R57 K17 ["p"]
+     1184 FASTCALL2                        TABLE_INSERT R28 R57 ; [+4]
+     1186 MOVE                             R56 R28
+     1187 GETIMPORT                        R55 K50 [table.insert]
+     1189 CALL                             R55 2 0
+     1190 FORGLOOP                         R50 2 ; [-61]
+     1192 FORGLOOP                         R30 2 ; [-540]
+     1194 GETIMPORT                        R30 K63 [tick]
+     1196 CALL                             R30 0 1
+     1197 GETTABLEKS                       R31 R4 K17 ["p"]
+     1199 GETUPVAL                         R32 17
+     1200 GETTABLEKS                       R32 R32 K58 ["distanceVector3"]
+     1202 MOVE                             R33 R31
+     1203 GETTABLEKS                       R34 R18 K17 ["p"]
+     1205 CALL                             R32 2 1
+     1206 GETIMPORT                        R33 K65 [pairs]
+     1208 MOVE                             R34 R28
+     1209 CALL                             R33 1 3
+     1210 FORGPREP_NEXT                    R33
+     1211 GETUPVAL                         R38 17
+     1212 GETTABLEKS                       R38 R38 K58 ["distanceVector3"]
+     1214 MOVE                             R39 R37
+     1215 GETTABLEKS                       R40 R18 K17 ["p"]
+     1217 CALL                             R38 2 1
+     1218 JUMPIFNOTLT                      R38 R32 ; [+3]
+     1220 MOVE                             R32 R38
+     1221 MOVE                             R31 R37
+     1222 FORGLOOP                         R33 2 ; [-12]
+     1224 GETGLOBAL                        R33 K16 ["setPartPosition"]
+     1226 GETUPVAL                         R34 2
+     1227 MOVE                             R35 R31
+     1228 CALL                             R33 2 0
+     1229 GETUPVAL                         R19 17
+     1230 GETTABLEKS                       R19 R19 K58 ["distanceVector3"]
+     1232 GETUPVAL                         R20 2
+     1233 GETTABLEKS                       R20 R20 K10 ["CFrame"]
+     1235 GETTABLEKS                       R20 R20 K17 ["p"]
+     1237 GETTABLEKS                       R21 R18 K17 ["p"]
+     1239 CALL                             R19 2 1
+     1240 GETUPVAL                         R20 17
+     1241 GETTABLEKS                       R20 R20 K58 ["distanceVector3"]
+     1243 GETTABLEKS                       R21 R4 K17 ["p"]
+     1245 GETTABLEKS                       R22 R18 K17 ["p"]
+     1247 CALL                             R20 2 1
+     1248 JUMPIFNOTLT                      R20 R19 ; [+7]
+     1250 GETGLOBAL                        R19 K16 ["setPartPosition"]
+     1252 GETUPVAL                         R20 2
+     1253 GETTABLEKS                       R21 R4 K17 ["p"]
+     1255 CALL                             R19 2 0
+     1256 GETUPVAL                         R19 15
+     1257 GETTABLEKS                       R19 R19 K52 ["itemsHasItemNotInList"]
+     1259 GETUPVAL                         R20 2
+     1260 NAMECALL                         R20 R20 K53 ["GetTouchingParts"]
+     1262 CALL                             R20 1 1
+     1263 MOVE                             R21 R2
+     1264 CALL                             R19 2 1
+     1265 JUMPIFNOT                        R19 ; [+12]
+     1266 GETUPVAL                         R19 15
+     1267 GETTABLEKS                       R19 R19 K61 ["filterOutItems"]
+     1269 MOVE                             R20 R2
+     1270 GETUPVAL                         R21 2
+     1271 NAMECALL                         R21 R21 K53 ["GetTouchingParts"]
+     1273 CALL                             R21 1 -1
+     1274 CALL                             R19 -1 1
+     1275 GETUPVAL                         R20 2
+     1276 SETTABLEKS                       R4 R20 K10 ["CFrame"]
+     1278 GETUPVAL                         R19 2
+     1279 LOADNIL                          R20
+     1280 SETTABLEKS                       R20 R19 K51 ["Parent"]
+     1282 JUMP                             ; [+64]
+     1283 GETUPVAL                         R17 8
+     1284 GETTABLEKS                       R19 R6 K17 ["p"]
+     1286 NAMECALL                         R17 R17 K14 ["pointToWorldSpace"]
+     1288 CALL                             R17 2 1
+     1289 GETGLOBAL                        R18 K43 ["sanitizeVector3"]
+     1291 MOVE                             R19 R17
+     1292 CALL                             R18 1 1
+     1293 MOVE                             R17 R18
+     1294 GETUPVAL                         R18 2
+     1295 GETUPVAL                         R21 2
+     1296 GETTABLEKS                       R21 R21 K10 ["CFrame"]
+     1298 GETUPVAL                         R22 2
+     1299 GETTABLEKS                       R22 R22 K10 ["CFrame"]
+     1301 GETTABLEKS                       R22 R22 K17 ["p"]
+     1303 SUB                              R20 R21 R22
+     1304 ADD                              R19 R20 R17
+     1305 SETTABLEKS                       R19 R18 K10 ["CFrame"]
+     1307 GETUPVAL                         R18 11
+     1308 JUMPIFNOT                        R18 ; [+38]
+     1309 GETUPVAL                         R18 2
+     1310 GETTABLEKS                       R18 R18 K10 ["CFrame"]
+     1312 GETTABLEKS                       R18 R18 K17 ["p"]
+     1314 GETUPVAL                         R19 2
+     1315 GETIMPORT                        R20 K76 [game]
+     1317 GETTABLEKS                       R20 R20 K77 ["Workspace"]
+     1319 SETTABLEKS                       R20 R19 K51 ["Parent"]
+     1321 GETUPVAL                         R19 2
+     1322 GETIMPORT                        R20 K76 [game]
+     1324 GETTABLEKS                       R20 R20 K79 ["Selection"]
+     1326 NAMECALL                         R20 R20 K80 ["Get"]
+     1328 CALL                             R20 1 1
+     1329 GETUPVAL                         R21 16
+     1330 GETTABLEKS                       R21 R21 K57 ["SafeMove"]
+     1332 MOVE                             R22 R19
+     1333 MOVE                             R23 R20
+     1334 LOADK                            R24 K45 [{0, 1, 0}]
+     1335 CALL                             R21 3 0
+     1336 GETUPVAL                         R19 2
+     1337 LOADNIL                          R20
+     1338 SETTABLEKS                       R20 R19 K51 ["Parent"]
      1340 GETUPVAL                         R19 2
-     1341 LOADNIL                          R20
-     1342 SETTABLEKS                       R20 R19 K51 ["Parent"]
-     1344 GETUPVAL                         R19 2
-     1345 GETTABLEKS                       R19 R19 K10 ["CFrame"]
-     1347 GETTABLEKS                       R19 R19 K17 ["p"]
-     1349 LOADB                            R20 0
-     1350 SETUPVAL                         R20 11
-     1351 GETTABLEKS                       R17 R5 K88 ["TranslateFromTo"]
-     1353 MOVE                             R18 R4
-     1354 GETUPVAL                         R19 2
-     1355 GETTABLEKS                       R19 R19 K10 ["CFrame"]
-     1357 CALL                             R17 2 0
-     1358 RETURN                           R0 0
+     1341 GETTABLEKS                       R19 R19 K10 ["CFrame"]
+     1343 GETTABLEKS                       R19 R19 K17 ["p"]
+     1345 LOADB                            R20 0
+     1346 SETUPVAL                         R20 11
+     1347 GETTABLEKS                       R17 R5 K87 ["TranslateFromTo"]
+     1349 MOVE                             R18 R4
+     1350 GETUPVAL                         R19 2
+     1351 GETTABLEKS                       R19 R19 K10 ["CFrame"]
+     1353 CALL                             R17 2 0
+     1354 RETURN                           R0 0
 
 PROTO_75:
         0 GETUPVAL                         R0 0
@@ -6050,7 +6044,7 @@ PROTO_76:
        77 JUMPIFNOTLT                      R3 R4 ; [+2]
        79 RETURN                           R0 0
        80 GETUPVAL                         R2 8
-       81 JUMPIFNOT                        R2 ; [+92]
+       81 JUMPIFNOT                        R2 ; [+90]
        82 GETGLOBAL                        R2 K14 ["rayPlaneIntersection"]
        84 MOVE                             R3 R0
        85 GETUPVAL                         R4 9
@@ -6059,106 +6053,104 @@ PROTO_76:
        88 GETIMPORT                        R2 K18 [RaycastParams.new]
        90 CALL                             R2 0 1
        91 GETIMPORT                        R3 K20 [game]
-       93 LOADK                            R5 K21 ["Selection"]
-       94 NAMECALL                         R3 R3 K22 ["GetService"]
-       96 CALL                             R3 2 1
-       97 NAMECALL                         R3 R3 K23 ["Get"]
-       99 CALL                             R3 1 1
-      100 SETTABLEKS                       R3 R2 K24 ["FilterDescendantsInstances"]
-      102 LOADB                            R3 1
-      103 SETTABLEKS                       R3 R2 K25 ["BruteForceAllSlow"]
-      105 GETIMPORT                        R3 K27 [workspace]
-      107 GETTABLEKS                       R5 R0 K11 ["Origin"]
-      109 GETTABLEKS                       R6 R0 K13 ["Direction"]
-      111 MOVE                             R7 R2
-      112 NAMECALL                         R3 R3 K28 ["Raycast"]
-      114 CALL                             R3 4 1
-      115 LOADNIL                          R4
-      116 JUMPIFNOT                        R3 ; [+3]
-      117 GETTABLEKS                       R4 R3 K29 ["Position"]
-      119 JUMP                             ; [+5]
-      120 GETTABLEKS                       R5 R0 K11 ["Origin"]
-      122 GETTABLEKS                       R6 R0 K13 ["Direction"]
-      124 ADD                              R4 R5 R6
-      125 GETIMPORT                        R5 K27 [workspace]
-      127 GETTABLEKS                       R5 R5 K30 ["CurrentCamera"]
-      129 GETTABLEKS                       R5 R5 K31 ["CoordinateFrame"]
-      131 GETTABLEKS                       R5 R5 K32 ["p"]
-      133 GETUPVAL                         R6 10
-      134 GETTABLEKS                       R6 R6 K33 ["distanceVector3"]
-      136 MOVE                             R7 R4
-      137 MOVE                             R8 R5
-      138 CALL                             R6 2 1
-      139 GETUPVAL                         R7 10
-      140 GETTABLEKS                       R7 R7 K33 ["distanceVector3"]
-      142 MOVE                             R8 R1
-      143 MOVE                             R9 R5
-      144 CALL                             R7 2 1
-      145 GETUPVAL                         R8 11
-      146 GETTABLEKS                       R8 R8 K34 ["fuzzyCompareVector3"]
-      148 GETTABLEKS                       R9 R0 K13 ["Direction"]
-      150 GETTABLEKS                       R9 R9 K15 ["Unit"]
-      152 SUB                              R10 R5 R1
-      153 GETTABLEKS                       R10 R10 K15 ["Unit"]
-      155 CALL                             R8 2 1
-      156 JUMPIFNOT                        R8 ; [+1]
-      157 LOADN                            R7 800
-      158 LOADN                            R8 2
-      159 JUMPIFNOTLT                      R7 R8 ; [+2]
-      161 LOADN                            R7 800
-      162 LOADN                            R8 500
-      163 JUMPIFNOTLT                      R8 R7 ; [+10]
-      165 LOADN                            R8 500
-      166 JUMPIFNOTLT                      R8 R6 ; [+7]
-      168 GETTABLEKS                       R9 R0 K13 ["Direction"]
-      170 GETTABLEKS                       R9 R9 K15 ["Unit"]
-      172 MULK                             R8 R9 K35 [30]
-      173 ADD                              R1 R5 R8
-      174 LOADK                            R2 K36 [{0, 0, 0}]
-      175 GETGLOBAL                        R3 K37 ["selectedPart"]
-      177 JUMPIFNOT                        R3 ; [+5]
-      178 GETGLOBAL                        R3 K37 ["selectedPart"]
-      180 GETTABLEKS                       R2 R3 K29 ["Position"]
-      182 JUMP                             ; [+16]
-      183 GETUPVAL                         R3 12
-      184 GETTABLEKS                       R3 R3 K38 ["getFilteredSelection"]
-      186 CALL                             R3 0 1
-      187 JUMPIFNOT                        R3 ; [+3]
-      188 LENGTH                           R4 R3
-      189 JUMPIFNOTEQKN                    R4 K39 [0] ; [+2]
-      191 RETURN                           R0 0
-      192 GETUPVAL                         R4 13
-      193 GETTABLEKS                       R4 R4 K40 ["convertToPart"]
-      195 GETTABLEN                        R5 R3 1
-      196 CALL                             R4 1 1
-      197 SETGLOBAL                        R4 K37 ["selectedPart"]
-      199 GETUPVAL                         R3 14
-      200 JUMPIF                           R3 ; [+1]
-      201 RETURN                           R0 0
-      202 GETUPVAL                         R3 3
-      203 JUMPIF                           R3 ; [+5]
-      204 GETGLOBAL                        R3 K41 ["analyticsRecordFreeformDragBegin"]
-      206 CALL                             R3 0 0
-      207 LOADB                            R3 1
-      208 SETUPVAL                         R3 3
-      209 GETGLOBAL                        R3 K42 ["analyticsRecordFreeformDragUpdate"]
-      211 MOVE                             R4 R1
-      212 CALL                             R3 1 0
-      213 GETGLOBAL                        R3 K43 ["movePart"]
-      215 GETUPVAL                         R5 14
-      216 SUB                              R4 R1 R5
-      217 GETUPVAL                         R5 15
-      218 GETTABLEKS                       R5 R5 K44 ["CollisionEnabled"]
-      220 CALL                             R3 2 0
-      221 GETUPVAL                         R4 16
-      222 GETGLOBAL                        R6 K37 ["selectedPart"]
-      224 GETTABLEKS                       R6 R6 K29 ["Position"]
-      226 SUB                              R5 R6 R2
-      227 ADD                              R3 R4 R5
-      228 SETUPVAL                         R3 16
-      229 GETGLOBAL                        R3 K45 ["updateInvisiblePart"]
-      231 CALL                             R3 0 0
-      232 RETURN                           R0 0
+       93 GETTABLEKS                       R3 R3 K21 ["Selection"]
+       95 NAMECALL                         R3 R3 K22 ["Get"]
+       97 CALL                             R3 1 1
+       98 SETTABLEKS                       R3 R2 K23 ["FilterDescendantsInstances"]
+      100 LOADB                            R3 1
+      101 SETTABLEKS                       R3 R2 K24 ["BruteForceAllSlow"]
+      103 GETIMPORT                        R3 K26 [workspace]
+      105 GETTABLEKS                       R5 R0 K11 ["Origin"]
+      107 GETTABLEKS                       R6 R0 K13 ["Direction"]
+      109 MOVE                             R7 R2
+      110 NAMECALL                         R3 R3 K27 ["Raycast"]
+      112 CALL                             R3 4 1
+      113 LOADNIL                          R4
+      114 JUMPIFNOT                        R3 ; [+3]
+      115 GETTABLEKS                       R4 R3 K28 ["Position"]
+      117 JUMP                             ; [+5]
+      118 GETTABLEKS                       R5 R0 K11 ["Origin"]
+      120 GETTABLEKS                       R6 R0 K13 ["Direction"]
+      122 ADD                              R4 R5 R6
+      123 GETIMPORT                        R5 K26 [workspace]
+      125 GETTABLEKS                       R5 R5 K29 ["CurrentCamera"]
+      127 GETTABLEKS                       R5 R5 K30 ["CoordinateFrame"]
+      129 GETTABLEKS                       R5 R5 K31 ["p"]
+      131 GETUPVAL                         R6 10
+      132 GETTABLEKS                       R6 R6 K32 ["distanceVector3"]
+      134 MOVE                             R7 R4
+      135 MOVE                             R8 R5
+      136 CALL                             R6 2 1
+      137 GETUPVAL                         R7 10
+      138 GETTABLEKS                       R7 R7 K32 ["distanceVector3"]
+      140 MOVE                             R8 R1
+      141 MOVE                             R9 R5
+      142 CALL                             R7 2 1
+      143 GETUPVAL                         R8 11
+      144 GETTABLEKS                       R8 R8 K33 ["fuzzyCompareVector3"]
+      146 GETTABLEKS                       R9 R0 K13 ["Direction"]
+      148 GETTABLEKS                       R9 R9 K15 ["Unit"]
+      150 SUB                              R10 R5 R1
+      151 GETTABLEKS                       R10 R10 K15 ["Unit"]
+      153 CALL                             R8 2 1
+      154 JUMPIFNOT                        R8 ; [+1]
+      155 LOADN                            R7 800
+      156 LOADN                            R8 2
+      157 JUMPIFNOTLT                      R7 R8 ; [+2]
+      159 LOADN                            R7 800
+      160 LOADN                            R8 500
+      161 JUMPIFNOTLT                      R8 R7 ; [+10]
+      163 LOADN                            R8 500
+      164 JUMPIFNOTLT                      R8 R6 ; [+7]
+      166 GETTABLEKS                       R9 R0 K13 ["Direction"]
+      168 GETTABLEKS                       R9 R9 K15 ["Unit"]
+      170 MULK                             R8 R9 K34 [30]
+      171 ADD                              R1 R5 R8
+      172 LOADK                            R2 K35 [{0, 0, 0}]
+      173 GETGLOBAL                        R3 K36 ["selectedPart"]
+      175 JUMPIFNOT                        R3 ; [+5]
+      176 GETGLOBAL                        R3 K36 ["selectedPart"]
+      178 GETTABLEKS                       R2 R3 K28 ["Position"]
+      180 JUMP                             ; [+16]
+      181 GETUPVAL                         R3 12
+      182 GETTABLEKS                       R3 R3 K37 ["getFilteredSelection"]
+      184 CALL                             R3 0 1
+      185 JUMPIFNOT                        R3 ; [+3]
+      186 LENGTH                           R4 R3
+      187 JUMPIFNOTEQKN                    R4 K38 [0] ; [+2]
+      189 RETURN                           R0 0
+      190 GETUPVAL                         R4 13
+      191 GETTABLEKS                       R4 R4 K39 ["convertToPart"]
+      193 GETTABLEN                        R5 R3 1
+      194 CALL                             R4 1 1
+      195 SETGLOBAL                        R4 K36 ["selectedPart"]
+      197 GETUPVAL                         R3 14
+      198 JUMPIF                           R3 ; [+1]
+      199 RETURN                           R0 0
+      200 GETUPVAL                         R3 3
+      201 JUMPIF                           R3 ; [+5]
+      202 GETGLOBAL                        R3 K40 ["analyticsRecordFreeformDragBegin"]
+      204 CALL                             R3 0 0
+      205 LOADB                            R3 1
+      206 SETUPVAL                         R3 3
+      207 GETGLOBAL                        R3 K41 ["analyticsRecordFreeformDragUpdate"]
+      209 MOVE                             R4 R1
+      210 CALL                             R3 1 0
+      211 GETGLOBAL                        R3 K42 ["movePart"]
+      213 GETUPVAL                         R5 14
+      214 SUB                              R4 R1 R5
+      215 GETUPVAL                         R5 15
+      216 GETTABLEKS                       R5 R5 K43 ["CollisionEnabled"]
+      218 CALL                             R3 2 0
+      219 GETUPVAL                         R4 16
+      220 GETGLOBAL                        R6 K36 ["selectedPart"]
+      222 GETTABLEKS                       R6 R6 K28 ["Position"]
+      224 SUB                              R5 R6 R2
+      225 ADD                              R3 R4 R5
+      226 SETUPVAL                         R3 16
+      227 GETGLOBAL                        R3 K44 ["updateInvisiblePart"]
+      229 CALL                             R3 0 0
+      230 RETURN                           R0 0
 
 PROTO_77:
         0 LOADNIL                          R1
@@ -6648,123 +6640,119 @@ PROTO_79:
        32 GETGLOBAL                        R0 K6 ["setWaypoint"]
        34 CALL                             R0 0 0
        35 GETUPVAL                         R0 5
-       36 JUMPIFNOT                        R0 ; [+53]
+       36 JUMPIFNOT                        R0 ; [+49]
        37 GETIMPORT                        R1 K8 [game]
-       39 LOADK                            R3 K9 ["Selection"]
-       40 NAMECALL                         R1 R1 K10 ["GetService"]
-       42 CALL                             R1 2 1
-       43 NAMECALL                         R1 R1 K11 ["Get"]
-       45 CALL                             R1 1 1
-       46 LENGTH                           R0 R1
-       47 JUMPIFNOTEQKN                    R0 K12 [1] ; [+21]
-       49 GETIMPORT                        R1 K8 [game]
-       51 LOADK                            R3 K9 ["Selection"]
-       52 NAMECALL                         R1 R1 K10 ["GetService"]
-       54 CALL                             R1 2 1
-       55 NAMECALL                         R1 R1 K11 ["Get"]
-       57 CALL                             R1 1 1
-       58 GETTABLEN                        R0 R1 1
-       59 LOADK                            R2 K13 ["BasePart"]
-       60 NAMECALL                         R0 R0 K14 ["IsA"]
-       62 CALL                             R0 2 1
-       63 JUMPIFNOT                        R0 ; [+5]
-       64 GETUPVAL                         R0 6
-       65 GETTABLEKS                       R0 R0 K15 ["setAllAdornVisibility"]
-       67 LOADB                            R1 1
-       68 CALL                             R0 1 0
-       69 LOADK                            R0 K16 [{0, 0, 0}]
-       70 SETUPVAL                         R0 7
-       71 LOADNIL                          R0
-       72 SETUPVAL                         R0 8
-       73 GETUPVAL                         R0 9
-       74 JUMPIFNOT                        R0 ; [+31]
-       75 GETUPVAL                         R0 10
-       76 GETTABLEKS                       R0 R0 K17 ["getFilteredSelection"]
-       78 CALL                             R0 0 1
-       79 GETIMPORT                        R1 K19 [workspace]
-       81 MOVE                             R3 R0
-       82 GETUPVAL                         R4 11
-       83 NAMECALL                         R4 R4 K20 ["GetJoinMode"]
-       85 CALL                             R4 1 -1
-       86 NAMECALL                         R1 R1 K21 ["JoinToOutsiders"]
-       88 CALL                             R1 -1 0
-       89 JUMP                             ; [+16]
-       90 GETUPVAL                         R0 12
-       91 JUMPIFNOT                        R0 ; [+14]
-       92 GETUPVAL                         R0 10
-       93 GETTABLEKS                       R0 R0 K17 ["getFilteredSelection"]
-       95 CALL                             R0 0 1
-       96 GETIMPORT                        R1 K19 [workspace]
-       98 MOVE                             R3 R0
-       99 GETUPVAL                         R4 11
-      100 NAMECALL                         R4 R4 K20 ["GetJoinMode"]
-      102 CALL                             R4 1 -1
-      103 NAMECALL                         R1 R1 K21 ["JoinToOutsiders"]
-      105 CALL                             R1 -1 0
+       39 GETTABLEKS                       R1 R1 K9 ["Selection"]
+       41 NAMECALL                         R1 R1 K10 ["Get"]
+       43 CALL                             R1 1 1
+       44 LENGTH                           R0 R1
+       45 JUMPIFNOTEQKN                    R0 K11 [1] ; [+19]
+       47 GETIMPORT                        R1 K8 [game]
+       49 GETTABLEKS                       R1 R1 K9 ["Selection"]
+       51 NAMECALL                         R1 R1 K10 ["Get"]
+       53 CALL                             R1 1 1
+       54 GETTABLEN                        R0 R1 1
+       55 LOADK                            R2 K12 ["BasePart"]
+       56 NAMECALL                         R0 R0 K13 ["IsA"]
+       58 CALL                             R0 2 1
+       59 JUMPIFNOT                        R0 ; [+5]
+       60 GETUPVAL                         R0 6
+       61 GETTABLEKS                       R0 R0 K14 ["setAllAdornVisibility"]
+       63 LOADB                            R1 1
+       64 CALL                             R0 1 0
+       65 LOADK                            R0 K15 [{0, 0, 0}]
+       66 SETUPVAL                         R0 7
+       67 LOADNIL                          R0
+       68 SETUPVAL                         R0 8
+       69 GETUPVAL                         R0 9
+       70 JUMPIFNOT                        R0 ; [+31]
+       71 GETUPVAL                         R0 10
+       72 GETTABLEKS                       R0 R0 K16 ["getFilteredSelection"]
+       74 CALL                             R0 0 1
+       75 GETIMPORT                        R1 K18 [workspace]
+       77 MOVE                             R3 R0
+       78 GETUPVAL                         R4 11
+       79 NAMECALL                         R4 R4 K19 ["GetJoinMode"]
+       81 CALL                             R4 1 -1
+       82 NAMECALL                         R1 R1 K20 ["JoinToOutsiders"]
+       84 CALL                             R1 -1 0
+       85 JUMP                             ; [+16]
+       86 GETUPVAL                         R0 12
+       87 JUMPIFNOT                        R0 ; [+14]
+       88 GETUPVAL                         R0 10
+       89 GETTABLEKS                       R0 R0 K16 ["getFilteredSelection"]
+       91 CALL                             R0 0 1
+       92 GETIMPORT                        R1 K18 [workspace]
+       94 MOVE                             R3 R0
+       95 GETUPVAL                         R4 11
+       96 NAMECALL                         R4 R4 K19 ["GetJoinMode"]
+       98 CALL                             R4 1 -1
+       99 NAMECALL                         R1 R1 K20 ["JoinToOutsiders"]
+      101 CALL                             R1 -1 0
+      102 LOADB                            R0 0
+      103 SETUPVAL                         R0 9
+      104 LOADB                            R0 0
+      105 SETUPVAL                         R0 13
       106 LOADB                            R0 0
-      107 SETUPVAL                         R0 9
+      107 SETUPVAL                         R0 12
       108 LOADB                            R0 0
-      109 SETUPVAL                         R0 13
-      110 LOADB                            R0 0
-      111 SETUPVAL                         R0 12
-      112 LOADB                            R0 0
-      113 SETUPVAL                         R0 5
-      114 LOADNIL                          R0
-      115 SETGLOBAL                        R0 K22 ["originalDragPartOrientation"]
-      117 GETUPVAL                         R0 14
-      118 JUMPIFNOT                        R0 ; [+36]
-      119 GETUPVAL                         R0 15
-      120 LOADB                            R1 0
-      121 SETTABLEKS                       R1 R0 K23 ["Visible"]
-      123 GETUPVAL                         R0 14
-      124 LOADNIL                          R1
-      125 SETTABLEKS                       R1 R0 K24 ["Parent"]
+      109 SETUPVAL                         R0 5
+      110 LOADNIL                          R0
+      111 SETGLOBAL                        R0 K21 ["originalDragPartOrientation"]
+      113 GETUPVAL                         R0 14
+      114 JUMPIFNOT                        R0 ; [+36]
+      115 GETUPVAL                         R0 15
+      116 LOADB                            R1 0
+      117 SETTABLEKS                       R1 R0 K22 ["Visible"]
+      119 GETUPVAL                         R0 14
+      120 LOADNIL                          R1
+      121 SETTABLEKS                       R1 R0 K23 ["Parent"]
+      123 GETUPVAL                         R0 15
+      124 GETUPVAL                         R1 14
+      125 SETTABLEKS                       R1 R0 K24 ["Adornee"]
       127 GETUPVAL                         R0 15
-      128 GETUPVAL                         R1 14
-      129 SETTABLEKS                       R1 R0 K25 ["Adornee"]
-      131 GETUPVAL                         R0 15
-      132 GETUPVAL                         R1 15
-      133 GETTABLEKS                       R1 R1 K25 ["Adornee"]
-      135 GETTABLEKS                       R1 R1 K26 ["Size"]
-      137 SETTABLEKS                       R1 R0 K26 ["Size"]
+      128 GETUPVAL                         R1 15
+      129 GETTABLEKS                       R1 R1 K24 ["Adornee"]
+      131 GETTABLEKS                       R1 R1 K25 ["Size"]
+      133 SETTABLEKS                       R1 R0 K25 ["Size"]
+      135 GETUPVAL                         R0 15
+      136 LOADB                            R1 1
+      137 SETTABLEKS                       R1 R0 K26 ["AlwaysOnTop"]
       139 GETUPVAL                         R0 15
-      140 LOADB                            R1 1
-      141 SETTABLEKS                       R1 R0 K27 ["AlwaysOnTop"]
-      143 GETUPVAL                         R0 15
-      144 GETUPVAL                         R2 14
-      145 GETTABLEKS                       R2 R2 K28 ["CFrame"]
-      147 GETUPVAL                         R3 14
-      148 GETTABLEKS                       R3 R3 K28 ["CFrame"]
-      150 GETTABLEKS                       R3 R3 K29 ["p"]
-      152 SUB                              R1 R2 R3
-      153 SETTABLEKS                       R1 R0 K28 ["CFrame"]
-      155 GETUPVAL                         R0 16
-      156 JUMPIFNOT                        R0 ; [+10]
-      157 GETUPVAL                         R0 6
-      158 GETTABLEKS                       R0 R0 K30 ["isPlaneSelectingModeOn"]
-      160 CALL                             R0 0 1
-      161 JUMPIFNOT                        R0 ; [+5]
-      162 GETGLOBAL                        R0 K31 ["selectDragPlane"]
-      164 CALL                             R0 0 0
-      165 LOADB                            R0 0
-      166 SETUPVAL                         R0 16
-      167 GETUPVAL                         R0 17
-      168 JUMPIFNOT                        R0 ; [+6]
-      169 GETUPVAL                         R0 17
-      170 NAMECALL                         R0 R0 K32 ["Destroy"]
-      172 CALL                             R0 1 0
-      173 LOADNIL                          R0
-      174 SETUPVAL                         R0 17
-      175 GETUPVAL                         R0 18
-      176 JUMPIFNOT                        R0 ; [+6]
-      177 GETUPVAL                         R0 18
-      178 NAMECALL                         R0 R0 K32 ["Destroy"]
-      180 CALL                             R0 1 0
-      181 LOADNIL                          R0
-      182 SETUPVAL                         R0 18
-      183 LOADNIL                          R0
-      184 SETUPVAL                         R0 19
-      185 RETURN                           R0 0
+      140 GETUPVAL                         R2 14
+      141 GETTABLEKS                       R2 R2 K27 ["CFrame"]
+      143 GETUPVAL                         R3 14
+      144 GETTABLEKS                       R3 R3 K27 ["CFrame"]
+      146 GETTABLEKS                       R3 R3 K28 ["p"]
+      148 SUB                              R1 R2 R3
+      149 SETTABLEKS                       R1 R0 K27 ["CFrame"]
+      151 GETUPVAL                         R0 16
+      152 JUMPIFNOT                        R0 ; [+10]
+      153 GETUPVAL                         R0 6
+      154 GETTABLEKS                       R0 R0 K29 ["isPlaneSelectingModeOn"]
+      156 CALL                             R0 0 1
+      157 JUMPIFNOT                        R0 ; [+5]
+      158 GETGLOBAL                        R0 K30 ["selectDragPlane"]
+      160 CALL                             R0 0 0
+      161 LOADB                            R0 0
+      162 SETUPVAL                         R0 16
+      163 GETUPVAL                         R0 17
+      164 JUMPIFNOT                        R0 ; [+6]
+      165 GETUPVAL                         R0 17
+      166 NAMECALL                         R0 R0 K31 ["Destroy"]
+      168 CALL                             R0 1 0
+      169 LOADNIL                          R0
+      170 SETUPVAL                         R0 17
+      171 GETUPVAL                         R0 18
+      172 JUMPIFNOT                        R0 ; [+6]
+      173 GETUPVAL                         R0 18
+      174 NAMECALL                         R0 R0 K31 ["Destroy"]
+      176 CALL                             R0 1 0
+      177 LOADNIL                          R0
+      178 SETUPVAL                         R0 18
+      179 LOADNIL                          R0
+      180 SETUPVAL                         R0 19
+      181 RETURN                           R0 0
 
 PROTO_80:
         0 JUMPIF                           R1 ; [+1]
@@ -6959,21 +6947,19 @@ PROTO_83:
         1 LOADNIL                          R1
         2 RETURN                           R1 1
         3 GETIMPORT                        R1 K1 [game]
-        5 LOADK                            R3 K2 ["Selection"]
-        6 NAMECALL                         R1 R1 K3 ["GetService"]
-        8 CALL                             R1 2 1
-        9 NAMECALL                         R1 R1 K4 ["Get"]
-       11 CALL                             R1 1 1
-       12 GETIMPORT                        R2 K6 [ipairs]
-       14 MOVE                             R3 R1
-       15 CALL                             R2 1 3
-       16 FORGPREP_INEXT                   R2
-       17 JUMPIFNOTEQ                      R6 R0 ; [+3]
-       19 LOADB                            R7 1
-       20 RETURN                           R7 1
-       21 FORGLOOP                         R2 2 [inext] ; [-5]
-       23 LOADB                            R2 0
-       24 RETURN                           R2 1
+        5 GETTABLEKS                       R1 R1 K2 ["Selection"]
+        7 NAMECALL                         R1 R1 K3 ["Get"]
+        9 CALL                             R1 1 1
+       10 GETIMPORT                        R2 K5 [ipairs]
+       12 MOVE                             R3 R1
+       13 CALL                             R2 1 3
+       14 FORGPREP_INEXT                   R2
+       15 JUMPIFNOTEQ                      R6 R0 ; [+3]
+       17 LOADB                            R7 1
+       18 RETURN                           R7 1
+       19 FORGLOOP                         R2 2 [inext] ; [-5]
+       21 LOADB                            R2 0
+       22 RETURN                           R2 1
 
 PROTO_84:
         0 JUMPIF                           R0 ; [+2]
@@ -7085,19 +7071,17 @@ PROTO_88:
         6 GETTABLEKS                       R1 R1 K1 ["itemExistsInList"]
         8 GETTABLEKS                       R2 R0 K0 ["Parent"]
        10 GETIMPORT                        R3 K3 [game]
-       12 LOADK                            R5 K4 ["Selection"]
-       13 NAMECALL                         R3 R3 K5 ["GetService"]
-       15 CALL                             R3 2 1
-       16 NAMECALL                         R3 R3 K6 ["Get"]
-       18 CALL                             R3 1 -1
-       19 CALL                             R1 -1 1
-       20 JUMPIFNOT                        R1 ; [+3]
-       21 GETTABLEKS                       R1 R0 K0 ["Parent"]
-       23 RETURN                           R1 1
-       24 GETGLOBAL                        R1 K7 ["isAncestorSelected"]
-       26 GETTABLEKS                       R2 R0 K0 ["Parent"]
-       28 CALL                             R1 1 -1
-       29 RETURN                           R1 -1
+       12 GETTABLEKS                       R3 R3 K4 ["Selection"]
+       14 NAMECALL                         R3 R3 K5 ["Get"]
+       16 CALL                             R3 1 -1
+       17 CALL                             R1 -1 1
+       18 JUMPIFNOT                        R1 ; [+3]
+       19 GETTABLEKS                       R1 R0 K0 ["Parent"]
+       21 RETURN                           R1 1
+       22 GETGLOBAL                        R1 K6 ["isAncestorSelected"]
+       24 GETTABLEKS                       R2 R0 K0 ["Parent"]
+       26 CALL                             R1 1 -1
+       27 RETURN                           R1 -1
 
 PROTO_89:
         0 LOADNIL                          R1
@@ -7128,237 +7112,229 @@ PROTO_89:
        35 GETTABLEKS                       R7 R7 K15 ["itemExistsInList"]
        37 MOVE                             R8 R4
        38 GETIMPORT                        R9 K6 [game]
-       40 LOADK                            R11 K16 ["Selection"]
-       41 NAMECALL                         R9 R9 K8 ["GetService"]
-       43 CALL                             R9 2 1
-       44 NAMECALL                         R9 R9 K17 ["Get"]
-       46 CALL                             R9 1 -1
-       47 CALL                             R7 -1 1
-       48 JUMPIFNOT                        R7 ; [+1]
-       49 LOADB                            R6 1
-       50 JUMPIFNOT                        R0 ; [+17]
-       51 GETGLOBAL                        R7 K18 ["findPartInstance"]
-       53 MOVE                             R8 R0
-       54 CALL                             R7 1 1
-       55 GETTABLEKS                       R8 R7 K19 ["CFrame"]
-       57 GETTABLEKS                       R5 R8 K20 ["p"]
-       59 JUMPIFNOT                        R7 ; [+1]
-       60 MOVE                             R4 R7
-       61 GETTABLEKS                       R8 R5 K21 ["y"]
-       63 LOADN                            R9 0
-       64 JUMPIFNOTLT                      R8 R9 ; [+3]
-       66 LOADK                            R8 K22 [{1, 0, 1}]
-       67 MUL                              R5 R5 R8
-       68 JUMPIFNOT                        R4 ; [+6]
-       69 GETTABLEKS                       R7 R4 K23 ["Locked"]
-       71 JUMPIFNOT                        R7 ; [+3]
-       72 GETUPVAL                         R7 3
-       73 JUMPIF                           R7 ; [+1]
-       74 LOADNIL                          R4
-       75 JUMPIFNOT                        R4 ; [+20]
-       76 GETUPVAL                         R7 4
-       77 GETIMPORT                        R9 K27 [Enum.KeyCode.LeftAlt]
-       79 NAMECALL                         R7 R7 K28 ["IsKeyDown"]
-       81 CALL                             R7 2 1
-       82 JUMPIF                           R7 ; [+13]
-       83 JUMPIF                           R6 ; [+12]
-       84 GETGLOBAL                        R7 K29 ["isAncestorSelected"]
-       86 MOVE                             R8 R4
-       87 CALL                             R7 1 1
-       88 JUMPIFNOT                        R7 ; [+2]
-       89 MOVE                             R4 R7
-       90 JUMP                             ; [+5]
-       91 GETGLOBAL                        R8 K30 ["getPVInstanceForPart"]
-       93 MOVE                             R9 R4
-       94 CALL                             R8 1 1
-       95 MOVE                             R4 R8
-       96 LOADB                            R7 0
-       97 JUMPIFNOT                        R4 ; [+218]
-       98 GETGLOBAL                        R8 K31 ["isInSelection"]
-      100 MOVE                             R9 R4
-      101 CALL                             R8 1 1
-      102 JUMPIF                           R8 ; [+51]
-      103 GETUPVAL                         R8 4
-      104 GETIMPORT                        R10 K27 [Enum.KeyCode.LeftAlt]
-      106 NAMECALL                         R8 R8 K28 ["IsKeyDown"]
-      108 CALL                             R8 2 1
-      109 JUMPIFNOT                        R8 ; [+27]
-      110 GETIMPORT                        R8 K6 [game]
-      112 LOADK                            R10 K16 ["Selection"]
-      113 NAMECALL                         R8 R8 K8 ["GetService"]
-      115 CALL                             R8 2 1
-      116 NAMECALL                         R8 R8 K17 ["Get"]
-      118 CALL                             R8 1 1
-      119 FASTCALL2                        TABLE_INSERT R8 R4 ; [+5]
-      121 MOVE                             R10 R8
-      122 MOVE                             R11 R4
-      123 GETIMPORT                        R9 K34 [table.insert]
-      125 CALL                             R9 2 0
-      126 GETIMPORT                        R9 K6 [game]
-      128 LOADK                            R11 K16 ["Selection"]
-      129 NAMECALL                         R9 R9 K8 ["GetService"]
-      131 CALL                             R9 2 1
-      132 MOVE                             R11 R8
-      133 NAMECALL                         R9 R9 K35 ["Set"]
-      135 CALL                             R9 2 0
-      136 JUMP                             ; [+15]
-      137 NEWTABLE                         R8 0 1
-      139 MOVE                             R9 R4
-      140 SETLIST                          R8 R9 1 [1]
-      142 GETIMPORT                        R9 K6 [game]
-      144 LOADK                            R11 K16 ["Selection"]
-      145 NAMECALL                         R9 R9 K8 ["GetService"]
-      147 CALL                             R9 2 1
-      148 MOVE                             R11 R8
-      149 NAMECALL                         R9 R9 K35 ["Set"]
-      151 CALL                             R9 2 0
-      152 LOADB                            R7 1
-      153 JUMP                             ; [+44]
-      154 GETUPVAL                         R8 4
-      155 GETIMPORT                        R10 K27 [Enum.KeyCode.LeftAlt]
-      157 NAMECALL                         R8 R8 K28 ["IsKeyDown"]
-      159 CALL                             R8 2 1
-      160 JUMPIFNOT                        R8 ; [+37]
-      161 NEWTABLE                         R8 0 0
-      163 GETIMPORT                        R9 K37 [ipairs]
-      165 GETIMPORT                        R10 K6 [game]
-      167 LOADK                            R12 K16 ["Selection"]
-      168 NAMECALL                         R10 R10 K8 ["GetService"]
-      170 CALL                             R10 2 1
-      171 NAMECALL                         R10 R10 K17 ["Get"]
-      173 CALL                             R10 1 -1
-      174 CALL                             R9 -1 3
-      175 FORGPREP_INEXT                   R9
-      176 JUMPIFEQ                         R13 R4 ; [+8]
-      178 FASTCALL2                        TABLE_INSERT R8 R13 ; [+5]
-      180 MOVE                             R15 R8
-      181 MOVE                             R16 R13
-      182 GETIMPORT                        R14 K34 [table.insert]
-      184 CALL                             R14 2 0
-      185 FORGLOOP                         R9 2 [inext] ; [-10]
-      187 GETIMPORT                        R9 K6 [game]
-      189 LOADK                            R11 K16 ["Selection"]
-      190 NAMECALL                         R9 R9 K8 ["GetService"]
-      192 CALL                             R9 2 1
-      193 MOVE                             R11 R8
-      194 NAMECALL                         R9 R9 K35 ["Set"]
-      196 CALL                             R9 2 0
-      197 LOADB                            R7 1
-      198 SETUPVAL                         R5 5
-      199 GETUPVAL                         R8 6
-      200 JUMPIFNOT                        R8 ; [+109]
-      201 GETUPVAL                         R8 7
-      202 JUMPIFNOT                        R8 ; [+107]
-      203 GETUPVAL                         R8 8
-      204 JUMPIFNOT                        R8 ; [+105]
-      205 GETUPVAL                         R8 9
-      206 GETTABLEKS                       R8 R8 K38 ["convertToPart"]
-      208 MOVE                             R9 R4
-      209 CALL                             R8 1 1
-      210 MOVE                             R4 R8
-      211 GETUPVAL                         R8 10
-      212 GETTABLEKS                       R8 R8 K19 ["CFrame"]
-      214 GETUPVAL                         R10 11
-      215 NAMECALL                         R8 R8 K39 ["pointToObjectSpace"]
-      217 CALL                             R8 2 1
-      218 GETUPVAL                         R10 10
-      219 GETTABLEKS                       R10 R10 K19 ["CFrame"]
-      221 MOVE                             R12 R5
-      222 NAMECALL                         R10 R10 K39 ["pointToObjectSpace"]
-      224 CALL                             R10 2 1
-      225 SUB                              R9 R10 R8
-      226 GETUPVAL                         R11 6
-      227 ADD                              R10 R11 R9
-      228 GETUPVAL                         R12 7
-      229 ADD                              R11 R12 R9
-      230 GETUPVAL                         R13 8
-      231 ADD                              R12 R13 R9
-      232 GETUPVAL                         R13 10
-      233 GETTABLEKS                       R13 R13 K19 ["CFrame"]
-      235 MOVE                             R15 R10
-      236 NAMECALL                         R13 R13 K40 ["pointToWorldSpace"]
-      238 CALL                             R13 2 1
-      239 MOVE                             R10 R13
-      240 GETUPVAL                         R13 10
-      241 GETTABLEKS                       R13 R13 K19 ["CFrame"]
-      243 MOVE                             R15 R11
-      244 NAMECALL                         R13 R13 K40 ["pointToWorldSpace"]
-      246 CALL                             R13 2 1
-      247 MOVE                             R11 R13
-      248 GETUPVAL                         R13 10
-      249 GETTABLEKS                       R13 R13 K19 ["CFrame"]
-      251 MOVE                             R15 R12
-      252 NAMECALL                         R13 R13 K40 ["pointToWorldSpace"]
-      254 CALL                             R13 2 1
-      255 MOVE                             R12 R13
-      256 GETGLOBAL                        R13 K41 ["createPlane"]
-      258 MOVE                             R14 R10
-      259 MOVE                             R15 R11
-      260 MOVE                             R16 R12
-      261 CALL                             R13 3 1
-      262 SETUPVAL                         R13 12
-      263 GETTABLEKS                       R15 R4 K19 ["CFrame"]
-      265 GETTABLEKS                       R16 R4 K19 ["CFrame"]
-      267 GETTABLEKS                       R16 R16 K20 ["p"]
-      269 SUB                              R14 R15 R16
-      270 GETUPVAL                         R15 5
-      271 ADD                              R13 R14 R15
-      272 GETUPVAL                         R15 10
-      273 GETTABLEKS                       R15 R15 K19 ["CFrame"]
-      275 GETUPVAL                         R16 10
-      276 GETTABLEKS                       R16 R16 K19 ["CFrame"]
-      278 GETTABLEKS                       R16 R16 K20 ["p"]
-      280 SUB                              R14 R15 R16
-      281 GETIMPORT                        R16 K42 [CFrame.new]
-      283 GETTABLEKS                       R17 R13 K20 ["p"]
-      285 CALL                             R16 1 1
-      286 MUL                              R15 R16 R14
-      287 GETUPVAL                         R16 4
-      288 GETIMPORT                        R18 K44 [Enum.KeyCode.LeftShift]
-      290 NAMECALL                         R16 R16 K28 ["IsKeyDown"]
-      292 CALL                             R16 2 1
-      293 JUMPIFNOT                        R16 ; [+16]
-      294 LOADB                            R16 1
-      295 SETUPVAL                         R16 13
-      296 GETUPVAL                         R16 14
-      297 GETTABLEKS                       R16 R16 K45 ["getFilteredSelectionMetapart"]
-      299 CALL                             R16 0 1
-      300 GETTABLEKS                       R21 R16 K19 ["CFrame"]
-      302 NAMECALL                         R19 R13 K46 ["toObjectSpace"]
-      304 CALL                             R19 2 -1
-      305 NAMECALL                         R17 R15 K47 ["toWorldSpace"]
-      307 CALL                             R17 -1 1
-      308 SETTABLEKS                       R17 R16 K19 ["CFrame"]
-      310 GETIMPORT                        R8 K50 [task.defer]
-      312 GETGLOBAL                        R9 K51 ["grabPart"]
-      314 CALL                             R8 1 0
-      315 JUMP                             ; [+27]
-      316 GETUPVAL                         R8 15
-      317 GETTABLEKS                       R8 R8 K52 ["startRubberbandDrag"]
-      319 GETIMPORT                        R9 K54 [Vector2.new]
-      321 GETUPVAL                         R10 1
-      322 GETTABLEKS                       R10 R10 K55 ["X"]
-      324 GETUPVAL                         R11 1
-      325 GETTABLEKS                       R11 R11 K56 ["Y"]
-      327 CALL                             R9 2 -1
-      328 CALL                             R8 -1 0
-      329 GETIMPORT                        R9 K6 [game]
-      331 LOADK                            R11 K16 ["Selection"]
-      332 NAMECALL                         R9 R9 K8 ["GetService"]
-      334 CALL                             R9 2 1
-      335 NAMECALL                         R9 R9 K17 ["Get"]
-      337 CALL                             R9 1 1
-      338 LENGTH                           R8 R9
-      339 LOADN                            R9 0
-      340 JUMPIFNOTLT                      R9 R8 ; [+2]
-      342 LOADB                            R7 1
-      343 GETGLOBAL                        R8 K57 ["analyticsSendClick"]
-      345 MOVE                             R9 R4
-      346 MOVE                             R10 R7
-      347 CALL                             R8 2 0
-      348 GETGLOBAL                        R8 K58 ["recreateAdornment"]
-      350 CALL                             R8 0 0
-      351 RETURN                           R0 0
+       40 GETTABLEKS                       R9 R9 K16 ["Selection"]
+       42 NAMECALL                         R9 R9 K17 ["Get"]
+       44 CALL                             R9 1 -1
+       45 CALL                             R7 -1 1
+       46 JUMPIFNOT                        R7 ; [+1]
+       47 LOADB                            R6 1
+       48 JUMPIFNOT                        R0 ; [+17]
+       49 GETGLOBAL                        R7 K18 ["findPartInstance"]
+       51 MOVE                             R8 R0
+       52 CALL                             R7 1 1
+       53 GETTABLEKS                       R8 R7 K19 ["CFrame"]
+       55 GETTABLEKS                       R5 R8 K20 ["p"]
+       57 JUMPIFNOT                        R7 ; [+1]
+       58 MOVE                             R4 R7
+       59 GETTABLEKS                       R8 R5 K21 ["y"]
+       61 LOADN                            R9 0
+       62 JUMPIFNOTLT                      R8 R9 ; [+3]
+       64 LOADK                            R8 K22 [{1, 0, 1}]
+       65 MUL                              R5 R5 R8
+       66 JUMPIFNOT                        R4 ; [+6]
+       67 GETTABLEKS                       R7 R4 K23 ["Locked"]
+       69 JUMPIFNOT                        R7 ; [+3]
+       70 GETUPVAL                         R7 3
+       71 JUMPIF                           R7 ; [+1]
+       72 LOADNIL                          R4
+       73 JUMPIFNOT                        R4 ; [+20]
+       74 GETUPVAL                         R7 4
+       75 GETIMPORT                        R9 K27 [Enum.KeyCode.LeftAlt]
+       77 NAMECALL                         R7 R7 K28 ["IsKeyDown"]
+       79 CALL                             R7 2 1
+       80 JUMPIF                           R7 ; [+13]
+       81 JUMPIF                           R6 ; [+12]
+       82 GETGLOBAL                        R7 K29 ["isAncestorSelected"]
+       84 MOVE                             R8 R4
+       85 CALL                             R7 1 1
+       86 JUMPIFNOT                        R7 ; [+2]
+       87 MOVE                             R4 R7
+       88 JUMP                             ; [+5]
+       89 GETGLOBAL                        R8 K30 ["getPVInstanceForPart"]
+       91 MOVE                             R9 R4
+       92 CALL                             R8 1 1
+       93 MOVE                             R4 R8
+       94 LOADB                            R7 0
+       95 JUMPIFNOT                        R4 ; [+214]
+       96 GETGLOBAL                        R8 K31 ["isInSelection"]
+       98 MOVE                             R9 R4
+       99 CALL                             R8 1 1
+      100 JUMPIF                           R8 ; [+49]
+      101 GETUPVAL                         R8 4
+      102 GETIMPORT                        R10 K27 [Enum.KeyCode.LeftAlt]
+      104 NAMECALL                         R8 R8 K28 ["IsKeyDown"]
+      106 CALL                             R8 2 1
+      107 JUMPIFNOT                        R8 ; [+25]
+      108 GETIMPORT                        R8 K6 [game]
+      110 GETTABLEKS                       R8 R8 K16 ["Selection"]
+      112 NAMECALL                         R8 R8 K17 ["Get"]
+      114 CALL                             R8 1 1
+      115 FASTCALL2                        TABLE_INSERT R8 R4 ; [+5]
+      117 MOVE                             R10 R8
+      118 MOVE                             R11 R4
+      119 GETIMPORT                        R9 K34 [table.insert]
+      121 CALL                             R9 2 0
+      122 GETIMPORT                        R9 K6 [game]
+      124 LOADK                            R11 K16 ["Selection"]
+      125 NAMECALL                         R9 R9 K8 ["GetService"]
+      127 CALL                             R9 2 1
+      128 MOVE                             R11 R8
+      129 NAMECALL                         R9 R9 K35 ["Set"]
+      131 CALL                             R9 2 0
+      132 JUMP                             ; [+15]
+      133 NEWTABLE                         R8 0 1
+      135 MOVE                             R9 R4
+      136 SETLIST                          R8 R9 1 [1]
+      138 GETIMPORT                        R9 K6 [game]
+      140 LOADK                            R11 K16 ["Selection"]
+      141 NAMECALL                         R9 R9 K8 ["GetService"]
+      143 CALL                             R9 2 1
+      144 MOVE                             R11 R8
+      145 NAMECALL                         R9 R9 K35 ["Set"]
+      147 CALL                             R9 2 0
+      148 LOADB                            R7 1
+      149 JUMP                             ; [+42]
+      150 GETUPVAL                         R8 4
+      151 GETIMPORT                        R10 K27 [Enum.KeyCode.LeftAlt]
+      153 NAMECALL                         R8 R8 K28 ["IsKeyDown"]
+      155 CALL                             R8 2 1
+      156 JUMPIFNOT                        R8 ; [+35]
+      157 NEWTABLE                         R8 0 0
+      159 GETIMPORT                        R9 K37 [ipairs]
+      161 GETIMPORT                        R10 K6 [game]
+      163 GETTABLEKS                       R10 R10 K16 ["Selection"]
+      165 NAMECALL                         R10 R10 K17 ["Get"]
+      167 CALL                             R10 1 -1
+      168 CALL                             R9 -1 3
+      169 FORGPREP_INEXT                   R9
+      170 JUMPIFEQ                         R13 R4 ; [+8]
+      172 FASTCALL2                        TABLE_INSERT R8 R13 ; [+5]
+      174 MOVE                             R15 R8
+      175 MOVE                             R16 R13
+      176 GETIMPORT                        R14 K34 [table.insert]
+      178 CALL                             R14 2 0
+      179 FORGLOOP                         R9 2 [inext] ; [-10]
+      181 GETIMPORT                        R9 K6 [game]
+      183 LOADK                            R11 K16 ["Selection"]
+      184 NAMECALL                         R9 R9 K8 ["GetService"]
+      186 CALL                             R9 2 1
+      187 MOVE                             R11 R8
+      188 NAMECALL                         R9 R9 K35 ["Set"]
+      190 CALL                             R9 2 0
+      191 LOADB                            R7 1
+      192 SETUPVAL                         R5 5
+      193 GETUPVAL                         R8 6
+      194 JUMPIFNOT                        R8 ; [+109]
+      195 GETUPVAL                         R8 7
+      196 JUMPIFNOT                        R8 ; [+107]
+      197 GETUPVAL                         R8 8
+      198 JUMPIFNOT                        R8 ; [+105]
+      199 GETUPVAL                         R8 9
+      200 GETTABLEKS                       R8 R8 K38 ["convertToPart"]
+      202 MOVE                             R9 R4
+      203 CALL                             R8 1 1
+      204 MOVE                             R4 R8
+      205 GETUPVAL                         R8 10
+      206 GETTABLEKS                       R8 R8 K19 ["CFrame"]
+      208 GETUPVAL                         R10 11
+      209 NAMECALL                         R8 R8 K39 ["pointToObjectSpace"]
+      211 CALL                             R8 2 1
+      212 GETUPVAL                         R10 10
+      213 GETTABLEKS                       R10 R10 K19 ["CFrame"]
+      215 MOVE                             R12 R5
+      216 NAMECALL                         R10 R10 K39 ["pointToObjectSpace"]
+      218 CALL                             R10 2 1
+      219 SUB                              R9 R10 R8
+      220 GETUPVAL                         R11 6
+      221 ADD                              R10 R11 R9
+      222 GETUPVAL                         R12 7
+      223 ADD                              R11 R12 R9
+      224 GETUPVAL                         R13 8
+      225 ADD                              R12 R13 R9
+      226 GETUPVAL                         R13 10
+      227 GETTABLEKS                       R13 R13 K19 ["CFrame"]
+      229 MOVE                             R15 R10
+      230 NAMECALL                         R13 R13 K40 ["pointToWorldSpace"]
+      232 CALL                             R13 2 1
+      233 MOVE                             R10 R13
+      234 GETUPVAL                         R13 10
+      235 GETTABLEKS                       R13 R13 K19 ["CFrame"]
+      237 MOVE                             R15 R11
+      238 NAMECALL                         R13 R13 K40 ["pointToWorldSpace"]
+      240 CALL                             R13 2 1
+      241 MOVE                             R11 R13
+      242 GETUPVAL                         R13 10
+      243 GETTABLEKS                       R13 R13 K19 ["CFrame"]
+      245 MOVE                             R15 R12
+      246 NAMECALL                         R13 R13 K40 ["pointToWorldSpace"]
+      248 CALL                             R13 2 1
+      249 MOVE                             R12 R13
+      250 GETGLOBAL                        R13 K41 ["createPlane"]
+      252 MOVE                             R14 R10
+      253 MOVE                             R15 R11
+      254 MOVE                             R16 R12
+      255 CALL                             R13 3 1
+      256 SETUPVAL                         R13 12
+      257 GETTABLEKS                       R15 R4 K19 ["CFrame"]
+      259 GETTABLEKS                       R16 R4 K19 ["CFrame"]
+      261 GETTABLEKS                       R16 R16 K20 ["p"]
+      263 SUB                              R14 R15 R16
+      264 GETUPVAL                         R15 5
+      265 ADD                              R13 R14 R15
+      266 GETUPVAL                         R15 10
+      267 GETTABLEKS                       R15 R15 K19 ["CFrame"]
+      269 GETUPVAL                         R16 10
+      270 GETTABLEKS                       R16 R16 K19 ["CFrame"]
+      272 GETTABLEKS                       R16 R16 K20 ["p"]
+      274 SUB                              R14 R15 R16
+      275 GETIMPORT                        R16 K42 [CFrame.new]
+      277 GETTABLEKS                       R17 R13 K20 ["p"]
+      279 CALL                             R16 1 1
+      280 MUL                              R15 R16 R14
+      281 GETUPVAL                         R16 4
+      282 GETIMPORT                        R18 K44 [Enum.KeyCode.LeftShift]
+      284 NAMECALL                         R16 R16 K28 ["IsKeyDown"]
+      286 CALL                             R16 2 1
+      287 JUMPIFNOT                        R16 ; [+16]
+      288 LOADB                            R16 1
+      289 SETUPVAL                         R16 13
+      290 GETUPVAL                         R16 14
+      291 GETTABLEKS                       R16 R16 K45 ["getFilteredSelectionMetapart"]
+      293 CALL                             R16 0 1
+      294 GETTABLEKS                       R21 R16 K19 ["CFrame"]
+      296 NAMECALL                         R19 R13 K46 ["toObjectSpace"]
+      298 CALL                             R19 2 -1
+      299 NAMECALL                         R17 R15 K47 ["toWorldSpace"]
+      301 CALL                             R17 -1 1
+      302 SETTABLEKS                       R17 R16 K19 ["CFrame"]
+      304 GETIMPORT                        R8 K50 [task.defer]
+      306 GETGLOBAL                        R9 K51 ["grabPart"]
+      308 CALL                             R8 1 0
+      309 JUMP                             ; [+25]
+      310 GETUPVAL                         R8 15
+      311 GETTABLEKS                       R8 R8 K52 ["startRubberbandDrag"]
+      313 GETIMPORT                        R9 K54 [Vector2.new]
+      315 GETUPVAL                         R10 1
+      316 GETTABLEKS                       R10 R10 K55 ["X"]
+      318 GETUPVAL                         R11 1
+      319 GETTABLEKS                       R11 R11 K56 ["Y"]
+      321 CALL                             R9 2 -1
+      322 CALL                             R8 -1 0
+      323 GETIMPORT                        R9 K6 [game]
+      325 GETTABLEKS                       R9 R9 K16 ["Selection"]
+      327 NAMECALL                         R9 R9 K17 ["Get"]
+      329 CALL                             R9 1 1
+      330 LENGTH                           R8 R9
+      331 LOADN                            R9 0
+      332 JUMPIFNOTLT                      R9 R8 ; [+2]
+      334 LOADB                            R7 1
+      335 GETGLOBAL                        R8 K57 ["analyticsSendClick"]
+      337 MOVE                             R9 R4
+      338 MOVE                             R10 R7
+      339 CALL                             R8 2 0
+      340 GETGLOBAL                        R8 K58 ["recreateAdornment"]
+      342 CALL                             R8 0 0
+      343 RETURN                           R0 0
 
 PROTO_90:
         0 GETGLOBAL                        R0 K0 ["removeDragPart"]

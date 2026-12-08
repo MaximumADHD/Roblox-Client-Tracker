@@ -137,11 +137,11 @@ PROTO_3:
        65 LOADNIL                          R14
        66 GETUPVAL                         R15 2
        67 CALL                             R15 0 1
-       68 JUMPIFNOT                        R15 ; [+74]
+       68 JUMPIFNOT                        R15 ; [+78]
        69 GETTABLEKS                       R15 R4 K18 ["ConditionalDropdownKey"]
-       71 JUMPIFNOT                        R15 ; [+71]
+       71 JUMPIFNOT                        R15 ; [+75]
        72 GETTABLEKS                       R15 R4 K19 ["ConditionalDropdownItems"]
-       74 JUMPIFNOT                        R15 ; [+68]
+       74 JUMPIFNOT                        R15 ; [+72]
        75 LOADNIL                          R15
        76 GETIMPORT                        R16 K10 [ipairs]
        78 MOVE                             R17 R7
@@ -153,7 +153,7 @@ PROTO_3:
        87 SUBK                             R15 R19 K6 [1]
        88 JUMP                             ; [+2]
        89 FORGLOOP                         R16 2 [inext] ; [-9]
-       91 JUMPIFNOT                        R15 ; [+51]
+       91 JUMPIFNOT                        R15 ; [+55]
        92 GETUPVAL                         R19 1
        93 ADDK                             R18 R19 K5 [20]
        94 MUL                              R17 R15 R18
@@ -169,155 +169,165 @@ PROTO_3:
       104 GETTABLEKS                       R19 R19 K22 ["createElement"]
       106 GETUPVAL                         R20 6
       107 DUPTABLE                         R21 K29 [{"Size", "Position", "Items", "SelectedIndex", "TextTruncate", "OnItemActivated"}]
-      108 GETIMPORT                        R22 K32 [UDim2.fromOffset]
-      110 MOVE                             R23 R18
-      111 LOADN                            R24 24
-      112 CALL                             R22 2 1
-      113 SETTABLEKS                       R22 R21 K23 ["Size"]
-      115 GETIMPORT                        R22 K32 [UDim2.fromOffset]
-      117 MOVE                             R23 R17
-      118 MOVE                             R24 R16
-      119 CALL                             R22 2 1
-      120 SETTABLEKS                       R22 R21 K24 ["Position"]
-      122 GETTABLEKS                       R22 R4 K19 ["ConditionalDropdownItems"]
-      124 SETTABLEKS                       R22 R21 K25 ["Items"]
-      126 GETTABLEKS                       R22 R0 K1 ["state"]
-      128 GETTABLEKS                       R22 R22 K33 ["selectedDropdownIndex"]
-      130 SETTABLEKS                       R22 R21 K26 ["SelectedIndex"]
-      132 GETIMPORT                        R22 K36 [Enum.TextTruncate.AtEnd]
-      134 SETTABLEKS                       R22 R21 K27 ["TextTruncate"]
-      136 NEWCLOSURE                       R22 P0
-      137 CAPTURE                          VAL R4
-      138 CAPTURE                          VAL R0
-      139 SETTABLEKS                       R22 R21 K28 ["OnItemActivated"]
-      141 CALL                             R19 2 1
-      142 MOVE                             R14 R19
-      143 GETUPVAL                         R15 5
-      144 GETTABLEKS                       R15 R15 K22 ["createElement"]
-      146 LOADK                            R16 K37 ["Frame"]
-      147 DUPTABLE                         R17 K40 [{["Size"], ["BackgroundTransparency"] = 1, ["LayoutOrder"]}]
-      148 GETIMPORT                        R18 K42 [UDim2.new]
-      150 LOADN                            R19 1
-      151 LOADN                            R20 0
-      152 LOADN                            R21 0
-      153 MOVE                             R22 R10
-      154 CALL                             R18 4 1
-      155 SETTABLEKS                       R18 R17 K23 ["Size"]
-      157 GETUPVAL                         R19 7
-      158 CALL                             R19 0 1
-      159 JUMPIFNOT                        R19 ; [+2]
-      160 LOADN                            R18 3
-      161 JUMP                             ; [+1]
-      162 LOADN                            R18 2
-      163 SETTABLEKS                       R18 R17 K39 ["LayoutOrder"]
-      165 DUPTABLE                         R18 K45 [{"Content", "InlineDropdown"}]
-      166 GETUPVAL                         R19 5
-      167 GETTABLEKS                       R19 R19 K22 ["createElement"]
-      169 LOADK                            R20 K37 ["Frame"]
-      170 DUPTABLE                         R21 K47 [{["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1}]
-      171 GETIMPORT                        R22 K42 [UDim2.new]
-      173 LOADN                            R23 0
-      174 MOVE                             R24 R11
-      175 LOADN                            R25 1
-      176 LOADN                            R26 0
-      177 CALL                             R22 4 1
-      178 SETTABLEKS                       R22 R21 K23 ["Size"]
-      180 GETUPVAL                         R23 0
-      181 CALL                             R23 0 1
-      182 JUMPIFNOT                        R23 ; [+6]
-      183 GETIMPORT                        R22 K49 [Vector2.new]
-      185 LOADN                            R23 0
-      186 LOADK                            R24 K50 [0.5]
-      187 CALL                             R22 2 1
-      188 JUMP                             ; [+5]
-      189 GETIMPORT                        R22 K49 [Vector2.new]
-      191 LOADK                            R23 K50 [0.5]
-      192 LOADK                            R24 K50 [0.5]
-      193 CALL                             R22 2 1
-      194 SETTABLEKS                       R22 R21 K46 ["AnchorPoint"]
-      196 GETUPVAL                         R23 0
-      197 CALL                             R23 0 1
-      198 JUMPIFNOT                        R23 ; [+6]
-      199 GETIMPORT                        R22 K52 [UDim2.fromScale]
-      201 LOADN                            R23 0
-      202 LOADK                            R24 K50 [0.5]
-      203 CALL                             R22 2 1
-      204 JUMP                             ; [+5]
-      205 GETIMPORT                        R22 K52 [UDim2.fromScale]
-      207 LOADK                            R23 K50 [0.5]
-      208 LOADK                            R24 K50 [0.5]
-      209 CALL                             R22 2 1
-      210 SETTABLEKS                       R22 R21 K24 ["Position"]
-      212 DUPTABLE                         R22 K56 [{"Layout", "Header", "RadioButtons"}]
-      213 GETUPVAL                         R23 5
-      214 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      216 LOADK                            R24 K57 ["UIListLayout"]
-      217 DUPTABLE                         R25 K63 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
-      218 GETIMPORT                        R26 K64 [Enum.SortOrder.LayoutOrder]
-      220 SETTABLEKS                       R26 R25 K58 ["SortOrder"]
-      222 GETIMPORT                        R26 K66 [Enum.FillDirection.Horizontal]
-      224 SETTABLEKS                       R26 R25 K59 ["FillDirection"]
-      226 GETIMPORT                        R26 K68 [UDim.new]
-      228 LOADN                            R27 0
-      229 LOADN                            R28 10
-      230 CALL                             R26 2 1
-      231 SETTABLEKS                       R26 R25 K60 ["Padding"]
-      233 GETUPVAL                         R27 0
-      234 CALL                             R27 0 1
-      235 JUMPIFNOT                        R27 ; [+3]
-      236 GETIMPORT                        R26 K70 [Enum.HorizontalAlignment.Left]
-      238 JUMP                             ; [+2]
-      239 GETIMPORT                        R26 K72 [Enum.HorizontalAlignment.Center]
-      241 SETTABLEKS                       R26 R25 K61 ["HorizontalAlignment"]
-      243 GETIMPORT                        R26 K74 [Enum.VerticalAlignment.Top]
-      245 SETTABLEKS                       R26 R25 K62 ["VerticalAlignment"]
-      247 CALL                             R23 2 1
-      248 SETTABLEKS                       R23 R22 K53 ["Layout"]
-      250 GETUPVAL                         R23 5
-      251 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      253 LOADK                            R24 K75 ["TextLabel"]
-      254 DUPTABLE                         R25 K81 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextYAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
-      255 GETIMPORT                        R26 K32 [UDim2.fromOffset]
-      257 MOVE                             R27 R8
-      258 LOADN                            R28 20
-      259 CALL                             R26 2 1
-      260 SETTABLEKS                       R26 R25 K23 ["Size"]
-      262 SETTABLEKS                       R6 R25 K12 ["Text"]
-      264 GETIMPORT                        R26 K82 [Enum.TextXAlignment.Left]
-      266 SETTABLEKS                       R26 R25 K76 ["TextXAlignment"]
-      268 GETIMPORT                        R26 K83 [Enum.TextYAlignment.Top]
-      270 SETTABLEKS                       R26 R25 K77 ["TextYAlignment"]
-      272 GETTABLEKS                       R26 R2 K84 ["textSize"]
-      274 SETTABLEKS                       R26 R25 K78 ["TextSize"]
-      276 SETTABLEKS                       R12 R25 K79 ["TextColor3"]
-      278 GETTABLEKS                       R26 R1 K85 ["font"]
-      280 SETTABLEKS                       R26 R25 K80 ["Font"]
-      282 CALL                             R23 2 1
-      283 SETTABLEKS                       R23 R22 K54 ["Header"]
-      285 GETUPVAL                         R23 5
-      286 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      288 GETUPVAL                         R24 8
-      289 DUPTABLE                         R25 K89 [{["Buttons"], ["SelectedKey"], ["Size"], ["FillDirection"], ["LayoutOrder"] = 2, ["OnClick"]}]
-      290 SETTABLEKS                       R13 R25 K86 ["Buttons"]
-      292 GETTABLEKS                       R26 R5 K90 ["selectedValue"]
-      294 SETTABLEKS                       R26 R25 K87 ["SelectedKey"]
-      296 GETIMPORT                        R26 K32 [UDim2.fromOffset]
-      298 MOVE                             R27 R9
-      299 MOVE                             R28 R10
-      300 CALL                             R26 2 1
-      301 SETTABLEKS                       R26 R25 K23 ["Size"]
-      303 GETIMPORT                        R26 K92 [Enum.FillDirection.Vertical]
-      305 SETTABLEKS                       R26 R25 K59 ["FillDirection"]
-      307 NEWCLOSURE                       R26 P1
-      308 CAPTURE                          VAL R0
-      309 SETTABLEKS                       R26 R25 K88 ["OnClick"]
-      311 CALL                             R23 2 1
-      312 SETTABLEKS                       R23 R22 K55 ["RadioButtons"]
-      314 CALL                             R19 3 1
-      315 SETTABLEKS                       R19 R18 K43 ["Content"]
-      317 SETTABLEKS                       R14 R18 K44 ["InlineDropdown"]
-      319 CALL                             R15 3 -1
-      320 RETURN                           R15 -1
+      108 GETIMPORT                        R22 K32 [UDim2.new]
+      110 LOADN                            R23 0
+      111 MOVE                             R24 R18
+      112 LOADN                            R25 0
+      113 LOADN                            R26 24
+      114 CALL                             R22 4 1
+      115 SETTABLEKS                       R22 R21 K23 ["Size"]
+      117 GETIMPORT                        R22 K32 [UDim2.new]
+      119 LOADN                            R23 0
+      120 MOVE                             R24 R17
+      121 LOADN                            R25 0
+      122 MOVE                             R26 R16
+      123 CALL                             R22 4 1
+      124 SETTABLEKS                       R22 R21 K24 ["Position"]
+      126 GETTABLEKS                       R22 R4 K19 ["ConditionalDropdownItems"]
+      128 SETTABLEKS                       R22 R21 K25 ["Items"]
+      130 GETTABLEKS                       R22 R0 K1 ["state"]
+      132 GETTABLEKS                       R22 R22 K33 ["selectedDropdownIndex"]
+      134 SETTABLEKS                       R22 R21 K26 ["SelectedIndex"]
+      136 GETIMPORT                        R22 K36 [Enum.TextTruncate.AtEnd]
+      138 SETTABLEKS                       R22 R21 K27 ["TextTruncate"]
+      140 NEWCLOSURE                       R22 P0
+      141 CAPTURE                          VAL R4
+      142 CAPTURE                          VAL R0
+      143 SETTABLEKS                       R22 R21 K28 ["OnItemActivated"]
+      145 CALL                             R19 2 1
+      146 MOVE                             R14 R19
+      147 GETUPVAL                         R15 5
+      148 GETTABLEKS                       R15 R15 K22 ["createElement"]
+      150 LOADK                            R16 K37 ["Frame"]
+      151 DUPTABLE                         R17 K40 [{["Size"], ["BackgroundTransparency"] = 1, ["LayoutOrder"]}]
+      152 GETIMPORT                        R18 K32 [UDim2.new]
+      154 LOADN                            R19 1
+      155 LOADN                            R20 0
+      156 LOADN                            R21 0
+      157 MOVE                             R22 R10
+      158 CALL                             R18 4 1
+      159 SETTABLEKS                       R18 R17 K23 ["Size"]
+      161 GETUPVAL                         R19 7
+      162 CALL                             R19 0 1
+      163 JUMPIFNOT                        R19 ; [+2]
+      164 LOADN                            R18 3
+      165 JUMP                             ; [+1]
+      166 LOADN                            R18 2
+      167 SETTABLEKS                       R18 R17 K39 ["LayoutOrder"]
+      169 DUPTABLE                         R18 K43 [{"Content", "InlineDropdown"}]
+      170 GETUPVAL                         R19 5
+      171 GETTABLEKS                       R19 R19 K22 ["createElement"]
+      173 LOADK                            R20 K37 ["Frame"]
+      174 DUPTABLE                         R21 K45 [{["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1}]
+      175 GETIMPORT                        R22 K32 [UDim2.new]
+      177 LOADN                            R23 0
+      178 MOVE                             R24 R11
+      179 LOADN                            R25 1
+      180 LOADN                            R26 0
+      181 CALL                             R22 4 1
+      182 SETTABLEKS                       R22 R21 K23 ["Size"]
+      184 GETUPVAL                         R23 0
+      185 CALL                             R23 0 1
+      186 JUMPIFNOT                        R23 ; [+6]
+      187 GETIMPORT                        R22 K47 [Vector2.new]
+      189 LOADN                            R23 0
+      190 LOADK                            R24 K48 [0.5]
+      191 CALL                             R22 2 1
+      192 JUMP                             ; [+5]
+      193 GETIMPORT                        R22 K47 [Vector2.new]
+      195 LOADK                            R23 K48 [0.5]
+      196 LOADK                            R24 K48 [0.5]
+      197 CALL                             R22 2 1
+      198 SETTABLEKS                       R22 R21 K44 ["AnchorPoint"]
+      200 GETUPVAL                         R23 0
+      201 CALL                             R23 0 1
+      202 JUMPIFNOT                        R23 ; [+8]
+      203 GETIMPORT                        R22 K32 [UDim2.new]
+      205 LOADN                            R23 0
+      206 LOADN                            R24 0
+      207 LOADK                            R25 K48 [0.5]
+      208 LOADN                            R26 0
+      209 CALL                             R22 4 1
+      210 JUMP                             ; [+5]
+      211 GETIMPORT                        R22 K50 [UDim2.fromScale]
+      213 LOADK                            R23 K48 [0.5]
+      214 LOADK                            R24 K48 [0.5]
+      215 CALL                             R22 2 1
+      216 SETTABLEKS                       R22 R21 K24 ["Position"]
+      218 DUPTABLE                         R22 K54 [{"Layout", "Header", "RadioButtons"}]
+      219 GETUPVAL                         R23 5
+      220 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      222 LOADK                            R24 K55 ["UIListLayout"]
+      223 DUPTABLE                         R25 K61 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
+      224 GETIMPORT                        R26 K62 [Enum.SortOrder.LayoutOrder]
+      226 SETTABLEKS                       R26 R25 K56 ["SortOrder"]
+      228 GETIMPORT                        R26 K64 [Enum.FillDirection.Horizontal]
+      230 SETTABLEKS                       R26 R25 K57 ["FillDirection"]
+      232 GETIMPORT                        R26 K66 [UDim.new]
+      234 LOADN                            R27 0
+      235 LOADN                            R28 10
+      236 CALL                             R26 2 1
+      237 SETTABLEKS                       R26 R25 K58 ["Padding"]
+      239 GETUPVAL                         R27 0
+      240 CALL                             R27 0 1
+      241 JUMPIFNOT                        R27 ; [+3]
+      242 GETIMPORT                        R26 K68 [Enum.HorizontalAlignment.Left]
+      244 JUMP                             ; [+2]
+      245 GETIMPORT                        R26 K70 [Enum.HorizontalAlignment.Center]
+      247 SETTABLEKS                       R26 R25 K59 ["HorizontalAlignment"]
+      249 GETIMPORT                        R26 K72 [Enum.VerticalAlignment.Top]
+      251 SETTABLEKS                       R26 R25 K60 ["VerticalAlignment"]
+      253 CALL                             R23 2 1
+      254 SETTABLEKS                       R23 R22 K51 ["Layout"]
+      256 GETUPVAL                         R23 5
+      257 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      259 LOADK                            R24 K73 ["TextLabel"]
+      260 DUPTABLE                         R25 K79 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextYAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
+      261 GETIMPORT                        R26 K32 [UDim2.new]
+      263 LOADN                            R27 0
+      264 MOVE                             R28 R8
+      265 LOADN                            R29 0
+      266 LOADN                            R30 20
+      267 CALL                             R26 4 1
+      268 SETTABLEKS                       R26 R25 K23 ["Size"]
+      270 SETTABLEKS                       R6 R25 K12 ["Text"]
+      272 GETIMPORT                        R26 K80 [Enum.TextXAlignment.Left]
+      274 SETTABLEKS                       R26 R25 K74 ["TextXAlignment"]
+      276 GETIMPORT                        R26 K81 [Enum.TextYAlignment.Top]
+      278 SETTABLEKS                       R26 R25 K75 ["TextYAlignment"]
+      280 GETTABLEKS                       R26 R2 K82 ["textSize"]
+      282 SETTABLEKS                       R26 R25 K76 ["TextSize"]
+      284 SETTABLEKS                       R12 R25 K77 ["TextColor3"]
+      286 GETTABLEKS                       R26 R1 K83 ["font"]
+      288 SETTABLEKS                       R26 R25 K78 ["Font"]
+      290 CALL                             R23 2 1
+      291 SETTABLEKS                       R23 R22 K52 ["Header"]
+      293 GETUPVAL                         R23 5
+      294 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      296 GETUPVAL                         R24 8
+      297 DUPTABLE                         R25 K87 [{["Buttons"], ["SelectedKey"], ["Size"], ["FillDirection"], ["LayoutOrder"] = 2, ["OnClick"]}]
+      298 SETTABLEKS                       R13 R25 K84 ["Buttons"]
+      300 GETTABLEKS                       R26 R5 K88 ["selectedValue"]
+      302 SETTABLEKS                       R26 R25 K85 ["SelectedKey"]
+      304 GETIMPORT                        R26 K32 [UDim2.new]
+      306 LOADN                            R27 0
+      307 MOVE                             R28 R9
+      308 LOADN                            R29 0
+      309 MOVE                             R30 R10
+      310 CALL                             R26 4 1
+      311 SETTABLEKS                       R26 R25 K23 ["Size"]
+      313 GETIMPORT                        R26 K90 [Enum.FillDirection.Vertical]
+      315 SETTABLEKS                       R26 R25 K57 ["FillDirection"]
+      317 NEWCLOSURE                       R26 P1
+      318 CAPTURE                          VAL R0
+      319 SETTABLEKS                       R26 R25 K86 ["OnClick"]
+      321 CALL                             R23 2 1
+      322 SETTABLEKS                       R23 R22 K53 ["RadioButtons"]
+      324 CALL                             R19 3 1
+      325 SETTABLEKS                       R19 R18 K41 ["Content"]
+      327 SETTABLEKS                       R14 R18 K42 ["InlineDropdown"]
+      329 CALL                             R15 3 -1
+      330 RETURN                           R15 -1
 
 PROTO_4:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -409,90 +419,92 @@ PROTO_6:
        66 SETTABLEKS                       R12 R11 K20 ["AnchorPoint"]
        68 GETUPVAL                         R13 3
        69 CALL                             R13 0 1
-       70 JUMPIFNOT                        R13 ; [+6]
-       71 GETIMPORT                        R12 K28 [UDim2.fromScale]
+       70 JUMPIFNOT                        R13 ; [+8]
+       71 GETIMPORT                        R12 K17 [UDim2.new]
        73 LOADN                            R13 0
-       74 LOADK                            R14 K26 [0.5]
-       75 CALL                             R12 2 1
-       76 JUMP                             ; [+5]
-       77 GETIMPORT                        R12 K28 [UDim2.fromScale]
-       79 LOADK                            R13 K26 [0.5]
-       80 LOADK                            R14 K26 [0.5]
-       81 CALL                             R12 2 1
-       82 SETTABLEKS                       R12 R11 K21 ["Position"]
-       84 DUPTABLE                         R12 K32 [{"Layout", "Label", "Dropdown"}]
-       85 GETUPVAL                         R13 0
-       86 GETTABLEKS                       R13 R13 K7 ["createElement"]
-       88 LOADK                            R14 K33 ["UIListLayout"]
-       89 DUPTABLE                         R15 K39 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
-       90 GETIMPORT                        R16 K41 [Enum.SortOrder.LayoutOrder]
-       92 SETTABLEKS                       R16 R15 K34 ["SortOrder"]
-       94 GETIMPORT                        R16 K43 [Enum.FillDirection.Horizontal]
-       96 SETTABLEKS                       R16 R15 K35 ["FillDirection"]
-       98 GETIMPORT                        R16 K45 [UDim.new]
-      100 LOADN                            R17 0
-      101 LOADN                            R18 10
-      102 CALL                             R16 2 1
-      103 SETTABLEKS                       R16 R15 K36 ["Padding"]
-      105 GETIMPORT                        R16 K47 [Enum.HorizontalAlignment.Left]
-      107 SETTABLEKS                       R16 R15 K37 ["HorizontalAlignment"]
-      109 GETIMPORT                        R16 K49 [Enum.VerticalAlignment.Center]
-      111 SETTABLEKS                       R16 R15 K38 ["VerticalAlignment"]
-      113 CALL                             R13 2 1
-      114 SETTABLEKS                       R13 R12 K29 ["Layout"]
-      116 GETUPVAL                         R13 0
-      117 GETTABLEKS                       R13 R13 K7 ["createElement"]
-      119 LOADK                            R14 K50 ["TextLabel"]
-      120 DUPTABLE                         R15 K55 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
-      121 GETIMPORT                        R16 K17 [UDim2.new]
-      123 LOADN                            R17 0
-      124 GETUPVAL                         R18 1
-      125 LOADN                            R19 1
-      126 LOADN                            R20 0
-      127 CALL                             R16 4 1
-      128 SETTABLEKS                       R16 R15 K9 ["Size"]
-      130 GETTABLEKS                       R16 R0 K56 ["props"]
-      132 GETTABLEKS                       R16 R16 K57 ["Localization"]
-      134 LOADK                            R18 K58 ["Dialog"]
-      135 LOADK                            R19 K59 ["RigType"]
-      136 NAMECALL                         R16 R16 K60 ["getText"]
-      138 CALL                             R16 3 1
-      139 SETTABLEKS                       R16 R15 K3 ["Text"]
-      141 GETIMPORT                        R16 K61 [Enum.TextXAlignment.Left]
-      143 SETTABLEKS                       R16 R15 K51 ["TextXAlignment"]
-      145 GETTABLEKS                       R16 R2 K62 ["textSize"]
-      147 SETTABLEKS                       R16 R15 K52 ["TextSize"]
-      149 GETTABLEKS                       R16 R2 K63 ["textColor"]
-      151 SETTABLEKS                       R16 R15 K53 ["TextColor3"]
-      153 GETTABLEKS                       R16 R1 K64 ["font"]
-      155 SETTABLEKS                       R16 R15 K54 ["Font"]
-      157 CALL                             R13 2 1
-      158 SETTABLEKS                       R13 R12 K30 ["Label"]
-      160 GETUPVAL                         R13 0
-      161 GETTABLEKS                       R13 R13 K7 ["createElement"]
-      163 GETUPVAL                         R14 4
-      164 DUPTABLE                         R15 K68 [{["Size"], ["Items"], ["SelectedIndex"], ["LayoutOrder"] = 2, ["OnItemActivated"]}]
-      165 GETIMPORT                        R16 K17 [UDim2.new]
-      167 LOADN                            R17 0
-      168 GETUPVAL                         R18 2
-      169 LOADN                            R19 1
-      170 LOADN                            R20 0
-      171 CALL                             R16 4 1
-      172 SETTABLEKS                       R16 R15 K9 ["Size"]
-      174 SETTABLEKS                       R4 R15 K65 ["Items"]
-      176 GETTABLEKS                       R16 R0 K69 ["state"]
-      178 GETTABLEKS                       R16 R16 K70 ["selectedRigTypeIndex"]
-      180 SETTABLEKS                       R16 R15 K66 ["SelectedIndex"]
-      182 NEWCLOSURE                       R16 P0
-      183 CAPTURE                          VAL R3
-      184 CAPTURE                          VAL R0
-      185 SETTABLEKS                       R16 R15 K67 ["OnItemActivated"]
-      187 CALL                             R13 2 1
-      188 SETTABLEKS                       R13 R12 K31 ["Dropdown"]
-      190 CALL                             R9 3 1
-      191 SETTABLEKS                       R9 R8 K18 ["Content"]
-      193 CALL                             R5 3 -1
-      194 RETURN                           R5 -1
+       74 LOADN                            R14 0
+       75 LOADK                            R15 K26 [0.5]
+       76 LOADN                            R16 0
+       77 CALL                             R12 4 1
+       78 JUMP                             ; [+5]
+       79 GETIMPORT                        R12 K28 [UDim2.fromScale]
+       81 LOADK                            R13 K26 [0.5]
+       82 LOADK                            R14 K26 [0.5]
+       83 CALL                             R12 2 1
+       84 SETTABLEKS                       R12 R11 K21 ["Position"]
+       86 DUPTABLE                         R12 K32 [{"Layout", "Label", "Dropdown"}]
+       87 GETUPVAL                         R13 0
+       88 GETTABLEKS                       R13 R13 K7 ["createElement"]
+       90 LOADK                            R14 K33 ["UIListLayout"]
+       91 DUPTABLE                         R15 K39 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
+       92 GETIMPORT                        R16 K41 [Enum.SortOrder.LayoutOrder]
+       94 SETTABLEKS                       R16 R15 K34 ["SortOrder"]
+       96 GETIMPORT                        R16 K43 [Enum.FillDirection.Horizontal]
+       98 SETTABLEKS                       R16 R15 K35 ["FillDirection"]
+      100 GETIMPORT                        R16 K45 [UDim.new]
+      102 LOADN                            R17 0
+      103 LOADN                            R18 10
+      104 CALL                             R16 2 1
+      105 SETTABLEKS                       R16 R15 K36 ["Padding"]
+      107 GETIMPORT                        R16 K47 [Enum.HorizontalAlignment.Left]
+      109 SETTABLEKS                       R16 R15 K37 ["HorizontalAlignment"]
+      111 GETIMPORT                        R16 K49 [Enum.VerticalAlignment.Center]
+      113 SETTABLEKS                       R16 R15 K38 ["VerticalAlignment"]
+      115 CALL                             R13 2 1
+      116 SETTABLEKS                       R13 R12 K29 ["Layout"]
+      118 GETUPVAL                         R13 0
+      119 GETTABLEKS                       R13 R13 K7 ["createElement"]
+      121 LOADK                            R14 K50 ["TextLabel"]
+      122 DUPTABLE                         R15 K55 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
+      123 GETIMPORT                        R16 K17 [UDim2.new]
+      125 LOADN                            R17 0
+      126 GETUPVAL                         R18 1
+      127 LOADN                            R19 1
+      128 LOADN                            R20 0
+      129 CALL                             R16 4 1
+      130 SETTABLEKS                       R16 R15 K9 ["Size"]
+      132 GETTABLEKS                       R16 R0 K56 ["props"]
+      134 GETTABLEKS                       R16 R16 K57 ["Localization"]
+      136 LOADK                            R18 K58 ["Dialog"]
+      137 LOADK                            R19 K59 ["RigType"]
+      138 NAMECALL                         R16 R16 K60 ["getText"]
+      140 CALL                             R16 3 1
+      141 SETTABLEKS                       R16 R15 K3 ["Text"]
+      143 GETIMPORT                        R16 K61 [Enum.TextXAlignment.Left]
+      145 SETTABLEKS                       R16 R15 K51 ["TextXAlignment"]
+      147 GETTABLEKS                       R16 R2 K62 ["textSize"]
+      149 SETTABLEKS                       R16 R15 K52 ["TextSize"]
+      151 GETTABLEKS                       R16 R2 K63 ["textColor"]
+      153 SETTABLEKS                       R16 R15 K53 ["TextColor3"]
+      155 GETTABLEKS                       R16 R1 K64 ["font"]
+      157 SETTABLEKS                       R16 R15 K54 ["Font"]
+      159 CALL                             R13 2 1
+      160 SETTABLEKS                       R13 R12 K30 ["Label"]
+      162 GETUPVAL                         R13 0
+      163 GETTABLEKS                       R13 R13 K7 ["createElement"]
+      165 GETUPVAL                         R14 4
+      166 DUPTABLE                         R15 K68 [{["Size"], ["Items"], ["SelectedIndex"], ["LayoutOrder"] = 2, ["OnItemActivated"]}]
+      167 GETIMPORT                        R16 K17 [UDim2.new]
+      169 LOADN                            R17 0
+      170 GETUPVAL                         R18 2
+      171 LOADN                            R19 1
+      172 LOADN                            R20 0
+      173 CALL                             R16 4 1
+      174 SETTABLEKS                       R16 R15 K9 ["Size"]
+      176 SETTABLEKS                       R4 R15 K65 ["Items"]
+      178 GETTABLEKS                       R16 R0 K69 ["state"]
+      180 GETTABLEKS                       R16 R16 K70 ["selectedRigTypeIndex"]
+      182 SETTABLEKS                       R16 R15 K66 ["SelectedIndex"]
+      184 NEWCLOSURE                       R16 P0
+      185 CAPTURE                          VAL R3
+      186 CAPTURE                          VAL R0
+      187 SETTABLEKS                       R16 R15 K67 ["OnItemActivated"]
+      189 CALL                             R13 2 1
+      190 SETTABLEKS                       R13 R12 K31 ["Dropdown"]
+      192 CALL                             R9 3 1
+      193 SETTABLEKS                       R9 R8 K18 ["Content"]
+      195 CALL                             R5 3 -1
+      196 RETURN                           R5 -1
 
 PROTO_7:
         0 GETIMPORT                        R1 K1 [ipairs]
@@ -567,88 +579,90 @@ PROTO_8:
        70 SETTABLEKS                       R13 R12 K21 ["AnchorPoint"]
        72 GETUPVAL                         R14 4
        73 CALL                             R14 0 1
-       74 JUMPIFNOT                        R14 ; [+6]
-       75 GETIMPORT                        R13 K29 [UDim2.fromScale]
+       74 JUMPIFNOT                        R14 ; [+8]
+       75 GETIMPORT                        R13 K17 [UDim2.new]
        77 LOADN                            R14 0
-       78 LOADK                            R15 K27 [0.5]
-       79 CALL                             R13 2 1
-       80 JUMP                             ; [+5]
-       81 GETIMPORT                        R13 K29 [UDim2.fromScale]
-       83 LOADK                            R14 K27 [0.5]
-       84 LOADK                            R15 K27 [0.5]
-       85 CALL                             R13 2 1
-       86 SETTABLEKS                       R13 R12 K22 ["Position"]
-       88 DUPTABLE                         R13 K33 [{"Layout", "Label", "Dropdown"}]
-       89 GETUPVAL                         R14 1
-       90 GETTABLEKS                       R14 R14 K8 ["createElement"]
-       92 LOADK                            R15 K34 ["UIListLayout"]
-       93 DUPTABLE                         R16 K40 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
-       94 GETIMPORT                        R17 K42 [Enum.SortOrder.LayoutOrder]
-       96 SETTABLEKS                       R17 R16 K35 ["SortOrder"]
-       98 GETIMPORT                        R17 K44 [Enum.FillDirection.Horizontal]
-      100 SETTABLEKS                       R17 R16 K36 ["FillDirection"]
-      102 GETIMPORT                        R17 K46 [UDim.new]
-      104 LOADN                            R18 0
-      105 LOADN                            R19 10
-      106 CALL                             R17 2 1
-      107 SETTABLEKS                       R17 R16 K37 ["Padding"]
-      109 GETIMPORT                        R17 K48 [Enum.HorizontalAlignment.Left]
-      111 SETTABLEKS                       R17 R16 K38 ["HorizontalAlignment"]
-      113 GETIMPORT                        R17 K50 [Enum.VerticalAlignment.Center]
-      115 SETTABLEKS                       R17 R16 K39 ["VerticalAlignment"]
-      117 CALL                             R14 2 1
-      118 SETTABLEKS                       R14 R13 K30 ["Layout"]
-      120 GETUPVAL                         R14 1
-      121 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      123 LOADK                            R15 K51 ["TextLabel"]
-      124 DUPTABLE                         R16 K56 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
-      125 GETIMPORT                        R17 K17 [UDim2.new]
-      127 LOADN                            R18 0
-      128 GETUPVAL                         R19 2
-      129 LOADN                            R20 1
-      130 LOADN                            R21 0
-      131 CALL                             R17 4 1
-      132 SETTABLEKS                       R17 R16 K10 ["Size"]
-      134 LOADK                            R19 K57 ["Dialog"]
-      135 LOADK                            R20 K58 ["ScaleUnit"]
-      136 NAMECALL                         R17 R4 K59 ["getText"]
-      138 CALL                             R17 3 1
-      139 SETTABLEKS                       R17 R16 K4 ["Text"]
-      141 GETIMPORT                        R17 K60 [Enum.TextXAlignment.Left]
-      143 SETTABLEKS                       R17 R16 K52 ["TextXAlignment"]
-      145 GETTABLEKS                       R17 R2 K61 ["textSize"]
-      147 SETTABLEKS                       R17 R16 K53 ["TextSize"]
-      149 GETTABLEKS                       R17 R2 K62 ["textColor"]
-      151 SETTABLEKS                       R17 R16 K54 ["TextColor3"]
-      153 GETTABLEKS                       R17 R1 K63 ["font"]
-      155 SETTABLEKS                       R17 R16 K55 ["Font"]
-      157 CALL                             R14 2 1
-      158 SETTABLEKS                       R14 R13 K31 ["Label"]
-      160 GETUPVAL                         R14 1
-      161 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      163 GETUPVAL                         R15 5
-      164 DUPTABLE                         R16 K68 [{["Size"], ["Items"], ["SelectedIndex"], ["LayoutOrder"] = 2, ["OnItemActivated"]}]
-      165 GETIMPORT                        R17 K17 [UDim2.new]
-      167 LOADN                            R18 0
-      168 GETUPVAL                         R19 3
-      169 LOADN                            R20 1
-      170 LOADN                            R21 0
-      171 CALL                             R17 4 1
-      172 SETTABLEKS                       R17 R16 K10 ["Size"]
-      174 SETTABLEKS                       R5 R16 K64 ["Items"]
-      176 GETTABLEKS                       R17 R0 K69 ["state"]
-      178 GETTABLEKS                       R17 R17 K70 ["selectedScaleUnitIndex"]
-      180 SETTABLEKS                       R17 R16 K65 ["SelectedIndex"]
-      182 NEWCLOSURE                       R17 P0
-      183 CAPTURE                          UPVAL U0
-      184 CAPTURE                          VAL R0
-      185 SETTABLEKS                       R17 R16 K67 ["OnItemActivated"]
-      187 CALL                             R14 2 1
-      188 SETTABLEKS                       R14 R13 K32 ["Dropdown"]
-      190 CALL                             R10 3 1
-      191 SETTABLEKS                       R10 R9 K19 ["Content"]
-      193 CALL                             R6 3 -1
-      194 RETURN                           R6 -1
+       78 LOADN                            R15 0
+       79 LOADK                            R16 K27 [0.5]
+       80 LOADN                            R17 0
+       81 CALL                             R13 4 1
+       82 JUMP                             ; [+5]
+       83 GETIMPORT                        R13 K29 [UDim2.fromScale]
+       85 LOADK                            R14 K27 [0.5]
+       86 LOADK                            R15 K27 [0.5]
+       87 CALL                             R13 2 1
+       88 SETTABLEKS                       R13 R12 K22 ["Position"]
+       90 DUPTABLE                         R13 K33 [{"Layout", "Label", "Dropdown"}]
+       91 GETUPVAL                         R14 1
+       92 GETTABLEKS                       R14 R14 K8 ["createElement"]
+       94 LOADK                            R15 K34 ["UIListLayout"]
+       95 DUPTABLE                         R16 K40 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
+       96 GETIMPORT                        R17 K42 [Enum.SortOrder.LayoutOrder]
+       98 SETTABLEKS                       R17 R16 K35 ["SortOrder"]
+      100 GETIMPORT                        R17 K44 [Enum.FillDirection.Horizontal]
+      102 SETTABLEKS                       R17 R16 K36 ["FillDirection"]
+      104 GETIMPORT                        R17 K46 [UDim.new]
+      106 LOADN                            R18 0
+      107 LOADN                            R19 10
+      108 CALL                             R17 2 1
+      109 SETTABLEKS                       R17 R16 K37 ["Padding"]
+      111 GETIMPORT                        R17 K48 [Enum.HorizontalAlignment.Left]
+      113 SETTABLEKS                       R17 R16 K38 ["HorizontalAlignment"]
+      115 GETIMPORT                        R17 K50 [Enum.VerticalAlignment.Center]
+      117 SETTABLEKS                       R17 R16 K39 ["VerticalAlignment"]
+      119 CALL                             R14 2 1
+      120 SETTABLEKS                       R14 R13 K30 ["Layout"]
+      122 GETUPVAL                         R14 1
+      123 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      125 LOADK                            R15 K51 ["TextLabel"]
+      126 DUPTABLE                         R16 K56 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
+      127 GETIMPORT                        R17 K17 [UDim2.new]
+      129 LOADN                            R18 0
+      130 GETUPVAL                         R19 2
+      131 LOADN                            R20 1
+      132 LOADN                            R21 0
+      133 CALL                             R17 4 1
+      134 SETTABLEKS                       R17 R16 K10 ["Size"]
+      136 LOADK                            R19 K57 ["Dialog"]
+      137 LOADK                            R20 K58 ["ScaleUnit"]
+      138 NAMECALL                         R17 R4 K59 ["getText"]
+      140 CALL                             R17 3 1
+      141 SETTABLEKS                       R17 R16 K4 ["Text"]
+      143 GETIMPORT                        R17 K60 [Enum.TextXAlignment.Left]
+      145 SETTABLEKS                       R17 R16 K52 ["TextXAlignment"]
+      147 GETTABLEKS                       R17 R2 K61 ["textSize"]
+      149 SETTABLEKS                       R17 R16 K53 ["TextSize"]
+      151 GETTABLEKS                       R17 R2 K62 ["textColor"]
+      153 SETTABLEKS                       R17 R16 K54 ["TextColor3"]
+      155 GETTABLEKS                       R17 R1 K63 ["font"]
+      157 SETTABLEKS                       R17 R16 K55 ["Font"]
+      159 CALL                             R14 2 1
+      160 SETTABLEKS                       R14 R13 K31 ["Label"]
+      162 GETUPVAL                         R14 1
+      163 GETTABLEKS                       R14 R14 K8 ["createElement"]
+      165 GETUPVAL                         R15 5
+      166 DUPTABLE                         R16 K68 [{["Size"], ["Items"], ["SelectedIndex"], ["LayoutOrder"] = 2, ["OnItemActivated"]}]
+      167 GETIMPORT                        R17 K17 [UDim2.new]
+      169 LOADN                            R18 0
+      170 GETUPVAL                         R19 3
+      171 LOADN                            R20 1
+      172 LOADN                            R21 0
+      173 CALL                             R17 4 1
+      174 SETTABLEKS                       R17 R16 K10 ["Size"]
+      176 SETTABLEKS                       R5 R16 K64 ["Items"]
+      178 GETTABLEKS                       R17 R0 K69 ["state"]
+      180 GETTABLEKS                       R17 R17 K70 ["selectedScaleUnitIndex"]
+      182 SETTABLEKS                       R17 R16 K65 ["SelectedIndex"]
+      184 NEWCLOSURE                       R17 P0
+      185 CAPTURE                          UPVAL U0
+      186 CAPTURE                          VAL R0
+      187 SETTABLEKS                       R17 R16 K67 ["OnItemActivated"]
+      189 CALL                             R14 2 1
+      190 SETTABLEKS                       R14 R13 K32 ["Dropdown"]
+      192 CALL                             R10 3 1
+      193 SETTABLEKS                       R10 R9 K19 ["Content"]
+      195 CALL                             R6 3 -1
+      196 RETURN                           R6 -1
 
 PROTO_9:
         0 ORK                              R2 R0 K0 [""]
@@ -731,86 +745,88 @@ PROTO_10:
        53 SETTABLEKS                       R12 R11 K15 ["AnchorPoint"]
        55 GETUPVAL                         R13 3
        56 CALL                             R13 0 1
-       57 JUMPIFNOT                        R13 ; [+6]
-       58 GETIMPORT                        R12 K23 [UDim2.fromScale]
+       57 JUMPIFNOT                        R13 ; [+8]
+       58 GETIMPORT                        R12 K11 [UDim2.new]
        60 LOADN                            R13 0
-       61 LOADK                            R14 K21 [0.5]
-       62 CALL                             R12 2 1
-       63 JUMP                             ; [+5]
-       64 GETIMPORT                        R12 K23 [UDim2.fromScale]
-       66 LOADK                            R13 K21 [0.5]
-       67 LOADK                            R14 K21 [0.5]
-       68 CALL                             R12 2 1
-       69 SETTABLEKS                       R12 R11 K16 ["Position"]
-       71 DUPTABLE                         R12 K27 [{"Layout", "Label", "Input"}]
-       72 GETUPVAL                         R13 0
-       73 GETTABLEKS                       R13 R13 K2 ["createElement"]
-       75 LOADK                            R14 K28 ["UIListLayout"]
-       76 DUPTABLE                         R15 K34 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
-       77 GETIMPORT                        R16 K36 [Enum.SortOrder.LayoutOrder]
-       79 SETTABLEKS                       R16 R15 K29 ["SortOrder"]
-       81 GETIMPORT                        R16 K38 [Enum.FillDirection.Horizontal]
-       83 SETTABLEKS                       R16 R15 K30 ["FillDirection"]
-       85 GETIMPORT                        R16 K40 [UDim.new]
-       87 LOADN                            R17 0
-       88 LOADN                            R18 10
-       89 CALL                             R16 2 1
-       90 SETTABLEKS                       R16 R15 K31 ["Padding"]
-       92 GETIMPORT                        R16 K42 [Enum.HorizontalAlignment.Left]
-       94 SETTABLEKS                       R16 R15 K32 ["HorizontalAlignment"]
-       96 GETIMPORT                        R16 K44 [Enum.VerticalAlignment.Center]
-       98 SETTABLEKS                       R16 R15 K33 ["VerticalAlignment"]
-      100 CALL                             R13 2 1
-      101 SETTABLEKS                       R13 R12 K24 ["Layout"]
-      103 GETUPVAL                         R13 0
-      104 GETTABLEKS                       R13 R13 K2 ["createElement"]
-      106 LOADK                            R14 K45 ["TextLabel"]
-      107 DUPTABLE                         R15 K51 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
-      108 GETIMPORT                        R16 K11 [UDim2.new]
-      110 LOADN                            R17 0
-      111 GETUPVAL                         R18 1
-      112 LOADN                            R19 1
-      113 LOADN                            R20 0
-      114 CALL                             R16 4 1
-      115 SETTABLEKS                       R16 R15 K4 ["Size"]
-      117 LOADK                            R18 K52 ["Dialog"]
-      118 LOADK                            R19 K53 ["ScaleFactor"]
-      119 NAMECALL                         R16 R4 K54 ["getText"]
-      121 CALL                             R16 3 1
-      122 SETTABLEKS                       R16 R15 K46 ["Text"]
-      124 GETIMPORT                        R16 K55 [Enum.TextXAlignment.Left]
-      126 SETTABLEKS                       R16 R15 K47 ["TextXAlignment"]
-      128 GETTABLEKS                       R16 R2 K56 ["textSize"]
-      130 SETTABLEKS                       R16 R15 K48 ["TextSize"]
-      132 GETTABLEKS                       R16 R2 K57 ["textColor"]
-      134 SETTABLEKS                       R16 R15 K49 ["TextColor3"]
-      136 GETTABLEKS                       R16 R1 K58 ["font"]
-      138 SETTABLEKS                       R16 R15 K50 ["Font"]
-      140 CALL                             R13 2 1
-      141 SETTABLEKS                       R13 R12 K25 ["Label"]
-      143 GETUPVAL                         R13 0
-      144 GETTABLEKS                       R13 R13 K2 ["createElement"]
-      146 GETUPVAL                         R14 4
-      147 DUPTABLE                         R15 K61 [{["Size"], ["Text"], ["LayoutOrder"] = 2, ["OnFocusLost"]}]
-      148 GETIMPORT                        R16 K11 [UDim2.new]
-      150 LOADN                            R17 0
-      151 GETUPVAL                         R18 2
-      152 LOADN                            R19 1
-      153 LOADN                            R20 0
-      154 CALL                             R16 4 1
-      155 SETTABLEKS                       R16 R15 K4 ["Size"]
-      157 GETTABLEKS                       R16 R0 K62 ["state"]
-      159 GETTABLEKS                       R16 R16 K63 ["scaleFactorText"]
-      161 SETTABLEKS                       R16 R15 K46 ["Text"]
-      163 NEWCLOSURE                       R16 P0
-      164 CAPTURE                          VAL R0
-      165 SETTABLEKS                       R16 R15 K60 ["OnFocusLost"]
-      167 CALL                             R13 2 1
-      168 SETTABLEKS                       R13 R12 K26 ["Input"]
-      170 CALL                             R9 3 1
-      171 SETTABLEKS                       R9 R8 K13 ["Content"]
-      173 CALL                             R5 3 -1
-      174 RETURN                           R5 -1
+       61 LOADN                            R14 0
+       62 LOADK                            R15 K21 [0.5]
+       63 LOADN                            R16 0
+       64 CALL                             R12 4 1
+       65 JUMP                             ; [+5]
+       66 GETIMPORT                        R12 K23 [UDim2.fromScale]
+       68 LOADK                            R13 K21 [0.5]
+       69 LOADK                            R14 K21 [0.5]
+       70 CALL                             R12 2 1
+       71 SETTABLEKS                       R12 R11 K16 ["Position"]
+       73 DUPTABLE                         R12 K27 [{"Layout", "Label", "Input"}]
+       74 GETUPVAL                         R13 0
+       75 GETTABLEKS                       R13 R13 K2 ["createElement"]
+       77 LOADK                            R14 K28 ["UIListLayout"]
+       78 DUPTABLE                         R15 K34 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
+       79 GETIMPORT                        R16 K36 [Enum.SortOrder.LayoutOrder]
+       81 SETTABLEKS                       R16 R15 K29 ["SortOrder"]
+       83 GETIMPORT                        R16 K38 [Enum.FillDirection.Horizontal]
+       85 SETTABLEKS                       R16 R15 K30 ["FillDirection"]
+       87 GETIMPORT                        R16 K40 [UDim.new]
+       89 LOADN                            R17 0
+       90 LOADN                            R18 10
+       91 CALL                             R16 2 1
+       92 SETTABLEKS                       R16 R15 K31 ["Padding"]
+       94 GETIMPORT                        R16 K42 [Enum.HorizontalAlignment.Left]
+       96 SETTABLEKS                       R16 R15 K32 ["HorizontalAlignment"]
+       98 GETIMPORT                        R16 K44 [Enum.VerticalAlignment.Center]
+      100 SETTABLEKS                       R16 R15 K33 ["VerticalAlignment"]
+      102 CALL                             R13 2 1
+      103 SETTABLEKS                       R13 R12 K24 ["Layout"]
+      105 GETUPVAL                         R13 0
+      106 GETTABLEKS                       R13 R13 K2 ["createElement"]
+      108 LOADK                            R14 K45 ["TextLabel"]
+      109 DUPTABLE                         R15 K51 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
+      110 GETIMPORT                        R16 K11 [UDim2.new]
+      112 LOADN                            R17 0
+      113 GETUPVAL                         R18 1
+      114 LOADN                            R19 1
+      115 LOADN                            R20 0
+      116 CALL                             R16 4 1
+      117 SETTABLEKS                       R16 R15 K4 ["Size"]
+      119 LOADK                            R18 K52 ["Dialog"]
+      120 LOADK                            R19 K53 ["ScaleFactor"]
+      121 NAMECALL                         R16 R4 K54 ["getText"]
+      123 CALL                             R16 3 1
+      124 SETTABLEKS                       R16 R15 K46 ["Text"]
+      126 GETIMPORT                        R16 K55 [Enum.TextXAlignment.Left]
+      128 SETTABLEKS                       R16 R15 K47 ["TextXAlignment"]
+      130 GETTABLEKS                       R16 R2 K56 ["textSize"]
+      132 SETTABLEKS                       R16 R15 K48 ["TextSize"]
+      134 GETTABLEKS                       R16 R2 K57 ["textColor"]
+      136 SETTABLEKS                       R16 R15 K49 ["TextColor3"]
+      138 GETTABLEKS                       R16 R1 K58 ["font"]
+      140 SETTABLEKS                       R16 R15 K50 ["Font"]
+      142 CALL                             R13 2 1
+      143 SETTABLEKS                       R13 R12 K25 ["Label"]
+      145 GETUPVAL                         R13 0
+      146 GETTABLEKS                       R13 R13 K2 ["createElement"]
+      148 GETUPVAL                         R14 4
+      149 DUPTABLE                         R15 K61 [{["Size"], ["Text"], ["LayoutOrder"] = 2, ["OnFocusLost"]}]
+      150 GETIMPORT                        R16 K11 [UDim2.new]
+      152 LOADN                            R17 0
+      153 GETUPVAL                         R18 2
+      154 LOADN                            R19 1
+      155 LOADN                            R20 0
+      156 CALL                             R16 4 1
+      157 SETTABLEKS                       R16 R15 K4 ["Size"]
+      159 GETTABLEKS                       R16 R0 K62 ["state"]
+      161 GETTABLEKS                       R16 R16 K63 ["scaleFactorText"]
+      163 SETTABLEKS                       R16 R15 K46 ["Text"]
+      165 NEWCLOSURE                       R16 P0
+      166 CAPTURE                          VAL R0
+      167 SETTABLEKS                       R16 R15 K60 ["OnFocusLost"]
+      169 CALL                             R13 2 1
+      170 SETTABLEKS                       R13 R12 K26 ["Input"]
+      172 CALL                             R9 3 1
+      173 SETTABLEKS                       R9 R8 K13 ["Content"]
+      175 CALL                             R5 3 -1
+      176 RETURN                           R5 -1
 
 PROTO_11:
         0 GETIMPORT                        R1 K1 [ipairs]
@@ -864,84 +880,86 @@ PROTO_12:
        45 LOADK                            R15 K21 [0.5]
        46 CALL                             R13 2 1
        47 SETTABLEKS                       R13 R12 K15 ["AnchorPoint"]
-       49 GETIMPORT                        R13 K23 [UDim2.fromScale]
+       49 GETIMPORT                        R13 K12 [UDim2.new]
        51 LOADN                            R14 0
-       52 LOADK                            R15 K21 [0.5]
-       53 CALL                             R13 2 1
-       54 SETTABLEKS                       R13 R12 K16 ["Position"]
-       56 DUPTABLE                         R13 K27 [{"Layout", "Label", "Dropdown"}]
-       57 GETUPVAL                         R14 0
-       58 GETTABLEKS                       R14 R14 K3 ["createElement"]
-       60 LOADK                            R15 K28 ["UIListLayout"]
-       61 DUPTABLE                         R16 K34 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
-       62 GETIMPORT                        R17 K36 [Enum.SortOrder.LayoutOrder]
-       64 SETTABLEKS                       R17 R16 K29 ["SortOrder"]
-       66 GETIMPORT                        R17 K38 [Enum.FillDirection.Horizontal]
-       68 SETTABLEKS                       R17 R16 K30 ["FillDirection"]
-       70 GETIMPORT                        R17 K40 [UDim.new]
-       72 LOADN                            R18 0
-       73 LOADN                            R19 10
-       74 CALL                             R17 2 1
-       75 SETTABLEKS                       R17 R16 K31 ["Padding"]
-       77 GETIMPORT                        R17 K42 [Enum.HorizontalAlignment.Left]
-       79 SETTABLEKS                       R17 R16 K32 ["HorizontalAlignment"]
-       81 GETIMPORT                        R17 K44 [Enum.VerticalAlignment.Center]
-       83 SETTABLEKS                       R17 R16 K33 ["VerticalAlignment"]
-       85 CALL                             R14 2 1
-       86 SETTABLEKS                       R14 R13 K24 ["Layout"]
-       88 GETUPVAL                         R14 0
-       89 GETTABLEKS                       R14 R14 K3 ["createElement"]
-       91 LOADK                            R15 K45 ["TextLabel"]
-       92 DUPTABLE                         R16 K51 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
-       93 GETIMPORT                        R17 K12 [UDim2.new]
-       95 LOADN                            R18 0
-       96 GETUPVAL                         R19 1
-       97 LOADN                            R20 1
-       98 LOADN                            R21 0
-       99 CALL                             R17 4 1
-      100 SETTABLEKS                       R17 R16 K5 ["Size"]
-      102 LOADK                            R19 K52 ["Dialog"]
-      103 LOADK                            R20 K53 ["AnimationTrack"]
-      104 NAMECALL                         R17 R4 K54 ["getText"]
-      106 CALL                             R17 3 1
-      107 SETTABLEKS                       R17 R16 K46 ["Text"]
-      109 GETIMPORT                        R17 K55 [Enum.TextXAlignment.Left]
-      111 SETTABLEKS                       R17 R16 K47 ["TextXAlignment"]
-      113 GETTABLEKS                       R17 R2 K56 ["textSize"]
-      115 SETTABLEKS                       R17 R16 K48 ["TextSize"]
-      117 GETTABLEKS                       R17 R2 K57 ["textColor"]
-      119 SETTABLEKS                       R17 R16 K49 ["TextColor3"]
-      121 GETTABLEKS                       R17 R1 K58 ["font"]
-      123 SETTABLEKS                       R17 R16 K50 ["Font"]
-      125 CALL                             R14 2 1
-      126 SETTABLEKS                       R14 R13 K25 ["Label"]
-      128 GETUPVAL                         R14 0
-      129 GETTABLEKS                       R14 R14 K3 ["createElement"]
-      131 GETUPVAL                         R15 3
-      132 DUPTABLE                         R16 K64 [{["Size"], ["Items"], ["SelectedIndex"], ["LayoutOrder"] = 2, ["TextTruncate"], ["OnItemActivated"]}]
-      133 GETIMPORT                        R17 K12 [UDim2.new]
-      135 LOADN                            R18 0
-      136 GETUPVAL                         R19 2
-      137 LOADN                            R20 1
-      138 LOADN                            R21 0
-      139 CALL                             R17 4 1
-      140 SETTABLEKS                       R17 R16 K5 ["Size"]
-      142 SETTABLEKS                       R5 R16 K59 ["Items"]
-      144 GETTABLEKS                       R17 R0 K65 ["state"]
-      146 GETTABLEKS                       R17 R17 K66 ["selectedTrackIndex"]
-      148 SETTABLEKS                       R17 R16 K60 ["SelectedIndex"]
-      150 GETIMPORT                        R17 K68 [Enum.TextTruncate.AtEnd]
-      152 SETTABLEKS                       R17 R16 K62 ["TextTruncate"]
-      154 NEWCLOSURE                       R17 P0
-      155 CAPTURE                          VAL R5
-      156 CAPTURE                          VAL R0
-      157 SETTABLEKS                       R17 R16 K63 ["OnItemActivated"]
-      159 CALL                             R14 2 1
-      160 SETTABLEKS                       R14 R13 K26 ["Dropdown"]
-      162 CALL                             R10 3 1
-      163 SETTABLEKS                       R10 R9 K13 ["Content"]
-      165 CALL                             R6 3 -1
-      166 RETURN                           R6 -1
+       52 LOADN                            R15 0
+       53 LOADK                            R16 K21 [0.5]
+       54 LOADN                            R17 0
+       55 CALL                             R13 4 1
+       56 SETTABLEKS                       R13 R12 K16 ["Position"]
+       58 DUPTABLE                         R13 K25 [{"Layout", "Label", "Dropdown"}]
+       59 GETUPVAL                         R14 0
+       60 GETTABLEKS                       R14 R14 K3 ["createElement"]
+       62 LOADK                            R15 K26 ["UIListLayout"]
+       63 DUPTABLE                         R16 K32 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
+       64 GETIMPORT                        R17 K34 [Enum.SortOrder.LayoutOrder]
+       66 SETTABLEKS                       R17 R16 K27 ["SortOrder"]
+       68 GETIMPORT                        R17 K36 [Enum.FillDirection.Horizontal]
+       70 SETTABLEKS                       R17 R16 K28 ["FillDirection"]
+       72 GETIMPORT                        R17 K38 [UDim.new]
+       74 LOADN                            R18 0
+       75 LOADN                            R19 10
+       76 CALL                             R17 2 1
+       77 SETTABLEKS                       R17 R16 K29 ["Padding"]
+       79 GETIMPORT                        R17 K40 [Enum.HorizontalAlignment.Left]
+       81 SETTABLEKS                       R17 R16 K30 ["HorizontalAlignment"]
+       83 GETIMPORT                        R17 K42 [Enum.VerticalAlignment.Center]
+       85 SETTABLEKS                       R17 R16 K31 ["VerticalAlignment"]
+       87 CALL                             R14 2 1
+       88 SETTABLEKS                       R14 R13 K22 ["Layout"]
+       90 GETUPVAL                         R14 0
+       91 GETTABLEKS                       R14 R14 K3 ["createElement"]
+       93 LOADK                            R15 K43 ["TextLabel"]
+       94 DUPTABLE                         R16 K49 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextXAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
+       95 GETIMPORT                        R17 K12 [UDim2.new]
+       97 LOADN                            R18 0
+       98 GETUPVAL                         R19 1
+       99 LOADN                            R20 1
+      100 LOADN                            R21 0
+      101 CALL                             R17 4 1
+      102 SETTABLEKS                       R17 R16 K5 ["Size"]
+      104 LOADK                            R19 K50 ["Dialog"]
+      105 LOADK                            R20 K51 ["AnimationTrack"]
+      106 NAMECALL                         R17 R4 K52 ["getText"]
+      108 CALL                             R17 3 1
+      109 SETTABLEKS                       R17 R16 K44 ["Text"]
+      111 GETIMPORT                        R17 K53 [Enum.TextXAlignment.Left]
+      113 SETTABLEKS                       R17 R16 K45 ["TextXAlignment"]
+      115 GETTABLEKS                       R17 R2 K54 ["textSize"]
+      117 SETTABLEKS                       R17 R16 K46 ["TextSize"]
+      119 GETTABLEKS                       R17 R2 K55 ["textColor"]
+      121 SETTABLEKS                       R17 R16 K47 ["TextColor3"]
+      123 GETTABLEKS                       R17 R1 K56 ["font"]
+      125 SETTABLEKS                       R17 R16 K48 ["Font"]
+      127 CALL                             R14 2 1
+      128 SETTABLEKS                       R14 R13 K23 ["Label"]
+      130 GETUPVAL                         R14 0
+      131 GETTABLEKS                       R14 R14 K3 ["createElement"]
+      133 GETUPVAL                         R15 3
+      134 DUPTABLE                         R16 K62 [{["Size"], ["Items"], ["SelectedIndex"], ["LayoutOrder"] = 2, ["TextTruncate"], ["OnItemActivated"]}]
+      135 GETIMPORT                        R17 K12 [UDim2.new]
+      137 LOADN                            R18 0
+      138 GETUPVAL                         R19 2
+      139 LOADN                            R20 1
+      140 LOADN                            R21 0
+      141 CALL                             R17 4 1
+      142 SETTABLEKS                       R17 R16 K5 ["Size"]
+      144 SETTABLEKS                       R5 R16 K57 ["Items"]
+      146 GETTABLEKS                       R17 R0 K63 ["state"]
+      148 GETTABLEKS                       R17 R17 K64 ["selectedTrackIndex"]
+      150 SETTABLEKS                       R17 R16 K58 ["SelectedIndex"]
+      152 GETIMPORT                        R17 K66 [Enum.TextTruncate.AtEnd]
+      154 SETTABLEKS                       R17 R16 K60 ["TextTruncate"]
+      156 NEWCLOSURE                       R17 P0
+      157 CAPTURE                          VAL R5
+      158 CAPTURE                          VAL R0
+      159 SETTABLEKS                       R17 R16 K61 ["OnItemActivated"]
+      161 CALL                             R14 2 1
+      162 SETTABLEKS                       R14 R13 K24 ["Dropdown"]
+      164 CALL                             R10 3 1
+      165 SETTABLEKS                       R10 R9 K13 ["Content"]
+      167 CALL                             R6 3 -1
+      168 RETURN                           R6 -1
 
 PROTO_13:
         0 GETUPVAL                         R5 0
@@ -1209,223 +1227,227 @@ PROTO_15:
       111 GETTABLEKS                       R13 R13 K19 ["createElement"]
       113 GETUPVAL                         R14 9
       114 DUPTABLE                         R15 K24 [{"Size", "ContentHeight", "Buttons", "OnButtonClicked"}]
-      115 GETIMPORT                        R16 K27 [UDim2.fromOffset]
-      117 GETUPVAL                         R17 10
-      118 MOVE                             R18 R11
-      119 CALL                             R16 2 1
-      120 SETTABLEKS                       R16 R15 K20 ["Size"]
-      122 SETTABLEKS                       R11 R15 K21 ["ContentHeight"]
-      124 GETTABLEKS                       R16 R0 K0 ["props"]
-      126 GETTABLEKS                       R16 R16 K22 ["Buttons"]
-      128 SETTABLEKS                       R16 R15 K22 ["Buttons"]
-      130 NEWCLOSURE                       R16 P0
-      131 CAPTURE                          UPVAL U3
-      132 CAPTURE                          VAL R0
-      133 CAPTURE                          UPVAL U6
-      134 CAPTURE                          UPVAL U11
-      135 CAPTURE                          UPVAL U12
-      136 CAPTURE                          VAL R1
-      137 CAPTURE                          UPVAL U5
-      138 SETTABLEKS                       R16 R15 K23 ["OnButtonClicked"]
-      140 DUPTABLE                         R16 K29 [{"Content"}]
-      141 GETUPVAL                         R17 8
-      142 GETTABLEKS                       R17 R17 K19 ["createElement"]
-      144 LOADK                            R18 K30 ["Frame"]
-      145 DUPTABLE                         R19 K32 [{["Size"], ["BackgroundTransparency"] = 1}]
-      146 GETIMPORT                        R20 K34 [UDim2.fromScale]
-      148 LOADN                            R21 1
-      149 LOADN                            R22 1
-      150 CALL                             R20 2 1
-      151 SETTABLEKS                       R20 R19 K20 ["Size"]
-      153 DUPTABLE                         R20 K43 [{"Padding", "Layout", "HeaderText", "RigTypeRow", "RadioGroup", "ScaleUnitRow", "ScaleFactorRow", "TrackSelectionRow", "BottomMargin"}]
-      154 GETUPVAL                         R21 8
-      155 GETTABLEKS                       R21 R21 K19 ["createElement"]
-      157 LOADK                            R22 K44 ["UIPadding"]
-      158 DUPTABLE                         R23 K47 [{"PaddingLeft", "PaddingRight"}]
-      159 GETIMPORT                        R24 K50 [UDim.new]
-      161 LOADN                            R25 0
-      162 GETUPVAL                         R26 13
-      163 CALL                             R24 2 1
-      164 SETTABLEKS                       R24 R23 K45 ["PaddingLeft"]
-      166 GETIMPORT                        R24 K50 [UDim.new]
-      168 LOADN                            R25 0
-      169 GETUPVAL                         R26 13
-      170 CALL                             R24 2 1
-      171 SETTABLEKS                       R24 R23 K46 ["PaddingRight"]
-      173 CALL                             R21 2 1
-      174 SETTABLEKS                       R21 R20 K35 ["Padding"]
-      176 GETUPVAL                         R21 8
-      177 GETTABLEKS                       R21 R21 K19 ["createElement"]
-      179 LOADK                            R22 K51 ["UIListLayout"]
-      180 DUPTABLE                         R23 K56 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
-      181 GETIMPORT                        R24 K59 [Enum.SortOrder.LayoutOrder]
-      183 SETTABLEKS                       R24 R23 K52 ["SortOrder"]
-      185 GETIMPORT                        R24 K61 [Enum.FillDirection.Vertical]
-      187 SETTABLEKS                       R24 R23 K53 ["FillDirection"]
-      189 GETIMPORT                        R24 K50 [UDim.new]
-      191 LOADN                            R25 0
-      192 GETUPVAL                         R26 4
-      193 CALL                             R24 2 1
-      194 SETTABLEKS                       R24 R23 K35 ["Padding"]
-      196 GETIMPORT                        R24 K63 [Enum.HorizontalAlignment.Left]
-      198 SETTABLEKS                       R24 R23 K54 ["HorizontalAlignment"]
-      200 GETIMPORT                        R24 K65 [Enum.VerticalAlignment.Top]
-      202 SETTABLEKS                       R24 R23 K55 ["VerticalAlignment"]
-      204 CALL                             R21 2 1
-      205 SETTABLEKS                       R21 R20 K36 ["Layout"]
-      207 MOVE                             R21 R4
-      208 JUMPIFNOT                        R21 ; [+38]
-      209 GETUPVAL                         R21 8
-      210 GETTABLEKS                       R21 R21 K19 ["createElement"]
-      212 LOADK                            R22 K66 ["TextLabel"]
-      213 DUPTABLE                         R23 K75 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
-      214 GETIMPORT                        R24 K76 [UDim2.new]
-      216 LOADN                            R25 1
-      217 LOADN                            R26 0
-      218 LOADN                            R27 0
-      219 GETTABLEKS                       R28 R7 K13 ["Y"]
-      221 CALL                             R24 4 1
-      222 SETTABLEKS                       R24 R23 K20 ["Size"]
-      224 SETTABLEKS                       R4 R23 K67 ["Text"]
-      226 GETIMPORT                        R24 K77 [Enum.TextXAlignment.Left]
-      228 SETTABLEKS                       R24 R23 K70 ["TextXAlignment"]
-      230 GETIMPORT                        R24 K78 [Enum.TextYAlignment.Top]
-      232 SETTABLEKS                       R24 R23 K71 ["TextYAlignment"]
-      234 GETTABLEKS                       R24 R3 K79 ["headerTextSize"]
-      236 SETTABLEKS                       R24 R23 K72 ["TextSize"]
-      238 GETTABLEKS                       R24 R3 K80 ["textColor"]
-      240 SETTABLEKS                       R24 R23 K73 ["TextColor3"]
-      242 GETTABLEKS                       R24 R3 K81 ["headerFont"]
-      244 SETTABLEKS                       R24 R23 K74 ["Font"]
-      246 CALL                             R21 2 1
-      247 SETTABLEKS                       R21 R20 K4 ["HeaderText"]
-      249 GETUPVAL                         R22 3
-      250 CALL                             R22 0 1
-      251 JUMPIFNOT                        R22 ; [+6]
-      252 MOVE                             R23 R2
-      253 MOVE                             R24 R3
-      254 NAMECALL                         R21 R0 K82 ["renderRigTypeRow"]
-      256 CALL                             R21 3 1
-      257 JUMP                             ; [+1]
-      258 LOADNIL                          R21
-      259 SETTABLEKS                       R21 R20 K37 ["RigTypeRow"]
-      261 SETTABLEKS                       R12 R20 K38 ["RadioGroup"]
-      263 GETUPVAL                         R22 6
-      264 CALL                             R22 0 1
-      265 JUMPIFNOT                        R22 ; [+12]
-      266 MOVE                             R23 R2
-      267 MOVE                             R24 R3
-      268 GETUPVAL                         R26 3
-      269 CALL                             R26 0 1
-      270 JUMPIFNOT                        R26 ; [+2]
-      271 LOADN                            R25 4
-      272 JUMP                             ; [+1]
-      273 LOADN                            R25 3
-      274 NAMECALL                         R21 R0 K83 ["renderScaleUnitRow"]
-      276 CALL                             R21 4 1
-      277 JUMP                             ; [+1]
-      278 LOADNIL                          R21
-      279 SETTABLEKS                       R21 R20 K39 ["ScaleUnitRow"]
-      281 GETUPVAL                         R22 6
-      282 CALL                             R22 0 1
-      283 JUMPIFNOT                        R22 ; [+12]
-      284 MOVE                             R23 R2
-      285 MOVE                             R24 R3
-      286 GETUPVAL                         R26 3
-      287 CALL                             R26 0 1
-      288 JUMPIFNOT                        R26 ; [+2]
-      289 LOADN                            R25 5
-      290 JUMP                             ; [+1]
-      291 LOADN                            R25 4
-      292 NAMECALL                         R21 R0 K84 ["renderScaleFactorRow"]
-      294 CALL                             R21 4 1
-      295 JUMP                             ; [+1]
-      296 LOADNIL                          R21
-      297 SETTABLEKS                       R21 R20 K40 ["ScaleFactorRow"]
-      299 GETUPVAL                         R22 5
-      300 CALL                             R22 0 1
-      301 JUMPIFNOT                        R22 ; [+25]
-      302 GETTABLEKS                       R22 R1 K12 ["TrackSelectionItems"]
-      304 JUMPIFNOT                        R22 ; [+22]
-      305 MOVE                             R23 R2
-      306 MOVE                             R24 R3
-      307 GETUPVAL                         R26 6
-      308 CALL                             R26 0 1
-      309 JUMPIFNOT                        R26 ; [+7]
-      310 GETUPVAL                         R26 3
-      311 CALL                             R26 0 1
-      312 JUMPIFNOT                        R26 ; [+2]
-      313 LOADN                            R25 6
-      314 JUMP                             ; [+8]
-      315 LOADN                            R25 5
-      316 JUMP                             ; [+6]
-      317 GETUPVAL                         R26 3
-      318 CALL                             R26 0 1
-      319 JUMPIFNOT                        R26 ; [+2]
-      320 LOADN                            R25 4
-      321 JUMP                             ; [+1]
-      322 LOADN                            R25 3
-      323 NAMECALL                         R21 R0 K85 ["renderTrackSelectionRow"]
-      325 CALL                             R21 4 1
-      326 JUMP                             ; [+1]
-      327 LOADNIL                          R21
-      328 SETTABLEKS                       R21 R20 K41 ["TrackSelectionRow"]
-      330 GETUPVAL                         R21 8
-      331 GETTABLEKS                       R21 R21 K19 ["createElement"]
-      333 LOADK                            R22 K30 ["Frame"]
-      334 DUPTABLE                         R23 K86 [{["Size"], ["BackgroundTransparency"] = 1, ["LayoutOrder"]}]
-      335 GETIMPORT                        R24 K76 [UDim2.new]
-      337 LOADN                            R25 1
-      338 LOADN                            R26 0
-      339 LOADN                            R27 0
-      340 GETUPVAL                         R28 4
-      341 CALL                             R24 4 1
-      342 SETTABLEKS                       R24 R23 K20 ["Size"]
-      344 GETUPVAL                         R25 5
-      345 CALL                             R25 0 1
-      346 JUMPIFNOT                        R25 ; [+20]
-      347 GETTABLEKS                       R25 R1 K12 ["TrackSelectionItems"]
-      349 JUMPIFNOT                        R25 ; [+17]
-      350 GETUPVAL                         R25 6
-      351 CALL                             R25 0 1
-      352 JUMPIFNOT                        R25 ; [+7]
-      353 GETUPVAL                         R25 3
-      354 CALL                             R25 0 1
-      355 JUMPIFNOT                        R25 ; [+2]
-      356 LOADN                            R24 7
-      357 JUMP                             ; [+25]
-      358 LOADN                            R24 6
-      359 JUMP                             ; [+23]
-      360 GETUPVAL                         R25 3
-      361 CALL                             R25 0 1
-      362 JUMPIFNOT                        R25 ; [+2]
-      363 LOADN                            R24 5
-      364 JUMP                             ; [+18]
-      365 LOADN                            R24 4
-      366 JUMP                             ; [+16]
-      367 GETUPVAL                         R25 6
-      368 CALL                             R25 0 1
-      369 JUMPIFNOT                        R25 ; [+7]
-      370 GETUPVAL                         R25 3
-      371 CALL                             R25 0 1
-      372 JUMPIFNOT                        R25 ; [+2]
-      373 LOADN                            R24 6
-      374 JUMP                             ; [+8]
-      375 LOADN                            R24 5
-      376 JUMP                             ; [+6]
-      377 GETUPVAL                         R25 3
-      378 CALL                             R25 0 1
-      379 JUMPIFNOT                        R25 ; [+2]
-      380 LOADN                            R24 4
-      381 JUMP                             ; [+1]
-      382 LOADN                            R24 3
-      383 SETTABLEKS                       R24 R23 K58 ["LayoutOrder"]
-      385 CALL                             R21 2 1
-      386 SETTABLEKS                       R21 R20 K42 ["BottomMargin"]
-      388 CALL                             R17 3 1
-      389 SETTABLEKS                       R17 R16 K28 ["Content"]
-      391 CALL                             R13 3 -1
-      392 RETURN                           R13 -1
+      115 GETIMPORT                        R16 K27 [UDim2.new]
+      117 LOADN                            R17 0
+      118 GETUPVAL                         R18 10
+      119 LOADN                            R19 0
+      120 MOVE                             R20 R11
+      121 CALL                             R16 4 1
+      122 SETTABLEKS                       R16 R15 K20 ["Size"]
+      124 SETTABLEKS                       R11 R15 K21 ["ContentHeight"]
+      126 GETTABLEKS                       R16 R0 K0 ["props"]
+      128 GETTABLEKS                       R16 R16 K22 ["Buttons"]
+      130 SETTABLEKS                       R16 R15 K22 ["Buttons"]
+      132 NEWCLOSURE                       R16 P0
+      133 CAPTURE                          UPVAL U3
+      134 CAPTURE                          VAL R0
+      135 CAPTURE                          UPVAL U6
+      136 CAPTURE                          UPVAL U11
+      137 CAPTURE                          UPVAL U12
+      138 CAPTURE                          VAL R1
+      139 CAPTURE                          UPVAL U5
+      140 SETTABLEKS                       R16 R15 K23 ["OnButtonClicked"]
+      142 DUPTABLE                         R16 K29 [{"Content"}]
+      143 GETUPVAL                         R17 8
+      144 GETTABLEKS                       R17 R17 K19 ["createElement"]
+      146 LOADK                            R18 K30 ["Frame"]
+      147 DUPTABLE                         R19 K32 [{["Size"], ["BackgroundTransparency"] = 1}]
+      148 GETIMPORT                        R20 K27 [UDim2.new]
+      150 LOADN                            R21 1
+      151 LOADN                            R22 0
+      152 LOADN                            R23 1
+      153 LOADN                            R24 0
+      154 CALL                             R20 4 1
+      155 SETTABLEKS                       R20 R19 K20 ["Size"]
+      157 DUPTABLE                         R20 K41 [{"Padding", "Layout", "HeaderText", "RigTypeRow", "RadioGroup", "ScaleUnitRow", "ScaleFactorRow", "TrackSelectionRow", "BottomMargin"}]
+      158 GETUPVAL                         R21 8
+      159 GETTABLEKS                       R21 R21 K19 ["createElement"]
+      161 LOADK                            R22 K42 ["UIPadding"]
+      162 DUPTABLE                         R23 K45 [{"PaddingLeft", "PaddingRight"}]
+      163 GETIMPORT                        R24 K47 [UDim.new]
+      165 LOADN                            R25 0
+      166 GETUPVAL                         R26 13
+      167 CALL                             R24 2 1
+      168 SETTABLEKS                       R24 R23 K43 ["PaddingLeft"]
+      170 GETIMPORT                        R24 K47 [UDim.new]
+      172 LOADN                            R25 0
+      173 GETUPVAL                         R26 13
+      174 CALL                             R24 2 1
+      175 SETTABLEKS                       R24 R23 K44 ["PaddingRight"]
+      177 CALL                             R21 2 1
+      178 SETTABLEKS                       R21 R20 K33 ["Padding"]
+      180 GETUPVAL                         R21 8
+      181 GETTABLEKS                       R21 R21 K19 ["createElement"]
+      183 LOADK                            R22 K48 ["UIListLayout"]
+      184 DUPTABLE                         R23 K53 [{"SortOrder", "FillDirection", "Padding", "HorizontalAlignment", "VerticalAlignment"}]
+      185 GETIMPORT                        R24 K56 [Enum.SortOrder.LayoutOrder]
+      187 SETTABLEKS                       R24 R23 K49 ["SortOrder"]
+      189 GETIMPORT                        R24 K58 [Enum.FillDirection.Vertical]
+      191 SETTABLEKS                       R24 R23 K50 ["FillDirection"]
+      193 GETIMPORT                        R24 K47 [UDim.new]
+      195 LOADN                            R25 0
+      196 GETUPVAL                         R26 4
+      197 CALL                             R24 2 1
+      198 SETTABLEKS                       R24 R23 K33 ["Padding"]
+      200 GETIMPORT                        R24 K60 [Enum.HorizontalAlignment.Left]
+      202 SETTABLEKS                       R24 R23 K51 ["HorizontalAlignment"]
+      204 GETIMPORT                        R24 K62 [Enum.VerticalAlignment.Top]
+      206 SETTABLEKS                       R24 R23 K52 ["VerticalAlignment"]
+      208 CALL                             R21 2 1
+      209 SETTABLEKS                       R21 R20 K34 ["Layout"]
+      211 MOVE                             R21 R4
+      212 JUMPIFNOT                        R21 ; [+38]
+      213 GETUPVAL                         R21 8
+      214 GETTABLEKS                       R21 R21 K19 ["createElement"]
+      216 LOADK                            R22 K63 ["TextLabel"]
+      217 DUPTABLE                         R23 K72 [{["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"], ["TextSize"], ["TextColor3"], ["Font"], ["LayoutOrder"] = 1}]
+      218 GETIMPORT                        R24 K27 [UDim2.new]
+      220 LOADN                            R25 1
+      221 LOADN                            R26 0
+      222 LOADN                            R27 0
+      223 GETTABLEKS                       R28 R7 K13 ["Y"]
+      225 CALL                             R24 4 1
+      226 SETTABLEKS                       R24 R23 K20 ["Size"]
+      228 SETTABLEKS                       R4 R23 K64 ["Text"]
+      230 GETIMPORT                        R24 K73 [Enum.TextXAlignment.Left]
+      232 SETTABLEKS                       R24 R23 K67 ["TextXAlignment"]
+      234 GETIMPORT                        R24 K74 [Enum.TextYAlignment.Top]
+      236 SETTABLEKS                       R24 R23 K68 ["TextYAlignment"]
+      238 GETTABLEKS                       R24 R3 K75 ["headerTextSize"]
+      240 SETTABLEKS                       R24 R23 K69 ["TextSize"]
+      242 GETTABLEKS                       R24 R3 K76 ["textColor"]
+      244 SETTABLEKS                       R24 R23 K70 ["TextColor3"]
+      246 GETTABLEKS                       R24 R3 K77 ["headerFont"]
+      248 SETTABLEKS                       R24 R23 K71 ["Font"]
+      250 CALL                             R21 2 1
+      251 SETTABLEKS                       R21 R20 K4 ["HeaderText"]
+      253 GETUPVAL                         R22 3
+      254 CALL                             R22 0 1
+      255 JUMPIFNOT                        R22 ; [+6]
+      256 MOVE                             R23 R2
+      257 MOVE                             R24 R3
+      258 NAMECALL                         R21 R0 K78 ["renderRigTypeRow"]
+      260 CALL                             R21 3 1
+      261 JUMP                             ; [+1]
+      262 LOADNIL                          R21
+      263 SETTABLEKS                       R21 R20 K35 ["RigTypeRow"]
+      265 SETTABLEKS                       R12 R20 K36 ["RadioGroup"]
+      267 GETUPVAL                         R22 6
+      268 CALL                             R22 0 1
+      269 JUMPIFNOT                        R22 ; [+12]
+      270 MOVE                             R23 R2
+      271 MOVE                             R24 R3
+      272 GETUPVAL                         R26 3
+      273 CALL                             R26 0 1
+      274 JUMPIFNOT                        R26 ; [+2]
+      275 LOADN                            R25 4
+      276 JUMP                             ; [+1]
+      277 LOADN                            R25 3
+      278 NAMECALL                         R21 R0 K79 ["renderScaleUnitRow"]
+      280 CALL                             R21 4 1
+      281 JUMP                             ; [+1]
+      282 LOADNIL                          R21
+      283 SETTABLEKS                       R21 R20 K37 ["ScaleUnitRow"]
+      285 GETUPVAL                         R22 6
+      286 CALL                             R22 0 1
+      287 JUMPIFNOT                        R22 ; [+12]
+      288 MOVE                             R23 R2
+      289 MOVE                             R24 R3
+      290 GETUPVAL                         R26 3
+      291 CALL                             R26 0 1
+      292 JUMPIFNOT                        R26 ; [+2]
+      293 LOADN                            R25 5
+      294 JUMP                             ; [+1]
+      295 LOADN                            R25 4
+      296 NAMECALL                         R21 R0 K80 ["renderScaleFactorRow"]
+      298 CALL                             R21 4 1
+      299 JUMP                             ; [+1]
+      300 LOADNIL                          R21
+      301 SETTABLEKS                       R21 R20 K38 ["ScaleFactorRow"]
+      303 GETUPVAL                         R22 5
+      304 CALL                             R22 0 1
+      305 JUMPIFNOT                        R22 ; [+25]
+      306 GETTABLEKS                       R22 R1 K12 ["TrackSelectionItems"]
+      308 JUMPIFNOT                        R22 ; [+22]
+      309 MOVE                             R23 R2
+      310 MOVE                             R24 R3
+      311 GETUPVAL                         R26 6
+      312 CALL                             R26 0 1
+      313 JUMPIFNOT                        R26 ; [+7]
+      314 GETUPVAL                         R26 3
+      315 CALL                             R26 0 1
+      316 JUMPIFNOT                        R26 ; [+2]
+      317 LOADN                            R25 6
+      318 JUMP                             ; [+8]
+      319 LOADN                            R25 5
+      320 JUMP                             ; [+6]
+      321 GETUPVAL                         R26 3
+      322 CALL                             R26 0 1
+      323 JUMPIFNOT                        R26 ; [+2]
+      324 LOADN                            R25 4
+      325 JUMP                             ; [+1]
+      326 LOADN                            R25 3
+      327 NAMECALL                         R21 R0 K81 ["renderTrackSelectionRow"]
+      329 CALL                             R21 4 1
+      330 JUMP                             ; [+1]
+      331 LOADNIL                          R21
+      332 SETTABLEKS                       R21 R20 K39 ["TrackSelectionRow"]
+      334 GETUPVAL                         R21 8
+      335 GETTABLEKS                       R21 R21 K19 ["createElement"]
+      337 LOADK                            R22 K30 ["Frame"]
+      338 DUPTABLE                         R23 K82 [{["Size"], ["BackgroundTransparency"] = 1, ["LayoutOrder"]}]
+      339 GETIMPORT                        R24 K27 [UDim2.new]
+      341 LOADN                            R25 1
+      342 LOADN                            R26 0
+      343 LOADN                            R27 0
+      344 GETUPVAL                         R28 4
+      345 CALL                             R24 4 1
+      346 SETTABLEKS                       R24 R23 K20 ["Size"]
+      348 GETUPVAL                         R25 5
+      349 CALL                             R25 0 1
+      350 JUMPIFNOT                        R25 ; [+20]
+      351 GETTABLEKS                       R25 R1 K12 ["TrackSelectionItems"]
+      353 JUMPIFNOT                        R25 ; [+17]
+      354 GETUPVAL                         R25 6
+      355 CALL                             R25 0 1
+      356 JUMPIFNOT                        R25 ; [+7]
+      357 GETUPVAL                         R25 3
+      358 CALL                             R25 0 1
+      359 JUMPIFNOT                        R25 ; [+2]
+      360 LOADN                            R24 7
+      361 JUMP                             ; [+25]
+      362 LOADN                            R24 6
+      363 JUMP                             ; [+23]
+      364 GETUPVAL                         R25 3
+      365 CALL                             R25 0 1
+      366 JUMPIFNOT                        R25 ; [+2]
+      367 LOADN                            R24 5
+      368 JUMP                             ; [+18]
+      369 LOADN                            R24 4
+      370 JUMP                             ; [+16]
+      371 GETUPVAL                         R25 6
+      372 CALL                             R25 0 1
+      373 JUMPIFNOT                        R25 ; [+7]
+      374 GETUPVAL                         R25 3
+      375 CALL                             R25 0 1
+      376 JUMPIFNOT                        R25 ; [+2]
+      377 LOADN                            R24 6
+      378 JUMP                             ; [+8]
+      379 LOADN                            R24 5
+      380 JUMP                             ; [+6]
+      381 GETUPVAL                         R25 3
+      382 CALL                             R25 0 1
+      383 JUMPIFNOT                        R25 ; [+2]
+      384 LOADN                            R24 4
+      385 JUMP                             ; [+1]
+      386 LOADN                            R24 3
+      387 SETTABLEKS                       R24 R23 K55 ["LayoutOrder"]
+      389 CALL                             R21 2 1
+      390 SETTABLEKS                       R21 R20 K40 ["BottomMargin"]
+      392 CALL                             R17 3 1
+      393 SETTABLEKS                       R17 R16 K28 ["Content"]
+      395 CALL                             R13 3 -1
+      396 RETURN                           R13 -1
 
 MAIN:
         0 PREPVARARGS                      0

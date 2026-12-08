@@ -17,7 +17,7 @@ MAIN:
        25 GETTABLEKS                       R3 R3 K12 ["createStyleRule"]
        27 GETTABLEKS                       R4 R1 K11 ["Styling"]
        29 GETTABLEKS                       R4 R4 K13 ["createStyleSheet"]
-       31 NEWTABLE                         R5 0 30
+       31 NEWTABLE                         R5 0 32
        33 MOVE                             R6 R3
        34 LOADK                            R7 K14 ["ImageLabel, ImageButton"]
        35 NEWTABLE                         R8 0 0
@@ -419,156 +419,180 @@ MAIN:
       555 SETTABLEKS                       R15 R14 K125 ["BackgroundColor3"]
       557 CALL                             R12 2 1
       558 MOVE                             R13 R3
-      559 LOADK                            R14 K177 [".am-size-scrollbar-full"]
+      559 LOADK                            R14 K177 [".am-size-full-celldata"]
       560 DUPTABLE                         R15 K72 [{"Size"}]
       561 GETIMPORT                        R16 K75 [UDim2.new]
-      563 LOADN                            R17 0
-      564 GETTABLEKS                       R18 R2 K90 ["LoadingBarHeight"]
-      566 LOADN                            R19 1
-      567 LOADN                            R20 0
+      563 LOADN                            R17 1
+      564 LOADN                            R18 0
+      565 LOADN                            R19 0
+      566 GETTABLEKS                       R20 R2 K178 ["CellDataHeight"]
       568 CALL                             R16 4 1
       569 SETTABLEKS                       R16 R15 K71 ["Size"]
       571 CALL                             R13 2 1
       572 MOVE                             R14 R3
-      573 LOADK                            R15 K178 [".am-size-full-scrollbar"]
+      573 LOADK                            R15 K179 [".am-size-full-celldata-two-lines"]
       574 DUPTABLE                         R16 K72 [{"Size"}]
       575 GETIMPORT                        R17 K75 [UDim2.new]
       577 LOADN                            R18 1
       578 LOADN                            R19 0
       579 LOADN                            R20 0
-      580 GETTABLEKS                       R21 R2 K90 ["LoadingBarHeight"]
+      580 GETTABLEKS                       R21 R2 K180 ["CellDataHeightWithTwoLineName"]
       582 CALL                             R17 4 1
       583 SETTABLEKS                       R17 R16 K71 ["Size"]
       585 CALL                             R14 2 1
       586 MOVE                             R15 R3
-      587 LOADK                            R16 K179 [".am-size-full-topbar"]
+      587 LOADK                            R16 K181 [".am-size-scrollbar-full"]
       588 DUPTABLE                         R17 K72 [{"Size"}]
       589 GETIMPORT                        R18 K75 [UDim2.new]
-      591 LOADN                            R19 1
-      592 LOADN                            R20 0
-      593 LOADN                            R21 0
-      594 GETTABLEKS                       R22 R2 K76 ["TopBarHeight"]
+      591 LOADN                            R19 0
+      592 GETTABLEKS                       R20 R2 K90 ["LoadingBarHeight"]
+      594 LOADN                            R21 1
+      595 LOADN                            R22 0
       596 CALL                             R18 4 1
       597 SETTABLEKS                       R18 R17 K71 ["Size"]
       599 CALL                             R15 2 1
       600 MOVE                             R16 R3
-      601 LOADK                            R17 K180 [".am-size-full-headerrow"]
+      601 LOADK                            R17 K182 [".am-size-full-scrollbar"]
       602 DUPTABLE                         R18 K72 [{"Size"}]
       603 GETIMPORT                        R19 K75 [UDim2.new]
       605 LOADN                            R20 1
       606 LOADN                            R21 0
       607 LOADN                            R22 0
-      608 GETTABLEKS                       R23 R2 K130 ["HeaderRowHeight"]
+      608 GETTABLEKS                       R23 R2 K90 ["LoadingBarHeight"]
       610 CALL                             R19 4 1
       611 SETTABLEKS                       R19 R18 K71 ["Size"]
       613 CALL                             R16 2 1
       614 MOVE                             R17 R3
-      615 LOADK                            R18 K181 [".am-size-fit-headerrow"]
-      616 DUPTABLE                         R19 K138 [{"Size", "AutomaticSize"}]
-      617 GETIMPORT                        R20 K133 [UDim2.fromOffset]
-      619 LOADN                            R21 0
-      620 GETTABLEKS                       R22 R2 K130 ["HeaderRowHeight"]
-      622 CALL                             R20 2 1
-      623 SETTABLEKS                       R20 R19 K71 ["Size"]
-      625 GETIMPORT                        R20 K183 [Enum.AutomaticSize.X]
-      627 SETTABLEKS                       R20 R19 K106 ["AutomaticSize"]
-      629 CALL                             R17 2 1
-      630 MOVE                             R18 R3
-      631 LOADK                            R19 K184 [".am-bg-action-hover"]
-      632 DUPTABLE                         R20 K186 [{["BackgroundColor3"] = "$ActionHover", ["BackgroundTransparency"] = 0}]
-      633 CALL                             R18 2 1
-      634 MOVE                             R19 R3
-      635 LOADK                            R20 K187 [".am-hover"]
-      636 NEWTABLE                         R21 0 0
-      638 NEWTABLE                         R22 0 1
-      640 MOVE                             R23 R3
-      641 LOADK                            R24 K188 [":hover"]
-      642 DUPTABLE                         R25 K186 [{["BackgroundColor3"] = "$ActionHover", ["BackgroundTransparency"] = 0}]
-      643 CALL                             R23 2 -1
-      644 SETLIST                          R22 R23 -1 [1]
-      646 CALL                             R19 3 -1
-      647 SETLIST                          R5 R6 -1 [17]
-      649 DUPTABLE                         R6 K205 [{["PaddingSmall"], ["Padding"], ["PaddingLarge"], ["IconDisabled"] = 0.62, ["Rotation"], ["Transparency"], ["CheckboxSize"], ["IconSize"], ["SortItemSize"], ["IconWidth"], ["BaseWidth"], ["OffsetWidth"], ["ThumbnailSize"] = 50, ["CellTagPadding"], ["ColumnMinSize"], ["CellContentPadding"], ["InputHeight"]}]
-      650 GETIMPORT                        R7 K88 [UDim.new]
-      652 LOADN                            R8 0
-      653 GETTABLEKS                       R9 R2 K136 ["PaddingSmall"]
-      655 CALL                             R7 2 1
-      656 SETTABLEKS                       R7 R6 K136 ["PaddingSmall"]
-      658 GETIMPORT                        R7 K88 [UDim.new]
-      660 LOADN                            R8 0
-      661 GETTABLEKS                       R9 R2 K49 ["Padding"]
-      663 CALL                             R7 2 1
-      664 SETTABLEKS                       R7 R6 K49 ["Padding"]
-      666 GETIMPORT                        R7 K88 [UDim.new]
-      668 LOADN                            R8 0
-      669 GETTABLEKS                       R9 R2 K189 ["PaddingLarge"]
-      671 CALL                             R7 2 1
-      672 SETTABLEKS                       R7 R6 K189 ["PaddingLarge"]
-      674 GETTABLEKS                       R7 R2 K206 ["ShimmerRotation"]
-      676 SETTABLEKS                       R7 R6 K192 ["Rotation"]
-      678 GETIMPORT                        R7 K208 [NumberSequence.new]
-      680 NEWTABLE                         R8 0 5
-      682 GETIMPORT                        R9 K210 [NumberSequenceKeypoint.new]
-      684 LOADN                            R10 0
-      685 LOADN                            R11 1
-      686 CALL                             R9 2 1
-      687 GETIMPORT                        R10 K210 [NumberSequenceKeypoint.new]
-      689 LOADK                            R11 K211 [0.05]
-      690 LOADN                            R12 1
-      691 CALL                             R10 2 1
-      692 GETIMPORT                        R11 K210 [NumberSequenceKeypoint.new]
-      694 LOADK                            R12 K153 [0.5]
-      695 LOADK                            R13 K212 [0.7]
-      696 CALL                             R11 2 1
-      697 GETIMPORT                        R12 K210 [NumberSequenceKeypoint.new]
-      699 LOADK                            R13 K213 [0.95]
-      700 LOADN                            R14 1
-      701 CALL                             R12 2 1
-      702 GETIMPORT                        R13 K210 [NumberSequenceKeypoint.new]
-      704 LOADN                            R14 1
-      705 LOADN                            R15 1
-      706 CALL                             R13 2 -1
-      707 SETLIST                          R8 R9 -1 [1]
-      709 CALL                             R7 1 1
-      710 SETTABLEKS                       R7 R6 K193 ["Transparency"]
-      712 GETTABLEKS                       R7 R2 K111 ["IconWidth"]
-      714 SETTABLEKS                       R7 R6 K194 ["CheckboxSize"]
-      716 GETTABLEKS                       R7 R2 K195 ["IconSize"]
-      718 SETTABLEKS                       R7 R6 K195 ["IconSize"]
-      720 GETIMPORT                        R7 K133 [UDim2.fromOffset]
-      722 LOADN                            R8 150
-      723 LOADN                            R9 24
-      724 CALL                             R7 2 1
-      725 SETTABLEKS                       R7 R6 K196 ["SortItemSize"]
-      727 GETTABLEKS                       R8 R2 K49 ["Padding"]
-      729 GETTABLEKS                       R9 R2 K111 ["IconWidth"]
-      731 ADD                              R7 R8 R9
-      732 SETTABLEKS                       R7 R6 K111 ["IconWidth"]
-      734 GETTABLEKS                       R7 R2 K197 ["BaseWidth"]
-      736 SETTABLEKS                       R7 R6 K197 ["BaseWidth"]
-      738 GETTABLEKS                       R9 R2 K49 ["Padding"]
-      740 MULK                             R8 R9 K110 [2]
-      741 GETTABLEKS                       R9 R2 K111 ["IconWidth"]
-      743 ADD                              R7 R8 R9
-      744 SETTABLEKS                       R7 R6 K198 ["OffsetWidth"]
-      746 GETTABLEKS                       R7 R2 K136 ["PaddingSmall"]
-      748 SETTABLEKS                       R7 R6 K201 ["CellTagPadding"]
-      750 GETIMPORT                        R7 K88 [UDim.new]
-      752 LOADN                            R8 0
-      753 LOADN                            R9 60
-      754 CALL                             R7 2 1
-      755 SETTABLEKS                       R7 R6 K202 ["ColumnMinSize"]
-      757 GETTABLEKS                       R7 R2 K49 ["Padding"]
-      759 SETTABLEKS                       R7 R6 K203 ["CellContentPadding"]
-      761 GETTABLEKS                       R8 R2 K214 ["ListRowHeightDefault"]
-      763 LOADN                            R10 2
-      764 GETTABLEKS                       R11 R2 K49 ["Padding"]
-      766 MUL                              R9 R10 R11
-      767 SUB                              R7 R8 R9
-      768 SETTABLEKS                       R7 R6 K204 ["InputHeight"]
-      770 MOVE                             R7 R4
-      771 LOADK                            R8 K2 ["AssetManager"]
-      772 MOVE                             R9 R5
-      773 MOVE                             R10 R6
-      774 CALL                             R7 3 -1
-      775 RETURN                           R7 -1
+      615 LOADK                            R18 K183 [".am-size-full-topbar"]
+      616 DUPTABLE                         R19 K72 [{"Size"}]
+      617 GETIMPORT                        R20 K75 [UDim2.new]
+      619 LOADN                            R21 1
+      620 LOADN                            R22 0
+      621 LOADN                            R23 0
+      622 GETTABLEKS                       R24 R2 K76 ["TopBarHeight"]
+      624 CALL                             R20 4 1
+      625 SETTABLEKS                       R20 R19 K71 ["Size"]
+      627 CALL                             R17 2 1
+      628 MOVE                             R18 R3
+      629 LOADK                            R19 K184 [".am-size-full-headerrow"]
+      630 DUPTABLE                         R20 K72 [{"Size"}]
+      631 GETIMPORT                        R21 K75 [UDim2.new]
+      633 LOADN                            R22 1
+      634 LOADN                            R23 0
+      635 LOADN                            R24 0
+      636 GETTABLEKS                       R25 R2 K130 ["HeaderRowHeight"]
+      638 CALL                             R21 4 1
+      639 SETTABLEKS                       R21 R20 K71 ["Size"]
+      641 CALL                             R18 2 1
+      642 MOVE                             R19 R3
+      643 LOADK                            R20 K185 [".am-size-fit-headerrow"]
+      644 DUPTABLE                         R21 K138 [{"Size", "AutomaticSize"}]
+      645 GETIMPORT                        R22 K133 [UDim2.fromOffset]
+      647 LOADN                            R23 0
+      648 GETTABLEKS                       R24 R2 K130 ["HeaderRowHeight"]
+      650 CALL                             R22 2 1
+      651 SETTABLEKS                       R22 R21 K71 ["Size"]
+      653 GETIMPORT                        R22 K187 [Enum.AutomaticSize.X]
+      655 SETTABLEKS                       R22 R21 K106 ["AutomaticSize"]
+      657 CALL                             R19 2 1
+      658 MOVE                             R20 R3
+      659 LOADK                            R21 K188 [".am-bg-action-hover"]
+      660 DUPTABLE                         R22 K190 [{["BackgroundColor3"] = "$ActionHover", ["BackgroundTransparency"] = 0}]
+      661 CALL                             R20 2 1
+      662 MOVE                             R21 R3
+      663 LOADK                            R22 K191 [".am-hover"]
+      664 NEWTABLE                         R23 0 0
+      666 NEWTABLE                         R24 0 1
+      668 MOVE                             R25 R3
+      669 LOADK                            R26 K192 [":hover"]
+      670 DUPTABLE                         R27 K190 [{["BackgroundColor3"] = "$ActionHover", ["BackgroundTransparency"] = 0}]
+      671 CALL                             R25 2 -1
+      672 SETLIST                          R24 R25 -1 [1]
+      674 CALL                             R21 3 -1
+      675 SETLIST                          R5 R6 -1 [17]
+      677 DUPTABLE                         R6 K210 [{["PaddingSmall"], ["Padding"], ["PaddingLarge"], ["IconDisabled"] = 0.62, ["Rotation"], ["Transparency"], ["CheckboxSize"], ["IconSize"], ["SortItemSize"], ["IconWidth"], ["BaseWidth"], ["OffsetWidth"], ["CellHeightDiff"], ["ThumbnailSize"] = 50, ["CellTagPadding"], ["ColumnMinSize"], ["CellContentPadding"], ["InputHeight"]}]
+      678 GETIMPORT                        R7 K88 [UDim.new]
+      680 LOADN                            R8 0
+      681 GETTABLEKS                       R9 R2 K136 ["PaddingSmall"]
+      683 CALL                             R7 2 1
+      684 SETTABLEKS                       R7 R6 K136 ["PaddingSmall"]
+      686 GETIMPORT                        R7 K88 [UDim.new]
+      688 LOADN                            R8 0
+      689 GETTABLEKS                       R9 R2 K49 ["Padding"]
+      691 CALL                             R7 2 1
+      692 SETTABLEKS                       R7 R6 K49 ["Padding"]
+      694 GETIMPORT                        R7 K88 [UDim.new]
+      696 LOADN                            R8 0
+      697 GETTABLEKS                       R9 R2 K193 ["PaddingLarge"]
+      699 CALL                             R7 2 1
+      700 SETTABLEKS                       R7 R6 K193 ["PaddingLarge"]
+      702 GETTABLEKS                       R7 R2 K211 ["ShimmerRotation"]
+      704 SETTABLEKS                       R7 R6 K196 ["Rotation"]
+      706 GETIMPORT                        R7 K213 [NumberSequence.new]
+      708 NEWTABLE                         R8 0 5
+      710 GETIMPORT                        R9 K215 [NumberSequenceKeypoint.new]
+      712 LOADN                            R10 0
+      713 LOADN                            R11 1
+      714 CALL                             R9 2 1
+      715 GETIMPORT                        R10 K215 [NumberSequenceKeypoint.new]
+      717 LOADK                            R11 K216 [0.05]
+      718 LOADN                            R12 1
+      719 CALL                             R10 2 1
+      720 GETIMPORT                        R11 K215 [NumberSequenceKeypoint.new]
+      722 LOADK                            R12 K153 [0.5]
+      723 LOADK                            R13 K217 [0.7]
+      724 CALL                             R11 2 1
+      725 GETIMPORT                        R12 K215 [NumberSequenceKeypoint.new]
+      727 LOADK                            R13 K218 [0.95]
+      728 LOADN                            R14 1
+      729 CALL                             R12 2 1
+      730 GETIMPORT                        R13 K215 [NumberSequenceKeypoint.new]
+      732 LOADN                            R14 1
+      733 LOADN                            R15 1
+      734 CALL                             R13 2 -1
+      735 SETLIST                          R8 R9 -1 [1]
+      737 CALL                             R7 1 1
+      738 SETTABLEKS                       R7 R6 K197 ["Transparency"]
+      740 GETTABLEKS                       R7 R2 K111 ["IconWidth"]
+      742 SETTABLEKS                       R7 R6 K198 ["CheckboxSize"]
+      744 GETTABLEKS                       R7 R2 K199 ["IconSize"]
+      746 SETTABLEKS                       R7 R6 K199 ["IconSize"]
+      748 GETIMPORT                        R7 K133 [UDim2.fromOffset]
+      750 LOADN                            R8 150
+      751 LOADN                            R9 24
+      752 CALL                             R7 2 1
+      753 SETTABLEKS                       R7 R6 K200 ["SortItemSize"]
+      755 GETTABLEKS                       R8 R2 K49 ["Padding"]
+      757 GETTABLEKS                       R9 R2 K111 ["IconWidth"]
+      759 ADD                              R7 R8 R9
+      760 SETTABLEKS                       R7 R6 K111 ["IconWidth"]
+      762 GETTABLEKS                       R7 R2 K201 ["BaseWidth"]
+      764 SETTABLEKS                       R7 R6 K201 ["BaseWidth"]
+      766 GETTABLEKS                       R9 R2 K49 ["Padding"]
+      768 MULK                             R8 R9 K110 [2]
+      769 GETTABLEKS                       R9 R2 K111 ["IconWidth"]
+      771 ADD                              R7 R8 R9
+      772 SETTABLEKS                       R7 R6 K202 ["OffsetWidth"]
+      774 GETTABLEKS                       R7 R2 K178 ["CellDataHeight"]
+      776 SETTABLEKS                       R7 R6 K203 ["CellHeightDiff"]
+      778 GETTABLEKS                       R7 R2 K136 ["PaddingSmall"]
+      780 SETTABLEKS                       R7 R6 K206 ["CellTagPadding"]
+      782 GETIMPORT                        R7 K88 [UDim.new]
+      784 LOADN                            R8 0
+      785 LOADN                            R9 60
+      786 CALL                             R7 2 1
+      787 SETTABLEKS                       R7 R6 K207 ["ColumnMinSize"]
+      789 GETTABLEKS                       R7 R2 K49 ["Padding"]
+      791 SETTABLEKS                       R7 R6 K208 ["CellContentPadding"]
+      793 GETTABLEKS                       R8 R2 K219 ["ListRowHeightDefault"]
+      795 LOADN                            R10 2
+      796 GETTABLEKS                       R11 R2 K49 ["Padding"]
+      798 MUL                              R9 R10 R11
+      799 SUB                              R7 R8 R9
+      800 SETTABLEKS                       R7 R6 K209 ["InputHeight"]
+      802 MOVE                             R7 R4
+      803 LOADK                            R8 K2 ["AssetManager"]
+      804 MOVE                             R9 R5
+      805 MOVE                             R10 R6
+      806 CALL                             R7 3 -1
+      807 RETURN                           R7 -1

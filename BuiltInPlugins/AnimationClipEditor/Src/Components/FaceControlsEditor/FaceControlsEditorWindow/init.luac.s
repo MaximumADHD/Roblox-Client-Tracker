@@ -585,11 +585,11 @@ PROTO_21:
        27 GETTABLEKS                       R15 R10 K6 ["Name"]
        29 GETTABLE                         R13 R14 R15
        30 GETTABLEKS                       R14 R12 K9 ["sliderGroup"]
-       32 JUMPIFNOT                        R13 ; [+200]
+       32 JUMPIFNOT                        R13 ; [+204]
        33 JUMPIFNOT                        R14 ; [+5]
-       34 JUMPIFNOT                        R14 ; [+198]
+       34 JUMPIFNOT                        R14 ; [+202]
        35 GETTABLEKS                       R15 R12 K10 ["indexInGroup"]
-       37 JUMPIFNOTEQKN                    R15 K11 [1] ; [+195]
+       37 JUMPIFNOTEQKN                    R15 K11 [1] ; [+199]
        39 LOADNIL                          R15
        40 LOADNIL                          R16
        41 GETTABLEKS                       R17 R0 K0 ["props"]
@@ -652,86 +652,90 @@ PROTO_21:
       129 MUL                              R29 R30 R31
       130 CALL                             R25 4 1
       131 SETTABLEKS                       R25 R24 K27 ["Position"]
-      133 GETIMPORT                        R25 K46 [UDim2.fromOffset]
-      135 GETTABLEKS                       R27 R0 K42 ["state"]
-      137 GETTABLEKS                       R27 R27 K43 ["scaleFactor"]
-      139 MUL                              R26 R17 R27
-      140 LOADN                            R28 2
-      141 GETTABLEKS                       R29 R0 K42 ["state"]
-      143 GETTABLEKS                       R29 R29 K43 ["scaleFactor"]
-      145 MUL                              R27 R28 R29
-      146 CALL                             R25 2 1
-      147 SETTABLEKS                       R25 R24 K28 ["Size"]
-      149 GETTABLEKS                       R25 R13 K47 ["rotation"]
-      151 SETTABLEKS                       R25 R24 K29 ["Rotation"]
-      153 DUPTABLE                         R25 K49 [{"Scrubber"}]
-      154 GETUPVAL                         R26 2
-      155 GETTABLEKS                       R26 R26 K23 ["createElement"]
-      157 GETUPVAL                         R27 3
-      158 DUPTABLE                         R28 K62 [{["Style"], ["Disabled"] = False, ["Min"] = 0, ["Max"] = 1, ["Tooltip"], ["Value"], ["FillFromCenter"], ["OnRightClick"], ["OnChangeBegan"], ["OnValueChanged"], ["Position"], ["Size"], ["AnchorPoint"]}]
-      159 JUMPIFNOT                        R20 ; [+3]
-      160 GETTABLEKS                       R29 R4 K19 ["faceSliderMaxValueTheme"]
-      162 JUMP                             ; [+2]
-      163 GETTABLEKS                       R29 R4 K63 ["faceSliderTheme"]
-      165 SETTABLEKS                       R29 R28 K50 ["Style"]
-      167 GETGLOBAL                        R29 K64 ["getSliderTooltipText"]
-      169 MOVE                             R30 R10
-      170 MOVE                             R31 R13
-      171 CALL                             R29 2 1
-      172 SETTABLEKS                       R29 R28 K55 ["Tooltip"]
-      174 SETTABLEKS                       R18 R28 K56 ["Value"]
-      176 SETTABLEKS                       R19 R28 K57 ["FillFromCenter"]
-      178 NEWCLOSURE                       R29 P0
-      179 CAPTURE                          VAL R0
-      180 CAPTURE                          VAL R10
-      181 CAPTURE                          VAL R12
-      182 CAPTURE                          REF R16
-      183 CAPTURE                          VAL R14
-      184 SETTABLEKS                       R29 R28 K58 ["OnRightClick"]
-      186 NEWCLOSURE                       R29 P1
-      187 CAPTURE                          VAL R0
-      188 CAPTURE                          VAL R10
-      189 CAPTURE                          REF R16
-      190 CAPTURE                          VAL R14
-      191 CAPTURE                          UPVAL U0
-      192 SETTABLEKS                       R29 R28 K59 ["OnChangeBegan"]
-      194 NEWCLOSURE                       R29 P2
-      195 CAPTURE                          VAL R0
-      196 CAPTURE                          VAL R10
-      197 CAPTURE                          VAL R13
-      198 CAPTURE                          VAL R12
-      199 CAPTURE                          VAL R14
-      200 CAPTURE                          REF R16
-      201 CAPTURE                          REF R15
-      202 SETTABLEKS                       R29 R28 K60 ["OnValueChanged"]
-      204 GETIMPORT                        R29 K66 [UDim2.fromScale]
-      206 LOADK                            R30 K21 [0.5]
-      207 LOADK                            R31 K21 [0.5]
-      208 CALL                             R29 2 1
-      209 SETTABLEKS                       R29 R28 K27 ["Position"]
-      211 GETIMPORT                        R29 K37 [UDim2.new]
-      213 LOADN                            R30 1
-      214 LOADN                            R31 0
-      215 LOADN                            R32 0
-      216 LOADN                            R33 8
-      217 CALL                             R29 4 1
-      218 SETTABLEKS                       R29 R28 K28 ["Size"]
-      220 GETIMPORT                        R29 K68 [Vector2.new]
-      222 LOADK                            R30 K21 [0.5]
-      223 LOADK                            R31 K21 [0.5]
-      224 CALL                             R29 2 1
-      225 SETTABLEKS                       R29 R28 K61 ["AnchorPoint"]
-      227 CALL                             R26 2 1
-      228 SETTABLEKS                       R26 R25 K48 ["Scrubber"]
-      230 CALL                             R22 3 1
-      231 SETTABLE                         R22 R3 R21
-      232 CLOSEUPVALS                      R15
-      233 FORGLOOP                         R6 2 [inext] ; [-220]
-      235 GETUPVAL                         R6 2
-      236 GETTABLEKS                       R6 R6 K69 ["createFragment"]
-      238 MOVE                             R7 R3
-      239 CALL                             R6 1 -1
-      240 RETURN                           R6 -1
+      133 GETIMPORT                        R25 K37 [UDim2.new]
+      135 LOADN                            R26 0
+      136 GETTABLEKS                       R28 R0 K42 ["state"]
+      138 GETTABLEKS                       R28 R28 K43 ["scaleFactor"]
+      140 MUL                              R27 R17 R28
+      141 LOADN                            R28 0
+      142 LOADN                            R30 2
+      143 GETTABLEKS                       R31 R0 K42 ["state"]
+      145 GETTABLEKS                       R31 R31 K43 ["scaleFactor"]
+      147 MUL                              R29 R30 R31
+      148 CALL                             R25 4 1
+      149 SETTABLEKS                       R25 R24 K28 ["Size"]
+      151 GETTABLEKS                       R25 R13 K45 ["rotation"]
+      153 SETTABLEKS                       R25 R24 K29 ["Rotation"]
+      155 DUPTABLE                         R25 K47 [{"Scrubber"}]
+      156 GETUPVAL                         R26 2
+      157 GETTABLEKS                       R26 R26 K23 ["createElement"]
+      159 GETUPVAL                         R27 3
+      160 DUPTABLE                         R28 K60 [{["Style"], ["Disabled"] = False, ["Min"] = 0, ["Max"] = 1, ["Tooltip"], ["Value"], ["FillFromCenter"], ["OnRightClick"], ["OnChangeBegan"], ["OnValueChanged"], ["Position"], ["Size"], ["AnchorPoint"]}]
+      161 JUMPIFNOT                        R20 ; [+3]
+      162 GETTABLEKS                       R29 R4 K19 ["faceSliderMaxValueTheme"]
+      164 JUMP                             ; [+2]
+      165 GETTABLEKS                       R29 R4 K61 ["faceSliderTheme"]
+      167 SETTABLEKS                       R29 R28 K48 ["Style"]
+      169 GETGLOBAL                        R29 K62 ["getSliderTooltipText"]
+      171 MOVE                             R30 R10
+      172 MOVE                             R31 R13
+      173 CALL                             R29 2 1
+      174 SETTABLEKS                       R29 R28 K53 ["Tooltip"]
+      176 SETTABLEKS                       R18 R28 K54 ["Value"]
+      178 SETTABLEKS                       R19 R28 K55 ["FillFromCenter"]
+      180 NEWCLOSURE                       R29 P0
+      181 CAPTURE                          VAL R0
+      182 CAPTURE                          VAL R10
+      183 CAPTURE                          VAL R12
+      184 CAPTURE                          REF R16
+      185 CAPTURE                          VAL R14
+      186 SETTABLEKS                       R29 R28 K56 ["OnRightClick"]
+      188 NEWCLOSURE                       R29 P1
+      189 CAPTURE                          VAL R0
+      190 CAPTURE                          VAL R10
+      191 CAPTURE                          REF R16
+      192 CAPTURE                          VAL R14
+      193 CAPTURE                          UPVAL U0
+      194 SETTABLEKS                       R29 R28 K57 ["OnChangeBegan"]
+      196 NEWCLOSURE                       R29 P2
+      197 CAPTURE                          VAL R0
+      198 CAPTURE                          VAL R10
+      199 CAPTURE                          VAL R13
+      200 CAPTURE                          VAL R12
+      201 CAPTURE                          VAL R14
+      202 CAPTURE                          REF R16
+      203 CAPTURE                          REF R15
+      204 SETTABLEKS                       R29 R28 K58 ["OnValueChanged"]
+      206 GETIMPORT                        R29 K37 [UDim2.new]
+      208 LOADK                            R30 K21 [0.5]
+      209 LOADN                            R31 0
+      210 LOADK                            R32 K21 [0.5]
+      211 LOADN                            R33 0
+      212 CALL                             R29 4 1
+      213 SETTABLEKS                       R29 R28 K27 ["Position"]
+      215 GETIMPORT                        R29 K37 [UDim2.new]
+      217 LOADN                            R30 1
+      218 LOADN                            R31 0
+      219 LOADN                            R32 0
+      220 LOADN                            R33 8
+      221 CALL                             R29 4 1
+      222 SETTABLEKS                       R29 R28 K28 ["Size"]
+      224 GETIMPORT                        R29 K64 [Vector2.new]
+      226 LOADK                            R30 K21 [0.5]
+      227 LOADK                            R31 K21 [0.5]
+      228 CALL                             R29 2 1
+      229 SETTABLEKS                       R29 R28 K59 ["AnchorPoint"]
+      231 CALL                             R26 2 1
+      232 SETTABLEKS                       R26 R25 K46 ["Scrubber"]
+      234 CALL                             R22 3 1
+      235 SETTABLE                         R22 R3 R21
+      236 CLOSEUPVALS                      R15
+      237 FORGLOOP                         R6 2 [inext] ; [-224]
+      239 GETUPVAL                         R6 2
+      240 GETTABLEKS                       R6 R6 K65 ["createFragment"]
+      242 MOVE                             R7 R3
+      243 CALL                             R6 1 -1
+      244 RETURN                           R6 -1
 
 PROTO_22:
         0 GETTABLEKS                       R3 R0 K0 ["ReadOnly"]
@@ -991,29 +995,31 @@ PROTO_26:
       131 MUL                              R15 R16 R17
       132 CALL                             R11 4 1
       133 SETTABLEKS                       R11 R10 K31 ["Position"]
-      135 GETIMPORT                        R11 K45 [UDim2.fromOffset]
-      137 LOADN                            R13 36
-      138 GETTABLEKS                       R14 R0 K42 ["state"]
-      140 GETTABLEKS                       R14 R14 K43 ["scaleFactor"]
-      142 MUL                              R12 R13 R14
-      143 LOADN                            R14 28
-      144 GETTABLEKS                       R15 R0 K42 ["state"]
-      146 GETTABLEKS                       R15 R15 K43 ["scaleFactor"]
-      148 MUL                              R13 R14 R15
-      149 CALL                             R11 2 1
-      150 SETTABLEKS                       R11 R10 K32 ["Size"]
-      152 GETIMPORT                        R11 K6 [Vector2.new]
-      154 LOADK                            R12 K46 [0.5]
-      155 LOADK                            R13 K46 [0.5]
-      156 CALL                             R11 2 1
-      157 SETTABLEKS                       R11 R10 K33 ["AnchorPoint"]
-      159 CALL                             R8 2 1
-      160 SETTABLEKS                       R8 R3 K2 ["EyesDragBox"]
-      162 GETUPVAL                         R8 1
-      163 GETTABLEKS                       R8 R8 K47 ["createFragment"]
-      165 MOVE                             R9 R3
-      166 CALL                             R8 1 -1
-      167 RETURN                           R8 -1
+      135 GETIMPORT                        R11 K38 [UDim2.new]
+      137 LOADN                            R12 0
+      138 LOADN                            R14 36
+      139 GETTABLEKS                       R15 R0 K42 ["state"]
+      141 GETTABLEKS                       R15 R15 K43 ["scaleFactor"]
+      143 MUL                              R13 R14 R15
+      144 LOADN                            R14 0
+      145 LOADN                            R16 28
+      146 GETTABLEKS                       R17 R0 K42 ["state"]
+      148 GETTABLEKS                       R17 R17 K43 ["scaleFactor"]
+      150 MUL                              R15 R16 R17
+      151 CALL                             R11 4 1
+      152 SETTABLEKS                       R11 R10 K32 ["Size"]
+      154 GETIMPORT                        R11 K6 [Vector2.new]
+      156 LOADK                            R12 K44 [0.5]
+      157 LOADK                            R13 K44 [0.5]
+      158 CALL                             R11 2 1
+      159 SETTABLEKS                       R11 R10 K33 ["AnchorPoint"]
+      161 CALL                             R8 2 1
+      162 SETTABLEKS                       R8 R3 K2 ["EyesDragBox"]
+      164 GETUPVAL                         R8 1
+      165 GETTABLEKS                       R8 R8 K45 ["createFragment"]
+      167 MOVE                             R9 R3
+      168 CALL                             R8 1 -1
+      169 RETURN                           R8 -1
 
 PROTO_27:
         0 JUMPIF                           R0 ; [+1]
@@ -1522,306 +1528,322 @@ PROTO_39:
        94 SETTABLEKS                       R20 R19 K40 ["BorderSizePixel"]
        96 GETTABLEKS                       R20 R6 K41 ["backgroundColor"]
        98 SETTABLEKS                       R20 R19 K42 ["BackgroundColor3"]
-      100 GETIMPORT                        R20 K45 [UDim2.fromScale]
+      100 GETIMPORT                        R20 K45 [UDim2.new]
       102 LOADN                            R21 1
-      103 LOADN                            R22 1
-      104 CALL                             R20 2 1
-      105 SETTABLEKS                       R20 R19 K28 ["Size"]
-      107 LOADN                            R20 -2
-      108 SETTABLEKS                       R20 R19 K46 ["ZIndex"]
-      110 GETUPVAL                         R20 2
-      111 GETTABLEKS                       R20 R20 K47 ["Change"]
-      113 GETTABLEKS                       R20 R20 K48 ["AbsoluteSize"]
-      115 GETTABLEKS                       R21 R0 K49 ["onAbsoluteSizeChange"]
-      117 SETTABLE                         R21 R19 R20
-      118 DUPTABLE                         R20 K55 [{"FaceFrontContainer", "FaceSideContainer", "ContextMenu", "AdditionalControlsContainer", "BottomFrame"}]
-      119 GETUPVAL                         R21 2
-      120 GETTABLEKS                       R21 R21 K18 ["createElement"]
-      122 LOADK                            R22 K56 ["Frame"]
-      123 DUPTABLE                         R23 K59 [{["BorderSizePixel"] = 0, ["BackgroundColor3"], ["Size"], ["Position"], ["ZIndex"] = -1}]
-      124 GETTABLEKS                       R24 R6 K41 ["backgroundColor"]
-      126 SETTABLEKS                       R24 R23 K42 ["BackgroundColor3"]
-      128 GETIMPORT                        R24 K61 [UDim2.new]
-      130 LOADN                            R25 1
-      131 LOADN                            R26 0
-      132 LOADN                            R27 0
-      133 LOADN                            R28 213
-      134 CALL                             R24 4 1
-      135 SETTABLEKS                       R24 R23 K28 ["Size"]
-      137 GETIMPORT                        R24 K63 [UDim2.fromOffset]
-      139 GETUPVAL                         R25 7
-      140 GETTABLEKS                       R25 R25 K64 ["faceControlsEditorDiagramPadding"]
+      103 LOADN                            R22 0
+      104 LOADN                            R23 1
+      105 LOADN                            R24 0
+      106 CALL                             R20 4 1
+      107 SETTABLEKS                       R20 R19 K28 ["Size"]
+      109 LOADN                            R20 -2
+      110 SETTABLEKS                       R20 R19 K46 ["ZIndex"]
+      112 GETUPVAL                         R20 2
+      113 GETTABLEKS                       R20 R20 K47 ["Change"]
+      115 GETTABLEKS                       R20 R20 K48 ["AbsoluteSize"]
+      117 GETTABLEKS                       R21 R0 K49 ["onAbsoluteSizeChange"]
+      119 SETTABLE                         R21 R19 R20
+      120 DUPTABLE                         R20 K55 [{"FaceFrontContainer", "FaceSideContainer", "ContextMenu", "AdditionalControlsContainer", "BottomFrame"}]
+      121 GETUPVAL                         R21 2
+      122 GETTABLEKS                       R21 R21 K18 ["createElement"]
+      124 LOADK                            R22 K56 ["Frame"]
+      125 DUPTABLE                         R23 K59 [{["BorderSizePixel"] = 0, ["BackgroundColor3"], ["Size"], ["Position"], ["ZIndex"] = -1}]
+      126 GETTABLEKS                       R24 R6 K41 ["backgroundColor"]
+      128 SETTABLEKS                       R24 R23 K42 ["BackgroundColor3"]
+      130 GETIMPORT                        R24 K45 [UDim2.new]
+      132 LOADN                            R25 1
+      133 LOADN                            R26 0
+      134 LOADN                            R27 0
+      135 LOADN                            R28 213
+      136 CALL                             R24 4 1
+      137 SETTABLEKS                       R24 R23 K28 ["Size"]
+      139 GETIMPORT                        R24 K45 [UDim2.new]
+      141 LOADN                            R25 0
       142 GETUPVAL                         R26 7
-      143 GETTABLEKS                       R26 R26 K64 ["faceControlsEditorDiagramPadding"]
-      145 CALL                             R24 2 1
-      146 SETTABLEKS                       R24 R23 K57 ["Position"]
-      148 NEWTABLE                         R24 1 2
-      150 GETUPVAL                         R27 2
-      151 GETTABLEKS                       R27 R27 K18 ["createElement"]
-      153 LOADK                            R28 K65 ["ImageLabel"]
-      154 DUPTABLE                         R29 K72 [{["AnchorPoint"], ["Size"], ["Position"], ["Image"] = "rbxasset://textures/FaceControlsEditor/face_frontView.png", ["BackgroundTransparency"] = 1, ["ImageTransparency"] = 0, ["ZIndex"] = 0}]
-      155 GETIMPORT                        R30 K74 [Vector2.new]
-      157 LOADN                            R31 0
-      158 LOADN                            R32 0
-      159 CALL                             R30 2 1
-      160 SETTABLEKS                       R30 R29 K66 ["AnchorPoint"]
-      162 GETIMPORT                        R30 K63 [UDim2.fromOffset]
-      164 GETUPVAL                         R32 7
-      165 GETTABLEKS                       R32 R32 K75 ["faceControlsEditorFaceFrontDiagramWidth"]
-      167 GETTABLEKS                       R33 R0 K5 ["state"]
-      169 GETTABLEKS                       R33 R33 K76 ["scaleFactor"]
-      171 MUL                              R31 R32 R33
-      172 GETUPVAL                         R33 7
-      173 GETTABLEKS                       R33 R33 K77 ["faceControlsEditorFaceFrontDiagramHeight"]
-      175 GETTABLEKS                       R34 R0 K5 ["state"]
-      177 GETTABLEKS                       R34 R34 K76 ["scaleFactor"]
-      179 MUL                              R32 R33 R34
-      180 CALL                             R30 2 1
-      181 SETTABLEKS                       R30 R29 K28 ["Size"]
-      183 GETIMPORT                        R30 K63 [UDim2.fromOffset]
-      185 LOADN                            R31 0
-      186 LOADN                            R32 6
-      187 CALL                             R30 2 1
-      188 SETTABLEKS                       R30 R29 K57 ["Position"]
-      190 CALL                             R27 2 1
-      191 SETTABLEKS                       R27 R24 K78 ["FaceFrontViewImage"]
-      193 GETGLOBAL                        R25 K79 ["makeFacsOnFaceDiagramSliderUIItems"]
-      195 MOVE                             R26 R0
-      196 MOVE                             R27 R7
-      197 MOVE                             R28 R1
-      198 CALL                             R25 3 1
-      199 GETGLOBAL                        R26 K80 ["makeEyesControlDragBox"]
-      201 MOVE                             R27 R0
-      202 MOVE                             R28 R7
-      203 MOVE                             R29 R1
-      204 CALL                             R26 3 -1
-      205 SETLIST                          R24 R25 -1 [1]
-      207 CALL                             R21 3 1
-      208 SETTABLEKS                       R21 R20 K50 ["FaceFrontContainer"]
-      210 GETUPVAL                         R21 2
-      211 GETTABLEKS                       R21 R21 K18 ["createElement"]
-      213 LOADK                            R22 K56 ["Frame"]
-      214 DUPTABLE                         R23 K81 [{["BorderSizePixel"] = 0, ["BackgroundColor3"], ["Size"], ["Position"], ["BackgroundTransparency"] = 1}]
-      215 GETTABLEKS                       R24 R6 K41 ["backgroundColor"]
-      217 SETTABLEKS                       R24 R23 K42 ["BackgroundColor3"]
-      219 GETIMPORT                        R24 K61 [UDim2.new]
-      221 LOADN                            R25 1
-      222 LOADN                            R26 0
-      223 LOADN                            R27 0
-      224 LOADN                            R28 213
-      225 CALL                             R24 4 1
-      226 SETTABLEKS                       R24 R23 K28 ["Size"]
-      228 GETIMPORT                        R24 K63 [UDim2.fromOffset]
-      230 GETUPVAL                         R25 7
-      231 GETTABLEKS                       R25 R25 K64 ["faceControlsEditorDiagramPadding"]
-      233 GETUPVAL                         R28 7
-      234 GETTABLEKS                       R28 R28 K82 ["faceControlsEditoSpacingBetweenDiagrams"]
-      236 GETUPVAL                         R29 7
-      237 GETTABLEKS                       R29 R29 K77 ["faceControlsEditorFaceFrontDiagramHeight"]
-      239 ADD                              R27 R28 R29
-      240 GETTABLEKS                       R28 R0 K5 ["state"]
-      242 GETTABLEKS                       R28 R28 K76 ["scaleFactor"]
-      244 MUL                              R26 R27 R28
-      245 CALL                             R24 2 1
-      246 SETTABLEKS                       R24 R23 K57 ["Position"]
-      248 DUPTABLE                         R24 K84 [{"SideviewImage"}]
-      249 GETUPVAL                         R25 2
-      250 GETTABLEKS                       R25 R25 K18 ["createElement"]
-      252 LOADK                            R26 K65 ["ImageLabel"]
-      253 DUPTABLE                         R27 K87 [{["AnchorPoint"], ["Size"], ["Position"], ["Image"] = "rbxasset://textures/FaceControlsEditor/face_sideView.png", ["BackgroundTransparency"] = 1, ["LayoutOrder"] = 1}]
-      254 GETIMPORT                        R28 K74 [Vector2.new]
-      256 LOADN                            R29 0
-      257 LOADN                            R30 0
-      258 CALL                             R28 2 1
-      259 SETTABLEKS                       R28 R27 K66 ["AnchorPoint"]
-      261 GETIMPORT                        R28 K63 [UDim2.fromOffset]
-      263 GETUPVAL                         R30 7
-      264 GETTABLEKS                       R30 R30 K88 ["faceControlsEditorFaceSideDiagramWidth"]
-      266 GETTABLEKS                       R31 R0 K5 ["state"]
-      268 GETTABLEKS                       R31 R31 K76 ["scaleFactor"]
-      270 MUL                              R29 R30 R31
-      271 GETUPVAL                         R31 7
-      272 GETTABLEKS                       R31 R31 K89 ["faceControlsEditorFaceSideDiagramHeight"]
-      274 GETTABLEKS                       R32 R0 K5 ["state"]
-      276 GETTABLEKS                       R32 R32 K76 ["scaleFactor"]
-      278 MUL                              R30 R31 R32
-      279 CALL                             R28 2 1
-      280 SETTABLEKS                       R28 R27 K28 ["Size"]
-      282 GETIMPORT                        R28 K61 [UDim2.new]
-      284 LOADN                            R29 0
-      285 LOADN                            R30 0
-      286 LOADN                            R31 0
-      287 LOADN                            R32 0
-      288 CALL                             R28 4 1
-      289 SETTABLEKS                       R28 R27 K57 ["Position"]
-      291 CALL                             R25 2 1
-      292 SETTABLEKS                       R25 R24 K83 ["SideviewImage"]
-      294 CALL                             R21 3 1
-      295 SETTABLEKS                       R21 R20 K51 ["FaceSideContainer"]
-      297 MOVE                             R21 R5
-      298 JUMPIFNOT                        R21 ; [+16]
-      299 GETUPVAL                         R21 2
-      300 GETTABLEKS                       R21 R21 K18 ["createElement"]
-      302 GETUPVAL                         R22 8
-      303 DUPTABLE                         R23 K92 [{"Actions", "OnMenuOpened"}]
-      304 MOVE                             R26 R1
-      305 NAMECALL                         R24 R0 K93 ["makeContextMenuActions"]
-      307 CALL                             R24 2 1
-      308 SETTABLEKS                       R24 R23 K90 ["Actions"]
-      310 GETTABLEKS                       R24 R0 K94 ["hideContextMenu"]
-      312 SETTABLEKS                       R24 R23 K91 ["OnMenuOpened"]
-      314 CALL                             R21 2 1
-      315 SETTABLEKS                       R21 R20 K52 ["ContextMenu"]
-      317 GETUPVAL                         R21 2
-      318 GETTABLEKS                       R21 R21 K18 ["createElement"]
-      320 LOADK                            R22 K56 ["Frame"]
-      321 DUPTABLE                         R23 K96 [{["AnchorPoint"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["ZIndex"] = 400}]
-      322 GETIMPORT                        R24 K74 [Vector2.new]
-      324 LOADN                            R25 0
-      325 LOADN                            R26 0
-      326 CALL                             R24 2 1
-      327 SETTABLEKS                       R24 R23 K66 ["AnchorPoint"]
-      329 GETIMPORT                        R24 K61 [UDim2.new]
-      331 LOADN                            R25 0
-      332 LOADN                            R26 10
-      333 LOADN                            R27 1
-      334 GETUPVAL                         R29 7
-      335 GETTABLEKS                       R29 R29 K97 ["faceControlsEditorTogglesContainerHeight"]
-      337 MINUS                            R28 R29
-      338 CALL                             R24 4 1
-      339 SETTABLEKS                       R24 R23 K57 ["Position"]
-      341 GETIMPORT                        R24 K63 [UDim2.fromOffset]
-      343 LOADN                            R25 200
-      344 GETUPVAL                         R26 7
-      345 GETTABLEKS                       R26 R26 K97 ["faceControlsEditorTogglesContainerHeight"]
-      347 CALL                             R24 2 1
-      348 SETTABLEKS                       R24 R23 K28 ["Size"]
-      350 DUPTABLE                         R24 K101 [{"CheckboxesList", "CheckboxSymmetry", "CheckboxAutoFocusFace"}]
-      351 GETUPVAL                         R25 2
-      352 GETTABLEKS                       R25 R25 K18 ["createElement"]
-      354 LOADK                            R26 K102 ["UIListLayout"]
-      355 DUPTABLE                         R27 K105 [{"SortOrder", "Padding"}]
-      356 GETIMPORT                        R28 K106 [Enum.SortOrder.LayoutOrder]
-      358 SETTABLEKS                       R28 R27 K103 ["SortOrder"]
-      360 GETIMPORT                        R28 K108 [UDim.new]
-      362 LOADN                            R29 0
-      363 LOADN                            R30 5
-      364 CALL                             R28 2 1
-      365 SETTABLEKS                       R28 R27 K104 ["Padding"]
-      367 CALL                             R25 2 1
-      368 SETTABLEKS                       R25 R24 K98 ["CheckboxesList"]
-      370 GETUPVAL                         R25 2
-      371 GETTABLEKS                       R25 R25 K18 ["createElement"]
-      373 GETUPVAL                         R26 9
-      374 DUPTABLE                         R27 K114 [{["Text"], ["Checked"], ["size"], ["OnClick"], ["LayoutOrder"] = 1, ["ZIndex"] = 401}]
-      375 LOADK                            R30 K21 ["Title"]
-      376 LOADK                            R31 K115 ["Symmetry"]
-      377 NAMECALL                         R28 R1 K32 ["getText"]
-      379 CALL                             R28 3 1
-      380 SETTABLEKS                       R28 R27 K109 ["Text"]
-      382 GETTABLEKS                       R28 R0 K0 ["props"]
-      384 GETTABLEKS                       R28 R28 K116 ["SymmetryEnabled"]
-      386 SETTABLEKS                       R28 R27 K110 ["Checked"]
-      388 GETTABLEKS                       R28 R0 K0 ["props"]
-      390 GETTABLEKS                       R28 R28 K117 ["elementSize"]
-      392 SETTABLEKS                       R28 R27 K111 ["size"]
-      394 NEWCLOSURE                       R28 P0
-      395 CAPTURE                          VAL R0
-      396 SETTABLEKS                       R28 R27 K112 ["OnClick"]
-      398 CALL                             R25 2 1
-      399 SETTABLEKS                       R25 R24 K99 ["CheckboxSymmetry"]
-      401 GETUPVAL                         R25 2
-      402 GETTABLEKS                       R25 R25 K18 ["createElement"]
-      404 GETUPVAL                         R26 9
-      405 DUPTABLE                         R27 K119 [{["Text"], ["Checked"], ["size"], ["LayoutOrder"] = 2, ["OnClick"]}]
-      406 LOADK                            R30 K21 ["Title"]
-      407 LOADK                            R31 K120 ["AutoFocusFace"]
-      408 NAMECALL                         R28 R1 K32 ["getText"]
-      410 CALL                             R28 3 1
-      411 SETTABLEKS                       R28 R27 K109 ["Text"]
-      413 GETTABLEKS                       R28 R0 K0 ["props"]
-      415 GETTABLEKS                       R28 R28 K121 ["AutoFocusFaceEnabled"]
-      417 SETTABLEKS                       R28 R27 K110 ["Checked"]
-      419 GETTABLEKS                       R28 R0 K0 ["props"]
-      421 GETTABLEKS                       R28 R28 K117 ["elementSize"]
-      423 SETTABLEKS                       R28 R27 K111 ["size"]
-      425 NEWCLOSURE                       R28 P1
-      426 CAPTURE                          VAL R0
-      427 CAPTURE                          UPVAL U10
-      428 SETTABLEKS                       R28 R27 K112 ["OnClick"]
-      430 CALL                             R25 2 1
-      431 SETTABLEKS                       R25 R24 K100 ["CheckboxAutoFocusFace"]
-      433 CALL                             R21 3 1
-      434 SETTABLEKS                       R21 R20 K53 ["AdditionalControlsContainer"]
-      436 GETUPVAL                         R21 2
-      437 GETTABLEKS                       R21 R21 K18 ["createElement"]
-      439 LOADK                            R22 K56 ["Frame"]
-      440 DUPTABLE                         R23 K122 [{["Size"], ["Position"], ["AnchorPoint"], ["BackgroundColor3"], ["BorderSizePixel"] = 0}]
-      441 GETIMPORT                        R24 K61 [UDim2.new]
-      443 LOADN                            R25 1
-      444 LOADN                            R26 0
-      445 LOADN                            R27 0
-      446 LOADN                            R28 52
-      447 CALL                             R24 4 1
-      448 SETTABLEKS                       R24 R23 K28 ["Size"]
-      450 GETIMPORT                        R24 K45 [UDim2.fromScale]
-      452 LOADN                            R25 0
-      453 LOADN                            R26 1
-      454 CALL                             R24 2 1
-      455 SETTABLEKS                       R24 R23 K57 ["Position"]
-      457 GETIMPORT                        R24 K74 [Vector2.new]
-      459 LOADN                            R25 0
-      460 LOADN                            R26 1
-      461 CALL                             R24 2 1
-      462 SETTABLEKS                       R24 R23 K66 ["AnchorPoint"]
-      464 GETTABLEKS                       R24 R6 K123 ["ikTheme"]
-      466 GETTABLEKS                       R24 R24 K124 ["headerColor"]
-      468 SETTABLEKS                       R24 R23 K42 ["BackgroundColor3"]
-      470 DUPTABLE                         R24 K126 [{"WideResetAllButton"}]
-      471 GETUPVAL                         R25 2
-      472 GETTABLEKS                       R25 R25 K18 ["createElement"]
-      474 GETUPVAL                         R26 11
-      475 DUPTABLE                         R27 K130 [{["Text"], ["AnchorPoint"], ["Position"], ["IsRound"] = True, ["Size"], ["StyleModifier"], ["LayoutOrder"] = 3, ["OnClick"]}]
-      476 LOADK                            R30 K21 ["Title"]
-      477 LOADK                            R31 K131 ["ResetAll"]
-      478 NAMECALL                         R28 R1 K32 ["getText"]
-      480 CALL                             R28 3 1
-      481 SETTABLEKS                       R28 R27 K109 ["Text"]
-      483 GETIMPORT                        R28 K74 [Vector2.new]
-      485 LOADK                            R29 K132 [0.5]
-      486 LOADN                            R30 1
-      487 CALL                             R28 2 1
-      488 SETTABLEKS                       R28 R27 K66 ["AnchorPoint"]
-      490 GETIMPORT                        R28 K61 [UDim2.new]
-      492 LOADK                            R29 K132 [0.5]
-      493 LOADN                            R30 0
-      494 LOADN                            R31 1
-      495 LOADN                            R32 -10
-      496 CALL                             R28 4 1
-      497 SETTABLEKS                       R28 R27 K57 ["Position"]
-      499 GETIMPORT                        R28 K61 [UDim2.new]
-      501 LOADN                            R29 1
-      502 LOADN                            R30 -10
-      503 LOADN                            R31 0
-      504 LOADN                            R32 32
-      505 CALL                             R28 4 1
-      506 SETTABLEKS                       R28 R27 K28 ["Size"]
-      508 SETTABLEKS                       R12 R27 K128 ["StyleModifier"]
-      510 NEWCLOSURE                       R28 P2
-      511 CAPTURE                          VAL R2
-      512 CAPTURE                          UPVAL U0
-      513 CAPTURE                          VAL R8
-      514 CAPTURE                          UPVAL U7
-      515 CAPTURE                          UPVAL U12
-      516 SETTABLEKS                       R28 R27 K112 ["OnClick"]
-      518 CALL                             R25 2 1
-      519 SETTABLEKS                       R25 R24 K125 ["WideResetAllButton"]
-      521 CALL                             R21 3 1
-      522 SETTABLEKS                       R21 R20 K54 ["BottomFrame"]
-      524 CALL                             R17 3 1
-      525 SETTABLEKS                       R17 R16 K38 ["Container"]
-      527 CALL                             R13 3 -1
-      528 RETURN                           R13 -1
+      143 GETTABLEKS                       R26 R26 K60 ["faceControlsEditorDiagramPadding"]
+      145 LOADN                            R27 0
+      146 GETUPVAL                         R28 7
+      147 GETTABLEKS                       R28 R28 K60 ["faceControlsEditorDiagramPadding"]
+      149 CALL                             R24 4 1
+      150 SETTABLEKS                       R24 R23 K57 ["Position"]
+      152 NEWTABLE                         R24 1 2
+      154 GETUPVAL                         R27 2
+      155 GETTABLEKS                       R27 R27 K18 ["createElement"]
+      157 LOADK                            R28 K61 ["ImageLabel"]
+      158 DUPTABLE                         R29 K68 [{["AnchorPoint"], ["Size"], ["Position"], ["Image"] = "rbxasset://textures/FaceControlsEditor/face_frontView.png", ["BackgroundTransparency"] = 1, ["ImageTransparency"] = 0, ["ZIndex"] = 0}]
+      159 GETIMPORT                        R30 K70 [Vector2.new]
+      161 LOADN                            R31 0
+      162 LOADN                            R32 0
+      163 CALL                             R30 2 1
+      164 SETTABLEKS                       R30 R29 K62 ["AnchorPoint"]
+      166 GETIMPORT                        R30 K45 [UDim2.new]
+      168 LOADN                            R31 0
+      169 GETUPVAL                         R33 7
+      170 GETTABLEKS                       R33 R33 K71 ["faceControlsEditorFaceFrontDiagramWidth"]
+      172 GETTABLEKS                       R34 R0 K5 ["state"]
+      174 GETTABLEKS                       R34 R34 K72 ["scaleFactor"]
+      176 MUL                              R32 R33 R34
+      177 LOADN                            R33 0
+      178 GETUPVAL                         R35 7
+      179 GETTABLEKS                       R35 R35 K73 ["faceControlsEditorFaceFrontDiagramHeight"]
+      181 GETTABLEKS                       R36 R0 K5 ["state"]
+      183 GETTABLEKS                       R36 R36 K72 ["scaleFactor"]
+      185 MUL                              R34 R35 R36
+      186 CALL                             R30 4 1
+      187 SETTABLEKS                       R30 R29 K28 ["Size"]
+      189 GETIMPORT                        R30 K45 [UDim2.new]
+      191 LOADN                            R31 0
+      192 LOADN                            R32 0
+      193 LOADN                            R33 0
+      194 LOADN                            R34 6
+      195 CALL                             R30 4 1
+      196 SETTABLEKS                       R30 R29 K57 ["Position"]
+      198 CALL                             R27 2 1
+      199 SETTABLEKS                       R27 R24 K74 ["FaceFrontViewImage"]
+      201 GETGLOBAL                        R25 K75 ["makeFacsOnFaceDiagramSliderUIItems"]
+      203 MOVE                             R26 R0
+      204 MOVE                             R27 R7
+      205 MOVE                             R28 R1
+      206 CALL                             R25 3 1
+      207 GETGLOBAL                        R26 K76 ["makeEyesControlDragBox"]
+      209 MOVE                             R27 R0
+      210 MOVE                             R28 R7
+      211 MOVE                             R29 R1
+      212 CALL                             R26 3 -1
+      213 SETLIST                          R24 R25 -1 [1]
+      215 CALL                             R21 3 1
+      216 SETTABLEKS                       R21 R20 K50 ["FaceFrontContainer"]
+      218 GETUPVAL                         R21 2
+      219 GETTABLEKS                       R21 R21 K18 ["createElement"]
+      221 LOADK                            R22 K56 ["Frame"]
+      222 DUPTABLE                         R23 K77 [{["BorderSizePixel"] = 0, ["BackgroundColor3"], ["Size"], ["Position"], ["BackgroundTransparency"] = 1}]
+      223 GETTABLEKS                       R24 R6 K41 ["backgroundColor"]
+      225 SETTABLEKS                       R24 R23 K42 ["BackgroundColor3"]
+      227 GETIMPORT                        R24 K45 [UDim2.new]
+      229 LOADN                            R25 1
+      230 LOADN                            R26 0
+      231 LOADN                            R27 0
+      232 LOADN                            R28 213
+      233 CALL                             R24 4 1
+      234 SETTABLEKS                       R24 R23 K28 ["Size"]
+      236 GETIMPORT                        R24 K45 [UDim2.new]
+      238 LOADN                            R25 0
+      239 GETUPVAL                         R26 7
+      240 GETTABLEKS                       R26 R26 K60 ["faceControlsEditorDiagramPadding"]
+      242 LOADN                            R27 0
+      243 GETUPVAL                         R30 7
+      244 GETTABLEKS                       R30 R30 K78 ["faceControlsEditoSpacingBetweenDiagrams"]
+      246 GETUPVAL                         R31 7
+      247 GETTABLEKS                       R31 R31 K73 ["faceControlsEditorFaceFrontDiagramHeight"]
+      249 ADD                              R29 R30 R31
+      250 GETTABLEKS                       R30 R0 K5 ["state"]
+      252 GETTABLEKS                       R30 R30 K72 ["scaleFactor"]
+      254 MUL                              R28 R29 R30
+      255 CALL                             R24 4 1
+      256 SETTABLEKS                       R24 R23 K57 ["Position"]
+      258 DUPTABLE                         R24 K80 [{"SideviewImage"}]
+      259 GETUPVAL                         R25 2
+      260 GETTABLEKS                       R25 R25 K18 ["createElement"]
+      262 LOADK                            R26 K61 ["ImageLabel"]
+      263 DUPTABLE                         R27 K83 [{["AnchorPoint"], ["Size"], ["Position"], ["Image"] = "rbxasset://textures/FaceControlsEditor/face_sideView.png", ["BackgroundTransparency"] = 1, ["LayoutOrder"] = 1}]
+      264 GETIMPORT                        R28 K70 [Vector2.new]
+      266 LOADN                            R29 0
+      267 LOADN                            R30 0
+      268 CALL                             R28 2 1
+      269 SETTABLEKS                       R28 R27 K62 ["AnchorPoint"]
+      271 GETIMPORT                        R28 K45 [UDim2.new]
+      273 LOADN                            R29 0
+      274 GETUPVAL                         R31 7
+      275 GETTABLEKS                       R31 R31 K84 ["faceControlsEditorFaceSideDiagramWidth"]
+      277 GETTABLEKS                       R32 R0 K5 ["state"]
+      279 GETTABLEKS                       R32 R32 K72 ["scaleFactor"]
+      281 MUL                              R30 R31 R32
+      282 LOADN                            R31 0
+      283 GETUPVAL                         R33 7
+      284 GETTABLEKS                       R33 R33 K85 ["faceControlsEditorFaceSideDiagramHeight"]
+      286 GETTABLEKS                       R34 R0 K5 ["state"]
+      288 GETTABLEKS                       R34 R34 K72 ["scaleFactor"]
+      290 MUL                              R32 R33 R34
+      291 CALL                             R28 4 1
+      292 SETTABLEKS                       R28 R27 K28 ["Size"]
+      294 GETIMPORT                        R28 K45 [UDim2.new]
+      296 LOADN                            R29 0
+      297 LOADN                            R30 0
+      298 LOADN                            R31 0
+      299 LOADN                            R32 0
+      300 CALL                             R28 4 1
+      301 SETTABLEKS                       R28 R27 K57 ["Position"]
+      303 CALL                             R25 2 1
+      304 SETTABLEKS                       R25 R24 K79 ["SideviewImage"]
+      306 CALL                             R21 3 1
+      307 SETTABLEKS                       R21 R20 K51 ["FaceSideContainer"]
+      309 MOVE                             R21 R5
+      310 JUMPIFNOT                        R21 ; [+16]
+      311 GETUPVAL                         R21 2
+      312 GETTABLEKS                       R21 R21 K18 ["createElement"]
+      314 GETUPVAL                         R22 8
+      315 DUPTABLE                         R23 K88 [{"Actions", "OnMenuOpened"}]
+      316 MOVE                             R26 R1
+      317 NAMECALL                         R24 R0 K89 ["makeContextMenuActions"]
+      319 CALL                             R24 2 1
+      320 SETTABLEKS                       R24 R23 K86 ["Actions"]
+      322 GETTABLEKS                       R24 R0 K90 ["hideContextMenu"]
+      324 SETTABLEKS                       R24 R23 K87 ["OnMenuOpened"]
+      326 CALL                             R21 2 1
+      327 SETTABLEKS                       R21 R20 K52 ["ContextMenu"]
+      329 GETUPVAL                         R21 2
+      330 GETTABLEKS                       R21 R21 K18 ["createElement"]
+      332 LOADK                            R22 K56 ["Frame"]
+      333 DUPTABLE                         R23 K92 [{["AnchorPoint"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["Position"], ["Size"], ["ZIndex"] = 400}]
+      334 GETIMPORT                        R24 K70 [Vector2.new]
+      336 LOADN                            R25 0
+      337 LOADN                            R26 0
+      338 CALL                             R24 2 1
+      339 SETTABLEKS                       R24 R23 K62 ["AnchorPoint"]
+      341 GETIMPORT                        R24 K45 [UDim2.new]
+      343 LOADN                            R25 0
+      344 LOADN                            R26 10
+      345 LOADN                            R27 1
+      346 GETUPVAL                         R29 7
+      347 GETTABLEKS                       R29 R29 K93 ["faceControlsEditorTogglesContainerHeight"]
+      349 MINUS                            R28 R29
+      350 CALL                             R24 4 1
+      351 SETTABLEKS                       R24 R23 K57 ["Position"]
+      353 GETIMPORT                        R24 K45 [UDim2.new]
+      355 LOADN                            R25 0
+      356 LOADN                            R26 200
+      357 LOADN                            R27 0
+      358 GETUPVAL                         R28 7
+      359 GETTABLEKS                       R28 R28 K93 ["faceControlsEditorTogglesContainerHeight"]
+      361 CALL                             R24 4 1
+      362 SETTABLEKS                       R24 R23 K28 ["Size"]
+      364 DUPTABLE                         R24 K97 [{"CheckboxesList", "CheckboxSymmetry", "CheckboxAutoFocusFace"}]
+      365 GETUPVAL                         R25 2
+      366 GETTABLEKS                       R25 R25 K18 ["createElement"]
+      368 LOADK                            R26 K98 ["UIListLayout"]
+      369 DUPTABLE                         R27 K101 [{"SortOrder", "Padding"}]
+      370 GETIMPORT                        R28 K102 [Enum.SortOrder.LayoutOrder]
+      372 SETTABLEKS                       R28 R27 K99 ["SortOrder"]
+      374 GETIMPORT                        R28 K104 [UDim.new]
+      376 LOADN                            R29 0
+      377 LOADN                            R30 5
+      378 CALL                             R28 2 1
+      379 SETTABLEKS                       R28 R27 K100 ["Padding"]
+      381 CALL                             R25 2 1
+      382 SETTABLEKS                       R25 R24 K94 ["CheckboxesList"]
+      384 GETUPVAL                         R25 2
+      385 GETTABLEKS                       R25 R25 K18 ["createElement"]
+      387 GETUPVAL                         R26 9
+      388 DUPTABLE                         R27 K110 [{["Text"], ["Checked"], ["size"], ["OnClick"], ["LayoutOrder"] = 1, ["ZIndex"] = 401}]
+      389 LOADK                            R30 K21 ["Title"]
+      390 LOADK                            R31 K111 ["Symmetry"]
+      391 NAMECALL                         R28 R1 K32 ["getText"]
+      393 CALL                             R28 3 1
+      394 SETTABLEKS                       R28 R27 K105 ["Text"]
+      396 GETTABLEKS                       R28 R0 K0 ["props"]
+      398 GETTABLEKS                       R28 R28 K112 ["SymmetryEnabled"]
+      400 SETTABLEKS                       R28 R27 K106 ["Checked"]
+      402 GETTABLEKS                       R28 R0 K0 ["props"]
+      404 GETTABLEKS                       R28 R28 K113 ["elementSize"]
+      406 SETTABLEKS                       R28 R27 K107 ["size"]
+      408 NEWCLOSURE                       R28 P0
+      409 CAPTURE                          VAL R0
+      410 SETTABLEKS                       R28 R27 K108 ["OnClick"]
+      412 CALL                             R25 2 1
+      413 SETTABLEKS                       R25 R24 K95 ["CheckboxSymmetry"]
+      415 GETUPVAL                         R25 2
+      416 GETTABLEKS                       R25 R25 K18 ["createElement"]
+      418 GETUPVAL                         R26 9
+      419 DUPTABLE                         R27 K115 [{["Text"], ["Checked"], ["size"], ["LayoutOrder"] = 2, ["OnClick"]}]
+      420 LOADK                            R30 K21 ["Title"]
+      421 LOADK                            R31 K116 ["AutoFocusFace"]
+      422 NAMECALL                         R28 R1 K32 ["getText"]
+      424 CALL                             R28 3 1
+      425 SETTABLEKS                       R28 R27 K105 ["Text"]
+      427 GETTABLEKS                       R28 R0 K0 ["props"]
+      429 GETTABLEKS                       R28 R28 K117 ["AutoFocusFaceEnabled"]
+      431 SETTABLEKS                       R28 R27 K106 ["Checked"]
+      433 GETTABLEKS                       R28 R0 K0 ["props"]
+      435 GETTABLEKS                       R28 R28 K113 ["elementSize"]
+      437 SETTABLEKS                       R28 R27 K107 ["size"]
+      439 NEWCLOSURE                       R28 P1
+      440 CAPTURE                          VAL R0
+      441 CAPTURE                          UPVAL U10
+      442 SETTABLEKS                       R28 R27 K108 ["OnClick"]
+      444 CALL                             R25 2 1
+      445 SETTABLEKS                       R25 R24 K96 ["CheckboxAutoFocusFace"]
+      447 CALL                             R21 3 1
+      448 SETTABLEKS                       R21 R20 K53 ["AdditionalControlsContainer"]
+      450 GETUPVAL                         R21 2
+      451 GETTABLEKS                       R21 R21 K18 ["createElement"]
+      453 LOADK                            R22 K56 ["Frame"]
+      454 DUPTABLE                         R23 K118 [{["Size"], ["Position"], ["AnchorPoint"], ["BackgroundColor3"], ["BorderSizePixel"] = 0}]
+      455 GETIMPORT                        R24 K45 [UDim2.new]
+      457 LOADN                            R25 1
+      458 LOADN                            R26 0
+      459 LOADN                            R27 0
+      460 LOADN                            R28 52
+      461 CALL                             R24 4 1
+      462 SETTABLEKS                       R24 R23 K28 ["Size"]
+      464 GETIMPORT                        R24 K45 [UDim2.new]
+      466 LOADN                            R25 0
+      467 LOADN                            R26 0
+      468 LOADN                            R27 1
+      469 LOADN                            R28 0
+      470 CALL                             R24 4 1
+      471 SETTABLEKS                       R24 R23 K57 ["Position"]
+      473 GETIMPORT                        R24 K70 [Vector2.new]
+      475 LOADN                            R25 0
+      476 LOADN                            R26 1
+      477 CALL                             R24 2 1
+      478 SETTABLEKS                       R24 R23 K62 ["AnchorPoint"]
+      480 GETTABLEKS                       R24 R6 K119 ["ikTheme"]
+      482 GETTABLEKS                       R24 R24 K120 ["headerColor"]
+      484 SETTABLEKS                       R24 R23 K42 ["BackgroundColor3"]
+      486 DUPTABLE                         R24 K122 [{"WideResetAllButton"}]
+      487 GETUPVAL                         R25 2
+      488 GETTABLEKS                       R25 R25 K18 ["createElement"]
+      490 GETUPVAL                         R26 11
+      491 DUPTABLE                         R27 K126 [{["Text"], ["AnchorPoint"], ["Position"], ["IsRound"] = True, ["Size"], ["StyleModifier"], ["LayoutOrder"] = 3, ["OnClick"]}]
+      492 LOADK                            R30 K21 ["Title"]
+      493 LOADK                            R31 K127 ["ResetAll"]
+      494 NAMECALL                         R28 R1 K32 ["getText"]
+      496 CALL                             R28 3 1
+      497 SETTABLEKS                       R28 R27 K105 ["Text"]
+      499 GETIMPORT                        R28 K70 [Vector2.new]
+      501 LOADK                            R29 K128 [0.5]
+      502 LOADN                            R30 1
+      503 CALL                             R28 2 1
+      504 SETTABLEKS                       R28 R27 K62 ["AnchorPoint"]
+      506 GETIMPORT                        R28 K45 [UDim2.new]
+      508 LOADK                            R29 K128 [0.5]
+      509 LOADN                            R30 0
+      510 LOADN                            R31 1
+      511 LOADN                            R32 -10
+      512 CALL                             R28 4 1
+      513 SETTABLEKS                       R28 R27 K57 ["Position"]
+      515 GETIMPORT                        R28 K45 [UDim2.new]
+      517 LOADN                            R29 1
+      518 LOADN                            R30 -10
+      519 LOADN                            R31 0
+      520 LOADN                            R32 32
+      521 CALL                             R28 4 1
+      522 SETTABLEKS                       R28 R27 K28 ["Size"]
+      524 SETTABLEKS                       R12 R27 K124 ["StyleModifier"]
+      526 NEWCLOSURE                       R28 P2
+      527 CAPTURE                          VAL R2
+      528 CAPTURE                          UPVAL U0
+      529 CAPTURE                          VAL R8
+      530 CAPTURE                          UPVAL U7
+      531 CAPTURE                          UPVAL U12
+      532 SETTABLEKS                       R28 R27 K108 ["OnClick"]
+      534 CALL                             R25 2 1
+      535 SETTABLEKS                       R25 R24 K121 ["WideResetAllButton"]
+      537 CALL                             R21 3 1
+      538 SETTABLEKS                       R21 R20 K54 ["BottomFrame"]
+      540 CALL                             R17 3 1
+      541 SETTABLEKS                       R17 R16 K38 ["Container"]
+      543 CALL                             R13 3 -1
+      544 RETURN                           R13 -1
 
 PROTO_40:
         0 GETTABLEKS                       R2 R0 K0 ["Status"]

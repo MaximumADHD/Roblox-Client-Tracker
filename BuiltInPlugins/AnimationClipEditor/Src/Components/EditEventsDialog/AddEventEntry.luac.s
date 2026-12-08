@@ -143,50 +143,52 @@ PROTO_3:
 
 MAIN:
         0 PREPVARARGS                      0
-        1 GETIMPORT                        R0 K2 [UDim2.fromOffset]
-        3 LOADN                            R1 9
-        4 LOADN                            R2 8
-        5 CALL                             R0 2 1
-        6 GETIMPORT                        R1 K4 [script]
-        8 LOADK                            R3 K5 ["AnimationClipEditor"]
-        9 NAMECALL                         R1 R1 K6 ["FindFirstAncestor"]
-       11 CALL                             R1 2 1
-       12 GETIMPORT                        R2 K8 [require]
-       14 GETTABLEKS                       R3 R1 K9 ["Packages"]
-       16 GETTABLEKS                       R3 R3 K10 ["Roact"]
-       18 CALL                             R2 1 1
-       19 GETIMPORT                        R3 K8 [require]
-       21 GETTABLEKS                       R4 R1 K9 ["Packages"]
-       23 GETTABLEKS                       R4 R4 K11 ["Framework"]
-       25 CALL                             R3 1 1
-       26 GETIMPORT                        R4 K8 [require]
-       28 GETTABLEKS                       R5 R1 K12 ["Src"]
-       30 GETTABLEKS                       R5 R5 K13 ["Util"]
-       32 GETTABLEKS                       R5 R5 K14 ["Constants"]
-       34 CALL                             R4 1 1
-       35 GETTABLEKS                       R5 R3 K15 ["ContextServices"]
-       37 GETTABLEKS                       R6 R5 K16 ["withContext"]
-       39 GETTABLEKS                       R7 R2 K17 ["PureComponent"]
-       41 LOADK                            R9 K18 ["AddEventEntry"]
-       42 NAMECALL                         R7 R7 K19 ["extend"]
-       44 CALL                             R7 2 1
-       45 DUPCLOSURE                       R8 K20 [PROTO_2]
-       46 SETTABLEKS                       R8 R7 K21 ["init"]
-       48 DUPCLOSURE                       R8 K22 [PROTO_3]
-       49 CAPTURE                          VAL R2
-       50 CAPTURE                          VAL R4
-       51 CAPTURE                          VAL R0
-       52 SETTABLEKS                       R8 R7 K23 ["render"]
-       54 MOVE                             R8 R6
-       55 DUPTABLE                         R9 K27 [{"Stylizer", "Localization", "Mouse"}]
-       56 GETTABLEKS                       R10 R5 K24 ["Stylizer"]
-       58 SETTABLEKS                       R10 R9 K24 ["Stylizer"]
-       60 GETTABLEKS                       R10 R5 K25 ["Localization"]
-       62 SETTABLEKS                       R10 R9 K25 ["Localization"]
-       64 GETTABLEKS                       R10 R5 K26 ["Mouse"]
-       66 SETTABLEKS                       R10 R9 K26 ["Mouse"]
-       68 CALL                             R8 1 1
-       69 MOVE                             R9 R7
+        1 GETIMPORT                        R0 K2 [UDim2.new]
+        3 LOADN                            R1 0
+        4 LOADN                            R2 9
+        5 LOADN                            R3 0
+        6 LOADN                            R4 8
+        7 CALL                             R0 4 1
+        8 GETIMPORT                        R1 K4 [script]
+       10 LOADK                            R3 K5 ["AnimationClipEditor"]
+       11 NAMECALL                         R1 R1 K6 ["FindFirstAncestor"]
+       13 CALL                             R1 2 1
+       14 GETIMPORT                        R2 K8 [require]
+       16 GETTABLEKS                       R3 R1 K9 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K10 ["Roact"]
+       20 CALL                             R2 1 1
+       21 GETIMPORT                        R3 K8 [require]
+       23 GETTABLEKS                       R4 R1 K9 ["Packages"]
+       25 GETTABLEKS                       R4 R4 K11 ["Framework"]
+       27 CALL                             R3 1 1
+       28 GETIMPORT                        R4 K8 [require]
+       30 GETTABLEKS                       R5 R1 K12 ["Src"]
+       32 GETTABLEKS                       R5 R5 K13 ["Util"]
+       34 GETTABLEKS                       R5 R5 K14 ["Constants"]
+       36 CALL                             R4 1 1
+       37 GETTABLEKS                       R5 R3 K15 ["ContextServices"]
+       39 GETTABLEKS                       R6 R5 K16 ["withContext"]
+       41 GETTABLEKS                       R7 R2 K17 ["PureComponent"]
+       43 LOADK                            R9 K18 ["AddEventEntry"]
+       44 NAMECALL                         R7 R7 K19 ["extend"]
+       46 CALL                             R7 2 1
+       47 DUPCLOSURE                       R8 K20 [PROTO_2]
+       48 SETTABLEKS                       R8 R7 K21 ["init"]
+       50 DUPCLOSURE                       R8 K22 [PROTO_3]
+       51 CAPTURE                          VAL R2
+       52 CAPTURE                          VAL R4
+       53 CAPTURE                          VAL R0
+       54 SETTABLEKS                       R8 R7 K23 ["render"]
+       56 MOVE                             R8 R6
+       57 DUPTABLE                         R9 K27 [{"Stylizer", "Localization", "Mouse"}]
+       58 GETTABLEKS                       R10 R5 K24 ["Stylizer"]
+       60 SETTABLEKS                       R10 R9 K24 ["Stylizer"]
+       62 GETTABLEKS                       R10 R5 K25 ["Localization"]
+       64 SETTABLEKS                       R10 R9 K25 ["Localization"]
+       66 GETTABLEKS                       R10 R5 K26 ["Mouse"]
+       68 SETTABLEKS                       R10 R9 K26 ["Mouse"]
        70 CALL                             R8 1 1
-       71 MOVE                             R7 R8
-       72 RETURN                           R7 1
+       71 MOVE                             R9 R7
+       72 CALL                             R8 1 1
+       73 MOVE                             R7 R8
+       74 RETURN                           R7 1

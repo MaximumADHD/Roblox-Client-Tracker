@@ -520,30 +520,32 @@ MAIN:
       136 GETTABLEKS                       R27 R0 K13 ["Src"]
       138 GETTABLEKS                       R27 R27 K38 ["Types"]
       140 CALL                             R26 1 1
-      141 GETIMPORT                        R27 K41 [UDim2.fromOffset]
-      143 LOADN                            R28 278
-      144 LOADN                            R29 221
-      145 CALL                             R27 2 1
-      146 DUPCLOSURE                       R28 K42 [PROTO_8]
-      147 CAPTURE                          VAL R4
-      148 CAPTURE                          VAL R7
-      149 CAPTURE                          VAL R24
-      150 CAPTURE                          VAL R25
-      151 CAPTURE                          VAL R15
-      152 CAPTURE                          VAL R6
-      153 CAPTURE                          VAL R5
-      154 CAPTURE                          VAL R18
-      155 CAPTURE                          VAL R13
-      156 CAPTURE                          VAL R17
-      157 CAPTURE                          VAL R3
-      158 CAPTURE                          VAL R22
-      159 CAPTURE                          VAL R11
-      160 CAPTURE                          VAL R12
-      161 CAPTURE                          VAL R2
-      162 CAPTURE                          VAL R1
-      163 CAPTURE                          VAL R8
-      164 CAPTURE                          VAL R21
-      165 CAPTURE                          VAL R10
-      166 CAPTURE                          VAL R27
-      167 CAPTURE                          VAL R9
-      168 RETURN                           R28 1
+      141 GETIMPORT                        R27 K41 [UDim2.new]
+      143 LOADN                            R28 0
+      144 LOADN                            R29 278
+      145 LOADN                            R30 0
+      146 LOADN                            R31 221
+      147 CALL                             R27 4 1
+      148 DUPCLOSURE                       R28 K42 [PROTO_8]
+      149 CAPTURE                          VAL R4
+      150 CAPTURE                          VAL R7
+      151 CAPTURE                          VAL R24
+      152 CAPTURE                          VAL R25
+      153 CAPTURE                          VAL R15
+      154 CAPTURE                          VAL R6
+      155 CAPTURE                          VAL R5
+      156 CAPTURE                          VAL R18
+      157 CAPTURE                          VAL R13
+      158 CAPTURE                          VAL R17
+      159 CAPTURE                          VAL R3
+      160 CAPTURE                          VAL R22
+      161 CAPTURE                          VAL R11
+      162 CAPTURE                          VAL R12
+      163 CAPTURE                          VAL R2
+      164 CAPTURE                          VAL R1
+      165 CAPTURE                          VAL R8
+      166 CAPTURE                          VAL R21
+      167 CAPTURE                          VAL R10
+      168 CAPTURE                          VAL R27
+      169 CAPTURE                          VAL R9
+      170 RETURN                           R28 1
