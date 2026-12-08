@@ -10853,9 +10853,6 @@ DefinePlugin(function () {
 // Initialization
 
 function InitMain() {
-    if (globalThis.g_cliMode) {
-        return;
-    }
     ShowUiRoot();
     InitViewerVars();
     InitPluginVars();

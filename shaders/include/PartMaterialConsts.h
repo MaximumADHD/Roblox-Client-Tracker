@@ -18,8 +18,4 @@ struct PartMaterialConsts
     float isNonSmoothPlastic;
     vec3 emissive;
     float unused;
-    float macroOcclusionStrength;
-    float microOcclusionStrength;
-    float unused2;
-    float unused3;
 };

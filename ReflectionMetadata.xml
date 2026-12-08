@@ -5993,13 +5993,6 @@
             <double name="UIMaximum">1</double>
           </Properties>
         </Item>
-        <Item class="ReflectionMetadataMember">
-          <Properties>
-            <string name="Name">ColorLutIntensity</string>
-            <double name="UIMinimum">0</double>
-            <double name="UIMaximum">1</double>
-          </Properties>
-        </Item>
       </Item>
     </Item>
     <Item class="ReflectionMetadataClass">
@@ -7667,14 +7660,6 @@
         </Item>
       </Item>
       <Item class="ReflectionMetadataProperties">
-        <Item class="ReflectionMetadataMember">
-          <Properties>
-            <string name="Name">AmbientOcclusionIntensity</string>
-            <double name="UIMinimum">0</double>
-            <double name="UIMaximum">1</double>
-            <double name="UINumTicks">100</double>
-          </Properties>
-        </Item>
         <Item class="ReflectionMetadataMember">
           <Properties>
             <string name="Name">Ambient</string>

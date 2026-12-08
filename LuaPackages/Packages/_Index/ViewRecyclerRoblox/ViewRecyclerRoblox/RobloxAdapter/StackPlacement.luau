@@ -2,9 +2,7 @@
 -- engine places each mounted Item directly against its neighbour. Every
 -- index in the window holds exactly one stacked element: its visible Host,
 -- or a placeholder at its Layout length. Hosts that are hidden or not yet
--- published therefore never shift the Items after them. An Arriving Item's
--- placeholder holds no length: its estimate was never on screen, so the
--- rows beside it move once, when its Host presents.
+-- published therefore never shift the Items after them.
 --
 -- The window splits at the Scroll anchor: Items before the split stack
 -- upward from it and the rest stack downward, so a length that changes
@@ -12,8 +10,6 @@
 -- anchor, the same way Anchor correction moves them once it is measured.
 local FFlagViewRecyclerReact084 =
 	require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
-local FFlagViewRecyclerReact085 =
-	require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact085
 local Root = script:FindFirstAncestor("ViewRecyclerRoblox")
 local Core = require(Root.Parent.ViewRecycler)
 
@@ -106,7 +102,6 @@ function StackPlacement.new(parent: Instance, axis: Core.Axis, spacing: number, 
 	local firstIndex, lastIndex = 1, 0
 	local splitIndex = 1
 	local lengths: { [number]: number } = {}
-	local arriving: { [number]: true } = {}
 	-- Canvas offset of each window index's main-axis start, including the
 	-- index after lastIndex.
 	local edges: { [number]: number } = {}
@@ -158,7 +153,7 @@ function StackPlacement.new(parent: Instance, axis: Core.Axis, spacing: number, 
 		-- UDim offsets are whole pixels. Sizing each placeholder between its
 		-- rounded edges keeps fractional estimates from accumulating.
 		local edge = edges[index] or 0
-		local length = if arriving[index] then 0 else math.round(edge + (lengths[index] or 0)) - math.round(edge)
+		local length = math.round(edge + (lengths[index] or 0)) - math.round(edge)
 		local size = if vertical then UDim2.new(1, 0, 0, length) else UDim2.new(0, length, 1, 0)
 		if placeholder.Size ~= size then
 			placeholder.Size = size
@@ -214,7 +209,6 @@ function StackPlacement.new(parent: Instance, axis: Core.Axis, spacing: number, 
 			local first, last = math.huge, -math.huge
 			local start = 0
 			local nextLengths: { [number]: number } = {}
-			table.clear(arriving)
 			local range = record.mountedRange
 			for _, mounted in record.mountedViews do
 				local state = mounted.state
@@ -229,9 +223,6 @@ function StackPlacement.new(parent: Instance, axis: Core.Axis, spacing: number, 
 					)
 				then
 					nextLengths[index] = state.itemLayout.length
-					if FFlagViewRecyclerReact085 and state.arriving then
-						arriving[index] = true
-					end
 					if index < first then
 						first = index
 						start = state.itemLayout.startOffset + state.contentStartOffset
@@ -380,7 +371,6 @@ function StackPlacement.new(parent: Instance, axis: Core.Axis, spacing: number, 
 			table.clear(occupantCount)
 			table.clear(placeholders)
 			table.clear(placeholderPool)
-			table.clear(arriving)
 			table.clear(dirty)
 			container:Destroy()
 		end,
