@@ -1,6 +1,6 @@
 [package]
 name = "ServiceContractsProto"
-version = "1.0.3715+20261119"
+version = "1.0.3880+20261203"
 readme = "README.md"
 content_root = "protos/gen/luau"
 files = [

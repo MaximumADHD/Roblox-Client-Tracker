@@ -11,11 +11,6 @@ Class AppHandle : Object [NotCreatable] [NotReplicated]
 	Function AppHandle:Close() -> string {🚧InternalTest}
 	Function AppHandle:ExecuteLuau(source: string) -> string {🚧InternalTest}
 	Function AppHandle:RunTest(testName: string, args: { [string]: any }? = nil) -> string {🚧InternalTest}
-Class Blob : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
-	Function Blob:Destroy() -> () {🔒RobloxScript}
-	Function Blob:GetMimeType() -> string {🔒RobloxScript}
-	Function Blob:GetSizeBytes() -> number {🔒RobloxScript}
-	Function Blob:ReadBytesAsync(start: number?, length: number?) -> buffer [Yields] {🔒RobloxScript}
 Class Capture : Object [NotCreatable] [NotReplicated]
 	Property Capture.CaptureTime: DateTime [ReadOnly] {🚧Capture}
 	Property Capture.CaptureType: Enum.CaptureType [ReadOnly] {🚧Capture}
@@ -34,11 +29,11 @@ Class ConfigSnapshot : Object [NotCreatable] [NotReplicated]
 	Function ConfigSnapshot:GetValueChangedSignal(key: string) -> RBXScriptSignal {🚧Basic}
 	Function ConfigSnapshot:Refresh() -> () {🚧Basic}
 	Event ConfigSnapshot.UpdateAvailable() {🚧Basic}
-Class DataModelDiff : Object {🔒RobloxScript} [NotCreatable]
-	Function DataModelDiff:GetAttributeNames(identity: ScopedInstanceIdentity) -> { any } {🚧PluginOrOpenCloud} {🔒RobloxScript}
-	Function DataModelDiff:GetChangeType(identity: ScopedInstanceIdentity) -> Enum.DataModelChangeType? {🚧PluginOrOpenCloud} {🔒RobloxScript}
-	Function DataModelDiff:GetIdentities() -> { any } {🚧PluginOrOpenCloud} {🔒RobloxScript}
-	Function DataModelDiff:GetPropertyNames(identity: ScopedInstanceIdentity) -> { any } {🚧PluginOrOpenCloud} {🔒RobloxScript}
+Class DataModelDiff : Object [NotCreatable]
+	Function DataModelDiff:GetAttributeNames(identity: ScopedInstanceIdentity) -> { any } {🚧PluginOrOpenCloud}
+	Function DataModelDiff:GetChangeType(identity: ScopedInstanceIdentity) -> Enum.DataModelChangeType? {🚧PluginOrOpenCloud}
+	Function DataModelDiff:GetIdentities() -> { any } {🚧PluginOrOpenCloud}
+	Function DataModelDiff:GetPropertyNames(identity: ScopedInstanceIdentity) -> { any } {🚧PluginOrOpenCloud}
 Class EditableImage : Object [NotCreatable]
 	Property EditableImage.Size: Vector2 [ReadOnly] {🚧DynamicGeneration}
 	Property EditableImage.ImageData: BinaryString [Hidden] [NotReplicated] [NotScriptable] {🚧DynamicGeneration} {🔒RobloxEngine}
@@ -445,6 +440,7 @@ Class AnimationPlayer : Instance
 	Property AnimationPlayer.TimePosition: number [NotReplicated]
 	Property AnimationPlayer.ParametersSerialize: BinaryString [Hidden] [NotScriptable] {🔒RobloxEngine}
 	Property AnimationPlayer.CurrentFrame: number [NotReplicated] {🔒RobloxScript}
+	Property AnimationPlayer.IsActive: boolean [Hidden] [ReadOnly] {🔒RobloxScript}
 	Property AnimationPlayer.Parameters: boolean [NotReplicated] [NotScriptable] {🔒RobloxScript}
 	Property AnimationPlayer.Track: string {🔒RobloxScript}
 	Function AnimationPlayer:GetParameter(name: string) -> any
@@ -796,6 +792,7 @@ Class AssetService : Instance [NotCreatable] [Service]
 	Function AssetService:GetAssetIdsForPackage(packageAssetId: number) -> { any } [Yields] [Deprecated] {🚧AssetRead}
 	Function AssetService:GetCreatorAssetID(creationID: number) -> number [Yields] [Deprecated] {🚧AssetRead}
 	Function AssetService:GetOpaqueContentMetadataMap(opaqueContent: Content) -> { [string]: any } {🔒RobloxScript}
+	Function AssetService:ReadImageContentAsync(content: Content) -> buffer [Yields] {🔒RobloxScript}
 	Function AssetService:ReadTextContentAsync(content: Content) -> string [Yields] {🔒RobloxScript}
 	Function AssetService:SearchAudio(searchParameters: AudioSearchParams) -> AudioPages [Yields] [Deprecated] {🚧AssetRead}
 	Event AssetService.AudioMetadataFailedResponse(requestid: number) {🔒RobloxScript}
@@ -831,7 +828,7 @@ Class Attachment : Instance
 	Function Attachment:SetSecondaryAxis(axis: Vector3) -> () [Deprecated] {🚧Basic}
 Class Bone : Attachment
 	Property Bone.TransformedWorldCFrame: CFrame [ReadOnly] {🚧Animation + Basic} {🧬Unsafe}
-	Property Bone.Transform: CFrame [NotReplicated] {🚧Animation + Basic} [📁LoadOnly]
+	Property Bone.Transform: CFrame [NotReplicated] {🚧Animation + Basic} [📁LoadOnly] {🚀SimAccess}
 	Property Bone.TransformedCFrame: CFrame [Hidden] [ReadOnly] {🚧Animation + Basic}
 Class AudioAnalyzer : Instance
 	Property AudioAnalyzer.PeakLevel: number [ReadOnly] {🚧Audio}
@@ -1131,6 +1128,7 @@ Class AudioSpeechToText : Instance
 	Function AudioSpeechToText:GetInputPins() -> { any } {🚧Audio}
 	Function AudioSpeechToText:GetOutputPins() -> { any } {🚧Audio}
 	Event AudioSpeechToText.WiringChanged(connected: boolean, pin: string, wire: Wire, instance: Instance) {🚧Audio}
+	Event AudioSpeechToText.TranscriptionFinished(status: string, text: string, pendingCount: number) {🚧Audio} {🔒RobloxScript}
 Class AudioStreamReader : Instance [NotBrowsable]
 	Property AudioStreamReader.Layout: Enum.AudioChannelLayout {🚧Audio}
 	Property AudioStreamReader.SampleFormat: Enum.AudioSampleFormat [ReadOnly] {🚧Audio}
@@ -1304,16 +1302,23 @@ Class AvatarAccessoryRules : Instance
 	Function AvatarAccessoryRules:willRemoveAccessory(humanoid: Humanoid, accessory: Accoutrement) -> boolean {🚧AvatarAppearance} {🔒RobloxScript}
 Class AvatarAnimationRules : Instance
 	Property AvatarAnimationRules.AnimationPacksMode: Enum.AvatarSettingsAnimationPacksMode {🚧AvatarAppearance}
+	Property AvatarAnimationRules.CheerEmoteOverride: number {🚧AvatarAppearance}
 	Property AvatarAnimationRules.ClimbAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.Dance2EmoteOverride: number {🚧AvatarAppearance}
+	Property AvatarAnimationRules.Dance3EmoteOverride: number {🚧AvatarAppearance}
+	Property AvatarAnimationRules.DanceEmoteOverride: number {🚧AvatarAppearance}
 	Property AvatarAnimationRules.FallAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.IdleAltAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.IdleAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.JumpAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.LaughEmoteOverride: number {🚧AvatarAppearance}
 	Property AvatarAnimationRules.MoodAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.PointEmoteOverride: number {🚧AvatarAppearance}
 	Property AvatarAnimationRules.RunAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.SwimAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.SwimIdleAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.WalkAnimationOverride: number [NotReplicated] {🚧AvatarAppearance}
+	Property AvatarAnimationRules.WaveEmoteOverride: number {🚧AvatarAppearance}
 	Property AvatarAnimationRules.AnimationClipsMode: Enum.AvatarSettingsAnimationClipsMode [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
 	Property AvatarAnimationRules.ClimbAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
 	Property AvatarAnimationRules.CustomClimbAnimationEnabled: boolean [Deprecated] {🚧AvatarAppearance} {🔒RobloxScript}
@@ -1608,6 +1613,7 @@ Class AvatarSettings : Instance {🔒RobloxEngine} [NotCreatable] [Service]
 	Property AvatarSettings.RulesSchemaVersion: number {🔍RobloxScript} {✏️NotAccessible}
 	Function AvatarSettings:Discard() -> () {🔒RobloxScript}
 	Function AvatarSettings:Publish() -> () {🔒RobloxScript}
+	Function AvatarSettings:PublishAsync() -> () [Yields] {🔒RobloxScript}
 	Event AvatarSettings.DiscardRequested() [Hidden] {🔒RobloxEngine}
 	Event AvatarSettings.RefreshPluginState() {🔒RobloxScript}
 Class BackendReplicatedStorage : Instance [NotCreatable] [Service]
@@ -1911,6 +1917,7 @@ Class BodyPartDescription : Instance
 Class BranchService : Instance {🔒RobloxScript} [NotCreatable] [Service]
 	Function BranchService:ArchiveBranchAsync(branchPlaceId: number) -> () [Yields] {🔒RobloxScript}
 	Function BranchService:CompleteMerge() -> () {🔒RobloxScript}
+	Function BranchService:ComputeDiffAsync(ancestorUrl: string, sourceUrl: string, uploadUrl: string) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function BranchService:CreateBranchAsync(sourcePlaceId: number, sourceVersionNumber: number, name: string) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function BranchService:GetBranchesAsync(placeId: number, archived: boolean) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function BranchService:GetDiffAsync(placeId: number, baseVersion: number, targetVersion: number) -> DataModelDiff [Yields] {🔒RobloxScript}
@@ -1986,10 +1993,12 @@ Class CaptureService : Instance [NotCreatable] [Service]
 	Function CaptureService:StopVideoCapture() -> () {🚧Capture}
 	Function CaptureService:TakeScreenshotCaptureAsync(onCaptureReady: (...any) -> ...any, captureParams: { [string]: any }? = nil) -> () {🚧Capture}
 	Function CaptureService:UploadCaptureAsync(capture: Capture) -> ...any [Yields] {🚧Capture}
+	Function CaptureService:ApplySnapshotEnvironment(snapshot: SceneSnapshot) -> Instance? {🚧Capture} {🔒RobloxScript}
+	Function CaptureService:AttachSnapshotAsync(capture: Capture, snapshot: SceneSnapshot, extraRoots: { Instance }) -> boolean [Yields] {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:CanCaptureVideo() -> boolean {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:CheckMomentTextStatusAsync(token: string) -> ...any [Yields] {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:CheckUploadCaptureStatusForSupportTicketAsync(operationId: string) -> ...any [Yields] {🚧Capture} {🔒RobloxScript}
-	Function CaptureService:CloneForSnapshot(instances: { Instance }, includeNonArchivable: boolean? = false) -> SceneSnapshot {🚧Capture} {🔒RobloxScript}
+	Function CaptureService:CloneForSnapshot(instances: { Instance }, includeNonArchivable: boolean? = false, includeEnvironment: boolean? = false, terrainRegion: Region3?) -> SceneSnapshot {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:CreatePostAsync(pathArr: { any }, caption: string) -> { [string]: any } [Yields] {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:DeleteCapture(capturePath: string) -> () {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:DeleteCapturesAsync(pathArr: { any }) -> number [Yields] {🚧Capture} {🔒RobloxScript}
@@ -2002,9 +2011,12 @@ Class CaptureService : Instance [NotCreatable] [Service]
 	Function CaptureService:GetCaptureUploadDataAsync(capturePath: string) -> { [string]: any } [Yields] {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:GetDeviceInfo() -> { [string]: any } {🚧Capture + InternalTest}
 	Function CaptureService:GetScreenshotCaptureObject(capturePath: string) -> Capture {🚧Capture} {🔒RobloxScript}
+	Function CaptureService:GetTerrainRegionExtents(region: TerrainRegion) -> { [string]: any } {🚧Capture} {🔒RobloxScript}
+	Function CaptureService:HasSnapshot(capture: Capture) -> boolean {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:InternalCheckPlayabilityAsync(universeId: number) -> boolean [Yields] {🚧Capture + InternalTest}
 	Function CaptureService:InternalGetStartPlaceIdAsync(universeId: number) -> number [Yields] {🚧Capture + InternalTest}
 	Function CaptureService:IsCapturingVideo() -> boolean {🚧Capture} {🔒RobloxScript}
+	Function CaptureService:LoadSnapshotAsync(capture: Capture) -> { [string]: any } [Yields] {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:OnCaptureBegan() -> () {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:OnCaptureEnded() -> () {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:OnCaptureObjectShared(capture: Capture) -> () {🚧Capture} {🔒RobloxScript}
@@ -2016,6 +2028,7 @@ Class CaptureService : Instance [NotCreatable] [Service]
 	Function CaptureService:PreCaptureShared(capture: Capture) -> string {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:PreVideoCaptureShared(videoCapture: VideoCapture) -> string {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:RetrieveCaptures() -> { any } {🚧Capture} {🔒RobloxScript}
+	Function CaptureService:RevertSnapshotEnvironment(handle: Instance) -> () {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:SaveCaptureObjectToExternalStorage(capture: Capture) -> () {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:SaveCaptureToExternalStorage(capturePath: string) -> () {🚧Capture} {🔒RobloxScript}
 	Function CaptureService:SaveCapturesToExternalStorageAsync(pathArr: { any }) -> number [Yields] {🚧Capture} {🔒RobloxScript}
@@ -2272,6 +2285,21 @@ Class CompositeValueCurve : Instance
 	Property CompositeValueCurve.CurveType: Enum.CompositeValueCurveType {🚧Basic}
 	Function CompositeValueCurve:GetComponentCurves() -> { Instance } {🚧Basic}
 	Function CompositeValueCurve:GetValueAtTime(time: number) -> any {🚧Basic}
+Class ComputeFunctionEditingService : Instance [NotCreatable] [Service]
+Class ComputeFunctionService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Function ComputeFunctionService:CreateComputeFunctionAsync(name: string) -> string [Yields] {🔒RobloxScript}
+	Function ComputeFunctionService:Exists(computeFunctionId: string, path: string) -> boolean {🔒RobloxScript}
+	Function ComputeFunctionService:GetComputeFunctions() -> { any } {🔒RobloxScript}
+	Function ComputeFunctionService:GetPaths(computeFunctionId: string) -> { any } {🔒RobloxScript}
+	Function ComputeFunctionService:MoveAsync(computeFunctionId: string, fromPath: string, toPath: string) -> () [Yields] {🔒RobloxScript}
+	Function ComputeFunctionService:RemoveComputeFunctionAsync(computeFunctionId: string) -> () [Yields] {🔒RobloxScript}
+	Function ComputeFunctionService:RemovePathAsync(computeFunctionId: string, path: string) -> () [Yields] {🔒RobloxScript}
+	Function ComputeFunctionService:RenameComputeFunctionAsync(computeFunctionId: string, name: string) -> () [Yields] {🔒RobloxScript}
+	Event ComputeFunctionService.ComputeFunctionAdded(computeFunctionId: string) {🔒RobloxScript}
+	Event ComputeFunctionService.ComputeFunctionChanged(computeFunctionId: string) {🔒RobloxScript}
+	Event ComputeFunctionService.ComputeFunctionRemoved(computeFunctionId: string) {🔒RobloxScript}
+	Event ComputeFunctionService.FileMoved(computeFunctionId: string, fromPath: string, toPath: string) {🔒RobloxScript}
+	Event ComputeFunctionService.FileRemoved(computeFunctionId: string, path: string) {🔒RobloxScript}
 Class ConfigService : Instance [NotCreatable] [Service] [NotReplicated]
 	Function ConfigService:ClearTestingValue(key: string) -> ()
 	Function ConfigService:GetConfigAsync() -> ConfigSnapshot [Yields]
@@ -2620,6 +2648,12 @@ Class CreatorStoreService : Instance {🔒RobloxScript} [NotCreatable] [Service]
 	Function CreatorStoreService:GetAssetInfoAsync(assetId: number) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function CreatorStoreService:GetCreatorStoreProductInfoAsync(productTargetId: number, assetType: string) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function CreatorStoreService:PerformCreatorStorePurchase(productTargetId: number, assetType: string) -> { [string]: any } [Yields] {🔒RobloxScript}
+Class CrossDMCommandService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Function CrossDMCommandService:GetActivePlaceSession() -> any [CustomLuaState] {🔒RobloxScript}
+	Function CrossDMCommandService:InstallAsync(target: any, commandModule: Instance) -> ...any [CustomLuaState] {🔒RobloxScript}
+	Function CrossDMCommandService:Uninstall(handle: any) -> () [CustomLuaState] {🔒RobloxScript}
+	Event CrossDMCommandService.PlaceSessionClosed(session: { [string]: any }) {🔒RobloxScript}
+	Event CrossDMCommandService.PlaceSessionOpened(session: { [string]: any }) {🔒RobloxScript}
 Class CrossDMScriptChangeListener : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
 	Function CrossDMScriptChangeListener:IsWatchingScriptLine(scriptRef: string, lineNumber: number) -> boolean {🔒RobloxScript}
 	Function CrossDMScriptChangeListener:StartWatchingScriptLine(scriptRef: string, debuggerConnectionId: number, lineNumber: number) -> () {🔒RobloxScript}
@@ -3016,6 +3050,7 @@ Class ExperienceStateRecordingService : Instance {🔒RobloxEngine} [NotCreatabl
 	Function ExperienceStateRecordingService:GetPlaybackMode() -> Enum.ExperienceStateRecordingPlaybackMode {🔒RobloxScript}
 	Function ExperienceStateRecordingService:LoadPlaybackAsync(uri: string, placeFileUri: string?, mode: Enum.ExperienceStateRecordingLoadMode, sourceType: Enum.ExperienceStateRecordingLoadSourceType) -> { [string]: any } [Yields] {🔒RobloxScript}
 	Function ExperienceStateRecordingService:SetPlaybackFrame(frame: number) -> () {🔒RobloxScript}
+	Function ExperienceStateRecordingService:SetPlaybackFramesPerStep(framesPerStep: number) -> () {🔒RobloxScript}
 	Function ExperienceStateRecordingService:SetPlaybackMode(mode: Enum.ExperienceStateRecordingPlaybackMode) -> () {🔒RobloxScript}
 	Function ExperienceStateRecordingService:SetPlaybackPercentage(percentage: number) -> () {🔒RobloxScript}
 	Event ExperienceStateRecordingService.PlaybackStatusUpdated(percentage: number, currentFrameNumber: number) {🔒RobloxScript}
@@ -3265,6 +3300,7 @@ Class FriendService : Instance {🔒RobloxScript} [NotCreatable] [Service]
 	Function FriendService:GetPlatformFriends() -> { any } [Yields] {🔒RobloxScript}
 	Event FriendService.FriendsUpdated(friendData: { any }) {🔒RobloxScript}
 	Event FriendService.RemoteFriendEventSignal(userId: number, userId: number, event: Enum.FriendRequestEvent) [Hidden] {🔒RobloxEngine}
+	Event FriendService.RemoteFriendStatusBatchSignal(userId: number, otherUserIds: { any }, statuses: { any }) [Hidden] {🔒RobloxEngine}
 	Event FriendService.RemoteFriendStatusSignal(userId: number, userId: number, status: Enum.FriendStatus) [Hidden] {🔒RobloxEngine}
 Class FriendsCallingInstance : Instance {🔒RobloxScript} [NotCreatable] [NotReplicated]
 	Property FriendsCallingInstance.CallId: string [ReadOnly] {🔒RobloxScript}
@@ -3323,8 +3359,15 @@ Class GamepadService : Instance [NotCreatable] [Service] [NotReplicated]
 Class GenerationService : Instance [NotCreatable] [Service]
 	Function GenerationService:GenerateMeshAsync(inputs: { [string]: any }, player: Player, options: { [string]: any }, intermediateResultCallback: ((...any) -> ...any)?) -> ...any [Yields] {🚧DynamicGeneration}
 	Function GenerationService:GenerateModelAsync(inputs: { [string]: any }, schema: { [string]: any }, options: { [string]: any }?) -> ...any [Yields] {🚧DynamicGeneration}
+	Function GenerationService:GetGenerationBalanceAsync() -> string [Yields] {🚧Assistant + DynamicGeneration}
+	Function GenerationService:GetGenerationDetailsAsync(modelIds: { any }, input: { [string]: any }) -> string [Yields] {🚧Assistant + DynamicGeneration}
+	Function GenerationService:GetGenerationModelSchemaAsync(modelId: string) -> string [Yields] {🚧Assistant + DynamicGeneration}
+	Function GenerationService:GetModelGenerationStatus(jobIdOrKey: string) -> { [string]: any } {🚧Assistant + DynamicGeneration}
+	Function GenerationService:ListGenerationModelsAsync(query: { [string]: any }) -> string [Yields] {🚧Assistant + DynamicGeneration}
 	Function GenerationService:LoadGeneratedMeshAsync(generationId: string) -> MeshPart [Yields] {🚧DynamicGeneration}
+	Function GenerationService:LoadModelGenerationResultAsync(jobIdOrKey: string) -> Instance? [Yields] {🚧Assistant + DynamicGeneration}
 	Function GenerationService:SegmentMeshAsync(meshPart: MeshPart, schema: { [string]: any }, options: { [string]: any }?) -> ...any [Yields] {🚧DynamicGeneration}
+	Function GenerationService:StartModelGenerationAsync(request: { [string]: any }) -> string [Yields] {🚧Assistant + DynamicGeneration}
 	Function GenerationService:ConnectAsync(sessionId: string, sdp: string, type: string, relay: string) -> ...any [Yields] {🚧DynamicGeneration + InternalTest}
 	Function GenerationService:DisconnectAsync(sessionId: string) -> boolean [Yields] {🚧DynamicGeneration + InternalTest}
 	Function GenerationService:ExportInstanceToGlbAsync(rootInstance: Instance, userId: number) -> string [Yields] {🚧DynamicGeneration} {🔒RobloxScript}
@@ -3713,6 +3756,7 @@ Class TextBox : GuiObject
 	Event TextBox.ReturnPressedFromOnScreenKeyboard() {🚧UI}
 Class TextChannelWindow : GuiObject
 	Property TextChannelWindow.FontFace: Font {🚧Chat + UI}
+	Property TextChannelWindow.ShowAvatars: boolean {🚧UI}
 	Property TextChannelWindow.UseDefaultFont: boolean {🚧Chat + UI}
 	Property TextChannelWindow.Target: TextChannel? {🚧UI}
 	Property TextChannelWindow.IsRendering: boolean [Hidden] [ReadOnly] {🚧Chat + UI} {🔒RobloxScript} {🧬Unsafe}
@@ -3742,6 +3786,7 @@ Class VideoFrame : GuiObject
 	Property VideoFrame.VideoContent: Content {🚧Audio + UI}
 	Property VideoFrame.Volume: number {🚧Audio + UI}
 	Property VideoFrame.InternalVideoUsage: Enum.InternalVideoUsage [Hidden] {🚧Audio + UI}
+	Property VideoFrame.InternalVideoUsageLabel: string [Hidden] {🚧Audio + UI}
 	Property VideoFrame.MaximumResolution: Enum.VideoSampleSize [Hidden] {🚧Audio + UI}
 	Property VideoFrame.PlayingReplicating: boolean [Hidden] [NotScriptable] {🚧Audio + UI}
 	Property VideoFrame.TimePositionReplicating: number [Hidden] [NotScriptable] {🚧Audio + UI}
@@ -4176,7 +4221,6 @@ Class HttpRbxApiService : Instance [NotCreatable] [Service]
 	Function HttpRbxApiService:RequestLimitedAsync(requestOptions: { [string]: any }, priority: Enum.ThrottlingPriority? = "Default", content_type: Enum.HttpContentType? = "ApplicationJson", httpRequestType: Enum.HttpRequestType? = "Default") -> string [Yields] {🚧Network}
 	Function HttpRbxApiService:GetAsync(apiUrlPath: string, priority: Enum.ThrottlingPriority? = "Default", httpRequestType: Enum.HttpRequestType? = "Default") -> string [Yields] {🚧Network} {🔒RobloxScript}
 	Function HttpRbxApiService:GetAsyncFullUrl(apiUrl: string, priority: Enum.ThrottlingPriority? = "Default", httpRequestType: Enum.HttpRequestType? = "Default") -> string [Yields] {🚧Network} {🔒RobloxScript}
-	Function HttpRbxApiService:GetDocumentationUrl(partialUrl: string) -> string {🚧Network} {🔒RobloxScript}
 	Function HttpRbxApiService:PostAsync(apiUrlPath: string, data: string, priority: Enum.ThrottlingPriority? = "Default", content_type: Enum.HttpContentType? = "ApplicationJson", httpRequestType: Enum.HttpRequestType? = "Default") -> string [Yields] {🚧Network} {🔒RobloxScript}
 	Function HttpRbxApiService:PostAsyncFullUrl(apiUrl: string, data: string, priority: Enum.ThrottlingPriority? = "Default", content_type: Enum.HttpContentType? = "ApplicationJson", httpRequestType: Enum.HttpRequestType? = "Default") -> string [Yields] {🚧Network} {🔒RobloxScript}
 	Function HttpRbxApiService:RequestAsync(requestOptions: { [string]: any }, priority: Enum.ThrottlingPriority? = "Default", content_type: Enum.HttpContentType? = "ApplicationJson", httpRequestType: Enum.HttpRequestType? = "Default") -> string [Yields] {🚧Network} {🔒RobloxScript}
@@ -4192,7 +4236,7 @@ Class HttpService : Instance [NotCreatable] [Service]
 	Function HttpService:JSONDecode(input: string) -> any [CustomLuaState] {🧬Safe}
 	Function HttpService:JSONEncode(input: any) -> string [CustomLuaState] {🧬Safe}
 	Function HttpService:PostAsync(url: any, data: string, content_type: Enum.HttpContentType? = "ApplicationJson", compress: boolean? = false, headers: any) -> string [Yields] {🚧Network}
-	Function HttpService:RequestAccessTokenScopesAsync(requiredScopes: { any }) -> Secret [Yields] {🔒LocalUser}
+	Function HttpService:RequestAccessTokenScopesAsync(requiredScopes: { any }) -> Secret [Yields] {🚧PluginOrOpenCloud}
 	Function HttpService:RequestAsync(requestOptions: { [string]: any }) -> { [string]: any } [Yields] {🚧Network}
 	Function HttpService:UrlEncode(input: string) -> string {🚧Network} {🧬Safe}
 	Function HttpService:CreateWebStreamClientInternal(streamClientType: Enum.WebStreamClientType, requestOptions: { [string]: any }) -> WebStreamClient {🔒RobloxScript}
@@ -4659,6 +4703,10 @@ Class InputContext : Instance
 	Property InputContext.Editor: boolean [NotReplicated] [NotScriptable] {🚧Input} {🔒RobloxScript}
 	Function InputContext:GetInputActions() -> { Instance } {🚧Input} {🔒RobloxScript}
 	Event InputContext.InputActionsChanged() {🚧Input} {🔒RobloxScript}
+Class InputDebugService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Function InputDebugService:GetDeviceStates() -> { [string]: any } {🔒RobloxScript}
+	Function InputDebugService:GetDevices() -> { any } {🔒RobloxScript}
+	Function InputDebugService:SetDeviceMonitoringEnabled(enabled: boolean) -> () {🔒RobloxScript}
 Class InputObject : Instance [NotCreatable]
 	Property InputObject.Delta: Vector3 {🚧Input}
 	Property InputObject.KeyCode: Enum.KeyCode {🚧Input}
@@ -4702,8 +4750,8 @@ Class InstanceFileSyncService : Instance [NotCreatable] [Service] [NotReplicated
 	Function InstanceFileSyncService:GetTooltip(instance: Instance) -> string? {🔒RobloxScript}
 	Event InstanceFileSyncService.StatusChanged(instance: Instance, status: Enum.InstanceFileSyncStatus) {🔒Plugin}
 	Event InstanceFileSyncService.SyncingCollaboratorsChanged(instance: Instance) {🔒RobloxScript}
-Class InstanceRegistryService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
-	Function InstanceRegistryService:GetIdentity(scopeRoot: Instance, instance: Instance) -> ScopedInstanceIdentity? {🔒RobloxScript}
+Class InstanceRegistryService : Instance [NotCreatable] [Service] [NotReplicated]
+	Function InstanceRegistryService:GetIdentity(scopeRoot: Instance, instance: Instance) -> ScopedInstanceIdentity? {🚧PluginOrOpenCloud}
 Class IntegrityService : Instance [NotCreatable] [Service] [NotReplicated]
 	Callback IntegrityService.EvaluatePlayerDeviceTrust(player: Player, measures: { [string]: any }) -> any {🚧Consequences}
 Class IntentService : Instance [NotCreatable] [Service] [NotReplicated]
@@ -4801,6 +4849,7 @@ Class SurfaceLight : Light
 	Property SurfaceLight.Face: Enum.NormalId {🚧Basic}
 	Property SurfaceLight.Range: number {🚧Basic}
 Class Lighting : Instance [NotCreatable] [Service]
+	Property Lighting.AmbientOcclusionIntensity: number {🚧Environment}
 	Property Lighting.Ambient: Color3 {🚧Environment}
 	Property Lighting.Brightness: number {🚧Environment}
 	Property Lighting.ColorShift_Bottom: Color3 {🚧Environment}
@@ -4832,6 +4881,17 @@ Class Lighting : Instance [NotCreatable] [Service]
 	Function Lighting:getMinutesAfterMidnight() -> number [Deprecated] {🚧Environment}
 	Function Lighting:setMinutesAfterMidnight(minutes: number) -> () [Deprecated] {🚧Environment}
 	Event Lighting.LightingChanged(skyChanged: boolean) {🚧Environment}
+Class LinkedInstanceService : Instance [NotCreatable] [Service] [NotReplicated]
+	Function LinkedInstanceService:GetLinkedInstances(source: Content, options: { [string]: any }? = nil) -> { any } {🚧PluginOrOpenCloud}
+	Function LinkedInstanceService:GetOverrides(scopeRoot: Instance) -> DataModelDiff {🚧PluginOrOpenCloud}
+	Function LinkedInstanceService:IsLinked(instance: Instance) -> boolean {🚧PluginOrOpenCloud}
+	Function LinkedInstanceService:RevertAttributeOverridesAsync(scopeRoot: Instance, identities: { any }, attributeNames: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Function LinkedInstanceService:RevertInstanceOverridesAsync(scopeRoot: Instance, identities: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Function LinkedInstanceService:RevertPackageOverridesAsync(packageRoots: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Function LinkedInstanceService:RevertPropertyOverridesAsync(scopeRoot: Instance, identities: { any }, propertyNames: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Function LinkedInstanceService:Unlink(root: Instance) -> () {🚧PluginOrOpenCloud}
+	Event LinkedInstanceService.OverrideStateChanged(scopeRoot: Instance, identity: ScopedInstanceIdentity, changeType: Enum.DataModelChangeType, propertyNames: { any }) {🚧PluginOrOpenCloud}
+	Event LinkedInstanceService.OverridesCleared(scopeRoot: Instance, identity: ScopedInstanceIdentity) {🚧PluginOrOpenCloud}
 Class LinkingService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
 	Function LinkingService:CreateInternalDlic(url: string, source: string) -> string? {🔒RobloxScript}
 	Function LinkingService:DetectDlic(deeplinkId: string) -> () {🔒RobloxScript}
@@ -4865,6 +4925,8 @@ Class LiveSyncService : Instance [NotCreatable] [Service] [NotReplicated]
 	Property LiveSyncService.HasSyncedInstances: boolean [ReadOnly]
 	Function LiveSyncService:GetSyncState(instance: Instance) -> ...any
 	Event LiveSyncService.SyncStatusChanged(instance: Instance)
+Class LoadedFileService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Function LoadedFileService:CompressImageAsync(loadedFile: LoadedFile, options: { [string]: any }) -> { [string]: any } [Yields] {🔒RobloxScript}
 Class LocalStorageService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
 	Function LocalStorageService:Flush() -> () {🔒RobloxScript}
 	Function LocalStorageService:GetItem(key: string) -> string {🔒RobloxScript}
@@ -6328,11 +6390,14 @@ Class PerformanceControlService : Instance {🔒RobloxScript} [NotCreatable] [Se
 	Function PerformanceControlService:IsCrossExperienceLaunchFeasible(type: string) -> boolean {🔒RobloxScript}
 	Function PerformanceControlService:SetUserActivity(state: Enum.ScrollState) -> () {🔒RobloxScript}
 Class PermissionsService : Instance {🔒RobloxScript} [NotCreatable] [Service]
+	Function PermissionsService:GetFileAccessGrantsAsync() -> { any } [Yields] {🔒RobloxScript}
 	Function PermissionsService:GetIsThirdPartyAssetAllowed() -> boolean {🔒RobloxScript}
 	Function PermissionsService:GetIsThirdPartyPurchaseAllowed() -> boolean {🔒RobloxScript}
 	Function PermissionsService:GetIsThirdPartyTeleportAllowed() -> boolean {🔒RobloxScript}
 	Function PermissionsService:GetPermissions(assetId: string) -> { any } {🔒RobloxScript}
+	Function PermissionsService:RemoveFileAccessGrantAsync(pluginId: string, path: string) -> boolean [Yields] {🔒RobloxScript}
 	Function PermissionsService:SetPermissions(assetId: string, permissions: { any }) -> () {🔒RobloxScript}
+	Event PermissionsService.PermissionsChanged() {🔒RobloxScript}
 Class PhysicsService : Instance [NotCreatable] [Service]
 	Function PhysicsService:CollisionGroupSetCollidable(name1: string, name2: string, collidable: boolean) -> () {🚧Physics} {🚀SimAccess}
 	Function PhysicsService:CollisionGroupsAreCollidable(name1: string, name2: string) -> boolean {🚧Physics} {🚀SimAccess}
@@ -6419,7 +6484,188 @@ Class PinShortcutService : Instance {🔒RobloxScript} [NotCreatable] [Service] 
 Class PlaceAssetIdsService : Instance [NotCreatable] [Service]
 Class PlaceSettings : Instance [NotCreatable] [Service] [NotReplicated]
 	Function PlaceSettings:GetActiveRollouts() -> { any } {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetAnimationClipsMode() -> Enum.AvatarSettingsAnimationClipsMode {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetAppearanceMode() -> Enum.AvatarSettingsAppearanceMode {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetAvatarType() -> Enum.GameAvatarType {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomAccessoryMode() -> Enum.AvatarSettingsCustomAccessoryMode {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomBackAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomBackAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomBodyTypeScale() -> NumberRange {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClassicPantsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClassicPantsAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClassicShirtsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClassicShirtsAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClassicTShirtsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClassicTShirtsAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClimbAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClimbAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomClothingMode() -> Enum.AvatarSettingsCustomClothingMode {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomDressSkirtAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomDressSkirtAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomEyebrowEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomEyebrowId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomEyelashEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomEyelashId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFaceAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFaceAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFaceEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFaceId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFallAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFallAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFrontAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomFrontAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHairAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHairAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHeadAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHeadAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHeadEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHeadId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHeadScale() -> NumberRange {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHeight() -> NumberRange {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomHeightScale() -> NumberRange {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomIdleAlt1AnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomIdleAlt1AnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomIdleAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomIdleAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomJacketAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomJacketAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomJumpAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomJumpAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomLeftArmEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomLeftArmId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomLeftLegEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomLeftLegId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomLeftShoesAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomLeftShoesAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomMoodEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomMoodId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomNeckAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomNeckAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomPantsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomPantsAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomProportionsScale() -> NumberRange {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRightArmEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRightArmId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRightLegEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRightLegId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRightShoesAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRightShoesAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRunAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomRunAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomShirtAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomShirtAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomShortsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomShortsAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomShoulderAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomShoulderAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomSweaterAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomSweaterAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomSwimAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomSwimAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomSwimIdleAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomSwimIdleAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomTShirtAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomTShirtAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomTorsoEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomTorsoId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomWaistAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomWaistAccessoryId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomWalkAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomWalkAnimationId() -> number {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetCustomWidthScale() -> NumberRange {🚧PluginOrOpenCloud}
+	Function PlaceSettings:GetHitAndTouchDetectionMode() -> Enum.AvatarSettingsHitAndTouchDetectionMode {🚧PluginOrOpenCloud}
 	Function PlaceSettings:GetRolloutState(rolloutName: string) -> any {🚧PluginOrOpenCloud}
+	Function PlaceSettings:PublishToExperience() -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetAnimationClipsMode(animationClipsMode: Enum.AvatarSettingsAnimationClipsMode) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetAppearanceMode(appearanceMode: Enum.AvatarSettingsAppearanceMode) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetAvatarType(avatarType: Enum.GameAvatarType) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomAccessoryMode(customAccessoryMode: Enum.AvatarSettingsCustomAccessoryMode) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomBackAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomBackAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomBodyTypeScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClassicPantsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClassicPantsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClassicShirtsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClassicShirtsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClassicTShirtsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClassicTShirtsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClimbAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClimbAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomClothingMode(customClothingMode: Enum.AvatarSettingsCustomClothingMode) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomDressSkirtAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomDressSkirtAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomEyebrowEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomEyebrowId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomEyelashEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomEyelashId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFaceAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFaceAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFaceEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFaceId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFallAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFallAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFrontAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomFrontAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHairAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHairAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHeadAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHeadAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHeadEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHeadId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHeadScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHeight(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomHeightScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomIdleAlt1AnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomIdleAlt1AnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomIdleAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomIdleAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomJacketAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomJacketAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomJumpAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomJumpAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomLeftArmEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomLeftArmId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomLeftLegEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomLeftLegId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomLeftShoesAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomLeftShoesAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomMoodEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomMoodId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomNeckAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomNeckAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomPantsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomPantsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomProportionsScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRightArmEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRightArmId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRightLegEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRightLegId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRightShoesAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRightShoesAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRunAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomRunAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomShirtAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomShirtAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomShortsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomShortsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomShoulderAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomShoulderAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomSweaterAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomSweaterAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomSwimAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomSwimAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomSwimIdleAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomSwimIdleAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomTShirtAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomTShirtAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomTorsoEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomTorsoId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomWaistAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomWaistAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomWalkAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomWalkAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetCustomWidthScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+	Function PlaceSettings:SetHitAndTouchDetectionMode(hitAndTouchDetectionMode: Enum.AvatarSettingsHitAndTouchDetectionMode) -> () {🚧PluginOrOpenCloud}
 	Function PlaceSettings:SetRolloutState(rolloutName: string, state: any) -> () {🚧PluginOrOpenCloud}
 Class PlaceStatsService : Instance [NotCreatable] [Service] [NotReplicated]
 Class PlacesService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
@@ -6463,6 +6709,7 @@ Class Player : Instance
 	Property Player.HasRobloxSubscription: boolean {🚧Players} {✏️RobloxEngine}
 	Property Player.HasVerifiedBadge: boolean {🚧Players}
 	Property Player.MembershipType: Enum.MembershipType [ReadOnly] {🚧Players}
+	Property Player.Presence: Enum.PlayerPresence {🚧Players} {✏️RobloxEngine}
 	Property Player.ReplicationFocus: Instance? {🚧Players}
 	Property Player.RespawnLocation: SpawnLocation? {🚧Players}
 	Property Player.User: User {🚧Players} {✏️RobloxEngine}
@@ -6614,6 +6861,7 @@ Class Player : Instance
 	Event Player.OnTeleport(teleportState: Enum.TeleportState, placeId: number, spawnName: string) {🚧Players + Teleport}
 	Event Player.SimulationRadiusChanged(radius: number) {🚧Players} {🔒LocalUser}
 	Event Player.BlockListChanged() {🚧Players} {🔒RobloxScript}
+	Event Player.ClientLoaded() [Hidden] {🚧Players} {🔒RobloxEngine}
 	Event Player.CloudEditSelectionChanged(newSelection: { any }) {🚧Players} {🔒RobloxScript}
 	Event Player.DeviceTrustLevelReplicated(trust: Enum.PlayerDeviceTrustLevel) [Hidden] {🚧Players} {🔒RobloxEngine}
 	Event Player.FriendStatusChanged(player: Player, friendStatus: Enum.FriendStatus) {🚧Players} {🔒RobloxScript}
@@ -6652,6 +6900,7 @@ Class PlayerEmulatorService : Instance {🔒RobloxEngine} [NotCreatable] [Servic
 	Property PlayerEmulatorService.EmulatedCountryCode: string [Hidden] [NotReplicated] {🔒RobloxScript}
 	Property PlayerEmulatorService.EmulatedGameLocale: string [Hidden] [NotReplicated] {🔒RobloxScript}
 	Property PlayerEmulatorService.PlayerEmulationEnabled: boolean [Hidden] [NotReplicated] {🔒RobloxScript}
+	Property PlayerEmulatorService.PrerollAdEnabled: boolean [Hidden] [NotReplicated] {🔒RobloxScript}
 	Property PlayerEmulatorService.PseudolocalizationEnabled: boolean [Hidden] [NotReplicated] {🔒RobloxScript}
 	Property PlayerEmulatorService.SerializedEmulatedPolicyInfo: BinaryString [Hidden] [NotReplicated] {🔒RobloxEngine}
 	Property PlayerEmulatorService.TextElongationFactor: number [Hidden] [NotReplicated] {🔒RobloxScript}
@@ -6728,6 +6977,7 @@ Class Players : Instance [NotCreatable] [Service]
 	Function Players:GetCharacterAppearanceAsync(userId: User) -> Model [Yields] [Deprecated] {🚧Players}
 	Function Players:GetHumanoidDescriptionFromOutfitId(outfitId: number) -> HumanoidDescription [Yields] [Deprecated] {🚧AvatarAppearance + Players}
 	Function Players:GetHumanoidDescriptionFromUserId(userId: User) -> HumanoidDescription [Yields] [Deprecated] {🚧AvatarAppearance + Players}
+	Function Players:IsAdPlaying() -> boolean {🚧Players} {🔒RobloxScript}
 	Function Players:ReportAbuseV3(player: Player, jsonTags: string) -> () {🚧Players} {🔒RobloxScript}
 	Function Players:ReportAvatarAbuse(targetUserId: number, tags: { [string]: any }) -> () {🚧Players} {🔒RobloxScript}
 	Function Players:ReportChatAbuse(eligibleChatLines: { any }, targetChatLines: { any }, tags: { [string]: any }) -> () {🚧Players} {🔒RobloxScript}
@@ -6743,6 +6993,7 @@ Class Players : Instance [NotCreatable] [Service]
 	Event Players.PlayerRejoining(player: Player) {🚧Players} {🔒LocalUser}
 	Event Players.PlayerRemoving(player: Player, reason: Enum.PlayerExitReason) {🚧Players}
 	Event Players.UserSubscriptionStatusChanged(user: Player, subscriptionId: string) {🚧Monetization + Players}
+	Event Players.AdPlayingChanged(isAdPlaying: boolean) {🚧Players} {🔒RobloxScript}
 	Event Players.CloudEditApplyEditsMessage(playerName: string, scriptName: string) [Hidden] {🚧Players} {🔒RobloxEngine}
 	Event Players.FriendRequestEvent(player: Player, player: Player, friendRequestEvent: Enum.FriendRequestEvent) {🚧Players} {🔒RobloxScript}
 	Event Players.PromptAgeCheckRequested(player: Player) {🚧Players} {🔒RobloxScript}
@@ -6964,6 +7215,7 @@ Class ProjectService : Instance {🔒RobloxEngine} [NotCreatable] [Service]
 Class ProximityPrompt : Instance
 	Property ProximityPrompt.ActionText: string {🚧Input + UI}
 	Property ProximityPrompt.ClickablePrompt: boolean {🚧Input + UI}
+	Property ProximityPrompt.CollisionGroup: string {🚧Input + UI}
 	Property ProximityPrompt.Enabled: boolean {🚧Input + UI}
 	Property ProximityPrompt.Exclusivity: Enum.ProximityPromptExclusivity {🚧Input + UI}
 	Property ProximityPrompt.GamepadKeyCode: Enum.KeyCode {🚧Input + UI}
@@ -7281,6 +7533,7 @@ Class RunService : Instance [NotCreatable] [Service] [NotReplicated]
 	Function RunService:GetControlAndVariantRolloutFlags() -> ...any {🚧Basic} {🔒RobloxScript}
 	Function RunService:GetCoreScriptVersion() -> string {🚧Basic} {🔒RobloxScript}
 	Function RunService:GetPhysicsStepId() -> number {🚧Basic} {🔒RobloxScript}
+	Function RunService:GetRobloxArchitecture() -> string {🚧Basic} {🔒RobloxScript}
 	Function RunService:GetRobloxClientChannel() -> string {🚧Basic} {🔒RobloxScript}
 	Function RunService:GetRobloxClientIxpEnrolledExperiments() -> string {🚧Basic} {🔒RobloxScript}
 	Function RunService:GetRobloxGuiFocused() -> boolean {🚧Basic} {🔒RobloxScript}
@@ -7543,9 +7796,9 @@ Class PhysicsActivitySensor : SensorBase [NotBrowsable]
 	Property PhysicsActivitySensor.Active: boolean [ReadOnly] {🚧Basic}
 Class SerializationService : Instance [NotCreatable] [Service]
 	Function SerializationService:DeserializeInstancesAsync(buffer: buffer) -> { Instance } [Yields] {🚧PluginOrOpenCloud}
-	Function SerializationService:DeserializeValue(buffer: buffer, format: Enum.SerializationFormat? = "Binary") -> any {🚧PluginOrOpenCloud}
+	Function SerializationService:DeserializeValue(buffer: buffer, format: Enum.SerializationFormat? = "Binary") -> any
 	Function SerializationService:SerializeInstancesAsync(inputInstances: { Instance }) -> buffer [Yields] {🚧PluginOrOpenCloud}
-	Function SerializationService:SerializeValue(value: any, format: Enum.SerializationFormat? = "Binary") -> buffer {🚧PluginOrOpenCloud}
+	Function SerializationService:SerializeValue(value: any, format: Enum.SerializationFormat? = "Binary") -> buffer [CustomLuaState]
 Class ServerScriptService : Instance [NotCreatable] [Service] [NotReplicated]
 	Property ServerScriptService.LoadStringEnabled: boolean [NotReplicated] [NotScriptable] {🚧Basic}
 Class ServerStorage : Instance [NotCreatable] [Service] [NotReplicated]
@@ -7624,6 +7877,7 @@ Class DataModel : ServiceProvider [NotCreatable]
 	Function DataModel:SetFlagVersion(name: string, version: number) -> () {🔒RobloxScript}
 	Function DataModel:SetIsLoaded(value: boolean, placeSizeInBytes: number?) -> () {🔒RobloxScript}
 	Function DataModel:getGameTime() -> number {🔒RobloxScript}
+	Event DataModel.ClientMemoryPressureChanged(level: Enum.MemoryPressure) {🚧Basic}
 	Event DataModel.GraphicsQualityChangeRequest(betterQuality: boolean)
 	Event DataModel.Loaded()
 	Event DataModel.ServerLifecycleChanged(serverLifecycleChangedEvent: { [string]: any }) {🚧ServerCommunication}
@@ -8368,12 +8622,14 @@ Class StudioDeviceSimulatorService : Instance [NotCreatable] [Service] [NotRepli
 	Function StudioDeviceSimulatorService:GetPixelDensityAsync() -> number [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:GetResolutionAsync() -> Vector2 [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:GetScalingModeAsync() -> Enum.DeviceSimulatorScalingMode [Yields] {🔒Plugin}
+	Function StudioDeviceSimulatorService:GetSimulatorStateAsync(simulatorName: string) -> { [string]: any } [Yields] {🚧Assistant}
 	Function StudioDeviceSimulatorService:RemoveDeviceAsync(deviceId: string) -> () [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:SetDeviceAsync(deviceId: string) -> () [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:SetOrientationAsync(orientation: Enum.ScreenOrientation) -> () [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:SetPixelDensityAsync(density: number) -> () [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:SetResolutionAsync(width: number, height: number) -> () [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:SetScalingModeAsync(mode: Enum.DeviceSimulatorScalingMode) -> () [Yields] {🔒Plugin}
+	Function StudioDeviceSimulatorService:SetSimulatorControlAsync(simulatorName: string, controlId: string, value: any) -> () [Yields] {🚧Assistant}
 	Function StudioDeviceSimulatorService:StopSimulationAsync() -> () [Yields] {🔒Plugin}
 	Function StudioDeviceSimulatorService:UpdateDeviceAsync(deviceId: string, config: { [string]: any }) -> () [Yields] {🔒Plugin}
 	Event StudioDeviceSimulatorService.ConfigurationChanged() {🔒Plugin}
@@ -8432,6 +8688,8 @@ Class StudioService : Instance [NotCreatable] [Service] [NotReplicated]
 	Function StudioService:GetClassIcon(className: string) -> { [string]: any } {🔒Plugin}
 	Function StudioService:GetUserId() -> number {🔒Plugin}
 	Function StudioService:GizmoRaycast(origin: Vector3, direction: Vector3, raycastParams: RaycastParams?) -> RaycastResult? {🔒Plugin}
+	Function StudioService:PromptAccessDirectoryAsync(reason: string, mountDir: string, options: { [string]: any }? = nil) -> string? [Yields] {🔒Plugin}
+	Function StudioService:PromptAccessFilesAsync(reason: string, mountDir: string, options: { [string]: any }? = nil) -> { any }? [Yields] {🔒Plugin}
 	Function StudioService:PromptImportFileAsync(fileTypeFilter: { any }? = {}) -> Instance? [Yields] {🔒Plugin}
 	Function StudioService:PromptImportFilesAsync(fileTypeFilter: { any }? = {}) -> { Instance } [Yields] {🔒Plugin}
 	Function StudioService:AnimationIdSelected(id: number) -> () {🔒RobloxScript}
@@ -8453,6 +8711,7 @@ Class StudioService : Instance [NotCreatable] [Service] [NotReplicated]
 	Function StudioService:TryInstallPlugin(assetId: number, assetVersionId: number) -> () [Yields] {🔒RobloxScript}
 	Function StudioService:UninstallPlugin(assetId: number) -> () {🔒RobloxScript}
 	Function StudioService:UpdatePluginManagement() -> () {🔒RobloxScript}
+	Event StudioService.AccessRevoked(path: string) {🔒Plugin}
 	Event StudioService.OnImportFromRoblox(assetType: string) {🔒RobloxScript}
 	Event StudioService.OnOpenGameSettings(pageIdentifier: string) {🔒RobloxScript}
 	Event StudioService.OnOpenManagePackagePlugin(userId: number, assetId: number) {🔒RobloxScript}
@@ -9077,6 +9336,7 @@ Class TweenService : Instance [NotCreatable] [Service]
 	Function TweenService:Create(instance: Instance, tweenInfo: TweenInfo, propertyTable: { [string]: any }) -> Tween {🚧Basic}
 	Function TweenService:GetValue(alpha: number, easingStyle: Enum.EasingStyle, easingDirection: Enum.EasingDirection) -> number {🚧Basic} {🧬Safe} {🚀SimAccess}
 	Function TweenService:SmoothDamp(current: any, target: any, velocity: any, smoothTime: number, maxSpeed: number?, dt: number?) -> (any, any) {🚧Basic} {🧬Safe} {🚀SimAccess}
+	Function TweenService:GetValueFromTweenInfo(tweenInfo: TweenInfo, alpha: number) -> number {🚧Basic} {🔒RobloxScript} {🧬Safe} {🚀SimAccess}
 Class UGCAvatarService : Instance [NotCreatable] [Service]
 Class UGCValidationService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
 	Function UGCValidationService:AreInstanceTreesEquivalent(expectedTree: Instance, candidateTree: Instance) -> boolean {🔒RobloxScript}
@@ -9632,6 +9892,7 @@ Class VideoPlayer : Instance [NotBrowsable]
 	Property VideoPlayer.TimePosition: number {🚧Audio + UI}
 	Property VideoPlayer.Volume: number {🚧Audio + UI}
 	Property VideoPlayer.InternalVideoUsage: Enum.InternalVideoUsage [Hidden] {🚧Audio + UI}
+	Property VideoPlayer.InternalVideoUsageLabel: string [Hidden] {🚧Audio + UI}
 	Property VideoPlayer.MaximumResolution: Enum.VideoSampleSize [Hidden] {🚧Audio + UI}
 	Property VideoPlayer.PlayingReplicating: boolean [Hidden] [NotScriptable] {🚧Audio + UI}
 	Function VideoPlayer:GetConnectedWires(pin: string) -> { Instance } {🚧Audio + UI}
@@ -9652,6 +9913,19 @@ Class VideoService : Instance [NotCreatable] [Service]
 	Function VideoService:GameStreamingEnabled() -> boolean {🚧UI} {🔒RobloxScript}
 	Event VideoService.GameStreamingResolutionReady() {🚧UI} {🔒RobloxScript}
 	Event VideoService.PlaybackReport(timePlayedMs: { [string]: any }, timeDownloadedMs: { [string]: any }, timeVisibleMs: { [string]: any }) [Hidden] {🚧UI} {🔒RobloxEngine}
+Class VirtualFileSystem : Instance [NotCreatable] [Service] [NotReplicated]
+	Function VirtualFileSystem:CreateDirectoryAsync(path: string, options: { [string]: any }? = nil) -> () [Yields] {🔒Plugin}
+	Function VirtualFileSystem:ExistsAsync(path: string) -> boolean [Yields] {🔒Plugin}
+	Function VirtualFileSystem:GetInfoAsync(path: string) -> { [string]: any } [Yields] {🔒Plugin}
+	Function VirtualFileSystem:GetMountsAsync() -> { any } [Yields] {🔒Plugin}
+	Function VirtualFileSystem:ListAsync(path: string) -> { any } [Yields] {🔒Plugin}
+	Function VirtualFileSystem:ListInfoAsync(path: string) -> { any } [Yields] {🔒Plugin}
+	Function VirtualFileSystem:ReadAsync(path: string) -> buffer [Yields] {🔒Plugin}
+	Function VirtualFileSystem:RemoveAsync(path: string, options: { [string]: any }? = nil) -> () [Yields] {🔒Plugin}
+	Function VirtualFileSystem:UnmountAsync(pluginPath: string) -> () [Yields] {🔒Plugin}
+	Function VirtualFileSystem:WriteAsync(path: string, contents: buffer, options: { [string]: any }? = nil) -> () [Yields] {🔒Plugin}
+	Function VirtualFileSystem:GetRealPathAsync(path: string) -> string [Yields] {🔒RobloxScript}
+	Function VirtualFileSystem:MountAsync(realPath: string, pluginPath: string, options: { [string]: any }? = nil) -> string [Yields] {🔒RobloxScript}
 Class VirtualInputManager : Instance {🔒RobloxScript} [Service]
 	Property VirtualInputManager.AdditionalLuaState: string [Hidden] [NotReplicated] {🔒RobloxScript}
 	Function VirtualInputManager:Dump() -> () {🔒RobloxScript}
@@ -9868,6 +10142,12 @@ Class WrapTextureTransfer : Instance
 	Property WrapTextureTransfer.UVMaxBound: Vector2 {🚧AvatarAppearance}
 	Property WrapTextureTransfer.UVMinBound: Vector2 {🚧AvatarAppearance}
 	Function WrapTextureTransfer:PrepareProjectionMeshDataAsync() -> () [Yields] {🚧AvatarAppearance + DynamicGeneration}
+Class LoadedFile : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
+	Function LoadedFile:CreateDataModelContentAsync() -> Content [Yields] {🔒RobloxScript}
+	Function LoadedFile:Destroy() -> () {🔒RobloxScript}
+	Function LoadedFile:GetMimeType() -> string {🔒RobloxScript}
+	Function LoadedFile:GetSizeBytes() -> number {🔒RobloxScript}
+	Function LoadedFile:ReadBytesAsync(start: number?, length: number?) -> buffer [Yields] {🔒RobloxScript}
 Class Logger : Object [NotCreatable] [NotReplicated]
 	Property Logger.FullPath: string [ReadOnly] {🚧Logging}
 	Property Logger.Name: string [ReadOnly] {🚧Logging}
@@ -9907,6 +10187,7 @@ Class PluginConnection : Object [NotCreatable] [NotReplicated]
 	Function PluginConnection:BindToMessage(callbackFunction: (...any) -> ...any) -> RBXScriptConnection {🔒Plugin}
 	Function PluginConnection:SendMessage(message: any) -> () {🔒Plugin}
 Class SceneSnapshot : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
+	Function SceneSnapshot:GetEnvironment() -> { [string]: any } {🔒RobloxScript}
 	Function SceneSnapshot:GetRoots() -> { Instance } {🔒RobloxScript}
 	Function SceneSnapshot:GetSourceGuid(instance: Instance) -> string {🔒RobloxScript}
 Class StudioActionOverride : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
@@ -9980,12 +10261,14 @@ Class VideoSampler : Object [NotCreatable] [NotReplicated]
 	Property VideoSampler.VideoContent: Content [ReadOnly] {🚧UI}
 	Function VideoSampler:GetSamplesAtTimesAsync(times: { any }) -> { any } [Yields] {🚧UI}
 Class VirtualInput : Object [NotCreatable] [NotReplicated]
+	Property VirtualInput.ScreenInsets: Enum.ScreenInsets
 	Function VirtualInput:SendKey(isPressed: boolean, keyCode: Enum.KeyCode, isRepeatedKey: boolean? = false) -> ()
 	Function VirtualInput:SendMouseButton(position: Vector2, button: Enum.UserInputType, isDown: boolean, repeatCount: number? = 0) -> ()
 	Function VirtualInput:SendMouseDelta(positionDelta: Vector2) -> ()
 	Function VirtualInput:SendMousePosition(position: Vector2) -> ()
 	Function VirtualInput:SendPointerAction(position: Vector2, pointerAction: { [string]: any }) -> ()
 	Function VirtualInput:SendTextInput(text: string) -> ()
+	Function VirtualInput:SendTouch(touchId: number, state: Enum.UserInputState, position: Vector2) -> ()
 Class VoxelBuffer : Object {🔒RobloxScript} [NotCreatable] [NotReplicated]
 	Function VoxelBuffer:ClearAsync(sizeInVoxels: Vector3?) -> () [Yields] {🔒RobloxScript}
 	Function VoxelBuffer:DrawBufferAsync(cframe: CFrame, scale: number, source: VoxelBuffer, mergeConfig: { [string]: any }) -> () [Yields] {🔒RobloxScript}
@@ -10217,6 +10500,7 @@ Enum AnimationNodeType
 	EnumItem AnimationNodeType.SpeedNode : 12
 	EnumItem AnimationNodeType.SubtractNode : 13
 	EnumItem AnimationNodeType.OneShotNode : 14
+	EnumItem AnimationNodeType.CompositeNode : 15
 	EnumItem AnimationNodeType.StateMachineNode : 16
 Enum AnimationNodeWaitFor
 	EnumItem AnimationNodeWaitFor.Finished : 0
@@ -10969,6 +11253,7 @@ Enum ConnectionError
 	EnumItem ConnectionError.DisconnectPrivateServerKickout : 286
 	EnumItem ConnectionError.DisconnectModeratedGame : 287
 	EnumItem ConnectionError.ServerShutdown : 288
+	EnumItem ConnectionError.ServerOutOfMemory : 289
 	EnumItem ConnectionError.ReplicatorTimeout : 290
 	EnumItem ConnectionError.PlayerRemoved : 291
 	EnumItem ConnectionError.DisconnectOutOfMemoryKeepPlayingLeave : 292
@@ -12497,6 +12782,10 @@ Enum MembershipType
 	EnumItem MembershipType.TurboBuildersClub : 2
 	EnumItem MembershipType.OutrageousBuildersClub : 3
 	EnumItem MembershipType.Premium : 4
+Enum MemoryPressure
+	EnumItem MemoryPressure.Normal : 0
+	EnumItem MemoryPressure.Critical : 1
+	EnumItem MemoryPressure.Severe : 2
 Enum MergeResolution
 	EnumItem MergeResolution.None : 0
 	EnumItem MergeResolution.UseSource : 1
@@ -12863,6 +13152,9 @@ Enum PlayerPlatformSpenderStatus
 	EnumItem PlayerPlatformSpenderStatus.Unknown : 0
 	EnumItem PlayerPlatformSpenderStatus.Active : 1
 	EnumItem PlayerPlatformSpenderStatus.OtherPayer : 2
+Enum PlayerPresence
+	EnumItem PlayerPresence.Loading : 0
+	EnumItem PlayerPresence.Connected : 1
 Enum PluginConnectionTargetType
 	EnumItem PluginConnectionTargetType.Edit : 0
 	EnumItem PluginConnectionTargetType.Test : 1
@@ -13009,7 +13301,7 @@ Enum ProximityPromptStyle
 	EnumItem ProximityPromptStyle.Default : 0
 	EnumItem ProximityPromptStyle.Custom : 1
 Enum PurchaseOption
-	EnumItem PurchaseOption.TimedOption : 1
+	EnumItem PurchaseOption.TimedOption : 1 [Deprecated]
 	EnumItem PurchaseOption.Permanent : 2
 Enum QualityLevel
 	EnumItem QualityLevel.Automatic : 0
@@ -13280,7 +13572,7 @@ Enum SalesTypeFilter
 	EnumItem SalesTypeFilter.All : 1
 	EnumItem SalesTypeFilter.Collectibles : 2
 	EnumItem SalesTypeFilter.Premium : 3
-	EnumItem SalesTypeFilter.TimedOptions : 4
+	EnumItem SalesTypeFilter.TimedOptions : 4 [Deprecated]
 Enum SandboxedInstanceMode
 	EnumItem SandboxedInstanceMode.Default : 0
 	EnumItem SandboxedInstanceMode.Experimental : 1
@@ -14355,6 +14647,9 @@ Enum VirtualCursorMode
 	EnumItem VirtualCursorMode.Default : 0
 	EnumItem VirtualCursorMode.Disabled : 1
 	EnumItem VirtualCursorMode.Enabled : 2
+Enum VirtualFileAccessMode
+	EnumItem VirtualFileAccessMode.Read : 0
+	EnumItem VirtualFileAccessMode.ReadWrite : 1
 Enum VirtualInputMode
 	EnumItem VirtualInputMode.None : 0
 	EnumItem VirtualInputMode.Recording : 1

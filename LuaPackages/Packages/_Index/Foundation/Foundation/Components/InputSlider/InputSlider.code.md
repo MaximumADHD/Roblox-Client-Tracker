@@ -57,6 +57,21 @@ React.createElement(InputSlider, {
 })
 ```
 
+### Variants
+
+`variant` takes an `InputVariant`, the same as other Foundation inputs. `Standard`, the default, outlines a light track. `Contrast` fills a stronger track without an outline, matching the contrast inputs in Studio panels. `Utility` never draws an outline or a hover highlight, matching the other Utility inputs. Its track is hidden at rest, so only the text shows the value. The `Standard` track appears on hover, while scrubbing, and during gamepad adjustment, so the field still reads as draggable.
+
+```luau
+React.createElement(InputSlider, {
+	label = "Transparency",
+	value = transparency,
+	onValueChanged = setTransparency,
+	range = NumberRange.new(0, 1),
+	step = 0.01,
+	variant = InputVariant.Contrast,
+})
+```
+
 ### Keyboard and gamepad
 
 Keyboard users type first: pressing Enter on a selected field starts typing. While typing, Up and Down step the value by `step`, starting from the typed number and clamped to `range`, and Left and Right move the caret. Gamepad users adjust first: pressing A captures the field, Left/Right adjust it, A commits, and B restores the starting value. On an idle or selected field, arrows and the D-pad navigate.

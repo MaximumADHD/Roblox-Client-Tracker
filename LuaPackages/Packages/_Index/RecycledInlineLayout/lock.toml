@@ -4,12 +4,12 @@ version = "0.1.0"
 source = "registry"
 dependencies = [
     "Dash <patched> Dash 3.3.1 registry",
-    "Foundation Foundation 1.128.0 registry",
+    "Foundation Foundation 1.129.0 registry",
     "MarkdownCore MarkdownCore 0.0.11 registry",
     "React <patched> React 17.3.13 registry",
     "ReactIs ReactIs 17.3.13 registry",
     "ReactRoblox <patched> ReactRoblox 17.3.13 registry",
     "Signals Signals 0.6.0 registry",
     "SignalsReact SignalsReact 0.6.0 registry",
-    "ViewRecyclerReact ViewRecyclerReact 0.8.4 registry",
+    "ViewRecyclerReact ViewRecyclerReact 0.8.5 registry",
 ]

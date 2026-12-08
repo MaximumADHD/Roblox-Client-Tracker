@@ -702,6 +702,27 @@ type AnimatedImageFrameEntry = {
     Duration: number
 }
 
+type CompressImageOptions = {
+    Encoding: ("JPEG" | "WEBP" | "PNG")?, -- default "JPEG"; "WEBP" throws while WebP is not enabled on this device
+    Quality: number?, -- integer from 1 to 100; default 96; throws if set with "PNG", which is lossless, or with SizeLimit
+    MaxDimension: number?, -- integer of at least 1; caps the longer edge in display orientation; never upscales; default the original size; required with SizeLimit
+    SizeLimit: {
+        MaxBytes: number, -- integer of at least 1; largest encoded size accepted
+        QualitySteps: { number }?, -- 1 to 6 integers from 1 to 100, strictly descending; required for "JPEG" and "WEBP", throws for "PNG"; each step uses one full-size encode of the size search's encode limit
+        MinDimension: number?, -- integer from 1 to MaxDimension; smallest longer edge the size search tries; default 16
+    }?,
+}
+
+type CompressImageResult = {
+    Status: "Success" | "UnsupportedFormat" | "TooLarge" | "Unavailable" | "SizeLimitUnreachable",
+    Content: Content?, -- Success only; opaque runtime image content scoped to this DataModel
+    MimeType: string?, -- Success only; "image/jpeg", "image/webp" or "image/png"
+    SizeBytes: number?, -- Success only; size of the encoded image
+    Resolution: Vector2?, -- Success only; output pixels in display orientation
+    Quality: number?, -- SizeLimit with "JPEG" or "WEBP", Success only; the quality of the returned encode
+    EncodeAttempts: number?, -- SizeLimit only, on Success and SizeLimitUnreachable; encodes performed
+}
+
 type FilePickerOptions = {
     Source: "Files" | "Library" | "Camera" | "Microphone",
     MediaTypes: { "Image" | "Video" | "Audio" }?, -- Library, Camera, and Microphone only; empty allows every type the source supports; Camera requires exactly one; Microphone allows only "Audio"
@@ -709,12 +730,13 @@ type FilePickerOptions = {
     MimeTypes: { string }?, -- Files only; wildcards like "image/*" allowed
     Extensions: { string }?, -- Files only; lowercase, without the leading dot
     MaxCount: number?, -- Files and Library only; default 1; 0 is unlimited
+    KeepExtraFiles: boolean?, -- Files and Library only; default false; true returns files past MaxCount instead of dropping them; pickers that limit the selection still stop at MaxCount
 }
 
 type PickFilesResult = {
     Status: "Success" | "Cancelled" | "PermissionDenied" | "Unavailable" | "PlatformError",
     Files: { PickedFile }, -- empty unless Success
-    Truncated: boolean, -- true if more than MaxCount were picked; Files only holds MaxCount of them
+    Truncated: boolean, -- true if more than MaxCount were picked; Files only holds MaxCount of them; always false with KeepExtraFiles
 }
 
 type PickedFileLoadOptions = {
@@ -723,7 +745,7 @@ type PickedFileLoadOptions = {
 
 type PickedFileLoadResult = {
     Status: "Success" | "Unavailable" | "InsufficientStorage" | "PlatformError" | "Cancelled" | "TooLarge",
-    File: Blob?, -- Success only
+    File: LoadedFile?, -- Success only
 }
 
 type PlayerDeviceTrustMeasures = {
@@ -733,6 +755,53 @@ type PlayerDeviceTrustMeasures = {
 }
 
 type PlayerDeviceTrustResult = { Action: Enum.PlayerDeviceTrustDecision, Message: string?, ExcludeFromSessionAnalytics: boolean? }
+
+type VirtualFileWriteOptions = {
+    CreateIfMissing: boolean?
+}
+
+type VirtualFileCreateDirectoryOptions = {
+    Recursive: boolean?,
+    ExistOk: boolean?
+}
+
+type VirtualFileRemoveOptions = {
+    Recursive: boolean?
+}
+
+type VirtualFileMountOptions = {
+    Persist: boolean?
+}
+
+type VirtualFileAccessDirectoryOptions = {
+    AccessMode: Enum.VirtualFileAccessMode?
+}
+
+type VirtualFileAccessFilesOptions = {
+    AccessMode: Enum.VirtualFileAccessMode?,
+    Multiselect: boolean?,
+    Extensions: { [string]: { string } }?
+}
+
+type VirtualFileInfo = {
+    Name: string,
+    Size: number,
+    Modified: DateTime,
+    IsFile: boolean,
+    IsDirectory: boolean,
+    IsAccessRoot: boolean,
+    AccessMode: Enum.VirtualFileAccessMode,
+    Permissions: { ReadOnly: boolean }
+}
+
+type VirtualFileAccessGrant = {
+    PluginId: string,
+    AssetId: string,
+    Path: string,
+    RealPath: string,
+    IsDirectory: boolean,
+    AccessMode: Enum.VirtualFileAccessMode
+}
 
 
 -- SECTION END: Reflection Adjacent
