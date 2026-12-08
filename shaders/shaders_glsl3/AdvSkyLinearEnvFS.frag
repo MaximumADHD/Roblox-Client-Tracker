@@ -4,7 +4,7 @@
 #include <Params.h>
 #include <Globals.h>
 uniform vec4 CB1[22];
-uniform vec4 CB0[61];
+uniform vec4 CB0[62];
 uniform sampler2D DiffuseMapTexture;
 
 in vec3 VARYING0;
