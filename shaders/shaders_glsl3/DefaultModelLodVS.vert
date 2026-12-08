@@ -4,7 +4,7 @@
 #include <InstanceData.h>
 #include <Globals.h>
 uniform vec4 CB1[384];
-uniform vec4 CB0[62];
+uniform vec4 CB0[61];
 in vec4 POSITION;
 in vec4 NORMAL;
 out vec3 VARYING0;

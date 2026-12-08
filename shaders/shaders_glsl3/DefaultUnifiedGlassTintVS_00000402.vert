@@ -3,7 +3,7 @@
 #extension GL_ARB_shading_language_include : require
 #include <Globals.h>
 #include <FastClusterInstanceData.h>
-uniform vec4 CB0[62];
+uniform vec4 CB0[61];
 uniform vec4 CB11[512];
 uniform vec4 CB1[216];
 in vec4 POSITION;

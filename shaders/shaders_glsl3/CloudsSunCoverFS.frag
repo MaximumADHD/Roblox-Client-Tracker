@@ -4,7 +4,7 @@
 #include <Globals.h>
 #include <CloudsParams.h>
 #include <Params.h>
-uniform vec4 CB0[62];
+uniform vec4 CB0[61];
 uniform vec4 CB5[5];
 uniform vec4 CB1[18];
 uniform sampler2D BeerShadowMapTexture;

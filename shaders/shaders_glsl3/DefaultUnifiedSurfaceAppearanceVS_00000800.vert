@@ -4,7 +4,7 @@
 #include <Globals.h>
 #include <FastClusterInstanceData.h>
 #include <SurfaceAppearanceConsts.h>
-uniform vec4 CB0[62];
+uniform vec4 CB0[61];
 uniform vec4 CB11[512];
 uniform vec4 CB3[3];
 in vec4 POSITION;
