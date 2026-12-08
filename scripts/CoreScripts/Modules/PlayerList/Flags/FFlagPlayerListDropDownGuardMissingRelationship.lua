@@ -1,0 +1,4 @@
+local FFlagPlayerListDropDownGuardMissingRelationship =
+	game:DefineFastFlag("PlayerListDropDownGuardMissingRelationship", false)
+
+return FFlagPlayerListDropDownGuardMissingRelationship

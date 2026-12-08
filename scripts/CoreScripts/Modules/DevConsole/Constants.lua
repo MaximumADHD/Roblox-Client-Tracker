@@ -2,6 +2,10 @@ local FFlagDevConsoleDownArrowIconFix = game:DefineFastFlag("DevConsoleDownArrow
 local FFlagSlimDevConsole = game:DefineFastFlag("SlimDevConsole2", false)
 
 local Constants = {
+	EngineFeature = {
+		VoiceChatDevConsoleTab = "VoiceChatDevConsoleTabEnabled",
+		VoiceChatDevConsoleTab2 = "VoiceChatDevConsoleTab2Enabled",
+	},
 	MainWindowInit = {
 		Position = UDim2.new(.5, -486, .02, 16),
 		Size = UDim2.new(0, 992, .96, -32),

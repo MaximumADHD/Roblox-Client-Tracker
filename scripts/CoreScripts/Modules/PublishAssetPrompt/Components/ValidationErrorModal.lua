@@ -20,6 +20,11 @@ local React = require(CorePackages.Packages.React)
 local Components = script.Parent
 local PublishAssetPromptFolder = Components.Parent
 local CloseOpenPrompt = require(PublishAssetPromptFolder.Actions.CloseOpenPrompt)
+local FFlagUseSignalsForPublishAssetPrompt =
+	require(PublishAssetPromptFolder.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local GetIECPublishPromptStore = if FFlagUseSignalsForPublishAssetPrompt
+	then require(PublishAssetPromptFolder.Stores.GetIECPublishPromptStore)
+	else nil :: never
 
 type Props = {
 	screenSize: Vector2,
@@ -29,9 +34,16 @@ type Props = {
 local ValidationErrorModal = function(props: Props)
 	local isGamepad = useIsGamepad()
 	-- TODO: AVBURST-12954 state.promptRequest.promptInfo.errorMessage will be used instead of placeholder message
-	local dispatch = useDispatch()
+	local dispatch
+	if not FFlagUseSignalsForPublishAssetPrompt then
+		dispatch = useDispatch()
+	end
 	local closePrompt = function()
-		dispatch(CloseOpenPrompt())
+		if FFlagUseSignalsForPublishAssetPrompt then
+			GetIECPublishPromptStore(--[[scope =]] false).closeOpenPrompt()
+		else
+			dispatch(CloseOpenPrompt())
+		end
 	end
 	return React.createElement("Frame", {
 		BackgroundTransparency = 1,

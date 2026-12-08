@@ -20,6 +20,9 @@ local PlayerRelationship = require(script.Parent.PlayerRelationship)
 local PlayerDropDown = require(script.Parent.PlayerDropDown)
 local PlayerKeys = require(script.Parent.PlayerKeys)
 
+local FFlagPlayerListDropDownGuardMissingRelationship =
+	require(script.Parent.Parent.Flags.FFlagPlayerListDropDownGuardMissingRelationship)
+
 local Reducer = Rodux.combineReducers({
 	displayOptions = DisplayOptions,
 	screenSize = ScreenSize,
@@ -44,6 +47,15 @@ local DerivedReducer = function(state, action)
 
 	-- PlayerKeys is derived from other aspects of the store's state.
 	newState.playerKeys = PlayerKeys(state and state.playerKeys or nil, action, newState)
+
+	-- The dropdown reads the selected player's relationship entry, so it can't stay open once that entry is gone: the
+	-- player left before the row was tapped, or RemovePlayer for an older instance with the same UserId deleted it.
+	if FFlagPlayerListDropDownGuardMissingRelationship then
+		local selectedPlayer = newState.playerDropDown.selectedPlayer
+		if selectedPlayer and newState.playerRelationship[selectedPlayer.UserId] == nil then
+			newState.playerDropDown = { isVisible = false, selectedPlayer = nil }
+		end
+	end
 
 	return newState
 end

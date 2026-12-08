@@ -49,6 +49,10 @@ local startingSize = SizingUtils.getSize(ViewportUtil.screenSize:get(), false)
 local windowSize = WindowSizeSignal.new(startingSize.X, startingSize.Y)
 local Constants = require(Chrome.ChromeShared.Unibar.Constants)
 
+local FFlagSelfieViewUseExtractedModules = require(RobloxGui.Modules.Flags.FFlagSelfieViewUseExtractedModules)
+local getSelfieViewAvailability = require(SelfieViewModule.Utils.getSelfieViewAvailability)
+local getSelfViewCornerPosition = require(SelfieViewModule.Utils.getSelfViewCornerPosition)
+
 local Analytics = require(RobloxGui.Modules.SelfView.Analytics).new()
 -- TODO: Add Localizations
 local ID = Constants.SELFIE_VIEW_ID
@@ -135,6 +139,28 @@ end, true)
 
 local updateAvailability = function(): ()
 	local coreGuiEnabled = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.SelfView)
+	if FFlagSelfieViewUseExtractedModules then
+		local ignoreCoreGui = GetFFlagChromeSelfViewIgnoreCoreGui()
+		-- If CoreGuiType disabled while camera is on, turn it off
+		if not ignoreCoreGui and not coreGuiEnabled and FaceChatUtils.isCameraOn() then
+			FaceChatUtils.toggleVideoAnimation()
+		end
+		local result = getSelfieViewAvailability({
+			coreGuiEnabled = coreGuiEnabled,
+			ignoreCoreGui = ignoreCoreGui,
+			isUnsupportedInCloudPlay = isUnsupportedInCloudPlay,
+			permissions = if (ignoreCoreGui or coreGuiEnabled) and not isUnsupportedInCloudPlay
+				then FaceChatUtils.getPermissions()
+				else nil,
+		})
+		if result == "available" then
+			selfieViewChromeIntegration.availability:available()
+		else
+			selfieViewChromeIntegration.availability:unavailable()
+		end
+		return
+	end
+
 	if not GetFFlagChromeSelfViewIgnoreCoreGui() and not coreGuiEnabled then
 		-- If CoreGuiType disabled while camera is on, turn it off
 		if FaceChatUtils.isCameraOn() then
@@ -217,7 +243,15 @@ if game:GetEngineFeature("EnableSelfViewToggleApi") then
 			local screenSize = ViewportUtil.screenSize:get()
 			local newSelfViewPosition = nil
 
-			if selfViewPosition == Enum.SelfViewPosition.TopLeft then
+			if FFlagSelfieViewUseExtractedModules then
+				newSelfViewPosition = getSelfViewCornerPosition(selfViewPosition, {
+					screenSize = screenSize,
+					windowSize = windowSize,
+					topBarHeight = topBarHeight,
+					screenSideOffset = topBarScreenSideOffset,
+					windowPadding = Constants.WINDOW_DEFAULT_PADDING,
+				})
+			elseif selfViewPosition == Enum.SelfViewPosition.TopLeft then
 				newSelfViewPosition = UDim2.fromOffset(topBarScreenSideOffset, Constants.WINDOW_DEFAULT_PADDING)
 			elseif selfViewPosition == Enum.SelfViewPosition.TopRight then
 				newSelfViewPosition = UDim2.fromOffset(

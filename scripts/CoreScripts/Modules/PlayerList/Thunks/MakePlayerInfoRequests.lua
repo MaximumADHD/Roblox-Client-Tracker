@@ -14,8 +14,6 @@ local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 
 local BlockingUtility = require(CorePackages.Workspace.Packages.BlockingUtility)
 
-local FFlagInExperienceUserProfileSettingsEnabled =
-	require(RobloxGui.Modules.Common.Flags.FFlagInExperienceUserProfileSettingsEnabled)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagBadgeVisibilitySettingEnabled = SharedFlags.FFlagBadgeVisibilitySettingEnabled
 local FFlagReplacePlayerIconRoduxWithSignal = SharedFlags.FFlagReplacePlayerIconRoduxWithSignal
@@ -59,10 +57,8 @@ local function dispatchIfPlayerExists(store, player, action)
 end
 
 local function isInExperienceNameEnabled(player)
-	if FFlagInExperienceUserProfileSettingsEnabled then
-		if PlayerPermissionsModule.IsPlayerInExperienceNameEnabledAsync(player) then
-			return true
-		end
+	if PlayerPermissionsModule.IsPlayerInExperienceNameEnabledAsync(player) then
+		return true
 	end
 	return false
 end

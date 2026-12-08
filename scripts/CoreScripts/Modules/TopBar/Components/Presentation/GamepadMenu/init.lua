@@ -101,7 +101,7 @@ local FFlagAddMenuNavigationToggleDialog = SharedFlags.FFlagAddMenuNavigationTog
 local FFlagEnableConsoleExpControls = SharedFlags.FFlagEnableConsoleExpControls
 local FFlagExperienceMenuGamepadExposureEnabled = SharedFlags.FFlagExperienceMenuGamepadExposureEnabled
 local FFlagMountCoreGuiBackpack = require(Modules.Flags.FFlagMountCoreGuiBackpack)
-local FFlagPlayerListUseFocusNavHook = PlayerListPackage.Flags.FFlagPlayerListUseFocusNavHook
+local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local getFFlagExpChatAlwaysRunTCS = SharedFlags.getFFlagExpChatAlwaysRunTCS
 
@@ -191,7 +191,7 @@ function GamepadMenu:init()
 					local toggledIsGamepadMenuOpen = not self.props.isGamepadMenuOpen
 
 					-- Automatically close modal PlayerList when the gamepad menu is opened
-					if FFlagPlayerListUseFocusNavHook then
+					if FFlagAddNewPlayerListMobileFocusNav then
 						if toggledIsGamepadMenuOpen and PlayerListMaster:GetIsModal() and PlayerListMaster:GetVisibility() then
 							PlayerListMaster:SetVisibility(false)
 						end

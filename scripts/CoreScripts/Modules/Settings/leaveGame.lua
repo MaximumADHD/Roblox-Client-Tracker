@@ -17,6 +17,9 @@ local FFlagEnableGameLeftMessage = SharedFlags.FFlagEnableGameLeftMessage
 local FFlagSurvBloxEventTypeEnabled = SharedFlags.FFlagSurvBloxEventTypeEnabled
 local EngineFeatureRbxAnalyticsServiceExposePlaySessionId = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 local isExitModalRemoved = require(RobloxGui.Modules.Settings.Flags.isExitModalRemoved)
+local FFlagErrorPromptUseLeaveGameHelper = SharedFlags.FFlagErrorPromptUseLeaveGameHelper
+local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
+local useSafeLeaveWithoutLocalPlayer = FFlagErrorPromptUseLeaveGameHelper or isPioneerLaunch()
 local FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry =
 	require(CorePackages.Workspace.Packages.VoiceChatCore).Flags.GetFFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry()
 local FFlagLeaveGameButtonKeepsFocusWhileLeaving =
@@ -42,6 +45,7 @@ local GetDefaultQualityLevel = require(CorePackages.Workspace.Packages.AppCommon
 local Constants = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 local ReactSchedulingTracker = require(RobloxGui.Modules.Common.ReactSchedulingTracker)
 local VoiceChatServiceManager = if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry
+		and not useSafeLeaveWithoutLocalPlayer
 	then require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 	else nil
 
@@ -54,14 +58,18 @@ export type LeaveGameProps = {
     leaveReason: string?,
     -- Keeps the activated button selected. Set it only when the caller blocks repeated activation itself.
     keepSelection: boolean?,
+	-- Failed joins have no LocalPlayer for in-session menu and voice telemetry.
+	skipSessionTelemetry: boolean?,
 }
 
 local leaveGame = function(publishSurveyMessage: boolean, props: LeaveGameProps?)
+	local skipSessionTelemetry = useSafeLeaveWithoutLocalPlayer and props ~= nil and props.skipSessionTelemetry == true
+
     if FFlagEnableGameLeftMessage and not (props and props.inhibitAppRating) then
         MessageBus.publish(Constants.OnAppRatingPromptEventDescriptor, {gameTime = game:getGameTime()})
     end
 
-    if GetFFlagEnableInGameMenuDurationLogger() then
+	if GetFFlagEnableInGameMenuDurationLogger() and not skipSessionTelemetry then
         PerfUtils.leavingGame()
     end
     (ReactSchedulingTracker::ReactSchedulingTracker.ReactSchedulingTracker):reportSession()
@@ -113,7 +121,10 @@ local leaveGame = function(publishSurveyMessage: boolean, props: LeaveGameProps?
     end
 	
 	coreGuiFinalStateAnalytics:sendCoreGuiFinalAnalytic()
-	if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry then
+	if FFlagVoiceVolumeControlsEnableVoiceVolumeImpressionsTelemetry and not skipSessionTelemetry then
+		if useSafeLeaveWithoutLocalPlayer then
+			VoiceChatServiceManager = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
+		end
 		VoiceChatServiceManager:ReportVoiceVolumeImpressionsIfNeeded()
 	end
 

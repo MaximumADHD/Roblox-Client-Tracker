@@ -59,7 +59,7 @@ function EnableSafetyBubbleDummy()
 			safetyBubbleEnabled = true
 		end
 
-		for _, player in ipairs(game.Players:GetPlayers()) do
+		for _, player in ipairs(game:GetService("Players"):GetPlayers()) do
 			if player.Character then
 				local transparency = calculateTransparency(player, safetyBubbleEnabled)
 

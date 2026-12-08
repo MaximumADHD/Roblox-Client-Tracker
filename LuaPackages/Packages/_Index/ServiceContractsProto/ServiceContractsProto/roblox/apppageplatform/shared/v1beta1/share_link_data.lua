@@ -17,6 +17,8 @@ type _Messages =
 		ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload: _ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayloadMessage,
 		EventShareLinkPayload: _EventShareLinkPayloadMessage,
 		EventShareLinkPayload_EventShareLinkLiteralPayload: _EventShareLinkPayload_EventShareLinkLiteralPayloadMessage,
+		LandingPageShareLinkPayload: _LandingPageShareLinkPayloadMessage,
+		LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload: _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadMessage,
 	}
 local messages: _Messages = {} :: _Messages
 
@@ -145,6 +147,7 @@ type _ShareLinkPayloadFields = {
 	oneof_prop: (
 		{ type: "experience_share_link_payload", value: ExperienceShareLinkPayload }
 		| { type: "event_share_link_payload", value: EventShareLinkPayload }
+		| { type: "landing_page_share_link_payload", value: LandingPageShareLinkPayload }
 	)?,
 }
 
@@ -152,6 +155,7 @@ type _ShareLinkPayloadPartialFields = {
 	oneof_prop: (
 		{ type: "experience_share_link_payload", value: ExperienceShareLinkPayload }
 		| { type: "event_share_link_payload", value: EventShareLinkPayload }
+		| { type: "landing_page_share_link_payload", value: LandingPageShareLinkPayload }
 	)?,
 }
 
@@ -265,6 +269,62 @@ export type EventShareLinkPayload_EventShareLinkLiteralPayload = typeof(setmetat
 type _EventShareLinkPayload_EventShareLinkLiteralPayloadMessage = proto.Message<
 	EventShareLinkPayload_EventShareLinkLiteralPayload,
 	_EventShareLinkPayload_EventShareLinkLiteralPayloadPartialFields
+>
+
+type _LandingPageShareLinkPayloadImpl = {
+	__index: _LandingPageShareLinkPayloadImpl,
+	new: (fields: _LandingPageShareLinkPayloadPartialFields?) -> LandingPageShareLinkPayload,
+	encode: (self: LandingPageShareLinkPayload) -> buffer,
+	decode: (input: buffer) -> LandingPageShareLinkPayload,
+	jsonEncode: (self: LandingPageShareLinkPayload) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> LandingPageShareLinkPayload,
+	descriptor: proto.Descriptor,
+}
+
+type _LandingPageShareLinkPayloadFields = {
+	kind: { type: "literal", value: LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload }?,
+}
+
+type _LandingPageShareLinkPayloadPartialFields = {
+	kind: { type: "literal", value: LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload }?,
+}
+
+export type LandingPageShareLinkPayload = typeof(setmetatable(
+	{} :: _LandingPageShareLinkPayloadFields,
+	{} :: _LandingPageShareLinkPayloadImpl
+))
+type _LandingPageShareLinkPayloadMessage = proto.Message<
+	LandingPageShareLinkPayload,
+	_LandingPageShareLinkPayloadPartialFields
+>
+
+type _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl = {
+	__index: _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl,
+	new: (
+		fields: _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadPartialFields?
+	) -> LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload,
+	encode: (self: LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload) -> buffer,
+	decode: (input: buffer) -> LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload,
+	jsonEncode: (self: LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload,
+	descriptor: proto.Descriptor,
+}
+
+type _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadFields = {
+	page: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+type _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadPartialFields = {
+	page: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+}
+
+export type LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload = typeof(setmetatable(
+	{} :: _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadFields,
+	{} :: _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl
+))
+type _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadMessage = proto.Message<
+	LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload,
+	_LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadPartialFields
 >
 
 do
@@ -809,6 +869,10 @@ do
 				local encoded = self.oneof_prop.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.oneof_prop.type == "landing_page_share_link_payload" then
+				local encoded = self.oneof_prop.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
 		end
 
@@ -845,6 +909,14 @@ do
 					self.oneof_prop =
 						{ type = "event_share_link_payload", value = messages.EventShareLinkPayload.decode(value) }
 					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.oneof_prop = {
+						type = "landing_page_share_link_payload",
+						value = messages.LandingPageShareLinkPayload.decode(value),
+					}
+					continue
 				end
 
 				local length
@@ -877,6 +949,8 @@ do
 				output.experienceShareLinkPayload = self.oneof_prop.value:jsonEncode()
 			elseif self.oneof_prop.type == "event_share_link_payload" then
 				output.eventShareLinkPayload = self.oneof_prop.value:jsonEncode()
+			elseif self.oneof_prop.type == "landing_page_share_link_payload" then
+				output.landingPageShareLinkPayload = self.oneof_prop.value:jsonEncode()
 			end
 		end
 
@@ -911,6 +985,20 @@ do
 			self.oneof_prop = {
 				type = "event_share_link_payload",
 				value = messages.EventShareLinkPayload.jsonDecode(input.eventShareLinkPayload),
+			}
+		end
+
+		if input.landing_page_share_link_payload ~= nil then
+			self.oneof_prop = {
+				type = "landing_page_share_link_payload",
+				value = messages.LandingPageShareLinkPayload.jsonDecode(input.landing_page_share_link_payload),
+			}
+		end
+
+		if input.landingPageShareLinkPayload ~= nil then
+			self.oneof_prop = {
+				type = "landing_page_share_link_payload",
+				value = messages.LandingPageShareLinkPayload.jsonDecode(input.landingPageShareLinkPayload),
 			}
 		end
 
@@ -1380,6 +1468,231 @@ do
 	typeRegistry.default:register(messages.EventShareLinkPayload_EventShareLinkLiteralPayload)
 end
 
+do
+	local _LandingPageShareLinkPayloadImpl = {}
+	_LandingPageShareLinkPayloadImpl.__index = _LandingPageShareLinkPayloadImpl
+
+	function _LandingPageShareLinkPayloadImpl.new(
+		data: _LandingPageShareLinkPayloadPartialFields?
+	): LandingPageShareLinkPayload
+		return setmetatable({
+			kind = if data == nil or data.kind == nil then nil else data.kind,
+		}, _LandingPageShareLinkPayloadImpl :: _LandingPageShareLinkPayloadImpl)
+	end
+
+	function _LandingPageShareLinkPayloadImpl.encode(self: LandingPageShareLinkPayload): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.kind ~= nil then
+			if self.kind.type == "literal" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			end
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _LandingPageShareLinkPayloadImpl.decode(input: buffer): LandingPageShareLinkPayload
+		local self = _LandingPageShareLinkPayloadImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = {
+						type = "literal",
+						value = messages.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload.decode(value),
+					}
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _LandingPageShareLinkPayloadImpl.jsonEncode(self: LandingPageShareLinkPayload): any
+		local output = {}
+
+		if self.kind ~= nil then
+			if self.kind.type == "literal" then
+				output.literal = self.kind.value:jsonEncode()
+			end
+		end
+
+		return output
+	end
+
+	function _LandingPageShareLinkPayloadImpl.jsonDecode(input: { [string]: any }): LandingPageShareLinkPayload
+		local self = _LandingPageShareLinkPayloadImpl.new()
+
+		if input.literal ~= nil then
+			self.kind = {
+				type = "literal",
+				value = messages.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload.jsonDecode(
+					input.literal
+				),
+			}
+		end
+
+		return self
+	end
+
+	_LandingPageShareLinkPayloadImpl.descriptor = {
+		name = "LandingPageShareLinkPayload",
+		fullName = "roblox.apppageplatform.shared.v1beta1.LandingPageShareLinkPayload",
+	}
+
+	messages.LandingPageShareLinkPayload = _LandingPageShareLinkPayloadImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.LandingPageShareLinkPayload)
+end
+
+do
+	local _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl = {}
+	_LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.__index =
+		_LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl
+
+	function _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.new(
+		data: _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadPartialFields?
+	): LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload
+		return setmetatable(
+			{
+				page = if data == nil or data.page == nil then nil else data.page,
+			},
+			_LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl :: _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl
+		)
+	end
+
+	function _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.encode(
+		self: LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload
+	): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.page ~= nil then
+			local encoded = self.page:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.decode(
+		input: buffer
+	): LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload
+		local self = _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.page = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.jsonEncode(
+		self: LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload
+	): any
+		local output = {}
+
+		if self.page ~= nil then
+			output.page = self.page:jsonEncode()
+		end
+
+		return output
+	end
+
+	function _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.jsonDecode(
+		input: { [string]: any }
+	): LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload
+		local self = _LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.new()
+
+		if input.page ~= nil then
+			self.page = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.page)
+		end
+
+		return self
+	end
+
+	_LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl.descriptor = {
+		name = "LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload",
+		fullName = "roblox.apppageplatform.shared.v1beta1.LandingPageShareLinkLiteralPayload",
+	}
+
+	messages.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload =
+		_LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayloadImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload)
+end
+
 return {
 	GenericShareLinkData = messages.GenericShareLinkData,
 	GenericShareLinkData_GenericShareLinkLiteralData = messages.GenericShareLinkData_GenericShareLinkLiteralData,
@@ -1390,4 +1703,6 @@ return {
 	ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload = messages.ExperienceShareLinkPayload_ExperienceShareLinkLiteralPayload,
 	EventShareLinkPayload = messages.EventShareLinkPayload,
 	EventShareLinkPayload_EventShareLinkLiteralPayload = messages.EventShareLinkPayload_EventShareLinkLiteralPayload,
+	LandingPageShareLinkPayload = messages.LandingPageShareLinkPayload,
+	LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload = messages.LandingPageShareLinkPayload_LandingPageShareLinkLiteralPayload,
 }

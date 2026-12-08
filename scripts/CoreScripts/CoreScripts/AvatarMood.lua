@@ -12,7 +12,28 @@ local CorePackages = game:GetService("CorePackages")
 local LocalPlayer = Players.LocalPlayer
 local RobloxGui = CoreGui.RobloxGui
 
+-- Runs the same logic through the unit-tested Modules/AvatarMood/AvatarMoodController.
+-- At flag cleanup, everything below this block is deleted.
+local FFlagAvatarMoodUseExtractedModules = game:DefineFastFlag("AvatarMoodUseExtractedModules", false)
+if FFlagAvatarMoodUseExtractedModules then
+	local AvatarMoodController = require(RobloxGui.Modules.AvatarMood.AvatarMoodController)
+	local controller = AvatarMoodController.new({
+		localPlayer = LocalPlayer,
+	})
+
+	LocalPlayer.Chatted:Connect(controller.onChatted)
+	if LocalPlayer.Character then
+		controller.onCharacterAdded(LocalPlayer.Character)
+	end
+	LocalPlayer.CharacterAdded:Connect(controller.onCharacterAdded)
+	LocalPlayer.CharacterRemoving:Connect(controller.onCharacterRemoving)
+	return
+end
+
 local log = require(CorePackages.Workspace.Packages.CoreScriptsInitializer).CoreLogger:new(script.Name)
+local AvatarMoodUtils = require(RobloxGui.Modules.AvatarMood.AvatarMoodUtils)
+
+local FFlagAvatarMoodGuardAnimationInstance = game:DefineFastFlag("AvatarMoodGuardAnimationInstance", false)
 
 local playerAddedConnection = nil
 local playerRemovingConnection = nil
@@ -213,6 +234,15 @@ local function stopAndDestroyCurrentMoodTrackConnections()
 end
 
 local function updateCharacterMoodOnAnimatorAdded(character, moodAnimation, humanoid, animator)
+	-- Clearing the mood or a late MoodsEnabled leaves the Humanoid/Animator listeners connected, so an Animator can
+	-- arrive with no mood set or after the Animate script has taken over moods.
+	if
+		FFlagAvatarMoodGuardAnimationInstance
+		and (not moodCoreScriptEnabled or not AvatarMoodUtils.isAnimation(currentMoodAnimationInstance))
+	then
+		return
+	end
+
 	-- play mood animation
 	currentMoodTrack = animator:LoadAnimation(currentMoodAnimationInstance)
 	currentMoodTrack.Priority = currentMoodTrackPriority
@@ -261,6 +291,10 @@ local function updateCharacterMood(character, moodAnimation)
 		return
 	end
 
+	if FFlagAvatarMoodGuardAnimationInstance and not AvatarMoodUtils.isAnimation(moodAnimation) then
+		return
+	end
+
 	if connections[Connection.AnimationInstanceChanged] then
 		disconnectAndRemoveConnection(Connection.AnimationInstanceChanged)
 	end
@@ -281,11 +315,20 @@ local function updateCharacterMood(character, moodAnimation)
 		updateCharacterMoodOnHumanoidAdded(character, moodAnimation, humanoid)
 	end
 
-	connections[Connection.CharacterHumanoidAdded] = character.ChildAdded:Connect(function(child)
-		if child:IsA("Humanoid") then
-			updateCharacterMoodOnHumanoidAdded(character, moodAnimation, humanoid)
-		end
-	end)
+	if FFlagAvatarMoodGuardAnimationInstance then
+		connections[Connection.CharacterHumanoidAdded] = AvatarMoodUtils.connectHumanoidAdded(
+			character,
+			function(addedHumanoid)
+				updateCharacterMoodOnHumanoidAdded(character, moodAnimation, addedHumanoid)
+			end
+		)
+	else
+		connections[Connection.CharacterHumanoidAdded] = character.ChildAdded:Connect(function(child)
+			if child:IsA("Humanoid") then
+				updateCharacterMoodOnHumanoidAdded(character, moodAnimation, humanoid)
+			end
+		end)
+	end
 end
 
 function initAvatarMood(animateScript)
@@ -322,7 +365,9 @@ function initAvatarMood(animateScript)
 	connections[Connection.AnimateScriptMoodAdded] = animateScript.ChildAdded:Connect(function(child)
 		if child.Name == "mood" then
 			if #child:GetChildren() > 0 then
-				local moodAnimation = child:GetChildren()[1]
+				local moodAnimation = if FFlagAvatarMoodGuardAnimationInstance
+					then child:FindFirstChildWhichIsA("Animation")
+					else child:GetChildren()[1]
 				updateCharacterMood(LocalPlayer.Character, moodAnimation)
 			end
 

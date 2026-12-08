@@ -46,6 +46,21 @@ jest.mock(CorePackages.Workspace.Packages.CoreScriptsRoactCommon.GetPlaytestMode
 	end
 end)
 
+-- Without the GamepadConnector the tooltip falls back to a hidden top bar and never shows.
+jest.mock(CorePackages.Workspace.Packages.SharedFlags, function()
+	local flags = table.clone(jest.requireActual(CorePackages.Workspace.Packages.SharedFlags) :: { [string]: unknown })
+	flags.FFlagEnableConsoleExpControls = true
+	return flags
+end)
+
+jest.mock(CorePackages.Workspace.Packages.Chrome, function()
+	local actual = table.clone(jest.requireActual(CorePackages.Workspace.Packages.Chrome) :: { [string]: unknown })
+	actual.Enabled = function()
+		return true
+	end
+	return actual
+end)
+
 -- The real GamepadConnector waits forever on RobloxGui children that don't exist in tests.
 jest.mock(script.Parent.Parent.GamepadConnector, function()
 	local ObservableValue = require(game:GetService("CoreGui").RobloxGui.Modules.Chrome.ChromeShared.Service.ChromeUtils).ObservableValue
@@ -85,8 +100,6 @@ jest.mock(CorePackages.Packages.Foundation, function()
 end)
 
 local PlaytestModeTooltip = require(script.Parent.PlaytestModeTooltip) :: any
-
-local FFlagPlaytestModeDismissTooltip = game:GetFastFlag("PlaytestModeDismissTooltip")
 
 describe("PlaytestModeTooltip", function()
 	local container: Frame
@@ -178,7 +191,7 @@ describe("PlaytestModeTooltip", function()
 			expect(mockMarkTooltipSeen).toHaveBeenCalledTimes(1)
 		end)
 
-		if FFlagPlaytestModeTooltipOnlyPrivateTesters and FFlagPlaytestModeDismissTooltip then
+		if FFlagPlaytestModeTooltipOnlyPrivateTesters then
 			it("SHOULD NOT start the weekly cooldown WHEN a dismiss fires before the tooltip is shown", function()
 				setIsPrivatePlaytester(false)
 				renderTooltip()

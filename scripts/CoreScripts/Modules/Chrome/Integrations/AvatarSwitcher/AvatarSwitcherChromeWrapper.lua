@@ -124,6 +124,8 @@ local function AvatarSwitcherChromeWrapper(props: Props)
 						ChromeService:toggleWindow(Constants.AVATAR_SWITCHER_ID)
 					end
 				end,
+				getRespawnBehaviour = SettingsHub.GetRespawnBehaviour,
+				respawnBehaviorChangedEvent = SettingsHub.RespawnBehaviourChangedEvent,
 			}),
 		})
 	end

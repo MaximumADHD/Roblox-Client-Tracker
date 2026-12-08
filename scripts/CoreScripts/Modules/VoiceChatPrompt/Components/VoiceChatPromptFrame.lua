@@ -49,6 +49,7 @@ local GetFIntVoiceToxicityToastDurationSeconds =
 	require(RobloxGui.Modules.Flags.GetFIntVoiceToxicityToastDurationSeconds)
 local FFlagVoiceChatOnlyReportVoiceBans = game:DefineFastFlag("VoiceChatOnlyReportVoiceBans", false)
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
+local FFlagAgeCheckJoinIntentUnmutes = SharedFlags.FFlagAgeCheckJoinIntentUnmutes
 local GetFFlagShowDevicePermissionsModal = SharedFlags.GetFFlagShowDevicePermissionsModal
 local EngineFeatureRbxAnalyticsServiceExposePlaySessionId =
 	game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
@@ -61,6 +62,7 @@ local VoiceNudgeUseNewDACopy = require(script.Parent.Parent.Parent.VoiceChat.Hel
 local FFlagVoiceNudgeUseNewConfirmButton = game:DefineFastFlag("VoiceNudgeUseNewConfirmButton", false)
 local FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToast =
 	require(script.Parent.Parent.Parent.VoiceChat.Flags.FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToast)
+local FFlagMicPrivacyToastInformative = require(RobloxGui.Modules.VoiceChat.Flags.FFlagMicPrivacyToastInformative)
 
 local RobloxTranslator = require(CorePackages.Workspace.Packages.RobloxTranslator)
 
@@ -76,6 +78,8 @@ local BUTTON_CONTAINER_SIZE = 36
 local PADDING = 20
 local DIVIDER = 1
 local TOAST_DURATION = 3
+-- Roughly how long a toast takes to slide in, used to wait out the toast on screen.
+local TOAST_SLIDE_SECONDS = 0.5
 local EXTRA_PADDING_HEIGHT = 7
 local CLOSE_VOICE_BAN_PROMPT = "CloseVoiceBanPrompt"
 local COLOR_WHITE = Color3.fromRGB(255, 255, 255)
@@ -108,9 +112,14 @@ local function getMicPermissionDeniedSubtitle()
 end
 
 local function getMicFirstUnmutePrivacySubtitle()
+	-- The informative toast isn't a link, so it doesn't ask the user to tap.
 	return formatMicPromptText(
-		"Feature.SettingsHub.Prompt.Subtitle.MicFirstUnmutePrivacy",
-		"We process and then delete your audio. Tap to view our privacy policy."
+		if FFlagMicPrivacyToastInformative
+			then "Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo"
+			else "Feature.SettingsHub.Prompt.Subtitle.MicFirstUnmutePrivacy",
+		if FFlagMicPrivacyToastInformative
+			then "We process and then delete your audio per our privacy policy."
+			else "We process and then delete your audio. Tap to view our privacy policy."
 	)
 end
 
@@ -360,9 +369,40 @@ local function ShouldShowSecondaryButton(promptType)
 		or IsModalNudge(promptType)
 end
 
+-- When the toast on screen finishes, so a toast that shouldn't replace it can wait. Every showPrompt mounts a new
+-- frame, so this is kept per VoiceChatServiceManager rather than per frame.
+local toastVisibleUntilByManager = if FFlagAgeCheckJoinIntentUnmutes then setmetatable({}, { __mode = "k" }) else nil
+
+local function getToastDurationSeconds(promptType: string): number
+	local isNudgeToast = promptType == PromptType.VoiceToxicityToast
+		or (GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2() and promptType == PromptType.VoiceToxicityToastV2)
+	if isNudgeToast then
+		return GetFIntVoiceToxicityToastDurationSeconds()
+	elseif promptType == PromptType.JoinedVoiceToast then
+		return GetFIntVoiceJoinM3ToastDurationSeconds()
+	end
+	return TOAST_DURATION
+end
+
 -- Hoisted to module scope (rather than defined inline in init()) to satisfy the ci / lute-lint
 -- rule against defining large function bodies inline inside a React lifecycle method.
 local function promptSignalCallback(self, promptType)
+	-- The STT toast can be triggered in the same moment as another toast, like the voice chat connected toast, and
+	-- would show over it. It waits for the toast on screen to finish instead.
+	-- TODO(CLI-243645): Queue every toast this way, not just the STT toast.
+	if FFlagAgeCheckJoinIntentUnmutes and promptType == PromptType.MicFirstUnmutePrivacy then
+		local toastOwner = self.props.VoiceChatServiceManager or self
+		local waitSeconds = (toastVisibleUntilByManager[toastOwner] or 0) - os.clock()
+		if waitSeconds > 0 then
+			task.delay(waitSeconds, function()
+				if not self.isUnmounting then
+					promptSignalCallback(self, promptType)
+				end
+			end)
+			return
+		end
+	end
+
 	if PromptTypeIsBan(promptType) then
 		if self.props.Analytics then
 			self.props.Analytics:reportBanMessageEvent("Shown")
@@ -424,6 +464,7 @@ local function promptSignalCallback(self, promptType)
 
 		local iconImage
 		local onActivatedOverride
+		local isInformativeToast = false
 		if GetFFlagMicConsumerRegistry() and promptType == PromptType.MicPermissionDenied then
 			iconImage = Images["icons/status/alert"]
 			onActivatedOverride = function()
@@ -442,6 +483,10 @@ local function promptSignalCallback(self, promptType)
 				local LinkingProtocolModule = require(CorePackages.Workspace.Packages.LinkingProtocol)
 				local linkingProtocol = LinkingProtocolModule.LinkingProtocol.default
 				linkingProtocol:openURL("https://en.help.roblox.com/hc/articles/115004630823"):catch(function() end)
+			end
+			-- The PRD toast is informational, so it isn't tappable and doesn't link to the privacy policy.
+			if FFlagMicPrivacyToastInformative then
+				isInformativeToast = true
 			end
 		elseif promptType == PromptType.UpdateOnAutoJoinToast then
 			iconImage = Images["icons/controls/microphone"]
@@ -465,14 +510,23 @@ local function promptSignalCallback(self, promptType)
 				iconImage = iconImage,
 				toastTitle = toastTitle,
 				toastSubtitle = toastSubtitle,
-				onActivated = onActivatedOverride or function()
-					if self.props.onPrimaryActivated then
-						self.props.onPrimaryActivated()
-					end
-				end,
+				-- UIBlox renders a toast without onActivated as an informative toast with no button.
+				onActivated = if isInformativeToast
+					then nil
+					else onActivatedOverride or function()
+						if self.props.onPrimaryActivated then
+							self.props.onPrimaryActivated()
+						end
+					end,
 				onDismissed = function() end,
 			},
 		})
+		if FFlagAgeCheckJoinIntentUnmutes then
+			local toastOwner = self.props.VoiceChatServiceManager or self
+			toastVisibleUntilByManager[toastOwner] = os.clock()
+				+ TOAST_SLIDE_SECONDS
+				+ getToastDurationSeconds(promptType)
+		end
 		if ShouldShowBannedUntil(promptType) then
 			local banEnd
 			if FFlagVoiceChatBanDurationUseServerTime then
@@ -1068,6 +1122,12 @@ function VoiceChatPromptFrame:didUpdate()
 				GuiService.SelectedCoreObject = nil
 			end
 		end
+	end
+end
+
+function VoiceChatPromptFrame:willUnmount()
+	if FFlagAgeCheckJoinIntentUnmutes then
+		self.isUnmounting = true
 	end
 end
 

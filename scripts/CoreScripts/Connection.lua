@@ -15,6 +15,11 @@ local HttpService = game:GetService("HttpService")
 local FFlagConnectionRemoveLoadingTimeout = game:DefineFastFlag("ConnectionRemoveLoadingTimeout", false)
 
 CorePackages:WaitForChild("Workspace"):WaitForChild("Packages", if FFlagConnectionRemoveLoadingTimeout then math.huge else nil) -- WaitForChild used here because Workspace is not available on startup
+local PioneerUtils = require(CorePackages.Workspace.Packages.PioneerUtils)
+local isPioneerLaunch = PioneerUtils.isPioneerLaunch
+local FFlagErrorPromptUseLeaveGameHelper =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagErrorPromptUseLeaveGameHelper
+local Players = if FFlagErrorPromptUseLeaveGameHelper or isPioneerLaunch() then game:GetService("Players") else nil
 local Create = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local ErrorPrompt = require(RobloxGui.Modules.ErrorPrompt)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
@@ -138,9 +143,11 @@ local FFlagConnectionParentalApprovalLeaveOnly =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagConnectionParentalApprovalLeaveOnly
 local FFlagConnectionUpsellAnalytics =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagConnectionUpsellAnalytics
-local isPioneerLaunch = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
-local FFlagErrorPromptUseLeaveGameHelper =
-	require(CorePackages.Workspace.Packages.SharedFlags).FFlagErrorPromptUseLeaveGameHelper
+local FFlagPioneerDeferPlayabilityDenialsToJoin =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagPioneerDeferPlayabilityDenialsToJoin
+local ExperienceService = if FFlagPioneerDeferPlayabilityDenialsToJoin
+	then require(CorePackages.Workspace.Packages.ExperienceService).ExperienceService
+	else nil :: never
 
 local LEAVE_GAME_FRAME_WAITS = 2
 
@@ -159,9 +166,12 @@ if FFlagConnectionRelaunchBuildPlaytest then
 	playtestReconnect = require(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.playtestReconnect)
 end
 
-local FFlagAddCollaborationCoreGatedConnectionError = game:DefineFastFlag("AddCollaborationCoreGatedConnectionError2", false)
 local EngineFeaturePlacelaunchCollaborationCoreGatedConnectionError =
 	game:GetEngineFeature("PlacelaunchCollaborationCoreGatedConnectionError")
+
+local FFlagAddServerOutOfMemoryConnectionError = game:DefineFastFlag("AddServerOutOfMemoryConnectionError", false)
+local EngineFeatureConnectionErrorServerOutOfMemory = FFlagAddServerOutOfMemoryConnectionError
+	and game:GetEngineFeature("ConnectionErrorServerOutOfMemory")
 
 -- ConnectionAmpUpsellOnLeave owns AMP-specific bits (ApolloClient lookup,
 -- feature names, telemetry, wizard display order). Required only when the
@@ -252,9 +262,7 @@ local ErrorTitles = {
 	ErrorTitles[ConnectionPromptState.RECONNECT_AGE_CHECK_REQUIRED] = "Join Error"
 	ErrorTitles[ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED] = "Join Error"
 
-if FFlagAddCollaborationCoreGatedConnectionError then
-	ErrorTitles[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] = "Join Error"
-end
+ErrorTitles[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] = "Join Error"
 
 if FFlagConnectionEnableAutoReconnect then
 	ErrorTitles[ConnectionPromptState.AUTO_RECONNECTING] = "Disconnected"
@@ -274,10 +282,8 @@ local ErrorTitleLocalizationKey = {
 	ErrorTitleLocalizationKey[ConnectionPromptState.RECONNECT_AGE_CHECK_REQUIRED] = "InGame.ConnectionError.Title.JoinError"
 	ErrorTitleLocalizationKey[ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED] = "InGame.ConnectionError.Title.JoinError"
 
-if FFlagAddCollaborationCoreGatedConnectionError then
-	ErrorTitleLocalizationKey[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] =
-		"InGame.ConnectionError.Title.JoinError"
-end
+ErrorTitleLocalizationKey[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] =
+	"InGame.ConnectionError.Title.JoinError"
 
 if FFlagConnectionEnableAutoReconnect then
 	ErrorTitleLocalizationKey[ConnectionPromptState.AUTO_RECONNECTING] = "InGame.ConnectionError.Title.Disconnected"
@@ -354,6 +360,8 @@ local viewCollaboratorsFunction = function()
 	end)()
 end
 
+local pioneerBackInProgress: boolean? = nil
+
 local reconnectFunction = function()
 	local startTime = tick()
 	if connectionPromptState == ConnectionPromptState.IS_RECONNECTING then
@@ -399,6 +407,15 @@ local reconnectViaPlacelaunch = function()
 		return
 	end
 
+	if FFlagPioneerDeferPlayabilityDenialsToJoin and isPioneerLaunch() then
+		if not pioneerBackInProgress then
+			-- A loading DataModel can have no LocalPlayer to receive a failed teleport's error.
+			TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PioneerRetryJoinInitiated"}}, 1.0)
+			ExperienceService:LeaveExperienceWithReason(PioneerUtils.PioneerLeaveReason.RetryJoin)
+		end
+		return
+	end
+
 	local placeId = game.PlaceId
 	if not placeId or placeId == 0 then
 		TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PlacelaunchRetryMissingPlaceId"}}, 1.0)
@@ -420,6 +437,7 @@ local leaveFunction = function()
 			shouldNativeExit = isPioneerLaunch(),
 			inhibitAppRating = true,
 			telemetryContext = "ErrorPrompt",
+			skipSessionTelemetry = Players.LocalPlayer == nil,
 		})
 	else
 		GuiService.SelectedCoreObject = nil
@@ -428,6 +446,22 @@ local leaveFunction = function()
 		end
 		game:Shutdown()
 	end
+end
+
+local function returnToPioneerSignIn()
+	if pioneerBackInProgress then
+		return
+	end
+	-- leaveGame waits for render frames before sending the logout reason.
+	pioneerBackInProgress = true
+	TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PioneerBackToSignInInitiated"}}, 1.0)
+	leaveGame(false, {
+		leaveReason = PioneerUtils.PioneerLeaveReason.Logout,
+		inhibitAppRating = true,
+		telemetryContext = "ErrorPrompt",
+		skipSessionTelemetry = Players.LocalPlayer == nil,
+	})
+	pioneerBackInProgress = nil
 end
 
 local closePrompt = function()
@@ -666,12 +700,11 @@ if FFlagAddVipOwnerNotPresentConnectionError and not FFlagVipOwnerNotPresentEnab
 	reconnectDisabledList[Enum.ConnectionError.PlacelaunchVipOwnerNotPresent] = true
 end
 
-local PlacelaunchCollaborationCoreGatedEnum = if FFlagAddCollaborationCoreGatedConnectionError
-		and EngineFeaturePlacelaunchCollaborationCoreGatedConnectionError
+local PlacelaunchCollaborationCoreGatedEnum = if EngineFeaturePlacelaunchCollaborationCoreGatedConnectionError
 	then Enum.ConnectionError["PlacelaunchCollaborationCoreGated"]
 	else nil
 
-if FFlagAddCollaborationCoreGatedConnectionError and PlacelaunchCollaborationCoreGatedEnum then
+if PlacelaunchCollaborationCoreGatedEnum then
 	reconnectDisabledList[PlacelaunchCollaborationCoreGatedEnum] = true
 end
 
@@ -709,7 +742,9 @@ local ButtonList = {
 			Text = "Retry",
 			LocalizationKey = "InGame.CommonUI.Button.Retry",
 			LayoutOrder = 2,
-			Callback = reconnectFunction,
+			Callback = if FFlagPioneerDeferPlayabilityDenialsToJoin and isPioneerLaunch()
+				then reconnectViaPlacelaunch
+				else reconnectFunction,
 			Primary = true,
 		},
 		{
@@ -866,23 +901,21 @@ if FFlagConnectionParentalApprovalLeaveOnly then
 	}
 end
 
-if FFlagAddCollaborationCoreGatedConnectionError then
-	ButtonList[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] = {
-		{
-			Text = "Ok",
-			LocalizationKey = "InGame.ConnectionError.Action.Ok",
-			LayoutOrder = 1,
-			Callback = leaveFunction,
-		},
-		{
-			Text = "View collaborators",
-			LocalizationKey = "InGame.ConnectionError.Action.ViewCollaborators",
-			LayoutOrder = 2,
-			Callback = viewCollaboratorsFunction,
-			Primary = true,
-		},
-	}
-end
+ButtonList[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] = {
+	{
+		Text = "Ok",
+		LocalizationKey = "InGame.ConnectionError.Action.Ok",
+		LayoutOrder = 1,
+		Callback = leaveFunction,
+	},
+	{
+		Text = "View collaborators",
+		LocalizationKey = "InGame.ConnectionError.Action.ViewCollaborators",
+		LayoutOrder = 2,
+		Callback = viewCollaboratorsFunction,
+		Primary = true,
+	},
+}
 
 if FFlagConnectionEnableAutoReconnect then
 	-- Auto-reconnect retries on its own, but we keep a Reconnect button so the user
@@ -982,12 +1015,10 @@ local updateFullScreenEffect = {
 	updateFullScreenEffect[ConnectionPromptState.RECONNECT_AGE_CHECK_REQUIRED] = placelaunchEffect
 	updateFullScreenEffect[ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED] = placelaunchEffect
 
-if FFlagAddCollaborationCoreGatedConnectionError then
-	updateFullScreenEffect[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] = function()
-		RunService:SetRobloxGuiFocused(false)
-		promptOverlay.Active = true
-		promptOverlay.Transparency = 0.3
-	end
+updateFullScreenEffect[ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED] = function()
+	RunService:SetRobloxGuiFocused(false)
+	promptOverlay.Active = true
+	promptOverlay.Transparency = 0.3
 end
 
 if FFlagConnectionEnableAutoReconnect then
@@ -997,7 +1028,7 @@ if FFlagConnectionEnableAutoReconnect then
 		updateFullScreenEffect[ConnectionPromptState.RECONNECT_DISCONNECT]
 end
 
-local function onEnter(newState)
+local function onEnter(newState, showPioneerBack: boolean?)
 	if not errorPrompt then
 		local extraConfiguration = {
 			MenuIsOpenKey = "ConnectionErrorPrompt",
@@ -1011,7 +1042,21 @@ local function onEnter(newState)
 		updateFullScreenEffect[newState]()
 	end
 	errorPrompt:setErrorTitle(ErrorTitles[newState], ErrorTitleLocalizationKey[newState])
-	errorPrompt:updateButtons(ButtonList[newState])
+	local buttons = ButtonList[newState]
+	if FFlagPioneerDeferPlayabilityDenialsToJoin and showPioneerBack and buttons then
+		for index, button in ipairs(buttons) do
+			if button.Callback == leaveFunction then
+				local backButton = table.clone(button)
+				backButton.Text = "Back"
+				backButton.LocalizationKey = "CommonUI.Controls.Action.Back"
+				backButton.Callback = returnToPioneerSignIn
+				buttons = table.clone(buttons)
+				buttons[index] = backButton
+				break
+			end
+		end
+	end
+	errorPrompt:updateButtons(buttons)
 end
 
 local function onExit(oldState)
@@ -1090,7 +1135,7 @@ local function stateTransit(errorType, errorCode, oldState)
 				end
 				return ConnectionPromptState.RECONNECT_PARENT_APPROVAL_REQUIRED
 			end
-			if FFlagAddCollaborationCoreGatedConnectionError and PlacelaunchCollaborationCoreGatedEnum and errorCode == PlacelaunchCollaborationCoreGatedEnum then
+			if PlacelaunchCollaborationCoreGatedEnum and errorCode == PlacelaunchCollaborationCoreGatedEnum then
 				TelemetryService:LogCounter(connectionEventConfig, {customFields = {selectedItem = "PlaceLaunchCollaborationCoreGated"}}, 1.0)
 				return ConnectionPromptState.RECONNECT_COLLABORATION_CORE_GATED
 			end
@@ -1334,8 +1379,12 @@ if FFlagAddVipOwnerNotPresentConnectionError then
 	enumToLocalizationKey[Enum.ConnectionError.PlacelaunchVipOwnerNotPresent] = "InGame.ConnectionError.Description.VipOwnerNotPresent"
 end
 
-if FFlagAddCollaborationCoreGatedConnectionError and PlacelaunchCollaborationCoreGatedEnum then
+if PlacelaunchCollaborationCoreGatedEnum then
 	enumToLocalizationKey[PlacelaunchCollaborationCoreGatedEnum] = "InGame.ConnectionError.Description.CollaborationRequiresTrustedFriends"
+end
+
+if FFlagAddServerOutOfMemoryConnectionError and EngineFeatureConnectionErrorServerOutOfMemory then
+	enumToLocalizationKey[Enum.ConnectionError["ServerOutOfMemory"]] = "InGame.ConnectionError.ServerOutOfMemory"
 end
 
 if FFlagRAKickLogic and supportsRemoteAttestationEnums then
@@ -1432,7 +1481,12 @@ local function updateErrorPrompt(errorMsg, errorCode, errorType)
 	if newPromptState ~= connectionPromptState then
 		onExit(connectionPromptState)
 		connectionPromptState = newPromptState
-		onEnter(newPromptState)
+		onEnter(
+			newPromptState,
+			if FFlagPioneerDeferPlayabilityDenialsToJoin and isPioneerLaunch()
+				then errorType == Enum.ConnectionError.PlacelaunchErrors
+				else nil
+		)
 		if FFlagConnectionEnableAutoReconnect then
 			if newPromptState == ConnectionPromptState.AUTO_RECONNECTING then
 				scheduleAutoReconnect()

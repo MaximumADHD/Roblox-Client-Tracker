@@ -30,10 +30,6 @@ local UI_CONFIG_DEFAULT = {
 	ASPECT_RATIO = InGameMenuConstants.HubBarWidth / InGameMenuConstants.PageMaxHeight,
 }
 
-local UI_CONFIG_VR = {
-	BOTTOM_BUTTON_MAX_SIZE_IN_PIXEL = 233,
-}
-
 local StyleTokens = nil
 local loadStyleTokens = function()
 	if StyleTokens == nil then
@@ -240,14 +236,6 @@ function SettingsUIDelegate.getDarkBackgroundTheme(self): ThemeItem
 	end
 end
 
-
-function SettingsUIDelegate.getBottomButtonSize(self, currentMaxWidth)
-	if self._vrEnabled then
-		return math.min(currentMaxWidth, UI_CONFIG_VR.BOTTOM_BUTTON_MAX_SIZE_IN_PIXEL)
-	else
-		return currentMaxWidth
-	end
-end
 
 function SettingsUIDelegate.updatePanelVisibility(self, panelVisibilityValue)
 	for _, visible in self._windowsVisibilityValues do

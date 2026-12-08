@@ -108,9 +108,19 @@ local FFlagFriendsCallingCallVolumeSlider =
 	require(RobloxGui.Modules.Settings.Flags.FFlagFriendsCallingCallVolumeSlider)
 local FriendsCallingService = nil
 local GetFriendsCallingStore = nil
+local FFlagFriendsCallingDebugTraceLua = false
+local logFriendsCallingTelemetry = nil
+local TelemetryEvent = nil
+local TelemetryEventType = nil
+local TelemetrySurface = nil
 if FFlagFriendsCallingCallVolumeSlider then
 	FriendsCallingService = game:GetService("FriendsCallingService")
 	GetFriendsCallingStore = require(CorePackages.Workspace.Packages.FriendsCalling.GetFriendsCallingStore)
+	FFlagFriendsCallingDebugTraceLua = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
+	logFriendsCallingTelemetry = require(CorePackages.Workspace.Packages.FriendsCalling.logFriendsCallingTelemetry)
+	TelemetryEvent = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingTelemetryEvent)
+	TelemetryEventType = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingTelemetryEventType)
+	TelemetrySurface = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingTelemetrySurface)
 end
 local FFlagVoiceVolumeControlsFixSliderVisibilityOnEligibleGames =
 	game:DefineFastFlag("VoiceVolumeControlsFixSliderVisibilityOnEligibleGames", false)
@@ -2837,6 +2847,18 @@ local function Initialize()
 			local oldValue = callVolumeLevel
 			callVolumeLevel = newValue
 			FriendsCallingService:SetVolume(newValue / 10)
+			if FFlagFriendsCallingDebugTraceLua and logFriendsCallingTelemetry ~= nil then
+				logFriendsCallingTelemetry(
+					TelemetrySurface.GameSettings,
+					TelemetryEvent.UserSetVolumeSlider,
+					TelemetryEventType.UserAction,
+					seededCallId,
+					{
+						new = newValue,
+						old = oldValue,
+					}
+				)
+			end
 
 			reportSettingsChangeForAnalytics("call_volume", oldValue, newValue)
 			reportSettingsForAnalytics()

@@ -4,6 +4,7 @@ local Roact = require(CorePackages.Packages.Roact)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
 
 local Components = script.Parent.Parent.Components
+local Constants = require(script.Parent.Parent.Constants)
 local LogData = require(Components.Log.LogData)
 local ClientMemoryData = require(Components.Memory.ClientMemoryData)
 local ServerMemoryData = require(Components.Memory.ServerMemoryData)
@@ -22,7 +23,7 @@ local DataContext = require(Components.DataContext)
 
 local DataProvider = Roact.Component:extend("DataProvider")
 
-local VoiceChatDevConsoleEngineFeatureEnabled = game:GetEngineFeature("VoiceChatDevConsoleTabEnabled")
+local VoiceChatDevConsoleEngineFeatureEnabled = game:GetEngineFeature(Constants.EngineFeature.VoiceChatDevConsoleTab)
 local FFlagDevConsoleStartDataOnMount = game:DefineFastFlag("DevConsoleStartDataOnMount", false)
 
 function DataProvider:init()
@@ -44,9 +45,7 @@ function DataProvider:init()
 			VoiceChatData = if VoiceChatDevConsoleEngineFeatureEnabled and not getFFlagVoiceDebugConsoleV2()
 				then VoiceChatData.new()
 				else nil,
-			VoiceDebugData = if VoiceChatDevConsoleEngineFeatureEnabled and getFFlagVoiceDebugConsoleV2()
-				then VoiceDebugData.new()
-				else nil,
+			VoiceDebugData = if getFFlagVoiceDebugConsoleV2() then VoiceDebugData.new() else nil,
 		},
 	})
 end
@@ -55,12 +54,13 @@ function DataProvider:didMount()
 	self.state.DevConsoleData.ClientLogData:start()
 	self.state.DevConsoleData.ClientMemoryData:start()
 
-	if VoiceChatDevConsoleEngineFeatureEnabled then
-		if getFFlagVoiceDebugConsoleV2() then
-			self.state.DevConsoleData.VoiceDebugData:start()
-		else
-			self.state.DevConsoleData.VoiceChatData:start()
+	if getFFlagVoiceDebugConsoleV2() then
+		self.state.DevConsoleData.VoiceDebugData:start()
+		if not self.props.isVisible then
+			self.state.DevConsoleData.VoiceDebugData:pausePartyPoll()
 		end
+	elseif VoiceChatDevConsoleEngineFeatureEnabled then
+		self.state.DevConsoleData.VoiceChatData:start()
 	end
 
 	if FFlagDevConsoleStartDataOnMount and self.props.isDeveloperView then
@@ -69,6 +69,23 @@ function DataProvider:didMount()
 				dataProvider:start()
 			end
 		end
+	end
+end
+
+function DataProvider:didUpdate(previousProps)
+	if getFFlagVoiceDebugConsoleV2() and self.props.isVisible ~= previousProps.isVisible then
+		local voiceDebugData = self.state.DevConsoleData.VoiceDebugData
+		if self.props.isVisible then
+			voiceDebugData:resumePartyPoll()
+		else
+			voiceDebugData:pausePartyPoll()
+		end
+	end
+end
+
+function DataProvider:willUnmount()
+	if getFFlagVoiceDebugConsoleV2() then
+		self.state.DevConsoleData.VoiceDebugData:stop()
 	end
 end
 
@@ -91,6 +108,7 @@ end
 local function mapStateToProps(state, props)
 	return {
 		isDeveloperView = state.MainView.isDeveloperView,
+		isVisible = if state.DisplayOptions then state.DisplayOptions.isVisible else true,
 	}
 end
 

@@ -47,7 +47,6 @@ describe("Analytics", function()
 		analytics = Analytics.new(mockService())
 		game:SetFastFlagForTesting("LuaVoiceChatAnalyticsUsePointsV2", true)
 		game:SetFastFlagForTesting("LuaVoiceChatAnalyticsUseCounterV2", true)
-		game:SetFastFlagForTesting("LuaVoiceChatAnalyticsUseEventsV2", true)
 	end)
 
 	it("reportVoiceChatJoinResult should behave as expected", function()

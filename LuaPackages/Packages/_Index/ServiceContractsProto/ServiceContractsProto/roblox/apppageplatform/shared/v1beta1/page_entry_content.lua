@@ -167,6 +167,9 @@ type _Messages =
 		GroupSidebarSectionInputData_ForumCategory: _GroupSidebarSectionInputData_ForumCategoryMessage,
 		GroupHeaderInputData: _GroupHeaderInputDataMessage,
 		GroupHeaderData: _GroupHeaderDataMessage,
+		GroupMembersInputData: _GroupMembersInputDataMessage,
+		GroupMembersInputData_Role: _GroupMembersInputData_RoleMessage,
+		GroupMembersInputData_Member: _GroupMembersInputData_MemberMessage,
 		CommunityAnnouncementInputData: _CommunityAnnouncementInputDataMessage,
 		ReactionInputData: _ReactionInputDataMessage,
 		AvailableReactionInputData: _AvailableReactionInputDataMessage,
@@ -189,6 +192,7 @@ type _Messages =
 		BuyRobuxLimitedTimeBonusSectionInputData: _BuyRobuxLimitedTimeBonusSectionInputDataMessage,
 		BuyRobuxLimitedTimeBonusCardInputData: _BuyRobuxLimitedTimeBonusCardInputDataMessage,
 		GroupEventsInputData: _GroupEventsInputDataMessage,
+		GroupExperiencesInputData: _GroupExperiencesInputDataMessage,
 		GroupForumsDiscoveryInputData: _GroupForumsDiscoveryInputDataMessage,
 		GroupForumsDiscoveryInputData_PostPreview: _GroupForumsDiscoveryInputData_PostPreviewMessage,
 		UserLibraryTargetRow: _UserLibraryTargetRowMessage,
@@ -211,6 +215,7 @@ type _Messages =
 		GroupAccessState: _GroupAccessStateMessage,
 		GroupDiscoveryType: _GroupDiscoveryTypeMessage,
 		GroupHeaderAction: _GroupHeaderActionMessage,
+		GroupMemberViewerAction: _GroupMemberViewerActionMessage,
 		BuyRobuxSectionDisplayState: _BuyRobuxSectionDisplayStateMessage,
 		UserLibraryTargetType: _UserLibraryTargetTypeMessage,
 		UserLibraryCollectionKind: _UserLibraryCollectionKindMessage,
@@ -423,12 +428,14 @@ type _PageEntryInputDataFields = {
 		| { type: "group_announcement", value: GroupAnnouncementInputData }
 		| { type: "group_forums_discovery", value: GroupForumsDiscoveryInputData }
 		| { type: "group_events", value: GroupEventsInputData }
+		| { type: "group_experiences", value: GroupExperiencesInputData }
 		| { type: "settings_row", value: SettingsRowInputData }
 		| { type: "settings_toggle", value: SettingsToggleInputData }
 		| { type: "group_sidebar", value: GroupSidebarInputData }
 		| { type: "group_overview_pane", value: GroupOverviewPaneInputData }
 		| { type: "group_sidebar_section", value: GroupSidebarSectionInputData }
 		| { type: "group_header", value: GroupHeaderInputData }
+		| { type: "group_members", value: GroupMembersInputData }
 		| { type: "buy_robux_page", value: BuyRobuxPageInputData }
 		| { type: "buy_robux_section", value: BuyRobuxSectionInputData }
 		| { type: "user_library_overview", value: UserLibraryOverviewInputData }
@@ -530,12 +537,14 @@ type _PageEntryInputDataPartialFields = {
 		| { type: "group_announcement", value: GroupAnnouncementInputData }
 		| { type: "group_forums_discovery", value: GroupForumsDiscoveryInputData }
 		| { type: "group_events", value: GroupEventsInputData }
+		| { type: "group_experiences", value: GroupExperiencesInputData }
 		| { type: "settings_row", value: SettingsRowInputData }
 		| { type: "settings_toggle", value: SettingsToggleInputData }
 		| { type: "group_sidebar", value: GroupSidebarInputData }
 		| { type: "group_overview_pane", value: GroupOverviewPaneInputData }
 		| { type: "group_sidebar_section", value: GroupSidebarSectionInputData }
 		| { type: "group_header", value: GroupHeaderInputData }
+		| { type: "group_members", value: GroupMembersInputData }
 		| { type: "buy_robux_page", value: BuyRobuxPageInputData }
 		| { type: "buy_robux_section", value: BuyRobuxSectionInputData }
 		| { type: "user_library_overview", value: UserLibraryOverviewInputData }
@@ -1356,6 +1365,7 @@ type _ExperiencePlayWithRewardInputDataFields = {
 	product_name: string,
 	variant_id: string,
 	is_universe_interstitial_eligible: boolean,
+	robux_reward_amount: number,
 }
 
 type _ExperiencePlayWithRewardInputDataPartialFields = {
@@ -1366,6 +1376,7 @@ type _ExperiencePlayWithRewardInputDataPartialFields = {
 	product_name: string?,
 	variant_id: string?,
 	is_universe_interstitial_eligible: boolean?,
+	robux_reward_amount: number?,
 }
 
 export type ExperiencePlayWithRewardInputData = typeof(setmetatable(
@@ -2060,10 +2071,12 @@ type _GamePassCollectionInputDataImpl = {
 
 type _GamePassCollectionInputDataFields = {
 	game_passes: { GamePassCollectionInputData_GamePassItem },
+	personalized_recommendations_surface_key: string?,
 }
 
 type _GamePassCollectionInputDataPartialFields = {
 	game_passes: { GamePassCollectionInputData_GamePassItem }?,
+	personalized_recommendations_surface_key: string?,
 }
 
 export type GamePassCollectionInputData = typeof(setmetatable(
@@ -2235,6 +2248,7 @@ type _DynamicStoreCategoryInputDataFields = {
 	content_type: string,
 	item_type: string,
 	filter_category_id: string,
+	personalized_recommendations_surface_key: string?,
 }
 
 type _DynamicStoreCategoryInputDataPartialFields = {
@@ -2248,6 +2262,7 @@ type _DynamicStoreCategoryInputDataPartialFields = {
 	content_type: string?,
 	item_type: string?,
 	filter_category_id: string?,
+	personalized_recommendations_surface_key: string?,
 }
 
 export type DynamicStoreCategoryInputData = typeof(setmetatable(
@@ -5204,10 +5219,12 @@ type _GroupSidebarInputData_GroupItemImpl = {
 
 type _GroupSidebarInputData_GroupItemFields = {
 	group_id: string,
+	has_no_rows: boolean,
 }
 
 type _GroupSidebarInputData_GroupItemPartialFields = {
 	group_id: string?,
+	has_no_rows: boolean?,
 }
 
 export type GroupSidebarInputData_GroupItem = typeof(setmetatable(
@@ -5426,6 +5443,10 @@ type _GroupHeaderDataFields = {
 	is_verified: boolean,
 	name: string,
 	owner_is_verified: boolean,
+	is_graceful_degradation_enabled: boolean,
+	owner_user_id: number?,
+	is_verification_required_to_join: boolean,
+	can_view_member_list: boolean,
 }
 
 type _GroupHeaderDataPartialFields = {
@@ -5442,10 +5463,120 @@ type _GroupHeaderDataPartialFields = {
 	is_verified: boolean?,
 	name: string?,
 	owner_is_verified: boolean?,
+	is_graceful_degradation_enabled: boolean?,
+	owner_user_id: number?,
+	is_verification_required_to_join: boolean?,
+	can_view_member_list: boolean?,
 }
 
 export type GroupHeaderData = typeof(setmetatable({} :: _GroupHeaderDataFields, {} :: _GroupHeaderDataImpl))
 type _GroupHeaderDataMessage = proto.Message<GroupHeaderData, _GroupHeaderDataPartialFields>
+
+type _GroupMembersInputDataImpl = {
+	__index: _GroupMembersInputDataImpl,
+	new: (fields: _GroupMembersInputDataPartialFields?) -> GroupMembersInputData,
+	encode: (self: GroupMembersInputData) -> buffer,
+	decode: (input: buffer) -> GroupMembersInputData,
+	jsonEncode: (self: GroupMembersInputData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupMembersInputData,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupMembersInputDataFields = {
+	group_id: string,
+	discovery_type: GroupDiscoveryType,
+	roles: { GroupMembersInputData_Role },
+	selected_role_set_id: string,
+	members: { GroupMembersInputData_Member },
+	next_cursor: string,
+	viewer_can_chat: boolean,
+	config_key: string,
+	surface_key: string,
+}
+
+type _GroupMembersInputDataPartialFields = {
+	group_id: string?,
+	discovery_type: GroupDiscoveryType?,
+	roles: { GroupMembersInputData_Role }?,
+	selected_role_set_id: string?,
+	members: { GroupMembersInputData_Member }?,
+	next_cursor: string?,
+	viewer_can_chat: boolean?,
+	config_key: string?,
+	surface_key: string?,
+}
+
+export type GroupMembersInputData = typeof(setmetatable(
+	{} :: _GroupMembersInputDataFields,
+	{} :: _GroupMembersInputDataImpl
+))
+type _GroupMembersInputDataMessage = proto.Message<GroupMembersInputData, _GroupMembersInputDataPartialFields>
+
+type _GroupMembersInputData_RoleImpl = {
+	__index: _GroupMembersInputData_RoleImpl,
+	new: (fields: _GroupMembersInputData_RolePartialFields?) -> GroupMembersInputData_Role,
+	encode: (self: GroupMembersInputData_Role) -> buffer,
+	decode: (input: buffer) -> GroupMembersInputData_Role,
+	jsonEncode: (self: GroupMembersInputData_Role) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupMembersInputData_Role,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupMembersInputData_RoleFields = {
+	role_set_id: string,
+	name: string,
+	member_count: number?,
+	rank: number,
+	is_base_role: boolean,
+}
+
+type _GroupMembersInputData_RolePartialFields = {
+	role_set_id: string?,
+	name: string?,
+	member_count: number?,
+	rank: number?,
+	is_base_role: boolean?,
+}
+
+export type GroupMembersInputData_Role = typeof(setmetatable(
+	{} :: _GroupMembersInputData_RoleFields,
+	{} :: _GroupMembersInputData_RoleImpl
+))
+type _GroupMembersInputData_RoleMessage = proto.Message<
+	GroupMembersInputData_Role,
+	_GroupMembersInputData_RolePartialFields
+>
+
+type _GroupMembersInputData_MemberImpl = {
+	__index: _GroupMembersInputData_MemberImpl,
+	new: (fields: _GroupMembersInputData_MemberPartialFields?) -> GroupMembersInputData_Member,
+	encode: (self: GroupMembersInputData_Member) -> buffer,
+	decode: (input: buffer) -> GroupMembersInputData_Member,
+	jsonEncode: (self: GroupMembersInputData_Member) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupMembersInputData_Member,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupMembersInputData_MemberFields = {
+	user_id: string,
+	is_owner: boolean,
+	viewer_action: GroupMemberViewerAction,
+}
+
+type _GroupMembersInputData_MemberPartialFields = {
+	user_id: string?,
+	is_owner: boolean?,
+	viewer_action: GroupMemberViewerAction?,
+}
+
+export type GroupMembersInputData_Member = typeof(setmetatable(
+	{} :: _GroupMembersInputData_MemberFields,
+	{} :: _GroupMembersInputData_MemberImpl
+))
+type _GroupMembersInputData_MemberMessage = proto.Message<
+	GroupMembersInputData_Member,
+	_GroupMembersInputData_MemberPartialFields
+>
 
 type _CommunityAnnouncementInputDataImpl = {
 	__index: _CommunityAnnouncementInputDataImpl,
@@ -6185,6 +6316,37 @@ export type GroupEventsInputData = typeof(setmetatable(
 	{} :: _GroupEventsInputDataImpl
 ))
 type _GroupEventsInputDataMessage = proto.Message<GroupEventsInputData, _GroupEventsInputDataPartialFields>
+
+type _GroupExperiencesInputDataImpl = {
+	__index: _GroupExperiencesInputDataImpl,
+	new: (fields: _GroupExperiencesInputDataPartialFields?) -> GroupExperiencesInputData,
+	encode: (self: GroupExperiencesInputData) -> buffer,
+	decode: (input: buffer) -> GroupExperiencesInputData,
+	jsonEncode: (self: GroupExperiencesInputData) -> { [string]: any },
+	jsonDecode: (input: { [string]: any }) -> GroupExperiencesInputData,
+	descriptor: proto.Descriptor,
+}
+
+type _GroupExperiencesInputDataFields = {
+	carousel: ExperienceCarouselInputData?,
+	group_id: string,
+	viewer_key: string,
+}
+
+type _GroupExperiencesInputDataPartialFields = {
+	carousel: ExperienceCarouselInputData?,
+	group_id: string?,
+	viewer_key: string?,
+}
+
+export type GroupExperiencesInputData = typeof(setmetatable(
+	{} :: _GroupExperiencesInputDataFields,
+	{} :: _GroupExperiencesInputDataImpl
+))
+type _GroupExperiencesInputDataMessage = proto.Message<
+	GroupExperiencesInputData,
+	_GroupExperiencesInputDataPartialFields
+>
 
 type _GroupForumsDiscoveryInputDataImpl = {
 	__index: _GroupForumsDiscoveryInputDataImpl,
@@ -6955,6 +7117,16 @@ export type GroupHeaderAction =
 	| "GROUP_HEADER_ACTION_TRANSFER_GROUP"
 	| "GROUP_HEADER_ACTION_DEACTIVATE"
 	| "GROUP_HEADER_ACTION_REPORT"
+	| number -- Unknown
+
+type _GroupMemberViewerActionMessage = proto.Enum<GroupMemberViewerAction>
+export type GroupMemberViewerAction =
+	"GROUP_MEMBER_VIEWER_ACTION_INVALID"
+	| "GROUP_MEMBER_VIEWER_ACTION_CHAT"
+	| "GROUP_MEMBER_VIEWER_ACTION_PENDING_FRIEND_REQUEST"
+	| "GROUP_MEMBER_VIEWER_ACTION_ADD_FRIEND"
+	| "GROUP_MEMBER_VIEWER_ACTION_ACCEPT_FRIEND_REQUEST"
+	| "GROUP_MEMBER_VIEWER_ACTION_CANNOT_ADD_FRIEND"
 	| number -- Unknown
 
 type _BuyRobuxSectionDisplayStateMessage = proto.Enum<BuyRobuxSectionDisplayState>
@@ -7881,6 +8053,10 @@ do
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 1403, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "group_experiences" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 1404, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			elseif self.kind.type == "settings_row" then
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 1500, proto.wireTypes.lengthDelimited)
@@ -7904,6 +8080,10 @@ do
 			elseif self.kind.type == "group_header" then
 				local encoded = self.kind.value:encode()
 				output, cursor = proto.writeTag(output, cursor, 1603, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			elseif self.kind.type == "group_members" then
+				local encoded = self.kind.value:encode()
+				output, cursor = proto.writeTag(output, cursor, 1604, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			elseif self.kind.type == "buy_robux_page" then
 				local encoded = self.kind.value:encode()
@@ -8513,6 +8693,11 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.kind = { type = "group_events", value = messages.GroupEventsInputData.decode(value) }
 					continue
+				elseif field == 1404 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "group_experiences", value = messages.GroupExperiencesInputData.decode(value) }
+					continue
 				elseif field == 1500 then
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
@@ -8544,6 +8729,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.kind = { type = "group_header", value = messages.GroupHeaderInputData.decode(value) }
+					continue
+				elseif field == 1604 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.kind = { type = "group_members", value = messages.GroupMembersInputData.decode(value) }
 					continue
 				elseif field == 1700 then
 					local value
@@ -8796,6 +8986,8 @@ do
 				output.groupForumsDiscovery = self.kind.value:jsonEncode()
 			elseif self.kind.type == "group_events" then
 				output.groupEvents = self.kind.value:jsonEncode()
+			elseif self.kind.type == "group_experiences" then
+				output.groupExperiences = self.kind.value:jsonEncode()
 			elseif self.kind.type == "settings_row" then
 				output.settingsRow = self.kind.value:jsonEncode()
 			elseif self.kind.type == "settings_toggle" then
@@ -8808,6 +9000,8 @@ do
 				output.groupSidebarSection = self.kind.value:jsonEncode()
 			elseif self.kind.type == "group_header" then
 				output.groupHeader = self.kind.value:jsonEncode()
+			elseif self.kind.type == "group_members" then
+				output.groupMembers = self.kind.value:jsonEncode()
 			elseif self.kind.type == "buy_robux_page" then
 				output.buyRobuxPage = self.kind.value:jsonEncode()
 			elseif self.kind.type == "buy_robux_section" then
@@ -9887,6 +10081,20 @@ do
 			self.kind = { type = "group_events", value = messages.GroupEventsInputData.jsonDecode(input.groupEvents) }
 		end
 
+		if input.group_experiences ~= nil then
+			self.kind = {
+				type = "group_experiences",
+				value = messages.GroupExperiencesInputData.jsonDecode(input.group_experiences),
+			}
+		end
+
+		if input.groupExperiences ~= nil then
+			self.kind = {
+				type = "group_experiences",
+				value = messages.GroupExperiencesInputData.jsonDecode(input.groupExperiences),
+			}
+		end
+
 		if input.settings_row ~= nil then
 			self.kind = { type = "settings_row", value = messages.SettingsRowInputData.jsonDecode(input.settings_row) }
 		end
@@ -9949,6 +10157,16 @@ do
 
 		if input.groupHeader ~= nil then
 			self.kind = { type = "group_header", value = messages.GroupHeaderInputData.jsonDecode(input.groupHeader) }
+		end
+
+		if input.group_members ~= nil then
+			self.kind =
+				{ type = "group_members", value = messages.GroupMembersInputData.jsonDecode(input.group_members) }
+		end
+
+		if input.groupMembers ~= nil then
+			self.kind =
+				{ type = "group_members", value = messages.GroupMembersInputData.jsonDecode(input.groupMembers) }
 		end
 
 		if input.buy_robux_page ~= nil then
@@ -14071,6 +14289,9 @@ do
 					or data.is_universe_interstitial_eligible == nil
 				then false
 				else data.is_universe_interstitial_eligible,
+			robux_reward_amount = if data == nil or data.robux_reward_amount == nil
+				then 0
+				else data.robux_reward_amount,
 		}, _ExperiencePlayWithRewardInputDataImpl :: _ExperiencePlayWithRewardInputDataImpl)
 	end
 
@@ -14113,6 +14334,11 @@ do
 			output, cursor = proto.writeVarInt(output, cursor, if self.is_universe_interstitial_eligible then 1 else 0)
 		end
 
+		if self.robux_reward_amount ~= nil and self.robux_reward_amount ~= 0 then
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.robux_reward_amount)
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -14131,6 +14357,11 @@ do
 					local value
 					value, cursor = proto.readVarInt(input, cursor)
 					self.is_universe_interstitial_eligible = value ~= 0
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readVarIntI64(input, cursor)
+					self.robux_reward_amount = value
 					continue
 				end
 
@@ -14222,6 +14453,10 @@ do
 			output.isUniverseInterstitialEligible = self.is_universe_interstitial_eligible
 		end
 
+		if self.robux_reward_amount ~= nil and self.robux_reward_amount ~= 0 then
+			output.robuxRewardAmount = self.robux_reward_amount
+		end
+
 		return output
 	end
 
@@ -14284,6 +14519,14 @@ do
 
 		if input.isUniverseInterstitialEligible ~= nil then
 			self.is_universe_interstitial_eligible = input.isUniverseInterstitialEligible
+		end
+
+		if input.robux_reward_amount ~= nil then
+			self.robux_reward_amount = input.robux_reward_amount
+		end
+
+		if input.robuxRewardAmount ~= nil then
+			self.robux_reward_amount = input.robuxRewardAmount
 		end
 
 		return self
@@ -18708,6 +18951,10 @@ do
 	): GamePassCollectionInputData
 		return setmetatable({
 			game_passes = if data == nil or data.game_passes == nil then {} else data.game_passes,
+			personalized_recommendations_surface_key = if data == nil
+					or data.personalized_recommendations_surface_key == nil
+				then nil
+				else data.personalized_recommendations_surface_key,
 		}, _GamePassCollectionInputDataImpl :: _GamePassCollectionInputDataImpl)
 	end
 
@@ -18721,6 +18968,11 @@ do
 				output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 			end
+		end
+
+		if self.personalized_recommendations_surface_key ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_surface_key)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -18746,6 +18998,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					table.insert(self.game_passes, messages.GamePassCollectionInputData_GamePassItem.decode(value))
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_recommendations_surface_key = buffer.tostring(value)
 					continue
 				end
 
@@ -18782,6 +19039,10 @@ do
 			output.gamePasses = newOutput
 		end
 
+		if self.personalized_recommendations_surface_key ~= nil then
+			output.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
+		end
+
 		return output
 	end
 
@@ -18804,6 +19065,14 @@ do
 			end
 
 			self.game_passes = newOutput
+		end
+
+		if input.personalized_recommendations_surface_key ~= nil then
+			self.personalized_recommendations_surface_key = input.personalized_recommendations_surface_key
+		end
+
+		if input.personalizedRecommendationsSurfaceKey ~= nil then
+			self.personalized_recommendations_surface_key = input.personalizedRecommendationsSurfaceKey
 		end
 
 		return self
@@ -19431,6 +19700,10 @@ do
 			content_type = if data == nil or data.content_type == nil then "" else data.content_type,
 			item_type = if data == nil or data.item_type == nil then "" else data.item_type,
 			filter_category_id = if data == nil or data.filter_category_id == nil then "" else data.filter_category_id,
+			personalized_recommendations_surface_key = if data == nil
+					or data.personalized_recommendations_surface_key == nil
+				then nil
+				else data.personalized_recommendations_surface_key,
 		}, _DynamicStoreCategoryInputDataImpl :: _DynamicStoreCategoryInputDataImpl)
 	end
 
@@ -19489,6 +19762,11 @@ do
 		if self.filter_category_id ~= nil and self.filter_category_id ~= "" then
 			output, cursor = proto.writeTag(output, cursor, 10, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.filter_category_id)
+		end
+
+		if self.personalized_recommendations_surface_key ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 11, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.personalized_recommendations_surface_key)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -19563,6 +19841,11 @@ do
 					value, cursor = proto.readBuffer(input, cursor)
 					self.filter_category_id = buffer.tostring(value)
 					continue
+				elseif field == 11 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.personalized_recommendations_surface_key = buffer.tostring(value)
+					continue
 				end
 
 				local length
@@ -19632,6 +19915,10 @@ do
 
 		if self.filter_category_id ~= nil and self.filter_category_id ~= "" then
 			output.filterCategoryId = self.filter_category_id
+		end
+
+		if self.personalized_recommendations_surface_key ~= nil then
+			output.personalizedRecommendationsSurfaceKey = self.personalized_recommendations_surface_key
 		end
 
 		return output
@@ -19722,6 +20009,14 @@ do
 
 		if input.filterCategoryId ~= nil then
 			self.filter_category_id = input.filterCategoryId
+		end
+
+		if input.personalized_recommendations_surface_key ~= nil then
+			self.personalized_recommendations_surface_key = input.personalized_recommendations_surface_key
+		end
+
+		if input.personalizedRecommendationsSurfaceKey ~= nil then
+			self.personalized_recommendations_surface_key = input.personalizedRecommendationsSurfaceKey
 		end
 
 		return self
@@ -36633,6 +36928,7 @@ do
 	): GroupSidebarInputData_GroupItem
 		return setmetatable({
 			group_id = if data == nil or data.group_id == nil then "" else data.group_id,
+			has_no_rows = if data == nil or data.has_no_rows == nil then false else data.has_no_rows,
 		}, _GroupSidebarInputData_GroupItemImpl :: _GroupSidebarInputData_GroupItemImpl)
 	end
 
@@ -36643,6 +36939,11 @@ do
 		if self.group_id ~= nil and self.group_id ~= "" then
 			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeString(output, cursor, self.group_id)
+		end
+
+		if self.has_no_rows then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.has_no_rows then 1 else 0)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -36659,7 +36960,12 @@ do
 			field, wireType, cursor = proto.readTag(input, cursor)
 
 			if wireType == proto.wireTypes.varint then
-				-- No fields
+				if field == 3 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.has_no_rows = value ~= 0
+					continue
+				end
 
 				local _
 				_, cursor = proto.readVarInt(input, cursor)
@@ -36700,6 +37006,10 @@ do
 			output.groupId = self.group_id
 		end
 
+		if self.has_no_rows then
+			output.hasNoRows = self.has_no_rows
+		end
+
 		return output
 	end
 
@@ -36712,6 +37022,14 @@ do
 
 		if input.groupId ~= nil then
 			self.group_id = input.groupId
+		end
+
+		if input.has_no_rows ~= nil then
+			self.has_no_rows = input.has_no_rows
+		end
+
+		if input.hasNoRows ~= nil then
+			self.has_no_rows = input.hasNoRows
 		end
 
 		return self
@@ -37688,6 +38006,16 @@ do
 			is_verified = if data == nil or data.is_verified == nil then false else data.is_verified,
 			name = if data == nil or data.name == nil then "" else data.name,
 			owner_is_verified = if data == nil or data.owner_is_verified == nil then false else data.owner_is_verified,
+			is_graceful_degradation_enabled = if data == nil or data.is_graceful_degradation_enabled == nil
+				then false
+				else data.is_graceful_degradation_enabled,
+			owner_user_id = if data == nil or data.owner_user_id == nil then nil else data.owner_user_id,
+			is_verification_required_to_join = if data == nil or data.is_verification_required_to_join == nil
+				then false
+				else data.is_verification_required_to_join,
+			can_view_member_list = if data == nil or data.can_view_member_list == nil
+				then false
+				else data.can_view_member_list,
 		}, _GroupHeaderDataImpl :: _GroupHeaderDataImpl)
 	end
 
@@ -37774,6 +38102,26 @@ do
 			output, cursor = proto.writeVarInt(output, cursor, if self.owner_is_verified then 1 else 0)
 		end
 
+		if self.is_graceful_degradation_enabled then
+			output, cursor = proto.writeTag(output, cursor, 14, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_graceful_degradation_enabled then 1 else 0)
+		end
+
+		if self.owner_user_id ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 15, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.owner_user_id)
+		end
+
+		if self.is_verification_required_to_join then
+			output, cursor = proto.writeTag(output, cursor, 16, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_verification_required_to_join then 1 else 0)
+		end
+
+		if self.can_view_member_list then
+			output, cursor = proto.writeTag(output, cursor, 17, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.can_view_member_list then 1 else 0)
+		end
+
 		local shrunkBuffer = buffer.create(cursor)
 		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
 		return shrunkBuffer
@@ -37833,6 +38181,26 @@ do
 					local value
 					value, cursor = proto.readVarInt(input, cursor)
 					self.owner_is_verified = value ~= 0
+					continue
+				elseif field == 14 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_graceful_degradation_enabled = value ~= 0
+					continue
+				elseif field == 15 then
+					local value
+					value, cursor = proto.readVarIntI64(input, cursor)
+					self.owner_user_id = value
+					continue
+				elseif field == 16 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_verification_required_to_join = value ~= 0
+					continue
+				elseif field == 17 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.can_view_member_list = value ~= 0
 					continue
 				end
 
@@ -37970,6 +38338,22 @@ do
 			output.ownerIsVerified = self.owner_is_verified
 		end
 
+		if self.is_graceful_degradation_enabled then
+			output.isGracefulDegradationEnabled = self.is_graceful_degradation_enabled
+		end
+
+		if self.owner_user_id ~= nil then
+			output.ownerUserId = self.owner_user_id
+		end
+
+		if self.is_verification_required_to_join then
+			output.isVerificationRequiredToJoin = self.is_verification_required_to_join
+		end
+
+		if self.can_view_member_list then
+			output.canViewMemberList = self.can_view_member_list
+		end
+
 		return output
 	end
 
@@ -38100,6 +38484,38 @@ do
 			self.owner_is_verified = input.ownerIsVerified
 		end
 
+		if input.is_graceful_degradation_enabled ~= nil then
+			self.is_graceful_degradation_enabled = input.is_graceful_degradation_enabled
+		end
+
+		if input.isGracefulDegradationEnabled ~= nil then
+			self.is_graceful_degradation_enabled = input.isGracefulDegradationEnabled
+		end
+
+		if input.owner_user_id ~= nil then
+			self.owner_user_id = input.owner_user_id
+		end
+
+		if input.ownerUserId ~= nil then
+			self.owner_user_id = input.ownerUserId
+		end
+
+		if input.is_verification_required_to_join ~= nil then
+			self.is_verification_required_to_join = input.is_verification_required_to_join
+		end
+
+		if input.isVerificationRequiredToJoin ~= nil then
+			self.is_verification_required_to_join = input.isVerificationRequiredToJoin
+		end
+
+		if input.can_view_member_list ~= nil then
+			self.can_view_member_list = input.can_view_member_list
+		end
+
+		if input.canViewMemberList ~= nil then
+			self.can_view_member_list = input.canViewMemberList
+		end
+
 		return self
 	end
 
@@ -38111,6 +38527,687 @@ do
 	messages.GroupHeaderData = _GroupHeaderDataImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.GroupHeaderData)
+end
+
+do
+	local _GroupMembersInputDataImpl = {}
+	_GroupMembersInputDataImpl.__index = _GroupMembersInputDataImpl
+
+	function _GroupMembersInputDataImpl.new(data: _GroupMembersInputDataPartialFields?): GroupMembersInputData
+		return setmetatable({
+			group_id = if data == nil or data.group_id == nil then "" else data.group_id,
+			discovery_type = if data == nil or data.discovery_type == nil
+				then assert(messages.GroupDiscoveryType.fromNumber(0), "Enum has no 0 default")
+				else data.discovery_type,
+			roles = if data == nil or data.roles == nil then {} else data.roles,
+			selected_role_set_id = if data == nil or data.selected_role_set_id == nil
+				then ""
+				else data.selected_role_set_id,
+			members = if data == nil or data.members == nil then {} else data.members,
+			next_cursor = if data == nil or data.next_cursor == nil then "" else data.next_cursor,
+			viewer_can_chat = if data == nil or data.viewer_can_chat == nil then false else data.viewer_can_chat,
+			config_key = if data == nil or data.config_key == nil then "" else data.config_key,
+			surface_key = if data == nil or data.surface_key == nil then "" else data.surface_key,
+		}, _GroupMembersInputDataImpl :: _GroupMembersInputDataImpl)
+	end
+
+	function _GroupMembersInputDataImpl.encode(self: GroupMembersInputData): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.group_id ~= nil and self.group_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.group_id)
+		end
+
+		if
+			self.discovery_type ~= nil
+			and (
+				self.discovery_type ~= nil and self.discovery_type ~= 0
+				or self.discovery_type ~= messages.GroupDiscoveryType.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.varint)
+			output, cursor =
+				proto.writeVarInt(output, cursor, messages.GroupDiscoveryType.toNumber(self.discovery_type :: any))
+		end
+
+		if self.roles ~= nil and #self.roles > 0 then
+			for _, value in self.roles do
+				local encoded = value:encode()
+				output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			end
+		end
+
+		if self.selected_role_set_id ~= nil and self.selected_role_set_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.selected_role_set_id)
+		end
+
+		if self.members ~= nil and #self.members > 0 then
+			for _, value in self.members do
+				local encoded = value:encode()
+				output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+				output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+			end
+		end
+
+		if self.next_cursor ~= nil and self.next_cursor ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.next_cursor)
+		end
+
+		if self.viewer_can_chat then
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.viewer_can_chat then 1 else 0)
+		end
+
+		if self.config_key ~= nil and self.config_key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 8, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.config_key)
+		end
+
+		if self.surface_key ~= nil and self.surface_key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 9, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.surface_key)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupMembersInputDataImpl.decode(input: buffer): GroupMembersInputData
+		local self = _GroupMembersInputDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 2 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.discovery_type = (messages.GroupDiscoveryType.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.viewer_can_chat = value ~= 0
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.group_id = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					table.insert(self.roles, messages.GroupMembersInputData_Role.decode(value))
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.selected_role_set_id = buffer.tostring(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					table.insert(self.members, messages.GroupMembersInputData_Member.decode(value))
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.next_cursor = buffer.tostring(value)
+					continue
+				elseif field == 8 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.config_key = buffer.tostring(value)
+					continue
+				elseif field == 9 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.surface_key = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupMembersInputDataImpl.jsonEncode(self: GroupMembersInputData): any
+		local output = {}
+
+		if self.group_id ~= nil and self.group_id ~= "" then
+			output.groupId = self.group_id
+		end
+
+		if
+			self.discovery_type ~= nil
+			and (
+				self.discovery_type ~= nil and self.discovery_type ~= 0
+				or self.discovery_type ~= messages.GroupDiscoveryType.fromNumber(0)
+			)
+		then
+			output.discoveryType = if typeof(self.discovery_type) == "number"
+				then self.discovery_type
+				else messages.GroupDiscoveryType.toNumber(self.discovery_type :: any)
+		end
+
+		if self.roles ~= nil and #self.roles > 0 then
+			local newOutput = {}
+			for _, value in self.roles do
+				table.insert(newOutput, value:jsonEncode())
+			end
+			output.roles = newOutput
+		end
+
+		if self.selected_role_set_id ~= nil and self.selected_role_set_id ~= "" then
+			output.selectedRoleSetId = self.selected_role_set_id
+		end
+
+		if self.members ~= nil and #self.members > 0 then
+			local newOutput = {}
+			for _, value in self.members do
+				table.insert(newOutput, value:jsonEncode())
+			end
+			output.members = newOutput
+		end
+
+		if self.next_cursor ~= nil and self.next_cursor ~= "" then
+			output.nextCursor = self.next_cursor
+		end
+
+		if self.viewer_can_chat then
+			output.viewerCanChat = self.viewer_can_chat
+		end
+
+		if self.config_key ~= nil and self.config_key ~= "" then
+			output.configKey = self.config_key
+		end
+
+		if self.surface_key ~= nil and self.surface_key ~= "" then
+			output.surfaceKey = self.surface_key
+		end
+
+		return output
+	end
+
+	function _GroupMembersInputDataImpl.jsonDecode(input: { [string]: any }): GroupMembersInputData
+		local self = _GroupMembersInputDataImpl.new()
+
+		if input.group_id ~= nil then
+			self.group_id = input.group_id
+		end
+
+		if input.groupId ~= nil then
+			self.group_id = input.groupId
+		end
+
+		if input.discovery_type ~= nil then
+			self.discovery_type = if typeof(input.discovery_type) == "number"
+				then (messages.GroupDiscoveryType.fromNumber(input.discovery_type) or input.discovery_type)
+				else (messages.GroupDiscoveryType.fromName(input.discovery_type) or input.discovery_type)
+		end
+
+		if input.discoveryType ~= nil then
+			self.discovery_type = if typeof(input.discoveryType) == "number"
+				then (messages.GroupDiscoveryType.fromNumber(input.discoveryType) or input.discoveryType)
+				else (messages.GroupDiscoveryType.fromName(input.discoveryType) or input.discoveryType)
+		end
+
+		if input.roles ~= nil then
+			local newOutput: { GroupMembersInputData_Role } = {}
+			for _, value in input.roles do
+				table.insert(newOutput, messages.GroupMembersInputData_Role.jsonDecode(value))
+			end
+
+			self.roles = newOutput
+		end
+
+		if input.selected_role_set_id ~= nil then
+			self.selected_role_set_id = input.selected_role_set_id
+		end
+
+		if input.selectedRoleSetId ~= nil then
+			self.selected_role_set_id = input.selectedRoleSetId
+		end
+
+		if input.members ~= nil then
+			local newOutput: { GroupMembersInputData_Member } = {}
+			for _, value in input.members do
+				table.insert(newOutput, messages.GroupMembersInputData_Member.jsonDecode(value))
+			end
+
+			self.members = newOutput
+		end
+
+		if input.next_cursor ~= nil then
+			self.next_cursor = input.next_cursor
+		end
+
+		if input.nextCursor ~= nil then
+			self.next_cursor = input.nextCursor
+		end
+
+		if input.viewer_can_chat ~= nil then
+			self.viewer_can_chat = input.viewer_can_chat
+		end
+
+		if input.viewerCanChat ~= nil then
+			self.viewer_can_chat = input.viewerCanChat
+		end
+
+		if input.config_key ~= nil then
+			self.config_key = input.config_key
+		end
+
+		if input.configKey ~= nil then
+			self.config_key = input.configKey
+		end
+
+		if input.surface_key ~= nil then
+			self.surface_key = input.surface_key
+		end
+
+		if input.surfaceKey ~= nil then
+			self.surface_key = input.surfaceKey
+		end
+
+		return self
+	end
+
+	_GroupMembersInputDataImpl.descriptor = {
+		name = "GroupMembersInputData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.GroupMembersInputData",
+	}
+
+	messages.GroupMembersInputData = _GroupMembersInputDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupMembersInputData)
+end
+
+do
+	local _GroupMembersInputData_RoleImpl = {}
+	_GroupMembersInputData_RoleImpl.__index = _GroupMembersInputData_RoleImpl
+
+	function _GroupMembersInputData_RoleImpl.new(
+		data: _GroupMembersInputData_RolePartialFields?
+	): GroupMembersInputData_Role
+		return setmetatable({
+			role_set_id = if data == nil or data.role_set_id == nil then "" else data.role_set_id,
+			name = if data == nil or data.name == nil then "" else data.name,
+			member_count = if data == nil or data.member_count == nil then nil else data.member_count,
+			rank = if data == nil or data.rank == nil then 0 else data.rank,
+			is_base_role = if data == nil or data.is_base_role == nil then false else data.is_base_role,
+		}, _GroupMembersInputData_RoleImpl :: _GroupMembersInputData_RoleImpl)
+	end
+
+	function _GroupMembersInputData_RoleImpl.encode(self: GroupMembersInputData_Role): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.role_set_id ~= nil and self.role_set_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.role_set_id)
+		end
+
+		if self.name ~= nil and self.name ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.name)
+		end
+
+		if self.member_count ~= nil then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.member_count)
+		end
+
+		if self.rank ~= nil and self.rank ~= 0 then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, self.rank)
+		end
+
+		if self.is_base_role then
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_base_role then 1 else 0)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupMembersInputData_RoleImpl.decode(input: buffer): GroupMembersInputData_Role
+		local self = _GroupMembersInputData_RoleImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 3 then
+					local value
+					value, cursor = proto.readVarIntI64(input, cursor)
+					self.member_count = value
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.rank = value
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_base_role = value ~= 0
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.role_set_id = buffer.tostring(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.name = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupMembersInputData_RoleImpl.jsonEncode(self: GroupMembersInputData_Role): any
+		local output = {}
+
+		if self.role_set_id ~= nil and self.role_set_id ~= "" then
+			output.roleSetId = self.role_set_id
+		end
+
+		if self.name ~= nil and self.name ~= "" then
+			output.name = self.name
+		end
+
+		if self.member_count ~= nil then
+			output.memberCount = self.member_count
+		end
+
+		if self.rank ~= nil and self.rank ~= 0 then
+			output.rank = self.rank
+		end
+
+		if self.is_base_role then
+			output.isBaseRole = self.is_base_role
+		end
+
+		return output
+	end
+
+	function _GroupMembersInputData_RoleImpl.jsonDecode(input: { [string]: any }): GroupMembersInputData_Role
+		local self = _GroupMembersInputData_RoleImpl.new()
+
+		if input.role_set_id ~= nil then
+			self.role_set_id = input.role_set_id
+		end
+
+		if input.roleSetId ~= nil then
+			self.role_set_id = input.roleSetId
+		end
+
+		if input.name ~= nil then
+			self.name = input.name
+		end
+
+		if input.member_count ~= nil then
+			self.member_count = input.member_count
+		end
+
+		if input.memberCount ~= nil then
+			self.member_count = input.memberCount
+		end
+
+		if input.rank ~= nil then
+			self.rank = input.rank
+		end
+
+		if input.is_base_role ~= nil then
+			self.is_base_role = input.is_base_role
+		end
+
+		if input.isBaseRole ~= nil then
+			self.is_base_role = input.isBaseRole
+		end
+
+		return self
+	end
+
+	_GroupMembersInputData_RoleImpl.descriptor = {
+		name = "GroupMembersInputData_Role",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Role",
+	}
+
+	messages.GroupMembersInputData_Role = _GroupMembersInputData_RoleImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupMembersInputData_Role)
+end
+
+do
+	local _GroupMembersInputData_MemberImpl = {}
+	_GroupMembersInputData_MemberImpl.__index = _GroupMembersInputData_MemberImpl
+
+	function _GroupMembersInputData_MemberImpl.new(
+		data: _GroupMembersInputData_MemberPartialFields?
+	): GroupMembersInputData_Member
+		return setmetatable({
+			user_id = if data == nil or data.user_id == nil then "" else data.user_id,
+			is_owner = if data == nil or data.is_owner == nil then false else data.is_owner,
+			viewer_action = if data == nil or data.viewer_action == nil
+				then assert(messages.GroupMemberViewerAction.fromNumber(0), "Enum has no 0 default")
+				else data.viewer_action,
+		}, _GroupMembersInputData_MemberImpl :: _GroupMembersInputData_MemberImpl)
+	end
+
+	function _GroupMembersInputData_MemberImpl.encode(self: GroupMembersInputData_Member): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.user_id ~= nil and self.user_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.user_id)
+		end
+
+		if self.is_owner then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.varint)
+			output, cursor = proto.writeVarInt(output, cursor, if self.is_owner then 1 else 0)
+		end
+
+		if
+			self.viewer_action ~= nil
+			and (
+				self.viewer_action ~= nil and self.viewer_action ~= 0
+				or self.viewer_action ~= messages.GroupMemberViewerAction.fromNumber(0)
+			)
+		then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.varint)
+			output, cursor =
+				proto.writeVarInt(output, cursor, messages.GroupMemberViewerAction.toNumber(self.viewer_action :: any))
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupMembersInputData_MemberImpl.decode(input: buffer): GroupMembersInputData_Member
+		local self = _GroupMembersInputData_MemberImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				if field == 2 then
+					local value
+					value, cursor = proto.readVarInt(input, cursor)
+					self.is_owner = value ~= 0
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readVarIntI32(input, cursor)
+					self.viewer_action = (messages.GroupMemberViewerAction.fromNumber(value) or value) :: any --[[ Luau: Enums are a string intersection which Luau is quick to dismantle ]]
+					continue
+				end
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.user_id = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupMembersInputData_MemberImpl.jsonEncode(self: GroupMembersInputData_Member): any
+		local output = {}
+
+		if self.user_id ~= nil and self.user_id ~= "" then
+			output.userId = self.user_id
+		end
+
+		if self.is_owner then
+			output.isOwner = self.is_owner
+		end
+
+		if
+			self.viewer_action ~= nil
+			and (
+				self.viewer_action ~= nil and self.viewer_action ~= 0
+				or self.viewer_action ~= messages.GroupMemberViewerAction.fromNumber(0)
+			)
+		then
+			output.viewerAction = if typeof(self.viewer_action) == "number"
+				then self.viewer_action
+				else messages.GroupMemberViewerAction.toNumber(self.viewer_action :: any)
+		end
+
+		return output
+	end
+
+	function _GroupMembersInputData_MemberImpl.jsonDecode(input: { [string]: any }): GroupMembersInputData_Member
+		local self = _GroupMembersInputData_MemberImpl.new()
+
+		if input.user_id ~= nil then
+			self.user_id = input.user_id
+		end
+
+		if input.userId ~= nil then
+			self.user_id = input.userId
+		end
+
+		if input.is_owner ~= nil then
+			self.is_owner = input.is_owner
+		end
+
+		if input.isOwner ~= nil then
+			self.is_owner = input.isOwner
+		end
+
+		if input.viewer_action ~= nil then
+			self.viewer_action = if typeof(input.viewer_action) == "number"
+				then (messages.GroupMemberViewerAction.fromNumber(input.viewer_action) or input.viewer_action)
+				else (messages.GroupMemberViewerAction.fromName(input.viewer_action) or input.viewer_action)
+		end
+
+		if input.viewerAction ~= nil then
+			self.viewer_action = if typeof(input.viewerAction) == "number"
+				then (messages.GroupMemberViewerAction.fromNumber(input.viewerAction) or input.viewerAction)
+				else (messages.GroupMemberViewerAction.fromName(input.viewerAction) or input.viewerAction)
+		end
+
+		return self
+	end
+
+	_GroupMembersInputData_MemberImpl.descriptor = {
+		name = "GroupMembersInputData_Member",
+		fullName = "roblox.apppageplatform.shared.v1beta1.Member",
+	}
+
+	messages.GroupMembersInputData_Member = _GroupMembersInputData_MemberImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupMembersInputData_Member)
 end
 
 do
@@ -42361,6 +43458,152 @@ do
 	messages.GroupEventsInputData = _GroupEventsInputDataImpl :: any -- Luau: Not sure why this intersection fails.
 
 	typeRegistry.default:register(messages.GroupEventsInputData)
+end
+
+do
+	local _GroupExperiencesInputDataImpl = {}
+	_GroupExperiencesInputDataImpl.__index = _GroupExperiencesInputDataImpl
+
+	function _GroupExperiencesInputDataImpl.new(
+		data: _GroupExperiencesInputDataPartialFields?
+	): GroupExperiencesInputData
+		return setmetatable({
+			carousel = if data == nil or data.carousel == nil then nil else data.carousel,
+			group_id = if data == nil or data.group_id == nil then "" else data.group_id,
+			viewer_key = if data == nil or data.viewer_key == nil then "" else data.viewer_key,
+		}, _GroupExperiencesInputDataImpl :: _GroupExperiencesInputDataImpl)
+	end
+
+	function _GroupExperiencesInputDataImpl.encode(self: GroupExperiencesInputData): buffer
+		local output = buffer.create(0)
+		local cursor = 0
+
+		if self.carousel ~= nil then
+			local encoded = self.carousel:encode()
+			output, cursor = proto.writeTag(output, cursor, 1, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.group_id ~= nil and self.group_id ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.group_id)
+		end
+
+		if self.viewer_key ~= nil and self.viewer_key ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.viewer_key)
+		end
+
+		local shrunkBuffer = buffer.create(cursor)
+		buffer.copy(shrunkBuffer, 0, output, 0, cursor)
+		return shrunkBuffer
+	end
+
+	function _GroupExperiencesInputDataImpl.decode(input: buffer): GroupExperiencesInputData
+		local self = _GroupExperiencesInputDataImpl.new()
+		local cursor = 0
+
+		while cursor < buffer.len(input) do
+			local field, wireType
+			field, wireType, cursor = proto.readTag(input, cursor)
+
+			if wireType == proto.wireTypes.varint then
+				-- No fields
+
+				local _
+				_, cursor = proto.readVarInt(input, cursor)
+			elseif wireType == proto.wireTypes.lengthDelimited then
+				if field == 1 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.carousel = messages.ExperienceCarouselInputData.decode(value)
+					continue
+				elseif field == 2 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.group_id = buffer.tostring(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.viewer_key = buffer.tostring(value)
+					continue
+				end
+
+				local length
+				length, cursor = proto.readVarInt(input, cursor)
+
+				cursor += length
+			elseif wireType == proto.wireTypes.i32 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed32(input, cursor)
+			elseif wireType == proto.wireTypes.i64 then
+				-- No fields
+
+				local _
+				_, cursor = proto.readFixed64(input, cursor)
+			else
+				error("Unsupported wire type: " .. wireType)
+			end
+		end
+
+		return self
+	end
+
+	function _GroupExperiencesInputDataImpl.jsonEncode(self: GroupExperiencesInputData): any
+		local output = {}
+
+		if self.carousel ~= nil then
+			output.carousel = self.carousel:jsonEncode()
+		end
+
+		if self.group_id ~= nil and self.group_id ~= "" then
+			output.groupId = self.group_id
+		end
+
+		if self.viewer_key ~= nil and self.viewer_key ~= "" then
+			output.viewerKey = self.viewer_key
+		end
+
+		return output
+	end
+
+	function _GroupExperiencesInputDataImpl.jsonDecode(input: { [string]: any }): GroupExperiencesInputData
+		local self = _GroupExperiencesInputDataImpl.new()
+
+		if input.carousel ~= nil then
+			self.carousel = messages.ExperienceCarouselInputData.jsonDecode(input.carousel)
+		end
+
+		if input.group_id ~= nil then
+			self.group_id = input.group_id
+		end
+
+		if input.groupId ~= nil then
+			self.group_id = input.groupId
+		end
+
+		if input.viewer_key ~= nil then
+			self.viewer_key = input.viewer_key
+		end
+
+		if input.viewerKey ~= nil then
+			self.viewer_key = input.viewerKey
+		end
+
+		return self
+	end
+
+	_GroupExperiencesInputDataImpl.descriptor = {
+		name = "GroupExperiencesInputData",
+		fullName = "roblox.apppageplatform.shared.v1beta1.GroupExperiencesInputData",
+	}
+
+	messages.GroupExperiencesInputData = _GroupExperiencesInputDataImpl :: any -- Luau: Not sure why this intersection fails.
+
+	typeRegistry.default:register(messages.GroupExperiencesInputData)
 end
 
 do
@@ -47547,6 +48790,62 @@ messages.GroupHeaderAction = {
 	end,
 }
 
+messages.GroupMemberViewerAction = {
+	fromNumber = function(value: number): GroupMemberViewerAction?
+		if value == 0 then
+			return "GROUP_MEMBER_VIEWER_ACTION_INVALID"
+		elseif value == 1 then
+			return "GROUP_MEMBER_VIEWER_ACTION_CHAT"
+		elseif value == 2 then
+			return "GROUP_MEMBER_VIEWER_ACTION_PENDING_FRIEND_REQUEST"
+		elseif value == 3 then
+			return "GROUP_MEMBER_VIEWER_ACTION_ADD_FRIEND"
+		elseif value == 4 then
+			return "GROUP_MEMBER_VIEWER_ACTION_ACCEPT_FRIEND_REQUEST"
+		elseif value == 5 then
+			return "GROUP_MEMBER_VIEWER_ACTION_CANNOT_ADD_FRIEND"
+		else
+			return nil
+		end
+	end,
+
+	toNumber = function(self: GroupMemberViewerAction): number
+		if self == "GROUP_MEMBER_VIEWER_ACTION_INVALID" then
+			return 0
+		elseif self == "GROUP_MEMBER_VIEWER_ACTION_CHAT" then
+			return 1
+		elseif self == "GROUP_MEMBER_VIEWER_ACTION_PENDING_FRIEND_REQUEST" then
+			return 2
+		elseif self == "GROUP_MEMBER_VIEWER_ACTION_ADD_FRIEND" then
+			return 3
+		elseif self == "GROUP_MEMBER_VIEWER_ACTION_ACCEPT_FRIEND_REQUEST" then
+			return 4
+		elseif self == "GROUP_MEMBER_VIEWER_ACTION_CANNOT_ADD_FRIEND" then
+			return 5
+		else
+			return self
+		end
+	end,
+
+	fromName = function(name: string): GroupMemberViewerAction?
+		if name == "GROUP_MEMBER_VIEWER_ACTION_INVALID" then
+			return "GROUP_MEMBER_VIEWER_ACTION_INVALID"
+		elseif name == "GROUP_MEMBER_VIEWER_ACTION_CHAT" then
+			return "GROUP_MEMBER_VIEWER_ACTION_CHAT"
+		elseif name == "GROUP_MEMBER_VIEWER_ACTION_PENDING_FRIEND_REQUEST" then
+			return "GROUP_MEMBER_VIEWER_ACTION_PENDING_FRIEND_REQUEST"
+		elseif name == "GROUP_MEMBER_VIEWER_ACTION_ADD_FRIEND" then
+			return "GROUP_MEMBER_VIEWER_ACTION_ADD_FRIEND"
+		elseif name == "GROUP_MEMBER_VIEWER_ACTION_ACCEPT_FRIEND_REQUEST" then
+			return "GROUP_MEMBER_VIEWER_ACTION_ACCEPT_FRIEND_REQUEST"
+		elseif name == "GROUP_MEMBER_VIEWER_ACTION_CANNOT_ADD_FRIEND" then
+			return "GROUP_MEMBER_VIEWER_ACTION_CANNOT_ADD_FRIEND"
+		else
+			return nil
+		end
+	end,
+}
+
 messages.BuyRobuxSectionDisplayState = {
 	fromNumber = function(value: number): BuyRobuxSectionDisplayState?
 		if value == 0 then
@@ -47838,6 +49137,9 @@ return {
 	GroupSidebarSectionInputData_ForumCategory = messages.GroupSidebarSectionInputData_ForumCategory,
 	GroupHeaderInputData = messages.GroupHeaderInputData,
 	GroupHeaderData = messages.GroupHeaderData,
+	GroupMembersInputData = messages.GroupMembersInputData,
+	GroupMembersInputData_Role = messages.GroupMembersInputData_Role,
+	GroupMembersInputData_Member = messages.GroupMembersInputData_Member,
 	CommunityAnnouncementInputData = messages.CommunityAnnouncementInputData,
 	ReactionInputData = messages.ReactionInputData,
 	AvailableReactionInputData = messages.AvailableReactionInputData,
@@ -47859,6 +49161,7 @@ return {
 	BuyRobuxLimitedTimeBonusSectionInputData = messages.BuyRobuxLimitedTimeBonusSectionInputData,
 	BuyRobuxLimitedTimeBonusCardInputData = messages.BuyRobuxLimitedTimeBonusCardInputData,
 	GroupEventsInputData = messages.GroupEventsInputData,
+	GroupExperiencesInputData = messages.GroupExperiencesInputData,
 	GroupForumsDiscoveryInputData = messages.GroupForumsDiscoveryInputData,
 	GroupForumsDiscoveryInputData_PostPreview = messages.GroupForumsDiscoveryInputData_PostPreview,
 	UserLibraryTargetRow = messages.UserLibraryTargetRow,
@@ -47878,6 +49181,7 @@ return {
 	GroupAccessState = messages.GroupAccessState,
 	GroupDiscoveryType = messages.GroupDiscoveryType,
 	GroupHeaderAction = messages.GroupHeaderAction,
+	GroupMemberViewerAction = messages.GroupMemberViewerAction,
 	BuyRobuxSectionDisplayState = messages.BuyRobuxSectionDisplayState,
 	UserLibraryTargetType = messages.UserLibraryTargetType,
 	UserLibraryCollectionKind = messages.UserLibraryCollectionKind,

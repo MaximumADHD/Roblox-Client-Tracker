@@ -1,3 +1,5 @@
+-- Remove with FFlagUseSignalsForPublishAssetPrompt
+
 --[[
 	Reducer related to triggering a "Publish Asset" prompt to appear on-screen. For now, we
 	only have one type of prompt (PublishAssetPromptSingleStep), but we may add more in the future.

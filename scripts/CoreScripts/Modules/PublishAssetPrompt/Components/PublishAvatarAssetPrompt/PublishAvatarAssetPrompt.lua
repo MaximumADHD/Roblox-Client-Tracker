@@ -20,6 +20,11 @@ local PublishAssetPrompt = Components.Parent
 
 local Actions = PublishAssetPrompt.Actions
 local SetPromptVisibility = require(Actions.SetPromptVisibility)
+local FFlagUseSignalsForPublishAssetPrompt = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
+local GetIECPublishPromptStore = if FFlagUseSignalsForPublishAssetPrompt
+	then require(PublishAssetPrompt.Stores.GetIECPublishPromptStore)
+	else nil :: never
+local useSignalState = require(CorePackages.Packages.SignalsReact).useSignalState
 
 local RoactUtils = require(CorePackages.Workspace.Packages.RoactUtils)
 local useDispatch = RoactUtils.Hooks.RoactRodux.useDispatch
@@ -28,8 +33,6 @@ local useSelector = RoactUtils.Hooks.RoactRodux.useSelector
 local Constants = require(PublishAssetPrompt.Constants)
 local MakeupPreviewUtils = require(PublishAssetPrompt.MakeupPreviewUtils)
 local MakeupPartGrid = require(Components.Common.MakeupPartGrid)
-
-local GetFFlagSingleUploadMakeupSupport = require(PublishAssetPrompt.Flags.GetFFlagSingleUploadMakeupSupport)
 
 local PADDING = UDim.new(0, 20)
 local CAMERA_FOV = 30
@@ -48,12 +51,26 @@ local function PublishAvatarAssetPrompt(props: Props)
 	local LocalPlayer = Players.LocalPlayer
 	assert(LocalPlayer, "LocalPlayer must not be nil")
 
-	-- rodux state
-	local promptInfo = useSelector(function(state)
-		return state.promptRequest.promptInfo
-	end)
-
-	local dispatch = useDispatch()
+	local promptInfo
+	local dispatch
+	if FFlagUseSignalsForPublishAssetPrompt then
+		local store = GetIECPublishPromptStore(--[[scope =]] false)
+		local accessoryType = useSignalState(store.getAccessoryType)
+		local accessoryInstance = useSignalState(store.getAccessoryInstance)
+		local guid = useSignalState(store.getGuid)
+		local priceInRobux = useSignalState(store.getPriceInRobux)
+		promptInfo = {
+			accessoryType = accessoryType,
+			accessoryInstance = accessoryInstance,
+			guid = guid,
+			priceInRobux = priceInRobux,
+		}
+	else
+		promptInfo = useSelector(function(state)
+			return state.promptRequest.promptInfo
+		end)
+		dispatch = useDispatch()
+	end
 
 	-- UGC creation does not localize similar text, so we don't localize here
 	local defaultAvatarAssetTypeName = Constants.AvatarAssetTypeDefaultName[promptInfo.accessoryType]
@@ -69,9 +86,7 @@ local function PublishAvatarAssetPrompt(props: Props)
 	local purchasePromptReady, setPurchasePromptReady = React.useState(true)
 
 	-- For makeup assets, create a head Model with the makeup applied for preview.
-	local isMakeup = if GetFFlagSingleUploadMakeupSupport()
-		then MakeupPreviewUtils.isMakeupAssetType(promptInfo.accessoryType)
-		else false
+	local isMakeup = MakeupPreviewUtils.isMakeupAssetType(promptInfo.accessoryType)
 	local makeupHeadModel, setMakeupHeadModel = React.useState(nil :: Model?)
 
 	React.useEffect(function()
@@ -160,7 +175,11 @@ local function PublishAvatarAssetPrompt(props: Props)
 		local isShown = promptTable.isShown
 
 		if hasCompletedPurchase and not isShown then
-			dispatch(SetPromptVisibility(false))
+			if FFlagUseSignalsForPublishAssetPrompt then
+				GetIECPublishPromptStore(--[[scope =]] false).setPromptVisibility(false)
+			else
+				dispatch(SetPromptVisibility(false))
+			end
 		else
 			setShowTopScrim(isShown)
 			if isShown then
@@ -229,7 +248,7 @@ local function PublishAvatarAssetPrompt(props: Props)
 					openPreviewView = openPreviewView,
 					model = previewModel,
 					isLoading = isLoading,
-					useFullBodyCameraSettings = if GetFFlagSingleUploadMakeupSupport() then not isMakeup else true,
+					useFullBodyCameraSettings = not isMakeup,
 					fieldOfView = CAMERA_FOV,
 					LayoutOrder = 1,
 					isMakeupPreview = isMakeup,

@@ -1,3 +1,5 @@
+-- Remove with FFlagUseSignalsForPublishAssetPrompt
+
 --[[
 	This action sets the visibility of the publish prompt.
 	This is used to show/hide the prompt.

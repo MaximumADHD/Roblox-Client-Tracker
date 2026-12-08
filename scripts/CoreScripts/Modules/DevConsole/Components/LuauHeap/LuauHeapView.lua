@@ -3,6 +3,9 @@
 local CorePackages = game:GetService("CorePackages")
 
 local Roact = require(CorePackages.Packages.Roact)
+local React = require(CorePackages.Packages.React)
+local Foundation = require(CorePackages.Packages.Foundation)
+local LuauHeapHelp = require(script.Parent.LuauHeapHelp.LuauHeapHelpContainer)
 local RoactRodux = require(CorePackages.Packages.RoactRodux)
 
 local Components = script.Parent.Parent.Parent.Components
@@ -14,6 +17,8 @@ local LuauHeapViewEntry = require(script.Parent.LuauHeapViewEntry)
 local LuauHeapViewStatEntry = require(script.Parent.LuauHeapViewStatEntry)
 local LuauHeapViewRefEntry = require(script.Parent.LuauHeapViewRefEntry)
 local LuauHeapTypes = require(script.Parent.LuauHeapTypes)
+local FoundationHeapCell = require(script.Parent.FoundationHeapCell)
+local FFlagLuauHeapProfilerFoundationUI = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 
 local Actions = script.Parent.Parent.Parent.Actions
 local SetLuauHeapActiveSnapshot = require(Actions.SetLuauHeapActiveSnapshot)
@@ -87,7 +92,7 @@ local contentByType = {
 	},
 }
 
-if game:GetEngineFeature("UnparentedInstances") then 
+if game:GetEngineFeature("UnparentedInstances") then
 	contentByType["UnparentedRefs"] = {
 		hint = [[This view shows engine DataModel instances that are not parented to any instance (and are also not unique references).
 		For each instance, it will show the set of paths that make it accessible and prevent garbage collection.
@@ -101,6 +106,50 @@ if game:GetEngineFeature("UnparentedInstances") then
 end
 
 local LuauHeapView = Roact.PureComponent:extend("LuauHeapView")
+
+local function getEmptyStateText(
+	snapshot: LuauHeapTypes.HeapReport?,
+	compareSnapshot: LuauHeapTypes.HeapReport?,
+	tab: string,
+	searchTerm: string?
+): string?
+	if not snapshot then
+		return "No snapshots yet. Create a snapshot to view heap details."
+	end
+
+	local hasEntries = false
+
+	if tab == "graph" then
+		hasEntries = #snapshot.Graph.Children > 0 or (compareSnapshot ~= nil and #compareSnapshot.Graph.Children > 0)
+
+		if
+			not searchTerm
+			or searchTerm == ""
+			or string.find(string.lower(snapshot.Graph.Name), string.lower(searchTerm), 1, true)
+		then
+			hasEntries = true
+		end
+	elseif tab == "tag" then
+		hasEntries = #snapshot.TagBreakdown > 0
+	elseif tab == "memcat" then
+		hasEntries = #snapshot.MemcatBreakdown > 0
+	elseif tab == "userdata" then
+		hasEntries = #snapshot.UserdataBreakdown > 0
+	elseif snapshot.Refs then
+		local entries = if tab == "UnparentedRefs" then snapshot.Refs.UnparentedReferences else snapshot.Refs.Roots
+		hasEntries = entries ~= nil and #entries > 0
+	end
+
+	if hasEntries then
+		return nil
+	end
+
+	if searchTerm and searchTerm ~= "" then
+		return "No search results in this tab. Try another search or clear the search."
+	end
+
+	return "No entries in this snapshot for this tab."
+end
 
 function LuauHeapView:renderSnapshotList()
 	local data = self.props.data :: { LuauHeapTypes.HeapReport }
@@ -175,6 +224,7 @@ function LuauHeapView:renderChildren()
 	local compare = self.props.data[self.props.compareSnapshot] :: LuauHeapTypes.HeapReport
 
 	return Roact.createElement(LuauHeapViewEntry, {
+		tokens = self.props.tokens,
 		layoutOrder = 0,
 		depth = 0,
 		data = if data then data.Graph else nil,
@@ -186,8 +236,8 @@ function LuauHeapView:renderChildrenStats(group)
 	local data = self.props.data[self.props.activeSnapshot] :: LuauHeapTypes.HeapReport
 	local compare = self.props.data[self.props.compareSnapshot] :: LuauHeapTypes.HeapReport
 
-	local list = data[group] :: { LuauHeapTypes.HeapReportStatsEntry }
-	local listCompare = if compare then compare[group] :: { LuauHeapTypes.HeapReportStatsEntry } else nil
+	local list = data[group] :: { LuauHeapTypes.HeapReportStatEntry }
+	local listCompare = if compare then compare[group] :: { LuauHeapTypes.HeapReportStatEntry } else nil
 
 	local children = {}
 
@@ -204,6 +254,7 @@ function LuauHeapView:renderChildrenStats(group)
 		end
 
 		children[key] = Roact.createElement(LuauHeapViewStatEntry, {
+			tokens = self.props.tokens,
 			layoutOrder = -value.Size, -- Sort by reverse size
 			depth = 0,
 			data = value,
@@ -230,6 +281,7 @@ function LuauHeapView:renderUnparentedRefs()
 
 	for key, value in roots do
 		children[key] = Roact.createElement(LuauHeapViewRefEntry, {
+			tokens = self.props.tokens,
 			layoutOrder = -value.Instances, -- Sort by reverse instance count
 			depth = 0,
 			data = value,
@@ -255,6 +307,7 @@ function LuauHeapView:renderChildrenRefs()
 
 	for key, value in roots do
 		children[key] = Roact.createElement(LuauHeapViewRefEntry, {
+			tokens = self.props.tokens,
 			layoutOrder = -value.Instances, -- Sort by reverse instance count
 			depth = 0,
 			data = value,
@@ -293,7 +346,8 @@ function LuauHeapView:createTabSelector(size, position)
 			})
 			else nil
 	end
-	if game:GetEngineFeature("UnparentedInstances") then 
+
+	if game:GetEngineFeature("UnparentedInstances") then
 		return Roact.createElement("Frame", {
 			Size = size,
 			Position = position,
@@ -317,7 +371,7 @@ function LuauHeapView:createTabSelector(size, position)
 			UnparentedInstances = createButton("UnparentedRefs", "Unparented Instances", 5),
 			UnparentedHighlight = createHighlight("UnparentedRefs", 5),
 		})
-	else 
+	else
 		return Roact.createElement("Frame", {
 			Size = size,
 			Position = position,
@@ -404,9 +458,266 @@ function LuauHeapView:init()
 	self.state = {
 		activeTab = "graph",
 	}
+
+	if FFlagLuauHeapProfilerFoundationUI then
+		self.state.viewportSize = Vector2.zero
+		self.onViewportSizeChanged = function(frame: GuiObject)
+			self:setState({ viewportSize = frame.AbsoluteSize })
+		end
+		self.state.detailsSize = Vector2.zero
+		self.state.tabRowHeight = 0
+		self.onTabRowSizeChanged = function(frame: GuiObject)
+			self:setState({ tabRowHeight = frame.AbsoluteSize.Y })
+		end
+		self.onDetailsSizeChanged = function(frame: GuiObject)
+			self:setState({ detailsSize = frame.AbsoluteSize })
+		end
+		self.onTabActivated = function(id: string | number)
+			self:setState({ activeTab = id })
+		end
+		self.onExitComparison = function()
+			self.props.dispatchSetLuauHeapCompareSnapshot(0)
+		end
+	end
+end
+
+function LuauHeapView:renderFoundationSnapshotList()
+	local children = {}
+	for index in self.props.data do
+		local isActive = self.props.activeSnapshot == index
+		local isBaseline = self.props.compareSnapshot == index
+
+		children[tostring(index)] = Roact.createElement(Foundation.View, {
+			tag = "col gap-xsmall size-full-0 auto-y padding-small radius-small",
+			backgroundStyle = if isActive then self.props.tokens.Color.Surface.Surface_300 else nil,
+			LayoutOrder = index,
+			testId = `--luau-heap-snapshot-{index}`,
+		}, {
+			Select = Roact.createElement(Foundation.Button, {
+				text = `Snapshot #{index}`,
+				variant = if isActive
+					then Foundation.Enums.ButtonVariant.SoftEmphasis
+					else Foundation.Enums.ButtonVariant.Utility,
+				size = Foundation.Enums.InputSize.XSmall,
+				width = UDim.new(1, 0),
+				onActivated = function()
+					self.props.dispatchSetLuauHeapActiveSnapshot(index)
+				end,
+				LayoutOrder = 1,
+				testId = `--luau-heap-select-{index}`,
+			}),
+			Role = if isActive
+				then Roact.createElement(Foundation.Text, {
+					Text = "Active",
+					tag = "size-full-0 auto-y text-caption-small text-align-x-center content-emphasis",
+					LayoutOrder = 2,
+				})
+				else nil,
+			Compare = if isBaseline or not isActive
+				then Roact.createElement(Foundation.Button, {
+					text = if isBaseline then "Baseline - Exit" else "Compare",
+					variant = if isBaseline
+						then Foundation.Enums.ButtonVariant.Standard
+						else Foundation.Enums.ButtonVariant.Utility,
+					size = Foundation.Enums.InputSize.XSmall,
+					width = UDim.new(1, 0),
+					onActivated = if isBaseline
+						then self.onExitComparison
+						else function()
+							self.props.dispatchSetLuauHeapCompareSnapshot(index)
+						end,
+					LayoutOrder = 3,
+					testId = if isBaseline then "--luau-heap-exit-comparison" else `--luau-heap-compare-{index}`,
+				})
+				else nil,
+		})
+	end
+	return children
 end
 
 function LuauHeapView:render()
+	if FFlagLuauHeapProfilerFoundationUI then
+		local tokens = self.props.tokens
+		local content = contentByType[self.state.activeTab]
+		local snapshot = self.props.data[self.props.activeSnapshot]
+		local baseline = self.props.data[self.props.compareSnapshot]
+		local emptyText = getEmptyStateText(snapshot, baseline, self.state.activeTab, self.props.searchTerm)
+
+		local tabs = {
+			{ id = "graph", text = "Graph" },
+			{ id = "tag", text = "Object Tags" },
+			{ id = "memcat", text = "Memory Categories" },
+			{ id = "userdata", text = "Object Classes" },
+			{
+				id = if game:GetEngineFeature("UnparentedInstances") then "UniqueRefs" else "refs",
+				text = "Unique References",
+			},
+		}
+
+		if game:GetEngineFeature("UnparentedInstances") then
+			table.insert(tabs, { id = "UnparentedRefs", text = "Unparented Instances" })
+		end
+
+		local activeTabText = "Heap view"
+		for _, tab in tabs do
+			if tab.id == self.state.activeTab then
+				activeTabText = tab.text
+				break
+			end
+		end
+
+		local scroll = {
+			AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			CanvasSize = UDim2.fromOffset(0, 0),
+			ScrollingDirection = Enum.ScrollingDirection.Y,
+			VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar,
+		}
+		local listLayout = {
+			FillDirection = Enum.FillDirection.Vertical,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}
+		local headers: { [string]: React.ReactNode } = {}
+
+		for index, text in content.headers do
+			headers[tostring(index)] = Roact.createElement(FoundationHeapCell, {
+				text = text,
+				column = index,
+				columnCount = #content.headers,
+				isHeader = true,
+			})
+		end
+
+		return Roact.createElement(Foundation.View, {
+			Size = self.props.size,
+			LayoutOrder = self.props.layoutOrder,
+			tag = "row fill gap-small clip",
+			onAbsoluteSizeChanged = self.onViewportSizeChanged,
+			testId = "--luau-heap-content",
+		}, {
+			Sidebar = Roact.createElement(Foundation.View, {
+				Size = UDim2.fromScale(SNAPSHOT_WIDTH, 1),
+				tag = "col gap-small padding-small radius-small bg-surface-200",
+				sizeConstraint = {
+					MinSize = Vector2.new(tokens.Size.Size_2400 + tokens.Size.Size_1600, 0),
+					MaxSize = Vector2.new(tokens.Size.Size_2400 * 3, math.huge),
+				},
+				LayoutOrder = 1,
+				testId = "--luau-heap-sidebar",
+			}, {
+				Title = Roact.createElement(Foundation.Text, {
+					Text = "Snapshots",
+					tag = "size-full-0 auto-y text-label-small content-default",
+					LayoutOrder = 1,
+				}),
+				Create = Roact.createElement(Foundation.Button, {
+					text = "Create Snapshot",
+					isLoading = self.props.captureTarget ~= nil,
+					onActivated = self.props.onCreateSnapshot,
+					variant = Foundation.Enums.ButtonVariant.Emphasis,
+					size = Foundation.Enums.InputSize.XSmall,
+					width = UDim.new(1, 0),
+					LayoutOrder = 2,
+					testId = "--luau-heap-capture",
+				}),
+				Error = if self.props.captureError
+					then Roact.createElement(Foundation.ScrollView, {
+						Size = UDim2.new(1, 0, 0, math.min(tokens.Size.Size_1600, self.state.viewportSize.Y * 0.2)),
+						scroll = scroll,
+						LayoutOrder = 3,
+						testId = "--luau-heap-capture-error",
+					}, {
+						Text = Roact.createElement(Foundation.Text, {
+							Text = self.props.captureError,
+							tag = "size-full-0 auto-y text-caption-small text-wrap text-align-y-top content-alert",
+						}),
+					})
+					else nil,
+				Snapshots = Roact.createElement(Foundation.ScrollView, {
+					tag = "fill size-full-0",
+					scroll = scroll,
+					layout = listLayout,
+					LayoutOrder = 4,
+					testId = "--luau-heap-snapshots",
+				}, self:renderFoundationSnapshotList()),
+				Clear = Roact.createElement(Foundation.Button, {
+					text = "Clear Snapshots",
+					onActivated = self.props.onClearSnapshots,
+					isDisabled = #self.props.data == 0,
+					variant = Foundation.Enums.ButtonVariant.Standard,
+					size = Foundation.Enums.InputSize.XSmall,
+					width = UDim.new(1, 0),
+					LayoutOrder = 5,
+					testId = "--luau-heap-clear",
+				}),
+			}),
+			Details = Roact.createElement(Foundation.View, {
+				tag = "col fill gap-small size-0-full clip",
+				LayoutOrder = 2,
+				testId = "--luau-heap-details",
+				onAbsoluteSizeChanged = self.onDetailsSizeChanged,
+			}, {
+				TabRow = Roact.createElement(Foundation.View, {
+					tag = "row align-y-center gap-small size-full-0 auto-y",
+					LayoutOrder = 1,
+					testId = "--luau-heap-tab-row",
+					onAbsoluteSizeChanged = self.onTabRowSizeChanged,
+				}, {
+					TabsContainer = Roact.createElement(Foundation.View, {
+						tag = "fill size-0-0 auto-y",
+						LayoutOrder = 1,
+					}, {
+						Tabs = Roact.createElement(Foundation.Tabs, {
+							tabs = tabs,
+							activeTabId = self.state.activeTab,
+							onActivated = self.onTabActivated,
+							size = Foundation.Enums.InputSize.XSmall,
+							fillBehavior = Foundation.Enums.FillBehavior.Fit,
+							LayoutOrder = 1,
+							testId = "--luau-heap-tabs",
+						}),
+					}),
+					HelpContainer = Roact.createElement(Foundation.View, {
+						tag = "auto-xy",
+						LayoutOrder = 2,
+					}, {
+						Help = Roact.createElement(LuauHeapHelp, {
+							key = self.state.activeTab,
+							title = activeTabText,
+							text = content.hint,
+							viewportSize = Vector2.new(
+								self.state.detailsSize.X,
+								math.max(0, self.state.detailsSize.Y - self.state.tabRowHeight - tokens.Gap.Small)
+							),
+						}),
+					}),
+				}),
+				Headers = Roact.createElement(Foundation.View, {
+					tag = "row size-full-600 bg-surface-200",
+					LayoutOrder = 3,
+					testId = "--luau-heap-headers",
+				}, headers),
+				Entries = Roact.createElement(
+					Foundation.ScrollView,
+					{
+						tag = "fill size-full-0",
+						scroll = scroll,
+						layout = listLayout,
+						LayoutOrder = 4,
+						testId = "--luau-heap-entries",
+					},
+					if emptyText
+						then {
+							Empty = Roact.createElement(Foundation.Text, {
+								Text = emptyText,
+								tag = "size-full-0 auto-y padding-small text-body-small text-wrap text-align-x-center content-muted",
+							}),
+						}
+						else content.initFragmentSource(self)
+				),
+			}),
+		})
+	end
+
 	local layoutOrder = self.props.layoutOrder
 	local size = self.props.size
 	local label = nil

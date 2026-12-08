@@ -63,7 +63,6 @@ if not Players.LocalPlayer then
 	Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
 end
 
-local FFlagAddNewPlayerListFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListFocusNav
 local FStringPlayerListOverrideType = require(PlayerList.Flags.FStringPlayerListOverrideType)
 local FFlagReplacePlayerIconRoduxWithSignal =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagReplacePlayerIconRoduxWithSignal
@@ -75,7 +74,6 @@ local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewP
 local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableMobilePlayerListOnGamepad = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnGamepad
 local isReskinConsoleMobileRoute = PlayerListPackage.Common.isReskinConsoleMobileRoute
-local FFlagPlayerListUseMobileOnSmallDisplay = PlayerListPackage.Flags.FFlagPlayerListUseMobileOnSmallDisplay
 local FFlagPlayerListIgnoreDevGamepadBindings = PlayerListPackage.Flags.FFlagPlayerListIgnoreDevGamepadBindings
 local FFlagPlatformLeaderboardPersistStoreOnRemount =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagPlatformLeaderboardPersistStoreOnRemount
@@ -137,7 +135,7 @@ local function isLargeConsoleLayout(preferredInput: Enum.PreferredInput): boolea
 end
 
 local function isSmallTouchScreen(preferredInput: Enum.PreferredInput)
-	local isSmallDisplay = FFlagPlayerListUseMobileOnSmallDisplay
+	local isSmallDisplay = FFlagAddNewPlayerListMobileFocusNav
 		and GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 	return SettingsUtil:IsSmallTouchScreen()
 		or isLargeConsoleLayout(preferredInput)
@@ -280,9 +278,7 @@ function PlayerListController.new()
 	self:_updateMounted()
 
 	self.SetVisibleChangedEvent = Instance.new("BindableEvent")
-	if FFlagAddNewPlayerListFocusNav then
-		self.VisibilityChangedEvent = Instance.new("BindableEvent")
-	end
+	self.VisibilityChangedEvent = Instance.new("BindableEvent")
 
 	if FFlagTopBarSignalizeSetCores then
 		self.disposeEffect = Signals.createEffect(function(scope)
@@ -297,10 +293,8 @@ function PlayerListController.new()
 		if newState.displayOptions.setVisible ~= oldState.displayOptions.setVisible then
 			self.SetVisibleChangedEvent:Fire(newState.displayOptions.setVisible)
 		end
-		if FFlagAddNewPlayerListFocusNav then
-			if newState.displayOptions.isVisible ~= oldState.displayOptions.isVisible then
-				self.VisibilityChangedEvent:Fire(newState.displayOptions.isVisible)
-			end
+		if newState.displayOptions.isVisible ~= oldState.displayOptions.isVisible then
+			self.VisibilityChangedEvent:Fire(newState.displayOptions.isVisible)
 		end
 	end)
 
@@ -834,10 +828,8 @@ function PlayerListController:GetVisibility()
 	return self.store:getState().displayOptions.isVisible
 end
 
-if FFlagAddNewPlayerListFocusNav then
-	function PlayerListController:GetVisibilityChangedEvent()
-		return self.VisibilityChangedEvent
-	end
+function PlayerListController:GetVisibilityChangedEvent()
+	return self.VisibilityChangedEvent
 end
 
 function PlayerListController:GetSetVisible()

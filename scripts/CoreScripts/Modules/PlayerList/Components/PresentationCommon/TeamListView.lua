@@ -16,7 +16,7 @@ local TeamEntryContainer = require(PlayerList.Components.Container.TeamEntryCont
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagReplacePlayerIconRoduxWithSignal = SharedFlags.FFlagReplacePlayerIconRoduxWithSignal
-local FFlagPlayerListUseFocusNavHook = PlayerListPackage.Flags.FFlagPlayerListUseFocusNavHook
+local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 local PlayerIconInfoStorePackage = require(CorePackages.Workspace.Packages.PlayerIconInfoStore)
 local PlayerIconInfoStore = PlayerIconInfoStorePackage.PlayerIconInfoStore 
@@ -43,12 +43,11 @@ export type TeamListViewProps = {
 	playerRelationships: { [number]: PlayerRelationshipProps },
 
 	-- Dropdown data
-	firstPlayerRef: React.Ref<GuiObject?>?,
 	setDropDownPlayerDimensionY: ((vec2: Vector2) -> ())?,
 
 	-- Focus nav data
-	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagMobilePlayerListUseFocusNavHook is enabled
-	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagMobilePlayerListUseFocusNavHook is enabled
+	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
+	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
 	registerPlayerInstance: RegisterPlayerInstance?,
 	unregisterPlayerInstance: UnregisterPlayerInstance?,
 	setSelectedPlayerId: SetSelectedPlayerId?,
@@ -124,12 +123,11 @@ local function TeamListView(props: TeamListViewProps)
 				playerIconInfo = playerIconInfo,
 				playerRelationship = playerRelationship,
 				setDropDownPlayerDimensionY = props.setDropDownPlayerDimensionY,
-				firstPlayerRef = props.firstPlayerRef,
 				prevFocusedEntry = props.prevFocusedEntry,
 				destroyedFocusedPlayerId = props.destroyedFocusedPlayerId,
-				registerPlayerInstance = if FFlagPlayerListUseFocusNavHook then props.registerPlayerInstance else nil,
-				unregisterPlayerInstance = if FFlagPlayerListUseFocusNavHook then props.unregisterPlayerInstance else nil,
-				setSelectedPlayerId = if FFlagPlayerListUseFocusNavHook then props.setSelectedPlayerId else nil,
+				registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then props.registerPlayerInstance else nil,
+				unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then props.unregisterPlayerInstance else nil,
+				setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then props.setSelectedPlayerId else nil,
 			})
 
 			if props.isSmallTouchDevice then

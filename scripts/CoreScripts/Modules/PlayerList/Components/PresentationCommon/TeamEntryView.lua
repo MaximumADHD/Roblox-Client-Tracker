@@ -21,7 +21,6 @@ local EntryFrameView = PlayerListPackage.Presentation.EntryFrameView
 local StatEntryContainer = require(PlayerList.Components.Container.StatEntryContainer)
 
 local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagPlayerListFixLeaderstatsStacking = SharedFlags.FFlagPlayerListFixLeaderstatsStacking
 local FFlagFontFacePlayerList = SharedFlags.FFlagFontFacePlayerList
 local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagPlayerListContrastingTeamText = PlayerListPackage.Flags.FFlagPlayerListContrastingTeamText
@@ -50,8 +49,6 @@ export type TeamEntryViewProps = {
 	teamColor: Color3,
 	gameStats: GameStatList,
 	teamStats: StatList,
-	gameStatsCount: number?, -- Remove prop when FFlagPlayerListFixLeaderstatsStacking is cleaned up
-	teamStatsCount: number?, -- Remove prop when FFlagPlayerListFixLeaderstatsStacking is cleaned up
 
 	-- Device type
 	isSmallTouchDevice: boolean?,
@@ -143,9 +140,7 @@ local function TeamEntryView(props: TeamEntryViewProps)
 	-- Max leaderstats calculation
 	local maxLeaderstats = layoutValues.MaxLeaderstats
 
-	local gameStatsData = if FFlagPlayerListFixLeaderstatsStacking
-		then SignalsReact.useSignalState(props.gameStats.getAllData)
-		else nil :: never
+	local gameStatsData = SignalsReact.useSignalState(props.gameStats.getAllData)
 
 	-- Mobile rendering path
 	if isSmallTouchDevice then
@@ -177,43 +172,19 @@ local function TeamEntryView(props: TeamEntryViewProps)
 		})
 
 		-- Add stats for mobile
-		if FFlagPlayerListFixLeaderstatsStacking then
-			for gameStatName, gameStatData in gameStatsData do
-				if gameStatData.order(false) > maxLeaderstats then
-					continue
-				end
-
-				local teamStat = props.teamStats.getData(gameStatName, false)
-				teamEntryChildren["GameStat_" .. gameStatName] = React.createElement(StatEntryContainer, {
-					statName = gameStatName,
-					stat = teamStat,
-					isTeamEntry = true,
-					showStatTitle = false,
-					textStyle = textStyle,
-				})
+		for gameStatName, gameStatData in gameStatsData do
+			if gameStatData.order(false) > maxLeaderstats then
+				continue
 			end
-		else
-			if
-				props.gameStatsCount
-				and props.teamStatsCount
-				and props.gameStatsCount > 0
-				and props.teamStatsCount >= 0
-			then
-				props.gameStats.iterateData(function(gameStatName, value)
-					if value.order(false) > maxLeaderstats then
-						return
-					end
 
-					local teamStat = props.teamStats.getData(gameStatName, false)
-					teamEntryChildren["GameStat_" .. gameStatName] = React.createElement(StatEntryContainer, {
-						statName = gameStatName,
-						stat = teamStat,
-						isTeamEntry = true,
-						showStatTitle = false,
-						textStyle = textStyle,
-					})
-				end, false)
-			end
+			local teamStat = props.teamStats.getData(gameStatName, false)
+			teamEntryChildren["GameStat_" .. gameStatName] = React.createElement(StatEntryContainer, {
+				statName = gameStatName,
+				stat = teamStat,
+				isTeamEntry = true,
+				showStatTitle = false,
+				textStyle = textStyle,
+			})
 		end
 
 		return React.createElement(
@@ -285,49 +256,23 @@ local function TeamEntryView(props: TeamEntryViewProps)
 				}),
 			}),
 		})
-		if FFlagPlayerListFixLeaderstatsStacking then
-			for gameStatName, gameStatData in gameStatsData do
-				if gameStatData.order(false) > maxLeaderstats then
-					continue
-				end
 
-				local teamStat = props.teamStats.getData(gameStatName, false)
-				teamEntryChildren["GameStat_" .. gameStatName] = React.createElement(StatEntryContainer, {
-					statName = gameStatName,
-					stat = teamStat,
-					isTeamEntry = true,
-					showStatTitle = false,
-					backgroundStyle = backgroundStyle,
-					overlayStyle = overlayStyle,
-					doubleOverlay = false,
-					textStyle = textStyle,
-				})
+		for gameStatName, gameStatData in gameStatsData do
+			if gameStatData.order(false) > maxLeaderstats then
+				continue
 			end
-		else
-			if
-				props.gameStatsCount
-				and props.teamStatsCount
-				and props.gameStatsCount > 0
-				and props.teamStatsCount >= 0
-			then
-				props.gameStats.iterateData(function(gameStatName, value)
-					if value.order(false) > maxLeaderstats then
-						return
-					end
 
-					local teamStat = props.teamStats.getData(gameStatName, false)
-					teamEntryChildren["GameStat_" .. gameStatName] = React.createElement(StatEntryContainer, {
-						statName = gameStatName,
-						stat = teamStat,
-						isTeamEntry = true,
-						showStatTitle = false,
-						backgroundStyle = backgroundStyle,
-						overlayStyle = overlayStyle,
-						doubleOverlay = false,
-						textStyle = textStyle,
-					})
-				end, false)
-			end
+			local teamStat = props.teamStats.getData(gameStatName, false)
+			teamEntryChildren["GameStat_" .. gameStatName] = React.createElement(StatEntryContainer, {
+				statName = gameStatName,
+				stat = teamStat,
+				isTeamEntry = true,
+				showStatTitle = false,
+				backgroundStyle = backgroundStyle,
+				overlayStyle = overlayStyle,
+				doubleOverlay = false,
+				textStyle = textStyle,
+			})
 		end
 
 		-- Add background extender for other devices (not tenfoot)

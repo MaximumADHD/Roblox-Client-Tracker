@@ -1,14 +1,9 @@
--- Client runner for the CCL Animate, the Animate script the CCL (Character Controller Library) / AbilityManager provides (dual-mode). It drives only the LocalPlayer's own character. It enables prediction
--- on the Animator + Humanoid so that under Server Authority the animation state is Predicted; the Animate module's dual-mode
--- gate then lets the owning client always drive its own character (under Client Authority it simply drives locally).
+-- Starts Animate for the local player's own character. It turns on prediction for the Animator and Humanoid, so under
+-- Server Authority the client predicts its own animation; under Client Authority the client drives it locally. This
+-- script can run for every character that replicates to the client, and before Player.Character is set, so it waits
+-- until the LocalPlayer's Character is this character and does nothing for another player's.
 --
--- Synced from this repository it is a LocalScript (a .local.luau file), which runs only in the LocalPlayer's own character. The
--- engine copies this source into a Script with RunContext Client, which runs for
--- every character that replicates to this client and can run before Player.Character is this one. So it waits for the
--- LocalPlayer's Character to become this character rather than checking once, and does nothing for another player's.
---
--- SetPredictionMode is pcall-guarded: it can throw when Server Authority isn't possible for the build.
--- workspace.AuthorityMode is NOT read here (that property is RobloxScript-gated).
+-- SetPredictionMode is pcall-guarded: it can throw when Server Authority isn't available.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 

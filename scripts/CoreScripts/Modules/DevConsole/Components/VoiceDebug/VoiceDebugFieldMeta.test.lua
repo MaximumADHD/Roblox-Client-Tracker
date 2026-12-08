@@ -73,15 +73,21 @@ it("only marks fields with a meaningful range as plottable", function()
 		rttMs = true,
 		incomingJitterMs = true,
 		outgoingJitterMs = true,
+		jitterBufferDelayMs = true,
 		incomingBitrateKbps = true,
 		outgoingBitrateKbps = true,
 		incomingLossPercent = true,
+		outgoingLossPercent = true,
 	}
 	for key, meta in VoiceDebugFieldMeta do
 		if type(meta) == "table" and meta.plottable then
 			expect(plottableAllowed[key]).toBe(true)
 		end
 	end
+end)
+
+it("marks jitterBufferDelayMs as plottable, matching its thresholded siblings (rttMs, jitter, loss)", function()
+	expect(VoiceDebugFieldMeta.jitterBufferDelayMs.plottable).toBe(true)
 end)
 
 describe("getFieldSeverity", function()

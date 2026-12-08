@@ -93,6 +93,31 @@ describe("_computeBitrateKbps", function()
 	end)
 end)
 
+describe("_computeIntervalBitrateKbps", function()
+	it("should return nil when there is no elapsed time yet", function()
+		expect(VoiceDebugData._computeIntervalBitrateKbps(1000, nil)).toBe(nil)
+	end)
+
+	it("should return nil when elapsed time is zero or negative", function()
+		expect(VoiceDebugData._computeIntervalBitrateKbps(1000, 0)).toBe(nil)
+		expect(VoiceDebugData._computeIntervalBitrateKbps(1000, -1)).toBe(nil)
+	end)
+
+	it("should compute kbps directly from the interval byte count, with no previous-sample subtraction", function()
+		expect(VoiceDebugData._computeIntervalBitrateKbps(1000, 1)).toBe(8)
+	end)
+
+	it(
+		"regression: a smaller interval byte count than the previous interval must still yield a real rate, not nil",
+		function()
+			-- This is the exact case _computeBitrateKbps's re-diffing got wrong: lastVoiceChatStats()'s
+			-- incomingBytes is already a per-interval delta, so a quieter interval following a busier
+			-- one is normal and must not be treated like a byte-counter reset.
+			expect(VoiceDebugData._computeIntervalBitrateKbps(500, 1)).toBe(4)
+		end
+	)
+end)
+
 describe("_parseCodecFromSdp", function()
 	it("should return nil for a nil or empty SDP", function()
 		expect(VoiceDebugData._parseCodecFromSdp(nil)).toBe(nil)
@@ -128,23 +153,45 @@ describe("_computeLossPercent", function()
 	end)
 end)
 
-describe("_deltaSince", function()
+describe("_computeOutgoingLossPercent", function()
+	it("should return nil when either input is missing or nothing was sent", function()
+		expect(VoiceDebugData._computeOutgoingLossPercent(nil, 5)).toBe(nil)
+		expect(VoiceDebugData._computeOutgoingLossPercent(95, nil)).toBe(nil)
+		expect(VoiceDebugData._computeOutgoingLossPercent(0, 0)).toBe(nil)
+	end)
+
+	it("should compute percent lost out of packets sent, which already include the lost ones", function()
+		expect(VoiceDebugData._computeOutgoingLossPercent(100, 10)).toBe(10)
+	end)
+
+	it("should not exceed 100 percent when the interval's lost count outpaces its sent count", function()
+		expect(VoiceDebugData._computeOutgoingLossPercent(5, 8)).toBe(100)
+	end)
+end)
+
+describe("_computeIntervalJitterBufferDelayMs", function()
 	it("should return nil when either input is missing", function()
-		expect(VoiceDebugData._deltaSince(nil, 5)).toBe(nil)
-		expect(VoiceDebugData._deltaSince(95, nil)).toBe(nil)
+		expect(VoiceDebugData._computeIntervalJitterBufferDelayMs(nil, 100)).toBe(nil)
+		expect(VoiceDebugData._computeIntervalJitterBufferDelayMs(1, nil)).toBe(nil)
 	end)
 
-	it("should return nil when the counter went backwards (e.g. reconnect reset it)", function()
-		expect(VoiceDebugData._deltaSince(50, 100)).toBe(nil)
+	it("should return nil when no samples were emitted this interval", function()
+		expect(VoiceDebugData._computeIntervalJitterBufferDelayMs(1, 0)).toBe(nil)
 	end)
 
-	it("should compute the delta between two cumulative samples", function()
-		expect(VoiceDebugData._deltaSince(150, 100)).toBe(50)
-	end)
+	it(
+		"should compute average ms per emitted sample directly from the interval values, with no previous-sample subtraction",
+		function()
+			expect(VoiceDebugData._computeIntervalJitterBufferDelayMs(0.5, 100)).toBe(5)
+		end
+	)
 
-	it("should handle no change as a zero delta, not nil", function()
-		expect(VoiceDebugData._deltaSince(100, 100)).toBe(0)
-	end)
+	it(
+		"regression: a smaller interval delay/count than the previous interval must still yield a real rate, not nil",
+		function()
+			expect(VoiceDebugData._computeIntervalJitterBufferDelayMs(0.1, 50)).toBe(2)
+		end
+	)
 end)
 
 describe("getSubscriptions", function()
@@ -265,73 +312,184 @@ describe("_computeSubscriptionBitrates", function()
 	end)
 end)
 
+describe("_countActiveIncomingStreams", function()
+	it("should count zero when no subscriptions have a positive bitrate yet", function()
+		local subscriptions = {
+			{ audioSsrc = 111, incomingBitrateKbps = nil :: number? },
+			{ audioSsrc = 222, incomingBitrateKbps = nil :: number? },
+		}
+
+		expect(VoiceDebugData._countActiveIncomingStreams(subscriptions)).toBe(0)
+	end)
+
+	it("should count only subscriptions with a positive bitrate, not the full subscription list", function()
+		local subscriptions = {
+			{ audioSsrc = 111, incomingBitrateKbps = 12 :: number? },
+			{ audioSsrc = 222, incomingBitrateKbps = 0 :: number? },
+			{ audioSsrc = 333, incomingBitrateKbps = nil :: number? },
+			{ audioSsrc = 444, incomingBitrateKbps = 4 :: number? },
+			{ audioSsrc = 555, incomingBitrateKbps = 9 :: number? },
+		}
+
+		expect(VoiceDebugData._countActiveIncomingStreams(subscriptions)).toBe(3)
+	end)
+
+	it("should return zero for an empty subscription list", function()
+		expect(VoiceDebugData._countActiveIncomingStreams({})).toBe(0)
+	end)
+end)
+
 describe("_correctPartyAggregateStats", function()
-	it("should leave bitrate nil on the first sample (no previous party sample yet)", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+	it("should return nil when there is no elapsed time yet", function()
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local data = VoiceDebugData.new()
 		data._partyStatsData = { incomingBytes = 1000, outgoingBytes = 500 }
 
 		data:_correctPartyAggregateStats(nil)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 
 		expect(data._partyStatsData.incomingBitrateKbps).toBe(nil)
 		expect(data._partyStatsData.outgoingBitrateKbps).toBe(nil)
 	end)
 
-	it("should compute kbps from the byte delta on the next sample", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
-		local data = VoiceDebugData.new()
-		data._partyStatsData = { incomingBytes = 1000, outgoingBytes = 500 }
-		data:_correctPartyAggregateStats(nil)
+	it(
+		"should compute kbps directly from a single sample's interval byte count, with no previous-sample subtraction",
+		function()
+			local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+			local data = VoiceDebugData.new()
+			data._partyStatsData = { incomingBytes = 1000, outgoingBytes = 500 }
 
-		data._partyStatsData = { incomingBytes = 2000, outgoingBytes = 1500 }
-		data:_correctPartyAggregateStats(1)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+			data:_correctPartyAggregateStats(1)
+			VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 
-		expect(data._partyStatsData.incomingBitrateKbps).toBe(8)
-		expect(data._partyStatsData.outgoingBitrateKbps).toBe(8)
-	end)
+			expect(data._partyStatsData.incomingBitrateKbps).toBe(8)
+			expect(data._partyStatsData.outgoingBitrateKbps).toBe(4)
+		end
+	)
+
+	it(
+		"regression: a smaller interval byte count than the previous poll's sample must still yield a real rate, not nil",
+		function()
+			local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+			local data = VoiceDebugData.new()
+			data._partyStatsData = { incomingBytes = 2000, outgoingBytes = 1500 }
+			data:_correctPartyAggregateStats(1)
+
+			data._partyStatsData = { incomingBytes = 500, outgoingBytes = 500 }
+			data:_correctPartyAggregateStats(1)
+			VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+
+			expect(data._partyStatsData.incomingBitrateKbps).toBe(4)
+			expect(data._partyStatsData.outgoingBitrateKbps).toBe(4)
+		end
+	)
 
 	it("should parse the outgoing codec from the party connectivity store's publish SDP", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local data = VoiceDebugData.new()
 		data._partyStatsData = {}
 		data._partyConnectivityData = { sdpPublishOffer = "a=rtpmap:111 opus/48000/2" }
 
 		data:_correctPartyAggregateStats(nil)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 
 		expect(data._partyStatsData.outgoingCodec).toBe("opus/48000/2")
 	end)
 
-	it("should not let party samples corrupt the in-experience prev-bytes state or vice versa", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+	it(
+		"should compute incomingLossPercent directly from a single party sample's packets, with no previous-sample subtraction",
+		function()
+			local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
+			local data = VoiceDebugData.new()
+			data._partyStatsData = { incomingPackets = 95, incomingPacketsLost = 5 }
+
+			data:_correctPartyAggregateStats(nil)
+			VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
+
+			expect(data._partyStatsData.incomingLossPercent).toBe(5)
+		end
+	)
+
+	it("should compute outgoingLossPercent from the party sample", function()
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local data = VoiceDebugData.new()
-		data._prevIncomingBytes = 10
-		data._prevOutgoingBytes = 20
-
-		data._partyStatsData = { incomingBytes = 1000, outgoingBytes = 500 }
+		data._partyStatsData = { outgoingPackets = 100, outgoingPacketsLost = 10 }
 		data:_correctPartyAggregateStats(nil)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 
-		expect(data._prevIncomingBytes).toBe(10)
-		expect(data._prevOutgoingBytes).toBe(20)
+		expect(data._partyStatsData.outgoingLossPercent).toBe(10)
 	end)
 
 	it("should do nothing when the flag is off", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
-		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local data = VoiceDebugData.new()
 		data._partyStatsData = { incomingBytes = 1000, outgoingBytes = 500 }
 		data:_correctPartyAggregateStats(nil)
 
 		data._partyStatsData = { incomingBytes = 2000, outgoingBytes = 1500 }
 		data:_correctPartyAggregateStats(1)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
-		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 
 		expect(data._partyStatsData.incomingBitrateKbps).toBe(nil)
 		expect(data._partyStatsData.outgoingBitrateKbps).toBe(nil)
+	end)
+end)
+
+describe("_clearPartyDataOnDisconnect", function()
+	it("should clear the stale party stats/connectivity/remote-operations snapshot", function()
+		local data = VoiceDebugData.new()
+		data._partyStatsData = { rttMs = 999 }
+		data._partyConnectivityData = { sdpPublishOffer = "party-sdp" }
+		data._partyRemoteOperationsData = { sent = { { name = "op" } } }
+		data._partySubscriptionsData = { subscriptions = { { userId = 1 } } }
+		data._prevPartySubscriptionBytesBySsrc = { [1] = { userId = 1, bytes = 100 } }
+
+		data:_clearPartyDataOnDisconnect()
+
+		expect(data._partyStatsData.rttMs).toBe(nil)
+		expect(data._partyConnectivityData.sdpPublishOffer).toBe(nil)
+		expect(data._partyRemoteOperationsData.sent).toBe(nil)
+		expect(data._partySubscriptionsData.subscriptions).toBe(nil)
+		expect(next(data._prevPartySubscriptionBytesBySsrc)).toBe(nil)
+	end)
+
+	it("should clear the party series so the next call does not plot against the last one", function()
+		local data = VoiceDebugData.new()
+		data._partySeries = { rttMs = { max = 2 } }
+
+		data:_clearPartyDataOnDisconnect()
+
+		expect(next(data._partySeries)).toBe(nil)
+	end)
+
+	it("should fire the update signal with the cleared data when party is the active source", function()
+		local data = VoiceDebugData.new()
+		data._partyStatsData = { rttMs = 999 }
+		data:setSource("party")
+
+		local firedWith: any = "not fired"
+		data:Signal():Connect(function(newStats)
+			firedWith = newStats
+		end)
+
+		data:_clearPartyDataOnDisconnect()
+
+		expect(firedWith).toBeDefined()
+		expect(firedWith.rttMs).toBe(nil)
+	end)
+
+	it("should not fire the update signal when in-experience is the active source", function()
+		local data = VoiceDebugData.new()
+		data._partyStatsData = { rttMs = 999 }
+
+		local fireCount = 0
+		data:Signal():Connect(function()
+			fireCount += 1
+		end)
+
+		data:_clearPartyDataOnDisconnect()
+
+		expect(fireCount).toBe(0)
 	end)
 end)
 
@@ -432,28 +590,6 @@ describe("getRemoteOperations", function()
 		expect(remoteOps.sentCaptureEnabled).toBe(false)
 		expect(remoteOps.receivedCaptureEnabled).toBe(true)
 		expect(remoteOps.opQueueCaptureEnabled).toBe(true)
-	end)
-end)
-
-describe("_computeJitterBufferDelayMs", function()
-	it("should return nil when any input is missing", function()
-		expect(VoiceDebugData._computeJitterBufferDelayMs(nil, 0, 100, 0)).toBe(nil)
-		expect(VoiceDebugData._computeJitterBufferDelayMs(1, nil, 100, 0)).toBe(nil)
-		expect(VoiceDebugData._computeJitterBufferDelayMs(1, 0, nil, 0)).toBe(nil)
-		expect(VoiceDebugData._computeJitterBufferDelayMs(1, 0, 100, nil)).toBe(nil)
-	end)
-
-	it("should return nil when no new samples were emitted this interval", function()
-		expect(VoiceDebugData._computeJitterBufferDelayMs(1, 1, 100, 100)).toBe(nil)
-	end)
-
-	it("should compute average ms per emitted sample from the delta of both cumulative counters", function()
-		expect(VoiceDebugData._computeJitterBufferDelayMs(10.5, 10, 200, 100)).toBe(5)
-	end)
-
-	it("should return nil (not a fabricated/negative rate) when either cumulative counter drops", function()
-		expect(VoiceDebugData._computeJitterBufferDelayMs(5, 10, 200, 100)).toBe(nil)
-		expect(VoiceDebugData._computeJitterBufferDelayMs(10.5, 10, 50, 100)).toBe(nil)
 	end)
 end)
 
@@ -604,36 +740,25 @@ describe("Voice source toggle", function()
 end)
 
 describe("_correctPartyJitterBufferDelay", function()
-	it("should leave jitterBufferDelayMs nil on the first sample (no previous party sample yet)", function()
+	it(
+		"should compute average ms per emitted sample directly from a single party sample, with no previous-sample subtraction",
+		function()
+			local data = VoiceDebugData.new()
+			data._partyStatsData = { jitterBufferDelayMs = 0.5, jitterBufferEmittedCount = 100 }
+
+			data:_correctPartyJitterBufferDelay()
+
+			expect(data._partyStatsData.jitterBufferDelayMs).toBe(5)
+		end
+	)
+
+	it("should return nil when the sample has no emitted count yet", function()
 		local data = VoiceDebugData.new()
-		data._partyStatsData = { jitterBufferDelayMs = 40, jitterBufferEmittedCount = 100 }
+		data._partyStatsData = { jitterBufferDelayMs = 0.5, jitterBufferEmittedCount = 0 }
 
 		data:_correctPartyJitterBufferDelay()
 
 		expect(data._partyStatsData.jitterBufferDelayMs).toBe(nil)
-	end)
-
-	it("should compute a per-interval average ms from the delta of two party samples", function()
-		local data = VoiceDebugData.new()
-		data._partyStatsData = { jitterBufferDelayMs = 40, jitterBufferEmittedCount = 100 }
-		data:_correctPartyJitterBufferDelay()
-
-		data._partyStatsData = { jitterBufferDelayMs = 42, jitterBufferEmittedCount = 200 }
-		data:_correctPartyJitterBufferDelay()
-
-		expect(data._partyStatsData.jitterBufferDelayMs).toBe(20)
-	end)
-
-	it("should not let party samples corrupt the in-experience prev-state or vice versa", function()
-		local data = VoiceDebugData.new()
-		data._prevJitterBufferDelaySeconds = 10
-		data._prevJitterBufferEmittedCount = 50
-
-		data._partyStatsData = { jitterBufferDelayMs = 40, jitterBufferEmittedCount = 100 }
-		data:_correctPartyJitterBufferDelay()
-
-		expect(data._prevJitterBufferDelaySeconds).toBe(10)
-		expect(data._prevJitterBufferEmittedCount).toBe(50)
 	end)
 end)
 
@@ -648,5 +773,35 @@ describe("_updateSeriesValueInto", function()
 
 		expect(seriesA.rttMs.dataSet:back().value).toBe(10)
 		expect(seriesB.rttMs.dataSet:back().value).toBe(20)
+	end)
+end)
+
+describe("pausePartyPoll / resumePartyPoll", function()
+	it("starts no party poll task when paused and resumed without a running start()", function()
+		local data = VoiceDebugData.new()
+
+		data:pausePartyPoll()
+		data:resumePartyPoll()
+
+		expect(data._partyPollTask).toBe(nil)
+	end)
+
+	it("bumps the poll generation on pause so a suspended poll coroutine stops itself", function()
+		local data = VoiceDebugData.new()
+		local before = data._partyPollGeneration
+
+		data:pausePartyPoll()
+
+		expect(data._partyPollGeneration).toBe(before + 1)
+		expect(data._partyPollTask).toBe(nil)
+	end)
+
+	it("drops the party bitrate baselines on pause", function()
+		local data = VoiceDebugData.new()
+		data._prevPartySubscriptionBytesBySsrc = { [1] = { userId = 1, bytes = 100 } }
+
+		data:pausePartyPoll()
+
+		expect(next(data._prevPartySubscriptionBytesBySsrc)).toBe(nil)
 	end)
 end)

@@ -1,3 +1,5 @@
+-- Remove with FFlagUseSignalsForPublishAssetPrompt
+
 --[[
 	This thunk is triggered by the game-engine function AssetService:PromptCreatePlatformContentAsync
 	It causes a simple single-button modal to appear on-screen with some information like:

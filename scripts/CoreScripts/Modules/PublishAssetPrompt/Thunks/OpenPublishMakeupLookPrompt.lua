@@ -1,3 +1,5 @@
+-- Remove with FFlagUseSignalsForPublishAssetPrompt
+
 --[[
 	This thunk is triggered by the game-engine function AvatarCreationService:PromptCreateMakeupAsync
 	It causes a "Publish Makeup Look" prompt to appear on-screen.

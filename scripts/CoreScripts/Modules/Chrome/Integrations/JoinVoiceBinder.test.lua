@@ -22,6 +22,8 @@ local waitForEvents = require(CorePackages.Workspace.Packages.TestUtils).Deferre
 
 local FFlagProactiveVoiceRestrictionsUFR =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagProactiveVoiceRestrictionsUFR
+local FFlagAgeCheckJoinIntentUnmutes =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAgeCheckJoinIntentUnmutes
 local FFlagVoiceRewarmGrafanaMetrics = require(RobloxGui.Modules.VoiceChat.Flags.FFlagVoiceRewarmGrafanaMetrics)
 
 local events
@@ -99,6 +101,7 @@ describe("JoinVoiceBinder", function()
 		manager.VoiceJoinProgressChanged = event()
 		manager.showVoiceUI = event()
 		manager.hideVoiceUI = event()
+		manager.ageCheckEndedWithoutVoice = event()
 		manager.reportJoinVoiceUpsellEvent = function() end
 		manager.reportVoiceRewarmShown = jest.fn()
 	end)
@@ -109,6 +112,38 @@ describe("JoinVoiceBinder", function()
 			bindable:Destroy()
 		end
 	end)
+
+	if ChromeEnabled() and FFlagAgeCheckJoinIntentUnmutes then
+		it("hides Join Voice when the age check ends without voice", function()
+			renderBinder()
+			expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Available)
+
+			manager.ageCheckEndedWithoutVoice:Fire()
+			waitForEvents()
+
+			expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
+		end)
+
+		it("stops listening for the age check result once unmounted", function()
+			renderBinder()
+			rtl.cleanup()
+			joinVoice.availability:available()
+
+			manager.ageCheckEndedWithoutVoice:Fire()
+			waitForEvents()
+
+			expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Available)
+		end)
+	elseif ChromeEnabled() then
+		it("keeps Join Voice when the age check ends without voice", function()
+			renderBinder()
+
+			manager.ageCheckEndedWithoutVoice:Fire()
+			waitForEvents()
+
+			expect(joinVoice.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Available)
+		end)
+	end
 
 	if not ChromeEnabled() then
 		it("does not check eligibility or bind availability while Chrome is disabled", function()

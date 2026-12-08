@@ -20,7 +20,7 @@ type Platform = PlatformEnum.Platform
 
 return {
 	mountFtuxMenu = function(platform: Platform)
-		game.StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+		game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
 		game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
 		local _ftuxTree = Roact.createElement(LocalizationProvider, {
 			localization = Localization.new(LocalizationService.RobloxLocaleId),

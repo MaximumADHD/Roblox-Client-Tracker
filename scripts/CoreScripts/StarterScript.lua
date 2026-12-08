@@ -14,6 +14,15 @@ local RunService = game:GetService("RunService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CoreGuiModules = RobloxGui:WaitForChild("Modules")
 
+local FFlagCreateRobloxGuiSoundsBeforeCoreScripts = game:DefineFastFlag("CreateRobloxGuiSoundsBeforeCoreScripts", false)
+-- CoreScripts launched below can require SettingsHub before this script resumes, and its
+-- GameSettings page parents a Sound to RobloxGui.Sounds while it loads.
+if FFlagCreateRobloxGuiSoundsBeforeCoreScripts then
+	local soundFolder = Instance.new("Folder")
+	soundFolder.Name = "Sounds"
+	soundFolder.Parent = RobloxGui
+end
+
 -- Load the error reporter as early as possible, even before we finish requiring,
 -- so that it can report any errors that come after this point.
 ScriptContext:AddCoreScriptLocal("CoreScripts/CoreScriptErrorReporter", RobloxGui)
@@ -36,6 +45,8 @@ local TrustAndSafetyIXPManager = require(CorePackages.Workspace.Packages.TrustAn
 local GetCoreScriptsLayers = require(CoreGuiModules.Experiment.GetCoreScriptsLayers)
 
 local GetFFlagRtMessaging = require(RobloxGui.Modules.Flags.GetFFlagRtMessaging)
+local FFlagFacialAnimationStreamingUseExtractedModules =
+	require(RobloxGui.Modules.Flags.FFlagFacialAnimationStreamingUseExtractedModules)
 local FFlagAddPublishAssetPrompt = game:DefineFastFlag("AddPublishAssetPrompt6", false)
 local FFlagEnablePromptAgeCheckListener = game:DefineFastFlag("EnablePromptAgeCheckListener", false)
 local isCharacterNameHandlerEnabled = require(CorePackages.Workspace.Packages.SharedFlags).isCharacterNameHandlerEnabled
@@ -47,6 +58,10 @@ local GetFFlagChromeCentralizedConfiguration =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagChromeCentralizedConfiguration
 local GetFFlagEnableCrossExpVoice = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableCrossExpVoice
 local FStringReactSchedulingContext = require(CorePackages.Workspace.Packages.SharedFlags).FStringReactSchedulingContext
+local FFlagInAppBugReporterReportMenuEntry =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagInAppBugReporterReportMenuEntry
+local GetFFlagEnableInAppBugReporting =
+	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableInAppBugReporting
 local FFlagFriendsCallingClientGate_DEV =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagFriendsCallingClientGate_DEV
 
@@ -126,6 +141,8 @@ local FFlagEnableAEGIS2CommsFAEUpsell =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableAEGIS2CommsFAEUpsell
 local FFlagInitializeSduiForInExperience =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagInitializeSduiForInExperience
+local FFlagEdpGameLeavePromptsPassIsCoplaySession =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagEdpGameLeavePromptsPassIsCoplaySession
 
 -- Cleanup with FFlagInitializeSduiForInExperience
 if FFlagInitializeSduiForInExperience then
@@ -198,9 +215,11 @@ if InGameMenuUIBlox ~= UIBlox then
 	InGameMenuUIBlox.init(uiBloxConfig)
 end
 
-local soundFolder = Instance.new("Folder")
-soundFolder.Name = "Sounds"
-soundFolder.Parent = RobloxGui
+if not FFlagCreateRobloxGuiSoundsBeforeCoreScripts then
+	local soundFolder = Instance.new("Folder")
+	soundFolder.Name = "Sounds"
+	soundFolder.Parent = RobloxGui
+end
 
 -- This can be useful in cases where a flag configuration issue causes requiring a CoreScript to fail
 local function safeRequire(moduleScript)
@@ -337,6 +356,14 @@ ScriptContext:AddCoreScriptLocal("CoreScripts/PlayerRagdoll", RobloxGui)
 -- Chat script
 coroutine.wrap(safeRequire)(RobloxGui.Modules.ChatSelector)
 coroutine.wrap(safeRequire)(RobloxGui.Modules.PlayerList.PlayerListManager)
+if FFlagEdpGameLeavePromptsPassIsCoplaySession then
+	local CoplaySessionReporter = safeRequire(RobloxGui.Modules.PlayerList.CoplaySessionReporter)
+	if CoplaySessionReporter then
+		task.spawn(function()
+			CoplaySessionReporter.getDefault().start()
+		end)
+	end
+end
 
 local UserRoactBubbleChatBeta
 do
@@ -368,6 +395,12 @@ coroutine.wrap(safeRequire)(CoreGuiModules.ExperienceEvents.ExperienceEventsApp)
 
 if FFlagPlayerFeedbackPromptEnabled then
 	coroutine.wrap(safeRequire)(CoreGuiModules.PlayerFeedback)
+end
+
+if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReporting() then
+	-- The app policy can be written after CoreScripts start, so this follows it rather
+	-- than reading it once. A module runs once however often it is required.
+	coroutine.wrap(safeRequire)(CoreGuiModules.Settings.InExpBugReportPolicyWatcher)
 end
 
 coroutine.wrap(safeRequire)(CoreGuiModules.Groups.GroupsApp)
@@ -500,7 +533,11 @@ if GetFFlagRtMessaging() then
 end
 
 if game:GetEngineFeature("FacialAnimationStreaming2") then
-	ScriptContext:AddCoreScriptLocal("CoreScripts/FacialAnimationStreaming", script.Parent)
+	if FFlagFacialAnimationStreamingUseExtractedModules then
+		ScriptContext:AddCoreScriptLocal("CoreScripts/FacialAnimationStreamingV2", script.Parent)
+	else
+		ScriptContext:AddCoreScriptLocal("CoreScripts/FacialAnimationStreaming", script.Parent)
+	end
 end
 
 ScriptContext:AddCoreScriptLocal("CoreScripts/AvatarMood", script.Parent)

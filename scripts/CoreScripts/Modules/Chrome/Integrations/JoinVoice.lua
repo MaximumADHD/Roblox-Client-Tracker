@@ -27,6 +27,8 @@ local GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice
 local FFlagProactiveVoiceRestrictionsUFR =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagProactiveVoiceRestrictionsUFR
+local FFlagAgeCheckJoinIntentUnmutes =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAgeCheckJoinIntentUnmutes
 
 local ChromeSharedFlags = require(Chrome.ChromeShared.Flags)
 local FFlagTokenizeUnibarConstantsWithStyleProvider = ChromeSharedFlags.FFlagTokenizeUnibarConstantsWithStyleProvider
@@ -182,6 +184,12 @@ observeCurrentContextId(function(contextId)
 		end
 	end
 end)
+
+if FFlagAgeCheckJoinIntentUnmutes then
+	VoiceChatServiceManager.ageCheckEndedWithoutVoice.Event:Connect(function()
+		setAvailability(ChromeService.AvailabilitySignal.Unavailable)
+	end)
+end
 
 if isVoiceChatSupported() then
 	if GetFFlagIntegratePhoneUpsellJoinVoice() then
