@@ -35,43 +35,50 @@ PROTO_1:
        16 DUPTABLE                         R5 K5 [{"Selector"}]
        17 GETUPVAL                         R6 0
        18 GETUPVAL                         R7 4
-       19 DUPTABLE                         R8 K17 [{["TextWrapped"] = True, ["TextXAlignment"], ["AutomaticSize"], ["Selected"], ["Key"], ["Text"], ["Description"], ["Disabled"] = False, ["OnClick"]}]
-       20 GETIMPORT                        R9 K20 [Enum.TextXAlignment.Left]
+       19 DUPTABLE                         R8 K16 [{["TextWrapped"] = True, ["TextXAlignment"], ["AutomaticSize"], ["Selected"], ["Key"], ["Text"], ["Description"], ["Disabled"], ["OnClick"]}]
+       20 GETIMPORT                        R9 K19 [Enum.TextXAlignment.Left]
        22 SETTABLEKS                       R9 R8 K8 ["TextXAlignment"]
-       24 GETIMPORT                        R9 K22 [Enum.AutomaticSize.XY]
+       24 GETIMPORT                        R9 K21 [Enum.AutomaticSize.XY]
        26 SETTABLEKS                       R9 R8 K9 ["AutomaticSize"]
        28 GETUPVAL                         R10 5
-       29 GETTABLEKS                       R10 R10 K23 ["value"]
+       29 GETTABLEKS                       R10 R10 K22 ["value"]
        31 JUMPIFEQ                         R10 R0 ; [+2]
        33 LOADB                            R9 0 +1
        34 LOADB                            R9 1
        35 SETTABLEKS                       R9 R8 K10 ["Selected"]
-       37 GETTABLEKS                       R9 R0 K24 ["Name"]
+       37 GETTABLEKS                       R9 R0 K23 ["Name"]
        39 SETTABLEKS                       R9 R8 K11 ["Key"]
        41 GETUPVAL                         R9 6
-       42 LOADK                            R11 K25 ["AvatarTypeSelector"]
+       42 LOADK                            R11 K24 ["AvatarTypeSelector"]
        43 MOVE                             R12 R1
-       44 NAMECALL                         R9 R9 K26 ["getText"]
+       44 NAMECALL                         R9 R9 K25 ["getText"]
        46 CALL                             R9 3 1
        47 SETTABLEKS                       R9 R8 K12 ["Text"]
        49 GETUPVAL                         R9 6
-       50 LOADK                            R11 K25 ["AvatarTypeSelector"]
+       50 LOADK                            R11 K24 ["AvatarTypeSelector"]
        51 MOVE                             R13 R1
        52 LOADK                            R14 K13 ["Description"]
        53 CONCAT                           R12 R13 R14
-       54 NAMECALL                         R9 R9 K26 ["getText"]
+       54 NAMECALL                         R9 R9 K25 ["getText"]
        56 CALL                             R9 3 1
        57 SETTABLEKS                       R9 R8 K13 ["Description"]
-       59 NEWCLOSURE                       R9 P0
-       60 CAPTURE                          UPVAL U7
-       61 CAPTURE                          UPVAL U5
-       62 CAPTURE                          UPVAL U8
-       63 CAPTURE                          UPVAL U9
-       64 SETTABLEKS                       R9 R8 K16 ["OnClick"]
-       66 CALL                             R6 2 1
-       67 SETTABLEKS                       R6 R5 K4 ["Selector"]
-       69 CALL                             R2 3 -1
-       70 RETURN                           R2 -1
+       59 GETUPVAL                         R9 7
+       60 JUMPIFNOT                        R9 ; [+6]
+       61 GETIMPORT                        R10 K28 [Enum.GameAvatarType.R15]
+       63 JUMPIFNOTEQ                      R0 R10 ; [+2]
+       65 LOADB                            R9 0 +1
+       66 LOADB                            R9 1
+       67 SETTABLEKS                       R9 R8 K14 ["Disabled"]
+       69 NEWCLOSURE                       R9 P0
+       70 CAPTURE                          UPVAL U8
+       71 CAPTURE                          UPVAL U5
+       72 CAPTURE                          UPVAL U9
+       73 CAPTURE                          UPVAL U10
+       74 SETTABLEKS                       R9 R8 K15 ["OnClick"]
+       76 CALL                             R6 2 1
+       77 SETTABLEKS                       R6 R5 K4 ["Selector"]
+       79 CALL                             R2 3 -1
+       80 RETURN                           R2 -1
 
 PROTO_2:
         0 GETUPVAL                         R1 0
@@ -97,67 +104,92 @@ PROTO_2:
        27 GETTABLEKS                       R5 R4 K2 ["settings"]
        29 GETTABLEKS                       R5 R5 K6 ["navigationBarSettings"]
        31 GETTABLEKS                       R5 R5 K7 ["avatarType"]
-       33 NEWCLOSURE                       R6 P0
-       34 CAPTURE                          UPVAL U5
-       35 CAPTURE                          UPVAL U6
-       36 CAPTURE                          UPVAL U3
-       37 CAPTURE                          VAL R3
-       38 CAPTURE                          UPVAL U7
-       39 CAPTURE                          VAL R5
-       40 CAPTURE                          VAL R1
-       41 CAPTURE                          UPVAL U8
-       42 CAPTURE                          VAL R2
-       43 CAPTURE                          VAL R0
-       44 GETUPVAL                         R7 5
-       45 GETUPVAL                         R8 9
-       46 DUPTABLE                         R9 K9 [{"OnFocusLost"}]
-       47 GETTABLEKS                       R10 R0 K10 ["close"]
-       49 SETTABLEKS                       R10 R9 K8 ["OnFocusLost"]
-       51 GETUPVAL                         R10 5
-       52 GETUPVAL                         R11 6
-       53 NEWTABLE                         R12 8 0
-       55 GETUPVAL                         R13 3
-       56 GETTABLEKS                       R13 R13 K11 ["Tag"]
-       58 LOADK                            R14 K12 ["RadioButtonContainer X-Column AvatarTypeDropdownList"]
-       59 SETTABLE                         R14 R12 R13
-       60 GETIMPORT                        R13 K15 [Vector2.new]
-       62 LOADN                            R14 1
-       63 LOADN                            R15 0
-       64 CALL                             R13 2 1
-       65 SETTABLEKS                       R13 R12 K16 ["AnchorPoint"]
-       67 GETIMPORT                        R13 K19 [UDim2.fromOffset]
-       69 LOADN                            R14 200
-       70 LOADN                            R15 0
-       71 CALL                             R13 2 1
-       72 SETTABLEKS                       R13 R12 K20 ["Size"]
-       74 GETIMPORT                        R13 K24 [Enum.AutomaticSize.Y]
-       76 SETTABLEKS                       R13 R12 K22 ["AutomaticSize"]
-       78 GETIMPORT                        R13 K25 [UDim2.new]
-       80 LOADN                            R14 1
-       81 LOADN                            R15 -48
-       82 LOADN                            R16 0
-       83 LOADN                            R17 36
-       84 CALL                             R13 4 1
-       85 SETTABLEKS                       R13 R12 K26 ["Position"]
-       87 DUPTABLE                         R13 K30 [{"R15Only", "R6Only", "R15AndR6"}]
-       88 MOVE                             R14 R6
-       89 GETIMPORT                        R15 K33 [Enum.GameAvatarType.R15]
-       91 LOADK                            R16 K27 ["R15Only"]
-       92 CALL                             R14 2 1
-       93 SETTABLEKS                       R14 R13 K27 ["R15Only"]
-       95 MOVE                             R14 R6
-       96 GETIMPORT                        R15 K35 [Enum.GameAvatarType.R6]
-       98 LOADK                            R16 K28 ["R6Only"]
-       99 CALL                             R14 2 1
-      100 SETTABLEKS                       R14 R13 K28 ["R6Only"]
-      102 MOVE                             R14 R6
-      103 GETIMPORT                        R15 K37 [Enum.GameAvatarType.PlayerChoice]
-      105 LOADK                            R16 K29 ["R15AndR6"]
-      106 CALL                             R14 2 1
-      107 SETTABLEKS                       R14 R13 K29 ["R15AndR6"]
-      109 CALL                             R10 3 -1
-      110 CALL                             R7 -1 -1
-      111 RETURN                           R7 -1
+       33 GETUPVAL                         R6 5
+       34 GETTABLEKS                       R6 R6 K8 ["requiresR15"]
+       36 CALL                             R6 0 1
+       37 JUMPIFNOT                        R6 ; [+8]
+       38 GETUPVAL                         R6 5
+       39 GETTABLEKS                       R6 R6 K9 ["isEnabled"]
+       41 GETTABLEKS                       R7 R4 K2 ["settings"]
+       43 GETTABLEKS                       R7 R7 K10 ["movementSettings"]
+       45 CALL                             R6 1 1
+       46 NEWCLOSURE                       R7 P0
+       47 CAPTURE                          UPVAL U6
+       48 CAPTURE                          UPVAL U7
+       49 CAPTURE                          UPVAL U3
+       50 CAPTURE                          VAL R3
+       51 CAPTURE                          UPVAL U8
+       52 CAPTURE                          VAL R5
+       53 CAPTURE                          VAL R1
+       54 CAPTURE                          VAL R6
+       55 CAPTURE                          UPVAL U9
+       56 CAPTURE                          VAL R2
+       57 CAPTURE                          VAL R0
+       58 GETUPVAL                         R8 6
+       59 GETUPVAL                         R9 10
+       60 DUPTABLE                         R10 K12 [{"OnFocusLost"}]
+       61 GETTABLEKS                       R11 R0 K13 ["close"]
+       63 SETTABLEKS                       R11 R10 K11 ["OnFocusLost"]
+       65 GETUPVAL                         R11 6
+       66 GETUPVAL                         R12 7
+       67 NEWTABLE                         R13 8 0
+       69 GETUPVAL                         R14 3
+       70 GETTABLEKS                       R14 R14 K14 ["Tag"]
+       72 LOADK                            R15 K15 ["RadioButtonContainer X-Column AvatarTypeDropdownList"]
+       73 SETTABLE                         R15 R13 R14
+       74 GETIMPORT                        R14 K18 [Vector2.new]
+       76 LOADN                            R15 1
+       77 LOADN                            R16 0
+       78 CALL                             R14 2 1
+       79 SETTABLEKS                       R14 R13 K19 ["AnchorPoint"]
+       81 GETIMPORT                        R14 K22 [UDim2.fromOffset]
+       83 LOADN                            R15 200
+       84 LOADN                            R16 0
+       85 CALL                             R14 2 1
+       86 SETTABLEKS                       R14 R13 K23 ["Size"]
+       88 GETIMPORT                        R14 K27 [Enum.AutomaticSize.Y]
+       90 SETTABLEKS                       R14 R13 K25 ["AutomaticSize"]
+       92 GETIMPORT                        R14 K28 [UDim2.new]
+       94 LOADN                            R15 1
+       95 LOADN                            R16 -48
+       96 LOADN                            R17 0
+       97 LOADN                            R18 36
+       98 CALL                             R14 4 1
+       99 SETTABLEKS                       R14 R13 K29 ["Position"]
+      101 DUPTABLE                         R14 K34 [{"R15Only", "R6Only", "R15AndR6", "LockedNote"}]
+      102 MOVE                             R15 R7
+      103 GETIMPORT                        R16 K37 [Enum.GameAvatarType.R15]
+      105 LOADK                            R17 K30 ["R15Only"]
+      106 CALL                             R15 2 1
+      107 SETTABLEKS                       R15 R14 K30 ["R15Only"]
+      109 MOVE                             R15 R7
+      110 GETIMPORT                        R16 K39 [Enum.GameAvatarType.R6]
+      112 LOADK                            R17 K31 ["R6Only"]
+      113 CALL                             R15 2 1
+      114 SETTABLEKS                       R15 R14 K31 ["R6Only"]
+      116 MOVE                             R15 R7
+      117 GETIMPORT                        R16 K41 [Enum.GameAvatarType.PlayerChoice]
+      119 LOADK                            R17 K32 ["R15AndR6"]
+      120 CALL                             R15 2 1
+      121 SETTABLEKS                       R15 R14 K32 ["R15AndR6"]
+      123 MOVE                             R15 R6
+      124 JUMPIFNOT                        R15 ; [+15]
+      125 GETUPVAL                         R15 6
+      126 GETUPVAL                         R16 11
+      127 DUPTABLE                         R17 K44 [{"layoutOrder", "reason"}]
+      128 MOVE                             R18 R3
+      129 CALL                             R18 0 1
+      130 SETTABLEKS                       R18 R17 K42 ["layoutOrder"]
+      132 LOADK                            R20 K45 ["MovementSettings"]
+      133 LOADK                            R21 K46 ["LockedByHighFidelityMotion"]
+      134 NAMECALL                         R18 R1 K47 ["getText"]
+      136 CALL                             R18 3 1
+      137 SETTABLEKS                       R18 R17 K43 ["reason"]
+      139 CALL                             R15 2 1
+      140 SETTABLEKS                       R15 R14 K33 ["LockedNote"]
+      142 CALL                             R11 3 -1
+      143 CALL                             R8 -1 -1
+      144 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -176,49 +208,61 @@ MAIN:
        22 GETTABLEKS                       R3 R3 K11 ["Framework"]
        24 CALL                             R2 1 1
        25 GETIMPORT                        R3 K5 [require]
-       27 GETTABLEKS                       R4 R0 K10 ["Packages"]
-       29 GETTABLEKS                       R4 R4 K12 ["React"]
-       31 CALL                             R3 1 1
-       32 GETIMPORT                        R4 K5 [require]
-       34 GETTABLEKS                       R5 R0 K10 ["Packages"]
-       36 GETTABLEKS                       R5 R5 K13 ["ReactUtils"]
-       38 CALL                             R4 1 1
-       39 GETTABLEKS                       R5 R4 K14 ["createNextOrder"]
-       41 GETTABLEKS                       R6 R2 K15 ["ContextServices"]
-       43 GETTABLEKS                       R7 R6 K16 ["Localization"]
-       45 GETIMPORT                        R8 K5 [require]
-       47 GETTABLEKS                       R9 R0 K6 ["Src"]
-       49 GETTABLEKS                       R9 R9 K17 ["Util"]
-       51 GETTABLEKS                       R9 R9 K18 ["Telemetry"]
-       53 GETTABLEKS                       R9 R9 K19 ["TelemetryContext"]
-       55 CALL                             R8 1 1
-       56 GETTABLEKS                       R9 R2 K20 ["UI"]
-       58 GETTABLEKS                       R10 R9 K21 ["Pane"]
-       60 GETTABLEKS                       R11 R9 K22 ["RadioButton"]
-       62 GETTABLEKS                       R12 R9 K23 ["CaptureFocus"]
-       64 GETTABLEKS                       R13 R3 K24 ["createElement"]
-       66 NEWTABLE                         R14 4 0
-       68 GETIMPORT                        R15 K28 [Enum.GameAvatarType.R15]
-       70 GETTABLEKS                       R15 R15 K29 ["Name"]
-       72 GETIMPORT                        R16 K28 [Enum.GameAvatarType.R15]
-       74 SETTABLE                         R16 R14 R15
-       75 GETIMPORT                        R15 K31 [Enum.GameAvatarType.R6]
-       77 GETTABLEKS                       R15 R15 K29 ["Name"]
-       79 GETIMPORT                        R16 K31 [Enum.GameAvatarType.R6]
-       81 SETTABLE                         R16 R14 R15
-       82 GETIMPORT                        R15 K33 [Enum.GameAvatarType.PlayerChoice]
-       84 GETTABLEKS                       R15 R15 K29 ["Name"]
-       86 GETIMPORT                        R16 K33 [Enum.GameAvatarType.PlayerChoice]
-       88 SETTABLE                         R16 R14 R15
-       89 DUPCLOSURE                       R15 K34 [PROTO_2]
-       90 CAPTURE                          VAL R7
-       91 CAPTURE                          VAL R8
-       92 CAPTURE                          VAL R5
-       93 CAPTURE                          VAL R3
-       94 CAPTURE                          VAL R1
-       95 CAPTURE                          VAL R13
-       96 CAPTURE                          VAL R10
-       97 CAPTURE                          VAL R11
-       98 CAPTURE                          VAL R14
-       99 CAPTURE                          VAL R12
-      100 RETURN                           R15 1
+       27 GETTABLEKS                       R4 R0 K6 ["Src"]
+       29 GETTABLEKS                       R4 R4 K7 ["Components"]
+       31 GETTABLEKS                       R4 R4 K12 ["LockedNote"]
+       33 CALL                             R3 1 1
+       34 GETIMPORT                        R4 K5 [require]
+       36 GETTABLEKS                       R5 R0 K10 ["Packages"]
+       38 GETTABLEKS                       R5 R5 K13 ["React"]
+       40 CALL                             R4 1 1
+       41 GETIMPORT                        R5 K5 [require]
+       43 GETTABLEKS                       R6 R0 K10 ["Packages"]
+       45 GETTABLEKS                       R6 R6 K14 ["ReactUtils"]
+       47 CALL                             R5 1 1
+       48 GETTABLEKS                       R6 R5 K15 ["createNextOrder"]
+       50 GETIMPORT                        R7 K5 [require]
+       52 GETTABLEKS                       R8 R0 K6 ["Src"]
+       54 GETTABLEKS                       R8 R8 K16 ["Util"]
+       56 GETTABLEKS                       R8 R8 K17 ["motionSystemUtil"]
+       58 CALL                             R7 1 1
+       59 GETTABLEKS                       R8 R2 K18 ["ContextServices"]
+       61 GETTABLEKS                       R9 R8 K19 ["Localization"]
+       63 GETIMPORT                        R10 K5 [require]
+       65 GETTABLEKS                       R11 R0 K6 ["Src"]
+       67 GETTABLEKS                       R11 R11 K16 ["Util"]
+       69 GETTABLEKS                       R11 R11 K20 ["Telemetry"]
+       71 GETTABLEKS                       R11 R11 K21 ["TelemetryContext"]
+       73 CALL                             R10 1 1
+       74 GETTABLEKS                       R11 R2 K22 ["UI"]
+       76 GETTABLEKS                       R12 R11 K23 ["Pane"]
+       78 GETTABLEKS                       R13 R11 K24 ["RadioButton"]
+       80 GETTABLEKS                       R14 R11 K25 ["CaptureFocus"]
+       82 GETTABLEKS                       R15 R4 K26 ["createElement"]
+       84 NEWTABLE                         R16 4 0
+       86 GETIMPORT                        R17 K30 [Enum.GameAvatarType.R15]
+       88 GETTABLEKS                       R17 R17 K31 ["Name"]
+       90 GETIMPORT                        R18 K30 [Enum.GameAvatarType.R15]
+       92 SETTABLE                         R18 R16 R17
+       93 GETIMPORT                        R17 K33 [Enum.GameAvatarType.R6]
+       95 GETTABLEKS                       R17 R17 K31 ["Name"]
+       97 GETIMPORT                        R18 K33 [Enum.GameAvatarType.R6]
+       99 SETTABLE                         R18 R16 R17
+      100 GETIMPORT                        R17 K35 [Enum.GameAvatarType.PlayerChoice]
+      102 GETTABLEKS                       R17 R17 K31 ["Name"]
+      104 GETIMPORT                        R18 K35 [Enum.GameAvatarType.PlayerChoice]
+      106 SETTABLE                         R18 R16 R17
+      107 DUPCLOSURE                       R17 K36 [PROTO_2]
+      108 CAPTURE                          VAL R9
+      109 CAPTURE                          VAL R10
+      110 CAPTURE                          VAL R6
+      111 CAPTURE                          VAL R4
+      112 CAPTURE                          VAL R1
+      113 CAPTURE                          VAL R7
+      114 CAPTURE                          VAL R15
+      115 CAPTURE                          VAL R12
+      116 CAPTURE                          VAL R13
+      117 CAPTURE                          VAL R16
+      118 CAPTURE                          VAL R14
+      119 CAPTURE                          VAL R3
+      120 RETURN                           R17 1

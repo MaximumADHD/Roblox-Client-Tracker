@@ -24,52 +24,48 @@ PROTO_0:
        32 LOADK                            R7 K8 ["TextLabel"]
        33 DUPTABLE                         R8 K23 [{["LayoutOrder"], ["Size"], ["Text"], ["TextScaled"] = True, ["TextSize"] = 20, ["Font"], ["TextColor3"], ["BackgroundTransparency"] = 1, ["TextXAlignment"], ["TextYAlignment"], ["TextStrokeTransparency"] = 0}]
        34 SETTABLEKS                       R4 R8 K6 ["LayoutOrder"]
-       36 GETIMPORT                        R9 K26 [UDim2.new]
+       36 GETIMPORT                        R9 K26 [UDim2.fromScale]
        38 LOADN                            R10 1
-       39 LOADN                            R11 0
-       40 GETTABLEKS                       R14 R0 K0 ["TagName"]
-       42 LENGTH                           R13 R14
-       43 DIVRK                            R12 K18 [1] R13
-       44 LOADN                            R13 0
-       45 CALL                             R9 4 1
-       46 SETTABLEKS                       R9 R8 K9 ["Size"]
-       48 SETTABLEKS                       R5 R8 K10 ["Text"]
-       50 GETIMPORT                        R9 K28 [Enum.Font.SourceSansBold]
-       52 SETTABLEKS                       R9 R8 K15 ["Font"]
-       54 GETUPVAL                         R9 1
-       55 GETTABLEKS                       R9 R9 K29 ["White"]
-       57 SETTABLEKS                       R9 R8 K16 ["TextColor3"]
-       59 GETIMPORT                        R9 K31 [Enum.TextXAlignment.Left]
-       61 SETTABLEKS                       R9 R8 K19 ["TextXAlignment"]
-       63 GETIMPORT                        R9 K33 [Enum.TextYAlignment.Bottom]
-       65 SETTABLEKS                       R9 R8 K20 ["TextYAlignment"]
-       67 CALL                             R6 2 1
-       68 SETTABLE                         R6 R1 R5
-       69 FORNLOOP                         R2
-       70 GETUPVAL                         R2 0
-       71 GETTABLEKS                       R2 R2 K1 ["createElement"]
-       73 LOADK                            R3 K34 ["BillboardGui"]
-       74 DUPTABLE                         R4 K40 [{["Adornee"], ["Size"], ["SizeOffset"], ["ExtentsOffsetWorldSpace"] = {1, 1, 1}, ["AlwaysOnTop"]}]
-       75 GETTABLEKS                       R5 R0 K35 ["Adornee"]
-       77 SETTABLEKS                       R5 R4 K35 ["Adornee"]
-       79 GETIMPORT                        R5 K26 [UDim2.new]
-       81 LOADN                            R6 10
-       82 LOADN                            R7 0
-       83 GETTABLEKS                       R9 R0 K0 ["TagName"]
-       85 LENGTH                           R8 R9
-       86 LOADN                            R9 0
-       87 CALL                             R5 4 1
-       88 SETTABLEKS                       R5 R4 K9 ["Size"]
-       90 GETIMPORT                        R5 K42 [Vector2.new]
-       92 LOADK                            R6 K43 [0.5]
-       93 LOADK                            R7 K43 [0.5]
-       94 CALL                             R5 2 1
-       95 SETTABLEKS                       R5 R4 K36 ["SizeOffset"]
-       97 GETTABLEKS                       R5 R0 K39 ["AlwaysOnTop"]
-       99 SETTABLEKS                       R5 R4 K39 ["AlwaysOnTop"]
-      101 MOVE                             R5 R1
-      102 CALL                             R2 3 -1
-      103 RETURN                           R2 -1
+       39 GETTABLEKS                       R13 R0 K0 ["TagName"]
+       41 LENGTH                           R12 R13
+       42 DIVRK                            R11 K18 [1] R12
+       43 CALL                             R9 2 1
+       44 SETTABLEKS                       R9 R8 K9 ["Size"]
+       46 SETTABLEKS                       R5 R8 K10 ["Text"]
+       48 GETIMPORT                        R9 K28 [Enum.Font.SourceSansBold]
+       50 SETTABLEKS                       R9 R8 K15 ["Font"]
+       52 GETUPVAL                         R9 1
+       53 GETTABLEKS                       R9 R9 K29 ["White"]
+       55 SETTABLEKS                       R9 R8 K16 ["TextColor3"]
+       57 GETIMPORT                        R9 K31 [Enum.TextXAlignment.Left]
+       59 SETTABLEKS                       R9 R8 K19 ["TextXAlignment"]
+       61 GETIMPORT                        R9 K33 [Enum.TextYAlignment.Bottom]
+       63 SETTABLEKS                       R9 R8 K20 ["TextYAlignment"]
+       65 CALL                             R6 2 1
+       66 SETTABLE                         R6 R1 R5
+       67 FORNLOOP                         R2
+       68 GETUPVAL                         R2 0
+       69 GETTABLEKS                       R2 R2 K1 ["createElement"]
+       71 LOADK                            R3 K34 ["BillboardGui"]
+       72 DUPTABLE                         R4 K40 [{["Adornee"], ["Size"], ["SizeOffset"], ["ExtentsOffsetWorldSpace"] = {1, 1, 1}, ["AlwaysOnTop"]}]
+       73 GETTABLEKS                       R5 R0 K35 ["Adornee"]
+       75 SETTABLEKS                       R5 R4 K35 ["Adornee"]
+       77 GETIMPORT                        R5 K26 [UDim2.fromScale]
+       79 LOADN                            R6 10
+       80 GETTABLEKS                       R8 R0 K0 ["TagName"]
+       82 LENGTH                           R7 R8
+       83 CALL                             R5 2 1
+       84 SETTABLEKS                       R5 R4 K9 ["Size"]
+       86 GETIMPORT                        R5 K43 [Vector2.new]
+       88 LOADK                            R6 K44 [0.5]
+       89 LOADK                            R7 K44 [0.5]
+       90 CALL                             R5 2 1
+       91 SETTABLEKS                       R5 R4 K36 ["SizeOffset"]
+       93 GETTABLEKS                       R5 R0 K39 ["AlwaysOnTop"]
+       95 SETTABLEKS                       R5 R4 K39 ["AlwaysOnTop"]
+       97 MOVE                             R5 R1
+       98 CALL                             R2 3 -1
+       99 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

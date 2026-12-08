@@ -997,30 +997,28 @@ PROTO_27:
       160 NEWTABLE                         R14 4 0
       162 LOADN                            R15 2
       163 SETTABLEKS                       R15 R14 K17 ["LayoutOrder"]
-      165 GETIMPORT                        R15 K48 [UDim2.new]
+      165 GETIMPORT                        R15 K49 [UDim2.fromScale]
       167 LOADN                            R16 1
-      168 LOADN                            R17 0
-      169 LOADN                            R18 1
-      170 LOADN                            R19 0
-      171 CALL                             R15 4 1
-      172 SETTABLEKS                       R15 R14 K49 ["Size"]
-      174 GETUPVAL                         R15 1
-      175 GETTABLEKS                       R15 R15 K8 ["Tag"]
-      177 LOADK                            R16 K50 ["FlexFill"]
-      178 SETTABLE                         R16 R14 R15
-      179 DUPTABLE                         R15 K51 [{"StyleRule"}]
-      180 GETUPVAL                         R16 1
-      181 GETTABLEKS                       R16 R16 K12 ["createElement"]
-      183 GETUPVAL                         R17 7
-      184 DUPTABLE                         R18 K53 [{"RootInstance"}]
-      185 GETTABLEKS                       R19 R2 K23 ["StyleRule"]
-      187 SETTABLEKS                       R19 R18 K52 ["RootInstance"]
-      189 CALL                             R16 2 1
-      190 SETTABLEKS                       R16 R15 K23 ["StyleRule"]
-      192 CALL                             R12 3 1
-      193 SETTABLEKS                       R12 R11 K15 ["ScrollingView"]
-      195 CALL                             R8 3 -1
-      196 RETURN                           R8 -1
+      168 LOADN                            R17 1
+      169 CALL                             R15 2 1
+      170 SETTABLEKS                       R15 R14 K50 ["Size"]
+      172 GETUPVAL                         R15 1
+      173 GETTABLEKS                       R15 R15 K8 ["Tag"]
+      175 LOADK                            R16 K51 ["FlexFill"]
+      176 SETTABLE                         R16 R14 R15
+      177 DUPTABLE                         R15 K52 [{"StyleRule"}]
+      178 GETUPVAL                         R16 1
+      179 GETTABLEKS                       R16 R16 K12 ["createElement"]
+      181 GETUPVAL                         R17 7
+      182 DUPTABLE                         R18 K54 [{"RootInstance"}]
+      183 GETTABLEKS                       R19 R2 K23 ["StyleRule"]
+      185 SETTABLEKS                       R19 R18 K53 ["RootInstance"]
+      187 CALL                             R16 2 1
+      188 SETTABLEKS                       R16 R15 K23 ["StyleRule"]
+      190 CALL                             R12 3 1
+      191 SETTABLEKS                       R12 R11 K15 ["ScrollingView"]
+      193 CALL                             R8 3 -1
+      194 RETURN                           R8 -1
 
 PROTO_28:
         0 NEWTABLE                         R1 0 0

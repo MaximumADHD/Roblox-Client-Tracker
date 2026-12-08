@@ -217,13 +217,15 @@ PROTO_5:
         0 GETIMPORT                        R0 K2 [Instance.new]
         2 LOADK                            R1 K3 ["ScreenGui"]
         3 GETIMPORT                        R2 K5 [game]
-        5 GETTABLEKS                       R2 R2 K6 ["CoreGui"]
-        7 CALL                             R0 2 1
-        8 LOADK                            R1 K7 ["PluginMockGui"]
-        9 SETTABLEKS                       R1 R0 K8 ["Name"]
-       11 GETIMPORT                        R1 K12 [Enum.ZIndexBehavior.Sibling]
-       13 SETTABLEKS                       R1 R0 K10 ["ZIndexBehavior"]
-       15 RETURN                           R0 1
+        5 LOADK                            R4 K6 ["CoreGui"]
+        6 NAMECALL                         R2 R2 K7 ["GetService"]
+        8 CALL                             R2 2 -1
+        9 CALL                             R0 -1 1
+       10 LOADK                            R1 K8 ["PluginMockGui"]
+       11 SETTABLEKS                       R1 R0 K9 ["Name"]
+       13 GETIMPORT                        R1 K13 [Enum.ZIndexBehavior.Sibling]
+       15 SETTABLEKS                       R1 R0 K11 ["ZIndexBehavior"]
+       17 RETURN                           R0 1
 
 PROTO_6:
         0 GETUPVAL                         R1 0
@@ -236,15 +238,17 @@ PROTO_6:
         9 GETIMPORT                        R3 K5 [Instance.new]
        11 LOADK                            R4 K6 ["ScreenGui"]
        12 GETIMPORT                        R5 K8 [game]
-       14 GETTABLEKS                       R5 R5 K9 ["CoreGui"]
-       16 CALL                             R3 2 1
-       17 LOADK                            R4 K10 ["PluginMockGui"]
-       18 SETTABLEKS                       R4 R3 K11 ["Name"]
-       20 GETIMPORT                        R4 K15 [Enum.ZIndexBehavior.Sibling]
-       22 SETTABLEKS                       R4 R3 K13 ["ZIndexBehavior"]
-       24 MOVE                             R4 R0
-       25 CALL                             R1 3 0
-       26 RETURN                           R0 0
+       14 LOADK                            R7 K9 ["CoreGui"]
+       15 NAMECALL                         R5 R5 K10 ["GetService"]
+       17 CALL                             R5 2 -1
+       18 CALL                             R3 -1 1
+       19 LOADK                            R4 K11 ["PluginMockGui"]
+       20 SETTABLEKS                       R4 R3 K12 ["Name"]
+       22 GETIMPORT                        R4 K16 [Enum.ZIndexBehavior.Sibling]
+       24 SETTABLEKS                       R4 R3 K14 ["ZIndexBehavior"]
+       26 MOVE                             R4 R0
+       27 CALL                             R1 3 0
+       28 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

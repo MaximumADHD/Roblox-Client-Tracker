@@ -64,7 +64,7 @@ PROTO_3:
        36 GETTABLEKS                       R6 R1 K14 ["TableEntryHover"]
        38 LOADNIL                          R7
        39 GETTABLEKS                       R8 R0 K15 ["ShouldShowCheckbox"]
-       41 JUMPIFNOT                        R8 ; [+97]
+       41 JUMPIFNOT                        R8 ; [+93]
        42 DUPTABLE                         R8 K18 [{"Padding", "Button"}]
        43 GETUPVAL                         R9 0
        44 GETTABLEKS                       R9 R9 K19 ["createElement"]
@@ -101,102 +101,96 @@ PROTO_3:
        88 JUMP                             ; [+2]
        89 GETTABLEKS                       R12 R2 K31 ["CheckboxUncheckedImage"]
        91 SETTABLEKS                       R12 R11 K32 ["Image"]
-       93 GETIMPORT                        R12 K34 [UDim2.new]
+       93 GETIMPORT                        R12 K35 [UDim2.fromScale]
        95 LOADN                            R13 1
-       96 LOADN                            R14 0
-       97 LOADN                            R15 1
-       98 LOADN                            R16 0
-       99 CALL                             R12 4 1
-      100 SETTABLEKS                       R12 R11 K35 ["Size"]
-      102 GETIMPORT                        R12 K39 [Enum.SizeConstraint.RelativeYY]
-      104 SETTABLEKS                       R12 R11 K37 ["SizeConstraint"]
-      106 GETIMPORT                        R12 K41 [Vector2.new]
-      108 LOADK                            R13 K42 [0.5]
-      109 LOADK                            R14 K42 [0.5]
-      110 CALL                             R12 2 1
-      111 SETTABLEKS                       R12 R11 K43 ["AnchorPoint"]
-      113 GETIMPORT                        R12 K34 [UDim2.new]
-      115 LOADK                            R13 K42 [0.5]
-      116 LOADN                            R14 0
-      117 LOADK                            R15 K42 [0.5]
-      118 LOADN                            R16 0
-      119 CALL                             R12 4 1
-      120 SETTABLEKS                       R12 R11 K44 ["Position"]
-      122 LOADN                            R12 1
-      123 SETTABLEKS                       R12 R11 K45 ["BackgroundTransparency"]
-      125 GETUPVAL                         R12 0
-      126 GETTABLEKS                       R12 R12 K46 ["Event"]
-      128 GETTABLEKS                       R12 R12 K47 ["Activated"]
-      130 NEWCLOSURE                       R13 P0
-      131 CAPTURE                          VAL R3
-      132 CAPTURE                          VAL R4
-      133 SETTABLE                         R13 R11 R12
-      134 CALL                             R9 2 1
-      135 SETTABLEKS                       R9 R8 K17 ["Button"]
-      137 MOVE                             R7 R8
-      138 JUMP                             ; [+39]
-      139 DUPTABLE                         R8 K49 [{"Dash"}]
-      140 GETUPVAL                         R9 0
-      141 GETTABLEKS                       R9 R9 K19 ["createElement"]
-      143 LOADK                            R10 K50 ["Frame"]
-      144 DUPTABLE                         R11 K54 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundColor3"], ["AnchorPoint"], ["Position"]}]
-      145 GETIMPORT                        R12 K34 [UDim2.new]
-      147 LOADK                            R13 K55 [0.25]
-      148 LOADN                            R14 0
-      149 LOADN                            R15 0
-      150 LOADN                            R16 2
-      151 CALL                             R12 4 1
-      152 SETTABLEKS                       R12 R11 K35 ["Size"]
-      154 GETTABLEKS                       R12 R2 K56 ["NoCheckboxPanelColor"]
-      156 SETTABLEKS                       R12 R11 K53 ["BackgroundColor3"]
-      158 GETIMPORT                        R12 K41 [Vector2.new]
-      160 LOADK                            R13 K42 [0.5]
-      161 LOADK                            R14 K42 [0.5]
-      162 CALL                             R12 2 1
-      163 SETTABLEKS                       R12 R11 K43 ["AnchorPoint"]
-      165 GETIMPORT                        R12 K34 [UDim2.new]
-      167 LOADK                            R13 K42 [0.5]
-      168 LOADN                            R14 0
-      169 LOADK                            R15 K42 [0.5]
-      170 LOADN                            R16 0
-      171 CALL                             R12 4 1
-      172 SETTABLEKS                       R12 R11 K44 ["Position"]
-      174 CALL                             R9 2 1
-      175 SETTABLEKS                       R9 R8 K48 ["Dash"]
-      177 MOVE                             R7 R8
-      178 GETUPVAL                         R8 0
-      179 GETTABLEKS                       R8 R8 K19 ["createElement"]
-      181 LOADK                            R9 K50 ["Frame"]
-      182 NEWTABLE                         R10 8 0
-      184 GETTABLEKS                       R11 R0 K57 ["LayoutOrder"]
-      186 SETTABLEKS                       R11 R10 K57 ["LayoutOrder"]
-      188 GETUPVAL                         R11 1
-      189 GETTABLEKS                       R11 R11 K58 ["GridCellSize"]
-      191 SETTABLEKS                       R11 R10 K35 ["Size"]
-      193 LOADN                            R11 1
-      194 SETTABLEKS                       R11 R10 K51 ["BorderSizePixel"]
-      196 GETTABLEKS                       R11 R2 K59 ["Border"]
-      198 SETTABLEKS                       R11 R10 K60 ["BorderColor3"]
-      200 SETTABLEKS                       R6 R10 K53 ["BackgroundColor3"]
-      202 GETUPVAL                         R11 0
-      203 GETTABLEKS                       R11 R11 K46 ["Event"]
-      205 GETTABLEKS                       R11 R11 K61 ["MouseEnter"]
-      207 NEWCLOSURE                       R12 P1
-      208 CAPTURE                          VAL R0
-      209 CAPTURE                          VAL R4
-      210 CAPTURE                          VAL R3
-      211 SETTABLE                         R12 R10 R11
-      212 GETUPVAL                         R11 0
-      213 GETTABLEKS                       R11 R11 K46 ["Event"]
-      215 GETTABLEKS                       R11 R11 K62 ["MouseLeave"]
-      217 NEWCLOSURE                       R12 P2
-      218 CAPTURE                          VAL R0
-      219 CAPTURE                          VAL R4
-      220 CAPTURE                          VAL R3
-      221 SETTABLE                         R12 R10 R11
-      222 MOVE                             R11 R7
-      223 CALL                             R8 3 -1
-      224 RETURN                           R8 -1
+       96 LOADN                            R14 1
+       97 CALL                             R12 2 1
+       98 SETTABLEKS                       R12 R11 K36 ["Size"]
+      100 GETIMPORT                        R12 K40 [Enum.SizeConstraint.RelativeYY]
+      102 SETTABLEKS                       R12 R11 K38 ["SizeConstraint"]
+      104 GETIMPORT                        R12 K42 [Vector2.new]
+      106 LOADK                            R13 K43 [0.5]
+      107 LOADK                            R14 K43 [0.5]
+      108 CALL                             R12 2 1
+      109 SETTABLEKS                       R12 R11 K44 ["AnchorPoint"]
+      111 GETIMPORT                        R12 K35 [UDim2.fromScale]
+      113 LOADK                            R13 K43 [0.5]
+      114 LOADK                            R14 K43 [0.5]
+      115 CALL                             R12 2 1
+      116 SETTABLEKS                       R12 R11 K45 ["Position"]
+      118 LOADN                            R12 1
+      119 SETTABLEKS                       R12 R11 K46 ["BackgroundTransparency"]
+      121 GETUPVAL                         R12 0
+      122 GETTABLEKS                       R12 R12 K47 ["Event"]
+      124 GETTABLEKS                       R12 R12 K48 ["Activated"]
+      126 NEWCLOSURE                       R13 P0
+      127 CAPTURE                          VAL R3
+      128 CAPTURE                          VAL R4
+      129 SETTABLE                         R13 R11 R12
+      130 CALL                             R9 2 1
+      131 SETTABLEKS                       R9 R8 K17 ["Button"]
+      133 MOVE                             R7 R8
+      134 JUMP                             ; [+37]
+      135 DUPTABLE                         R8 K50 [{"Dash"}]
+      136 GETUPVAL                         R9 0
+      137 GETTABLEKS                       R9 R9 K19 ["createElement"]
+      139 LOADK                            R10 K51 ["Frame"]
+      140 DUPTABLE                         R11 K55 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundColor3"], ["AnchorPoint"], ["Position"]}]
+      141 GETIMPORT                        R12 K56 [UDim2.new]
+      143 LOADK                            R13 K57 [0.25]
+      144 LOADN                            R14 0
+      145 LOADN                            R15 0
+      146 LOADN                            R16 2
+      147 CALL                             R12 4 1
+      148 SETTABLEKS                       R12 R11 K36 ["Size"]
+      150 GETTABLEKS                       R12 R2 K58 ["NoCheckboxPanelColor"]
+      152 SETTABLEKS                       R12 R11 K54 ["BackgroundColor3"]
+      154 GETIMPORT                        R12 K42 [Vector2.new]
+      156 LOADK                            R13 K43 [0.5]
+      157 LOADK                            R14 K43 [0.5]
+      158 CALL                             R12 2 1
+      159 SETTABLEKS                       R12 R11 K44 ["AnchorPoint"]
+      161 GETIMPORT                        R12 K35 [UDim2.fromScale]
+      163 LOADK                            R13 K43 [0.5]
+      164 LOADK                            R14 K43 [0.5]
+      165 CALL                             R12 2 1
+      166 SETTABLEKS                       R12 R11 K45 ["Position"]
+      168 CALL                             R9 2 1
+      169 SETTABLEKS                       R9 R8 K49 ["Dash"]
+      171 MOVE                             R7 R8
+      172 GETUPVAL                         R8 0
+      173 GETTABLEKS                       R8 R8 K19 ["createElement"]
+      175 LOADK                            R9 K51 ["Frame"]
+      176 NEWTABLE                         R10 8 0
+      178 GETTABLEKS                       R11 R0 K59 ["LayoutOrder"]
+      180 SETTABLEKS                       R11 R10 K59 ["LayoutOrder"]
+      182 GETUPVAL                         R11 1
+      183 GETTABLEKS                       R11 R11 K60 ["GridCellSize"]
+      185 SETTABLEKS                       R11 R10 K36 ["Size"]
+      187 LOADN                            R11 1
+      188 SETTABLEKS                       R11 R10 K52 ["BorderSizePixel"]
+      190 GETTABLEKS                       R11 R2 K61 ["Border"]
+      192 SETTABLEKS                       R11 R10 K62 ["BorderColor3"]
+      194 SETTABLEKS                       R6 R10 K54 ["BackgroundColor3"]
+      196 GETUPVAL                         R11 0
+      197 GETTABLEKS                       R11 R11 K47 ["Event"]
+      199 GETTABLEKS                       R11 R11 K63 ["MouseEnter"]
+      201 NEWCLOSURE                       R12 P1
+      202 CAPTURE                          VAL R0
+      203 CAPTURE                          VAL R4
+      204 CAPTURE                          VAL R3
+      205 SETTABLE                         R12 R10 R11
+      206 GETUPVAL                         R11 0
+      207 GETTABLEKS                       R11 R11 K47 ["Event"]
+      209 GETTABLEKS                       R11 R11 K64 ["MouseLeave"]
+      211 NEWCLOSURE                       R12 P2
+      212 CAPTURE                          VAL R0
+      213 CAPTURE                          VAL R4
+      214 CAPTURE                          VAL R3
+      215 SETTABLE                         R12 R10 R11
+      216 MOVE                             R11 R7
+      217 CALL                             R8 3 -1
+      218 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -38,23 +38,21 @@ PROTO_0:
        58 LOADN                            R20 0
        59 CALL                             R16 4 1
        60 SETTABLEKS                       R16 R15 K2 ["Size"]
-       62 GETIMPORT                        R16 K31 [UDim2.new]
-       64 LOADK                            R17 K32 [0.5]
+       62 GETIMPORT                        R16 K33 [UDim2.fromScale]
+       64 LOADK                            R17 K34 [0.5]
        65 LOADN                            R18 0
-       66 LOADN                            R19 0
-       67 LOADN                            R20 0
-       68 CALL                             R16 4 1
-       69 SETTABLEKS                       R16 R15 K3 ["Position"]
-       71 GETIMPORT                        R16 K34 [Vector2.new]
-       73 LOADK                            R17 K32 [0.5]
-       74 LOADN                            R18 0
-       75 CALL                             R16 2 1
-       76 SETTABLEKS                       R16 R15 K25 ["AnchorPoint"]
-       78 SETTABLEKS                       R5 R15 K4 ["ZIndex"]
-       80 CALL                             R13 2 1
-       81 SETTABLEKS                       R13 R12 K14 ["Bar"]
-       83 CALL                             R9 3 -1
-       84 RETURN                           R9 -1
+       66 CALL                             R16 2 1
+       67 SETTABLEKS                       R16 R15 K3 ["Position"]
+       69 GETIMPORT                        R16 K36 [Vector2.new]
+       71 LOADK                            R17 K34 [0.5]
+       72 LOADN                            R18 0
+       73 CALL                             R16 2 1
+       74 SETTABLEKS                       R16 R15 K25 ["AnchorPoint"]
+       76 SETTABLEKS                       R5 R15 K4 ["ZIndex"]
+       78 CALL                             R13 2 1
+       79 SETTABLEKS                       R13 R12 K14 ["Bar"]
+       81 CALL                             R9 3 -1
+       82 RETURN                           R9 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -182,7 +182,7 @@ PROTO_9:
         9 NAMECALL                         R1 R1 K3 ["Connect"]
        11 CALL                             R1 2 0
        12 GETUPVAL                         R1 1
-       13 NAMECALL                         R1 R1 K4 ["getStartupAssetId"]
+       13 NAMECALL                         R1 R1 K4 ["GetStartupAssetId"]
        15 CALL                             R1 1 1
        16 JUMPIFNOT                        R1 ; [+9]
        17 LENGTH                           R2 R1

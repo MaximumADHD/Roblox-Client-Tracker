@@ -37,43 +37,41 @@ PROTO_3:
         8 DUPTABLE                         R5 K8 [{["AutomaticSize"], ["BackgroundTransparency"] = 1, ["Size"]}]
         9 GETIMPORT                        R6 K11 [Enum.AutomaticSize.Y]
        11 SETTABLEKS                       R6 R5 K4 ["AutomaticSize"]
-       13 GETIMPORT                        R6 K14 [UDim2.new]
+       13 GETIMPORT                        R6 K14 [UDim2.fromScale]
        15 LOADN                            R7 1
        16 LOADN                            R8 0
-       17 LOADN                            R9 0
-       18 LOADN                            R10 0
-       19 CALL                             R6 4 1
-       20 SETTABLEKS                       R6 R5 K7 ["Size"]
-       22 DUPTABLE                         R6 K17 [{"Button", "SearchOption"}]
-       23 GETUPVAL                         R7 0
-       24 GETTABLEKS                       R7 R7 K2 ["createElement"]
-       26 LOADK                            R8 K18 ["TextButton"]
-       27 NEWTABLE                         R9 4 0
-       29 GETIMPORT                        R10 K20 [UDim2.fromOffset]
-       31 LOADN                            R11 200
-       32 LOADN                            R12 50
-       33 CALL                             R10 2 1
-       34 SETTABLEKS                       R10 R9 K7 ["Size"]
-       36 LOADK                            R10 K21 ["Click to View Component"]
-       37 SETTABLEKS                       R10 R9 K22 ["Text"]
-       39 GETUPVAL                         R10 0
-       40 GETTABLEKS                       R10 R10 K23 ["Event"]
-       42 GETTABLEKS                       R10 R10 K24 ["Activated"]
-       44 GETTABLEKS                       R11 R0 K25 ["toggleIsShowing"]
-       46 SETTABLE                         R11 R9 R10
-       47 CALL                             R7 2 1
-       48 SETTABLEKS                       R7 R6 K15 ["Button"]
-       50 GETTABLEKS                       R8 R2 K26 ["isShowing"]
-       52 JUMPIFNOT                        R8 ; [+8]
-       53 GETTABLEKS                       R7 R1 K27 ["OnRender"]
-       55 GETTABLEKS                       R8 R2 K26 ["isShowing"]
-       57 GETTABLEKS                       R9 R0 K25 ["toggleIsShowing"]
-       59 CALL                             R7 2 1
-       60 JUMP                             ; [+1]
-       61 LOADNIL                          R7
-       62 SETTABLEKS                       R7 R6 K16 ["SearchOption"]
-       64 CALL                             R3 3 -1
-       65 RETURN                           R3 -1
+       17 CALL                             R6 2 1
+       18 SETTABLEKS                       R6 R5 K7 ["Size"]
+       20 DUPTABLE                         R6 K17 [{"Button", "SearchOption"}]
+       21 GETUPVAL                         R7 0
+       22 GETTABLEKS                       R7 R7 K2 ["createElement"]
+       24 LOADK                            R8 K18 ["TextButton"]
+       25 NEWTABLE                         R9 4 0
+       27 GETIMPORT                        R10 K20 [UDim2.fromOffset]
+       29 LOADN                            R11 200
+       30 LOADN                            R12 50
+       31 CALL                             R10 2 1
+       32 SETTABLEKS                       R10 R9 K7 ["Size"]
+       34 LOADK                            R10 K21 ["Click to View Component"]
+       35 SETTABLEKS                       R10 R9 K22 ["Text"]
+       37 GETUPVAL                         R10 0
+       38 GETTABLEKS                       R10 R10 K23 ["Event"]
+       40 GETTABLEKS                       R10 R10 K24 ["Activated"]
+       42 GETTABLEKS                       R11 R0 K25 ["toggleIsShowing"]
+       44 SETTABLE                         R11 R9 R10
+       45 CALL                             R7 2 1
+       46 SETTABLEKS                       R7 R6 K15 ["Button"]
+       48 GETTABLEKS                       R8 R2 K26 ["isShowing"]
+       50 JUMPIFNOT                        R8 ; [+8]
+       51 GETTABLEKS                       R7 R1 K27 ["OnRender"]
+       53 GETTABLEKS                       R8 R2 K26 ["isShowing"]
+       55 GETTABLEKS                       R9 R0 K25 ["toggleIsShowing"]
+       57 CALL                             R7 2 1
+       58 JUMP                             ; [+1]
+       59 LOADNIL                          R7
+       60 SETTABLEKS                       R7 R6 K16 ["SearchOption"]
+       62 CALL                             R3 3 -1
+       63 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0

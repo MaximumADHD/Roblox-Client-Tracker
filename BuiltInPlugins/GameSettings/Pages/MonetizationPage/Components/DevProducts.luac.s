@@ -148,65 +148,63 @@ PROTO_3:
       141 GETUPVAL                         R21 6
       142 DUPTABLE                         R22 K59 [{["Style"] = "GameSettingsPrimaryButton", ["Text"], ["Size"], ["LayoutOrder"] = 2, ["OnClick"]}]
       143 SETTABLEKS                       R10 R22 K21 ["Text"]
-      145 GETIMPORT                        R23 K61 [UDim2.new]
-      147 LOADN                            R24 0
-      148 GETTABLEKS                       R26 R11 K62 ["X"]
-      150 GETTABLEKS                       R27 R2 K63 ["createButton"]
-      152 GETTABLEKS                       R27 R27 K64 ["PaddingX"]
-      154 ADD                              R25 R26 R27
-      155 LOADN                            R26 0
-      156 GETTABLEKS                       R28 R11 K65 ["Y"]
-      158 GETTABLEKS                       R29 R2 K63 ["createButton"]
-      160 GETTABLEKS                       R29 R29 K66 ["PaddingY"]
-      162 ADD                              R27 R28 R29
-      163 CALL                             R23 4 1
-      164 SETTABLEKS                       R23 R22 K56 ["Size"]
-      166 NEWCLOSURE                       R23 P1
-      167 CAPTURE                          VAL R6
-      168 SETTABLEKS                       R23 R22 K58 ["OnClick"]
-      170 NEWTABLE                         R23 0 1
-      172 GETUPVAL                         R24 4
-      173 GETTABLEKS                       R24 R24 K28 ["createElement"]
-      175 GETUPVAL                         R25 7
-      176 DUPTABLE                         R26 K69 [{["Cursor"] = "PointingHand"}]
-      177 CALL                             R24 2 -1
-      178 SETLIST                          R23 R24 -1 [1]
-      180 CALL                             R20 3 1
-      181 SETTABLEKS                       R20 R19 K35 ["CreateButton"]
-      183 CALL                             R16 3 1
-      184 SETTABLEKS                       R16 R15 K25 ["DevProductsTitle"]
-      186 MOVE                             R16 R5
-      187 JUMPIFNOT                        R16 ; [+21]
-      188 GETUPVAL                         R16 4
-      189 GETTABLEKS                       R16 R16 K28 ["createElement"]
-      191 GETUPVAL                         R17 8
-      192 DUPTABLE                         R18 K76 [{["Headers"], ["Data"], ["MenuItems"], ["MenuItemsFilterFunc"], ["OnItemClicked"], ["LayoutOrder"] = 2, ["NextPageFunc"]}]
-      193 SETTABLEKS                       R12 R18 K70 ["Headers"]
-      195 SETTABLEKS                       R4 R18 K71 ["Data"]
-      197 SETTABLEKS                       R14 R18 K72 ["MenuItems"]
-      199 DUPCLOSURE                       R20 K78 [PROTO_2]
-      200 CAPTURE                          UPVAL U2
-      201 ORK                              R19 R20 K77 []
-      202 SETTABLEKS                       R19 R18 K73 ["MenuItemsFilterFunc"]
-      204 SETTABLEKS                       R13 R18 K74 ["OnItemClicked"]
-      206 SETTABLEKS                       R8 R18 K75 ["NextPageFunc"]
-      208 CALL                             R16 2 1
-      209 SETTABLEKS                       R16 R15 K26 ["DeveloperProductTable"]
-      211 GETUPVAL                         R16 4
-      212 GETTABLEKS                       R16 R16 K28 ["createElement"]
-      214 GETUPVAL                         R17 9
-      215 DUPTABLE                         R18 K81 [{"AutomaticSize", "Layout", "LayoutOrder", "Spacing"}]
-      216 GETIMPORT                        R19 K83 [Enum.AutomaticSize.XY]
-      218 SETTABLEKS                       R19 R18 K79 ["AutomaticSize"]
-      220 GETIMPORT                        R19 K86 [Enum.FillDirection.Vertical]
-      222 SETTABLEKS                       R19 R18 K34 ["Layout"]
-      224 SETTABLEKS                       R9 R18 K8 ["LayoutOrder"]
-      226 GETTABLEKS                       R19 R2 K43 ["devProducts"]
-      228 GETTABLEKS                       R19 R19 K87 ["headerPadding"]
-      230 SETTABLEKS                       R19 R18 K80 ["Spacing"]
-      232 MOVE                             R19 R15
-      233 CALL                             R16 3 -1
-      234 RETURN                           R16 -1
+      145 GETIMPORT                        R23 K62 [UDim2.fromOffset]
+      147 GETTABLEKS                       R25 R11 K63 ["X"]
+      149 GETTABLEKS                       R26 R2 K64 ["createButton"]
+      151 GETTABLEKS                       R26 R26 K65 ["PaddingX"]
+      153 ADD                              R24 R25 R26
+      154 GETTABLEKS                       R26 R11 K66 ["Y"]
+      156 GETTABLEKS                       R27 R2 K64 ["createButton"]
+      158 GETTABLEKS                       R27 R27 K67 ["PaddingY"]
+      160 ADD                              R25 R26 R27
+      161 CALL                             R23 2 1
+      162 SETTABLEKS                       R23 R22 K56 ["Size"]
+      164 NEWCLOSURE                       R23 P1
+      165 CAPTURE                          VAL R6
+      166 SETTABLEKS                       R23 R22 K58 ["OnClick"]
+      168 NEWTABLE                         R23 0 1
+      170 GETUPVAL                         R24 4
+      171 GETTABLEKS                       R24 R24 K28 ["createElement"]
+      173 GETUPVAL                         R25 7
+      174 DUPTABLE                         R26 K70 [{["Cursor"] = "PointingHand"}]
+      175 CALL                             R24 2 -1
+      176 SETLIST                          R23 R24 -1 [1]
+      178 CALL                             R20 3 1
+      179 SETTABLEKS                       R20 R19 K35 ["CreateButton"]
+      181 CALL                             R16 3 1
+      182 SETTABLEKS                       R16 R15 K25 ["DevProductsTitle"]
+      184 MOVE                             R16 R5
+      185 JUMPIFNOT                        R16 ; [+21]
+      186 GETUPVAL                         R16 4
+      187 GETTABLEKS                       R16 R16 K28 ["createElement"]
+      189 GETUPVAL                         R17 8
+      190 DUPTABLE                         R18 K77 [{["Headers"], ["Data"], ["MenuItems"], ["MenuItemsFilterFunc"], ["OnItemClicked"], ["LayoutOrder"] = 2, ["NextPageFunc"]}]
+      191 SETTABLEKS                       R12 R18 K71 ["Headers"]
+      193 SETTABLEKS                       R4 R18 K72 ["Data"]
+      195 SETTABLEKS                       R14 R18 K73 ["MenuItems"]
+      197 DUPCLOSURE                       R20 K79 [PROTO_2]
+      198 CAPTURE                          UPVAL U2
+      199 ORK                              R19 R20 K78 []
+      200 SETTABLEKS                       R19 R18 K74 ["MenuItemsFilterFunc"]
+      202 SETTABLEKS                       R13 R18 K75 ["OnItemClicked"]
+      204 SETTABLEKS                       R8 R18 K76 ["NextPageFunc"]
+      206 CALL                             R16 2 1
+      207 SETTABLEKS                       R16 R15 K26 ["DeveloperProductTable"]
+      209 GETUPVAL                         R16 4
+      210 GETTABLEKS                       R16 R16 K28 ["createElement"]
+      212 GETUPVAL                         R17 9
+      213 DUPTABLE                         R18 K82 [{"AutomaticSize", "Layout", "LayoutOrder", "Spacing"}]
+      214 GETIMPORT                        R19 K84 [Enum.AutomaticSize.XY]
+      216 SETTABLEKS                       R19 R18 K80 ["AutomaticSize"]
+      218 GETIMPORT                        R19 K87 [Enum.FillDirection.Vertical]
+      220 SETTABLEKS                       R19 R18 K34 ["Layout"]
+      222 SETTABLEKS                       R9 R18 K8 ["LayoutOrder"]
+      224 GETTABLEKS                       R19 R2 K43 ["devProducts"]
+      226 GETTABLEKS                       R19 R19 K88 ["headerPadding"]
+      228 SETTABLEKS                       R19 R18 K81 ["Spacing"]
+      230 MOVE                             R19 R15
+      231 CALL                             R16 3 -1
+      232 RETURN                           R16 -1
 
 MAIN:
         0 PREPVARARGS                      0

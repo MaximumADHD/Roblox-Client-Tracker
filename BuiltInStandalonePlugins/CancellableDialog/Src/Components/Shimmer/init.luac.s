@@ -97,55 +97,53 @@ PROTO_4:
        66 GETTABLEKS                       R11 R11 K9 ["createElement"]
        68 LOADK                            R12 K10 ["Frame"]
        69 NEWTABLE                         R13 2 0
-       71 GETIMPORT                        R14 K19 [UDim2.new]
+       71 GETIMPORT                        R14 K20 [UDim2.fromScale]
        73 LOADN                            R15 1
-       74 LOADN                            R16 0
-       75 LOADN                            R17 1
-       76 LOADN                            R18 0
-       77 CALL                             R14 4 1
-       78 SETTABLEKS                       R14 R13 K11 ["Size"]
-       80 GETUPVAL                         R14 3
-       81 GETTABLEKS                       R14 R14 K14 ["Tag"]
-       83 LOADK                            R15 K20 ["NoBorder ShimmerForeground RoundedCorner8"]
-       84 SETTABLE                         R15 R13 R14
-       85 NEWTABLE                         R14 0 1
-       87 GETUPVAL                         R15 3
-       88 GETTABLEKS                       R15 R15 K9 ["createElement"]
-       90 LOADK                            R16 K21 ["UIGradient"]
-       91 DUPTABLE                         R17 K25 [{"Rotation", "Offset", "Transparency"}]
-       92 SETTABLEKS                       R5 R17 K22 ["Rotation"]
-       94 SETTABLEKS                       R3 R17 K23 ["Offset"]
-       96 GETIMPORT                        R18 K27 [NumberSequence.new]
-       98 NEWTABLE                         R19 0 5
-      100 GETIMPORT                        R20 K29 [NumberSequenceKeypoint.new]
-      102 LOADN                            R21 0
-      103 LOADK                            R22 K30 [0.95]
-      104 CALL                             R20 2 1
-      105 GETIMPORT                        R21 K29 [NumberSequenceKeypoint.new]
-      107 LOADK                            R22 K31 [0.1]
-      108 LOADK                            R23 K30 [0.95]
-      109 CALL                             R21 2 1
-      110 GETIMPORT                        R22 K29 [NumberSequenceKeypoint.new]
-      112 LOADK                            R23 K32 [0.5]
-      113 LOADK                            R24 K33 [0.52]
-      114 CALL                             R22 2 1
-      115 GETIMPORT                        R23 K29 [NumberSequenceKeypoint.new]
-      117 LOADK                            R24 K34 [0.9]
-      118 LOADK                            R25 K30 [0.95]
-      119 CALL                             R23 2 1
-      120 GETIMPORT                        R24 K29 [NumberSequenceKeypoint.new]
-      122 LOADN                            R25 1
-      123 LOADK                            R26 K30 [0.95]
-      124 CALL                             R24 2 -1
-      125 SETLIST                          R19 R20 -1 [1]
-      127 CALL                             R18 1 1
-      128 SETTABLEKS                       R18 R17 K24 ["Transparency"]
-      130 CALL                             R15 2 -1
-      131 SETLIST                          R14 R15 -1 [1]
-      133 CALL                             R11 3 -1
-      134 SETLIST                          R10 R11 -1 [1]
-      136 CALL                             R7 3 -1
-      137 RETURN                           R7 -1
+       74 LOADN                            R16 1
+       75 CALL                             R14 2 1
+       76 SETTABLEKS                       R14 R13 K11 ["Size"]
+       78 GETUPVAL                         R14 3
+       79 GETTABLEKS                       R14 R14 K14 ["Tag"]
+       81 LOADK                            R15 K21 ["NoBorder ShimmerForeground RoundedCorner8"]
+       82 SETTABLE                         R15 R13 R14
+       83 NEWTABLE                         R14 0 1
+       85 GETUPVAL                         R15 3
+       86 GETTABLEKS                       R15 R15 K9 ["createElement"]
+       88 LOADK                            R16 K22 ["UIGradient"]
+       89 DUPTABLE                         R17 K26 [{"Rotation", "Offset", "Transparency"}]
+       90 SETTABLEKS                       R5 R17 K23 ["Rotation"]
+       92 SETTABLEKS                       R3 R17 K24 ["Offset"]
+       94 GETIMPORT                        R18 K28 [NumberSequence.new]
+       96 NEWTABLE                         R19 0 5
+       98 GETIMPORT                        R20 K30 [NumberSequenceKeypoint.new]
+      100 LOADN                            R21 0
+      101 LOADK                            R22 K31 [0.95]
+      102 CALL                             R20 2 1
+      103 GETIMPORT                        R21 K30 [NumberSequenceKeypoint.new]
+      105 LOADK                            R22 K32 [0.1]
+      106 LOADK                            R23 K31 [0.95]
+      107 CALL                             R21 2 1
+      108 GETIMPORT                        R22 K30 [NumberSequenceKeypoint.new]
+      110 LOADK                            R23 K33 [0.5]
+      111 LOADK                            R24 K34 [0.52]
+      112 CALL                             R22 2 1
+      113 GETIMPORT                        R23 K30 [NumberSequenceKeypoint.new]
+      115 LOADK                            R24 K35 [0.9]
+      116 LOADK                            R25 K31 [0.95]
+      117 CALL                             R23 2 1
+      118 GETIMPORT                        R24 K30 [NumberSequenceKeypoint.new]
+      120 LOADN                            R25 1
+      121 LOADK                            R26 K31 [0.95]
+      122 CALL                             R24 2 -1
+      123 SETLIST                          R19 R20 -1 [1]
+      125 CALL                             R18 1 1
+      126 SETTABLEKS                       R18 R17 K25 ["Transparency"]
+      128 CALL                             R15 2 -1
+      129 SETLIST                          R14 R15 -1 [1]
+      131 CALL                             R11 3 -1
+      132 SETLIST                          R10 R11 -1 [1]
+      134 CALL                             R7 3 -1
+      135 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

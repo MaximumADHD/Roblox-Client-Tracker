@@ -1061,89 +1061,87 @@ PROTO_31:
         4 NAMECALL                         R1 R1 K2 ["extend"]
         6 CALL                             R1 2 1
         7 DUPTABLE                         R2 K4 [{"Size"}]
-        8 GETIMPORT                        R3 K7 [UDim2.new]
+        8 GETIMPORT                        R3 K7 [UDim2.fromScale]
        10 LOADN                            R4 1
-       11 LOADN                            R5 0
-       12 LOADN                            R6 1
-       13 LOADN                            R7 0
-       14 CALL                             R3 4 1
-       15 SETTABLEKS                       R3 R2 K3 ["Size"]
-       17 SETTABLEKS                       R2 R1 K8 ["defaultProps"]
-       19 NEWCLOSURE                       R2 P0
-       20 CAPTURE                          UPVAL U0
-       21 CAPTURE                          UPVAL U1
-       22 CAPTURE                          UPVAL U2
-       23 CAPTURE                          UPVAL U3
-       24 CAPTURE                          UPVAL U4
-       25 CAPTURE                          UPVAL U5
-       26 CAPTURE                          UPVAL U6
-       27 CAPTURE                          UPVAL U7
-       28 CAPTURE                          UPVAL U8
-       29 CAPTURE                          UPVAL U9
-       30 CAPTURE                          UPVAL U10
-       31 CAPTURE                          UPVAL U11
-       32 CAPTURE                          UPVAL U12
-       33 CAPTURE                          UPVAL U13
-       34 CAPTURE                          UPVAL U14
-       35 CAPTURE                          UPVAL U15
-       36 SETTABLEKS                       R2 R1 K9 ["init"]
-       38 DUPCLOSURE                       R2 K10 [PROTO_21]
-       39 SETTABLEKS                       R2 R1 K11 ["willUnmount"]
-       41 DUPCLOSURE                       R2 K12 [PROTO_22]
-       42 CAPTURE                          UPVAL U0
-       43 SETTABLEKS                       R2 R1 K13 ["didUpdate"]
-       45 NEWCLOSURE                       R2 P3
-       46 CAPTURE                          UPVAL U16
-       47 CAPTURE                          UPVAL U13
-       48 CAPTURE                          UPVAL U0
-       49 CAPTURE                          UPVAL U15
-       50 CAPTURE                          UPVAL U17
-       51 CAPTURE                          UPVAL U18
-       52 CAPTURE                          UPVAL U19
-       53 CAPTURE                          UPVAL U20
-       54 CAPTURE                          UPVAL U21
-       55 CAPTURE                          UPVAL U22
-       56 CAPTURE                          UPVAL U23
-       57 CAPTURE                          VAL R0
-       58 SETTABLEKS                       R2 R1 K14 ["render"]
-       60 GETUPVAL                         R2 24
-       61 DUPTABLE                         R3 K22 [{"_AssetAnalytics", "_Localization", "_Plugin", "_Settings", "_IXP", "_Network", "_NavigationContext"}]
-       62 GETUPVAL                         R4 25
-       63 SETTABLEKS                       R4 R3 K15 ["_AssetAnalytics"]
-       65 GETUPVAL                         R4 26
-       66 GETTABLEKS                       R4 R4 K23 ["Localization"]
-       68 SETTABLEKS                       R4 R3 K16 ["_Localization"]
-       70 GETUPVAL                         R4 26
-       71 GETTABLEKS                       R4 R4 K24 ["Plugin"]
-       73 SETTABLEKS                       R4 R3 K17 ["_Plugin"]
-       75 GETUPVAL                         R4 27
-       76 SETTABLEKS                       R4 R3 K18 ["_Settings"]
-       78 GETUPVAL                         R4 28
-       79 SETTABLEKS                       R4 R3 K19 ["_IXP"]
-       81 GETUPVAL                         R4 29
-       82 SETTABLEKS                       R4 R3 K20 ["_Network"]
-       84 GETUPVAL                         R4 30
-       85 SETTABLEKS                       R4 R3 K21 ["_NavigationContext"]
+       11 LOADN                            R5 1
+       12 CALL                             R3 2 1
+       13 SETTABLEKS                       R3 R2 K3 ["Size"]
+       15 SETTABLEKS                       R2 R1 K8 ["defaultProps"]
+       17 NEWCLOSURE                       R2 P0
+       18 CAPTURE                          UPVAL U0
+       19 CAPTURE                          UPVAL U1
+       20 CAPTURE                          UPVAL U2
+       21 CAPTURE                          UPVAL U3
+       22 CAPTURE                          UPVAL U4
+       23 CAPTURE                          UPVAL U5
+       24 CAPTURE                          UPVAL U6
+       25 CAPTURE                          UPVAL U7
+       26 CAPTURE                          UPVAL U8
+       27 CAPTURE                          UPVAL U9
+       28 CAPTURE                          UPVAL U10
+       29 CAPTURE                          UPVAL U11
+       30 CAPTURE                          UPVAL U12
+       31 CAPTURE                          UPVAL U13
+       32 CAPTURE                          UPVAL U14
+       33 CAPTURE                          UPVAL U15
+       34 SETTABLEKS                       R2 R1 K9 ["init"]
+       36 DUPCLOSURE                       R2 K10 [PROTO_21]
+       37 SETTABLEKS                       R2 R1 K11 ["willUnmount"]
+       39 DUPCLOSURE                       R2 K12 [PROTO_22]
+       40 CAPTURE                          UPVAL U0
+       41 SETTABLEKS                       R2 R1 K13 ["didUpdate"]
+       43 NEWCLOSURE                       R2 P3
+       44 CAPTURE                          UPVAL U16
+       45 CAPTURE                          UPVAL U13
+       46 CAPTURE                          UPVAL U0
+       47 CAPTURE                          UPVAL U15
+       48 CAPTURE                          UPVAL U17
+       49 CAPTURE                          UPVAL U18
+       50 CAPTURE                          UPVAL U19
+       51 CAPTURE                          UPVAL U20
+       52 CAPTURE                          UPVAL U21
+       53 CAPTURE                          UPVAL U22
+       54 CAPTURE                          UPVAL U23
+       55 CAPTURE                          VAL R0
+       56 SETTABLEKS                       R2 R1 K14 ["render"]
+       58 GETUPVAL                         R2 24
+       59 DUPTABLE                         R3 K22 [{"_AssetAnalytics", "_Localization", "_Plugin", "_Settings", "_IXP", "_Network", "_NavigationContext"}]
+       60 GETUPVAL                         R4 25
+       61 SETTABLEKS                       R4 R3 K15 ["_AssetAnalytics"]
+       63 GETUPVAL                         R4 26
+       64 GETTABLEKS                       R4 R4 K23 ["Localization"]
+       66 SETTABLEKS                       R4 R3 K16 ["_Localization"]
+       68 GETUPVAL                         R4 26
+       69 GETTABLEKS                       R4 R4 K24 ["Plugin"]
+       71 SETTABLEKS                       R4 R3 K17 ["_Plugin"]
+       73 GETUPVAL                         R4 27
+       74 SETTABLEKS                       R4 R3 K18 ["_Settings"]
+       76 GETUPVAL                         R4 28
+       77 SETTABLEKS                       R4 R3 K19 ["_IXP"]
+       79 GETUPVAL                         R4 29
+       80 SETTABLEKS                       R4 R3 K20 ["_Network"]
+       82 GETUPVAL                         R4 30
+       83 SETTABLEKS                       R4 R3 K21 ["_NavigationContext"]
+       85 CALL                             R2 1 1
+       86 MOVE                             R3 R1
        87 CALL                             R2 1 1
-       88 MOVE                             R3 R1
-       89 CALL                             R2 1 1
-       90 MOVE                             R1 R2
-       91 DUPCLOSURE                       R2 K25 [PROTO_24]
-       92 CAPTURE                          UPVAL U8
-       93 DUPCLOSURE                       R3 K26 [PROTO_30]
-       94 CAPTURE                          UPVAL U31
-       95 CAPTURE                          UPVAL U32
-       96 CAPTURE                          UPVAL U33
-       97 CAPTURE                          UPVAL U34
-       98 CAPTURE                          UPVAL U35
-       99 GETUPVAL                         R4 36
-      100 GETTABLEKS                       R4 R4 K27 ["connect"]
-      102 MOVE                             R5 R2
-      103 MOVE                             R6 R3
-      104 CALL                             R4 2 1
-      105 MOVE                             R5 R1
-      106 CALL                             R4 1 -1
-      107 RETURN                           R4 -1
+       88 MOVE                             R1 R2
+       89 DUPCLOSURE                       R2 K25 [PROTO_24]
+       90 CAPTURE                          UPVAL U8
+       91 DUPCLOSURE                       R3 K26 [PROTO_30]
+       92 CAPTURE                          UPVAL U31
+       93 CAPTURE                          UPVAL U32
+       94 CAPTURE                          UPVAL U33
+       95 CAPTURE                          UPVAL U34
+       96 CAPTURE                          UPVAL U35
+       97 GETUPVAL                         R4 36
+       98 GETTABLEKS                       R4 R4 K27 ["connect"]
+      100 MOVE                             R5 R2
+      101 MOVE                             R6 R3
+      102 CALL                             R4 2 1
+      103 MOVE                             R5 R1
+      104 CALL                             R4 1 -1
+      105 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

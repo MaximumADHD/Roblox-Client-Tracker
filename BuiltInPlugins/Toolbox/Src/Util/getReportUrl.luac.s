@@ -10,7 +10,7 @@ PROTO_0:
        11 MOVE                             R6 R2
        12 GETUPVAL                         R7 2
        13 MOVE                             R9 R0
-       14 NAMECALL                         R7 R7 K6 ["urlEncode"]
+       14 NAMECALL                         R7 R7 K6 ["UrlEncode"]
        16 CALL                             R7 2 -1
        17 CALL                             R4 -1 -1
        18 RETURN                           R4 -1

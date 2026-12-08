@@ -146,7 +146,7 @@ PROTO_2:
       183 GETTABLEKS                       R8 R1 K14 ["ViewType"]
       185 GETUPVAL                         R9 2
       186 GETTABLEKS                       R9 R9 K15 ["Grid"]
-      188 JUMPIFNOTEQ                      R8 R9 ; [+43]
+      188 JUMPIFNOTEQ                      R8 R9 ; [+41]
       190 GETUPVAL                         R7 0
       191 GETTABLEKS                       R7 R7 K3 ["createElement"]
       193 GETUPVAL                         R8 6
@@ -161,26 +161,24 @@ PROTO_2:
       206 SETTABLEKS                       R10 R9 K60 ["Value"]
       208 GETTABLEKS                       R10 R0 K72 ["selectMaterialTileSize"]
       210 SETTABLEKS                       R10 R9 K65 ["OnValueChanged"]
-      212 GETIMPORT                        R10 K18 [UDim2.new]
+      212 GETIMPORT                        R10 K41 [UDim2.fromScale]
       214 LOADK                            R11 K39 [0.5]
-      215 LOADN                            R12 0
-      216 LOADK                            R13 K39 [0.5]
-      217 LOADN                            R14 0
-      218 CALL                             R10 4 1
-      219 SETTABLEKS                       R10 R9 K34 ["Position"]
-      221 GETIMPORT                        R10 K18 [UDim2.new]
-      223 LOADN                            R11 1
-      224 LOADN                            R12 0
-      225 LOADN                            R13 0
-      226 LOADN                            R14 20
-      227 CALL                             R10 4 1
-      228 SETTABLEKS                       R10 R9 K7 ["Size"]
-      230 CALL                             R7 2 1
-      231 JUMP                             ; [+1]
-      232 LOADNIL                          R7
-      233 SETTABLEKS                       R7 R6 K20 ["Slider"]
-      235 CALL                             R3 3 -1
-      236 RETURN                           R3 -1
+      215 LOADK                            R12 K39 [0.5]
+      216 CALL                             R10 2 1
+      217 SETTABLEKS                       R10 R9 K34 ["Position"]
+      219 GETIMPORT                        R10 K18 [UDim2.new]
+      221 LOADN                            R11 1
+      222 LOADN                            R12 0
+      223 LOADN                            R13 0
+      224 LOADN                            R14 20
+      225 CALL                             R10 4 1
+      226 SETTABLEKS                       R10 R9 K7 ["Size"]
+      228 CALL                             R7 2 1
+      229 JUMP                             ; [+1]
+      230 LOADNIL                          R7
+      231 SETTABLEKS                       R7 R6 K20 ["Slider"]
+      233 CALL                             R3 3 -1
+      234 RETURN                           R3 -1
 
 PROTO_3:
         0 DUPTABLE                         R1 K1 [{"MaterialTileSize"}]

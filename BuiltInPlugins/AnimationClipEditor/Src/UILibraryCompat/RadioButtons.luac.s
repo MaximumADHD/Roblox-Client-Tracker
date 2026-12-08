@@ -65,142 +65,134 @@ PROTO_4:
        27 GETTABLEKS                       R9 R0 K9 ["props"]
        29 GETTABLEKS                       R9 R9 K10 ["FillDirection"]
        31 GETIMPORT                        R10 K13 [Enum.FillDirection.Horizontal]
-       33 JUMPIFNOTEQ                      R9 R10 ; [+9]
-       35 GETIMPORT                        R9 K8 [UDim2.new]
-       37 LOADN                            R10 0
-       38 ADD                              R11 R6 R7
-       39 LOADN                            R12 0
-       40 MOVE                             R13 R7
-       41 CALL                             R9 4 1
-       42 MOVE                             R8 R9
-       43 GETUPVAL                         R9 2
-       44 GETTABLEKS                       R9 R9 K14 ["createElement"]
-       46 LOADK                            R10 K15 ["Frame"]
-       47 DUPTABLE                         R11 K20 [{["LayoutOrder"], ["BackgroundTransparency"] = 1, ["Size"]}]
-       48 NAMECALL                         R12 R0 K21 ["nextLayout"]
-       50 CALL                             R12 1 1
-       51 SETTABLEKS                       R12 R11 K16 ["LayoutOrder"]
-       53 SETTABLEKS                       R8 R11 K19 ["Size"]
-       55 DUPTABLE                         R12 K25 [{"UIListLayout", "Background", "Text"}]
-       56 GETUPVAL                         R13 2
-       57 GETTABLEKS                       R13 R13 K14 ["createElement"]
-       59 LOADK                            R14 K22 ["UIListLayout"]
-       60 DUPTABLE                         R15 K29 [{"FillDirection", "VerticalAlignment", "SortOrder", "Padding"}]
-       61 GETIMPORT                        R16 K13 [Enum.FillDirection.Horizontal]
-       63 SETTABLEKS                       R16 R15 K10 ["FillDirection"]
-       65 GETIMPORT                        R16 K31 [Enum.VerticalAlignment.Center]
-       67 SETTABLEKS                       R16 R15 K26 ["VerticalAlignment"]
-       69 GETIMPORT                        R16 K32 [Enum.SortOrder.LayoutOrder]
-       71 SETTABLEKS                       R16 R15 K27 ["SortOrder"]
-       73 GETIMPORT                        R16 K34 [UDim.new]
-       75 LOADN                            R17 0
-       76 GETTABLEKS                       R18 R5 K0 ["radioButton"]
-       78 GETTABLEKS                       R18 R18 K35 ["buttonPadding"]
-       80 CALL                             R16 2 1
-       81 SETTABLEKS                       R16 R15 K28 ["Padding"]
-       83 CALL                             R13 2 1
-       84 SETTABLEKS                       R13 R12 K22 ["UIListLayout"]
-       86 GETUPVAL                         R13 2
-       87 GETTABLEKS                       R13 R13 K14 ["createElement"]
-       89 LOADK                            R14 K36 ["ImageButton"]
-       90 NEWTABLE                         R15 8 0
-       92 LOADN                            R16 1
-       93 SETTABLEKS                       R16 R15 K16 ["LayoutOrder"]
-       95 GETIMPORT                        R16 K8 [UDim2.new]
-       97 LOADN                            R17 0
-       98 MOVE                             R18 R7
-       99 LOADN                            R19 0
-      100 MOVE                             R20 R7
-      101 CALL                             R16 4 1
-      102 SETTABLEKS                       R16 R15 K19 ["Size"]
-      104 LOADN                            R16 1
-      105 SETTABLEKS                       R16 R15 K17 ["BackgroundTransparency"]
-      107 GETTABLEKS                       R16 R5 K0 ["radioButton"]
-      109 GETTABLEKS                       R16 R16 K37 ["radioButtonColor"]
-      111 SETTABLEKS                       R16 R15 K38 ["ImageColor3"]
-      113 GETTABLEKS                       R16 R5 K0 ["radioButton"]
-      115 GETTABLEKS                       R16 R16 K39 ["radioButtonBackground"]
-      117 SETTABLEKS                       R16 R15 K40 ["Image"]
-      119 GETUPVAL                         R16 2
-      120 GETTABLEKS                       R16 R16 K41 ["Event"]
-      122 GETTABLEKS                       R16 R16 K42 ["Activated"]
-      124 NEWCLOSURE                       R17 P0
-      125 CAPTURE                          VAL R0
-      126 CAPTURE                          VAL R1
-      127 CAPTURE                          VAL R3
-      128 SETTABLE                         R17 R15 R16
-      129 DUPTABLE                         R16 K44 [{"Highlight"}]
-      130 MOVE                             R17 R4
-      131 JUMPIFNOT                        R17 ; [+37]
-      132 GETUPVAL                         R17 2
-      133 GETTABLEKS                       R17 R17 K14 ["createElement"]
-      135 LOADK                            R18 K45 ["ImageLabel"]
-      136 DUPTABLE                         R19 K48 [{["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1, ["Image"]}]
-      137 GETIMPORT                        R20 K8 [UDim2.new]
-      139 LOADK                            R21 K49 [0.4]
-      140 LOADN                            R22 0
-      141 LOADK                            R23 K49 [0.4]
-      142 LOADN                            R24 0
-      143 CALL                             R20 4 1
-      144 SETTABLEKS                       R20 R19 K19 ["Size"]
-      146 GETIMPORT                        R20 K51 [Vector2.new]
-      148 LOADK                            R21 K52 [0.5]
-      149 LOADK                            R22 K52 [0.5]
-      150 CALL                             R20 2 1
-      151 SETTABLEKS                       R20 R19 K46 ["AnchorPoint"]
-      153 GETIMPORT                        R20 K8 [UDim2.new]
-      155 LOADK                            R21 K52 [0.5]
-      156 LOADN                            R22 0
-      157 LOADK                            R23 K52 [0.5]
-      158 LOADN                            R24 0
-      159 CALL                             R20 4 1
-      160 SETTABLEKS                       R20 R19 K47 ["Position"]
-      162 GETTABLEKS                       R20 R5 K0 ["radioButton"]
-      164 GETTABLEKS                       R20 R20 K53 ["radioButtonSelected"]
-      166 SETTABLEKS                       R20 R19 K40 ["Image"]
-      168 CALL                             R17 2 1
-      169 SETTABLEKS                       R17 R16 K43 ["Highlight"]
-      171 CALL                             R13 3 1
-      172 SETTABLEKS                       R13 R12 K23 ["Background"]
-      174 GETUPVAL                         R13 2
-      175 GETTABLEKS                       R13 R13 K14 ["createElement"]
-      177 LOADK                            R14 K54 ["TextButton"]
-      178 NEWTABLE                         R15 16 0
-      180 LOADN                            R16 2
-      181 SETTABLEKS                       R16 R15 K16 ["LayoutOrder"]
-      183 SETTABLEKS                       R2 R15 K24 ["Text"]
-      185 GETIMPORT                        R16 K8 [UDim2.new]
-      187 LOADN                            R17 0
-      188 MOVE                             R18 R6
-      189 LOADN                            R19 1
-      190 LOADN                            R20 0
-      191 CALL                             R16 4 1
-      192 SETTABLEKS                       R16 R15 K19 ["Size"]
-      194 LOADN                            R16 1
-      195 SETTABLEKS                       R16 R15 K17 ["BackgroundTransparency"]
-      197 GETTABLEKS                       R16 R5 K0 ["radioButton"]
-      199 GETTABLEKS                       R16 R16 K2 ["font"]
-      201 SETTABLEKS                       R16 R15 K55 ["Font"]
-      203 GETTABLEKS                       R16 R5 K0 ["radioButton"]
-      205 GETTABLEKS                       R16 R16 K1 ["textSize"]
-      207 SETTABLEKS                       R16 R15 K56 ["TextSize"]
-      209 GETTABLEKS                       R16 R5 K0 ["radioButton"]
-      211 GETTABLEKS                       R16 R16 K57 ["textColor"]
-      213 SETTABLEKS                       R16 R15 K58 ["TextColor3"]
-      215 GETIMPORT                        R16 K61 [Enum.TextXAlignment.Left]
-      217 SETTABLEKS                       R16 R15 K59 ["TextXAlignment"]
-      219 GETUPVAL                         R16 2
-      220 GETTABLEKS                       R16 R16 K41 ["Event"]
-      222 GETTABLEKS                       R16 R16 K42 ["Activated"]
-      224 NEWCLOSURE                       R17 P1
-      225 CAPTURE                          VAL R0
-      226 CAPTURE                          VAL R1
-      227 CAPTURE                          VAL R3
-      228 SETTABLE                         R17 R15 R16
-      229 CALL                             R13 2 1
-      230 SETTABLEKS                       R13 R12 K24 ["Text"]
-      232 CALL                             R9 3 -1
-      233 RETURN                           R9 -1
+       33 JUMPIFNOTEQ                      R9 R10 ; [+7]
+       35 GETIMPORT                        R9 K15 [UDim2.fromOffset]
+       37 ADD                              R10 R6 R7
+       38 MOVE                             R11 R7
+       39 CALL                             R9 2 1
+       40 MOVE                             R8 R9
+       41 GETUPVAL                         R9 2
+       42 GETTABLEKS                       R9 R9 K16 ["createElement"]
+       44 LOADK                            R10 K17 ["Frame"]
+       45 DUPTABLE                         R11 K22 [{["LayoutOrder"], ["BackgroundTransparency"] = 1, ["Size"]}]
+       46 NAMECALL                         R12 R0 K23 ["nextLayout"]
+       48 CALL                             R12 1 1
+       49 SETTABLEKS                       R12 R11 K18 ["LayoutOrder"]
+       51 SETTABLEKS                       R8 R11 K21 ["Size"]
+       53 DUPTABLE                         R12 K27 [{"UIListLayout", "Background", "Text"}]
+       54 GETUPVAL                         R13 2
+       55 GETTABLEKS                       R13 R13 K16 ["createElement"]
+       57 LOADK                            R14 K24 ["UIListLayout"]
+       58 DUPTABLE                         R15 K31 [{"FillDirection", "VerticalAlignment", "SortOrder", "Padding"}]
+       59 GETIMPORT                        R16 K13 [Enum.FillDirection.Horizontal]
+       61 SETTABLEKS                       R16 R15 K10 ["FillDirection"]
+       63 GETIMPORT                        R16 K33 [Enum.VerticalAlignment.Center]
+       65 SETTABLEKS                       R16 R15 K28 ["VerticalAlignment"]
+       67 GETIMPORT                        R16 K34 [Enum.SortOrder.LayoutOrder]
+       69 SETTABLEKS                       R16 R15 K29 ["SortOrder"]
+       71 GETIMPORT                        R16 K36 [UDim.new]
+       73 LOADN                            R17 0
+       74 GETTABLEKS                       R18 R5 K0 ["radioButton"]
+       76 GETTABLEKS                       R18 R18 K37 ["buttonPadding"]
+       78 CALL                             R16 2 1
+       79 SETTABLEKS                       R16 R15 K30 ["Padding"]
+       81 CALL                             R13 2 1
+       82 SETTABLEKS                       R13 R12 K24 ["UIListLayout"]
+       84 GETUPVAL                         R13 2
+       85 GETTABLEKS                       R13 R13 K16 ["createElement"]
+       87 LOADK                            R14 K38 ["ImageButton"]
+       88 NEWTABLE                         R15 8 0
+       90 LOADN                            R16 1
+       91 SETTABLEKS                       R16 R15 K18 ["LayoutOrder"]
+       93 GETIMPORT                        R16 K15 [UDim2.fromOffset]
+       95 MOVE                             R17 R7
+       96 MOVE                             R18 R7
+       97 CALL                             R16 2 1
+       98 SETTABLEKS                       R16 R15 K21 ["Size"]
+      100 LOADN                            R16 1
+      101 SETTABLEKS                       R16 R15 K19 ["BackgroundTransparency"]
+      103 GETTABLEKS                       R16 R5 K0 ["radioButton"]
+      105 GETTABLEKS                       R16 R16 K39 ["radioButtonColor"]
+      107 SETTABLEKS                       R16 R15 K40 ["ImageColor3"]
+      109 GETTABLEKS                       R16 R5 K0 ["radioButton"]
+      111 GETTABLEKS                       R16 R16 K41 ["radioButtonBackground"]
+      113 SETTABLEKS                       R16 R15 K42 ["Image"]
+      115 GETUPVAL                         R16 2
+      116 GETTABLEKS                       R16 R16 K43 ["Event"]
+      118 GETTABLEKS                       R16 R16 K44 ["Activated"]
+      120 NEWCLOSURE                       R17 P0
+      121 CAPTURE                          VAL R0
+      122 CAPTURE                          VAL R1
+      123 CAPTURE                          VAL R3
+      124 SETTABLE                         R17 R15 R16
+      125 DUPTABLE                         R16 K46 [{"Highlight"}]
+      126 MOVE                             R17 R4
+      127 JUMPIFNOT                        R17 ; [+33]
+      128 GETUPVAL                         R17 2
+      129 GETTABLEKS                       R17 R17 K16 ["createElement"]
+      131 LOADK                            R18 K47 ["ImageLabel"]
+      132 DUPTABLE                         R19 K50 [{["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1, ["Image"]}]
+      133 GETIMPORT                        R20 K52 [UDim2.fromScale]
+      135 LOADK                            R21 K53 [0.4]
+      136 LOADK                            R22 K53 [0.4]
+      137 CALL                             R20 2 1
+      138 SETTABLEKS                       R20 R19 K21 ["Size"]
+      140 GETIMPORT                        R20 K55 [Vector2.new]
+      142 LOADK                            R21 K56 [0.5]
+      143 LOADK                            R22 K56 [0.5]
+      144 CALL                             R20 2 1
+      145 SETTABLEKS                       R20 R19 K48 ["AnchorPoint"]
+      147 GETIMPORT                        R20 K52 [UDim2.fromScale]
+      149 LOADK                            R21 K56 [0.5]
+      150 LOADK                            R22 K56 [0.5]
+      151 CALL                             R20 2 1
+      152 SETTABLEKS                       R20 R19 K49 ["Position"]
+      154 GETTABLEKS                       R20 R5 K0 ["radioButton"]
+      156 GETTABLEKS                       R20 R20 K57 ["radioButtonSelected"]
+      158 SETTABLEKS                       R20 R19 K42 ["Image"]
+      160 CALL                             R17 2 1
+      161 SETTABLEKS                       R17 R16 K45 ["Highlight"]
+      163 CALL                             R13 3 1
+      164 SETTABLEKS                       R13 R12 K25 ["Background"]
+      166 GETUPVAL                         R13 2
+      167 GETTABLEKS                       R13 R13 K16 ["createElement"]
+      169 LOADK                            R14 K58 ["TextButton"]
+      170 NEWTABLE                         R15 16 0
+      172 LOADN                            R16 2
+      173 SETTABLEKS                       R16 R15 K18 ["LayoutOrder"]
+      175 SETTABLEKS                       R2 R15 K26 ["Text"]
+      177 GETIMPORT                        R16 K8 [UDim2.new]
+      179 LOADN                            R17 0
+      180 MOVE                             R18 R6
+      181 LOADN                            R19 1
+      182 LOADN                            R20 0
+      183 CALL                             R16 4 1
+      184 SETTABLEKS                       R16 R15 K21 ["Size"]
+      186 LOADN                            R16 1
+      187 SETTABLEKS                       R16 R15 K19 ["BackgroundTransparency"]
+      189 GETTABLEKS                       R16 R5 K0 ["radioButton"]
+      191 GETTABLEKS                       R16 R16 K2 ["font"]
+      193 SETTABLEKS                       R16 R15 K59 ["Font"]
+      195 GETTABLEKS                       R16 R5 K0 ["radioButton"]
+      197 GETTABLEKS                       R16 R16 K1 ["textSize"]
+      199 SETTABLEKS                       R16 R15 K60 ["TextSize"]
+      201 GETTABLEKS                       R16 R5 K0 ["radioButton"]
+      203 GETTABLEKS                       R16 R16 K61 ["textColor"]
+      205 SETTABLEKS                       R16 R15 K62 ["TextColor3"]
+      207 GETIMPORT                        R16 K65 [Enum.TextXAlignment.Left]
+      209 SETTABLEKS                       R16 R15 K63 ["TextXAlignment"]
+      211 GETUPVAL                         R16 2
+      212 GETTABLEKS                       R16 R16 K43 ["Event"]
+      214 GETTABLEKS                       R16 R16 K44 ["Activated"]
+      216 NEWCLOSURE                       R17 P1
+      217 CAPTURE                          VAL R0
+      218 CAPTURE                          VAL R1
+      219 CAPTURE                          VAL R3
+      220 SETTABLE                         R17 R15 R16
+      221 CALL                             R13 2 1
+      222 SETTABLEKS                       R13 R12 K26 ["Text"]
+      224 CALL                             R9 3 -1
+      225 RETURN                           R9 -1
 
 PROTO_5:
         0 LOADN                            R1 0

@@ -139,16 +139,14 @@ MAIN:
       185 LOADN                            R10 0
       186 CALL                             R6 4 1
       187 SETTABLEKS                       R6 R5 K67 ["TreeSize"]
-      189 GETIMPORT                        R6 K63 [UDim2.new]
+      189 GETIMPORT                        R6 K73 [UDim2.fromScale]
       191 LOADN                            R7 1
-      192 LOADN                            R8 0
-      193 LOADN                            R9 1
-      194 LOADN                            R10 0
-      195 CALL                             R6 4 1
-      196 SETTABLEKS                       R6 R5 K68 ["TableSize"]
-      198 MOVE                             R6 R3
-      199 LOADK                            R7 K2 ["InputActionManager"]
-      200 MOVE                             R8 R4
-      201 MOVE                             R9 R5
-      202 CALL                             R6 3 -1
-      203 RETURN                           R6 -1
+      192 LOADN                            R8 1
+      193 CALL                             R6 2 1
+      194 SETTABLEKS                       R6 R5 K68 ["TableSize"]
+      196 MOVE                             R6 R3
+      197 LOADK                            R7 K2 ["InputActionManager"]
+      198 MOVE                             R8 R4
+      199 MOVE                             R9 R5
+      200 CALL                             R6 3 -1
+      201 RETURN                           R6 -1

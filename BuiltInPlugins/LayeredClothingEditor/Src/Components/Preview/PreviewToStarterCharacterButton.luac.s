@@ -43,29 +43,27 @@ PROTO_2:
        16 GETTABLEKS                       R5 R5 K7 ["createElement"]
        18 GETUPVAL                         R6 2
        19 DUPTABLE                         R7 K15 [{["Size"], ["Text"] = "Preview", ["TextSize"], ["ButtonHeight"], ["BackgroundColor3"], ["Style"] = "Round", ["LayoutOrder"], ["OnClick"]}]
-       20 GETIMPORT                        R8 K18 [UDim2.new]
-       22 LOADN                            R9 0
-       23 GETTABLEKS                       R11 R3 K19 ["MainPadding"]
-       25 ADD                              R10 R4 R11
-       26 LOADN                            R11 0
-       27 GETTABLEKS                       R12 R3 K10 ["ButtonHeight"]
-       29 CALL                             R8 4 1
-       30 SETTABLEKS                       R8 R7 K8 ["Size"]
-       32 GETTABLEKS                       R8 R3 K5 ["TextSize"]
-       34 SETTABLEKS                       R8 R7 K5 ["TextSize"]
-       36 GETTABLEKS                       R8 R3 K10 ["ButtonHeight"]
-       38 SETTABLEKS                       R8 R7 K10 ["ButtonHeight"]
-       40 GETIMPORT                        R8 K21 [Color3.new]
-       42 LOADN                            R9 0
-       43 LOADN                            R10 0
-       44 LOADN                            R11 0
-       45 CALL                             R8 3 1
-       46 SETTABLEKS                       R8 R7 K11 ["BackgroundColor3"]
-       48 SETTABLEKS                       R2 R7 K1 ["LayoutOrder"]
-       50 GETTABLEKS                       R8 R0 K22 ["onPreviewButtonClick"]
-       52 SETTABLEKS                       R8 R7 K14 ["OnClick"]
-       54 CALL                             R5 2 -1
-       55 RETURN                           R5 -1
+       20 GETIMPORT                        R8 K18 [UDim2.fromOffset]
+       22 GETTABLEKS                       R10 R3 K19 ["MainPadding"]
+       24 ADD                              R9 R4 R10
+       25 GETTABLEKS                       R10 R3 K10 ["ButtonHeight"]
+       27 CALL                             R8 2 1
+       28 SETTABLEKS                       R8 R7 K8 ["Size"]
+       30 GETTABLEKS                       R8 R3 K5 ["TextSize"]
+       32 SETTABLEKS                       R8 R7 K5 ["TextSize"]
+       34 GETTABLEKS                       R8 R3 K10 ["ButtonHeight"]
+       36 SETTABLEKS                       R8 R7 K10 ["ButtonHeight"]
+       38 GETIMPORT                        R8 K22 [Color3.new]
+       40 LOADN                            R9 0
+       41 LOADN                            R10 0
+       42 LOADN                            R11 0
+       43 CALL                             R8 3 1
+       44 SETTABLEKS                       R8 R7 K11 ["BackgroundColor3"]
+       46 SETTABLEKS                       R2 R7 K1 ["LayoutOrder"]
+       48 GETTABLEKS                       R8 R0 K23 ["onPreviewButtonClick"]
+       50 SETTABLEKS                       R8 R7 K14 ["OnClick"]
+       52 CALL                             R5 2 -1
+       53 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0

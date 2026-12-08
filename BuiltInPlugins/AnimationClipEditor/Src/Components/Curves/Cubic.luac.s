@@ -138,18 +138,16 @@ PROTO_0:
       196 LOADN                            R14 0
       197 CALL                             R10 4 1
       198 SETTABLEKS                       R10 R9 K30 ["Position"]
-      200 GETIMPORT                        R10 K37 [UDim2.new]
+      200 GETIMPORT                        R10 K39 [UDim2.fromScale]
       202 LOADN                            R11 1
-      203 LOADN                            R12 0
-      204 LOADN                            R13 1
-      205 LOADN                            R14 0
-      206 CALL                             R10 4 1
-      207 SETTABLEKS                       R10 R9 K31 ["Size"]
-      209 GETTABLEKS                       R10 R1 K21 ["ZIndex"]
-      211 SETTABLEKS                       R10 R9 K21 ["ZIndex"]
-      213 MOVE                             R10 R2
-      214 CALL                             R7 3 -1
-      215 RETURN                           R7 -1
+      203 LOADN                            R12 1
+      204 CALL                             R10 2 1
+      205 SETTABLEKS                       R10 R9 K31 ["Size"]
+      207 GETTABLEKS                       R10 R1 K21 ["ZIndex"]
+      209 SETTABLEKS                       R10 R9 K21 ["ZIndex"]
+      211 MOVE                             R10 R2
+      212 CALL                             R7 3 -1
+      213 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

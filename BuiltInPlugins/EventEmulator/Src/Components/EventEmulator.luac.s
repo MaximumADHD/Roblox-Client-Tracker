@@ -7,34 +7,32 @@ PROTO_0:
         9 GETTABLEKS                       R4 R4 K4 ["createElement"]
        11 GETUPVAL                         R5 1
        12 DUPTABLE                         R6 K7 [{"Size", "Background"}]
-       13 GETIMPORT                        R7 K10 [UDim2.new]
+       13 GETIMPORT                        R7 K10 [UDim2.fromScale]
        15 LOADN                            R8 1
-       16 LOADN                            R9 0
-       17 LOADN                            R10 1
-       18 LOADN                            R11 0
-       19 CALL                             R7 4 1
-       20 SETTABLEKS                       R7 R6 K5 ["Size"]
-       22 GETUPVAL                         R7 2
-       23 SETTABLEKS                       R7 R6 K6 ["Background"]
-       25 DUPTABLE                         R7 K13 [{"Layout", "InputPane", "History"}]
-       26 GETUPVAL                         R8 0
-       27 GETTABLEKS                       R8 R8 K4 ["createElement"]
-       29 LOADK                            R9 K14 ["UIListLayout"]
-       30 MOVE                             R10 R3
-       31 CALL                             R8 2 1
-       32 SETTABLEKS                       R8 R7 K2 ["Layout"]
-       34 GETUPVAL                         R8 0
-       35 GETTABLEKS                       R8 R8 K4 ["createElement"]
-       37 GETUPVAL                         R9 3
-       38 CALL                             R8 1 1
-       39 SETTABLEKS                       R8 R7 K11 ["InputPane"]
-       41 GETUPVAL                         R8 0
-       42 GETTABLEKS                       R8 R8 K4 ["createElement"]
-       44 GETUPVAL                         R9 4
-       45 CALL                             R8 1 1
-       46 SETTABLEKS                       R8 R7 K12 ["History"]
-       48 CALL                             R4 3 -1
-       49 RETURN                           R4 -1
+       16 LOADN                            R9 1
+       17 CALL                             R7 2 1
+       18 SETTABLEKS                       R7 R6 K5 ["Size"]
+       20 GETUPVAL                         R7 2
+       21 SETTABLEKS                       R7 R6 K6 ["Background"]
+       23 DUPTABLE                         R7 K13 [{"Layout", "InputPane", "History"}]
+       24 GETUPVAL                         R8 0
+       25 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       27 LOADK                            R9 K14 ["UIListLayout"]
+       28 MOVE                             R10 R3
+       29 CALL                             R8 2 1
+       30 SETTABLEKS                       R8 R7 K2 ["Layout"]
+       32 GETUPVAL                         R8 0
+       33 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       35 GETUPVAL                         R9 3
+       36 CALL                             R8 1 1
+       37 SETTABLEKS                       R8 R7 K11 ["InputPane"]
+       39 GETUPVAL                         R8 0
+       40 GETTABLEKS                       R8 R8 K4 ["createElement"]
+       42 GETUPVAL                         R9 4
+       43 CALL                             R8 1 1
+       44 SETTABLEKS                       R8 R7 K12 ["History"]
+       46 CALL                             R4 3 -1
+       47 RETURN                           R4 -1
 
 PROTO_1:
         0 DUPTABLE                         R2 K1 [{"ActiveView"}]

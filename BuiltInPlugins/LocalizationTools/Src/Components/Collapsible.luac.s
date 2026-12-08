@@ -93,61 +93,57 @@ PROTO_3:
        98 JUMPIF                           R20 ; [+2]
        99 GETTABLEKS                       R20 R4 K48 ["IconImageClosed"]
       101 SETTABLEKS                       R20 R19 K40 ["Image"]
-      103 GETIMPORT                        R20 K13 [UDim2.new]
+      103 GETIMPORT                        R20 K50 [UDim2.fromScale]
       105 LOADK                            R21 K45 [0.5]
-      106 LOADN                            R22 0
-      107 LOADK                            R23 K45 [0.5]
-      108 LOADN                            R24 0
-      109 CALL                             R20 4 1
-      110 SETTABLEKS                       R20 R19 K41 ["Position"]
-      112 GETIMPORT                        R20 K13 [UDim2.new]
-      114 LOADN                            R21 0
-      115 GETTABLEKS                       R22 R4 K49 ["IconSize"]
-      117 LOADN                            R23 0
-      118 GETTABLEKS                       R24 R4 K49 ["IconSize"]
-      120 CALL                             R20 4 1
-      121 SETTABLEKS                       R20 R19 K15 ["Size"]
-      123 CALL                             R17 2 1
-      124 SETTABLEKS                       R17 R16 K35 ["Icon"]
-      126 CALL                             R13 3 1
-      127 SETTABLEKS                       R13 R12 K22 ["IconFrame"]
-      129 GETUPVAL                         R13 0
-      130 GETTABLEKS                       R13 R13 K8 ["createElement"]
-      132 GETUPVAL                         R14 1
-      133 DUPTABLE                         R15 K53 [{["AutomaticSize"], ["LayoutOrder"] = 2, ["Text"], ["StyleModifier"]}]
-      134 GETIMPORT                        R16 K55 [Enum.AutomaticSize.XY]
-      136 SETTABLEKS                       R16 R15 K50 ["AutomaticSize"]
-      138 SETTABLEKS                       R5 R15 K17 ["Text"]
-      140 JUMPIFNOT                        R8 ; [+2]
-      141 LOADNIL                          R16
-      142 JUMP                             ; [+3]
-      143 GETUPVAL                         R16 2
-      144 GETTABLEKS                       R16 R16 K56 ["Disabled"]
-      146 SETTABLEKS                       R16 R15 K52 ["StyleModifier"]
-      148 CALL                             R13 2 1
-      149 SETTABLEKS                       R13 R12 K4 ["Title"]
-      151 CALL                             R9 3 1
-      152 JUMPIFNOT                        R3 ; [+3]
-      153 MOVE                             R10 R6
-      154 CALL                             R10 0 1
-      155 JUMPIF                           R10 ; [+1]
-      156 LOADNIL                          R10
-      157 GETUPVAL                         R11 0
-      158 GETTABLEKS                       R11 R11 K8 ["createElement"]
-      160 GETUPVAL                         R12 3
-      161 DUPTABLE                         R13 K58 [{"AutomaticSize", "HorizontalAlignment", "Layout", "LayoutOrder"}]
-      162 GETIMPORT                        R14 K60 [Enum.AutomaticSize.Y]
-      164 SETTABLEKS                       R14 R13 K50 ["AutomaticSize"]
-      166 GETIMPORT                        R14 K62 [Enum.HorizontalAlignment.Left]
-      168 SETTABLEKS                       R14 R13 K57 ["HorizontalAlignment"]
-      170 GETIMPORT                        R14 K64 [Enum.FillDirection.Vertical]
-      172 SETTABLEKS                       R14 R13 K21 ["Layout"]
-      174 SETTABLEKS                       R7 R13 K6 ["LayoutOrder"]
-      176 DUPTABLE                         R14 K67 [{"TopBar", "Content"}]
-      177 SETTABLEKS                       R9 R14 K65 ["TopBar"]
-      179 SETTABLEKS                       R10 R14 K66 ["Content"]
-      181 CALL                             R11 3 -1
-      182 RETURN                           R11 -1
+      106 LOADK                            R22 K45 [0.5]
+      107 CALL                             R20 2 1
+      108 SETTABLEKS                       R20 R19 K41 ["Position"]
+      110 GETIMPORT                        R20 K52 [UDim2.fromOffset]
+      112 GETTABLEKS                       R21 R4 K53 ["IconSize"]
+      114 GETTABLEKS                       R22 R4 K53 ["IconSize"]
+      116 CALL                             R20 2 1
+      117 SETTABLEKS                       R20 R19 K15 ["Size"]
+      119 CALL                             R17 2 1
+      120 SETTABLEKS                       R17 R16 K35 ["Icon"]
+      122 CALL                             R13 3 1
+      123 SETTABLEKS                       R13 R12 K22 ["IconFrame"]
+      125 GETUPVAL                         R13 0
+      126 GETTABLEKS                       R13 R13 K8 ["createElement"]
+      128 GETUPVAL                         R14 1
+      129 DUPTABLE                         R15 K57 [{["AutomaticSize"], ["LayoutOrder"] = 2, ["Text"], ["StyleModifier"]}]
+      130 GETIMPORT                        R16 K59 [Enum.AutomaticSize.XY]
+      132 SETTABLEKS                       R16 R15 K54 ["AutomaticSize"]
+      134 SETTABLEKS                       R5 R15 K17 ["Text"]
+      136 JUMPIFNOT                        R8 ; [+2]
+      137 LOADNIL                          R16
+      138 JUMP                             ; [+3]
+      139 GETUPVAL                         R16 2
+      140 GETTABLEKS                       R16 R16 K60 ["Disabled"]
+      142 SETTABLEKS                       R16 R15 K56 ["StyleModifier"]
+      144 CALL                             R13 2 1
+      145 SETTABLEKS                       R13 R12 K4 ["Title"]
+      147 CALL                             R9 3 1
+      148 JUMPIFNOT                        R3 ; [+3]
+      149 MOVE                             R10 R6
+      150 CALL                             R10 0 1
+      151 JUMPIF                           R10 ; [+1]
+      152 LOADNIL                          R10
+      153 GETUPVAL                         R11 0
+      154 GETTABLEKS                       R11 R11 K8 ["createElement"]
+      156 GETUPVAL                         R12 3
+      157 DUPTABLE                         R13 K62 [{"AutomaticSize", "HorizontalAlignment", "Layout", "LayoutOrder"}]
+      158 GETIMPORT                        R14 K64 [Enum.AutomaticSize.Y]
+      160 SETTABLEKS                       R14 R13 K54 ["AutomaticSize"]
+      162 GETIMPORT                        R14 K66 [Enum.HorizontalAlignment.Left]
+      164 SETTABLEKS                       R14 R13 K61 ["HorizontalAlignment"]
+      166 GETIMPORT                        R14 K68 [Enum.FillDirection.Vertical]
+      168 SETTABLEKS                       R14 R13 K21 ["Layout"]
+      170 SETTABLEKS                       R7 R13 K6 ["LayoutOrder"]
+      172 DUPTABLE                         R14 K71 [{"TopBar", "Content"}]
+      173 SETTABLEKS                       R9 R14 K69 ["TopBar"]
+      175 SETTABLEKS                       R10 R14 K70 ["Content"]
+      177 CALL                             R11 3 -1
+      178 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

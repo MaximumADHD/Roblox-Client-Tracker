@@ -101,40 +101,38 @@ PROTO_2:
       118 DUPTABLE                         R18 K51 [{["AutomaticSize"], ["Disabled"] = True, ["Size"], ["Text"]}]
       119 GETIMPORT                        R19 K53 [Enum.AutomaticSize.None]
       121 SETTABLEKS                       R19 R18 K49 ["AutomaticSize"]
-      123 GETIMPORT                        R19 K46 [UDim2.new]
+      123 GETIMPORT                        R19 K55 [UDim2.fromScale]
       125 LOADN                            R20 1
-      126 LOADN                            R21 0
-      127 LOADN                            R22 1
-      128 LOADN                            R23 0
-      129 CALL                             R19 4 1
-      130 SETTABLEKS                       R19 R18 K16 ["Size"]
-      132 GETTABLEKS                       R19 R1 K54 ["FileName"]
-      134 SETTABLEKS                       R19 R18 K33 ["Text"]
-      136 CALL                             R16 2 1
-      137 SETTABLEKS                       R16 R15 K47 ["FilePath"]
-      139 CALL                             R12 3 1
-      140 SETTABLEKS                       R12 R11 K25 ["TextInput"]
-      142 GETUPVAL                         R12 2
-      143 GETTABLEKS                       R12 R12 K12 ["createElement"]
-      145 GETUPVAL                         R13 7
-      146 DUPTABLE                         R14 K57 [{["LayoutOrder"] = 3, ["QueueItem"], ["Size"], ["Enabled"]}]
-      147 GETTABLEKS                       R15 R1 K58 ["ActiveQueueItem"]
-      149 SETTABLEKS                       R15 R14 K55 ["QueueItem"]
-      151 GETTABLEKS                       R15 R3 K8 ["TemplateDropDown"]
-      153 SETTABLEKS                       R15 R14 K16 ["Size"]
-      155 NOT                              R15 R7
-      156 SETTABLEKS                       R15 R14 K56 ["Enabled"]
-      158 CALL                             R12 2 1
-      159 SETTABLEKS                       R12 R11 K26 ["PresetDropdown"]
-      161 GETUPVAL                         R12 2
-      162 GETTABLEKS                       R12 R12 K12 ["createElement"]
-      164 GETUPVAL                         R13 8
-      165 DUPTABLE                         R14 K60 [{["LayoutOrder"] = 4, ["Disabled"]}]
-      166 SETTABLEKS                       R7 R14 K41 ["Disabled"]
-      168 CALL                             R12 2 1
-      169 SETTABLEKS                       R12 R11 K27 ["PresetMenu"]
-      171 CALL                             R8 3 -1
-      172 RETURN                           R8 -1
+      126 LOADN                            R21 1
+      127 CALL                             R19 2 1
+      128 SETTABLEKS                       R19 R18 K16 ["Size"]
+      130 GETTABLEKS                       R19 R1 K56 ["FileName"]
+      132 SETTABLEKS                       R19 R18 K33 ["Text"]
+      134 CALL                             R16 2 1
+      135 SETTABLEKS                       R16 R15 K47 ["FilePath"]
+      137 CALL                             R12 3 1
+      138 SETTABLEKS                       R12 R11 K25 ["TextInput"]
+      140 GETUPVAL                         R12 2
+      141 GETTABLEKS                       R12 R12 K12 ["createElement"]
+      143 GETUPVAL                         R13 7
+      144 DUPTABLE                         R14 K59 [{["LayoutOrder"] = 3, ["QueueItem"], ["Size"], ["Enabled"]}]
+      145 GETTABLEKS                       R15 R1 K60 ["ActiveQueueItem"]
+      147 SETTABLEKS                       R15 R14 K57 ["QueueItem"]
+      149 GETTABLEKS                       R15 R3 K8 ["TemplateDropDown"]
+      151 SETTABLEKS                       R15 R14 K16 ["Size"]
+      153 NOT                              R15 R7
+      154 SETTABLEKS                       R15 R14 K58 ["Enabled"]
+      156 CALL                             R12 2 1
+      157 SETTABLEKS                       R12 R11 K26 ["PresetDropdown"]
+      159 GETUPVAL                         R12 2
+      160 GETTABLEKS                       R12 R12 K12 ["createElement"]
+      162 GETUPVAL                         R13 8
+      163 DUPTABLE                         R14 K62 [{["LayoutOrder"] = 4, ["Disabled"]}]
+      164 SETTABLEKS                       R7 R14 K41 ["Disabled"]
+      166 CALL                             R12 2 1
+      167 SETTABLEKS                       R12 R11 K27 ["PresetMenu"]
+      169 CALL                             R8 3 -1
+      170 RETURN                           R8 -1
 
 PROTO_3:
         0 DUPTABLE                         R1 K5 [{"ActiveQueueItem", "AssetImportSession", "SelectedImportItem", "Checked", "SingleAnimationSelection"}]

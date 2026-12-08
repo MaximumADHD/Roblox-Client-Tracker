@@ -76,56 +76,54 @@ PROTO_6:
        20 SETTABLEKS                       R10 R9 K9 ["BackgroundColor3"]
        22 GETTABLEKS                       R10 R3 K10 ["borderColor"]
        24 SETTABLEKS                       R10 R9 K11 ["BorderColor3"]
-       26 GETIMPORT                        R10 K14 [UDim2.new]
-       28 LOADN                            R11 0
-       29 GETUPVAL                         R12 1
-       30 GETTABLEKS                       R12 R12 K15 ["SCROLL_BAR_SIZE"]
-       32 LOADN                            R13 0
-       33 GETUPVAL                         R14 1
-       34 GETTABLEKS                       R14 R14 K16 ["TIMELINE_HEIGHT"]
-       36 CALL                             R10 4 1
-       37 SETTABLEKS                       R10 R9 K17 ["Size"]
-       39 GETTABLEKS                       R10 R3 K18 ["settingsButtonTheme"]
-       41 GETTABLEKS                       R10 R10 K19 ["image"]
-       43 SETTABLEKS                       R10 R9 K20 ["Image"]
-       45 GETIMPORT                        R10 K24 [Enum.ScaleType.Fit]
-       47 SETTABLEKS                       R10 R9 K22 ["ScaleType"]
-       49 GETTABLEKS                       R10 R3 K18 ["settingsButtonTheme"]
-       51 GETTABLEKS                       R10 R10 K25 ["imageColor"]
-       53 SETTABLEKS                       R10 R9 K26 ["ImageColor3"]
-       55 LOADB                            R10 0
-       56 SETTABLEKS                       R10 R9 K27 ["AutoButtonColor"]
-       58 GETUPVAL                         R10 0
-       59 GETTABLEKS                       R10 R10 K28 ["Event"]
-       61 GETTABLEKS                       R10 R10 K29 ["Activated"]
-       63 GETTABLEKS                       R11 R0 K30 ["showMenu"]
-       65 SETTABLE                         R11 R9 R10
-       66 GETUPVAL                         R10 0
-       67 GETTABLEKS                       R10 R10 K28 ["Event"]
-       69 GETTABLEKS                       R10 R10 K31 ["MouseEnter"]
-       71 GETTABLEKS                       R11 R0 K32 ["mouseEnter"]
-       73 SETTABLE                         R11 R9 R10
-       74 GETUPVAL                         R10 0
-       75 GETTABLEKS                       R10 R10 K28 ["Event"]
-       77 GETTABLEKS                       R10 R10 K33 ["MouseLeave"]
-       79 GETTABLEKS                       R11 R0 K34 ["mouseLeave"]
-       81 SETTABLE                         R11 R9 R10
-       82 DUPTABLE                         R10 K36 [{"SettingsMenu"}]
-       83 GETUPVAL                         R11 0
-       84 GETTABLEKS                       R11 R11 K6 ["createElement"]
-       86 GETUPVAL                         R12 2
-       87 DUPTABLE                         R13 K39 [{"ShowMenu", "OnMenuOpened", "OnChangeFPS", "OnChangeGridSpeed", "OnChangePlaybackSpeed"}]
-       88 GETTABLEKS                       R14 R2 K30 ["showMenu"]
-       90 SETTABLEKS                       R14 R13 K37 ["ShowMenu"]
-       92 GETTABLEKS                       R14 R0 K40 ["hideMenu"]
-       94 SETTABLEKS                       R14 R13 K38 ["OnMenuOpened"]
-       96 SETTABLEKS                       R4 R13 K3 ["OnChangeFPS"]
-       98 SETTABLEKS                       R5 R13 K4 ["OnChangeGridSpeed"]
-      100 SETTABLEKS                       R6 R13 K5 ["OnChangePlaybackSpeed"]
-      102 CALL                             R11 2 1
-      103 SETTABLEKS                       R11 R10 K35 ["SettingsMenu"]
-      105 CALL                             R7 3 -1
-      106 RETURN                           R7 -1
+       26 GETIMPORT                        R10 K14 [UDim2.fromOffset]
+       28 GETUPVAL                         R11 1
+       29 GETTABLEKS                       R11 R11 K15 ["SCROLL_BAR_SIZE"]
+       31 GETUPVAL                         R12 1
+       32 GETTABLEKS                       R12 R12 K16 ["TIMELINE_HEIGHT"]
+       34 CALL                             R10 2 1
+       35 SETTABLEKS                       R10 R9 K17 ["Size"]
+       37 GETTABLEKS                       R10 R3 K18 ["settingsButtonTheme"]
+       39 GETTABLEKS                       R10 R10 K19 ["image"]
+       41 SETTABLEKS                       R10 R9 K20 ["Image"]
+       43 GETIMPORT                        R10 K24 [Enum.ScaleType.Fit]
+       45 SETTABLEKS                       R10 R9 K22 ["ScaleType"]
+       47 GETTABLEKS                       R10 R3 K18 ["settingsButtonTheme"]
+       49 GETTABLEKS                       R10 R10 K25 ["imageColor"]
+       51 SETTABLEKS                       R10 R9 K26 ["ImageColor3"]
+       53 LOADB                            R10 0
+       54 SETTABLEKS                       R10 R9 K27 ["AutoButtonColor"]
+       56 GETUPVAL                         R10 0
+       57 GETTABLEKS                       R10 R10 K28 ["Event"]
+       59 GETTABLEKS                       R10 R10 K29 ["Activated"]
+       61 GETTABLEKS                       R11 R0 K30 ["showMenu"]
+       63 SETTABLE                         R11 R9 R10
+       64 GETUPVAL                         R10 0
+       65 GETTABLEKS                       R10 R10 K28 ["Event"]
+       67 GETTABLEKS                       R10 R10 K31 ["MouseEnter"]
+       69 GETTABLEKS                       R11 R0 K32 ["mouseEnter"]
+       71 SETTABLE                         R11 R9 R10
+       72 GETUPVAL                         R10 0
+       73 GETTABLEKS                       R10 R10 K28 ["Event"]
+       75 GETTABLEKS                       R10 R10 K33 ["MouseLeave"]
+       77 GETTABLEKS                       R11 R0 K34 ["mouseLeave"]
+       79 SETTABLE                         R11 R9 R10
+       80 DUPTABLE                         R10 K36 [{"SettingsMenu"}]
+       81 GETUPVAL                         R11 0
+       82 GETTABLEKS                       R11 R11 K6 ["createElement"]
+       84 GETUPVAL                         R12 2
+       85 DUPTABLE                         R13 K39 [{"ShowMenu", "OnMenuOpened", "OnChangeFPS", "OnChangeGridSpeed", "OnChangePlaybackSpeed"}]
+       86 GETTABLEKS                       R14 R2 K30 ["showMenu"]
+       88 SETTABLEKS                       R14 R13 K37 ["ShowMenu"]
+       90 GETTABLEKS                       R14 R0 K40 ["hideMenu"]
+       92 SETTABLEKS                       R14 R13 K38 ["OnMenuOpened"]
+       94 SETTABLEKS                       R4 R13 K3 ["OnChangeFPS"]
+       96 SETTABLEKS                       R5 R13 K4 ["OnChangeGridSpeed"]
+       98 SETTABLEKS                       R6 R13 K5 ["OnChangePlaybackSpeed"]
+      100 CALL                             R11 2 1
+      101 SETTABLEKS                       R11 R10 K35 ["SettingsMenu"]
+      103 CALL                             R7 3 -1
+      104 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

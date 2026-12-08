@@ -119,50 +119,46 @@ PROTO_0:
       182 GETTABLEKS                       R7 R7 K7 ["createElement"]
       184 LOADK                            R8 K61 ["Frame"]
       185 GETUPVAL                         R10 1
-      186 JUMPIFNOT                        R10 ; [+16]
+      186 JUMPIFNOT                        R10 ; [+14]
       187 DUPTABLE                         R9 K63 [{["LayoutOrder"], ["Size"], ["BackgroundTransparency"] = 1}]
       188 GETTABLEKS                       R11 R1 K20 ["LayoutOrder"]
       190 ORK                              R10 R11 K49 [1]
       191 SETTABLEKS                       R10 R9 K20 ["LayoutOrder"]
-      193 GETIMPORT                        R10 K57 [UDim2.new]
+      193 GETIMPORT                        R10 K65 [UDim2.fromScale]
       195 LOADN                            R11 1
-      196 LOADN                            R12 0
-      197 LOADN                            R13 1
-      198 LOADN                            R14 0
-      199 CALL                             R10 4 1
-      200 SETTABLEKS                       R10 R9 K51 ["Size"]
-      202 JUMP                             ; [+39]
-      203 DUPTABLE                         R9 K66 [{["LayoutOrder"], ["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1}]
-      204 GETTABLEKS                       R11 R1 K20 ["LayoutOrder"]
-      206 ORK                              R10 R11 K49 [1]
-      207 SETTABLEKS                       R10 R9 K20 ["LayoutOrder"]
-      209 GETIMPORT                        R10 K57 [UDim2.new]
-      211 LOADN                            R11 1
-      212 LOADN                            R12 0
-      213 LOADN                            R13 0
-      214 GETUPVAL                         R14 4
-      215 GETTABLEKS                       R14 R14 K67 ["BUTTON_HEIGHT"]
-      217 CALL                             R10 4 1
-      218 SETTABLEKS                       R10 R9 K51 ["Size"]
-      220 GETTABLEKS                       R10 R1 K64 ["AnchorPoint"]
-      222 JUMPIF                           R10 ; [+5]
-      223 GETIMPORT                        R10 K69 [Vector2.new]
-      225 LOADN                            R11 0
-      226 LOADK                            R12 K70 [0.5]
-      227 CALL                             R10 2 1
-      228 SETTABLEKS                       R10 R9 K64 ["AnchorPoint"]
-      230 GETTABLEKS                       R10 R1 K65 ["Position"]
-      232 JUMPIF                           R10 ; [+7]
-      233 GETIMPORT                        R10 K57 [UDim2.new]
-      235 LOADN                            R11 0
-      236 LOADN                            R12 0
-      237 LOADK                            R13 K70 [0.5]
-      238 LOADN                            R14 0
-      239 CALL                             R10 4 1
-      240 SETTABLEKS                       R10 R9 K65 ["Position"]
-      242 MOVE                             R10 R6
-      243 CALL                             R7 3 -1
-      244 RETURN                           R7 -1
+      196 LOADN                            R12 1
+      197 CALL                             R10 2 1
+      198 SETTABLEKS                       R10 R9 K51 ["Size"]
+      200 JUMP                             ; [+37]
+      201 DUPTABLE                         R9 K68 [{["LayoutOrder"], ["Size"], ["AnchorPoint"], ["Position"], ["BackgroundTransparency"] = 1}]
+      202 GETTABLEKS                       R11 R1 K20 ["LayoutOrder"]
+      204 ORK                              R10 R11 K49 [1]
+      205 SETTABLEKS                       R10 R9 K20 ["LayoutOrder"]
+      207 GETIMPORT                        R10 K57 [UDim2.new]
+      209 LOADN                            R11 1
+      210 LOADN                            R12 0
+      211 LOADN                            R13 0
+      212 GETUPVAL                         R14 4
+      213 GETTABLEKS                       R14 R14 K69 ["BUTTON_HEIGHT"]
+      215 CALL                             R10 4 1
+      216 SETTABLEKS                       R10 R9 K51 ["Size"]
+      218 GETTABLEKS                       R10 R1 K66 ["AnchorPoint"]
+      220 JUMPIF                           R10 ; [+5]
+      221 GETIMPORT                        R10 K71 [Vector2.new]
+      223 LOADN                            R11 0
+      224 LOADK                            R12 K72 [0.5]
+      225 CALL                             R10 2 1
+      226 SETTABLEKS                       R10 R9 K66 ["AnchorPoint"]
+      228 GETTABLEKS                       R10 R1 K67 ["Position"]
+      230 JUMPIF                           R10 ; [+5]
+      231 GETIMPORT                        R10 K65 [UDim2.fromScale]
+      233 LOADN                            R11 0
+      234 LOADK                            R12 K72 [0.5]
+      235 CALL                             R10 2 1
+      236 SETTABLEKS                       R10 R9 K67 ["Position"]
+      238 MOVE                             R10 R6
+      239 CALL                             R7 3 -1
+      240 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

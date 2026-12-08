@@ -52,34 +52,32 @@ PROTO_2:
        10 LOADN                            R4 0
        11 CALL                             R0 4 -1
        12 RETURN                           R0 -1
-       13 GETIMPORT                        R0 K3 [UDim2.new]
-       15 LOADN                            R1 0
-       16 GETUPVAL                         R4 0
-       17 GETTABLEKS                       R4 R4 K0 ["inputState"]
-       19 GETTABLEKS                       R4 R4 K4 ["X"]
-       21 GETUPVAL                         R5 1
-       22 MUL                              R3 R4 R5
-       23 GETUPVAL                         R5 1
-       24 MINUS                            R4 R5
-       25 GETUPVAL                         R5 1
-       26 FASTCALL                         MATH_CLAMP ; [+2]
-       27 GETIMPORT                        R2 K7 [math.clamp]
-       29 CALL                             R2 3 1
-       30 LOADN                            R3 0
-       31 GETUPVAL                         R7 0
-       32 GETTABLEKS                       R7 R7 K0 ["inputState"]
-       34 GETTABLEKS                       R7 R7 K8 ["Y"]
-       36 MINUS                            R6 R7
-       37 GETUPVAL                         R7 1
-       38 MUL                              R5 R6 R7
-       39 GETUPVAL                         R7 1
-       40 MINUS                            R6 R7
-       41 GETUPVAL                         R7 1
-       42 FASTCALL                         MATH_CLAMP ; [+2]
-       43 GETIMPORT                        R4 K7 [math.clamp]
-       45 CALL                             R4 3 1
-       46 CALL                             R0 4 1
-       47 RETURN                           R0 1
+       13 GETIMPORT                        R0 K5 [UDim2.fromOffset]
+       15 GETUPVAL                         R3 0
+       16 GETTABLEKS                       R3 R3 K0 ["inputState"]
+       18 GETTABLEKS                       R3 R3 K6 ["X"]
+       20 GETUPVAL                         R4 1
+       21 MUL                              R2 R3 R4
+       22 GETUPVAL                         R4 1
+       23 MINUS                            R3 R4
+       24 GETUPVAL                         R4 1
+       25 FASTCALL                         MATH_CLAMP ; [+2]
+       26 GETIMPORT                        R1 K9 [math.clamp]
+       28 CALL                             R1 3 1
+       29 GETUPVAL                         R5 0
+       30 GETTABLEKS                       R5 R5 K0 ["inputState"]
+       32 GETTABLEKS                       R5 R5 K10 ["Y"]
+       34 MINUS                            R4 R5
+       35 GETUPVAL                         R5 1
+       36 MUL                              R3 R4 R5
+       37 GETUPVAL                         R5 1
+       38 MINUS                            R4 R5
+       39 GETUPVAL                         R5 1
+       40 FASTCALL                         MATH_CLAMP ; [+2]
+       41 GETIMPORT                        R2 K9 [math.clamp]
+       43 CALL                             R2 3 1
+       44 CALL                             R0 2 1
+       45 RETURN                           R0 1
 
 PROTO_3:
         0 GETUPVAL                         R4 0
@@ -148,13 +146,11 @@ PROTO_3:
        86 CALL                             R5 3 1
        87 GETUPVAL                         R6 1
        88 ADD                              R4 R5 R6
-       89 GETIMPORT                        R5 K13 [UDim2.new]
-       91 LOADN                            R6 0
-       92 MOVE                             R7 R3
-       93 LOADN                            R8 0
-       94 MOVE                             R9 R4
-       95 CALL                             R5 4 -1
-       96 RETURN                           R5 -1
+       89 GETIMPORT                        R5 K13 [UDim2.fromOffset]
+       91 MOVE                             R6 R3
+       92 MOVE                             R7 R4
+       93 CALL                             R5 2 -1
+       94 RETURN                           R5 -1
 
 PROTO_4:
         0 GETTABLEKS                       R6 R0 K1 ["X"]
@@ -261,52 +257,50 @@ PROTO_6:
 PROTO_7:
         0 GETTABLEKS                       R1 R0 K0 ["UserInputType"]
         2 GETIMPORT                        R2 K3 [Enum.UserInputType.MouseMovement]
-        4 JUMPIFNOTEQ                      R1 R2 ; [+61]
+        4 JUMPIFNOTEQ                      R1 R2 ; [+59]
         6 GETUPVAL                         R1 0
         7 LOADB                            R2 0
         8 SETTABLEKS                       R2 R1 K4 ["current"]
        10 GETUPVAL                         R1 1
-       11 GETIMPORT                        R2 K7 [UDim2.new]
-       13 LOADN                            R3 0
-       14 GETTABLEKS                       R5 R0 K8 ["Position"]
-       16 GETTABLEKS                       R5 R5 K9 ["X"]
-       18 GETUPVAL                         R6 2
-       19 GETTABLEKS                       R6 R6 K4 ["current"]
-       21 SUB                              R4 R5 R6
-       22 LOADN                            R5 0
-       23 GETTABLEKS                       R7 R0 K8 ["Position"]
-       25 GETTABLEKS                       R7 R7 K10 ["Y"]
-       27 GETUPVAL                         R8 3
-       28 GETTABLEKS                       R8 R8 K4 ["current"]
-       30 SUB                              R6 R7 R8
-       31 CALL                             R2 4 1
-       32 SETTABLEKS                       R2 R1 K4 ["current"]
-       34 GETUPVAL                         R1 4
-       35 GETTABLEKS                       R1 R1 K4 ["current"]
-       37 JUMPIFNOT                        R1 ; [+14]
-       38 GETUPVAL                         R1 5
-       39 GETTABLEKS                       R1 R1 K4 ["current"]
-       41 JUMPIFNOT                        R1 ; [+10]
-       42 GETUPVAL                         R1 4
-       43 GETTABLEKS                       R1 R1 K4 ["current"]
-       45 GETUPVAL                         R2 6
-       46 GETUPVAL                         R3 1
-       47 GETTABLEKS                       R3 R3 K4 ["current"]
-       49 CALL                             R2 1 1
-       50 SETTABLEKS                       R2 R1 K8 ["Position"]
-       52 GETUPVAL                         R1 7
-       53 GETUPVAL                         R2 1
-       54 GETTABLEKS                       R2 R2 K4 ["current"]
-       56 CALL                             R1 1 1
-       57 NEWCLOSURE                       R3 P0
-       58 CAPTURE                          UPVAL U8
-       59 CAPTURE                          UPVAL U9
-       60 CAPTURE                          UPVAL U10
-       61 CAPTURE                          VAL R1
-       62 FASTPCALL                        pcall 1 ; [+2]
-       63 GETIMPORT                        R2 K12 [pcall]
-       65 CALL                             R2 1 0
-       66 RETURN                           R0 0
+       11 GETIMPORT                        R2 K7 [UDim2.fromOffset]
+       13 GETTABLEKS                       R4 R0 K8 ["Position"]
+       15 GETTABLEKS                       R4 R4 K9 ["X"]
+       17 GETUPVAL                         R5 2
+       18 GETTABLEKS                       R5 R5 K4 ["current"]
+       20 SUB                              R3 R4 R5
+       21 GETTABLEKS                       R5 R0 K8 ["Position"]
+       23 GETTABLEKS                       R5 R5 K10 ["Y"]
+       25 GETUPVAL                         R6 3
+       26 GETTABLEKS                       R6 R6 K4 ["current"]
+       28 SUB                              R4 R5 R6
+       29 CALL                             R2 2 1
+       30 SETTABLEKS                       R2 R1 K4 ["current"]
+       32 GETUPVAL                         R1 4
+       33 GETTABLEKS                       R1 R1 K4 ["current"]
+       35 JUMPIFNOT                        R1 ; [+14]
+       36 GETUPVAL                         R1 5
+       37 GETTABLEKS                       R1 R1 K4 ["current"]
+       39 JUMPIFNOT                        R1 ; [+10]
+       40 GETUPVAL                         R1 4
+       41 GETTABLEKS                       R1 R1 K4 ["current"]
+       43 GETUPVAL                         R2 6
+       44 GETUPVAL                         R3 1
+       45 GETTABLEKS                       R3 R3 K4 ["current"]
+       47 CALL                             R2 1 1
+       48 SETTABLEKS                       R2 R1 K8 ["Position"]
+       50 GETUPVAL                         R1 7
+       51 GETUPVAL                         R2 1
+       52 GETTABLEKS                       R2 R2 K4 ["current"]
+       54 CALL                             R1 1 1
+       55 NEWCLOSURE                       R3 P0
+       56 CAPTURE                          UPVAL U8
+       57 CAPTURE                          UPVAL U9
+       58 CAPTURE                          UPVAL U10
+       59 CAPTURE                          VAL R1
+       60 FASTPCALL                        pcall 1 ; [+2]
+       61 GETIMPORT                        R2 K12 [pcall]
+       63 CALL                             R2 1 0
+       64 RETURN                           R0 0
 
 PROTO_8:
         0 GETUPVAL                         R0 0
@@ -687,74 +681,70 @@ PROTO_16:
       205 NEWCLOSURE                       R28 P6
       206 CAPTURE                          VAL R16
       207 SETTABLEKS                       R28 R27 K26 ["ref"]
-      209 GETIMPORT                        R28 K29 [UDim2.new]
+      209 GETIMPORT                        R28 K29 [UDim2.fromScale]
       211 GETTABLEKS                       R29 R1 K2 ["relativeSocketSize"]
-      213 LOADN                            R30 0
-      214 GETTABLEKS                       R31 R1 K2 ["relativeSocketSize"]
-      216 LOADN                            R32 0
-      217 CALL                             R28 4 1
-      218 SETTABLEKS                       R28 R27 K30 ["Size"]
-      220 GETUPVAL                         R28 2
-      221 GETTABLEKS                       R28 R28 K31 ["Change"]
-      223 GETTABLEKS                       R28 R28 K32 ["AbsoluteSize"]
-      225 SETTABLE                         R23 R27 R28
-      226 DUPTABLE                         R28 K34 [{"Stick"}]
-      227 GETUPVAL                         R29 2
-      228 GETTABLEKS                       R29 R29 K17 ["createElement"]
-      230 LOADK                            R30 K18 ["Frame"]
-      231 NEWTABLE                         R31 8 0
-      233 GETIMPORT                        R32 K29 [UDim2.new]
-      235 LOADN                            R33 0
-      236 MOVE                             R34 R7
-      237 LOADN                            R35 0
-      238 MOVE                             R36 R7
-      239 CALL                             R32 4 1
-      240 SETTABLEKS                       R32 R31 K30 ["Size"]
-      242 MOVE                             R32 R21
-      243 GETTABLEKS                       R33 R14 K35 ["current"]
-      245 CALL                             R32 1 1
-      246 SETTABLEKS                       R32 R31 K25 ["Position"]
-      248 NEWCLOSURE                       R32 P7
-      249 CAPTURE                          VAL R15
-      250 SETTABLEKS                       R32 R31 K26 ["ref"]
-      252 GETUPVAL                         R32 2
-      253 GETTABLEKS                       R32 R32 K19 ["Tag"]
-      255 GETUPVAL                         R33 8
-      256 LOADK                            R34 K21 ["X-Circle"]
-      257 LOADK                            R35 K36 ["data-testid=Widget-Thumbstick-Stick"]
-      258 GETTABLEKS                       R37 R1 K14 ["inputState"]
-      260 JUMPIF                           R37 ; [+3]
-      261 GETTABLEKS                       R37 R1 K23 ["clickInputState"]
-      263 JUMPIFNOT                        R37 ; [+2]
-      264 LOADK                            R36 K24 ["Active"]
+      213 GETTABLEKS                       R30 R1 K2 ["relativeSocketSize"]
+      215 CALL                             R28 2 1
+      216 SETTABLEKS                       R28 R27 K30 ["Size"]
+      218 GETUPVAL                         R28 2
+      219 GETTABLEKS                       R28 R28 K31 ["Change"]
+      221 GETTABLEKS                       R28 R28 K32 ["AbsoluteSize"]
+      223 SETTABLE                         R23 R27 R28
+      224 DUPTABLE                         R28 K34 [{"Stick"}]
+      225 GETUPVAL                         R29 2
+      226 GETTABLEKS                       R29 R29 K17 ["createElement"]
+      228 LOADK                            R30 K18 ["Frame"]
+      229 NEWTABLE                         R31 8 0
+      231 GETIMPORT                        R32 K36 [UDim2.fromOffset]
+      233 MOVE                             R33 R7
+      234 MOVE                             R34 R7
+      235 CALL                             R32 2 1
+      236 SETTABLEKS                       R32 R31 K30 ["Size"]
+      238 MOVE                             R32 R21
+      239 GETTABLEKS                       R33 R14 K37 ["current"]
+      241 CALL                             R32 1 1
+      242 SETTABLEKS                       R32 R31 K25 ["Position"]
+      244 NEWCLOSURE                       R32 P7
+      245 CAPTURE                          VAL R15
+      246 SETTABLEKS                       R32 R31 K26 ["ref"]
+      248 GETUPVAL                         R32 2
+      249 GETTABLEKS                       R32 R32 K19 ["Tag"]
+      251 GETUPVAL                         R33 8
+      252 LOADK                            R34 K21 ["X-Circle"]
+      253 LOADK                            R35 K38 ["data-testid=Widget-Thumbstick-Stick"]
+      254 GETTABLEKS                       R37 R1 K14 ["inputState"]
+      256 JUMPIF                           R37 ; [+3]
+      257 GETTABLEKS                       R37 R1 K23 ["clickInputState"]
+      259 JUMPIFNOT                        R37 ; [+2]
+      260 LOADK                            R36 K24 ["Active"]
+      261 JUMP                             ; [+1]
+      262 LOADNIL                          R36
+      263 JUMPIFNOT                        R4 ; [+2]
+      264 LOADK                            R37 K39 ["Hovered"]
       265 JUMP                             ; [+1]
-      266 LOADNIL                          R36
-      267 JUMPIFNOT                        R4 ; [+2]
-      268 LOADK                            R37 K37 ["Hovered"]
-      269 JUMP                             ; [+1]
-      270 LOADNIL                          R37
-      271 CALL                             R33 4 1
-      272 SETTABLE                         R33 R31 R32
-      273 GETUPVAL                         R32 2
-      274 GETTABLEKS                       R32 R32 K38 ["Event"]
-      276 GETTABLEKS                       R32 R32 K39 ["InputBegan"]
-      278 SETTABLE                         R24 R31 R32
-      279 GETUPVAL                         R32 2
-      280 GETTABLEKS                       R32 R32 K38 ["Event"]
-      282 GETTABLEKS                       R32 R32 K40 ["MouseEnter"]
-      284 NEWCLOSURE                       R33 P8
-      285 CAPTURE                          VAL R5
-      286 SETTABLE                         R33 R31 R32
-      287 GETUPVAL                         R32 2
-      288 GETTABLEKS                       R32 R32 K38 ["Event"]
-      290 GETTABLEKS                       R32 R32 K41 ["MouseLeave"]
-      292 NEWCLOSURE                       R33 P9
-      293 CAPTURE                          VAL R5
-      294 SETTABLE                         R33 R31 R32
-      295 CALL                             R29 2 1
-      296 SETTABLEKS                       R29 R28 K33 ["Stick"]
-      298 CALL                             R25 3 -1
-      299 RETURN                           R25 -1
+      266 LOADNIL                          R37
+      267 CALL                             R33 4 1
+      268 SETTABLE                         R33 R31 R32
+      269 GETUPVAL                         R32 2
+      270 GETTABLEKS                       R32 R32 K40 ["Event"]
+      272 GETTABLEKS                       R32 R32 K41 ["InputBegan"]
+      274 SETTABLE                         R24 R31 R32
+      275 GETUPVAL                         R32 2
+      276 GETTABLEKS                       R32 R32 K40 ["Event"]
+      278 GETTABLEKS                       R32 R32 K42 ["MouseEnter"]
+      280 NEWCLOSURE                       R33 P8
+      281 CAPTURE                          VAL R5
+      282 SETTABLE                         R33 R31 R32
+      283 GETUPVAL                         R32 2
+      284 GETTABLEKS                       R32 R32 K40 ["Event"]
+      286 GETTABLEKS                       R32 R32 K43 ["MouseLeave"]
+      288 NEWCLOSURE                       R33 P9
+      289 CAPTURE                          VAL R5
+      290 SETTABLE                         R33 R31 R32
+      291 CALL                             R29 2 1
+      292 SETTABLEKS                       R29 R28 K33 ["Stick"]
+      294 CALL                             R25 3 -1
+      295 RETURN                           R25 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -84,34 +84,31 @@ PROTO_3:
        42 GETTABLEKS                       R7 R7 K14 ["Components"]
        44 GETTABLEKS                       R7 R7 K15 ["AnimationClipEditorPlugin"]
        46 CALL                             R6 1 1
-       47 GETTABLEKS                       R7 R4 K16 ["RunTests"]
+       47 GETTABLEKS                       R7 R4 K16 ["RunUnitTests"]
        49 CALL                             R7 0 1
-       50 JUMPIF                           R7 ; [+4]
-       51 GETTABLEKS                       R7 R4 K17 ["RunRhodiumTests"]
-       53 CALL                             R7 0 1
-       54 JUMPIFNOT                        R7 ; [+1]
-       55 RETURN                           R0 0
-       56 LOADNIL                          R7
-       57 LOADNIL                          R8
-       58 NEWCLOSURE                       R9 P0
-       59 CAPTURE                          VAL R5
-       60 CAPTURE                          VAL R6
-       61 CAPTURE                          VAL R0
-       62 CAPTURE                          VAL R1
-       63 CAPTURE                          REF R8
-       64 CAPTURE                          REF R7
-       65 CAPTURE                          VAL R3
-       66 GETTABLEKS                       R10 R0 K18 ["Unloading"]
-       68 NEWCLOSURE                       R12 P1
-       69 CAPTURE                          REF R8
-       70 CAPTURE                          VAL R5
-       71 CAPTURE                          REF R7
-       72 NAMECALL                         R10 R10 K19 ["Connect"]
-       74 CALL                             R10 2 0
-       75 MOVE                             R10 R9
-       76 CALL                             R10 0 0
-       77 CLOSEUPVALS                      R7
-       78 RETURN                           R0 0
+       50 JUMPIFNOT                        R7 ; [+1]
+       51 RETURN                           R0 0
+       52 LOADNIL                          R7
+       53 LOADNIL                          R8
+       54 NEWCLOSURE                       R9 P0
+       55 CAPTURE                          VAL R5
+       56 CAPTURE                          VAL R6
+       57 CAPTURE                          VAL R0
+       58 CAPTURE                          VAL R1
+       59 CAPTURE                          REF R8
+       60 CAPTURE                          REF R7
+       61 CAPTURE                          VAL R3
+       62 GETTABLEKS                       R10 R0 K17 ["Unloading"]
+       64 NEWCLOSURE                       R12 P1
+       65 CAPTURE                          REF R8
+       66 CAPTURE                          VAL R5
+       67 CAPTURE                          REF R7
+       68 NAMECALL                         R10 R10 K18 ["Connect"]
+       70 CALL                             R10 2 0
+       71 MOVE                             R10 R9
+       72 CALL                             R10 0 0
+       73 CLOSEUPVALS                      R7
+       74 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

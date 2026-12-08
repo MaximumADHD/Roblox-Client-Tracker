@@ -1,4 +1,9 @@
 PROTO_0:
+        0 GETUPVAL                         R1 0
+        1 SETTABLEKS                       R0 R1 K0 ["Parent"]
+        3 RETURN                           R0 0
+
+PROTO_1:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["catalogCommunication"]
         3 GETUPVAL                         R2 1
@@ -8,7 +13,7 @@ PROTO_0:
        10 CALL                             R0 2 0
        11 RETURN                           R0 0
 
-PROTO_1:
+PROTO_2:
         0 GETUPVAL                         R1 0
         1 SETTABLEKS                       R0 R1 K0 ["activeCatalog"]
         3 GETUPVAL                         R1 0
@@ -23,28 +28,28 @@ PROTO_1:
        16 CALL                             R1 2 0
        17 RETURN                           R0 0
 
-PROTO_2:
+PROTO_3:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["telemetry"]
         3 NAMECALL                         R0 R0 K1 ["recordCatalogReadFailure"]
         5 CALL                             R0 1 0
         6 RETURN                           R0 0
 
-PROTO_3:
+PROTO_4:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["telemetry"]
         3 NAMECALL                         R0 R0 K1 ["recordSearchUsed"]
         5 CALL                             R0 1 0
         6 RETURN                           R0 0
 
-PROTO_4:
+PROTO_5:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["telemetry"]
         3 NAMECALL                         R0 R0 K1 ["recordSearchNoResults"]
         5 CALL                             R0 1 0
         6 RETURN                           R0 0
 
-PROTO_5:
+PROTO_6:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["telemetry"]
         3 MOVE                             R3 R0
@@ -52,7 +57,7 @@ PROTO_5:
         6 CALL                             R1 2 0
         7 RETURN                           R0 0
 
-PROTO_6:
+PROTO_7:
         0 GETUPVAL                         R5 0
         1 GETTABLEKS                       R5 R5 K0 ["telemetry"]
         3 MOVE                             R7 R0
@@ -74,21 +79,21 @@ PROTO_6:
        23 CALL                             R5 7 0
        24 RETURN                           R0 0
 
-PROTO_7:
+PROTO_8:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["slotCreated"]
         4 CALL                             R1 2 0
         5 RETURN                           R0 0
 
-PROTO_8:
+PROTO_9:
         0 GETUPVAL                         R1 0
         1 MOVE                             R3 R0
         2 NAMECALL                         R1 R1 K0 ["setInvalidSourceSelected"]
         4 CALL                             R1 2 0
         5 RETURN                           R0 0
 
-PROTO_9:
+PROTO_10:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["activeRequest"]
         3 GETUPVAL                         R2 0
@@ -101,7 +106,7 @@ PROTO_9:
        12 CALL                             R2 1 0
        13 RETURN                           R0 0
 
-PROTO_10:
+PROTO_11:
         0 GETUPVAL                         R1 0
         1 LOADK                            R3 K0 ["selected"]
         2 MOVE                             R4 R0
@@ -109,13 +114,13 @@ PROTO_10:
         5 CALL                             R1 3 0
         6 RETURN                           R0 0
 
-PROTO_11:
+PROTO_12:
         0 GETUPVAL                         R0 0
         1 NAMECALL                         R0 R0 K0 ["cancel"]
         3 CALL                             R0 1 0
         4 RETURN                           R0 0
 
-PROTO_12:
+PROTO_13:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["telemetry"]
         3 MOVE                             R3 R0
@@ -128,7 +133,7 @@ PROTO_12:
        13 CALL                             R1 2 0
        14 RETURN                           R0 0
 
-PROTO_13:
+PROTO_14:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["telemetry"]
         3 MOVE                             R3 R0
@@ -141,7 +146,7 @@ PROTO_13:
        13 CALL                             R1 2 0
        14 RETURN                           R0 0
 
-PROTO_14:
+PROTO_15:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["TerrainMaterialCatalog"]
         3 GETTABLEKS                       R0 R0 K1 ["read"]
@@ -149,7 +154,7 @@ PROTO_14:
         6 CALL                             R0 1 -1
         7 RETURN                           R0 -1
 
-PROTO_15:
+PROTO_16:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["isValidRequest"]
         3 MOVE                             R2 R0
@@ -229,7 +234,7 @@ PROTO_15:
       108 LOADB                            R5 1
       109 RETURN                           R5 1
 
-PROTO_16:
+PROTO_17:
         0 DUPTABLE                         R4 K9 [{[1], ["refreshKey"] = 0, ["request"] = False, ["sortType"] = "recentlyUsed", ["viewType"] = "grid"}]
         1 GETIMPORT                        R5 K12 [table.freeze]
         3 NEWTABLE                         R6 0 0
@@ -243,76 +248,97 @@ PROTO_16:
        16 CALL                             R2 1 1
        17 SETTABLEKS                       R2 R0 K15 ["telemetry"]
        19 GETUPVAL                         R2 1
-       20 GETTABLEKS                       R2 R2 K14 ["new"]
-       22 GETUPVAL                         R3 2
-       23 GETTABLEKS                       R3 R3 K16 ["MATERIAL_PICKER_CPC_ID"]
-       25 GETTABLEKS                       R4 R1 K17 ["hostService"]
-       27 CALL                             R2 2 1
-       28 SETTABLEKS                       R2 R0 K18 ["communication"]
-       30 GETUPVAL                         R2 1
-       31 GETTABLEKS                       R2 R2 K14 ["new"]
-       33 GETUPVAL                         R3 2
-       34 GETTABLEKS                       R3 R3 K19 ["CPC_ID"]
-       36 GETTABLEKS                       R4 R1 K17 ["hostService"]
-       38 CALL                             R2 2 1
-       39 SETTABLEKS                       R2 R0 K20 ["catalogCommunication"]
-       41 NEWCLOSURE                       R2 P0
-       42 CAPTURE                          VAL R0
-       43 CAPTURE                          UPVAL U2
-       44 SETTABLEKS                       R2 R0 K21 ["onCatalogChanged"]
-       46 NEWCLOSURE                       R2 P1
-       47 CAPTURE                          VAL R0
-       48 SETTABLEKS                       R2 R0 K22 ["onCatalogRead"]
-       50 NEWCLOSURE                       R2 P2
-       51 CAPTURE                          VAL R0
-       52 SETTABLEKS                       R2 R0 K23 ["onCatalogReadFailed"]
-       54 NEWCLOSURE                       R2 P3
-       55 CAPTURE                          VAL R0
-       56 SETTABLEKS                       R2 R0 K24 ["onSearchUsed"]
-       58 NEWCLOSURE                       R2 P4
-       59 CAPTURE                          VAL R0
-       60 SETTABLEKS                       R2 R0 K25 ["onSearchNoResults"]
-       62 NEWCLOSURE                       R2 P5
-       63 CAPTURE                          VAL R0
-       64 SETTABLEKS                       R2 R0 K26 ["onQuickAddOpened"]
-       66 NEWCLOSURE                       R2 P6
-       67 CAPTURE                          VAL R0
-       68 SETTABLEKS                       R2 R0 K27 ["onQuickAddResult"]
-       70 NEWCLOSURE                       R2 P7
+       20 CALL                             R2 0 1
+       21 JUMPIFNOT                        R2 ; [+26]
+       22 GETIMPORT                        R2 K17 [Instance.new]
+       24 LOADK                            R3 K18 ["Frame"]
+       25 CALL                             R2 1 1
+       26 LOADK                            R3 K19 ["NestedPopoverOverlay"]
+       27 SETTABLEKS                       R3 R2 K20 ["Name"]
+       29 LOADN                            R3 1
+       30 SETTABLEKS                       R3 R2 K21 ["BackgroundTransparency"]
+       32 LOADN                            R3 0
+       33 SETTABLEKS                       R3 R2 K22 ["BorderSizePixel"]
+       35 GETIMPORT                        R3 K25 [UDim2.fromScale]
+       37 LOADN                            R4 1
+       38 LOADN                            R5 1
+       39 CALL                             R3 2 1
+       40 SETTABLEKS                       R3 R2 K26 ["Size"]
+       42 SETTABLEKS                       R2 R0 K27 ["nestedPopoverOverlay"]
+       44 NEWCLOSURE                       R3 P0
+       45 CAPTURE                          VAL R2
+       46 SETTABLEKS                       R3 R0 K28 ["setPickerContainer"]
+       48 GETUPVAL                         R2 2
+       49 GETTABLEKS                       R2 R2 K14 ["new"]
+       51 GETUPVAL                         R3 3
+       52 GETTABLEKS                       R3 R3 K29 ["MATERIAL_PICKER_CPC_ID"]
+       54 GETTABLEKS                       R4 R1 K30 ["hostService"]
+       56 CALL                             R2 2 1
+       57 SETTABLEKS                       R2 R0 K31 ["communication"]
+       59 GETUPVAL                         R2 2
+       60 GETTABLEKS                       R2 R2 K14 ["new"]
+       62 GETUPVAL                         R3 3
+       63 GETTABLEKS                       R3 R3 K32 ["CPC_ID"]
+       65 GETTABLEKS                       R4 R1 K30 ["hostService"]
+       67 CALL                             R2 2 1
+       68 SETTABLEKS                       R2 R0 K33 ["catalogCommunication"]
+       70 NEWCLOSURE                       R2 P1
        71 CAPTURE                          VAL R0
-       72 SETTABLEKS                       R2 R0 K28 ["onSlotCreated"]
-       74 NEWCLOSURE                       R2 P8
-       75 CAPTURE                          VAL R0
-       76 SETTABLEKS                       R2 R0 K29 ["onInvalidSourceChanged"]
-       78 NEWCLOSURE                       R2 P9
-       79 CAPTURE                          VAL R0
-       80 CAPTURE                          VAL R1
-       81 SETTABLEKS                       R2 R0 K30 ["onEditSlot"]
-       83 NEWCLOSURE                       R2 P10
+       72 CAPTURE                          UPVAL U3
+       73 SETTABLEKS                       R2 R0 K34 ["onCatalogChanged"]
+       75 NEWCLOSURE                       R2 P2
+       76 CAPTURE                          VAL R0
+       77 SETTABLEKS                       R2 R0 K35 ["onCatalogRead"]
+       79 NEWCLOSURE                       R2 P3
+       80 CAPTURE                          VAL R0
+       81 SETTABLEKS                       R2 R0 K36 ["onCatalogReadFailed"]
+       83 NEWCLOSURE                       R2 P4
        84 CAPTURE                          VAL R0
-       85 SETTABLEKS                       R2 R0 K31 ["onSlotSelected"]
-       87 NEWCLOSURE                       R2 P11
+       85 SETTABLEKS                       R2 R0 K37 ["onSearchUsed"]
+       87 NEWCLOSURE                       R2 P5
        88 CAPTURE                          VAL R0
-       89 SETTABLEKS                       R2 R0 K32 ["onPressedOutside"]
-       91 NEWCLOSURE                       R2 P12
+       89 SETTABLEKS                       R2 R0 K38 ["onSearchNoResults"]
+       91 NEWCLOSURE                       R2 P6
        92 CAPTURE                          VAL R0
-       93 SETTABLEKS                       R2 R0 K33 ["onSortTypeChanged"]
-       95 NEWCLOSURE                       R2 P13
+       93 SETTABLEKS                       R2 R0 K39 ["onQuickAddOpened"]
+       95 NEWCLOSURE                       R2 P7
        96 CAPTURE                          VAL R0
-       97 SETTABLEKS                       R2 R0 K34 ["onViewTypeChanged"]
-       99 GETTABLEKS                       R2 R0 K18 ["communication"]
-      101 GETUPVAL                         R4 2
-      102 GETTABLEKS                       R4 R4 K35 ["CPC_CALLBACKS"]
-      104 GETTABLEKS                       R4 R4 K36 ["OPEN_MATERIAL_PICKER"]
-      106 NEWCLOSURE                       R5 P14
-      107 CAPTURE                          UPVAL U3
+       97 SETTABLEKS                       R2 R0 K40 ["onQuickAddResult"]
+       99 NEWCLOSURE                       R2 P8
+      100 CAPTURE                          VAL R0
+      101 SETTABLEKS                       R2 R0 K41 ["onSlotCreated"]
+      103 NEWCLOSURE                       R2 P9
+      104 CAPTURE                          VAL R0
+      105 SETTABLEKS                       R2 R0 K42 ["onInvalidSourceChanged"]
+      107 NEWCLOSURE                       R2 P10
       108 CAPTURE                          VAL R0
-      109 CAPTURE                          UPVAL U4
-      110 NAMECALL                         R2 R2 K37 ["OnInvoke"]
-      112 CALL                             R2 3 0
-      113 RETURN                           R0 0
+      109 CAPTURE                          VAL R1
+      110 SETTABLEKS                       R2 R0 K43 ["onEditSlot"]
+      112 NEWCLOSURE                       R2 P11
+      113 CAPTURE                          VAL R0
+      114 SETTABLEKS                       R2 R0 K44 ["onSlotSelected"]
+      116 NEWCLOSURE                       R2 P12
+      117 CAPTURE                          VAL R0
+      118 SETTABLEKS                       R2 R0 K45 ["onPressedOutside"]
+      120 NEWCLOSURE                       R2 P13
+      121 CAPTURE                          VAL R0
+      122 SETTABLEKS                       R2 R0 K46 ["onSortTypeChanged"]
+      124 NEWCLOSURE                       R2 P14
+      125 CAPTURE                          VAL R0
+      126 SETTABLEKS                       R2 R0 K47 ["onViewTypeChanged"]
+      128 GETTABLEKS                       R2 R0 K31 ["communication"]
+      130 GETUPVAL                         R4 3
+      131 GETTABLEKS                       R4 R4 K48 ["CPC_CALLBACKS"]
+      133 GETTABLEKS                       R4 R4 K49 ["OPEN_MATERIAL_PICKER"]
+      135 NEWCLOSURE                       R5 P15
+      136 CAPTURE                          UPVAL U4
+      137 CAPTURE                          VAL R0
+      138 CAPTURE                          UPVAL U5
+      139 NAMECALL                         R2 R2 K50 ["OnInvoke"]
+      141 CALL                             R2 3 0
+      142 RETURN                           R0 0
 
-PROTO_17:
+PROTO_18:
         0 DUPTABLE                         R3 K4 [{[1], ["outcome"] = "invalidSourceChanged", ["invalidSourceSelected"]}]
         1 GETTABLEKS                       R4 R1 K0 ["requestId"]
         3 SETTABLEKS                       R4 R3 K0 ["requestId"]
@@ -326,7 +352,7 @@ PROTO_17:
        17 CALL                             R4 3 0
        18 RETURN                           R0 0
 
-PROTO_18:
+PROTO_19:
         0 GETTABLEKS                       R2 R0 K0 ["activeRequest"]
         2 JUMPIFEQKNIL                     R2 ; [+4]
         4 GETTABLEKS                       R3 R2 K1 ["allowInvalidSource"]
@@ -347,7 +373,7 @@ PROTO_18:
        26 CALL                             R4 3 0
        27 RETURN                           R0 0
 
-PROTO_19:
+PROTO_20:
         0 JUMPIFEQKS                       R2 K0 ["slotCreated"] ; [+8]
         2 GETTABLEKS                       R4 R0 K1 ["telemetry"]
         4 MOVE                             R6 R2
@@ -367,7 +393,7 @@ PROTO_19:
        27 CALL                             R4 3 0
        28 RETURN                           R0 0
 
-PROTO_20:
+PROTO_21:
         0 DUPTABLE                         R1 K2 [{"refreshKey", "request"}]
         1 GETTABLEKS                       R3 R0 K0 ["refreshKey"]
         3 ADDK                             R2 R3 K3 [1]
@@ -376,7 +402,7 @@ PROTO_20:
         7 SETTABLEKS                       R2 R1 K1 ["request"]
         9 RETURN                           R1 1
 
-PROTO_21:
+PROTO_22:
         0 GETTABLEKS                       R2 R0 K0 ["activeRequest"]
         2 JUMPIFNOTEQKNIL                  R2 ; [+2]
         4 RETURN                           R0 0
@@ -401,7 +427,7 @@ PROTO_21:
        31 CALL                             R4 4 0
        32 RETURN                           R0 0
 
-PROTO_22:
+PROTO_23:
         0 GETTABLEKS                       R3 R0 K0 ["activeRequest"]
         2 JUMPIFNOTEQKNIL                  R3 ; [+2]
         4 RETURN                           R0 0
@@ -420,35 +446,35 @@ PROTO_22:
        22 CALL                             R4 0 0
        23 RETURN                           R0 0
 
-PROTO_23:
+PROTO_24:
         0 LOADK                            R3 K0 ["cancelled"]
         1 NAMECALL                         R1 R0 K1 ["completeRequest"]
         3 CALL                             R1 2 0
         4 RETURN                           R0 0
 
-PROTO_24:
+PROTO_25:
         0 GETTABLEKS                       R2 R0 K0 ["activeRequest"]
         2 JUMPIFNOTEQKNIL                  R2 ; [+2]
         4 LOADB                            R1 0 +1
         5 LOADB                            R1 1
         6 RETURN                           R1 1
 
-PROTO_25:
+PROTO_26:
         0 DUPTABLE                         R1 K1 [{"refreshKey"}]
         1 GETTABLEKS                       R3 R0 K0 ["refreshKey"]
         3 ADDK                             R2 R3 K2 [1]
         4 SETTABLEKS                       R2 R1 K0 ["refreshKey"]
         6 RETURN                           R1 1
 
-PROTO_26:
+PROTO_27:
         0 GETTABLEKS                       R1 R0 K0 ["activeRequest"]
         2 JUMPIFNOT                        R1 ; [+4]
-        3 DUPCLOSURE                       R3 K1 [PROTO_25]
+        3 DUPCLOSURE                       R3 K1 [PROTO_26]
         4 NAMECALL                         R1 R0 K2 ["setState"]
         6 CALL                             R1 2 0
         7 RETURN                           R0 0
 
-PROTO_27:
+PROTO_28:
         0 GETTABLEKS                       R1 R0 K0 ["activeRequest"]
         2 JUMPIFNOT                        R1 ; [+10]
         3 GETTABLEKS                       R1 R0 K0 ["activeRequest"]
@@ -464,9 +490,14 @@ PROTO_27:
        18 GETTABLEKS                       R1 R0 K5 ["catalogCommunication"]
        20 NAMECALL                         R1 R1 K4 ["cleanup"]
        22 CALL                             R1 1 0
-       23 RETURN                           R0 0
+       23 GETTABLEKS                       R1 R0 K6 ["nestedPopoverOverlay"]
+       25 JUMPIFNOT                        R1 ; [+5]
+       26 GETTABLEKS                       R1 R0 K6 ["nestedPopoverOverlay"]
+       28 NAMECALL                         R1 R1 K7 ["Destroy"]
+       30 CALL                             R1 1 0
+       31 RETURN                           R0 0
 
-PROTO_28:
+PROTO_29:
         0 GETTABLEKS                       R1 R0 K0 ["state"]
         2 GETTABLEKS                       R1 R1 K1 ["request"]
         4 JUMPIF                           R1 ; [+13]
@@ -482,96 +513,112 @@ PROTO_28:
        18 GETUPVAL                         R2 0
        19 GETTABLEKS                       R2 R2 K2 ["createElement"]
        21 GETUPVAL                         R3 1
-       22 GETTABLEKS                       R3 R3 K6 ["Root"]
-       24 DUPTABLE                         R4 K9 [{["isOpen"] = True}]
-       25 DUPTABLE                         R5 K12 [{"Anchor", "Content"}]
-       26 GETUPVAL                         R6 0
-       27 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       29 GETUPVAL                         R7 1
-       30 GETTABLEKS                       R7 R7 K10 ["Anchor"]
-       32 DUPTABLE                         R8 K14 [{"anchorRef"}]
-       33 GETTABLEKS                       R9 R1 K15 ["anchorWidgetUri"]
-       35 SETTABLEKS                       R9 R8 K13 ["anchorRef"]
-       37 CALL                             R6 2 1
-       38 SETTABLEKS                       R6 R5 K10 ["Anchor"]
-       40 GETUPVAL                         R6 0
-       41 GETTABLEKS                       R6 R6 K2 ["createElement"]
-       43 GETUPVAL                         R7 1
-       44 GETTABLEKS                       R7 R7 K11 ["Content"]
-       46 DUPTABLE                         R8 K22 [{["align"], ["hasArrow"] = False, ["isFocusable"] = True, ["onPressedOutside"], ["side"]}]
-       47 GETUPVAL                         R9 2
-       48 GETTABLEKS                       R9 R9 K23 ["Start"]
-       50 SETTABLEKS                       R9 R8 K16 ["align"]
-       52 GETTABLEKS                       R9 R0 K20 ["onPressedOutside"]
-       54 SETTABLEKS                       R9 R8 K20 ["onPressedOutside"]
-       56 GETUPVAL                         R9 3
-       57 GETTABLEKS                       R9 R9 K24 ["Bottom"]
-       59 SETTABLEKS                       R9 R8 K21 ["side"]
-       61 DUPTABLE                         R9 K26 [{"Picker"}]
-       62 GETUPVAL                         R10 0
-       63 GETTABLEKS                       R10 R10 K2 ["createElement"]
-       65 GETUPVAL                         R11 4
-       66 DUPTABLE                         R12 K28 [{"Size"}]
-       67 GETIMPORT                        R13 K31 [UDim2.fromOffset]
-       69 LOADN                            R14 272
-       70 LOADN                            R15 340
-       71 CALL                             R13 2 1
-       72 SETTABLEKS                       R13 R12 K27 ["Size"]
-       74 DUPTABLE                         R13 K32 [{"Content"}]
-       75 GETUPVAL                         R14 0
-       76 GETTABLEKS                       R14 R14 K2 ["createElement"]
-       78 GETUPVAL                         R15 5
-       79 DUPTABLE                         R16 K51 [{"hostService", "initialCatalog", "onCatalogRead", "onCatalogReadFailed", "onCatalogChanged", "onEditSlot", "onInvalidSourceChanged", "onQuickAddOpened", "onQuickAddResult", "onSlotCreated", "onSlotSelected", "onSearchNoResults", "onSearchUsed", "onSortTypeChanged", "onViewTypeChanged", "refreshKey", "request", "sortType", "viewType"}]
-       80 GETTABLEKS                       R17 R0 K4 ["props"]
-       82 GETTABLEKS                       R17 R17 K33 ["hostService"]
-       84 SETTABLEKS                       R17 R16 K33 ["hostService"]
-       86 GETTABLEKS                       R17 R0 K0 ["state"]
-       88 GETTABLEKS                       R17 R17 K52 ["catalog"]
-       90 SETTABLEKS                       R17 R16 K34 ["initialCatalog"]
-       92 GETTABLEKS                       R17 R0 K35 ["onCatalogRead"]
-       94 SETTABLEKS                       R17 R16 K35 ["onCatalogRead"]
-       96 GETTABLEKS                       R17 R0 K36 ["onCatalogReadFailed"]
-       98 SETTABLEKS                       R17 R16 K36 ["onCatalogReadFailed"]
-      100 GETTABLEKS                       R17 R0 K37 ["onCatalogChanged"]
-      102 SETTABLEKS                       R17 R16 K37 ["onCatalogChanged"]
-      104 GETTABLEKS                       R17 R0 K38 ["onEditSlot"]
-      106 SETTABLEKS                       R17 R16 K38 ["onEditSlot"]
-      108 GETTABLEKS                       R17 R0 K39 ["onInvalidSourceChanged"]
-      110 SETTABLEKS                       R17 R16 K39 ["onInvalidSourceChanged"]
-      112 GETTABLEKS                       R17 R0 K40 ["onQuickAddOpened"]
-      114 SETTABLEKS                       R17 R16 K40 ["onQuickAddOpened"]
-      116 GETTABLEKS                       R17 R0 K41 ["onQuickAddResult"]
-      118 SETTABLEKS                       R17 R16 K41 ["onQuickAddResult"]
-      120 GETTABLEKS                       R17 R0 K42 ["onSlotCreated"]
-      122 SETTABLEKS                       R17 R16 K42 ["onSlotCreated"]
-      124 GETTABLEKS                       R17 R0 K43 ["onSlotSelected"]
-      126 SETTABLEKS                       R17 R16 K43 ["onSlotSelected"]
-      128 GETTABLEKS                       R17 R0 K44 ["onSearchNoResults"]
-      130 SETTABLEKS                       R17 R16 K44 ["onSearchNoResults"]
-      132 GETTABLEKS                       R17 R0 K45 ["onSearchUsed"]
-      134 SETTABLEKS                       R17 R16 K45 ["onSearchUsed"]
-      136 GETTABLEKS                       R17 R0 K46 ["onSortTypeChanged"]
-      138 SETTABLEKS                       R17 R16 K46 ["onSortTypeChanged"]
-      140 GETTABLEKS                       R17 R0 K47 ["onViewTypeChanged"]
-      142 SETTABLEKS                       R17 R16 K47 ["onViewTypeChanged"]
-      144 GETTABLEKS                       R17 R0 K0 ["state"]
-      146 GETTABLEKS                       R17 R17 K48 ["refreshKey"]
-      148 SETTABLEKS                       R17 R16 K48 ["refreshKey"]
-      150 SETTABLEKS                       R1 R16 K1 ["request"]
-      152 GETTABLEKS                       R17 R0 K0 ["state"]
-      154 GETTABLEKS                       R17 R17 K49 ["sortType"]
-      156 SETTABLEKS                       R17 R16 K49 ["sortType"]
-      158 GETTABLEKS                       R17 R0 K0 ["state"]
-      160 GETTABLEKS                       R17 R17 K50 ["viewType"]
-      162 SETTABLEKS                       R17 R16 K50 ["viewType"]
-      164 CALL                             R14 2 1
-      165 SETTABLEKS                       R14 R13 K11 ["Content"]
-      167 CALL                             R10 3 1
-      168 SETTABLEKS                       R10 R9 K25 ["Picker"]
-      170 CALL                             R6 3 1
-      171 SETTABLEKS                       R6 R5 K11 ["Content"]
-      173 CALL                             R2 3 -1
-      174 RETURN                           R2 -1
+       22 DUPTABLE                         R4 K24 [{"hostService", "initialCatalog", "onCatalogRead", "onCatalogReadFailed", "onCatalogChanged", "onEditSlot", "onInvalidSourceChanged", "onQuickAddOpened", "onQuickAddResult", "onSlotCreated", "onSlotSelected", "onSearchNoResults", "onSearchUsed", "onSortTypeChanged", "onViewTypeChanged", "refreshKey", "request", "sortType", "viewType"}]
+       23 GETTABLEKS                       R5 R0 K4 ["props"]
+       25 GETTABLEKS                       R5 R5 K6 ["hostService"]
+       27 SETTABLEKS                       R5 R4 K6 ["hostService"]
+       29 GETTABLEKS                       R5 R0 K0 ["state"]
+       31 GETTABLEKS                       R5 R5 K25 ["catalog"]
+       33 SETTABLEKS                       R5 R4 K7 ["initialCatalog"]
+       35 GETTABLEKS                       R5 R0 K8 ["onCatalogRead"]
+       37 SETTABLEKS                       R5 R4 K8 ["onCatalogRead"]
+       39 GETTABLEKS                       R5 R0 K9 ["onCatalogReadFailed"]
+       41 SETTABLEKS                       R5 R4 K9 ["onCatalogReadFailed"]
+       43 GETTABLEKS                       R5 R0 K10 ["onCatalogChanged"]
+       45 SETTABLEKS                       R5 R4 K10 ["onCatalogChanged"]
+       47 GETTABLEKS                       R5 R0 K11 ["onEditSlot"]
+       49 SETTABLEKS                       R5 R4 K11 ["onEditSlot"]
+       51 GETTABLEKS                       R5 R0 K12 ["onInvalidSourceChanged"]
+       53 SETTABLEKS                       R5 R4 K12 ["onInvalidSourceChanged"]
+       55 GETTABLEKS                       R5 R0 K13 ["onQuickAddOpened"]
+       57 SETTABLEKS                       R5 R4 K13 ["onQuickAddOpened"]
+       59 GETTABLEKS                       R5 R0 K14 ["onQuickAddResult"]
+       61 SETTABLEKS                       R5 R4 K14 ["onQuickAddResult"]
+       63 GETTABLEKS                       R5 R0 K15 ["onSlotCreated"]
+       65 SETTABLEKS                       R5 R4 K15 ["onSlotCreated"]
+       67 GETTABLEKS                       R5 R0 K16 ["onSlotSelected"]
+       69 SETTABLEKS                       R5 R4 K16 ["onSlotSelected"]
+       71 GETTABLEKS                       R5 R0 K17 ["onSearchNoResults"]
+       73 SETTABLEKS                       R5 R4 K17 ["onSearchNoResults"]
+       75 GETTABLEKS                       R5 R0 K18 ["onSearchUsed"]
+       77 SETTABLEKS                       R5 R4 K18 ["onSearchUsed"]
+       79 GETTABLEKS                       R5 R0 K19 ["onSortTypeChanged"]
+       81 SETTABLEKS                       R5 R4 K19 ["onSortTypeChanged"]
+       83 GETTABLEKS                       R5 R0 K20 ["onViewTypeChanged"]
+       85 SETTABLEKS                       R5 R4 K20 ["onViewTypeChanged"]
+       87 GETTABLEKS                       R5 R0 K0 ["state"]
+       89 GETTABLEKS                       R5 R5 K21 ["refreshKey"]
+       91 SETTABLEKS                       R5 R4 K21 ["refreshKey"]
+       93 SETTABLEKS                       R1 R4 K1 ["request"]
+       95 GETTABLEKS                       R5 R0 K0 ["state"]
+       97 GETTABLEKS                       R5 R5 K22 ["sortType"]
+       99 SETTABLEKS                       R5 R4 K22 ["sortType"]
+      101 GETTABLEKS                       R5 R0 K0 ["state"]
+      103 GETTABLEKS                       R5 R5 K23 ["viewType"]
+      105 SETTABLEKS                       R5 R4 K23 ["viewType"]
+      107 CALL                             R2 2 1
+      108 GETUPVAL                         R3 0
+      109 GETTABLEKS                       R3 R3 K2 ["createElement"]
+      111 GETUPVAL                         R4 2
+      112 GETTABLEKS                       R4 R4 K26 ["Root"]
+      114 DUPTABLE                         R5 K29 [{["isOpen"] = True}]
+      115 DUPTABLE                         R6 K32 [{"Anchor", "Content"}]
+      116 GETUPVAL                         R7 0
+      117 GETTABLEKS                       R7 R7 K2 ["createElement"]
+      119 GETUPVAL                         R8 2
+      120 GETTABLEKS                       R8 R8 K30 ["Anchor"]
+      122 DUPTABLE                         R9 K34 [{"anchorRef"}]
+      123 GETTABLEKS                       R10 R1 K35 ["anchorWidgetUri"]
+      125 SETTABLEKS                       R10 R9 K33 ["anchorRef"]
+      127 CALL                             R7 2 1
+      128 SETTABLEKS                       R7 R6 K30 ["Anchor"]
+      130 GETUPVAL                         R7 0
+      131 GETTABLEKS                       R7 R7 K2 ["createElement"]
+      133 GETUPVAL                         R8 2
+      134 GETTABLEKS                       R8 R8 K31 ["Content"]
+      136 DUPTABLE                         R9 K42 [{["align"], ["hasArrow"] = False, ["isFocusable"] = True, ["onPressedOutside"], ["side"]}]
+      137 GETUPVAL                         R10 3
+      138 GETTABLEKS                       R10 R10 K43 ["Start"]
+      140 SETTABLEKS                       R10 R9 K36 ["align"]
+      142 GETTABLEKS                       R10 R0 K40 ["onPressedOutside"]
+      144 SETTABLEKS                       R10 R9 K40 ["onPressedOutside"]
+      146 GETUPVAL                         R10 4
+      147 GETTABLEKS                       R10 R10 K44 ["Bottom"]
+      149 SETTABLEKS                       R10 R9 K41 ["side"]
+      151 DUPTABLE                         R10 K46 [{"Picker"}]
+      152 GETUPVAL                         R11 0
+      153 GETTABLEKS                       R11 R11 K2 ["createElement"]
+      155 GETUPVAL                         R12 5
+      156 DUPTABLE                         R13 K49 [{"Size", "ref"}]
+      157 GETIMPORT                        R14 K52 [UDim2.fromOffset]
+      159 LOADN                            R15 272
+      160 LOADN                            R16 340
+      161 CALL                             R14 2 1
+      162 SETTABLEKS                       R14 R13 K47 ["Size"]
+      164 GETTABLEKS                       R14 R0 K53 ["setPickerContainer"]
+      166 SETTABLEKS                       R14 R13 K48 ["ref"]
+      168 DUPTABLE                         R14 K54 [{"Content"}]
+      169 GETUPVAL                         R16 6
+      170 CALL                             R16 0 1
+      171 JUMPIFNOT                        R16 ; [+14]
+      172 GETUPVAL                         R15 0
+      173 GETTABLEKS                       R15 R15 K2 ["createElement"]
+      175 GETUPVAL                         R16 7
+      176 DUPTABLE                         R17 K56 [{"gui"}]
+      177 GETTABLEKS                       R18 R0 K57 ["nestedPopoverOverlay"]
+      179 SETTABLEKS                       R18 R17 K55 ["gui"]
+      181 DUPTABLE                         R18 K54 [{"Content"}]
+      182 SETTABLEKS                       R2 R18 K31 ["Content"]
+      184 CALL                             R15 3 1
+      185 JUMP                             ; [+1]
+      186 MOVE                             R15 R2
+      187 SETTABLEKS                       R15 R14 K31 ["Content"]
+      189 CALL                             R11 3 1
+      190 SETTABLEKS                       R11 R10 K45 ["Picker"]
+      192 CALL                             R7 3 1
+      193 SETTABLEKS                       R7 R6 K31 ["Content"]
+      195 CALL                             R3 3 -1
+      196 RETURN                           R3 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -599,71 +646,80 @@ MAIN:
        37 GETTABLEKS                       R6 R0 K6 ["Packages"]
        39 GETTABLEKS                       R6 R6 K11 ["TerrainPalette"]
        41 CALL                             R5 1 1
-       42 GETTABLEKS                       R6 R2 K12 ["Popover"]
-       44 GETTABLEKS                       R7 R2 K13 ["Enums"]
-       46 GETTABLEKS                       R7 R7 K14 ["PopoverAlign"]
-       48 GETTABLEKS                       R8 R2 K13 ["Enums"]
-       50 GETTABLEKS                       R8 R8 K15 ["PopoverSide"]
-       52 GETTABLEKS                       R9 R2 K16 ["View"]
-       54 GETIMPORT                        R10 K5 [require]
-       56 GETTABLEKS                       R11 R0 K6 ["Packages"]
-       58 GETTABLEKS                       R11 R11 K17 ["SharedPluginConstants"]
-       60 CALL                             R10 1 1
-       61 GETTABLEKS                       R10 R10 K18 ["TERRAIN"]
-       63 GETIMPORT                        R11 K5 [require]
-       65 GETTABLEKS                       R12 R0 K19 ["Src"]
-       67 GETTABLEKS                       R12 R12 K20 ["Components"]
-       69 GETTABLEKS                       R12 R12 K21 ["TerrainMaterialPickerContent"]
-       71 CALL                             R11 1 1
-       72 GETIMPORT                        R12 K5 [require]
-       74 GETTABLEKS                       R13 R0 K19 ["Src"]
-       76 GETTABLEKS                       R13 R13 K22 ["Types"]
-       78 CALL                             R12 1 1
-       79 GETIMPORT                        R13 K5 [require]
-       81 GETTABLEKS                       R14 R0 K19 ["Src"]
-       83 GETTABLEKS                       R14 R14 K23 ["Util"]
-       85 GETTABLEKS                       R14 R14 K24 ["TerrainMaterialTelemetry"]
-       87 CALL                             R13 1 1
-       88 GETTABLEKS                       R14 R3 K23 ["Util"]
-       90 GETTABLEKS                       R14 R14 K25 ["CrossPluginCommunication"]
-       92 GETTABLEKS                       R15 R5 K26 ["TerrainMaterialPickerProtocol"]
-       94 GETTABLEKS                       R16 R4 K27 ["PureComponent"]
-       96 LOADK                            R18 K28 ["TerrainMaterialPickerController"]
-       97 NAMECALL                         R16 R16 K29 ["extend"]
-       99 CALL                             R16 2 1
-      100 DUPCLOSURE                       R17 K30 [PROTO_16]
-      101 CAPTURE                          VAL R13
-      102 CAPTURE                          VAL R14
-      103 CAPTURE                          VAL R10
-      104 CAPTURE                          VAL R15
-      105 CAPTURE                          VAL R5
-      106 SETTABLEKS                       R17 R16 K31 ["init"]
-      108 DUPCLOSURE                       R17 K32 [PROTO_17]
-      109 CAPTURE                          VAL R10
-      110 SETTABLEKS                       R17 R16 K33 ["fireInvalidSourceResponse"]
-      112 DUPCLOSURE                       R17 K34 [PROTO_18]
-      113 SETTABLEKS                       R17 R16 K35 ["setInvalidSourceSelected"]
-      115 DUPCLOSURE                       R17 K36 [PROTO_19]
-      116 CAPTURE                          VAL R10
-      117 SETTABLEKS                       R17 R16 K37 ["fireResponse"]
-      119 DUPCLOSURE                       R17 K38 [PROTO_21]
-      120 SETTABLEKS                       R17 R16 K39 ["slotCreated"]
-      122 DUPCLOSURE                       R17 K40 [PROTO_22]
-      123 SETTABLEKS                       R17 R16 K41 ["completeRequest"]
-      125 DUPCLOSURE                       R17 K42 [PROTO_23]
-      126 SETTABLEKS                       R17 R16 K43 ["cancel"]
-      128 DUPCLOSURE                       R17 K44 [PROTO_24]
-      129 SETTABLEKS                       R17 R16 K45 ["hasActiveRequest"]
-      131 DUPCLOSURE                       R17 K46 [PROTO_26]
-      132 SETTABLEKS                       R17 R16 K47 ["refresh"]
-      134 DUPCLOSURE                       R17 K48 [PROTO_27]
-      135 SETTABLEKS                       R17 R16 K49 ["willUnmount"]
-      137 DUPCLOSURE                       R17 K50 [PROTO_28]
-      138 CAPTURE                          VAL R4
-      139 CAPTURE                          VAL R6
-      140 CAPTURE                          VAL R7
-      141 CAPTURE                          VAL R8
-      142 CAPTURE                          VAL R9
-      143 CAPTURE                          VAL R11
-      144 SETTABLEKS                       R17 R16 K51 ["render"]
-      146 RETURN                           R16 1
+       42 GETTABLEKS                       R6 R2 K12 ["OverlayProvider"]
+       44 GETTABLEKS                       R7 R2 K13 ["Popover"]
+       46 GETTABLEKS                       R8 R2 K14 ["Enums"]
+       48 GETTABLEKS                       R8 R8 K15 ["PopoverAlign"]
+       50 GETTABLEKS                       R9 R2 K14 ["Enums"]
+       52 GETTABLEKS                       R9 R9 K16 ["PopoverSide"]
+       54 GETTABLEKS                       R10 R2 K17 ["View"]
+       56 GETIMPORT                        R11 K5 [require]
+       58 GETTABLEKS                       R12 R0 K6 ["Packages"]
+       60 GETTABLEKS                       R12 R12 K18 ["SharedPluginConstants"]
+       62 CALL                             R11 1 1
+       63 GETTABLEKS                       R11 R11 K19 ["TERRAIN"]
+       65 GETIMPORT                        R12 K5 [require]
+       67 GETTABLEKS                       R13 R0 K20 ["Src"]
+       69 GETTABLEKS                       R13 R13 K21 ["Components"]
+       71 GETTABLEKS                       R13 R13 K22 ["TerrainMaterialPickerContent"]
+       73 CALL                             R12 1 1
+       74 GETIMPORT                        R13 K5 [require]
+       76 GETTABLEKS                       R14 R0 K20 ["Src"]
+       78 GETTABLEKS                       R14 R14 K23 ["Types"]
+       80 CALL                             R13 1 1
+       81 GETIMPORT                        R14 K5 [require]
+       83 GETTABLEKS                       R15 R0 K20 ["Src"]
+       85 GETTABLEKS                       R15 R15 K24 ["Util"]
+       87 GETTABLEKS                       R15 R15 K25 ["TerrainMaterialTelemetry"]
+       89 CALL                             R14 1 1
+       90 GETIMPORT                        R15 K5 [require]
+       92 GETTABLEKS                       R16 R0 K20 ["Src"]
+       94 GETTABLEKS                       R16 R16 K26 ["Flags"]
+       96 GETTABLEKS                       R16 R16 K27 ["getFFlagMaterialPickerNestedPopoverOverlay"]
+       98 CALL                             R15 1 1
+       99 GETTABLEKS                       R16 R3 K24 ["Util"]
+      101 GETTABLEKS                       R16 R16 K28 ["CrossPluginCommunication"]
+      103 GETTABLEKS                       R17 R5 K29 ["TerrainMaterialPickerProtocol"]
+      105 GETTABLEKS                       R18 R4 K30 ["PureComponent"]
+      107 LOADK                            R20 K31 ["TerrainMaterialPickerController"]
+      108 NAMECALL                         R18 R18 K32 ["extend"]
+      110 CALL                             R18 2 1
+      111 DUPCLOSURE                       R19 K33 [PROTO_17]
+      112 CAPTURE                          VAL R14
+      113 CAPTURE                          VAL R15
+      114 CAPTURE                          VAL R16
+      115 CAPTURE                          VAL R11
+      116 CAPTURE                          VAL R17
+      117 CAPTURE                          VAL R5
+      118 SETTABLEKS                       R19 R18 K34 ["init"]
+      120 DUPCLOSURE                       R19 K35 [PROTO_18]
+      121 CAPTURE                          VAL R11
+      122 SETTABLEKS                       R19 R18 K36 ["fireInvalidSourceResponse"]
+      124 DUPCLOSURE                       R19 K37 [PROTO_19]
+      125 SETTABLEKS                       R19 R18 K38 ["setInvalidSourceSelected"]
+      127 DUPCLOSURE                       R19 K39 [PROTO_20]
+      128 CAPTURE                          VAL R11
+      129 SETTABLEKS                       R19 R18 K40 ["fireResponse"]
+      131 DUPCLOSURE                       R19 K41 [PROTO_22]
+      132 SETTABLEKS                       R19 R18 K42 ["slotCreated"]
+      134 DUPCLOSURE                       R19 K43 [PROTO_23]
+      135 SETTABLEKS                       R19 R18 K44 ["completeRequest"]
+      137 DUPCLOSURE                       R19 K45 [PROTO_24]
+      138 SETTABLEKS                       R19 R18 K46 ["cancel"]
+      140 DUPCLOSURE                       R19 K47 [PROTO_25]
+      141 SETTABLEKS                       R19 R18 K48 ["hasActiveRequest"]
+      143 DUPCLOSURE                       R19 K49 [PROTO_27]
+      144 SETTABLEKS                       R19 R18 K50 ["refresh"]
+      146 DUPCLOSURE                       R19 K51 [PROTO_28]
+      147 SETTABLEKS                       R19 R18 K52 ["willUnmount"]
+      149 DUPCLOSURE                       R19 K53 [PROTO_29]
+      150 CAPTURE                          VAL R4
+      151 CAPTURE                          VAL R12
+      152 CAPTURE                          VAL R7
+      153 CAPTURE                          VAL R8
+      154 CAPTURE                          VAL R9
+      155 CAPTURE                          VAL R10
+      156 CAPTURE                          VAL R15
+      157 CAPTURE                          VAL R6
+      158 SETTABLEKS                       R19 R18 K54 ["render"]
+      160 RETURN                           R18 1

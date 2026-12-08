@@ -43,17 +43,15 @@ PROTO_0:
        61 SETTABLEKS                       R9 R8 K24 ["TextXAlignment"]
        63 GETIMPORT                        R9 K36 [Enum.TextYAlignment.Top]
        65 SETTABLEKS                       R9 R8 K25 ["TextYAlignment"]
-       67 GETIMPORT                        R9 K9 [UDim2.new]
+       67 GETIMPORT                        R9 K38 [UDim2.fromOffset]
        69 LOADN                            R10 0
-       70 LOADN                            R11 0
-       71 LOADN                            R12 0
-       72 LOADN                            R13 45
-       73 CALL                             R9 4 1
-       74 SETTABLEKS                       R9 R8 K5 ["Size"]
-       76 CALL                             R6 2 1
-       77 SETTABLEKS                       R6 R5 K11 ["Header"]
-       79 CALL                             R2 3 -1
-       80 RETURN                           R2 -1
+       70 LOADN                            R11 45
+       71 CALL                             R9 2 1
+       72 SETTABLEKS                       R9 R8 K5 ["Size"]
+       74 CALL                             R6 2 1
+       75 SETTABLEKS                       R6 R5 K11 ["Header"]
+       77 CALL                             R2 3 -1
+       78 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

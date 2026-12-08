@@ -61,389 +61,319 @@ MAIN:
        82 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
        84 CALL                             R0 3 0
        85 GETIMPORT                        R0 K1 [game]
-       87 LOADK                            R2 K16 ["COLLAB11558_EarlyTesterTelemetry"]
+       87 LOADK                            R2 K16 ["Collab8953_EnableLikelyCollaboratorPrefetch"]
        88 LOADB                            R3 0
        89 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
        91 CALL                             R0 3 0
        92 GETIMPORT                        R0 K1 [game]
-       94 LOADK                            R2 K17 ["Collab8953_EnableLikelyCollaboratorPrefetch"]
+       94 LOADK                            R2 K17 ["Collab8953_EnableLikelyCollaboratorPrefetchExperimentV2"]
        95 LOADB                            R3 0
        96 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
        98 CALL                             R0 3 0
        99 GETIMPORT                        R0 K1 [game]
-      101 LOADK                            R2 K18 ["Collab8953_EnableLikelyCollaboratorPrefetchExperimentV2"]
+      101 LOADK                            R2 K18 ["CollabFixMCSearchWidgetErrors"]
       102 LOADB                            R3 0
       103 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       105 CALL                             R0 3 0
       106 GETIMPORT                        R0 K1 [game]
-      108 LOADK                            R2 K19 ["CollabFixMCSearchWidgetErrors"]
+      108 LOADK                            R2 K19 ["UpsellCollabSafety2"]
       109 LOADB                            R3 0
       110 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       112 CALL                             R0 3 0
       113 GETIMPORT                        R0 K1 [game]
-      115 LOADK                            R2 K20 ["UpsellCollabSafety2"]
+      115 LOADK                            R2 K17 ["Collab8953_EnableLikelyCollaboratorPrefetchExperimentV2"]
       116 LOADB                            R3 0
       117 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       119 CALL                             R0 3 0
       120 GETIMPORT                        R0 K1 [game]
-      122 LOADK                            R2 K18 ["Collab8953_EnableLikelyCollaboratorPrefetchExperimentV2"]
-      123 LOADB                            R3 0
-      124 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
+      122 LOADK                            R2 K20 ["ManageCollaboratorsSafetyUpsellClickedThrottleHundrethsPercent"]
+      123 LOADN                            R3 0
+      124 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
       126 CALL                             R0 3 0
       127 GETIMPORT                        R0 K1 [game]
-      129 LOADK                            R2 K21 ["ManageCollaboratorsSafetyUpsellClickedThrottleHundrethsPercent"]
+      129 LOADK                            R2 K21 ["FetchAMPStatusFailureThrottleHundrethsPercent"]
       130 LOADN                            R3 0
       131 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
       133 CALL                             R0 3 0
       134 GETIMPORT                        R0 K1 [game]
-      136 LOADK                            R2 K22 ["FetchAMPStatusFailureThrottleHundrethsPercent"]
+      136 LOADK                            R2 K22 ["SafetyUpsellBannerShownThrottleHundrethsPercent"]
       137 LOADN                            R3 0
       138 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
       140 CALL                             R0 3 0
       141 GETIMPORT                        R0 K1 [game]
-      143 LOADK                            R2 K23 ["SafetyUpsellBannerShownThrottleHundrethsPercent"]
-      144 LOADN                            R3 0
-      145 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
+      143 LOADK                            R2 K23 ["UpsellTreatAMPErrorAsShowBanner"]
+      144 LOADB                            R3 0
+      145 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       147 CALL                             R0 3 0
       148 GETIMPORT                        R0 K1 [game]
-      150 LOADK                            R2 K24 ["UpsellTreatAMPErrorAsShowBanner"]
+      150 LOADK                            R2 K24 ["UpsellTreatAMPActionableAsShowBanner"]
       151 LOADB                            R3 0
       152 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       154 CALL                             R0 3 0
       155 GETIMPORT                        R0 K1 [game]
-      157 LOADK                            R2 K25 ["UpsellTreatAMPActionableAsShowBanner"]
+      157 LOADK                            R2 K25 ["UpsellCollabTrustedConnection2"]
       158 LOADB                            R3 0
       159 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       161 CALL                             R0 3 0
       162 GETIMPORT                        R0 K1 [game]
-      164 LOADK                            R2 K26 ["UpsellCollabTrustedConnection2"]
+      164 LOADK                            R2 K26 ["ManageCollabFilterWidgetSpacingFix"]
       165 LOADB                            R3 0
       166 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       168 CALL                             R0 3 0
       169 GETIMPORT                        R0 K1 [game]
-      171 LOADK                            R2 K27 ["ManageCollabFilterWidgetSpacingFix"]
+      171 LOADK                            R2 K27 ["ManageCollabSearchFilterHorizontalAlignFix"]
       172 LOADB                            R3 0
       173 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       175 CALL                             R0 3 0
       176 GETIMPORT                        R0 K1 [game]
-      178 LOADK                            R2 K28 ["ManageCollabSearchFilterHorizontalAlignFix"]
+      178 LOADK                            R2 K28 ["UpsellMCCollabReverification"]
       179 LOADB                            R3 0
       180 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       182 CALL                             R0 3 0
       183 GETIMPORT                        R0 K1 [game]
-      185 LOADK                            R2 K29 ["UpsellMCCollabReverification"]
+      185 LOADK                            R2 K29 ["RemoveHeaderWithUpsellBanner2"]
       186 LOADB                            R3 0
       187 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       189 CALL                             R0 3 0
       190 GETIMPORT                        R0 K1 [game]
-      192 LOADK                            R2 K30 ["RemoveHeaderWithUpsellBanner2"]
+      192 LOADK                            R2 K30 ["ManageCollaboratorsActionNeededLabel3"]
       193 LOADB                            R3 0
       194 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       196 CALL                             R0 3 0
       197 GETIMPORT                        R0 K1 [game]
-      199 LOADK                            R2 K31 ["ManageCollaboratorsActionNeededLabel3"]
+      199 LOADK                            R2 K31 ["ManageCollaboratorsOutsideAgeBucketAlert"]
       200 LOADB                            R3 0
       201 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       203 CALL                             R0 3 0
       204 GETIMPORT                        R0 K1 [game]
-      206 LOADK                            R2 K32 ["ManageCollaboratorsOutsideAgeBucketAlert"]
+      206 LOADK                            R2 K32 ["ManageCollaboratorsEditorBlockingBanner"]
       207 LOADB                            R3 0
       208 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       210 CALL                             R0 3 0
       211 GETIMPORT                        R0 K1 [game]
-      213 LOADK                            R2 K33 ["ManageCollaboratorsEditorBlockingBanner"]
+      213 LOADK                            R2 K33 ["ManageCollaboratorsOwnerAgeVerificationBanner2"]
       214 LOADB                            R3 0
       215 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       217 CALL                             R0 3 0
       218 GETIMPORT                        R0 K1 [game]
-      220 LOADK                            R2 K34 ["ManageCollaboratorsOwnerAgeVerificationBanner2"]
+      220 LOADK                            R2 K34 ["ManageCollaboratorsOwnerCountryBlocked"]
       221 LOADB                            R3 0
       222 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       224 CALL                             R0 3 0
       225 GETIMPORT                        R0 K1 [game]
-      227 LOADK                            R2 K35 ["ManageCollaboratorsOwnerCountryBlocked"]
-      228 LOADB                            R3 0
-      229 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
+      227 LOADK                            R2 K35 ["CreatorHubOwnersViewLinkFormatStr"]
+      228 LOADK                            R3 K36 ["https://create.roblox.com/dashboard/creations/experiences/%s/safety/collaborators"]
+      229 NAMECALL                         R0 R0 K37 ["DefineFastString"]
       231 CALL                             R0 3 0
       232 GETIMPORT                        R0 K1 [game]
-      234 LOADK                            R2 K36 ["CreatorHubOwnersViewLinkFormatStr"]
-      235 LOADK                            R3 K37 ["https://create.roblox.com/dashboard/creations/experiences/%s/safety/collaborators"]
-      236 NAMECALL                         R0 R0 K38 ["DefineFastString"]
+      234 LOADK                            R2 K38 ["CreatorHubImpactedExperiencesLink"]
+      235 LOADK                            R3 K39 ["https://create.roblox.com/dashboard/creations"]
+      236 NAMECALL                         R0 R0 K37 ["DefineFastString"]
       238 CALL                             R0 3 0
       239 GETIMPORT                        R0 K1 [game]
-      241 LOADK                            R2 K39 ["CreatorHubImpactedExperiencesLink"]
-      242 LOADK                            R3 K40 ["https://create.roblox.com/dashboard/creations"]
-      243 NAMECALL                         R0 R0 K38 ["DefineFastString"]
+      241 LOADK                            R2 K40 ["UpsellCollabTrustedConnectionShowUpsellDialog"]
+      242 LOADB                            R3 0
+      243 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       245 CALL                             R0 3 0
       246 GETIMPORT                        R0 K1 [game]
-      248 LOADK                            R2 K41 ["UpsellCollabTrustedConnectionShowUpsellDialog"]
+      248 LOADK                            R2 K41 ["ManageCollaboratorsAgeGatingTelemetry"]
       249 LOADB                            R3 0
       250 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       252 CALL                             R0 3 0
       253 GETIMPORT                        R0 K1 [game]
-      255 LOADK                            R2 K42 ["ManageCollaboratorsAgeGatingTelemetry"]
+      255 LOADK                            R2 K42 ["Collab7209_ManageCollaboratorsSearchTermLengthLimit"]
       256 LOADB                            R3 0
       257 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       259 CALL                             R0 3 0
       260 GETIMPORT                        R0 K1 [game]
-      262 LOADK                            R2 K43 ["Collab7209_ManageCollaboratorsSearchTermLengthLimit"]
+      262 LOADK                            R2 K43 ["ManageCollaboratorsFilterDefaultMemberRoleset"]
       263 LOADB                            R3 0
       264 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       266 CALL                             R0 3 0
       267 GETIMPORT                        R0 K1 [game]
-      269 LOADK                            R2 K44 ["ManageCollaboratorsFilterDefaultMemberRoleset"]
+      269 LOADK                            R2 K44 ["ORGS254_ViewAllPermissionsInCreatorHub"]
       270 LOADB                            R3 0
       271 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       273 CALL                             R0 3 0
       274 GETIMPORT                        R0 K1 [game]
-      276 LOADK                            R2 K45 ["ORGS254_ViewAllPermissionsInCreatorHub"]
-      277 LOADB                            R3 0
-      278 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
+      276 LOADK                            R2 K45 ["CreatorHubExperiencePermissionsLinkFormatStr"]
+      277 LOADK                            R3 K46 ["https://create.roblox.com/dashboard/creations/experiences/%s/permissions"]
+      278 NAMECALL                         R0 R0 K37 ["DefineFastString"]
       280 CALL                             R0 3 0
       281 GETIMPORT                        R0 K1 [game]
-      283 LOADK                            R2 K46 ["CreatorHubExperiencePermissionsLinkFormatStr"]
-      284 LOADK                            R3 K47 ["https://create.roblox.com/dashboard/creations/experiences/%s/permissions"]
-      285 NAMECALL                         R0 R0 K38 ["DefineFastString"]
+      283 LOADK                            R2 K47 ["ORGS272_GroupGameEarlyTesters"]
+      284 LOADB                            R3 0
+      285 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       287 CALL                             R0 3 0
       288 GETIMPORT                        R0 K1 [game]
-      290 LOADK                            R2 K48 ["COLLAB11149_PreventSelfRemoval"]
+      290 LOADK                            R2 K48 ["ORGS288_EarlyTesterRoleNameUniverseId"]
       291 LOADB                            R3 0
       292 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       294 CALL                             R0 3 0
       295 GETIMPORT                        R0 K1 [game]
-      297 LOADK                            R2 K49 ["ORGS272_GroupGameEarlyTesters"]
-      298 LOADB                            R3 0
-      299 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
+      297 LOADK                            R2 K49 ["ManageCollaboratorsChallengeRequiredMessage"]
+      298 LOADK                            R3 K50 ["Challenge is required to authorize the request"]
+      299 NAMECALL                         R0 R0 K37 ["DefineFastString"]
       301 CALL                             R0 3 0
       302 GETIMPORT                        R0 K1 [game]
-      304 LOADK                            R2 K50 ["COLLAB11513_EarlyTestersRoleAssigners"]
-      305 LOADB                            R3 0
-      306 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
+      304 LOADK                            R2 K51 ["PlayTesterPermissionMaxCount"]
+      305 LOADN                            R3 10
+      306 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
       308 CALL                             R0 3 0
       309 GETIMPORT                        R0 K1 [game]
-      311 LOADK                            R2 K51 ["ORGS288_EarlyTesterRoleNameUniverseId"]
+      311 LOADK                            R2 K52 ["COLLAB11633_LikelyCollaboratorsFromFriendsApi"]
       312 LOADB                            R3 0
       313 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
       315 CALL                             R0 3 0
       316 GETIMPORT                        R0 K1 [game]
-      318 LOADK                            R2 K52 ["ManageCollaboratorsChallengeRequiredMessage"]
-      319 LOADK                            R3 K53 ["Challenge is required to authorize the request"]
-      320 NAMECALL                         R0 R0 K38 ["DefineFastString"]
+      318 LOADK                            R2 K53 ["LikelyCollaboratorsMaxFriends"]
+      319 LOADN                            R3 200
+      320 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
       322 CALL                             R0 3 0
-      323 GETIMPORT                        R0 K1 [game]
-      325 LOADK                            R2 K54 ["AddPlayTesterPermission2"]
-      326 LOADB                            R3 0
-      327 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
-      329 CALL                             R0 3 0
-      330 GETIMPORT                        R0 K1 [game]
-      332 LOADK                            R2 K55 ["COLLAB11513_EarlyTesterEligibilityFilter"]
-      333 LOADB                            R3 0
-      334 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
-      336 CALL                             R0 3 0
-      337 GETIMPORT                        R0 K1 [game]
-      339 LOADK                            R2 K56 ["COLLAB11513_EarlyTestersPolish"]
-      340 LOADB                            R3 0
-      341 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
-      343 CALL                             R0 3 0
-      344 GETIMPORT                        R0 K1 [game]
-      346 LOADK                            R2 K57 ["PlayTesterPermissionMaxCount"]
-      347 LOADN                            R3 10
-      348 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
-      350 CALL                             R0 3 0
-      351 GETIMPORT                        R0 K1 [game]
-      353 LOADK                            R2 K58 ["COLLAB11605_PrefetchLikelyCollaboratorsOnce"]
-      354 LOADB                            R3 0
-      355 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
-      357 CALL                             R0 3 0
-      358 GETIMPORT                        R0 K1 [game]
-      360 LOADK                            R2 K59 ["COLLAB11633_LikelyCollaboratorsFromFriendsApi"]
-      361 LOADB                            R3 0
-      362 NAMECALL                         R0 R0 K5 ["DefineFastFlag"]
-      364 CALL                             R0 3 0
-      365 GETIMPORT                        R0 K1 [game]
-      367 LOADK                            R2 K60 ["LikelyCollaboratorsMaxFriends"]
-      368 LOADN                            R3 200
-      369 NAMECALL                         R0 R0 K3 ["DefineFastInt"]
-      371 CALL                             R0 3 0
-      372 DUPTABLE                         R0 K90 [{"fflagUpsellMCCollabReverification", "fflagRemoveHeaderWithUpsellBanner2", "fflagManageCollaboratorsActionNeededLabel", "fflagManageCollaboratorsOutsideAgeBucketAlert", "fflagManageCollaboratorsEditorBlockingBanner", "fstringCreatorHubOwnersViewLinkFormatStr", "fstringCreatorHubImpactedExperiencesLink", "fflagUpsellCollabTrustedConnectionShowUpsellDialog", "fflagManageCollaboratorsOwnerAgeVerificationBanner", "fflagManageCollaboratorsOwnerCountryBlocked", "engineFeatureCollaboratorsServiceUpdatesForMCBannersFeature", "fflagManageCollaboratorsAgeGatingTelemetry", "fflagManageCollaboratorsSearchTermLengthLimit", "fflagManageCollaboratorsFilterDefaultMemberRoleset", "fflagViewAllPermissionsInCreatorHub", "fstringCreatorHubExperiencePermissionsLinkFormatStr", "fflagCollabPreventSelfRemoval", "fflagGroupGameEarlyTesters", "fflagEarlyTestersRoleAssigners", "fflagEarlyTesterRoleNameUniverseId", "fstringChallengeRequiredMessage", "fflagAddPlayTesterPermission", "fflagEarlyTesterEligibilityFilter", "fflagEarlyTestersPolish", "fflagFixMCSearchWidgetErrors", "fflagPrefetchLikelyCollaboratorsOnce", "fflagEarlyTesterTelemetry", "fflagLikelyCollaboratorsFromFriendsApi", "fintLikelyCollaboratorsMaxFriends"}]
-      373 GETIMPORT                        R1 K1 [game]
-      375 LOADK                            R3 K29 ["UpsellMCCollabReverification"]
-      376 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      378 CALL                             R1 2 1
-      379 SETTABLEKS                       R1 R0 K61 ["fflagUpsellMCCollabReverification"]
-      381 GETIMPORT                        R1 K1 [game]
-      383 LOADK                            R3 K30 ["RemoveHeaderWithUpsellBanner2"]
-      384 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      386 CALL                             R1 2 1
-      387 SETTABLEKS                       R1 R0 K62 ["fflagRemoveHeaderWithUpsellBanner2"]
-      389 GETIMPORT                        R1 K1 [game]
-      391 LOADK                            R3 K92 ["MultiGetCanCollaborateCollabServiceFeature"]
-      392 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      394 CALL                             R1 2 1
-      395 JUMPIFNOT                        R1 ; [+6]
-      396 GETIMPORT                        R1 K1 [game]
-      398 LOADK                            R3 K31 ["ManageCollaboratorsActionNeededLabel3"]
-      399 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      401 CALL                             R1 2 1
-      402 SETTABLEKS                       R1 R0 K63 ["fflagManageCollaboratorsActionNeededLabel"]
-      404 GETIMPORT                        R1 K1 [game]
-      406 LOADK                            R3 K92 ["MultiGetCanCollaborateCollabServiceFeature"]
-      407 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      409 CALL                             R1 2 1
-      410 JUMPIFNOT                        R1 ; [+13]
-      411 GETIMPORT                        R1 K1 [game]
-      413 LOADK                            R3 K94 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
-      414 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      416 CALL                             R1 2 1
-      417 JUMPIFNOT                        R1 ; [+6]
-      418 GETIMPORT                        R1 K1 [game]
-      420 LOADK                            R3 K32 ["ManageCollaboratorsOutsideAgeBucketAlert"]
-      421 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      423 CALL                             R1 2 1
-      424 SETTABLEKS                       R1 R0 K64 ["fflagManageCollaboratorsOutsideAgeBucketAlert"]
-      426 GETIMPORT                        R1 K1 [game]
-      428 LOADK                            R3 K92 ["MultiGetCanCollaborateCollabServiceFeature"]
-      429 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      431 CALL                             R1 2 1
-      432 JUMPIFNOT                        R1 ; [+13]
-      433 GETIMPORT                        R1 K1 [game]
-      435 LOADK                            R3 K94 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
-      436 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      438 CALL                             R1 2 1
-      439 JUMPIFNOT                        R1 ; [+6]
-      440 GETIMPORT                        R1 K1 [game]
-      442 LOADK                            R3 K33 ["ManageCollaboratorsEditorBlockingBanner"]
-      443 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      445 CALL                             R1 2 1
-      446 SETTABLEKS                       R1 R0 K65 ["fflagManageCollaboratorsEditorBlockingBanner"]
-      448 GETIMPORT                        R1 K1 [game]
-      450 LOADK                            R3 K36 ["CreatorHubOwnersViewLinkFormatStr"]
-      451 NAMECALL                         R1 R1 K95 ["GetFastString"]
-      453 CALL                             R1 2 1
-      454 SETTABLEKS                       R1 R0 K66 ["fstringCreatorHubOwnersViewLinkFormatStr"]
-      456 GETIMPORT                        R1 K1 [game]
-      458 LOADK                            R3 K39 ["CreatorHubImpactedExperiencesLink"]
-      459 NAMECALL                         R1 R1 K95 ["GetFastString"]
-      461 CALL                             R1 2 1
-      462 SETTABLEKS                       R1 R0 K67 ["fstringCreatorHubImpactedExperiencesLink"]
-      464 GETIMPORT                        R1 K1 [game]
-      466 LOADK                            R3 K41 ["UpsellCollabTrustedConnectionShowUpsellDialog"]
-      467 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      469 CALL                             R1 2 1
-      470 SETTABLEKS                       R1 R0 K68 ["fflagUpsellCollabTrustedConnectionShowUpsellDialog"]
-      472 GETIMPORT                        R1 K1 [game]
-      474 LOADK                            R3 K34 ["ManageCollaboratorsOwnerAgeVerificationBanner2"]
-      475 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      477 CALL                             R1 2 1
-      478 SETTABLEKS                       R1 R0 K69 ["fflagManageCollaboratorsOwnerAgeVerificationBanner"]
-      480 GETIMPORT                        R1 K1 [game]
-      482 LOADK                            R3 K92 ["MultiGetCanCollaborateCollabServiceFeature"]
-      483 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      485 CALL                             R1 2 1
-      486 JUMPIFNOT                        R1 ; [+13]
-      487 GETIMPORT                        R1 K1 [game]
-      489 LOADK                            R3 K94 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
-      490 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      492 CALL                             R1 2 1
-      493 JUMPIFNOT                        R1 ; [+6]
-      494 GETIMPORT                        R1 K1 [game]
-      496 LOADK                            R3 K35 ["ManageCollaboratorsOwnerCountryBlocked"]
-      497 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      499 CALL                             R1 2 1
-      500 SETTABLEKS                       R1 R0 K70 ["fflagManageCollaboratorsOwnerCountryBlocked"]
-      502 GETIMPORT                        R1 K1 [game]
-      504 LOADK                            R3 K94 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
-      505 NAMECALL                         R1 R1 K93 ["GetEngineFeature"]
-      507 CALL                             R1 2 1
-      508 SETTABLEKS                       R1 R0 K71 ["engineFeatureCollaboratorsServiceUpdatesForMCBannersFeature"]
-      510 GETIMPORT                        R1 K1 [game]
-      512 LOADK                            R3 K42 ["ManageCollaboratorsAgeGatingTelemetry"]
-      513 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      515 CALL                             R1 2 1
-      516 SETTABLEKS                       R1 R0 K72 ["fflagManageCollaboratorsAgeGatingTelemetry"]
-      518 GETIMPORT                        R1 K1 [game]
-      520 LOADK                            R3 K43 ["Collab7209_ManageCollaboratorsSearchTermLengthLimit"]
-      521 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      523 CALL                             R1 2 1
-      524 SETTABLEKS                       R1 R0 K73 ["fflagManageCollaboratorsSearchTermLengthLimit"]
-      526 GETIMPORT                        R1 K1 [game]
-      528 LOADK                            R3 K44 ["ManageCollaboratorsFilterDefaultMemberRoleset"]
-      529 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      531 CALL                             R1 2 1
-      532 SETTABLEKS                       R1 R0 K74 ["fflagManageCollaboratorsFilterDefaultMemberRoleset"]
-      534 GETIMPORT                        R1 K1 [game]
-      536 LOADK                            R3 K45 ["ORGS254_ViewAllPermissionsInCreatorHub"]
-      537 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      539 CALL                             R1 2 1
-      540 SETTABLEKS                       R1 R0 K75 ["fflagViewAllPermissionsInCreatorHub"]
-      542 GETIMPORT                        R1 K1 [game]
-      544 LOADK                            R3 K46 ["CreatorHubExperiencePermissionsLinkFormatStr"]
-      545 NAMECALL                         R1 R1 K95 ["GetFastString"]
-      547 CALL                             R1 2 1
-      548 SETTABLEKS                       R1 R0 K76 ["fstringCreatorHubExperiencePermissionsLinkFormatStr"]
-      550 GETIMPORT                        R1 K1 [game]
-      552 LOADK                            R3 K48 ["COLLAB11149_PreventSelfRemoval"]
-      553 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      555 CALL                             R1 2 1
-      556 SETTABLEKS                       R1 R0 K77 ["fflagCollabPreventSelfRemoval"]
-      558 GETIMPORT                        R1 K1 [game]
-      560 LOADK                            R3 K49 ["ORGS272_GroupGameEarlyTesters"]
-      561 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      563 CALL                             R1 2 1
-      564 SETTABLEKS                       R1 R0 K78 ["fflagGroupGameEarlyTesters"]
-      566 GETIMPORT                        R1 K1 [game]
-      568 LOADK                            R3 K50 ["COLLAB11513_EarlyTestersRoleAssigners"]
-      569 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      571 CALL                             R1 2 1
-      572 SETTABLEKS                       R1 R0 K79 ["fflagEarlyTestersRoleAssigners"]
-      574 GETIMPORT                        R1 K1 [game]
-      576 LOADK                            R3 K51 ["ORGS288_EarlyTesterRoleNameUniverseId"]
-      577 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      579 CALL                             R1 2 1
-      580 SETTABLEKS                       R1 R0 K80 ["fflagEarlyTesterRoleNameUniverseId"]
-      582 GETIMPORT                        R1 K1 [game]
-      584 LOADK                            R3 K52 ["ManageCollaboratorsChallengeRequiredMessage"]
-      585 NAMECALL                         R1 R1 K95 ["GetFastString"]
-      587 CALL                             R1 2 1
-      588 SETTABLEKS                       R1 R0 K81 ["fstringChallengeRequiredMessage"]
-      590 GETIMPORT                        R1 K1 [game]
-      592 LOADK                            R3 K54 ["AddPlayTesterPermission2"]
-      593 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      595 CALL                             R1 2 1
-      596 SETTABLEKS                       R1 R0 K82 ["fflagAddPlayTesterPermission"]
-      598 GETIMPORT                        R1 K1 [game]
-      600 LOADK                            R3 K55 ["COLLAB11513_EarlyTesterEligibilityFilter"]
-      601 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      603 CALL                             R1 2 1
-      604 SETTABLEKS                       R1 R0 K83 ["fflagEarlyTesterEligibilityFilter"]
-      606 GETIMPORT                        R1 K1 [game]
-      608 LOADK                            R3 K56 ["COLLAB11513_EarlyTestersPolish"]
-      609 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      611 CALL                             R1 2 1
-      612 SETTABLEKS                       R1 R0 K84 ["fflagEarlyTestersPolish"]
-      614 GETIMPORT                        R1 K1 [game]
-      616 LOADK                            R3 K19 ["CollabFixMCSearchWidgetErrors"]
-      617 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      619 CALL                             R1 2 1
-      620 SETTABLEKS                       R1 R0 K85 ["fflagFixMCSearchWidgetErrors"]
-      622 GETIMPORT                        R1 K1 [game]
-      624 LOADK                            R3 K58 ["COLLAB11605_PrefetchLikelyCollaboratorsOnce"]
-      625 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      627 CALL                             R1 2 1
-      628 SETTABLEKS                       R1 R0 K86 ["fflagPrefetchLikelyCollaboratorsOnce"]
-      630 GETIMPORT                        R1 K1 [game]
-      632 LOADK                            R3 K16 ["COLLAB11558_EarlyTesterTelemetry"]
-      633 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      635 CALL                             R1 2 1
-      636 SETTABLEKS                       R1 R0 K87 ["fflagEarlyTesterTelemetry"]
-      638 GETIMPORT                        R1 K1 [game]
-      640 LOADK                            R3 K59 ["COLLAB11633_LikelyCollaboratorsFromFriendsApi"]
-      641 NAMECALL                         R1 R1 K91 ["GetFastFlag"]
-      643 CALL                             R1 2 1
-      644 SETTABLEKS                       R1 R0 K88 ["fflagLikelyCollaboratorsFromFriendsApi"]
-      646 GETIMPORT                        R1 K1 [game]
-      648 LOADK                            R3 K60 ["LikelyCollaboratorsMaxFriends"]
-      649 NAMECALL                         R1 R1 K96 ["GetFastInt"]
-      651 CALL                             R1 2 1
-      652 SETTABLEKS                       R1 R0 K89 ["fintLikelyCollaboratorsMaxFriends"]
-      654 RETURN                           R0 1
+      323 DUPTABLE                         R0 K76 [{"fflagUpsellMCCollabReverification", "fflagRemoveHeaderWithUpsellBanner2", "fflagManageCollaboratorsActionNeededLabel", "fflagManageCollaboratorsOutsideAgeBucketAlert", "fflagManageCollaboratorsEditorBlockingBanner", "fstringCreatorHubOwnersViewLinkFormatStr", "fstringCreatorHubImpactedExperiencesLink", "fflagUpsellCollabTrustedConnectionShowUpsellDialog", "fflagManageCollaboratorsOwnerAgeVerificationBanner", "fflagManageCollaboratorsOwnerCountryBlocked", "engineFeatureCollaboratorsServiceUpdatesForMCBannersFeature", "fflagManageCollaboratorsAgeGatingTelemetry", "fflagManageCollaboratorsSearchTermLengthLimit", "fflagManageCollaboratorsFilterDefaultMemberRoleset", "fflagViewAllPermissionsInCreatorHub", "fstringCreatorHubExperiencePermissionsLinkFormatStr", "fflagGroupGameEarlyTesters", "fflagEarlyTesterRoleNameUniverseId", "fstringChallengeRequiredMessage", "fflagFixMCSearchWidgetErrors", "fflagLikelyCollaboratorsFromFriendsApi", "fintLikelyCollaboratorsMaxFriends"}]
+      324 GETIMPORT                        R1 K1 [game]
+      326 LOADK                            R3 K28 ["UpsellMCCollabReverification"]
+      327 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      329 CALL                             R1 2 1
+      330 SETTABLEKS                       R1 R0 K54 ["fflagUpsellMCCollabReverification"]
+      332 GETIMPORT                        R1 K1 [game]
+      334 LOADK                            R3 K29 ["RemoveHeaderWithUpsellBanner2"]
+      335 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      337 CALL                             R1 2 1
+      338 SETTABLEKS                       R1 R0 K55 ["fflagRemoveHeaderWithUpsellBanner2"]
+      340 GETIMPORT                        R1 K1 [game]
+      342 LOADK                            R3 K78 ["MultiGetCanCollaborateCollabServiceFeature"]
+      343 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      345 CALL                             R1 2 1
+      346 JUMPIFNOT                        R1 ; [+6]
+      347 GETIMPORT                        R1 K1 [game]
+      349 LOADK                            R3 K30 ["ManageCollaboratorsActionNeededLabel3"]
+      350 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      352 CALL                             R1 2 1
+      353 SETTABLEKS                       R1 R0 K56 ["fflagManageCollaboratorsActionNeededLabel"]
+      355 GETIMPORT                        R1 K1 [game]
+      357 LOADK                            R3 K78 ["MultiGetCanCollaborateCollabServiceFeature"]
+      358 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      360 CALL                             R1 2 1
+      361 JUMPIFNOT                        R1 ; [+13]
+      362 GETIMPORT                        R1 K1 [game]
+      364 LOADK                            R3 K80 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
+      365 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      367 CALL                             R1 2 1
+      368 JUMPIFNOT                        R1 ; [+6]
+      369 GETIMPORT                        R1 K1 [game]
+      371 LOADK                            R3 K31 ["ManageCollaboratorsOutsideAgeBucketAlert"]
+      372 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      374 CALL                             R1 2 1
+      375 SETTABLEKS                       R1 R0 K57 ["fflagManageCollaboratorsOutsideAgeBucketAlert"]
+      377 GETIMPORT                        R1 K1 [game]
+      379 LOADK                            R3 K78 ["MultiGetCanCollaborateCollabServiceFeature"]
+      380 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      382 CALL                             R1 2 1
+      383 JUMPIFNOT                        R1 ; [+13]
+      384 GETIMPORT                        R1 K1 [game]
+      386 LOADK                            R3 K80 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
+      387 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      389 CALL                             R1 2 1
+      390 JUMPIFNOT                        R1 ; [+6]
+      391 GETIMPORT                        R1 K1 [game]
+      393 LOADK                            R3 K32 ["ManageCollaboratorsEditorBlockingBanner"]
+      394 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      396 CALL                             R1 2 1
+      397 SETTABLEKS                       R1 R0 K58 ["fflagManageCollaboratorsEditorBlockingBanner"]
+      399 GETIMPORT                        R1 K1 [game]
+      401 LOADK                            R3 K35 ["CreatorHubOwnersViewLinkFormatStr"]
+      402 NAMECALL                         R1 R1 K81 ["GetFastString"]
+      404 CALL                             R1 2 1
+      405 SETTABLEKS                       R1 R0 K59 ["fstringCreatorHubOwnersViewLinkFormatStr"]
+      407 GETIMPORT                        R1 K1 [game]
+      409 LOADK                            R3 K38 ["CreatorHubImpactedExperiencesLink"]
+      410 NAMECALL                         R1 R1 K81 ["GetFastString"]
+      412 CALL                             R1 2 1
+      413 SETTABLEKS                       R1 R0 K60 ["fstringCreatorHubImpactedExperiencesLink"]
+      415 GETIMPORT                        R1 K1 [game]
+      417 LOADK                            R3 K40 ["UpsellCollabTrustedConnectionShowUpsellDialog"]
+      418 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      420 CALL                             R1 2 1
+      421 SETTABLEKS                       R1 R0 K61 ["fflagUpsellCollabTrustedConnectionShowUpsellDialog"]
+      423 GETIMPORT                        R1 K1 [game]
+      425 LOADK                            R3 K33 ["ManageCollaboratorsOwnerAgeVerificationBanner2"]
+      426 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      428 CALL                             R1 2 1
+      429 SETTABLEKS                       R1 R0 K62 ["fflagManageCollaboratorsOwnerAgeVerificationBanner"]
+      431 GETIMPORT                        R1 K1 [game]
+      433 LOADK                            R3 K78 ["MultiGetCanCollaborateCollabServiceFeature"]
+      434 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      436 CALL                             R1 2 1
+      437 JUMPIFNOT                        R1 ; [+13]
+      438 GETIMPORT                        R1 K1 [game]
+      440 LOADK                            R3 K80 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
+      441 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      443 CALL                             R1 2 1
+      444 JUMPIFNOT                        R1 ; [+6]
+      445 GETIMPORT                        R1 K1 [game]
+      447 LOADK                            R3 K34 ["ManageCollaboratorsOwnerCountryBlocked"]
+      448 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      450 CALL                             R1 2 1
+      451 SETTABLEKS                       R1 R0 K63 ["fflagManageCollaboratorsOwnerCountryBlocked"]
+      453 GETIMPORT                        R1 K1 [game]
+      455 LOADK                            R3 K80 ["CollaboratorsServiceUpdatesForMCBannersFeature2"]
+      456 NAMECALL                         R1 R1 K79 ["GetEngineFeature"]
+      458 CALL                             R1 2 1
+      459 SETTABLEKS                       R1 R0 K64 ["engineFeatureCollaboratorsServiceUpdatesForMCBannersFeature"]
+      461 GETIMPORT                        R1 K1 [game]
+      463 LOADK                            R3 K41 ["ManageCollaboratorsAgeGatingTelemetry"]
+      464 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      466 CALL                             R1 2 1
+      467 SETTABLEKS                       R1 R0 K65 ["fflagManageCollaboratorsAgeGatingTelemetry"]
+      469 GETIMPORT                        R1 K1 [game]
+      471 LOADK                            R3 K42 ["Collab7209_ManageCollaboratorsSearchTermLengthLimit"]
+      472 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      474 CALL                             R1 2 1
+      475 SETTABLEKS                       R1 R0 K66 ["fflagManageCollaboratorsSearchTermLengthLimit"]
+      477 GETIMPORT                        R1 K1 [game]
+      479 LOADK                            R3 K43 ["ManageCollaboratorsFilterDefaultMemberRoleset"]
+      480 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      482 CALL                             R1 2 1
+      483 SETTABLEKS                       R1 R0 K67 ["fflagManageCollaboratorsFilterDefaultMemberRoleset"]
+      485 GETIMPORT                        R1 K1 [game]
+      487 LOADK                            R3 K44 ["ORGS254_ViewAllPermissionsInCreatorHub"]
+      488 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      490 CALL                             R1 2 1
+      491 SETTABLEKS                       R1 R0 K68 ["fflagViewAllPermissionsInCreatorHub"]
+      493 GETIMPORT                        R1 K1 [game]
+      495 LOADK                            R3 K45 ["CreatorHubExperiencePermissionsLinkFormatStr"]
+      496 NAMECALL                         R1 R1 K81 ["GetFastString"]
+      498 CALL                             R1 2 1
+      499 SETTABLEKS                       R1 R0 K69 ["fstringCreatorHubExperiencePermissionsLinkFormatStr"]
+      501 GETIMPORT                        R1 K1 [game]
+      503 LOADK                            R3 K47 ["ORGS272_GroupGameEarlyTesters"]
+      504 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      506 CALL                             R1 2 1
+      507 SETTABLEKS                       R1 R0 K70 ["fflagGroupGameEarlyTesters"]
+      509 GETIMPORT                        R1 K1 [game]
+      511 LOADK                            R3 K48 ["ORGS288_EarlyTesterRoleNameUniverseId"]
+      512 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      514 CALL                             R1 2 1
+      515 SETTABLEKS                       R1 R0 K71 ["fflagEarlyTesterRoleNameUniverseId"]
+      517 GETIMPORT                        R1 K1 [game]
+      519 LOADK                            R3 K49 ["ManageCollaboratorsChallengeRequiredMessage"]
+      520 NAMECALL                         R1 R1 K81 ["GetFastString"]
+      522 CALL                             R1 2 1
+      523 SETTABLEKS                       R1 R0 K72 ["fstringChallengeRequiredMessage"]
+      525 GETIMPORT                        R1 K1 [game]
+      527 LOADK                            R3 K18 ["CollabFixMCSearchWidgetErrors"]
+      528 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      530 CALL                             R1 2 1
+      531 SETTABLEKS                       R1 R0 K73 ["fflagFixMCSearchWidgetErrors"]
+      533 GETIMPORT                        R1 K1 [game]
+      535 LOADK                            R3 K52 ["COLLAB11633_LikelyCollaboratorsFromFriendsApi"]
+      536 NAMECALL                         R1 R1 K77 ["GetFastFlag"]
+      538 CALL                             R1 2 1
+      539 SETTABLEKS                       R1 R0 K74 ["fflagLikelyCollaboratorsFromFriendsApi"]
+      541 GETIMPORT                        R1 K1 [game]
+      543 LOADK                            R3 K53 ["LikelyCollaboratorsMaxFriends"]
+      544 NAMECALL                         R1 R1 K82 ["GetFastInt"]
+      546 CALL                             R1 2 1
+      547 SETTABLEKS                       R1 R0 K75 ["fintLikelyCollaboratorsMaxFriends"]
+      549 RETURN                           R0 1

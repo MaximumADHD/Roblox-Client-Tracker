@@ -91,46 +91,44 @@ PROTO_8:
        38 GETTABLEKS                       R6 R6 K15 ["createElement"]
        40 LOADK                            R7 K16 ["Frame"]
        41 DUPTABLE                         R8 K19 [{"Size", "Position"}]
-       42 GETIMPORT                        R9 K21 [UDim2.new]
-       44 LOADK                            R10 K22 [0.8]
-       45 LOADN                            R11 0
-       46 LOADK                            R12 K22 [0.8]
-       47 LOADN                            R13 0
-       48 CALL                             R9 4 1
-       49 SETTABLEKS                       R9 R8 K17 ["Size"]
-       51 GETIMPORT                        R9 K21 [UDim2.new]
-       53 LOADN                            R10 0
-       54 LOADN                            R11 0
-       55 LOADN                            R12 0
-       56 LOADN                            R13 0
-       57 CALL                             R9 4 1
-       58 SETTABLEKS                       R9 R8 K18 ["Position"]
-       60 DUPTABLE                         R9 K24 [{"Components"}]
-       61 GETUPVAL                         R10 5
-       62 GETTABLEKS                       R10 R10 K15 ["createElement"]
-       64 GETUPVAL                         R11 6
-       65 DUPTABLE                         R12 K28 [{"networkInterface", "plugin", "pluginGui"}]
-       66 SETTABLEKS                       R2 R12 K25 ["networkInterface"]
-       68 SETTABLEKS                       R0 R12 K26 ["plugin"]
-       70 SETTABLEKS                       R1 R12 K27 ["pluginGui"]
-       72 DUPTABLE                         R13 K30 [{"Toolbox"}]
-       73 GETUPVAL                         R14 5
-       74 GETTABLEKS                       R14 R14 K15 ["createElement"]
-       76 GETUPVAL                         R15 7
-       77 DUPTABLE                         R16 K31 [{"plugin"}]
-       78 SETTABLEKS                       R0 R16 K26 ["plugin"]
-       80 CALL                             R14 2 1
-       81 SETTABLEKS                       R14 R13 K29 ["Toolbox"]
-       83 CALL                             R10 3 1
-       84 SETTABLEKS                       R10 R9 K23 ["Components"]
-       86 CALL                             R6 3 1
-       87 DUPTABLE                         R7 K33 [{"container"}]
-       88 SETTABLEKS                       R1 R7 K32 ["container"]
-       90 CALL                             R5 2 1
-       91 NEWCLOSURE                       R6 P1
-       92 CAPTURE                          VAL R3
-       93 SETTABLEKS                       R6 R5 K34 ["getRequestedCategory"]
-       95 RETURN                           R5 1
+       42 GETIMPORT                        R9 K22 [UDim2.fromScale]
+       44 LOADK                            R10 K23 [0.8]
+       45 LOADK                            R11 K23 [0.8]
+       46 CALL                             R9 2 1
+       47 SETTABLEKS                       R9 R8 K17 ["Size"]
+       49 GETIMPORT                        R9 K24 [UDim2.new]
+       51 LOADN                            R10 0
+       52 LOADN                            R11 0
+       53 LOADN                            R12 0
+       54 LOADN                            R13 0
+       55 CALL                             R9 4 1
+       56 SETTABLEKS                       R9 R8 K18 ["Position"]
+       58 DUPTABLE                         R9 K26 [{"Components"}]
+       59 GETUPVAL                         R10 5
+       60 GETTABLEKS                       R10 R10 K15 ["createElement"]
+       62 GETUPVAL                         R11 6
+       63 DUPTABLE                         R12 K30 [{"networkInterface", "plugin", "pluginGui"}]
+       64 SETTABLEKS                       R2 R12 K27 ["networkInterface"]
+       66 SETTABLEKS                       R0 R12 K28 ["plugin"]
+       68 SETTABLEKS                       R1 R12 K29 ["pluginGui"]
+       70 DUPTABLE                         R13 K32 [{"Toolbox"}]
+       71 GETUPVAL                         R14 5
+       72 GETTABLEKS                       R14 R14 K15 ["createElement"]
+       74 GETUPVAL                         R15 7
+       75 DUPTABLE                         R16 K33 [{"plugin"}]
+       76 SETTABLEKS                       R0 R16 K28 ["plugin"]
+       78 CALL                             R14 2 1
+       79 SETTABLEKS                       R14 R13 K31 ["Toolbox"]
+       81 CALL                             R10 3 1
+       82 SETTABLEKS                       R10 R9 K25 ["Components"]
+       84 CALL                             R6 3 1
+       85 DUPTABLE                         R7 K35 [{"container"}]
+       86 SETTABLEKS                       R1 R7 K34 ["container"]
+       88 CALL                             R5 2 1
+       89 NEWCLOSURE                       R6 P1
+       90 CAPTURE                          VAL R3
+       91 SETTABLEKS                       R6 R5 K36 ["getRequestedCategory"]
+       93 RETURN                           R5 1
 
 PROTO_9:
         0 GETUPVAL                         R0 0

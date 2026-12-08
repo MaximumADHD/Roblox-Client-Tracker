@@ -153,20 +153,18 @@ PROTO_1:
        12 LOADN                            R7 24
        13 CALL                             R3 4 1
        14 SETTABLEKS                       R3 R2 K4 ["Size"]
-       16 GETIMPORT                        R3 K10 [UDim2.new]
+       16 GETIMPORT                        R3 K13 [UDim2.fromScale]
        18 LOADN                            R4 0
-       19 LOADN                            R5 0
-       20 LOADK                            R6 K12 [0.5]
-       21 LOADN                            R7 0
-       22 CALL                             R3 4 1
-       23 SETTABLEKS                       R3 R2 K5 ["Position"]
-       25 GETIMPORT                        R3 K14 [Vector2.new]
-       27 LOADN                            R4 0
-       28 LOADK                            R5 K12 [0.5]
-       29 CALL                             R3 2 1
-       30 SETTABLEKS                       R3 R2 K6 ["AnchorPoint"]
-       32 CALL                             R0 2 -1
-       33 RETURN                           R0 -1
+       19 LOADK                            R5 K14 [0.5]
+       20 CALL                             R3 2 1
+       21 SETTABLEKS                       R3 R2 K5 ["Position"]
+       23 GETIMPORT                        R3 K16 [Vector2.new]
+       25 LOADN                            R4 0
+       26 LOADK                            R5 K14 [0.5]
+       27 CALL                             R3 2 1
+       28 SETTABLEKS                       R3 R2 K6 ["AnchorPoint"]
+       30 CALL                             R0 2 -1
+       31 RETURN                           R0 -1
 
 PROTO_2:
         0 GETUPVAL                         R0 0
@@ -174,27 +172,23 @@ PROTO_2:
         3 GETUPVAL                         R1 1
         4 GETTABLEKS                       R1 R1 K1 ["Component"]
         6 DUPTABLE                         R2 K7 [{["CornerRadius"] = 8, ["Size"], ["Position"], ["AnchorPoint"]}]
-        7 GETIMPORT                        R3 K10 [UDim2.new]
-        9 LOADN                            R4 0
+        7 GETIMPORT                        R3 K10 [UDim2.fromOffset]
+        9 LOADN                            R4 32
        10 LOADN                            R5 32
-       11 LOADN                            R6 0
-       12 LOADN                            R7 32
-       13 CALL                             R3 4 1
-       14 SETTABLEKS                       R3 R2 K4 ["Size"]
-       16 GETIMPORT                        R3 K10 [UDim2.new]
-       18 LOADN                            R4 0
-       19 LOADN                            R5 0
-       20 LOADK                            R6 K11 [0.5]
-       21 LOADN                            R7 0
-       22 CALL                             R3 4 1
-       23 SETTABLEKS                       R3 R2 K5 ["Position"]
-       25 GETIMPORT                        R3 K13 [Vector2.new]
-       27 LOADN                            R4 0
-       28 LOADK                            R5 K11 [0.5]
-       29 CALL                             R3 2 1
-       30 SETTABLEKS                       R3 R2 K6 ["AnchorPoint"]
-       32 CALL                             R0 2 -1
-       33 RETURN                           R0 -1
+       11 CALL                             R3 2 1
+       12 SETTABLEKS                       R3 R2 K4 ["Size"]
+       14 GETIMPORT                        R3 K12 [UDim2.fromScale]
+       16 LOADN                            R4 0
+       17 LOADK                            R5 K13 [0.5]
+       18 CALL                             R3 2 1
+       19 SETTABLEKS                       R3 R2 K5 ["Position"]
+       21 GETIMPORT                        R3 K16 [Vector2.new]
+       23 LOADN                            R4 0
+       24 LOADK                            R5 K13 [0.5]
+       25 CALL                             R3 2 1
+       26 SETTABLEKS                       R3 R2 K6 ["AnchorPoint"]
+       28 CALL                             R0 2 -1
+       29 RETURN                           R0 -1
 
 PROTO_3:
         0 MOVE                             R2 R0
@@ -412,35 +406,33 @@ PROTO_9:
         1 GETTABLEKS                       R0 R0 K0 ["createElement"]
         3 LOADK                            R1 K1 ["Frame"]
         4 NEWTABLE                         R2 2 0
-        6 GETIMPORT                        R3 K4 [UDim2.new]
+        6 GETIMPORT                        R3 K4 [UDim2.fromScale]
         8 LOADN                            R4 1
-        9 LOADN                            R5 0
-       10 LOADN                            R6 1
-       11 LOADN                            R7 0
-       12 CALL                             R3 4 1
-       13 SETTABLEKS                       R3 R2 K5 ["Size"]
-       15 GETUPVAL                         R3 0
-       16 GETTABLEKS                       R3 R3 K6 ["Tag"]
-       18 LOADK                            R4 K7 ["X-Transparent X-Middle"]
-       19 SETTABLE                         R4 R2 R3
-       20 DUPTABLE                         R3 K9 [{"Badge"}]
-       21 GETUPVAL                         R4 0
-       22 GETTABLEKS                       R4 R4 K0 ["createElement"]
-       24 GETUPVAL                         R5 1
-       25 DUPTABLE                         R6 K14 [{["label"], ["rightAlignIcon"] = True, ["UniverseId"]}]
-       26 GETUPVAL                         R7 2
-       27 LOADK                            R9 K15 ["Plugin"]
-       28 LOADK                            R10 K16 ["Yes"]
-       29 NAMECALL                         R7 R7 K17 ["getText"]
-       31 CALL                             R7 3 1
-       32 SETTABLEKS                       R7 R6 K10 ["label"]
-       34 GETUPVAL                         R7 3
-       35 GETTABLEKS                       R7 R7 K18 ["Id"]
-       37 SETTABLEKS                       R7 R6 K13 ["UniverseId"]
-       39 CALL                             R4 2 1
-       40 SETTABLEKS                       R4 R3 K8 ["Badge"]
-       42 CALL                             R0 3 -1
-       43 RETURN                           R0 -1
+        9 LOADN                            R5 1
+       10 CALL                             R3 2 1
+       11 SETTABLEKS                       R3 R2 K5 ["Size"]
+       13 GETUPVAL                         R3 0
+       14 GETTABLEKS                       R3 R3 K6 ["Tag"]
+       16 LOADK                            R4 K7 ["X-Transparent X-Middle"]
+       17 SETTABLE                         R4 R2 R3
+       18 DUPTABLE                         R3 K9 [{"Badge"}]
+       19 GETUPVAL                         R4 0
+       20 GETTABLEKS                       R4 R4 K0 ["createElement"]
+       22 GETUPVAL                         R5 1
+       23 DUPTABLE                         R6 K14 [{["label"], ["rightAlignIcon"] = True, ["UniverseId"]}]
+       24 GETUPVAL                         R7 2
+       25 LOADK                            R9 K15 ["Plugin"]
+       26 LOADK                            R10 K16 ["Yes"]
+       27 NAMECALL                         R7 R7 K17 ["getText"]
+       29 CALL                             R7 3 1
+       30 SETTABLEKS                       R7 R6 K10 ["label"]
+       32 GETUPVAL                         R7 3
+       33 GETTABLEKS                       R7 R7 K18 ["Id"]
+       35 SETTABLEKS                       R7 R6 K13 ["UniverseId"]
+       37 CALL                             R4 2 1
+       38 SETTABLEKS                       R4 R3 K8 ["Badge"]
+       40 CALL                             R0 3 -1
+       41 RETURN                           R0 -1
 
 PROTO_10:
         0 GETTABLEKS                       R2 R0 K0 ["AbsolutePosition"]
@@ -637,7 +629,7 @@ PROTO_12:
       169 FASTCALL                         TABLE_INSERT ; [+2]
       170 GETIMPORT                        R7 K37 [table.insert]
       172 CALL                             R7 -1 0
-      173 JUMP                             ; [+210]
+      173 JUMP                             ; [+206]
       174 DUPTABLE                         R9 K41 [{"Cell", "Icon", "Id", "Name", "Description", "Edited", "Created", "Playability", "Type", "UniverseId", "TeamCreate", "KebabMenu", "children"}]
       175 GETUPVAL                         R11 12
       176 JUMPIF                           R11 ; [+2]
@@ -648,150 +640,146 @@ PROTO_12:
       181 LOADNIL                          R10
       182 SETTABLEKS                       R10 R9 K40 ["Cell"]
       184 GETTABLEKS                       R11 R5 K42 ["ImageUrl"]
-      186 JUMPIFNOT                        R11 ; [+18]
+      186 JUMPIFNOT                        R11 ; [+16]
       187 DUPTABLE                         R10 K44 [{["Value"] = "", ["LeftIcon"]}]
       188 DUPTABLE                         R11 K47 [{"Image", "Size"}]
       189 GETTABLEKS                       R12 R5 K42 ["ImageUrl"]
       191 SETTABLEKS                       R12 R11 K45 ["Image"]
-      193 GETIMPORT                        R12 K50 [UDim2.new]
-      195 LOADN                            R13 0
+      193 GETIMPORT                        R12 K50 [UDim2.fromOffset]
+      195 LOADN                            R13 32
       196 LOADN                            R14 32
-      197 LOADN                            R15 0
-      198 LOADN                            R16 32
-      199 CALL                             R12 4 1
-      200 SETTABLEKS                       R12 R11 K46 ["Size"]
-      202 SETTABLEKS                       R11 R10 K43 ["LeftIcon"]
-      204 JUMP                             ; [+27]
-      205 GETTABLEKS                       R11 R5 K51 ["NoLoadableImage"]
-      207 JUMPIFNOT                        R11 ; [+14]
-      208 DUPTABLE                         R10 K44 [{["Value"] = "", ["LeftIcon"]}]
-      209 DUPTABLE                         R11 K53 [{["Image"] = "rbxasset://studio_svg_textures/Lua/StartPage/Light/SI-Standard/Placeholder.png", ["Size"]}]
-      210 GETIMPORT                        R12 K50 [UDim2.new]
-      212 LOADN                            R13 0
-      213 LOADN                            R14 32
-      214 LOADN                            R15 0
-      215 LOADN                            R16 32
-      216 CALL                             R12 4 1
-      217 SETTABLEKS                       R12 R11 K46 ["Size"]
-      219 SETTABLEKS                       R11 R10 K43 ["LeftIcon"]
-      221 JUMP                             ; [+10]
-      222 DUPTABLE                         R10 K32 [{["Value"] = "", ["Schema"], ["Renderers"]}]
-      223 DUPTABLE                         R11 K55 [{["Type"] = "Placeholder"}]
-      224 SETTABLEKS                       R11 R10 K30 ["Schema"]
-      226 DUPTABLE                         R11 K56 [{"Placeholder"}]
-      227 GETUPVAL                         R12 13
-      228 SETTABLEKS                       R12 R11 K54 ["Placeholder"]
-      230 SETTABLEKS                       R11 R10 K31 ["Renderers"]
-      232 SETTABLEKS                       R10 R9 K7 ["Icon"]
+      197 CALL                             R12 2 1
+      198 SETTABLEKS                       R12 R11 K46 ["Size"]
+      200 SETTABLEKS                       R11 R10 K43 ["LeftIcon"]
+      202 JUMP                             ; [+25]
+      203 GETTABLEKS                       R11 R5 K51 ["NoLoadableImage"]
+      205 JUMPIFNOT                        R11 ; [+12]
+      206 DUPTABLE                         R10 K44 [{["Value"] = "", ["LeftIcon"]}]
+      207 DUPTABLE                         R11 K53 [{["Image"] = "rbxasset://studio_svg_textures/Lua/StartPage/Light/SI-Standard/Placeholder.png", ["Size"]}]
+      208 GETIMPORT                        R12 K50 [UDim2.fromOffset]
+      210 LOADN                            R13 32
+      211 LOADN                            R14 32
+      212 CALL                             R12 2 1
+      213 SETTABLEKS                       R12 R11 K46 ["Size"]
+      215 SETTABLEKS                       R11 R10 K43 ["LeftIcon"]
+      217 JUMP                             ; [+10]
+      218 DUPTABLE                         R10 K32 [{["Value"] = "", ["Schema"], ["Renderers"]}]
+      219 DUPTABLE                         R11 K55 [{["Type"] = "Placeholder"}]
+      220 SETTABLEKS                       R11 R10 K30 ["Schema"]
+      222 DUPTABLE                         R11 K56 [{"Placeholder"}]
+      223 GETUPVAL                         R12 13
+      224 SETTABLEKS                       R12 R11 K54 ["Placeholder"]
+      226 SETTABLEKS                       R11 R10 K31 ["Renderers"]
+      228 SETTABLEKS                       R10 R9 K7 ["Icon"]
+      230 GETTABLEKS                       R11 R5 K57 ["RootPlaceId"]
+      232 JUMPIFNOT                        R11 ; [+6]
+      233 DUPTABLE                         R10 K22 [{["Type"] = "PlaceId", ["PlaceId"]}]
       234 GETTABLEKS                       R11 R5 K57 ["RootPlaceId"]
-      236 JUMPIFNOT                        R11 ; [+6]
-      237 DUPTABLE                         R10 K22 [{["Type"] = "PlaceId", ["PlaceId"]}]
-      238 GETTABLEKS                       R11 R5 K57 ["RootPlaceId"]
-      240 SETTABLEKS                       R11 R10 K21 ["PlaceId"]
-      242 JUMP                             ; [+10]
+      236 SETTABLEKS                       R11 R10 K21 ["PlaceId"]
+      238 JUMP                             ; [+10]
+      239 GETTABLEKS                       R11 R5 K58 ["FilePath"]
+      241 JUMPIFNOT                        R11 ; [+6]
+      242 DUPTABLE                         R10 K59 [{["Type"] = "FilePath", ["FilePath"]}]
       243 GETTABLEKS                       R11 R5 K58 ["FilePath"]
-      245 JUMPIFNOT                        R11 ; [+6]
-      246 DUPTABLE                         R10 K59 [{["Type"] = "FilePath", ["FilePath"]}]
-      247 GETTABLEKS                       R11 R5 K58 ["FilePath"]
-      249 SETTABLEKS                       R11 R10 K58 ["FilePath"]
-      251 JUMP                             ; [+1]
-      252 LOADNIL                          R10
-      253 SETTABLEKS                       R10 R9 K3 ["Id"]
-      255 DUPTABLE                         R10 K23 [{"Value"}]
-      256 GETTABLEKS                       R12 R5 K8 ["Name"]
-      258 ORK                              R11 R12 K19 [""]
-      259 SETTABLEKS                       R11 R10 K18 ["Value"]
-      261 SETTABLEKS                       R10 R9 K8 ["Name"]
-      263 DUPTABLE                         R10 K23 [{"Value"}]
-      264 GETTABLEKS                       R12 R5 K9 ["Description"]
-      266 JUMPIF                           R12 ; [+2]
-      267 LOADK                            R11 K19 [""]
-      268 JUMP                             ; [+2]
-      269 GETTABLEKS                       R11 R5 K9 ["Description"]
-      271 SETTABLEKS                       R11 R10 K18 ["Value"]
-      273 SETTABLEKS                       R10 R9 K9 ["Description"]
-      275 DUPTABLE                         R10 K23 [{"Value"}]
+      245 SETTABLEKS                       R11 R10 K58 ["FilePath"]
+      247 JUMP                             ; [+1]
+      248 LOADNIL                          R10
+      249 SETTABLEKS                       R10 R9 K3 ["Id"]
+      251 DUPTABLE                         R10 K23 [{"Value"}]
+      252 GETTABLEKS                       R12 R5 K8 ["Name"]
+      254 ORK                              R11 R12 K19 [""]
+      255 SETTABLEKS                       R11 R10 K18 ["Value"]
+      257 SETTABLEKS                       R10 R9 K8 ["Name"]
+      259 DUPTABLE                         R10 K23 [{"Value"}]
+      260 GETTABLEKS                       R12 R5 K9 ["Description"]
+      262 JUMPIF                           R12 ; [+2]
+      263 LOADK                            R11 K19 [""]
+      264 JUMP                             ; [+2]
+      265 GETTABLEKS                       R11 R5 K9 ["Description"]
+      267 SETTABLEKS                       R11 R10 K18 ["Value"]
+      269 SETTABLEKS                       R10 R9 K9 ["Description"]
+      271 DUPTABLE                         R10 K23 [{"Value"}]
+      272 GETTABLEKS                       R12 R5 K24 ["LastViewed"]
+      274 JUMPIFNOT                        R12 ; [+6]
+      275 GETUPVAL                         R11 2
       276 GETTABLEKS                       R12 R5 K24 ["LastViewed"]
-      278 JUMPIFNOT                        R12 ; [+6]
-      279 GETUPVAL                         R11 2
-      280 GETTABLEKS                       R12 R5 K24 ["LastViewed"]
-      282 GETUPVAL                         R13 3
-      283 CALL                             R11 2 1
-      284 JUMP                             ; [+1]
-      285 LOADK                            R11 K19 [""]
-      286 SETTABLEKS                       R11 R10 K18 ["Value"]
-      288 SETTABLEKS                       R10 R9 K10 ["Edited"]
-      290 DUPTABLE                         R10 K23 [{"Value"}]
-      291 GETUPVAL                         R11 2
-      292 GETTABLEKS                       R12 R5 K11 ["Created"]
-      294 GETUPVAL                         R13 3
-      295 CALL                             R11 2 1
-      296 SETTABLEKS                       R11 R10 K18 ["Value"]
-      298 SETTABLEKS                       R10 R9 K11 ["Created"]
-      300 DUPTABLE                         R10 K23 [{"Value"}]
-      301 GETUPVAL                         R11 4
-      302 MOVE                             R12 R5
-      303 GETUPVAL                         R13 3
-      304 CALL                             R11 2 1
-      305 SETTABLEKS                       R11 R10 K18 ["Value"]
-      307 SETTABLEKS                       R10 R9 K12 ["Playability"]
-      309 DUPTABLE                         R10 K23 [{"Value"}]
-      310 GETTABLEKS                       R12 R5 K60 ["IsGame"]
-      312 JUMPIFNOT                        R12 ; [+2]
-      313 LOADK                            R11 K61 ["Experience"]
-      314 JUMP                             ; [+1]
-      315 LOADK                            R11 K62 ["Place"]
-      316 SETTABLEKS                       R11 R10 K18 ["Value"]
-      318 SETTABLEKS                       R10 R9 K13 ["Type"]
-      320 DUPTABLE                         R10 K23 [{"Value"}]
-      321 GETTABLEKS                       R11 R5 K3 ["Id"]
-      323 SETTABLEKS                       R11 R10 K18 ["Value"]
-      325 SETTABLEKS                       R10 R9 K14 ["UniverseId"]
-      327 GETTABLEKS                       R11 R5 K63 ["IsAgeRestrictedCollaboration"]
-      329 JUMPIFNOT                        R11 ; [+15]
-      330 DUPTABLE                         R10 K32 [{["Value"] = "", ["Schema"], ["Renderers"]}]
-      331 DUPTABLE                         R11 K65 [{["Type"] = "CollaborationRestriction"}]
-      332 SETTABLEKS                       R11 R10 K30 ["Schema"]
-      334 DUPTABLE                         R11 K66 [{"CollaborationRestriction"}]
-      335 NEWCLOSURE                       R12 P1
-      336 CAPTURE                          UPVAL U7
-      337 CAPTURE                          UPVAL U14
-      338 CAPTURE                          UPVAL U3
-      339 CAPTURE                          VAL R5
-      340 SETTABLEKS                       R12 R11 K64 ["CollaborationRestriction"]
-      342 SETTABLEKS                       R11 R10 K31 ["Renderers"]
-      344 JUMP                             ; [+9]
-      345 DUPTABLE                         R10 K23 [{"Value"}]
-      346 GETTABLEKS                       R12 R5 K26 ["IsTeamCreateEnabled"]
-      348 JUMPIFNOT                        R12 ; [+2]
-      349 LOADK                            R11 K27 ["Yes"]
-      350 JUMP                             ; [+1]
-      351 LOADK                            R11 K28 ["No"]
-      352 SETTABLEKS                       R11 R10 K18 ["Value"]
-      354 SETTABLEKS                       R10 R9 K15 ["TeamCreate"]
-      356 GETUPVAL                         R11 1
-      357 JUMPIFNOT                        R11 ; [+15]
-      358 DUPTABLE                         R10 K32 [{["Value"] = "", ["Schema"], ["Renderers"]}]
-      359 DUPTABLE                         R11 K33 [{["Type"] = "KebabMenu"}]
-      360 SETTABLEKS                       R11 R10 K30 ["Schema"]
-      362 DUPTABLE                         R11 K34 [{"KebabMenu"}]
-      363 NEWCLOSURE                       R12 P2
-      364 CAPTURE                          UPVAL U7
-      365 CAPTURE                          UPVAL U8
-      366 CAPTURE                          UPVAL U9
-      367 CAPTURE                          VAL R5
-      368 SETTABLEKS                       R12 R11 K16 ["KebabMenu"]
-      370 SETTABLEKS                       R11 R10 K31 ["Renderers"]
-      372 JUMP                             ; [+1]
-      373 LOADNIL                          R10
-      374 SETTABLEKS                       R10 R9 K16 ["KebabMenu"]
-      376 SETTABLEKS                       R6 R9 K38 ["children"]
-      378 FASTCALL2                        TABLE_INSERT R0 R9 ; [+4]
-      380 MOVE                             R8 R0
-      381 GETIMPORT                        R7 K37 [table.insert]
-      383 CALL                             R7 2 0
-      384 FORGLOOP                         R1 2 ; [-377]
-      386 RETURN                           R0 1
+      278 GETUPVAL                         R13 3
+      279 CALL                             R11 2 1
+      280 JUMP                             ; [+1]
+      281 LOADK                            R11 K19 [""]
+      282 SETTABLEKS                       R11 R10 K18 ["Value"]
+      284 SETTABLEKS                       R10 R9 K10 ["Edited"]
+      286 DUPTABLE                         R10 K23 [{"Value"}]
+      287 GETUPVAL                         R11 2
+      288 GETTABLEKS                       R12 R5 K11 ["Created"]
+      290 GETUPVAL                         R13 3
+      291 CALL                             R11 2 1
+      292 SETTABLEKS                       R11 R10 K18 ["Value"]
+      294 SETTABLEKS                       R10 R9 K11 ["Created"]
+      296 DUPTABLE                         R10 K23 [{"Value"}]
+      297 GETUPVAL                         R11 4
+      298 MOVE                             R12 R5
+      299 GETUPVAL                         R13 3
+      300 CALL                             R11 2 1
+      301 SETTABLEKS                       R11 R10 K18 ["Value"]
+      303 SETTABLEKS                       R10 R9 K12 ["Playability"]
+      305 DUPTABLE                         R10 K23 [{"Value"}]
+      306 GETTABLEKS                       R12 R5 K60 ["IsGame"]
+      308 JUMPIFNOT                        R12 ; [+2]
+      309 LOADK                            R11 K61 ["Experience"]
+      310 JUMP                             ; [+1]
+      311 LOADK                            R11 K62 ["Place"]
+      312 SETTABLEKS                       R11 R10 K18 ["Value"]
+      314 SETTABLEKS                       R10 R9 K13 ["Type"]
+      316 DUPTABLE                         R10 K23 [{"Value"}]
+      317 GETTABLEKS                       R11 R5 K3 ["Id"]
+      319 SETTABLEKS                       R11 R10 K18 ["Value"]
+      321 SETTABLEKS                       R10 R9 K14 ["UniverseId"]
+      323 GETTABLEKS                       R11 R5 K63 ["IsAgeRestrictedCollaboration"]
+      325 JUMPIFNOT                        R11 ; [+15]
+      326 DUPTABLE                         R10 K32 [{["Value"] = "", ["Schema"], ["Renderers"]}]
+      327 DUPTABLE                         R11 K65 [{["Type"] = "CollaborationRestriction"}]
+      328 SETTABLEKS                       R11 R10 K30 ["Schema"]
+      330 DUPTABLE                         R11 K66 [{"CollaborationRestriction"}]
+      331 NEWCLOSURE                       R12 P1
+      332 CAPTURE                          UPVAL U7
+      333 CAPTURE                          UPVAL U14
+      334 CAPTURE                          UPVAL U3
+      335 CAPTURE                          VAL R5
+      336 SETTABLEKS                       R12 R11 K64 ["CollaborationRestriction"]
+      338 SETTABLEKS                       R11 R10 K31 ["Renderers"]
+      340 JUMP                             ; [+9]
+      341 DUPTABLE                         R10 K23 [{"Value"}]
+      342 GETTABLEKS                       R12 R5 K26 ["IsTeamCreateEnabled"]
+      344 JUMPIFNOT                        R12 ; [+2]
+      345 LOADK                            R11 K27 ["Yes"]
+      346 JUMP                             ; [+1]
+      347 LOADK                            R11 K28 ["No"]
+      348 SETTABLEKS                       R11 R10 K18 ["Value"]
+      350 SETTABLEKS                       R10 R9 K15 ["TeamCreate"]
+      352 GETUPVAL                         R11 1
+      353 JUMPIFNOT                        R11 ; [+15]
+      354 DUPTABLE                         R10 K32 [{["Value"] = "", ["Schema"], ["Renderers"]}]
+      355 DUPTABLE                         R11 K33 [{["Type"] = "KebabMenu"}]
+      356 SETTABLEKS                       R11 R10 K30 ["Schema"]
+      358 DUPTABLE                         R11 K34 [{"KebabMenu"}]
+      359 NEWCLOSURE                       R12 P2
+      360 CAPTURE                          UPVAL U7
+      361 CAPTURE                          UPVAL U8
+      362 CAPTURE                          UPVAL U9
+      363 CAPTURE                          VAL R5
+      364 SETTABLEKS                       R12 R11 K16 ["KebabMenu"]
+      366 SETTABLEKS                       R11 R10 K31 ["Renderers"]
+      368 JUMP                             ; [+1]
+      369 LOADNIL                          R10
+      370 SETTABLEKS                       R10 R9 K16 ["KebabMenu"]
+      372 SETTABLEKS                       R6 R9 K38 ["children"]
+      374 FASTCALL2                        TABLE_INSERT R0 R9 ; [+4]
+      376 MOVE                             R8 R0
+      377 GETIMPORT                        R7 K37 [table.insert]
+      379 CALL                             R7 2 0
+      380 FORGLOOP                         R1 2 ; [-373]
+      382 RETURN                           R0 1
 
 PROTO_13:
         0 GETUPVAL                         R1 0

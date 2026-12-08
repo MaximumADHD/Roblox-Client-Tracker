@@ -79,7 +79,7 @@ PROTO_1:
        86 SETUPVAL                         R2 7
        87 GETUPVAL                         R3 8
        88 CALL                             R3 0 1
-       89 JUMPIFNOT                        R3 ; [+7]
+       89 JUMPIF                           R3 ; [+7]
        90 NEWCLOSURE                       R4 P0
        91 CAPTURE                          UPVAL U9
        92 CAPTURE                          REF R1
@@ -178,10 +178,10 @@ PROTO_3:
        61 DIV                              R5 R6 R7
        62 CALL                             R4 1 0
        63 MOVE                             R4 R0
-       64 DUPTABLE                         R5 K10 [{"kind", "versionedId", "err"}]
+       64 DUPTABLE                         R5 K10 [{"kind", "uploadResult", "err"}]
        65 GETUPVAL                         R6 3
        66 SETTABLEKS                       R6 R5 K7 ["kind"]
-       68 SETTABLEKS                       R2 R5 K8 ["versionedId"]
+       68 SETTABLEKS                       R2 R5 K8 ["uploadResult"]
        70 SETTABLEKS                       R3 R5 K9 ["err"]
        72 CALL                             R4 1 0
        73 RETURN                           R0 0
@@ -252,9 +252,9 @@ PROTO_4:
        75 LOADNIL                          R12
        76 FORGPREP                         R10
        77 GETTABLEKS                       R15 R14 K10 ["kind"]
-       79 DUPTABLE                         R16 K13 [{"versionedId", "err"}]
-       80 GETTABLEKS                       R17 R14 K11 ["versionedId"]
-       82 SETTABLEKS                       R17 R16 K11 ["versionedId"]
+       79 DUPTABLE                         R16 K13 [{"uploadResult", "err"}]
+       80 GETTABLEKS                       R17 R14 K11 ["uploadResult"]
+       82 SETTABLEKS                       R17 R16 K11 ["uploadResult"]
        84 GETTABLEKS                       R17 R14 K12 ["err"]
        86 SETTABLEKS                       R17 R16 K12 ["err"]
        88 SETTABLE                         R16 R9 R15
@@ -432,69 +432,105 @@ PROTO_9:
       166 MOVE                             R24 R16
       167 GETIMPORT                        R23 K33 [table.insert]
       169 CALL                             R23 2 0
-      170 GETTABLEKS                       R23 R22 K34 ["versionedId"]
-      172 JUMPIFEQKNIL                     R23 ; [+16]
+      170 GETTABLEKS                       R23 R22 K34 ["uploadResult"]
+      172 JUMPIFEQKNIL                     R23 ; [+5]
       174 LOADB                            R17 0
-      175 DUPTABLE                         R23 K37 [{"assetId", "versionNumber"}]
-      176 GETTABLEKS                       R24 R22 K34 ["versionedId"]
-      178 GETTABLEKS                       R24 R24 K35 ["assetId"]
-      180 SETTABLEKS                       R24 R23 K35 ["assetId"]
-      182 GETTABLEKS                       R24 R22 K34 ["versionedId"]
-      184 GETTABLEKS                       R24 R24 K36 ["versionNumber"]
-      186 SETTABLEKS                       R24 R23 K36 ["versionNumber"]
-      188 SETTABLE                         R23 R15 R21
-      189 FORGLOOP                         R18 2 ; [-37]
-      191 JUMPIFNOT                        R17 ; [+6]
-      192 GETTABLEKS                       R18 R1 K3 ["error"]
-      194 MOVE                             R19 R16
-      195 CALL                             R18 1 0
-      196 CLOSEUPVALS                      R3
-      197 RETURN                           R0 0
-      198 MOVE                             R18 R16
-      199 LOADNIL                          R19
-      200 LOADNIL                          R20
-      201 FORGPREP                         R18
-      202 GETTABLEKS                       R23 R1 K38 ["warning"]
-      204 LOADK                            R24 K39 ["Failed to upload map '%*': %*"]
-      205 GETTABLEKS                       R26 R22 K28 ["label"]
-      207 GETTABLEKS                       R27 R22 K29 ["message"]
-      209 NAMECALL                         R24 R24 K40 ["format"]
-      211 CALL                             R24 3 1
-      212 CALL                             R23 1 0
-      213 FORGLOOP                         R18 2 ; [-12]
-      215 GETUPVAL                         R18 7
-      216 LOADK                            R20 K41 ["Reimport apply instance"]
-      217 NAMECALL                         R18 R18 K42 ["TryBeginRecording"]
-      219 CALL                             R18 2 1
-      220 GETUPVAL                         R19 2
-      221 GETTABLEKS                       R19 R19 K43 ["setMaps"]
-      223 MOVE                             R20 R0
-      224 MOVE                             R21 R15
-      225 CALL                             R19 2 0
-      226 JUMPIFNOTEQKNIL                  R2 ; [+7]
-      228 GETUPVAL                         R19 0
-      229 GETTABLEKS                       R19 R19 K44 ["newConfig"]
-      231 MOVE                             R20 R3
-      232 CALL                             R19 1 1
-      233 MOVE                             R2 R19
-      234 GETUPVAL                         R21 0
-      235 GETTABLEKS                       R21 R21 K45 ["ATTRIBUTE_KEY"]
-      237 MOVE                             R22 R2
-      238 NAMECALL                         R19 R0 K46 ["SetAttribute"]
-      240 CALL                             R19 3 0
-      241 JUMPIFNOT                        R18 ; [+7]
-      242 GETUPVAL                         R19 7
-      243 MOVE                             R21 R18
-      244 GETIMPORT                        R22 K49 [Enum.FinishRecordingOperation.Commit]
-      246 NAMECALL                         R19 R19 K50 ["FinishRecording"]
-      248 CALL                             R19 3 0
-      249 GETIMPORT                        R19 K53 [task.delay]
-      251 LOADK                            R20 K54 [0.3]
-      252 NEWCLOSURE                       R21 P3
-      253 CAPTURE                          VAL R1
-      254 CALL                             R19 2 0
-      255 CLOSEUPVALS                      R3
-      256 RETURN                           R0 0
+      175 GETTABLEKS                       R23 R22 K34 ["uploadResult"]
+      177 SETTABLE                         R23 R15 R21
+      178 FORGLOOP                         R18 2 ; [-26]
+      180 JUMPIFNOT                        R17 ; [+6]
+      181 GETTABLEKS                       R18 R1 K3 ["error"]
+      183 MOVE                             R19 R16
+      184 CALL                             R18 1 0
+      185 CLOSEUPVALS                      R3
+      186 RETURN                           R0 0
+      187 MOVE                             R18 R16
+      188 LOADNIL                          R19
+      189 LOADNIL                          R20
+      190 FORGPREP                         R18
+      191 GETTABLEKS                       R23 R1 K35 ["warning"]
+      193 LOADK                            R24 K36 ["Failed to upload map '%*': %*"]
+      194 GETTABLEKS                       R26 R22 K28 ["label"]
+      196 GETTABLEKS                       R27 R22 K29 ["message"]
+      198 NAMECALL                         R24 R24 K37 ["format"]
+      200 CALL                             R24 3 1
+      201 CALL                             R23 1 0
+      202 FORGLOOP                         R18 2 ; [-12]
+      204 GETUPVAL                         R18 7
+      205 CALL                             R18 0 1
+      206 JUMPIFNOT                        R18 ; [+59]
+      207 NEWTABLE                         R18 0 0
+      209 MOVE                             R19 R15
+      210 LOADNIL                          R20
+      211 LOADNIL                          R21
+      212 FORGPREP                         R19
+      213 DUPTABLE                         R26 K43 [{"AssetId", "VersionNumber", "CreatorType", "CreatorId", "IsPublished"}]
+      214 GETTABLEKS                       R27 R23 K44 ["assetId"]
+      216 SETTABLEKS                       R27 R26 K38 ["AssetId"]
+      218 GETTABLEKS                       R27 R23 K45 ["versionNumber"]
+      220 SETTABLEKS                       R27 R26 K39 ["VersionNumber"]
+      222 GETTABLEKS                       R27 R23 K12 ["creatorType"]
+      224 SETTABLEKS                       R27 R26 K40 ["CreatorType"]
+      226 GETTABLEKS                       R27 R23 K11 ["creatorId"]
+      228 SETTABLEKS                       R27 R26 K41 ["CreatorId"]
+      230 GETTABLEKS                       R27 R23 K46 ["isPublished"]
+      232 SETTABLEKS                       R27 R26 K42 ["IsPublished"]
+      234 FASTCALL2                        TABLE_INSERT R18 R26 ; [+4]
+      236 MOVE                             R25 R18
+      237 GETIMPORT                        R24 K33 [table.insert]
+      239 CALL                             R24 2 0
+      240 FORGLOOP                         R19 2 ; [-28]
+      242 DUPTABLE                         R19 K48 [{"UploadedAssets"}]
+      243 SETTABLEKS                       R18 R19 K47 ["UploadedAssets"]
+      245 GETIMPORT                        R20 K50 [script]
+      247 LOADK                            R22 K51 ["Plugin"]
+      248 NAMECALL                         R20 R20 K52 ["FindFirstAncestorWhichIsA"]
+      250 CALL                             R20 2 1
+      251 GETUPVAL                         R21 8
+      252 GETTABLEKS                       R21 R21 K53 ["Utils"]
+      254 GETTABLEKS                       R21 R21 K54 ["publishUploadResultsForInsert"]
+      256 MOVE                             R22 R20
+      257 MOVE                             R23 R19
+      258 CALL                             R21 2 1
+      259 JUMPIF                           R21 ; [+6]
+      260 GETTABLEKS                       R22 R1 K3 ["error"]
+      262 LOADK                            R23 K55 ["Some reimported assets could not be published or shared with the experience"]
+      263 CALL                             R22 1 0
+      264 CLOSEUPVALS                      R3
+      265 RETURN                           R0 0
+      266 GETUPVAL                         R18 9
+      267 LOADK                            R20 K56 ["Reimport apply instance"]
+      268 NAMECALL                         R18 R18 K57 ["TryBeginRecording"]
+      270 CALL                             R18 2 1
+      271 GETUPVAL                         R19 2
+      272 GETTABLEKS                       R19 R19 K58 ["setMaps"]
+      274 MOVE                             R20 R0
+      275 MOVE                             R21 R15
+      276 CALL                             R19 2 0
+      277 JUMPIFNOTEQKNIL                  R2 ; [+7]
+      279 GETUPVAL                         R19 0
+      280 GETTABLEKS                       R19 R19 K59 ["newConfig"]
+      282 MOVE                             R20 R3
+      283 CALL                             R19 1 1
+      284 MOVE                             R2 R19
+      285 GETUPVAL                         R21 0
+      286 GETTABLEKS                       R21 R21 K60 ["ATTRIBUTE_KEY"]
+      288 MOVE                             R22 R2
+      289 NAMECALL                         R19 R0 K61 ["SetAttribute"]
+      291 CALL                             R19 3 0
+      292 JUMPIFNOT                        R18 ; [+7]
+      293 GETUPVAL                         R19 9
+      294 MOVE                             R21 R18
+      295 GETIMPORT                        R22 K64 [Enum.FinishRecordingOperation.Commit]
+      297 NAMECALL                         R19 R19 K65 ["FinishRecording"]
+      299 CALL                             R19 3 0
+      300 GETIMPORT                        R19 K68 [task.delay]
+      302 LOADK                            R20 K69 [0.3]
+      303 NEWCLOSURE                       R21 P3
+      304 CAPTURE                          VAL R1
+      305 CALL                             R19 2 0
+      306 CLOSEUPVALS                      R3
+      307 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -528,81 +564,87 @@ MAIN:
        49 GETTABLEKS                       R6 R6 K14 ["ReimportConfigs"]
        51 CALL                             R5 1 1
        52 GETIMPORT                        R6 K5 [require]
-       54 GETTABLEKS                       R7 R0 K6 ["Lib"]
-       56 GETTABLEKS                       R7 R7 K7 ["External"]
-       58 GETTABLEKS                       R7 R7 K15 ["StudioService"]
-       60 CALL                             R6 1 1
-       61 GETIMPORT                        R7 K5 [require]
-       63 GETTABLEKS                       R8 R0 K16 ["Packages"]
-       65 GETTABLEKS                       R8 R8 K17 ["Promise"]
+       54 GETTABLEKS                       R7 R0 K15 ["Packages"]
+       56 GETTABLEKS                       R7 R7 K16 ["AssetInsertFramework"]
+       58 CALL                             R6 1 1
+       59 GETIMPORT                        R7 K5 [require]
+       61 GETTABLEKS                       R8 R0 K6 ["Lib"]
+       63 GETTABLEKS                       R8 R8 K7 ["External"]
+       65 GETTABLEKS                       R8 R8 K17 ["StudioService"]
        67 CALL                             R7 1 1
        68 GETIMPORT                        R8 K5 [require]
-       70 GETTABLEKS                       R9 R0 K6 ["Lib"]
-       72 GETTABLEKS                       R9 R9 K7 ["External"]
-       74 GETTABLEKS                       R9 R9 K18 ["AssetAccess"]
-       76 CALL                             R8 1 1
-       77 GETIMPORT                        R9 K5 [require]
-       79 GETTABLEKS                       R10 R0 K6 ["Lib"]
-       81 GETTABLEKS                       R10 R10 K12 ["Reimport"]
-       83 GETTABLEKS                       R10 R10 K19 ["UploadUtils"]
-       85 CALL                             R9 1 1
-       86 GETIMPORT                        R10 K5 [require]
-       88 GETTABLEKS                       R11 R0 K6 ["Lib"]
-       90 GETTABLEKS                       R11 R11 K20 ["Networking"]
+       70 GETTABLEKS                       R9 R0 K15 ["Packages"]
+       72 GETTABLEKS                       R9 R9 K18 ["Promise"]
+       74 CALL                             R8 1 1
+       75 GETIMPORT                        R9 K5 [require]
+       77 GETTABLEKS                       R10 R0 K6 ["Lib"]
+       79 GETTABLEKS                       R10 R10 K7 ["External"]
+       81 GETTABLEKS                       R10 R10 K19 ["AssetAccess"]
+       83 CALL                             R9 1 1
+       84 GETIMPORT                        R10 K5 [require]
+       86 GETTABLEKS                       R11 R0 K6 ["Lib"]
+       88 GETTABLEKS                       R11 R11 K12 ["Reimport"]
+       90 GETTABLEKS                       R11 R11 K20 ["UploadUtils"]
        92 CALL                             R10 1 1
        93 GETIMPORT                        R11 K5 [require]
-       95 GETTABLEKS                       R12 R0 K16 ["Packages"]
-       97 GETTABLEKS                       R12 R12 K21 ["Dash"]
+       95 GETTABLEKS                       R12 R0 K6 ["Lib"]
+       97 GETTABLEKS                       R12 R12 K21 ["Networking"]
        99 CALL                             R11 1 1
       100 GETIMPORT                        R12 K5 [require]
-      102 GETTABLEKS                       R13 R0 K22 ["Flags"]
-      104 GETTABLEKS                       R13 R13 K23 ["GetFFlagExpShareUploadedTextures"]
+      102 GETTABLEKS                       R13 R0 K15 ["Packages"]
+      104 GETTABLEKS                       R13 R13 K22 ["Dash"]
       106 CALL                             R12 1 1
       107 GETIMPORT                        R13 K5 [require]
-      109 GETTABLEKS                       R14 R0 K22 ["Flags"]
+      109 GETTABLEKS                       R14 R0 K23 ["Flags"]
       111 GETTABLEKS                       R14 R14 K24 ["GetFFlagReimportFileWatcher"]
       113 CALL                             R13 1 1
       114 GETIMPORT                        R14 K5 [require]
-      116 GETTABLEKS                       R15 R0 K22 ["Flags"]
+      116 GETTABLEKS                       R15 R0 K23 ["Flags"]
       118 GETTABLEKS                       R15 R15 K25 ["GetFFlagReimportVersionedImageUpload"]
       120 CALL                             R14 1 1
       121 GETIMPORT                        R15 K5 [require]
-      123 GETTABLEKS                       R16 R0 K22 ["Flags"]
-      125 GETTABLEKS                       R16 R16 K26 ["GetFFlagNewUploadApiParity"]
+      123 GETTABLEKS                       R16 R0 K23 ["Flags"]
+      125 GETTABLEKS                       R16 R16 K26 ["GetFFlagReimportPublishDraftAssets"]
       127 CALL                             R15 1 1
       128 GETIMPORT                        R16 K5 [require]
-      130 GETIMPORT                        R17 K1 [script]
-      132 GETTABLEKS                       R17 R17 K27 ["Parent"]
-      134 GETTABLEKS                       R17 R17 K28 ["Types"]
-      136 CALL                             R16 1 1
-      137 NEWTABLE                         R17 1 0
-      139 DUPCLOSURE                       R18 K29 [PROTO_2]
-      140 CAPTURE                          VAL R13
-      141 CAPTURE                          VAL R9
-      142 CAPTURE                          VAL R15
-      143 CAPTURE                          VAL R14
-      144 CAPTURE                          VAL R1
-      145 CAPTURE                          VAL R12
-      146 CAPTURE                          VAL R8
-      147 DUPCLOSURE                       R19 K30 [PROTO_4]
-      148 CAPTURE                          VAL R14
-      149 CAPTURE                          VAL R10
-      150 CAPTURE                          VAL R11
-      151 CAPTURE                          VAL R7
-      152 CAPTURE                          VAL R13
+      130 GETTABLEKS                       R17 R0 K23 ["Flags"]
+      132 GETTABLEKS                       R17 R17 K27 ["GetFFlagNewUploadApiParity"]
+      134 CALL                             R16 1 1
+      135 GETIMPORT                        R17 K5 [require]
+      137 GETIMPORT                        R18 K1 [script]
+      139 GETTABLEKS                       R18 R18 K28 ["Parent"]
+      141 GETTABLEKS                       R18 R18 K29 ["Types"]
+      143 CALL                             R17 1 1
+      144 NEWTABLE                         R18 1 0
+      146 DUPCLOSURE                       R19 K30 [PROTO_2]
+      147 CAPTURE                          VAL R13
+      148 CAPTURE                          VAL R10
+      149 CAPTURE                          VAL R16
+      150 CAPTURE                          VAL R14
+      151 CAPTURE                          VAL R1
+      152 CAPTURE                          VAL R15
       153 CAPTURE                          VAL R9
-      154 CAPTURE                          VAL R15
-      155 CAPTURE                          VAL R1
-      156 CAPTURE                          VAL R12
-      157 CAPTURE                          VAL R8
-      158 DUPCLOSURE                       R20 K31 [PROTO_9]
-      159 CAPTURE                          VAL R5
-      160 CAPTURE                          VAL R1
-      161 CAPTURE                          VAL R4
-      162 CAPTURE                          VAL R6
-      163 CAPTURE                          VAL R14
-      164 CAPTURE                          VAL R2
-      165 CAPTURE                          VAL R19
-      166 CAPTURE                          VAL R3
-      167 SETTABLEKS                       R20 R17 K32 ["reimport"]
-      169 RETURN                           R17 1
+      154 DUPCLOSURE                       R20 K31 [PROTO_4]
+      155 CAPTURE                          VAL R14
+      156 CAPTURE                          VAL R11
+      157 CAPTURE                          VAL R12
+      158 CAPTURE                          VAL R8
+      159 CAPTURE                          VAL R13
+      160 CAPTURE                          VAL R10
+      161 CAPTURE                          VAL R16
+      162 CAPTURE                          VAL R1
+      163 CAPTURE                          VAL R15
+      164 CAPTURE                          VAL R9
+      165 DUPCLOSURE                       R21 K32 [PROTO_9]
+      166 CAPTURE                          VAL R5
+      167 CAPTURE                          VAL R1
+      168 CAPTURE                          VAL R4
+      169 CAPTURE                          VAL R7
+      170 CAPTURE                          VAL R14
+      171 CAPTURE                          VAL R2
+      172 CAPTURE                          VAL R20
+      173 CAPTURE                          VAL R15
+      174 CAPTURE                          VAL R6
+      175 CAPTURE                          VAL R3
+      176 SETTABLEKS                       R21 R18 K33 ["reimport"]
+      178 RETURN                           R18 1

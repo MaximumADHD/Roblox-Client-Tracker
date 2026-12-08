@@ -1343,6 +1343,24 @@ PROTO_48:
       132 RETURN                           R3 1
 
 PROTO_49:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["waitForExternalToolCallsAsync"]
+        3 LOADN                            R1 10
+        4 LOADN                            R2 210
+        5 CALL                             R0 2 0
+        6 GETUPVAL                         R0 1
+        7 JUMPIF                           R0 ; [+10]
+        8 GETUPVAL                         R0 2
+        9 GETUPVAL                         R1 3
+       10 JUMPIFNOTEQ                      R0 R1 ; [+7]
+       12 GETUPVAL                         R0 0
+       13 GETTABLEKS                       R0 R0 K1 ["clearExternalToolCalls"]
+       15 CALL                             R0 0 0
+       16 GETUPVAL                         R0 4
+       17 CALL                             R0 0 0
+       18 RETURN                           R0 0
+
+PROTO_50:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["getFocusedDataModelEnum"]
         3 CALL                             R1 0 1
@@ -1376,13 +1394,34 @@ PROTO_49:
        39 CALL                             R1 1 0
        40 GETUPVAL                         R1 3
        41 GETTABLEKS                       R1 R1 K13 ["FFlagAssistantResetMcpSessionOnPlaceClose"]
-       43 JUMPIFNOT                        R1 ; [+3]
-       44 JUMPIF                           R0 ; [+2]
-       45 GETUPVAL                         R1 7
-       46 CALL                             R1 0 0
-       47 RETURN                           R0 0
+       43 JUMPIFNOT                        R1 ; [+28]
+       44 JUMPIF                           R0 ; [+27]
+       45 GETUPVAL                         R1 3
+       46 GETTABLEKS                       R1 R1 K14 ["FFlagAssistantMcpOpenPlaceTool"]
+       48 JUMPIFNOT                        R1 ; [+21]
+       49 GETUPVAL                         R1 5
+       50 GETTABLEKS                       R1 R1 K15 ["get"]
+       52 CALL                             R1 0 1
+       53 GETTABLEKS                       R1 R1 K16 ["reserveNextStudioSessionId"]
+       55 CALL                             R1 0 0
+       56 GETUPVAL                         R1 7
+       57 ADDK                             R1 R1 K17 [1]
+       58 SETUPVAL                         R1 7
+       59 GETUPVAL                         R1 7
+       60 GETIMPORT                        R2 K11 [task.spawn]
+       62 NEWCLOSURE                       R3 P1
+       63 CAPTURE                          UPVAL U8
+       64 CAPTURE                          UPVAL U9
+       65 CAPTURE                          VAL R1
+       66 CAPTURE                          UPVAL U7
+       67 CAPTURE                          UPVAL U10
+       68 CALL                             R2 1 0
+       69 RETURN                           R0 0
+       70 GETUPVAL                         R1 10
+       71 CALL                             R1 0 0
+       72 RETURN                           R0 0
 
-PROTO_50:
+PROTO_51:
         0 LENGTH                           R2 R0
         1 LOADN                            R3 0
         2 JUMPIFLT                         R3 R2 ; [+2]
@@ -1414,7 +1453,7 @@ PROTO_50:
        36 SETUPVAL                         R1 0
        37 RETURN                           R0 0
 
-PROTO_51:
+PROTO_52:
         0 GETUPVAL                         R0 0
         1 CALL                             R0 0 1
         2 JUMPIFNOT                        R0 ; [+2]
@@ -1422,7 +1461,7 @@ PROTO_51:
         4 CALL                             R0 0 0
         5 RETURN                           R0 0
 
-PROTO_52:
+PROTO_53:
         0 GETUPVAL                         R0 0
         1 JUMPIFNOT                        R0 ; [+1]
         2 RETURN                           R0 0
@@ -1451,30 +1490,33 @@ PROTO_52:
        30 CAPTURE                          UPVAL U7
        31 CAPTURE                          UPVAL U8
        32 CAPTURE                          UPVAL U9
-       33 CALL                             R1 1 1
-       34 SETUPVAL                         R1 4
-       35 GETUPVAL                         R1 1
-       36 GETTABLEKS                       R1 R1 K7 ["EngineFeatureStudioAssistantPermissions"]
-       38 JUMPIFNOT                        R1 ; [+11]
-       39 GETUPVAL                         R1 11
-       40 NEWCLOSURE                       R3 P1
-       41 CAPTURE                          UPVAL U6
-       42 CAPTURE                          UPVAL U3
-       43 CAPTURE                          UPVAL U1
-       44 CAPTURE                          UPVAL U7
-       45 CAPTURE                          UPVAL U8
-       46 NAMECALL                         R1 R1 K8 ["connect"]
-       48 CALL                             R1 2 1
-       49 SETUPVAL                         R1 10
-       50 GETIMPORT                        R1 K11 [task.spawn]
-       52 NEWCLOSURE                       R2 P2
-       53 CAPTURE                          UPVAL U12
-       54 CAPTURE                          UPVAL U13
-       55 CALL                             R1 1 0
-       56 CLOSEUPVALS                      R0
-       57 RETURN                           R0 0
+       33 CAPTURE                          UPVAL U10
+       34 CAPTURE                          UPVAL U11
+       35 CAPTURE                          UPVAL U12
+       36 CALL                             R1 1 1
+       37 SETUPVAL                         R1 4
+       38 GETUPVAL                         R1 1
+       39 GETTABLEKS                       R1 R1 K7 ["EngineFeatureStudioAssistantPermissions"]
+       41 JUMPIFNOT                        R1 ; [+11]
+       42 GETUPVAL                         R1 14
+       43 NEWCLOSURE                       R3 P1
+       44 CAPTURE                          UPVAL U6
+       45 CAPTURE                          UPVAL U3
+       46 CAPTURE                          UPVAL U1
+       47 CAPTURE                          UPVAL U7
+       48 CAPTURE                          UPVAL U8
+       49 NAMECALL                         R1 R1 K8 ["connect"]
+       51 CALL                             R1 2 1
+       52 SETUPVAL                         R1 13
+       53 GETIMPORT                        R1 K11 [task.spawn]
+       55 NEWCLOSURE                       R2 P2
+       56 CAPTURE                          UPVAL U15
+       57 CAPTURE                          UPVAL U16
+       58 CALL                             R1 1 0
+       59 CLOSEUPVALS                      R0
+       60 RETURN                           R0 0
 
-PROTO_53:
+PROTO_54:
         0 LOADB                            R0 1
         1 SETUPVAL                         R0 0
         2 GETUPVAL                         R0 1
@@ -1563,7 +1605,7 @@ PROTO_53:
        99 CALL                             R0 0 0
       100 RETURN                           R0 0
 
-PROTO_54:
+PROTO_55:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["new"]
         3 LOADK                            R2 K1 ["disconnected"]
@@ -1757,69 +1799,73 @@ PROTO_54:
       203 CAPTURE                          VAL R31
       204 CAPTURE                          VAL R2
       205 CAPTURE                          VAL R46
-      206 NEWCLOSURE                       R50 P20
-      207 CAPTURE                          UPVAL U2
-      208 CAPTURE                          REF R13
-      209 CAPTURE                          REF R25
-      210 CAPTURE                          REF R26
-      211 CAPTURE                          REF R18
-      212 CAPTURE                          REF R17
-      213 CAPTURE                          REF R16
-      214 CAPTURE                          VAL R43
-      215 CAPTURE                          UPVAL U1
-      216 CAPTURE                          VAL R6
-      217 CAPTURE                          VAL R1
-      218 CAPTURE                          VAL R48
-      219 DUPCLOSURE                       R51 K12 [PROTO_48]
-      220 CAPTURE                          UPVAL U2
-      221 CAPTURE                          UPVAL U1
-      222 NEWCLOSURE                       R52 P22
-      223 CAPTURE                          REF R22
-      224 CAPTURE                          UPVAL U1
-      225 CAPTURE                          VAL R31
-      226 CAPTURE                          UPVAL U5
-      227 CAPTURE                          REF R19
-      228 CAPTURE                          VAL R40
-      229 CAPTURE                          REF R20
-      230 CAPTURE                          UPVAL U2
-      231 CAPTURE                          UPVAL U7
-      232 CAPTURE                          VAL R50
-      233 CAPTURE                          REF R21
-      234 CAPTURE                          VAL R5
-      235 CAPTURE                          VAL R51
-      236 CAPTURE                          VAL R48
-      237 NEWCLOSURE                       R53 P23
-      238 CAPTURE                          REF R23
-      239 CAPTURE                          UPVAL U1
-      240 CAPTURE                          REF R28
-      241 CAPTURE                          REF R32
-      242 CAPTURE                          REF R25
-      243 CAPTURE                          REF R26
-      244 CAPTURE                          REF R18
-      245 CAPTURE                          REF R17
-      246 CAPTURE                          REF R16
-      247 CAPTURE                          REF R19
-      248 CAPTURE                          REF R21
-      249 CAPTURE                          REF R13
-      250 CAPTURE                          VAL R43
-      251 CAPTURE                          VAL R6
-      252 CAPTURE                          VAL R1
-      253 CAPTURE                          VAL R31
-      254 DUPTABLE                         R54 K25 [{"init", "destroy", "start", "stop", "readIsEnabledAsync", "ensureSetupInstructionsLoaded", "stateObservable", "isBusyObservable", "setupInstructionsObservable", "connectionCountObservable", "activeConnectionsObservable", "authRejectedObservable"}]
-      255 SETTABLEKS                       R52 R54 K13 ["init"]
-      257 SETTABLEKS                       R53 R54 K14 ["destroy"]
-      259 SETTABLEKS                       R48 R54 K15 ["start"]
-      261 SETTABLEKS                       R49 R54 K16 ["stop"]
-      263 SETTABLEKS                       R51 R54 K17 ["readIsEnabledAsync"]
-      265 SETTABLEKS                       R47 R54 K18 ["ensureSetupInstructionsLoaded"]
-      267 SETTABLEKS                       R1 R54 K19 ["stateObservable"]
-      269 SETTABLEKS                       R2 R54 K20 ["isBusyObservable"]
-      271 SETTABLEKS                       R3 R54 K21 ["setupInstructionsObservable"]
-      273 SETTABLEKS                       R4 R54 K22 ["connectionCountObservable"]
-      275 SETTABLEKS                       R5 R54 K23 ["activeConnectionsObservable"]
-      277 SETTABLEKS                       R6 R54 K24 ["authRejectedObservable"]
-      279 CLOSEUPVALS                      R7
-      280 RETURN                           R54 1
+      206 LOADN                            R50 0
+      207 NEWCLOSURE                       R51 P20
+      208 CAPTURE                          UPVAL U2
+      209 CAPTURE                          REF R13
+      210 CAPTURE                          REF R25
+      211 CAPTURE                          REF R26
+      212 CAPTURE                          REF R18
+      213 CAPTURE                          REF R17
+      214 CAPTURE                          REF R16
+      215 CAPTURE                          VAL R43
+      216 CAPTURE                          UPVAL U1
+      217 CAPTURE                          VAL R6
+      218 CAPTURE                          VAL R1
+      219 CAPTURE                          VAL R48
+      220 DUPCLOSURE                       R52 K12 [PROTO_48]
+      221 CAPTURE                          UPVAL U2
+      222 CAPTURE                          UPVAL U1
+      223 NEWCLOSURE                       R53 P22
+      224 CAPTURE                          REF R22
+      225 CAPTURE                          UPVAL U1
+      226 CAPTURE                          VAL R31
+      227 CAPTURE                          UPVAL U5
+      228 CAPTURE                          REF R19
+      229 CAPTURE                          VAL R40
+      230 CAPTURE                          REF R20
+      231 CAPTURE                          UPVAL U2
+      232 CAPTURE                          UPVAL U7
+      233 CAPTURE                          REF R50
+      234 CAPTURE                          UPVAL U10
+      235 CAPTURE                          REF R23
+      236 CAPTURE                          VAL R51
+      237 CAPTURE                          REF R21
+      238 CAPTURE                          VAL R5
+      239 CAPTURE                          VAL R52
+      240 CAPTURE                          VAL R48
+      241 NEWCLOSURE                       R54 P23
+      242 CAPTURE                          REF R23
+      243 CAPTURE                          UPVAL U1
+      244 CAPTURE                          REF R28
+      245 CAPTURE                          REF R32
+      246 CAPTURE                          REF R25
+      247 CAPTURE                          REF R26
+      248 CAPTURE                          REF R18
+      249 CAPTURE                          REF R17
+      250 CAPTURE                          REF R16
+      251 CAPTURE                          REF R19
+      252 CAPTURE                          REF R21
+      253 CAPTURE                          REF R13
+      254 CAPTURE                          VAL R43
+      255 CAPTURE                          VAL R6
+      256 CAPTURE                          VAL R1
+      257 CAPTURE                          VAL R31
+      258 DUPTABLE                         R55 K25 [{"init", "destroy", "start", "stop", "readIsEnabledAsync", "ensureSetupInstructionsLoaded", "stateObservable", "isBusyObservable", "setupInstructionsObservable", "connectionCountObservable", "activeConnectionsObservable", "authRejectedObservable"}]
+      259 SETTABLEKS                       R53 R55 K13 ["init"]
+      261 SETTABLEKS                       R54 R55 K14 ["destroy"]
+      263 SETTABLEKS                       R48 R55 K15 ["start"]
+      265 SETTABLEKS                       R49 R55 K16 ["stop"]
+      267 SETTABLEKS                       R52 R55 K17 ["readIsEnabledAsync"]
+      269 SETTABLEKS                       R47 R55 K18 ["ensureSetupInstructionsLoaded"]
+      271 SETTABLEKS                       R1 R55 K19 ["stateObservable"]
+      273 SETTABLEKS                       R2 R55 K20 ["isBusyObservable"]
+      275 SETTABLEKS                       R3 R55 K21 ["setupInstructionsObservable"]
+      277 SETTABLEKS                       R4 R55 K22 ["connectionCountObservable"]
+      279 SETTABLEKS                       R5 R55 K23 ["activeConnectionsObservable"]
+      281 SETTABLEKS                       R6 R55 K24 ["authRejectedObservable"]
+      283 CLOSEUPVALS                      R7
+      284 RETURN                           R55 1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -1879,7 +1925,7 @@ MAIN:
        95 DUPTABLE                         R14 K35 [{["restartRequired"] = "The MCP server rejected this Studio session because it is using older settings. Restart Studio to reconnect.", ["authFailed"] = "Studio couldn't authenticate with the MCP server. Restart your AI clients, then try again."}]
        96 DUPCLOSURE                       R15 K36 [PROTO_0]
        97 DUPCLOSURE                       R16 K37 [PROTO_1]
-       98 DUPCLOSURE                       R17 K38 [PROTO_54]
+       98 DUPCLOSURE                       R17 K38 [PROTO_55]
        99 CAPTURE                          VAL R11
       100 CAPTURE                          VAL R4
       101 CAPTURE                          VAL R10

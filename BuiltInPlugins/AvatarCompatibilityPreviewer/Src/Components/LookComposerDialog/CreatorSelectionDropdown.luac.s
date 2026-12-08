@@ -56,54 +56,52 @@ PROTO_2:
        34 GETTABLEKS                       R4 R4 K5 ["createElement"]
        36 GETUPVAL                         R5 3
        37 DUPTABLE                         R6 K12 [{["tag"] = "col gap-small auto-y", ["Size"], ["AutomaticSize"], ["LayoutOrder"], ["GroupTransparency"]}]
-       38 GETIMPORT                        R7 K15 [UDim2.new]
+       38 GETIMPORT                        R7 K15 [UDim2.fromScale]
        40 LOADN                            R8 1
        41 LOADN                            R9 0
-       42 LOADN                            R10 0
-       43 LOADN                            R11 0
-       44 CALL                             R7 4 1
-       45 SETTABLEKS                       R7 R6 K8 ["Size"]
-       47 GETIMPORT                        R7 K18 [Enum.AutomaticSize.Y]
-       49 SETTABLEKS                       R7 R6 K9 ["AutomaticSize"]
-       51 GETTABLEKS                       R7 R0 K10 ["LayoutOrder"]
-       53 SETTABLEKS                       R7 R6 K10 ["LayoutOrder"]
-       55 GETTABLEKS                       R8 R0 K19 ["disabled"]
-       57 JUMPIFNOT                        R8 ; [+2]
-       58 LOADK                            R7 K20 [0.5]
-       59 JUMP                             ; [+1]
-       60 LOADN                            R7 0
-       61 SETTABLEKS                       R7 R6 K11 ["GroupTransparency"]
-       63 DUPTABLE                         R7 K23 [{"Title", "DropdownWrapper"}]
-       64 GETUPVAL                         R8 2
-       65 GETTABLEKS                       R8 R8 K5 ["createElement"]
-       67 GETUPVAL                         R9 4
-       68 DUPTABLE                         R10 K27 [{["Text"], ["tag"] = "auto-xy text-label-medium content-emphasis", ["LayoutOrder"] = 1}]
-       69 LOADK                            R13 K28 ["LookComposerDialog"]
-       70 LOADK                            R14 K29 ["Creator"]
-       71 NAMECALL                         R11 R1 K30 ["getText"]
-       73 CALL                             R11 3 1
-       74 SETTABLEKS                       R11 R10 K24 ["Text"]
-       76 CALL                             R8 2 1
-       77 SETTABLEKS                       R8 R7 K21 ["Title"]
-       79 GETUPVAL                         R8 2
-       80 GETTABLEKS                       R8 R8 K5 ["createElement"]
-       82 GETUPVAL                         R9 5
-       83 DUPTABLE                         R10 K41 [{["label"] = "", ["value"], ["items"], ["onItemChanged"], ["isDisabled"], ["width"], ["size"] = "Small", ["LayoutOrder"] = 2}]
-       84 GETTABLEKS                       R11 R0 K42 ["selectedCreatorId"]
-       86 SETTABLEKS                       R11 R10 K33 ["value"]
-       88 SETTABLEKS                       R2 R10 K34 ["items"]
-       90 SETTABLEKS                       R3 R10 K35 ["onItemChanged"]
-       92 GETTABLEKS                       R11 R0 K19 ["disabled"]
-       94 SETTABLEKS                       R11 R10 K36 ["isDisabled"]
-       96 GETIMPORT                        R11 K44 [UDim.new]
-       98 LOADN                            R12 1
-       99 LOADN                            R13 0
-      100 CALL                             R11 2 1
-      101 SETTABLEKS                       R11 R10 K37 ["width"]
-      103 CALL                             R8 2 1
-      104 SETTABLEKS                       R8 R7 K22 ["DropdownWrapper"]
-      106 CALL                             R4 3 -1
-      107 RETURN                           R4 -1
+       42 CALL                             R7 2 1
+       43 SETTABLEKS                       R7 R6 K8 ["Size"]
+       45 GETIMPORT                        R7 K18 [Enum.AutomaticSize.Y]
+       47 SETTABLEKS                       R7 R6 K9 ["AutomaticSize"]
+       49 GETTABLEKS                       R7 R0 K10 ["LayoutOrder"]
+       51 SETTABLEKS                       R7 R6 K10 ["LayoutOrder"]
+       53 GETTABLEKS                       R8 R0 K19 ["disabled"]
+       55 JUMPIFNOT                        R8 ; [+2]
+       56 LOADK                            R7 K20 [0.5]
+       57 JUMP                             ; [+1]
+       58 LOADN                            R7 0
+       59 SETTABLEKS                       R7 R6 K11 ["GroupTransparency"]
+       61 DUPTABLE                         R7 K23 [{"Title", "DropdownWrapper"}]
+       62 GETUPVAL                         R8 2
+       63 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       65 GETUPVAL                         R9 4
+       66 DUPTABLE                         R10 K27 [{["Text"], ["tag"] = "auto-xy text-label-medium content-emphasis", ["LayoutOrder"] = 1}]
+       67 LOADK                            R13 K28 ["LookComposerDialog"]
+       68 LOADK                            R14 K29 ["Creator"]
+       69 NAMECALL                         R11 R1 K30 ["getText"]
+       71 CALL                             R11 3 1
+       72 SETTABLEKS                       R11 R10 K24 ["Text"]
+       74 CALL                             R8 2 1
+       75 SETTABLEKS                       R8 R7 K21 ["Title"]
+       77 GETUPVAL                         R8 2
+       78 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       80 GETUPVAL                         R9 5
+       81 DUPTABLE                         R10 K41 [{["label"] = "", ["value"], ["items"], ["onItemChanged"], ["isDisabled"], ["width"], ["size"] = "Small", ["LayoutOrder"] = 2}]
+       82 GETTABLEKS                       R11 R0 K42 ["selectedCreatorId"]
+       84 SETTABLEKS                       R11 R10 K33 ["value"]
+       86 SETTABLEKS                       R2 R10 K34 ["items"]
+       88 SETTABLEKS                       R3 R10 K35 ["onItemChanged"]
+       90 GETTABLEKS                       R11 R0 K19 ["disabled"]
+       92 SETTABLEKS                       R11 R10 K36 ["isDisabled"]
+       94 GETIMPORT                        R11 K45 [UDim.new]
+       96 LOADN                            R12 1
+       97 LOADN                            R13 0
+       98 CALL                             R11 2 1
+       99 SETTABLEKS                       R11 R10 K37 ["width"]
+      101 CALL                             R8 2 1
+      102 SETTABLEKS                       R8 R7 K22 ["DropdownWrapper"]
+      104 CALL                             R4 3 -1
+      105 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0

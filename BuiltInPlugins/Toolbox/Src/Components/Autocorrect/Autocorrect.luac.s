@@ -94,62 +94,60 @@ PROTO_3:
        67 SETTABLEKS                       R14 R13 K16 ["Layout"]
        69 GETTABLEKS                       R14 R1 K17 ["LayoutOrder"]
        71 SETTABLEKS                       R14 R13 K17 ["LayoutOrder"]
-       73 GETIMPORT                        R14 K31 [UDim2.new]
+       73 GETIMPORT                        R14 K31 [UDim2.fromScale]
        75 LOADN                            R15 1
        76 LOADN                            R16 0
-       77 LOADN                            R17 0
-       78 LOADN                            R18 0
-       79 CALL                             R14 4 1
-       80 SETTABLEKS                       R14 R13 K18 ["Size"]
-       82 GETIMPORT                        R14 K33 [Enum.VerticalAlignment.Top]
-       84 SETTABLEKS                       R14 R13 K19 ["VerticalAlignment"]
-       86 GETUPVAL                         R14 2
-       87 GETTABLEKS                       R14 R14 K30 ["new"]
-       89 CALL                             R14 0 1
-       90 GETUPVAL                         R15 3
-       91 GETTABLEKS                       R15 R15 K34 ["createElement"]
-       93 GETUPVAL                         R16 4
-       94 MOVE                             R17 R13
-       95 DUPTABLE                         R18 K37 [{"Message", "Suggestion"}]
-       96 GETUPVAL                         R19 3
-       97 GETTABLEKS                       R19 R19 K34 ["createElement"]
-       99 GETUPVAL                         R20 5
-      100 DUPTABLE                         R21 K40 [{"AutomaticSize", "LayoutOrder", "Text", "TextColor"}]
-      101 GETIMPORT                        R22 K23 [Enum.AutomaticSize.XY]
-      103 SETTABLEKS                       R22 R21 K14 ["AutomaticSize"]
-      105 NAMECALL                         R22 R14 K41 ["getNextOrder"]
-      107 CALL                             R22 1 1
-      108 SETTABLEKS                       R22 R21 K17 ["LayoutOrder"]
-      110 LOADK                            R25 K42 ["General"]
-      111 MOVE                             R26 R7
-      112 NAMECALL                         R23 R2 K43 ["getText"]
-      114 CALL                             R23 3 1
-      115 LOADK                            R24 K44 [" "]
-      116 CONCAT                           R22 R23 R24
-      117 SETTABLEKS                       R22 R21 K38 ["Text"]
-      119 SETTABLEKS                       R11 R21 K39 ["TextColor"]
-      121 CALL                             R19 2 1
-      122 SETTABLEKS                       R19 R18 K35 ["Message"]
-      124 GETUPVAL                         R19 3
-      125 GETTABLEKS                       R19 R19 K34 ["createElement"]
-      127 GETUPVAL                         R20 6
-      128 DUPTABLE                         R21 K46 [{"LayoutOrder", "Text", "OnClick"}]
-      129 NAMECALL                         R22 R14 K41 ["getNextOrder"]
-      131 CALL                             R22 1 1
-      132 SETTABLEKS                       R22 R21 K17 ["LayoutOrder"]
-      134 SETTABLEKS                       R12 R21 K38 ["Text"]
-      136 NEWCLOSURE                       R22 P0
-      137 CAPTURE                          VAL R0
-      138 CAPTURE                          REF R12
-      139 CAPTURE                          REF R8
-      140 CAPTURE                          REF R9
-      141 CAPTURE                          REF R10
-      142 SETTABLEKS                       R22 R21 K45 ["OnClick"]
-      144 CALL                             R19 2 1
-      145 SETTABLEKS                       R19 R18 K36 ["Suggestion"]
-      147 CALL                             R15 3 -1
-      148 CLOSEUPVALS                      R8
-      149 RETURN                           R15 -1
+       77 CALL                             R14 2 1
+       78 SETTABLEKS                       R14 R13 K18 ["Size"]
+       80 GETIMPORT                        R14 K33 [Enum.VerticalAlignment.Top]
+       82 SETTABLEKS                       R14 R13 K19 ["VerticalAlignment"]
+       84 GETUPVAL                         R14 2
+       85 GETTABLEKS                       R14 R14 K34 ["new"]
+       87 CALL                             R14 0 1
+       88 GETUPVAL                         R15 3
+       89 GETTABLEKS                       R15 R15 K35 ["createElement"]
+       91 GETUPVAL                         R16 4
+       92 MOVE                             R17 R13
+       93 DUPTABLE                         R18 K38 [{"Message", "Suggestion"}]
+       94 GETUPVAL                         R19 3
+       95 GETTABLEKS                       R19 R19 K35 ["createElement"]
+       97 GETUPVAL                         R20 5
+       98 DUPTABLE                         R21 K41 [{"AutomaticSize", "LayoutOrder", "Text", "TextColor"}]
+       99 GETIMPORT                        R22 K23 [Enum.AutomaticSize.XY]
+      101 SETTABLEKS                       R22 R21 K14 ["AutomaticSize"]
+      103 NAMECALL                         R22 R14 K42 ["getNextOrder"]
+      105 CALL                             R22 1 1
+      106 SETTABLEKS                       R22 R21 K17 ["LayoutOrder"]
+      108 LOADK                            R25 K43 ["General"]
+      109 MOVE                             R26 R7
+      110 NAMECALL                         R23 R2 K44 ["getText"]
+      112 CALL                             R23 3 1
+      113 LOADK                            R24 K45 [" "]
+      114 CONCAT                           R22 R23 R24
+      115 SETTABLEKS                       R22 R21 K39 ["Text"]
+      117 SETTABLEKS                       R11 R21 K40 ["TextColor"]
+      119 CALL                             R19 2 1
+      120 SETTABLEKS                       R19 R18 K36 ["Message"]
+      122 GETUPVAL                         R19 3
+      123 GETTABLEKS                       R19 R19 K35 ["createElement"]
+      125 GETUPVAL                         R20 6
+      126 DUPTABLE                         R21 K47 [{"LayoutOrder", "Text", "OnClick"}]
+      127 NAMECALL                         R22 R14 K42 ["getNextOrder"]
+      129 CALL                             R22 1 1
+      130 SETTABLEKS                       R22 R21 K17 ["LayoutOrder"]
+      132 SETTABLEKS                       R12 R21 K39 ["Text"]
+      134 NEWCLOSURE                       R22 P0
+      135 CAPTURE                          VAL R0
+      136 CAPTURE                          REF R12
+      137 CAPTURE                          REF R8
+      138 CAPTURE                          REF R9
+      139 CAPTURE                          REF R10
+      140 SETTABLEKS                       R22 R21 K46 ["OnClick"]
+      142 CALL                             R19 2 1
+      143 SETTABLEKS                       R19 R18 K37 ["Suggestion"]
+      145 CALL                             R15 3 -1
+      146 CLOSEUPVALS                      R8
+      147 RETURN                           R15 -1
 
 PROTO_4:
         0 GETUPVAL                         R4 0

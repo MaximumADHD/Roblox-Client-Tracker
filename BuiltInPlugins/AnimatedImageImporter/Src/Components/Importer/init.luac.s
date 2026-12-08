@@ -82,106 +82,107 @@ PROTO_3:
        85 CALL                             R5 -1 2
        86 GETUPVAL                         R7 6
        87 GETTABLEKS                       R8 R0 K23 ["close"]
-       89 CALL                             R7 1 2
-       90 GETUPVAL                         R9 7
-       91 GETTABLEKS                       R9 R9 K24 ["useEventCallback"]
-       93 NEWCLOSURE                       R10 P1
-       94 CAPTURE                          VAL R8
-       95 CAPTURE                          VAL R4
-       96 CALL                             R9 1 1
-       97 GETUPVAL                         R10 8
-       98 GETTABLEKS                       R10 R10 K25 ["child"]
-      100 NAMECALL                         R11 R1 K26 ["GetUri"]
-      102 CALL                             R11 1 1
-      103 LOADK                            R12 K27 ["Importer"]
-      104 CALL                             R10 2 1
-      105 GETUPVAL                         R11 1
-      106 GETTABLEKS                       R11 R11 K28 ["createElement"]
-      108 GETUPVAL                         R12 9
-      109 DUPTABLE                         R13 K39 [{["testId"] = "Importer", ["uri"], ["primaryAction"], ["secondaryAction"], ["footerContent"], ["onClose"], ["undo"], ["redo"], ["title"], ["left"], ["right"]}]
-      110 SETTABLEKS                       R10 R13 K30 ["uri"]
-      112 DUPTABLE                         R14 K43 [{"uri", "text", "disabled", "onActivated"}]
-      113 GETUPVAL                         R15 8
-      114 GETTABLEKS                       R15 R15 K25 ["child"]
-      116 MOVE                             R16 R10
-      117 LOADK                            R17 K44 ["CreateAnimation"]
-      118 CALL                             R15 2 1
-      119 SETTABLEKS                       R15 R14 K30 ["uri"]
-      121 LOADK                            R17 K45 ["Common"]
-      122 LOADK                            R18 K44 ["CreateAnimation"]
-      123 NAMECALL                         R15 R2 K46 ["getText"]
-      125 CALL                             R15 3 1
-      126 SETTABLEKS                       R15 R14 K40 ["text"]
-      128 MOVE                             R15 R7
-      129 JUMPIF                           R15 ; [+4]
-      130 GETUPVAL                         R15 10
-      131 GETTABLEKS                       R16 R4 K10 ["title"]
-      133 CALL                             R15 1 1
-      134 SETTABLEKS                       R15 R14 K41 ["disabled"]
-      136 SETTABLEKS                       R9 R14 K42 ["onActivated"]
-      138 SETTABLEKS                       R14 R13 K31 ["primaryAction"]
-      140 DUPTABLE                         R14 K47 [{"uri", "text", "onActivated"}]
-      141 GETUPVAL                         R15 8
-      142 GETTABLEKS                       R15 R15 K25 ["child"]
-      144 MOVE                             R16 R10
-      145 LOADK                            R17 K48 ["Cancel"]
-      146 CALL                             R15 2 1
-      147 SETTABLEKS                       R15 R14 K30 ["uri"]
-      149 LOADK                            R17 K45 ["Common"]
-      150 LOADK                            R18 K48 ["Cancel"]
-      151 NAMECALL                         R15 R2 K46 ["getText"]
-      153 CALL                             R15 3 1
-      154 SETTABLEKS                       R15 R14 K40 ["text"]
-      156 GETTABLEKS                       R15 R0 K23 ["close"]
-      158 SETTABLEKS                       R15 R14 K42 ["onActivated"]
-      160 SETTABLEKS                       R14 R13 K32 ["secondaryAction"]
-      162 GETUPVAL                         R14 11
-      163 GETUPVAL                         R15 1
-      164 GETTABLEKS                       R15 R15 K28 ["createElement"]
-      166 GETUPVAL                         R16 12
-      167 DUPTABLE                         R17 K50 [{"importerState"}]
-      168 SETTABLEKS                       R4 R17 K49 ["importerState"]
-      170 CALL                             R15 2 -1
-      171 CALL                             R14 -1 1
-      172 SETTABLEKS                       R14 R13 K33 ["footerContent"]
-      174 GETTABLEKS                       R14 R0 K23 ["close"]
-      176 SETTABLEKS                       R14 R13 K34 ["onClose"]
-      178 GETTABLEKS                       R14 R3 K35 ["undo"]
-      180 SETTABLEKS                       R14 R13 K35 ["undo"]
-      182 GETTABLEKS                       R14 R3 K36 ["redo"]
-      184 SETTABLEKS                       R14 R13 K36 ["redo"]
-      186 LOADK                            R16 K45 ["Common"]
-      187 LOADK                            R17 K51 ["CreateClips"]
-      188 NAMECALL                         R14 R2 K46 ["getText"]
-      190 CALL                             R14 3 1
-      191 SETTABLEKS                       R14 R13 K10 ["title"]
-      193 GETUPVAL                         R14 11
-      194 GETUPVAL                         R15 1
-      195 GETTABLEKS                       R15 R15 K28 ["createElement"]
-      197 GETUPVAL                         R16 13
-      198 DUPTABLE                         R17 K54 [{"sources", "importerState", "selection", "setSelection"}]
-      199 GETTABLEKS                       R18 R0 K9 ["sources"]
-      201 SETTABLEKS                       R18 R17 K9 ["sources"]
-      203 SETTABLEKS                       R4 R17 K49 ["importerState"]
-      205 SETTABLEKS                       R5 R17 K52 ["selection"]
-      207 SETTABLEKS                       R6 R17 K53 ["setSelection"]
-      209 CALL                             R15 2 -1
-      210 CALL                             R14 -1 1
-      211 SETTABLEKS                       R14 R13 K37 ["left"]
-      213 GETUPVAL                         R14 11
-      214 GETUPVAL                         R15 1
-      215 GETTABLEKS                       R15 R15 K28 ["createElement"]
-      217 GETUPVAL                         R16 14
-      218 DUPTABLE                         R17 K56 [{"importerState", "importerStateHistory", "selection", "setSelection"}]
-      219 SETTABLEKS                       R4 R17 K49 ["importerState"]
-      221 SETTABLEKS                       R3 R17 K55 ["importerStateHistory"]
-      223 SETTABLEKS                       R5 R17 K52 ["selection"]
-      225 SETTABLEKS                       R6 R17 K53 ["setSelection"]
-      227 CALL                             R15 2 -1
-      228 CALL                             R14 -1 1
-      229 SETTABLEKS                       R14 R13 K38 ["right"]
-      231 CALL                             R11 2 -1
-      232 RETURN                           R11 -1
+       89 GETTABLEKS                       R9 R0 K24 ["showProblem"]
+       91 CALL                             R7 2 2
+       92 GETUPVAL                         R9 7
+       93 GETTABLEKS                       R9 R9 K25 ["useEventCallback"]
+       95 NEWCLOSURE                       R10 P1
+       96 CAPTURE                          VAL R8
+       97 CAPTURE                          VAL R4
+       98 CALL                             R9 1 1
+       99 GETUPVAL                         R10 8
+      100 GETTABLEKS                       R10 R10 K26 ["child"]
+      102 NAMECALL                         R11 R1 K27 ["GetUri"]
+      104 CALL                             R11 1 1
+      105 LOADK                            R12 K28 ["Importer"]
+      106 CALL                             R10 2 1
+      107 GETUPVAL                         R11 1
+      108 GETTABLEKS                       R11 R11 K29 ["createElement"]
+      110 GETUPVAL                         R12 9
+      111 DUPTABLE                         R13 K40 [{["testId"] = "Importer", ["uri"], ["primaryAction"], ["secondaryAction"], ["footerContent"], ["onClose"], ["undo"], ["redo"], ["title"], ["left"], ["right"]}]
+      112 SETTABLEKS                       R10 R13 K31 ["uri"]
+      114 DUPTABLE                         R14 K44 [{"uri", "text", "disabled", "onActivated"}]
+      115 GETUPVAL                         R15 8
+      116 GETTABLEKS                       R15 R15 K26 ["child"]
+      118 MOVE                             R16 R10
+      119 LOADK                            R17 K45 ["CreateAnimation"]
+      120 CALL                             R15 2 1
+      121 SETTABLEKS                       R15 R14 K31 ["uri"]
+      123 LOADK                            R17 K46 ["Common"]
+      124 LOADK                            R18 K45 ["CreateAnimation"]
+      125 NAMECALL                         R15 R2 K47 ["getText"]
+      127 CALL                             R15 3 1
+      128 SETTABLEKS                       R15 R14 K41 ["text"]
+      130 MOVE                             R15 R7
+      131 JUMPIF                           R15 ; [+4]
+      132 GETUPVAL                         R15 10
+      133 GETTABLEKS                       R16 R4 K10 ["title"]
+      135 CALL                             R15 1 1
+      136 SETTABLEKS                       R15 R14 K42 ["disabled"]
+      138 SETTABLEKS                       R9 R14 K43 ["onActivated"]
+      140 SETTABLEKS                       R14 R13 K32 ["primaryAction"]
+      142 DUPTABLE                         R14 K48 [{"uri", "text", "onActivated"}]
+      143 GETUPVAL                         R15 8
+      144 GETTABLEKS                       R15 R15 K26 ["child"]
+      146 MOVE                             R16 R10
+      147 LOADK                            R17 K49 ["Cancel"]
+      148 CALL                             R15 2 1
+      149 SETTABLEKS                       R15 R14 K31 ["uri"]
+      151 LOADK                            R17 K46 ["Common"]
+      152 LOADK                            R18 K49 ["Cancel"]
+      153 NAMECALL                         R15 R2 K47 ["getText"]
+      155 CALL                             R15 3 1
+      156 SETTABLEKS                       R15 R14 K41 ["text"]
+      158 GETTABLEKS                       R15 R0 K23 ["close"]
+      160 SETTABLEKS                       R15 R14 K43 ["onActivated"]
+      162 SETTABLEKS                       R14 R13 K33 ["secondaryAction"]
+      164 GETUPVAL                         R14 11
+      165 GETUPVAL                         R15 1
+      166 GETTABLEKS                       R15 R15 K29 ["createElement"]
+      168 GETUPVAL                         R16 12
+      169 DUPTABLE                         R17 K51 [{"importerState"}]
+      170 SETTABLEKS                       R4 R17 K50 ["importerState"]
+      172 CALL                             R15 2 -1
+      173 CALL                             R14 -1 1
+      174 SETTABLEKS                       R14 R13 K34 ["footerContent"]
+      176 GETTABLEKS                       R14 R0 K23 ["close"]
+      178 SETTABLEKS                       R14 R13 K35 ["onClose"]
+      180 GETTABLEKS                       R14 R3 K36 ["undo"]
+      182 SETTABLEKS                       R14 R13 K36 ["undo"]
+      184 GETTABLEKS                       R14 R3 K37 ["redo"]
+      186 SETTABLEKS                       R14 R13 K37 ["redo"]
+      188 LOADK                            R16 K46 ["Common"]
+      189 LOADK                            R17 K52 ["CreateClips"]
+      190 NAMECALL                         R14 R2 K47 ["getText"]
+      192 CALL                             R14 3 1
+      193 SETTABLEKS                       R14 R13 K10 ["title"]
+      195 GETUPVAL                         R14 11
+      196 GETUPVAL                         R15 1
+      197 GETTABLEKS                       R15 R15 K29 ["createElement"]
+      199 GETUPVAL                         R16 13
+      200 DUPTABLE                         R17 K55 [{"sources", "importerState", "selection", "setSelection"}]
+      201 GETTABLEKS                       R18 R0 K9 ["sources"]
+      203 SETTABLEKS                       R18 R17 K9 ["sources"]
+      205 SETTABLEKS                       R4 R17 K50 ["importerState"]
+      207 SETTABLEKS                       R5 R17 K53 ["selection"]
+      209 SETTABLEKS                       R6 R17 K54 ["setSelection"]
+      211 CALL                             R15 2 -1
+      212 CALL                             R14 -1 1
+      213 SETTABLEKS                       R14 R13 K38 ["left"]
+      215 GETUPVAL                         R14 11
+      216 GETUPVAL                         R15 1
+      217 GETTABLEKS                       R15 R15 K29 ["createElement"]
+      219 GETUPVAL                         R16 14
+      220 DUPTABLE                         R17 K57 [{"importerState", "importerStateHistory", "selection", "setSelection"}]
+      221 SETTABLEKS                       R4 R17 K50 ["importerState"]
+      223 SETTABLEKS                       R3 R17 K56 ["importerStateHistory"]
+      225 SETTABLEKS                       R5 R17 K53 ["selection"]
+      227 SETTABLEKS                       R6 R17 K54 ["setSelection"]
+      229 CALL                             R15 2 -1
+      230 CALL                             R14 -1 1
+      231 SETTABLEKS                       R14 R13 K39 ["right"]
+      233 CALL                             R11 2 -1
+      234 RETURN                           R11 -1
 
 MAIN:
         0 PREPVARARGS                      0

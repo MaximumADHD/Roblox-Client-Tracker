@@ -12,52 +12,60 @@ PROTO_0:
        14 GETUPVAL                         R2 3
        15 GETTABLEKS                       R2 R2 K2 ["createNextOrder"]
        17 CALL                             R2 0 1
-       18 GETUPVAL                         R3 0
-       19 GETTABLEKS                       R3 R3 K3 ["createElement"]
-       21 GETUPVAL                         R4 4
-       22 DUPTABLE                         R5 K8 [{["tag"] = "col align-y-top size-full-full bg-surface-200", ["testId"] = "root"}]
-       23 DUPTABLE                         R6 K11 [{"SearchContainer", "InputTree"}]
-       24 GETUPVAL                         R7 0
-       25 GETTABLEKS                       R7 R7 K3 ["createElement"]
-       27 GETUPVAL                         R8 4
-       28 DUPTABLE                         R9 K14 [{["LayoutOrder"], ["tag"] = "size-full-0 auto-y padding-small"}]
-       29 MOVE                             R10 R2
-       30 CALL                             R10 0 1
-       31 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
-       33 DUPTABLE                         R10 K16 [{"SearchBar"}]
-       34 GETUPVAL                         R11 0
-       35 GETTABLEKS                       R11 R11 K3 ["createElement"]
-       37 GETUPVAL                         R12 5
-       38 DUPTABLE                         R13 K22 [{["text"], ["onChanged"], ["placeholder"], ["width"], ["testId"] = "search-bar"}]
-       39 GETTABLEKS                       R14 R1 K23 ["searchString"]
-       41 SETTABLEKS                       R14 R13 K17 ["text"]
-       43 GETTABLEKS                       R14 R1 K24 ["setSearchString"]
-       45 SETTABLEKS                       R14 R13 K18 ["onChanged"]
-       47 LOADK                            R16 K25 ["Header"]
-       48 LOADK                            R17 K26 ["Search"]
-       49 NAMECALL                         R14 R0 K27 ["getText"]
-       51 CALL                             R14 3 1
-       52 SETTABLEKS                       R14 R13 K19 ["placeholder"]
-       54 GETIMPORT                        R14 K30 [UDim.new]
-       56 LOADN                            R15 1
-       57 LOADN                            R16 0
-       58 CALL                             R14 2 1
-       59 SETTABLEKS                       R14 R13 K20 ["width"]
-       61 CALL                             R11 2 1
-       62 SETTABLEKS                       R11 R10 K15 ["SearchBar"]
-       64 CALL                             R7 3 1
-       65 SETTABLEKS                       R7 R6 K9 ["SearchContainer"]
-       67 GETUPVAL                         R7 0
-       68 GETTABLEKS                       R7 R7 K3 ["createElement"]
-       70 GETUPVAL                         R8 6
-       71 DUPTABLE                         R9 K31 [{"LayoutOrder"}]
-       72 MOVE                             R10 R2
-       73 CALL                             R10 0 1
-       74 SETTABLEKS                       R10 R9 K12 ["LayoutOrder"]
-       76 CALL                             R7 2 1
-       77 SETTABLEKS                       R7 R6 K10 ["InputTree"]
-       79 CALL                             R3 3 -1
-       80 RETURN                           R3 -1
+       18 GETUPVAL                         R4 4
+       19 CALL                             R4 0 1
+       20 JUMPIFNOT                        R4 ; [+7]
+       21 GETUPVAL                         R3 0
+       22 GETTABLEKS                       R3 R3 K3 ["useBinding"]
+       24 GETTABLEKS                       R4 R1 K4 ["searchString"]
+       26 CALL                             R3 1 1
+       27 JUMP                             ; [+2]
+       28 GETTABLEKS                       R3 R1 K4 ["searchString"]
+       30 GETUPVAL                         R4 0
+       31 GETTABLEKS                       R4 R4 K5 ["createElement"]
+       33 GETUPVAL                         R5 5
+       34 DUPTABLE                         R6 K10 [{["tag"] = "col align-y-top size-full-full bg-surface-200", ["testId"] = "root"}]
+       35 DUPTABLE                         R7 K13 [{"SearchContainer", "InputTree"}]
+       36 GETUPVAL                         R8 0
+       37 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       39 GETUPVAL                         R9 5
+       40 DUPTABLE                         R10 K16 [{["LayoutOrder"], ["tag"] = "size-full-0 auto-y padding-small"}]
+       41 MOVE                             R11 R2
+       42 CALL                             R11 0 1
+       43 SETTABLEKS                       R11 R10 K14 ["LayoutOrder"]
+       45 DUPTABLE                         R11 K18 [{"SearchBar"}]
+       46 GETUPVAL                         R12 0
+       47 GETTABLEKS                       R12 R12 K5 ["createElement"]
+       49 GETUPVAL                         R13 6
+       50 DUPTABLE                         R14 K24 [{["text"], ["onChanged"], ["placeholder"], ["width"], ["testId"] = "search-bar"}]
+       51 SETTABLEKS                       R3 R14 K19 ["text"]
+       53 GETTABLEKS                       R15 R1 K25 ["setSearchString"]
+       55 SETTABLEKS                       R15 R14 K20 ["onChanged"]
+       57 LOADK                            R17 K26 ["Header"]
+       58 LOADK                            R18 K27 ["Search"]
+       59 NAMECALL                         R15 R0 K28 ["getText"]
+       61 CALL                             R15 3 1
+       62 SETTABLEKS                       R15 R14 K21 ["placeholder"]
+       64 GETIMPORT                        R15 K31 [UDim.new]
+       66 LOADN                            R16 1
+       67 LOADN                            R17 0
+       68 CALL                             R15 2 1
+       69 SETTABLEKS                       R15 R14 K22 ["width"]
+       71 CALL                             R12 2 1
+       72 SETTABLEKS                       R12 R11 K17 ["SearchBar"]
+       74 CALL                             R8 3 1
+       75 SETTABLEKS                       R8 R7 K11 ["SearchContainer"]
+       77 GETUPVAL                         R8 0
+       78 GETTABLEKS                       R8 R8 K5 ["createElement"]
+       80 GETUPVAL                         R9 7
+       81 DUPTABLE                         R10 K32 [{"LayoutOrder"}]
+       82 MOVE                             R11 R2
+       83 CALL                             R11 0 1
+       84 SETTABLEKS                       R11 R10 K14 ["LayoutOrder"]
+       86 CALL                             R8 2 1
+       87 SETTABLEKS                       R8 R7 K12 ["InputTree"]
+       89 CALL                             R4 3 -1
+       90 RETURN                           R4 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -95,12 +103,18 @@ MAIN:
        56 GETIMPORT                        R11 K5 [require]
        58 GETTABLEKS                       R12 R10 K18 ["FilterConfiguration"]
        60 CALL                             R11 1 1
-       61 DUPCLOSURE                       R12 K19 [PROTO_0]
-       62 CAPTURE                          VAL R1
-       63 CAPTURE                          VAL R5
-       64 CAPTURE                          VAL R11
-       65 CAPTURE                          VAL R2
-       66 CAPTURE                          VAL R6
-       67 CAPTURE                          VAL R7
-       68 CAPTURE                          VAL R9
-       69 RETURN                           R12 1
+       61 GETTABLEKS                       R12 R0 K15 ["Src"]
+       63 GETTABLEKS                       R12 R12 K19 ["Flags"]
+       65 GETIMPORT                        R13 K5 [require]
+       67 GETTABLEKS                       R14 R12 K20 ["getFFlagIAMSearchLag"]
+       69 CALL                             R13 1 1
+       70 DUPCLOSURE                       R14 K21 [PROTO_0]
+       71 CAPTURE                          VAL R1
+       72 CAPTURE                          VAL R5
+       73 CAPTURE                          VAL R11
+       74 CAPTURE                          VAL R2
+       75 CAPTURE                          VAL R13
+       76 CAPTURE                          VAL R6
+       77 CAPTURE                          VAL R7
+       78 CAPTURE                          VAL R9
+       79 RETURN                           R14 1

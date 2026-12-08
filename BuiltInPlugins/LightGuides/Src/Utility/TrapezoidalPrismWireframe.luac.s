@@ -57,7 +57,7 @@ PROTO_1:
        60 CALL                             R10 1 1
        61 MUL                              R9 R4 R10
        62 MULK                             R8 R9 K19 [2]
-       63 GETIMPORT                        R9 K25 [Vector3.fromNormalId]
+       63 GETIMPORT                        R9 K25 [Vector3.FromNormalId]
        65 GETTABLEKS                       R10 R0 K11 ["_light"]
        67 GETTABLEKS                       R10 R10 K26 ["Face"]
        69 CALL                             R9 1 1
@@ -97,7 +97,7 @@ PROTO_1:
       112 GETTABLEKS                       R11 R11 K35 ["magnitude"]
       114 ADD                              R12 R10 R8
       115 ADD                              R13 R11 R8
-      116 GETIMPORT                        R15 K25 [Vector3.fromNormalId]
+      116 GETIMPORT                        R15 K25 [Vector3.FromNormalId]
       118 GETTABLEKS                       R16 R0 K11 ["_light"]
       120 GETTABLEKS                       R16 R16 K26 ["Face"]
       122 CALL                             R15 1 1

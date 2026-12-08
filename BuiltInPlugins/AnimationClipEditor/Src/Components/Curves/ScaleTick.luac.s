@@ -22,115 +22,109 @@ PROTO_0:
        33 GETTABLEKS                       R12 R12 K12 ["createElement"]
        35 LOADK                            R13 K13 ["Frame"]
        36 DUPTABLE                         R14 K20 [{["Size"], ["Position"], ["AnchorPoint"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-       37 GETIMPORT                        R15 K23 [UDim2.new]
-       39 LOADN                            R16 0
+       37 GETIMPORT                        R15 K23 [UDim2.fromOffset]
+       39 MOVE                             R16 R5
        40 MOVE                             R17 R5
-       41 LOADN                            R18 0
-       42 MOVE                             R19 R5
-       43 CALL                             R15 4 1
-       44 SETTABLEKS                       R15 R14 K14 ["Size"]
-       46 SETTABLEKS                       R6 R14 K5 ["Position"]
-       48 GETIMPORT                        R15 K25 [Vector2.new]
-       50 LOADN                            R16 0
-       51 LOADN                            R17 1
-       52 CALL                             R15 2 1
-       53 SETTABLEKS                       R15 R14 K15 ["AnchorPoint"]
-       55 DUPTABLE                         R15 K29 [{"TimeLabel", "Tick", "Line"}]
-       56 JUMPIFEQKS                       R4 K30 [""] ; [+41]
-       58 GETUPVAL                         R16 1
-       59 GETTABLEKS                       R16 R16 K12 ["createElement"]
-       61 LOADK                            R17 K31 ["TextLabel"]
-       62 DUPTABLE                         R18 K40 [{["Position"], ["Size"], ["AnchorPoint"], ["TextColor3"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["Font"], ["Text"], ["Rotation"] = -90}]
-       63 SETTABLEKS                       R11 R18 K5 ["Position"]
-       65 SETTABLEKS                       R9 R18 K14 ["Size"]
-       67 GETIMPORT                        R19 K25 [Vector2.new]
-       69 LOADK                            R20 K41 [0.5]
-       70 LOADK                            R21 K41 [0.5]
-       71 CALL                             R19 2 1
-       72 SETTABLEKS                       R19 R18 K15 ["AnchorPoint"]
-       74 GETTABLEKS                       R19 R3 K42 ["textColor"]
-       76 SETTABLEKS                       R19 R18 K32 ["TextColor3"]
-       78 GETTABLEKS                       R19 R3 K43 ["textSize"]
-       80 SETTABLEKS                       R19 R18 K33 ["TextSize"]
-       82 GETIMPORT                        R19 K46 [Enum.TextXAlignment.Left]
-       84 SETTABLEKS                       R19 R18 K34 ["TextXAlignment"]
-       86 GETIMPORT                        R19 K48 [Enum.TextYAlignment.Center]
-       88 SETTABLEKS                       R19 R18 K35 ["TextYAlignment"]
-       90 GETTABLEKS                       R19 R2 K49 ["font"]
-       92 SETTABLEKS                       R19 R18 K36 ["Font"]
-       94 SETTABLEKS                       R4 R18 K37 ["Text"]
-       96 CALL                             R16 2 1
-       97 JUMP                             ; [+1]
-       98 LOADNIL                          R16
-       99 SETTABLEKS                       R16 R15 K26 ["TimeLabel"]
-      101 GETUPVAL                         R17 1
-      102 GETTABLEKS                       R17 R17 K12 ["createElement"]
-      104 LOADK                            R18 K13 ["Frame"]
-      105 DUPTABLE                         R19 K52 [{["AnchorPoint"], ["Position"], ["Size"], ["BorderSizePixel"] = 0, ["BackgroundColor3"]}]
-      106 GETIMPORT                        R20 K25 [Vector2.new]
-      108 JUMPIFNOT                        R8 ; [+2]
-      109 LOADN                            R21 1
-      110 JUMP                             ; [+1]
-      111 LOADN                            R21 0
-      112 LOADN                            R22 0
-      113 CALL                             R20 2 1
-      114 SETTABLEKS                       R20 R19 K15 ["AnchorPoint"]
-      116 GETIMPORT                        R20 K23 [UDim2.new]
-      118 JUMPIFNOT                        R8 ; [+2]
-      119 LOADN                            R21 1
-      120 JUMP                             ; [+1]
-      121 LOADN                            R21 0
-      122 LOADN                            R22 0
-      123 LOADN                            R23 1
-      124 LOADN                            R24 0
-      125 CALL                             R20 4 1
-      126 SETTABLEKS                       R20 R19 K5 ["Position"]
-      128 GETIMPORT                        R20 K23 [UDim2.new]
-      130 MOVE                             R21 R10
-      131 LOADN                            R22 0
-      132 LOADN                            R23 0
-      133 LOADN                            R24 1
-      134 CALL                             R20 4 1
-      135 SETTABLEKS                       R20 R19 K14 ["Size"]
-      137 GETTABLEKS                       R20 R3 K53 ["lineColor"]
-      139 SETTABLEKS                       R20 R19 K51 ["BackgroundColor3"]
-      141 CALL                             R17 2 1
-      142 ORK                              R16 R17 K50 []
-      143 SETTABLEKS                       R16 R15 K27 ["Tick"]
-      145 JUMPIFNOT                        R8 ; [+40]
-      146 GETUPVAL                         R16 1
-      147 GETTABLEKS                       R16 R16 K12 ["createElement"]
-      149 LOADK                            R17 K13 ["Frame"]
-      150 DUPTABLE                         R18 K54 [{["Position"], ["Size"], ["AnchorPoint"], ["BorderSizePixel"] = 0, ["BackgroundColor3"], ["BackgroundTransparency"]}]
-      151 GETIMPORT                        R19 K23 [UDim2.new]
-      153 LOADN                            R20 1
-      154 LOADN                            R21 0
-      155 LOADN                            R22 1
-      156 LOADN                            R23 0
-      157 CALL                             R19 4 1
-      158 SETTABLEKS                       R19 R18 K5 ["Position"]
-      160 GETIMPORT                        R19 K23 [UDim2.new]
-      162 LOADN                            R20 50
-      163 LOADN                            R21 0
-      164 LOADN                            R22 0
-      165 LOADN                            R23 1
-      166 CALL                             R19 4 1
-      167 SETTABLEKS                       R19 R18 K14 ["Size"]
-      169 GETIMPORT                        R19 K25 [Vector2.new]
-      171 LOADN                            R20 0
-      172 LOADN                            R21 0
-      173 CALL                             R19 2 1
-      174 SETTABLEKS                       R19 R18 K15 ["AnchorPoint"]
-      176 GETTABLEKS                       R19 R3 K53 ["lineColor"]
-      178 SETTABLEKS                       R19 R18 K51 ["BackgroundColor3"]
-      180 GETTABLEKS                       R19 R3 K55 ["lowerTransparency"]
-      182 SETTABLEKS                       R19 R18 K16 ["BackgroundTransparency"]
-      184 CALL                             R16 2 1
-      185 JUMPIF                           R16 ; [+1]
-      186 LOADNIL                          R16
-      187 SETTABLEKS                       R16 R15 K28 ["Line"]
-      189 CALL                             R12 3 -1
-      190 RETURN                           R12 -1
+       41 CALL                             R15 2 1
+       42 SETTABLEKS                       R15 R14 K14 ["Size"]
+       44 SETTABLEKS                       R6 R14 K5 ["Position"]
+       46 GETIMPORT                        R15 K26 [Vector2.new]
+       48 LOADN                            R16 0
+       49 LOADN                            R17 1
+       50 CALL                             R15 2 1
+       51 SETTABLEKS                       R15 R14 K15 ["AnchorPoint"]
+       53 DUPTABLE                         R15 K30 [{"TimeLabel", "Tick", "Line"}]
+       54 JUMPIFEQKS                       R4 K31 [""] ; [+41]
+       56 GETUPVAL                         R16 1
+       57 GETTABLEKS                       R16 R16 K12 ["createElement"]
+       59 LOADK                            R17 K32 ["TextLabel"]
+       60 DUPTABLE                         R18 K41 [{["Position"], ["Size"], ["AnchorPoint"], ["TextColor3"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["Font"], ["Text"], ["Rotation"] = -90}]
+       61 SETTABLEKS                       R11 R18 K5 ["Position"]
+       63 SETTABLEKS                       R9 R18 K14 ["Size"]
+       65 GETIMPORT                        R19 K26 [Vector2.new]
+       67 LOADK                            R20 K42 [0.5]
+       68 LOADK                            R21 K42 [0.5]
+       69 CALL                             R19 2 1
+       70 SETTABLEKS                       R19 R18 K15 ["AnchorPoint"]
+       72 GETTABLEKS                       R19 R3 K43 ["textColor"]
+       74 SETTABLEKS                       R19 R18 K33 ["TextColor3"]
+       76 GETTABLEKS                       R19 R3 K44 ["textSize"]
+       78 SETTABLEKS                       R19 R18 K34 ["TextSize"]
+       80 GETIMPORT                        R19 K47 [Enum.TextXAlignment.Left]
+       82 SETTABLEKS                       R19 R18 K35 ["TextXAlignment"]
+       84 GETIMPORT                        R19 K49 [Enum.TextYAlignment.Center]
+       86 SETTABLEKS                       R19 R18 K36 ["TextYAlignment"]
+       88 GETTABLEKS                       R19 R2 K50 ["font"]
+       90 SETTABLEKS                       R19 R18 K37 ["Font"]
+       92 SETTABLEKS                       R4 R18 K38 ["Text"]
+       94 CALL                             R16 2 1
+       95 JUMP                             ; [+1]
+       96 LOADNIL                          R16
+       97 SETTABLEKS                       R16 R15 K27 ["TimeLabel"]
+       99 GETUPVAL                         R17 1
+      100 GETTABLEKS                       R17 R17 K12 ["createElement"]
+      102 LOADK                            R18 K13 ["Frame"]
+      103 DUPTABLE                         R19 K53 [{["AnchorPoint"], ["Position"], ["Size"], ["BorderSizePixel"] = 0, ["BackgroundColor3"]}]
+      104 GETIMPORT                        R20 K26 [Vector2.new]
+      106 JUMPIFNOT                        R8 ; [+2]
+      107 LOADN                            R21 1
+      108 JUMP                             ; [+1]
+      109 LOADN                            R21 0
+      110 LOADN                            R22 0
+      111 CALL                             R20 2 1
+      112 SETTABLEKS                       R20 R19 K15 ["AnchorPoint"]
+      114 GETIMPORT                        R20 K55 [UDim2.fromScale]
+      116 JUMPIFNOT                        R8 ; [+2]
+      117 LOADN                            R21 1
+      118 JUMP                             ; [+1]
+      119 LOADN                            R21 0
+      120 LOADN                            R22 1
+      121 CALL                             R20 2 1
+      122 SETTABLEKS                       R20 R19 K5 ["Position"]
+      124 GETIMPORT                        R20 K56 [UDim2.new]
+      126 MOVE                             R21 R10
+      127 LOADN                            R22 0
+      128 LOADN                            R23 0
+      129 LOADN                            R24 1
+      130 CALL                             R20 4 1
+      131 SETTABLEKS                       R20 R19 K14 ["Size"]
+      133 GETTABLEKS                       R20 R3 K57 ["lineColor"]
+      135 SETTABLEKS                       R20 R19 K52 ["BackgroundColor3"]
+      137 CALL                             R17 2 1
+      138 ORK                              R16 R17 K51 []
+      139 SETTABLEKS                       R16 R15 K28 ["Tick"]
+      141 JUMPIFNOT                        R8 ; [+38]
+      142 GETUPVAL                         R16 1
+      143 GETTABLEKS                       R16 R16 K12 ["createElement"]
+      145 LOADK                            R17 K13 ["Frame"]
+      146 DUPTABLE                         R18 K58 [{["Position"], ["Size"], ["AnchorPoint"], ["BorderSizePixel"] = 0, ["BackgroundColor3"], ["BackgroundTransparency"]}]
+      147 GETIMPORT                        R19 K55 [UDim2.fromScale]
+      149 LOADN                            R20 1
+      150 LOADN                            R21 1
+      151 CALL                             R19 2 1
+      152 SETTABLEKS                       R19 R18 K5 ["Position"]
+      154 GETIMPORT                        R19 K56 [UDim2.new]
+      156 LOADN                            R20 50
+      157 LOADN                            R21 0
+      158 LOADN                            R22 0
+      159 LOADN                            R23 1
+      160 CALL                             R19 4 1
+      161 SETTABLEKS                       R19 R18 K14 ["Size"]
+      163 GETIMPORT                        R19 K26 [Vector2.new]
+      165 LOADN                            R20 0
+      166 LOADN                            R21 0
+      167 CALL                             R19 2 1
+      168 SETTABLEKS                       R19 R18 K15 ["AnchorPoint"]
+      170 GETTABLEKS                       R19 R3 K57 ["lineColor"]
+      172 SETTABLEKS                       R19 R18 K52 ["BackgroundColor3"]
+      174 GETTABLEKS                       R19 R3 K59 ["lowerTransparency"]
+      176 SETTABLEKS                       R19 R18 K16 ["BackgroundTransparency"]
+      178 CALL                             R16 2 1
+      179 JUMPIF                           R16 ; [+1]
+      180 LOADNIL                          R16
+      181 SETTABLEKS                       R16 R15 K29 ["Line"]
+      183 CALL                             R12 3 -1
+      184 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

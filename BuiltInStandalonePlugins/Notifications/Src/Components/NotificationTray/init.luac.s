@@ -387,22 +387,20 @@ PROTO_16:
        21 GETTABLEKS                       R4 R4 K0 ["createElement"]
        23 GETUPVAL                         R5 2
        24 DUPTABLE                         R6 K7 [{"Position", "AnchorPoint"}]
-       25 GETIMPORT                        R7 K10 [UDim2.new]
+       25 GETIMPORT                        R7 K10 [UDim2.fromScale]
        27 LOADK                            R8 K11 [0.5]
-       28 LOADN                            R9 0
-       29 LOADK                            R10 K11 [0.5]
-       30 LOADN                            R11 0
-       31 CALL                             R7 4 1
-       32 SETTABLEKS                       R7 R6 K5 ["Position"]
-       34 GETIMPORT                        R7 K13 [Vector2.new]
-       36 LOADK                            R8 K11 [0.5]
-       37 LOADK                            R9 K11 [0.5]
-       38 CALL                             R7 2 1
-       39 SETTABLEKS                       R7 R6 K6 ["AnchorPoint"]
-       41 CALL                             R4 2 -1
-       42 SETLIST                          R3 R4 -1 [1]
-       44 CALL                             R0 3 -1
-       45 RETURN                           R0 -1
+       28 LOADK                            R9 K11 [0.5]
+       29 CALL                             R7 2 1
+       30 SETTABLEKS                       R7 R6 K5 ["Position"]
+       32 GETIMPORT                        R7 K14 [Vector2.new]
+       34 LOADK                            R8 K11 [0.5]
+       35 LOADK                            R9 K11 [0.5]
+       36 CALL                             R7 2 1
+       37 SETTABLEKS                       R7 R6 K6 ["AnchorPoint"]
+       39 CALL                             R4 2 -1
+       40 SETLIST                          R3 R4 -1 [1]
+       42 CALL                             R0 3 -1
+       43 RETURN                           R0 -1
 
 PROTO_17:
         0 GETUPVAL                         R0 0

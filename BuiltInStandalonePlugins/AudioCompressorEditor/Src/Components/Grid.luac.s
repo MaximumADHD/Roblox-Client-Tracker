@@ -149,16 +149,14 @@ PROTO_1:
        24 LOADN                            R9 0
        25 CALL                             R5 4 1
        26 SETTABLEKS                       R5 R4 K6 ["Position"]
-       28 GETIMPORT                        R5 K12 [UDim2.new]
+       28 GETIMPORT                        R5 K14 [UDim2.fromScale]
        30 LOADN                            R6 1
-       31 LOADN                            R7 0
-       32 LOADN                            R8 1
-       33 LOADN                            R9 0
-       34 CALL                             R5 4 1
-       35 SETTABLEKS                       R5 R4 K7 ["Size"]
-       37 MOVE                             R5 R1
-       38 CALL                             R2 3 -1
-       39 RETURN                           R2 -1
+       31 LOADN                            R7 1
+       32 CALL                             R5 2 1
+       33 SETTABLEKS                       R5 R4 K7 ["Size"]
+       35 MOVE                             R5 R1
+       36 CALL                             R2 3 -1
+       37 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

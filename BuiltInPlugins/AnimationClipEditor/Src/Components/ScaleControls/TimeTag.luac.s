@@ -22,42 +22,40 @@ PROTO_0:
        35 GETTABLEKS                       R12 R12 K7 ["createElement"]
        37 LOADK                            R13 K17 ["TextLabel"]
        38 DUPTABLE                         R14 K26 [{["BackgroundTransparency"] = 1, ["Position"], ["AnchorPoint"], ["Size"], ["TextXAlignment"], ["TextYAlignment"], ["Text"], ["TextColor3"], ["TextSize"], ["Font"]}]
-       39 GETIMPORT                        R15 K29 [UDim2.new]
+       39 GETIMPORT                        R15 K29 [UDim2.fromScale]
        41 LOADK                            R16 K30 [0.5]
-       42 LOADN                            R17 0
-       43 LOADK                            R18 K30 [0.5]
-       44 LOADN                            R19 0
-       45 CALL                             R15 4 1
-       46 SETTABLEKS                       R15 R14 K2 ["Position"]
-       48 GETIMPORT                        R15 K32 [Vector2.new]
-       50 LOADK                            R16 K30 [0.5]
-       51 LOADK                            R17 K30 [0.5]
-       52 CALL                             R15 2 1
-       53 SETTABLEKS                       R15 R14 K4 ["AnchorPoint"]
-       55 GETIMPORT                        R15 K29 [UDim2.new]
-       57 LOADN                            R16 1
-       58 LOADN                            R17 -4
-       59 LOADN                            R18 1
-       60 LOADN                            R19 -2
-       61 CALL                             R15 4 1
-       62 SETTABLEKS                       R15 R14 K3 ["Size"]
-       64 GETIMPORT                        R15 K35 [Enum.TextXAlignment.Center]
-       66 SETTABLEKS                       R15 R14 K20 ["TextXAlignment"]
-       68 GETIMPORT                        R15 K36 [Enum.TextYAlignment.Center]
-       70 SETTABLEKS                       R15 R14 K21 ["TextYAlignment"]
-       72 SETTABLEKS                       R6 R14 K22 ["Text"]
-       74 GETTABLEKS                       R15 R2 K14 ["scaleControlsTheme"]
-       76 GETTABLEKS                       R15 R15 K37 ["textColor"]
-       78 SETTABLEKS                       R15 R14 K23 ["TextColor3"]
-       80 GETTABLEKS                       R15 R2 K14 ["scaleControlsTheme"]
-       82 GETTABLEKS                       R15 R15 K38 ["textSize"]
-       84 SETTABLEKS                       R15 R14 K24 ["TextSize"]
-       86 GETTABLEKS                       R15 R2 K39 ["font"]
-       88 SETTABLEKS                       R15 R14 K25 ["Font"]
-       90 CALL                             R12 2 1
-       91 SETTABLEKS                       R12 R11 K5 ["Time"]
-       93 CALL                             R8 3 -1
-       94 RETURN                           R8 -1
+       42 LOADK                            R17 K30 [0.5]
+       43 CALL                             R15 2 1
+       44 SETTABLEKS                       R15 R14 K2 ["Position"]
+       46 GETIMPORT                        R15 K33 [Vector2.new]
+       48 LOADK                            R16 K30 [0.5]
+       49 LOADK                            R17 K30 [0.5]
+       50 CALL                             R15 2 1
+       51 SETTABLEKS                       R15 R14 K4 ["AnchorPoint"]
+       53 GETIMPORT                        R15 K34 [UDim2.new]
+       55 LOADN                            R16 1
+       56 LOADN                            R17 -4
+       57 LOADN                            R18 1
+       58 LOADN                            R19 -2
+       59 CALL                             R15 4 1
+       60 SETTABLEKS                       R15 R14 K3 ["Size"]
+       62 GETIMPORT                        R15 K37 [Enum.TextXAlignment.Center]
+       64 SETTABLEKS                       R15 R14 K20 ["TextXAlignment"]
+       66 GETIMPORT                        R15 K38 [Enum.TextYAlignment.Center]
+       68 SETTABLEKS                       R15 R14 K21 ["TextYAlignment"]
+       70 SETTABLEKS                       R6 R14 K22 ["Text"]
+       72 GETTABLEKS                       R15 R2 K14 ["scaleControlsTheme"]
+       74 GETTABLEKS                       R15 R15 K39 ["textColor"]
+       76 SETTABLEKS                       R15 R14 K23 ["TextColor3"]
+       78 GETTABLEKS                       R15 R2 K14 ["scaleControlsTheme"]
+       80 GETTABLEKS                       R15 R15 K40 ["textSize"]
+       82 SETTABLEKS                       R15 R14 K24 ["TextSize"]
+       84 GETTABLEKS                       R15 R2 K41 ["font"]
+       86 SETTABLEKS                       R15 R14 K25 ["Font"]
+       88 CALL                             R12 2 1
+       89 SETTABLEKS                       R12 R11 K5 ["Time"]
+       91 CALL                             R8 3 -1
+       92 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

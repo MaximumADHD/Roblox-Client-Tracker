@@ -49,38 +49,40 @@ PROTO_1:
        18 GETIMPORT                        R6 K18 [UDim2.new]
        20 LOADN                            R7 0
        21 LOADN                            R8 0
-       22 CALL                             R6 2 1
-       23 SETTABLEKS                       R6 R5 K9 ["CanvasSize"]
-       25 GETIMPORT                        R6 K19 [Enum.ScrollingDirection.Y]
-       27 SETTABLEKS                       R6 R5 K10 ["ScrollingDirection"]
-       29 SETTABLEKS                       R5 R4 K6 ["scroll"]
-       31 GETUPVAL                         R6 0
-       32 GETTABLEKS                       R6 R6 K20 ["Children"]
-       34 GETTABLEKS                       R6 R6 K21 ["count"]
-       36 MOVE                             R7 R1
-       37 CALL                             R6 1 1
-       38 JUMPIFEQKN                       R6 K22 [0] ; [+11]
-       40 GETUPVAL                         R5 0
-       41 GETTABLEKS                       R5 R5 K1 ["createElement"]
-       43 GETUPVAL                         R6 1
-       44 GETTABLEKS                       R6 R6 K23 ["View"]
-       46 DUPTABLE                         R7 K25 [{["tag"] = "col size-full-0 auto-y"}]
-       47 MOVE                             R8 R1
-       48 CALL                             R5 3 1
-       49 JUMP                             ; [+14]
-       50 GETUPVAL                         R5 0
-       51 GETTABLEKS                       R5 R5 K1 ["createElement"]
-       53 GETUPVAL                         R6 1
-       54 GETTABLEKS                       R6 R6 K23 ["View"]
-       56 DUPTABLE                         R7 K27 [{["tag"] = "col align-y-center size-full"}]
-       57 GETUPVAL                         R8 0
-       58 GETTABLEKS                       R8 R8 K1 ["createElement"]
-       60 GETUPVAL                         R9 2
-       61 MOVE                             R10 R0
-       62 CALL                             R8 2 -1
-       63 CALL                             R5 -1 1
-       64 CALL                             R2 3 -1
-       65 RETURN                           R2 -1
+       22 LOADN                            R9 0
+       23 LOADN                            R10 0
+       24 CALL                             R6 4 1
+       25 SETTABLEKS                       R6 R5 K9 ["CanvasSize"]
+       27 GETIMPORT                        R6 K19 [Enum.ScrollingDirection.Y]
+       29 SETTABLEKS                       R6 R5 K10 ["ScrollingDirection"]
+       31 SETTABLEKS                       R5 R4 K6 ["scroll"]
+       33 GETUPVAL                         R6 0
+       34 GETTABLEKS                       R6 R6 K20 ["Children"]
+       36 GETTABLEKS                       R6 R6 K21 ["count"]
+       38 MOVE                             R7 R1
+       39 CALL                             R6 1 1
+       40 JUMPIFEQKN                       R6 K22 [0] ; [+11]
+       42 GETUPVAL                         R5 0
+       43 GETTABLEKS                       R5 R5 K1 ["createElement"]
+       45 GETUPVAL                         R6 1
+       46 GETTABLEKS                       R6 R6 K23 ["View"]
+       48 DUPTABLE                         R7 K25 [{["tag"] = "col size-full-0 auto-y"}]
+       49 MOVE                             R8 R1
+       50 CALL                             R5 3 1
+       51 JUMP                             ; [+14]
+       52 GETUPVAL                         R5 0
+       53 GETTABLEKS                       R5 R5 K1 ["createElement"]
+       55 GETUPVAL                         R6 1
+       56 GETTABLEKS                       R6 R6 K23 ["View"]
+       58 DUPTABLE                         R7 K27 [{["tag"] = "col align-y-center size-full"}]
+       59 GETUPVAL                         R8 0
+       60 GETTABLEKS                       R8 R8 K1 ["createElement"]
+       62 GETUPVAL                         R9 2
+       63 MOVE                             R10 R0
+       64 CALL                             R8 2 -1
+       65 CALL                             R5 -1 1
+       66 CALL                             R2 3 -1
+       67 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

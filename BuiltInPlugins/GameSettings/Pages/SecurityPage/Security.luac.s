@@ -863,156 +863,152 @@ PROTO_38:
        46 GETTABLEKS                       R16 R16 K21 ["Axis"]
        48 GETTABLEKS                       R16 R16 K22 ["Vertical"]
        50 SETTABLEKS                       R16 R15 K16 ["axis"]
-       52 GETIMPORT                        R16 K24 [UDim2.new]
+       52 GETIMPORT                        R16 K25 [UDim2.fromScale]
        54 LOADN                            R17 1
        55 LOADN                            R18 0
-       56 LOADN                            R19 0
-       57 LOADN                            R20 0
-       58 CALL                             R16 4 1
-       59 SETTABLEKS                       R16 R15 K17 ["minimumSize"]
-       61 GETIMPORT                        R16 K26 [UDim.new]
-       63 LOADN                            R17 0
-       64 GETTABLEKS                       R18 R1 K27 ["settingsPage"]
-       66 GETTABLEKS                       R18 R18 K28 ["headerPadding"]
-       68 CALL                             R16 2 1
-       69 SETTABLEKS                       R16 R15 K18 ["contentPadding"]
-       71 NEWTABLE                         R16 2 1
-       73 GETUPVAL                         R18 3
-       74 GETTABLEKS                       R18 R18 K12 ["createElement"]
-       76 LOADK                            R19 K29 ["ImageButton"]
-       77 NEWTABLE                         R20 8 0
-       79 GETIMPORT                        R21 K24 [UDim2.new]
-       81 LOADN                            R22 0
-       82 GETTABLEKS                       R23 R1 K30 ["backButton"]
-       84 GETTABLEKS                       R23 R23 K31 ["size"]
-       86 LOADN                            R24 0
-       87 GETTABLEKS                       R25 R1 K30 ["backButton"]
-       89 GETTABLEKS                       R25 R25 K31 ["size"]
-       91 CALL                             R21 4 1
-       92 SETTABLEKS                       R21 R20 K32 ["Size"]
-       94 LOADN                            R21 0
-       95 SETTABLEKS                       R21 R20 K13 ["LayoutOrder"]
-       97 GETTABLEKS                       R21 R1 K30 ["backButton"]
-       99 GETTABLEKS                       R21 R21 K33 ["image"]
-      101 SETTABLEKS                       R21 R20 K34 ["Image"]
-      103 LOADN                            R21 1
-      104 SETTABLEKS                       R21 R20 K14 ["BackgroundTransparency"]
-      106 GETUPVAL                         R21 3
-      107 GETTABLEKS                       R21 R21 K35 ["Event"]
-      109 GETTABLEKS                       R21 R21 K36 ["Activated"]
-      111 SETTABLE                         R11 R20 R21
-      112 NEWTABLE                         R21 0 1
-      114 GETUPVAL                         R22 3
-      115 GETTABLEKS                       R22 R22 K12 ["createElement"]
-      117 GETUPVAL                         R23 5
-      118 DUPTABLE                         R24 K39 [{["Cursor"] = "PointingHand"}]
-      119 CALL                             R22 2 -1
-      120 SETLIST                          R21 R22 -1 [1]
-      122 CALL                             R18 3 1
-      123 SETTABLEKS                       R18 R16 K40 ["BackButton"]
-      125 GETUPVAL                         R17 3
-      126 GETTABLEKS                       R17 R17 K12 ["createElement"]
-      128 GETUPVAL                         R18 6
-      129 DUPTABLE                         R19 K41 [{["LayoutOrder"] = 1}]
-      130 CALL                             R17 2 1
-      131 SETLIST                          R16 R17 1 [1]
-      133 GETUPVAL                         R18 3
-      134 GETTABLEKS                       R18 R18 K12 ["createElement"]
-      136 GETUPVAL                         R19 7
-      137 DUPTABLE                         R20 K44 [{["Title"], ["LayoutOrder"] = 2}]
-      138 LOADK                            R23 K45 ["Security"]
-      139 LOADK                            R24 K46 ["TitleEditSecret"]
-      140 NAMECALL                         R21 R2 K47 ["getText"]
-      142 CALL                             R21 3 1
-      143 SETTABLEKS                       R21 R20 K42 ["Title"]
-      145 CALL                             R18 2 1
-      146 SETTABLEKS                       R18 R16 K48 ["Header"]
-      148 CALL                             R13 3 1
-      149 SETTABLEKS                       R13 R12 K7 ["HeaderFrame"]
-      151 GETUPVAL                         R13 3
-      152 GETTABLEKS                       R13 R13 K12 ["createElement"]
-      154 GETUPVAL                         R14 8
-      155 DUPTABLE                         R15 K49 [{"LayoutOrder", "Title"}]
-      156 NAMECALL                         R16 R3 K20 ["getNextOrder"]
-      158 CALL                             R16 1 1
-      159 SETTABLEKS                       R16 R15 K13 ["LayoutOrder"]
-      161 LOADK                            R18 K45 ["Security"]
-      162 LOADK                            R19 K50 ["SecretNameLabel"]
-      163 NAMECALL                         R16 R2 K47 ["getText"]
-      165 CALL                             R16 3 1
-      166 SETTABLEKS                       R16 R15 K42 ["Title"]
-      168 DUPTABLE                         R16 K52 [{"TextBox"}]
-      169 GETUPVAL                         R17 3
-      170 GETTABLEKS                       R17 R17 K12 ["createElement"]
-      172 GETUPVAL                         R18 9
-      173 DUPTABLE                         R19 K56 [{"ErrorText", "OnTextChanged", "Text"}]
-      174 GETTABLEKS                       R20 R0 K57 ["EditSecretFormNameError"]
-      176 SETTABLEKS                       R20 R19 K53 ["ErrorText"]
-      178 SETTABLEKS                       R8 R19 K54 ["OnTextChanged"]
-      180 SETTABLEKS                       R5 R19 K55 ["Text"]
-      182 CALL                             R17 2 1
-      183 SETTABLEKS                       R17 R16 K51 ["TextBox"]
-      185 CALL                             R13 3 1
-      186 SETTABLEKS                       R13 R12 K8 ["Name"]
-      188 GETUPVAL                         R13 3
-      189 GETTABLEKS                       R13 R13 K12 ["createElement"]
-      191 GETUPVAL                         R14 8
-      192 DUPTABLE                         R15 K49 [{"LayoutOrder", "Title"}]
-      193 NAMECALL                         R16 R3 K20 ["getNextOrder"]
-      195 CALL                             R16 1 1
-      196 SETTABLEKS                       R16 R15 K13 ["LayoutOrder"]
-      198 LOADK                            R18 K45 ["Security"]
-      199 LOADK                            R19 K58 ["SecretDomainLabel"]
-      200 NAMECALL                         R16 R2 K47 ["getText"]
-      202 CALL                             R16 3 1
-      203 SETTABLEKS                       R16 R15 K42 ["Title"]
-      205 DUPTABLE                         R16 K52 [{"TextBox"}]
-      206 GETUPVAL                         R17 3
-      207 GETTABLEKS                       R17 R17 K12 ["createElement"]
-      209 GETUPVAL                         R18 9
-      210 DUPTABLE                         R19 K56 [{"ErrorText", "OnTextChanged", "Text"}]
-      211 GETTABLEKS                       R20 R0 K59 ["EditSecretFormDomainError"]
-      213 SETTABLEKS                       R20 R19 K53 ["ErrorText"]
-      215 SETTABLEKS                       R10 R19 K54 ["OnTextChanged"]
-      217 SETTABLEKS                       R7 R19 K55 ["Text"]
-      219 CALL                             R17 2 1
-      220 SETTABLEKS                       R17 R16 K51 ["TextBox"]
-      222 CALL                             R13 3 1
-      223 SETTABLEKS                       R13 R12 K9 ["Domain"]
-      225 GETUPVAL                         R13 3
-      226 GETTABLEKS                       R13 R13 K12 ["createElement"]
-      228 GETUPVAL                         R14 8
-      229 DUPTABLE                         R15 K49 [{"LayoutOrder", "Title"}]
-      230 NAMECALL                         R16 R3 K20 ["getNextOrder"]
-      232 CALL                             R16 1 1
-      233 SETTABLEKS                       R16 R15 K13 ["LayoutOrder"]
-      235 LOADK                            R18 K45 ["Security"]
-      236 LOADK                            R19 K60 ["SecretNewValueLabel"]
-      237 NAMECALL                         R16 R2 K47 ["getText"]
-      239 CALL                             R16 3 1
-      240 SETTABLEKS                       R16 R15 K42 ["Title"]
-      242 DUPTABLE                         R16 K52 [{"TextBox"}]
-      243 GETUPVAL                         R17 3
-      244 GETTABLEKS                       R17 R17 K12 ["createElement"]
-      246 GETUPVAL                         R18 9
-      247 DUPTABLE                         R19 K64 [{["ErrorText"] = , ["OnTextChanged"], ["Text"], ["PlaceholderText"], ["BottomText"]}]
-      248 SETTABLEKS                       R9 R19 K54 ["OnTextChanged"]
-      250 SETTABLEKS                       R6 R19 K55 ["Text"]
-      252 LOADK                            R22 K45 ["Security"]
-      253 LOADK                            R23 K65 ["PlaceholderTextSecretNewValueInput"]
-      254 NAMECALL                         R20 R2 K47 ["getText"]
-      256 CALL                             R20 3 1
-      257 SETTABLEKS                       R20 R19 K62 ["PlaceholderText"]
-      259 LOADK                            R22 K45 ["Security"]
-      260 LOADK                            R23 K66 ["BottomTextSecretNewValueInput"]
-      261 NAMECALL                         R20 R2 K47 ["getText"]
-      263 CALL                             R20 3 1
-      264 SETTABLEKS                       R20 R19 K63 ["BottomText"]
-      266 CALL                             R17 2 1
-      267 SETTABLEKS                       R17 R16 K51 ["TextBox"]
-      269 CALL                             R13 3 1
-      270 SETTABLEKS                       R13 R12 K10 ["NewValue"]
-      272 RETURN                           R12 1
+       56 CALL                             R16 2 1
+       57 SETTABLEKS                       R16 R15 K17 ["minimumSize"]
+       59 GETIMPORT                        R16 K27 [UDim.new]
+       61 LOADN                            R17 0
+       62 GETTABLEKS                       R18 R1 K28 ["settingsPage"]
+       64 GETTABLEKS                       R18 R18 K29 ["headerPadding"]
+       66 CALL                             R16 2 1
+       67 SETTABLEKS                       R16 R15 K18 ["contentPadding"]
+       69 NEWTABLE                         R16 2 1
+       71 GETUPVAL                         R18 3
+       72 GETTABLEKS                       R18 R18 K12 ["createElement"]
+       74 LOADK                            R19 K30 ["ImageButton"]
+       75 NEWTABLE                         R20 8 0
+       77 GETIMPORT                        R21 K32 [UDim2.fromOffset]
+       79 GETTABLEKS                       R22 R1 K33 ["backButton"]
+       81 GETTABLEKS                       R22 R22 K34 ["size"]
+       83 GETTABLEKS                       R23 R1 K33 ["backButton"]
+       85 GETTABLEKS                       R23 R23 K34 ["size"]
+       87 CALL                             R21 2 1
+       88 SETTABLEKS                       R21 R20 K35 ["Size"]
+       90 LOADN                            R21 0
+       91 SETTABLEKS                       R21 R20 K13 ["LayoutOrder"]
+       93 GETTABLEKS                       R21 R1 K33 ["backButton"]
+       95 GETTABLEKS                       R21 R21 K36 ["image"]
+       97 SETTABLEKS                       R21 R20 K37 ["Image"]
+       99 LOADN                            R21 1
+      100 SETTABLEKS                       R21 R20 K14 ["BackgroundTransparency"]
+      102 GETUPVAL                         R21 3
+      103 GETTABLEKS                       R21 R21 K38 ["Event"]
+      105 GETTABLEKS                       R21 R21 K39 ["Activated"]
+      107 SETTABLE                         R11 R20 R21
+      108 NEWTABLE                         R21 0 1
+      110 GETUPVAL                         R22 3
+      111 GETTABLEKS                       R22 R22 K12 ["createElement"]
+      113 GETUPVAL                         R23 5
+      114 DUPTABLE                         R24 K42 [{["Cursor"] = "PointingHand"}]
+      115 CALL                             R22 2 -1
+      116 SETLIST                          R21 R22 -1 [1]
+      118 CALL                             R18 3 1
+      119 SETTABLEKS                       R18 R16 K43 ["BackButton"]
+      121 GETUPVAL                         R17 3
+      122 GETTABLEKS                       R17 R17 K12 ["createElement"]
+      124 GETUPVAL                         R18 6
+      125 DUPTABLE                         R19 K44 [{["LayoutOrder"] = 1}]
+      126 CALL                             R17 2 1
+      127 SETLIST                          R16 R17 1 [1]
+      129 GETUPVAL                         R18 3
+      130 GETTABLEKS                       R18 R18 K12 ["createElement"]
+      132 GETUPVAL                         R19 7
+      133 DUPTABLE                         R20 K47 [{["Title"], ["LayoutOrder"] = 2}]
+      134 LOADK                            R23 K48 ["Security"]
+      135 LOADK                            R24 K49 ["TitleEditSecret"]
+      136 NAMECALL                         R21 R2 K50 ["getText"]
+      138 CALL                             R21 3 1
+      139 SETTABLEKS                       R21 R20 K45 ["Title"]
+      141 CALL                             R18 2 1
+      142 SETTABLEKS                       R18 R16 K51 ["Header"]
+      144 CALL                             R13 3 1
+      145 SETTABLEKS                       R13 R12 K7 ["HeaderFrame"]
+      147 GETUPVAL                         R13 3
+      148 GETTABLEKS                       R13 R13 K12 ["createElement"]
+      150 GETUPVAL                         R14 8
+      151 DUPTABLE                         R15 K52 [{"LayoutOrder", "Title"}]
+      152 NAMECALL                         R16 R3 K20 ["getNextOrder"]
+      154 CALL                             R16 1 1
+      155 SETTABLEKS                       R16 R15 K13 ["LayoutOrder"]
+      157 LOADK                            R18 K48 ["Security"]
+      158 LOADK                            R19 K53 ["SecretNameLabel"]
+      159 NAMECALL                         R16 R2 K50 ["getText"]
+      161 CALL                             R16 3 1
+      162 SETTABLEKS                       R16 R15 K45 ["Title"]
+      164 DUPTABLE                         R16 K55 [{"TextBox"}]
+      165 GETUPVAL                         R17 3
+      166 GETTABLEKS                       R17 R17 K12 ["createElement"]
+      168 GETUPVAL                         R18 9
+      169 DUPTABLE                         R19 K59 [{"ErrorText", "OnTextChanged", "Text"}]
+      170 GETTABLEKS                       R20 R0 K60 ["EditSecretFormNameError"]
+      172 SETTABLEKS                       R20 R19 K56 ["ErrorText"]
+      174 SETTABLEKS                       R8 R19 K57 ["OnTextChanged"]
+      176 SETTABLEKS                       R5 R19 K58 ["Text"]
+      178 CALL                             R17 2 1
+      179 SETTABLEKS                       R17 R16 K54 ["TextBox"]
+      181 CALL                             R13 3 1
+      182 SETTABLEKS                       R13 R12 K8 ["Name"]
+      184 GETUPVAL                         R13 3
+      185 GETTABLEKS                       R13 R13 K12 ["createElement"]
+      187 GETUPVAL                         R14 8
+      188 DUPTABLE                         R15 K52 [{"LayoutOrder", "Title"}]
+      189 NAMECALL                         R16 R3 K20 ["getNextOrder"]
+      191 CALL                             R16 1 1
+      192 SETTABLEKS                       R16 R15 K13 ["LayoutOrder"]
+      194 LOADK                            R18 K48 ["Security"]
+      195 LOADK                            R19 K61 ["SecretDomainLabel"]
+      196 NAMECALL                         R16 R2 K50 ["getText"]
+      198 CALL                             R16 3 1
+      199 SETTABLEKS                       R16 R15 K45 ["Title"]
+      201 DUPTABLE                         R16 K55 [{"TextBox"}]
+      202 GETUPVAL                         R17 3
+      203 GETTABLEKS                       R17 R17 K12 ["createElement"]
+      205 GETUPVAL                         R18 9
+      206 DUPTABLE                         R19 K59 [{"ErrorText", "OnTextChanged", "Text"}]
+      207 GETTABLEKS                       R20 R0 K62 ["EditSecretFormDomainError"]
+      209 SETTABLEKS                       R20 R19 K56 ["ErrorText"]
+      211 SETTABLEKS                       R10 R19 K57 ["OnTextChanged"]
+      213 SETTABLEKS                       R7 R19 K58 ["Text"]
+      215 CALL                             R17 2 1
+      216 SETTABLEKS                       R17 R16 K54 ["TextBox"]
+      218 CALL                             R13 3 1
+      219 SETTABLEKS                       R13 R12 K9 ["Domain"]
+      221 GETUPVAL                         R13 3
+      222 GETTABLEKS                       R13 R13 K12 ["createElement"]
+      224 GETUPVAL                         R14 8
+      225 DUPTABLE                         R15 K52 [{"LayoutOrder", "Title"}]
+      226 NAMECALL                         R16 R3 K20 ["getNextOrder"]
+      228 CALL                             R16 1 1
+      229 SETTABLEKS                       R16 R15 K13 ["LayoutOrder"]
+      231 LOADK                            R18 K48 ["Security"]
+      232 LOADK                            R19 K63 ["SecretNewValueLabel"]
+      233 NAMECALL                         R16 R2 K50 ["getText"]
+      235 CALL                             R16 3 1
+      236 SETTABLEKS                       R16 R15 K45 ["Title"]
+      238 DUPTABLE                         R16 K55 [{"TextBox"}]
+      239 GETUPVAL                         R17 3
+      240 GETTABLEKS                       R17 R17 K12 ["createElement"]
+      242 GETUPVAL                         R18 9
+      243 DUPTABLE                         R19 K67 [{["ErrorText"] = , ["OnTextChanged"], ["Text"], ["PlaceholderText"], ["BottomText"]}]
+      244 SETTABLEKS                       R9 R19 K57 ["OnTextChanged"]
+      246 SETTABLEKS                       R6 R19 K58 ["Text"]
+      248 LOADK                            R22 K48 ["Security"]
+      249 LOADK                            R23 K68 ["PlaceholderTextSecretNewValueInput"]
+      250 NAMECALL                         R20 R2 K50 ["getText"]
+      252 CALL                             R20 3 1
+      253 SETTABLEKS                       R20 R19 K65 ["PlaceholderText"]
+      255 LOADK                            R22 K48 ["Security"]
+      256 LOADK                            R23 K69 ["BottomTextSecretNewValueInput"]
+      257 NAMECALL                         R20 R2 K50 ["getText"]
+      259 CALL                             R20 3 1
+      260 SETTABLEKS                       R20 R19 K66 ["BottomText"]
+      262 CALL                             R17 2 1
+      263 SETTABLEKS                       R17 R16 K54 ["TextBox"]
+      265 CALL                             R13 3 1
+      266 SETTABLEKS                       R13 R12 K10 ["NewValue"]
+      268 RETURN                           R12 1
 
 PROTO_39:
         0 GETUPVAL                         R0 0

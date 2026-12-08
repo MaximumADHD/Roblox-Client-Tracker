@@ -25,22 +25,24 @@ PROTO_1:
        12 LOADK                            R3 K6 ["TextureGenerator"]
        13 SETTABLEKS                       R3 R2 K7 ["Name"]
        15 GETIMPORT                        R3 K9 [game]
-       17 GETTABLEKS                       R3 R3 K10 ["CoreGui"]
-       19 SETTABLEKS                       R3 R2 K11 ["Parent"]
-       21 SETTABLEKS                       R2 R1 K12 ["_layerCollector"]
-       23 GETUPVAL                         R3 1
-       24 GETTABLEKS                       R3 R3 K13 ["createRoot"]
-       26 GETTABLEKS                       R4 R1 K12 ["_layerCollector"]
-       28 CALL                             R3 1 1
-       29 SETTABLEKS                       R3 R1 K14 ["_root"]
-       31 GETUPVAL                         R3 1
-       32 GETTABLEKS                       R3 R3 K15 ["act"]
-       34 NEWCLOSURE                       R4 P0
-       35 CAPTURE                          VAL R1
-       36 CAPTURE                          UPVAL U2
-       37 CAPTURE                          VAL R0
-       38 CALL                             R3 1 0
-       39 RETURN                           R1 1
+       17 LOADK                            R5 K10 ["CoreGui"]
+       18 NAMECALL                         R3 R3 K11 ["GetService"]
+       20 CALL                             R3 2 1
+       21 SETTABLEKS                       R3 R2 K12 ["Parent"]
+       23 SETTABLEKS                       R2 R1 K13 ["_layerCollector"]
+       25 GETUPVAL                         R3 1
+       26 GETTABLEKS                       R3 R3 K14 ["createRoot"]
+       28 GETTABLEKS                       R4 R1 K13 ["_layerCollector"]
+       30 CALL                             R3 1 1
+       31 SETTABLEKS                       R3 R1 K15 ["_root"]
+       33 GETUPVAL                         R3 1
+       34 GETTABLEKS                       R3 R3 K16 ["act"]
+       36 NEWCLOSURE                       R4 P0
+       37 CAPTURE                          VAL R1
+       38 CAPTURE                          UPVAL U2
+       39 CAPTURE                          VAL R0
+       40 CALL                             R3 1 0
+       41 RETURN                           R1 1
 
 PROTO_2:
         0 GETTABLEKS                       R1 R0 K0 ["_layerCollector"]
@@ -121,50 +123,28 @@ PROTO_4:
 
 PROTO_5:
         0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 GETTABLEKS                       R2 R2 K0 ["X"]
-        4 GETUPVAL                         R3 1
-        5 GETTABLEKS                       R3 R3 K1 ["Y"]
-        7 LOADN                            R4 0
-        8 LOADB                            R5 1
-        9 GETUPVAL                         R6 2
-       10 GETTABLEKS                       R6 R6 K2 ["_layerCollector"]
-       12 LOADN                            R7 0
-       13 NAMECALL                         R0 R0 K3 ["SendMouseButtonEvent"]
-       15 CALL                             R0 7 0
-       16 GETUPVAL                         R0 0
-       17 NAMECALL                         R0 R0 K4 ["WaitForInputEventsProcessed"]
-       19 CALL                             R0 1 0
-       20 GETUPVAL                         R0 0
-       21 GETUPVAL                         R2 1
-       22 GETTABLEKS                       R2 R2 K0 ["X"]
-       24 GETUPVAL                         R3 1
-       25 GETTABLEKS                       R3 R3 K1 ["Y"]
-       27 LOADN                            R4 0
-       28 LOADB                            R5 0
-       29 GETUPVAL                         R6 2
-       30 GETTABLEKS                       R6 R6 K2 ["_layerCollector"]
-       32 LOADN                            R7 0
-       33 NAMECALL                         R0 R0 K3 ["SendMouseButtonEvent"]
-       35 CALL                             R0 7 0
-       36 GETUPVAL                         R0 0
-       37 NAMECALL                         R0 R0 K4 ["WaitForInputEventsProcessed"]
-       39 CALL                             R0 1 0
-       40 RETURN                           R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["clickAt"]
+        3 GETUPVAL                         R1 1
+        4 DUPTABLE                         R2 K2 [{"window"}]
+        5 GETUPVAL                         R3 2
+        6 GETTABLEKS                       R3 R3 K3 ["_layerCollector"]
+        8 SETTABLEKS                       R3 R2 K1 ["window"]
+       10 CALL                             R0 2 0
+       11 RETURN                           R0 0
 
 PROTO_6:
-        0 GETTABLEKS                       R3 R1 K0 ["AbsolutePosition"]
-        2 GETTABLEKS                       R5 R1 K2 ["AbsoluteSize"]
-        4 DIVK                             R4 R5 K1 [2]
-        5 ADD                              R2 R3 R4
-        6 GETUPVAL                         R3 0
-        7 GETTABLEKS                       R3 R3 K3 ["act"]
-        9 NEWCLOSURE                       R4 P0
-       10 CAPTURE                          UPVAL U1
-       11 CAPTURE                          VAL R2
-       12 CAPTURE                          VAL R0
-       13 CALL                             R3 1 0
-       14 RETURN                           R0 0
+        0 GETUPVAL                         R2 0
+        1 GETTABLEKS                       R2 R2 K0 ["getCenter"]
+        3 MOVE                             R3 R1
+        4 CALL                             R2 1 1
+        5 GETUPVAL                         R3 1
+        6 GETTABLEKS                       R3 R3 K1 ["act"]
+        8 NEWCLOSURE                       R4 P0
+        9 CAPTURE                          UPVAL U0
+       10 CAPTURE                          VAL R2
+       11 CAPTURE                          VAL R0
+       12 CALL                             R3 1 0
+       13 RETURN                           R0 0
 
 PROTO_7:
         0 GETUPVAL                         R2 0
@@ -249,44 +229,45 @@ MAIN:
         9 GETTABLEKS                       R2 R0 K6 ["Packages"]
        11 GETTABLEKS                       R2 R2 K7 ["ReactRoblox"]
        13 CALL                             R1 1 1
-       14 GETIMPORT                        R2 K9 [game]
-       16 LOADK                            R4 K10 ["VirtualInputManager"]
-       17 NAMECALL                         R2 R2 K11 ["GetService"]
-       19 CALL                             R2 2 1
-       20 GETIMPORT                        R3 K5 [require]
-       22 GETTABLEKS                       R4 R0 K6 ["Packages"]
-       24 GETTABLEKS                       R4 R4 K12 ["Framework"]
-       26 CALL                             R3 1 1
-       27 GETTABLEKS                       R3 R3 K13 ["TestHelpers"]
-       29 GETTABLEKS                       R3 R3 K14 ["getContentRoot"]
-       31 GETIMPORT                        R4 K5 [require]
-       33 GETTABLEKS                       R5 R0 K15 ["RhodiumTests"]
-       35 GETTABLEKS                       R5 R5 K16 ["createMockContext"]
-       37 CALL                             R4 1 1
-       38 NEWTABLE                         R5 8 0
-       40 SETTABLEKS                       R5 R5 K17 ["__index"]
-       42 DUPCLOSURE                       R6 K18 [PROTO_1]
-       43 CAPTURE                          VAL R5
-       44 CAPTURE                          VAL R1
-       45 CAPTURE                          VAL R4
-       46 SETTABLEKS                       R6 R5 K19 ["new"]
-       48 DUPCLOSURE                       R6 K20 [PROTO_2]
-       49 SETTABLEKS                       R6 R5 K21 ["getLayerCollector"]
-       51 DUPCLOSURE                       R6 K22 [PROTO_3]
-       52 CAPTURE                          VAL R3
-       53 DUPCLOSURE                       R7 K23 [PROTO_4]
-       54 CAPTURE                          VAL R3
-       55 DUPCLOSURE                       R8 K24 [PROTO_6]
-       56 CAPTURE                          VAL R1
-       57 CAPTURE                          VAL R2
-       58 SETTABLEKS                       R8 R5 K25 ["clickElement"]
-       60 DUPCLOSURE                       R8 K26 [PROTO_7]
-       61 CAPTURE                          VAL R6
-       62 CAPTURE                          VAL R7
-       63 SETTABLEKS                       R8 R5 K27 ["clickPath"]
-       65 DUPCLOSURE                       R8 K28 [PROTO_8]
-       66 SETTABLEKS                       R8 R5 K29 ["clickInstance"]
-       68 DUPCLOSURE                       R8 K30 [PROTO_10]
-       69 CAPTURE                          VAL R1
-       70 SETTABLEKS                       R8 R5 K31 ["destroy"]
-       72 RETURN                           R5 1
+       14 GETIMPORT                        R2 K5 [require]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["Dev"]
+       20 GETTABLEKS                       R3 R3 K9 ["StudioTestingUtils"]
+       22 CALL                             R2 1 1
+       23 GETIMPORT                        R3 K5 [require]
+       25 GETTABLEKS                       R4 R0 K6 ["Packages"]
+       27 GETTABLEKS                       R4 R4 K10 ["Framework"]
+       29 CALL                             R3 1 1
+       30 GETTABLEKS                       R3 R3 K11 ["TestHelpers"]
+       32 GETTABLEKS                       R3 R3 K12 ["getContentRoot"]
+       34 GETIMPORT                        R4 K5 [require]
+       36 GETTABLEKS                       R5 R0 K13 ["RhodiumTests"]
+       38 GETTABLEKS                       R5 R5 K14 ["createMockContext"]
+       40 CALL                             R4 1 1
+       41 NEWTABLE                         R5 8 0
+       43 SETTABLEKS                       R5 R5 K15 ["__index"]
+       45 DUPCLOSURE                       R6 K16 [PROTO_1]
+       46 CAPTURE                          VAL R5
+       47 CAPTURE                          VAL R1
+       48 CAPTURE                          VAL R4
+       49 SETTABLEKS                       R6 R5 K17 ["new"]
+       51 DUPCLOSURE                       R6 K18 [PROTO_2]
+       52 SETTABLEKS                       R6 R5 K19 ["getLayerCollector"]
+       54 DUPCLOSURE                       R6 K20 [PROTO_3]
+       55 CAPTURE                          VAL R3
+       56 DUPCLOSURE                       R7 K21 [PROTO_4]
+       57 CAPTURE                          VAL R3
+       58 DUPCLOSURE                       R8 K22 [PROTO_6]
+       59 CAPTURE                          VAL R2
+       60 CAPTURE                          VAL R1
+       61 SETTABLEKS                       R8 R5 K23 ["clickElement"]
+       63 DUPCLOSURE                       R8 K24 [PROTO_7]
+       64 CAPTURE                          VAL R6
+       65 CAPTURE                          VAL R7
+       66 SETTABLEKS                       R8 R5 K25 ["clickPath"]
+       68 DUPCLOSURE                       R8 K26 [PROTO_8]
+       69 SETTABLEKS                       R8 R5 K27 ["clickInstance"]
+       71 DUPCLOSURE                       R8 K28 [PROTO_10]
+       72 CAPTURE                          VAL R1
+       73 SETTABLEKS                       R8 R5 K29 ["destroy"]
+       75 RETURN                           R5 1

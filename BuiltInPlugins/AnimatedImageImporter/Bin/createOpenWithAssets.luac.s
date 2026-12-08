@@ -15,19 +15,28 @@ PROTO_1:
         6 CALL                             R0 3 2
         7 LOADB                            R2 0
         8 SETUPVAL                         R2 2
-        9 JUMPIF                           R0 ; [+9]
+        9 JUMPIF                           R0 ; [+13]
        10 GETIMPORT                        R2 K3 [warn]
        12 LOADK                            R3 K4 ["Couldn't open assets to import: %*"]
        13 MOVE                             R5 R1
        14 NAMECALL                         R3 R3 K5 ["format"]
        16 CALL                             R3 2 1
        17 CALL                             R2 1 0
-       18 RETURN                           R0 0
-       19 JUMPIFEQKNIL                     R1 ; [+4]
-       21 GETUPVAL                         R2 3
-       22 MOVE                             R3 R1
-       23 CALL                             R2 1 0
-       24 RETURN                           R0 0
+       18 GETUPVAL                         R2 3
+       19 DUPTABLE                         R3 K8 [{["type"] = "none"}]
+       20 DUPTABLE                         R4 K10 [{["type"] = "openFailed"}]
+       21 CALL                             R2 2 0
+       22 RETURN                           R0 0
+       23 JUMPIFNOTEQKNIL                  R1 ; [+6]
+       25 GETUPVAL                         R2 3
+       26 DUPTABLE                         R3 K8 [{["type"] = "none"}]
+       27 DUPTABLE                         R4 K12 [{["type"] = "noImages"}]
+       28 CALL                             R2 2 0
+       29 RETURN                           R0 0
+       30 GETUPVAL                         R2 3
+       31 MOVE                             R3 R1
+       32 CALL                             R2 1 0
+       33 RETURN                           R0 0
 
 PROTO_2:
         0 GETUPVAL                         R1 0

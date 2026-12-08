@@ -103,9 +103,13 @@ PROTO_3:
         6 CALL                             R2 2 1
         7 CALL                             R1 1 0
         8 GETUPVAL                         R1 0
-        9 LOADB                            R2 0
-       10 CALL                             R1 1 0
-       11 RETURN                           R0 0
+        9 GETTABLEKS                       R1 R1 K4 ["showProblem"]
+       11 DUPTABLE                         R2 K7 [{["type"] = "sliceFailed"}]
+       12 CALL                             R1 1 0
+       13 GETUPVAL                         R1 1
+       14 LOADB                            R2 0
+       15 CALL                             R1 1 0
+       16 RETURN                           R0 0
 
 PROTO_4:
         0 LOADNIL                          R0
@@ -117,15 +121,16 @@ PROTO_4:
         6 CAPTURE                          UPVAL U3
         7 CAPTURE                          UPVAL U4
         8 NEWCLOSURE                       R3 P1
-        9 CAPTURE                          UPVAL U5
-       10 FASTPCALL                        xpcall 2 ; [+2]
-       11 GETIMPORT                        R1 K1 [xpcall]
-       13 CALL                             R1 2 0
-       14 JUMPIFEQKNIL                     R0 ; [+4]
-       16 NAMECALL                         R1 R0 K2 ["Destroy"]
-       18 CALL                             R1 1 0
-       19 CLOSEUPVALS                      R0
-       20 RETURN                           R0 0
+        9 CAPTURE                          UPVAL U1
+       10 CAPTURE                          UPVAL U5
+       11 FASTPCALL                        xpcall 2 ; [+2]
+       12 GETIMPORT                        R1 K1 [xpcall]
+       14 CALL                             R1 2 0
+       15 JUMPIFEQKNIL                     R0 ; [+4]
+       17 NAMECALL                         R1 R0 K2 ["Destroy"]
+       19 CALL                             R1 1 0
+       20 CLOSEUPVALS                      R0
+       21 RETURN                           R0 0
 
 PROTO_5:
         0 GETUPVAL                         R1 0
@@ -356,6 +361,27 @@ PROTO_12:
         5 RETURN                           R0 -1
 
 PROTO_13:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["status"]
+        3 JUMPIFEQKS                       R0 K1 ["error"] ; [+2]
+        5 RETURN                           R0 0
+        6 GETIMPORT                        R0 K3 [warn]
+        8 LOADK                            R1 K4 ["Couldn't load image to slice: %*"]
+        9 GETUPVAL                         R3 0
+       10 GETTABLEKS                       R3 R3 K5 ["problem"]
+       12 NAMECALL                         R1 R1 K6 ["format"]
+       14 CALL                             R1 2 1
+       15 CALL                             R0 1 0
+       16 GETUPVAL                         R0 1
+       17 GETTABLEKS                       R0 R0 K7 ["showProblem"]
+       19 DUPTABLE                         R1 K10 [{["type"] = "openFailed"}]
+       20 CALL                             R0 1 0
+       21 GETUPVAL                         R0 1
+       22 GETTABLEKS                       R0 R0 K11 ["close"]
+       24 CALL                             R0 0 0
+       25 RETURN                           R0 0
+
+PROTO_14:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["useAsync"]
         3 NEWCLOSURE                       R2 P0
@@ -365,28 +391,39 @@ PROTO_13:
         8 GETTABLEKS                       R4 R0 K1 ["source"]
        10 SETLIST                          R3 R4 1 [1]
        12 CALL                             R1 2 1
-       13 GETTABLEKS                       R2 R1 K2 ["status"]
-       15 JUMPIFNOTEQKS                    R2 K3 ["error"] ; [+3]
-       17 LOADNIL                          R2
-       18 RETURN                           R2 1
-       19 GETTABLEKS                       R2 R1 K2 ["status"]
-       21 JUMPIFNOTEQKS                    R2 K4 ["loading"] ; [+3]
-       23 LOADNIL                          R2
-       24 RETURN                           R2 1
-       25 GETUPVAL                         R2 2
-       26 GETTABLEKS                       R2 R2 K5 ["createElement"]
-       28 GETUPVAL                         R3 3
-       29 DUPTABLE                         R4 K9 [{"source", "initialSlicerState", "setScreen", "close"}]
-       30 GETTABLEKS                       R5 R0 K1 ["source"]
-       32 SETTABLEKS                       R5 R4 K1 ["source"]
-       34 GETTABLEKS                       R5 R1 K10 ["value"]
-       36 SETTABLEKS                       R5 R4 K6 ["initialSlicerState"]
-       38 GETTABLEKS                       R5 R0 K7 ["setScreen"]
-       40 SETTABLEKS                       R5 R4 K7 ["setScreen"]
-       42 GETTABLEKS                       R5 R0 K8 ["close"]
-       44 SETTABLEKS                       R5 R4 K8 ["close"]
-       46 CALL                             R2 2 -1
-       47 RETURN                           R2 -1
+       13 GETUPVAL                         R2 2
+       14 GETTABLEKS                       R2 R2 K2 ["useEffect"]
+       16 NEWCLOSURE                       R3 P1
+       17 CAPTURE                          VAL R1
+       18 CAPTURE                          VAL R0
+       19 NEWTABLE                         R4 0 1
+       21 MOVE                             R5 R1
+       22 SETLIST                          R4 R5 1 [1]
+       24 CALL                             R2 2 0
+       25 GETTABLEKS                       R2 R1 K3 ["status"]
+       27 JUMPIFNOTEQKS                    R2 K4 ["error"] ; [+3]
+       29 LOADNIL                          R2
+       30 RETURN                           R2 1
+       31 GETTABLEKS                       R2 R1 K3 ["status"]
+       33 JUMPIFNOTEQKS                    R2 K5 ["loading"] ; [+3]
+       35 LOADNIL                          R2
+       36 RETURN                           R2 1
+       37 GETUPVAL                         R2 2
+       38 GETTABLEKS                       R2 R2 K6 ["createElement"]
+       40 GETUPVAL                         R3 3
+       41 DUPTABLE                         R4 K11 [{"source", "initialSlicerState", "setScreen", "close", "showProblem"}]
+       42 GETTABLEKS                       R5 R0 K1 ["source"]
+       44 SETTABLEKS                       R5 R4 K1 ["source"]
+       46 GETTABLEKS                       R5 R1 K12 ["value"]
+       48 SETTABLEKS                       R5 R4 K7 ["initialSlicerState"]
+       50 GETTABLEKS                       R5 R0 K8 ["setScreen"]
+       52 SETTABLEKS                       R5 R4 K8 ["setScreen"]
+       54 GETTABLEKS                       R5 R0 K9 ["close"]
+       56 SETTABLEKS                       R5 R4 K9 ["close"]
+       58 GETTABLEKS                       R5 R0 K10 ["showProblem"]
+       60 SETTABLEKS                       R5 R4 K10 ["showProblem"]
+       62 CALL                             R2 2 -1
+       63 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -481,7 +518,7 @@ MAIN:
       145 CAPTURE                          VAL R12
       146 CAPTURE                          VAL R8
       147 CAPTURE                          VAL R9
-      148 DUPCLOSURE                       R19 K32 [PROTO_13]
+      148 DUPCLOSURE                       R19 K32 [PROTO_14]
       149 CAPTURE                          VAL R4
       150 CAPTURE                          VAL R13
       151 CAPTURE                          VAL R3

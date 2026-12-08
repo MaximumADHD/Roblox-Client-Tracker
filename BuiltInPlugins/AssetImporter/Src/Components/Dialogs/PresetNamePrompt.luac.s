@@ -162,21 +162,19 @@ PROTO_4:
       124 DUPTABLE                         R18 K43 [{["AutomaticSize"], ["Size"], ["Text"], ["Style"], ["LayoutOrder"] = 2, ["TextWrapped"] = True, ["TextXAlignment"], ["TextYAlignment"]}]
       125 GETIMPORT                        R19 K46 [Enum.AutomaticSize.Y]
       127 SETTABLEKS                       R19 R18 K33 ["AutomaticSize"]
-      129 GETIMPORT                        R19 K49 [UDim2.new]
-      131 LOADN                            R20 0
-      132 MOVE                             R21 R5
-      133 LOADN                            R22 0
-      134 LOADN                            R23 0
-      135 CALL                             R19 4 1
-      136 SETTABLEKS                       R19 R18 K34 ["Size"]
-      138 SETTABLEKS                       R12 R18 K35 ["Text"]
-      140 SETTABLEKS                       R15 R18 K36 ["Style"]
-      142 GETIMPORT                        R19 K51 [Enum.TextXAlignment.Left]
-      144 SETTABLEKS                       R19 R18 K41 ["TextXAlignment"]
-      146 GETIMPORT                        R19 K53 [Enum.TextYAlignment.Top]
-      148 SETTABLEKS                       R19 R18 K42 ["TextYAlignment"]
-      150 CALL                             R16 2 -1
-      151 RETURN                           R16 -1
+      129 GETIMPORT                        R19 K49 [UDim2.fromOffset]
+      131 MOVE                             R20 R5
+      132 LOADN                            R21 0
+      133 CALL                             R19 2 1
+      134 SETTABLEKS                       R19 R18 K34 ["Size"]
+      136 SETTABLEKS                       R12 R18 K35 ["Text"]
+      138 SETTABLEKS                       R15 R18 K36 ["Style"]
+      140 GETIMPORT                        R19 K51 [Enum.TextXAlignment.Left]
+      142 SETTABLEKS                       R19 R18 K41 ["TextXAlignment"]
+      144 GETIMPORT                        R19 K53 [Enum.TextYAlignment.Top]
+      146 SETTABLEKS                       R19 R18 K42 ["TextYAlignment"]
+      148 CALL                             R16 2 -1
+      149 RETURN                           R16 -1
 
 PROTO_5:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

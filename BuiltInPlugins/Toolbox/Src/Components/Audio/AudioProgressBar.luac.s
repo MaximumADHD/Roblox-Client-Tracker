@@ -53,24 +53,20 @@ PROTO_2:
        57 CALL                             R18 2 1
        58 SETTABLEKS                       R18 R17 K1 ["AnchorPoint"]
        60 SETTABLEKS                       R10 R17 K20 ["BackgroundColor3"]
-       62 GETIMPORT                        R18 K28 [UDim2.new]
+       62 GETIMPORT                        R18 K29 [UDim2.fromScale]
        64 LOADN                            R19 0
-       65 LOADN                            R20 0
-       66 LOADK                            R21 K26 [0.5]
-       67 LOADN                            R22 0
-       68 CALL                             R18 4 1
-       69 SETTABLEKS                       R18 R17 K6 ["Position"]
-       71 GETIMPORT                        R18 K28 [UDim2.new]
-       73 GETTABLEKS                       R19 R0 K11 ["progress"]
-       75 LOADN                            R20 0
-       76 LOADN                            R21 1
-       77 LOADN                            R22 0
-       78 CALL                             R18 4 1
-       79 SETTABLEKS                       R18 R17 K7 ["Size"]
-       81 CALL                             R15 2 1
-       82 SETTABLEKS                       R15 R14 K18 ["ProgressBar"]
-       84 CALL                             R11 3 -1
-       85 RETURN                           R11 -1
+       65 LOADK                            R20 K26 [0.5]
+       66 CALL                             R18 2 1
+       67 SETTABLEKS                       R18 R17 K6 ["Position"]
+       69 GETIMPORT                        R18 K29 [UDim2.fromScale]
+       71 GETTABLEKS                       R19 R0 K11 ["progress"]
+       73 LOADN                            R20 1
+       74 CALL                             R18 2 1
+       75 SETTABLEKS                       R18 R17 K7 ["Size"]
+       77 CALL                             R15 2 1
+       78 SETTABLEKS                       R15 R14 K18 ["ProgressBar"]
+       80 CALL                             R11 3 -1
+       81 RETURN                           R11 -1
 
 PROTO_3:
         0 MOVE                             R2 R0

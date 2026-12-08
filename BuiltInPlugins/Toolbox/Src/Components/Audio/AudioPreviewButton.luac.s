@@ -52,93 +52,89 @@ PROTO_2:
 PROTO_3:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R1 K1 ["Stylizer"]
-        4 GETIMPORT                        R3 K4 [UDim2.new]
+        4 GETIMPORT                        R3 K4 [UDim2.fromScale]
         6 LOADN                            R4 1
-        7 LOADN                            R5 0
-        8 LOADN                            R6 1
-        9 LOADN                            R7 0
-       10 CALL                             R3 4 1
-       11 GETIMPORT                        R4 K4 [UDim2.new]
-       13 LOADN                            R5 0
+        7 LOADN                            R5 1
+        8 CALL                             R3 2 1
+        9 GETIMPORT                        R4 K6 [UDim2.fromOffset]
+       11 GETUPVAL                         R5 0
+       12 GETTABLEKS                       R5 R5 K7 ["ASSET_PLAY_AUDIO_ICON_SIZE"]
        14 GETUPVAL                         R6 0
-       15 GETTABLEKS                       R6 R6 K5 ["ASSET_PLAY_AUDIO_ICON_SIZE"]
-       17 LOADN                            R7 0
-       18 GETUPVAL                         R8 0
-       19 GETTABLEKS                       R8 R8 K5 ["ASSET_PLAY_AUDIO_ICON_SIZE"]
-       21 CALL                             R4 4 1
-       22 GETTABLEKS                       R6 R1 K7 ["ZIndex"]
-       24 ORK                              R5 R6 K6 [0]
-       25 GETTABLEKS                       R6 R1 K8 ["assetId"]
-       27 GETTABLEKS                       R7 R1 K9 ["isLoading"]
-       29 GETTABLEKS                       R8 R1 K10 ["currentSoundId"]
-       31 GETTABLEKS                       R9 R1 K11 ["isPlaying"]
-       33 LOADB                            R10 0
-       34 JUMPIFNOTEQ                      R8 R6 ; [+2]
-       36 MOVE                             R10 R9
-       37 JUMPIFNOT                        R10 ; [+4]
+       15 GETTABLEKS                       R6 R6 K7 ["ASSET_PLAY_AUDIO_ICON_SIZE"]
+       17 CALL                             R4 2 1
+       18 GETTABLEKS                       R6 R1 K9 ["ZIndex"]
+       20 ORK                              R5 R6 K8 [0]
+       21 GETTABLEKS                       R6 R1 K10 ["assetId"]
+       23 GETTABLEKS                       R7 R1 K11 ["isLoading"]
+       25 GETTABLEKS                       R8 R1 K12 ["currentSoundId"]
+       27 GETTABLEKS                       R9 R1 K13 ["isPlaying"]
+       29 LOADB                            R10 0
+       30 JUMPIFNOTEQ                      R8 R6 ; [+2]
+       32 MOVE                             R10 R9
+       33 JUMPIFNOT                        R10 ; [+4]
+       34 GETUPVAL                         R11 1
+       35 GETTABLEKS                       R11 R11 K14 ["AUDIO_PREVIEW_PAUSE"]
+       37 JUMPIF                           R11 ; [+3]
        38 GETUPVAL                         R11 1
-       39 GETTABLEKS                       R11 R11 K12 ["AUDIO_PREVIEW_PAUSE"]
-       41 JUMPIF                           R11 ; [+3]
-       42 GETUPVAL                         R11 1
-       43 GETTABLEKS                       R11 R11 K13 ["AUDIO_PREVIEW_PLAY"]
-       45 GETTABLEKS                       R12 R2 K14 ["asset"]
-       47 GETTABLEKS                       R12 R12 K15 ["icon"]
-       49 JUMPIFNOT                        R7 ; [+45]
-       50 GETUPVAL                         R13 2
-       51 GETTABLEKS                       R13 R13 K16 ["createElement"]
-       53 GETUPVAL                         R14 3
-       54 DUPTABLE                         R15 K20 [{"AnchorPoint", "Position", "Size"}]
-       55 GETIMPORT                        R16 K22 [Vector2.new]
-       57 LOADN                            R17 1
-       58 LOADN                            R18 1
-       59 CALL                             R16 2 1
-       60 SETTABLEKS                       R16 R15 K17 ["AnchorPoint"]
-       62 GETIMPORT                        R16 K4 [UDim2.new]
-       64 GETTABLEKS                       R17 R3 K23 ["X"]
-       66 GETIMPORT                        R18 K25 [UDim.new]
-       68 GETTABLEKS                       R19 R3 K26 ["Y"]
-       70 GETTABLEKS                       R19 R19 K27 ["Scale"]
-       72 GETTABLEKS                       R21 R3 K26 ["Y"]
-       74 GETTABLEKS                       R21 R21 K29 ["Offset"]
-       76 SUBK                             R20 R21 K28 [5]
-       77 CALL                             R18 2 -1
-       78 CALL                             R16 -1 1
-       79 SETTABLEKS                       R16 R15 K18 ["Position"]
-       81 GETIMPORT                        R16 K4 [UDim2.new]
-       83 GETTABLEKS                       R17 R4 K23 ["X"]
-       85 GETIMPORT                        R18 K25 [UDim.new]
-       87 LOADN                            R19 0
-       88 LOADN                            R20 10
-       89 CALL                             R18 2 -1
-       90 CALL                             R16 -1 1
-       91 SETTABLEKS                       R16 R15 K19 ["Size"]
-       93 CALL                             R13 2 -1
-       94 RETURN                           R13 -1
-       95 GETUPVAL                         R13 2
-       96 GETTABLEKS                       R13 R13 K16 ["createElement"]
-       98 LOADK                            R14 K30 ["ImageButton"]
-       99 NEWTABLE                         R15 8 0
-      101 GETIMPORT                        R16 K22 [Vector2.new]
-      103 LOADN                            R17 1
-      104 LOADN                            R18 1
-      105 CALL                             R16 2 1
-      106 SETTABLEKS                       R16 R15 K17 ["AnchorPoint"]
-      108 SETTABLEKS                       R3 R15 K18 ["Position"]
-      110 SETTABLEKS                       R4 R15 K19 ["Size"]
-      112 SETTABLEKS                       R5 R15 K7 ["ZIndex"]
-      114 SETTABLEKS                       R11 R15 K31 ["Image"]
-      116 GETTABLEKS                       R16 R12 K32 ["buttonColor"]
-      118 SETTABLEKS                       R16 R15 K33 ["ImageColor3"]
-      120 LOADN                            R16 1
-      121 SETTABLEKS                       R16 R15 K34 ["BackgroundTransparency"]
-      123 GETUPVAL                         R16 2
-      124 GETTABLEKS                       R16 R16 K35 ["Event"]
-      126 GETTABLEKS                       R16 R16 K36 ["MouseButton1Click"]
-      128 NEWCLOSURE                       R17 P0
-      129 CAPTURE                          VAL R0
-      130 SETTABLE                         R17 R15 R16
-      131 CALL                             R13 2 -1
-      132 RETURN                           R13 -1
+       39 GETTABLEKS                       R11 R11 K15 ["AUDIO_PREVIEW_PLAY"]
+       41 GETTABLEKS                       R12 R2 K16 ["asset"]
+       43 GETTABLEKS                       R12 R12 K17 ["icon"]
+       45 JUMPIFNOT                        R7 ; [+45]
+       46 GETUPVAL                         R13 2
+       47 GETTABLEKS                       R13 R13 K18 ["createElement"]
+       49 GETUPVAL                         R14 3
+       50 DUPTABLE                         R15 K22 [{"AnchorPoint", "Position", "Size"}]
+       51 GETIMPORT                        R16 K25 [Vector2.new]
+       53 LOADN                            R17 1
+       54 LOADN                            R18 1
+       55 CALL                             R16 2 1
+       56 SETTABLEKS                       R16 R15 K19 ["AnchorPoint"]
+       58 GETIMPORT                        R16 K26 [UDim2.new]
+       60 GETTABLEKS                       R17 R3 K27 ["X"]
+       62 GETIMPORT                        R18 K29 [UDim.new]
+       64 GETTABLEKS                       R19 R3 K30 ["Y"]
+       66 GETTABLEKS                       R19 R19 K31 ["Scale"]
+       68 GETTABLEKS                       R21 R3 K30 ["Y"]
+       70 GETTABLEKS                       R21 R21 K33 ["Offset"]
+       72 SUBK                             R20 R21 K32 [5]
+       73 CALL                             R18 2 -1
+       74 CALL                             R16 -1 1
+       75 SETTABLEKS                       R16 R15 K20 ["Position"]
+       77 GETIMPORT                        R16 K26 [UDim2.new]
+       79 GETTABLEKS                       R17 R4 K27 ["X"]
+       81 GETIMPORT                        R18 K29 [UDim.new]
+       83 LOADN                            R19 0
+       84 LOADN                            R20 10
+       85 CALL                             R18 2 -1
+       86 CALL                             R16 -1 1
+       87 SETTABLEKS                       R16 R15 K21 ["Size"]
+       89 CALL                             R13 2 -1
+       90 RETURN                           R13 -1
+       91 GETUPVAL                         R13 2
+       92 GETTABLEKS                       R13 R13 K18 ["createElement"]
+       94 LOADK                            R14 K34 ["ImageButton"]
+       95 NEWTABLE                         R15 8 0
+       97 GETIMPORT                        R16 K25 [Vector2.new]
+       99 LOADN                            R17 1
+      100 LOADN                            R18 1
+      101 CALL                             R16 2 1
+      102 SETTABLEKS                       R16 R15 K19 ["AnchorPoint"]
+      104 SETTABLEKS                       R3 R15 K20 ["Position"]
+      106 SETTABLEKS                       R4 R15 K21 ["Size"]
+      108 SETTABLEKS                       R5 R15 K9 ["ZIndex"]
+      110 SETTABLEKS                       R11 R15 K35 ["Image"]
+      112 GETTABLEKS                       R16 R12 K36 ["buttonColor"]
+      114 SETTABLEKS                       R16 R15 K37 ["ImageColor3"]
+      116 LOADN                            R16 1
+      117 SETTABLEKS                       R16 R15 K38 ["BackgroundTransparency"]
+      119 GETUPVAL                         R16 2
+      120 GETTABLEKS                       R16 R16 K39 ["Event"]
+      122 GETTABLEKS                       R16 R16 K40 ["MouseButton1Click"]
+      124 NEWCLOSURE                       R17 P0
+      125 CAPTURE                          VAL R0
+      126 SETTABLE                         R17 R15 R16
+      127 CALL                             R13 2 -1
+      128 RETURN                           R13 -1
 
 PROTO_4:
         0 MOVE                             R2 R0

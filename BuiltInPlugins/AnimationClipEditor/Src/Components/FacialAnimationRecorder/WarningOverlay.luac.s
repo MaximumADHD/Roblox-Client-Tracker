@@ -25,43 +25,39 @@ PROTO_1:
        36 SETTABLEKS                       R6 R9 K5 ["LayoutOrder"]
        38 DUPTABLE                         R10 K36 [{"Image", "Message"}]
        39 LOADB                            R11 0
-       40 JUMPIFEQKNIL                     R4 ; [+30]
+       40 JUMPIFEQKNIL                     R4 ; [+26]
        42 LOADB                            R11 0
-       43 JUMPIFEQKS                       R4 K37 [""] ; [+27]
+       43 JUMPIFEQKS                       R4 K37 [""] ; [+23]
        45 GETUPVAL                         R11 0
        46 GETTABLEKS                       R11 R11 K6 ["createElement"]
        48 LOADK                            R12 K38 ["ImageLabel"]
        49 DUPTABLE                         R13 K41 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Image"]}]
-       50 GETIMPORT                        R14 K44 [UDim2.new]
-       52 LOADN                            R15 0
+       50 GETIMPORT                        R14 K44 [UDim2.fromOffset]
+       52 LOADN                            R15 15
        53 LOADN                            R16 15
-       54 LOADN                            R17 0
-       55 LOADN                            R18 15
-       56 CALL                             R14 4 1
-       57 SETTABLEKS                       R14 R13 K40 ["Size"]
-       59 GETIMPORT                        R14 K44 [UDim2.new]
-       61 LOADN                            R15 0
-       62 LOADN                            R16 19
-       63 LOADN                            R17 0
-       64 LOADN                            R18 5
-       65 CALL                             R14 4 1
-       66 SETTABLEKS                       R14 R13 K4 ["Position"]
-       68 SETTABLEKS                       R4 R13 K3 ["Image"]
-       70 CALL                             R11 2 1
-       71 SETTABLEKS                       R11 R10 K3 ["Image"]
-       73 GETUPVAL                         R11 0
-       74 GETTABLEKS                       R11 R11 K6 ["createElement"]
-       76 GETUPVAL                         R12 2
-       77 DUPTABLE                         R13 K49 [{["AutomaticSize"], ["TextXAlignment"], ["Text"], ["BackgroundTransparency"] = 1, ["TextWrapped"] = True, ["LayoutOrder"] = 1}]
-       78 GETIMPORT                        R14 K22 [Enum.AutomaticSize.XY]
-       80 SETTABLEKS                       R14 R13 K7 ["AutomaticSize"]
-       82 GETIMPORT                        R14 K50 [Enum.TextXAlignment.Left]
-       84 SETTABLEKS                       R14 R13 K45 ["TextXAlignment"]
-       86 SETTABLEKS                       R2 R13 K46 ["Text"]
-       88 CALL                             R11 2 1
-       89 SETTABLEKS                       R11 R10 K35 ["Message"]
-       91 CALL                             R7 3 -1
-       92 RETURN                           R7 -1
+       54 CALL                             R14 2 1
+       55 SETTABLEKS                       R14 R13 K40 ["Size"]
+       57 GETIMPORT                        R14 K44 [UDim2.fromOffset]
+       59 LOADN                            R15 19
+       60 LOADN                            R16 5
+       61 CALL                             R14 2 1
+       62 SETTABLEKS                       R14 R13 K4 ["Position"]
+       64 SETTABLEKS                       R4 R13 K3 ["Image"]
+       66 CALL                             R11 2 1
+       67 SETTABLEKS                       R11 R10 K3 ["Image"]
+       69 GETUPVAL                         R11 0
+       70 GETTABLEKS                       R11 R11 K6 ["createElement"]
+       72 GETUPVAL                         R12 2
+       73 DUPTABLE                         R13 K49 [{["AutomaticSize"], ["TextXAlignment"], ["Text"], ["BackgroundTransparency"] = 1, ["TextWrapped"] = True, ["LayoutOrder"] = 1}]
+       74 GETIMPORT                        R14 K22 [Enum.AutomaticSize.XY]
+       76 SETTABLEKS                       R14 R13 K7 ["AutomaticSize"]
+       78 GETIMPORT                        R14 K50 [Enum.TextXAlignment.Left]
+       80 SETTABLEKS                       R14 R13 K45 ["TextXAlignment"]
+       82 SETTABLEKS                       R2 R13 K46 ["Text"]
+       84 CALL                             R11 2 1
+       85 SETTABLEKS                       R11 R10 K35 ["Message"]
+       87 CALL                             R7 3 -1
+       88 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

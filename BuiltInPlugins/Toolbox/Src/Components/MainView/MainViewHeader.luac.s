@@ -793,29 +793,25 @@ PROTO_17:
       558 GETTABLEKS                       R13 R13 K75 ["createElement"]
       560 GETUPVAL                         R14 7
       561 DUPTABLE                         R15 K106 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["HorizontalAlignment"], ["Layout"], ["VerticalAlignment"], ["ZIndex"] = 2}]
-      562 GETIMPORT                        R16 K109 [UDim2.new]
+      562 GETIMPORT                        R16 K109 [UDim2.fromOffset]
       564 LOADN                            R17 0
-      565 LOADN                            R18 0
-      566 LOADN                            R19 0
-      567 LOADN                            R20 -2
-      568 CALL                             R16 4 1
-      569 SETTABLEKS                       R16 R15 K99 ["Position"]
-      571 GETIMPORT                        R16 K109 [UDim2.new]
-      573 LOADN                            R17 0
-      574 MOVE                             R18 R9
-      575 LOADN                            R19 0
-      576 MOVE                             R20 R10
-      577 CALL                             R16 4 1
-      578 SETTABLEKS                       R16 R15 K100 ["Size"]
-      580 GETIMPORT                        R16 K112 [Enum.HorizontalAlignment.Left]
-      582 SETTABLEKS                       R16 R15 K102 ["HorizontalAlignment"]
-      584 GETIMPORT                        R16 K115 [Enum.FillDirection.Vertical]
-      586 SETTABLEKS                       R16 R15 K103 ["Layout"]
-      588 GETIMPORT                        R16 K117 [Enum.VerticalAlignment.Top]
-      590 SETTABLEKS                       R16 R15 K104 ["VerticalAlignment"]
-      592 MOVE                             R16 R11
-      593 CALL                             R13 3 -1
-      594 RETURN                           R13 -1
+      565 LOADN                            R18 -2
+      566 CALL                             R16 2 1
+      567 SETTABLEKS                       R16 R15 K99 ["Position"]
+      569 GETIMPORT                        R16 K109 [UDim2.fromOffset]
+      571 MOVE                             R17 R9
+      572 MOVE                             R18 R10
+      573 CALL                             R16 2 1
+      574 SETTABLEKS                       R16 R15 K100 ["Size"]
+      576 GETIMPORT                        R16 K112 [Enum.HorizontalAlignment.Left]
+      578 SETTABLEKS                       R16 R15 K102 ["HorizontalAlignment"]
+      580 GETIMPORT                        R16 K115 [Enum.FillDirection.Vertical]
+      582 SETTABLEKS                       R16 R15 K103 ["Layout"]
+      584 GETIMPORT                        R16 K117 [Enum.VerticalAlignment.Top]
+      586 SETTABLEKS                       R16 R15 K104 ["VerticalAlignment"]
+      588 MOVE                             R16 R11
+      589 CALL                             R13 3 -1
+      590 RETURN                           R13 -1
 
 PROTO_18:
         0 MOVE                             R2 R0

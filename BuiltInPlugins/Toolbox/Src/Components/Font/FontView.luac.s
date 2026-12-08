@@ -483,55 +483,53 @@ MAIN:
       154 NAMECALL                         R25 R25 K41 ["extend"]
       156 CALL                             R25 2 1
       157 DUPTABLE                         R26 K43 [{"Size"}]
-      158 GETIMPORT                        R27 K46 [UDim2.new]
+      158 GETIMPORT                        R27 K46 [UDim2.fromScale]
       160 LOADN                            R28 1
-      161 LOADN                            R29 0
-      162 LOADN                            R30 1
-      163 LOADN                            R31 0
-      164 CALL                             R27 4 1
-      165 SETTABLEKS                       R27 R26 K42 ["Size"]
-      167 SETTABLEKS                       R26 R25 K47 ["defaultProps"]
-      169 DUPCLOSURE                       R26 K48 [PROTO_10]
-      170 CAPTURE                          VAL R3
-      171 CAPTURE                          VAL R22
-      172 CAPTURE                          VAL R24
-      173 CAPTURE                          VAL R15
-      174 CAPTURE                          VAL R6
-      175 CAPTURE                          VAL R5
-      176 CAPTURE                          VAL R20
-      177 CAPTURE                          VAL R19
-      178 SETTABLEKS                       R26 R25 K49 ["init"]
-      180 DUPCLOSURE                       R26 K50 [PROTO_11]
-      181 CAPTURE                          VAL R3
-      182 CAPTURE                          VAL R6
-      183 CAPTURE                          VAL R5
-      184 CAPTURE                          VAL R18
-      185 SETTABLEKS                       R26 R25 K51 ["render"]
-      187 DUPCLOSURE                       R26 K52 [PROTO_12]
-      188 DUPCLOSURE                       R27 K53 [PROTO_14]
-      189 CAPTURE                          VAL R23
-      190 GETTABLEKS                       R28 R4 K54 ["connect"]
-      192 MOVE                             R29 R26
-      193 MOVE                             R30 R27
-      194 CALL                             R28 2 1
-      195 MOVE                             R29 R25
-      196 CALL                             R28 1 1
-      197 MOVE                             R25 R28
-      198 MOVE                             R28 R10
-      199 DUPTABLE                         R29 K59 [{"AssetAnalytics", "Localization", "Stylizer", "Network"}]
-      200 SETTABLEKS                       R13 R29 K55 ["AssetAnalytics"]
-      202 GETTABLEKS                       R30 R9 K56 ["Localization"]
-      204 SETTABLEKS                       R30 R29 K56 ["Localization"]
-      206 GETTABLEKS                       R30 R9 K57 ["Stylizer"]
-      208 SETTABLEKS                       R30 R29 K57 ["Stylizer"]
-      210 SETTABLEKS                       R11 R29 K58 ["Network"]
+      161 LOADN                            R29 1
+      162 CALL                             R27 2 1
+      163 SETTABLEKS                       R27 R26 K42 ["Size"]
+      165 SETTABLEKS                       R26 R25 K47 ["defaultProps"]
+      167 DUPCLOSURE                       R26 K48 [PROTO_10]
+      168 CAPTURE                          VAL R3
+      169 CAPTURE                          VAL R22
+      170 CAPTURE                          VAL R24
+      171 CAPTURE                          VAL R15
+      172 CAPTURE                          VAL R6
+      173 CAPTURE                          VAL R5
+      174 CAPTURE                          VAL R20
+      175 CAPTURE                          VAL R19
+      176 SETTABLEKS                       R26 R25 K49 ["init"]
+      178 DUPCLOSURE                       R26 K50 [PROTO_11]
+      179 CAPTURE                          VAL R3
+      180 CAPTURE                          VAL R6
+      181 CAPTURE                          VAL R5
+      182 CAPTURE                          VAL R18
+      183 SETTABLEKS                       R26 R25 K51 ["render"]
+      185 DUPCLOSURE                       R26 K52 [PROTO_12]
+      186 DUPCLOSURE                       R27 K53 [PROTO_14]
+      187 CAPTURE                          VAL R23
+      188 GETTABLEKS                       R28 R4 K54 ["connect"]
+      190 MOVE                             R29 R26
+      191 MOVE                             R30 R27
+      192 CALL                             R28 2 1
+      193 MOVE                             R29 R25
+      194 CALL                             R28 1 1
+      195 MOVE                             R25 R28
+      196 MOVE                             R28 R10
+      197 DUPTABLE                         R29 K59 [{"AssetAnalytics", "Localization", "Stylizer", "Network"}]
+      198 SETTABLEKS                       R13 R29 K55 ["AssetAnalytics"]
+      200 GETTABLEKS                       R30 R9 K56 ["Localization"]
+      202 SETTABLEKS                       R30 R29 K56 ["Localization"]
+      204 GETTABLEKS                       R30 R9 K57 ["Stylizer"]
+      206 SETTABLEKS                       R30 R29 K57 ["Stylizer"]
+      208 SETTABLEKS                       R11 R29 K58 ["Network"]
+      210 CALL                             R28 1 1
+      211 MOVE                             R29 R25
       212 CALL                             R28 1 1
-      213 MOVE                             R29 R25
-      214 CALL                             R28 1 1
-      215 MOVE                             R25 R28
-      216 MOVE                             R28 R8
-      217 MOVE                             R29 R17
-      218 MOVE                             R30 R25
-      219 CALL                             R29 1 -1
-      220 CALL                             R28 -1 -1
-      221 RETURN                           R28 -1
+      213 MOVE                             R25 R28
+      214 MOVE                             R28 R8
+      215 MOVE                             R29 R17
+      216 MOVE                             R30 R25
+      217 CALL                             R29 1 -1
+      218 CALL                             R28 -1 -1
+      219 RETURN                           R28 -1

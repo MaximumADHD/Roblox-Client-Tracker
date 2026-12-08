@@ -140,6 +140,45 @@ PROTO_4:
        43 CALL                             R3 5 0
        44 RETURN                           R0 0
 
+PROTO_5:
+        0 GETUPVAL                         R3 0
+        1 CALL                             R3 0 -1
+        2 FASTCALL                         ASSERT ; [+2]
+        3 GETIMPORT                        R2 K1 [assert]
+        5 CALL                             R2 -1 0
+        6 GETUPVAL                         R3 1
+        7 CALL                             R3 0 -1
+        8 FASTCALL                         ASSERT ; [+2]
+        9 GETIMPORT                        R2 K1 [assert]
+       11 CALL                             R2 -1 0
+       12 MOVE                             R2 R1
+       13 JUMPIF                           R2 ; [+1]
+       14 GETUPVAL                         R2 2
+       15 GETUPVAL                         R5 3
+       16 DUPTABLE                         R6 K4 [{"standardizedFields", "customFields"}]
+       17 NEWTABLE                         R7 0 2
+       19 GETIMPORT                        R8 K8 [Enum.TelemetryStandardizedField.AddPlaceId]
+       21 GETIMPORT                        R9 K10 [Enum.TelemetryStandardizedField.AddSessionInfo]
+       23 SETLIST                          R7 R8 2 [1]
+       25 SETTABLEKS                       R7 R6 K2 ["standardizedFields"]
+       27 DUPTABLE                         R7 K16 [{"userId", "universeId", "arm", "publishAction", "decision"}]
+       28 GETUPVAL                         R8 4
+       29 NAMECALL                         R8 R8 K17 ["GetUserId"]
+       31 CALL                             R8 1 1
+       32 SETTABLEKS                       R8 R7 K11 ["userId"]
+       34 GETTABLEKS                       R8 R0 K12 ["universeId"]
+       36 SETTABLEKS                       R8 R7 K12 ["universeId"]
+       38 GETTABLEKS                       R8 R0 K13 ["arm"]
+       40 SETTABLEKS                       R8 R7 K13 ["arm"]
+       42 GETTABLEKS                       R8 R0 K14 ["publishAction"]
+       44 SETTABLEKS                       R8 R7 K14 ["publishAction"]
+       46 GETTABLEKS                       R8 R0 K15 ["decision"]
+       48 SETTABLEKS                       R8 R7 K15 ["decision"]
+       50 SETTABLEKS                       R7 R6 K3 ["customFields"]
+       52 NAMECALL                         R3 R2 K18 ["LogEvent"]
+       54 CALL                             R3 3 0
+       55 RETURN                           R0 0
+
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [game]
@@ -150,38 +189,76 @@ MAIN:
         9 LOADK                            R3 K4 ["StudioService"]
        10 NAMECALL                         R1 R1 K3 ["GetService"]
        12 CALL                             R1 2 1
-       13 GETIMPORT                        R2 K6 [script]
-       15 GETTABLEKS                       R2 R2 K7 ["Parent"]
-       17 GETTABLEKS                       R2 R2 K7 ["Parent"]
-       19 GETTABLEKS                       R2 R2 K7 ["Parent"]
-       21 GETIMPORT                        R3 K9 [require]
-       23 GETTABLEKS                       R4 R2 K10 ["Packages"]
-       25 GETTABLEKS                       R4 R4 K11 ["Cryo"]
-       27 CALL                             R3 1 1
-       28 NEWTABLE                         R4 4 0
-       30 GETIMPORT                        R5 K9 [require]
-       32 GETTABLEKS                       R6 R2 K12 ["Src"]
-       34 GETTABLEKS                       R6 R6 K13 ["Flags"]
-       36 GETTABLEKS                       R6 R6 K14 ["getEngineFeatureStudioUnifiedPublishAction"]
-       38 CALL                             R5 1 1
-       39 DUPCLOSURE                       R6 K15 [PROTO_1]
-       40 CAPTURE                          VAL R1
-       41 CAPTURE                          VAL R0
-       42 CAPTURE                          VAL R3
-       43 SETTABLEKS                       R6 R4 K16 ["reportSaveCancel"]
-       45 DUPCLOSURE                       R6 K17 [PROTO_2]
-       46 CAPTURE                          VAL R1
-       47 CAPTURE                          VAL R0
-       48 SETTABLEKS                       R6 R4 K18 ["reportDataSharingToEventIngest"]
-       50 DUPCLOSURE                       R6 K19 [PROTO_3]
-       51 CAPTURE                          VAL R3
-       52 CAPTURE                          VAL R1
-       53 CAPTURE                          VAL R0
-       54 SETTABLEKS                       R6 R4 K20 ["sendEventDeferred"]
-       56 DUPCLOSURE                       R6 K21 [PROTO_4]
-       57 CAPTURE                          VAL R5
-       58 CAPTURE                          VAL R3
-       59 CAPTURE                          VAL R1
-       60 CAPTURE                          VAL R0
-       61 SETTABLEKS                       R6 R4 K22 ["reportFirstPublishFlow"]
-       63 RETURN                           R4 1
+       13 GETIMPORT                        R2 K1 [game]
+       15 LOADK                            R4 K5 ["TelemetryService"]
+       16 NAMECALL                         R2 R2 K3 ["GetService"]
+       18 CALL                             R2 2 1
+       19 GETIMPORT                        R3 K7 [script]
+       21 GETTABLEKS                       R3 R3 K8 ["Parent"]
+       23 GETTABLEKS                       R3 R3 K8 ["Parent"]
+       25 GETTABLEKS                       R3 R3 K8 ["Parent"]
+       27 GETIMPORT                        R4 K10 [require]
+       29 GETTABLEKS                       R5 R3 K11 ["Packages"]
+       31 GETTABLEKS                       R5 R5 K12 ["Cryo"]
+       33 CALL                             R4 1 1
+       34 GETIMPORT                        R5 K10 [require]
+       36 GETTABLEKS                       R6 R3 K13 ["Src"]
+       38 GETTABLEKS                       R6 R6 K14 ["Util"]
+       40 GETTABLEKS                       R6 R6 K15 ["PublishStatusInfo"]
+       42 CALL                             R5 1 1
+       43 GETIMPORT                        R6 K18 [table.freeze]
+       45 DUPTABLE                         R7 K27 [{["eventName"] = "PublishModalAutoOpenDecision", ["backends"], ["throttlingPercentage"] = 10000, ["lastUpdated"], ["description"] = "Logs the auto-open decision for the Publish Status modal after publishing."}]
+       46 GETIMPORT                        R8 K18 [table.freeze]
+       48 NEWTABLE                         R9 0 1
+       50 GETIMPORT                        R10 K31 [Enum.TelemetryBackend.EventIngest]
+       52 SETLIST                          R9 R10 1 [1]
+       54 CALL                             R8 1 1
+       55 SETTABLEKS                       R8 R7 K21 ["backends"]
+       57 GETIMPORT                        R8 K18 [table.freeze]
+       59 NEWTABLE                         R9 0 3
+       61 LOADN                            R10 2026
+       62 LOADN                            R11 12
+       63 LOADN                            R12 2
+       64 SETLIST                          R9 R10 3 [1]
+       66 CALL                             R8 1 1
+       67 SETTABLEKS                       R8 R7 K24 ["lastUpdated"]
+       69 CALL                             R6 1 1
+       70 NEWTABLE                         R7 8 0
+       72 GETIMPORT                        R8 K10 [require]
+       74 GETTABLEKS                       R9 R3 K13 ["Src"]
+       76 GETTABLEKS                       R9 R9 K32 ["Flags"]
+       78 GETTABLEKS                       R9 R9 K33 ["getEngineFeatureStudioUnifiedPublishAction"]
+       80 CALL                             R8 1 1
+       81 GETIMPORT                        R9 K10 [require]
+       83 GETTABLEKS                       R10 R3 K13 ["Src"]
+       85 GETTABLEKS                       R10 R10 K32 ["Flags"]
+       87 GETTABLEKS                       R10 R10 K34 ["getFFlagSTUDIOPLAT45880PublishStatusDontShowAgain"]
+       89 CALL                             R9 1 1
+       90 DUPCLOSURE                       R10 K35 [PROTO_1]
+       91 CAPTURE                          VAL R1
+       92 CAPTURE                          VAL R0
+       93 CAPTURE                          VAL R4
+       94 SETTABLEKS                       R10 R7 K36 ["reportSaveCancel"]
+       96 DUPCLOSURE                       R10 K37 [PROTO_2]
+       97 CAPTURE                          VAL R1
+       98 CAPTURE                          VAL R0
+       99 SETTABLEKS                       R10 R7 K38 ["reportDataSharingToEventIngest"]
+      101 DUPCLOSURE                       R10 K39 [PROTO_3]
+      102 CAPTURE                          VAL R4
+      103 CAPTURE                          VAL R1
+      104 CAPTURE                          VAL R0
+      105 SETTABLEKS                       R10 R7 K40 ["sendEventDeferred"]
+      107 DUPCLOSURE                       R10 K41 [PROTO_4]
+      108 CAPTURE                          VAL R8
+      109 CAPTURE                          VAL R4
+      110 CAPTURE                          VAL R1
+      111 CAPTURE                          VAL R0
+      112 SETTABLEKS                       R10 R7 K42 ["reportFirstPublishFlow"]
+      114 DUPCLOSURE                       R10 K43 [PROTO_5]
+      115 CAPTURE                          VAL R8
+      116 CAPTURE                          VAL R9
+      117 CAPTURE                          VAL R2
+      118 CAPTURE                          VAL R6
+      119 CAPTURE                          VAL R1
+      120 SETTABLEKS                       R10 R7 K44 ["reportPublishModalAutoOpenDecision"]
+      122 RETURN                           R7 1

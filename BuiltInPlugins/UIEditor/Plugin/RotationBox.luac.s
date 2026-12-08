@@ -2,23 +2,21 @@ PROTO_0:
         0 GETUPVAL                         R4 0
         1 ADD                              R3 R1 R4
         2 GETUPVAL                         R4 1
-        3 GETIMPORT                        R6 K2 [UDim2.new]
-        5 LOADN                            R7 0
-        6 GETTABLEKS                       R8 R3 K3 ["X"]
-        8 LOADN                            R9 0
-        9 GETTABLEKS                       R10 R3 K4 ["Y"]
-       11 CALL                             R6 4 -1
-       12 NAMECALL                         R4 R4 K5 ["setPosition"]
-       14 CALL                             R4 -1 0
-       15 GETIMPORT                        R4 K8 [string.format]
-       17 LOADK                            R5 K9 ["%d°"]
-       18 MOVE                             R6 R2
-       19 CALL                             R4 2 1
-       20 GETUPVAL                         R5 1
-       21 MOVE                             R7 R4
-       22 NAMECALL                         R5 R5 K10 ["setText"]
-       24 CALL                             R5 2 0
-       25 RETURN                           R0 0
+        3 GETIMPORT                        R6 K2 [UDim2.fromOffset]
+        5 GETTABLEKS                       R7 R3 K3 ["X"]
+        7 GETTABLEKS                       R8 R3 K4 ["Y"]
+        9 CALL                             R6 2 -1
+       10 NAMECALL                         R4 R4 K5 ["setPosition"]
+       12 CALL                             R4 -1 0
+       13 GETIMPORT                        R4 K8 [string.format]
+       15 LOADK                            R5 K9 ["%d°"]
+       16 MOVE                             R6 R2
+       17 CALL                             R4 2 1
+       18 GETUPVAL                         R5 1
+       19 MOVE                             R7 R4
+       20 NAMECALL                         R5 R5 K10 ["setText"]
+       22 CALL                             R5 2 0
+       23 RETURN                           R0 0
 
 PROTO_1:
         0 GETUPVAL                         R2 0

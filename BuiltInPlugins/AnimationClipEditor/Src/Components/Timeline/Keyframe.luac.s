@@ -33,56 +33,54 @@ PROTO_0:
        51 GETTABLEKS                       R17 R17 K20 ["createElement"]
        53 LOADK                            R18 K21 ["ImageButton"]
        54 NEWTABLE                         R19 16 0
-       56 GETIMPORT                        R20 K24 [UDim2.new]
-       58 LOADN                            R21 0
+       56 GETIMPORT                        R20 K24 [UDim2.fromOffset]
+       58 MOVE                             R21 R10
        59 MOVE                             R22 R10
-       60 LOADN                            R23 0
-       61 MOVE                             R24 R10
-       62 CALL                             R20 4 1
-       63 SETTABLEKS                       R20 R19 K25 ["Size"]
-       65 GETIMPORT                        R20 K27 [Vector2.new]
-       67 LOADK                            R21 K28 [0.5]
-       68 LOADK                            R22 K28 [0.5]
-       69 CALL                             R20 2 1
-       70 SETTABLEKS                       R20 R19 K29 ["AnchorPoint"]
-       72 SETTABLEKS                       R8 R19 K8 ["Position"]
-       74 JUMPIFNOT                        R5 ; [+2]
-       75 LOADNIL                          R20
-       76 JUMP                             ; [+1]
-       77 LOADN                            R20 45
-       78 SETTABLEKS                       R20 R19 K30 ["Rotation"]
-       80 SETTABLEKS                       R11 R19 K13 ["ZIndex"]
-       82 LOADN                            R20 1
-       83 SETTABLEKS                       R20 R19 K31 ["ImageTransparency"]
-       85 LOADN                            R20 0
-       86 SETTABLEKS                       R20 R19 K32 ["BackgroundTransparency"]
-       88 LOADB                            R20 0
-       89 SETTABLEKS                       R20 R19 K33 ["AutoButtonColor"]
-       91 SETTABLEKS                       R9 R19 K10 ["BorderSizePixel"]
-       93 GETTABLEKS                       R20 R7 K34 ["borderColor"]
-       95 SETTABLEKS                       R20 R19 K35 ["BorderColor3"]
-       97 SETTABLEKS                       R16 R19 K36 ["BackgroundColor3"]
-       99 GETUPVAL                         R20 0
-      100 GETTABLEKS                       R20 R20 K37 ["Event"]
-      102 GETTABLEKS                       R20 R20 K38 ["Activated"]
-      104 SETTABLE                         R12 R19 R20
-      105 GETUPVAL                         R20 0
-      106 GETTABLEKS                       R20 R20 K37 ["Event"]
-      108 GETTABLEKS                       R20 R20 K39 ["MouseButton2Click"]
-      110 SETTABLE                         R13 R19 R20
-      111 GETUPVAL                         R20 0
-      112 GETTABLEKS                       R20 R20 K37 ["Event"]
-      114 GETTABLEKS                       R20 R20 K40 ["InputBegan"]
-      116 SETTABLE                         R14 R19 R20
-      117 GETUPVAL                         R20 0
-      118 GETTABLEKS                       R20 R20 K37 ["Event"]
-      120 GETTABLEKS                       R20 R20 K41 ["InputEnded"]
-      122 SETTABLE                         R15 R19 R20
-      123 GETUPVAL                         R21 0
-      124 GETTABLEKS                       R21 R21 K42 ["Children"]
-      126 GETTABLE                         R20 R1 R21
-      127 CALL                             R17 3 -1
-      128 RETURN                           R17 -1
+       60 CALL                             R20 2 1
+       61 SETTABLEKS                       R20 R19 K25 ["Size"]
+       63 GETIMPORT                        R20 K28 [Vector2.new]
+       65 LOADK                            R21 K29 [0.5]
+       66 LOADK                            R22 K29 [0.5]
+       67 CALL                             R20 2 1
+       68 SETTABLEKS                       R20 R19 K30 ["AnchorPoint"]
+       70 SETTABLEKS                       R8 R19 K8 ["Position"]
+       72 JUMPIFNOT                        R5 ; [+2]
+       73 LOADNIL                          R20
+       74 JUMP                             ; [+1]
+       75 LOADN                            R20 45
+       76 SETTABLEKS                       R20 R19 K31 ["Rotation"]
+       78 SETTABLEKS                       R11 R19 K13 ["ZIndex"]
+       80 LOADN                            R20 1
+       81 SETTABLEKS                       R20 R19 K32 ["ImageTransparency"]
+       83 LOADN                            R20 0
+       84 SETTABLEKS                       R20 R19 K33 ["BackgroundTransparency"]
+       86 LOADB                            R20 0
+       87 SETTABLEKS                       R20 R19 K34 ["AutoButtonColor"]
+       89 SETTABLEKS                       R9 R19 K10 ["BorderSizePixel"]
+       91 GETTABLEKS                       R20 R7 K35 ["borderColor"]
+       93 SETTABLEKS                       R20 R19 K36 ["BorderColor3"]
+       95 SETTABLEKS                       R16 R19 K37 ["BackgroundColor3"]
+       97 GETUPVAL                         R20 0
+       98 GETTABLEKS                       R20 R20 K38 ["Event"]
+      100 GETTABLEKS                       R20 R20 K39 ["Activated"]
+      102 SETTABLE                         R12 R19 R20
+      103 GETUPVAL                         R20 0
+      104 GETTABLEKS                       R20 R20 K38 ["Event"]
+      106 GETTABLEKS                       R20 R20 K40 ["MouseButton2Click"]
+      108 SETTABLE                         R13 R19 R20
+      109 GETUPVAL                         R20 0
+      110 GETTABLEKS                       R20 R20 K38 ["Event"]
+      112 GETTABLEKS                       R20 R20 K41 ["InputBegan"]
+      114 SETTABLE                         R14 R19 R20
+      115 GETUPVAL                         R20 0
+      116 GETTABLEKS                       R20 R20 K38 ["Event"]
+      118 GETTABLEKS                       R20 R20 K42 ["InputEnded"]
+      120 SETTABLE                         R15 R19 R20
+      121 GETUPVAL                         R21 0
+      122 GETTABLEKS                       R21 R21 K43 ["Children"]
+      124 GETTABLE                         R20 R1 R21
+      125 CALL                             R17 3 -1
+      126 RETURN                           R17 -1
 
 MAIN:
         0 PREPVARARGS                      0

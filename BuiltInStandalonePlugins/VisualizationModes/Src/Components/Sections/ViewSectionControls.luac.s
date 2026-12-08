@@ -293,7 +293,7 @@ PROTO_5:
       344 GETTABLEKS                       R28 R0 K11 ["RenderingModeSetting"]
       346 SETTABLEKS                       R28 R27 K11 ["RenderingModeSetting"]
       348 CALL                             R25 2 1
-      349 JUMP                             ; [+169]
+      349 JUMP                             ; [+167]
       350 GETUPVAL                         R25 4
       351 GETTABLEKS                       R25 R25 K13 ["createElement"]
       353 GETUPVAL                         R26 14
@@ -403,187 +403,185 @@ PROTO_5:
       497 MOVE                             R34 R15
       498 CALL                             R32 2 1
       499 SETTABLEKS                       R32 R31 K39 ["SelectedIndex"]
-      501 GETIMPORT                        R32 K32 [UDim2.new]
-      503 LOADN                            R33 0
-      504 LOADN                            R34 150
-      505 LOADN                            R35 0
-      506 LOADN                            R36 26
-      507 CALL                             R32 4 1
-      508 SETTABLEKS                       R32 R31 K33 ["Size"]
-      510 NAMECALL                         R32 R7 K30 ["getNextOrder"]
-      512 CALL                             R32 1 1
-      513 SETTABLEKS                       R32 R31 K16 ["LayoutOrder"]
-      515 CALL                             R29 2 1
-      516 SETTABLEKS                       R29 R28 K70 ["DropdownMenu"]
-      518 CALL                             R25 3 1
-      519 SETTABLEKS                       R25 R24 K20 ["RenderingMode"]
-      521 GETUPVAL                         R25 4
-      522 GETTABLEKS                       R25 R25 K13 ["createElement"]
-      524 GETUPVAL                         R26 14
-      525 NEWTABLE                         R27 2 0
-      527 GETUPVAL                         R28 4
-      528 GETTABLEKS                       R28 R28 K14 ["Tag"]
-      530 LOADK                            R29 K15 ["X-Fill X-Column X-Top X-FitY"]
-      531 SETTABLE                         R29 R27 R28
-      532 NAMECALL                         R28 R5 K30 ["getNextOrder"]
-      534 CALL                             R28 1 1
-      535 SETTABLEKS                       R28 R27 K16 ["LayoutOrder"]
-      537 DUPTABLE                         R28 K92 [{"Contents"}]
-      538 GETUPVAL                         R29 4
-      539 GETTABLEKS                       R29 R29 K13 ["createElement"]
-      541 GETUPVAL                         R30 14
-      542 NEWTABLE                         R31 2 0
-      544 GETUPVAL                         R32 4
-      545 GETTABLEKS                       R32 R32 K14 ["Tag"]
-      547 LOADK                            R33 K68 ["X-RowM X-Left X-Middle"]
-      548 SETTABLE                         R33 R31 R32
-      549 GETIMPORT                        R32 K32 [UDim2.new]
-      551 LOADN                            R33 1
-      552 LOADN                            R34 0
-      553 LOADN                            R35 0
-      554 LOADN                            R36 32
-      555 CALL                             R32 4 1
-      556 SETTABLEKS                       R32 R31 K33 ["Size"]
-      558 DUPTABLE                         R32 K96 [{"TextContainer", "TextBox", "Slider", "Locked"}]
-      559 GETUPVAL                         R33 4
-      560 GETTABLEKS                       R33 R33 K13 ["createElement"]
-      562 GETUPVAL                         R34 14
-      563 DUPTABLE                         R35 K97 [{"LayoutOrder", "Size"}]
-      564 NAMECALL                         R36 R6 K30 ["getNextOrder"]
-      566 CALL                             R36 1 1
-      567 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
-      569 GETIMPORT                        R36 K32 [UDim2.new]
-      571 LOADN                            R37 0
-      572 LOADN                            R38 90
-      573 LOADN                            R39 1
-      574 LOADN                            R40 0
-      575 CALL                             R36 4 1
-      576 SETTABLEKS                       R36 R35 K33 ["Size"]
-      578 DUPTABLE                         R36 K57 [{"VisualizationModeEntryTitle", "ToolTip"}]
-      579 GETUPVAL                         R37 4
-      580 GETTABLEKS                       R37 R37 K13 ["createElement"]
-      582 GETUPVAL                         R38 16
-      583 DUPTABLE                         R39 K59 [{"Text"}]
-      584 LOADK                            R42 K47 ["ViewSection"]
-      585 LOADK                            R43 K21 ["CameraSpeed"]
-      586 NAMECALL                         R40 R4 K49 ["getText"]
-      588 CALL                             R40 3 1
-      589 SETTABLEKS                       R40 R39 K58 ["Text"]
-      591 CALL                             R37 2 1
-      592 SETTABLEKS                       R37 R36 K55 ["VisualizationModeEntryTitle"]
-      594 GETUPVAL                         R37 4
-      595 GETTABLEKS                       R37 R37 K13 ["createElement"]
-      597 GETUPVAL                         R38 17
-      598 DUPTABLE                         R39 K62 [{"Text", "Enabled"}]
-      599 LOADK                            R42 K47 ["ViewSection"]
-      600 LOADK                            R43 K98 ["CameraSpeedToolTip"]
-      601 NAMECALL                         R40 R4 K49 ["getText"]
-      603 CALL                             R40 3 1
-      604 SETTABLEKS                       R40 R39 K58 ["Text"]
-      606 NOT                              R40 R9
-      607 SETTABLEKS                       R40 R39 K61 ["Enabled"]
-      609 CALL                             R37 2 1
-      610 SETTABLEKS                       R37 R36 K56 ["ToolTip"]
-      612 CALL                             R33 3 1
-      613 SETTABLEKS                       R33 R32 K51 ["TextContainer"]
-      615 GETUPVAL                         R33 4
-      616 GETTABLEKS                       R33 R33 K13 ["createElement"]
-      618 GETUPVAL                         R34 21
-      619 DUPTABLE                         R35 K106 [{["LayoutOrder"], ["Range"], ["ClearTextOnFocus"] = True, ["Size"], ["Value"], ["OnValueChanged"], ["InputPrecision"] = 2}]
-      620 NAMECALL                         R36 R6 K30 ["getNextOrder"]
-      622 CALL                             R36 1 1
-      623 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
-      625 GETIMPORT                        R36 K108 [NumberRange.new]
-      627 GETUPVAL                         R37 22
-      628 GETTABLEKS                       R37 R37 K109 ["CAMERA_SPEED_MIN"]
-      630 GETUPVAL                         R38 22
-      631 GETTABLEKS                       R38 R38 K110 ["CAMERA_SPEED_MAX"]
-      633 CALL                             R36 2 1
-      634 SETTABLEKS                       R36 R35 K99 ["Range"]
-      636 GETIMPORT                        R36 K112 [UDim2.fromOffset]
-      638 LOADN                            R37 40
-      639 LOADN                            R38 24
-      640 CALL                             R36 2 1
-      641 SETTABLEKS                       R36 R35 K33 ["Size"]
-      643 SETTABLEKS                       R17 R35 K102 ["Value"]
-      645 SETTABLEKS                       R18 R35 K103 ["OnValueChanged"]
-      647 CALL                             R33 2 1
-      648 SETTABLEKS                       R33 R32 K93 ["TextBox"]
-      650 GETUPVAL                         R33 4
-      651 GETTABLEKS                       R33 R33 K13 ["createElement"]
-      653 GETUPVAL                         R34 23
-      654 DUPTABLE                         R35 K119 [{["LayoutOrder"], ["Min"] = 0, ["Max"] = 1, ["Value"], ["ShowInput"] = False, ["OnValueChanged"], ["Size"]}]
-      655 NAMECALL                         R36 R6 K30 ["getNextOrder"]
-      657 CALL                             R36 1 1
-      658 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
-      660 GETUPVAL                         R36 24
-      661 MOVE                             R37 R17
-      662 CALL                             R36 1 1
-      663 SETTABLEKS                       R36 R35 K102 ["Value"]
-      665 NEWCLOSURE                       R36 P3
-      666 CAPTURE                          VAL R18
-      667 CAPTURE                          UPVAL U25
-      668 SETTABLEKS                       R36 R35 K103 ["OnValueChanged"]
-      670 GETIMPORT                        R36 K112 [UDim2.fromOffset]
-      672 GETUPVAL                         R38 12
-      673 JUMPIF                           R38 ; [+2]
-      674 LOADN                            R37 130
-      675 JUMP                             ; [+1]
-      676 LOADN                            R37 160
-      677 LOADN                            R38 24
-      678 CALL                             R36 2 1
-      679 SETTABLEKS                       R36 R35 K33 ["Size"]
-      681 CALL                             R33 2 1
-      682 SETTABLEKS                       R33 R32 K94 ["Slider"]
-      684 GETUPVAL                         R34 12
-      685 NOT                              R33 R34
-      686 JUMPIFNOT                        R33 ; [+24]
-      687 GETUPVAL                         R33 4
-      688 GETTABLEKS                       R33 R33 K13 ["createElement"]
-      690 GETUPVAL                         R34 26
-      691 NEWTABLE                         R35 4 0
-      693 NAMECALL                         R36 R6 K30 ["getNextOrder"]
-      695 CALL                             R36 1 1
-      696 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
-      698 SETTABLEKS                       R19 R35 K120 ["Checked"]
-      700 NEWCLOSURE                       R36 P4
-      701 CAPTURE                          REF R20
-      702 CAPTURE                          REF R19
-      703 SETTABLEKS                       R36 R35 K121 ["OnClick"]
-      705 GETUPVAL                         R36 4
-      706 GETTABLEKS                       R36 R36 K14 ["Tag"]
-      708 LOADK                            R37 K122 ["VisualizationModes-CameraSpeedLockUnlock X-Fit X-Left X-Middle X-RowS IconOnly Compact"]
-      709 SETTABLE                         R37 R35 R36
-      710 CALL                             R33 2 1
-      711 SETTABLEKS                       R33 R32 K95 ["Locked"]
-      713 CALL                             R29 3 1
-      714 SETTABLEKS                       R29 R28 K91 ["Contents"]
-      716 CALL                             R25 3 1
-      717 SETTABLEKS                       R25 R24 K21 ["CameraSpeed"]
-      719 GETUPVAL                         R25 27
-      720 CALL                             R25 0 1
-      721 JUMPIFNOT                        R25 ; [+22]
-      722 GETUPVAL                         R25 28
-      723 CALL                             R25 0 1
-      724 JUMPIFNOT                        R25 ; [+19]
-      725 GETIMPORT                        R25 K124 [settings]
-      727 CALL                             R25 0 1
-      728 LOADK                            R27 K125 ["SlimDebug"]
-      729 NAMECALL                         R25 R25 K126 ["FindFirstChild"]
-      731 CALL                             R25 2 1
-      732 JUMPIFNOT                        R25 ; [+11]
-      733 GETUPVAL                         R25 4
-      734 GETTABLEKS                       R25 R25 K13 ["createElement"]
-      736 GETUPVAL                         R26 29
-      737 DUPTABLE                         R27 K127 [{"LayoutOrder"}]
-      738 NAMECALL                         R28 R5 K30 ["getNextOrder"]
-      740 CALL                             R28 1 1
-      741 SETTABLEKS                       R28 R27 K16 ["LayoutOrder"]
-      743 CALL                             R25 2 1
-      744 SETTABLEKS                       R25 R24 K22 ["SlimTintMode"]
-      746 CALL                             R21 3 -1
-      747 CLOSEUPVALS                      R16
-      748 RETURN                           R21 -1
+      501 GETIMPORT                        R32 K92 [UDim2.fromOffset]
+      503 LOADN                            R33 150
+      504 LOADN                            R34 26
+      505 CALL                             R32 2 1
+      506 SETTABLEKS                       R32 R31 K33 ["Size"]
+      508 NAMECALL                         R32 R7 K30 ["getNextOrder"]
+      510 CALL                             R32 1 1
+      511 SETTABLEKS                       R32 R31 K16 ["LayoutOrder"]
+      513 CALL                             R29 2 1
+      514 SETTABLEKS                       R29 R28 K70 ["DropdownMenu"]
+      516 CALL                             R25 3 1
+      517 SETTABLEKS                       R25 R24 K20 ["RenderingMode"]
+      519 GETUPVAL                         R25 4
+      520 GETTABLEKS                       R25 R25 K13 ["createElement"]
+      522 GETUPVAL                         R26 14
+      523 NEWTABLE                         R27 2 0
+      525 GETUPVAL                         R28 4
+      526 GETTABLEKS                       R28 R28 K14 ["Tag"]
+      528 LOADK                            R29 K15 ["X-Fill X-Column X-Top X-FitY"]
+      529 SETTABLE                         R29 R27 R28
+      530 NAMECALL                         R28 R5 K30 ["getNextOrder"]
+      532 CALL                             R28 1 1
+      533 SETTABLEKS                       R28 R27 K16 ["LayoutOrder"]
+      535 DUPTABLE                         R28 K94 [{"Contents"}]
+      536 GETUPVAL                         R29 4
+      537 GETTABLEKS                       R29 R29 K13 ["createElement"]
+      539 GETUPVAL                         R30 14
+      540 NEWTABLE                         R31 2 0
+      542 GETUPVAL                         R32 4
+      543 GETTABLEKS                       R32 R32 K14 ["Tag"]
+      545 LOADK                            R33 K68 ["X-RowM X-Left X-Middle"]
+      546 SETTABLE                         R33 R31 R32
+      547 GETIMPORT                        R32 K32 [UDim2.new]
+      549 LOADN                            R33 1
+      550 LOADN                            R34 0
+      551 LOADN                            R35 0
+      552 LOADN                            R36 32
+      553 CALL                             R32 4 1
+      554 SETTABLEKS                       R32 R31 K33 ["Size"]
+      556 DUPTABLE                         R32 K98 [{"TextContainer", "TextBox", "Slider", "Locked"}]
+      557 GETUPVAL                         R33 4
+      558 GETTABLEKS                       R33 R33 K13 ["createElement"]
+      560 GETUPVAL                         R34 14
+      561 DUPTABLE                         R35 K99 [{"LayoutOrder", "Size"}]
+      562 NAMECALL                         R36 R6 K30 ["getNextOrder"]
+      564 CALL                             R36 1 1
+      565 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
+      567 GETIMPORT                        R36 K32 [UDim2.new]
+      569 LOADN                            R37 0
+      570 LOADN                            R38 90
+      571 LOADN                            R39 1
+      572 LOADN                            R40 0
+      573 CALL                             R36 4 1
+      574 SETTABLEKS                       R36 R35 K33 ["Size"]
+      576 DUPTABLE                         R36 K57 [{"VisualizationModeEntryTitle", "ToolTip"}]
+      577 GETUPVAL                         R37 4
+      578 GETTABLEKS                       R37 R37 K13 ["createElement"]
+      580 GETUPVAL                         R38 16
+      581 DUPTABLE                         R39 K59 [{"Text"}]
+      582 LOADK                            R42 K47 ["ViewSection"]
+      583 LOADK                            R43 K21 ["CameraSpeed"]
+      584 NAMECALL                         R40 R4 K49 ["getText"]
+      586 CALL                             R40 3 1
+      587 SETTABLEKS                       R40 R39 K58 ["Text"]
+      589 CALL                             R37 2 1
+      590 SETTABLEKS                       R37 R36 K55 ["VisualizationModeEntryTitle"]
+      592 GETUPVAL                         R37 4
+      593 GETTABLEKS                       R37 R37 K13 ["createElement"]
+      595 GETUPVAL                         R38 17
+      596 DUPTABLE                         R39 K62 [{"Text", "Enabled"}]
+      597 LOADK                            R42 K47 ["ViewSection"]
+      598 LOADK                            R43 K100 ["CameraSpeedToolTip"]
+      599 NAMECALL                         R40 R4 K49 ["getText"]
+      601 CALL                             R40 3 1
+      602 SETTABLEKS                       R40 R39 K58 ["Text"]
+      604 NOT                              R40 R9
+      605 SETTABLEKS                       R40 R39 K61 ["Enabled"]
+      607 CALL                             R37 2 1
+      608 SETTABLEKS                       R37 R36 K56 ["ToolTip"]
+      610 CALL                             R33 3 1
+      611 SETTABLEKS                       R33 R32 K51 ["TextContainer"]
+      613 GETUPVAL                         R33 4
+      614 GETTABLEKS                       R33 R33 K13 ["createElement"]
+      616 GETUPVAL                         R34 21
+      617 DUPTABLE                         R35 K108 [{["LayoutOrder"], ["Range"], ["ClearTextOnFocus"] = True, ["Size"], ["Value"], ["OnValueChanged"], ["InputPrecision"] = 2}]
+      618 NAMECALL                         R36 R6 K30 ["getNextOrder"]
+      620 CALL                             R36 1 1
+      621 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
+      623 GETIMPORT                        R36 K110 [NumberRange.new]
+      625 GETUPVAL                         R37 22
+      626 GETTABLEKS                       R37 R37 K111 ["CAMERA_SPEED_MIN"]
+      628 GETUPVAL                         R38 22
+      629 GETTABLEKS                       R38 R38 K112 ["CAMERA_SPEED_MAX"]
+      631 CALL                             R36 2 1
+      632 SETTABLEKS                       R36 R35 K101 ["Range"]
+      634 GETIMPORT                        R36 K92 [UDim2.fromOffset]
+      636 LOADN                            R37 40
+      637 LOADN                            R38 24
+      638 CALL                             R36 2 1
+      639 SETTABLEKS                       R36 R35 K33 ["Size"]
+      641 SETTABLEKS                       R17 R35 K104 ["Value"]
+      643 SETTABLEKS                       R18 R35 K105 ["OnValueChanged"]
+      645 CALL                             R33 2 1
+      646 SETTABLEKS                       R33 R32 K95 ["TextBox"]
+      648 GETUPVAL                         R33 4
+      649 GETTABLEKS                       R33 R33 K13 ["createElement"]
+      651 GETUPVAL                         R34 23
+      652 DUPTABLE                         R35 K119 [{["LayoutOrder"], ["Min"] = 0, ["Max"] = 1, ["Value"], ["ShowInput"] = False, ["OnValueChanged"], ["Size"]}]
+      653 NAMECALL                         R36 R6 K30 ["getNextOrder"]
+      655 CALL                             R36 1 1
+      656 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
+      658 GETUPVAL                         R36 24
+      659 MOVE                             R37 R17
+      660 CALL                             R36 1 1
+      661 SETTABLEKS                       R36 R35 K104 ["Value"]
+      663 NEWCLOSURE                       R36 P3
+      664 CAPTURE                          VAL R18
+      665 CAPTURE                          UPVAL U25
+      666 SETTABLEKS                       R36 R35 K105 ["OnValueChanged"]
+      668 GETIMPORT                        R36 K92 [UDim2.fromOffset]
+      670 GETUPVAL                         R38 12
+      671 JUMPIF                           R38 ; [+2]
+      672 LOADN                            R37 130
+      673 JUMP                             ; [+1]
+      674 LOADN                            R37 160
+      675 LOADN                            R38 24
+      676 CALL                             R36 2 1
+      677 SETTABLEKS                       R36 R35 K33 ["Size"]
+      679 CALL                             R33 2 1
+      680 SETTABLEKS                       R33 R32 K96 ["Slider"]
+      682 GETUPVAL                         R34 12
+      683 NOT                              R33 R34
+      684 JUMPIFNOT                        R33 ; [+24]
+      685 GETUPVAL                         R33 4
+      686 GETTABLEKS                       R33 R33 K13 ["createElement"]
+      688 GETUPVAL                         R34 26
+      689 NEWTABLE                         R35 4 0
+      691 NAMECALL                         R36 R6 K30 ["getNextOrder"]
+      693 CALL                             R36 1 1
+      694 SETTABLEKS                       R36 R35 K16 ["LayoutOrder"]
+      696 SETTABLEKS                       R19 R35 K120 ["Checked"]
+      698 NEWCLOSURE                       R36 P4
+      699 CAPTURE                          REF R20
+      700 CAPTURE                          REF R19
+      701 SETTABLEKS                       R36 R35 K121 ["OnClick"]
+      703 GETUPVAL                         R36 4
+      704 GETTABLEKS                       R36 R36 K14 ["Tag"]
+      706 LOADK                            R37 K122 ["VisualizationModes-CameraSpeedLockUnlock X-Fit X-Left X-Middle X-RowS IconOnly Compact"]
+      707 SETTABLE                         R37 R35 R36
+      708 CALL                             R33 2 1
+      709 SETTABLEKS                       R33 R32 K97 ["Locked"]
+      711 CALL                             R29 3 1
+      712 SETTABLEKS                       R29 R28 K93 ["Contents"]
+      714 CALL                             R25 3 1
+      715 SETTABLEKS                       R25 R24 K21 ["CameraSpeed"]
+      717 GETUPVAL                         R25 27
+      718 CALL                             R25 0 1
+      719 JUMPIFNOT                        R25 ; [+22]
+      720 GETUPVAL                         R25 28
+      721 CALL                             R25 0 1
+      722 JUMPIFNOT                        R25 ; [+19]
+      723 GETIMPORT                        R25 K124 [settings]
+      725 CALL                             R25 0 1
+      726 LOADK                            R27 K125 ["SlimDebug"]
+      727 NAMECALL                         R25 R25 K126 ["FindFirstChild"]
+      729 CALL                             R25 2 1
+      730 JUMPIFNOT                        R25 ; [+11]
+      731 GETUPVAL                         R25 4
+      732 GETTABLEKS                       R25 R25 K13 ["createElement"]
+      734 GETUPVAL                         R26 29
+      735 DUPTABLE                         R27 K127 [{"LayoutOrder"}]
+      736 NAMECALL                         R28 R5 K30 ["getNextOrder"]
+      738 CALL                             R28 1 1
+      739 SETTABLEKS                       R28 R27 K16 ["LayoutOrder"]
+      741 CALL                             R25 2 1
+      742 SETTABLEKS                       R25 R24 K22 ["SlimTintMode"]
+      744 CALL                             R21 3 -1
+      745 CLOSEUPVALS                      R16
+      746 RETURN                           R21 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -24,62 +24,56 @@ PROTO_0:
 PROTO_1:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["side"]
-        3 JUMPIFNOTEQKS                    R0 K1 ["Left"] ; [+25]
-        5 GETIMPORT                        R0 K4 [UDim2.new]
+        3 JUMPIFNOTEQKS                    R0 K1 ["Left"] ; [+23]
+        5 GETIMPORT                        R0 K4 [UDim2.fromScale]
         7 GETUPVAL                         R2 0
         8 GETTABLEKS                       R2 R2 K5 ["Position"]
        10 GETTABLEKS                       R2 R2 K6 ["X"]
        12 GETTABLEKS                       R2 R2 K7 ["Scale"]
        14 GETUPVAL                         R3 1
        15 SUB                              R1 R2 R3
-       16 LOADN                            R2 0
-       17 GETUPVAL                         R4 0
-       18 GETTABLEKS                       R4 R4 K5 ["Position"]
-       20 GETTABLEKS                       R4 R4 K8 ["Y"]
-       22 GETTABLEKS                       R4 R4 K7 ["Scale"]
-       24 GETUPVAL                         R5 2
-       25 SUB                              R3 R4 R5
-       26 LOADN                            R4 0
-       27 CALL                             R0 4 -1
-       28 RETURN                           R0 -1
-       29 GETUPVAL                         R0 0
-       30 GETTABLEKS                       R0 R0 K0 ["side"]
-       32 JUMPIFNOTEQKS                    R0 K9 ["Right"] ; [+26]
-       34 GETIMPORT                        R0 K4 [UDim2.new]
-       36 GETUPVAL                         R2 0
-       37 GETTABLEKS                       R2 R2 K5 ["Position"]
-       39 GETTABLEKS                       R2 R2 K6 ["X"]
-       41 GETTABLEKS                       R2 R2 K7 ["Scale"]
-       43 GETUPVAL                         R4 1
-       44 DIVK                             R3 R4 K10 [2]
-       45 ADD                              R1 R2 R3
-       46 LOADN                            R2 0
-       47 GETUPVAL                         R4 0
-       48 GETTABLEKS                       R4 R4 K5 ["Position"]
-       50 GETTABLEKS                       R4 R4 K8 ["Y"]
-       52 GETTABLEKS                       R4 R4 K7 ["Scale"]
-       54 GETUPVAL                         R5 2
-       55 SUB                              R3 R4 R5
-       56 LOADN                            R4 0
-       57 CALL                             R0 4 -1
-       58 RETURN                           R0 -1
-       59 GETIMPORT                        R0 K4 [UDim2.new]
-       61 GETUPVAL                         R2 0
-       62 GETTABLEKS                       R2 R2 K5 ["Position"]
-       64 GETTABLEKS                       R2 R2 K6 ["X"]
-       66 GETTABLEKS                       R2 R2 K7 ["Scale"]
-       68 GETUPVAL                         R3 1
-       69 SUB                              R1 R2 R3
-       70 LOADN                            R2 0
-       71 GETUPVAL                         R4 0
-       72 GETTABLEKS                       R4 R4 K5 ["Position"]
-       74 GETTABLEKS                       R4 R4 K8 ["Y"]
-       76 GETTABLEKS                       R4 R4 K7 ["Scale"]
-       78 GETUPVAL                         R5 2
-       79 SUB                              R3 R4 R5
-       80 LOADN                            R4 0
-       81 CALL                             R0 4 -1
-       82 RETURN                           R0 -1
+       16 GETUPVAL                         R3 0
+       17 GETTABLEKS                       R3 R3 K5 ["Position"]
+       19 GETTABLEKS                       R3 R3 K8 ["Y"]
+       21 GETTABLEKS                       R3 R3 K7 ["Scale"]
+       23 GETUPVAL                         R4 2
+       24 SUB                              R2 R3 R4
+       25 CALL                             R0 2 -1
+       26 RETURN                           R0 -1
+       27 GETUPVAL                         R0 0
+       28 GETTABLEKS                       R0 R0 K0 ["side"]
+       30 JUMPIFNOTEQKS                    R0 K9 ["Right"] ; [+24]
+       32 GETIMPORT                        R0 K4 [UDim2.fromScale]
+       34 GETUPVAL                         R2 0
+       35 GETTABLEKS                       R2 R2 K5 ["Position"]
+       37 GETTABLEKS                       R2 R2 K6 ["X"]
+       39 GETTABLEKS                       R2 R2 K7 ["Scale"]
+       41 GETUPVAL                         R4 1
+       42 DIVK                             R3 R4 K10 [2]
+       43 ADD                              R1 R2 R3
+       44 GETUPVAL                         R3 0
+       45 GETTABLEKS                       R3 R3 K5 ["Position"]
+       47 GETTABLEKS                       R3 R3 K8 ["Y"]
+       49 GETTABLEKS                       R3 R3 K7 ["Scale"]
+       51 GETUPVAL                         R4 2
+       52 SUB                              R2 R3 R4
+       53 CALL                             R0 2 -1
+       54 RETURN                           R0 -1
+       55 GETIMPORT                        R0 K4 [UDim2.fromScale]
+       57 GETUPVAL                         R2 0
+       58 GETTABLEKS                       R2 R2 K5 ["Position"]
+       60 GETTABLEKS                       R2 R2 K6 ["X"]
+       62 GETTABLEKS                       R2 R2 K7 ["Scale"]
+       64 GETUPVAL                         R3 1
+       65 SUB                              R1 R2 R3
+       66 GETUPVAL                         R3 0
+       67 GETTABLEKS                       R3 R3 K5 ["Position"]
+       69 GETTABLEKS                       R3 R3 K8 ["Y"]
+       71 GETTABLEKS                       R3 R3 K7 ["Scale"]
+       73 GETUPVAL                         R4 2
+       74 SUB                              R2 R3 R4
+       75 CALL                             R0 2 -1
+       76 RETURN                           R0 -1
 
 PROTO_2:
         0 GETUPVAL                         R1 0
@@ -133,21 +127,19 @@ PROTO_2:
        69 LOADK                            R12 K14 ["TextLabel"]
        70 DUPTABLE                         R13 K17 [{"Text", "Size"}]
        71 SETTABLEKS                       R4 R13 K15 ["Text"]
-       73 GETIMPORT                        R14 K20 [UDim2.new]
+       73 GETIMPORT                        R14 K20 [UDim2.fromScale]
        75 LOADN                            R16 1
        76 GETUPVAL                         R17 5
        77 MUL                              R15 R16 R17
-       78 LOADN                            R16 0
-       79 LOADN                            R18 1
-       80 GETUPVAL                         R19 5
-       81 MUL                              R17 R18 R19
-       82 LOADN                            R18 0
-       83 CALL                             R14 4 1
-       84 SETTABLEKS                       R14 R13 K16 ["Size"]
-       86 CALL                             R11 2 1
-       87 SETTABLEKS                       R11 R10 K12 ["UpLabel"]
-       89 CALL                             R7 3 -1
-       90 RETURN                           R7 -1
+       78 LOADN                            R17 1
+       79 GETUPVAL                         R18 5
+       80 MUL                              R16 R17 R18
+       81 CALL                             R14 2 1
+       82 SETTABLEKS                       R14 R13 K16 ["Size"]
+       84 CALL                             R11 2 1
+       85 SETTABLEKS                       R11 R10 K12 ["UpLabel"]
+       87 CALL                             R7 3 -1
+       88 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0

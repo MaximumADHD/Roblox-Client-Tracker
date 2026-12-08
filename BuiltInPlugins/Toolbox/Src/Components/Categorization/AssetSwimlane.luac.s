@@ -138,24 +138,22 @@ PROTO_4:
        60 SETTABLEKS                       R6 R5 K11 ["OnClickSeeAll"]
        62 GETUPVAL                         R6 8
        63 SETTABLEKS                       R6 R5 K12 ["OnRenderItem"]
-       65 GETIMPORT                        R6 K22 [UDim2.new]
-       67 LOADN                            R7 0
-       68 GETUPVAL                         R8 1
-       69 GETTABLEKS                       R8 R8 K23 ["SwimlaneWidth"]
-       71 LOADN                            R9 0
-       72 MOVE                             R10 R2
-       73 CALL                             R6 4 1
-       74 SETTABLEKS                       R6 R5 K13 ["Size"]
-       76 GETTABLEKS                       R6 R0 K24 ["total"]
-       78 SETTABLEKS                       R6 R5 K14 ["Total"]
-       80 GETUPVAL                         R6 1
-       81 GETTABLEKS                       R6 R6 K15 ["Title"]
-       83 SETTABLEKS                       R6 R5 K15 ["Title"]
-       85 GETUPVAL                         R6 1
-       86 GETTABLEKS                       R6 R6 K16 ["ZIndex"]
-       88 SETTABLEKS                       R6 R5 K16 ["ZIndex"]
-       90 CALL                             R3 2 -1
-       91 RETURN                           R3 -1
+       65 GETIMPORT                        R6 K22 [UDim2.fromOffset]
+       67 GETUPVAL                         R7 1
+       68 GETTABLEKS                       R7 R7 K23 ["SwimlaneWidth"]
+       70 MOVE                             R8 R2
+       71 CALL                             R6 2 1
+       72 SETTABLEKS                       R6 R5 K13 ["Size"]
+       74 GETTABLEKS                       R6 R0 K24 ["total"]
+       76 SETTABLEKS                       R6 R5 K14 ["Total"]
+       78 GETUPVAL                         R6 1
+       79 GETTABLEKS                       R6 R6 K15 ["Title"]
+       81 SETTABLEKS                       R6 R5 K15 ["Title"]
+       83 GETUPVAL                         R6 1
+       84 GETTABLEKS                       R6 R6 K16 ["ZIndex"]
+       86 SETTABLEKS                       R6 R5 K16 ["ZIndex"]
+       88 CALL                             R3 2 -1
+       89 RETURN                           R3 -1
 
 PROTO_5:
         0 GETUPVAL                         R1 0

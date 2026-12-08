@@ -1008,174 +1008,168 @@ PROTO_31:
       160 GETTABLEKS                       R21 R21 K23 ["createElement"]
       162 GETUPVAL                         R22 7
       163 DUPTABLE                         R23 K68 [{["Size"], ["LayoutOrder"] = 1, ["LeftIcon"] = "rbxasset://textures/Debugger/Step-In.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
-      164 GETIMPORT                        R24 K47 [UDim2.new]
-      166 LOADN                            R25 0
-      167 GETUPVAL                         R26 4
-      168 GETTABLEKS                       R26 R26 K69 ["BUTTON_SIZE"]
-      170 LOADN                            R27 0
-      171 GETUPVAL                         R28 4
-      172 GETTABLEKS                       R28 R28 K69 ["BUTTON_SIZE"]
-      174 CALL                             R24 4 1
-      175 SETTABLEKS                       R24 R23 K24 ["Size"]
-      177 LOADK                            R26 K70 ["Common"]
-      178 LOADK                            R27 K71 ["stepIntoActionV2"]
-      179 NAMECALL                         R24 R2 K13 ["getText"]
-      181 CALL                             R24 3 1
-      182 SETTABLEKS                       R24 R23 K65 ["TooltipText"]
-      184 GETTABLEKS                       R24 R0 K72 ["onStepInto"]
-      186 SETTABLEKS                       R24 R23 K66 ["OnClick"]
-      188 LOADB                            R24 1
-      189 GETTABLEKS                       R25 R0 K0 ["props"]
-      191 GETTABLEKS                       R25 R25 K73 ["CurrentThreadId"]
-      193 JUMPIFEQKNIL                     R25 ; [+5]
-      195 GETTABLEKS                       R24 R0 K0 ["props"]
-      197 GETTABLEKS                       R24 R24 K74 ["HitException"]
-      199 SETTABLEKS                       R24 R23 K67 ["Disabled"]
-      201 CALL                             R21 2 1
-      202 SETTABLEKS                       R21 R20 K59 ["StepIntoButton"]
-      204 GETUPVAL                         R21 5
-      205 GETTABLEKS                       R21 R21 K23 ["createElement"]
-      207 GETUPVAL                         R22 7
-      208 DUPTABLE                         R23 K76 [{["Size"], ["LayoutOrder"] = 2, ["LeftIcon"] = "rbxasset://textures/Debugger/Step-Over.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
-      209 GETIMPORT                        R24 K47 [UDim2.new]
-      211 LOADN                            R25 0
+      164 GETIMPORT                        R24 K70 [UDim2.fromOffset]
+      166 GETUPVAL                         R25 4
+      167 GETTABLEKS                       R25 R25 K71 ["BUTTON_SIZE"]
+      169 GETUPVAL                         R26 4
+      170 GETTABLEKS                       R26 R26 K71 ["BUTTON_SIZE"]
+      172 CALL                             R24 2 1
+      173 SETTABLEKS                       R24 R23 K24 ["Size"]
+      175 LOADK                            R26 K72 ["Common"]
+      176 LOADK                            R27 K73 ["stepIntoActionV2"]
+      177 NAMECALL                         R24 R2 K13 ["getText"]
+      179 CALL                             R24 3 1
+      180 SETTABLEKS                       R24 R23 K65 ["TooltipText"]
+      182 GETTABLEKS                       R24 R0 K74 ["onStepInto"]
+      184 SETTABLEKS                       R24 R23 K66 ["OnClick"]
+      186 LOADB                            R24 1
+      187 GETTABLEKS                       R25 R0 K0 ["props"]
+      189 GETTABLEKS                       R25 R25 K75 ["CurrentThreadId"]
+      191 JUMPIFEQKNIL                     R25 ; [+5]
+      193 GETTABLEKS                       R24 R0 K0 ["props"]
+      195 GETTABLEKS                       R24 R24 K76 ["HitException"]
+      197 SETTABLEKS                       R24 R23 K67 ["Disabled"]
+      199 CALL                             R21 2 1
+      200 SETTABLEKS                       R21 R20 K59 ["StepIntoButton"]
+      202 GETUPVAL                         R21 5
+      203 GETTABLEKS                       R21 R21 K23 ["createElement"]
+      205 GETUPVAL                         R22 7
+      206 DUPTABLE                         R23 K78 [{["Size"], ["LayoutOrder"] = 2, ["LeftIcon"] = "rbxasset://textures/Debugger/Step-Over.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
+      207 GETIMPORT                        R24 K70 [UDim2.fromOffset]
+      209 GETUPVAL                         R25 4
+      210 GETTABLEKS                       R25 R25 K71 ["BUTTON_SIZE"]
       212 GETUPVAL                         R26 4
-      213 GETTABLEKS                       R26 R26 K69 ["BUTTON_SIZE"]
-      215 LOADN                            R27 0
-      216 GETUPVAL                         R28 4
-      217 GETTABLEKS                       R28 R28 K69 ["BUTTON_SIZE"]
-      219 CALL                             R24 4 1
-      220 SETTABLEKS                       R24 R23 K24 ["Size"]
-      222 LOADK                            R26 K70 ["Common"]
-      223 LOADK                            R27 K77 ["stepOverActionV2"]
-      224 NAMECALL                         R24 R2 K13 ["getText"]
-      226 CALL                             R24 3 1
-      227 SETTABLEKS                       R24 R23 K65 ["TooltipText"]
-      229 GETTABLEKS                       R24 R0 K78 ["onStepOver"]
-      231 SETTABLEKS                       R24 R23 K66 ["OnClick"]
-      233 LOADB                            R24 1
-      234 GETTABLEKS                       R25 R0 K0 ["props"]
-      236 GETTABLEKS                       R25 R25 K73 ["CurrentThreadId"]
-      238 JUMPIFEQKNIL                     R25 ; [+5]
-      240 GETTABLEKS                       R24 R0 K0 ["props"]
-      242 GETTABLEKS                       R24 R24 K74 ["HitException"]
-      244 SETTABLEKS                       R24 R23 K67 ["Disabled"]
-      246 CALL                             R21 2 1
-      247 SETTABLEKS                       R21 R20 K60 ["StepOverButton"]
-      249 GETUPVAL                         R21 5
-      250 GETTABLEKS                       R21 R21 K23 ["createElement"]
-      252 GETUPVAL                         R22 7
-      253 DUPTABLE                         R23 K81 [{["Size"], ["LayoutOrder"] = 3, ["LeftIcon"] = "rbxasset://textures/Debugger/Step-Out.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
-      254 GETIMPORT                        R24 K47 [UDim2.new]
-      256 LOADN                            R25 0
-      257 GETUPVAL                         R26 4
-      258 GETTABLEKS                       R26 R26 K69 ["BUTTON_SIZE"]
-      260 LOADN                            R27 0
-      261 GETUPVAL                         R28 4
-      262 GETTABLEKS                       R28 R28 K69 ["BUTTON_SIZE"]
-      264 CALL                             R24 4 1
-      265 SETTABLEKS                       R24 R23 K24 ["Size"]
-      267 LOADK                            R26 K70 ["Common"]
-      268 LOADK                            R27 K82 ["stepOutActionV2"]
-      269 NAMECALL                         R24 R2 K13 ["getText"]
-      271 CALL                             R24 3 1
-      272 SETTABLEKS                       R24 R23 K65 ["TooltipText"]
-      274 GETTABLEKS                       R24 R0 K83 ["onStepOut"]
-      276 SETTABLEKS                       R24 R23 K66 ["OnClick"]
-      278 LOADB                            R24 1
-      279 GETTABLEKS                       R25 R0 K0 ["props"]
-      281 GETTABLEKS                       R25 R25 K73 ["CurrentThreadId"]
-      283 JUMPIFEQKNIL                     R25 ; [+5]
-      285 GETTABLEKS                       R24 R0 K0 ["props"]
-      287 GETTABLEKS                       R24 R24 K74 ["HitException"]
-      289 SETTABLEKS                       R24 R23 K67 ["Disabled"]
-      291 CALL                             R21 2 1
-      292 SETTABLEKS                       R21 R20 K61 ["StepOutButton"]
-      294 CALL                             R17 3 1
-      295 SETTABLEKS                       R17 R16 K54 ["ButtonContainer"]
-      297 GETUPVAL                         R17 5
-      298 GETTABLEKS                       R17 R17 K23 ["createElement"]
-      300 GETUPVAL                         R18 6
-      301 DUPTABLE                         R19 K84 [{["Size"], ["LayoutOrder"] = 2, ["Style"] = "Box", ["Layout"], ["VerticalAlignment"], ["HorizontalAlignment"]}]
-      302 GETIMPORT                        R20 K47 [UDim2.new]
-      304 LOADK                            R21 K58 [0.5]
-      305 LOADN                            R22 0
-      306 LOADN                            R23 0
-      307 GETUPVAL                         R24 4
-      308 GETTABLEKS                       R24 R24 K20 ["HEADER_HEIGHT"]
-      310 CALL                             R20 4 1
-      311 SETTABLEKS                       R20 R19 K24 ["Size"]
-      313 GETIMPORT                        R20 K49 [Enum.FillDirection.Horizontal]
-      315 SETTABLEKS                       R20 R19 K27 ["Layout"]
-      317 GETIMPORT                        R20 K51 [Enum.VerticalAlignment.Center]
-      319 SETTABLEKS                       R20 R19 K43 ["VerticalAlignment"]
-      321 GETIMPORT                        R20 K86 [Enum.HorizontalAlignment.Right]
-      323 SETTABLEKS                       R20 R19 K44 ["HorizontalAlignment"]
-      325 DUPTABLE                         R20 K88 [{"ColumnDropdown"}]
-      326 GETUPVAL                         R21 5
-      327 GETTABLEKS                       R21 R21 K23 ["createElement"]
-      329 GETUPVAL                         R22 8
-      330 DUPTABLE                         R23 K90 [{["LayoutOrder"] = 1, ["AutomaticSize"]}]
-      331 GETIMPORT                        R24 K92 [Enum.AutomaticSize.X]
-      333 SETTABLEKS                       R24 R23 K89 ["AutomaticSize"]
-      335 CALL                             R21 2 1
-      336 SETTABLEKS                       R21 R20 K87 ["ColumnDropdown"]
-      338 CALL                             R17 3 1
-      339 SETTABLEKS                       R17 R16 K55 ["ColContainer"]
-      341 CALL                             R13 3 1
-      342 SETTABLEKS                       R13 R12 K36 ["HeaderView"]
-      344 GETUPVAL                         R13 5
-      345 GETTABLEKS                       R13 R13 K23 ["createElement"]
-      347 GETUPVAL                         R14 6
-      348 DUPTABLE                         R15 K93 [{["Size"], ["LayoutOrder"] = 2, ["Style"] = "Box"}]
-      349 GETIMPORT                        R16 K47 [UDim2.new]
-      351 LOADN                            R17 1
-      352 LOADN                            R18 0
-      353 LOADN                            R19 1
-      354 MINUS                            R20 R8
-      355 CALL                             R16 4 1
-      356 SETTABLEKS                       R16 R15 K24 ["Size"]
-      358 DUPTABLE                         R16 K95 [{"TableView"}]
-      359 GETUPVAL                         R17 5
-      360 GETTABLEKS                       R17 R17 K23 ["createElement"]
-      362 GETUPVAL                         R18 9
-      363 DUPTABLE                         R19 K116 [{["Scroll"] = True, ["Size"], ["Columns"], ["RootItems"], ["Stylizer"], ["Expansion"], ["GetChildren"], ["DisableTooltip"] = False, ["OnSelectionChange"], ["RightClick"], ["OnExpansionChange"], ["FullSpan"] = True, ["HighlightedRows"], ["OnColumnSizesChange"], ["UseDeficit"] = False, ["UseScale"] = True, ["ClampSize"] = True, ["Padding"] = 1, ["ColumnHeaderHeight"], ["RowHeight"], ["ExpandOnDoubleClick"] = True}]
-      364 GETIMPORT                        R20 K31 [UDim2.fromScale]
-      366 LOADN                            R21 1
-      367 LOADN                            R22 1
-      368 CALL                             R20 2 1
-      369 SETTABLEKS                       R20 R19 K24 ["Size"]
-      371 SETTABLEKS                       R7 R19 K98 ["Columns"]
-      373 GETTABLEKS                       R20 R1 K99 ["RootItems"]
-      375 SETTABLEKS                       R20 R19 K99 ["RootItems"]
-      377 SETTABLEKS                       R3 R19 K2 ["Stylizer"]
-      379 GETTABLEKS                       R20 R1 K117 ["ExpansionTable"]
-      381 SETTABLEKS                       R20 R19 K100 ["Expansion"]
-      383 GETTABLEKS                       R20 R0 K118 ["getTreeChildren"]
-      385 SETTABLEKS                       R20 R19 K101 ["GetChildren"]
-      387 GETTABLEKS                       R20 R0 K119 ["onSelectionChange"]
-      389 SETTABLEKS                       R20 R19 K104 ["OnSelectionChange"]
-      391 GETTABLEKS                       R20 R0 K120 ["onRightClick"]
-      393 SETTABLEKS                       R20 R19 K105 ["RightClick"]
-      395 GETTABLEKS                       R20 R0 K121 ["onExpansionChange"]
-      397 SETTABLEKS                       R20 R19 K106 ["OnExpansionChange"]
-      399 GETTABLEKS                       R20 R0 K18 ["state"]
-      401 GETTABLEKS                       R20 R20 K122 ["selectedRows"]
-      403 SETTABLEKS                       R20 R19 K108 ["HighlightedRows"]
-      405 GETTABLEKS                       R20 R0 K109 ["OnColumnSizesChange"]
-      407 SETTABLEKS                       R20 R19 K109 ["OnColumnSizesChange"]
-      409 GETUPVAL                         R20 4
-      410 GETTABLEKS                       R20 R20 K123 ["COLUMN_HEADER_HEIGHT"]
-      412 SETTABLEKS                       R20 R19 K113 ["ColumnHeaderHeight"]
-      414 GETUPVAL                         R20 4
-      415 GETTABLEKS                       R20 R20 K124 ["ROW_HEIGHT"]
-      417 SETTABLEKS                       R20 R19 K114 ["RowHeight"]
-      419 CALL                             R17 2 1
-      420 SETTABLEKS                       R17 R16 K94 ["TableView"]
-      422 CALL                             R13 3 1
-      423 SETTABLEKS                       R13 R12 K37 ["BodyView"]
-      425 CALL                             R9 3 -1
-      426 RETURN                           R9 -1
+      213 GETTABLEKS                       R26 R26 K71 ["BUTTON_SIZE"]
+      215 CALL                             R24 2 1
+      216 SETTABLEKS                       R24 R23 K24 ["Size"]
+      218 LOADK                            R26 K72 ["Common"]
+      219 LOADK                            R27 K79 ["stepOverActionV2"]
+      220 NAMECALL                         R24 R2 K13 ["getText"]
+      222 CALL                             R24 3 1
+      223 SETTABLEKS                       R24 R23 K65 ["TooltipText"]
+      225 GETTABLEKS                       R24 R0 K80 ["onStepOver"]
+      227 SETTABLEKS                       R24 R23 K66 ["OnClick"]
+      229 LOADB                            R24 1
+      230 GETTABLEKS                       R25 R0 K0 ["props"]
+      232 GETTABLEKS                       R25 R25 K75 ["CurrentThreadId"]
+      234 JUMPIFEQKNIL                     R25 ; [+5]
+      236 GETTABLEKS                       R24 R0 K0 ["props"]
+      238 GETTABLEKS                       R24 R24 K76 ["HitException"]
+      240 SETTABLEKS                       R24 R23 K67 ["Disabled"]
+      242 CALL                             R21 2 1
+      243 SETTABLEKS                       R21 R20 K60 ["StepOverButton"]
+      245 GETUPVAL                         R21 5
+      246 GETTABLEKS                       R21 R21 K23 ["createElement"]
+      248 GETUPVAL                         R22 7
+      249 DUPTABLE                         R23 K83 [{["Size"], ["LayoutOrder"] = 3, ["LeftIcon"] = "rbxasset://textures/Debugger/Step-Out.png", ["TooltipText"], ["OnClick"], ["Disabled"]}]
+      250 GETIMPORT                        R24 K70 [UDim2.fromOffset]
+      252 GETUPVAL                         R25 4
+      253 GETTABLEKS                       R25 R25 K71 ["BUTTON_SIZE"]
+      255 GETUPVAL                         R26 4
+      256 GETTABLEKS                       R26 R26 K71 ["BUTTON_SIZE"]
+      258 CALL                             R24 2 1
+      259 SETTABLEKS                       R24 R23 K24 ["Size"]
+      261 LOADK                            R26 K72 ["Common"]
+      262 LOADK                            R27 K84 ["stepOutActionV2"]
+      263 NAMECALL                         R24 R2 K13 ["getText"]
+      265 CALL                             R24 3 1
+      266 SETTABLEKS                       R24 R23 K65 ["TooltipText"]
+      268 GETTABLEKS                       R24 R0 K85 ["onStepOut"]
+      270 SETTABLEKS                       R24 R23 K66 ["OnClick"]
+      272 LOADB                            R24 1
+      273 GETTABLEKS                       R25 R0 K0 ["props"]
+      275 GETTABLEKS                       R25 R25 K75 ["CurrentThreadId"]
+      277 JUMPIFEQKNIL                     R25 ; [+5]
+      279 GETTABLEKS                       R24 R0 K0 ["props"]
+      281 GETTABLEKS                       R24 R24 K76 ["HitException"]
+      283 SETTABLEKS                       R24 R23 K67 ["Disabled"]
+      285 CALL                             R21 2 1
+      286 SETTABLEKS                       R21 R20 K61 ["StepOutButton"]
+      288 CALL                             R17 3 1
+      289 SETTABLEKS                       R17 R16 K54 ["ButtonContainer"]
+      291 GETUPVAL                         R17 5
+      292 GETTABLEKS                       R17 R17 K23 ["createElement"]
+      294 GETUPVAL                         R18 6
+      295 DUPTABLE                         R19 K86 [{["Size"], ["LayoutOrder"] = 2, ["Style"] = "Box", ["Layout"], ["VerticalAlignment"], ["HorizontalAlignment"]}]
+      296 GETIMPORT                        R20 K47 [UDim2.new]
+      298 LOADK                            R21 K58 [0.5]
+      299 LOADN                            R22 0
+      300 LOADN                            R23 0
+      301 GETUPVAL                         R24 4
+      302 GETTABLEKS                       R24 R24 K20 ["HEADER_HEIGHT"]
+      304 CALL                             R20 4 1
+      305 SETTABLEKS                       R20 R19 K24 ["Size"]
+      307 GETIMPORT                        R20 K49 [Enum.FillDirection.Horizontal]
+      309 SETTABLEKS                       R20 R19 K27 ["Layout"]
+      311 GETIMPORT                        R20 K51 [Enum.VerticalAlignment.Center]
+      313 SETTABLEKS                       R20 R19 K43 ["VerticalAlignment"]
+      315 GETIMPORT                        R20 K88 [Enum.HorizontalAlignment.Right]
+      317 SETTABLEKS                       R20 R19 K44 ["HorizontalAlignment"]
+      319 DUPTABLE                         R20 K90 [{"ColumnDropdown"}]
+      320 GETUPVAL                         R21 5
+      321 GETTABLEKS                       R21 R21 K23 ["createElement"]
+      323 GETUPVAL                         R22 8
+      324 DUPTABLE                         R23 K92 [{["LayoutOrder"] = 1, ["AutomaticSize"]}]
+      325 GETIMPORT                        R24 K94 [Enum.AutomaticSize.X]
+      327 SETTABLEKS                       R24 R23 K91 ["AutomaticSize"]
+      329 CALL                             R21 2 1
+      330 SETTABLEKS                       R21 R20 K89 ["ColumnDropdown"]
+      332 CALL                             R17 3 1
+      333 SETTABLEKS                       R17 R16 K55 ["ColContainer"]
+      335 CALL                             R13 3 1
+      336 SETTABLEKS                       R13 R12 K36 ["HeaderView"]
+      338 GETUPVAL                         R13 5
+      339 GETTABLEKS                       R13 R13 K23 ["createElement"]
+      341 GETUPVAL                         R14 6
+      342 DUPTABLE                         R15 K95 [{["Size"], ["LayoutOrder"] = 2, ["Style"] = "Box"}]
+      343 GETIMPORT                        R16 K47 [UDim2.new]
+      345 LOADN                            R17 1
+      346 LOADN                            R18 0
+      347 LOADN                            R19 1
+      348 MINUS                            R20 R8
+      349 CALL                             R16 4 1
+      350 SETTABLEKS                       R16 R15 K24 ["Size"]
+      352 DUPTABLE                         R16 K97 [{"TableView"}]
+      353 GETUPVAL                         R17 5
+      354 GETTABLEKS                       R17 R17 K23 ["createElement"]
+      356 GETUPVAL                         R18 9
+      357 DUPTABLE                         R19 K118 [{["Scroll"] = True, ["Size"], ["Columns"], ["RootItems"], ["Stylizer"], ["Expansion"], ["GetChildren"], ["DisableTooltip"] = False, ["OnSelectionChange"], ["RightClick"], ["OnExpansionChange"], ["FullSpan"] = True, ["HighlightedRows"], ["OnColumnSizesChange"], ["UseDeficit"] = False, ["UseScale"] = True, ["ClampSize"] = True, ["Padding"] = 1, ["ColumnHeaderHeight"], ["RowHeight"], ["ExpandOnDoubleClick"] = True}]
+      358 GETIMPORT                        R20 K31 [UDim2.fromScale]
+      360 LOADN                            R21 1
+      361 LOADN                            R22 1
+      362 CALL                             R20 2 1
+      363 SETTABLEKS                       R20 R19 K24 ["Size"]
+      365 SETTABLEKS                       R7 R19 K100 ["Columns"]
+      367 GETTABLEKS                       R20 R1 K101 ["RootItems"]
+      369 SETTABLEKS                       R20 R19 K101 ["RootItems"]
+      371 SETTABLEKS                       R3 R19 K2 ["Stylizer"]
+      373 GETTABLEKS                       R20 R1 K119 ["ExpansionTable"]
+      375 SETTABLEKS                       R20 R19 K102 ["Expansion"]
+      377 GETTABLEKS                       R20 R0 K120 ["getTreeChildren"]
+      379 SETTABLEKS                       R20 R19 K103 ["GetChildren"]
+      381 GETTABLEKS                       R20 R0 K121 ["onSelectionChange"]
+      383 SETTABLEKS                       R20 R19 K106 ["OnSelectionChange"]
+      385 GETTABLEKS                       R20 R0 K122 ["onRightClick"]
+      387 SETTABLEKS                       R20 R19 K107 ["RightClick"]
+      389 GETTABLEKS                       R20 R0 K123 ["onExpansionChange"]
+      391 SETTABLEKS                       R20 R19 K108 ["OnExpansionChange"]
+      393 GETTABLEKS                       R20 R0 K18 ["state"]
+      395 GETTABLEKS                       R20 R20 K124 ["selectedRows"]
+      397 SETTABLEKS                       R20 R19 K110 ["HighlightedRows"]
+      399 GETTABLEKS                       R20 R0 K111 ["OnColumnSizesChange"]
+      401 SETTABLEKS                       R20 R19 K111 ["OnColumnSizesChange"]
+      403 GETUPVAL                         R20 4
+      404 GETTABLEKS                       R20 R20 K125 ["COLUMN_HEADER_HEIGHT"]
+      406 SETTABLEKS                       R20 R19 K115 ["ColumnHeaderHeight"]
+      408 GETUPVAL                         R20 4
+      409 GETTABLEKS                       R20 R20 K126 ["ROW_HEIGHT"]
+      411 SETTABLEKS                       R20 R19 K116 ["RowHeight"]
+      413 CALL                             R17 2 1
+      414 SETTABLEKS                       R17 R16 K96 ["TableView"]
+      416 CALL                             R13 3 1
+      417 SETTABLEKS                       R13 R12 K37 ["BodyView"]
+      419 CALL                             R9 3 -1
+      420 RETURN                           R9 -1
 
 PROTO_32:
         0 GETTABLEKS                       R2 R0 K0 ["Common"]

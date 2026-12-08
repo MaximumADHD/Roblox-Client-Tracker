@@ -298,86 +298,84 @@ PROTO_9:
        84 NEWTABLE                         R26 8 0
        86 LOADN                            R27 1
        87 SETTABLEKS                       R27 R26 K34 ["BackgroundTransparency"]
-       89 GETIMPORT                        R27 K36 [UDim2.new]
+       89 GETIMPORT                        R27 K37 [UDim2.fromOffset]
        91 LOADN                            R28 0
-       92 LOADN                            R29 0
-       93 LOADN                            R30 0
-       94 MOVE                             R31 R8
-       95 CALL                             R27 4 1
-       96 SETTABLEKS                       R27 R26 K37 ["Position"]
-       98 GETIMPORT                        R27 K36 [UDim2.new]
-      100 LOADN                            R28 1
-      101 LOADN                            R29 0
-      102 LOADN                            R30 1
-      103 MINUS                            R31 R8
-      104 CALL                             R27 4 1
-      105 SETTABLEKS                       R27 R26 K38 ["Size"]
-      107 GETUPVAL                         R27 2
-      108 GETTABLEKS                       R27 R27 K39 ["Change"]
-      110 GETTABLEKS                       R27 R27 K40 ["AbsoluteSize"]
-      112 GETTABLEKS                       R28 R0 K41 ["onScreenSizeChanged"]
-      114 SETTABLE                         R28 R26 R27
-      115 GETUPVAL                         R27 2
-      116 GETTABLEKS                       R27 R27 K42 ["Ref"]
-      118 GETTABLEKS                       R28 R0 K43 ["controlsRef"]
-      120 SETTABLE                         R28 R26 R27
-      121 DUPTABLE                         R27 K45 [{"Container"}]
-      122 GETUPVAL                         R28 2
-      123 GETTABLEKS                       R28 R28 K26 ["createElement"]
-      125 GETUPVAL                         R29 3
-      126 DUPTABLE                         R30 K49 [{"Layout", "HorizontalAlignment", "VerticalAlignment"}]
-      127 SETTABLEKS                       R15 R30 K46 ["Layout"]
-      129 GETIMPORT                        R31 K51 [Enum.HorizontalAlignment.Left]
-      131 SETTABLEKS                       R31 R30 K47 ["HorizontalAlignment"]
-      133 GETIMPORT                        R31 K53 [Enum.VerticalAlignment.Top]
-      135 SETTABLEKS                       R31 R30 K48 ["VerticalAlignment"]
-      137 DUPTABLE                         R31 K56 [{"CageControls", "VisibilityControls"}]
-      138 MOVE                             R32 R10
-      139 JUMPIFNOT                        R32 ; [+26]
-      140 GETUPVAL                         R32 2
-      141 GETTABLEKS                       R32 R32 K26 ["createElement"]
-      143 GETUPVAL                         R33 4
-      144 DUPTABLE                         R34 K62 [{"EditingCage", "LayoutOrder", "ShowMinimal", "ToolMode", "MenuOptions", "OnMenuOptionClicked", "ShowOptionsButton"}]
-      145 SETTABLEKS                       R4 R34 K3 ["EditingCage"]
-      147 NAMECALL                         R35 R14 K63 ["getNextOrder"]
-      149 CALL                             R35 1 1
-      150 SETTABLEKS                       R35 R34 K57 ["LayoutOrder"]
-      152 SETTABLEKS                       R12 R34 K58 ["ShowMinimal"]
-      154 SETTABLEKS                       R5 R34 K4 ["ToolMode"]
-      156 SETTABLEKS                       R9 R34 K59 ["MenuOptions"]
-      158 GETTABLEKS                       R35 R0 K64 ["onMenuOptionClicked"]
-      160 SETTABLEKS                       R35 R34 K60 ["OnMenuOptionClicked"]
-      162 NOT                              R35 R13
-      163 SETTABLEKS                       R35 R34 K61 ["ShowOptionsButton"]
-      165 CALL                             R32 2 1
-      166 SETTABLEKS                       R32 R31 K54 ["CageControls"]
-      168 GETUPVAL                         R32 2
-      169 GETTABLEKS                       R32 R32 K26 ["createElement"]
-      171 GETUPVAL                         R33 5
-      172 DUPTABLE                         R34 K67 [{"AnchorPoint", "LayoutOrder", "Offset", "ToolMode", "MenuOptions", "OnMenuOptionClicked", "ShowOptionsButton"}]
-      173 SETTABLEKS                       R16 R34 K65 ["AnchorPoint"]
-      175 NAMECALL                         R35 R14 K63 ["getNextOrder"]
-      177 CALL                             R35 1 1
-      178 SETTABLEKS                       R35 R34 K57 ["LayoutOrder"]
-      180 SETTABLEKS                       R7 R34 K66 ["Offset"]
-      182 SETTABLEKS                       R5 R34 K4 ["ToolMode"]
-      184 SETTABLEKS                       R9 R34 K59 ["MenuOptions"]
-      186 GETTABLEKS                       R35 R0 K64 ["onMenuOptionClicked"]
-      188 SETTABLEKS                       R35 R34 K60 ["OnMenuOptionClicked"]
-      190 MOVE                             R35 R13
-      191 JUMPIF                           R35 ; [+1]
-      192 NOT                              R35 R10
-      193 SETTABLEKS                       R35 R34 K61 ["ShowOptionsButton"]
-      195 CALL                             R32 2 1
-      196 SETTABLEKS                       R32 R31 K55 ["VisibilityControls"]
-      198 CALL                             R28 3 1
-      199 SETTABLEKS                       R28 R27 K44 ["Container"]
-      201 CALL                             R24 3 1
-      202 SETTABLEKS                       R24 R23 K31 ["AccessoryFittingToolControls"]
-      204 CALL                             R20 3 1
-      205 SETTABLEKS                       R20 R19 K24 ["Child"]
-      207 CALL                             R17 2 -1
-      208 RETURN                           R17 -1
+       92 MOVE                             R29 R8
+       93 CALL                             R27 2 1
+       94 SETTABLEKS                       R27 R26 K38 ["Position"]
+       96 GETIMPORT                        R27 K39 [UDim2.new]
+       98 LOADN                            R28 1
+       99 LOADN                            R29 0
+      100 LOADN                            R30 1
+      101 MINUS                            R31 R8
+      102 CALL                             R27 4 1
+      103 SETTABLEKS                       R27 R26 K40 ["Size"]
+      105 GETUPVAL                         R27 2
+      106 GETTABLEKS                       R27 R27 K41 ["Change"]
+      108 GETTABLEKS                       R27 R27 K42 ["AbsoluteSize"]
+      110 GETTABLEKS                       R28 R0 K43 ["onScreenSizeChanged"]
+      112 SETTABLE                         R28 R26 R27
+      113 GETUPVAL                         R27 2
+      114 GETTABLEKS                       R27 R27 K44 ["Ref"]
+      116 GETTABLEKS                       R28 R0 K45 ["controlsRef"]
+      118 SETTABLE                         R28 R26 R27
+      119 DUPTABLE                         R27 K47 [{"Container"}]
+      120 GETUPVAL                         R28 2
+      121 GETTABLEKS                       R28 R28 K26 ["createElement"]
+      123 GETUPVAL                         R29 3
+      124 DUPTABLE                         R30 K51 [{"Layout", "HorizontalAlignment", "VerticalAlignment"}]
+      125 SETTABLEKS                       R15 R30 K48 ["Layout"]
+      127 GETIMPORT                        R31 K53 [Enum.HorizontalAlignment.Left]
+      129 SETTABLEKS                       R31 R30 K49 ["HorizontalAlignment"]
+      131 GETIMPORT                        R31 K55 [Enum.VerticalAlignment.Top]
+      133 SETTABLEKS                       R31 R30 K50 ["VerticalAlignment"]
+      135 DUPTABLE                         R31 K58 [{"CageControls", "VisibilityControls"}]
+      136 MOVE                             R32 R10
+      137 JUMPIFNOT                        R32 ; [+26]
+      138 GETUPVAL                         R32 2
+      139 GETTABLEKS                       R32 R32 K26 ["createElement"]
+      141 GETUPVAL                         R33 4
+      142 DUPTABLE                         R34 K64 [{"EditingCage", "LayoutOrder", "ShowMinimal", "ToolMode", "MenuOptions", "OnMenuOptionClicked", "ShowOptionsButton"}]
+      143 SETTABLEKS                       R4 R34 K3 ["EditingCage"]
+      145 NAMECALL                         R35 R14 K65 ["getNextOrder"]
+      147 CALL                             R35 1 1
+      148 SETTABLEKS                       R35 R34 K59 ["LayoutOrder"]
+      150 SETTABLEKS                       R12 R34 K60 ["ShowMinimal"]
+      152 SETTABLEKS                       R5 R34 K4 ["ToolMode"]
+      154 SETTABLEKS                       R9 R34 K61 ["MenuOptions"]
+      156 GETTABLEKS                       R35 R0 K66 ["onMenuOptionClicked"]
+      158 SETTABLEKS                       R35 R34 K62 ["OnMenuOptionClicked"]
+      160 NOT                              R35 R13
+      161 SETTABLEKS                       R35 R34 K63 ["ShowOptionsButton"]
+      163 CALL                             R32 2 1
+      164 SETTABLEKS                       R32 R31 K56 ["CageControls"]
+      166 GETUPVAL                         R32 2
+      167 GETTABLEKS                       R32 R32 K26 ["createElement"]
+      169 GETUPVAL                         R33 5
+      170 DUPTABLE                         R34 K69 [{"AnchorPoint", "LayoutOrder", "Offset", "ToolMode", "MenuOptions", "OnMenuOptionClicked", "ShowOptionsButton"}]
+      171 SETTABLEKS                       R16 R34 K67 ["AnchorPoint"]
+      173 NAMECALL                         R35 R14 K65 ["getNextOrder"]
+      175 CALL                             R35 1 1
+      176 SETTABLEKS                       R35 R34 K59 ["LayoutOrder"]
+      178 SETTABLEKS                       R7 R34 K68 ["Offset"]
+      180 SETTABLEKS                       R5 R34 K4 ["ToolMode"]
+      182 SETTABLEKS                       R9 R34 K61 ["MenuOptions"]
+      184 GETTABLEKS                       R35 R0 K66 ["onMenuOptionClicked"]
+      186 SETTABLEKS                       R35 R34 K62 ["OnMenuOptionClicked"]
+      188 MOVE                             R35 R13
+      189 JUMPIF                           R35 ; [+1]
+      190 NOT                              R35 R10
+      191 SETTABLEKS                       R35 R34 K63 ["ShowOptionsButton"]
+      193 CALL                             R32 2 1
+      194 SETTABLEKS                       R32 R31 K57 ["VisibilityControls"]
+      196 CALL                             R28 3 1
+      197 SETTABLEKS                       R28 R27 K46 ["Container"]
+      199 CALL                             R24 3 1
+      200 SETTABLEKS                       R24 R23 K31 ["AccessoryFittingToolControls"]
+      202 CALL                             R20 3 1
+      203 SETTABLEKS                       R20 R19 K24 ["Child"]
+      205 CALL                             R17 2 -1
+      206 RETURN                           R17 -1
 
 PROTO_10:
         0 GETTABLEKS                       R2 R0 K0 ["props"]

@@ -115,17 +115,15 @@ PROTO_1:
       145 CALL                             R9 2 1
       146 SETTABLEKS                       R9 R8 K46 ["AnchorPoint"]
       148 GETTABLEKS                       R9 R1 K47 ["Position"]
-      150 JUMPIF                           R9 ; [+7]
-      151 GETIMPORT                        R9 K40 [UDim2.new]
+      150 JUMPIF                           R9 ; [+5]
+      151 GETIMPORT                        R9 K56 [UDim2.fromScale]
       153 LOADN                            R10 0
-      154 LOADN                            R11 0
-      155 LOADK                            R12 K54 [0.5]
-      156 LOADN                            R13 0
-      157 CALL                             R9 4 1
-      158 SETTABLEKS                       R9 R8 K47 ["Position"]
-      160 MOVE                             R9 R5
-      161 CALL                             R6 3 -1
-      162 RETURN                           R6 -1
+      154 LOADK                            R11 K54 [0.5]
+      155 CALL                             R9 2 1
+      156 SETTABLEKS                       R9 R8 K47 ["Position"]
+      158 MOVE                             R9 R5
+      159 CALL                             R6 3 -1
+      160 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -187,255 +187,253 @@ PROTO_11:
        93 GETTABLEKS                       R20 R20 K18 ["Y"]
        95 ADD                              R19 R20 R3
        96 CALL                             R17 2 1
-       97 JUMP                             ; [+5]
+       97 JUMP                             ; [+3]
        98 GETIMPORT                        R17 K20 [UDim2.new]
-      100 LOADN                            R18 0
-      101 LOADN                            R19 0
-      102 CALL                             R17 2 1
-      103 GETTABLEKS                       R18 R14 K17 ["X"]
-      105 GETTABLEKS                       R19 R14 K18 ["Y"]
-      107 CALL                             R16 3 1
-      108 GETUPVAL                         R17 7
-      109 MOVE                             R18 R8
-      110 NEWCLOSURE                       R19 P1
-      111 CAPTURE                          VAL R11
-      112 CAPTURE                          VAL R5
-      113 CALL                             R17 2 0
-      114 GETUPVAL                         R17 4
-      115 GETTABLEKS                       R17 R17 K7 ["useEffect"]
-      117 NEWCLOSURE                       R18 P2
-      118 CAPTURE                          VAL R5
-      119 CAPTURE                          VAL R7
-      120 NEWTABLE                         R19 0 0
-      122 CALL                             R17 2 0
-      123 GETUPVAL                         R17 8
-      124 GETTABLEKS                       R17 R17 K21 ["Design"]
-      126 NAMECALL                         R17 R17 K3 ["use"]
-      128 CALL                             R17 1 1
-      129 NAMECALL                         R17 R17 K4 ["get"]
-      131 CALL                             R17 1 1
-      132 DUPTABLE                         R18 K23 [{"StyleLink"}]
-      133 GETUPVAL                         R19 4
-      134 GETTABLEKS                       R19 R19 K24 ["createElement"]
-      136 LOADK                            R20 K22 ["StyleLink"]
-      137 DUPTABLE                         R21 K26 [{"StyleSheet"}]
-      138 SETTABLEKS                       R17 R21 K25 ["StyleSheet"]
-      140 CALL                             R19 2 1
-      141 SETTABLEKS                       R19 R18 K22 ["StyleLink"]
-      143 GETTABLEKS                       R19 R1 K27 ["DropdownItems"]
-      145 LOADNIL                          R20
-      146 LOADNIL                          R21
-      147 FORGPREP                         R19
-      148 FASTCALL1                        TYPE R23 ; [+3]
-      149 MOVE                             R25 R23
-      150 GETIMPORT                        R24 K29 [type]
-      152 CALL                             R24 1 1
-      153 JUMPIFNOTEQKS                    R24 K30 ["string"] ; [+37]
-      155 GETTABLEKS                       R25 R1 K31 ["OnSelect"]
-      157 FASTCALL2K                       ASSERT R25 K32 ; [+4]
-      159 LOADK                            R26 K32 ["String items must have an OnSelect fn defined."]
-      160 GETIMPORT                        R24 K34 [assert]
-      162 CALL                             R24 2 0
-      163 GETUPVAL                         R24 4
-      164 GETTABLEKS                       R24 R24 K24 ["createElement"]
-      166 LOADK                            R25 K35 ["TextButton"]
-      167 NEWTABLE                         R26 4 0
-      169 SETTABLEKS                       R23 R26 K36 ["Text"]
-      171 GETUPVAL                         R27 4
-      172 GETTABLEKS                       R27 R27 K37 ["Event"]
-      174 GETTABLEKS                       R27 R27 K38 ["Activated"]
-      176 NEWCLOSURE                       R28 P3
-      177 CAPTURE                          VAL R1
-      178 CAPTURE                          VAL R23
-      179 CAPTURE                          VAL R11
-      180 CAPTURE                          VAL R9
-      181 CAPTURE                          VAL R5
-      182 SETTABLE                         R28 R26 R27
-      183 GETUPVAL                         R27 4
-      184 GETTABLEKS                       R27 R27 K39 ["Tag"]
-      186 LOADK                            R28 K40 ["Component-DropdownItem"]
-      187 SETTABLE                         R28 R26 R27
-      188 CALL                             R24 2 1
-      189 SETTABLE                         R24 R18 R22
-      190 JUMP                             ; [+90]
-      191 FASTCALL1                        TYPE R23 ; [+3]
-      192 MOVE                             R25 R23
-      193 GETIMPORT                        R24 K29 [type]
-      195 CALL                             R24 1 1
-      196 JUMPIFNOTEQKS                    R24 K41 ["table"] ; [+41]
-      198 GETTABLEKS                       R24 R23 K42 ["props"]
-      200 JUMPIFNOT                        R24 ; [+37]
-      201 GETTABLEKS                       R24 R23 K42 ["props"]
-      203 GETTABLEKS                       R24 R24 K43 ["children"]
-      205 JUMPIFNOT                        R24 ; [+32]
-      206 GETTABLEKS                       R25 R23 K42 ["props"]
-      208 GETTABLEKS                       R25 R25 K43 ["children"]
-      210 GETTABLEKS                       R24 R25 K44 ["Checkbox"]
-      212 JUMPIFNOT                        R24 ; [+25]
-      213 GETTABLEKS                       R24 R23 K42 ["props"]
-      215 GETTABLEKS                       R24 R24 K45 ["onActivated"]
-      217 NEWCLOSURE                       R25 P4
-      218 CAPTURE                          VAL R24
-      219 CAPTURE                          VAL R11
-      220 CAPTURE                          VAL R9
-      221 CAPTURE                          VAL R5
-      222 GETTABLEKS                       R26 R23 K42 ["props"]
-      224 SETTABLEKS                       R25 R26 K45 ["onActivated"]
-      226 GETTABLEKS                       R27 R23 K42 ["props"]
-      228 GETTABLEKS                       R27 R27 K43 ["children"]
-      230 GETTABLEKS                       R26 R27 K44 ["Checkbox"]
-      232 GETTABLEKS                       R26 R26 K42 ["props"]
-      234 SETTABLEKS                       R25 R26 K45 ["onActivated"]
-      236 SETTABLE                         R23 R18 R22
-      237 JUMP                             ; [+43]
-      238 FASTCALL1                        TYPE R23 ; [+3]
-      239 MOVE                             R25 R23
-      240 GETIMPORT                        R24 K29 [type]
-      242 CALL                             R24 1 1
-      243 JUMPIFNOTEQKS                    R24 K41 ["table"] ; [+15]
-      245 GETTABLEKS                       R24 R23 K42 ["props"]
-      247 GETTABLEKS                       R24 R24 K43 ["children"]
-      249 JUMPIFNOT                        R24 ; [+9]
-      250 GETTABLEKS                       R25 R23 K42 ["props"]
-      252 GETTABLEKS                       R25 R25 K43 ["children"]
-      254 GETTABLEKS                       R24 R25 K36 ["Text"]
-      256 JUMPIFNOT                        R24 ; [+2]
-      257 SETTABLE                         R23 R18 R22
-      258 JUMP                             ; [+22]
-      259 GETTABLEKS                       R25 R23 K42 ["props"]
-      261 GETUPVAL                         R26 4
-      262 GETTABLEKS                       R26 R26 K37 ["Event"]
-      264 GETTABLEKS                       R26 R26 K38 ["Activated"]
-      266 GETTABLE                         R24 R25 R26
-      267 GETTABLEKS                       R25 R23 K42 ["props"]
-      269 GETUPVAL                         R26 4
-      270 GETTABLEKS                       R26 R26 K37 ["Event"]
-      272 GETTABLEKS                       R26 R26 K38 ["Activated"]
-      274 NEWCLOSURE                       R27 P5
-      275 CAPTURE                          VAL R24
-      276 CAPTURE                          VAL R11
-      277 CAPTURE                          VAL R9
-      278 CAPTURE                          VAL R5
-      279 SETTABLE                         R27 R25 R26
-      280 SETTABLE                         R23 R18 R22
-      281 FORGLOOP                         R19 2 ; [-134]
-      283 GETUPVAL                         R19 4
-      284 GETTABLEKS                       R19 R19 K24 ["createElement"]
-      286 LOADK                            R20 K46 ["ImageButton"]
-      287 NEWTABLE                         R21 8 0
-      289 SETTABLEKS                       R13 R21 K47 ["ref"]
-      291 MOVE                             R22 R6
-      292 JUMPIFNOT                        R22 ; [+3]
-      293 GETTABLEKS                       R23 R1 K6 ["Disabled"]
-      295 NOT                              R22 R23
-      296 SETTABLEKS                       R22 R21 K48 ["Interactable"]
-      298 GETTABLEKS                       R23 R1 K49 ["Hidden"]
-      300 NOT                              R22 R23
-      301 SETTABLEKS                       R22 R21 K50 ["Visible"]
-      303 GETTABLEKS                       R22 R1 K51 ["LayoutOrder"]
-      305 SETTABLEKS                       R22 R21 K51 ["LayoutOrder"]
-      307 GETTABLEKS                       R22 R1 K52 ["ButtonSize"]
-      309 SETTABLEKS                       R22 R21 K53 ["Size"]
-      311 GETUPVAL                         R22 4
-      312 GETTABLEKS                       R22 R22 K37 ["Event"]
-      314 GETTABLEKS                       R22 R22 K38 ["Activated"]
-      316 NEWCLOSURE                       R23 P6
-      317 CAPTURE                          VAL R6
-      318 CAPTURE                          VAL R11
-      319 CAPTURE                          VAL R5
-      320 CAPTURE                          VAL R13
-      321 SETTABLE                         R23 R21 R22
-      322 GETUPVAL                         R22 4
-      323 GETTABLEKS                       R22 R22 K39 ["Tag"]
-      325 GETUPVAL                         R23 9
-      326 LOADK                            R24 K54 ["Component-DropdownButton"]
-      327 GETUPVAL                         R26 4
-      328 GETTABLEKS                       R26 R26 K39 ["Tag"]
-      330 GETTABLE                         R25 R1 R26
-      331 GETTABLEKS                       R27 R1 K6 ["Disabled"]
-      333 JUMPIFNOT                        R27 ; [+2]
-      334 LOADK                            R26 K6 ["Disabled"]
-      335 JUMP                             ; [+1]
-      336 LOADNIL                          R26
-      337 GETTABLEKS                       R28 R1 K2 ["NoPadding"]
-      339 JUMPIFNOT                        R28 ; [+2]
-      340 LOADNIL                          R27
-      341 JUMP                             ; [+1]
-      342 LOADK                            R27 K55 ["AddPadding"]
-      343 CALL                             R23 4 1
-      344 SETTABLE                         R23 R21 R22
-      345 DUPTABLE                         R22 K58 [{"Icon", "Dropdown"}]
-      346 GETUPVAL                         R23 4
-      347 GETTABLEKS                       R23 R23 K24 ["createElement"]
-      349 LOADK                            R24 K59 ["ImageLabel"]
-      350 NEWTABLE                         R25 1 0
-      352 GETUPVAL                         R26 4
-      353 GETTABLEKS                       R26 R26 K39 ["Tag"]
-      355 GETUPVAL                         R27 9
-      356 GETTABLEKS                       R28 R1 K60 ["ImageTag"]
-      358 LOADK                            R29 K61 ["X-Transparent"]
-      359 CALL                             R27 2 1
-      360 SETTABLE                         R27 R25 R26
-      361 CALL                             R23 2 1
-      362 SETTABLEKS                       R23 R22 K56 ["Icon"]
-      364 JUMPIFNOT                        R10 ; [+76]
-      365 GETUPVAL                         R23 10
-      366 GETTABLEKS                       R23 R23 K62 ["createPortal"]
-      368 GETUPVAL                         R24 4
-      369 GETTABLEKS                       R24 R24 K24 ["createElement"]
-      371 LOADK                            R25 K63 ["CanvasGroup"]
-      372 NEWTABLE                         R26 8 0
-      374 SETTABLEKS                       R16 R26 K64 ["Position"]
-      376 GETTABLEKS                       R27 R1 K53 ["Size"]
-      378 SETTABLEKS                       R27 R26 K53 ["Size"]
-      380 GETTABLEKS                       R27 R1 K65 ["AutomaticSize"]
-      382 SETTABLEKS                       R27 R26 K65 ["AutomaticSize"]
-      384 GETUPVAL                         R27 4
-      385 GETTABLEKS                       R27 R27 K37 ["Event"]
-      387 GETTABLEKS                       R27 R27 K66 ["MouseEnter"]
-      389 NEWCLOSURE                       R28 P7
-      390 CAPTURE                          VAL R9
-      391 SETTABLE                         R28 R26 R27
-      392 GETUPVAL                         R27 4
-      393 GETTABLEKS                       R27 R27 K37 ["Event"]
-      395 GETTABLEKS                       R27 R27 K67 ["MouseLeave"]
-      397 NEWCLOSURE                       R28 P8
-      398 CAPTURE                          VAL R9
-      399 SETTABLE                         R28 R26 R27
-      400 GETUPVAL                         R27 4
-      401 GETTABLEKS                       R27 R27 K68 ["Change"]
-      403 GETTABLEKS                       R27 R27 K69 ["AbsoluteSize"]
-      405 NEWCLOSURE                       R28 P9
-      406 CAPTURE                          VAL R15
-      407 SETTABLE                         R28 R26 R27
-      408 GETUPVAL                         R27 4
-      409 GETTABLEKS                       R27 R27 K39 ["Tag"]
-      411 LOADK                            R28 K70 ["Component-Dropdown"]
-      412 SETTABLE                         R28 R26 R27
-      413 DUPTABLE                         R27 K72 [{"Wrapper"}]
-      414 GETUPVAL                         R28 4
-      415 GETTABLEKS                       R28 R28 K24 ["createElement"]
-      417 LOADK                            R29 K73 ["Frame"]
-      418 NEWTABLE                         R30 4 0
-      420 GETTABLEKS                       R31 R1 K53 ["Size"]
-      422 SETTABLEKS                       R31 R30 K53 ["Size"]
-      424 GETTABLEKS                       R31 R1 K65 ["AutomaticSize"]
-      426 SETTABLEKS                       R31 R30 K65 ["AutomaticSize"]
-      428 GETUPVAL                         R31 4
-      429 GETTABLEKS                       R31 R31 K39 ["Tag"]
-      431 LOADK                            R32 K74 ["X-Fill X-Column X-Transparent"]
-      432 SETTABLE                         R32 R30 R31
-      433 MOVE                             R31 R18
-      434 CALL                             R28 3 1
-      435 SETTABLEKS                       R28 R27 K71 ["Wrapper"]
-      437 CALL                             R24 3 1
-      438 MOVE                             R25 R4
-      439 CALL                             R23 2 1
-      440 JUMP                             ; [+1]
-      441 LOADNIL                          R23
-      442 SETTABLEKS                       R23 R22 K57 ["Dropdown"]
-      444 CALL                             R19 3 -1
-      445 RETURN                           R19 -1
+      100 CALL                             R17 0 1
+      101 GETTABLEKS                       R18 R14 K17 ["X"]
+      103 GETTABLEKS                       R19 R14 K18 ["Y"]
+      105 CALL                             R16 3 1
+      106 GETUPVAL                         R17 7
+      107 MOVE                             R18 R8
+      108 NEWCLOSURE                       R19 P1
+      109 CAPTURE                          VAL R11
+      110 CAPTURE                          VAL R5
+      111 CALL                             R17 2 0
+      112 GETUPVAL                         R17 4
+      113 GETTABLEKS                       R17 R17 K7 ["useEffect"]
+      115 NEWCLOSURE                       R18 P2
+      116 CAPTURE                          VAL R5
+      117 CAPTURE                          VAL R7
+      118 NEWTABLE                         R19 0 0
+      120 CALL                             R17 2 0
+      121 GETUPVAL                         R17 8
+      122 GETTABLEKS                       R17 R17 K21 ["Design"]
+      124 NAMECALL                         R17 R17 K3 ["use"]
+      126 CALL                             R17 1 1
+      127 NAMECALL                         R17 R17 K4 ["get"]
+      129 CALL                             R17 1 1
+      130 DUPTABLE                         R18 K23 [{"StyleLink"}]
+      131 GETUPVAL                         R19 4
+      132 GETTABLEKS                       R19 R19 K24 ["createElement"]
+      134 LOADK                            R20 K22 ["StyleLink"]
+      135 DUPTABLE                         R21 K26 [{"StyleSheet"}]
+      136 SETTABLEKS                       R17 R21 K25 ["StyleSheet"]
+      138 CALL                             R19 2 1
+      139 SETTABLEKS                       R19 R18 K22 ["StyleLink"]
+      141 GETTABLEKS                       R19 R1 K27 ["DropdownItems"]
+      143 LOADNIL                          R20
+      144 LOADNIL                          R21
+      145 FORGPREP                         R19
+      146 FASTCALL1                        TYPE R23 ; [+3]
+      147 MOVE                             R25 R23
+      148 GETIMPORT                        R24 K29 [type]
+      150 CALL                             R24 1 1
+      151 JUMPIFNOTEQKS                    R24 K30 ["string"] ; [+37]
+      153 GETTABLEKS                       R25 R1 K31 ["OnSelect"]
+      155 FASTCALL2K                       ASSERT R25 K32 ; [+4]
+      157 LOADK                            R26 K32 ["String items must have an OnSelect fn defined."]
+      158 GETIMPORT                        R24 K34 [assert]
+      160 CALL                             R24 2 0
+      161 GETUPVAL                         R24 4
+      162 GETTABLEKS                       R24 R24 K24 ["createElement"]
+      164 LOADK                            R25 K35 ["TextButton"]
+      165 NEWTABLE                         R26 4 0
+      167 SETTABLEKS                       R23 R26 K36 ["Text"]
+      169 GETUPVAL                         R27 4
+      170 GETTABLEKS                       R27 R27 K37 ["Event"]
+      172 GETTABLEKS                       R27 R27 K38 ["Activated"]
+      174 NEWCLOSURE                       R28 P3
+      175 CAPTURE                          VAL R1
+      176 CAPTURE                          VAL R23
+      177 CAPTURE                          VAL R11
+      178 CAPTURE                          VAL R9
+      179 CAPTURE                          VAL R5
+      180 SETTABLE                         R28 R26 R27
+      181 GETUPVAL                         R27 4
+      182 GETTABLEKS                       R27 R27 K39 ["Tag"]
+      184 LOADK                            R28 K40 ["Component-DropdownItem"]
+      185 SETTABLE                         R28 R26 R27
+      186 CALL                             R24 2 1
+      187 SETTABLE                         R24 R18 R22
+      188 JUMP                             ; [+90]
+      189 FASTCALL1                        TYPE R23 ; [+3]
+      190 MOVE                             R25 R23
+      191 GETIMPORT                        R24 K29 [type]
+      193 CALL                             R24 1 1
+      194 JUMPIFNOTEQKS                    R24 K41 ["table"] ; [+41]
+      196 GETTABLEKS                       R24 R23 K42 ["props"]
+      198 JUMPIFNOT                        R24 ; [+37]
+      199 GETTABLEKS                       R24 R23 K42 ["props"]
+      201 GETTABLEKS                       R24 R24 K43 ["children"]
+      203 JUMPIFNOT                        R24 ; [+32]
+      204 GETTABLEKS                       R25 R23 K42 ["props"]
+      206 GETTABLEKS                       R25 R25 K43 ["children"]
+      208 GETTABLEKS                       R24 R25 K44 ["Checkbox"]
+      210 JUMPIFNOT                        R24 ; [+25]
+      211 GETTABLEKS                       R24 R23 K42 ["props"]
+      213 GETTABLEKS                       R24 R24 K45 ["onActivated"]
+      215 NEWCLOSURE                       R25 P4
+      216 CAPTURE                          VAL R24
+      217 CAPTURE                          VAL R11
+      218 CAPTURE                          VAL R9
+      219 CAPTURE                          VAL R5
+      220 GETTABLEKS                       R26 R23 K42 ["props"]
+      222 SETTABLEKS                       R25 R26 K45 ["onActivated"]
+      224 GETTABLEKS                       R27 R23 K42 ["props"]
+      226 GETTABLEKS                       R27 R27 K43 ["children"]
+      228 GETTABLEKS                       R26 R27 K44 ["Checkbox"]
+      230 GETTABLEKS                       R26 R26 K42 ["props"]
+      232 SETTABLEKS                       R25 R26 K45 ["onActivated"]
+      234 SETTABLE                         R23 R18 R22
+      235 JUMP                             ; [+43]
+      236 FASTCALL1                        TYPE R23 ; [+3]
+      237 MOVE                             R25 R23
+      238 GETIMPORT                        R24 K29 [type]
+      240 CALL                             R24 1 1
+      241 JUMPIFNOTEQKS                    R24 K41 ["table"] ; [+15]
+      243 GETTABLEKS                       R24 R23 K42 ["props"]
+      245 GETTABLEKS                       R24 R24 K43 ["children"]
+      247 JUMPIFNOT                        R24 ; [+9]
+      248 GETTABLEKS                       R25 R23 K42 ["props"]
+      250 GETTABLEKS                       R25 R25 K43 ["children"]
+      252 GETTABLEKS                       R24 R25 K36 ["Text"]
+      254 JUMPIFNOT                        R24 ; [+2]
+      255 SETTABLE                         R23 R18 R22
+      256 JUMP                             ; [+22]
+      257 GETTABLEKS                       R25 R23 K42 ["props"]
+      259 GETUPVAL                         R26 4
+      260 GETTABLEKS                       R26 R26 K37 ["Event"]
+      262 GETTABLEKS                       R26 R26 K38 ["Activated"]
+      264 GETTABLE                         R24 R25 R26
+      265 GETTABLEKS                       R25 R23 K42 ["props"]
+      267 GETUPVAL                         R26 4
+      268 GETTABLEKS                       R26 R26 K37 ["Event"]
+      270 GETTABLEKS                       R26 R26 K38 ["Activated"]
+      272 NEWCLOSURE                       R27 P5
+      273 CAPTURE                          VAL R24
+      274 CAPTURE                          VAL R11
+      275 CAPTURE                          VAL R9
+      276 CAPTURE                          VAL R5
+      277 SETTABLE                         R27 R25 R26
+      278 SETTABLE                         R23 R18 R22
+      279 FORGLOOP                         R19 2 ; [-134]
+      281 GETUPVAL                         R19 4
+      282 GETTABLEKS                       R19 R19 K24 ["createElement"]
+      284 LOADK                            R20 K46 ["ImageButton"]
+      285 NEWTABLE                         R21 8 0
+      287 SETTABLEKS                       R13 R21 K47 ["ref"]
+      289 MOVE                             R22 R6
+      290 JUMPIFNOT                        R22 ; [+3]
+      291 GETTABLEKS                       R23 R1 K6 ["Disabled"]
+      293 NOT                              R22 R23
+      294 SETTABLEKS                       R22 R21 K48 ["Interactable"]
+      296 GETTABLEKS                       R23 R1 K49 ["Hidden"]
+      298 NOT                              R22 R23
+      299 SETTABLEKS                       R22 R21 K50 ["Visible"]
+      301 GETTABLEKS                       R22 R1 K51 ["LayoutOrder"]
+      303 SETTABLEKS                       R22 R21 K51 ["LayoutOrder"]
+      305 GETTABLEKS                       R22 R1 K52 ["ButtonSize"]
+      307 SETTABLEKS                       R22 R21 K53 ["Size"]
+      309 GETUPVAL                         R22 4
+      310 GETTABLEKS                       R22 R22 K37 ["Event"]
+      312 GETTABLEKS                       R22 R22 K38 ["Activated"]
+      314 NEWCLOSURE                       R23 P6
+      315 CAPTURE                          VAL R6
+      316 CAPTURE                          VAL R11
+      317 CAPTURE                          VAL R5
+      318 CAPTURE                          VAL R13
+      319 SETTABLE                         R23 R21 R22
+      320 GETUPVAL                         R22 4
+      321 GETTABLEKS                       R22 R22 K39 ["Tag"]
+      323 GETUPVAL                         R23 9
+      324 LOADK                            R24 K54 ["Component-DropdownButton"]
+      325 GETUPVAL                         R26 4
+      326 GETTABLEKS                       R26 R26 K39 ["Tag"]
+      328 GETTABLE                         R25 R1 R26
+      329 GETTABLEKS                       R27 R1 K6 ["Disabled"]
+      331 JUMPIFNOT                        R27 ; [+2]
+      332 LOADK                            R26 K6 ["Disabled"]
+      333 JUMP                             ; [+1]
+      334 LOADNIL                          R26
+      335 GETTABLEKS                       R28 R1 K2 ["NoPadding"]
+      337 JUMPIFNOT                        R28 ; [+2]
+      338 LOADNIL                          R27
+      339 JUMP                             ; [+1]
+      340 LOADK                            R27 K55 ["AddPadding"]
+      341 CALL                             R23 4 1
+      342 SETTABLE                         R23 R21 R22
+      343 DUPTABLE                         R22 K58 [{"Icon", "Dropdown"}]
+      344 GETUPVAL                         R23 4
+      345 GETTABLEKS                       R23 R23 K24 ["createElement"]
+      347 LOADK                            R24 K59 ["ImageLabel"]
+      348 NEWTABLE                         R25 1 0
+      350 GETUPVAL                         R26 4
+      351 GETTABLEKS                       R26 R26 K39 ["Tag"]
+      353 GETUPVAL                         R27 9
+      354 GETTABLEKS                       R28 R1 K60 ["ImageTag"]
+      356 LOADK                            R29 K61 ["X-Transparent"]
+      357 CALL                             R27 2 1
+      358 SETTABLE                         R27 R25 R26
+      359 CALL                             R23 2 1
+      360 SETTABLEKS                       R23 R22 K56 ["Icon"]
+      362 JUMPIFNOT                        R10 ; [+76]
+      363 GETUPVAL                         R23 10
+      364 GETTABLEKS                       R23 R23 K62 ["createPortal"]
+      366 GETUPVAL                         R24 4
+      367 GETTABLEKS                       R24 R24 K24 ["createElement"]
+      369 LOADK                            R25 K63 ["CanvasGroup"]
+      370 NEWTABLE                         R26 8 0
+      372 SETTABLEKS                       R16 R26 K64 ["Position"]
+      374 GETTABLEKS                       R27 R1 K53 ["Size"]
+      376 SETTABLEKS                       R27 R26 K53 ["Size"]
+      378 GETTABLEKS                       R27 R1 K65 ["AutomaticSize"]
+      380 SETTABLEKS                       R27 R26 K65 ["AutomaticSize"]
+      382 GETUPVAL                         R27 4
+      383 GETTABLEKS                       R27 R27 K37 ["Event"]
+      385 GETTABLEKS                       R27 R27 K66 ["MouseEnter"]
+      387 NEWCLOSURE                       R28 P7
+      388 CAPTURE                          VAL R9
+      389 SETTABLE                         R28 R26 R27
+      390 GETUPVAL                         R27 4
+      391 GETTABLEKS                       R27 R27 K37 ["Event"]
+      393 GETTABLEKS                       R27 R27 K67 ["MouseLeave"]
+      395 NEWCLOSURE                       R28 P8
+      396 CAPTURE                          VAL R9
+      397 SETTABLE                         R28 R26 R27
+      398 GETUPVAL                         R27 4
+      399 GETTABLEKS                       R27 R27 K68 ["Change"]
+      401 GETTABLEKS                       R27 R27 K69 ["AbsoluteSize"]
+      403 NEWCLOSURE                       R28 P9
+      404 CAPTURE                          VAL R15
+      405 SETTABLE                         R28 R26 R27
+      406 GETUPVAL                         R27 4
+      407 GETTABLEKS                       R27 R27 K39 ["Tag"]
+      409 LOADK                            R28 K70 ["Component-Dropdown"]
+      410 SETTABLE                         R28 R26 R27
+      411 DUPTABLE                         R27 K72 [{"Wrapper"}]
+      412 GETUPVAL                         R28 4
+      413 GETTABLEKS                       R28 R28 K24 ["createElement"]
+      415 LOADK                            R29 K73 ["Frame"]
+      416 NEWTABLE                         R30 4 0
+      418 GETTABLEKS                       R31 R1 K53 ["Size"]
+      420 SETTABLEKS                       R31 R30 K53 ["Size"]
+      422 GETTABLEKS                       R31 R1 K65 ["AutomaticSize"]
+      424 SETTABLEKS                       R31 R30 K65 ["AutomaticSize"]
+      426 GETUPVAL                         R31 4
+      427 GETTABLEKS                       R31 R31 K39 ["Tag"]
+      429 LOADK                            R32 K74 ["X-Fill X-Column X-Transparent"]
+      430 SETTABLE                         R32 R30 R31
+      431 MOVE                             R31 R18
+      432 CALL                             R28 3 1
+      433 SETTABLEKS                       R28 R27 K71 ["Wrapper"]
+      435 CALL                             R24 3 1
+      436 MOVE                             R25 R4
+      437 CALL                             R23 2 1
+      438 JUMP                             ; [+1]
+      439 LOADNIL                          R23
+      440 SETTABLEKS                       R23 R22 K57 ["Dropdown"]
+      442 CALL                             R19 3 -1
+      443 RETURN                           R19 -1
 
 MAIN:
         0 PREPVARARGS                      0

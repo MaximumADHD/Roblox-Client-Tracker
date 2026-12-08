@@ -92,17 +92,15 @@ PROTO_2:
       119 GETTABLEKS                       R17 R0 K58 ["toggleCallback"]
       121 SETTABLEKS                       R17 R16 K55 ["OnClick"]
       123 SETTABLEKS                       R5 R16 K56 ["Selected"]
-      125 GETIMPORT                        R17 K19 [UDim2.new]
-      127 LOADN                            R18 0
-      128 LOADN                            R19 40
-      129 LOADN                            R20 0
-      130 LOADN                            R21 24
-      131 CALL                             R17 4 1
-      132 SETTABLEKS                       R17 R16 K11 ["Size"]
-      134 CALL                             R14 2 1
-      135 SETTABLEKS                       R14 R13 K21 ["ToggleButton"]
-      137 CALL                             R10 3 -1
-      138 RETURN                           R10 -1
+      125 GETIMPORT                        R17 K60 [UDim2.fromOffset]
+      127 LOADN                            R18 40
+      128 LOADN                            R19 24
+      129 CALL                             R17 2 1
+      130 SETTABLEKS                       R17 R16 K11 ["Size"]
+      132 CALL                             R14 2 1
+      133 SETTABLEKS                       R14 R13 K21 ["ToggleButton"]
+      135 CALL                             R10 3 -1
+      136 RETURN                           R10 -1
 
 MAIN:
         0 PREPVARARGS                      0

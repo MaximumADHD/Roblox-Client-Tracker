@@ -235,379 +235,368 @@ MAIN:
         9 GETIMPORT                        R1 K4 [require]
        11 GETTABLEKS                       R2 R0 K5 ["Src"]
        13 GETTABLEKS                       R2 R2 K6 ["Flags"]
-       15 GETTABLEKS                       R2 R2 K7 ["getFFlagEnableRibbonTour"]
+       15 GETTABLEKS                       R2 R2 K7 ["getFFlagTutorialsFixUnsupportedRibbonHomeWidget"]
        17 CALL                             R1 1 1
        18 CALL                             R1 0 1
-       19 GETIMPORT                        R2 K4 [require]
-       21 GETTABLEKS                       R3 R0 K5 ["Src"]
-       23 GETTABLEKS                       R3 R3 K6 ["Flags"]
-       25 GETTABLEKS                       R3 R3 K8 ["getFFlagTutorialsFixUnsupportedRibbonHomeWidget"]
-       27 CALL                             R2 1 1
-       28 CALL                             R2 0 1
-       29 JUMPIFNOT                        R2 ; [+2]
-       30 LOADNIL                          R3
-       31 JUMP                             ; [+1]
-       32 LOADK                            R3 K9 ["Ribbon-Home"]
-       33 JUMPIFNOT                        R2 ; [+2]
-       34 LOADK                            R4 K10 ["Explorer"]
-       35 JUMP                             ; [+1]
-       36 LOADK                            R4 K11 ["Ribbon-Home,Explorer"]
-       37 JUMPIFNOT                        R2 ; [+2]
-       38 LOADK                            R5 K12 ["Explorer,Properties"]
-       39 JUMP                             ; [+1]
-       40 LOADK                            R5 K13 ["Ribbon-Home,Explorer,Properties"]
-       41 GETIMPORT                        R6 K15 [game]
-       43 LOADK                            R8 K16 ["Workspace"]
-       44 NAMECALL                         R6 R6 K17 ["GetService"]
-       46 CALL                             R6 2 1
-       47 GETIMPORT                        R7 K15 [game]
-       49 LOADK                            R9 K18 ["Selection"]
-       50 NAMECALL                         R7 R7 K17 ["GetService"]
-       52 CALL                             R7 2 1
-       53 DUPTABLE                         R8 K24 [{["assetIds"], ["positionOverride"] = {-363.583, 18.009, 74.073}, ["scriptWarningOverride"] = True}]
-       54 NEWTABLE                         R9 0 1
-       56 LOADK                            R10 K25 [17274156146]
-       57 SETLIST                          R9 R10 1 [1]
-       59 SETTABLEKS                       R9 R8 K19 ["assetIds"]
-       61 DUPCLOSURE                       R9 K26 [PROTO_0]
-       62 DUPTABLE                         R10 K35 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "ExplorerPlugin", ["Category"] = "Widgets", ["ItemId"] = "ExplorerPlugin"}]
-       63 DUPTABLE                         R11 K38 [{["PluginId"] = "Properties", ["Category"] = "Widgets", ["ItemId"] = "Main"}]
-       64 DUPTABLE                         R12 K42 [{["DataModel"] = "Edit", ["PluginType"] = "Asset", ["PluginId"] = "Toolbox", ["Category"] = "Widgets", ["ItemId"] = "Toolbox"}]
-       65 DUPCLOSURE                       R13 K43 [PROTO_2]
-       66 CAPTURE                          VAL R6
-       67 DUPCLOSURE                       R14 K44 [PROTO_3]
-       68 CAPTURE                          VAL R6
-       69 NEWTABLE                         R15 0 26
-       71 DUPTABLE                         R16 K55 [{["id"] = "intro1", ["topic"] = "introduction", ["showNext"] = True, ["cameraFocus"] = {-363.583, 18.009, 74.073}, ["cameraOffset"] = {80, 30, -20}, ["cameraMoveDuration"] = 0}]
-       72 DUPTABLE                         R17 K57 [{["id"] = "intro2", ["topic"] = "introduction", ["showNext"] = True}]
-       73 DUPTABLE                         R18 K64 [{["id"] = "rotateCamera", ["kind"] = "Rotate", ["topic"] = "navigation", ["instanceId"] = "camera"}]
-       74 DUPTABLE                         R19 K68 [{["id"] = "moveCamera", ["kind"] = "Input", ["keys"], ["topic"] = "navigation"}]
-       75 NEWTABLE                         R20 0 4
-       77 GETIMPORT                        R21 K72 [Enum.KeyCode.W]
-       79 GETIMPORT                        R22 K74 [Enum.KeyCode.A]
-       81 GETIMPORT                        R23 K76 [Enum.KeyCode.S]
-       83 GETIMPORT                        R24 K78 [Enum.KeyCode.D]
-       85 SETLIST                          R20 R21 4 [1]
-       87 SETTABLEKS                       R20 R19 K67 ["keys"]
-       89 DUPTABLE                         R20 K80 [{["id"] = "panCamera", ["kind"] = "Input", ["keys"], ["topic"] = "navigation"}]
-       90 NEWTABLE                         R21 0 2
-       92 GETIMPORT                        R22 K82 [Enum.KeyCode.E]
-       94 GETIMPORT                        R23 K84 [Enum.KeyCode.Q]
-       96 SETLIST                          R21 R22 2 [1]
-       98 SETTABLEKS                       R21 R20 K67 ["keys"]
-      100 DUPTABLE                         R21 K87 [{["id"] = "zoomCamera", ["kind"] = "Input", ["inputs"], ["topic"] = "navigation"}]
-      101 NEWTABLE                         R22 0 1
-      103 GETIMPORT                        R23 K90 [Enum.UserInputType.MouseWheel]
-      105 SETLIST                          R22 R23 1 [1]
-      107 SETTABLEKS                       R22 R21 K86 ["inputs"]
-      109 DUPTABLE                         R22 K95 [{["id"] = "marketplace", ["topic"] = "marketplace", ["widgets"] = "Toolbox", ["showNext"] = True, ["spotlight"], ["toolboxLimits"]}]
-      110 DUPTABLE                         R23 K100 [{["TargetWidgetUri"], ["ShowBox"] = True, ["ShowHighlight"] = True, ["ShowShadows"] = True}]
-      111 SETTABLEKS                       R12 R23 K96 ["TargetWidgetUri"]
-      113 SETTABLEKS                       R23 R22 K93 ["spotlight"]
-      115 SETTABLEKS                       R8 R22 K94 ["toolboxLimits"]
-      117 DUPTABLE                         R23 K105 [{["id"] = "searchMarketplace", ["kind"] = "ToolboxSearch", ["search"] = "ball", ["toolboxLimits"], ["topic"] = "marketplace", ["widgets"] = "Toolbox"}]
-      118 SETTABLEKS                       R8 R23 K94 ["toolboxLimits"]
-      120 DUPTABLE                         R24 K109 [{["id"] = "insertMarketplace", ["kind"] = "ToolboxInsert", ["toolboxLimits"], ["topic"] = "marketplace", ["onSkip"], ["widgets"] = "Toolbox"}]
-      121 SETTABLEKS                       R8 R24 K94 ["toolboxLimits"]
-      123 DUPCLOSURE                       R25 K110 [PROTO_4]
-      124 CAPTURE                          VAL R13
-      125 SETTABLEKS                       R25 R24 K108 ["onSkip"]
-      127 DUPTABLE                         R25 K114 [{["id"] = "playtest", ["topic"] = "playtest", ["kind"] = "StartPlaytest", ["widgets"], ["hideWidgets"] = "Toolbox"}]
-      128 SETTABLEKS                       R3 R25 K92 ["widgets"]
-      130 DUPTABLE                         R26 K118 [{["id"] = "avatar", ["topic"] = "playtest", ["kind"] = "Avatar", ["state"], ["widgets"]}]
-      131 GETIMPORT                        R27 K121 [Enum.HumanoidStateType.Seated]
-      133 SETTABLEKS                       R27 R26 K117 ["state"]
-      135 SETTABLEKS                       R3 R26 K92 ["widgets"]
-      137 DUPTABLE                         R27 K124 [{["id"] = "stopPlaytest", ["topic"] = "playtest", ["kind"] = "StopPlaytest", ["widgets"]}]
-      138 SETTABLEKS                       R3 R27 K92 ["widgets"]
-      140 DUPTABLE                         R28 K136 [{["id"] = "wedge", ["kind"] = "Insert", ["topic"] = "parts", ["callout"], ["spotlight"], ["cameraFocus"] = {-843.991, -192.828, 68.512}, ["cameraOffset"] = {20, 20, 5}, ["instanceId"] = "wedge", ["className"] = "Part", ["properties"], ["onBind"], ["onSkip"], ["onUnbind"], ["widgets"]}]
-      141 DUPTABLE                         R29 K138 [{"TargetWidgetUri", "Offset"}]
-      142 DUPTABLE                         R30 K141 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Part"}]
-      143 SETTABLEKS                       R30 R29 K96 ["TargetWidgetUri"]
-      145 GETIMPORT                        R30 K144 [Vector2.new]
-      147 LOADN                            R31 5
-      148 LOADN                            R32 20
-      149 CALL                             R30 2 1
-      150 SETTABLEKS                       R30 R29 K137 ["Offset"]
-      152 SETTABLEKS                       R29 R28 K128 ["callout"]
-      154 DUPTABLE                         R29 K145 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
-      155 DUPTABLE                         R30 K141 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Part"}]
-      156 SETTABLEKS                       R30 R29 K96 ["TargetWidgetUri"]
-      158 SETTABLEKS                       R29 R28 K93 ["spotlight"]
-      160 DUPTABLE                         R29 K147 [{"Shape"}]
-      161 GETIMPORT                        R30 K150 [Enum.PartType.Wedge]
-      163 SETTABLEKS                       R30 R29 K146 ["Shape"]
-      165 SETTABLEKS                       R29 R28 K133 ["properties"]
-      167 DUPCLOSURE                       R29 K151 [PROTO_5]
-      168 SETTABLEKS                       R29 R28 K134 ["onBind"]
-      170 DUPCLOSURE                       R29 K152 [PROTO_6]
-      171 CAPTURE                          VAL R14
-      172 SETTABLEKS                       R29 R28 K108 ["onSkip"]
-      174 DUPCLOSURE                       R29 K153 [PROTO_7]
-      175 CAPTURE                          VAL R14
-      176 SETTABLEKS                       R29 R28 K135 ["onUnbind"]
-      178 SETTABLEKS                       R3 R28 K92 ["widgets"]
-      180 DUPTABLE                         R29 K160 [{["id"] = "move", ["kind"] = "Move", ["topic"] = "parts", ["callout"], ["spotlight"], ["position"] = {-851.33, -193.045, 60.764}, ["distance"] = 80, ["instanceId"] = "wedge", ["onSkip"], ["widgets"]}]
-      181 DUPTABLE                         R30 K163 [{"TargetWidgetUri", "TargetAnchorPoint", "SubjectAnchorPoint", "Offset"}]
-      182 DUPTABLE                         R31 K165 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Move"}]
-      183 SETTABLEKS                       R31 R30 K96 ["TargetWidgetUri"]
-      185 GETIMPORT                        R31 K144 [Vector2.new]
-      187 LOADN                            R32 0
-      188 LOADN                            R33 1
-      189 CALL                             R31 2 1
-      190 SETTABLEKS                       R31 R30 K161 ["TargetAnchorPoint"]
-      192 GETIMPORT                        R31 K144 [Vector2.new]
-      194 LOADN                            R32 0
-      195 LOADN                            R33 0
-      196 CALL                             R31 2 1
-      197 SETTABLEKS                       R31 R30 K162 ["SubjectAnchorPoint"]
-      199 GETIMPORT                        R31 K144 [Vector2.new]
-      201 LOADN                            R32 0
-      202 LOADN                            R33 20
-      203 CALL                             R31 2 1
-      204 SETTABLEKS                       R31 R30 K137 ["Offset"]
-      206 SETTABLEKS                       R30 R29 K128 ["callout"]
-      208 DUPTABLE                         R30 K166 [{["TargetWidgetUri"], ["TargetAnchorPoint"], ["SubjectAnchorPoint"], ["ShowHighlight"] = True}]
-      209 DUPTABLE                         R31 K165 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Move"}]
-      210 SETTABLEKS                       R31 R30 K96 ["TargetWidgetUri"]
-      212 GETIMPORT                        R31 K144 [Vector2.new]
-      214 LOADN                            R32 0
-      215 LOADN                            R33 1
-      216 CALL                             R31 2 1
-      217 SETTABLEKS                       R31 R30 K161 ["TargetAnchorPoint"]
-      219 GETIMPORT                        R31 K144 [Vector2.new]
-      221 LOADN                            R32 0
-      222 LOADN                            R33 0
-      223 CALL                             R31 2 1
-      224 SETTABLEKS                       R31 R30 K162 ["SubjectAnchorPoint"]
-      226 SETTABLEKS                       R30 R29 K93 ["spotlight"]
-      228 DUPCLOSURE                       R30 K167 [PROTO_8]
-      229 CAPTURE                          VAL R14
-      230 SETTABLEKS                       R30 R29 K108 ["onSkip"]
-      232 SETTABLEKS                       R3 R29 K92 ["widgets"]
-      234 DUPTABLE                         R30 K172 [{["id"] = "rotate", ["kind"] = "Rotate", ["topic"] = "parts", ["callout"], ["spotlight"], ["rotation"] = {0, -90, 0}, ["distance"] = 30, ["instanceId"] = "wedge", ["onSkip"], ["widgets"]}]
-      235 DUPTABLE                         R31 K163 [{"TargetWidgetUri", "TargetAnchorPoint", "SubjectAnchorPoint", "Offset"}]
-      236 DUPTABLE                         R32 K174 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Rotate"}]
-      237 SETTABLEKS                       R32 R31 K96 ["TargetWidgetUri"]
-      239 GETIMPORT                        R32 K144 [Vector2.new]
-      241 LOADN                            R33 0
-      242 LOADN                            R34 1
-      243 CALL                             R32 2 1
-      244 SETTABLEKS                       R32 R31 K161 ["TargetAnchorPoint"]
-      246 GETIMPORT                        R32 K144 [Vector2.new]
-      248 LOADN                            R33 0
-      249 LOADN                            R34 0
-      250 CALL                             R32 2 1
-      251 SETTABLEKS                       R32 R31 K162 ["SubjectAnchorPoint"]
-      253 GETIMPORT                        R32 K144 [Vector2.new]
-      255 LOADN                            R33 0
-      256 LOADN                            R34 20
-      257 CALL                             R32 2 1
-      258 SETTABLEKS                       R32 R31 K137 ["Offset"]
-      260 SETTABLEKS                       R31 R30 K128 ["callout"]
-      262 DUPTABLE                         R31 K145 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
-      263 DUPTABLE                         R32 K174 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Rotate"}]
-      264 SETTABLEKS                       R32 R31 K96 ["TargetWidgetUri"]
-      266 SETTABLEKS                       R31 R30 K93 ["spotlight"]
-      268 DUPCLOSURE                       R31 K175 [PROTO_9]
-      269 CAPTURE                          VAL R14
-      270 SETTABLEKS                       R31 R30 K108 ["onSkip"]
-      272 SETTABLEKS                       R3 R30 K92 ["widgets"]
-      274 DUPTABLE                         R31 K180 [{["id"] = "scale", ["kind"] = "Scale", ["topic"] = "parts", ["callout"], ["spotlight"], ["minSize"] = {15, 5, 10}, ["instanceId"] = "wedge", ["onSkip"], ["widgets"]}]
-      275 DUPTABLE                         R32 K163 [{"TargetWidgetUri", "TargetAnchorPoint", "SubjectAnchorPoint", "Offset"}]
-      276 DUPTABLE                         R33 K182 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Scale"}]
-      277 SETTABLEKS                       R33 R32 K96 ["TargetWidgetUri"]
-      279 GETIMPORT                        R33 K144 [Vector2.new]
-      281 LOADN                            R34 0
-      282 LOADN                            R35 1
-      283 CALL                             R33 2 1
-      284 SETTABLEKS                       R33 R32 K161 ["TargetAnchorPoint"]
-      286 GETIMPORT                        R33 K144 [Vector2.new]
-      288 LOADN                            R34 0
-      289 LOADN                            R35 0
-      290 CALL                             R33 2 1
-      291 SETTABLEKS                       R33 R32 K162 ["SubjectAnchorPoint"]
-      293 GETIMPORT                        R33 K144 [Vector2.new]
-      295 LOADN                            R34 0
-      296 LOADN                            R35 20
-      297 CALL                             R33 2 1
-      298 SETTABLEKS                       R33 R32 K137 ["Offset"]
-      300 SETTABLEKS                       R32 R31 K128 ["callout"]
-      302 DUPTABLE                         R32 K145 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
-      303 DUPTABLE                         R33 K182 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Scale"}]
-      304 SETTABLEKS                       R33 R32 K96 ["TargetWidgetUri"]
-      306 SETTABLEKS                       R32 R31 K93 ["spotlight"]
-      308 DUPCLOSURE                       R32 K183 [PROTO_10]
-      309 CAPTURE                          VAL R14
-      310 SETTABLEKS                       R32 R31 K108 ["onSkip"]
-      312 SETTABLEKS                       R3 R31 K92 ["widgets"]
-      314 SETLIST                          R15 R16 16 [1]
-      316 DUPTABLE                         R16 K186 [{["id"] = "color", ["kind"] = "Edit", ["topic"] = "properties", ["callout"], ["spotlight"], ["className"] = "Part", ["changes"], ["onSkip"], ["widgets"]}]
-      317 DUPTABLE                         R17 K138 [{"TargetWidgetUri", "Offset"}]
-      318 DUPTABLE                         R18 K188 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Color"}]
-      319 SETTABLEKS                       R18 R17 K96 ["TargetWidgetUri"]
-      321 GETIMPORT                        R18 K144 [Vector2.new]
-      323 LOADN                            R19 5
-      324 LOADN                            R20 20
-      325 CALL                             R18 2 1
-      326 SETTABLEKS                       R18 R17 K137 ["Offset"]
-      328 SETTABLEKS                       R17 R16 K128 ["callout"]
-      330 DUPTABLE                         R17 K145 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
-      331 DUPTABLE                         R18 K188 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Color"}]
-      332 SETTABLEKS                       R18 R17 K96 ["TargetWidgetUri"]
-      334 SETTABLEKS                       R17 R16 K93 ["spotlight"]
-      336 DUPTABLE                         R17 K190 [{["Color"] = True}]
-      337 SETTABLEKS                       R17 R16 K185 ["changes"]
-      339 DUPCLOSURE                       R17 K191 [PROTO_11]
-      340 CAPTURE                          VAL R14
-      341 SETTABLEKS                       R17 R16 K108 ["onSkip"]
-      343 SETTABLEKS                       R3 R16 K92 ["widgets"]
-      345 DUPTABLE                         R17 K193 [{["id"] = "anchor", ["kind"] = "Edit", ["topic"] = "properties", ["callout"], ["spotlight"], ["className"] = "Part", ["changes"], ["onSkip"], ["widgets"]}]
-      346 DUPTABLE                         R18 K138 [{"TargetWidgetUri", "Offset"}]
-      347 DUPTABLE                         R19 K195 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Anchor"}]
-      348 SETTABLEKS                       R19 R18 K96 ["TargetWidgetUri"]
-      350 GETIMPORT                        R19 K144 [Vector2.new]
-      352 LOADN                            R20 0
-      353 LOADN                            R21 20
-      354 CALL                             R19 2 1
-      355 SETTABLEKS                       R19 R18 K137 ["Offset"]
-      357 SETTABLEKS                       R18 R17 K128 ["callout"]
-      359 DUPTABLE                         R18 K145 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
-      360 DUPTABLE                         R19 K195 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Anchor"}]
-      361 SETTABLEKS                       R19 R18 K96 ["TargetWidgetUri"]
-      363 SETTABLEKS                       R18 R17 K93 ["spotlight"]
-      365 DUPTABLE                         R18 K197 [{["Anchored"] = True}]
-      366 SETTABLEKS                       R18 R17 K185 ["changes"]
-      368 DUPCLOSURE                       R18 K198 [PROTO_12]
-      369 CAPTURE                          VAL R14
-      370 SETTABLEKS                       R18 R17 K108 ["onSkip"]
-      372 SETTABLEKS                       R3 R17 K92 ["widgets"]
-      374 DUPTABLE                         R18 K200 [{["id"] = "explorer", ["callout"], ["spotlight"], ["topic"] = "properties", ["showNext"] = True, ["widgets"]}]
-      375 DUPTABLE                         R19 K201 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
-      376 SETTABLEKS                       R10 R19 K96 ["TargetWidgetUri"]
-      378 GETIMPORT                        R20 K144 [Vector2.new]
-      380 LOADN                            R21 1
-      381 LOADN                            R22 0
-      382 CALL                             R20 2 1
-      383 SETTABLEKS                       R20 R19 K162 ["SubjectAnchorPoint"]
-      385 GETIMPORT                        R20 K144 [Vector2.new]
-      387 LOADN                            R21 0
-      388 LOADN                            R22 0
-      389 CALL                             R20 2 1
-      390 SETTABLEKS                       R20 R19 K161 ["TargetAnchorPoint"]
-      392 GETIMPORT                        R20 K144 [Vector2.new]
-      394 LOADN                            R21 -10
-      395 LOADN                            R22 20
-      396 CALL                             R20 2 1
-      397 SETTABLEKS                       R20 R19 K137 ["Offset"]
-      399 SETTABLEKS                       R19 R18 K128 ["callout"]
-      401 DUPTABLE                         R19 K100 [{["TargetWidgetUri"], ["ShowBox"] = True, ["ShowHighlight"] = True, ["ShowShadows"] = True}]
-      402 SETTABLEKS                       R10 R19 K96 ["TargetWidgetUri"]
-      404 SETTABLEKS                       R19 R18 K93 ["spotlight"]
-      406 SETTABLEKS                       R4 R18 K92 ["widgets"]
-      408 DUPTABLE                         R19 K206 [{["id"] = "select", ["kind"] = "Select", ["path"] = "Ball", ["topic"] = "properties", ["callout"], ["onSkip"], ["widgets"]}]
-      409 DUPTABLE                         R20 K201 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
-      410 SETTABLEKS                       R10 R20 K96 ["TargetWidgetUri"]
-      412 GETIMPORT                        R21 K144 [Vector2.new]
-      414 LOADN                            R22 1
-      415 LOADN                            R23 0
-      416 CALL                             R21 2 1
-      417 SETTABLEKS                       R21 R20 K162 ["SubjectAnchorPoint"]
-      419 GETIMPORT                        R21 K144 [Vector2.new]
-      421 LOADN                            R22 0
-      422 LOADN                            R23 0
-      423 CALL                             R21 2 1
-      424 SETTABLEKS                       R21 R20 K161 ["TargetAnchorPoint"]
-      426 GETIMPORT                        R21 K144 [Vector2.new]
-      428 LOADN                            R22 -10
-      429 LOADN                            R23 20
-      430 CALL                             R21 2 1
-      431 SETTABLEKS                       R21 R20 K137 ["Offset"]
-      433 SETTABLEKS                       R20 R19 K128 ["callout"]
-      435 DUPCLOSURE                       R20 K207 [PROTO_13]
-      436 CAPTURE                          VAL R13
-      437 CAPTURE                          VAL R7
-      438 SETTABLEKS                       R20 R19 K108 ["onSkip"]
-      440 SETTABLEKS                       R4 R19 K92 ["widgets"]
-      442 DUPTABLE                         R20 K210 [{["id"] = "focus", ["topic"] = "properties", ["kind"] = "Focus", ["onSkip"], ["widgets"]}]
-      443 DUPCLOSURE                       R21 K211 [PROTO_14]
-      444 CAPTURE                          VAL R13
-      445 CAPTURE                          VAL R7
-      446 SETTABLEKS                       R21 R20 K108 ["onSkip"]
-      448 SETTABLEKS                       R3 R20 K92 ["widgets"]
-      450 DUPTABLE                         R21 K212 [{["id"] = "properties", ["topic"] = "properties", ["callout"], ["spotlight"], ["showNext"] = True, ["widgets"]}]
-      451 DUPTABLE                         R22 K201 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
-      452 SETTABLEKS                       R11 R22 K96 ["TargetWidgetUri"]
-      454 GETIMPORT                        R23 K144 [Vector2.new]
-      456 LOADN                            R24 1
-      457 LOADN                            R25 1
-      458 CALL                             R23 2 1
-      459 SETTABLEKS                       R23 R22 K162 ["SubjectAnchorPoint"]
-      461 GETIMPORT                        R23 K144 [Vector2.new]
-      463 LOADN                            R24 0
-      464 LOADN                            R25 1
-      465 CALL                             R23 2 1
-      466 SETTABLEKS                       R23 R22 K161 ["TargetAnchorPoint"]
-      468 GETIMPORT                        R23 K144 [Vector2.new]
-      470 LOADN                            R24 -10
-      471 LOADN                            R25 0
-      472 CALL                             R23 2 1
-      473 SETTABLEKS                       R23 R22 K137 ["Offset"]
-      475 SETTABLEKS                       R22 R21 K128 ["callout"]
-      477 DUPTABLE                         R22 K100 [{["TargetWidgetUri"], ["ShowBox"] = True, ["ShowHighlight"] = True, ["ShowShadows"] = True}]
-      478 SETTABLEKS                       R11 R22 K96 ["TargetWidgetUri"]
-      480 SETTABLEKS                       R22 R21 K93 ["spotlight"]
-      482 SETTABLEKS                       R5 R21 K92 ["widgets"]
-      484 DUPTABLE                         R22 K215 [{["id"] = "speed", ["topic"] = "properties", ["kind"] = "Edit", ["callout"], ["className"] = "Model", ["changes"], ["onSkip"], ["widgets"]}]
-      485 DUPTABLE                         R23 K201 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
-      486 SETTABLEKS                       R11 R23 K96 ["TargetWidgetUri"]
-      488 GETIMPORT                        R24 K144 [Vector2.new]
-      490 LOADN                            R25 1
-      491 LOADN                            R26 1
-      492 CALL                             R24 2 1
-      493 SETTABLEKS                       R24 R23 K162 ["SubjectAnchorPoint"]
-      495 GETIMPORT                        R24 K144 [Vector2.new]
-      497 LOADN                            R25 0
-      498 LOADN                            R26 1
-      499 CALL                             R24 2 1
-      500 SETTABLEKS                       R24 R23 K161 ["TargetAnchorPoint"]
-      502 GETIMPORT                        R24 K144 [Vector2.new]
-      504 LOADN                            R25 -10
-      505 LOADN                            R26 0
-      506 CALL                             R24 2 1
-      507 SETTABLEKS                       R24 R23 K137 ["Offset"]
-      509 SETTABLEKS                       R23 R22 K128 ["callout"]
-      511 DUPTABLE                         R23 K217 [{"Attributes"}]
-      512 DUPTABLE                         R24 K219 [{["Speed"] = True}]
-      513 SETTABLEKS                       R24 R23 K216 ["Attributes"]
-      515 SETTABLEKS                       R23 R22 K185 ["changes"]
-      517 DUPCLOSURE                       R23 K220 [PROTO_15]
-      518 CAPTURE                          VAL R13
-      519 SETTABLEKS                       R23 R22 K108 ["onSkip"]
-      521 SETTABLEKS                       R5 R22 K92 ["widgets"]
-      523 DUPTABLE                         R23 K223 [{["id"] = "playtest2", ["topic"] = "summary", ["kind"] = "StartPlaytest", ["widgets"]}]
-      524 SETTABLEKS                       R5 R23 K92 ["widgets"]
-      526 DUPTABLE                         R24 K225 [{["id"] = "stopPlaytest2", ["topic"] = "summary", ["kind"] = "StopPlaytest", ["widgets"]}]
-      527 SETTABLEKS                       R5 R24 K92 ["widgets"]
-      529 DUPTABLE                         R25 K227 [{["id"] = "complete", ["topic"] = "summary", ["widgets"]}]
-      530 SETTABLEKS                       R5 R25 K92 ["widgets"]
-      532 SETLIST                          R15 R16 10 [17]
-      534 DUPTABLE                         R16 K234 [{["id"] = "StudioTour3", ["allowedPlaceIds"], ["onStart"], ["onComplete"], ["steps"], ["shouldShowCompletedDialog"]}]
-      535 NEWTABLE                         R17 0 2
-      537 LOADK                            R18 K235 [81362103443151]
-      538 LOADK                            R19 K236 [88926143951080]
-      539 SETLIST                          R17 R18 2 [1]
-      541 SETTABLEKS                       R17 R16 K229 ["allowedPlaceIds"]
-      543 DUPCLOSURE                       R17 K237 [PROTO_16]
-      544 CAPTURE                          VAL R6
-      545 SETTABLEKS                       R17 R16 K230 ["onStart"]
-      547 DUPCLOSURE                       R17 K238 [PROTO_17]
-      548 CAPTURE                          VAL R6
-      549 SETTABLEKS                       R17 R16 K231 ["onComplete"]
-      551 SETTABLEKS                       R15 R16 K232 ["steps"]
-      553 JUMPIFNOT                        R1 ; [+2]
-      554 LOADB                            R17 1
-      555 JUMP                             ; [+1]
-      556 LOADNIL                          R17
-      557 SETTABLEKS                       R17 R16 K233 ["shouldShowCompletedDialog"]
-      559 RETURN                           R16 1
+       19 JUMPIFNOT                        R1 ; [+2]
+       20 LOADNIL                          R2
+       21 JUMP                             ; [+1]
+       22 LOADK                            R2 K8 ["Ribbon-Home"]
+       23 JUMPIFNOT                        R1 ; [+2]
+       24 LOADK                            R3 K9 ["Explorer"]
+       25 JUMP                             ; [+1]
+       26 LOADK                            R3 K10 ["Ribbon-Home,Explorer"]
+       27 JUMPIFNOT                        R1 ; [+2]
+       28 LOADK                            R4 K11 ["Explorer,Properties"]
+       29 JUMP                             ; [+1]
+       30 LOADK                            R4 K12 ["Ribbon-Home,Explorer,Properties"]
+       31 GETIMPORT                        R5 K14 [game]
+       33 LOADK                            R7 K15 ["Workspace"]
+       34 NAMECALL                         R5 R5 K16 ["GetService"]
+       36 CALL                             R5 2 1
+       37 GETIMPORT                        R6 K14 [game]
+       39 LOADK                            R8 K17 ["Selection"]
+       40 NAMECALL                         R6 R6 K16 ["GetService"]
+       42 CALL                             R6 2 1
+       43 DUPTABLE                         R7 K23 [{["assetIds"], ["positionOverride"] = {-363.583, 18.009, 74.073}, ["scriptWarningOverride"] = True}]
+       44 NEWTABLE                         R8 0 1
+       46 LOADK                            R9 K24 [17274156146]
+       47 SETLIST                          R8 R9 1 [1]
+       49 SETTABLEKS                       R8 R7 K18 ["assetIds"]
+       51 DUPCLOSURE                       R8 K25 [PROTO_0]
+       52 DUPTABLE                         R9 K34 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "ExplorerPlugin", ["Category"] = "Widgets", ["ItemId"] = "ExplorerPlugin"}]
+       53 DUPTABLE                         R10 K37 [{["PluginId"] = "Properties", ["Category"] = "Widgets", ["ItemId"] = "Main"}]
+       54 DUPTABLE                         R11 K41 [{["DataModel"] = "Edit", ["PluginType"] = "Asset", ["PluginId"] = "Toolbox", ["Category"] = "Widgets", ["ItemId"] = "Toolbox"}]
+       55 DUPCLOSURE                       R12 K42 [PROTO_2]
+       56 CAPTURE                          VAL R5
+       57 DUPCLOSURE                       R13 K43 [PROTO_3]
+       58 CAPTURE                          VAL R5
+       59 NEWTABLE                         R14 0 26
+       61 DUPTABLE                         R15 K54 [{["id"] = "intro1", ["topic"] = "introduction", ["showNext"] = True, ["cameraFocus"] = {-363.583, 18.009, 74.073}, ["cameraOffset"] = {80, 30, -20}, ["cameraMoveDuration"] = 0}]
+       62 DUPTABLE                         R16 K56 [{["id"] = "intro2", ["topic"] = "introduction", ["showNext"] = True}]
+       63 DUPTABLE                         R17 K63 [{["id"] = "rotateCamera", ["kind"] = "Rotate", ["topic"] = "navigation", ["instanceId"] = "camera"}]
+       64 DUPTABLE                         R18 K67 [{["id"] = "moveCamera", ["kind"] = "Input", ["keys"], ["topic"] = "navigation"}]
+       65 NEWTABLE                         R19 0 4
+       67 GETIMPORT                        R20 K71 [Enum.KeyCode.W]
+       69 GETIMPORT                        R21 K73 [Enum.KeyCode.A]
+       71 GETIMPORT                        R22 K75 [Enum.KeyCode.S]
+       73 GETIMPORT                        R23 K77 [Enum.KeyCode.D]
+       75 SETLIST                          R19 R20 4 [1]
+       77 SETTABLEKS                       R19 R18 K66 ["keys"]
+       79 DUPTABLE                         R19 K79 [{["id"] = "panCamera", ["kind"] = "Input", ["keys"], ["topic"] = "navigation"}]
+       80 NEWTABLE                         R20 0 2
+       82 GETIMPORT                        R21 K81 [Enum.KeyCode.E]
+       84 GETIMPORT                        R22 K83 [Enum.KeyCode.Q]
+       86 SETLIST                          R20 R21 2 [1]
+       88 SETTABLEKS                       R20 R19 K66 ["keys"]
+       90 DUPTABLE                         R20 K86 [{["id"] = "zoomCamera", ["kind"] = "Input", ["inputs"], ["topic"] = "navigation"}]
+       91 NEWTABLE                         R21 0 1
+       93 GETIMPORT                        R22 K89 [Enum.UserInputType.MouseWheel]
+       95 SETLIST                          R21 R22 1 [1]
+       97 SETTABLEKS                       R21 R20 K85 ["inputs"]
+       99 DUPTABLE                         R21 K94 [{["id"] = "marketplace", ["topic"] = "marketplace", ["widgets"] = "Toolbox", ["showNext"] = True, ["spotlight"], ["toolboxLimits"]}]
+      100 DUPTABLE                         R22 K99 [{["TargetWidgetUri"], ["ShowBox"] = True, ["ShowHighlight"] = True, ["ShowShadows"] = True}]
+      101 SETTABLEKS                       R11 R22 K95 ["TargetWidgetUri"]
+      103 SETTABLEKS                       R22 R21 K92 ["spotlight"]
+      105 SETTABLEKS                       R7 R21 K93 ["toolboxLimits"]
+      107 DUPTABLE                         R22 K104 [{["id"] = "searchMarketplace", ["kind"] = "ToolboxSearch", ["search"] = "ball", ["toolboxLimits"], ["topic"] = "marketplace", ["widgets"] = "Toolbox"}]
+      108 SETTABLEKS                       R7 R22 K93 ["toolboxLimits"]
+      110 DUPTABLE                         R23 K108 [{["id"] = "insertMarketplace", ["kind"] = "ToolboxInsert", ["toolboxLimits"], ["topic"] = "marketplace", ["onSkip"], ["widgets"] = "Toolbox"}]
+      111 SETTABLEKS                       R7 R23 K93 ["toolboxLimits"]
+      113 DUPCLOSURE                       R24 K109 [PROTO_4]
+      114 CAPTURE                          VAL R12
+      115 SETTABLEKS                       R24 R23 K107 ["onSkip"]
+      117 DUPTABLE                         R24 K113 [{["id"] = "playtest", ["topic"] = "playtest", ["kind"] = "StartPlaytest", ["widgets"], ["hideWidgets"] = "Toolbox"}]
+      118 SETTABLEKS                       R2 R24 K91 ["widgets"]
+      120 DUPTABLE                         R25 K117 [{["id"] = "avatar", ["topic"] = "playtest", ["kind"] = "Avatar", ["state"], ["widgets"]}]
+      121 GETIMPORT                        R26 K120 [Enum.HumanoidStateType.Seated]
+      123 SETTABLEKS                       R26 R25 K116 ["state"]
+      125 SETTABLEKS                       R2 R25 K91 ["widgets"]
+      127 DUPTABLE                         R26 K123 [{["id"] = "stopPlaytest", ["topic"] = "playtest", ["kind"] = "StopPlaytest", ["widgets"]}]
+      128 SETTABLEKS                       R2 R26 K91 ["widgets"]
+      130 DUPTABLE                         R27 K135 [{["id"] = "wedge", ["kind"] = "Insert", ["topic"] = "parts", ["callout"], ["spotlight"], ["cameraFocus"] = {-843.991, -192.828, 68.512}, ["cameraOffset"] = {20, 20, 5}, ["instanceId"] = "wedge", ["className"] = "Part", ["properties"], ["onBind"], ["onSkip"], ["onUnbind"], ["widgets"]}]
+      131 DUPTABLE                         R28 K137 [{"TargetWidgetUri", "Offset"}]
+      132 DUPTABLE                         R29 K140 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Part"}]
+      133 SETTABLEKS                       R29 R28 K95 ["TargetWidgetUri"]
+      135 GETIMPORT                        R29 K143 [Vector2.new]
+      137 LOADN                            R30 5
+      138 LOADN                            R31 20
+      139 CALL                             R29 2 1
+      140 SETTABLEKS                       R29 R28 K136 ["Offset"]
+      142 SETTABLEKS                       R28 R27 K127 ["callout"]
+      144 DUPTABLE                         R28 K144 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
+      145 DUPTABLE                         R29 K140 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Part"}]
+      146 SETTABLEKS                       R29 R28 K95 ["TargetWidgetUri"]
+      148 SETTABLEKS                       R28 R27 K92 ["spotlight"]
+      150 DUPTABLE                         R28 K146 [{"Shape"}]
+      151 GETIMPORT                        R29 K149 [Enum.PartType.Wedge]
+      153 SETTABLEKS                       R29 R28 K145 ["Shape"]
+      155 SETTABLEKS                       R28 R27 K132 ["properties"]
+      157 DUPCLOSURE                       R28 K150 [PROTO_5]
+      158 SETTABLEKS                       R28 R27 K133 ["onBind"]
+      160 DUPCLOSURE                       R28 K151 [PROTO_6]
+      161 CAPTURE                          VAL R13
+      162 SETTABLEKS                       R28 R27 K107 ["onSkip"]
+      164 DUPCLOSURE                       R28 K152 [PROTO_7]
+      165 CAPTURE                          VAL R13
+      166 SETTABLEKS                       R28 R27 K134 ["onUnbind"]
+      168 SETTABLEKS                       R2 R27 K91 ["widgets"]
+      170 DUPTABLE                         R28 K159 [{["id"] = "move", ["kind"] = "Move", ["topic"] = "parts", ["callout"], ["spotlight"], ["position"] = {-851.33, -193.045, 60.764}, ["distance"] = 80, ["instanceId"] = "wedge", ["onSkip"], ["widgets"]}]
+      171 DUPTABLE                         R29 K162 [{"TargetWidgetUri", "TargetAnchorPoint", "SubjectAnchorPoint", "Offset"}]
+      172 DUPTABLE                         R30 K164 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Move"}]
+      173 SETTABLEKS                       R30 R29 K95 ["TargetWidgetUri"]
+      175 GETIMPORT                        R30 K143 [Vector2.new]
+      177 LOADN                            R31 0
+      178 LOADN                            R32 1
+      179 CALL                             R30 2 1
+      180 SETTABLEKS                       R30 R29 K160 ["TargetAnchorPoint"]
+      182 GETIMPORT                        R30 K143 [Vector2.new]
+      184 LOADN                            R31 0
+      185 LOADN                            R32 0
+      186 CALL                             R30 2 1
+      187 SETTABLEKS                       R30 R29 K161 ["SubjectAnchorPoint"]
+      189 GETIMPORT                        R30 K143 [Vector2.new]
+      191 LOADN                            R31 0
+      192 LOADN                            R32 20
+      193 CALL                             R30 2 1
+      194 SETTABLEKS                       R30 R29 K136 ["Offset"]
+      196 SETTABLEKS                       R29 R28 K127 ["callout"]
+      198 DUPTABLE                         R29 K165 [{["TargetWidgetUri"], ["TargetAnchorPoint"], ["SubjectAnchorPoint"], ["ShowHighlight"] = True}]
+      199 DUPTABLE                         R30 K164 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Move"}]
+      200 SETTABLEKS                       R30 R29 K95 ["TargetWidgetUri"]
+      202 GETIMPORT                        R30 K143 [Vector2.new]
+      204 LOADN                            R31 0
+      205 LOADN                            R32 1
+      206 CALL                             R30 2 1
+      207 SETTABLEKS                       R30 R29 K160 ["TargetAnchorPoint"]
+      209 GETIMPORT                        R30 K143 [Vector2.new]
+      211 LOADN                            R31 0
+      212 LOADN                            R32 0
+      213 CALL                             R30 2 1
+      214 SETTABLEKS                       R30 R29 K161 ["SubjectAnchorPoint"]
+      216 SETTABLEKS                       R29 R28 K92 ["spotlight"]
+      218 DUPCLOSURE                       R29 K166 [PROTO_8]
+      219 CAPTURE                          VAL R13
+      220 SETTABLEKS                       R29 R28 K107 ["onSkip"]
+      222 SETTABLEKS                       R2 R28 K91 ["widgets"]
+      224 DUPTABLE                         R29 K171 [{["id"] = "rotate", ["kind"] = "Rotate", ["topic"] = "parts", ["callout"], ["spotlight"], ["rotation"] = {0, -90, 0}, ["distance"] = 30, ["instanceId"] = "wedge", ["onSkip"], ["widgets"]}]
+      225 DUPTABLE                         R30 K162 [{"TargetWidgetUri", "TargetAnchorPoint", "SubjectAnchorPoint", "Offset"}]
+      226 DUPTABLE                         R31 K173 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Rotate"}]
+      227 SETTABLEKS                       R31 R30 K95 ["TargetWidgetUri"]
+      229 GETIMPORT                        R31 K143 [Vector2.new]
+      231 LOADN                            R32 0
+      232 LOADN                            R33 1
+      233 CALL                             R31 2 1
+      234 SETTABLEKS                       R31 R30 K160 ["TargetAnchorPoint"]
+      236 GETIMPORT                        R31 K143 [Vector2.new]
+      238 LOADN                            R32 0
+      239 LOADN                            R33 0
+      240 CALL                             R31 2 1
+      241 SETTABLEKS                       R31 R30 K161 ["SubjectAnchorPoint"]
+      243 GETIMPORT                        R31 K143 [Vector2.new]
+      245 LOADN                            R32 0
+      246 LOADN                            R33 20
+      247 CALL                             R31 2 1
+      248 SETTABLEKS                       R31 R30 K136 ["Offset"]
+      250 SETTABLEKS                       R30 R29 K127 ["callout"]
+      252 DUPTABLE                         R30 K144 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
+      253 DUPTABLE                         R31 K173 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Rotate"}]
+      254 SETTABLEKS                       R31 R30 K95 ["TargetWidgetUri"]
+      256 SETTABLEKS                       R30 R29 K92 ["spotlight"]
+      258 DUPCLOSURE                       R30 K174 [PROTO_9]
+      259 CAPTURE                          VAL R13
+      260 SETTABLEKS                       R30 R29 K107 ["onSkip"]
+      262 SETTABLEKS                       R2 R29 K91 ["widgets"]
+      264 DUPTABLE                         R30 K179 [{["id"] = "scale", ["kind"] = "Scale", ["topic"] = "parts", ["callout"], ["spotlight"], ["minSize"] = {15, 5, 10}, ["instanceId"] = "wedge", ["onSkip"], ["widgets"]}]
+      265 DUPTABLE                         R31 K162 [{"TargetWidgetUri", "TargetAnchorPoint", "SubjectAnchorPoint", "Offset"}]
+      266 DUPTABLE                         R32 K181 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Scale"}]
+      267 SETTABLEKS                       R32 R31 K95 ["TargetWidgetUri"]
+      269 GETIMPORT                        R32 K143 [Vector2.new]
+      271 LOADN                            R33 0
+      272 LOADN                            R34 1
+      273 CALL                             R32 2 1
+      274 SETTABLEKS                       R32 R31 K160 ["TargetAnchorPoint"]
+      276 GETIMPORT                        R32 K143 [Vector2.new]
+      278 LOADN                            R33 0
+      279 LOADN                            R34 0
+      280 CALL                             R32 2 1
+      281 SETTABLEKS                       R32 R31 K161 ["SubjectAnchorPoint"]
+      283 GETIMPORT                        R32 K143 [Vector2.new]
+      285 LOADN                            R33 0
+      286 LOADN                            R34 20
+      287 CALL                             R32 2 1
+      288 SETTABLEKS                       R32 R31 K136 ["Offset"]
+      290 SETTABLEKS                       R31 R30 K127 ["callout"]
+      292 DUPTABLE                         R31 K144 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
+      293 DUPTABLE                         R32 K181 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Scale"}]
+      294 SETTABLEKS                       R32 R31 K95 ["TargetWidgetUri"]
+      296 SETTABLEKS                       R31 R30 K92 ["spotlight"]
+      298 DUPCLOSURE                       R31 K182 [PROTO_10]
+      299 CAPTURE                          VAL R13
+      300 SETTABLEKS                       R31 R30 K107 ["onSkip"]
+      302 SETTABLEKS                       R2 R30 K91 ["widgets"]
+      304 SETLIST                          R14 R15 16 [1]
+      306 DUPTABLE                         R15 K185 [{["id"] = "color", ["kind"] = "Edit", ["topic"] = "properties", ["callout"], ["spotlight"], ["className"] = "Part", ["changes"], ["onSkip"], ["widgets"]}]
+      307 DUPTABLE                         R16 K137 [{"TargetWidgetUri", "Offset"}]
+      308 DUPTABLE                         R17 K187 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Color"}]
+      309 SETTABLEKS                       R17 R16 K95 ["TargetWidgetUri"]
+      311 GETIMPORT                        R17 K143 [Vector2.new]
+      313 LOADN                            R18 5
+      314 LOADN                            R19 20
+      315 CALL                             R17 2 1
+      316 SETTABLEKS                       R17 R16 K136 ["Offset"]
+      318 SETTABLEKS                       R16 R15 K127 ["callout"]
+      320 DUPTABLE                         R16 K144 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
+      321 DUPTABLE                         R17 K187 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Color"}]
+      322 SETTABLEKS                       R17 R16 K95 ["TargetWidgetUri"]
+      324 SETTABLEKS                       R16 R15 K92 ["spotlight"]
+      326 DUPTABLE                         R16 K189 [{["Color"] = True}]
+      327 SETTABLEKS                       R16 R15 K184 ["changes"]
+      329 DUPCLOSURE                       R16 K190 [PROTO_11]
+      330 CAPTURE                          VAL R13
+      331 SETTABLEKS                       R16 R15 K107 ["onSkip"]
+      333 SETTABLEKS                       R2 R15 K91 ["widgets"]
+      335 DUPTABLE                         R16 K192 [{["id"] = "anchor", ["kind"] = "Edit", ["topic"] = "properties", ["callout"], ["spotlight"], ["className"] = "Part", ["changes"], ["onSkip"], ["widgets"]}]
+      336 DUPTABLE                         R17 K137 [{"TargetWidgetUri", "Offset"}]
+      337 DUPTABLE                         R18 K194 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Anchor"}]
+      338 SETTABLEKS                       R18 R17 K95 ["TargetWidgetUri"]
+      340 GETIMPORT                        R18 K143 [Vector2.new]
+      342 LOADN                            R19 0
+      343 LOADN                            R20 20
+      344 CALL                             R18 2 1
+      345 SETTABLEKS                       R18 R17 K136 ["Offset"]
+      347 SETTABLEKS                       R17 R16 K127 ["callout"]
+      349 DUPTABLE                         R17 K144 [{["TargetWidgetUri"], ["ShowHighlight"] = True}]
+      350 DUPTABLE                         R18 K194 [{["DataModel"] = "Standalone", ["PluginType"] = "Standalone", ["PluginId"] = "Ribbon", ["Category"] = "Widgets", ["ItemId"] = "Tabs/BuiltIn_HomeTab/Anchor"}]
+      351 SETTABLEKS                       R18 R17 K95 ["TargetWidgetUri"]
+      353 SETTABLEKS                       R17 R16 K92 ["spotlight"]
+      355 DUPTABLE                         R17 K196 [{["Anchored"] = True}]
+      356 SETTABLEKS                       R17 R16 K184 ["changes"]
+      358 DUPCLOSURE                       R17 K197 [PROTO_12]
+      359 CAPTURE                          VAL R13
+      360 SETTABLEKS                       R17 R16 K107 ["onSkip"]
+      362 SETTABLEKS                       R2 R16 K91 ["widgets"]
+      364 DUPTABLE                         R17 K199 [{["id"] = "explorer", ["callout"], ["spotlight"], ["topic"] = "properties", ["showNext"] = True, ["widgets"]}]
+      365 DUPTABLE                         R18 K200 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
+      366 SETTABLEKS                       R9 R18 K95 ["TargetWidgetUri"]
+      368 GETIMPORT                        R19 K143 [Vector2.new]
+      370 LOADN                            R20 1
+      371 LOADN                            R21 0
+      372 CALL                             R19 2 1
+      373 SETTABLEKS                       R19 R18 K161 ["SubjectAnchorPoint"]
+      375 GETIMPORT                        R19 K143 [Vector2.new]
+      377 LOADN                            R20 0
+      378 LOADN                            R21 0
+      379 CALL                             R19 2 1
+      380 SETTABLEKS                       R19 R18 K160 ["TargetAnchorPoint"]
+      382 GETIMPORT                        R19 K143 [Vector2.new]
+      384 LOADN                            R20 -10
+      385 LOADN                            R21 20
+      386 CALL                             R19 2 1
+      387 SETTABLEKS                       R19 R18 K136 ["Offset"]
+      389 SETTABLEKS                       R18 R17 K127 ["callout"]
+      391 DUPTABLE                         R18 K99 [{["TargetWidgetUri"], ["ShowBox"] = True, ["ShowHighlight"] = True, ["ShowShadows"] = True}]
+      392 SETTABLEKS                       R9 R18 K95 ["TargetWidgetUri"]
+      394 SETTABLEKS                       R18 R17 K92 ["spotlight"]
+      396 SETTABLEKS                       R3 R17 K91 ["widgets"]
+      398 DUPTABLE                         R18 K205 [{["id"] = "select", ["kind"] = "Select", ["path"] = "Ball", ["topic"] = "properties", ["callout"], ["onSkip"], ["widgets"]}]
+      399 DUPTABLE                         R19 K200 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
+      400 SETTABLEKS                       R9 R19 K95 ["TargetWidgetUri"]
+      402 GETIMPORT                        R20 K143 [Vector2.new]
+      404 LOADN                            R21 1
+      405 LOADN                            R22 0
+      406 CALL                             R20 2 1
+      407 SETTABLEKS                       R20 R19 K161 ["SubjectAnchorPoint"]
+      409 GETIMPORT                        R20 K143 [Vector2.new]
+      411 LOADN                            R21 0
+      412 LOADN                            R22 0
+      413 CALL                             R20 2 1
+      414 SETTABLEKS                       R20 R19 K160 ["TargetAnchorPoint"]
+      416 GETIMPORT                        R20 K143 [Vector2.new]
+      418 LOADN                            R21 -10
+      419 LOADN                            R22 20
+      420 CALL                             R20 2 1
+      421 SETTABLEKS                       R20 R19 K136 ["Offset"]
+      423 SETTABLEKS                       R19 R18 K127 ["callout"]
+      425 DUPCLOSURE                       R19 K206 [PROTO_13]
+      426 CAPTURE                          VAL R12
+      427 CAPTURE                          VAL R6
+      428 SETTABLEKS                       R19 R18 K107 ["onSkip"]
+      430 SETTABLEKS                       R3 R18 K91 ["widgets"]
+      432 DUPTABLE                         R19 K209 [{["id"] = "focus", ["topic"] = "properties", ["kind"] = "Focus", ["onSkip"], ["widgets"]}]
+      433 DUPCLOSURE                       R20 K210 [PROTO_14]
+      434 CAPTURE                          VAL R12
+      435 CAPTURE                          VAL R6
+      436 SETTABLEKS                       R20 R19 K107 ["onSkip"]
+      438 SETTABLEKS                       R2 R19 K91 ["widgets"]
+      440 DUPTABLE                         R20 K211 [{["id"] = "properties", ["topic"] = "properties", ["callout"], ["spotlight"], ["showNext"] = True, ["widgets"]}]
+      441 DUPTABLE                         R21 K200 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
+      442 SETTABLEKS                       R10 R21 K95 ["TargetWidgetUri"]
+      444 GETIMPORT                        R22 K143 [Vector2.new]
+      446 LOADN                            R23 1
+      447 LOADN                            R24 1
+      448 CALL                             R22 2 1
+      449 SETTABLEKS                       R22 R21 K161 ["SubjectAnchorPoint"]
+      451 GETIMPORT                        R22 K143 [Vector2.new]
+      453 LOADN                            R23 0
+      454 LOADN                            R24 1
+      455 CALL                             R22 2 1
+      456 SETTABLEKS                       R22 R21 K160 ["TargetAnchorPoint"]
+      458 GETIMPORT                        R22 K143 [Vector2.new]
+      460 LOADN                            R23 -10
+      461 LOADN                            R24 0
+      462 CALL                             R22 2 1
+      463 SETTABLEKS                       R22 R21 K136 ["Offset"]
+      465 SETTABLEKS                       R21 R20 K127 ["callout"]
+      467 DUPTABLE                         R21 K99 [{["TargetWidgetUri"], ["ShowBox"] = True, ["ShowHighlight"] = True, ["ShowShadows"] = True}]
+      468 SETTABLEKS                       R10 R21 K95 ["TargetWidgetUri"]
+      470 SETTABLEKS                       R21 R20 K92 ["spotlight"]
+      472 SETTABLEKS                       R4 R20 K91 ["widgets"]
+      474 DUPTABLE                         R21 K214 [{["id"] = "speed", ["topic"] = "properties", ["kind"] = "Edit", ["callout"], ["className"] = "Model", ["changes"], ["onSkip"], ["widgets"]}]
+      475 DUPTABLE                         R22 K200 [{"TargetWidgetUri", "SubjectAnchorPoint", "TargetAnchorPoint", "Offset"}]
+      476 SETTABLEKS                       R10 R22 K95 ["TargetWidgetUri"]
+      478 GETIMPORT                        R23 K143 [Vector2.new]
+      480 LOADN                            R24 1
+      481 LOADN                            R25 1
+      482 CALL                             R23 2 1
+      483 SETTABLEKS                       R23 R22 K161 ["SubjectAnchorPoint"]
+      485 GETIMPORT                        R23 K143 [Vector2.new]
+      487 LOADN                            R24 0
+      488 LOADN                            R25 1
+      489 CALL                             R23 2 1
+      490 SETTABLEKS                       R23 R22 K160 ["TargetAnchorPoint"]
+      492 GETIMPORT                        R23 K143 [Vector2.new]
+      494 LOADN                            R24 -10
+      495 LOADN                            R25 0
+      496 CALL                             R23 2 1
+      497 SETTABLEKS                       R23 R22 K136 ["Offset"]
+      499 SETTABLEKS                       R22 R21 K127 ["callout"]
+      501 DUPTABLE                         R22 K216 [{"Attributes"}]
+      502 DUPTABLE                         R23 K218 [{["Speed"] = True}]
+      503 SETTABLEKS                       R23 R22 K215 ["Attributes"]
+      505 SETTABLEKS                       R22 R21 K184 ["changes"]
+      507 DUPCLOSURE                       R22 K219 [PROTO_15]
+      508 CAPTURE                          VAL R12
+      509 SETTABLEKS                       R22 R21 K107 ["onSkip"]
+      511 SETTABLEKS                       R4 R21 K91 ["widgets"]
+      513 DUPTABLE                         R22 K222 [{["id"] = "playtest2", ["topic"] = "summary", ["kind"] = "StartPlaytest", ["widgets"]}]
+      514 SETTABLEKS                       R4 R22 K91 ["widgets"]
+      516 DUPTABLE                         R23 K224 [{["id"] = "stopPlaytest2", ["topic"] = "summary", ["kind"] = "StopPlaytest", ["widgets"]}]
+      517 SETTABLEKS                       R4 R23 K91 ["widgets"]
+      519 DUPTABLE                         R24 K226 [{["id"] = "complete", ["topic"] = "summary", ["widgets"]}]
+      520 SETTABLEKS                       R4 R24 K91 ["widgets"]
+      522 SETLIST                          R14 R15 10 [17]
+      524 DUPTABLE                         R15 K232 [{["id"] = "StudioTour3", ["allowedPlaceIds"], ["onStart"], ["onComplete"], ["steps"]}]
+      525 NEWTABLE                         R16 0 2
+      527 LOADK                            R17 K233 [81362103443151]
+      528 LOADK                            R18 K234 [88926143951080]
+      529 SETLIST                          R16 R17 2 [1]
+      531 SETTABLEKS                       R16 R15 K228 ["allowedPlaceIds"]
+      533 DUPCLOSURE                       R16 K235 [PROTO_16]
+      534 CAPTURE                          VAL R5
+      535 SETTABLEKS                       R16 R15 K229 ["onStart"]
+      537 DUPCLOSURE                       R16 K236 [PROTO_17]
+      538 CAPTURE                          VAL R5
+      539 SETTABLEKS                       R16 R15 K230 ["onComplete"]
+      541 SETTABLEKS                       R14 R15 K231 ["steps"]
+      543 RETURN                           R15 1

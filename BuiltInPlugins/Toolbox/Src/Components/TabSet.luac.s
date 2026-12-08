@@ -272,71 +272,67 @@ PROTO_10:
       143 NAMECALL                         R15 R0 K35 ["nextLayout"]
       145 CALL                             R15 1 1
       146 SETTABLEKS                       R15 R14 K24 ["LayoutOrder"]
-      148 GETIMPORT                        R15 K5 [UDim2.new]
+      148 GETIMPORT                        R15 K45 [UDim2.fromScale]
       150 LOADN                            R16 1
-      151 LOADN                            R17 0
-      152 LOADN                            R18 1
-      153 LOADN                            R19 0
-      154 CALL                             R15 4 1
-      155 SETTABLEKS                       R15 R14 K2 ["Size"]
-      157 GETTABLEKS                       R15 R7 K36 ["tabBackground"]
-      159 SETTABLEKS                       R15 R14 K33 ["BackgroundColor3"]
-      161 DUPTABLE                         R15 K45 [{"LowerBorder"}]
-      162 GETUPVAL                         R16 0
-      163 GETTABLEKS                       R16 R16 K17 ["createElement"]
-      165 LOADK                            R17 K30 ["Frame"]
-      166 DUPTABLE                         R18 K47 [{["Size"], ["AnchorPoint"], ["Position"], ["BorderSizePixel"] = 0, ["BackgroundColor3"]}]
-      167 GETIMPORT                        R19 K5 [UDim2.new]
-      169 LOADN                            R20 1
-      170 LOADN                            R21 0
-      171 LOADN                            R22 0
-      172 LOADN                            R23 2
-      173 CALL                             R19 4 1
-      174 SETTABLEKS                       R19 R18 K2 ["Size"]
-      176 GETIMPORT                        R19 K49 [Vector2.new]
-      178 LOADN                            R20 0
-      179 LOADN                            R21 1
-      180 CALL                             R19 2 1
-      181 SETTABLEKS                       R19 R18 K46 ["AnchorPoint"]
-      183 GETIMPORT                        R19 K5 [UDim2.new]
-      185 LOADN                            R20 0
-      186 LOADN                            R21 0
-      187 LOADN                            R22 1
-      188 LOADN                            R23 0
-      189 CALL                             R19 4 1
-      190 SETTABLEKS                       R19 R18 K6 ["Position"]
-      192 GETTABLEKS                       R19 R7 K50 ["borderColor"]
-      194 SETTABLEKS                       R19 R18 K33 ["BackgroundColor3"]
-      196 CALL                             R16 2 1
-      197 SETTABLEKS                       R16 R15 K44 ["LowerBorder"]
-      199 CALL                             R12 3 1
-      200 SETTABLEKS                       R12 R9 K51 ["RightPadding"]
-      202 GETUPVAL                         R12 0
-      203 GETTABLEKS                       R12 R12 K17 ["createElement"]
-      205 LOADK                            R13 K30 ["Frame"]
-      206 NEWTABLE                         R14 8 0
-      208 SETTABLEKS                       R2 R14 K2 ["Size"]
-      210 SETTABLEKS                       R3 R14 K6 ["Position"]
-      212 GETTABLEKS                       R15 R7 K52 ["backgroundColor"]
-      214 SETTABLEKS                       R15 R14 K33 ["BackgroundColor3"]
-      216 LOADN                            R15 0
-      217 SETTABLEKS                       R15 R14 K31 ["BorderSizePixel"]
-      219 GETUPVAL                         R15 0
-      220 GETTABLEKS                       R15 R15 K53 ["Ref"]
-      222 GETTABLEKS                       R16 R0 K54 ["tabSetRef"]
-      224 SETTABLE                         R16 R14 R15
-      225 GETUPVAL                         R15 0
-      226 GETTABLEKS                       R15 R15 K55 ["Change"]
-      228 GETTABLEKS                       R15 R15 K56 ["AbsoluteSize"]
-      230 GETTABLEKS                       R16 R0 K57 ["onAbsoluteSizeChange"]
-      232 SETTABLE                         R16 R14 R15
-      233 LOADN                            R16 0
-      234 JUMPIFNOTLE                      R8 R16 ; [+3]
-      236 LOADNIL                          R15
-      237 JUMP                             ; [+1]
-      238 MOVE                             R15 R9
-      239 CALL                             R12 3 -1
-      240 RETURN                           R12 -1
+      151 LOADN                            R17 1
+      152 CALL                             R15 2 1
+      153 SETTABLEKS                       R15 R14 K2 ["Size"]
+      155 GETTABLEKS                       R15 R7 K36 ["tabBackground"]
+      157 SETTABLEKS                       R15 R14 K33 ["BackgroundColor3"]
+      159 DUPTABLE                         R15 K47 [{"LowerBorder"}]
+      160 GETUPVAL                         R16 0
+      161 GETTABLEKS                       R16 R16 K17 ["createElement"]
+      163 LOADK                            R17 K30 ["Frame"]
+      164 DUPTABLE                         R18 K49 [{["Size"], ["AnchorPoint"], ["Position"], ["BorderSizePixel"] = 0, ["BackgroundColor3"]}]
+      165 GETIMPORT                        R19 K5 [UDim2.new]
+      167 LOADN                            R20 1
+      168 LOADN                            R21 0
+      169 LOADN                            R22 0
+      170 LOADN                            R23 2
+      171 CALL                             R19 4 1
+      172 SETTABLEKS                       R19 R18 K2 ["Size"]
+      174 GETIMPORT                        R19 K51 [Vector2.new]
+      176 LOADN                            R20 0
+      177 LOADN                            R21 1
+      178 CALL                             R19 2 1
+      179 SETTABLEKS                       R19 R18 K48 ["AnchorPoint"]
+      181 GETIMPORT                        R19 K45 [UDim2.fromScale]
+      183 LOADN                            R20 0
+      184 LOADN                            R21 1
+      185 CALL                             R19 2 1
+      186 SETTABLEKS                       R19 R18 K6 ["Position"]
+      188 GETTABLEKS                       R19 R7 K52 ["borderColor"]
+      190 SETTABLEKS                       R19 R18 K33 ["BackgroundColor3"]
+      192 CALL                             R16 2 1
+      193 SETTABLEKS                       R16 R15 K46 ["LowerBorder"]
+      195 CALL                             R12 3 1
+      196 SETTABLEKS                       R12 R9 K53 ["RightPadding"]
+      198 GETUPVAL                         R12 0
+      199 GETTABLEKS                       R12 R12 K17 ["createElement"]
+      201 LOADK                            R13 K30 ["Frame"]
+      202 NEWTABLE                         R14 8 0
+      204 SETTABLEKS                       R2 R14 K2 ["Size"]
+      206 SETTABLEKS                       R3 R14 K6 ["Position"]
+      208 GETTABLEKS                       R15 R7 K54 ["backgroundColor"]
+      210 SETTABLEKS                       R15 R14 K33 ["BackgroundColor3"]
+      212 LOADN                            R15 0
+      213 SETTABLEKS                       R15 R14 K31 ["BorderSizePixel"]
+      215 GETUPVAL                         R15 0
+      216 GETTABLEKS                       R15 R15 K55 ["Ref"]
+      218 GETTABLEKS                       R16 R0 K56 ["tabSetRef"]
+      220 SETTABLE                         R16 R14 R15
+      221 GETUPVAL                         R15 0
+      222 GETTABLEKS                       R15 R15 K57 ["Change"]
+      224 GETTABLEKS                       R15 R15 K58 ["AbsoluteSize"]
+      226 GETTABLEKS                       R16 R0 K59 ["onAbsoluteSizeChange"]
+      228 SETTABLE                         R16 R14 R15
+      229 LOADN                            R16 0
+      230 JUMPIFNOTLE                      R8 R16 ; [+3]
+      232 LOADNIL                          R15
+      233 JUMP                             ; [+1]
+      234 MOVE                             R15 R9
+      235 CALL                             R12 3 -1
+      236 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

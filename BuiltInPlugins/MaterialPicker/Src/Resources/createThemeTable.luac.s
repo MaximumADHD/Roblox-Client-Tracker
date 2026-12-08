@@ -41,287 +41,285 @@ PROTO_1:
        22 SETTABLEKS                       R4 R3 K11 ["Size"]
        24 SETTABLEKS                       R3 R2 K14 ["SearchBar"]
        26 DUPTABLE                         R3 K23 [{"Size", "LeftIconGrid", "LeftIconList"}]
-       27 GETIMPORT                        R4 K19 [UDim2.new]
-       29 LOADN                            R5 0
+       27 GETIMPORT                        R4 K25 [UDim2.fromOffset]
+       29 LOADN                            R5 24
        30 LOADN                            R6 24
-       31 LOADN                            R7 0
-       32 LOADN                            R8 24
-       33 CALL                             R4 4 1
-       34 SETTABLEKS                       R4 R3 K11 ["Size"]
-       36 GETUPVAL                         R4 0
-       37 GETTABLEKS                       R4 R4 K24 ["ViewToggleButtonGridIcon"]
-       39 SETTABLEKS                       R4 R3 K21 ["LeftIconGrid"]
-       41 GETUPVAL                         R4 0
-       42 GETTABLEKS                       R4 R4 K25 ["ViewToggleButtonListIcon"]
-       44 SETTABLEKS                       R4 R3 K22 ["LeftIconList"]
-       46 SETTABLEKS                       R3 R2 K15 ["ViewToggle"]
-       48 SETTABLEKS                       R2 R1 K1 ["PrimaryTools"]
-       50 DUPTABLE                         R2 K35 [{["Size"], ["ChipSize"], ["TextColor"], ["BorderColor"], ["InactiveBackgroundColor"], ["InactiveHoverBackgroundColor"], ["ActiveBackgroundColor"], ["ActiveHoverBackgroundColor"], ["TextSize"] = 15}]
-       51 GETIMPORT                        R3 K19 [UDim2.new]
-       53 LOADN                            R4 1
-       54 LOADN                            R5 0
-       55 LOADN                            R6 0
-       56 LOADN                            R7 30
-       57 CALL                             R3 4 1
-       58 SETTABLEKS                       R3 R2 K11 ["Size"]
-       60 GETIMPORT                        R3 K19 [UDim2.new]
-       62 LOADN                            R4 1
-       63 LOADN                            R5 0
-       64 LOADN                            R6 0
-       65 LOADN                            R7 22
-       66 CALL                             R3 4 1
-       67 SETTABLEKS                       R3 R2 K26 ["ChipSize"]
-       69 GETUPVAL                         R3 0
-       70 GETTABLEKS                       R3 R3 K36 ["FilterChipTextColor"]
-       72 SETTABLEKS                       R3 R2 K27 ["TextColor"]
-       74 GETUPVAL                         R3 0
-       75 GETTABLEKS                       R3 R3 K37 ["FilterChipBorderColor"]
-       77 SETTABLEKS                       R3 R2 K28 ["BorderColor"]
-       79 GETUPVAL                         R3 0
-       80 GETTABLEKS                       R3 R3 K38 ["FilterChipInactiveBackgroundColor"]
-       82 SETTABLEKS                       R3 R2 K29 ["InactiveBackgroundColor"]
-       84 GETUPVAL                         R3 0
-       85 GETTABLEKS                       R3 R3 K39 ["FilterChipInactiveHoverBackgroundColor"]
-       87 SETTABLEKS                       R3 R2 K30 ["InactiveHoverBackgroundColor"]
-       89 GETUPVAL                         R3 0
-       90 GETTABLEKS                       R3 R3 K40 ["FilterChipActiveBackgroundColor"]
-       92 SETTABLEKS                       R3 R2 K31 ["ActiveBackgroundColor"]
-       94 GETUPVAL                         R3 0
-       95 GETTABLEKS                       R3 R3 K41 ["FilterChipActiveHoverBackgroundColor"]
-       97 SETTABLEKS                       R3 R2 K32 ["ActiveHoverBackgroundColor"]
-       99 SETTABLEKS                       R2 R1 K2 ["Filters"]
-      101 DUPTABLE                         R2 K54 [{["GridItemsPerRow"] = 3, ["GridItemRowsPerPage"] = 3, ["GridItemPadding"] = 4, ["GridItemSize"] = 80, ["ListPadding"], ["SnapshotSize"], ["SnapshotBorderThickness"] = 0.6, ["TooltipDelay"] = 0.4}]
-      102 DUPTABLE                         R3 K57 [{["Top"] = 3, ["Left"] = 3}]
-      103 SETTABLEKS                       R3 R2 K48 ["ListPadding"]
-      105 GETIMPORT                        R3 K59 [UDim2.fromOffset]
-      107 LOADN                            R4 64
-      108 LOADN                            R5 64
-      109 CALL                             R3 2 1
-      110 SETTABLEKS                       R3 R2 K49 ["SnapshotSize"]
-      112 SETTABLEKS                       R2 R1 K3 ["MaterialGrid"]
-      114 DUPTABLE                         R2 K61 [{["Padding"] = 8, ["Spacing"] = 4, ["Size"], ["IconButton"]}]
-      115 GETIMPORT                        R3 K19 [UDim2.new]
-      117 LOADN                            R4 1
-      118 LOADN                            R5 0
-      119 LOADN                            R6 0
-      120 LOADN                            R7 40
-      121 CALL                             R3 4 1
-      122 SETTABLEKS                       R3 R2 K11 ["Size"]
-      124 DUPTABLE                         R3 K67 [{["BackgroundColor"], ["IconSize"] = 16, ["Spacing"] = 8, ["Padding"] = 8, ["MaterialManagerButton"], ["MaterialGeneratorButton"]}]
-      125 GETUPVAL                         R4 0
-      126 GETTABLEKS                       R4 R4 K68 ["Button"]
-      128 SETTABLEKS                       R4 R3 K62 ["BackgroundColor"]
-      130 DUPTABLE                         R4 K70 [{"Icon"}]
-      131 GETUPVAL                         R5 0
-      132 GETTABLEKS                       R5 R5 K71 ["MaterialManagerButtonIcon"]
-      134 SETTABLEKS                       R5 R4 K69 ["Icon"]
-      136 SETTABLEKS                       R4 R3 K65 ["MaterialManagerButton"]
-      138 DUPTABLE                         R4 K72 [{"Icon", "Size"}]
-      139 GETUPVAL                         R5 0
-      140 GETTABLEKS                       R5 R5 K73 ["MaterialGeneratorButtonIcon"]
-      142 SETTABLEKS                       R5 R4 K69 ["Icon"]
-      144 GETIMPORT                        R5 K19 [UDim2.new]
-      146 LOADN                            R6 0
-      147 LOADN                            R7 97
-      148 LOADN                            R8 1
-      149 LOADN                            R9 0
-      150 CALL                             R5 4 1
-      151 SETTABLEKS                       R5 R4 K11 ["Size"]
-      153 SETTABLEKS                       R4 R3 K66 ["MaterialGeneratorButton"]
-      155 SETTABLEKS                       R3 R2 K60 ["IconButton"]
-      157 SETTABLEKS                       R2 R1 K4 ["Footer"]
-      159 GETTABLEKS                       R2 R1 K3 ["MaterialGrid"]
-      161 GETTABLEKS                       R2 R2 K46 ["GridItemSize"]
-      163 GETTABLEKS                       R3 R1 K0 ["MainView"]
-      165 GETTABLEKS                       R3 R3 K8 ["ScrollBarThickness"]
-      167 GETTABLEKS                       R4 R1 K3 ["MaterialGrid"]
-      169 GETTABLEKS                       R4 R4 K42 ["GridItemsPerRow"]
-      171 GETTABLEKS                       R5 R1 K3 ["MaterialGrid"]
-      173 GETTABLEKS                       R5 R5 K45 ["GridItemPadding"]
-      175 MUL                              R8 R4 R2
-      176 ADDK                             R10 R4 K74 [1]
-      177 MUL                              R9 R10 R5
-      178 ADD                              R7 R8 R9
-      179 ADD                              R6 R7 R3
-      180 GETTABLEKS                       R7 R1 K3 ["MaterialGrid"]
-      182 GETTABLEKS                       R7 R7 K44 ["GridItemRowsPerPage"]
-      184 MUL                              R9 R7 R2
-      185 ADDK                             R11 R7 K74 [1]
-      186 MUL                              R10 R11 R5
-      187 ADD                              R8 R9 R10
-      188 GETTABLEKS                       R9 R1 K1 ["PrimaryTools"]
-      190 GETTABLEKS                       R9 R9 K11 ["Size"]
-      192 GETTABLEKS                       R9 R9 K75 ["Y"]
-      194 GETTABLEKS                       R9 R9 K76 ["Offset"]
-      196 GETTABLEKS                       R10 R1 K2 ["Filters"]
-      198 GETTABLEKS                       R10 R10 K11 ["Size"]
-      200 GETTABLEKS                       R10 R10 K75 ["Y"]
-      202 GETTABLEKS                       R10 R10 K76 ["Offset"]
-      204 GETTABLEKS                       R11 R1 K4 ["Footer"]
-      206 GETTABLEKS                       R11 R11 K11 ["Size"]
-      208 GETTABLEKS                       R11 R11 K75 ["Y"]
-      210 GETTABLEKS                       R11 R11 K76 ["Offset"]
-      212 ADD                              R14 R9 R10
-      213 ADD                              R13 R14 R8
-      214 ADD                              R12 R13 R11
-      215 GETTABLEKS                       R13 R1 K4 ["Footer"]
-      217 GETTABLEKS                       R13 R13 K60 ["IconButton"]
-      219 GETTABLEKS                       R13 R13 K63 ["IconSize"]
-      221 GETTABLEKS                       R14 R1 K4 ["Footer"]
-      223 GETTABLEKS                       R14 R14 K60 ["IconButton"]
-      225 GETTABLEKS                       R14 R14 K66 ["MaterialGeneratorButton"]
-      227 GETTABLEKS                       R14 R14 K11 ["Size"]
-      229 GETTABLEKS                       R18 R14 K77 ["X"]
-      231 GETTABLEKS                       R18 R18 K76 ["Offset"]
-      233 SUB                              R17 R6 R18
-      234 GETTABLEKS                       R19 R1 K4 ["Footer"]
-      236 GETTABLEKS                       R19 R19 K6 ["Padding"]
-      238 MULK                             R18 R19 K78 [2]
-      239 SUB                              R16 R17 R18
-      240 GETTABLEKS                       R17 R1 K4 ["Footer"]
-      242 GETTABLEKS                       R17 R17 K12 ["Spacing"]
-      244 SUB                              R15 R16 R17
-      245 LOADNIL                          R16
-      246 JUMPIFNOT                        R0 ; [+2]
-      247 LOADK                            R16 K79 ["Material Manager"]
-      248 JUMP                             ; [+19]
-      249 GETUPVAL                         R17 1
-      250 GETTABLEKS                       R17 R17 K80 ["Localization"]
-      252 GETTABLEKS                       R17 R17 K18 ["new"]
-      254 DUPTABLE                         R18 K85 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "MaterialPicker"}]
-      255 GETUPVAL                         R19 2
-      256 SETTABLEKS                       R19 R18 K81 ["stringResourceTable"]
-      258 GETUPVAL                         R19 3
-      259 SETTABLEKS                       R19 R18 K82 ["translationResourceTable"]
-      261 CALL                             R17 1 1
-      262 LOADK                            R20 K0 ["MainView"]
-      263 LOADK                            R21 K65 ["MaterialManagerButton"]
-      264 NAMECALL                         R18 R17 K86 ["getText"]
-      266 CALL                             R18 3 1
-      267 MOVE                             R16 R18
-      268 SUB                              R19 R15 R13
-      269 GETTABLEKS                       R21 R1 K4 ["Footer"]
-      271 GETTABLEKS                       R21 R21 K60 ["IconButton"]
-      273 GETTABLEKS                       R21 R21 K6 ["Padding"]
-      275 MULK                             R20 R21 K78 [2]
-      276 SUB                              R18 R19 R20
-      277 GETTABLEKS                       R19 R1 K4 ["Footer"]
-      279 GETTABLEKS                       R19 R19 K60 ["IconButton"]
-      281 GETTABLEKS                       R19 R19 K12 ["Spacing"]
-      283 SUB                              R17 R18 R19
-      284 GETUPVAL                         R18 4
-      285 MOVE                             R20 R16
-      286 MOVE                             R21 R13
-      287 GETIMPORT                        R22 K90 [Enum.Font.SourceSans]
-      289 GETIMPORT                        R23 K92 [Vector2.new]
-      291 MOVE                             R24 R15
-      292 MOVE                             R25 R13
-      293 CALL                             R23 2 -1
-      294 NAMECALL                         R18 R18 K93 ["GetTextSize"]
-      296 CALL                             R18 -1 1
-      297 GETTABLEKS                       R18 R18 K77 ["X"]
-      299 JUMPIFNOTLT                      R17 R18 ; [+4]
-      301 SUB                              R20 R18 R17
-      302 ADD                              R19 R15 R20
-      303 ADDK                             R15 R19 K64 [16]
-      304 LOADNIL                          R19
-      305 GETUPVAL                         R20 5
-      306 CALL                             R20 0 1
-      307 JUMPIFNOT                        R20 ; [+17]
-      308 GETTABLEKS                       R22 R14 K77 ["X"]
-      310 GETTABLEKS                       R22 R22 K76 ["Offset"]
-      312 SUB                              R21 R6 R22
-      313 GETTABLEKS                       R23 R1 K4 ["Footer"]
-      315 GETTABLEKS                       R23 R23 K6 ["Padding"]
-      317 MULK                             R22 R23 K78 [2]
-      318 SUB                              R20 R21 R22
-      319 GETTABLEKS                       R21 R1 K4 ["Footer"]
-      321 GETTABLEKS                       R21 R21 K12 ["Spacing"]
-      323 SUB                              R19 R20 R21
-      324 JUMP                             ; [+11]
-      325 GETTABLEKS                       R22 R1 K4 ["Footer"]
-      327 GETTABLEKS                       R22 R22 K6 ["Padding"]
-      329 MULK                             R21 R22 K78 [2]
-      330 SUB                              R20 R6 R21
-      331 GETTABLEKS                       R21 R1 K4 ["Footer"]
-      333 GETTABLEKS                       R21 R21 K12 ["Spacing"]
-      335 SUB                              R19 R20 R21
-      336 JUMPIFNOTLT                      R19 R15 ; [+3]
-      338 SUB                              R20 R15 R19
-      339 ADD                              R6 R6 R20
-      340 DUPTABLE                         R20 K95 [{"Size", "TerrainSize"}]
-      341 GETIMPORT                        R21 K92 [Vector2.new]
-      343 MOVE                             R22 R6
-      344 MOVE                             R23 R12
-      345 CALL                             R21 2 1
-      346 SETTABLEKS                       R21 R20 K11 ["Size"]
-      348 GETIMPORT                        R21 K92 [Vector2.new]
-      350 LOADN                            R22 272
-      351 LOADN                            R23 340
-      352 CALL                             R21 2 1
-      353 SETTABLEKS                       R21 R20 K94 ["TerrainSize"]
-      355 SETTABLEKS                       R20 R1 K96 ["Popup"]
-      357 GETTABLEKS                       R20 R1 K4 ["Footer"]
-      359 GETTABLEKS                       R20 R20 K60 ["IconButton"]
-      361 GETTABLEKS                       R20 R20 K65 ["MaterialManagerButton"]
-      363 GETIMPORT                        R21 K19 [UDim2.new]
-      365 LOADN                            R22 0
-      366 MOVE                             R23 R15
-      367 LOADN                            R24 1
-      368 LOADN                            R25 0
-      369 CALL                             R21 4 1
-      370 SETTABLEKS                       R21 R20 K11 ["Size"]
-      372 GETTABLEKS                       R20 R1 K3 ["MaterialGrid"]
-      374 GETIMPORT                        R21 K98 [NumberRange.new]
-      376 LOADN                            R22 0
-      377 GETTABLEKS                       R24 R1 K96 ["Popup"]
-      379 GETTABLEKS                       R24 R24 K11 ["Size"]
-      381 GETTABLEKS                       R24 R24 K77 ["X"]
-      383 GETTABLEKS                       R25 R1 K0 ["MainView"]
-      385 GETTABLEKS                       R25 R25 K8 ["ScrollBarThickness"]
-      387 SUB                              R23 R24 R25
-      388 CALL                             R21 2 1
-      389 SETTABLEKS                       R21 R20 K99 ["ContainerXBounds"]
-      391 GETTABLEKS                       R20 R1 K3 ["MaterialGrid"]
-      393 GETIMPORT                        R21 K98 [NumberRange.new]
-      395 GETTABLEKS                       R23 R1 K1 ["PrimaryTools"]
-      397 GETTABLEKS                       R23 R23 K11 ["Size"]
-      399 GETTABLEKS                       R23 R23 K75 ["Y"]
-      401 GETTABLEKS                       R23 R23 K76 ["Offset"]
-      403 GETTABLEKS                       R24 R1 K2 ["Filters"]
-      405 GETTABLEKS                       R24 R24 K11 ["Size"]
-      407 GETTABLEKS                       R24 R24 K75 ["Y"]
-      409 GETTABLEKS                       R24 R24 K76 ["Offset"]
-      411 ADD                              R22 R23 R24
-      412 GETTABLEKS                       R24 R1 K96 ["Popup"]
-      414 GETTABLEKS                       R24 R24 K11 ["Size"]
-      416 GETTABLEKS                       R24 R24 K75 ["Y"]
-      418 GETTABLEKS                       R25 R1 K4 ["Footer"]
-      420 GETTABLEKS                       R25 R25 K11 ["Size"]
-      422 GETTABLEKS                       R25 R25 K75 ["Y"]
-      424 GETTABLEKS                       R25 R25 K76 ["Offset"]
-      426 SUB                              R23 R24 R25
-      427 CALL                             R21 2 1
-      428 SETTABLEKS                       R21 R20 K100 ["ContainerYBounds"]
-      430 GETTABLEKS                       R20 R1 K3 ["MaterialGrid"]
-      432 GETIMPORT                        R21 K19 [UDim2.new]
-      434 LOADN                            R22 1
-      435 LOADN                            R23 0
-      436 LOADN                            R24 0
-      437 MOVE                             R25 R8
-      438 CALL                             R21 4 1
-      439 SETTABLEKS                       R21 R20 K11 ["Size"]
-      441 NEWTABLE                         R20 2 0
-      443 NEWCLOSURE                       R21 P0
-      444 CAPTURE                          VAL R0
-      445 CAPTURE                          UPVAL U6
-      446 CAPTURE                          UPVAL U7
-      447 CAPTURE                          UPVAL U8
-      448 CAPTURE                          VAL R1
-      449 SETTABLEKS                       R21 R20 K101 ["createTheme"]
-      451 GETTABLEKS                       R21 R1 K96 ["Popup"]
-      453 SETTABLEKS                       R21 R20 K96 ["Popup"]
-      455 RETURN                           R20 1
+       31 CALL                             R4 2 1
+       32 SETTABLEKS                       R4 R3 K11 ["Size"]
+       34 GETUPVAL                         R4 0
+       35 GETTABLEKS                       R4 R4 K26 ["ViewToggleButtonGridIcon"]
+       37 SETTABLEKS                       R4 R3 K21 ["LeftIconGrid"]
+       39 GETUPVAL                         R4 0
+       40 GETTABLEKS                       R4 R4 K27 ["ViewToggleButtonListIcon"]
+       42 SETTABLEKS                       R4 R3 K22 ["LeftIconList"]
+       44 SETTABLEKS                       R3 R2 K15 ["ViewToggle"]
+       46 SETTABLEKS                       R2 R1 K1 ["PrimaryTools"]
+       48 DUPTABLE                         R2 K37 [{["Size"], ["ChipSize"], ["TextColor"], ["BorderColor"], ["InactiveBackgroundColor"], ["InactiveHoverBackgroundColor"], ["ActiveBackgroundColor"], ["ActiveHoverBackgroundColor"], ["TextSize"] = 15}]
+       49 GETIMPORT                        R3 K19 [UDim2.new]
+       51 LOADN                            R4 1
+       52 LOADN                            R5 0
+       53 LOADN                            R6 0
+       54 LOADN                            R7 30
+       55 CALL                             R3 4 1
+       56 SETTABLEKS                       R3 R2 K11 ["Size"]
+       58 GETIMPORT                        R3 K19 [UDim2.new]
+       60 LOADN                            R4 1
+       61 LOADN                            R5 0
+       62 LOADN                            R6 0
+       63 LOADN                            R7 22
+       64 CALL                             R3 4 1
+       65 SETTABLEKS                       R3 R2 K28 ["ChipSize"]
+       67 GETUPVAL                         R3 0
+       68 GETTABLEKS                       R3 R3 K38 ["FilterChipTextColor"]
+       70 SETTABLEKS                       R3 R2 K29 ["TextColor"]
+       72 GETUPVAL                         R3 0
+       73 GETTABLEKS                       R3 R3 K39 ["FilterChipBorderColor"]
+       75 SETTABLEKS                       R3 R2 K30 ["BorderColor"]
+       77 GETUPVAL                         R3 0
+       78 GETTABLEKS                       R3 R3 K40 ["FilterChipInactiveBackgroundColor"]
+       80 SETTABLEKS                       R3 R2 K31 ["InactiveBackgroundColor"]
+       82 GETUPVAL                         R3 0
+       83 GETTABLEKS                       R3 R3 K41 ["FilterChipInactiveHoverBackgroundColor"]
+       85 SETTABLEKS                       R3 R2 K32 ["InactiveHoverBackgroundColor"]
+       87 GETUPVAL                         R3 0
+       88 GETTABLEKS                       R3 R3 K42 ["FilterChipActiveBackgroundColor"]
+       90 SETTABLEKS                       R3 R2 K33 ["ActiveBackgroundColor"]
+       92 GETUPVAL                         R3 0
+       93 GETTABLEKS                       R3 R3 K43 ["FilterChipActiveHoverBackgroundColor"]
+       95 SETTABLEKS                       R3 R2 K34 ["ActiveHoverBackgroundColor"]
+       97 SETTABLEKS                       R2 R1 K2 ["Filters"]
+       99 DUPTABLE                         R2 K56 [{["GridItemsPerRow"] = 3, ["GridItemRowsPerPage"] = 3, ["GridItemPadding"] = 4, ["GridItemSize"] = 80, ["ListPadding"], ["SnapshotSize"], ["SnapshotBorderThickness"] = 0.6, ["TooltipDelay"] = 0.4}]
+      100 DUPTABLE                         R3 K59 [{["Top"] = 3, ["Left"] = 3}]
+      101 SETTABLEKS                       R3 R2 K50 ["ListPadding"]
+      103 GETIMPORT                        R3 K25 [UDim2.fromOffset]
+      105 LOADN                            R4 64
+      106 LOADN                            R5 64
+      107 CALL                             R3 2 1
+      108 SETTABLEKS                       R3 R2 K51 ["SnapshotSize"]
+      110 SETTABLEKS                       R2 R1 K3 ["MaterialGrid"]
+      112 DUPTABLE                         R2 K61 [{["Padding"] = 8, ["Spacing"] = 4, ["Size"], ["IconButton"]}]
+      113 GETIMPORT                        R3 K19 [UDim2.new]
+      115 LOADN                            R4 1
+      116 LOADN                            R5 0
+      117 LOADN                            R6 0
+      118 LOADN                            R7 40
+      119 CALL                             R3 4 1
+      120 SETTABLEKS                       R3 R2 K11 ["Size"]
+      122 DUPTABLE                         R3 K67 [{["BackgroundColor"], ["IconSize"] = 16, ["Spacing"] = 8, ["Padding"] = 8, ["MaterialManagerButton"], ["MaterialGeneratorButton"]}]
+      123 GETUPVAL                         R4 0
+      124 GETTABLEKS                       R4 R4 K68 ["Button"]
+      126 SETTABLEKS                       R4 R3 K62 ["BackgroundColor"]
+      128 DUPTABLE                         R4 K70 [{"Icon"}]
+      129 GETUPVAL                         R5 0
+      130 GETTABLEKS                       R5 R5 K71 ["MaterialManagerButtonIcon"]
+      132 SETTABLEKS                       R5 R4 K69 ["Icon"]
+      134 SETTABLEKS                       R4 R3 K65 ["MaterialManagerButton"]
+      136 DUPTABLE                         R4 K72 [{"Icon", "Size"}]
+      137 GETUPVAL                         R5 0
+      138 GETTABLEKS                       R5 R5 K73 ["MaterialGeneratorButtonIcon"]
+      140 SETTABLEKS                       R5 R4 K69 ["Icon"]
+      142 GETIMPORT                        R5 K19 [UDim2.new]
+      144 LOADN                            R6 0
+      145 LOADN                            R7 97
+      146 LOADN                            R8 1
+      147 LOADN                            R9 0
+      148 CALL                             R5 4 1
+      149 SETTABLEKS                       R5 R4 K11 ["Size"]
+      151 SETTABLEKS                       R4 R3 K66 ["MaterialGeneratorButton"]
+      153 SETTABLEKS                       R3 R2 K60 ["IconButton"]
+      155 SETTABLEKS                       R2 R1 K4 ["Footer"]
+      157 GETTABLEKS                       R2 R1 K3 ["MaterialGrid"]
+      159 GETTABLEKS                       R2 R2 K48 ["GridItemSize"]
+      161 GETTABLEKS                       R3 R1 K0 ["MainView"]
+      163 GETTABLEKS                       R3 R3 K8 ["ScrollBarThickness"]
+      165 GETTABLEKS                       R4 R1 K3 ["MaterialGrid"]
+      167 GETTABLEKS                       R4 R4 K44 ["GridItemsPerRow"]
+      169 GETTABLEKS                       R5 R1 K3 ["MaterialGrid"]
+      171 GETTABLEKS                       R5 R5 K47 ["GridItemPadding"]
+      173 MUL                              R8 R4 R2
+      174 ADDK                             R10 R4 K74 [1]
+      175 MUL                              R9 R10 R5
+      176 ADD                              R7 R8 R9
+      177 ADD                              R6 R7 R3
+      178 GETTABLEKS                       R7 R1 K3 ["MaterialGrid"]
+      180 GETTABLEKS                       R7 R7 K46 ["GridItemRowsPerPage"]
+      182 MUL                              R9 R7 R2
+      183 ADDK                             R11 R7 K74 [1]
+      184 MUL                              R10 R11 R5
+      185 ADD                              R8 R9 R10
+      186 GETTABLEKS                       R9 R1 K1 ["PrimaryTools"]
+      188 GETTABLEKS                       R9 R9 K11 ["Size"]
+      190 GETTABLEKS                       R9 R9 K75 ["Y"]
+      192 GETTABLEKS                       R9 R9 K76 ["Offset"]
+      194 GETTABLEKS                       R10 R1 K2 ["Filters"]
+      196 GETTABLEKS                       R10 R10 K11 ["Size"]
+      198 GETTABLEKS                       R10 R10 K75 ["Y"]
+      200 GETTABLEKS                       R10 R10 K76 ["Offset"]
+      202 GETTABLEKS                       R11 R1 K4 ["Footer"]
+      204 GETTABLEKS                       R11 R11 K11 ["Size"]
+      206 GETTABLEKS                       R11 R11 K75 ["Y"]
+      208 GETTABLEKS                       R11 R11 K76 ["Offset"]
+      210 ADD                              R14 R9 R10
+      211 ADD                              R13 R14 R8
+      212 ADD                              R12 R13 R11
+      213 GETTABLEKS                       R13 R1 K4 ["Footer"]
+      215 GETTABLEKS                       R13 R13 K60 ["IconButton"]
+      217 GETTABLEKS                       R13 R13 K63 ["IconSize"]
+      219 GETTABLEKS                       R14 R1 K4 ["Footer"]
+      221 GETTABLEKS                       R14 R14 K60 ["IconButton"]
+      223 GETTABLEKS                       R14 R14 K66 ["MaterialGeneratorButton"]
+      225 GETTABLEKS                       R14 R14 K11 ["Size"]
+      227 GETTABLEKS                       R18 R14 K77 ["X"]
+      229 GETTABLEKS                       R18 R18 K76 ["Offset"]
+      231 SUB                              R17 R6 R18
+      232 GETTABLEKS                       R19 R1 K4 ["Footer"]
+      234 GETTABLEKS                       R19 R19 K6 ["Padding"]
+      236 MULK                             R18 R19 K78 [2]
+      237 SUB                              R16 R17 R18
+      238 GETTABLEKS                       R17 R1 K4 ["Footer"]
+      240 GETTABLEKS                       R17 R17 K12 ["Spacing"]
+      242 SUB                              R15 R16 R17
+      243 LOADNIL                          R16
+      244 JUMPIFNOT                        R0 ; [+2]
+      245 LOADK                            R16 K79 ["Material Manager"]
+      246 JUMP                             ; [+19]
+      247 GETUPVAL                         R17 1
+      248 GETTABLEKS                       R17 R17 K80 ["Localization"]
+      250 GETTABLEKS                       R17 R17 K18 ["new"]
+      252 DUPTABLE                         R18 K85 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "MaterialPicker"}]
+      253 GETUPVAL                         R19 2
+      254 SETTABLEKS                       R19 R18 K81 ["stringResourceTable"]
+      256 GETUPVAL                         R19 3
+      257 SETTABLEKS                       R19 R18 K82 ["translationResourceTable"]
+      259 CALL                             R17 1 1
+      260 LOADK                            R20 K0 ["MainView"]
+      261 LOADK                            R21 K65 ["MaterialManagerButton"]
+      262 NAMECALL                         R18 R17 K86 ["getText"]
+      264 CALL                             R18 3 1
+      265 MOVE                             R16 R18
+      266 SUB                              R19 R15 R13
+      267 GETTABLEKS                       R21 R1 K4 ["Footer"]
+      269 GETTABLEKS                       R21 R21 K60 ["IconButton"]
+      271 GETTABLEKS                       R21 R21 K6 ["Padding"]
+      273 MULK                             R20 R21 K78 [2]
+      274 SUB                              R18 R19 R20
+      275 GETTABLEKS                       R19 R1 K4 ["Footer"]
+      277 GETTABLEKS                       R19 R19 K60 ["IconButton"]
+      279 GETTABLEKS                       R19 R19 K12 ["Spacing"]
+      281 SUB                              R17 R18 R19
+      282 GETUPVAL                         R18 4
+      283 MOVE                             R20 R16
+      284 MOVE                             R21 R13
+      285 GETIMPORT                        R22 K90 [Enum.Font.SourceSans]
+      287 GETIMPORT                        R23 K92 [Vector2.new]
+      289 MOVE                             R24 R15
+      290 MOVE                             R25 R13
+      291 CALL                             R23 2 -1
+      292 NAMECALL                         R18 R18 K93 ["GetTextSize"]
+      294 CALL                             R18 -1 1
+      295 GETTABLEKS                       R18 R18 K77 ["X"]
+      297 JUMPIFNOTLT                      R17 R18 ; [+4]
+      299 SUB                              R20 R18 R17
+      300 ADD                              R19 R15 R20
+      301 ADDK                             R15 R19 K64 [16]
+      302 LOADNIL                          R19
+      303 GETUPVAL                         R20 5
+      304 CALL                             R20 0 1
+      305 JUMPIFNOT                        R20 ; [+17]
+      306 GETTABLEKS                       R22 R14 K77 ["X"]
+      308 GETTABLEKS                       R22 R22 K76 ["Offset"]
+      310 SUB                              R21 R6 R22
+      311 GETTABLEKS                       R23 R1 K4 ["Footer"]
+      313 GETTABLEKS                       R23 R23 K6 ["Padding"]
+      315 MULK                             R22 R23 K78 [2]
+      316 SUB                              R20 R21 R22
+      317 GETTABLEKS                       R21 R1 K4 ["Footer"]
+      319 GETTABLEKS                       R21 R21 K12 ["Spacing"]
+      321 SUB                              R19 R20 R21
+      322 JUMP                             ; [+11]
+      323 GETTABLEKS                       R22 R1 K4 ["Footer"]
+      325 GETTABLEKS                       R22 R22 K6 ["Padding"]
+      327 MULK                             R21 R22 K78 [2]
+      328 SUB                              R20 R6 R21
+      329 GETTABLEKS                       R21 R1 K4 ["Footer"]
+      331 GETTABLEKS                       R21 R21 K12 ["Spacing"]
+      333 SUB                              R19 R20 R21
+      334 JUMPIFNOTLT                      R19 R15 ; [+3]
+      336 SUB                              R20 R15 R19
+      337 ADD                              R6 R6 R20
+      338 DUPTABLE                         R20 K95 [{"Size", "TerrainSize"}]
+      339 GETIMPORT                        R21 K92 [Vector2.new]
+      341 MOVE                             R22 R6
+      342 MOVE                             R23 R12
+      343 CALL                             R21 2 1
+      344 SETTABLEKS                       R21 R20 K11 ["Size"]
+      346 GETIMPORT                        R21 K92 [Vector2.new]
+      348 LOADN                            R22 272
+      349 LOADN                            R23 340
+      350 CALL                             R21 2 1
+      351 SETTABLEKS                       R21 R20 K94 ["TerrainSize"]
+      353 SETTABLEKS                       R20 R1 K96 ["Popup"]
+      355 GETTABLEKS                       R20 R1 K4 ["Footer"]
+      357 GETTABLEKS                       R20 R20 K60 ["IconButton"]
+      359 GETTABLEKS                       R20 R20 K65 ["MaterialManagerButton"]
+      361 GETIMPORT                        R21 K19 [UDim2.new]
+      363 LOADN                            R22 0
+      364 MOVE                             R23 R15
+      365 LOADN                            R24 1
+      366 LOADN                            R25 0
+      367 CALL                             R21 4 1
+      368 SETTABLEKS                       R21 R20 K11 ["Size"]
+      370 GETTABLEKS                       R20 R1 K3 ["MaterialGrid"]
+      372 GETIMPORT                        R21 K98 [NumberRange.new]
+      374 LOADN                            R22 0
+      375 GETTABLEKS                       R24 R1 K96 ["Popup"]
+      377 GETTABLEKS                       R24 R24 K11 ["Size"]
+      379 GETTABLEKS                       R24 R24 K77 ["X"]
+      381 GETTABLEKS                       R25 R1 K0 ["MainView"]
+      383 GETTABLEKS                       R25 R25 K8 ["ScrollBarThickness"]
+      385 SUB                              R23 R24 R25
+      386 CALL                             R21 2 1
+      387 SETTABLEKS                       R21 R20 K99 ["ContainerXBounds"]
+      389 GETTABLEKS                       R20 R1 K3 ["MaterialGrid"]
+      391 GETIMPORT                        R21 K98 [NumberRange.new]
+      393 GETTABLEKS                       R23 R1 K1 ["PrimaryTools"]
+      395 GETTABLEKS                       R23 R23 K11 ["Size"]
+      397 GETTABLEKS                       R23 R23 K75 ["Y"]
+      399 GETTABLEKS                       R23 R23 K76 ["Offset"]
+      401 GETTABLEKS                       R24 R1 K2 ["Filters"]
+      403 GETTABLEKS                       R24 R24 K11 ["Size"]
+      405 GETTABLEKS                       R24 R24 K75 ["Y"]
+      407 GETTABLEKS                       R24 R24 K76 ["Offset"]
+      409 ADD                              R22 R23 R24
+      410 GETTABLEKS                       R24 R1 K96 ["Popup"]
+      412 GETTABLEKS                       R24 R24 K11 ["Size"]
+      414 GETTABLEKS                       R24 R24 K75 ["Y"]
+      416 GETTABLEKS                       R25 R1 K4 ["Footer"]
+      418 GETTABLEKS                       R25 R25 K11 ["Size"]
+      420 GETTABLEKS                       R25 R25 K75 ["Y"]
+      422 GETTABLEKS                       R25 R25 K76 ["Offset"]
+      424 SUB                              R23 R24 R25
+      425 CALL                             R21 2 1
+      426 SETTABLEKS                       R21 R20 K100 ["ContainerYBounds"]
+      428 GETTABLEKS                       R20 R1 K3 ["MaterialGrid"]
+      430 GETIMPORT                        R21 K19 [UDim2.new]
+      432 LOADN                            R22 1
+      433 LOADN                            R23 0
+      434 LOADN                            R24 0
+      435 MOVE                             R25 R8
+      436 CALL                             R21 4 1
+      437 SETTABLEKS                       R21 R20 K11 ["Size"]
+      439 NEWTABLE                         R20 2 0
+      441 NEWCLOSURE                       R21 P0
+      442 CAPTURE                          VAL R0
+      443 CAPTURE                          UPVAL U6
+      444 CAPTURE                          UPVAL U7
+      445 CAPTURE                          UPVAL U8
+      446 CAPTURE                          VAL R1
+      447 SETTABLEKS                       R21 R20 K101 ["createTheme"]
+      449 GETTABLEKS                       R21 R1 K96 ["Popup"]
+      451 SETTABLEKS                       R21 R20 K96 ["Popup"]
+      453 RETURN                           R20 1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -433,48 +433,46 @@ PROTO_13:
        47 GETTABLEKS                       R10 R10 K12 ["createElement"]
        49 LOADK                            R11 K13 ["Frame"]
        50 DUPTABLE                         R12 K18 [{["Size"], ["BackgroundColor3"], ["BorderSizePixel"] = 0}]
-       51 GETIMPORT                        R13 K21 [UDim2.new]
+       51 GETIMPORT                        R13 K21 [UDim2.fromScale]
        53 LOADN                            R14 1
-       54 LOADN                            R15 0
-       55 LOADN                            R16 1
-       56 LOADN                            R17 0
-       57 CALL                             R13 4 1
-       58 SETTABLEKS                       R13 R12 K14 ["Size"]
-       60 GETTABLEKS                       R13 R6 K22 ["BackgroundColor"]
-       62 SETTABLEKS                       R13 R12 K15 ["BackgroundColor3"]
-       64 DUPTABLE                         R13 K25 [{"SelectFrame", "InstanceSelector"}]
-       65 GETUPVAL                         R14 1
-       66 GETTABLEKS                       R14 R14 K12 ["createElement"]
-       68 GETUPVAL                         R15 2
-       69 DUPTABLE                         R16 K30 [{"PartName", "ButtonEnabled", "OnConfirmSelection", "RejectionReasonText"}]
-       70 SETTABLEKS                       R8 R16 K26 ["PartName"]
-       72 SETTABLEKS                       R5 R16 K27 ["ButtonEnabled"]
-       74 GETTABLEKS                       R17 R0 K31 ["onConfirmSelection"]
-       76 SETTABLEKS                       R17 R16 K28 ["OnConfirmSelection"]
-       78 SETTABLEKS                       R9 R16 K29 ["RejectionReasonText"]
-       80 CALL                             R14 2 1
-       81 SETTABLEKS                       R14 R13 K23 ["SelectFrame"]
-       83 GETUPVAL                         R14 1
-       84 GETTABLEKS                       R14 R14 K12 ["createElement"]
-       86 GETUPVAL                         R15 3
-       87 DUPTABLE                         R16 K36 [{"IsSelectedInstanceValid", "OnValidSelection", "OnInvalidSelection", "OnInvalidClickSelection"}]
-       88 GETTABLEKS                       R17 R0 K37 ["isSelectedInstanceValid"]
-       90 SETTABLEKS                       R17 R16 K32 ["IsSelectedInstanceValid"]
-       92 GETTABLEKS                       R17 R0 K38 ["onSelectValidInstance"]
-       94 SETTABLEKS                       R17 R16 K33 ["OnValidSelection"]
-       96 GETTABLEKS                       R17 R0 K39 ["onInvalidSelectionInstance"]
-       98 SETTABLEKS                       R17 R16 K34 ["OnInvalidSelection"]
-      100 GETUPVAL                         R18 0
-      101 CALL                             R18 0 1
-      102 JUMPIFNOT                        R18 ; [+3]
-      103 GETTABLEKS                       R17 R0 K39 ["onInvalidSelectionInstance"]
-      105 JUMP                             ; [+1]
-      106 LOADNIL                          R17
-      107 SETTABLEKS                       R17 R16 K35 ["OnInvalidClickSelection"]
-      109 CALL                             R14 2 1
-      110 SETTABLEKS                       R14 R13 K24 ["InstanceSelector"]
-      112 CALL                             R10 3 -1
-      113 RETURN                           R10 -1
+       54 LOADN                            R15 1
+       55 CALL                             R13 2 1
+       56 SETTABLEKS                       R13 R12 K14 ["Size"]
+       58 GETTABLEKS                       R13 R6 K22 ["BackgroundColor"]
+       60 SETTABLEKS                       R13 R12 K15 ["BackgroundColor3"]
+       62 DUPTABLE                         R13 K25 [{"SelectFrame", "InstanceSelector"}]
+       63 GETUPVAL                         R14 1
+       64 GETTABLEKS                       R14 R14 K12 ["createElement"]
+       66 GETUPVAL                         R15 2
+       67 DUPTABLE                         R16 K30 [{"PartName", "ButtonEnabled", "OnConfirmSelection", "RejectionReasonText"}]
+       68 SETTABLEKS                       R8 R16 K26 ["PartName"]
+       70 SETTABLEKS                       R5 R16 K27 ["ButtonEnabled"]
+       72 GETTABLEKS                       R17 R0 K31 ["onConfirmSelection"]
+       74 SETTABLEKS                       R17 R16 K28 ["OnConfirmSelection"]
+       76 SETTABLEKS                       R9 R16 K29 ["RejectionReasonText"]
+       78 CALL                             R14 2 1
+       79 SETTABLEKS                       R14 R13 K23 ["SelectFrame"]
+       81 GETUPVAL                         R14 1
+       82 GETTABLEKS                       R14 R14 K12 ["createElement"]
+       84 GETUPVAL                         R15 3
+       85 DUPTABLE                         R16 K36 [{"IsSelectedInstanceValid", "OnValidSelection", "OnInvalidSelection", "OnInvalidClickSelection"}]
+       86 GETTABLEKS                       R17 R0 K37 ["isSelectedInstanceValid"]
+       88 SETTABLEKS                       R17 R16 K32 ["IsSelectedInstanceValid"]
+       90 GETTABLEKS                       R17 R0 K38 ["onSelectValidInstance"]
+       92 SETTABLEKS                       R17 R16 K33 ["OnValidSelection"]
+       94 GETTABLEKS                       R17 R0 K39 ["onInvalidSelectionInstance"]
+       96 SETTABLEKS                       R17 R16 K34 ["OnInvalidSelection"]
+       98 GETUPVAL                         R18 0
+       99 CALL                             R18 0 1
+      100 JUMPIFNOT                        R18 ; [+3]
+      101 GETTABLEKS                       R17 R0 K39 ["onInvalidSelectionInstance"]
+      103 JUMP                             ; [+1]
+      104 LOADNIL                          R17
+      105 SETTABLEKS                       R17 R16 K35 ["OnInvalidClickSelection"]
+      107 CALL                             R14 2 1
+      108 SETTABLEKS                       R14 R13 K24 ["InstanceSelector"]
+      110 CALL                             R10 3 -1
+      111 RETURN                           R10 -1
 
 PROTO_14:
         0 GETTABLEKS                       R1 R0 K0 ["ancestryChangedHandle"]

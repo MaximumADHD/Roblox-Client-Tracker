@@ -1092,462 +1092,458 @@ PROTO_49:
       181 LOADK                            R28 K58 [0.5]
       182 CALL                             R26 2 1
       183 SETTABLEKS                       R26 R25 K53 ["AnchorPoint"]
-      185 GETIMPORT                        R26 K26 [UDim2.new]
+      185 GETIMPORT                        R26 K62 [UDim2.fromScale]
       187 LOADN                            R27 1
-      188 LOADN                            R28 0
-      189 LOADK                            R29 K58 [0.5]
-      190 LOADN                            R30 0
-      191 CALL                             R26 4 1
-      192 SETTABLEKS                       R26 R25 K54 ["Position"]
-      194 GETTABLEKS                       R26 R0 K6 ["showMenu"]
-      196 SETTABLEKS                       R26 R25 K69 ["OnActivated"]
-      198 CALL                             R23 2 1
-      199 SETTABLEKS                       R23 R22 K37 ["ContextButton"]
-      201 GETUPVAL                         R23 0
-      202 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      204 GETUPVAL                         R24 6
-      205 DUPTABLE                         R25 K86 [{"ShowMenu", "CurrentAnimation", "IsLegacyAnimSaves", "IsChannelAnimation", "OnMenuOpened", "OnOverwriteRequested", "OnSaveAsRequested", "OnCreateNewRequested", "OnLoadRequested", "OnImportRequested", "OnImportFbxRequested", "OnImportFromFileRequested", "OnCreateFromVideoRequested", "OnPromoteRequested", "OnReduceKeyframesRequested", "OnSanitizeAnimation", "OnGenerateControlRigData"}]
-      206 SETTABLEKS                       R7 R25 K71 ["ShowMenu"]
-      208 SETTABLEKS                       R4 R25 K72 ["CurrentAnimation"]
-      210 SETTABLEKS                       R15 R25 K14 ["IsLegacyAnimSaves"]
-      212 SETTABLEKS                       R6 R25 K5 ["IsChannelAnimation"]
-      214 GETTABLEKS                       R26 R0 K87 ["hideMenu"]
-      216 SETTABLEKS                       R26 R25 K73 ["OnMenuOpened"]
-      218 GETTABLEKS                       R26 R0 K88 ["showOverwritePrompt"]
-      220 SETTABLEKS                       R26 R25 K74 ["OnOverwriteRequested"]
-      222 GETTABLEKS                       R26 R0 K7 ["showSaveAsPrompt"]
-      224 SETTABLEKS                       R26 R25 K75 ["OnSaveAsRequested"]
-      226 GETTABLEKS                       R26 R0 K89 ["createNew"]
-      228 SETTABLEKS                       R26 R25 K76 ["OnCreateNewRequested"]
-      230 GETTABLEKS                       R26 R0 K90 ["loadNew"]
-      232 SETTABLEKS                       R26 R25 K77 ["OnLoadRequested"]
-      234 GETTABLEKS                       R26 R0 K91 ["importRequested"]
-      236 SETTABLEKS                       R26 R25 K78 ["OnImportRequested"]
-      238 GETTABLEKS                       R26 R0 K92 ["importFbxRequested"]
-      240 SETTABLEKS                       R26 R25 K79 ["OnImportFbxRequested"]
-      242 GETTABLEKS                       R26 R0 K93 ["importFromFileWithRestPoseSelectionRequested"]
-      244 SETTABLEKS                       R26 R25 K80 ["OnImportFromFileRequested"]
-      246 GETTABLEKS                       R26 R0 K94 ["createFromVideoRequested"]
-      248 SETTABLEKS                       R26 R25 K81 ["OnCreateFromVideoRequested"]
-      250 GETTABLEKS                       R26 R0 K12 ["showPromotePrompt"]
-      252 SETTABLEKS                       R26 R25 K82 ["OnPromoteRequested"]
-      254 GETTABLEKS                       R26 R0 K95 ["showReduceKeyframesDialog"]
-      256 SETTABLEKS                       R26 R25 K83 ["OnReduceKeyframesRequested"]
-      258 GETTABLEKS                       R26 R0 K96 ["onSanitizeAnimation"]
-      260 SETTABLEKS                       R26 R25 K84 ["OnSanitizeAnimation"]
-      262 GETTABLEKS                       R26 R0 K97 ["onGenerateControlRigData"]
-      264 SETTABLEKS                       R26 R25 K85 ["OnGenerateControlRigData"]
-      266 CALL                             R23 2 1
-      267 SETTABLEKS                       R23 R22 K38 ["AnimationClipMenu"]
-      269 MOVE                             R23 R8
-      270 JUMPIFNOT                        R23 ; [+60]
-      271 GETUPVAL                         R23 0
-      272 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      274 GETUPVAL                         R24 7
-      275 DUPTABLE                         R25 K104 [{"PromptText", "InputText", "NoticeText", "Text", "Buttons", "OnTextSubmitted", "OnClose"}]
-      276 LOADK                            R28 K105 ["Title"]
-      277 LOADK                            R29 K106 ["SaveAsNew"]
-      278 NAMECALL                         R26 R1 K107 ["getText"]
-      280 CALL                             R26 3 1
-      281 SETTABLEKS                       R26 R25 K98 ["PromptText"]
-      283 LOADK                            R28 K108 ["Dialog"]
-      284 LOADK                            R29 K3 ["AnimationName"]
-      285 NAMECALL                         R26 R1 K107 ["getText"]
-      287 CALL                             R26 3 1
-      288 SETTABLEKS                       R26 R25 K99 ["InputText"]
-      290 LOADK                            R28 K108 ["Dialog"]
-      291 LOADK                            R29 K109 ["SaveLocation"]
-      292 NAMECALL                         R26 R1 K107 ["getText"]
-      294 CALL                             R26 3 1
-      295 SETTABLEKS                       R26 R25 K100 ["NoticeText"]
-      297 SETTABLEKS                       R4 R25 K63 ["Text"]
-      299 NEWTABLE                         R26 0 2
-      301 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      302 LOADK                            R30 K108 ["Dialog"]
-      303 LOADK                            R31 K115 ["Cancel"]
-      304 NAMECALL                         R28 R1 K107 ["getText"]
-      306 CALL                             R28 3 1
-      307 SETTABLEKS                       R28 R27 K63 ["Text"]
-      309 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-      310 LOADK                            R31 K108 ["Dialog"]
-      311 LOADK                            R32 K119 ["Save"]
-      312 NAMECALL                         R29 R1 K107 ["getText"]
-      314 CALL                             R29 3 1
-      315 SETTABLEKS                       R29 R28 K63 ["Text"]
-      317 SETLIST                          R26 R27 2 [1]
-      319 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      321 NEWCLOSURE                       R26 P0
-      322 CAPTURE                          VAL R0
-      323 CAPTURE                          VAL R2
-      324 SETTABLEKS                       R26 R25 K102 ["OnTextSubmitted"]
-      326 GETTABLEKS                       R26 R0 K120 ["hideSaveAsPrompt"]
-      328 SETTABLEKS                       R26 R25 K103 ["OnClose"]
-      330 CALL                             R23 2 1
-      331 SETTABLEKS                       R23 R22 K39 ["SaveAsPrompt"]
-      333 MOVE                             R23 R9
-      334 JUMPIFNOT                        R23 ; [+47]
-      335 GETUPVAL                         R23 0
-      336 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      338 GETUPVAL                         R24 8
-      339 DUPTABLE                         R25 K123 [{"Text", "ButtonWidth", "Buttons", "OnButtonClicked"}]
-      340 LOADK                            R28 K124 ["Toast"]
-      341 LOADK                            R29 K125 ["AnimationImportModelsDiffer"]
-      342 NAMECALL                         R26 R1 K107 ["getText"]
-      344 CALL                             R26 3 1
-      345 SETTABLEKS                       R26 R25 K63 ["Text"]
-      347 GETUPVAL                         R27 1
-      348 GETTABLEKS                       R27 R27 K127 ["PROMPT_BUTTON_SIZE"]
-      350 GETTABLEKS                       R27 R27 K128 ["X"]
-      352 MULK                             R26 R27 K126 [1.5]
-      353 SETTABLEKS                       R26 R25 K121 ["ButtonWidth"]
-      355 NEWTABLE                         R26 0 2
-      357 DUPTABLE                         R27 K129 [{["Key"] = True, ["Text"], ["Style"] = "Round"}]
-      358 LOADK                            R30 K124 ["Toast"]
-      359 LOADK                            R31 K130 ["AnimationImportUseFBX"]
-      360 NAMECALL                         R28 R1 K107 ["getText"]
-      362 CALL                             R28 3 1
-      363 SETTABLEKS                       R28 R27 K63 ["Text"]
-      365 DUPTABLE                         R28 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      366 LOADK                            R31 K124 ["Toast"]
-      367 LOADK                            R32 K131 ["AnimationImportUseSelected"]
-      368 NAMECALL                         R29 R1 K107 ["getText"]
-      370 CALL                             R29 3 1
-      371 SETTABLEKS                       R29 R28 K63 ["Text"]
-      373 SETLIST                          R26 R27 2 [1]
-      375 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      377 NEWCLOSURE                       R26 P1
-      378 CAPTURE                          VAL R0
-      379 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
-      381 CALL                             R23 2 1
-      382 SETTABLEKS                       R23 R22 K40 ["ImportAnimModelChoicePrompt"]
-      384 MOVE                             R23 R10
-      385 JUMPIFNOT                        R23 ; [+138]
-      386 GETUPVAL                         R23 0
-      387 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      389 GETUPVAL                         R24 9
-      390 DUPTABLE                         R25 K139 [{"HeaderText", "ButtonWidth", "SelectionGroupHeader", "SelectionGroupOptions", "DefaultRigTypeIndex", "ConditionalDropdownKey", "ConditionalDropdownItems", "TrackSelectionItems", "Buttons", "OnButtonClicked"}]
-      391 LOADK                            R28 K108 ["Dialog"]
-      392 LOADK                            R29 K140 ["ImportSettings"]
-      393 NAMECALL                         R26 R1 K107 ["getText"]
-      395 CALL                             R26 3 1
-      396 SETTABLEKS                       R26 R25 K132 ["HeaderText"]
-      398 GETUPVAL                         R26 1
-      399 GETTABLEKS                       R26 R26 K127 ["PROMPT_BUTTON_SIZE"]
-      401 GETTABLEKS                       R26 R26 K128 ["X"]
-      403 SETTABLEKS                       R26 R25 K121 ["ButtonWidth"]
-      405 LOADK                            R28 K108 ["Dialog"]
-      406 LOADK                            R29 K141 ["RestPoseSource"]
-      407 NAMECALL                         R26 R1 K107 ["getText"]
-      409 CALL                             R26 3 1
-      410 SETTABLEKS                       R26 R25 K133 ["SelectionGroupHeader"]
-      412 GETUPVAL                         R27 10
-      413 CALL                             R27 0 1
-      414 JUMPIFNOT                        R27 ; [+8]
-      415 GETUPVAL                         R26 11
-      416 GETTABLEKS                       R26 R26 K142 ["buildRestPoseOptions"]
-      418 MOVE                             R27 R1
-      419 GETTABLEKS                       R28 R0 K143 ["animationClipNames"]
-      421 CALL                             R26 2 1
-      422 JUMP                             ; [+20]
-      423 NEWTABLE                         R26 0 2
-      425 DUPTABLE                         R27 K146 [{["Key"] = "FromRigInFile", ["Text"], ["Default"] = True}]
-      426 LOADK                            R30 K108 ["Dialog"]
-      427 LOADK                            R31 K147 ["ImportedRig"]
-      428 NAMECALL                         R28 R1 K107 ["getText"]
-      430 CALL                             R28 3 1
-      431 SETTABLEKS                       R28 R27 K63 ["Text"]
-      433 DUPTABLE                         R28 K149 [{["Key"] = "FromRigInACE", ["Text"]}]
-      434 LOADK                            R31 K108 ["Dialog"]
-      435 LOADK                            R32 K150 ["AnimationEditorRig"]
-      436 NAMECALL                         R29 R1 K107 ["getText"]
-      438 CALL                             R29 3 1
-      439 SETTABLEKS                       R29 R28 K63 ["Text"]
-      441 SETLIST                          R26 R27 2 [1]
-      443 SETTABLEKS                       R26 R25 K134 ["SelectionGroupOptions"]
-      445 GETUPVAL                         R27 12
-      446 CALL                             R27 0 1
-      447 JUMPIFNOT                        R27 ; [+3]
-      448 GETTABLEKS                       R26 R0 K151 ["detectedRigTypeIndex"]
-      450 JUMP                             ; [+1]
-      451 LOADNIL                          R26
-      452 SETTABLEKS                       R26 R25 K135 ["DefaultRigTypeIndex"]
-      454 GETUPVAL                         R27 10
-      455 CALL                             R27 0 1
-      456 JUMPIFNOT                        R27 ; [+2]
-      457 LOADK                            R26 K152 ["FromCustomClip"]
-      458 JUMP                             ; [+1]
-      459 LOADNIL                          R26
-      460 SETTABLEKS                       R26 R25 K136 ["ConditionalDropdownKey"]
-      462 GETUPVAL                         R27 10
-      463 CALL                             R27 0 1
-      464 JUMPIFNOT                        R27 ; [+3]
-      465 GETTABLEKS                       R26 R0 K143 ["animationClipNames"]
-      467 JUMP                             ; [+1]
-      468 LOADNIL                          R26
-      469 SETTABLEKS                       R26 R25 K137 ["ConditionalDropdownItems"]
-      471 GETUPVAL                         R27 13
-      472 CALL                             R27 0 1
-      473 JUMPIFNOT                        R27 ; [+12]
-      474 GETTABLEKS                       R27 R0 K143 ["animationClipNames"]
-      476 JUMPIFNOT                        R27 ; [+9]
-      477 GETTABLEKS                       R28 R0 K143 ["animationClipNames"]
-      479 LENGTH                           R27 R28
-      480 LOADN                            R28 1
-      481 JUMPIFNOTLT                      R28 R27 ; [+4]
-      483 GETTABLEKS                       R26 R0 K143 ["animationClipNames"]
-      485 JUMP                             ; [+1]
-      486 LOADNIL                          R26
-      487 SETTABLEKS                       R26 R25 K138 ["TrackSelectionItems"]
-      489 NEWTABLE                         R26 0 2
-      491 DUPTABLE                         R27 K153 [{["Key"] = "Cancel", ["Text"], ["Style"] = "Round"}]
-      492 LOADK                            R30 K108 ["Dialog"]
-      493 LOADK                            R31 K115 ["Cancel"]
-      494 NAMECALL                         R28 R1 K107 ["getText"]
-      496 CALL                             R28 3 1
-      497 SETTABLEKS                       R28 R27 K63 ["Text"]
-      499 DUPTABLE                         R28 K155 [{["Key"] = "Import", ["Text"], ["Style"] = "RoundPrimary"}]
-      500 LOADK                            R31 K156 ["Menu"]
-      501 LOADK                            R32 K154 ["Import"]
-      502 NAMECALL                         R29 R1 K107 ["getText"]
-      504 CALL                             R29 3 1
-      505 SETTABLEKS                       R29 R28 K63 ["Text"]
-      507 SETLIST                          R26 R27 2 [1]
-      509 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      511 NEWCLOSURE                       R26 P2
-      512 CAPTURE                          VAL R0
-      513 CAPTURE                          UPVAL U12
-      514 CAPTURE                          UPVAL U10
-      515 CAPTURE                          UPVAL U11
-      516 CAPTURE                          UPVAL U14
-      517 CAPTURE                          UPVAL U15
-      518 CAPTURE                          UPVAL U13
-      519 CAPTURE                          UPVAL U16
-      520 CAPTURE                          VAL R2
-      521 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
-      523 CALL                             R23 2 1
-      524 SETTABLEKS                       R23 R22 K41 ["RestPoseChoicePrompt"]
-      526 JUMPIFNOT                        R14 ; [+23]
-      527 GETUPVAL                         R23 0
-      528 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      530 GETUPVAL                         R24 17
-      531 DUPTABLE                         R25 K158 [{"Text", "OnCancel"}]
-      532 LOADK                            R28 K108 ["Dialog"]
-      533 LOADK                            R29 K159 ["ImportingAnimation"]
-      534 NAMECALL                         R26 R1 K107 ["getText"]
-      536 CALL                             R26 3 1
-      537 SETTABLEKS                       R26 R25 K63 ["Text"]
-      539 GETUPVAL                         R27 18
-      540 CALL                             R27 0 1
-      541 JUMPIFNOT                        R27 ; [+3]
-      542 GETTABLEKS                       R26 R0 K160 ["cancelImport"]
-      544 JUMPIF                           R26 ; [+1]
-      545 LOADNIL                          R26
-      546 SETTABLEKS                       R26 R25 K157 ["OnCancel"]
-      548 CALL                             R23 2 1
-      549 JUMPIF                           R23 ; [+1]
-      550 LOADNIL                          R23
-      551 SETTABLEKS                       R23 R22 K42 ["InProgressCover"]
-      553 MOVE                             R23 R11
-      554 JUMPIFNOT                        R23 ; [+49]
-      555 GETUPVAL                         R23 0
-      556 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      558 GETUPVAL                         R24 19
-      559 DUPTABLE                         R25 K161 [{"PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
-      560 LOADK                            R28 K156 ["Menu"]
-      561 LOADK                            R29 K162 ["Overwrite_Migrated"]
-      562 DUPTABLE                         R30 K163 [{"overwriteName"}]
-      563 SETTABLEKS                       R11 R30 K10 ["overwriteName"]
-      565 NAMECALL                         R26 R1 K107 ["getText"]
-      567 CALL                             R26 4 1
-      568 SETTABLEKS                       R26 R25 K98 ["PromptText"]
-      570 NEWTABLE                         R26 0 2
-      572 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      573 LOADK                            R30 K108 ["Dialog"]
-      574 LOADK                            R31 K164 ["No"]
-      575 NAMECALL                         R28 R1 K107 ["getText"]
-      577 CALL                             R28 3 1
-      578 SETTABLEKS                       R28 R27 K63 ["Text"]
-      580 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-      581 LOADK                            R31 K108 ["Dialog"]
-      582 LOADK                            R32 K165 ["Yes"]
-      583 NAMECALL                         R29 R1 K107 ["getText"]
-      585 CALL                             R29 3 1
-      586 SETTABLEKS                       R29 R28 K63 ["Text"]
-      588 SETLIST                          R26 R27 2 [1]
-      590 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      592 NEWCLOSURE                       R26 P3
-      593 CAPTURE                          VAL R0
-      594 CAPTURE                          VAL R2
-      595 CAPTURE                          VAL R16
-      596 CAPTURE                          VAL R11
-      597 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
-      599 GETTABLEKS                       R26 R0 K166 ["hideOverwritePrompt"]
-      601 SETTABLEKS                       R26 R25 K103 ["OnClose"]
-      603 CALL                             R23 2 1
-      604 SETTABLEKS                       R23 R22 K43 ["OverwritePrompt"]
-      606 JUMPIFNOT                        R13 ; [+45]
-      607 GETUPVAL                         R23 0
-      608 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      610 GETUPVAL                         R24 19
-      611 DUPTABLE                         R25 K161 [{"PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
-      612 LOADK                            R28 K108 ["Dialog"]
-      613 LOADK                            R29 K44 ["PromotePrompt"]
-      614 NAMECALL                         R26 R1 K107 ["getText"]
-      616 CALL                             R26 3 1
-      617 SETTABLEKS                       R26 R25 K98 ["PromptText"]
-      619 NEWTABLE                         R26 0 2
-      621 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      622 LOADK                            R30 K108 ["Dialog"]
-      623 LOADK                            R31 K115 ["Cancel"]
-      624 NAMECALL                         R28 R1 K107 ["getText"]
-      626 CALL                             R28 3 1
-      627 SETTABLEKS                       R28 R27 K63 ["Text"]
-      629 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-      630 LOADK                            R31 K108 ["Dialog"]
-      631 LOADK                            R32 K167 ["Confirm"]
-      632 NAMECALL                         R29 R1 K107 ["getText"]
-      634 CALL                             R29 3 1
-      635 SETTABLEKS                       R29 R28 K63 ["Text"]
-      637 SETLIST                          R26 R27 2 [1]
-      639 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      641 NEWCLOSURE                       R26 P4
-      642 CAPTURE                          VAL R0
-      643 CAPTURE                          VAL R2
-      644 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
-      646 GETTABLEKS                       R26 R0 K168 ["hidePromotePrompt"]
-      648 SETTABLEKS                       R26 R25 K103 ["OnClose"]
-      650 CALL                             R23 2 1
-      651 JUMPIF                           R23 ; [+1]
-      652 LOADNIL                          R23
-      653 SETTABLEKS                       R23 R22 K44 ["PromotePrompt"]
-      655 MOVE                             R23 R12
-      656 JUMPIFNOT                        R23 ; [+72]
-      657 GETUPVAL                         R23 0
-      658 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      660 GETUPVAL                         R24 7
-      661 DUPTABLE                         R25 K169 [{"PromptText", "InputText", "NoticeText", "Text", "Buttons", "OnButtonClicked", "OnTextSubmitted", "OnClose"}]
-      662 LOADK                            R28 K105 ["Title"]
-      663 LOADK                            R29 K170 ["ConfirmSave"]
-      664 NAMECALL                         R26 R1 K107 ["getText"]
-      666 CALL                             R26 3 1
-      667 SETTABLEKS                       R26 R25 K98 ["PromptText"]
-      669 LOADK                            R28 K108 ["Dialog"]
-      670 LOADK                            R29 K3 ["AnimationName"]
-      671 NAMECALL                         R26 R1 K107 ["getText"]
-      673 CALL                             R26 3 1
-      674 SETTABLEKS                       R26 R25 K99 ["InputText"]
-      676 LOADK                            R28 K108 ["Dialog"]
-      677 LOADK                            R29 K109 ["SaveLocation"]
-      678 NAMECALL                         R26 R1 K107 ["getText"]
-      680 CALL                             R26 3 1
-      681 SETTABLEKS                       R26 R25 K100 ["NoticeText"]
-      683 SETTABLEKS                       R4 R25 K63 ["Text"]
-      685 NEWTABLE                         R26 0 3
-      687 DUPTABLE                         R27 K172 [{["Key"] = "Delete", ["Text"], ["Style"] = "Round"}]
-      688 LOADK                            R30 K108 ["Dialog"]
-      689 LOADK                            R31 K171 ["Delete"]
-      690 NAMECALL                         R28 R1 K107 ["getText"]
-      692 CALL                             R28 3 1
-      693 SETTABLEKS                       R28 R27 K63 ["Text"]
-      695 DUPTABLE                         R28 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      696 LOADK                            R31 K108 ["Dialog"]
-      697 LOADK                            R32 K115 ["Cancel"]
-      698 NAMECALL                         R29 R1 K107 ["getText"]
-      700 CALL                             R29 3 1
-      701 SETTABLEKS                       R29 R28 K63 ["Text"]
-      703 DUPTABLE                         R29 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-      704 LOADK                            R32 K108 ["Dialog"]
-      705 LOADK                            R33 K119 ["Save"]
-      706 NAMECALL                         R30 R1 K107 ["getText"]
-      708 CALL                             R30 3 1
-      709 SETTABLEKS                       R30 R29 K63 ["Text"]
-      711 SETLIST                          R26 R27 3 [1]
-      713 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      715 NEWCLOSURE                       R26 P5
-      716 CAPTURE                          VAL R0
-      717 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
-      719 NEWCLOSURE                       R26 P6
-      720 CAPTURE                          VAL R2
-      721 CAPTURE                          VAL R0
-      722 SETTABLEKS                       R26 R25 K102 ["OnTextSubmitted"]
-      724 GETTABLEKS                       R26 R0 K173 ["hideLoadNewPrompt"]
-      726 SETTABLEKS                       R26 R25 K103 ["OnClose"]
-      728 CALL                             R23 2 1
-      729 SETTABLEKS                       R23 R22 K45 ["LoadNewPrompt"]
-      731 MOVE                             R23 R17
-      732 JUMPIFNOT                        R23 ; [+43]
-      733 GETUPVAL                         R23 0
-      734 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      736 GETUPVAL                         R24 19
-      737 DUPTABLE                         R25 K161 [{"PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
-      738 LOADK                            R28 K174 ["AnimationFromVideo"]
-      739 LOADK                            R29 K175 ["TutorialText"]
-      740 NAMECALL                         R26 R1 K107 ["getText"]
-      742 CALL                             R26 3 1
-      743 SETTABLEKS                       R26 R25 K98 ["PromptText"]
-      745 NEWTABLE                         R26 0 2
-      747 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      748 LOADK                            R30 K108 ["Dialog"]
-      749 LOADK                            R31 K115 ["Cancel"]
-      750 NAMECALL                         R28 R1 K107 ["getText"]
-      752 CALL                             R28 3 1
-      753 SETTABLEKS                       R28 R27 K63 ["Text"]
-      755 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-      756 LOADK                            R31 K174 ["AnimationFromVideo"]
-      757 LOADK                            R32 K176 ["ChooseVideo"]
-      758 NAMECALL                         R29 R1 K107 ["getText"]
-      760 CALL                             R29 3 1
-      761 SETTABLEKS                       R29 R28 K63 ["Text"]
-      763 SETLIST                          R26 R27 2 [1]
-      765 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      767 NEWCLOSURE                       R26 P7
-      768 CAPTURE                          VAL R0
-      769 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
-      771 NEWCLOSURE                       R26 P8
-      772 CAPTURE                          VAL R0
-      773 SETTABLEKS                       R26 R25 K103 ["OnClose"]
-      775 CALL                             R23 2 1
-      776 SETTABLEKS                       R23 R22 K46 ["CreateAnimationFromVideoTutorial"]
-      778 MOVE                             R23 R18
-      779 JUMPIFNOT                        R23 ; [+50]
-      780 GETUPVAL                         R23 0
-      781 GETTABLEKS                       R23 R23 K22 ["createElement"]
-      783 GETUPVAL                         R24 19
-      784 DUPTABLE                         R25 K177 [{"Size", "PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
-      785 GETIMPORT                        R26 K26 [UDim2.new]
-      787 LOADN                            R27 0
-      788 GETUPVAL                         R28 1
-      789 GETTABLEKS                       R28 R28 K178 ["PROMPT_SIZE"]
-      791 GETTABLEKS                       R28 R28 K179 ["Width"]
-      793 GETTABLEKS                       R28 R28 K180 ["Offset"]
-      795 LOADN                            R29 0
-      796 LOADN                            R30 180
-      797 CALL                             R26 4 1
-      798 SETTABLEKS                       R26 R25 K29 ["Size"]
-      800 LOADK                            R28 K174 ["AnimationFromVideo"]
-      801 LOADK                            R29 K181 ["AgeRestricted"]
-      802 NAMECALL                         R26 R1 K107 ["getText"]
-      804 CALL                             R26 3 1
-      805 SETTABLEKS                       R26 R25 K98 ["PromptText"]
-      807 NEWTABLE                         R26 0 1
-      809 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-      810 LOADK                            R30 K108 ["Dialog"]
-      811 LOADK                            R31 K115 ["Cancel"]
-      812 NAMECALL                         R28 R1 K107 ["getText"]
-      814 CALL                             R28 3 1
-      815 SETTABLEKS                       R28 R27 K63 ["Text"]
-      817 SETLIST                          R26 R27 1 [1]
-      819 SETTABLEKS                       R26 R25 K101 ["Buttons"]
-      821 NEWCLOSURE                       R26 P9
+      188 LOADK                            R28 K58 [0.5]
+      189 CALL                             R26 2 1
+      190 SETTABLEKS                       R26 R25 K54 ["Position"]
+      192 GETTABLEKS                       R26 R0 K6 ["showMenu"]
+      194 SETTABLEKS                       R26 R25 K69 ["OnActivated"]
+      196 CALL                             R23 2 1
+      197 SETTABLEKS                       R23 R22 K37 ["ContextButton"]
+      199 GETUPVAL                         R23 0
+      200 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      202 GETUPVAL                         R24 6
+      203 DUPTABLE                         R25 K86 [{"ShowMenu", "CurrentAnimation", "IsLegacyAnimSaves", "IsChannelAnimation", "OnMenuOpened", "OnOverwriteRequested", "OnSaveAsRequested", "OnCreateNewRequested", "OnLoadRequested", "OnImportRequested", "OnImportFbxRequested", "OnImportFromFileRequested", "OnCreateFromVideoRequested", "OnPromoteRequested", "OnReduceKeyframesRequested", "OnSanitizeAnimation", "OnGenerateControlRigData"}]
+      204 SETTABLEKS                       R7 R25 K71 ["ShowMenu"]
+      206 SETTABLEKS                       R4 R25 K72 ["CurrentAnimation"]
+      208 SETTABLEKS                       R15 R25 K14 ["IsLegacyAnimSaves"]
+      210 SETTABLEKS                       R6 R25 K5 ["IsChannelAnimation"]
+      212 GETTABLEKS                       R26 R0 K87 ["hideMenu"]
+      214 SETTABLEKS                       R26 R25 K73 ["OnMenuOpened"]
+      216 GETTABLEKS                       R26 R0 K88 ["showOverwritePrompt"]
+      218 SETTABLEKS                       R26 R25 K74 ["OnOverwriteRequested"]
+      220 GETTABLEKS                       R26 R0 K7 ["showSaveAsPrompt"]
+      222 SETTABLEKS                       R26 R25 K75 ["OnSaveAsRequested"]
+      224 GETTABLEKS                       R26 R0 K89 ["createNew"]
+      226 SETTABLEKS                       R26 R25 K76 ["OnCreateNewRequested"]
+      228 GETTABLEKS                       R26 R0 K90 ["loadNew"]
+      230 SETTABLEKS                       R26 R25 K77 ["OnLoadRequested"]
+      232 GETTABLEKS                       R26 R0 K91 ["importRequested"]
+      234 SETTABLEKS                       R26 R25 K78 ["OnImportRequested"]
+      236 GETTABLEKS                       R26 R0 K92 ["importFbxRequested"]
+      238 SETTABLEKS                       R26 R25 K79 ["OnImportFbxRequested"]
+      240 GETTABLEKS                       R26 R0 K93 ["importFromFileWithRestPoseSelectionRequested"]
+      242 SETTABLEKS                       R26 R25 K80 ["OnImportFromFileRequested"]
+      244 GETTABLEKS                       R26 R0 K94 ["createFromVideoRequested"]
+      246 SETTABLEKS                       R26 R25 K81 ["OnCreateFromVideoRequested"]
+      248 GETTABLEKS                       R26 R0 K12 ["showPromotePrompt"]
+      250 SETTABLEKS                       R26 R25 K82 ["OnPromoteRequested"]
+      252 GETTABLEKS                       R26 R0 K95 ["showReduceKeyframesDialog"]
+      254 SETTABLEKS                       R26 R25 K83 ["OnReduceKeyframesRequested"]
+      256 GETTABLEKS                       R26 R0 K96 ["onSanitizeAnimation"]
+      258 SETTABLEKS                       R26 R25 K84 ["OnSanitizeAnimation"]
+      260 GETTABLEKS                       R26 R0 K97 ["onGenerateControlRigData"]
+      262 SETTABLEKS                       R26 R25 K85 ["OnGenerateControlRigData"]
+      264 CALL                             R23 2 1
+      265 SETTABLEKS                       R23 R22 K38 ["AnimationClipMenu"]
+      267 MOVE                             R23 R8
+      268 JUMPIFNOT                        R23 ; [+60]
+      269 GETUPVAL                         R23 0
+      270 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      272 GETUPVAL                         R24 7
+      273 DUPTABLE                         R25 K104 [{"PromptText", "InputText", "NoticeText", "Text", "Buttons", "OnTextSubmitted", "OnClose"}]
+      274 LOADK                            R28 K105 ["Title"]
+      275 LOADK                            R29 K106 ["SaveAsNew"]
+      276 NAMECALL                         R26 R1 K107 ["getText"]
+      278 CALL                             R26 3 1
+      279 SETTABLEKS                       R26 R25 K98 ["PromptText"]
+      281 LOADK                            R28 K108 ["Dialog"]
+      282 LOADK                            R29 K3 ["AnimationName"]
+      283 NAMECALL                         R26 R1 K107 ["getText"]
+      285 CALL                             R26 3 1
+      286 SETTABLEKS                       R26 R25 K99 ["InputText"]
+      288 LOADK                            R28 K108 ["Dialog"]
+      289 LOADK                            R29 K109 ["SaveLocation"]
+      290 NAMECALL                         R26 R1 K107 ["getText"]
+      292 CALL                             R26 3 1
+      293 SETTABLEKS                       R26 R25 K100 ["NoticeText"]
+      295 SETTABLEKS                       R4 R25 K63 ["Text"]
+      297 NEWTABLE                         R26 0 2
+      299 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      300 LOADK                            R30 K108 ["Dialog"]
+      301 LOADK                            R31 K115 ["Cancel"]
+      302 NAMECALL                         R28 R1 K107 ["getText"]
+      304 CALL                             R28 3 1
+      305 SETTABLEKS                       R28 R27 K63 ["Text"]
+      307 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+      308 LOADK                            R31 K108 ["Dialog"]
+      309 LOADK                            R32 K119 ["Save"]
+      310 NAMECALL                         R29 R1 K107 ["getText"]
+      312 CALL                             R29 3 1
+      313 SETTABLEKS                       R29 R28 K63 ["Text"]
+      315 SETLIST                          R26 R27 2 [1]
+      317 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      319 NEWCLOSURE                       R26 P0
+      320 CAPTURE                          VAL R0
+      321 CAPTURE                          VAL R2
+      322 SETTABLEKS                       R26 R25 K102 ["OnTextSubmitted"]
+      324 GETTABLEKS                       R26 R0 K120 ["hideSaveAsPrompt"]
+      326 SETTABLEKS                       R26 R25 K103 ["OnClose"]
+      328 CALL                             R23 2 1
+      329 SETTABLEKS                       R23 R22 K39 ["SaveAsPrompt"]
+      331 MOVE                             R23 R9
+      332 JUMPIFNOT                        R23 ; [+47]
+      333 GETUPVAL                         R23 0
+      334 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      336 GETUPVAL                         R24 8
+      337 DUPTABLE                         R25 K123 [{"Text", "ButtonWidth", "Buttons", "OnButtonClicked"}]
+      338 LOADK                            R28 K124 ["Toast"]
+      339 LOADK                            R29 K125 ["AnimationImportModelsDiffer"]
+      340 NAMECALL                         R26 R1 K107 ["getText"]
+      342 CALL                             R26 3 1
+      343 SETTABLEKS                       R26 R25 K63 ["Text"]
+      345 GETUPVAL                         R27 1
+      346 GETTABLEKS                       R27 R27 K127 ["PROMPT_BUTTON_SIZE"]
+      348 GETTABLEKS                       R27 R27 K128 ["X"]
+      350 MULK                             R26 R27 K126 [1.5]
+      351 SETTABLEKS                       R26 R25 K121 ["ButtonWidth"]
+      353 NEWTABLE                         R26 0 2
+      355 DUPTABLE                         R27 K129 [{["Key"] = True, ["Text"], ["Style"] = "Round"}]
+      356 LOADK                            R30 K124 ["Toast"]
+      357 LOADK                            R31 K130 ["AnimationImportUseFBX"]
+      358 NAMECALL                         R28 R1 K107 ["getText"]
+      360 CALL                             R28 3 1
+      361 SETTABLEKS                       R28 R27 K63 ["Text"]
+      363 DUPTABLE                         R28 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      364 LOADK                            R31 K124 ["Toast"]
+      365 LOADK                            R32 K131 ["AnimationImportUseSelected"]
+      366 NAMECALL                         R29 R1 K107 ["getText"]
+      368 CALL                             R29 3 1
+      369 SETTABLEKS                       R29 R28 K63 ["Text"]
+      371 SETLIST                          R26 R27 2 [1]
+      373 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      375 NEWCLOSURE                       R26 P1
+      376 CAPTURE                          VAL R0
+      377 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
+      379 CALL                             R23 2 1
+      380 SETTABLEKS                       R23 R22 K40 ["ImportAnimModelChoicePrompt"]
+      382 MOVE                             R23 R10
+      383 JUMPIFNOT                        R23 ; [+138]
+      384 GETUPVAL                         R23 0
+      385 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      387 GETUPVAL                         R24 9
+      388 DUPTABLE                         R25 K139 [{"HeaderText", "ButtonWidth", "SelectionGroupHeader", "SelectionGroupOptions", "DefaultRigTypeIndex", "ConditionalDropdownKey", "ConditionalDropdownItems", "TrackSelectionItems", "Buttons", "OnButtonClicked"}]
+      389 LOADK                            R28 K108 ["Dialog"]
+      390 LOADK                            R29 K140 ["ImportSettings"]
+      391 NAMECALL                         R26 R1 K107 ["getText"]
+      393 CALL                             R26 3 1
+      394 SETTABLEKS                       R26 R25 K132 ["HeaderText"]
+      396 GETUPVAL                         R26 1
+      397 GETTABLEKS                       R26 R26 K127 ["PROMPT_BUTTON_SIZE"]
+      399 GETTABLEKS                       R26 R26 K128 ["X"]
+      401 SETTABLEKS                       R26 R25 K121 ["ButtonWidth"]
+      403 LOADK                            R28 K108 ["Dialog"]
+      404 LOADK                            R29 K141 ["RestPoseSource"]
+      405 NAMECALL                         R26 R1 K107 ["getText"]
+      407 CALL                             R26 3 1
+      408 SETTABLEKS                       R26 R25 K133 ["SelectionGroupHeader"]
+      410 GETUPVAL                         R27 10
+      411 CALL                             R27 0 1
+      412 JUMPIFNOT                        R27 ; [+8]
+      413 GETUPVAL                         R26 11
+      414 GETTABLEKS                       R26 R26 K142 ["buildRestPoseOptions"]
+      416 MOVE                             R27 R1
+      417 GETTABLEKS                       R28 R0 K143 ["animationClipNames"]
+      419 CALL                             R26 2 1
+      420 JUMP                             ; [+20]
+      421 NEWTABLE                         R26 0 2
+      423 DUPTABLE                         R27 K146 [{["Key"] = "FromRigInFile", ["Text"], ["Default"] = True}]
+      424 LOADK                            R30 K108 ["Dialog"]
+      425 LOADK                            R31 K147 ["ImportedRig"]
+      426 NAMECALL                         R28 R1 K107 ["getText"]
+      428 CALL                             R28 3 1
+      429 SETTABLEKS                       R28 R27 K63 ["Text"]
+      431 DUPTABLE                         R28 K149 [{["Key"] = "FromRigInACE", ["Text"]}]
+      432 LOADK                            R31 K108 ["Dialog"]
+      433 LOADK                            R32 K150 ["AnimationEditorRig"]
+      434 NAMECALL                         R29 R1 K107 ["getText"]
+      436 CALL                             R29 3 1
+      437 SETTABLEKS                       R29 R28 K63 ["Text"]
+      439 SETLIST                          R26 R27 2 [1]
+      441 SETTABLEKS                       R26 R25 K134 ["SelectionGroupOptions"]
+      443 GETUPVAL                         R27 12
+      444 CALL                             R27 0 1
+      445 JUMPIFNOT                        R27 ; [+3]
+      446 GETTABLEKS                       R26 R0 K151 ["detectedRigTypeIndex"]
+      448 JUMP                             ; [+1]
+      449 LOADNIL                          R26
+      450 SETTABLEKS                       R26 R25 K135 ["DefaultRigTypeIndex"]
+      452 GETUPVAL                         R27 10
+      453 CALL                             R27 0 1
+      454 JUMPIFNOT                        R27 ; [+2]
+      455 LOADK                            R26 K152 ["FromCustomClip"]
+      456 JUMP                             ; [+1]
+      457 LOADNIL                          R26
+      458 SETTABLEKS                       R26 R25 K136 ["ConditionalDropdownKey"]
+      460 GETUPVAL                         R27 10
+      461 CALL                             R27 0 1
+      462 JUMPIFNOT                        R27 ; [+3]
+      463 GETTABLEKS                       R26 R0 K143 ["animationClipNames"]
+      465 JUMP                             ; [+1]
+      466 LOADNIL                          R26
+      467 SETTABLEKS                       R26 R25 K137 ["ConditionalDropdownItems"]
+      469 GETUPVAL                         R27 13
+      470 CALL                             R27 0 1
+      471 JUMPIFNOT                        R27 ; [+12]
+      472 GETTABLEKS                       R27 R0 K143 ["animationClipNames"]
+      474 JUMPIFNOT                        R27 ; [+9]
+      475 GETTABLEKS                       R28 R0 K143 ["animationClipNames"]
+      477 LENGTH                           R27 R28
+      478 LOADN                            R28 1
+      479 JUMPIFNOTLT                      R28 R27 ; [+4]
+      481 GETTABLEKS                       R26 R0 K143 ["animationClipNames"]
+      483 JUMP                             ; [+1]
+      484 LOADNIL                          R26
+      485 SETTABLEKS                       R26 R25 K138 ["TrackSelectionItems"]
+      487 NEWTABLE                         R26 0 2
+      489 DUPTABLE                         R27 K153 [{["Key"] = "Cancel", ["Text"], ["Style"] = "Round"}]
+      490 LOADK                            R30 K108 ["Dialog"]
+      491 LOADK                            R31 K115 ["Cancel"]
+      492 NAMECALL                         R28 R1 K107 ["getText"]
+      494 CALL                             R28 3 1
+      495 SETTABLEKS                       R28 R27 K63 ["Text"]
+      497 DUPTABLE                         R28 K155 [{["Key"] = "Import", ["Text"], ["Style"] = "RoundPrimary"}]
+      498 LOADK                            R31 K156 ["Menu"]
+      499 LOADK                            R32 K154 ["Import"]
+      500 NAMECALL                         R29 R1 K107 ["getText"]
+      502 CALL                             R29 3 1
+      503 SETTABLEKS                       R29 R28 K63 ["Text"]
+      505 SETLIST                          R26 R27 2 [1]
+      507 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      509 NEWCLOSURE                       R26 P2
+      510 CAPTURE                          VAL R0
+      511 CAPTURE                          UPVAL U12
+      512 CAPTURE                          UPVAL U10
+      513 CAPTURE                          UPVAL U11
+      514 CAPTURE                          UPVAL U14
+      515 CAPTURE                          UPVAL U15
+      516 CAPTURE                          UPVAL U13
+      517 CAPTURE                          UPVAL U16
+      518 CAPTURE                          VAL R2
+      519 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
+      521 CALL                             R23 2 1
+      522 SETTABLEKS                       R23 R22 K41 ["RestPoseChoicePrompt"]
+      524 JUMPIFNOT                        R14 ; [+23]
+      525 GETUPVAL                         R23 0
+      526 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      528 GETUPVAL                         R24 17
+      529 DUPTABLE                         R25 K158 [{"Text", "OnCancel"}]
+      530 LOADK                            R28 K108 ["Dialog"]
+      531 LOADK                            R29 K159 ["ImportingAnimation"]
+      532 NAMECALL                         R26 R1 K107 ["getText"]
+      534 CALL                             R26 3 1
+      535 SETTABLEKS                       R26 R25 K63 ["Text"]
+      537 GETUPVAL                         R27 18
+      538 CALL                             R27 0 1
+      539 JUMPIFNOT                        R27 ; [+3]
+      540 GETTABLEKS                       R26 R0 K160 ["cancelImport"]
+      542 JUMPIF                           R26 ; [+1]
+      543 LOADNIL                          R26
+      544 SETTABLEKS                       R26 R25 K157 ["OnCancel"]
+      546 CALL                             R23 2 1
+      547 JUMPIF                           R23 ; [+1]
+      548 LOADNIL                          R23
+      549 SETTABLEKS                       R23 R22 K42 ["InProgressCover"]
+      551 MOVE                             R23 R11
+      552 JUMPIFNOT                        R23 ; [+49]
+      553 GETUPVAL                         R23 0
+      554 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      556 GETUPVAL                         R24 19
+      557 DUPTABLE                         R25 K161 [{"PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
+      558 LOADK                            R28 K156 ["Menu"]
+      559 LOADK                            R29 K162 ["Overwrite_Migrated"]
+      560 DUPTABLE                         R30 K163 [{"overwriteName"}]
+      561 SETTABLEKS                       R11 R30 K10 ["overwriteName"]
+      563 NAMECALL                         R26 R1 K107 ["getText"]
+      565 CALL                             R26 4 1
+      566 SETTABLEKS                       R26 R25 K98 ["PromptText"]
+      568 NEWTABLE                         R26 0 2
+      570 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      571 LOADK                            R30 K108 ["Dialog"]
+      572 LOADK                            R31 K164 ["No"]
+      573 NAMECALL                         R28 R1 K107 ["getText"]
+      575 CALL                             R28 3 1
+      576 SETTABLEKS                       R28 R27 K63 ["Text"]
+      578 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+      579 LOADK                            R31 K108 ["Dialog"]
+      580 LOADK                            R32 K165 ["Yes"]
+      581 NAMECALL                         R29 R1 K107 ["getText"]
+      583 CALL                             R29 3 1
+      584 SETTABLEKS                       R29 R28 K63 ["Text"]
+      586 SETLIST                          R26 R27 2 [1]
+      588 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      590 NEWCLOSURE                       R26 P3
+      591 CAPTURE                          VAL R0
+      592 CAPTURE                          VAL R2
+      593 CAPTURE                          VAL R16
+      594 CAPTURE                          VAL R11
+      595 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
+      597 GETTABLEKS                       R26 R0 K166 ["hideOverwritePrompt"]
+      599 SETTABLEKS                       R26 R25 K103 ["OnClose"]
+      601 CALL                             R23 2 1
+      602 SETTABLEKS                       R23 R22 K43 ["OverwritePrompt"]
+      604 JUMPIFNOT                        R13 ; [+45]
+      605 GETUPVAL                         R23 0
+      606 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      608 GETUPVAL                         R24 19
+      609 DUPTABLE                         R25 K161 [{"PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
+      610 LOADK                            R28 K108 ["Dialog"]
+      611 LOADK                            R29 K44 ["PromotePrompt"]
+      612 NAMECALL                         R26 R1 K107 ["getText"]
+      614 CALL                             R26 3 1
+      615 SETTABLEKS                       R26 R25 K98 ["PromptText"]
+      617 NEWTABLE                         R26 0 2
+      619 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      620 LOADK                            R30 K108 ["Dialog"]
+      621 LOADK                            R31 K115 ["Cancel"]
+      622 NAMECALL                         R28 R1 K107 ["getText"]
+      624 CALL                             R28 3 1
+      625 SETTABLEKS                       R28 R27 K63 ["Text"]
+      627 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+      628 LOADK                            R31 K108 ["Dialog"]
+      629 LOADK                            R32 K167 ["Confirm"]
+      630 NAMECALL                         R29 R1 K107 ["getText"]
+      632 CALL                             R29 3 1
+      633 SETTABLEKS                       R29 R28 K63 ["Text"]
+      635 SETLIST                          R26 R27 2 [1]
+      637 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      639 NEWCLOSURE                       R26 P4
+      640 CAPTURE                          VAL R0
+      641 CAPTURE                          VAL R2
+      642 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
+      644 GETTABLEKS                       R26 R0 K168 ["hidePromotePrompt"]
+      646 SETTABLEKS                       R26 R25 K103 ["OnClose"]
+      648 CALL                             R23 2 1
+      649 JUMPIF                           R23 ; [+1]
+      650 LOADNIL                          R23
+      651 SETTABLEKS                       R23 R22 K44 ["PromotePrompt"]
+      653 MOVE                             R23 R12
+      654 JUMPIFNOT                        R23 ; [+72]
+      655 GETUPVAL                         R23 0
+      656 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      658 GETUPVAL                         R24 7
+      659 DUPTABLE                         R25 K169 [{"PromptText", "InputText", "NoticeText", "Text", "Buttons", "OnButtonClicked", "OnTextSubmitted", "OnClose"}]
+      660 LOADK                            R28 K105 ["Title"]
+      661 LOADK                            R29 K170 ["ConfirmSave"]
+      662 NAMECALL                         R26 R1 K107 ["getText"]
+      664 CALL                             R26 3 1
+      665 SETTABLEKS                       R26 R25 K98 ["PromptText"]
+      667 LOADK                            R28 K108 ["Dialog"]
+      668 LOADK                            R29 K3 ["AnimationName"]
+      669 NAMECALL                         R26 R1 K107 ["getText"]
+      671 CALL                             R26 3 1
+      672 SETTABLEKS                       R26 R25 K99 ["InputText"]
+      674 LOADK                            R28 K108 ["Dialog"]
+      675 LOADK                            R29 K109 ["SaveLocation"]
+      676 NAMECALL                         R26 R1 K107 ["getText"]
+      678 CALL                             R26 3 1
+      679 SETTABLEKS                       R26 R25 K100 ["NoticeText"]
+      681 SETTABLEKS                       R4 R25 K63 ["Text"]
+      683 NEWTABLE                         R26 0 3
+      685 DUPTABLE                         R27 K172 [{["Key"] = "Delete", ["Text"], ["Style"] = "Round"}]
+      686 LOADK                            R30 K108 ["Dialog"]
+      687 LOADK                            R31 K171 ["Delete"]
+      688 NAMECALL                         R28 R1 K107 ["getText"]
+      690 CALL                             R28 3 1
+      691 SETTABLEKS                       R28 R27 K63 ["Text"]
+      693 DUPTABLE                         R28 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      694 LOADK                            R31 K108 ["Dialog"]
+      695 LOADK                            R32 K115 ["Cancel"]
+      696 NAMECALL                         R29 R1 K107 ["getText"]
+      698 CALL                             R29 3 1
+      699 SETTABLEKS                       R29 R28 K63 ["Text"]
+      701 DUPTABLE                         R29 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+      702 LOADK                            R32 K108 ["Dialog"]
+      703 LOADK                            R33 K119 ["Save"]
+      704 NAMECALL                         R30 R1 K107 ["getText"]
+      706 CALL                             R30 3 1
+      707 SETTABLEKS                       R30 R29 K63 ["Text"]
+      709 SETLIST                          R26 R27 3 [1]
+      711 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      713 NEWCLOSURE                       R26 P5
+      714 CAPTURE                          VAL R0
+      715 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
+      717 NEWCLOSURE                       R26 P6
+      718 CAPTURE                          VAL R2
+      719 CAPTURE                          VAL R0
+      720 SETTABLEKS                       R26 R25 K102 ["OnTextSubmitted"]
+      722 GETTABLEKS                       R26 R0 K173 ["hideLoadNewPrompt"]
+      724 SETTABLEKS                       R26 R25 K103 ["OnClose"]
+      726 CALL                             R23 2 1
+      727 SETTABLEKS                       R23 R22 K45 ["LoadNewPrompt"]
+      729 MOVE                             R23 R17
+      730 JUMPIFNOT                        R23 ; [+43]
+      731 GETUPVAL                         R23 0
+      732 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      734 GETUPVAL                         R24 19
+      735 DUPTABLE                         R25 K161 [{"PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
+      736 LOADK                            R28 K174 ["AnimationFromVideo"]
+      737 LOADK                            R29 K175 ["TutorialText"]
+      738 NAMECALL                         R26 R1 K107 ["getText"]
+      740 CALL                             R26 3 1
+      741 SETTABLEKS                       R26 R25 K98 ["PromptText"]
+      743 NEWTABLE                         R26 0 2
+      745 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      746 LOADK                            R30 K108 ["Dialog"]
+      747 LOADK                            R31 K115 ["Cancel"]
+      748 NAMECALL                         R28 R1 K107 ["getText"]
+      750 CALL                             R28 3 1
+      751 SETTABLEKS                       R28 R27 K63 ["Text"]
+      753 DUPTABLE                         R28 K118 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+      754 LOADK                            R31 K174 ["AnimationFromVideo"]
+      755 LOADK                            R32 K176 ["ChooseVideo"]
+      756 NAMECALL                         R29 R1 K107 ["getText"]
+      758 CALL                             R29 3 1
+      759 SETTABLEKS                       R29 R28 K63 ["Text"]
+      761 SETLIST                          R26 R27 2 [1]
+      763 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      765 NEWCLOSURE                       R26 P7
+      766 CAPTURE                          VAL R0
+      767 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
+      769 NEWCLOSURE                       R26 P8
+      770 CAPTURE                          VAL R0
+      771 SETTABLEKS                       R26 R25 K103 ["OnClose"]
+      773 CALL                             R23 2 1
+      774 SETTABLEKS                       R23 R22 K46 ["CreateAnimationFromVideoTutorial"]
+      776 MOVE                             R23 R18
+      777 JUMPIFNOT                        R23 ; [+48]
+      778 GETUPVAL                         R23 0
+      779 GETTABLEKS                       R23 R23 K22 ["createElement"]
+      781 GETUPVAL                         R24 19
+      782 DUPTABLE                         R25 K177 [{"Size", "PromptText", "Buttons", "OnButtonClicked", "OnClose"}]
+      783 GETIMPORT                        R26 K179 [UDim2.fromOffset]
+      785 GETUPVAL                         R27 1
+      786 GETTABLEKS                       R27 R27 K180 ["PROMPT_SIZE"]
+      788 GETTABLEKS                       R27 R27 K181 ["Width"]
+      790 GETTABLEKS                       R27 R27 K182 ["Offset"]
+      792 LOADN                            R28 180
+      793 CALL                             R26 2 1
+      794 SETTABLEKS                       R26 R25 K29 ["Size"]
+      796 LOADK                            R28 K174 ["AnimationFromVideo"]
+      797 LOADK                            R29 K183 ["AgeRestricted"]
+      798 NAMECALL                         R26 R1 K107 ["getText"]
+      800 CALL                             R26 3 1
+      801 SETTABLEKS                       R26 R25 K98 ["PromptText"]
+      803 NEWTABLE                         R26 0 1
+      805 DUPTABLE                         R27 K114 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+      806 LOADK                            R30 K108 ["Dialog"]
+      807 LOADK                            R31 K115 ["Cancel"]
+      808 NAMECALL                         R28 R1 K107 ["getText"]
+      810 CALL                             R28 3 1
+      811 SETTABLEKS                       R28 R27 K63 ["Text"]
+      813 SETLIST                          R26 R27 1 [1]
+      815 SETTABLEKS                       R26 R25 K101 ["Buttons"]
+      817 NEWCLOSURE                       R26 P9
+      818 CAPTURE                          VAL R0
+      819 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
+      821 NEWCLOSURE                       R26 P10
       822 CAPTURE                          VAL R0
-      823 SETTABLEKS                       R26 R25 K122 ["OnButtonClicked"]
-      825 NEWCLOSURE                       R26 P10
-      826 CAPTURE                          VAL R0
-      827 SETTABLEKS                       R26 R25 K103 ["OnClose"]
-      829 CALL                             R23 2 1
-      830 SETTABLEKS                       R23 R22 K47 ["CreateAnimationFromVideoAgeGate"]
-      832 CALL                             R19 3 -1
-      833 RETURN                           R19 -1
+      823 SETTABLEKS                       R26 R25 K103 ["OnClose"]
+      825 CALL                             R23 2 1
+      826 SETTABLEKS                       R23 R22 K47 ["CreateAnimationFromVideoAgeGate"]
+      828 CALL                             R19 3 -1
+      829 RETURN                           R19 -1
 
 PROTO_50:
         0 DUPTABLE                         R2 K4 [{"Analytics", "IsDirty", "ReadOnly", "RootInstance"}]

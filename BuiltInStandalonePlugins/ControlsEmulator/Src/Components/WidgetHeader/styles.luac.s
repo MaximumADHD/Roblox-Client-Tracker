@@ -55,71 +55,67 @@ MAIN:
        79 MOVE                             R10 R3
        80 LOADK                            R11 K38 [">> .LeftContents"]
        81 DUPTABLE                         R12 K43 [{["BorderSizePixel"] = 0, ["Size"], ["AutomaticSize"], ["BackgroundTransparency"] = 1, ["TextSize"]}]
-       82 GETIMPORT                        R13 K25 [UDim2.new]
+       82 GETIMPORT                        R13 K45 [UDim2.fromScale]
        84 LOADN                            R14 0
-       85 LOADN                            R15 0
-       86 LOADN                            R16 1
-       87 LOADN                            R17 0
-       88 CALL                             R13 4 1
-       89 SETTABLEKS                       R13 R12 K20 ["Size"]
-       91 GETIMPORT                        R13 K46 [Enum.AutomaticSize.X]
-       93 SETTABLEKS                       R13 R12 K39 ["AutomaticSize"]
-       95 GETTABLEKS                       R13 R2 K47 ["headerFontSize"]
-       97 SETTABLEKS                       R13 R12 K42 ["TextSize"]
-       99 NEWTABLE                         R13 0 1
-      101 MOVE                             R14 R3
-      102 LOADK                            R15 K48 ["::UIListLayout"]
-      103 DUPTABLE                         R16 K55 [{["SortOrder"], ["HorizontalAlignment"], ["VerticalAlignment"], ["FillDirection"], ["Wraps"] = False}]
-      104 GETIMPORT                        R17 K57 [Enum.SortOrder.LayoutOrder]
-      106 SETTABLEKS                       R17 R16 K49 ["SortOrder"]
-      108 GETIMPORT                        R17 K59 [Enum.HorizontalAlignment.Left]
-      110 SETTABLEKS                       R17 R16 K50 ["HorizontalAlignment"]
-      112 GETIMPORT                        R17 K61 [Enum.VerticalAlignment.Center]
-      114 SETTABLEKS                       R17 R16 K51 ["VerticalAlignment"]
-      116 GETIMPORT                        R17 K63 [Enum.FillDirection.Horizontal]
-      118 SETTABLEKS                       R17 R16 K52 ["FillDirection"]
-      120 CALL                             R14 2 -1
-      121 SETLIST                          R13 R14 -1 [1]
-      123 CALL                             R10 3 1
-      124 MOVE                             R11 R3
-      125 LOADK                            R12 K64 [">> .RightContents"]
-      126 DUPTABLE                         R13 K66 [{["Position"], ["BorderSizePixel"] = 0, ["Size"], ["BackgroundTransparency"] = 1, ["TextSize"]}]
-      127 GETIMPORT                        R14 K25 [UDim2.new]
-      129 LOADN                            R15 0
-      130 LOADN                            R16 0
-      131 LOADN                            R17 0
-      132 LOADN                            R18 0
-      133 CALL                             R14 4 1
-      134 SETTABLEKS                       R14 R13 K65 ["Position"]
-      136 GETIMPORT                        R14 K25 [UDim2.new]
-      138 LOADN                            R15 1
-      139 LOADN                            R16 0
-      140 LOADN                            R17 1
-      141 LOADN                            R18 0
-      142 CALL                             R14 4 1
-      143 SETTABLEKS                       R14 R13 K20 ["Size"]
-      145 GETTABLEKS                       R14 R2 K47 ["headerFontSize"]
-      147 SETTABLEKS                       R14 R13 K42 ["TextSize"]
-      149 NEWTABLE                         R14 0 1
-      151 MOVE                             R15 R3
-      152 LOADK                            R16 K48 ["::UIListLayout"]
-      153 DUPTABLE                         R17 K68 [{["SortOrder"], ["HorizontalAlignment"], ["VerticalAlignment"], ["FillDirection"], ["Padding"], ["Wraps"] = False}]
-      154 GETIMPORT                        R18 K57 [Enum.SortOrder.LayoutOrder]
-      156 SETTABLEKS                       R18 R17 K49 ["SortOrder"]
-      158 GETIMPORT                        R18 K70 [Enum.HorizontalAlignment.Right]
-      160 SETTABLEKS                       R18 R17 K50 ["HorizontalAlignment"]
-      162 GETIMPORT                        R18 K61 [Enum.VerticalAlignment.Center]
-      164 SETTABLEKS                       R18 R17 K51 ["VerticalAlignment"]
-      166 GETIMPORT                        R18 K63 [Enum.FillDirection.Horizontal]
-      168 SETTABLEKS                       R18 R17 K52 ["FillDirection"]
-      170 GETIMPORT                        R18 K32 [UDim.new]
-      172 LOADN                            R19 0
-      173 LOADN                            R20 4
-      174 CALL                             R18 2 1
-      175 SETTABLEKS                       R18 R17 K67 ["Padding"]
-      177 CALL                             R15 2 -1
-      178 SETLIST                          R14 R15 -1 [1]
-      180 CALL                             R11 3 -1
-      181 SETLIST                          R7 R8 -1 [1]
-      183 CALL                             R4 3 -1
-      184 RETURN                           R4 -1
+       85 LOADN                            R15 1
+       86 CALL                             R13 2 1
+       87 SETTABLEKS                       R13 R12 K20 ["Size"]
+       89 GETIMPORT                        R13 K48 [Enum.AutomaticSize.X]
+       91 SETTABLEKS                       R13 R12 K39 ["AutomaticSize"]
+       93 GETTABLEKS                       R13 R2 K49 ["headerFontSize"]
+       95 SETTABLEKS                       R13 R12 K42 ["TextSize"]
+       97 NEWTABLE                         R13 0 1
+       99 MOVE                             R14 R3
+      100 LOADK                            R15 K50 ["::UIListLayout"]
+      101 DUPTABLE                         R16 K57 [{["SortOrder"], ["HorizontalAlignment"], ["VerticalAlignment"], ["FillDirection"], ["Wraps"] = False}]
+      102 GETIMPORT                        R17 K59 [Enum.SortOrder.LayoutOrder]
+      104 SETTABLEKS                       R17 R16 K51 ["SortOrder"]
+      106 GETIMPORT                        R17 K61 [Enum.HorizontalAlignment.Left]
+      108 SETTABLEKS                       R17 R16 K52 ["HorizontalAlignment"]
+      110 GETIMPORT                        R17 K63 [Enum.VerticalAlignment.Center]
+      112 SETTABLEKS                       R17 R16 K53 ["VerticalAlignment"]
+      114 GETIMPORT                        R17 K65 [Enum.FillDirection.Horizontal]
+      116 SETTABLEKS                       R17 R16 K54 ["FillDirection"]
+      118 CALL                             R14 2 -1
+      119 SETLIST                          R13 R14 -1 [1]
+      121 CALL                             R10 3 1
+      122 MOVE                             R11 R3
+      123 LOADK                            R12 K66 [">> .RightContents"]
+      124 DUPTABLE                         R13 K68 [{["Position"], ["BorderSizePixel"] = 0, ["Size"], ["BackgroundTransparency"] = 1, ["TextSize"]}]
+      125 GETIMPORT                        R14 K25 [UDim2.new]
+      127 LOADN                            R15 0
+      128 LOADN                            R16 0
+      129 LOADN                            R17 0
+      130 LOADN                            R18 0
+      131 CALL                             R14 4 1
+      132 SETTABLEKS                       R14 R13 K67 ["Position"]
+      134 GETIMPORT                        R14 K45 [UDim2.fromScale]
+      136 LOADN                            R15 1
+      137 LOADN                            R16 1
+      138 CALL                             R14 2 1
+      139 SETTABLEKS                       R14 R13 K20 ["Size"]
+      141 GETTABLEKS                       R14 R2 K49 ["headerFontSize"]
+      143 SETTABLEKS                       R14 R13 K42 ["TextSize"]
+      145 NEWTABLE                         R14 0 1
+      147 MOVE                             R15 R3
+      148 LOADK                            R16 K50 ["::UIListLayout"]
+      149 DUPTABLE                         R17 K70 [{["SortOrder"], ["HorizontalAlignment"], ["VerticalAlignment"], ["FillDirection"], ["Padding"], ["Wraps"] = False}]
+      150 GETIMPORT                        R18 K59 [Enum.SortOrder.LayoutOrder]
+      152 SETTABLEKS                       R18 R17 K51 ["SortOrder"]
+      154 GETIMPORT                        R18 K72 [Enum.HorizontalAlignment.Right]
+      156 SETTABLEKS                       R18 R17 K52 ["HorizontalAlignment"]
+      158 GETIMPORT                        R18 K63 [Enum.VerticalAlignment.Center]
+      160 SETTABLEKS                       R18 R17 K53 ["VerticalAlignment"]
+      162 GETIMPORT                        R18 K65 [Enum.FillDirection.Horizontal]
+      164 SETTABLEKS                       R18 R17 K54 ["FillDirection"]
+      166 GETIMPORT                        R18 K32 [UDim.new]
+      168 LOADN                            R19 0
+      169 LOADN                            R20 4
+      170 CALL                             R18 2 1
+      171 SETTABLEKS                       R18 R17 K69 ["Padding"]
+      173 CALL                             R15 2 -1
+      174 SETLIST                          R14 R15 -1 [1]
+      176 CALL                             R11 3 -1
+      177 SETLIST                          R7 R8 -1 [1]
+      179 CALL                             R4 3 -1
+      180 RETURN                           R4 -1

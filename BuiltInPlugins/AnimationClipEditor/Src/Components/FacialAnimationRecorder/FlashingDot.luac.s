@@ -148,38 +148,36 @@ PROTO_7:
       112 LOADK                            R29 K36 [0.5]
       113 CALL                             R27 2 1
       114 SETTABLEKS                       R27 R26 K2 ["AnchorPoint"]
-      116 GETIMPORT                        R27 K45 [UDim2.new]
-      118 LOADN                            R28 0
+      116 GETIMPORT                        R27 K57 [UDim2.fromOffset]
+      118 LOADN                            R28 8
       119 LOADN                            R29 8
-      120 LOADN                            R30 0
-      121 LOADN                            R31 8
-      122 CALL                             R27 4 1
-      123 SETTABLEKS                       R27 R26 K7 ["Size"]
-      125 GETIMPORT                        R27 K45 [UDim2.new]
-      127 LOADN                            R28 0
-      128 MOVE                             R29 R10
-      129 LOADK                            R30 K36 [0.5]
-      130 LOADN                            R31 0
-      131 CALL                             R27 4 1
-      132 SETTABLEKS                       R27 R26 K3 ["Position"]
-      134 SETTABLEKS                       R18 R26 K51 ["ImageTransparency"]
-      136 CALL                             R24 2 1
-      137 SETTABLEKS                       R24 R23 K47 ["Image"]
-      139 CALL                             R20 3 1
-      140 SETTABLE                         R20 R12 R19
-      141 FORNLOOP                         R15
-      142 GETUPVAL                         R15 0
-      143 GETTABLEKS                       R15 R15 K15 ["createElement"]
-      145 LOADK                            R16 K38 ["Frame"]
-      146 DUPTABLE                         R17 K56 [{["AnchorPoint"], ["Position"], ["Size"], ["ZIndex"], ["LayoutOrder"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1}]
-      147 SETTABLEKS                       R3 R17 K2 ["AnchorPoint"]
-      149 SETTABLEKS                       R4 R17 K3 ["Position"]
-      151 SETTABLEKS                       R9 R17 K7 ["Size"]
-      153 SETTABLEKS                       R5 R17 K4 ["ZIndex"]
-      155 SETTABLEKS                       R6 R17 K5 ["LayoutOrder"]
-      157 MOVE                             R18 R12
-      158 CALL                             R15 3 -1
-      159 RETURN                           R15 -1
+      120 CALL                             R27 2 1
+      121 SETTABLEKS                       R27 R26 K7 ["Size"]
+      123 GETIMPORT                        R27 K45 [UDim2.new]
+      125 LOADN                            R28 0
+      126 MOVE                             R29 R10
+      127 LOADK                            R30 K36 [0.5]
+      128 LOADN                            R31 0
+      129 CALL                             R27 4 1
+      130 SETTABLEKS                       R27 R26 K3 ["Position"]
+      132 SETTABLEKS                       R18 R26 K51 ["ImageTransparency"]
+      134 CALL                             R24 2 1
+      135 SETTABLEKS                       R24 R23 K47 ["Image"]
+      137 CALL                             R20 3 1
+      138 SETTABLE                         R20 R12 R19
+      139 FORNLOOP                         R15
+      140 GETUPVAL                         R15 0
+      141 GETTABLEKS                       R15 R15 K15 ["createElement"]
+      143 LOADK                            R16 K38 ["Frame"]
+      144 DUPTABLE                         R17 K58 [{["AnchorPoint"], ["Position"], ["Size"], ["ZIndex"], ["LayoutOrder"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1}]
+      145 SETTABLEKS                       R3 R17 K2 ["AnchorPoint"]
+      147 SETTABLEKS                       R4 R17 K3 ["Position"]
+      149 SETTABLEKS                       R9 R17 K7 ["Size"]
+      151 SETTABLEKS                       R5 R17 K4 ["ZIndex"]
+      153 SETTABLEKS                       R6 R17 K5 ["LayoutOrder"]
+      155 MOVE                             R18 R12
+      156 CALL                             R15 3 -1
+      157 RETURN                           R15 -1
 
 MAIN:
         0 PREPVARARGS                      0

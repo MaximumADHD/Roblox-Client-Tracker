@@ -176,110 +176,106 @@ MAIN:
       234 LOADN                            R23 10
       235 CALL                             R21 2 1
       236 SETTABLEKS                       R21 R20 K67 ["ListItemPadding"]
-      238 GETIMPORT                        R21 K73 [UDim2.new]
-      240 LOADN                            R22 0
-      241 LOADN                            R23 160
-      242 LOADN                            R24 0
-      243 LOADN                            R25 32
-      244 CALL                             R21 4 1
-      245 SETTABLEKS                       R21 R20 K70 ["PrimaryButtonSize"]
-      247 SETTABLEKS                       R20 R19 K74 ["MainView"]
-      249 DUPTABLE                         R20 K76 [{"HelpIconPadding"}]
-      250 GETIMPORT                        R21 K48 [UDim.new]
-      252 LOADN                            R22 0
-      253 LOADN                            R23 2
-      254 CALL                             R21 2 1
-      255 SETTABLEKS                       R21 R20 K75 ["HelpIconPadding"]
-      257 SETTABLEKS                       R20 R19 K77 ["RelativeToSetting"]
-      259 DUPTABLE                         R20 K83 [{["ItemContentPadding"], ["ItemPaddingHorizontal"], ["ItemPaddingVertical"], ["MaximumLabelWidth"] = 100, ["SectionPadding"]}]
-      260 GETIMPORT                        R21 K48 [UDim.new]
-      262 LOADN                            R22 0
-      263 LOADN                            R23 10
-      264 CALL                             R21 2 1
-      265 SETTABLEKS                       R21 R20 K78 ["ItemContentPadding"]
-      267 GETIMPORT                        R21 K48 [UDim.new]
-      269 LOADN                            R22 0
-      270 LOADN                            R23 15
-      271 CALL                             R21 2 1
-      272 SETTABLEKS                       R21 R20 K79 ["ItemPaddingHorizontal"]
-      274 GETIMPORT                        R21 K48 [UDim.new]
-      276 LOADN                            R22 0
-      277 LOADN                            R23 8
-      278 CALL                             R21 2 1
-      279 SETTABLEKS                       R21 R20 K80 ["ItemPaddingVertical"]
-      281 GETIMPORT                        R21 K48 [UDim.new]
-      283 LOADN                            R22 0
-      284 LOADN                            R23 15
-      285 CALL                             R21 2 1
-      286 SETTABLEKS                       R21 R20 K49 ["SectionPadding"]
-      288 SETTABLEKS                       R20 R19 K84 ["LabeledElementList"]
-      290 GETTABLEKS                       R20 R7 K85 ["Button"]
-      292 MOVE                             R21 R12
-      293 MOVE                             R22 R8
-      294 LOADK                            R23 K85 ["Button"]
-      295 CALL                             R22 1 1
-      296 NEWTABLE                         R23 1 0
-      298 NEWTABLE                         R24 4 0
-      300 DUPTABLE                         R25 K89 [{["BorderSize"] = 1, ["Transparency"] = 1}]
-      301 SETTABLEKS                       R25 R24 K90 ["BackgroundStyle"]
-      303 GETTABLEKS                       R25 R10 K91 ["Hover"]
-      305 DUPTABLE                         R26 K92 [{"BackgroundStyle"}]
-      306 DUPTABLE                         R27 K96 [{["BorderColor"], ["BorderSize"] = 1, ["Color"], ["Transparency"] = 0}]
-      307 GETTABLEKS                       R28 R6 K30 ["SelectableButtonBorderColor"]
-      309 SETTABLEKS                       R28 R27 K93 ["BorderColor"]
-      311 GETTABLEKS                       R28 R6 K97 ["ButtonHover"]
-      313 SETTABLEKS                       R28 R27 K94 ["Color"]
-      315 SETTABLEKS                       R27 R26 K90 ["BackgroundStyle"]
-      317 SETTABLE                         R26 R24 R25
-      318 GETTABLEKS                       R25 R10 K98 ["Selected"]
-      320 DUPTABLE                         R26 K92 [{"BackgroundStyle"}]
-      321 DUPTABLE                         R27 K96 [{["BorderColor"], ["BorderSize"] = 1, ["Color"], ["Transparency"] = 0}]
-      322 GETTABLEKS                       R28 R6 K30 ["SelectableButtonBorderColor"]
-      324 SETTABLEKS                       R28 R27 K93 ["BorderColor"]
-      326 GETTABLEKS                       R28 R6 K32 ["SelectableButtonSelectedColor"]
-      328 SETTABLEKS                       R28 R27 K94 ["Color"]
-      330 SETTABLEKS                       R27 R26 K90 ["BackgroundStyle"]
-      332 SETTABLE                         R26 R24 R25
-      333 SETTABLEKS                       R24 R23 K99 ["&Selectable"]
-      335 CALL                             R21 2 1
-      336 SETTABLE                         R21 R19 R20
-      337 GETTABLEKS                       R20 R7 K52 ["Image"]
-      339 MOVE                             R21 R12
-      340 MOVE                             R22 R8
-      341 LOADK                            R23 K52 ["Image"]
-      342 CALL                             R22 1 1
-      343 NEWTABLE                         R23 1 0
-      345 NEWTABLE                         R24 8 0
-      347 GETIMPORT                        R25 K101 [Vector2.new]
-      349 LOADK                            R26 K102 [0.5]
-      350 LOADK                            R27 K102 [0.5]
-      351 CALL                             R25 2 1
-      352 SETTABLEKS                       R25 R24 K103 ["AnchorPoint"]
-      354 GETTABLEKS                       R25 R6 K28 ["HelpIconColor"]
-      356 SETTABLEKS                       R25 R24 K94 ["Color"]
-      358 GETTABLEKS                       R25 R6 K40 ["Help"]
-      360 SETTABLEKS                       R25 R24 K52 ["Image"]
-      362 GETIMPORT                        R25 K73 [UDim2.new]
-      364 LOADK                            R26 K102 [0.5]
-      365 LOADN                            R27 0
-      366 LOADK                            R28 K102 [0.5]
-      367 LOADN                            R29 0
-      368 CALL                             R25 4 1
-      369 SETTABLEKS                       R25 R24 K104 ["Position"]
-      371 GETIMPORT                        R25 K106 [UDim2.fromOffset]
-      373 LOADN                            R26 14
-      374 LOADN                            R27 14
-      375 CALL                             R25 2 1
-      376 SETTABLEKS                       R25 R24 K107 ["Size"]
-      378 GETTABLEKS                       R25 R10 K108 ["Disabled"]
-      380 DUPTABLE                         R26 K109 [{["Transparency"] = 0.5}]
-      381 SETTABLE                         R26 R24 R25
-      382 SETTABLEKS                       R24 R23 K110 ["&HelpIcon"]
-      384 CALL                             R21 2 1
-      385 SETTABLE                         R21 R19 R20
-      386 DUPCLOSURE                       R20 K111 [PROTO_0]
-      387 CAPTURE                          VAL R5
-      388 CAPTURE                          VAL R17
-      389 CAPTURE                          VAL R18
-      390 CAPTURE                          VAL R19
-      391 RETURN                           R20 1
+      238 GETIMPORT                        R21 K74 [UDim2.fromOffset]
+      240 LOADN                            R22 160
+      241 LOADN                            R23 32
+      242 CALL                             R21 2 1
+      243 SETTABLEKS                       R21 R20 K70 ["PrimaryButtonSize"]
+      245 SETTABLEKS                       R20 R19 K75 ["MainView"]
+      247 DUPTABLE                         R20 K77 [{"HelpIconPadding"}]
+      248 GETIMPORT                        R21 K48 [UDim.new]
+      250 LOADN                            R22 0
+      251 LOADN                            R23 2
+      252 CALL                             R21 2 1
+      253 SETTABLEKS                       R21 R20 K76 ["HelpIconPadding"]
+      255 SETTABLEKS                       R20 R19 K78 ["RelativeToSetting"]
+      257 DUPTABLE                         R20 K84 [{["ItemContentPadding"], ["ItemPaddingHorizontal"], ["ItemPaddingVertical"], ["MaximumLabelWidth"] = 100, ["SectionPadding"]}]
+      258 GETIMPORT                        R21 K48 [UDim.new]
+      260 LOADN                            R22 0
+      261 LOADN                            R23 10
+      262 CALL                             R21 2 1
+      263 SETTABLEKS                       R21 R20 K79 ["ItemContentPadding"]
+      265 GETIMPORT                        R21 K48 [UDim.new]
+      267 LOADN                            R22 0
+      268 LOADN                            R23 15
+      269 CALL                             R21 2 1
+      270 SETTABLEKS                       R21 R20 K80 ["ItemPaddingHorizontal"]
+      272 GETIMPORT                        R21 K48 [UDim.new]
+      274 LOADN                            R22 0
+      275 LOADN                            R23 8
+      276 CALL                             R21 2 1
+      277 SETTABLEKS                       R21 R20 K81 ["ItemPaddingVertical"]
+      279 GETIMPORT                        R21 K48 [UDim.new]
+      281 LOADN                            R22 0
+      282 LOADN                            R23 15
+      283 CALL                             R21 2 1
+      284 SETTABLEKS                       R21 R20 K49 ["SectionPadding"]
+      286 SETTABLEKS                       R20 R19 K85 ["LabeledElementList"]
+      288 GETTABLEKS                       R20 R7 K86 ["Button"]
+      290 MOVE                             R21 R12
+      291 MOVE                             R22 R8
+      292 LOADK                            R23 K86 ["Button"]
+      293 CALL                             R22 1 1
+      294 NEWTABLE                         R23 1 0
+      296 NEWTABLE                         R24 4 0
+      298 DUPTABLE                         R25 K90 [{["BorderSize"] = 1, ["Transparency"] = 1}]
+      299 SETTABLEKS                       R25 R24 K91 ["BackgroundStyle"]
+      301 GETTABLEKS                       R25 R10 K92 ["Hover"]
+      303 DUPTABLE                         R26 K93 [{"BackgroundStyle"}]
+      304 DUPTABLE                         R27 K97 [{["BorderColor"], ["BorderSize"] = 1, ["Color"], ["Transparency"] = 0}]
+      305 GETTABLEKS                       R28 R6 K30 ["SelectableButtonBorderColor"]
+      307 SETTABLEKS                       R28 R27 K94 ["BorderColor"]
+      309 GETTABLEKS                       R28 R6 K98 ["ButtonHover"]
+      311 SETTABLEKS                       R28 R27 K95 ["Color"]
+      313 SETTABLEKS                       R27 R26 K91 ["BackgroundStyle"]
+      315 SETTABLE                         R26 R24 R25
+      316 GETTABLEKS                       R25 R10 K99 ["Selected"]
+      318 DUPTABLE                         R26 K93 [{"BackgroundStyle"}]
+      319 DUPTABLE                         R27 K97 [{["BorderColor"], ["BorderSize"] = 1, ["Color"], ["Transparency"] = 0}]
+      320 GETTABLEKS                       R28 R6 K30 ["SelectableButtonBorderColor"]
+      322 SETTABLEKS                       R28 R27 K94 ["BorderColor"]
+      324 GETTABLEKS                       R28 R6 K32 ["SelectableButtonSelectedColor"]
+      326 SETTABLEKS                       R28 R27 K95 ["Color"]
+      328 SETTABLEKS                       R27 R26 K91 ["BackgroundStyle"]
+      330 SETTABLE                         R26 R24 R25
+      331 SETTABLEKS                       R24 R23 K100 ["&Selectable"]
+      333 CALL                             R21 2 1
+      334 SETTABLE                         R21 R19 R20
+      335 GETTABLEKS                       R20 R7 K52 ["Image"]
+      337 MOVE                             R21 R12
+      338 MOVE                             R22 R8
+      339 LOADK                            R23 K52 ["Image"]
+      340 CALL                             R22 1 1
+      341 NEWTABLE                         R23 1 0
+      343 NEWTABLE                         R24 8 0
+      345 GETIMPORT                        R25 K102 [Vector2.new]
+      347 LOADK                            R26 K103 [0.5]
+      348 LOADK                            R27 K103 [0.5]
+      349 CALL                             R25 2 1
+      350 SETTABLEKS                       R25 R24 K104 ["AnchorPoint"]
+      352 GETTABLEKS                       R25 R6 K28 ["HelpIconColor"]
+      354 SETTABLEKS                       R25 R24 K95 ["Color"]
+      356 GETTABLEKS                       R25 R6 K40 ["Help"]
+      358 SETTABLEKS                       R25 R24 K52 ["Image"]
+      360 GETIMPORT                        R25 K106 [UDim2.fromScale]
+      362 LOADK                            R26 K103 [0.5]
+      363 LOADK                            R27 K103 [0.5]
+      364 CALL                             R25 2 1
+      365 SETTABLEKS                       R25 R24 K107 ["Position"]
+      367 GETIMPORT                        R25 K74 [UDim2.fromOffset]
+      369 LOADN                            R26 14
+      370 LOADN                            R27 14
+      371 CALL                             R25 2 1
+      372 SETTABLEKS                       R25 R24 K108 ["Size"]
+      374 GETTABLEKS                       R25 R10 K109 ["Disabled"]
+      376 DUPTABLE                         R26 K110 [{["Transparency"] = 0.5}]
+      377 SETTABLE                         R26 R24 R25
+      378 SETTABLEKS                       R24 R23 K111 ["&HelpIcon"]
+      380 CALL                             R21 2 1
+      381 SETTABLE                         R21 R19 R20
+      382 DUPCLOSURE                       R20 K112 [PROTO_0]
+      383 CAPTURE                          VAL R5
+      384 CAPTURE                          VAL R17
+      385 CAPTURE                          VAL R18
+      386 CAPTURE                          VAL R19
+      387 RETURN                           R20 1

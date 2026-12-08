@@ -516,141 +516,135 @@ PROTO_8:
        93 JUMP                             ; [+1]
        94 LOADN                            R21 1
        95 SETTABLEKS                       R21 R20 K28 ["BackgroundTransparency"]
-       97 GETIMPORT                        R21 K35 [UDim2.new]
-       99 LOADN                            R22 0
-      100 GETTABLEKS                       R26 R1 K37 ["TrackPadding"]
-      102 DIVK                             R25 R26 K23 [2]
-      103 GETTABLEKS                       R26 R12 K19 ["left"]
-      105 ADD                              R24 R25 R26
-      106 SUBK                             R23 R24 K36 [12]
-      107 LOADN                            R24 0
-      108 JUMPIFNOT                        R7 ; [+2]
-      109 LOADN                            R25 0
-      110 JUMP                             ; [+2]
-      111 GETTABLEKS                       R25 R12 K21 ["top"]
-      113 CALL                             R21 4 1
-      114 SETTABLEKS                       R21 R20 K29 ["Position"]
-      116 GETIMPORT                        R21 K35 [UDim2.new]
-      118 MOVE                             R22 R15
-      119 MOVE                             R23 R16
-      120 CALL                             R21 2 1
-      121 SETTABLEKS                       R21 R20 K30 ["Size"]
-      123 SETTABLEKS                       R8 R20 K7 ["ZIndex"]
-      125 DUPTABLE                         R21 K42 [{"LeftHandle", "RightHandle", "LeftTimeTag", "RightTimeTag"}]
-      126 GETUPVAL                         R22 1
-      127 GETTABLEKS                       R22 R22 K25 ["createElement"]
-      129 GETUPVAL                         R23 2
-      130 DUPTABLE                         R24 K44 [{"Position", "Size", "ZIndex", "OnScaleHandleDragStart", "OnScaleHandleDragMoved", "OnScaleHandleDragEnd"}]
-      131 GETIMPORT                        R25 K35 [UDim2.new]
-      133 LOADN                            R26 0
-      134 LOADN                            R27 -3
-      135 LOADN                            R28 0
-      136 LOADN                            R29 0
-      137 CALL                             R25 4 1
-      138 SETTABLEKS                       R25 R24 K29 ["Position"]
-      140 GETIMPORT                        R25 K35 [UDim2.new]
-      142 GETIMPORT                        R26 K16 [UDim.new]
-      144 LOADN                            R27 0
-      145 LOADN                            R28 6
-      146 CALL                             R26 2 1
-      147 MOVE                             R27 R16
-      148 CALL                             R25 2 1
-      149 SETTABLEKS                       R25 R24 K30 ["Size"]
-      151 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
-      153 GETTABLEKS                       R25 R0 K45 ["leftScaleHandleDragStart"]
-      155 SETTABLEKS                       R25 R24 K43 ["OnScaleHandleDragStart"]
-      157 SETTABLEKS                       R9 R24 K8 ["OnScaleHandleDragMoved"]
-      159 SETTABLEKS                       R10 R24 K9 ["OnScaleHandleDragEnd"]
-      161 CALL                             R22 2 1
-      162 SETTABLEKS                       R22 R21 K38 ["LeftHandle"]
-      164 GETUPVAL                         R22 1
-      165 GETTABLEKS                       R22 R22 K25 ["createElement"]
-      167 GETUPVAL                         R23 2
-      168 DUPTABLE                         R24 K44 [{"Position", "Size", "ZIndex", "OnScaleHandleDragStart", "OnScaleHandleDragMoved", "OnScaleHandleDragEnd"}]
-      169 GETIMPORT                        R25 K35 [UDim2.new]
-      171 LOADN                            R26 1
-      172 LOADN                            R27 -3
-      173 LOADN                            R28 0
-      174 LOADN                            R29 0
-      175 CALL                             R25 4 1
-      176 SETTABLEKS                       R25 R24 K29 ["Position"]
-      178 GETIMPORT                        R25 K35 [UDim2.new]
-      180 GETIMPORT                        R26 K16 [UDim.new]
-      182 LOADN                            R27 0
-      183 LOADN                            R28 6
-      184 CALL                             R26 2 1
-      185 MOVE                             R27 R16
-      186 CALL                             R25 2 1
-      187 SETTABLEKS                       R25 R24 K30 ["Size"]
-      189 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
-      191 GETTABLEKS                       R25 R0 K46 ["rightScaleHandleDragStart"]
-      193 SETTABLEKS                       R25 R24 K43 ["OnScaleHandleDragStart"]
-      195 SETTABLEKS                       R9 R24 K8 ["OnScaleHandleDragMoved"]
-      197 SETTABLEKS                       R10 R24 K9 ["OnScaleHandleDragEnd"]
-      199 CALL                             R22 2 1
-      200 SETTABLEKS                       R22 R21 K39 ["RightHandle"]
-      202 MOVE                             R22 R5
-      203 JUMPIFNOT                        R22 ; [+36]
-      204 GETUPVAL                         R22 1
-      205 GETTABLEKS                       R22 R22 K25 ["createElement"]
-      207 GETUPVAL                         R23 3
-      208 DUPTABLE                         R24 K49 [{"Position", "Size", "AnchorPoint", "Time", "ZIndex"}]
-      209 GETIMPORT                        R25 K35 [UDim2.new]
-      211 LOADN                            R26 0
-      212 LOADN                            R27 0
-      213 LOADN                            R28 0
-      214 MOVE                             R29 R17
-      215 CALL                             R25 4 1
-      216 SETTABLEKS                       R25 R24 K29 ["Position"]
-      218 GETUPVAL                         R25 4
-      219 SETTABLEKS                       R25 R24 K30 ["Size"]
-      221 GETIMPORT                        R25 K51 [Vector2.new]
-      223 LOADN                            R26 1
-      224 LOADN                            R27 1
-      225 CALL                             R25 2 1
-      226 SETTABLEKS                       R25 R24 K47 ["AnchorPoint"]
-      228 GETUPVAL                         R25 5
-      229 GETTABLEKS                       R25 R25 K52 ["formatTime"]
-      231 MOVE                             R26 R13
-      232 MOVE                             R27 R6
-      233 MOVE                             R28 R4
-      234 CALL                             R25 3 1
-      235 SETTABLEKS                       R25 R24 K48 ["Time"]
-      237 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
-      239 CALL                             R22 2 1
-      240 SETTABLEKS                       R22 R21 K40 ["LeftTimeTag"]
-      242 MOVE                             R22 R5
-      243 JUMPIFNOT                        R22 ; [+36]
-      244 GETUPVAL                         R22 1
-      245 GETTABLEKS                       R22 R22 K25 ["createElement"]
-      247 GETUPVAL                         R23 3
-      248 DUPTABLE                         R24 K49 [{"Position", "Size", "AnchorPoint", "Time", "ZIndex"}]
-      249 GETIMPORT                        R25 K35 [UDim2.new]
-      251 LOADN                            R26 1
-      252 LOADN                            R27 0
-      253 LOADN                            R28 0
-      254 MOVE                             R29 R17
-      255 CALL                             R25 4 1
-      256 SETTABLEKS                       R25 R24 K29 ["Position"]
-      258 GETUPVAL                         R25 4
-      259 SETTABLEKS                       R25 R24 K30 ["Size"]
-      261 GETIMPORT                        R25 K51 [Vector2.new]
-      263 LOADN                            R26 0
-      264 LOADN                            R27 1
-      265 CALL                             R25 2 1
-      266 SETTABLEKS                       R25 R24 K47 ["AnchorPoint"]
-      268 GETUPVAL                         R25 5
-      269 GETTABLEKS                       R25 R25 K52 ["formatTime"]
-      271 MOVE                             R26 R14
-      272 MOVE                             R27 R6
-      273 MOVE                             R28 R4
-      274 CALL                             R25 3 1
-      275 SETTABLEKS                       R25 R24 K48 ["Time"]
-      277 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
-      279 CALL                             R22 2 1
-      280 SETTABLEKS                       R22 R21 K41 ["RightTimeTag"]
-      282 CALL                             R18 3 -1
-      283 RETURN                           R18 -1
+       97 GETIMPORT                        R21 K36 [UDim2.fromOffset]
+       99 GETTABLEKS                       R25 R1 K38 ["TrackPadding"]
+      101 DIVK                             R24 R25 K23 [2]
+      102 GETTABLEKS                       R25 R12 K19 ["left"]
+      104 ADD                              R23 R24 R25
+      105 SUBK                             R22 R23 K37 [12]
+      106 JUMPIFNOT                        R7 ; [+2]
+      107 LOADN                            R23 0
+      108 JUMP                             ; [+2]
+      109 GETTABLEKS                       R23 R12 K21 ["top"]
+      111 CALL                             R21 2 1
+      112 SETTABLEKS                       R21 R20 K29 ["Position"]
+      114 GETIMPORT                        R21 K39 [UDim2.new]
+      116 MOVE                             R22 R15
+      117 MOVE                             R23 R16
+      118 CALL                             R21 2 1
+      119 SETTABLEKS                       R21 R20 K30 ["Size"]
+      121 SETTABLEKS                       R8 R20 K7 ["ZIndex"]
+      123 DUPTABLE                         R21 K44 [{"LeftHandle", "RightHandle", "LeftTimeTag", "RightTimeTag"}]
+      124 GETUPVAL                         R22 1
+      125 GETTABLEKS                       R22 R22 K25 ["createElement"]
+      127 GETUPVAL                         R23 2
+      128 DUPTABLE                         R24 K46 [{"Position", "Size", "ZIndex", "OnScaleHandleDragStart", "OnScaleHandleDragMoved", "OnScaleHandleDragEnd"}]
+      129 GETIMPORT                        R25 K36 [UDim2.fromOffset]
+      131 LOADN                            R26 -3
+      132 LOADN                            R27 0
+      133 CALL                             R25 2 1
+      134 SETTABLEKS                       R25 R24 K29 ["Position"]
+      136 GETIMPORT                        R25 K39 [UDim2.new]
+      138 GETIMPORT                        R26 K16 [UDim.new]
+      140 LOADN                            R27 0
+      141 LOADN                            R28 6
+      142 CALL                             R26 2 1
+      143 MOVE                             R27 R16
+      144 CALL                             R25 2 1
+      145 SETTABLEKS                       R25 R24 K30 ["Size"]
+      147 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
+      149 GETTABLEKS                       R25 R0 K47 ["leftScaleHandleDragStart"]
+      151 SETTABLEKS                       R25 R24 K45 ["OnScaleHandleDragStart"]
+      153 SETTABLEKS                       R9 R24 K8 ["OnScaleHandleDragMoved"]
+      155 SETTABLEKS                       R10 R24 K9 ["OnScaleHandleDragEnd"]
+      157 CALL                             R22 2 1
+      158 SETTABLEKS                       R22 R21 K40 ["LeftHandle"]
+      160 GETUPVAL                         R22 1
+      161 GETTABLEKS                       R22 R22 K25 ["createElement"]
+      163 GETUPVAL                         R23 2
+      164 DUPTABLE                         R24 K46 [{"Position", "Size", "ZIndex", "OnScaleHandleDragStart", "OnScaleHandleDragMoved", "OnScaleHandleDragEnd"}]
+      165 GETIMPORT                        R25 K39 [UDim2.new]
+      167 LOADN                            R26 1
+      168 LOADN                            R27 -3
+      169 LOADN                            R28 0
+      170 LOADN                            R29 0
+      171 CALL                             R25 4 1
+      172 SETTABLEKS                       R25 R24 K29 ["Position"]
+      174 GETIMPORT                        R25 K39 [UDim2.new]
+      176 GETIMPORT                        R26 K16 [UDim.new]
+      178 LOADN                            R27 0
+      179 LOADN                            R28 6
+      180 CALL                             R26 2 1
+      181 MOVE                             R27 R16
+      182 CALL                             R25 2 1
+      183 SETTABLEKS                       R25 R24 K30 ["Size"]
+      185 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
+      187 GETTABLEKS                       R25 R0 K48 ["rightScaleHandleDragStart"]
+      189 SETTABLEKS                       R25 R24 K45 ["OnScaleHandleDragStart"]
+      191 SETTABLEKS                       R9 R24 K8 ["OnScaleHandleDragMoved"]
+      193 SETTABLEKS                       R10 R24 K9 ["OnScaleHandleDragEnd"]
+      195 CALL                             R22 2 1
+      196 SETTABLEKS                       R22 R21 K41 ["RightHandle"]
+      198 MOVE                             R22 R5
+      199 JUMPIFNOT                        R22 ; [+34]
+      200 GETUPVAL                         R22 1
+      201 GETTABLEKS                       R22 R22 K25 ["createElement"]
+      203 GETUPVAL                         R23 3
+      204 DUPTABLE                         R24 K51 [{"Position", "Size", "AnchorPoint", "Time", "ZIndex"}]
+      205 GETIMPORT                        R25 K36 [UDim2.fromOffset]
+      207 LOADN                            R26 0
+      208 MOVE                             R27 R17
+      209 CALL                             R25 2 1
+      210 SETTABLEKS                       R25 R24 K29 ["Position"]
+      212 GETUPVAL                         R25 4
+      213 SETTABLEKS                       R25 R24 K30 ["Size"]
+      215 GETIMPORT                        R25 K53 [Vector2.new]
+      217 LOADN                            R26 1
+      218 LOADN                            R27 1
+      219 CALL                             R25 2 1
+      220 SETTABLEKS                       R25 R24 K49 ["AnchorPoint"]
+      222 GETUPVAL                         R25 5
+      223 GETTABLEKS                       R25 R25 K54 ["formatTime"]
+      225 MOVE                             R26 R13
+      226 MOVE                             R27 R6
+      227 MOVE                             R28 R4
+      228 CALL                             R25 3 1
+      229 SETTABLEKS                       R25 R24 K50 ["Time"]
+      231 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
+      233 CALL                             R22 2 1
+      234 SETTABLEKS                       R22 R21 K42 ["LeftTimeTag"]
+      236 MOVE                             R22 R5
+      237 JUMPIFNOT                        R22 ; [+36]
+      238 GETUPVAL                         R22 1
+      239 GETTABLEKS                       R22 R22 K25 ["createElement"]
+      241 GETUPVAL                         R23 3
+      242 DUPTABLE                         R24 K51 [{"Position", "Size", "AnchorPoint", "Time", "ZIndex"}]
+      243 GETIMPORT                        R25 K39 [UDim2.new]
+      245 LOADN                            R26 1
+      246 LOADN                            R27 0
+      247 LOADN                            R28 0
+      248 MOVE                             R29 R17
+      249 CALL                             R25 4 1
+      250 SETTABLEKS                       R25 R24 K29 ["Position"]
+      252 GETUPVAL                         R25 4
+      253 SETTABLEKS                       R25 R24 K30 ["Size"]
+      255 GETIMPORT                        R25 K53 [Vector2.new]
+      257 LOADN                            R26 0
+      258 LOADN                            R27 1
+      259 CALL                             R25 2 1
+      260 SETTABLEKS                       R25 R24 K49 ["AnchorPoint"]
+      262 GETUPVAL                         R25 5
+      263 GETTABLEKS                       R25 R25 K54 ["formatTime"]
+      265 MOVE                             R26 R14
+      266 MOVE                             R27 R6
+      267 MOVE                             R28 R4
+      268 CALL                             R25 3 1
+      269 SETTABLEKS                       R25 R24 K50 ["Time"]
+      271 SETTABLEKS                       R8 R24 K7 ["ZIndex"]
+      273 CALL                             R22 2 1
+      274 SETTABLEKS                       R22 R21 K43 ["RightTimeTag"]
+      276 CALL                             R18 3 -1
+      277 RETURN                           R18 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -718,38 +712,36 @@ MAIN:
       110 GETTABLEKS                       R15 R15 K23 ["Flags"]
       112 GETTABLEKS                       R15 R15 K25 ["getFFlagControlRig"]
       114 CALL                             R14 1 1
-      115 GETIMPORT                        R15 K28 [UDim2.new]
-      117 LOADN                            R16 0
-      118 LOADN                            R17 30
-      119 LOADN                            R18 0
-      120 LOADN                            R19 18
-      121 CALL                             R15 4 1
-      122 GETTABLEKS                       R16 R1 K29 ["PureComponent"]
-      124 LOADK                            R18 K29 ["PureComponent"]
-      125 NAMECALL                         R16 R16 K30 ["extend"]
-      127 CALL                             R16 2 1
-      128 DUPCLOSURE                       R17 K31 [PROTO_7]
-      129 CAPTURE                          VAL R13
-      130 CAPTURE                          VAL R7
-      131 CAPTURE                          VAL R14
-      132 CAPTURE                          VAL R6
-      133 CAPTURE                          VAL R8
-      134 CAPTURE                          VAL R2
-      135 SETTABLEKS                       R17 R16 K32 ["init"]
-      137 DUPCLOSURE                       R17 K33 [PROTO_8]
-      138 CAPTURE                          VAL R8
-      139 CAPTURE                          VAL R1
-      140 CAPTURE                          VAL R10
-      141 CAPTURE                          VAL R11
-      142 CAPTURE                          VAL R15
-      143 CAPTURE                          VAL R9
-      144 SETTABLEKS                       R17 R16 K34 ["render"]
-      146 MOVE                             R17 R5
-      147 DUPTABLE                         R18 K36 [{"Stylizer"}]
-      148 GETTABLEKS                       R19 R4 K35 ["Stylizer"]
-      150 SETTABLEKS                       R19 R18 K35 ["Stylizer"]
+      115 GETIMPORT                        R15 K28 [UDim2.fromOffset]
+      117 LOADN                            R16 30
+      118 LOADN                            R17 18
+      119 CALL                             R15 2 1
+      120 GETTABLEKS                       R16 R1 K29 ["PureComponent"]
+      122 LOADK                            R18 K29 ["PureComponent"]
+      123 NAMECALL                         R16 R16 K30 ["extend"]
+      125 CALL                             R16 2 1
+      126 DUPCLOSURE                       R17 K31 [PROTO_7]
+      127 CAPTURE                          VAL R13
+      128 CAPTURE                          VAL R7
+      129 CAPTURE                          VAL R14
+      130 CAPTURE                          VAL R6
+      131 CAPTURE                          VAL R8
+      132 CAPTURE                          VAL R2
+      133 SETTABLEKS                       R17 R16 K32 ["init"]
+      135 DUPCLOSURE                       R17 K33 [PROTO_8]
+      136 CAPTURE                          VAL R8
+      137 CAPTURE                          VAL R1
+      138 CAPTURE                          VAL R10
+      139 CAPTURE                          VAL R11
+      140 CAPTURE                          VAL R15
+      141 CAPTURE                          VAL R9
+      142 SETTABLEKS                       R17 R16 K34 ["render"]
+      144 MOVE                             R17 R5
+      145 DUPTABLE                         R18 K36 [{"Stylizer"}]
+      146 GETTABLEKS                       R19 R4 K35 ["Stylizer"]
+      148 SETTABLEKS                       R19 R18 K35 ["Stylizer"]
+      150 CALL                             R17 1 1
+      151 MOVE                             R18 R16
       152 CALL                             R17 1 1
-      153 MOVE                             R18 R16
-      154 CALL                             R17 1 1
-      155 MOVE                             R16 R17
-      156 RETURN                           R16 1
+      153 MOVE                             R16 R17
+      154 RETURN                           R16 1

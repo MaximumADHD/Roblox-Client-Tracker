@@ -381,55 +381,51 @@ PROTO_14:
        74 GETTABLEKS                       R13 R13 K8 ["createElement"]
        76 LOADK                            R14 K31 ["ImageLabel"]
        77 DUPTABLE                         R15 K33 [{["Size"], ["Position"], ["AnchorPoint"], ["Image"], ["ImageColor3"], ["BackgroundTransparency"] = 1}]
-       78 GETIMPORT                        R16 K35 [UDim2.new]
-       80 LOADN                            R17 0
-       81 LOADN                            R18 9
-       82 LOADN                            R19 0
-       83 LOADN                            R20 8
-       84 CALL                             R16 4 1
-       85 SETTABLEKS                       R16 R15 K5 ["Size"]
-       87 GETIMPORT                        R16 K35 [UDim2.new]
-       89 LOADK                            R17 K13 [0.5]
-       90 LOADN                            R18 0
-       91 LOADK                            R19 K13 [0.5]
-       92 LOADN                            R20 0
-       93 CALL                             R16 4 1
-       94 SETTABLEKS                       R16 R15 K6 ["Position"]
-       96 GETIMPORT                        R16 K12 [Vector2.new]
-       98 LOADK                            R17 K13 [0.5]
-       99 LOADK                            R18 K13 [0.5]
-      100 CALL                             R16 2 1
-      101 SETTABLEKS                       R16 R15 K14 ["AnchorPoint"]
-      103 GETTABLEKS                       R16 R8 K36 ["plusIcon"]
-      105 SETTABLEKS                       R16 R15 K16 ["Image"]
-      107 JUMPIFNOT                        R5 ; [+3]
-      108 GETTABLEKS                       R16 R8 K37 ["hoveredPlusIconColor"]
-      110 JUMPIF                           R16 ; [+2]
-      111 GETTABLEKS                       R16 R8 K38 ["plusIconColor"]
-      113 SETTABLEKS                       R16 R15 K19 ["ImageColor3"]
-      115 CALL                             R13 2 1
-      116 SETTABLEKS                       R13 R12 K27 ["PlusIcon"]
-      118 MOVE                             R13 R4
-      119 JUMPIFNOT                        R13 ; [+15]
-      120 GETUPVAL                         R13 0
-      121 GETTABLEKS                       R13 R13 K8 ["createElement"]
-      123 GETUPVAL                         R14 1
-      124 DUPTABLE                         R15 K41 [{"Actions", "OnMenuOpened"}]
-      125 NAMECALL                         R16 R0 K42 ["makeTrackActions"]
-      127 CALL                             R16 1 1
-      128 SETTABLEKS                       R16 R15 K39 ["Actions"]
-      130 GETTABLEKS                       R16 R0 K43 ["hideMenu"]
-      132 SETTABLEKS                       R16 R15 K40 ["OnMenuOpened"]
-      134 CALL                             R13 2 1
-      135 SETTABLEKS                       R13 R12 K28 ["TrackMenu"]
-      137 GETUPVAL                         R13 0
-      138 GETTABLEKS                       R13 R13 K8 ["createElement"]
-      140 GETUPVAL                         R14 2
-      141 DUPTABLE                         R15 K46 [{["TextKey"] = "AddTrackButton"}]
-      142 CALL                             R13 2 1
-      143 SETTABLEKS                       R13 R12 K29 ["Tooltip"]
-      145 CALL                             R9 3 -1
-      146 RETURN                           R9 -1
+       78 GETIMPORT                        R16 K36 [UDim2.fromOffset]
+       80 LOADN                            R17 9
+       81 LOADN                            R18 8
+       82 CALL                             R16 2 1
+       83 SETTABLEKS                       R16 R15 K5 ["Size"]
+       85 GETIMPORT                        R16 K38 [UDim2.fromScale]
+       87 LOADK                            R17 K13 [0.5]
+       88 LOADK                            R18 K13 [0.5]
+       89 CALL                             R16 2 1
+       90 SETTABLEKS                       R16 R15 K6 ["Position"]
+       92 GETIMPORT                        R16 K12 [Vector2.new]
+       94 LOADK                            R17 K13 [0.5]
+       95 LOADK                            R18 K13 [0.5]
+       96 CALL                             R16 2 1
+       97 SETTABLEKS                       R16 R15 K14 ["AnchorPoint"]
+       99 GETTABLEKS                       R16 R8 K39 ["plusIcon"]
+      101 SETTABLEKS                       R16 R15 K16 ["Image"]
+      103 JUMPIFNOT                        R5 ; [+3]
+      104 GETTABLEKS                       R16 R8 K40 ["hoveredPlusIconColor"]
+      106 JUMPIF                           R16 ; [+2]
+      107 GETTABLEKS                       R16 R8 K41 ["plusIconColor"]
+      109 SETTABLEKS                       R16 R15 K19 ["ImageColor3"]
+      111 CALL                             R13 2 1
+      112 SETTABLEKS                       R13 R12 K27 ["PlusIcon"]
+      114 MOVE                             R13 R4
+      115 JUMPIFNOT                        R13 ; [+15]
+      116 GETUPVAL                         R13 0
+      117 GETTABLEKS                       R13 R13 K8 ["createElement"]
+      119 GETUPVAL                         R14 1
+      120 DUPTABLE                         R15 K44 [{"Actions", "OnMenuOpened"}]
+      121 NAMECALL                         R16 R0 K45 ["makeTrackActions"]
+      123 CALL                             R16 1 1
+      124 SETTABLEKS                       R16 R15 K42 ["Actions"]
+      126 GETTABLEKS                       R16 R0 K46 ["hideMenu"]
+      128 SETTABLEKS                       R16 R15 K43 ["OnMenuOpened"]
+      130 CALL                             R13 2 1
+      131 SETTABLEKS                       R13 R12 K28 ["TrackMenu"]
+      133 GETUPVAL                         R13 0
+      134 GETTABLEKS                       R13 R13 K8 ["createElement"]
+      136 GETUPVAL                         R14 2
+      137 DUPTABLE                         R15 K49 [{["TextKey"] = "AddTrackButton"}]
+      138 CALL                             R13 2 1
+      139 SETTABLEKS                       R13 R12 K29 ["Tooltip"]
+      141 CALL                             R9 3 -1
+      142 RETURN                           R9 -1
 
 PROTO_15:
         0 DUPTABLE                         R2 K1 [{"RootInstance"}]

@@ -1,10 +1,8 @@
 PROTO_0:
         0 GETUPVAL                         R0 0
-        1 JUMPIFNOT                        R0 ; [+4]
-        2 GETUPVAL                         R0 0
-        3 NAMECALL                         R0 R0 K0 ["unmount"]
-        5 CALL                             R0 1 0
-        6 RETURN                           R0 0
+        1 NAMECALL                         R0 R0 K0 ["unmount"]
+        3 CALL                             R0 1 0
+        4 RETURN                           R0 0
 
 PROTO_1:
         0 GETIMPORT                        R2 K1 [require]
@@ -28,21 +26,24 @@ PROTO_1:
        28 SETTABLEKS                       R0 R7 K8 ["Plugin"]
        30 SETTABLEKS                       R1 R7 K9 ["PluginLoaderContext"]
        32 CALL                             R5 2 1
-       33 GETIMPORT                        R6 K13 [Instance.new]
-       35 LOADK                            R7 K14 ["Frame"]
-       36 CALL                             R6 1 1
-       37 GETTABLEKS                       R7 R3 K15 ["createRoot"]
-       39 MOVE                             R8 R6
-       40 CALL                             R7 1 1
-       41 MOVE                             R10 R5
-       42 NAMECALL                         R8 R7 K16 ["render"]
-       44 CALL                             R8 2 0
-       45 GETTABLEKS                       R8 R0 K17 ["Unloading"]
-       47 NEWCLOSURE                       R10 P0
-       48 CAPTURE                          VAL R7
-       49 NAMECALL                         R8 R8 K18 ["Connect"]
-       51 CALL                             R8 2 0
-       52 RETURN                           R0 0
+       33 GETTABLEKS                       R6 R1 K11 ["mainDockWidget"]
+       35 FASTCALL2K                       ASSERT R6 K12 ; [+5]
+       37 MOVE                             R8 R6
+       38 LOADK                            R9 K12 ["PluginLoader did not create a dock widget"]
+       39 GETIMPORT                        R7 K14 [assert]
+       41 CALL                             R7 2 0
+       42 GETTABLEKS                       R7 R3 K15 ["createRoot"]
+       44 MOVE                             R8 R6
+       45 CALL                             R7 1 1
+       46 MOVE                             R10 R5
+       47 NAMECALL                         R8 R7 K16 ["render"]
+       49 CALL                             R8 2 0
+       50 GETTABLEKS                       R8 R0 K17 ["Unloading"]
+       52 NEWCLOSURE                       R10 P0
+       53 CAPTURE                          VAL R7
+       54 NAMECALL                         R8 R8 K18 ["Connect"]
+       56 CALL                             R8 2 0
+       57 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0

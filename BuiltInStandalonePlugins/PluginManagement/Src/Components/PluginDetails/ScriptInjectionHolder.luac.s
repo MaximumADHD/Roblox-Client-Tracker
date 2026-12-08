@@ -99,19 +99,17 @@ PROTO_5:
        45 CAPTURE                          VAL R3
        46 SETTABLEKS                       R12 R11 K25 ["OnClick"]
        48 SETTABLEKS                       R4 R11 K26 ["Selected"]
-       50 GETIMPORT                        R12 K10 [UDim2.new]
-       52 LOADN                            R13 0
-       53 GETUPVAL                         R14 2
-       54 GETTABLEKS                       R14 R14 K28 ["TOGGLE_BUTTON_WIDTH"]
-       56 LOADN                            R15 0
-       57 GETUPVAL                         R16 2
-       58 GETTABLEKS                       R16 R16 K29 ["TOGGLE_BUTTON_HEIGHT"]
-       60 CALL                             R12 4 1
-       61 SETTABLEKS                       R12 R11 K5 ["Size"]
-       63 CALL                             R9 2 1
-       64 SETTABLEKS                       R9 R8 K12 ["ToggleButton"]
-       66 CALL                             R5 3 -1
-       67 RETURN                           R5 -1
+       50 GETIMPORT                        R12 K29 [UDim2.fromOffset]
+       52 GETUPVAL                         R13 2
+       53 GETTABLEKS                       R13 R13 K30 ["TOGGLE_BUTTON_WIDTH"]
+       55 GETUPVAL                         R14 2
+       56 GETTABLEKS                       R14 R14 K31 ["TOGGLE_BUTTON_HEIGHT"]
+       58 CALL                             R12 2 1
+       59 SETTABLEKS                       R12 R11 K5 ["Size"]
+       61 CALL                             R9 2 1
+       62 SETTABLEKS                       R9 R8 K12 ["ToggleButton"]
+       64 CALL                             R5 3 -1
+       65 RETURN                           R5 -1
 
 PROTO_6:
         0 GETTABLEKS                       R1 R0 K0 ["props"]

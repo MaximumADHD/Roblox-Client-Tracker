@@ -924,23 +924,21 @@ PROTO_27:
        64 SETTABLEKS                       R4 R13 K5 ["Size"]
        66 SETTABLEKS                       R7 R13 K20 ["Width"]
        68 SETTABLEKS                       R8 R13 K10 ["LayoutOrder"]
-       70 GETIMPORT                        R14 K30 [UDim2.new]
-       72 LOADN                            R15 0
-       73 GETTABLEKS                       R17 R0 K1 ["maxTrackWidth"]
-       75 GETUPVAL                         R18 0
-       76 GETTABLEKS                       R18 R18 K31 ["TRACKLIST_RIGHT_PADDING"]
-       78 ADD                              R16 R17 R18
-       79 LOADN                            R17 0
-       80 LOADN                            R18 0
-       81 CALL                             R14 4 1
-       82 SETTABLEKS                       R14 R13 K22 ["CanvasSize"]
-       84 GETTABLEKS                       R14 R0 K32 ["wheelTick"]
-       86 SETTABLEKS                       R14 R13 K25 ["OnWheelTick"]
-       88 GETTABLEKS                       R14 R0 K33 ["sizeChanged"]
-       90 SETTABLEKS                       R14 R13 K26 ["OnSizeChanged"]
-       92 MOVE                             R14 R10
-       93 CALL                             R11 3 -1
-       94 RETURN                           R11 -1
+       70 GETIMPORT                        R14 K30 [UDim2.fromOffset]
+       72 GETTABLEKS                       R16 R0 K1 ["maxTrackWidth"]
+       74 GETUPVAL                         R17 0
+       75 GETTABLEKS                       R17 R17 K31 ["TRACKLIST_RIGHT_PADDING"]
+       77 ADD                              R15 R16 R17
+       78 LOADN                            R16 0
+       79 CALL                             R14 2 1
+       80 SETTABLEKS                       R14 R13 K22 ["CanvasSize"]
+       82 GETTABLEKS                       R14 R0 K32 ["wheelTick"]
+       84 SETTABLEKS                       R14 R13 K25 ["OnWheelTick"]
+       86 GETTABLEKS                       R14 R0 K33 ["sizeChanged"]
+       88 SETTABLEKS                       R14 R13 K26 ["OnSizeChanged"]
+       90 MOVE                             R14 R10
+       91 CALL                             R11 3 -1
+       92 RETURN                           R11 -1
 
 PROTO_28:
         0 GETTABLEKS                       R2 R0 K0 ["Status"]

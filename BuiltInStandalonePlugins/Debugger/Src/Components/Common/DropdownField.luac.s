@@ -193,47 +193,45 @@ PROTO_5:
       103 CALL                             R10 2 1
       104 SETTABLEKS                       R10 R9 K14 ["CheckboxView"]
       106 LOADB                            R10 0
-      107 JUMPIFNOTEQKN                    R1 K18 [1] ; [+26]
+      107 JUMPIFNOTEQKN                    R1 K18 [1] ; [+24]
       109 GETUPVAL                         R10 1
       110 GETTABLEKS                       R10 R10 K3 ["createElement"]
       112 GETUPVAL                         R11 4
       113 DUPTABLE                         R12 K36 [{["LayoutOrder"] = 2, ["Position"], ["DominantAxis"], ["Style"], ["Stylizer"]}]
-      114 GETIMPORT                        R13 K39 [UDim2.new]
+      114 GETIMPORT                        R13 K39 [UDim2.fromScale]
       116 LOADK                            R14 K40 [0.5]
-      117 LOADN                            R15 0
-      118 LOADN                            R16 1
-      119 LOADN                            R17 0
-      120 CALL                             R13 4 1
-      121 SETTABLEKS                       R13 R12 K34 ["Position"]
-      123 GETIMPORT                        R13 K42 [Enum.DominantAxis.Width]
-      125 SETTABLEKS                       R13 R12 K35 ["DominantAxis"]
-      127 GETTABLEKS                       R13 R5 K43 ["Separator"]
-      129 SETTABLEKS                       R13 R12 K2 ["Style"]
-      131 SETTABLEKS                       R5 R12 K6 ["Stylizer"]
-      133 CALL                             R10 2 1
-      134 SETTABLEKS                       R10 R9 K15 ["SeparatorView"]
-      136 GETUPVAL                         R10 0
-      137 GETTABLEKS                       R10 R10 K0 ["props"]
-      139 GETTABLEKS                       R10 R10 K44 ["Tooltips"]
-      141 JUMPIFNOT                        R10 ; [+21]
-      142 GETUPVAL                         R11 0
-      143 GETTABLEKS                       R11 R11 K0 ["props"]
-      145 GETTABLEKS                       R11 R11 K44 ["Tooltips"]
-      147 GETTABLE                         R10 R11 R1
-      148 JUMPIFNOT                        R10 ; [+14]
-      149 GETUPVAL                         R10 1
-      150 GETTABLEKS                       R10 R10 K3 ["createElement"]
-      152 GETUPVAL                         R11 5
-      153 DUPTABLE                         R12 K45 [{"Text"}]
-      154 GETUPVAL                         R14 0
-      155 GETTABLEKS                       R14 R14 K0 ["props"]
-      157 GETTABLEKS                       R14 R14 K44 ["Tooltips"]
-      159 GETTABLE                         R13 R14 R1
-      160 SETTABLEKS                       R13 R12 K22 ["Text"]
-      162 CALL                             R10 2 1
-      163 SETTABLEKS                       R10 R9 K16 ["Tooltip"]
-      165 CALL                             R6 3 -1
-      166 RETURN                           R6 -1
+      117 LOADN                            R15 1
+      118 CALL                             R13 2 1
+      119 SETTABLEKS                       R13 R12 K34 ["Position"]
+      121 GETIMPORT                        R13 K42 [Enum.DominantAxis.Width]
+      123 SETTABLEKS                       R13 R12 K35 ["DominantAxis"]
+      125 GETTABLEKS                       R13 R5 K43 ["Separator"]
+      127 SETTABLEKS                       R13 R12 K2 ["Style"]
+      129 SETTABLEKS                       R5 R12 K6 ["Stylizer"]
+      131 CALL                             R10 2 1
+      132 SETTABLEKS                       R10 R9 K15 ["SeparatorView"]
+      134 GETUPVAL                         R10 0
+      135 GETTABLEKS                       R10 R10 K0 ["props"]
+      137 GETTABLEKS                       R10 R10 K44 ["Tooltips"]
+      139 JUMPIFNOT                        R10 ; [+21]
+      140 GETUPVAL                         R11 0
+      141 GETTABLEKS                       R11 R11 K0 ["props"]
+      143 GETTABLEKS                       R11 R11 K44 ["Tooltips"]
+      145 GETTABLE                         R10 R11 R1
+      146 JUMPIFNOT                        R10 ; [+14]
+      147 GETUPVAL                         R10 1
+      148 GETTABLEKS                       R10 R10 K3 ["createElement"]
+      150 GETUPVAL                         R11 5
+      151 DUPTABLE                         R12 K45 [{"Text"}]
+      152 GETUPVAL                         R14 0
+      153 GETTABLEKS                       R14 R14 K0 ["props"]
+      155 GETTABLEKS                       R14 R14 K44 ["Tooltips"]
+      157 GETTABLE                         R13 R14 R1
+      158 SETTABLEKS                       R13 R12 K22 ["Text"]
+      160 CALL                             R10 2 1
+      161 SETTABLEKS                       R10 R9 K16 ["Tooltip"]
+      163 CALL                             R6 3 -1
+      164 RETURN                           R6 -1
 
 PROTO_6:
         0 DUPTABLE                         R1 K2 [{[1] = True}]
@@ -414,90 +412,84 @@ PROTO_11:
       181 SETTABLEKS                       R11 R10 K33 ["LayoutOrder"]
       183 DUPTABLE                         R11 K42 [{"IconView", "HamburgerIconView", "ButtonView", "DropdownView"}]
       184 GETTABLEKS                       R12 R1 K3 ["ShouldShowDropdownIcon"]
-      186 JUMPIFNOT                        R12 ; [+27]
+      186 JUMPIFNOT                        R12 ; [+25]
       187 GETUPVAL                         R12 2
       188 GETTABLEKS                       R12 R12 K31 ["createElement"]
       190 GETUPVAL                         R13 4
       191 DUPTABLE                         R14 K47 [{["Size"], ["LeftIcon"] = "rbxasset://textures/Debugger/Breakpoints/filter.png", ["TooltipText"], ["OnClick"]}]
-      192 GETIMPORT                        R15 K37 [UDim2.new]
-      194 LOADN                            R16 0
-      195 GETUPVAL                         R17 0
-      196 GETTABLEKS                       R17 R17 K22 ["BUTTON_SIZE"]
-      198 LOADN                            R18 0
-      199 GETUPVAL                         R19 0
-      200 GETTABLEKS                       R19 R19 K22 ["BUTTON_SIZE"]
-      202 CALL                             R15 4 1
-      203 SETTABLEKS                       R15 R14 K32 ["Size"]
-      205 GETTABLEKS                       R15 R1 K48 ["Tooltip"]
-      207 SETTABLEKS                       R15 R14 K45 ["TooltipText"]
-      209 GETTABLEKS                       R15 R0 K49 ["openMenu"]
-      211 SETTABLEKS                       R15 R14 K46 ["OnClick"]
-      213 CALL                             R12 2 1
-      214 SETTABLEKS                       R12 R11 K38 ["IconView"]
-      216 GETTABLEKS                       R12 R1 K4 ["HamburgerMenu"]
-      218 JUMPIFNOT                        R12 ; [+23]
-      219 GETUPVAL                         R12 2
-      220 GETTABLEKS                       R12 R12 K31 ["createElement"]
-      222 GETUPVAL                         R13 4
-      223 DUPTABLE                         R14 K53 [{["Size"], ["LeftIcon"] = "rbxasset://textures/Debugger/Breakpoints/MoreButton.png", ["OnClick"], ["BackgroundStyle"] = "Box"}]
-      224 GETIMPORT                        R15 K37 [UDim2.new]
-      226 LOADN                            R16 0
+      192 GETIMPORT                        R15 K49 [UDim2.fromOffset]
+      194 GETUPVAL                         R16 0
+      195 GETTABLEKS                       R16 R16 K22 ["BUTTON_SIZE"]
+      197 GETUPVAL                         R17 0
+      198 GETTABLEKS                       R17 R17 K22 ["BUTTON_SIZE"]
+      200 CALL                             R15 2 1
+      201 SETTABLEKS                       R15 R14 K32 ["Size"]
+      203 GETTABLEKS                       R15 R1 K50 ["Tooltip"]
+      205 SETTABLEKS                       R15 R14 K45 ["TooltipText"]
+      207 GETTABLEKS                       R15 R0 K51 ["openMenu"]
+      209 SETTABLEKS                       R15 R14 K46 ["OnClick"]
+      211 CALL                             R12 2 1
+      212 SETTABLEKS                       R12 R11 K38 ["IconView"]
+      214 GETTABLEKS                       R12 R1 K4 ["HamburgerMenu"]
+      216 JUMPIFNOT                        R12 ; [+21]
+      217 GETUPVAL                         R12 2
+      218 GETTABLEKS                       R12 R12 K31 ["createElement"]
+      220 GETUPVAL                         R13 4
+      221 DUPTABLE                         R14 K55 [{["Size"], ["LeftIcon"] = "rbxasset://textures/Debugger/Breakpoints/MoreButton.png", ["OnClick"], ["BackgroundStyle"] = "Box"}]
+      222 GETIMPORT                        R15 K49 [UDim2.fromOffset]
+      224 GETUPVAL                         R16 0
+      225 GETTABLEKS                       R16 R16 K22 ["BUTTON_SIZE"]
       227 GETUPVAL                         R17 0
       228 GETTABLEKS                       R17 R17 K22 ["BUTTON_SIZE"]
-      230 LOADN                            R18 0
-      231 GETUPVAL                         R19 0
-      232 GETTABLEKS                       R19 R19 K22 ["BUTTON_SIZE"]
-      234 CALL                             R15 4 1
-      235 SETTABLEKS                       R15 R14 K32 ["Size"]
-      237 GETTABLEKS                       R15 R0 K49 ["openMenu"]
-      239 SETTABLEKS                       R15 R14 K46 ["OnClick"]
-      241 CALL                             R12 2 1
-      242 SETTABLEKS                       R12 R11 K39 ["HamburgerIconView"]
-      244 MOVE                             R12 R4
-      245 JUMPIFNOT                        R12 ; [+35]
-      246 GETUPVAL                         R12 2
-      247 GETTABLEKS                       R12 R12 K31 ["createElement"]
-      249 GETUPVAL                         R13 5
-      250 DUPTABLE                         R14 K59 [{["Text"], ["TextSize"], ["Font"], ["Size"], ["Stylizer"], ["BorderSizePixel"] = 0, ["OnClick"], ["Tooltip"]}]
-      251 SETTABLEKS                       R5 R14 K54 ["Text"]
-      253 GETTABLEKS                       R15 R2 K55 ["TextSize"]
-      255 SETTABLEKS                       R15 R14 K55 ["TextSize"]
-      257 GETTABLEKS                       R15 R2 K56 ["Font"]
-      259 SETTABLEKS                       R15 R14 K56 ["Font"]
-      261 GETIMPORT                        R15 K37 [UDim2.new]
-      263 LOADN                            R16 1
-      264 LOADN                            R17 0
-      265 LOADN                            R18 1
-      266 LOADN                            R19 0
-      267 CALL                             R15 4 1
-      268 SETTABLEKS                       R15 R14 K32 ["Size"]
-      270 SETTABLEKS                       R2 R14 K57 ["Stylizer"]
-      272 GETTABLEKS                       R15 R0 K49 ["openMenu"]
-      274 SETTABLEKS                       R15 R14 K46 ["OnClick"]
-      276 GETTABLEKS                       R15 R1 K48 ["Tooltip"]
-      278 SETTABLEKS                       R15 R14 K48 ["Tooltip"]
-      280 CALL                             R12 2 1
-      281 SETTABLEKS                       R12 R11 K40 ["ButtonView"]
-      283 GETUPVAL                         R12 2
-      284 GETTABLEKS                       R12 R12 K31 ["createElement"]
-      286 GETUPVAL                         R13 6
-      287 DUPTABLE                         R14 K65 [{"Width", "Hide", "Items", "OnFocusLost", "OnRenderItem", "Stylizer"}]
-      288 GETTABLEKS                       R15 R1 K21 ["DropdownWidth"]
-      290 SETTABLEKS                       R15 R14 K60 ["Width"]
-      292 GETTABLEKS                       R16 R0 K66 ["state"]
-      294 GETTABLEKS                       R16 R16 K67 ["isOpen"]
-      296 NOT                              R15 R16
-      297 SETTABLEKS                       R15 R14 K61 ["Hide"]
-      299 SETTABLEKS                       R7 R14 K62 ["Items"]
-      301 GETTABLEKS                       R15 R0 K68 ["closeMenu"]
-      303 SETTABLEKS                       R15 R14 K63 ["OnFocusLost"]
-      305 GETTABLEKS                       R15 R0 K69 ["onRenderItem"]
-      307 SETTABLEKS                       R15 R14 K64 ["OnRenderItem"]
-      309 SETTABLEKS                       R2 R14 K57 ["Stylizer"]
-      311 CALL                             R12 2 1
-      312 SETTABLEKS                       R12 R11 K41 ["DropdownView"]
-      314 CALL                             R8 3 -1
-      315 RETURN                           R8 -1
+      230 CALL                             R15 2 1
+      231 SETTABLEKS                       R15 R14 K32 ["Size"]
+      233 GETTABLEKS                       R15 R0 K51 ["openMenu"]
+      235 SETTABLEKS                       R15 R14 K46 ["OnClick"]
+      237 CALL                             R12 2 1
+      238 SETTABLEKS                       R12 R11 K39 ["HamburgerIconView"]
+      240 MOVE                             R12 R4
+      241 JUMPIFNOT                        R12 ; [+33]
+      242 GETUPVAL                         R12 2
+      243 GETTABLEKS                       R12 R12 K31 ["createElement"]
+      245 GETUPVAL                         R13 5
+      246 DUPTABLE                         R14 K61 [{["Text"], ["TextSize"], ["Font"], ["Size"], ["Stylizer"], ["BorderSizePixel"] = 0, ["OnClick"], ["Tooltip"]}]
+      247 SETTABLEKS                       R5 R14 K56 ["Text"]
+      249 GETTABLEKS                       R15 R2 K57 ["TextSize"]
+      251 SETTABLEKS                       R15 R14 K57 ["TextSize"]
+      253 GETTABLEKS                       R15 R2 K58 ["Font"]
+      255 SETTABLEKS                       R15 R14 K58 ["Font"]
+      257 GETIMPORT                        R15 K63 [UDim2.fromScale]
+      259 LOADN                            R16 1
+      260 LOADN                            R17 1
+      261 CALL                             R15 2 1
+      262 SETTABLEKS                       R15 R14 K32 ["Size"]
+      264 SETTABLEKS                       R2 R14 K59 ["Stylizer"]
+      266 GETTABLEKS                       R15 R0 K51 ["openMenu"]
+      268 SETTABLEKS                       R15 R14 K46 ["OnClick"]
+      270 GETTABLEKS                       R15 R1 K50 ["Tooltip"]
+      272 SETTABLEKS                       R15 R14 K50 ["Tooltip"]
+      274 CALL                             R12 2 1
+      275 SETTABLEKS                       R12 R11 K40 ["ButtonView"]
+      277 GETUPVAL                         R12 2
+      278 GETTABLEKS                       R12 R12 K31 ["createElement"]
+      280 GETUPVAL                         R13 6
+      281 DUPTABLE                         R14 K69 [{"Width", "Hide", "Items", "OnFocusLost", "OnRenderItem", "Stylizer"}]
+      282 GETTABLEKS                       R15 R1 K21 ["DropdownWidth"]
+      284 SETTABLEKS                       R15 R14 K64 ["Width"]
+      286 GETTABLEKS                       R16 R0 K70 ["state"]
+      288 GETTABLEKS                       R16 R16 K71 ["isOpen"]
+      290 NOT                              R15 R16
+      291 SETTABLEKS                       R15 R14 K65 ["Hide"]
+      293 SETTABLEKS                       R7 R14 K66 ["Items"]
+      295 GETTABLEKS                       R15 R0 K72 ["closeMenu"]
+      297 SETTABLEKS                       R15 R14 K67 ["OnFocusLost"]
+      299 GETTABLEKS                       R15 R0 K73 ["onRenderItem"]
+      301 SETTABLEKS                       R15 R14 K68 ["OnRenderItem"]
+      303 SETTABLEKS                       R2 R14 K59 ["Stylizer"]
+      305 CALL                             R12 2 1
+      306 SETTABLEKS                       R12 R11 K41 ["DropdownView"]
+      308 CALL                             R8 3 -1
+      309 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

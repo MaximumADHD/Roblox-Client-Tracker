@@ -161,190 +161,188 @@ PROTO_0:
       232 GETUPVAL                         R5 4
       233 GETTABLEKS                       R5 R5 K66 ["DimmedText"]
       235 SETTABLEKS                       R5 R4 K67 ["RenamePlaceholderColor"]
-      237 GETIMPORT                        R5 K69 [UDim2.new]
-      239 LOADN                            R6 0
-      240 MOVE                             R7 R2
-      241 LOADN                            R8 0
-      242 LOADN                            R9 34
-      243 CALL                             R5 4 1
-      244 SETTABLEKS                       R5 R4 K70 ["AddGroupInternalButtonSize"]
-      246 SETTABLEKS                       R3 R4 K3 ["ScrollBarThickness"]
-      248 DUPTABLE                         R5 K75 [{["GroupSetMembershipButtonWidth"] = 36, ["GroupNameLabelSize"], ["CursorGroupNameLabelSize"]}]
-      249 GETIMPORT                        R6 K69 [UDim2.new]
-      251 LOADN                            R7 1
-      252 LOADN                            R8 -36
-      253 LOADN                            R9 1
-      254 LOADN                            R10 -2
-      255 CALL                             R6 4 1
-      256 SETTABLEKS                       R6 R5 K73 ["GroupNameLabelSize"]
-      258 GETIMPORT                        R6 K69 [UDim2.new]
-      260 LOADN                            R7 1
-      261 LOADN                            R8 0
-      262 LOADN                            R9 1
-      263 LOADN                            R10 -2
-      264 CALL                             R6 4 1
-      265 SETTABLEKS                       R6 R5 K74 ["CursorGroupNameLabelSize"]
-      267 SETTABLEKS                       R5 R4 K76 ["GroupLabelStyle"]
-      269 DUPTABLE                         R5 K77 [{"Padding"}]
-      270 DUPTABLE                         R6 K83 [{["Top"] = 1, ["Bottom"] = 1, ["Left"] = 1, ["Right"] = 1}]
-      271 SETTABLEKS                       R6 R5 K41 ["Padding"]
-      273 SETTABLEKS                       R5 R4 K84 ["GroupLabelColumn"]
-      275 DUPTABLE                         R5 K87 [{"Padding", "ScrollingFrameSize", "ScrollingFramePadding"}]
-      276 DUPTABLE                         R6 K89 [{["Top"] = 1, ["Bottom"] = 1, ["Left"] = 2, ["Right"]}]
-      277 SETTABLEKS                       R3 R6 K82 ["Right"]
-      279 SETTABLEKS                       R6 R5 K41 ["Padding"]
-      281 GETIMPORT                        R6 K69 [UDim2.new]
-      283 LOADN                            R7 1
-      284 GETUPVAL                         R10 0
-      285 GETTABLEKS                       R10 R10 K90 ["GroupRowWidth"]
-      287 MINUS                            R9 R10
-      288 ADDK                             R8 R9 K79 [1]
-      289 LOADN                            R9 0
-      290 GETUPVAL                         R10 0
-      291 GETTABLEKS                       R10 R10 K0 ["GroupRowHeight"]
-      293 CALL                             R6 4 1
-      294 SETTABLEKS                       R6 R5 K85 ["ScrollingFrameSize"]
-      296 DUPTABLE                         R6 K91 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 0, ["Right"]}]
-      297 SETTABLEKS                       R3 R6 K82 ["Right"]
-      299 SETTABLEKS                       R6 R5 K86 ["ScrollingFramePadding"]
-      301 SETTABLEKS                       R5 R4 K92 ["TableHeader"]
-      303 DUPTABLE                         R5 K94 [{"Padding", "LabelPanePadding"}]
-      304 DUPTABLE                         R6 K95 [{["Top"] = 1, ["Bottom"] = 1, ["Left"] = 2, ["Right"] = 0}]
-      305 SETTABLEKS                       R6 R5 K41 ["Padding"]
-      307 DUPTABLE                         R6 K98 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 12, ["right"] = 0}]
-      308 SETTABLEKS                       R6 R5 K93 ["LabelPanePadding"]
-      310 SETTABLEKS                       R5 R4 K99 ["ListHeader"]
-      312 DUPTABLE                         R5 K103 [{"MiddlePaneSize", "GridFrameSize", "ListFrameSize"}]
-      313 GETIMPORT                        R6 K69 [UDim2.new]
-      315 LOADN                            R7 1
-      316 LOADN                            R8 0
-      317 LOADN                            R9 1
-      318 MINUS                            R12 R0
-      319 MULK                             R11 R12 K88 [2]
-      320 MULK                             R12 R1 K88 [2]
-      321 SUB                              R10 R11 R12
-      322 CALL                             R6 4 1
-      323 SETTABLEKS                       R6 R5 K100 ["MiddlePaneSize"]
-      325 GETIMPORT                        R6 K69 [UDim2.new]
-      327 LOADN                            R7 1
-      328 GETUPVAL                         R9 0
-      329 GETTABLEKS                       R9 R9 K90 ["GroupRowWidth"]
-      331 MINUS                            R8 R9
-      332 LOADN                            R9 1
-      333 LOADN                            R10 0
-      334 CALL                             R6 4 1
-      335 SETTABLEKS                       R6 R5 K101 ["GridFrameSize"]
-      337 GETIMPORT                        R6 K69 [UDim2.new]
-      339 LOADN                            R7 1
-      340 GETUPVAL                         R10 0
-      341 GETTABLEKS                       R10 R10 K90 ["GroupRowWidth"]
-      343 MINUS                            R9 R10
-      344 SUB                              R8 R9 R3
-      345 LOADN                            R9 1
-      346 LOADN                            R10 0
-      347 CALL                             R6 4 1
-      348 SETTABLEKS                       R6 R5 K102 ["ListFrameSize"]
-      350 SETTABLEKS                       R5 R4 K104 ["MainView"]
-      352 DUPTABLE                         R5 K107 [{"MainPanePadding", "UnselectedViewPadding"}]
-      353 DUPTABLE                         R6 K110 [{["Top"] = 2, ["Bottom"] = 5, ["Left"] = 4, ["Right"] = 4}]
-      354 SETTABLEKS                       R6 R5 K105 ["MainPanePadding"]
-      356 SETTABLEKS                       R3 R5 K106 ["UnselectedViewPadding"]
-      358 SETTABLEKS                       R5 R4 K111 ["GroupListView"]
-      360 GETUPVAL                         R5 3
-      361 GETTABLEKS                       R5 R5 K6 ["join"]
-      363 GETUPVAL                         R6 2
-      364 GETTABLEKS                       R6 R6 K112 ["TableRow"]
-      366 DUPTABLE                         R7 K118 [{"Border", "BackgroundOdd", "BackgroundEven", "CheckboxUncheckedImage", "CheckboxCheckedImage", "NoCheckboxPanelColor"}]
-      367 GETUPVAL                         R8 4
-      368 GETTABLEKS                       R8 R8 K12 ["SubBackground"]
-      370 SETTABLEKS                       R8 R7 K13 ["Border"]
-      372 GETUPVAL                         R8 4
-      373 GETTABLEKS                       R8 R8 K34 ["MainBackground"]
-      375 SETTABLEKS                       R8 R7 K113 ["BackgroundOdd"]
-      377 GETUPVAL                         R8 4
-      378 GETTABLEKS                       R8 R8 K119 ["SubBackground2"]
-      380 SETTABLEKS                       R8 R7 K114 ["BackgroundEven"]
-      382 GETUPVAL                         R8 4
-      383 GETTABLEKS                       R8 R8 K115 ["CheckboxUncheckedImage"]
-      385 SETTABLEKS                       R8 R7 K115 ["CheckboxUncheckedImage"]
-      387 GETUPVAL                         R8 4
-      388 GETTABLEKS                       R8 R8 K116 ["CheckboxCheckedImage"]
-      390 SETTABLEKS                       R8 R7 K116 ["CheckboxCheckedImage"]
-      392 GETUPVAL                         R8 4
-      393 GETTABLEKS                       R8 R8 K14 ["ForegroundMain"]
-      395 SETTABLEKS                       R8 R7 K117 ["NoCheckboxPanelColor"]
-      397 CALL                             R5 2 1
-      398 SETTABLEKS                       R5 R4 K120 ["CollisionCheckbox"]
-      400 DUPTABLE                         R5 K127 [{["Size"], ["Padding"], ["Spacing"], ["ButtonWidth"], ["ButtonHeight"] = 34, ["GroupButtonsPaneSize"], ["TextButtonPane"]}]
-      401 GETIMPORT                        R6 K69 [UDim2.new]
-      403 LOADN                            R7 1
-      404 LOADN                            R8 0
-      405 LOADN                            R9 0
-      406 MULK                             R11 R1 K88 [2]
-      407 ADD                              R10 R0 R11
-      408 CALL                             R6 4 1
-      409 SETTABLEKS                       R6 R5 K39 ["Size"]
-      411 SETTABLEKS                       R1 R5 K41 ["Padding"]
-      413 SETTABLEKS                       R1 R5 K121 ["Spacing"]
-      415 SETTABLEKS                       R2 R5 K122 ["ButtonWidth"]
-      417 GETIMPORT                        R6 K69 [UDim2.new]
-      419 LOADN                            R7 0
-      420 LOADN                            R8 63
-      421 LOADN                            R9 1
-      422 LOADN                            R10 0
-      423 CALL                             R6 4 1
-      424 SETTABLEKS                       R6 R5 K125 ["GroupButtonsPaneSize"]
-      426 DUPTABLE                         R6 K128 [{["Size"], ["Padding"] = 0, ["Spacing"]}]
-      427 GETIMPORT                        R7 K69 [UDim2.new]
-      429 LOADN                            R8 1
-      430 LOADN                            R9 -66
-      431 LOADN                            R10 1
-      432 LOADN                            R11 0
-      433 CALL                             R7 4 1
-      434 SETTABLEKS                       R7 R6 K39 ["Size"]
-      436 SETTABLEKS                       R1 R6 K121 ["Spacing"]
-      438 SETTABLEKS                       R6 R5 K126 ["TextButtonPane"]
-      440 SETTABLEKS                       R5 R4 K129 ["ControlsHeaderRow"]
-      442 DUPTABLE                         R5 K132 [{["DialogMinimumSize"], ["Padding"] = 5, ["Spacing"] = 5, ["WarningTextSize"]}]
-      443 GETIMPORT                        R6 K134 [Vector2.new]
-      445 LOADN                            R7 450
-      446 LOADN                            R8 200
-      447 CALL                             R6 2 1
-      448 SETTABLEKS                       R6 R5 K130 ["DialogMinimumSize"]
-      450 GETIMPORT                        R6 K69 [UDim2.new]
-      452 LOADN                            R7 1
-      453 LOADN                            R8 0
-      454 LOADN                            R9 1
-      455 LOADN                            R10 -60
-      456 CALL                             R6 4 1
-      457 SETTABLEKS                       R6 R5 K131 ["WarningTextSize"]
-      459 SETTABLEKS                       R5 R4 K135 ["GroupRenameDialog"]
-      461 DUPTABLE                         R5 K136 [{"DialogMinimumSize"}]
-      462 GETIMPORT                        R6 K134 [Vector2.new]
-      464 LOADN                            R7 450
-      465 LOADN                            R8 100
-      466 CALL                             R6 2 1
-      467 SETTABLEKS                       R6 R5 K130 ["DialogMinimumSize"]
-      469 SETTABLEKS                       R5 R4 K137 ["CannotConfigureSelectionDialog"]
-      471 DUPTABLE                         R5 K145 [{["CornerRadius"], ["StrokeColor"], ["BackgroundColor"], ["BackgroundColorHoverDarkerMultiplier"] = 0.15, ["Padding"], ["LinePadding"] = 4, ["LineSpacing"] = 4}]
-      472 GETIMPORT                        R6 K147 [UDim.new]
-      474 LOADN                            R7 0
-      475 LOADN                            R8 4
-      476 CALL                             R6 2 1
-      477 SETTABLEKS                       R6 R5 K138 ["CornerRadius"]
-      479 GETIMPORT                        R6 K149 [Color3.new]
-      481 LOADN                            R7 1
-      482 LOADN                            R8 0
-      483 LOADN                            R9 0
-      484 CALL                             R6 3 1
-      485 SETTABLEKS                       R6 R5 K139 ["StrokeColor"]
-      487 GETUPVAL                         R6 4
-      488 GETTABLEKS                       R6 R6 K34 ["MainBackground"]
-      490 SETTABLEKS                       R6 R5 K140 ["BackgroundColor"]
-      492 DUPTABLE                         R6 K151 [{["Top"] = 2, ["Left"] = 4, ["Right"] = 4, ["Bottom"] = 6}]
-      493 SETTABLEKS                       R6 R5 K41 ["Padding"]
-      495 SETTABLEKS                       R5 R4 K152 ["CGEAlert"]
-      497 RETURN                           R4 1
+      237 GETIMPORT                        R5 K38 [UDim2.fromOffset]
+      239 MOVE                             R6 R2
+      240 LOADN                            R7 34
+      241 CALL                             R5 2 1
+      242 SETTABLEKS                       R5 R4 K68 ["AddGroupInternalButtonSize"]
+      244 SETTABLEKS                       R3 R4 K3 ["ScrollBarThickness"]
+      246 DUPTABLE                         R5 K73 [{["GroupSetMembershipButtonWidth"] = 36, ["GroupNameLabelSize"], ["CursorGroupNameLabelSize"]}]
+      247 GETIMPORT                        R6 K75 [UDim2.new]
+      249 LOADN                            R7 1
+      250 LOADN                            R8 -36
+      251 LOADN                            R9 1
+      252 LOADN                            R10 -2
+      253 CALL                             R6 4 1
+      254 SETTABLEKS                       R6 R5 K71 ["GroupNameLabelSize"]
+      256 GETIMPORT                        R6 K75 [UDim2.new]
+      258 LOADN                            R7 1
+      259 LOADN                            R8 0
+      260 LOADN                            R9 1
+      261 LOADN                            R10 -2
+      262 CALL                             R6 4 1
+      263 SETTABLEKS                       R6 R5 K72 ["CursorGroupNameLabelSize"]
+      265 SETTABLEKS                       R5 R4 K76 ["GroupLabelStyle"]
+      267 DUPTABLE                         R5 K77 [{"Padding"}]
+      268 DUPTABLE                         R6 K83 [{["Top"] = 1, ["Bottom"] = 1, ["Left"] = 1, ["Right"] = 1}]
+      269 SETTABLEKS                       R6 R5 K41 ["Padding"]
+      271 SETTABLEKS                       R5 R4 K84 ["GroupLabelColumn"]
+      273 DUPTABLE                         R5 K87 [{"Padding", "ScrollingFrameSize", "ScrollingFramePadding"}]
+      274 DUPTABLE                         R6 K89 [{["Top"] = 1, ["Bottom"] = 1, ["Left"] = 2, ["Right"]}]
+      275 SETTABLEKS                       R3 R6 K82 ["Right"]
+      277 SETTABLEKS                       R6 R5 K41 ["Padding"]
+      279 GETIMPORT                        R6 K75 [UDim2.new]
+      281 LOADN                            R7 1
+      282 GETUPVAL                         R10 0
+      283 GETTABLEKS                       R10 R10 K90 ["GroupRowWidth"]
+      285 MINUS                            R9 R10
+      286 ADDK                             R8 R9 K79 [1]
+      287 LOADN                            R9 0
+      288 GETUPVAL                         R10 0
+      289 GETTABLEKS                       R10 R10 K0 ["GroupRowHeight"]
+      291 CALL                             R6 4 1
+      292 SETTABLEKS                       R6 R5 K85 ["ScrollingFrameSize"]
+      294 DUPTABLE                         R6 K91 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 0, ["Right"]}]
+      295 SETTABLEKS                       R3 R6 K82 ["Right"]
+      297 SETTABLEKS                       R6 R5 K86 ["ScrollingFramePadding"]
+      299 SETTABLEKS                       R5 R4 K92 ["TableHeader"]
+      301 DUPTABLE                         R5 K94 [{"Padding", "LabelPanePadding"}]
+      302 DUPTABLE                         R6 K95 [{["Top"] = 1, ["Bottom"] = 1, ["Left"] = 2, ["Right"] = 0}]
+      303 SETTABLEKS                       R6 R5 K41 ["Padding"]
+      305 DUPTABLE                         R6 K98 [{["Top"] = 0, ["Bottom"] = 0, ["Left"] = 12, ["right"] = 0}]
+      306 SETTABLEKS                       R6 R5 K93 ["LabelPanePadding"]
+      308 SETTABLEKS                       R5 R4 K99 ["ListHeader"]
+      310 DUPTABLE                         R5 K103 [{"MiddlePaneSize", "GridFrameSize", "ListFrameSize"}]
+      311 GETIMPORT                        R6 K75 [UDim2.new]
+      313 LOADN                            R7 1
+      314 LOADN                            R8 0
+      315 LOADN                            R9 1
+      316 MINUS                            R12 R0
+      317 MULK                             R11 R12 K88 [2]
+      318 MULK                             R12 R1 K88 [2]
+      319 SUB                              R10 R11 R12
+      320 CALL                             R6 4 1
+      321 SETTABLEKS                       R6 R5 K100 ["MiddlePaneSize"]
+      323 GETIMPORT                        R6 K75 [UDim2.new]
+      325 LOADN                            R7 1
+      326 GETUPVAL                         R9 0
+      327 GETTABLEKS                       R9 R9 K90 ["GroupRowWidth"]
+      329 MINUS                            R8 R9
+      330 LOADN                            R9 1
+      331 LOADN                            R10 0
+      332 CALL                             R6 4 1
+      333 SETTABLEKS                       R6 R5 K101 ["GridFrameSize"]
+      335 GETIMPORT                        R6 K75 [UDim2.new]
+      337 LOADN                            R7 1
+      338 GETUPVAL                         R10 0
+      339 GETTABLEKS                       R10 R10 K90 ["GroupRowWidth"]
+      341 MINUS                            R9 R10
+      342 SUB                              R8 R9 R3
+      343 LOADN                            R9 1
+      344 LOADN                            R10 0
+      345 CALL                             R6 4 1
+      346 SETTABLEKS                       R6 R5 K102 ["ListFrameSize"]
+      348 SETTABLEKS                       R5 R4 K104 ["MainView"]
+      350 DUPTABLE                         R5 K107 [{"MainPanePadding", "UnselectedViewPadding"}]
+      351 DUPTABLE                         R6 K110 [{["Top"] = 2, ["Bottom"] = 5, ["Left"] = 4, ["Right"] = 4}]
+      352 SETTABLEKS                       R6 R5 K105 ["MainPanePadding"]
+      354 SETTABLEKS                       R3 R5 K106 ["UnselectedViewPadding"]
+      356 SETTABLEKS                       R5 R4 K111 ["GroupListView"]
+      358 GETUPVAL                         R5 3
+      359 GETTABLEKS                       R5 R5 K6 ["join"]
+      361 GETUPVAL                         R6 2
+      362 GETTABLEKS                       R6 R6 K112 ["TableRow"]
+      364 DUPTABLE                         R7 K118 [{"Border", "BackgroundOdd", "BackgroundEven", "CheckboxUncheckedImage", "CheckboxCheckedImage", "NoCheckboxPanelColor"}]
+      365 GETUPVAL                         R8 4
+      366 GETTABLEKS                       R8 R8 K12 ["SubBackground"]
+      368 SETTABLEKS                       R8 R7 K13 ["Border"]
+      370 GETUPVAL                         R8 4
+      371 GETTABLEKS                       R8 R8 K34 ["MainBackground"]
+      373 SETTABLEKS                       R8 R7 K113 ["BackgroundOdd"]
+      375 GETUPVAL                         R8 4
+      376 GETTABLEKS                       R8 R8 K119 ["SubBackground2"]
+      378 SETTABLEKS                       R8 R7 K114 ["BackgroundEven"]
+      380 GETUPVAL                         R8 4
+      381 GETTABLEKS                       R8 R8 K115 ["CheckboxUncheckedImage"]
+      383 SETTABLEKS                       R8 R7 K115 ["CheckboxUncheckedImage"]
+      385 GETUPVAL                         R8 4
+      386 GETTABLEKS                       R8 R8 K116 ["CheckboxCheckedImage"]
+      388 SETTABLEKS                       R8 R7 K116 ["CheckboxCheckedImage"]
+      390 GETUPVAL                         R8 4
+      391 GETTABLEKS                       R8 R8 K14 ["ForegroundMain"]
+      393 SETTABLEKS                       R8 R7 K117 ["NoCheckboxPanelColor"]
+      395 CALL                             R5 2 1
+      396 SETTABLEKS                       R5 R4 K120 ["CollisionCheckbox"]
+      398 DUPTABLE                         R5 K127 [{["Size"], ["Padding"], ["Spacing"], ["ButtonWidth"], ["ButtonHeight"] = 34, ["GroupButtonsPaneSize"], ["TextButtonPane"]}]
+      399 GETIMPORT                        R6 K75 [UDim2.new]
+      401 LOADN                            R7 1
+      402 LOADN                            R8 0
+      403 LOADN                            R9 0
+      404 MULK                             R11 R1 K88 [2]
+      405 ADD                              R10 R0 R11
+      406 CALL                             R6 4 1
+      407 SETTABLEKS                       R6 R5 K39 ["Size"]
+      409 SETTABLEKS                       R1 R5 K41 ["Padding"]
+      411 SETTABLEKS                       R1 R5 K121 ["Spacing"]
+      413 SETTABLEKS                       R2 R5 K122 ["ButtonWidth"]
+      415 GETIMPORT                        R6 K75 [UDim2.new]
+      417 LOADN                            R7 0
+      418 LOADN                            R8 63
+      419 LOADN                            R9 1
+      420 LOADN                            R10 0
+      421 CALL                             R6 4 1
+      422 SETTABLEKS                       R6 R5 K125 ["GroupButtonsPaneSize"]
+      424 DUPTABLE                         R6 K128 [{["Size"], ["Padding"] = 0, ["Spacing"]}]
+      425 GETIMPORT                        R7 K75 [UDim2.new]
+      427 LOADN                            R8 1
+      428 LOADN                            R9 -66
+      429 LOADN                            R10 1
+      430 LOADN                            R11 0
+      431 CALL                             R7 4 1
+      432 SETTABLEKS                       R7 R6 K39 ["Size"]
+      434 SETTABLEKS                       R1 R6 K121 ["Spacing"]
+      436 SETTABLEKS                       R6 R5 K126 ["TextButtonPane"]
+      438 SETTABLEKS                       R5 R4 K129 ["ControlsHeaderRow"]
+      440 DUPTABLE                         R5 K132 [{["DialogMinimumSize"], ["Padding"] = 5, ["Spacing"] = 5, ["WarningTextSize"]}]
+      441 GETIMPORT                        R6 K134 [Vector2.new]
+      443 LOADN                            R7 450
+      444 LOADN                            R8 200
+      445 CALL                             R6 2 1
+      446 SETTABLEKS                       R6 R5 K130 ["DialogMinimumSize"]
+      448 GETIMPORT                        R6 K75 [UDim2.new]
+      450 LOADN                            R7 1
+      451 LOADN                            R8 0
+      452 LOADN                            R9 1
+      453 LOADN                            R10 -60
+      454 CALL                             R6 4 1
+      455 SETTABLEKS                       R6 R5 K131 ["WarningTextSize"]
+      457 SETTABLEKS                       R5 R4 K135 ["GroupRenameDialog"]
+      459 DUPTABLE                         R5 K136 [{"DialogMinimumSize"}]
+      460 GETIMPORT                        R6 K134 [Vector2.new]
+      462 LOADN                            R7 450
+      463 LOADN                            R8 100
+      464 CALL                             R6 2 1
+      465 SETTABLEKS                       R6 R5 K130 ["DialogMinimumSize"]
+      467 SETTABLEKS                       R5 R4 K137 ["CannotConfigureSelectionDialog"]
+      469 DUPTABLE                         R5 K145 [{["CornerRadius"], ["StrokeColor"], ["BackgroundColor"], ["BackgroundColorHoverDarkerMultiplier"] = 0.15, ["Padding"], ["LinePadding"] = 4, ["LineSpacing"] = 4}]
+      470 GETIMPORT                        R6 K147 [UDim.new]
+      472 LOADN                            R7 0
+      473 LOADN                            R8 4
+      474 CALL                             R6 2 1
+      475 SETTABLEKS                       R6 R5 K138 ["CornerRadius"]
+      477 GETIMPORT                        R6 K149 [Color3.new]
+      479 LOADN                            R7 1
+      480 LOADN                            R8 0
+      481 LOADN                            R9 0
+      482 CALL                             R6 3 1
+      483 SETTABLEKS                       R6 R5 K139 ["StrokeColor"]
+      485 GETUPVAL                         R6 4
+      486 GETTABLEKS                       R6 R6 K34 ["MainBackground"]
+      488 SETTABLEKS                       R6 R5 K140 ["BackgroundColor"]
+      490 DUPTABLE                         R6 K151 [{["Top"] = 2, ["Left"] = 4, ["Right"] = 4, ["Bottom"] = 6}]
+      491 SETTABLEKS                       R6 R5 K41 ["Padding"]
+      493 SETTABLEKS                       R5 R4 K152 ["CGEAlert"]
+      495 RETURN                           R4 1
 
 PROTO_1:
         0 LOADNIL                          R1

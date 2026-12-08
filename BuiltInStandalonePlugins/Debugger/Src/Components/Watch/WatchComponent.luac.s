@@ -214,128 +214,118 @@ PROTO_9:
       106 GETUPVAL                         R16 3
       107 DUPTABLE                         R17 K48 [{["LayoutOrder"] = 1, ["Tabs"], ["Size"]}]
       108 SETTABLEKS                       R5 R17 K47 ["Tabs"]
-      110 GETIMPORT                        R18 K43 [UDim2.new]
+      110 GETIMPORT                        R18 K20 [UDim2.fromScale]
       112 LOADK                            R19 K49 [0.4]
-      113 LOADN                            R20 0
-      114 LOADN                            R21 1
-      115 LOADN                            R22 0
-      116 CALL                             R18 4 1
-      117 SETTABLEKS                       R18 R17 K21 ["Size"]
-      119 CALL                             R15 2 1
-      120 SETTABLEKS                       R15 R14 K44 ["TabView"]
-      122 GETUPVAL                         R15 1
-      123 GETTABLEKS                       R15 R15 K17 ["createElement"]
-      125 GETUPVAL                         R16 2
-      126 DUPTABLE                         R17 K54 [{["AnchorPoint"], ["Position"], ["Size"], ["LayoutOrder"] = 2, ["HorizontalAlignment"], ["Layout"], ["Spacing"] = 10}]
-      127 GETIMPORT                        R18 K56 [Vector2.new]
-      129 LOADN                            R19 1
-      130 LOADN                            R20 0
-      131 CALL                             R18 2 1
-      132 SETTABLEKS                       R18 R17 K50 ["AnchorPoint"]
-      134 GETIMPORT                        R18 K43 [UDim2.new]
-      136 LOADN                            R19 1
-      137 LOADN                            R20 0
-      138 LOADN                            R21 0
-      139 LOADN                            R22 0
-      140 CALL                             R18 4 1
-      141 SETTABLEKS                       R18 R17 K51 ["Position"]
-      143 GETIMPORT                        R18 K43 [UDim2.new]
-      145 LOADK                            R19 K57 [0.6]
-      146 LOADN                            R20 0
-      147 LOADN                            R21 1
-      148 LOADN                            R22 0
-      149 CALL                             R18 4 1
-      150 SETTABLEKS                       R18 R17 K21 ["Size"]
-      152 GETIMPORT                        R18 K59 [Enum.HorizontalAlignment.Right]
-      154 SETTABLEKS                       R18 R17 K52 ["HorizontalAlignment"]
-      156 GETIMPORT                        R18 K61 [Enum.FillDirection.Horizontal]
-      158 SETTABLEKS                       R18 R17 K28 ["Layout"]
-      160 DUPTABLE                         R18 K65 [{"ScopeDropdownView", "SearchBarView", "ColumnsDropdownView"}]
-      161 GETTABLEKS                       R19 R1 K66 ["IsVariablesTab"]
-      163 JUMPIFNOT                        R19 ; [+31]
-      164 GETTABLEKS                       R20 R0 K67 ["state"]
-      166 GETTABLEKS                       R20 R20 K68 ["shouldShowDropdown"]
-      168 JUMPIF                           R20 ; [+5]
-      169 GETTABLEKS                       R19 R0 K67 ["state"]
-      171 GETTABLEKS                       R19 R19 K69 ["shouldShowDropdownIcon"]
-      173 JUMPIFNOT                        R19 ; [+21]
-      174 GETUPVAL                         R19 1
-      175 GETTABLEKS                       R19 R19 K17 ["createElement"]
-      177 GETUPVAL                         R20 4
-      178 DUPTABLE                         R21 K71 [{["LayoutOrder"] = 1, ["Size"], ["ShouldShowDropdownIcon"]}]
-      179 GETIMPORT                        R22 K43 [UDim2.new]
-      181 LOADK                            R23 K49 [0.4]
-      182 LOADN                            R24 0
-      183 LOADN                            R25 1
-      184 LOADN                            R26 0
-      185 CALL                             R22 4 1
-      186 SETTABLEKS                       R22 R21 K21 ["Size"]
-      188 GETTABLEKS                       R22 R0 K67 ["state"]
-      190 GETTABLEKS                       R22 R22 K69 ["shouldShowDropdownIcon"]
-      192 SETTABLEKS                       R22 R21 K70 ["ShouldShowDropdownIcon"]
-      194 CALL                             R19 2 1
-      195 SETTABLEKS                       R19 R18 K62 ["ScopeDropdownView"]
-      197 GETTABLEKS                       R19 R0 K67 ["state"]
-      199 GETTABLEKS                       R19 R19 K72 ["shouldShowSearchBar"]
-      201 JUMPIFNOT                        R19 ; [+15]
-      202 GETUPVAL                         R19 1
-      203 GETTABLEKS                       R19 R19 K17 ["createElement"]
-      205 GETUPVAL                         R20 5
-      206 DUPTABLE                         R21 K73 [{["LayoutOrder"] = 2, ["Size"]}]
-      207 GETIMPORT                        R22 K43 [UDim2.new]
-      209 LOADK                            R23 K57 [0.6]
-      210 LOADN                            R24 0
-      211 LOADN                            R25 1
-      212 LOADN                            R26 0
-      213 CALL                             R22 4 1
-      214 SETTABLEKS                       R22 R21 K21 ["Size"]
-      216 CALL                             R19 2 1
-      217 SETTABLEKS                       R19 R18 K63 ["SearchBarView"]
-      219 GETTABLEKS                       R20 R1 K66 ["IsVariablesTab"]
-      221 JUMPIFNOT                        R20 ; [+11]
-      222 GETUPVAL                         R19 1
-      223 GETTABLEKS                       R19 R19 K17 ["createElement"]
-      225 GETUPVAL                         R20 6
-      226 DUPTABLE                         R21 K76 [{["LayoutOrder"] = 3, ["AutomaticSize"]}]
-      227 GETIMPORT                        R22 K78 [Enum.AutomaticSize.X]
-      229 SETTABLEKS                       R22 R21 K75 ["AutomaticSize"]
-      231 CALL                             R19 2 1
-      232 JUMP                             ; [+10]
-      233 GETUPVAL                         R19 1
-      234 GETTABLEKS                       R19 R19 K17 ["createElement"]
-      236 GETUPVAL                         R20 7
-      237 DUPTABLE                         R21 K76 [{["LayoutOrder"] = 3, ["AutomaticSize"]}]
-      238 GETIMPORT                        R22 K78 [Enum.AutomaticSize.X]
-      240 SETTABLEKS                       R22 R21 K75 ["AutomaticSize"]
-      242 CALL                             R19 2 1
-      243 SETTABLEKS                       R19 R18 K64 ["ColumnsDropdownView"]
-      245 CALL                             R15 3 1
-      246 SETTABLEKS                       R15 R14 K45 ["RightView"]
-      248 CALL                             R11 3 1
-      249 SETTABLEKS                       R11 R10 K34 ["HeaderView"]
-      251 GETUPVAL                         R11 1
-      252 GETTABLEKS                       R11 R11 K17 ["createElement"]
-      254 GETUPVAL                         R12 2
-      255 DUPTABLE                         R13 K79 [{["LayoutOrder"] = 2, ["Size"], ["Style"] = "Box"}]
-      256 GETIMPORT                        R14 K43 [UDim2.new]
-      258 LOADN                            R15 1
-      259 LOADN                            R16 0
-      260 LOADN                            R17 1
-      261 MINUS                            R18 R6
-      262 CALL                             R14 4 1
-      263 SETTABLEKS                       R14 R13 K21 ["Size"]
-      265 DUPTABLE                         R14 K81 [{"DisplayTableView"}]
-      266 GETUPVAL                         R15 1
-      267 GETTABLEKS                       R15 R15 K17 ["createElement"]
-      269 GETUPVAL                         R16 8
-      270 DUPTABLE                         R17 K82 [{"Stylizer"}]
-      271 SETTABLEKS                       R3 R17 K2 ["Stylizer"]
-      273 CALL                             R15 2 1
-      274 SETTABLEKS                       R15 R14 K80 ["DisplayTableView"]
-      276 CALL                             R11 3 1
-      277 SETTABLEKS                       R11 R10 K35 ["BodyView"]
-      279 CALL                             R7 3 -1
-      280 RETURN                           R7 -1
+      113 LOADN                            R20 1
+      114 CALL                             R18 2 1
+      115 SETTABLEKS                       R18 R17 K21 ["Size"]
+      117 CALL                             R15 2 1
+      118 SETTABLEKS                       R15 R14 K44 ["TabView"]
+      120 GETUPVAL                         R15 1
+      121 GETTABLEKS                       R15 R15 K17 ["createElement"]
+      123 GETUPVAL                         R16 2
+      124 DUPTABLE                         R17 K54 [{["AnchorPoint"], ["Position"], ["Size"], ["LayoutOrder"] = 2, ["HorizontalAlignment"], ["Layout"], ["Spacing"] = 10}]
+      125 GETIMPORT                        R18 K56 [Vector2.new]
+      127 LOADN                            R19 1
+      128 LOADN                            R20 0
+      129 CALL                             R18 2 1
+      130 SETTABLEKS                       R18 R17 K50 ["AnchorPoint"]
+      132 GETIMPORT                        R18 K20 [UDim2.fromScale]
+      134 LOADN                            R19 1
+      135 LOADN                            R20 0
+      136 CALL                             R18 2 1
+      137 SETTABLEKS                       R18 R17 K51 ["Position"]
+      139 GETIMPORT                        R18 K20 [UDim2.fromScale]
+      141 LOADK                            R19 K57 [0.6]
+      142 LOADN                            R20 1
+      143 CALL                             R18 2 1
+      144 SETTABLEKS                       R18 R17 K21 ["Size"]
+      146 GETIMPORT                        R18 K59 [Enum.HorizontalAlignment.Right]
+      148 SETTABLEKS                       R18 R17 K52 ["HorizontalAlignment"]
+      150 GETIMPORT                        R18 K61 [Enum.FillDirection.Horizontal]
+      152 SETTABLEKS                       R18 R17 K28 ["Layout"]
+      154 DUPTABLE                         R18 K65 [{"ScopeDropdownView", "SearchBarView", "ColumnsDropdownView"}]
+      155 GETTABLEKS                       R19 R1 K66 ["IsVariablesTab"]
+      157 JUMPIFNOT                        R19 ; [+29]
+      158 GETTABLEKS                       R20 R0 K67 ["state"]
+      160 GETTABLEKS                       R20 R20 K68 ["shouldShowDropdown"]
+      162 JUMPIF                           R20 ; [+5]
+      163 GETTABLEKS                       R19 R0 K67 ["state"]
+      165 GETTABLEKS                       R19 R19 K69 ["shouldShowDropdownIcon"]
+      167 JUMPIFNOT                        R19 ; [+19]
+      168 GETUPVAL                         R19 1
+      169 GETTABLEKS                       R19 R19 K17 ["createElement"]
+      171 GETUPVAL                         R20 4
+      172 DUPTABLE                         R21 K71 [{["LayoutOrder"] = 1, ["Size"], ["ShouldShowDropdownIcon"]}]
+      173 GETIMPORT                        R22 K20 [UDim2.fromScale]
+      175 LOADK                            R23 K49 [0.4]
+      176 LOADN                            R24 1
+      177 CALL                             R22 2 1
+      178 SETTABLEKS                       R22 R21 K21 ["Size"]
+      180 GETTABLEKS                       R22 R0 K67 ["state"]
+      182 GETTABLEKS                       R22 R22 K69 ["shouldShowDropdownIcon"]
+      184 SETTABLEKS                       R22 R21 K70 ["ShouldShowDropdownIcon"]
+      186 CALL                             R19 2 1
+      187 SETTABLEKS                       R19 R18 K62 ["ScopeDropdownView"]
+      189 GETTABLEKS                       R19 R0 K67 ["state"]
+      191 GETTABLEKS                       R19 R19 K72 ["shouldShowSearchBar"]
+      193 JUMPIFNOT                        R19 ; [+13]
+      194 GETUPVAL                         R19 1
+      195 GETTABLEKS                       R19 R19 K17 ["createElement"]
+      197 GETUPVAL                         R20 5
+      198 DUPTABLE                         R21 K73 [{["LayoutOrder"] = 2, ["Size"]}]
+      199 GETIMPORT                        R22 K20 [UDim2.fromScale]
+      201 LOADK                            R23 K57 [0.6]
+      202 LOADN                            R24 1
+      203 CALL                             R22 2 1
+      204 SETTABLEKS                       R22 R21 K21 ["Size"]
+      206 CALL                             R19 2 1
+      207 SETTABLEKS                       R19 R18 K63 ["SearchBarView"]
+      209 GETTABLEKS                       R20 R1 K66 ["IsVariablesTab"]
+      211 JUMPIFNOT                        R20 ; [+11]
+      212 GETUPVAL                         R19 1
+      213 GETTABLEKS                       R19 R19 K17 ["createElement"]
+      215 GETUPVAL                         R20 6
+      216 DUPTABLE                         R21 K76 [{["LayoutOrder"] = 3, ["AutomaticSize"]}]
+      217 GETIMPORT                        R22 K78 [Enum.AutomaticSize.X]
+      219 SETTABLEKS                       R22 R21 K75 ["AutomaticSize"]
+      221 CALL                             R19 2 1
+      222 JUMP                             ; [+10]
+      223 GETUPVAL                         R19 1
+      224 GETTABLEKS                       R19 R19 K17 ["createElement"]
+      226 GETUPVAL                         R20 7
+      227 DUPTABLE                         R21 K76 [{["LayoutOrder"] = 3, ["AutomaticSize"]}]
+      228 GETIMPORT                        R22 K78 [Enum.AutomaticSize.X]
+      230 SETTABLEKS                       R22 R21 K75 ["AutomaticSize"]
+      232 CALL                             R19 2 1
+      233 SETTABLEKS                       R19 R18 K64 ["ColumnsDropdownView"]
+      235 CALL                             R15 3 1
+      236 SETTABLEKS                       R15 R14 K45 ["RightView"]
+      238 CALL                             R11 3 1
+      239 SETTABLEKS                       R11 R10 K34 ["HeaderView"]
+      241 GETUPVAL                         R11 1
+      242 GETTABLEKS                       R11 R11 K17 ["createElement"]
+      244 GETUPVAL                         R12 2
+      245 DUPTABLE                         R13 K79 [{["LayoutOrder"] = 2, ["Size"], ["Style"] = "Box"}]
+      246 GETIMPORT                        R14 K43 [UDim2.new]
+      248 LOADN                            R15 1
+      249 LOADN                            R16 0
+      250 LOADN                            R17 1
+      251 MINUS                            R18 R6
+      252 CALL                             R14 4 1
+      253 SETTABLEKS                       R14 R13 K21 ["Size"]
+      255 DUPTABLE                         R14 K81 [{"DisplayTableView"}]
+      256 GETUPVAL                         R15 1
+      257 GETTABLEKS                       R15 R15 K17 ["createElement"]
+      259 GETUPVAL                         R16 8
+      260 DUPTABLE                         R17 K82 [{"Stylizer"}]
+      261 SETTABLEKS                       R3 R17 K2 ["Stylizer"]
+      263 CALL                             R15 2 1
+      264 SETTABLEKS                       R15 R14 K80 ["DisplayTableView"]
+      266 CALL                             R11 3 1
+      267 SETTABLEKS                       R11 R10 K35 ["BodyView"]
+      269 CALL                             R7 3 -1
+      270 RETURN                           R7 -1
 
 PROTO_10:
         0 GETTABLEKS                       R2 R0 K0 ["Common"]

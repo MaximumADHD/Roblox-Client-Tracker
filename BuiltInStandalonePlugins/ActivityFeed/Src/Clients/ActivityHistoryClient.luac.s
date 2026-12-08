@@ -269,12 +269,14 @@ PROTO_13:
 
 PROTO_14:
         0 GETIMPORT                        R0 K1 [game]
-        2 GETTABLEKS                       R0 R0 K2 ["Players"]
-        4 GETUPVAL                         R2 1
-        5 NAMECALL                         R0 R0 K3 ["GetNameFromUserIdAsync"]
-        7 CALL                             R0 2 1
-        8 SETUPVAL                         R0 0
-        9 RETURN                           R0 0
+        2 LOADK                            R2 K2 ["Players"]
+        3 NAMECALL                         R0 R0 K3 ["GetService"]
+        5 CALL                             R0 2 1
+        6 GETUPVAL                         R2 1
+        7 NAMECALL                         R0 R0 K4 ["GetNameFromUserIdAsync"]
+        9 CALL                             R0 2 1
+       10 SETUPVAL                         R0 0
+       11 RETURN                           R0 0
 
 PROTO_15:
         0 LOADK                            R2 K0 [""]

@@ -51,38 +51,36 @@ PROTO_4:
        11 NAMECALL                         R5 R1 K11 ["getText"]
        13 CALL                             R5 3 1
        14 SETTABLEKS                       R5 R4 K3 ["PromptText"]
-       16 GETIMPORT                        R5 K14 [UDim2.new]
-       18 LOADN                            R6 0
-       19 GETUPVAL                         R7 2
-       20 GETTABLEKS                       R7 R7 K15 ["PROMPT_SIZE"]
-       22 GETTABLEKS                       R7 R7 K16 ["Width"]
-       24 GETTABLEKS                       R7 R7 K17 ["Offset"]
-       26 LOADN                            R8 0
-       27 LOADN                            R9 180
-       28 CALL                             R5 4 1
-       29 SETTABLEKS                       R5 R4 K4 ["Size"]
-       31 NEWTABLE                         R5 0 2
-       33 DUPTABLE                         R6 K23 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-       34 LOADK                            R9 K9 ["Dialog"]
-       35 LOADK                            R10 K24 ["Cancel"]
-       36 NAMECALL                         R7 R1 K11 ["getText"]
-       38 CALL                             R7 3 1
-       39 SETTABLEKS                       R7 R6 K20 ["Text"]
-       41 DUPTABLE                         R7 K27 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
-       42 LOADK                            R10 K9 ["Dialog"]
-       43 LOADK                            R11 K28 ["Confirm"]
-       44 NAMECALL                         R8 R1 K11 ["getText"]
-       46 CALL                             R8 3 1
-       47 SETTABLEKS                       R8 R7 K20 ["Text"]
-       49 SETLIST                          R5 R6 2 [1]
-       51 SETTABLEKS                       R5 R4 K5 ["Buttons"]
-       53 NEWCLOSURE                       R5 P0
-       54 CAPTURE                          VAL R0
-       55 SETTABLEKS                       R5 R4 K6 ["OnButtonClicked"]
-       57 GETTABLEKS                       R5 R0 K29 ["onClose"]
-       59 SETTABLEKS                       R5 R4 K7 ["OnClose"]
-       61 CALL                             R2 2 -1
-       62 RETURN                           R2 -1
+       16 GETIMPORT                        R5 K14 [UDim2.fromOffset]
+       18 GETUPVAL                         R6 2
+       19 GETTABLEKS                       R6 R6 K15 ["PROMPT_SIZE"]
+       21 GETTABLEKS                       R6 R6 K16 ["Width"]
+       23 GETTABLEKS                       R6 R6 K17 ["Offset"]
+       25 LOADN                            R7 180
+       26 CALL                             R5 2 1
+       27 SETTABLEKS                       R5 R4 K4 ["Size"]
+       29 NEWTABLE                         R5 0 2
+       31 DUPTABLE                         R6 K23 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+       32 LOADK                            R9 K9 ["Dialog"]
+       33 LOADK                            R10 K24 ["Cancel"]
+       34 NAMECALL                         R7 R1 K11 ["getText"]
+       36 CALL                             R7 3 1
+       37 SETTABLEKS                       R7 R6 K20 ["Text"]
+       39 DUPTABLE                         R7 K27 [{["Key"] = True, ["Text"], ["Style"] = "RoundPrimary"}]
+       40 LOADK                            R10 K9 ["Dialog"]
+       41 LOADK                            R11 K28 ["Confirm"]
+       42 NAMECALL                         R8 R1 K11 ["getText"]
+       44 CALL                             R8 3 1
+       45 SETTABLEKS                       R8 R7 K20 ["Text"]
+       47 SETLIST                          R5 R6 2 [1]
+       49 SETTABLEKS                       R5 R4 K5 ["Buttons"]
+       51 NEWCLOSURE                       R5 P0
+       52 CAPTURE                          VAL R0
+       53 SETTABLEKS                       R5 R4 K6 ["OnButtonClicked"]
+       55 GETTABLEKS                       R5 R0 K29 ["onClose"]
+       57 SETTABLEKS                       R5 R4 K7 ["OnClose"]
+       59 CALL                             R2 2 -1
+       60 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

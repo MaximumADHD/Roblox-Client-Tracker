@@ -1,4 +1,12 @@
 PROTO_0:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["current"]
+        3 JUMPIFEQKNIL                     R0 ; [+4]
+        5 LOADB                            R1 1
+        6 SETTABLEKS                       R1 R0 K1 ["ClipsDescendants"]
+        8 RETURN                           R0 0
+
+PROTO_1:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["setScrollY"]
         3 GETTABLEKS                       R2 R0 K1 ["CanvasPosition"]
@@ -15,7 +23,7 @@ PROTO_0:
        20 CALL                             R1 -1 0
        21 RETURN                           R0 0
 
-PROTO_1:
+PROTO_2:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["setViewportHeight"]
         3 GETTABLEKS                       R2 R0 K1 ["AbsoluteSize"]
@@ -23,7 +31,7 @@ PROTO_1:
         7 CALL                             R1 1 0
         8 RETURN                           R0 0
 
-PROTO_2:
+PROTO_3:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R2 R0 K0 ["Widget"]
         3 CALL                             R1 1 1
@@ -31,155 +39,166 @@ PROTO_2:
         5 GETTABLEKS                       R3 R1 K1 ["columnDefinitions"]
         7 GETTABLEKS                       R4 R0 K0 ["Widget"]
         9 CALL                             R2 2 1
-       10 NEWTABLE                         R3 0 0
-       12 GETTABLEKS                       R4 R2 K2 ["getVisibleRowRange"]
-       14 GETTABLEKS                       R6 R1 K3 ["rows"]
-       16 LENGTH                           R5 R6
-       17 CALL                             R4 1 1
-       18 GETTABLEKS                       R7 R4 K4 ["Min"]
-       20 GETTABLEKS                       R5 R4 K5 ["Max"]
-       22 LOADN                            R6 1
-       23 FORNPREP                         R5
-       24 GETTABLEKS                       R9 R1 K3 ["rows"]
-       26 GETTABLE                         R8 R9 R7
-       27 JUMPIFEQKNIL                     R8 ; [+21]
-       29 FASTCALL1                        TOSTRING R7 ; [+3]
-       30 MOVE                             R10 R7
-       31 GETIMPORT                        R9 K7 [tostring]
-       33 CALL                             R9 1 1
-       34 GETUPVAL                         R10 2
-       35 GETTABLEKS                       R10 R10 K8 ["createElement"]
-       37 GETUPVAL                         R11 3
-       38 DUPTABLE                         R12 K13 [{"Row", "Index", "RowData", "TableState"}]
-       39 SETTABLEKS                       R8 R12 K9 ["Row"]
-       41 SETTABLEKS                       R7 R12 K10 ["Index"]
-       43 SETTABLEKS                       R1 R12 K11 ["RowData"]
-       45 SETTABLEKS                       R2 R12 K12 ["TableState"]
-       47 CALL                             R10 2 1
-       48 SETTABLE                         R10 R3 R9
-       49 FORNLOOP                         R5
-       50 NEWTABLE                         R5 0 0
-       52 GETTABLEKS                       R6 R2 K14 ["getColumnDividers"]
-       54 CALL                             R6 0 3
-       55 FORGPREP                         R6
-       56 GETTABLEKS                       R11 R10 K15 ["name"]
-       58 GETUPVAL                         R12 2
-       59 GETTABLEKS                       R12 R12 K8 ["createElement"]
-       61 GETUPVAL                         R13 4
-       62 DUPTABLE                         R14 K20 [{"DividerX", "ColumnIndex", "ResizeColumnTo", "OnResizeFinished"}]
-       63 GETTABLEKS                       R15 R10 K21 ["x"]
-       65 SETTABLEKS                       R15 R14 K16 ["DividerX"]
-       67 GETTABLEKS                       R15 R10 K22 ["columnIndex"]
-       69 SETTABLEKS                       R15 R14 K17 ["ColumnIndex"]
-       71 GETTABLEKS                       R15 R2 K23 ["resizeColumnTo"]
-       73 SETTABLEKS                       R15 R14 K18 ["ResizeColumnTo"]
-       75 GETTABLEKS                       R15 R2 K24 ["onColumnResizeFinished"]
-       77 SETTABLEKS                       R15 R14 K19 ["OnResizeFinished"]
-       79 CALL                             R12 2 1
-       80 SETTABLE                         R12 R5 R11
-       81 FORGLOOP                         R6 2 ; [-26]
-       83 GETUPVAL                         R6 2
-       84 GETTABLEKS                       R6 R6 K8 ["createElement"]
-       86 GETUPVAL                         R7 5
-       87 DUPTABLE                         R8 K27 [{["tag"] = "size-full-full"}]
-       88 DUPTABLE                         R9 K30 [{"Content", "MenuAnchor"}]
-       89 GETUPVAL                         R10 2
-       90 GETTABLEKS                       R10 R10 K8 ["createElement"]
-       92 GETUPVAL                         R11 5
-       93 DUPTABLE                         R12 K32 [{["tag"] = "col size-full-full flex-y-fill"}]
-       94 DUPTABLE                         R13 K35 [{"Head", "Table"}]
-       95 GETUPVAL                         R14 2
-       96 GETTABLEKS                       R14 R14 K8 ["createElement"]
-       98 GETUPVAL                         R15 6
-       99 DUPTABLE                         R16 K38 [{["LayoutOrder"] = 1, ["RowData"]}]
-      100 SETTABLEKS                       R1 R16 K11 ["RowData"]
-      102 CALL                             R14 2 1
-      103 SETTABLEKS                       R14 R13 K33 ["Head"]
-      105 GETUPVAL                         R14 2
-      106 GETTABLEKS                       R14 R14 K8 ["createElement"]
-      108 GETUPVAL                         R15 5
-      109 DUPTABLE                         R16 K41 [{["tag"] = "col size-full-full bg-surface-0", ["LayoutOrder"] = 2}]
-      110 DUPTABLE                         R17 K43 [{"Header", "Content"}]
-      111 GETUPVAL                         R18 2
-      112 GETTABLEKS                       R18 R18 K8 ["createElement"]
-      114 GETUPVAL                         R19 7
-      115 DUPTABLE                         R20 K44 [{"RowData", "TableState"}]
-      116 SETTABLEKS                       R1 R20 K11 ["RowData"]
-      118 SETTABLEKS                       R2 R20 K12 ["TableState"]
-      120 CALL                             R18 2 1
-      121 SETTABLEKS                       R18 R17 K42 ["Header"]
-      123 GETUPVAL                         R18 2
-      124 GETTABLEKS                       R18 R18 K8 ["createElement"]
-      126 GETUPVAL                         R19 8
-      127 DUPTABLE                         R20 K51 [{["tag"] = "size-full-0 grow", ["LayoutOrder"] = 1, ["onCanvasPositionChanged"], ["onAbsoluteWindowSizeChanged"], ["scroll"], ["onActivated"], ["stateLayer"]}]
-      128 NEWCLOSURE                       R21 P0
-      129 CAPTURE                          VAL R2
-      130 SETTABLEKS                       R21 R20 K46 ["onCanvasPositionChanged"]
-      132 NEWCLOSURE                       R21 P1
-      133 CAPTURE                          VAL R2
-      134 SETTABLEKS                       R21 R20 K47 ["onAbsoluteWindowSizeChanged"]
-      136 DUPTABLE                         R21 K54 [{"CanvasSize", "AutomaticCanvasSize"}]
-      137 GETIMPORT                        R22 K57 [UDim2.fromOffset]
-      139 GETTABLEKS                       R23 R2 K58 ["totalColumnWidth"]
-      141 GETTABLEKS                       R26 R1 K3 ["rows"]
-      143 LENGTH                           R25 R26
-      144 GETTABLEKS                       R26 R2 K59 ["rowHeight"]
-      146 MUL                              R24 R25 R26
-      147 CALL                             R22 2 1
-      148 SETTABLEKS                       R22 R21 K52 ["CanvasSize"]
-      150 GETIMPORT                        R22 K63 [Enum.AutomaticSize.None]
-      152 SETTABLEKS                       R22 R21 K53 ["AutomaticCanvasSize"]
-      154 SETTABLEKS                       R21 R20 K48 ["scroll"]
-      156 GETTABLEKS                       R21 R1 K64 ["clearSelection"]
-      158 SETTABLEKS                       R21 R20 K49 ["onActivated"]
-      160 DUPTABLE                         R21 K66 [{"affordance"}]
-      161 GETUPVAL                         R22 9
-      162 GETTABLEKS                       R22 R22 K67 ["Enums"]
-      164 GETTABLEKS                       R22 R22 K68 ["StateLayerAffordance"]
-      166 GETTABLEKS                       R22 R22 K62 ["None"]
-      168 SETTABLEKS                       R22 R21 K65 ["affordance"]
-      170 SETTABLEKS                       R21 R20 K50 ["stateLayer"]
-      172 DUPTABLE                         R21 K71 [{"Rows", "Dividers"}]
-      173 GETUPVAL                         R22 2
-      174 GETTABLEKS                       R22 R22 K8 ["createElement"]
-      176 GETUPVAL                         R23 2
-      177 GETTABLEKS                       R23 R23 K72 ["Fragment"]
-      179 NEWTABLE                         R24 0 0
-      181 MOVE                             R25 R3
-      182 CALL                             R22 3 1
-      183 SETTABLEKS                       R22 R21 K69 ["Rows"]
-      185 GETUPVAL                         R22 2
-      186 GETTABLEKS                       R22 R22 K8 ["createElement"]
+       10 GETUPVAL                         R3 2
+       11 GETTABLEKS                       R3 R3 K2 ["useRef"]
+       13 LOADNIL                          R4
+       14 CALL                             R3 1 1
+       15 GETUPVAL                         R4 2
+       16 GETTABLEKS                       R4 R4 K3 ["useLayoutEffect"]
+       18 NEWCLOSURE                       R5 P0
+       19 CAPTURE                          VAL R3
+       20 NEWTABLE                         R6 0 0
+       22 CALL                             R4 2 0
+       23 NEWTABLE                         R4 0 0
+       25 GETTABLEKS                       R5 R2 K4 ["getVisibleRowRange"]
+       27 GETTABLEKS                       R7 R1 K5 ["rows"]
+       29 LENGTH                           R6 R7
+       30 CALL                             R5 1 1
+       31 GETTABLEKS                       R8 R5 K6 ["Min"]
+       33 GETTABLEKS                       R6 R5 K7 ["Max"]
+       35 LOADN                            R7 1
+       36 FORNPREP                         R6
+       37 GETTABLEKS                       R10 R1 K5 ["rows"]
+       39 GETTABLE                         R9 R10 R8
+       40 JUMPIFEQKNIL                     R9 ; [+21]
+       42 FASTCALL1                        TOSTRING R8 ; [+3]
+       43 MOVE                             R11 R8
+       44 GETIMPORT                        R10 K9 [tostring]
+       46 CALL                             R10 1 1
+       47 GETUPVAL                         R11 2
+       48 GETTABLEKS                       R11 R11 K10 ["createElement"]
+       50 GETUPVAL                         R12 3
+       51 DUPTABLE                         R13 K15 [{"Row", "Index", "RowData", "TableState"}]
+       52 SETTABLEKS                       R9 R13 K11 ["Row"]
+       54 SETTABLEKS                       R8 R13 K12 ["Index"]
+       56 SETTABLEKS                       R1 R13 K13 ["RowData"]
+       58 SETTABLEKS                       R2 R13 K14 ["TableState"]
+       60 CALL                             R11 2 1
+       61 SETTABLE                         R11 R4 R10
+       62 FORNLOOP                         R6
+       63 NEWTABLE                         R6 0 0
+       65 GETTABLEKS                       R7 R2 K16 ["getColumnDividers"]
+       67 CALL                             R7 0 3
+       68 FORGPREP                         R7
+       69 GETTABLEKS                       R12 R11 K17 ["name"]
+       71 GETUPVAL                         R13 2
+       72 GETTABLEKS                       R13 R13 K10 ["createElement"]
+       74 GETUPVAL                         R14 4
+       75 DUPTABLE                         R15 K22 [{"DividerX", "ColumnIndex", "ResizeColumnTo", "OnResizeFinished"}]
+       76 GETTABLEKS                       R16 R11 K23 ["x"]
+       78 SETTABLEKS                       R16 R15 K18 ["DividerX"]
+       80 GETTABLEKS                       R16 R11 K24 ["columnIndex"]
+       82 SETTABLEKS                       R16 R15 K19 ["ColumnIndex"]
+       84 GETTABLEKS                       R16 R2 K25 ["resizeColumnTo"]
+       86 SETTABLEKS                       R16 R15 K20 ["ResizeColumnTo"]
+       88 GETTABLEKS                       R16 R2 K26 ["onColumnResizeFinished"]
+       90 SETTABLEKS                       R16 R15 K21 ["OnResizeFinished"]
+       92 CALL                             R13 2 1
+       93 SETTABLE                         R13 R6 R12
+       94 FORGLOOP                         R7 2 ; [-26]
+       96 GETUPVAL                         R7 2
+       97 GETTABLEKS                       R7 R7 K10 ["createElement"]
+       99 GETUPVAL                         R8 5
+      100 DUPTABLE                         R9 K29 [{["tag"] = "size-full-full"}]
+      101 DUPTABLE                         R10 K32 [{"Content", "MenuAnchor"}]
+      102 GETUPVAL                         R11 2
+      103 GETTABLEKS                       R11 R11 K10 ["createElement"]
+      105 GETUPVAL                         R12 5
+      106 DUPTABLE                         R13 K34 [{["tag"] = "col size-full-full flex-y-fill"}]
+      107 DUPTABLE                         R14 K37 [{"Head", "Table"}]
+      108 GETUPVAL                         R15 2
+      109 GETTABLEKS                       R15 R15 K10 ["createElement"]
+      111 GETUPVAL                         R16 6
+      112 DUPTABLE                         R17 K40 [{["LayoutOrder"] = 1, ["RowData"]}]
+      113 SETTABLEKS                       R1 R17 K13 ["RowData"]
+      115 CALL                             R15 2 1
+      116 SETTABLEKS                       R15 R14 K35 ["Head"]
+      118 GETUPVAL                         R15 2
+      119 GETTABLEKS                       R15 R15 K10 ["createElement"]
+      121 GETUPVAL                         R16 5
+      122 DUPTABLE                         R17 K43 [{["tag"] = "col size-full-full bg-surface-0", ["LayoutOrder"] = 2}]
+      123 DUPTABLE                         R18 K45 [{"Header", "Content"}]
+      124 GETUPVAL                         R19 2
+      125 GETTABLEKS                       R19 R19 K10 ["createElement"]
+      127 GETUPVAL                         R20 7
+      128 DUPTABLE                         R21 K46 [{"RowData", "TableState"}]
+      129 SETTABLEKS                       R1 R21 K13 ["RowData"]
+      131 SETTABLEKS                       R2 R21 K14 ["TableState"]
+      133 CALL                             R19 2 1
+      134 SETTABLEKS                       R19 R18 K44 ["Header"]
+      136 GETUPVAL                         R19 2
+      137 GETTABLEKS                       R19 R19 K10 ["createElement"]
+      139 GETUPVAL                         R20 8
+      140 DUPTABLE                         R21 K56 [{["tag"] = "size-full-0 grow", ["LayoutOrder"] = 1, ["scrollingFrameRef"], ["onCanvasPositionChanged"], ["onAbsoluteWindowSizeChanged"], ["scroll"], ["scrollBarVisibility"] = "Always", ["onActivated"], ["stateLayer"]}]
+      141 SETTABLEKS                       R3 R21 K48 ["scrollingFrameRef"]
+      143 NEWCLOSURE                       R22 P1
+      144 CAPTURE                          VAL R2
+      145 SETTABLEKS                       R22 R21 K49 ["onCanvasPositionChanged"]
+      147 NEWCLOSURE                       R22 P2
+      148 CAPTURE                          VAL R2
+      149 SETTABLEKS                       R22 R21 K50 ["onAbsoluteWindowSizeChanged"]
+      151 DUPTABLE                         R22 K59 [{"CanvasSize", "AutomaticCanvasSize"}]
+      152 GETIMPORT                        R23 K62 [UDim2.fromOffset]
+      154 GETTABLEKS                       R24 R2 K63 ["totalColumnWidth"]
+      156 GETTABLEKS                       R27 R1 K5 ["rows"]
+      158 LENGTH                           R26 R27
+      159 GETTABLEKS                       R27 R2 K64 ["rowHeight"]
+      161 MUL                              R25 R26 R27
+      162 CALL                             R23 2 1
+      163 SETTABLEKS                       R23 R22 K57 ["CanvasSize"]
+      165 GETIMPORT                        R23 K68 [Enum.AutomaticSize.None]
+      167 SETTABLEKS                       R23 R22 K58 ["AutomaticCanvasSize"]
+      169 SETTABLEKS                       R22 R21 K51 ["scroll"]
+      171 GETTABLEKS                       R22 R1 K69 ["clearSelection"]
+      173 SETTABLEKS                       R22 R21 K54 ["onActivated"]
+      175 DUPTABLE                         R22 K71 [{"affordance"}]
+      176 GETUPVAL                         R23 9
+      177 GETTABLEKS                       R23 R23 K72 ["Enums"]
+      179 GETTABLEKS                       R23 R23 K73 ["StateLayerAffordance"]
+      181 GETTABLEKS                       R23 R23 K67 ["None"]
+      183 SETTABLEKS                       R23 R22 K70 ["affordance"]
+      185 SETTABLEKS                       R22 R21 K55 ["stateLayer"]
+      187 DUPTABLE                         R22 K76 [{"Rows", "Dividers"}]
       188 GETUPVAL                         R23 2
-      189 GETTABLEKS                       R23 R23 K72 ["Fragment"]
-      191 NEWTABLE                         R24 0 0
-      193 MOVE                             R25 R5
-      194 CALL                             R22 3 1
-      195 SETTABLEKS                       R22 R21 K70 ["Dividers"]
-      197 CALL                             R18 3 1
-      198 SETTABLEKS                       R18 R17 K28 ["Content"]
-      200 CALL                             R14 3 1
-      201 SETTABLEKS                       R14 R13 K34 ["Table"]
-      203 CALL                             R10 3 1
-      204 SETTABLEKS                       R10 R9 K28 ["Content"]
-      206 GETUPVAL                         R10 2
-      207 GETTABLEKS                       R10 R10 K8 ["createElement"]
-      209 GETUPVAL                         R11 10
-      210 DUPTABLE                         R12 K74 [{"ViewportWidth", "RowData", "TableState"}]
-      211 GETTABLEKS                       R14 R0 K0 ["Widget"]
-      213 JUMPIFNOT                        R14 ; [+7]
-      214 GETTABLEKS                       R13 R0 K0 ["Widget"]
-      216 GETTABLEKS                       R13 R13 K75 ["AbsoluteSize"]
-      218 GETTABLEKS                       R13 R13 K76 ["X"]
-      220 JUMP                             ; [+1]
-      221 LOADK                            R13 K77 [Infinity]
-      222 SETTABLEKS                       R13 R12 K73 ["ViewportWidth"]
-      224 SETTABLEKS                       R1 R12 K11 ["RowData"]
-      226 SETTABLEKS                       R2 R12 K12 ["TableState"]
-      228 CALL                             R10 2 1
-      229 SETTABLEKS                       R10 R9 K29 ["MenuAnchor"]
-      231 CALL                             R6 3 -1
-      232 RETURN                           R6 -1
+      189 GETTABLEKS                       R23 R23 K10 ["createElement"]
+      191 GETUPVAL                         R24 2
+      192 GETTABLEKS                       R24 R24 K77 ["Fragment"]
+      194 NEWTABLE                         R25 0 0
+      196 MOVE                             R26 R4
+      197 CALL                             R23 3 1
+      198 SETTABLEKS                       R23 R22 K74 ["Rows"]
+      200 GETUPVAL                         R23 2
+      201 GETTABLEKS                       R23 R23 K10 ["createElement"]
+      203 GETUPVAL                         R24 2
+      204 GETTABLEKS                       R24 R24 K77 ["Fragment"]
+      206 NEWTABLE                         R25 0 0
+      208 MOVE                             R26 R6
+      209 CALL                             R23 3 1
+      210 SETTABLEKS                       R23 R22 K75 ["Dividers"]
+      212 CALL                             R19 3 1
+      213 SETTABLEKS                       R19 R18 K30 ["Content"]
+      215 CALL                             R15 3 1
+      216 SETTABLEKS                       R15 R14 K36 ["Table"]
+      218 CALL                             R11 3 1
+      219 SETTABLEKS                       R11 R10 K30 ["Content"]
+      221 GETUPVAL                         R11 2
+      222 GETTABLEKS                       R11 R11 K10 ["createElement"]
+      224 GETUPVAL                         R12 10
+      225 DUPTABLE                         R13 K79 [{"ViewportWidth", "RowData", "TableState"}]
+      226 GETTABLEKS                       R15 R0 K0 ["Widget"]
+      228 JUMPIFNOT                        R15 ; [+7]
+      229 GETTABLEKS                       R14 R0 K0 ["Widget"]
+      231 GETTABLEKS                       R14 R14 K80 ["AbsoluteSize"]
+      233 GETTABLEKS                       R14 R14 K81 ["X"]
+      235 JUMP                             ; [+1]
+      236 LOADK                            R14 K82 [Infinity]
+      237 SETTABLEKS                       R14 R13 K78 ["ViewportWidth"]
+      239 SETTABLEKS                       R1 R13 K13 ["RowData"]
+      241 SETTABLEKS                       R2 R13 K14 ["TableState"]
+      243 CALL                             R11 2 1
+      244 SETTABLEKS                       R11 R10 K31 ["MenuAnchor"]
+      246 CALL                             R7 3 -1
+      247 RETURN                           R7 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -232,7 +251,7 @@ MAIN:
        83 GETTABLEKS                       R12 R12 K15 ["Components"]
        85 GETTABLEKS                       R12 R12 K20 ["VerticalDivider"]
        87 CALL                             R11 1 1
-       88 DUPCLOSURE                       R12 K21 [PROTO_2]
+       88 DUPCLOSURE                       R12 K21 [PROTO_3]
        89 CAPTURE                          VAL R5
        90 CAPTURE                          VAL R6
        91 CAPTURE                          VAL R1

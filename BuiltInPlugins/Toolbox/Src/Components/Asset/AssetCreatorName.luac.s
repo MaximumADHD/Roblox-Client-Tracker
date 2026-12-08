@@ -207,11 +207,11 @@ PROTO_5:
       171 CALL                             R20 2 1
       172 SETTABLEKS                       R20 R19 K61 ["TooltipWrapper"]
       174 MOVE                             R20 R11
-      175 JUMPIFNOT                        R20 ; [+39]
+      175 JUMPIFNOT                        R20 ; [+37]
       176 GETTABLEKS                       R21 R1 K65 ["clickable"]
       178 JUMPIFEQKNIL                     R21 ; [+4]
       180 GETTABLEKS                       R20 R1 K65 ["clickable"]
-      182 JUMPIFNOT                        R20 ; [+32]
+      182 JUMPIFNOT                        R20 ; [+30]
       183 GETUPVAL                         R20 2
       184 GETTABLEKS                       R20 R20 K16 ["createElement"]
       186 LOADK                            R21 K66 ["Frame"]
@@ -228,27 +228,25 @@ PROTO_5:
       200 LOADN                            R27 1
       201 CALL                             R23 4 1
       202 SETTABLEKS                       R23 R22 K68 ["Position"]
-      204 GETIMPORT                        R23 K29 [UDim2.new]
-      206 LOADN                            R24 0
-      207 GETTABLEKS                       R25 R0 K74 ["underLineWidth"]
-      209 LOADN                            R26 0
-      210 LOADN                            R27 1
-      211 CALL                             R23 4 1
-      212 SETTABLEKS                       R23 R22 K19 ["Size"]
-      214 CALL                             R20 2 1
-      215 SETTABLEKS                       R20 R19 K62 ["UnderLine"]
-      217 CALL                             R16 3 1
-      218 SETTABLEKS                       R16 R15 K31 ["Text"]
-      220 MOVE                             R16 R2
-      221 JUMPIFNOT                        R16 ; [+6]
-      222 GETUPVAL                         R16 2
-      223 GETTABLEKS                       R16 R16 K16 ["createElement"]
-      225 GETUPVAL                         R17 5
-      226 DUPTABLE                         R18 K76 [{["LayoutOrder"] = 2}]
-      227 CALL                             R16 2 1
-      228 SETTABLEKS                       R16 R15 K32 ["CreatorBadge"]
-      230 CALL                             R12 3 -1
-      231 RETURN                           R12 -1
+      204 GETIMPORT                        R23 K75 [UDim2.fromOffset]
+      206 GETTABLEKS                       R24 R0 K76 ["underLineWidth"]
+      208 LOADN                            R25 1
+      209 CALL                             R23 2 1
+      210 SETTABLEKS                       R23 R22 K19 ["Size"]
+      212 CALL                             R20 2 1
+      213 SETTABLEKS                       R20 R19 K62 ["UnderLine"]
+      215 CALL                             R16 3 1
+      216 SETTABLEKS                       R16 R15 K31 ["Text"]
+      218 MOVE                             R16 R2
+      219 JUMPIFNOT                        R16 ; [+6]
+      220 GETUPVAL                         R16 2
+      221 GETTABLEKS                       R16 R16 K16 ["createElement"]
+      223 GETUPVAL                         R17 5
+      224 DUPTABLE                         R18 K78 [{["LayoutOrder"] = 2}]
+      225 CALL                             R16 2 1
+      226 SETTABLEKS                       R16 R15 K32 ["CreatorBadge"]
+      228 CALL                             R12 3 -1
+      229 RETURN                           R12 -1
 
 PROTO_6:
         0 MOVE                             R2 R0

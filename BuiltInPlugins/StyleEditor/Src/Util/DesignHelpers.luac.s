@@ -74,16 +74,29 @@ PROTO_3:
        18 GETUPVAL                         R2 2
        19 GETTABLEKS                       R2 R2 K5 ["getUserDesignSheets"]
        21 MOVE                             R3 R1
-       22 CALL                             R2 1 3
-       23 FORGPREP                         R2
-       24 GETUPVAL                         R7 2
-       25 GETTABLEKS                       R7 R7 K6 ["setAsToken"]
-       27 MOVE                             R8 R0
-       28 MOVE                             R9 R6
-       29 MOVE                             R10 R1
-       30 CALL                             R7 3 0
-       31 FORGLOOP                         R2 2 ; [-8]
-       33 RETURN                           R0 0
+       22 CALL                             R2 1 1
+       23 GETUPVAL                         R3 3
+       24 JUMPIFNOT                        R3 ; [+10]
+       25 LENGTH                           R3 R2
+       26 JUMPIFNOTEQKN                    R3 K6 [0] ; [+8]
+       28 GETUPVAL                         R3 2
+       29 GETTABLEKS                       R3 R3 K7 ["setAsToken"]
+       31 MOVE                             R4 R0
+       32 LOADNIL                          R5
+       33 MOVE                             R6 R1
+       34 CALL                             R3 3 0
+       35 MOVE                             R3 R2
+       36 LOADNIL                          R4
+       37 LOADNIL                          R5
+       38 FORGPREP                         R3
+       39 GETUPVAL                         R8 2
+       40 GETTABLEKS                       R8 R8 K7 ["setAsToken"]
+       42 MOVE                             R9 R0
+       43 MOVE                             R10 R7
+       44 MOVE                             R11 R1
+       45 CALL                             R8 3 0
+       46 FORGLOOP                         R3 2 ; [-8]
+       48 RETURN                           R0 0
 
 PROTO_4:
         0 LOADB                            R3 0
@@ -97,39 +110,41 @@ PROTO_4:
        10 LOADK                            R12 K2 ["StyleSheet"]
        11 NAMECALL                         R10 R8 K3 ["IsA"]
        13 CALL                             R10 2 1
-       14 JUMPIFNOT                        R10 ; [+17]
-       15 JUMPIFNOT                        R9 ; [+16]
+       14 JUMPIFNOT                        R10 ; [+19]
+       15 JUMPIFNOT                        R9 ; [+18]
        16 LOADB                            R3 1
        17 GETUPVAL                         R10 1
-       18 JUMPIFNOT                        R10 ; [+7]
+       18 JUMPIF                           R10 ; [+2]
        19 GETUPVAL                         R10 2
-       20 NAMECALL                         R11 R8 K4 ["GetDerives"]
-       22 CALL                             R11 1 1
-       23 MOVE                             R12 R0
-       24 CALL                             R10 2 1
-       25 JUMPIF                           R10 ; [+6]
-       26 GETUPVAL                         R10 0
-       27 GETTABLEKS                       R10 R10 K5 ["insertDerive"]
-       29 MOVE                             R11 R8
-       30 MOVE                             R12 R0
-       31 CALL                             R10 2 0
-       32 FORGLOOP                         R4 2 ; [-28]
-       34 JUMPIFNOT                        R1 ; [+16]
-       35 JUMPIF                           R3 ; [+15]
-       36 GETUPVAL                         R4 1
-       37 JUMPIFNOT                        R4 ; [+7]
-       38 GETUPVAL                         R4 2
-       39 NAMECALL                         R5 R1 K4 ["GetDerives"]
-       41 CALL                             R5 1 1
-       42 MOVE                             R6 R0
-       43 CALL                             R4 2 1
-       44 JUMPIF                           R4 ; [+6]
-       45 GETUPVAL                         R4 0
-       46 GETTABLEKS                       R4 R4 K5 ["insertDerive"]
-       48 MOVE                             R5 R1
-       49 MOVE                             R6 R0
-       50 CALL                             R4 2 0
-       51 RETURN                           R0 0
+       20 JUMPIFNOT                        R10 ; [+7]
+       21 GETUPVAL                         R10 3
+       22 NAMECALL                         R11 R8 K4 ["GetDerives"]
+       24 CALL                             R11 1 1
+       25 MOVE                             R12 R0
+       26 CALL                             R10 2 1
+       27 JUMPIF                           R10 ; [+6]
+       28 GETUPVAL                         R10 0
+       29 GETTABLEKS                       R10 R10 K5 ["insertDerive"]
+       31 MOVE                             R11 R8
+       32 MOVE                             R12 R0
+       33 CALL                             R10 2 0
+       34 FORGLOOP                         R4 2 ; [-30]
+       36 JUMPIFNOT                        R1 ; [+16]
+       37 JUMPIF                           R3 ; [+15]
+       38 GETUPVAL                         R4 1
+       39 JUMPIFNOT                        R4 ; [+7]
+       40 GETUPVAL                         R4 3
+       41 NAMECALL                         R5 R1 K4 ["GetDerives"]
+       43 CALL                             R5 1 1
+       44 MOVE                             R6 R0
+       45 CALL                             R4 2 1
+       46 JUMPIF                           R4 ; [+6]
+       47 GETUPVAL                         R4 0
+       48 GETTABLEKS                       R4 R4 K5 ["insertDerive"]
+       50 MOVE                             R5 R1
+       51 MOVE                             R6 R0
+       52 CALL                             R4 2 0
+       53 RETURN                           R0 0
 
 PROTO_5:
         0 LOADB                            R1 0
@@ -160,20 +175,53 @@ PROTO_6:
        15 NAMECALL                         R3 R0 K4 ["SetDerives"]
        17 CALL                             R3 2 0
        18 GETUPVAL                         R2 2
-       19 GETTABLEKS                       R2 R2 K5 ["getUserDesignSheets"]
-       21 MOVE                             R3 R1
-       22 CALL                             R2 1 3
-       23 FORGPREP                         R2
-       24 GETUPVAL                         R7 2
-       25 GETTABLEKS                       R7 R7 K6 ["setAsTheme"]
-       27 MOVE                             R8 R0
-       28 MOVE                             R9 R6
-       29 MOVE                             R10 R1
-       30 CALL                             R7 3 0
-       31 FORGLOOP                         R2 2 ; [-8]
-       33 RETURN                           R0 0
+       19 JUMPIFNOT                        R2 ; [+6]
+       20 GETUPVAL                         R2 3
+       21 GETTABLEKS                       R2 R2 K5 ["deriveAllTokens"]
+       23 MOVE                             R3 R0
+       24 MOVE                             R4 R1
+       25 CALL                             R2 2 0
+       26 GETUPVAL                         R2 3
+       27 GETTABLEKS                       R2 R2 K6 ["getUserDesignSheets"]
+       29 MOVE                             R3 R1
+       30 CALL                             R2 1 3
+       31 FORGPREP                         R2
+       32 GETUPVAL                         R7 3
+       33 GETTABLEKS                       R7 R7 K7 ["setAsTheme"]
+       35 MOVE                             R8 R0
+       36 MOVE                             R9 R6
+       37 MOVE                             R10 R1
+       38 CALL                             R7 3 0
+       39 FORGLOOP                         R2 2 ; [-8]
+       41 RETURN                           R0 0
 
 PROTO_7:
+        0 NAMECALL                         R2 R1 K0 ["GetDescendants"]
+        2 CALL                             R2 1 3
+        3 FORGPREP                         R2
+        4 LOADK                            R9 K1 ["StyleSheet"]
+        5 NAMECALL                         R7 R6 K2 ["IsA"]
+        7 CALL                             R7 2 1
+        8 JUMPIFNOT                        R7 ; [+19]
+        9 LOADK                            R9 K3 ["StyleCategory"]
+       10 NAMECALL                         R7 R6 K4 ["GetAttribute"]
+       12 CALL                             R7 2 1
+       13 JUMPIFNOTEQKS                    R7 K5 ["Tokens"] ; [+14]
+       15 GETUPVAL                         R7 0
+       16 NAMECALL                         R8 R0 K6 ["GetDerives"]
+       18 CALL                             R8 1 1
+       19 MOVE                             R9 R6
+       20 CALL                             R7 2 1
+       21 JUMPIF                           R7 ; [+6]
+       22 GETUPVAL                         R7 1
+       23 GETTABLEKS                       R7 R7 K7 ["insertDerive"]
+       25 MOVE                             R8 R0
+       26 MOVE                             R9 R6
+       27 CALL                             R7 2 0
+       28 FORGLOOP                         R2 2 ; [-25]
+       30 RETURN                           R0 0
+
+PROTO_8:
         0 NAMECALL                         R3 R1 K0 ["GetDerives"]
         2 CALL                             R3 1 1
         3 NEWTABLE                         R4 0 0
@@ -186,89 +234,91 @@ PROTO_7:
        13 LOADK                            R13 K4 ["StyleSheet"]
        14 NAMECALL                         R11 R9 K5 ["IsA"]
        16 CALL                             R11 2 1
-       17 JUMPIFNOT                        R11 ; [+44]
-       18 JUMPIFNOTEQKS                    R10 K6 ["Tokens"] ; [+28]
+       17 JUMPIFNOT                        R11 ; [+46]
+       18 JUMPIFNOTEQKS                    R10 K6 ["Tokens"] ; [+30]
        20 GETUPVAL                         R11 0
-       21 MOVE                             R12 R3
-       22 MOVE                             R13 R9
-       23 CALL                             R11 2 1
-       24 JUMPIFNOT                        R11 ; [+6]
-       25 GETUPVAL                         R11 1
-       26 GETTABLEKS                       R11 R11 K7 ["removeDerive"]
-       28 MOVE                             R12 R1
-       29 MOVE                             R13 R9
-       30 CALL                             R11 2 0
-       31 GETUPVAL                         R11 2
-       32 JUMPIFNOT                        R11 ; [+7]
-       33 GETUPVAL                         R11 0
-       34 NAMECALL                         R12 R0 K0 ["GetDerives"]
-       36 CALL                             R12 1 1
-       37 MOVE                             R13 R9
-       38 CALL                             R11 2 1
-       39 JUMPIF                           R11 ; [+22]
-       40 GETUPVAL                         R11 1
-       41 GETTABLEKS                       R11 R11 K8 ["insertDerive"]
-       43 MOVE                             R12 R0
-       44 MOVE                             R13 R9
-       45 CALL                             R11 2 0
-       46 JUMP                             ; [+15]
-       47 JUMPIFNOTEQKS                    R10 K9 ["Themes"] ; [+14]
-       49 GETTABLEKS                       R11 R9 K10 ["Parent"]
-       51 LOADK                            R13 K11 ["Folder"]
-       52 NAMECALL                         R11 R11 K5 ["IsA"]
-       54 CALL                             R11 2 1
-       55 JUMPIF                           R11 ; [+6]
-       56 FASTCALL2                        TABLE_INSERT R4 R9 ; [+4]
-       58 MOVE                             R12 R4
-       59 MOVE                             R13 R9
-       60 GETUPVAL                         R11 3
-       61 CALL                             R11 2 0
-       62 FORGLOOP                         R5 2 ; [-54]
-       64 GETTABLEKS                       R6 R0 K10 ["Parent"]
-       66 JUMPIFNOT                        R6 ; [+10]
-       67 GETTABLEKS                       R6 R0 K10 ["Parent"]
-       69 LOADK                            R8 K11 ["Folder"]
-       70 NAMECALL                         R6 R6 K5 ["IsA"]
-       72 CALL                             R6 2 1
-       73 JUMPIFNOT                        R6 ; [+3]
-       74 GETTABLEKS                       R5 R0 K10 ["Parent"]
-       76 JUMP                             ; [+1]
-       77 LOADNIL                          R5
-       78 JUMPIFNOT                        R5 ; [+4]
-       79 NAMECALL                         R6 R5 K12 ["GetChildren"]
-       81 CALL                             R6 1 1
-       82 JUMP                             ; [+1]
-       83 MOVE                             R6 R4
-       84 LOADB                            R7 0
-       85 MOVE                             R8 R6
-       86 LOADNIL                          R9
-       87 LOADNIL                          R10
-       88 FORGPREP                         R8
-       89 LOADK                            R15 K2 ["StyleCategory"]
-       90 NAMECALL                         R13 R12 K3 ["GetAttribute"]
-       92 CALL                             R13 2 1
-       93 LOADK                            R16 K4 ["StyleSheet"]
-       94 NAMECALL                         R14 R12 K5 ["IsA"]
-       96 CALL                             R14 2 1
-       97 JUMPIFNOT                        R14 ; [+9]
-       98 JUMPIFEQKS                       R13 K6 ["Tokens"] ; [+8]
-      100 GETUPVAL                         R14 0
-      101 MOVE                             R15 R3
-      102 MOVE                             R16 R12
-      103 CALL                             R14 2 1
-      104 JUMPIFNOT                        R14 ; [+2]
-      105 LOADB                            R7 1
-      106 JUMP                             ; [+2]
-      107 FORGLOOP                         R8 2 ; [-19]
-      109 JUMPIF                           R7 ; [+6]
-      110 GETUPVAL                         R8 1
-      111 GETTABLEKS                       R8 R8 K8 ["insertDerive"]
-      113 MOVE                             R9 R1
-      114 MOVE                             R10 R0
-      115 CALL                             R8 2 0
-      116 RETURN                           R0 0
+       21 JUMPIF                           R11 ; [+42]
+       22 GETUPVAL                         R11 1
+       23 MOVE                             R12 R3
+       24 MOVE                             R13 R9
+       25 CALL                             R11 2 1
+       26 JUMPIFNOT                        R11 ; [+6]
+       27 GETUPVAL                         R11 2
+       28 GETTABLEKS                       R11 R11 K7 ["removeDerive"]
+       30 MOVE                             R12 R1
+       31 MOVE                             R13 R9
+       32 CALL                             R11 2 0
+       33 GETUPVAL                         R11 3
+       34 JUMPIFNOT                        R11 ; [+7]
+       35 GETUPVAL                         R11 1
+       36 NAMECALL                         R12 R0 K0 ["GetDerives"]
+       38 CALL                             R12 1 1
+       39 MOVE                             R13 R9
+       40 CALL                             R11 2 1
+       41 JUMPIF                           R11 ; [+22]
+       42 GETUPVAL                         R11 2
+       43 GETTABLEKS                       R11 R11 K8 ["insertDerive"]
+       45 MOVE                             R12 R0
+       46 MOVE                             R13 R9
+       47 CALL                             R11 2 0
+       48 JUMP                             ; [+15]
+       49 JUMPIFNOTEQKS                    R10 K9 ["Themes"] ; [+14]
+       51 GETTABLEKS                       R11 R9 K10 ["Parent"]
+       53 LOADK                            R13 K11 ["Folder"]
+       54 NAMECALL                         R11 R11 K5 ["IsA"]
+       56 CALL                             R11 2 1
+       57 JUMPIF                           R11 ; [+6]
+       58 FASTCALL2                        TABLE_INSERT R4 R9 ; [+4]
+       60 MOVE                             R12 R4
+       61 MOVE                             R13 R9
+       62 GETUPVAL                         R11 4
+       63 CALL                             R11 2 0
+       64 FORGLOOP                         R5 2 ; [-56]
+       66 GETTABLEKS                       R6 R0 K10 ["Parent"]
+       68 JUMPIFNOT                        R6 ; [+10]
+       69 GETTABLEKS                       R6 R0 K10 ["Parent"]
+       71 LOADK                            R8 K11 ["Folder"]
+       72 NAMECALL                         R6 R6 K5 ["IsA"]
+       74 CALL                             R6 2 1
+       75 JUMPIFNOT                        R6 ; [+3]
+       76 GETTABLEKS                       R5 R0 K10 ["Parent"]
+       78 JUMP                             ; [+1]
+       79 LOADNIL                          R5
+       80 JUMPIFNOT                        R5 ; [+4]
+       81 NAMECALL                         R6 R5 K12 ["GetChildren"]
+       83 CALL                             R6 1 1
+       84 JUMP                             ; [+1]
+       85 MOVE                             R6 R4
+       86 LOADB                            R7 0
+       87 MOVE                             R8 R6
+       88 LOADNIL                          R9
+       89 LOADNIL                          R10
+       90 FORGPREP                         R8
+       91 LOADK                            R15 K2 ["StyleCategory"]
+       92 NAMECALL                         R13 R12 K3 ["GetAttribute"]
+       94 CALL                             R13 2 1
+       95 LOADK                            R16 K4 ["StyleSheet"]
+       96 NAMECALL                         R14 R12 K5 ["IsA"]
+       98 CALL                             R14 2 1
+       99 JUMPIFNOT                        R14 ; [+9]
+      100 JUMPIFEQKS                       R13 K6 ["Tokens"] ; [+8]
+      102 GETUPVAL                         R14 1
+      103 MOVE                             R15 R3
+      104 MOVE                             R16 R12
+      105 CALL                             R14 2 1
+      106 JUMPIFNOT                        R14 ; [+2]
+      107 LOADB                            R7 1
+      108 JUMP                             ; [+2]
+      109 FORGLOOP                         R8 2 ; [-19]
+      111 JUMPIF                           R7 ; [+6]
+      112 GETUPVAL                         R8 2
+      113 GETTABLEKS                       R8 R8 K8 ["insertDerive"]
+      115 MOVE                             R9 R1
+      116 MOVE                             R10 R0
+      117 CALL                             R8 2 0
+      118 RETURN                           R0 0
 
-PROTO_8:
+PROTO_9:
         0 JUMPIFNOT                        R0 ; [+3]
         1 GETTABLEKS                       R1 R0 K0 ["Parent"]
         3 JUMPIF                           R1 ; [+2]
@@ -301,7 +351,7 @@ PROTO_8:
        39 LOADB                            R2 0
        40 RETURN                           R2 1
 
-PROTO_9:
+PROTO_10:
         0 GETUPVAL                         R0 1
         1 LOADK                            R1 K0 ["Stylesheet"]
         2 CALL                             R0 1 1
@@ -329,7 +379,7 @@ PROTO_9:
        29 GETIMPORT                        R1 K10 [Enum.FinishRecordingOperation.Commit]
        31 RETURN                           R1 1
 
-PROTO_10:
+PROTO_11:
         0 LOADNIL                          R1
         1 GETUPVAL                         R2 0
         2 DUPTABLE                         R3 K5 [{[1] = "StyleEditor.Add Design", ["DisplayName"] = "Style Editor - Add Design", ["DoChange"]}]
@@ -343,7 +393,7 @@ PROTO_10:
        11 CLOSEUPVALS                      R1
        12 RETURN                           R1 1
 
-PROTO_11:
+PROTO_12:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 NAMECALL                         R0 R0 K0 ["GetStyleSheetDerivesChain"]
@@ -364,7 +414,7 @@ PROTO_11:
        19 NOT                              R2 R3
        20 RETURN                           R2 1
 
-PROTO_12:
+PROTO_13:
         0 NEWCLOSURE                       R3 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R1
@@ -380,7 +430,7 @@ PROTO_12:
        13 LOADB                            R4 1
        14 RETURN                           R4 1
 
-PROTO_13:
+PROTO_14:
         0 JUMPIFNOT                        R0 ; [+1]
         1 JUMPIF                           R1 ; [+1]
         2 RETURN                           R0 0
@@ -408,7 +458,7 @@ PROTO_13:
        32 SETTABLEKS                       R1 R2 K12 ["StyleSheet"]
        34 RETURN                           R0 0
 
-PROTO_14:
+PROTO_15:
         0 JUMPIF                           R0 ; [+1]
         1 RETURN                           R0 0
         2 NAMECALL                         R2 R0 K0 ["GetDerives"]
@@ -422,7 +472,7 @@ PROTO_14:
        13 CALL                             R3 2 0
        14 RETURN                           R0 0
 
-PROTO_15:
+PROTO_16:
         0 JUMPIFNOT                        R0 ; [+1]
         1 JUMPIF                           R1 ; [+1]
         2 RETURN                           R0 0
@@ -440,7 +490,7 @@ PROTO_15:
        19 FORGLOOP                         R2 2 ; [-13]
        21 RETURN                           R0 0
 
-PROTO_16:
+PROTO_17:
         0 JUMPIF                           R0 ; [+1]
         1 RETURN                           R0 0
         2 NAMECALL                         R3 R0 K0 ["GetDerives"]
@@ -467,7 +517,7 @@ PROTO_16:
        29 CALL                             R5 2 0
        30 RETURN                           R0 0
 
-PROTO_17:
+PROTO_18:
         0 JUMPIFNOT                        R0 ; [+1]
         1 JUMPIF                           R1 ; [+1]
         2 RETURN                           R0 0
@@ -509,7 +559,7 @@ PROTO_17:
        54 CALL                             R3 2 0
        55 RETURN                           R0 0
 
-PROTO_18:
+PROTO_19:
         0 NEWTABLE                         R1 0 0
         2 GETUPVAL                         R2 0
         3 GETTABLEKS                       R2 R2 K0 ["getStudioDefaultStyleSheet"]
@@ -520,22 +570,29 @@ PROTO_18:
        10 LOADK                            R10 K2 ["StyleSheet"]
        11 NAMECALL                         R8 R7 K3 ["IsA"]
        13 CALL                             R8 2 1
-       14 JUMPIFNOT                        R8 ; [+17]
-       15 JUMPIFEQ                         R7 R2 ; [+16]
-       17 LOADK                            R10 K4 ["StyleCategory"]
-       18 NAMECALL                         R8 R7 K5 ["GetAttribute"]
-       20 CALL                             R8 2 1
-       21 JUMPIFEQKS                       R8 K6 ["Design"] ; [+3]
-       23 JUMPIFNOTEQKNIL                  R8 ; [+8]
-       25 FASTCALL2                        TABLE_INSERT R1 R7 ; [+5]
-       27 MOVE                             R10 R1
-       28 MOVE                             R11 R7
-       29 GETIMPORT                        R9 K9 [table.insert]
-       31 CALL                             R9 2 0
-       32 FORGLOOP                         R3 2 ; [-23]
-       34 RETURN                           R1 1
+       14 JUMPIFNOT                        R8 ; [+25]
+       15 JUMPIFEQ                         R7 R2 ; [+24]
+       17 GETUPVAL                         R8 1
+       18 JUMPIFNOT                        R8 ; [+6]
+       19 GETUPVAL                         R8 0
+       20 GETTABLEKS                       R8 R8 K4 ["isTheme"]
+       22 MOVE                             R9 R7
+       23 CALL                             R8 1 1
+       24 JUMPIF                           R8 ; [+15]
+       25 LOADK                            R10 K5 ["StyleCategory"]
+       26 NAMECALL                         R8 R7 K6 ["GetAttribute"]
+       28 CALL                             R8 2 1
+       29 JUMPIFEQKS                       R8 K7 ["Design"] ; [+3]
+       31 JUMPIFNOTEQKNIL                  R8 ; [+8]
+       33 FASTCALL2                        TABLE_INSERT R1 R7 ; [+5]
+       35 MOVE                             R10 R1
+       36 MOVE                             R11 R7
+       37 GETIMPORT                        R9 K10 [table.insert]
+       39 CALL                             R9 2 0
+       40 FORGLOOP                         R3 2 ; [-31]
+       42 RETURN                           R1 1
 
-PROTO_19:
+PROTO_20:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["getUserDesignSheets"]
         3 MOVE                             R2 R0
@@ -548,7 +605,7 @@ PROTO_19:
        11 LOADNIL                          R2
        12 RETURN                           R2 1
 
-PROTO_20:
+PROTO_21:
         0 LOADK                            R3 K0 ["Design"]
         1 NAMECALL                         R1 R0 K1 ["FindFirstChild"]
         3 CALL                             R1 2 1
@@ -568,7 +625,7 @@ PROTO_20:
        19 SETTABLEKS                       R2 R1 K7 ["Name"]
        21 RETURN                           R1 1
 
-PROTO_21:
+PROTO_22:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["getAUserDesignSheet"]
         3 MOVE                             R2 R0
@@ -579,7 +636,7 @@ PROTO_21:
         9 MOVE                             R2 R0
        10 RETURN                           R2 1
 
-PROTO_22:
+PROTO_23:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["getStudioDefaultStyleSheet"]
         3 CALL                             R2 0 1
@@ -608,7 +665,7 @@ PROTO_22:
        31 FORGLOOP                         R4 2 ; [-7]
        33 RETURN                           R0 0
 
-PROTO_23:
+PROTO_24:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["StudioDefaultStyleSheet"]
         3 JUMPIFNOT                        R0 ; [+11]
@@ -674,110 +731,125 @@ MAIN:
        81 CALL                             R9 1 1
        82 CALL                             R9 0 1
        83 GETIMPORT                        R10 K10 [require]
-       85 GETTABLEKS                       R11 R3 K11 ["Packages"]
-       87 GETTABLEKS                       R11 R11 K21 ["Dash"]
-       89 CALL                             R10 1 1
-       90 GETTABLEKS                       R11 R10 K22 ["includes"]
-       92 GETTABLEKS                       R12 R10 K23 ["startsWith"]
-       94 GETTABLEKS                       R13 R10 K24 ["filter"]
-       96 GETIMPORT                        R14 K27 [table.insert]
-       98 GETTABLEKS                       R15 R4 K28 ["Styling"]
-      100 GETTABLEKS                       R15 R15 K29 ["createStyleSheet"]
-      102 NEWTABLE                         R16 32 0
-      104 DUPTABLE                         R17 K34 [{"DESIGN", "UI_ELEMENTS", "THEMES", "SELECTOR"}]
-      105 NEWTABLE                         R18 0 1
-      107 LOADN                            R19 1
-      108 SETLIST                          R18 R19 1 [1]
-      110 SETTABLEKS                       R18 R17 K30 ["DESIGN"]
-      112 NEWTABLE                         R18 0 2
-      114 LOADN                            R19 1
-      115 LOADN                            R20 1
-      116 SETLIST                          R18 R19 2 [1]
-      118 SETTABLEKS                       R18 R17 K31 ["UI_ELEMENTS"]
-      120 NEWTABLE                         R18 0 1
-      122 LOADN                            R19 3
-      123 SETLIST                          R18 R19 1 [1]
-      125 SETTABLEKS                       R18 R17 K32 ["THEMES"]
-      127 NEWTABLE                         R18 0 1
-      129 LOADN                            R19 1
-      130 SETLIST                          R18 R19 1 [1]
-      132 SETTABLEKS                       R18 R17 K33 ["SELECTOR"]
-      134 SETTABLEKS                       R17 R16 K35 ["PATHS"]
-      136 NEWTABLE                         R17 0 4
-      138 LOADK                            R18 K36 ["Other"]
-      139 LOADK                            R19 K37 ["Tags"]
-      140 LOADK                            R20 K38 ["Queries"]
-      141 LOADK                            R21 K39 ["UI Elements"]
-      142 SETLIST                          R17 R18 4 [1]
-      144 SETTABLEKS                       R17 R16 K40 ["CATEGORIES"]
-      146 DUPCLOSURE                       R17 K41 [PROTO_0]
-      147 CAPTURE                          VAL R12
-      148 CAPTURE                          VAL R8
-      149 CAPTURE                          VAL R5
-      150 SETTABLEKS                       R17 R16 K42 ["getSelectorCategory"]
-      152 DUPCLOSURE                       R17 K43 [PROTO_1]
-      153 SETTABLEKS                       R17 R16 K44 ["isUnderPath"]
-      155 DUPCLOSURE                       R17 K45 [PROTO_3]
-      156 CAPTURE                          VAL R9
+       85 GETTABLEKS                       R11 R3 K13 ["Src"]
+       87 GETTABLEKS                       R11 R11 K18 ["Flags"]
+       89 GETTABLEKS                       R11 R11 K21 ["getFFlagStyleEditorPreserveDerivesOnNewTheme"]
+       91 CALL                             R10 1 1
+       92 CALL                             R10 0 1
+       93 GETIMPORT                        R11 K10 [require]
+       95 GETTABLEKS                       R12 R3 K11 ["Packages"]
+       97 GETTABLEKS                       R12 R12 K22 ["Dash"]
+       99 CALL                             R11 1 1
+      100 GETTABLEKS                       R12 R11 K23 ["includes"]
+      102 GETTABLEKS                       R13 R11 K24 ["startsWith"]
+      104 GETTABLEKS                       R14 R11 K25 ["filter"]
+      106 GETIMPORT                        R15 K28 [table.insert]
+      108 GETTABLEKS                       R16 R4 K29 ["Styling"]
+      110 GETTABLEKS                       R16 R16 K30 ["createStyleSheet"]
+      112 NEWTABLE                         R17 32 0
+      114 DUPTABLE                         R18 K35 [{"DESIGN", "UI_ELEMENTS", "THEMES", "SELECTOR"}]
+      115 NEWTABLE                         R19 0 1
+      117 LOADN                            R20 1
+      118 SETLIST                          R19 R20 1 [1]
+      120 SETTABLEKS                       R19 R18 K31 ["DESIGN"]
+      122 NEWTABLE                         R19 0 2
+      124 LOADN                            R20 1
+      125 LOADN                            R21 1
+      126 SETLIST                          R19 R20 2 [1]
+      128 SETTABLEKS                       R19 R18 K32 ["UI_ELEMENTS"]
+      130 NEWTABLE                         R19 0 1
+      132 LOADN                            R20 3
+      133 SETLIST                          R19 R20 1 [1]
+      135 SETTABLEKS                       R19 R18 K33 ["THEMES"]
+      137 NEWTABLE                         R19 0 1
+      139 LOADN                            R20 1
+      140 SETLIST                          R19 R20 1 [1]
+      142 SETTABLEKS                       R19 R18 K34 ["SELECTOR"]
+      144 SETTABLEKS                       R18 R17 K36 ["PATHS"]
+      146 NEWTABLE                         R18 0 4
+      148 LOADK                            R19 K37 ["Other"]
+      149 LOADK                            R20 K38 ["Tags"]
+      150 LOADK                            R21 K39 ["Queries"]
+      151 LOADK                            R22 K40 ["UI Elements"]
+      152 SETLIST                          R18 R19 4 [1]
+      154 SETTABLEKS                       R18 R17 K41 ["CATEGORIES"]
+      156 DUPCLOSURE                       R18 K42 [PROTO_0]
       157 CAPTURE                          VAL R13
-      158 CAPTURE                          VAL R16
-      159 SETTABLEKS                       R17 R16 K46 ["setAsTokenForAll"]
-      161 DUPCLOSURE                       R17 K47 [PROTO_4]
-      162 CAPTURE                          VAL R16
-      163 CAPTURE                          VAL R9
-      164 CAPTURE                          VAL R11
-      165 SETTABLEKS                       R17 R16 K48 ["setAsToken"]
-      167 DUPCLOSURE                       R17 K49 [PROTO_6]
-      168 CAPTURE                          VAL R9
-      169 CAPTURE                          VAL R13
-      170 CAPTURE                          VAL R16
-      171 SETTABLEKS                       R17 R16 K50 ["setAsThemeForAll"]
-      173 DUPCLOSURE                       R17 K51 [PROTO_7]
-      174 CAPTURE                          VAL R11
-      175 CAPTURE                          VAL R16
-      176 CAPTURE                          VAL R9
-      177 CAPTURE                          VAL R14
-      178 SETTABLEKS                       R17 R16 K52 ["setAsTheme"]
-      180 DUPCLOSURE                       R17 K53 [PROTO_8]
-      181 SETTABLEKS                       R17 R16 K54 ["isTheme"]
-      183 DUPCLOSURE                       R17 K55 [PROTO_10]
-      184 CAPTURE                          VAL R6
-      185 CAPTURE                          VAL R15
-      186 CAPTURE                          VAL R16
-      187 SETTABLEKS                       R17 R16 K56 ["createDesign"]
-      189 DUPCLOSURE                       R17 K57 [PROTO_12]
-      190 CAPTURE                          VAL R1
-      191 CAPTURE                          VAL R11
-      192 SETTABLEKS                       R17 R16 K58 ["isValidDerive"]
-      194 DUPCLOSURE                       R17 K59 [PROTO_13]
+      158 CAPTURE                          VAL R8
+      159 CAPTURE                          VAL R5
+      160 SETTABLEKS                       R18 R17 K43 ["getSelectorCategory"]
+      162 DUPCLOSURE                       R18 K44 [PROTO_1]
+      163 SETTABLEKS                       R18 R17 K45 ["isUnderPath"]
+      165 DUPCLOSURE                       R18 K46 [PROTO_3]
+      166 CAPTURE                          VAL R9
+      167 CAPTURE                          VAL R14
+      168 CAPTURE                          VAL R17
+      169 CAPTURE                          VAL R10
+      170 SETTABLEKS                       R18 R17 K47 ["setAsTokenForAll"]
+      172 DUPCLOSURE                       R18 K48 [PROTO_4]
+      173 CAPTURE                          VAL R17
+      174 CAPTURE                          VAL R9
+      175 CAPTURE                          VAL R10
+      176 CAPTURE                          VAL R12
+      177 SETTABLEKS                       R18 R17 K49 ["setAsToken"]
+      179 DUPCLOSURE                       R18 K50 [PROTO_6]
+      180 CAPTURE                          VAL R9
+      181 CAPTURE                          VAL R14
+      182 CAPTURE                          VAL R10
+      183 CAPTURE                          VAL R17
+      184 SETTABLEKS                       R18 R17 K51 ["setAsThemeForAll"]
+      186 DUPCLOSURE                       R18 K52 [PROTO_7]
+      187 CAPTURE                          VAL R12
+      188 CAPTURE                          VAL R17
+      189 SETTABLEKS                       R18 R17 K53 ["deriveAllTokens"]
+      191 DUPCLOSURE                       R18 K54 [PROTO_8]
+      192 CAPTURE                          VAL R10
+      193 CAPTURE                          VAL R12
+      194 CAPTURE                          VAL R17
       195 CAPTURE                          VAL R9
-      196 SETTABLEKS                       R17 R16 K60 ["insertDerive"]
-      198 DUPCLOSURE                       R17 K61 [PROTO_14]
-      199 SETTABLEKS                       R17 R16 K62 ["removeDeriveIndex"]
-      201 DUPCLOSURE                       R17 K63 [PROTO_15]
-      202 SETTABLEKS                       R17 R16 K64 ["removeDerive"]
-      204 DUPCLOSURE                       R17 K65 [PROTO_16]
-      205 SETTABLEKS                       R17 R16 K66 ["moveDerive"]
-      207 DUPCLOSURE                       R17 K67 [PROTO_17]
-      208 CAPTURE                          VAL R16
-      209 SETTABLEKS                       R17 R16 K68 ["replaceDerive"]
-      211 DUPCLOSURE                       R17 K69 [PROTO_18]
-      212 CAPTURE                          VAL R16
-      213 SETTABLEKS                       R17 R16 K70 ["getUserDesignSheets"]
-      215 DUPCLOSURE                       R17 K71 [PROTO_19]
-      216 CAPTURE                          VAL R16
-      217 SETTABLEKS                       R17 R16 K72 ["getAUserDesignSheet"]
-      219 DUPCLOSURE                       R17 K73 [PROTO_20]
-      220 SETTABLEKS                       R17 R16 K74 ["getOrCreateDesignSystemFolder"]
-      222 DUPCLOSURE                       R17 K75 [PROTO_21]
-      223 CAPTURE                          VAL R16
-      224 SETTABLEKS                       R17 R16 K76 ["getStyleSheetParent"]
-      226 DUPCLOSURE                       R17 K77 [PROTO_22]
-      227 CAPTURE                          VAL R16
-      228 CAPTURE                          VAL R7
-      229 CAPTURE                          VAL R2
-      230 SETTABLEKS                       R17 R16 K78 ["createAndInsertStudioDefaultStyleSheet"]
-      232 DUPCLOSURE                       R17 K79 [PROTO_23]
-      233 CAPTURE                          VAL R2
-      234 SETTABLEKS                       R17 R16 K80 ["getStudioDefaultStyleSheet"]
-      236 RETURN                           R16 1
+      196 CAPTURE                          VAL R15
+      197 SETTABLEKS                       R18 R17 K55 ["setAsTheme"]
+      199 DUPCLOSURE                       R18 K56 [PROTO_9]
+      200 SETTABLEKS                       R18 R17 K57 ["isTheme"]
+      202 DUPCLOSURE                       R18 K58 [PROTO_11]
+      203 CAPTURE                          VAL R6
+      204 CAPTURE                          VAL R16
+      205 CAPTURE                          VAL R17
+      206 SETTABLEKS                       R18 R17 K59 ["createDesign"]
+      208 DUPCLOSURE                       R18 K60 [PROTO_13]
+      209 CAPTURE                          VAL R1
+      210 CAPTURE                          VAL R12
+      211 SETTABLEKS                       R18 R17 K61 ["isValidDerive"]
+      213 DUPCLOSURE                       R18 K62 [PROTO_14]
+      214 CAPTURE                          VAL R9
+      215 SETTABLEKS                       R18 R17 K63 ["insertDerive"]
+      217 DUPCLOSURE                       R18 K64 [PROTO_15]
+      218 SETTABLEKS                       R18 R17 K65 ["removeDeriveIndex"]
+      220 DUPCLOSURE                       R18 K66 [PROTO_16]
+      221 SETTABLEKS                       R18 R17 K67 ["removeDerive"]
+      223 DUPCLOSURE                       R18 K68 [PROTO_17]
+      224 SETTABLEKS                       R18 R17 K69 ["moveDerive"]
+      226 DUPCLOSURE                       R18 K70 [PROTO_18]
+      227 CAPTURE                          VAL R17
+      228 SETTABLEKS                       R18 R17 K71 ["replaceDerive"]
+      230 DUPCLOSURE                       R18 K72 [PROTO_19]
+      231 CAPTURE                          VAL R17
+      232 CAPTURE                          VAL R10
+      233 SETTABLEKS                       R18 R17 K73 ["getUserDesignSheets"]
+      235 DUPCLOSURE                       R18 K74 [PROTO_20]
+      236 CAPTURE                          VAL R17
+      237 SETTABLEKS                       R18 R17 K75 ["getAUserDesignSheet"]
+      239 DUPCLOSURE                       R18 K76 [PROTO_21]
+      240 SETTABLEKS                       R18 R17 K77 ["getOrCreateDesignSystemFolder"]
+      242 DUPCLOSURE                       R18 K78 [PROTO_22]
+      243 CAPTURE                          VAL R17
+      244 SETTABLEKS                       R18 R17 K79 ["getStyleSheetParent"]
+      246 DUPCLOSURE                       R18 K80 [PROTO_23]
+      247 CAPTURE                          VAL R17
+      248 CAPTURE                          VAL R7
+      249 CAPTURE                          VAL R2
+      250 SETTABLEKS                       R18 R17 K81 ["createAndInsertStudioDefaultStyleSheet"]
+      252 DUPCLOSURE                       R18 K82 [PROTO_24]
+      253 CAPTURE                          VAL R2
+      254 SETTABLEKS                       R18 R17 K83 ["getStudioDefaultStyleSheet"]
+      256 RETURN                           R17 1

@@ -179,7 +179,7 @@ PROTO_10:
        73 GETUPVAL                         R2 8
        74 LOADK                            R4 K24 ["openGlobalWindControl"]
        75 GETTABLEKS                       R5 R0 K8 ["toggleFromProperties"]
-       77 NAMECALL                         R2 R2 K25 ["bind"]
+       77 NAMECALL                         R2 R2 K25 ["Bind"]
        79 CALL                             R2 3 1
        80 SETTABLEKS                       R2 R0 K26 ["onOpenWindControlEditorConnection"]
        82 RETURN                           R0 0

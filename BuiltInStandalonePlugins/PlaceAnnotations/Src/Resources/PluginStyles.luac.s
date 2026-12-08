@@ -154,115 +154,113 @@ MAIN:
       202 MOVE                             R21 R3
       203 LOADK                            R22 K87 [".SectionTitle"]
       204 DUPTABLE                         R23 K92 [{["Size"], ["FontSize"] = "$FontSizeS", ["TextColor3"] = "$TextSecondary", ["Font"] = "$FontBold"}]
-      205 GETIMPORT                        R24 K93 [UDim2.new]
-      207 LOADN                            R25 0
-      208 LOADN                            R26 200
-      209 LOADN                            R27 0
-      210 LOADN                            R28 0
-      211 CALL                             R24 4 1
-      212 SETTABLEKS                       R24 R23 K44 ["Size"]
-      214 NEWTABLE                         R24 0 1
-      216 MOVE                             R25 R3
-      217 LOADK                            R26 K64 ["::UIPadding"]
-      218 DUPTABLE                         R27 K94 [{"PaddingLeft", "PaddingTop"}]
-      219 GETIMPORT                        R28 K54 [UDim.new]
-      221 LOADN                            R29 0
-      222 LOADN                            R30 12
-      223 CALL                             R28 2 1
-      224 SETTABLEKS                       R28 R27 K76 ["PaddingLeft"]
-      226 GETIMPORT                        R28 K54 [UDim.new]
-      228 LOADN                            R29 0
-      229 LOADN                            R30 8
-      230 CALL                             R28 2 1
-      231 SETTABLEKS                       R28 R27 K65 ["PaddingTop"]
-      233 CALL                             R25 2 -1
-      234 SETLIST                          R24 R25 -1 [1]
-      236 CALL                             R21 3 -1
-      237 SETLIST                          R16 R17 -1 [1]
-      239 CALL                             R13 3 1
-      240 MOVE                             R14 R3
-      241 LOADK                            R15 K95 [".Component-Divider"]
-      242 DUPTABLE                         R16 K99 [{["Size"], ["BackgroundColor3"] = "$SemanticColorDivider", ["BackgroundTransparency"] = "$SemanticColorDividerTransparency"}]
-      243 GETIMPORT                        R17 K93 [UDim2.new]
-      245 LOADN                            R18 1
-      246 LOADN                            R19 0
-      247 LOADN                            R20 0
-      248 LOADN                            R21 1
-      249 CALL                             R17 4 1
-      250 SETTABLEKS                       R17 R16 K44 ["Size"]
-      252 CALL                             R14 2 1
-      253 MOVE                             R15 R3
-      254 LOADK                            R16 K100 [".MoreIcon"]
-      255 DUPTABLE                         R17 K103 [{["Image"] = "$MoreIcon", ["Size"]}]
-      256 GETIMPORT                        R18 K48 [UDim2.fromOffset]
-      258 LOADN                            R19 16
-      259 LOADN                            R20 16
-      260 CALL                             R18 2 1
-      261 SETTABLEKS                       R18 R17 K44 ["Size"]
-      263 CALL                             R15 2 1
-      264 MOVE                             R16 R3
-      265 LOADK                            R17 K104 [".CheckboxOnIcon"]
-      266 DUPTABLE                         R18 K106 [{["Image"] = "$CheckboxOn", ["Size"]}]
-      267 GETIMPORT                        R19 K48 [UDim2.fromOffset]
-      269 LOADN                            R20 16
-      270 LOADN                            R21 16
-      271 CALL                             R19 2 1
-      272 SETTABLEKS                       R19 R18 K44 ["Size"]
-      274 CALL                             R16 2 1
-      275 MOVE                             R17 R3
-      276 LOADK                            R18 K107 [".CheckboxOffIcon"]
-      277 DUPTABLE                         R19 K109 [{["Image"] = "$CheckboxOff", ["Size"]}]
-      278 GETIMPORT                        R20 K48 [UDim2.fromOffset]
-      280 LOADN                            R21 16
-      281 LOADN                            R22 16
-      282 CALL                             R20 2 1
-      283 SETTABLEKS                       R20 R19 K44 ["Size"]
-      285 CALL                             R17 2 1
-      286 MOVE                             R18 R3
-      287 LOADK                            R19 K110 [".ErrorIcon"]
-      288 DUPTABLE                         R20 K112 [{["Image"] = "$Error", ["Size"]}]
-      289 GETIMPORT                        R21 K48 [UDim2.fromOffset]
-      291 LOADN                            R22 16
-      292 LOADN                            R23 16
-      293 CALL                             R21 2 1
-      294 SETTABLEKS                       R21 R20 K44 ["Size"]
-      296 CALL                             R18 2 1
-      297 MOVE                             R19 R3
-      298 LOADK                            R20 K113 [".CloseIcon"]
-      299 DUPTABLE                         R21 K115 [{["Image"] = "$Close", ["Size"]}]
-      300 GETIMPORT                        R22 K48 [UDim2.fromOffset]
-      302 LOADN                            R23 16
-      303 LOADN                            R24 16
-      304 CALL                             R22 2 1
-      305 SETTABLEKS                       R22 R21 K44 ["Size"]
-      307 CALL                             R19 2 1
-      308 MOVE                             R20 R3
-      309 LOADK                            R21 K116 [".SettingsIcon"]
-      310 DUPTABLE                         R22 K118 [{["Image"] = "$Settings", ["Size"]}]
-      311 GETIMPORT                        R23 K48 [UDim2.fromOffset]
-      313 LOADN                            R24 16
-      314 LOADN                            R25 16
-      315 CALL                             R23 2 1
-      316 SETTABLEKS                       R23 R22 K44 ["Size"]
-      318 CALL                             R20 2 1
-      319 MOVE                             R21 R3
-      320 LOADK                            R22 K119 [".AddAnnotationIcon"]
-      321 DUPTABLE                         R23 K121 [{["Image"] = "$AddAnnotation", ["Size"]}]
-      322 GETIMPORT                        R24 K48 [UDim2.fromOffset]
-      324 LOADN                            R25 16
-      325 LOADN                            R26 16
-      326 CALL                             R24 2 1
-      327 SETTABLEKS                       R24 R23 K44 ["Size"]
-      329 CALL                             R21 2 -1
-      330 SETLIST                          R6 R7 -1 [1]
-      332 DUPTABLE                         R7 K133 [{["Font"], ["FontBold"], ["FontSizeS"] = 14, ["FontSizeM"] = 16, ["FontSizeL"] = 18, ["Shift100Transparency"] = 0.96, ["Shift200Transparency"] = 0.92}]
-      333 GETIMPORT                        R8 K135 [Enum.Font.BuilderSans]
-      335 SETTABLEKS                       R8 R7 K28 ["Font"]
-      337 GETIMPORT                        R8 K137 [Enum.Font.BuilderSansBold]
-      339 SETTABLEKS                       R8 R7 K122 ["FontBold"]
-      341 MOVE                             R8 R4
-      342 LOADK                            R9 K2 ["PlaceAnnotations"]
-      343 MOVE                             R10 R6
-      344 MOVE                             R11 R7
-      345 CALL                             R8 3 -1
-      346 RETURN                           R8 -1
+      205 GETIMPORT                        R24 K48 [UDim2.fromOffset]
+      207 LOADN                            R25 200
+      208 LOADN                            R26 0
+      209 CALL                             R24 2 1
+      210 SETTABLEKS                       R24 R23 K44 ["Size"]
+      212 NEWTABLE                         R24 0 1
+      214 MOVE                             R25 R3
+      215 LOADK                            R26 K64 ["::UIPadding"]
+      216 DUPTABLE                         R27 K93 [{"PaddingLeft", "PaddingTop"}]
+      217 GETIMPORT                        R28 K54 [UDim.new]
+      219 LOADN                            R29 0
+      220 LOADN                            R30 12
+      221 CALL                             R28 2 1
+      222 SETTABLEKS                       R28 R27 K76 ["PaddingLeft"]
+      224 GETIMPORT                        R28 K54 [UDim.new]
+      226 LOADN                            R29 0
+      227 LOADN                            R30 8
+      228 CALL                             R28 2 1
+      229 SETTABLEKS                       R28 R27 K65 ["PaddingTop"]
+      231 CALL                             R25 2 -1
+      232 SETLIST                          R24 R25 -1 [1]
+      234 CALL                             R21 3 -1
+      235 SETLIST                          R16 R17 -1 [1]
+      237 CALL                             R13 3 1
+      238 MOVE                             R14 R3
+      239 LOADK                            R15 K94 [".Component-Divider"]
+      240 DUPTABLE                         R16 K98 [{["Size"], ["BackgroundColor3"] = "$SemanticColorDivider", ["BackgroundTransparency"] = "$SemanticColorDividerTransparency"}]
+      241 GETIMPORT                        R17 K99 [UDim2.new]
+      243 LOADN                            R18 1
+      244 LOADN                            R19 0
+      245 LOADN                            R20 0
+      246 LOADN                            R21 1
+      247 CALL                             R17 4 1
+      248 SETTABLEKS                       R17 R16 K44 ["Size"]
+      250 CALL                             R14 2 1
+      251 MOVE                             R15 R3
+      252 LOADK                            R16 K100 [".MoreIcon"]
+      253 DUPTABLE                         R17 K103 [{["Image"] = "$MoreIcon", ["Size"]}]
+      254 GETIMPORT                        R18 K48 [UDim2.fromOffset]
+      256 LOADN                            R19 16
+      257 LOADN                            R20 16
+      258 CALL                             R18 2 1
+      259 SETTABLEKS                       R18 R17 K44 ["Size"]
+      261 CALL                             R15 2 1
+      262 MOVE                             R16 R3
+      263 LOADK                            R17 K104 [".CheckboxOnIcon"]
+      264 DUPTABLE                         R18 K106 [{["Image"] = "$CheckboxOn", ["Size"]}]
+      265 GETIMPORT                        R19 K48 [UDim2.fromOffset]
+      267 LOADN                            R20 16
+      268 LOADN                            R21 16
+      269 CALL                             R19 2 1
+      270 SETTABLEKS                       R19 R18 K44 ["Size"]
+      272 CALL                             R16 2 1
+      273 MOVE                             R17 R3
+      274 LOADK                            R18 K107 [".CheckboxOffIcon"]
+      275 DUPTABLE                         R19 K109 [{["Image"] = "$CheckboxOff", ["Size"]}]
+      276 GETIMPORT                        R20 K48 [UDim2.fromOffset]
+      278 LOADN                            R21 16
+      279 LOADN                            R22 16
+      280 CALL                             R20 2 1
+      281 SETTABLEKS                       R20 R19 K44 ["Size"]
+      283 CALL                             R17 2 1
+      284 MOVE                             R18 R3
+      285 LOADK                            R19 K110 [".ErrorIcon"]
+      286 DUPTABLE                         R20 K112 [{["Image"] = "$Error", ["Size"]}]
+      287 GETIMPORT                        R21 K48 [UDim2.fromOffset]
+      289 LOADN                            R22 16
+      290 LOADN                            R23 16
+      291 CALL                             R21 2 1
+      292 SETTABLEKS                       R21 R20 K44 ["Size"]
+      294 CALL                             R18 2 1
+      295 MOVE                             R19 R3
+      296 LOADK                            R20 K113 [".CloseIcon"]
+      297 DUPTABLE                         R21 K115 [{["Image"] = "$Close", ["Size"]}]
+      298 GETIMPORT                        R22 K48 [UDim2.fromOffset]
+      300 LOADN                            R23 16
+      301 LOADN                            R24 16
+      302 CALL                             R22 2 1
+      303 SETTABLEKS                       R22 R21 K44 ["Size"]
+      305 CALL                             R19 2 1
+      306 MOVE                             R20 R3
+      307 LOADK                            R21 K116 [".SettingsIcon"]
+      308 DUPTABLE                         R22 K118 [{["Image"] = "$Settings", ["Size"]}]
+      309 GETIMPORT                        R23 K48 [UDim2.fromOffset]
+      311 LOADN                            R24 16
+      312 LOADN                            R25 16
+      313 CALL                             R23 2 1
+      314 SETTABLEKS                       R23 R22 K44 ["Size"]
+      316 CALL                             R20 2 1
+      317 MOVE                             R21 R3
+      318 LOADK                            R22 K119 [".AddAnnotationIcon"]
+      319 DUPTABLE                         R23 K121 [{["Image"] = "$AddAnnotation", ["Size"]}]
+      320 GETIMPORT                        R24 K48 [UDim2.fromOffset]
+      322 LOADN                            R25 16
+      323 LOADN                            R26 16
+      324 CALL                             R24 2 1
+      325 SETTABLEKS                       R24 R23 K44 ["Size"]
+      327 CALL                             R21 2 -1
+      328 SETLIST                          R6 R7 -1 [1]
+      330 DUPTABLE                         R7 K133 [{["Font"], ["FontBold"], ["FontSizeS"] = 14, ["FontSizeM"] = 16, ["FontSizeL"] = 18, ["Shift100Transparency"] = 0.96, ["Shift200Transparency"] = 0.92}]
+      331 GETIMPORT                        R8 K135 [Enum.Font.BuilderSans]
+      333 SETTABLEKS                       R8 R7 K28 ["Font"]
+      335 GETIMPORT                        R8 K137 [Enum.Font.BuilderSansBold]
+      337 SETTABLEKS                       R8 R7 K122 ["FontBold"]
+      339 MOVE                             R8 R4
+      340 LOADK                            R9 K2 ["PlaceAnnotations"]
+      341 MOVE                             R10 R6
+      342 MOVE                             R11 R7
+      343 CALL                             R8 3 -1
+      344 RETURN                           R8 -1

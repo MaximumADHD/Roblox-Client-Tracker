@@ -197,6 +197,33 @@ PROTO_9:
        15 RETURN                           R3 1
 
 PROTO_10:
+        0 GETTABLEKS                       R4 R0 K0 ["_dataArrays"]
+        2 GETTABLE                         R3 R4 R1
+        3 NEWTABLE                         R4 0 0
+        5 GETTABLEKS                       R5 R0 K1 ["_indexMap"]
+        7 LOADNIL                          R6
+        8 LOADNIL                          R7
+        9 FORGPREP                         R5
+       10 GETTABLEKS                       R10 R9 K2 ["PathIndexMap"]
+       12 LOADNIL                          R11
+       13 LOADNIL                          R12
+       14 FORGPREP                         R10
+       15 GETTABLE                         R15 R3 R14
+       16 JUMPIFNOTEQ                      R15 R2 ; [+13]
+       18 GETTABLE                         R15 R4 R8
+       19 JUMPIF                           R15 ; [+3]
+       20 NEWTABLE                         R15 0 0
+       22 SETTABLE                         R15 R4 R8
+       23 FASTCALL2                        TABLE_INSERT R15 R13 ; [+5]
+       25 MOVE                             R17 R15
+       26 MOVE                             R18 R13
+       27 GETIMPORT                        R16 K5 [table.insert]
+       29 CALL                             R16 2 0
+       30 FORGLOOP                         R10 2 ; [-16]
+       32 FORGLOOP                         R5 2 ; [-23]
+       34 RETURN                           R4 1
+
+PROTO_11:
         0 GETTABLEKS                       R5 R0 K0 ["_indexMap"]
         2 GETTABLE                         R4 R5 R1
         3 JUMPIF                           R4 ; [+2]
@@ -214,7 +241,7 @@ PROTO_10:
        19 RETURN                           R8 1
        20 RETURN                           R7 1
 
-PROTO_11:
+PROTO_12:
         0 GETTABLEKS                       R5 R0 K0 ["_indexMap"]
         2 GETTABLE                         R4 R5 R2
         3 GETTABLEKS                       R6 R0 K0 ["_indexMap"]
@@ -231,7 +258,7 @@ PROTO_11:
        18 SETTABLE                         R6 R7 R3
        19 RETURN                           R0 0
 
-PROTO_12:
+PROTO_13:
         0 NEWTABLE                         R2 0 0
         2 GETUPVAL                         R3 0
         3 GETTABLEKS                       R3 R3 K0 ["asList"]
@@ -250,7 +277,7 @@ PROTO_12:
        21 FORGLOOP                         R3 2 ; [-12]
        23 RETURN                           R2 1
 
-PROTO_13:
+PROTO_14:
         0 GETTABLEKS                       R4 R0 K0 ["_indexMap"]
         2 GETTABLE                         R3 R4 R2
         3 LOADB                            R4 0
@@ -262,7 +289,7 @@ PROTO_13:
        12 LOADB                            R4 1
        13 RETURN                           R4 1
 
-PROTO_14:
+PROTO_15:
         0 GETTABLEKS                       R5 R0 K0 ["_indexMap"]
         2 GETTABLE                         R4 R5 R1
         3 JUMPIF                           R4 ; [+3]
@@ -286,7 +313,7 @@ PROTO_14:
        27 FORGLOOP                         R7 2 ; [-13]
        29 RETURN                           R6 1
 
-PROTO_15:
+PROTO_16:
         0 GETTABLEKS                       R4 R0 K0 ["_indexMap"]
         2 GETTABLE                         R3 R4 R1
         3 JUMPIF                           R3 ; [+2]
@@ -296,7 +323,7 @@ PROTO_15:
         8 GETTABLE                         R5 R4 R2
         9 RETURN                           R5 1
 
-PROTO_16:
+PROTO_17:
         0 MOVE                             R5 R1
         1 MOVE                             R6 R2
         2 NAMECALL                         R3 R0 K0 ["_getItemIndex"]
@@ -309,7 +336,7 @@ PROTO_16:
        11 CALL                             R4 2 -1
        12 RETURN                           R4 -1
 
-PROTO_17:
+PROTO_18:
         0 GETUPVAL                         R3 0
         1 GETTABLEKS                       R3 R3 K0 ["asList"]
         3 GETUPVAL                         R4 0
@@ -328,7 +355,7 @@ PROTO_17:
        20 FORGLOOP                         R3 2 ; [-13]
        22 RETURN                           R0 0
 
-PROTO_18:
+PROTO_19:
         0 GETTABLEKS                       R5 R0 K0 ["_indexMap"]
         2 GETTABLE                         R4 R5 R2
         3 LOADK                            R5 K1 ["ItemsCache:addItem called for scopeUid %* which is not in cache. Please add the scope first."]
@@ -509,7 +536,7 @@ PROTO_18:
       286 JUMPBACK                         ; [-39]
       287 RETURN                           R0 0
 
-PROTO_19:
+PROTO_20:
         0 NAMECALL                         R2 R0 K0 ["getTotalItemCount"]
         2 CALL                             R2 1 1
         3 JUMPIFNOTEQ                      R1 R2 ; [+13]
@@ -557,7 +584,7 @@ PROTO_19:
        59 FORGLOOP                         R5 2 ; [-6]
        61 RETURN                           R0 0
 
-PROTO_20:
+PROTO_21:
         0 GETTABLEKS                       R4 R0 K0 ["_indexMap"]
         2 GETTABLE                         R3 R4 R2
         3 JUMPIF                           R3 ; [+9]
@@ -587,7 +614,7 @@ PROTO_20:
        31 SETTABLE                         R6 R4 R1
        32 RETURN                           R0 0
 
-PROTO_21:
+PROTO_22:
         0 GETTABLEKS                       R4 R0 K0 ["_indexMap"]
         2 GETTABLE                         R3 R4 R1
         3 JUMPIFNOTEQKNIL                  R3 ; [+2]
@@ -595,12 +622,12 @@ PROTO_21:
         6 LOADB                            R2 1
         7 RETURN                           R2 1
 
-PROTO_22:
+PROTO_23:
         0 GETTABLEKS                       R3 R0 K0 ["_indexMap"]
         2 GETTABLE                         R2 R3 R1
         3 RETURN                           R2 1
 
-PROTO_23:
+PROTO_24:
         0 GETTABLEKS                       R4 R1 K0 ["Path"]
         2 GETUPVAL                         R5 0
         3 GETTABLEKS                       R5 R5 K1 ["RecentUploads"]
@@ -652,7 +679,7 @@ PROTO_23:
        74 CALL                             R2 3 0
        75 RETURN                           R0 0
 
-PROTO_24:
+PROTO_25:
         0 GETTABLEKS                       R1 R0 K0 ["_recentHistory"]
         2 LOADNIL                          R2
         3 LOADNIL                          R3
@@ -668,7 +695,7 @@ PROTO_24:
        18 SETTABLEKS                       R1 R0 K0 ["_recentHistory"]
        20 RETURN                           R0 0
 
-PROTO_25:
+PROTO_26:
         0 GETIMPORT                        R2 K2 [table.find]
         2 GETTABLEKS                       R3 R0 K3 ["_scopeQueue"]
         4 MOVE                             R4 R1
@@ -703,7 +730,7 @@ PROTO_25:
        48 GETTABLE                         R3 R4 R1
        49 RETURN                           R3 1
 
-PROTO_26:
+PROTO_27:
         0 GETTABLEKS                       R3 R0 K0 ["_indexMap"]
         2 GETTABLE                         R2 R3 R1
         3 JUMPIF                           R2 ; [+1]
@@ -732,7 +759,7 @@ PROTO_26:
        34 CALL                             R5 2 0
        35 RETURN                           R0 0
 
-PROTO_27:
+PROTO_28:
         0 MOVE                             R3 R2
         1 LOADNIL                          R4
         2 LOADNIL                          R5
@@ -751,7 +778,7 @@ PROTO_27:
        17 LOADB                            R3 1
        18 RETURN                           R3 1
 
-PROTO_28:
+PROTO_29:
         0 MOVE                             R7 R3
         1 MOVE                             R8 R1
         2 NAMECALL                         R5 R0 K0 ["_getItemIndex"]
@@ -807,7 +834,7 @@ PROTO_28:
        74 LOADB                            R9 0
        75 RETURN                           R9 1
 
-PROTO_29:
+PROTO_30:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R1
@@ -817,7 +844,7 @@ PROTO_29:
         7 CALL                             R2 5 -1
         8 RETURN                           R2 -1
 
-PROTO_30:
+PROTO_31:
         0 GETTABLEKS                       R5 R0 K0 ["_indexMap"]
         2 GETTABLE                         R4 R5 R1
         3 JUMPIF                           R4 ; [+3]
@@ -860,7 +887,7 @@ PROTO_30:
        52 CALL                             R7 2 0
        53 RETURN                           R5 1
 
-PROTO_31:
+PROTO_32:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R1
@@ -869,16 +896,6 @@ PROTO_31:
         6 NAMECALL                         R2 R2 K0 ["_compareItemPaths"]
         8 CALL                             R2 5 -1
         9 RETURN                           R2 -1
-
-PROTO_32:
-        0 GETUPVAL                         R2 0
-        1 MOVE                             R4 R0
-        2 MOVE                             R5 R1
-        3 GETUPVAL                         R6 1
-        4 GETUPVAL                         R7 2
-        5 NAMECALL                         R2 R2 K0 ["_compareItemPaths"]
-        7 CALL                             R2 5 -1
-        8 RETURN                           R2 -1
 
 PROTO_33:
         0 GETUPVAL                         R2 0
@@ -891,6 +908,16 @@ PROTO_33:
         8 RETURN                           R2 -1
 
 PROTO_34:
+        0 GETUPVAL                         R2 0
+        1 MOVE                             R4 R0
+        2 MOVE                             R5 R1
+        3 GETUPVAL                         R6 1
+        4 GETUPVAL                         R7 2
+        5 NAMECALL                         R2 R2 K0 ["_compareItemPaths"]
+        7 CALL                             R2 5 -1
+        8 RETURN                           R2 -1
+
+PROTO_35:
         0 GETTABLEKS                       R6 R0 K0 ["_indexMap"]
         2 GETTABLE                         R5 R6 R1
         3 JUMPIF                           R5 ; [+4]
@@ -1073,7 +1100,7 @@ PROTO_34:
       247 MOVE                             R16 R11
       248 RETURN                           R15 2
 
-PROTO_35:
+PROTO_36:
         0 GETUPVAL                         R2 0
         1 MOVE                             R4 R0
         2 MOVE                             R5 R1
@@ -1083,7 +1110,7 @@ PROTO_35:
         7 CALL                             R2 5 -1
         8 RETURN                           R2 -1
 
-PROTO_36:
+PROTO_37:
         0 GETIMPORT                        R8 K1 [next]
         2 MOVE                             R9 R5
         3 CALL                             R8 1 1
@@ -1243,68 +1270,70 @@ MAIN:
       133 CAPTURE                          VAL R12
       134 SETTABLEKS                       R17 R14 K42 ["getScopeCacheFetchProgress"]
       136 DUPCLOSURE                       R17 K43 [PROTO_10]
-      137 CAPTURE                          VAL R5
-      138 SETTABLEKS                       R17 R14 K44 ["getItemField"]
-      140 DUPCLOSURE                       R17 K45 [PROTO_11]
-      141 SETTABLEKS                       R17 R14 K46 ["moveItem"]
+      137 SETTABLEKS                       R17 R14 K44 ["findPathsWithFieldValue"]
+      139 DUPCLOSURE                       R17 K45 [PROTO_11]
+      140 CAPTURE                          VAL R5
+      141 SETTABLEKS                       R17 R14 K46 ["getItemField"]
       143 DUPCLOSURE                       R17 K47 [PROTO_12]
-      144 CAPTURE                          VAL R4
-      145 CAPTURE                          VAL R5
-      146 SETTABLEKS                       R17 R14 K48 ["_getItemAtIndex"]
-      148 DUPCLOSURE                       R17 K49 [PROTO_13]
-      149 SETTABLEKS                       R17 R14 K50 ["_hasItem"]
+      144 SETTABLEKS                       R17 R14 K48 ["moveItem"]
+      146 DUPCLOSURE                       R17 K49 [PROTO_13]
+      147 CAPTURE                          VAL R4
+      148 CAPTURE                          VAL R5
+      149 SETTABLEKS                       R17 R14 K50 ["_getItemAtIndex"]
       151 DUPCLOSURE                       R17 K51 [PROTO_14]
-      152 SETTABLEKS                       R17 R14 K52 ["getData"]
+      152 SETTABLEKS                       R17 R14 K52 ["_hasItem"]
       154 DUPCLOSURE                       R17 K53 [PROTO_15]
-      155 SETTABLEKS                       R17 R14 K54 ["_getItemIndex"]
+      155 SETTABLEKS                       R17 R14 K54 ["getData"]
       157 DUPCLOSURE                       R17 K55 [PROTO_16]
-      158 SETTABLEKS                       R17 R14 K56 ["getItem"]
+      158 SETTABLEKS                       R17 R14 K56 ["_getItemIndex"]
       160 DUPCLOSURE                       R17 K57 [PROTO_17]
-      161 CAPTURE                          VAL R4
-      162 CAPTURE                          VAL R5
-      163 SETTABLEKS                       R17 R14 K58 ["_updateItem"]
-      165 DUPCLOSURE                       R17 K59 [PROTO_18]
-      166 CAPTURE                          VAL R8
-      167 CAPTURE                          VAL R5
-      168 CAPTURE                          VAL R13
-      169 SETTABLEKS                       R17 R14 K60 ["addItem"]
-      171 DUPCLOSURE                       R17 K61 [PROTO_19]
-      172 CAPTURE                          VAL R8
-      173 SETTABLEKS                       R17 R14 K62 ["_swapAndPop"]
-      175 DUPCLOSURE                       R17 K63 [PROTO_20]
-      176 CAPTURE                          VAL R8
-      177 SETTABLEKS                       R17 R14 K64 ["removeItem"]
-      179 DUPCLOSURE                       R17 K65 [PROTO_21]
-      180 SETTABLEKS                       R17 R14 K66 ["hasScope"]
+      161 SETTABLEKS                       R17 R14 K58 ["getItem"]
+      163 DUPCLOSURE                       R17 K59 [PROTO_18]
+      164 CAPTURE                          VAL R4
+      165 CAPTURE                          VAL R5
+      166 SETTABLEKS                       R17 R14 K60 ["_updateItem"]
+      168 DUPCLOSURE                       R17 K61 [PROTO_19]
+      169 CAPTURE                          VAL R8
+      170 CAPTURE                          VAL R5
+      171 CAPTURE                          VAL R13
+      172 SETTABLEKS                       R17 R14 K62 ["addItem"]
+      174 DUPCLOSURE                       R17 K63 [PROTO_20]
+      175 CAPTURE                          VAL R8
+      176 SETTABLEKS                       R17 R14 K64 ["_swapAndPop"]
+      178 DUPCLOSURE                       R17 K65 [PROTO_21]
+      179 CAPTURE                          VAL R8
+      180 SETTABLEKS                       R17 R14 K66 ["removeItem"]
       182 DUPCLOSURE                       R17 K67 [PROTO_22]
-      183 SETTABLEKS                       R17 R14 K68 ["getScope"]
+      183 SETTABLEKS                       R17 R14 K68 ["hasScope"]
       185 DUPCLOSURE                       R17 K69 [PROTO_23]
-      186 CAPTURE                          VAL R12
-      187 CAPTURE                          VAL R8
-      188 SETTABLEKS                       R17 R14 K70 ["addRecent"]
-      190 DUPCLOSURE                       R17 K71 [PROTO_24]
-      191 CAPTURE                          VAL R12
-      192 SETTABLEKS                       R17 R14 K72 ["clearRecent"]
-      194 DUPCLOSURE                       R17 K73 [PROTO_25]
-      195 SETTABLEKS                       R17 R14 K74 ["addScope"]
+      186 SETTABLEKS                       R17 R14 K70 ["getScope"]
+      188 DUPCLOSURE                       R17 K71 [PROTO_24]
+      189 CAPTURE                          VAL R12
+      190 CAPTURE                          VAL R8
+      191 SETTABLEKS                       R17 R14 K72 ["addRecent"]
+      193 DUPCLOSURE                       R17 K73 [PROTO_25]
+      194 CAPTURE                          VAL R12
+      195 SETTABLEKS                       R17 R14 K74 ["clearRecent"]
       197 DUPCLOSURE                       R17 K75 [PROTO_26]
-      198 SETTABLEKS                       R17 R14 K76 ["removeScope"]
+      198 SETTABLEKS                       R17 R14 K76 ["addScope"]
       200 DUPCLOSURE                       R17 K77 [PROTO_27]
-      201 CAPTURE                          VAL R7
-      202 SETTABLEKS                       R17 R14 K78 ["_passesFilters"]
-      204 DUPCLOSURE                       R17 K79 [PROTO_28]
-      205 CAPTURE                          VAL R5
-      206 CAPTURE                          VAL R6
-      207 SETTABLEKS                       R17 R14 K80 ["_compareItemPaths"]
-      209 DUPCLOSURE                       R17 K81 [PROTO_30]
-      210 CAPTURE                          VAL R5
-      211 SETTABLEKS                       R17 R14 K82 ["getSortedFilteredPaths"]
-      213 DUPCLOSURE                       R17 K83 [PROTO_34]
-      214 CAPTURE                          VAL R4
-      215 CAPTURE                          VAL R5
-      216 CAPTURE                          VAL R2
-      217 SETTABLEKS                       R17 R14 K84 ["getSortedFilteredPathsForSearch"]
-      219 DUPCLOSURE                       R17 K85 [PROTO_36]
-      220 CAPTURE                          VAL R9
-      221 SETTABLEKS                       R17 R14 K86 ["updateSortedFilteredPaths"]
-      223 RETURN                           R14 1
+      201 SETTABLEKS                       R17 R14 K78 ["removeScope"]
+      203 DUPCLOSURE                       R17 K79 [PROTO_28]
+      204 CAPTURE                          VAL R7
+      205 SETTABLEKS                       R17 R14 K80 ["_passesFilters"]
+      207 DUPCLOSURE                       R17 K81 [PROTO_29]
+      208 CAPTURE                          VAL R5
+      209 CAPTURE                          VAL R6
+      210 SETTABLEKS                       R17 R14 K82 ["_compareItemPaths"]
+      212 DUPCLOSURE                       R17 K83 [PROTO_31]
+      213 CAPTURE                          VAL R5
+      214 SETTABLEKS                       R17 R14 K84 ["getSortedFilteredPaths"]
+      216 DUPCLOSURE                       R17 K85 [PROTO_35]
+      217 CAPTURE                          VAL R4
+      218 CAPTURE                          VAL R5
+      219 CAPTURE                          VAL R2
+      220 SETTABLEKS                       R17 R14 K86 ["getSortedFilteredPathsForSearch"]
+      222 DUPCLOSURE                       R17 K87 [PROTO_37]
+      223 CAPTURE                          VAL R9
+      224 SETTABLEKS                       R17 R14 K88 ["updateSortedFilteredPaths"]
+      226 RETURN                           R14 1

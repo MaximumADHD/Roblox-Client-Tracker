@@ -378,59 +378,57 @@ PROTO_11:
        28 SETTABLEKS                       R9 R8 K6 ["LayoutOrder"]
        30 GETTABLEKS                       R9 R1 K7 ["Position"]
        32 SETTABLEKS                       R9 R8 K7 ["Position"]
-       34 GETIMPORT                        R9 K16 [UDim2.new]
+       34 GETIMPORT                        R9 K16 [UDim2.fromScale]
        36 LOADN                            R10 1
        37 LOADN                            R11 0
-       38 LOADN                            R12 0
-       39 LOADN                            R13 0
-       40 CALL                             R9 4 1
-       41 SETTABLEKS                       R9 R8 K8 ["Size"]
-       43 GETTABLEKS                       R9 R1 K9 ["ZIndex"]
-       45 SETTABLEKS                       R9 R8 K9 ["ZIndex"]
-       47 GETTABLEKS                       R9 R1 K17 ["WrapperProps"]
-       49 CALL                             R7 2 1
-       50 DUPTABLE                         R8 K19 [{"ItemRow"}]
-       51 GETUPVAL                         R9 4
-       52 GETTABLEKS                       R9 R9 K20 ["Generator"]
-       54 DUPTABLE                         R10 K34 [{"AutomaticSize", "Columns", "RenderExpandedContent", "RenderIcon", "TitleSize", "AssetInfo", "CanInsertAsset", "InsertAsset", "IsExpanded", "LayoutOrder", "LogImpression", "OnExpanded", "OnHoverChanged", "ParentAbsoluteSize", "TryOpenAssetConfig"}]
-       55 GETIMPORT                        R11 K36 [Enum.AutomaticSize.Y]
-       57 SETTABLEKS                       R11 R10 K5 ["AutomaticSize"]
-       59 GETTABLEKS                       R11 R0 K37 ["getColumns"]
-       61 CALL                             R11 0 1
-       62 SETTABLEKS                       R11 R10 K21 ["Columns"]
-       64 GETTABLEKS                       R11 R0 K38 ["renderExpandedContent"]
-       66 SETTABLEKS                       R11 R10 K22 ["RenderExpandedContent"]
-       68 GETTABLEKS                       R11 R0 K39 ["renderIcon"]
-       70 SETTABLEKS                       R11 R10 K23 ["RenderIcon"]
-       72 GETUPVAL                         R12 5
-       73 GETTABLEKS                       R12 R12 K40 ["ASSET_ROW_COLUMNS"]
-       75 GETTABLEKS                       R12 R12 K41 ["NAME"]
-       77 GETTABLE                         R11 R4 R12
-       78 SETTABLEKS                       R11 R10 K24 ["TitleSize"]
-       80 GETTABLEKS                       R11 R1 K25 ["AssetInfo"]
-       82 SETTABLEKS                       R11 R10 K25 ["AssetInfo"]
-       84 GETTABLEKS                       R11 R1 K26 ["CanInsertAsset"]
-       86 SETTABLEKS                       R11 R10 K26 ["CanInsertAsset"]
-       88 GETTABLEKS                       R11 R1 K27 ["InsertAsset"]
-       90 SETTABLEKS                       R11 R10 K27 ["InsertAsset"]
-       92 GETTABLEKS                       R11 R1 K28 ["IsExpanded"]
-       94 SETTABLEKS                       R11 R10 K28 ["IsExpanded"]
-       96 GETTABLEKS                       R11 R1 K6 ["LayoutOrder"]
-       98 SETTABLEKS                       R11 R10 K6 ["LayoutOrder"]
-      100 GETTABLEKS                       R11 R1 K29 ["LogImpression"]
-      102 SETTABLEKS                       R11 R10 K29 ["LogImpression"]
-      104 GETTABLEKS                       R11 R1 K30 ["OnExpanded"]
-      106 SETTABLEKS                       R11 R10 K30 ["OnExpanded"]
-      108 GETTABLEKS                       R11 R0 K42 ["onHoverChanged"]
-      110 SETTABLEKS                       R11 R10 K31 ["OnHoverChanged"]
-      112 GETTABLEKS                       R11 R1 K32 ["ParentAbsoluteSize"]
-      114 SETTABLEKS                       R11 R10 K32 ["ParentAbsoluteSize"]
-      116 GETTABLEKS                       R11 R1 K33 ["TryOpenAssetConfig"]
-      118 SETTABLEKS                       R11 R10 K33 ["TryOpenAssetConfig"]
-      120 CALL                             R9 1 1
-      121 SETTABLEKS                       R9 R8 K18 ["ItemRow"]
-      123 CALL                             R5 3 -1
-      124 RETURN                           R5 -1
+       38 CALL                             R9 2 1
+       39 SETTABLEKS                       R9 R8 K8 ["Size"]
+       41 GETTABLEKS                       R9 R1 K9 ["ZIndex"]
+       43 SETTABLEKS                       R9 R8 K9 ["ZIndex"]
+       45 GETTABLEKS                       R9 R1 K17 ["WrapperProps"]
+       47 CALL                             R7 2 1
+       48 DUPTABLE                         R8 K19 [{"ItemRow"}]
+       49 GETUPVAL                         R9 4
+       50 GETTABLEKS                       R9 R9 K20 ["Generator"]
+       52 DUPTABLE                         R10 K34 [{"AutomaticSize", "Columns", "RenderExpandedContent", "RenderIcon", "TitleSize", "AssetInfo", "CanInsertAsset", "InsertAsset", "IsExpanded", "LayoutOrder", "LogImpression", "OnExpanded", "OnHoverChanged", "ParentAbsoluteSize", "TryOpenAssetConfig"}]
+       53 GETIMPORT                        R11 K36 [Enum.AutomaticSize.Y]
+       55 SETTABLEKS                       R11 R10 K5 ["AutomaticSize"]
+       57 GETTABLEKS                       R11 R0 K37 ["getColumns"]
+       59 CALL                             R11 0 1
+       60 SETTABLEKS                       R11 R10 K21 ["Columns"]
+       62 GETTABLEKS                       R11 R0 K38 ["renderExpandedContent"]
+       64 SETTABLEKS                       R11 R10 K22 ["RenderExpandedContent"]
+       66 GETTABLEKS                       R11 R0 K39 ["renderIcon"]
+       68 SETTABLEKS                       R11 R10 K23 ["RenderIcon"]
+       70 GETUPVAL                         R12 5
+       71 GETTABLEKS                       R12 R12 K40 ["ASSET_ROW_COLUMNS"]
+       73 GETTABLEKS                       R12 R12 K41 ["NAME"]
+       75 GETTABLE                         R11 R4 R12
+       76 SETTABLEKS                       R11 R10 K24 ["TitleSize"]
+       78 GETTABLEKS                       R11 R1 K25 ["AssetInfo"]
+       80 SETTABLEKS                       R11 R10 K25 ["AssetInfo"]
+       82 GETTABLEKS                       R11 R1 K26 ["CanInsertAsset"]
+       84 SETTABLEKS                       R11 R10 K26 ["CanInsertAsset"]
+       86 GETTABLEKS                       R11 R1 K27 ["InsertAsset"]
+       88 SETTABLEKS                       R11 R10 K27 ["InsertAsset"]
+       90 GETTABLEKS                       R11 R1 K28 ["IsExpanded"]
+       92 SETTABLEKS                       R11 R10 K28 ["IsExpanded"]
+       94 GETTABLEKS                       R11 R1 K6 ["LayoutOrder"]
+       96 SETTABLEKS                       R11 R10 K6 ["LayoutOrder"]
+       98 GETTABLEKS                       R11 R1 K29 ["LogImpression"]
+      100 SETTABLEKS                       R11 R10 K29 ["LogImpression"]
+      102 GETTABLEKS                       R11 R1 K30 ["OnExpanded"]
+      104 SETTABLEKS                       R11 R10 K30 ["OnExpanded"]
+      106 GETTABLEKS                       R11 R0 K42 ["onHoverChanged"]
+      108 SETTABLEKS                       R11 R10 K31 ["OnHoverChanged"]
+      110 GETTABLEKS                       R11 R1 K32 ["ParentAbsoluteSize"]
+      112 SETTABLEKS                       R11 R10 K32 ["ParentAbsoluteSize"]
+      114 GETTABLEKS                       R11 R1 K33 ["TryOpenAssetConfig"]
+      116 SETTABLEKS                       R11 R10 K33 ["TryOpenAssetConfig"]
+      118 CALL                             R9 1 1
+      119 SETTABLEKS                       R9 R8 K18 ["ItemRow"]
+      121 CALL                             R5 3 -1
+      122 RETURN                           R5 -1
 
 PROTO_12:
         0 GETUPVAL                         R3 0

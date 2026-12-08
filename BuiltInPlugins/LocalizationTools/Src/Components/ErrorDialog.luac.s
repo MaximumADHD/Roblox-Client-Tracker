@@ -16,69 +16,63 @@ PROTO_0:
        25 SETTABLEKS                       R9 R8 K8 ["HorizontalAlignment"]
        27 GETTABLEKS                       R9 R2 K24 ["MainBackground"]
        29 SETTABLEKS                       R9 R8 K11 ["BackgroundColor3"]
-       31 GETIMPORT                        R9 K27 [UDim2.new]
+       31 GETIMPORT                        R9 K27 [UDim2.fromScale]
        33 LOADN                            R10 1
-       34 LOADN                            R11 0
-       35 LOADN                            R12 1
-       36 LOADN                            R13 0
-       37 CALL                             R9 4 1
-       38 SETTABLEKS                       R9 R8 K12 ["Size"]
-       40 DUPTABLE                         R9 K30 [{"Message", "Confirm"}]
-       41 GETUPVAL                         R10 0
-       42 GETTABLEKS                       R10 R10 K5 ["createElement"]
-       44 GETUPVAL                         R11 2
-       45 DUPTABLE                         R12 K37 [{["TextXAlignment"], ["BackgroundTransparency"] = 1, ["Text"], ["Size"], ["AutomaticSize"], ["TextWrapped"] = True, ["TextColor3"], ["LayoutOrder"] = 1}]
-       46 GETIMPORT                        R13 K39 [Enum.TextXAlignment.Left]
-       48 SETTABLEKS                       R13 R12 K31 ["TextXAlignment"]
-       50 SETTABLEKS                       R5 R12 K4 ["Text"]
-       52 GETIMPORT                        R13 K27 [UDim2.new]
-       54 LOADN                            R14 0
-       55 LOADN                            R15 400
-       56 LOADN                            R16 0
-       57 LOADN                            R17 0
-       58 CALL                             R13 4 1
-       59 SETTABLEKS                       R13 R12 K12 ["Size"]
-       61 GETIMPORT                        R13 K18 [Enum.AutomaticSize.Y]
-       63 SETTABLEKS                       R13 R12 K6 ["AutomaticSize"]
-       65 GETTABLEKS                       R13 R2 K40 ["ErrorText"]
-       67 SETTABLEKS                       R13 R12 K35 ["TextColor3"]
-       69 CALL                             R10 2 1
-       70 SETTABLEKS                       R10 R9 K28 ["Message"]
-       72 GETUPVAL                         R10 0
-       73 GETTABLEKS                       R10 R10 K5 ["createElement"]
-       75 GETUPVAL                         R11 3
-       76 DUPTABLE                         R12 K46 [{["LayoutOrder"] = 2, ["OnClick"], ["Position"], ["Size"], ["Style"] = "PrimeTextButton", ["Text"]}]
-       77 SETTABLEKS                       R4 R12 K42 ["OnClick"]
-       79 GETIMPORT                        R13 K27 [UDim2.new]
-       81 LOADK                            R14 K47 [0.5]
-       82 LOADK                            R15 K47 [0.5]
-       83 LOADN                            R16 0
-       84 LOADN                            R17 0
-       85 CALL                             R13 4 1
-       86 SETTABLEKS                       R13 R12 K43 ["Position"]
-       88 GETIMPORT                        R13 K27 [UDim2.new]
-       90 LOADN                            R14 0
-       91 GETTABLEKS                       R15 R2 K48 ["ButtonWidth"]
-       93 LOADN                            R16 0
-       94 GETTABLEKS                       R17 R2 K49 ["ButtonHeight"]
-       96 CALL                             R13 4 1
-       97 SETTABLEKS                       R13 R12 K12 ["Size"]
-       99 LOADK                            R15 K50 ["UploadDialogContent"]
-      100 LOADK                            R16 K51 ["ConfirmButton"]
-      101 NAMECALL                         R13 R3 K52 ["getText"]
-      103 CALL                             R13 3 1
-      104 SETTABLEKS                       R13 R12 K4 ["Text"]
-      106 NEWTABLE                         R13 0 1
-      108 GETUPVAL                         R14 0
-      109 GETTABLEKS                       R14 R14 K5 ["createElement"]
-      111 GETUPVAL                         R15 4
-      112 DUPTABLE                         R16 K55 [{["Cursor"] = "PointingHand"}]
-      113 CALL                             R14 2 -1
-      114 SETLIST                          R13 R14 -1 [1]
-      116 CALL                             R10 3 1
-      117 SETTABLEKS                       R10 R9 K29 ["Confirm"]
-      119 CALL                             R6 3 -1
-      120 RETURN                           R6 -1
+       34 LOADN                            R11 1
+       35 CALL                             R9 2 1
+       36 SETTABLEKS                       R9 R8 K12 ["Size"]
+       38 DUPTABLE                         R9 K30 [{"Message", "Confirm"}]
+       39 GETUPVAL                         R10 0
+       40 GETTABLEKS                       R10 R10 K5 ["createElement"]
+       42 GETUPVAL                         R11 2
+       43 DUPTABLE                         R12 K37 [{["TextXAlignment"], ["BackgroundTransparency"] = 1, ["Text"], ["Size"], ["AutomaticSize"], ["TextWrapped"] = True, ["TextColor3"], ["LayoutOrder"] = 1}]
+       44 GETIMPORT                        R13 K39 [Enum.TextXAlignment.Left]
+       46 SETTABLEKS                       R13 R12 K31 ["TextXAlignment"]
+       48 SETTABLEKS                       R5 R12 K4 ["Text"]
+       50 GETIMPORT                        R13 K41 [UDim2.fromOffset]
+       52 LOADN                            R14 400
+       53 LOADN                            R15 0
+       54 CALL                             R13 2 1
+       55 SETTABLEKS                       R13 R12 K12 ["Size"]
+       57 GETIMPORT                        R13 K18 [Enum.AutomaticSize.Y]
+       59 SETTABLEKS                       R13 R12 K6 ["AutomaticSize"]
+       61 GETTABLEKS                       R13 R2 K42 ["ErrorText"]
+       63 SETTABLEKS                       R13 R12 K35 ["TextColor3"]
+       65 CALL                             R10 2 1
+       66 SETTABLEKS                       R10 R9 K28 ["Message"]
+       68 GETUPVAL                         R10 0
+       69 GETTABLEKS                       R10 R10 K5 ["createElement"]
+       71 GETUPVAL                         R11 3
+       72 DUPTABLE                         R12 K48 [{["LayoutOrder"] = 2, ["OnClick"], ["Position"], ["Size"], ["Style"] = "PrimeTextButton", ["Text"]}]
+       73 SETTABLEKS                       R4 R12 K44 ["OnClick"]
+       75 GETIMPORT                        R13 K50 [UDim2.new]
+       77 LOADK                            R14 K51 [0.5]
+       78 LOADK                            R15 K51 [0.5]
+       79 LOADN                            R16 0
+       80 LOADN                            R17 0
+       81 CALL                             R13 4 1
+       82 SETTABLEKS                       R13 R12 K45 ["Position"]
+       84 GETIMPORT                        R13 K41 [UDim2.fromOffset]
+       86 GETTABLEKS                       R14 R2 K52 ["ButtonWidth"]
+       88 GETTABLEKS                       R15 R2 K53 ["ButtonHeight"]
+       90 CALL                             R13 2 1
+       91 SETTABLEKS                       R13 R12 K12 ["Size"]
+       93 LOADK                            R15 K54 ["UploadDialogContent"]
+       94 LOADK                            R16 K55 ["ConfirmButton"]
+       95 NAMECALL                         R13 R3 K56 ["getText"]
+       97 CALL                             R13 3 1
+       98 SETTABLEKS                       R13 R12 K4 ["Text"]
+      100 NEWTABLE                         R13 0 1
+      102 GETUPVAL                         R14 0
+      103 GETTABLEKS                       R14 R14 K5 ["createElement"]
+      105 GETUPVAL                         R15 4
+      106 DUPTABLE                         R16 K59 [{["Cursor"] = "PointingHand"}]
+      107 CALL                             R14 2 -1
+      108 SETLIST                          R13 R14 -1 [1]
+      110 CALL                             R10 3 1
+      111 SETTABLEKS                       R10 R9 K29 ["Confirm"]
+      113 CALL                             R6 3 -1
+      114 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

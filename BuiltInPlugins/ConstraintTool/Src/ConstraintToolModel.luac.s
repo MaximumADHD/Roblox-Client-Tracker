@@ -49,67 +49,69 @@ PROTO_0:
        58 LOADK                            R13 K10 ["ConstraintTool"]
        59 SETTABLEKS                       R13 R12 K11 ["Name"]
        61 GETIMPORT                        R13 K13 [game]
-       63 GETTABLEKS                       R13 R13 K14 ["CoreGui"]
-       65 SETTABLEKS                       R13 R12 K15 ["Parent"]
-       67 DUPTABLE                         R14 K43 [{["_draggerContext"], ["_draggerSchema"], ["_modelProps"], ["_closePluginCallback"], ["_requestRenderCallback"], ["_constraintToolVisualsFolder"], ["_markViewDirtyCallback"], ["_undoAttachmentStack"], ["_redoAttachmentStack"], ["_plugin"], ["_openedTimestamp"], ["_attachmentMover"], ["_attachmentArrowVisuals"], ["_partPassthroughEnabled"] = False, ["_addMultipleConstraintsEnabled"] = False, ["_ancestryChangedConnection"] = , ["_selectionHighlight"] = , ["_ghostAssembly"] = , ["_attachmentAdornment"] = , ["_initialInstanceAdornment"] = , ["_constraintType"] = , ["_tiltRotate"], ["_recordingIdentifier"] = , ["_lastDraggedInstanceDefaultOrientation"] = , ["_existingInitialAttachment"] = False}]
-       68 SETTABLEKS                       R0 R14 K16 ["_draggerContext"]
-       70 SETTABLEKS                       R1 R14 K17 ["_draggerSchema"]
-       72 SETTABLEKS                       R11 R14 K18 ["_modelProps"]
-       74 SETTABLEKS                       R3 R14 K19 ["_closePluginCallback"]
-       76 SETTABLEKS                       R9 R14 K20 ["_requestRenderCallback"]
-       78 SETTABLEKS                       R12 R14 K21 ["_constraintToolVisualsFolder"]
-       80 SETTABLEKS                       R10 R14 K22 ["_markViewDirtyCallback"]
-       82 SETTABLEKS                       R4 R14 K23 ["_undoAttachmentStack"]
-       84 SETTABLEKS                       R5 R14 K24 ["_redoAttachmentStack"]
-       86 SETTABLEKS                       R7 R14 K25 ["_plugin"]
-       88 GETIMPORT                        R15 K46 [os.clock]
-       90 CALL                             R15 0 1
-       91 SETTABLEKS                       R15 R14 K26 ["_openedTimestamp"]
-       93 GETUPVAL                         R15 2
-       94 GETTABLEKS                       R15 R15 K7 ["new"]
-       96 CALL                             R15 0 1
-       97 SETTABLEKS                       R15 R14 K27 ["_attachmentMover"]
-       99 NEWTABLE                         R15 0 0
-      101 SETTABLEKS                       R15 R14 K28 ["_attachmentArrowVisuals"]
-      103 GETUPVAL                         R15 3
-      104 SETTABLEKS                       R15 R14 K39 ["_tiltRotate"]
-      106 GETUPVAL                         R15 4
-      107 FASTCALL2                        SETMETATABLE R14 R15 ; [+3]
-      109 GETIMPORT                        R13 K48 [setmetatable]
-      111 CALL                             R13 2 1
-      112 GETUPVAL                         R14 5
-      113 GETTABLEKS                       R14 R14 K7 ["new"]
-      115 GETTABLEKS                       R15 R13 K16 ["_draggerContext"]
-      117 GETTABLEKS                       R16 R13 K17 ["_draggerSchema"]
-      119 MOVE                             R17 R13
-      120 CALL                             R14 3 1
-      121 SETTABLEKS                       R14 R13 K49 ["_attachmentToolRenderer"]
-      123 GETUPVAL                         R14 6
-      124 GETTABLEKS                       R14 R14 K7 ["new"]
-      126 MOVE                             R15 R13
-      127 CALL                             R14 1 1
-      128 SETTABLEKS                       R14 R13 K50 ["_attachmentToolAnimator"]
-      130 SETUPVAL                         R6 7
-      131 GETTABLEKS                       R15 R13 K16 ["_draggerContext"]
-      133 LOADK                            R17 K51 ["MultipleConstraintMode"]
-      134 NAMECALL                         R15 R15 K52 ["getSetting"]
-      136 CALL                             R15 2 1
-      137 JUMPIFNOT                        R15 ; [+2]
-      138 LOADB                            R14 1
-      139 JUMP                             ; [+1]
-      140 LOADB                            R14 0
-      141 SETTABLEKS                       R14 R13 K31 ["_addMultipleConstraintsEnabled"]
-      143 LOADN                            R14 1
-      144 SETTABLEKS                       R14 R13 K53 ["_adornScale"]
-      146 MOVE                             R16 R7
-      147 NAMECALL                         R14 R13 K54 ["_connectGizmoScale"]
-      149 CALL                             R14 2 0
-      150 MOVE                             R14 R8
-      151 MOVE                             R15 R13
-      152 CALL                             R14 1 1
-      153 GETTABLEKS                       R15 R14 K55 ["undo"]
-      155 SETTABLEKS                       R15 R13 K56 ["_mainUndo"]
-      157 RETURN                           R13 1
+       63 LOADK                            R15 K14 ["CoreGui"]
+       64 NAMECALL                         R13 R13 K15 ["GetService"]
+       66 CALL                             R13 2 1
+       67 SETTABLEKS                       R13 R12 K16 ["Parent"]
+       69 DUPTABLE                         R14 K44 [{["_draggerContext"], ["_draggerSchema"], ["_modelProps"], ["_closePluginCallback"], ["_requestRenderCallback"], ["_constraintToolVisualsFolder"], ["_markViewDirtyCallback"], ["_undoAttachmentStack"], ["_redoAttachmentStack"], ["_plugin"], ["_openedTimestamp"], ["_attachmentMover"], ["_attachmentArrowVisuals"], ["_partPassthroughEnabled"] = False, ["_addMultipleConstraintsEnabled"] = False, ["_ancestryChangedConnection"] = , ["_selectionHighlight"] = , ["_ghostAssembly"] = , ["_attachmentAdornment"] = , ["_initialInstanceAdornment"] = , ["_constraintType"] = , ["_tiltRotate"], ["_recordingIdentifier"] = , ["_lastDraggedInstanceDefaultOrientation"] = , ["_existingInitialAttachment"] = False}]
+       70 SETTABLEKS                       R0 R14 K17 ["_draggerContext"]
+       72 SETTABLEKS                       R1 R14 K18 ["_draggerSchema"]
+       74 SETTABLEKS                       R11 R14 K19 ["_modelProps"]
+       76 SETTABLEKS                       R3 R14 K20 ["_closePluginCallback"]
+       78 SETTABLEKS                       R9 R14 K21 ["_requestRenderCallback"]
+       80 SETTABLEKS                       R12 R14 K22 ["_constraintToolVisualsFolder"]
+       82 SETTABLEKS                       R10 R14 K23 ["_markViewDirtyCallback"]
+       84 SETTABLEKS                       R4 R14 K24 ["_undoAttachmentStack"]
+       86 SETTABLEKS                       R5 R14 K25 ["_redoAttachmentStack"]
+       88 SETTABLEKS                       R7 R14 K26 ["_plugin"]
+       90 GETIMPORT                        R15 K47 [os.clock]
+       92 CALL                             R15 0 1
+       93 SETTABLEKS                       R15 R14 K27 ["_openedTimestamp"]
+       95 GETUPVAL                         R15 2
+       96 GETTABLEKS                       R15 R15 K7 ["new"]
+       98 CALL                             R15 0 1
+       99 SETTABLEKS                       R15 R14 K28 ["_attachmentMover"]
+      101 NEWTABLE                         R15 0 0
+      103 SETTABLEKS                       R15 R14 K29 ["_attachmentArrowVisuals"]
+      105 GETUPVAL                         R15 3
+      106 SETTABLEKS                       R15 R14 K40 ["_tiltRotate"]
+      108 GETUPVAL                         R15 4
+      109 FASTCALL2                        SETMETATABLE R14 R15 ; [+3]
+      111 GETIMPORT                        R13 K49 [setmetatable]
+      113 CALL                             R13 2 1
+      114 GETUPVAL                         R14 5
+      115 GETTABLEKS                       R14 R14 K7 ["new"]
+      117 GETTABLEKS                       R15 R13 K17 ["_draggerContext"]
+      119 GETTABLEKS                       R16 R13 K18 ["_draggerSchema"]
+      121 MOVE                             R17 R13
+      122 CALL                             R14 3 1
+      123 SETTABLEKS                       R14 R13 K50 ["_attachmentToolRenderer"]
+      125 GETUPVAL                         R14 6
+      126 GETTABLEKS                       R14 R14 K7 ["new"]
+      128 MOVE                             R15 R13
+      129 CALL                             R14 1 1
+      130 SETTABLEKS                       R14 R13 K51 ["_attachmentToolAnimator"]
+      132 SETUPVAL                         R6 7
+      133 GETTABLEKS                       R15 R13 K17 ["_draggerContext"]
+      135 LOADK                            R17 K52 ["MultipleConstraintMode"]
+      136 NAMECALL                         R15 R15 K53 ["getSetting"]
+      138 CALL                             R15 2 1
+      139 JUMPIFNOT                        R15 ; [+2]
+      140 LOADB                            R14 1
+      141 JUMP                             ; [+1]
+      142 LOADB                            R14 0
+      143 SETTABLEKS                       R14 R13 K32 ["_addMultipleConstraintsEnabled"]
+      145 LOADN                            R14 1
+      146 SETTABLEKS                       R14 R13 K54 ["_adornScale"]
+      148 MOVE                             R16 R7
+      149 NAMECALL                         R14 R13 K55 ["_connectGizmoScale"]
+      151 CALL                             R14 2 0
+      152 MOVE                             R14 R8
+      153 MOVE                             R15 R13
+      154 CALL                             R14 1 1
+      155 GETTABLEKS                       R15 R14 K56 ["undo"]
+      157 SETTABLEKS                       R15 R13 K57 ["_mainUndo"]
+      159 RETURN                           R13 1
 
 PROTO_1:
         0 GETUPVAL                         R0 0

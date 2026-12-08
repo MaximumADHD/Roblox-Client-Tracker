@@ -16,44 +16,42 @@ MAIN:
        24 MOVE                             R5 R2
        25 LOADK                            R6 K11 [".RibbonElement"]
        26 DUPTABLE                         R7 K15 [{["Size"], ["BackgroundTransparency"] = 1}]
-       27 GETIMPORT                        R8 K18 [UDim2.new]
-       29 LOADN                            R9 0
+       27 GETIMPORT                        R8 K18 [UDim2.fromOffset]
+       29 LOADN                            R9 24
        30 LOADN                            R10 24
-       31 LOADN                            R11 0
-       32 LOADN                            R12 24
-       33 CALL                             R8 4 1
-       34 SETTABLEKS                       R8 R7 K12 ["Size"]
-       36 NEWTABLE                         R8 0 1
-       38 MOVE                             R9 R2
-       39 LOADK                            R10 K19 ["::UICorner"]
-       40 DUPTABLE                         R11 K21 [{"CornerRadius"}]
-       41 GETIMPORT                        R12 K23 [UDim.new]
-       43 LOADK                            R13 K24 [0.5]
-       44 LOADN                            R14 0
-       45 CALL                             R12 2 1
-       46 SETTABLEKS                       R12 R11 K20 ["CornerRadius"]
-       48 CALL                             R9 2 -1
-       49 SETLIST                          R8 R9 -1 [1]
-       51 CALL                             R5 3 1
-       52 MOVE                             R6 R2
-       53 LOADK                            R7 K25 [".Button"]
-       54 DUPTABLE                         R8 K30 [{["AutoButtonColor"] = False, ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-       55 NEWTABLE                         R9 0 2
-       57 MOVE                             R10 R2
-       58 LOADK                            R11 K31 [":hover"]
-       59 DUPTABLE                         R12 K34 [{["BackgroundColor3"] = "$BackgroundPaper", ["BackgroundTransparency"] = 0}]
-       60 CALL                             R10 2 1
-       61 MOVE                             R11 R2
-       62 LOADK                            R12 K35 [":press"]
-       63 DUPTABLE                         R13 K37 [{["BackgroundColor3"] = "$ActionActivated", ["BackgroundTransparency"] = 0}]
-       64 CALL                             R11 2 -1
-       65 SETLIST                          R9 R10 -1 [1]
-       67 CALL                             R6 3 -1
-       68 SETLIST                          R4 R5 -1 [1]
-       70 NEWTABLE                         R5 0 0
-       72 MOVE                             R6 R3
-       73 LOADK                            R7 K2 ["SocialPresence"]
-       74 MOVE                             R8 R4
-       75 MOVE                             R9 R5
-       76 CALL                             R6 3 -1
-       77 RETURN                           R6 -1
+       31 CALL                             R8 2 1
+       32 SETTABLEKS                       R8 R7 K12 ["Size"]
+       34 NEWTABLE                         R8 0 1
+       36 MOVE                             R9 R2
+       37 LOADK                            R10 K19 ["::UICorner"]
+       38 DUPTABLE                         R11 K21 [{"CornerRadius"}]
+       39 GETIMPORT                        R12 K24 [UDim.new]
+       41 LOADK                            R13 K25 [0.5]
+       42 LOADN                            R14 0
+       43 CALL                             R12 2 1
+       44 SETTABLEKS                       R12 R11 K20 ["CornerRadius"]
+       46 CALL                             R9 2 -1
+       47 SETLIST                          R8 R9 -1 [1]
+       49 CALL                             R5 3 1
+       50 MOVE                             R6 R2
+       51 LOADK                            R7 K26 [".Button"]
+       52 DUPTABLE                         R8 K31 [{["AutoButtonColor"] = False, ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+       53 NEWTABLE                         R9 0 2
+       55 MOVE                             R10 R2
+       56 LOADK                            R11 K32 [":hover"]
+       57 DUPTABLE                         R12 K35 [{["BackgroundColor3"] = "$BackgroundPaper", ["BackgroundTransparency"] = 0}]
+       58 CALL                             R10 2 1
+       59 MOVE                             R11 R2
+       60 LOADK                            R12 K36 [":press"]
+       61 DUPTABLE                         R13 K38 [{["BackgroundColor3"] = "$ActionActivated", ["BackgroundTransparency"] = 0}]
+       62 CALL                             R11 2 -1
+       63 SETLIST                          R9 R10 -1 [1]
+       65 CALL                             R6 3 -1
+       66 SETLIST                          R4 R5 -1 [1]
+       68 NEWTABLE                         R5 0 0
+       70 MOVE                             R6 R3
+       71 LOADK                            R7 K2 ["SocialPresence"]
+       72 MOVE                             R8 R4
+       73 MOVE                             R9 R5
+       74 CALL                             R6 3 -1
+       75 RETURN                           R6 -1

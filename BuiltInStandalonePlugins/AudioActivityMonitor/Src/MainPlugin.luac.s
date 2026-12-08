@@ -14,12 +14,15 @@ PROTO_1:
 
 PROTO_2:
         0 GETUPVAL                         R1 0
-        1 DUPTABLE                         R3 K1 [{"enabled"}]
-        2 GETTABLEKS                       R4 R0 K2 ["Checked"]
-        4 SETTABLEKS                       R4 R3 K0 ["enabled"]
-        6 NAMECALL                         R1 R1 K3 ["setState"]
-        8 CALL                             R1 2 0
-        9 RETURN                           R0 0
+        1 GETTABLEKS                       R2 R0 K0 ["Checked"]
+        3 SETTABLEKS                       R2 R1 K1 ["lastCheckedState"]
+        5 GETUPVAL                         R1 0
+        6 DUPTABLE                         R3 K3 [{"enabled"}]
+        7 GETTABLEKS                       R4 R0 K0 ["Checked"]
+        9 SETTABLEKS                       R4 R3 K2 ["enabled"]
+       11 NAMECALL                         R1 R1 K4 ["setState"]
+       13 CALL                             R1 2 0
+       14 RETURN                           R0 0
 
 PROTO_3:
         0 GETUPVAL                         R0 0
@@ -42,57 +45,41 @@ PROTO_4:
         5 RETURN                           R0 0
 
 PROTO_5:
-        0 GETUPVAL                         R0 0
-        1 GETTABLEKS                       R0 R0 K0 ["state"]
-        3 GETTABLEKS                       R0 R0 K1 ["enabled"]
-        5 JUMPIFNOT                        R0 ; [+6]
-        6 GETIMPORT                        R0 K4 [task.spawn]
-        8 NEWCLOSURE                       R1 P0
-        9 CAPTURE                          UPVAL U1
-       10 CAPTURE                          UPVAL U2
-       11 CALL                             R0 1 0
-       12 RETURN                           R0 0
-
-PROTO_6:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["ActivateAsync"]
-        4 CALL                             R0 2 0
-        5 RETURN                           R0 0
-
-PROTO_7:
         0 GETUPVAL                         R1 0
-        1 GETTABLEKS                       R1 R1 K0 ["state"]
-        3 GETTABLEKS                       R1 R1 K1 ["enabled"]
-        5 JUMPIFEQ                         R0 R1 ; [+7]
-        7 GETIMPORT                        R1 K4 [task.spawn]
-        9 NEWCLOSURE                       R2 P0
-       10 CAPTURE                          UPVAL U1
-       11 CAPTURE                          UPVAL U2
-       12 CALL                             R1 1 0
-       13 RETURN                           R0 0
-
-PROTO_8:
-        0 GETUPVAL                         R0 0
-        1 GETUPVAL                         R2 1
-        2 NAMECALL                         R0 R0 K0 ["ActivateAsync"]
-        4 CALL                             R0 2 0
+        1 GETTABLEKS                       R1 R1 K0 ["lastCheckedState"]
+        3 JUMPIFNOTEQ                      R1 R0 ; [+2]
         5 RETURN                           R0 0
-
-PROTO_9:
-        0 GETTABLEKS                       R1 R0 K0 ["Enabled"]
-        2 GETUPVAL                         R2 0
-        3 GETTABLEKS                       R2 R2 K1 ["state"]
-        5 GETTABLEKS                       R2 R2 K2 ["enabled"]
-        7 JUMPIFEQ                         R1 R2 ; [+7]
-        9 GETIMPORT                        R1 K5 [task.spawn]
+        6 GETUPVAL                         R1 0
+        7 SETTABLEKS                       R0 R1 K0 ["lastCheckedState"]
+        9 GETIMPORT                        R1 K3 [task.spawn]
        11 NEWCLOSURE                       R2 P0
        12 CAPTURE                          UPVAL U1
        13 CAPTURE                          UPVAL U2
        14 CALL                             R1 1 0
        15 RETURN                           R0 0
 
-PROTO_10:
+PROTO_6:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["requestSetEnabled"]
+        3 LOADB                            R1 0
+        4 CALL                             R0 1 0
+        5 RETURN                           R0 0
+
+PROTO_7:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["requestSetEnabled"]
+        3 MOVE                             R2 R0
+        4 CALL                             R1 1 0
+        5 RETURN                           R0 0
+
+PROTO_8:
+        0 GETUPVAL                         R1 0
+        1 GETTABLEKS                       R1 R1 K0 ["requestSetEnabled"]
+        3 GETTABLEKS                       R2 R0 K1 ["Enabled"]
+        5 CALL                             R1 1 0
+        6 RETURN                           R0 0
+
+PROTO_9:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["props"]
         3 GETTABLEKS                       R1 R1 K1 ["PluginLoaderContext"]
@@ -106,90 +93,101 @@ PROTO_10:
        15 SETTABLEKS                       R2 R1 K5 ["actionActivatedConnection"]
        17 RETURN                           R0 0
 
-PROTO_11:
+PROTO_10:
         0 NEWTABLE                         R0 0 0
         2 RETURN                           R0 1
 
-PROTO_12:
+PROTO_11:
         0 DUPTABLE                         R2 K2 [{[1] = False}]
         1 SETTABLEKS                       R2 R0 K3 ["state"]
-        3 NEWCLOSURE                       R2 P0
-        4 CAPTURE                          VAL R0
-        5 SETTABLEKS                       R2 R0 K4 ["toggleEnabled"]
-        7 GETTABLEKS                       R2 R1 K5 ["Plugin"]
-        9 LOADK                            R4 K6 ["Actions"]
-       10 NAMECALL                         R2 R2 K7 ["GetPluginComponent"]
-       12 CALL                             R2 2 1
-       13 GETIMPORT                        R3 K10 [task.spawn]
-       15 NEWCLOSURE                       R4 P1
-       16 CAPTURE                          VAL R0
-       17 CAPTURE                          VAL R2
-       18 CAPTURE                          UPVAL U0
-       19 CALL                             R3 1 0
-       20 NEWCLOSURE                       R3 P2
-       21 CAPTURE                          VAL R0
-       22 CAPTURE                          VAL R2
-       23 CAPTURE                          UPVAL U0
-       24 SETTABLEKS                       R3 R0 K11 ["onClose"]
-       26 NEWCLOSURE                       R3 P3
-       27 CAPTURE                          VAL R0
-       28 CAPTURE                          VAL R2
-       29 CAPTURE                          UPVAL U0
-       30 SETTABLEKS                       R3 R0 K12 ["onRestore"]
-       32 NEWCLOSURE                       R3 P4
-       33 CAPTURE                          VAL R0
-       34 CAPTURE                          VAL R2
-       35 CAPTURE                          UPVAL U0
-       36 SETTABLEKS                       R3 R0 K13 ["onWidgetEnabledChanged"]
-       38 NEWCLOSURE                       R3 P5
-       39 CAPTURE                          VAL R0
-       40 SETTABLEKS                       R3 R0 K14 ["onDockWidgetCreated"]
-       42 GETUPVAL                         R3 1
-       43 GETTABLEKS                       R3 R3 K15 ["Localization"]
-       45 GETTABLEKS                       R3 R3 K16 ["new"]
-       47 DUPTABLE                         R4 K21 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "AudioActivityMonitor"}]
-       48 GETUPVAL                         R5 2
-       49 SETTABLEKS                       R5 R4 K17 ["stringResourceTable"]
-       51 GETUPVAL                         R5 3
-       52 SETTABLEKS                       R5 R4 K18 ["translationResourceTable"]
-       54 CALL                             R3 1 1
-       55 SETTABLEKS                       R3 R0 K22 ["localizationLEGACY"]
-       57 GETUPVAL                         R3 4
-       58 GETTABLEKS                       R3 R3 K15 ["Localization"]
-       60 GETTABLEKS                       R3 R3 K16 ["new"]
-       62 DUPTABLE                         R4 K21 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "AudioActivityMonitor"}]
-       63 GETUPVAL                         R5 2
-       64 SETTABLEKS                       R5 R4 K17 ["stringResourceTable"]
-       66 GETUPVAL                         R5 3
-       67 SETTABLEKS                       R5 R4 K18 ["translationResourceTable"]
-       69 CALL                             R3 1 1
-       70 SETTABLEKS                       R3 R0 K23 ["localization"]
-       72 GETUPVAL                         R3 1
-       73 GETTABLEKS                       R3 R3 K24 ["Analytics"]
-       75 GETTABLEKS                       R3 R3 K16 ["new"]
-       77 DUPCLOSURE                       R4 K25 [PROTO_11]
-       78 NEWTABLE                         R5 0 0
-       80 CALL                             R3 2 1
-       81 SETTABLEKS                       R3 R0 K26 ["analytics"]
-       83 GETUPVAL                         R3 5
-       84 GETTABLEKS                       R3 R3 K16 ["new"]
-       86 CALL                             R3 0 1
-       87 SETTABLEKS                       R3 R0 K27 ["DEPRECATED_stylizer"]
-       89 GETUPVAL                         R3 6
-       90 GETTABLEKS                       R3 R3 K28 ["Util"]
-       92 GETTABLEKS                       R3 R3 K29 ["createFoundationDesignBinding"]
-       94 CALL                             R3 0 2
-       95 SETTABLEKS                       R4 R0 K30 ["onFoundationStyleSheetChange"]
-       97 GETUPVAL                         R5 7
-       98 GETTABLEKS                       R6 R1 K5 ["Plugin"]
-      100 LOADNIL                          R7
-      101 LOADNIL                          R8
-      102 NEWTABLE                         R9 0 1
-      104 MOVE                             R10 R3
-      105 SETLIST                          R9 R10 1 [1]
-      107 CALL                             R5 4 1
-      108 SETTABLEKS                       R5 R0 K31 ["design"]
-      110 RETURN                           R0 0
+        3 LOADB                            R2 0
+        4 SETTABLEKS                       R2 R0 K4 ["lastCheckedState"]
+        6 NEWCLOSURE                       R2 P0
+        7 CAPTURE                          VAL R0
+        8 SETTABLEKS                       R2 R0 K5 ["toggleEnabled"]
+       10 GETTABLEKS                       R2 R1 K6 ["Plugin"]
+       12 LOADK                            R4 K7 ["Actions"]
+       13 NAMECALL                         R2 R2 K8 ["GetPluginComponent"]
+       15 CALL                             R2 2 1
+       16 GETIMPORT                        R3 K11 [task.spawn]
+       18 NEWCLOSURE                       R4 P1
+       19 CAPTURE                          VAL R0
+       20 CAPTURE                          VAL R2
+       21 CAPTURE                          UPVAL U0
+       22 CALL                             R3 1 0
+       23 NEWCLOSURE                       R3 P2
+       24 CAPTURE                          VAL R0
+       25 CAPTURE                          VAL R2
+       26 CAPTURE                          UPVAL U0
+       27 SETTABLEKS                       R3 R0 K12 ["requestSetEnabled"]
+       29 NEWCLOSURE                       R3 P3
+       30 CAPTURE                          VAL R0
+       31 SETTABLEKS                       R3 R0 K13 ["onClose"]
+       33 NEWCLOSURE                       R3 P4
+       34 CAPTURE                          VAL R0
+       35 SETTABLEKS                       R3 R0 K14 ["onRestore"]
+       37 NEWCLOSURE                       R3 P5
+       38 CAPTURE                          VAL R0
+       39 SETTABLEKS                       R3 R0 K15 ["onWidgetEnabledChanged"]
+       41 NEWCLOSURE                       R3 P6
+       42 CAPTURE                          VAL R0
+       43 SETTABLEKS                       R3 R0 K16 ["onDockWidgetCreated"]
+       45 GETUPVAL                         R3 1
+       46 GETTABLEKS                       R3 R3 K17 ["Localization"]
+       48 GETTABLEKS                       R3 R3 K18 ["new"]
+       50 DUPTABLE                         R4 K23 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "AudioActivityMonitor"}]
+       51 GETUPVAL                         R5 2
+       52 SETTABLEKS                       R5 R4 K19 ["stringResourceTable"]
+       54 GETUPVAL                         R5 3
+       55 SETTABLEKS                       R5 R4 K20 ["translationResourceTable"]
+       57 CALL                             R3 1 1
+       58 SETTABLEKS                       R3 R0 K24 ["localizationLEGACY"]
+       60 GETUPVAL                         R3 4
+       61 GETTABLEKS                       R3 R3 K17 ["Localization"]
+       63 GETTABLEKS                       R3 R3 K18 ["new"]
+       65 DUPTABLE                         R4 K23 [{["stringResourceTable"], ["translationResourceTable"], ["pluginName"] = "AudioActivityMonitor"}]
+       66 GETUPVAL                         R5 2
+       67 SETTABLEKS                       R5 R4 K19 ["stringResourceTable"]
+       69 GETUPVAL                         R5 3
+       70 SETTABLEKS                       R5 R4 K20 ["translationResourceTable"]
+       72 CALL                             R3 1 1
+       73 SETTABLEKS                       R3 R0 K25 ["localization"]
+       75 GETUPVAL                         R3 1
+       76 GETTABLEKS                       R3 R3 K26 ["Analytics"]
+       78 GETTABLEKS                       R3 R3 K18 ["new"]
+       80 DUPCLOSURE                       R4 K27 [PROTO_10]
+       81 NEWTABLE                         R5 0 0
+       83 CALL                             R3 2 1
+       84 SETTABLEKS                       R3 R0 K28 ["analytics"]
+       86 GETUPVAL                         R3 5
+       87 GETTABLEKS                       R3 R3 K18 ["new"]
+       89 CALL                             R3 0 1
+       90 SETTABLEKS                       R3 R0 K29 ["DEPRECATED_stylizer"]
+       92 GETUPVAL                         R3 6
+       93 GETTABLEKS                       R3 R3 K30 ["Util"]
+       95 GETTABLEKS                       R3 R3 K31 ["createFoundationDesignBinding"]
+       97 CALL                             R3 0 2
+       98 SETTABLEKS                       R4 R0 K32 ["onFoundationStyleSheetChange"]
+      100 GETUPVAL                         R5 7
+      101 GETTABLEKS                       R6 R1 K6 ["Plugin"]
+      103 LOADNIL                          R7
+      104 LOADNIL                          R8
+      105 NEWTABLE                         R9 0 1
+      107 MOVE                             R10 R3
+      108 SETLIST                          R9 R10 1 [1]
+      110 CALL                             R5 4 1
+      111 SETTABLEKS                       R5 R0 K33 ["design"]
+      113 RETURN                           R0 0
+
+PROTO_12:
+        0 GETTABLEKS                       R3 R0 K0 ["state"]
+        2 GETTABLEKS                       R3 R3 K1 ["enabled"]
+        4 GETTABLEKS                       R4 R2 K1 ["enabled"]
+        6 JUMPIFEQ                         R3 R4 ; [+7]
+        8 GETTABLEKS                       R3 R0 K0 ["state"]
+       10 GETTABLEKS                       R3 R3 K1 ["enabled"]
+       12 SETTABLEKS                       R3 R0 K2 ["lastCheckedState"]
+       14 RETURN                           R0 0
 
 PROTO_13:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -365,7 +363,7 @@ MAIN:
        95 LOADK                            R20 K2 ["AudioActivityMonitor"]
        96 LOADK                            R21 K36 ["Toggle"]
        97 CALL                             R19 2 1
-       98 DUPCLOSURE                       R20 K37 [PROTO_12]
+       98 DUPCLOSURE                       R20 K37 [PROTO_11]
        99 CAPTURE                          VAL R19
       100 CAPTURE                          VAL R7
       101 CAPTURE                          VAL R14
@@ -375,17 +373,19 @@ MAIN:
       105 CAPTURE                          VAL R3
       106 CAPTURE                          VAL R13
       107 SETTABLEKS                       R20 R18 K38 ["init"]
-      109 DUPCLOSURE                       R20 K39 [PROTO_13]
-      110 CAPTURE                          VAL R7
-      111 CAPTURE                          VAL R8
-      112 CAPTURE                          VAL R9
-      113 CAPTURE                          VAL R10
-      114 CAPTURE                          VAL R1
-      115 CAPTURE                          VAL R6
-      116 CAPTURE                          VAL R4
-      117 CAPTURE                          VAL R5
-      118 CAPTURE                          VAL R17
-      119 SETTABLEKS                       R20 R18 K40 ["render"]
-      121 DUPCLOSURE                       R20 K41 [PROTO_14]
-      122 SETTABLEKS                       R20 R18 K42 ["willUnmount"]
-      124 RETURN                           R18 1
+      109 DUPCLOSURE                       R20 K39 [PROTO_12]
+      110 SETTABLEKS                       R20 R18 K40 ["didUpdate"]
+      112 DUPCLOSURE                       R20 K41 [PROTO_13]
+      113 CAPTURE                          VAL R7
+      114 CAPTURE                          VAL R8
+      115 CAPTURE                          VAL R9
+      116 CAPTURE                          VAL R10
+      117 CAPTURE                          VAL R1
+      118 CAPTURE                          VAL R6
+      119 CAPTURE                          VAL R4
+      120 CAPTURE                          VAL R5
+      121 CAPTURE                          VAL R17
+      122 SETTABLEKS                       R20 R18 K42 ["render"]
+      124 DUPCLOSURE                       R20 K43 [PROTO_14]
+      125 SETTABLEKS                       R20 R18 K44 ["willUnmount"]
+      127 RETURN                           R18 1

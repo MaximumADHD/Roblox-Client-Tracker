@@ -359,71 +359,67 @@ MAIN:
       198 GETTABLEKS                       R24 R24 K38 ["Dash"]
       200 CALL                             R23 1 1
       201 GETTABLEKS                       R24 R23 K39 ["join"]
-      203 GETIMPORT                        R25 K42 [UDim2.new]
-      205 LOADN                            R26 0
+      203 GETIMPORT                        R25 K42 [UDim2.fromOffset]
+      205 LOADN                            R26 200
       206 LOADN                            R27 200
-      207 LOADN                            R28 0
-      208 LOADN                            R29 200
-      209 CALL                             R25 4 1
-      210 GETIMPORT                        R26 K42 [UDim2.new]
-      212 LOADN                            R27 0
-      213 LOADN                            R28 225
-      214 LOADN                            R29 0
-      215 LOADN                            R30 348
-      216 CALL                             R26 4 1
-      217 DUPCLOSURE                       R27 K43 [PROTO_0]
-      218 CAPTURE                          VAL R14
-      219 GETIMPORT                        R28 K5 [require]
-      221 GETTABLEKS                       R29 R0 K9 ["Src"]
-      223 GETTABLEKS                       R29 R29 K44 ["Types"]
-      225 CALL                             R28 1 1
-      226 NEWTABLE                         R29 0 9
-      228 LOADK                            R30 K45 ["ConfigureExperience"]
-      229 JUMPIFNOT                        R6 ; [+2]
-      230 LOADK                            R31 K46 ["ViewPlaces"]
-      231 JUMP                             ; [+1]
-      232 LOADK                            R31 K47 [""]
-      233 LOADK                            R32 K48 ["ConfigurePlace"]
-      234 LOADK                            R33 K49 ["OpenPlace"]
-      235 LOADK                            R34 K50 ["OpenACopy"]
-      236 LOADK                            R35 K51 ["Archive"]
-      237 JUMPIFNOT                        R5 ; [+2]
-      238 LOADK                            R36 K52 ["DisableTeamCreate"]
-      239 JUMP                             ; [+1]
-      240 LOADK                            R36 K47 [""]
-      241 LOADK                            R37 K53 ["SaveAs"]
-      242 LOADK                            R38 K54 ["RemoveRecent"]
-      243 SETLIST                          R29 R30 9 [1]
-      245 DUPCLOSURE                       R30 K55 [PROTO_4]
-      246 CAPTURE                          VAL R24
-      247 CAPTURE                          VAL R14
-      248 CAPTURE                          VAL R1
-      249 CAPTURE                          VAL R9
-      250 CAPTURE                          VAL R8
-      251 CAPTURE                          VAL R25
-      252 CAPTURE                          VAL R19
-      253 CAPTURE                          VAL R20
-      254 CAPTURE                          VAL R21
-      255 DUPCLOSURE                       R31 K56 [PROTO_6]
-      256 CAPTURE                          VAL R2
-      257 CAPTURE                          VAL R22
-      258 CAPTURE                          VAL R12
-      259 CAPTURE                          VAL R11
-      260 CAPTURE                          VAL R17
-      261 CAPTURE                          VAL R1
-      262 CAPTURE                          VAL R30
-      263 CAPTURE                          VAL R29
-      264 CAPTURE                          VAL R26
-      265 CAPTURE                          VAL R15
-      266 CAPTURE                          VAL R16
-      267 CAPTURE                          VAL R14
-      268 CAPTURE                          VAL R3
-      269 CAPTURE                          VAL R18
-      270 CAPTURE                          VAL R4
-      271 CAPTURE                          VAL R13
-      272 DUPCLOSURE                       R32 K57 [PROTO_7]
-      273 CAPTURE                          VAL R11
-      274 CAPTURE                          VAL R1
-      275 CAPTURE                          VAL R7
-      276 CAPTURE                          VAL R31
-      277 RETURN                           R32 1
+      207 CALL                             R25 2 1
+      208 GETIMPORT                        R26 K42 [UDim2.fromOffset]
+      210 LOADN                            R27 225
+      211 LOADN                            R28 348
+      212 CALL                             R26 2 1
+      213 DUPCLOSURE                       R27 K43 [PROTO_0]
+      214 CAPTURE                          VAL R14
+      215 GETIMPORT                        R28 K5 [require]
+      217 GETTABLEKS                       R29 R0 K9 ["Src"]
+      219 GETTABLEKS                       R29 R29 K44 ["Types"]
+      221 CALL                             R28 1 1
+      222 NEWTABLE                         R29 0 9
+      224 LOADK                            R30 K45 ["ConfigureExperience"]
+      225 JUMPIFNOT                        R6 ; [+2]
+      226 LOADK                            R31 K46 ["ViewPlaces"]
+      227 JUMP                             ; [+1]
+      228 LOADK                            R31 K47 [""]
+      229 LOADK                            R32 K48 ["ConfigurePlace"]
+      230 LOADK                            R33 K49 ["OpenPlace"]
+      231 LOADK                            R34 K50 ["OpenACopy"]
+      232 LOADK                            R35 K51 ["Archive"]
+      233 JUMPIFNOT                        R5 ; [+2]
+      234 LOADK                            R36 K52 ["DisableTeamCreate"]
+      235 JUMP                             ; [+1]
+      236 LOADK                            R36 K47 [""]
+      237 LOADK                            R37 K53 ["SaveAs"]
+      238 LOADK                            R38 K54 ["RemoveRecent"]
+      239 SETLIST                          R29 R30 9 [1]
+      241 DUPCLOSURE                       R30 K55 [PROTO_4]
+      242 CAPTURE                          VAL R24
+      243 CAPTURE                          VAL R14
+      244 CAPTURE                          VAL R1
+      245 CAPTURE                          VAL R9
+      246 CAPTURE                          VAL R8
+      247 CAPTURE                          VAL R25
+      248 CAPTURE                          VAL R19
+      249 CAPTURE                          VAL R20
+      250 CAPTURE                          VAL R21
+      251 DUPCLOSURE                       R31 K56 [PROTO_6]
+      252 CAPTURE                          VAL R2
+      253 CAPTURE                          VAL R22
+      254 CAPTURE                          VAL R12
+      255 CAPTURE                          VAL R11
+      256 CAPTURE                          VAL R17
+      257 CAPTURE                          VAL R1
+      258 CAPTURE                          VAL R30
+      259 CAPTURE                          VAL R29
+      260 CAPTURE                          VAL R26
+      261 CAPTURE                          VAL R15
+      262 CAPTURE                          VAL R16
+      263 CAPTURE                          VAL R14
+      264 CAPTURE                          VAL R3
+      265 CAPTURE                          VAL R18
+      266 CAPTURE                          VAL R4
+      267 CAPTURE                          VAL R13
+      268 DUPCLOSURE                       R32 K57 [PROTO_7]
+      269 CAPTURE                          VAL R11
+      270 CAPTURE                          VAL R1
+      271 CAPTURE                          VAL R7
+      272 CAPTURE                          VAL R31
+      273 RETURN                           R32 1

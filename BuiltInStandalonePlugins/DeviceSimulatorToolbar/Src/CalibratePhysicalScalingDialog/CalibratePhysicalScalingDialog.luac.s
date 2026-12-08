@@ -11,7 +11,7 @@ PROTO_0:
        12 SUBK                             R7 R5 K3 [1]
        13 DIVK                             R6 R7 K2 [40]
        14 MODK                             R7 R5 K4 [2]
-       15 JUMPIFNOTEQKN                    R7 K3 [1] ; [+56]
+       15 JUMPIFNOTEQKN                    R7 K3 [1] ; [+52]
        17 MOVE                             R8 R2
        18 GETUPVAL                         R9 1
        19 GETUPVAL                         R10 2
@@ -29,66 +29,62 @@ PROTO_0:
        35 CALL                             R12 2 1
        36 SETTABLEKS                       R12 R11 K5 ["Position"]
        38 GETTABLEKS                       R13 R0 K11 ["orientation"]
-       40 JUMPIFNOTEQKS                    R13 K12 ["horizontal"] ; [+9]
-       42 GETIMPORT                        R12 K17 [UDim2.new]
-       44 LOADK                            R13 K18 [0.025]
-       45 LOADN                            R14 0
-       46 LOADN                            R15 1
-       47 LOADN                            R16 0
-       48 CALL                             R12 4 1
-       49 JUMP                             ; [+7]
-       50 GETIMPORT                        R12 K17 [UDim2.new]
-       52 LOADN                            R13 1
-       53 LOADN                            R14 0
-       54 LOADK                            R15 K18 [0.025]
-       55 LOADN                            R16 0
-       56 CALL                             R12 4 1
-       57 SETTABLEKS                       R12 R11 K6 ["Size"]
-       59 GETTABLEKS                       R12 R1 K19 ["Color"]
-       61 GETTABLEKS                       R12 R12 K20 ["System"]
-       63 GETTABLEKS                       R12 R12 K21 ["Emphasis"]
-       65 SETTABLEKS                       R12 R11 K7 ["backgroundStyle"]
-       67 CALL                             R9 2 -1
-       68 FASTCALL                         TABLE_INSERT ; [+2]
-       69 GETIMPORT                        R7 K24 [table.insert]
-       71 CALL                             R7 -1 0
-       72 FORNLOOP                         R3
-       73 GETUPVAL                         R3 1
-       74 GETUPVAL                         R4 2
-       75 DUPTABLE                         R5 K26 [{["Position"], ["Size"], ["ZIndex"] = 3, ["testId"]}]
-       76 GETTABLEKS                       R7 R0 K11 ["orientation"]
-       78 JUMPIFNOTEQKS                    R7 K12 ["horizontal"] ; [+8]
-       80 GETIMPORT                        R6 K15 [UDim2.fromScale]
-       82 LOADN                            R7 0
-       83 GETTABLEKS                       R8 R0 K27 ["position"]
-       85 CALL                             R6 2 1
-       86 JUMP                             ; [+6]
-       87 GETIMPORT                        R6 K15 [UDim2.fromScale]
-       89 GETTABLEKS                       R7 R0 K27 ["position"]
-       91 LOADN                            R8 0
-       92 CALL                             R6 2 1
-       93 SETTABLEKS                       R6 R5 K5 ["Position"]
-       95 GETTABLEKS                       R7 R0 K11 ["orientation"]
-       97 JUMPIFNOTEQKS                    R7 K12 ["horizontal"] ; [+9]
-       99 GETIMPORT                        R6 K17 [UDim2.new]
-      101 LOADN                            R7 1
-      102 LOADN                            R8 0
-      103 LOADN                            R9 0
-      104 LOADN                            R10 1
-      105 CALL                             R6 4 1
-      106 JUMP                             ; [+7]
-      107 GETIMPORT                        R6 K17 [UDim2.new]
-      109 LOADN                            R7 0
-      110 LOADN                            R8 1
-      111 LOADN                            R9 1
-      112 LOADN                            R10 0
-      113 CALL                             R6 4 1
-      114 SETTABLEKS                       R6 R5 K6 ["Size"]
-      116 GETTABLEKS                       R6 R0 K25 ["testId"]
-      118 SETTABLEKS                       R6 R5 K25 ["testId"]
-      120 MOVE                             R6 R2
-      121 CALL                             R3 3 -1
-      122 RETURN                           R3 -1
+       40 JUMPIFNOTEQKS                    R13 K12 ["horizontal"] ; [+7]
+       42 GETIMPORT                        R12 K15 [UDim2.fromScale]
+       44 LOADK                            R13 K16 [0.025]
+       45 LOADN                            R14 1
+       46 CALL                             R12 2 1
+       47 JUMP                             ; [+5]
+       48 GETIMPORT                        R12 K15 [UDim2.fromScale]
+       50 LOADN                            R13 1
+       51 LOADK                            R14 K16 [0.025]
+       52 CALL                             R12 2 1
+       53 SETTABLEKS                       R12 R11 K6 ["Size"]
+       55 GETTABLEKS                       R12 R1 K17 ["Color"]
+       57 GETTABLEKS                       R12 R12 K18 ["System"]
+       59 GETTABLEKS                       R12 R12 K19 ["Emphasis"]
+       61 SETTABLEKS                       R12 R11 K7 ["backgroundStyle"]
+       63 CALL                             R9 2 -1
+       64 FASTCALL                         TABLE_INSERT ; [+2]
+       65 GETIMPORT                        R7 K22 [table.insert]
+       67 CALL                             R7 -1 0
+       68 FORNLOOP                         R3
+       69 GETUPVAL                         R3 1
+       70 GETUPVAL                         R4 2
+       71 DUPTABLE                         R5 K24 [{["Position"], ["Size"], ["ZIndex"] = 3, ["testId"]}]
+       72 GETTABLEKS                       R7 R0 K11 ["orientation"]
+       74 JUMPIFNOTEQKS                    R7 K12 ["horizontal"] ; [+8]
+       76 GETIMPORT                        R6 K15 [UDim2.fromScale]
+       78 LOADN                            R7 0
+       79 GETTABLEKS                       R8 R0 K25 ["position"]
+       81 CALL                             R6 2 1
+       82 JUMP                             ; [+6]
+       83 GETIMPORT                        R6 K15 [UDim2.fromScale]
+       85 GETTABLEKS                       R7 R0 K25 ["position"]
+       87 LOADN                            R8 0
+       88 CALL                             R6 2 1
+       89 SETTABLEKS                       R6 R5 K5 ["Position"]
+       91 GETTABLEKS                       R7 R0 K11 ["orientation"]
+       93 JUMPIFNOTEQKS                    R7 K12 ["horizontal"] ; [+9]
+       95 GETIMPORT                        R6 K27 [UDim2.new]
+       97 LOADN                            R7 1
+       98 LOADN                            R8 0
+       99 LOADN                            R9 0
+      100 LOADN                            R10 1
+      101 CALL                             R6 4 1
+      102 JUMP                             ; [+7]
+      103 GETIMPORT                        R6 K27 [UDim2.new]
+      105 LOADN                            R7 0
+      106 LOADN                            R8 1
+      107 LOADN                            R9 1
+      108 LOADN                            R10 0
+      109 CALL                             R6 4 1
+      110 SETTABLEKS                       R6 R5 K6 ["Size"]
+      112 GETTABLEKS                       R6 R0 K23 ["testId"]
+      114 SETTABLEKS                       R6 R5 K23 ["testId"]
+      116 MOVE                             R6 R2
+      117 CALL                             R3 3 -1
+      118 RETURN                           R3 -1
 
 PROTO_1:
         0 GETUPVAL                         R1 0

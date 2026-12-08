@@ -822,7 +822,7 @@ PROTO_24:
        80 SETLIST                          R20 R21 1 [1]
        82 DUPTABLE                         R21 K25 [{"RecordingPanelPortal", "CameraSelectionDialog"}]
        83 NOT                              R22 R7
-       84 JUMPIFNOT                        R22 ; [+701]
+       84 JUMPIFNOT                        R22 ; [+675]
        85 GETUPVAL                         R22 3
        86 GETTABLEKS                       R22 R22 K26 ["createElement"]
        88 GETUPVAL                         R23 3
@@ -835,533 +835,507 @@ PROTO_24:
        98 GETTABLEKS                       R26 R26 K26 ["createElement"]
       100 GETUPVAL                         R27 4
       101 DUPTABLE                         R28 K38 [{"Size", "Position", "AnchorPoint", "Padding"}]
-      102 GETIMPORT                        R29 K41 [UDim2.new]
-      104 LOADN                            R30 0
-      105 LOADN                            R31 160
-      106 LOADN                            R32 0
-      107 LOADN                            R33 38
-      108 CALL                             R29 4 1
-      109 SETTABLEKS                       R29 R28 K34 ["Size"]
-      111 GETIMPORT                        R29 K41 [UDim2.new]
-      113 LOADK                            R30 K42 [0.5]
-      114 LOADN                            R31 0
-      115 LOADN                            R32 1
-      116 LOADN                            R33 -5
-      117 CALL                             R29 4 1
-      118 SETTABLEKS                       R29 R28 K35 ["Position"]
-      120 GETIMPORT                        R29 K44 [Vector2.new]
-      122 LOADK                            R30 K42 [0.5]
-      123 LOADN                            R31 1
-      124 CALL                             R29 2 1
-      125 SETTABLEKS                       R29 R28 K36 ["AnchorPoint"]
-      127 DUPTABLE                         R29 K48 [{["Left"] = 5, ["Right"] = 5}]
-      128 SETTABLEKS                       R29 R28 K37 ["Padding"]
-      130 DUPTABLE                         R29 K51 [{"RecordingPanel", "DismissButton"}]
-      131 GETUPVAL                         R30 3
-      132 GETTABLEKS                       R30 R30 K26 ["createElement"]
-      134 GETUPVAL                         R31 5
-      135 DUPTABLE                         R32 K66 [{["Size"], ["Padding"], ["Layout"], ["Spacing"] = 3, ["VerticalAlignment"], ["ZIndex"] = 1, ["Style"] = "RoundBox", ["Image"] = "", ["BackgroundColor3"], ["BackgroundTransparency"] = 0.1, ["ImageTransparency"] = 0.1}]
-      136 GETIMPORT                        R33 K41 [UDim2.new]
-      138 LOADN                            R34 1
-      139 LOADN                            R35 0
-      140 LOADN                            R36 1
-      141 LOADN                            R37 0
-      142 CALL                             R33 4 1
-      143 SETTABLEKS                       R33 R32 K34 ["Size"]
-      145 DUPTABLE                         R33 K68 [{["Left"] = 40, ["Right"] = 40}]
-      146 SETTABLEKS                       R33 R32 K37 ["Padding"]
-      148 GETIMPORT                        R33 K72 [Enum.FillDirection.Horizontal]
-      150 SETTABLEKS                       R33 R32 K52 ["Layout"]
-      152 GETIMPORT                        R33 K74 [Enum.VerticalAlignment.Center]
-      154 SETTABLEKS                       R33 R32 K55 ["VerticalAlignment"]
-      156 GETTABLEKS                       R33 R1 K1 ["Stylizer"]
-      158 GETTABLEKS                       R33 R33 K75 ["Color"]
-      160 SETTABLEKS                       R33 R32 K62 ["BackgroundColor3"]
-      162 DUPTABLE                         R33 K83 [{"Corner", "RecordButton", "ReRecordButton", "FlashingDot", "TextLabelButton", "LoadingIndicator", "CameraSelectionButton"}]
-      163 GETUPVAL                         R34 3
-      164 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      166 LOADK                            R35 K84 ["UICorner"]
-      167 DUPTABLE                         R36 K86 [{"CornerRadius"}]
-      168 GETIMPORT                        R37 K88 [UDim.new]
-      170 LOADN                            R38 0
-      171 LOADN                            R39 8
-      172 CALL                             R37 2 1
-      173 SETTABLEKS                       R37 R36 K85 ["CornerRadius"]
-      175 CALL                             R34 2 1
-      176 SETTABLEKS                       R34 R33 K76 ["Corner"]
-      178 NOT                              R34 R5
-      179 JUMPIFNOT                        R34 ; [+103]
-      180 GETUPVAL                         R34 3
-      181 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      183 GETUPVAL                         R35 6
-      184 DUPTABLE                         R36 K94 [{["Size"], ["Position"], ["ImageTransparency"] = 1, ["BackgroundTransparency"] = 0.5, ["BorderSizePixel"] = 1, ["OnClick"], ["Text"] = "", ["LayoutOrder"] = 1, ["Style"], ["StyleModifier"]}]
-      185 GETIMPORT                        R37 K41 [UDim2.new]
-      187 LOADN                            R38 0
-      188 LOADN                            R39 30
-      189 LOADN                            R40 0
-      190 LOADN                            R41 30
-      191 CALL                             R37 4 1
-      192 SETTABLEKS                       R37 R36 K34 ["Size"]
-      194 GETIMPORT                        R37 K41 [UDim2.new]
-      196 LOADN                            R38 0
-      197 LOADN                            R39 0
-      198 LOADN                            R40 0
-      199 LOADN                            R41 0
-      200 CALL                             R37 4 1
-      201 SETTABLEKS                       R37 R36 K35 ["Position"]
-      203 GETTABLEKS                       R37 R0 K95 ["toggleRecording"]
-      205 SETTABLEKS                       R37 R36 K90 ["OnClick"]
-      207 DUPTABLE                         R37 K97 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-      208 SETTABLEKS                       R37 R36 K58 ["Style"]
-      210 JUMPIF                           R6 ; [+4]
-      211 GETUPVAL                         R37 7
-      212 GETTABLEKS                       R37 R37 K98 ["Disabled"]
-      214 JUMPIF                           R37 ; [+1]
-      215 LOADNIL                          R37
-      216 SETTABLEKS                       R37 R36 K93 ["StyleModifier"]
-      218 NEWTABLE                         R37 2 1
-      220 GETUPVAL                         R39 3
-      221 GETTABLEKS                       R39 R39 K26 ["createElement"]
-      223 LOADK                            R40 K99 ["ImageLabel"]
-      224 DUPTABLE                         R41 K100 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Image"]}]
-      225 GETIMPORT                        R42 K41 [UDim2.new]
-      227 LOADN                            R43 0
-      228 LOADN                            R44 30
-      229 LOADN                            R45 0
-      230 LOADN                            R46 30
-      231 CALL                             R42 4 1
-      232 SETTABLEKS                       R42 R41 K34 ["Size"]
-      234 GETIMPORT                        R42 K41 [UDim2.new]
-      236 LOADN                            R43 0
-      237 LOADN                            R44 0
-      238 LOADN                            R45 0
-      239 LOADN                            R46 0
-      240 CALL                             R42 4 1
-      241 SETTABLEKS                       R42 R41 K35 ["Position"]
-      243 JUMPIFNOT                        R4 ; [+2]
-      244 MOVE                             R42 R13
-      245 JUMPIF                           R42 ; [+1]
-      246 LOADK                            R42 K101 ["rbxasset://textures/AnimationEditor/FaceCaptureUI/button_control_record.png"]
-      247 SETTABLEKS                       R42 R41 K60 ["Image"]
-      249 CALL                             R39 2 1
-      250 SETTABLEKS                       R39 R37 K60 ["Image"]
-      252 GETUPVAL                         R39 3
-      253 GETTABLEKS                       R39 R39 K26 ["createElement"]
-      255 GETUPVAL                         R40 8
-      256 DUPTABLE                         R41 K102 [{"Text"}]
-      257 JUMPIFNOT                        R4 ; [+6]
-      258 LOADK                            R44 K103 ["FaceCapture"]
-      259 LOADK                            R45 K104 ["TooltipStopRecording"]
-      260 NAMECALL                         R42 R3 K105 ["getText"]
-      262 CALL                             R42 3 1
-      263 JUMPIF                           R42 ; [+5]
-      264 LOADK                            R44 K103 ["FaceCapture"]
-      265 LOADK                            R45 K106 ["TooltipStartRecording"]
-      266 NAMECALL                         R42 R3 K105 ["getText"]
-      268 CALL                             R42 3 1
-      269 SETTABLEKS                       R42 R41 K91 ["Text"]
-      271 CALL                             R39 2 1
-      272 SETTABLEKS                       R39 R37 K107 ["Tooltip"]
-      274 GETUPVAL                         R38 3
-      275 GETTABLEKS                       R38 R38 K26 ["createElement"]
-      277 GETUPVAL                         R39 9
-      278 DUPTABLE                         R40 K110 [{["Cursor"] = "PointingHand"}]
-      279 CALL                             R38 2 -1
-      280 SETLIST                          R37 R38 -1 [1]
-      282 CALL                             R34 3 1
-      283 SETTABLEKS                       R34 R33 K77 ["RecordButton"]
-      285 MOVE                             R34 R5
-      286 JUMPIFNOT                        R34 ; [+92]
-      287 GETUPVAL                         R34 3
-      288 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      290 GETUPVAL                         R35 6
-      291 DUPTABLE                         R36 K94 [{["Size"], ["Position"], ["ImageTransparency"] = 1, ["BackgroundTransparency"] = 0.5, ["BorderSizePixel"] = 1, ["OnClick"], ["Text"] = "", ["LayoutOrder"] = 1, ["Style"], ["StyleModifier"]}]
-      292 GETIMPORT                        R37 K41 [UDim2.new]
-      294 LOADN                            R38 0
-      295 LOADN                            R39 30
-      296 LOADN                            R40 0
-      297 LOADN                            R41 30
-      298 CALL                             R37 4 1
-      299 SETTABLEKS                       R37 R36 K34 ["Size"]
-      301 GETIMPORT                        R37 K41 [UDim2.new]
-      303 LOADN                            R38 0
-      304 LOADN                            R39 0
-      305 LOADN                            R40 0
-      306 LOADN                            R41 0
-      307 CALL                             R37 4 1
-      308 SETTABLEKS                       R37 R36 K35 ["Position"]
-      310 GETTABLEKS                       R37 R0 K111 ["triggerReRecording"]
-      312 SETTABLEKS                       R37 R36 K90 ["OnClick"]
-      314 DUPTABLE                         R37 K97 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-      315 SETTABLEKS                       R37 R36 K58 ["Style"]
-      317 JUMPIF                           R6 ; [+4]
-      318 GETUPVAL                         R37 7
-      319 GETTABLEKS                       R37 R37 K98 ["Disabled"]
-      321 JUMPIF                           R37 ; [+1]
-      322 LOADNIL                          R37
-      323 SETTABLEKS                       R37 R36 K93 ["StyleModifier"]
-      325 NEWTABLE                         R37 2 1
-      327 GETUPVAL                         R39 3
-      328 GETTABLEKS                       R39 R39 K26 ["createElement"]
-      330 LOADK                            R40 K99 ["ImageLabel"]
-      331 DUPTABLE                         R41 K114 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Image"] = "rbxasset://textures/AnimationEditor/FaceCaptureUI/ReRecordButton.png", ["ImageColor3"]}]
-      332 GETIMPORT                        R42 K41 [UDim2.new]
-      334 LOADN                            R43 0
-      335 LOADN                            R44 30
-      336 LOADN                            R45 0
-      337 LOADN                            R46 30
-      338 CALL                             R42 4 1
-      339 SETTABLEKS                       R42 R41 K34 ["Size"]
-      341 GETIMPORT                        R42 K41 [UDim2.new]
-      343 LOADN                            R43 0
-      344 LOADN                            R44 0
-      345 LOADN                            R45 0
-      346 LOADN                            R46 0
-      347 CALL                             R42 4 1
-      348 SETTABLEKS                       R42 R41 K35 ["Position"]
-      350 SETTABLEKS                       R12 R41 K113 ["ImageColor3"]
-      352 CALL                             R39 2 1
-      353 SETTABLEKS                       R39 R37 K60 ["Image"]
-      355 GETUPVAL                         R39 3
-      356 GETTABLEKS                       R39 R39 K26 ["createElement"]
-      358 GETUPVAL                         R40 8
-      359 DUPTABLE                         R41 K102 [{"Text"}]
-      360 LOADK                            R44 K103 ["FaceCapture"]
-      361 LOADK                            R45 K115 ["TooltipReRecording"]
-      362 NAMECALL                         R42 R3 K105 ["getText"]
-      364 CALL                             R42 3 1
-      365 SETTABLEKS                       R42 R41 K91 ["Text"]
-      367 CALL                             R39 2 1
-      368 SETTABLEKS                       R39 R37 K107 ["Tooltip"]
-      370 GETUPVAL                         R38 3
-      371 GETTABLEKS                       R38 R38 K26 ["createElement"]
-      373 GETUPVAL                         R39 9
-      374 DUPTABLE                         R40 K110 [{["Cursor"] = "PointingHand"}]
-      375 CALL                             R38 2 -1
-      376 SETLIST                          R37 R38 -1 [1]
-      378 CALL                             R34 3 1
-      379 SETTABLEKS                       R34 R33 K78 ["ReRecordButton"]
-      381 MOVE                             R34 R4
-      382 JUMPIFNOT                        R34 ; [+15]
-      383 GETUPVAL                         R34 3
-      384 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      386 GETUPVAL                         R35 10
-      387 DUPTABLE                         R36 K119 [{["Size"], ["PaddingLeft"] = 30, ["LayoutOrder"] = 2}]
-      388 GETIMPORT                        R37 K41 [UDim2.new]
-      390 LOADN                            R38 0
-      391 LOADN                            R39 20
-      392 LOADN                            R40 0
-      393 LOADN                            R41 7
-      394 CALL                             R37 4 1
-      395 SETTABLEKS                       R37 R36 K34 ["Size"]
-      397 CALL                             R34 2 1
-      398 SETTABLEKS                       R34 R33 K79 ["FlashingDot"]
-      400 MOVE                             R34 R6
-      401 JUMPIFNOT                        R34 ; [+85]
-      402 GETUPVAL                         R34 3
-      403 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      405 GETUPVAL                         R35 6
-      406 DUPTABLE                         R36 K124 [{["Size"], ["Position"], ["ImageTransparency"] = 1, ["BackgroundTransparency"] = 0.5, ["BorderSizePixel"] = 1, ["OnClick"], ["TextXAlignment"], ["TextTruncate"], ["TextSize"] = 15, ["Text"], ["LayoutOrder"] = 3, ["Style"]}]
-      407 JUMPIFNOT                        R4 ; [+9]
-      408 JUMPIFNOT                        R8 ; [+8]
-      409 GETIMPORT                        R37 K41 [UDim2.new]
-      411 LOADN                            R38 0
-      412 LOADN                            R39 68
-      413 LOADN                            R40 1
-      414 LOADN                            R41 0
-      415 CALL                             R37 4 1
-      416 JUMPIF                           R37 ; [+7]
-      417 GETIMPORT                        R37 K41 [UDim2.new]
-      419 LOADN                            R38 0
-      420 LOADN                            R39 60
-      421 LOADN                            R40 1
-      422 LOADN                            R41 0
-      423 CALL                             R37 4 1
-      424 SETTABLEKS                       R37 R36 K34 ["Size"]
-      426 GETIMPORT                        R37 K41 [UDim2.new]
-      428 LOADN                            R38 0
-      429 LOADN                            R39 0
-      430 LOADN                            R40 0
-      431 LOADN                            R41 0
-      432 CALL                             R37 4 1
-      433 SETTABLEKS                       R37 R36 K35 ["Position"]
-      435 JUMPIFNOT                        R5 ; [+3]
-      436 GETTABLEKS                       R37 R0 K111 ["triggerReRecording"]
-      438 JUMPIF                           R37 ; [+11]
-      439 JUMPIF                           R5 ; [+4]
-      440 JUMPIF                           R4 ; [+3]
-      441 GETTABLEKS                       R37 R0 K95 ["toggleRecording"]
-      443 JUMPIF                           R37 ; [+6]
-      444 NOT                              R37 R5
-      445 JUMPIFNOT                        R37 ; [+4]
-      446 MOVE                             R37 R4
-      447 JUMPIFNOT                        R37 ; [+2]
-      448 GETTABLEKS                       R37 R0 K95 ["toggleRecording"]
-      450 SETTABLEKS                       R37 R36 K90 ["OnClick"]
-      452 GETIMPORT                        R37 K125 [Enum.TextXAlignment.Center]
-      454 SETTABLEKS                       R37 R36 K120 ["TextXAlignment"]
-      456 GETIMPORT                        R37 K127 [Enum.TextTruncate.None]
-      458 SETTABLEKS                       R37 R36 K121 ["TextTruncate"]
-      460 JUMPIFNOT                        R5 ; [+6]
-      461 LOADK                            R39 K103 ["FaceCapture"]
-      462 LOADK                            R40 K128 ["PanelReRecording"]
-      463 NAMECALL                         R37 R3 K105 ["getText"]
-      465 CALL                             R37 3 1
-      466 JUMPIF                           R37 ; [+12]
-      467 NOT                              R37 R5
-      468 JUMPIFNOT                        R37 ; [+10]
-      469 JUMPIFNOT                        R4 ; [+4]
-      470 MOVE                             R38 R8
-      471 LOADK                            R39 K129 [" sec   "]
-      472 CONCAT                           R37 R38 R39
-      473 JUMPIF                           R37 ; [+5]
-      474 LOADK                            R39 K103 ["FaceCapture"]
-      475 LOADK                            R40 K130 ["PanelReady"]
-      476 NAMECALL                         R37 R3 K105 ["getText"]
-      478 CALL                             R37 3 1
-      479 SETTABLEKS                       R37 R36 K91 ["Text"]
-      481 DUPTABLE                         R37 K131 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["TextColor"]}]
-      482 SETTABLEKS                       R16 R37 K16 ["TextColor"]
-      484 SETTABLEKS                       R37 R36 K58 ["Style"]
-      486 CALL                             R34 2 1
-      487 SETTABLEKS                       R34 R33 K80 ["TextLabelButton"]
-      489 NOT                              R34 R5
-      490 JUMPIFNOT                        R34 ; [+17]
-      491 NOT                              R34 R6
-      492 JUMPIFNOT                        R34 ; [+15]
-      493 GETUPVAL                         R34 3
-      494 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      496 GETUPVAL                         R35 11
-      497 DUPTABLE                         R36 K132 [{["Size"], ["LayoutOrder"] = 2}]
-      498 GETIMPORT                        R37 K41 [UDim2.new]
-      500 LOADN                            R38 0
-      501 LOADN                            R39 60
-      502 LOADN                            R40 0
-      503 LOADN                            R41 15
-      504 CALL                             R37 4 1
-      505 SETTABLEKS                       R37 R36 K34 ["Size"]
-      507 CALL                             R34 2 1
-      508 SETTABLEKS                       R34 R33 K81 ["LoadingIndicator"]
-      510 NOT                              R34 R5
-      511 JUMPIFNOT                        R34 ; [+84]
-      512 NOT                              R34 R4
-      513 JUMPIFNOT                        R34 ; [+82]
-      514 GETUPVAL                         R34 3
-      515 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      517 GETUPVAL                         R35 6
-      518 DUPTABLE                         R36 K134 [{["Size"], ["Style"], ["Text"] = "", ["TextSize"] = 30, ["OnClick"], ["LayoutOrder"] = 4}]
-      519 GETIMPORT                        R37 K136 [UDim2.fromOffset]
-      521 LOADN                            R38 30
-      522 LOADN                            R39 30
-      523 CALL                             R37 2 1
-      524 SETTABLEKS                       R37 R36 K34 ["Size"]
-      526 DUPTABLE                         R37 K97 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-      527 SETTABLEKS                       R37 R36 K58 ["Style"]
-      529 GETTABLEKS                       R37 R0 K137 ["showCameraSelectionDialog"]
-      531 SETTABLEKS                       R37 R36 K90 ["OnClick"]
-      533 NEWTABLE                         R37 2 1
-      535 GETUPVAL                         R39 3
-      536 GETTABLEKS                       R39 R39 K26 ["createElement"]
-      538 LOADK                            R40 K99 ["ImageLabel"]
-      539 DUPTABLE                         R41 K139 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Image"] = "rbxasset://textures/AnimationEditor/FaceCaptureUI/MoreButton.png", ["ImageColor3"]}]
-      540 GETIMPORT                        R42 K41 [UDim2.new]
-      542 LOADN                            R43 0
-      543 LOADN                            R44 30
-      544 LOADN                            R45 0
-      545 LOADN                            R46 30
-      546 CALL                             R42 4 1
-      547 SETTABLEKS                       R42 R41 K34 ["Size"]
-      549 GETIMPORT                        R42 K41 [UDim2.new]
-      551 LOADN                            R43 0
-      552 LOADN                            R44 0
-      553 LOADN                            R45 0
-      554 LOADN                            R46 0
-      555 CALL                             R42 4 1
-      556 SETTABLEKS                       R42 R41 K35 ["Position"]
-      558 SETTABLEKS                       R12 R41 K113 ["ImageColor3"]
-      560 CALL                             R39 2 1
-      561 SETTABLEKS                       R39 R37 K60 ["Image"]
-      563 GETUPVAL                         R39 3
-      564 GETTABLEKS                       R39 R39 K26 ["createElement"]
-      566 GETUPVAL                         R40 8
-      567 DUPTABLE                         R41 K140 [{"Text", "Position"}]
-      568 LOADK                            R44 K103 ["FaceCapture"]
-      569 LOADK                            R45 K141 ["TooltipCameraSettings"]
-      570 NAMECALL                         R42 R3 K105 ["getText"]
-      572 CALL                             R42 3 1
-      573 SETTABLEKS                       R42 R41 K91 ["Text"]
-      575 GETIMPORT                        R42 K41 [UDim2.new]
-      577 LOADN                            R43 0
-      578 LOADN                            R44 50
-      579 LOADN                            R45 0
-      580 LOADN                            R46 50
-      581 CALL                             R42 4 1
-      582 SETTABLEKS                       R42 R41 K35 ["Position"]
-      584 CALL                             R39 2 1
-      585 SETTABLEKS                       R39 R37 K107 ["Tooltip"]
-      587 GETUPVAL                         R38 3
-      588 GETTABLEKS                       R38 R38 K26 ["createElement"]
-      590 GETUPVAL                         R39 9
-      591 DUPTABLE                         R40 K110 [{["Cursor"] = "PointingHand"}]
-      592 CALL                             R38 2 -1
-      593 SETLIST                          R37 R38 -1 [1]
-      595 CALL                             R34 3 1
-      596 SETTABLEKS                       R34 R33 K82 ["CameraSelectionButton"]
-      598 CALL                             R30 3 1
-      599 SETTABLEKS                       R30 R29 K49 ["RecordingPanel"]
-      601 GETUPVAL                         R30 3
-      602 GETTABLEKS                       R30 R30 K26 ["createElement"]
-      604 GETUPVAL                         R31 6
-      605 DUPTABLE                         R32 K143 [{["Style"], ["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 10, ["OnClick"]}]
-      606 DUPTABLE                         R33 K97 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
-      607 SETTABLEKS                       R33 R32 K58 ["Style"]
-      609 GETIMPORT                        R33 K41 [UDim2.new]
-      611 LOADN                            R34 0
-      612 LOADN                            R35 16
-      613 LOADN                            R36 0
-      614 LOADN                            R37 16
-      615 CALL                             R33 4 1
-      616 SETTABLEKS                       R33 R32 K34 ["Size"]
-      618 GETIMPORT                        R33 K41 [UDim2.new]
-      620 LOADN                            R34 1
-      621 LOADN                            R35 0
-      622 LOADN                            R36 0
-      623 LOADN                            R37 0
-      624 CALL                             R33 4 1
-      625 SETTABLEKS                       R33 R32 K35 ["Position"]
-      627 GETIMPORT                        R33 K44 [Vector2.new]
-      629 LOADK                            R34 K42 [0.5]
-      630 LOADK                            R35 K42 [0.5]
-      631 CALL                             R33 2 1
-      632 SETTABLEKS                       R33 R32 K36 ["AnchorPoint"]
-      634 NEWCLOSURE                       R33 P0
-      635 CAPTURE                          VAL R0
-      636 SETTABLEKS                       R33 R32 K90 ["OnClick"]
-      638 DUPTABLE                         R33 K144 [{"Image"}]
-      639 GETUPVAL                         R34 3
-      640 GETTABLEKS                       R34 R34 K26 ["createElement"]
-      642 LOADK                            R35 K99 ["ImageLabel"]
-      643 DUPTABLE                         R36 K146 [{["BackgroundTransparency"] = 1, ["Size"], ["Image"] = "rbxasset://textures/AnimationEditor/FaceCaptureUI/CloseButton.png"}]
-      644 GETIMPORT                        R37 K41 [UDim2.new]
-      646 LOADN                            R38 0
-      647 LOADN                            R39 16
-      648 LOADN                            R40 0
-      649 LOADN                            R41 16
-      650 CALL                             R37 4 1
-      651 SETTABLEKS                       R37 R36 K34 ["Size"]
-      653 CALL                             R34 2 1
-      654 SETTABLEKS                       R34 R33 K60 ["Image"]
-      656 CALL                             R30 3 1
-      657 SETTABLEKS                       R30 R29 K50 ["DismissButton"]
-      659 CALL                             R26 3 1
-      660 SETTABLEKS                       R26 R25 K31 ["RecordingPanelContainer"]
-      662 GETUPVAL                         R26 3
-      663 GETTABLEKS                       R26 R26 K26 ["createElement"]
-      665 GETUPVAL                         R27 5
-      666 DUPTABLE                         R28 K149 [{["AutomaticSize"], ["Position"], ["AnchorPoint"], ["Layout"], ["Spacing"] = 8, ["VerticalAlignment"], ["ZIndex"] = 1, ["Style"] = "RoundBox", ["ImageTransparency"] = 1}]
-      667 GETIMPORT                        R29 K151 [Enum.AutomaticSize.XY]
-      669 SETTABLEKS                       R29 R28 K147 ["AutomaticSize"]
-      671 GETIMPORT                        R29 K41 [UDim2.new]
-      673 LOADK                            R30 K42 [0.5]
-      674 LOADN                            R31 0
-      675 LOADN                            R32 1
-      676 LOADN                            R33 -50
-      677 CALL                             R29 4 1
-      678 SETTABLEKS                       R29 R28 K35 ["Position"]
-      680 GETIMPORT                        R29 K44 [Vector2.new]
-      682 LOADK                            R30 K42 [0.5]
-      683 LOADN                            R31 1
-      684 CALL                             R29 2 1
-      685 SETTABLEKS                       R29 R28 K36 ["AnchorPoint"]
-      687 GETIMPORT                        R29 K153 [Enum.FillDirection.Vertical]
-      689 SETTABLEKS                       R29 R28 K52 ["Layout"]
-      691 GETIMPORT                        R29 K74 [Enum.VerticalAlignment.Center]
-      693 SETTABLEKS                       R29 R28 K55 ["VerticalAlignment"]
-      695 DUPTABLE                         R29 K158 [{"NoCameraWarningOverlay", "CameraPermissionDeniedWarningOverlay", "DetectingCameraOverlay", "PreviousFacsWillBeOverwrittenInfoOverlay"}]
-      696 MOVE                             R30 R11
-      697 JUMPIFNOT                        R30 ; [+15]
-      698 GETUPVAL                         R30 3
-      699 GETTABLEKS                       R30 R30 K26 ["createElement"]
-      701 GETUPVAL                         R31 12
-      702 DUPTABLE                         R32 K160 [{["TitleText"], ["Image"], ["LayoutOrder"] = 1}]
-      703 LOADK                            R35 K103 ["FaceCapture"]
-      704 LOADK                            R36 K161 ["NoCameraWarningText"]
-      705 NAMECALL                         R33 R3 K105 ["getText"]
-      707 CALL                             R33 3 1
-      708 SETTABLEKS                       R33 R32 K159 ["TitleText"]
-      710 SETTABLEKS                       R14 R32 K60 ["Image"]
-      712 CALL                             R30 2 1
-      713 SETTABLEKS                       R30 R29 K154 ["NoCameraWarningOverlay"]
-      715 MOVE                             R30 R9
-      716 JUMPIFNOT                        R30 ; [+15]
-      717 GETUPVAL                         R30 3
-      718 GETTABLEKS                       R30 R30 K26 ["createElement"]
-      720 GETUPVAL                         R31 12
-      721 DUPTABLE                         R32 K162 [{["TitleText"], ["Image"], ["LayoutOrder"] = 2}]
-      722 LOADK                            R35 K103 ["FaceCapture"]
-      723 LOADK                            R36 K163 ["CameraPermissionDeniedWarningText"]
-      724 NAMECALL                         R33 R3 K105 ["getText"]
-      726 CALL                             R33 3 1
-      727 SETTABLEKS                       R33 R32 K159 ["TitleText"]
-      729 SETTABLEKS                       R14 R32 K60 ["Image"]
-      731 CALL                             R30 2 1
-      732 SETTABLEKS                       R30 R29 K155 ["CameraPermissionDeniedWarningOverlay"]
-      734 NOT                              R30 R5
-      735 JUMPIFNOT                        R30 ; [+21]
-      736 NOT                              R30 R6
-      737 JUMPIFNOT                        R30 ; [+19]
-      738 NOT                              R30 R4
-      739 JUMPIFNOT                        R30 ; [+17]
-      740 NOT                              R30 R11
-      741 JUMPIFNOT                        R30 ; [+15]
-      742 NOT                              R30 R9
-      743 JUMPIFNOT                        R30 ; [+13]
-      744 GETUPVAL                         R30 3
-      745 GETTABLEKS                       R30 R30 K26 ["createElement"]
-      747 GETUPVAL                         R31 12
-      748 DUPTABLE                         R32 K164 [{["TitleText"], ["Image"] = "", ["LayoutOrder"] = 3}]
-      749 LOADK                            R35 K103 ["FaceCapture"]
-      750 LOADK                            R36 K165 ["DetectingCameraTitle"]
-      751 NAMECALL                         R33 R3 K105 ["getText"]
-      753 CALL                             R33 3 1
-      754 SETTABLEKS                       R33 R32 K159 ["TitleText"]
-      756 CALL                             R30 2 1
-      757 SETTABLEKS                       R30 R29 K156 ["DetectingCameraOverlay"]
-      759 MOVE                             R30 R5
-      760 JUMPIFNOT                        R30 ; [+19]
-      761 MOVE                             R30 R6
-      762 JUMPIFNOT                        R30 ; [+17]
-      763 NOT                              R30 R4
-      764 JUMPIFNOT                        R30 ; [+15]
-      765 MOVE                             R30 R18
-      766 JUMPIFNOT                        R30 ; [+13]
-      767 GETUPVAL                         R30 3
-      768 GETTABLEKS                       R30 R30 K26 ["createElement"]
-      770 GETUPVAL                         R31 12
-      771 DUPTABLE                         R32 K166 [{["TitleText"], ["Image"] = "", ["LayoutOrder"] = 4}]
-      772 LOADK                            R35 K103 ["FaceCapture"]
-      773 LOADK                            R36 K167 ["OverwritingPreviousFacsTracksBody"]
-      774 NAMECALL                         R33 R3 K105 ["getText"]
-      776 CALL                             R33 3 1
-      777 SETTABLEKS                       R33 R32 K159 ["TitleText"]
-      779 CALL                             R30 2 1
-      780 SETTABLEKS                       R30 R29 K157 ["PreviousFacsWillBeOverwrittenInfoOverlay"]
-      782 CALL                             R26 3 1
-      783 SETTABLEKS                       R26 R25 K32 ["WarningsPane"]
-      785 CALL                             R22 3 1
-      786 SETTABLEKS                       R22 R21 K23 ["RecordingPanelPortal"]
-      788 MOVE                             R22 R10
-      789 JUMPIFNOT                        R22 ; [+10]
-      790 GETUPVAL                         R22 3
-      791 GETTABLEKS                       R22 R22 K26 ["createElement"]
-      793 GETUPVAL                         R23 13
-      794 DUPTABLE                         R24 K169 [{"OnClose"}]
-      795 GETTABLEKS                       R25 R0 K170 ["hideCameraSelectionDialog"]
-      797 SETTABLEKS                       R25 R24 K168 ["OnClose"]
-      799 CALL                             R22 2 1
-      800 SETTABLEKS                       R22 R21 K24 ["CameraSelectionDialog"]
-      802 CALL                             R19 2 -1
-      803 RETURN                           R19 -1
+      102 GETIMPORT                        R29 K41 [UDim2.fromOffset]
+      104 LOADN                            R30 160
+      105 LOADN                            R31 38
+      106 CALL                             R29 2 1
+      107 SETTABLEKS                       R29 R28 K34 ["Size"]
+      109 GETIMPORT                        R29 K43 [UDim2.new]
+      111 LOADK                            R30 K44 [0.5]
+      112 LOADN                            R31 0
+      113 LOADN                            R32 1
+      114 LOADN                            R33 -5
+      115 CALL                             R29 4 1
+      116 SETTABLEKS                       R29 R28 K35 ["Position"]
+      118 GETIMPORT                        R29 K46 [Vector2.new]
+      120 LOADK                            R30 K44 [0.5]
+      121 LOADN                            R31 1
+      122 CALL                             R29 2 1
+      123 SETTABLEKS                       R29 R28 K36 ["AnchorPoint"]
+      125 DUPTABLE                         R29 K50 [{["Left"] = 5, ["Right"] = 5}]
+      126 SETTABLEKS                       R29 R28 K37 ["Padding"]
+      128 DUPTABLE                         R29 K53 [{"RecordingPanel", "DismissButton"}]
+      129 GETUPVAL                         R30 3
+      130 GETTABLEKS                       R30 R30 K26 ["createElement"]
+      132 GETUPVAL                         R31 5
+      133 DUPTABLE                         R32 K68 [{["Size"], ["Padding"], ["Layout"], ["Spacing"] = 3, ["VerticalAlignment"], ["ZIndex"] = 1, ["Style"] = "RoundBox", ["Image"] = "", ["BackgroundColor3"], ["BackgroundTransparency"] = 0.1, ["ImageTransparency"] = 0.1}]
+      134 GETIMPORT                        R33 K70 [UDim2.fromScale]
+      136 LOADN                            R34 1
+      137 LOADN                            R35 1
+      138 CALL                             R33 2 1
+      139 SETTABLEKS                       R33 R32 K34 ["Size"]
+      141 DUPTABLE                         R33 K72 [{["Left"] = 40, ["Right"] = 40}]
+      142 SETTABLEKS                       R33 R32 K37 ["Padding"]
+      144 GETIMPORT                        R33 K76 [Enum.FillDirection.Horizontal]
+      146 SETTABLEKS                       R33 R32 K54 ["Layout"]
+      148 GETIMPORT                        R33 K78 [Enum.VerticalAlignment.Center]
+      150 SETTABLEKS                       R33 R32 K57 ["VerticalAlignment"]
+      152 GETTABLEKS                       R33 R1 K1 ["Stylizer"]
+      154 GETTABLEKS                       R33 R33 K79 ["Color"]
+      156 SETTABLEKS                       R33 R32 K64 ["BackgroundColor3"]
+      158 DUPTABLE                         R33 K87 [{"Corner", "RecordButton", "ReRecordButton", "FlashingDot", "TextLabelButton", "LoadingIndicator", "CameraSelectionButton"}]
+      159 GETUPVAL                         R34 3
+      160 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      162 LOADK                            R35 K88 ["UICorner"]
+      163 DUPTABLE                         R36 K90 [{"CornerRadius"}]
+      164 GETIMPORT                        R37 K92 [UDim.new]
+      166 LOADN                            R38 0
+      167 LOADN                            R39 8
+      168 CALL                             R37 2 1
+      169 SETTABLEKS                       R37 R36 K89 ["CornerRadius"]
+      171 CALL                             R34 2 1
+      172 SETTABLEKS                       R34 R33 K80 ["Corner"]
+      174 NOT                              R34 R5
+      175 JUMPIFNOT                        R34 ; [+99]
+      176 GETUPVAL                         R34 3
+      177 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      179 GETUPVAL                         R35 6
+      180 DUPTABLE                         R36 K98 [{["Size"], ["Position"], ["ImageTransparency"] = 1, ["BackgroundTransparency"] = 0.5, ["BorderSizePixel"] = 1, ["OnClick"], ["Text"] = "", ["LayoutOrder"] = 1, ["Style"], ["StyleModifier"]}]
+      181 GETIMPORT                        R37 K41 [UDim2.fromOffset]
+      183 LOADN                            R38 30
+      184 LOADN                            R39 30
+      185 CALL                             R37 2 1
+      186 SETTABLEKS                       R37 R36 K34 ["Size"]
+      188 GETIMPORT                        R37 K43 [UDim2.new]
+      190 LOADN                            R38 0
+      191 LOADN                            R39 0
+      192 LOADN                            R40 0
+      193 LOADN                            R41 0
+      194 CALL                             R37 4 1
+      195 SETTABLEKS                       R37 R36 K35 ["Position"]
+      197 GETTABLEKS                       R37 R0 K99 ["toggleRecording"]
+      199 SETTABLEKS                       R37 R36 K94 ["OnClick"]
+      201 DUPTABLE                         R37 K101 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+      202 SETTABLEKS                       R37 R36 K60 ["Style"]
+      204 JUMPIF                           R6 ; [+4]
+      205 GETUPVAL                         R37 7
+      206 GETTABLEKS                       R37 R37 K102 ["Disabled"]
+      208 JUMPIF                           R37 ; [+1]
+      209 LOADNIL                          R37
+      210 SETTABLEKS                       R37 R36 K97 ["StyleModifier"]
+      212 NEWTABLE                         R37 2 1
+      214 GETUPVAL                         R39 3
+      215 GETTABLEKS                       R39 R39 K26 ["createElement"]
+      217 LOADK                            R40 K103 ["ImageLabel"]
+      218 DUPTABLE                         R41 K104 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Image"]}]
+      219 GETIMPORT                        R42 K41 [UDim2.fromOffset]
+      221 LOADN                            R43 30
+      222 LOADN                            R44 30
+      223 CALL                             R42 2 1
+      224 SETTABLEKS                       R42 R41 K34 ["Size"]
+      226 GETIMPORT                        R42 K43 [UDim2.new]
+      228 LOADN                            R43 0
+      229 LOADN                            R44 0
+      230 LOADN                            R45 0
+      231 LOADN                            R46 0
+      232 CALL                             R42 4 1
+      233 SETTABLEKS                       R42 R41 K35 ["Position"]
+      235 JUMPIFNOT                        R4 ; [+2]
+      236 MOVE                             R42 R13
+      237 JUMPIF                           R42 ; [+1]
+      238 LOADK                            R42 K105 ["rbxasset://textures/AnimationEditor/FaceCaptureUI/button_control_record.png"]
+      239 SETTABLEKS                       R42 R41 K62 ["Image"]
+      241 CALL                             R39 2 1
+      242 SETTABLEKS                       R39 R37 K62 ["Image"]
+      244 GETUPVAL                         R39 3
+      245 GETTABLEKS                       R39 R39 K26 ["createElement"]
+      247 GETUPVAL                         R40 8
+      248 DUPTABLE                         R41 K106 [{"Text"}]
+      249 JUMPIFNOT                        R4 ; [+6]
+      250 LOADK                            R44 K107 ["FaceCapture"]
+      251 LOADK                            R45 K108 ["TooltipStopRecording"]
+      252 NAMECALL                         R42 R3 K109 ["getText"]
+      254 CALL                             R42 3 1
+      255 JUMPIF                           R42 ; [+5]
+      256 LOADK                            R44 K107 ["FaceCapture"]
+      257 LOADK                            R45 K110 ["TooltipStartRecording"]
+      258 NAMECALL                         R42 R3 K109 ["getText"]
+      260 CALL                             R42 3 1
+      261 SETTABLEKS                       R42 R41 K95 ["Text"]
+      263 CALL                             R39 2 1
+      264 SETTABLEKS                       R39 R37 K111 ["Tooltip"]
+      266 GETUPVAL                         R38 3
+      267 GETTABLEKS                       R38 R38 K26 ["createElement"]
+      269 GETUPVAL                         R39 9
+      270 DUPTABLE                         R40 K114 [{["Cursor"] = "PointingHand"}]
+      271 CALL                             R38 2 -1
+      272 SETLIST                          R37 R38 -1 [1]
+      274 CALL                             R34 3 1
+      275 SETTABLEKS                       R34 R33 K81 ["RecordButton"]
+      277 MOVE                             R34 R5
+      278 JUMPIFNOT                        R34 ; [+88]
+      279 GETUPVAL                         R34 3
+      280 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      282 GETUPVAL                         R35 6
+      283 DUPTABLE                         R36 K98 [{["Size"], ["Position"], ["ImageTransparency"] = 1, ["BackgroundTransparency"] = 0.5, ["BorderSizePixel"] = 1, ["OnClick"], ["Text"] = "", ["LayoutOrder"] = 1, ["Style"], ["StyleModifier"]}]
+      284 GETIMPORT                        R37 K41 [UDim2.fromOffset]
+      286 LOADN                            R38 30
+      287 LOADN                            R39 30
+      288 CALL                             R37 2 1
+      289 SETTABLEKS                       R37 R36 K34 ["Size"]
+      291 GETIMPORT                        R37 K43 [UDim2.new]
+      293 LOADN                            R38 0
+      294 LOADN                            R39 0
+      295 LOADN                            R40 0
+      296 LOADN                            R41 0
+      297 CALL                             R37 4 1
+      298 SETTABLEKS                       R37 R36 K35 ["Position"]
+      300 GETTABLEKS                       R37 R0 K115 ["triggerReRecording"]
+      302 SETTABLEKS                       R37 R36 K94 ["OnClick"]
+      304 DUPTABLE                         R37 K101 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+      305 SETTABLEKS                       R37 R36 K60 ["Style"]
+      307 JUMPIF                           R6 ; [+4]
+      308 GETUPVAL                         R37 7
+      309 GETTABLEKS                       R37 R37 K102 ["Disabled"]
+      311 JUMPIF                           R37 ; [+1]
+      312 LOADNIL                          R37
+      313 SETTABLEKS                       R37 R36 K97 ["StyleModifier"]
+      315 NEWTABLE                         R37 2 1
+      317 GETUPVAL                         R39 3
+      318 GETTABLEKS                       R39 R39 K26 ["createElement"]
+      320 LOADK                            R40 K103 ["ImageLabel"]
+      321 DUPTABLE                         R41 K118 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Image"] = "rbxasset://textures/AnimationEditor/FaceCaptureUI/ReRecordButton.png", ["ImageColor3"]}]
+      322 GETIMPORT                        R42 K41 [UDim2.fromOffset]
+      324 LOADN                            R43 30
+      325 LOADN                            R44 30
+      326 CALL                             R42 2 1
+      327 SETTABLEKS                       R42 R41 K34 ["Size"]
+      329 GETIMPORT                        R42 K43 [UDim2.new]
+      331 LOADN                            R43 0
+      332 LOADN                            R44 0
+      333 LOADN                            R45 0
+      334 LOADN                            R46 0
+      335 CALL                             R42 4 1
+      336 SETTABLEKS                       R42 R41 K35 ["Position"]
+      338 SETTABLEKS                       R12 R41 K117 ["ImageColor3"]
+      340 CALL                             R39 2 1
+      341 SETTABLEKS                       R39 R37 K62 ["Image"]
+      343 GETUPVAL                         R39 3
+      344 GETTABLEKS                       R39 R39 K26 ["createElement"]
+      346 GETUPVAL                         R40 8
+      347 DUPTABLE                         R41 K106 [{"Text"}]
+      348 LOADK                            R44 K107 ["FaceCapture"]
+      349 LOADK                            R45 K119 ["TooltipReRecording"]
+      350 NAMECALL                         R42 R3 K109 ["getText"]
+      352 CALL                             R42 3 1
+      353 SETTABLEKS                       R42 R41 K95 ["Text"]
+      355 CALL                             R39 2 1
+      356 SETTABLEKS                       R39 R37 K111 ["Tooltip"]
+      358 GETUPVAL                         R38 3
+      359 GETTABLEKS                       R38 R38 K26 ["createElement"]
+      361 GETUPVAL                         R39 9
+      362 DUPTABLE                         R40 K114 [{["Cursor"] = "PointingHand"}]
+      363 CALL                             R38 2 -1
+      364 SETLIST                          R37 R38 -1 [1]
+      366 CALL                             R34 3 1
+      367 SETTABLEKS                       R34 R33 K82 ["ReRecordButton"]
+      369 MOVE                             R34 R4
+      370 JUMPIFNOT                        R34 ; [+13]
+      371 GETUPVAL                         R34 3
+      372 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      374 GETUPVAL                         R35 10
+      375 DUPTABLE                         R36 K123 [{["Size"], ["PaddingLeft"] = 30, ["LayoutOrder"] = 2}]
+      376 GETIMPORT                        R37 K41 [UDim2.fromOffset]
+      378 LOADN                            R38 20
+      379 LOADN                            R39 7
+      380 CALL                             R37 2 1
+      381 SETTABLEKS                       R37 R36 K34 ["Size"]
+      383 CALL                             R34 2 1
+      384 SETTABLEKS                       R34 R33 K83 ["FlashingDot"]
+      386 MOVE                             R34 R6
+      387 JUMPIFNOT                        R34 ; [+85]
+      388 GETUPVAL                         R34 3
+      389 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      391 GETUPVAL                         R35 6
+      392 DUPTABLE                         R36 K128 [{["Size"], ["Position"], ["ImageTransparency"] = 1, ["BackgroundTransparency"] = 0.5, ["BorderSizePixel"] = 1, ["OnClick"], ["TextXAlignment"], ["TextTruncate"], ["TextSize"] = 15, ["Text"], ["LayoutOrder"] = 3, ["Style"]}]
+      393 JUMPIFNOT                        R4 ; [+9]
+      394 JUMPIFNOT                        R8 ; [+8]
+      395 GETIMPORT                        R37 K43 [UDim2.new]
+      397 LOADN                            R38 0
+      398 LOADN                            R39 68
+      399 LOADN                            R40 1
+      400 LOADN                            R41 0
+      401 CALL                             R37 4 1
+      402 JUMPIF                           R37 ; [+7]
+      403 GETIMPORT                        R37 K43 [UDim2.new]
+      405 LOADN                            R38 0
+      406 LOADN                            R39 60
+      407 LOADN                            R40 1
+      408 LOADN                            R41 0
+      409 CALL                             R37 4 1
+      410 SETTABLEKS                       R37 R36 K34 ["Size"]
+      412 GETIMPORT                        R37 K43 [UDim2.new]
+      414 LOADN                            R38 0
+      415 LOADN                            R39 0
+      416 LOADN                            R40 0
+      417 LOADN                            R41 0
+      418 CALL                             R37 4 1
+      419 SETTABLEKS                       R37 R36 K35 ["Position"]
+      421 JUMPIFNOT                        R5 ; [+3]
+      422 GETTABLEKS                       R37 R0 K115 ["triggerReRecording"]
+      424 JUMPIF                           R37 ; [+11]
+      425 JUMPIF                           R5 ; [+4]
+      426 JUMPIF                           R4 ; [+3]
+      427 GETTABLEKS                       R37 R0 K99 ["toggleRecording"]
+      429 JUMPIF                           R37 ; [+6]
+      430 NOT                              R37 R5
+      431 JUMPIFNOT                        R37 ; [+4]
+      432 MOVE                             R37 R4
+      433 JUMPIFNOT                        R37 ; [+2]
+      434 GETTABLEKS                       R37 R0 K99 ["toggleRecording"]
+      436 SETTABLEKS                       R37 R36 K94 ["OnClick"]
+      438 GETIMPORT                        R37 K129 [Enum.TextXAlignment.Center]
+      440 SETTABLEKS                       R37 R36 K124 ["TextXAlignment"]
+      442 GETIMPORT                        R37 K131 [Enum.TextTruncate.None]
+      444 SETTABLEKS                       R37 R36 K125 ["TextTruncate"]
+      446 JUMPIFNOT                        R5 ; [+6]
+      447 LOADK                            R39 K107 ["FaceCapture"]
+      448 LOADK                            R40 K132 ["PanelReRecording"]
+      449 NAMECALL                         R37 R3 K109 ["getText"]
+      451 CALL                             R37 3 1
+      452 JUMPIF                           R37 ; [+12]
+      453 NOT                              R37 R5
+      454 JUMPIFNOT                        R37 ; [+10]
+      455 JUMPIFNOT                        R4 ; [+4]
+      456 MOVE                             R38 R8
+      457 LOADK                            R39 K133 [" sec   "]
+      458 CONCAT                           R37 R38 R39
+      459 JUMPIF                           R37 ; [+5]
+      460 LOADK                            R39 K107 ["FaceCapture"]
+      461 LOADK                            R40 K134 ["PanelReady"]
+      462 NAMECALL                         R37 R3 K109 ["getText"]
+      464 CALL                             R37 3 1
+      465 SETTABLEKS                       R37 R36 K95 ["Text"]
+      467 DUPTABLE                         R37 K135 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["TextColor"]}]
+      468 SETTABLEKS                       R16 R37 K16 ["TextColor"]
+      470 SETTABLEKS                       R37 R36 K60 ["Style"]
+      472 CALL                             R34 2 1
+      473 SETTABLEKS                       R34 R33 K84 ["TextLabelButton"]
+      475 NOT                              R34 R5
+      476 JUMPIFNOT                        R34 ; [+15]
+      477 NOT                              R34 R6
+      478 JUMPIFNOT                        R34 ; [+13]
+      479 GETUPVAL                         R34 3
+      480 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      482 GETUPVAL                         R35 11
+      483 DUPTABLE                         R36 K136 [{["Size"], ["LayoutOrder"] = 2}]
+      484 GETIMPORT                        R37 K41 [UDim2.fromOffset]
+      486 LOADN                            R38 60
+      487 LOADN                            R39 15
+      488 CALL                             R37 2 1
+      489 SETTABLEKS                       R37 R36 K34 ["Size"]
+      491 CALL                             R34 2 1
+      492 SETTABLEKS                       R34 R33 K85 ["LoadingIndicator"]
+      494 NOT                              R34 R5
+      495 JUMPIFNOT                        R34 ; [+80]
+      496 NOT                              R34 R4
+      497 JUMPIFNOT                        R34 ; [+78]
+      498 GETUPVAL                         R34 3
+      499 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      501 GETUPVAL                         R35 6
+      502 DUPTABLE                         R36 K138 [{["Size"], ["Style"], ["Text"] = "", ["TextSize"] = 30, ["OnClick"], ["LayoutOrder"] = 4}]
+      503 GETIMPORT                        R37 K41 [UDim2.fromOffset]
+      505 LOADN                            R38 30
+      506 LOADN                            R39 30
+      507 CALL                             R37 2 1
+      508 SETTABLEKS                       R37 R36 K34 ["Size"]
+      510 DUPTABLE                         R37 K101 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+      511 SETTABLEKS                       R37 R36 K60 ["Style"]
+      513 GETTABLEKS                       R37 R0 K139 ["showCameraSelectionDialog"]
+      515 SETTABLEKS                       R37 R36 K94 ["OnClick"]
+      517 NEWTABLE                         R37 2 1
+      519 GETUPVAL                         R39 3
+      520 GETTABLEKS                       R39 R39 K26 ["createElement"]
+      522 LOADK                            R40 K103 ["ImageLabel"]
+      523 DUPTABLE                         R41 K141 [{["BackgroundTransparency"] = 1, ["Size"], ["Position"], ["Image"] = "rbxasset://textures/AnimationEditor/FaceCaptureUI/MoreButton.png", ["ImageColor3"]}]
+      524 GETIMPORT                        R42 K41 [UDim2.fromOffset]
+      526 LOADN                            R43 30
+      527 LOADN                            R44 30
+      528 CALL                             R42 2 1
+      529 SETTABLEKS                       R42 R41 K34 ["Size"]
+      531 GETIMPORT                        R42 K43 [UDim2.new]
+      533 LOADN                            R43 0
+      534 LOADN                            R44 0
+      535 LOADN                            R45 0
+      536 LOADN                            R46 0
+      537 CALL                             R42 4 1
+      538 SETTABLEKS                       R42 R41 K35 ["Position"]
+      540 SETTABLEKS                       R12 R41 K117 ["ImageColor3"]
+      542 CALL                             R39 2 1
+      543 SETTABLEKS                       R39 R37 K62 ["Image"]
+      545 GETUPVAL                         R39 3
+      546 GETTABLEKS                       R39 R39 K26 ["createElement"]
+      548 GETUPVAL                         R40 8
+      549 DUPTABLE                         R41 K142 [{"Text", "Position"}]
+      550 LOADK                            R44 K107 ["FaceCapture"]
+      551 LOADK                            R45 K143 ["TooltipCameraSettings"]
+      552 NAMECALL                         R42 R3 K109 ["getText"]
+      554 CALL                             R42 3 1
+      555 SETTABLEKS                       R42 R41 K95 ["Text"]
+      557 GETIMPORT                        R42 K41 [UDim2.fromOffset]
+      559 LOADN                            R43 50
+      560 LOADN                            R44 50
+      561 CALL                             R42 2 1
+      562 SETTABLEKS                       R42 R41 K35 ["Position"]
+      564 CALL                             R39 2 1
+      565 SETTABLEKS                       R39 R37 K111 ["Tooltip"]
+      567 GETUPVAL                         R38 3
+      568 GETTABLEKS                       R38 R38 K26 ["createElement"]
+      570 GETUPVAL                         R39 9
+      571 DUPTABLE                         R40 K114 [{["Cursor"] = "PointingHand"}]
+      572 CALL                             R38 2 -1
+      573 SETLIST                          R37 R38 -1 [1]
+      575 CALL                             R34 3 1
+      576 SETTABLEKS                       R34 R33 K86 ["CameraSelectionButton"]
+      578 CALL                             R30 3 1
+      579 SETTABLEKS                       R30 R29 K51 ["RecordingPanel"]
+      581 GETUPVAL                         R30 3
+      582 GETTABLEKS                       R30 R30 K26 ["createElement"]
+      584 GETUPVAL                         R31 6
+      585 DUPTABLE                         R32 K145 [{["Style"], ["Size"], ["Position"], ["AnchorPoint"], ["ZIndex"] = 10, ["OnClick"]}]
+      586 DUPTABLE                         R33 K101 [{["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0}]
+      587 SETTABLEKS                       R33 R32 K60 ["Style"]
+      589 GETIMPORT                        R33 K41 [UDim2.fromOffset]
+      591 LOADN                            R34 16
+      592 LOADN                            R35 16
+      593 CALL                             R33 2 1
+      594 SETTABLEKS                       R33 R32 K34 ["Size"]
+      596 GETIMPORT                        R33 K70 [UDim2.fromScale]
+      598 LOADN                            R34 1
+      599 LOADN                            R35 0
+      600 CALL                             R33 2 1
+      601 SETTABLEKS                       R33 R32 K35 ["Position"]
+      603 GETIMPORT                        R33 K46 [Vector2.new]
+      605 LOADK                            R34 K44 [0.5]
+      606 LOADK                            R35 K44 [0.5]
+      607 CALL                             R33 2 1
+      608 SETTABLEKS                       R33 R32 K36 ["AnchorPoint"]
+      610 NEWCLOSURE                       R33 P0
+      611 CAPTURE                          VAL R0
+      612 SETTABLEKS                       R33 R32 K94 ["OnClick"]
+      614 DUPTABLE                         R33 K146 [{"Image"}]
+      615 GETUPVAL                         R34 3
+      616 GETTABLEKS                       R34 R34 K26 ["createElement"]
+      618 LOADK                            R35 K103 ["ImageLabel"]
+      619 DUPTABLE                         R36 K148 [{["BackgroundTransparency"] = 1, ["Size"], ["Image"] = "rbxasset://textures/AnimationEditor/FaceCaptureUI/CloseButton.png"}]
+      620 GETIMPORT                        R37 K41 [UDim2.fromOffset]
+      622 LOADN                            R38 16
+      623 LOADN                            R39 16
+      624 CALL                             R37 2 1
+      625 SETTABLEKS                       R37 R36 K34 ["Size"]
+      627 CALL                             R34 2 1
+      628 SETTABLEKS                       R34 R33 K62 ["Image"]
+      630 CALL                             R30 3 1
+      631 SETTABLEKS                       R30 R29 K52 ["DismissButton"]
+      633 CALL                             R26 3 1
+      634 SETTABLEKS                       R26 R25 K31 ["RecordingPanelContainer"]
+      636 GETUPVAL                         R26 3
+      637 GETTABLEKS                       R26 R26 K26 ["createElement"]
+      639 GETUPVAL                         R27 5
+      640 DUPTABLE                         R28 K151 [{["AutomaticSize"], ["Position"], ["AnchorPoint"], ["Layout"], ["Spacing"] = 8, ["VerticalAlignment"], ["ZIndex"] = 1, ["Style"] = "RoundBox", ["ImageTransparency"] = 1}]
+      641 GETIMPORT                        R29 K153 [Enum.AutomaticSize.XY]
+      643 SETTABLEKS                       R29 R28 K149 ["AutomaticSize"]
+      645 GETIMPORT                        R29 K43 [UDim2.new]
+      647 LOADK                            R30 K44 [0.5]
+      648 LOADN                            R31 0
+      649 LOADN                            R32 1
+      650 LOADN                            R33 -50
+      651 CALL                             R29 4 1
+      652 SETTABLEKS                       R29 R28 K35 ["Position"]
+      654 GETIMPORT                        R29 K46 [Vector2.new]
+      656 LOADK                            R30 K44 [0.5]
+      657 LOADN                            R31 1
+      658 CALL                             R29 2 1
+      659 SETTABLEKS                       R29 R28 K36 ["AnchorPoint"]
+      661 GETIMPORT                        R29 K155 [Enum.FillDirection.Vertical]
+      663 SETTABLEKS                       R29 R28 K54 ["Layout"]
+      665 GETIMPORT                        R29 K78 [Enum.VerticalAlignment.Center]
+      667 SETTABLEKS                       R29 R28 K57 ["VerticalAlignment"]
+      669 DUPTABLE                         R29 K160 [{"NoCameraWarningOverlay", "CameraPermissionDeniedWarningOverlay", "DetectingCameraOverlay", "PreviousFacsWillBeOverwrittenInfoOverlay"}]
+      670 MOVE                             R30 R11
+      671 JUMPIFNOT                        R30 ; [+15]
+      672 GETUPVAL                         R30 3
+      673 GETTABLEKS                       R30 R30 K26 ["createElement"]
+      675 GETUPVAL                         R31 12
+      676 DUPTABLE                         R32 K162 [{["TitleText"], ["Image"], ["LayoutOrder"] = 1}]
+      677 LOADK                            R35 K107 ["FaceCapture"]
+      678 LOADK                            R36 K163 ["NoCameraWarningText"]
+      679 NAMECALL                         R33 R3 K109 ["getText"]
+      681 CALL                             R33 3 1
+      682 SETTABLEKS                       R33 R32 K161 ["TitleText"]
+      684 SETTABLEKS                       R14 R32 K62 ["Image"]
+      686 CALL                             R30 2 1
+      687 SETTABLEKS                       R30 R29 K156 ["NoCameraWarningOverlay"]
+      689 MOVE                             R30 R9
+      690 JUMPIFNOT                        R30 ; [+15]
+      691 GETUPVAL                         R30 3
+      692 GETTABLEKS                       R30 R30 K26 ["createElement"]
+      694 GETUPVAL                         R31 12
+      695 DUPTABLE                         R32 K164 [{["TitleText"], ["Image"], ["LayoutOrder"] = 2}]
+      696 LOADK                            R35 K107 ["FaceCapture"]
+      697 LOADK                            R36 K165 ["CameraPermissionDeniedWarningText"]
+      698 NAMECALL                         R33 R3 K109 ["getText"]
+      700 CALL                             R33 3 1
+      701 SETTABLEKS                       R33 R32 K161 ["TitleText"]
+      703 SETTABLEKS                       R14 R32 K62 ["Image"]
+      705 CALL                             R30 2 1
+      706 SETTABLEKS                       R30 R29 K157 ["CameraPermissionDeniedWarningOverlay"]
+      708 NOT                              R30 R5
+      709 JUMPIFNOT                        R30 ; [+21]
+      710 NOT                              R30 R6
+      711 JUMPIFNOT                        R30 ; [+19]
+      712 NOT                              R30 R4
+      713 JUMPIFNOT                        R30 ; [+17]
+      714 NOT                              R30 R11
+      715 JUMPIFNOT                        R30 ; [+15]
+      716 NOT                              R30 R9
+      717 JUMPIFNOT                        R30 ; [+13]
+      718 GETUPVAL                         R30 3
+      719 GETTABLEKS                       R30 R30 K26 ["createElement"]
+      721 GETUPVAL                         R31 12
+      722 DUPTABLE                         R32 K166 [{["TitleText"], ["Image"] = "", ["LayoutOrder"] = 3}]
+      723 LOADK                            R35 K107 ["FaceCapture"]
+      724 LOADK                            R36 K167 ["DetectingCameraTitle"]
+      725 NAMECALL                         R33 R3 K109 ["getText"]
+      727 CALL                             R33 3 1
+      728 SETTABLEKS                       R33 R32 K161 ["TitleText"]
+      730 CALL                             R30 2 1
+      731 SETTABLEKS                       R30 R29 K158 ["DetectingCameraOverlay"]
+      733 MOVE                             R30 R5
+      734 JUMPIFNOT                        R30 ; [+19]
+      735 MOVE                             R30 R6
+      736 JUMPIFNOT                        R30 ; [+17]
+      737 NOT                              R30 R4
+      738 JUMPIFNOT                        R30 ; [+15]
+      739 MOVE                             R30 R18
+      740 JUMPIFNOT                        R30 ; [+13]
+      741 GETUPVAL                         R30 3
+      742 GETTABLEKS                       R30 R30 K26 ["createElement"]
+      744 GETUPVAL                         R31 12
+      745 DUPTABLE                         R32 K168 [{["TitleText"], ["Image"] = "", ["LayoutOrder"] = 4}]
+      746 LOADK                            R35 K107 ["FaceCapture"]
+      747 LOADK                            R36 K169 ["OverwritingPreviousFacsTracksBody"]
+      748 NAMECALL                         R33 R3 K109 ["getText"]
+      750 CALL                             R33 3 1
+      751 SETTABLEKS                       R33 R32 K161 ["TitleText"]
+      753 CALL                             R30 2 1
+      754 SETTABLEKS                       R30 R29 K159 ["PreviousFacsWillBeOverwrittenInfoOverlay"]
+      756 CALL                             R26 3 1
+      757 SETTABLEKS                       R26 R25 K32 ["WarningsPane"]
+      759 CALL                             R22 3 1
+      760 SETTABLEKS                       R22 R21 K23 ["RecordingPanelPortal"]
+      762 MOVE                             R22 R10
+      763 JUMPIFNOT                        R22 ; [+10]
+      764 GETUPVAL                         R22 3
+      765 GETTABLEKS                       R22 R22 K26 ["createElement"]
+      767 GETUPVAL                         R23 13
+      768 DUPTABLE                         R24 K171 [{"OnClose"}]
+      769 GETTABLEKS                       R25 R0 K172 ["hideCameraSelectionDialog"]
+      771 SETTABLEKS                       R25 R24 K170 ["OnClose"]
+      773 CALL                             R22 2 1
+      774 SETTABLEKS                       R22 R21 K24 ["CameraSelectionDialog"]
+      776 CALL                             R19 2 -1
+      777 RETURN                           R19 -1
 
 PROTO_25:
         0 GETTABLEKS                       R1 R0 K0 ["heartbeatSignal"]

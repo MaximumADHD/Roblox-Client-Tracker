@@ -19,52 +19,50 @@ PROTO_0:
        21 GETTABLEKS                       R6 R6 K1 ["createElement"]
        23 GETUPVAL                         R7 1
        24 DUPTABLE                         R8 K13 [{["tag"] = "row flex-between align-x-center align-y-center fill", ["Size"]}]
-       25 GETIMPORT                        R9 K8 [UDim2.new]
+       25 GETIMPORT                        R9 K15 [UDim2.fromScale]
        27 LOADN                            R10 1
        28 LOADN                            R11 0
-       29 LOADN                            R12 0
-       30 LOADN                            R13 0
-       31 CALL                             R9 4 1
-       32 SETTABLEKS                       R9 R8 K4 ["Size"]
-       34 DUPTABLE                         R9 K16 [{"Title", "TableOfContents"}]
-       35 GETUPVAL                         R10 0
-       36 GETTABLEKS                       R10 R10 K1 ["createElement"]
-       38 GETUPVAL                         R11 2
-       39 DUPTABLE                         R12 K21 [{["tag"] = "size-0-full auto-x text-body-medium text-align-x-left", ["Text"], ["LayoutOrder"] = 0}]
-       40 GETTABLEKS                       R13 R1 K22 ["info"]
-       42 GETTABLEKS                       R13 R13 K23 ["title"]
-       44 SETTABLEKS                       R13 R12 K18 ["Text"]
-       46 CALL                             R10 2 1
-       47 SETTABLEKS                       R10 R9 K14 ["Title"]
-       49 GETUPVAL                         R10 0
-       50 GETTABLEKS                       R10 R10 K1 ["createElement"]
-       52 GETUPVAL                         R11 3
-       53 DUPTABLE                         R12 K32 [{["LayoutOrder"] = 1, ["icon"], ["isCircular"] = True, ["size"], ["onActivated"], ["testId"] = "--knowledge-tutorials-TableOfContentsButton"}]
-       54 GETTABLEKS                       R14 R0 K33 ["isTableOfContentsOpen"]
-       56 JUMPIFNOT                        R14 ; [+2]
-       57 LOADK                            R13 K34 ["icons/navigation/close"]
-       58 JUMP                             ; [+1]
-       59 LOADK                            R13 K35 ["icons/common/hamburgermenu"]
-       60 SETTABLEKS                       R13 R12 K25 ["icon"]
-       62 GETUPVAL                         R13 4
-       63 GETTABLEKS                       R13 R13 K36 ["Enums"]
-       65 GETTABLEKS                       R13 R13 K37 ["IconSize"]
-       67 GETTABLEKS                       R13 R13 K38 ["Small"]
-       69 SETTABLEKS                       R13 R12 K28 ["size"]
-       71 GETTABLEKS                       R13 R0 K39 ["onTableOfContentsClicked"]
-       73 SETTABLEKS                       R13 R12 K29 ["onActivated"]
-       75 CALL                             R10 2 1
-       76 SETTABLEKS                       R10 R9 K15 ["TableOfContents"]
-       78 CALL                             R6 3 1
-       79 SETTABLEKS                       R6 R5 K9 ["Content"]
-       81 GETUPVAL                         R6 0
-       82 GETTABLEKS                       R6 R6 K1 ["createElement"]
-       84 GETUPVAL                         R7 5
-       85 DUPTABLE                         R8 K40 [{["LayoutOrder"] = 1}]
-       86 CALL                             R6 2 1
-       87 SETTABLEKS                       R6 R5 K10 ["Divider"]
-       89 CALL                             R2 3 -1
-       90 RETURN                           R2 -1
+       29 CALL                             R9 2 1
+       30 SETTABLEKS                       R9 R8 K4 ["Size"]
+       32 DUPTABLE                         R9 K18 [{"Title", "TableOfContents"}]
+       33 GETUPVAL                         R10 0
+       34 GETTABLEKS                       R10 R10 K1 ["createElement"]
+       36 GETUPVAL                         R11 2
+       37 DUPTABLE                         R12 K23 [{["tag"] = "size-0-full auto-x text-body-medium text-align-x-left", ["Text"], ["LayoutOrder"] = 0}]
+       38 GETTABLEKS                       R13 R1 K24 ["info"]
+       40 GETTABLEKS                       R13 R13 K25 ["title"]
+       42 SETTABLEKS                       R13 R12 K20 ["Text"]
+       44 CALL                             R10 2 1
+       45 SETTABLEKS                       R10 R9 K16 ["Title"]
+       47 GETUPVAL                         R10 0
+       48 GETTABLEKS                       R10 R10 K1 ["createElement"]
+       50 GETUPVAL                         R11 3
+       51 DUPTABLE                         R12 K34 [{["LayoutOrder"] = 1, ["icon"], ["isCircular"] = True, ["size"], ["onActivated"], ["testId"] = "--knowledge-tutorials-TableOfContentsButton"}]
+       52 GETTABLEKS                       R14 R0 K35 ["isTableOfContentsOpen"]
+       54 JUMPIFNOT                        R14 ; [+2]
+       55 LOADK                            R13 K36 ["icons/navigation/close"]
+       56 JUMP                             ; [+1]
+       57 LOADK                            R13 K37 ["icons/common/hamburgermenu"]
+       58 SETTABLEKS                       R13 R12 K27 ["icon"]
+       60 GETUPVAL                         R13 4
+       61 GETTABLEKS                       R13 R13 K38 ["Enums"]
+       63 GETTABLEKS                       R13 R13 K39 ["IconSize"]
+       65 GETTABLEKS                       R13 R13 K40 ["Small"]
+       67 SETTABLEKS                       R13 R12 K30 ["size"]
+       69 GETTABLEKS                       R13 R0 K41 ["onTableOfContentsClicked"]
+       71 SETTABLEKS                       R13 R12 K31 ["onActivated"]
+       73 CALL                             R10 2 1
+       74 SETTABLEKS                       R10 R9 K17 ["TableOfContents"]
+       76 CALL                             R6 3 1
+       77 SETTABLEKS                       R6 R5 K9 ["Content"]
+       79 GETUPVAL                         R6 0
+       80 GETTABLEKS                       R6 R6 K1 ["createElement"]
+       82 GETUPVAL                         R7 5
+       83 DUPTABLE                         R8 K42 [{["LayoutOrder"] = 1}]
+       84 CALL                             R6 2 1
+       85 SETTABLEKS                       R6 R5 K10 ["Divider"]
+       87 CALL                             R2 3 -1
+       88 RETURN                           R2 -1
 
 MAIN:
         0 PREPVARARGS                      0

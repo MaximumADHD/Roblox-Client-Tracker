@@ -142,90 +142,86 @@ PROTO_4:
       111 MOVE                             R21 R13
       112 CALL                             R17 4 1
       113 SETTABLEKS                       R17 R16 K13 ["Size"]
-      115 JUMPIFNOT                        R2 ; [+9]
-      116 GETIMPORT                        R17 K26 [UDim2.new]
-      118 LOADN                            R18 0
-      119 MINUS                            R20 R13
-      120 DIVK                             R19 R20 K27 [2]
-      121 LOADN                            R20 0
-      122 LOADN                            R21 0
-      123 CALL                             R17 4 1
-      124 JUMP                             ; [+8]
-      125 GETIMPORT                        R17 K26 [UDim2.new]
-      127 LOADN                            R18 0
-      128 LOADN                            R19 0
-      129 LOADN                            R20 0
-      130 MINUS                            R22 R13
-      131 DIVK                             R21 R22 K27 [2]
-      132 CALL                             R17 4 1
-      133 SETTABLEKS                       R17 R16 K20 ["Position"]
-      135 JUMPIFNOT                        R2 ; [+2]
-      136 LOADK                            R17 K28 ["align-x-center"]
-      137 JUMP                             ; [+1]
-      138 LOADK                            R17 K29 ["align-y-center"]
-      139 SETTABLEKS                       R17 R16 K21 ["tag"]
-      141 SETTABLEKS                       R9 R16 K22 ["onStateChanged"]
-      143 DUPTABLE                         R17 K31 [{"affordance"}]
-      144 GETUPVAL                         R18 0
-      145 GETTABLEKS                       R18 R18 K3 ["Enums"]
-      147 GETTABLEKS                       R18 R18 K32 ["StateLayerAffordance"]
-      149 GETTABLEKS                       R18 R18 K33 ["None"]
-      151 SETTABLEKS                       R18 R17 K30 ["affordance"]
-      153 SETTABLEKS                       R17 R16 K23 ["stateLayer"]
-      155 DUPTABLE                         R17 K36 [{"Divider", "Drag"}]
-      156 JUMPIFNOT                        R8 ; [+11]
-      157 GETUPVAL                         R18 1
-      158 GETTABLEKS                       R18 R18 K15 ["createElement"]
-      160 GETUPVAL                         R19 2
-      161 DUPTABLE                         R20 K37 [{"orientation"}]
-      162 GETTABLEKS                       R21 R0 K2 ["orientation"]
-      164 SETTABLEKS                       R21 R20 K2 ["orientation"]
-      166 CALL                             R18 2 1
-      167 JUMP                             ; [+12]
-      168 GETUPVAL                         R18 1
-      169 GETTABLEKS                       R18 R18 K15 ["createElement"]
-      171 GETUPVAL                         R19 0
-      172 GETTABLEKS                       R19 R19 K34 ["Divider"]
-      174 DUPTABLE                         R20 K37 [{"orientation"}]
-      175 GETTABLEKS                       R21 R0 K2 ["orientation"]
-      177 SETTABLEKS                       R21 R20 K2 ["orientation"]
-      179 CALL                             R18 2 1
-      180 SETTABLEKS                       R18 R17 K34 ["Divider"]
-      182 GETUPVAL                         R18 1
-      183 GETTABLEKS                       R18 R18 K15 ["createElement"]
-      185 LOADK                            R19 K38 ["UIDragDetector"]
-      186 NEWTABLE                         R20 8 0
-      188 JUMPIFNOT                        R2 ; [+6]
-      189 GETIMPORT                        R21 K40 [Vector2.new]
-      191 LOADN                            R22 1
-      192 LOADN                            R23 0
-      193 CALL                             R21 2 1
-      194 JUMP                             ; [+5]
-      195 GETIMPORT                        R21 K40 [Vector2.new]
-      197 LOADN                            R22 0
-      198 LOADN                            R23 1
-      199 CALL                             R21 2 1
-      200 SETTABLEKS                       R21 R20 K41 ["DragAxis"]
-      202 GETIMPORT                        R21 K45 [Enum.UIDragDetectorDragStyle.TranslateLine]
-      204 SETTABLEKS                       R21 R20 K46 ["DragStyle"]
-      206 GETIMPORT                        R21 K49 [Enum.UIDragDetectorResponseStyle.CustomOffset]
-      208 SETTABLEKS                       R21 R20 K50 ["ResponseStyle"]
-      210 GETUPVAL                         R21 1
-      211 GETTABLEKS                       R21 R21 K51 ["Event"]
-      213 GETTABLEKS                       R21 R21 K52 ["DragStart"]
-      215 SETTABLE                         R11 R20 R21
-      216 GETUPVAL                         R21 1
-      217 GETTABLEKS                       R21 R21 K51 ["Event"]
-      219 GETTABLEKS                       R21 R21 K53 ["DragContinue"]
-      221 SETTABLE                         R10 R20 R21
-      222 GETUPVAL                         R21 1
-      223 GETTABLEKS                       R21 R21 K51 ["Event"]
-      225 GETTABLEKS                       R21 R21 K54 ["DragEnd"]
-      227 SETTABLE                         R12 R20 R21
-      228 CALL                             R18 2 1
-      229 SETTABLEKS                       R18 R17 K35 ["Drag"]
-      231 CALL                             R14 3 -1
-      232 RETURN                           R14 -1
+      115 JUMPIFNOT                        R2 ; [+7]
+      116 GETIMPORT                        R17 K28 [UDim2.fromOffset]
+      118 MINUS                            R19 R13
+      119 DIVK                             R18 R19 K29 [2]
+      120 LOADN                            R19 0
+      121 CALL                             R17 2 1
+      122 JUMP                             ; [+6]
+      123 GETIMPORT                        R17 K28 [UDim2.fromOffset]
+      125 LOADN                            R18 0
+      126 MINUS                            R20 R13
+      127 DIVK                             R19 R20 K29 [2]
+      128 CALL                             R17 2 1
+      129 SETTABLEKS                       R17 R16 K20 ["Position"]
+      131 JUMPIFNOT                        R2 ; [+2]
+      132 LOADK                            R17 K30 ["align-x-center"]
+      133 JUMP                             ; [+1]
+      134 LOADK                            R17 K31 ["align-y-center"]
+      135 SETTABLEKS                       R17 R16 K21 ["tag"]
+      137 SETTABLEKS                       R9 R16 K22 ["onStateChanged"]
+      139 DUPTABLE                         R17 K33 [{"affordance"}]
+      140 GETUPVAL                         R18 0
+      141 GETTABLEKS                       R18 R18 K3 ["Enums"]
+      143 GETTABLEKS                       R18 R18 K34 ["StateLayerAffordance"]
+      145 GETTABLEKS                       R18 R18 K35 ["None"]
+      147 SETTABLEKS                       R18 R17 K32 ["affordance"]
+      149 SETTABLEKS                       R17 R16 K23 ["stateLayer"]
+      151 DUPTABLE                         R17 K38 [{"Divider", "Drag"}]
+      152 JUMPIFNOT                        R8 ; [+11]
+      153 GETUPVAL                         R18 1
+      154 GETTABLEKS                       R18 R18 K15 ["createElement"]
+      156 GETUPVAL                         R19 2
+      157 DUPTABLE                         R20 K39 [{"orientation"}]
+      158 GETTABLEKS                       R21 R0 K2 ["orientation"]
+      160 SETTABLEKS                       R21 R20 K2 ["orientation"]
+      162 CALL                             R18 2 1
+      163 JUMP                             ; [+12]
+      164 GETUPVAL                         R18 1
+      165 GETTABLEKS                       R18 R18 K15 ["createElement"]
+      167 GETUPVAL                         R19 0
+      168 GETTABLEKS                       R19 R19 K36 ["Divider"]
+      170 DUPTABLE                         R20 K39 [{"orientation"}]
+      171 GETTABLEKS                       R21 R0 K2 ["orientation"]
+      173 SETTABLEKS                       R21 R20 K2 ["orientation"]
+      175 CALL                             R18 2 1
+      176 SETTABLEKS                       R18 R17 K36 ["Divider"]
+      178 GETUPVAL                         R18 1
+      179 GETTABLEKS                       R18 R18 K15 ["createElement"]
+      181 LOADK                            R19 K40 ["UIDragDetector"]
+      182 NEWTABLE                         R20 8 0
+      184 JUMPIFNOT                        R2 ; [+6]
+      185 GETIMPORT                        R21 K42 [Vector2.new]
+      187 LOADN                            R22 1
+      188 LOADN                            R23 0
+      189 CALL                             R21 2 1
+      190 JUMP                             ; [+5]
+      191 GETIMPORT                        R21 K42 [Vector2.new]
+      193 LOADN                            R22 0
+      194 LOADN                            R23 1
+      195 CALL                             R21 2 1
+      196 SETTABLEKS                       R21 R20 K43 ["DragAxis"]
+      198 GETIMPORT                        R21 K47 [Enum.UIDragDetectorDragStyle.TranslateLine]
+      200 SETTABLEKS                       R21 R20 K48 ["DragStyle"]
+      202 GETIMPORT                        R21 K51 [Enum.UIDragDetectorResponseStyle.CustomOffset]
+      204 SETTABLEKS                       R21 R20 K52 ["ResponseStyle"]
+      206 GETUPVAL                         R21 1
+      207 GETTABLEKS                       R21 R21 K53 ["Event"]
+      209 GETTABLEKS                       R21 R21 K54 ["DragStart"]
+      211 SETTABLE                         R11 R20 R21
+      212 GETUPVAL                         R21 1
+      213 GETTABLEKS                       R21 R21 K53 ["Event"]
+      215 GETTABLEKS                       R21 R21 K55 ["DragContinue"]
+      217 SETTABLE                         R10 R20 R21
+      218 GETUPVAL                         R21 1
+      219 GETTABLEKS                       R21 R21 K53 ["Event"]
+      221 GETTABLEKS                       R21 R21 K56 ["DragEnd"]
+      223 SETTABLE                         R12 R20 R21
+      224 CALL                             R18 2 1
+      225 SETTABLEKS                       R18 R17 K37 ["Drag"]
+      227 CALL                             R14 3 -1
+      228 RETURN                           R14 -1
 
 MAIN:
         0 PREPVARARGS                      0

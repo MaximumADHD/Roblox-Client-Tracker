@@ -122,21 +122,19 @@ PROTO_6:
        45 GETTABLEKS                       R6 R6 K7 ["createElement"]
        47 GETUPVAL                         R7 4
        48 DUPTABLE                         R8 K11 [{"Size", "LayoutOrder", "Layout"}]
-       49 GETIMPORT                        R9 K13 [UDim2.new]
-       51 LOADN                            R10 0
-       52 MOVE                             R11 R5
-       53 LOADN                            R12 0
-       54 LOADN                            R13 20
-       55 CALL                             R9 4 1
-       56 SETTABLEKS                       R9 R8 K8 ["Size"]
-       58 GETTABLEKS                       R9 R0 K9 ["LayoutOrder"]
-       60 SETTABLEKS                       R9 R8 K9 ["LayoutOrder"]
-       62 GETIMPORT                        R9 K17 [Enum.FillDirection.Horizontal]
-       64 SETTABLEKS                       R9 R8 K10 ["Layout"]
-       66 DUPTABLE                         R9 K19 [{"StatusCount"}]
-       67 SETTABLEKS                       R4 R9 K18 ["StatusCount"]
-       69 CALL                             R6 3 -1
-       70 RETURN                           R6 -1
+       49 GETIMPORT                        R9 K14 [UDim2.fromOffset]
+       51 MOVE                             R10 R5
+       52 LOADN                            R11 20
+       53 CALL                             R9 2 1
+       54 SETTABLEKS                       R9 R8 K8 ["Size"]
+       56 GETTABLEKS                       R9 R0 K9 ["LayoutOrder"]
+       58 SETTABLEKS                       R9 R8 K9 ["LayoutOrder"]
+       60 GETIMPORT                        R9 K18 [Enum.FillDirection.Horizontal]
+       62 SETTABLEKS                       R9 R8 K10 ["Layout"]
+       64 DUPTABLE                         R9 K20 [{"StatusCount"}]
+       65 SETTABLEKS                       R4 R9 K19 ["StatusCount"]
+       67 CALL                             R6 3 -1
+       68 RETURN                           R6 -1
 
 PROTO_7:
         0 GETUPVAL                         R0 0
@@ -308,16 +306,14 @@ PROTO_11:
       102 CAPTURE                          VAL R2
       103 CAPTURE                          VAL R0
       104 SETTABLEKS                       R16 R15 K26 ["OnClick"]
-      106 GETIMPORT                        R16 K35 [UDim2.new]
-      108 LOADN                            R17 0
+      106 GETIMPORT                        R16 K35 [UDim2.fromOffset]
+      108 LOADN                            R17 20
       109 LOADN                            R18 20
-      110 LOADN                            R19 0
-      111 LOADN                            R20 20
-      112 CALL                             R16 4 1
-      113 SETTABLEKS                       R16 R15 K29 ["Size"]
-      115 SETTABLEKS                       R12 R15 K30 ["TooltipText"]
-      117 CALL                             R13 2 -1
-      118 RETURN                           R13 -1
+      110 CALL                             R16 2 1
+      111 SETTABLEKS                       R16 R15 K29 ["Size"]
+      113 SETTABLEKS                       R12 R15 K30 ["TooltipText"]
+      115 CALL                             R13 2 -1
+      116 RETURN                           R13 -1
 
 PROTO_12:
         0 GETUPVAL                         R1 0

@@ -112,161 +112,153 @@ PROTO_4:
        29 SETTABLEKS                       R7 R6 K13 ["Size"]
        31 DUPTABLE                         R7 K21 [{"AssetThumbnailPreview", "DefaultThumbnailPreview", "AssetTypeSelector", "Footer"}]
        32 NOT                              R8 R3
-       33 JUMPIFNOT                        R8 ; [+24]
+       33 JUMPIFNOT                        R8 ; [+22]
        34 GETUPVAL                         R8 1
        35 GETTABLEKS                       R8 R8 K7 ["createElement"]
        37 GETUPVAL                         R9 2
        38 DUPTABLE                         R10 K27 [{["Size"], ["Position"], ["titleHeight"] = 24, ["titlePadding"] = 12}]
-       39 GETIMPORT                        R11 K30 [UDim2.new]
-       41 LOADN                            R12 0
-       42 LOADN                            R13 150
-       43 LOADN                            R14 0
-       44 LOADN                            R15 186
-       45 CALL                             R11 4 1
-       46 SETTABLEKS                       R11 R10 K13 ["Size"]
-       48 GETIMPORT                        R11 K30 [UDim2.new]
-       50 LOADK                            R12 K31 [0.5]
-       51 LOADN                            R13 -75
-       52 LOADN                            R14 0
-       53 LOADN                            R15 48
-       54 CALL                             R11 4 1
-       55 SETTABLEKS                       R11 R10 K22 ["Position"]
-       57 CALL                             R8 2 1
-       58 SETTABLEKS                       R8 R7 K17 ["AssetThumbnailPreview"]
-       60 MOVE                             R8 R3
-       61 JUMPIFNOT                        R8 ; [+24]
-       62 GETUPVAL                         R8 1
-       63 GETTABLEKS                       R8 R8 K7 ["createElement"]
-       65 GETUPVAL                         R9 3
-       66 DUPTABLE                         R10 K32 [{"Size", "Position"}]
-       67 GETIMPORT                        R11 K30 [UDim2.new]
-       69 LOADN                            R12 0
-       70 LOADN                            R13 150
-       71 LOADN                            R14 0
-       72 LOADN                            R15 186
-       73 CALL                             R11 4 1
-       74 SETTABLEKS                       R11 R10 K13 ["Size"]
-       76 GETIMPORT                        R11 K30 [UDim2.new]
-       78 LOADK                            R12 K31 [0.5]
-       79 LOADN                            R13 -75
-       80 LOADN                            R14 0
-       81 LOADN                            R15 48
-       82 CALL                             R11 4 1
-       83 SETTABLEKS                       R11 R10 K22 ["Position"]
-       85 CALL                             R8 2 1
-       86 SETTABLEKS                       R8 R7 K18 ["DefaultThumbnailPreview"]
-       88 GETUPVAL                         R8 1
-       89 GETTABLEKS                       R8 R8 K7 ["createElement"]
-       91 GETUPVAL                         R9 4
-       92 DUPTABLE                         R10 K39 [{["Position"], ["height"] = 40, ["width"] = 400, ["assetTypeEnum"], ["onAssetTypeSelected"], ["items"]}]
-       93 GETIMPORT                        R11 K30 [UDim2.new]
-       95 LOADK                            R12 K31 [0.5]
-       96 LOADN                            R13 -200
-       97 LOADN                            R14 0
-       98 LOADN                            R15 310
-       99 CALL                             R11 4 1
-      100 SETTABLEKS                       R11 R10 K22 ["Position"]
-      102 GETTABLEKS                       R11 R0 K0 ["props"]
-      104 GETTABLEKS                       R11 R11 K2 ["assetTypeEnum"]
-      106 SETTABLEKS                       R11 R10 K2 ["assetTypeEnum"]
-      108 GETTABLEKS                       R11 R0 K0 ["props"]
-      110 GETTABLEKS                       R11 R11 K37 ["onAssetTypeSelected"]
-      112 SETTABLEKS                       R11 R10 K37 ["onAssetTypeSelected"]
-      114 NAMECALL                         R11 R0 K40 ["getSelectorItems"]
-      116 CALL                             R11 1 1
-      117 SETTABLEKS                       R11 R10 K38 ["items"]
-      119 CALL                             R8 2 1
-      120 SETTABLEKS                       R8 R7 K19 ["AssetTypeSelector"]
-      122 GETUPVAL                         R8 1
-      123 GETTABLEKS                       R8 R8 K7 ["createElement"]
-      125 LOADK                            R9 K8 ["Frame"]
-      126 DUPTABLE                         R10 K42 [{"Size", "Position", "BackgroundColor3", "BorderColor3"}]
-      127 GETIMPORT                        R11 K30 [UDim2.new]
-      129 LOADN                            R12 1
-      130 LOADN                            R13 0
-      131 LOADN                            R14 0
-      132 LOADN                            R15 62
-      133 CALL                             R11 4 1
-      134 SETTABLEKS                       R11 R10 K13 ["Size"]
-      136 GETIMPORT                        R11 K30 [UDim2.new]
-      138 LOADN                            R12 0
-      139 LOADN                            R13 0
-      140 LOADN                            R14 1
-      141 LOADN                            R15 -62
-      142 CALL                             R11 4 1
-      143 SETTABLEKS                       R11 R10 K22 ["Position"]
-      145 GETTABLEKS                       R11 R2 K15 ["typeSelection"]
-      147 GETTABLEKS                       R11 R11 K43 ["configFooter"]
-      149 GETTABLEKS                       R11 R11 K16 ["background"]
-      151 SETTABLEKS                       R11 R10 K9 ["BackgroundColor3"]
-      153 GETTABLEKS                       R11 R2 K15 ["typeSelection"]
-      155 GETTABLEKS                       R11 R11 K43 ["configFooter"]
-      157 GETTABLEKS                       R11 R11 K44 ["border"]
-      159 SETTABLEKS                       R11 R10 K41 ["BorderColor3"]
-      161 DUPTABLE                         R11 K49 [{"UIListLayout", "UIPadding", "CancelButton", "NextButton"}]
-      162 GETUPVAL                         R12 1
-      163 GETTABLEKS                       R12 R12 K7 ["createElement"]
-      165 LOADK                            R13 K45 ["UIListLayout"]
-      166 DUPTABLE                         R14 K54 [{"Padding", "FillDirection", "HorizontalAlignment", "VerticalAlignment"}]
-      167 GETIMPORT                        R15 K56 [UDim.new]
-      169 LOADN                            R16 0
-      170 LOADN                            R17 24
-      171 CALL                             R15 2 1
-      172 SETTABLEKS                       R15 R14 K50 ["Padding"]
-      174 GETIMPORT                        R15 K58 [Enum.FillDirection.Horizontal]
-      176 SETTABLEKS                       R15 R14 K51 ["FillDirection"]
-      178 GETIMPORT                        R15 K60 [Enum.HorizontalAlignment.Right]
-      180 SETTABLEKS                       R15 R14 K52 ["HorizontalAlignment"]
-      182 GETIMPORT                        R15 K62 [Enum.VerticalAlignment.Center]
-      184 SETTABLEKS                       R15 R14 K53 ["VerticalAlignment"]
-      186 CALL                             R12 2 1
-      187 SETTABLEKS                       R12 R11 K45 ["UIListLayout"]
-      189 GETUPVAL                         R12 1
-      190 GETTABLEKS                       R12 R12 K7 ["createElement"]
-      192 LOADK                            R13 K46 ["UIPadding"]
-      193 DUPTABLE                         R14 K64 [{"PaddingRight"}]
-      194 GETIMPORT                        R15 K56 [UDim.new]
-      196 LOADN                            R16 0
-      197 LOADN                            R17 24
-      198 CALL                             R15 2 1
-      199 SETTABLEKS                       R15 R14 K63 ["PaddingRight"]
-      201 CALL                             R12 2 1
-      202 SETTABLEKS                       R12 R11 K46 ["UIPadding"]
-      204 GETUPVAL                         R12 1
-      205 GETTABLEKS                       R12 R12 K7 ["createElement"]
-      207 GETUPVAL                         R13 5
-      208 DUPTABLE                         R14 K69 [{["Size"], ["LayoutOrder"] = 0, ["titleText"] = "Cancel", ["onClick"]}]
-      209 GETIMPORT                        R15 K30 [UDim2.new]
-      211 LOADN                            R16 0
-      212 LOADN                            R17 120
-      213 LOADN                            R18 0
-      214 LOADN                            R19 32
-      215 CALL                             R15 4 1
-      216 SETTABLEKS                       R15 R14 K13 ["Size"]
-      218 GETTABLEKS                       R15 R1 K70 ["onClose"]
-      220 SETTABLEKS                       R15 R14 K68 ["onClick"]
-      222 CALL                             R12 2 1
-      223 SETTABLEKS                       R12 R11 K47 ["CancelButton"]
-      225 GETUPVAL                         R12 1
-      226 GETTABLEKS                       R12 R12 K7 ["createElement"]
-      228 GETUPVAL                         R13 5
-      229 DUPTABLE                         R14 K75 [{["Size"], ["LayoutOrder"] = 1, ["titleText"] = "Next", ["isPrimary"] = True, ["onClick"]}]
-      230 GETIMPORT                        R15 K30 [UDim2.new]
-      232 LOADN                            R16 0
-      233 LOADN                            R17 120
-      234 LOADN                            R18 0
-      235 LOADN                            R19 32
-      236 CALL                             R15 4 1
-      237 SETTABLEKS                       R15 R14 K13 ["Size"]
-      239 NEWCLOSURE                       R15 P0
-      240 CAPTURE                          VAL R0
-      241 SETTABLEKS                       R15 R14 K68 ["onClick"]
-      243 CALL                             R12 2 1
-      244 SETTABLEKS                       R12 R11 K48 ["NextButton"]
-      246 CALL                             R8 3 1
-      247 SETTABLEKS                       R8 R7 K20 ["Footer"]
-      249 CALL                             R4 3 -1
-      250 RETURN                           R4 -1
+       39 GETIMPORT                        R11 K30 [UDim2.fromOffset]
+       41 LOADN                            R12 150
+       42 LOADN                            R13 186
+       43 CALL                             R11 2 1
+       44 SETTABLEKS                       R11 R10 K13 ["Size"]
+       46 GETIMPORT                        R11 K32 [UDim2.new]
+       48 LOADK                            R12 K33 [0.5]
+       49 LOADN                            R13 -75
+       50 LOADN                            R14 0
+       51 LOADN                            R15 48
+       52 CALL                             R11 4 1
+       53 SETTABLEKS                       R11 R10 K22 ["Position"]
+       55 CALL                             R8 2 1
+       56 SETTABLEKS                       R8 R7 K17 ["AssetThumbnailPreview"]
+       58 MOVE                             R8 R3
+       59 JUMPIFNOT                        R8 ; [+22]
+       60 GETUPVAL                         R8 1
+       61 GETTABLEKS                       R8 R8 K7 ["createElement"]
+       63 GETUPVAL                         R9 3
+       64 DUPTABLE                         R10 K34 [{"Size", "Position"}]
+       65 GETIMPORT                        R11 K30 [UDim2.fromOffset]
+       67 LOADN                            R12 150
+       68 LOADN                            R13 186
+       69 CALL                             R11 2 1
+       70 SETTABLEKS                       R11 R10 K13 ["Size"]
+       72 GETIMPORT                        R11 K32 [UDim2.new]
+       74 LOADK                            R12 K33 [0.5]
+       75 LOADN                            R13 -75
+       76 LOADN                            R14 0
+       77 LOADN                            R15 48
+       78 CALL                             R11 4 1
+       79 SETTABLEKS                       R11 R10 K22 ["Position"]
+       81 CALL                             R8 2 1
+       82 SETTABLEKS                       R8 R7 K18 ["DefaultThumbnailPreview"]
+       84 GETUPVAL                         R8 1
+       85 GETTABLEKS                       R8 R8 K7 ["createElement"]
+       87 GETUPVAL                         R9 4
+       88 DUPTABLE                         R10 K41 [{["Position"], ["height"] = 40, ["width"] = 400, ["assetTypeEnum"], ["onAssetTypeSelected"], ["items"]}]
+       89 GETIMPORT                        R11 K32 [UDim2.new]
+       91 LOADK                            R12 K33 [0.5]
+       92 LOADN                            R13 -200
+       93 LOADN                            R14 0
+       94 LOADN                            R15 310
+       95 CALL                             R11 4 1
+       96 SETTABLEKS                       R11 R10 K22 ["Position"]
+       98 GETTABLEKS                       R11 R0 K0 ["props"]
+      100 GETTABLEKS                       R11 R11 K2 ["assetTypeEnum"]
+      102 SETTABLEKS                       R11 R10 K2 ["assetTypeEnum"]
+      104 GETTABLEKS                       R11 R0 K0 ["props"]
+      106 GETTABLEKS                       R11 R11 K39 ["onAssetTypeSelected"]
+      108 SETTABLEKS                       R11 R10 K39 ["onAssetTypeSelected"]
+      110 NAMECALL                         R11 R0 K42 ["getSelectorItems"]
+      112 CALL                             R11 1 1
+      113 SETTABLEKS                       R11 R10 K40 ["items"]
+      115 CALL                             R8 2 1
+      116 SETTABLEKS                       R8 R7 K19 ["AssetTypeSelector"]
+      118 GETUPVAL                         R8 1
+      119 GETTABLEKS                       R8 R8 K7 ["createElement"]
+      121 LOADK                            R9 K8 ["Frame"]
+      122 DUPTABLE                         R10 K44 [{"Size", "Position", "BackgroundColor3", "BorderColor3"}]
+      123 GETIMPORT                        R11 K32 [UDim2.new]
+      125 LOADN                            R12 1
+      126 LOADN                            R13 0
+      127 LOADN                            R14 0
+      128 LOADN                            R15 62
+      129 CALL                             R11 4 1
+      130 SETTABLEKS                       R11 R10 K13 ["Size"]
+      132 GETIMPORT                        R11 K32 [UDim2.new]
+      134 LOADN                            R12 0
+      135 LOADN                            R13 0
+      136 LOADN                            R14 1
+      137 LOADN                            R15 -62
+      138 CALL                             R11 4 1
+      139 SETTABLEKS                       R11 R10 K22 ["Position"]
+      141 GETTABLEKS                       R11 R2 K15 ["typeSelection"]
+      143 GETTABLEKS                       R11 R11 K45 ["configFooter"]
+      145 GETTABLEKS                       R11 R11 K16 ["background"]
+      147 SETTABLEKS                       R11 R10 K9 ["BackgroundColor3"]
+      149 GETTABLEKS                       R11 R2 K15 ["typeSelection"]
+      151 GETTABLEKS                       R11 R11 K45 ["configFooter"]
+      153 GETTABLEKS                       R11 R11 K46 ["border"]
+      155 SETTABLEKS                       R11 R10 K43 ["BorderColor3"]
+      157 DUPTABLE                         R11 K51 [{"UIListLayout", "UIPadding", "CancelButton", "NextButton"}]
+      158 GETUPVAL                         R12 1
+      159 GETTABLEKS                       R12 R12 K7 ["createElement"]
+      161 LOADK                            R13 K47 ["UIListLayout"]
+      162 DUPTABLE                         R14 K56 [{"Padding", "FillDirection", "HorizontalAlignment", "VerticalAlignment"}]
+      163 GETIMPORT                        R15 K58 [UDim.new]
+      165 LOADN                            R16 0
+      166 LOADN                            R17 24
+      167 CALL                             R15 2 1
+      168 SETTABLEKS                       R15 R14 K52 ["Padding"]
+      170 GETIMPORT                        R15 K60 [Enum.FillDirection.Horizontal]
+      172 SETTABLEKS                       R15 R14 K53 ["FillDirection"]
+      174 GETIMPORT                        R15 K62 [Enum.HorizontalAlignment.Right]
+      176 SETTABLEKS                       R15 R14 K54 ["HorizontalAlignment"]
+      178 GETIMPORT                        R15 K64 [Enum.VerticalAlignment.Center]
+      180 SETTABLEKS                       R15 R14 K55 ["VerticalAlignment"]
+      182 CALL                             R12 2 1
+      183 SETTABLEKS                       R12 R11 K47 ["UIListLayout"]
+      185 GETUPVAL                         R12 1
+      186 GETTABLEKS                       R12 R12 K7 ["createElement"]
+      188 LOADK                            R13 K48 ["UIPadding"]
+      189 DUPTABLE                         R14 K66 [{"PaddingRight"}]
+      190 GETIMPORT                        R15 K58 [UDim.new]
+      192 LOADN                            R16 0
+      193 LOADN                            R17 24
+      194 CALL                             R15 2 1
+      195 SETTABLEKS                       R15 R14 K65 ["PaddingRight"]
+      197 CALL                             R12 2 1
+      198 SETTABLEKS                       R12 R11 K48 ["UIPadding"]
+      200 GETUPVAL                         R12 1
+      201 GETTABLEKS                       R12 R12 K7 ["createElement"]
+      203 GETUPVAL                         R13 5
+      204 DUPTABLE                         R14 K71 [{["Size"], ["LayoutOrder"] = 0, ["titleText"] = "Cancel", ["onClick"]}]
+      205 GETIMPORT                        R15 K30 [UDim2.fromOffset]
+      207 LOADN                            R16 120
+      208 LOADN                            R17 32
+      209 CALL                             R15 2 1
+      210 SETTABLEKS                       R15 R14 K13 ["Size"]
+      212 GETTABLEKS                       R15 R1 K72 ["onClose"]
+      214 SETTABLEKS                       R15 R14 K70 ["onClick"]
+      216 CALL                             R12 2 1
+      217 SETTABLEKS                       R12 R11 K49 ["CancelButton"]
+      219 GETUPVAL                         R12 1
+      220 GETTABLEKS                       R12 R12 K7 ["createElement"]
+      222 GETUPVAL                         R13 5
+      223 DUPTABLE                         R14 K77 [{["Size"], ["LayoutOrder"] = 1, ["titleText"] = "Next", ["isPrimary"] = True, ["onClick"]}]
+      224 GETIMPORT                        R15 K30 [UDim2.fromOffset]
+      226 LOADN                            R16 120
+      227 LOADN                            R17 32
+      228 CALL                             R15 2 1
+      229 SETTABLEKS                       R15 R14 K13 ["Size"]
+      231 NEWCLOSURE                       R15 P0
+      232 CAPTURE                          VAL R0
+      233 SETTABLEKS                       R15 R14 K70 ["onClick"]
+      235 CALL                             R12 2 1
+      236 SETTABLEKS                       R12 R11 K50 ["NextButton"]
+      238 CALL                             R8 3 1
+      239 SETTABLEKS                       R8 R7 K20 ["Footer"]
+      241 CALL                             R4 3 -1
+      242 RETURN                           R4 -1
 
 PROTO_5:
         0 MOVE                             R2 R0

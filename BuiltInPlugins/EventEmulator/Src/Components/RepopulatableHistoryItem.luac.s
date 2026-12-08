@@ -80,54 +80,48 @@ PROTO_3:
        43 GETTABLEKS                       R12 R12 K7 ["createElement"]
        45 LOADK                            R13 K19 ["TextLabel"]
        46 DUPTABLE                         R14 K28 [{["Size"], ["Text"], ["LayoutOrder"] = 2, ["TextColor3"], ["BackgroundTransparency"] = 1, ["TextSize"] = 18, ["Font"]}]
-       47 GETIMPORT                        R15 K13 [UDim2.new]
-       49 LOADN                            R16 0
-       50 GETTABLEKS                       R17 R5 K29 ["HistoryButtonMajor"]
-       52 LOADN                            R18 0
-       53 GETTABLEKS                       R19 R5 K14 ["HistoryButtonMinor"]
-       55 CALL                             R15 4 1
-       56 SETTABLEKS                       R15 R14 K9 ["Size"]
-       58 SETTABLEKS                       R3 R14 K6 ["Text"]
-       60 GETTABLEKS                       R15 R7 K30 ["BrightText"]
-       62 GETTABLEKS                       R15 R15 K31 ["Color"]
-       64 SETTABLEKS                       R15 R14 K22 ["TextColor3"]
-       66 GETIMPORT                        R15 K34 [Enum.Font.SourceSans]
-       68 SETTABLEKS                       R15 R14 K27 ["Font"]
-       70 CALL                             R12 2 1
-       71 SETTABLEKS                       R12 R11 K2 ["View"]
-       73 GETUPVAL                         R12 0
-       74 GETTABLEKS                       R12 R12 K7 ["createElement"]
-       76 GETUPVAL                         R13 3
-       77 DUPTABLE                         R14 K37 [{["Size"], ["Text"], ["LayoutOrder"] = 3, ["OnClick"]}]
-       78 GETIMPORT                        R15 K13 [UDim2.new]
-       80 LOADN                            R16 0
-       81 GETTABLEKS                       R17 R5 K29 ["HistoryButtonMajor"]
-       83 LOADN                            R18 0
-       84 GETTABLEKS                       R19 R5 K14 ["HistoryButtonMinor"]
-       86 CALL                             R15 4 1
-       87 SETTABLEKS                       R15 R14 K9 ["Size"]
-       89 SETTABLEKS                       R2 R14 K6 ["Text"]
-       91 GETTABLEKS                       R15 R0 K38 ["repopulateHistoryItem"]
-       93 SETTABLEKS                       R15 R14 K36 ["OnClick"]
-       95 CALL                             R12 2 1
-       96 SETTABLEKS                       R12 R11 K1 ["Name"]
-       98 GETUPVAL                         R12 0
-       99 GETTABLEKS                       R12 R12 K7 ["createElement"]
-      101 GETUPVAL                         R13 3
-      102 DUPTABLE                         R14 K41 [{["Size"], ["Text"] = " 🗑", ["LayoutOrder"] = 4, ["OnClick"]}]
-      103 GETIMPORT                        R15 K13 [UDim2.new]
-      105 LOADN                            R16 0
-      106 GETTABLEKS                       R17 R5 K14 ["HistoryButtonMinor"]
-      108 LOADN                            R18 0
-      109 GETTABLEKS                       R19 R5 K14 ["HistoryButtonMinor"]
-      111 CALL                             R15 4 1
-      112 SETTABLEKS                       R15 R14 K9 ["Size"]
-      114 GETTABLEKS                       R15 R0 K42 ["deleteHistoryItem"]
-      116 SETTABLEKS                       R15 R14 K36 ["OnClick"]
-      118 CALL                             R12 2 1
-      119 SETTABLEKS                       R12 R11 K15 ["DeleteButton"]
-      121 CALL                             R8 3 -1
-      122 RETURN                           R8 -1
+       47 GETIMPORT                        R15 K30 [UDim2.fromOffset]
+       49 GETTABLEKS                       R16 R5 K31 ["HistoryButtonMajor"]
+       51 GETTABLEKS                       R17 R5 K14 ["HistoryButtonMinor"]
+       53 CALL                             R15 2 1
+       54 SETTABLEKS                       R15 R14 K9 ["Size"]
+       56 SETTABLEKS                       R3 R14 K6 ["Text"]
+       58 GETTABLEKS                       R15 R7 K32 ["BrightText"]
+       60 GETTABLEKS                       R15 R15 K33 ["Color"]
+       62 SETTABLEKS                       R15 R14 K22 ["TextColor3"]
+       64 GETIMPORT                        R15 K36 [Enum.Font.SourceSans]
+       66 SETTABLEKS                       R15 R14 K27 ["Font"]
+       68 CALL                             R12 2 1
+       69 SETTABLEKS                       R12 R11 K2 ["View"]
+       71 GETUPVAL                         R12 0
+       72 GETTABLEKS                       R12 R12 K7 ["createElement"]
+       74 GETUPVAL                         R13 3
+       75 DUPTABLE                         R14 K39 [{["Size"], ["Text"], ["LayoutOrder"] = 3, ["OnClick"]}]
+       76 GETIMPORT                        R15 K30 [UDim2.fromOffset]
+       78 GETTABLEKS                       R16 R5 K31 ["HistoryButtonMajor"]
+       80 GETTABLEKS                       R17 R5 K14 ["HistoryButtonMinor"]
+       82 CALL                             R15 2 1
+       83 SETTABLEKS                       R15 R14 K9 ["Size"]
+       85 SETTABLEKS                       R2 R14 K6 ["Text"]
+       87 GETTABLEKS                       R15 R0 K40 ["repopulateHistoryItem"]
+       89 SETTABLEKS                       R15 R14 K38 ["OnClick"]
+       91 CALL                             R12 2 1
+       92 SETTABLEKS                       R12 R11 K1 ["Name"]
+       94 GETUPVAL                         R12 0
+       95 GETTABLEKS                       R12 R12 K7 ["createElement"]
+       97 GETUPVAL                         R13 3
+       98 DUPTABLE                         R14 K43 [{["Size"], ["Text"] = " 🗑", ["LayoutOrder"] = 4, ["OnClick"]}]
+       99 GETIMPORT                        R15 K30 [UDim2.fromOffset]
+      101 GETTABLEKS                       R16 R5 K14 ["HistoryButtonMinor"]
+      103 GETTABLEKS                       R17 R5 K14 ["HistoryButtonMinor"]
+      105 CALL                             R15 2 1
+      106 SETTABLEKS                       R15 R14 K9 ["Size"]
+      108 GETTABLEKS                       R15 R0 K44 ["deleteHistoryItem"]
+      110 SETTABLEKS                       R15 R14 K38 ["OnClick"]
+      112 CALL                             R12 2 1
+      113 SETTABLEKS                       R12 R11 K15 ["DeleteButton"]
+      115 CALL                             R8 3 -1
+      116 RETURN                           R8 -1
 
 PROTO_4:
         0 DUPTABLE                         R2 K1 [{"CurrentView"}]

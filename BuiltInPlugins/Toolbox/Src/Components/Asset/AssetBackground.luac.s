@@ -26,27 +26,25 @@ PROTO_0:
        40 SETTABLEKS                       R5 R8 K16 ["BorderSizePixel"]
        42 GETIMPORT                        R9 K24 [Enum.ScaleType.Tile]
        44 SETTABLEKS                       R9 R8 K17 ["ScaleType"]
-       46 GETIMPORT                        R9 K27 [UDim2.new]
+       46 GETIMPORT                        R9 K27 [UDim2.fromScale]
        48 LOADK                            R10 K28 [0.125]
-       49 LOADN                            R11 0
-       50 LOADK                            R12 K28 [0.125]
-       51 LOADN                            R13 0
-       52 CALL                             R9 4 1
-       53 SETTABLEKS                       R9 R8 K18 ["TileSize"]
-       55 GETUPVAL                         R9 0
-       56 GETTABLEKS                       R9 R9 K29 ["None"]
-       58 SETTABLEKS                       R9 R8 K19 ["backgroundIndex"]
-       60 GETUPVAL                         R9 0
-       61 GETTABLEKS                       R9 R9 K29 ["None"]
-       63 SETTABLEKS                       R9 R8 K1 ["Stylizer"]
-       65 CALL                             R6 2 1
-       66 MOVE                             R1 R6
-       67 GETUPVAL                         R6 1
-       68 GETTABLEKS                       R6 R6 K30 ["createElement"]
-       70 LOADK                            R7 K31 ["ImageLabel"]
-       71 MOVE                             R8 R1
-       72 CALL                             R6 2 -1
-       73 RETURN                           R6 -1
+       49 LOADK                            R11 K28 [0.125]
+       50 CALL                             R9 2 1
+       51 SETTABLEKS                       R9 R8 K18 ["TileSize"]
+       53 GETUPVAL                         R9 0
+       54 GETTABLEKS                       R9 R9 K29 ["None"]
+       56 SETTABLEKS                       R9 R8 K19 ["backgroundIndex"]
+       58 GETUPVAL                         R9 0
+       59 GETTABLEKS                       R9 R9 K29 ["None"]
+       61 SETTABLEKS                       R9 R8 K1 ["Stylizer"]
+       63 CALL                             R6 2 1
+       64 MOVE                             R1 R6
+       65 GETUPVAL                         R6 1
+       66 GETTABLEKS                       R6 R6 K30 ["createElement"]
+       68 LOADK                            R7 K31 ["ImageLabel"]
+       69 MOVE                             R8 R1
+       70 CALL                             R6 2 -1
+       71 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

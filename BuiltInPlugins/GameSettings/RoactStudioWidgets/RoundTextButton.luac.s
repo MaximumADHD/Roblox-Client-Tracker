@@ -135,146 +135,140 @@ PROTO_7:
        49 GETUPVAL                         R5 0
        50 GETTABLEKS                       R5 R5 K0 ["props"]
        52 GETTABLEKS                       R5 R5 K19 ["Size"]
-       54 JUMPIF                           R5 ; [+11]
-       55 GETIMPORT                        R5 K17 [UDim2.new]
-       57 LOADN                            R6 0
-       58 GETUPVAL                         R7 2
-       59 GETTABLEKS                       R7 R7 K20 ["BUTTON_WIDTH"]
-       61 LOADN                            R8 0
-       62 GETUPVAL                         R9 2
-       63 GETTABLEKS                       R9 R9 K21 ["BUTTON_HEIGHT"]
-       65 CALL                             R5 4 1
-       66 SETTABLEKS                       R5 R4 K19 ["Size"]
-       68 GETUPVAL                         R6 0
-       69 GETTABLEKS                       R6 R6 K0 ["props"]
-       71 GETTABLEKS                       R6 R6 K23 ["LayoutOrder"]
-       73 ORK                              R5 R6 K22 [1]
-       74 SETTABLEKS                       R5 R4 K23 ["LayoutOrder"]
-       76 GETUPVAL                         R6 0
-       77 GETTABLEKS                       R6 R6 K0 ["props"]
-       79 GETTABLEKS                       R6 R6 K24 ["ZIndex"]
-       81 ORK                              R5 R6 K22 [1]
-       82 SETTABLEKS                       R5 R4 K24 ["ZIndex"]
-       84 GETUPVAL                         R5 3
-       85 GETTABLEKS                       R5 R5 K25 ["Event"]
-       87 GETTABLEKS                       R5 R5 K26 ["MouseEnter"]
-       89 GETUPVAL                         R6 0
-       90 GETTABLEKS                       R6 R6 K27 ["mouseEnter"]
-       92 SETTABLE                         R6 R4 R5
-       93 GETUPVAL                         R5 3
-       94 GETTABLEKS                       R5 R5 K25 ["Event"]
-       96 GETTABLEKS                       R5 R5 K28 ["MouseLeave"]
-       98 GETUPVAL                         R6 0
-       99 GETTABLEKS                       R6 R6 K29 ["mouseLeave"]
-      101 SETTABLE                         R6 R4 R5
-      102 GETUPVAL                         R5 3
-      103 GETTABLEKS                       R5 R5 K25 ["Event"]
-      105 GETTABLEKS                       R5 R5 K30 ["Activated"]
-      107 NEWCLOSURE                       R6 P0
-      108 CAPTURE                          VAL R0
-      109 CAPTURE                          UPVAL U0
-      110 SETTABLE                         R6 R4 R5
-      111 GETUPVAL                         R5 3
-      112 GETTABLEKS                       R5 R5 K25 ["Event"]
-      114 GETTABLEKS                       R5 R5 K31 ["InputBegan"]
-      116 NEWCLOSURE                       R6 P1
-      117 CAPTURE                          VAL R0
-      118 CAPTURE                          UPVAL U0
-      119 SETTABLE                         R6 R4 R5
-      120 GETUPVAL                         R5 3
-      121 GETTABLEKS                       R5 R5 K25 ["Event"]
-      123 GETTABLEKS                       R5 R5 K32 ["InputEnded"]
-      125 NEWCLOSURE                       R6 P2
-      126 CAPTURE                          VAL R0
-      127 CAPTURE                          UPVAL U0
-      128 SETTABLE                         R6 R4 R5
-      129 JUMPIFNOT                        R0 ; [+26]
-      130 GETUPVAL                         R5 0
-      131 GETTABLEKS                       R5 R5 K0 ["props"]
-      133 GETTABLEKS                       R5 R5 K33 ["ShowPressed"]
-      135 JUMPIFNOT                        R5 ; [+11]
-      136 GETUPVAL                         R5 0
-      137 GETTABLEKS                       R5 R5 K2 ["state"]
-      139 GETTABLEKS                       R5 R5 K34 ["Pressed"]
-      141 JUMPIFNOT                        R5 ; [+5]
-      142 GETTABLEKS                       R5 R2 K35 ["ButtonPressedColor"]
-      144 SETTABLEKS                       R5 R4 K36 ["ImageColor3"]
-      146 JUMP                             ; [+13]
-      147 JUMPIFNOT                        R1 ; [+3]
-      148 GETTABLEKS                       R5 R2 K37 ["ButtonHoverColor"]
-      150 JUMPIF                           R5 ; [+2]
-      151 GETTABLEKS                       R5 R2 K38 ["ButtonColor"]
-      153 SETTABLEKS                       R5 R4 K36 ["ImageColor3"]
-      155 JUMP                             ; [+4]
-      156 GETTABLEKS                       R5 R2 K39 ["ButtonDisabledColor"]
-      158 SETTABLEKS                       R5 R4 K36 ["ImageColor3"]
-      160 GETUPVAL                         R5 3
-      161 GETTABLEKS                       R5 R5 K40 ["createElement"]
-      163 LOADK                            R6 K41 ["ImageButton"]
-      164 MOVE                             R7 R4
-      165 DUPTABLE                         R8 K44 [{"Border", "Text"}]
-      166 GETUPVAL                         R9 3
-      167 GETTABLEKS                       R9 R9 K40 ["createElement"]
-      169 LOADK                            R10 K45 ["ImageLabel"]
-      170 DUPTABLE                         R11 K46 [{["Size"], ["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["ScaleType"], ["SliceCenter"], ["ZIndex"]}]
-      171 GETIMPORT                        R12 K17 [UDim2.new]
-      173 LOADN                            R13 1
-      174 LOADN                            R14 0
-      175 LOADN                            R15 1
-      176 LOADN                            R16 0
-      177 CALL                             R12 4 1
-      178 SETTABLEKS                       R12 R11 K19 ["Size"]
-      180 GETUPVAL                         R12 2
-      181 GETTABLEKS                       R12 R12 K47 ["ROUNDED_BORDER_IMAGE"]
-      183 SETTABLEKS                       R12 R11 K7 ["Image"]
-      185 JUMPIFNOT                        R3 ; [+3]
-      186 GETTABLEKS                       R12 R4 K36 ["ImageColor3"]
-      188 JUMPIF                           R12 ; [+2]
-      189 GETTABLEKS                       R12 R2 K48 ["BorderColor"]
-      191 SETTABLEKS                       R12 R11 K36 ["ImageColor3"]
-      193 GETIMPORT                        R12 K12 [Enum.ScaleType.Slice]
-      195 SETTABLEKS                       R12 R11 K10 ["ScaleType"]
-      197 GETUPVAL                         R12 2
-      198 GETTABLEKS                       R12 R12 K13 ["ROUNDED_FRAME_SLICE"]
-      200 SETTABLEKS                       R12 R11 K14 ["SliceCenter"]
-      202 GETUPVAL                         R13 0
-      203 GETTABLEKS                       R13 R13 K0 ["props"]
-      205 GETTABLEKS                       R13 R13 K24 ["ZIndex"]
-      207 ORK                              R12 R13 K22 [1]
-      208 SETTABLEKS                       R12 R11 K24 ["ZIndex"]
-      210 CALL                             R9 2 1
-      211 SETTABLEKS                       R9 R8 K42 ["Border"]
-      213 GETUPVAL                         R9 3
-      214 GETTABLEKS                       R9 R9 K40 ["createElement"]
-      216 LOADK                            R10 K49 ["TextLabel"]
-      217 DUPTABLE                         R11 K56 [{["Size"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["Font"], ["TextColor3"], ["TextSize"] = 22, ["Text"], ["ZIndex"]}]
-      218 GETIMPORT                        R12 K17 [UDim2.new]
-      220 LOADN                            R13 1
-      221 LOADN                            R14 0
-      222 LOADN                            R15 1
-      223 LOADN                            R16 0
-      224 CALL                             R12 4 1
-      225 SETTABLEKS                       R12 R11 K19 ["Size"]
-      227 GETIMPORT                        R12 K58 [Enum.Font.SourceSans]
-      229 SETTABLEKS                       R12 R11 K52 ["Font"]
-      231 JUMPIFNOT                        R0 ; [+3]
-      232 GETTABLEKS                       R12 R2 K59 ["TextColor"]
-      234 JUMPIF                           R12 ; [+2]
-      235 GETTABLEKS                       R12 R2 K60 ["TextDisabledColor"]
-      237 SETTABLEKS                       R12 R11 K53 ["TextColor3"]
-      239 GETUPVAL                         R12 0
-      240 GETTABLEKS                       R12 R12 K0 ["props"]
-      242 GETTABLEKS                       R12 R12 K61 ["Name"]
-      244 SETTABLEKS                       R12 R11 K43 ["Text"]
-      246 GETUPVAL                         R13 0
-      247 GETTABLEKS                       R13 R13 K0 ["props"]
-      249 GETTABLEKS                       R13 R13 K24 ["ZIndex"]
-      251 ORK                              R12 R13 K22 [1]
-      252 SETTABLEKS                       R12 R11 K24 ["ZIndex"]
-      254 CALL                             R9 2 1
-      255 SETTABLEKS                       R9 R8 K43 ["Text"]
-      257 CALL                             R5 3 -1
-      258 RETURN                           R5 -1
+       54 JUMPIF                           R5 ; [+9]
+       55 GETIMPORT                        R5 K21 [UDim2.fromOffset]
+       57 GETUPVAL                         R6 2
+       58 GETTABLEKS                       R6 R6 K22 ["BUTTON_WIDTH"]
+       60 GETUPVAL                         R7 2
+       61 GETTABLEKS                       R7 R7 K23 ["BUTTON_HEIGHT"]
+       63 CALL                             R5 2 1
+       64 SETTABLEKS                       R5 R4 K19 ["Size"]
+       66 GETUPVAL                         R6 0
+       67 GETTABLEKS                       R6 R6 K0 ["props"]
+       69 GETTABLEKS                       R6 R6 K25 ["LayoutOrder"]
+       71 ORK                              R5 R6 K24 [1]
+       72 SETTABLEKS                       R5 R4 K25 ["LayoutOrder"]
+       74 GETUPVAL                         R6 0
+       75 GETTABLEKS                       R6 R6 K0 ["props"]
+       77 GETTABLEKS                       R6 R6 K26 ["ZIndex"]
+       79 ORK                              R5 R6 K24 [1]
+       80 SETTABLEKS                       R5 R4 K26 ["ZIndex"]
+       82 GETUPVAL                         R5 3
+       83 GETTABLEKS                       R5 R5 K27 ["Event"]
+       85 GETTABLEKS                       R5 R5 K28 ["MouseEnter"]
+       87 GETUPVAL                         R6 0
+       88 GETTABLEKS                       R6 R6 K29 ["mouseEnter"]
+       90 SETTABLE                         R6 R4 R5
+       91 GETUPVAL                         R5 3
+       92 GETTABLEKS                       R5 R5 K27 ["Event"]
+       94 GETTABLEKS                       R5 R5 K30 ["MouseLeave"]
+       96 GETUPVAL                         R6 0
+       97 GETTABLEKS                       R6 R6 K31 ["mouseLeave"]
+       99 SETTABLE                         R6 R4 R5
+      100 GETUPVAL                         R5 3
+      101 GETTABLEKS                       R5 R5 K27 ["Event"]
+      103 GETTABLEKS                       R5 R5 K32 ["Activated"]
+      105 NEWCLOSURE                       R6 P0
+      106 CAPTURE                          VAL R0
+      107 CAPTURE                          UPVAL U0
+      108 SETTABLE                         R6 R4 R5
+      109 GETUPVAL                         R5 3
+      110 GETTABLEKS                       R5 R5 K27 ["Event"]
+      112 GETTABLEKS                       R5 R5 K33 ["InputBegan"]
+      114 NEWCLOSURE                       R6 P1
+      115 CAPTURE                          VAL R0
+      116 CAPTURE                          UPVAL U0
+      117 SETTABLE                         R6 R4 R5
+      118 GETUPVAL                         R5 3
+      119 GETTABLEKS                       R5 R5 K27 ["Event"]
+      121 GETTABLEKS                       R5 R5 K34 ["InputEnded"]
+      123 NEWCLOSURE                       R6 P2
+      124 CAPTURE                          VAL R0
+      125 CAPTURE                          UPVAL U0
+      126 SETTABLE                         R6 R4 R5
+      127 JUMPIFNOT                        R0 ; [+26]
+      128 GETUPVAL                         R5 0
+      129 GETTABLEKS                       R5 R5 K0 ["props"]
+      131 GETTABLEKS                       R5 R5 K35 ["ShowPressed"]
+      133 JUMPIFNOT                        R5 ; [+11]
+      134 GETUPVAL                         R5 0
+      135 GETTABLEKS                       R5 R5 K2 ["state"]
+      137 GETTABLEKS                       R5 R5 K36 ["Pressed"]
+      139 JUMPIFNOT                        R5 ; [+5]
+      140 GETTABLEKS                       R5 R2 K37 ["ButtonPressedColor"]
+      142 SETTABLEKS                       R5 R4 K38 ["ImageColor3"]
+      144 JUMP                             ; [+13]
+      145 JUMPIFNOT                        R1 ; [+3]
+      146 GETTABLEKS                       R5 R2 K39 ["ButtonHoverColor"]
+      148 JUMPIF                           R5 ; [+2]
+      149 GETTABLEKS                       R5 R2 K40 ["ButtonColor"]
+      151 SETTABLEKS                       R5 R4 K38 ["ImageColor3"]
+      153 JUMP                             ; [+4]
+      154 GETTABLEKS                       R5 R2 K41 ["ButtonDisabledColor"]
+      156 SETTABLEKS                       R5 R4 K38 ["ImageColor3"]
+      158 GETUPVAL                         R5 3
+      159 GETTABLEKS                       R5 R5 K42 ["createElement"]
+      161 LOADK                            R6 K43 ["ImageButton"]
+      162 MOVE                             R7 R4
+      163 DUPTABLE                         R8 K46 [{"Border", "Text"}]
+      164 GETUPVAL                         R9 3
+      165 GETTABLEKS                       R9 R9 K42 ["createElement"]
+      167 LOADK                            R10 K47 ["ImageLabel"]
+      168 DUPTABLE                         R11 K48 [{["Size"], ["BackgroundTransparency"] = 1, ["Image"], ["ImageColor3"], ["ScaleType"], ["SliceCenter"], ["ZIndex"]}]
+      169 GETIMPORT                        R12 K50 [UDim2.fromScale]
+      171 LOADN                            R13 1
+      172 LOADN                            R14 1
+      173 CALL                             R12 2 1
+      174 SETTABLEKS                       R12 R11 K19 ["Size"]
+      176 GETUPVAL                         R12 2
+      177 GETTABLEKS                       R12 R12 K51 ["ROUNDED_BORDER_IMAGE"]
+      179 SETTABLEKS                       R12 R11 K7 ["Image"]
+      181 JUMPIFNOT                        R3 ; [+3]
+      182 GETTABLEKS                       R12 R4 K38 ["ImageColor3"]
+      184 JUMPIF                           R12 ; [+2]
+      185 GETTABLEKS                       R12 R2 K52 ["BorderColor"]
+      187 SETTABLEKS                       R12 R11 K38 ["ImageColor3"]
+      189 GETIMPORT                        R12 K12 [Enum.ScaleType.Slice]
+      191 SETTABLEKS                       R12 R11 K10 ["ScaleType"]
+      193 GETUPVAL                         R12 2
+      194 GETTABLEKS                       R12 R12 K13 ["ROUNDED_FRAME_SLICE"]
+      196 SETTABLEKS                       R12 R11 K14 ["SliceCenter"]
+      198 GETUPVAL                         R13 0
+      199 GETTABLEKS                       R13 R13 K0 ["props"]
+      201 GETTABLEKS                       R13 R13 K26 ["ZIndex"]
+      203 ORK                              R12 R13 K24 [1]
+      204 SETTABLEKS                       R12 R11 K26 ["ZIndex"]
+      206 CALL                             R9 2 1
+      207 SETTABLEKS                       R9 R8 K44 ["Border"]
+      209 GETUPVAL                         R9 3
+      210 GETTABLEKS                       R9 R9 K42 ["createElement"]
+      212 LOADK                            R10 K53 ["TextLabel"]
+      213 DUPTABLE                         R11 K60 [{["Size"], ["BackgroundTransparency"] = 1, ["BorderSizePixel"] = 0, ["Font"], ["TextColor3"], ["TextSize"] = 22, ["Text"], ["ZIndex"]}]
+      214 GETIMPORT                        R12 K50 [UDim2.fromScale]
+      216 LOADN                            R13 1
+      217 LOADN                            R14 1
+      218 CALL                             R12 2 1
+      219 SETTABLEKS                       R12 R11 K19 ["Size"]
+      221 GETIMPORT                        R12 K62 [Enum.Font.SourceSans]
+      223 SETTABLEKS                       R12 R11 K56 ["Font"]
+      225 JUMPIFNOT                        R0 ; [+3]
+      226 GETTABLEKS                       R12 R2 K63 ["TextColor"]
+      228 JUMPIF                           R12 ; [+2]
+      229 GETTABLEKS                       R12 R2 K64 ["TextDisabledColor"]
+      231 SETTABLEKS                       R12 R11 K57 ["TextColor3"]
+      233 GETUPVAL                         R12 0
+      234 GETTABLEKS                       R12 R12 K0 ["props"]
+      236 GETTABLEKS                       R12 R12 K65 ["Name"]
+      238 SETTABLEKS                       R12 R11 K45 ["Text"]
+      240 GETUPVAL                         R13 0
+      241 GETTABLEKS                       R13 R13 K0 ["props"]
+      243 GETTABLEKS                       R13 R13 K26 ["ZIndex"]
+      245 ORK                              R12 R13 K24 [1]
+      246 SETTABLEKS                       R12 R11 K26 ["ZIndex"]
+      248 CALL                             R9 2 1
+      249 SETTABLEKS                       R9 R8 K45 ["Text"]
+      251 CALL                             R5 3 -1
+      252 RETURN                           R5 -1
 
 PROTO_8:
         0 NEWCLOSURE                       R1 P0

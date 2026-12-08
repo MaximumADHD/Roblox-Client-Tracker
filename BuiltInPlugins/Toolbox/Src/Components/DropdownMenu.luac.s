@@ -293,171 +293,165 @@ PROTO_12:
       146 JUMPIF                           R29 ; [+2]
       147 GETTABLEKS                       R29 R23 K42 ["textColor"]
       149 GETTABLEKS                       R30 R23 K43 ["dropdownIconColor"]
-      151 GETIMPORT                        R31 K46 [UDim2.new]
+      151 GETIMPORT                        R31 K46 [UDim2.fromScale]
       153 LOADN                            R32 1
-      154 LOADN                            R33 0
-      155 LOADN                            R34 1
-      156 LOADN                            R35 0
-      157 CALL                             R31 4 1
-      158 GETUPVAL                         R32 2
-      159 GETTABLEKS                       R32 R32 K47 ["createElement"]
-      161 LOADK                            R33 K48 ["Frame"]
-      162 NEWTABLE                         R34 8 0
-      164 SETTABLEKS                       R5 R34 K4 ["Position"]
-      166 SETTABLEKS                       R6 R34 K5 ["Size"]
-      168 LOADN                            R35 1
-      169 SETTABLEKS                       R35 R34 K49 ["BackgroundTransparency"]
-      171 GETUPVAL                         R35 2
-      172 GETTABLEKS                       R35 R35 K50 ["Ref"]
-      174 GETTABLEKS                       R36 R0 K51 ["baseFrameRef"]
-      176 SETTABLE                         R36 R34 R35
-      177 SETTABLEKS                       R7 R34 K7 ["LayoutOrder"]
-      179 DUPTABLE                         R35 K54 [{"CurrentSelection", "DropdownItemsWrapper"}]
-      180 GETUPVAL                         R36 2
-      181 GETTABLEKS                       R36 R36 K47 ["createElement"]
-      183 GETUPVAL                         R37 3
-      184 NEWTABLE                         R38 16 0
-      186 SETTABLEKS                       R31 R38 K5 ["Size"]
-      188 SETTABLEKS                       R28 R38 K55 ["BackgroundColor3"]
-      190 SETTABLEKS                       R27 R38 K56 ["BorderColor3"]
-      192 GETUPVAL                         R39 2
-      193 GETTABLEKS                       R39 R39 K50 ["Ref"]
-      195 GETTABLEKS                       R40 R0 K57 ["currentSelectionRef"]
-      197 SETTABLE                         R40 R38 R39
-      198 GETUPVAL                         R39 2
-      199 GETTABLEKS                       R39 R39 K58 ["Event"]
-      201 GETTABLEKS                       R39 R39 K59 ["Activated"]
-      203 GETTABLEKS                       R40 R0 K60 ["openDropdown"]
-      205 SETTABLE                         R40 R38 R39
-      206 GETUPVAL                         R39 2
-      207 GETTABLEKS                       R39 R39 K58 ["Event"]
-      209 GETTABLEKS                       R39 R39 K61 ["MouseEnter"]
-      211 GETTABLEKS                       R40 R0 K62 ["showDropDownButtonEntered"]
-      213 SETTABLE                         R40 R38 R39
-      214 GETUPVAL                         R39 2
-      215 GETTABLEKS                       R39 R39 K58 ["Event"]
-      217 GETTABLEKS                       R39 R39 K63 ["MouseLeave"]
-      219 GETTABLEKS                       R40 R0 K64 ["showDropDownButtonLeft"]
-      221 SETTABLE                         R40 R38 R39
-      222 GETUPVAL                         R39 2
-      223 GETTABLEKS                       R39 R39 K58 ["Event"]
-      225 GETTABLEKS                       R39 R39 K65 ["InputEnded"]
-      227 GETTABLEKS                       R40 R0 K66 ["focusLost"]
-      229 SETTABLE                         R40 R38 R39
-      230 GETUPVAL                         R39 2
-      231 GETTABLEKS                       R39 R39 K67 ["Change"]
-      233 GETTABLEKS                       R39 R39 K68 ["AbsolutePosition"]
-      235 GETTABLEKS                       R40 R0 K69 ["refresh"]
-      237 SETTABLE                         R40 R38 R39
-      238 GETUPVAL                         R39 2
-      239 GETTABLEKS                       R39 R39 K67 ["Change"]
-      241 GETTABLEKS                       R39 R39 K70 ["AbsoluteSize"]
-      243 GETTABLEKS                       R40 R0 K69 ["refresh"]
-      245 SETTABLE                         R40 R38 R39
-      246 DUPTABLE                         R39 K73 [{"CurrentSelectionLabel", "DropDownIcon"}]
-      247 GETUPVAL                         R40 2
-      248 GETTABLEKS                       R40 R40 K47 ["createElement"]
-      250 LOADK                            R41 K74 ["TextLabel"]
-      251 DUPTABLE                         R42 K84 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["TextColor3"], ["Text"], ["Font"], ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["ClipsDescendants"] = True, ["TextTruncate"]}]
-      252 GETIMPORT                        R43 K46 [UDim2.new]
-      254 LOADN                            R44 0
-      255 MOVE                             R45 R19
-      256 LOADN                            R46 0
-      257 LOADN                            R47 0
-      258 CALL                             R43 4 1
-      259 SETTABLEKS                       R43 R42 K4 ["Position"]
-      261 GETIMPORT                        R43 K46 [UDim2.new]
-      263 LOADN                            R44 1
-      264 ADD                              R47 R19 R20
-      265 ADD                              R46 R47 R21
-      266 MINUS                            R45 R46
-      267 LOADN                            R46 1
-      268 LOADN                            R47 0
-      269 CALL                             R43 4 1
-      270 SETTABLEKS                       R43 R42 K5 ["Size"]
-      272 SETTABLEKS                       R29 R42 K75 ["TextColor3"]
-      274 SETTABLEKS                       R17 R42 K76 ["Text"]
-      276 GETUPVAL                         R43 0
-      277 GETTABLEKS                       R43 R43 K85 ["FONT"]
-      279 SETTABLEKS                       R43 R42 K77 ["Font"]
-      281 SETTABLEKS                       R13 R42 K78 ["TextSize"]
-      283 GETIMPORT                        R43 K88 [Enum.TextXAlignment.Left]
-      285 SETTABLEKS                       R43 R42 K79 ["TextXAlignment"]
-      287 GETIMPORT                        R43 K90 [Enum.TextYAlignment.Center]
-      289 SETTABLEKS                       R43 R42 K80 ["TextYAlignment"]
-      291 GETIMPORT                        R43 K92 [Enum.TextTruncate.AtEnd]
-      293 SETTABLEKS                       R43 R42 K83 ["TextTruncate"]
-      295 CALL                             R40 2 1
-      296 SETTABLEKS                       R40 R39 K71 ["CurrentSelectionLabel"]
-      298 GETUPVAL                         R40 2
-      299 GETTABLEKS                       R40 R40 K47 ["createElement"]
-      301 LOADK                            R41 K93 ["ImageLabel"]
-      302 DUPTABLE                         R42 K98 [{["AnchorPoint"], ["Size"], ["Position"], ["Image"], ["Rotation"], ["ImageColor3"], ["BackgroundTransparency"] = 1}]
-      303 GETIMPORT                        R43 K100 [Vector2.new]
-      305 LOADN                            R44 1
-      306 LOADK                            R45 K101 [0.5]
-      307 CALL                             R43 2 1
-      308 SETTABLEKS                       R43 R42 K94 ["AnchorPoint"]
-      310 GETIMPORT                        R43 K46 [UDim2.new]
-      312 LOADN                            R44 0
-      313 MOVE                             R45 R20
-      314 LOADN                            R46 0
-      315 MOVE                             R47 R20
-      316 CALL                             R43 4 1
-      317 SETTABLEKS                       R43 R42 K5 ["Size"]
-      319 GETIMPORT                        R43 K46 [UDim2.new]
-      321 LOADN                            R44 1
-      322 MINUS                            R45 R21
-      323 LOADK                            R46 K101 [0.5]
-      324 LOADN                            R47 0
-      325 CALL                             R43 4 1
-      326 SETTABLEKS                       R43 R42 K4 ["Position"]
-      328 GETUPVAL                         R43 4
-      329 GETTABLEKS                       R43 R43 K102 ["ARROW_DOWN_ICON"]
-      331 SETTABLEKS                       R43 R42 K95 ["Image"]
-      333 JUMPIFNOT                        R25 ; [+2]
-      334 LOADN                            R43 180
-      335 JUMP                             ; [+1]
-      336 LOADN                            R43 0
-      337 SETTABLEKS                       R43 R42 K96 ["Rotation"]
-      339 SETTABLEKS                       R30 R42 K97 ["ImageColor3"]
-      341 CALL                             R40 2 1
-      342 SETTABLEKS                       R40 R39 K72 ["DropDownIcon"]
-      344 CALL                             R36 3 1
-      345 SETTABLEKS                       R36 R35 K52 ["CurrentSelection"]
-      347 MOVE                             R36 R25
-      348 JUMPIFNOT                        R36 ; [+47]
-      349 GETUPVAL                         R36 2
-      350 GETTABLEKS                       R36 R36 K47 ["createElement"]
-      352 GETUPVAL                         R37 5
-      353 DUPTABLE                         R38 K105 [{["Priority"] = 2}]
-      354 DUPTABLE                         R39 K107 [{"DropdownItemsList"}]
-      355 GETUPVAL                         R40 2
-      356 GETTABLEKS                       R40 R40 K47 ["createElement"]
-      358 GETUPVAL                         R41 6
-      359 DUPTABLE                         R42 K114 [{"listKey", "items", "visibleDropDownCount", "rowHeight", "fontSize", "onItemClicked", "closeDropdown", "setDropdownHeight", "dropDownWidth", "top", "left"}]
-      360 SETTABLEKS                       R4 R42 K108 ["listKey"]
-      362 SETTABLEKS                       R8 R42 K8 ["items"]
-      364 SETTABLEKS                       R10 R42 K10 ["visibleDropDownCount"]
-      366 SETTABLEKS                       R11 R42 K15 ["rowHeight"]
-      368 SETTABLEKS                       R13 R42 K18 ["fontSize"]
-      370 GETTABLEKS                       R43 R0 K109 ["onItemClicked"]
-      372 SETTABLEKS                       R43 R42 K109 ["onItemClicked"]
-      374 GETTABLEKS                       R43 R0 K110 ["closeDropdown"]
-      376 SETTABLEKS                       R43 R42 K110 ["closeDropdown"]
-      378 SETTABLEKS                       R14 R42 K20 ["setDropdownHeight"]
-      380 GETTABLEKS                       R43 R2 K111 ["dropDownWidth"]
-      382 SETTABLEKS                       R43 R42 K111 ["dropDownWidth"]
-      384 GETTABLEKS                       R43 R2 K115 ["dropDownTop"]
-      386 SETTABLEKS                       R43 R42 K112 ["top"]
-      388 GETTABLEKS                       R43 R2 K116 ["dropDownLeft"]
-      390 SETTABLEKS                       R43 R42 K113 ["left"]
-      392 CALL                             R40 2 1
-      393 SETTABLEKS                       R40 R39 K106 ["DropdownItemsList"]
-      395 CALL                             R36 3 1
-      396 SETTABLEKS                       R36 R35 K53 ["DropdownItemsWrapper"]
-      398 CALL                             R32 3 -1
-      399 RETURN                           R32 -1
+      154 LOADN                            R33 1
+      155 CALL                             R31 2 1
+      156 GETUPVAL                         R32 2
+      157 GETTABLEKS                       R32 R32 K47 ["createElement"]
+      159 LOADK                            R33 K48 ["Frame"]
+      160 NEWTABLE                         R34 8 0
+      162 SETTABLEKS                       R5 R34 K4 ["Position"]
+      164 SETTABLEKS                       R6 R34 K5 ["Size"]
+      166 LOADN                            R35 1
+      167 SETTABLEKS                       R35 R34 K49 ["BackgroundTransparency"]
+      169 GETUPVAL                         R35 2
+      170 GETTABLEKS                       R35 R35 K50 ["Ref"]
+      172 GETTABLEKS                       R36 R0 K51 ["baseFrameRef"]
+      174 SETTABLE                         R36 R34 R35
+      175 SETTABLEKS                       R7 R34 K7 ["LayoutOrder"]
+      177 DUPTABLE                         R35 K54 [{"CurrentSelection", "DropdownItemsWrapper"}]
+      178 GETUPVAL                         R36 2
+      179 GETTABLEKS                       R36 R36 K47 ["createElement"]
+      181 GETUPVAL                         R37 3
+      182 NEWTABLE                         R38 16 0
+      184 SETTABLEKS                       R31 R38 K5 ["Size"]
+      186 SETTABLEKS                       R28 R38 K55 ["BackgroundColor3"]
+      188 SETTABLEKS                       R27 R38 K56 ["BorderColor3"]
+      190 GETUPVAL                         R39 2
+      191 GETTABLEKS                       R39 R39 K50 ["Ref"]
+      193 GETTABLEKS                       R40 R0 K57 ["currentSelectionRef"]
+      195 SETTABLE                         R40 R38 R39
+      196 GETUPVAL                         R39 2
+      197 GETTABLEKS                       R39 R39 K58 ["Event"]
+      199 GETTABLEKS                       R39 R39 K59 ["Activated"]
+      201 GETTABLEKS                       R40 R0 K60 ["openDropdown"]
+      203 SETTABLE                         R40 R38 R39
+      204 GETUPVAL                         R39 2
+      205 GETTABLEKS                       R39 R39 K58 ["Event"]
+      207 GETTABLEKS                       R39 R39 K61 ["MouseEnter"]
+      209 GETTABLEKS                       R40 R0 K62 ["showDropDownButtonEntered"]
+      211 SETTABLE                         R40 R38 R39
+      212 GETUPVAL                         R39 2
+      213 GETTABLEKS                       R39 R39 K58 ["Event"]
+      215 GETTABLEKS                       R39 R39 K63 ["MouseLeave"]
+      217 GETTABLEKS                       R40 R0 K64 ["showDropDownButtonLeft"]
+      219 SETTABLE                         R40 R38 R39
+      220 GETUPVAL                         R39 2
+      221 GETTABLEKS                       R39 R39 K58 ["Event"]
+      223 GETTABLEKS                       R39 R39 K65 ["InputEnded"]
+      225 GETTABLEKS                       R40 R0 K66 ["focusLost"]
+      227 SETTABLE                         R40 R38 R39
+      228 GETUPVAL                         R39 2
+      229 GETTABLEKS                       R39 R39 K67 ["Change"]
+      231 GETTABLEKS                       R39 R39 K68 ["AbsolutePosition"]
+      233 GETTABLEKS                       R40 R0 K69 ["refresh"]
+      235 SETTABLE                         R40 R38 R39
+      236 GETUPVAL                         R39 2
+      237 GETTABLEKS                       R39 R39 K67 ["Change"]
+      239 GETTABLEKS                       R39 R39 K70 ["AbsoluteSize"]
+      241 GETTABLEKS                       R40 R0 K69 ["refresh"]
+      243 SETTABLE                         R40 R38 R39
+      244 DUPTABLE                         R39 K73 [{"CurrentSelectionLabel", "DropDownIcon"}]
+      245 GETUPVAL                         R40 2
+      246 GETTABLEKS                       R40 R40 K47 ["createElement"]
+      248 LOADK                            R41 K74 ["TextLabel"]
+      249 DUPTABLE                         R42 K84 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["TextColor3"], ["Text"], ["Font"], ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["ClipsDescendants"] = True, ["TextTruncate"]}]
+      250 GETIMPORT                        R43 K86 [UDim2.fromOffset]
+      252 MOVE                             R44 R19
+      253 LOADN                            R45 0
+      254 CALL                             R43 2 1
+      255 SETTABLEKS                       R43 R42 K4 ["Position"]
+      257 GETIMPORT                        R43 K88 [UDim2.new]
+      259 LOADN                            R44 1
+      260 ADD                              R47 R19 R20
+      261 ADD                              R46 R47 R21
+      262 MINUS                            R45 R46
+      263 LOADN                            R46 1
+      264 LOADN                            R47 0
+      265 CALL                             R43 4 1
+      266 SETTABLEKS                       R43 R42 K5 ["Size"]
+      268 SETTABLEKS                       R29 R42 K75 ["TextColor3"]
+      270 SETTABLEKS                       R17 R42 K76 ["Text"]
+      272 GETUPVAL                         R43 0
+      273 GETTABLEKS                       R43 R43 K89 ["FONT"]
+      275 SETTABLEKS                       R43 R42 K77 ["Font"]
+      277 SETTABLEKS                       R13 R42 K78 ["TextSize"]
+      279 GETIMPORT                        R43 K92 [Enum.TextXAlignment.Left]
+      281 SETTABLEKS                       R43 R42 K79 ["TextXAlignment"]
+      283 GETIMPORT                        R43 K94 [Enum.TextYAlignment.Center]
+      285 SETTABLEKS                       R43 R42 K80 ["TextYAlignment"]
+      287 GETIMPORT                        R43 K96 [Enum.TextTruncate.AtEnd]
+      289 SETTABLEKS                       R43 R42 K83 ["TextTruncate"]
+      291 CALL                             R40 2 1
+      292 SETTABLEKS                       R40 R39 K71 ["CurrentSelectionLabel"]
+      294 GETUPVAL                         R40 2
+      295 GETTABLEKS                       R40 R40 K47 ["createElement"]
+      297 LOADK                            R41 K97 ["ImageLabel"]
+      298 DUPTABLE                         R42 K102 [{["AnchorPoint"], ["Size"], ["Position"], ["Image"], ["Rotation"], ["ImageColor3"], ["BackgroundTransparency"] = 1}]
+      299 GETIMPORT                        R43 K104 [Vector2.new]
+      301 LOADN                            R44 1
+      302 LOADK                            R45 K105 [0.5]
+      303 CALL                             R43 2 1
+      304 SETTABLEKS                       R43 R42 K98 ["AnchorPoint"]
+      306 GETIMPORT                        R43 K86 [UDim2.fromOffset]
+      308 MOVE                             R44 R20
+      309 MOVE                             R45 R20
+      310 CALL                             R43 2 1
+      311 SETTABLEKS                       R43 R42 K5 ["Size"]
+      313 GETIMPORT                        R43 K88 [UDim2.new]
+      315 LOADN                            R44 1
+      316 MINUS                            R45 R21
+      317 LOADK                            R46 K105 [0.5]
+      318 LOADN                            R47 0
+      319 CALL                             R43 4 1
+      320 SETTABLEKS                       R43 R42 K4 ["Position"]
+      322 GETUPVAL                         R43 4
+      323 GETTABLEKS                       R43 R43 K106 ["ARROW_DOWN_ICON"]
+      325 SETTABLEKS                       R43 R42 K99 ["Image"]
+      327 JUMPIFNOT                        R25 ; [+2]
+      328 LOADN                            R43 180
+      329 JUMP                             ; [+1]
+      330 LOADN                            R43 0
+      331 SETTABLEKS                       R43 R42 K100 ["Rotation"]
+      333 SETTABLEKS                       R30 R42 K101 ["ImageColor3"]
+      335 CALL                             R40 2 1
+      336 SETTABLEKS                       R40 R39 K72 ["DropDownIcon"]
+      338 CALL                             R36 3 1
+      339 SETTABLEKS                       R36 R35 K52 ["CurrentSelection"]
+      341 MOVE                             R36 R25
+      342 JUMPIFNOT                        R36 ; [+47]
+      343 GETUPVAL                         R36 2
+      344 GETTABLEKS                       R36 R36 K47 ["createElement"]
+      346 GETUPVAL                         R37 5
+      347 DUPTABLE                         R38 K109 [{["Priority"] = 2}]
+      348 DUPTABLE                         R39 K111 [{"DropdownItemsList"}]
+      349 GETUPVAL                         R40 2
+      350 GETTABLEKS                       R40 R40 K47 ["createElement"]
+      352 GETUPVAL                         R41 6
+      353 DUPTABLE                         R42 K118 [{"listKey", "items", "visibleDropDownCount", "rowHeight", "fontSize", "onItemClicked", "closeDropdown", "setDropdownHeight", "dropDownWidth", "top", "left"}]
+      354 SETTABLEKS                       R4 R42 K112 ["listKey"]
+      356 SETTABLEKS                       R8 R42 K8 ["items"]
+      358 SETTABLEKS                       R10 R42 K10 ["visibleDropDownCount"]
+      360 SETTABLEKS                       R11 R42 K15 ["rowHeight"]
+      362 SETTABLEKS                       R13 R42 K18 ["fontSize"]
+      364 GETTABLEKS                       R43 R0 K113 ["onItemClicked"]
+      366 SETTABLEKS                       R43 R42 K113 ["onItemClicked"]
+      368 GETTABLEKS                       R43 R0 K114 ["closeDropdown"]
+      370 SETTABLEKS                       R43 R42 K114 ["closeDropdown"]
+      372 SETTABLEKS                       R14 R42 K20 ["setDropdownHeight"]
+      374 GETTABLEKS                       R43 R2 K115 ["dropDownWidth"]
+      376 SETTABLEKS                       R43 R42 K115 ["dropDownWidth"]
+      378 GETTABLEKS                       R43 R2 K119 ["dropDownTop"]
+      380 SETTABLEKS                       R43 R42 K116 ["top"]
+      382 GETTABLEKS                       R43 R2 K120 ["dropDownLeft"]
+      384 SETTABLEKS                       R43 R42 K117 ["left"]
+      386 CALL                             R40 2 1
+      387 SETTABLEKS                       R40 R39 K110 ["DropdownItemsList"]
+      389 CALL                             R36 3 1
+      390 SETTABLEKS                       R36 R35 K53 ["DropdownItemsWrapper"]
+      392 CALL                             R32 3 -1
+      393 RETURN                           R32 -1
 
 MAIN:
         0 PREPVARARGS                      0

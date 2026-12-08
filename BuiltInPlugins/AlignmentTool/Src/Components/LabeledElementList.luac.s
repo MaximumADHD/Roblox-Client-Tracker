@@ -64,63 +64,61 @@ PROTO_3:
        39 SETTABLEKS                       R8 R7 K15 ["axis"]
        41 GETTABLEKS                       R8 R1 K23 ["Padding"]
        43 SETTABLEKS                       R8 R7 K16 ["contentPadding"]
-       45 GETIMPORT                        R8 K13 [UDim2.new]
+       45 GETIMPORT                        R8 K25 [UDim2.fromScale]
        47 LOADN                            R9 1
        48 LOADN                            R10 0
-       49 LOADN                            R11 0
-       50 LOADN                            R12 0
-       51 CALL                             R8 4 1
-       52 SETTABLEKS                       R8 R7 K17 ["minimumSize"]
-       54 SETTABLEKS                       R2 R7 K3 ["FillDirection"]
-       56 GETTABLEKS                       R8 R1 K20 ["LayoutOrder"]
-       58 SETTABLEKS                       R8 R7 K20 ["LayoutOrder"]
-       60 DUPTABLE                         R8 K26 [{"Label", "Content"}]
-       61 GETUPVAL                         R9 0
-       62 GETTABLEKS                       R9 R9 K14 ["createElement"]
-       64 GETUPVAL                         R10 2
-       65 DUPTABLE                         R11 K31 [{["LayoutOrder"] = 1, ["Size"], ["Text"], ["TextXAlignment"], ["TextYAlignment"]}]
-       66 SETTABLEKS                       R4 R11 K27 ["Size"]
-       68 GETTABLEKS                       R12 R1 K28 ["Text"]
-       70 SETTABLEKS                       R12 R11 K28 ["Text"]
-       72 GETTABLEKS                       R12 R1 K29 ["TextXAlignment"]
-       74 SETTABLEKS                       R12 R11 K29 ["TextXAlignment"]
-       76 GETTABLEKS                       R12 R1 K30 ["TextYAlignment"]
-       78 SETTABLEKS                       R12 R11 K30 ["TextYAlignment"]
-       80 CALL                             R9 2 1
-       81 SETTABLEKS                       R9 R8 K24 ["Label"]
-       83 GETUPVAL                         R9 0
-       84 GETTABLEKS                       R9 R9 K14 ["createElement"]
-       86 GETUPVAL                         R10 1
-       87 NEWTABLE                         R11 8 0
-       89 GETUPVAL                         R12 1
-       90 GETTABLEKS                       R12 R12 K22 ["Axis"]
-       92 GETTABLEKS                       R12 R12 K32 ["Both"]
-       94 SETTABLEKS                       R12 R11 K15 ["axis"]
-       96 GETTABLEKS                       R12 R1 K33 ["ContentPadding"]
-       98 SETTABLEKS                       R12 R11 K16 ["contentPadding"]
-      100 LOADN                            R12 1
-      101 SETTABLEKS                       R12 R11 K18 ["BackgroundTransparency"]
-      103 GETTABLEKS                       R12 R1 K34 ["ContentFillDirection"]
-      105 SETTABLEKS                       R12 R11 K3 ["FillDirection"]
-      107 LOADN                            R12 2
-      108 SETTABLEKS                       R12 R11 K20 ["LayoutOrder"]
-      110 GETUPVAL                         R12 0
-      111 GETTABLEKS                       R12 R12 K35 ["Change"]
-      113 GETTABLEKS                       R12 R12 K27 ["Size"]
-      115 GETTABLEKS                       R13 R0 K36 ["onContentSizeChanged"]
-      117 SETTABLE                         R13 R11 R12
-      118 GETUPVAL                         R12 0
-      119 GETTABLEKS                       R12 R12 K37 ["Ref"]
-      121 GETTABLEKS                       R13 R0 K38 ["contentFrameRef"]
-      123 SETTABLE                         R13 R11 R12
-      124 GETTABLEKS                       R13 R0 K0 ["props"]
-      126 GETUPVAL                         R14 0
-      127 GETTABLEKS                       R14 R14 K39 ["Children"]
-      129 GETTABLE                         R12 R13 R14
-      130 CALL                             R9 3 1
-      131 SETTABLEKS                       R9 R8 K25 ["Content"]
-      133 CALL                             R5 3 -1
-      134 RETURN                           R5 -1
+       49 CALL                             R8 2 1
+       50 SETTABLEKS                       R8 R7 K17 ["minimumSize"]
+       52 SETTABLEKS                       R2 R7 K3 ["FillDirection"]
+       54 GETTABLEKS                       R8 R1 K20 ["LayoutOrder"]
+       56 SETTABLEKS                       R8 R7 K20 ["LayoutOrder"]
+       58 DUPTABLE                         R8 K28 [{"Label", "Content"}]
+       59 GETUPVAL                         R9 0
+       60 GETTABLEKS                       R9 R9 K14 ["createElement"]
+       62 GETUPVAL                         R10 2
+       63 DUPTABLE                         R11 K33 [{["LayoutOrder"] = 1, ["Size"], ["Text"], ["TextXAlignment"], ["TextYAlignment"]}]
+       64 SETTABLEKS                       R4 R11 K29 ["Size"]
+       66 GETTABLEKS                       R12 R1 K30 ["Text"]
+       68 SETTABLEKS                       R12 R11 K30 ["Text"]
+       70 GETTABLEKS                       R12 R1 K31 ["TextXAlignment"]
+       72 SETTABLEKS                       R12 R11 K31 ["TextXAlignment"]
+       74 GETTABLEKS                       R12 R1 K32 ["TextYAlignment"]
+       76 SETTABLEKS                       R12 R11 K32 ["TextYAlignment"]
+       78 CALL                             R9 2 1
+       79 SETTABLEKS                       R9 R8 K26 ["Label"]
+       81 GETUPVAL                         R9 0
+       82 GETTABLEKS                       R9 R9 K14 ["createElement"]
+       84 GETUPVAL                         R10 1
+       85 NEWTABLE                         R11 8 0
+       87 GETUPVAL                         R12 1
+       88 GETTABLEKS                       R12 R12 K22 ["Axis"]
+       90 GETTABLEKS                       R12 R12 K34 ["Both"]
+       92 SETTABLEKS                       R12 R11 K15 ["axis"]
+       94 GETTABLEKS                       R12 R1 K35 ["ContentPadding"]
+       96 SETTABLEKS                       R12 R11 K16 ["contentPadding"]
+       98 LOADN                            R12 1
+       99 SETTABLEKS                       R12 R11 K18 ["BackgroundTransparency"]
+      101 GETTABLEKS                       R12 R1 K36 ["ContentFillDirection"]
+      103 SETTABLEKS                       R12 R11 K3 ["FillDirection"]
+      105 LOADN                            R12 2
+      106 SETTABLEKS                       R12 R11 K20 ["LayoutOrder"]
+      108 GETUPVAL                         R12 0
+      109 GETTABLEKS                       R12 R12 K37 ["Change"]
+      111 GETTABLEKS                       R12 R12 K29 ["Size"]
+      113 GETTABLEKS                       R13 R0 K38 ["onContentSizeChanged"]
+      115 SETTABLE                         R13 R11 R12
+      116 GETUPVAL                         R12 0
+      117 GETTABLEKS                       R12 R12 K39 ["Ref"]
+      119 GETTABLEKS                       R13 R0 K40 ["contentFrameRef"]
+      121 SETTABLE                         R13 R11 R12
+      122 GETTABLEKS                       R13 R0 K0 ["props"]
+      124 GETUPVAL                         R14 0
+      125 GETTABLEKS                       R14 R14 K41 ["Children"]
+      127 GETTABLE                         R12 R13 R14
+      128 CALL                             R9 3 1
+      129 SETTABLEKS                       R9 R8 K27 ["Content"]
+      131 CALL                             R5 3 -1
+      132 RETURN                           R5 -1
 
 PROTO_4:
         0 GETUPVAL                         R0 0

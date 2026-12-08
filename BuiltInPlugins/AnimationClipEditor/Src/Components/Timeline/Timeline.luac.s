@@ -218,116 +218,112 @@ PROTO_7:
       125 LOADB                            R33 1
       126 SETTABLEKS                       R33 R32 K32 ["Highlight"]
       128 SETTABLEKS                       R13 R32 K18 ["Height"]
-      130 GETIMPORT                        R33 K44 [UDim2.new]
-      132 LOADN                            R34 0
-      133 MUL                              R36 R26 R14
-      134 FASTCALL1                        MATH_FLOOR R36 ; [+2]
-      135 GETIMPORT                        R35 K29 [math.floor]
-      137 CALL                             R35 1 1
-      138 LOADN                            R36 0
-      139 LOADN                            R37 0
-      140 CALL                             R33 4 1
-      141 SETTABLEKS                       R33 R32 K15 ["Position"]
-      143 GETTABLEKS                       R33 R2 K45 ["font"]
-      145 SETTABLEKS                       R33 R32 K33 ["Font"]
-      147 SETTABLEKS                       R15 R32 K34 ["LabelSize"]
-      149 SETTABLEKS                       R16 R32 K35 ["LabelPosition"]
-      151 JUMPIFNOT                        R27 ; [+2]
-      152 MOVE                             R33 R17
-      153 JUMPIF                           R33 ; [+1]
-      154 MOVE                             R33 R18
-      155 SETTABLEKS                       R33 R32 K22 ["TickHeightScale"]
-      157 SETTABLEKS                       R27 R32 K36 ["ShowTime"]
-      159 JUMPIFLT                         R7 R25 ; [+2]
-      161 LOADB                            R33 0 +1
-      162 LOADB                            R33 1
-      163 SETTABLEKS                       R33 R32 K37 ["PastEnd"]
-      165 GETUPVAL                         R33 3
-      166 GETTABLEKS                       R33 R33 K46 ["formatTimeInSeconds"]
-      168 MOVE                             R34 R29
-      169 MOVE                             R35 R20
-      170 CALL                             R33 2 1
-      171 SETTABLEKS                       R33 R32 K38 ["TimeInSeconds"]
-      173 CALL                             R30 2 1
-      174 SETTABLE                         R30 R21 R25
-      175 FORNLOOP                         R23
-      176 GETTABLEKS                       R23 R4 K47 ["Dragging"]
-      178 JUMPIFNOT                        R23 ; [+14]
-      179 GETUPVAL                         R23 1
-      180 GETTABLEKS                       R23 R23 K30 ["createElement"]
-      182 GETUPVAL                         R24 4
-      183 DUPTABLE                         R25 K50 [{"OnDragMoved", "OnDragEnded"}]
-      184 GETTABLEKS                       R26 R0 K51 ["onDragMoved"]
-      186 SETTABLEKS                       R26 R25 K48 ["OnDragMoved"]
-      188 GETTABLEKS                       R26 R0 K52 ["onDragEnded"]
-      190 SETTABLEKS                       R26 R25 K49 ["OnDragEnded"]
-      192 CALL                             R23 2 1
-      193 SETTABLEKS                       R23 R21 K53 ["DragTarget"]
-      195 LOADNIL                          R23
-      196 JUMPIFNOT                        R7 ; [+12]
-      197 LOADN                            R25 0
-      198 SUB                              R28 R7 R5
-      199 MUL                              R27 R14 R28
-      200 SUB                              R28 R6 R5
-      201 DIV                              R26 R27 R28
-      202 FASTCALL2                        MATH_MAX R25 R26 ; [+3]
-      204 GETIMPORT                        R24 K8 [math.max]
-      206 CALL                             R24 2 1
-      207 MOVE                             R23 R24
-      208 JUMP                             ; [+1]
-      209 MOVE                             R23 R14
-      210 GETUPVAL                         R24 1
-      211 GETTABLEKS                       R24 R24 K30 ["createElement"]
-      213 LOADK                            R25 K54 ["Frame"]
-      214 NEWTABLE                         R26 8 0
-      216 SETTABLEKS                       R10 R26 K15 ["Position"]
-      218 SETTABLEKS                       R11 R26 K16 ["AnchorPoint"]
-      220 GETIMPORT                        R27 K44 [UDim2.new]
-      222 LOADN                            R28 0
-      223 MOVE                             R29 R14
-      224 LOADN                            R30 0
-      225 MOVE                             R31 R13
-      226 CALL                             R27 4 1
-      227 SETTABLEKS                       R27 R26 K55 ["Size"]
-      229 LOADN                            R27 1
-      230 SETTABLEKS                       R27 R26 K56 ["BackgroundTransparency"]
-      232 SETTABLEKS                       R12 R26 K17 ["ZIndex"]
-      234 GETUPVAL                         R27 1
-      235 GETTABLEKS                       R27 R27 K57 ["Event"]
-      237 GETTABLEKS                       R27 R27 K58 ["InputBegan"]
-      239 GETTABLEKS                       R28 R0 K59 ["onDragBegan"]
-      241 SETTABLE                         R28 R26 R27
-      242 DUPTABLE                         R27 K62 [{"Ticks", "FirstTick", "LastTick"}]
-      243 GETUPVAL                         R28 1
-      244 GETTABLEKS                       R28 R28 K30 ["createElement"]
-      246 LOADK                            R29 K54 ["Frame"]
-      247 DUPTABLE                         R30 K65 [{["Size"], ["BackgroundColor3"], ["BorderSizePixel"] = 0}]
-      248 GETIMPORT                        R31 K44 [UDim2.new]
-      250 LOADN                            R32 0
-      251 FASTCALL2                        MATH_MIN R23 R14 ; [+5]
-      253 MOVE                             R34 R23
-      254 MOVE                             R35 R14
-      255 GETIMPORT                        R33 K67 [math.min]
-      257 CALL                             R33 2 1
-      258 LOADN                            R34 1
-      259 LOADN                            R35 0
-      260 CALL                             R31 4 1
-      261 SETTABLEKS                       R31 R30 K55 ["Size"]
-      263 GETTABLEKS                       R31 R3 K68 ["barColor"]
-      265 SETTABLEKS                       R31 R30 K63 ["BackgroundColor3"]
-      267 MOVE                             R31 R21
-      268 CALL                             R28 3 1
-      269 SETTABLEKS                       R28 R27 K60 ["Ticks"]
-      271 MOVE                             R30 R3
-      272 NAMECALL                         R28 R0 K69 ["renderFirstTick"]
-      274 CALL                             R28 2 1
-      275 SETTABLEKS                       R28 R27 K61 ["FirstTick"]
-      277 MOVE                             R30 R3
-      278 NAMECALL                         R28 R0 K70 ["renderLastTick"]
-      280 CALL                             R28 2 1
-      281 SETTABLEKS                       R28 R27 K10 ["LastTick"]
-      283 CALL                             R24 3 -1
-      284 RETURN                           R24 -1
+      130 GETIMPORT                        R33 K44 [UDim2.fromOffset]
+      132 MUL                              R35 R26 R14
+      133 FASTCALL1                        MATH_FLOOR R35 ; [+2]
+      134 GETIMPORT                        R34 K29 [math.floor]
+      136 CALL                             R34 1 1
+      137 LOADN                            R35 0
+      138 CALL                             R33 2 1
+      139 SETTABLEKS                       R33 R32 K15 ["Position"]
+      141 GETTABLEKS                       R33 R2 K45 ["font"]
+      143 SETTABLEKS                       R33 R32 K33 ["Font"]
+      145 SETTABLEKS                       R15 R32 K34 ["LabelSize"]
+      147 SETTABLEKS                       R16 R32 K35 ["LabelPosition"]
+      149 JUMPIFNOT                        R27 ; [+2]
+      150 MOVE                             R33 R17
+      151 JUMPIF                           R33 ; [+1]
+      152 MOVE                             R33 R18
+      153 SETTABLEKS                       R33 R32 K22 ["TickHeightScale"]
+      155 SETTABLEKS                       R27 R32 K36 ["ShowTime"]
+      157 JUMPIFLT                         R7 R25 ; [+2]
+      159 LOADB                            R33 0 +1
+      160 LOADB                            R33 1
+      161 SETTABLEKS                       R33 R32 K37 ["PastEnd"]
+      163 GETUPVAL                         R33 3
+      164 GETTABLEKS                       R33 R33 K46 ["formatTimeInSeconds"]
+      166 MOVE                             R34 R29
+      167 MOVE                             R35 R20
+      168 CALL                             R33 2 1
+      169 SETTABLEKS                       R33 R32 K38 ["TimeInSeconds"]
+      171 CALL                             R30 2 1
+      172 SETTABLE                         R30 R21 R25
+      173 FORNLOOP                         R23
+      174 GETTABLEKS                       R23 R4 K47 ["Dragging"]
+      176 JUMPIFNOT                        R23 ; [+14]
+      177 GETUPVAL                         R23 1
+      178 GETTABLEKS                       R23 R23 K30 ["createElement"]
+      180 GETUPVAL                         R24 4
+      181 DUPTABLE                         R25 K50 [{"OnDragMoved", "OnDragEnded"}]
+      182 GETTABLEKS                       R26 R0 K51 ["onDragMoved"]
+      184 SETTABLEKS                       R26 R25 K48 ["OnDragMoved"]
+      186 GETTABLEKS                       R26 R0 K52 ["onDragEnded"]
+      188 SETTABLEKS                       R26 R25 K49 ["OnDragEnded"]
+      190 CALL                             R23 2 1
+      191 SETTABLEKS                       R23 R21 K53 ["DragTarget"]
+      193 LOADNIL                          R23
+      194 JUMPIFNOT                        R7 ; [+12]
+      195 LOADN                            R25 0
+      196 SUB                              R28 R7 R5
+      197 MUL                              R27 R14 R28
+      198 SUB                              R28 R6 R5
+      199 DIV                              R26 R27 R28
+      200 FASTCALL2                        MATH_MAX R25 R26 ; [+3]
+      202 GETIMPORT                        R24 K8 [math.max]
+      204 CALL                             R24 2 1
+      205 MOVE                             R23 R24
+      206 JUMP                             ; [+1]
+      207 MOVE                             R23 R14
+      208 GETUPVAL                         R24 1
+      209 GETTABLEKS                       R24 R24 K30 ["createElement"]
+      211 LOADK                            R25 K54 ["Frame"]
+      212 NEWTABLE                         R26 8 0
+      214 SETTABLEKS                       R10 R26 K15 ["Position"]
+      216 SETTABLEKS                       R11 R26 K16 ["AnchorPoint"]
+      218 GETIMPORT                        R27 K44 [UDim2.fromOffset]
+      220 MOVE                             R28 R14
+      221 MOVE                             R29 R13
+      222 CALL                             R27 2 1
+      223 SETTABLEKS                       R27 R26 K55 ["Size"]
+      225 LOADN                            R27 1
+      226 SETTABLEKS                       R27 R26 K56 ["BackgroundTransparency"]
+      228 SETTABLEKS                       R12 R26 K17 ["ZIndex"]
+      230 GETUPVAL                         R27 1
+      231 GETTABLEKS                       R27 R27 K57 ["Event"]
+      233 GETTABLEKS                       R27 R27 K58 ["InputBegan"]
+      235 GETTABLEKS                       R28 R0 K59 ["onDragBegan"]
+      237 SETTABLE                         R28 R26 R27
+      238 DUPTABLE                         R27 K62 [{"Ticks", "FirstTick", "LastTick"}]
+      239 GETUPVAL                         R28 1
+      240 GETTABLEKS                       R28 R28 K30 ["createElement"]
+      242 LOADK                            R29 K54 ["Frame"]
+      243 DUPTABLE                         R30 K65 [{["Size"], ["BackgroundColor3"], ["BorderSizePixel"] = 0}]
+      244 GETIMPORT                        R31 K67 [UDim2.new]
+      246 LOADN                            R32 0
+      247 FASTCALL2                        MATH_MIN R23 R14 ; [+5]
+      249 MOVE                             R34 R23
+      250 MOVE                             R35 R14
+      251 GETIMPORT                        R33 K69 [math.min]
+      253 CALL                             R33 2 1
+      254 LOADN                            R34 1
+      255 LOADN                            R35 0
+      256 CALL                             R31 4 1
+      257 SETTABLEKS                       R31 R30 K55 ["Size"]
+      259 GETTABLEKS                       R31 R3 K70 ["barColor"]
+      261 SETTABLEKS                       R31 R30 K63 ["BackgroundColor3"]
+      263 MOVE                             R31 R21
+      264 CALL                             R28 3 1
+      265 SETTABLEKS                       R28 R27 K60 ["Ticks"]
+      267 MOVE                             R30 R3
+      268 NAMECALL                         R28 R0 K71 ["renderFirstTick"]
+      270 CALL                             R28 2 1
+      271 SETTABLEKS                       R28 R27 K61 ["FirstTick"]
+      273 MOVE                             R30 R3
+      274 NAMECALL                         R28 R0 K72 ["renderLastTick"]
+      276 CALL                             R28 2 1
+      277 SETTABLEKS                       R28 R27 K10 ["LastTick"]
+      279 CALL                             R24 3 -1
+      280 RETURN                           R24 -1
 
 MAIN:
         0 PREPVARARGS                      0

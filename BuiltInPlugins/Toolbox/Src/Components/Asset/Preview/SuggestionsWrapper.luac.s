@@ -216,45 +216,43 @@ PROTO_11:
        42 ADDK                             R9 R10 K19 [10]
        43 SETTABLEKS                       R9 R8 K17 ["Bottom"]
        45 SETTABLEKS                       R8 R7 K11 ["Padding"]
-       47 GETIMPORT                        R8 K22 [UDim2.new]
+       47 GETIMPORT                        R8 K22 [UDim2.fromScale]
        49 LOADN                            R9 1
        50 LOADN                            R10 0
-       51 LOADN                            R11 0
-       52 LOADN                            R12 0
-       53 CALL                             R8 4 1
-       54 SETTABLEKS                       R8 R7 K12 ["Size"]
-       56 DUPTABLE                         R8 K24 [{"Swimlane"}]
-       57 GETUPVAL                         R9 1
-       58 GETTABLEKS                       R9 R9 K8 ["createElement"]
-       60 GETUPVAL                         R10 6
-       61 DUPTABLE                         R11 K34 [{["Data"], ["IsLoading"], ["IsHeaderResponsive"] = True, ["OnClickSeeAll"], ["OnRenderItem"], ["Size"], ["SeeAllTextSize"] = 18, ["Title"]}]
-       62 GETTABLEKS                       R12 R1 K6 ["assetsList"]
-       64 SETTABLEKS                       R12 R11 K25 ["Data"]
-       66 GETTABLEKS                       R12 R2 K26 ["IsLoading"]
-       68 SETTABLEKS                       R12 R11 K26 ["IsLoading"]
-       70 GETTABLEKS                       R12 R2 K29 ["OnClickSeeAll"]
-       72 SETTABLEKS                       R12 R11 K29 ["OnClickSeeAll"]
-       74 SETTABLEKS                       R4 R11 K30 ["OnRenderItem"]
-       76 GETIMPORT                        R12 K22 [UDim2.new]
-       78 LOADN                            R13 1
-       79 LOADN                            R14 0
-       80 LOADN                            R15 0
-       81 MOVE                             R16 R3
-       82 CALL                             R12 4 1
-       83 SETTABLEKS                       R12 R11 K12 ["Size"]
-       85 GETTABLEKS                       R12 R2 K35 ["Localization"]
-       87 LOADK                            R14 K36 ["Suggestion"]
-       88 LOADK                            R15 K37 ["MoreFromCreator"]
-       89 DUPTABLE                         R16 K39 [{"creatorName"}]
-       90 GETTABLEKS                       R17 R2 K40 ["CreatorName"]
-       92 SETTABLEKS                       R17 R16 K38 ["creatorName"]
-       94 NAMECALL                         R12 R12 K41 ["getText"]
-       96 CALL                             R12 4 1
-       97 SETTABLEKS                       R12 R11 K33 ["Title"]
-       99 CALL                             R9 2 1
-      100 SETTABLEKS                       R9 R8 K23 ["Swimlane"]
-      102 CALL                             R5 3 -1
-      103 RETURN                           R5 -1
+       51 CALL                             R8 2 1
+       52 SETTABLEKS                       R8 R7 K12 ["Size"]
+       54 DUPTABLE                         R8 K24 [{"Swimlane"}]
+       55 GETUPVAL                         R9 1
+       56 GETTABLEKS                       R9 R9 K8 ["createElement"]
+       58 GETUPVAL                         R10 6
+       59 DUPTABLE                         R11 K34 [{["Data"], ["IsLoading"], ["IsHeaderResponsive"] = True, ["OnClickSeeAll"], ["OnRenderItem"], ["Size"], ["SeeAllTextSize"] = 18, ["Title"]}]
+       60 GETTABLEKS                       R12 R1 K6 ["assetsList"]
+       62 SETTABLEKS                       R12 R11 K25 ["Data"]
+       64 GETTABLEKS                       R12 R2 K26 ["IsLoading"]
+       66 SETTABLEKS                       R12 R11 K26 ["IsLoading"]
+       68 GETTABLEKS                       R12 R2 K29 ["OnClickSeeAll"]
+       70 SETTABLEKS                       R12 R11 K29 ["OnClickSeeAll"]
+       72 SETTABLEKS                       R4 R11 K30 ["OnRenderItem"]
+       74 GETIMPORT                        R12 K36 [UDim2.new]
+       76 LOADN                            R13 1
+       77 LOADN                            R14 0
+       78 LOADN                            R15 0
+       79 MOVE                             R16 R3
+       80 CALL                             R12 4 1
+       81 SETTABLEKS                       R12 R11 K12 ["Size"]
+       83 GETTABLEKS                       R12 R2 K37 ["Localization"]
+       85 LOADK                            R14 K38 ["Suggestion"]
+       86 LOADK                            R15 K39 ["MoreFromCreator"]
+       87 DUPTABLE                         R16 K41 [{"creatorName"}]
+       88 GETTABLEKS                       R17 R2 K42 ["CreatorName"]
+       90 SETTABLEKS                       R17 R16 K40 ["creatorName"]
+       92 NAMECALL                         R12 R12 K43 ["getText"]
+       94 CALL                             R12 4 1
+       95 SETTABLEKS                       R12 R11 K33 ["Title"]
+       97 CALL                             R9 2 1
+       98 SETTABLEKS                       R9 R8 K23 ["Swimlane"]
+      100 CALL                             R5 3 -1
+      101 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -313,38 +311,36 @@ MAIN:
        90 NAMECALL                         R14 R14 K31 ["extend"]
        92 CALL                             R14 2 1
        93 DUPTABLE                         R15 K33 [{"Size"}]
-       94 GETIMPORT                        R16 K36 [UDim2.new]
+       94 GETIMPORT                        R16 K36 [UDim2.fromScale]
        96 LOADN                            R17 1
-       97 LOADN                            R18 0
-       98 LOADN                            R19 1
-       99 LOADN                            R20 0
-      100 CALL                             R16 4 1
-      101 SETTABLEKS                       R16 R15 K32 ["Size"]
-      103 SETTABLEKS                       R15 R14 K37 ["defaultProps"]
-      105 DUPCLOSURE                       R15 K38 [PROTO_7]
-      106 CAPTURE                          VAL R2
-      107 SETTABLEKS                       R15 R14 K39 ["init"]
-      109 DUPCLOSURE                       R15 K40 [PROTO_8]
-      110 SETTABLEKS                       R15 R14 K41 ["didMount"]
-      112 DUPCLOSURE                       R15 K42 [PROTO_9]
-      113 SETTABLEKS                       R15 R14 K43 ["didUpdate"]
-      115 DUPCLOSURE                       R15 K44 [PROTO_11]
-      116 CAPTURE                          VAL R11
-      117 CAPTURE                          VAL R2
-      118 CAPTURE                          VAL R7
-      119 CAPTURE                          VAL R10
-      120 CAPTURE                          VAL R4
-      121 CAPTURE                          VAL R13
-      122 CAPTURE                          VAL R8
-      123 SETTABLEKS                       R15 R14 K45 ["render"]
-      125 MOVE                             R15 R6
-      126 DUPTABLE                         R16 K48 [{"Localization", "Settings"}]
-      127 GETTABLEKS                       R17 R5 K46 ["Localization"]
-      129 SETTABLEKS                       R17 R16 K46 ["Localization"]
-      131 GETTABLEKS                       R17 R5 K47 ["Settings"]
-      133 SETTABLEKS                       R17 R16 K47 ["Settings"]
+       97 LOADN                            R18 1
+       98 CALL                             R16 2 1
+       99 SETTABLEKS                       R16 R15 K32 ["Size"]
+      101 SETTABLEKS                       R15 R14 K37 ["defaultProps"]
+      103 DUPCLOSURE                       R15 K38 [PROTO_7]
+      104 CAPTURE                          VAL R2
+      105 SETTABLEKS                       R15 R14 K39 ["init"]
+      107 DUPCLOSURE                       R15 K40 [PROTO_8]
+      108 SETTABLEKS                       R15 R14 K41 ["didMount"]
+      110 DUPCLOSURE                       R15 K42 [PROTO_9]
+      111 SETTABLEKS                       R15 R14 K43 ["didUpdate"]
+      113 DUPCLOSURE                       R15 K44 [PROTO_11]
+      114 CAPTURE                          VAL R11
+      115 CAPTURE                          VAL R2
+      116 CAPTURE                          VAL R7
+      117 CAPTURE                          VAL R10
+      118 CAPTURE                          VAL R4
+      119 CAPTURE                          VAL R13
+      120 CAPTURE                          VAL R8
+      121 SETTABLEKS                       R15 R14 K45 ["render"]
+      123 MOVE                             R15 R6
+      124 DUPTABLE                         R16 K48 [{"Localization", "Settings"}]
+      125 GETTABLEKS                       R17 R5 K46 ["Localization"]
+      127 SETTABLEKS                       R17 R16 K46 ["Localization"]
+      129 GETTABLEKS                       R17 R5 K47 ["Settings"]
+      131 SETTABLEKS                       R17 R16 K47 ["Settings"]
+      133 CALL                             R15 1 1
+      134 MOVE                             R16 R14
       135 CALL                             R15 1 1
-      136 MOVE                             R16 R14
-      137 CALL                             R15 1 1
-      138 MOVE                             R14 R15
-      139 RETURN                           R14 1
+      136 MOVE                             R14 R15
+      137 RETURN                           R14 1

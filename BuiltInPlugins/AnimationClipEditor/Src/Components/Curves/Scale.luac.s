@@ -144,22 +144,20 @@ PROTO_5:
        12 ORK                              R13 R3 K8 [""]
        13 SETTABLEKS                       R13 R12 K4 ["Value"]
        15 SETTABLEKS                       R6 R12 K1 ["Width"]
-       17 GETIMPORT                        R13 K11 [UDim2.new]
+       17 GETIMPORT                        R13 K11 [UDim2.fromOffset]
        19 LOADN                            R14 0
-       20 LOADN                            R15 0
-       21 LOADN                            R16 0
-       22 MOVE                             R19 R2
-       23 NAMECALL                         R17 R0 K12 ["scale"]
-       25 CALL                             R17 2 -1
-       26 CALL                             R13 -1 1
-       27 SETTABLEKS                       R13 R12 K5 ["Position"]
-       29 SETTABLEKS                       R4 R12 K6 ["TickWidthScale"]
-       31 SETTABLEKS                       R7 R12 K2 ["ScaleType"]
-       33 CALL                             R10 2 -1
-       34 FASTCALL                         TABLE_INSERT ; [+2]
-       35 GETIMPORT                        R8 K15 [table.insert]
-       37 CALL                             R8 -1 0
-       38 RETURN                           R0 0
+       20 MOVE                             R17 R2
+       21 NAMECALL                         R15 R0 K12 ["scale"]
+       23 CALL                             R15 2 -1
+       24 CALL                             R13 -1 1
+       25 SETTABLEKS                       R13 R12 K5 ["Position"]
+       27 SETTABLEKS                       R4 R12 K6 ["TickWidthScale"]
+       29 SETTABLEKS                       R7 R12 K2 ["ScaleType"]
+       31 CALL                             R10 2 -1
+       32 FASTCALL                         TABLE_INSERT ; [+2]
+       33 GETIMPORT                        R8 K15 [table.insert]
+       35 CALL                             R8 -1 0
+       36 RETURN                           R0 0
 
 PROTO_6:
         0 GETTABLEKS                       R2 R0 K0 ["props"]

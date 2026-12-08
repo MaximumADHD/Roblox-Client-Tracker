@@ -192,48 +192,44 @@ PROTO_2:
       228 GETUPVAL                         R20 2
       229 GETTABLEKS                       R20 R20 K26 ["View"]
       231 DUPTABLE                         R21 K62 [{"Size", "backgroundStyle", "stroke"}]
-      232 JUMPIFNOT                        R7 ; [+8]
-      233 GETIMPORT                        R22 K64 [UDim2.new]
-      235 LOADN                            R23 0
+      232 JUMPIFNOT                        R7 ; [+6]
+      233 GETIMPORT                        R22 K64 [UDim2.fromOffset]
+      235 LOADN                            R23 14
       236 LOADN                            R24 14
-      237 LOADN                            R25 0
-      238 LOADN                            R26 14
-      239 CALL                             R22 4 1
-      240 JUMP                             ; [+7]
-      241 GETIMPORT                        R22 K64 [UDim2.new]
-      243 LOADN                            R23 0
-      244 LOADN                            R24 10
-      245 LOADN                            R25 0
-      246 LOADN                            R26 10
-      247 CALL                             R22 4 1
-      248 SETTABLEKS                       R22 R21 K59 ["Size"]
-      250 SETTABLEKS                       R10 R21 K60 ["backgroundStyle"]
-      252 DUPTABLE                         R22 K66 [{"Color", "Thickness"}]
-      253 GETTABLEKS                       R23 R9 K67 ["Color3"]
-      255 SETTABLEKS                       R23 R22 K7 ["Color"]
-      257 JUMPIFNOT                        R7 ; [+2]
-      258 LOADN                            R23 2
-      259 JUMP                             ; [+1]
-      260 LOADN                            R23 1
-      261 SETTABLEKS                       R23 R22 K65 ["Thickness"]
-      263 SETTABLEKS                       R22 R21 K61 ["stroke"]
-      265 DUPTABLE                         R22 K69 [{"UICorner"}]
-      266 GETUPVAL                         R23 1
-      267 GETTABLEKS                       R23 R23 K25 ["createElement"]
-      269 LOADK                            R24 K68 ["UICorner"]
-      270 DUPTABLE                         R25 K71 [{"CornerRadius"}]
-      271 GETIMPORT                        R26 K73 [UDim.new]
-      273 LOADN                            R27 0
-      274 LOADN                            R28 9999
-      275 CALL                             R26 2 1
-      276 SETTABLEKS                       R26 R25 K70 ["CornerRadius"]
-      278 CALL                             R23 2 1
-      279 SETTABLEKS                       R23 R22 K68 ["UICorner"]
-      281 CALL                             R19 3 -1
-      282 CALL                             R16 -1 1
-      283 SETTABLEKS                       R16 R15 K49 ["Tooltip"]
-      285 CALL                             R12 3 -1
-      286 RETURN                           R12 -1
+      237 CALL                             R22 2 1
+      238 JUMP                             ; [+5]
+      239 GETIMPORT                        R22 K64 [UDim2.fromOffset]
+      241 LOADN                            R23 10
+      242 LOADN                            R24 10
+      243 CALL                             R22 2 1
+      244 SETTABLEKS                       R22 R21 K59 ["Size"]
+      246 SETTABLEKS                       R10 R21 K60 ["backgroundStyle"]
+      248 DUPTABLE                         R22 K66 [{"Color", "Thickness"}]
+      249 GETTABLEKS                       R23 R9 K67 ["Color3"]
+      251 SETTABLEKS                       R23 R22 K7 ["Color"]
+      253 JUMPIFNOT                        R7 ; [+2]
+      254 LOADN                            R23 2
+      255 JUMP                             ; [+1]
+      256 LOADN                            R23 1
+      257 SETTABLEKS                       R23 R22 K65 ["Thickness"]
+      259 SETTABLEKS                       R22 R21 K61 ["stroke"]
+      261 DUPTABLE                         R22 K69 [{"UICorner"}]
+      262 GETUPVAL                         R23 1
+      263 GETTABLEKS                       R23 R23 K25 ["createElement"]
+      265 LOADK                            R24 K68 ["UICorner"]
+      266 DUPTABLE                         R25 K71 [{"CornerRadius"}]
+      267 GETIMPORT                        R26 K74 [UDim.new]
+      269 LOADN                            R27 0
+      270 LOADN                            R28 9999
+      271 CALL                             R26 2 1
+      272 SETTABLEKS                       R26 R25 K70 ["CornerRadius"]
+      274 CALL                             R23 2 1
+      275 SETTABLEKS                       R23 R22 K68 ["UICorner"]
+      277 CALL                             R19 3 -1
+      278 CALL                             R16 -1 1
+      279 SETTABLEKS                       R16 R15 K49 ["Tooltip"]
+      281 CALL                             R12 3 -1
+      282 RETURN                           R12 -1
 
 PROTO_3:
         0 GETUPVAL                         R0 0
@@ -477,35 +473,33 @@ PROTO_6:
       246 LOADK                            R17 K95 [0.5]
       247 CALL                             R15 2 1
       248 SETTABLEKS                       R15 R14 K81 ["AnchorPoint"]
-      250 GETIMPORT                        R15 K98 [UDim2.new]
+      250 GETIMPORT                        R15 K94 [UDim2.fromScale]
       252 LOADN                            R16 1
-      253 LOADN                            R17 0
-      254 LOADN                            R18 1
-      255 LOADN                            R19 0
-      256 CALL                             R15 4 1
-      257 SETTABLEKS                       R15 R14 K82 ["Size"]
-      259 SETTABLEKS                       R1 R14 K56 ["onActivated"]
-      261 DUPTABLE                         R15 K61 [{"affordance"}]
-      262 GETUPVAL                         R16 6
-      263 GETTABLEKS                       R16 R16 K62 ["Enums"]
-      265 GETTABLEKS                       R16 R16 K63 ["StateLayerAffordance"]
-      267 GETTABLEKS                       R16 R16 K64 ["None"]
-      269 SETTABLEKS                       R16 R15 K60 ["affordance"]
-      271 SETTABLEKS                       R15 R14 K57 ["stateLayer"]
-      273 DUPTABLE                         R15 K100 [{"Dots"}]
-      274 GETUPVAL                         R16 0
-      275 GETTABLEKS                       R16 R16 K19 ["createElement"]
-      277 GETUPVAL                         R17 6
-      278 GETTABLEKS                       R17 R17 K51 ["View"]
-      280 DUPTABLE                         R18 K102 [{["tag"] = "size-full"}]
-      281 MOVE                             R19 R6
-      282 CALL                             R16 3 1
-      283 SETTABLEKS                       R16 R15 K99 ["Dots"]
-      285 CALL                             R12 3 1
-      286 SETTABLEKS                       R12 R11 K76 ["Inner"]
-      288 SETTABLEKS                       R11 R10 K23 ["content"]
-      290 CALL                             R8 2 -1
-      291 RETURN                           R8 -1
+      253 LOADN                            R17 1
+      254 CALL                             R15 2 1
+      255 SETTABLEKS                       R15 R14 K82 ["Size"]
+      257 SETTABLEKS                       R1 R14 K56 ["onActivated"]
+      259 DUPTABLE                         R15 K61 [{"affordance"}]
+      260 GETUPVAL                         R16 6
+      261 GETTABLEKS                       R16 R16 K62 ["Enums"]
+      263 GETTABLEKS                       R16 R16 K63 ["StateLayerAffordance"]
+      265 GETTABLEKS                       R16 R16 K64 ["None"]
+      267 SETTABLEKS                       R16 R15 K60 ["affordance"]
+      269 SETTABLEKS                       R15 R14 K57 ["stateLayer"]
+      271 DUPTABLE                         R15 K99 [{"Dots"}]
+      272 GETUPVAL                         R16 0
+      273 GETTABLEKS                       R16 R16 K19 ["createElement"]
+      275 GETUPVAL                         R17 6
+      276 GETTABLEKS                       R17 R17 K51 ["View"]
+      278 DUPTABLE                         R18 K101 [{["tag"] = "size-full"}]
+      279 MOVE                             R19 R6
+      280 CALL                             R16 3 1
+      281 SETTABLEKS                       R16 R15 K98 ["Dots"]
+      283 CALL                             R12 3 1
+      284 SETTABLEKS                       R12 R11 K76 ["Inner"]
+      286 SETTABLEKS                       R11 R10 K23 ["content"]
+      288 CALL                             R8 2 -1
+      289 RETURN                           R8 -1
 
 MAIN:
         0 PREPVARARGS                      0

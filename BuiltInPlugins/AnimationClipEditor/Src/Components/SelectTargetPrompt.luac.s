@@ -44,32 +44,30 @@ PROTO_3:
        11 NAMECALL                         R5 R1 K11 ["getText"]
        13 CALL                             R5 3 1
        14 SETTABLEKS                       R5 R4 K3 ["PromptText"]
-       16 GETIMPORT                        R5 K14 [UDim2.new]
-       18 LOADN                            R6 0
-       19 GETUPVAL                         R7 2
-       20 GETTABLEKS                       R7 R7 K15 ["PROMPT_SIZE"]
-       22 GETTABLEKS                       R7 R7 K16 ["Width"]
-       24 GETTABLEKS                       R7 R7 K17 ["Offset"]
-       26 LOADN                            R8 0
-       27 LOADN                            R9 180
-       28 CALL                             R5 4 1
-       29 SETTABLEKS                       R5 R4 K4 ["Size"]
-       31 NEWTABLE                         R5 0 1
-       33 DUPTABLE                         R6 K23 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
-       34 LOADK                            R9 K9 ["Dialog"]
-       35 LOADK                            R10 K24 ["Cancel"]
-       36 NAMECALL                         R7 R1 K11 ["getText"]
-       38 CALL                             R7 3 1
-       39 SETTABLEKS                       R7 R6 K20 ["Text"]
-       41 SETLIST                          R5 R6 1 [1]
-       43 SETTABLEKS                       R5 R4 K5 ["Buttons"]
-       45 NEWCLOSURE                       R5 P0
-       46 CAPTURE                          VAL R0
-       47 SETTABLEKS                       R5 R4 K6 ["OnButtonClicked"]
-       49 GETTABLEKS                       R5 R0 K25 ["onClose"]
-       51 SETTABLEKS                       R5 R4 K7 ["OnClose"]
-       53 CALL                             R2 2 -1
-       54 RETURN                           R2 -1
+       16 GETIMPORT                        R5 K14 [UDim2.fromOffset]
+       18 GETUPVAL                         R6 2
+       19 GETTABLEKS                       R6 R6 K15 ["PROMPT_SIZE"]
+       21 GETTABLEKS                       R6 R6 K16 ["Width"]
+       23 GETTABLEKS                       R6 R6 K17 ["Offset"]
+       25 LOADN                            R7 180
+       26 CALL                             R5 2 1
+       27 SETTABLEKS                       R5 R4 K4 ["Size"]
+       29 NEWTABLE                         R5 0 1
+       31 DUPTABLE                         R6 K23 [{["Key"] = False, ["Text"], ["Style"] = "Round"}]
+       32 LOADK                            R9 K9 ["Dialog"]
+       33 LOADK                            R10 K24 ["Cancel"]
+       34 NAMECALL                         R7 R1 K11 ["getText"]
+       36 CALL                             R7 3 1
+       37 SETTABLEKS                       R7 R6 K20 ["Text"]
+       39 SETLIST                          R5 R6 1 [1]
+       41 SETTABLEKS                       R5 R4 K5 ["Buttons"]
+       43 NEWCLOSURE                       R5 P0
+       44 CAPTURE                          VAL R0
+       45 SETTABLEKS                       R5 R4 K6 ["OnButtonClicked"]
+       47 GETTABLEKS                       R5 R0 K25 ["onClose"]
+       49 SETTABLEKS                       R5 R4 K7 ["OnClose"]
+       51 CALL                             R2 2 -1
+       52 RETURN                           R2 -1
 
 PROTO_4:
         0 GETUPVAL                         R0 0

@@ -122,7 +122,7 @@ PROTO_7:
        50 GETUPVAL                         R8 2
        51 GETTABLEKS                       R10 R6 K7 ["name"]
        53 GETTABLEKS                       R11 R6 K7 ["name"]
-       55 NAMECALL                         R8 R8 K9 ["setUploadNames"]
+       55 NAMECALL                         R8 R8 K9 ["SetUploadNames"]
        57 CALL                             R8 3 0
        58 GETUPVAL                         R8 2
        59 LOADN                            R10 0
@@ -130,7 +130,7 @@ PROTO_7:
        61 GETTABLEKS                       R12 R0 K10 ["creatorId"]
        63 MOVE                             R13 R4
        64 LOADNIL                          R14
-       65 NAMECALL                         R8 R8 K11 ["publishAs"]
+       65 NAMECALL                         R8 R8 K11 ["PublishAs"]
        67 CALL                             R8 6 0
        68 LOADNIL                          R8
        69 LOADNIL                          R9

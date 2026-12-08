@@ -100,6 +100,21 @@ PROTO_4:
 
 PROTO_5:
         0 GETUPVAL                         R2 0
+        1 CALL                             R2 0 1
+        2 JUMPIF                           R2 ; [+1]
+        3 RETURN                           R0 1
+        4 GETUPVAL                         R2 1
+        5 GETTABLEKS                       R2 R2 K0 ["Dictionary"]
+        7 GETTABLEKS                       R2 R2 K1 ["join"]
+        9 MOVE                             R3 R0
+       10 DUPTABLE                         R4 K3 [{"localPlugins"}]
+       11 GETTABLEKS                       R5 R1 K4 ["pluginData"]
+       13 SETTABLEKS                       R5 R4 K2 ["localPlugins"]
+       15 CALL                             R2 2 -1
+       16 RETURN                           R2 -1
+
+PROTO_6:
+        0 GETUPVAL                         R2 0
         1 MOVE                             R3 R0
         2 GETTABLEKS                       R4 R1 K0 ["assetId"]
         4 DUPTABLE                         R5 K2 [{"enabled"}]
@@ -108,7 +123,7 @@ PROTO_5:
         9 CALL                             R2 3 -1
        10 RETURN                           R2 -1
 
-PROTO_6:
+PROTO_7:
         0 GETUPVAL                         R2 0
         1 MOVE                             R3 R0
         2 GETTABLEKS                       R4 R1 K0 ["assetId"]
@@ -124,70 +139,79 @@ PROTO_6:
 MAIN:
         0 PREPVARARGS                      0
         1 GETIMPORT                        R0 K1 [script]
-        3 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        5 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        7 GETTABLEKS                       R0 R0 K2 ["Parent"]
-        9 GETIMPORT                        R1 K4 [require]
-       11 GETTABLEKS                       R2 R0 K5 ["Packages"]
-       13 GETTABLEKS                       R2 R2 K6 ["Cryo"]
-       15 CALL                             R1 1 1
-       16 GETIMPORT                        R2 K4 [require]
-       18 GETTABLEKS                       R3 R0 K5 ["Packages"]
-       20 GETTABLEKS                       R3 R3 K7 ["Rodux"]
-       22 CALL                             R2 1 1
-       23 GETIMPORT                        R3 K4 [require]
-       25 GETTABLEKS                       R4 R0 K8 ["Src"]
-       27 GETTABLEKS                       R4 R4 K9 ["Actions"]
-       29 GETTABLEKS                       R4 R4 K10 ["ClearAllPluginData"]
-       31 CALL                             R3 1 1
-       32 GETIMPORT                        R4 K4 [require]
-       34 GETTABLEKS                       R5 R0 K8 ["Src"]
-       36 GETTABLEKS                       R5 R5 K9 ["Actions"]
-       38 GETTABLEKS                       R5 R5 K11 ["RemovePluginData"]
-       40 CALL                             R4 1 1
-       41 GETIMPORT                        R5 K4 [require]
-       43 GETTABLEKS                       R6 R0 K8 ["Src"]
-       45 GETTABLEKS                       R6 R6 K9 ["Actions"]
-       47 GETTABLEKS                       R6 R6 K12 ["SetLoadedPluginData"]
-       49 CALL                             R5 1 1
-       50 GETIMPORT                        R6 K4 [require]
-       52 GETTABLEKS                       R7 R0 K8 ["Src"]
-       54 GETTABLEKS                       R7 R7 K9 ["Actions"]
-       56 GETTABLEKS                       R7 R7 K13 ["SetPluginEnabledState"]
-       58 CALL                             R6 1 1
-       59 GETIMPORT                        R7 K4 [require]
-       61 GETTABLEKS                       R8 R0 K8 ["Src"]
-       63 GETTABLEKS                       R8 R8 K9 ["Actions"]
-       65 GETTABLEKS                       R8 R8 K14 ["SetPluginUpdateStatus"]
-       67 CALL                             R7 1 1
-       68 GETIMPORT                        R8 K4 [require]
-       70 GETTABLEKS                       R9 R0 K8 ["Src"]
-       72 GETTABLEKS                       R9 R9 K15 ["Util"]
-       74 GETTABLEKS                       R9 R9 K16 ["Types"]
-       76 CALL                             R8 1 1
-       77 DUPCLOSURE                       R9 K17 [PROTO_0]
-       78 CAPTURE                          VAL R1
-       79 DUPCLOSURE                       R10 K18 [PROTO_1]
-       80 CAPTURE                          VAL R1
-       81 GETTABLEKS                       R11 R2 K19 ["createReducer"]
-       83 DUPTABLE                         R12 K22 [{["plugins"] = }]
-       84 DUPTABLE                         R13 K23 [{"ClearAllPluginData", "RemovePluginData", "SetLoadedPluginData", "SetPluginEnabledState", "SetPluginUpdateStatus"}]
-       85 DUPCLOSURE                       R14 K24 [PROTO_2]
-       86 CAPTURE                          VAL R1
-       87 SETTABLEKS                       R14 R13 K10 ["ClearAllPluginData"]
-       89 DUPCLOSURE                       R14 K25 [PROTO_3]
-       90 CAPTURE                          VAL R1
-       91 SETTABLEKS                       R14 R13 K11 ["RemovePluginData"]
-       93 DUPCLOSURE                       R14 K26 [PROTO_4]
-       94 CAPTURE                          VAL R1
-       95 CAPTURE                          VAL R10
-       96 SETTABLEKS                       R14 R13 K12 ["SetLoadedPluginData"]
-       98 DUPCLOSURE                       R14 K27 [PROTO_5]
-       99 CAPTURE                          VAL R9
-      100 SETTABLEKS                       R14 R13 K13 ["SetPluginEnabledState"]
-      102 DUPCLOSURE                       R14 K28 [PROTO_6]
-      103 CAPTURE                          VAL R9
-      104 CAPTURE                          VAL R1
-      105 SETTABLEKS                       R14 R13 K14 ["SetPluginUpdateStatus"]
-      107 CALL                             R11 2 -1
-      108 RETURN                           R11 -1
+        3 LOADK                            R2 K2 ["PluginManagement"]
+        4 NAMECALL                         R0 R0 K3 ["FindFirstAncestor"]
+        6 CALL                             R0 2 1
+        7 GETIMPORT                        R1 K5 [require]
+        9 GETTABLEKS                       R2 R0 K6 ["Packages"]
+       11 GETTABLEKS                       R2 R2 K7 ["Cryo"]
+       13 CALL                             R1 1 1
+       14 GETIMPORT                        R2 K5 [require]
+       16 GETTABLEKS                       R3 R0 K6 ["Packages"]
+       18 GETTABLEKS                       R3 R3 K8 ["Rodux"]
+       20 CALL                             R2 1 1
+       21 GETIMPORT                        R3 K5 [require]
+       23 GETTABLEKS                       R4 R0 K9 ["Src"]
+       25 GETTABLEKS                       R4 R4 K10 ["Flags"]
+       27 GETTABLEKS                       R4 R4 K11 ["getFFlagVirtualFileSystem"]
+       29 CALL                             R3 1 1
+       30 GETIMPORT                        R4 K5 [require]
+       32 GETTABLEKS                       R5 R0 K9 ["Src"]
+       34 GETTABLEKS                       R5 R5 K12 ["Actions"]
+       36 GETTABLEKS                       R5 R5 K13 ["ClearAllPluginData"]
+       38 CALL                             R4 1 1
+       39 GETIMPORT                        R5 K5 [require]
+       41 GETTABLEKS                       R6 R0 K9 ["Src"]
+       43 GETTABLEKS                       R6 R6 K12 ["Actions"]
+       45 GETTABLEKS                       R6 R6 K14 ["RemovePluginData"]
+       47 CALL                             R5 1 1
+       48 GETIMPORT                        R6 K5 [require]
+       50 GETTABLEKS                       R7 R0 K9 ["Src"]
+       52 GETTABLEKS                       R7 R7 K12 ["Actions"]
+       54 GETTABLEKS                       R7 R7 K15 ["SetLoadedPluginData"]
+       56 CALL                             R6 1 1
+       57 GETIMPORT                        R7 K5 [require]
+       59 GETTABLEKS                       R8 R0 K9 ["Src"]
+       61 GETTABLEKS                       R8 R8 K12 ["Actions"]
+       63 GETTABLEKS                       R8 R8 K16 ["SetPluginEnabledState"]
+       65 CALL                             R7 1 1
+       66 GETIMPORT                        R8 K5 [require]
+       68 GETTABLEKS                       R9 R0 K9 ["Src"]
+       70 GETTABLEKS                       R9 R9 K12 ["Actions"]
+       72 GETTABLEKS                       R9 R9 K17 ["SetPluginUpdateStatus"]
+       74 CALL                             R8 1 1
+       75 GETIMPORT                        R9 K5 [require]
+       77 GETTABLEKS                       R10 R0 K9 ["Src"]
+       79 GETTABLEKS                       R10 R10 K18 ["Util"]
+       81 GETTABLEKS                       R10 R10 K19 ["Types"]
+       83 CALL                             R9 1 1
+       84 DUPCLOSURE                       R10 K20 [PROTO_0]
+       85 CAPTURE                          VAL R1
+       86 DUPCLOSURE                       R11 K21 [PROTO_1]
+       87 CAPTURE                          VAL R1
+       88 GETTABLEKS                       R12 R2 K22 ["createReducer"]
+       90 DUPTABLE                         R13 K26 [{["plugins"] = , ["localPlugins"] = }]
+       91 DUPTABLE                         R14 K28 [{"ClearAllPluginData", "RemovePluginData", "SetLoadedPluginData", "SetLoadedLocalPluginData", "SetPluginEnabledState", "SetPluginUpdateStatus"}]
+       92 DUPCLOSURE                       R15 K29 [PROTO_2]
+       93 CAPTURE                          VAL R1
+       94 SETTABLEKS                       R15 R14 K13 ["ClearAllPluginData"]
+       96 DUPCLOSURE                       R15 K30 [PROTO_3]
+       97 CAPTURE                          VAL R1
+       98 SETTABLEKS                       R15 R14 K14 ["RemovePluginData"]
+      100 DUPCLOSURE                       R15 K31 [PROTO_4]
+      101 CAPTURE                          VAL R1
+      102 CAPTURE                          VAL R11
+      103 SETTABLEKS                       R15 R14 K15 ["SetLoadedPluginData"]
+      105 DUPCLOSURE                       R15 K32 [PROTO_5]
+      106 CAPTURE                          VAL R3
+      107 CAPTURE                          VAL R1
+      108 SETTABLEKS                       R15 R14 K27 ["SetLoadedLocalPluginData"]
+      110 DUPCLOSURE                       R15 K33 [PROTO_6]
+      111 CAPTURE                          VAL R10
+      112 SETTABLEKS                       R15 R14 K16 ["SetPluginEnabledState"]
+      114 DUPCLOSURE                       R15 K34 [PROTO_7]
+      115 CAPTURE                          VAL R10
+      116 CAPTURE                          VAL R1
+      117 SETTABLEKS                       R15 R14 K17 ["SetPluginUpdateStatus"]
+      119 CALL                             R12 2 -1
+      120 RETURN                           R12 -1

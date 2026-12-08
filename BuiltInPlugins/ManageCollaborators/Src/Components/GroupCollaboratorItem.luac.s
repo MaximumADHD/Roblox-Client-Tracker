@@ -382,83 +382,81 @@ PROTO_8:
       205 SETTABLEKS                       R3 R24 K2 ["LayoutOrder"]
       207 GETIMPORT                        R25 K52 [Enum.AutomaticSize.Y]
       209 SETTABLEKS                       R25 R24 K45 ["AutomaticSize"]
-      211 GETIMPORT                        R25 K54 [UDim2.new]
-      213 LOADN                            R26 0
-      214 GETTABLEKS                       R27 R6 K55 ["collaboratorItem"]
-      216 GETTABLEKS                       R27 R27 K56 ["groupCollaboratorItem"]
-      218 GETTABLEKS                       R27 R27 K57 ["collaboratorItemOffset"]
-      220 LOADN                            R28 0
-      221 LOADN                            R29 0
-      222 CALL                             R25 4 1
-      223 SETTABLEKS                       R25 R24 K48 ["Position"]
-      225 GETTABLEKS                       R25 R6 K55 ["collaboratorItem"]
-      227 GETTABLEKS                       R25 R25 K56 ["groupCollaboratorItem"]
-      229 GETTABLEKS                       R25 R25 K58 ["size"]
-      231 SETTABLEKS                       R25 R24 K35 ["Size"]
-      233 DUPTABLE                         R25 K66 [{"UILayout", "GroupCollaborator", "Role1", "Role2", "Role3", "AdditionalRoles", "Separator"}]
-      234 GETUPVAL                         R26 1
-      235 GETTABLEKS                       R26 R26 K18 ["createElement"]
-      237 LOADK                            R27 K67 ["UIListLayout"]
-      238 DUPTABLE                         R28 K73 [{"FillDirection", "Padding", "SortOrder", "VerticalAlignment", "HorizontalAlignment"}]
-      239 GETIMPORT                        R29 K75 [Enum.FillDirection.Vertical]
-      241 SETTABLEKS                       R29 R28 K68 ["FillDirection"]
-      243 GETIMPORT                        R29 K77 [UDim.new]
-      245 LOADN                            R30 0
-      246 LOADN                            R31 0
-      247 CALL                             R29 2 1
-      248 SETTABLEKS                       R29 R28 K69 ["Padding"]
-      250 GETIMPORT                        R29 K78 [Enum.SortOrder.LayoutOrder]
-      252 SETTABLEKS                       R29 R28 K70 ["SortOrder"]
-      254 GETIMPORT                        R29 K80 [Enum.VerticalAlignment.Top]
-      256 SETTABLEKS                       R29 R28 K71 ["VerticalAlignment"]
-      258 GETIMPORT                        R29 K82 [Enum.HorizontalAlignment.Right]
-      260 SETTABLEKS                       R29 R28 K72 ["HorizontalAlignment"]
-      262 CALL                             R26 2 1
-      263 SETTABLEKS                       R26 R25 K59 ["UILayout"]
-      265 SETTABLEKS                       R20 R25 K60 ["GroupCollaborator"]
-      267 GETTABLEN                        R26 R17 1
-      268 SETTABLEKS                       R26 R25 K61 ["Role1"]
-      270 GETTABLEN                        R26 R17 2
-      271 SETTABLEKS                       R26 R25 K62 ["Role2"]
-      273 GETTABLEN                        R26 R17 3
-      274 SETTABLEKS                       R26 R25 K63 ["Role3"]
-      276 LENGTH                           R27 R18
-      277 LOADN                            R28 0
-      278 JUMPIFNOTLT                      R28 R27 ; [+38]
-      280 GETUPVAL                         R26 1
-      281 GETTABLEKS                       R26 R26 K18 ["createElement"]
-      283 GETUPVAL                         R27 9
-      284 DUPTABLE                         R28 K92 [{["Expanded"], ["OnExpandedChanged"], ["HeaderComponent"], ["LayoutOrder"] = 4, ["ContentPadding"] = 0, ["ContentSpacing"] = 0, ["PutHeaderLast"], ["Size"], ["HorizontalAlignment"], ["Style"] = "Arrowless"}]
-      285 GETTABLEKS                       R29 R0 K93 ["state"]
-      287 GETTABLEKS                       R29 R29 K94 ["expanded"]
-      289 SETTABLEKS                       R29 R28 K83 ["Expanded"]
-      291 DUPCLOSURE                       R29 K95 [PROTO_7]
-      292 SETTABLEKS                       R29 R28 K84 ["OnExpandedChanged"]
-      294 SETTABLEKS                       R21 R28 K85 ["HeaderComponent"]
-      296 GETTABLEKS                       R29 R0 K93 ["state"]
-      298 GETTABLEKS                       R29 R29 K94 ["expanded"]
-      300 SETTABLEKS                       R29 R28 K89 ["PutHeaderLast"]
-      302 GETTABLEKS                       R29 R6 K55 ["collaboratorItem"]
-      304 GETTABLEKS                       R29 R29 K56 ["groupCollaboratorItem"]
-      306 GETTABLEKS                       R29 R29 K96 ["expandablePaneSize"]
-      308 SETTABLEKS                       R29 R28 K35 ["Size"]
-      310 GETIMPORT                        R29 K82 [Enum.HorizontalAlignment.Right]
-      312 SETTABLEKS                       R29 R28 K72 ["HorizontalAlignment"]
-      314 MOVE                             R29 R18
-      315 CALL                             R26 3 1
-      316 JUMP                             ; [+1]
-      317 LOADNIL                          R26
-      318 SETTABLEKS                       R26 R25 K64 ["AdditionalRoles"]
-      320 NOT                              R26 R15
-      321 JUMPIFNOT                        R26 ; [+6]
-      322 GETUPVAL                         R26 1
-      323 GETTABLEKS                       R26 R26 K18 ["createElement"]
-      325 GETUPVAL                         R27 10
-      326 DUPTABLE                         R28 K98 [{["LayoutOrder"] = 5}]
-      327 CALL                             R26 2 1
-      328 SETTABLEKS                       R26 R25 K65 ["Separator"]
-      330 CALL                             R22 3 -1
-      331 RETURN                           R22 -1
+      211 GETIMPORT                        R25 K54 [UDim2.fromOffset]
+      213 GETTABLEKS                       R26 R6 K55 ["collaboratorItem"]
+      215 GETTABLEKS                       R26 R26 K56 ["groupCollaboratorItem"]
+      217 GETTABLEKS                       R26 R26 K57 ["collaboratorItemOffset"]
+      219 LOADN                            R27 0
+      220 CALL                             R25 2 1
+      221 SETTABLEKS                       R25 R24 K48 ["Position"]
+      223 GETTABLEKS                       R25 R6 K55 ["collaboratorItem"]
+      225 GETTABLEKS                       R25 R25 K56 ["groupCollaboratorItem"]
+      227 GETTABLEKS                       R25 R25 K58 ["size"]
+      229 SETTABLEKS                       R25 R24 K35 ["Size"]
+      231 DUPTABLE                         R25 K66 [{"UILayout", "GroupCollaborator", "Role1", "Role2", "Role3", "AdditionalRoles", "Separator"}]
+      232 GETUPVAL                         R26 1
+      233 GETTABLEKS                       R26 R26 K18 ["createElement"]
+      235 LOADK                            R27 K67 ["UIListLayout"]
+      236 DUPTABLE                         R28 K73 [{"FillDirection", "Padding", "SortOrder", "VerticalAlignment", "HorizontalAlignment"}]
+      237 GETIMPORT                        R29 K75 [Enum.FillDirection.Vertical]
+      239 SETTABLEKS                       R29 R28 K68 ["FillDirection"]
+      241 GETIMPORT                        R29 K78 [UDim.new]
+      243 LOADN                            R30 0
+      244 LOADN                            R31 0
+      245 CALL                             R29 2 1
+      246 SETTABLEKS                       R29 R28 K69 ["Padding"]
+      248 GETIMPORT                        R29 K79 [Enum.SortOrder.LayoutOrder]
+      250 SETTABLEKS                       R29 R28 K70 ["SortOrder"]
+      252 GETIMPORT                        R29 K81 [Enum.VerticalAlignment.Top]
+      254 SETTABLEKS                       R29 R28 K71 ["VerticalAlignment"]
+      256 GETIMPORT                        R29 K83 [Enum.HorizontalAlignment.Right]
+      258 SETTABLEKS                       R29 R28 K72 ["HorizontalAlignment"]
+      260 CALL                             R26 2 1
+      261 SETTABLEKS                       R26 R25 K59 ["UILayout"]
+      263 SETTABLEKS                       R20 R25 K60 ["GroupCollaborator"]
+      265 GETTABLEN                        R26 R17 1
+      266 SETTABLEKS                       R26 R25 K61 ["Role1"]
+      268 GETTABLEN                        R26 R17 2
+      269 SETTABLEKS                       R26 R25 K62 ["Role2"]
+      271 GETTABLEN                        R26 R17 3
+      272 SETTABLEKS                       R26 R25 K63 ["Role3"]
+      274 LENGTH                           R27 R18
+      275 LOADN                            R28 0
+      276 JUMPIFNOTLT                      R28 R27 ; [+38]
+      278 GETUPVAL                         R26 1
+      279 GETTABLEKS                       R26 R26 K18 ["createElement"]
+      281 GETUPVAL                         R27 9
+      282 DUPTABLE                         R28 K93 [{["Expanded"], ["OnExpandedChanged"], ["HeaderComponent"], ["LayoutOrder"] = 4, ["ContentPadding"] = 0, ["ContentSpacing"] = 0, ["PutHeaderLast"], ["Size"], ["HorizontalAlignment"], ["Style"] = "Arrowless"}]
+      283 GETTABLEKS                       R29 R0 K94 ["state"]
+      285 GETTABLEKS                       R29 R29 K95 ["expanded"]
+      287 SETTABLEKS                       R29 R28 K84 ["Expanded"]
+      289 DUPCLOSURE                       R29 K96 [PROTO_7]
+      290 SETTABLEKS                       R29 R28 K85 ["OnExpandedChanged"]
+      292 SETTABLEKS                       R21 R28 K86 ["HeaderComponent"]
+      294 GETTABLEKS                       R29 R0 K94 ["state"]
+      296 GETTABLEKS                       R29 R29 K95 ["expanded"]
+      298 SETTABLEKS                       R29 R28 K90 ["PutHeaderLast"]
+      300 GETTABLEKS                       R29 R6 K55 ["collaboratorItem"]
+      302 GETTABLEKS                       R29 R29 K56 ["groupCollaboratorItem"]
+      304 GETTABLEKS                       R29 R29 K97 ["expandablePaneSize"]
+      306 SETTABLEKS                       R29 R28 K35 ["Size"]
+      308 GETIMPORT                        R29 K83 [Enum.HorizontalAlignment.Right]
+      310 SETTABLEKS                       R29 R28 K72 ["HorizontalAlignment"]
+      312 MOVE                             R29 R18
+      313 CALL                             R26 3 1
+      314 JUMP                             ; [+1]
+      315 LOADNIL                          R26
+      316 SETTABLEKS                       R26 R25 K64 ["AdditionalRoles"]
+      318 NOT                              R26 R15
+      319 JUMPIFNOT                        R26 ; [+6]
+      320 GETUPVAL                         R26 1
+      321 GETTABLEKS                       R26 R26 K18 ["createElement"]
+      323 GETUPVAL                         R27 10
+      324 DUPTABLE                         R28 K99 [{["LayoutOrder"] = 5}]
+      325 CALL                             R26 2 1
+      326 SETTABLEKS                       R26 R25 K65 ["Separator"]
+      328 CALL                             R22 3 -1
+      329 RETURN                           R22 -1
 
 PROTO_9:
         0 DUPTABLE                         R2 K5 [{"IsOwner", "GroupRolesets", "GroupName", "CurrentPermission", "GroupRolePermissions"}]

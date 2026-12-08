@@ -236,36 +236,34 @@ PROTO_10:
       201 GETTABLEKS                       R30 R30 K5 ["createElement"]
       203 LOADK                            R31 K52 ["TextLabel"]
       204 DUPTABLE                         R32 K71 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["Text"], ["TextColor3"], ["Font"], ["TextSize"], ["TextXAlignment"], ["TextYAlignment"], ["ClipsDescendants"] = True, ["ZIndex"] = 3}]
-      205 GETIMPORT                        R33 K36 [UDim2.new]
-      207 LOADN                            R34 0
-      208 MOVE                             R35 R5
-      209 LOADN                            R36 0
-      210 LOADN                            R37 0
-      211 CALL                             R33 4 1
-      212 SETTABLEKS                       R33 R32 K59 ["Position"]
-      214 GETIMPORT                        R33 K36 [UDim2.new]
-      216 LOADN                            R34 1
-      217 MINUS                            R35 R5
-      218 LOADN                            R36 1
-      219 LOADN                            R37 0
-      220 CALL                             R33 4 1
-      221 SETTABLEKS                       R33 R32 K38 ["Size"]
-      223 SETTABLEKS                       R22 R32 K62 ["Text"]
-      225 SETTABLEKS                       R21 R32 K63 ["TextColor3"]
-      227 GETUPVAL                         R33 3
-      228 GETTABLEKS                       R33 R33 K72 ["FONT"]
-      230 SETTABLEKS                       R33 R32 K64 ["Font"]
-      232 SETTABLEKS                       R7 R32 K65 ["TextSize"]
-      234 GETIMPORT                        R33 K74 [Enum.TextXAlignment.Left]
-      236 SETTABLEKS                       R33 R32 K66 ["TextXAlignment"]
-      238 GETIMPORT                        R33 K76 [Enum.TextYAlignment.Center]
-      240 SETTABLEKS                       R33 R32 K67 ["TextYAlignment"]
-      242 CALL                             R30 2 1
-      243 SETTABLEKS                       R30 R29 K52 ["TextLabel"]
-      245 CALL                             R26 3 1
-      246 SETTABLE                         R26 R14 R25
-      247 FORGLOOP                         R15 2 [inext] ; [-220]
-      249 RETURN                           R14 1
+      205 GETIMPORT                        R33 K73 [UDim2.fromOffset]
+      207 MOVE                             R34 R5
+      208 LOADN                            R35 0
+      209 CALL                             R33 2 1
+      210 SETTABLEKS                       R33 R32 K59 ["Position"]
+      212 GETIMPORT                        R33 K36 [UDim2.new]
+      214 LOADN                            R34 1
+      215 MINUS                            R35 R5
+      216 LOADN                            R36 1
+      217 LOADN                            R37 0
+      218 CALL                             R33 4 1
+      219 SETTABLEKS                       R33 R32 K38 ["Size"]
+      221 SETTABLEKS                       R22 R32 K62 ["Text"]
+      223 SETTABLEKS                       R21 R32 K63 ["TextColor3"]
+      225 GETUPVAL                         R33 3
+      226 GETTABLEKS                       R33 R33 K74 ["FONT"]
+      228 SETTABLEKS                       R33 R32 K64 ["Font"]
+      230 SETTABLEKS                       R7 R32 K65 ["TextSize"]
+      232 GETIMPORT                        R33 K76 [Enum.TextXAlignment.Left]
+      234 SETTABLEKS                       R33 R32 K66 ["TextXAlignment"]
+      236 GETIMPORT                        R33 K78 [Enum.TextYAlignment.Center]
+      238 SETTABLEKS                       R33 R32 K67 ["TextYAlignment"]
+      240 CALL                             R30 2 1
+      241 SETTABLEKS                       R30 R29 K52 ["TextLabel"]
+      243 CALL                             R26 3 1
+      244 SETTABLE                         R26 R14 R25
+      245 FORGLOOP                         R15 2 [inext] ; [-218]
+      247 RETURN                           R14 1
 
 PROTO_11:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
@@ -341,55 +339,45 @@ PROTO_11:
       106 GETTABLEKS                       R28 R28 K28 ["createElement"]
       108 GETUPVAL                         R29 3
       109 DUPTABLE                         R30 K40 [{["Position"], ["Size"], ["CanvasSize"], ["ZIndex"] = 1}]
-      110 GETIMPORT                        R31 K43 [UDim2.new]
-      112 LOADN                            R32 0
-      113 MOVE                             R33 R5
-      114 LOADN                            R34 0
-      115 MOVE                             R35 R6
-      116 CALL                             R31 4 1
-      117 SETTABLEKS                       R31 R30 K35 ["Position"]
-      119 GETIMPORT                        R31 K43 [UDim2.new]
-      121 LOADN                            R32 0
-      122 MOVE                             R33 R7
-      123 LOADN                            R34 0
-      124 MOVE                             R35 R22
-      125 CALL                             R31 4 1
-      126 SETTABLEKS                       R31 R30 K36 ["Size"]
-      128 GETIMPORT                        R31 K43 [UDim2.new]
-      130 LOADN                            R32 0
-      131 LOADN                            R33 0
-      132 LOADN                            R34 0
-      133 MUL                              R35 R9 R11
-      134 CALL                             R31 4 1
-      135 SETTABLEKS                       R31 R30 K37 ["CanvasSize"]
-      137 MOVE                             R31 R23
-      138 CALL                             R28 3 1
-      139 SETTABLEKS                       R28 R27 K32 ["StyledScrollingFrame"]
-      141 GETUPVAL                         R28 1
-      142 GETTABLEKS                       R28 R28 K28 ["createElement"]
-      144 GETUPVAL                         R29 4
-      145 DUPTABLE                         R30 K47 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["ZIndex"] = 2, ["BorderColor3"]}]
-      146 GETIMPORT                        R31 K43 [UDim2.new]
-      148 LOADN                            R32 0
-      149 MOVE                             R33 R5
-      150 LOADN                            R34 0
-      151 MOVE                             R35 R6
-      152 CALL                             R31 4 1
-      153 SETTABLEKS                       R31 R30 K35 ["Position"]
-      155 GETIMPORT                        R31 K43 [UDim2.new]
-      157 LOADN                            R32 0
-      158 MOVE                             R33 R7
-      159 LOADN                            R34 0
-      160 MOVE                             R35 R22
-      161 CALL                             R31 4 1
-      162 SETTABLEKS                       R31 R30 K36 ["Size"]
-      164 GETTABLEKS                       R31 R19 K48 ["dropdownFrame"]
-      166 GETTABLEKS                       R31 R31 K49 ["borderColor"]
-      168 SETTABLEKS                       R31 R30 K46 ["BorderColor3"]
-      170 CALL                             R28 2 1
-      171 SETTABLEKS                       R28 R27 K33 ["DropDownContainer"]
-      173 CALL                             R24 3 -1
-      174 RETURN                           R24 -1
+      110 GETIMPORT                        R31 K43 [UDim2.fromOffset]
+      112 MOVE                             R32 R5
+      113 MOVE                             R33 R6
+      114 CALL                             R31 2 1
+      115 SETTABLEKS                       R31 R30 K35 ["Position"]
+      117 GETIMPORT                        R31 K43 [UDim2.fromOffset]
+      119 MOVE                             R32 R7
+      120 MOVE                             R33 R22
+      121 CALL                             R31 2 1
+      122 SETTABLEKS                       R31 R30 K36 ["Size"]
+      124 GETIMPORT                        R31 K43 [UDim2.fromOffset]
+      126 LOADN                            R32 0
+      127 MUL                              R33 R9 R11
+      128 CALL                             R31 2 1
+      129 SETTABLEKS                       R31 R30 K37 ["CanvasSize"]
+      131 MOVE                             R31 R23
+      132 CALL                             R28 3 1
+      133 SETTABLEKS                       R28 R27 K32 ["StyledScrollingFrame"]
+      135 GETUPVAL                         R28 1
+      136 GETTABLEKS                       R28 R28 K28 ["createElement"]
+      138 GETUPVAL                         R29 4
+      139 DUPTABLE                         R30 K47 [{["Position"], ["Size"], ["BackgroundTransparency"] = 1, ["ZIndex"] = 2, ["BorderColor3"]}]
+      140 GETIMPORT                        R31 K43 [UDim2.fromOffset]
+      142 MOVE                             R32 R5
+      143 MOVE                             R33 R6
+      144 CALL                             R31 2 1
+      145 SETTABLEKS                       R31 R30 K35 ["Position"]
+      147 GETIMPORT                        R31 K43 [UDim2.fromOffset]
+      149 MOVE                             R32 R7
+      150 MOVE                             R33 R22
+      151 CALL                             R31 2 1
+      152 SETTABLEKS                       R31 R30 K36 ["Size"]
+      154 GETTABLEKS                       R31 R19 K48 ["dropdownFrame"]
+      156 GETTABLEKS                       R31 R31 K49 ["borderColor"]
+      158 SETTABLEKS                       R31 R30 K46 ["BorderColor3"]
+      160 CALL                             R28 2 1
+      161 SETTABLEKS                       R28 R27 K33 ["DropDownContainer"]
+      163 CALL                             R24 3 -1
+      164 RETURN                           R24 -1
 
 MAIN:
         0 PREPVARARGS                      0

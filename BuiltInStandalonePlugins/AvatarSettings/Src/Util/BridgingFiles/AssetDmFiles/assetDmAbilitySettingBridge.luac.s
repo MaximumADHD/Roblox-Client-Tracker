@@ -22,100 +22,110 @@ PROTO_1:
        16 GETUPVAL                         R6 2
        17 GETTABLEKS                       R6 R6 K7 ["characterControllerModeSetting"]
        19 CALL                             R3 3 0
-       20 GETUPVAL                         R3 1
-       21 MOVE                             R4 R0
-       22 DUPTABLE                         R5 K9 [{["ruleInstance"], ["property"] = "EnableRunning"}]
-       23 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-       25 GETUPVAL                         R6 2
-       26 GETTABLEKS                       R6 R6 K10 ["defaultAbilitiesEnableRunningSetting"]
-       28 CALL                             R3 3 0
-       29 GETUPVAL                         R3 1
-       30 MOVE                             R4 R0
-       31 DUPTABLE                         R5 K12 [{["ruleInstance"], ["property"] = "EnableJumping"}]
-       32 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-       34 GETUPVAL                         R6 2
-       35 GETTABLEKS                       R6 R6 K13 ["defaultAbilitiesEnableJumpingSetting"]
-       37 CALL                             R3 3 0
-       38 GETUPVAL                         R3 1
-       39 MOVE                             R4 R0
-       40 DUPTABLE                         R5 K15 [{["ruleInstance"], ["property"] = "EnableSitting"}]
-       41 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-       43 GETUPVAL                         R6 2
-       44 GETTABLEKS                       R6 R6 K16 ["defaultAbilitiesEnableSittingSetting"]
-       46 CALL                             R3 3 0
-       47 GETUPVAL                         R3 1
-       48 MOVE                             R4 R0
-       49 DUPTABLE                         R5 K18 [{["ruleInstance"], ["property"] = "EnableFallingDown"}]
-       50 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-       52 GETUPVAL                         R6 2
-       53 GETTABLEKS                       R6 R6 K19 ["defaultAbilitiesEnableFallingDownSetting"]
-       55 CALL                             R3 3 0
-       56 GETUPVAL                         R3 1
-       57 MOVE                             R4 R0
-       58 DUPTABLE                         R5 K21 [{["ruleInstance"], ["property"] = "EnableGettingUp"}]
-       59 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-       61 GETUPVAL                         R6 2
-       62 GETTABLEKS                       R6 R6 K22 ["defaultAbilitiesEnableGettingUpSetting"]
-       64 CALL                             R3 3 0
-       65 GETUPVAL                         R3 1
-       66 MOVE                             R4 R0
-       67 DUPTABLE                         R5 K24 [{["ruleInstance"], ["property"] = "EnableClimbing"}]
-       68 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-       70 GETUPVAL                         R6 2
-       71 GETTABLEKS                       R6 R6 K25 ["defaultAbilitiesEnableClimbingSetting"]
-       73 CALL                             R3 3 0
-       74 GETUPVAL                         R3 1
-       75 MOVE                             R4 R0
-       76 DUPTABLE                         R5 K27 [{["ruleInstance"], ["property"] = "EnableSwimming"}]
-       77 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-       79 GETUPVAL                         R6 2
-       80 GETTABLEKS                       R6 R6 K28 ["defaultAbilitiesEnableSwimmingSetting"]
-       82 CALL                             R3 3 0
-       83 GETUPVAL                         R3 3
-       84 CALL                             R3 0 1
-       85 JUMPIFNOT                        R3 ; [+18]
+       20 GETUPVAL                         R3 3
+       21 CALL                             R3 0 1
+       22 JUMPIFNOT                        R3 ; [+9]
+       23 GETUPVAL                         R3 1
+       24 MOVE                             R4 R0
+       25 DUPTABLE                         R5 K9 [{["ruleInstance"], ["property"] = "HighFidelityMotionEnabled"}]
+       26 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+       28 GETUPVAL                         R6 2
+       29 GETTABLEKS                       R6 R6 K10 ["highFidelityMotionEnabledSetting"]
+       31 CALL                             R3 3 0
+       32 GETUPVAL                         R3 1
+       33 MOVE                             R4 R0
+       34 DUPTABLE                         R5 K12 [{["ruleInstance"], ["property"] = "EnableRunning"}]
+       35 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+       37 GETUPVAL                         R6 2
+       38 GETTABLEKS                       R6 R6 K13 ["defaultAbilitiesEnableRunningSetting"]
+       40 CALL                             R3 3 0
+       41 GETUPVAL                         R3 1
+       42 MOVE                             R4 R0
+       43 DUPTABLE                         R5 K15 [{["ruleInstance"], ["property"] = "EnableJumping"}]
+       44 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+       46 GETUPVAL                         R6 2
+       47 GETTABLEKS                       R6 R6 K16 ["defaultAbilitiesEnableJumpingSetting"]
+       49 CALL                             R3 3 0
+       50 GETUPVAL                         R3 1
+       51 MOVE                             R4 R0
+       52 DUPTABLE                         R5 K18 [{["ruleInstance"], ["property"] = "EnableSitting"}]
+       53 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+       55 GETUPVAL                         R6 2
+       56 GETTABLEKS                       R6 R6 K19 ["defaultAbilitiesEnableSittingSetting"]
+       58 CALL                             R3 3 0
+       59 GETUPVAL                         R3 1
+       60 MOVE                             R4 R0
+       61 DUPTABLE                         R5 K21 [{["ruleInstance"], ["property"] = "EnableFallingDown"}]
+       62 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+       64 GETUPVAL                         R6 2
+       65 GETTABLEKS                       R6 R6 K22 ["defaultAbilitiesEnableFallingDownSetting"]
+       67 CALL                             R3 3 0
+       68 GETUPVAL                         R3 1
+       69 MOVE                             R4 R0
+       70 DUPTABLE                         R5 K24 [{["ruleInstance"], ["property"] = "EnableGettingUp"}]
+       71 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+       73 GETUPVAL                         R6 2
+       74 GETTABLEKS                       R6 R6 K25 ["defaultAbilitiesEnableGettingUpSetting"]
+       76 CALL                             R3 3 0
+       77 GETUPVAL                         R3 1
+       78 MOVE                             R4 R0
+       79 DUPTABLE                         R5 K27 [{["ruleInstance"], ["property"] = "EnableClimbing"}]
+       80 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+       82 GETUPVAL                         R6 2
+       83 GETTABLEKS                       R6 R6 K28 ["defaultAbilitiesEnableClimbingSetting"]
+       85 CALL                             R3 3 0
        86 GETUPVAL                         R3 1
        87 MOVE                             R4 R0
-       88 DUPTABLE                         R5 K30 [{["ruleInstance"], ["property"] = "EnableCrouching"}]
+       88 DUPTABLE                         R5 K30 [{["ruleInstance"], ["property"] = "EnableSwimming"}]
        89 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
        91 GETUPVAL                         R6 2
-       92 GETTABLEKS                       R6 R6 K31 ["defaultAbilitiesEnableCrouchingSetting"]
+       92 GETTABLEKS                       R6 R6 K31 ["defaultAbilitiesEnableSwimmingSetting"]
        94 CALL                             R3 3 0
-       95 GETUPVAL                         R3 1
-       96 MOVE                             R4 R0
-       97 DUPTABLE                         R5 K33 [{["ruleInstance"], ["property"] = "EnableSprinting"}]
-       98 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-      100 GETUPVAL                         R6 2
-      101 GETTABLEKS                       R6 R6 K34 ["defaultAbilitiesEnableSprintingSetting"]
-      103 CALL                             R3 3 0
-      104 GETUPVAL                         R3 4
-      105 CALL                             R3 0 1
-      106 JUMPIFNOT                        R3 ; [+9]
+       95 GETUPVAL                         R3 4
+       96 CALL                             R3 0 1
+       97 JUMPIFNOT                        R3 ; [+18]
+       98 GETUPVAL                         R3 1
+       99 MOVE                             R4 R0
+      100 DUPTABLE                         R5 K33 [{["ruleInstance"], ["property"] = "EnableCrouching"}]
+      101 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+      103 GETUPVAL                         R6 2
+      104 GETTABLEKS                       R6 R6 K34 ["defaultAbilitiesEnableCrouchingSetting"]
+      106 CALL                             R3 3 0
       107 GETUPVAL                         R3 1
       108 MOVE                             R4 R0
-      109 DUPTABLE                         R5 K36 [{["ruleInstance"], ["property"] = "EnableTurning"}]
+      109 DUPTABLE                         R5 K36 [{["ruleInstance"], ["property"] = "EnableSprinting"}]
       110 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
       112 GETUPVAL                         R6 2
-      113 GETTABLEKS                       R6 R6 K37 ["defaultAbilitiesEnableTurningSetting"]
+      113 GETTABLEKS                       R6 R6 K37 ["defaultAbilitiesEnableSprintingSetting"]
       115 CALL                             R3 3 0
       116 GETUPVAL                         R3 5
       117 CALL                             R3 0 1
-      118 JUMPIFNOT                        R3 ; [+18]
+      118 JUMPIFNOT                        R3 ; [+9]
       119 GETUPVAL                         R3 1
       120 MOVE                             R4 R0
-      121 DUPTABLE                         R5 K39 [{["ruleInstance"], ["property"] = "EnableHolding"}]
+      121 DUPTABLE                         R5 K39 [{["ruleInstance"], ["property"] = "EnableTurning"}]
       122 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
       124 GETUPVAL                         R6 2
-      125 GETTABLEKS                       R6 R6 K40 ["defaultAbilitiesEnableHoldingSetting"]
+      125 GETTABLEKS                       R6 R6 K40 ["defaultAbilitiesEnableTurningSetting"]
       127 CALL                             R3 3 0
-      128 GETUPVAL                         R3 1
-      129 MOVE                             R4 R0
-      130 DUPTABLE                         R5 K42 [{["ruleInstance"], ["property"] = "EnableReaching"}]
-      131 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
-      133 GETUPVAL                         R6 2
-      134 GETTABLEKS                       R6 R6 K43 ["defaultAbilitiesEnableReachingSetting"]
-      136 CALL                             R3 3 0
-      137 RETURN                           R0 0
+      128 GETUPVAL                         R3 6
+      129 CALL                             R3 0 1
+      130 JUMPIFNOT                        R3 ; [+18]
+      131 GETUPVAL                         R3 1
+      132 MOVE                             R4 R0
+      133 DUPTABLE                         R5 K42 [{["ruleInstance"], ["property"] = "EnableHolding"}]
+      134 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+      136 GETUPVAL                         R6 2
+      137 GETTABLEKS                       R6 R6 K43 ["defaultAbilitiesEnableHoldingSetting"]
+      139 CALL                             R3 3 0
+      140 GETUPVAL                         R3 1
+      141 MOVE                             R4 R0
+      142 DUPTABLE                         R5 K45 [{["ruleInstance"], ["property"] = "EnableReaching"}]
+      143 SETTABLEKS                       R1 R5 K3 ["ruleInstance"]
+      145 GETUPVAL                         R6 2
+      146 GETTABLEKS                       R6 R6 K46 ["defaultAbilitiesEnableReachingSetting"]
+      148 CALL                             R3 3 0
+      149 RETURN                           R0 0
 
 MAIN:
         0 PREPVARARGS                      0
@@ -147,29 +157,35 @@ MAIN:
        46 GETIMPORT                        R4 K5 [require]
        48 GETTABLEKS                       R5 R0 K6 ["Src"]
        50 GETTABLEKS                       R5 R5 K13 ["Flags"]
-       52 GETTABLEKS                       R5 R5 K14 ["getFFlagAvatarSettingsCrouchSprintStrafe"]
+       52 GETTABLEKS                       R5 R5 K14 ["getEngineFeatureAvatarSettingsHighFidelityMotion"]
        54 CALL                             R4 1 1
        55 GETIMPORT                        R5 K5 [require]
        57 GETTABLEKS                       R6 R0 K6 ["Src"]
        59 GETTABLEKS                       R6 R6 K13 ["Flags"]
-       61 GETTABLEKS                       R6 R6 K15 ["getFFlagAvatarSettingsReachHold"]
+       61 GETTABLEKS                       R6 R6 K15 ["getFFlagAvatarSettingsCrouchSprintStrafe"]
        63 CALL                             R5 1 1
        64 GETIMPORT                        R6 K5 [require]
        66 GETTABLEKS                       R7 R0 K6 ["Src"]
        68 GETTABLEKS                       R7 R7 K13 ["Flags"]
-       70 GETTABLEKS                       R7 R7 K16 ["getFFlagAvatarSettingsTurning"]
+       70 GETTABLEKS                       R7 R7 K16 ["getFFlagAvatarSettingsReachHold"]
        72 CALL                             R6 1 1
        73 GETIMPORT                        R7 K5 [require]
        75 GETTABLEKS                       R8 R0 K6 ["Src"]
-       77 GETTABLEKS                       R8 R8 K7 ["Util"]
-       79 GETTABLEKS                       R8 R8 K17 ["InvokeKeys"]
+       77 GETTABLEKS                       R8 R8 K13 ["Flags"]
+       79 GETTABLEKS                       R8 R8 K17 ["getFFlagAvatarSettingsTurning"]
        81 CALL                             R7 1 1
-       82 GETTABLEKS                       R8 R1 K18 ["createInvokes"]
-       84 DUPCLOSURE                       R9 K19 [PROTO_1]
-       85 CAPTURE                          VAL R3
-       86 CAPTURE                          VAL R8
-       87 CAPTURE                          VAL R7
-       88 CAPTURE                          VAL R4
-       89 CAPTURE                          VAL R6
-       90 CAPTURE                          VAL R5
-       91 RETURN                           R9 1
+       82 GETIMPORT                        R8 K5 [require]
+       84 GETTABLEKS                       R9 R0 K6 ["Src"]
+       86 GETTABLEKS                       R9 R9 K7 ["Util"]
+       88 GETTABLEKS                       R9 R9 K18 ["InvokeKeys"]
+       90 CALL                             R8 1 1
+       91 GETTABLEKS                       R9 R1 K19 ["createInvokes"]
+       93 DUPCLOSURE                       R10 K20 [PROTO_1]
+       94 CAPTURE                          VAL R3
+       95 CAPTURE                          VAL R9
+       96 CAPTURE                          VAL R8
+       97 CAPTURE                          VAL R4
+       98 CAPTURE                          VAL R5
+       99 CAPTURE                          VAL R7
+      100 CAPTURE                          VAL R6
+      101 RETURN                           R10 1

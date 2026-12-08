@@ -69,24 +69,22 @@ PROTO_0:
       101 GETTABLEKS                       R14 R14 K10 ["createElement"]
       103 GETUPVAL                         R15 4
       104 DUPTABLE                         R16 K41 [{"Size", "Text", "TextXAlignment", "TextYAlignment"}]
-      105 GETIMPORT                        R17 K18 [UDim2.new]
+      105 GETIMPORT                        R17 K43 [UDim2.fromScale]
       107 LOADN                            R18 1
-      108 LOADN                            R19 0
-      109 LOADN                            R20 1
-      110 LOADN                            R21 0
-      111 CALL                             R17 4 1
-      112 SETTABLEKS                       R17 R16 K11 ["Size"]
-      114 SETTABLEKS                       R4 R16 K38 ["Text"]
-      116 GETIMPORT                        R17 K43 [Enum.TextXAlignment.Left]
-      118 SETTABLEKS                       R17 R16 K39 ["TextXAlignment"]
-      120 GETIMPORT                        R17 K45 [Enum.TextYAlignment.Center]
-      122 SETTABLEKS                       R17 R16 K40 ["TextYAlignment"]
-      124 CALL                             R14 2 1
-      125 SETTABLEKS                       R14 R13 K36 ["TextLabel"]
-      127 CALL                             R10 3 1
-      128 SETTABLEKS                       R10 R9 K25 ["LabelPane"]
-      130 CALL                             R6 3 -1
-      131 RETURN                           R6 -1
+      108 LOADN                            R19 1
+      109 CALL                             R17 2 1
+      110 SETTABLEKS                       R17 R16 K11 ["Size"]
+      112 SETTABLEKS                       R4 R16 K38 ["Text"]
+      114 GETIMPORT                        R17 K45 [Enum.TextXAlignment.Left]
+      116 SETTABLEKS                       R17 R16 K39 ["TextXAlignment"]
+      118 GETIMPORT                        R17 K47 [Enum.TextYAlignment.Center]
+      120 SETTABLEKS                       R17 R16 K40 ["TextYAlignment"]
+      122 CALL                             R14 2 1
+      123 SETTABLEKS                       R14 R13 K36 ["TextLabel"]
+      125 CALL                             R10 3 1
+      126 SETTABLEKS                       R10 R9 K25 ["LabelPane"]
+      128 CALL                             R6 3 -1
+      129 RETURN                           R6 -1
 
 MAIN:
         0 PREPVARARGS                      0

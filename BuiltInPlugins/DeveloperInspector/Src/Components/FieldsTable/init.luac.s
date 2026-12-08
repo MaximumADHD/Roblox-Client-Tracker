@@ -144,27 +144,25 @@ PROTO_6:
        40 GETTABLEKS                       R4 R4 K14 ["createElement"]
        42 GETUPVAL                         R5 3
        43 DUPTABLE                         R6 K24 [{["Size"], ["Expansion"], ["RootItems"], ["RowComponent"], ["GetChildren"], ["GetRowProps"], ["ScrollingDirection"], ["Style"] = "BorderBox"}]
-       44 GETIMPORT                        R7 K27 [UDim2.new]
+       44 GETIMPORT                        R7 K27 [UDim2.fromScale]
        46 LOADN                            R8 1
-       47 LOADN                            R9 0
-       48 LOADN                            R10 1
-       49 LOADN                            R11 0
-       50 CALL                             R7 4 1
-       51 SETTABLEKS                       R7 R6 K15 ["Size"]
-       53 GETTABLEKS                       R7 R0 K0 ["props"]
-       55 GETTABLEKS                       R7 R7 K16 ["Expansion"]
-       57 SETTABLEKS                       R7 R6 K16 ["Expansion"]
-       59 SETTABLEKS                       R3 R6 K17 ["RootItems"]
-       61 GETUPVAL                         R7 4
-       62 SETTABLEKS                       R7 R6 K18 ["RowComponent"]
-       64 GETUPVAL                         R7 1
-       65 SETTABLEKS                       R7 R6 K19 ["GetChildren"]
-       67 GETTABLEKS                       R7 R0 K28 ["getRowProps"]
-       69 SETTABLEKS                       R7 R6 K20 ["GetRowProps"]
-       71 GETIMPORT                        R7 K31 [Enum.ScrollingDirection.Y]
-       73 SETTABLEKS                       R7 R6 K21 ["ScrollingDirection"]
-       75 CALL                             R4 2 -1
-       76 RETURN                           R4 -1
+       47 LOADN                            R9 1
+       48 CALL                             R7 2 1
+       49 SETTABLEKS                       R7 R6 K15 ["Size"]
+       51 GETTABLEKS                       R7 R0 K0 ["props"]
+       53 GETTABLEKS                       R7 R7 K16 ["Expansion"]
+       55 SETTABLEKS                       R7 R6 K16 ["Expansion"]
+       57 SETTABLEKS                       R3 R6 K17 ["RootItems"]
+       59 GETUPVAL                         R7 4
+       60 SETTABLEKS                       R7 R6 K18 ["RowComponent"]
+       62 GETUPVAL                         R7 1
+       63 SETTABLEKS                       R7 R6 K19 ["GetChildren"]
+       65 GETTABLEKS                       R7 R0 K28 ["getRowProps"]
+       67 SETTABLEKS                       R7 R6 K20 ["GetRowProps"]
+       69 GETIMPORT                        R7 K31 [Enum.ScrollingDirection.Y]
+       71 SETTABLEKS                       R7 R6 K21 ["ScrollingDirection"]
+       73 CALL                             R4 2 -1
+       74 RETURN                           R4 -1
 
 PROTO_7:
         0 DUPTABLE                         R2 K5 [{"SelectedPath", "SelectedNodeIndex", "Root", "Selection", "Expansion"}]

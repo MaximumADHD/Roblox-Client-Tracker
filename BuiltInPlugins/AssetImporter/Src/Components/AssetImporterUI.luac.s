@@ -64,93 +64,91 @@ PROTO_0:
        91 DUPTABLE                         R14 K41 [{["LayoutOrder"] = 1, ["Layout"], ["Size"]}]
        92 GETIMPORT                        R15 K9 [Enum.FillDirection.Vertical]
        94 SETTABLEKS                       R15 R14 K4 ["Layout"]
-       96 GETIMPORT                        R15 K23 [UDim2.new]
-       98 LOADK                            R16 K42 [0.5]
-       99 LOADN                            R17 0
-      100 LOADN                            R18 1
-      101 LOADN                            R19 0
-      102 CALL                             R15 4 1
-      103 SETTABLEKS                       R15 R14 K17 ["Size"]
-      105 DUPTABLE                         R15 K45 [{"PreviewContainer", "Separator", "TreeContainer"}]
-      106 GETUPVAL                         R16 0
-      107 GETTABLEKS                       R16 R16 K3 ["createElement"]
-      109 GETUPVAL                         R17 4
-      110 DUPTABLE                         R18 K46 [{["LayoutOrder"] = 1}]
-      111 CALL                             R16 2 1
-      112 SETTABLEKS                       R16 R15 K43 ["PreviewContainer"]
-      114 GETUPVAL                         R16 0
-      115 GETTABLEKS                       R16 R16 K3 ["createElement"]
-      117 GETUPVAL                         R17 3
-      118 DUPTABLE                         R18 K29 [{["DominantAxis"], ["LayoutOrder"] = 2}]
-      119 GETIMPORT                        R19 K31 [Enum.DominantAxis.Width]
-      121 SETTABLEKS                       R19 R18 K27 ["DominantAxis"]
-      123 CALL                             R16 2 1
-      124 SETTABLEKS                       R16 R15 K38 ["Separator"]
-      126 GETUPVAL                         R16 0
-      127 GETTABLEKS                       R16 R16 K3 ["createElement"]
-      129 GETUPVAL                         R17 1
-      130 DUPTABLE                         R18 K47 [{["LayoutOrder"] = 3, ["Size"]}]
-      131 GETIMPORT                        R19 K23 [UDim2.new]
-      133 LOADN                            R20 1
-      134 LOADN                            R21 0
-      135 GETTABLEKS                       R22 R3 K48 ["PreviewRatio"]
-      137 LOADN                            R23 -1
-      138 CALL                             R19 4 1
-      139 SETTABLEKS                       R19 R18 K17 ["Size"]
-      141 DUPTABLE                         R19 K50 [{"TreeView"}]
-      142 GETUPVAL                         R20 0
-      143 GETTABLEKS                       R20 R20 K3 ["createElement"]
-      145 GETUPVAL                         R21 5
-      146 DUPTABLE                         R22 K52 [{"Instances", "FileName"}]
-      147 NEWTABLE                         R23 0 1
-      149 GETTABLEKS                       R24 R1 K53 ["ImportTree"]
-      151 SETLIST                          R23 R24 1 [1]
-      153 SETTABLEKS                       R23 R22 K51 ["Instances"]
-      155 GETTABLEKS                       R24 R1 K26 ["Filename"]
-      157 ORK                              R23 R24 K25 [""]
-      158 SETTABLEKS                       R23 R22 K18 ["FileName"]
-      160 CALL                             R20 2 1
-      161 SETTABLEKS                       R20 R19 K49 ["TreeView"]
-      163 CALL                             R16 3 1
-      164 SETTABLEKS                       R16 R15 K44 ["TreeContainer"]
-      166 CALL                             R12 3 1
-      167 SETTABLEKS                       R12 R11 K37 ["LeftPanel"]
-      169 GETUPVAL                         R12 0
-      170 GETTABLEKS                       R12 R12 K3 ["createElement"]
-      172 GETUPVAL                         R13 3
-      173 DUPTABLE                         R14 K29 [{["DominantAxis"], ["LayoutOrder"] = 2}]
-      174 GETIMPORT                        R15 K55 [Enum.DominantAxis.Height]
-      176 SETTABLEKS                       R15 R14 K27 ["DominantAxis"]
-      178 CALL                             R12 2 1
-      179 SETTABLEKS                       R12 R11 K38 ["Separator"]
-      181 GETUPVAL                         R12 0
-      182 GETTABLEKS                       R12 R12 K3 ["createElement"]
-      184 GETUPVAL                         R13 1
-      185 DUPTABLE                         R14 K47 [{["LayoutOrder"] = 3, ["Size"]}]
-      186 GETIMPORT                        R15 K23 [UDim2.new]
-      188 LOADK                            R16 K42 [0.5]
-      189 LOADN                            R17 -1
-      190 LOADN                            R18 1
-      191 LOADN                            R19 0
-      192 CALL                             R15 4 1
-      193 SETTABLEKS                       R15 R14 K17 ["Size"]
-      195 DUPTABLE                         R15 K57 [{"ImportConfiguration"}]
-      196 GETUPVAL                         R16 0
-      197 GETTABLEKS                       R16 R16 K3 ["createElement"]
-      199 GETUPVAL                         R17 6
-      200 DUPTABLE                         R18 K60 [{"ImportItem", "AssetImportSession"}]
-      201 GETTABLEKS                       R19 R1 K61 ["SelectedImportItem"]
-      203 SETTABLEKS                       R19 R18 K58 ["ImportItem"]
-      205 GETTABLEKS                       R19 R1 K59 ["AssetImportSession"]
-      207 SETTABLEKS                       R19 R18 K59 ["AssetImportSession"]
-      209 CALL                             R16 2 1
-      210 SETTABLEKS                       R16 R15 K56 ["ImportConfiguration"]
-      212 CALL                             R12 3 1
-      213 SETTABLEKS                       R12 R11 K39 ["RightPanel"]
-      215 CALL                             R8 3 1
-      216 SETTABLEKS                       R8 R7 K12 ["BottomPanel"]
-      218 CALL                             R4 3 -1
-      219 RETURN                           R4 -1
+       96 GETIMPORT                        R15 K43 [UDim2.fromScale]
+       98 LOADK                            R16 K44 [0.5]
+       99 LOADN                            R17 1
+      100 CALL                             R15 2 1
+      101 SETTABLEKS                       R15 R14 K17 ["Size"]
+      103 DUPTABLE                         R15 K47 [{"PreviewContainer", "Separator", "TreeContainer"}]
+      104 GETUPVAL                         R16 0
+      105 GETTABLEKS                       R16 R16 K3 ["createElement"]
+      107 GETUPVAL                         R17 4
+      108 DUPTABLE                         R18 K48 [{["LayoutOrder"] = 1}]
+      109 CALL                             R16 2 1
+      110 SETTABLEKS                       R16 R15 K45 ["PreviewContainer"]
+      112 GETUPVAL                         R16 0
+      113 GETTABLEKS                       R16 R16 K3 ["createElement"]
+      115 GETUPVAL                         R17 3
+      116 DUPTABLE                         R18 K29 [{["DominantAxis"], ["LayoutOrder"] = 2}]
+      117 GETIMPORT                        R19 K31 [Enum.DominantAxis.Width]
+      119 SETTABLEKS                       R19 R18 K27 ["DominantAxis"]
+      121 CALL                             R16 2 1
+      122 SETTABLEKS                       R16 R15 K38 ["Separator"]
+      124 GETUPVAL                         R16 0
+      125 GETTABLEKS                       R16 R16 K3 ["createElement"]
+      127 GETUPVAL                         R17 1
+      128 DUPTABLE                         R18 K49 [{["LayoutOrder"] = 3, ["Size"]}]
+      129 GETIMPORT                        R19 K23 [UDim2.new]
+      131 LOADN                            R20 1
+      132 LOADN                            R21 0
+      133 GETTABLEKS                       R22 R3 K50 ["PreviewRatio"]
+      135 LOADN                            R23 -1
+      136 CALL                             R19 4 1
+      137 SETTABLEKS                       R19 R18 K17 ["Size"]
+      139 DUPTABLE                         R19 K52 [{"TreeView"}]
+      140 GETUPVAL                         R20 0
+      141 GETTABLEKS                       R20 R20 K3 ["createElement"]
+      143 GETUPVAL                         R21 5
+      144 DUPTABLE                         R22 K54 [{"Instances", "FileName"}]
+      145 NEWTABLE                         R23 0 1
+      147 GETTABLEKS                       R24 R1 K55 ["ImportTree"]
+      149 SETLIST                          R23 R24 1 [1]
+      151 SETTABLEKS                       R23 R22 K53 ["Instances"]
+      153 GETTABLEKS                       R24 R1 K26 ["Filename"]
+      155 ORK                              R23 R24 K25 [""]
+      156 SETTABLEKS                       R23 R22 K18 ["FileName"]
+      158 CALL                             R20 2 1
+      159 SETTABLEKS                       R20 R19 K51 ["TreeView"]
+      161 CALL                             R16 3 1
+      162 SETTABLEKS                       R16 R15 K46 ["TreeContainer"]
+      164 CALL                             R12 3 1
+      165 SETTABLEKS                       R12 R11 K37 ["LeftPanel"]
+      167 GETUPVAL                         R12 0
+      168 GETTABLEKS                       R12 R12 K3 ["createElement"]
+      170 GETUPVAL                         R13 3
+      171 DUPTABLE                         R14 K29 [{["DominantAxis"], ["LayoutOrder"] = 2}]
+      172 GETIMPORT                        R15 K57 [Enum.DominantAxis.Height]
+      174 SETTABLEKS                       R15 R14 K27 ["DominantAxis"]
+      176 CALL                             R12 2 1
+      177 SETTABLEKS                       R12 R11 K38 ["Separator"]
+      179 GETUPVAL                         R12 0
+      180 GETTABLEKS                       R12 R12 K3 ["createElement"]
+      182 GETUPVAL                         R13 1
+      183 DUPTABLE                         R14 K49 [{["LayoutOrder"] = 3, ["Size"]}]
+      184 GETIMPORT                        R15 K23 [UDim2.new]
+      186 LOADK                            R16 K44 [0.5]
+      187 LOADN                            R17 -1
+      188 LOADN                            R18 1
+      189 LOADN                            R19 0
+      190 CALL                             R15 4 1
+      191 SETTABLEKS                       R15 R14 K17 ["Size"]
+      193 DUPTABLE                         R15 K59 [{"ImportConfiguration"}]
+      194 GETUPVAL                         R16 0
+      195 GETTABLEKS                       R16 R16 K3 ["createElement"]
+      197 GETUPVAL                         R17 6
+      198 DUPTABLE                         R18 K62 [{"ImportItem", "AssetImportSession"}]
+      199 GETTABLEKS                       R19 R1 K63 ["SelectedImportItem"]
+      201 SETTABLEKS                       R19 R18 K60 ["ImportItem"]
+      203 GETTABLEKS                       R19 R1 K61 ["AssetImportSession"]
+      205 SETTABLEKS                       R19 R18 K61 ["AssetImportSession"]
+      207 CALL                             R16 2 1
+      208 SETTABLEKS                       R16 R15 K58 ["ImportConfiguration"]
+      210 CALL                             R12 3 1
+      211 SETTABLEKS                       R12 R11 K39 ["RightPanel"]
+      213 CALL                             R8 3 1
+      214 SETTABLEKS                       R8 R7 K12 ["BottomPanel"]
+      216 CALL                             R4 3 -1
+      217 RETURN                           R4 -1
 
 PROTO_1:
         0 DUPTABLE                         R1 K4 [{"AssetImportSession", "ImportTree", "Filename", "SelectedImportItem"}]

@@ -66,13 +66,21 @@ PROTO_3:
         8 RETURN                           R0 -1
 
 PROTO_4:
+        0 DUPTABLE                         R0 K2 [{"entryPoint", "dontShowAgainVariant"}]
+        1 GETUPVAL                         R1 0
+        2 SETTABLEKS                       R1 R0 K0 ["entryPoint"]
+        4 GETUPVAL                         R1 1
+        5 SETTABLEKS                       R1 R0 K1 ["dontShowAgainVariant"]
+        7 RETURN                           R0 1
+
+PROTO_5:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["props"]
         3 GETTABLEKS                       R0 R0 K1 ["OnCloseRequested"]
         5 CALL                             R0 0 0
         6 RETURN                           R0 0
 
-PROTO_5:
+PROTO_6:
         0 GETUPVAL                         R2 0
         1 GETTABLEKS                       R2 R2 K0 ["props"]
         3 GETTABLEKS                       R2 R2 K1 ["OnContentSizeRequested"]
@@ -81,7 +89,16 @@ PROTO_5:
         7 CALL                             R2 2 0
         8 RETURN                           R0 0
 
-PROTO_6:
+PROTO_7:
+        0 GETUPVAL                         R1 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["state"]
+        4 GETTABLEKS                       R2 R2 K1 ["universeId"]
+        6 MOVE                             R3 R0
+        7 CALL                             R1 2 0
+        8 RETURN                           R0 0
+
+PROTO_8:
         0 GETUPVAL                         R1 0
         1 GETTABLEKS                       R1 R1 K0 ["props"]
         3 GETTABLEKS                       R1 R1 K1 ["OnStudioActionRequested"]
@@ -89,7 +106,7 @@ PROTO_6:
         6 CALL                             R1 1 0
         7 RETURN                           R0 0
 
-PROTO_7:
+PROTO_9:
         0 LOADB                            R1 1
         1 GETUPVAL                         R2 0
         2 CALL                             R2 0 1
@@ -120,23 +137,53 @@ PROTO_7:
        35 SETTABLEKS                       R3 R2 K6 ["universeId"]
        37 SETTABLEKS                       R1 R2 K7 ["isWebViewSupported"]
        39 SETTABLEKS                       R2 R0 K14 ["state"]
-       41 GETUPVAL                         R2 1
-       42 GETTABLEKS                       R2 R2 K15 ["create"]
-       44 DUPTABLE                         R3 K19 [{"onCloseRequested", "onContentSizeRequested", "onStudioActionRequested"}]
-       45 NEWCLOSURE                       R4 P1
-       46 CAPTURE                          VAL R0
-       47 SETTABLEKS                       R4 R3 K16 ["onCloseRequested"]
-       49 NEWCLOSURE                       R4 P2
-       50 CAPTURE                          VAL R0
-       51 SETTABLEKS                       R4 R3 K17 ["onContentSizeRequested"]
-       53 NEWCLOSURE                       R4 P3
-       54 CAPTURE                          VAL R0
-       55 SETTABLEKS                       R4 R3 K18 ["onStudioActionRequested"]
-       57 CALL                             R2 1 1
-       58 SETTABLEKS                       R2 R0 K20 ["eventHandlers"]
-       60 RETURN                           R0 0
+       41 LOADNIL                          R2
+       42 GETUPVAL                         R3 1
+       43 CALL                             R3 0 1
+       44 JUMPIFNOT                        R3 ; [+29]
+       45 GETTABLEKS                       R3 R0 K9 ["props"]
+       47 GETTABLEKS                       R2 R3 K15 ["OnDoNotShowPublishingModalAgainChanged"]
+       49 JUMPIFNOT                        R2 ; [+8]
+       50 NEWTABLE                         R3 0 1
+       52 GETUPVAL                         R4 2
+       53 GETTABLEKS                       R4 R4 K16 ["DontShowCapability"]
+       55 SETLIST                          R3 R4 1 [1]
+       57 JUMP                             ; [+1]
+       58 LOADNIL                          R3
+       59 SETTABLEKS                       R3 R0 K17 ["capabilities"]
+       61 GETTABLEKS                       R3 R0 K9 ["props"]
+       63 GETTABLEKS                       R3 R3 K18 ["EntryPoint"]
+       65 GETTABLEKS                       R4 R0 K9 ["props"]
+       67 GETTABLEKS                       R4 R4 K19 ["DontShowAgainVariant"]
+       69 NEWCLOSURE                       R5 P1
+       70 CAPTURE                          VAL R3
+       71 CAPTURE                          VAL R4
+       72 SETTABLEKS                       R5 R0 K20 ["getPluginMetadata"]
+       74 GETUPVAL                         R3 3
+       75 GETTABLEKS                       R3 R3 K21 ["create"]
+       77 DUPTABLE                         R4 K26 [{"onCloseRequested", "onContentSizeRequested", "onDoNotShowPublishingModalAgainChanged", "onStudioActionRequested"}]
+       78 NEWCLOSURE                       R5 P2
+       79 CAPTURE                          VAL R0
+       80 SETTABLEKS                       R5 R4 K22 ["onCloseRequested"]
+       82 NEWCLOSURE                       R5 P3
+       83 CAPTURE                          VAL R0
+       84 SETTABLEKS                       R5 R4 K23 ["onContentSizeRequested"]
+       86 JUMPIFNOT                        R2 ; [+4]
+       87 NEWCLOSURE                       R5 P4
+       88 CAPTURE                          REF R2
+       89 CAPTURE                          VAL R0
+       90 JUMP                             ; [+1]
+       91 LOADNIL                          R5
+       92 SETTABLEKS                       R5 R4 K24 ["onDoNotShowPublishingModalAgainChanged"]
+       94 NEWCLOSURE                       R5 P5
+       95 CAPTURE                          VAL R0
+       96 SETTABLEKS                       R5 R4 K25 ["onStudioActionRequested"]
+       98 CALL                             R3 1 1
+       99 SETTABLEKS                       R3 R0 K27 ["eventHandlers"]
+      101 CLOSEUPVALS                      R2
+      102 RETURN                           R0 0
 
-PROTO_8:
+PROTO_10:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["state"]
         3 GETTABLEKS                       R0 R0 K1 ["universeId"]
@@ -152,7 +199,7 @@ PROTO_8:
        21 CALL                             R0 2 0
        22 RETURN                           R0 0
 
-PROTO_9:
+PROTO_11:
         0 GETIMPORT                        R1 K1 [game]
         2 LOADK                            R3 K2 ["GameId"]
         3 NAMECALL                         R1 R1 K3 ["GetPropertyChangedSignal"]
@@ -164,7 +211,7 @@ PROTO_9:
        11 SETTABLEKS                       R1 R0 K5 ["gameIdConnection"]
        13 RETURN                           R0 0
 
-PROTO_10:
+PROTO_12:
         0 GETTABLEKS                       R1 R0 K0 ["gameIdConnection"]
         2 JUMPIFNOT                        R1 ; [+5]
         3 GETTABLEKS                       R1 R0 K0 ["gameIdConnection"]
@@ -172,7 +219,7 @@ PROTO_10:
         7 CALL                             R1 1 0
         8 RETURN                           R0 0
 
-PROTO_11:
+PROTO_13:
         0 GETUPVAL                         R0 0
         1 GETUPVAL                         R2 1
         2 GETUPVAL                         R3 2
@@ -183,7 +230,7 @@ PROTO_11:
        10 CALL                             R0 -1 0
        11 RETURN                           R0 0
 
-PROTO_12:
+PROTO_14:
         0 GETTABLEKS                       R1 R0 K0 ["props"]
         2 GETTABLEKS                       R2 R1 K1 ["Localization"]
         4 GETTABLEKS                       R3 R0 K2 ["state"]
@@ -261,12 +308,12 @@ PROTO_12:
       102 GETUPVAL                         R5 4
       103 GETTABLEKS                       R5 R5 K21 ["createElement"]
       105 GETUPVAL                         R6 7
-      106 DUPTABLE                         R7 K46 [{["Plugin"], ["PluginManagerComponent"], ["WebViewManagerContext"], ["Url"], ["analyticsContext"], ["offsetHeight"] = 0, ["initAutoRetryMaxAttempts"], ["eventHandlers"], ["retryTitle"], ["retryButtonText"], ["OnErrorSecondaryActionClicked"], ["errorSecondaryActionText"]}]
+      106 DUPTABLE                         R7 K48 [{["Plugin"], ["PluginManagerComponent"], ["WebViewManagerContext"], ["Url"], ["analyticsContext"], ["offsetHeight"] = 0, ["initAutoRetryMaxAttempts"], ["eventHandlers"], ["capabilities"], ["getPluginMetadata"], ["retryTitle"], ["retryButtonText"], ["OnErrorSecondaryActionClicked"], ["errorSecondaryActionText"]}]
       107 GETTABLEKS                       R8 R1 K35 ["Plugin"]
       109 SETTABLEKS                       R8 R7 K35 ["Plugin"]
       111 GETTABLEKS                       R8 R1 K35 ["Plugin"]
-      113 LOADK                            R10 K47 ["PublishStatusManager"]
-      114 NAMECALL                         R8 R8 K48 ["GetPluginComponent"]
+      113 LOADK                            R10 K49 ["PublishStatusManager"]
+      114 NAMECALL                         R8 R8 K50 ["GetPluginComponent"]
       116 CALL                             R8 2 1
       117 SETTABLEKS                       R8 R7 K36 ["PluginManagerComponent"]
       119 GETTABLEKS                       R8 R1 K37 ["WebViewManagerContext"]
@@ -276,43 +323,47 @@ PROTO_12:
       126 GETTABLEKS                       R8 R8 K34 ["MessageBusNamespace"]
       128 SETTABLEKS                       R8 R7 K25 ["analyticsContext"]
       130 GETIMPORT                        R8 K6 [game]
-      132 LOADK                            R10 K49 ["PublishStatusWebViewInitAutoRetryMaxAttempts"]
-      133 NAMECALL                         R8 R8 K50 ["GetFastInt"]
+      132 LOADK                            R10 K51 ["PublishStatusWebViewInitAutoRetryMaxAttempts"]
+      133 NAMECALL                         R8 R8 K52 ["GetFastInt"]
       135 CALL                             R8 2 1
       136 SETTABLEKS                       R8 R7 K40 ["initAutoRetryMaxAttempts"]
       138 GETTABLEKS                       R8 R0 K41 ["eventHandlers"]
       140 SETTABLEKS                       R8 R7 K41 ["eventHandlers"]
-      142 GETUPVAL                         R10 6
-      143 GETTABLEKS                       R10 R10 K29 ["LocalizationNamespace"]
-      145 LOADK                            R11 K30 ["LoadFailed"]
-      146 NAMECALL                         R8 R2 K31 ["getText"]
-      148 CALL                             R8 3 1
-      149 SETTABLEKS                       R8 R7 K42 ["retryTitle"]
-      151 GETUPVAL                         R10 6
-      152 GETTABLEKS                       R10 R10 K29 ["LocalizationNamespace"]
-      154 LOADK                            R11 K51 ["Retry"]
-      155 NAMECALL                         R8 R2 K31 ["getText"]
-      157 CALL                             R8 3 1
-      158 SETTABLEKS                       R8 R7 K43 ["retryButtonText"]
-      160 GETUPVAL                         R9 3
-      161 CALL                             R9 0 1
-      162 JUMPIFNOT                        R9 ; [+2]
-      163 MOVE                             R8 R4
-      164 JUMP                             ; [+1]
-      165 LOADNIL                          R8
-      166 SETTABLEKS                       R8 R7 K44 ["OnErrorSecondaryActionClicked"]
+      142 GETTABLEKS                       R8 R0 K42 ["capabilities"]
+      144 SETTABLEKS                       R8 R7 K42 ["capabilities"]
+      146 GETTABLEKS                       R8 R0 K43 ["getPluginMetadata"]
+      148 SETTABLEKS                       R8 R7 K43 ["getPluginMetadata"]
+      150 GETUPVAL                         R10 6
+      151 GETTABLEKS                       R10 R10 K29 ["LocalizationNamespace"]
+      153 LOADK                            R11 K30 ["LoadFailed"]
+      154 NAMECALL                         R8 R2 K31 ["getText"]
+      156 CALL                             R8 3 1
+      157 SETTABLEKS                       R8 R7 K44 ["retryTitle"]
+      159 GETUPVAL                         R10 6
+      160 GETTABLEKS                       R10 R10 K29 ["LocalizationNamespace"]
+      162 LOADK                            R11 K53 ["Retry"]
+      163 NAMECALL                         R8 R2 K31 ["getText"]
+      165 CALL                             R8 3 1
+      166 SETTABLEKS                       R8 R7 K45 ["retryButtonText"]
       168 GETUPVAL                         R9 3
       169 CALL                             R9 0 1
-      170 JUMPIFNOT                        R9 ; [+6]
-      171 LOADK                            R10 K32 ["PublishSuccess"]
-      172 LOADK                            R11 K33 ["ViewOnCreatorHub"]
-      173 NAMECALL                         R8 R2 K31 ["getText"]
-      175 CALL                             R8 3 1
-      176 JUMP                             ; [+1]
-      177 LOADNIL                          R8
-      178 SETTABLEKS                       R8 R7 K45 ["errorSecondaryActionText"]
-      180 CALL                             R5 2 -1
-      181 RETURN                           R5 -1
+      170 JUMPIFNOT                        R9 ; [+2]
+      171 MOVE                             R8 R4
+      172 JUMP                             ; [+1]
+      173 LOADNIL                          R8
+      174 SETTABLEKS                       R8 R7 K46 ["OnErrorSecondaryActionClicked"]
+      176 GETUPVAL                         R9 3
+      177 CALL                             R9 0 1
+      178 JUMPIFNOT                        R9 ; [+6]
+      179 LOADK                            R10 K32 ["PublishSuccess"]
+      180 LOADK                            R11 K33 ["ViewOnCreatorHub"]
+      181 NAMECALL                         R8 R2 K31 ["getText"]
+      183 CALL                             R8 3 1
+      184 JUMP                             ; [+1]
+      185 LOADNIL                          R8
+      186 SETTABLEKS                       R8 R7 K47 ["errorSecondaryActionText"]
+      188 CALL                             R5 2 -1
+      189 RETURN                           R5 -1
 
 MAIN:
         0 PREPVARARGS                      0
@@ -348,68 +399,75 @@ MAIN:
        54 CALL                             R10 1 1
        55 GETIMPORT                        R11 K8 [require]
        57 GETTABLEKS                       R12 R0 K18 ["Src"]
-       59 GETTABLEKS                       R12 R12 K21 ["Network"]
-       61 GETTABLEKS                       R12 R12 K22 ["Http"]
+       59 GETTABLEKS                       R12 R12 K19 ["Flags"]
+       61 GETTABLEKS                       R12 R12 K21 ["getFFlagSTUDIOPLAT45880PublishStatusDontShowAgain"]
        63 CALL                             R11 1 1
        64 GETIMPORT                        R12 K8 [require]
        66 GETTABLEKS                       R13 R0 K18 ["Src"]
-       68 GETTABLEKS                       R13 R13 K23 ["Util"]
-       70 GETTABLEKS                       R13 R13 K24 ["PublishStatusInfo"]
+       68 GETTABLEKS                       R13 R13 K22 ["Network"]
+       70 GETTABLEKS                       R13 R13 K23 ["Http"]
        72 CALL                             R12 1 1
        73 GETIMPORT                        R13 K8 [require]
        75 GETTABLEKS                       R14 R0 K18 ["Src"]
-       77 GETTABLEKS                       R14 R14 K23 ["Util"]
-       79 GETTABLEKS                       R14 R14 K25 ["PublishStatusWebEventHandlers"]
+       77 GETTABLEKS                       R14 R14 K24 ["Util"]
+       79 GETTABLEKS                       R14 R14 K25 ["PublishStatusInfo"]
        81 CALL                             R13 1 1
-       82 GETIMPORT                        R14 K4 [game]
-       84 LOADK                            R16 K26 ["PublishStatusWebViewInitAutoRetryMaxAttempts"]
-       85 LOADN                            R17 5
-       86 NAMECALL                         R14 R14 K27 ["DefineFastInt"]
-       88 CALL                             R14 3 0
-       89 GETIMPORT                        R14 K4 [game]
-       91 LOADK                            R16 K28 ["PublishStatusFallbackPath"]
-       92 LOADK                            R17 K29 ["dashboard/creations/experiences/{universeId}/publishing"]
-       93 NAMECALL                         R14 R14 K30 ["DefineFastString"]
-       95 CALL                             R14 3 0
-       96 GETIMPORT                        R14 K4 [game]
-       98 LOADK                            R16 K31 ["PublishStatusPath"]
-       99 LOADK                            R17 K32 ["dashboard/creations/experiences/{universeId}/publishing/studio"]
-      100 NAMECALL                         R14 R14 K30 ["DefineFastString"]
-      102 CALL                             R14 3 0
-      103 GETTABLEKS                       R14 R2 K33 ["PureComponent"]
-      105 LOADK                            R16 K34 ["PublishStatusWebView"]
-      106 NAMECALL                         R14 R14 K35 ["extend"]
-      108 CALL                             R14 2 1
-      109 DUPCLOSURE                       R15 K36 [PROTO_0]
-      110 CAPTURE                          VAL R11
-      111 DUPCLOSURE                       R16 K37 [PROTO_1]
-      112 CAPTURE                          VAL R15
-      113 DUPCLOSURE                       R17 K38 [PROTO_2]
-      114 CAPTURE                          VAL R15
-      115 DUPCLOSURE                       R18 K39 [PROTO_7]
-      116 CAPTURE                          VAL R9
-      117 CAPTURE                          VAL R13
-      118 SETTABLEKS                       R18 R14 K40 ["init"]
-      120 DUPCLOSURE                       R18 K41 [PROTO_9]
-      121 SETTABLEKS                       R18 R14 K42 ["didMount"]
-      123 DUPCLOSURE                       R18 K43 [PROTO_10]
-      124 SETTABLEKS                       R18 R14 K44 ["willUnmount"]
-      126 DUPCLOSURE                       R18 K45 [PROTO_12]
-      127 CAPTURE                          VAL R11
-      128 CAPTURE                          VAL R1
-      129 CAPTURE                          VAL R17
-      130 CAPTURE                          VAL R9
-      131 CAPTURE                          VAL R2
-      132 CAPTURE                          VAL R7
-      133 CAPTURE                          VAL R12
-      134 CAPTURE                          VAL R8
-      135 SETTABLEKS                       R18 R14 K46 ["render"]
-      137 MOVE                             R18 R5
-      138 DUPTABLE                         R19 K48 [{"Localization"}]
-      139 GETTABLEKS                       R20 R4 K47 ["Localization"]
-      141 SETTABLEKS                       R20 R19 K47 ["Localization"]
-      143 CALL                             R18 1 1
-      144 MOVE                             R19 R14
-      145 CALL                             R18 1 1
-      146 MOVE                             R14 R18
-      147 RETURN                           R14 1
+       82 GETIMPORT                        R14 K8 [require]
+       84 GETTABLEKS                       R15 R0 K18 ["Src"]
+       86 GETTABLEKS                       R15 R15 K24 ["Util"]
+       88 GETTABLEKS                       R15 R15 K26 ["PublishStatusWebEventHandlers"]
+       90 CALL                             R14 1 1
+       91 GETIMPORT                        R15 K4 [game]
+       93 LOADK                            R17 K27 ["PublishStatusWebViewInitAutoRetryMaxAttempts"]
+       94 LOADN                            R18 5
+       95 NAMECALL                         R15 R15 K28 ["DefineFastInt"]
+       97 CALL                             R15 3 0
+       98 GETIMPORT                        R15 K4 [game]
+      100 LOADK                            R17 K29 ["PublishStatusFallbackPath"]
+      101 LOADK                            R18 K30 ["dashboard/creations/experiences/{universeId}/publishing"]
+      102 NAMECALL                         R15 R15 K31 ["DefineFastString"]
+      104 CALL                             R15 3 0
+      105 GETIMPORT                        R15 K4 [game]
+      107 LOADK                            R17 K32 ["PublishStatusPath"]
+      108 LOADK                            R18 K33 ["dashboard/creations/experiences/{universeId}/publishing/studio"]
+      109 NAMECALL                         R15 R15 K31 ["DefineFastString"]
+      111 CALL                             R15 3 0
+      112 GETTABLEKS                       R15 R2 K34 ["PureComponent"]
+      114 LOADK                            R17 K35 ["PublishStatusWebView"]
+      115 NAMECALL                         R15 R15 K36 ["extend"]
+      117 CALL                             R15 2 1
+      118 DUPCLOSURE                       R16 K37 [PROTO_0]
+      119 CAPTURE                          VAL R12
+      120 DUPCLOSURE                       R17 K38 [PROTO_1]
+      121 CAPTURE                          VAL R16
+      122 DUPCLOSURE                       R18 K39 [PROTO_2]
+      123 CAPTURE                          VAL R16
+      124 DUPCLOSURE                       R19 K40 [PROTO_9]
+      125 CAPTURE                          VAL R9
+      126 CAPTURE                          VAL R11
+      127 CAPTURE                          VAL R13
+      128 CAPTURE                          VAL R14
+      129 SETTABLEKS                       R19 R15 K41 ["init"]
+      131 DUPCLOSURE                       R19 K42 [PROTO_11]
+      132 SETTABLEKS                       R19 R15 K43 ["didMount"]
+      134 DUPCLOSURE                       R19 K44 [PROTO_12]
+      135 SETTABLEKS                       R19 R15 K45 ["willUnmount"]
+      137 DUPCLOSURE                       R19 K46 [PROTO_14]
+      138 CAPTURE                          VAL R12
+      139 CAPTURE                          VAL R1
+      140 CAPTURE                          VAL R18
+      141 CAPTURE                          VAL R9
+      142 CAPTURE                          VAL R2
+      143 CAPTURE                          VAL R7
+      144 CAPTURE                          VAL R13
+      145 CAPTURE                          VAL R8
+      146 SETTABLEKS                       R19 R15 K47 ["render"]
+      148 MOVE                             R19 R5
+      149 DUPTABLE                         R20 K49 [{"Localization"}]
+      150 GETTABLEKS                       R21 R4 K48 ["Localization"]
+      152 SETTABLEKS                       R21 R20 K48 ["Localization"]
+      154 CALL                             R19 1 1
+      155 MOVE                             R20 R15
+      156 CALL                             R19 1 1
+      157 MOVE                             R15 R19
+      158 RETURN                           R15 1

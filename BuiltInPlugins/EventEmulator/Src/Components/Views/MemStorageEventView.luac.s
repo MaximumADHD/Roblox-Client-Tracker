@@ -156,82 +156,80 @@ PROTO_9:
         9 GETTABLEKS                       R5 R5 K4 ["createElement"]
        11 GETUPVAL                         R6 1
        12 DUPTABLE                         R7 K7 [{"Size", "LayoutOrder"}]
-       13 GETIMPORT                        R8 K10 [UDim2.new]
+       13 GETIMPORT                        R8 K10 [UDim2.fromScale]
        15 LOADN                            R9 1
-       16 LOADN                            R10 0
-       17 LOADN                            R11 1
-       18 LOADN                            R12 0
-       19 CALL                             R8 4 1
-       20 SETTABLEKS                       R8 R7 K5 ["Size"]
-       22 GETUPVAL                         R8 2
-       23 GETTABLEKS                       R8 R8 K11 ["View"]
-       25 SETTABLEKS                       R8 R7 K6 ["LayoutOrder"]
-       27 DUPTABLE                         R8 K16 [{"Layout", "Switch", "Key", "Value", "Activators"}]
-       28 GETUPVAL                         R9 0
-       29 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       31 LOADK                            R10 K17 ["UIListLayout"]
-       32 GETTABLEKS                       R11 R4 K18 ["Vertical"]
-       34 CALL                             R9 2 1
-       35 SETTABLEKS                       R9 R8 K3 ["Layout"]
-       37 GETUPVAL                         R9 0
-       38 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       40 GETUPVAL                         R10 3
-       41 DUPTABLE                         R11 K22 [{"Buttons", "OnClick", "SelectedKey", "LayoutOrder"}]
-       42 GETTABLEKS                       R12 R0 K23 ["createRoutes"]
-       44 CALL                             R12 0 1
-       45 SETTABLEKS                       R12 R11 K19 ["Buttons"]
-       47 GETTABLEKS                       R12 R0 K24 ["Router"]
-       49 SETTABLEKS                       R12 R11 K20 ["OnClick"]
-       51 GETUPVAL                         R12 4
-       52 GETTABLEKS                       R12 R12 K25 ["GetValue"]
-       54 SETTABLEKS                       R12 R11 K21 ["SelectedKey"]
-       56 GETUPVAL                         R12 5
-       57 GETTABLEKS                       R12 R12 K12 ["Switch"]
-       59 SETTABLEKS                       R12 R11 K6 ["LayoutOrder"]
-       61 CALL                             R9 2 1
-       62 SETTABLEKS                       R9 R8 K12 ["Switch"]
-       64 GETUPVAL                         R9 0
-       65 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       67 GETUPVAL                         R10 6
-       68 DUPTABLE                         R11 K29 [{["LayoutOrder"], ["Label"] = "Key", ["Text"], ["OnChange"]}]
-       69 GETUPVAL                         R12 5
-       70 GETTABLEKS                       R12 R12 K13 ["Key"]
-       72 SETTABLEKS                       R12 R11 K6 ["LayoutOrder"]
-       74 GETTABLEKS                       R12 R2 K13 ["Key"]
-       76 SETTABLEKS                       R12 R11 K27 ["Text"]
-       78 NEWCLOSURE                       R12 P0
-       79 CAPTURE                          VAL R0
-       80 SETTABLEKS                       R12 R11 K28 ["OnChange"]
-       82 CALL                             R9 2 1
-       83 SETTABLEKS                       R9 R8 K13 ["Key"]
-       85 GETUPVAL                         R9 0
-       86 GETTABLEKS                       R9 R9 K4 ["createElement"]
-       88 GETUPVAL                         R10 6
-       89 DUPTABLE                         R11 K30 [{["LayoutOrder"], ["Label"] = "Value", ["Text"], ["OnChange"]}]
-       90 GETUPVAL                         R12 5
-       91 GETTABLEKS                       R12 R12 K14 ["Value"]
-       93 SETTABLEKS                       R12 R11 K6 ["LayoutOrder"]
-       95 GETTABLEKS                       R12 R2 K14 ["Value"]
-       97 SETTABLEKS                       R12 R11 K27 ["Text"]
-       99 NEWCLOSURE                       R12 P1
-      100 CAPTURE                          VAL R0
-      101 SETTABLEKS                       R12 R11 K28 ["OnChange"]
-      103 CALL                             R9 2 1
-      104 SETTABLEKS                       R9 R8 K14 ["Value"]
-      106 GETUPVAL                         R9 0
-      107 GETTABLEKS                       R9 R9 K4 ["createElement"]
-      109 GETUPVAL                         R10 7
-      110 DUPTABLE                         R11 K34 [{"OnClearClicked", "OnSaveClicked", "OnSendClicked"}]
-      111 GETTABLEKS                       R12 R0 K35 ["onClearClicked"]
-      113 SETTABLEKS                       R12 R11 K31 ["OnClearClicked"]
-      115 GETTABLEKS                       R12 R0 K36 ["onSaveClicked"]
-      117 SETTABLEKS                       R12 R11 K32 ["OnSaveClicked"]
-      119 GETTABLEKS                       R12 R0 K37 ["onSendClicked"]
-      121 SETTABLEKS                       R12 R11 K33 ["OnSendClicked"]
-      123 CALL                             R9 2 1
-      124 SETTABLEKS                       R9 R8 K15 ["Activators"]
-      126 CALL                             R5 3 -1
-      127 RETURN                           R5 -1
+       16 LOADN                            R10 1
+       17 CALL                             R8 2 1
+       18 SETTABLEKS                       R8 R7 K5 ["Size"]
+       20 GETUPVAL                         R8 2
+       21 GETTABLEKS                       R8 R8 K11 ["View"]
+       23 SETTABLEKS                       R8 R7 K6 ["LayoutOrder"]
+       25 DUPTABLE                         R8 K16 [{"Layout", "Switch", "Key", "Value", "Activators"}]
+       26 GETUPVAL                         R9 0
+       27 GETTABLEKS                       R9 R9 K4 ["createElement"]
+       29 LOADK                            R10 K17 ["UIListLayout"]
+       30 GETTABLEKS                       R11 R4 K18 ["Vertical"]
+       32 CALL                             R9 2 1
+       33 SETTABLEKS                       R9 R8 K3 ["Layout"]
+       35 GETUPVAL                         R9 0
+       36 GETTABLEKS                       R9 R9 K4 ["createElement"]
+       38 GETUPVAL                         R10 3
+       39 DUPTABLE                         R11 K22 [{"Buttons", "OnClick", "SelectedKey", "LayoutOrder"}]
+       40 GETTABLEKS                       R12 R0 K23 ["createRoutes"]
+       42 CALL                             R12 0 1
+       43 SETTABLEKS                       R12 R11 K19 ["Buttons"]
+       45 GETTABLEKS                       R12 R0 K24 ["Router"]
+       47 SETTABLEKS                       R12 R11 K20 ["OnClick"]
+       49 GETUPVAL                         R12 4
+       50 GETTABLEKS                       R12 R12 K25 ["GetValue"]
+       52 SETTABLEKS                       R12 R11 K21 ["SelectedKey"]
+       54 GETUPVAL                         R12 5
+       55 GETTABLEKS                       R12 R12 K12 ["Switch"]
+       57 SETTABLEKS                       R12 R11 K6 ["LayoutOrder"]
+       59 CALL                             R9 2 1
+       60 SETTABLEKS                       R9 R8 K12 ["Switch"]
+       62 GETUPVAL                         R9 0
+       63 GETTABLEKS                       R9 R9 K4 ["createElement"]
+       65 GETUPVAL                         R10 6
+       66 DUPTABLE                         R11 K29 [{["LayoutOrder"], ["Label"] = "Key", ["Text"], ["OnChange"]}]
+       67 GETUPVAL                         R12 5
+       68 GETTABLEKS                       R12 R12 K13 ["Key"]
+       70 SETTABLEKS                       R12 R11 K6 ["LayoutOrder"]
+       72 GETTABLEKS                       R12 R2 K13 ["Key"]
+       74 SETTABLEKS                       R12 R11 K27 ["Text"]
+       76 NEWCLOSURE                       R12 P0
+       77 CAPTURE                          VAL R0
+       78 SETTABLEKS                       R12 R11 K28 ["OnChange"]
+       80 CALL                             R9 2 1
+       81 SETTABLEKS                       R9 R8 K13 ["Key"]
+       83 GETUPVAL                         R9 0
+       84 GETTABLEKS                       R9 R9 K4 ["createElement"]
+       86 GETUPVAL                         R10 6
+       87 DUPTABLE                         R11 K30 [{["LayoutOrder"], ["Label"] = "Value", ["Text"], ["OnChange"]}]
+       88 GETUPVAL                         R12 5
+       89 GETTABLEKS                       R12 R12 K14 ["Value"]
+       91 SETTABLEKS                       R12 R11 K6 ["LayoutOrder"]
+       93 GETTABLEKS                       R12 R2 K14 ["Value"]
+       95 SETTABLEKS                       R12 R11 K27 ["Text"]
+       97 NEWCLOSURE                       R12 P1
+       98 CAPTURE                          VAL R0
+       99 SETTABLEKS                       R12 R11 K28 ["OnChange"]
+      101 CALL                             R9 2 1
+      102 SETTABLEKS                       R9 R8 K14 ["Value"]
+      104 GETUPVAL                         R9 0
+      105 GETTABLEKS                       R9 R9 K4 ["createElement"]
+      107 GETUPVAL                         R10 7
+      108 DUPTABLE                         R11 K34 [{"OnClearClicked", "OnSaveClicked", "OnSendClicked"}]
+      109 GETTABLEKS                       R12 R0 K35 ["onClearClicked"]
+      111 SETTABLEKS                       R12 R11 K31 ["OnClearClicked"]
+      113 GETTABLEKS                       R12 R0 K36 ["onSaveClicked"]
+      115 SETTABLEKS                       R12 R11 K32 ["OnSaveClicked"]
+      117 GETTABLEKS                       R12 R0 K37 ["onSendClicked"]
+      119 SETTABLEKS                       R12 R11 K33 ["OnSendClicked"]
+      121 CALL                             R9 2 1
+      122 SETTABLEKS                       R9 R8 K15 ["Activators"]
+      124 CALL                             R5 3 -1
+      125 RETURN                           R5 -1
 
 PROTO_10:
         0 DUPTABLE                         R2 K2 [{"KeyValuePair", "CurrentEventName"}]

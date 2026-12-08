@@ -152,6 +152,91 @@ PROTO_12:
 
 PROTO_13:
         0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["BuildRobloxUrl"]
+        4 LOADK                            R3 K1 ["create"]
+        5 LOADK                            R4 K2 ["dashboard/creations/experiences/%d/manage-audience"]
+        6 GETUPVAL                         R5 2
+        7 CALL                             R2 3 -1
+        8 NAMECALL                         R0 R0 K3 ["OpenBrowserWindow"]
+       10 CALL                             R0 -1 0
+       11 RETURN                           R0 0
+
+PROTO_14:
+        0 NEWCLOSURE                       R1 P0
+        1 CAPTURE                          UPVAL U0
+        2 CAPTURE                          UPVAL U1
+        3 CAPTURE                          VAL R0
+        4 RETURN                           R1 1
+
+PROTO_15:
+        0 GETUPVAL                         R0 0
+        1 GETTABLEKS                       R0 R0 K0 ["BuildRobloxUrl"]
+        3 LOADK                            R1 K1 ["create"]
+        4 LOADK                            R2 K2 ["dashboard/creations/experiences/%d/places/%d/videos"]
+        5 GETUPVAL                         R3 1
+        6 GETUPVAL                         R4 2
+        7 CALL                             R0 4 1
+        8 GETUPVAL                         R1 3
+        9 MOVE                             R3 R0
+       10 NAMECALL                         R1 R1 K3 ["OpenBrowserWindow"]
+       12 CALL                             R1 2 0
+       13 RETURN                           R0 0
+
+PROTO_16:
+        0 NEWCLOSURE                       R2 P0
+        1 CAPTURE                          UPVAL U0
+        2 CAPTURE                          VAL R0
+        3 CAPTURE                          VAL R1
+        4 CAPTURE                          UPVAL U1
+        5 RETURN                           R2 1
+
+PROTO_17:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["BuildRobloxUrl"]
+        4 LOADK                            R3 K1 ["create"]
+        5 LOADK                            R4 K2 ["docs/production/publishing/experience-genres"]
+        6 CALL                             R2 2 -1
+        7 NAMECALL                         R0 R0 K3 ["OpenBrowserWindow"]
+        9 CALL                             R0 -1 0
+       10 RETURN                           R0 0
+
+PROTO_18:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["BuildRobloxUrl"]
+        4 LOADK                            R3 K1 ["create"]
+        5 LOADK                            R4 K2 ["docs/production/publishing/publish-games-and-places#publish-games"]
+        6 CALL                             R2 2 -1
+        7 NAMECALL                         R0 R0 K3 ["OpenBrowserWindow"]
+        9 CALL                             R0 -1 0
+       10 RETURN                           R0 0
+
+PROTO_19:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["BuildRobloxUrl"]
+        4 LOADK                            R3 K1 ["www"]
+        5 LOADK                            R4 K2 ["my/account#!/info"]
+        6 CALL                             R2 2 -1
+        7 NAMECALL                         R0 R0 K3 ["OpenBrowserWindow"]
+        9 CALL                             R0 -1 0
+       10 RETURN                           R0 0
+
+PROTO_20:
+        0 GETUPVAL                         R0 0
+        1 GETUPVAL                         R2 1
+        2 GETTABLEKS                       R2 R2 K0 ["BuildRobloxUrl"]
+        4 LOADK                            R3 K1 ["www"]
+        5 LOADK                            R4 K2 [""]
+        6 CALL                             R2 2 -1
+        7 NAMECALL                         R0 R0 K3 ["OpenBrowserWindow"]
+        9 CALL                             R0 -1 0
+       10 RETURN                           R0 0
+
+PROTO_21:
+        0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["BuildRobloxUrl"]
         3 LOADK                            R1 K1 ["create"]
         4 LOADK                            R2 K2 ["dashboard/creations/experiences/%d/monetization/developer-products"]
@@ -163,14 +248,14 @@ PROTO_13:
        11 CALL                             R1 2 0
        12 RETURN                           R0 0
 
-PROTO_14:
+PROTO_22:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R0
         3 CAPTURE                          UPVAL U1
         4 RETURN                           R1 1
 
-PROTO_15:
+PROTO_23:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["BuildRobloxUrl"]
         3 LOADK                            R1 K1 ["create"]
@@ -183,14 +268,14 @@ PROTO_15:
        11 CALL                             R1 2 0
        12 RETURN                           R0 0
 
-PROTO_16:
+PROTO_24:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R0
         3 CAPTURE                          UPVAL U1
         4 RETURN                           R1 1
 
-PROTO_17:
+PROTO_25:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["BuildRobloxUrl"]
         3 LOADK                            R1 K1 ["create"]
@@ -203,14 +288,14 @@ PROTO_17:
        11 CALL                             R1 2 0
        12 RETURN                           R0 0
 
-PROTO_18:
+PROTO_26:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R0
         3 CAPTURE                          UPVAL U1
         4 RETURN                           R1 1
 
-PROTO_19:
+PROTO_27:
         0 GETUPVAL                         R0 0
         1 GETTABLEKS                       R0 R0 K0 ["BuildRobloxUrl"]
         3 LOADK                            R1 K1 ["create"]
@@ -223,7 +308,7 @@ PROTO_19:
        11 CALL                             R1 2 0
        12 RETURN                           R0 0
 
-PROTO_20:
+PROTO_28:
         0 NEWCLOSURE                       R1 P0
         1 CAPTURE                          UPVAL U0
         2 CAPTURE                          VAL R0
@@ -258,7 +343,7 @@ MAIN:
        40 GETTABLEKS                       R6 R6 K15 ["Util"]
        42 GETTABLEKS                       R6 R6 K16 ["Analytics"]
        44 CALL                             R5 1 1
-       45 NEWTABLE                         R6 16 0
+       45 NEWTABLE                         R6 32 0
        47 DUPCLOSURE                       R7 K17 [PROTO_0]
        48 SETTABLEKS                       R7 R6 K18 ["BuildWatchUrl"]
        50 DUPCLOSURE                       R7 K19 [PROTO_1]
@@ -296,19 +381,43 @@ MAIN:
        89 CAPTURE                          VAL R3
        90 SETTABLEKS                       R7 R6 K34 ["OpenExperienceAccess"]
        92 DUPCLOSURE                       R7 K35 [PROTO_14]
-       93 CAPTURE                          VAL R4
-       94 CAPTURE                          VAL R3
-       95 SETTABLEKS                       R7 R6 K36 ["OpenDevProductSettings"]
+       93 CAPTURE                          VAL R3
+       94 CAPTURE                          VAL R4
+       95 SETTABLEKS                       R7 R6 K36 ["OpenManageAudience"]
        97 DUPCLOSURE                       R7 K37 [PROTO_16]
        98 CAPTURE                          VAL R4
        99 CAPTURE                          VAL R3
-      100 SETTABLEKS                       R7 R6 K38 ["OpenPlaceConfiguration"]
-      102 DUPCLOSURE                       R7 K39 [PROTO_18]
-      103 CAPTURE                          VAL R4
-      104 CAPTURE                          VAL R3
-      105 SETTABLEKS                       R7 R6 K40 ["OpenLocalizationSettings"]
-      107 DUPCLOSURE                       R7 K41 [PROTO_20]
-      108 CAPTURE                          VAL R4
-      109 CAPTURE                          VAL R3
-      110 SETTABLEKS                       R7 R6 K42 ["OpenBadgesSettings"]
-      112 RETURN                           R6 1
+      100 SETTABLEKS                       R7 R6 K38 ["OpenPlaceVideos"]
+      102 DUPCLOSURE                       R7 K39 [PROTO_17]
+      103 CAPTURE                          VAL R3
+      104 CAPTURE                          VAL R4
+      105 SETTABLEKS                       R7 R6 K40 ["OpenExperienceGenres"]
+      107 DUPCLOSURE                       R7 K41 [PROTO_18]
+      108 CAPTURE                          VAL R3
+      109 CAPTURE                          VAL R4
+      110 SETTABLEKS                       R7 R6 K42 ["OpenPublishGamesDocs"]
+      112 DUPCLOSURE                       R7 K43 [PROTO_19]
+      113 CAPTURE                          VAL R3
+      114 CAPTURE                          VAL R4
+      115 SETTABLEKS                       R7 R6 K44 ["OpenAccountSettings"]
+      117 DUPCLOSURE                       R7 K45 [PROTO_20]
+      118 CAPTURE                          VAL R3
+      119 CAPTURE                          VAL R4
+      120 SETTABLEKS                       R7 R6 K46 ["OpenRobloxHome"]
+      122 DUPCLOSURE                       R7 K47 [PROTO_22]
+      123 CAPTURE                          VAL R4
+      124 CAPTURE                          VAL R3
+      125 SETTABLEKS                       R7 R6 K48 ["OpenDevProductSettings"]
+      127 DUPCLOSURE                       R7 K49 [PROTO_24]
+      128 CAPTURE                          VAL R4
+      129 CAPTURE                          VAL R3
+      130 SETTABLEKS                       R7 R6 K50 ["OpenPlaceConfiguration"]
+      132 DUPCLOSURE                       R7 K51 [PROTO_26]
+      133 CAPTURE                          VAL R4
+      134 CAPTURE                          VAL R3
+      135 SETTABLEKS                       R7 R6 K52 ["OpenLocalizationSettings"]
+      137 DUPCLOSURE                       R7 K53 [PROTO_28]
+      138 CAPTURE                          VAL R4
+      139 CAPTURE                          VAL R3
+      140 SETTABLEKS                       R7 R6 K54 ["OpenBadgesSettings"]
+      142 RETURN                           R6 1

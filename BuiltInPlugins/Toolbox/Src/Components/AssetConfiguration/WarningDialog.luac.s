@@ -108,48 +108,44 @@ PROTO_2:
       136 NAMECALL                         R27 R11 K75 ["getNextOrder"]
       138 CALL                             R27 1 1
       139 SETTABLEKS                       R27 R26 K48 ["LayoutOrder"]
-      141 GETIMPORT                        R27 K64 [UDim2.new]
+      141 GETIMPORT                        R27 K43 [UDim2.fromScale]
       143 LOADN                            R28 1
       144 LOADN                            R29 0
-      145 LOADN                            R30 0
-      146 LOADN                            R31 0
-      147 CALL                             R27 4 1
-      148 SETTABLEKS                       R27 R26 K33 ["Size"]
-      150 GETUPVAL                         R27 7
-      151 GETTABLEKS                       R27 R27 K76 ["FONT_BOLD"]
-      153 SETTABLEKS                       R27 R26 K69 ["Font"]
-      155 SETTABLEKS                       R8 R26 K23 ["Text"]
-      157 GETIMPORT                        R27 K77 [Enum.TextXAlignment.Left]
-      159 SETTABLEKS                       R27 R26 K71 ["TextXAlignment"]
-      161 CALL                             R24 2 1
-      162 SETTABLEKS                       R24 R23 K7 ["Heading"]
-      164 GETUPVAL                         R24 1
-      165 GETTABLEKS                       R24 R24 K11 ["createElement"]
-      167 GETUPVAL                         R25 6
-      168 DUPTABLE                         R26 K78 [{["AutomaticSize"], ["LayoutOrder"], ["Size"], ["Text"], ["TextWrapped"] = True, ["TextXAlignment"]}]
-      169 GETIMPORT                        R27 K74 [Enum.AutomaticSize.Y]
-      171 SETTABLEKS                       R27 R26 K68 ["AutomaticSize"]
-      173 NAMECALL                         R27 R11 K75 ["getNextOrder"]
-      175 CALL                             R27 1 1
-      176 SETTABLEKS                       R27 R26 K48 ["LayoutOrder"]
-      178 GETIMPORT                        R27 K64 [UDim2.new]
-      180 LOADN                            R28 1
-      181 LOADN                            R29 0
-      182 LOADN                            R30 0
-      183 LOADN                            R31 0
-      184 CALL                             R27 4 1
-      185 SETTABLEKS                       R27 R26 K33 ["Size"]
-      187 SETTABLEKS                       R6 R26 K23 ["Text"]
-      189 GETIMPORT                        R27 K77 [Enum.TextXAlignment.Left]
-      191 SETTABLEKS                       R27 R26 K71 ["TextXAlignment"]
-      193 CALL                             R24 2 1
-      194 SETTABLEKS                       R24 R23 K5 ["Description"]
-      196 CALL                             R20 3 1
-      197 SETTABLEKS                       R20 R19 K45 ["RightContents"]
-      199 CALL                             R16 3 1
-      200 SETTABLEKS                       R16 R15 K27 ["Contents"]
-      202 CALL                             R12 3 -1
-      203 RETURN                           R12 -1
+      145 CALL                             R27 2 1
+      146 SETTABLEKS                       R27 R26 K33 ["Size"]
+      148 GETUPVAL                         R27 7
+      149 GETTABLEKS                       R27 R27 K76 ["FONT_BOLD"]
+      151 SETTABLEKS                       R27 R26 K69 ["Font"]
+      153 SETTABLEKS                       R8 R26 K23 ["Text"]
+      155 GETIMPORT                        R27 K77 [Enum.TextXAlignment.Left]
+      157 SETTABLEKS                       R27 R26 K71 ["TextXAlignment"]
+      159 CALL                             R24 2 1
+      160 SETTABLEKS                       R24 R23 K7 ["Heading"]
+      162 GETUPVAL                         R24 1
+      163 GETTABLEKS                       R24 R24 K11 ["createElement"]
+      165 GETUPVAL                         R25 6
+      166 DUPTABLE                         R26 K78 [{["AutomaticSize"], ["LayoutOrder"], ["Size"], ["Text"], ["TextWrapped"] = True, ["TextXAlignment"]}]
+      167 GETIMPORT                        R27 K74 [Enum.AutomaticSize.Y]
+      169 SETTABLEKS                       R27 R26 K68 ["AutomaticSize"]
+      171 NAMECALL                         R27 R11 K75 ["getNextOrder"]
+      173 CALL                             R27 1 1
+      174 SETTABLEKS                       R27 R26 K48 ["LayoutOrder"]
+      176 GETIMPORT                        R27 K43 [UDim2.fromScale]
+      178 LOADN                            R28 1
+      179 LOADN                            R29 0
+      180 CALL                             R27 2 1
+      181 SETTABLEKS                       R27 R26 K33 ["Size"]
+      183 SETTABLEKS                       R6 R26 K23 ["Text"]
+      185 GETIMPORT                        R27 K77 [Enum.TextXAlignment.Left]
+      187 SETTABLEKS                       R27 R26 K71 ["TextXAlignment"]
+      189 CALL                             R24 2 1
+      190 SETTABLEKS                       R24 R23 K5 ["Description"]
+      192 CALL                             R20 3 1
+      193 SETTABLEKS                       R20 R19 K45 ["RightContents"]
+      195 CALL                             R16 3 1
+      196 SETTABLEKS                       R16 R15 K27 ["Contents"]
+      198 CALL                             R12 3 -1
+      199 RETURN                           R12 -1
 
 MAIN:
         0 PREPVARARGS                      0

@@ -120,76 +120,74 @@ PROTO_2:
        91 NAMECALL                         R22 R3 K39 ["getNextOrder"]
        93 CALL                             R22 1 1
        94 SETTABLEKS                       R22 R21 K21 ["LayoutOrder"]
-       96 GETIMPORT                        R22 K41 [UDim2.new]
+       96 GETIMPORT                        R22 K42 [UDim2.fromScale]
        98 LOADN                            R23 1
        99 LOADN                            R24 0
-      100 LOADN                            R25 0
-      101 LOADN                            R26 0
-      102 CALL                             R22 4 1
-      103 SETTABLEKS                       R22 R21 K24 ["Size"]
-      105 DUPTABLE                         R22 K43 [{"Description", "Category"}]
-      106 GETUPVAL                         R23 3
-      107 GETTABLEKS                       R23 R23 K17 ["createElement"]
-      109 GETUPVAL                         R24 6
-      110 DUPTABLE                         R25 K48 [{["LayoutOrder"], ["HeaderText"], ["MaxLinesOfText"] = 2, ["Size"], ["Text"]}]
-      111 NAMECALL                         R26 R3 K39 ["getNextOrder"]
-      113 CALL                             R26 1 1
-      114 SETTABLEKS                       R26 R25 K21 ["LayoutOrder"]
-      116 LOADK                            R28 K49 ["General"]
-      117 LOADK                            R29 K7 ["Description"]
-      118 NAMECALL                         R26 R2 K50 ["getText"]
-      120 CALL                             R26 3 1
-      121 NAMECALL                         R26 R26 K51 ["upper"]
-      123 CALL                             R26 1 1
-      124 SETTABLEKS                       R26 R25 K44 ["HeaderText"]
-      126 GETIMPORT                        R26 K41 [UDim2.new]
-      128 MOVE                             R27 R12
-      129 MOVE                             R28 R13
-      130 LOADN                            R29 0
-      131 LOADN                            R30 0
-      132 CALL                             R26 4 1
-      133 SETTABLEKS                       R26 R25 K24 ["Size"]
-      135 SETTABLEKS                       R6 R25 K47 ["Text"]
-      137 CALL                             R23 2 1
-      138 SETTABLEKS                       R23 R22 K7 ["Description"]
-      140 GETUPVAL                         R23 3
-      141 GETTABLEKS                       R23 R23 K17 ["createElement"]
-      143 GETUPVAL                         R24 6
-      144 DUPTABLE                         R25 K53 [{["LayoutOrder"], ["HeaderText"], ["MaxLinesOfText"] = , ["Padding"], ["Size"], ["Text"]}]
-      145 NAMECALL                         R26 R3 K39 ["getNextOrder"]
-      147 CALL                             R26 1 1
-      148 SETTABLEKS                       R26 R25 K21 ["LayoutOrder"]
-      150 LOADK                            R28 K49 ["General"]
-      151 LOADK                            R29 K54 ["Genre"]
-      152 NAMECALL                         R26 R2 K50 ["getText"]
-      154 CALL                             R26 3 1
-      155 NAMECALL                         R26 R26 K51 ["upper"]
-      157 CALL                             R26 1 1
-      158 SETTABLEKS                       R26 R25 K44 ["HeaderText"]
-      160 DUPTABLE                         R26 K56 [{"Left"}]
-      161 GETUPVAL                         R27 2
-      162 GETTABLEKS                       R27 R27 K57 ["ITEM_ROW"]
-      164 GETTABLEKS                       R27 R27 K58 ["LEFT_RIGHT_PADDING"]
-      166 SETTABLEKS                       R27 R26 K55 ["Left"]
-      168 SETTABLEKS                       R26 R25 K22 ["Padding"]
-      170 GETIMPORT                        R26 K41 [UDim2.new]
-      172 GETTABLEKS                       R27 R14 K13 ["X"]
-      174 GETTABLEKS                       R27 R27 K59 ["Scale"]
-      176 GETTABLEKS                       R28 R14 K13 ["X"]
-      178 GETTABLEKS                       R28 R28 K60 ["Offset"]
-      180 GETTABLEKS                       R29 R14 K27 ["Y"]
-      182 GETTABLEKS                       R29 R29 K59 ["Scale"]
-      184 GETTABLEKS                       R30 R14 K27 ["Y"]
-      186 GETTABLEKS                       R30 R30 K60 ["Offset"]
-      188 CALL                             R26 4 1
-      189 SETTABLEKS                       R26 R25 K24 ["Size"]
-      191 SETTABLEKS                       R7 R25 K47 ["Text"]
-      193 CALL                             R23 2 1
-      194 SETTABLEKS                       R23 R22 K42 ["Category"]
-      196 CALL                             R19 3 1
-      197 SETTABLEKS                       R19 R18 K33 ["DescriptionContainer"]
-      199 CALL                             R15 3 -1
-      200 RETURN                           R15 -1
+      100 CALL                             R22 2 1
+      101 SETTABLEKS                       R22 R21 K24 ["Size"]
+      103 DUPTABLE                         R22 K44 [{"Description", "Category"}]
+      104 GETUPVAL                         R23 3
+      105 GETTABLEKS                       R23 R23 K17 ["createElement"]
+      107 GETUPVAL                         R24 6
+      108 DUPTABLE                         R25 K49 [{["LayoutOrder"], ["HeaderText"], ["MaxLinesOfText"] = 2, ["Size"], ["Text"]}]
+      109 NAMECALL                         R26 R3 K39 ["getNextOrder"]
+      111 CALL                             R26 1 1
+      112 SETTABLEKS                       R26 R25 K21 ["LayoutOrder"]
+      114 LOADK                            R28 K50 ["General"]
+      115 LOADK                            R29 K7 ["Description"]
+      116 NAMECALL                         R26 R2 K51 ["getText"]
+      118 CALL                             R26 3 1
+      119 NAMECALL                         R26 R26 K52 ["upper"]
+      121 CALL                             R26 1 1
+      122 SETTABLEKS                       R26 R25 K45 ["HeaderText"]
+      124 GETIMPORT                        R26 K53 [UDim2.new]
+      126 MOVE                             R27 R12
+      127 MOVE                             R28 R13
+      128 LOADN                            R29 0
+      129 LOADN                            R30 0
+      130 CALL                             R26 4 1
+      131 SETTABLEKS                       R26 R25 K24 ["Size"]
+      133 SETTABLEKS                       R6 R25 K48 ["Text"]
+      135 CALL                             R23 2 1
+      136 SETTABLEKS                       R23 R22 K7 ["Description"]
+      138 GETUPVAL                         R23 3
+      139 GETTABLEKS                       R23 R23 K17 ["createElement"]
+      141 GETUPVAL                         R24 6
+      142 DUPTABLE                         R25 K55 [{["LayoutOrder"], ["HeaderText"], ["MaxLinesOfText"] = , ["Padding"], ["Size"], ["Text"]}]
+      143 NAMECALL                         R26 R3 K39 ["getNextOrder"]
+      145 CALL                             R26 1 1
+      146 SETTABLEKS                       R26 R25 K21 ["LayoutOrder"]
+      148 LOADK                            R28 K50 ["General"]
+      149 LOADK                            R29 K56 ["Genre"]
+      150 NAMECALL                         R26 R2 K51 ["getText"]
+      152 CALL                             R26 3 1
+      153 NAMECALL                         R26 R26 K52 ["upper"]
+      155 CALL                             R26 1 1
+      156 SETTABLEKS                       R26 R25 K45 ["HeaderText"]
+      158 DUPTABLE                         R26 K58 [{"Left"}]
+      159 GETUPVAL                         R27 2
+      160 GETTABLEKS                       R27 R27 K59 ["ITEM_ROW"]
+      162 GETTABLEKS                       R27 R27 K60 ["LEFT_RIGHT_PADDING"]
+      164 SETTABLEKS                       R27 R26 K57 ["Left"]
+      166 SETTABLEKS                       R26 R25 K22 ["Padding"]
+      168 GETIMPORT                        R26 K53 [UDim2.new]
+      170 GETTABLEKS                       R27 R14 K13 ["X"]
+      172 GETTABLEKS                       R27 R27 K61 ["Scale"]
+      174 GETTABLEKS                       R28 R14 K13 ["X"]
+      176 GETTABLEKS                       R28 R28 K62 ["Offset"]
+      178 GETTABLEKS                       R29 R14 K27 ["Y"]
+      180 GETTABLEKS                       R29 R29 K61 ["Scale"]
+      182 GETTABLEKS                       R30 R14 K27 ["Y"]
+      184 GETTABLEKS                       R30 R30 K62 ["Offset"]
+      186 CALL                             R26 4 1
+      187 SETTABLEKS                       R26 R25 K24 ["Size"]
+      189 SETTABLEKS                       R7 R25 K48 ["Text"]
+      191 CALL                             R23 2 1
+      192 SETTABLEKS                       R23 R22 K43 ["Category"]
+      194 CALL                             R19 3 1
+      195 SETTABLEKS                       R19 R18 K33 ["DescriptionContainer"]
+      197 CALL                             R15 3 -1
+      198 RETURN                           R15 -1
 
 PROTO_3:
         0 GETUPVAL                         R3 0

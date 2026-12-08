@@ -169,104 +169,98 @@ PROTO_4:
       114 GETIMPORT                        R19 K52 [Enum.AutomaticSize.XY]
       116 SETTABLEKS                       R19 R18 K43 ["AutomaticSize"]
       118 DUPTABLE                         R19 K56 [{"Toggle", "ChildCountIndicator", "BreakpointIconPane"}]
-      119 JUMPIFNOT                        R4 ; [+62]
+      119 JUMPIFNOT                        R4 ; [+60]
       120 GETUPVAL                         R20 1
       121 GETTABLEKS                       R20 R20 K20 ["createElement"]
       123 LOADK                            R21 K57 ["ImageButton"]
       124 NEWTABLE                         R22 8 0
       126 LOADN                            R23 0
       127 SETTABLEKS                       R23 R22 K38 ["LayoutOrder"]
-      129 GETIMPORT                        R23 K32 [UDim2.new]
-      131 LOADN                            R24 0
+      129 GETIMPORT                        R23 K59 [UDim2.fromOffset]
+      131 MOVE                             R24 R8
       132 MOVE                             R25 R8
-      133 LOADN                            R26 0
-      134 MOVE                             R27 R8
-      135 CALL                             R23 4 1
-      136 SETTABLEKS                       R23 R22 K12 ["Size"]
-      138 LOADN                            R23 1
-      139 SETTABLEKS                       R23 R22 K58 ["BackgroundTransparency"]
-      141 GETTABLEKS                       R23 R3 K11 ["Arrow"]
-      143 GETTABLEKS                       R23 R23 K59 ["Image"]
-      145 SETTABLEKS                       R23 R22 K59 ["Image"]
-      147 GETTABLEKS                       R23 R3 K11 ["Arrow"]
-      149 GETTABLEKS                       R23 R23 K60 ["Color"]
-      151 SETTABLEKS                       R23 R22 K61 ["ImageColor3"]
-      153 GETIMPORT                        R23 K63 [Vector2.new]
-      155 MOVE                             R24 R8
-      156 MOVE                             R25 R8
-      157 CALL                             R23 2 1
-      158 SETTABLEKS                       R23 R22 K64 ["ImageRectSize"]
-      160 JUMPIFNOT                        R9 ; [+5]
-      161 GETTABLEKS                       R23 R3 K11 ["Arrow"]
-      163 GETTABLEKS                       R23 R23 K65 ["ExpandedOffset"]
-      165 JUMPIF                           R23 ; [+4]
-      166 GETTABLEKS                       R23 R3 K11 ["Arrow"]
-      168 GETTABLEKS                       R23 R23 K66 ["CollapsedOffset"]
-      170 SETTABLEKS                       R23 R22 K67 ["ImageRectOffset"]
-      172 GETUPVAL                         R23 1
-      173 GETTABLEKS                       R23 R23 K68 ["Event"]
-      175 GETTABLEKS                       R23 R23 K69 ["Activated"]
-      177 GETTABLEKS                       R24 R0 K70 ["onToggle"]
-      179 SETTABLE                         R24 R22 R23
-      180 CALL                             R20 2 1
-      181 JUMPIF                           R20 ; [+1]
-      182 LOADNIL                          R20
-      183 SETTABLEKS                       R20 R19 K53 ["Toggle"]
-      185 MOVE                             R20 R4
-      186 JUMPIFNOT                        R20 ; [+29]
-      187 GETUPVAL                         R20 1
-      188 GETTABLEKS                       R20 R20 K20 ["createElement"]
-      190 GETUPVAL                         R21 3
-      191 DUPTABLE                         R22 K72 [{["Text"], ["BackgroundTransparency"] = 1, ["LayoutOrder"] = 1, ["Size"]}]
-      192 LOADK                            R24 K73 ["(x"]
-      193 GETTABLEKS                       R26 R2 K15 ["item"]
-      195 GETTABLEKS                       R26 R26 K74 ["children"]
-      197 LENGTH                           R25 R26
-      198 LOADK                            R26 K75 [")"]
-      199 CONCAT                           R23 R24 R26
-      200 SETTABLEKS                       R23 R22 K71 ["Text"]
-      202 GETIMPORT                        R23 K32 [UDim2.new]
-      204 LOADN                            R24 0
+      133 CALL                             R23 2 1
+      134 SETTABLEKS                       R23 R22 K12 ["Size"]
+      136 LOADN                            R23 1
+      137 SETTABLEKS                       R23 R22 K60 ["BackgroundTransparency"]
+      139 GETTABLEKS                       R23 R3 K11 ["Arrow"]
+      141 GETTABLEKS                       R23 R23 K61 ["Image"]
+      143 SETTABLEKS                       R23 R22 K61 ["Image"]
+      145 GETTABLEKS                       R23 R3 K11 ["Arrow"]
+      147 GETTABLEKS                       R23 R23 K62 ["Color"]
+      149 SETTABLEKS                       R23 R22 K63 ["ImageColor3"]
+      151 GETIMPORT                        R23 K65 [Vector2.new]
+      153 MOVE                             R24 R8
+      154 MOVE                             R25 R8
+      155 CALL                             R23 2 1
+      156 SETTABLEKS                       R23 R22 K66 ["ImageRectSize"]
+      158 JUMPIFNOT                        R9 ; [+5]
+      159 GETTABLEKS                       R23 R3 K11 ["Arrow"]
+      161 GETTABLEKS                       R23 R23 K67 ["ExpandedOffset"]
+      163 JUMPIF                           R23 ; [+4]
+      164 GETTABLEKS                       R23 R3 K11 ["Arrow"]
+      166 GETTABLEKS                       R23 R23 K68 ["CollapsedOffset"]
+      168 SETTABLEKS                       R23 R22 K69 ["ImageRectOffset"]
+      170 GETUPVAL                         R23 1
+      171 GETTABLEKS                       R23 R23 K70 ["Event"]
+      173 GETTABLEKS                       R23 R23 K71 ["Activated"]
+      175 GETTABLEKS                       R24 R0 K72 ["onToggle"]
+      177 SETTABLE                         R24 R22 R23
+      178 CALL                             R20 2 1
+      179 JUMPIF                           R20 ; [+1]
+      180 LOADNIL                          R20
+      181 SETTABLEKS                       R20 R19 K53 ["Toggle"]
+      183 MOVE                             R20 R4
+      184 JUMPIFNOT                        R20 ; [+27]
+      185 GETUPVAL                         R20 1
+      186 GETTABLEKS                       R20 R20 K20 ["createElement"]
+      188 GETUPVAL                         R21 3
+      189 DUPTABLE                         R22 K74 [{["Text"], ["BackgroundTransparency"] = 1, ["LayoutOrder"] = 1, ["Size"]}]
+      190 LOADK                            R24 K75 ["(x"]
+      191 GETTABLEKS                       R26 R2 K15 ["item"]
+      193 GETTABLEKS                       R26 R26 K76 ["children"]
+      195 LENGTH                           R25 R26
+      196 LOADK                            R26 K77 [")"]
+      197 CONCAT                           R23 R24 R26
+      198 SETTABLEKS                       R23 R22 K73 ["Text"]
+      200 GETIMPORT                        R23 K59 [UDim2.fromOffset]
+      202 GETUPVAL                         R24 4
+      203 GETTABLEKS                       R24 R24 K78 ["ICON_SIZE"]
       205 GETUPVAL                         R25 4
-      206 GETTABLEKS                       R25 R25 K76 ["ICON_SIZE"]
-      208 LOADN                            R26 0
-      209 GETUPVAL                         R27 4
-      210 GETTABLEKS                       R27 R27 K76 ["ICON_SIZE"]
-      212 CALL                             R23 4 1
-      213 SETTABLEKS                       R23 R22 K12 ["Size"]
-      215 CALL                             R20 2 1
-      216 SETTABLEKS                       R20 R19 K54 ["ChildCountIndicator"]
-      218 GETUPVAL                         R20 1
-      219 GETTABLEKS                       R20 R20 K20 ["createElement"]
-      221 GETUPVAL                         R21 2
-      222 DUPTABLE                         R22 K78 [{["LayoutOrder"] = 2, ["OnPress"], ["AutomaticSize"]}]
-      223 GETTABLEKS                       R23 R0 K79 ["onBreakpointIconClicked"]
-      225 SETTABLEKS                       R23 R22 K77 ["OnPress"]
-      227 GETIMPORT                        R23 K52 [Enum.AutomaticSize.XY]
-      229 SETTABLEKS                       R23 R22 K43 ["AutomaticSize"]
-      231 DUPTABLE                         R23 K81 [{"BreakpointIcon"}]
-      232 GETUPVAL                         R24 1
-      233 GETTABLEKS                       R24 R24 K20 ["createElement"]
-      235 GETUPVAL                         R25 5
-      236 DUPTABLE                         R26 K82 [{"Size", "Image"}]
-      237 GETIMPORT                        R27 K32 [UDim2.new]
-      239 LOADN                            R28 0
-      240 GETUPVAL                         R29 4
-      241 GETTABLEKS                       R29 R29 K76 ["ICON_SIZE"]
-      243 LOADN                            R30 0
-      244 GETUPVAL                         R31 4
-      245 GETTABLEKS                       R31 R31 K76 ["ICON_SIZE"]
-      247 CALL                             R27 4 1
-      248 SETTABLEKS                       R27 R26 K12 ["Size"]
-      250 SETTABLEKS                       R11 R26 K59 ["Image"]
-      252 CALL                             R24 2 1
-      253 SETTABLEKS                       R24 R23 K80 ["BreakpointIcon"]
-      255 CALL                             R20 3 1
-      256 SETTABLEKS                       R20 R19 K55 ["BreakpointIconPane"]
-      258 CALL                             R16 3 1
-      259 SETTABLEKS                       R16 R15 K9 ["Left"]
-      261 CALL                             R12 3 -1
-      262 RETURN                           R12 -1
+      206 GETTABLEKS                       R25 R25 K78 ["ICON_SIZE"]
+      208 CALL                             R23 2 1
+      209 SETTABLEKS                       R23 R22 K12 ["Size"]
+      211 CALL                             R20 2 1
+      212 SETTABLEKS                       R20 R19 K54 ["ChildCountIndicator"]
+      214 GETUPVAL                         R20 1
+      215 GETTABLEKS                       R20 R20 K20 ["createElement"]
+      217 GETUPVAL                         R21 2
+      218 DUPTABLE                         R22 K80 [{["LayoutOrder"] = 2, ["OnPress"], ["AutomaticSize"]}]
+      219 GETTABLEKS                       R23 R0 K81 ["onBreakpointIconClicked"]
+      221 SETTABLEKS                       R23 R22 K79 ["OnPress"]
+      223 GETIMPORT                        R23 K52 [Enum.AutomaticSize.XY]
+      225 SETTABLEKS                       R23 R22 K43 ["AutomaticSize"]
+      227 DUPTABLE                         R23 K83 [{"BreakpointIcon"}]
+      228 GETUPVAL                         R24 1
+      229 GETTABLEKS                       R24 R24 K20 ["createElement"]
+      231 GETUPVAL                         R25 5
+      232 DUPTABLE                         R26 K84 [{"Size", "Image"}]
+      233 GETIMPORT                        R27 K59 [UDim2.fromOffset]
+      235 GETUPVAL                         R28 4
+      236 GETTABLEKS                       R28 R28 K78 ["ICON_SIZE"]
+      238 GETUPVAL                         R29 4
+      239 GETTABLEKS                       R29 R29 K78 ["ICON_SIZE"]
+      241 CALL                             R27 2 1
+      242 SETTABLEKS                       R27 R26 K12 ["Size"]
+      244 SETTABLEKS                       R11 R26 K61 ["Image"]
+      246 CALL                             R24 2 1
+      247 SETTABLEKS                       R24 R23 K82 ["BreakpointIcon"]
+      249 CALL                             R20 3 1
+      250 SETTABLEKS                       R20 R19 K55 ["BreakpointIconPane"]
+      252 CALL                             R16 3 1
+      253 SETTABLEKS                       R16 R15 K9 ["Left"]
+      255 CALL                             R12 3 -1
+      256 RETURN                           R12 -1
 
 PROTO_5:
         0 GETTABLEKS                       R2 R0 K0 ["Common"]

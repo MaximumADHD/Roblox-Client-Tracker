@@ -127,75 +127,71 @@ MAIN:
       172 MOVE                             R23 R3
       173 LOADK                            R24 K70 ["> #DropdownIconContainer"]
       174 DUPTABLE                         R25 K72 [{"Size", "AutomaticSize"}]
-      175 GETIMPORT                        R26 K47 [UDim2.new]
+      175 GETIMPORT                        R26 K74 [UDim2.fromScale]
       177 LOADN                            R27 0
-      178 LOADN                            R28 0
-      179 LOADN                            R29 1
-      180 LOADN                            R30 0
-      181 CALL                             R26 4 1
-      182 SETTABLEKS                       R26 R25 K44 ["Size"]
-      184 GETIMPORT                        R26 K74 [Enum.AutomaticSize.X]
-      186 SETTABLEKS                       R26 R25 K71 ["AutomaticSize"]
-      188 NEWTABLE                         R26 0 3
-      190 MOVE                             R27 R3
-      191 LOADK                            R28 K48 ["::UIListLayout"]
-      192 DUPTABLE                         R29 K76 [{"VerticalAlignment"}]
-      193 GETIMPORT                        R30 K78 [Enum.VerticalAlignment.Center]
-      195 SETTABLEKS                       R30 R29 K75 ["VerticalAlignment"]
-      197 CALL                             R27 2 1
-      198 MOVE                             R28 R3
-      199 LOADK                            R29 K64 ["::UIPadding"]
-      200 DUPTABLE                         R30 K79 [{"PaddingLeft", "PaddingRight"}]
-      201 GETIMPORT                        R31 K37 [UDim.new]
-      203 LOADN                            R32 0
-      204 MOVE                             R33 R6
-      205 CALL                             R31 2 1
-      206 SETTABLEKS                       R31 R30 K65 ["PaddingLeft"]
-      208 GETIMPORT                        R31 K37 [UDim.new]
-      210 LOADN                            R32 0
-      211 MOVE                             R33 R6
-      212 CALL                             R31 2 1
-      213 SETTABLEKS                       R31 R30 K68 ["PaddingRight"]
-      215 CALL                             R28 2 1
-      216 MOVE                             R29 R3
-      217 LOADK                            R30 K80 ["> #DropdownIcon"]
-      218 DUPTABLE                         R31 K85 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["Image"] = "$arrowdownicon"}]
-      219 GETIMPORT                        R32 K47 [UDim2.new]
-      221 LOADN                            R33 0
-      222 MOVE                             R34 R9
-      223 LOADN                            R35 0
-      224 MOVE                             R36 R9
-      225 CALL                             R32 4 1
-      226 SETTABLEKS                       R32 R31 K44 ["Size"]
-      228 CALL                             R29 2 -1
-      229 SETLIST                          R26 R27 -1 [1]
-      231 CALL                             R23 3 -1
-      232 SETLIST                          R20 R21 -1 [1]
-      234 CALL                             R17 3 1
-      235 MOVE                             R18 R3
-      236 LOADK                            R19 K86 [".ContentHovered"]
-      237 NEWTABLE                         R20 0 0
-      239 NEWTABLE                         R21 0 2
-      241 MOVE                             R22 R3
-      242 LOADK                            R23 K38 ["::UIStroke"]
-      243 DUPTABLE                         R24 K40 [{"Color"}]
-      244 JUMPIFNOT                        R4 ; [+2]
-      245 LOADK                            R25 K87 ["$FoundationColorsShift200"]
-      246 JUMP                             ; [+1]
-      247 LOADK                            R25 K88 ["$ActionHover"]
-      248 SETTABLEKS                       R25 R24 K39 ["Color"]
-      250 CALL                             R22 2 1
-      251 MOVE                             R23 R3
-      252 LOADK                            R24 K89 [">> #DropdownIconContainer"]
-      253 DUPTABLE                         R25 K90 [{["BackgroundTransparency"] = 0, ["BackgroundColor3"]}]
-      254 JUMPIFNOT                        R4 ; [+2]
-      255 LOADK                            R26 K87 ["$FoundationColorsShift200"]
-      256 JUMP                             ; [+1]
-      257 LOADK                            R26 K88 ["$ActionHover"]
-      258 SETTABLEKS                       R26 R25 K25 ["BackgroundColor3"]
-      260 CALL                             R23 2 -1
-      261 SETLIST                          R21 R22 -1 [1]
-      263 CALL                             R18 3 -1
-      264 SETLIST                          R14 R15 -1 [1]
-      266 CALL                             R11 3 -1
-      267 RETURN                           R11 -1
+      178 LOADN                            R28 1
+      179 CALL                             R26 2 1
+      180 SETTABLEKS                       R26 R25 K44 ["Size"]
+      182 GETIMPORT                        R26 K76 [Enum.AutomaticSize.X]
+      184 SETTABLEKS                       R26 R25 K71 ["AutomaticSize"]
+      186 NEWTABLE                         R26 0 3
+      188 MOVE                             R27 R3
+      189 LOADK                            R28 K48 ["::UIListLayout"]
+      190 DUPTABLE                         R29 K78 [{"VerticalAlignment"}]
+      191 GETIMPORT                        R30 K80 [Enum.VerticalAlignment.Center]
+      193 SETTABLEKS                       R30 R29 K77 ["VerticalAlignment"]
+      195 CALL                             R27 2 1
+      196 MOVE                             R28 R3
+      197 LOADK                            R29 K64 ["::UIPadding"]
+      198 DUPTABLE                         R30 K81 [{"PaddingLeft", "PaddingRight"}]
+      199 GETIMPORT                        R31 K37 [UDim.new]
+      201 LOADN                            R32 0
+      202 MOVE                             R33 R6
+      203 CALL                             R31 2 1
+      204 SETTABLEKS                       R31 R30 K65 ["PaddingLeft"]
+      206 GETIMPORT                        R31 K37 [UDim.new]
+      208 LOADN                            R32 0
+      209 MOVE                             R33 R6
+      210 CALL                             R31 2 1
+      211 SETTABLEKS                       R31 R30 K68 ["PaddingRight"]
+      213 CALL                             R28 2 1
+      214 MOVE                             R29 R3
+      215 LOADK                            R30 K82 ["> #DropdownIcon"]
+      216 DUPTABLE                         R31 K87 [{["Size"], ["BorderSizePixel"] = 0, ["BackgroundTransparency"] = 1, ["Image"] = "$arrowdownicon"}]
+      217 GETIMPORT                        R32 K89 [UDim2.fromOffset]
+      219 MOVE                             R33 R9
+      220 MOVE                             R34 R9
+      221 CALL                             R32 2 1
+      222 SETTABLEKS                       R32 R31 K44 ["Size"]
+      224 CALL                             R29 2 -1
+      225 SETLIST                          R26 R27 -1 [1]
+      227 CALL                             R23 3 -1
+      228 SETLIST                          R20 R21 -1 [1]
+      230 CALL                             R17 3 1
+      231 MOVE                             R18 R3
+      232 LOADK                            R19 K90 [".ContentHovered"]
+      233 NEWTABLE                         R20 0 0
+      235 NEWTABLE                         R21 0 2
+      237 MOVE                             R22 R3
+      238 LOADK                            R23 K38 ["::UIStroke"]
+      239 DUPTABLE                         R24 K40 [{"Color"}]
+      240 JUMPIFNOT                        R4 ; [+2]
+      241 LOADK                            R25 K91 ["$FoundationColorsShift200"]
+      242 JUMP                             ; [+1]
+      243 LOADK                            R25 K92 ["$ActionHover"]
+      244 SETTABLEKS                       R25 R24 K39 ["Color"]
+      246 CALL                             R22 2 1
+      247 MOVE                             R23 R3
+      248 LOADK                            R24 K93 [">> #DropdownIconContainer"]
+      249 DUPTABLE                         R25 K94 [{["BackgroundTransparency"] = 0, ["BackgroundColor3"]}]
+      250 JUMPIFNOT                        R4 ; [+2]
+      251 LOADK                            R26 K91 ["$FoundationColorsShift200"]
+      252 JUMP                             ; [+1]
+      253 LOADK                            R26 K92 ["$ActionHover"]
+      254 SETTABLEKS                       R26 R25 K25 ["BackgroundColor3"]
+      256 CALL                             R23 2 -1
+      257 SETLIST                          R21 R22 -1 [1]
+      259 CALL                             R18 3 -1
+      260 SETLIST                          R14 R15 -1 [1]
+      262 CALL                             R11 3 -1
+      263 RETURN                           R11 -1

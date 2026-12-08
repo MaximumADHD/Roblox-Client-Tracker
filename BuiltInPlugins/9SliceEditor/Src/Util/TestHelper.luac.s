@@ -19,53 +19,57 @@ PROTO_0:
 
 PROTO_1:
         0 GETIMPORT                        R3 K1 [game]
-        2 GETTABLEKS                       R3 R3 K2 ["CoreGui"]
-        4 LOADK                            R5 K3 ["9SliceEditorMockGui"]
-        5 NAMECALL                         R3 R3 K4 ["FindFirstChild"]
-        7 CALL                             R3 2 1
-        8 JUMPIFNOT                        R3 ; [+3]
-        9 NAMECALL                         R4 R3 K5 ["Destroy"]
-       11 CALL                             R4 1 0
-       12 GETIMPORT                        R4 K8 [Instance.new]
-       14 LOADK                            R5 K9 ["ScreenGui"]
-       15 CALL                             R4 1 1
-       16 LOADK                            R5 K3 ["9SliceEditorMockGui"]
-       17 SETTABLEKS                       R5 R4 K10 ["Name"]
-       19 GETIMPORT                        R5 K1 [game]
-       21 GETTABLEKS                       R5 R5 K2 ["CoreGui"]
-       23 SETTABLEKS                       R5 R4 K11 ["Parent"]
-       25 GETUPVAL                         R5 0
-       26 GETUPVAL                         R6 1
-       27 GETTABLEKS                       R6 R6 K12 ["createElement"]
-       29 MOVE                             R7 R0
-       30 MOVE                             R8 R1
-       31 CALL                             R6 2 -1
-       32 CALL                             R5 -1 1
-       33 GETUPVAL                         R6 1
-       34 GETTABLEKS                       R6 R6 K13 ["mount"]
-       36 MOVE                             R7 R5
-       37 MOVE                             R8 R4
-       38 CALL                             R6 2 1
-       39 NEWCLOSURE                       R7 P0
-       40 CAPTURE                          UPVAL U1
-       41 CAPTURE                          VAL R6
-       42 CAPTURE                          UPVAL U0
-       43 CAPTURE                          VAL R0
-       44 CAPTURE                          UPVAL U2
-       45 CAPTURE                          VAL R1
-       46 MOVE                             R8 R2
-       47 MOVE                             R9 R4
-       48 MOVE                             R10 R7
-       49 CALL                             R8 2 0
-       50 GETUPVAL                         R8 1
-       51 GETTABLEKS                       R8 R8 K14 ["unmount"]
-       53 MOVE                             R9 R6
-       54 CALL                             R8 1 0
-       55 LOADNIL                          R8
-       56 SETTABLEKS                       R8 R4 K11 ["Parent"]
-       58 NAMECALL                         R8 R4 K5 ["Destroy"]
-       60 CALL                             R8 1 0
-       61 RETURN                           R0 0
+        2 LOADK                            R5 K2 ["CoreGui"]
+        3 NAMECALL                         R3 R3 K3 ["GetService"]
+        5 CALL                             R3 2 1
+        6 LOADK                            R5 K4 ["9SliceEditorMockGui"]
+        7 NAMECALL                         R3 R3 K5 ["FindFirstChild"]
+        9 CALL                             R3 2 1
+       10 JUMPIFNOT                        R3 ; [+3]
+       11 NAMECALL                         R4 R3 K6 ["Destroy"]
+       13 CALL                             R4 1 0
+       14 GETIMPORT                        R4 K9 [Instance.new]
+       16 LOADK                            R5 K10 ["ScreenGui"]
+       17 CALL                             R4 1 1
+       18 LOADK                            R5 K4 ["9SliceEditorMockGui"]
+       19 SETTABLEKS                       R5 R4 K11 ["Name"]
+       21 GETIMPORT                        R5 K1 [game]
+       23 LOADK                            R7 K2 ["CoreGui"]
+       24 NAMECALL                         R5 R5 K3 ["GetService"]
+       26 CALL                             R5 2 1
+       27 SETTABLEKS                       R5 R4 K12 ["Parent"]
+       29 GETUPVAL                         R5 0
+       30 GETUPVAL                         R6 1
+       31 GETTABLEKS                       R6 R6 K13 ["createElement"]
+       33 MOVE                             R7 R0
+       34 MOVE                             R8 R1
+       35 CALL                             R6 2 -1
+       36 CALL                             R5 -1 1
+       37 GETUPVAL                         R6 1
+       38 GETTABLEKS                       R6 R6 K14 ["mount"]
+       40 MOVE                             R7 R5
+       41 MOVE                             R8 R4
+       42 CALL                             R6 2 1
+       43 NEWCLOSURE                       R7 P0
+       44 CAPTURE                          UPVAL U1
+       45 CAPTURE                          VAL R6
+       46 CAPTURE                          UPVAL U0
+       47 CAPTURE                          VAL R0
+       48 CAPTURE                          UPVAL U2
+       49 CAPTURE                          VAL R1
+       50 MOVE                             R8 R2
+       51 MOVE                             R9 R4
+       52 MOVE                             R10 R7
+       53 CALL                             R8 2 0
+       54 GETUPVAL                         R8 1
+       55 GETTABLEKS                       R8 R8 K15 ["unmount"]
+       57 MOVE                             R9 R6
+       58 CALL                             R8 1 0
+       59 LOADNIL                          R8
+       60 SETTABLEKS                       R8 R4 K12 ["Parent"]
+       62 NAMECALL                         R8 R4 K6 ["Destroy"]
+       64 CALL                             R8 1 0
+       65 RETURN                           R0 0
 
 PROTO_2:
         0 LENGTH                           R3 R0

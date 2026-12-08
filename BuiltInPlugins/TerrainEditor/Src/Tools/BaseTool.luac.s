@@ -518,26 +518,19 @@ PROTO_18:
         1 NAMECALL                         R2 R0 K0 ["setPayload"]
         3 CALL                             R2 2 0
         4 GETUPVAL                         R2 0
-        5 CALL                             R2 0 1
-        6 JUMPIFNOT                        R2 ; [+6]
-        7 GETUPVAL                         R2 1
-        8 MOVE                             R3 R1
-        9 CALL                             R2 1 1
-       10 JUMPIFNOT                        R2 ; [+2]
-       11 LOADB                            R2 0
-       12 RETURN                           R2 1
-       13 NAMECALL                         R2 R0 K1 ["setDisabledState"]
-       15 CALL                             R2 1 0
-       16 GETIMPORT                        R2 K4 [task.spawn]
-       18 NEWCLOSURE                       R3 P0
-       19 CAPTURE                          VAL R0
-       20 CALL                             R2 1 0
-       21 GETUPVAL                         R2 0
-       22 CALL                             R2 0 1
-       23 JUMPIFNOT                        R2 ; [+2]
-       24 LOADB                            R2 1
-       25 RETURN                           R2 1
-       26 RETURN                           R0 0
+        5 MOVE                             R3 R1
+        6 CALL                             R2 1 1
+        7 JUMPIFNOT                        R2 ; [+2]
+        8 LOADB                            R2 0
+        9 RETURN                           R2 1
+       10 NAMECALL                         R2 R0 K1 ["setDisabledState"]
+       12 CALL                             R2 1 0
+       13 GETIMPORT                        R2 K4 [task.spawn]
+       15 NEWCLOSURE                       R3 P0
+       16 CAPTURE                          VAL R0
+       17 CALL                             R2 1 0
+       18 LOADB                            R2 1
+       19 RETURN                           R2 1
 
 PROTO_19:
         0 NAMECALL                         R1 R0 K0 ["form"]
@@ -938,123 +931,117 @@ MAIN:
        32 GETTABLEKS                       R6 R3 K13 ["Storage"]
        34 GETIMPORT                        R7 K5 [require]
        36 GETTABLEKS                       R8 R0 K9 ["Src"]
-       38 GETTABLEKS                       R8 R8 K14 ["Flags"]
-       40 GETTABLEKS                       R8 R8 K15 ["getFFlagTerrainEditorOptimizeRaycastUpdates"]
+       38 GETTABLEKS                       R8 R8 K14 ["Util"]
+       40 GETTABLEKS                       R8 R8 K15 ["SettingsHelper"]
        42 CALL                             R7 1 1
-       43 GETIMPORT                        R8 K5 [require]
-       45 GETTABLEKS                       R9 R0 K9 ["Src"]
-       47 GETTABLEKS                       R9 R9 K16 ["Util"]
-       49 GETTABLEKS                       R9 R9 K17 ["SettingsHelper"]
-       51 CALL                             R8 1 1
-       52 GETTABLEKS                       R9 R2 K16 ["Util"]
-       54 GETTABLEKS                       R9 R9 K18 ["Signal"]
+       43 GETTABLEKS                       R8 R2 K14 ["Util"]
+       45 GETTABLEKS                       R8 R8 K16 ["Signal"]
+       47 GETIMPORT                        R9 K5 [require]
+       49 GETTABLEKS                       R10 R0 K9 ["Src"]
+       51 GETTABLEKS                       R10 R10 K17 ["Schemas"]
+       53 GETTABLEKS                       R10 R10 K18 ["Settings"]
+       55 CALL                             R9 1 1
        56 GETIMPORT                        R10 K5 [require]
        58 GETTABLEKS                       R11 R0 K9 ["Src"]
-       60 GETTABLEKS                       R11 R11 K19 ["Schemas"]
-       62 GETTABLEKS                       R11 R11 K20 ["Settings"]
+       60 GETTABLEKS                       R11 R11 K19 ["Resources"]
+       62 GETTABLEKS                       R11 R11 K20 ["Constants"]
        64 CALL                             R10 1 1
-       65 GETIMPORT                        R11 K5 [require]
-       67 GETTABLEKS                       R12 R0 K9 ["Src"]
-       69 GETTABLEKS                       R12 R12 K21 ["Resources"]
-       71 GETTABLEKS                       R12 R12 K22 ["Constants"]
-       73 CALL                             R11 1 1
-       74 GETTABLEKS                       R12 R0 K9 ["Src"]
-       76 GETTABLEKS                       R12 R12 K16 ["Util"]
-       78 GETIMPORT                        R13 K5 [require]
-       80 GETTABLEKS                       R14 R12 K23 ["AnalyticsHelper"]
+       65 GETTABLEKS                       R11 R0 K9 ["Src"]
+       67 GETTABLEKS                       R11 R11 K14 ["Util"]
+       69 GETIMPORT                        R12 K5 [require]
+       71 GETTABLEKS                       R13 R11 K21 ["AnalyticsHelper"]
+       73 CALL                             R12 1 1
+       74 GETIMPORT                        R13 K5 [require]
+       76 GETTABLEKS                       R14 R0 K9 ["Src"]
+       78 GETTABLEKS                       R14 R14 K14 ["Util"]
+       80 GETTABLEKS                       R14 R14 K22 ["deepJoinWithExceptions"]
        82 CALL                             R13 1 1
-       83 GETIMPORT                        R14 K5 [require]
-       85 GETTABLEKS                       R15 R0 K9 ["Src"]
-       87 GETTABLEKS                       R15 R15 K16 ["Util"]
-       89 GETTABLEKS                       R15 R15 K24 ["deepJoinWithExceptions"]
-       91 CALL                             R14 1 1
-       92 NEWTABLE                         R15 64 0
-       94 DUPCLOSURE                       R16 K25 [PROTO_0]
-       95 CAPTURE                          VAL R5
-       96 CAPTURE                          VAL R4
-       97 SETTABLEKS                       R15 R15 K26 ["__index"]
-       99 DUPCLOSURE                       R17 K27 [PROTO_1]
-      100 SETTABLEKS                       R17 R15 K28 ["new"]
-      102 DUPCLOSURE                       R17 K29 [PROTO_2]
-      103 CAPTURE                          VAL R9
-      104 SETTABLEKS                       R17 R15 K30 ["init"]
-      106 DUPCLOSURE                       R17 K31 [PROTO_5]
-      107 CAPTURE                          VAL R11
-      108 CAPTURE                          VAL R10
-      109 CAPTURE                          VAL R6
-      110 SETTABLEKS                       R17 R15 K32 ["registerSettings"]
-      112 DUPCLOSURE                       R17 K33 [PROTO_6]
-      113 SETTABLEKS                       R17 R15 K34 ["registerShortcuts"]
-      115 DUPCLOSURE                       R17 K35 [PROTO_7]
-      116 CAPTURE                          VAL R15
-      117 SETTABLEKS                       R17 R15 K36 ["empty"]
-      119 DUPCLOSURE                       R17 K37 [PROTO_8]
-      120 CAPTURE                          VAL R8
-      121 SETTABLEKS                       R17 R15 K38 ["getPayload"]
-      123 DUPCLOSURE                       R17 K39 [PROTO_10]
-      124 CAPTURE                          VAL R10
-      125 CAPTURE                          VAL R8
-      126 CAPTURE                          VAL R14
-      127 SETTABLEKS                       R17 R15 K40 ["setPayload"]
-      129 DUPCLOSURE                       R17 K41 [PROTO_11]
-      130 SETTABLEKS                       R17 R15 K42 ["getShouldBeCompact"]
-      132 DUPCLOSURE                       R17 K43 [PROTO_13]
-      133 CAPTURE                          VAL R10
-      134 CAPTURE                          VAL R8
-      135 SETTABLEKS                       R17 R15 K44 ["form"]
-      137 DUPCLOSURE                       R17 K45 [PROTO_14]
-      138 SETTABLEKS                       R17 R15 K46 ["gizmos"]
-      140 DUPCLOSURE                       R17 K47 [PROTO_16]
-      141 SETTABLEKS                       R17 R15 K48 ["saveForm"]
-      143 DUPCLOSURE                       R17 K49 [PROTO_18]
-      144 CAPTURE                          VAL R7
-      145 CAPTURE                          VAL R16
-      146 SETTABLEKS                       R17 R15 K50 ["saveGizmos"]
-      148 DUPCLOSURE                       R17 K51 [PROTO_19]
-      149 SETTABLEKS                       R17 R15 K52 ["checkDisabledState"]
-      151 DUPCLOSURE                       R17 K53 [PROTO_20]
-      152 SETTABLEKS                       R17 R15 K54 ["getCategory"]
-      154 DUPCLOSURE                       R17 K55 [PROTO_21]
-      155 SETTABLEKS                       R17 R15 K56 ["getTile"]
-      157 DUPCLOSURE                       R17 K57 [PROTO_26]
-      158 SETTABLEKS                       R17 R15 K58 ["activateShortcuts"]
-      160 DUPCLOSURE                       R17 K59 [PROTO_27]
-      161 SETTABLEKS                       R17 R15 K60 ["deactivateShortcuts"]
-      163 DUPCLOSURE                       R17 K61 [PROTO_30]
-      164 SETTABLEKS                       R17 R15 K62 ["activate"]
-      166 DUPCLOSURE                       R17 K63 [PROTO_31]
-      167 SETTABLEKS                       R17 R15 K64 ["reportToolAnalytics"]
-      169 DUPCLOSURE                       R17 K65 [PROTO_34]
-      170 CAPTURE                          VAL R13
-      171 SETTABLEKS                       R17 R15 K66 ["getMaterialOperationOptions"]
-      173 DUPCLOSURE                       R17 K67 [PROTO_35]
-      174 CAPTURE                          VAL R1
-      175 SETTABLEKS                       R17 R15 K68 ["startMaterialOperation"]
-      177 DUPCLOSURE                       R17 K69 [PROTO_36]
-      178 SETTABLEKS                       R17 R15 K70 ["reportMaterialAnalytics"]
-      180 DUPCLOSURE                       R17 K71 [PROTO_37]
-      181 SETTABLEKS                       R17 R15 K72 ["reportAnalytics"]
-      183 DUPCLOSURE                       R17 K73 [PROTO_38]
-      184 SETTABLEKS                       R17 R15 K74 ["deactivate"]
-      186 DUPCLOSURE                       R17 K75 [PROTO_39]
-      187 SETTABLEKS                       R17 R15 K76 ["startOperation"]
-      189 DUPCLOSURE                       R17 K77 [PROTO_40]
-      190 SETTABLEKS                       R17 R15 K78 ["operation"]
-      192 DUPCLOSURE                       R17 K79 [PROTO_41]
-      193 SETTABLEKS                       R17 R15 K80 ["reportError"]
-      195 DUPCLOSURE                       R17 K81 [PROTO_42]
-      196 SETTABLEKS                       R17 R15 K82 ["clearError"]
-      198 DUPCLOSURE                       R17 K83 [PROTO_43]
-      199 SETTABLEKS                       R17 R15 K84 ["hasError"]
-      201 DUPCLOSURE                       R17 K85 [PROTO_44]
-      202 SETTABLEKS                       R17 R15 K86 ["setValidateFunction"]
-      204 DUPCLOSURE                       R17 K87 [PROTO_45]
-      205 SETTABLEKS                       R17 R15 K88 ["getValidateFunction"]
-      207 DUPCLOSURE                       R17 K89 [PROTO_46]
-      208 SETTABLEKS                       R17 R15 K90 ["setDisabledState"]
-      210 DUPCLOSURE                       R17 K91 [PROTO_47]
-      211 CAPTURE                          VAL R13
-      212 SETTABLEKS                       R17 R15 K92 ["finishOperation"]
-      214 DUPCLOSURE                       R17 K93 [PROTO_48]
-      215 SETTABLEKS                       R17 R15 K94 ["note"]
-      217 RETURN                           R15 1
+       83 NEWTABLE                         R14 64 0
+       85 DUPCLOSURE                       R15 K23 [PROTO_0]
+       86 CAPTURE                          VAL R5
+       87 CAPTURE                          VAL R4
+       88 SETTABLEKS                       R14 R14 K24 ["__index"]
+       90 DUPCLOSURE                       R16 K25 [PROTO_1]
+       91 SETTABLEKS                       R16 R14 K26 ["new"]
+       93 DUPCLOSURE                       R16 K27 [PROTO_2]
+       94 CAPTURE                          VAL R8
+       95 SETTABLEKS                       R16 R14 K28 ["init"]
+       97 DUPCLOSURE                       R16 K29 [PROTO_5]
+       98 CAPTURE                          VAL R10
+       99 CAPTURE                          VAL R9
+      100 CAPTURE                          VAL R6
+      101 SETTABLEKS                       R16 R14 K30 ["registerSettings"]
+      103 DUPCLOSURE                       R16 K31 [PROTO_6]
+      104 SETTABLEKS                       R16 R14 K32 ["registerShortcuts"]
+      106 DUPCLOSURE                       R16 K33 [PROTO_7]
+      107 CAPTURE                          VAL R14
+      108 SETTABLEKS                       R16 R14 K34 ["empty"]
+      110 DUPCLOSURE                       R16 K35 [PROTO_8]
+      111 CAPTURE                          VAL R7
+      112 SETTABLEKS                       R16 R14 K36 ["getPayload"]
+      114 DUPCLOSURE                       R16 K37 [PROTO_10]
+      115 CAPTURE                          VAL R9
+      116 CAPTURE                          VAL R7
+      117 CAPTURE                          VAL R13
+      118 SETTABLEKS                       R16 R14 K38 ["setPayload"]
+      120 DUPCLOSURE                       R16 K39 [PROTO_11]
+      121 SETTABLEKS                       R16 R14 K40 ["getShouldBeCompact"]
+      123 DUPCLOSURE                       R16 K41 [PROTO_13]
+      124 CAPTURE                          VAL R9
+      125 CAPTURE                          VAL R7
+      126 SETTABLEKS                       R16 R14 K42 ["form"]
+      128 DUPCLOSURE                       R16 K43 [PROTO_14]
+      129 SETTABLEKS                       R16 R14 K44 ["gizmos"]
+      131 DUPCLOSURE                       R16 K45 [PROTO_16]
+      132 SETTABLEKS                       R16 R14 K46 ["saveForm"]
+      134 DUPCLOSURE                       R16 K47 [PROTO_18]
+      135 CAPTURE                          VAL R15
+      136 SETTABLEKS                       R16 R14 K48 ["saveGizmos"]
+      138 DUPCLOSURE                       R16 K49 [PROTO_19]
+      139 SETTABLEKS                       R16 R14 K50 ["checkDisabledState"]
+      141 DUPCLOSURE                       R16 K51 [PROTO_20]
+      142 SETTABLEKS                       R16 R14 K52 ["getCategory"]
+      144 DUPCLOSURE                       R16 K53 [PROTO_21]
+      145 SETTABLEKS                       R16 R14 K54 ["getTile"]
+      147 DUPCLOSURE                       R16 K55 [PROTO_26]
+      148 SETTABLEKS                       R16 R14 K56 ["activateShortcuts"]
+      150 DUPCLOSURE                       R16 K57 [PROTO_27]
+      151 SETTABLEKS                       R16 R14 K58 ["deactivateShortcuts"]
+      153 DUPCLOSURE                       R16 K59 [PROTO_30]
+      154 SETTABLEKS                       R16 R14 K60 ["activate"]
+      156 DUPCLOSURE                       R16 K61 [PROTO_31]
+      157 SETTABLEKS                       R16 R14 K62 ["reportToolAnalytics"]
+      159 DUPCLOSURE                       R16 K63 [PROTO_34]
+      160 CAPTURE                          VAL R12
+      161 SETTABLEKS                       R16 R14 K64 ["getMaterialOperationOptions"]
+      163 DUPCLOSURE                       R16 K65 [PROTO_35]
+      164 CAPTURE                          VAL R1
+      165 SETTABLEKS                       R16 R14 K66 ["startMaterialOperation"]
+      167 DUPCLOSURE                       R16 K67 [PROTO_36]
+      168 SETTABLEKS                       R16 R14 K68 ["reportMaterialAnalytics"]
+      170 DUPCLOSURE                       R16 K69 [PROTO_37]
+      171 SETTABLEKS                       R16 R14 K70 ["reportAnalytics"]
+      173 DUPCLOSURE                       R16 K71 [PROTO_38]
+      174 SETTABLEKS                       R16 R14 K72 ["deactivate"]
+      176 DUPCLOSURE                       R16 K73 [PROTO_39]
+      177 SETTABLEKS                       R16 R14 K74 ["startOperation"]
+      179 DUPCLOSURE                       R16 K75 [PROTO_40]
+      180 SETTABLEKS                       R16 R14 K76 ["operation"]
+      182 DUPCLOSURE                       R16 K77 [PROTO_41]
+      183 SETTABLEKS                       R16 R14 K78 ["reportError"]
+      185 DUPCLOSURE                       R16 K79 [PROTO_42]
+      186 SETTABLEKS                       R16 R14 K80 ["clearError"]
+      188 DUPCLOSURE                       R16 K81 [PROTO_43]
+      189 SETTABLEKS                       R16 R14 K82 ["hasError"]
+      191 DUPCLOSURE                       R16 K83 [PROTO_44]
+      192 SETTABLEKS                       R16 R14 K84 ["setValidateFunction"]
+      194 DUPCLOSURE                       R16 K85 [PROTO_45]
+      195 SETTABLEKS                       R16 R14 K86 ["getValidateFunction"]
+      197 DUPCLOSURE                       R16 K87 [PROTO_46]
+      198 SETTABLEKS                       R16 R14 K88 ["setDisabledState"]
+      200 DUPCLOSURE                       R16 K89 [PROTO_47]
+      201 CAPTURE                          VAL R12
+      202 SETTABLEKS                       R16 R14 K90 ["finishOperation"]
+      204 DUPCLOSURE                       R16 K91 [PROTO_48]
+      205 SETTABLEKS                       R16 R14 K92 ["note"]
+      207 RETURN                           R14 1

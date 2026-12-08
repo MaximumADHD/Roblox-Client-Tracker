@@ -399,7 +399,7 @@ PROTO_10:
       132 GETUPVAL                         R11 6
       133 JUMP                             ; [+1]
       134 LOADNIL                          R11
-      135 JUMPIFNOT                        R10 ; [+29]
+      135 JUMPIFNOT                        R10 ; [+27]
       136 DUPTABLE                         R12 K41 [{"StatusLevel", "StatusMessage", "StatusContext", "Position"}]
       137 GETTABLEKS                       R13 R4 K1 ["Status"]
       139 GETTABLEKS                       R13 R13 K42 ["Level"]
@@ -410,48 +410,46 @@ PROTO_10:
       149 GETTABLEKS                       R13 R4 K1 ["Status"]
       151 GETTABLEKS                       R13 R13 K44 ["Context"]
       153 SETTABLEKS                       R13 R12 K39 ["StatusContext"]
-      155 GETIMPORT                        R13 K47 [UDim2.new]
+      155 GETIMPORT                        R13 K47 [UDim2.fromScale]
       157 LOADN                            R14 1
       158 LOADN                            R15 0
-      159 LOADN                            R16 0
-      160 LOADN                            R17 0
-      161 CALL                             R13 4 1
-      162 SETTABLEKS                       R13 R12 K40 ["Position"]
-      164 JUMP                             ; [+1]
-      165 LOADNIL                          R12
-      166 GETUPVAL                         R13 7
-      167 GETTABLEKS                       R13 R13 K48 ["createElement"]
-      169 GETUPVAL                         R14 8
-      170 DUPTABLE                         R15 K57 [{["Expanded"], ["OnExpandedChanged"], ["Layout"], ["LayoutOrder"], ["Style"] = "ImportTree", ["Text"], ["HeaderOverride"]}]
-      171 SETTABLEKS                       R9 R15 K49 ["Expanded"]
-      173 NEWCLOSURE                       R16 P0
-      174 CAPTURE                          VAL R0
-      175 CAPTURE                          UPVAL U9
-      176 CAPTURE                          VAL R2
-      177 CAPTURE                          VAL R9
-      178 SETTABLEKS                       R16 R15 K50 ["OnExpandedChanged"]
-      180 GETIMPORT                        R16 K61 [Enum.FillDirection.Vertical]
-      182 SETTABLEKS                       R16 R15 K51 ["Layout"]
-      184 SETTABLEKS                       R1 R15 K52 ["LayoutOrder"]
-      186 GETTABLEKS                       R16 R3 K13 ["Localization"]
-      188 LOADK                            R18 K62 ["Sections"]
-      189 GETTABLEKS                       R19 R2 K14 ["Section"]
-      191 NAMECALL                         R16 R16 K63 ["getText"]
-      193 CALL                             R16 3 1
-      194 SETTABLEKS                       R16 R15 K55 ["Text"]
-      196 MOVE                             R18 R2
-      197 MOVE                             R19 R9
-      198 MOVE                             R20 R11
-      199 MOVE                             R21 R12
-      200 NAMECALL                         R16 R0 K64 ["createHeader"]
-      202 CALL                             R16 5 1
-      203 SETTABLEKS                       R16 R15 K56 ["HeaderOverride"]
-      205 GETUPVAL                         R16 9
-      206 MOVE                             R17 R8
-      207 MOVE                             R18 R6
-      208 CALL                             R16 2 -1
-      209 CALL                             R13 -1 -1
-      210 RETURN                           R13 -1
+      159 CALL                             R13 2 1
+      160 SETTABLEKS                       R13 R12 K40 ["Position"]
+      162 JUMP                             ; [+1]
+      163 LOADNIL                          R12
+      164 GETUPVAL                         R13 7
+      165 GETTABLEKS                       R13 R13 K48 ["createElement"]
+      167 GETUPVAL                         R14 8
+      168 DUPTABLE                         R15 K57 [{["Expanded"], ["OnExpandedChanged"], ["Layout"], ["LayoutOrder"], ["Style"] = "ImportTree", ["Text"], ["HeaderOverride"]}]
+      169 SETTABLEKS                       R9 R15 K49 ["Expanded"]
+      171 NEWCLOSURE                       R16 P0
+      172 CAPTURE                          VAL R0
+      173 CAPTURE                          UPVAL U9
+      174 CAPTURE                          VAL R2
+      175 CAPTURE                          VAL R9
+      176 SETTABLEKS                       R16 R15 K50 ["OnExpandedChanged"]
+      178 GETIMPORT                        R16 K61 [Enum.FillDirection.Vertical]
+      180 SETTABLEKS                       R16 R15 K51 ["Layout"]
+      182 SETTABLEKS                       R1 R15 K52 ["LayoutOrder"]
+      184 GETTABLEKS                       R16 R3 K13 ["Localization"]
+      186 LOADK                            R18 K62 ["Sections"]
+      187 GETTABLEKS                       R19 R2 K14 ["Section"]
+      189 NAMECALL                         R16 R16 K63 ["getText"]
+      191 CALL                             R16 3 1
+      192 SETTABLEKS                       R16 R15 K55 ["Text"]
+      194 MOVE                             R18 R2
+      195 MOVE                             R19 R9
+      196 MOVE                             R20 R11
+      197 MOVE                             R21 R12
+      198 NAMECALL                         R16 R0 K64 ["createHeader"]
+      200 CALL                             R16 5 1
+      201 SETTABLEKS                       R16 R15 K56 ["HeaderOverride"]
+      203 GETUPVAL                         R16 9
+      204 MOVE                             R17 R8
+      205 MOVE                             R18 R6
+      206 CALL                             R16 2 -1
+      207 CALL                             R13 -1 -1
+      208 RETURN                           R13 -1
 
 PROTO_11:
         0 GETUPVAL                         R0 0
