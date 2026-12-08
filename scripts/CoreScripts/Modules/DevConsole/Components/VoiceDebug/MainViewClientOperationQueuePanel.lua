@@ -123,7 +123,7 @@ function ClientOperationQueuePanel:render()
 	}, {
 		CaptureNotice = (hasCollectedData and not opQueueCaptureEnabled) and Roact.createElement(InfoBanner, {
 			layoutOrder = 1,
-			text = "Operation capture is off (FFlag::VoiceMetricsDataEnabled). Enable it to see executed operations here.",
+			text = "Operation capture is off. Executed operations appear here once it is on.",
 		}) or nil,
 
 		Filters = Roact.createElement("Frame", {

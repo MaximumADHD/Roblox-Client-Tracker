@@ -11,8 +11,6 @@ local normalizeFontFace = Foundation.Utility.normalizeFontFace
 local useStyle = UIBlox.Core.Style.useStyle
 
 local AvatarPartViewport = require(script.Parent.AvatarPartViewport)
-local GetFFlagSingleUploadMakeupSupport =
-	require(script.Parent.Parent.Parent.Parent.Flags.GetFFlagSingleUploadMakeupSupport)
 
 local PADDING = 5
 
@@ -32,34 +30,20 @@ local function AvatarItemCard(props: Props)
 
 	local titleStyle = font.CaptionHeader
 	local titleColor = theme.TextEmphasis.Color
-	if GetFFlagSingleUploadMakeupSupport() then
-		assert(
-			typeof(asset) == "table" or asset:IsA("MeshPart") or asset:IsA("Accessory") or asset:IsA("Decal"),
-			"Assert that asset is a table, MeshPart, Accessory, or Decal"
-		)
-	else
-		assert(
-			typeof(asset) == "table" or asset:IsA("MeshPart") or asset:IsA("Accessory"),
-			"Assert that asset is a table, MeshPart, or Accessory"
-		)
-	end
+	assert(
+		typeof(asset) == "table" or asset:IsA("MeshPart") or asset:IsA("Accessory") or asset:IsA("Decal"),
+		"Assert that asset is a table, MeshPart, Accessory, or Decal"
+	)
 	local bodyName = props.bodyName
 	local partName = props.partName
 	local showTitleText
 	local title: string?
-	if GetFFlagSingleUploadMakeupSupport() then
-		if bodyName and partName then
-			title = bodyName .. "'s " .. partName
-		elseif partName then
-			title = partName
-		end
-		showTitleText = title ~= nil
-	else
-		showTitleText = (bodyName ~= nil) and (partName ~= nil)
-		if bodyName and partName then
-			title = bodyName .. "'s " .. partName
-		end
+	if bodyName and partName then
+		title = bodyName .. "'s " .. partName
+	elseif partName then
+		title = partName
 	end
+	showTitleText = title ~= nil
 	return React.createElement("Frame", {
 		Size = UDim2.fromScale(1, 1),
 		LayoutOrder = props.LayoutOrder,
@@ -72,7 +56,7 @@ local function AvatarItemCard(props: Props)
 		}),
 		AvatarPartViewport = React.createElement(AvatarPartViewport, {
 			asset = asset,
-			assetType = if GetFFlagSingleUploadMakeupSupport() then props.assetType else nil,
+			assetType = props.assetType,
 			LayoutOrder = 1,
 			viewportSize = props.viewportSize,
 		}),

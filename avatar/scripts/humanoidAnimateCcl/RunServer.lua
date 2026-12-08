@@ -1,9 +1,4 @@
--- Server runner for the CCL Animate, the Animate script the CCL (Character Controller Library) / AbilityManager provides. RunContext=Legacy (`.legacyServer`) so it runs
--- per-character once cloned into the live character in Workspace (matching AbilityManagerActor/
--- ServerInitialize), NOT as a StarterCharacterScripts template. Mirrors the engine's RunAnimate.Server.
---
--- Always calls setupAnimation; the module's per-frame dual-mode gate scopes drawing to instances the
--- server actually simulates (under Server Authority), and skips characters owned by a predicting client
--- (under Client Authority the owning client drives locally). setupAnimation also creates the replicated
--- EmoteAction. No workspace.AuthorityMode read here; prediction status scopes what the server drives.
+-- Starts Animate on the server for this character. Each step, Animate drives only a character the server simulates
+-- (under Server Authority); a character whose owning client drives it is left to that client. Animate also creates the
+-- player's replicated EmoteAction here.
 require(script.Parent).setupAnimation(script.Parent.Parent)

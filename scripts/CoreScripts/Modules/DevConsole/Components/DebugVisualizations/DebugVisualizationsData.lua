@@ -6,7 +6,6 @@ local HEADER_NAMES = Constants.DebugVisualizationsFormatting.ChartHeaderNames
 
 local DebugVisualizationsContent = require(script.Parent.DebugVisualizationsStaticContent)
 local FFlagSlimDevConsole = game:DefineFastFlag("SlimDevConsole2", false)
-local FFlagSlimTintContextFilter = game:DefineFastFlag("SlimTintContextFilter", false)
 local FFlagSlimTintModeTelemetry = game:DefineFastFlag("SlimTintModeTelemetry", false)
 local DebugVisualizationsTelemetry = require(script.Parent.DebugVisualizationsTelemetry)
 
@@ -145,7 +144,6 @@ function _constructInfo(name, info)
 		end)
 		if ok and svc then
 			value = svc[info.getter](svc)
-			if FFlagSlimTintContextFilter then
 				local modeNames = svc:GetAvailableTintModes(Enum.SlimViewContext.Player, true)
 				enumItems = {}
 				dropDownList = {}
@@ -153,13 +151,6 @@ function _constructInfo(name, info)
 					enumItems[i] = Enum.SlimTintMode[modeName]
 					dropDownList[i] = modeName
 				end
-			else
-				enumItems = value.EnumType:GetEnumItems()
-				dropDownList = {}
-				for i, item in ipairs(enumItems) do
-					dropDownList[i] = item.Name
-				end
-			end
 		end
 	else
 		local physicsSettings = settings().Physics

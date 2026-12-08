@@ -13,7 +13,7 @@ local useLeaderboardStore = PlayerListPackage.Hooks.useLeaderboardStore
 
 local TeamListView = require(PlayerList.Components.PresentationCommon.TeamListView)
 
-local FFlagPlayerListUseFocusNavHook = PlayerListPackage.Flags.FFlagPlayerListUseFocusNavHook
+local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 
 type TeamListViewProps = TeamListView.TeamListViewProps
 
@@ -36,18 +36,17 @@ type TeamListContainerProps = {
 	showTeamEntry: boolean,
 
 	-- Team data
-	teamId: TeamId?, -- Make non-optional when FFlagPlayerListUseFocusNavHook is enabled
+	teamId: TeamId?, -- Make non-optional when FFlagAddNewPlayerListMobileFocusNav is enabled
 	teamData: TeamEntry,
 	playerIconInfos: { [number]: PlayerIconInfo },
 	playerRelationships: { [number]: PlayerRelationshipProps },
 
 	-- Dropdown data
-	firstPlayerRef: React.Ref<GuiObject?>?,
 	setDropDownPlayerDimensionY: ((vec2: Vector2) -> ())?,
 
 	-- Focus nav data
-	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagPlayerListUseFocusNavHook is enabled
-	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagPlayerListUseFocusNavHook is enabled
+	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
+	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
 	registerTeamInstance: RegisterTeamInstance?,
 	unregisterTeamInstance: UnregisterTeamInstance?,
 	setSelectedPlayerId: SetSelectedPlayerId?,
@@ -82,7 +81,7 @@ local function TeamListContainer(props: TeamListContainerProps)
 
 	local registerPlayerInstance: RegisterPlayerInstance?
 	local unregisterPlayerInstance: UnregisterPlayerInstance?
-	if FFlagPlayerListUseFocusNavHook then 
+	if FFlagAddNewPlayerListMobileFocusNav then 
 		registerPlayerInstance, unregisterPlayerInstance = React.useMemo(function(): (RegisterPlayerInstance?, UnregisterPlayerInstance?)
 			if props.registerTeamInstance and props.teamId then
 				local teamInstance = props.registerTeamInstance(props.teamId, props.teamData.order)
@@ -93,7 +92,7 @@ local function TeamListContainer(props: TeamListContainerProps)
 		end, { props.registerTeamInstance, props.teamId, props.teamData } :: { any })
 	end
 
-	if FFlagPlayerListUseFocusNavHook then
+	if FFlagAddNewPlayerListMobileFocusNav then
 		React.useEffect(function()
 			return function()
 				if props.unregisterTeamInstance and props.teamId then
@@ -112,13 +111,12 @@ local function TeamListContainer(props: TeamListContainerProps)
 		teamData = props.teamData,
 		playerIconInfos = props.playerIconInfos,
 		playerRelationships = props.playerRelationships,
-		firstPlayerRef = props.firstPlayerRef,
 		setDropDownPlayerDimensionY = props.setDropDownPlayerDimensionY,
 		prevFocusedEntry = props.prevFocusedEntry,
 		destroyedFocusedPlayerId = props.destroyedFocusedPlayerId,
-		registerPlayerInstance = if FFlagPlayerListUseFocusNavHook then registerPlayerInstance else nil,
-		unregisterPlayerInstance = if FFlagPlayerListUseFocusNavHook then unregisterPlayerInstance else nil,
-		setSelectedPlayerId = if FFlagPlayerListUseFocusNavHook then props.setSelectedPlayerId else nil,
+		registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then registerPlayerInstance else nil,
+		unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then unregisterPlayerInstance else nil,
+		setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then props.setSelectedPlayerId else nil,
 		isSmallTouchDevice = props.isSmallTouchDevice,
 		isDirectionalPreferred = props.isDirectionalPreferred,
 	})

@@ -1,3 +1,5 @@
+-- Remove with FFlagUseSignalsForPublishAssetPrompt
+
 --[[
 	This action is triggered by the game-engine function AssetService:PromptPublishAvatarAsync
 	It causes a "Publish Avatar" prompt to appear on-screen. We need to pass a HumanoidModel to this prompt.

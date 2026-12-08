@@ -42,8 +42,6 @@ local function renderTeam(teamName: string, teamColor: Color3, preferredTranspar
 			teamColor = teamColor,
 			gameStats = gameStats,
 			teamStats = teamStats,
-			gameStatsCount = 0,
-			teamStatsCount = 0,
 			isSmallTouchDevice = true,
 		}),
 	}))

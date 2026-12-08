@@ -106,10 +106,9 @@ if FFlagTopBarShopIconV2 then
 end
 
 local isSideSheetEnabled = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagShowGameAgeRating = SharedFlags.FFlagShowGameAgeRating
 local FFlagExperienceAgeRatingBadge =
 	require(CorePackages.Workspace.Packages.InExperienceTopBar).Flags.FFlagExperienceAgeRatingBadge
-local useAgeRatingLayout = FFlagExperienceAgeRatingBadge and FFlagShowGameAgeRating
+local useAgeRatingLayout = FFlagExperienceAgeRatingBadge
 local ExperienceAgeRatingBadge = require(CorePackages.Workspace.Packages.InExperienceTopBar.ExperienceAgeRatingBadge)
 local InExperienceCloudPlay = CorePackages.Workspace.Packages.InExperienceCloudPlay
 local FFlagEnableRestyleTopBar = require(InExperienceCloudPlay.FFlagEnableRestyleTopBar)
@@ -202,7 +201,6 @@ end
 
 local VoiceChatServiceManager = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 local VoiceStateContext = require(RobloxGui.Modules.VoiceChat.VoiceStateContext)
-local TopBarAppPolicy = require(script.Parent.Parent.TopBarAppPolicy)
 
 local UseUpdatedHealthBar = ChromeEnabled()
 
@@ -1386,17 +1384,11 @@ local function mapStateToProps(state)
 	}
 end
 
-local TopBarAppWithPolicy = if FFlagShowGameAgeRating
-	then UniversalAppPolicy.UniversalAppPolicy.connect(function(appPolicy, props)
-		return {
-			showGameAgeRating = appPolicy.getShowGameAgeRating(),
-		}
-	end)(TopBarApp)
-	else TopBarAppPolicy.connect(function(appPolicy, props)
-		return {
-			showGameAgeRating = appPolicy.showBadgeOver12(),
-		}
-	end)(TopBarApp)
+local TopBarAppWithPolicy = UniversalAppPolicy.UniversalAppPolicy.connect(function(appPolicy, props)
+	return {
+		showGameAgeRating = appPolicy.getShowGameAgeRating(),
+	}
+end)(TopBarApp)
 
 local function mapDispatchToProps(dispatch)
 	return {

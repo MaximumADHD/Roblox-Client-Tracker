@@ -108,6 +108,7 @@ local showLoading = function(self)
 end
 
 local FFlagChangeToggleMicText = require(Chrome.Flags.FFlagChangeToggleMicText)
+local FFlagHideMicWhileJoinVoiceShown = SharedFlags.FFlagHideMicWhileJoinVoiceShown
 
 muteSelf = ChromeService:register({
 	--initialAvailability = ChromeService.AvailabilitySignal.Available,
@@ -308,16 +309,46 @@ local function applyVoiceUIVisibility()
 	end
 end
 
+-- Set once at load when FFlagHideMicWhileJoinVoiceShown and the mic consumer registry are on and there's a mic
+-- manager; nil otherwise.
+local joinVoice: ChromePackage.IntegrationProps? = nil
+
+-- Until voice chat joins, a user who can see the Join icon (e.g. hasn't completed the age check) can't use the mic
+-- for STT or other developer audio input in a voice-enabled experience.
+local function isJoinVoiceShownWithoutVoiceChat(): boolean
+	local micManager = VoiceChatServiceManager:GetMicManager()
+	return joinVoice ~= nil
+		and micManager ~= nil
+		and joinVoice.availability:get() ~= ChromeService.AvailabilitySignal.Unavailable
+		and not micManager:HasConsumer("voice_chat")
+end
+
 local function updateMicAvailabilityFromConsumers()
 	if FFlagProactiveVoiceRestrictionsUFR and applyRestrictionState() then
 		return
 	end
 
 	local micManager = VoiceChatServiceManager:GetMicManager()
+	if FFlagHideMicWhileJoinVoiceShown and isJoinVoiceShownWithoutVoiceChat() then
+		muteSelf.availability:unavailable()
+		return
+	end
+
 	if micManager and micManager:GetConsumerCount() > 0 then
 		muteSelf.availability:pinned()
 	elseif not VoiceChatServiceManager.voiceUIVisible then
 		muteSelf.availability:unavailable()
+	end
+end
+
+-- Hiding the mic leaves the mute state as it was (the user may have unmuted in the moment before the Join icon
+-- appeared), so a hidden mic is kept from capturing instead. With FFlagHideMicWhileJoinVoiceShown, a not-ready
+-- indicator turns the tracked local devices off, and the mic manager and the voice manager's mute sync don't turn
+-- one on until it's ready again, including after a delayed OS mic permission grant.
+local function updateMicIndicatorReady()
+	local micManager = VoiceChatServiceManager:GetMicManager()
+	if micManager then
+		micManager:SetMicIndicatorReady(micManager:GetConsumerCount() > 0 and not isJoinVoiceShownWithoutVoiceChat())
 	end
 end
 
@@ -395,10 +426,26 @@ if FFlagMicConsumerRegistry then
 	if micManager and micManager.hasConsumersChanged then
 		micManager.hasConsumersChanged.Event:Connect(function()
 			updateMicAvailabilityFromConsumers()
-			micManager:SetMicIndicatorReady(micManager:GetConsumerCount() > 0)
+			if FFlagHideMicWhileJoinVoiceShown then
+				updateMicIndicatorReady()
+			else
+				micManager:SetMicIndicatorReady(micManager:GetConsumerCount() > 0)
+			end
 		end)
+		if FFlagHideMicWhileJoinVoiceShown then
+			local joinVoiceIntegration = require(Chrome.Integrations.JoinVoice)
+			joinVoice = joinVoiceIntegration
+			joinVoiceIntegration.availability:connect(function()
+				updateMicAvailabilityFromConsumers()
+				updateMicIndicatorReady()
+			end)
+		end
 		updateMicAvailabilityFromConsumers()
-		micManager:SetMicIndicatorReady(micManager:GetConsumerCount() > 0)
+		if FFlagHideMicWhileJoinVoiceShown then
+			updateMicIndicatorReady()
+		else
+			micManager:SetMicIndicatorReady(micManager:GetConsumerCount() > 0)
+		end
 	end
 end
 

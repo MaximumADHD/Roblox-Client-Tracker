@@ -3,16 +3,12 @@ local CorePackages = game:GetService("CorePackages")
 local PlayerList = script.Parent.Parent.Parent
 
 local React = require(CorePackages.Packages.React)
-local SignalsReact = require(CorePackages.Packages.SignalsReact)
 local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local LeaderboardStore = require(CorePackages.Workspace.Packages.LeaderboardStore)
 
 local useLeaderboardStore = PlayerListPackage.Hooks.useLeaderboardStore
 
 local TitleBarView = require(PlayerList.Components.PresentationCommon.TitleBarView)
-
-local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
-local FFlagPlayerListFixLeaderstatsStacking = SharedFlags.FFlagPlayerListFixLeaderstatsStacking
 
 type TitleBarViewProps = TitleBarView.TitleBarViewProps
 
@@ -42,12 +38,9 @@ local function TitleBarContainer(props: TitleBarContainerProps)
 	local leaderboardStore: LeaderboardStore = useLeaderboardStore() :: LeaderboardStore
 
 	local gameStats: GameStatList = leaderboardStore.getGameStatsList()
-	
-	local gameStatsCount: number? = if FFlagPlayerListFixLeaderstatsStacking then nil else SignalsReact.useSignalState(gameStats.getCount)
 
 	return React.createElement(TitleBarView, {
 		gameStats = gameStats,
-		gameStatsCount = if FFlagPlayerListFixLeaderstatsStacking then nil else gameStatsCount,
 
 		size = props.size,
 		entrySizeX = props.entrySizeX,

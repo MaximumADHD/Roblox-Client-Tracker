@@ -22,8 +22,6 @@ local CorePackages = game:GetService("CorePackages")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local Url = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Url
 game:DefineFastFlag("EnableSetUserBlocklistInitialized", false)
-local FFlagInExperienceUserProfileSettingsEnabled =
-	require(RobloxGui.Modules.Common.Flags.FFlagInExperienceUserProfileSettingsEnabled)
 local FFlagInExperienceRequestProfileSettings =
 	require(RobloxGui.Modules.Common.Flags.FFlagInExperienceRequestProfileSettings)
 local FStringRccInExperienceNameEnabledAllowList =
@@ -469,10 +467,8 @@ local function onPlayerAdded(newPlayer)
 	if newPlayer.UserId > 0 then
 		coroutine.wrap(getPlayerGroupDetails)(newPlayer)
 	end
-	if FFlagInExperienceUserProfileSettingsEnabled then
-		sendPlayerAllInExperienceNameEnabled(newPlayer)
-		coroutine.wrap(sendPlayerProfileSettings)(newPlayer)
-	end
+	sendPlayerAllInExperienceNameEnabled(newPlayer)
+	coroutine.wrap(sendPlayerProfileSettings)(newPlayer)
 
 	sendPlayerAllCanManage(newPlayer)
 	coroutine.wrap(getPlayerCanManage)(newPlayer)

@@ -17,8 +17,7 @@ local FFlagTopBarSignalizeKeepOutAreas = CoreGuiCommon.Flags.FFlagTopBarSignaliz
 local InExperienceTopBar = require(CorePackages.Workspace.Packages.InExperienceTopBar)
 local ExperienceAgeRatingBadge = require(CorePackages.Workspace.Packages.InExperienceTopBar.ExperienceAgeRatingBadge)
 local FFlagExperienceAgeRatingBadge = InExperienceTopBar.Flags.FFlagExperienceAgeRatingBadge
-local FFlagShowGameAgeRating = require(CorePackages.Workspace.Packages.SharedFlags).FFlagShowGameAgeRating
-local useAgeRatingLayout = FFlagExperienceAgeRatingBadge and FFlagShowGameAgeRating
+local useAgeRatingLayout = FFlagExperienceAgeRatingBadge
 local FFlagTopBarRefactor = InExperienceTopBar.Flags.FFlagTopBarRefactor
 
 type Props = {
@@ -54,7 +53,7 @@ local function VRBottomUnibar(props: Props)
 	local persistentAgeRating = useAgeRatingLayout and props.showBadgeOver12 == true
 	local controlsVisible, setControlsVisible
 	local onControlsTransparencyChanged
-	if FFlagExperienceAgeRatingBadge and FFlagShowGameAgeRating then
+	if FFlagExperienceAgeRatingBadge then
 		controlsVisible, setControlsVisible = React.useBinding(true)
 		onControlsTransparencyChanged = React.useCallback(function(rbx: CanvasGroup)
 			setControlsVisible(rbx.GroupTransparency < 1)

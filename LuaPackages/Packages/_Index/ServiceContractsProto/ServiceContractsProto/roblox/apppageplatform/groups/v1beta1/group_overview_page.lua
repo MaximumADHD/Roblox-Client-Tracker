@@ -39,12 +39,14 @@ type _GroupOverviewPageRequestFields = {
 	group_id: string,
 	client_capabilities: _roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities?,
 	cached_roblox_component_to_template_id: { [string]: string },
+	experiences_page_token: string,
 }
 
 type _GroupOverviewPageRequestPartialFields = {
 	group_id: string?,
 	client_capabilities: _roblox_apppageplatform_shared_v1beta1_client_capabilities.ClientCapabilities?,
 	cached_roblox_component_to_template_id: { [string]: string }?,
+	experiences_page_token: string?,
 }
 
 export type GroupOverviewPageRequest = typeof(setmetatable(
@@ -191,6 +193,9 @@ do
 					or data.cached_roblox_component_to_template_id == nil
 				then {}
 				else data.cached_roblox_component_to_template_id,
+			experiences_page_token = if data == nil or data.experiences_page_token == nil
+				then ""
+				else data.experiences_page_token,
 		}, _GroupOverviewPageRequestImpl :: _GroupOverviewPageRequestImpl)
 	end
 
@@ -223,6 +228,11 @@ do
 				output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 				output, cursor = proto.writeBuffer(output, cursor, mapBuffer, mapCursor)
 			end
+		end
+
+		if self.experiences_page_token ~= nil and self.experiences_page_token ~= "" then
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeString(output, cursor, self.experiences_page_token)
 		end
 
 		local shrunkBuffer = buffer.create(cursor)
@@ -268,6 +278,11 @@ do
 					self.cached_roblox_component_to_template_id[mapEntry.key or keyDefault] = mapEntry.value
 						or valueDefault
 
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.experiences_page_token = buffer.tostring(value)
 					continue
 				end
 
@@ -315,6 +330,10 @@ do
 			output.cachedRobloxComponentToTemplateId = newOutput
 		end
 
+		if self.experiences_page_token ~= nil and self.experiences_page_token ~= "" then
+			output.experiencesPageToken = self.experiences_page_token
+		end
+
 		return output
 	end
 
@@ -359,6 +378,14 @@ do
 			end
 
 			self.cached_roblox_component_to_template_id = newOutput
+		end
+
+		if input.experiences_page_token ~= nil then
+			self.experiences_page_token = input.experiences_page_token
+		end
+
+		if input.experiencesPageToken ~= nil then
+			self.experiences_page_token = input.experiencesPageToken
 		end
 
 		return self

@@ -4,8 +4,6 @@ local RunService = game:GetService("RunService")
 local FIntReactSchedulingTrackerEnableHunderedthsPercent: number = game:DefineFastInt("ReactSchedulingTracker", 0)
 local FIntReactSchedulingTrackerPeriodMs: number = game:DefineFastInt("ReactSchedulingTrackerPeriodMs", 30000)
 local EngineFeatureTelemetryServiceMemoryCPUInfoEnabled = game:GetEngineFeature("TelemetryServiceMemoryCPUInfoEnabled")
-local FFlagDisableReactSchedulingTimePctStats = game:DefineFastFlag("DisableReactSchedulingTimePctStats", false)
-local FFlagDisableReactSchedulingAvgMaxMsStats = game:DefineFastFlag("DisableReactSchedulingAvgMaxMsStats", false)
 local FStringReactSchedulingContext = require(CorePackages.Workspace.Packages.SharedFlags).FStringReactSchedulingContext
 local FStringReactSchedulingPercentiles = game:DefineFastString("ReactSchedulingPercentiles", "10,50,95,99")
 local FIntReactSchedulingKllSketchMaxSize: number = game:DefineFastInt("ReactSchedulingKllSketchMaxSize", 200)
@@ -350,17 +348,6 @@ local RootSummaryEvent = {
 	links = DOCS_LINK,
 }
 
-local RootPeriodStatConfig
-if not FFlagDisableReactSchedulingTimePctStats then
-	RootPeriodStatConfig = {
-		eventName = "ReactRootPeriod",
-		backends = { "RobloxTelemetryStat" },
-		lastUpdated = { 2025, 2, 18 },
-		description = "Stats for React performance for a root over a period",
-		links = DOCS_LINK,
-	}
-end
-
 local RootTaskCountConfig = {
 	eventName = "ReactRootTaskCount",
 	backends = { "RobloxTelemetryCounter" },
@@ -368,17 +355,6 @@ local RootTaskCountConfig = {
 	description = "Task counts for React performance for a root over a period",
 	links = DOCS_LINK,
 }
-
-local RootPeriodTaskStatConfig
-if not FFlagDisableReactSchedulingAvgMaxMsStats then
-	RootPeriodTaskStatConfig = {
-		eventName = "ReactRootPeriodTask",
-		backends = { "RobloxTelemetryStat" },
-		lastUpdated = { 2025, 2, 18 },
-		description = "Task stats for React performance for a root over a period",
-		links = DOCS_LINK,
-	}
-end
 
 -- This is for stats on individual root updates, not period summary stats
 local RootUpdateStatConfig = {
@@ -946,19 +922,6 @@ function ReactSchedulingTracker:reportPeriod()
 			customFields = root
 		})
 
-		if not FFlagDisableReactSchedulingTimePctStats then
-			TelemetryService:LogStat(
-				RootPeriodStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					stat = "TotalTimePct",
-					context = self.context,
-				} },
-				root.total_time_pct
-			)
-		end
-
 		TelemetryService:LogCounter(
 			RootTaskCountConfig,
 			{ customFields = {
@@ -991,150 +954,6 @@ function ReactSchedulingTracker:reportPeriod()
 			} },
 			root.passive_effects_count
 		)
-
-		if not FFlagDisableReactSchedulingAvgMaxMsStats then
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "RenderAndCommit",
-					stat = "AvgMs",
-					context = self.context,
-				} },
-				root.avg_update_time_ms
-			)
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "Commit",
-					stat = "AvgMs",
-					context = self.context,
-				} },
-				root.avg_commit_time_ms
-			)
-			if FFlagReactSchedulingTrackerLayoutEffects then
-				TelemetryService:LogStat(
-					RootPeriodTaskStatConfig,
-					{ customFields = {
-						rootName = root.root_name,
-						deviceTier = deviceTier,
-						task = "LayoutEffects",
-						stat = "AvgMs",
-						context = self.context,
-					} },
-					root.avg_layout_effects_time_ms
-				)
-				if FFlagReactSchedulingTrackerDataModelUpdate then
-					TelemetryService:LogStat(
-						RootPeriodTaskStatConfig,
-						{ customFields = {
-							rootName = root.root_name,
-							deviceTier = deviceTier,
-							task = "DataModelUpdate",
-							stat = "AvgMs",
-							context = self.context,
-						} },
-						root.avg_data_model_update_time_ms
-					)
-				end
-			end
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "TimeToUpdateMs",
-					stat = "AvgMs",
-					context = self.context,
-				} },
-				root.avg_time_to_update_ms
-			)
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "PassiveEffects",
-					stat = "AvgMs",
-					context = self.context,
-				} },
-				root.avg_passive_effects_time_ms
-			)
-
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "RenderAndCommit",
-					stat = "MaxMs",
-					context = self.context,
-				} },
-				root.max_update_time_ms
-			)
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "Commit",
-					stat = "MaxMs",
-					context = self.context,
-				} },
-				root.max_commit_time_ms
-			)
-			if FFlagReactSchedulingTrackerLayoutEffects then
-				TelemetryService:LogStat(
-					RootPeriodTaskStatConfig,
-					{ customFields = {
-						rootName = root.root_name,
-						deviceTier = deviceTier,
-						task = "LayoutEffects",
-						stat = "MaxMs",
-						context = self.context,
-					} },
-					root.max_layout_effects_time_ms
-				)
-				if FFlagReactSchedulingTrackerDataModelUpdate then
-					TelemetryService:LogStat(
-						RootPeriodTaskStatConfig,
-						{ customFields = {
-							rootName = root.root_name,
-							deviceTier = deviceTier,
-							task = "DataModelUpdate",
-							stat = "MaxMs",
-							context = self.context,
-						} },
-						root.max_data_model_update_time_ms
-					)
-				end
-			end
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "TimeToUpdateMs",
-					stat = "MaxMs",
-					context = self.context,
-				} },
-				root.max_time_to_update_ms
-			)
-			TelemetryService:LogStat(
-				RootPeriodTaskStatConfig,
-				{ customFields = {
-					rootName = root.root_name,
-					deviceTier = deviceTier,
-					task = "PassiveEffects",
-					stat = "MaxMs",
-					context = self.context,
-				} },
-				root.max_passive_effects_time_ms
-			)
-		end
 	end
 end
 

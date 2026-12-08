@@ -30,7 +30,7 @@ function MoveToGoalEvent.StartEvent(increaseCurrentIndex)
 	task.wait(1) --Small Delay before starting event
 
 	connection = goal.Touched:Connect(function(hit)
-		local player = game.Players:GetPlayerFromCharacter(hit.Parent :: Model)
+		local player = game:GetService("Players"):GetPlayerFromCharacter(hit.Parent :: Model)
 		if player then
 			--Remove Goal
 			goal:Destroy()

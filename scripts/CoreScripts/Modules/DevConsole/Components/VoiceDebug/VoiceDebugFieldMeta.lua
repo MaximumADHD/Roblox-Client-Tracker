@@ -101,6 +101,7 @@ VoiceDebugFieldMeta = {
 	jitterBufferDelayMs = {
 		label = "Jitter buffer delay",
 		unit = "ms",
+		plottable = true,
 		thresholds = JITTER_BUFFER_DELAY_THRESHOLDS,
 		group = "Incoming",
 	},
@@ -159,6 +160,13 @@ VoiceDebugFieldMeta = {
 		plottable = true,
 		thresholds = LOSS_PERCENT_THRESHOLDS,
 		group = "Incoming",
+	},
+	outgoingLossPercent = {
+		label = "Outgoing loss",
+		unit = "%",
+		plottable = true,
+		thresholds = LOSS_PERCENT_THRESHOLDS,
+		group = "Outgoing",
 	},
 
 	getFieldSeverity = getFieldSeverity,

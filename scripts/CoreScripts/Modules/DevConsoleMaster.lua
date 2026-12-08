@@ -30,6 +30,10 @@ local LuauHeap = require(Components.LuauHeap.MainViewLuauHeap)
 local VoiceChat = require(Components.VoiceChat.MainViewVoiceChat)
 local VoiceDebug = require(Components.VoiceDebug.MainViewVoiceDebug)
 local getFFlagVoiceDebugConsoleV2 = require(Components.VoiceDebug.GetFFlagVoiceDebugConsoleV2)
+local IsVoiceDebugTabEngineVersionSupported = require(Components.VoiceDebug.IsVoiceDebugTabEngineVersionSupported)
+local getFFlagDevConsoleVoiceDebugPlayerVisible = require(Components.GetFFlagDevConsoleVoiceDebugPlayerVisible)
+local VoiceDebugRoleTab = require(Components.VoiceDebug.VoiceDebugRoleTab)
+local VoiceDebugRoleConstants = require(Components.VoiceDebug.VoiceDebugRoleConstants)
 local RequestOrchestrator = require(Components.RequestOrchestrator.MainViewRequestOrchestrator)
 
 local RCCProfilerDataCompleteListener = require(Components.MicroProfiler.RCCProfilerDataCompleteListener)
@@ -131,12 +135,11 @@ local ADMIN_TAB_LIST = {
 		tab = LuauHeap,
 		layoutOrder = 4,
 	},
-	-- Deliberately VoiceChatServiceManager:canUseService(), not the new async voiceDevConsoleAvailable
-	-- mechanism below -- with FFlagVoiceDebugConsoleV2 off this must resolve exactly as it did before
-	-- that flag existed (synchronous, at module-load time), not switch to a different availability
-	-- check for every client just because this stack landed.
+	-- Legacy tab. getFFlagVoiceDebugConsoleV2() follows the same engine feature, so this resolves only
+	-- when VoiceDebugConsoleV2TestOverride forces V2 off. It deliberately uses the synchronous
+	-- VoiceChatServiceManager:canUseService(), not the async voiceDevConsoleAvailable.
 	VoiceChat = if not getFFlagVoiceDebugConsoleV2()
-			and game:GetEngineFeature("VoiceChatDevConsoleTabEnabled")
+			and game:GetEngineFeature(Constants.EngineFeature.VoiceChatDevConsoleTab)
 			and VoiceChatServiceManager
 			and VoiceChatServiceManager:canUseService()
 		then {
@@ -146,6 +149,12 @@ local ADMIN_TAB_LIST = {
 		else nil,
 }
 
+-- VoiceDebug is deliberately absent (nil) here at load time -- populated lazily once voice
+-- availability resolves rather than baked into the table literal (same reasoning as
+-- DEV_TAB_LIST/ADMIN_TAB_LIST's own VoiceDebug keys). See refreshPlayerVoiceDebugTab() below,
+-- which is the sole writer of this key: shows automatically once
+-- FFlagDevConsoleVoiceDebugPlayerVisible is on and voice has finished initializing -- no player
+-- action required.
 local PLAYER_TAB_LIST = {
 	Log = {
 		tab = Log,
@@ -166,10 +175,9 @@ local NEW_ADMIN_TABS = {
 		tab = VoiceChat,
 		layoutOrder = 13,
 		isEnabled = function()
-			-- Same as ADMIN_TAB_LIST.VoiceChat above: canUseService(), not voiceDevConsoleAvailable,
-			-- so the flag-off path keeps calling the same synchronous check it always has.
+			-- Same as ADMIN_TAB_LIST.VoiceChat above: reachable only when the V2 override is off.
 			return not getFFlagVoiceDebugConsoleV2()
-				and game:GetEngineFeature("VoiceChatDevConsoleTabEnabled")
+				and game:GetEngineFeature(Constants.EngineFeature.VoiceChatDevConsoleTab)
 				and VoiceChatServiceManager ~= nil
 				and VoiceChatServiceManager:canUseService()
 		end,
@@ -180,6 +188,7 @@ local NEW_ADMIN_TABS = {
 	VoiceDebug = {
 		tab = VoiceDebug,
 		layoutOrder = 14,
+		playerVisibleLayoutOrder = 13,
 		isEnabled = function()
 			return voiceDevConsoleAvailable
 		end,
@@ -231,10 +240,17 @@ local function getAdminTabList()
 
 	for name, adminTab in pairs(NEW_ADMIN_TABS) do
 		if adminTab.isEnabled == nil or adminTab.isEnabled() then
-			merged[name] = {
-				tab = adminTab.tab,
-				layoutOrder = adminTab.layoutOrder,
-			}
+			if getFFlagDevConsoleVoiceDebugPlayerVisible() then
+				merged[name] = {
+					tab = adminTab.tab,
+					layoutOrder = adminTab.playerVisibleLayoutOrder or adminTab.layoutOrder,
+				}
+			else
+				merged[name] = {
+					tab = adminTab.tab,
+					layoutOrder = adminTab.layoutOrder,
+				}
+			end
 		end
 	end
 
@@ -317,7 +333,11 @@ function DevConsoleMaster:refreshTabList()
 	if self.isEmployee then
 		self.store:dispatch(SetTabList(getAdminTabList(), "Log", true))
 	elseif self.isDeveloperTabListActive then
-		self.store:dispatch(SetTabList(DEV_TAB_LIST, "Log", true))
+		if getFFlagDevConsoleVoiceDebugPlayerVisible() then
+			self.store:dispatch(SetTabList(table.clone(DEV_TAB_LIST), "Log", true))
+		else
+			self.store:dispatch(SetTabList(DEV_TAB_LIST, "Log", true))
+		end
 	end
 end
 
@@ -332,7 +352,11 @@ function DevConsoleMaster:refreshVoiceDevConsoleAvailability()
 		return
 	end
 
-	if not (game:GetEngineFeature("VoiceChatDevConsoleTabEnabled") and VoiceChatServiceManager) then
+	if not VoiceChatServiceManager then
+		return
+	end
+
+	if not IsVoiceDebugTabEngineVersionSupported.get() then
 		return
 	end
 
@@ -343,10 +367,61 @@ function DevConsoleMaster:refreshVoiceDevConsoleAvailability()
 		end
 		voiceDevConsoleAvailable = available
 
+		if getFFlagDevConsoleVoiceDebugPlayerVisible() then
+			DEV_TAB_LIST.VoiceDebug = if voiceDevConsoleAvailable
+				then {
+					tab = VoiceDebugRoleTab.Creator,
+					layoutOrder = VoiceDebugRoleConstants.CREATOR_TAB_LAYOUT_ORDER,
+				}
+				else nil
+		end
+
 		self:refreshTabList()
+		if getFFlagDevConsoleVoiceDebugPlayerVisible() then
+			self:refreshPlayerVoiceDebugTab()
+		end
 	end
 
 	VoiceChatServiceManager:asyncInit():andThen(apply):catch(apply)
+end
+
+-- Sole writer of PLAYER_TAB_LIST.VoiceDebug. Deliberately separate from refreshTabList() above:
+-- that function is shared with the employee/developer branches, and mutating/redispatching
+-- PLAYER_TAB_LIST from there would mean a code path meant for plain players could, in principle,
+-- run for any session type. This only ever touches PLAYER_TAB_LIST, and only ever redispatches
+-- while a session is actually showing it -- an employee/developer session's own tab list (and
+-- every tab on it) is completely unaffected by this flag, in either direction.
+function DevConsoleMaster:refreshPlayerVoiceDebugTab()
+	if not getFFlagDevConsoleVoiceDebugPlayerVisible() then
+		return
+	end
+
+	local voiceDebugEnabled = getFFlagVoiceDebugConsoleV2()
+		and VoiceChatServiceManager
+		and voiceDevConsoleAvailable
+
+	PLAYER_TAB_LIST.VoiceDebug = nil
+	if voiceDebugEnabled then
+		if getFFlagDevConsoleVoiceDebugPlayerVisible() then
+			PLAYER_TAB_LIST.VoiceDebug = {
+				tab = VoiceDebugRoleTab.Player,
+				layoutOrder = VoiceDebugRoleConstants.PLAYER_TAB_LAYOUT_ORDER,
+			}
+		else
+			PLAYER_TAB_LIST.VoiceDebug = {
+				tab = VoiceDebug,
+				layoutOrder = 3,
+			}
+		end
+	end
+
+	if not self.isEmployee and not self.isDeveloperTabListActive and not self.isLegacyAdmin then
+		if getFFlagDevConsoleVoiceDebugPlayerVisible() then
+			self.store:dispatch(SetTabList(table.clone(PLAYER_TAB_LIST), "Log", false))
+		else
+			self.store:dispatch(SetTabList(PLAYER_TAB_LIST, "Log", false))
+		end
+	end
 end
 
 function DevConsoleMaster:Start()
@@ -368,6 +443,9 @@ function DevConsoleMaster:Start()
 			else
 				-- Switch to Admin tab list if we didn't already switch to the developer list
 				if isAdminAsync() and not self.isDeveloperTabListActive then
+					if getFFlagDevConsoleVoiceDebugPlayerVisible() then
+						self.isLegacyAdmin = true
+					end
 					self.store:dispatch(SetTabList(ADMIN_TAB_LIST, "Log", false))
 				end
 			end

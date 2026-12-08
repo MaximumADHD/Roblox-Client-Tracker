@@ -29,13 +29,14 @@ local FFlagProactiveVoiceRestrictionsUFR = SharedFlags.FFlagProactiveVoiceRestri
 local FFlagReactiveVoiceRestrictionsUFR = SharedFlags.FFlagReactiveVoiceRestrictionsUFR
 local FFlagMicIndicatorRequiresVoiceDevice = SharedFlags.FFlagMicIndicatorRequiresVoiceDevice
 local FFlagMicConsumerRegistry = game:DefineFastFlag("MicConsumerRegistry", false)
+local FFlagHideMicWhileJoinVoiceShown = SharedFlags.FFlagHideMicWhileJoinVoiceShown
 
 type FakeMicManager = {
 	localMuted: boolean,
 	muteChanged: BindableEvent,
 	levelChanged: BindableEvent,
 	hasConsumersChanged: BindableEvent,
-	HasConsumer: () -> boolean,
+	HasConsumer: (self: unknown, id: string) -> boolean,
 	GetConsumerCount: () -> number,
 	SetMicActiveForAllConsumers: any,
 	SetMicIndicatorReady: any,
@@ -50,6 +51,7 @@ local events
 local muteAnalytics = jest.fn()
 local showVoiceRestrictionEndedSnackbar = jest.fn()
 local voiceChatSupported
+local joinVoice
 local hasLocalVoiceDevice
 local audioDeviceChangeCallbacks: { () -> () }
 
@@ -94,6 +96,10 @@ jest.mock(Chrome.Service, function()
 			return integration
 		end,
 	}
+end)
+
+jest.mock(script.Parent.JoinVoice, function()
+	return joinVoice
 end)
 
 jest.mock(script.Parent.isVoiceChatSupported, function()
@@ -168,6 +174,9 @@ describe("ToggleMic", function()
 		muteAnalytics:mockClear()
 		showVoiceRestrictionEndedSnackbar:mockClear()
 		micManager = nil
+		joinVoice = {
+			availability = ChromeUtils.AvailabilitySignal.new(ChromeUtils.AvailabilitySignalState.Unavailable),
+		}
 		local getRestriction
 		getRestriction, setRestriction = Signals.createSignal("normal")
 		stateChanged = event()
@@ -176,6 +185,7 @@ describe("ToggleMic", function()
 			voiceUIVisible = true,
 			muteChanged = event(),
 			showVoiceUI = event(),
+			ageCheckEndedWithoutVoice = event(),
 			hideVoiceUI = event(),
 			GetVoiceRestrictionState = function(_, scope)
 				return getRestriction(scope)
@@ -240,6 +250,122 @@ describe("ToggleMic", function()
 
 		connection:disconnect()
 	end)
+
+	describe("with the Join Voice icon shown", function()
+		local previousMicConsumerRegistry
+		local previousHideMicWhileJoinVoiceShown
+
+		beforeEach(function()
+			previousMicConsumerRegistry = game:SetFastFlagForTesting("MicConsumerRegistry", true)
+			previousHideMicWhileJoinVoiceShown = game:SetFastFlagForTesting("HideMicWhileJoinVoiceShown", true)
+		end)
+
+		afterEach(function()
+			game:SetFastFlagForTesting("MicConsumerRegistry", previousMicConsumerRegistry)
+			game:SetFastFlagForTesting("HideMicWhileJoinVoiceShown", previousHideMicWhileJoinVoiceShown)
+		end)
+
+		it("hides the mic for a non-voice mic consumer while Join Voice is shown", function()
+			useNonVoiceMicConsumer()
+			joinVoice.availability:available()
+
+			local mic = loadMic()
+
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
+		end)
+
+		it("pins the mic once Join Voice hides", function()
+			useNonVoiceMicConsumer()
+			joinVoice.availability:available()
+			local mic = loadMic()
+
+			joinVoice.availability:unavailable()
+			waitForEvents()
+
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+		end)
+
+		it("pins the mic for a non-voice mic consumer when Join Voice is not shown", function()
+			useNonVoiceMicConsumer()
+
+			local mic = loadMic()
+
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+		end)
+
+		it("does not hide the mic when voice chat is registered", function()
+			local consumer = useNonVoiceMicConsumer()
+			consumer.HasConsumer = function(_, id)
+				return id == "voice_chat"
+			end
+			joinVoice.availability:available()
+
+			local mic = loadMic()
+
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+			expect(consumer.SetMicIndicatorReady).toHaveBeenLastCalledWith(consumer, true)
+		end)
+
+		-- The user can unmute before the Join icon appears, so hiding the mic also has to stop it capturing.
+		it("stops the mic capturing when Join Voice appears after it", function()
+			local consumer = useNonVoiceMicConsumer()
+			local mic = loadMic()
+			expect(consumer.SetMicIndicatorReady).toHaveBeenLastCalledWith(consumer, true)
+
+			joinVoice.availability:available()
+			waitForEvents()
+
+			expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Unavailable)
+			expect(consumer.SetMicIndicatorReady).toHaveBeenLastCalledWith(consumer, false)
+		end)
+
+		it("keeps the mic from capturing when a consumer registers while Join Voice is shown", function()
+			local consumer = useNonVoiceMicConsumer()
+			joinVoice.availability:available()
+			loadMic()
+
+			consumer.hasConsumersChanged:Fire(1)
+			waitForEvents()
+
+			expect(consumer.SetMicIndicatorReady).toHaveBeenLastCalledWith(consumer, false)
+		end)
+
+		it("lets the mic capture again once Join Voice hides", function()
+			local consumer = useNonVoiceMicConsumer()
+			joinVoice.availability:available()
+			loadMic()
+			expect(consumer.SetMicIndicatorReady).toHaveBeenLastCalledWith(consumer, false)
+
+			joinVoice.availability:unavailable()
+			waitForEvents()
+
+			expect(consumer.SetMicIndicatorReady).toHaveBeenLastCalledWith(consumer, true)
+		end)
+	end)
+
+	if not FFlagHideMicWhileJoinVoiceShown then
+		describe("with the Join Voice icon shown and FFlagHideMicWhileJoinVoiceShown off", function()
+			local previousMicConsumerRegistry
+
+			beforeEach(function()
+				previousMicConsumerRegistry = game:SetFastFlagForTesting("MicConsumerRegistry", true)
+			end)
+
+			afterEach(function()
+				game:SetFastFlagForTesting("MicConsumerRegistry", previousMicConsumerRegistry)
+			end)
+
+			it("pins the mic for a non-voice mic consumer", function()
+				local consumer = useNonVoiceMicConsumer()
+				joinVoice.availability:available()
+
+				local mic = loadMic()
+
+				expect(mic.availability:get()).toBe(ChromeUtils.AvailabilitySignalState.Pinned)
+				expect(consumer.SetMicIndicatorReady).toHaveBeenLastCalledWith(consumer, true)
+			end)
+		end)
+	end
 
 	local function fireAudioDeviceChanged()
 		for _, callback in audioDeviceChangeCallbacks do

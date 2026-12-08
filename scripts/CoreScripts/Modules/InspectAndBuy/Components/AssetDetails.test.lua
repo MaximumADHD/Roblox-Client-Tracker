@@ -11,6 +11,26 @@ local SocialTestHelpers = require(CorePackages.Workspace.Packages.SocialTestHelp
 local JestGlobals = require(CorePackages.Packages.Dev.JestGlobals3)
 local expect = JestGlobals.expect
 local it = JestGlobals.it
+local jest = JestGlobals.jest
+
+-- Mock the translator to return the localization key itself, so these tests
+-- don't break whenever the real translations are updated.
+jest.mock(CorePackages.Workspace.Packages.RobloxTranslator, function()
+	return {
+		FormatByKey = function(_self, key: string)
+			return key
+		end,
+		FormatByKeyForLocale = function(_self, key: string)
+			return key
+		end,
+	}
+end)
+
+local CREATOR_KEY = "Feature.Catalog.Label.Filter.Creator"
+local ATTRIBUTION_KEY = "Feature.Catalog.Label.Attribution"
+local CATEGORY_TYPE_KEY = "Feature.Catalog.Label.CategoryType"
+local ACCESSORY_KEY = "Feature.Avatar.Label.Accessory"
+local HAT_KEY = "Feature.Avatar.Label.Hat"
 
 local AssetDetails = require(script.Parent.AssetDetails)
 
@@ -102,7 +122,7 @@ it("should show creator in item info list", function()
 
 		-- Check shows correct label
 		local infoNameTextLabel = creatorRow:FindFirstChild("InfoNameTextLabel", true) :: TextLabel
-		expect(infoNameTextLabel.Text).toEqual("Creator")
+		expect(infoNameTextLabel.Text).toEqual(CREATOR_KEY)
 
 		-- Check shows correct user
 		local infoDataTextLabel = creatorRow:FindFirstChild("InfoDataTextLabel", true) :: TextLabel
@@ -132,7 +152,7 @@ it("should show attribution in item info list if item has creatingUniverseId", f
 
 		-- Check shows correct label
 		local infoNameTextLabel = attributionRow:FindFirstChild("InfoNameTextLabel", true) :: TextLabel
-		expect(infoNameTextLabel.Text).toEqual("Made In")
+		expect(infoNameTextLabel.Text).toEqual(ATTRIBUTION_KEY)
 
 		-- Check shows correct universe
 		local infoDataTextLabel = attributionRow:FindFirstChild("InfoDataTextLabel", true) :: TextLabel
@@ -163,7 +183,7 @@ it("should NOT show attribution in item info list if item has no creatingUnivers
 
 		-- Check does not show attribution
 		local infoNameTextLabel = typeRow:FindFirstChild("InfoNameTextLabel", true) :: TextLabel
-		expect(infoNameTextLabel.Text).never.toEqual("Made In")
+		expect(infoNameTextLabel.Text).never.toEqual(ATTRIBUTION_KEY)
 	end)
 end)
 
@@ -189,7 +209,7 @@ it("should NOT show attribution in item info list if experience has bad playabil
 
 		-- Check does not show attribution
 		local infoNameTextLabel = typeRow:FindFirstChild("InfoNameTextLabel", true) :: TextLabel
-		expect(infoNameTextLabel.Text).never.toEqual("Made In")
+		expect(infoNameTextLabel.Text).never.toEqual(ATTRIBUTION_KEY)
 	end)
 end)
 
@@ -215,10 +235,10 @@ it("should show type row", function()
 
 		-- Check shows correct label
 		local infoNameTextLabel = typeRow:FindFirstChild("InfoNameTextLabel", true) :: TextLabel
-		expect(infoNameTextLabel.Text).toEqual("Type")
+		expect(infoNameTextLabel.Text).toEqual(CATEGORY_TYPE_KEY)
 
-		-- Check shows correct label
+		-- Check shows correct category and type
 		local infoDataTextLabel = typeRow:FindFirstChild("InfoDataTextLabel", true) :: TextLabel
-		expect(infoDataTextLabel.Text).toEqual("Accessory | Hat")
+		expect(infoDataTextLabel.Text).toEqual(ACCESSORY_KEY .. " | " .. HAT_KEY)
 	end)
 end)

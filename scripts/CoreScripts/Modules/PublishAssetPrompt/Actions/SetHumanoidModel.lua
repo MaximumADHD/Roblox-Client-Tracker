@@ -1,3 +1,5 @@
+-- Remove with FFlagUseSignalsForPublishAssetPrompt
+
 local CorePackages = game:GetService("CorePackages")
 local Action = require(CorePackages.Packages.Rodux).makeActionCreator
 

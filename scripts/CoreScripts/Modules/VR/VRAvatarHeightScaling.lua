@@ -6,6 +6,8 @@ local VRService = game:GetService("VRService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Players = game:GetService("Players")
 local AvatarUtil = require(CorePackages.Workspace.Packages.CoreScriptsCommon).AvatarUtil
+local FFlagVRAvatarUseExtractedModules = require(script.Parent.Parent.Flags.FFlagVRAvatarUseExtractedModules)
+local VRHeadScale = require(script.Parent.VRHeadScale)
 
 local VRAvatarHeightScaling = {}
 VRAvatarHeightScaling.__index = VRAvatarHeightScaling
@@ -45,8 +47,10 @@ function VRAvatarHeightScaling:setHeadScale(character)
 	local measuredHeight = -VRService:GetUserCFrame(Enum.UserCFrame.Floor).Position.Y
 
 	local newHeadScale
+	if FFlagVRAvatarUseExtractedModules then
+		newHeadScale = VRHeadScale.computeHeadScale(avatarHeight, measuredHeight, UserGameSettings.PlayerHeight)
 	-- if less than 80% of configured height, assume seated
-	if measuredHeight < 0.8 * UserGameSettings.PlayerHeight then
+	elseif measuredHeight < 0.8 * UserGameSettings.PlayerHeight then
 		-- use configured height when seated
 		newHeadScale = avatarHeight / UserGameSettings.PlayerHeight
 	else
@@ -62,6 +66,9 @@ end
 
 -- returns the height of the subject, nil or zero if the character is invalid or has no height
 function VRAvatarHeightScaling:GetSubjectHeight(character)
+	if FFlagVRAvatarUseExtractedModules then
+		return VRHeadScale.getSubjectHeight(character)
+	end
 
 	local humanoid = character:FindFirstChild("Humanoid")
 	if humanoid and humanoid:GetState() == Enum.HumanoidStateType.Dead then return end

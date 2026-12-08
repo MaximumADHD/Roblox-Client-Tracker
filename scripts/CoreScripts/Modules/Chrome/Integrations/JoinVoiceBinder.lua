@@ -24,6 +24,8 @@ local VoiceChatPromptType = require(RobloxGui.Modules.VoiceChatPrompt.PromptType
 local GetFFlagIntegratePhoneUpsellJoinVoice =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagIntegratePhoneUpsellJoinVoice
 local FFlagVoiceRewarmTelemetry = require(CorePackages.Workspace.Packages.SharedFlags).FFlagVoiceRewarmTelemetry
+local FFlagAgeCheckJoinIntentUnmutes =
+	require(CorePackages.Workspace.Packages.SharedFlags).FFlagAgeCheckJoinIntentUnmutes
 local FFlagProactiveVoiceRestrictionsUFR =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagProactiveVoiceRestrictionsUFR
 local FFlagVoiceRewarmGrafanaMetrics = require(RobloxGui.Modules.VoiceChat.Flags.FFlagVoiceRewarmGrafanaMetrics)
@@ -152,8 +154,19 @@ local function JoinVoiceBinder()
 		end
 		local connection = VoiceChatServiceManager.VoiceJoinProgressChanged.Event:Connect(hideOrShowJoinVoiceButton)
 		showVoiceUIConnection = VoiceChatServiceManager.showVoiceUI.Event:Connect(onShowVoiceUI)
+		local ageCheckEndedWithoutVoiceConnection
+		if FFlagAgeCheckJoinIntentUnmutes then
+			ageCheckEndedWithoutVoiceConnection = VoiceChatServiceManager.ageCheckEndedWithoutVoice.Event:Connect(
+				function()
+					integration.availability:unavailable()
+				end
+			)
+		end
 
 		return function()
+			if ageCheckEndedWithoutVoiceConnection then
+				ageCheckEndedWithoutVoiceConnection:Disconnect()
+			end
 			if disposeRestrictionEffect then
 				disposeRestrictionEffect()
 			end
@@ -168,7 +181,7 @@ local function JoinVoiceBinder()
 
 	React.useEffect(function(): (() -> ())?
 		applyInitialJoinVoiceState()
-		if FFlagProactiveVoiceRestrictionsUFR then
+		if FFlagProactiveVoiceRestrictionsUFR or FFlagAgeCheckJoinIntentUnmutes then
 			return registerEventListeners()
 		else
 			registerEventListeners()

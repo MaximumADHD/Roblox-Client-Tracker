@@ -1,5 +1,7 @@
 --!nonstrict
 
+local Players = game:GetService("Players")
+
 local PathDisplay = {}
 PathDisplay.spacing = 8
 PathDisplay.image = "rbxasset://textures/Cursors/Gamepad/Pointer.png"
@@ -52,7 +54,7 @@ local function renderPoint(point, isLast)
 	end
 
 	local rayDown = Ray.new(point + Vector3.new(0, 2, 0), Vector3.new(0, -8, 0))
-	local hitPart, hitPoint, hitNormal = workspace:FindPartOnRayWithIgnoreList(rayDown, { (game.Players.LocalPlayer :: Player).Character :: Model, workspace.CurrentCamera :: Camera })
+	local hitPart, hitPoint, hitNormal = workspace:FindPartOnRayWithIgnoreList(rayDown, { (Players.LocalPlayer :: Player).Character :: Model, workspace.CurrentCamera :: Camera })
 
 	if not hitPart then
 		return

@@ -43,7 +43,6 @@ local LayoutValues = require(Connection.LayoutValues)
 local WithLayoutValues = LayoutValues.WithLayoutValues
 
 local FFlagPlayerListFixMobileScrolling = require(PlayerList.Flags.FFlagPlayerListFixMobileScrolling)
-local FFlagAddNewPlayerListFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListFocusNav
 local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagPlayerListIgnoreDevGamepadBindings = PlayerListPackage.Flags.FFlagPlayerListIgnoreDevGamepadBindings
 local FFlagPlayerListRemoveTopStat = require(PlayerList.Flags.FFlagPlayerListRemoveTopStat)
@@ -270,7 +269,7 @@ function PlayerListApp:render()
 			childElements["PlayerScrollList"] = Roact.createElement(PlayerListDisplayContainer, {
 				screenSizeY = self.props.screenSizeY,
 				entrySize = entrySize,
-				isVisible = if FFlagAddNewPlayerListFocusNav then self.props.displayOptions.isVisible else nil,
+				isVisible = self.props.displayOptions.isVisible,
 			})
 		end
 		childElements["EventConnections"] = Roact.createElement(EventConnections)

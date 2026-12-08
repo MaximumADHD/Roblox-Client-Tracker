@@ -1072,11 +1072,13 @@ type _OpenBadgeDetailsAction_ParamsImpl = {
 type _OpenBadgeDetailsAction_ParamsFields = {
 	badge_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	title_text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 type _OpenBadgeDetailsAction_ParamsPartialFields = {
 	badge_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	title_text: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	universe_id: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 export type OpenBadgeDetailsAction_Params = typeof(setmetatable(
@@ -1219,12 +1221,20 @@ type _ShareAction_ParamsFields = {
 	share_link_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	share_link_data: ShareAction_ShareLinkData?,
 	entry_point_key: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	image_share_template: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	preview_scrim_opacity: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	show_preview_close_button: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	preview_close_button_corner: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 type _ShareAction_ParamsPartialFields = {
 	share_link_type: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 	share_link_data: ShareAction_ShareLinkData?,
 	entry_point_key: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	image_share_template: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
+	preview_scrim_opacity: _roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp?,
+	show_preview_close_button: _roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp?,
+	preview_close_button_corner: _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp?,
 }
 
 export type ShareAction_Params = typeof(setmetatable({} :: _ShareAction_ParamsFields, {} :: _ShareAction_ParamsImpl))
@@ -13293,6 +13303,7 @@ do
 		return setmetatable({
 			badge_id = if data == nil or data.badge_id == nil then nil else data.badge_id,
 			title_text = if data == nil or data.title_text == nil then nil else data.title_text,
+			universe_id = if data == nil or data.universe_id == nil then nil else data.universe_id,
 		}, _OpenBadgeDetailsAction_ParamsImpl :: _OpenBadgeDetailsAction_ParamsImpl)
 	end
 
@@ -13309,6 +13320,12 @@ do
 		if self.title_text ~= nil then
 			local encoded = self.title_text:encode()
 			output, cursor = proto.writeTag(output, cursor, 2, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.universe_id ~= nil then
+			local encoded = self.universe_id:encode()
+			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -13340,6 +13357,11 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.title_text = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 3 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
 				end
 
@@ -13376,6 +13398,10 @@ do
 			output.titleText = self.title_text:jsonEncode()
 		end
 
+		if self.universe_id ~= nil then
+			output.universeId = self.universe_id:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -13396,6 +13422,15 @@ do
 
 		if input.titleText ~= nil then
 			self.title_text = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.titleText)
+		end
+
+		if input.universe_id ~= nil then
+			self.universe_id =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universe_id)
+		end
+
+		if input.universeId ~= nil then
+			self.universe_id = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.universeId)
 		end
 
 		return self
@@ -13994,6 +14029,18 @@ do
 			share_link_type = if data == nil or data.share_link_type == nil then nil else data.share_link_type,
 			share_link_data = if data == nil or data.share_link_data == nil then nil else data.share_link_data,
 			entry_point_key = if data == nil or data.entry_point_key == nil then nil else data.entry_point_key,
+			image_share_template = if data == nil or data.image_share_template == nil
+				then nil
+				else data.image_share_template,
+			preview_scrim_opacity = if data == nil or data.preview_scrim_opacity == nil
+				then nil
+				else data.preview_scrim_opacity,
+			show_preview_close_button = if data == nil or data.show_preview_close_button == nil
+				then nil
+				else data.show_preview_close_button,
+			preview_close_button_corner = if data == nil or data.preview_close_button_corner == nil
+				then nil
+				else data.preview_close_button_corner,
 		}, _ShareAction_ParamsImpl :: _ShareAction_ParamsImpl)
 	end
 
@@ -14016,6 +14063,30 @@ do
 		if self.entry_point_key ~= nil then
 			local encoded = self.entry_point_key:encode()
 			output, cursor = proto.writeTag(output, cursor, 3, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.image_share_template ~= nil then
+			local encoded = self.image_share_template:encode()
+			output, cursor = proto.writeTag(output, cursor, 4, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.preview_scrim_opacity ~= nil then
+			local encoded = self.preview_scrim_opacity:encode()
+			output, cursor = proto.writeTag(output, cursor, 5, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.show_preview_close_button ~= nil then
+			local encoded = self.show_preview_close_button:encode()
+			output, cursor = proto.writeTag(output, cursor, 6, proto.wireTypes.lengthDelimited)
+			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
+		end
+
+		if self.preview_close_button_corner ~= nil then
+			local encoded = self.preview_close_button_corner:encode()
+			output, cursor = proto.writeTag(output, cursor, 7, proto.wireTypes.lengthDelimited)
 			output, cursor = proto.writeBuffer(output, cursor, encoded, buffer.len(encoded))
 		end
 
@@ -14052,6 +14123,30 @@ do
 					local value
 					value, cursor = proto.readBuffer(input, cursor)
 					self.entry_point_key = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 4 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.image_share_template =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
+					continue
+				elseif field == 5 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.preview_scrim_opacity =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.decode(value)
+					continue
+				elseif field == 6 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.show_preview_close_button =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.decode(value)
+					continue
+				elseif field == 7 then
+					local value
+					value, cursor = proto.readBuffer(input, cursor)
+					self.preview_close_button_corner =
+						_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.decode(value)
 					continue
 				end
 
@@ -14092,6 +14187,22 @@ do
 			output.entryPointKey = self.entry_point_key:jsonEncode()
 		end
 
+		if self.image_share_template ~= nil then
+			output.imageShareTemplate = self.image_share_template:jsonEncode()
+		end
+
+		if self.preview_scrim_opacity ~= nil then
+			output.previewScrimOpacity = self.preview_scrim_opacity:jsonEncode()
+		end
+
+		if self.show_preview_close_button ~= nil then
+			output.showPreviewCloseButton = self.show_preview_close_button:jsonEncode()
+		end
+
+		if self.preview_close_button_corner ~= nil then
+			output.previewCloseButtonCorner = self.preview_close_button_corner:jsonEncode()
+		end
+
 		return output
 	end
 
@@ -14124,6 +14235,47 @@ do
 		if input.entryPointKey ~= nil then
 			self.entry_point_key =
 				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.entryPointKey)
+		end
+
+		if input.image_share_template ~= nil then
+			self.image_share_template =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.image_share_template)
+		end
+
+		if input.imageShareTemplate ~= nil then
+			self.image_share_template =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.imageShareTemplate)
+		end
+
+		if input.preview_scrim_opacity ~= nil then
+			self.preview_scrim_opacity =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(input.preview_scrim_opacity)
+		end
+
+		if input.previewScrimOpacity ~= nil then
+			self.preview_scrim_opacity =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.FloatProp.jsonDecode(input.previewScrimOpacity)
+		end
+
+		if input.show_preview_close_button ~= nil then
+			self.show_preview_close_button =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.show_preview_close_button)
+		end
+
+		if input.showPreviewCloseButton ~= nil then
+			self.show_preview_close_button =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.BoolProp.jsonDecode(input.showPreviewCloseButton)
+		end
+
+		if input.preview_close_button_corner ~= nil then
+			self.preview_close_button_corner = _roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(
+				input.preview_close_button_corner
+			)
+		end
+
+		if input.previewCloseButtonCorner ~= nil then
+			self.preview_close_button_corner =
+				_roblox_apppageplatform_shared_v1beta1_prop_types.StringProp.jsonDecode(input.previewCloseButtonCorner)
 		end
 
 		return self

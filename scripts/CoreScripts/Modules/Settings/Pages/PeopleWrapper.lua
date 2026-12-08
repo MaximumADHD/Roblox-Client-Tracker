@@ -16,8 +16,6 @@ local ReactRoblox = require(CorePackages.Packages.ReactRoblox)
 
 -- Flags
 local FFlagRefactorPeoplePage = require(Modules.Settings.Flags.FFlagRefactorPeoplePage)
-local FFlagRelocateMobileMenuButtons = require(Modules.Settings.Flags.FFlagRelocateMobileMenuButtons)
-local FIntRelocateMobileMenuButtonsVariant = require(Modules.Settings.Flags.FIntRelocateMobileMenuButtonsVariant)
 
 -- Chrome check
 local Chrome = RobloxGui.Modules.Chrome
@@ -39,6 +37,8 @@ local PeopleService = require(CorePackages.Workspace.Packages.PeopleService)
 local InExperienceSideSheet = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheet.Flags.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = InExperienceSideSheet.Flags.FFlagSideSheetOpenPeoplePage
+local FFlagDeferPeoplePageContentsBesideSideSheet =
+	InExperienceSideSheet.Flags.FFlagDeferPeoplePageContentsBesideSideSheet
 
 -- Focus Navigation
 local FocusNavigationUtils = require(CorePackages.Workspace.Packages.FocusNavigationUtils)
@@ -54,15 +54,6 @@ end
 -- Flags
 local PeopleFlags = PeopleService.getService("Flags")
 local GetFFlagAddPeoplePageCardLayout = PeopleFlags.GetFFlagAddPeoplePageCardLayout
-local GetFFlagPeoplePageLazyRenderCards = PeopleFlags.GetFFlagPeoplePageLazyRenderCards
-local FFlagEnablePeopleListLazyRender = PeopleFlags.FFlagEnablePeopleListLazyRender
-local FFlagPeopleCardsEnableVirtualizedGrid = PeopleFlags.FFlagPeopleCardsEnableVirtualizedGrid
-local FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView =
-	PeopleFlags.FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView
-local FFlagPeoplePageFlipVolumePopoverToFitViewport =
-	PeopleFlags.FFlagPeoplePageFlipVolumePopoverToFitViewport
-local FFlagPeoplePageDismissCardMenuOnScrollOutOfView =
-	PeopleFlags.FFlagPeoplePageDismissCardMenuOnScrollOutOfView
 
 local tree: ReactRoblox.RootType? = nil
 local getDisplayed, setDisplayed = Signals.createSignal(false)
@@ -79,6 +70,7 @@ local function createPeoplePage()
 	local PeopleReactViewPackage = require(CorePackages.Workspace.Packages.PeopleReactView)
 	local PeopleReactView = PeopleReactViewPackage.PeopleReactView
 	local SideSheetFocusContext = PeopleReactViewPackage.SideSheetFocusContext
+	local PeoplePagePlaceholder = PeopleReactViewPackage.PeoplePagePlaceholder
 	local PeopleService = require(CorePackages.Workspace.Packages.PeopleService)
 	local PeoplePage = SettingsPageFactory:CreateNewPage()
 
@@ -98,10 +90,8 @@ local function createPeoplePage()
 		SettingsHubService.setShowMenuButtonsContainer(true)
 	end
 
-	if FFlagRelocateMobileMenuButtons and FIntRelocateMobileMenuButtonsVariant == 2 then
-		function PeoplePage:UnmountMenuButtonsContainer()
-			SettingsHubService.setShowMenuButtonsContainer(false)
-		end
+	function PeoplePage:UnmountMenuButtonsContainer()
+		SettingsHubService.setShowMenuButtonsContainer(false)
 	end
 
 	------ PAGE CUSTOMIZATION -------
@@ -110,14 +100,7 @@ local function createPeoplePage()
 			return
 		end
 
-		local scrollingFrame = if GetFFlagPeoplePageLazyRenderCards()
-				or FFlagEnablePeopleListLazyRender
-				or FFlagPeopleCardsEnableVirtualizedGrid
-				or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView
-				or FFlagPeoplePageFlipVolumePopoverToFitViewport
-				or FFlagPeoplePageDismissCardMenuOnScrollOutOfView
-			then PeoplePage.Page:FindFirstAncestorWhichIsA("ScrollingFrame")
-			else nil
+		local scrollingFrame = PeoplePage.Page:FindFirstAncestorWhichIsA("ScrollingFrame")
 
 		-- Closes over the page-scoped locals built above, so hoisting it would mean threading all of
 		-- them through props. Pre-existing on master; only surfaced here because this PR edits lines
@@ -141,38 +124,53 @@ local function createPeoplePage()
 			local isPeopleBesideSideSheet = isSideSheetVisible
 				and (didSideSheetOpenWithPeoplePage or isMenuShownBesideSideSheet)
 
+			-- lute-lint-ignore(rulesOfHooks): FFlagDeferPeoplePageContentsBesideSideSheet is constant for the session.
+			local isPeopleContentsReady = if FFlagDeferPeoplePageContentsBesideSideSheet
+				then InExperienceSideSheet.useDeferUntilSideSheetSettled(
+					displayed,
+					isSideSheetVisible and didSideSheetOpenWithPeoplePage
+				)
+				else true
+
 			local People: React.ReactElement<any, any>? = if displayed
-				then React.createElement(CoreScriptsRootProvider, {}, {
-					LocalizationProvider = React.createElement(LocalizationProvider, {
-						localization = locales,
-					}, {
-						FocusRoot = React.createElement(PeopleFocusRoot, {}, {
-							PeopleReactView = React.createElement(PeopleReactView, {
-								blockingModalScreen = BlockingModalScreen,
-								blockingFlags = {},
-								scrollingFrame = if GetFFlagPeoplePageLazyRenderCards()
-										or FFlagEnablePeopleListLazyRender
-										or FFlagPeopleCardsEnableVirtualizedGrid
-										or FFlagPeoplePageDismissVolumePopoverOnScrollOutOfView
-										or FFlagPeoplePageFlipVolumePopoverToFitViewport
-										or FFlagPeoplePageDismissCardMenuOnScrollOutOfView
-									then scrollingFrame
-									else nil,
-								chromeEnabled = ChromeEnabled,
-								getUniversesExposedTo = if GetFFlagAddPeoplePageCardLayout() and LocalStore
-									then LocalStore.getUniversesExposedTo
-									else nil,
-								addUniverseToExposureList = if GetFFlagAddPeoplePageCardLayout() and LocalStore
-									then LocalStore.addUniverseToExposureList
-									else nil,
-								minimumCardWidth = if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu)
-										and isPeopleBesideSideSheet
-									then Constants.PEOPLEPAGE.PEOPLE_CARDS.SIDE_SHEET_MINIMUM_CARD_WIDTH
+				then React.createElement(
+					CoreScriptsRootProvider,
+					{},
+					if FFlagDeferPeoplePageContentsBesideSideSheet and not isPeopleContentsReady
+						then {
+							Placeholder = React.createElement(PeoplePagePlaceholder, {
+								minimumCardWidth = Constants.PEOPLEPAGE.PEOPLE_CARDS.SIDE_SHEET_MINIMUM_CARD_WIDTH,
+								peoplePageLayout = if GetFFlagAddPeoplePageCardLayout()
+									then UserSettings().GameSettings.PeoplePageLayout
 									else nil,
 							}),
-						}),
-					}),
-				})
+						}
+						else {
+							LocalizationProvider = React.createElement(LocalizationProvider, {
+								localization = locales,
+							}, {
+								FocusRoot = React.createElement(PeopleFocusRoot, {}, {
+									PeopleReactView = React.createElement(PeopleReactView, {
+										blockingModalScreen = BlockingModalScreen,
+										blockingFlags = {},
+										scrollingFrame = scrollingFrame,
+										chromeEnabled = ChromeEnabled,
+										getUniversesExposedTo = if GetFFlagAddPeoplePageCardLayout() and LocalStore
+											then LocalStore.getUniversesExposedTo
+											else nil,
+										addUniverseToExposureList = if GetFFlagAddPeoplePageCardLayout() and LocalStore
+											then LocalStore.addUniverseToExposureList
+											else nil,
+										minimumCardWidth = if (
+												FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu
+											) and isPeopleBesideSideSheet
+											then Constants.PEOPLEPAGE.PEOPLE_CARDS.SIDE_SHEET_MINIMUM_CARD_WIDTH
+											else nil,
+									}),
+								}),
+							}),
+						}
+				)
 				else nil
 
 			if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu) and People then

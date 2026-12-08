@@ -13,7 +13,6 @@ local Settings = UserSettings()
 local GameSettings = Settings.GameSettings
 
 local Url = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Url
-local FFlagInExperienceUserProfileSettingsEnabled = require(RobloxGui.Modules.Common.Flags.FFlagInExperienceUserProfileSettingsEnabled)
 local FFlagBadgeVisibilitySettingEnabled = require(CorePackages.Workspace.Packages.SharedFlags).FFlagBadgeVisibilitySettingEnabled
 local FFlagInExperienceRequestProfileSettings = require(RobloxGui.Modules.Common.Flags.FFlagInExperienceRequestProfileSettings)
 
@@ -106,10 +105,8 @@ function PlayerInfo:destroy()
 	for _, thread in pairs(self.pendingCanManage) do
 		coroutine.resume(thread)
 	end
-	if FFlagInExperienceUserProfileSettingsEnabled then
-		for _, thread in pairs(self.pendingProfileSettings) do
-			coroutine.resume(thread)
-		end
+	for _, thread in pairs(self.pendingProfileSettings) do
+		coroutine.resume(thread)
 	end
 end
 
@@ -176,38 +173,36 @@ coroutine.wrap(function()
 	end)
 end)()
 
-if FFlagInExperienceUserProfileSettingsEnabled then
-	coroutine.wrap(function()
-		local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
-		local RemoteEvent_SendPlayerProfileSettings = RobloxReplicatedStorage:WaitForChild(
-			"SendPlayerProfileSettings",
-			math.huge
-		)
-		RemoteEvent_SendPlayerProfileSettings.OnClientEvent:Connect(function(userIdStr, profileSettings)
-			local player = PlayersService:GetPlayerByUserId(tonumber(userIdStr))
-			if player then
-				local info = getPlayerInfo(player)
-				if info then
-					info:setProfileSettings(profileSettings)
-				end
-									
-				if FFlagEnableVerifiedBadgeStore and profileSettings.isInExperienceNameEnabled ~= nil then
-					local verifiedBadgeDisplayStore = VerifiedBadgeDisplayStore.get()
-					verifiedBadgeDisplayStore.setBadgeVisibility(player.UserId, not profileSettings.isInExperienceNameEnabled)
-				end
+coroutine.wrap(function()
+	local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+	local RemoteEvent_SendPlayerProfileSettings = RobloxReplicatedStorage:WaitForChild(
+		"SendPlayerProfileSettings",
+		math.huge
+	)
+	RemoteEvent_SendPlayerProfileSettings.OnClientEvent:Connect(function(userIdStr, profileSettings)
+		local player = PlayersService:GetPlayerByUserId(tonumber(userIdStr))
+		if player then
+			local info = getPlayerInfo(player)
+			if info then
+				info:setProfileSettings(profileSettings)
 			end
-		end)
-		
-		if FFlagInExperienceRequestProfileSettings then
-			-- Request profile settings for local player after listener is connected
-			local RemoteEvent_RequestPlayerProfileSettings = RobloxReplicatedStorage:WaitForChild(
-				"RequestPlayerProfileSettings",
-				math.huge
-			)	
-			RemoteEvent_RequestPlayerProfileSettings:FireServer()
+								
+			if FFlagEnableVerifiedBadgeStore and profileSettings.isInExperienceNameEnabled ~= nil then
+				local verifiedBadgeDisplayStore = VerifiedBadgeDisplayStore.get()
+				verifiedBadgeDisplayStore.setBadgeVisibility(player.UserId, not profileSettings.isInExperienceNameEnabled)
+			end
 		end
-	end)()
-end
+	end)
+	
+	if FFlagInExperienceRequestProfileSettings then
+		-- Request profile settings for local player after listener is connected
+		local RemoteEvent_RequestPlayerProfileSettings = RobloxReplicatedStorage:WaitForChild(
+			"RequestPlayerProfileSettings",
+			math.huge
+		)	
+		RemoteEvent_RequestPlayerProfileSettings:FireServer()
+	end
+end)()
 
 PlayersService.PlayerRemoving:Connect(function(player)
 	if playerInfoMap[player] then
@@ -300,9 +295,7 @@ PlayerPermissionsModule.IsPlayerStarAsync = NewInGroupFunctionFactory("Star")
 PlayerPermissionsModule.IsPlayerLocalizationExpertAsync = NewIsLocalizationExpertFunctionFactory()
 PlayerPermissionsModule.IsPlayerPlaceOwnerAsync = IsPlaceOwnerFunctionFactory()
 PlayerPermissionsModule.CanPlayerManagePlaceAsync = CanPlayerManagePlace
-if FFlagInExperienceUserProfileSettingsEnabled then
-	PlayerPermissionsModule.IsPlayerInExperienceNameEnabledAsync = IsPlayerInExperienceNameEnabled
-end
+PlayerPermissionsModule.IsPlayerInExperienceNameEnabledAsync = IsPlayerInExperienceNameEnabled
 if FFlagBadgeVisibilitySettingEnabled then
 	PlayerPermissionsModule.SetPlayerInExperienceNameEnabled = SetPlayerInExperienceNameEnabled
 end

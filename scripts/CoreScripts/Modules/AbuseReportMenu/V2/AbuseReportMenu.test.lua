@@ -12,6 +12,7 @@ local expect = JestGlobals.expect
 local describe = JestGlobals.describe
 local it = JestGlobals.it
 local jest = JestGlobals.jest
+local waitUntil = require(CorePackages.Workspace.Packages.TestUtils).waitUntil
 
 local Constants = require(root.Components.Constants)
 
@@ -85,7 +86,24 @@ jest.mock(CorePackages.Workspace.Packages.GenericAbuseReporting.DynamicReportInE
 	end
 end)
 
+local mockOpenInExpBugReport = jest.fn()
+-- Mutable so a test can turn off the in-app feedback policy for abuse reports.
+local mockIsInAppFeedbackAbuseReportEnabled = true
+jest.mock(CorePackages.Workspace.Packages.BugReporting, function()
+	return {
+		GetInExpBugReportStore = function()
+			return { open = mockOpenInExpBugReport }
+		end,
+		isInAppFeedbackAbuseReportEnabled = function()
+			return mockIsInAppFeedbackAbuseReportEnabled
+		end,
+	}
+end)
+
 local FFlagReportFocusNavCloseButton = require(root.Flags.FFlagReportFocusNavCloseButton)
+local SharedFlags = require(CorePackages.Workspace.Packages.SharedFlags)
+local isInExpBugReportEnabled = SharedFlags.FFlagInAppBugReporterReportMenuEntry
+	and SharedFlags.GetFFlagEnableInAppBugReporting()
 
 local AbuseReportMenu = require(script.Parent.AbuseReportMenu)
 
@@ -137,6 +155,8 @@ end
 describe("AbuseReportMenu V2", function()
 	beforeEach(function()
 		capturedContainerProps = nil
+		mockOpenInExpBugReport.mockClear()
+		mockIsInAppFeedbackAbuseReportEnabled = true
 		mockCaptureIfApplicable.mockClear()
 		mockReset.mockClear()
 		mockIsCapturing = false
@@ -187,6 +207,91 @@ describe("AbuseReportMenu V2", function()
 		mount("AbuseReportMenuV2Test")
 		expect(mountedInstance).never.toBeNil()
 	end)
+
+	if isInExpBugReportEnabled then
+		it("passes bug report availability and the open handler to the report flow", function()
+			mount("AbuseReportMenuV2BugReportTest")
+
+			fireOpen()
+
+			expect(capturedContainerProps.isReportTabVisible).toBe(true)
+			expect(capturedContainerProps.isInAppBugReportAvailable).toBe(true)
+			expect(type(capturedContainerProps.openInAppBugReport)).toBe("function")
+		end)
+
+		it("keeps the in-app bug report available when reporting a preselected player", function()
+			local setNextPlayerToReport: any = nil
+			mountInContainer("AbuseReportMenuV2BugReportPreselectedTest", {
+				registerSetNextPlayerToReport = function(callback)
+					setNextPlayerToReport = callback
+				end,
+			})
+
+			Roact.act(function()
+				setNextPlayerToReport({ UserId = 1, Name = "player", DisplayName = "Player" })
+			end)
+			fireOpen()
+
+			expect(capturedContainerProps.preselectedPlayer).never.toBeNil()
+			expect(capturedContainerProps.isInAppBugReportAvailable).toBe(true)
+		end)
+
+		it("marks the in-app bug report unavailable while the EnableInAppFeedbackAbuseReport policy is off", function()
+			mockIsInAppFeedbackAbuseReportEnabled = false
+			mount("AbuseReportMenuV2BugReportPolicyOffTest")
+
+			fireOpen()
+
+			expect(capturedContainerProps.isInAppBugReportAvailable).toBe(false)
+			expect(capturedContainerProps.isReportTabVisible).toBe(true)
+		end)
+
+		it(
+			"marks the in-app bug report available once the EnableInAppFeedbackAbuseReport policy arrives after mount",
+			function()
+				mockIsInAppFeedbackAbuseReportEnabled = false
+				mount("AbuseReportMenuV2BugReportPolicyLateTest")
+
+				mockIsInAppFeedbackAbuseReportEnabled = true
+				fireOpen()
+
+				expect(capturedContainerProps.isInAppBugReportAvailable).toBe(true)
+			end
+		)
+
+		it("openInAppBugReport opens the bug report a frame later, after the flow closes the menu", function()
+			local hideReportTab = jest.fn()
+			mountInContainer("AbuseReportMenuV2BugReportHandlerTest", {
+				hideReportTab = hideReportTab,
+			})
+
+			fireOpen()
+
+			expect(capturedContainerProps.onClose).toBe(hideReportTab)
+			local openInAppBugReport = capturedContainerProps.openInAppBugReport
+			Roact.act(function()
+				openInAppBugReport()
+			end)
+
+			expect(mockOpenInExpBugReport).never.toHaveBeenCalled()
+
+			waitUntil(function()
+				return #mockOpenInExpBugReport.mock.calls > 0
+			end)
+
+			expect(mockOpenInExpBugReport).toHaveBeenCalledTimes(1)
+		end)
+	else
+		it("does not offer the in-app bug report while it is disabled", function()
+			mount("AbuseReportMenuV2BugReportTest")
+
+			fireOpen()
+
+			expect(capturedContainerProps.isInAppBugReportAvailable).toBe(false)
+			expect(capturedContainerProps.openInAppBugReport).toBeNil()
+			expect(capturedContainerProps.isReportTabVisible).toBe(true)
+		end)
+	end
 
 	it("opens report tab and captures screenshot when eligible", function()
 		mount("AbuseReportMenuV2GateTest")

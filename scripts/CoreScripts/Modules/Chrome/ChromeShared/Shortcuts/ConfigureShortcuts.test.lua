@@ -23,7 +23,7 @@ jest.mock(ChromeShared.Service, function()
 	}, { __index = actual })
 end)
 
-local mockLeavePage: { ShowLeaving: (() -> ())? } = {}
+local mockLeavePage: { ShowLeaving: ((isLeaving: boolean) -> boolean)? } = {}
 jest.mock(RobloxGui.Modules.Settings.SettingsHub, function()
 	return {
 		-- RespawnUtils, which ConfigureShortcuts requires, connects to this when it loads.
@@ -76,7 +76,7 @@ describe("ConfigureShortcuts leave shortcut on the leave page", function()
 
 	beforeEach(function()
 		configureShortcuts()
-		mockShowLeaving = jest.fn()
+		mockShowLeaving = jest.fn().mockReturnValue(true)
 		mockLeavePage.ShowLeaving = mockShowLeaving
 	end)
 
@@ -114,6 +114,15 @@ describe("ConfigureShortcuts leave shortcut on the leave page", function()
 				expect(mockShowLeaving).toHaveBeenNthCalledWith(2, false)
 			end)
 		end
+
+		it("SHOULD not leave again WHEN the leave page is already leaving", function()
+			mockShowLeaving.mockReturnValue(false)
+
+			mockShortcuts.leave.activated()
+
+			expect(mockShowLeaving).toHaveBeenCalledWith(true)
+			expect(mockLeaveGame).never.toHaveBeenCalled()
+		end)
 
 		it("SHOULD not keep the selection WHEN the leave page cannot show leaving", function()
 			mockLeavePage.ShowLeaving = nil

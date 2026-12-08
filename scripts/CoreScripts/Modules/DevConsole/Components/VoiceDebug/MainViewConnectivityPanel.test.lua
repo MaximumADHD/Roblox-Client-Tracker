@@ -37,14 +37,14 @@ it("should create and destroy without errors", function()
 end)
 
 it("shows a placeholder row for a candidate list with no candidates", function()
-	local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 	local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 	local container = Instance.new("Frame")
 	local instance = Roact.mount(Roact.createElement(ConnectivityPanel, { connectivity = {} }), container)
 
 	local texts = allTexts(container)
 	Roact.unmount(instance)
-	game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 	VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 	local placeholderCount = 0
@@ -57,7 +57,7 @@ it("shows a placeholder row for a candidate list with no candidates", function()
 end)
 
 it("renders one row per ICE candidate with its candidate/sdpMid/sdpMLineIndex fields", function()
-	local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 	local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 	local container = Instance.new("Frame")
 	local instance = Roact.mount(
@@ -74,7 +74,7 @@ it("renders one row per ICE candidate with its candidate/sdpMid/sdpMLineIndex fi
 
 	local texts = allTexts(container)
 	Roact.unmount(instance)
-	game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 	VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 	expect(table.find(texts, "candidate:1 udp")).never.toBeNil()
@@ -100,7 +100,7 @@ it("SdpSection hides the SDP text until expanded (collapsed by default)", functi
 end)
 
 it("SdpSection only shows the expand arrow when there is an SDP value to expand", function()
-	local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+	local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 	local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 	local container = Instance.new("Frame")
 	local instance = Roact.mount(
@@ -117,7 +117,7 @@ it("SdpSection only shows the expand arrow when there is an SDP value to expand"
 		end
 	end
 	Roact.unmount(instance)
-	game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+	VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 	VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 	expect(arrowCount).toBe(1)
@@ -139,30 +139,30 @@ it("shows an em dash for a missing SDP field instead of blank or nil", function(
 	expect(foundMissingSdpLabel).toBe(true)
 end)
 
-describe("Transport state (FFlagVoiceDebugConsoleV2)", function()
+describe("Transport state (getFFlagVoiceDebugConsoleV2)", function()
 	it("does not render when the flag is off", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(Roact.createElement(ConnectivityPanel, { connectivity = {} }), container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(table.find(texts, "Transport state")).toBeNil()
 	end)
 
 	it("renders an em dash per leg when no state has been observed yet", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(Roact.createElement(ConnectivityPanel, { connectivity = {} }), container)
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(anyTextContains(texts, "Transport state")).toBe(true)
@@ -180,7 +180,7 @@ describe("Transport state (FFlagVoiceDebugConsoleV2)", function()
 	end)
 
 	it("renders real per-leg state strings when observed", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(
@@ -203,7 +203,7 @@ describe("Transport state (FFlagVoiceDebugConsoleV2)", function()
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(table.find(texts, "complete")).never.toBeNil()
@@ -221,7 +221,7 @@ describe("Transport state (FFlagVoiceDebugConsoleV2)", function()
 	it(
 		'colors both ICE gathering\'s "complete" and ICE connection\'s "completed" as healthy (green), not grey',
 		function()
-			local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+			local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 			local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 			local container = Instance.new("Frame")
 			local instance = Roact.mount(
@@ -244,7 +244,7 @@ describe("Transport state (FFlagVoiceDebugConsoleV2)", function()
 				end
 			end
 			Roact.unmount(instance)
-			game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+			VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 			VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 			expect(totalDots).toBe(6)
@@ -253,7 +253,7 @@ describe("Transport state (FFlagVoiceDebugConsoleV2)", function()
 	)
 end)
 
-describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
+describe("Visual redesign (getFFlagVoiceDebugConsoleV2)", function()
 	local SAMPLE_CANDIDATE = {
 		candidate = "candidate:1 1 udp 2130706431 203.0.113.7 54321 typ host generation 0",
 		sdpMid = "audio0",
@@ -261,7 +261,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 	}
 
 	it("keeps the raw 3-column candidate layout when the flag is off", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(
@@ -273,7 +273,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(table.find(texts, SAMPLE_CANDIDATE.candidate)).never.toBeNil()
@@ -282,7 +282,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 	it(
 		"renders parsed Type/Proto/Priority/Comp columns, never the raw candidate string or address, when the flag is on",
 		function()
-			local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+			local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 			local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 			local container = Instance.new("Frame")
 			local instance = Roact.mount(
@@ -294,7 +294,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 
 			local texts = allTexts(container)
 			Roact.unmount(instance)
-			game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+			VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 			VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 			expect(table.find(texts, "host")).never.toBeNil()
@@ -307,7 +307,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 	)
 
 	it("shows a live candidate count in the group header subtitle when the flag is on", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(
@@ -319,7 +319,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(anyTextContains(texts, "Publish ICE candidates")).toBe(true)
@@ -327,7 +327,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 	end)
 
 	it("mounts without error with a real SDP present when the flag is on", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(
@@ -339,7 +339,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(anyTextContains(texts, "Session descriptions")).toBe(true)
@@ -347,7 +347,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 	end)
 
 	it("keeps the plain static CONNECTIVITY label, with no collapse arrow, when the flag is off", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", false)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(false)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(Roact.createElement(ConnectivityPanel, { connectivity = {} }), container)
@@ -360,7 +360,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 			end
 		end
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(table.find(texts, "CONNECTIVITY")).never.toBeNil()
@@ -368,7 +368,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 	end)
 
 	it("wraps the panel in a collapsible 'Connectivity' section, expanded by default, when the flag is on", function()
-		local oldFlagValue = game:SetFastFlagForTesting("VoiceDebugConsoleV2", true)
+		local oldFlagValue = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local oldV2Override = VoiceDebugConsoleV2TestOverride.setForTesting(true)
 		local container = Instance.new("Frame")
 		local instance = Roact.mount(
@@ -380,7 +380,7 @@ describe("Visual redesign (FFlagVoiceDebugConsoleV2)", function()
 
 		local texts = allTexts(container)
 		Roact.unmount(instance)
-		game:SetFastFlagForTesting("VoiceDebugConsoleV2", oldFlagValue)
+		VoiceDebugConsoleV2TestOverride.setForTesting(oldFlagValue)
 		VoiceDebugConsoleV2TestOverride.setForTesting(oldV2Override)
 
 		expect(table.find(texts, "Connectivity")).never.toBeNil()

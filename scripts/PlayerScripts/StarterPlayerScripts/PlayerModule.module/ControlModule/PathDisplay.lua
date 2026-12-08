@@ -1,5 +1,7 @@
 --!nonstrict
 
+local Players = game:GetService("Players")
+
 local CommonUtils = script.Parent.Parent:WaitForChild("CommonUtils")
 local FlagUtil = require(CommonUtils:WaitForChild("FlagUtil"))
 
@@ -61,7 +63,7 @@ local function renderPoint(point: Vector3, isLast): ImageHandleAdornment?
 
 	local pointInstance = retrieveFromPool()
 	if FFlagUserRaycastUpdateAPI then
-		raycastParams.FilterDescendantsInstances = { (game.Players.LocalPlayer :: Player).Character :: Model, workspace.CurrentCamera :: Camera }
+		raycastParams.FilterDescendantsInstances = { (Players.LocalPlayer :: Player).Character :: Model, workspace.CurrentCamera :: Camera }
 		local raycastResult = workspace:Raycast(point + Vector3.new(0, 2, 0), Vector3.new(0, -8, 0), raycastParams)
 		if not raycastResult then
 			return nil
@@ -71,7 +73,7 @@ local function renderPoint(point: Vector3, isLast): ImageHandleAdornment?
 		pointInstance.Parent = pointModel
 	else
 		local rayDown = Ray.new(point + Vector3.new(0, 2, 0), Vector3.new(0, -8, 0))
-		local hitPart, hitPoint, hitNormal = workspace:FindPartOnRayWithIgnoreList(rayDown, { (game.Players.LocalPlayer :: Player).Character :: Model, workspace.CurrentCamera :: Camera })
+		local hitPart, hitPoint, hitNormal = workspace:FindPartOnRayWithIgnoreList(rayDown, { (Players.LocalPlayer :: Player).Character :: Model, workspace.CurrentCamera :: Camera })
 		if not hitPart then
 			return nil
 		end

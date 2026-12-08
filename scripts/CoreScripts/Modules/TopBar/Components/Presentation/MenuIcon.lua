@@ -108,8 +108,6 @@ local DEFAULT_DELAY_TIME = if tooltipEnabled then 0.65 else 0.4
 local MENU_TOOLTIP_LABEL = "CoreScripts.TopBar.RobloxMenu"
 local MENU_TOOLTIP_FALLBACK = "Roblox Menu"
 local MENU_HOTKEYS = { Enum.KeyCode.Escape }
-local BADGE_INDENT = 1
-local BADGE_OFFSET = 4
 
 MenuIcon.validateProps = t.strictInterface({
 	layoutOrder = t.integer,
@@ -401,7 +399,6 @@ function MenuIcon:render()
 	end
 
 	local backgroundSize = Constants.TopBarButtonHeight * self.state.UiScale
-	local topBarButtonPadding = Constants.TopBarButtonPadding * self.state.UiScale
 	local menuIconSize = Constants.MENU_ICON_SIZE * self.state.UiScale
 
 	local onAreaChanged = function(rbx)
@@ -447,11 +444,7 @@ function MenuIcon:render()
 		})
 
 	local badgeOver12 = if self.props.showBadgeOver12
-		then Roact.createElement(BadgeOver12, {
-			position = if ChromeEnabled()
-				then UDim2.new(0, BADGE_INDENT, 1, -(topBarButtonPadding + BADGE_INDENT))
-				else UDim2.new(0, -BADGE_OFFSET, 1, BADGE_OFFSET),
-		})
+		then Roact.createElement(BadgeOver12)
 		else nil
 
 	if tooltipEnabled then

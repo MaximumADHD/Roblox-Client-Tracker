@@ -28,7 +28,19 @@ local callPip: React.ReactElement? = nil
 if FFlagFriendsCallingCallPip then
 	local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 	local VoiceChatServiceManager = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
+	local GetFFlagEnableAppChatInExperience =
+		require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableAppChatInExperience
 	local MUTE_CONTEXT = "FriendsCallingUnmute"
+
+	local onOpenChat = nil
+	if GetFFlagEnableAppChatInExperience() then
+		local openConversationRequestSignal =
+			require(CorePackages.Workspace.Packages.AppChat.openConversationRequestSignal)
+		local ChatEntryPointNames = require(CorePackages.Workspace.Packages.SocialCommon).Enums.ChatEntryPointNames
+		onOpenChat = function(conversationId: string)
+			openConversationRequestSignal:fire(conversationId, ChatEntryPointNames.CallingPip)
+		end
+	end
 
 	local function InExperienceCallPip(): React.ReactElement
 		-- The mute context is only attached for user-initiated unmutes, so automatic
@@ -60,6 +72,7 @@ if FFlagFriendsCallingCallPip then
 		local externalContext = React.useMemo(function(): FriendsCallingExternalContext.FriendsCallingExternal
 			return {
 				tryMuteExperienceVoice = tryMuteExperienceVoice,
+				onOpenChat = onOpenChat,
 			}
 		end, { tryMuteExperienceVoice } :: { unknown })
 

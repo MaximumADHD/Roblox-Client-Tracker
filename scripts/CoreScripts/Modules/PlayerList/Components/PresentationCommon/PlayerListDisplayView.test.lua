@@ -13,6 +13,8 @@ local CreateLayoutValues = require(PlayerList.CreateLayoutValues)
 
 local PlayerListPackage = require(CorePackages.Workspace.Packages.PlayerList)
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListPackage.Flags.FFlagPlayerListTwoTabsOnLegacy
+local FFlagPlayerListDropDownGuardMissingRelationship =
+	require(PlayerList.Flags.FFlagPlayerListDropDownGuardMissingRelationship)
 local PlatformLeaderboardStoreContext = PlayerListPackage.Common.PlatformLeaderboardStoreContext
 local PlayerListVisibilityStore = PlayerListPackage.Common.PlayerListVisibilityStore
 
@@ -91,6 +93,28 @@ it("mounts and unmounts without errors", function()
 	Roact.unmount(instance)
 	container:Destroy()
 end)
+
+-- The TestProviders store selects no player, so only the dropDownPlayer prop can make the dropdown render. Tests use the
+-- local player because the test DataModel can't create another Player.
+if FFlagPlayerListDropDownGuardMissingRelationship then
+	it("should not show the dropdown for a player the store no longer selects", function()
+		local instance, container = mountWith(makeProps({
+			dropDownPlayer = game:GetService("Players").LocalPlayer,
+		}))
+		expect(container:FindFirstChild("InnerFrame", true)).toBeNil()
+		Roact.unmount(instance)
+		container:Destroy()
+	end)
+else
+	it("should show the dropdown for the player passed as dropDownPlayer", function()
+		local instance, container = mountWith(makeProps({
+			dropDownPlayer = game:GetService("Players").LocalPlayer,
+		}))
+		expect(container:FindFirstChild("InnerFrame", true)).never.toBeNil()
+		Roact.unmount(instance)
+		container:Destroy()
+	end)
+end
 
 if FFlagPlayerListTwoTabsOnLegacy then
 	it("tab strip absent when no platform store in context", function()

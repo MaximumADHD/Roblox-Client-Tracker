@@ -42,13 +42,9 @@ local PlayerNameTag = require(Components.Presentation.PlayerNameTag)
 local PlayerListConstants = PlayerListPackage.Common.Constants
 
 local GetFFlagGateLeaderboardPlayerDropdownViaGUAC = require(SharedFlags).GetFFlagGateLeaderboardPlayerDropdownViaGUAC
-local FFlagAddNewPlayerListFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListFocusNav
 local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 local FFlagRemoveNewPlayerListOverlay = PlayerListPackage.Flags.FFlagRemoveNewPlayerListOverlay
 local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
-local FFlagPlayerListFixLeaderstatsStacking = require(SharedFlags).FFlagPlayerListFixLeaderstatsStacking
-local FFlagPlayerListUseFocusNavHook = PlayerListPackage.Flags.FFlagPlayerListUseFocusNavHook
-
 type PlayerIconInfoProps = PlayerIconInfoStorePackage.PlayerIconInfo
 type PlayerRelationshipProps = LeaderboardStore.PlayerRelationshipProps
 type PlayerEntry = LeaderboardStore.PlayerEntry
@@ -79,19 +75,17 @@ export type PlayerEntryViewProps = {
 	playerIconInfo: PlayerIconInfoProps,
 	playerRelationship: PlayerRelationshipProps,
 	gameStats: GameStatList?,
-	gameStatsCount: number?, -- Remove prop when FFlagPlayerListFixLeaderstatsStacking is cleaned up
 
 	-- Dropdown data
 	dropdownOpen: boolean?,
 	selectedPlayer: Player?,
-	firstPlayerRef: React.Ref<GuiObject?>?,
 	openDropdown: ((Player) -> ())?,
 	closeDropdown: (() -> ())?,
 	setDropDownPlayerDimensionY: ((vec2: Vector2) -> ())?,
 
 	-- Focus nav data
-	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagPlayerListUseFocusNavHook is enabled
-	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagPlayerListUseFocusNavHook is enabled
+	prevFocusedEntry: React.RefObject<GuiObject?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
+	destroyedFocusedPlayerId: React.RefObject<number?>?, -- Remove when FFlagAddNewPlayerListMobileFocusNav is enabled
 	registerPlayerInstance: RegisterPlayerInstance?,
 	unregisterPlayerInstance: UnregisterPlayerInstance?,
 	setSelectedPlayerId: SetSelectedPlayerId?,
@@ -167,8 +161,6 @@ type PlayerEntryChildrenProps = {
 	entrySizeX: number,
 	playerStats: StatList?,
 	gameStats: GameStatList?,
-	playerStatsCount: number?, -- Remove prop when FFlagPlayerListFixLeaderstatsStacking is cleaned up
-	gameStatsCount: number?, -- Remove prop when FFlagPlayerListFixLeaderstatsStacking is cleaned up
 	backgroundFrameProps: { [string]: any },
 }
 
@@ -184,8 +176,6 @@ local function PlayerEntryChildren(props: PlayerEntryChildrenProps)
 	local isPressed = props.isPressed
 	local gameStats = props.gameStats
 	local playerStats = props.playerStats
-	local gameStatsCount = props.gameStatsCount
-	local playerStatsCount = props.playerStatsCount
 
 	-- Common children for both mobile and desktop
 	local children = {}
@@ -263,45 +253,26 @@ local function PlayerEntryChildren(props: PlayerEntryChildrenProps)
 		end
 	end
 
-	if FFlagPlayerListFixLeaderstatsStacking then
-		local gameStatsData = SignalsReact.useSignalState(Signals.createComputed(function(scope): { [string]: GameStat }
-			return if gameStats then gameStats.getAllData(scope) else {}
-		end))
+	local gameStatsData = SignalsReact.useSignalState(Signals.createComputed(function(scope): { [string]: GameStat }
+		return if gameStats then gameStats.getAllData(scope) else {}
+	end))
 
-		local playerStatsData = SignalsReact.useSignalState(Signals.createComputed(function(scope): { [string]: StatEntry }
-			return if playerStats then playerStats.getAllData(scope) else {}
-		end))
+	local playerStatsData = SignalsReact.useSignalState(Signals.createComputed(function(scope): { [string]: StatEntry }
+		return if playerStats then playerStats.getAllData(scope) else {}
+	end))
 
-		for gameStatName, gameStatData in gameStatsData do
-			if gameStatData.order(false) > maxLeaderstats then
-				continue
-			end
-
-			children["GameStat_" .. gameStatName] = React.createElement(
-				StatEntryContainer,
-				Cryo.Dictionary.join(statProps, {
-					statName = gameStatName,
-					stat = playerStatsData[gameStatName],
-				})
-			)
+	for gameStatName, gameStatData in gameStatsData do
+		if gameStatData.order(false) > maxLeaderstats then
+			continue
 		end
-	else
-		if gameStats and gameStatsCount and gameStatsCount > 0 and playerStats and playerStatsCount and playerStatsCount >= 0 then
-			gameStats.iterateData(function(gameStatName, value)
-				if value.order(false) > maxLeaderstats then
-					return
-				end
 
-				local playerStat = playerStats.getData(gameStatName, false)
-				children["GameStat_" .. gameStatName] = React.createElement(
-					StatEntryContainer,
-					Cryo.Dictionary.join(statProps, {
-						statName = gameStatName,
-						stat = playerStat,
-					})
-				)
-			end, false)
-		end
+		children["GameStat_" .. gameStatName] = React.createElement(
+			StatEntryContainer,
+			Cryo.Dictionary.join(statProps, {
+				statName = gameStatName,
+				stat = playerStatsData[gameStatName],
+			})
+		)
 	end
 
 	-- Add background extender for desktop non-tenfoot mode
@@ -328,8 +299,6 @@ end
 PlayerEntryChildren = React.memo(PlayerEntryChildren) :: any
 
 local function PlayerEntryView(props: PlayerEntryViewProps)
-	local playerStatsCount: number? = if FFlagPlayerListFixLeaderstatsStacking then nil else SignalsReact.useSignalState(props.playerData.stats.getCount)
-
 	-- Set player order to odd numbers (1, 3, 5, ...) to leave space for dividers
 	local playerOrder = SignalsReact.useSignalBinding(Signals.createComputed(function(scope)
 		return props.playerData.order(scope) * 2 - 1
@@ -339,16 +308,12 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 		return if props.layoutOrder then props.layoutOrder else playerOrder
 	end, { props.layoutOrder, playerOrder } :: { any })
 
-	local firstPlayerRef = React.useMemo(function()
-		return if props.playerData.order(false) == 1 then props.firstPlayerRef else nil	
-	end, { props.playerData.order, props.firstPlayerRef } :: { any })
-
 	-- TODO: APPEXP-2323 Turn these state changes into bindings
 	local isHovered, setIsHovered = React.useState(false)
 	local isPressed, setIsPressed = React.useState(false)
 
 	local playerEntryRef = React.useRef(nil :: GuiObject?)
-	local entryFrameRef = if not FFlagPlayerListUseFocusNavHook then React.useRef(nil :: GuiObject?) else nil :: never
+	local entryFrameRef = if not FFlagAddNewPlayerListMobileFocusNav then React.useRef(nil :: GuiObject?) else nil :: never
 
 	local focusGuiObject = useFocusGuiObject()
 
@@ -370,7 +335,7 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 		if props.dropdownOpen and props.selectedPlayer == props.player then
 			props.closeDropdown()
 		else
-			if FFlagPlayerListUseFocusNavHook then
+			if FFlagAddNewPlayerListMobileFocusNav then
 				if props.setSelectedPlayerId then
 					if props.titlePlayerEntry then
 						props.setSelectedPlayerId(PlayerListConstants.SELECTED_TITLE_PLAYER_ID)
@@ -594,8 +559,7 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 			backgroundStyle = backgroundStyle,
 			overlayStyle = if FFlagRemoveNewPlayerListOverlay then nil else overlayStyle,
 			doubleOverlay = if FFlagRemoveNewPlayerListOverlay then nil else isPressed,
-			firstPlayerRef = firstPlayerRef,
-			ref = if not FFlagPlayerListUseFocusNavHook and FFlagAddNewPlayerListFocusNav then entryFrameRef else nil,
+			ref = if not FFlagAddNewPlayerListMobileFocusNav then entryFrameRef else nil,
 
 			onActivated = onActivated,
 			onStateChanged = onStateChanged,
@@ -629,8 +593,6 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 			entrySizeX = props.entrySizeX,
 			gameStats = props.gameStats,
 			playerStats = props.playerData.stats,
-			playerStatsCount = playerStatsCount,
-			gameStatsCount = props.gameStatsCount,
 			backgroundFrameProps = backgroundFrameProps,
 		}
 	end, {
@@ -650,37 +612,33 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 		props.entrySizeX,
 		props.playerData.stats,
 		props.gameStats,
-		playerStatsCount,
-		props.gameStatsCount,
 		backgroundFrameProps,
 	} :: { any })
 
-	if not FFlagPlayerListUseFocusNavHook then
+	if not FFlagAddNewPlayerListMobileFocusNav then
 		React.useEffect(function()
 			local selectionLostConnection = nil
 			local destroyingConnection = nil
 
-			if FFlagAddNewPlayerListFocusNav then
-				if entryFrameRef.current and props.prevFocusedEntry and props.destroyedFocusedPlayerId then
-					local savedEntryFrame = entryFrameRef.current
+			if entryFrameRef.current and props.prevFocusedEntry and props.destroyedFocusedPlayerId then
+				local savedEntryFrame = entryFrameRef.current
 
-					selectionLostConnection = entryFrameRef.current.SelectionLost:Connect(function()
-						-- Store the previously focused object to refocus in the case that the currently focused player leaves
-						props.prevFocusedEntry.current = savedEntryFrame
-					end)
+				selectionLostConnection = entryFrameRef.current.SelectionLost:Connect(function()
+					-- Store the previously focused object to refocus in the case that the currently focused player leaves
+					props.prevFocusedEntry.current = savedEntryFrame
+				end)
 
-					destroyingConnection = entryFrameRef.current.Destroying:Connect(function()
-						selectionLostConnection:Disconnect()
+				destroyingConnection = entryFrameRef.current.Destroying:Connect(function()
+					selectionLostConnection:Disconnect()
 
-						if GuiService.SelectedCoreObject == savedEntryFrame then
-							-- Store the player's id to refocus in the case that the player moves teams
-							props.destroyedFocusedPlayerId.current = props.player.UserId
-							focusGuiObject(nil)
-						end
+					if GuiService.SelectedCoreObject == savedEntryFrame then
+						-- Store the player's id to refocus in the case that the player moves teams
+						props.destroyedFocusedPlayerId.current = props.player.UserId
+						focusGuiObject(nil)
+					end
 
-						destroyingConnection:Disconnect()
-					end)
-				end
+					destroyingConnection:Disconnect()
+				end)
 			end
 
 			return function()
@@ -691,7 +649,7 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 		end, { focusGuiObject, props.player, props.prevFocusedEntry, props.destroyedFocusedPlayerId, entryFrameRef.current } :: { any })
 	end
 
-	if FFlagPlayerListUseFocusNavHook then
+	if FFlagAddNewPlayerListMobileFocusNav then
 		React.useEffect(function()
 			return function()
 				if props.unregisterPlayerInstance then
@@ -702,16 +660,11 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 	end
 
 	local setPlayerEntryRef = React.useCallback(function(instance: GuiObject?)
-		if FFlagPlayerListUseFocusNavHook and props.registerPlayerInstance then
+		if FFlagAddNewPlayerListMobileFocusNav and props.registerPlayerInstance then
 			props.registerPlayerInstance(props.player.UserId, instance, props.playerData.order)
 		end
 
-		if not FFlagPlayerListUseFocusNavHook and FFlagAddNewPlayerListMobileFocusNav then 
-			-- Remove entryFrameRef when FFlagPlayerListUseFocusNavHook is enabled
-			entryFrameRef.current = instance
-		else
-			playerEntryRef.current = instance
-		end
+		playerEntryRef.current = instance
 	end, { props.player, props.playerData, props.registerPlayerInstance } :: { any })
 
 
@@ -741,14 +694,14 @@ local function PlayerEntryView(props: PlayerEntryViewProps)
 			Size = size,
 			BackgroundTransparency = 1,
 			LayoutOrder = layoutOrder,
-			ref = if FFlagPlayerListUseFocusNavHook then setPlayerEntryRef else playerEntryRef,
+			ref = if FFlagAddNewPlayerListMobileFocusNav then setPlayerEntryRef else playerEntryRef,
 		} :: any, React.createElement(PlayerEntryChildren, playerEntryChildrenProps))
 	else
 		return React.createElement("Frame", {
 			Size = size,
 			BackgroundTransparency = 1,
 			LayoutOrder = layoutOrder,
-			ref = if FFlagPlayerListUseFocusNavHook then setPlayerEntryRef else playerEntryRef,
+			ref = if FFlagAddNewPlayerListMobileFocusNav then setPlayerEntryRef else playerEntryRef,
 		} :: any, {
 			PlayerEntryContentFrame = React.createElement(
 				EntryFrameView,

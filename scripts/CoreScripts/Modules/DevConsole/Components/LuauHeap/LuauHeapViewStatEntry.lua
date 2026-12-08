@@ -9,6 +9,9 @@ local CellLabel = require(Components.CellLabel)
 local BannerButton = require(Components.BannerButton)
 
 local LuauHeapTypes = require(script.Parent.LuauHeapTypes)
+local FoundationHeapRow = require(script.Parent.FoundationHeapRow)
+local formatHeapComparisonValue = require(script.Parent.formatHeapComparisonValue)
+local FFlagLuauHeapProfilerFoundationUI = require(script.Parent.FFlagLuauHeapProfilerFoundationUI)
 
 local Constants = require(script.Parent.Parent.Parent.Constants)
 local LINE_WIDTH = Constants.GeneralFormatting.LineWidth
@@ -62,12 +65,27 @@ function LuauHeapViewStatEntry:renderValues(values)
 end
 
 function LuauHeapViewStatEntry:render()
+	if FFlagLuauHeapProfilerFoundationUI then
+		local data = self.props.data :: LuauHeapTypes.HeapReportStatEntry
+		local compare = self.props.compare :: LuauHeapTypes.HeapReportStatEntry?
+
+		return Roact.createElement(FoundationHeapRow, {
+			tokens = self.props.tokens,
+			name = data.Name,
+			values = {
+				formatHeapComparisonValue(data.Size, if compare then compare.Size else nil, self.props.tokens),
+				formatHeapComparisonValue(data.Count, if compare then compare.Count else nil, self.props.tokens),
+			},
+			size = self.props.size,
+			layoutOrder = self.props.layoutOrder,
+		})
+	end
 	local props = self.props
 
 	local size = props.size or UDim2.new(1, 0, 0, STAT_ENTRY_HEIGHT)
 	local layoutOrder = props.layoutOrder or 0
-	local data = props.data :: LuauHeapTypes.HeapReportStatsEntry
-	local compare = props.compare :: LuauHeapTypes.HeapReportStatsEntry?
+	local data = props.data :: LuauHeapTypes.HeapReportStatEntry
+	local compare = props.compare :: LuauHeapTypes.HeapReportStatEntry?
 
 	local sizeStr = string.format("%.0f", data.Size)
 	local countStr = string.format("%.0f", data.Count)

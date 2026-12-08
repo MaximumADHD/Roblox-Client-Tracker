@@ -10,6 +10,18 @@ local GetFFlagAvatarChatServiceEnabled =
 	require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagAvatarChatServiceEnabled
 
 local FFlagDebugLogVoiceDefault = game:DefineFastFlag("DebugLogVoiceDefault", false)
+-- Roll out to 100%, and let older RCC builds drain, before the client's FFlagFindVoiceChatDeviceByTag, which only
+-- treats tagged devices as voice chat.
+local FFlagVoiceDefaultTagsVoiceChatDevice = game:DefineFastFlag("VoiceDefaultTagsVoiceChatDevice", false)
+-- Roll out only once the client's FFlagFindVoiceChatDeviceByTag is at 100%. Until then, clients take the Player's first
+-- AudioDeviceInput as voice chat's, and that's the developer's if it was there before this one was created.
+local FFlagVoiceDefaultIgnoresDeveloperAudioDeviceInput = game:DefineFastFlag(
+	"VoiceDefaultIgnoresDeveloperAudioDeviceInput",
+	false
+) and FFlagVoiceDefaultTagsVoiceChatDevice
+local VoiceChatAudioDeviceInput = if FFlagVoiceDefaultTagsVoiceChatDevice
+	then require(CoreGui:WaitForChild("RobloxGui").Modules.Server.VoiceChatAudioDeviceInput)
+	else nil
 local FFlagUseAudioDeviceInputAddedSignal =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagUseAudioDeviceInputAddedSignal
 local FFlagUseAudioInstanceAdded = game:GetEngineFeature("AudioInstanceAddedApiEnabled")
@@ -159,6 +171,10 @@ local function createAudioDevice(forPlayer: Player)
 	end
 	local input = Instance.new("AudioDeviceInput")
 	input.Player = forPlayer
+	-- Tagged before it's parented, so the tag replicates with it and clients never see it untagged.
+	if FFlagVoiceDefaultTagsVoiceChatDevice and VoiceChatAudioDeviceInput then
+		VoiceChatAudioDeviceInput.tag(input)
+	end
 	input.Parent = forPlayer
 	input.Active = false
 	trackDevice(input)
@@ -182,6 +198,10 @@ local function createDefaultVoiceDevice(forPlayer: Player)
 
 	local input = Instance.new("AudioDeviceInput")
 	input.Player = forPlayer
+	-- Tagged before it's parented, so the tag replicates with it and clients never see it untagged.
+	if FFlagVoiceDefaultTagsVoiceChatDevice and VoiceChatAudioDeviceInput then
+		VoiceChatAudioDeviceInput.tag(input)
+	end
 	input.Parent = forPlayer
 	input.Active = false
 	trackDevice(input)
@@ -198,6 +218,10 @@ end
 
 local function playerHasDevice(player: Player): boolean
 	local devices = playerDevices[player]
+	-- A developer's own AudioDeviceInput under the Player isn't voice chat's, so it doesn't stop voice chat's being created.
+	if FFlagVoiceDefaultIgnoresDeveloperAudioDeviceInput and VoiceChatAudioDeviceInput then
+		return VoiceChatAudioDeviceInput.hasVoiceChatAudioDeviceInput(devices)
+	end
 	return devices ~= nil and next(devices) ~= nil
 end
 

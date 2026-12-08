@@ -15,7 +15,7 @@ local FFlagPlayerListPersistVisibility = require(PlayerList.Flags.FFlagPlayerLis
 local FStringPlayerListOverrideType = require(PlayerList.Flags.FStringPlayerListOverrideType)
 local FFlagEnableMobilePlayerListOnConsole = PlayerListPackage.Flags.FFlagEnableMobilePlayerListOnConsole
 local isReskinConsoleMobileRoute = PlayerListPackage.Common.isReskinConsoleMobileRoute
-local FFlagPlayerListUseMobileOnSmallDisplay = PlayerListPackage.Flags.FFlagPlayerListUseMobileOnSmallDisplay
+local FFlagAddNewPlayerListMobileFocusNav = PlayerListPackage.Flags.FFlagAddNewPlayerListMobileFocusNav
 local FFlagLuaSupportMicroGamepadPreferredInput =
 	require(CorePackages.Workspace.Packages.SharedFlags).FFlagLuaSupportMicroGamepadPreferredInput
 
@@ -42,19 +42,19 @@ local function isSmallTouchScreen(preferredInput: Enum.PreferredInput): boolean
 	if isCurrentReskinConsoleMobileRoute(preferredInput) then
 		return true
 	end
-	local isSmallDisplaySize = if FFlagPlayerListUseMobileOnSmallDisplay
+	local isSmallDisplaySize = if FFlagAddNewPlayerListMobileFocusNav
 		then GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 		else false
 	local isLargeDisplaySize = if FFlagEnableMobilePlayerListOnConsole
 		then GuiService.ViewportDisplaySize == Enum.DisplaySize.Large
 		else false
 	local isTouchOrGamepadForFallback = if FFlagEnableMobilePlayerListOnConsole
-			or FFlagPlayerListUseMobileOnSmallDisplay
+			or FFlagAddNewPlayerListMobileFocusNav
 		then isTouchOrGamepad(preferredInput)
 		else false
 	return SettingsUtil:IsSmallTouchScreen()
 		or (FFlagEnableMobilePlayerListOnConsole and isLargeDisplaySize and isTouchOrGamepadForFallback)
-		or (FFlagPlayerListUseMobileOnSmallDisplay and isSmallDisplaySize and isTouchOrGamepadForFallback)
+		or (FFlagAddNewPlayerListMobileFocusNav and isSmallDisplaySize and isTouchOrGamepadForFallback)
 		or (FStringPlayerListOverrideType == "mobile")
 end
 

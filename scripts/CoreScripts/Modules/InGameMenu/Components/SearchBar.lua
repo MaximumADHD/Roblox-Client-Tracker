@@ -186,7 +186,7 @@ function SearchBar:render()
 						0,
 						SEARCH_TEXTBOX_HEIGHT + 2 * SEARCH_CONTAINER_PADDING
 					),
-					BackgroundColor3 = Color3.new(136, 136, 136),
+					BackgroundColor3 = Color3.fromRGB(136, 136, 136),
 					BackgroundTransparency = 0.8,
 					[Roact.Change.AbsoluteSize] = self.onAbsoluteSizeChanged,
 				}, {
