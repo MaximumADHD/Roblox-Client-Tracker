@@ -5877,9 +5877,9 @@ Studio.App.ScriptingCmd.FIXALLTooltip,,,Apply every suggested fix in this script
 Studio.App.Property.CameraModeTooltip,,,Adaptive switches between flying in first person and orbiting as you move or focus the camera. First Person and Orbit keep the camera in that mode until you change it.,Adaptive switches between flying in first person and orbiting as you move or focus the camera. First Person and Orbit keep the camera in that mode until you change it.
 Studio.App.Property.CameraMode,,,Camera Mode,Camera Mode
 Studio.App.Property.CameraLogarithmicZoom,,,Proportional Zoom,Proportional Zoom
-Studio.App.Property.CameraLogarithmicZoomTooltip,,,"Should each scroll step zoom by a fraction of the distance to what you are zooming toward? Zooming then slows as the camera gets close. When off, every step moves the camera by the Zoom Step distance.","Should each scroll step zoom by a fraction of the distance to what you are zooming toward? Zooming then slows as the camera gets close. When off, every step moves the camera by the Zoom Step distance."
+Studio.App.Property.CameraLogarithmicZoomTooltip,,,"Should zoom be more precise when looking at an object close up to allow fine zoom adjustments? When disabled, the camera simply moves by the Linear Zoom Step when you scroll.","Should zoom be more precise when looking at an object close up to allow fine zoom adjustments? When disabled, the camera simply moves by the Linear Zoom Step when you scroll."
 Studio.App.Property.CameraZoomStep,,,Linear Zoom Step,Linear Zoom Step
-Studio.App.Property.CameraZoomStepTooltip,,,"How many studs each scroll step moves the camera when there is nothing under the cursor to zoom toward, or on every step when Proportional Zoom is off.","How many studs each scroll step moves the camera when there is nothing under the cursor to zoom toward, or on every step when Proportional Zoom is off."
+Studio.App.Property.CameraZoomStepTooltip,,,"How many studs each scroll step moves the camera when Proportional Zoom is off. When it's on, the smallest distance a step moves the camera when zooming in with nothing under the cursor.","How many studs each scroll step moves the camera when Proportional Zoom is off. When it's on, the smallest distance a step moves the camera when zooming in with nothing under the cursor."
 Studio.App.PropertyEnum.Adaptive,,,Adaptive,Adaptive
 Studio.App.PropertyEnum.FirstPerson,,,First Person,First Person
 Studio.App.PropertyEnum.Orbit,,,Orbit,Orbit
@@ -6572,6 +6572,9 @@ Studio.GameSettings.Monetization.RewardedAdsLostEligibilitySubtextLink,,,Review 
 Studio.GameSettings.Monetization.RewardedAdsSuspendedSubtext,,,This setting is disabled because your experience got moderated.,This setting is disabled because your experience got moderated.
 Studio.GameSettings.Monetization.RewardedAdsTitle,,,Enable Rewarded Video Ads,Enable Rewarded Video Ads
 Studio.GameSettings.General.CategoryCollaboration,,,Collaboration,Collaboration
+Studio.GameSettings.General.DescriptionOfflineSupport,,,Allow this place to be played offline. Turning this on limits each server to 1 player.,Allow this place to be played offline. Turning this on limits each server to 1 player.
+Studio.GameSettings.General.TitleOfflineSupport,,,Offline Support,Offline Support
+Studio.GameSettings.General.OfflineSupportUnavailable,,,Couldn't load the offline setting. Reopen Game Settings to try again.,Couldn't load the offline setting. Reopen Game Settings to try again.
 Studio.Toolbox.General.ToolboxToolbarName,,,Toolbox,Toolbox
 Studio.Toolbox.General.CategoryModels,,,Models,Models
 Studio.Toolbox.General.CategoryDecals,,,Images,Images
@@ -9531,9 +9534,11 @@ Studio.PublishPlaceAs.PublishStatus.Retry,,,Retry,Retry
 Studio.PublishPlaceAs.PublishSuccess.ViewPublishStatus,,,Manage Audience,Manage Audience
 Studio.PublishPlaceAs.Notification.PublishRequiresPublishedPlace,,,Save your place to Roblox before Publishing!,Save your place to Roblox before Publishing!
 Studio.PublishPlaceAs.BranchOverwriteWarning.Title,,,Overwrite Branch,Overwrite Branch
-Studio.PublishPlaceAs.BranchOverwriteWarning.Body,,,"If the current branch ({currentBranch}) and target branch ({targetBranch}) don't share a starting point, you won't be able to merge the target branch into main after you save. Merge the current branch into it instead.","If the current branch ({currentBranch}) and target branch ({targetBranch}) don't share a starting point, you won't be able to merge the target branch into main after you save. Merge the current branch into it instead."
+Studio.PublishPlaceAs.BranchOverwriteWarning.Body,,,"You are saving this place to an existing branch {targetBranch}. If {targetBranch} does not share a common starting point with this place, you will be unable to merge. To bring changes into {targetBranch}, we recommend you open a new branch and merge them instead.","You are saving this place to an existing branch {targetBranch}. If {targetBranch} does not share a common starting point with this place, you will be unable to merge. To bring changes into {targetBranch}, we recommend you open a new branch and merge them instead."
 Studio.PublishPlaceAs.BranchOverwriteWarning.SaveAnyway,,,Save anyway,Save anyway
-Studio.PublishPlaceAs.BranchOverwriteWarning.ReplaceTargetBranch,,,Replace the target branch?,Replace the target branch?
+Studio.PublishPlaceAs.BranchOverwriteWarning.ReplaceTargetBranch,,,Save over a branch?,Save over a branch?
+Studio.PublishPlaceAs.BranchOverwriteWarning.MainBranchName,,,main,main
+Studio.PublishPlaceAs.BranchOverwriteWarning.UnnamedBranch,,,Unnamed,Unnamed
 Studio.PluginInstallation.Meta.PluginWindowName,,,Plugin Installation,Plugin Installation
 Studio.PluginInstallation.Main.InstallingPlugin,,,Installing plugin : {1},Installing plugin : {1}
 Studio.PluginInstallation.Main.ErrorNoId,,,Error : No plugin to install,Error : No plugin to install
@@ -9584,6 +9589,16 @@ Studio.PluginInstallation.PluginEntry.ScriptInjectionAllowed,,,Script Injection 
 Studio.PluginInstallation.PluginEntry.ScriptInjectionDenied,,,Script Injection Denied,Script Injection Denied
 Studio.PluginInstallation.PluginEntry.AutoUpdateText,,,Auto Update,Auto Update
 Studio.PluginInstallation.PluginEntry.AutoUpdateEntry,,,Last updated on {date:shortdate},Last updated on {date:shortdate}
+Studio.PluginInstallation.Details.FileAccess,,,File Access,File Access
+Studio.PluginInstallation.Details.FileAccessInfo,,,"By allowing file access, 3rd party developers are able to read/write to files on your machine. These might be harmless (such as file import/sync tools) or malicious (writing harmful files). Be cautious about which directories and files you allow access to. Disabling File Access might result in a non-working plugin.","By allowing file access, 3rd party developers are able to read/write to files on your machine. These might be harmless (such as file import/sync tools) or malicious (writing harmful files). Be cautious about which directories and files you allow access to. Disabling File Access might result in a non-working plugin."
+Studio.PluginInstallation.Header.LocalPlugins,,,Local plugins,Local plugins
+Studio.PluginInstallation.PluginEntry.FileAccesses,,,File Accesses ({count:int}),File Accesses ({count:int})
+Studio.PluginInstallation.Details.AssetCreateUpdate,,,Asset Creation,Asset Creation
+Studio.PluginInstallation.Details.AssetCreateUpdateInfo,,,"By allowing Asset Creation, this plugin may create new assets and upload new versions of existing assets to Roblox on your behalf. Disabling Asset Creation might result in a non-working plugin.","By allowing Asset Creation, this plugin may create new assets and upload new versions of existing assets to Roblox on your behalf. Disabling Asset Creation might result in a non-working plugin."
+Studio.PluginInstallation.PluginEntry.AssetCreateUpdateAllowed,,,Asset Creation Allowed,Asset Creation Allowed
+Studio.PluginInstallation.PluginEntry.AssetCreateUpdateDenied,,,Asset Creation Denied,Asset Creation Denied
+Studio.PluginInstallation.Details.AccessModeRead,,,Read Only,Read Only
+Studio.PluginInstallation.Details.AccessModeReadWrite,,,Read & Write,Read & Write
 Studio.AssetManager.Main.Title,,,Asset Manager,Asset Manager
 Studio.AssetManager.Main.ToolbarButton,,,Asset Manager,Asset Manager
 Studio.AssetManager.Main.Tooltip,,,"Add, remove, and modify assets","Add, remove, and modify assets"
@@ -9965,6 +9980,7 @@ Studio.AssetManager.AssetPermission.AccessAndSharing,,,Access & Sharing,Access &
 Studio.AssetManager.Publish.ErrorTitle,,,Some assets can't be published,Some assets can't be published
 Studio.AssetManager.Publish.ErrorDescription,,,Remove the assets with issues from your selection. Then try again.,Remove the assets with issues from your selection. Then try again.
 Studio.AssetManager.AssetStatus.Published,,,Published,Published
+Studio.AssetManager.PlaceBranches.Main,,,main,main
 Studio.EventEmulator.Plugin.Name,,,EventEmulator,EventEmulator
 Studio.EventEmulator.Plugin.Toolbar,,,Event Emulator,Event Emulator
 Studio.EventEmulator.Plugin.Button,,,Toggle,Toggle
@@ -14073,6 +14089,8 @@ Studio.Ribbon.Plugin.RenameTeamTest_Cancel,,,Cancel,Cancel
 Studio.Ribbon.CameraControlsTooltip.Title,,,Studio has new camera controls,Studio has new camera controls
 Studio.Ribbon.CameraControlsTooltip.GotIt,,,Got it,Got it
 Studio.Ribbon.CameraControlsTooltip.LearnMore,,,Learn more...,Learn more...
+Studio.Ribbon.Plugin.TeamTestTesterSingular,,,1 Tester,1 Tester
+Studio.Ribbon.Plugin.TeamTestTestersPlural,,,{count} Testers,{count} Testers
 Studio.VisualizationModes.Plugin.Name,,,Visualization Modes,Visualization Modes
 Studio.VisualizationModes.Plugin.Text,,,Hello World,Hello World
 Studio.VisualizationModes.Plugin.Button,,,Visualization Modes,Visualization Modes
@@ -14998,7 +15016,11 @@ Studio.StartPage.Plugin.GroupSelector.Sort.Priority,,,Priority,Priority
 Studio.StartPage.Plugin.CreateGroup,,,Create Group,Create Group
 Studio.StartPage.ChannelSwitcher.Label,,,Channel:,Channel:
 Studio.StartPage.ChannelSwitcher.Default,,,Default ({channel}),Default ({channel})
+Studio.StartPage.Plugin.PageMenu.McpServers,,,MCP Servers,MCP Servers
 Studio.StartPage.Plugin.PageMenu.McpPermissions,,,MCP Permissions,MCP Permissions
+Studio.StartPage.Plugin.McpSettings.ExperienceLabel,,,Experience,Experience
+Studio.StartPage.Plugin.McpSettings.ExperiencePlaceholder,,,Select an experience,Select an experience
+Studio.StartPage.Plugin.McpSettings.NoExperiences,,,Open a published experience once to manage its MCP permissions here.,Open a published experience once to manage its MCP permissions here.
 Studio.StartPage.Plugin.PageMenu.Show,,,Show,Show
 Studio.StartPage.Plugin.PageMenu.Hub,,,Hub,Hub
 Studio.StartPage.Plugin.McpPermissions.RowAds,,,Ad campaigns,Ad campaigns
@@ -15047,8 +15069,8 @@ Studio.StartPage.Plugin.McpPermissions.ListTruncatedExperiences,,,Some experienc
 Studio.StartPage.Plugin.McpPermissions.LoadFailed,,,Couldn't load permissions.,Couldn't load permissions.
 Studio.StartPage.Plugin.McpPermissions.Loading,,,Loading permissions...,Loading permissions...
 Studio.StartPage.Plugin.McpPermissions.OwnSettings,,,Own settings · {level},Own settings · {level}
-Studio.StartPage.Plugin.McpPermissions.LocalFolder,,,Local folder access,Local folder access
-Studio.StartPage.Plugin.McpPermissions.LocalFolderNote,,,"On this computer, through Studio","On this computer, through Studio"
+Studio.StartPage.Plugin.McpPermissions.LocalFolder,,,Local File Access,Local File Access
+Studio.StartPage.Plugin.McpPermissions.LocalFolderNote,,,The Assistant and every tool connected to Studio through MCP can access and modify these directories and files.,The Assistant and every tool connected to Studio through MCP can access and modify these directories and files.
 Studio.StartPage.Plugin.McpPermissions.LocalFolderPath,,,Folder path,Folder path
 Studio.StartPage.Plugin.McpPermissions.LocalFolderPathEmpty,,,Enter a path to choose the folder.,Enter a path to choose the folder.
 Studio.StartPage.Plugin.McpPermissions.LocalFolderPathHint,,,Studio asks you to confirm the folder the first time an agent uses it.,Studio asks you to confirm the folder the first time an agent uses it.
@@ -15060,13 +15082,13 @@ Studio.StartPage.Plugin.McpPermissions.New,,,New,New
 Studio.StartPage.Plugin.McpPermissions.NoExperiences,,,No experiences yet.,No experiences yet.
 Studio.StartPage.Plugin.McpPermissions.Overview,,,Overview,Overview
 Studio.StartPage.Plugin.McpPermissions.PermissionsAccess,,,Permissions access,Permissions access
-Studio.StartPage.Plugin.McpPermissions.PermissionsControl,,,Permissions control,Permissions control
+Studio.StartPage.Plugin.McpPermissions.PermissionsControl,,,Allow agents to request permissions?,Allow agents to request permissions?
 Studio.StartPage.Plugin.McpPermissions.PickerFilterPlaceholder,,,Find an experience,Find an experience
 Studio.StartPage.Plugin.McpPermissions.PickerNoMatches,,,No experiences match,No experiences match
 Studio.StartPage.Plugin.McpPermissions.PresetBalanced,,,Balanced,Balanced
 Studio.StartPage.Plugin.McpPermissions.PresetManual,,,Manual,Manual
 Studio.StartPage.Plugin.McpPermissions.PresetReadOnly,,,Read only,Read only
-Studio.StartPage.Plugin.McpPermissions.PresetYolo,,,Yolo,Yolo
+Studio.StartPage.Plugin.McpPermissions.PresetYolo,,,Full Access,Full Access
 Studio.StartPage.Plugin.McpPermissions.Retry,,,Retry,Retry
 Studio.StartPage.Plugin.McpPermissions.RowAnalytics,,,Analytics,Analytics
 Studio.StartPage.Plugin.McpPermissions.RowAssetperms,,,Asset permissions,Asset permissions
@@ -15109,6 +15131,37 @@ Studio.StartPage.Plugin.McpPermissions.SharedWithYou,,,Shared with you,Shared wi
 Studio.StartPage.Plugin.McpPermissions.Subheader,,,Permissions,Permissions
 Studio.StartPage.Plugin.McpPermissions.Unavailable,,,Unavailable,Unavailable
 Studio.StartPage.Plugin.PageMenu.BackgroundAgents,,,Background agents,Background agents
+Studio.StartPage.Plugin.Branch.Main,,,main,main
+Studio.StartPage.Plugin.McpPermissions.PresetSafe,,,Safe,Safe
+Studio.StartPage.Plugin.McpPermissions.PermissionsControlOn,,,"Agents can change Open Cloud permissions, but always ask you first, even in Full Access.","Agents can change Open Cloud permissions, but always ask you first, even in Full Access."
+Studio.StartPage.Plugin.McpPermissions.PermissionsControlOff,,,Agents tell you which permission they need and where to change it.,Agents tell you which permission they need and where to change it.
+Studio.StartPage.Plugin.McpPermissions.PickerMoreMatches,,,Keep typing to narrow {count} more,Keep typing to narrow {count} more
+Studio.StartPage.PrerollAdsBanner.Title,,,Test your games with pre-roll ads,Test your games with pre-roll ads
+Studio.StartPage.PrerollAdsBanner.Body,,,"Players could miss the start of your game while pre-roll ads play. Test with pre-roll ads enabled in the Player Emulator, and make sure gameplay starts after the ad ends.","Players could miss the start of your game while pre-roll ads play. Test with pre-roll ads enabled in the Player Emulator, and make sure gameplay starts after the ad ends."
+Studio.StartPage.PrerollAdsBanner.LearnMore,,,Learn more,Learn more
+Studio.StartPage.Plugin.McpPermissions.RowPlugins,,,Plugin creation,Plugin creation
+Studio.StartPage.Plugin.McpPermissions.LocalFolderLoading,,,Loading...,Loading...
+Studio.StartPage.Plugin.McpPermissions.LocalFolderLoadFailed,,,Couldn't load shared directories and files.,Couldn't load shared directories and files.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderEmpty,,,No directories or files are shared.,No directories or files are shared.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderRemoveFailed,,,Couldn't remove access. Try again.,Couldn't remove access. Try again.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderRemoveIncomplete,,,"Access was removed for now, but Studio couldn't delete the saved setting, so it may come back the next time Studio starts.","Access was removed for now, but Studio couldn't delete the saved setting, so it may come back the next time Studio starts."
+Studio.StartPage.Plugin.McpPermissions.LocalFolderAddDirectory,,,Add directory,Add directory
+Studio.StartPage.Plugin.McpPermissions.LocalFolderAddFiles,,,Add files,Add files
+Studio.StartPage.Plugin.McpPermissions.LocalFolderDirectoryPromptReason,,,Let the Assistant and tools connected through MCP read and change files in this directory.,Let the Assistant and tools connected through MCP read and change files in this directory.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderFilesPromptReason,,,Let the Assistant and tools connected through MCP read and change these files.,Let the Assistant and tools connected through MCP read and change these files.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderRateLimited,,,Please wait a moment before adding more.,Please wait a moment before adding more.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderDirectoryAccessDenied,,,"Studio can't share that directory. Choose a different directory. If you've shared many directories, remove one first.","Studio can't share that directory. Choose a different directory. If you've shared many directories, remove one first."
+Studio.StartPage.Plugin.McpPermissions.LocalFolderDirectoryAddFailed,,,Couldn't add the directory. Try again.,Couldn't add the directory. Try again.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderFilesAccessDenied,,,"Studio can't share one or more of those files. Choose different files. If you've shared many directories or files, remove some first.","Studio can't share one or more of those files. Choose different files. If you've shared many directories or files, remove some first."
+Studio.StartPage.Plugin.McpPermissions.LocalFolderFilesAddFailed,,,Couldn't add the files. Try again.,Couldn't add the files. Try again.
+Studio.StartPage.Plugin.McpPermissions.LocalFolderFilesBlockedType,,,"Studio can't share files your computer can run, like .exe, .sh or .py files. Choose different files.","Studio can't share files your computer can run, like .exe, .sh or .py files. Choose different files."
+Studio.StartPage.Plugin.McpServer.TabMcp,,,MCP,MCP
+Studio.StartPage.Plugin.McpServer.TabPermissions,,,Permissions,Permissions
+Studio.StartPage.Plugin.McpPermissions.PermissionsControlLoadFailed,,,Couldn't load this setting.,Couldn't load this setting.
+Studio.StartPage.McpPermissions.PermissionsAccessDescription,,,"Applies to all your experiences, group experiences included.","Applies to all your experiences, group experiences included."
+Studio.StartPage.Plugin.McpPermissions.PermissionsAccessDescription,,,"Applies to all your experiences, group experiences included.","Applies to all your experiences, group experiences included."
+Studio.StartPage.Plugin.McpPermissions.AccountOther,,,Other,Other
+Studio.StartPage.Plugin.McpPermissions.AccountOtherNote,,,Applies to every experience,Applies to every experience
 Studio.ConstraintTool.Plugin.Name,,,Attachment Tool,Attachment Tool
 Studio.ConstraintTool.Plugin.Toolbar,,,Attachment Tool,Attachment Tool
 Studio.ConstraintTool.Plugin.Button,,,Create,Create
@@ -16084,6 +16137,24 @@ Studio.Assistant.Permissions.UnsavedChangesBody,,,Your changes to MCP permission
 Studio.Assistant.Permissions.UnsavedChangesDiscard,,,Discard changes,Discard changes
 Studio.Assistant.Permissions.UnsavedChangesKeepEditing,,,Keep editing,Keep editing
 Studio.Assistant.Permissions.UnsavedChangesTitle,,,Discard unsaved changes?,Discard unsaved changes?
+Studio.Assistant.Permissions.AgentDirectoryPromptReason,,,Let the Assistant and tools connected through MCP read and change files in this directory.,Let the Assistant and tools connected through MCP read and change files in this directory.
+Studio.Assistant.Permissions.AgentDirectoryAccessDenied,,,"Studio can't share that directory. Choose a different directory. If you've shared many directories, remove one first.","Studio can't share that directory. Choose a different directory. If you've shared many directories, remove one first."
+Studio.Assistant.Permissions.AddAgentDirectory,,,Add directory,Add directory
+Studio.Assistant.Permissions.AddAgentFiles,,,Add files,Add files
+Studio.Assistant.Permissions.AgentDirectoryAddError,,,Couldn't add the directory. Try again.,Couldn't add the directory. Try again.
+Studio.Assistant.Permissions.AgentFileAccessDescription,,,The Assistant and every tool connected to Studio through MCP can access and modify these directories and files.,The Assistant and every tool connected to Studio through MCP can access and modify these directories and files.
+Studio.Assistant.Permissions.AgentFileAccessHeader,,,Local file access,Local file access
+Studio.Assistant.Permissions.AgentFileAccessLoadError,,,Couldn't load shared directories and files.,Couldn't load shared directories and files.
+Studio.Assistant.Permissions.AgentFileAccessRateLimited,,,Please wait a moment before adding more.,Please wait a moment before adding more.
+Studio.Assistant.Permissions.AgentFileAccessRemoveError,,,Couldn't remove access. Try again.,Couldn't remove access. Try again.
+Studio.Assistant.Permissions.AgentFileAccessRemoveIncomplete,,,"Access was removed for now, but Studio couldn't delete the saved setting, so it may come back the next time Studio starts.","Access was removed for now, but Studio couldn't delete the saved setting, so it may come back the next time Studio starts."
+Studio.Assistant.Permissions.AgentFilesAccessDenied,,,"Studio can't share one or more of those files. Choose different files. If you've shared many directories or files, remove some first.","Studio can't share one or more of those files. Choose different files. If you've shared many directories or files, remove some first."
+Studio.Assistant.Permissions.AgentFilesAddError,,,Couldn't add the files. Try again.,Couldn't add the files. Try again.
+Studio.Assistant.Permissions.AgentFilesBlockedType,,,"Studio can't share files your computer can run, like .exe, .sh or .py files. Choose different files.","Studio can't share files your computer can run, like .exe, .sh or .py files. Choose different files."
+Studio.Assistant.Permissions.AgentFilesPromptReason,,,Let the Assistant and tools connected through MCP read and change these files.,Let the Assistant and tools connected through MCP read and change these files.
+Studio.Assistant.Permissions.NoAgentFileAccess,,,No directories or files are shared.,No directories or files are shared.
+Studio.Assistant.Permissions.WildcardScopeTitle,,,Applies across all experiences,Applies across all experiences
+Studio.Assistant.Permissions.WildcardScopeBody,,,"When enabled, the agent can use this permission across all experiences you can access.","When enabled, the agent can use this permission across all experiences you can access."
 Studio.PropertiesPlugin.Plugin.Button,,,Properties Plugin,Properties Plugin
 Studio.PropertiesPlugin.Plugin.Name,,,PropertiesPlugin,PropertiesPlugin
 Studio.PropertiesPlugin.Plugin.Description,,,A template for all your studio plugin needs!,A template for all your studio plugin needs!
@@ -16999,6 +17070,7 @@ Studio.LiveSync.SyncDisabledFilesKeptTitle,,,Syncing has been disabled for the s
 Studio.LiveSync.SyncDisabledFilesKeptDescription,,,"You can now delete the local files. To stop seeing this dialog, adjust the 'Keep local files after sync' setting in Studio Settings.","You can now delete the local files. To stop seeing this dialog, adjust the 'Keep local files after sync' setting in Studio Settings."
 Studio.LiveSync.UpsellDescription,,,"To edit this script externally, it needs to sync to a file. For easier management, sync a parent Folder by selecting Script Sync > Sync with directory in the right-click menu.","To edit this script externally, it needs to sync to a file. For easier management, sync a parent Folder by selecting Script Sync > Sync with directory in the right-click menu."
 Studio.LiveSync.StartSyncNamingErrorTitle,,,Naming error,Naming error
+Studio.LiveSync.ErrorAccessRevoked,,,Can't sync %1 to disk: Access was revoked,Can't sync %1 to disk: Access was revoked
 Studio.ScriptEditor.TypeColor,,,Type Color,Type Color
 Studio.ScriptEditor.NoDeclarationFoundTooltip,,,No declaration found,No declaration found
 Studio.ScriptEditor.NoDeclarationFoundParameterTooltip,,,No declaration found for '%1',No declaration found for '%1'
@@ -18039,6 +18111,14 @@ Studio.DialogPlugin.BuildSealedDialog.Body,,,"Editing in Studio will remove your
 Studio.DialogPlugin.DialogButton.LearnMore,,,Learn more,Learn more
 Studio.DialogPlugin.BuildSealedDialog.Body.Second,,,Take the content questionnaire first to keep your game playable.,Take the content questionnaire first to keep your game playable.
 Studio.DialogPlugin.DialogSuppression.DontShowAgain,,,Don't show this again,Don't show this again
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.AllowButton,,,Allow,Allow
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.Caution,,,Only allow file access for plugins you trust.,Only allow file access for plugins you trust.
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.DenyButton,,,Deny,Deny
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.ReadPrompt,,,Allow plugin '{pluginName}' to read files from locations you select?,Allow plugin '{pluginName}' to read files from locations you select?
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.ReadWritePrompt,,,Allow plugin '{pluginName}' to read and write files in locations you select?,Allow plugin '{pluginName}' to read and write files in locations you select?
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.Reason,,,"{pluginName}'s reason: ""{reason}""","{pluginName}'s reason: ""{reason}"""
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.RevocationNotice,,,You can revoke this permission at any time in Plugin Management,You can revoke this permission at any time in Plugin Management
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.Title,,,File access permission,File access permission
 Studio.DialogPlugin.Dependencies.PlaceIssuesTitle,,,Fix issues in {count:int} asset(s),Fix issues in {count:int} asset(s)
 Studio.DialogPlugin.Dependencies.PlaceIssuesDescription,,,Your game won't load these assets until you fix the issues.,Your game won't load these assets until you fix the issues.
 Studio.DialogPlugin.Dependencies.Name,,,Name,Name
@@ -18071,6 +18151,10 @@ Studio.DialogPlugin.CommandBarPasteWarningDialog.Phrase.5,,,I reviewed this code
 Studio.DialogPlugin.CommandBarPasteWarningDialog.Title,,,Stop! Only paste code you trust,Stop! Only paste code you trust
 Studio.DialogPlugin.CommandBarPasteWarningDialog.TypePrompt,,,"To continue, type: {phrase}","To continue, type: {phrase}"
 Studio.DialogPlugin.CommandBarPasteWarningDialog.UsernamePhrase,,,{username}: {phrase},{username}: {phrase}
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.AgentCaution,,,"Access is granted to all agentic tools, including any that connect to your MCP server.","Access is granted to all agentic tools, including any that connect to your MCP server."
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.AgentReadPrompt,,,Allow AI tools '{pluginName}' to read files from locations you select?,Allow AI tools '{pluginName}' to read files from locations you select?
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.AgentReadWritePrompt,,,Allow AI tools '{pluginName}' to read and write files in locations you select?,Allow AI tools '{pluginName}' to read and write files in locations you select?
+Studio.DialogPlugin.VirtualFileSystemAccessDialog.AgentRevocationNotice,,,You can revoke this permission at any time in Assistant Settings,You can revoke this permission at any time in Assistant Settings
 Studio.IndividuallyRoundedCorners.CornerRadiusWarning,,,Overridden by some or all Individual Corners,Overridden by some or all Individual Corners
 Studio.Platform.YouHaveBeenKicked1,,,"You have been kicked by this experience or its moderators. Moderation message: 
 
@@ -18178,6 +18262,154 @@ Studio.AdPlacementManager.Label.AdPlacementManagerTooltip,,,View Ad Placement Ma
 Studio.AdPlacementManager.Plugin.Description,,,Manage ad placements in your experience.,Manage ad placements in your experience.
 Studio.AdPlacementManager.Plugin.Button,,,Ad Placement Manager,Ad Placement Manager
 Studio.AdPlacementManager.Plugin.Name,,,Ad Placement Manager,Ad Placement Manager
+Studio.Gen3d.SegmentPanel.WidgetTitle,,,Segment Mesh,Segment Mesh
+Studio.Gen3d.Common.Start,,,Start,Start
+Studio.Gen3d.Common.Apply,,,Apply,Apply
+Studio.Gen3d.Common.Undo,,,Undo,Undo
+Studio.Gen3d.SegmentPanel.PartNamesPlaceholder,,,"part1, part2, part3","part1, part2, part3"
+Studio.Gen3d.SegmentPanel.LlmPromptPlaceholder,,,Describe the model,Describe the model
+Studio.Gen3d.SegmentPanel.LlmSuggestAction,,,Suggest parts,Suggest parts
+Studio.Gen3d.HistoryPanel.WidgetTitle,,,History,History
+Studio.Gen3d.HistoryPanel.Description,,,Browse past generations for the selected object,Browse past generations for the selected object
+Studio.Gen3d.HistoryPanel.NoSelectionTitle,,,No selection,No selection
+Studio.Gen3d.HistoryPanel.NoSelectionBody,,,Select a single generated object to view its history,Select a single generated object to view its history
+Studio.Gen3d.HistoryPanel.NoHistoryTitle,,,No history yet,No history yet
+Studio.Gen3d.HistoryPanel.LoadingTitle,,,Loading history,Loading history
+Studio.Gen3d.HistoryPanel.RegenerateAction,,,Regenerate,Regenerate
+Studio.Gen3d.HistoryPanel.RevertAction,,,Revert,Revert
+Studio.Gen3d.HistoryPanel.InputsLabel,,,Inputs,Inputs
+Studio.Gen3d.HistoryPanel.PromptLabel,,,Prompt,Prompt
+Studio.Gen3d.HistoryPanel.PartsLabel,,,Parts,Parts
+Studio.Gen3d.HistoryPanel.ReferenceImageLabel,,,Hint Image,Hint Image
+Studio.Gen3d.TexturePanel.WidgetTitle,,,Texture,Texture
+Studio.Gen3d.TexturePanel.Button,,,Texture,Texture
+Studio.Gen3d.TexturePanel.Description,,,Generate and apply texture,Generate and apply texture
+Studio.Gen3d.TextureGen.HeaderFailed,,,Generation failed,Generation failed
+Studio.Gen3d.TextureGen.InputGenerateTexture,,,Generate,Generate
+Studio.Gen3d.TextureGen.InputPromptTitle,,,Describe the texture you want to create,Describe the texture you want to create
+Studio.Gen3d.TextureGen.ModelFast,,,Fast,Fast
+Studio.Gen3d.TextureGen.ModelQuality,,,Quality,Quality
+Studio.Gen3d.TextureGen.ModelSelectorTitle,,,Model,Model
+Studio.Gen3d.TextureGen.Preparing,,,Preparing…,Preparing…
+Studio.Gen3d.TexturePanel.InvalidSelectionBody,,,Select a MeshPart or a Model that contains meshes to generate a texture.,Select a MeshPart or a Model that contains meshes to generate a texture.
+Studio.Gen3d.TexturePanel.InvalidSelectionTitle,,,Unsupported selection,Unsupported selection
+Studio.Gen3d.TexturePanel.MultiGenerationInProgress,,,Generation is already in progress for the selected objects.,Generation is already in progress for the selected objects.
+Studio.Gen3d.TexturePanel.NoSelectionBody,,,Select a mesh or model in the viewport to get started.,Select a mesh or model in the viewport to get started.
+Studio.Gen3d.TexturePanel.NoSelectionTitle,,,Nothing selected,Nothing selected
+Studio.Gen3d.TexturePanel.Title,,,Generate Texture,Generate Texture
+Studio.Gen3d.Gen3d.ImageSelectionHeader,,,Select an image,Select an image
+Studio.Gen3d.TexturePanel.MultiSelectionTitle,,,Textures all {count} selected objects from a single prompt.,Textures all {count} selected objects from a single prompt.
+Studio.Gen3d.TextureGen.ViewportActionRequired,,,Action Required,Action Required
+Studio.Gen3d.TextureGen.ViewportGenerating,,,Generating…,Generating…
+Studio.Gen3d.TextureGen.ViewportFailed,,,Generation failed,Generation failed
+Studio.Gen3d.TextureGen.ViewportRetexturing,,,Re-texturing…,Re-texturing…
+Studio.Gen3d.TextureGen.ViewportRetexturingComplete,,,Re-texturing complete,Re-texturing complete
+Studio.Gen3d.TextureGen.HeaderGenerating,,,Re-texturing: {displayName},Re-texturing: {displayName}
+Studio.Gen3d.TextureGen.HeaderInserting,,,Inserting re-textured model: {displayName},Inserting re-textured model: {displayName}
+Studio.Gen3d.TextureGen.InputHintImageTitle,,,Image,Image
+Studio.Gen3d.Image.Upload,,,Upload image,Upload image
+Studio.Gen3d.Common.Cancel,,,Cancel,Cancel
+Studio.Gen3d.Common.TryAgain,,,Try Again,Try Again
+Studio.Gen3d.Common.Confirm,,,Confirm,Confirm
+Studio.Gen3d.Common.UnknownError,,,Something went wrong. Please try again.,Something went wrong. Please try again.
+Studio.Gen3d.Common.GenerationModerated,,,We couldn’t complete this request because it doesn’t meet our usage policies,We couldn’t complete this request because it doesn’t meet our usage policies
+Studio.Gen3d.Gen3d.ImageSelectionSlotFailed,,,Failed to generate,Failed to generate
+Studio.Gen3d.TextureGen.ModelFastDescription,,,Quick flat texture. Great for trying ideas.,Quick flat texture. Great for trying ideas.
+Studio.Gen3d.TextureGen.MoreViewSelection,,,View: {mode},View: {mode}
+Studio.Gen3d.TextureGen.ViewManual,,,Manual,Manual
+Studio.Gen3d.TextureGen.ViewAutomatic,,,Automatic,Automatic
+Studio.Gen3d.TextureGen.MoreClearPrompt,,,Clear prompt,Clear prompt
+Studio.Gen3d.TextureGen.MoreRemoveImage,,,Remove image,Remove image
+Studio.Gen3d.TextureGen.MoreResetOptions,,,Reset options,Reset options
+Studio.Gen3d.TextureGen.ModelFastTitle,,,"Fast (1K diffuse map, 30 sec)","Fast (1K diffuse map, 30 sec)"
+Studio.Gen3d.TextureGen.ModelQualityTitle,,,"Quality (4K, PBR, minutes)","Quality (4K, PBR, minutes)"
+Studio.Gen3d.TextureGen.ModelQualityDescription,,,Detailed realistic texture. Great for final assets.,Detailed realistic texture. Great for final assets.
+Studio.Gen3d.Common.Beta,,,Beta,Beta
+Studio.Gen3d.TextureGen.InputPreview,,,Preview,Preview
+Studio.Gen3d.TextureGen.InputPromptIgnoredWithImage,,,Prompt is ignored when an image is attached,Prompt is ignored when an image is attached
+Studio.Gen3d.GenerateLayout.Models,,,Models,Models
+Studio.Gen3d.GenerateLayout.ProcModels,,,Procedural,Procedural
+Studio.Gen3d.GenerateLayout.ProcModelsAndMeshes,,,Procedural + Meshes,Procedural + Meshes
+Studio.Gen3d.GenerateLayout.Quality,,,Quality,Quality
+Studio.Gen3d.GenerateLayout.QualityMinimal,,,Minimal,Minimal
+Studio.Gen3d.GenerateLayout.QualityLow,,,Low,Low
+Studio.Gen3d.GenerateLayout.QualityMedium,,,Medium,Medium
+Studio.Gen3d.GenerateLayout.QualityHigh,,,High,High
+Studio.Gen3d.GenerateLayout.ViewportGenerating,,,Generating scene...,Generating scene...
+Studio.Gen3d.GenerateLayout.ViewportRunningScript,,,Running generated script...,Running generated script...
+Studio.Gen3d.GenerateLayout.ViewportNoBox,,,The scene bounds box is no longer available.,The scene bounds box is no longer available.
+Studio.Gen3d.GenerateLayout.FailedToGenerateLayout,,,Failed to generate scene.,Failed to generate scene.
+Studio.Gen3d.GenerateLayout.LayoutMissingScriptUrl,,,Scene generation completed but no script was returned.,Scene generation completed but no script was returned.
+Studio.Gen3d.GenerateLayout.UserCancelled,,,Scene generation was canceled.,Scene generation was canceled.
+Studio.Gen3d.SceneGen.Description,,,Generate a scene from a prompt and reference images using AI.,Generate a scene from a prompt and reference images using AI.
+Studio.Gen3d.SceneGen.Generate,,,Generate Scene,Generate Scene
+Studio.Gen3d.SceneGen.InputPrompt,,,"Describe a scene, add reference images, or both.","Describe a scene, add reference images, or both."
+Studio.Gen3d.SceneGen.InvalidRequest,,,The scene-generation request is invalid.,The scene-generation request is invalid.
+Studio.Gen3d.SceneGen.MaxImages,,,You can attach up to {count} images.,You can attach up to {count} images.
+Studio.Gen3d.SceneGen.PreviewFailed,,,Failed to preview the selected image.,Failed to preview the selected image.
+Studio.Gen3d.SceneGen.SelectImage,,,Select an image,Select an image
+Studio.Gen3d.TextureGen.ViewportUpgradeToQuality,,,Upgrade with Quality,Upgrade with Quality
+Studio.Gen3d.TextureGen.ViewportKeep,,,Keep,Keep
+Studio.Gen3d.TextureGen.ViewportRevert,,,Revert,Revert
+Studio.Gen3d.TextureGen.ViewportDismiss,,,Dismiss,Dismiss
+Studio.Gen3d.Generate3DPanel.Button,,,Generate,Generate
+Studio.Gen3d.Generate3DPanel.Description,,,Generate a 3D Object,Generate a 3D Object
+Studio.Gen3d.Generate3DPanel.PromptPlaceholder,,,Describe the object you want to create,Describe the object you want to create
+Studio.Gen3d.MeshGen.Generate,,,Mesh,Mesh
+Studio.Gen3d.MeshGen.Description,,,Generate a mesh using AI,Generate a mesh using AI
+Studio.Gen3d.MeshGen.BoxGenerationFailed,,,Generation failed,Generation failed
+Studio.Gen3d.MeshGen.BoxSelectPreview,,,Select preview,Select preview
+Studio.Gen3d.MeshGenPanel.Generate,,,Generate,Generate
+Studio.Gen3d.MeshGenPanel.Revert,,,Revert,Revert
+Studio.Gen3d.MeshGenPanel.Accept,,,Accept,Accept
+Studio.Gen3d.MeshGenPanel.Back,,,Back,Back
+Studio.Gen3d.MeshGenPanel.PromptPlaceholder,,,Describe a mesh,Describe a mesh
+Studio.Gen3d.MeshGenPanel.OutputMeshAndTexture,,,Mesh + texture,Mesh + texture
+Studio.Gen3d.MeshGenPanel.OutputMeshOnly,,,Mesh only,Mesh only
+Studio.Gen3d.MeshGenPanel.TriangleBudget,,,Triangle budget: {count},Triangle budget: {count}
+Studio.Gen3d.MeshGenPanel.TriangleBudgetDefault,,,{count} (Default),{count} (Default)
+Studio.Gen3d.MeshGenPanel.ResetOptions,,,Reset options,Reset options
+Studio.Gen3d.MeshGenPanel.PartsAuto,,,Auto parts,Auto parts
+Studio.Gen3d.MeshGenPanel.PartsOne,,,1 part,1 part
+Studio.Gen3d.MeshGenPanel.PartsCount,,,{count} parts,{count} parts
+Studio.Gen3d.MeshGenPanel.PartsCustom,,,Custom parts,Custom parts
+Studio.Gen3d.MeshGenPanel.PartsAutomaticItem,,,Automatic (Default),Automatic (Default)
+Studio.Gen3d.MeshGenPanel.PartsOneItem,,,One part,One part
+Studio.Gen3d.MeshGenPanel.PartsChooseCountItem,,,Choose count,Choose count
+Studio.Gen3d.MeshGenPanel.PartsNameItem,,,Name parts...,Name parts...
+Studio.Gen3d.MeshGenPanel.PartsNameTitle,,,Name parts,Name parts
+Studio.Gen3d.MeshGenPanel.PartsNamePlaceholder,,,"Body
+Left wheel
+Right wheel","Body
+Left wheel
+Right wheel"
+Studio.Gen3d.MeshGenPanel.PartsNameHint,,,"Enter 1–{count} part names, one per line.","Enter 1–{count} part names, one per line."
+Studio.Gen3d.MeshGenPanel.Elapsed,,,Elapsed,Elapsed
+Studio.Gen3d.MeshGenPanel.Inputs,,,Inputs,Inputs
+Studio.Gen3d.MeshGenPanel.Output,,,Output,Output
+Studio.Gen3d.MeshGenPanel.Details,,,{modelName} · {count} triangles,{modelName} · {count} triangles
+Studio.Gen3d.MeshGenPanel.ModelCube3D,,,Cube 3D,Cube 3D
+Studio.Gen3d.MeshGenPanel.StatusGenerating,,,Generating...,Generating...
+Studio.Gen3d.MeshGenPanel.StatusGenerationFailed,,,Generation failed,Generation failed
+Studio.Gen3d.MeshGenPanel.StatusPlacing,,,Placing...,Placing...
+Studio.Gen3d.MeshGenPanel.StatusPlaced,,,Placed,Placed
+Studio.Gen3d.MeshGenPanel.StatusPlacingFailed,,,Placing failed,Placing failed
+Studio.Gen3d.MeshGenPanel.PreviewGenerating,,,Generating mesh...,Generating mesh...
+Studio.Gen3d.MeshGenPanel.PreviewPlacing,,,Placing mesh in the workspace...,Placing mesh in the workspace...
+Studio.Gen3d.MeshGenPanel.PreviewPlaced,,,Mesh placed in the workspace,Mesh placed in the workspace
+Studio.Gen3d.MeshGenPanel.MaxImages,,,You can attach up to {count} images.,You can attach up to {count} images.
+Studio.Gen3d.MeshGenPanel.PreviewFailed,,,Failed to preview the selected image.,Failed to preview the selected image.
+Studio.Gen3d.MeshGen.BoxGenerateMesh,,,Generate mesh,Generate mesh
+Studio.Gen3d.MeshGen.BoxGeneratingPreview,,,Generating preview,Generating preview
+Studio.Gen3d.MeshGen.BoxGenerating,,,Generating...,Generating...
+Studio.Gen3d.MeshGen.BoxFinished,,,Finished,Finished
+Studio.Gen3d.MeshGen.BoxUndo,,,Undo,Undo
+Studio.Gen3d.MeshGen.BoxKeep,,,Keep,Keep
+Studio.Gen3d.MeshGen.FailedToGenerate,,,Failed to generate mesh.,Failed to generate mesh.
+Studio.Gen3d.MeshGen.UserCancelled,,,Mesh generation was canceled.,Mesh generation was canceled.
+Studio.Gen3d.MeshGen.RevertWaypoint,,,Revert AI Generated Mesh,Revert AI Generated Mesh
+Studio.Gen3d.MeshGen.InsertWaypoint,,,Insert AI Generated Mesh,Insert AI Generated Mesh
+Studio.Gen3d.Gen3d.ImageUnavailable,,,Image unavailable,Image unavailable
 Studio.TerrainPaletteEditor.Plugin.DuplicateMenuItem,,,Duplicate,Duplicate
 Studio.UpradedUIGradientBeta.Studio.BetaFeatures.UpgradedUIGradientsDescription,,,"New gradient types (radial & conic), tile modes, and gradient scale controls.","New gradient types (radial & conic), tile modes, and gradient scale controls."
 Studio.UpradedUIGradientBeta.Studio.BetaFeatures.UpgradedUIGradientsTitle,,,Upgraded UIGradients,Upgraded UIGradients
@@ -18281,6 +18513,8 @@ Studio.AutoRecovery.FileFoundDialog.Ignore,,,Ignore,Ignore
 Studio.AutoRecovery.FileOpenedDialog.Title,,,Auto Recovery File Opened,Auto Recovery File Opened
 Studio.AutoRecovery.FileOpenedDialog.Body,,,"This automatic recovery file may contain more recent work than the last save for this place. If this contains work you would like to keep, then save this session.","This automatic recovery file may contain more recent work than the last save for this place. If this contains work you would like to keep, then save this session."
 Studio.AutoRecovery.FileOpenedDialog.OK,,,OK,OK
+Studio.AutoRecovery.FileFoundDialog.BodyTeamCreateServerOutOfMemory,,,"The Team Create server for this place ran out of memory and shut down. Studio kept a backup copy of what you had open, which may hold edits made since the server's last autosave. Reviewing it leaves Team Create and opens the backup instead.","The Team Create server for this place ran out of memory and shut down. Studio kept a backup copy of what you had open, which may hold edits made since the server's last autosave. Reviewing it leaves Team Create and opens the backup instead."
+Studio.AutoRecovery.FileOpenedDialog.BodyTeamCreateOpenBackup,,,This is your local copy of the place from when the Team Create server stopped. Others who were connected may have their own copy. Publishing it may replace any changes others have made since.,This is your local copy of the place from when the Team Create server stopped. Others who were connected may have their own copy. Publishing it may replace any changes others have made since.
 Studio.DeviceSimulator.Network.name,,,Network,Network
 Studio.DeviceSimulator.NetworkControl.Preset,,,Preset,Preset
 Studio.DeviceSimulator.NetworkControl.Latency,,,Latency,Latency
@@ -18422,16 +18656,20 @@ Studio.ViewSelector.Studio.ViewSelector.ModeSwitch.Auto,,,Auto,Auto
 Studio.ViewSelector.Studio.ViewSelector.FirstPerson.Title,,,FPS Mode,FPS Mode
 Studio.ViewSelector.Studio.ViewSelector.FirstPerson.Body,,,Move using WASD or arrow keys in a first person view.,Move using WASD or arrow keys in a first person view.
 Studio.ViewSelector.Studio.ViewSelector.Orbit.Title,,,Orbit Mode,Orbit Mode
-Studio.ViewSelector2.FirstPerson.Body,,,Move using WASD or arrow keys in a first person view.,Move using WASD or arrow keys in a first person view.
+Studio.ViewSelector2.FirstPerson.Body,,,Fly around with WASD,Fly around with WASD
 Studio.ViewSelector2.Orthographic.Title,,,Orthographic,Orthographic
 Studio.ViewSelector2.Orthographic.Body,,,Parallel lines appear parallel,Parallel lines appear parallel
 Studio.ViewSelector2.ModeSwitch.Title,,,Mode Switch Mechanism,Mode Switch Mechanism
 Studio.ViewSelector2.ModeSwitch.Body,,,Should the mode automatically switch when focusing with F or moving with WASD?,Should the mode automatically switch when focusing with F or moving with WASD?
 Studio.ViewSelector2.ModeSwitch.Auto,,,Auto,Auto
 Studio.ViewSelector2.ModeSwitch.Manual,,,Manual,Manual
-Studio.ViewSelector2.FirstPerson.Title,,,FPS Mode,FPS Mode
-Studio.ViewSelector2.Orbit.Title,,,Orbit Mode,Orbit Mode
-Studio.ViewSelector2.Orbit.Body,,,Rotate around a central point of focus.,Rotate around a central point of focus.
+Studio.ViewSelector2.FirstPerson.Title,,,FPS,FPS
+Studio.ViewSelector2.Orbit.Title,,,Orbit,Orbit
+Studio.ViewSelector2.Orbit.Body,,,Fly around central point,Fly around central point
+Studio.ViewSelector2.CameraSpeed.Title,,,Camera Speed,Camera Speed
+Studio.ViewSelector2.CameraSpeed.Body,,,Hold right mouse button and scroll to adjust,Hold right mouse button and scroll to adjust
+Studio.ViewSelector2.Adaptive.Title,,,Adaptive,Adaptive
+Studio.ViewSelector2.Adaptive.Body,,,"When you zoom to parts, switch camera mode automatically, or restrict to manual only.","When you zoom to parts, switch camera mode automatically, or restrict to manual only."
 Studio.ProjectView.RelativeTime.WeeksAgoMany,,,{count} weeks ago,{count} weeks ago
 Studio.ProjectView.Inspector.InstanceCountOne,,,{count} instance,{count} instance
 Studio.ProjectView.RelativeTime.WeeksAgoOne,,,{count} week ago,{count} week ago
@@ -18560,6 +18798,31 @@ Studio.ProjectView.Inspector.LabelLoadComputeFunction,,,Load by asset ID,Load by
 Studio.ProjectView.Inspector.LoadFailed,,,Couldn't load the Compute Function: {message},Couldn't load the Compute Function: {message}
 Studio.ProjectView.Inspector.ComputeFunctionUnsavedChanges,,,Unsaved changes. They save when you save the place.,Unsaved changes. They save when you save the place.
 Studio.ProjectView.Tree.ComputeFunctionUnsavedChanges,,,Unsaved changes,Unsaved changes
+Studio.ProjectView.Tree.ComputeFunctionStatusUnsaved,,,Unsaved,Unsaved
+Studio.ProjectView.Inspector.ComputeFunctionStatusUnsaved,,,Unsaved,Unsaved
+Studio.ProjectView.Inspector.ComputeFunctionStatusSaved,,,Saved,Saved
+Studio.ProjectView.Inspector.ComputeFunctionAccessCheckFailed,,,View only. Couldn't check whether Compute Functions can be edited here.,View only. Couldn't check whether Compute Functions can be edited here.
+Studio.ProjectView.Inspector.FieldErrorEntryScriptMissing,,,Select an entry script,Select an entry script
+Studio.ProjectView.Inspector.FieldErrorTypeMissing,,,Select a type,Select a type
+Studio.ProjectView.Inspector.FieldErrorTypeInvalid,,,Only Queue is supported,Only Queue is supported
+Studio.ProjectView.Inspector.FieldErrorQueueNameMissing,,,Enter a queue name,Enter a queue name
+Studio.ProjectView.Inspector.FieldErrorQueueNameInvalid,,,Must be 1 to 128 characters,Must be 1 to 128 characters
+Studio.ProjectView.Inspector.FieldErrorEntryScriptInvalid,,,Must be a .lua script at the top of the Compute Function,Must be a .lua script at the top of the Compute Function
+Studio.ProjectView.Inspector.FixErrorsInFile,,,Fix errors in config.json,Fix errors in config.json
+Studio.ProjectView.Menu.OpenStartPlaceToEdit,,,Open start place to edit,Open start place to edit
+Studio.ProjectView.Tree.ComputeFunctionSaving,,,Saving…,Saving…
+Studio.ProjectView.Inspector.ComputeFunctionSaving,,,Saving…,Saving…
+Studio.ProjectView.Inspector.ComputeFunctionAccessChecking,,,Checking whether Compute Functions can be edited here…,Checking whether Compute Functions can be edited here…
+Studio.ProjectView.Inspector.ComputeFunctionAccessUnpublished,,,View only. Publish the experience to edit Compute Functions.,View only. Publish the experience to edit Compute Functions.
+Studio.ProjectView.Inspector.ComputeFunctionAccessNotStartPlace,,,View only. Compute Functions can only be edited in the start place.,View only. Compute Functions can only be edited in the start place.
+Studio.ProjectView.Inspector.ComputeFunctionAccessBranch,,,View only. Compute Functions can only be edited on the start place's main branch.,View only. Compute Functions can only be edited on the start place's main branch.
+Studio.ProjectView.Inspector.AssetIdCopied,,,Copied!,Copied!
+Studio.ProjectView.Inspector.FileErrorSchemaVersionMissing,,,schemaVersion is missing,schemaVersion is missing
+Studio.ProjectView.Inspector.FileErrorSchemaVersionInvalid,,,schemaVersion must be 1,schemaVersion must be 1
+Studio.ProjectView.Inspector.FileErrorUniverseIdMissing,,,universeId is missing,universeId is missing
+Studio.ProjectView.Inspector.FileErrorUniverseIdInvalid,,,universeId must be a positive whole number,universeId must be a positive whole number
+Studio.ProjectView.Inspector.FileErrorTriggerInvalid,,,trigger must be an object,trigger must be an object
+Studio.ProjectView.Rename.InvalidPathName,,,That name isn't allowed here.,That name isn't allowed here.
 Studio.SdfTerrainEditor.BrushSettings.Strength,,,Strength,Strength
 Studio.SdfTerrainEditor.SplineToolbar.LockDescription,,,Locked tangents rotate and resize together.,Locked tangents rotate and resize together.
 Studio.SdfTerrainEditor.Category.TransformSettings,,,Transform Settings,Transform Settings
@@ -18843,7 +19106,7 @@ Studio.SdfTerrainEditor.DrawMode.Point,,,Stamp,Stamp
 Studio.SdfTerrainEditor.BrushSettings.DrawMode,,,Draw Mode,Draw Mode
 Studio.SdfTerrainEditor.DrawMode.Stroke,,,Stroke,Stroke
 Studio.SdfTerrainEditor.DrawMode.Stamp,,,Stamp,Stamp
-Studio.SdfTerrainEditor.WaterMethod.RegionEdit,,,Manual,Manual
+Studio.SdfTerrainEditor.WaterMethod.RegionEdit,,,Region,Region
 Studio.SdfTerrainEditor.BaseTool.Select.Tooltip,,,Selects a terrain region to transform,Selects a terrain region to transform
 Studio.SdfTerrainEditor.BrushSettings.Mask,,,Mask,Mask
 Studio.SdfTerrainEditor.BrushSettings.MaskScale,,,Mask Scale,Mask Scale
@@ -18856,14 +19119,14 @@ Studio.SdfTerrainEditor.WaterMode.Evaporate,,,Evaporate,Evaporate
 Studio.SdfTerrainEditor.WaterMode.Fill,,,Fill,Fill
 Studio.SdfTerrainEditor.WaterSettings.Apply,,,Apply,Apply
 Studio.SdfTerrainEditor.WaterSettings.FillRegion,,,Fill Region,Fill Region
-Studio.SdfTerrainEditor.WaterSettings.Method,,,Method,Method
+Studio.SdfTerrainEditor.WaterSettings.Method,,,Area,Area
 Studio.SdfTerrainEditor.WaterSettings.Mode,,,Mode,Mode
 Studio.SdfTerrainEditor.BaseTool.Draw.Tooltip,,,Hand draw or stamp shapes on terrain,Hand draw or stamp shapes on terrain
 Studio.SdfTerrainEditor.BaseTool.Sculpt.Tooltip,,,Gradually raises or lowers terrain to create elevations,Gradually raises or lowers terrain to create elevations
 Studio.SdfTerrainEditor.BaseTool.Paint.Tooltip,,,Paint or replace a material in affected area,Paint or replace a material in affected area
 Studio.SdfTerrainEditor.BaseTool.Flatten.Tooltip,,,Levels terrain against a plane to create flat surfaces,Levels terrain against a plane to create flat surfaces
 Studio.SdfTerrainEditor.BaseTool.Smooth.Tooltip,,,Softens bumps and sharp edges to even out the terrain surface,Softens bumps and sharp edges to even out the terrain surface
-Studio.SdfTerrainEditor.BaseTool.Water.Tooltip,,,Fills or evaporates water in cavities or region,Fills or evaporates water in cavities or region
+Studio.SdfTerrainEditor.BaseTool.Water.Tooltip,,,Fills or removes water in cavities or region,Fills or removes water in cavities or region
 Studio.SdfTerrainEditor.BaseTool.Fill.Tooltip,,,Select a terrain region then fill or replace it using a material,Select a terrain region then fill or replace it using a material
 Studio.SdfTerrainEditor.BaseTool.Transform.Tooltip,,,"Move, rotate, or scale a selected terrain region","Move, rotate, or scale a selected terrain region"
 Studio.SdfTerrainEditor.PlaneSettings.Plane.SurfaceTooltip,,,Aligns the brush to the terrain surface under the cursor,Aligns the brush to the terrain surface under the cursor
@@ -18871,6 +19134,20 @@ Studio.SdfTerrainEditor.PlaneSettings.Plane.UpTooltip,,,Aligns the brush always 
 Studio.SdfTerrainEditor.PlaneSettings.Plane.ScreenTooltip,,,Aligns the brush on a plane facing the camera,Aligns the brush on a plane facing the camera
 Studio.SdfTerrainEditor.PlaneSettings.Plane.ManualTooltip,,,Aligns the brush on a plane specified manually,Aligns the brush on a plane specified manually
 Studio.SdfTerrainEditor.PlaneSettings.LockPlane.Tooltip,,,Locks the brush to a plane captured on initial click instead of continuously updating it,Locks the brush to a plane captured on initial click instead of continuously updating it
+Studio.SdfTerrainEditor.PlaneSettings.PlaneOffset,,,Plane Offset,Plane Offset
+Studio.SdfTerrainEditor.PlaneSettings.LockPlane,,,Lock,Lock
+Studio.SdfTerrainEditor.Description.PublishUnavailable,,,The Terrain Early Access Program has features that are still in active development. You can't publish while you're still in the program. Save to your computer to keep your work.,The Terrain Early Access Program has features that are still in active development. You can't publish while you're still in the program. Save to your computer to keep your work.
+Studio.SdfTerrainEditor.Description.SaveToRobloxUnavailable,,,The Terrain Early Access Program has features that are still in active development. You can't save to Roblox while you're still in the program. Save to your computer to keep your work.,The Terrain Early Access Program has features that are still in active development. You can't save to Roblox while you're still in the program. Save to your computer to keep your work.
+Studio.SdfTerrainEditor.Description.TeamCreateUnavailable,,,Team Create isn't available while you're in the Terrain Early Access Program. The program's features are still in development.,Team Create isn't available while you're in the Terrain Early Access Program. The program's features are still in development.
+Studio.SdfTerrainEditor.Title.PublishUnavailable,,,Publish isn't available right now,Publish isn't available right now
+Studio.SdfTerrainEditor.Title.SaveToRobloxUnavailable,,,Save to Roblox isn't available right now,Save to Roblox isn't available right now
+Studio.SdfTerrainEditor.Title.TeamCreateUnavailable,,,Places with Team Create can't be opened,Places with Team Create can't be opened
+Studio.SdfTerrainEditor.BaseTool.Water,,,Water,Water
+Studio.SdfTerrainEditor.WaterModeTooltip.Fill,,,Fill area with water,Fill area with water
+Studio.SdfTerrainEditor.WaterMethodTooltip.RegionEdit,,,Place and size a region to mark the area,Place and size a region to mark the area
+Studio.SdfTerrainEditor.WaterSettings.FloodMaxSize,,,Max Size,Max Size
+Studio.SdfTerrainEditor.WaterModeTooltip.Evaporate,,,Remove water from area,Remove water from area
+Studio.SdfTerrainEditor.WaterMethodTooltip.Point,,,Click to set the water level,Click to set the water level
 Studio.Permissions.Scope.AssetWrite,,,"Upload, update, archive, restore, and roll back assets.","Upload, update, archive, restore, and roll back assets."
 Studio.Permissions.Category.AssetsName,,,Publish & manage assets,Publish & manage assets
 Studio.Permissions.Scope.StoreProductRead,,,Read Creator Store product listings and search the toolbox.,Read Creator Store product listings and search the toolbox.
@@ -18971,6 +19248,7 @@ Studio.Permissions.Scope.LegacyUniverseBadgeWrite,,,Update badge details and ico
 Studio.Permissions.Scope.LegacyUniverseFollowingWrite,,,Follow and unfollow experiences on a user's behalf.,Follow and unfollow experiences on a user's behalf.
 Studio.Permissions.Scope.LegacyUniverseManage,,,"Manage experience settings, places, and configuration using legacy universe APIs.","Manage experience settings, places, and configuration using legacy universe APIs."
 Studio.Permissions.Scope.LegacyUserManage,,,Manage a user's account and profile settings using legacy user APIs.,Manage a user's account and profile settings using legacy user APIs.
+Studio.Permissions.Feature.PluginAuthoring,,,"This allows creating, editing, running, saving, installing, and deleting your plugins in Studio.","This allows creating, editing, running, saving, installing, and deleting your plugins in Studio."
 Studio.Output.Sources.ClientNumber,,,Client %1,Client %1
 Studio.Output.Sources.Heading,,,Participants,Participants
 Studio.Output.Sources.ThisStudio,,,This Studio,This Studio
